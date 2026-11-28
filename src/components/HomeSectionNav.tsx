@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { prefersReducedMotion } from "@/lib/motion";
 
-// Rychlá navigace úvodní stránky: pixelové „tlačítka levelů“ přilepená pod hlavičkou.
-// Odsazení shora bere z výšky hlavičky (ta se při rolování zmenšuje), aktivní sekci hlídá IntersectionObserver.
+// Rychlá navigace úvodní stránky: pixelová „tlačítka levelů“ přilepená pod hlavičkou
+// s klouzavým ukazatelem aktivní sekce a jemným proužkem postupu čtení.
 export function HomeSectionNav({ label, items }: { label: string; items: { id: string; label: string }[] }) {
   const navRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState<string | null>(null);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const nav = navRef.current;
@@ -20,24 +23,29 @@ export function HomeSectionNav({ label, items }: { label: string; items: { id: s
   }, []);
 
   useEffect(() => {
-    const els = items.map((it) => document.getElementById(it.id)).filter((el): el is HTMLElement => !!el);
-    if (!els.length) return;
-    const seen = new Map<string, boolean>();
-    // Na konci stránky poslední (nízká) sekce nemusí dojet do středu obrazovky, tak se zvýrazní ručně.
-    const atEnd = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+    const nav = navRef.current;
+    if (!nav || !items.length) return;
+
     const pick = () => {
-      if (atEnd()) return setActive(items[items.length - 1].id);
-      const first = items.find((it) => seen.get(it.id));
-      setActive(first ? first.id : null);
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const prog = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      nav.style.setProperty("--hp-prog", prog.toFixed(4));
+
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 16) {
+        setActive(items[items.length - 1].id);
+        return;
+      }
+      const triggerY = (nav.getBoundingClientRect().bottom || 120) + 72;
+      let current: string | null = null;
+      for (const it of items) {
+        const el = document.getElementById(it.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) current = it.id;
+      }
+      setActive(current);
     };
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) seen.set(e.target.id, e.isIntersecting);
-        pick();
-      },
-      { rootMargin: "-35% 0px -55% 0px" },
-    );
-    // pick() je levné a stejná hodnota nevyvolá nové vykreslení; hlídá hlavně příjezd a odjezd z konce stránky.
+
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;
@@ -47,35 +55,63 @@ export function HomeSectionNav({ label, items }: { label: string; items: { id: s
         pick();
       });
     };
-    els.forEach((el) => io.observe(el));
+
+    pick();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
-      io.disconnect();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [items]);
 
-  // Aktivní tlačítko se na úzkém displeji posune do viditelné části pásu.
+  // Aktivní tlačítko se na úzkém displeji posune do viditelné části vodorovného pásu.
   useEffect(() => {
     if (!active) return;
     const link = navRef.current?.querySelector<HTMLElement>(`a[href="#${active}"]`);
     const list = link?.parentElement?.parentElement;
-    if (!link || !list) return;
+    if (!link || !list || list.scrollWidth <= list.clientWidth) return;
     const left = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
-    list.scrollTo({ left, behavior: "smooth" });
+    list.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, [active]);
+
+  const onJump = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    setActive(id);
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    window.history.replaceState(null, "", `#${id}`);
+  };
 
   return (
     <nav ref={navRef} className="home-nav" aria-label={label}>
       <ul className="home-nav-list">
-        {items.map((it) => (
-          <li key={it.id}>
-            <a href={`#${it.id}`} className="home-nav-link" aria-current={active === it.id ? "location" : undefined}>
-              {it.label}
-            </a>
-          </li>
-        ))}
+        {items.map((it) => {
+          const isActive = active === it.id;
+          return (
+            <li key={it.id}>
+              <a
+                href={`#${it.id}`}
+                onClick={(e) => onJump(e, it.id)}
+                className="home-nav-link"
+                aria-current={isActive ? "location" : undefined}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId={reduced ? undefined : "home-nav-pill"}
+                    className="home-nav-pill"
+                    aria-hidden
+                    transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7 }}
+                  />
+                )}
+                <span className="home-nav-label">{it.label}</span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
+      <span className="home-nav-progress" aria-hidden />
     </nav>
   );
 }

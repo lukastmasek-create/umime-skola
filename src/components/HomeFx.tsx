@@ -144,25 +144,31 @@ export function HomeFx() {
         }
       }
 
-      // magnetické tlačítko: natáhne se ke kurzoru, po odjetí pružně cvrnkne zpět
+      // magnetické tlačítko: natáhne se ke kurzoru přes --mag-x/--mag-y (odděleně od hover translate)
       const m = active ? (target?.closest<HTMLElement>(MAGNET) ?? null) : null;
-      if (m && !mags.has(m)) mags.set(m, { el: m, x: spring(), y: spring(), on: false });
+      if (m && !mags.has(m)) {
+        mags.set(m, { el: m, x: spring(), y: spring(), on: false });
+        m.classList.add("fx-mag-on");
+      }
       for (const it of mags.values()) {
         const hot = it.el === m;
         if (hot) {
           const r = it.el.getBoundingClientRect();
-          it.x.to = (mx - (r.left + r.width / 2)) * 0.22;
-          it.y.to = (my - (r.top + r.height / 2)) * 0.32;
+          it.x.to = (mx - (r.left + r.width / 2)) * 0.2;
+          it.y.to = (my - (r.top + r.height / 2)) * 0.28;
         } else {
           it.x.to = 0;
           it.y.to = 0;
         }
-        const a = step(it.x, hot ? 0.2 : 0.12, dt);
-        const b = step(it.y, hot ? 0.2 : 0.12, dt);
-        it.el.style.translate = `${it.x.v.toFixed(1)}px ${it.y.v.toFixed(1)}px`;
+        const a = step(it.x, hot ? 0.22 : 0.14, dt);
+        const b = step(it.y, hot ? 0.22 : 0.14, dt);
+        it.el.style.setProperty("--mag-x", `${it.x.v.toFixed(1)}px`);
+        it.el.style.setProperty("--mag-y", `${it.y.v.toFixed(1)}px`);
         if (a || b) moving = true;
         else if (!hot) {
-          it.el.style.removeProperty("translate");
+          it.el.style.removeProperty("--mag-x");
+          it.el.style.removeProperty("--mag-y");
+          it.el.classList.remove("fx-mag-on");
           mags.delete(it.el);
         }
       }
@@ -206,7 +212,7 @@ export function HomeFx() {
 
       // jiskry podle uražené dráhy, ne podle času: když myš stojí, nic nepadá
       const dist = Math.hypot(mx - lastSparkX, my - lastSparkY);
-      if (dist > 38 && !target?.closest("input, textarea, select, canvas, .hp-trans")) {
+      if (dist > 68 && !target?.closest("input, textarea, select, canvas, .hp-trans")) {
         lastSparkX = mx;
         lastSparkY = my;
         spark(mx, my, dx, dy);
@@ -242,7 +248,11 @@ export function HomeFx() {
         it.el.style.removeProperty("--ry");
         it.el.classList.remove("fx-tilt-on", "fx-tilt-hot");
       }
-      for (const it of mags.values()) it.el.style.removeProperty("translate");
+      for (const it of mags.values()) {
+        it.el.style.removeProperty("--mag-x");
+        it.el.style.removeProperty("--mag-y");
+        it.el.classList.remove("fx-mag-on");
+      }
       heroCards.forEach((c) => c.style.removeProperty("translate"));
       glow.remove();
       document.querySelectorAll(".fx-spark").forEach((s) => s.remove());
