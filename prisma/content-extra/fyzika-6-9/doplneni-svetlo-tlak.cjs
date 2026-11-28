@@ -1,0 +1,35 @@
+// Doplňky pro fyzika-6-9: světlo a zvuk, tlak a energie.
+module.exports = { extra: {
+  "fyz-svetlo-zvuk": [
+    [1, "Které z těchto těles světlo pouze odráží, ale samo ho nevyzařuje?", "Měsíc", ["Slunce", "hořící svíčka", "obrazovka telefonu"], "Měsíc je vidět díky odraženému slunečnímu světlu."],
+    [1, "Jak se nazývá přístroj na pozorování vzdálených hvězd?", "dalekohled", ["mikroskop", "lupa", "periskop"], "Dalekohled sbírá světlo ze vzdálených objektů."],
+    [1, "Jaká je nejrychlejší známá rychlost ve vesmíru?", "rychlost světla", ["rychlost zvuku", "rychlost raketoplánu", "rychlost Země kolem Slunce"], "Světlo je nejrychlejší, asi 300 000 km/s."],
+    [2, "Které skleněné těleso rozkládá bílé světlo na barevné spektrum?", "hranol", ["zrcadlo", "čočka", "skleněná deska"], "Hranol láme každou barvu jinak, proto vzniká spektrum."],
+    [2, "Co se stane se světlem, když dopadne na zrcadlo?", "odrazí se", ["pohltí se celé", "projde beze změny", "změní se na zvuk"], "Zrcadlo světlo odráží."],
+    [3, "Jak se nazývá jev, kdy se světlo ohne a ohne při průchodu atmosférou a my vidíme Slunce ještě chvíli po západu?", "refrakce (lom) v atmosféře", ["disperze", "odraz", "polarizace"], "Atmosféra láme světlo, proto vidíme Slunce i po západu."],
+    [3, "Jaká je frekvence slyšitelného zvuku pro člověka?", "20 Hz až 20 000 Hz", ["1 Hz až 100 Hz", "100 Hz až 1 000 Hz", "20 000 Hz až 100 000 Hz"], "Slyšíme přibližně v tomto rozsahu."],
+    [3, "Který materiál nejlépe pohlcuje zvuk?", "pěnová hmota", ["ocel", "sklo", "beton"], "Pěna pohlcuje zvuk, proto se používá v nahrávacích studiích."],
+    [3, "Co se stane se zvukem, když narazí na překážku?", "odrazí se", ["zmizí beze stopy", "změní se ve světlo", "zrychlí se"], "Odraz zvuku vytváří ozvěnu."],
+    [4, "Proč se zvuk nešíří ve vakuu?", "protože potřebuje látkové prostředí", ["protože je příliš tichý", "protože ho pohlcuje tma", "protože ve vakuu není gravitace"], "Zvuk je mechanické vlnění, potřebuje částice."],
+    [4, "Jak se změní frekvence zvuku, když se zdroj zvuku vzdaluje?", "slyšíme nižší tón", ["slyšíme vyšší tón", "frekvence se nemění", "zvuk zmizí"], "Jev se nazývá Dopplerův efekt."],
+    [4, "Které zvíře vnímá ultrazvuk a používá ho k orientaci?", "netopýr", ["slon", "kůň", "kráva"], "Netopýr vysílá ultrazvuk a poslouchá ozvěnu."],
+    [5, "Proč je nebe při západu slunce červené?", "červené světlo se v atmosféře rozptyluje nejméně", ["Slunce mění barvu", "ve vzduchu je více červeného plynu", "atmosféra pohlcuje modré světlo"], "Dlouhá dráha vzduchem rozptyluje modré světlo, červené projde."],
+    [5, "Jaká je ohnisková vzdálenost spojky, která zobrazí předmět ze vzdálenosti 30 cm na stínítko ve vzdálenosti 15 cm?", "10 cm", ["15 cm", "20 cm", "45 cm"], "1/f = 1/30 + 1/15 = 1/10, takže f = 10 cm."],
+    [5, "Proč slyšíme v horách ozvěnu, ale v malé místnosti ne?", "v místnosti se zvuk odráží příliš rychle a splývá", ["v místnosti se zvuk neodráží", "v horách je tepleji", "v místnosti je zvuk pohlcen"], "Ozvěna potřebuje dostatečnou vzdálenost překážky."],
+    [5, "Jak se nazývá porucha zraku, kdy se obraz tvoří za sítnicí?", "dalekozrakost", ["krátkozrakost", "astigmatismus", "šeroslepost"], "Dalekozrakost se koriguje spojkou."],
+  ],
+
+  "fyz-tlak-energie": [
+    [1, "Jak se nazývá síla, kterou Země přitahuje tělesa?", "tíhová síla", ["třecí síla", "vztlaková síla", "odporová síla"], "Tíhová síla působí směrem dolů."],
+    [1, "Které těleso má větší hustotu: voda, nebo olej?", "voda", ["olej", "mají stejnou hustotu", "nedá se určit"], "Olej plave na vodě, má menší hustotu."],
+    [1, "Jak se nazývá síla, která brzdí pohyb tělesa po podložce?", "třecí síla", ["tíhová síla", "vztlaková síla", "tahová síla"], "Tření vzniká na dotyku dvou povrchů."],
+    [2, "Jak se nazývá přístroj na měření tlaku vzduchu v pneumatice?", "manometr", ["barometr", "teploměr", "vlhkoměr"], "Manometr měří přetlak v uzavřeném prostoru."],
+    [2, "Na kterou energii se mění polohová energie padajícího míče?", "na pohybovou (kinetickou)", ["na tepelnou pouze", "na elektrickou", "na chemickou"], "Při pádu se polohová energie mění na pohybovou."],
+    [4, "Jak se nazývá jev, kdy se těleso v kapalině zdánlivě zmenší?", "vztlak (nadlehčování)", ["tření", "pohlcení", "difúze"], "Vztlaková síla nadlehčuje těleso."],
+    [4, "Jak se změní tlak v pneumatice, když se zahřeje?", "zvětší se", ["zmenší se", "nezmění se", "klesne na nulu"], "Zahřátý vzduch má větší tlak."],
+    [5, "Jakou práci vykoná člověk, který zvedne 10 kg těžkou bednu do výšky 2 m? (g = 10 N/kg)", "200 J", ["20 J", "120 J", "2000 J"], "W = m·g·h = 10·10·2 = 200 J."],
+    [5, "Jaký výkon má stroj, který vykoná práci 3000 J za 60 s?", "50 W", ["5 W", "180 W", "180 000 W"], "P = W/t = 3000/60 = 50 W."],
+    [5, "Jak se nazývá zařízení, které mění mechanickou energii na elektrickou?", "generátor", ["elektromotor", "transformátor", "baterie"], "Generátor vyrábí elektřinu pohybem."],
+    [5, "Jaký je hydrostatický tlak v hloubce 2 m pod hladinou vody? (hustota 1000 kg/m³, g = 10 N/kg)", "20 kPa", ["2 kPa", "200 kPa", "2000 kPa"], "p = ρ·g·h = 1000·10·2 = 20 000 Pa."],
+  ],
+} };
