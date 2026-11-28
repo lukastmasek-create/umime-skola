@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { validNewPassword } from "@/lib/credentials";
@@ -12,6 +13,9 @@ export async function POST(request: Request) {
   try {
     return await register(request);
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return NextResponse.json({ error: "Uživatel s tímto emailem už existuje." }, { status: 409 });
+    }
     console.error("Registrace selhala:", error);
     return NextResponse.json(
       { error: "Registraci se teď nepodařilo dokončit. Zkus to prosím za chvíli." },

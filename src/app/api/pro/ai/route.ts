@@ -1,9 +1,10 @@
+import { parseAiOutput, photoOutput, notesOutput, oralOutput, distractorOutput } from "@/lib/pro-tools/ai-output";
 import { handle, readJson } from "@/lib/live/http";
 import { LiveError } from "@/lib/live/service";
 import { requireProUserId } from "@/lib/pro-server";
 import { withinRateLimit } from "@/lib/rate-limit";
 import { cleanTurns } from "@/lib/teams/assistant-logic";
-import { extractJson, generateText, type ChatTurn } from "@/lib/ai";
+import { generateText, type ChatTurn } from "@/lib/ai";
 import { prisma } from "@/lib/prisma";
 import { cleanSetQuestions } from "@/lib/live/logic";
 import { distractorPrompt, notesPrompt, oralFinishPrompt, oralPrompt, photoPrompt, tutorPrompt } from "@/lib/pro-tools/ai-prompts";
@@ -35,9 +36,6 @@ async function run(opts: Parameters<typeof generateText>[0]): Promise<string> {
   if (!out) throw new LiveError("ai-unavailable", 503);
   return out;
 }
-
-const strList = (a: unknown) =>
-  Array.isArray(a) ? a.filter((x): x is string => typeof x === "string").slice(0, 6).map((x) => x.slice(0, 200)) : [];
 
 export async function POST(request: Request) {
   return handle(async () => {
@@ -80,12 +78,9 @@ export async function POST(request: Request) {
       if (!image) throw new LiveError("invalid-image");
       const turns: ChatTurn[] = [{ role: "user", content: "Vytvoř podobné příklady k úloze na fotce." }];
       const text = await run({ system: photoPrompt(locale), turns, image, maxTokens: 900, temperature: 0.3 });
-      const data = extractJson<{ task?: string; method?: string; examples?: { question?: string; answer?: string }[] }>(text);
-      const examples = (data?.examples ?? [])
-        .filter((e) => typeof e?.question === "string" && e.question.trim())
-        .slice(0, 5)
-        .map((e) => ({ question: String(e.question).slice(0, 400), answer: String(e.answer ?? "").slice(0, 200) }));
-      return { task: String(data?.task ?? "").slice(0, 300), method: String(data?.method ?? "").slice(0, 400), examples };
+      const data = parseAiOutput(text, photoOutput);
+      if (!data) throw new LiveError("invalid-ai-output", 502);
+      return data;
     }
 
     if (mode === "oral") {
@@ -101,13 +96,9 @@ export async function POST(request: Request) {
           maxTokens: 500,
           temperature: 0.2,
         });
-        const d = extractJson<{ score?: number; right?: unknown; missing?: unknown; advice?: string }>(text);
-        return {
-          score: Math.min(10, Math.max(0, Math.round(Number(d?.score) || 0))),
-          right: strList(d?.right),
-          missing: strList(d?.missing),
-          advice: String(d?.advice ?? "").slice(0, 300),
-        };
+        const data = parseAiOutput(text, oralOutput);
+        if (!data) throw new LiveError("invalid-ai-output", 502);
+        return data;
       }
       // První otázku položí zkoušející sám, proto se konverzace může začít prázdnou zprávou.
       return { reply: await run({ system: oralPrompt(locale, topic), turns: oralTurns(body.messages), maxTokens: 300, temperature: 0.6 }) };
@@ -124,12 +115,9 @@ export async function POST(request: Request) {
         maxTokens: 1200,
         temperature: 0.2,
       });
-      const d = extractJson<{ title?: string; cards?: { front?: string; back?: string }[] }>(out);
-      const cards = (d?.cards ?? [])
-        .filter((c) => typeof c?.front === "string" && typeof c?.back === "string" && c.front.trim() && c.back.trim())
-        .slice(0, 12)
-        .map((c) => ({ front: String(c.front).slice(0, 200), back: String(c.back).slice(0, 300) }));
-      return { title: String(d?.title ?? "").slice(0, 80), cards };
+      const data = parseAiOutput(out, notesOutput);
+      if (!data) throw new LiveError("invalid-ai-output", 502);
+      return data;
     }
 
     // Uloží otázky s odpovědí do vlastní sady: AI k nim doplní špatné možnosti.
@@ -149,7 +137,9 @@ export async function POST(request: Request) {
         maxTokens: 1500,
         temperature: 0.4,
       });
-      const wrong = extractJson<{ wrong?: unknown }>(out)?.wrong;
+      const data = parseAiOutput(out, distractorOutput);
+      if (!data) throw new LiveError("invalid-ai-output", 502);
+      const wrong = data.wrong;
       const questions = cleanSetQuestions(
         items.map((i, n) => {
           const w = Array.isArray(wrong) && Array.isArray(wrong[n]) ? (wrong[n] as unknown[]).filter((o): o is string => typeof o === "string" && !!o.trim() && o.trim() !== i.answer).slice(0, 3) : [];
