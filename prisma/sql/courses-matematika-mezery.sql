@@ -74,6 +74,26 @@ INSERT INTO "Question" ("id","prompt","options","correctIndex","explanation","di
 ('q_mat-logicke-ulohy_58','Doplň, které číslo chybí: 2, 6, ?, 14',ARRAY['10','6','12','30']::TEXT[],0,'Rozdíl 4.',1,ARRAY[]::TEXT[],NULL,58,'c_mat-logicke-ulohy',NULL,NOW()),
 ('q_mat-logicke-ulohy_59','Doplň, které číslo chybí: 8, 9, ?, 11',ARRAY['8','10','14','7']::TEXT[],1,'Rozdíl 1.',5,ARRAY[]::TEXT[],NULL,59,'c_mat-logicke-ulohy',NULL,NOW()),
 ('q_mat-logicke-ulohy_60','Doplň, které číslo chybí: 4, 10, ?, 22',ARRAY['26','12','13','16']::TEXT[],3,'Rozdíl 6.',5,ARRAY[]::TEXT[],NULL,60,'c_mat-logicke-ulohy',NULL,NOW()),
-('q_mat-logicke-ulohy_61','Doplň, které číslo chybí: 2, 3, ?, 5',ARRAY['4','-6','-16','1']::TEXT[],0,'Rozdíl 1.',5,ARRAY[]::TEXT[],NULL,61,'c_mat-logicke-ulohy',NULL,NOW())
+('q_mat-logicke-ulohy_61','Doplň, které číslo chybí: 2, 3, ?, 5',ARRAY['4','-6','-16','1']::TEXT[],0,'Rozdíl 1.',5,ARRAY[]::TEXT[],NULL,61,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_62','Kolik celých čísel leží mezi 1 a 4 (obě meze nepočítáme)?',ARRAY['1','4','3','2']::TEXT[],3,'Celá čísla od 2 do 3, celkem 2.',1,ARRAY[]::TEXT[],NULL,62,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_63','Kolik je 13 + 3?',ARRAY['16','6','26','10']::TEXT[],0,'13 + 3 = 16.',1,ARRAY[]::TEXT[],NULL,63,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_64','Máš 3 trička a 2 kraťasy. Kolik různých kombinací oblečení můžeš složit?',ARRAY['8','5','7','6']::TEXT[],3,'3 · 2 = 6 kombinací.',1,ARRAY[]::TEXT[],NULL,64,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_65','Kolik celých čísel leží mezi 0 a 2 (obě meze nepočítáme)?',ARRAY['2','1','3','0']::TEXT[],1,'Celá čísla od 1 do 1, celkem 1.',1,ARRAY[]::TEXT[],NULL,65,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_66','Kolik celých čísel leží mezi −2 a 1 (obě meze nepočítáme)?',ARRAY['2','4','3','1']::TEXT[],0,'Celá čísla od −1 do 0, celkem 2.',2,ARRAY[]::TEXT[],NULL,66,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_67','Kolik je 32 + 8?',ARRAY['24','30','50','40']::TEXT[],3,'32 + 8 = 40.',2,ARRAY[]::TEXT[],NULL,67,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_68','Kolik zápasů odehraje 4 týmů, když každý hraje s každým jednou?',ARRAY['10','2','12','6']::TEXT[],3,'4 · 3 : 2 = 6.',2,ARRAY[]::TEXT[],NULL,68,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_69','Kolik celých čísel leží mezi −3 a −1 (obě meze nepočítáme)?',ARRAY['3','2','1','0']::TEXT[],2,'Celá čísla od −2 do −2, celkem 1.',2,ARRAY[]::TEXT[],NULL,69,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_70','Kolik celých čísel leží mezi −4 a 0 (obě meze nepočítáme)?',ARRAY['3','2','4','5']::TEXT[],0,'Celá čísla od −3 do −1, celkem 3.',3,ARRAY[]::TEXT[],NULL,70,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_71','Kolik je 50 + 4?',ARRAY['46','54','44','64']::TEXT[],1,'50 + 4 = 54.',3,ARRAY[]::TEXT[],NULL,71,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_72','Kolik dvouciferných kódů lze sestavit z 5 číslic, když se číslice mohou opakovat?',ARRAY['35','25','20','30']::TEXT[],1,'5 · 5 = 25.',3,ARRAY[]::TEXT[],NULL,72,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_73','Kolik celých čísel leží mezi −1 a 4 (obě meze nepočítáme)?',ARRAY['3','4','5','6']::TEXT[],1,'Celá čísla od 0 do 3, celkem 4.',3,ARRAY[]::TEXT[],NULL,73,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_74','Kolik celých čísel leží mezi 2 a 6 (obě meze nepočítáme)?',ARRAY['2','3','5','4']::TEXT[],1,'Celá čísla od 3 do 5, celkem 3.',4,ARRAY[]::TEXT[],NULL,74,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_75','Kolik je 35 − 29?',ARRAY['64','16','7','6']::TEXT[],3,'35 − 29 = 6.',4,ARRAY[]::TEXT[],NULL,75,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_76','Kolika způsoby lze seřadit 6 různých knih do řady?',ARRAY['714','120','4 320','720']::TEXT[],3,'6! = 720.',4,ARRAY[]::TEXT[],NULL,76,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_77','Kolik celých čísel leží mezi 5 a 9 (obě meze nepočítáme)?',ARRAY['3','5','2','4']::TEXT[],0,'Celá čísla od 6 do 8, celkem 3.',4,ARRAY[]::TEXT[],NULL,77,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_78','Kolik celých čísel leží mezi −1 a 3 (obě meze nepočítáme)?',ARRAY['3','4','2','5']::TEXT[],0,'Celá čísla od 0 do 2, celkem 3.',5,ARRAY[]::TEXT[],NULL,78,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_79','Kolik je 37 − 35?',ARRAY['12','3','72','2']::TEXT[],3,'37 − 35 = 2.',5,ARRAY[]::TEXT[],NULL,79,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_80','Kolik zápasů odehraje 7 týmů, když každý hraje s každým jednou?',ARRAY['21','28','14','42']::TEXT[],0,'7 · 6 : 2 = 21.',5,ARRAY[]::TEXT[],NULL,80,'c_mat-logicke-ulohy',NULL,NOW()),
+('q_mat-logicke-ulohy_81','Kolik je 42 − 14?',ARRAY['28','56','38','18']::TEXT[],0,'42 − 14 = 28.',5,ARRAY[]::TEXT[],NULL,81,'c_mat-logicke-ulohy',NULL,NOW())
 ON CONFLICT ("id") DO NOTHING;
 
