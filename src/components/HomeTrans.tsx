@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Critter, type CritterKind } from "@/components/HomePixelArt";
+import type { CritterKind } from "@/components/HomePixelArt";
 import { Sprite } from "@/components/HomePixelScene";
 import { HangIcon } from "@/components/HangDecor";
 import { HomeCountUp } from "@/components/HomeCountUp";
@@ -9,9 +9,8 @@ import { HomeTransLandscape } from "@/components/HomeTransLandscape";
 import type { HomeTransText } from "@/i18n/home-trans";
 
 // Herní přechod mezi sekcemi úvodní stránky („level“):
-// level banner s ukazatelem postupu, brána, která se při doscrollování rozjede, paralaxní hory,
-// dither nahoře i dole, ticker, tip dne, počítadlo, kulisy, postavičky s bublinou a mince ke sbírání.
-// Při vstupu do pohledu se brána rozjede, přechod krátce poskočí a blikne (jen když je pohyb povolený).
+// Schválená ilustrace ve dvou pásech, živé překlady, ticker, počítadlo a mince ke sbírání.
+// Animace běží jen poblíž obrazovky; bez scroll listenerů a animační smyčky.
 // Mince a zvuk sdílí stav s HomeCoinHud přes localStorage a událost „hp-store“.
 
 type Icon = "star" | "check" | "bulb" | "flag" | "bolt" | "search" | "pulse";
@@ -20,12 +19,6 @@ export type TransCritter = { kind: CritterKind; dur: number; delay: number; left
 
 const COLORS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
 const COIN = [".yyy.", "yyhyy", "yhyyy", "yyyyy", ".yyy."];
-const SCENERY: Record<Scenery, { rows: string[]; pal: Record<string, string> }> = {
-  lamp: { rows: [".yyy.", ".yyy.", "..p..", "..p..", "..p..", "..p..", ".ppp."], pal: { y: "#ffd86b", p: "#2a2a3a" } },
-  chest: { rows: ["bbbbbbb", "bwwwwwb", "bbbybbb", "bwwywwb", "bwwwwwb", "bbbbbbb"], pal: { b: "#4a2f1a", w: "#a8693a", y: "#ffd86b" } },
-  sign: { rows: ["wwwwwww", "wkkkkkw", "wwwwwww", "...p...", "...p...", "...p..."], pal: { w: "#c98a4b", k: "#6b4226", p: "#6b4226" } },
-  crystal: { rows: ["..h..", ".hcc.", "hhccd", "hccdd", ".cdd."], pal: { h: "#c9f2ff", c: "#5ab8ff", d: "#2f6fbf" } },
-};
 
 function motionOff() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-motion") === "off";
@@ -89,15 +82,6 @@ export function blip(kind: "coin" | "hello" | "level") {
   }
 }
 
-function ridge(seed: number, base: number, amp: number) {
-  let d = `M0 64V${base}`;
-  let y = base;
-  for (let x = 0; x < 480; x += 8) {
-    y = base + Math.round(Math.sin(x * 0.03 + seed) * amp + Math.sin(x * 0.011 + seed * 2) * amp * 0.6);
-    d += `H${x}V${y}`;
-  }
-  return `${d}H480V64Z`;
-}
 
 export function HomeTrans({
   level,
@@ -105,8 +89,6 @@ export function HomeTrans({
   fill,
   label,
   icons,
-  critters,
-  scenery,
   stat,
   ticker,
   t,
@@ -128,12 +110,11 @@ export function HomeTrans({
   const tip = t.tips[(day + level) % t.tips.length];
   const [taken, setTaken] = useState<boolean[]>([false, false, false]);
 
-  // brána a paralaxa (paralaxa počítá obdélník jen pro přechody poblíž obrazovky)
+  // Vstupní animace a pozastavení dekorací mimo obrazovku.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const still = motionOff();
-    let near = false;
 
     const io = new IntersectionObserver(
       ([e]) => {
@@ -148,32 +129,15 @@ export function HomeTrans({
 
     const nearIo = new IntersectionObserver(
       ([e]) => {
-        near = e.isIntersecting;
-        el.classList.toggle("is-near", near);
+        el.classList.toggle("is-near", e.isIntersecting);
       },
       { rootMargin: "220px 0px" },
     );
     nearIo.observe(el);
 
-    let raf = 0;
-    const onScroll = () => {
-      if (!near || raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r = el.getBoundingClientRect();
-        const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        el.style.setProperty("--p", Math.max(-1, Math.min(1, p)).toFixed(3));
-      });
-    };
-    if (!still) {
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    }
     return () => {
       io.disconnect();
       nearIo.disconnect();
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -184,7 +148,8 @@ export function HomeTrans({
     write("hp-coins", String(readNum("hp-coins") + 1));
   }
 
-  const coinX = [18 + level * 7, 48 + level * 3, 78 - level * 4];
+  // Centers of the three coins in the original 2172px artwork.
+  const coinX = [54.83, 66.02, 68.74];
 
   return (
     <div
@@ -239,46 +204,27 @@ export function HomeTrans({
         </div>
       </div>
 
-      <div className="hp-trans-scene" aria-hidden>
-        <HomeTransLandscape foreground />
-        <svg className="hp-trans-far" viewBox="0 0 480 64" preserveAspectRatio="none" shapeRendering="crispEdges">
-          <path d={ridge(level, 30, 8)} fill="rgba(255,255,255,0.06)" />
-        </svg>
-        <svg className="hp-trans-mid" viewBox="0 0 480 64" preserveAspectRatio="none" shapeRendering="crispEdges">
-          <path d={ridge(level * 3 + 1, 42, 5)} fill="rgba(0,0,0,0.25)" />
-        </svg>
-        <svg className="hp-trans-life" viewBox="0 0 480 64" preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges">
-          {scenery.map((s, i) => {
-            const sp = SCENERY[s.kind];
-            return (
-              <g key={i} transform={`translate(${s.x} ${53 - sp.rows.length * 2}) scale(2)`} className={s.kind === "lamp" ? "hp-trans-glow" : undefined}>
-                <Sprite rows={sp.rows} pal={sp.pal} x={0} y={0} />
-              </g>
-            );
-          })}
-          {critters.map((c, i) => (
-            <Critter key={i} kind={c.kind} y={53} dur={c.dur} delay={c.delay} left={c.left} />
+      <div className="hp-trans-scene">
+        <div className="hp-trans-art-stage">
+          <HomeTransLandscape foreground />
+          {coinX.map((x, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`hp-coin hp-art-coin${taken[i] ? " is-taken" : ""}`}
+              style={{ left: `${x}%`, ["--i" as string]: i }}
+              aria-label={t.coinPick}
+              disabled={taken[i]}
+              tabIndex={taken[i] ? -1 : 0}
+              onClick={() => take(i)}
+            >
+              <span className="hp-art-coin-check" aria-hidden>✓</span>
+            </button>
           ))}
-        </svg>
-        <span className="hp-trans-bubble">{t.hello}</span>
+          <span className="hp-trans-lantern" aria-hidden />
+          <span className="hp-trans-bubble" aria-hidden>{t.hello}</span>
+        </div>
       </div>
-
-      {coinX.map((x, i) => (
-        <button
-          key={i}
-          type="button"
-          className={`hp-coin${taken[i] ? " is-taken" : ""}`}
-          style={{ left: `${x}%`, ["--i" as string]: i }}
-          aria-label={t.coinPick}
-          disabled={taken[i]}
-          tabIndex={taken[i] ? -1 : 0}
-          onClick={() => take(i)}
-        >
-          <svg viewBox="0 0 5 5" shapeRendering="crispEdges" aria-hidden>
-            <Sprite rows={COIN} pal={{ y: "#ffc933", h: "#fff3b0" }} x={0} y={0} />
-          </svg>
-        </button>
-      ))}
 
       <span className="hp-gate hp-gate-l" aria-hidden />
       <span className="hp-gate hp-gate-r" aria-hidden />
