@@ -1,6 +1,6 @@
-# Vzdělávací platforma
+# Učíme se hrou
 
-Základ webu pro online kurzy s uživatelskými účty, postaveno na Next.js.
+Kurzy, kvízy a hry pro základní a střední školy včetně přípravy na přijímačky a maturitu. Součástí webu jsou živé hry s kódem a nástroje pro zadávání úkolů třídám.
 
 ## Tech stack
 
@@ -12,18 +12,22 @@ Základ webu pro online kurzy s uživatelskými účty, postaveno na Next.js.
 ## Struktura
 
 ```
-prisma/schema.prisma          # datový model (42 modelů)
+prisma/schema.prisma          # datový model PostgreSQL
 prisma/migrations/            # migrace (0_init = výchozí stav, viz „Databáze“)
 prisma/sql/                   # ruční SQL skripty (obsah kurzů, jednorázové úpravy)
 src/proxy.ts                  # přesměrování na jazykovou verzi (/ → /cs)
 src/i18n/                     # texty v 8 jazycích (cs, en, de, ru, uk, ja, es, fr)
 src/lib/                      # logika (auth, prisma, hry, obchod …) + testy *.test.ts
-src/app/[locale]/             # stránky, např. kurzy/, prihlaseni/, registrace/, ucitele/, tymy/
+src/app/[locale]/             # jazykové verze stránek (např. /cs/kurzy)
 src/app/api/                  # API (registrace, kontakt, týmy, obchod, cron …)
 worker.ts                     # vstup Cloudflare workeru: http→https, www→bez www, plánovač
 public/_headers               # cache a bezpečnostní hlavičky statických souborů
 docs/                         # návrhy a podklady (3D modely, Blender, ekonomika, UI knihovny)
 ```
+
+Stránky mají předponu jazyka: `/cs/kurzy`, `/cs/ucitele`, `/cs/zaci`, `/cs/tymy`,
+`/cs/prihlaseni`, `/cs/registrace`. API předponu nemá: například `/api/registrace`,
+`/api/kontakt` nebo `/api/cron/pripominky`.
 
 ## Lokální vývoj
 
@@ -33,7 +37,7 @@ Node 22 (viz `.nvmrc`).
    (vygeneruješ pomocí `openssl rand -base64 32`).
 2. Nainstaluj závislosti:
    ```bash
-   npm install
+   npm ci
    ```
 3. Vytvoř databázové tabulky podle schématu:
    ```bash
@@ -52,19 +56,25 @@ npm run typecheck   # next typegen + tsc
 npm test            # všechny src/**/*.test.ts
 ```
 
-GitHub Actions (`.github/workflows/check.yml`) je spouští na každý pull request; nasazení
-(`deploy.yml`) proběhne jen tehdy, když kontroly projdou.
+GitHub Actions (`.github/workflows/check.yml`) spouští stejné kontroly u pull requestů
+a při pushi do větví mimo `main`. Produkční workflow (`deploy.yml`) běží po pushi do
+`main` nebo po ručním spuštění. Nejdřív volá stejnou sadu kontrol; pokud některá selže,
+nasazení se nespustí.
 
-### Proměnné a secrety
+### Proměnné prostředí a tajné klíče
 
 | Název | Kde | K čemu |
 |---|---|---|
 | `DATABASE_URL` | `.env` (lokálně) | PostgreSQL pro Prisma |
 | `AUTH_SECRET` | `.env`, `wrangler secret put` | podpis přihlášení (Auth.js) |
 | `TURNSTILE_SECRET_KEY` | `.env`, `wrangler secret put` | ověření „nejsem robot“ u registrace a kontaktu. **V produkci povinné** – bez něj se registrace a kontakt odmítnou. |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | `.env` | veřejný klíč Turnstile (výchozí je produkční) |
-| `CRON_SECRET` | `wrangler secret put` | autorizace plánovače e-mailových připomínek |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | prostředí při sestavení (lokálně `.env`) | veřejný klíč widgetu Turnstile; bez této proměnné se použije výchozí produkční klíč |
+| `CRON_SECRET` | `.env` pro lokální ověření, `wrangler secret put` v produkci | sdílený tajný klíč pro plánovač a endpoint `/api/cron/pripominky`; bez něj endpoint požadavek odmítne |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | GitHub secrets | nasazení z GitHub Actions |
+
+Turnstile se používá u registrace a kontaktního formuláře. Pro lokální test ověření nastav
+veřejný a odpovídající tajný testovací klíč. Ve vývojovém režimu bez tajného klíče
+server kontrolu přeskočí; v produkci bez klíče požadavek odmítne. Tajné klíče nepatří do Gitu.
 
 ### Plný přístup (správci)
 
@@ -92,9 +102,11 @@ Aplikace běží na Cloudflare Workers přes OpenNext (`@opennextjs/cloudflare`)
    npx wrangler hyperdrive create ucimesehrou --connection-string="postgresql://USER:PASS@HOST:5432/DB"
    ```
    Vlož `id` do `wrangler.jsonc` (pole `hyperdrive[0].id`).
-2. Nastav secret pro přihlašování (NextAuth):
+2. Nastav tajné klíče pro přihlašování, Turnstile a plánované e-mailové připomínky:
    ```bash
    npx wrangler secret put AUTH_SECRET
+   npx wrangler secret put TURNSTILE_SECRET_KEY
+   npx wrangler secret put CRON_SECRET
    ```
 3. Zóna `ucimesehrou.org` musí být přidána do účtu Cloudflare. Vlastní domény (`ucimesehrou.org` i `www.ucimesehrou.org`)
    se nastavují v `routes` ve `wrangler.jsonc`; DNS záznam pro `www` vytvoří Cloudflare při nasazení.
@@ -125,7 +137,7 @@ Lokálně se Prisma připojuje přes `DATABASE_URL` z `.env`. Na Workers se pou�
 
 ## Hrát společně (živé hry)
 
-Stránka `/hrat-spolecne`: kdokoliv založí hru (kvíz, závod nebo zlatá horečka), ostatní se připojí kódem. Stav se čte pollingem (~1 s), takže stačí Next.js a Postgres.
+Stránka `/cs/hrat-spolecne`: hru z kurzu lze založit na `/cs/hrat-spolecne/nova`; vlastní sady vyžadují přihlášení. Ostatní se připojí kódem, jako hosté jen s přezdívkou. Stav hry se pravidelně načítá z API.
 
 - Před nasazením jednou spusť `prisma/sql/live-games.sql` v databázi (nové tabulky `QuestionSet`, `LiveRoom`, `LivePlayer`, `LiveAnswer`).
 - Oznámení Ekonomiky (založení firmy, předehnání v žebříčku): jednou spusť `prisma/sql/economy-feed.sql` (nová tabulka `EconomyEvent`).
@@ -147,7 +159,7 @@ logika `src/lib/idle/challenge.ts`, testy v `challenge.test.ts`). Stav je v `Idl
 
 ## Kontakt
 
-Stránka `/kontakt` (odkaz v menu Nastavení, v patičce a u výběru školy): formulář s kategoriemi Podpora (chyba v učivu, chyba ve stránce, chyba s účtem), Partnerství (partnerská škola, influenceři, učebnice pro materiály) a Přidání školy. Odkaz `/kontakt?tema=add-school` (nebo jiné id tématu či kategorie) formulář rovnou předvyplní.
+Stránka `/cs/kontakt` (odkaz v menu Nastavení, v patičce a u výběru školy): formulář s kategoriemi Podpora (chyba v učivu, chyba ve stránce, chyba s účtem), Partnerství (partnerská škola, influenceři, učebnice pro materiály) a Přidání školy. Odkaz `/cs/kontakt?tema=add-school` (nebo jiné ID tématu či kategorie) formulář rovnou předvyplní.
 
 - Před nasazením jednou spusť `prisma/sql/contact.sql` v databázi (nová tabulka `ContactMessage`).
 - Zprávy se ukládají do `ContactMessage` (stav `new`), čtou se zatím přímo v databázi (např. `npm run db:studio`).
@@ -156,7 +168,7 @@ Stránka `/kontakt` (odkaz v menu Nastavení, v patičce a u výběru školy): f
 
 ## Craftování
 
-Záložka **Craftování** v profilu (`/profil#craftovani`): Bonusy, Avatary, Doplňky a Materiály.
+Záložka **Craftování** v profilu (`/cs/profil#craftovani`): Bonusy, Avatary, Doplňky a Materiály.
 
 - 24 materiálů: 6 světů (obecné, vesmír, moře, les, hrad, kouzla) × 4 vzácnosti (běžný, neobvyklý, vzácný, epický). Věc se vyrábí jen z materiálů svého světa, bonusy z obecných.
 - Materiály se získávají učením (každých 10 XP, kromě kola štěstí; světové padají do zvoleného světa), za vybrané odměny ve stálých hrách, nákupem za body (jen běžné a neobvyklé, 10 denně) a zušlechtěním 3 → 1.

@@ -1,4 +1,5 @@
 import { withFallbacks } from "./config";
+import { homeSubtitle } from "./home-intro";
 import type { Locale } from "./config";
 import type { CategorySlug, LanguageCode } from "@/lib/taxonomy";
 
@@ -138,8 +139,7 @@ const cs: Dictionary = {
     badge: "Nová platforma pro přípravu",
     titleLine1: "Připrav se na",
     titleLine2: "základku, střední, přijímačky i maturitu",
-    subtitle:
-      "Procvičuj učivo od 1. třídy po maturitu, za každou lekci sbírej body a sleduj, jak se zlepšuješ.",
+    subtitle: homeSubtitle.cs,
     browseCourses: "Prohlédnout kurzy",
     createAccount: "Vytvořit účet",
     pickSection: "Vyber si svou sekci",
@@ -284,8 +284,7 @@ const en: Dictionary = {
     badge: "A new way to prep",
     titleLine1: "Get ready for",
     titleLine2: "primary school, high school, entrance exams and finals",
-    subtitle:
-      "Practise everything from grade 1 to the school-leaving exam, earn points for every lesson and see how you improve.",
+    subtitle: homeSubtitle.en,
     browseCourses: "Browse courses",
     createAccount: "Create an account",
     pickSection: "Pick your section",
@@ -430,8 +429,7 @@ const de: Dictionary = {
     badge: "Eine neue Plattform zum Lernen",
     titleLine1: "Bereite dich vor auf",
     titleLine2: "Grundschule, Mittelschule, Aufnahmeprüfungen und Abitur",
-    subtitle:
-      "Übe den Stoff von der 1. Klasse bis zum Abitur, sammle Punkte für jede Lektion und sieh, wie du besser wirst.",
+    subtitle: homeSubtitle.de,
     browseCourses: "Kurse ansehen",
     createAccount: "Konto erstellen",
     pickSection: "Wähle deinen Bereich",
@@ -576,8 +574,7 @@ const ru: Dictionary = {
     badge: "Новая платформа для подготовки",
     titleLine1: "Готовься к",
     titleLine2: "начальной, средней школе, вступительным экзаменам и выпускным",
-    subtitle:
-      "Занимайся от 1 класса до выпускных экзаменов, получай баллы за каждый урок и следи, как растут твои успехи.",
+    subtitle: homeSubtitle.ru,
     browseCourses: "Посмотреть курсы",
     createAccount: "Создать аккаунт",
     pickSection: "Выбери свой раздел",
@@ -717,8 +714,7 @@ const uk: Dictionary = {
     badge: "Новий спосіб підготовки",
     titleLine1: "Готуйся до",
     titleLine2: "початкової школи, середньої школи, вступних іспитів і випускних",
-    subtitle:
-      "Тренуйся від 1 класу до випускних іспитів, отримуй бали за кожен урок і стеж, як покращуєшся.",
+    subtitle: homeSubtitle.uk,
     browseCourses: "Переглянути курси",
     createAccount: "Створити обліковий запис",
     pickSection: "Обери розділ",
@@ -841,8 +837,7 @@ const ja: Dictionary = {
     badge: "新しい学習のかたち",
     titleLine1: "いまから準備しよう",
     titleLine2: "小学校〜卒業試験",
-    subtitle:
-      "小学1年生から高校卒業試験まで練習でき、レッスンごとにポイントがたまり、上達を確認できます。",
+    subtitle: homeSubtitle.ja,
     browseCourses: "コースを見る",
     createAccount: "アカウントを作成",
     pickSection: "分野を選ぶ",
@@ -965,8 +960,7 @@ const es: Dictionary = {
     badge: "Una nueva forma de prepararte",
     titleLine1: "Prepárate para",
     titleLine2: "primaria, secundaria, pruebas de acceso y exámenes finales",
-    subtitle:
-      "Practica desde 1.º de primaria hasta el examen final, gana puntos en cada lección y mira cómo mejoras.",
+    subtitle: homeSubtitle.es,
     browseCourses: "Ver cursos",
     createAccount: "Crear una cuenta",
     pickSection: "Elige tu sección",
@@ -1089,8 +1083,7 @@ const fr: Dictionary = {
     badge: "Une nouvelle façon de se préparer",
     titleLine1: "Prépare-toi pour",
     titleLine2: "le primaire, le secondaire, les concours d'entrée et les examens finaux",
-    subtitle:
-      "Entraîne-toi du CP jusqu'au bac, gagne des points à chaque leçon et vois tes progrès.",
+    subtitle: homeSubtitle.fr,
     browseCourses: "Voir les cours",
     createAccount: "Créer un compte",
     pickSection: "Choisis ta section",

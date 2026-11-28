@@ -1,24 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ResultsPreview } from "@/components/ResultsPreview";
 import { FaqItem } from "@/components/FaqItem";
-import { getHomeAudienceText } from "@/i18n/home-teachers";
 import LiveCardItem from "@/components/LiveCardItem";
 import TeacherArt, { type TeacherArtKind } from "@/components/TeacherArt";
 import { TeacherCta } from "@/components/TeacherCta";
 import { getAudiencePagesText } from "@/i18n/audience";
+import { getTeacherIntro } from "@/i18n/teacher-intro";
 import { isLocale, type Locale } from "@/i18n/config";
 import { staticPageMetadata } from "@/lib/seo";
 
 export const generateMetadata = staticPageMetadata("/ucitele");
-
-// Ilustrační data pro ukázku přehledu (nejsou to živá data, jména jsou jen příklad).
-const sample = [
-  { who: "Adam", pct: 100 },
-  { who: "Bára", pct: 80 },
-  { who: "Cyril", pct: 45 },
-  { who: "Dana", pct: 20 },
-];
 
 const ACCENTS = ["#ffd24d", "#ff8a6b", "#7cc4ff", "#6ee7b7", "#c4b5fd"];
 const STEP_ART: TeacherArtKind[] = ["class", "assign", "chart"];
@@ -29,6 +21,11 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getAudiencePagesText(locale as Locale).teachers;
+  const intro = getTeacherIntro(locale);
+  const screenshots = [
+    { src: "/home/ucitele-nova-hra.webp", width: 896, height: 406, caption: intro.setup },
+    { src: "/home/ucitele-kod-hry.webp", width: 1080, height: 287, caption: intro.join },
+  ];
   const heading = { fontFamily: "var(--font-heading)" };
 
   return (
@@ -38,11 +35,14 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         <div className="mx-auto max-w-4xl px-4 pb-20 pt-14 text-center sm:px-6 sm:pt-20">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[var(--accent-green)]">{t.nav}</p>
           <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl" style={heading}>
-            {t.title}
+            {intro.title}
           </h1>
-          <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{t.subtitle}</p>
+          <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{intro.subtitle}</p>
           <div className="flex flex-col items-center gap-2">
-            <TeacherCta locale={locale as Locale} className="btn-bouncy btn-cta btn-primary btn-lg">
+            <Link href={`/${locale}/hrat-spolecne/nova`} className="btn-bouncy btn-cta btn-primary btn-lg">
+              {intro.quiz}
+            </Link>
+            <TeacherCta locale={locale as Locale} className="btn-bouncy btn-secondary">
               {t.cta}
             </TeacherCta>
             <p className="text-sm text-[var(--muted)]">{t.ctaHint}</p>
@@ -98,10 +98,22 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
           ))}
         </ul>
 
-        {/* Ilustrační ukázka přehledu výsledků (není to živá data) */}
         <section className="mb-12">
-          <ResultsPreview title={t.previewTitle} due={t.previewDue} badge={t.previewBadge} doneLabel={getHomeAudienceText(locale as Locale).teachers.previewDone} rows={sample} />
-          <p className="mt-2 text-xs text-[var(--muted)]">{t.previewCaption}</p>
+          <h2 className="mb-5 text-xl font-bold sm:text-2xl" style={heading}>{intro.screenshots}</h2>
+          <div className="grid items-start gap-6 sm:grid-cols-2">
+            {screenshots.map(({ caption, ...image }) => (
+              <figure key={image.src}>
+                <Image {...image} alt="" sizes="(min-width: 896px) 420px, (min-width: 640px) 50vw, 100vw" className="h-auto w-full rounded-xl" />
+                <figcaption className="mt-2 text-sm text-[var(--muted)]">{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.costsTitle}</h2>
+          <p className="mb-2 text-[var(--muted)]">{intro.free}</p>
+          <p className="text-[var(--muted)]">{intro.paid}</p>
         </section>
 
         <section className="mb-12">
@@ -130,6 +142,12 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
               <FaqItem key={item.q} q={item.q} a={item.a} />
             ))}
           </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.operatorTitle}</h2>
+          <p className="mb-3 text-[var(--muted)]">{intro.operator}</p>
+          <Link href={`/${locale}/kontakt`} className="font-semibold text-[var(--accent-green)] hover:underline">{intro.contact}</Link>
         </section>
 
         {/* Závěrečný CTA pás */}

@@ -179,7 +179,7 @@ const cs: ChallengeText = {
   tier: { bronze: "Bronz", silver: "Stříbro", gold: "Zlato" },
   tierReward: "{points} bodů a {xp} XP",
   lastWeek: "Minulý týden: skóre {n}",
-  lastWeekRank: "Skončil/a jsi {n}. v partě",
+  lastWeekRank: "Tvoje umístění v partě: {n}. místo",
   claim: "Vyzvednout",
   claimed: "Vyzvednuto",
   partyTitle: "Parta",

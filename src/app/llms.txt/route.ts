@@ -8,11 +8,11 @@ export const dynamic = "force-static";
 export function GET() {
   const body = `# ${SITE_NAME}
 
-> ${SITE_NAME} (${SITE_URL}) je česká online vzdělávací platforma pro žáky 1. až 9. třídy základní školy, ale i pro přípravu na přijímačky na střední školy a maturitu. Učení je hra: za správné odpovědi se získávají body, odemykají se vylepšení a postupuje se na vyšší úrovně. Ke každé odpovědi je vysvětlení.
+> ${SITE_NAME} (${SITE_URL}) je český vzdělávací web pro žáky základních a středních škol. Nabízí také přípravu na přijímačky a maturitu. Učení je hra: za správné odpovědi se získávají body, odemykají se vylepšení a postupuje se na vyšší úrovně. Ke každé odpovědi je vysvětlení.
 
 ## Co web nabízí
 
-- Kurzy a testy pro hlavní předměty od 1. do 9. třídy, každý kurz má pět úrovní obtížnosti.
+- Kurzy a testy pro základní a střední školy s pěti úrovněmi obtížnosti.
 - Přípravu na přijímací zkoušky na střední školy (například matematika, čeština, angličtina) a na maturitu.
 - Denní kvíz a opakování látky.
 - Hry: Stálé hry, únikovky, Scratch a společné hraní pro více hráčů.
@@ -26,7 +26,7 @@ export function GET() {
 
 ## Pro koho
 
-- Žáci 1. až 9. třídy základní školy a studenti připravující se na přijímačky a maturitu.
+- Žáci základních a středních škol včetně těch, kdo se připravují na přijímačky nebo maturitu.
 - Rodiče, kteří chtějí sledovat pokrok svého dítěte.
 - Učitelé, kteří chtějí zadávat úkoly a sledovat výsledky třídy.
 

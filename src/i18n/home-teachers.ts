@@ -1,4 +1,4 @@
-import type { Locale } from "./config";
+import { withFallbacks, type Locale } from "./config";
 
 // Texty pro dvě cesty v hero sekci (žák / učitel) a sekci „Pro učitele“ na úvodní stránce.
 export type HomeAudienceText = {
@@ -21,8 +21,8 @@ export type HomeAudienceText = {
 };
 
 const cs: HomeAudienceText = {
-  playCta: "Jsem žák: začni hrát",
-  teacherCta: "Jsem učitel: založ třídu",
+  playCta: "Začít hrát",
+  teacherCta: "Založit třídu",
   teacherHint: "Pro učitele zdarma, bez reklam.",
   accountLink: "Vytvořit účet",
   teachers: {
@@ -212,7 +212,7 @@ const fr: HomeAudienceText = {
   },
 };
 
-const all: Record<Locale, HomeAudienceText> = { cs, en, de, ru, uk, ja, es, fr };
+const all: Record<Locale, HomeAudienceText> = { ...withFallbacks({ cs, en, de, ru }), uk, ja, es, fr };
 
 export function getHomeAudienceText(locale: Locale): HomeAudienceText {
   return all[locale];

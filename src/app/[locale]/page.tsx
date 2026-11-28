@@ -25,6 +25,7 @@ import { HomeFx } from "@/components/HomeFx";
 import { HomeMarquee } from "@/components/HomeMarquee";
 import { getHomeHeroText } from "@/i18n/home-hero";
 import { getHomeText } from "@/i18n/home";
+import { getHomeSubjectsHint } from "@/i18n/home-intro";
 import { getHomeAudienceText } from "@/i18n/home-teachers";
 import { getAudiencePagesText } from "@/i18n/audience";
 import { getSubjectText } from "@/i18n/subjects";
@@ -107,7 +108,7 @@ export default async function Home({
         name: SITE_NAME,
         url: SITE_URL,
         inLanguage: locale,
-        description: h.about.lead,
+        description: dict.home.subtitle,
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
@@ -117,8 +118,8 @@ export default async function Home({
         applicationCategory: "EducationalApplication",
         operatingSystem: "Any",
         inLanguage: locale,
-        description: h.about.lead,
-        educationalLevel: "Grades 1–9, entrance exams, final exams",
+        description: dict.home.subtitle,
+        educationalLevel: ["primary education", "secondary education"],
         audience: [
           { "@type": "EducationalAudience", educationalRole: "student" },
           { "@type": "EducationalAudience", educationalRole: "parent" },
@@ -229,7 +230,7 @@ export default async function Home({
                   {h.subjectsTitle}
                 </h2>
               </div>
-              <p className="mt-1 max-w-xl text-sm text-[var(--muted)]">{h.subjectsHint}</p>
+              <p className="mt-1 max-w-xl text-sm text-[var(--muted)]">{getHomeSubjectsHint(locale, SUBJECTS.length)}</p>
             </div>
             <Link
               href={`/${locale}/kurzy/zakladni`}

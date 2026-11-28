@@ -225,7 +225,7 @@ const cs: LiveText = {
     streakHint: "Čím delší série správných odpovědí, tím víc bodů. Chyba sérii přeruší.",
     gold: "Zlato",
     chestTitle: "Vyber si truhlu",
-    youGot: "Získal jsi {n} zlata!",
+    youGot: "Tvoje odměna: {n} zlata!",
     stolen: "Ukradl jsi {n} zlata hráči {name}!",
     lost: "Past! Přišel jsi o {n} zlata.",
     nobodyToSteal: "Nebylo koho okrást.",
@@ -237,7 +237,7 @@ const cs: LiveText = {
   end: {
     title: "Konec hry",
     winner: "Vítěz",
-    yourPlace: "Skončil jsi {n}.",
+    yourPlace: "Tvoje umístění: {n}. místo",
     playAgain: "Zahrát znovu",
     newGame: "Nová hra",
     score: "body",
