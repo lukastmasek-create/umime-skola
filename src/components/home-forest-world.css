@@ -1,0 +1,142 @@
+/* One continuous illustrated world, scoped to the homepage only. */
+.space-page.home-px {
+  position: relative;
+  isolation: isolate;
+  background: #081b30;
+  --hp-panel: #102940;
+  --hp-panel-2: #153449;
+  --hp-deep: #071b2e;
+}
+.home-px .hp-home-forest {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(#111b39, #0b2a3d 45%, #071d2d);
+}
+.home-px .hp-home-forest svg {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.hp-home-forest-sky {
+  top: 0;
+  height: 48%;
+  -webkit-mask-image: linear-gradient(#000 65%, transparent);
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+.hp-home-forest-middle {
+  top: 26%;
+  height: 49%;
+  opacity: .84;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 68%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 68%, transparent);
+}
+.hp-home-forest-near {
+  bottom: 0;
+  height: 48%;
+  opacity: .85;
+  -webkit-mask-image: linear-gradient(transparent, #000 35%);
+  mask-image: linear-gradient(transparent, #000 35%);
+}
+.hp-home-forest-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#06122830, #06122855 46%, #06122838);
+}
+.space-page.home-px :is(.zone, .gradient-hero) {
+  background: transparent !important;
+  background-image: none !important;
+}
+.space-page.home-px .lobby-panel {
+  background: #081b2ee8 !important;
+  background-image: linear-gradient(#ffffff04 2px, transparent 2px), linear-gradient(90deg, #ffffff04 2px, transparent 2px) !important;
+}
+.space-page.home-px .hp-trans-cinematic {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin-top: 0;
+}
+.home-px .hp-trans-cinematic .hp-trans-scene { background: transparent; }
+.home-px .hp-trans-cinematic .hp-trans-ticker {
+  background: #071b2ec9;
+  border: 0;
+  box-shadow: inset 0 1px #b9eadb12, inset 0 -1px #b9eadb12;
+}
+/* Native path geometry: real local pivots for feet, shoulders and the tail root. */
+.hp-sprite { --stride-time: .56s; }
+.hp-sprite-cat { --stride-time: .44s; }
+.hp-run-leg, .hp-run-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: hp-native-stride var(--stride-time) steps(4, end) infinite;
+}
+.hp-run-leg-b, .hp-run-arm-b { animation-delay: calc(var(--stride-time) * -.5); }
+.hp-run-arm { animation-name: hp-native-arm; }
+.hp-run-torso { animation: hp-native-body var(--stride-time) steps(4, end) infinite; }
+.hp-run-tail {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: hp-native-tail .8s steps(5, end) infinite;
+}
+.hp-run-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hp-native-blink 4s linear infinite;
+}
+.hp-sprite-cat .hp-run-eyes { animation-delay: -1.8s; }
+.hp-run-signal { animation: hp-native-signal 1.2s steps(2, end) infinite; }
+@keyframes hp-native-stride {
+  0% { transform: rotate(-32deg); }
+  25% { transform: rotate(0deg); }
+  50% { transform: rotate(32deg); }
+  75% { transform: rotate(0deg); }
+  100% { transform: rotate(-32deg); }
+}
+@keyframes hp-native-arm {
+  0% { transform: rotate(24deg); }
+  25% { transform: rotate(0deg); }
+  50% { transform: rotate(-24deg); }
+  75% { transform: rotate(0deg); }
+  100% { transform: rotate(24deg); }
+}
+@keyframes hp-native-body {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(-2px); }
+}
+@keyframes hp-native-tail {
+  0%, 100% { transform: rotate(-28deg); }
+  50% { transform: rotate(30deg); }
+}
+@keyframes hp-native-blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  44%, 46% { transform: scaleY(.08); }
+}
+@keyframes hp-native-signal {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+.home-px .hp-trans-cinematic:not(.is-near) .hp-sprite,
+.home-px .hp-trans-cinematic:not(.is-near) .hp-sprite * { animation-play-state: paused !important; }
+@media (max-width: 640px) {
+  .home-px .hp-route-robot { animation-name: hp-native-robot-mobile; }
+  .home-px .hp-route-cat { animation-name: hp-native-cat-mobile; }
+}
+@keyframes hp-native-robot-mobile {
+  0%, 100% { transform: translateX(-680px); }
+  50% { transform: translateX(-80px); }
+}
+@keyframes hp-native-cat-mobile {
+  0%, 100% { transform: translateX(-945px); }
+  50% { transform: translateX(-405px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-px .hp-sprite, .home-px .hp-sprite * { animation: none !important; }
+}
+:root[data-motion="off"] .home-px .hp-sprite,
+:root[data-motion="off"] .home-px .hp-sprite * { animation: none !important; }

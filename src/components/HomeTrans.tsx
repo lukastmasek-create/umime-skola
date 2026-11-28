@@ -163,7 +163,6 @@ export function HomeTrans({
       style={{ ["--tf" as string]: fill, ["--scene-from" as string]: blendFrom, ["--scene-to" as string]: blendTo, ["--travel-phase" as string]: `${-level * 4}s` }}
       onPointerEnter={() => blip("hello")}
     >
-      <HomeTransLandscape />
       <span className="hp-trans-dither hp-trans-dither-top" aria-hidden />
 
       <div className="hp-trans-top">
