@@ -1,0 +1,48 @@
+// Doplňky pro zemepis-4-6: Afrika a Severní Amerika.
+module.exports = { extra: {
+  // ---------------- Afrika ----------------
+  "zem-6-afrika": [
+    [1, "Která řeka je nejdelší v Africe?", "Nil", ["Kongo", "Niger", "Zambezi"], "Nil 6650 km."],
+    [1, "Která řeka protéká Egyptem?", "Nil", ["Kongo", "Niger", "Zambezi"], "Nil protéká Egyptem."],
+    [2, "Který ostrov leží u východní Afriky?", "Madagaskar", ["Kanárské ostrovy", "Sicílie", "Sardinie"], "Madagaskar, 4. největší ostrov."],
+    [1, "Který kontinent je druhý největší?", "Afrika", ["Asie", "Severní Amerika", "Evropa"], "Afrika je po Asii druhá."],
+    [1, "Která zvířata žijí v savaně?", "lvi, žirafy a sloni", ["lední medvědi", "klokani", "tučňáci"], "Africká savana."],
+    [1, "Které moře leží na severu Afriky?", "Středozemní", ["Rudé", "Černé", "Kaspické"], "Středozemní moře."],
+    [2, "Která poušť leží na severu Afriky?", "Sahara", ["Kalahari", "Namib", "Atacama"], "Sahara, největší horká poušť."],
+    [2, "Který stát Afriky má nejvíce obyvatel?", "Nigérie", ["Egypt", "Etiopie", "Jihoafrická republika"], "Nigérie přes 200 milionů."],
+    [2, "Který stát Afriky je největší rozlohou?", "Alžírsko", ["Kongo", "Súdán", "Libye"], "Alžírsko je největší."],
+    [3, "Co je Kilimandžáro?", "nejvyšší hora Afriky", ["nejdelší řeka", "největší jezero", "poušť"], "Kilimandžáro v Tanzanii."],
+    [3, "Která řeka protéká Egyptem a Súdánem?", "Nil", ["Kongo", "Niger", "Zambezi"], "Nil, nejdelší řeka Afriky."],
+    [3, "Který biom pokrývá povodí Konga?", "tropický deštný les", ["savana", "poušť", "tundra"], "Kongo, deštný prales."],
+    [4, "Které jezero je největší v Africe?", "Viktoriino jezero", ["Tanganika", "Čadské jezero", "Turkana"], "Viktoriino jezero."],
+    [4, "Co je Sahel?", "pás suché krajiny jižně od Sahary", ["pohoří", "řeka", "jezero"], "Sahel, přechod k savaně."],
+    [4, "Který stát Afriky je známý diamanty a zlatem?", "Jihoafrická republika", ["Egypt", "Maroko", "Keňa"], "JAR, těžba zlata."],
+    [5, "Kde se nachází Viktoriiny vodopády?", "na řece Zambezi mezi Zambií a Zimbabwe", ["na Nilu", "na Kongu", "na Nigeru"], "Viktoriiny vodopády."],
+    [5, "Které pohoří leží v severozápadní Africe?", "Atlas", ["Kilimandžáro", "Drakensberg", "Ruwenzori"], "Atlas v Maroku."],
+    [5, "Který stát Afriky vyváží kakao?", "Pobřeží slonoviny a Ghana", ["Egypt", "Libye", "Alžírsko"], "Kakao z Ghany."],
+    [5, "Který stát Afriky má hlavní město Káhira?", "Egypt", ["Súdán", "Libye", "Tunisko"], "Káhira."],
+  ],
+
+  // ---------------- Severní Amerika ----------------
+  "zem-6-severni-amerika": [
+    [1, "Které hlavní město mají USA?", "Washington, D.C.", ["New York", "Los Angeles", "Chicago"], "Hlavní město USA."],
+    [1, "Který stát Severní Ameriky je největší?", "Kanada", ["USA", "Mexiko", "Kuba"], "Kanada je rozlohou největší."],
+    [2, "Která řeka protéká New Yorkem?", "Hudson", ["Mississippi", "Colorado", "Rio Grande"], "Hudson."],
+    [1, "Které země leží v Severní Americe?", "USA, Kanada a Mexiko", ["Brazílie a Argentina", "Čína a Indie", "Německo a Francie"], "Tři velké státy."],
+    [1, "Která řeka je nejdelší v USA?", "Mississippi", ["Colorado", "Hudson", "Rio Grande"], "Mississippi."],
+    [1, "Které pohoří leží na západě USA?", "Skalnaté hory", ["Appalačské pohoří", "Andy", "Alpy"], "Rocky Mountains."],
+    [2, "Který vodopád leží mezi USA a Kanadou?", "Niagarské vodopády", ["Viktoriiny", "Iguazú", "Salto Ángel"], "Niagara."],
+    [2, "Který stát USA leží na jihovýchodě a je známý plážemi?", "Florida", ["Aljaška", "Texas", "Montana"], "Florida, poloostrov."],
+    [2, "Který stát USA leží na severozápadě a hraničí s Kanadou?", "Aljaška", ["Havaj", "Texas", "Florida"], "Aljaška je nejsevernější."],
+    [3, "Ve kterém státě USA leží Grand Canyon?", "v Arizoně", ["v Texasu", "v Coloradu", "v Nevadě"], "Arizona."],
+    [3, "Která je nejvyšší hora Severní Ameriky?", "Denali (Mount McKinley)", ["Mount Whitney", "Mount Logan", "Pico de Orizaba"], "Denali na Aljašce."],
+    [3, "Co je Ottawa?", "hlavní město Kanady", ["hlavní město USA", "město v Mexiku", "řeka v Kanadě"], "Ottawa, Kanada."],
+    [4, "Který stát Střední Ameriky je nejmenší?", "Salvador", ["Guatemala", "Belize", "Honduras"], "Salvador je nejmenší."],
+    [4, "Která jezera leží na hranici USA a Kanady?", "Velká jezera", ["Viktoriino jezero", "Bajkal", "Titicaca"], "Hořejší, Michigan, Huron, Erie, Ontario."],
+    [4, "Který stát USA je největší rozlohou?", "Aljaška", ["Texas", "Kalifornie", "Montana"], "Aljaška je největší."],
+    [5, "Která řeka tvoří hranici mezi USA a Mexikem?", "Rio Grande", ["Mississippi", "Colorado", "Hudson"], "Rio Grande."],
+    [5, "Které město leží na ústí řeky Hudson?", "New York", ["Boston", "Filadelfie", "Baltimore"], "New York."],
+    [5, "Který evropský národ první osídlil východní pobřeží USA?", "Britové", ["Španělé", "Francouzi", "Nizozemci"], "Třináct kolonií."],
+    [5, "Který symbol je na kanadské vlajce?", "javorový list", ["hvězda", "lev", "orel"], "Javorový list."],
+  ],
+} };
