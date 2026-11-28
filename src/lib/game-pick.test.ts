@@ -49,9 +49,15 @@ test("nikdy nevrátí stejnou otázku dvakrát", () => {
 test("nearest-first: chybějící úroveň se bere z nejbližší obtížnosti", () => {
   const rows = [row("a", 1), row("b", 5), row("c", 4)];
   const picked = pickGameQuestions(rows, 5, 3);
+  // první musí být zvolená úroveň, druhá nejbližší (4), až pak vzdálená (1)
   assert.equal(picked[0].id, "b");
   assert.equal(picked[1].id, "c");
   assert.equal(picked[2].id, "a");
+  // a opakovaně to musí vyjít stejně
+  for (let i = 0; i < 25; i++) {
+    const again = pickGameQuestions(rows, 5, 3);
+    assert.deepEqual(again.map((q) => q.difficulty), [5, 4, 1]);
+  }
 });
 
 test("prázdný kurz vrátí prázdno", () => {

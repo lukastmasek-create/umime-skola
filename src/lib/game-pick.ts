@@ -32,15 +32,18 @@ function shuffle<T>(items: readonly T[]): T[] {
 export function pickGameQuestions(rows: readonly GameRow[], difficulty: number, size: number): GameRow[] {
   if (rows.length === 0) return [];
   const own = rows.filter((q) => q.difficulty === difficulty);
-  const rest = [...rows]
-    .filter((q) => q.difficulty !== difficulty)
-    .sort((a, b) => Math.abs(a.difficulty - difficulty) - Math.abs(b.difficulty - difficulty));
+  // zbytek po vrstvách od nejbližší obtížnosti; uvnitř vrstvy se míchá,
+  // mezi vrstvami ne – jinak by se bližší obtížnost nevyužila dřív
+  const rest: GameRow[] = [];
+  for (let d = 1; d < 5; d++) {
+    rest.push(...shuffle(rows.filter((q) => Math.abs(q.difficulty - difficulty) === d)));
+  }
 
   const picked: GameRow[] = [];
   const seen = new Set<string>();
   // `size` je strop, ale pod MIN_FOR_GAME nejdeme – jinak by kolo bylo krátké
   const want = Math.max(size, MIN_FOR_GAME);
-  for (const q of [...shuffle(own), ...shuffle(rest)]) {
+  for (const q of [...shuffle(own), ...rest]) {
     if (picked.length >= want) break;
     if (seen.has(q.id)) continue;
     seen.add(q.id);
