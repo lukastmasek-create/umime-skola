@@ -405,9 +405,10 @@ module.exports.rules = rules;
 module.exports.akuzativ = akuzativ;
 
 // doplňování slova do věty: [věta s mezerou, správné slovo, vysvětlení]
-function fillIn(list, style = 0) {
+// `extra` = další špatné možnosti (když je v seznamu málo různých odpovědí)
+function fillIn(list, style = 0, extra = []) {
   list = dedupeByPrompt(list);
-  const pool = list.map((r) => r[1]);
+  const pool = [...new Set([...list.map((r) => r[1]), ...extra])];
   const forms = [
     (r) => `Doplň slovo do věty: ${r[0]}`,
     (r) => `Které slovo patří do věty? ${r[0]}`,
@@ -418,7 +419,7 @@ function fillIn(list, style = 0) {
     pool.filter((x) => x !== r[1]),
     1 + (i % 5),
     `${r[2] || `Správně: ${r[1]}.`}`,
-    { repeat: 99 },
+    { repeat: 99, perAnswer: 99 },
   ]);
 }
 

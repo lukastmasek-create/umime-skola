@@ -40,6 +40,7 @@ function normFact(fact) {
     level: level || 3,
     expl: expl || "",
     repeat: extraOpts && extraOpts.repeat,
+    perAnswer: extraOpts && extraOpts.perAnswer,
   };
 }
 
@@ -133,8 +134,9 @@ function compose(facts, opts = {}) {
     const factKey = norm(text) + "|" + norm(item.answer);
     const baseKey = norm(item.answer);
     const factLimit = item.repeat || MAX_PER_ANSWER;
+    const answerLimit = item.perAnswer || factLimit;
     if ((answerCount.get(factKey) || 0) >= 1) return false;
-    if ((answerCount.get(baseKey) || 0) >= factLimit) return false;
+    if ((answerCount.get(baseKey) || 0) >= answerLimit) return false;
     answerCount.set(factKey, (answerCount.get(factKey) || 0) + 1);
     answerCount.set(baseKey, (answerCount.get(baseKey) || 0) + 1);
     used.add(norm(text));
