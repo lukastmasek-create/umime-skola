@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const dynamic = "force-dynamic";
 
@@ -7,8 +8,15 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const rows = await prisma.course.findMany({
-      where: { published: true, questions: { some: {} } },
-      select: { slug: true, title: true, category: true, subject: true, grade: true, _count: { select: { questions: true } } },
+      where: { published: true, questions: { some: notPlaceholderQuestion() } },
+      select: {
+        slug: true,
+        title: true,
+        category: true,
+        subject: true,
+        grade: true,
+        _count: { select: { questions: { where: notPlaceholderQuestion() } } },
+      },
       orderBy: [{ category: "asc" }, { subject: "asc" }, { grade: "asc" }, { title: "asc" }],
     });
     return NextResponse.json(

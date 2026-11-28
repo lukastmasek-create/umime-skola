@@ -15,6 +15,7 @@ import { contentPrompt } from "@/lib/pro-tools/ai-prompts";
 import { cleanSetQuestions } from "@/lib/live/logic";
 import { SUBJECTS } from "@/lib/taxonomy";
 import { isLocale } from "@/i18n/config";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +45,11 @@ async function lessonQuestions(teamId: string, courseId: string): Promise<{ titl
   const ordered = choiceOnly(topIds.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])));
   if (ordered.length < LESSON_SIZE) {
     const seen = new Set(ordered.map((q) => q.prompt));
-    const rest = await prisma.question.findMany({ where: { courseId, options: { isEmpty: false } }, select: questionSelect, take: 300 });
+    const rest = await prisma.question.findMany({
+      where: { courseId, options: { isEmpty: false }, ...notPlaceholderQuestion() },
+      select: questionSelect,
+      take: 300,
+    });
     for (const q of shuffle(choiceOnly(rest))) {
       if (ordered.length >= LESSON_SIZE) break;
       if (!seen.has(q.prompt)) ordered.push(q);
@@ -232,7 +237,11 @@ export async function POST(request: Request) {
       if (!subject) throw new LiveError("bad-subject");
       const grade = Math.floor(Number(body.grade));
       const n = Math.min(MAX_QUESTIONS, Math.max(5, Math.floor(Number(body.count)) || 15));
-      const where = { options: { isEmpty: false }, course: { published: true, subject, ...(grade >= 1 && grade <= 9 ? { grade } : {}) } };
+      const where = {
+        options: { isEmpty: false },
+        course: { published: true, subject, ...(grade >= 1 && grade <= 9 ? { grade } : {}) },
+        ...notPlaceholderQuestion(),
+      };
       const ids = await prisma.question.findMany({ where, select: { id: true }, take: 4000 });
       if (ids.length < 5) throw new LiveError("not-enough-questions", 404);
       const rows = await prisma.question.findMany({ where: { id: { in: shuffle(ids).slice(0, n * 2).map((x) => x.id) } }, select: questionSelect });

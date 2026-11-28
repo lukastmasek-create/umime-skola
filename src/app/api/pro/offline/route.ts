@@ -3,6 +3,7 @@ import { handle } from "@/lib/live/http";
 import { LiveError } from "@/lib/live/service";
 import { requireProUserId } from "@/lib/pro-server";
 import { courseHref } from "@/lib/pro-tools/server";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
           slug: true,
           category: true,
           questions: {
-            where: { options: { isEmpty: false } },
+            where: { options: { isEmpty: false }, ...notPlaceholderQuestion() },
             orderBy: { order: "asc" },
             take: MAX_QUESTIONS,
             select: { id: true, prompt: true, options: true, correctIndex: true, explanation: true },

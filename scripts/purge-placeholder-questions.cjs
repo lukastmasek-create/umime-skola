@@ -10,8 +10,9 @@
 //   DATABASE_URL=... node scripts/purge-placeholder-questions.cjs
 "use strict";
 
-// Predpony otázek o názvu kurzu (drží se v jednom místě, aby je import i audit
-// používaly stejné).
+// Predpony otázek o názvu kurzu. Stejný seznam má i aplikace
+// (src/lib/placeholder-questions.ts) – test src/lib/placeholder-questions.test.ts
+// hlídá, že se nerozejdou.
 const TITLE_PLACEHOLDER_PREFIXES = [
   "Kterému tématu se věnuje kurz",
   "Co je hlavním zaměřením kurzu",

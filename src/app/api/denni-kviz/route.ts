@@ -17,6 +17,7 @@ import {
   xpFor,
   type QuizConfig,
 } from "@/lib/daily-quiz";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 // Denní kvíz: deset otázek dne podle zvoleného předmětu a obtížnosti (stejné pro všechny se stejným výběrem).
 // Odpovědi se ověřují na serveru po jedné, za správné jdou XP a body, výsledek jde do žebříčku dne.
@@ -61,7 +62,11 @@ async function pickIds(date: string, subject: string | null, difficulty: number)
   const hit = cache.get(key);
   if (hit) return hit;
   const rows = await prisma.question.findMany({
-    where: { course: { published: true, ...(subject ? { subject: subject as never } : {}) }, answers: { isEmpty: true } },
+    where: {
+      course: { published: true, ...(subject ? { subject: subject as never } : {}) },
+      answers: { isEmpty: true },
+      ...notPlaceholderQuestion(),
+    },
     select: { id: true, difficulty: true },
     orderBy: { id: "asc" },
     take: 20000,
