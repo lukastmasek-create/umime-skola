@@ -211,6 +211,13 @@ module.exports = {
     ["Kolik komor má Parlament ČR?", "dvě", ["jednu", "tři", "čtyři"], 2, "Sněmovna a Senát."],
     ["Kdo může rozpustit Poslaneckou sněmovnu?", "prezident za podmínek Ústavy", ["premiér", "Senát", "soud"], 5, "Prezident ji může rozpustit."],
     ["Co je právo na odpor?", "Právo bránit se nedemokratické moci", ["Právo neplatit daně", "Právo demonstrovat proti všemu", "Právo na stávku"], 5, "Zakotveno v Listině."],
+    ["Kolik poslanců má Poslanecká sněmovna?", "200", ["81", "150", "435"], 3, "Sněmovna má 200 poslanců."],
+    ["Kolik senátorů má Senát ČR?", "81", ["200", "100", "50"], 3, "Senát má 81 senátorů."],
+    ["Jak dlouhé je funkční období poslance?", "4 roky", ["5 let", "6 let", "2 roky"], 3, "Poslanci se volí na 4 roky."],
+    ["Od kolika let mají občané ČR právo volit?", "18 let", ["15 let", "21 let", "16 let"], 2, "Volit se smí od 18 let."],
+    ["Jak se nazývá nejvyšší zákon státu?", "Ústava", ["vyhláška", "nařízení vlády", "zákoník práce"], 2, "Ústava stojí na vrcholu právního řádu."],
+    ["Kdo schvaluje zákony v ČR?", "Parlament", ["prezident", "vláda", "Ústavní soud"], 2, "Zákony přijímá Parlament."],
+
   ],
   "obc-media-informace": [
     ["Co je dezinformace?", "Nepravdivá informace šířená úmyslně", ["Ověřená zpráva", "Názor", "Reklama"], 3, "Dezinformace má uvést v omyl."],

@@ -187,6 +187,26 @@ INSERT INTO "Question" ("id","prompt","options","correctIndex","explanation","di
 ('q_fyz-jednotky-mereni_20','Kolik gramů je jeden kilogram?',ARRAY['10 g','1000 g','10 000 g','100 g']::TEXT[],1,'1 kg = 1000 g.',3,ARRAY[]::TEXT[],NULL,20,'c_fyz-jednotky-mereni',NULL,NOW()),
 ('q_fyz-jednotky-mereni_21','Kolik sekund je jedna hodina?',ARRAY['600 s','3600 s','360 s','60 s']::TEXT[],1,'1 h = 60 min = 3600 s.',4,ARRAY[]::TEXT[],NULL,21,'c_fyz-jednotky-mereni',NULL,NOW()),
 ('q_fyz-jednotky-mereni_22','Kolik mm je jeden metr?',ARRAY['10 000 mm','100 mm','10 mm','1000 mm']::TEXT[],3,'1 m = 1000 mm.',4,ARRAY[]::TEXT[],NULL,22,'c_fyz-jednotky-mereni',NULL,NOW()),
-('q_fyz-jednotky-mereni_23','Kolik mililitrů je jeden litr?',ARRAY['10 000 ml','10 ml','100 ml','1000 ml']::TEXT[],3,'1 l = 1000 ml.',5,ARRAY[]::TEXT[],NULL,23,'c_fyz-jednotky-mereni',NULL,NOW())
+('q_fyz-jednotky-mereni_23','Kolik mililitrů je jeden litr?',ARRAY['10 000 ml','10 ml','100 ml','1000 ml']::TEXT[],3,'1 l = 1000 ml.',5,ARRAY[]::TEXT[],NULL,23,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_24','Jaká je základní jednotka času?',ARRAY['minuta','sekunda (s)','den','hodina']::TEXT[],1,'Základní jednotka času je sekunda.',1,ARRAY[]::TEXT[],NULL,24,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_25','Který přístroj měří hmotnost?',ARRAY['ampérmetr','pravítko','váha','teploměr']::TEXT[],2,'Hmotnost měříme váhou.',1,ARRAY[]::TEXT[],NULL,25,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_26','Který přístroj měří čas?',ARRAY['teploměr','váha','barometr','stopky']::TEXT[],3,'Čas měříme stopkami.',1,ARRAY[]::TEXT[],NULL,26,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_27','Který přístroj měří délku?',ARRAY['teploměr','siloměr','váha','pravítko nebo metr']::TEXT[],3,'Délku měříme metrem.',1,ARRAY[]::TEXT[],NULL,27,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_28','Kolik je 0,5 kg v gramech?',ARRAY['50 g','5 g','500 g','5 000 g']::TEXT[],2,'0,5 · 1 000 = 500 g.',2,ARRAY[]::TEXT[],NULL,28,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_29','Kolik je 1 hodina a 30 minut v minutách?',ARRAY['90 min','100 min','130 min','60 min']::TEXT[],0,'60 + 30 = 90 minut.',2,ARRAY[]::TEXT[],NULL,29,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_30','Kolik je 3 km v metrech?',ARRAY['300 m','30 000 m','30 m','3 000 m']::TEXT[],3,'3 · 1 000 = 3 000 m.',2,ARRAY[]::TEXT[],NULL,30,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_31','Kolik mililitrů je 1 litr?',ARRAY['100 ml','10 ml','1 000 ml','10 000 ml']::TEXT[],2,'1 l = 1 000 ml.',2,ARRAY[]::TEXT[],NULL,31,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_32','Kolik litrů je 1 metr krychlový?',ARRAY['10 000 l','10 l','100 l','1 000 l']::TEXT[],3,'1 m³ = 1 000 l.',3,ARRAY[]::TEXT[],NULL,32,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_33','Jaká je jednotka objemu v SI?',ARRAY['litr (l)','metr krychlový (m³)','metr (m)','kilogram (kg)']::TEXT[],1,'Objem se měří v m³.',3,ARRAY[]::TEXT[],NULL,33,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_34','Kolik je 500 ml v litrech?',ARRAY['50 l','0,5 l','5 l','0,05 l']::TEXT[],1,'1 000 ml = 1 l, tedy 500 ml = 0,5 l.',3,ARRAY[]::TEXT[],NULL,34,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_35','Jakou jednotku má výkon?',ARRAY['volt (V)','watt (W)','newton (N)','joule (J)']::TEXT[],1,'Výkon se měří ve wattech.',3,ARRAY[]::TEXT[],NULL,35,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_36','Jaká je jednotka teploty v SI?',ARRAY['joule (J)','kelvin (K)','watt (W)','stupeň Celsia (°C)']::TEXT[],1,'Základní jednotka je kelvin.',4,ARRAY[]::TEXT[],NULL,36,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_37','Jaká je jednotka hustoty v SI?',ARRAY['kg/m³','J/kg','N/kg','g/cm³']::TEXT[],0,'Hustota je hmotnost na objem.',4,ARRAY[]::TEXT[],NULL,37,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_38','Proč se používají předpony kilo, mili a centi?',ARRAY['Jsou ozdobou','Nahrazují jednotky','Nelze je používat','Zjednodušují zápis velkých a malých hodnot']::TEXT[],3,'Kilo = 1 000, mili = 0,001.',4,ARRAY[]::TEXT[],NULL,38,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_39','Co znamená předpona mili?',ARRAY['desetinu','setinu','tisícinu','tisícinásobek']::TEXT[],2,'1 mm = 0,001 m.',4,ARRAY[]::TEXT[],NULL,39,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_40','Jakou jednotku má práce a energie?',ARRAY['ampér (A)','newton (N)','joule (J)','watt (W)']::TEXT[],2,'Práce a energie se měří v joulech.',5,ARRAY[]::TEXT[],NULL,40,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_41','Co znamená předpona kilo?',ARRAY['tisícinásobek','setinu','desetinu','tisícinu']::TEXT[],0,'1 km = 1 000 m.',5,ARRAY[]::TEXT[],NULL,41,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_42','Kolik je 2 hodiny v sekundách?',ARRAY['7 200 s','120 s','3 600 s','720 s']::TEXT[],0,'2 · 3 600 = 7 200 s.',5,ARRAY[]::TEXT[],NULL,42,'c_fyz-jednotky-mereni',NULL,NOW()),
+('q_fyz-jednotky-mereni_43','Kolik sekund má 1 hodina?',ARRAY['360 s','600 s','3 600 s','60 s']::TEXT[],2,'1 h = 60 · 60 = 3 600 s.',5,ARRAY[]::TEXT[],NULL,43,'c_fyz-jednotky-mereni',NULL,NOW())
 ON CONFLICT ("id") DO NOTHING;
 
