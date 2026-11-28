@@ -42,8 +42,11 @@ function AnimatedGround() {
       {/* Quiet forest areas from the same image cover the painted-in figures. */}
       <g mask={ref("robot-patch")}><ArtImage x={-124} /></g>
       <g mask={ref("cat-patch")}><ArtImage x={-260} /></g>
-      <ellipse className="hp-actor-shadow hp-robot-shadow" cx="800" cy="628" rx="40" ry="4" fill="#030d20" opacity=".35" />
-      <ellipse className="hp-actor-shadow hp-cat-shadow" cx="1065" cy="628" rx="64" ry="4" fill="#030d20" opacity=".35" />
+      <g className="hp-actor-route hp-route-robot">
+        <ellipse className="hp-actor-shadow hp-robot-shadow" cx="800" cy="628" rx="40" ry="4" fill="#030d20" opacity=".35" />
+        <g transform="translate(800 628)">
+          <g className="hp-actor-facing hp-facing-robot">
+            <g transform="translate(-800 -628)">
       <g className="hp-actor hp-actor-robot">
         <g className="hp-actor-body"><ArtImage clipPath={ref("robot-body")} /></g>
         <g className="hp-actor-leg hp-actor-leg-a"><ArtImage clipPath={ref("robot-left-leg")} /></g>
@@ -51,12 +54,25 @@ function AnimatedGround() {
         <path className="hp-robot-blink" d="M787 559h10v12h-10zm29 0h10v12h-10z" fill="#15374e" />
         <rect className="hp-robot-signal" x="810" y="523" width="4" height="4" fill="#fff2b0" />
       </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g className="hp-actor-route hp-route-cat">
+        <ellipse className="hp-actor-shadow hp-cat-shadow" cx="1065" cy="628" rx="64" ry="4" fill="#030d20" opacity=".35" />
+        <g transform="translate(1065 628)">
+          <g className="hp-actor-facing hp-facing-cat">
+            <g transform="translate(-1065 -628)">
       <g className="hp-actor hp-actor-cat">
         <g className="hp-cat-tail"><ArtImage clipPath={ref("cat-tail")} /></g>
         <g className="hp-actor-body"><ArtImage clipPath={ref("cat-body")} /></g>
         <g className="hp-actor-leg hp-actor-leg-a"><ArtImage clipPath={ref("cat-left-leg")} /></g>
         <g className="hp-actor-leg hp-actor-leg-b"><ArtImage clipPath={ref("cat-right-leg")} /></g>
         <path className="hp-cat-blink" d="M1100 563h7v7h-7zm21 0h7v7h-7z" fill="#eea34b" />
+      </g>
+            </g>
+          </g>
+        </g>
       </g>
     </svg>
   );

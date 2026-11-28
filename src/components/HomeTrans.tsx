@@ -87,6 +87,8 @@ export function HomeTrans({
   level,
   total,
   fill,
+  blendFrom = fill,
+  blendTo = fill,
   label,
   icons,
   stat,
@@ -96,6 +98,8 @@ export function HomeTrans({
   level: number;
   total: number;
   fill: string;
+  blendFrom?: string;
+  blendTo?: string;
   label: string;
   icons: Icon[];
   critters: TransCritter[];
@@ -106,6 +110,7 @@ export function HomeTrans({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const [near, setNear] = useState(false);
   const day = useSyncExternalStore(noop, today, () => 0);
   const tip = t.tips[(day + level) % t.tips.length];
   const [taken, setTaken] = useState<boolean[]>([false, false, false]);
@@ -129,7 +134,7 @@ export function HomeTrans({
 
     const nearIo = new IntersectionObserver(
       ([e]) => {
-        el.classList.toggle("is-near", e.isIntersecting);
+        setNear(e.isIntersecting);
       },
       { rootMargin: "220px 0px" },
     );
@@ -154,8 +159,8 @@ export function HomeTrans({
   return (
     <div
       ref={ref}
-      className={`hp-trans hp-trans-cinematic${open ? " is-open" : ""}`}
-      style={{ ["--tf" as string]: fill }}
+      className={`hp-trans hp-trans-cinematic${open ? " is-open" : ""}${near ? " is-near" : ""}`}
+      style={{ ["--tf" as string]: fill, ["--scene-from" as string]: blendFrom, ["--scene-to" as string]: blendTo, ["--travel-phase" as string]: `${-level * 4}s` }}
       onPointerEnter={() => blip("hello")}
     >
       <HomeTransLandscape />
