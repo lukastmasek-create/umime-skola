@@ -1,4 +1,4 @@
-/* Pixel landscape, real translated text and reusable sprites share one banner. */
+/* Original approved artwork, clipped into two decorative bands around live UI. */
 .home-px .hp-trans-cinematic {
   margin-top: -12px;
   padding-top: 0;
@@ -11,12 +11,26 @@
 }
 .hp-trans-landscape {
   position: relative;
-  height: clamp(96px, 12vw, 176px);
+  height: clamp(110px, 11.14vw, 280px);
   overflow: hidden;
-  background: linear-gradient(#111d3e 0 28%, #122641 28% 62%, #17344a 62%);
+  background: #0b1c35;
 }
-.hp-trans-landscape svg { display: block; width: 100%; height: 100%; }
-.home-px .hp-trans-cinematic .hp-trans-dither-top { top: clamp(96px, 12vw, 176px); opacity: .25; }
+.hp-trans-reference-art {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.hp-trans-landscape .hp-trans-reference-art {
+  top: 0;
+  left: 50%;
+  width: max(100%, 990px);
+  transform: translateX(-50%);
+}
+.home-px .hp-trans-cinematic .hp-trans-dither { display: none; }
 .home-px .hp-trans-cinematic .hp-trans-top { padding: 26px 24px 12px; gap: 20px; }
 .home-px .hp-trans-cinematic .hp-trans-banner { gap: 16px; }
 .home-px .hp-trans-cinematic .hp-trans-lv {
@@ -46,25 +60,68 @@
 }
 .home-px .hp-trans-cinematic .hp-trans-ticker-in { animation-duration: 64s; }
 .home-px .hp-trans-cinematic .hp-trans-ticker:hover .hp-trans-ticker-in { animation-play-state: paused; }
-.home-px .hp-trans-cinematic .hp-trans-scene { height: clamp(110px, 12vw, 160px); background: #0b2034; }
-.home-px .hp-trans-cinematic .hp-trans-life { bottom: 8%; height: 85%; z-index: 2; }
-.home-px .hp-trans-cinematic .hp-trans-far { opacity: .4; will-change: auto; }
-.home-px .hp-trans-cinematic .hp-trans-mid { opacity: .4; will-change: auto; }
-.home-px .hp-trans-cinematic .hp-trans-woodland { height: 100%; z-index: 1; }
-.home-px .hp-trans-cinematic .hp-trans-glow { filter: none; animation: hp-lantern-light 4s steps(4, end) infinite; }
-.home-px .hp-trans-cinematic .hp-coin { bottom: 44px; width: 44px; height: 44px; padding: 10px; }
-.home-px .hp-trans-cinematic .hp-trans-bubble { bottom: 74px; }
+.home-px .hp-trans-cinematic .hp-trans-scene {
+  --scene-height: clamp(118px, 11.05vw, 280px);
+  position: relative;
+  height: var(--scene-height);
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #0b2034;
+  scrollbar-width: thin;
+  scrollbar-color: #335364 #0b2034;
+}
+.hp-trans-art-stage {
+  position: relative;
+  width: 100%;
+  min-width: calc(var(--scene-height) * 9.05);
+  height: 100%;
+}
+.hp-trans-reference-ground { position: absolute; inset: 0; overflow: hidden; }
+.hp-trans-reference-ground .hp-trans-reference-art { bottom: 0; left: 0; }
+.home-px .hp-trans-cinematic .hp-art-coin {
+  position: absolute;
+  top: 41%; bottom: auto;
+  width: 44px; height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  animation: none;
+  border: 0;
+  background: transparent;
+  transition: box-shadow .2s ease;
+}
+.home-px .hp-trans-cinematic .hp-art-coin:hover {
+  translate: none;
+  box-shadow: 0 0 0 2px #ffdf7c, inset 0 0 16px #ffdf7c33;
+}
+.hp-art-coin-check { display: none; }
+.home-px .hp-trans-cinematic .hp-art-coin.is-taken {
+  animation: none;
+  opacity: 1;
+  translate: none;
+  scale: 1;
+  background: #0b253b;
+  border: 2px solid #8ee8b6;
+  color: #8ee8b6;
+  box-shadow: 3px 3px #041424;
+}
+.hp-art-coin.is-taken .hp-art-coin-check { display: block; font: bold 24px/40px monospace; }
+.home-px .hp-trans-cinematic .hp-trans-bubble { bottom: 60%; left: 48%; z-index: 3; }
 .home-px .hp-trans-cinematic .hp-gate,
 .home-px .hp-trans-cinematic .hp-gate-plate { display: none; }
-.hp-trans-clouds { animation: hp-cloud-drift 18s ease-in-out infinite alternate; }
-.hp-trans-window { animation: hp-lantern-light 4s steps(4, end) infinite; }
 .hp-trans-firefly { position: absolute; width: 3px; height: 3px; background: #ffe49c; animation: hp-firefly-drift 6s ease-in-out infinite; }
 .hp-trans-firefly-a { left: 17%; top: 66%; }
 .hp-trans-firefly-b { left: 65%; top: 78%; animation-delay: -2s; }
 .hp-trans-firefly-c { left: 87%; top: 62%; animation-delay: -4s; }
-@keyframes hp-cloud-drift { to { transform: translateX(12px); } }
+.hp-trans-lantern, .hp-trans-sky-lantern {
+  position: absolute; pointer-events: none;
+  width: 6%; height: 32%;
+  background: radial-gradient(ellipse, #ffd2732e, transparent 70%);
+  animation: hp-lantern-light 4s ease-in-out infinite;
+}
+.hp-trans-lantern { left: 84.5%; top: 12%; }
+.hp-trans-sky-lantern { left: 7.4%; top: 38%; }
 @keyframes hp-firefly-drift { 0%, 100% { transform: translate(0, 0); opacity: .2; } 50% { transform: translate(6px, -8px); opacity: .85; } }
-@keyframes hp-lantern-light { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
+@keyframes hp-lantern-light { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
 /* Pause every decoration outside the viewport, including shared critter sprites. */
 .home-px .hp-trans-cinematic:not(.is-near) *,
 .home-px .hp-trans-cinematic:not(.is-near) *::before,
@@ -84,11 +141,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home-px .hp-trans-cinematic *, .home-px .hp-trans-cinematic *::before, .home-px .hp-trans-cinematic *::after { animation: none !important; transition: none !important; }
-  .home-px .hp-trans-cinematic :is(.hp-trans-far, .hp-trans-mid) { transform: none; }
-  .home-px .hp-trans-cinematic .hp-coin.is-taken { opacity: 0; }
 }
 :root[data-motion="off"] .home-px .hp-trans-cinematic *,
 :root[data-motion="off"] .home-px .hp-trans-cinematic *::before,
 :root[data-motion="off"] .home-px .hp-trans-cinematic *::after { animation: none !important; transition: none !important; }
-:root[data-motion="off"] .home-px .hp-trans-cinematic :is(.hp-trans-far, .hp-trans-mid) { transform: none; }
-:root[data-motion="off"] .home-px .hp-trans-cinematic .hp-coin.is-taken { opacity: 0; }
