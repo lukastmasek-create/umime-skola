@@ -1619,10 +1619,28 @@ function generateForCourse(course) {
 
   // 2) znalostní banka (dějepis, zeměpis, přírodopis, …)
   const bank = CONCEPT_BANKS[course.slug];
-  if (bank && bank.length) {
-    const conceptRows = buildConceptRows(bank, seededRandom(`arena-concept:${course.slug}`), new Set(course.questions.map((q) => norm(q[1]))));
-    rows.push(...conceptRows);
-    if (rows.length >= TARGET) return rows.slice(0, TARGET);
+  if (bank) {
+    const seenPrompts = new Set(course.questions.map((q) => norm(q[1])));
+    const resolved = resolveBank(bank, seenPrompts);
+    if (resolved.length) {
+      const conceptRows = buildConceptRows(resolved, seededRandom(`arena-concept:${course.slug}`), seenPrompts);
+      rows.push(...conceptRows);
+      // když banka nedá plných 20 otázek, doplní se obecné znalostní otázky
+      // ze stejné banky (i za cenu mírně nevyvážených obtížností)
+      let fill = 0;
+      for (const item of resolved) {
+        if (rows.length >= TARGET) break;
+        const level = [1, 2, 3, 4, 5][fill % 5];
+        fill++;
+        const want = PER_LEVEL - rows.filter((r) => r[0] === level).length;
+        if (want <= 0) continue;
+        // zahodit, co už v kurzu je (konceptní vlna i základní otázky)
+        if (rows.some((r) => norm(r[1]) === norm(item[0]))) continue;
+        // add() sám ohlídá i neunikátní možnosti
+        add(level, item[0], item[1], item[2], item[4]);
+      }
+      if (rows.length >= TARGET) return rows.slice(0, TARGET);
+    }
   }
 
   // 3) počítání
@@ -1668,13 +1686,21 @@ function generateForCourse(course) {
 // nesmyslné obraty typu „Co je tání?“ (kde je odpovědí celá otázka).
 
 const CONCEPT_BANKS = {};
-for (const file of fs.readdirSync(path.join(__dirname, "course-facts")).filter((f) => f.endsWith(".cjs")).sort()) {
+for (const file of fs.readdirSync(path.join(__dirname, "course-facts")).filter((f) => f.endsWith(".cjs") && !f.startsWith("_")).sort()) {
   Object.assign(CONCEPT_BANKS, require(path.join(__dirname, "course-facts", file)));
 }
 
 // z banky se sestaví 20 otázek: 4 na každou obtížnost. Když je pro danou
 // obtížnost málo položek, půjčí se z nejbližších obtížností (otázka zůstává
 // správná, jen se posune zařazení).
+// když je banka funkcí, dostane seznam stávajících zadání, aby se jim vyhnula;
+// když je polem, použije se přímo (starší banky)
+function resolveBank(bank, seen) {
+  if (typeof bank !== "function") return bank;
+  const rows = bank({ avoid: [...seen] }) || [];
+  return rows;
+}
+
 function buildConceptRows(bank, rng, seen) {
   const rows = [];
   const used = new Set();

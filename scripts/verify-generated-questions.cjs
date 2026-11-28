@@ -282,13 +282,19 @@ function numbersMatch(a, b) {
   return Math.abs(a - b) < 0.02 || Math.abs(a - b) < Math.abs(b) * 0.005;
 }
 
-function verifyFacts(bank, rows) {
+function verifyFacts(bank, rows, avoid = []) {
   // u znalostních otázek ověříme, že zadání i odpověď pochází z banky a že
   // mezi špatnými možnostmi není správná odpověď
   const problems = [];
   let checked = 0;
   const items = [];
-  for (const entry of bank) {
+  // banka může být funkce: zavolá se se stejným seznamem zadání jako
+  // v generátoru, takže musí dát přesně tytéž otázky (jinak jsou soubory
+  // na disku zastaralé nebo se banka chová nedeterministicky)
+  if (typeof bank === "function") {
+    bank = bank({ avoid }) || [];
+  }
+  for (const entry of bank || []) {
     items.push({ prompt: entry[0], correct: entry[1], wrong: entry[2] });
     for (const v of entry[5] || []) items.push({ prompt: v[0], correct: v[1], wrong: v[2] });
   }
@@ -513,7 +519,8 @@ function main() {
         problems.push(...res.problems.map((p) => `${course.slug}: ${p}`));
       } else if (FACT_BANKS[course.slug]) {
         factTotal += rows.length;
-        const res = verifyFacts(FACT_BANKS[course.slug], rows);
+        const avoid = course.qs.map((q) => norm(q[1]));
+        const res = verifyFacts(FACT_BANKS[course.slug], rows, avoid);
         factChecked += res.checked;
         problems.push(...res.problems.map((p) => `${course.slug}: ${p}`));
       } else {
