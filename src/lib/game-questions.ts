@@ -1,26 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import type { GameQuestion } from "@/i18n/game";
-
-function shuffle<T>(items: readonly T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
-type Row = {
-  id: string;
-  prompt: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-  difficulty: number;
-};
-
-// Kolik otázek nejméně chceme, aby se hra dala dohrát (akční hra má až 12 kol).
-const MIN_FOR_GAME = 12;
+import { pickGameQuestions, type GameRow } from "@/lib/game-pick";
 
 // Otázky kurzu pro hry: přednostně z dané obtížnosti, ale když jich je málo,
 // doplní se nejbližšími obtížnostmi. Dřív se braly jen otázky přesně zvolené
@@ -50,27 +30,11 @@ export async function loadGameQuestions(
   });
   if (!course) return null;
 
-  const usable = (course.questions as Row[]).filter(
+  const usable = (course.questions as GameRow[]).filter(
     (q) => q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4,
   );
-  if (usable.length === 0) return { title: course.title, questions: [], hasLevel: course.levels.length > 0 };
 
-  const own = usable.filter((q) => q.difficulty === difficulty);
-  // bereme zvolenou obtížnost, pak tu nejbližší, a tak dál
-  const byDistance = [...usable].sort(
-    (a, b) => Math.abs(a.difficulty - difficulty) - Math.abs(b.difficulty - difficulty),
-  );
-  const picked: Row[] = [];
-  const seen = new Set<string>();
-  const want = Math.max(size, MIN_FOR_GAME);
-  for (const q of [...shuffle(own), ...shuffle(byDistance)]) {
-    if (picked.length >= want) break;
-    if (seen.has(q.id)) continue;
-    seen.add(q.id);
-    picked.push(q);
-  }
-
-  const questions = picked.slice(0, size).map((q) => ({
+  const questions = pickGameQuestions(usable, difficulty, size).map((q) => ({
     id: q.id,
     prompt: q.prompt.replaceAll("___", "…"),
     options: q.options as GameQuestion["options"],
