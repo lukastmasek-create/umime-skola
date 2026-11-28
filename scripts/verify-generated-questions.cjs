@@ -528,24 +528,38 @@ function main() {
       const subject = course.subject || data.subject;
       // gramatické kurzy (shoda, časy, předložky…) nemají slovníček – jejich
       // otázky ověřujeme proti bance, i když jde o jazykový předmět
-      const hasVocab = !!LANG_SUBJECTS[subject]
-        && !FACT_BANKS[course.slug]
-        && rows.some((r) => /^(Které slovo znamená|Co znamená )/.test(String(r[1])));
-      if (hasVocab) {
-        langTotal += rows.length;
+      // Kurz může mít banku i slovníček zároveň: slovíčkové otázky ověříme
+      // proti slovníčku, znalostní proti bance.
+      // „Co znamená …?“ je slovíčková otázka jen tehdy, když heslém je cizí slovo;
+      // u gramatických kurzů se ptáme na české pojmy („Co znamená vid?“).
+      const CZ = /[ěščřžýáíéůúťďň]/;
+      const isVocabRow = (r) => {
+        const p = String(r[1]);
+        if (/^(Přelož do cizího jazyka|Přelož do češtiny|Který výraz odpovídá|Jaký je český význam|Vyber správný překlad|Které slovo znamená)/.test(p)) return true;
+        const m = p.match(/^Co znamená (?:pojem )?(.+?)\??$/);
+        if (!m) return false;
+        return !CZ.test(m[1]);
+      };
+      // kurz s vlastní bankou ověřujeme celý proti bance – banka je zdroj pravdy
+      const vocabRows = !!LANG_SUBJECTS[subject] && !FACT_BANKS[course.slug] ? rows.filter(isVocabRow) : [];
+      const bankRows = rows.filter((r) => !isVocabRow(r));
+
+      if (vocabRows.length && LANG_SUBJECTS[subject]) {
+        langTotal += vocabRows.length;
         const index = langIndexBySlug.get(course.slug) || new Map();
-        const res = verifyLanguage(index, rows);
+        const res = verifyLanguage(index, vocabRows);
         langChecked += res.checked;
         problems.push(...res.problems.map((p) => `${course.slug}: ${p}`));
-      } else if (FACT_BANKS[course.slug]) {
-        factTotal += rows.length;
+      }
+      if (bankRows.length && FACT_BANKS[course.slug]) {
+        factTotal += bankRows.length;
         const avoid = [...course.qs, ...(existingBySlug.get(course.slug) || [])].map((q) => norm(q[1]));
-        const res = verifyFacts(FACT_BANKS[course.slug], rows, avoid);
+        const res = verifyFacts(FACT_BANKS[course.slug], bankRows, avoid);
         factChecked += res.checked;
         problems.push(...res.problems.map((p) => `${course.slug}: ${p}`));
-      } else {
-        mathTotal += rows.length;
-        const res = verifyMath(rows);
+      } else if (bankRows.length) {
+        mathTotal += bankRows.length;
+        const res = verifyMath(bankRows);
         mathChecked += res.checked;
         problems.push(...res.problems.map((p) => `${course.slug}: ${p}`));
       }

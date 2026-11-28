@@ -1566,6 +1566,10 @@ function generateForCourse(course) {
   const add = (difficulty, prompt, correct, wrong, explanation) => {
     const p = String(prompt).trim();
     if (!p || p.includes("___")) return false;
+    // šablonová zadání typu „… (rozšíření 3)“ do hry nepatří
+    if (/\(rozšíření \d+\)/i.test(p)) return false;
+    // kurzovní název v zadání („Kurz …“, „téma …“) je taky šablona
+    if (/^Kurz „.*“/.test(p)) return false;
     if (seen.has(norm(p))) return false;
     const opts = [correct, ...wrong].map((x) => String(x).trim());
     if (new Set(opts.map(norm)).size !== 4) return false;

@@ -1,16 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import type { GameQuestion } from "@/i18n/game";
+import { pickGameQuestions, type GameRow } from "@/lib/game-pick";
 
-function shuffle<T>(items: readonly T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
-// Otázky kurzu pro hry: jen otázky dané obtížnosti (každá úroveň má vlastní sadu).
+// Otázky kurzu pro hry: přednostně z dané obtížnosti, ale když jich je málo,
+// doplní se nejbližšími obtížnostmi. Dřív se braly jen otázky přesně zvolené
+// úrovně, takže u kurzů s málo otázkami vzniklo kolo o třech otázkách.
 export async function loadGameQuestions(
   courseSlug: string,
   category: "ZAKLADNI" | "STREDNI" | "PRIJIMACKY" | "MATURITA",
@@ -23,21 +17,29 @@ export async function loadGameQuestions(
       title: true,
       levels: { where: { order: difficulty, published: true }, select: { id: true } },
       questions: {
-        where: { difficulty },
-        select: { id: true, prompt: true, options: true, correctIndex: true, explanation: true },
+        select: {
+          id: true,
+          prompt: true,
+          options: true,
+          correctIndex: true,
+          explanation: true,
+          difficulty: true,
+        },
       },
     },
   });
   if (!course) return null;
-  const questions = shuffle(course.questions)
-    .filter((q) => q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4)
-    .slice(0, size)
-    .map((q) => ({
-      id: q.id,
-      prompt: q.prompt.replaceAll("___", "…"),
-      options: q.options as GameQuestion["options"],
-      correctIndex: q.correctIndex,
-      explanation: q.explanation,
-    }));
+
+  const usable = (course.questions as GameRow[]).filter(
+    (q) => q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4,
+  );
+
+  const questions = pickGameQuestions(usable, difficulty, size).map((q) => ({
+    id: q.id,
+    prompt: q.prompt.replaceAll("___", "…"),
+    options: q.options as GameQuestion["options"],
+    correctIndex: q.correctIndex,
+    explanation: q.explanation,
+  }));
   return { title: course.title, questions, hasLevel: course.levels.length > 0 };
 }
