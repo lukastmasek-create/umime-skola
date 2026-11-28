@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { Client } = require("pg");
+const { purgePlaceholderQuestions } = require("./purge-placeholder-questions.cjs");
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
@@ -32,16 +33,12 @@ async function main() {
     try {
       await client.query("SELECT pg_advisory_xact_lock(734505964)");
       const before = await countCoursesWithQuestions(client);
-      // Remove only title-guessing placeholders from the former bulk generator.
-      const removed = await client.query(`
-        DELETE FROM "Question" AS q
-        USING "Course" AS c
-        WHERE q."courseId" = c."id"
-          AND q."explanation" = 'Kurz „' || c."title" || '“ se zaměřuje na uvedené téma.'
-          AND q."options" @> ARRAY[c."title"]::text[]
-          AND q."prompt" ~ '^(Kterému tématu se věnuje kurz|Co je hlavním zaměřením kurzu|Který název nejlépe popisuje obsah kurzu|Do kterého kurzu patří učivo|Co si procvičíš v kurzu|Který kurz se zabývá tématem|Jaké učivo označuje název|Který popis odpovídá kurzu) „'
-      `);
-      console.log(`Removed placeholder questions: ${removed.rowCount}`);
+      // Placeholder otázky z bývalého hromadného generátoru (hádají název kurzu,
+      // často s pozůstatkem „(rozšíření N)“). Mazání je širší než dřív – dřív
+      // vyžadovalo přesné vysvětlení, takže otázky s jiným textem zůstávaly.
+      const purged = await purgePlaceholderQuestions(client);
+      console.log(`Removed placeholder questions: ${purged.removed} (nalezeno ${purged.found})`);
+      if (purged.left) throw new Error(`Po úklidu zbývá ${purged.left} placeholder otázek.`);
 
       for (const name of courseFiles) {
         const sql = fs.readFileSync(path.join(sqlDir, name), "utf8");

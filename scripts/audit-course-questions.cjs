@@ -31,7 +31,7 @@ for (const file of fs.readdirSync(contentDir).filter(f => f.endsWith('.cjs')).so
       const key = String(prompt).trim().toLocaleLowerCase('cs').replace(/\s+/g, ' ');
       if (prompts.has(key)) errors.push(`${at}: duplicate prompt`);
       prompts.add(key);
-      if (/\(rozšíření \d+\)$/.test(prompt) || /^Kurz „.*“ se zaměřuje na uvedené téma\.$/.test(explanation)) errors.push(`${at}: course-title placeholder`);
+      if (/\(rozšíření \d+\)/.test(prompt) || /^Kurz „.*“ se zaměřuje na uvedené téma\.$/.test(explanation)) errors.push(`${at}: course-title placeholder`);
     }
     courses.push({slug: course.slug, title: course.title, subject, count: qs.length, difficulty: counts});
   }
