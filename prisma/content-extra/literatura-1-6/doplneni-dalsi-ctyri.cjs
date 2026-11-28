@@ -487,6 +487,17 @@ module.exports = {
           "divadelní hra"
         ],
         "Kipling – povídky."
+      ],
+      [
+        4,
+        "Co je typické pro bajku jako žánr?",
+        "krátký příběh se zvířaty a morálním ponaučením",
+        [
+          "dlouhý román bez ponaučení",
+          "veršovaná balada",
+          "historická kronika"
+        ],
+        "Bajka – ponaučení."
       ]
     ],
     "lit-4-andersen-pohadky": [
