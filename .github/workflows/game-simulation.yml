@@ -1,0 +1,25 @@
+name: Herní simulace
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 4 * * 1"
+permissions:
+  contents: read
+jobs:
+  games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Náhodné vstupy v herním enginu
+        run: |
+          bash tests/games/run.sh > /tmp/game-server.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 http://localhost:8770/index.html > /dev/null
+          npm run test:games

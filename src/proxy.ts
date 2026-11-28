@@ -1,3 +1,4 @@
+import { apiMutationError } from "@/lib/request-origin";
 import { NextRequest, NextResponse } from "next/server";
 import { defaultLocale, isLocale, locales } from "@/i18n/config";
 
@@ -19,6 +20,10 @@ function detectLocale(request: NextRequest) {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === "/api" || pathname.startsWith("/api/")) {
+    const failure = apiMutationError(request);
+    return failure ? NextResponse.json({ error: failure.error }, { status: failure.status }) : NextResponse.next();
+  }
 
   const hasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)
@@ -36,6 +41,7 @@ export const config = {
   // a náhled odkazu se na jazykovou verzi nepřesměrovávají. Náhled leží v [locale] a Next ho pro
   // všechny jazyky servíruje pod zástupným segmentem „-“ (/-/opengraph-image.png).
   matcher: [
+    "/api/:path*",
     "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|llms.txt|sw.js|rewards/|brand/|avatars-3d/|dolls/|draco/|city/|pets/|cosmetics/|game-sprites/|game-models/|home/|scroll/|mestecko3d/|escape/|base/|farm/|room/|shop-models/|ikony/|arena/|icon.svg|apple-icon.png|manifest.webmanifest|-/).*)",
   ],
 };

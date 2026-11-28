@@ -47,7 +47,7 @@ export function EconomyNews({ locale }: { locale: Locale }) {
 
   function markSeen() {
     setFeed((f) => (f ? { ...f, mine: [] } : f));
-    fetch("/api/stale-hry/ekonomika/oznameni", { method: "POST" }).catch(() => {});
+    fetch("/api/stale-hry/ekonomika/oznameni", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }).catch(() => {});
   }
 
   return (

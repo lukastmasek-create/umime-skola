@@ -1,0 +1,101 @@
+import { test, expect } from "@playwright/test";
+import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import bcrypt from "bcryptjs";
+import { randomUUID } from "node:crypto";
+
+const url = process.env.TEST_DATABASE_URL;
+if (!url || !new URL(url).pathname.endsWith("_test")) throw new Error("Disposable TEST_DATABASE_URL ending in _test required");
+const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
+const id = randomUUID();
+const email = `browser-${id}@example.test`;
+const password = "Browser-regression-123";
+let course, user, set;
+const rooms = [];
+
+test.beforeAll(async () => {
+  user = await db.user.create({ data: { email, password: await bcrypt.hash(password, 10), name: "Browser smoke" } });
+  course = await db.course.create({ data: {
+    slug: `browser-${id}`, title: "Browser smoke course", category: "ZAKLADNI", subject: "MATEMATIKA", published: true,
+    questions: { create: Array.from({ length: 10 }, (_, i) => ({ prompt: `Browser question ${i}`, options: ["Smoke correct", "Smoke wrong 1", "Smoke wrong 2", "Smoke wrong 3"], correctIndex: 0, explanation: "Smoke explanation", difficulty: 3, answers: [] })) },
+  } });
+  set = await db.questionSet.create({ data: { ownerId: user.id, title: "Browser live smoke", questions: [{ prompt: "Live smoke question", options: ["Live correct", "Live wrong 1", "Live wrong 2", "Live wrong 3"], correctIndex: 0, explanation: "Live explanation" }] } });
+});
+test.afterAll(async () => {
+  await db.liveRoom.deleteMany({ where: { pin: { in: rooms } } });
+  if (course) await db.course.delete({ where: { id: course.id } });
+  if (user) await db.user.delete({ where: { id: user.id } });
+  await db.$disconnect();
+});
+test.beforeEach(async ({ context }) => {
+  await context.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+});
+
+test("login, quiz completion and sandbox preview work through the real app", async ({ page }) => {
+  await page.goto("/cs/prihlaseni");
+  await page.locator("#login-email").fill(email);
+  await page.locator("#login-password").fill(password);
+  await page.locator('form button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/cs\/kurzy/, { timeout: 20_000 });
+
+  await page.goto("/cs/denni-kviz");
+  await page.getByRole("button", { name: "Začít kvíz", exact: true }).click();
+  for (let i = 0; i < 10; i++) {
+    await page.getByRole("button", { name: /Smoke correct/ }).click();
+    await page.getByRole("button", { name: i === 9 ? "Zobrazit výsledek" : "Další otázka", exact: true }).click();
+  }
+  await expect(page.getByText("Skóre: 10 / 10", { exact: true })).toBeVisible();
+  expect(await db.dailyQuizResult.count({ where: { userId: user.id, score: 10 } })).toBe(1);
+
+  await page.goto("/cs/code");
+  await page.getByRole("tab", { name: "Čistý list" }).click();
+  await page.getByRole("textbox", { name: "Kód souboru index.html", exact: true }).fill('<h1>Smoke preview</h1><script>document.body.dataset.ran="yes"</script>');
+  const preview = page.frameLocator('iframe[title="Živý náhled"]');
+  await expect(preview.getByRole("heading", { name: "Smoke preview" })).toBeVisible();
+  await expect(preview.locator("body")).toHaveAttribute("data-ran", "yes");
+  expect(await preview.locator("body").evaluate(() => {
+    try { return !!window.parent.document.body; } catch { return false; }
+  })).toBe(false);
+});
+
+test("live room guest can join and answer; host controls require a secret", async ({ page }) => {
+  // Authenticate via the same credentials UI, then create a host room through its public API.
+  await page.goto("/cs/prihlaseni");
+  await page.locator("#login-email").fill(email);
+  await page.locator("#login-password").fill(password);
+  await page.locator('form button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/cs\/kurzy/, { timeout: 20_000 });
+  const created = await page.request.post("/api/live/rooms", { data: { source: { type: "set", id: set.id, count: 1 }, mode: "QUIZ", settings: { seconds: 60 } } });
+  expect(created.status()).toBe(200);
+  const { pin, hostSecret } = await created.json();
+  rooms.push(pin);
+  const joined = await page.request.post(`/api/live/rooms/${pin}/join`, { data: { name: "Signed player" } });
+  expect(joined.status()).toBe(200);
+  const { token } = await joined.json();
+  expect((await page.request.post(`/api/live/rooms/${pin}/control`, { data: { action: "next" } })).status()).toBe(401);
+  const guest = await page.context().browser().newContext({ baseURL: new URL(page.url()).origin });
+  try {
+    await guest.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+    const player = await guest.newPage();
+    await player.goto(`/cs/hrat-spolecne/${pin}`);
+    await player.getByPlaceholder("Jak ti máme říkat?").fill("Smoke guest");
+    await player.getByRole("button", { name: "Připojit se", exact: true }).click();
+    await expect.poll(() => db.livePlayer.count({ where: { room: { pin } } })).toBe(2);
+    expect((await page.request.post(`/api/live/rooms/${pin}/control`, { headers: { "x-host-secret": hostSecret }, data: { action: "next" } })).status()).toBe(200);
+    expect((await page.request.post(`/api/live/rooms/${pin}/answer`, { headers: { "x-player-token": token }, data: { choice: 0 } })).status()).toBe(200);
+    await player.getByRole("button", { name: /Live correct/ }).click();
+    await expect.poll(() => db.liveAnswer.count({ where: { room: { pin }, correct: true } })).toBe(2);
+    expect((await page.request.post(`/api/live/rooms/${pin}/control`, { headers: { "x-host-secret": hostSecret }, data: { action: "end" } })).status()).toBe(200);
+    const views = await Promise.all(Array.from({ length: 8 }, () => page.request.get(`/api/live/rooms/${pin}`, { headers: { "x-player-token": token } })));
+    expect(views.every((r) => r.status() === 200)).toBe(true);
+    expect(await db.xpEvent.count({ where: { userId: user.id, source: "live-verified" } })).toBe(1);
+    expect(await db.pointTransaction.count({ where: { userId: user.id, reason: "Živá hra" } })).toBe(1);
+  } finally {
+    await guest.close();
+  }
+});
+
+test("proxy rejects cross-origin JSON and form mutations before authentication", async ({ request }) => {
+  expect((await request.post("/api/shop", { headers: { origin: "https://evil.test" }, data: {} })).status()).toBe(403);
+  expect((await request.post("/api/skola", { form: { name: "Evil school" } })).status()).toBe(415);
+});

@@ -60,7 +60,7 @@ export function TownStory({ locale, onClose }: { locale: Locale; onClose: () => 
     setBusy(true);
     setMsg(null);
     try {
-      const res = await fetch("/api/mestecko/pribeh", { method: "POST" });
+      const res = await fetch("/api/mestecko/pribeh", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
       const d = await res.json();
       if (res.ok && d.ok) {
         sfx.dock();

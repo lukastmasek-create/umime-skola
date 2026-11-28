@@ -12,6 +12,7 @@ datasource db {
 model User {
   id            String    @id @default(cuid())
   name          String?
+  // Case-insensitive identity additionally enforced by User_email_normalized_key (migration).
   email         String?   @unique
   emailVerified DateTime?
   image         String?
@@ -38,6 +39,7 @@ model User {
   // Vybraný avatar (id z src/lib/avatars.ts). Fotky se nenahrávají.
   avatar   String?
   title    String?
+  dailyQuizResults DailyQuizResult[]
   xpEvents XpEvent[]
   unlocks     Unlock[]
   limitedCopies LimitedCopy[]
@@ -591,6 +593,8 @@ model RateLimit {
   key         String   @id
   count       Int      @default(0)
   windowStart DateTime @default(now())
+
+  @@index([windowStart, key])
 }
 
 // Veřejná oznámení Ekonomiky (založení firmy, předehnání v žebříčku). Tabulka: prisma/sql/economy-feed.sql.
@@ -787,4 +791,19 @@ model TeacherGame {
   updatedAt DateTime @updatedAt
 
   @@index([ownerId, updatedAt])
+}
+
+// Queryable completed results; dailyquiz IdleState remains the in-progress source of truth.
+model DailyQuizResult {
+  id         String @id @default(cuid())
+  userId     String
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       String
+  score      Int
+  points     Int
+  difficulty Int
+  seconds    Int
+
+  @@unique([userId, date])
+  @@index([date, points(sort: Desc), score(sort: Desc), seconds, userId])
 }
