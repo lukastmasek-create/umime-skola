@@ -25,7 +25,8 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "cf:build": "opennextjs-cloudflare build"
+    "cf:build": "opennextjs-cloudflare build",
+    "test:integration": "node --experimental-strip-types --import ./tests/ts-resolve.mjs --test \"tests/integration/*.test.ts\""
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
