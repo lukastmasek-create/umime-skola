@@ -6,15 +6,15 @@ import { HomeProgress } from "@/components/HomeProgress";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
 import { TeacherCta } from "@/components/TeacherCta";
 import { Wave } from "@/components/SpaceDecor";
-import { PixelGround, PixelRise, PixelSeam, PixelSky } from "@/components/HomePixelScene";
-import { Campfire, Critter, PixelIcon, ShootingStar, SkyBirds } from "@/components/HomePixelArt";
+import { PixelIcon } from "@/components/HomePixelArt";
 import "./home-pixel.css";
 import "./home-motion.css";
 import "@/components/home-trans-cinematic.css";
+import "@/components/home-forest-world.css";
 import { HomeCountUp } from "@/components/HomeCountUp";
 import { FaqItem } from "@/components/FaqItem";
 import { LazyHomeLobby, LazySubjectGlobe, LazyTownLife } from "@/components/HomeLazy";
-import { HeroPixel } from "@/components/HeroPixel";
+import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { HeroTitle } from "@/components/HeroTitle";
 import { TearCard } from "@/components/TearCard";
 import { PcardArt, PcardRing, PcardTape } from "@/components/PcardArt";
@@ -132,6 +132,7 @@ export default async function Home({
 
   return (
     <div className="space-page home-px">
+      <HomeForestBackdrop />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -140,8 +141,6 @@ export default async function Home({
       <HomeCoinHud t={tt} />
       {/* 1) Vesmír: hrdina a postup */}
       <section className="gradient-hero relative isolate overflow-hidden">
-          <HeroPixel />
-          <span className="hero-halo" aria-hidden />
           <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-10 pt-12 sm:px-6 sm:pt-16 lg:pb-16 lg:pt-20">
             <div className="flex max-w-3xl flex-col items-center gap-6 text-center lg:max-w-2xl">
               <span style={{ ["--d" as string]: "0.05s" }} className="hero-in rounded-md border-2 border-[var(--edge)] bg-[var(--surface)]/80 px-2.5 py-1 text-xs font-bold uppercase tracking-widest shadow-[0_0_18px_rgba(124,108,255,0.45)]">
@@ -185,8 +184,6 @@ export default async function Home({
       <HomeSectionNav label={x.nav.label} items={navItems} />
 
       <div id="hrat" className="zone hp-z1 home-anchor">
-        <PixelSeam seed={3} />
-        <PixelSky seed={11} moon="moon"><SkyBirds seed={11} /></PixelSky>
         <section className="reveal relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6">
           <ul className="home-badges">
             {x.badges.map((b, i) => (
@@ -209,19 +206,12 @@ export default async function Home({
           items={SUBJECTS.map((sj) => ({ slug: sj.slug, color: sj.color, label: subjectText.labels[sj.value] }))}
         />
         <LazyHomeLobby locale={locale} t={getHomeLobbyText(locale)} />
-        <PixelGround kind="forest" seed={5}>
-          <Critter kind="cat" y={51} dur={48} delay={-12} />
-          <Critter kind="chick" y={51} dur={62} delay={-40} left />
-        </PixelGround>
-        <PixelRise seed={61} color="#2a3c6e" />
       </div>
 
-      <HomeTrans level={2} blendFrom="#2a3c6e" blendTo="#182754" total={5} fill="#1b2558" label={x.nav.subjects} icons={["star", "bolt", "bulb", "check", "flag"]} critters={[{ kind: "cat", dur: 40, delay: -6 }, { kind: "frog", dur: 52, delay: -20, left: true }, { kind: "chick", dur: 61, delay: -35 }]} scenery={[{ kind: "lamp", x: 60 }, { kind: "sign", x: 300 }, { kind: "crystal", x: 420 }]} stat={stats[0]} ticker={ticker} t={tt} />
+      <HomeTrans level={2} total={5} fill="#1b2558" label={x.nav.subjects} icons={["star", "bolt", "bulb", "check", "flag"]} critters={[{ kind: "cat", dur: 40, delay: -6 }, { kind: "frog", dur: 52, delay: -20, left: true }, { kind: "chick", dur: 61, delay: -35 }]} scenery={[{ kind: "lamp", x: 60 }, { kind: "sign", x: 300 }, { kind: "crystal", x: 420 }]} stat={stats[0]} ticker={ticker} t={tt} />
 
       {/* 2) Předměty: hory pod hvězdami */}
       <section id="predmety" className="zone zone-globe hp-z2 home-anchor">
-        <PixelSeam seed={23} />
-        <PixelSky seed={23} moon="planet"><ShootingStar seed={23} /></PixelSky>
         <div className="lobby-panel lobby-panel-wide relative z-10">
           <div className="reveal mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -253,11 +243,6 @@ export default async function Home({
           </div>
           <ProHomeStrip locale={locale as Locale} />
         </div>
-        <PixelGround kind="mountains" seed={9}>
-          <Campfire x={318} y={51} />
-          <Critter kind="slime" y={51} dur={70} delay={-25} />
-        </PixelGround>
-        <PixelRise seed={62} color="#3b2f6e" />
       </section>
 
       {/* 4) Hory: jak to funguje */}
@@ -279,12 +264,10 @@ export default async function Home({
         </section>
       )}
 
-      <HomeTrans level={3} blendFrom="#3b2f6e" blendTo="#141a3f" total={5} fill="#241f58" label={x.nav.sections} icons={["pulse", "star", "search", "bolt"]} critters={[{ kind: "slime", dur: 60, delay: -14 }, { kind: "owl", dur: 48, delay: -30, left: true }]} scenery={[{ kind: "chest", x: 120 }, { kind: "lamp", x: 380 }]} stat={stats[1]} ticker={ticker} t={tt} />
+      <HomeTrans level={3} total={5} fill="#241f58" label={x.nav.sections} icons={["pulse", "star", "search", "bolt"]} critters={[{ kind: "slime", dur: 60, delay: -14 }, { kind: "owl", dur: 48, delay: -30, left: true }]} scenery={[{ kind: "chest", x: 120 }, { kind: "lamp", x: 380 }]} stat={stats[1]} ticker={ticker} t={tt} />
 
       {/* 5) Zpět do vesmíru: kategorie */}
       <section id="stupne" className="zone hp-z3 home-anchor">
-        <PixelSeam seed={37} />
-        <PixelSky seed={37}><SkyBirds seed={37} /></PixelSky>
         <div className="lobby-panel relative z-10">
           <div className="reveal hp-head hp-head-center mb-7">
             <PixelIcon kind="stairs" />
@@ -312,19 +295,12 @@ export default async function Home({
             ))}
           </div>
         </div>
-        <PixelGround kind="meadow" seed={14}>
-          <Critter kind="chick" y={51} dur={55} delay={-8} />
-          <Critter kind="slime" y={51} dur={66} delay={-38} left />
-        </PixelGround>
-        <PixelRise seed={63} color="#1d4a66" />
       </section>
 
-      <HomeTrans level={4} blendFrom="#1d4a66" blendTo="#0f1a38" total={5} fill="#11223f" label={x.nav.teachers} icons={["flag", "check", "pulse", "bulb"]} critters={[{ kind: "dog", dur: 44, delay: -30 }, { kind: "robot", dur: 58, delay: -4, left: true }]} scenery={[{ kind: "sign", x: 40 }, { kind: "crystal", x: 250 }, { kind: "lamp", x: 440 }]} stat={stats[2]} ticker={ticker} t={tt} />
+      <HomeTrans level={4} total={5} fill="#11223f" label={x.nav.teachers} icons={["flag", "check", "pulse", "bulb"]} critters={[{ kind: "dog", dur: 44, delay: -30 }, { kind: "robot", dur: 58, delay: -4, left: true }]} scenery={[{ kind: "sign", x: 40 }, { kind: "crystal", x: 250 }, { kind: "lamp", x: 440 }]} stat={stats[2]} ticker={ticker} t={tt} />
 
       {/* 6) Pro učitele */}
       <section id="pro-ucitele" className="zone hp-z4 home-anchor">
-        <PixelSeam seed={41} />
-        <PixelSky seed={41} moon="moon"><ShootingStar seed={41} /></PixelSky>
         <div className="lobby-panel relative z-10">
           <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
             <div>
@@ -366,19 +342,12 @@ export default async function Home({
             />
           </div>
         </div>
-        <PixelGround kind="castle" seed={21}>
-          <Campfire x={150} y={51} />
-          <Critter kind="cat" y={51} dur={52} delay={-30} left />
-        </PixelGround>
-        <PixelRise seed={64} color="#2b3572" />
       </section>
 
-      <HomeTrans level={5} blendFrom="#2b3572" blendTo="#0e1430" total={5} fill="#182046" label={x.nav.about} icons={["pulse", "star", "bolt", "check", "flag"]} critters={[{ kind: "owl", dur: 50, delay: -22, left: true }, { kind: "dog", dur: 66, delay: -41 }, { kind: "frog", dur: 55, delay: -10 }]} scenery={[{ kind: "chest", x: 200 }, { kind: "lamp", x: 90 }]} stat={stats[3]} ticker={ticker} t={tt} />
+      <HomeTrans level={5} total={5} fill="#182046" label={x.nav.about} icons={["pulse", "star", "bolt", "check", "flag"]} critters={[{ kind: "owl", dur: 50, delay: -22, left: true }, { kind: "dog", dur: 66, delay: -41 }, { kind: "frog", dur: 55, delay: -10 }]} scenery={[{ kind: "chest", x: 200 }, { kind: "lamp", x: 90 }]} stat={stats[3]} ticker={ticker} t={tt} />
 
       {/* 7) O nás */}
       <section id="o-nas" className="zone hp-z5 home-anchor">
-        <PixelSeam seed={53} />
-        <PixelSky seed={53}><SkyBirds seed={53} /><ShootingStar seed={53} /></PixelSky>
         <div className="lobby-panel relative z-10">
           <div className="about-top">
             <div className="reveal">
@@ -468,11 +437,6 @@ export default async function Home({
           </Link>
         </div>
         </div>
-        <PixelGround kind="town" seed={31}>
-          <Critter kind="cat" y={51} dur={58} delay={-5} />
-          <Critter kind="chick" y={51} dur={64} delay={-33} />
-          <Critter kind="slime" y={51} dur={74} delay={-50} left />
-        </PixelGround>
       </section>
     </div>
   );
