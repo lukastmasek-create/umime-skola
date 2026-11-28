@@ -10,6 +10,7 @@ import { PixelGround, PixelRise, PixelSeam, PixelSky } from "@/components/HomePi
 import { Campfire, Critter, PixelIcon, ShootingStar, SkyBirds } from "@/components/HomePixelArt";
 import "./home-pixel.css";
 import "./home-motion.css";
+import "@/components/home-trans-cinematic.css";
 import { HomeCountUp } from "@/components/HomeCountUp";
 import { FaqItem } from "@/components/FaqItem";
 import { LazyHomeLobby, LazySubjectGlobe, LazyTownLife } from "@/components/HomeLazy";

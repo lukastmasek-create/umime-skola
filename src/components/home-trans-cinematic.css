@@ -1,0 +1,94 @@
+/* Pixel landscape, real translated text and reusable sprites share one banner. */
+.home-px .hp-trans-cinematic {
+  margin-top: -12px;
+  padding-top: 0;
+  clip-path: none;
+  background: #091b32;
+  border-block: 2px solid #233e53;
+  contain: layout style;
+  opacity: 1;
+  translate: none;
+}
+.hp-trans-landscape {
+  position: relative;
+  height: clamp(96px, 12vw, 176px);
+  overflow: hidden;
+  background: linear-gradient(#111d3e 0 28%, #122641 28% 62%, #17344a 62%);
+}
+.hp-trans-landscape svg { display: block; width: 100%; height: 100%; }
+.home-px .hp-trans-cinematic .hp-trans-dither-top { top: clamp(96px, 12vw, 176px); opacity: .25; }
+.home-px .hp-trans-cinematic .hp-trans-top { padding: 26px 24px 12px; gap: 20px; }
+.home-px .hp-trans-cinematic .hp-trans-banner { gap: 16px; }
+.home-px .hp-trans-cinematic .hp-trans-lv {
+  padding: 12px 14px;
+  color: #15212e;
+  background: #ffd86b;
+  box-shadow: inset 3px 3px #fff0a6, inset -3px -3px #bb852d, 0 0 0 3px #06111f, 4px 5px #06111f;
+}
+.home-px .hp-trans-cinematic .hp-trans-bar { gap: 5px; padding: 4px; }
+.home-px .hp-trans-cinematic .hp-trans-bar span { width: 21px; height: 16px; }
+.home-px .hp-trans-cinematic .hp-trans-bar span.on { box-shadow: inset 0 3px #c9f599, inset 0 -4px #649b3f; }
+.home-px .hp-trans-cinematic .hp-trans-icons { gap: 14px; }
+.home-px .hp-trans-cinematic .hp-trans-chip {
+  width: 42px; height: 42px;
+  box-shadow: inset 2px 2px #ffffff26, inset -2px -2px #0005, 4px 5px #040d1d;
+  animation-duration: 4s;
+}
+.home-px .hp-trans-cinematic .hp-trans-chip svg { width: 22px; height: 22px; }
+.home-px .hp-trans-cinematic .hp-trans-stat-n { font-size: 32px; }
+.home-px .hp-trans-cinematic .hp-trans-tip { padding: 8px 24px 24px; font-size: 14px; line-height: 1.7; align-items: baseline; }
+.home-px .hp-trans-cinematic .hp-trans-tip-ic { flex-shrink: 0; }
+.home-px .hp-trans-cinematic .hp-trans-ticker {
+  padding: 12px 0;
+  background: #060f22;
+  border-color: #273d56;
+  font-size: 12px;
+}
+.home-px .hp-trans-cinematic .hp-trans-ticker-in { animation-duration: 64s; }
+.home-px .hp-trans-cinematic .hp-trans-ticker:hover .hp-trans-ticker-in { animation-play-state: paused; }
+.home-px .hp-trans-cinematic .hp-trans-scene { height: clamp(110px, 12vw, 160px); background: #0b2034; }
+.home-px .hp-trans-cinematic .hp-trans-life { bottom: 8%; height: 85%; z-index: 2; }
+.home-px .hp-trans-cinematic .hp-trans-far { opacity: .4; will-change: auto; }
+.home-px .hp-trans-cinematic .hp-trans-mid { opacity: .4; will-change: auto; }
+.home-px .hp-trans-cinematic .hp-trans-woodland { height: 100%; z-index: 1; }
+.home-px .hp-trans-cinematic .hp-trans-glow { filter: none; animation: hp-lantern-light 4s steps(4, end) infinite; }
+.home-px .hp-trans-cinematic .hp-coin { bottom: 44px; width: 44px; height: 44px; padding: 10px; }
+.home-px .hp-trans-cinematic .hp-trans-bubble { bottom: 74px; }
+.home-px .hp-trans-cinematic .hp-gate,
+.home-px .hp-trans-cinematic .hp-gate-plate { display: none; }
+.hp-trans-clouds { animation: hp-cloud-drift 18s ease-in-out infinite alternate; }
+.hp-trans-window { animation: hp-lantern-light 4s steps(4, end) infinite; }
+.hp-trans-firefly { position: absolute; width: 3px; height: 3px; background: #ffe49c; animation: hp-firefly-drift 6s ease-in-out infinite; }
+.hp-trans-firefly-a { left: 17%; top: 66%; }
+.hp-trans-firefly-b { left: 65%; top: 78%; animation-delay: -2s; }
+.hp-trans-firefly-c { left: 87%; top: 62%; animation-delay: -4s; }
+@keyframes hp-cloud-drift { to { transform: translateX(12px); } }
+@keyframes hp-firefly-drift { 0%, 100% { transform: translate(0, 0); opacity: .2; } 50% { transform: translate(6px, -8px); opacity: .85; } }
+@keyframes hp-lantern-light { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
+/* Pause every decoration outside the viewport, including shared critter sprites. */
+.home-px .hp-trans-cinematic:not(.is-near) *,
+.home-px .hp-trans-cinematic:not(.is-near) *::before,
+.home-px .hp-trans-cinematic:not(.is-near) *::after { animation-play-state: paused !important; }
+@media (max-width: 640px) {
+  .home-px .hp-trans-cinematic .hp-trans-top { padding: 20px 16px 8px; gap: 16px 8px; }
+  .home-px .hp-trans-cinematic .hp-trans-banner { flex: 1 1 100%; gap: 12px; }
+  .home-px .hp-trans-cinematic .hp-trans-label { white-space: normal; font-size: 11px; }
+  .home-px .hp-trans-cinematic .hp-trans-bar span { width: 16px; height: 12px; }
+  .home-px .hp-trans-cinematic .hp-trans-icons { display: flex; gap: 10px; }
+  .home-px .hp-trans-cinematic .hp-trans-chip { width: 30px; height: 30px; }
+  .home-px .hp-trans-cinematic .hp-trans-chip svg { width: 16px; height: 16px; }
+  .home-px .hp-trans-cinematic .hp-trans-stat-n { font-size: 24px; }
+  .home-px .hp-trans-cinematic .hp-trans-tip { display: block; padding: 12px 16px 20px; }
+  .home-px .hp-trans-cinematic .hp-trans-tip-ic { margin-right: 6px; }
+  .home-px .hp-trans-cinematic .hp-trans-ticker { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-px .hp-trans-cinematic *, .home-px .hp-trans-cinematic *::before, .home-px .hp-trans-cinematic *::after { animation: none !important; transition: none !important; }
+  .home-px .hp-trans-cinematic :is(.hp-trans-far, .hp-trans-mid) { transform: none; }
+  .home-px .hp-trans-cinematic .hp-coin.is-taken { opacity: 0; }
+}
+:root[data-motion="off"] .home-px .hp-trans-cinematic *,
+:root[data-motion="off"] .home-px .hp-trans-cinematic *::before,
+:root[data-motion="off"] .home-px .hp-trans-cinematic *::after { animation: none !important; transition: none !important; }
+:root[data-motion="off"] .home-px .hp-trans-cinematic :is(.hp-trans-far, .hp-trans-mid) { transform: none; }
+:root[data-motion="off"] .home-px .hp-trans-cinematic .hp-coin.is-taken { opacity: 0; }

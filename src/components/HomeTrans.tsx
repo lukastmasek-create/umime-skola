@@ -5,6 +5,7 @@ import { Critter, type CritterKind } from "@/components/HomePixelArt";
 import { Sprite } from "@/components/HomePixelScene";
 import { HangIcon } from "@/components/HangDecor";
 import { HomeCountUp } from "@/components/HomeCountUp";
+import { HomeTransLandscape } from "@/components/HomeTransLandscape";
 import type { HomeTransText } from "@/i18n/home-trans";
 
 // Herní přechod mezi sekcemi úvodní stránky („level“):
@@ -148,6 +149,7 @@ export function HomeTrans({
     const nearIo = new IntersectionObserver(
       ([e]) => {
         near = e.isIntersecting;
+        el.classList.toggle("is-near", near);
       },
       { rootMargin: "220px 0px" },
     );
@@ -165,7 +167,6 @@ export function HomeTrans({
     };
     if (!still) {
       window.addEventListener("scroll", onScroll, { passive: true });
-      near = true;
       onScroll();
     }
     return () => {
@@ -188,10 +189,11 @@ export function HomeTrans({
   return (
     <div
       ref={ref}
-      className={`hp-trans${open ? " is-open" : ""}`}
+      className={`hp-trans hp-trans-cinematic${open ? " is-open" : ""}`}
       style={{ ["--tf" as string]: fill }}
       onPointerEnter={() => blip("hello")}
     >
+      <HomeTransLandscape />
       <span className="hp-trans-dither hp-trans-dither-top" aria-hidden />
 
       <div className="hp-trans-top">
@@ -238,6 +240,7 @@ export function HomeTrans({
       </div>
 
       <div className="hp-trans-scene" aria-hidden>
+        <HomeTransLandscape foreground />
         <svg className="hp-trans-far" viewBox="0 0 480 64" preserveAspectRatio="none" shapeRendering="crispEdges">
           <path d={ridge(level, 30, 8)} fill="rgba(255,255,255,0.06)" />
         </svg>
@@ -256,7 +259,6 @@ export function HomeTrans({
           {critters.map((c, i) => (
             <Critter key={i} kind={c.kind} y={53} dur={c.dur} delay={c.delay} left={c.left} />
           ))}
-          <rect x="0" y="53" width="480" height="11" fill="rgba(0,0,0,0.35)" />
         </svg>
         <span className="hp-trans-bubble">{t.hello}</span>
       </div>
@@ -268,6 +270,7 @@ export function HomeTrans({
           className={`hp-coin${taken[i] ? " is-taken" : ""}`}
           style={{ left: `${x}%`, ["--i" as string]: i }}
           aria-label={t.coinPick}
+          disabled={taken[i]}
           tabIndex={taken[i] ? -1 : 0}
           onClick={() => take(i)}
         >
