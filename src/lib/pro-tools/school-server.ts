@@ -4,6 +4,7 @@ import { requireTierUserId } from "@/lib/pro-server";
 import { requireMember } from "@/lib/teams/server";
 import { cleanSnapshot, shuffle, type SnapQuestion } from "@/lib/teams/logic";
 import { REVIEW_GAME, normalizeReview, type ReviewState } from "@/lib/review";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 /** Učitel v týmu na účtu se školním tarifem. */
 export async function requireSchoolTeacher(teamId: string): Promise<string> {
@@ -45,7 +46,10 @@ export function choiceOnly(rows: QRow[]): SnapQuestion[] {
 }
 
 export async function courseQuestionsBySlug(slug: string): Promise<{ title: string; questions: SnapQuestion[] }> {
-  const course = await prisma.course.findFirst({ where: { slug, published: true }, select: { title: true, questions: { select: questionSelect } } });
+  const course = await prisma.course.findFirst({
+    where: { slug, published: true },
+    select: { title: true, questions: { where: notPlaceholderQuestion(), select: questionSelect } },
+  });
   if (!course) throw new LiveError("course-not-found", 404);
   return { title: course.title, questions: choiceOnly(course.questions) };
 }

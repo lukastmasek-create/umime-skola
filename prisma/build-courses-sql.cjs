@@ -6,6 +6,7 @@
 //     qs: [ [obtížnost 1-5, "otázka", "správná odpověď", ["špatná 1","špatná 2","špatná 3"], "vysvětlení"], ... ] } ] }
 
 const fs = require("fs");
+const { TITLE_PLACEHOLDER_PREFIXES } = require("../scripts/purge-placeholder-questions.cjs");
 const path = require("path");
 
 const contentDir = path.join(__dirname, "content");
@@ -27,6 +28,8 @@ function seededRandom(seed) {
   };
 }
 
+// Stejná definice placeholdu jako v aplikaci a v úklidu databáze.
+const isPlaceholder = (prompt) => /\(rozšíření \d+\)/.test(prompt) || TITLE_PLACEHOLDER_PREFIXES.some((p) => String(prompt).trimStart().startsWith(p));
 const esc = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const SUBJECTS = ["CESTINA", "LITERATURA", "ANGLICTINA", "NEMCINA", "RUSTINA", "MATEMATIKA", "DEJEPIS", "ZEMEPIS", "PRIRODOPIS", "FYZIKA", "CHEMIE", "OBCANKA", "HUDEBKA", "FRANCOUZSTINA", "SPANELSTINA"];
 
@@ -94,7 +97,7 @@ for (const file of files) {
       if (seenPrompts.has(prompt)) problems.push(`${at}: duplicitní otázka`);
       seenPrompts.add(prompt);
       if (prompt.includes("___")) problems.push(`${at}: otázka s ___ patří do psaných testů, ne sem`);
-      if (/\(rozšíření \d+\)/.test(prompt) || /^Kurz „.*“ se zaměřuje na uvedené téma\.$/.test(explanation)) problems.push(`${at}: šablonová otázka o názvu kurzu`);
+      if (isPlaceholder(prompt) || /^Kurz „.*“ se zaměřuje na uvedené téma\.$/.test(explanation)) problems.push(`${at}: šablonová otázka o názvu kurzu`);
 
       const rand = seededRandom(`${course.slug}:${index}`);
       const options = [...all];

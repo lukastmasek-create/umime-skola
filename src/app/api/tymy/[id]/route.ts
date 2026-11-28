@@ -8,6 +8,7 @@ import {
 import { requireMember, requireUserId } from "@/lib/teams/server";
 import { randomCode } from "@/lib/social";
 import { cleanSetQuestions, isChoice } from "@/lib/live/logic";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const dynamic = "force-dynamic";
 
@@ -124,7 +125,13 @@ async function buildQuestions(body: Record<string, unknown>, userId: string): Pr
     const diff = Math.floor(Number(body.difficulty));
     const course = await prisma.course.findFirst({
       where: { slug: String(body.slug ?? ""), published: true },
-      select: { title: true, questions: { where: diff >= 1 && diff <= 5 ? { difficulty: diff } : {}, select: { prompt: true, options: true, correctIndex: true, answers: true, explanation: true } } },
+      select: {
+        title: true,
+        questions: {
+          where: { ...(diff >= 1 && diff <= 5 ? { difficulty: diff } : {}), ...notPlaceholderQuestion() },
+          select: { prompt: true, options: true, correctIndex: true, answers: true, explanation: true },
+        },
+      },
     });
     if (!course) throw new LiveError("course-not-found", 404);
     return { questions: pick(course.questions), title: course.title };
@@ -132,7 +139,11 @@ async function buildQuestions(body: Record<string, unknown>, userId: string): Pr
   if (source === "subject") {
     // Denní kvíz: náhodné otázky z celého předmětu.
     const subject = String(body.subject ?? "");
-    const ids = await prisma.question.findMany({ where: { course: { subject: subject as never, published: true } }, select: { id: true }, take: 4000 });
+    const ids = await prisma.question.findMany({
+      where: { course: { subject: subject as never, published: true }, ...notPlaceholderQuestion() },
+      select: { id: true },
+      take: 4000,
+    });
     const chosen = shuffle(ids).slice(0, count * 2).map((x) => x.id);
     const rows = await prisma.question.findMany({ where: { id: { in: chosen } }, select: { prompt: true, options: true, correctIndex: true, answers: true, explanation: true } });
     return { questions: pick(rows), title: `Kvíz: ${subject.toLowerCase()}` };

@@ -1,8 +1,11 @@
 // Audit all authored course questions without connecting to the production database.
 const fs = require('node:fs');
 const path = require('node:path');
+const { TITLE_PLACEHOLDER_PREFIXES } = require('./purge-placeholder-questions.cjs');
 const contentDir = path.join(__dirname, '..', 'prisma', 'content');
 const extraDir = path.join(__dirname, '..', 'prisma', 'content-extra');
+// Stejná definice placeholdu jako v aplikaci a v úklidu databáze.
+const isPlaceholder = (prompt) => /\(rozšíření \d+\)/.test(prompt) || TITLE_PLACEHOLDER_PREFIXES.some((p) => String(prompt).trimStart().startsWith(p));
 const courses = [];
 const errors = [];
 const review = [];
@@ -31,7 +34,7 @@ for (const file of fs.readdirSync(contentDir).filter(f => f.endsWith('.cjs')).so
       const key = String(prompt).trim().toLocaleLowerCase('cs').replace(/\s+/g, ' ');
       if (prompts.has(key)) errors.push(`${at}: duplicate prompt`);
       prompts.add(key);
-      if (/\(rozšíření \d+\)/.test(prompt) || /^Kurz „.*“ se zaměřuje na uvedené téma\.$/.test(explanation)) errors.push(`${at}: course-title placeholder`);
+      if (isPlaceholder(prompt) || /^Kurz „.*“ se zaměřuje na uvedené téma\.$/.test(explanation)) errors.push(`${at}: course-title placeholder`);
     }
     courses.push({slug: course.slug, title: course.title, subject, count: qs.length, difficulty: counts});
   }

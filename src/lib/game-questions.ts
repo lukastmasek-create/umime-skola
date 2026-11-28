@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import type { GameQuestion } from "@/i18n/game";
 import { pickGameQuestions, type GameRow } from "@/lib/game-pick";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 // Otázky kurzu pro hry: přednostně z dané obtížnosti, ale když jich je málo,
 // doplní se nejbližšími obtížnostmi. Dřív se braly jen otázky přesně zvolené
@@ -17,6 +18,7 @@ export async function loadGameQuestions(
       title: true,
       levels: { where: { order: difficulty, published: true }, select: { id: true } },
       questions: {
+        where: notPlaceholderQuestion(),
         select: {
           id: true,
           prompt: true,

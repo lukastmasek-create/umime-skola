@@ -7,6 +7,7 @@ import { loadGameState, saveGameState } from "@/lib/pro-tools/server";
 import { clampSize, examMinutes, sample, scoreExam } from "@/lib/pro-tools/exam";
 import { dayKey } from "@/lib/gamify";
 import { withinRateLimit } from "@/lib/rate-limit";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,11 @@ export async function GET(request: Request) {
     const subject = parseSubject(params.get("predmet"));
     const n = clampSize(params.get("n"));
     const where = { course: { published: true, category: "PRIJIMACKY" as const, subject } };
-    const ids = await prisma.question.findMany({ where: { ...where, options: { isEmpty: false } }, select: { id: true }, take: 3000 });
+    const ids = await prisma.question.findMany({
+      where: { ...where, options: { isEmpty: false }, ...notPlaceholderQuestion() },
+      select: { id: true },
+      take: 3000,
+    });
     if (ids.length < 10) throw new LiveError("not-enough-questions", 404);
     const picked = sample(ids, Math.min(n, ids.length)).map((q) => q.id);
     const rows = await prisma.question.findMany({

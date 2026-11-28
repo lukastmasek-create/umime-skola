@@ -9,6 +9,7 @@ import {
   assignmentQuestions, cleanGame, cleanKind, cleanTitle, dilnaPrompt, DILNA_MAX_LIBRARY, gameFromRow, isAssignable, sourceFromQuestions, type DilnaKind, type GameData,
 } from "@/lib/pro-tools/dilna";
 import { isLocale } from "@/i18n/config";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +27,10 @@ function toGameRow(r: Row) {
 async function courseSource(body: Record<string, unknown>): Promise<{ title: string; text: string }> {
   const where = typeof body.courseId === "string" && body.courseId ? { id: body.courseId } : { slug: str(body.slug) };
   if (!("id" in where) && !where.slug) throw new LiveError("course-not-found", 404);
-  const course = await prisma.course.findFirst({ where: { ...where, published: true }, select: { title: true, questions: { select: questionSelect } } });
+  const course = await prisma.course.findFirst({
+    where: { ...where, published: true },
+    select: { title: true, questions: { where: notPlaceholderQuestion(), select: questionSelect } },
+  });
   if (!course) throw new LiveError("course-not-found", 404);
   const rows = choiceOnly(course.questions).slice(0, 15);
   if (rows.length === 0) throw new LiveError("no-questions");

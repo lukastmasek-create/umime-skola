@@ -5,6 +5,7 @@ import { handle, readJson } from "@/lib/live/http";
 import { cleanQuestions, cleanSettings, LIMITS, MODES } from "@/lib/live/logic";
 import { createRoom, LiveError } from "@/lib/live/service";
 import type { LiveMode, LiveQuestion } from "@/lib/live/types";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,11 @@ export async function POST(request: Request) {
       const course = await prisma.course.findFirst({ where: { slug: String(source.slug), published: true }, select: { id: true, title: true } });
       if (!course) throw new LiveError("course-not-found", 404);
       const rows = await prisma.question.findMany({
-        where: { courseId: course.id, ...(Number.isInteger(difficulty) && difficulty >= 1 && difficulty <= 5 ? { difficulty } : {}) },
+        where: {
+          courseId: course.id,
+          ...(Number.isInteger(difficulty) && difficulty >= 1 && difficulty <= 5 ? { difficulty } : {}),
+          ...notPlaceholderQuestion(),
+        },
         select: { prompt: true, options: true, correctIndex: true, explanation: true },
       });
       questions = cleanQuestions(shuffle(rows.filter(row => row.options.length === 4 && row.correctIndex >= 0 && row.correctIndex < 4)).slice(0, count));

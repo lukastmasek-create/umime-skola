@@ -1,14 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createRequire } from "node:module";
+import { isPlaceholderQuestion, notPlaceholderQuestion, PLACEHOLDER_PREFIXES } from "./placeholder-questions.ts";
 
-// Filtr placeholder otázek je CommonJS (používá ho i import do DB), načteme ho stejně.
+// Filtr používaný úklidem databáze (CommonJS) – musí říkat totéž co aplikace.
 const require = createRequire(import.meta.url);
-const { TITLE_PLACEHOLDER_RE } = require("../../scripts/purge-placeholder-questions.cjs");
+const { TITLE_PLACEHOLDER_PREFIXES, TITLE_PLACEHOLDER_RE } = require("../../scripts/purge-placeholder-questions.cjs");
 
-const prefixRe = new RegExp(TITLE_PLACEHOLDER_RE);
-const rozsireniRe = /\(rozšíření [0-9]+\)/;
-const isPlaceholder = (prompt: string) => prefixRe.test(prompt) || rozsireniRe.test(prompt);
+const isPlaceholder = isPlaceholderQuestion;
 
 test("chytí otázku ze screenshotu i s pozůstatkem (rozšíření N)", () => {
   // přesně to, co se ukazovalo ve hře
@@ -59,4 +58,32 @@ test("kurz s vlastní bankou nemá v SQL žádné placeholder zadání", async (
     }
   }
   assert.deepEqual(offenders.slice(0, 5), []);
+});
+
+test("aplikace, úklid i SQL sdílejí stejný seznam predpon", () => {
+  assert.deepEqual([...PLACEHOLDER_PREFIXES], [...TITLE_PLACEHOLDER_PREFIXES]);
+  const prefixRe = new RegExp(TITLE_PLACEHOLDER_RE);
+  for (const prefix of PLACEHOLDER_PREFIXES) {
+    const sample = `${prefix} „Nějaký kurz“?`;
+    assert.equal(prefixRe.test(sample), true, prefix);
+    assert.equal(isPlaceholder(sample), true, prefix);
+  }
+});
+
+test("filtr pro databázi vynechá placeholdery a běžné otázky nechá", () => {
+  const where = notPlaceholderQuestion() as { NOT: { OR: { prompt: Record<string, string> }[] } };
+  assert.equal(where.NOT.OR.length, PLACEHOLDER_PREFIXES.length + 1);
+  const matches = (prompt: string) =>
+    where.NOT.OR.some((cond) => {
+      if ("startsWith" in cond.prompt) return prompt.trimStart().startsWith(cond.prompt.startsWith);
+      return prompt.includes(cond.prompt.contains);
+    });
+  // stejné výsledky jako v paměti
+  for (const s of [
+    "Který popis odpovídá kurzu „Čtení s porozuměním“? (rozšíření 16312)",
+    "Co znamená die Mutter?",
+    "Kdy začala první světová válka?",
+  ]) {
+    assert.equal(matches(s), isPlaceholder(s), s);
+  }
 });

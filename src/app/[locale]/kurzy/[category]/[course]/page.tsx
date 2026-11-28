@@ -10,6 +10,7 @@ import { getTestText } from "@/i18n/test";
 import { isLocale, tr8, type Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const revalidate = 0;
 
@@ -21,8 +22,8 @@ const solutionLabel = tr8("Zobrazit řešení", "Show solution", "Lösung anzeig
 const DIFFICULTIES = [1, 2, 3, 4, 5];
 
 // Metadata a stránka sdílejí výsledek v rámci jednoho požadavku.
-const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)[number]["value"]) =>
-  prisma.course.findFirst({
+const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)[number]["value"]) => {
+  const course = await prisma.course.findFirst({
     where: { slug: courseSlug, category, published: true },
     select: {
       title: true,
@@ -31,16 +32,19 @@ const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)
       subject: true,
       grade: true,
       questions: {
-        where: { answers: { isEmpty: true } },
+        where: { answers: { isEmpty: true }, ...notPlaceholderQuestion() },
         orderBy: [{ difficulty: "asc" }, { order: "asc" }, { id: "asc" }],
         take: 8,
         select: { id: true, prompt: true, options: true, correctIndex: true, explanation: true },
       },
-      _count: { select: { questions: true } },
       levels: { where: { published: true }, select: { order: true } },
     },
-  }),
-);
+  });
+  if (!course) return null;
+  // Počet otázek musí sedět s tím, co se opravdu dá hrát (placeholdery se nepočítají).
+  const total = await prisma.question.count({ where: { courseId: course.id, ...notPlaceholderQuestion() } });
+  return { ...course, total };
+});
 
 export async function generateMetadata({
   params,
@@ -152,7 +156,7 @@ export default async function CoursePage({
           {course.description && <p className="mt-2 text-[var(--muted)]">{course.description}</p>}
           <div className="flex flex-wrap gap-2">
             {course.grade && <p className="refresh-course-meta">{gradeLabel(locale, category.slug, course.grade)}</p>}
-            <p className="refresh-course-meta">{questionsLabel[locale]} <strong>{new Intl.NumberFormat(locale).format(course._count.questions)}</strong></p>
+            <p className="refresh-course-meta">{questionsLabel[locale]} <strong>{new Intl.NumberFormat(locale).format(course.total)}</strong></p>
           </div>
         </div>
       </header>

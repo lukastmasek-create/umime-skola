@@ -4,6 +4,7 @@ import { getCategoryBySlug } from "@/lib/taxonomy";
 import { getTestText } from "@/i18n/test";
 import { isLocale, type Locale } from "@/i18n/config";
 import { TestRunner, type TestQuestion } from "@/components/TestRunner";
+import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const revalidate = 0;
 
@@ -42,7 +43,7 @@ export default async function CourseTestPage({
         id: true,
         title: true,
         questions: {
-          where: { difficulty },
+          where: { difficulty, ...notPlaceholderQuestion() },
           select: {
             id: true,
             prompt: true,
