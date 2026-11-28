@@ -26,6 +26,7 @@ const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)
   const course = await prisma.course.findFirst({
     where: { slug: courseSlug, category, published: true },
     select: {
+      id: true,
       title: true,
       slug: true,
       description: true,
