@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { motionTokens, popupMotion } from "@/lib/motion";
+import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Group, Tab } from "@/lib/navigation";
@@ -76,6 +79,7 @@ function LanguageLinks({ locale, className, onPick }: { locale: Locale; classNam
 // Řada hlavních rozbalovacích skupin pod logem (jen na širokých obrazovkách);
 // ostatní skupiny a celou navigaci na užších obrazovkách nabízí MobileMenu.
 export function NavTabs({ groups }: { groups: Group[] }) {
+  const reduced = useMotionPreference();
   const pathname = usePathname();
   const [opened, setOpened] = useState<{ key: string; path: string | null } | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -128,8 +132,9 @@ export function NavTabs({ groups }: { groups: Group[] }) {
               {group.label}
               <span aria-hidden className={`nav-caret ${open ? "nav-caret-open" : ""}`}><SketchIcon kind="chevron" size={14} /></span>
             </button>
+            <AnimatePresence>
             {open && (
-              <div className="nav-panel absolute left-0 top-full z-50 mt-1 flex min-w-60 flex-col gap-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-2 shadow-[0_6px_0_var(--shadow-ink)]">
+              <motion.div key={group.key} {...popupMotion(reduced)} className="nav-panel absolute left-0 top-full z-50 mt-1 flex min-w-60 flex-col gap-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-2 shadow-[0_6px_0_var(--shadow-ink)]">
                 <div className="mb-1 flex items-center gap-3 rounded-xl bg-[var(--surface-muted)] px-3 py-2">
                   <GroupIcon id={group.key} size={44} />
                   <span className="text-base font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
@@ -147,8 +152,9 @@ export function NavTabs({ groups }: { groups: Group[] }) {
                     {tab.label}
                   </Link>
                 ))}
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         );
       })}
@@ -160,6 +166,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
 // rozklikávají, otevřená je vždy jen jedna.
 export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Group[]; t: MenuText }) {
   const pathname = usePathname();
+  const reduced = useMotionPreference();
   const [open, setOpen] = useState(false);
   const [openKey, setOpenKey] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -202,8 +209,11 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
         <span className="hidden min-[400px]:inline">{open ? t.closeMenu : t.menu}</span>
       </button>
 
+      <AnimatePresence>
       {open && (
-        <div
+        <motion.div
+          key="mobile-menu"
+          {...popupMotion(reduced)}
           id="mobile-menu"
           className="site-menu absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b-2 border-[var(--edge)] bg-[var(--surface)] px-4 pb-5 pt-4"
         >
@@ -228,8 +238,13 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                     </span>
                     <span aria-hidden><SketchIcon kind={expanded ? "chevronUp" : "chevron"} size={16} /></span>
                   </button>
+                  <AnimatePresence initial={false}>
                   {expanded && (
-                    <div id={`menu-group-${group.key}`} className="menu-items mt-2 grid grid-cols-1 gap-1">
+                    <motion.div key={group.key}
+                      initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reduced ? 0 : motionTokens.duration.normal, ease: motionTokens.easing.smooth }}
+                      id={`menu-group-${group.key}`} className="menu-items mt-2 grid grid-cols-1 gap-1 overflow-hidden">
                       {group.items.map((tab) => (
                         <Link
                           key={tab.key}
@@ -247,14 +262,16 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                           <LanguageLinks locale={locale} className={itemClass} onPick={() => setOpen(false)} />
                         </>
                       )}
-                    </div>
+                    </motion.div>
                   )}
+                  </AnimatePresence>
                 </div>
               );
             })}
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

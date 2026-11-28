@@ -7,6 +7,7 @@ import "../learning-motion.css";
 import "../pixel-scene.css";
 import "../chrome-pixel.css";
 import "../design-refresh.css";
+import "../smooth-motion.css";
 import { siteSearch } from "@/i18n/site-search";
 import { HeaderShop, MobileMenu, NavTabs } from "@/components/NavTabs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -18,6 +19,7 @@ import { HeaderScroll } from "@/components/HeaderScroll";
 import { PencilScrollbar } from "@/components/PencilScrollbar";
 import { GlobalShortcuts } from "@/components/GlobalShortcuts";
 import { CookieNotice } from "@/components/CookieNotice";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { SiteMotion } from "@/components/SiteMotion";
 import { OffscreenPause } from "@/components/OffscreenPause";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -144,6 +146,7 @@ export default async function LocaleLayout({
         <ParentalGuard locale={locale as Locale} />
         <PencilScrollbar />
         <SiteMotion />
+        <SmoothScroll />
         <OffscreenPause />
         <GlobalShortcuts locale={locale} groups={groups} t={menuText} />
         <main id="obsah" tabIndex={-1} className="world flex-1 outline-none">{children}</main>

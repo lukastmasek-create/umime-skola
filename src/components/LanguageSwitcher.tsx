@@ -3,12 +3,16 @@
 import { SketchIcon } from "@/components/SketchIcons";
 
 import { useState, useRef, useEffect } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { popupMotion } from "@/lib/motion";
+import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { locales, localeNames, localeFlags, type Locale } from "@/i18n/config";
 import { setLocaleCookie } from "@/lib/locale-cookie";
 
 export function LanguageSwitcher({ current }: { current: Locale }) {
+  const reduced = useMotionPreference();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -53,8 +57,9 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
         <span>{current.toUpperCase()}</span>
         <span className="text-[var(--muted)]"><SketchIcon kind="chevron" size={14} /></span>
       </button>
+      <AnimatePresence>
       {open && (
-        <div id="language-menu" className="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]">
+        <motion.div key="language-menu" {...popupMotion(reduced)} id="language-menu" className="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]">
           {locales.map((locale) => (
             <Link
               key={locale}
@@ -82,8 +87,9 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
               {localeNames[locale]}
             </Link>
           ))}
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

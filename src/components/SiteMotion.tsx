@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { useMotionPreference } from "./useMotionPreference";
 
 // Celostránkový pohyb: světlo za kurzorem na kartách, klikací prstýnek na tlačítkách,
 // plynulý nástup bloků pod ohybem (IntersectionObserver bez sekání scroll-timeline) a jemný přechod mezi stránkami.
@@ -40,23 +41,26 @@ function motionOff() {
 
 export function SiteMotion() {
   const pathname = usePathname();
+  const reduced = useMotionPreference();
 
-  // Jemný nástup obsahu při přepnutí stránky (po skončení se třída odebere, aby translate na <main>
-  // nevytvářel containing block pro position: fixed prvky uvnitř stránky).
+  // Jemný nástup obsahu při přepnutí stránky; opacity neovlivní position: fixed potomky.
   useEffect(() => {
-    const main = document.getElementById("main-content");
+    const main = document.getElementById("obsah");
     if (!main || motionOff()) return;
     main.classList.remove("sm-page");
     void main.offsetWidth;
     main.classList.add("sm-page");
-    const clear = () => main.classList.remove("sm-page");
-    main.addEventListener("animationend", clear, { once: true });
+    const clear = (event?: AnimationEvent) => {
+      if (!event || event.target === main) main.classList.remove("sm-page");
+    };
+    main.addEventListener("animationend", clear);
     const t = window.setTimeout(clear, 500);
     return () => {
       main.removeEventListener("animationend", clear);
       window.clearTimeout(t);
+      main.classList.remove("sm-page");
     };
-  }, [pathname]);
+  }, [pathname, reduced]);
 
   // Světlo na kartách a klikací prstýnek: jen pro myš, jeden posluchač na okno.
   useEffect(() => {
@@ -151,7 +155,7 @@ export function SiteMotion() {
           }
           const explicitIdx = Number(el.style.getPropertyValue("--i"));
           const slot = Number.isFinite(explicitIdx) && el.style.getPropertyValue("--i") !== "" ? explicitIdx : col;
-          const delay = Math.min(slot, 5) * 48;
+          const delay = Math.max(0, Math.min(slot, 3)) * 55;
           el.style.setProperty("--sm-d", `${delay}ms`);
           el.classList.remove("sm-pre");
           el.classList.add("sm-in");
@@ -174,7 +178,7 @@ export function SiteMotion() {
       document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
         if (seen.has(el)) return;
         // Přeskočíme vnořené karty uvnitř už sledované karty a prvky s vlastním useReveal (.gc-item)
-        if (el.closest(".gc-item") || el.parentElement?.closest(REVEAL)) {
+        if (el.closest(".gc-item") || el.parentElement?.closest(REVEAL) || el.closest("dialog, [role=dialog], [data-no-reveal]")) {
           seen.add(el);
           return;
         }
@@ -189,8 +193,14 @@ export function SiteMotion() {
     }
 
     const raf = requestAnimationFrame(scan);
-    const mo = new MutationObserver(() => scan());
-    const main = document.getElementById("main-content");
+    let scanFrame = 0;
+    const mo = new MutationObserver(() => {
+      if (!scanFrame) scanFrame = requestAnimationFrame(() => {
+        scanFrame = 0;
+        scan();
+      });
+    });
+    const main = document.getElementById("obsah");
     if (main) mo.observe(main, { childList: true, subtree: true });
 
     // Pokud uživatel během prohlížení vypne animace v hlavičce, okamžitě odkryjeme čekající prvky.
@@ -204,12 +214,13 @@ export function SiteMotion() {
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(scanFrame);
       io.disconnect();
       mo.disconnect();
       attrMo.disconnect();
       document.querySelectorAll<HTMLElement>(".sm-pre").forEach((el) => el.classList.remove("sm-pre"));
     };
-  }, [pathname]);
+  }, [pathname, reduced]);
 
   return null;
 }
