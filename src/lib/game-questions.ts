@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import type { GameQuestion } from "@/i18n/game";
 import { pickGameQuestions, type GameRow } from "@/lib/game-pick";
 import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
+import type { SeenRounds } from "@/lib/game-rotation";
 
 // Otázky kurzu pro hry: přednostně z dané obtížnosti, ale když jich je málo,
 // doplní se nejbližšími obtížnostmi. Dřív se braly jen otázky přesně zvolené
@@ -11,6 +12,7 @@ export async function loadGameQuestions(
   category: "ZAKLADNI" | "STREDNI" | "PRIJIMACKY" | "MATURITA",
   difficulty: number,
   size: number,
+  seen: SeenRounds = [],
 ): Promise<{ title: string; questions: GameQuestion[]; hasLevel: boolean } | null> {
   const course = await prisma.course.findFirst({
     where: { slug: courseSlug, category, published: true },
@@ -36,7 +38,12 @@ export async function loadGameQuestions(
     (q) => q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4,
   );
 
-  const questions = pickGameQuestions(usable, difficulty, size).map((q) => ({
+  // Rotace: přednost mají otázky, které žák ještě neviděl. Když je banka
+  // vyčerpaná, `fresh` je prázdná a vybírá se dál náhodně – hra nikdy
+  // nezůstane bez otázek.
+  const seenIds = new Set(seen.flat());
+  const fresh = new Set(usable.filter((q) => !seenIds.has(q.id)).map((q) => q.id));
+  const questions = pickGameQuestions(usable, difficulty, size, fresh).map((q) => ({
     id: q.id,
     prompt: q.prompt.replaceAll("___", "…"),
     options: q.options as GameQuestion["options"],

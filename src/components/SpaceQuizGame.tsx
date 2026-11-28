@@ -21,6 +21,7 @@ import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import type { Locale } from "@/i18n/config";
 import { isMuted, setMuted, sfx, unlockAudio } from "@/lib/game-fx";
+import { rememberSeenRound } from "@/lib/game-rotation-client";
 
 type QuizEngine = {
   destroy(): void;
@@ -414,6 +415,15 @@ export function SpaceQuizGame({
     setToast(null);
     unlockAudio();
     const pool = only && only.length > 0 ? only : source;
+    // Zapamatuje si, které otázky se v tomhle kole objeví. Server díky tomu
+    // pošle při příští hře jiné – kola se neopakují, dokud je z čeho brát.
+    if (only && only.length > 0) {
+      // opakování chybné otázky není nové kolo
+    } else if (endless || isMine) {
+      // nekonečné režimy si otázky berou pořád dokola, tam rotace nemá smysl
+    } else {
+      rememberSeenRound(courseSlug, level, pool.map((q) => q.id).filter((id): id is string => !!id));
+    }
     const newRun = isMine
       ? Array.from({ length: 6 }, () => prepareRun(pool, pool.length)).flat()
       : endless
