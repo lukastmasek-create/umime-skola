@@ -139,7 +139,32 @@ function riverFlow(list, style = 0) {
 }
 
 // obecné: pojem → popis („Co je X?“ i obráceně „Který pojem znamená…“)
+function dedupeByPrompt(list) {
+  const seen = new Set();
+  const out = [];
+  for (const r of list) {
+    const key = String(r[0]).toLowerCase().trim();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(r);
+  }
+  return out;
+}
+
+function dedupeByAnswer(list) {
+  const seen = new Map();
+  const out = [];
+  for (const r of list) {
+    const key = String(r[1]).toLowerCase().trim();
+    if (seen.has(key)) continue;
+    seen.set(key, true);
+    out.push(r);
+  }
+  return out;
+}
+
 function concepts(list, style = 0) {
+  list = dedupeByAnswer(list);
   const a = list.map((r, i) => [
     [style % 2 === 0 ? `Co je ${r[0]}?` : `Co znamená pojem ${r[0]}?`],
     r[1],
@@ -159,6 +184,7 @@ function concepts(list, style = 0) {
 
 // vlastnost → nositel (rekordy: „Co je nej…?“)
 function records(list, style = 0) {
+  list = dedupeByAnswer(list);
   const forms = [
     (r) => `Co je ${r[1]}?`,
     (r) => `Který útvar je ${r[1]}?`,
@@ -207,15 +233,16 @@ function capitalContinent(list, continent, style = 0) {
 
 // „Který pojem/útvar…?“ – z dvojic pojem → popis
 function feature(list, style = 0) {
-  const a = list.map((r, i) => [
-    [style % 2 === 0 ? `Co je ${r[0]}?` : `Co znamená ${r[0]}?`],
-    r[1],
-    list.map((x) => x[1]),
-    1 + (i % 5),
-    `${r[0]}: ${r[1]}.`,
-  ]);
+  list = dedupeByAnswer(list);
+  const a = list.map((r, i) => {
+    const slova = String(r[0]).trim().split(/\s+/).length;
+    const forms = style % 2 === 0
+      ? (slova > 1 ? [`Co znamená pojem ${r[0]}?`, `Co si představit pod pojmem ${r[0]}?`] : [`Co je ${r[0]}?`, `Co znamená ${r[0]}?`])
+      : (slova > 1 ? [`Co znamená ${r[0]}?`] : [`Co znamená ${r[0]}?`, `Co je ${r[0]}?`]);
+    return [forms, r[1], list.map((x) => x[1]), 1 + (i % 5), `${r[0]}: ${r[1]}.`];
+  });
   const b = list.map((r, i) => [
-    [style % 2 === 0 ? `Který pojem odpovídá popisu „${r[1]}“?` : `Jak se nazývá: ${r[1]}?`],
+    [style % 2 === 0 ? `Který pojem odpovídá popisu „${r[1]}“?` : `Jak se nazývá pojem s významem „${r[1]}“?`],
     r[0],
     list.map((x) => x[0]),
     1 + ((i + 3) % 5),
@@ -254,6 +281,7 @@ module.exports.conceptPairList = conceptPairList;
 
 // zeměpisné hodnoty: „Jakou hodnotu má rovník?“ (aby nekolidovalo s „Co je…?“)
 function values(list) {
+  list = dedupeByPrompt(list);
   const a = list.map((r, i) => [
     [`Jakou hodnotu má ${r[0]}?`, `Kolik stupňů má ${r[0]}?`],
     r[1],
@@ -272,3 +300,65 @@ function values(list) {
 }
 
 module.exports.values = values;
+
+// pravopis: „Jaké písmeno patří do slova b_dlet?“ – pro dvojice [slovo s mezerou, písmeno, vysvětlení]
+function spell(list, style = 0) {
+  list = dedupeByPrompt(list);
+  const forms = [
+    (r) => `Jaké písmeno patří do slova ${r[0]}?`,
+    (r) => `Doplň chybějící písmeno: ${r[0]}`,
+    (r) => `Které písmeno píšeme ve slově ${r[0]}?`,
+    (r) => `Doplň i, í, y nebo ý: ${r[0]}`,
+  ];
+  return list.map((r, i) => [
+    [st(forms, style)(r), st(forms, style + 2)(r)],
+    r[1],
+    ["i", "í", "y", "ý", "ě", "e", "u", "ů", "o", "a", "á", "ou"].filter((x) => x !== r[1]),
+    1 + (i % 5),
+    `${r[2] || `${r[0]} → ${r[1]}`}`,
+    { repeat: 99 },
+  ]);
+}
+
+// pravopis s popisem slova: „Doplň i/y: b_t (dům, ve kterém bydlíme)“
+function spellWords(list, style = 0) {
+  list = dedupeByPrompt(list);
+  const forms = (r) => {
+    const slovo = String(r[0]).replace(/\s*\([^)]*\)\s*/g, "").trim();
+    return [
+      `Které písmeno patří do slova ${slovo} (${r[1]})?`,
+      `Doplň písmeno do slova ${slovo} – nápověda: ${r[1]}.`,
+    ];
+  };
+  return list.map((r, i) => [
+    [st(forms(r), style)],
+    r[2],
+    ["i", "í", "y", "ý", "ě", "e", "u", "ů", "a", "á", "o", "ó"].filter((x) => x !== r[2]),
+    1 + (i % 5),
+    `${r[0]} → ${r[2]} (${r[1]})`,
+    { repeat: 99 },
+  ]);
+}
+
+module.exports.spell = spell;
+module.exports.spellWords = spellWords;
+
+// počet slabik ve slově
+function syllables(list) {
+  list = dedupeByPrompt(list);
+  const pool = ["1 slabika", "2 slabiky", "3 slabiky", "4 slabiky", "5 slabik"];
+  const forms = [
+    (r) => `Kolik slabik má slovo ${r[0]}?`,
+    (r) => `Na kolik slabik se dělí slovo ${r[0]}?`,
+  ];
+  return list.map((r, i) => [
+    [st(forms, 0)(r), st(forms, 1)(r)],
+    r[1],
+    pool.filter((x) => x !== r[1]),
+    1 + (i % 5),
+    `${r[0]}: ${r[1]}.`,
+    { repeat: 99 },
+  ]);
+}
+
+module.exports.syllables = syllables;
