@@ -35,6 +35,18 @@ jobs:
       - name: Instalace závislostí
         run: npm ci
 
+      # Do not deploy code requiring tables/indexes that are not present yet.
+      # Migrations remain an explicit operator action after backup and duplicate review.
+      - name: Ověření produkčních migrací
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "Configure PRODUCTION_DATABASE_URL and apply documented migrations before deploying."
+            exit 1
+          fi
+          npx prisma migrate status
+        env:
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+
       - name: Build pro Cloudflare
         run: npx opennextjs-cloudflare build
 

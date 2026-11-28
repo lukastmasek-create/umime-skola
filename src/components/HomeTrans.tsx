@@ -127,34 +127,37 @@ export function HomeTrans({
   const tip = t.tips[(day + level) % t.tips.length];
   const [taken, setTaken] = useState<boolean[]>([false, false, false]);
 
-  // brána, otřes a paralaxa
+  // brána a paralaxa (paralaxa počítá obdélník jen pro přechody poblíž obrazovky)
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const still = motionOff();
-    let hit = 0;
+    let near = false;
+
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
         setOpen(true);
-        if (still) return;
-        blip("level");
-        // Dopad: otřese se jen přechod, ne celá stránka (přilepená navigace zůstane v klidu).
-        hit = window.setTimeout(() => {
-          el.classList.remove("is-hit");
-          void el.offsetWidth;
-          el.classList.add("is-hit");
-        }, 520);
+        if (!still) blip("level");
       },
-      { threshold: 0.5, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.18, rootMargin: "0px 0px -4% 0px" },
     );
     io.observe(el);
 
+    const nearIo = new IntersectionObserver(
+      ([e]) => {
+        near = e.isIntersecting;
+      },
+      { rootMargin: "220px 0px" },
+    );
+    nearIo.observe(el);
+
     let raf = 0;
     const onScroll = () => {
-      cancelAnimationFrame(raf);
+      if (!near || raf) return;
       raf = requestAnimationFrame(() => {
+        raf = 0;
         const r = el.getBoundingClientRect();
         const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
         el.style.setProperty("--p", Math.max(-1, Math.min(1, p)).toFixed(3));
@@ -162,11 +165,12 @@ export function HomeTrans({
     };
     if (!still) {
       window.addEventListener("scroll", onScroll, { passive: true });
+      near = true;
       onScroll();
     }
     return () => {
       io.disconnect();
-      window.clearTimeout(hit);
+      nearIo.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
     };

@@ -6,7 +6,8 @@ stránka `main.tsx` vloží `SpaceQuizGame` s ukázkovými otázkami.
 ## Postup
 
 ```bash
-npm i -D playwright esbuild      # jednorázově (nejsou v package.json)
+npm ci
+npx playwright install --with-deps chromium # jednorázově
 bash tests/games/run.sh          # v jednom terminálu: sestaví a spustí stránku na :8770
 
 # v druhém terminálu:
@@ -22,3 +23,6 @@ node tests/games/fuzz.js snake,tetris,mole hard 25
   když stránka nastaví `window.__QUIZ_TEST__`).
 
 Bot je jen pravidlová pomůcka: když ho hra porazí, je to signál ke kontrole, ne důkaz, že je hra nehratelná.
+
+`game-simulation.yml` spouští každý týden krátký fuzz test. Chyby JS a neplatné
+číselné stavy vracejí nenulový exit kód; prohra bota sama o sobě není chyba CI.

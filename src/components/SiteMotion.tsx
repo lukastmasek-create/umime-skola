@@ -1,149 +1,215 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { prefersReducedMotion } from "@/lib/motion";
 
-// Pohyb po celém webu: světlo za kurzorem na kartách, náběh karet při rolování, kruh po kliknutí na tlačítko
-// a jemný náběh obsahu při přechodu na jinou stránku. Nic nemění rozložení (jen vlastnosti translate, opacity
-// a pomocné prvky mimo tok) a respektuje systémové omezení pohybu i přepínač „Animace“ v nastavení.
-// Styly jsou v globals.css v bloku „Pohyb po celém webu“.
+// Celostránkový pohyb: světlo za kurzorem na kartách, klikací prstýnek na tlačítkách,
+// plynulý nástup bloků pod ohybem (IntersectionObserver bez sekání scroll-timeline) a jemný přechod mezi stránkami.
+// Mění jen CSS proměnné a třídy s opacity/translate — nic neposouvá rozložení ani neničí hover/rotate transformace.
+// Vypne se při prefers-reduced-motion i při přepínači „Animace“ (data-motion="off").
 
-const CARD = ".card";
-const REVEAL = "main :is(.card, .gc-item, .hs-card, h2, h3, figure, blockquote), .site-footer";
-const BUTTONS = ".btn-bouncy, .btn-primary, .btn-secondary, .btn-cta";
+const CARD = ".card, .px-box-hover, .pro-frame, .sets-tile, .edx-tile, .legal-card, .xc";
+const BTN = ".btn-bouncy, .btn-primary, .btn-cta, .px-btn, .lobby-cta";
+// Pozn.: .gc-item používá vlastní useReveal, proto ho sem nezařazujeme (zabrání dvojí animaci).
+const REVEAL = [
+  ".reveal",
+  ".card",
+  ".gcard",
+  ".px-box",
+  ".px-inv-item",
+  ".pro-frame",
+  ".pro-tile",
+  ".sets-tile",
+  ".edx-tile",
+  ".legal-card",
+  ".xc",
+  ".faq-item",
+  ".home-faq-item",
+  ".about-point",
+  ".about-person",
+  ".home-stat",
+  ".home-tpoint",
+].join(", ");
+
+function motionOff() {
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.getAttribute("data-motion") === "off"
+  );
+}
 
 export function SiteMotion() {
   const pathname = usePathname();
-  const previousPath = useRef(pathname);
 
-  // Přechod mezi stránkami: obsah jemně naběhne.
+  // Jemný nástup obsahu při přepnutí stránky (po skončení se třída odebere, aby translate na <main>
+  // nevytvářel containing block pro position: fixed prvky uvnitř stránky).
   useEffect(() => {
-    if (previousPath.current === pathname) return;
-    previousPath.current = pathname;
-    if (prefersReducedMotion()) return;
-    const main = document.querySelector("main");
-    if (!main) return;
+    const main = document.getElementById("main-content");
+    if (!main || motionOff()) return;
+    main.classList.remove("sm-page");
+    void main.offsetWidth;
     main.classList.add("sm-page");
-    const id = window.setTimeout(() => main.classList.remove("sm-page"), 700);
+    const clear = () => main.classList.remove("sm-page");
+    main.addEventListener("animationend", clear, { once: true });
+    const t = window.setTimeout(clear, 500);
     return () => {
-      window.clearTimeout(id);
-      main.classList.remove("sm-page");
+      main.removeEventListener("animationend", clear);
+      window.clearTimeout(t);
     };
   }, [pathname]);
 
+  // Světlo na kartách a klikací prstýnek: jen pro myš, jeden posluchač na okno.
   useEffect(() => {
-    // 1) Světlo za kurzorem na kartě pod ukazatelem.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let lit: HTMLElement | null = null;
     let raf = 0;
-    let pointer: { el: HTMLElement; x: number; y: number } | null = null;
-    function onMove(e: PointerEvent) {
-      if (e.pointerType === "touch" || prefersReducedMotion()) return;
-      const el = (e.target as Element | null)?.closest<HTMLElement>(CARD);
-      pointer = el ? { el, x: e.clientX, y: e.clientY } : null;
-      if (!pointer || raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        if (!pointer?.el.isConnected) return;
-        const { el, x, y } = pointer;
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${x - r.left}px`);
-        el.style.setProperty("--my", `${y - r.top}px`);
-      });
+    let nextCard: HTMLElement | null = null;
+    let cx = 0;
+    let cy = 0;
+
+    function applySpot() {
+      raf = 0;
+      if (lit && lit !== nextCard) {
+        lit.style.removeProperty("--mx");
+        lit.style.removeProperty("--my");
+      }
+      lit = nextCard;
+      if (!lit) return;
+      const r = lit.getBoundingClientRect();
+      lit.style.setProperty("--mx", `${(cx - r.left).toFixed(1)}px`);
+      lit.style.setProperty("--my", `${(cy - r.top).toFixed(1)}px`);
     }
 
-    // 2) Kruh po kliknutí na tlačítko (prvek mimo tok, nic neposouvá).
+    function onMove(e: PointerEvent) {
+      if (e.pointerType !== "mouse" || motionOff()) return;
+      cx = e.clientX;
+      cy = e.clientY;
+      nextCard = (e.target as Element | null)?.closest<HTMLElement>(CARD) ?? null;
+      if (!raf) raf = requestAnimationFrame(applySpot);
+    }
+
     function onDown(e: PointerEvent) {
-      if (prefersReducedMotion()) return;
-      const btn = (e.target as Element | null)?.closest<HTMLElement>(BUTTONS);
-      if (!btn || (btn as HTMLButtonElement).disabled) return;
+      if (e.pointerType !== "mouse" || e.button !== 0 || motionOff()) return;
+      if (!(e.target as Element | null)?.closest(BTN)) return;
       const ring = document.createElement("span");
       ring.className = "sm-ring";
       ring.setAttribute("aria-hidden", "true");
       ring.style.left = `${e.clientX}px`;
       ring.style.top = `${e.clientY}px`;
       document.body.appendChild(ring);
-      ring.addEventListener("animationend", () => ring.remove(), { once: true });
-      window.setTimeout(() => ring.remove(), 900);
+      const rm = () => ring.remove();
+      ring.addEventListener("animationend", rm, { once: true });
+      window.setTimeout(rm, 700);
     }
-
-    // 3) Náběh karet, které jsou při načtení pod okrajem obrazovky.
-    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(
-      (entries) => {
-        for (const en of entries) {
-          if (!en.isIntersecting) continue;
-          const el = en.target as HTMLElement;
-          io?.unobserve(el);
-          el.classList.remove("sm-pre");
-          el.classList.add("sm-in");
-          el.addEventListener("animationend", () => el.classList.remove("sm-in"), { once: true });
-        }
-      },
-      { rootMargin: "0px 0px -3% 0px", threshold: 0.01 },
-    );
-    let order = 0;
-    function prep(root: Document | Element) {
-      if (!io || prefersReducedMotion()) return;
-      const found = Array.from(root.querySelectorAll<HTMLElement>(REVEAL));
-      if (root instanceof HTMLElement && root.matches(REVEAL)) found.unshift(root);
-      const visibleHeight = window.innerHeight * 0.92;
-      // Nejdřív měření, potom změny tříd, aby seznam karet nevyvolal opakovaný layout.
-      const upcoming = found.filter((el) => {
-        if (el.dataset.sm || el.parentElement?.closest(REVEAL)) return false;
-        if (el.closest(".reveal, [data-sm-skip], [role=dialog], canvas, .gradient-hero")) return false;
-        el.dataset.sm = "1";
-        return el.getBoundingClientRect().top >= visibleHeight;
-      });
-      for (const el of upcoming) {
-        el.style.setProperty("--sm-d", `${(order++ % 4) * 60}ms`);
-        el.classList.add("sm-pre");
-        io.observe(el);
-      }
-    }
-    prep(document);
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function resetMotion() {
-      if (!prefersReducedMotion()) return;
-      document.querySelectorAll<HTMLElement>(".sm-pre, .sm-in").forEach((el) => {
-        io?.unobserve(el);
-        el.classList.remove("sm-pre", "sm-in");
-      });
-    }
-    media.addEventListener("change", resetMotion);
-    const preferences = new MutationObserver(resetMotion);
-    preferences.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
-    // Obsah, který se dotáhne později (data z API, přepnutí záložky).
-    const mo = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        for (const node of mutation.removedNodes) {
-          if (!(node instanceof HTMLElement) || node.isConnected) continue;
-          if (node.classList.contains("sm-pre")) io?.unobserve(node);
-          node.querySelectorAll(".sm-pre").forEach((el) => io?.unobserve(el));
-        }
-        for (const node of mutation.addedNodes) {
-          if (node instanceof Element && node.isConnected) prep(node);
-        }
-      }
-    });
-    const main = document.querySelector("main");
-    if (io && main) mo.observe(main, { childList: true, subtree: true });
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
-      io?.disconnect();
-      media.removeEventListener("change", resetMotion);
-      preferences.disconnect();
-      mo.disconnect();
-      // Při opětovném spuštění efektu (např. v dev režimu) se karty připraví znovu, žádná nezůstane skrytá.
-      document.querySelectorAll<HTMLElement>("[data-sm]").forEach((el) => {
-        delete el.dataset.sm;
-        el.classList.remove("sm-pre", "sm-in");
-      });
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
+      if (lit) {
+        lit.style.removeProperty("--mx");
+        lit.style.removeProperty("--my");
+      }
     };
   }, []);
+
+  // Plynulý nástup bloků při doscrollování: co je už nad ohybem zůstane rovnou vidět (nulové bliknutí při SSR),
+  // co je níž na stránce dostane jednorázový nástup seskupený po řádcích.
+  useEffect(() => {
+    if (motionOff() || typeof IntersectionObserver === "undefined") return;
+    const seen = new WeakSet<Element>();
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (motionOff()) {
+          entries.forEach((e) => {
+            const el = e.target as HTMLElement;
+            el.classList.remove("sm-pre", "sm-in");
+            io.unobserve(el);
+          });
+          return;
+        }
+        // Seskupíme prvky, které vstoupily do pohledu ve stejném snímku, podle vodorovného řádku,
+        // aby mřížky karet nastupovaly zleva doprava bez laviny zpoždění.
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .map((e) => ({ el: e.target as HTMLElement, top: e.boundingClientRect.top, left: e.boundingClientRect.left }))
+          .sort((a, b) => (Math.abs(a.top - b.top) > 28 ? a.top - b.top : a.left - b.left));
+
+        let rowTop = -Infinity;
+        let col = 0;
+        for (const item of visible) {
+          const { el, top } = item;
+          io.unobserve(el);
+          if (Math.abs(top - rowTop) > 28) {
+            rowTop = top;
+            col = 0;
+          } else {
+            col++;
+          }
+          const explicitIdx = Number(el.style.getPropertyValue("--i"));
+          const slot = Number.isFinite(explicitIdx) && el.style.getPropertyValue("--i") !== "" ? explicitIdx : col;
+          const delay = Math.min(slot, 5) * 48;
+          el.style.setProperty("--sm-d", `${delay}ms`);
+          el.classList.remove("sm-pre");
+          el.classList.add("sm-in");
+          el.addEventListener(
+            "animationend",
+            () => {
+              el.classList.remove("sm-in");
+              el.style.removeProperty("--sm-d");
+            },
+            { once: true },
+          );
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
+    );
+
+    function scan() {
+      if (motionOff()) return;
+      const vh = window.innerHeight;
+      document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
+        if (seen.has(el)) return;
+        // Přeskočíme vnořené karty uvnitř už sledované karty a prvky s vlastním useReveal (.gc-item)
+        if (el.closest(".gc-item") || el.parentElement?.closest(REVEAL)) {
+          seen.add(el);
+          return;
+        }
+        seen.add(el);
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        if (r.top > vh * 0.96) {
+          el.classList.add("sm-pre");
+          io.observe(el);
+        }
+      });
+    }
+
+    const raf = requestAnimationFrame(scan);
+    const mo = new MutationObserver(() => scan());
+    const main = document.getElementById("main-content");
+    if (main) mo.observe(main, { childList: true, subtree: true });
+
+    // Pokud uživatel během prohlížení vypne animace v hlavičce, okamžitě odkryjeme čekající prvky.
+    const attrMo = new MutationObserver(() => {
+      if (!motionOff()) return;
+      document.querySelectorAll<HTMLElement>(".sm-pre, .sm-in").forEach((el) => {
+        el.classList.remove("sm-pre", "sm-in");
+      });
+    });
+    attrMo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      mo.disconnect();
+      attrMo.disconnect();
+      document.querySelectorAll<HTMLElement>(".sm-pre").forEach((el) => el.classList.remove("sm-pre"));
+    };
+  }, [pathname]);
 
   return null;
 }

@@ -11,7 +11,7 @@ import { locales } from "../../src/i18n/config.ts";
 import { getEscapeText } from "../../src/i18n/escape.ts";
 import { ROOMS, getEscape } from "../../src/lib/escape/rewards.ts";
 
-// Playwright není v package.json (stejně jako u tests/games), načte se lokální nebo globální instalace.
+// Playwright is installed by npm ci; install Chromium once with playwright install.
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const base = process.argv[2] ?? "http://localhost:3000";

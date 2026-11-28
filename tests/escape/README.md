@@ -23,5 +23,6 @@ node --experimental-strip-types --import ./tests/ts-resolve.mjs tests/escape/pla
 node --experimental-strip-types --import ./tests/ts-resolve.mjs tests/escape/play.mjs http://localhost:3000 pirate,lab cs,en
 ```
 
-Playwright není v `package.json` (stejně jako u `tests/games`), použije se lokální nebo globální instalace.
+Playwright je připnutý v `package.json`. Po `npm ci` spusť jednorázově
+`npx playwright install --with-deps chromium`.
 Při selhání uloží snímek `tests/escape/fail-<jazyk>-<únikovka>.png`.

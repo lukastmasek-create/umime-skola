@@ -1,11 +1,21 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
+import { useRef, type CSSProperties, type MouseEvent } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
 // Položka FAQ: nativní <details> (funguje i bez JS, čtečky ji znají), jen s plynulou animací výšky.
-// Při kliknutí se výška animuje přes Web Animations API, odpověď se zároveň prolne a šipka se otočí.
-export function FaqItem({ q, a }: { q: string; a: string }) {
+// Při kliknutí se výška animuje přes Web Animations API, odpověď se zároveň prolne a značka/šipka se otočí.
+export function FaqItem({
+  q,
+  a,
+  variant = "default",
+  style,
+}: {
+  q: string;
+  a: string;
+  variant?: "default" | "home";
+  style?: CSSProperties;
+}) {
   const el = useRef<HTMLDetailsElement>(null);
   const body = useRef<HTMLParagraphElement>(null);
   const anim = useRef<Animation | null>(null);
@@ -13,32 +23,51 @@ export function FaqItem({ q, a }: { q: string; a: string }) {
 
   const closedHeight = (d: HTMLDetailsElement, summary: HTMLElement) => {
     const cs = getComputedStyle(d);
-    return summary.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    return (
+      summary.offsetHeight +
+      parseFloat(cs.paddingTop) +
+      parseFloat(cs.paddingBottom) +
+      parseFloat(cs.borderTopWidth) +
+      parseFloat(cs.borderBottomWidth)
+    );
   };
 
   const finish = (d: HTMLDetailsElement, open: boolean) => {
     if (!open) d.open = false;
     d.removeAttribute("data-closing");
     d.style.height = d.style.overflow = "";
+    fade.current?.cancel();
     anim.current = fade.current = null;
   };
 
   const run = (d: HTMLDetailsElement, from: number, to: number, open: boolean) => {
     d.style.overflow = "hidden";
     d.style.height = `${from}px`;
-    // otevření má mírný přelet (pružina), zavření je klidné
+    // otevření má jemný pružný dojezd, zavření je klidné
     anim.current = d.animate(
       { height: [`${from}px`, `${to}px`] },
-      { duration: open ? 560 : 360, easing: open ? "cubic-bezier(0.34, 1.3, 0.64, 1)" : "cubic-bezier(0.22, 1, 0.36, 1)" },
+      {
+        duration: open ? 440 : 300,
+        easing: open ? "cubic-bezier(0.22, 1, 0.36, 1)" : "cubic-bezier(0.32, 0, 0.2, 1)",
+      },
     );
-    fade.current = body.current?.animate(
-      open
-        ? [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }]
-        : [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-6px)" }],
-      { duration: open ? 380 : 220, delay: open ? 90 : 0, easing: "ease-out", fill: "both" },
-    ) ?? null;
+    fade.current =
+      body.current?.animate(
+        open
+          ? [
+              { opacity: 0, transform: "translateY(-6px)" },
+              { opacity: 1, transform: "none" },
+            ]
+          : [
+              { opacity: 1, transform: "none" },
+              { opacity: 0, transform: "translateY(-6px)" },
+            ],
+        { duration: open ? 320 : 200, delay: open ? 60 : 0, easing: "ease-out", fill: "both" },
+      ) ?? null;
     anim.current.onfinish = () => finish(d, open);
-    anim.current.oncancel = () => { anim.current = null; };
+    anim.current.oncancel = () => {
+      anim.current = null;
+    };
   };
 
   const onClick = (e: MouseEvent<HTMLElement>) => {
@@ -60,15 +89,23 @@ export function FaqItem({ q, a }: { q: string; a: string }) {
     }
   };
 
+  const isHome = variant === "home";
+
   return (
-    <details ref={el} className="faq-item">
+    <details ref={el} className={isHome ? "home-faq-item" : "faq-item"} style={style}>
       <summary onClick={onClick}>
         <span>{q}</span>
-        <svg className="faq-chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden focusable="false">
-          <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        {isHome ? (
+          <span className="home-faq-mark" aria-hidden />
+        ) : (
+          <svg className="faq-chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden focusable="false">
+            <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
       </summary>
-      <p ref={body} className="faq-a">{a}</p>
+      <p ref={body} className={isHome ? "home-faq-a" : "faq-a"}>
+        {a}
+      </p>
     </details>
   );
 }

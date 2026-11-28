@@ -12,6 +12,7 @@ datasource db {
 model User {
   id            String    @id @default(cuid())
   name          String?
+  // Case-insensitive identity additionally enforced by User_email_normalized_key (migration).
   email         String?   @unique
   emailVerified DateTime?
   image         String?
@@ -29,8 +30,7 @@ model User {
   schoolId String?
   school   School? @relation(fields: [schoolId], references: [id], onDelete: SetNull)
 
-  // PRO předplatné, které účet využívá jako člen (rodinný tarif, jednotlivec).
-  // Školní tarif se váže přes schoolId, ne přes tento sloupec.
+  // Ověřené PRO členství (rodina, jednotlivec i škola); školní přiděluje správce.
   subscriptionId     String?
   subscription       Subscription?   @relation("SubscriptionMembers", fields: [subscriptionId], references: [id], onDelete: SetNull)
   ownedSubscriptions Subscription[]  @relation("SubscriptionOwner")
@@ -39,6 +39,7 @@ model User {
   // Vybraný avatar (id z src/lib/avatars.ts). Fotky se nenahrávají.
   avatar   String?
   title    String?
+  dailyQuizResults DailyQuizResult[]
   xpEvents XpEvent[]
   unlocks     Unlock[]
   limitedCopies LimitedCopy[]
@@ -230,7 +231,7 @@ model School {
 // --- PRO předplatné ---
 // Platba zatím není řešena: záznamy vytváří admin nebo budoucí platební integrace.
 // INDIVIDUAL a FAMILY: platí ownerId, členové jsou účty s User.subscriptionId = id.
-// SCHOOL: platí škola (schoolId), PRO mají všichni žáci té školy.
+// SCHOOL: platí škola (schoolId), členové jsou ověření přes User.subscriptionId.
 // Pravidla "ownerId u INDIVIDUAL/FAMILY, schoolId u SCHOOL" hlídá CHECK v prisma/sql/pro-update.sql.
 
 enum SubscriptionTier {
@@ -592,6 +593,8 @@ model RateLimit {
   key         String   @id
   count       Int      @default(0)
   windowStart DateTime @default(now())
+
+  @@index([windowStart, key])
 }
 
 // Veřejná oznámení Ekonomiky (založení firmy, předehnání v žebříčku). Tabulka: prisma/sql/economy-feed.sql.
@@ -788,4 +791,19 @@ model TeacherGame {
   updatedAt DateTime @updatedAt
 
   @@index([ownerId, updatedAt])
+}
+
+// Queryable completed results; dailyquiz IdleState remains the in-progress source of truth.
+model DailyQuizResult {
+  id         String @id @default(cuid())
+  userId     String
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       String
+  score      Int
+  points     Int
+  difficulty Int
+  seconds    Int
+
+  @@unique([userId, date])
+  @@index([date, points(sort: Desc), score(sort: Desc), seconds, userId])
 }

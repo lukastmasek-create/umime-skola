@@ -4,8 +4,8 @@
    Vše je pod `.home-px`; při omezení pohybu nebo data-motion="off" se nic nehýbe.
    ===================================================================== */
 .space-page.home-px {
-  --hp-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --hp-snap: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --hp-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --hp-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---------- hero: obsah vyskočí, nadpis dopadá po slovech ---------- */
@@ -33,31 +33,16 @@
   animation-delay: calc(0.2s + var(--i, 0) * 75ms);
 }
 
-/* Neon druhého řádku: po dopadu naskočí s blikáním jako zářivka, pak občas cukne. */
+/* Neon druhého řádku: teplý zlatý lesk bez stroboskopického blikání. */
 @keyframes hp-neon-on {
-  0%, 18%, 34% { text-shadow: none; color: #b48fc0; }
-  10%, 26%, 100% { text-shadow: 0 0 6px #ff4fd8, 0 0 20px #ff1fc4, 0 0 36px #ff1fc4; color: #ffd0f5; }
-}
-@keyframes hp-neon-buzz {
-  0%, 93%, 95.5%, 100% { opacity: 1; }
-  94%, 96.5% { opacity: 0.55; }
+  0% { opacity: 0.72; text-shadow: none; }
+  100% { opacity: 1; text-shadow: 0 0 18px rgba(255, 212, 90, 0.45), 0 0 36px rgba(255, 180, 60, 0.22); }
 }
 .space-page.home-px .gradient-hero .neon-hl {
-  animation: hp-neon-on 0.7s steps(1, end) 0.95s both, hp-neon-buzz 7s steps(1, end) 2.5s infinite;
+  animation: hp-neon-on 0.7s var(--hp-snap) 0.55s both;
 }
 
-/* ---------- náběh při rolování: vyskočí a dosedne (vázané na scroll) ---------- */
-@keyframes hp-reveal {
-  0% { opacity: 0; transform: translateY(52px) scale(0.92); }
-  55% { opacity: 1; }
-  72% { transform: translateY(-6px) scale(1.012); }
-  100% { opacity: 1; transform: none; }
-}
-@supports (animation-timeline: view()) {
-  .home-px .reveal { animation-name: hp-reveal; }
-}
-
-/* ---------- 3D náklon karet (HomeFx): jen odlesk pryč, pixelový styl ho nemá ---------- */
+/* ---------- 3D náklon karet (HomeFx): jemný odlesk pryč v pixelovém stylu ---------- */
 .home-px .fx-tilt-on { background-image: none !important; }
 .home-px .fx-tilt-hot { filter: brightness(1.06); }
 
@@ -72,7 +57,7 @@
 }
 .hp-count.is-done { animation: hp-count-land 0.5s var(--hp-pop) 0.95s both; }
 .home-px .home-stat { transition: box-shadow 0.3s ease; }
-.home-px .home-stat:has(.is-done) { animation: hp-stat-flash 0.6s steps(3, end) 1s both; }
+.home-px .home-stat:has(.is-done) { animation: hp-stat-flash 0.65s ease-out 1s both; }
 @keyframes hp-stat-flash {
   0% { box-shadow: var(--hp-frame), var(--hp-bevel), 0 6px 0 0 rgba(4, 6, 18, 0.5), 0 0 0 6px var(--ac); }
   100% { box-shadow: var(--hp-frame), var(--hp-bevel), 0 6px 0 0 rgba(4, 6, 18, 0.5), 0 0 0 0 transparent; }
@@ -98,14 +83,6 @@
 /* ---------- přechody mezi sekcemi (HomeTrans) ---------- */
 /* Přechod je vidět hned: zavřená brána s cedulkou levelu, žádný prázdný pás. */
 .home-px .hp-trans { opacity: 1; translate: none; transition: none; }
-.home-px .hp-trans::before {
-  content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none;
-  background: #fff; opacity: 0;
-}
-.home-px .hp-trans.is-hit { animation: hp-trans-hit 0.4s steps(6, end); }
-.home-px .hp-trans.is-hit::before { animation: hp-trans-flash 0.3s steps(3, end) forwards; }
-@keyframes hp-trans-hit { 20% { translate: -4px 2px; } 40% { translate: 4px -2px; } 60% { translate: -2px 1px; } 80% { translate: 1px 0; } 100% { translate: 0 0; } }
-@keyframes hp-trans-flash { from { opacity: 0.22; } to { opacity: 0; } }
 
 /* Brána: nejdřív se otřese (zámek), pak se poloviny rozjedou s dojezdem. */
 .home-px .hp-gate { transition: none; }
@@ -132,7 +109,7 @@
 @keyframes hp-lv-pop { 0% { scale: 0.3; rotate: -10deg; } 70% { scale: 1.15; rotate: 3deg; } 100% { scale: 1; rotate: 0deg; } }
 .home-px .hp-trans.is-open .hp-trans-bar span.on { animation: hp-bar-pop 0.4s var(--hp-pop) both; animation-delay: calc(0.75s + var(--i, 0) * 0.11s); }
 @keyframes hp-bar-pop { 0% { background: #2a3466; scale: 0.4; } 60% { scale: 1.35 1.2; } 100% { scale: 1; } }
-.home-px .hp-trans.is-open .hp-trans-chip { animation: hp-chip-in 0.45s var(--hp-pop) both, hp-trans-bob 1.6s steps(2, end) infinite; animation-delay: calc(0.6s + var(--i) * 0.08s), calc(1.2s + var(--i) * -0.3s); }
+.home-px .hp-trans.is-open .hp-trans-chip { animation: hp-chip-in 0.45s var(--hp-pop) both, hp-trans-bob 2.2s ease-in-out infinite; animation-delay: calc(0.6s + var(--i) * 0.08s), calc(1.2s + var(--i) * -0.3s); }
 @keyframes hp-chip-in { 0% { opacity: 0; translate: 0 14px; scale: 0.5; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
 .home-px .hp-trans-chip { transition: scale 0.2s var(--hp-pop); }
 .home-px .hp-trans-chip:hover { scale: 1.2; }
@@ -151,10 +128,10 @@
 .home-px .home-nav-link { transition: translate 0.18s var(--hp-pop), background-color 0.2s ease, color 0.2s ease; }
 .home-px .home-nav-link[aria-current] { animation: hp-nav-pick 0.35s var(--hp-pop); }
 @keyframes hp-nav-pick { 0% { scale: 0.85; } 60% { scale: 1.08; } 100% { scale: 1; } }
-.home-px .home-badge { transition: translate 0.2s var(--hp-pop); }
+.home-px .home-badge { transition: translate 0.22s var(--hp-pop), box-shadow 0.22s var(--hp-pop); }
 .home-px .home-badge:hover { translate: 0 -3px; }
-.home-px .home-badge:hover .home-badge-ic { animation: hp-badge-spin 0.5s var(--hp-pop); }
-@keyframes hp-badge-spin { 0% { rotate: 0deg; scale: 1; } 50% { scale: 1.2; } 100% { rotate: 360deg; scale: 1; } }
+.home-px .home-badge-ic { transition: transform 0.25s var(--hp-pop); }
+.home-px .home-badge:hover .home-badge-ic { transform: scale(1.12) rotate(-6deg); }
 
 /* ---------- omezení pohybu ---------- */
 @media (prefers-reduced-motion: reduce) {

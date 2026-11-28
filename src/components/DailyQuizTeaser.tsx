@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { getDailyQuizText } from "@/i18n/daily-quiz";
 import { useAccount } from "@/lib/use-account";
 import type { Locale } from "@/i18n/config";
@@ -38,8 +39,8 @@ export function DailyQuizTeaser({ locale }: { locale: Locale }) {
 
   return (
     <div className="card flex flex-wrap items-center gap-4 p-5">
-      <span className="text-3xl" aria-hidden>
-        
+      <span className="home-guest-ic shrink-0" style={{ background: "var(--accent-yellow)", color: "#14132a" }} aria-hidden>
+        <Icon name="daily" size={26} />
       </span>
       <div className="min-w-0 flex-1">
         <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>

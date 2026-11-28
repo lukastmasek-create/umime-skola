@@ -1,3 +1,5 @@
+import { prisma } from "@/lib/prisma";
+import { cleanupRateLimits } from "@/lib/rate-limit-cleanup";
 import { NextResponse } from "next/server";
 import { cronAuthorized } from "@/lib/reminders";
 import { runDeadlineReminders } from "@/lib/reminders-server";
@@ -10,7 +12,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   try {
-    return NextResponse.json(await runDeadlineReminders());
+    const removedRateLimits = await cleanupRateLimits(prisma);
+    console.info("rate-limit cleanup", { removedRateLimits });
+    return NextResponse.json({ ...(await runDeadlineReminders()), removedRateLimits });
   } catch (error) {
     console.error("Připomínky: běh selhal", error);
     return NextResponse.json({ error: "failed" }, { status: 500 });

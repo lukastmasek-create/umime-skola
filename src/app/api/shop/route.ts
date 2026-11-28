@@ -1,3 +1,4 @@
+import { purchaseBundle, AlreadyOwned } from "@/lib/shop-bundle-server";
 import { NextResponse } from "next/server";
 import { buildingLevel } from "@/lib/town-progress-server";
 import { CASHBACK_PER_LEVEL } from "@/lib/town-progress";
@@ -8,10 +9,10 @@ import { STYLE_GAME, normalizeStyle } from "@/lib/cosmetics";
 import { getXp } from "@/lib/xp";
 import { levelProgress } from "@/lib/progression";
 import { WORLDS } from "@/lib/market-worlds";
-import { SHOP_ITEMS, bundlePrice, dayKey, getBundle, getShopItem, nextDealReset, salePrice, unlockKey } from "@/lib/shop";
+import { SHOP_ITEMS, dayKey, getBundle, getShopItem, nextDealReset, salePrice, unlockKey } from "@/lib/shop";
 import { shopBlocked } from "@/lib/parental";
 
-class AlreadyOwned extends Error {}
+
 class NotEnoughPoints extends Error {}
 class RecipientUnavailable extends Error {}
 class SelfGift extends Error {}
@@ -140,13 +141,9 @@ export async function POST(request: Request) {
       const bundle = getBundle(id);
       if (!bundle) return NextResponse.json({ error: "unknown-item" }, { status: 400 });
       await prisma.$transaction(async (t) => {
-        const unlocks = await t.unlock.findMany({ where: { userId }, select: { key: true } });
-        const have = new Set(ownedItems(unlocks.map((u) => u.key)));
-        const { price, missing } = bundlePrice(bundle, have);
-        if (missing.length === 0) throw new AlreadyOwned();
-        await pay(t, userId, price, `shop:bundle:${bundle.id}`);
-        const keys = missing.map((m) => unlockKey(getShopItem(m)!));
-        await t.unlock.createMany({ data: keys.map((key) => ({ userId, key })), skipDuplicates: true });
+        await purchaseBundle(t, userId, bundle, async (price) => {
+          await pay(t, userId, price, `shop:bundle:${bundle.id}`);
+        });
       }, tx);
     } else if (body.action === "gift") {
       const item = getShopItem(id);

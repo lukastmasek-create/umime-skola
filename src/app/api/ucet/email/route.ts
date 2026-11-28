@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { sameOriginMutation } from "@/lib/request-origin";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
@@ -40,7 +41,10 @@ export async function POST(request: Request) {
     });
     if (changed.count === 0) return NextResponse.json({ error: "wrong" }, { status: 409 });
     return NextResponse.json({ ok: true, email });
-  } catch {
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return NextResponse.json({ error: "taken" }, { status: 409 });
+    }
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
 }

@@ -4,7 +4,8 @@ const games = process.argv[2].split(',');
 const diff = process.argv[3] || 'easy';
 const maxSec = Number(process.argv[4] || 420);
 (async()=>{
-  const b = await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+  const b = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+  try {
   const results = await Promise.all(games.map(async g=>{
     const p = await b.newPage({viewport:{width:820,height:1100}});
     const errs=[];
@@ -15,7 +16,7 @@ const maxSec = Number(process.argv[4] || 420);
     await p.addInitScript({path:path.join(__dirname,'bots.js')});
     await p.goto('http://localhost:8770/index.html?game='+g);
     await p.waitForTimeout(600);
-    await p.locator('button.btn-bouncy').filter({hasText:/spustit|start|hru|play/i}).first().click();
+    await p.getByRole('button', {name:/spustit hru|start game/i}).first().click();
     await p.evaluate((g)=>{
       const st={ticks:0};
       window.__botTimer=setInterval(()=>{
@@ -53,5 +54,6 @@ const maxSec = Number(process.argv[4] || 420);
     console.log(`${r.g} [${r.diff}] hints=${r.hints} ${r.done?'DONE':'TIMEOUT'} ${r.secs}s  correct=${c} wrong=${w} missed=${m}  | ${r.final.slice(0,90)} ${r.errs.length?'ERR:'+r.errs.join(';'):''} ${r.botErr?'BOTERR:'+r.botErr:''}`);
     console.log('   per question ms:', r.log.map(l=>`${l.q}:${l.outcome[0]}${Math.round(l.ms/1000)}s`).join(' '));
   }
-  await b.close();
-})();
+  if (results.some(r => r.errs.length || r.botErr)) process.exitCode = 1;
+  } finally { await b.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

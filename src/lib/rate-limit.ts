@@ -1,9 +1,11 @@
+import { MAX_RATE_WINDOW_SECONDS } from "@/lib/rate-limit-cleanup";
 import { prisma } from "@/lib/prisma";
 
 // Společný limit počtu požadavků v databázi (funguje napříč Workers instancemi).
 // Vrací true, pokud je požadavek v limitu. Při chybě databáze v produkci vrací false (raději odmítnout,
 // než pustit neomezené pokusy), při vývoji true, aby lokální web bez tabulky fungoval; chybu zaloguje.
 export async function withinRateLimit(key: string, limit: number, windowSec: number): Promise<boolean> {
+  if (!Number.isFinite(windowSec) || windowSec <= 0 || windowSec > MAX_RATE_WINDOW_SECONDS) throw new Error("invalid-rate-window");
   try {
     const rows = await prisma.$queryRaw<{ count: number }[]>`
       INSERT INTO "RateLimit" ("key", "count", "windowStart") VALUES (${key}, 1, now())

@@ -11,7 +11,6 @@ export type HomeText = {
   languages: string;
   index: string;
   subjectsTitle: string;
-  subjectsHint: string;
   allCourses: string;
   featuresTitle: string;
   features: { key: "courses" | "games" | "escape" | "boards"; title: string; text: string; cta: string }[];
@@ -47,7 +46,6 @@ const cs: HomeText = {
   languages: "Jazyky",
   index: "Sbírka karet",
   subjectsTitle: "Vyber si předmět",
-  subjectsHint: "Všechny hlavní předměty od 1. třídy po maturitu, každý s kurzy od nejsnazších po nejtěžší.",
   allCourses: "Všechny kurzy",
   featuresTitle: "Co tu najdeš",
   features: [
@@ -107,7 +105,6 @@ const en: HomeText = {
   languages: "Languages",
   index: "Card collection",
   subjectsTitle: "Pick a subject",
-  subjectsHint: "All the main subjects from grade 1 to the school-leaving exam, each with courses from the easiest to the hardest.",
   allCourses: "All courses",
   featuresTitle: "What you'll find here",
   features: [
@@ -167,7 +164,6 @@ const de: HomeText = {
   languages: "Sprachen",
   index: "Kartensammlung",
   subjectsTitle: "Wähle ein Fach",
-  subjectsHint: "Alle Hauptfächer von der 1. Klasse bis zum Abitur, jedes mit Kursen vom leichtesten bis zum schwersten.",
   allCourses: "Alle Kurse",
   featuresTitle: "Das findest du hier",
   features: [
@@ -227,7 +223,6 @@ const ru: HomeText = {
   languages: "Языки",
   index: "Коллекция карточек",
   subjectsTitle: "Выбери предмет",
-  subjectsHint: "Все основные предметы от 1 класса до выпускных экзаменов, в каждом курсы от самых лёгких до самых сложных.",
   allCourses: "Все курсы",
   featuresTitle: "Что здесь есть",
   features: [
@@ -287,7 +282,6 @@ const uk: HomeText = {
   languages: "Мови",
   index: "Колекція карток",
   subjectsTitle: "Обери предмет",
-  subjectsHint: "Чотирнадцять предметів від 1 до 9 класу, у кожному курси від найлегших до найскладніших.",
   allCourses: "Усі курси",
   featuresTitle: "Що тут є",
   features: [
@@ -311,9 +305,9 @@ const uk: HomeText = {
   openProfile: "Відкрити профіль",
   about: {
     title: "Про нас",
-    lead: "Učíme se hrou (Вчимося грою) — освітній сайт для учнів 1–9 класів. Ми вважаємо, що найкраще вчаться тоді, коли це приносить задоволення, тому поєднуємо практику з іграми, балами та невеликими завданнями, а до кожної відповіді є пояснення.",
+    lead: "Učíme se hrou («Вчимося граючи») — навчальний сайт для школярів, від першого класу до випускних іспитів. Тут можна вчитися граючи, заробляти бали й виконувати невеликі завдання. До кожної відповіді є пояснення.",
     points: [
-      { title: "Що ми робимо", text: "Створюємо курси і тести для чотирнадцяти предметів 1–9 класів, у кожному п'ять рівнів складності." },
+      { title: "Що ми робимо", text: "Створюємо шкільні курси й тести та допомагаємо готуватися до вступних і випускних іспитів." },
       { title: "Чому через гру", text: "Правильні відповіді приносять бали, відкривають покращення і піднімають на новий рівень. Навчання схоже на гру, а не на обов'язок." },
       { title: "Для кого це", text: "Для учнів, батьків і вчителів. Реєстрація безкоштовна, а твої бали, рівні та час у квестах-втечах зберігаються в обліковому записі." },
     ],
@@ -347,7 +341,6 @@ const ja: HomeText = {
   languages: "言語",
   index: "カードコレクション",
   subjectsTitle: "教科を選ぶ",
-  subjectsHint: "小学1年生から中学3年生までの14教科。それぞれ、やさしい順から難しい順までのコースがあります。",
   allCourses: "すべてのコース",
   featuresTitle: "ここでできること",
   features: [
@@ -371,9 +364,9 @@ const ja: HomeText = {
   openProfile: "プロフィールを開く",
   about: {
     title: "私たちについて",
-    lead: "Učíme se hrou（「遊びながら学ぼう」）は、小学1年生から中学3年生までの子どもたちのための学習サイトです。楽しいときこそ人はよく学べると考えているので、練習にゲーム、ポイント、小さなチャレンジを組み合わせ、どの答えにも解説をつけています。",
+    lead: "Učíme se hrou（「遊びながら学ぼう」）は、小学1年生から高校生まで使える学習サイトです。ゲームやミニチャレンジでポイントをためながら学べます。どの答えにも解説がついています。",
     points: [
-      { title: "私たちの取り組み", text: "小学1年生から中学3年生までの14教科について、5つの難易度を持つコースとテストを作っています。" },
+      { title: "私たちの取り組み", text: "学校の授業の復習から入試・卒業試験の対策まで、さまざまな教科の講座とテストを作っています。" },
       { title: "なぜ遊びながら？", text: "正解するとポイントがたまり、パワーアップを解放したり、レベルが上がったりします。勉強が作業ではなく、ゲームのように感じられます。" },
       { title: "対象", text: "子どもたち、保護者、先生方。登録は無料で、ポイント、レベル、脱出ルームの記録はアカウントに保存されます。" },
     ],
@@ -407,7 +400,6 @@ const es: HomeText = {
   languages: "Idiomas",
   index: "Colección de cartas",
   subjectsTitle: "Elige una asignatura",
-  subjectsHint: "Catorce asignaturas de 1.º a 9.º curso, cada una con cursos desde los más fáciles hasta los más difíciles.",
   allCourses: "Todos los cursos",
   featuresTitle: "Lo que encontrarás aquí",
   features: [
@@ -431,9 +423,9 @@ const es: HomeText = {
   openProfile: "Abrir perfil",
   about: {
     title: "Sobre nosotros",
-    lead: "Učíme se hrou («Aprendemos jugando») es una web educativa para alumnos de 1.º a 9.º curso. Creemos que se aprende mejor cuando se disfruta, así que combinamos la práctica con juegos, puntos y pequeños retos, y cada respuesta viene con una explicación.",
+    lead: "Učíme se hrou («Aprendemos jugando») es una web educativa para estudiantes de primaria y secundaria. Combinamos los ejercicios con juegos, puntos y pequeños retos. Y cada respuesta viene con una explicación.",
     points: [
-      { title: "Qué hacemos", text: "Creamos cursos y pruebas para catorce asignaturas de 1.º a 9.º curso, cada una con cinco niveles de dificultad." },
+      { title: "Qué hacemos", text: "Creamos cursos y pruebas para repasar las asignaturas del colegio y preparar los exámenes de acceso y de fin de estudios." },
       { title: "Por qué jugando", text: "Las respuestas correctas dan puntos, desbloquean mejoras y te hacen subir de nivel. Aprender se siente como un juego, no como una obligación." },
       { title: "Para quién es", text: "Para alumnos, familias y docentes. El registro es gratuito, y tus puntos, niveles y tiempos de los escape rooms se guardan en tu cuenta." },
     ],
@@ -467,7 +459,6 @@ const fr: HomeText = {
   languages: "Langues",
   index: "Collection de cartes",
   subjectsTitle: "Choisis une matière",
-  subjectsHint: "Quatorze matières de la 1re à la 9e année, chacune avec des cours du plus facile au plus difficile.",
   allCourses: "Tous les cours",
   featuresTitle: "Ce que tu trouveras ici",
   features: [
@@ -491,9 +482,9 @@ const fr: HomeText = {
   openProfile: "Ouvrir le profil",
   about: {
     title: "À propos de nous",
-    lead: "Učíme se hrou (« On apprend en jouant ») est un site éducatif pour les élèves de la 1re à la 9e année. Nous pensons qu'on apprend mieux quand on y prend plaisir : nous associons donc l'entraînement aux jeux, aux points et à de petits défis, et chaque réponse est accompagnée d'une explication.",
+    lead: "Učíme se hrou (« On apprend en jouant ») est un site éducatif pour les élèves du primaire au lycée. On y révise avec des jeux et de petits défis, en gagnant des points. Chaque réponse est expliquée.",
     points: [
-      { title: "Ce que nous faisons", text: "Nous créons des cours et des tests pour quatorze matières de la 1re à la 9e année, chacune avec cinq niveaux de difficulté." },
+      { title: "Ce que nous faisons", text: "Nous créons des cours et des tests pour réviser les matières scolaires et préparer les examens d’entrée et de fin d’études." },
       { title: "Pourquoi en jouant", text: "Les bonnes réponses rapportent des points, débloquent des améliorations et font monter de niveau. Apprendre ressemble à un jeu, pas à une corvée." },
       { title: "À qui ça s'adresse", text: "Aux élèves, aux parents et aux enseignants. L'inscription est gratuite, et tes points, tes niveaux et tes temps dans les escape rooms sont enregistrés sur ton compte." },
     ],

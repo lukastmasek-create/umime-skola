@@ -79,7 +79,7 @@
   background: var(--hp-panel-2) !important;
 }
 .home-px .home-guest::before { display: none; }
-.home-px .home-guest-ic { border-radius: 12px !important; box-shadow: 0 0 0 3px var(--hp-edge), inset -3px -3px 0 rgba(0, 0, 0, 0.25), inset 3px 3px 0 rgba(255, 255, 255, 0.45); animation-timing-function: steps(4, end); }
+.home-px .home-guest-ic { border-radius: 12px !important; box-shadow: 0 0 0 3px var(--hp-edge), inset -3px -3px 0 rgba(0, 0, 0, 0.25), inset 3px 3px 0 rgba(255, 255, 255, 0.45); animation-timing-function: ease-in-out; }
 .home-px .home-guest .rounded-full, .home-px .home-bar { border-radius: 6px !important; }
 .home-px .home-bar { background: repeating-linear-gradient(90deg, #9ae85e 0 8px, #6fd04a 8px 16px); animation: none; }
 
@@ -225,13 +225,27 @@
 }
 .home-nav-list::-webkit-scrollbar { display: none; }
 .home-nav-link {
+  position: relative;
   display: block; white-space: nowrap; padding: 6px 12px; border-radius: 10px;
   font: 700 0.78rem/1.2 var(--font-pixel), var(--font-body), monospace; letter-spacing: 0.02em; color: #cfd6ff;
   background: var(--hp-deep); box-shadow: 0 0 0 2px var(--hp-edge), inset 2px 2px 0 rgba(255, 255, 255, 0.08), inset -2px -2px 0 rgba(0, 0, 0, 0.3);
-  margin: 2px; transition: translate 0.08s steps(2, end), background-color 0.15s;
+  margin: 2px; transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
 }
 .home-nav-link:hover { translate: 0 -2px; color: #fff; background: #26326e; }
-.home-nav-link[aria-current] { color: #fff; background: #3b4bd8; box-shadow: 0 0 0 2px var(--hp-edge), inset 2px 2px 0 rgba(255, 255, 255, 0.28), inset -2px -2px 0 rgba(0, 0, 0, 0.3); }
+.home-nav-link[aria-current] { color: #fff; background: transparent; box-shadow: 0 0 0 2px var(--hp-edge); }
+.home-nav-pill {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: #3b4bd8;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.28), inset -2px -2px 0 rgba(0, 0, 0, 0.3);
+}
+.home-nav-label { position: relative; z-index: 1; }
+.home-nav-progress {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, #4b8bff, #ffd45a);
+  transform-origin: left center;
+  transform: scaleX(var(--hp-prog, 0));
+  pointer-events: none;
+}
 .home-nav-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 /* ---------- štítky důvěry ---------- */
@@ -351,7 +365,7 @@
 }
 .home-faq-mark::before, .home-faq-mark::after { content: ""; position: absolute; left: 50%; top: 50%; background: #14132a; translate: -50% -50%; }
 .home-faq-mark::before { width: 12px; height: 4px; }
-.home-faq-mark::after { width: 4px; height: 12px; transition: scale 0.12s steps(2, end); }
+.home-faq-mark::after { width: 4px; height: 12px; transition: scale 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 .home-faq-item[open] .home-faq-mark::after { scale: 1 0; }
 .home-faq-item p { padding: 0 14px 14px; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
 
@@ -387,24 +401,25 @@
 .hp-ico {
   display: inline-grid; place-items: center; flex: none;
   filter: drop-shadow(3px 0 0 #070a1c) drop-shadow(-3px 0 0 #070a1c) drop-shadow(0 3px 0 #070a1c) drop-shadow(0 -3px 0 #070a1c) drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.45));
-  animation: hp-ico-bob 1.4s steps(1, end) infinite;
+  animation: hp-ico-bob 2.8s ease-in-out infinite;
 }
 .hp-ico svg { display: block; overflow: visible; }
 .hp-ico-flip svg { scale: -1 1; }
-.hp-head-center .hp-ico-flip { animation-delay: -0.7s; }
-@keyframes hp-ico-bob { 0% { translate: 0 0; } 50% { translate: 0 -4px; } }
-.home-px .lobby-panel:hover .hp-ico, .home-px .lobby-shell:hover .hp-ico, .hp-head:hover .hp-ico { animation: hp-ico-jump 0.7s steps(6, end) infinite; }
+.hp-head-center .hp-ico-flip { animation-delay: -1.4s; }
+@keyframes hp-ico-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.hp-head:hover .hp-ico { animation: hp-ico-jump 0.65s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 @keyframes hp-ico-jump {
   0%, 100% { translate: 0 0; rotate: 0deg; }
-  30% { translate: 0 -12px; rotate: -8deg; }
-  60% { translate: 0 -4px; rotate: 6deg; }
+  30% { translate: 0 -10px; rotate: -6deg; }
+  60% { translate: 0 -3px; rotate: 4deg; }
 }
 @media (max-width: 639px) { .hp-ico { width: 34px !important; height: 34px !important; } .hp-ico svg { width: 34px; height: 34px; } .hp-head { gap: 10px; } }
 
 .home-px .zone:hover .hpc-hop { animation: hpc-hop 0.5s steps(2, end) infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .home-px .zone:hover .hpc-hop, .home-px .lobby-panel:hover .hp-ico, .hp-head:hover .hp-ico { animation: none !important; }
+  .home-px .zone:hover .hpc-hop, .hp-head:hover .hp-ico, .hp-ico { animation: none !important; }
 }
+:root[data-motion="off"] :is(.home-px .zone:hover .hpc-hop, .hp-head:hover .hp-ico, .hp-ico) { animation: none !important; }
 
 /* panel předmětů nezakrývá přechod z hlíny */
 .home-px .zone-globe > .lobby-panel { margin-top: clamp(24px, 3vw, 44px) !important; }
@@ -426,8 +441,8 @@
   box-shadow: 0 8px 0 0 var(--hp-edge);
   overflow: hidden;
   color: #fff;
-  opacity: 0; translate: 0 40px;
-  transition: opacity 0.45s steps(4, end), translate 0.45s steps(4, end);
+  opacity: 0; translate: 0 32px;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .home-px .hp-trans.is-open { opacity: 1; translate: 0 0; }
 .home-px .hp-trans-dither {
@@ -456,7 +471,7 @@
 .home-px .hp-trans-bar { display: inline-flex; gap: 3px; padding: 3px; background: var(--hp-edge); }
 .home-px .hp-trans-bar span { width: 14px; height: 10px; background: #2a3466; }
 .home-px .hp-trans-bar span.on { background: var(--hp-green); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
-.home-px .hp-trans.is-open .hp-trans-bar span.on { animation: hp-bar-in 0.6s steps(3, end) both; animation-delay: calc(var(--i, 0) * 0.1s); }
+.home-px .hp-trans.is-open .hp-trans-bar span.on { animation: hp-bar-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 0.08s); }
 @keyframes hp-bar-in { from { background: #2a3466; } }
 
 .home-px .hp-trans-icons { display: flex; gap: 8px; }
@@ -464,9 +479,9 @@
   display: grid; place-items: center; width: 30px; height: 30px;
   background: var(--hp-deep); border: 3px solid var(--ac); color: var(--ac);
   box-shadow: 3px 3px 0 0 var(--hp-edge);
-  animation: hp-trans-bob 1.6s steps(2, end) infinite; animation-delay: calc(var(--i) * -0.3s);
+  animation: hp-trans-bob 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.3s);
 }
-@keyframes hp-trans-bob { 50% { translate: 0 -4px; } }
+@keyframes hp-trans-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 
 .home-px .hp-trans-stat { display: flex; align-items: baseline; gap: 6px; }
 .home-px .hp-trans-stat-n { font-family: var(--font-pixel), monospace; font-size: 26px; color: var(--hp-gold); text-shadow: 3px 3px 0 #000; }
@@ -493,30 +508,30 @@
 
 .home-px .hp-trans-scene { position: relative; height: 72px; }
 .home-px .hp-trans-scene svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; }
-.home-px .hp-trans-far { translate: 0 calc(var(--p) * 18px); }
-.home-px .hp-trans-mid { translate: 0 calc(var(--p) * 8px); }
-.home-px .hp-trans-glow { filter: drop-shadow(0 0 4px #ffd86b); animation: hp-glow 2s steps(2, end) infinite; }
-@keyframes hp-glow { 50% { filter: drop-shadow(0 0 1px #ffd86b); } }
+.home-px .hp-trans-far { transform: translate3d(0, calc(var(--p) * 18px), 0); will-change: transform; }
+.home-px .hp-trans-mid { transform: translate3d(0, calc(var(--p) * 8px), 0); will-change: transform; }
+.home-px .hp-trans-glow { filter: drop-shadow(0 0 5px rgba(255, 216, 107, 0.85)); animation: hp-glow 2.4s ease-in-out infinite; }
+@keyframes hp-glow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 216, 107, 0.85)); } 50% { filter: drop-shadow(0 0 2px rgba(255, 216, 107, 0.45)); } }
 .home-px .hp-trans-bubble {
   position: absolute; left: 50%; bottom: 46px; translate: -50% 6px;
   font-family: var(--font-pixel), monospace; font-size: 11px;
   background: #fff; color: #1a1833; padding: 5px 8px;
   box-shadow: 0 0 0 3px var(--hp-edge), 3px 3px 0 3px var(--hp-edge);
-  opacity: 0; transition: opacity 0.2s steps(2, end), translate 0.2s steps(2, end); pointer-events: none;
+  opacity: 0; transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), translate 0.24s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
 }
 .home-px .hp-trans:hover .hp-trans-bubble { opacity: 1; translate: -50% 0; }
-.home-px .hp-trans:hover .hpc-hop { animation: hpc-hop 0.4s steps(2, end) infinite; }
+.home-px .hp-trans:hover .hpc-hop { animation: hpc-hop 0.45s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
 /* mince */
 .home-px .hp-coin {
   position: absolute; z-index: 4; bottom: 40px;
   width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer;
-  animation: hp-coin-spin 1s steps(4, end) infinite; animation-delay: calc(var(--i) * -0.25s);
+  animation: hp-coin-spin 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * -0.35s);
 }
 .home-px .hp-coin svg { width: 100%; height: 100%; display: block; }
 .home-px .hp-coin:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.home-px .hp-coin.is-taken { animation: hp-coin-take 0.5s steps(5, end) forwards; pointer-events: none; }
-@keyframes hp-coin-spin { 25% { scale: 0.6 1; } 50% { scale: 0.15 1; } 75% { scale: 0.6 1; } }
+.home-px .hp-coin.is-taken { animation: hp-coin-take 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; }
+@keyframes hp-coin-spin { 0%, 100% { scale: 1 1; } 25% { scale: 0.6 1; } 50% { scale: 0.2 1; } 75% { scale: 0.6 1; } }
 @keyframes hp-coin-take { to { translate: 0 -60px; opacity: 0; } }
 
 /* brána: dvě poloviny se rozjedou */
@@ -526,7 +541,7 @@
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0 4px, transparent 4px 24px),
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 4px, transparent 4px 20px),
     #3b2a1a;
-  transition: translate 0.7s steps(7, end) 0.1s;
+  transition: translate 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
 }
 .home-px .hp-gate-l { left: 0; box-shadow: inset -6px 0 0 #ffd86b; }
 .home-px .hp-gate-r { right: 0; box-shadow: inset 6px 0 0 #ffd86b; }

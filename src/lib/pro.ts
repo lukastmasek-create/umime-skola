@@ -26,9 +26,9 @@ export function isSubscriptionActive(sub: SubscriptionRecord, now: Date = new Da
 // Vztah účtu k předplatnému:
 // - plátce jednotlivce nebo rodiny (ownerId),
 // - člen rodinného tarifu nebo jednotlivce (subscriptionId),
-// - žák školy s aktivním školním tarifem (stejné schoolId).
+// - ověřený člen školního tarifu (subscriptionId přiděluje správce, schoolId je jen profil).
 export function subscriptionCoversUser(sub: SubscriptionRecord, user: ProUser): boolean {
-  if (sub.tier === "SCHOOL") return sub.schoolId !== null && sub.schoolId === user.schoolId;
+  if (sub.tier === "SCHOOL") return sub.schoolId !== null && sub.id === user.subscriptionId;
   return sub.ownerId === user.id || sub.id === user.subscriptionId;
 }
 

@@ -4,7 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { awardActivityXp, lockActivityUser } from "@/lib/activity-xp";
-import { rankingAlias } from "@/lib/ranking-alias";
+import { dailyQuizBoard } from "@/lib/daily-quiz-board";
 import { DAY_MS, dayKey } from "@/lib/gamify";
 import { SUBJECTS } from "@/lib/taxonomy";
 import {
@@ -133,31 +133,7 @@ const secondsOf = (s: DayState) => (s.finishedAt && s.startedAt ? Math.max(1, Ma
 // Starý (dohraný) kvíz bez bodů se v žebříčku počítá jako počet správných.
 const pointsOf = (s: DayState) => (s.gainedPoints > 0 ? s.gainedPoints : summarize(s.answers, configOf(s)).score);
 
-async function board(date: string, userId: string | null) {
-  const rows = await prisma.idleState.findMany({
-    where: { game: GAME, data: { path: ["date"], equals: date } },
-    select: { userId: true, data: true, user: { select: { name: true } } },
-    take: 400,
-  });
-  const entries = rows
-    .map((r) => ({ userId: r.userId, name: r.user.name?.trim() || rankingAlias(r.userId), state: normalize(r.data, date) }))
-    .filter((e) => e.state.finishedAt)
-    .map((e) => ({
-      userId: e.userId,
-      name: e.name,
-      score: summarize(e.state.answers, configOf(e.state)).score,
-      points: pointsOf(e.state),
-      difficulty: e.state.difficulty,
-      seconds: secondsOf(e.state),
-    }))
-    .sort((a, b) => b.points - a.points || b.score - a.score || a.seconds - b.seconds);
-  const rank = userId ? entries.findIndex((e) => e.userId === userId) + 1 : 0;
-  return {
-    top: entries.slice(0, 10).map((e) => ({ name: e.name, score: e.score, points: e.points, difficulty: e.difficulty, seconds: e.seconds, you: e.userId === userId })),
-    rank: rank || null,
-    players: entries.length,
-  };
-}
+const board = (date: string, userId: string | null) => dailyQuizBoard(prisma, date, userId);
 
 async function load(userId: string, date: string, db: Prisma.TransactionClient = prisma) {
   const row = await db.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } });
@@ -276,6 +252,14 @@ export async function POST(request: Request) {
       next.xp = state.xp + gainedXp;
       next.gainedPoints = state.gainedPoints + gainedPoints;
       await save(userId, next, tx);
+      if (finished) {
+        const result = { score: after.score, points: pointsOf(next), difficulty: next.difficulty, seconds: secondsOf(next) };
+        await tx.dailyQuizResult.upsert({
+          where: { userId_date: { userId, date } },
+          create: { userId, date, ...result },
+          update: result,
+        });
+      }
 
       return {
         correct,
