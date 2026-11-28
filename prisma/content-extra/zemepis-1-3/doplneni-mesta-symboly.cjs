@@ -1,0 +1,36 @@
+// Doplňky pro zemepis-1-3: významná města ČR a státní symboly.
+module.exports = { extra: {
+  "zem-3-mesta-cr": [
+    [1, "Které město je hlavním městem ČR?", "Praha", ["Brno", "Ostrava", "Plzeň"], "Praha je hlavní město."],
+    [1, "Které město leží na soutoku Vltavy a Labe?", "Mělník", ["Praha", "Kolín", "Litoměřice"], "Vltava se vlévá do Labe."],
+    [2, "Které město je známé výrobou piva Budvar?", "České Budějovice", ["Plzeň", "Praha", "Brno"], "Budvar z Českých Budějovic."],
+    [2, "Které město je známé výrobou skla a bižuterie?", "Jablonec nad Nisou", ["Zlín", "Pardubice", "Olomouc"], "Jablonecko je sklářské."],
+    [2, "Které město je známé lázeňstvím a léčivými prameny v západních Čechách?", "Karlovy Vary", ["Plzeň", "Cheb", "Děčín"], "Karlovarské prameny."],
+    [3, "Které město je známé výrobou klavírů Petra a synové?", "Hradec Králové", ["Litomyšl", "Pardubice", "Chrudim"], "Petrof v Hradci Králové."],
+    [3, "Co je na české vlajce?", "bílý a červený pruh a modrý klín", ["tři pruhy", "bílý pruh a hvězda", "červený pruh a znak"], "Vlajka ČR."],
+    [3, "Které město má hrad Bouzov ve svém okolí?", "Litovel (nedaleko)", ["Brno", "Plzeň", "České Budějovice"], "Bouzov je na Olomoucku."],
+    [4, "Které město je známé pevností a bývalým vězením?", "Terezín", ["Tábor", "Cheb", "Kadaň"], "Terezín je památník."],
+    [4, "Které město je známé jako město textilu?", "Liberec", ["Plzeň", "Znojmo", "Kladno"], "Liberec byl textilem proslulý."],
+    [5, "Které město leží na soutoku Ohře a Labe?", "Litoměřice", ["Mělník", "Děčín", "Ústí nad Labem"], "Ohře se vlévá do Labe v Litoměřicích."],
+    [5, "Které slezské město je známé těžbou uhlí?", "Karviná", ["Opava", "Třinec", "Krnov"], "Karvinská pánev."],
+    [5, "Které město je známé výrobou automobilů Škoda?", "Mladá Boleslav", ["Kvasiny", "Vrchlabí", "Kladno"], "Škoda Auto sídlí v Mladé Boleslavi."],
+    [5, "Které město má největší historické náměstí v ČR?", "Brno", ["Praha", "Olomouc", "Plzeň"], "Brněnské náměstí Svobody."],
+  ],
+
+  "zem-2-cr-symboly": [
+    [1, "Jak se jmenuje hymna ČR?", "Kde domov můj", ["Moravo, Moravo", "Česká píseň", "Vltava"], "Hymna z roku 1834."],
+    [1, "Kdo složil hudbu k hymně?", "František Škroup", ["Bedřich Smetana", "Antonín Dvořák", "Leoš Janáček"], "Text napsal Josef Kajetán Tyl."],
+    [1, "Kolik barev má česká vlajka?", "tři", ["dvě", "čtyři", "pět"], "Bílá, červená, modrá."],
+    [2, "Co je na velkém státním znaku ČR?", "čtyři pole se lvem, orlicí a znaky Moravy a Slezska", ["jen lev", "jen orlice", "koruna"], "Velký znak tvoří 4 pole."],
+    [2, "Jaký strom je symbolem ČR?", "lípa", ["dub", "smrk", "bříza"], "Národní strom lípa."],
+    [2, "Jaká barva je na české vlajce u žerďového okraje?", "bílá", ["modrá", "červená", "zelená"], "Bílý pruh nahoře."],
+    [3, "V kolika jazycích se hraje česká hymna?", "v jednom – česky", ["ve dvou", "ve třech", "v žádném"], "Hymna je česká."],
+    [3, "Co je na malém státním znaku ČR?", "český dvouocasý lev", ["moravská orlice", "slezská orlice", "tři kopce"], "Malý znak = lev."],
+    [3, "Co symbolizuje modrý klín na české vlajce?", "Slovensko (historicky)", ["moře", "nebe", "řeky"], "Původně symbol Slovenska."],
+    [3, "Kolik má český státní znak podob?", "dvě – malý a velký", ["jednu", "tři", "čtyři"], "Malý a velký znak."],
+    [4, "Kdo rozhoduje o používání státních symbolů?", "stát a jeho úřady", ["každý občan", "jen prezident", "jen parlament"], "Symboly chrání zákon."],
+    [4, "Jak se jmenuje budova, kde zasedá Poslanecká sněmovna?", "Thunovský palác (sídlo sněmovny)", ["Pražský hrad", "Senát", "Černínský palác"], "Sněmovna sídlí v Thunovském paláci."],
+    [5, "Co je na české vlajce uprostřed?", "modrý klín", ["modrý pruh", "bílá hvězda", "žlutý klín"], "Klín sahá do poloviny."],
+    [5, "Kdy vznikla česká vlajka v dnešní podobě?", "roku 1920", ["roku 1918", "roku 1993", "roku 1945"], "Modrý klín přidán 1920."],
+  ],
+} };
