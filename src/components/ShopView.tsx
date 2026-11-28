@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { motionTokens, prefersReducedMotion } from "@/lib/motion";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { MarketBanner } from "@/components/MarketBanner";
@@ -44,27 +45,37 @@ function formatLeft(ms: number): string {
   return h > 0 ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min ${String(total % 60).padStart(2, "0")} s`;
 }
 
-// Okno nad obsahem stránky: Esc nebo klik mimo ho zavře.
+// Native modal semantics keep focus and Escape behavior through the exit transition.
 export function Modal({ title, onClose, closeLabel, children }: { title: string; onClose: () => void; closeLabel: string; children: ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const titleId = useId();
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+    dialog.current?.showModal();
+    return () => { if (timer.current) clearTimeout(timer.current); };
+  }, []);
+  const dismiss = () => dialog.current?.close();
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()} className="card relative max-h-[90vh] w-full max-w-md overflow-y-auto p-5">
-        <button type="button" onClick={onClose} aria-label={closeLabel} className="absolute right-3 top-3 rounded-lg px-2 py-1 text-lg font-bold text-[var(--muted)] hover:bg-[var(--surface-muted)]">
+    <dialog ref={dialog} aria-labelledby={titleId}
+      className="m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto border-0 bg-transparent p-0 text-[var(--foreground)] backdrop:bg-black/60"
+      onClick={event => { if (event.target === event.currentTarget) dismiss(); }}
+      onClose={() => {
+        if (prefersReducedMotion()) onClose();
+        else timer.current = setTimeout(onClose, motionTokens.duration.fast * 1000);
+      }}>
+      <div className="card relative p-5">
+        <button type="button" onClick={dismiss} aria-label={closeLabel} autoFocus className="absolute right-3 top-3 rounded-lg px-2 py-1 text-lg font-bold text-[var(--muted)] hover:bg-[var(--surface-muted)]">
           <X aria-hidden className="h-4 w-4" />
         </button>
-        <h2 className="mb-3 pr-8 text-lg font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 id={titleId} className="mb-3 pr-8 text-lg font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
           {title}
         </h2>
         {children}
       </div>
-    </div>
+    </dialog>
   );
 }
+
 type State = { status: "loading" } | { status: "unavailable" } | { status: "guest" } | { status: "ready"; data: Snapshot };
 
 const CITY_PREVIEW: Record<string, string> = {

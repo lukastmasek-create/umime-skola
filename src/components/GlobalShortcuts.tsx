@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { motionTokens, popupMotion } from "@/lib/motion";
+import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { Group } from "@/lib/navigation";
@@ -87,6 +90,7 @@ function ShortcutCard({ sections, onPick }: { sections: { label: string; el: HTM
 }
 
 export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Locale; groups: Group[]; t: { menu: string; closeMenu: string } }) {
+  const reduced = useMotionPreference();
   const router = useRouter();
   const pathname = usePathname();
   const groups = useVisibleNavigation(navigation);
@@ -202,6 +206,25 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
     panelRef.current?.querySelector<HTMLElement>(target)?.focus();
   }, [open, expanded]);
 
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const trap = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]') ?? []).filter(el => el.getClientRects().length);
+      const first = items[0], last = items.at(-1);
+      if (!first || !last) return;
+      if (event.shiftKey && (document.activeElement === first || !panelRef.current?.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !panelRef.current?.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    };
+    document.addEventListener("keydown", trap);
+    return () => { document.body.style.overflow = previous; document.removeEventListener("keydown", trap); };
+  }, [open]);
+
   // Šipky posouvají fokus mezi dlaždicemi a podpoložkami.
   const onArrow = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (!ARROWS.includes(e.key)) return;
@@ -213,21 +236,25 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
     items[(i + step + items.length) % items.length].focus();
   };
 
-  if (!open) return null;
   const current = groups.find((g) => g.key === expanded) ?? null;
 
   return (
-    <div
+    <AnimatePresence>
+    {open && <motion.div
+      key="shortcuts"
+      ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.menu}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      transition={{ duration: reduced ? 0 : motionTokens.duration.fast }}
       className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-[rgba(8,12,30,0.55)] p-3 pt-[8vh] sm:p-6"
       onPointerDown={(e) => {
         if (e.target === e.currentTarget) close();
       }}
     >
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={t.menu}
+      <motion.div
+        {...popupMotion(reduced)}
         onKeyDown={onArrow}
         className="nav-panel w-full max-w-3xl rounded-3xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4 shadow-[0_8px_0_var(--shadow-ink)] sm:p-6"
       >
@@ -304,9 +331,10 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
 
       <ShortcutCard sections={sections} onPick={pick} />
-    </div>
+    </motion.div>}
+    </AnimatePresence>
   );
 }

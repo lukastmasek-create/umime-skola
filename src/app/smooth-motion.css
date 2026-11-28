@@ -1,0 +1,58 @@
+/* Shared UI rhythm. Only opacity and transforms move during popup/reveal motion. */
+:root {
+  --motion-fast: 180ms;
+  --motion-normal: 280ms;
+  --motion-slow: 460ms;
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+html.lenis, html.lenis body { height: auto; }
+html.lenis-smooth { scroll-behavior: auto; }
+html.lenis-stopped { overflow: clip; }
+body:has(dialog:modal) { overflow: hidden; }
+:is(dialog, [role="dialog"], .site-menu, .acct-pop, [data-lenis-prevent]) { overscroll-behavior: contain; }
+.sm-in { animation-duration: var(--motion-slow); animation-timing-function: var(--motion-ease); }
+/* Opacity avoids creating a containing block for fixed game overlays inside main. */
+main.sm-page { animation: smooth-page var(--motion-normal) var(--motion-ease); }
+@keyframes smooth-page { from { opacity: .75; } to { opacity: 1; } }
+/* Remove the long unroll and per-child delays; the panel enters as one readable unit. */
+.acct-pop, .nav-panel, .site-menu, .menu-items { animation: none; transform-origin: top center; }
+.acct-pop > *:not(.pcard-tape) { animation: none; }
+.acct-pop .acct-bob { animation: none; }
+.xc-body { transition-timing-function: var(--motion-ease); transition-duration: var(--motion-normal); }
+/* Native dialogs stay visible in the top layer while their close transition finishes.
+   Unsupported browsers keep immediate native dismissal. */
+@supports (transition-behavior: allow-discrete) {
+  :root dialog {
+    opacity: 0;
+    translate: 0 10px;
+    scale: .985;
+    transition: opacity var(--motion-fast) var(--motion-ease),
+      translate var(--motion-fast) var(--motion-ease), scale var(--motion-fast) var(--motion-ease),
+      display var(--motion-fast) allow-discrete, overlay var(--motion-fast) allow-discrete;
+  }
+  :root dialog[open] {
+    animation: none;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition-duration: var(--motion-normal);
+  }
+  :root dialog::backdrop {
+    opacity: 0;
+    transition: opacity var(--motion-fast) ease, display var(--motion-fast) allow-discrete, overlay var(--motion-fast) allow-discrete;
+  }
+  :root dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    :root dialog[open] { opacity: 0; translate: 0 10px; scale: .985; }
+    :root dialog[open]::backdrop { opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  :root dialog, :root dialog[open], :root dialog::backdrop { transition: none; translate: none; scale: none; }
+  main.sm-page { animation: none; }
+}
+:root[data-motion="off"] { scroll-behavior: auto; }
+:root[data-motion="off"] dialog, :root[data-motion="off"] dialog::backdrop { transition: none; translate: none; scale: none; }
+:root[data-motion="off"] main.sm-page { animation: none; }

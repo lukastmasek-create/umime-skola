@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { popupMotion } from "@/lib/motion";
+import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { Avatar } from "@/components/Avatar";
@@ -123,8 +126,10 @@ export function HeaderAccount({
         </span>
       </button>
 
+      <AnimatePresence>
       {open && (
         <AccountPanel
+          key="account"
           account={account}
           locale={locale}
           t={t}
@@ -134,6 +139,7 @@ export function HeaderAccount({
           onClose={() => setOpen(false)}
         />
       )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -189,8 +195,10 @@ function AccountPanel({
   const toNext = account.neededForNext - account.intoLevel;
   const lockedAvatars = AVATARS.length - ownedAvatars.length;
 
+  const reduced = useMotionPreference();
   return (
-    <div
+    <motion.div
+      {...popupMotion(reduced)}
       role="dialog"
       aria-label={t.nav}
       className="acct-pop absolute inset-x-4 top-full z-50 mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto p-4 sm:inset-x-auto sm:left-auto sm:right-0 sm:w-[min(22rem,calc(100vw-2rem))] sm:max-h-[calc(100vh-6rem)]"
@@ -389,7 +397,7 @@ function AccountPanel({
           <span className="truncate">{t.logout}</span>
         </button>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
