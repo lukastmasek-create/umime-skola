@@ -14,11 +14,44 @@ const jih = ["Itálie", "Španělsko", "Portugalsko", "Řecko", "Chorvatsko", "S
 const vychod = ["Polsko", "Slovensko", "Maďarsko", "Česko", "Rumunsko", "Bulharsko", "Ukrajina", "Bělorusko", "Moldavsko", "Srbsko", "Rusko", "Turecko"];
 
 B["zem-5-evropa-sever"] = ({ avoid = [] } = {}) => compose(
-  [...G.capitals(podle(sever), 1), ...G.capitalContinent(podle(sever), "Evropa", 0)],
+  [
+    ...G.capitals(podle(sever), 1),
+    ...G.feature(
+      [
+        ["fjord", "úzký hluboký záliv vzniklý ledovcem"],
+        ["gejzír", "tryskající horký pramen"],
+        ["polární noc", "období, kdy slunce nevyjde"],
+        ["polární den", "období, kdy slunce nezapade"],
+        ["tundra", "bezlesá krajina v polárních oblastech"],
+        ["Island", "ostrov s gejzíry a sopkami"],
+        ["Skandinávské pohoří", "pohoří na severu Evropy"],
+        ["Laponsko", "domov Sámů na severu"],
+        ["Baltské moře", "moře mezi Švédskem a Finskem"],
+        ["Oslo", "hlavní město Norska"],
+      ],
+      0
+    ),
+  ],
   { avoid, seed: 111 }
 );
 B["zem-5-evropa-zapad"] = ({ avoid = [] } = {}) => compose(
-  [...G.capitals(podle(zapad), 2), ...G.capitalContinent(podle(zapad), "Evropa", 1)],
+  [
+    ...G.capitals(podle(zapad), 2),
+    ...G.feature(
+      [
+        ["Eiffelova věž", "pařížská ocelová věž"],
+        ["Big Ben", "londýnská věž s hodinami"],
+        ["Rýn", "řeka v Německu s vinařskými oblastmi"],
+        ["Alpy", "pohoří ve Francii, Švýcarsku a Rakousku"],
+        ["Bretaň", "region na západě Francie"],
+        ["Nizozemsko", "země s poldery a větrnými mlýny"],
+        ["polder", "území vysušené a chráněné hrázemi"],
+        ["Kodaň", "hlavní město Dánska"],
+        ["Kolín nad Rýnem", "německé město s gotickou katedrálou"],
+      ],
+      0
+    ),
+  ],
   { avoid, seed: 121 }
 );
 B["zem-5-evropa-jih"] = ({ avoid = [] } = {}) => compose(
@@ -157,6 +190,19 @@ B["zem-svet-kontinenty"] = ({ avoid = [] } = {}) => compose(
   [
     ...G.records(D.SVETADILY.map((r) => [r[0], r[1]]), 1),
     ...G.concepts(D.OCEANY.map((r) => [r[0], r[1]]), 1),
+    ...G.feature(
+      [
+        ["světadíl", "velká souš na Zemi, např. Asie"],
+        ["oceán", "velká vodní plocha, např. Tichý oceán"],
+        ["kontinent", "souvislá pevnina obklopená vodou"],
+        ["rovník", "nejdelší rovnoběžka dělící Zemi na poloviny"],
+        ["poledník", "čára spojující oba póly"],
+        ["Antarktida", "kontinent kolem jižního pólu"],
+        ["Arktida", "ledová oblast kolem severního pólu"],
+        ["Eurasie", "spojená pevnina Evropy a Asie"],
+      ],
+      0
+    ),
   ],
   { avoid, seed: 221 }
 );

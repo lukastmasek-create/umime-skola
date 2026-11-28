@@ -493,6 +493,22 @@ function main() {
       }
     }
   }
+  // dřívější doplňky (part-*.cjs) se do kurzu také počítají – generátor je
+  // dostane v `avoid`, takže verifikátor musí počítat se stejným seznamem
+  const existingBySlug = new Map();
+  for (const file of fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith(".cjs"))) {
+    const data = require(path.join(CONTENT_DIR, file));
+    const stem = file.replace(/\.cjs$/, "");
+    const extraDir = path.join(EXTRA_DIR, stem);
+    if (!fs.existsSync(extraDir)) continue;
+    for (const part of fs.readdirSync(extraDir).filter((f) => f.endsWith(".cjs")).sort()) {
+      if (part === OUT_NAME) continue;
+      for (const [slug, rows] of Object.entries(require(path.join(extraDir, part)).extra || {})) {
+        existingBySlug.set(slug, [...(existingBySlug.get(slug) || []), ...rows]);
+      }
+    }
+  }
+
   const langIndexBySlug = new Map();
   for (const [key, value] of langIndex) {
     const slug = key.slice(0, key.indexOf("|"));
@@ -519,7 +535,7 @@ function main() {
         problems.push(...res.problems.map((p) => `${course.slug}: ${p}`));
       } else if (FACT_BANKS[course.slug]) {
         factTotal += rows.length;
-        const avoid = course.qs.map((q) => norm(q[1]));
+        const avoid = [...course.qs, ...(existingBySlug.get(course.slug) || [])].map((q) => norm(q[1]));
         const res = verifyFacts(FACT_BANKS[course.slug], rows, avoid);
         factChecked += res.checked;
         problems.push(...res.problems.map((p) => `${course.slug}: ${p}`));
