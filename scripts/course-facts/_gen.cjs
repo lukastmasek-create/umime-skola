@@ -187,8 +187,9 @@ function records(list, style = 0) {
   list = dedupeByAnswer(list);
   const forms = [
     (r) => `Co je ${r[1]}?`,
-    (r) => `Který útvar je ${r[1]}?`,
-    (r) => `Jak se jmenuje ${r[1]}?`,
+    (r) => `Který útvar odpovídá popisu „${r[1]}“?`,
+    (r) => `Jak se nazývá ${r[1]}?`,
+    (r) => `Který pojem odpovídá popisu „${r[1]}“?`,
   ];
   return list.map((r, i) => [
     [st(forms, style)(r)],
@@ -236,18 +237,26 @@ function feature(list, style = 0) {
   list = dedupeByAnswer(list);
   const a = list.map((r, i) => {
     const slova = String(r[0]).trim().split(/\s+/).length;
+    const veta = /[.!?]$/.test(String(r[0]).trim()) || slova > 5;
+    const ukaz = veta ? `„${String(r[0]).replace(/[.?!]+$/, "")}“` : r[0];
     const forms = style % 2 === 0
-      ? (slova > 1 ? [`Co znamená pojem ${r[0]}?`, `Co si představit pod pojmem ${r[0]}?`] : [`Co je ${r[0]}?`, `Co znamená ${r[0]}?`])
-      : (slova > 1 ? [`Co znamená ${r[0]}?`] : [`Co znamená ${r[0]}?`, `Co je ${r[0]}?`]);
+      ? (veta
+        ? [`Co znamená přísloví ${ukaz}?`, `Jaký je smysl přísloví ${ukaz}?`]
+        : (slova > 1 ? [`Co znamená pojem ${r[0]}?`, `Co si představit pod pojmem ${r[0]}?`] : [`Co je ${r[0]}?`, `Co znamená ${r[0]}?`]))
+      : (veta ? [`Co znamená ${ukaz}?`] : (slova > 1 ? [`Co znamená ${r[0]}?`] : [`Co znamená ${r[0]}?`, `Co je ${r[0]}?`]));
     return [forms, r[1], list.map((x) => x[1]), 1 + (i % 5), `${r[0]}: ${r[1]}.`];
   });
-  const b = list.map((r, i) => [
-    [style % 2 === 0 ? `Který pojem odpovídá popisu „${r[1]}“?` : `Jak se nazývá pojem s významem „${r[1]}“?`],
+  const b = list.map((r, i) => {
+    const veta = /[.!?]$/.test(String(r[0]).trim()) || String(r[0]).trim().split(/\s+/).length > 5;
+    const popis = style % 2 === 0 ? `Který pojem odpovídá popisu „${r[1]}“?` : `Jak se nazývá pojem s významem „${r[1]}“?`;
+    return [
+    [veta ? `Které přísloví znamená „${r[1]}“?` : popis],
     r[0],
     list.map((x) => x[0]),
     1 + ((i + 3) % 5),
     `Odpověď: ${r[0]}.`,
-  ]);
+    ];
+  });
   return a.concat(b);
 }
 
@@ -362,3 +371,55 @@ function syllables(list) {
 }
 
 module.exports.syllables = syllables;
+
+// pravidla a jejich vysvětlení: oběma směry, ale vysvětlení musí být unikátní
+// (jinak by „Který pojem znamená …“ měl víc správných odpovědí)
+// 4. pád pro „Co platí pro …?“ (čárka → čárku, jméno → jméno…)
+function akuzativ(text) {
+  const t = String(text).trim();
+  const m = t.match(/^(čárka)(.*)$/);
+  if (m) return "čárku" + m[2];
+  return t;
+}
+
+function rules(list, style = 0) {
+  list = dedupeByAnswer(list);
+  const a = list.map((r, i) => [
+    [style % 2 === 0 ? `Co platí pro ${akuzativ(r[0])}?` : `Jaké pravidlo platí pro ${akuzativ(r[0])}?`],
+    r[1],
+    list.map((x) => x[1]),
+    1 + (i % 5),
+    `${r[0]}: ${r[1]}.`,
+  ]);
+  const b = list.map((r, i) => [
+    [`Který jev odpovídá pravidlu „${r[1]}“?`],
+    r[0],
+    list.map((x) => x[0]),
+    1 + ((i + 2) % 5),
+    `Jde o: ${r[0]}.`,
+  ]);
+  return a.concat(b);
+}
+
+module.exports.rules = rules;
+module.exports.akuzativ = akuzativ;
+
+// doplňování slova do věty: [věta s mezerou, správné slovo, vysvětlení]
+function fillIn(list, style = 0) {
+  list = dedupeByPrompt(list);
+  const pool = list.map((r) => r[1]);
+  const forms = [
+    (r) => `Doplň slovo do věty: ${r[0]}`,
+    (r) => `Které slovo patří do věty? ${r[0]}`,
+  ];
+  return list.map((r, i) => [
+    [st(forms, style)(r)],
+    r[1],
+    pool.filter((x) => x !== r[1]),
+    1 + (i % 5),
+    `${r[2] || `Správně: ${r[1]}.`}`,
+    { repeat: 99 },
+  ]);
+}
+
+module.exports.fillIn = fillIn;
