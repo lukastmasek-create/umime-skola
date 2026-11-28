@@ -61,6 +61,21 @@ a při pushi do větví mimo `main`. Produkční workflow (`deploy.yml`) běží
 `main` nebo po ručním spuštění. Nejdřív volá stejnou sadu kontrol; pokud některá selže,
 nasazení se nespustí.
 
+### Integrační testy s PostgreSQL
+
+`npm run test:integration` testuje skutečné transakce a souběžné požadavky na herní
+odměny, nákupy, rodičovský PIN a školní PRO oprávnění. Použij **samostatnou,
+postradatelnou** databázi; název musí končit `_test`. Nikdy nepoužívej produkční URL.
+
+```bash
+# Nejprve vytvoř prázdnou databázi umime_test ve svém lokálním PostgreSQL.
+DATABASE_URL=postgresql://postgres:test@localhost:5432/umime_test npx prisma migrate deploy
+TEST_DATABASE_URL=postgresql://postgres:test@localhost:5432/umime_test npm run test:integration
+```
+
+Testy vytvářejí vlastní účty a uklízejí je po doběhnutí. V CI se používá dočasný
+PostgreSQL 17 s aplikovanými migracemi. Jednotkové testy `npm test` databázi nepotřebují.
+
 ### Proměnné prostředí a tajné klíče
 
 | Název | Kde | K čemu |
@@ -80,6 +95,23 @@ server kontrolu přeskočí; v produkci bez klíče požadavek odmítne. Tajné 
 
 Plný přístup ke všem PRO tarifům a odemčením má jen účet s rolí `ADMIN` v tabulce `User`.
 Role se nastavuje ručně v databázi (`prisma/sql/full-access-admins.sql`), nikdy podle e-mailu.
+
+### Ověřené školní PRO členství — důležité při nasazení
+
+`User.schoolId` je pouze vlastní volba školy pro profil a žebříčky, **nikoli důkaz
+členství**. Školní PRO vyžaduje aktivní předplatné `SCHOOL` přiřazené přes
+`User.subscriptionId`. Přiřazení školního tarifu smí provést pouze správce po ověření
+členství; veřejné API pro výběr školy tento údaj nemění. Změna školy v profilu
+nemění ověřené členství.
+
+Před nasazením této změny ověř stávající školní členy a přiřaď jim odpovídající
+předplatné přes `User.subscriptionId`. **Nekopíruj automaticky všechny shody
+`schoolId`** — právě tato neověřená vazba byla bezpečnostním problémem. Bez ověření
+uživatel školní PRO ztratí. Žádná změna schématu ani migrace není potřeba.
+
+Přiřazení přepíše případné dosavadní rodinné/jiné členství (sloupec je jeden).
+Správce musí tento konflikt vyřešit předem. Existující rodinné pozvánky i role
+`ADMIN` fungují beze změny. Samostatné schvalovací rozhraní pro školy zatím není.
 
 ### Školy pro výběr v Nastavení
 
