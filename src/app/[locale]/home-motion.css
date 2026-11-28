@@ -128,10 +128,10 @@
 .home-px .home-nav-link { transition: translate 0.18s var(--hp-pop), background-color 0.2s ease, color 0.2s ease; }
 .home-px .home-nav-link[aria-current] { animation: hp-nav-pick 0.35s var(--hp-pop); }
 @keyframes hp-nav-pick { 0% { scale: 0.85; } 60% { scale: 1.08; } 100% { scale: 1; } }
-.home-px .home-badge { transition: translate 0.2s var(--hp-pop); }
+.home-px .home-badge { transition: translate 0.22s var(--hp-pop), box-shadow 0.22s var(--hp-pop); }
 .home-px .home-badge:hover { translate: 0 -3px; }
-.home-px .home-badge:hover .home-badge-ic { animation: hp-badge-spin 0.5s var(--hp-pop); }
-@keyframes hp-badge-spin { 0% { rotate: 0deg; scale: 1; } 50% { scale: 1.2; } 100% { rotate: 360deg; scale: 1; } }
+.home-px .home-badge-ic { transition: transform 0.25s var(--hp-pop); }
+.home-px .home-badge:hover .home-badge-ic { transform: scale(1.12) rotate(-6deg); }
 
 /* ---------- omezení pohybu ---------- */
 @media (prefers-reduced-motion: reduce) {
