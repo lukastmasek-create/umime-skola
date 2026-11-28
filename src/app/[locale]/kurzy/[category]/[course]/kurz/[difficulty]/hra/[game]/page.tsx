@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { loadGameQuestions } from "@/lib/game-questions";
+import { loadRotation, optionalUserId, rotationKey } from "@/lib/game-progress";
+import { seenCount } from "@/lib/game-rotation";
 import { getCategoryBySlug } from "@/lib/taxonomy";
 import { getGame, isClassicSlug } from "@/lib/games";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -56,8 +58,21 @@ export default async function CourseGamePage({
 
   let title: string | null = null;
   let questions: GameQuestion[] = [];
+  let seen = 0;
   try {
-    const data = await loadGameQuestions(courseSlug, category.value, difficulty, isClassicSlug(game.slug) ? CLASSIC_POOL_SIZE : POOL_SIZE);
+    // Přihlášený žák má otáčky uložené u sebe, takže se mu otázky neopakují
+    // ani po zavření prohlížeče. Host dostane náhodné pořadí jako dřív.
+    const userId = await optionalUserId();
+    const key = rotationKey(category.value, courseSlug, difficulty);
+    const rounds = userId ? await loadRotation(userId, key) : [];
+    seen = seenCount(rounds);
+    const data = await loadGameQuestions(
+      courseSlug,
+      category.value,
+      difficulty,
+      isClassicSlug(game.slug) ? CLASSIC_POOL_SIZE : POOL_SIZE,
+      rounds,
+    );
     if (data) {
       title = `${data.title} · ${getTestText(locale as Locale).difficulties[difficulty - 1]}`;
       questions = data.questions;
