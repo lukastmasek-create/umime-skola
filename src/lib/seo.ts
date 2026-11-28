@@ -14,6 +14,7 @@ import { getLiveText } from "@/i18n/live";
 import { getDailyQuizText } from "@/i18n/daily-quiz";
 import { getPlayerMarketText } from "@/i18n/player-market";
 import { getAudiencePagesText } from "@/i18n/audience";
+import { getTeacherIntro } from "@/i18n/teacher-intro";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ucimesehrou.org").replace(/\/$/, "");
 export const SITE_NAME = "Učíme se hrou";
@@ -82,7 +83,7 @@ const STATIC_PAGES = {
   "/trziste": (l) => ({ title: getPlayerMarketText(l).title }),
   "/uzivatelsky-obchod": (l) => ({ title: getCommunityText(l).navMarketplace }),
   "/pokoj": (l) => ({ title: getRoomText(l).nav }),
-  "/ucitele": (l) => ({ title: getAudiencePagesText(l).teachers.nav, description: getAudiencePagesText(l).teachers.subtitle }),
+  "/ucitele": (l) => ({ title: getAudiencePagesText(l).teachers.nav, description: getTeacherIntro(l).subtitle }),
   "/scratch": (l) => ({ title: getScratchText(l).nav, description: getScratchText(l).subtitle }),
   "/zaci": (l) => ({ title: getAudiencePagesText(l).students.nav, description: getAudiencePagesText(l).students.subtitle }),
 } satisfies Record<string, PageInfo>;
