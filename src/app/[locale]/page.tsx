@@ -216,7 +216,7 @@ export default async function Home({
         <PixelRise seed={61} color="#2a3c6e" />
       </div>
 
-      <HomeTrans level={2} total={5} fill="#1b2558" label={x.nav.subjects} icons={["star", "bolt", "bulb", "check", "flag"]} critters={[{ kind: "cat", dur: 40, delay: -6 }, { kind: "frog", dur: 52, delay: -20, left: true }, { kind: "chick", dur: 61, delay: -35 }]} scenery={[{ kind: "lamp", x: 60 }, { kind: "sign", x: 300 }, { kind: "crystal", x: 420 }]} stat={stats[0]} ticker={ticker} t={tt} />
+      <HomeTrans level={2} blendFrom="#2a3c6e" blendTo="#182754" total={5} fill="#1b2558" label={x.nav.subjects} icons={["star", "bolt", "bulb", "check", "flag"]} critters={[{ kind: "cat", dur: 40, delay: -6 }, { kind: "frog", dur: 52, delay: -20, left: true }, { kind: "chick", dur: 61, delay: -35 }]} scenery={[{ kind: "lamp", x: 60 }, { kind: "sign", x: 300 }, { kind: "crystal", x: 420 }]} stat={stats[0]} ticker={ticker} t={tt} />
 
       {/* 2) Předměty: hory pod hvězdami */}
       <section id="predmety" className="zone zone-globe hp-z2 home-anchor">
@@ -279,7 +279,7 @@ export default async function Home({
         </section>
       )}
 
-      <HomeTrans level={3} total={5} fill="#241f58" label={x.nav.sections} icons={["pulse", "star", "search", "bolt"]} critters={[{ kind: "slime", dur: 60, delay: -14 }, { kind: "owl", dur: 48, delay: -30, left: true }]} scenery={[{ kind: "chest", x: 120 }, { kind: "lamp", x: 380 }]} stat={stats[1]} ticker={ticker} t={tt} />
+      <HomeTrans level={3} blendFrom="#3b2f6e" blendTo="#141a3f" total={5} fill="#241f58" label={x.nav.sections} icons={["pulse", "star", "search", "bolt"]} critters={[{ kind: "slime", dur: 60, delay: -14 }, { kind: "owl", dur: 48, delay: -30, left: true }]} scenery={[{ kind: "chest", x: 120 }, { kind: "lamp", x: 380 }]} stat={stats[1]} ticker={ticker} t={tt} />
 
       {/* 5) Zpět do vesmíru: kategorie */}
       <section id="stupne" className="zone hp-z3 home-anchor">
@@ -319,7 +319,7 @@ export default async function Home({
         <PixelRise seed={63} color="#1d4a66" />
       </section>
 
-      <HomeTrans level={4} total={5} fill="#11223f" label={x.nav.teachers} icons={["flag", "check", "pulse", "bulb"]} critters={[{ kind: "dog", dur: 44, delay: -30 }, { kind: "robot", dur: 58, delay: -4, left: true }]} scenery={[{ kind: "sign", x: 40 }, { kind: "crystal", x: 250 }, { kind: "lamp", x: 440 }]} stat={stats[2]} ticker={ticker} t={tt} />
+      <HomeTrans level={4} blendFrom="#1d4a66" blendTo="#0f1a38" total={5} fill="#11223f" label={x.nav.teachers} icons={["flag", "check", "pulse", "bulb"]} critters={[{ kind: "dog", dur: 44, delay: -30 }, { kind: "robot", dur: 58, delay: -4, left: true }]} scenery={[{ kind: "sign", x: 40 }, { kind: "crystal", x: 250 }, { kind: "lamp", x: 440 }]} stat={stats[2]} ticker={ticker} t={tt} />
 
       {/* 6) Pro učitele */}
       <section id="pro-ucitele" className="zone hp-z4 home-anchor">
@@ -373,7 +373,7 @@ export default async function Home({
         <PixelRise seed={64} color="#2b3572" />
       </section>
 
-      <HomeTrans level={5} total={5} fill="#182046" label={x.nav.about} icons={["pulse", "star", "bolt", "check", "flag"]} critters={[{ kind: "owl", dur: 50, delay: -22, left: true }, { kind: "dog", dur: 66, delay: -41 }, { kind: "frog", dur: 55, delay: -10 }]} scenery={[{ kind: "chest", x: 200 }, { kind: "lamp", x: 90 }]} stat={stats[3]} ticker={ticker} t={tt} />
+      <HomeTrans level={5} blendFrom="#2b3572" blendTo="#0e1430" total={5} fill="#182046" label={x.nav.about} icons={["pulse", "star", "bolt", "check", "flag"]} critters={[{ kind: "owl", dur: 50, delay: -22, left: true }, { kind: "dog", dur: 66, delay: -41 }, { kind: "frog", dur: 55, delay: -10 }]} scenery={[{ kind: "chest", x: 200 }, { kind: "lamp", x: 90 }]} stat={stats[3]} ticker={ticker} t={tt} />
 
       {/* 7) O nás */}
       <section id="o-nas" className="zone hp-z5 home-anchor">
