@@ -5,7 +5,7 @@ const B = {};
 
 function gapRows(list) {
   return list.map((r, i) => [
-    `Doplň: ${r[0]}`,
+    `Doplň: ${r[0].replace(/___/g, "...")}`,
     r[1],
     r[2],
     1 + (i % 5),
@@ -14,7 +14,13 @@ function gapRows(list) {
 }
 
 function pickRows(list) {
-  return list.map((r, i) => [r[0], r[1], r[2], 1 + (i % 5), r[3] || `Správně je „${r[1]}“.`]);
+  return list.map((r, i) => [
+    String(r[0]).replace(/___/g, "..."),
+    r[1],
+    r[2],
+    1 + (i % 5),
+    r[3] || `Správně je „${r[1]}“.`,
+  ]);
 }
 
 // ---------- 8. třída ----------
@@ -403,6 +409,13 @@ B["aj-have-got"] = () =>
     ["He ___ got a lot of friends.", "has", ["have", "is", "be"], "he has got."],
     ["My grandma ___ got a small garden.", "has", ["have", "is", "are"], "grandma = she."],
     ["___ you got any brothers?", "Have", ["Has", "Are", "Do"], "otázka: have you."],
+    ["___ he got a dog?", "Has", ["Have", "Is", "Does"], "otázka: has he."],
+    ["I ___ got two sisters.", "have", ["has", "am", "are"], "I have got."],
+    ["My sister ___ got long hair.", "has", ["have", "is", "are"], "sister = she."],
+    ["We ___ got a big garden.", "have", ["has", "are", "is"], "we have got."],
+    ["___ you got a pet?", "Have", ["Has", "Are", "Do"], "otázka: have you."],
+    ["He ___ not got any brothers.", "has", ["have", "is", "are"], "zápor: has not."],
+    ["They ___ got a new car.", "have", ["has", "are", "is"], "they have got."],
   ]);
 
 B["aj-can-cant"] = () =>

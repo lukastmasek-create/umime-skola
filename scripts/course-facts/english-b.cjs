@@ -6,7 +6,7 @@ const rows = (list) => list;
 
 // doplňování do věty: [věta s mezerou, správně, špatné…, vysvětlení]
 const gap = (sentence, correct, wrongs, expl, level = 1) => [
-  `Doplň: ${sentence}`,
+  `Doplň: ${sentence.replace(/___/g, "...")}`,
   correct,
   wrongs,
   level,
@@ -15,7 +15,7 @@ const gap = (sentence, correct, wrongs, expl, level = 1) => [
 
 // výběr z možností: [otázka, správně, špatné…, vysvětlení]
 const pick = (question, correct, wrongs, expl, level = 1) => [
-  question,
+  String(question).replace(/___/g, "..."),
   correct,
   wrongs,
   level,
@@ -77,6 +77,14 @@ B["aj-3-pronouns-be"] = () =>
       pick("Které zájmeno znamená „ona“?", "she", ["he", "it", "they"], "she = ona."),
       pick("Které zájmeno znamená „to“ (věc)?", "it", ["he", "she", "they"], "it = to."),
       pick("Jak anglicky řekneme „Jsme přátelé.“?", "We are friends.", ["They are friends.", "We are not friends.", "You are friends."], "we are = jsme."),
+      gap("My parents ___ at work.", "are", ["am", "is", "be"], "parents = they → are."),
+      gap("The cat ___ black.", "is", ["am", "are", "be"], "the cat = it → is."),
+      gap("My brother and I ___ students.", "are", ["am", "is", "be"], "my brother and I = we → are."),
+      gap("Tom ___ my friend.", "is", ["am", "are", "be"], "Tom = he → is."),
+      pick("Jak anglicky řekneme „Nejsem unavený.“?", "I am not tired.", ["I am tired.", "She is not tired.", "They are not tired."], "I am not = nejsem."),
+      pick("Jak anglicky řekneme „Jsi můj kamarád.“?", "You are my friend.", ["I am my friend.", "He is my friend.", "You are not my friend."], "you are = jsi."),
+      pick("Které zájmeno znamená „já“?", "I", ["you", "he", "we"], "I = já."),
+      pick("Které zájmeno znamená „vy“?", "you", ["we", "they", "I"], "you = ty/vy."),
     ])
   );
 

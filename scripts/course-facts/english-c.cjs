@@ -7,7 +7,7 @@ const B = {};
 // [věta s mezerou, správně, [3 špatné], vysvětlení]
 function gapRows(list) {
   return list.map((r, i) => [
-    `Doplň: ${r[0]}`,
+    `Doplň: ${r[0].replace(/___/g, "...")}`,
     r[1],
     r[2],
     1 + (i % 5),
@@ -18,7 +18,7 @@ function gapRows(list) {
 // výběrové otázky
 function pickRows(list) {
   return list.map((r, i) => [
-    r[0],
+    String(r[0]).replace(/___/g, "..."),
     r[1],
     r[2],
     1 + (i % 5),
@@ -156,6 +156,11 @@ B["aj-5-some-any"] = () =>
     ["Don't give him ___ sweets.", "any", ["some", "a", "an"], "any se záporem."],
     ["Could I have ___ sugar?", "some", ["any", "a", "an"], "v žádosti some."],
     ["There aren't ___ people here.", "any", ["some", "a", "an"], "any se záporem."],
+    ["I have ___ questions.", "some", ["any", "much", "a"], "kladná věta → some."],
+    ["She doesn't have ___ brothers.", "any", ["some", "much", "a"], "zápor → any."],
+    ["Is there ___ milk?", "any", ["some", "much", "a"], "otázka → any."],
+    ["We need ___ bread.", "some", ["any", "many", "a"], "kladná věta → some."],
+    ["There aren't ___ chairs.", "any", ["some", "much", "a"], "zápor → any."],
   ]);
 
 // ---------- 6. třída ----------
@@ -326,6 +331,12 @@ B["aj-6-prepositions-time"] = () =>
     ["His birthday is ___ September.", "in", ["at", "on", "by"], "in + měsíc."],
     ["I'll see you ___ Saturday.", "on", ["at", "in", "by"], "on + den."],
     ["The train leaves ___ noon.", "at", ["on", "in", "by"], "at noon."],
+    ["The film starts ___ 8 o'clock.", "at", ["in", "on", "to"], "at + hodina."],
+    ["Christmas is ___ December.", "in", ["on", "at", "to"], "in + měsíc."],
+    ["My birthday is ___ 5 May.", "on", ["in", "at", "to"], "on + datum."],
+    ["We meet ___ the weekend.", "at", ["in", "on", "to"], "at the weekend."],
+    ["He was born ___ 2010.", "in", ["on", "at", "to"], "in + rok."],
+    ["The lesson is ___ Monday morning.", "on", ["in", "at", "to"], "on + den."],
   ]);
 
 // ---------- 7. třída ----------
