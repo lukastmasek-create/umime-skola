@@ -1228,6 +1228,26 @@ INSERT INTO "Question" ("id","prompt","options","correctIndex","explanation","di
 ('q_aj-2-this-is_39','Doplň: ... is a red ball. Look! (Tohle)',ARRAY['That','This','Those','These']::TEXT[],1,'This je tohle, blízko.',5,ARRAY[]::TEXT[],NULL,39,'c_aj-2-this-is',NULL,NOW()),
 ('q_aj-2-this-is_40','Která věta je správná? (To je moje taška.)',ARRAY['This am my bag.','This is my bag.','This are my bag.','This be my bag.']::TEXT[],1,'U jednotného čísla se používá is.',1,ARRAY[]::TEXT[],NULL,40,'c_aj-2-this-is',NULL,NOW()),
 ('q_aj-2-this-is_41','Jak se zeptáš „Co je to?“?',ARRAY['Where is it?','Who is it?','What is it?','How is it?']::TEXT[],2,'Co je to? = What is it?',2,ARRAY[]::TEXT[],NULL,41,'c_aj-2-this-is',NULL,NOW()),
-('q_aj-2-this-is_42','Která věta znamená „Je to pes.“?',ARRAY['It have a dog.','It are a dog.','It am a dog.','It is a dog.']::TEXT[],3,'It is = je to.',3,ARRAY[]::TEXT[],NULL,42,'c_aj-2-this-is',NULL,NOW())
+('q_aj-2-this-is_42','Která věta znamená „Je to pes.“?',ARRAY['It have a dog.','It are a dog.','It am a dog.','It is a dog.']::TEXT[],3,'It is = je to.',3,ARRAY[]::TEXT[],NULL,42,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_43','Které slovo znamená „kočka“?',ARRAY['cat','dog','desk','book']::TEXT[],0,'cat = kočka.',1,ARRAY[]::TEXT[],NULL,43,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_44','Které slovo znamená „škola“?',ARRAY['bag','desk','school','pen']::TEXT[],2,'school = škola.',1,ARRAY[]::TEXT[],NULL,44,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_45','Jak anglicky řekneme „To je moje pero.“?',ARRAY['This is my book.','This is my cat.','This is my pen.','This is your pen.']::TEXT[],2,'my pen = moje pero.',1,ARRAY[]::TEXT[],NULL,45,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_46','Co znamená „This is a schoolbag.“?',ARRAY['To je školní pero.','To je školní taška.','To je školní kniha.','To je školní stůl.']::TEXT[],1,'schoolbag = školní taška.',1,ARRAY[]::TEXT[],NULL,46,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_47','Co znamená „This is my bag.“?',ARRAY['To je moje kniha.','To je moje pero.','To je tvoje taška.','To je moje taška.']::TEXT[],3,'my = moje.',2,ARRAY[]::TEXT[],NULL,47,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_48','Co znamená „This is a book.“?',ARRAY['To je taška.','To je sešit.','To je kniha.','To je pero.']::TEXT[],2,'This is = to je.',2,ARRAY[]::TEXT[],NULL,48,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_49','Které slovo znamená „kniha“?',ARRAY['pen','bag','cat','book']::TEXT[],3,'book = kniha.',2,ARRAY[]::TEXT[],NULL,49,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_50','Jak anglicky řekneme „To je moje kniha.“?',ARRAY['This is your book.','This is my book.','This is my bag.','This is my pen.']::TEXT[],1,'my book = moje kniha.',2,ARRAY[]::TEXT[],NULL,50,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_51','Jak anglicky řekneme „To je pes.“?',ARRAY['This is a dog.','This is a cat.','This is a pen.','This is a book.']::TEXT[],0,'This is a dog.',3,ARRAY[]::TEXT[],NULL,51,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_52','Jak anglicky řekneme „To je kočka.“?',ARRAY['This is a bag.','This is a pen.','This is a cat.','This is a dog.']::TEXT[],2,'This is a cat.',3,ARRAY[]::TEXT[],NULL,52,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_53','Jak anglicky řekneme „To je stůl.“?',ARRAY['This is a bag.','This is a dog.','This is a cat.','This is a desk.']::TEXT[],3,'desk = stůl.',3,ARRAY[]::TEXT[],NULL,53,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_54','Které slovo znamená „taška“?',ARRAY['bag','book','dog','pen']::TEXT[],0,'bag = taška.',3,ARRAY[]::TEXT[],NULL,54,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_55','Které slovo znamená „stůl“?',ARRAY['book','cat','desk','pen']::TEXT[],2,'desk = stůl.',4,ARRAY[]::TEXT[],NULL,55,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_56','Co znamená „This is my school.“?',ARRAY['To je tvoje škola.','To je moje škola.','To je moje taška.','To je naše škola.']::TEXT[],1,'my = moje.',4,ARRAY[]::TEXT[],NULL,56,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_57','Které slovo znamená „pero“?',ARRAY['bag','pen','desk','book']::TEXT[],1,'pen = pero.',4,ARRAY[]::TEXT[],NULL,57,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_58','Které slovo znamená „pes“?',ARRAY['dog','pen','cat','bag']::TEXT[],0,'dog = pes.',4,ARRAY[]::TEXT[],NULL,58,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_59','Jak anglicky řekneme „To je moje kočka.“?',ARRAY['This is my cat.','This is my dog.','This is my school.','This is your cat.']::TEXT[],0,'my cat = moje kočka.',5,ARRAY[]::TEXT[],NULL,59,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_60','Jak anglicky řekneme „To je tvoje taška.“?',ARRAY['This is your book.','This is your bag.','This is my bag.','This is your desk.']::TEXT[],1,'your bag = tvoje taška.',5,ARRAY[]::TEXT[],NULL,60,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_61','Co znamená „This is your desk.“?',ARRAY['To je můj stůl.','To je tvůj stůl.','To je tvoje kniha.','To je tvůj pes.']::TEXT[],1,'your = tvůj.',5,ARRAY[]::TEXT[],NULL,61,'c_aj-2-this-is',NULL,NOW()),
+('q_aj-2-this-is_62','Co znamená „This is a pen.“?',ARRAY['To je tužka.','To je pero.','To je kniha.','To je stůl.']::TEXT[],1,'This is = to je.',5,ARRAY[]::TEXT[],NULL,62,'c_aj-2-this-is',NULL,NOW())
 ON CONFLICT ("id") DO NOTHING;
 

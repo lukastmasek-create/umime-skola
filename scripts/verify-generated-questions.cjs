@@ -526,7 +526,11 @@ function main() {
       if (!rows) continue;
       // jazykové kurzy kontrolujeme proti slovní zásobě, ostatní výpočtem
       const subject = course.subject || data.subject;
-      const hasVocab = !!LANG_SUBJECTS[subject] && rows.some((r) => /^(Které slovo znamená|Co znamená )/.test(String(r[1])));
+      // gramatické kurzy (shoda, časy, předložky…) nemají slovníček – jejich
+      // otázky ověřujeme proti bance, i když jde o jazykový předmět
+      const hasVocab = !!LANG_SUBJECTS[subject]
+        && !FACT_BANKS[course.slug]
+        && rows.some((r) => /^(Které slovo znamená|Co znamená )/.test(String(r[1])));
       if (hasVocab) {
         langTotal += rows.length;
         const index = langIndexBySlug.get(course.slug) || new Map();
