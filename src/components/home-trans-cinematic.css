@@ -122,6 +122,90 @@
 .hp-trans-sky-lantern { left: 7.4%; top: 38%; }
 @keyframes hp-firefly-drift { 0%, 100% { transform: translate(0, 0); opacity: .2; } 50% { transform: translate(6px, -8px); opacity: .85; } }
 @keyframes hp-lantern-light { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+/* Match each divider's section colour and dissolve the illustration edges. */
+.home-px .hp-trans-cinematic {
+  container-type: inline-size;
+  --actor-beat: .72s;
+  --actor-idle: 4s;
+  border-block: 0;
+  background: var(--tf, #11223f);
+}
+.home-px .hp-trans-cinematic .hp-trans-top,
+.home-px .hp-trans-cinematic .hp-trans-tip { max-width: 72rem; }
+.hp-trans-landscape::after,
+.hp-trans-reference-ground::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hp-trans-landscape::after {
+  background: linear-gradient(transparent 72%, var(--tf, #11223f));
+}
+.hp-trans-reference-ground::after {
+  background: linear-gradient(var(--tf, #11223f), transparent 12%, transparent 84%, var(--tf, #11223f));
+}
+.home-px .hp-trans-cinematic .hp-trans-ticker {
+  background: #060f22b3;
+  border-color: #ffffff0d;
+  box-shadow: inset 0 1px #fff1;
+}
+.home-px .hp-trans-cinematic .hp-trans-scene {
+  --scene-height: clamp(118px, calc(100cqw / 9.05), 280px);
+  background: var(--tf, #11223f);
+}
+.home-px .hp-trans-cinematic .hp-trans-animated-ground {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hp-actor-robot { animation: hp-robot-stride var(--actor-beat) steps(4, end) infinite; }
+.hp-actor-cat { animation: hp-cat-stride var(--actor-beat) steps(6, end) infinite; animation-delay: -.24s; }
+.hp-actor-leg { transform-box: fill-box; transform-origin: 50% 0; animation: hp-actor-step var(--actor-beat) steps(2, end) infinite; }
+.hp-actor-leg-b { animation-delay: -.36s; }
+.hp-cat-tail { animation: hp-cat-tail 1.44s steps(6, end) infinite; }
+.hp-robot-blink { opacity: 0; animation: hp-actor-blink var(--actor-idle) steps(1, end) infinite; }
+.hp-cat-blink { opacity: 0; animation: hp-actor-blink var(--actor-idle) steps(1, end) infinite; animation-delay: -1.6s; }
+.hp-robot-signal { animation: hp-robot-signal 1.44s steps(2, end) infinite; }
+.hp-actor-shadow { transform-box: fill-box; transform-origin: center; animation: hp-actor-shadow var(--actor-beat) steps(4, end) infinite; }
+.hp-cat-shadow { animation-delay: -.24s; }
+@keyframes hp-robot-stride {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1px, -3px); }
+  50% { transform: translate(0, -1px); }
+  75% { transform: translate(-1px, -3px); }
+}
+@keyframes hp-cat-stride {
+  0%, 100% { transform: translate(0, 0); }
+  35% { transform: translate(2px, -5px); }
+  70% { transform: translate(-1px, -1px); }
+}
+@keyframes hp-actor-step {
+  0%, 100% { transform: translateX(-2px); }
+  50% { transform: translateX(3px); }
+}
+@keyframes hp-cat-tail {
+  0%, 100% { transform: translate(-1px, -2px); }
+  50% { transform: translate(1px, 2px); }
+}
+@keyframes hp-actor-blink {
+  0%, 90%, 95%, 100% { opacity: 0; }
+  91%, 94% { opacity: 1; }
+}
+@keyframes hp-robot-signal {
+  0%, 100% { opacity: .3; }
+  50% { opacity: 1; }
+}
+@keyframes hp-actor-shadow {
+  0%, 100% { transform: scaleX(1); opacity: .35; }
+  50% { transform: scaleX(.85); opacity: .24; }
+}
+
 /* Pause every decoration outside the viewport, including shared critter sprites. */
 .home-px .hp-trans-cinematic:not(.is-near) *,
 .home-px .hp-trans-cinematic:not(.is-near) *::before,
