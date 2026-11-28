@@ -11,7 +11,7 @@ import { Campfire, Critter, PixelIcon, ShootingStar, SkyBirds } from "@/componen
 import "./home-pixel.css";
 import "./home-motion.css";
 import { HomeCountUp } from "@/components/HomeCountUp";
-import { LazyOnView } from "@/components/LazyOnView";
+import { FaqItem } from "@/components/FaqItem";
 import { LazyHomeLobby, LazySubjectGlobe, LazyTownLife } from "@/components/HomeLazy";
 import { HeroPixel } from "@/components/HeroPixel";
 import { HeroTitle } from "@/components/HeroTitle";
@@ -284,7 +284,6 @@ export default async function Home({
       <section id="stupne" className="zone hp-z3 home-anchor">
         <PixelSeam seed={37} />
         <PixelSky seed={37}><SkyBirds seed={37} /></PixelSky>
-        <LazyOnView placeholderHeight={1100}>
         <div className="lobby-panel relative z-10">
           <div className="reveal hp-head hp-head-center mb-7">
             <PixelIcon kind="stairs" />
@@ -312,7 +311,6 @@ export default async function Home({
             ))}
           </div>
         </div>
-        </LazyOnView>
         <PixelGround kind="meadow" seed={14}>
           <Critter kind="chick" y={51} dur={55} delay={-8} />
           <Critter kind="slime" y={51} dur={66} delay={-38} left />
@@ -326,7 +324,6 @@ export default async function Home({
       <section id="pro-ucitele" className="zone hp-z4 home-anchor">
         <PixelSeam seed={41} />
         <PixelSky seed={41} moon="moon"><ShootingStar seed={41} /></PixelSky>
-        <LazyOnView placeholderHeight={900}>
         <div className="lobby-panel relative z-10">
           <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
             <div>
@@ -368,7 +365,6 @@ export default async function Home({
             />
           </div>
         </div>
-        </LazyOnView>
         <PixelGround kind="castle" seed={21}>
           <Campfire x={150} y={51} />
           <Critter kind="cat" y={51} dur={52} delay={-30} left />
@@ -382,7 +378,6 @@ export default async function Home({
       <section id="o-nas" className="zone hp-z5 home-anchor">
         <PixelSeam seed={53} />
         <PixelSky seed={53}><SkyBirds seed={53} /><ShootingStar seed={53} /></PixelSky>
-        <LazyOnView placeholderHeight={1400}>
         <div className="lobby-panel relative z-10">
           <div className="about-top">
             <div className="reveal">
@@ -450,7 +445,6 @@ export default async function Home({
             </Link>
           </div>
         </div>
-        </LazyOnView>
         <div className="relative z-10">
         <div id="otazky" className="lobby-panel home-faq home-anchor">
           <div className="reveal hp-head mb-5">
@@ -459,13 +453,13 @@ export default async function Home({
           </div>
           <div className="home-faq-list">
             {x.faq.items.map((item, i) => (
-              <details key={item.q} className="home-faq-item reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length], ["--i" as string]: i % 2 }}>
-                <summary>
-                  <span>{item.q}</span>
-                  <span className="home-faq-mark" aria-hidden />
-                </summary>
-                <p>{item.a}</p>
-              </details>
+              <FaqItem
+                key={item.q}
+                q={item.q}
+                a={item.a}
+                variant="home"
+                style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length], ["--i" as string]: i % 2 }}
+              />
             ))}
           </div>
           <Link href={`/${locale}/ochrana-soukromi`} className="mt-4 inline-block text-sm font-bold text-[var(--accent-green)] hover:underline">

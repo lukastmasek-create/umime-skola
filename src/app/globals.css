@@ -1383,13 +1383,10 @@ a:hover .eco-ico,
   transform-origin: left;
 }
 
-/* Objevení při scrollu: jen tam, kde to prohlížeč umí, jinak je obsah rovnou vidět */
+/* Čára mezi kroky: plynulé dotažení při scrollu tam, kde to prohlížeč umí.
+   Samotné .reveal prvky odkrývá jednorázově SiteMotion (IntersectionObserver přes opacity/translate),
+   aby scroll-timeline neškubal na kolečku myši a nepřepisoval rotate/hover transformace karet (.pcard). */
 @supports (animation-timeline: view()) {
-  .reveal {
-    animation: reveal-up linear both;
-    animation-timeline: view();
-    animation-range: entry 5% entry 45%;
-  }
   .steps-line {
     animation: line-draw linear both;
     animation-timeline: view();
@@ -4161,24 +4158,33 @@ html.pencil-scroll::-webkit-scrollbar {
 }
 
 /* Pohyb po celém webu (komponenta SiteMotion). Nic nemění rozložení. */
-.card {
+:is(.card, .sets-tile, .edx-tile, .legal-card, .xc) {
   /* Světlo za kurzorem: vrstva přes pozadí, mimo kartu není vidět. Karty s vlastním pozadím ji prostě nemají. */
-  background-image: radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--brand-500) 16%, transparent), transparent 70%);
+  background-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--brand-500) 14%, transparent), transparent 70%);
 }
 .sm-pre:not(:focus-within) { opacity: 0; }
-.sm-in { animation: sm-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--sm-d, 0ms); }
-@keyframes sm-up { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-main.sm-page { animation: sm-page 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-@keyframes sm-page { from { translate: 0 5px; } to { translate: 0 0; } }
-.sm-ring {
-  position: fixed; z-index: 9999; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none;
-  border: 2px solid var(--accent-yellow); animation: sm-ring 0.6s ease-out forwards;
+.sm-in { animation: sm-up 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--sm-d, 0ms); }
+@keyframes sm-up {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
 }
-@keyframes sm-ring { to { transform: scale(5); opacity: 0; } }
+main.sm-page { animation: sm-page 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes sm-page {
+  from { opacity: 0.65; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.sm-ring {
+  position: fixed; z-index: 9999; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; pointer-events: none;
+  border: 2px solid var(--accent-yellow); animation: sm-ring 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes sm-ring { to { transform: scale(4.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .sm-pre:not(:focus-within) { opacity: 1; }
   .sm-in, main.sm-page, .sm-ring { animation: none; }
 }
+:root[data-motion="off"] .sm-pre:not(:focus-within) { opacity: 1; }
+:root[data-motion="off"] :is(.sm-in, main.sm-page, .sm-ring) { animation: none; }
+:root[data-motion="off"] .lg-thumb { transition: none; }
 
 /* Přihlášení: volba role s klouzavým jezdcem */
 .lg-roles { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 14px; background: var(--surface-muted); border: 2px solid var(--edge); }
@@ -6046,23 +6052,7 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
   to { transform: translate3d(0, 70px, 0); }
 }
 
-/* 2) Nadpisy: rozostření, rozvinutí písma a posun při vjezdu do pohledu */
-@supports (animation-timeline: view()) {
-  .space-page h2.reveal {
-    animation: reveal-up linear both, h-reveal linear both;
-    animation-timeline: view(), view();
-    animation-range: entry 5% entry 45%, entry 0% entry 35%;
-  }
-  .space-page h2:not(.reveal) {
-    animation: h-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
-}
-@keyframes h-reveal {
-  from { opacity: 0; translate: 0 0.35em; clip-path: inset(0 0 100% 0); }
-  to { opacity: 1; translate: 0 0; clip-path: inset(0 0 -10% 0); }
-}
+/* 2) Nadpisy: plynulý nástup řeší jednorázově SiteMotion / lokální reveal (bez ořezávání clip-path při scrollu) */
 
 /* 3) Karty: po najetí se naklopí a zazáří (translate/rotate, aby nebojovaly s reveal animací) */
 .space-page .gcard,
@@ -6524,15 +6514,15 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
   50% { transform: translate(8px, 1px); opacity: 0.3; }
   75% { transform: translate(3px, 4px); opacity: 1; }
 }
-.hero-pixel .hp-star { animation: hp-blink 3s steps(2, end) infinite; }
+.hero-pixel .hp-star { animation: hp-blink 3.2s ease-in-out infinite; }
 .hero-pixel .hp-star-1 { animation-duration: 4.4s; animation-delay: -1.2s; }
-.hero-pixel .hp-star-2 { animation-duration: 2.2s; animation-delay: -0.6s; }
+.hero-pixel .hp-star-2 { animation-duration: 2.4s; animation-delay: -0.6s; }
 .hero-pixel .hp-cloud { animation: hp-drift 150s linear infinite; }
 .hero-pixel .hp-bird { animation: hp-drift 75s linear infinite; }
-.hero-pixel .hp-bob { animation: hp-bob 6s steps(5, end) infinite; }
+.hero-pixel .hp-bob { animation: hp-bob 6s ease-in-out infinite; }
 .hero-pixel .hp-shoot { animation: hp-shoot 12s linear infinite; }
-.hero-pixel .hp-lit { animation: hp-flicker 5s steps(1, end) infinite; }
-.hero-pixel .hp-firefly { animation: hp-fly 4s steps(6, end) infinite; }
+.hero-pixel .hp-lit { animation: hp-flicker 5.5s ease-in-out infinite; }
+.hero-pixel .hp-firefly { animation: hp-fly 4.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .hero-pixel .hp-star,
   .hero-pixel .hp-cloud,
@@ -6610,8 +6600,8 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
 .hero-pixel .hp-flip-a { animation: hp-flipA 0.9s steps(1, end) infinite; }
 .hero-pixel .hp-flip-b { animation: hp-flipB 0.9s steps(1, end) infinite; }
 .hero-pixel .hp-smoke { animation: hp-rise 4s linear infinite; }
-.hero-pixel .hp-hop { animation: hp-hop 3.6s steps(1, end) infinite; }
-.hero-pixel .hp-butterfly { animation: hp-fly 5s steps(8, end) infinite; }
+.hero-pixel .hp-hop { animation: hp-hop 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.hero-pixel .hp-butterfly { animation: hp-fly 5.4s ease-in-out infinite; }
 .hero-pixel .hp-ufo { animation: hp-drift 110s linear infinite; }
 /* ve dne motýli, v noci UFO a záře táboráku */
 .hero-pixel .hp-butterfly { display: none; }
@@ -6677,9 +6667,9 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
   98% { opacity: 1; transform: translateY(-2px); }
 }
 @keyframes hp-aurora { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-.hero-pixel .hp-swim { animation: hp-swim 9s steps(14, end) infinite alternate; }
-.hero-pixel .hp-swim-2 { animation: hp-swim-r 11s steps(12, end) infinite alternate; }
-.hero-pixel .hp-fish { animation: hp-jump 7s steps(1, end) infinite; opacity: 0; }
+.hero-pixel .hp-swim { animation: hp-swim 9s ease-in-out infinite alternate; }
+.hero-pixel .hp-swim-2 { animation: hp-swim-r 11s ease-in-out infinite alternate; }
+.hero-pixel .hp-fish { animation: hp-jump 7s ease-in-out infinite; opacity: 0; }
 .hero-pixel .hp-aurora { display: none; animation: hp-aurora 9s ease-in-out infinite; }
 .hero-pixel[data-time="night"] .hp-aurora { display: inline; }
 .hero-pixel .hp-constel { display: none; }
@@ -6989,13 +6979,13 @@ hr {
 
 /* Panel, tlačítko, štítek, políčko */
 .px-box { position: relative; display: flex; flex-direction: column; margin: 4px; background: var(--px-panel); color: var(--px-text); box-shadow: var(--px-notch), var(--px-bevel); }
-.px-box-hover { transition: transform 0.18s steps(3, end); }
+.px-box-hover { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 .px-box-hover:hover, .px-box-hover:focus-visible { transform: translateY(-6px); }
 .px-box-hover:hover::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: -14px; height: 6px; background: rgba(0, 0, 0, 0.4); z-index: -1; }
 .px-skin a:focus-visible, .px-skin button:focus-visible, .px-skin select:focus-visible, .px-skin input:focus-visible, .px-skin textarea:focus-visible { outline: 3px solid #8ea2ff; outline-offset: 4px; }
-.px-btn, .px-chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 4px; padding: 10px 16px; min-height: 44px; font-weight: 700; font-size: 0.9rem; line-height: 1; cursor: pointer; color: #14112f; background: #e6e1f5; box-shadow: var(--px-notch), inset 4px 4px 0 0 rgba(255, 255, 255, 0.5), inset -4px -4px 0 0 rgba(0, 0, 0, 0.28); transition: transform 0.08s steps(2, end); text-transform: uppercase; letter-spacing: 0.04em; }
-.px-btn:hover:not(:disabled), .px-chip:hover:not(:disabled) { filter: brightness(1.08); }
-.px-btn:active:not(:disabled), .px-chip:active:not(:disabled) { transform: translateY(4px); }
+.px-btn, .px-chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 4px; padding: 10px 16px; min-height: 44px; font-weight: 700; font-size: 0.9rem; line-height: 1; cursor: pointer; color: #14112f; background: #e6e1f5; box-shadow: var(--px-notch), inset 4px 4px 0 0 rgba(255, 255, 255, 0.5), inset -4px -4px 0 0 rgba(0, 0, 0, 0.28); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, background-color 0.16s ease, box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1); text-transform: uppercase; letter-spacing: 0.04em; }
+.px-btn:hover:not(:disabled), .px-chip:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.07); }
+.px-btn:active:not(:disabled), .px-chip:active:not(:disabled) { transform: translateY(3px); transition-duration: 0.08s; }
 .px-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .px-btn-green { background: var(--px-green); }
 .px-btn-gold { background: var(--px-gold); }
@@ -7041,21 +7031,22 @@ hr {
 .px-skin .sets-tile { border-radius: 0; border: none; margin: 4px; background: var(--px-panel); box-shadow: var(--px-notch), var(--px-bevel); }
 .px-skin .sets-field { border-radius: 0; border: none; background: var(--px-edge); color: var(--px-text); box-shadow: var(--px-notch), inset 4px 4px 0 0 rgba(0, 0, 0, 0.5); margin: 4px; }
 .px-skin .sets-field:focus { box-shadow: var(--px-notch), inset 4px 4px 0 0 rgba(0, 0, 0, 0.5), 0 0 0 4px #8ea2ff; }
-.px-skin .sets-icon-btn { border-radius: 0; border: none; height: 40px; width: 40px; margin: 4px; background: var(--px-panel-2); box-shadow: var(--px-notch), var(--px-bevel); transition: transform 0.08s steps(2, end); }
+.px-skin .sets-icon-btn { border-radius: 0; border: none; height: 40px; width: 40px; margin: 4px; background: var(--px-panel-2); box-shadow: var(--px-notch), var(--px-bevel); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease; }
 .px-skin .sets-icon-btn:hover:not(:disabled) { background: #3b36a0; border: none; transform: translateY(-2px); }
-.px-skin .sets-icon-btn:active:not(:disabled) { transform: translateY(3px); }
+.px-skin .sets-icon-btn:active:not(:disabled) { transform: translateY(2px); transition-duration: 0.08s; }
 .px-skin .sets-icon-btn.is-danger:hover:not(:disabled) { background: var(--px-red); }
 .px-skin .sets-num { border-radius: 0; box-shadow: var(--px-notch), inset -4px -4px 0 0 rgba(0, 0, 0, 0.28); font-family: var(--font-pixel), monospace; margin: 4px; }
 .px-skin .sets-sticky { border-radius: 0; border: none; backdrop-filter: none; background: var(--px-deep); box-shadow: var(--px-notch), var(--px-bevel); margin: 4px; }
 .px-skin .sets-correct { border-radius: 0; }
-.px-skin .lobby-cta { border-radius: 0; border: none; margin: 4px; padding: 12px 18px; min-height: 44px; background: var(--px-gold); color: #14112f; font-family: var(--font-pixel), monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: var(--px-notch), inset 4px 4px 0 0 rgba(255, 255, 255, 0.5), inset -4px -4px 0 0 rgba(0, 0, 0, 0.28); transition: transform 0.08s steps(2, end); }
-.px-skin .lobby-cta:active:not(:disabled) { transform: translateY(4px); }
-.px-skin .lobby-chip { border-radius: 0; border: none; margin: 4px; min-height: 44px; background: var(--px-panel-2); font-family: var(--font-pixel), monospace; box-shadow: var(--px-notch), var(--px-bevel); transition: transform 0.08s steps(2, end); }
+.px-skin .lobby-cta { border-radius: 0; border: none; margin: 4px; padding: 12px 18px; min-height: 44px; background: var(--px-gold); color: #14112f; font-family: var(--font-pixel), monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: var(--px-notch), inset 4px 4px 0 0 rgba(255, 255, 255, 0.5), inset -4px -4px 0 0 rgba(0, 0, 0, 0.28); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease; }
+.px-skin .lobby-cta:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.px-skin .lobby-cta:active:not(:disabled) { transform: translateY(3px); transition-duration: 0.08s; }
+.px-skin .lobby-chip { border-radius: 0; border: none; margin: 4px; min-height: 44px; background: var(--px-panel-2); font-family: var(--font-pixel), monospace; box-shadow: var(--px-notch), var(--px-bevel); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease; }
 .px-skin .lobby-chip:hover { background: #3b36a0; border: none; transform: translateY(-2px); }
 
 /* Moje sady: seznam jako inventář. Barva rámu podle počtu otázek (vzácnost). */
 .px-inv { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); padding: 4px; list-style: none; }
-.px-inv-item { --rar: #9a94c4; position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 180px; margin: 4px; padding: 16px; background: var(--px-panel); box-shadow: 0 -4px 0 0 var(--rar), 0 4px 0 0 var(--rar), -4px 0 0 0 var(--rar), 4px 0 0 0 var(--rar), var(--px-bevel); transition: transform 0.18s steps(3, end); }
+.px-inv-item { --rar: #9a94c4; position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 180px; margin: 4px; padding: 16px; background: var(--px-panel); box-shadow: 0 -4px 0 0 var(--rar), 0 4px 0 0 var(--rar), -4px 0 0 0 var(--rar), 4px 0 0 0 var(--rar), var(--px-bevel); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 .px-inv-item:hover { transform: translateY(-4px); }
 .px-inv-item.is-rare { --rar: var(--px-blue); }
 .px-inv-item.is-epic { --rar: #c9a7ff; }
@@ -7083,7 +7074,7 @@ hr {
 .px-fr { opacity: 0; }
 .px-fr-0 { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .px-scene { animation: px-pop 0.4s steps(4, end) both; }
+  .px-scene { animation: px-pop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .px-fr { animation: 1.2s steps(1, end) infinite; }
   .px-fr-0 { animation-name: px-f0; }
   .px-fr-1 { animation-name: px-f1; }
@@ -7413,16 +7404,21 @@ a[class*="rounded-full"], button[class*="rounded-full"], span[class*="rounded-fu
   transition: opacity 0.4s ease;
   will-change: translate;
 }
-/* Pixelová jiskra: hranatá, bez rozmazání. Vyletí (dx, dy), pak gravitací spadne (fall) a po krocích zhasne. */
+/* Pixelová jiskra: hranatá, bez rozmazání. Vyletí (dx, dy), pak gravitací spadne (fall) a plynule zhasne. */
 .fx-spark {
   position: fixed; z-index: 60; width: var(--s, 4px); height: var(--s, 4px); margin: calc(var(--s, 4px) / -2) 0 0 calc(var(--s, 4px) / -2); pointer-events: none;
   background: var(--c); box-shadow: 0 0 0 1px rgba(7, 10, 28, 0.6);
-  animation: fx-spark-x 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards, fx-spark-y 0.9s cubic-bezier(0.5, -0.6, 0.9, 0.6) forwards, fx-spark-fade 0.9s steps(4, jump-none) forwards;
+  animation: fx-spark-x 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) forwards, fx-spark-y 0.85s cubic-bezier(0.5, -0.6, 0.9, 0.6) forwards, fx-spark-fade 0.85s ease-out forwards;
 }
 @keyframes fx-spark-x { to { translate: var(--dx) 0; } }
 /* záporné y1 v křivce = jiskra nejdřív vyskočí nahoru, pak spadne */
 @keyframes fx-spark-y { to { transform: translateY(var(--fall)); } }
-@keyframes fx-spark-fade { 0%, 40% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.5; } }
+@keyframes fx-spark-fade { 0%, 35% { opacity: 0.95; scale: 1; } 100% { opacity: 0; scale: 0.35; } }
+
+/* Magnetický posun hlavních výzev z HomeFx (oddělený od hover/active vlastnosti translate) */
+.space-page :is(.btn-cta, .fx-magnet).fx-mag-on {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) !important;
+}
 
 /* 3D náklon karet pod kurzorem (proměnné nastavuje HomeFx). !important přebíjí hover transformace karet. */
 /* Náklon dobíhá pružně v JS, proto transform nemá vlastní transition (jinak by se zpoždění sčítala). */
