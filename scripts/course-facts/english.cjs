@@ -87,6 +87,18 @@ const PLURALS = [
   ["chair", "chairs", ["chaires", "chairies", "chair"]],
   ["table", "tables", ["tablees", "tablies", "tabel"]],
   ["window", "windows", ["windowes", "windowies", "windowe"]],
+  ["glass", "glasses", ["glasss", "glassies", "glass"]],
+  ["fox", "foxes", ["foxs", "foxies", "fox"]],
+  ["story", "stories", ["storys", "storyes", "story"]],
+  ["party", "parties", ["partys", "partyies", "party"]],
+  ["lady", "ladies", ["ladys", "ladyes", "lady"]],
+  ["wife", "wives", ["wifes", "wifies", "wife"]],
+  ["shelf", "shelves", ["shelfs", "shelvies", "shelf"]],
+  ["wolf", "wolves", ["wolfs", "wolvies", "wolf"]],
+  ["goose", "geese", ["gooses", "goose", "geeses"]],
+  ["deer", "deer", ["deers", "deeres", "dear"]],
+  ["orange", "oranges", ["orangees", "orangies", "orange"]],
+  ["holiday", "holidays", ["holidayes", "holidaies", "holiday"]],
 ];
 
 // členy: a/an/the
@@ -111,6 +123,16 @@ const ARTICLES = [
   ["He is ... best pupil in our class.", "the", ["a", "an", "some"]],
   ["Can you see ... bird in the tree?", "a", ["an", "the", "some"]],
   ["... Earth goes around the Sun.", "The", ["A", "An", "Some"]],
+  ["I have ... new pen.", "a", ["an", "the", "some"]],
+  ["She wants ... ice cream.", "an", ["a", "the", "some"]],
+  ["We saw ... film yesterday.", "a", ["an", "the", "some"]],
+  ["He ate ... apple.", "an", ["a", "the", "some"]],
+  ["... sun is a star.", "The", ["A", "An", "Some"]],
+  ["I play ... piano.", "the", ["a", "an", "some"]],
+  ["They live in ... old house.", "an", ["a", "the", "some"]],
+  ["It was ... easy test.", "an", ["a", "the", "some"]],
+  ["He is ... honest man.", "an", ["a", "the", "some"]],
+  ["We have ... cat and a dog.", "a", ["an", "the", "some"]],
 ];
 
 // stupňování přídavných jmen
@@ -139,6 +161,14 @@ const ADJ = [
   ["slow", "slower", "the slowest"],
   ["strong", "stronger", "the strongest"],
   ["clean", "cleaner", "the cleanest"],
+  ["clean", "cleaner", "the cleanest"],
+  ["dirty", "dirtier", "the dirtiest"],
+  ["large", "larger", "the largest"],
+  ["simple", "simpler", "the simplest"],
+  ["noisy", "noisier", "the noisiest"],
+  ["busy", "busier", "the busiest"],
+  ["cheap", "cheaper", "the cheapest"],
+  ["careful", "more careful", "the most careful"],
 ];
 
 // sloveso to be
@@ -155,6 +185,17 @@ const BE = [
   ["the dog", "is"],
   ["you and I", "are"],
   ["the girls", "are"],
+  ["My sister", "is"],
+  ["My parents", "are"],
+  ["The children", "are"],
+  ["The weather", "is"],
+  ["My friends", "are"],
+  ["The book", "is"],
+  ["My brother and I", "are"],
+  ["My dog", "is"],
+  ["My grandparents", "are"],
+  ["These books", "are"],
+  ["That car", "is"],
 ];
 
 function conceptBankFrom(list, makePrompt, explanation) {
