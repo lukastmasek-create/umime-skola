@@ -147,12 +147,12 @@ module.exports = {
       ],
       [
         3,
-        "Kdo napsal knihu K svému majáku?",
+        "Kdo napsal knihu K majáku?",
         "Virginia Woolfová",
         [
           "James Joyce",
           "Marcel Proust",
-          "George Orwell"
+          "Graham Greene"
         ],
         "Woolfová 1927."
       ],
@@ -336,14 +336,14 @@ module.exports = {
       ],
       [
         2,
-        "Kdo napsal knihu Nahoře nad městem visel černý kouř?",
+        "Kdo napsal knihu Romeo, Julie a tma?",
         "Jan Otčenášek",
         [
           "Arnošt Lustig",
           "Ladislav Fuks",
           "Ota Pavel"
         ],
-        "Otčenášek – novela."
+        "Otčenášek 1958."
       ],
       [
         2,
@@ -490,14 +490,14 @@ module.exports = {
       ],
       [
         4,
-        "Které dílo popisuje děti v Terezíně?",
-        "Motýli nemají křídla (sbírka dětských básní)",
+        "Kdo napsal knihu Noc o zážitcích z Osvětimi?",
+        "Elie Wiesel",
         [
-          "Romeo, Julie a tma",
-          "Dita Saxová",
-          "Smrt krásných srnců"
+          "Primo Levi",
+          "Arnošt Lustig",
+          "Viktor Frankl"
         ],
-        "Dětské básně z Terezína."
+        "Wiesel 1956."
       ],
       [
         5,
