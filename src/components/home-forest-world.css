@@ -8,45 +8,36 @@
   --hp-deep: #071b2e;
 }
 .home-px .hp-home-forest {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
-  background: linear-gradient(#111b39, #0b2a3d 45%, #071d2d);
+  display: flex;
+  flex-direction: column;
+  background: #081b30;
 }
-.home-px .hp-home-forest svg {
-  position: absolute;
-  left: 0;
-  display: block;
-  width: 100%;
-  overflow: hidden;
+.hp-home-scene {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  margin-bottom: -6vh;
 }
-.hp-home-forest-sky {
-  top: 0;
-  height: 48%;
-  -webkit-mask-image: linear-gradient(#000 65%, transparent);
-  mask-image: linear-gradient(#000 65%, transparent);
+.hp-home-scene:first-child {
+  -webkit-mask-image: linear-gradient(#000 86%, transparent);
+  mask-image: linear-gradient(#000 86%, transparent);
 }
-.hp-home-forest-middle {
-  top: 26%;
-  height: 49%;
-  opacity: .84;
-  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 68%, transparent);
-  mask-image: linear-gradient(transparent, #000 22%, #000 68%, transparent);
-}
-.hp-home-forest-near {
-  bottom: 0;
-  height: 48%;
-  opacity: .85;
-  -webkit-mask-image: linear-gradient(transparent, #000 35%);
-  mask-image: linear-gradient(transparent, #000 35%);
-}
+.hp-home-scene:nth-child(4) { margin-bottom: 0; }
 .hp-home-forest-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(#06122830, #06122855 46%, #06122838);
+  background: linear-gradient(#06122838, #0612285c 50%, #06122840);
 }
 .space-page.home-px :is(.zone, .gradient-hero) {
   background: transparent !important;
