@@ -196,7 +196,7 @@ export default async function LocaleLayout({
               </div>
             </div>
           </div>
-          <PixelGround kind="forest" seed={77} className="sf-ground">
+          <PixelGround kind="forest" seed={77} className="sf-ground" bare>
             <Critter kind="cat" y={51} dur={54} delay={-18} />
             <Critter kind="chick" y={51} dur={66} delay={-36} left />
           </PixelGround>

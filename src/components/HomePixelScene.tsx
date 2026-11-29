@@ -187,11 +187,11 @@ function ridgePath(ys: number[], bottom: number) {
 export type GroundKind = "forest" | "mountains" | "meadow" | "castle" | "town";
 
 // children = další <g> vrstvy (zvířátka, táborák) nad hlínou, souřadnice ve viewBoxu 480 × 64; hlína začíná na y = 50.
-type GroundProps = { kind: GroundKind; seed: number; className?: string; children?: React.ReactNode };
+type GroundProps = { kind: GroundKind; seed: number; className?: string; children?: React.ReactNode; bare?: boolean };
 
 const SOIL_TOP = 50;
 
-export function PixelGround({ kind, seed, className = "", children }: GroundProps) {
+export function PixelGround({ kind, seed, className = "", children, bare = false }: GroundProps) {
   const r = rng(seed * 7 + 3);
   const far = ridge(seed, kind === "mountains" ? 24 : 30, kind === "mountains" ? 15 : 8, kind === "mountains" ? 0.05 : 0.028);
   const mid = ridge(seed + 11, 39, 5, 0.04);
@@ -255,18 +255,22 @@ export function PixelGround({ kind, seed, className = "", children }: GroundProp
   return (
     <div aria-hidden className={`hps-ground hps-ground-${kind} ${className}`}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges">
-        <path d={ridgePath(far, H)} fill={kind === "mountains" ? "#3b4a9a" : "#2a3c6e"} />
-        {snow && <path d={snow} fill="#e8f0ff" />}
-        <path d={ridgePath(mid, H)} fill="#245a5e" />
-        {props}
-        <path d={ridgePath(front, H)} fill="#2f8f4f" />
-        <path d={front.map((y, x) => `M${x} ${y}h1v1h-1z`).join("")} fill="#9ae85e" />
-        <path d={grass} fill="#9ae85e" />
-        <path d={dither} fill="#379c58" />
-        <rect x="0" y={SOIL_TOP} width={W} height={H - SOIL_TOP} fill="#6b4226" />
-        <rect x="0" y={SOIL_TOP} width={W} height="2" fill="#1f6a3a" />
-        <path d={stones} fill="#8a5a2b" />
-        <path d={stonesDark} fill="#4a2c18" />
+        {!bare && (
+          <>
+            <path d={ridgePath(far, H)} fill={kind === "mountains" ? "#3b4a9a" : "#2a3c6e"} />
+            {snow && <path d={snow} fill="#e8f0ff" />}
+            <path d={ridgePath(mid, H)} fill="#245a5e" />
+            {props}
+            <path d={ridgePath(front, H)} fill="#2f8f4f" />
+            <path d={front.map((y, x) => `M${x} ${y}h1v1h-1z`).join("")} fill="#9ae85e" />
+            <path d={grass} fill="#9ae85e" />
+            <path d={dither} fill="#379c58" />
+            <rect x="0" y={SOIL_TOP} width={W} height={H - SOIL_TOP} fill="#6b4226" />
+            <rect x="0" y={SOIL_TOP} width={W} height="2" fill="#1f6a3a" />
+            <path d={stones} fill="#8a5a2b" />
+            <path d={stonesDark} fill="#4a2c18" />
+          </>
+        )}
         {children}
       </svg>
     </div>

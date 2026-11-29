@@ -173,12 +173,12 @@ body > footer.site-footer.chrome-px {
 }
 .sf-scene {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background-size: cover; background-position: center bottom; opacity: .8;
-  -webkit-mask-image: linear-gradient(transparent, #000 35%);
-  mask-image: linear-gradient(transparent, #000 35%);
+  background-size: cover; background-position: center bottom; opacity: .9;
+  -webkit-mask-image: linear-gradient(transparent, #000 30%);
+  mask-image: linear-gradient(transparent, #000 30%);
   animation: sf-scene-in .9s ease-out both;
 }
-@keyframes sf-scene-in { from { opacity: 0; } to { opacity: .8; } }
+@keyframes sf-scene-in { from { opacity: 0; } to { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .sf-scene { animation: none; } }
 body > footer.site-footer.chrome-px::before {
   content: ""; display: block; position: absolute; inset: 0 0 auto; top: 0; width: auto; height: 3px;
@@ -279,3 +279,5 @@ html[data-motion="off"] :is(.site-header.chrome-px .nav-group, .site-header.chro
 body:has(.home-px) > footer.site-footer.chrome-px { box-shadow: none; }
 body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
 body:has(.home-px) .sf-seam { display: block; }
+
+.sf-copy { text-shadow: 0 2px 4px #000c; position: relative; z-index: 1; }

@@ -7,7 +7,7 @@ import { pickScenes } from "@/lib/home-scenes";
 // Chosen after mount (needs the visitor's clock), so the server markup is just the dark base.
 export function HomeForestBackdrop() {
   const [scenes, setScenes] = useState<string[]>([]);
-  useEffect(() => setScenes(pickScenes(new Date())), []);
+  useEffect(() => setScenes(pickScenes(new Date(), 7)), []);
 
   return (
     <div className="hp-home-forest" aria-hidden="true">
