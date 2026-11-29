@@ -1,0 +1,171 @@
+// Všechny české texty simulace mostů na jednom místě.
+import type { MaterialId } from "./engine";
+
+export const T = {
+  pageTitle: "Stavitel mostů",
+  pageDescription: "Experimentální simulace: postav příhradový most, zkus ho zatížit a uvidíš, kde se táhne a kde tlačí.",
+  loading: "Načítám stavebnici mostů…",
+  errorTitle: "Simulace mostů se nepodařilo spustit.",
+  errorDetail: "Podrobnosti",
+  retry: "Zkusit znovu",
+  experimentalBadge: "Experimentální",
+  intro:
+    "Klikni na mřížku a pospojuj body pruty. Vozovka (šedá) musí vést od břehu k břehu. Trojúhelníky drží tvar, čtyřúhelníky se zkosí.",
+  levelLabel: "Úroveň",
+  sandbox: "Pískoviště",
+  budget: "Rozpočet",
+  unlimited: "bez omezení",
+  cost: "Cena",
+  mass: "Hmotnost mostu",
+  members: "Prvků",
+  joints: "Uzlů",
+  tools: {
+    build: "Stavět",
+    erase: "Mazat",
+  },
+  toolHint: {
+    build: "Klikni na mřížku: první kliknutí vybere bod, další kliknutí postaví prut a pokračuje z nového bodu. Esc končí řetěz.",
+    erase: "Klikni na prut nebo uzel a smažeš ho.",
+  },
+  materialLabel: "Materiál",
+  materials: {
+    wood: { name: "Dřevo", note: "Levné a lehké, snadno se vzpře." },
+    steel: { name: "Ocel", note: "Pevná, těžká a drahá." },
+    cable: { name: "Lano", note: "Nese jen tah, tlak ho ochabí." },
+    road: { name: "Vozovka", note: "Po ní jede vozidlo." },
+  } satisfies Record<MaterialId, { name: string; note: string }>,
+  perMeter: "za metr",
+  undo: "Zpět",
+  redo: "Znovu",
+  clear: "Vymazat vše",
+  save: "Uložit",
+  load: "Načíst",
+  saved: "Návrh je uložený v tomto prohlížeči.",
+  loaded: "Návrh je načtený.",
+  nothingSaved: "Pro tuto úroveň není nic uloženo.",
+  storageUnavailable: "Prohlížeč neumožňuje ukládání.",
+  run: "Poslat vozidlo",
+  stop: "Zpět do úprav",
+  skip: "Přeskočit na výsledek",
+  retryRun: "Zkusit znovu",
+  next: "Další úroveň",
+  vehicle: "Vozidlo",
+  vehicleMass: "Hmotnost vozidla",
+  previewPos: "Poloha vozidla v náhledu",
+  previewHint: "Posuň vozidlo po mostě a sleduj barvy.",
+  showLegend: "Barvy a síly",
+  legendTitle: "Barvy prutů",
+  legendTension: "Tah (prut se natahuje)",
+  legendCompression: "Tlak (prut se stlačuje)",
+  legendSlack: "Povolené lano",
+  legendBroken: "Povolil",
+  legendNote: "Sytost barvy ukazuje, kolik z únosnosti prut využívá. Plná barva s bílým rámečkem = těsně před zlomením.",
+  statusTitle: "Stav",
+  statusReady: "Staví se.",
+  statusRunning: "Vozidlo jede.",
+  statusSuccess: "Most vydržel!",
+  statusFailed: "Most se zhroutil.",
+  maxUtil: "Nejvíc zatížený prut",
+  peakLabel: "Špička",
+  reason: {
+    overload: "Některý prut přesáhl svou únosnost a povolil.",
+    mechanism: "Konstrukce se pod zátěží zkroutila, protože zbylé prvky netvoří pevné trojúhelníky.",
+    gap: "Vozidlo spadlo do mezery ve vozovce.",
+    deck: "Chybí vozovka.",
+  },
+  preflight: {
+    empty: "Nejdřív postav aspoň pár prutů.",
+    noDeck: "Vozovka (šedé pruty) musí bez mezery vést od levého k pravému břehu.",
+    unstable: "Konstrukce je pohyblivá, vybarvené uzly nejsou pevně uchycené. Přidej další prut tak, aby vznikl trojúhelník.",
+    overBudget: "Překročil jsi rozpočet.",
+  },
+  editError: {
+    nodeLimit: "Dosáhl jsi nejvyššího počtu uzlů pro tuto úroveň.",
+    outOfArea: "Tady se stavět nedá.",
+    inGround: "To je uvnitř skály.",
+    same: "Vyber dva různé body.",
+    duplicate: "Mezi těmito body už prut je.",
+    tooLong: "Prut z tohoto materiálu je moc dlouhý.",
+    material: "Tento materiál není v úrovni dostupný.",
+    tooShort: "Prut je moc krátký.",
+    deckSlope: "Vozovka musí jít vodorovným směrem.",
+  },
+  stepMsg: {
+    nodeAdded: "Přidán uzel.",
+    memberAdded: "Přidán prut.",
+    startPicked: "Vybraný počáteční bod. Vyber druhý bod.",
+    cancelled: "Řetěz ukončen.",
+    erased: "Smazáno.",
+    nothingThere: "Tady nic není.",
+    undone: "Krok zpět.",
+    redone: "Krok vpřed.",
+    cleared: "Návrh vymazán.",
+  },
+  cursor: "Kurzor",
+  anchorLabel: "Kotva",
+  pierLabel: "Podpora",
+  canvasLabel: "Stavební plocha mostu",
+  canvasHelp:
+    "Šipky posunují kurzor, Shift zrychlí. Enter nebo mezerník postaví bod či prut, Delete maže, Esc ruší, 1 až 4 mění materiál, Ctrl+Z a Ctrl+Y vrací kroky.",
+  list: "Seznam prvků",
+  listEmpty: "Zatím nic nestojí.",
+  listColumns: { id: "Č.", mat: "Materiál", len: "Délka", force: "Síla", util: "Využití", del: "Smazat" },
+  tension: "tah",
+  compression: "tlak",
+  slack: "povolené",
+  remove: "Smazat",
+  stars: {
+    got: "Splněno",
+    cheap: "Pod rozpočtem s rezervou",
+  },
+  completed: "Splněno",
+  rigidity: "Počítání tuhosti",
+  rigidityOk: "Prutů a reakcí je dost na tuhou konstrukci (p + r ≥ 2u).",
+  rigidityLow: "Prutů a reakcí je málo, aby byla konstrukce tuhá (p + r < 2u).",
+  lessonsTitle: "Proč to funguje",
+  lessons: {
+    triangle: {
+      title: "Trojúhelník je nejpevnější tvar",
+      body: "Čtyřúhelník z prutů se zkosí jako klapka, protože klouby se otáčejí. Trojúhelník se zkosit nedá: kdyby se měl změnit úhel, musela by se změnit délka některé strany. Proto se v mostech všude opakují trojúhelníky.",
+    },
+    compression: {
+      title: "Tah a tlak nejsou stejné",
+      body: "Prut v tahu povolí až při přetržení materiálu. Prut v tlaku se dřív vyboulí do strany (vzpěr), a to tím snáz, čím je delší a tenčí. Dlouhé tlačené pruty proto zkracuj nebo vyztuž. Horní pás mostu bývá v tlaku, spodní v tahu.",
+    },
+    tension: {
+      title: "Tahem se šetří",
+      body: "Tažený prut může být tenký, protože se nevzpírá. Proto stačí lano nebo štíhlý profil. U tlačených prutů platí, že únosnost klesá s druhou mocninou délky (Eulerův vzorec).",
+    },
+    cable: {
+      title: "Lana nesou jen tah",
+      body: "Lano se v tlaku zkroutí a nic neunese. Dobré je vést ho tam, kde prut táhne, například jako závěs od věže k vozovce. V simulaci se lano, které by bylo v tlaku, vyřadí a síly se přerozdělí.",
+    },
+    span: {
+      title: "Dlouhé rozpětí je drahé",
+      body: "Vlastní tíha mostu roste s délkou a moment uprostřed roste s druhou mocninou rozpětí. Vyšší příhradovina snižuje síly v pásech, ale má delší pruty. Pilíř uprostřed rozpětí rozpůlí a hodně ušetří.",
+    },
+    free: {
+      title: "Zkoušej a měř",
+      body: "Změň zátěž, zkus odebrat prut a sleduj, jak se síly přerozdělí. Most, který má všude podobné využití, je nejhospodárnější.",
+    },
+  },
+  basics: {
+    title: "Rychlé vysvětlení",
+    items: [
+      { h: "Tah", p: "Síla, která prut natahuje. Značí se červeně až oranžově." },
+      { h: "Tlak", p: "Síla, která prut stlačuje. Značí se modře. Dlouhé prvky se vzpírají." },
+      { h: "Využití", p: "Poměr síly v prutu a jeho únosnosti. Nad 100 % prut povolí." },
+      { h: "Podpory", p: "Pevný kloub drží vodorovně i svisle, posuvný jen svisle, proto se most může roztahovat." },
+    ],
+  },
+  units: { n: "N", kn: "kN", kg: "kg", m: "m" },
+};
+
+export function fmtForce(n: number): string {
+  const a = Math.abs(n);
+  return a >= 1000 ? `${(n / 1000).toFixed(1)} kN` : `${n.toFixed(0)} N`;
+}
+
+export function fmtMoney(n: number): string {
+  return `${Math.round(n).toLocaleString("cs-CZ")} Kč`;
+}
