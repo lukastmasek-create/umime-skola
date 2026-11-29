@@ -24,7 +24,6 @@
   min-height: 0;
   background-size: cover;
   background-position: center;
-  image-rendering: pixelated;
   -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
   margin-bottom: -6vh;
@@ -37,14 +36,16 @@
 .hp-home-forest-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(#06122838, #0612285c 50%, #06122840);
+  background: linear-gradient(#06122820, #06122838 50%, #06122828);
 }
 .space-page.home-px :is(.zone, .gradient-hero) {
   background: transparent !important;
   background-image: none !important;
 }
 .space-page.home-px .lobby-panel {
-  background: #081b2ee8 !important;
+  background: #081b2e80 !important;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
   background-image: linear-gradient(#ffffff04 2px, transparent 2px), linear-gradient(90deg, #ffffff04 2px, transparent 2px) !important;
 }
 .space-page.home-px .hp-trans-cinematic {
