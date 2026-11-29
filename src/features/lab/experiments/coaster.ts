@@ -82,7 +82,7 @@ export default defineExperiment<CoasterState>({
   params: [
     { id: "hs", label: "Výška startu", unit: "m", min: 3, max: 9.5, step: 0.1, def: 8 },
     { id: "m", label: "Hmotnost vozíku", unit: "kg", min: 100, max: 1000, step: 10, def: 500 },
-    { id: "mu", label: "Součinitel tření μ", unit: "", min: 0, max: 0.3, step: 0.005, def: 0, live: true },
+    { id: "mu", label: "Součinitel tření μ", unit: "", min: 0, max: 0.3, step: 0.005, def: 0.02, live: true },
     { id: "g", label: "Tíhové zrychlení", unit: "m/s²", min: 1, max: 25, step: 0.01, def: 9.81, live: true },
   ],
   dt: 1 / 400,
