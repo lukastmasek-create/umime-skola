@@ -1,11 +1,11 @@
 // Realistic animals strolling along the footer ground. Pure CSS, server-rendered.
 const ANIMALS = [
-  { name: "cat", h: 25, dur: 58, delay: -14, bob: "walk" },
-  { name: "dog", h: 30, dur: 74, delay: -48, bob: "walk" },
-  { name: "fox", h: 27, dur: 90, delay: -30, bob: "walk" },
-  { name: "rabbit", h: 22, dur: 46, delay: -6, bob: "hop" },
-  { name: "sparrow", h: 15, dur: 38, delay: -22, bob: "hop" },
-  { name: "hedgehog", h: 16, dur: 120, delay: -70, bob: "walk" },
+  { name: "cat", h: 29, dur: 58, delay: -14, bob: "walk" },
+  { name: "dog", h: 31, dur: 74, delay: -48, bob: "walk" },
+  { name: "fox", h: 30, dur: 90, delay: -30, bob: "walk" },
+  { name: "rabbit", h: 30, dur: 46, delay: -6, bob: "hop" },
+  { name: "sparrow", h: 23, dur: 38, delay: -22, bob: "hop" },
+  { name: "hedgehog", h: 25, dur: 120, delay: -70, bob: "walk" },
 ] as const;
 
 export function FooterAnimals() {
