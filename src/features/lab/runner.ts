@@ -32,6 +32,14 @@ export class Runner {
     this.recordSample();
   }
 
+  setPlaying(on: boolean) {
+    this.playing = on;
+  }
+
+  setSpeed(v: number) {
+    this.speed = v;
+  }
+
   get dt() {
     return resolve(this.exp.dt, this.params);
   }

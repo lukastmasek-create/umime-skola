@@ -1,5 +1,5 @@
 import { orbitOf, orbitPoints } from "./orbit";
-import { airDensity, altitude, currentMass, PLANET, type FlightState } from "./physics";
+import { airDensity, PLANET, type FlightState } from "./physics";
 import type { Part } from "./parts";
 import type { RocketInfo } from "./rocket";
 
@@ -225,7 +225,6 @@ export function drawLocal(ctx: CanvasRenderingContext2D, s: FlightState, info: R
   ctx.fillRect(12, h - 18, Math.round(bar * sc), 3);
   ctx.font = "11px ui-monospace, monospace";
   ctx.fillText(bar >= 1000 ? `${bar / 1000} km` : `${bar} m`, 12, h - 24);
-  void currentMass;
 }
 
 export function drawMap(ctx: CanvasRenderingContext2D, s: FlightState, info: RocketInfo, o: DrawOpts) {
@@ -316,8 +315,6 @@ export function drawMap(ctx: CanvasRenderingContext2D, s: FlightState, info: Roc
       ctx.font = "11px ui-monospace, monospace";
       ctx.fillText(label, Math.round(px + 8), Math.round(py + 4));
     };
-    const dir = el.h >= 0 ? 1 : -1;
-    void dir;
     mark(el.periapsis * Math.cos(el.argPeri), el.periapsis * Math.sin(el.argPeri), "Pe", "#3ddc97");
     if (el.bound) mark(-el.apoapsis * Math.cos(el.argPeri), -el.apoapsis * Math.sin(el.argPeri), "Ap", "#ffb44d");
   }
@@ -338,6 +335,4 @@ export function drawMap(ctx: CanvasRenderingContext2D, s: FlightState, info: Roc
   ctx.lineWidth = 1.5;
   ctx.stroke();
   ctx.restore();
-  void info;
-  void altitude;
 }

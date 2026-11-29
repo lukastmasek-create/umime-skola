@@ -251,3 +251,66 @@ export const ISS = {
   network: "adresa",
   broadcast: "broadcast",
 };
+
+export const NCH: Record<string, { title: string; goal: string; hint: string }> = {
+  mask: {
+    title: "Špatná maska",
+    goal: "PC1 se nedovolá na server. Najdi, proč, a oprav to. Ping z PC1 na server (192.168.2.10) musí projít.",
+    hint: "PC1 má s maskou /16 pocit, že server je ve stejné síti, a hledá ho přes ARP místo u brány. Správná maska pro 192.168.1.0 je 255.255.255.0.",
+  },
+  gateway: {
+    title: "Špatná brána",
+    goal: "PC1 vidí kolegu na přepínači, ale na server se nedostane. Oprav výchozí bránu, ať ping na 192.168.2.10 projde.",
+    hint: "Brána je adresa směrovače ve stejné síti jako PC1. Podívej se, jakou IP má rozhraní Gi0/0 směrovače R1.",
+  },
+  route: {
+    title: "Chybějící trasa",
+    goal: "Mezi dvěma směrovači chybí trasa. Ping z PC1 na server 192.168.2.10 musí projít a traceroute má ukázat R1, R2 a server.",
+    hint: "R1 neví, kudy do sítě 192.168.2.0/24. Přidej mu statickou trasu přes druhý konec propoje (10.0.0.2).",
+  },
+  duplicate: {
+    title: "Duplicitní IP adresa",
+    goal: "PC1 a PC2 mají stejnou adresu. Oprav to a ověř, že se vidí navzájem.",
+    hint: "Jedno z PC přepiš na volnou adresu v síti 192.168.1.0/24, třeba 192.168.1.11. Kontrola nastavení ti duplicitu ukáže.",
+  },
+  dns: {
+    title: "DNS bez záznamu",
+    goal: "Ping na jméno www.skola.cz selhává. Přidej na DNS server záznam, který jméno převede na adresu serveru (192.168.2.10).",
+    hint: "Otevři SRV, v části DNS záznamy přidej záznam typu A: www.skola.cz → 192.168.2.10.",
+  },
+  dhcp: {
+    title: "DHCP nerozdává",
+    goal: "PC3 má zapnuté DHCP, ale nedostane adresu. Zapni DHCP službu na R1 a ověř, že PC3 získá adresu a dosáhne na server.",
+    hint: "V nastavení R1 zapni DHCP službu (rozsah už je vyplněný). Potom u PC3 klikni na Získat IP z DHCP.",
+  },
+};
+
+export const NCHK = {
+  missing: (n: string) => `Chybí zařízení ${n}.`,
+  pingOk: (a: string, b: string) => `Ping z ${a} na ${b} projde.`,
+  pingFail: (a: string, b: string, why: string) => `Ping z ${a} na ${b} neprojde: ${why}`,
+  maskOk: "PC1 má masku /24.",
+  maskBad: (m: string) => `PC1 má masku ${m}, správně je /24.`,
+  gwOk: (g: string) => `Brána ${g} je adresa směrovače.`,
+  gwBad: (g: string) => `Brána ${g} není adresa rozhraní směrovače ve stejné síti.`,
+  traceOk: "Traceroute ukazuje R1, R2 a server.",
+  traceBad: (names: string) => `Traceroute ukazuje: ${names || "nic"}.`,
+  noDup: "V síti už není duplicitní adresa.",
+  stillDup: "Pořád existuje duplicitní IP adresa.",
+  dnsTarget: (ip: string) => `Jméno www.skola.cz ukazuje na ${ip}.`,
+  dnsTargetBad: (ip: string) => `Jméno ukazuje na ${ip}, má na server 192.168.2.10.`,
+  dhcpOk: (ip: string) => `PC3 dostalo adresu ${ip} z DHCP.`,
+  dhcpFail: "PC3 adresu z DHCP nedostalo.",
+  reasons: {
+    ok: "v pořádku",
+    dns: "jméno se nepodařilo přeložit",
+    noroute: "chybí trasa nebo výchozí brána",
+    arp: "nikdo neodpověděl na ARP (špatná maska, brána nebo adresa)",
+    ttl: "vypršel TTL",
+    dropped: "paket byl zahozen",
+    loop: "smyčka v trasách",
+    noreply: "odpověď se nevrátila (zkontroluj trasu zpět)",
+    nosrc: "zdroj nemá platnou adresu",
+    badtarget: "cíl není platný",
+  } as Record<string, string>,
+};

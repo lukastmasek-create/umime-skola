@@ -244,5 +244,5 @@ export const POHAR: Mystery = {
       "Pohár nespadl ani se sám neztratil. Vitrína byla odemčená klíčem a v dílně se našel hadřík i prach z leštění. Něco takového se nestane náhodou.",
   },
   epilogue:
-    "Bára objednala gravírování štítku a až při převzetí si všimla, že vítězka má špatně napsané příjmení. Do slavnosti zbývalo málo času a štítek objednávala ona sama, takže se styděla. Vzala záložní klíč, odnesla pohár do dílny, aby ho vyleštila a nechala přebrousit štítek, a nikomu by to neřekla. Nachytal ji až rozpor mezi jejím alibi a záznamem čtečky. Pohár se vrátil na místo, štítek opravili a slavnost proběhla s úsměvem. Chyby se dají napravit líp, když o nich člověk řekne dřív.",
+    "Bára objednala gravírování štítku a až při převzetí si všimla, že vítězka má špatně napsané příjmení. Do slavnosti zbývalo málo času a štítek objednávala ona sama, takže se styděla. Vzala záložní klíč, odnesla pohár do dílny, aby ho vyleštila a nechala přebrousit štítek, a nechtěla o tom nikomu říct. Nachytal ji až rozpor mezi jejím alibi a záznamem čtečky. Pohár se vrátil na místo, štítek opravili a slavnost proběhla s úsměvem. Chyby se dají napravit líp, když o nich člověk řekne dřív.",
 };

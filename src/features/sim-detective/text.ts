@@ -44,7 +44,7 @@ export const T = {
     pick: "S kým si promluvíš?",
     talk: "Mluvit",
     back: "Zpátky k otázkám",
-    leave: "Odejít od rozhovoru",
+    askNext: "Na co se zeptáš dál?",
     showEvidence: "Ukázat důkaz",
     newStatements: "Nové na časové ose",
     newEvidence: "Svědek ti předal důkaz",

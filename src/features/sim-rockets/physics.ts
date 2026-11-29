@@ -183,8 +183,6 @@ function accel(
       ay -= ((f / mass) * vy) / v;
     }
   }
-  void info;
-  void s;
   return [ax, ay];
 }
 

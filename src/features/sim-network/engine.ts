@@ -4,7 +4,6 @@
  * ICMP echo (ping), traceroute, DHCP (Discover/Offer/Request/Ack) a DNS záznamy.
  */
 import {
-  addressKind,
   formatIPv4,
   inSubnet,
   isHostAddress,
@@ -12,7 +11,6 @@ import {
   networkOf,
   parseIPv4,
   parseMask,
-  prefixFromMask,
   subnetInfo,
 } from "./ip";
 import { macOf, type Device, type Topology } from "./model";
@@ -625,5 +623,3 @@ export function findIssues(t: Topology): Issue[] {
 export function findOwner(t: Topology, ip: number): Device | null {
   return t.devices.find((d) => ownerIface(d, ip) >= 0) ?? null;
 }
-
-export { addressKind, prefixFromMask };

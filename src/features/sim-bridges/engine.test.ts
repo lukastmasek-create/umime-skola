@@ -47,7 +47,7 @@ test("static equilibrium: vertical reactions balance load and self weight", () =
   const a = analyze(d, [{ node: 3, fx: 0, fy: -4000 }]);
   // Rovnováha uzlu C: součet svislých složek sil v šikmých prutech musí vyvážit břemeno + půlku tíhy prutů.
   const s = Math.SQRT1_2;
-  const self = [0, 1].reduce((t, i) => t + (Math.SQRT2 * MATERIALS.wood.massPerM * 9.81) / 2, 0);
+  const self = 2 * ((Math.SQRT2 * MATERIALS.wood.massPerM * 9.81) / 2);
   const fy = -(a.force[0] + a.force[1]) * s; // tlak je záporný, na uzel C působí nahoru
   close(fy, 4000 + self, 1);
 });

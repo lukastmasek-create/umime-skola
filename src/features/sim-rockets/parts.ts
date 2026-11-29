@@ -46,6 +46,7 @@ export const PARTS: Part[] = [
   P({ id: "nose", kind: "nose", name: "Aerodynamický kryt", mass: 180, cost: 700, diameter: 2.5, length: 2.2, color: "#cfc8e4", note: "Kryt na špičce snižuje odpor vzduchu." }),
 ];
 
-export const PART_BY_ID: Record<string, Part> = Object.fromEntries(PARTS.map((p) => [p.id, p]));
+// Bez prototypu, aby id jako „__proto__“ nebo „toString“ nic nenašlo.
+export const PART_BY_ID: Record<string, Part> = Object.assign(Object.create(null), Object.fromEntries(PARTS.map((p) => [p.id, p])));
 
 export const KIND_ORDER: PartKind[] = ["engine", "tank", "decoupler", "payload", "nose"];
