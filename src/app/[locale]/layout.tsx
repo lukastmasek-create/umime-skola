@@ -31,7 +31,6 @@ import { ParentalGuard } from "@/components/ParentalGuard";
 import { getContactText } from "@/i18n/contact";
 import { getHomeText } from "@/i18n/home";
 import { PixelGround, PixelSeam, PixelSky } from "@/components/HomePixelScene";
-import { FooterAnimals } from "@/components/FooterAnimals";
 import { FooterScene } from "@/components/FooterScene";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, getFooterLinks } from "@/i18n/legal";
 import { SITE_URL } from "@/lib/seo";
@@ -197,7 +196,6 @@ export default async function LocaleLayout({
             </div>
           </div>
           <PixelGround kind="forest" seed={77} className="sf-ground" bare />
-          <FooterAnimals />
           <p className="sf-copy">
             &copy; {new Date().getFullYear()} {dict.footer.rights}
           </p>

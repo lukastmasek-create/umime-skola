@@ -282,13 +282,3 @@ body:has(.home-px) .sf-seam { display: block; }
 
 .sf-copy { text-shadow: 0 2px 4px #000c; position: relative; z-index: 1; }
 
-/* Realistic footer animals */
-.sf-animals { position: absolute; left: 0; right: 0; bottom: 46px; height: 0; z-index: 1; pointer-events: none; }
-.sf-animal { position: absolute; bottom: 0; left: 0; animation: sf-stroll linear infinite; will-change: transform; }
-.sf-animal-img { display: block; width: auto; image-rendering: pixelated; filter: drop-shadow(0 2px 0 #0007); }
-.sf-walk { animation: sf-bob .55s ease-in-out infinite; }
-.sf-hop { animation: sf-hop .9s ease-out infinite; }
-@keyframes sf-stroll { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 40px)); } }
-@keyframes sf-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-@keyframes sf-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-9px); } }
-@media (prefers-reduced-motion: reduce) { .sf-animal, .sf-animal-img { animation: none; } .sf-animal { left: 10%; } }
