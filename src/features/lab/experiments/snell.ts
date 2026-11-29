@@ -2,7 +2,7 @@ import { arrow, C, circle, clear, line, text } from "../draw";
 import { deg, rad } from "../integrator";
 import { fmt } from "../format";
 import { defineExperiment } from "../types";
-import type { BaseState, Values } from "../types";
+import type { BaseState } from "../types";
 import { T } from "../text";
 
 export const LIGHT_C = 299792458;

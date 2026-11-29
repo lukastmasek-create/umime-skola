@@ -185,7 +185,10 @@ export default defineExperiment<CoasterState>({
     c.strokeStyle = th.fg;
     c.lineWidth = 3;
     c.beginPath();
-    for (let x = 0; x <= TRACK_LEN; x += 0.2) (x === 0 ? c.moveTo(X(x), Y(trackY(x))) : c.lineTo(X(x), Y(trackY(x))));
+    for (let x = 0; x <= TRACK_LEN; x += 0.2) {
+      if (x === 0) c.moveTo(X(x), Y(trackY(x)));
+      else c.lineTo(X(x), Y(trackY(x)));
+    }
     c.stroke();
     line(c, X(0), Y(p.hs), X(TRACK_LEN), Y(p.hs), C.steel, 1, [4, 4]);
     text(c, `start ${fmt(p.hs, 1)} m`, X(TRACK_LEN) - 4, Y(p.hs) - 5, th.muted, { size: 11, align: "right" });

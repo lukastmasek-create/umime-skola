@@ -80,13 +80,19 @@ export function readoutAt(data: GraphData, fx: number): { x: number; rows: Reado
   for (const l of data.lines) {
     const pts = l.pts.filter((q) => fin(q.x) && fin(q.y));
     if (!pts.length) continue;
-    let best = 0;
-    for (let i = 1; i < pts.length; i++) if (Math.abs(pts[i].x - x) < Math.abs(pts[best].x - x)) best = i;
-    const near = pts[best];
-    if (Math.abs(near.x - x) > 0.06 * span) continue;
-    let y = near.y;
-    const nb = near.x < x ? pts[best + 1] : pts[best - 1];
-    if (nb && nb.x !== near.x && (nb.x - x) * (near.x - x) <= 0) y = near.y + ((nb.y - near.y) * (x - near.x)) / (nb.x - near.x);
+    const sorted = pts.every((q, k) => k === 0 || q.x >= pts[k - 1].x);
+    let y: number | null = null;
+    if (sorted && x >= pts[0].x && x <= pts[pts.length - 1].x) {
+      let k = 1;
+      while (k < pts.length - 1 && pts[k].x < x) k++;
+      const a = pts[Math.max(0, k - 1)], b = pts[k];
+      y = b.x === a.x ? a.y : a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x);
+    } else {
+      let best = 0;
+      for (let k = 1; k < pts.length; k++) if (Math.abs(pts[k].x - x) < Math.abs(pts[best].x - x)) best = k;
+      if (Math.abs(pts[best].x - x) <= 0.06 * span) y = pts[best].y;
+    }
+    if (y === null) continue;
     rows.push({ label: l.label, color: l.color, x, y });
   }
   return { x, rows };

@@ -1,5 +1,5 @@
 import { C, circle, clear, line, rect, text } from "../draw";
-import { clamp, makeRng } from "../integrator";
+import { makeRng } from "../integrator";
 import { fmt, fmtAuto } from "../format";
 import { defineExperiment } from "../types";
 import type { BaseState, Values } from "../types";
@@ -180,11 +180,12 @@ export default defineExperiment<ReactionState>({
       const j = Math.floor(rng() * (i + 1));
       [order[i], order[j]] = [order[j], order[i]];
     }
+    const rank = new Array<number>(total);
+    order.forEach((cell, r) => (rank[cell] = r));
     const nB = Math.round((s.B / Math.max(1e-12, s.A + s.B)) * total);
     const cw = (half - 24) / cols, ch = Math.min(cw, (h - 70) / rows);
     for (let i = 0; i < total; i++) {
-      const rank = order.indexOf(i);
-      const isB = rank < nB;
+      const isB = rank[i] < nB;
       const cx = 12 + (i % cols) * cw + cw / 2 + Math.sin(s.t * 40 + i * 1.7) * 1.2;
       const cy = 24 + Math.floor(i / cols) * ch + ch / 2 + Math.cos(s.t * 37 + i) * 1.2;
       circle(c, cx, cy, Math.min(cw, ch) * 0.34, isB ? C.red : C.blue, th.fg, 0.8);
@@ -224,6 +225,5 @@ export default defineExperiment<ReactionState>({
     line(c, px, Y(0), px + pw, Y(0), th.grid, 1, [3, 4]);
     text(c, "průběh reakce", px + pw / 2, py + ph + 16, th.muted, { size: 11, align: "center" });
     text(c, `T = ${fmt(p.T, 0)} K`, px + 6, py + 14, th.fg, { size: 12, bold: true });
-    void clamp;
   },
 });

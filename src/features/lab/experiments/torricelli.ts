@@ -129,9 +129,8 @@ export default defineExperiment<TankState>({
     "Čím nižší hladina, tím menší rychlost, a proto se nádoba nevyprazdňuje stejným tempem. Hladina klesá se stálým rozdílem druhých odmocnin.",
     "Dostřik proudu je kombinace vodorovné rychlosti výtoku a pádu z výšky otvoru. Je největší, když je otvor přesně v půlce hladiny.",
   ],
-  draw: (c, s, p, { w, h }, th, hist) => {
+  draw: (c, s, p, { w, h }, th) => {
     clear(c, w, h, th);
-    void hist;
     const floor = h - 24;
     const k = Math.min((floor - 14) / (Math.max(p.H0, 1) * 1.1), (w - 60) / (0.9 + Math.max(p.H0, 1) * 1.05));
     const tx = 20, tw = 0.9 * k;

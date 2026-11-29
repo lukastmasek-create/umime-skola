@@ -48,30 +48,25 @@ export function buildGearbox(): MachineModel {
 
   // ---- vstupní hřídel s kolem ----
   const gIn = b.add("inputShaft", [0, 0, 0], [-2.6, 1.0, 0]);
-  const inSp = spinner(0, Y_OUT, 0);
-  gIn.add(inSp.holder);
-  inSp.spin.add(cyl(0.2, 2.3, "z", shaftMat, [0, 0, 0]).rotateX(0));
-  // cyl() je podél y/x/z scény; v místním rámci držáku je osa hřídele z, tedy válec bez otočení musí být podél místní z
-  inSp.spin.clear();
   const shaftLocal = (r: number, len: number, z0: number) => {
+    // válec s osou v místním z držáku (= osa x scény)
     const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 24), shaftMat);
     c.rotation.x = Math.PI / 2;
     c.position.z = z0;
     return c;
   };
-  inSp.spin.add(shaftLocal(0.2, 2.2, -4.1 - INPUT_X + 0.0));
-  const inGear = makeGear(GEARBOX.inputTeeth, M, W, 0x25b6a9);
-  inSp.spin.add(inGear);
-  shaftKey(inSp.spin, 0.2, 2.0, -4.1 - INPUT_X);
-  inSp.holder.position.x = INPUT_X;
+  const inSp = spinner(INPUT_X, Y_OUT, 0);
+  gIn.add(inSp.holder);
+  inSp.spin.add(shaftLocal(0.2, 2.2, -0.3));
+  inSp.spin.add(makeGear(GEARBOX.inputTeeth, M, W, 0x25b6a9));
+  shaftKey(inSp.spin, 0.2, 2.0, -0.3);
 
   // ---- předloha ----
   const gCnt = b.add("counterShaft", [0, 0, 0], [0, -2.4, 0]);
   const cntSp = spinner(0, Y_CNT, 0);
   gCnt.add(cntSp.holder);
-  cntSp.holder.position.x = 0;
-  cntSp.spin.add(shaftLocal(0.2, 7.8, 0));
-  shaftKey(cntSp.spin, 0.2, 7.0, 0);
+  cntSp.spin.add(shaftLocal(0.2, 7.8, -0.4));
+  shaftKey(cntSp.spin, 0.2, 7.0, -0.4);
   const cntInput = makeGear(GEARBOX.inputCounterTeeth, M, W, 0x3d86d6);
   cntInput.position.z = INPUT_X;
   cntSp.spin.add(cntInput);
@@ -83,26 +78,20 @@ export function buildGearbox(): MachineModel {
   const cntRev = makeGear(GEARBOX.reverse.counterTeeth, M, W, 0xc05cd6);
   cntRev.position.z = GEAR_X.R;
   cntSp.spin.add(cntRev);
-  cntSp.spin.children.forEach((c) => {
-    // posunout kola podél osy: v místním rámci je osa hřídele z, ale hlava držáku je v x = 0
-    void c;
-  });
 
   // ---- výstupní hřídel ----
   const gOut = b.add("outputShaft", [0, 0, 0], [2.4, 1.0, 0]);
   const outSp = spinner(0, Y_OUT, 0);
   gOut.add(outSp.holder);
-  outSp.spin.add(shaftLocal(0.22, 7.4, 0.5));
-  shaftKey(outSp.spin, 0.22, 6.6, 0.5);
-  outSp.spin.add(shaftLocal(0.3, 0.5, 4.2));
-  outSp.spin.children[outSp.spin.children.length - 1].position.z = 4.3;
+  outSp.spin.add(shaftLocal(0.22, 7.4, 0.7));
+  shaftKey(outSp.spin, 0.22, 6.6, 0.7);
+  outSp.spin.add(shaftLocal(0.3, 0.5, 4.3));
 
   // ---- volná kola na výstupním hřídeli ----
   const freeSpin: Record<string, Spinner> = {};
   const makeFree = (parent: THREE.Group, gearId: string) => {
     const zo = GEARBOX.pairs[gearId][1];
     const sp = spinner(0, Y_OUT, 0);
-    sp.holder.position.x = 0;
     parent.add(sp.holder);
     const gear = makeGear(zo, M, W, 0xff9f43);
     gear.position.z = GEAR_X[gearId];
@@ -181,7 +170,7 @@ export function buildGearbox(): MachineModel {
 
   const pose = (s: PoseState) => {
     const has = (id: string) => s.installed.has(id);
-    const driven = has("inputShaft") && has("counterShaft") && !(s.defect === "gb-no-input");
+    const driven = has("inputShaft") && has("counterShaft");
     const a = driven ? gearboxAngles(s.phase, s.gear, { hasIdler: has("idler") && s.defect !== "gb-no-idler" }) : gearboxAngles(0, "N");
     inSp.spin.rotation.z = s.phase;
     // předloha: úhly se skládají s fázovým posunem záběru (tím zuby vždy zapadnou)
