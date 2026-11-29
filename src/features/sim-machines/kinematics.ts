@@ -15,6 +15,10 @@ export const ENGINE = {
   crownAbovePin: 0.3, // dno pístu nad osou pístního čepu
   headY: 2.55, // spodní rovina hlavy válců nad osou kliky
   valveLift: 0.14,
+  camY: 4.07, // osa vačkového hřídele
+  camBaseR: 0.12, // poloměr základní kružnice vaček (povrch)
+  followerR: 0.04, // poloměr válečku na konci ventilu (zdvihátko)
+  valveTop: 3.91, // střed válečku zavřeného ventilu = camY − (camBaseR + followerR)
   cylinderPitch: 1.3,
   firingOrder4: [1, 3, 4, 2],
   /** Okna otevření ventilů ve stupních klikového hřídele v cyklu 0–720° (0 = HÚ na konci výfuku). */
@@ -98,7 +102,7 @@ export function lobeProfile(betaCamDeg: number, kind: "intake" | "exhaust"): num
 /** Pořadí zapalování 1–3–4–2: pozice válce k (1..4) v pořadí, 0..3. */
 export function firingIndex(cylinder: number, n: number): number {
   if (n === 1) return 0;
-  return ENGINE.firingOrder4.indexOf(cylinder);
+  return (ENGINE.firingOrder4 as readonly number[]).indexOf(cylinder);
 }
 
 /** Fáze cyklu válce (0–720°) podle globální fáze; válce jsou posunuty o 180°. */

@@ -195,5 +195,5 @@ export function buildClock(): MachineModel {
     hourHand.rotation.z = -hands.hour;
   };
 
-  return { root: b.root, parts, pose, view: { position: [0.5, 1.5, 21], target: [-0.5, 0.8, 0] } };
+  return { root: b.root, parts, pose, view: { position: [0.5, 1.5, 21], target: [-0.5, 1.2, 0] } };
 }

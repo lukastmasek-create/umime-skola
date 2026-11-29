@@ -1,0 +1,246 @@
+// Všechny texty simulace strojů (česky).
+import type { MachineId } from "./assembly";
+
+export const MACHINE_TABS: { id: MachineId; label: string }[] = [
+  { id: "engine", label: "Čtyřtaktní motor" },
+  { id: "gearbox", label: "Převodovka" },
+  { id: "clock", label: "Hodinový stroj" },
+  { id: "bicycle", label: "Převody kola" },
+];
+
+export const MACHINE_INFO: Record<MachineId, { title: string; intro: string; limits: string[] }> = {
+  engine: {
+    title: "Čtyřtaktní spalovací motor",
+    intro:
+      "Píst, ojnice, klikový hřídel, ventily a vačkový hřídel. Pohyb je dopočítaný z geometrie klikového mechanismu: poloha pístu x = r·cos φ + √(l² − r²·sin² φ). Vačkový hřídel se otáčí poloviční rychlostí a ventily se otevírají v tabulkových úhlech.",
+    limits: [
+      "Časování ventilů (sání −10° až 200°, výfuk 500° až 730° v cyklu 720°) je typické, ne přesně podle konkrétního motoru.",
+      "Barva a tlak plynu ve válci jsou jen kvalitativní: motor nepočítá termodynamiku, palivo, zapalování, olej, chlazení ani škrticí klapku.",
+      "Rozvod je zjednodušený jediným vačkovým hřídelem nad řadou ventilů, aby se vešel do jednoho obrázku.",
+      "Otáčky jsou kvůli viditelnosti silně zpomalené. Skutečný motor se točí tisíckrát rychleji, než se dá sledovat.",
+    ],
+  },
+  gearbox: {
+    title: "Pětistupňová převodovka se zpátečkou",
+    intro:
+      "Vstupní hřídel pohání předlohu, ta pohání volná kola na výstupním hřídeli. Zařazení znamená, že objímka spojí jedno z kol s výstupním hřídelem. Všechny dvojice mají stejný součet zubů, takže zapadají do stejné osové vzdálenosti.",
+    limits: [
+      "Poměry stupňů (1. asi 3,5, 5. asi 0,8) jsou typické pro osobní auto, ale ne přesně z konkrétního modelu.",
+      "Objímky jsou jednoduché čelisťové spojky bez synchronizace; skutečné převodovky mají synchrony, ložiska a šikmé ozubení.",
+      "Zuby jsou rovné a zjednodušené. Neřeší se ztráty třením ani maziva.",
+    ],
+  },
+  clock: {
+    title: "Mechanické hodiny s kyvadlem",
+    intro:
+      "Kyvadlo s periodou 2 s přes kotvu pustí unášecí kolo o půl zubu při každém půlkmitu: kolo o 30 zubech tak ujde 6° za sekundu. Soukolí 10:60 a 6:60 zpomalí sekundovou osu 60krát na minutovou, kolečkové soukolí 10:30 a 8:32 pak 12krát na hodinovou.",
+    limits: [
+      "Tvar zubů unášecího kola a palet kotvy je schematický: ukazuje princip, ne skutečné zámky a vůle.",
+      "Pohon (závaží nebo pružina) není nakreslen, soukolí je vidět jen kinematicky.",
+      "Kyvadlo je matematické s malou výchylkou, perioda T = 2π·√(L/g). Teplota, tření ani tlumení se nepočítají.",
+    ],
+  },
+  bicycle: {
+    title: "Převody jízdního kola",
+    intro:
+      "Kliky otáčejí převodníkem, řetěz přenáší pohyb na pastorek zadního kola. Převodový poměr je počet zubů převodníku děleno počtem zubů pastorku a rychlost vychází z obvodu kola.",
+    limits: [
+      "Počet článků řetězu se přizpůsobuje zvolené kombinaci, kdežto skutečný řetěz má pevnou délku a vypíná ho přehazovačka. Přehazovačka je tu jen schématická.",
+      "Zuby kol jsou zjednodušené a nesedí přesně do článků řetězu.",
+      "Neřeší se zadní volnoběh, tření ani setrvačnost: kolo se prostě otáčí podle převodu.",
+    ],
+  },
+};
+
+export type PartText = { name: string; what: string; orderWhy?: string };
+
+export const PARTS: Record<MachineId, Record<string, PartText>> = {
+  engine: {
+    block: { name: "Blok motoru", what: "Nosná část motoru. Obsahuje válce, v nichž se pohybují písty, a uložení klikového hřídele." },
+    crank: { name: "Klikový hřídel", what: "Mění přímočarý pohyb pístů na otáčení. Poloměr kliky je polovina zdvihu pístu. U čtyřválce jsou čepy kliky rozmístěny tak, aby písty 1 a 4 šly spolu a 2 a 3 opačně.", orderWhy: "Hřídel se ukládá do ložisek v bloku." },
+    flywheel: { name: "Setrvačník", what: "Těžký kotouč, který si uloží energii z pracovního taktu a překlenuje ostatní tři takty, kdy motor nic nevyrábí. Nese také věnec pro startér.", orderWhy: "Přišroubuje se na konec klikového hřídele." },
+    rod: { name: "Ojnice", what: "Spojuje píst s klikovým hřídelem. Mezi čepy má stálou délku, proto se při otáčení kliky nepatrně naklání.", orderWhy: "Velké oko ojnice se nasazuje na čep kliky." },
+    piston: { name: "Píst", what: "Pohybuje se ve válci nahoru a dolů, stlačuje směs a přenáší sílu spalování na ojnici. Pístní kroužky těsní válec.", orderWhy: "Píst se nasazuje na ojnici a zasouvá do válce shora, dokud je válec otevřený. Po nasazení hlavy už to nejde." },
+    head: { name: "Hlava válců", what: "Uzavírá válce shora a vytváří spalovací prostor. Nese ventily a svíčky.", orderWhy: "Hlava válec uzavře, proto už musí být uvnitř píst s ojnicí." },
+    intakeValve: { name: "Sací ventil", what: "Otevírá se při sání a pouští do válce směs paliva se vzduchem. Při kompresi a expanzi je zavřený, aby se tlak nevyfoukl. Zavírá ho pružina.", orderWhy: "Ventily se zasouvají do vedení v hlavě." },
+    exhaustValve: { name: "Výfukový ventil", what: "Otevírá se při výfuku a pouští spaliny ven. Při sání je zavřený, aby se do válce nenasávaly spaliny.", orderWhy: "Ventily se zasouvají do vedení v hlavě." },
+    sparkplug: { name: "Zapalovací svíčka", what: "Jiskra zapálí stlačenou směs asi 15° před horní úvratí, aby tlak dosáhl maxima těsně po ní. Bez jiskry žádný pracovní takt nenastane.", orderWhy: "Svíčka se zašroubuje do hlavy válců." },
+    camshaft: { name: "Vačkový hřídel", what: "Vačky otevírají ventily ve správný okamžik. Točí se poloviční rychlostí než klika, protože jeden cyklus trvá dvě otáčky kliky, ale každý ventil se v něm otevře jen jednou.", orderWhy: "Vačky leží přímo nad ventily, takže ventily musí být už namontované." },
+    belt: { name: "Rozvodový řemen", what: "Spojuje klikový a vačkový hřídel v poměru 2 : 1 (20 a 40 zubů). Drží přesnou polohu vaček vůči pístům. Přeskočí-li o zub, rozvod se zpozdí.", orderWhy: "Řemen spojuje řemenici na klikovém i na vačkovém hřídeli, takže oba musí být na místě." },
+  },
+  gearbox: {
+    housing: { name: "Skříň převodovky", what: "Nese ložiska všech hřídelí a drží je ve stálé vzdálenosti. Díky tomu do sebe ozubená kola správně zapadají." },
+    inputShaft: { name: "Vstupní hřídel", what: "Přivádí otáčky od motoru. Nese kolo o 24 zubech, které stále zabírá s kolem předlohy.", orderWhy: "Hřídel se ukládá do ložisek ve skříni." },
+    counterShaft: { name: "Předlohový hřídel", what: "Nese kola, která pevně sedí na hřídeli, a stále se otáčí. Pohání všechna volná kola na výstupním hřídeli. Otáčí se opačně než vstup.", orderWhy: "Hřídel se ukládá do ložisek ve skříni." },
+    outputShaft: { name: "Výstupní hřídel", what: "Vede otáčky k hnacím kolům. Leží v ose se vstupním hřídelem a nese volná kola, z nichž jedno se objímkou spojí s hřídelem.", orderWhy: "Zadní konec vstupního hřídele zapadá do čepu výstupního, ten proto musí následovat po vstupním." },
+    gearsLow: { name: "Kola 1. a 2. rychlosti", what: "Volně otočná kola na výstupním hřídeli. Velký počet zubů na výstupním kole dává velký převod do pomala: velká síla pro rozjezd.", orderWhy: "Kola se nasouvají na výstupní hřídel a musí zabírat s předlohou, tak oba hřídele musí být na místě." },
+    gearsHigh: { name: "Kola 3. až 5. rychlosti", what: "Volně otočná kola na výstupním hřídeli. Čím méně zubů na výstupním kole, tím rychleji se hřídel točí. Pátý stupeň je rychlejší než vstup.", orderWhy: "Kola se nasouvají na výstupní hřídel a musí zabírat s předlohou, tak oba hřídele musí být na místě." },
+    idler: { name: "Zpátečka: mezikolo", what: "Přidává třetí záběr, a proto otáčí výstup opačně. Převod zpátečky je velký, aby se couvalo pomalu.", orderWhy: "Mezikolo zabírá s kolem na předloze i s kolem na výstupním hřídeli." },
+    selector: { name: "Řazení: objímky a vidlice", what: "Vidlice posunuje objímku k jednomu kolu a objímka ho spojí s výstupním hřídelem. Ostatní kola se pak točí volně. Bez objímek nic nepohání výstup.", orderWhy: "Objímky se nasazují mezi kola až po jejich montáži." },
+  },
+  clock: {
+    plate: { name: "Deska a ciferník", what: "Nese všechny hřídele a ciferník. Velký ciferník je pro hodiny a minuty, malý sekundový ciferník je kolem unášecího kola." },
+    escapeWheel: { name: "Unášecí kolo", what: "Kolo s 30 zuby na sekundové ose. Kotva ho při každém půlkmitu kyvadla pustí o půl zubu (6°), takže se kolo otočí jednou za minutu.", orderWhy: "Hřídel se ukládá do desky." },
+    midWheel: { name: "Mezikolo", what: "Pastorek unášecího kola (10 zubů) pohání kolo o 60 zubech: poměr 6 : 1. Na stejném hřídeli je pastorek o 6 zubech, který pohání minutové kolo.", orderWhy: "Zabírá s pastorkem unášecího kola, ten musí být na místě." },
+    minuteArbor: { name: "Minutové kolo a hřídel", what: "Kolo o 60 zubech na hřídeli minutové ručičky. Soukolí 10:60 a 6:60 zpomaluje sekundovou osu 60krát.", orderWhy: "Pastorek mezikola ho pohání, takže mezikolo musí být na místě." },
+    motionWork: { name: "Hodinové kolečkové soukolí", what: "Zpomaluje minutovou osu 12krát (3 · 4) na hodinovou, která je souosá s minutovou. Obě dvojice kol mají stejný součet zubů, proto jde hodinové kolo na stejnou osu.", orderWhy: "Pastorek na minutovém hřídeli ho pohání." },
+    anchor: { name: "Kotva", what: "Kývá se spolu s kyvadlem. Dvě palety střídavě zachytí zub unášecího kola a pustí ho. Tím z rovnoměrného kývání vznikají stejné kroky soukolí.", orderWhy: "Palety kotvy zabírají s unášecím kolem." },
+    pendulum: { name: "Kyvadlo", what: "Určuje rychlost hodin. Perioda závisí jen na délce: T = 2π·√(L/g). Pro dvě sekundy vychází L asi 99 cm.", orderWhy: "Kyvadlo se zavěsí na kotvu." },
+    secondHand: { name: "Sekundová ručička", what: "Sedí na ose unášecího kola a skáče po 6° za sekundu.", orderWhy: "Nasazuje se na hřídel unášecího kola." },
+    minuteHand: { name: "Minutová ručička", what: "Sedí na minutovém hřídeli, jednou za hodinu obejde ciferník.", orderWhy: "Nasazuje se na minutový hřídel." },
+    hourHand: { name: "Hodinová ručička", what: "Sedí na hodinovém kole a otočí se jednou za 12 hodin.", orderWhy: "Nasazuje se na hodinové kolo, které je součástí kolečkového soukolí." },
+  },
+  bicycle: {
+    frame: { name: "Rám", what: "Nese složení, zadní kolo i přehazovačku. Vzdálenost středového složení a osy zadního kola je 42 cm." },
+    crank: { name: "Kliky s pedály", what: "Nohy otáčejí klikami. Klika má délku 17 cm, takže pedál za otáčku ujede dráhu 2π · 17 cm.", orderWhy: "Kliky se nasazují na středové složení v rámu." },
+    chainring: { name: "Převodníky 34 a 50 zubů", what: "Dva převodníky na klikách. Větší dává při stejném šlapání větší rychlost, menší jde snadněji do kopce.", orderWhy: "Přišroubují se ke klice." },
+    rearWheel: { name: "Zadní kolo", what: "Kolo o poloměru 34 cm s pláštěm a drátěnými paprsky. Otáčí se spolu s kazetou.", orderWhy: "Vkládá se do dropoutů rámu." },
+    cassette: { name: "Kazeta pastorků", what: "Osm pastorků od 11 do 28 zubů na nábojí zadního kola. Malý pastorek znamená těžký převod a vysokou rychlost.", orderWhy: "Nasouvá se na náboj zadního kola." },
+    derailleur: { name: "Přehazovačka", what: "Přehazuje řetěz mezi pastorky a vypíná ho kladkami. Řetěz tím zůstává napnutý při každém převodu.", orderWhy: "Pověsí se na patku rámu a vede řetěz po kazetě." },
+    chain: { name: "Řetěz", what: "Spojuje převodník a pastorek. Rychlost řetězu je shodná s obvodovou rychlostí obou kol, proto se kolo s menším počtem zubů točí rychleji.", orderWhy: "Řetěz se natahuje přes převodník, pastorek a kladky přehazovačky." },
+  },
+};
+
+export const DEFECT_TEXT: Record<string, { title: string; symptom: string; consequence: string; hint: string }> = {
+  "engine-no-belt": {
+    title: "Motor nenasává",
+    symptom: "Klikový hřídel se protáčí, ale vačkový stojí a ventily zůstávají v jedné poloze. Do válců nic neproudí.",
+    consequence: "Bez rozvodového řemene se vačkový hřídel netočí, ventily se neotvírají v pravý čas a motor nenasaje směs ani nevypustí spaliny. Zastavený vačkový hřídel může navíc nechat otevřený ventil, který pak píst zničí.",
+    hint: "Sleduj, jestli se vačkový hřídel vůbec točí a čím je spojený s klikovým.",
+  },
+  "engine-no-spark": {
+    title: "Motor nehoří",
+    symptom: "Směs se nasaje i stlačí, ale po horní úvrati nenastane žádný pracovní takt a plamen se nezapálí.",
+    consequence: "Bez svíčky směs po kompresi nehoří, píst ji jen znovu rozepne a výfukem ji vytlačí ven. Chybí takt, který motoru dodává energii.",
+    hint: "Podívej se, co se děje ve válci po horní úvrati na konci komprese.",
+  },
+  "engine-no-intake": {
+    title: "Motor nestlačuje",
+    symptom: "Sací kanál zůstává stále otevřený, takže se válec při kompresi vyfoukne zpátky a tlak nevystoupí.",
+    consequence: "Bez sacího ventilu je kanál stále otevřený. Při kompresi vyfukuje směs zpátky do sání, tlak nestoupne a nezapálí se. Motor neběží.",
+    hint: "Sleduj, jestli se tlak ve válci při kompresi zvedá. Který ventil se právě měl otevřít při sání?",
+  },
+  "engine-belt-skip": {
+    title: "Motor má slabý výkon",
+    symptom: "Vačkový hřídel je o dva zuby pozadu: ventily se otevírají a zavírají později, než mají.",
+    consequence: "Řemen přeskočil o dva zuby (36° kliky). Sací ventil se otvírá později a výfukový se zavírá později, motor pracuje s menším plněním a horším spalováním. Při větším přeskoku by ventil narazil do pístu.",
+    hint: "Porovnej, kdy se ventily otevírají: sání má začínat u horní úvratě, a ne až dlouho po ní.",
+  },
+  "gb-no-idler": {
+    title: "Nejde zpátečka",
+    symptom: "Páka je ve zpátečce, ale výstupní hřídel stojí a zpětné kolo na výstupu není.",
+    consequence: "Bez mezikola zpětné kolo předlohy nezabírá s kolem na výstupu. Zpátečka tak není spojená s výstupem a auto nemůže couvat. Mezikolo přidává třetí záběr, který změní smysl otáčení.",
+    hint: "Zařaď R a sleduj, které kolo zabírá s kolem předlohy.",
+  },
+  "gb-no-selector": {
+    title: "Nejde zařadit žádný stupeň",
+    symptom: "Vstup se točí, předloha taky, ale výstupní hřídel stojí, ať je zařazeno cokoli.",
+    consequence: "Bez objímek se žádné kolo nespojí s výstupním hřídelem. Všechna výstupní kola se točí volně a síla nepřejde ven.",
+    hint: "Co spojuje volné kolo s hřídelí?",
+  },
+  "gb-no-high": {
+    title: "Nejdou zařadit vyšší rychlosti",
+    symptom: "Nižší stupně fungují, ale 3., 4. a 5. nepřenášejí nic.",
+    consequence: "Chybí volná kola 3. až 5. stupně na výstupním hřídeli. Na předloze zůstávají kola bez partnera a objímka nemá co spojit.",
+    hint: "Zkus postupně zařadit 1. až 5. a sleduj, které kolo se při zařazení nespojí s hřídelem.",
+  },
+  "clock-no-anchor": {
+    title: "Hodiny se rozběhly",
+    symptom: "Ručičky se točí obrovskou rychlostí a hodiny nezastaví nic.",
+    consequence: "Bez kotvy (a kyvadla) nic nebrzdí soukolí, takže se pružina nebo závaží rychle odvíjí a ručičky ujíždějí. Poměry kol zůstávají stejné: sekundová ručička je pořád 60krát rychlejší než minutová.",
+    hint: "Co hodinám říká, že mají jít přesně jednu sekundu?",
+  },
+  "clock-short-pendulum": {
+    title: "Hodiny předbíhají",
+    symptom: "Kyvadlo se kývá rychleji než jednou za dvě sekundy, ručičky ujíždějí dopředu.",
+    consequence: "Matice kyvadla je posunutá nahoru, kyvadlo je kratší o 10 % a jeho perioda proto kratší o asi 5 %. Hodiny předbíhají zhruba o 78 minut za den. Rychlost určuje délka kyvadla, ne hmotnost závaží.",
+    hint: "Perioda kyvadla závisí na jeho délce. Co se změnilo na tyči?",
+  },
+  "clock-no-motion": {
+    title: "Hodinová ručička stojí",
+    symptom: "Minutová i sekundová ručička jdou, ale hodinová chybí a nic ji nepohání.",
+    consequence: "Bez kolečkového soukolí nemá hodinové kolo odkud brát pohyb: minutový hřídel není přes poměr 12 : 1 spojen s hodinovou osou. Hodiny pak ukazují jen minuty.",
+    hint: "Který díl zpomaluje minutovou osu na hodinovou?",
+  },
+  "bike-no-chain": {
+    title: "Šlapu, ale nejedu",
+    symptom: "Pedály se točí, převodník taky, zadní kolo stojí.",
+    consequence: "Bez řetězu není mezi převodníkem a pastorkem žádné spojení, takže se kliky otáčí naprázdno a kolo nedostává pohyb.",
+    hint: "Co přenáší pohyb z převodníku na zadní kolo?",
+  },
+  "bike-no-cassette": {
+    title: "Kolo nemá na čem zabírat",
+    symptom: "Zadní kolo nemá pastorky ani řetěz, přehazovačka visí prázdná.",
+    consequence: "Bez kazety nemá řetěz na zadním kole žádné ozubení, na které by zabral, a tak se pohyb nikam nepřenese. Řetěz i přehazovačka bez pastorků nemají smysl.",
+    hint: "Řetěz potřebuje ozubené kolo i vzadu.",
+  },
+};
+
+export const UI = {
+  badge: "Experimentální",
+  pageTitle: "Stavebnice strojů",
+  pageSubtitle: "Prohlédni si stroje po částech, slož je ve správném pořadí a sleduj, jak se pohybují. Pohyb je dopočítán z geometrie a převodů, ne vymyšlený.",
+  loading: "Načítám 3D scénu…",
+  failedTitle: "3D scénu se nepodařilo spustit.",
+  failedHint: "Zkus stránku načíst znovu, nebo použij textový přehled níže.",
+  errorLabel: "Něco se pokazilo",
+  noWebgl: "Tento prohlížeč nebo zařízení nepodporuje WebGL, proto je místo 3D scény textový přehled. Sestavování a úkoly fungují stejně.",
+  lowEnd: "Zařízení vypadá méně výkonné, proto je zapnutý lehký textový přehled. 3D scénu můžeš zapnout tlačítkem.",
+  show3d: "Zapnout 3D scénu",
+  hide3d: "Jen textový přehled",
+  sceneHelp: "Táhni pro otočení, kolečko nebo štípnutí přibližuje. Šipky na klávesnici scénu otáčejí. Klikni na součást pro popis.",
+  sceneLabel: "3D scéna stroje.",
+  machineTabs: "Stroj",
+  modes: { inspect: "Prohlídka", assemble: "Sestavení", run: "Provoz", defect: "Závady" },
+  modeHelp: {
+    inspect: "Rozložením posuvníkem uvidíš jednotlivé díly. Klikni na díl nebo ho vyber v seznamu.",
+    assemble: "Vyber součást, pak ji přetáhni na její místo, nebo stiskni Připevnit. Pořadí musí sedět, jinak se dozvíš proč ne.",
+    run: "Stroj běží podle dopočítaných pohybů. Posuvníkem úhlu můžeš pohyb vést ručně, krok po kroku.",
+    defect: "Stroj má závadu. Zjisti, která součást chybí nebo je špatně, a vyber ji.",
+  },
+  explode: "Rozložení",
+  parts: "Součásti",
+  partsHint: "Tlačítka jsou i klávesnicí dostupnou náhradou za klikání ve scéně.",
+  installed: "namontováno",
+  notInstalled: "není namontováno",
+  next: "teď lze namontovat",
+  pickUp: "Vzít do ruky",
+  install: "Připevnit",
+  hintNext: "Ukázat další krok",
+  resetAssembly: "Začít znovu",
+  assemblyDone: "Hotovo, stroj je sestavený. Přepni na Provoz a spusť ho.",
+  assemblyProgress: (n: number, total: number) => `Sestaveno ${n} z ${total}.`,
+  alreadyInstalled: (name: string) => `${name} už je namontován.`,
+  installed_ok: (name: string) => `Namontováno: ${name}.`,
+  orderFail: (name: string, missing: string[], why?: string) => `Zatím nejde: ${name} potřebuje nejdřív ${missing.join(", ")}.${why ? " " + why : ""}`,
+  snapFail: "Díl není blízko svého místa, zkus ho přenést blíž.",
+  carry: (name: string) => `V ruce: ${name}. Přetáhni ho k jeho místu ve scéně, nebo stiskni Připevnit.`,
+  carryNone: "Nic není v ruce.",
+  runNeeds: "Provoz je dostupný až po sestavení všech součástí.",
+  play: "Spustit",
+  pause: "Pozastavit",
+  angle: "Úhel / čas (ručně)",
+  speed: "Rychlost",
+  reducedNote: "Máš zapnuté omezení pohybu, proto animace nezačíná sama. Stroj můžeš spustit tlačítkem, nebo vést ručně posuvníkem.",
+  defectChoose: "Která součást je příčinou?",
+  defectAnswer: "Odpovědět",
+  defectHint: "Nápověda",
+  defectNext: "Další závada",
+  defectCorrect: "Správně!",
+  defectWrong: "Tohle to není. Zkus se podívat znovu.",
+  defectPick: "Vyber součást v seznamu nebo ve scéně.",
+  defectSymptom: "Co je vidět",
+  defectSolved: "Vysvětlení",
+  readout: "Co se právě děje",
+  limitsTitle: "Meze zjednodušeného modelu",
+  textOverview: "Textový přehled",
+  orderOverview: "Pořadí montáže",
+  cylinders: "Počet válců",
+  engineCylinders: ["Jednoválec", "Řadový čtyřválec (1-3-4-2)"],
+  gear: "Převodový stupeň",
+  ring: "Převodník (zuby)",
+  cog: "Pastorek (zuby)",
+  cadence: "Kadence",
+  resetView: "Vycentrovat pohled",
+  strokeNames: { intake: "sání", compression: "komprese", power: "expanze (pracovní takt)", exhaust: "výfuk" },
+};

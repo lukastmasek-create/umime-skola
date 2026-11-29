@@ -258,6 +258,8 @@ test("hodiny: kratší kyvadlo = hodiny předbíhají", () => {
   assert.ok(clockDailyError(pendulumLength(2) * 0.9, pendulumLength(2)) > 0);
   assert.ok(clockDailyError(pendulumLength(2) * 1.1, pendulumLength(2)) < 0);
   near(clockDailyError(pendulumLength(2), pendulumLength(2)), 0, 1e-9);
+  // kratší o 10 % = asi 78 minut za den (text v text.ts)
+  near(clockDailyError(pendulumLength(2) * 0.9, pendulumLength(2)) / 60, 77.9, 0.1);
 });
 
 test("kolo: převod a rychlost", () => {

@@ -20,24 +20,40 @@ import {
 
 const R = ENGINE.crankR;
 const L = ENGINE.rodL;
-const CAM_Y = 4.07;
-const VALVE_TOP = 3.95;
+const CAM_Y = ENGINE.camY;
+const VALVE_TOP = ENGINE.valveTop;
 const SPRING_BASE = 3.1;
 const SPRING_TOP = 3.7;
 const PIN_OFFSET_Z = 0.22; // vzdálenost ventilů od středu válce (ventily v řadě podél hřídele)
 const BELT_STROKES = 26;
 
+/** Vačka s válečkovým zdvihátkem: dráha středu válečku (roztečná křivka) má poloměr základ + zdvih, povrch vačky je od ní odsazen o poloměr válečku. */
 function camLobeGeometry(kind: "intake" | "exhaust", noseCwFromUp: number, width: number): THREE.ExtrudeGeometry {
-  const base = 0.12;
-  const shape = new THREE.Shape();
-  const N = 120;
+  const pitchBase = ENGINE.camBaseR + ENGINE.followerR;
+  const N = 144;
+  const P: [number, number][] = [];
   for (let i = 0; i < N; i++) {
     const phi = (i / N) * Math.PI * 2; // úhel po směru hodinových ručiček od +y
     let beta = deg(phi) - deg(noseCwFromUp);
     beta = ((((beta + 180) % 360) + 360) % 360) - 180;
-    const r = base + lobeProfile(beta, kind);
-    const x = r * Math.sin(phi);
-    const y = r * Math.cos(phi);
+    const r = pitchBase + lobeProfile(beta, kind);
+    P.push([r * Math.sin(phi), r * Math.cos(phi)]);
+  }
+  const shape = new THREE.Shape();
+  for (let i = 0; i < N; i++) {
+    const a = P[(i + N - 1) % N];
+    const b = P[(i + 1) % N];
+    const tx = b[0] - a[0];
+    const ty = b[1] - a[1];
+    const tl = Math.hypot(tx, ty) || 1;
+    let nx = ty / tl;
+    let ny = -tx / tl;
+    if (nx * P[i][0] + ny * P[i][1] < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    const x = P[i][0] - ENGINE.followerR * nx;
+    const y = P[i][1] - ENGINE.followerR * ny;
     if (i === 0) shape.moveTo(x, y);
     else shape.lineTo(x, y);
   }
@@ -158,7 +174,8 @@ export function buildEngine(n: number): MachineModel {
       motion.position.z = z;
       motion.add(cyl(0.035, VALVE_TOP - ENGINE.headY, "y", vm, [0, (VALVE_TOP + ENGINE.headY) / 2, 0]));
       motion.add(cyl(0.15, 0.04, "y", vm, [0, ENGINE.headY + 0.02, 0], 0.15, 24));
-      motion.add(cyl(0.09, 0.09, "y", mat(0x30343b, { metal: 0.8 }), [0, VALVE_TOP + 0.04, 0]));
+      motion.add(cyl(ENGINE.followerR, 0.12, "z", mat(COLORS.steel, { metal: 0.8, rough: 0.25 }), [0, VALVE_TOP, 0]));
+      motion.add(box(0.05, 0.1, 0.06, mat(0x30343b, { metal: 0.8 }), [0, VALVE_TOP - 0.05, 0]));
       motion.add(cyl(0.07, 0.04, "y", mat(COLORS.steel), [0, SPRING_TOP, 0]));
       parent.add(motion);
       const springGeo = new THREE.CylinderGeometry(0.1, 0.1, SPRING_TOP - SPRING_BASE, 12, 6, true);
@@ -199,6 +216,7 @@ export function buildEngine(n: number): MachineModel {
       const nose = Math.PI - rad(centerDeg) - rad(90 * sIdx);
       const lobe = new THREE.Mesh(camLobeGeometry(kind, nose, 0.16), mat(kind === "intake" ? 0x3d86d6 : 0xc24743, { metal: 0.6 }));
       lobe.position.z = zk(k) + (kind === "intake" ? -PIN_OFFSET_Z : PIN_OFFSET_Z);
+      lobe.userData.lobe = kind;
       camMotion.add(lobe);
     }
   }

@@ -56,13 +56,11 @@ export function buildBicycle(): MachineModel {
   const gRing = b.add("chainring", [0, 0, 0], [0, 0, 1.8]);
   const ringSpin = new THREE.Group();
   gRing.add(ringSpin);
-  const ringGears = BIKE.chainrings.map((n, i) => {
+  BIKE.chainrings.forEach((n, i) => {
     const g = makeGear(n, MODULE_CHAIN, 0.07, i === 0 ? 0xc0c6d2 : 0x8a93a3, 0xff4d4d);
     g.position.z = RING_Z[i];
     ringSpin.add(g);
-    return g;
   });
-  void ringGears;
 
   // ---- zadní kolo ----
   const gWheel = b.add("rearWheel", [AXLE_X, 0, 0], [0, 0, -2.6]);

@@ -135,6 +135,8 @@ export function makeGear(teeth: number, module: number, width: number, color: nu
   (markMat as THREE.MeshStandardMaterial).emissiveIntensity = 0.25;
   const mk = box(Math.max(0.05, rp * 0.16), Math.max(0.05, rp * 0.16), width * 1.15, markMat, [rp * 0.62, 0, 0]);
   g.add(mk);
+  g.userData.teeth = teeth;
+  g.userData.pitchR = rp;
   return g;
 }
 
