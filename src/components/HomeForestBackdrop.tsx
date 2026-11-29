@@ -1,16 +1,17 @@
-// Four pixel-art scenes stacked top to bottom behind every homepage section.
-// Pure CSS: each scene fades into the next, so the page reads as one continuous world.
-const SCENES = [
-  "/home/world/world-1.webp", // dusk valley
-  "/home/world/world-2.webp", // lantern lake
-  "/home/world/world-3.webp", // sunny coast
-  "/home/world/world-4.webp", // night bridge
-];
+"use client";
 
+import { useEffect, useState } from "react";
+import { pickScenes } from "@/lib/home-scenes";
+
+// Scenes stacked top to bottom behind every homepage section, chosen by local time and season.
+// Chosen after mount (needs the visitor's clock), so the server markup is just the dark base.
 export function HomeForestBackdrop() {
+  const [scenes, setScenes] = useState<string[]>([]);
+  useEffect(() => setScenes(pickScenes(new Date())), []);
+
   return (
     <div className="hp-home-forest" aria-hidden="true">
-      {SCENES.map((src) => (
+      {scenes.map((src) => (
         <span key={src} className="hp-home-scene" style={{ backgroundImage: `url(${src})` }} />
       ))}
       <span className="hp-home-forest-shade" />

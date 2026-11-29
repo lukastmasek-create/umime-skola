@@ -132,3 +132,6 @@
 }
 :root[data-motion="off"] .home-px .hp-sprite,
 :root[data-motion="off"] .home-px .hp-sprite * { animation: none !important; }
+.hp-home-scene { animation: hp-scene-in .9s ease-out both; }
+@keyframes hp-scene-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hp-home-scene { animation: none; } }
