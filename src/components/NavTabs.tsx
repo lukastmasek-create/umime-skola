@@ -111,7 +111,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
     }`;
 
   return (
-    <nav ref={rootRef} aria-label="Hlavní navigace" className="header-primary-nav">
+    <nav ref={rootRef} aria-label="Hlavní navigace" className="hidden min-w-0 flex-nowrap items-center min-[1180px]:flex max-[1149px]:[&_.nav-ico]:hidden max-[1149px]:[&_.nav-group]:px-1.5">
       {groups.filter((group) => PRIMARY_GROUPS.has(group.key)).map((group) => {
         const open = openKey === group.key;
         const active = group.items.some((tab) => isActiveTab(pathname, tab));
