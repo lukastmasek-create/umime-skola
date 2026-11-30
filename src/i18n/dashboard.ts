@@ -86,6 +86,7 @@ export type DashboardText = {
   claimedLive: string; // {n}
   mood: { happy: string; ok: string; sad: string; hungry: string };
   activity: string;
+  activityHint: string;
   weekXp: string;
   vsLastWeek: string; // {n}
   noLastWeek: string;
@@ -180,6 +181,7 @@ const cs: DashboardText = {
   claimedLive: "Vyzvednuto: {n}",
   mood: { happy: "Má radost", ok: "Je v pohodě", sad: "Je smutný", hungry: "Má hlad" },
   activity: "Aktivita",
+  activityHint: "Vyber den v grafu a zobraz získané XP.",
   weekXp: "XP za 7 dní",
   vsLastWeek: "{n} % oproti předchozímu týdnu",
   noLastWeek: "Předchozí týden bez aktivity",
@@ -274,6 +276,7 @@ const en: DashboardText = {
   claimedLive: "Claimed: {n}",
   mood: { happy: "Happy", ok: "Doing fine", sad: "Feeling sad", hungry: "Hungry" },
   activity: "Activity",
+  activityHint: "Select a day in the chart to see earned XP.",
   weekXp: "XP in 7 days",
   vsLastWeek: "{n} % vs previous week",
   noLastWeek: "No activity the week before",
@@ -368,6 +371,7 @@ const de: DashboardText = {
   claimedLive: "Abgeholt: {n}",
   mood: { happy: "Fröhlich", ok: "Zufrieden", sad: "Traurig", hungry: "Hungrig" },
   activity: "Aktivität",
+  activityHint: "Wähle einen Tag im Diagramm, um die verdienten XP zu sehen.",
   weekXp: "XP in 7 Tagen",
   vsLastWeek: "{n} % ggü. Vorwoche",
   noLastWeek: "Vorwoche ohne Aktivität",
@@ -461,6 +465,7 @@ const ru: DashboardText = {
   claimedLive: "Получено: {n}",
   mood: { happy: "Радуется", ok: "Всё хорошо", sad: "Грустит", hungry: "Голоден" },
   activity: "Активность",
+  activityHint: "Выбери день на графике, чтобы увидеть полученные XP.",
   weekXp: "XP за 7 дней",
   vsLastWeek: "{n} % к прошлой неделе",
   noLastWeek: "На прошлой неделе без активности",
