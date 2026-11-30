@@ -203,10 +203,10 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.closeMenu : t.menu}
-        className="btn-bouncy flex min-h-11 items-center gap-1.5 bg-[var(--surface)] px-2.5 py-1.5 text-sm font-bold sm:gap-2 sm:px-3"
+        className="btn-bouncy flex min-h-11 items-center justify-center gap-1.5 bg-[var(--surface)] px-2.5 py-1.5 text-sm font-bold sm:gap-2 sm:px-3"
       >
         <span aria-hidden><SketchIcon kind={open ? "close" : "menu"} size={20} /></span>
-        <span className="hidden min-[400px]:inline">{open ? t.closeMenu : t.menu}</span>
+        <span className="hidden xl:inline">{open ? t.closeMenu : t.menu}</span>
       </button>
 
       <AnimatePresence>
@@ -282,7 +282,7 @@ export function HeaderShop({ locale, label }: { locale: Locale; label: string })
   return (
     <Link href={href} aria-label={label} aria-current={pathname === href ? "page" : undefined} className="header-shop inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 px-2 sm:px-3">
       <GroupIcon id="shop" size={20} />
-      <span className="hidden min-[360px]:inline">{label}</span>
+      <span className="hidden md:inline">{label}</span>
     </Link>
   );
 }

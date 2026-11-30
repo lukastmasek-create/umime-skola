@@ -27,6 +27,9 @@ body > .site-footer::before { content: ""; display: block; position: absolute; t
 @media (max-width: 639px) {
   .site-header-in { min-height: 62px; gap: 6px; }
   .site-header-in .site-logo img { max-height: 28px; }
+}
+/* Do šířky tabletu ukazuje přepínač jazyka jen kód jazyka, ať se hlavička vejde bez vodorovného posuvníku. */
+@media (max-width: 767px) {
   .site-header button[aria-controls="language-menu"] { padding-inline: 8px; gap: 0; }
   .site-header button[aria-controls="language-menu"] > :first-child,
   .site-header button[aria-controls="language-menu"] > :last-child { display: none; }

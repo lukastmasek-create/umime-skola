@@ -126,6 +126,15 @@
   transition-duration: 0.08s !important;
 }
 
+/* ovládací prvky vpravo v hlavičce: dotyková plocha aspoň 44 × 44 px
+   (globální pravidlo pro button nastavuje min-width: 0 mimo vrstvy Tailwindu) */
+.site-header-in > div:last-child :is(a.site-search-link, a.header-shop, a[href$="/prihlaseni"], button[aria-controls="language-menu"], button[aria-controls="mobile-menu"], button[aria-haspopup="dialog"]) {
+  min-width: 44px; min-height: 44px; justify-content: center;
+}
+
+/* viditelný fokus i u tlačítek, kterým pixelový vzhled vypíná obrys */
+.site-header.chrome-px .site-header-in :is(a, button):focus-visible { outline: 3px solid var(--accent-500) !important; outline-offset: 3px; }
+
 /* rozbalovací panely: zaoblené okno se mřížkou */
 .site-header.chrome-px :is(.nav-panel, #language-menu) {
   border: 0 !important; border-radius: 18px !important;

@@ -10,7 +10,7 @@ export function SiteLogo() {
   const full = "h-[26px] w-auto sm:h-[30px]";
   return (
     <>
-      <span className="hidden min-[460px]:inline-flex">
+      <span className="hidden lg:inline-flex">
         <Image
           src="/brand/logo.svg"
           alt="Učíme se hrou"
@@ -37,7 +37,7 @@ export function SiteLogo() {
         height={125}
         preload
         unoptimized
-        className="h-8 w-auto min-[460px]:hidden"
+        className="h-8 w-auto lg:hidden"
       />
     </>
   );

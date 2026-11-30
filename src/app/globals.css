@@ -6117,7 +6117,7 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
   /* Hlavička: tužka posuvníku se na dotykových displejích nezobrazuje a nepřekrývá Menu */
   .pencil-track { display: none; }
   .site-header-in button,
-  .site-header-in a { min-height: 40px; }
+  .site-header-in a { min-height: 44px; }
 
   /* Hero: karty kolem textu se vejdou do šířky displeje (dříve přetékaly až o 70 px) */
   .hs-flow { grid-template-columns: minmax(0, 1fr); }
