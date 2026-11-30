@@ -1,6 +1,9 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, Sequence, staticFile, interpolate, useCurrentFrame, Easing } from "remotion";
-import { C, heading, body } from "./theme";
+import { AbsoluteFill, Audio, Img, Sequence, staticFile, interpolate } from "remotion";
+import { C, heading, body, SLOW, useCurrentFrame, rawFrame } from "./theme";
+
+// Set true after dropping ElevenLabs export into public/voiceover.mp3
+const HAS_VO = false;
 import { Bg3D } from "./Bg3D";
 import { Scene, Kinetic, Letters, Card, Chip, Toast, Bar, Label, useSp } from "./ui";
 
@@ -11,7 +14,7 @@ const order = ["hook", "pitch", "klass", "assign", "results", "kids", "live", "s
 const starts: Record<string, number> = {};
 let acc = 0;
 for (const k of order) { starts[k] = acc; acc += D[k] - OV; }
-export const TOTAL = acc + OV;
+export const TOTAL = Math.round((acc + OV) * SLOW);
 
 const Center: React.FC<{ children: React.ReactNode; gap?: number; top?: number }> = ({ children, gap = 50, top = 0 }) => (
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap, paddingTop: top, paddingInline: 40 }}>{children}</AbsoluteFill>
@@ -192,18 +195,19 @@ const Outro = () => {
 const scenes: Record<(typeof order)[number], React.FC> = { hook: Hook, pitch: Pitch, klass: Klass, assign: Assign, results: Results, kids: Kids, live: Live, safe: Safe, outro: Outro };
 
 export const TeacherPromo: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = rawFrame();
   const vol = interpolate(frame, [0, 20, TOTAL - 50, TOTAL], [0, 0.8, 0.8, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, #2a2680 0%, ${C.bg} 70%)` }}>
-      <Audio src={staticFile("music.m4a")} volume={vol} loop />
+      <Audio src={staticFile("music.m4a")} volume={vol * (HAS_VO ? 0.35 : 1)} loop />
+      {HAS_VO && <Audio src={staticFile("voiceover.mp3")} />}
       <Bg3D />
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 50%, transparent 40%, rgba(5,4,25,0.55) 100%)" }} />
       <AbsoluteFill style={{ background: "rgba(13,11,46,0.28)" }} />
       {order.map((k) => {
         const S = scenes[k];
         return (
-          <Sequence key={k} from={starts[k]} durationInFrames={D[k]}>
+          <Sequence key={k} from={Math.round(starts[k] * SLOW)} durationInFrames={Math.round(D[k] * SLOW)}>
             <Scene dur={D[k]}><S /></Scene>
           </Sequence>
         );

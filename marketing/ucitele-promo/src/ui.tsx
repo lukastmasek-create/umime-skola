@@ -1,6 +1,6 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
-import { C, heading, body } from "./theme";
+import { interpolate, spring, useVideoConfig, Easing } from "remotion";
+import { C, heading, body, useCurrentFrame } from "./theme";
 
 export const useSp = (delay = 0, damping = 14, stiffness = 120) => {
   const frame = useCurrentFrame();

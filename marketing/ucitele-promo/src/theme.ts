@@ -1,4 +1,8 @@
-import { staticFile, continueRender, delayRender } from "remotion";
+import { staticFile, continueRender, delayRender, useCurrentFrame as rawFrame } from "remotion";
+/** Global slow-down: scenes see time divided by SLOW */
+export const SLOW = 1.4;
+export const useCurrentFrame = () => rawFrame() / SLOW;
+export { rawFrame };
 const faces: [string, string, string][] = [
   ["Baloo 2", "700", "f1.ttf"], ["Baloo 2", "800", "f2.ttf"], ["Onest", "500", "f3.ttf"], ["Onest", "700", "f4.ttf"],
 ];
