@@ -1,6 +1,6 @@
 # Site design reference
 
-User-approved visual direction, 2026-11-30: the homepage game lobby now follows the approved **16-bit medieval fantasy** preview: illustrated pixel scenes, stepped metal corner fittings, warm parchment, dark wooden title plaques and a working wooden action on every card. The user authorized implementation across Hry, Výzvy, Spolu and quick links. No tape. This supersedes the earlier rounded paper/sticker experiments for this section.
+User-approved visual direction, 2026-11-30: keep the generated 16-bit medieval pixel scenes, but integrate their cards with the overall website: navy panels, cream Onest labels, yellow/coral/blue/mint accents, compact spacing and raised accent-colored actions. No tape. The previous standalone parchment-and-wood treatment was replaced at the user's request.
 
 ## Established visual system
 
@@ -19,7 +19,7 @@ The site combines a dark navy arcade/forest world with warm illustrated statione
 
 Each of ten unique destinations has its own optimized scene at `public/home/lobby/<key>-scene-v1.webp`. See `docs/LOBBY_ART.md` for generation provenance. Art is decorative, text-free and separate from localized DOM text and working links. The four core games plus daily quiz, escape rooms, review, leaderboards, group play and shop all share one card component. Preserve every destination and locale prefix.
 
-Use cream parchment with dark readable body text, pixel heading font, a dark wooden title plaque, square pixel frames, metal corner fittings, and a substantial wooden link action. Each card is one accessible link with a visual action; never nest a button or link inside it. Keep description, countdown and action in normal document flow. Do not bake labels into scene images, add tape, reintroduce tiny repeated stickers, or use a single shared button for the entire section.
+Use navy panels from the homepage palette, readable cream titles and muted light descriptions, a narrow game-colored accent edge and raised colored link actions. Keep the pixel scenes crisp. Use the site's Onest body/card typography and restrained panel corners; do not turn titles into wooden plaques or descriptions into bordered parchment boxes. Each card is one accessible link with a visual action; never nest controls. Keep descriptions, countdowns and actions in normal document flow. Do not bake labels into images, add tape, reintroduce tiny repeated stickers, or use a single shared button for the section.
 
 The site's existing category and shop cards keep their established stationery treatment; this approval changes the game lobby only.
 
