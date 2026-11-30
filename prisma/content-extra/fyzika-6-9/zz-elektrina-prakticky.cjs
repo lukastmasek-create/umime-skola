@@ -1,0 +1,22 @@
+module.exports = { extra: { "fyz-elektrina": [
+  [1,"Která část jednoduchého obvodu mění elektrickou energii na světlo?","žárovka",["vypínač","spojovací vodič","baterie"],"Žárovka je spotřebič; elektrickou energii mění zejména na světlo a teplo."],
+  [1,"Jak poznáš v nákresu obvodu rozpojený vypínač?","mezi kontakty je mezera",["kontakty se dotýkají","chybí baterie","žárovka má dva vývody"],"Mezera mezi kontakty přerušuje vodivou cestu."],
+  [1,"Proč má elektrický kabel kolem kovového jádra plastový obal?","plast izoluje vodič od okolí",["plast vytváří elektrický proud","plast zvyšuje napětí zdroje","plast mění proud na světlo"],"Plastový obal brání nechtěnému dotyku vodivého kovu."],
+  [1,"Který z předmětů může v jednoduchém obvodu nahradit kus vodivého drátu?","kovová kancelářská sponka",["suché dřevo","plastové pravítko","skleněná kulička"],"Kovová sponka vede elektrický proud, zatímco uvedené nekovové předměty obvykle izolují."],
+  [2,"Dvě stejné baterie po 1,5 V zapojíš sériově se souhlasnou polaritou. Jaké bude celkové napětí?","3 V",["1,5 V","0,75 V","6 V"],"Napětí sériově zapojených zdrojů se při souhlasné polaritě sčítají: 1,5 + 1,5 = 3 V."],
+  [2,"Na rezistoru je napětí 8 V a protéká jím proud 2 A. Jaký má odpor?","4 Ω",["16 Ω","10 Ω","0,25 Ω"],"Z Ohmova zákona R = U/I = 8/2 = 4 Ω."],
+  [2,"Rezistorem 4 Ω protéká proud 0,5 A. Jaké napětí je na jeho koncích?","2 V",["8 V","4,5 V","0,125 V"],"U = R · I = 4 · 0,5 = 2 V."],
+  [2,"V sériovém obvodu prochází první žárovkou proud 0,3 A. Jaký proud prochází druhou žárovkou?","0,3 A",["0,6 A","0,15 A","0 A"],"Sériovým obvodem protéká ve všech jeho částech tentýž proud."],
+  [3,"Dva stejné rezistory po 10 Ω zapojíš sériově. Jaký bude výsledný odpor?","20 Ω",["10 Ω","5 Ω","100 Ω"],"Sériově zapojené odpory se sčítají: 10 + 10 = 20 Ω."],
+  [3,"Dva stejné rezistory po 10 Ω zapojíš paralelně. Jaký bude výsledný odpor?","5 Ω",["10 Ω","20 Ω","100 Ω"],"Dvě stejné paralelní větve mají výsledný odpor poloviční: 10/2 = 5 Ω."],
+  [3,"Do paralelních větví tečou proudy 0,2 A a 0,4 A. Jaký proud přitéká k místu rozvětvení?","0,6 A",["0,2 A","0,4 A","0,8 A"],"Proud před rozvětvením se rovná součtu proudů ve větvích: 0,2 + 0,4 = 0,6 A."],
+  [3,"Na dvou paralelně zapojených žárovkách je napětí zdroje 6 V. Jaké napětí je na každé žárovce?","6 V",["3 V","12 V","0 V"],"Obě paralelní větve jsou připojeny ke stejným svorkám zdroje, proto mají stejné napětí."],
+  [4,"Obvod má zdroj 12 V a sériově zapojené odpory 2 Ω a 4 Ω. Jaký proud jím protéká?","2 A",["6 A","3 A","8 A"],"Celkový odpor je 2 + 4 = 6 Ω a proud I = U/R = 12/6 = 2 A."],
+  [4,"Dva paralelní rezistory po 6 Ω jsou připojeny ke zdroji 12 V. Jaký je celkový proud ze zdroje?","4 A",["2 A","1 A","12 A"],"Každou větví protéká 12/6 = 2 A; zdroj dodává součet 4 A."],
+  [4,"Přístroj má výkon 60 W a běží 5 minut. Kolik elektrické energie spotřebuje?","18 000 J",["300 J","12 J","3 600 J"],"Pět minut je 300 s, takže E = P · t = 60 · 300 = 18 000 J."],
+  [4,"Spotřebič o výkonu 500 W pracuje 2 hodiny. Kolik energie spotřebuje v kWh?","1 kWh",["0,25 kWh","2,5 kWh","1000 kWh"],"500 W je 0,5 kW; E = 0,5 · 2 = 1 kWh."],
+  [5,"Dva rezistory 3 Ω a 6 Ω jsou zapojeny paralelně ke zdroji 6 V. Kolik teče rezistorem 3 Ω?","2 A",["1 A","3 A","0,5 A"],"Na každé paralelní větvi je 6 V, takže proud rezistorem 3 Ω je 6/3 = 2 A."],
+  [5,"K rezistoru 4 Ω zapojenému sériově přidáš další rezistor 4 Ω, napětí zdroje zůstane stejné. Co se stane s proudem?","klesne na polovinu",["vzroste na dvojnásobek","nezmění se","klesne na čtvrtinu"],"Celkový odpor se zdvojnásobí ze 4 na 8 Ω; při stejném napětí je proud poloviční."],
+  [5,"Na rezistoru 10 Ω je napětí 20 V. Jaký výkon se v něm přeměňuje na teplo?","40 W",["2 W","200 W","400 W"],"I = U/R = 20/10 = 2 A; P = U · I = 20 · 2 = 40 W."],
+  [5,"Při stejném napětí zvýšíš odpor spotřebiče ze 4 Ω na 12 Ω. Jak se změní proud?","klesne na třetinu",["vzroste třikrát","klesne na polovinu","nezmění se"],"Podle I = U/R je proud nepřímo úměrný odporu; trojnásobný odpor dává třetinový proud."]
+] } };

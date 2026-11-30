@@ -1,0 +1,26 @@
+module.exports = {
+  extra: {
+    "cj-vedlejsi-vety": [
+      [1, "V souvětí „Zastavili jsme se, protože nás bolely nohy.“ která část vysvětluje důvod zastavení?", "protože nás bolely nohy", ["Zastavili jsme se", "nás bolely nohy, zastavili", "Zastavili jsme se, protože"], "Vedlejší věta uvozená protože vyjadřuje příčinu zastavení."],
+      [1, "Ve větě „Až zazvoní budík, vstanu.“ co určuje vedlejší věta?", "čas vstávání", ["místo vstávání", "příčinu zvonění", "účel vstávání"], "Až zazvoní budík říká, kdy vstanu."],
+      [1, "Která část souvětí „Zůstanu doma, jestli bude mrznout.“ vyjadřuje podmínku?", "jestli bude mrznout", ["Zůstanu doma", "doma, jestli", "bude mrznout doma"], "Vedlejší věta s jestli určuje podmínku, za níž zůstanu doma."],
+      [1, "V souvětí „Viděl jsem film, který mi doporučila sestra.“ k čemu se vztahuje slovo „který“?", "k filmu", ["k sestře", "ke slovu viděl", "ke mně"], "Vztažné zájmeno který odkazuje k podstatnému jménu film."],
+      [2, "Jaký druh vedlejší věty obsahuje „Šeptal, aby nevzbudil dítě.“?", "účelovou", ["příčinnou", "časovou", "přípustkovou"], "Aby nevzbudil dítě vyjadřuje účel šeptání."],
+      [2, "Která otázka pomůže určit vedlejší větu ve větě „Nevěděl, kde nechal klíče.“?", "Co nevěděl?", ["Kdy nevěděl?", "Proč nevěděl?", "Za jaké podmínky nevěděl?"], "Vedlejší věta kde nechal klíče doplňuje předmět slovesa nevěděl."],
+      [2, "Ve větě „Přestože foukal vítr, loď vyplula.“ jaký vztah vyjadřuje první věta?", "přípustku", ["podmínku", "účel", "místo"], "Přestože uvádí okolnost, která vyplutí nezabránila."],
+      [2, "Jakou větu rozvíjí „který rostl za domem“ v souvětí „Pokáceli strom, který rostl za domem.“?", "řídící větu „Pokáceli strom“", ["větu „za domem“", "další vedlejší větu", "žádnou větu"], "Přívlastková věta blíže určuje strom v řídící větě."],
+      [3, "Která úprava správně spojí věty „Pršelo. Výlet se konal.“ přípustkovým vztahem?", "Ačkoli pršelo, výlet se konal.", ["Protože pršelo, výlet se konal.", "Aby pršelo, výlet se konal.", "Když výlet pršelo, konal se."], "Ačkoli vyjadřuje, že výlet proběhl navzdory dešti."],
+      [3, "Ve větě „Řekl mi, že se vrátí, až skončí trénink.“ která vedlejší věta vyjadřuje čas?", "až skončí trénink", ["že se vrátí", "Řekl mi", "mi, že se vrátí"], "Až skončí trénink udává dobu návratu."],
+      [3, "Která vedlejší věta v souvětí „Kdo přijde první, dostane místo u okna.“ zastupuje podmět?", "Kdo přijde první", ["dostane místo", "u okna", "první, dostane"], "Na otázku Kdo dostane místo? odpovídá celá vedlejší věta Kdo přijde první."],
+      [3, "Který přepis zachová příčinu v souvětí „Vlak měl zpoždění, neboť se porouchala výhybka.“?", "Vlak měl zpoždění, protože se porouchala výhybka.", ["Vlak měl zpoždění, aby se porouchala výhybka.", "Vlak měl zpoždění, přestože se porouchala výhybka.", "Vlak měl zpoždění, jestliže se porouchala výhybka."], "Protože zavádí vedlejší větu příčinnou; neboť původně spojuje dvě hlavní věty v poměru příčinném."],
+      [4, "V souvětí „Kniha, kterou sis půjčil, leží na stole.“ proč jsou dvě čárky?", "Vedlejší věta je vložena dovnitř věty hlavní.", ["Jsou tu tři hlavní věty.", "Čárka se píše kolem každého slovesa.", "Slovo kniha vyžaduje čárku před sebou."], "Vložená přívlastková věta kterou sis půjčil je oddělena z obou stran."],
+      [4, "Která část souvětí „Tam, kde končí stezka, začíná les.“ je větou hlavní?", "Tam začíná les.", ["kde končí stezka", "Tam, kde končí stezka", "končí stezka, začíná"], "Po vynechání vložené vedlejší věty místní zůstane hlavní věta Tam začíná les."],
+      [4, "Ve větě „Mám radost, že jsi uspěl.“ jakou otázkou určíme vedlejší větu?", "Z čeho mám radost?", ["Kde mám radost?", "Kdy mám radost?", "Za jakým účelem mám radost?"], "Vedlejší věta doplňuje jméno radost: radost z čeho?"],
+      [4, "Které souvětí obsahuje vedlejší větu měrovou?", "Byl tak unavený, že usnul v tramvaji.", ["Usnul, protože byl unavený.", "Usnul, když nastoupil do tramvaje.", "Usnul, ačkoli seděl v tramvaji."], "Spojení tak unavený, že usnul vyjadřuje míru únavy a její následek."],
+      [5, "Urči vztah vět v souvětí „Kdybych věděl, že čekáš, přišel bych dříve.“", "Podmínková věta obsahuje vloženou předmětnou větu.", ["Dvě hlavní věty jsou spojeny slučovacím poměrem.", "Předmětná věta rozvíjí slovo dříve.", "Časová věta obsahuje vloženou přípustkovou větu."], "Kdybych věděl je podmínková; co bych věděl? že čekáš je předmětná."],
+      [5, "V souvětí „Ať se snažil sebevíc, závod nedokončil.“ jaký druh je první věta?", "přípustková", ["účelová", "podmínková", "příčinná"], "Navzdory velké snaze závod nedokončil, proto jde o přípustku."],
+      [5, "Která možnost zachová význam souvětí „Než odejdeš, zavři okno.“?", "Zavři okno před svým odchodem.", ["Zavři okno až po svém odchodu.", "Zavři okno, pokud se vrátíš.", "Zavři okno, protože odcházíš."], "Vedlejší věta s než určuje, že zavření okna má předcházet odchodu."],
+      [5, "Ve větě „Jakmile zjistila, co se stalo, zavolala pomoc.“ jaký je vztah obou vedlejších vět?", "Předmětná věta rozvíjí časovou větu.", ["Časová věta rozvíjí předmětnou větu.", "Obě vedlejší věty rozvíjejí pouze slovo pomoc.", "Jde o dvě souřadné hlavní věty."], "Jakmile zjistila je časová věta; co zjistila? co se stalo je věta předmětná."],
+    ],
+  },
+};
