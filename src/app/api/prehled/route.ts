@@ -20,26 +20,22 @@ export async function GET() {
   const since = new Date(today.getTime() - 13 * DAY_MS);
 
   try {
-    const user = await prisma.user.findUnique({ where: { id: userId }, select: { points: true } });
-    const points = user?.points ?? 0;
-    const [ahead, players, idleRows, events, memberships, duels] = await Promise.all([
-      prisma.user.count({ where: { points: { gt: points } } }).catch(() => null),
-      prisma.user.count().catch(() => null),
-      prisma.idleState.findMany({ where: { userId, game: { in: ["mazlicci", "cards"] } } }).catch(() => []),
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { points: true } }).catch(() => null);
+    const [ahead, idleRows, events, memberships] = await Promise.all([
+      user ? prisma.user.count({ where: { points: { gt: user.points } } }).catch(() => null) : null,
+      prisma.idleState.findMany({ where: { userId, game: { in: ["mazlicci", "cards"] } } }).catch(() => null),
       prisma.xpEvent
         .findMany({ where: { userId, createdAt: { gte: since }, source: { in: SOURCES } }, select: { amount: true, createdAt: true } })
         .catch(() => null),
       prisma.groupMember
         .findMany({ where: { userId }, select: { group: { select: { members: { select: { userId: true } } } } } })
         .catch(() => null),
-      prisma.duel
-        .count({ where: { OR: [{ challengerId: userId }, { opponentId: userId }], status: { in: ["pending", "active"] } } })
-        .catch(() => null),
     ]);
-    const idle = (game: string) => idleRows.find((r) => r.game === game)?.data;
+    const idle = (game: string) => idleRows?.find((r) => r.game === game)?.data;
 
     let pet: { owned: number; species: string; name: string; level: number; percent: number; mood: string } | null = null;
     try {
+      if (!idleRows) throw new Error("idle unavailable");
       const ps = normalizePets(idle("mazlicci"), now);
       const active = ps.active ? ps.pets[ps.active] : undefined;
       if (ps.active && active) {
@@ -52,6 +48,7 @@ export async function GET() {
 
     let cards: { unique: number; total: number } | null = null;
     try {
+      if (!idleRows) throw new Error("idle unavailable");
       cards = { unique: uniqueCardCount(normalizeCards(idle("cards")).owned), total: CARDS.length };
     } catch {}
 
@@ -66,17 +63,16 @@ export async function GET() {
       });
     }
 
-    let friends: { groups: number; people: number; duels: number } | null = null;
+    let friends: { groups: number; people: number } | null = null;
     if (memberships) {
       const people = new Set<string>();
       for (const m of memberships) for (const x of m.group.members) if (x.userId !== userId) people.add(x.userId);
-      friends = { groups: memberships.length, people: people.size, duels: duels ?? 0 };
+      friends = { groups: memberships.length, people: people.size };
     }
 
     return NextResponse.json({
       loggedIn: true,
       rank: ahead === null ? null : ahead + 1,
-      players,
       pet,
       cards,
       days,

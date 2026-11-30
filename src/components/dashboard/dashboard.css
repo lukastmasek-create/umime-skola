@@ -284,7 +284,7 @@
 .dash-profile-name { margin: 0; color: var(--d-cream); font: 800 1.25rem/1.2 var(--font-body), sans-serif; overflow-wrap: anywhere; }
 .dash-profile-level { margin: 0; color: var(--d-text); font-size: .9rem; font-weight: 600; }
 .dash-profile-xp { margin: 0; color: var(--d-muted); font-size: .8125rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-.dash-icon-btn { align-self: flex-start; display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--d-line); border-radius: 9px; background: #15203f; }
+.dash-icon-btn { align-self: flex-start; display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid #6a81a8; border-radius: 9px; background: #15203f; }
 .dash-icon-btn:hover { border-color: var(--d-gold); }
 
 /* stats */

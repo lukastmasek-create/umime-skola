@@ -28,11 +28,10 @@ type DailyLabels = {
 };
 type Extra = {
   rank: number | null;
-  players: number | null;
   pet: { owned: number; species: string; name: string; level: number; percent: number; mood: string } | null;
   cards: { unique: number; total: number } | null;
   days: { day: string; xp: number }[] | null;
-  friends: { groups: number; people: number; duels: number } | null;
+  friends: { groups: number; people: number } | null;
 };
 type Load<T> = "loading" | "error" | T;
 
@@ -106,7 +105,9 @@ export function DashboardView({
 
   const s = typeof snap === "object" ? snap : null;
   const x = typeof extra === "object" ? extra : null;
-  const me = account && account.loggedIn ? account : null;
+  // Při výpadku databáze vrací profil náhradní nuly (degraded); ty se jako skutečné údaje neukazují.
+  const me = account && account.loggedIn && !account.degraded ? account : null;
+  const displayName = account && account.loggedIn ? account.name : null;
   const achievementsDone = s ? s.achievements.filter((a) => a.done).length : null;
 
   // Údaje na kartách destinací: jen skutečná data, jinak nic.
@@ -122,11 +123,11 @@ export function DashboardView({
     <div className="dash">
       <DashSidebar t={t} hrefs={hrefs} customizeHref={`${p}/nastaveni`} />
       <div className="dash-main">
-        <h1 className="sr-only">{t.title}</h1>
-        <Hero t={t} locale={locale} me={me} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
+        <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
 
         <div className={`dash-layout${guest ? " dash-layout--guest" : ""}`}>
           <div className="dash-primary">
+            <h2 className="sr-only">{t.destinations}</h2>
             <ul className="dash-cards">
               <BigCard
                 tone="courses"
@@ -166,8 +167,8 @@ export function DashboardView({
 
           {!guest && (
             <div className="dash-aside">
-              <ProfilePanel t={t} locale={locale} me={me} href={`${p}/profil`} />
-              <ProgressPanel t={t} locale={locale} me={me} snap={s} extra={x} loading={!account || snap === "loading"} />
+              <ProfilePanel t={t} locale={locale} me={me} degraded={!!account && account.loggedIn && !!account.degraded} href={`${p}/profil`} />
+              <ProgressPanel t={t} locale={locale} me={me} snap={s} extra={x} loading={!account || snap === "loading" || extra === "loading"} />
               <RecommendPanel t={t} snap={s} extra={x} hrefs={hrefs} p={p} loading={!account || snap === "loading"} />
               <ActivityPanel t={t} locale={locale} extra={extra} />
               <PetPanel t={t} extra={extra} href={hrefs.pets} />
@@ -185,6 +186,8 @@ function Hero({
   t,
   locale,
   me,
+  name: fullName,
+  ready,
   guest,
   snap,
   achievementsDone,
@@ -193,25 +196,36 @@ function Hero({
   t: DashboardText;
   locale: Locale;
   me: Extract<NonNullable<ReturnType<typeof useAccount>[0]>, { loggedIn: true }> | null;
+  name: string | null;
+  ready: boolean;
   guest: boolean;
   snap: Snapshot | null;
   achievementsDone: number | null;
   auth: { login: string; register: string };
 }) {
-  const name = me?.name?.trim().split(/\s+/)[0];
+  const name = fullName?.trim().split(/\s+/)[0];
   return (
-    <section className="dash-hero" aria-labelledby="dash-hero-title">
+    <section className="dash-hero" aria-label={t.title}>
       <DashHeroScene />
       <div className="dash-hero-copy">
-        <p id="dash-hero-title" className="dash-hero-title">
-          {me ? (name ? fill(t.welcome, name) : t.welcomeGuest) : guest ? t.welcomeGuest : <span className="dash-skel dash-skel--title" />}
-        </p>
+        <h1 className="dash-hero-title">
+          {!ready ? (
+            <>
+              <span className="sr-only">{t.title}</span>
+              <span className="dash-skel dash-skel--title" aria-hidden />
+            </>
+          ) : name && !guest ? (
+            fill(t.welcome, name)
+          ) : (
+            t.welcomeGuest
+          )}
+        </h1>
         <p className="dash-hero-sub">{guest ? t.subtitleGuest : t.subtitle}</p>
         {me && (
           <ul className="dash-chips">
             <li>
               <DashSprite kind="flame" size={20} />
-              {snap ? fill(t.streakChip, snap.streak.current) : <span className="dash-skel dash-skel--chip" />}
+              {snap ? (snap.streak.current > 0 ? fill(t.streakChip, snap.streak.current) : t.streakNone) : <span className="dash-skel dash-skel--chip" />}
             </li>
             <li>
               <DashSprite kind="crown" size={20} />
@@ -336,13 +350,13 @@ function SmallCard({ tone, href, title, desc, stat, open }: { tone: DashNavKey; 
 
 /* ------------------------------------------------------------------ panels */
 
-function Panel({ icon, title, extra, children, className = "", tone }: { icon: DashSpriteKind; title: string; extra?: ReactNode; children: ReactNode; className?: string; tone?: string }) {
+function Panel({ icon, title, extra, children, className = "", tone, doneLabel }: { icon: DashSpriteKind; title: string; extra?: ReactNode; children: ReactNode; className?: string; tone?: string; doneLabel?: string }) {
   return (
     <section className={`dash-panel ${className}`} data-tone={tone}>
       <header className="dash-panel-head">
         <DashSprite kind={icon} size={26} />
         <h2>{title}</h2>
-        {extra !== undefined && <span className="dash-panel-extra">{extra}</span>}
+        {extra !== undefined && <span className="dash-panel-extra">{extra}<span className="sr-only"> {doneLabel}</span></span>}
       </header>
       {children}
     </section>
@@ -352,24 +366,29 @@ function Panel({ icon, title, extra, children, className = "", tone }: { icon: D
 function PanelState({ state, t, rows = 3 }: { state: "loading" | "error"; t: DashboardText; rows?: number }) {
   if (state === "error") return <p className="dash-muted">{t.error}</p>;
   return (
-    <div className="dash-skel-list" aria-busy="true" aria-label={t.loading}>
+    <div className="dash-skel-list" role="status" aria-busy="true">
+      <span className="sr-only">{t.loading}</span>
       {Array.from({ length: rows }, (_, i) => (
-        <span key={i} className="dash-skel dash-skel--row" />
+        <span key={i} className="dash-skel dash-skel--row" aria-hidden />
       ))}
     </div>
   );
 }
 
-function Bar({ value, max, tone, label }: { value: number; max: number; tone?: string; label?: string }) {
-  const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+function Bar({ value, max, tone, label, valueText }: { value: number; max: number; tone?: string; label?: string; valueText?: string }) {
+  // Maximální úroveň může mít max 0: pak je pruh plný.
+  const safeMax = max > 0 ? max : 1;
+  const now = max > 0 ? Math.min(Math.max(0, value), max) : 1;
+  const pct = (now / safeMax) * 100;
   return (
     <span
       className="dash-bar"
       data-tone={tone}
       role="progressbar"
       aria-valuemin={0}
-      aria-valuemax={max}
-      aria-valuenow={Math.min(value, max)}
+      aria-valuemax={safeMax}
+      aria-valuenow={now}
+      aria-valuetext={valueText}
       aria-label={label}
     >
       <span style={{ width: `${pct}%` }} />
@@ -378,9 +397,10 @@ function Bar({ value, max, tone, label }: { value: number; max: number; tone?: s
 }
 
 // Vyzvednutí odměny přes stávající /api/denni-vyzvy (stejně jako v profilu).
-function useClaim(onSnap: (s: Snapshot) => void) {
+function useClaim(onSnap: (s: Snapshot) => void, t: DashboardText) {
   const [busy, setBusy] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [live, setLive] = useState("");
   async function claim(id: string) {
     if (busy) return;
     setBusy(id);
@@ -390,6 +410,7 @@ function useClaim(onSnap: (s: Snapshot) => void) {
       const data = await res.json();
       if (!res.ok || data.error) throw new Error("claim");
       onSnap(data as Snapshot);
+      setLive(fill(t.claimedLive, `+${data.gained ?? 0} XP`));
       notifyAccountChanged();
     } catch {
       setFailed(true);
@@ -397,7 +418,7 @@ function useClaim(onSnap: (s: Snapshot) => void) {
       setBusy(null);
     }
   }
-  return { busy, failed, claim };
+  return { busy, failed, live, claim };
 }
 
 function TaskRow({
@@ -466,10 +487,10 @@ function TaskRow({
 }
 
 function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot) => void; href: string }) {
-  const { busy, failed, claim } = useClaim(onSnap);
+  const { busy, failed, live, claim } = useClaim(onSnap, t);
   const s = typeof snap === "object" ? snap : null;
   return (
-    <Panel icon="scroll" title={t.dailyTasks} tone="gold" extra={s ? `${s.quests.filter((q) => q.done).length}/${s.quests.length}` : undefined}>
+    <Panel icon="scroll" title={t.dailyTasks} tone="gold" doneLabel={t.done} extra={s ? `${s.quests.filter((q) => q.done).length}/${s.quests.length}` : undefined}>
       {s ? (
         <ul className="dash-tasks">
           {s.quests.map((q) => (
@@ -494,6 +515,7 @@ function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText
         <PanelState state={snap === "error" ? "error" : "loading"} t={t} rows={4} />
       )}
       {failed && <p className="dash-error" role="alert">{t.claimFailed}</p>}
+      <p className="sr-only" role="status">{live}</p>
       <Link href={href} className="dash-panel-link">
         {t.allTasks} <DashSprite kind="arrow" size={12} />
       </Link>
@@ -502,10 +524,10 @@ function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText
 }
 
 function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot) => void; href: string }) {
-  const { busy, failed, claim } = useClaim(onSnap);
+  const { busy, failed, live, claim } = useClaim(onSnap, t);
   const s = typeof snap === "object" ? snap : null;
   return (
-    <Panel icon="target" title={t.weeklyGoals} tone="coral" extra={s ? `${s.weekly.filter((q) => q.done).length}/${s.weekly.length}` : undefined}>
+    <Panel icon="target" title={t.weeklyGoals} tone="coral" doneLabel={t.done} extra={s ? `${s.weekly.filter((q) => q.done).length}/${s.weekly.length}` : undefined}>
       {s ? (
         <ul className="dash-tasks dash-tasks--weekly">
           {s.weekly.map((q) => (
@@ -531,6 +553,7 @@ function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardTex
         <PanelState state={snap === "error" ? "error" : "loading"} t={t} rows={4} />
       )}
       {failed && <p className="dash-error" role="alert">{t.claimFailed}</p>}
+      <p className="sr-only" role="status">{live}</p>
       <Link href={href} className="dash-panel-link">
         {t.allTasks} <DashSprite kind="arrow" size={12} />
       </Link>
@@ -558,7 +581,7 @@ function PetPanel({ t, extra, href }: { t: DashboardText; extra: Load<Extra>; hr
           </span>
           <span className="dash-pet-bar">
             <DashSprite kind="heart" size={18} />
-            <Bar value={pet.percent} max={100} tone="pink" label={fill(t.petLevel, pet.level)} />
+            <Bar value={pet.percent} max={100} tone="pink" label={t.petGrowth} valueText={`${pet.percent} %`} />
           </span>
         </Link>
       ) : (
@@ -577,7 +600,7 @@ function PetPanel({ t, extra, href }: { t: DashboardText; extra: Load<Extra>; hr
 
 type Me = Extract<NonNullable<ReturnType<typeof useAccount>[0]>, { loggedIn: true }> | null;
 
-function ProfilePanel({ t, locale, me, href }: { t: DashboardText; locale: Locale; me: Me; href: string }) {
+function ProfilePanel({ t, locale, me, degraded, href }: { t: DashboardText; locale: Locale; me: Me; degraded: boolean; href: string }) {
   return (
     <section className="dash-panel dash-profile" data-tone="gold" aria-label={me?.name ?? t.editProfile}>
       {me ? (
@@ -588,18 +611,17 @@ function ProfilePanel({ t, locale, me, href }: { t: DashboardText; locale: Local
           <div className="dash-profile-main">
             <p className="dash-profile-name">{me.name ?? "—"}</p>
             <p className="dash-profile-level">{fill(t.level, me.level)}</p>
-            <Bar value={me.intoLevel} max={me.neededForNext} tone="gold" label={fill(t.level, me.level)} />
+            <Bar value={me.intoLevel} max={me.neededForNext} tone="gold" label={fill(t.level, me.level)} valueText={fillAB(t.xpOf, nf(locale, me.intoLevel), nf(locale, me.neededForNext))} />
             <p className="dash-profile-xp">{fillAB(t.xpOf, nf(locale, me.intoLevel), nf(locale, me.neededForNext))}</p>
           </div>
           <Link href={href} className="dash-icon-btn" aria-label={t.editProfile} title={t.editProfile}>
             <DashSprite kind="scroll" size={20} />
           </Link>
         </>
+      ) : degraded ? (
+        <p className="dash-muted">{t.error}</p>
       ) : (
-        <div className="dash-skel-list" aria-busy="true" aria-label={t.loading}>
-          <span className="dash-skel dash-skel--row" />
-          <span className="dash-skel dash-skel--row" />
-        </div>
+        <PanelState state="loading" t={t} rows={2} />
       )}
     </section>
   );
@@ -612,7 +634,7 @@ function ProgressPanel({ t, locale, me, snap, extra, loading }: { t: DashboardTe
   if (snap) items.push({ icon: "flame", value: nf(locale, snap.streak.current), label: t.progressStats.streak, tone: "coral" });
   if (snap) items.push({ icon: "star", value: `${snap.achievements.filter((a) => a.done).length}/${snap.achievements.length}`, label: t.progressStats.achievements, tone: "gold" });
   if (snap) items.push({ icon: "trophy", value: nf(locale, snap.streak.best), label: t.progressStats.best, tone: "violet" });
-  if (extra?.rank) items.push({ icon: "chart", value: `${nf(locale, extra.rank)}.`, label: t.progressStats.rank, tone: "mint" });
+  if (extra?.rank) items.push({ icon: "chart", value: fill(t.rankValue, nf(locale, extra.rank)), label: t.progressStats.rank, tone: "mint" });
   return (
     <Panel icon="chart" title={t.progress} tone="violet">
       {items.length === 0 ? (
@@ -694,7 +716,8 @@ function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale;
           {week.map((d) => {
             const label = fmt.format(new Date(`${d.day}T12:00:00Z`));
             return (
-              <li key={d.day} aria-label={fillAB(t.chartLabel, label, d.xp)}>
+              <li key={d.day}>
+                <span className="sr-only">{fillAB(t.chartLabel, label, nf(locale, d.xp))}</span>
                 <span className="dash-chart-col">
                   <span style={{ height: `${Math.max(d.xp > 0 ? 8 : 3, (d.xp / max) * 100)}%` }} data-empty={d.xp === 0 || undefined} />
                 </span>

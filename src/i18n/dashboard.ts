@@ -77,7 +77,13 @@ export type DashboardText = {
   petLevel: string; // {n}
   petNone: string;
   petAdopt: string;
-  petOpen: string;
+  petGrowth: string;
+  destinations: string;
+  done: string;
+  rankValue: string; // {n}
+  streakNone: string;
+  menuLink: string;
+  claimedLive: string; // {n}
   mood: { happy: string; ok: string; sad: string; hungry: string };
   activity: string;
   weekXp: string;
@@ -165,7 +171,13 @@ const cs: DashboardText = {
   petLevel: "Úroveň {n}",
   petNone: "Zatím nemáš mazlíčka. Adoptuj si kamaráda, který roste s tvým učením.",
   petAdopt: "Adoptovat",
-  petOpen: "Otevřít mazlíčky",
+  petGrowth: "Růst mazlíčka",
+  destinations: "Kam dál",
+  done: "splněno",
+  rankValue: "{n}.",
+  streakNone: "Začni sérii",
+  menuLink: "Můj přehled",
+  claimedLive: "Vyzvednuto: {n}",
   mood: { happy: "Má radost", ok: "Je v pohodě", sad: "Je smutný", hungry: "Má hlad" },
   activity: "Aktivita",
   weekXp: "XP za 7 dní",
@@ -253,7 +265,13 @@ const en: DashboardText = {
   petLevel: "Level {n}",
   petNone: "No pet yet. Adopt a buddy that grows as you learn.",
   petAdopt: "Adopt",
-  petOpen: "Open pets",
+  petGrowth: "Pet growth",
+  destinations: "Where to go",
+  done: "done",
+  rankValue: "#{n}",
+  streakNone: "Start a streak",
+  menuLink: "My dashboard",
+  claimedLive: "Claimed: {n}",
   mood: { happy: "Happy", ok: "Doing fine", sad: "Feeling sad", hungry: "Hungry" },
   activity: "Activity",
   weekXp: "XP in 7 days",
@@ -341,7 +359,13 @@ const de: DashboardText = {
   petLevel: "Stufe {n}",
   petNone: "Noch kein Haustier. Adoptiere einen Freund, der mit deinem Lernen wächst.",
   petAdopt: "Adoptieren",
-  petOpen: "Haustiere öffnen",
+  petGrowth: "Wachstum",
+  destinations: "Wohin als Nächstes",
+  done: "erledigt",
+  rankValue: "{n}.",
+  streakNone: "Starte eine Serie",
+  menuLink: "Meine Übersicht",
+  claimedLive: "Abgeholt: {n}",
   mood: { happy: "Fröhlich", ok: "Zufrieden", sad: "Traurig", hungry: "Hungrig" },
   activity: "Aktivität",
   weekXp: "XP in 7 Tagen",
@@ -428,7 +452,13 @@ const ru: DashboardText = {
   petLevel: "Уровень {n}",
   petNone: "Пока нет питомца. Заведи друга, который растёт вместе с твоей учёбой.",
   petAdopt: "Завести",
-  petOpen: "Открыть питомцев",
+  petGrowth: "Рост питомца",
+  destinations: "Куда дальше",
+  done: "выполнено",
+  rankValue: "{n}",
+  streakNone: "Начни серию",
+  menuLink: "Мой обзор",
+  claimedLive: "Получено: {n}",
   mood: { happy: "Радуется", ok: "Всё хорошо", sad: "Грустит", hungry: "Голоден" },
   activity: "Активность",
   weekXp: "XP за 7 дней",

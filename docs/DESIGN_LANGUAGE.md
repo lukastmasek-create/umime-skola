@@ -38,4 +38,5 @@ Before changing design, inspect the current components and cascade; globals.css 
 - Scope: Přehled, Kurzy, Hry, Žebříčky, Mazlíčci, Inventář, Úspěchy, Přátelé, Obchod. Laboratoř, 3D encyklopedie, Mapa světa and Simulace are intentionally absent from the dashboard only.
 - Art: `DashHeroScene` (hand-drawn SVG pixel night scene, calm dark left side for the welcome text) and `DashSprites` (16×16 pixel stickers with an automatic ink outline). Destination cards reuse `public/home/lobby/*-scene-v1.webp`.
 - Cards: Kurzy and Hry are large, with sibling quick links (never nested in the card link). Six smaller destination cards fill 2/3/6 columns depending on container width so no grid cell stays empty.
+- Theme: like the game lobby, the dashboard is an illustrated night scene with a fixed navy palette in both light and dark themes; it still honours font-size and motion settings.
 - Data: only real values from `/api/profil?summary=1`, `/api/denni-vyzvy` and `/api/prehled`. Missing data shows nothing or an honest empty state, never placeholder numbers.
