@@ -31,52 +31,6 @@ function useUntilMidnight() {
   return t;
 }
 
-// Ostrůvek, který plynule střídá stavy: značka, časovač do konce dne, podíl dne.
-function Island({ left, endsIn, promo, reduced }: { left: string; endsIn: string; promo: string; reduced: boolean }) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduced) return;
-    const id = setInterval(() => setI((x) => (x + 1) % 3), 4000);
-    return () => clearInterval(id);
-  }, [reduced]);
-  const pct = (() => {
-    if (!left) return 0;
-    const [h, m, sec] = left.split(":").map(Number);
-    return Math.round(100 - ((h * 3600 + m * 60 + sec) / 86400) * 100);
-  })();
-  return (
-    <motion.div layout={!reduced} transition={{ type: "spring", stiffness: 360, damping: 32 }} className="lobby-island" data-s={i} aria-live="off">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={i}
-          initial={reduced ? false : { opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? undefined : { opacity: 0, y: -5 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2"
-        >
-          {i === 0 && <span>⚡ Umíme</span>}
-          {i === 1 && (
-            <span>
-              <i className="lobby-live" /> {endsIn} <b>{left || "--:--:--"}</b>
-            </span>
-          )}
-          {i === 2 && (
-            <>
-              <span>
-                <i className="lobby-live" /> <b>{promo}</b>
-              </span>
-              <span className="lobby-bar">
-                <i style={{ width: `${pct}%` }} />
-              </span>
-            </>
-          )}
-        </motion.span>
-      </AnimatePresence>
-    </motion.div>
-  );
-}
-
 export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
   const left = useUntilMidnight();
@@ -125,9 +79,6 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
             <h2 id="lobby-title" className="text-2xl font-bold tracking-tight sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
               {t.title}
             </h2>
-          </div>
-          <div className="hidden md:block">
-            <Island left={left} endsIn={t.endsIn} promo={t.promoTitle} reduced={Boolean(reduced)} />
           </div>
           <div role="tablist" aria-label={t.title} className="lobby-tabs">
             {tabs.map(([k, label, TabIcon]) => (
@@ -187,7 +138,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
                   transition={{ duration: 0.28, delay: reduced ? 0 : i * 0.045, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <Link href={c.href} className={`lobby-card bg-gradient-to-br ${c.grad}`}>
-                    <Icon name={c.icon} size={84} className="lobby-emoji" />
+                    <Icon name={c.icon} size={64} className="lobby-emoji" />
                     <span className="lobby-play" aria-hidden>
                       <Play className="h-4 w-4" />
                     </span>
