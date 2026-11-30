@@ -14,3 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Merge completed changes into `main` after appropriate validation; do not stop at an unmerged pull request or ask for merge permission again unless a new decision is genuinely required.
 - Keep each change easy to reverse: use identifiable commits and pull requests, record the resulting merge commit SHA, and prepare to revert the change if requested.
 - Reverse changes with a new revert commit rather than rewriting `main` history.
+
+## Visual consistency
+
+Read `docs/DESIGN_LANGUAGE.md` before visual changes. It records the user's reference card style and the site's shared design conventions. Prefer existing components and illustrations, and update that reference when the user changes the direction.
