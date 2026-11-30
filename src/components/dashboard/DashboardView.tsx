@@ -518,7 +518,7 @@ function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText
       )}
       {failed && <p className="dash-error" role="alert">{t.claimFailed}</p>}
       <p className="sr-only" role="status">{live}</p>
-      <Link href={href} className="dash-panel-link">
+      <Link href={href} className="dash-panel-link dash-panel-target">
         {t.allTasks} <DashSprite kind="arrow" size={12} />
       </Link>
     </Panel>
@@ -556,7 +556,7 @@ function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardTex
       )}
       {failed && <p className="dash-error" role="alert">{t.claimFailed}</p>}
       <p className="sr-only" role="status">{live}</p>
-      <Link href={href} className="dash-panel-link">
+      <Link href={href} className="dash-panel-link dash-panel-target">
         {t.allTasks} <DashSprite kind="arrow" size={12} />
       </Link>
     </Panel>
@@ -571,7 +571,7 @@ function PetPanel({ t, extra, href }: { t: DashboardText; extra: Load<Extra>; hr
       {typeof extra !== "object" ? (
         <PanelState state={extra} t={t} rows={3} />
       ) : pet && pet.species ? (
-        <Link href={href} className="dash-pet-link">
+        <Link href={href} className="dash-pet-link dash-panel-target">
           <span className="dash-pet-stage">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/pets/${pet.species}-${mood ?? "ok"}.webp`} alt="" width={112} height={112} loading="lazy" />
@@ -591,7 +591,7 @@ function PetPanel({ t, extra, href }: { t: DashboardText; extra: Load<Extra>; hr
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/home/lobby/pets-scene-v1.webp" alt="" width={384} height={256} loading="lazy" />
           <p>{t.petNone}</p>
-          <Link href={href} className="dash-btn dash-btn--mint">
+          <Link href={href} className="dash-btn dash-btn--mint dash-panel-target">
             {t.petAdopt}
           </Link>
         </div>
@@ -616,7 +616,7 @@ function ProfilePanel({ t, locale, me, degraded, href }: { t: DashboardText; loc
             <Bar value={me.intoLevel} max={me.neededForNext} tone="gold" label={fill(t.level, me.level)} valueText={fillAB(t.xpOf, nf(locale, me.intoLevel), nf(locale, me.neededForNext))} />
             <p className="dash-profile-xp">{fillAB(t.xpOf, nf(locale, me.intoLevel), nf(locale, me.neededForNext))}</p>
           </div>
-          <Link href={href} className="dash-icon-btn" aria-label={t.editProfile} title={t.editProfile}>
+          <Link href={href} className="dash-icon-btn dash-panel-target" aria-label={t.editProfile} title={t.editProfile}>
             <DashSprite kind="scroll" size={20} />
           </Link>
         </>
@@ -759,7 +759,7 @@ function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale;
           )}
         </div>
       </div>
-      <Link href={`/${locale}/profil#ukoly`} className="dash-panel-link">
+      <Link href={`/${locale}/profil#ukoly`} className="dash-panel-link dash-panel-target">
         {t.allTasks} <DashSprite kind="arrow" size={12} />
       </Link>
     </Panel>

@@ -4,7 +4,13 @@ const account = { loggedIn: true, name: "Testovací hráč", avatar: "fox", titl
 const snapshot = {
   streak: { current: 3, best: 7, doneToday: true, atRisk: false },
   pet: null, cityCoins: 0, reviewDue: 0, todayXp: 33, weekKey: "2026-11-30",
-  quests: [], milestones: [], achievements: [],
+  quests: [
+    { id: "learn", target: 30, bonusXp: 15, progress: 30, done: true, claimed: false },
+    { id: "test", target: 1, bonusXp: 10, progress: 0, done: false, claimed: false },
+    { id: "escape", target: 1, bonusXp: 20, progress: 0, done: false, claimed: false },
+    { id: "idle", target: 1, bonusXp: 5, progress: 0, done: false, claimed: false },
+  ],
+  milestones: [], achievements: [],
   weekly: [
     { id: "xp", target: 150, bonusXp: 40, progress: 83, done: false, claimed: false },
     { id: "days", target: 5, bonusXp: 50, progress: 5, done: true, claimed: false },
@@ -13,9 +19,10 @@ const snapshot = {
   ],
 };
 
-for (const width of [390, 1440]) {
+for (const width of [390, 1440, 1920]) {
   test(`signed-in overview details work at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.route("**/api/profil?summary=1", r => r.fulfill({ json: account }));
     await page.route("**/api/prehled", r => r.fulfill({ json: {
       rank: 10, pet: null, cards: { unique: 1, total: 16 }, friends: { groups: 0, people: 0 },
@@ -49,16 +56,44 @@ for (const width of [390, 1440]) {
     await expect(weekly.locator(".dash-task")).toHaveCount(4);
     await weekly.locator(".dash-claim").click();
     await expect(weekly.locator(".dash-reward--claimed")).toHaveCount(2);
-    await page.emulateMedia({ reducedMotion: "reduce" });
+    const widgets = page.locator(".dash-widgets");
+    const [dailyPanel, weeklyPanel] = await widgets.locator(".dash-panel").all();
+    const [dailyBox, weeklyBox] = await Promise.all([dailyPanel.boundingBox(), weeklyPanel.boundingBox()]);
+    if (width === 390) {
+      expect(weeklyBox.y).toBeGreaterThanOrEqual(dailyBox.y + dailyBox.height);
+    } else {
+      expect(weeklyBox.y).toBeCloseTo(dailyBox.y);
+      expect(Math.abs(weeklyBox.height - dailyBox.height)).toBeLessThan(56);
+    }
+
     await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
-    const cramped = await weekly.locator(".dash-task").evaluateAll(es => es.filter(el => {
-      const name = el.querySelector(".dash-task-name").getBoundingClientRect();
-      const bar = el.querySelector(".dash-task-bar").getBoundingClientRect();
-      const reward = el.querySelector(".dash-reward, .dash-claim").getBoundingClientRect();
-      return bar.top < name.bottom + 5 || reward.top < bar.bottom + 5 || el.scrollWidth > el.clientWidth + 1;
-    }).map(el => el.textContent));
+    const badge = page.locator('.dash-card[data-tone="achievements"] .dash-card-stat');
+    await badge.evaluate(el => { el.textContent = "Splněno 123 / 123"; });
+    const misaligned = await page.locator(".dash-card--small").evaluateAll(cards => cards.filter(card => {
+      const footer = card.querySelector(".dash-card-foot").getBoundingClientRect();
+      const badge = card.querySelector(".dash-card-stat").getBoundingClientRect();
+      const arrow = card.querySelector(".dash-card-foot > svg").getBoundingClientRect();
+      return arrow.left < badge.right || Math.abs(arrow.right - footer.right) > 1 || Math.abs(footer.bottom - arrow.bottom - 6) > 1;
+    }).map(card => card.textContent));
+    expect(misaligned).toEqual([]);
+
+    const cramped = await widgets.locator(".dash-task").evaluateAll(rows => rows.filter(row => {
+      const main = row.querySelector(".dash-task-main").getBoundingClientRect();
+      const name = row.querySelector(".dash-task-name").getBoundingClientRect();
+      const bar = row.querySelector(".dash-task-bar")?.getBoundingClientRect();
+      const reward = row.querySelector(".dash-reward, .dash-claim").getBoundingClientRect();
+      return (bar && bar.top < name.bottom + 4)
+        || (reward.left < main.right && reward.top < main.bottom)
+        || row.scrollWidth > row.clientWidth + 1;
+    }).map(row => row.textContent));
     expect(cramped).toEqual([]);
     expect(await page.locator(".dash").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`overview-details-${width}.png`), fullPage: true });
+
+    const activityHeading = page.getByRole("heading", { name: "Aktivita", exact: true });
+    await activityHeading.evaluate(el => el.scrollIntoView({ block: "center" }));
+    const heading = await activityHeading.boundingBox();
+    await page.mouse.click(heading.x + heading.width / 2, heading.y + heading.height / 2);
+    await expect(page).toHaveURL(/\/cs\/profil#ukoly$/);
   });
 }
