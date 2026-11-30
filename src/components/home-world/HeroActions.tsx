@@ -1,9 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { HomeWorldHeroText } from "@/i18n/home-world-hero";
-import { useAccount } from "@/lib/use-account";
 import { PixelGlyph } from "./PixelGlyph";
 import { getHomeJourneyText } from "@/i18n/home-journey";
 
@@ -17,15 +14,9 @@ function PlayIcon() {
   );
 }
 
-// Dvě hlavní tlačítka hrdiny. Dokud není známo, zda je uživatel přihlášený, zobrazí se verze pro hosta
-// (stejné rozměry), aby se rozložení neposouvalo.
-export function HeroActions({ locale, text }: { locale: Locale; text: Pick<HomeWorldHeroText, "join" | "profile" | "start"> }) {
-  const [account] = useAccount();
-  const loggedIn = account?.loggedIn === true;
+// Dvě hlavní tlačítka hrdiny: připojení ke hře je dostupné i bez účtu.
+export function HeroActions({ locale, text }: { locale: Locale; text: Pick<HomeWorldHeroText, "joinGame"> }) {
   const journey = getHomeJourneyText(locale);
-  const primary = loggedIn
-    ? { href: `/${locale}/prehled`, ...text.profile }
-    : { href: `/${locale}/prihlaseni`, ...text.join };
 
   return (
     <div className="uh-hero-actions">
@@ -36,13 +27,13 @@ export function HeroActions({ locale, text }: { locale: Locale; text: Pick<HomeW
           <span className="uh-hero-btn-sub">{journey.exploreHint}</span>
         </span>
       </Link>
-      <Link href={primary.href} className="uh-hero-btn uh-hero-btn--violet">
+      <Link href={`/${locale}/hrat-spolecne`} className="uh-hero-btn uh-hero-btn--violet">
         <span className="uh-hero-btn-ico" aria-hidden="true">
           <PixelGlyph name="people" size={30} swap={{ p: "P" }} />
         </span>
         <span className="uh-hero-btn-txt">
-          <span className="uh-hero-btn-label">{primary.label}</span>
-          <span className="uh-hero-btn-sub">{primary.sub}</span>
+          <span className="uh-hero-btn-label">{text.joinGame.label}</span>
+          <span className="uh-hero-btn-sub">{text.joinGame.sub}</span>
         </span>
       </Link>
     </div>

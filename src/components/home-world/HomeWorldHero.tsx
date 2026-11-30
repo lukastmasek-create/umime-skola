@@ -28,7 +28,7 @@ export function HomeWorldHero({ locale }: { locale: Locale }) {
           <h1 id="uh-hero-title" className="uh-hero-title">Učíme se <span>hrou.</span></h1>
           <p className="uh-hero-ribbon">{t.ribbon}</p>
           <p className="uh-hero-desc">{t.description}</p>
-          <HeroActions locale={locale} text={{ join: t.join, profile: t.profile, start: t.start }} />
+          <HeroActions locale={locale} text={{ joinGame: t.joinGame }} />
         </div>
         <HomeWorldMascot locale={locale} />
       </div>

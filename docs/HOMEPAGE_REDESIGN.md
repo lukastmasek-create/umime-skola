@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented on `design/continuous-pixel-world`, in [draft PR #225](https://github.com/lukastmasek-create/umime-skola/pull/225). The branch includes the current dashboard improvements from main (`e169e47`). No merge into main or production deployment was requested or performed as part of this work.
+Implemented on `design/continuous-pixel-world`, in [PR #225](https://github.com/lukastmasek-create/umime-skola/pull/225). The branch incorporates main through `051dcad`, including its dashboard interaction refinements and guest-accessible game PIN entry. The subsequent merge was requested by the user; no separate production deployment command was performed.
 
 The implementation and original artwork are committed. **Final responsive browser verification, screenshots, and performance measurements are incomplete because the available browser and CI execution paths are blocked.** This document distinguishes implemented behavior, checks that actually ran, and checks prepared for a working browser environment.
 
@@ -26,7 +26,7 @@ The three framed discovery images are crops from the same world. They do not for
 
 ### Learning and navigation
 
-- The hero prioritizes the real course catalog, with sign-in or the user's overview as the secondary action.
+- The hero prioritizes the real course catalog, with the direct group-game PIN entry as the secondary action, including for guests. Sign-in, registration and the signed-in overview remain available in the header and dashboard.
 - Five learning cards link to Základní škola, Střední škola, Přijímačky, Maturita, and Šablony cvičení.
 - Eleven subject cards preserve their subject query parameters and course-list hash.
 - The discovery carousel retains real permanent-games, escape-room, and group-play destinations.
@@ -121,6 +121,6 @@ The existing real-database smoke suite covers credentials sign-in, a daily quiz 
 
 Existing dashboard-detail browser tests use mocked profile/overview/reward data. They are interface regression tests, not evidence of real authentication or reward persistence. A course page's matching heading is also not proof of a populated course or completed lesson.
 
-Before removing the draft status, complete the five-width visual review, observe the final animation timing, and run the real-database suite. Additional manual coverage remains for ordinary course completion/replay/resume, every permanent game and escape room, populated search and subject filtering, community workflows, registration and email behavior, authenticated homepage retry/account changes, shop/payment flows, footer destination content, cookie-choice persistence, and full screen-reader/contrast review. These services and learning engines were preserved; this redesign does not claim that all of them were newly verified end to end.
+For full release verification, complete the five-width visual review, observe the final animation timing, and run the real-database suite. Additional manual coverage remains for ordinary course completion/replay/resume, every permanent game and escape room, populated search and subject filtering, community workflows, registration and email behavior, authenticated homepage retry/account changes, shop/payment flows, footer destination content, cookie-choice persistence, and full screen-reader/contrast review. These services and learning engines were preserved; this redesign does not claim that all of them were newly verified end to end.
 
 Production deployment remains a separate decision after review and successful verification.

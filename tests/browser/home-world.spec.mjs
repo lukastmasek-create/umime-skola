@@ -40,6 +40,9 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await openHome(page);
     await expectCourseLinks(page.locator(".journey-path"));
     await expect(page.locator(".uh-hero-actions a").first()).toHaveAttribute("href", "/cs/kurzy");
+    const joinGame = page.locator('.uh-hero-actions a[href="/cs/hrat-spolecne"]');
+    await expect(joinGame).toBeVisible();
+    await expect(joinGame).toContainText("Připojit se ke hře");
 
     const headerProblems = await page.locator(".site-header-in a:visible, .site-header-in button:visible").evaluateAll(controls => controls.flatMap(control => {
       const rect = control.getBoundingClientRect();
