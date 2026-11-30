@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Pixelify_Sans, Onest, Pangolin, Jersey_10, Fredoka } from "next/font/google";
+import { Pixelify_Sans, Onest, Pangolin, Jersey_10, Baloo_2 } from "next/font/google";
 import "../globals.css";
 import "../site-chrome.css";
 import "../learning-motion.css";
@@ -53,8 +53,8 @@ const heroFont = Pangolin({
   variable: "--font-hero",
 });
 
-// Fredoka má latin-ext, takže česká diakritika v HERO nepřeskakuje do jiného fontu.
-const playfulFont = Fredoka({ subsets: ["latin", "latin-ext"], weight: "700", variable: "--font-playful" });
+// Ověřeno proti skutečné znakové mapě: Baloo 2 obsahuje všechna česká písmena včetně ř a ů.
+const playfulFont = Baloo_2({ subsets: ["latin", "latin-ext"], weight: "700", variable: "--font-playful" });
 
 // Pixelové písmo pro nadpisy a tlačítka „arkádového“ vzhledu (Stálé hry, Únikovky, Materiály, Moje sady).
 const pixel = Jersey_10({
