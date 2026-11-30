@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Pixelify_Sans, Onest, Pangolin, Jersey_10, Chewy, Lilita_One } from "next/font/google";
+import { Pixelify_Sans, Onest, Pangolin, Jersey_10, Fredoka } from "next/font/google";
 import "../globals.css";
 import "../site-chrome.css";
 import "../learning-motion.css";
@@ -53,9 +53,8 @@ const heroFont = Pangolin({
   variable: "--font-hero",
 });
 
-// Chewy má jen základní latinku; Lilita One zachová hravý styl i české znaky.
-const playfulFont = Lilita_One({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-playful" });
-const chewyFont = Chewy({ subsets: ["latin"], weight: "400", variable: "--font-chewy" });
+// Fredoka má latin-ext, takže česká diakritika v HERO nepřeskakuje do jiného fontu.
+const playfulFont = Fredoka({ subsets: ["latin", "latin-ext"], weight: "700", variable: "--font-playful" });
 
 // Pixelové písmo pro nadpisy a tlačítka „arkádového“ vzhledu (Stálé hry, Únikovky, Materiály, Moje sady).
 const pixel = Jersey_10({
@@ -108,7 +107,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`h-full antialiased ${heading.variable} ${body.variable} ${heroFont.variable} ${pixel.variable} ${playfulFont.variable} ${chewyFont.variable}`}
+      className={`h-full antialiased ${heading.variable} ${body.variable} ${heroFont.variable} ${pixel.variable} ${playfulFont.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

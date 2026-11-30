@@ -620,11 +620,11 @@
 /* Nadpisy mají hravý tvar, delší texty zůstávají v dobře čitelném Onestu. */
 .home-px .neon-h1 {
   font-family: var(--font-playful), var(--font-hero), system-ui, sans-serif;
+  font-weight: 700;
   font-size: clamp(2.15rem, 5vw, 3.65rem);
   line-height: 1.2;
   letter-spacing: 0.005em;
 }
-:lang(en) .home-px .neon-h1 { font-family: var(--font-chewy), var(--font-playful), system-ui, sans-serif; }
 :is(:lang(ru), :lang(uk), :lang(ja)) .home-px .neon-h1 { font-family: var(--font-hero), var(--font-body), system-ui, sans-serif; }
 .home-px :is(.home-h2, .about-title, .about-team-title, .lobby-shell h2) { font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.25; }
 .home-px :is(.lobby-panel, .lobby-shell) .text-sm { font-size: clamp(0.9375rem, 1.2vw, 1rem); line-height: 1.5; }
