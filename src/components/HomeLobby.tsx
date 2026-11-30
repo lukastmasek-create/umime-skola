@@ -1,174 +1,116 @@
 "use client";
 
-import { Icon } from "@/components/Icon";
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Gamepad2, Flame, Users } from "lucide-react";
 import { PixelIcon } from "@/components/HomePixelArt";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
+import "./home-lobby-fantasy.css";
 
-const stickerNames: Record<string, string> = { shop: "shop-bag" };
-const companions: Record<string, string[]> = {
-  farm: ["farm", "pets"], city: ["city", "economy"], economy: ["economy", "boards"],
-  pets: ["pets", "farm"], daily: ["daily", "boards"], escape: ["escape", "daily"],
-  review: ["review", "daily"], boards: ["boards", "economy"], together: ["together", "daily"], shop: ["shop-bag", "boards"],
-};
-function LobbyStickers({ kind }: { kind: string }) {
-  return <span className="lobby-stickers" aria-hidden="true">
-    <span className="lobby-sticker-orbit" />
-    <Icon name={stickerNames[kind] ?? kind} size={100} className="lobby-sticker-main" />
-    {companions[kind].map((name, i) => <Icon key={name} name={name} size={36} className={`lobby-sticker-mini lobby-sticker-mini-${i}`} />)}
-    <span className="lobby-sticker-star">✦</span>
-  </span>;
-}
-
+const destinations = {
+  farm: "/stale-hry/farma", city: "/stale-hry/mesto", economy: "/stale-hry/ekonomika",
+  pets: "/stale-hry/mazlicci", daily: "/denni-kviz", escape: "/unikovky",
+  review: "/opakovani", boards: "/zebricky", together: "/hrat-spolecne", shop: "/obchod",
+} as const;
+type GameKey = keyof typeof destinations;
 type TabKey = "play" | "challenge" | "together";
-type Card = { key: string; href: string };
+const tabKeys: TabKey[] = ["play", "challenge", "together"];
+const gamesByTab: Record<TabKey, GameKey[]> = {
+  play: ["farm", "city", "economy", "pets"],
+  challenge: ["daily", "escape", "review", "boards"],
+  together: ["together", "boards", "shop", "escape"],
+};
+const tabIcons = { play: Gamepad2, challenge: Flame, together: Users };
 
-// Zbývá do půlnoci (denní výzva se mění o půlnoci); před načtením prázdné, ať nedojde k nesouladu při hydrataci.
 function useUntilMidnight() {
-  const [t, setT] = useState("");
+  const [remaining, setRemaining] = useState("");
   useEffect(() => {
     const tick = () => {
       const now = new Date();
       const end = new Date(now);
       end.setHours(24, 0, 0, 0);
-      const s = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
-      const p = (n: number) => String(n).padStart(2, "0");
-      setT(`${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`);
+      const seconds = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
+      const pad = (n: number) => String(n).padStart(2, "0");
+      setRemaining(`${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds % 3600 / 60))}:${pad(seconds % 60)}`);
     };
     tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
   }, []);
-  return t;
+  return remaining;
+}
+
+function FantasyCard({ game, locale, t, label, remaining }: {
+  game: GameKey; locale: string; t: HomeLobbyText; label?: string; remaining: string;
+}) {
+  const titleId = useId();
+  const copy = t.games[game];
+  // The complete card and its wooden action are one real link, with no nested controls.
+  const action = game === "boards" || game === "shop" ? copy.name : t.playBtn;
+  return (
+    <Link href={`/${locale}${destinations[game]}`} className="fantasy-entry" data-game={game} aria-labelledby={titleId}>
+      <span className="fantasy-art" aria-hidden="true">
+        {/* Decorative art is served directly to preserve its crisp pixel clusters. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/home/lobby/${game}-scene-v1.webp`} width={384} height={256} alt="" loading="lazy" decoding="async" draggable={false} />
+        <span className="fantasy-motes"><i /><i /><i /></span>
+      </span>
+      <span className="fantasy-content">
+        <span id={titleId} className="fantasy-entry-title">{label ?? copy.name}</span>
+        <span className="fantasy-entry-description">{copy.tag}</span>
+        {game === "daily" && (
+          <span className="fantasy-clock" aria-live="off">
+            {t.endsIn} <span>{remaining || "--:--:--"}</span>
+          </span>
+        )}
+        <span className="fantasy-action" aria-hidden="true"><span>{action}</span><span>→</span></span>
+      </span>
+      <span className="fantasy-corners" aria-hidden="true"><i /><i /><i /><i /></span>
+    </Link>
+  );
 }
 
 export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
-  const left = useUntilMidnight();
-  const reduced = useReducedMotion();
-  const l = `/${locale}`;
-
-  const cards: Record<TabKey, Card[]> = {
-    play: [
-      { key: "farm", href: `${l}/stale-hry/farma` },
-      { key: "city", href: `${l}/stale-hry/mesto` },
-      { key: "economy", href: `${l}/stale-hry/ekonomika` },
-      { key: "pets", href: `${l}/stale-hry/mazlicci` },
-    ],
-    challenge: [
-      { key: "daily", href: `${l}/denni-kviz` },
-      { key: "escape", href: `${l}/unikovky` },
-      { key: "review", href: `${l}/opakovani` },
-      { key: "boards", href: `${l}/zebricky` },
-    ],
-    together: [
-      { key: "together", href: `${l}/hrat-spolecne` },
-      { key: "boards", href: `${l}/zebricky` },
-      { key: "shop", href: `${l}/obchod` },
-      { key: "escape", href: `${l}/unikovky` },
-    ],
+  const remaining = useUntilMidnight();
+  const id = useId();
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const navigateTabs = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next: number;
+    if (event.key === "ArrowRight") next = (index + 1) % tabKeys.length;
+    else if (event.key === "ArrowLeft") next = (index + tabKeys.length - 1) % tabKeys.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabKeys.length - 1;
+    else return;
+    event.preventDefault();
+    setTab(tabKeys[next]);
+    buttons.current[next]?.focus();
   };
-
-  const tabs: [TabKey, string, typeof Gamepad2][] = [
-    ["play", t.tabs.play, Gamepad2],
-    ["challenge", t.tabs.challenge, Flame],
-    ["together", t.tabs.together, Users],
-  ];
-  const quick: Record<string, Card> = {
-    daily: { key: "daily", href: `${l}/denni-kviz` },
-    boards: { key: "boards", href: `${l}/zebricky` },
-    review: { key: "review", href: `${l}/opakovani` },
-    shop: { key: "shop", href: `${l}/obchod` },
-  };
-
   return (
-    <section className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="lobby-title">
-      <div className="lobby-shell">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="hp-head">
-            <PixelIcon kind="pad" />
-            <h2 id="lobby-title" className="text-2xl font-bold tracking-tight sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
-              {t.title}
-            </h2>
-          </div>
-          <div role="tablist" aria-label={t.title} className="lobby-tabs">
-            {tabs.map(([k, label, TabIcon]) => (
-              <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className="lobby-tab">
-                {tab === k && (
-                  <motion.span
-                    layoutId={reduced ? undefined : "lobby-pill"}
-                    className="lobby-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7 }}
-                  />
-                )}
-                <span className="relative flex items-center gap-1.5">
-                  <TabIcon aria-hidden className="h-4 w-4" /> {label}
-                </span>
-              </button>
-            ))}
+    <section className="fantasy-lobby relative mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby={`${id}-title`}>
+      <div className="fantasy-shell">
+        <div className="fantasy-header">
+          <div className="hp-head"><PixelIcon kind="pad" /><h2 id={`${id}-title`} className="fantasy-heading">{t.title}</h2></div>
+          <div className="fantasy-tabs" role="tablist" aria-label={t.title}>
+            {tabKeys.map((key, index) => {
+              const TabIcon = tabIcons[key];
+              return <button key={key} ref={el => { buttons.current[index] = el; }} type="button" role="tab"
+                id={`${id}-tab-${key}`} aria-controls={`${id}-panel`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1}
+                onClick={() => setTab(key)} onKeyDown={event => navigateTabs(event, index)}>
+                <TabIcon size={17} aria-hidden="true" /><span>{t.tabs[key]}</span>
+              </button>;
+            })}
           </div>
         </div>
-
-        <div className="mt-5">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.ul
-              key={tab}
-              initial={reduced ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduced ? undefined : { opacity: 0, y: -5, transition: { duration: 0.12 } }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="lobby-game-grid grid grid-cols-2 gap-4"
-            >
-              {cards[tab].map((c, i) => (
-                <motion.li
-                  key={c.key + i}
-                  initial={reduced ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, delay: reduced ? 0 : i * 0.045, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <Link href={c.href} className="lobby-card lobby-pixel-card" data-game={c.key}>
-                    <span className="lobby-card-topline" aria-hidden="true">
-                      <span>{t.tabs[tab]}</span><span className="lobby-card-index">{String(i + 1).padStart(2, "0")}</span>
-                    </span>
-                    <LobbyStickers kind={c.key} />
-                    <span className="lobby-card-copy">
-                      <span className="lobby-card-name">{t.games[c.key].name}</span>
-                      <span className="lobby-card-description">{t.games[c.key].tag}</span>
-                    </span>
-                    <span className="lobby-card-footer" aria-hidden="true">
-                      <span className="lobby-card-pips"><i /><i /><i /></span>
-                      <span className="lobby-card-action">{t.playBtn}<span className="lobby-pixel-arrow">→</span></span>
-                    </span>
-                  </Link>
-                </motion.li>
-              ))}
-            </motion.ul>
-          </AnimatePresence>
+        <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${tab}`} className="fantasy-panel">
+          <ul key={tab} className="fantasy-grid">
+            {gamesByTab[tab].map(game => <li key={game}><FantasyCard game={game} locale={locale} t={t} remaining={remaining} /></li>)}
+          </ul>
         </div>
-
-        <ul className="lobby-quick-grid mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label={t.promoTag}>
+        <ul className="fantasy-grid fantasy-quick" aria-label={t.title}>
           {t.quick.map(({ key, label }) => {
-            const c = quick[key];
-            return (
-              <li key={key} className="min-w-0">
-                <Link href={c.href} className="lobby-card lobby-pixel-card lobby-feature-card" data-game={key}>
-                  <LobbyStickers kind={key} />
-                  <span className="lobby-card-copy">
-                    <span className="lobby-card-name">{label}</span>
-                    <span className="lobby-card-description">{t.games[key].tag}</span>
-                  </span>
-                  <span className="lobby-card-footer">
-                    {key === "daily" ? (
-                      <span className="lobby-feature-clock" aria-live="off">{t.endsIn} <span className="font-mono tabular-nums">{left || "--:--:--"}</span></span>
-                    ) : <span className="lobby-card-pips" aria-hidden="true"><i /><i /><i /></span>}
-                    <span className="lobby-pixel-arrow" aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              </li>
-            );
+            if (!(key in destinations)) return null;
+            return <li key={key}><FantasyCard game={key as GameKey} locale={locale} t={t} label={label} remaining={remaining} /></li>;
           })}
         </ul>
       </div>
