@@ -625,7 +625,7 @@
   font-family: var(--font-playful), var(--font-hero), system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(2.15rem, 5vw, 3.65rem);
-  line-height: 1.2;
+  line-height: 1.3;
   letter-spacing: 0.005em;
 }
 :is(:lang(ru), :lang(uk), :lang(ja)) .home-px .neon-h1 { font-family: var(--font-hero), var(--font-body), system-ui, sans-serif; }
