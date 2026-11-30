@@ -22,7 +22,7 @@ export function HomeWorldPaths({ locale }: { locale: Locale }) {
       </div>
       <nav className="journey-path-grid" aria-labelledby="journey-path-title">
         {paths.map((path, i) => (
-          <Link className="journey-path" href={`/${locale}/kurzy/${path.slug}`} key={path.slug} style={{ "--path-color": COLORS[i] } as CSSProperties}>
+          <Link className="journey-path uh-tile" href={`/${locale}/kurzy/${path.slug}`} key={path.slug} style={{ "--path-color": COLORS[i] } as CSSProperties}>
             <PixelGlyph name={GLYPHS[i]} size={36} /><span>{path.label}</span>
             <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true" shapeRendering="crispEdges"><path d="M2 1h3v3H2zM5 4h3v3H5zM8 7H5v3h3zM5 10H2v3h3z" /></svg>
           </Link>

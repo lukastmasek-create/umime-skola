@@ -26,14 +26,16 @@ export function HomeWorldHero({ locale }: { locale: Locale }) {
       <div className="uh-hero-content uh-wrap">
         <div className="uh-hero-copy">
           <h1 id="uh-hero-title" className="uh-hero-title">Učíme se <span>hrou.</span></h1>
-          <p className="uh-hero-ribbon">{t.ribbon}</p>
-          <p className="uh-hero-desc">{t.description}</p>
+          <div className="uh-hero-summary">
+            <p className="uh-hero-ribbon">{t.ribbon}</p>
+            <p className="uh-hero-desc">{t.description}</p>
+          </div>
           <HeroActions locale={locale} text={{ joinGame: t.joinGame }} />
         </div>
         <HomeWorldMascot locale={locale} />
       </div>
       <nav className="uh-hero-chips uh-wrap" aria-label={t.chipsLabel}>
-        {chips.map((chip) => <Link key={chip.href} href={chip.href} className="uh-hero-chip"><PixelGlyph name={chip.glyph} size={30} /><span>{chip.label}</span></Link>)}
+        {chips.map((chip) => <Link key={chip.href} href={chip.href} className="uh-hero-chip uh-tile"><PixelGlyph name={chip.glyph} size={30} /><span>{chip.label}</span></Link>)}
       </nav>
     </section>
   );

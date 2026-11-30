@@ -58,8 +58,7 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     else await expect(page.locator(".header-primary-nav")).toBeHidden();
 
     // Measure actual element edges: overflow-x:clip can hide problems from scrollWidth.
-    // The deliberately horizontal subject track is checked separately below.
-    const overflow = await page.locator(".uh-wrap, .journey-path, .uh-dash-panel, .uh-footer-in").evaluateAll(elements => elements.flatMap(element => {
+    const overflow = await page.locator(".uh-wrap, .journey-path, .uhs-subject, .uh-game, .uh-dash-panel, .uh-footer-in").evaluateAll(elements => elements.flatMap(element => {
       const rect = element.getBoundingClientRect();
       return rect.width && (rect.left < -1 || rect.right > innerWidth + 1)
         ? [{ element: element.className, left: rect.left, right: rect.right, viewport: innerWidth }]
@@ -209,36 +208,27 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("subject and discovery carousels work with keyboard and real destinations", async ({ page }) => {
+test("subject and game grids expose every destination to keyboard users", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openHome(page);
-  const cards = page.locator(".uhs-card");
-  expect(await cards.evaluateAll(links => links.map(link => link.getAttribute("href"))))
+  const subjects = page.locator(".uhs-subject");
+  expect(await subjects.evaluateAll(links => links.map(link => link.getAttribute("href"))))
     .toEqual(SUBJECTS.map(subject => `/cs/kurzy/zakladni?predmet=${subject}#vyber-kurzu`));
-  await cards.first().focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(cards.nth(1)).toBeFocused();
-  await page.keyboard.press("End");
-  await expect(cards.last()).toBeFocused();
-  await expect(page.locator(".uhs-next")).toBeDisabled();
-  await page.keyboard.press("Home");
-  await expect(cards.first()).toBeFocused();
-  await expect(page.locator(".uhs-prev")).toBeDisabled();
-  await page.locator(".uhs-next").click();
-  await expect(page.locator(".uhs-dots .uh-dot").nth(1)).toHaveAttribute("aria-current", "true");
+  await subjects.first().focus();
+  await page.keyboard.press("Tab");
+  await expect(subjects.nth(1)).toBeFocused();
 
-  const dots = page.locator(".uhb-dots .uh-dot");
-  await dots.first().focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(dots.nth(1)).toBeFocused();
-  await expect(page.locator('.uhb-slide[data-active="true"] a')).toHaveAttribute("href", "/cs/unikovky");
-  await page.keyboard.press("End");
-  await expect(page.locator('.uhb-slide[data-active="true"] a')).toHaveAttribute("href", "/cs/hrat-spolecne");
-  await page.keyboard.press("Home");
-  await expect(page.locator('.uhb-slide[data-active="true"] a')).toHaveAttribute("href", "/cs/stale-hry");
-  await expect(page.locator(".uhb-slide[inert]")).toHaveCount(2);
-  await page.locator('.uhb-slide[data-active="true"] a').click();
+  const games = page.locator(".uh-games-grid .uh-game");
+  expect(await games.evaluateAll(links => links.map(link => link.getAttribute("href"))))
+    .toEqual(["/cs/stale-hry", "/cs/unikovky", "/cs/hrat-spolecne"]);
+  expect(await page.locator(".uh-game-shortcut").evaluateAll(links => links.map(link => link.getAttribute("href"))))
+    .toEqual(["stale-hry/farma", "stale-hry/mesto", "stale-hry/ekonomika", "stale-hry/mazlicci",
+      "denni-kviz", "opakovani", "zebricky", "obchod"].map(path => `/cs/${path}`));
+  await subjects.last().focus();
+  await page.keyboard.press("Tab");
+  await expect(games.first()).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/cs\/stale-hry$/);
   // The actual games page retains all five worlds; it never used HomeLobby.
   expect(await page.locator("a.refresh-world-card").evaluateAll(links => links.map(link => link.getAttribute("href"))))
@@ -273,6 +263,7 @@ test("global pause persists, ambient animation pauses offscreen, and the mascot 
 
   await page.getByRole("button", { name: "Pozdravit robota Atoma", exact: true }).click();
   await expect(page.locator(".journey-guide")).toHaveAttribute("data-active", "true");
+  await expect(page.locator(".atom-arm-right")).toHaveCSS("animation-name", "atom-wave");
   await expect(page.locator(".journey-speech")).toHaveText("Ahoj! Co dnes objevíme?");
 });
 
@@ -283,10 +274,8 @@ test("reduced motion is static while all learning controls remain available", as
   await expect(page.locator(".journey-motion")).toBeDisabled();
   await expect(page.locator(".journey-effects")).toHaveAttribute("data-reduced", "true");
   await expectNoRunningWorldAnimations(page);
-  await expect(page.locator(".uhb-play")).toHaveCount(0);
   await expectCourseLinks(page.locator(".journey-path"));
-  await page.locator(".uhb-next").click();
-  await expect(page.locator('.uhb-slide[data-active="true"] a')).toHaveAttribute("href", "/cs/unikovky");
+  await expect(page.locator('.uh-game[href="/cs/unikovky"]')).toBeVisible();
   await page.getByRole("button", { name: "Pozdravit robota Atoma", exact: true }).click();
   await expect(page.locator(".journey-speech")).toHaveText("Ahoj! Co dnes objevíme?");
 });
