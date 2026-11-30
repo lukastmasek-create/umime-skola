@@ -162,7 +162,7 @@ module.exports = { extra: {
     [2,"Vypočítej: 28000 + 27269.","55269",["55270","55268","55271"],"Sečti nebo odečti po řádech; hlídej přenosy mezi místy."],
     [3,"Zaokrouhli 461 756 na 10 000.","460 000",["450 000","470 000","480 000"],"Zaokrouhli podle číslice bezprostředně vpravo od zadaného řádu."],
     [4,"Vypočítej: 29000 + 29836.","58836",["58837","58835","58838"],"Sečti nebo odečti po řádech; hlídej přenosy mezi místy."],
-    [5,"Vypočítej: 29000 − 29836.","-836",["-835","-837","-834"],"Sečti nebo odečti po řádech; hlídej přenosy mezi místy."],
+    [5,"Vypočítej: 29000 − 26100.","2900",["2901","2899","2910"],"Sečti nebo odečti po řádech; hlídej přenosy mezi místy."],
     [1,"Zaokrouhli 485 513 na 100 000.","500 000",["400 000","600 000","700 000"],"Zaokrouhli podle číslice bezprostředně vpravo od zadaného řádu."],
     [2,"Vypočítej: 30000 − 2404.","27596",["27597","27595","27598"],"Sečti nebo odečti po řádech; hlídej přenosy mezi místy."],
     [3,"Vypočítej: 30000 + 2404.","32404",["32405","32403","32406"],"Sečti nebo odečti po řádech; hlídej přenosy mezi místy."],
