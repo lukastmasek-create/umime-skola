@@ -5,7 +5,7 @@ module.exports = {
     "aj-p-slovni-zasoba": [
       [1, "Na ceduli stojí „Keep the door closed.“ Co máš udělat?", "Nechat dveře zavřené.", ["Otevřít dveře.", "Zamknout okno.", "Zaklepat na dveře."], "Closed znamená zavřený; pokyn žádá, aby dveře zůstaly zavřené."],
       [1, "Tom píše: „I am thirsty. Can I have some water?“ Co Tom potřebuje?", "Vodu.", ["Jídlo.", "Bund u.", "Lístek na autobus."], "Thirsty znamená žíznivý a water je voda."],
-      [1, "Na jídelním lístku je „ soup of the day“. Co je soup?", "Polévka.", ["Salát.", "Dezert.", "Nápoj."], "Soup znamená polévka."],
+      [1, "Na jídelním lístku je „soup of the day“. Co je soup?", "Polévka.", ["Salát.", "Dezert.", "Nápoj."], "Soup znamená polévka."],
       [2, "Zpráva: „The library closes at six, so we must leave before then.“ Kdy musíme odejít?", "Před šestou hodinou.", ["Přesně v šest ráno.", "Až po zavírací době.", "Zítra ráno."], "Library je knihovna a closes at six znamená zavírá v šest."],
       [2, "Emma říká: „I missed the bus, so I walked to school.“ Jak se Emma dostala do školy?", "Šla pěšky.", ["Jela autobusem.", "Jela na kole.", "Zůstala doma."], "Missed the bus znamená, že jí autobus ujel; walked znamená šla pěšky."],
       [2, "Pozvánka: „Bring a warm coat. We will eat outside.“ Co si máš vzít?", "Teplý kabát.", ["Plavky.", "Deštník a holínky.", "Školní tašku."], "Warm coat je teplý kabát; jídlo bude venku."],
