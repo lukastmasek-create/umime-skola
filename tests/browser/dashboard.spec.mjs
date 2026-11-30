@@ -28,7 +28,7 @@ for (const width of [320, 390, 1024, 1440]) {
     await expect(page.locator(".dash-card").first()).toHaveCSS("animation-name", "none");
     // Stress long localized labels and the user's larger text preference.
     await page.locator(".dash").evaluate(el => {
-      el.style.fontSize = "125%";
+      document.documentElement.style.fontSize = "125%";
       for (const title of el.querySelectorAll(".dash-card-title")) title.textContent += " — dlouhý název karty";
     });
     const overflow = await page.locator(".dash-card-body, .dash-card-action, .dash-sublinks a").evaluateAll(es => es.filter(el => {
