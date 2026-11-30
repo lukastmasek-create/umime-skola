@@ -153,7 +153,7 @@ export function DashboardView({
                 links={gameLinks}
               />
               {(["boards", "pets", "inventory", "achievements", "friends", "shop"] as const).map((key) => (
-                <SmallCard key={key} tone={key} href={hrefs[key]} title={t.nav[key]} desc={t.desc[key]} stat={stats[key]} open={t.open} />
+                <SmallCard key={key} tone={key} href={hrefs[key]} title={t.nav[key]} desc={t.desc[key]} stat={stats[key]} compactStat={key === "achievements" && s ? `${achievementsDone} / ${s.achievements.length}` : undefined} open={t.open} />
               ))}
             </ul>
 
@@ -326,7 +326,7 @@ const SMALL_ART: Record<string, string> = {
   shop: "/home/lobby/shop-scene-v1.webp",
 };
 
-function SmallCard({ tone, href, title, desc, stat, open }: { tone: DashNavKey; href: string; title: string; desc: string; stat?: string; open: string }) {
+function SmallCard({ tone, href, title, desc, stat, compactStat, open }: { tone: DashNavKey; href: string; title: string; desc: string; stat?: string; compactStat?: string; open: string }) {
   return (
     <li className="dash-card dash-card--small" data-tone={tone}>
       <Link href={href} className="dash-card-link">
@@ -341,7 +341,7 @@ function SmallCard({ tone, href, title, desc, stat, open }: { tone: DashNavKey; 
           <h3 className="dash-card-title">{title}</h3>
           <p className="dash-card-desc">{desc}</p>
           <span className="dash-card-foot">
-            {stat ? <span className="dash-card-stat">{stat}</span> : <span className="dash-card-stat dash-card-stat--plain">{open}</span>}
+            {stat ? <span className="dash-card-stat" title={stat} aria-label={stat}>{compactStat ?? stat}</span> : <span className="dash-card-stat dash-card-stat--plain">{open}</span>}
             <DashSprite kind="arrow" size={14} />
           </span>
         </div>
