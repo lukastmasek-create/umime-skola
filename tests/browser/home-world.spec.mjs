@@ -144,8 +144,9 @@ test("all five course destinations render and footer cookie information works", 
     await page.goto(href);
     await expect(page.getByRole("heading", { level: 1, name: title, exact: true })).toBeVisible();
   }
+  await openHome(page);
   for (const path of FOOTER_PATHS) {
-    await expect(page.locator(`footer a[href="/cs/${path}"]`)).toHaveCount(1);
+    await expect(page.locator(`footer a[href="/cs/${path}"]:visible`)).toHaveCount(1);
   }
   const cookies = page.locator("footer").getByRole("button", { name: "Informace o cookies", exact: true });
   await cookies.click();
