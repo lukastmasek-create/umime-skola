@@ -26,13 +26,13 @@
   .uh-stats-item:first-child { border-left-width: 0; }
 }
 @media (max-width: 420px) {
-  .uh-stats-item { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .uh-stats-item { gap: 6px; padding-inline: 5px; }
 }
 
 .uh-stats-ic { flex: none; filter: drop-shadow(0 2px 0 #0008); }
 .uh-stats-body { display: flex; flex-direction: column; min-width: 0; }
 .uh-stats-num {
-  font-family: var(--font-heading), var(--font-body), sans-serif; font-weight: 700;
+  font-family: var(--uh-display); font-weight: 700;
   font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); line-height: 1.1; color: var(--uh-ink);
   font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #000a; white-space: nowrap;
 }
@@ -49,8 +49,8 @@
 }
 @keyframes uh-stats-skel { from { background-position: 200% 0; } to { background-position: 0 0; } }
 
-.uh-home .uh-stats-list { padding: 22px 16px; }
-.uh-home .uh-stats-item { padding-block: 20px; border-color: #5c73854f; }
+.uh-home .uh-stats-list { padding: 8px; }
+.uh-home .uh-stats-item { padding-block: 10px; border-color: #5c73854f; }
 .uh-home .uh-stats-num { font-size: clamp(1.6rem, 2.8vw, 2.4rem); color: #ffda92; }
 .uh-home .uh-stats-label { font-size: .875rem; line-height: 1.5; }
 .uh-home .uh-stats-ic { width: 34px; }
