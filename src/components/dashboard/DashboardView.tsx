@@ -1,0 +1,766 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { Avatar } from "@/components/Avatar";
+import { useAccount } from "@/lib/use-account";
+import { notifyAccountChanged } from "@/lib/account-events";
+import { isFrameId } from "@/lib/cosmetics";
+import { fill } from "@/i18n/profile";
+import { fillAB, getDashboardText, type DashboardText } from "@/i18n/dashboard";
+import type { Locale } from "@/i18n/config";
+import type { QuestId, WeeklyId } from "@/lib/gamify";
+import type { Snapshot } from "@/components/DailyChallenges";
+import { DashSidebar, NAV_ICONS, type DashNavKey } from "./DashSidebar";
+import { DashSprite, type DashSpriteKind } from "./DashSprites";
+import { DashHeroScene } from "./DashHeroScene";
+import "./dashboard.css";
+
+type SubLink = { key: string; href: string; label: string };
+type DailyLabels = {
+  quests: string;
+  questNames: Record<QuestId, string>;
+  weeklyNames: Record<WeeklyId, string>;
+  achievementNames: Record<string, string>;
+  claim: string;
+  claimed: string;
+  bonus: string;
+};
+type Extra = {
+  rank: number | null;
+  pet: { owned: number; species: string; name: string; level: number; percent: number; mood: string } | null;
+  cards: { unique: number; total: number } | null;
+  days: { day: string; xp: number }[] | null;
+  friends: { groups: number; people: number } | null;
+};
+type Load<T> = "loading" | "error" | T;
+
+const nf = (locale: Locale, n: number) => new Intl.NumberFormat(locale).format(n);
+
+// Načte JSON z API přehledu; null = host (nepřihlášený), "error" = výpadek.
+function useJson<T>(url: string, enabled: boolean) {
+  const [state, setState] = useState<Load<T>>("loading");
+  const reload = useCallback(() => {
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data) => setState(data?.loggedIn === false || data?.error ? "error" : (data as T)))
+      .catch(() => setState("error"));
+  }, [url]);
+  useEffect(() => {
+    if (!enabled) return;
+    reload();
+  }, [enabled, reload]);
+  return [state, setState, reload] as const;
+}
+
+// Výšku lepivé hlavičky webu předá CSS proměnné, aby postranní panel začínal přesně pod ní.
+function useHeaderOffset() {
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (!header) return;
+    const set = () => document.documentElement.style.setProperty("--dash-top", `${header.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(header);
+    return () => {
+      ro.disconnect();
+      document.documentElement.style.removeProperty("--dash-top");
+    };
+  }, []);
+}
+
+export function DashboardView({
+  locale,
+  courseLinks,
+  gameLinks,
+  daily,
+  auth,
+}: {
+  locale: Locale;
+  courseLinks: SubLink[];
+  gameLinks: SubLink[];
+  daily: DailyLabels;
+  auth: { login: string; register: string };
+}) {
+  const t = getDashboardText(locale);
+  const [account] = useAccount();
+  const loggedIn = !!account && account.loggedIn;
+  const guest = !!account && !account.loggedIn;
+  const [snap, setSnap] = useJson<Snapshot>("/api/denni-vyzvy", loggedIn);
+  const [extra] = useJson<Extra>("/api/prehled", loggedIn);
+  useHeaderOffset();
+
+  const p = `/${locale}`;
+  const hrefs: Record<DashNavKey, string> = {
+    overview: `${p}/prehled`,
+    courses: `${p}/kurzy`,
+    games: `${p}#hrat`,
+    boards: `${p}/zebricky`,
+    pets: `${p}/stale-hry/mazlicci`,
+    inventory: `${p}/profil#sbirka`,
+    achievements: `${p}/profil#ukoly`,
+    friends: `${p}/parta`,
+    shop: `${p}/obchod`,
+  };
+
+  const s = typeof snap === "object" ? snap : null;
+  const x = typeof extra === "object" ? extra : null;
+  // Při výpadku databáze vrací profil náhradní nuly (degraded); ty se jako skutečné údaje neukazují.
+  const me = account && account.loggedIn && !account.degraded ? account : null;
+  const displayName = account && account.loggedIn ? account.name : null;
+  const achievementsDone = s ? s.achievements.filter((a) => a.done).length : null;
+
+  // Údaje na kartách destinací: jen skutečná data, jinak nic.
+  const stats: Partial<Record<DashNavKey, string>> = {};
+  if (x?.rank) stats.boards = fill(t.stat.rank, nf(locale, x.rank));
+  if (x?.pet) stats.pets = x.pet.owned > 0 ? fill(t.stat.pets, x.pet.owned) : t.stat.noPet;
+  if (x?.cards) stats.inventory = fillAB(t.stat.cards, x.cards.unique, x.cards.total);
+  if (s && achievementsDone !== null) stats.achievements = fillAB(t.stat.achievements, achievementsDone, s.achievements.length);
+  if (x?.friends) stats.friends = x.friends.people > 0 ? fill(t.stat.friends, x.friends.people) : t.stat.noFriends;
+  if (me) stats.shop = fill(t.stat.points, nf(locale, me.points));
+
+  return (
+    <div className="dash">
+      <DashSidebar t={t} hrefs={hrefs} customizeHref={`${p}/nastaveni`} />
+      <div className="dash-main">
+        <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
+
+        <div className={`dash-layout${guest ? " dash-layout--guest" : ""}`}>
+          <div className="dash-primary">
+            <h2 className="sr-only">{t.destinations}</h2>
+            <ul className="dash-cards">
+              <BigCard
+                tone="courses"
+                href={hrefs.courses}
+                art="/home/lobby/review-scene-v1.webp"
+                title={t.nav.courses}
+                desc={t.desc.courses}
+                action={t.continueCourses}
+                icon="book"
+                links={courseLinks}
+                linkIcons
+              />
+              <BigCard
+                tone="games"
+                href={hrefs.games}
+                art="/home/lobby/city-scene-v1.webp"
+                title={t.nav.games}
+                desc={t.desc.games}
+                action={t.playGames}
+                icon="gamepad"
+                links={gameLinks}
+              />
+              {(["boards", "pets", "inventory", "achievements", "friends", "shop"] as const).map((key) => (
+                <SmallCard key={key} tone={key} href={hrefs[key]} title={t.nav[key]} desc={t.desc[key]} stat={stats[key]} open={t.open} />
+              ))}
+            </ul>
+
+            {guest ? (
+              <GuestPanel t={t} locale={locale} auth={auth} />
+            ) : (
+              <div className="dash-widgets">
+                <DailyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={(v) => setSnap(v)} href={hrefs.achievements} />
+                <WeeklyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={(v) => setSnap(v)} href={hrefs.achievements} />
+              </div>
+            )}
+          </div>
+
+          {!guest && (
+            <div className="dash-aside">
+              <ProfilePanel t={t} locale={locale} me={me} degraded={!!account && account.loggedIn && !!account.degraded} href={`${p}/profil`} />
+              <ProgressPanel t={t} locale={locale} me={me} snap={s} extra={x} loading={!account || snap === "loading" || extra === "loading"} />
+              <RecommendPanel t={t} snap={s} extra={x} hrefs={hrefs} p={p} loading={!account || snap === "loading"} />
+              <ActivityPanel t={t} locale={locale} extra={extra} />
+              <PetPanel t={t} extra={extra} href={hrefs.pets} />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ hero */
+
+function Hero({
+  t,
+  locale,
+  me,
+  name: fullName,
+  ready,
+  guest,
+  snap,
+  achievementsDone,
+  auth,
+}: {
+  t: DashboardText;
+  locale: Locale;
+  me: Extract<NonNullable<ReturnType<typeof useAccount>[0]>, { loggedIn: true }> | null;
+  name: string | null;
+  ready: boolean;
+  guest: boolean;
+  snap: Snapshot | null;
+  achievementsDone: number | null;
+  auth: { login: string; register: string };
+}) {
+  const name = fullName?.trim().split(/\s+/)[0];
+  return (
+    <section className="dash-hero" aria-label={t.title}>
+      <DashHeroScene />
+      <div className="dash-hero-copy">
+        <h1 className="dash-hero-title">
+          {!ready ? (
+            <>
+              <span className="sr-only">{t.title}</span>
+              <span className="dash-skel dash-skel--title" aria-hidden />
+            </>
+          ) : name && !guest ? (
+            fill(t.welcome, name)
+          ) : (
+            t.welcomeGuest
+          )}
+        </h1>
+        <p className="dash-hero-sub">{guest ? t.subtitleGuest : t.subtitle}</p>
+        {me && (
+          <ul className="dash-chips">
+            <li>
+              <DashSprite kind="flame" size={20} />
+              {snap ? (snap.streak.current > 0 ? fill(t.streakChip, snap.streak.current) : t.streakNone) : <span className="dash-skel dash-skel--chip" />}
+            </li>
+            <li>
+              <DashSprite kind="crown" size={20} />
+              {fill(t.level, me.level)}
+            </li>
+            <li>
+              <DashSprite kind="star" size={20} />
+              {achievementsDone !== null ? fill(t.achievementsChip, achievementsDone) : <span className="dash-skel dash-skel--chip" />}
+            </li>
+            <li>
+              <DashSprite kind="coin" size={20} />
+              {fill(t.points, nf(locale, me.points))}
+            </li>
+          </ul>
+        )}
+        {guest && (
+          <div className="dash-hero-actions">
+            <Link href={`/${locale}/prihlaseni`} className="dash-btn dash-btn--gold">
+              {auth.login}
+            </Link>
+            <Link href={`/${locale}/registrace`} className="dash-btn dash-btn--ghost">
+              {auth.register}
+            </Link>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ destination cards */
+
+function BigCard({
+  tone,
+  href,
+  art,
+  title,
+  desc,
+  action,
+  icon,
+  links,
+  linkIcons = false,
+}: {
+  tone: string;
+  href: string;
+  art: string;
+  title: string;
+  desc: string;
+  action: string;
+  icon: DashSpriteKind;
+  links: SubLink[];
+  linkIcons?: boolean;
+}) {
+  return (
+    <li className="dash-card dash-card--big" data-tone={tone}>
+      <Link href={href} className="dash-card-link">
+        <span className="dash-card-art">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={art} alt="" width={384} height={256} loading="eager" decoding="async" />
+          <span className="dash-card-badge">
+            <DashSprite kind={icon} size={34} />
+          </span>
+        </span>
+        <span className="dash-card-body">
+          <span className="dash-card-title">{title}</span>
+          <span className="dash-card-desc">{desc}</span>
+          <span className="dash-card-action">
+            <span>{action}</span>
+            <DashSprite kind="arrow" size={16} />
+          </span>
+        </span>
+      </Link>
+      <ul className="dash-sublinks" aria-label={title}>
+        {links.map((l) => (
+          <li key={l.key}>
+            <Link href={l.href}>
+              {linkIcons && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`/ikony/${l.key}.webp`} alt="" width={22} height={22} loading="lazy" />
+              )}
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+const SMALL_ART: Record<string, string> = {
+  boards: "/home/lobby/boards-scene-v1.webp",
+  pets: "/home/lobby/pets-scene-v1.webp",
+  inventory: "/home/lobby/economy-scene-v1.webp",
+  achievements: "/home/lobby/daily-scene-v1.webp",
+  friends: "/home/lobby/together-scene-v1.webp",
+  shop: "/home/lobby/shop-scene-v1.webp",
+};
+
+function SmallCard({ tone, href, title, desc, stat, open }: { tone: DashNavKey; href: string; title: string; desc: string; stat?: string; open: string }) {
+  return (
+    <li className="dash-card dash-card--small" data-tone={tone}>
+      <Link href={href} className="dash-card-link">
+        <span className="dash-card-art">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={SMALL_ART[tone]} alt="" width={384} height={256} loading="lazy" decoding="async" />
+          <span className="dash-card-badge">
+            <DashSprite kind={NAV_ICONS[tone]} size={26} />
+          </span>
+        </span>
+        <span className="dash-card-body">
+          <span className="dash-card-title">{title}</span>
+          <span className="dash-card-desc">{desc}</span>
+          <span className="dash-card-foot">
+            {stat ? <span className="dash-card-stat">{stat}</span> : <span className="dash-card-stat dash-card-stat--plain">{open}</span>}
+            <DashSprite kind="arrow" size={14} />
+          </span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+/* ------------------------------------------------------------------ panels */
+
+function Panel({ icon, title, extra, children, className = "", tone, doneLabel }: { icon: DashSpriteKind; title: string; extra?: ReactNode; children: ReactNode; className?: string; tone?: string; doneLabel?: string }) {
+  return (
+    <section className={`dash-panel ${className}`} data-tone={tone}>
+      <header className="dash-panel-head">
+        <DashSprite kind={icon} size={26} />
+        <h2>{title}</h2>
+        {extra !== undefined && <span className="dash-panel-extra">{extra}<span className="sr-only"> {doneLabel}</span></span>}
+      </header>
+      {children}
+    </section>
+  );
+}
+
+function PanelState({ state, t, rows = 3 }: { state: "loading" | "error"; t: DashboardText; rows?: number }) {
+  if (state === "error") return <p className="dash-muted">{t.error}</p>;
+  return (
+    <div className="dash-skel-list" role="status" aria-busy="true">
+      <span className="sr-only">{t.loading}</span>
+      {Array.from({ length: rows }, (_, i) => (
+        <span key={i} className="dash-skel dash-skel--row" aria-hidden />
+      ))}
+    </div>
+  );
+}
+
+function Bar({ value, max, tone, label, valueText }: { value: number; max: number; tone?: string; label?: string; valueText?: string }) {
+  // Maximální úroveň může mít max 0: pak je pruh plný.
+  const safeMax = max > 0 ? max : 1;
+  const now = max > 0 ? Math.min(Math.max(0, value), max) : 1;
+  const pct = (now / safeMax) * 100;
+  return (
+    <span
+      className="dash-bar"
+      data-tone={tone}
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={safeMax}
+      aria-valuenow={now}
+      aria-valuetext={valueText}
+      aria-label={label}
+    >
+      <span style={{ width: `${pct}%` }} />
+    </span>
+  );
+}
+
+// Vyzvednutí odměny přes stávající /api/denni-vyzvy (stejně jako v profilu).
+function useClaim(onSnap: (s: Snapshot) => void, t: DashboardText) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [live, setLive] = useState("");
+  async function claim(id: string) {
+    if (busy) return;
+    setBusy(id);
+    setFailed(false);
+    try {
+      const res = await fetch("/api/denni-vyzvy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error("claim");
+      onSnap(data as Snapshot);
+      setLive(fill(t.claimedLive, `+${data.gained ?? 0} XP`));
+      notifyAccountChanged();
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(null);
+    }
+  }
+  return { busy, failed, live, claim };
+}
+
+function TaskRow({
+  name,
+  progress,
+  target,
+  done,
+  claimed,
+  bonus,
+  claimId,
+  claimLabel,
+  claimedLabel,
+  busy,
+  onClaim,
+  showBar,
+  locale,
+}: {
+  name: string;
+  progress: number;
+  target: number;
+  done: boolean;
+  claimed: boolean;
+  bonus: string;
+  claimId: string;
+  claimLabel: string;
+  claimedLabel: string;
+  busy: string | null;
+  onClaim: (id: string) => void;
+  showBar?: boolean;
+  locale: Locale;
+}) {
+  return (
+    <li className="dash-task" data-done={done || undefined}>
+      <span className="dash-task-check" aria-hidden>
+        {done && <DashSprite kind="check" size={22} />}
+      </span>
+      <span className="dash-task-main">
+        <span className="dash-task-name">{name}</span>
+        {showBar ? (
+          <span className="dash-task-bar">
+            <Bar value={progress} max={target} tone={done ? "mint" : "gold"} label={name} />
+            <span className="dash-task-count">
+              {nf(locale, progress)}/{nf(locale, target)}
+            </span>
+          </span>
+        ) : (
+          target > 1 && (
+            <span className="dash-task-count">
+              {nf(locale, progress)}/{nf(locale, target)}
+            </span>
+          )
+        )}
+      </span>
+      {done && !claimed ? (
+        <button type="button" className="dash-claim" disabled={busy !== null} aria-busy={busy === claimId} onClick={() => onClaim(claimId)}>
+          {claimLabel} <span>{bonus}</span>
+        </button>
+      ) : (
+        <span className={`dash-reward${claimed ? " dash-reward--claimed" : ""}`}>
+          {claimed ? claimedLabel : bonus}
+          {!claimed && <DashSprite kind="bolt" size={16} />}
+        </span>
+      )}
+    </li>
+  );
+}
+
+function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot) => void; href: string }) {
+  const { busy, failed, live, claim } = useClaim(onSnap, t);
+  const s = typeof snap === "object" ? snap : null;
+  return (
+    <Panel icon="scroll" title={t.dailyTasks} tone="gold" doneLabel={t.done} extra={s ? `${s.quests.filter((q) => q.done).length}/${s.quests.length}` : undefined}>
+      {s ? (
+        <ul className="dash-tasks">
+          {s.quests.map((q) => (
+            <TaskRow
+              key={q.id}
+              name={daily.questNames[q.id]}
+              progress={q.progress}
+              target={q.target}
+              done={q.done}
+              claimed={q.claimed}
+              bonus={fill(daily.bonus, q.bonusXp)}
+              claimId={`quest:${q.id}`}
+              claimLabel={daily.claim}
+              claimedLabel={daily.claimed}
+              busy={busy}
+              onClaim={claim}
+              locale={locale}
+            />
+          ))}
+        </ul>
+      ) : (
+        <PanelState state={snap === "error" ? "error" : "loading"} t={t} rows={4} />
+      )}
+      {failed && <p className="dash-error" role="alert">{t.claimFailed}</p>}
+      <p className="sr-only" role="status">{live}</p>
+      <Link href={href} className="dash-panel-link">
+        {t.allTasks} <DashSprite kind="arrow" size={12} />
+      </Link>
+    </Panel>
+  );
+}
+
+function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot) => void; href: string }) {
+  const { busy, failed, live, claim } = useClaim(onSnap, t);
+  const s = typeof snap === "object" ? snap : null;
+  return (
+    <Panel icon="target" title={t.weeklyGoals} tone="coral" doneLabel={t.done} extra={s ? `${s.weekly.filter((q) => q.done).length}/${s.weekly.length}` : undefined}>
+      {s ? (
+        <ul className="dash-tasks dash-tasks--weekly">
+          {s.weekly.map((q) => (
+            <TaskRow
+              key={q.id}
+              name={daily.weeklyNames[q.id]}
+              progress={q.progress}
+              target={q.target}
+              done={q.done}
+              claimed={q.claimed}
+              bonus={fill(daily.bonus, q.bonusXp)}
+              claimId={`weekly:${q.id}:${s.weekKey}`}
+              claimLabel={daily.claim}
+              claimedLabel={daily.claimed}
+              busy={busy}
+              onClaim={claim}
+              showBar
+              locale={locale}
+            />
+          ))}
+        </ul>
+      ) : (
+        <PanelState state={snap === "error" ? "error" : "loading"} t={t} rows={4} />
+      )}
+      {failed && <p className="dash-error" role="alert">{t.claimFailed}</p>}
+      <p className="sr-only" role="status">{live}</p>
+      <Link href={href} className="dash-panel-link">
+        {t.allTasks} <DashSprite kind="arrow" size={12} />
+      </Link>
+    </Panel>
+  );
+}
+
+function PetPanel({ t, extra, href }: { t: DashboardText; extra: Load<Extra>; href: string }) {
+  const pet = typeof extra === "object" ? extra.pet : null;
+  const mood = pet && (["happy", "ok", "sad", "hungry"] as const).find((m) => m === pet.mood);
+  return (
+    <Panel icon="paw" title={t.pet} tone="mint" className="dash-pet">
+      {typeof extra !== "object" ? (
+        <PanelState state={extra} t={t} rows={3} />
+      ) : pet && pet.species ? (
+        <Link href={href} className="dash-pet-link">
+          <span className="dash-pet-stage">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/pets/${pet.species}-${mood ?? "ok"}.webp`} alt="" width={112} height={112} loading="lazy" />
+          </span>
+          <span className="dash-pet-name">{pet.name || t.nav.pets}</span>
+          <span className="dash-pet-meta">
+            {fill(t.petLevel, pet.level)}
+            {mood && <> · {t.mood[mood]}</>}
+          </span>
+          <span className="dash-pet-bar">
+            <DashSprite kind="heart" size={18} />
+            <Bar value={pet.percent} max={100} tone="pink" label={t.petGrowth} valueText={`${pet.percent} %`} />
+          </span>
+        </Link>
+      ) : (
+        <div className="dash-pet-empty">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/home/lobby/pets-scene-v1.webp" alt="" width={384} height={256} loading="lazy" />
+          <p>{t.petNone}</p>
+          <Link href={href} className="dash-btn dash-btn--mint">
+            {t.petAdopt}
+          </Link>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
+type Me = Extract<NonNullable<ReturnType<typeof useAccount>[0]>, { loggedIn: true }> | null;
+
+function ProfilePanel({ t, locale, me, degraded, href }: { t: DashboardText; locale: Locale; me: Me; degraded: boolean; href: string }) {
+  return (
+    <section className="dash-panel dash-profile" data-tone="gold" aria-label={me?.name ?? t.editProfile}>
+      {me ? (
+        <>
+          <span className="dash-profile-avatar">
+            <Avatar id={me.avatar} icon={me.icon} frame={isFrameId(me.frame) ? me.frame : null} size={72} />
+          </span>
+          <div className="dash-profile-main">
+            <p className="dash-profile-name">{me.name ?? "—"}</p>
+            <p className="dash-profile-level">{fill(t.level, me.level)}</p>
+            <Bar value={me.intoLevel} max={me.neededForNext} tone="gold" label={fill(t.level, me.level)} valueText={fillAB(t.xpOf, nf(locale, me.intoLevel), nf(locale, me.neededForNext))} />
+            <p className="dash-profile-xp">{fillAB(t.xpOf, nf(locale, me.intoLevel), nf(locale, me.neededForNext))}</p>
+          </div>
+          <Link href={href} className="dash-icon-btn" aria-label={t.editProfile} title={t.editProfile}>
+            <DashSprite kind="scroll" size={20} />
+          </Link>
+        </>
+      ) : degraded ? (
+        <p className="dash-muted">{t.error}</p>
+      ) : (
+        <PanelState state="loading" t={t} rows={2} />
+      )}
+    </section>
+  );
+}
+
+function ProgressPanel({ t, locale, me, snap, extra, loading }: { t: DashboardText; locale: Locale; me: Me; snap: Snapshot | null; extra: Extra | null; loading: boolean }) {
+  const items: { icon: DashSpriteKind; value: string; label: string; tone: string }[] = [];
+  if (me) items.push({ icon: "crown", value: nf(locale, me.level), label: t.progressStats.level, tone: "gold" });
+  if (me) items.push({ icon: "bolt", value: nf(locale, me.xp), label: t.progressStats.xp, tone: "sky" });
+  if (snap) items.push({ icon: "flame", value: nf(locale, snap.streak.current), label: t.progressStats.streak, tone: "coral" });
+  if (snap) items.push({ icon: "star", value: `${snap.achievements.filter((a) => a.done).length}/${snap.achievements.length}`, label: t.progressStats.achievements, tone: "gold" });
+  if (snap) items.push({ icon: "trophy", value: nf(locale, snap.streak.best), label: t.progressStats.best, tone: "violet" });
+  if (extra?.rank) items.push({ icon: "chart", value: fill(t.rankValue, nf(locale, extra.rank)), label: t.progressStats.rank, tone: "mint" });
+  return (
+    <Panel icon="chart" title={t.progress} tone="violet">
+      {items.length === 0 ? (
+        <PanelState state={loading ? "loading" : "error"} t={t} rows={2} />
+      ) : (
+        <ul className="dash-stats">
+          {items.map((it) => (
+            <li key={it.label} data-tone={it.tone}>
+              <DashSprite kind={it.icon} size={24} />
+              <strong>{it.value}</strong>
+              <span>{it.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Panel>
+  );
+}
+
+function RecommendPanel({ t, snap, extra, hrefs, p, loading }: { t: DashboardText; snap: Snapshot | null; extra: Extra | null; hrefs: Record<DashNavKey, string>; p: string; loading: boolean }) {
+  const recs: { key: string; href: string; title: string; hint: string; icon: DashSpriteKind; art: string }[] = [];
+  if (snap) {
+    const claimable = [...snap.quests, ...snap.weekly].filter((q) => q.done && !q.claimed).length + snap.achievements.filter((a) => a.done && !a.claimed).length;
+    if (claimable > 0) recs.push({ key: "claim", href: hrefs.achievements, title: fill(t.rec.claim, claimable), hint: t.rec.claimHint, icon: "chest", art: "/home/lobby/economy-scene-v1.webp" });
+    if (snap.streak.atRisk) recs.push({ key: "streak", href: hrefs.courses, title: fill(t.rec.streak, snap.streak.current), hint: t.rec.streakHint, icon: "flame", art: "/home/lobby/review-scene-v1.webp" });
+    if (snap.reviewDue > 0) recs.push({ key: "review", href: `${p}/opakovani`, title: fill(t.rec.review, snap.reviewDue), hint: t.rec.reviewHint, icon: "book", art: "/home/lobby/review-scene-v1.webp" });
+    if (snap.pet && snap.pet.hunger < 40) recs.push({ key: "pet", href: hrefs.pets, title: fill(t.rec.pet, snap.pet.name || t.nav.pets), hint: t.rec.petHint, icon: "paw", art: "/home/lobby/pets-scene-v1.webp" });
+  }
+  recs.push({ key: "quiz", href: `${p}/denni-kviz`, title: t.rec.quiz, hint: t.rec.quizHint, icon: "target", art: "/home/lobby/daily-scene-v1.webp" });
+  recs.push({ key: "explore", href: hrefs.courses, title: t.rec.explore, hint: t.rec.exploreHint, icon: "book", art: "/home/lobby/review-scene-v1.webp" });
+  const shown = recs.slice(0, 3);
+  return (
+    <Panel icon="target" title={t.recommended} tone="coral">
+      {loading && !snap && !extra ? (
+        <PanelState state="loading" t={t} rows={2} />
+      ) : (
+        <ul className="dash-recs">
+          {shown.map((r) => (
+            <li key={r.key}>
+              <Link href={r.href} className="dash-rec">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={r.art} alt="" width={96} height={64} loading="lazy" />
+                <span className="dash-rec-text">
+                  <span className="dash-rec-title">{r.title}</span>
+                  <span className="dash-rec-hint">
+                    <DashSprite kind={r.icon} size={14} />
+                    {r.hint}
+                  </span>
+                </span>
+                <DashSprite kind="arrow" size={14} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Panel>
+  );
+}
+
+function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale; extra: Load<Extra> }) {
+  const days = typeof extra === "object" ? extra.days : null;
+  if (!days) {
+    return (
+      <Panel icon="chart" title={t.activity} tone="sky">
+        <PanelState state={extra === "loading" ? "loading" : "error"} t={t} rows={2} />
+      </Panel>
+    );
+  }
+  const week = days.slice(-7);
+  const prev = days.slice(0, 7).reduce((a, d) => a + d.xp, 0);
+  const total = week.reduce((a, d) => a + d.xp, 0);
+  const max = Math.max(1, ...week.map((d) => d.xp));
+  const fmt = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
+  const delta = prev > 0 ? Math.round(((total - prev) / prev) * 100) : null;
+  return (
+    <Panel icon="chart" title={t.activity} tone="sky">
+      <div className="dash-activity">
+        <ol className="dash-chart">
+          {week.map((d) => {
+            const label = fmt.format(new Date(`${d.day}T12:00:00Z`));
+            return (
+              <li key={d.day}>
+                <span className="sr-only">{fillAB(t.chartLabel, label, nf(locale, d.xp))}</span>
+                <span className="dash-chart-col">
+                  <span style={{ height: `${Math.max(d.xp > 0 ? 8 : 3, (d.xp / max) * 100)}%` }} data-empty={d.xp === 0 || undefined} />
+                </span>
+                <span className="dash-chart-day" aria-hidden>
+                  {label}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="dash-activity-sum">
+          <p>
+            <DashSprite kind="clock" size={20} />
+            <span>
+              <strong>{nf(locale, total)} XP</strong>
+              <small>{t.weekXp}</small>
+            </span>
+          </p>
+          <p data-trend={delta === null ? undefined : delta >= 0 ? "up" : "down"}>
+            {delta === null ? <small>{t.noLastWeek}</small> : <small>{fill(t.vsLastWeek, `${delta >= 0 ? "+" : ""}${delta}`)}</small>}
+          </p>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function GuestPanel({ t, locale, auth }: { t: DashboardText; locale: Locale; auth: { login: string; register: string } }) {
+  return (
+    <section className="dash-panel dash-guest" data-tone="violet">
+      <DashSprite kind="chest" size={48} />
+      <div>
+        <h2>{t.guestTitle}</h2>
+        <p>{t.guestText}</p>
+      </div>
+      <div className="dash-hero-actions">
+        <Link href={`/${locale}/prihlaseni`} className="dash-btn dash-btn--gold">
+          {auth.login}
+        </Link>
+        <Link href={`/${locale}/registrace`} className="dash-btn dash-btn--ghost">
+          {auth.register}
+        </Link>
+      </div>
+    </section>
+  );
+}
