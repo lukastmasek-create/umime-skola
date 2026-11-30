@@ -1,12 +1,27 @@
 "use client";
 
-import { HomeLobbyArt } from "@/components/HomeLobbyArt";
+import { Icon } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Gamepad2, Flame, Users } from "lucide-react";
 import { PixelIcon } from "@/components/HomePixelArt";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
+
+const stickerNames: Record<string, string> = { shop: "shop-bag" };
+const companions: Record<string, string[]> = {
+  farm: ["farm", "pets"], city: ["city", "economy"], economy: ["economy", "boards"],
+  pets: ["pets", "farm"], daily: ["daily", "boards"], escape: ["escape", "daily"],
+  review: ["review", "daily"], boards: ["boards", "economy"], together: ["together", "daily"], shop: ["shop-bag", "boards"],
+};
+function LobbyStickers({ kind }: { kind: string }) {
+  return <span className="lobby-stickers" aria-hidden="true">
+    <span className="lobby-sticker-orbit" />
+    <Icon name={stickerNames[kind] ?? kind} size={100} className="lobby-sticker-main" />
+    {companions[kind].map((name, i) => <Icon key={name} name={name} size={36} className={`lobby-sticker-mini lobby-sticker-mini-${i}`} />)}
+    <span className="lobby-sticker-star">✦</span>
+  </span>;
+}
 
 type TabKey = "play" | "challenge" | "together";
 type Card = { key: string; href: string };
@@ -118,7 +133,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
                     <span className="lobby-card-topline" aria-hidden="true">
                       <span>{t.tabs[tab]}</span><span className="lobby-card-index">{String(i + 1).padStart(2, "0")}</span>
                     </span>
-                    <HomeLobbyArt kind={c.key} />
+                    <LobbyStickers kind={c.key} />
                     <span className="lobby-card-copy">
                       <span className="lobby-card-name">{t.games[c.key].name}</span>
                       <span className="lobby-card-description">{t.games[c.key].tag}</span>
@@ -140,7 +155,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
             return (
               <li key={key} className="min-w-0">
                 <Link href={c.href} className="lobby-card lobby-pixel-card lobby-feature-card" data-game={key}>
-                  <HomeLobbyArt kind={key} />
+                  <LobbyStickers kind={key} />
                   <span className="lobby-card-copy">
                     <span className="lobby-card-name">{label}</span>
                     <span className="lobby-card-description">{t.games[key].tag}</span>

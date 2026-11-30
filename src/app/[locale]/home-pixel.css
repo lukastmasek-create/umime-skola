@@ -782,3 +782,32 @@
 :root[data-motion="off"] .home-px .lobby-pixel-card,
 :root[data-motion="off"] .home-px .lobby-pixel-card * { animation: none !important; transition: none !important; }
 :root[data-motion="off"] .home-px .lobby-shell .lobby-pixel-card:is(:hover, :focus-visible, :active) { translate: none; }
+
+/* Compact sticker cartridges, using the original illustrated icon collection. */
+.home-px .lobby-shell .lobby-pixel-card { min-height: 192px; background: linear-gradient(135deg, var(--sticker-color, #2fae6d), var(--card-panel)) !important; }
+.home-px .lobby-pixel-card[data-game="city"], .home-px .lobby-pixel-card[data-game="daily"] { --sticker-color: #3b5bff; }
+.home-px .lobby-pixel-card[data-game="economy"], .home-px .lobby-pixel-card[data-game="together"] { --sticker-color: #e0584a; }
+.home-px .lobby-pixel-card[data-game="pets"], .home-px .lobby-pixel-card[data-game="shop"] { --sticker-color: #7b3dff; }
+.home-px .lobby-pixel-card[data-game="boards"] { --sticker-color: #bb871d; }
+.home-px .lobby-pixel-card[data-game="escape"] { --sticker-color: #158bb3; }
+.home-px .lobby-card-topline { background: transparent; padding-right: 16px; }
+.home-px .lobby-stickers { position: absolute; right: 8px; top: 30px; width: 145px; height: 113px; pointer-events: none; }
+.home-px .lobby-sticker-main { position: absolute; top: 0; right: 12px; rotate: 8deg; filter: drop-shadow(3px 5px 0 #071b2e55); animation: lobby-sticker-float 3s ease-in-out infinite; }
+.home-px .lobby-sticker-mini { position: absolute; filter: drop-shadow(2px 3px 0 #071b2e66); animation: lobby-sticker-float 3.7s ease-in-out infinite reverse; }
+.home-px .lobby-sticker-mini-0 { left: 0; top: 1px; rotate: -18deg; }
+.home-px .lobby-sticker-mini-1 { right: 0; bottom: 0; rotate: 17deg; animation-delay: -1s; }
+.home-px .lobby-sticker-orbit { position: absolute; inset: 8px 12px; border: 2px dashed #ffffff30; rotate: -12deg; }
+.home-px .lobby-sticker-star { position: absolute; left: 12px; bottom: 2px; color: #ffe38d; font-size: 23px; animation: lobby-pixel-twinkle 1.7s steps(2,end) infinite; }
+.home-px .lobby-shell .lobby-pixel-card .lobby-card-copy { border: 0; min-height: 115px; padding: 24px 160px 16px 16px; align-content: center; }
+.home-px .lobby-shell .lobby-feature-card.lobby-pixel-card { min-height: 188px; }
+.home-px .lobby-feature-card .lobby-stickers { top: 8px; right: 6px; scale: .7; transform-origin: top right; }
+.home-px .lobby-shell .lobby-feature-card .lobby-card-copy { padding: 87px 12px 10px; min-height: 146px; }
+.home-px .lobby-pixel-card:hover .lobby-sticker-main { animation-duration: 1s; }
+@keyframes lobby-sticker-float { 50% { translate: 0 -6px; rotate: -4deg; } }
+@media(max-width:639px) {
+ .home-px .lobby-shell .lobby-pixel-card { min-height: 225px; }
+ .home-px .lobby-stickers { top: 25px; right: 2px; scale: .72; transform-origin: top right; }
+ .home-px .lobby-shell .lobby-pixel-card .lobby-card-copy { padding: 96px 10px 10px; min-height: 170px; }
+ .home-px .lobby-shell .lobby-feature-card.lobby-pixel-card { min-height: 213px; }
+ .home-px .lobby-shell .lobby-feature-card .lobby-card-copy { padding-top: 88px; min-height: 165px; }
+}
