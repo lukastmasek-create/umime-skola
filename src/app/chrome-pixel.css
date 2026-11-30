@@ -177,9 +177,15 @@ body > footer.site-footer.chrome-px {
   -webkit-mask-image: linear-gradient(transparent, #000 30%);
   mask-image: linear-gradient(transparent, #000 30%);
   animation: sf-scene-in .9s ease-out both;
+  overflow: hidden;
 }
+.sf-scene-img {
+  position: absolute; inset: -6%; background-size: cover; background-position: center bottom;
+  will-change: transform; animation: sf-drift 40s ease-in-out infinite alternate;
+}
+@keyframes sf-drift { from { transform: scale(1.02) translate3d(-2.5%, 0, 0); } to { transform: scale(1.1) translate3d(2.5%, -1.5%, 0); } }
 @keyframes sf-scene-in { from { opacity: 0; } to { opacity: .9; } }
-@media (prefers-reduced-motion: reduce) { .sf-scene { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sf-scene { animation: none; } .sf-scene-img { animation: none; } }
 body > footer.site-footer.chrome-px::before {
   content: ""; display: block; position: absolute; inset: 0 0 auto; top: 0; width: auto; height: 3px;
   background: var(--cp-stripe); background-size: 280px 3px; box-shadow: none; z-index: 2;

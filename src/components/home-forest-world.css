@@ -20,6 +20,7 @@
 }
 .hp-home-scene {
   position: relative;
+  overflow: hidden;
   flex: 1 1 0;
   min-height: 0;
   background-size: cover;
@@ -135,3 +136,20 @@
 .hp-home-scene { animation: hp-scene-in .9s ease-out both; }
 @keyframes hp-scene-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hp-home-scene { animation: none; } }
+
+/* Slow drifting camera on every scene. Works for any number of scenes: variant by position. */
+.hp-home-scene-img {
+  position: absolute;
+  inset: -6%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  animation: hp-drift-a 38s ease-in-out infinite alternate;
+}
+.hp-home-scene:nth-child(3n + 2) .hp-home-scene-img { animation-name: hp-drift-b; animation-duration: 46s; }
+.hp-home-scene:nth-child(3n + 3) .hp-home-scene-img { animation-name: hp-drift-c; animation-duration: 42s; }
+.hp-home-scene:nth-child(even) .hp-home-scene-img { animation-delay: -17s; }
+@keyframes hp-drift-a { from { transform: scale(1.02) translate3d(-2.5%, 0, 0); } to { transform: scale(1.1) translate3d(2.5%, -1.5%, 0); } }
+@keyframes hp-drift-b { from { transform: scale(1.1) translate3d(2.5%, 1.5%, 0); } to { transform: scale(1.02) translate3d(-2.5%, -1%, 0); } }
+@keyframes hp-drift-c { from { transform: scale(1.04) translate3d(0, 2%, 0); } to { transform: scale(1.1) translate3d(-2%, -2%, 0); } }
+@media (prefers-reduced-motion: reduce) { .hp-home-scene-img { animation: none; transform: scale(1.04); } }

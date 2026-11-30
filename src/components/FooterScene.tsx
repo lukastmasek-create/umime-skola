@@ -8,5 +8,9 @@ export function FooterScene() {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => setSrc(pickScenes(new Date(), 2)[1]), []);
   if (!src) return null;
-  return <span className="sf-scene" aria-hidden="true" style={{ backgroundImage: `url(${src})` }} />;
+  return (
+    <span className="sf-scene" aria-hidden="true">
+      <span className="sf-scene-img" style={{ backgroundImage: `url(${src})` }} />
+    </span>
+  );
 }

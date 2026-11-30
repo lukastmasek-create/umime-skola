@@ -12,7 +12,9 @@ export function HomeForestBackdrop() {
   return (
     <div className="hp-home-forest" aria-hidden="true">
       {scenes.map((src) => (
-        <span key={src} className="hp-home-scene" style={{ backgroundImage: `url(${src})` }} />
+        <span key={src} className="hp-home-scene">
+          <span className="hp-home-scene-img" style={{ backgroundImage: `url(${src})` }} />
+        </span>
       ))}
       <span className="hp-home-forest-shade" />
     </div>
