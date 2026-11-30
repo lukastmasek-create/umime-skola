@@ -1,15 +1,15 @@
 "use client";
 
-import { Icon } from "@/components/Icon";
+import { HomeLobbyArt } from "@/components/HomeLobbyArt";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Gamepad2, Flame, Users, Play } from "lucide-react";
+import { Gamepad2, Flame, Users } from "lucide-react";
 import { PixelIcon } from "@/components/HomePixelArt";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 
 type TabKey = "play" | "challenge" | "together";
-type Card = { key: string; href: string; icon: string; grad: string };
+type Card = { key: string; href: string };
 
 // Zbývá do půlnoci (denní výzva se mění o půlnoci); před načtením prázdné, ať nedojde k nesouladu při hydrataci.
 function useUntilMidnight() {
@@ -38,22 +38,22 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
 
   const cards: Record<TabKey, Card[]> = {
     play: [
-      { key: "farm", href: `${l}/stale-hry/farma`, icon: "farm", grad: "from-[#2fae6d] to-[#0c3b2c]" },
-      { key: "city", href: `${l}/stale-hry/mesto`, icon: "city", grad: "from-[#3b5bff] to-[#0e1a5c]" },
-      { key: "economy", href: `${l}/stale-hry/ekonomika`, icon: "economy", grad: "from-[#e0584a] to-[#5a1f2b]" },
-      { key: "pets", href: `${l}/stale-hry/mazlicci`, icon: "pets", grad: "from-[#7b3dff] to-[#1a0d4d]" },
+      { key: "farm", href: `${l}/stale-hry/farma` },
+      { key: "city", href: `${l}/stale-hry/mesto` },
+      { key: "economy", href: `${l}/stale-hry/ekonomika` },
+      { key: "pets", href: `${l}/stale-hry/mazlicci` },
     ],
     challenge: [
-      { key: "daily", href: `${l}/denni-kviz`, icon: "daily", grad: "from-[#3b5bff] to-[#0e1a5c]" },
-      { key: "escape", href: `${l}/unikovky`, icon: "escape", grad: "from-[#1ec5ff] to-[#0a2b4d]" },
-      { key: "review", href: `${l}/opakovani`, icon: "review", grad: "from-[#f2a35e] to-[#7a2a2a]" },
-      { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#ffc933] to-[#7a4a0a]" },
+      { key: "daily", href: `${l}/denni-kviz` },
+      { key: "escape", href: `${l}/unikovky` },
+      { key: "review", href: `${l}/opakovani` },
+      { key: "boards", href: `${l}/zebricky` },
     ],
     together: [
-      { key: "together", href: `${l}/hrat-spolecne`, icon: "together", grad: "from-[#e0584a] to-[#5a1f2b]" },
-      { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#ffc933] to-[#7a4a0a]" },
-      { key: "shop", href: `${l}/obchod`, icon: "shop-bag", grad: "from-[#7b3dff] to-[#1a0d4d]" },
-      { key: "escape", href: `${l}/unikovky`, icon: "escape", grad: "from-[#1ec5ff] to-[#0a2b4d]" },
+      { key: "together", href: `${l}/hrat-spolecne` },
+      { key: "boards", href: `${l}/zebricky` },
+      { key: "shop", href: `${l}/obchod` },
+      { key: "escape", href: `${l}/unikovky` },
     ],
   };
 
@@ -63,10 +63,10 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
     ["together", t.tabs.together, Users],
   ];
   const quick: Record<string, Card> = {
-    daily: { key: "daily", href: `${l}/denni-kviz`, icon: "daily", grad: "from-[#e0584a] to-[#5a1f2b]" },
-    boards: { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#d69a27] to-[#5c3214]" },
-    review: { key: "review", href: `${l}/opakovani`, icon: "review", grad: "from-[#398d84] to-[#173e57]" },
-    shop: { key: "shop", href: `${l}/obchod`, icon: "shop-bag", grad: "from-[#754bd9] to-[#231651]" },
+    daily: { key: "daily", href: `${l}/denni-kviz` },
+    boards: { key: "boards", href: `${l}/zebricky` },
+    review: { key: "review", href: `${l}/opakovani` },
+    shop: { key: "shop", href: `${l}/obchod` },
   };
 
   return (
@@ -105,7 +105,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: -5, transition: { duration: 0.12 } }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-2 gap-3"
+              className="lobby-game-grid grid grid-cols-2 gap-4"
             >
               {cards[tab].map((c, i) => (
                 <motion.li
@@ -114,14 +114,18 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.28, delay: reduced ? 0 : i * 0.045, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <Link href={c.href} className={`lobby-card bg-gradient-to-br ${c.grad}`}>
-                    <Icon name={c.icon} size={64} className="lobby-emoji" />
-                    <span className="lobby-play" aria-hidden>
-                      <Play className="h-4 w-4" />
+                  <Link href={c.href} className="lobby-card lobby-pixel-card" data-game={c.key}>
+                    <span className="lobby-card-topline" aria-hidden="true">
+                      <span>{t.tabs[tab]}</span><span className="lobby-card-index">{String(i + 1).padStart(2, "0")}</span>
                     </span>
-                    <span className="relative mt-auto block">
-                      <span className="block text-lg font-bold leading-tight">{t.games[c.key].name}</span>
-                      <span className="block text-xs text-white/75">{t.games[c.key].tag}</span>
+                    <HomeLobbyArt kind={c.key} />
+                    <span className="lobby-card-copy">
+                      <span className="lobby-card-name">{t.games[c.key].name}</span>
+                      <span className="lobby-card-description">{t.games[c.key].tag}</span>
+                    </span>
+                    <span className="lobby-card-footer" aria-hidden="true">
+                      <span className="lobby-card-pips"><i /><i /><i /></span>
+                      <span className="lobby-card-action">{t.playBtn}<span className="lobby-pixel-arrow">→</span></span>
                     </span>
                   </Link>
                 </motion.li>
@@ -130,18 +134,22 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           </AnimatePresence>
         </div>
 
-        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={t.promoTag}>
+        <ul className="lobby-quick-grid mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label={t.promoTag}>
           {t.quick.map(({ key, label }) => {
             const c = quick[key];
             return (
               <li key={key} className="min-w-0">
-                <Link href={c.href} className={`lobby-card lobby-feature-card bg-gradient-to-br ${c.grad}`}>
-                  <Icon name={c.icon} size={64} className="lobby-emoji" />
-                  <span className="lobby-play" aria-hidden><Play className="h-4 w-4" /></span>
-                  <span className="relative mt-auto block min-w-0">
-                    <span className="block text-lg font-bold leading-tight">{label}</span>
-                    <span className="block text-xs text-white/85">{t.games[key].tag}</span>
-                    {key === "daily" && <span className="lobby-feature-clock block text-xs text-white/90" aria-live="off">{t.endsIn} <span className="font-mono tabular-nums">{left || "--:--:--"}</span></span>}
+                <Link href={c.href} className="lobby-card lobby-pixel-card lobby-feature-card" data-game={key}>
+                  <HomeLobbyArt kind={key} />
+                  <span className="lobby-card-copy">
+                    <span className="lobby-card-name">{label}</span>
+                    <span className="lobby-card-description">{t.games[key].tag}</span>
+                  </span>
+                  <span className="lobby-card-footer">
+                    {key === "daily" ? (
+                      <span className="lobby-feature-clock" aria-live="off">{t.endsIn} <span className="font-mono tabular-nums">{left || "--:--:--"}</span></span>
+                    ) : <span className="lobby-card-pips" aria-hidden="true"><i /><i /><i /></span>}
+                    <span className="lobby-pixel-arrow" aria-hidden="true">→</span>
                   </span>
                 </Link>
               </li>
