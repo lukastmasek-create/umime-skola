@@ -92,16 +92,18 @@ export function DailyChallenges({
   locale,
   showAchievements = false,
   variant = "stacked",
+  initialSection = "daily",
 }: {
   locale: Locale;
   showAchievements?: boolean;
   variant?: "stacked" | "tabs";
+  initialSection?: Section;
 }) {
   const t = getDailyText(locale);
   const [state, setState] = useState<State>("loading");
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [section, setSection] = useState<Section>("daily");
+  const [section, setSection] = useState<Section>(initialSection);
 
   useEffect(() => {
     let cancelled = false;

@@ -100,7 +100,7 @@ export function DashboardView({
     boards: `${p}/zebricky`,
     pets: `${p}/stale-hry/mazlicci`,
     inventory: `${p}/profil#sbirka`,
-    achievements: `${p}/profil#ukoly`,
+    achievements: `${p}/profil#ukoly-uspechy`,
     friends: `${p}/parta`,
     shop: `${p}/obchod`,
   };
@@ -161,8 +161,8 @@ export function DashboardView({
               <GuestPanel t={t} locale={locale} auth={auth} />
             ) : (
               <div className="dash-widgets">
-                <DailyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={(v) => setSnap(v)} href={hrefs.achievements} />
-                <WeeklyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={(v) => setSnap(v)} href={hrefs.achievements} />
+                <DailyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={(v) => setSnap(v)} href={`${p}/profil#ukoly`} />
+                <WeeklyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={(v) => setSnap(v)} href={`${p}/profil#ukoly-tydenni`} />
               </div>
             )}
           </div>
@@ -635,7 +635,7 @@ function ProgressPanel({ t, locale, me, snap, extra, loading }: { t: DashboardTe
   if (me) items.push({ icon: "crown", value: nf(locale, me.level), label: t.progressStats.level, tone: "gold", href: `${profile}#prehled` });
   if (me) items.push({ icon: "bolt", value: nf(locale, me.xp), label: t.progressStats.xp, tone: "sky", href: `${profile}#prehled` });
   if (snap) items.push({ icon: "flame", value: nf(locale, snap.streak.current), label: t.progressStats.streak, tone: "coral", href: `${profile}#ukoly` });
-  if (snap) items.push({ icon: "star", value: `${snap.achievements.filter((a) => a.done).length}/${snap.achievements.length}`, label: t.progressStats.achievements, tone: "gold", href: `${profile}#ukoly` });
+  if (snap) items.push({ icon: "star", value: `${snap.achievements.filter((a) => a.done).length}/${snap.achievements.length}`, label: t.progressStats.achievements, tone: "gold", href: `${profile}#ukoly-uspechy` });
   if (snap) items.push({ icon: "trophy", value: nf(locale, snap.streak.best), label: t.progressStats.best, tone: "violet", href: `${profile}#ukoly` });
   if (extra?.rank) items.push({ icon: "chart", value: fill(t.rankValue, nf(locale, extra.rank)), label: t.progressStats.rank, tone: "mint", href: `/${locale}/zebricky` });
   return (
