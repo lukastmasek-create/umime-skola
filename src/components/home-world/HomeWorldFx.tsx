@@ -31,7 +31,7 @@ export function HomeWorldFx() {
     const hero = home.querySelector<HTMLElement>(".uh-hero");
     const world = home.querySelector<HTMLElement>(".uh-world");
     const scenes = Array.from(home.querySelectorAll<HTMLElement>(".uh-backdrop-scene"));
-    const rates = [0.1, 0.18, 0.26];
+    const rates = [0.12, 0.2];
     const bar = barRef.current;
     const cleanups: (() => void)[] = [];
 
@@ -111,7 +111,7 @@ export function HomeWorldFx() {
         const r = scenes[i].getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) continue;
         const d = (vh / 2 - (r.top + r.height / 2)) * (rates[i] ?? 0.2);
-        scenes[i].style.setProperty("--uhfx-drift", `${Math.round(clamp(d, -60, 60))}px`);
+        scenes[i].style.setProperty("--uhfx-drift", `${Math.round(clamp(d, -50, 50))}px`);
       }
       if (bar) {
         const max = root.scrollHeight - vh;

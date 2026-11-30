@@ -1,0 +1,231 @@
+/* „Živá scenérie“ úvodní stránky: světla v hero, světlušky, paralaxa, nástup sekcí a průběh čtení.
+   Animuje jen transform/opacity. Pohyb se vypne v base.css (prefers-reduced-motion, html[data-motion="off"]);
+   skrývání obsahu před nástupem platí jen pod html.uh-fx, kterou nastavuje HomeWorldFx. */
+
+/* ---------- Živější barvy ilustrací ---------- */
+.uh-home .uh-hero-img { filter: saturate(1.28) contrast(1.06) brightness(1.03); }
+.uh-home .uh-backdrop-scene img { filter: saturate(1.3) contrast(1.06) brightness(1.06); }
+
+/* ---------- Kamera hero: obrázek + vrstva svázaná s jeho ořezem ---------- */
+.uh-scn-cam {
+  position: absolute; inset: 0;
+  container-type: size;
+  transform:
+    translate3d(calc(var(--uhfx-mx, 0) * -12px), calc(var(--uhfx-par, 0px) + var(--uhfx-my, 0) * -8px), 0)
+    scale(var(--uhfx-zoom, 1));
+}
+html.uh-fx .uh-scn-cam { --uhfx-zoom: 1.04; will-change: transform; }
+
+/* Kopíruje rámeček obrázku po object-fit: cover (stejný object-position jako hero.css),
+   takže procenta níže = procenta obrázku 1672×941 na všech šířkách; co je mimo ořez, ořízne hero. */
+.uh-scn-stage {
+  --sw: max(100cqw, 100cqh * 1672 / 941);
+  --sh: max(100cqh, 100cqw * 941 / 1672);
+  position: absolute;
+  width: var(--sw); height: var(--sh);
+  left: calc((100cqw - var(--sw)) * .14);
+  top: calc((100cqh - var(--sh)) * .62);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .uh-scn-stage { left: calc((100cqw - var(--sw)) * .5); top: calc((100cqh - var(--sh)) * .4); }
+}
+.uh-scn-stage > * { position: absolute; display: block; }
+
+/* Lucerna: teplá kulatá záře, nepravidelné blikání plamene. */
+.uh-scn-lantern {
+  left: 19%; top: 30.8%;
+  width: 26%; aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff0b8f2 0%, #ffc24ab3 14%, #ff9a2e66 36%, #ff8a2026 58%, #ff8a2000 76%);
+  animation: uhfx-flicker 3.2s steps(1, end) infinite, uhfx-breathe 4.6s ease-in-out infinite;
+}
+.uh-scn-lantern > span {
+  position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fffbe8, #ffe07acc 45%, #ffb52e00 100%);
+  animation: uhfx-flicker 1.7s steps(1, end) infinite reverse;
+}
+@keyframes uhfx-flicker {
+  0% { opacity: 1; } 12% { opacity: .82; } 19% { opacity: .97; } 33% { opacity: .74; } 41% { opacity: 1; }
+  58% { opacity: .88; } 66% { opacity: .7; } 72% { opacity: .95; } 86% { opacity: .8; }
+}
+@keyframes uhfx-breathe { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.08); } }
+
+/* Slunce: měkké pulzování. */
+.uh-scn-sun {
+  left: 66%; top: 40%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, #fff2b8aa 0%, #ffc06866 22%, #ff7a8a2a 50%, #ff7a8a00 75%);
+  animation: uhfx-sun 6s ease-in-out infinite;
+}
+@keyframes uhfx-sun { 0%, 100% { opacity: .65; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+
+/* Anténa robota a okna hradu: drobná světla. */
+.uh-scn-antenna {
+  left: 12.3%; top: 43.4%; width: 3.2%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, #e6fbff 0%, #7fe3ffcc 30%, #39b8ff00 100%);
+  animation: uhfx-blink 2.4s ease-in-out infinite;
+}
+.uh-scn-castle {
+  left: 88.5%; top: 31%; width: 13%; aspect-ratio: 1.6; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, #ffd77a66, #ffb04a22 60%, #ffb04a00);
+  animation: uhfx-blink 5.2s ease-in-out infinite;
+}
+@keyframes uhfx-blink { 0%, 100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.12); } }
+
+/* Vodopády: svislé světlé pruhy stékající dolů, maska změkčí okraje. */
+.uh-scn-fall {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(transparent, #000 15%, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(transparent, #000 15%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+.uh-scn-fall-a { left: 90.4%; top: 40.5%; width: 6%; height: 17.5%; }
+.uh-scn-fall-b { left: 81.8%; top: 61%; width: 9.4%; height: 15.5%; }
+.uh-scn-fall > span {
+  position: absolute; left: 0; right: 0; top: -100%; height: 200%;
+  background:
+    repeating-linear-gradient(180deg, #ffffff00 0 14px, #e9fbffcc 14px 22px, #ffffff00 22px 46px, #bfefff88 46px 50px, #ffffff00 50px 72px),
+    repeating-linear-gradient(90deg, #ffffff00 0 5px, #ffffff 5px 7px, #ffffff00 7px 12px);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px, #0008 6px 8px, transparent 8px 11px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px, #0008 6px 8px, transparent 8px 11px);
+  opacity: .8;
+  animation: uhfx-fall 1.1s linear infinite;
+}
+.uh-scn-fall-b > span { animation-duration: 1.4s; opacity: .7; }
+@keyframes uhfx-fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 72px, 0); } }
+
+/* Hvězdy: pixelové křížky, které se rozsvěcují a hasnou. */
+.uh-scn-stars { inset: 0; }
+.uh-scn-stars i {
+  position: absolute; width: 2px; height: 2px; background: #fff;
+  box-shadow: 2px 0 #fff9, -2px 0 #fff9, 0 2px #fff9, 0 -2px #fff9, 0 0 6px 1px #e9dcffaa;
+  opacity: .2;
+  animation: uhfx-twinkle var(--d, 3s) ease-in-out var(--dl, 0s) infinite;
+}
+.uh-scn-stars i.is-big { width: 3px; height: 3px; box-shadow: 3px 0 #fffa, -3px 0 #fffa, 0 3px #fffa, 0 -3px #fffa, 0 0 9px 2px #ffe9b3aa; }
+@keyframes uhfx-twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 45% { opacity: 1; transform: scale(1.15); } 60% { opacity: .7; transform: scale(1); } }
+
+/* Odlesky na hladině řeky. */
+.uh-scn-glints { inset: 0; }
+.uh-scn-glints i {
+  position: absolute; width: 10px; height: 2px; background: #fff;
+  box-shadow: 0 0 6px 1px #bfe9ffcc;
+  opacity: 0;
+  animation: uhfx-glint 3.6s ease-in-out var(--dl, 0s) infinite;
+}
+@keyframes uhfx-glint { 0%, 70%, 100% { opacity: 0; transform: scaleX(.3); } 80% { opacity: .95; transform: scaleX(1.4); } 90% { opacity: .3; transform: scaleX(.8); } }
+
+/* Pomalý světelný přejezd po obloze. */
+.uh-scn-sweep {
+  left: 0; top: 0; width: 45%; height: 48%;
+  background: linear-gradient(100deg, #ffffff00 20%, #ffd9f022 45%, #fff3d433 52%, #ffffff00 75%);
+  animation: uhfx-sweep 16s ease-in-out infinite;
+}
+@keyframes uhfx-sweep { 0% { transform: translate3d(-60%, 0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate3d(230%, 0, 0); opacity: 0; } }
+
+/* ---------- Světlušky (hero) a stoupající světélka (pozadí sekcí) ---------- */
+.uh-scn-flies {
+  position: absolute; inset: 0; pointer-events: none;
+  transform: translate3d(calc(var(--uhfx-mx, 0) * 22px), calc(var(--uhfx-my, 0) * 14px), 0);
+}
+.uh-fly {
+  position: absolute; display: block;
+  background: #fff3a8;
+  box-shadow: 0 0 4px 1px #ffe36acc, 0 0 12px 4px #ffb52e66;
+  opacity: 0;
+  animation: uhfx-drift var(--d, 10s) ease-in-out var(--dl, 0s) infinite, uhfx-glow var(--b, 2s) ease-in-out var(--dl, 0s) infinite;
+}
+.uh-fly-m { background: #d8fff0; box-shadow: 0 0 4px 1px #8affd6cc, 0 0 12px 4px #36e0b066; }
+.uh-fly-v { background: #f1e2ff; box-shadow: 0 0 4px 1px #c9a3ffcc, 0 0 12px 4px #8b5cf688; }
+@keyframes uhfx-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(calc(var(--dx) * .6), calc(var(--dy) * .4), 0); }
+  66% { transform: translate3d(calc(var(--dx) * -.4), calc(var(--dy) * .75), 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes uhfx-glow { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+/* Bez animace (reduced motion) jsou světlušky jen tlumeně vidět, ne zmizelé. */
+.uh-fly { opacity: .55; }
+html.uh-fx .uh-fly { opacity: 0; }
+
+.uh-backdrop > .uh-world-motes, .uh-backdrop > .uh-world-glows { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.uh-mote { animation: uhfx-rise var(--d, 14s) linear var(--dl, 0s) infinite; }
+@keyframes uhfx-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: .9; }
+  50% { transform: translate3d(var(--dx), calc(var(--rise) * .5), 0); opacity: .45; }
+  62% { opacity: 1; }
+  100% { transform: translate3d(calc(var(--dx) * -.3), var(--rise), 0); opacity: 0; }
+}
+
+/* Barevné záře za panely (fialová / zlatá), pomalu dýchají. */
+.uh-wg {
+  position: absolute; width: min(70vw, 760px); aspect-ratio: 1; border-radius: 50%;
+  animation: uhfx-wg 9s ease-in-out infinite;
+}
+.uh-wg-v { background: radial-gradient(closest-side, #8b5cf659, #6d3fe024 50%, #6d3fe000); }
+.uh-wg-g { background: radial-gradient(closest-side, #ffb52e40, #f29a1f1a 50%, #f29a1f00); animation-delay: -4.5s; }
+@keyframes uhfx-wg { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.08); } }
+
+/* Pozadí sekcí: jemná paralaxa jednotlivých scén. */
+html.uh-fx .uh-backdrop-scene img { transform: translate3d(0, var(--uhfx-drift, 0px), 0) scale(1.1); }
+
+/* Pauza, když je oblast mimo obrazovku. */
+.uh-fx-idle :is(.uh-scn-stage, .uh-scn-flies, .uh-world-motes, .uh-world-glows) *,
+.uh-fx-idle :is(.uh-scn-stage, .uh-scn-flies) > * { animation-play-state: paused !important; }
+
+/* Na úzkých obrazovkách méně částic. */
+@media (max-width: 639px) {
+  .uh-scn-flies .uh-fly:nth-child(2n), .uh-world-motes .uh-fly:nth-child(2n) { display: none; }
+  .uh-wg { width: 120vw; }
+}
+
+/* ---------- Ukazatel průběhu čtení ---------- */
+.uh-fx-progress { display: none; }
+html.uh-fx .uh-fx-progress {
+  display: block;
+  /* Dole v okně: <main> je izolovaný (isolation), takže nahoře by ho překryla lepivá hlavička. */
+  position: fixed; left: 0; bottom: 0; z-index: 60;
+  width: 100%; height: 3px;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--uhfx-p, 0));
+  background: linear-gradient(90deg, var(--uh-gold), #ff7ab8 50%, var(--uh-violet));
+  box-shadow: 0 0 8px #ffc23daa, 0 0 16px #8b5cf688;
+}
+
+/* ---------- Nástup sekcí při scrollu ---------- */
+html.uh-fx .uh-stack > [data-uh-reveal="wait"] { opacity: 0; }
+html.uh-fx [data-uh-reveal="in"] { animation: uhfx-rv-up .75s cubic-bezier(.2, .9, .25, 1.1) both; }
+html.uh-fx [data-uh-reveal="in"][data-uh-fx="pop"] {
+  animation: uhfx-rv-pop .6s cubic-bezier(.25, 1.5, .45, 1) calc(.18s + var(--uh-i, 0) * 70ms) both;
+}
+html.uh-fx [data-uh-reveal="in"][data-uh-fx="flip"] {
+  animation: uhfx-rv-flip .7s cubic-bezier(.25, 1.4, .45, 1) calc(.2s + var(--uh-i, 0) * 110ms) both;
+}
+@keyframes uhfx-rv-up {
+  from { opacity: 0; transform: translate3d(0, 48px, 0) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes uhfx-rv-pop {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.82); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes uhfx-rv-flip {
+  from { opacity: 0; transform: perspective(600px) rotateX(-85deg) scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Pojistka: bez pohybu se nic neskrývá ani nehýbe, i kdyby třída zůstala. */
+@media (prefers-reduced-motion: reduce) {
+  html.uh-fx .uh-home [data-uh-reveal] { opacity: 1 !important; animation: none !important; }
+  html.uh-fx .uh-fx-progress { display: none; }
+  .uh-scn-cam, .uh-scn-flies, html.uh-fx .uh-backdrop-scene img { transform: none !important; }
+}
+html[data-motion="off"].uh-fx .uh-home [data-uh-reveal] { opacity: 1 !important; animation: none !important; }
+html[data-motion="off"] .uh-fx-progress { display: none !important; }
+html[data-motion="off"] :is(.uh-scn-cam, .uh-scn-flies, .uh-backdrop-scene img) { transform: none !important; }
+html[data-motion="off"] .uh-home .uh-fly { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .uh-home .uh-fly { opacity: .55 !important; } }
