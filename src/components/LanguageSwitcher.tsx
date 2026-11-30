@@ -47,7 +47,7 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex min-h-11 items-center gap-1.5 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-2.5 py-1 text-sm font-semibold hover:bg-[var(--surface-muted)]"
+        className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-2.5 py-1 text-sm font-semibold hover:bg-[var(--surface-muted)]"
         aria-label={`Language: ${localeNames[current]}`}
         aria-haspopup="true"
         aria-expanded={open}

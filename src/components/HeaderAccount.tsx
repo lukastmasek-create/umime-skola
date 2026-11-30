@@ -94,9 +94,9 @@ export function HeaderAccount({
   if (!account.loggedIn) {
     return (
       <>
-        <Link href={`/${locale}/prihlaseni`} aria-label={loginLabel} className={`inline-flex whitespace-nowrap ${linkClass}`}>
-          <SketchIcon kind="user" size={18} className="mr-1 shrink-0 min-[400px]:hidden" />
-          <span className="hidden min-[400px]:inline">{loginLabel}</span>
+        <Link href={`/${locale}/prihlaseni`} aria-label={loginLabel} className={`inline-flex min-h-11 items-center justify-center whitespace-nowrap ${linkClass}`}>
+          <SketchIcon kind="user" size={18} className="shrink-0 min-[480px]:hidden" />
+          <span className="hidden min-[480px]:inline">{loginLabel}</span>
         </Link>
         <Link
           href={`/${locale}/registrace`}
@@ -118,11 +118,12 @@ export function HeaderAccount({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={t.nav}
-        className="flex items-center gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] py-0.5 pl-0.5 pr-3 text-sm font-bold hover:bg-[var(--surface-muted)]"
+        aria-label={`${t.nav}, ${t.level} ${account.level}`}
+        className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-[5px] text-sm font-bold hover:bg-[var(--surface-muted)] md:py-0.5 md:pl-0.5 md:pr-3"
       >
         <Avatar id={account.avatar} icon={account.icon} size={30} frame={isFrameId(account.frame) ? account.frame : null} />
-        <span>
+        {/* Na telefonech a menších tabletech zůstane jen avatar, úroveň čte čtečka z aria-label. */}
+        <span className="hidden md:inline" aria-hidden>
           {t.level} {account.level}
         </span>
       </button>
