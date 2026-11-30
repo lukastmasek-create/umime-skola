@@ -13,11 +13,9 @@ import type { HomeTransText } from "@/i18n/home-trans";
 // Animace běží jen poblíž obrazovky; bez scroll listenerů a animační smyčky.
 // Mince a zvuk sdílí stav s HomeCoinHud přes localStorage a událost „hp-store“.
 
-type Icon = "star" | "check" | "bulb" | "flag" | "bolt" | "search" | "pulse";
 type Scenery = "lamp" | "chest" | "sign" | "crystal";
 export type TransCritter = { kind: CritterKind; dur: number; delay: number; left?: boolean };
 
-const COLORS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
 const COIN = [".yyy.", "yyhyy", "yhyyy", "yyyyy", ".yyy."];
 
 function motionOff() {
@@ -90,7 +88,6 @@ export function HomeTrans({
   blendFrom = fill,
   blendTo = fill,
   label,
-  icons,
   stat,
   ticker,
   t,
@@ -101,7 +98,6 @@ export function HomeTrans({
   blendFrom?: string;
   blendTo?: string;
   label: string;
-  icons: Icon[];
   critters: TransCritter[];
   scenery: { kind: Scenery; x: number }[];
   stat: { n: number; label: string };
@@ -176,13 +172,6 @@ export function HomeTrans({
               <span key={i} className={i < level ? "on" : undefined} style={{ ["--i" as string]: i }} />
             ))}
           </span>
-        </div>
-        <div className="hp-trans-icons" aria-hidden>
-          {icons.map((k, i) => (
-            <span key={i} className="hp-trans-chip" style={{ ["--ac" as string]: COLORS[i % COLORS.length], ["--i" as string]: i }}>
-              <HangIcon kind={k} size={16} />
-            </span>
-          ))}
         </div>
         <div className="hp-trans-stat">
           <HomeCountUp value={stat.n} delay={450} className="hp-trans-stat-n" />
