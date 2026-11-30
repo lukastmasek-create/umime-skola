@@ -30,3 +30,12 @@ Use restrained pixel motes, gentle hover lift and short tab transitions. Honor b
 ## Maintenance
 
 Before changing design, inspect the current components and cascade; globals.css contains historical overrides. Prefer reusing shared illustrations over new art families. Verify the rendered result, especially long localized labels and small screens. This is a source-based review of shared styles, homepage, shop and course structures, not a claim that every route has been visually audited. Update this reference when the user changes the direction.
+
+## Personal dashboard (/prehled)
+
+`src/components/dashboard/` owns the signed-in overview, scoped under `.dash` in `dashboard.css`. It sits under the real site header (no second logo or header); the sidebar continues the header's navy bands and sticks below it using `--dash-top`, measured from `.site-header`. Below 1024px the sidebar becomes a collapsible menu button with `aria-expanded`.
+
+- Scope: Přehled, Kurzy, Hry, Žebříčky, Mazlíčci, Inventář, Úspěchy, Přátelé, Obchod. Laboratoř, 3D encyklopedie, Mapa světa and Simulace are intentionally absent from the dashboard only.
+- Art: `DashHeroScene` (hand-drawn SVG pixel night scene, calm dark left side for the welcome text) and `DashSprites` (16×16 pixel stickers with an automatic ink outline). Destination cards reuse `public/home/lobby/*-scene-v1.webp`.
+- Cards: Kurzy and Hry are large, with sibling quick links (never nested in the card link). Six smaller destination cards fill 2/3/6 columns depending on container width so no grid cell stays empty.
+- Data: only real values from `/api/profil?summary=1`, `/api/denni-vyzvy` and `/api/prehled`. Missing data shows nothing or an honest empty state, never placeholder numbers.
