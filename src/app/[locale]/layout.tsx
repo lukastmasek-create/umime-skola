@@ -8,6 +8,7 @@ import "../pixel-scene.css";
 import "../chrome-pixel.css";
 import "../design-refresh.css";
 import "../smooth-motion.css";
+import "../homepage-refresh.css";
 import { siteSearch } from "@/i18n/site-search";
 import { HeaderShop, MobileMenu, NavTabs } from "@/components/NavTabs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -119,10 +120,10 @@ export default async function LocaleLayout({
         <a href="#obsah" className="skip-link">
           {SKIP_LINK[locale as Locale]}
         </a>
-        <header className="site-header chrome-px sticky top-0 z-40">
+        <header className="site-header chrome-px site-header-refresh sticky top-0 z-40">
           <PixelSky seed={61} clouds={false} className="chrome-sky" />
           <HeaderScroll />
-          <div className="site-header-in mx-auto flex max-w-6xl items-center justify-between gap-1.5 px-3 py-1.5 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6 xl:max-w-7xl">
+          <div className="site-header-in mx-auto flex w-full max-w-[1600px] items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:gap-5 xl:px-8">
             <Link href={`/${locale}`} className="site-logo shrink-0">
               <SiteLogo />
             </Link>
