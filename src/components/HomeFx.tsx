@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-// Efekty úvodní stránky (jen myš, ne dotyk): záře za kurzorem, pixelové jiskry za kurzorem,
+// Efekty úvodní stránky (jen myš, ne dotyk): pixelové jiskry za kurzorem,
 // magnetická hlavní tlačítka, 3D náklon karet a paralaxa karet v hero (.hs-card).
 // Všechno dobíhá s pružným zpožděním (lerp), takže pohyb nikdy neskáče za kurzorem.
 // Mění jen CSS proměnné a vlastnosti translate/transform, nic neposouvá rozložení.
@@ -33,11 +33,6 @@ export function HomeFx() {
     const page = document.querySelector<HTMLElement>(".space-page");
     if (!page) return;
 
-    const glow = document.createElement("div");
-    glow.className = "fx-glow";
-    glow.setAttribute("aria-hidden", "true");
-    document.body.appendChild(glow);
-
     const hero = page.querySelector<HTMLElement>(".gradient-hero");
     const heroCards = hero ? Array.from(hero.querySelectorAll<HTMLElement>(".hs-card")) : [];
 
@@ -51,8 +46,6 @@ export function HomeFx() {
     let sparks = 0;
     let active = false;
 
-    const gx = spring();
-    const gy = spring();
     const px = spring();
     const py = spring();
 
@@ -97,15 +90,9 @@ export function HomeFx() {
       const dt = Math.min(48, now - last);
       last = now;
       if (motionOff()) {
-        glow.style.opacity = "0";
         return;
       }
       let moving = false;
-
-      // záře
-      moving = step(gx, 0.22, dt) || moving;
-      moving = step(gy, 0.22, dt) || moving;
-      glow.style.translate = `${gx.v.toFixed(1)}px ${gy.v.toFixed(1)}px`;
 
       // 3D náklon: aktivní karta se natáčí ke kurzoru, opuštěné se pružně vrací
       const t = active ? (target?.closest<HTMLElement>(TILT) ?? null) : null;
@@ -194,21 +181,13 @@ export function HomeFx() {
       if (e.pointerType !== "mouse") return;
       const dx = e.clientX - mx;
       const dy = e.clientY - my;
-      if (!active) {
-        // první pohyb: záře se objeví rovnou pod kurzorem, ne odněkud z rohu
-        gx.v = gx.to = e.clientX;
-        gy.v = gy.to = e.clientY;
-      }
       active = true;
       mx = e.clientX;
       my = e.clientY;
       target = e.target as Element | null;
-      gx.to = mx;
-      gy.to = my;
       px.to = mx / window.innerWidth - 0.5;
       py.to = my / window.innerHeight - 0.5;
       if (motionOff()) return;
-      glow.style.opacity = "1";
 
       // jiskry podle uražené dráhy, ne podle času: když myš stojí, nic nepadá
       const dist = Math.hypot(mx - lastSparkX, my - lastSparkY);
@@ -222,7 +201,6 @@ export function HomeFx() {
     function onLeave() {
       active = false;
       target = null;
-      glow.style.opacity = "0";
       kick();
     }
     function onDown(e: PointerEvent) {
@@ -254,7 +232,6 @@ export function HomeFx() {
         it.el.classList.remove("fx-mag-on");
       }
       heroCards.forEach((c) => c.style.removeProperty("translate"));
-      glow.remove();
       document.querySelectorAll(".fx-spark").forEach((s) => s.remove());
     };
   }, []);

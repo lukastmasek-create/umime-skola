@@ -11,6 +11,7 @@ import "./home-pixel.css";
 import "./home-motion.css";
 import "@/components/home-trans-cinematic.css";
 import "@/components/home-forest-world.css";
+import "./home-layout.css";
 import { HomeCountUp } from "@/components/HomeCountUp";
 import { FaqItem } from "@/components/FaqItem";
 import { LazyHomeLobby, LazySubjectGlobe, LazyTownLife } from "@/components/HomeLazy";
@@ -141,22 +142,22 @@ export default async function Home({
       <HomeCoinHud t={tt} />
       {/* 1) Vesmír: hrdina a postup */}
       <section className="gradient-hero relative isolate overflow-hidden">
-          <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-10 pt-12 sm:px-6 sm:pt-16 lg:pb-16 lg:pt-20">
-            <div className="flex max-w-3xl flex-col items-center gap-6 text-center lg:max-w-2xl">
-              <span style={{ ["--d" as string]: "0.05s" }} className="hero-in rounded-md border-2 border-[var(--edge)] bg-[var(--surface)]/80 px-2.5 py-1 text-xs font-bold uppercase tracking-widest shadow-[0_0_18px_rgba(124,108,255,0.45)]">
+          <div className="home-hero-layout">
+            <div className="home-hero-copy">
+              <span style={{ ["--d" as string]: "0.05s" }} className="hero-in home-hero-badge">
                 {badge}
               </span>
               <h1
-                className="hero-in neon-h1 text-4xl leading-[1.3] sm:text-5xl lg:text-[3.25rem]"
+                className="hero-in neon-h1 home-hero-title"
                 style={{ ["--d" as string]: "0.18s" }}
               >
                 <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
               </h1>
-              <p className="hero-in max-w-xl text-lg leading-relaxed text-[var(--muted)]" style={{ ["--d" as string]: "0.32s" }}>{dict.home.subtitle}</p>
-              <div className="hero-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4" style={{ ["--d" as string]: "0.46s" }}>
+              <p className="hero-in home-hero-lead" style={{ ["--d" as string]: "0.32s" }}>{dict.home.subtitle}</p>
+              <div className="hero-in home-hero-actions" style={{ ["--d" as string]: "0.46s" }}>
                 <Link
                   href={`/${locale}/kurzy/zakladni`}
-                  className="btn-bouncy btn-cta btn-primary btn-lg btn-dot"
+                  className="btn-bouncy btn-primary btn-lg"
                 >
                   {a.playCta}
                 </Link>
@@ -171,7 +172,7 @@ export default async function Home({
                 </Link>
               </p>
             </div>
-            <div className="hero-in-right w-full">
+            <div className="hero-in-right home-hero-explore">
               <HeroShowcase
                 locale={locale}
                 t={getHomeHeroText(locale as Locale)}
@@ -225,7 +226,7 @@ export default async function Home({
             </div>
             <Link
               href={`/${locale}/kurzy/zakladni`}
-              className="text-sm font-bold text-[var(--accent-green)] hover:underline"
+              className="btn-bouncy btn-secondary home-section-action"
             >
               {h.allCourses} →
             </Link>
