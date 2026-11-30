@@ -75,7 +75,9 @@ export function DashboardView({
   gameLinks,
   daily,
   auth,
+  settingsLabel,
 }: {
+  settingsLabel: string;
   locale: Locale;
   courseLinks: SubLink[];
   gameLinks: SubLink[];
@@ -121,7 +123,7 @@ export function DashboardView({
 
   return (
     <div className="dash">
-      <DashSidebar t={t} hrefs={hrefs} customizeHref={`${p}/nastaveni`} />
+      <DashSidebar t={t} hrefs={hrefs} settingsHref={`${p}/nastaveni`} settingsLabel={settingsLabel} />
       <div className="dash-main">
         <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
 

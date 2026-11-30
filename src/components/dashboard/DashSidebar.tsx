@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Settings } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { DashSprite, type DashSpriteKind } from "./DashSprites";
 import type { DashboardText } from "@/i18n/dashboard";
@@ -24,11 +25,13 @@ export const NAV_ICONS: Record<DashNavKey, DashSpriteKind> = {
 export function DashSidebar({
   t,
   hrefs,
-  customizeHref,
+  settingsHref,
+  settingsLabel,
 }: {
   t: DashboardText;
   hrefs: Record<DashNavKey, string>;
-  customizeHref: string;
+  settingsHref: string;
+  settingsLabel: string;
 }) {
   const [open, setOpen] = useState(false);
   const navId = useId();
@@ -79,9 +82,9 @@ export function DashSidebar({
             </li>
           ))}
         </ul>
-        <Link href={customizeHref} className="dash-customize" onClick={() => setOpen(false)}>
-          <DashSprite kind="gem" size={22} />
-          <span>{t.customize}</span>
+        <Link href={settingsHref} className="dash-customize" onClick={() => setOpen(false)}>
+          <Settings size={22} aria-hidden="true" />
+          <span>{settingsLabel}</span>
         </Link>
       </nav>
     </div>
