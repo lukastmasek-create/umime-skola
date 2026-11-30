@@ -10,6 +10,7 @@ import { HomeWorldDashboard } from "@/components/home-world/HomeWorldDashboard";
 import { HomeWorldSubjects } from "@/components/home-world/HomeWorldSubjects";
 import { HomeWorldBanner } from "@/components/home-world/HomeWorldBanner";
 import { HomeWorldStats } from "@/components/home-world/HomeWorldStats";
+import { HomeWorldBackdrop } from "@/components/home-world/HomeWorldBackdrop";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -55,11 +56,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <div className="uh-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <HomeWorldHero locale={locale} />
-      <div className="uh-stack">
-        <HomeWorldDashboard locale={locale} />
-        <HomeWorldSubjects locale={locale} />
-        <HomeWorldBanner locale={locale} />
-        <HomeWorldStats locale={locale} />
+      <div className="uh-world">
+        <HomeWorldBackdrop />
+        <div className="uh-stack">
+          <HomeWorldDashboard locale={locale} />
+          <HomeWorldSubjects locale={locale} />
+          <HomeWorldBanner locale={locale} />
+          <HomeWorldStats locale={locale} />
+        </div>
       </div>
     </div>
   );
