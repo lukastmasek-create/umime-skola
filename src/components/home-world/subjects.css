@@ -9,10 +9,21 @@
 .uhs-title { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(1.3rem, 1rem + 1.4vw, 1.9rem); line-height: 1.15; min-width: 0; }
 .uhs-title svg { flex: none; }
 .uhs-all {
+  display: inline-flex; align-items: center; gap: 6px;
   color: var(--uh-gold); font-weight: 700; text-decoration: none; white-space: nowrap;
   padding: 4px 2px; border-bottom: 2px solid transparent;
+  text-shadow: 0 1px 0 #1a1033, 0 0 10px #ffc23daa;
+  transition: color .15s ease, border-color .15s ease;
 }
-.uhs-all:hover { border-bottom-color: currentColor; }
+.uhs-all > span { display: inline-block; animation: uhs-arrow-nudge 1.6s steps(1, end) infinite; }
+.uhs-all:hover { border-bottom-color: currentColor; color: #ffe27a; }
+.uhs-all:hover > span { animation-duration: .5s; }
+@keyframes uhs-arrow-nudge {
+  0%, 50%, 100% { translate: 0 0; }
+  60% { translate: 3px 0; }
+  70% { translate: 6px 0; }
+  85% { translate: 2px 0; }
+}
 
 /* Rozvržení: šipky po stranách, tečky pod pásem. Na telefonu jdou šipky do řádku s tečkami. */
 .uhs-car {
@@ -43,10 +54,11 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  /* místo pro zvednutí karty a obrys fokusu */
-  padding: 10px 6px;
-  scroll-padding-inline: 6px;
-  margin-inline: -6px;
+  /* místo pro zvednutí, zvětšení a záři karty i obrys fokusu */
+  padding: 16px 10px;
+  margin-block: -6px;
+  scroll-padding-inline: 10px;
+  margin-inline: -10px;
 }
 .uhs-track::-webkit-scrollbar { display: none; }
 
@@ -59,10 +71,16 @@
   display: block;
   color: #fff;
   text-decoration: none;
-  transition: translate .15s ease, filter .15s ease;
-  filter: drop-shadow(0 3px 0 #0009);
+  perspective: 420px;
+  transition: translate .3s var(--uh-boing), scale .3s var(--uh-boing), filter .15s ease;
+  /* tmavý pixelový stín + barevná neonová záře podle předmětu */
+  filter: drop-shadow(0 3px 0 #0009) drop-shadow(0 0 7px color-mix(in srgb, var(--c1) 70%, transparent));
 }
-.uhs-card:hover { translate: 0 -3px; filter: drop-shadow(0 5px 0 #0009) brightness(1.12); }
+.uhs-card:hover {
+  translate: 0 -5px; scale: 1.05;
+  filter: drop-shadow(0 6px 0 #0009) drop-shadow(0 0 12px var(--c1)) brightness(1.12) saturate(1.15);
+}
+.uhs-card:active { scale: 1.06 .92; translate: 0 -1px; transition-duration: .07s; }
 .uhs-card:focus-visible { outline-offset: 2px; }
 
 /* Plocha karty: vnější vrstva = tmavší okraj, ::before = přechod, ::after = horní odlesk. */
@@ -75,16 +93,47 @@
   padding: 8px 6px;
   clip-path: var(--clip);
   background: var(--edge);
+  transform: rotateX(var(--uh-rx, 0deg)) rotateY(var(--uh-ry, 0deg));
+  transition: transform .35s var(--uh-boing);
 }
+/* Během sledování ukazatele bez zpoždění, po odjetí se karta pružně vrátí. */
+.uhs-card[data-uh-tilt="on"] .uhs-face { transition: transform .06s linear; }
 .uhs-face::before, .uhs-face::after {
   content: ""; position: absolute; inset: 2px; z-index: -1; clip-path: var(--clip);
 }
-.uhs-face::before { background: linear-gradient(160deg, var(--c1), var(--c2)); }
-.uhs-face::after {
-  background: linear-gradient(180deg, #ffffff40 0, #ffffff14 38%, transparent 40%), linear-gradient(0deg, #00000030 0, transparent 22%);
-  box-shadow: inset 0 0 0 2px #ffffff26;
+.uhs-face::before {
+  background:
+    radial-gradient(120% 90% at 30% 15%, #ffffff33, transparent 55%),
+    linear-gradient(160deg, var(--c1), var(--c2));
 }
-.uhs-glyph { flex: none; filter: drop-shadow(0 2px 0 #0006); }
+.uhs-face::after {
+  background: linear-gradient(180deg, #ffffff4d 0, #ffffff14 38%, transparent 40%), linear-gradient(0deg, #00000038 0, transparent 26%);
+  /* vnitřní záře ve světlejší barvě předmětu */
+  box-shadow: inset 0 0 0 2px #ffffff40, inset 0 0 16px color-mix(in srgb, var(--c1) 85%, #fff);
+}
+/* Odlesk, který sleduje ukazatel (proměnné nastavuje HomeWorldJuice). */
+.uhs-shine {
+  position: absolute; inset: 2px; z-index: -1; clip-path: var(--clip);
+  background: radial-gradient(circle at var(--uh-mx, 50%) var(--uh-my, 0%), #ffffffa6 0, #ffffff33 22%, transparent 48%);
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+.uhs-card:hover .uhs-shine { opacity: 1; }
+.uhs-glyph {
+  flex: none;
+  filter: drop-shadow(0 2px 0 #0006) drop-shadow(0 0 6px #ffffff73);
+  animation: uhs-glyph-float 2.4s steps(1, end) infinite;
+  transition: scale .3s var(--uh-boing);
+}
+.uhs-card:nth-child(3n + 2) .uhs-glyph { animation-delay: -.8s; }
+.uhs-card:nth-child(3n + 3) .uhs-glyph { animation-delay: -1.6s; }
+@keyframes uhs-glyph-float { 0%, 50%, 100% { translate: 0 0; } 25% { translate: 0 -2px; } 75% { translate: 0 1px; } }
+.uhs-card:hover .uhs-glyph { scale: 1.22; animation: uh-glyph-wiggle .45s steps(4, end) infinite; }
+/* Ozubené kolo a zeměkoule se při najetí točí. */
+.uhs-card[href*="fyzika"]:hover .uhs-glyph, .uhs-card[href*="zemepis"]:hover .uhs-glyph { animation: uhs-spin .8s steps(8, end) infinite; }
+@keyframes uhs-spin { to { rotate: 360deg; } }
 .uhs-label {
   font-family: var(--font-body), sans-serif;
   font-weight: 800;
@@ -92,7 +141,8 @@
   line-height: 1.1;
   text-align: center;
   overflow-wrap: anywhere;
-  text-shadow: 0 2px 0 #0009, 0 0 4px #0008;
+  /* Úplný tmavý obrys: bílé písmo zůstane čitelné i na nejsvětlejších přechodech. */
+  text-shadow: 1px 0 0 #1a1033, -1px 0 0 #1a1033, 0 1px 0 #1a1033, 0 -1px 0 #1a1033, 0 2px 0 #1a1033, 0 0 6px #000a;
 }
 @media (max-width: 639px) {
   .uhs-label { font-size: .85rem; }

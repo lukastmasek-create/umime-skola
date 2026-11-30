@@ -19,11 +19,11 @@ export function motionOn(): boolean {
 }
 
 function burst(x: number, y: number) {
-  const count = 10;
+  const count = 12;
   for (let i = 0; i < count; i++) {
     const el = document.createElement("span");
     el.setAttribute("aria-hidden", "true");
-    const size = Math.random() < 0.35 ? 8 : 5;
+    const size = i % 3 === 0 ? 10 : i % 3 === 1 ? 7 : 5;
     const color = SPARK_COLORS[i % SPARK_COLORS.length];
     Object.assign(el.style, {
       position: "fixed",
@@ -32,14 +32,14 @@ function burst(x: number, y: number) {
       width: `${size}px`,
       height: `${size}px`,
       background: color,
-      boxShadow: `0 0 6px ${color}, 0 0 0 1px #1a1033`,
+      boxShadow: `0 0 0 2px #1a1033, 0 0 10px 2px ${color}`,
       pointerEvents: "none",
       zIndex: "2147483000",
       willChange: "transform, opacity",
     } satisfies Partial<CSSStyleDeclaration>);
     document.body.appendChild(el);
     const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5;
-    const dist = 28 + Math.random() * 34;
+    const dist = 40 + Math.random() * 46;
     // Zaokrouhlení na celé pixely drží „pixelový“ vzhled.
     const dx = Math.round(Math.cos(angle) * dist);
     const dy = Math.round(Math.sin(angle) * dist);
@@ -49,7 +49,7 @@ function burst(x: number, y: number) {
         { transform: `translate(${Math.round(dx * 0.7)}px, ${Math.round(dy * 0.7)}px) scale(1)`, opacity: 1, offset: 0.55 },
         { transform: `translate(${dx}px, ${dy + 10}px) scale(.3)`, opacity: 0 },
       ],
-      { duration: 520 + Math.random() * 220, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" },
+      { duration: 600 + Math.random() * 260, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" },
     );
     const done = () => el.remove();
     anim.onfinish = done;

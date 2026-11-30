@@ -34,6 +34,9 @@
 .uhb-f-right { --fx: 100%; }
 /* Na širokém displeji má banner stejný poměr jako malba, výřez proto vznikne mírným přiblížením. */
 @media (min-width: 640px) { .uhb-img { scale: 1.35; } }
+/* Ken Burns: aktivní snímek se pomalu přibližuje (transform se násobí se scale výše). Obraz zůstává pixelově ostrý. */
+.uhb-slide[data-active="true"] .uhb-img { animation: uhb-kenburns 14s ease-in-out infinite alternate; }
+@keyframes uhb-kenburns { from { transform: scale(1) translateX(0); } to { transform: scale(1.09) translateX(-1.5%); } }
 
 /* Tmavý měkký závoj za textem, aby byl čitelný i na světlé obloze. */
 .uhb-copy {
@@ -54,7 +57,22 @@
   text-shadow:
     2px 0 0 #1a1033, -2px 0 0 #1a1033, 0 2px 0 #1a1033, 0 -2px 0 #1a1033,
     2px 2px 0 #1a1033, -2px 2px 0 #1a1033, 2px -2px 0 #1a1033, -2px -2px 0 #1a1033,
-    0 4px 0 #1a1033, 0 0 14px #8b5cf6, 0 0 26px #8b5cf6aa;
+    0 4px 0 #1a1033, 0 0 14px #a86bff, 0 0 26px #a86bffaa;
+}
+.uhb-slide[data-active="true"] .uhb-title { animation: uhb-title-glow 2.4s steps(6, jump-none) infinite alternate; }
+@keyframes uhb-title-glow {
+  from {
+    text-shadow:
+      2px 0 0 #1a1033, -2px 0 0 #1a1033, 0 2px 0 #1a1033, 0 -2px 0 #1a1033,
+      2px 2px 0 #1a1033, -2px 2px 0 #1a1033, 2px -2px 0 #1a1033, -2px -2px 0 #1a1033,
+      0 4px 0 #1a1033, 0 0 10px #a86bff, 0 0 20px #a86bff88;
+  }
+  to {
+    text-shadow:
+      2px 0 0 #1a1033, -2px 0 0 #1a1033, 0 2px 0 #1a1033, 0 -2px 0 #1a1033,
+      2px 2px 0 #1a1033, -2px 2px 0 #1a1033, 2px -2px 0 #1a1033, -2px -2px 0 #1a1033,
+      0 4px 0 #1a1033, 0 0 16px #ff4fd8, 0 0 34px #c08bff, 0 0 48px #ff4fd877;
+  }
 }
 .uhb-text {
   margin: 0;
@@ -76,10 +94,19 @@
   font-weight: 800;
   font-size: .9rem;
   text-decoration: none;
-  box-shadow: 0 3px 0 #1a1033;
-  transition: translate .15s ease, background .15s ease;
+  background: linear-gradient(180deg, #ffe45a, #ffbb1f 55%, #ff9a10);
+  box-shadow: 0 3px 0 #1a1033, 0 0 12px #ffc23d99;
+  transition: translate .28s var(--uh-boing), scale .28s var(--uh-boing), background .15s ease;
 }
-.uhb-cta:hover { translate: 0 -2px; background: #ffd56b; }
+.uhb-slide[data-active="true"] .uhb-cta { animation: uhb-cta-pulse 1.8s steps(5, jump-none) infinite alternate; }
+.uhb-cta > span { display: inline-block; transition: translate .25s var(--uh-boing); }
+@keyframes uhb-cta-pulse {
+  from { box-shadow: 0 3px 0 #1a1033, 0 0 6px #ffc23d88; }
+  to { box-shadow: 0 3px 0 #1a1033, 0 0 18px #ffc23d, 0 0 30px #ff7a1f88; }
+}
+.uhb-slide[data-active="true"] .uhb-cta:hover { translate: 0 -3px; background: linear-gradient(180deg, #fff09a, #ffd23f 55%, #ffae2e); animation-play-state: paused; }
+.uhb-cta:hover > span { translate: 4px 0; }
+.uhb-cta:active { translate: 0 1px; scale: 1.04 .92; transition-duration: .07s; }
 
 .uhb-prev, .uhb-next { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; }
 .uhb-prev { left: 10px; }
@@ -91,12 +118,14 @@
   display: flex; align-items: center; gap: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #120a2e99;
+  background: #120a2ebf;
+  box-shadow: 0 0 0 1px #c08bff40, 0 0 12px #8b5cf655;
 }
 .uhb-dots { margin-top: 0; }
 .uhb-play {
   display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0;
-  border-radius: 999px; border: 2px solid #c9b0ff; background: #1a1240; color: var(--uh-ink);
-  cursor: pointer;
+  border-radius: 999px; border: 2px solid #d9c4ff; background: #1a1240; color: var(--uh-ink);
+  cursor: pointer; box-shadow: 0 0 8px #a86bff88;
+  transition: scale .25s var(--uh-boing), background .15s ease;
 }
-.uhb-play:hover { background: #2c1f66; }
+.uhb-play:hover { background: #2c1f66; scale: 1.12; }

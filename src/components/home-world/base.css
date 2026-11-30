@@ -53,7 +53,7 @@
 .uh-h2 {
   font-family: var(--font-heading), var(--font-body), sans-serif; font-weight: 700; color: var(--uh-ink);
   /* Neon: tmavý vržený stín drží kontrast, barevná záře je až vně písmen. */
-  text-shadow: 0 2px 0 #1a1033, 0 0 10px #c08bff, 0 0 22px #a86bffaa, 0 0 34px #ff4fd855;
+  text-shadow: 0 2px 0 #1a1033, 0 0 6px #d9b8ff, 0 0 14px #b06bff, 0 0 28px #ff4fd8aa, 0 0 44px #a86bff88;
 }
 
 /* Ostré pixelové obrázky. */

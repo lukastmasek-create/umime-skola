@@ -62,7 +62,7 @@ export function HomeWorldDashboard({ locale }: { locale: Locale }) {
             </div>
             <p className="uh-dash-text">{t.text}</p>
             <Link href={`/${locale}/prehled`} className="uh-dash-cta">
-              {t.cta} <span aria-hidden>→</span>
+              {t.cta} <span className="uh-dash-cta-arrow" aria-hidden>→</span>
             </Link>
           </div>
 
@@ -121,7 +121,7 @@ export function HomeWorldDashboard({ locale }: { locale: Locale }) {
               {tiles.map((tile) => {
                 const value = stats ? stats[tile.key] : null;
                 return (
-                  <li key={tile.key} className="uh-dash-tile">
+                  <li key={tile.key} className={`uh-dash-tile uh-dash-tile--${tile.key}`}>
                     <PixelGlyph name={tile.glyph} size={26} className="uh-dash-tile-ic" />
                     {loading ? (
                       <span className="uh-dash-tile-body" aria-hidden>

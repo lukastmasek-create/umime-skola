@@ -48,3 +48,15 @@
   animation: uh-stats-skel 1.4s linear infinite;
 }
 @keyframes uh-stats-skel { from { background-position: 200% 0; } to { background-position: 0 0; } }
+
+/* Arkádové doplňky: barevné ikony s neonem, zlatá čísla po doběhnutí poskočí. */
+.uh-stats-ic { filter: drop-shadow(0 2px 0 #0008) drop-shadow(0 0 8px #b18cffaa); animation: uh-stats-ic 2.6s steps(1, end) infinite; transition: scale .3s var(--uh-boing); }
+.uh-stats-item:nth-child(2) .uh-stats-ic { animation-delay: -.65s; }
+.uh-stats-item:nth-child(3) .uh-stats-ic { animation-delay: -1.3s; }
+.uh-stats-item:nth-child(4) .uh-stats-ic { animation-delay: -1.95s; }
+@keyframes uh-stats-ic { 0%, 70%, 100% { translate: 0 0; } 78% { translate: 0 -4px; } 86% { translate: 0 -1px; } 92% { translate: 0 -2px; } }
+.uh-stats-item:hover .uh-stats-ic { scale: 1.18; animation: uh-glyph-wiggle .45s steps(4, end) infinite; }
+.uh-stats-num { text-shadow: 0 2px 0 #1a1033, 0 0 12px #c08bffaa, 0 0 24px #ff4fd855; }
+.uh-stats-item:hover .uh-stats-num { color: var(--uh-gold); text-shadow: 0 2px 0 #1a1033, 0 0 12px #ffc23d; }
+.uh-stats-count { display: inline-block; }
+.uh-stats-pop { animation: uh-pop .45s var(--uh-boing) 1; color: #fff8e8; }
