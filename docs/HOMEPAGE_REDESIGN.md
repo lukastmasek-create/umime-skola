@@ -34,7 +34,7 @@ The three framed discovery images are crops from the same world. They do not for
 - Course and language dropdowns support keyboard navigation and Escape focus restoration.
 - Language links preserve query parameters and hashes in their actual hrefs, including opening a link in another tab.
 - Header controls and the added primary interactions target 44px or larger touch areas.
-- Both carousels have keyboard controls, clear boundary/selection states, and appropriately inactive hidden slides. Autoplay pauses offscreen, in a hidden tab, on focus, and after manual interaction until explicitly resumed.
+- Both carousels support keyboard navigation and clear boundary or selection states. Inactive discovery slides are inert. Discovery autoplay pauses while offscreen, in a hidden tab, or hovered; focus or manual selection stops it until Play is selected.
 
 ### Honest account and statistics states
 
@@ -91,13 +91,13 @@ The first local Playwright invocation could not launch any browser: `/usr/bin/ch
 
 The cloud preview later stopped responding (`ERR_CONNECTION_REFUSED`). Its error page could not be inspected/reported because the browser authority policy rejects the internal error-page protocol. No indirect browser-control workaround was used. A responsive iframe harness attempted earlier was also blocked. No final five-width screenshot set was produced, and intermediate screenshots are not presented as final evidence.
 
-[GitHub Actions run 46509755063](https://github.com/lukastmasek-create/umime-skola/actions/runs/46509755063) failed before executing workflow steps. The connector returned an empty step list and no available job log. Its exact runner-level reason could not be retrieved through the available tools. It did not execute browser or PostgreSQL tests. The repository's Supabase integration also reported that automatic preview branches are disabled; that setting was not changed.
+[GitHub Actions run 46509755063](https://github.com/lukastmasek-create/umime-skola/actions/runs/46509755063) and [the run after incorporating current main, 46510234242](https://github.com/lukastmasek-create/umime-skola/actions/runs/46510234242), failed before executing workflow steps. The connector returned empty step lists and no available job log. The exact runner-level reason could not be retrieved through the available tools. Neither run executed browser or PostgreSQL tests. The repository's Supabase integration also reported that automatic preview branches are disabled; that setting was not changed.
 
 ## Prepared browser verification
 
 `tests/browser/home-world.spec.mjs` replaces the obsolete `home-lobby` suite. It contains **14 cases** and passes syntax, test discovery, and targeted lint checks. In a working test environment it checks:
 
-- 360, 390, 768, 1024, and 1440px viewports at 900px height, including header control edges/targets, selected layout container edges, correct artwork source, loaded image, backdrop stage coverage, hero screenshots, and full-page screenshots.
+- 360, 390, 768, 1024, and 1440px viewports at 900px height with reduced motion enabled, including header control edges/targets, selected layout container edges, correct artwork source, loaded image, backdrop stage coverage, hero screenshots, and full-page screenshots.
 - Actual guest/statistics responses plus injected statistics failure and retry.
 - Five course destination headings, footer hrefs, and cookie-dialog Escape/focus behavior.
 - Mobile/desktop menu keyboard handling and Czech-to-English query/hash preservation.
