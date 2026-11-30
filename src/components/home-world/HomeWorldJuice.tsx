@@ -32,7 +32,7 @@ function burst(x: number, y: number) {
       width: `${size}px`,
       height: `${size}px`,
       background: color,
-      boxShadow: `0 0 0 2px #1a1033, 0 0 10px 2px ${color}`,
+      boxShadow: `0 0 0 1px #1a1033, 0 0 10px 2px ${color}`,
       pointerEvents: "none",
       zIndex: "2147483000",
       willChange: "transform, opacity",

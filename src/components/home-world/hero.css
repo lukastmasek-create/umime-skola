@@ -123,7 +123,7 @@
 .uh-hero-slot--gold { --aura: #ffc23dcc; --aura-2: #ff7a1f59; }
 .uh-hero-slot--gold::before { animation-delay: -1.2s; }
 @keyframes uh-hero-bob { from { translate: 0 0; } to { translate: 0 -4px; } }
-@keyframes uh-hero-aura { from { opacity: .3; scale: .97; } to { opacity: 1; scale: 1.04; } }
+@keyframes uh-hero-aura { from { opacity: .55; scale: .97; } to { opacity: 1; scale: 1.04; } }
 
 .uh-hero-btn {
   --st: 4px;
