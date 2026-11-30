@@ -19,7 +19,7 @@ const snapshot = {
   ],
 };
 
-for (const width of [390, 1440, 1920]) {
+for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
   test(`signed-in overview details work at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -59,11 +59,33 @@ for (const width of [390, 1440, 1920]) {
     const widgets = page.locator(".dash-widgets");
     const [dailyPanel, weeklyPanel] = await widgets.locator(".dash-panel").all();
     const [dailyBox, weeklyBox] = await Promise.all([dailyPanel.boundingBox(), weeklyPanel.boundingBox()]);
-    if (width === 390) {
+    if (await widgets.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length === 1)) {
       expect(weeklyBox.y).toBeGreaterThanOrEqual(dailyBox.y + dailyBox.height);
     } else {
       expect(weeklyBox.y).toBeCloseTo(dailyBox.y);
       expect(Math.abs(weeklyBox.height - dailyBox.height)).toBeLessThan(56);
+    }
+
+    if (width === 1440) {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      const surfaces = [
+        [page.locator(".dash-card-link").first(), page.locator(".dash-card").first()],
+        [weekly.locator("..").locator(".dash-panel-target").first(), weekly.locator("..").first()],
+        [links.first(), links.first()],
+        [page.locator(".dash-rec").first(), page.locator(".dash-rec").first()],
+        [page.locator(".dash-nav-link").last(), page.locator(".dash-nav-link").last()],
+      ];
+      for (const [target, surface] of surfaces) {
+        await target.hover();
+        await expect(surface).toHaveCSS("translate", "0px -3px");
+        await page.mouse.down();
+        await expect(surface).toHaveCSS("translate", "0px 1px");
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+      }
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await weekly.locator("..").locator(".dash-panel-target").hover();
+      await expect(weekly.locator("..")).toHaveCSS("translate", "none");
     }
 
     await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
