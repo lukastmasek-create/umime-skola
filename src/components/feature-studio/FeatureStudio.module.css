@@ -294,9 +294,10 @@
   .root *, .root *::before, .root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 @media print {
-  body { background: white !important; color: #141414 !important; }
+  :global(body):has(.root) { background: white !important; color: #141414 !important; }
   .root { background: white !important; color: #141414 !important; min-height: auto; padding: 0; }
-  .hero, .site-header, .site-footer, .featureFooter, .noPrint { display: none !important; }
+  .hero, .featureFooter, .noPrint { display: none !important; }
+  :global(body):has(.root) :global(.site-header), :global(body):has(.root) :global(.site-footer) { display: none !important; }
   .main { max-width: none; padding: 0; }
   .panel { color: #111; border: 0; box-shadow: none; background: white; padding: 0; }
   .printOnly { display: block !important; }

@@ -53,43 +53,58 @@ export function HomeWorldSubjects({ locale }: { locale: Locale }) {
   const measure = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    const w = Math.max(1, el.clientWidth);
-    const count = max <= 1 ? 1 : Math.ceil(max / w - 0.05) + 1;
-    setPages(count);
+    const offsets = pageOffsets(el);
+    const max = Math.max(0, el.scrollWidth - el.clientWidth);
+    const closest = offsets.reduce((best, offset, i) =>
+      Math.abs(offset - el.scrollLeft) < Math.abs(offsets[best] - el.scrollLeft) ? i : best, 0);
+    setPages(offsets.length);
     setAtStart(el.scrollLeft <= 1);
     setAtEnd(el.scrollLeft >= max - 1);
-    setPage(el.scrollLeft >= max - 1 ? count - 1 : Math.min(count - 1, Math.round(el.scrollLeft / w)));
+    setPage(closest);
   }, []);
 
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
     measure();
-    const ro = new ResizeObserver(() => measure());
-    ro.observe(el);
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    ro?.observe(el);
+    window.addEventListener("resize", measure);
     el.addEventListener("scroll", measure, { passive: true });
     return () => {
-      ro.disconnect();
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
       el.removeEventListener("scroll", measure);
     };
   }, [measure]);
 
   const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: scrollBehavior() });
+    goTo(page + dir);
   };
   const goTo = (i: number) => {
     const el = trackRef.current;
-    if (el) el.scrollTo({ left: Math.min(i * el.clientWidth, el.scrollWidth - el.clientWidth), behavior: scrollBehavior() });
+    if (!el) return;
+    const offsets = pageOffsets(el);
+    el.scrollTo({ left: offsets[Math.max(0, Math.min(i, offsets.length - 1))], behavior: scrollBehavior() });
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); scrollByPage(1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); scrollByPage(-1); }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const cards = Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>(".uhs-card"));
+    const current = cards.indexOf(e.target as HTMLAnchorElement);
+    if (current < 0) return;
+    let next = current;
+    if (e.key === "ArrowRight") next = Math.min(cards.length - 1, current + 1);
+    else if (e.key === "ArrowLeft") next = Math.max(0, current - 1);
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = cards.length - 1;
+    else return;
+    e.preventDefault();
+    cards[next].focus({ preventScroll: true });
+    cards[next].scrollIntoView({ behavior: scrollBehavior(), block: "nearest", inline: "nearest" });
   };
 
   return (
-    <section className="uhs uh-wrap" aria-labelledby={headingId}>
+    <section id="predmety" className="uhs uh-wrap" aria-labelledby={headingId}>
       <div className="uh-frame">
         <div className="uh-frame-in">
           <div className="uhs-head">
@@ -145,11 +160,29 @@ export function HomeWorldSubjects({ locale }: { locale: Locale }) {
                   />
                 ))}
             </div>
+            <p className="uh-sr" aria-live="polite" aria-atomic="true">{t.page(page + 1)}</p>
           </div>
         </div>
       </div>
     </section>
   );
+}
+
+// Align each page with complete cards, including the final partial page. Using the
+// actual card geometry keeps arrows and dots in sync after a resize or font change.
+function pageOffsets(el: HTMLDivElement): number[] {
+  const max = Math.max(0, el.scrollWidth - el.clientWidth);
+  const card = el.querySelector<HTMLAnchorElement>(".uhs-card");
+  if (max <= 1 || !card) return [0];
+  const styles = getComputedStyle(el);
+  const gap = Number.parseFloat(styles.columnGap) || 0;
+  const padding = (Number.parseFloat(styles.paddingLeft) || 0) + (Number.parseFloat(styles.paddingRight) || 0);
+  const step = card.getBoundingClientRect().width + gap;
+  const perPage = Math.max(1, Math.floor((el.clientWidth - padding + gap) / step + 0.01));
+  const offsets = [0];
+  for (let offset = perPage * step; offset < max - 1; offset += perPage * step) offsets.push(offset);
+  offsets.push(max);
+  return offsets;
 }
 
 // Plynulý posun jen tehdy, když uživatel nevypnul animace (systémově ani přepínačem webu).

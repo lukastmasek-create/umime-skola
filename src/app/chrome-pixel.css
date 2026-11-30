@@ -183,4 +183,87 @@ html[data-motion="off"] :is(.site-header.chrome-px .nav-group, .site-header.chro
 .site-header-in > div:last-child a.header-shop { font-size: 1.3rem; }
 @media (max-width: 639px) { .site-header-in > div:last-child :is(a, button) { font-size: 1.05rem; } }
 
+/* Navigation has its own width budget. Keep labels intact and move all groups
+   into Menu before the logo, account actions and three groups compete for room. */
+.site-header.chrome-px .site-header-in {
+  max-width: 90rem;
+  flex-wrap: nowrap;
+}
+.site-header.chrome-px .site-header-in > .site-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.site-header.chrome-px .header-primary-nav {
+  display: none;
+  flex: 0 0 auto;
+  gap: 0.25rem;
+}
+@media (min-width: 1360px) {
+  .site-header.chrome-px .header-primary-nav { display: flex; }
+  .site-header.chrome-px .site-menu .header-primary-group { display: none; }
+}
+.site-header.chrome-px .header-primary-nav > div > button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.625rem;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.site-header.chrome-px .site-header-in > div:last-child :is(a, button) {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.site-header.chrome-px .site-header-in :is(.header-shop, a[href$="/prihlaseni"], a[href$="/registrace"], button[aria-controls="language-menu"], button[aria-controls="mobile-menu"], button[aria-haspopup="dialog"]) {
+  min-height: 44px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.site-header.chrome-px .nav-panel {
+  width: max-content;
+  max-width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-header.chrome-px :is(.nav-panel, #language-menu, .site-menu) :is(a, button) {
+  min-height: 44px;
+  line-height: 1.4;
+}
+.site-header.chrome-px :is(.nav-panel, .site-menu) a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.site-header.chrome-px #language-menu {
+  width: 12.5rem;
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-header.chrome-px .site-menu { overscroll-behavior: contain; }
+.site-header.chrome-px .site-menu > div > div { min-width: 0; }
+.site-header.chrome-px .site-menu > div > div > button { width: calc(100% - 6px); }
+.site-header.chrome-px .site-menu .nav-group { min-width: 0; text-align: left; }
+.site-header.chrome-px .acct-pop .acct-close {
+  position: absolute;
+  z-index: 2;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  background: var(--surface);
+}
+.site-header.chrome-px .acct-pop > div:first-of-type { padding-right: 3.75rem; }
+.site-header.chrome-px .acct-pop button { min-height: 44px; }
+.site-header.chrome-px .acct-pop:focus-visible { outline: 3px solid var(--accent-500); outline-offset: 3px; }
+@media (max-width: 767px) {
+  .site-header.chrome-px .site-header-in .header-shop { padding-inline: 0.625rem; }
+}
 

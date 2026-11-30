@@ -1,8 +1,8 @@
 /* Patička webu: tmavě modrý pruh se sloupci odkazů vlevo a pixelovou scénou u ohně vpravo.
-   Selektory body > footer.site-footer.uh-footer přebíjejí starší pravidla pro body > footer
+   Selektory body > .site-stage > footer.site-footer.uh-footer přebíjejí starší pravidla pro body > footer
    v globals.css a site-chrome.css (hlína, tráva, proužky). */
 
-body > footer.site-footer.uh-footer {
+body > .site-stage > footer.site-footer.uh-footer {
   --uf-bg: #081630;
   --uf-text: #fff3d6;
   --uf-muted: #cfc6ee;
@@ -20,7 +20,7 @@ body > footer.site-footer.uh-footer {
   color: var(--uf-muted);
   image-rendering: auto;
 }
-body > footer.site-footer.uh-footer::before {
+body > .site-stage > footer.site-footer.uh-footer::before {
   content: "";
   display: block;
   position: absolute;
@@ -163,7 +163,7 @@ body > footer.site-footer.uh-footer::before {
 
 /* Široká obrazovka: odkazy vlevo, scéna jako pozadí vpravo, k textu se prolíná do modré. */
 @media (min-width: 1280px) {
-  body > footer.site-footer.uh-footer { min-height: 250px; }
+  body > .site-stage > footer.site-footer.uh-footer { min-height: 250px; }
   .uh-footer-in { flex-wrap: nowrap; align-items: stretch; padding: 44px 32px 64px; margin: 0; max-width: none; }
   .uh-footer-brand { flex: 0 0 auto; max-width: 260px; }
   .uh-footer-div { display: block; flex: 0 0 1px; align-self: stretch; background: var(--uf-line); }

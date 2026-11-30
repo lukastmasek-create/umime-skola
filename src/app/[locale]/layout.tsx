@@ -163,6 +163,7 @@ export default async function LocaleLayout({
         <SmoothScroll />
         <OffscreenPause />
         <GlobalShortcuts locale={locale} groups={groups} t={menuText} />
+        <div className="site-stage flex flex-1 flex-col">
         <main id="obsah" tabIndex={-1} className="world flex-1 outline-none">{children}</main>
         <footer className="site-footer uh-footer">
           <div className="uh-footer-in">
@@ -226,6 +227,7 @@ export default async function LocaleLayout({
             &copy; {new Date().getFullYear()} {dict.footer.rights}
           </p>
         </footer>
+        </div>
       </body>
     </html>
   );

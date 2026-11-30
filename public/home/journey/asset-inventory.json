@@ -1,0 +1,343 @@
+{
+  "generated_at": "2026-11-30",
+  "generation_calls": 5,
+  "original_generations": 4,
+  "cleanup_edits": 1,
+  "approved_source_count": 4,
+  "production_webp_count": 16,
+  "source_bytes": 8101563,
+  "production_bytes": 3009462,
+  "assets": [
+    {
+      "file": "docs/art-sources/homepage/atmosphere-atlas-source.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1227269,
+      "mode": "RGBA",
+      "sha256": "56b00577bb9b5196ef45e291d43f8c40bea5c85918f650ae15dd4f63e3189c12",
+      "generation_id": "exec-0bd43d99-43e6-4d36-ace1-aa5f4d9cc71c",
+      "kind": "transparent atmosphere atlas"
+    },
+    {
+      "file": "docs/art-sources/homepage/foreground-atlas-source-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1184130,
+      "mode": "RGBA",
+      "sha256": "1b1b680c5359016ed6c31fc990467f987212b9660ae7246a5702ff337e4df032",
+      "generation_id": "exec-9c7a0208-e67b-48d6-bc97-3a6fbf2f0642",
+      "kind": "approved transparent foreground atlas"
+    },
+    {
+      "file": "docs/art-sources/homepage/journey-desktop-source.png",
+      "width": 724,
+      "height": 2172,
+      "bytes": 2911773,
+      "mode": "RGB",
+      "sha256": "3d2b8306bcc04277b773e8d35f593f117a16c2a368324c87084913d89e1f816b",
+      "generation_id": "exec-f476f90b-2482-40a4-bc21-3008413529ef",
+      "kind": "desktop master"
+    },
+    {
+      "file": "docs/art-sources/homepage/journey-mobile-source.png",
+      "width": 724,
+      "height": 2172,
+      "bytes": 2778391,
+      "mode": "RGB",
+      "sha256": "06ad7b44ec07cd2fc33bbde21db5a645a2df51cf94823537056ac82ae5209170",
+      "generation_id": "exec-47e103a7-c94b-4733-b5ea-5aca521232d5",
+      "kind": "mobile master"
+    },
+    {
+      "file": "public/home/journey/canopy.webp",
+      "width": 560,
+      "height": 520,
+      "bytes": 116366,
+      "mode": "RGBA",
+      "sha256": "8292b2c1781a5c65933d7674bde7ac94d027727ffdec61edb9e5d8968372cb45",
+      "source": "docs/art-sources/homepage/foreground-atlas-source-v2.png",
+      "source_crop": [
+        13,
+        31,
+        678,
+        649
+      ],
+      "resize": "nearest-neighbor",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_or_nearly_transparent_percent": 58.84
+    },
+    {
+      "file": "public/home/journey/clouds.webp",
+      "width": 1000,
+      "height": 260,
+      "bytes": 38560,
+      "mode": "RGBA",
+      "sha256": "961f1375d5ea48911eeef1060590e6bc54f2446724c4e3eb1edb8f746f50f1de",
+      "source": "docs/art-sources/homepage/atmosphere-atlas-source.png",
+      "source_crop": [
+        0,
+        0,
+        1536,
+        400
+      ],
+      "resize": "nearest-neighbor",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_or_nearly_transparent_percent": 87.89
+    },
+    {
+      "file": "public/home/journey/footer-lake.webp",
+      "width": 724,
+      "height": 724,
+      "bytes": 178700,
+      "mode": "RGB",
+      "sha256": "e2efa2511a22c6f66d28f3f4d41efed5c5ac5811b7087a81a4b93d5fcbd77c2c",
+      "source": "docs/art-sources/homepage/journey-desktop-source.png",
+      "source_crop": [
+        0,
+        1448,
+        724,
+        2172
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/forest-bridge.webp",
+      "width": 724,
+      "height": 996,
+      "bytes": 308608,
+      "mode": "RGB",
+      "sha256": "91c486c4534b4955a8e0eca8fc4ce56e31924962c6d6eff45dc8828a9155c397",
+      "source": "docs/art-sources/homepage/journey-desktop-source.png",
+      "source_crop": [
+        0,
+        452,
+        724,
+        1448
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/hero-panorama.webp",
+      "width": 724,
+      "height": 452,
+      "bytes": 49758,
+      "mode": "RGB",
+      "sha256": "3625d81752b7a3c314fa06fa5db81411d5d5bc840d3d018142ca393a0f2c1abe",
+      "source": "docs/art-sources/homepage/journey-desktop-source.png",
+      "source_crop": [
+        0,
+        0,
+        724,
+        452
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/journey-desktop-390.webp",
+      "width": 390,
+      "height": 1170,
+      "bytes": 199658,
+      "mode": "RGB",
+      "sha256": "adcd3eb24c752510b277265e8d6130c47e557ecdeb4c8c235d91b677780d8c39",
+      "source": "docs/art-sources/homepage/journey-desktop-source.png",
+      "source_crop": [
+        0,
+        0,
+        724,
+        2172
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/journey-desktop-540.webp",
+      "width": 540,
+      "height": 1620,
+      "bytes": 332384,
+      "mode": "RGB",
+      "sha256": "b29e0844d79ae56a0fe274fe7574ec8e8348dd976366a4b9daa7cd98f7594c76",
+      "source": "docs/art-sources/homepage/journey-desktop-source.png",
+      "source_crop": [
+        0,
+        0,
+        724,
+        2172
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/journey-desktop.webp",
+      "width": 724,
+      "height": 2172,
+      "bytes": 536746,
+      "mode": "RGB",
+      "sha256": "f8f6c581c56d4375a726a7c1b7ee38559ccff2452feae4ddc32883f567a2e5f6",
+      "source": "docs/art-sources/homepage/journey-desktop-source.png",
+      "source_crop": [
+        0,
+        0,
+        724,
+        2172
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/journey-mobile-390.webp",
+      "width": 390,
+      "height": 1170,
+      "bytes": 189980,
+      "mode": "RGB",
+      "sha256": "fdfc60b6e4ebd6b6e242f2113fe610ba0ce057469a2df2e4adbb5faa7c9f3d02",
+      "source": "docs/art-sources/homepage/journey-mobile-source.png",
+      "source_crop": [
+        0,
+        0,
+        724,
+        2172
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/journey-mobile-540.webp",
+      "width": 540,
+      "height": 1620,
+      "bytes": 313966,
+      "mode": "RGB",
+      "sha256": "e50e3f5c51ef3ffc47441d60e414129b1ee56a78b05548a17ee7d309b44a4462",
+      "source": "docs/art-sources/homepage/journey-mobile-source.png",
+      "source_crop": [
+        0,
+        0,
+        724,
+        2172
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/journey-mobile.webp",
+      "width": 724,
+      "height": 2172,
+      "bytes": 502422,
+      "mode": "RGB",
+      "sha256": "5e98ebd0ff5852685c22628cda310798b3a00eb7df65dbd78ed16b02b3ded234",
+      "source": "docs/art-sources/homepage/journey-mobile-source.png",
+      "source_crop": [
+        0,
+        0,
+        724,
+        2172
+      ],
+      "resize": "nearest-neighbor"
+    },
+    {
+      "file": "public/home/journey/lantern.webp",
+      "width": 180,
+      "height": 332,
+      "bytes": 21012,
+      "mode": "RGBA",
+      "sha256": "db098f1dba4d712e3d4c6ed97adb927301a2c1241e04d72e15d66fb6ce8f5dcc",
+      "source": "docs/art-sources/homepage/foreground-atlas-source-v2.png",
+      "source_crop": [
+        819,
+        124,
+        1057,
+        563
+      ],
+      "resize": "nearest-neighbor",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_or_nearly_transparent_percent": 53.88
+    },
+    {
+      "file": "public/home/journey/mist.webp",
+      "width": 1000,
+      "height": 208,
+      "bytes": 40436,
+      "mode": "RGBA",
+      "sha256": "faae4f5d92afa75f25fd00708f2c4c18debd4620a3b6b9fd1b81f2930334b32e",
+      "source": "docs/art-sources/homepage/atmosphere-atlas-source.png",
+      "source_crop": [
+        0,
+        400,
+        1536,
+        720
+      ],
+      "resize": "nearest-neighbor",
+      "alpha_range": [
+        0,
+        152
+      ],
+      "transparent_or_nearly_transparent_percent": 79.35
+    },
+    {
+      "file": "public/home/journey/reflections.webp",
+      "width": 1000,
+      "height": 198,
+      "bytes": 33472,
+      "mode": "RGBA",
+      "sha256": "408ebc865e8f8cdfd5af3f477315584f502fcdaab25d3fc6f4670c52ed1e6c8e",
+      "source": "docs/art-sources/homepage/atmosphere-atlas-source.png",
+      "source_crop": [
+        0,
+        720,
+        1536,
+        1024
+      ],
+      "resize": "nearest-neighbor",
+      "alpha_range": [
+        0,
+        237
+      ],
+      "transparent_or_nearly_transparent_percent": 92.03
+    },
+    {
+      "file": "public/home/journey/rocks.webp",
+      "width": 420,
+      "height": 286,
+      "bytes": 56394,
+      "mode": "RGBA",
+      "sha256": "c48f12264ab3423f5e5ba4982764ee3c898a73ca6bec47e439a0217694655b61",
+      "source": "docs/art-sources/homepage/foreground-atlas-source-v2.png",
+      "source_crop": [
+        665,
+        745,
+        1244,
+        1139
+      ],
+      "resize": "nearest-neighbor",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_or_nearly_transparent_percent": 41.08
+    },
+    {
+      "file": "public/home/journey/shoreline.webp",
+      "width": 560,
+      "height": 398,
+      "bytes": 91000,
+      "mode": "RGBA",
+      "sha256": "f2a2e03ab59704478f081b949761d117f3fb94f9ee418288de61863a68bc98e0",
+      "source": "docs/art-sources/homepage/foreground-atlas-source-v2.png",
+      "source_crop": [
+        8,
+        717,
+        618,
+        1151
+      ],
+      "resize": "nearest-neighbor",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_or_nearly_transparent_percent": 56.53
+    }
+  ]
+}
