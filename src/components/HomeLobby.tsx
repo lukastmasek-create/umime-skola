@@ -45,7 +45,7 @@ function FantasyCard({ game, locale, t, label, remaining }: {
 }) {
   const titleId = useId();
   const copy = t.games[game];
-  // The complete card and its wooden action are one real link, with no nested controls.
+  // The complete card and its raised action are one real link, with no nested controls.
   const action = game === "boards" || game === "shop" ? copy.name : t.playBtn;
   return (
     <Link href={`/${locale}${destinations[game]}`} className="fantasy-entry" data-game={game} aria-labelledby={titleId}>

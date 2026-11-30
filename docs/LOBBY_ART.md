@@ -27,5 +27,5 @@ Create ONE production website CARD SCENE BACKGROUND for "<key>". The supplied im
 
 ## Rendering
 
-Keep the art in the top scene region, with a parchment content area, wooden title plaque and wooden action underneath. Use one link per card, not buttons baked into the image or nested interactive elements. Leave the countdown and descriptions in normal flow so text grows naturally at narrow widths and in every locale. Preserve reduced-motion and the site's motion-off setting for pixel motes and tab transitions.
+Keep the art in the top scene region, with a navy content area, cream site typography and raised accent-colored action underneath. The user subsequently asked to match the overall website; retain these scenes while following docs/DESIGN_LANGUAGE.md for current card surfaces. Use one link per card, not buttons baked into the image or nested interactive elements. Leave the countdown and descriptions in normal flow so text grows naturally at narrow widths and in every locale. Preserve reduced-motion and the site's motion-off setting for pixel motes and tab transitions.
 
