@@ -61,7 +61,7 @@ export function HomeWorldDashboard({ locale }: { locale: Locale }) {
               <h2 id={headingId} className="uh-h2 uh-dash-title">{t.title}</h2>
             </div>
             <p className="uh-dash-text">{t.text}</p>
-            <Link href={`/${locale}/profil`} className="uh-dash-cta">
+            <Link href={`/${locale}/prehled`} className="uh-dash-cta">
               {t.cta} <span aria-hidden>→</span>
             </Link>
           </div>
