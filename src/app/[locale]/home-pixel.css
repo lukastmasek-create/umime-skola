@@ -349,6 +349,8 @@
   .home-px .lobby-panel { margin-top: 1rem; margin-bottom: 1rem; }
 }
 
+
+
 /* ---------- časté otázky ---------- */
 .home-faq-list { display: grid; gap: 10px; }
 @media (min-width: 900px) { .home-faq-list { grid-template-columns: 1fr 1fr; align-items: start; } }
@@ -652,4 +654,37 @@
   .home-px .lobby-feature-card .lobby-emoji { width: 36px; height: 36px; }
   .home-px .hs-chip { width: 52px; height: 52px; }
   .home-px .hs-chip .ik { width: 48px !important; height: 48px !important; }
+}
+
+/* Keep the homepage game links compact and visually tied to the pixel panels. */
+.home-px .lobby-shell .lobby-card {
+  min-height: 132px;
+  background-image: linear-gradient(145deg, #28375f, #152344) !important;
+  border: 2px solid #536a9b !important;
+  box-shadow: inset 2px 2px 0 #7487b4, inset -3px -3px 0 #101a35, 0 5px 0 #090f25 !important;
+}
+.home-px .lobby-shell .lobby-card:is(:hover, :focus-visible) {
+  box-shadow: inset 2px 2px 0 #8ba2d0, inset -3px -3px 0 #101a35, 0 8px 0 #090f25 !important;
+}
+.home-px .lobby-shell .lobby-play {
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
+  background: #f3b768;
+  transform: none;
+}
+.home-px .lobby-shell .lobby-play svg { width: 14px; height: 14px; }
+.home-px .lobby-shell .lobby-card .lobby-emoji { width: 44px; height: 44px; }
+.home-px .lobby-shell .lobby-card > span:last-child span:not(:first-child) { color: #d4e0f8; }
+@media (max-width: 639px) {
+  .home-px .lobby-shell { padding: 14px; }
+  .home-px .lobby-shell .grid { gap: 10px; }
+  .home-px .lobby-shell .lobby-card,
+  .home-px .lobby-shell .lobby-feature-card { min-height: 112px; padding: 10px; }
+  .home-px .lobby-shell .lobby-card .lobby-emoji,
+  .home-px .lobby-shell .lobby-feature-card .lobby-emoji { width: 32px; height: 32px; top: 8px; right: 8px; }
+  .home-px .lobby-shell .lobby-card > span:last-child span:first-child { font-size: 15px; }
+  .home-px .lobby-shell .lobby-card > span:last-child span:not(:first-child) { font-size: 12px; line-height: 1.25; }
+  .home-px .lobby-shell .lobby-feature-clock { margin-top: 2px; font-size: 11px; }
+  .home-px .lobby-shell .lobby-card .lobby-play { width: 26px; height: 26px; }
 }
