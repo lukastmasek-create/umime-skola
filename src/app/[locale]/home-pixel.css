@@ -606,16 +606,40 @@
 .home-px .lobby-card > span:last-child { z-index: 1; max-width: 100%; padding-right: 2px; overflow-wrap: anywhere; }
 .home-px .lobby-card > span:last-child span:first-child { font-size: clamp(16px, 1.6vw, 20px); }
 .home-px .lobby-card > span:last-child span:last-child { font-size: 13px; line-height: 1.35; }
+.home-px .lobby-card > span:last-child span:first-child {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+.home-px .lobby-card > span:last-child span:not(:first-child) {
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.home-px .lobby-feature-card { min-height: 178px; }
+.home-px .lobby-feature-clock { margin-top: 6px; font-size: 11px; }
 .home-px .lobby-cta { justify-content: center; align-self: stretch; text-align: center; font-size: 15px; }
 .home-px .lobby-chip { justify-content: center; min-height: 44px; flex: 1 1 170px; text-align: center; font-size: 14px; }
 .home-px .lobby-tab { font-family: var(--font-body), system-ui, sans-serif; font-weight: 800; font-size: 14px; }
 .home-px .zone :is(p, li) { line-height: 1.55; }
 @media (max-width: 639px) {
+  .home-px .lobby-shell { padding: 14px; }
+  .home-px .lobby-shell .grid { min-width: 0; }
+  .home-px .lobby-shell .grid > li { min-width: 0; }
   .home-px .zone :is(.btn-bouncy, .btn-lg, .lobby-cta) { width: 100%; justify-content: center; text-align: center; }
   .home-px .lobby-tabs { display: flex; width: 100%; }
   .home-px .lobby-tab { flex: 1; padding-inline: 6px; }
   .home-px .lobby-card { min-height: 156px; }
   .home-px .lobby-card .lobby-emoji { width: 42px; height: 42px; }
+  .home-px .lobby-card { padding: 12px; }
+  .home-px .lobby-card > span:last-child span:first-child { font-size: clamp(14px, 4vw, 18px); }
+  .home-px .lobby-card > span:last-child span:not(:first-child) { font-size: 12px; }
+  .home-px .lobby-feature-card { min-height: 166px; }
+  .home-px .lobby-feature-card .lobby-emoji { width: 36px; height: 36px; }
   .home-px .hs-chip { width: 52px; height: 52px; }
   .home-px .hs-chip .ik { width: 48px !important; height: 48px !important; }
 }
