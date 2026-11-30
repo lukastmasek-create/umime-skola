@@ -14,7 +14,7 @@
   background: radial-gradient(120% 60% at 50% 0%, #2a1c5e 0%, var(--uh-bg) 60%);
   color: var(--uh-ink);
   overflow-x: clip;
-  padding-bottom: 3rem;
+  padding-bottom: 0;
 }
 .uh-wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 16px; }
 @media (min-width: 640px) { .uh-wrap { padding-inline: 24px; } }

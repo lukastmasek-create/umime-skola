@@ -48,7 +48,7 @@ Before changing design, inspect the current components and cascade; globals.css 
 
 ## Homepage world layout (2026-11-30)
 
-User-supplied mockup replaced the old homepage. `src/app/[locale]/page.tsx` composes `src/components/home-world/*` inside `.uh-home`: illustrated hero, dashboard panel, subject carousel, "Objevuj nové světy" banner carousel and live stats. Art lives in `public/home/ucime/` (hero, banner, footer; full and 960w, text-free, rendered with `.uh-pixel`). `base.css` owns tokens, the stepped-corner `.uh-frame`, carousel arrows/dots and reduced-motion rules; each section has its own CSS file. Icons are `PixelGlyph` SVG grids. Numbers come only from `/api/profil`, `/api/domov-prehled` and `/api/statistiky`; missing data shows "—". The former teachers, about and FAQ sections live on `/o-nas`.
+User-supplied mockup replaced the old homepage. `src/app/[locale]/page.tsx` composes `src/components/home-world/*` inside `.uh-home`: illustrated hero, dashboard panel, subject carousel, "Objevuj nové světy" banner carousel and live stats. Art lives in `public/home/ucime/` (hero with robot and kitten, banner, footer, plus `bg-glade`, `bg-meadow`, `bg-lake` stacked behind the sections by `HomeWorldBackdrop` under a navy veil; full and 960w, text-free, rendered with `.uh-pixel`). `base.css` owns tokens, the stepped-corner `.uh-frame`, carousel arrows/dots and reduced-motion rules; each section has its own CSS file. Icons are `PixelGlyph` SVG grids. Numbers come only from `/api/profil`, `/api/domov-prehled` and `/api/statistiky`; missing data shows "—". The former teachers, about and FAQ sections live on `/o-nas`.
 
 ### Overview spacing and interactions (2026-11-30)
 

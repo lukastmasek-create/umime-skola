@@ -1,0 +1,28 @@
+/* Pozadí sekcí pod hero (.uh-world): scény vyplní celou výšku, každá prolnutá do sousední. */
+.uh-world { position: relative; isolation: isolate; padding-block: 40px 72px; }
+.uh-backdrop { position: absolute; inset: 0; z-index: -1; display: flex; flex-direction: column; overflow: hidden; pointer-events: none; }
+.uh-backdrop-scene { position: relative; flex: 1 1 0; min-height: 0; }
+/* Scény se o kus překrývají a měkce prolínají (maska nahoře i dole). */
+.uh-backdrop-scene + .uh-backdrop-scene { margin-top: -12%; }
+.uh-backdrop-scene img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+.uh-backdrop-glade img { object-position: 50% 70%; }
+.uh-backdrop-meadow img { object-position: 50% 60%; }
+.uh-backdrop-lake img { object-position: 70% 60%; }
+/* Ztlumení: navy závoj, nahoře plynulé navázání na hero, dole na patičku. */
+.uh-backdrop::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, var(--uh-bg) 0, transparent 120px, transparent calc(100% - 140px), var(--uh-bg) 100%),
+    rgba(14, 10, 40, 0.5);
+}
+@media (max-width: 767px) {
+  .uh-world { padding-block: 28px 48px; }
+  .uh-backdrop::after { background: linear-gradient(to bottom, var(--uh-bg) 0, transparent 80px, transparent calc(100% - 100px), var(--uh-bg) 100%), rgba(14, 10, 40, 0.58); }
+  .uh-backdrop-glade img { object-position: 85% 70%; }
+  .uh-backdrop-meadow img { object-position: 90% 60%; }
+  .uh-backdrop-lake img { object-position: 80% 60%; }
+}
