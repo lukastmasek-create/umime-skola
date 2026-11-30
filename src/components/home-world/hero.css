@@ -1,0 +1,194 @@
+/* Ilustrovaný úvod nové úvodní stránky (.uh-hero). Vše je uvnitř .uh-home, tokeny z base.css. */
+.uh-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding-block: 28px 40px;
+  overflow: hidden;
+}
+@media (min-width: 768px) { .uh-hero { min-height: 560px; padding-block: 40px 56px; } }
+
+.uh-hero-art { position: absolute; inset: 0; z-index: -1; }
+.uh-hero-img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover;
+  object-position: 62% 40%;
+}
+@media (min-width: 900px) { .uh-hero-img { object-position: center 40%; } }
+
+/* Ztmavení pro čitelnost: tmavší střed pod textem, dole plynulý přechod do pozadí stránky. */
+.uh-hero-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, #120c2e66 0%, #120c2e1a 30%, #120c2e33 62%, var(--uh-bg, #120c2e) 100%),
+    radial-gradient(60% 70% at 50% 48%, #0b0720b3 0%, #0b072066 55%, #0b072000 100%);
+}
+@media (max-width: 639px) {
+  .uh-hero-shade {
+    background:
+      linear-gradient(180deg, #120c2e80 0%, #120c2e59 40%, #120c2e80 75%, var(--uh-bg, #120c2e) 100%),
+      radial-gradient(90% 60% at 50% 50%, #0b0720a6 0%, #0b072000 100%);
+  }
+}
+
+.uh-hero-content {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.uh-hero-emblem { width: 110px; height: auto; max-width: 30vw; filter: drop-shadow(0 4px 0 #000a); }
+
+/* Nadpis: krémová výplň, silný tmavý obrys a oranžovohnědý vržený stín. */
+.uh-hero-title {
+  margin: 0;
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 9.4vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: .01em;
+  color: #fff3d6;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  -webkit-text-stroke: 2px #1a1033;
+  paint-order: stroke fill;
+  text-shadow:
+    3px 0 0 #1a1033, -3px 0 0 #1a1033, 0 3px 0 #1a1033, 0 -3px 0 #1a1033,
+    3px 3px 0 #1a1033, -3px 3px 0 #1a1033, 3px -3px 0 #1a1033, -3px -3px 0 #1a1033,
+    0 6px 0 #b4581b, 3px 6px 0 #b4581b, -3px 6px 0 #b4581b,
+    0 9px 0 #5a2a12, 3px 9px 0 #5a2a12, -3px 9px 0 #5a2a12,
+    0 12px 14px #000a;
+}
+
+/* Stuha: zlatý okraj = vnější vrstva, tmavě červenohnědá výplň uvnitř, zářezy na koncích. */
+.uh-hero-ribbon {
+  --notch: 14px;
+  margin: 6px 0 0;
+  padding: 2px;
+  background: var(--uh-gold);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--notch)) 50%, 100% 100%, 0 100%, var(--notch) 50%);
+  filter: drop-shadow(0 3px 0 #000a);
+  max-width: 100%;
+}
+.uh-hero-ribbon > span {
+  display: block;
+  padding: 7px calc(var(--notch) + 18px);
+  background: #5a1d1d;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--notch) + 1px) 50%, 100% 100%, 0 100%, calc(var(--notch) - 1px) 50%);
+  color: #fff3d6;
+  font-family: var(--font-playful), var(--font-body), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 3.6vw, 1.35rem);
+  line-height: 1.2;
+  text-shadow: 0 2px 0 #000a;
+}
+
+.uh-hero-desc {
+  margin: 2px 0 4px;
+  max-width: 34rem;
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  line-height: 1.45;
+  color: var(--uh-ink);
+  text-shadow: 0 1px 0 #000, 0 2px 6px #000c, 0 0 14px #000a;
+}
+
+/* Hlavní tlačítka: schodovité pixelové rohy na podkladu ::before, obrys a stín přes filter. */
+.uh-hero-actions {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 14px 18px;
+  width: 100%;
+}
+.uh-hero-btn {
+  --st: 4px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex; align-items: center; gap: 12px;
+  min-width: 15rem;
+  padding: 12px 22px 14px 16px;
+  text-decoration: none;
+  text-align: left;
+  filter: drop-shadow(2px 0 0 #1a1033) drop-shadow(-2px 0 0 #1a1033) drop-shadow(0 -2px 0 #1a1033) drop-shadow(0 5px 0 #1a1033);
+  transition: translate .15s ease, filter .15s ease;
+}
+.uh-hero-btn::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  clip-path: polygon(0 calc(var(--st) * 2), var(--st) calc(var(--st) * 2), var(--st) var(--st), calc(var(--st) * 2) var(--st), calc(var(--st) * 2) 0, calc(100% - var(--st) * 2) 0, calc(100% - var(--st) * 2) var(--st), calc(100% - var(--st)) var(--st), calc(100% - var(--st)) calc(var(--st) * 2), 100% calc(var(--st) * 2), 100% calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st)), calc(100% - var(--st) * 2) calc(100% - var(--st)), calc(100% - var(--st) * 2) 100%, calc(var(--st) * 2) 100%, calc(var(--st) * 2) calc(100% - var(--st)), var(--st) calc(100% - var(--st)), var(--st) calc(100% - var(--st) * 2), 0 calc(100% - var(--st) * 2));
+  box-shadow: inset 0 3px 0 #ffffff55, inset 0 -4px 0 #00000040;
+}
+.uh-hero-btn--violet { color: #fff; }
+.uh-hero-btn--violet::before { background: linear-gradient(180deg, #8a5cff 0%, #6a3ae6 55%, #5326c4 100%); }
+.uh-hero-btn--gold { color: #2a1200; }
+.uh-hero-btn--gold::before { background: linear-gradient(180deg, #ffd85a 0%, #ffb52e 55%, #f08a1c 100%); }
+
+.uh-hero-btn:hover { translate: 0 -2px; }
+.uh-hero-btn:active {
+  translate: 0 2px;
+  filter: drop-shadow(2px 0 0 #1a1033) drop-shadow(-2px 0 0 #1a1033) drop-shadow(0 -2px 0 #1a1033) drop-shadow(0 2px 0 #1a1033);
+}
+
+.uh-hero-btn-ico { flex: none; display: inline-grid; place-items: center; }
+.uh-hero-btn-ico svg { display: block; }
+.uh-hero-btn-txt { display: flex; flex-direction: column; min-width: 0; }
+.uh-hero-btn-label {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+.uh-hero-btn--violet .uh-hero-btn-label { text-shadow: 0 2px 0 #2a1066; }
+.uh-hero-btn--gold .uh-hero-btn-label { text-shadow: 0 2px 0 #ffe9a8; }
+.uh-hero-btn-sub {
+  font-family: var(--font-body), sans-serif;
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: .95;
+}
+
+@media (max-width: 559px) {
+  .uh-hero-actions { flex-direction: column; align-items: stretch; max-width: 22rem; }
+  .uh-hero-btn { min-width: 0; width: 100%; }
+}
+
+/* Rychlé odkazy: tmavé průsvitné pilulky s tenkým zlatým okrajem. 2×2 na mobilu. */
+.uh-hero-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 26rem;
+  margin-top: 10px;
+}
+@media (min-width: 720px) {
+  .uh-hero-chips { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; }
+}
+.uh-hero-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 14px;
+  border: 1px solid #f2a93bcc;
+  border-radius: 999px;
+  background: #140c34cc;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  color: var(--uh-ink);
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: .92rem;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #000a;
+  transition: translate .15s ease, background .15s ease, border-color .15s ease;
+}
+.uh-hero-chip svg { flex: none; }
+.uh-hero-chip span { min-width: 0; overflow-wrap: anywhere; }
+.uh-hero-chip:hover { translate: 0 -2px; background: #22175ccc; border-color: var(--uh-gold); }
+@media (max-width: 380px) {
+  .uh-hero-chip { padding-inline: 10px; font-size: .86rem; gap: 6px; }
+}

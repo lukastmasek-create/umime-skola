@@ -1,0 +1,72 @@
+/* Sdílené tokeny a rám panelů nové úvodní stránky (.uh-home). Sekce mají vlastní CSS soubory. */
+.uh-home {
+  --uh-bg: #120c2e;
+  --uh-panel: #1b1440;
+  --uh-panel-2: #241a52;
+  --uh-ink: #fff6e6;
+  --uh-muted: #cfc6ee;
+  --uh-gold: #ffc23d;
+  --uh-gold-2: #f29a1f;
+  --uh-violet: #8b5cf6;
+  --uh-violet-2: #6d3fe0;
+  --uh-line: #f2a93b;
+  --uh-st: 6px; /* krok pixelového rohu */
+  background: radial-gradient(120% 60% at 50% 0%, #2a1c5e 0%, var(--uh-bg) 60%);
+  color: var(--uh-ink);
+  overflow-x: clip;
+  padding-bottom: 3rem;
+}
+.uh-wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 640px) { .uh-wrap { padding-inline: 24px; } }
+
+/* Rám se schodovitými rohy: vnější vrstva = barva okraje, ::before = výplň panelu. */
+.uh-frame {
+  --uh-clip: polygon(0 calc(var(--uh-st) * 2), var(--uh-st) calc(var(--uh-st) * 2), var(--uh-st) var(--uh-st), calc(var(--uh-st) * 2) var(--uh-st), calc(var(--uh-st) * 2) 0, calc(100% - var(--uh-st) * 2) 0, calc(100% - var(--uh-st) * 2) var(--uh-st), calc(100% - var(--uh-st)) var(--uh-st), calc(100% - var(--uh-st)) calc(var(--uh-st) * 2), 100% calc(var(--uh-st) * 2), 100% calc(100% - var(--uh-st) * 2), calc(100% - var(--uh-st)) calc(100% - var(--uh-st) * 2), calc(100% - var(--uh-st)) calc(100% - var(--uh-st)), calc(100% - var(--uh-st) * 2) calc(100% - var(--uh-st)), calc(100% - var(--uh-st) * 2) 100%, calc(var(--uh-st) * 2) 100%, calc(var(--uh-st) * 2) calc(100% - var(--uh-st)), var(--uh-st) calc(100% - var(--uh-st)), var(--uh-st) calc(100% - var(--uh-st) * 2), 0 calc(100% - var(--uh-st) * 2));
+  position: relative;
+  isolation: isolate;
+  clip-path: var(--uh-clip);
+  background: linear-gradient(135deg, var(--uh-line), var(--uh-violet) 45%, #5b3db8 60%, var(--uh-line));
+  padding: 2px;
+}
+.uh-frame::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  clip-path: var(--uh-clip);
+  background: linear-gradient(180deg, var(--uh-panel-2), var(--uh-panel));
+}
+.uh-frame-in { position: relative; padding: 20px; }
+@media (min-width: 768px) { .uh-frame-in { padding: 24px 32px; } }
+
+.uh-h2 { font-family: var(--font-heading), var(--font-body), sans-serif; font-weight: 700; color: var(--uh-ink); text-shadow: 0 2px 0 #000a; }
+
+/* Ostré pixelové obrázky. */
+.uh-pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+.uh-home :is(a, button):focus-visible { outline: 3px solid var(--uh-gold); outline-offset: 3px; }
+
+/* Kulatá pixelová šipka karuselů (sdílí sekce předmětů i banner). */
+.uh-arrow {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border-radius: 999px; border: 2px solid #c9b0ff; background: #1a1240cc; color: var(--uh-ink);
+  box-shadow: 0 3px 0 #000a; cursor: pointer; transition: translate .15s ease, background .15s ease;
+}
+.uh-arrow:hover:not(:disabled) { translate: 0 -2px; background: #2c1f66; }
+.uh-arrow:disabled { opacity: .35; cursor: default; }
+.uh-dots { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.uh-dot { width: 12px; height: 12px; border-radius: 999px; border: 0; background: #6f6896; cursor: pointer; padding: 0; }
+.uh-dot[aria-current="true"] { background: #b18cff; box-shadow: 0 0 0 2px #e6d8ff55; }
+/* Větší cíl pro dotyk, vizuálně stejná tečka. */
+.uh-dot { position: relative; }
+.uh-dot::after { content: ""; position: absolute; inset: -8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .uh-home *, .uh-home *::before, .uh-home *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+}
+html[data-motion="off"] .uh-home *, html[data-motion="off"] .uh-home *::before, html[data-motion="off"] .uh-home *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+
+/* Svislé rozestupy mezi sekcemi pod hero. */
+.uh-stack { display: flex; flex-direction: column; gap: 22px; margin-top: 8px; }
+@media (min-width: 768px) { .uh-stack { gap: 26px; } }
+.uh-stack > * { margin-block: 0; }

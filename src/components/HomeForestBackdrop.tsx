@@ -9,7 +9,10 @@ import { SceneFx } from "@/components/SceneFx";
 export function HomeForestBackdrop() {
   const [scenes, setScenes] = useState<HomeScene[]>([]);
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => setScenes(pickHomeScenes(new Date(), 7)), []);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setScenes(pickHomeScenes(new Date(), 7)));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Only scenes near the screen animate, the rest are paused (saves battery on phones).
   useEffect(() => {
