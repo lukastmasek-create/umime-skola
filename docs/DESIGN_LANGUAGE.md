@@ -23,6 +23,10 @@ Use navy panels from the homepage palette, readable cream titles and muted light
 
 The site's existing category and shop cards keep their established stationery treatment; this approval changes the game lobby only.
 
+## Site footer
+
+`src/app/site-footer.css` owns the global footer (`.site-footer.uh-footer` in the locale layout). Dark navy band with a thin violet-to-amber top line; brand column (logo + tagline), divider, then link columns (O nás, Podmínky, Sociální sítě) in Pixelify headings and Onest links, cream/muted text with gold hover. The campfire scene `public/home/ucime/footer-*.webp` sits behind the right side on wide screens (faded into navy toward the links) and full-width below the links on smaller screens. Only list real social accounts (Instagram, e-mail).
+
 ## Motion and responsive behavior
 
 Use restrained pixel motes, gentle hover lift and short tab transitions. Honor both prefers-reduced-motion and data-motion="off". Preserve real links, keyboard focus, localized copy and the daily countdown. Test two-column phone layouts at 360/390px and a single column below 360px. Keep corner fittings and shadows visible; avoid overflow clipping and text/sticker collisions.
