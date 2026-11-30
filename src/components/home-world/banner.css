@@ -84,7 +84,7 @@
 .uhb-prev, .uhb-next { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; }
 .uhb-prev { left: 10px; }
 .uhb-next { right: 10px; }
-.uhb-prev:hover:not(:disabled), .uhb-next:hover:not(:disabled) { translate: 0 calc(-50% - 2px); }
+.uhb .uhb-prev:hover:not(:disabled), .uhb .uhb-next:hover:not(:disabled) { translate: 0 calc(-50% - 2px); }
 
 .uhb-bar {
   position: absolute; left: 50%; bottom: 10px; translate: -50% 0; z-index: 2;
