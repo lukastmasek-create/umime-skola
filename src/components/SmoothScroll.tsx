@@ -10,7 +10,8 @@ export function SmoothScroll() {
   const reduced = useMotionPreference();
   const pathname = usePathname();
   useEffect(() => {
-    if (reduced) return;
+    // The illustrated home keeps the browser's native wheel, touch and keyboard scrolling.
+    if (reduced || /^\/(cs|en|de|ru|uk|ja|es|fr)\/?$/.test(pathname)) return;
     const lenis = new Lenis({
       autoRaf: true,
       lerp: 0.14,

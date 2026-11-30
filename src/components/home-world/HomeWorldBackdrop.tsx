@@ -1,31 +1,16 @@
+import { HomeWorldEffects } from "./HomeWorldEffects";
 import "./backdrop.css";
 
-// Ilustrované pozadí pod hero: tři scény nad sebou (mýtina, louka, jezero s hradem), ztlumené
-// a prolnuté do tmavě modré, aby panely zůstaly čitelné. Čistě dekorativní, bez textu.
-const SCENES = [
-  { key: "glade", w: 2000 },
-  { key: "meadow", w: 2000 },
-  { key: "lake", w: 1672 },
-] as const;
-
+// A single painting shares one coordinate system from hero to footer. Mobile has its own art.
 export function HomeWorldBackdrop() {
   return (
     <div className="uh-backdrop" aria-hidden="true">
-      {SCENES.map((s) => (
-        <div key={s.key} className={`uh-backdrop-scene uh-backdrop-${s.key}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="uh-pixel"
-            src={`/home/ucime/bg-${s.key}-960.webp`}
-            srcSet={`/home/ucime/bg-${s.key}-960.webp 960w, /home/ucime/bg-${s.key}-full.webp ${s.w}w`}
-            sizes="100vw"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
-        </div>
-      ))}
+      <picture>
+        <source media="(max-width: 1023px)" srcSet="/home/journey/journey-mobile.webp" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="uh-backdrop-img uh-pixel" src="/home/journey/journey-desktop.webp" width={724} height={2172} alt="" fetchPriority="high" decoding="async" draggable={false} />
+      </picture>
+      <HomeWorldEffects />
     </div>
   );
 }

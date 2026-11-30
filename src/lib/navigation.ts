@@ -32,6 +32,7 @@ export function getNavigationGroups(locale: Locale, dict: Dictionary): Group[] {
     href: `/${locale}/kurzy/${cat.slug}`,
     label: dict.categories[cat.slug].label,
   }));
+  courses.push({ key: "sablony", href: `/${locale}/kurzy/sablony`, label: dict.templates.title });
   const settings: Tab[] = [
     { key: "prihlaseni", href: `/${locale}/prihlaseni`, label: dict.nav.login, guestOnly: true },
     { key: "registrace", href: `/${locale}/registrace`, label: dict.nav.register, guestOnly: true },

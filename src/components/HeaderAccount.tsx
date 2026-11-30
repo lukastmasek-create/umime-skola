@@ -5,12 +5,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { popupMotion } from "@/lib/motion";
 import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { Avatar } from "@/components/Avatar";
 import { AVATARS, isAvatarUnlocked } from "@/lib/avatars";
 import { TITLES, getTitle, isTitleUnlocked } from "@/lib/titles";
 import { fill, getProfileText } from "@/i18n/profile";
 import { getDashboardText } from "@/i18n/dashboard";
+import { getHomeText } from "@/i18n/home";
 import { useAccount } from "@/lib/use-account";
 import { bannerCss, bannerLiveAttrs, isBannerId, isFrameId } from "@/lib/cosmetics";
 import type { Locale } from "@/i18n/config";
@@ -46,25 +48,38 @@ export function HeaderAccount({
   linkClass: string;
 }) {
   const [account, setAccount] = useAccount();
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const [openedPath, setOpenedPath] = useState<string | null>(null);
+  const open = openedPath !== null && openedPath === pathname;
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const t = getProfileText(locale);
 
   useEffect(() => {
     if (!open) return;
     function onPointerDown(e: PointerEvent) {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpenedPath(null);
     }
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpenedPath(null);
+        triggerRef.current?.focus();
+      }
     }
+    function onFocusIn(e: FocusEvent) {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpenedPath(null);
+    }
+    rootRef.current?.querySelector<HTMLElement>('[role="dialog"]')?.focus();
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
     };
   }, [open]);
 
@@ -114,10 +129,12 @@ export function HeaderAccount({
   return (
     <div ref={rootRef} className="static sm:relative">
       <button
+        ref={triggerRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpenedPath(open ? null : pathname)}
         aria-expanded={open}
         aria-haspopup="dialog"
+        aria-controls="header-account-panel"
         aria-label={`${t.nav}, ${t.level} ${account.level}`}
         className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-[5px] text-sm font-bold hover:bg-[var(--surface-muted)] md:py-0.5 md:pl-0.5 md:pr-3"
       >
@@ -138,7 +155,10 @@ export function HeaderAccount({
           busy={busy}
           failed={failed}
           onSave={save}
-          onClose={() => setOpen(false)}
+          onClose={() => {
+            setOpenedPath(null);
+            triggerRef.current?.focus();
+          }}
         />
       )}
       </AnimatePresence>
@@ -202,10 +222,15 @@ function AccountPanel({
     <motion.div
       {...popupMotion(reduced)}
       role="dialog"
+      id="header-account-panel"
+      tabIndex={-1}
       aria-label={t.nav}
       className="acct-pop absolute inset-x-4 top-full z-50 mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto p-4 sm:inset-x-auto sm:left-auto sm:right-0 sm:w-[min(22rem,calc(100vw-2rem))] sm:max-h-[calc(100vh-6rem)]"
     >
       <PcardTape />
+      <button type="button" className="acct-close" aria-label={getHomeText(locale).closeMenu} onClick={onClose}>
+        <SketchIcon kind="close" size={18} />
+      </button>
 
       <div
         {...(banner ? { "data-banner": banner } : {})}
@@ -250,6 +275,7 @@ function AccountPanel({
         <div
           className="mt-2 h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]"
           role="progressbar"
+          aria-label={t.level}
           aria-valuenow={account.percent}
           aria-valuemin={0}
           aria-valuemax={100}

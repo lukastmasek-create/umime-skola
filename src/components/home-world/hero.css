@@ -1,194 +1,70 @@
-/* Ilustrovaný úvod nové úvodní stránky (.uh-hero). Vše je uvnitř .uh-home, tokeny z base.css. */
-.uh-hero {
-  position: relative;
-  isolation: isolate;
-  min-height: 520px;
-  display: flex;
-  align-items: center;
-  padding-block: 28px 40px;
-  overflow: hidden;
-}
-@media (min-width: 768px) { .uh-hero { min-height: 560px; padding-block: 40px 56px; } }
-
-.uh-hero-art { position: absolute; inset: 0; z-index: -1; }
-.uh-hero-img {
-  width: 100%; height: 100%; display: block;
-  object-fit: cover;
-  object-position: 14% 62%;
-}
-@media (min-width: 900px) { .uh-hero-img { object-position: center 40%; } }
-
-/* Ztmavení pro čitelnost: tmavší střed pod textem, dole plynulý přechod do pozadí stránky. */
-.uh-hero-shade {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, #120c2e66 0%, #120c2e1a 30%, #120c2e33 62%, var(--uh-bg, #120c2e) 100%),
-    radial-gradient(60% 70% at 50% 48%, #0b0720b3 0%, #0b072066 55%, #0b072000 100%);
-}
-@media (max-width: 639px) {
-  .uh-hero-shade {
-    background:
-      linear-gradient(180deg, #120c2e80 0%, #120c2e59 40%, #120c2e80 75%, var(--uh-bg, #120c2e) 100%),
-      radial-gradient(90% 60% at 50% 50%, #0b0720a6 0%, #0b072000 100%);
-  }
-}
-
-.uh-hero-content {
-  position: relative;
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center;
-  gap: 14px;
-}
-
-.uh-hero-emblem { width: 110px; height: auto; max-width: 30vw; filter: drop-shadow(0 4px 0 #000a); }
-
-/* Nadpis: krémová výplň, silný tmavý obrys a oranžovohnědý vržený stín. */
-.uh-hero-title {
-  margin: 0;
-  font-family: var(--font-heading), var(--font-body), sans-serif;
-  font-weight: 700;
-  font-size: clamp(2.2rem, 9.4vw, 5rem);
-  line-height: 1.02;
-  letter-spacing: .01em;
-  color: #fff3d6;
-  overflow-wrap: anywhere;
-  max-width: 100%;
-  -webkit-text-stroke: 2px #1a1033;
-  paint-order: stroke fill;
-  text-shadow:
-    3px 0 0 #1a1033, -3px 0 0 #1a1033, 0 3px 0 #1a1033, 0 -3px 0 #1a1033,
-    3px 3px 0 #1a1033, -3px 3px 0 #1a1033, 3px -3px 0 #1a1033, -3px -3px 0 #1a1033,
-    0 6px 0 #b4581b, 3px 6px 0 #b4581b, -3px 6px 0 #b4581b,
-    0 9px 0 #5a2a12, 3px 9px 0 #5a2a12, -3px 9px 0 #5a2a12,
-    0 12px 14px #000a;
-}
-
-/* Stuha: zlatý okraj = vnější vrstva, tmavě červenohnědá výplň uvnitř, zářezy na koncích. */
-.uh-hero-ribbon {
-  --notch: 14px;
-  margin: 6px 0 0;
-  padding: 2px;
-  background: var(--uh-gold);
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--notch)) 50%, 100% 100%, 0 100%, var(--notch) 50%);
-  filter: drop-shadow(0 3px 0 #000a);
-  max-width: 100%;
-}
-.uh-hero-ribbon > span {
-  display: block;
-  padding: 7px calc(var(--notch) + 18px);
-  background: #5a1d1d;
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--notch) + 1px) 50%, 100% 100%, 0 100%, calc(var(--notch) - 1px) 50%);
-  color: #fff3d6;
-  font-family: var(--font-playful), var(--font-body), sans-serif;
-  font-weight: 700;
-  font-size: clamp(1rem, 3.6vw, 1.35rem);
-  line-height: 1.2;
-  text-shadow: 0 2px 0 #000a;
-}
-
-.uh-hero-desc {
-  margin: 2px 0 4px;
-  max-width: 34rem;
-  font-family: var(--font-body), sans-serif;
-  font-size: clamp(1rem, 2.6vw, 1.15rem);
-  line-height: 1.45;
-  color: var(--uh-ink);
-  text-shadow: 0 1px 0 #000, 0 2px 6px #000c, 0 0 14px #000a;
-}
-
-/* Hlavní tlačítka: schodovité pixelové rohy na podkladu ::before, obrys a stín přes filter. */
-.uh-hero-actions {
-  display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 14px 18px;
-  width: 100%;
-}
-.uh-hero-btn {
-  --st: 4px;
-  position: relative;
-  isolation: isolate;
-  display: inline-flex; align-items: center; gap: 12px;
-  min-width: 15rem;
-  padding: 12px 22px 14px 16px;
-  text-decoration: none;
-  text-align: left;
-  filter: drop-shadow(2px 0 0 #1a1033) drop-shadow(-2px 0 0 #1a1033) drop-shadow(0 -2px 0 #1a1033) drop-shadow(0 5px 0 #1a1033);
-  transition: translate .15s ease, filter .15s ease;
-}
-.uh-hero-btn::before {
-  content: "";
-  position: absolute; inset: 0; z-index: -1;
-  clip-path: polygon(0 calc(var(--st) * 2), var(--st) calc(var(--st) * 2), var(--st) var(--st), calc(var(--st) * 2) var(--st), calc(var(--st) * 2) 0, calc(100% - var(--st) * 2) 0, calc(100% - var(--st) * 2) var(--st), calc(100% - var(--st)) var(--st), calc(100% - var(--st)) calc(var(--st) * 2), 100% calc(var(--st) * 2), 100% calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st)), calc(100% - var(--st) * 2) calc(100% - var(--st)), calc(100% - var(--st) * 2) 100%, calc(var(--st) * 2) 100%, calc(var(--st) * 2) calc(100% - var(--st)), var(--st) calc(100% - var(--st)), var(--st) calc(100% - var(--st) * 2), 0 calc(100% - var(--st) * 2));
-  box-shadow: inset 0 3px 0 #ffffff55, inset 0 -4px 0 #00000040;
-}
-.uh-hero-btn--violet { color: #fff; }
-.uh-hero-btn--violet::before { background: linear-gradient(180deg, #8a5cff 0%, #6a3ae6 55%, #5326c4 100%); }
-.uh-hero-btn--gold { color: #2a1200; }
-.uh-hero-btn--gold::before { background: linear-gradient(180deg, #ffd85a 0%, #ffb52e 55%, #f08a1c 100%); }
-
-.uh-hero-btn:hover { translate: 0 -2px; }
-.uh-hero-btn:active {
-  translate: 0 2px;
-  filter: drop-shadow(2px 0 0 #1a1033) drop-shadow(-2px 0 0 #1a1033) drop-shadow(0 -2px 0 #1a1033) drop-shadow(0 2px 0 #1a1033);
-}
-
-.uh-hero-btn-ico { flex: none; display: inline-grid; place-items: center; }
-.uh-hero-btn-ico svg { display: block; }
-.uh-hero-btn-txt { display: flex; flex-direction: column; min-width: 0; }
-.uh-hero-btn-label {
-  font-family: var(--font-heading), var(--font-body), sans-serif;
-  font-weight: 700;
-  font-size: 1.45rem;
-  line-height: 1.1;
-}
-.uh-hero-btn--violet .uh-hero-btn-label { text-shadow: 0 2px 0 #2a1066; }
-.uh-hero-btn--gold .uh-hero-btn-label { text-shadow: 0 2px 0 #ffe9a8; }
-.uh-hero-btn-sub {
-  font-family: var(--font-body), sans-serif;
-  font-size: .86rem;
-  font-weight: 600;
-  line-height: 1.25;
-  opacity: .95;
-}
-
-@media (max-width: 559px) {
-  .uh-hero-actions { flex-direction: column; align-items: stretch; max-width: 22rem; }
-  .uh-hero-btn { min-width: 0; width: 100%; }
-}
-
-/* Rychlé odkazy: tmavé průsvitné pilulky s tenkým zlatým okrajem. 2×2 na mobilu. */
-.uh-hero-chips {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  max-width: 26rem;
-  margin-top: 10px;
-}
-@media (min-width: 720px) {
-  .uh-hero-chips { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; }
-}
-.uh-hero-chip {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px;
-  min-width: 0;
-  padding: 8px 14px;
-  border: 1px solid #f2a93bcc;
-  border-radius: 999px;
-  background: #140c34cc;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  color: var(--uh-ink);
-  font-family: var(--font-body), sans-serif;
-  font-weight: 600;
-  font-size: .92rem;
-  line-height: 1.2;
-  text-decoration: none;
-  box-shadow: 0 3px 0 #000a;
-  transition: translate .15s ease, background .15s ease, border-color .15s ease;
-}
+/* Copy and controls stay steady. Only the mascot's limbs and environment move. */
+.uh-home .uh-hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(740px, 58vw, 880px); padding-block: 26px 36px; }
+.uh-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.uh-hero-top .journey-kicker { display: flex; align-items: center; gap: 12px; }
+.uh-hero-top .journey-kicker > span { color: #ffe2a2; font-size: 1.4rem; }
+.uh-home .journey-motion { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 14px; border: 1px solid #9aacc04d; border-radius: 4px; background: #0c1933a6; color: #dbe8ed; font-size: .75rem; font-weight: 600; }
+.journey-motion:hover { border-color: #ffdb91; color: #ffdb91; }
+.uh-hero-content { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 28px; align-items: end; padding-top: 35px; padding-bottom: 35px; }
+.uh-hero-copy { max-width: 630px; }
+.uh-home .uh-hero-title { margin: 0 0 24px; max-width: 620px; font-family: var(--font-heading), var(--font-body), sans-serif; font-size: clamp(4.5rem, 7.3vw, 7rem); font-weight: 700; letter-spacing: -.025em; line-height: .96; color: #fff6e2; text-shadow: 0 5px #0a1831, 0 7px #050c20; -webkit-text-stroke: 0; }
+.uh-hero-title span { display: block; color: #ffd17a; }
+.uh-home .uh-hero-ribbon { margin: 0 0 16px; padding: 0; border: 0; background: none; color: #f9f0e2; font-family: var(--font-body), sans-serif; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.4; clip-path: none; text-shadow: 0 2px 4px #071226; }
+.uh-hero-desc { margin: 0 0 28px; max-width: 440px; font-size: 1.0625rem; line-height: 1.7; color: #d0e0ec; text-shadow: 0 2px 5px #071226; }
+.uh-hero-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
+.uh-home .uh-hero-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding: 13px 18px; border: 2px solid #071528; border-radius: 4px; text-decoration: none; box-shadow: inset 0 2px #ffffff40, 0 5px #061329; transition: translate .15s ease, box-shadow .15s ease; }
+.uh-home .uh-hero-btn--gold { background: #ffd17a; color: #25180c; }
+.uh-home .uh-hero-btn--violet { background: #172b49e8; color: #f7eedc; border-color: #8492a8; }
+.uh-hero-btn-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.uh-hero-btn-label { font-family: var(--font-body), sans-serif; font-size: 1rem; font-weight: 800; line-height: 1.2; }
+.uh-hero-btn-sub { font-size: .75rem; line-height: 1.4; opacity: .85; }
+.uh-hero-btn-ico { flex: none; }
+.uh-home .uh-hero-btn:hover { translate: 0 -3px; box-shadow: inset 0 2px #ffffff55, 0 8px #061329; }
+.uh-home .uh-hero-btn:active { translate: 0 3px; box-shadow: inset 0 2px #ffffff40, 0 2px #061329; }
+.uh-hero-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.uh-home .uh-hero-chip { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 72px; padding: 14px 18px; border: 1px solid #94a8b96b; border-radius: 3px; background: #0e2338ed; color: #fff4e0; font-weight: 700; font-size: .9375rem; line-height: 1.4; text-decoration: none; box-shadow: 0 4px #061326; transition: background .18s, translate .18s; }
 .uh-hero-chip svg { flex: none; }
-.uh-hero-chip span { min-width: 0; overflow-wrap: anywhere; }
-.uh-hero-chip:hover { translate: 0 -2px; background: #22175ccc; border-color: var(--uh-gold); }
-@media (max-width: 380px) {
-  .uh-hero-chip { padding-inline: 10px; font-size: .86rem; gap: 6px; }
+.uh-home .uh-hero-chip:hover { background: #21435a; translate: 0 -3px; }
+.journey-guide { position: relative; align-self: end; justify-self: center; width: 260px; margin-bottom: 18px; text-align: center; }
+.uh-home .journey-mascot { display: block; border: 0; border-radius: 6px; padding: 0; background: none; color: inherit; cursor: pointer; margin: 0 auto; }
+.journey-mascot > svg { width: 250px; height: auto; filter: drop-shadow(0 4px 0 #020d25); }
+.journey-guide-label { display: inline-block; font-size: .75rem; font-weight: 600; color: #dfebed; border: 1px solid #9aacc04d; background: #0c1933c9; padding: 8px 12px; border-radius: 3px; }
+.journey-speech { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; width: max-content; max-width: 260px; margin: 0 0 8px; color: #192f40; font-weight: 700; font-size: .875rem; line-height: 1.5; }
+.journey-speech:not(:empty) { padding: 12px 16px; background: #fff2cc; border: 3px solid #071528; box-shadow: 4px 4px #071528; }
+.journey-robot .hp-run-torso { animation: journey-idle 5s steps(5, end) infinite; }
+.journey-robot .hp-run-eyes { transform-box: fill-box; transform-origin: center; animation: journey-blink 6.7s steps(1, end) infinite; }
+.journey-robot .hp-run-signal { animation: journey-beacon 3.5s ease-in-out infinite; }
+.journey-guide[data-greeting] .hp-run-arm-b, .journey-mascot:hover .hp-run-arm-b { transform-box: fill-box; transform-origin: 50% 0; animation: journey-wave .48s steps(3, end) infinite alternate; }
+.journey-guide .hp-run-tail { transform-box: fill-box; transform-origin: right bottom; animation: journey-tail 4s steps(4, end) infinite alternate; }
+@keyframes journey-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes journey-blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.1); } }
+@keyframes journey-beacon { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes journey-wave { from { transform: rotate(-115deg); } to { transform: rotate(-150deg); } }
+@keyframes journey-tail { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+@media (max-width: 1023px) {
+  .uh-home .uh-hero { min-height: 760px; }
+  .uh-hero-content { grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); }
+  .journey-guide { width: 180px; }
+  .journey-mascot > svg { width: 180px; }
+  .uh-hero-btn-sub { max-width: 170px; }
+}
+@media (max-width: 767px) {
+  .uh-home .uh-hero { min-height: 920px; padding-top: 18px; padding-bottom: 24px; }
+  .uh-hero-top .journey-kicker { max-width: 180px; font-size: .625rem; line-height: 1.6; }
+  .journey-motion span { display: none; }
+  .uh-home .journey-motion { width: 44px; padding: 10px; }
+  .uh-hero-content { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding-top: 30px; padding-bottom: 28px; }
+  .uh-hero-copy { width: 100%; }
+  .uh-home .uh-hero-title { font-size: clamp(3.75rem, 16vw, 5.2rem); margin-bottom: 22px; max-width: 100%; }
+  .uh-hero-desc { font-size: 1rem; line-height: 1.6; max-width: 28ch; margin-bottom: 24px; }
+  .uh-hero-actions { flex-direction: column; align-items: stretch; gap: 12px; max-width: 350px; }
+  .uh-home .uh-hero-btn { min-height: 64px; }
+  .uh-hero-btn-sub { max-width: none; font-size: .75rem; }
+  .uh-hero-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .uh-home .uh-hero-chip { padding: 14px 10px; min-height: 74px; gap: 8px; font-size: .8125rem; }
+  .uh-hero-chip svg { width: 25px; }
+  .journey-guide { width: 180px; align-self: flex-end; margin-bottom: 0; margin-top: -6px; }
+  .journey-mascot > svg { width: 172px; }
+  .journey-guide-label { font-size: .6875rem; padding: 5px 8px; }
+  .journey-speech { max-width: 190px; font-size: .8125rem; }
 }

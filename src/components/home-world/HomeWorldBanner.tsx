@@ -1,31 +1,35 @@
 "use client";
 
-// Banner „Objevuj nové světy“: tři snímky se stejnou malbou (hrad / západ slunce / hory),
+// Banner „Objevuj nové světy“: tři výřezy z původní souvislé malby tohoto světa,
 // prolínání průhledností, šipky a tečky. Automatické přepínání (7 s) jen při povolených animacích,
 // zastaví se při najetí myší nebo fokusu a má viditelné tlačítko pauzy (WCAG 2.2.2).
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { getHomeWorldCarouselsText } from "@/i18n/home-world-carousels";
 import type { HomeWorldBannerSlideKey } from "@/i18n/home-world-carousels";
 import { Chevron, motionAllowed } from "./HomeWorldSubjects";
 import "./banner.css";
 
-const SLIDES: { key: HomeWorldBannerSlideKey; path: string; focus: string }[] = [
-  { key: "worlds", path: "stale-hry", focus: "left" },
-  { key: "escape", path: "unikovky", focus: "center" },
-  { key: "together", path: "hrat-spolecne", focus: "right" },
+const SLIDES: { key: HomeWorldBannerSlideKey; path: string; focus: string; image: string; height: number }[] = [
+  { key: "worlds", path: "stale-hry", focus: "left", image: "hero-panorama", height: 452 },
+  { key: "escape", path: "unikovky", focus: "center", image: "forest-bridge", height: 996 },
+  { key: "together", path: "hrat-spolecne", focus: "right", image: "footer-lake", height: 724 },
 ];
 const INTERVAL = 7000;
 
 export function HomeWorldBanner({ locale }: { locale: Locale }) {
   const t = getHomeWorldCarouselsText(locale).banner;
   const baseId = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  const pointerPlayIntent = useRef<boolean | null>(null);
   const [index, setIndex] = useState(0);
   const [canAutoplay, setCanAutoplay] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [documentVisible, setDocumentVisible] = useState(true);
   const total = SLIDES.length;
 
   // Zjistí, zda smí běžet automatika; reaguje na změnu systémového nastavení i přepínače webu.
@@ -42,27 +46,99 @@ export function HomeWorldBanner({ locale }: { locale: Locale }) {
     };
   }, []);
 
-  const running = canAutoplay && playing && !hovered && !focused;
+  // Offscreen and background-tab carousels do no work. Focus/manual navigation
+  // stops rotation until the visitor explicitly presses Play again.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting), { threshold: 0.15 },
+    );
+    observer?.observe(section);
+    const visibility = () => setDocumentVisible(document.visibilityState === "visible");
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, []);
+
+  const running = canAutoplay && playing && !hovered && inView && documentVisible;
   useEffect(() => {
     if (!running) return;
     const id = window.setTimeout(() => setIndex((i) => (i + 1) % total), INTERVAL);
     return () => window.clearTimeout(id);
   }, [running, index, total]);
 
-  const go = (i: number) => setIndex((i + total) % total);
+  const go = (i: number) => {
+    setPlaying(false);
+    setIndex((i + total) % total);
+  };
+
+  const onPickerKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>(".uh-dot"));
+    const current = buttons.indexOf(event.target as HTMLButtonElement);
+    if (current < 0) return;
+    let next = current;
+    if (event.key === "ArrowRight") next = (current + 1) % total;
+    else if (event.key === "ArrowLeft") next = (current + total - 1) % total;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = total - 1;
+    else return;
+    event.preventDefault();
+    go(next);
+    buttons[next].focus();
+  };
 
   return (
     <section
+      id="hrat"
+      ref={sectionRef}
       className="uhb uh-wrap"
+      aria-label={t.regionLabel}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
-      }}
+      onFocusCapture={() => setPlaying(false)}
     >
       <div className="uh-frame">
         <div className="uhb-stage" role="region" aria-roledescription="carousel" aria-label={t.regionLabel}>
+          <div className="uhb-bar">
+            {canAutoplay && (
+              <button
+                type="button"
+                className="uhb-play"
+                aria-label={playing ? t.pause : t.play}
+                title={playing ? t.pause : t.play}
+                aria-controls={`${baseId}-slides`}
+                onPointerDown={() => { pointerPlayIntent.current = !playing; }}
+                onPointerCancel={() => { pointerPlayIntent.current = null; }}
+                onBlur={() => { pointerPlayIntent.current = null; }}
+                onClick={(event) => {
+                  // Pointer focus pauses first; retain the action the button had
+                  // when pressed, so clicking Pause cannot accidentally resume it.
+                  setPlaying(event.detail > 0 && pointerPlayIntent.current !== null ? pointerPlayIntent.current : !playing);
+                  pointerPlayIntent.current = null;
+                }}
+              >
+                {playing ? <PauseIcon /> : <PlayIcon />}
+              </button>
+            )}
+            <div className="uh-dots uhb-dots" onKeyDown={onPickerKeyDown}>
+              {SLIDES.map((s, i) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  className="uh-dot"
+                  aria-label={`${t.goTo(i + 1)}: ${t.slides[s.key].title}`}
+                  aria-controls={`${baseId}-s${i}`}
+                  aria-current={i === index ? "true" : undefined}
+                  onClick={() => go(i)}
+                />
+              ))}
+            </div>
+          </div>
           <div id={`${baseId}-slides`} className="uhb-slides" aria-live={running ? "off" : "polite"}>
             {SLIDES.map((s, i) => {
               const active = i === index;
@@ -82,13 +158,13 @@ export function HomeWorldBanner({ locale }: { locale: Locale }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     className="uhb-img uh-pixel"
-                    src="/home/ucime/banner-full.webp"
-                    srcSet="/home/ucime/banner-960.webp 960w, /home/ucime/banner-full.webp 2000w"
+                    src={`/home/journey/${s.image}.webp`}
                     sizes="(min-width: 1120px) 1072px, calc(100vw - 32px)"
-                    width={2000}
-                    height={667}
+                    width={724}
+                    height={s.height}
                     loading="lazy"
                     decoding="async"
+                    draggable={false}
                     alt=""
                   />
                   <div className="uhb-copy">
@@ -110,32 +186,6 @@ export function HomeWorldBanner({ locale }: { locale: Locale }) {
             <Chevron dir="right" />
           </button>
 
-          <div className="uhb-bar">
-            {canAutoplay && (
-              <button
-                type="button"
-                className="uhb-play"
-                aria-label={playing ? t.pause : t.play}
-                aria-pressed={!playing}
-                onClick={() => setPlaying((p) => !p)}
-              >
-                {playing ? <PauseIcon /> : <PlayIcon />}
-              </button>
-            )}
-            <div className="uh-dots uhb-dots">
-              {SLIDES.map((s, i) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  className="uh-dot"
-                  aria-label={t.goTo(i + 1)}
-                  aria-controls={`${baseId}-s${i}`}
-                  aria-current={i === index ? "true" : undefined}
-                  onClick={() => go(i)}
-                />
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>

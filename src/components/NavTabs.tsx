@@ -8,7 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Group, Tab } from "@/lib/navigation";
 import { useAccount } from "@/lib/use-account";
-import { locales, localeNames, type Locale } from "@/i18n/config";
+import { isLocale, locales, localeNames, tr8, type Locale } from "@/i18n/config";
 import { setLocaleCookie } from "@/lib/locale-cookie";
 import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
 
@@ -44,25 +44,31 @@ function GroupIcon({ id, size }: { id: string; size: number }) {
 
 // Na širokých obrazovkách zůstávají v liště jen tyto skupiny, ostatní jsou v tlačítku Menu.
 const PRIMARY_GROUPS = new Set(["courses", "games", "study"]);
+const NAV_LABEL = tr8("Hlavní navigace", "Main navigation", "Hauptnavigation", "Главная навигация", "Головна навігація", "メインナビゲーション", "Navegación principal", "Navigation principale");
 
 export function isActiveTab(pathname: string | null, tab: Tab) {
   if (!pathname || tab.noActive) return false;
-  const path = tab.href.split("?")[0];
+  const path = tab.href.split(/[?#]/)[0];
   return pathname === path || (!tab.exact && pathname.startsWith(`${path}/`));
 }
 
 // Odkazy na jazyky: přepnou jazyk a zůstanou na stejné stránce.
 function LanguageLinks({ locale, className, onPick }: { locale: Locale; className: (active: boolean) => string; onPick?: () => void }) {
   const pathname = usePathname();
-  const rest = pathname?.replace(/^\/(cs|en|de|ru|uk|ja|es|fr)/, "") || "";
+  const rest = pathname?.replace(/^\/(cs|en|de|ru|uk|ja|es|fr)(?=\/|$)/, "") || "";
+  // This component mounts only inside an opened menu. Include the current filters
+  // and anchor in the actual link, including when it is opened in another tab.
+  const suffix = typeof window === "undefined" ? "" : `${window.location.search}${window.location.hash}`;
   return (
     <>
       {locales.map((l) => (
         <Link
           key={l}
-          href={`/${l}${rest}`}
+          href={`/${l}${rest}${suffix}`}
           prefetch={false}
           hrefLang={l}
+          lang={l}
+          aria-current={l === locale ? "true" : undefined}
           onClick={() => {
             setLocaleCookie(l);
             onPick?.();
@@ -83,6 +89,9 @@ export function NavTabs({ groups }: { groups: Group[] }) {
   const pathname = usePathname();
   const [opened, setOpened] = useState<{ key: string; path: string | null } | null>(null);
   const rootRef = useRef<HTMLElement>(null);
+  const pendingFocus = useRef<"first" | "last" | null>(null);
+  const localeSegment = pathname?.split("/")[1] ?? "cs";
+  const locale = isLocale(localeSegment) ? localeSegment : "cs";
   // Nabídka se zavře po přechodu na jinou stránku, kliknutí mimo i klávesou Escape.
   const openKey = opened && opened.path === pathname ? opened.key : null;
   const setOpenKey = (key: string | null) => setOpened(key ? { key, path: pathname } : null);
@@ -93,13 +102,28 @@ export function NavTabs({ groups }: { groups: Group[] }) {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpened(null);
     }
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpened(null);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpened(null);
+        rootRef.current?.querySelector<HTMLButtonElement>(`#nav-trigger-${openKey}`)?.focus();
+      }
+    }
+    function onFocusIn(e: FocusEvent) {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpened(null);
+    }
+    if (pendingFocus.current) {
+      const links = rootRef.current?.querySelectorAll<HTMLAnchorElement>(`#nav-panel-${openKey} a`);
+      const target = pendingFocus.current === "last" ? links?.[links.length - 1] : links?.[0];
+      pendingFocus.current = null;
+      target?.focus();
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
     };
   }, [openKey]);
 
@@ -111,17 +135,30 @@ export function NavTabs({ groups }: { groups: Group[] }) {
     }`;
 
   return (
-    <nav ref={rootRef} aria-label="Hlavní navigace" className="hidden min-w-0 flex-nowrap items-center min-[1180px]:flex max-[1149px]:[&_.nav-ico]:hidden max-[1149px]:[&_.nav-group]:px-1.5">
+    <nav ref={rootRef} aria-label={NAV_LABEL[locale]} className="header-primary-nav min-w-0 flex-nowrap items-center">
       {groups.filter((group) => PRIMARY_GROUPS.has(group.key)).map((group) => {
         const open = openKey === group.key;
         const active = group.items.some((tab) => isActiveTab(pathname, tab));
         return (
           <div key={group.key} className="relative">
             <button
+              id={`nav-trigger-${group.key}`}
               type="button"
               aria-expanded={open}
-              aria-haspopup="true"
+              aria-controls={`nav-panel-${group.key}`}
               onClick={() => setOpenKey(open ? null : group.key)}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                event.preventDefault();
+                const position = event.key === "ArrowUp" ? "last" : "first";
+                if (open) {
+                  const links = rootRef.current?.querySelectorAll<HTMLAnchorElement>(`#nav-panel-${group.key} a`);
+                  (position === "last" ? links?.[links.length - 1] : links?.[0])?.focus();
+                } else {
+                  pendingFocus.current = position;
+                  setOpenKey(group.key);
+                }
+              }}
               className={`nav-group flex items-center gap-1 whitespace-nowrap rounded-lg border-2 px-2 py-1.5 text-sm font-semibold ${
                 active || open
                   ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]"
@@ -134,7 +171,17 @@ export function NavTabs({ groups }: { groups: Group[] }) {
             </button>
             <AnimatePresence>
             {open && (
-              <motion.div key={group.key} {...popupMotion(reduced)} className="nav-panel absolute left-0 top-full z-50 mt-1 flex min-w-60 flex-col gap-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-2 shadow-[0_6px_0_var(--shadow-ink)]">
+              <motion.div key={group.key} {...popupMotion(reduced)} id={`nav-panel-${group.key}`} role="group" aria-labelledby={`nav-trigger-${group.key}`} className="nav-panel absolute left-0 top-full z-50 mt-1 flex min-w-60 flex-col gap-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-2 shadow-[0_6px_0_var(--shadow-ink)]"
+                onKeyDown={(event) => {
+                  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+                  const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"));
+                  const current = links.indexOf(document.activeElement as HTMLAnchorElement);
+                  if (current < 0 || !links.length) return;
+                  event.preventDefault();
+                  const next = event.key === "Home" ? 0 : event.key === "End" ? links.length - 1 :
+                    (current + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+                  links[next]?.focus();
+                }}>
                 <div className="mb-1 flex items-center gap-3 rounded-xl bg-[var(--surface-muted)] px-3 py-2">
                   <GroupIcon id={group.key} size={44} />
                   <span className="text-base font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
@@ -145,6 +192,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
                   <Link
                     key={tab.key}
                     href={tab.href}
+                    onClick={() => setOpenKey(null)}
                     aria-current={isActiveTab(pathname, tab) ? "page" : undefined}
                     className={`nav-item ${itemClass(isActiveTab(pathname, tab))}`}
                     style={{ ["--d" as string]: `${i * 45}ms` }}
@@ -167,7 +215,9 @@ export function NavTabs({ groups }: { groups: Group[] }) {
 export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Group[]; t: MenuText }) {
   const pathname = usePathname();
   const reduced = useMotionPreference();
-  const [open, setOpen] = useState(false);
+  const [openedPath, setOpenedPath] = useState<string | null>(null);
+  const open = openedPath !== null && openedPath === pathname;
+  const setOpen = (value: boolean) => setOpenedPath(value ? pathname : null);
   const [openKey, setOpenKey] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -176,16 +226,21 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
   useEffect(() => {
     if (!open) return;
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") { setOpen(false); triggerRef.current?.focus(); }
+      if (e.key === "Escape") { e.preventDefault(); setOpenedPath(null); triggerRef.current?.focus(); }
     }
     function onOutside(e: PointerEvent) {
-      if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
+      if (!menuRef.current?.contains(e.target as Node)) setOpenedPath(null);
+    }
+    function onFocusIn(e: FocusEvent) {
+      if (!menuRef.current?.contains(e.target as Node)) setOpenedPath(null);
     }
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onFocusIn);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onFocusIn);
     };
   }, [open]);
 
@@ -199,7 +254,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => { setOpen((v) => !v); setOpenKey(null); }}
+        onClick={() => { setOpen(!open); setOpenKey(null); }}
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.closeMenu : t.menu}
@@ -215,6 +270,8 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
           key="mobile-menu"
           {...popupMotion(reduced)}
           id="mobile-menu"
+          role="navigation"
+          aria-label={t.menu}
           className="site-menu absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b-2 border-[var(--edge)] bg-[var(--surface)] px-4 pb-5 pt-4"
         >
           <div className="mx-auto grid max-w-6xl items-start gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -222,7 +279,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
               const expanded = openKey === group.key;
               const active = group.items.some((tab) => isActiveTab(pathname, tab));
               return (
-                <div key={group.key} className={PRIMARY_GROUPS.has(group.key) ? "min-[1180px]:hidden" : undefined}>
+                <div key={group.key} className={PRIMARY_GROUPS.has(group.key) ? "header-primary-group" : undefined}>
                   <button
                     type="button"
                     aria-expanded={expanded}
