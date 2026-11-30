@@ -44,3 +44,7 @@ Before changing design, inspect the current components and cascade; globals.css 
 - Cards: Kurzy and Hry are large, with sibling quick links (never nested in the card link). Six smaller destination cards fill 2/3/6 columns depending on container width so no grid cell stays empty.
 - Theme: like the game lobby, the dashboard is an illustrated night scene with a fixed navy palette in both light and dark themes; it still honours font-size and motion settings.
 - Data: only real values from `/api/profil?summary=1`, `/api/denni-vyzvy` and `/api/prehled`. Missing data shows nothing or an honest empty state, never placeholder numbers.
+
+## Homepage world layout (2026-11-30)
+
+User-supplied mockup replaced the old homepage. `src/app/[locale]/page.tsx` composes `src/components/home-world/*` inside `.uh-home`: illustrated hero, dashboard panel, subject carousel, "Objevuj nové světy" banner carousel and live stats. Art lives in `public/home/ucime/` (hero, banner, footer; full and 960w, text-free, rendered with `.uh-pixel`). `base.css` owns tokens, the stepped-corner `.uh-frame`, carousel arrows/dots and reduced-motion rules; each section has its own CSS file. Icons are `PixelGlyph` SVG grids. Numbers come only from `/api/profil`, `/api/domov-prehled` and `/api/statistiky`; missing data shows "—". The former teachers, about and FAQ sections live on `/o-nas`.
