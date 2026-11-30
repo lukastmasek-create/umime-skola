@@ -291,14 +291,14 @@ function BigCard({
             <DashSprite kind={icon} size={34} />
           </span>
         </span>
-        <span className="dash-card-body">
-          <span className="dash-card-title">{title}</span>
-          <span className="dash-card-desc">{desc}</span>
+        <div className="dash-card-body">
+          <h3 className="dash-card-title">{title}</h3>
+          <p className="dash-card-desc">{desc}</p>
           <span className="dash-card-action">
             <span>{action}</span>
             <DashSprite kind="arrow" size={16} />
           </span>
-        </span>
+        </div>
       </Link>
       <ul className="dash-sublinks" aria-label={title}>
         {links.map((l) => (
@@ -337,14 +337,14 @@ function SmallCard({ tone, href, title, desc, stat, open }: { tone: DashNavKey; 
             <DashSprite kind={NAV_ICONS[tone]} size={26} />
           </span>
         </span>
-        <span className="dash-card-body">
-          <span className="dash-card-title">{title}</span>
-          <span className="dash-card-desc">{desc}</span>
+        <div className="dash-card-body">
+          <h3 className="dash-card-title">{title}</h3>
+          <p className="dash-card-desc">{desc}</p>
           <span className="dash-card-foot">
             {stat ? <span className="dash-card-stat">{stat}</span> : <span className="dash-card-stat dash-card-stat--plain">{open}</span>}
             <DashSprite kind="arrow" size={14} />
           </span>
-        </span>
+        </div>
       </Link>
     </li>
   );
@@ -463,13 +463,13 @@ function TaskRow({
           <span className="dash-task-bar">
             <Bar value={progress} max={target} tone={done ? "mint" : "gold"} label={name} />
             <span className="dash-task-count">
-              {nf(locale, progress)}/{nf(locale, target)}
+              {nf(locale, progress)} / {nf(locale, target)}
             </span>
           </span>
         ) : (
           target > 1 && (
             <span className="dash-task-count">
-              {nf(locale, progress)}/{nf(locale, target)}
+              {nf(locale, progress)} / {nf(locale, target)}
             </span>
           )
         )}
@@ -630,13 +630,14 @@ function ProfilePanel({ t, locale, me, degraded, href }: { t: DashboardText; loc
 }
 
 function ProgressPanel({ t, locale, me, snap, extra, loading }: { t: DashboardText; locale: Locale; me: Me; snap: Snapshot | null; extra: Extra | null; loading: boolean }) {
-  const items: { icon: DashSpriteKind; value: string; label: string; tone: string }[] = [];
-  if (me) items.push({ icon: "crown", value: nf(locale, me.level), label: t.progressStats.level, tone: "gold" });
-  if (me) items.push({ icon: "bolt", value: nf(locale, me.xp), label: t.progressStats.xp, tone: "sky" });
-  if (snap) items.push({ icon: "flame", value: nf(locale, snap.streak.current), label: t.progressStats.streak, tone: "coral" });
-  if (snap) items.push({ icon: "star", value: `${snap.achievements.filter((a) => a.done).length}/${snap.achievements.length}`, label: t.progressStats.achievements, tone: "gold" });
-  if (snap) items.push({ icon: "trophy", value: nf(locale, snap.streak.best), label: t.progressStats.best, tone: "violet" });
-  if (extra?.rank) items.push({ icon: "chart", value: fill(t.rankValue, nf(locale, extra.rank)), label: t.progressStats.rank, tone: "mint" });
+  const profile = `/${locale}/profil`;
+  const items: { icon: DashSpriteKind; value: string; label: string; tone: string; href: string }[] = [];
+  if (me) items.push({ icon: "crown", value: nf(locale, me.level), label: t.progressStats.level, tone: "gold", href: `${profile}#prehled` });
+  if (me) items.push({ icon: "bolt", value: nf(locale, me.xp), label: t.progressStats.xp, tone: "sky", href: `${profile}#prehled` });
+  if (snap) items.push({ icon: "flame", value: nf(locale, snap.streak.current), label: t.progressStats.streak, tone: "coral", href: `${profile}#ukoly` });
+  if (snap) items.push({ icon: "star", value: `${snap.achievements.filter((a) => a.done).length}/${snap.achievements.length}`, label: t.progressStats.achievements, tone: "gold", href: `${profile}#ukoly` });
+  if (snap) items.push({ icon: "trophy", value: nf(locale, snap.streak.best), label: t.progressStats.best, tone: "violet", href: `${profile}#ukoly` });
+  if (extra?.rank) items.push({ icon: "chart", value: fill(t.rankValue, nf(locale, extra.rank)), label: t.progressStats.rank, tone: "mint", href: `/${locale}/zebricky` });
   return (
     <Panel icon="chart" title={t.progress} tone="violet">
       {items.length === 0 ? (
@@ -645,9 +646,12 @@ function ProgressPanel({ t, locale, me, snap, extra, loading }: { t: DashboardTe
         <ul className="dash-stats">
           {items.map((it) => (
             <li key={it.label} data-tone={it.tone}>
-              <DashSprite kind={it.icon} size={24} />
-              <strong>{it.value}</strong>
-              <span>{it.label}</span>
+              <Link href={it.href} className="dash-stat-link">
+                <DashSprite kind={it.icon} size={24} />
+                <strong>{it.value}</strong>
+                <span>{it.label}</span>
+                <span className="dash-stat-arrow" aria-hidden>›</span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -697,6 +701,7 @@ function RecommendPanel({ t, snap, extra, hrefs, p, loading }: { t: DashboardTex
 }
 
 function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale; extra: Load<Extra> }) {
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
   const days = typeof extra === "object" ? extra.days : null;
   if (!days) {
     return (
@@ -706,6 +711,7 @@ function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale;
     );
   }
   const week = days.slice(-7);
+  const selected = week.find((d) => d.day === selectedDay);
   const prev = days.slice(0, 7).reduce((a, d) => a + d.xp, 0);
   const total = week.reduce((a, d) => a + d.xp, 0);
   const max = Math.max(1, ...week.map((d) => d.xp));
@@ -713,36 +719,49 @@ function ActivityPanel({ t, locale, extra }: { t: DashboardText; locale: Locale;
   const delta = prev > 0 ? Math.round(((total - prev) / prev) * 100) : null;
   return (
     <Panel icon="chart" title={t.activity} tone="sky">
+      <p className="dash-activity-hint">{t.activityHint}</p>
       <div className="dash-activity">
         <ol className="dash-chart">
           {week.map((d) => {
             const label = fmt.format(new Date(`${d.day}T12:00:00Z`));
             return (
               <li key={d.day}>
-                <span className="sr-only">{fillAB(t.chartLabel, label, nf(locale, d.xp))}</span>
-                <span className="dash-chart-col">
-                  <span style={{ height: `${Math.max(d.xp > 0 ? 8 : 3, (d.xp / max) * 100)}%` }} data-empty={d.xp === 0 || undefined} />
-                </span>
-                <span className="dash-chart-day" aria-hidden>
-                  {label}
-                </span>
+                <button
+                  type="button"
+                  className="dash-chart-select"
+                  aria-label={fillAB(t.chartLabel, new Intl.DateTimeFormat(locale, { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${d.day}T12:00:00Z`)), nf(locale, d.xp))}
+                  aria-pressed={selectedDay === d.day}
+                  onClick={() => setSelectedDay(selectedDay === d.day ? null : d.day)}
+                >
+                  <span className="dash-chart-col">
+                    <span style={{ height: `${Math.max(d.xp > 0 ? 8 : 3, (d.xp / max) * 100)}%` }} data-empty={d.xp === 0 || undefined} />
+                  </span>
+                  <span className="dash-chart-day" aria-hidden>
+                    {label}
+                  </span>
+                </button>
               </li>
             );
           })}
         </ol>
-        <div className="dash-activity-sum">
+        <div className="dash-activity-sum" aria-live="polite" aria-atomic="true">
           <p>
             <DashSprite kind="clock" size={20} />
             <span>
-              <strong>{nf(locale, total)} XP</strong>
-              <small>{t.weekXp}</small>
+              <strong>{nf(locale, selected ? selected.xp : total)} XP</strong>
+              <small>{selected ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${selected.day}T12:00:00Z`)) : t.weekXp}</small>
             </span>
           </p>
-          <p data-trend={delta === null ? undefined : delta >= 0 ? "up" : "down"}>
-            {delta === null ? <small>{t.noLastWeek}</small> : <small>{fill(t.vsLastWeek, `${delta >= 0 ? "+" : ""}${delta}`)}</small>}
-          </p>
+          {!selected && (
+            <p data-trend={delta === null ? undefined : delta >= 0 ? "up" : "down"}>
+              {delta === null ? <small>{t.noLastWeek}</small> : <small>{fill(t.vsLastWeek, `${delta >= 0 ? "+" : ""}${delta}`)}</small>}
+            </p>
+          )}
         </div>
       </div>
+      <Link href={`/${locale}/profil#ukoly`} className="dash-panel-link">
+        {t.allTasks} <DashSprite kind="arrow" size={12} />
+      </Link>
     </Panel>
   );
 }
