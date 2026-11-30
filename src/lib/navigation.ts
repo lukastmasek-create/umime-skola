@@ -39,7 +39,7 @@ export function getNavigationGroups(locale: Locale, dict: Dictionary): Group[] {
   settings.push({ key: "nastaveni", href: `/${locale}/nastaveni`, label: dict.nav.settings });
   settings.push({ key: "zaci", href: `/${locale}/zaci`, label: getAudiencePagesText(locale).students.nav });
   settings.push({ key: "ucitele", href: `/${locale}/ucitele`, label: getAudiencePagesText(locale).teachers.nav });
-  settings.push({ key: "o-nas", href: `/${locale}#o-nas`, label: home.about.title, noActive: true });
+  settings.push({ key: "o-nas", href: `/${locale}/o-nas`, label: home.about.title });
   settings.push({ key: "kontakt", href: `/${locale}/kontakt`, label: getContactText(locale).nav });
   const groups: Group[] = [
     { key: "courses", label: home.groups.courses, items: courses },

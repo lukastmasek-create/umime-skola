@@ -1,0 +1,96 @@
+/* Panel „Váš dashboard“ na nové úvodní stránce (.uh-home). */
+.uh-home .uh-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.uh-dash { margin-block: 2rem; }
+.uh-dash-grid { display: grid; gap: 20px; align-items: center; }
+@media (min-width: 1024px) {
+  .uh-dash-grid { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 32px; }
+}
+
+.uh-dash-intro { min-width: 0; }
+.uh-dash-head { display: flex; align-items: center; gap: 12px; }
+.uh-dash-lamp { flex: none; filter: drop-shadow(0 0 10px #ffc23d66); }
+.uh-dash-title { margin: 0; font-size: clamp(1.45rem, 1.1rem + 1.4vw, 1.95rem); line-height: 1.15; }
+.uh-dash-text {
+  margin: 10px 0 18px; max-width: 34ch; color: var(--uh-muted);
+  font-family: var(--font-body), sans-serif; font-size: 1rem; line-height: 1.5;
+}
+.uh-dash-cta {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px;
+  border: 2px solid #b18cff; border-radius: 10px; background: #8b5cf61f;
+  color: var(--uh-ink); font-family: var(--font-body), sans-serif; font-weight: 700; text-decoration: none;
+  box-shadow: 0 3px 0 #000a; transition: translate .15s ease, background .15s ease, border-color .15s ease;
+}
+.uh-dash-cta:hover { translate: 0 -2px; background: #8b5cf640; border-color: #d3bdff; }
+
+/* Vnitřní tmavší rám s kartou úrovně a třemi dlaždicemi. */
+.uh-dash-panel {
+  position: relative; min-width: 0; display: grid; gap: 10px; padding: 10px;
+  border: 2px solid #4a3a8f; border-radius: 6px; background: #0f0a26cc;
+  box-shadow: inset 0 2px 0 #ffffff0d, 0 3px 0 #000a;
+}
+@media (min-width: 640px) {
+  .uh-dash-panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr); padding: 12px; gap: 12px; }
+}
+
+.uh-dash-level {
+  min-width: 0; padding: 12px; border-radius: 6px; border: 1px solid #ffc23d40;
+  background: linear-gradient(180deg, #2a1f5c, #1d1546);
+}
+.uh-dash-level-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.uh-dash-avatar { flex: none; display: inline-grid; place-items: center; border-radius: 999px; box-shadow: 0 0 0 2px var(--uh-gold), 0 3px 0 #000a; }
+.uh-dash-avatar-guest { width: 56px; height: 56px; background: #2c2160; }
+.uh-dash-level-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.uh-dash-level-name { font-family: var(--font-heading), var(--font-body), sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--uh-gold); }
+.uh-dash-bar {
+  display: block; height: 12px; overflow: hidden; border-radius: 3px;
+  border: 2px solid #000c; background: #120c2e;
+}
+.uh-dash-bar-fill {
+  display: block; height: 100%;
+  background: linear-gradient(180deg, #ffe07a, var(--uh-gold) 50%, var(--uh-gold-2));
+  box-shadow: inset 0 -2px 0 #0003;
+  transition: width .8s ease-out;
+}
+.uh-dash-xp { font-family: var(--font-body), sans-serif; font-size: .82rem; font-weight: 600; color: var(--uh-muted); font-variant-numeric: tabular-nums; }
+
+.uh-dash-guest { font-family: var(--font-body), sans-serif; font-size: .9rem; line-height: 1.4; color: var(--uh-ink); }
+.uh-dash-guest-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.uh-dash-link {
+  display: inline-flex; align-items: center; min-height: 32px;
+  font-family: var(--font-body), sans-serif; font-size: .9rem; font-weight: 700;
+  color: #d3bdff; text-decoration: underline; text-underline-offset: 3px;
+}
+.uh-dash-link-gold { color: var(--uh-gold); }
+.uh-dash-link:hover { color: var(--uh-ink); }
+
+.uh-dash-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 400px) { .uh-dash-tiles { gap: 8px; } }
+.uh-dash-tile {
+  min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 4px; border-radius: 6px; border: 1px solid #ffffff14;
+  background: #1d1546; text-align: center;
+}
+.uh-dash-tile-ic { flex: none; }
+.uh-dash-tile-body { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; width: 100%; }
+.uh-dash-num {
+  font-family: var(--font-heading), var(--font-body), sans-serif; font-weight: 700;
+  font-size: 1.35rem; line-height: 1.1; color: var(--uh-ink); font-variant-numeric: tabular-nums;
+}
+.uh-dash-label {
+  font-family: var(--font-body), sans-serif; font-size: .75rem; line-height: 1.25; color: var(--uh-muted);
+  overflow-wrap: anywhere; hyphens: auto;
+}
+@media (min-width: 640px) { .uh-dash-label { font-size: .8rem; } }
+
+/* Kostra při načítání. */
+.uh-skel { display: block; border-radius: 4px; background: linear-gradient(90deg, #2a2160, #3a2f78, #2a2160); background-size: 200% 100%; animation: uh-skel 1.4s linear infinite; }
+.uh-skel-avatar { width: 56px; height: 56px; border-radius: 999px; flex: none; }
+.uh-skel-line { height: 12px; width: 70%; }
+.uh-skel-short { width: 45%; }
+.uh-skel-bar { height: 12px; width: 100%; }
+.uh-skel-num { height: 20px; width: 36px; margin-bottom: 4px; }
+@keyframes uh-skel { from { background-position: 200% 0; } to { background-position: 0 0; } }

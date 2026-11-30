@@ -1,0 +1,204 @@
+/* Patička webu: tmavě modrý pruh se sloupci odkazů vlevo a pixelovou scénou u ohně vpravo.
+   Selektory body > footer.site-footer.uh-footer přebíjejí starší pravidla pro body > footer
+   v globals.css a site-chrome.css (hlína, tráva, proužky). */
+
+body > footer.site-footer.uh-footer {
+  --uf-bg: #081630;
+  --uf-text: #fff3d6;
+  --uf-muted: #cfc6ee;
+  --uf-gold: #ffc23d;
+  --uf-line: rgba(207, 198, 238, 0.18);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 !important;
+  border-top: 0 !important;
+  background: var(--uf-bg) !important;
+  background-image: none !important;
+  background-size: auto !important;
+  box-shadow: none !important;
+  color: var(--uf-muted);
+  image-rendering: auto;
+}
+body > footer.site-footer.uh-footer::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  top: 0;
+  width: auto;
+  height: 3px;
+  z-index: 3;
+  background: linear-gradient(90deg, #8b6cff 0%, #b49cff 35%, #ffc23d 70%, #ff9f43 100%);
+  background-size: auto;
+  box-shadow: none;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.uh-footer-in {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 28px;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 36px 16px 20px;
+}
+
+.uh-footer-brand { display: flex; flex-direction: column; gap: 10px; flex: 1 1 100%; min-width: 0; }
+.uh-footer-logo { display: inline-flex; align-self: flex-start; border-radius: 6px; filter: drop-shadow(2px 2px 0 #000); }
+/* Na tmavé patičce vždy světlé logo a celé, i na úzkém telefonu. */
+.uh-footer .uh-footer-logo .logo-light { display: none !important; }
+.uh-footer .uh-footer-logo .logo-dark { display: block !important; }
+.uh-footer .uh-footer-logo > span { display: inline-flex !important; }
+.uh-footer .uh-footer-logo > img { display: none !important; }
+.uh-footer .uh-footer-logo img { height: 26px; width: auto; max-width: 100%; }
+.uh-footer-tag {
+  margin: 0;
+  color: var(--uf-text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.uh-footer-div { display: none; }
+
+.uh-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 20px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.uh-footer-h {
+  margin: 0 0 10px;
+  color: var(--uf-text);
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 2px 2px 0 #000;
+}
+.uh-footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin: 0; padding: 0; list-style: none; }
+
+/* Odkazy (včetně tlačítka „Informace o cookies“ z CookieNotice) jako obyčejné textové odkazy. */
+.uh-footer .uh-footer-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 0;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--uf-muted);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  transform: none !important;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+.uh-footer .uh-footer-links :is(a, button):hover { color: var(--uf-gold); text-decoration: underline; text-underline-offset: 4px; }
+
+.uh-footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.uh-footer-soc {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #16234a;
+  color: var(--uf-text);
+  box-shadow: inset 0 0 0 2px rgba(207, 198, 238, 0.22), 0 3px 0 #02060f;
+  transition: color 0.16s ease, background-color 0.16s ease, translate 0.16s ease;
+}
+.uh-footer-soc:hover { color: var(--uf-gold); background: #1d2c5c; translate: 0 -2px; }
+
+.uh-footer :is(a, button):focus-visible {
+  outline: 3px solid var(--uf-gold) !important;
+  outline-offset: 3px;
+}
+
+/* Scéna u ohně: na telefonu celou šířkou pod odkazy, robot, kotě i oheň zůstávají v záběru. */
+.uh-footer-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: clamp(140px, 40vw, 240px);
+  max-width: none;
+  object-fit: cover;
+  object-position: 72% 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+}
+
+.uh-footer-copy {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--uf-line);
+  background: rgba(4, 10, 26, 0.72);
+  color: var(--uf-muted);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .uh-footer-in { padding: 40px 24px 24px; }
+  .uh-footer-cols { grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; column-gap: 40px; }
+  .uh-footer .uh-footer-logo img { height: 30px; }
+}
+
+/* Široká obrazovka: odkazy vlevo, scéna jako pozadí vpravo, k textu se prolíná do modré. */
+@media (min-width: 1100px) {
+  body > footer.site-footer.uh-footer { min-height: 250px; }
+  .uh-footer-in { flex-wrap: nowrap; align-items: stretch; padding: 44px 32px 64px; margin: 0; max-width: none; }
+  .uh-footer-brand { flex: 0 0 auto; max-width: 260px; }
+  .uh-footer-div { display: block; flex: 0 0 1px; align-self: stretch; background: var(--uf-line); }
+  .uh-footer-cols { flex: 0 1 auto; column-gap: 44px; }
+  .uh-footer-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(58%, 1100px);
+    height: 100%;
+    object-position: 70% 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32%);
+    mask-image: linear-gradient(to right, transparent 0, #000 32%);
+  }
+  .uh-footer-copy {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 12px 32px;
+    border-top: 0;
+    background: none;
+    text-align: left;
+    text-shadow: 0 1px 3px #000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uh-footer .uh-footer-links :is(a, button), .uh-footer-soc { transition: none; }
+  .uh-footer-soc:hover { translate: none; }
+}
+html[data-motion="off"] .uh-footer .uh-footer-links :is(a, button),
+html[data-motion="off"] .uh-footer-soc { transition: none; }
+html[data-motion="off"] .uh-footer-soc:hover { translate: none; }
+
+@media print {
+  body > footer.site-footer.uh-footer { display: none; }
+}
