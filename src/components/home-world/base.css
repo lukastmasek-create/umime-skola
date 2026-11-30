@@ -1,8 +1,8 @@
 /* Sdílené tokeny a rám panelů nové úvodní stránky (.uh-home). Sekce mají vlastní CSS soubory. */
 .uh-home {
   --uh-bg: #120c2e;
-  --uh-panel: #1b1440;
-  --uh-panel-2: #241a52;
+  --uh-panel: #1c1248;
+  --uh-panel-2: #2a1a68;
   --uh-ink: #fff6e6;
   --uh-muted: #cfc6ee;
   --uh-gold: #ffc23d;
@@ -10,6 +10,10 @@
   --uh-violet: #8b5cf6;
   --uh-violet-2: #6d3fe0;
   --uh-line: #f2a93b;
+  --uh-pink: #ff4fd8;
+  --uh-cyan: #3de0ff;
+  /* Pružný „arkádový“ přechod s přestřelem pro hover a stisk. */
+  --uh-boing: cubic-bezier(.34, 1.8, .55, 1);
   --uh-st: 6px; /* krok pixelového rohu */
   background: radial-gradient(120% 60% at 50% 0%, #2a1c5e 0%, var(--uh-bg) 60%);
   color: var(--uh-ink);
@@ -26,8 +30,13 @@
   isolation: isolate;
   clip-path: var(--uh-clip);
   background: linear-gradient(135deg, var(--uh-line), var(--uh-violet) 45%, #5b3db8 60%, var(--uh-line));
+  /* Plynoucí neonový okraj: kuželový přechod jantar → fialová → růžová se schodovitě otáčí (≈6 překreslení/s). */
+  background: conic-gradient(from var(--uh-ang, 0deg) at 50% 50%, #ffb02e, #ff7a2e 12%, #ff4fd8 28%, #a86bff 45%, #5b8cff 58%, #a86bff 70%, #ff4fd8 84%, #ffb02e);
+  animation: uh-frame-flow 10s steps(60) infinite;
   padding: 2px;
 }
+@property --uh-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes uh-frame-flow { to { --uh-ang: 360deg; } }
 .uh-frame::before {
   content: "";
   position: absolute;
@@ -35,31 +44,68 @@
   z-index: -1;
   clip-path: var(--uh-clip);
   background: linear-gradient(180deg, var(--uh-panel-2), var(--uh-panel));
+  /* Vnitřní neonová záře podél okraje. */
+  box-shadow: inset 0 0 0 1px #ffffff14, inset 0 0 22px #a86bff59, inset 0 0 6px #ff4fd833;
 }
 .uh-frame-in { position: relative; padding: 20px; }
 @media (min-width: 768px) { .uh-frame-in { padding: 24px 32px; } }
 
-.uh-h2 { font-family: var(--font-heading), var(--font-body), sans-serif; font-weight: 700; color: var(--uh-ink); text-shadow: 0 2px 0 #000a; }
+.uh-h2 {
+  font-family: var(--font-heading), var(--font-body), sans-serif; font-weight: 700; color: var(--uh-ink);
+  /* Neon: tmavý vržený stín drží kontrast, barevná záře je až vně písmen. */
+  text-shadow: 0 2px 0 #1a1033, 0 0 10px #c08bff, 0 0 22px #a86bffaa, 0 0 34px #ff4fd855;
+}
 
 /* Ostré pixelové obrázky. */
 .uh-pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
 
-.uh-home :is(a, button):focus-visible { outline: 3px solid var(--uh-gold); outline-offset: 3px; }
+.uh-home :is(a, button):focus-visible { outline: 3px solid var(--uh-gold); outline-offset: 3px; box-shadow: 0 0 0 6px #1a1033, 0 0 18px #ffc23d; }
 
 /* Kulatá pixelová šipka karuselů (sdílí sekce předmětů i banner). */
 .uh-arrow {
   display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
-  border-radius: 999px; border: 2px solid #c9b0ff; background: #1a1240cc; color: var(--uh-ink);
-  box-shadow: 0 3px 0 #000a; cursor: pointer; transition: translate .15s ease, background .15s ease;
+  border-radius: 999px; border: 2px solid #d9c4ff; background: radial-gradient(circle at 50% 35%, #4a2aa8, #1a1240 75%); color: var(--uh-ink);
+  box-shadow: 0 3px 0 #000a, 0 0 10px #a86bff88; cursor: pointer;
+  transition: translate .25s var(--uh-boing), scale .25s var(--uh-boing), background .15s ease, border-color .15s ease;
+  animation: uh-arrow-breathe 2.4s steps(6) infinite alternate;
 }
-.uh-arrow:hover:not(:disabled) { translate: 0 -2px; background: #2c1f66; }
-.uh-arrow:disabled { opacity: .35; cursor: default; }
+.uh-arrow svg { transition: translate .2s var(--uh-boing); }
+.uh-arrow:hover:not(:disabled) { translate: 0 -2px; scale: 1.12; background: radial-gradient(circle at 50% 35%, #6a3ae6, #2c1f66 75%); border-color: #fff; }
+.uh-arrow:hover:not(:disabled) svg { translate: var(--uh-nudge, 0) 0; }
+.uhs-prev, .uhb-prev { --uh-nudge: -2px; }
+.uhs-next, .uhb-next { --uh-nudge: 2px; }
+.uh-arrow:active:not(:disabled) { scale: 1.12 .9; transition-duration: .06s; }
+.uh-arrow:disabled { opacity: .35; cursor: default; animation: none; box-shadow: 0 3px 0 #000a; }
+@keyframes uh-arrow-breathe {
+  from { box-shadow: 0 3px 0 #000a, 0 0 6px #a86bff66; }
+  to { box-shadow: 0 3px 0 #000a, 0 0 16px #c08bffdd, 0 0 4px #ff4fd8aa; }
+}
 .uh-dots { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
-.uh-dot { width: 12px; height: 12px; border-radius: 999px; border: 0; background: #6f6896; cursor: pointer; padding: 0; }
-.uh-dot[aria-current="true"] { background: #b18cff; box-shadow: 0 0 0 2px #e6d8ff55; }
+.uh-dot {
+  width: 12px; height: 12px; border-radius: 999px; border: 0; background: #7a70aa; cursor: pointer; padding: 0;
+  transition: scale .25s var(--uh-boing), background .15s ease;
+}
+.uh-dot:hover { scale: 1.3; background: #b9a8f0; }
+.uh-dot[aria-current="true"] {
+  background: #ffd23f; box-shadow: 0 0 0 2px #fff3d6aa, 0 0 12px #ffc23d;
+  animation: uh-dot-glow 1.6s steps(5) infinite alternate;
+}
+@keyframes uh-dot-glow {
+  from { box-shadow: 0 0 0 2px #fff3d688, 0 0 6px #ffc23d99; scale: 1; }
+  to { box-shadow: 0 0 0 2px #fff3d6, 0 0 16px #ffc23d, 0 0 4px #ff4fd8; scale: 1.2; }
+}
 /* Větší cíl pro dotyk, vizuálně stejná tečka. */
 .uh-dot { position: relative; }
 .uh-dot::after { content: ""; position: absolute; inset: -8px; }
+
+/* Sdílené „arkádové“ pohyby ikon. */
+@keyframes uh-glyph-wiggle {
+  0% { rotate: 0deg; } 25% { rotate: -14deg; } 50% { rotate: 0deg; } 75% { rotate: 14deg; } 100% { rotate: 0deg; }
+}
+@keyframes uh-pop { 0% { scale: 1; } 40% { scale: 1.28; } 70% { scale: .94; } 100% { scale: 1; } }
+
+/* Smyčky v sekcích mimo obrazovku stojí (atribut nastavuje HomeWorldJuice). */
+.uh-home [data-uh-idle="off"] *, .uh-home [data-uh-idle="off"] *::before, .uh-home [data-uh-idle="off"] *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .uh-home *, .uh-home *::before, .uh-home *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }

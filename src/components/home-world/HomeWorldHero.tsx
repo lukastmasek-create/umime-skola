@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { getHomeWorldHeroText } from "@/i18n/home-world-hero";
 import { HeroActions } from "./HeroActions";
 import { PixelGlyph, type GlyphName } from "./PixelGlyph";
+import { HeroFireflies, HeroScenery } from "./HomeWorldScenery";
 import "./hero.css";
 
 // Ilustrovaný úvod nové úvodní stránky: celoplošná pixelová scéna, znak, nadpis, stuha, popis,
@@ -19,19 +20,24 @@ export function HomeWorldHero({ locale }: { locale: Locale }) {
   return (
     <section className="uh-hero" aria-labelledby="uh-hero-title">
       <div className="uh-hero-art" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="uh-hero-img uh-pixel"
-          src="/home/ucime/hero-full.webp"
-          srcSet="/home/ucime/hero-960.webp 960w, /home/ucime/hero-full.webp 1672w"
-          sizes="100vw"
-          width={1672}
-          height={941}
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-        />
+        {/* Kamera: obrázek + vrstva svázaná s jeho ořezem; posouvá ji paralaxa (HomeWorldFx). */}
+        <div className="uh-scn-cam">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="uh-hero-img uh-pixel"
+            src="/home/ucime/hero-full.webp"
+            srcSet="/home/ucime/hero-960.webp 960w, /home/ucime/hero-full.webp 1672w"
+            sizes="100vw"
+            width={1672}
+            height={941}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+          <HeroScenery />
+        </div>
         <span className="uh-hero-shade" />
+        <HeroFireflies />
       </div>
 
       <div className="uh-hero-content uh-wrap">

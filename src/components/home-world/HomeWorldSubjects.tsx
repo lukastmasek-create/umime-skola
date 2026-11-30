@@ -26,17 +26,17 @@ type Card = {
 };
 
 const CARDS: Card[] = [
-  { slug: "matematika", value: "MATEMATIKA", glyph: "math", core: "math", c1: "#4f8dff", c2: "#2550c9", edge: "#132c7a" },
-  { slug: "cestina", value: "CESTINA", glyph: "quill", core: "czech", c1: "#e04a5f", c2: "#9c1d3a", edge: "#560c20" },
-  { slug: "anglictina", value: "ANGLICTINA", glyph: "ukflag", core: "english", c1: "#6c63ff", c2: "#3b2fc4", edge: "#1f1873" },
-  { slug: "prirodopis", value: "PRIRODOPIS", glyph: "leaf", core: "nature", c1: "#4fc860", c2: "#1f8a3a", edge: "#0d4a1e" },
-  { slug: "dejepis", value: "DEJEPIS", glyph: "crown", core: "history", c1: "#e08a3a", c2: "#9a4d17", edge: "#55280a" },
-  { slug: "fyzika", value: "FYZIKA", glyph: "gear", core: "tech", c1: "#a46bff", c2: "#6a35d6", edge: "#36188a" },
-  { slug: "zemepis", value: "ZEMEPIS", glyph: "globe", c1: "#2cc2b4", c2: "#11807a", edge: "#06423f" },
-  { slug: "chemie", value: "CHEMIE", glyph: "flask", c1: "#e052c8", c2: "#9b228c", edge: "#560f4e" },
-  { slug: "literatura", value: "LITERATURA", glyph: "book", c1: "#ff6f96", c2: "#c93565", edge: "#6e1434" },
-  { slug: "nemcina", value: "NEMCINA", glyph: "deflag", c1: "#f5b23a", c2: "#c4740f", edge: "#6b3c05" },
-  { slug: "hudebka", value: "HUDEBKA", glyph: "note", c1: "#e9c94a", c2: "#8a4fd6", edge: "#3f1f7a" },
+  { slug: "matematika", value: "MATEMATIKA", glyph: "math", core: "math", c1: "#5aa0ff", c2: "#1f48e0", edge: "#0f2a8a" },
+  { slug: "cestina", value: "CESTINA", glyph: "quill", core: "czech", c1: "#ff5470", c2: "#c4123f", edge: "#5e0822" },
+  { slug: "anglictina", value: "ANGLICTINA", glyph: "ukflag", core: "english", c1: "#7d6bff", c2: "#3a22e0", edge: "#1c1080" },
+  { slug: "prirodopis", value: "PRIRODOPIS", glyph: "leaf", core: "nature", c1: "#3fdc5a", c2: "#139a36", edge: "#0a5220" },
+  { slug: "dejepis", value: "DEJEPIS", glyph: "crown", core: "history", c1: "#ff9a2e", c2: "#c4560a", edge: "#5e2806" },
+  { slug: "fyzika", value: "FYZIKA", glyph: "gear", core: "tech", c1: "#b06bff", c2: "#7024f0", edge: "#3a1294" },
+  { slug: "zemepis", value: "ZEMEPIS", glyph: "globe", c1: "#1fd8c6", c2: "#0a8f86", edge: "#044a45" },
+  { slug: "chemie", value: "CHEMIE", glyph: "flask", c1: "#ff4fd8", c2: "#b0129c", edge: "#5c0a52" },
+  { slug: "literatura", value: "LITERATURA", glyph: "book", c1: "#ff6a9a", c2: "#e02066", edge: "#760e36" },
+  { slug: "nemcina", value: "NEMCINA", glyph: "deflag", c1: "#ffc23d", c2: "#e07a08", edge: "#6e3a04" },
+  { slug: "hudebka", value: "HUDEBKA", glyph: "note", c1: "#ffd84a", c2: "#9a4cff", edge: "#40188a" },
 ];
 
 export function HomeWorldSubjects({ locale }: { locale: Locale }) {
@@ -118,6 +118,7 @@ export function HomeWorldSubjects({ locale }: { locale: Locale }) {
                     style={{ ["--c1" as string]: c.c1, ["--c2" as string]: c.c2, ["--edge" as string]: c.edge }}
                   >
                     <span className="uhs-face">
+                      <span className="uhs-shine" aria-hidden="true" />
                       <PixelGlyph name={c.glyph} size={44} className="uhs-glyph" />
                       <span className="uhs-label">
                         {name}

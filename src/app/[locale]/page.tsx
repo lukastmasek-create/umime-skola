@@ -11,6 +11,7 @@ import { HomeWorldSubjects } from "@/components/home-world/HomeWorldSubjects";
 import { HomeWorldBanner } from "@/components/home-world/HomeWorldBanner";
 import { HomeWorldStats } from "@/components/home-world/HomeWorldStats";
 import { HomeWorldBackdrop } from "@/components/home-world/HomeWorldBackdrop";
+import { HomeWorldFx } from "@/components/home-world/HomeWorldFx";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -65,6 +66,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <HomeWorldStats locale={locale} />
         </div>
       </div>
+      <HomeWorldFx />
     </div>
   );
 }

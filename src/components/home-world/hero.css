@@ -96,14 +96,38 @@
   text-shadow: 0 1px 0 #000, 0 2px 6px #000c, 0 0 14px #000a;
 }
 
-/* Hlavní tlačítka: schodovité pixelové rohy na podkladu ::before, obrys a stín přes filter. */
+/* Hlavní tlačítka: schodovité pixelové rohy na podkladu ::before, obrys a stín přes filter.
+   Obal .uh-hero-slot nese pulzující auru a jemné pohupování (filter tlačítka by auru jinak obtáhl). */
 .uh-hero-actions {
   display: flex; flex-wrap: wrap; justify-content: center;
   gap: 14px 18px;
   width: 100%;
 }
+.uh-hero-slot {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  animation: uh-hero-bob 3.2s steps(8, jump-none) infinite alternate;
+}
+.uh-hero-slot--gold { animation-delay: -1.6s; }
+.uh-hero-slot::before {
+  content: "";
+  position: absolute; inset: -14px -18px -10px; z-index: -1;
+  border-radius: 40px;
+  background: radial-gradient(closest-side, var(--aura) 0%, var(--aura-2) 45%, transparent 100%);
+  opacity: .55;
+  pointer-events: none;
+  animation: uh-hero-aura 2.4s steps(6, jump-none) infinite alternate;
+}
+.uh-hero-slot--violet { --aura: #b56bffcc; --aura-2: #7a3bff55; }
+.uh-hero-slot--gold { --aura: #ffd23fcc; --aura-2: #ff8a1f55; }
+.uh-hero-slot--gold::before { animation-delay: -1.2s; }
+@keyframes uh-hero-bob { from { translate: 0 0; } to { translate: 0 -4px; } }
+@keyframes uh-hero-aura { from { opacity: .35; scale: .94; } to { opacity: .95; scale: 1.06; } }
+
 .uh-hero-btn {
   --st: 4px;
+  --uh-btn-clip: polygon(0 calc(var(--st) * 2), var(--st) calc(var(--st) * 2), var(--st) var(--st), calc(var(--st) * 2) var(--st), calc(var(--st) * 2) 0, calc(100% - var(--st) * 2) 0, calc(100% - var(--st) * 2) var(--st), calc(100% - var(--st)) var(--st), calc(100% - var(--st)) calc(var(--st) * 2), 100% calc(var(--st) * 2), 100% calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st)), calc(100% - var(--st) * 2) calc(100% - var(--st)), calc(100% - var(--st) * 2) 100%, calc(var(--st) * 2) 100%, calc(var(--st) * 2) calc(100% - var(--st)), var(--st) calc(100% - var(--st)), var(--st) calc(100% - var(--st) * 2), 0 calc(100% - var(--st) * 2));
   position: relative;
   isolation: isolate;
   display: inline-flex; align-items: center; gap: 12px;
@@ -112,27 +136,65 @@
   text-decoration: none;
   text-align: left;
   filter: drop-shadow(2px 0 0 #1a1033) drop-shadow(-2px 0 0 #1a1033) drop-shadow(0 -2px 0 #1a1033) drop-shadow(0 5px 0 #1a1033);
-  transition: translate .15s ease, filter .15s ease;
+  transition: translate .28s var(--uh-boing), scale .28s var(--uh-boing), filter .15s ease;
 }
 .uh-hero-btn::before {
   content: "";
   position: absolute; inset: 0; z-index: -1;
-  clip-path: polygon(0 calc(var(--st) * 2), var(--st) calc(var(--st) * 2), var(--st) var(--st), calc(var(--st) * 2) var(--st), calc(var(--st) * 2) 0, calc(100% - var(--st) * 2) 0, calc(100% - var(--st) * 2) var(--st), calc(100% - var(--st)) var(--st), calc(100% - var(--st)) calc(var(--st) * 2), 100% calc(var(--st) * 2), 100% calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st) * 2), calc(100% - var(--st)) calc(100% - var(--st)), calc(100% - var(--st) * 2) calc(100% - var(--st)), calc(100% - var(--st) * 2) 100%, calc(var(--st) * 2) 100%, calc(var(--st) * 2) calc(100% - var(--st)), var(--st) calc(100% - var(--st)), var(--st) calc(100% - var(--st) * 2), 0 calc(100% - var(--st) * 2));
-  box-shadow: inset 0 3px 0 #ffffff55, inset 0 -4px 0 #00000040;
+  clip-path: var(--uh-btn-clip);
+  box-shadow: inset 0 3px 0 #ffffff66, inset 0 -4px 0 #00000040, inset 0 0 14px #ffffff33;
 }
 .uh-hero-btn--violet { color: #fff; }
-.uh-hero-btn--violet::before { background: linear-gradient(180deg, #8a5cff 0%, #6a3ae6 55%, #5326c4 100%); }
+.uh-hero-btn--violet::before { background: linear-gradient(180deg, #a070ff 0%, #7b3cff 50%, #5a1fe0 100%); }
 .uh-hero-btn--gold { color: #2a1200; }
-.uh-hero-btn--gold::before { background: linear-gradient(180deg, #ffd85a 0%, #ffb52e 55%, #f08a1c 100%); }
+.uh-hero-btn--gold::before { background: linear-gradient(180deg, #ffe45a 0%, #ffbb1f 50%, #ff8a10 100%); }
 
-.uh-hero-btn:hover { translate: 0 -2px; }
+/* Diagonální odlesk, který každých pár sekund přeběhne přes tlačítko (jen transform). */
+.uh-hero-sheen {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  clip-path: var(--uh-btn-clip);
+  pointer-events: none;
+}
+.uh-hero-sheen::before {
+  content: "";
+  position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%;
+  background: linear-gradient(90deg, transparent 0 20%, #ffffff8c 20% 44%, transparent 44% 56%, #ffffff59 56% 66%, transparent 66%);
+  transform: translateX(-160%) skewX(-22deg);
+  animation: uh-hero-sheen 4.2s ease-in-out infinite;
+}
+.uh-hero-btn--gold .uh-hero-sheen::before { animation-delay: 2.1s; }
+@keyframes uh-hero-sheen {
+  0%, 62% { transform: translateX(-160%) skewX(-22deg); }
+  90%, 100% { transform: translateX(420%) skewX(-22deg); }
+}
+
+.uh-hero-btn:hover { translate: 0 -4px; scale: 1.05; }
+.uh-hero-btn:hover .uh-hero-sheen::before { animation-duration: 1.1s; animation-delay: 0s; }
 .uh-hero-btn:active {
   translate: 0 2px;
+  scale: 1.04 .93;
+  transition-duration: .07s;
   filter: drop-shadow(2px 0 0 #1a1033) drop-shadow(-2px 0 0 #1a1033) drop-shadow(0 -2px 0 #1a1033) drop-shadow(0 2px 0 #1a1033);
 }
 
 .uh-hero-btn-ico { flex: none; display: inline-grid; place-items: center; }
 .uh-hero-btn-ico svg { display: block; }
+/* Trojúhelník „přehrát“ cuká dopředu, ikona lidí poskakuje. */
+.uh-hero-btn--gold .uh-hero-btn-ico { animation: uh-hero-nudge 1.8s steps(1, end) infinite; }
+.uh-hero-btn--violet .uh-hero-btn-ico { animation: uh-hero-hop 2.2s steps(1, end) infinite; }
+.uh-hero-btn:hover .uh-hero-btn-ico { animation-duration: .6s; }
+@keyframes uh-hero-nudge {
+  0%, 55%, 100% { translate: 0 0; }
+  65% { translate: 3px 0; }
+  75% { translate: 5px 0; }
+  85% { translate: 2px 0; }
+}
+@keyframes uh-hero-hop {
+  0%, 60%, 100% { translate: 0 0; }
+  70% { translate: 0 -3px; }
+  80% { translate: 0 -5px; }
+  90% { translate: 0 -2px; }
+}
 .uh-hero-btn-txt { display: flex; flex-direction: column; min-width: 0; }
 .uh-hero-btn-label {
   font-family: var(--font-heading), var(--font-body), sans-serif;
@@ -140,8 +202,8 @@
   font-size: 1.45rem;
   line-height: 1.1;
 }
-.uh-hero-btn--violet .uh-hero-btn-label { text-shadow: 0 2px 0 #2a1066; }
-.uh-hero-btn--gold .uh-hero-btn-label { text-shadow: 0 2px 0 #ffe9a8; }
+.uh-hero-btn--violet .uh-hero-btn-label { text-shadow: 0 2px 0 #2a1066, 0 0 10px #ffffff66; }
+.uh-hero-btn--gold .uh-hero-btn-label { text-shadow: 0 2px 0 #fff0b8; }
 .uh-hero-btn-sub {
   font-family: var(--font-body), sans-serif;
   font-size: .86rem;
@@ -149,10 +211,13 @@
   line-height: 1.25;
   opacity: .95;
 }
+.uh-hero-btn--violet .uh-hero-btn-sub { text-shadow: 0 1px 0 #2a1066; }
 
 @media (max-width: 559px) {
   .uh-hero-actions { flex-direction: column; align-items: stretch; max-width: 22rem; }
+  .uh-hero-slot { width: 100%; }
   .uh-hero-btn { min-width: 0; width: 100%; }
+  .uh-hero-slot::before { inset: -10px -8px -6px; }
 }
 
 /* Rychlé odkazy: tmavé průsvitné pilulky s tenkým zlatým okrajem. 2×2 na mobilu. */
@@ -168,13 +233,14 @@
   .uh-hero-chips { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; }
 }
 .uh-hero-chip {
+  position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px;
   min-width: 0;
   padding: 8px 14px;
-  border: 1px solid #f2a93bcc;
+  border: 1px solid #ffb83fe6;
   border-radius: 999px;
-  background: #140c34cc;
+  background: linear-gradient(180deg, #34179acc, #170c44d9);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   color: var(--uh-ink);
@@ -183,12 +249,41 @@
   font-size: .92rem;
   line-height: 1.2;
   text-decoration: none;
-  box-shadow: 0 3px 0 #000a;
-  transition: translate .15s ease, background .15s ease, border-color .15s ease;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: 0 3px 0 #000a, inset 0 1px 0 #ffffff26;
+  transition: translate .28s var(--uh-boing), scale .28s var(--uh-boing), background .15s ease, border-color .15s ease;
 }
-.uh-hero-chip svg { flex: none; }
+/* Záře okraje putuje po čipech postupně (zpoždění podle pořadí). */
+.uh-hero-chip::after {
+  content: "";
+  position: absolute; inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px #ffd23f, 0 0 14px #ffc23d, 0 0 26px #ff4fd877;
+  opacity: 0;
+  pointer-events: none;
+  animation: uh-chip-glow 4s steps(1, end) infinite;
+}
+.uh-hero-chip:nth-child(2)::after { animation-delay: .5s; }
+.uh-hero-chip:nth-child(3)::after { animation-delay: 1s; }
+.uh-hero-chip:nth-child(4)::after { animation-delay: 1.5s; }
+@keyframes uh-chip-glow {
+  0%, 24%, 100% { opacity: 0; }
+  3%, 21% { opacity: .45; }
+  6%, 18% { opacity: 1; }
+}
+.uh-hero-chip svg { flex: none; animation: uh-chip-bob 1.6s steps(1, end) infinite; transition: rotate .3s var(--uh-boing), scale .3s var(--uh-boing); }
+.uh-hero-chip:nth-child(2) svg { animation-delay: -.4s; }
+.uh-hero-chip:nth-child(3) svg { animation-delay: -.8s; }
+.uh-hero-chip:nth-child(4) svg { animation-delay: -1.2s; }
+@keyframes uh-chip-bob { 0%, 50%, 100% { translate: 0 0; } 25% { translate: 0 -2px; } 75% { translate: 0 1px; } }
 .uh-hero-chip span { min-width: 0; overflow-wrap: anywhere; }
-.uh-hero-chip:hover { translate: 0 -2px; background: #22175ccc; border-color: var(--uh-gold); }
+.uh-hero-chip:hover {
+  translate: 0 -3px; scale: 1.06;
+  background: linear-gradient(180deg, #5a26d6e6, #261070e6); border-color: #ffe27a;
+}
+.uh-hero-chip:hover::after { opacity: 1; animation: none; }
+.uh-hero-chip:hover svg { animation: uh-glyph-wiggle .5s steps(4, end) infinite; scale: 1.2; }
+.uh-hero-chip:active { scale: 1.05 .92; translate: 0 1px; transition-duration: .07s; }
 @media (max-width: 380px) {
   .uh-hero-chip { padding-inline: 10px; font-size: .86rem; gap: 6px; }
 }

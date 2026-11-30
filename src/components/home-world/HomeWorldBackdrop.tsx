@@ -1,4 +1,5 @@
 import "./backdrop.css";
+import { WorldMotes } from "./HomeWorldScenery";
 
 // Ilustrované pozadí pod hero: tři scény nad sebou (mýtina, louka, jezero s hradem), ztlumené
 // a prolnuté do tmavě modré, aby panely zůstaly čitelné. Čistě dekorativní, bez textu.
@@ -26,6 +27,7 @@ export function HomeWorldBackdrop() {
           />
         </div>
       ))}
+      <WorldMotes />
     </div>
   );
 }
