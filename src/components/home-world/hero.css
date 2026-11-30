@@ -36,6 +36,9 @@
 .journey-robot .hp-run-signal { animation: journey-beacon 3.5s ease-in-out infinite; }
 .journey-guide[data-greeting] .hp-run-arm-b, .journey-mascot:hover .hp-run-arm-b { transform-box: fill-box; transform-origin: 50% 0; animation: journey-wave .48s steps(3, end) infinite alternate; }
 .journey-guide .hp-run-tail { transform-box: fill-box; transform-origin: right bottom; animation: journey-tail 4s steps(4, end) infinite alternate; }
+.journey-guide:not([data-active="true"]) *,
+.journey-guide:not([data-active="true"]) *::before,
+.journey-guide:not([data-active="true"]) *::after { animation-play-state: paused !important; }
 @keyframes journey-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
 @keyframes journey-blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.1); } }
 @keyframes journey-beacon { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }

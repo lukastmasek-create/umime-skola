@@ -246,12 +246,15 @@ test("global pause persists, ambient animation pauses offscreen, and the mascot 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openHome(page);
+  await expect(page.locator(".journey-guide")).toHaveAttribute("data-active", "true");
   await expect(page.locator(".journey-sky")).toHaveAttribute("data-active", "true");
   await expect(page.locator(".journey-lake")).toHaveAttribute("data-active", "false");
   await expect(page.locator(".journey-ripple-a")).toHaveCSS("animation-play-state", "paused");
   await page.locator("footer").scrollIntoViewIfNeeded();
   await expect(page.locator(".journey-sky")).toHaveAttribute("data-active", "false");
   await expect(page.locator(".journey-cloud-a")).toHaveCSS("animation-play-state", "paused");
+  await expect(page.locator(".journey-guide")).toHaveAttribute("data-active", "false");
+  await expect(page.locator(".journey-robot .hp-run-eyes")).toHaveCSS("animation-play-state", "paused");
 
   const pause = page.locator(".journey-motion");
   await pause.click();
@@ -266,6 +269,7 @@ test("global pause persists, ambient animation pauses offscreen, and the mascot 
   expect(await page.evaluate(() => localStorage.getItem("motion"))).toBeNull();
 
   await page.getByRole("button", { name: "Pozdravit robota Atoma", exact: true }).click();
+  await expect(page.locator(".journey-guide")).toHaveAttribute("data-active", "true");
   await expect(page.locator(".journey-speech")).toHaveText("Ahoj! Co dnes objevíme?");
 });
 

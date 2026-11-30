@@ -8,15 +8,36 @@ import { getHomeJourneyText } from "@/i18n/home-journey";
 export function HomeWorldMascot({ locale }: { locale: Locale }) {
   const t = getHomeJourneyText(locale);
   const [greeting, setGreeting] = useState(false);
+  const guideRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  useEffect(() => {
+    const guide = guideRef.current;
+    if (!guide) return;
+    let inView = typeof IntersectionObserver === "undefined";
+    const syncVisibility = () => {
+      guide.dataset.active = inView && !document.hidden ? "true" : "false";
+    };
+    const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncVisibility();
+    });
+    syncVisibility();
+    observer?.observe(guide);
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
+      delete guide.dataset.active;
+    };
+  }, []);
   function wave() {
     if (timer.current) clearTimeout(timer.current);
     setGreeting(true);
     timer.current = setTimeout(() => setGreeting(false), 3500);
   }
   return (
-    <div className="journey-guide" data-greeting={greeting ? "true" : undefined}>
+    <div ref={guideRef} className="journey-guide" data-greeting={greeting ? "true" : undefined}>
       <p className="journey-speech" aria-live="polite">{greeting ? t.greeting : ""}</p>
       <button type="button" onClick={wave} className="journey-mascot" aria-label={t.wave}>
         <svg viewBox="-54 -77 125 95" width="250" height="190" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
