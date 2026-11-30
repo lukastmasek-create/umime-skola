@@ -26,3 +26,7 @@
   .uh-backdrop-meadow img { object-position: 90% 60%; }
   .uh-backdrop-lake img { object-position: 80% 60%; }
 }
+
+/* Jezero: levá třetina (druhý robot pod stromem) se ořízne, zůstane hrad, vodopády a hladina. */
+.uh-backdrop-lake img { left: auto; right: 0; width: 145%; object-position: 100% 60%; }
+@media (max-width: 767px) { .uh-backdrop-lake img { width: 100%; left: 0; object-position: 88% 60%; } }
