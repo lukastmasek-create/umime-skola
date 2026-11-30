@@ -39,7 +39,7 @@ export function HomeWorldHero({ locale }: { locale: Locale }) {
         <h1 id="uh-hero-title" className="uh-hero-title">{t.title}</h1>
         <p className="uh-hero-ribbon"><span>{t.ribbon}</span></p>
         <p className="uh-hero-desc">{t.description}</p>
-        <HeroActions locale={locale} text={{ join: t.join, profile: t.profile, start: t.start }} />
+        <HeroActions locale={locale} text={{ joinGame: t.joinGame, start: t.start }} />
         <nav className="uh-hero-chips" aria-label={t.chipsLabel}>
           {chips.map((c) => (
             <Link key={c.href} href={c.href} className="uh-hero-chip">
