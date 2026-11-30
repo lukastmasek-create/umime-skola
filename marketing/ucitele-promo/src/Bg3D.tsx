@@ -78,7 +78,6 @@ export const Bg3D: React.FC = () => {
       <pointLight position={[-4, -3, 2]} intensity={40} color="#ff7a5c" />
       <pointLight position={[4, 3, 0]} intensity={30} color="#5ab8ff" />
       <Stars />
-      <Cubes />
     </ThreeCanvas>
   );
 };
