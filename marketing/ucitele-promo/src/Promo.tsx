@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Img, Sequence, staticFile, interpolate } from "rem
 import { C, heading, body, SLOW, useCurrentFrame, rawFrame } from "./theme";
 
 // Set true after dropping ElevenLabs export into public/voiceover.mp3
-const HAS_VO = false;
+const HAS_VO = true;
 import { Bg3D } from "./Bg3D";
 import { Scene, Kinetic, Letters, Card, Chip, Toast, Bar, Label, useSp } from "./ui";
 
