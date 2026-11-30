@@ -4,10 +4,10 @@ import type { Box, HomeScene } from "@/lib/home-scenes";
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
 const boxVars = ([x, y, w, h]: Box): Vars => ({ "--x": x, "--y": y, "--w": w, "--h": h });
-const SLICES = 8;
+const SLICES = 16;
 
 // Motion painted inside one picture. All boxes are % of the picture, see SceneFx in home-scenes.ts.
-// Water = horizontal strips of the picture shifting a hair left/right; canopy = a copy rocking
+// Water = thin strips of the picture swaying in a travelling wave (no seams between strips); canopy = a copy rocking
 // around the trunk; clouds/rain/falls = overlays. Everything is transform/opacity driven.
 export function SceneFx({ scene }: { scene: HomeScene }) {
   const fx = scene.fx ?? { ar: 16 / 9, sky: [0, 0, 100, 30] as Box };
@@ -29,9 +29,8 @@ export function SceneFx({ scene }: { scene: HomeScene }) {
                 style={{
                   ...boxVars([x, y + i * sh, w, sh]),
                   ...img,
-                  "--amp": (0.07 + i * 0.03).toFixed(2),
-                  animationDuration: `${(4 + (i % 4) * 1.1).toFixed(1)}s`,
-                  animationDelay: `${(-i * 0.9).toFixed(1)}s`,
+                  // same speed, phase steps a little per strip: neighbours differ by < 1px, so no visible seams
+                  animationDelay: `${(-i * 0.4).toFixed(1)}s`,
                 } as Vars}
               />
             );

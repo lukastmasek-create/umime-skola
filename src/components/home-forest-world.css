@@ -179,7 +179,8 @@
 .fx-slice {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  animation: fx-ripple 5s ease-in-out infinite alternate;
+  --amp: 0.12;
+  animation: fx-ripple 6s ease-in-out infinite alternate;
 }
 @keyframes fx-ripple {
   from { transform: translateX(calc(var(--amp) * -1cqw)); }
