@@ -16,8 +16,8 @@ const TITLE = "Učíme se hrou";
 const t = withFallbacks<HomeWorldHeroText>({
   cs: {
     title: TITLE,
-    ribbon: "Učení, které je hra.",
-    description: "Objevuj, zkoumej, tvoř a uč se zábavně – svým tempem.",
+    ribbon: "Procvičuj učivo hrou.",
+    description: "Vyber si téma, vyzkoušej kvíz nebo se připoj ke společné hře.",
     joinGame: { label: "Připojit se ke hře", sub: "zadej herní PIN" },
     start: { label: "Začít", sub: "nové dobrodružství" },
     chipsLabel: "Rychlé odkazy",
@@ -25,8 +25,8 @@ const t = withFallbacks<HomeWorldHeroText>({
   },
   en: {
     title: TITLE,
-    ribbon: "Learning that is a game.",
-    description: "Discover, explore, create and learn the fun way – at your own pace.",
+    ribbon: "Turn practice into play.",
+    description: "Choose a topic, try a quiz, or join a game with others.",
     joinGame: { label: "Join a game", sub: "enter the game PIN" },
     start: { label: "Start", sub: "a new adventure" },
     chipsLabel: "Quick links",
@@ -34,8 +34,8 @@ const t = withFallbacks<HomeWorldHeroText>({
   },
   de: {
     title: TITLE,
-    ribbon: "Lernen, das ein Spiel ist.",
-    description: "Entdecke, erforsche, gestalte und lerne mit Spaß – in deinem Tempo.",
+    ribbon: "Spielend Wissen festigen.",
+    description: "Wähle ein Thema, probiere ein Quiz aus oder spiele gemeinsam mit anderen.",
     joinGame: { label: "Spiel beitreten", sub: "Spiel-PIN eingeben" },
     start: { label: "Loslegen", sub: "ein neues Abenteuer" },
     chipsLabel: "Schnellzugriff",
@@ -43,8 +43,8 @@ const t = withFallbacks<HomeWorldHeroText>({
   },
   ru: {
     title: TITLE,
-    ribbon: "Учёба, которая — игра.",
-    description: "Открывай, исследуй, твори и учись с удовольствием — в своём темпе.",
+    ribbon: "Закрепляй знания в игре.",
+    description: "Выбери тему, пройди викторину или присоединись к совместной игре.",
     joinGame: { label: "Присоединиться к игре", sub: "введи PIN игры" },
     start: { label: "Начать", sub: "новое приключение" },
     chipsLabel: "Быстрые ссылки",
