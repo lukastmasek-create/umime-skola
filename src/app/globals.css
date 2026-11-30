@@ -7521,3 +7521,10 @@ textarea.ai-composer:focus {
   background: transparent;
   outline: none;
 }
+
+/* Formuláře: jemně zaoblené plochy a čitelné drobné popisky. */
+.auth-card { border-radius: 16px !important; }
+.auth-card :is(input, select, textarea, button) { border-radius: 10px; }
+.auth-card :is(input, select, textarea) { font-family: var(--font-body), system-ui, sans-serif; font-size: 16px; line-height: 1.45; }
+.auth-card :is(label, p) { line-height: 1.5; }
+.auth-card :is(button, a) { min-height: 44px; }

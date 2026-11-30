@@ -208,7 +208,7 @@ export default async function Home({
         <LazyHomeLobby locale={locale} t={getHomeLobbyText(locale)} />
       </div>
 
-      <HomeTrans level={2} total={5} fill="#1b2558" label={x.nav.subjects} icons={["star", "bolt", "bulb", "check", "flag"]} critters={[{ kind: "cat", dur: 40, delay: -6 }, { kind: "frog", dur: 52, delay: -20, left: true }, { kind: "chick", dur: 61, delay: -35 }]} scenery={[{ kind: "lamp", x: 60 }, { kind: "sign", x: 300 }, { kind: "crystal", x: 420 }]} stat={stats[0]} ticker={ticker} t={tt} />
+      <HomeTrans level={2} total={5} fill="#1b2558" label={x.nav.subjects} icons={[]} critters={[{ kind: "cat", dur: 40, delay: -6 }, { kind: "frog", dur: 52, delay: -20, left: true }, { kind: "chick", dur: 61, delay: -35 }]} scenery={[{ kind: "lamp", x: 60 }, { kind: "sign", x: 300 }, { kind: "crystal", x: 420 }]} stat={stats[0]} ticker={ticker} t={tt} />
 
       {/* 2) Předměty: hory pod hvězdami */}
       <section id="predmety" className="zone zone-globe hp-z2 home-anchor">

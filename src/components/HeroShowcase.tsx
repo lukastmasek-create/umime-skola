@@ -150,9 +150,6 @@ export function HeroShowcase({ t, subjects, locale }: { t: HomeHeroText; subject
             <path d="M0 132 C60 132 40 100 100 100" />
             <path d="M0 186 C60 186 40 100 100 100" />
           </svg>
-          <span className="hs-pill">
-            <span className="hs-pill-dot" /> {t.flowStart}
-          </span>
           <span className="hs-out" />
         </div>
 

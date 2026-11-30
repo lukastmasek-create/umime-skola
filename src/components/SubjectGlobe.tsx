@@ -860,7 +860,7 @@ export function SubjectGlobe({ locale, subjects }: { locale: Locale; subjects: S
         role="group"
         aria-label={t.label}
         tabIndex={0}
-        className="relative mx-auto aspect-square w-full max-w-[500px] cursor-grab touch-pan-y select-none rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/70 active:cursor-grabbing"
+        className="relative mx-auto aspect-square w-full max-w-[500px] cursor-grab touch-none select-none rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/70 active:cursor-grabbing"
         onPointerLeave={() => pin(null)}
       >
         {fallback ? (

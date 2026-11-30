@@ -589,3 +589,33 @@
 }
 :root[data-motion="off"] .home-px .hp-trans { opacity: 1; translate: none; }
 :root[data-motion="off"] .home-px .hp-gate { display: none; }
+
+/* Čitelnost a dotykové cíle na úvodní stránce. */
+.home-px .hs-card { padding: clamp(16px, 2vw, 22px); }
+.home-px .hs-subject-grid { gap: 8px; }
+.home-px .hs-tile { min-width: 0; min-height: 78px; padding: 8px 3px; }
+.home-px .hs-tile-img { width: clamp(28px, 3vw, 36px); height: clamp(28px, 3vw, 36px); }
+.home-px .hs-tile-label { font-family: var(--font-body), system-ui, sans-serif; font-size: clamp(10px, 1.1vw, 12px); line-height: 1.2; text-align: center; white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+.home-px .hs-label { font-size: 14px; line-height: 1.35; }
+.home-px .hs-sub, .home-px .hs-board { font-size: 12px; line-height: 1.4; }
+.home-px .hs-board li { min-width: 0; }
+.home-px .hs-name { min-width: 0; }
+.home-px .lobby-shell, .home-px .lobby-panel { min-width: 0; }
+.home-px .lobby-card { width: 100%; min-width: 0; min-height: 160px; padding: clamp(14px, 2vw, 20px); }
+.home-px .lobby-card .lobby-emoji { width: clamp(38px, 5vw, 64px); height: clamp(38px, 5vw, 64px); right: 10px; top: 10px; }
+.home-px .lobby-card > span:last-child { z-index: 1; max-width: 100%; padding-right: 2px; overflow-wrap: anywhere; }
+.home-px .lobby-card > span:last-child span:first-child { font-size: clamp(16px, 1.6vw, 20px); }
+.home-px .lobby-card > span:last-child span:last-child { font-size: 13px; line-height: 1.35; }
+.home-px .lobby-cta { justify-content: center; align-self: stretch; text-align: center; font-size: 15px; }
+.home-px .lobby-chip { justify-content: center; min-height: 44px; flex: 1 1 170px; text-align: center; font-size: 14px; }
+.home-px .lobby-tab { font-family: var(--font-body), system-ui, sans-serif; font-weight: 800; font-size: 14px; }
+.home-px .zone :is(p, li) { line-height: 1.55; }
+@media (max-width: 639px) {
+  .home-px .zone :is(.btn-bouncy, .btn-lg, .lobby-cta) { width: 100%; justify-content: center; text-align: center; }
+  .home-px .lobby-tabs { display: flex; width: 100%; }
+  .home-px .lobby-tab { flex: 1; padding-inline: 6px; }
+  .home-px .lobby-card { min-height: 156px; }
+  .home-px .lobby-card .lobby-emoji { width: 42px; height: 42px; }
+  .home-px .hs-chip { width: 52px; height: 52px; }
+  .home-px .hs-chip .ik { width: 48px !important; height: 48px !important; }
+}
