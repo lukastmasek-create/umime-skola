@@ -36,11 +36,9 @@ export function ProHomeStrip({ locale }: { locale: Locale }) {
               <span className="pro-tile-ic" aria-hidden>
                 <TabIcon size={20} strokeWidth={2.4} />
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold">{t.tabs[tab]}</span>
-                <span className="pro-tile-sub">{tab === "pro" ? t.plansLink : t.tabText[tab]}</span>
-              </span>
+              <span className="pro-tile-title font-bold">{t.tabs[tab]}</span>
               <span className="pro-tile-go" aria-hidden>→</span>
+              <span className="pro-tile-sub">{tab === "pro" ? t.plansLink : t.tabText[tab]}</span>
             </Link>
           );
         })}
