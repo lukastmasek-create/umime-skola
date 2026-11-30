@@ -207,7 +207,7 @@
 /* ---------- kompaktnější rytmus stránky ---------- */
 /* overflow: clip místo hidden, aby fungovala přilepená navigace sekcí */
 .space-page.home-px { overflow: clip; }
-.space-page.home-px .lobby-panel { margin-top: 1.5rem; margin-bottom: 1.5rem; padding: clamp(18px, 3vw, 32px); }
+.space-page.home-px .lobby-panel { margin-top: 1.5rem; margin-bottom: 1.5rem; }
 /* panel překrývá horní (prázdnou) část krajiny, takže mezi sekcemi nezůstává tolik oblohy */
 .home-px .hps-ground { margin-top: clamp(-96px, -6.5vw, -36px); }
 .home-px .home-anchor { scroll-margin-top: calc(var(--hn-top, 64px) + 64px); }
@@ -421,11 +421,20 @@
 }
 :root[data-motion="off"] :is(.home-px .zone:hover .hpc-hop, .hp-head:hover .hp-ico, .hp-ico) { animation: none !important; }
 
-/* panel předmětů nezakrývá přechod z hlíny */
-.home-px .zone-globe > .lobby-panel { margin-top: clamp(24px, 3vw, 44px) !important; }
-
-/* ---------- kompaktnější rozestupy ---------- */
-.space-page.home-px .lobby-panel { margin-top: 0.75rem !important; margin-bottom: 0.75rem !important; padding: clamp(14px, 2.2vw, 22px) !important; }
+/* Obsah panelů používá stejné vnitřní okraje jako hero a lobby (max-w-6xl px-4 sm:px-6). */
+.space-page.home-px .zone > .lobby-panel {
+  box-sizing: border-box;
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
+  padding: clamp(20px, 2.5vw, 32px) max(16px, calc((100% - 72rem) / 2 + 24px)) !important;
+}
+@media (min-width: 640px) {
+  .space-page.home-px .zone > .lobby-panel {
+    padding-inline: max(24px, calc((100% - 72rem) / 2 + 24px)) !important;
+  }
+}
+/* panel předmětů nechává prostor za přechodem krajiny */
+.space-page.home-px .zone-globe > .lobby-panel { margin-top: clamp(24px, 3vw, 44px) !important; }
 .home-px .zone { padding-bottom: 0; }
 .home-px .hp-z1 > section { padding-top: 1rem !important; padding-bottom: 0.5rem !important; }
 
