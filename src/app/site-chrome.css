@@ -41,3 +41,5 @@ html[data-motion="off"] :is(.site-menu, .menu-items) { animation: none; }
   box-shadow: none;
   clip-path: none;
 }
+/* Na nejužších telefonech (pod 380 px) se ovládání hlavičky nevešlo o pár pixelů: obchod ukáže jen ikonu. */
+@media (max-width: 379px) { .site-header .header-shop > span { display: none; } }

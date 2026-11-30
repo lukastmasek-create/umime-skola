@@ -69,3 +69,4 @@ html[data-motion="off"] .uh-home *, html[data-motion="off"] .uh-home *::before, 
 /* Svislé rozestupy mezi sekcemi pod hero. */
 .uh-stack { display: flex; flex-direction: column; gap: 22px; margin-top: 8px; }
 @media (min-width: 768px) { .uh-stack { gap: 26px; } }
+.uh-stack > * { margin-block: 0; }
