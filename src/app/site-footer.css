@@ -162,7 +162,7 @@ body > footer.site-footer.uh-footer::before {
 }
 
 /* Široká obrazovka: odkazy vlevo, scéna jako pozadí vpravo, k textu se prolíná do modré. */
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   body > footer.site-footer.uh-footer { min-height: 250px; }
   .uh-footer-in { flex-wrap: nowrap; align-items: stretch; padding: 44px 32px 64px; margin: 0; max-width: none; }
   .uh-footer-brand { flex: 0 0 auto; max-width: 260px; }
@@ -173,9 +173,9 @@ body > footer.site-footer.uh-footer::before {
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(58%, 1100px);
+    width: min(58%, 980px);
     height: 100%;
-    object-position: 70% 100%;
+    object-position: 70% 78%;
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32%);
     mask-image: linear-gradient(to right, transparent 0, #000 32%);
   }
@@ -198,7 +198,3 @@ body > footer.site-footer.uh-footer::before {
 html[data-motion="off"] .uh-footer .uh-footer-links :is(a, button),
 html[data-motion="off"] .uh-footer-soc { transition: none; }
 html[data-motion="off"] .uh-footer-soc:hover { translate: none; }
-
-@media print {
-  body > footer.site-footer.uh-footer { display: none; }
-}
