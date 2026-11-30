@@ -1,6 +1,6 @@
 # Site design reference
 
-User-approved visual direction, 2026-11-30: the supplied mobile screenshot of the Stupně cards is the reference for the homepage game lobby. This replaces the earlier request for sharp cartridge corners on those cards. Follow-up: do not use tape on lobby cards.
+User-approved visual direction, 2026-11-30: the homepage game lobby now follows the approved **16-bit medieval fantasy** preview: illustrated pixel scenes, stepped metal corner fittings, warm parchment, dark wooden title plaques and a working wooden action on every card. The user authorized implementation across Hry, Výzvy, Spolu and quick links. No tape. This supersedes the earlier rounded paper/sticker experiments for this section.
 
 ## Established visual system
 
@@ -13,15 +13,19 @@ The site combines a dark navy arcade/forest world with warm illustrated statione
 - Courses: taxonomy and localized dictionaries drive subject colors, Icon illustrations and CourseWorld navigation. Preserve readable controls and search rather than copying decorative promo layouts into learning exercises.
 - Shop: category-style cards already reuse yellow, coral and blue accents, illustrations and slight tilts. Reuse the existing visual family.
 
-## Paper card recipe (the supplied reference)
+## Homepage game lobby
 
-For category cards, PcardTape is established; for lobby cards omit tape per the user’s latest instruction. Use the existing Icon component and the category cards in globals.css / PcardArt.tsx as the source of truth. A muted accent-tinted paper surface has subtle grain, a cream outline, dark offset shadow and gentle alternating tilt. On lobby cards leave the top edge free of tape. Place a small index at upper left, a circular colored arrow at upper right, and one framed illustrated sticker centered above the title. Center readable titles and descriptions. Anchor smaller relevant illustrations in a colored landscape at the bottom. Keep decorations out of the text area.
+`HomeLobby.tsx` and `home-lobby-fantasy.css` own this section. Keep the cards separate from historical `.lobby-card` styles: the old broad card selectors caused text, controls and countdown overlaps. The new `.fantasy-*` classes are scoped to the lobby.
 
-For the game lobby, reuse each game's original illustrated sticker (farm, city, economy, pets, daily, escape, review, boards, together, shop-bag). Companion stickers are decorative, not statistics or additional controls. The newest screenshot's muted paper colors take precedence over the prior saturated-gradient experiment.
+Each of ten unique destinations has its own optimized scene at `public/home/lobby/<key>-scene-v1.webp`. See `docs/LOBBY_ART.md` for generation provenance. Art is decorative, text-free and separate from localized DOM text and working links. The four core games plus daily quiz, escape rooms, review, leaderboards, group play and shop all share one card component. Preserve every destination and locale prefix.
+
+Use cream parchment with dark readable body text, pixel heading font, a dark wooden title plaque, square pixel frames, metal corner fittings, and a substantial wooden link action. Each card is one accessible link with a visual action; never nest a button or link inside it. Keep description, countdown and action in normal document flow. Do not bake labels into scene images, add tape, reintroduce tiny repeated stickers, or use a single shared button for the entire section.
+
+The site's existing category and shop cards keep their established stationery treatment; this approval changes the game lobby only.
 
 ## Motion and responsive behavior
 
-Use restrained floating stickers, sparkles, gentle hover lift and existing icon sparkle layers. Honor both prefers-reduced-motion and data-motion="off". Preserve real links, keyboard focus, localized copy and the daily countdown. Test two-column phone layouts at 360/390px and a single column below 360px. Keep tape and shadows visible; avoid overflow clipping and text/sticker collisions.
+Use restrained pixel motes, gentle hover lift and short tab transitions. Honor both prefers-reduced-motion and data-motion="off". Preserve real links, keyboard focus, localized copy and the daily countdown. Test two-column phone layouts at 360/390px and a single column below 360px. Keep corner fittings and shadows visible; avoid overflow clipping and text/sticker collisions.
 
 ## Maintenance
 
