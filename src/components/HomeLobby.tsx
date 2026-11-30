@@ -4,8 +4,7 @@ import { Icon } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Gamepad2, Flame, Users, Play, Trophy, RotateCcw, ShoppingBag, CalendarCheck } from "lucide-react";
-import { DitherBg } from "@/components/DitherBg";
+import { Gamepad2, Flame, Users, Play } from "lucide-react";
 import { PixelIcon } from "@/components/HomePixelArt";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 
@@ -63,11 +62,11 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
     ["challenge", t.tabs.challenge, Flame],
     ["together", t.tabs.together, Users],
   ];
-  const quick: Record<string, { href: string; Icon: typeof Gamepad2 }> = {
-    daily: { href: `${l}/denni-kviz`, Icon: CalendarCheck },
-    boards: { href: `${l}/zebricky`, Icon: Trophy },
-    review: { href: `${l}/opakovani`, Icon: RotateCcw },
-    shop: { href: `${l}/obchod`, Icon: ShoppingBag },
+  const quick: Record<string, Card> = {
+    daily: { key: "daily", href: `${l}/denni-kviz`, icon: "daily", grad: "from-[#e0584a] to-[#5a1f2b]" },
+    boards: { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#d69a27] to-[#5c3214]" },
+    review: { key: "review", href: `${l}/opakovani`, icon: "review", grad: "from-[#398d84] to-[#173e57]" },
+    shop: { key: "shop", href: `${l}/obchod`, icon: "shop-bag", grad: "from-[#754bd9] to-[#231651]" },
   };
 
   return (
@@ -98,29 +97,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           </div>
         </div>
 
-        <div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_1.6fr]">
-          <motion.div
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="lobby-promo"
-          >
-            <DitherBg dot="rgba(255,235,220,0.28)" />
-            <span className="lobby-promo-glow" aria-hidden />
-            <p className="relative text-xs font-bold uppercase tracking-widest text-[#ffd9cc]">{t.promoTag}</p>
-            <h3 className="relative mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>
-              {t.promoTitle}
-            </h3>
-            <p className="relative mt-2 max-w-sm text-sm text-white/80">{t.promoText}</p>
-            <p className="relative mt-4 font-mono text-sm text-white/85" aria-live="off">
-              {t.endsIn} <span className="lobby-clock">{left || "--:--:--"}</span>
-            </p>
-            <Link href={`${l}/denni-kviz`} className="btn-bouncy btn-dot lobby-cta relative mt-5">
-              <Play aria-hidden className="h-4 w-4" /> {t.promoCta}
-            </Link>
-          </motion.div>
-
+        <div className="mt-5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.ul
               key={tab}
@@ -153,16 +130,24 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           </AnimatePresence>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={t.promoTag}>
           {t.quick.map(({ key, label }) => {
-            const { href, Icon: QuickIcon } = quick[key];
+            const c = quick[key];
             return (
-              <Link key={key} href={href} className="lobby-chip">
-                <QuickIcon aria-hidden className="h-4 w-4" /> {label}
-              </Link>
+              <li key={key} className="min-w-0">
+                <Link href={c.href} className={`lobby-card lobby-feature-card bg-gradient-to-br ${c.grad}`}>
+                  <Icon name={c.icon} size={64} className="lobby-emoji" />
+                  <span className="lobby-play" aria-hidden><Play className="h-4 w-4" /></span>
+                  <span className="relative mt-auto block min-w-0">
+                    <span className="block text-lg font-bold leading-tight">{label}</span>
+                    <span className="block text-xs text-white/85">{t.games[key].tag}</span>
+                    {key === "daily" && <span className="lobby-feature-clock block text-xs text-white/90" aria-live="off">{t.endsIn} <span className="font-mono tabular-nums">{left || "--:--:--"}</span></span>}
+                  </span>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );
