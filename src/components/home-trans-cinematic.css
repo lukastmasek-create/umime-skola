@@ -82,6 +82,37 @@
   background: transparent;
   transition: box-shadow .2s ease;
 }
+.home-px .hp-trans-cinematic .hp-art-coin:not(.is-taken)::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 3px solid #583b12;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #fff3a1 0 24%, #ffd35a 25% 60%, #dc9226 61%);
+  box-shadow: inset 2px 2px #fff3a1, inset -3px -3px #9f5f1e, 3px 4px #06152599;
+  animation: hp-art-coin-float 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.55s);
+}
+.home-px .hp-trans-cinematic .hp-art-coin:not(.is-taken)::after {
+  content: "✦";
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #fff6ce;
+  font-size: 16px;
+  line-height: 1;
+  text-shadow: 0 0 7px #ffe27d;
+  animation: hp-art-coin-glint 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.55s);
+}
+@keyframes hp-art-coin-float {
+  0%, 100% { transform: translateY(2px) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(4deg); }
+}
+@keyframes hp-art-coin-glint {
+  0%, 35%, 100% { opacity: 0; transform: scale(.6); }
+  55%, 70% { opacity: 1; transform: scale(1.1); }
+}
 .home-px .hp-trans-cinematic .hp-art-coin:hover {
   translate: none;
   box-shadow: 0 0 0 2px #ffdf7c, inset 0 0 16px #ffdf7c33;
@@ -98,7 +129,14 @@
   box-shadow: 3px 3px #041424;
 }
 .hp-art-coin.is-taken .hp-art-coin-check { display: block; font: bold 24px/40px monospace; }
-.home-px .hp-trans-cinematic .hp-trans-bubble { bottom: 60%; left: 48%; z-index: 3; }
+.home-px .hp-trans-cinematic:not(.is-near) .hp-art-coin::before,
+.home-px .hp-trans-cinematic:not(.is-near) .hp-art-coin::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .home-px .hp-trans-cinematic .hp-art-coin::before,
+  .home-px .hp-trans-cinematic .hp-art-coin::after { animation: none; }
+}
+:root[data-motion="off"] .home-px .hp-trans-cinematic .hp-art-coin::before,
+:root[data-motion="off"] .home-px .hp-trans-cinematic .hp-art-coin::after { animation: none; }
 .home-px .hp-trans-cinematic .hp-gate,
 .home-px .hp-trans-cinematic .hp-gate-plate { display: none; }
 .hp-trans-firefly { position: absolute; width: 3px; height: 3px; background: #ffe49c; animation: hp-firefly-drift 6s ease-in-out infinite; }

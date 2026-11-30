@@ -215,7 +215,6 @@ export function HomeTrans({
             </button>
           ))}
           <span className="hp-trans-lantern" aria-hidden />
-          <span className="hp-trans-bubble" aria-hidden>{t.hello}</span>
         </div>
       </div>
 
