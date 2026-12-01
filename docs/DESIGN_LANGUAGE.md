@@ -1,5 +1,9 @@
 # Site design reference
 
+## PRO tariff comparison (2026-12-01)
+
+The expandable “Porovnat tarify” in `PaymentDemo.tsx` uses scoped `.ps-comparison` styles in `pro-storefront.css`: opaque navy surfaces in both themes, readable light Onest text, stepped cyan neon edging and distinct vertical dividers between Individual, Family and School. Keep selected-column tint restrained, with a localized selected badge. Benefits use separate list items, and the table scrolls within its keyboard-focusable region on narrow screens. Preserve pricing, billing switches and selection behavior.
+
 User-approved visual direction, 2026-11-30: keep the generated 16-bit medieval pixel scenes, but integrate their cards with the overall website: navy panels, cream Onest labels, yellow/coral/blue/mint accents, compact spacing and raised accent-colored actions. No tape. The previous standalone parchment-and-wood treatment was replaced at the user's request.
 
 ## Established visual system
