@@ -40,7 +40,7 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
     { label: cs ? "Pro koho" : "Who it’s for", values: subtitles },
     { label: cs ? "Období" : "Billing period", values: TIERS.map(billingPeriod) },
     { label: cs ? "Orientační cena" : "Indicative price", values: TIERS.map(tier => money(checkoutPrice(tier, [], tier === "school" || yearly))) },
-    { label: cs ? "Hlavní výhody" : "Highlights", values: perks.map(list => list.join(" · ")) },
+    { label: cs ? "Hlavní výhody" : "Highlights", values: perks },
   ];
 
   const openCheckout = (nextPlan: CheckoutPlan) => {
@@ -99,14 +99,14 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
       </aside>
     </div>
 
-    <details className="refresh-pro-compare ps-frame">
+    <details className="ps-comparison ps-frame">
       <summary>{cs ? "Porovnat tarify" : "Compare plans"} <span aria-hidden>+</span></summary>
-      <div className="refresh-pro-table" role="region" aria-label={cs ? "Porovnání tarifů" : "Plan comparison"} tabIndex={0}>
+      <div className="ps-comparison-scroll" role="region" aria-label={cs ? "Porovnání tarifů" : "Plan comparison"} tabIndex={0}>
         <table>
-          <thead><tr><td />{TIERS.map(tier => <th key={tier} scope="col" data-selected={tier === plan}>{names[tier]}</th>)}</tr></thead>
+          <thead><tr><td />{TIERS.map(tier => <th key={tier} scope="col" data-selected={tier === plan}>{names[tier]}{tier === plan && <span className="ps-comparison-selected">{cs ? "Vybráno" : "Selected"}</span>}</th>)}</tr></thead>
           <tbody>{comparison.map(row => <tr key={row.label}>
             <th scope="row">{row.label}</th>
-            {row.values.map((value, index) => <td key={TIERS[index]} data-selected={TIERS[index] === plan}>{value}</td>)}
+            {row.values.map((value, index) => <td key={TIERS[index]} data-selected={TIERS[index] === plan}>{Array.isArray(value) ? <ul>{value.map(perk => <li key={perk}>{perk}</li>)}</ul> : value}</td>)}
           </tr>)}</tbody>
         </table>
       </div>
