@@ -74,8 +74,8 @@
   .home-px .home-hero-lead { font-size: 1rem; line-height: 1.7; }
   .home-px .home-hero-actions { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .home-px .home-hero-action { transition: none; translate: none !important; } }
-html[data-motion="off"] .home-px .home-hero-action { transition: none; translate: none !important; }
+@media (prefers-reduced-motion: reduce) { .home-px .home-hero-action { transition: none; translate: none; } }
+html[data-motion="off"] .home-px .home-hero-action { transition: none; translate: none; }
 
 .space-page.home-px .home-dashboard-entry {
   --entry-cut: polygon(0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px));
@@ -148,94 +148,4 @@ html[data-motion="off"] .home-px .home-hero-action { transition: none; translate
 @media (max-width: 639px) {
   .space-page.home-px .home-dashboard-entry { grid-template-columns: 48px minmax(0, 1fr); gap: 16px 12px; align-items: start; }
   .space-page.home-px .home-dashboard-entry-link { grid-column: 1 / -1; width: 100%; max-width: none; }
-}
-
-/* Motion for the current forest homepage. The text remains readable throughout entry. */
-.home-px .home-hero-action {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  --motion-accent: #ffd86b;
-}
-.home-px .home-hero-action--violet { --motion-accent: #c9abff; }
-.home-px .home-dashboard-entry-link { --motion-accent: #8fd0ff; }
-
-
-.home-px .home-hero-motes { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .home-px :is(.home-hero-copy > .hero-in, .home-dashboard-entry.hero-in) {
-    animation: home-hero-arrive 570ms var(--motion-ease) var(--d, 0s) backwards;
-  }
-  :root:not([data-motion="off"]) .home-px .home-hero-title .neon-hl {
-    animation: home-hero-accent 490ms var(--motion-ease) 180ms both;
-  }
-  :root:not([data-motion="off"]) .home-px .home-hero-motes {
-    position: absolute;
-    inset: 0;
-    display: block;
-    overflow: clip;
-    pointer-events: none;
-    z-index: -1;
-  }
-  .home-hero-motes > i {
-    position: absolute;
-    top: var(--mote-top);
-    left: var(--mote-left);
-    width: var(--mote-size, 5px);
-    aspect-ratio: 1;
-    color: var(--mote-color, #ffdb82);
-    background: currentColor;
-    box-shadow: 0 0 13px currentColor;
-    animation: home-hero-mote 1.65s var(--motion-ease) var(--mote-delay, 0ms) both;
-  }
-  .home-hero-motes > :nth-child(1) { --mote-top: 21%; --mote-left: 9%; }
-  .home-hero-motes > :nth-child(2) { --mote-top: 35%; --mote-left: 17%; --mote-delay: 80ms; --mote-size: 3px; }
-  .home-hero-motes > :nth-child(3) { --mote-top: 56%; --mote-left: 7%; --mote-delay: 180ms; --mote-color: #8fd0ff; }
-  .home-hero-motes > :nth-child(4) { --mote-top: 72%; --mote-left: 15%; --mote-delay: 90ms; --mote-size: 4px; }
-  .home-hero-motes > :nth-child(5) { --mote-top: 24%; --mote-left: 90%; --mote-delay: 120ms; --mote-color: #c9abff; }
-  .home-hero-motes > :nth-child(6) { --mote-top: 38%; --mote-left: 83%; --mote-delay: 200ms; --mote-size: 4px; }
-  .home-hero-motes > :nth-child(7) { --mote-top: 59%; --mote-left: 94%; --mote-delay: 80ms; }
-  .home-hero-motes > :nth-child(8) { --mote-top: 74%; --mote-left: 87%; --mote-delay: 230ms; --mote-color: #8fd0ff; }
-
-  :root:not([data-motion="off"]) .home-px .home-hero-action::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, #fff8df55 49%, transparent 68%);
-    translate: -100% 0;
-  }
-  :root:not([data-motion="off"]) .home-px .home-hero-action:focus-visible::after {
-    animation: home-action-sheen 620ms var(--motion-ease);
-  }
-  :root:not([data-motion="off"]) .home-px .home-hero-action > span {
-    transition: translate 260ms cubic-bezier(.2, .8, .25, 1.25);
-  }
-  :root:not([data-motion="off"]) .home-px .home-hero-action:active > span { translate: 0 3px; }
-
-  @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) .home-px .home-hero-action:hover::after {
-      animation: home-action-sheen 620ms var(--motion-ease);
-    }
-  }
-}
-
-@keyframes home-hero-arrive {
-  0% { opacity: .72; translate: 0 18px; }
-  66% { opacity: 1; translate: 0 -3px; }
-  100% { opacity: 1; translate: none; }
-}
-@keyframes home-hero-accent {
-  from { opacity: .76; translate: 0 9px; }
-  to { opacity: 1; translate: none; }
-}
-@keyframes home-hero-mote {
-  0% { opacity: 0; transform: translateY(28px) rotate(0deg) scale(.3); }
-  36% { opacity: .75; }
-  100% { opacity: 0; transform: translateY(-42px) rotate(90deg) scale(1.2); }
-}
-@keyframes home-action-sheen {
-  from { translate: -100% 0; }
-  to { translate: 100% 0; }
 }
