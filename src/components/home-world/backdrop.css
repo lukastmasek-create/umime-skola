@@ -1,9 +1,9 @@
 /* The page and footer share one uniformly scaled mural. There are no scene boundaries to fade. */
-body > .site-stage:has(.uh-home) { position: relative; isolation: isolate; background: #071528; }
+body > .site-stage:has(.uh-home) { position: relative; isolation: isolate; min-height: clamp(3000px, 300vw, 4600px); background: #071528; }
 .site-stage > .world:has(.uh-home) { position: static; isolation: auto; display: flex; flex-direction: column; }
 .site-stage > .world:has(.uh-home).sm-page { animation: none !important; transform: none !important; translate: none !important; }
 .site-stage > .world:has(.uh-home)::before, .site-stage > .world:has(.uh-home)::after { display: none; }
-.uh-world { position: static; display: flex; flex: 1; flex-direction: column; padding-block: clamp(44px, 6vw, 92px) clamp(58px, 9vw, 128px); }
+.uh-world { position: static; display: flex; flex: 1; flex-direction: column; padding-block: 100px 150px; }
 .uh-backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .uh-backdrop > picture { display: block; position: absolute; inset: 0; }
 .uh-backdrop-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
@@ -49,29 +49,26 @@ body > .site-stage:has(.uh-home) { position: relative; isolation: isolate; backg
 @keyframes journey-reflect { from { opacity: .06; transform: translateX(-3px); } to { opacity: .19; transform: translateX(3px); } }
 @keyframes journey-ripple { 0% { opacity: 0; transform: scale(.4); } 20% { opacity: .5; } 100% { opacity: 0; transform: scale(1.6); } }
 /* Footer is part of the same landscape on this route. Its normal art remains on other routes. */
-body > .site-stage:has(.uh-home) > footer.site-footer.uh-footer { padding-top: 34px !important; background: linear-gradient(180deg, #07152800, #071528dd 72%, #071528f5) !important; isolation: auto; overflow: visible; }
+body > .site-stage:has(.uh-home) > footer.site-footer.uh-footer { min-height: 490px; padding-top: 100px !important; background: linear-gradient(180deg, #07152800, #071528dd 72%, #071528f5) !important; isolation: auto; overflow: visible; }
 .site-stage:has(.uh-home) > .uh-footer::before { display: none; }
 .site-stage:has(.uh-home) .uh-footer-art { display: none; }
-.site-stage:has(.uh-home) .uh-footer-in { width: 100%; max-width: 1184px; margin-inline: auto; padding: 38px 24px 48px; }
+.site-stage:has(.uh-home) .uh-footer-in { width: 100%; max-width: 1184px; margin-inline: auto; padding: 52px 24px 90px; }
 .site-stage:has(.uh-home) .uh-footer-cols { flex: 1; justify-content: space-between; }
 .site-stage:has(.uh-home) .uh-footer-brand { flex: 0 1 270px; }
 .site-stage:has(.uh-home) .uh-footer-copy { padding: 18px 24px; width: 100%; text-align: center; }
 .site-stage:has(.uh-home) .uh-footer .uh-footer-links :is(a, button) { min-height: 44px; font-size: .875rem; }
-/* The tall desktop composition leaves room to see the bridge and lake.
-   The mobile composition follows the content, including translated labels. */
-@media (min-width: 1024px) {
-  body > .site-stage:has(.uh-home) { min-height: clamp(3000px, 291vw, 4600px); }
-  .uh-stack { justify-content: space-between; }
-}
 @media (max-width: 1023px) {
+  body > .site-stage:has(.uh-home) { min-height: 3300px; }
   .uh-backdrop-img { object-position: 60% top; }
+  .uh-world { padding-block: 80px 110px; }
   .site-stage:has(.uh-home) .uh-footer-brand { flex: 1 1 100%; }
 }
 @media (max-width: 767px) {
+  body > .site-stage:has(.uh-home) { min-height: 0; }
   .uh-backdrop-img { object-position: 60% top; }
   .uh-backdrop::after { background: linear-gradient(180deg, #0715283d, #07152811 25%, #07152830 70%, #07152855); }
-  .uh-world { padding-block: 28px 42px; }
-  body > .site-stage:has(.uh-home) > footer.site-footer.uh-footer { padding-top: 16px !important; }
+  .uh-world { padding-block: 75px 100px; }
+  body > .site-stage:has(.uh-home) > footer.site-footer.uh-footer { min-height: 0; padding-top: 40px !important; }
   .site-stage:has(.uh-home) .uh-footer-in { padding: 30px 24px 34px; }
   .site-stage:has(.uh-home) .uh-footer-cols { flex: 1 1 100%; }
   .journey-firefly:nth-of-type(n + 9) { display: none; }

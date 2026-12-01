@@ -77,19 +77,17 @@ export function HomeWorldDashboard({ locale }: { locale: Locale }) {
   return (
     <section id="prehled" className="uh-wrap uh-dash" aria-labelledby={headingId}>
       <div className="uh-frame">
-        <div className={`uh-frame-in uh-dash-grid${guest ? " uh-dash-grid--guest" : ""}`}>
-          {!guest && (
-            <div className="uh-dash-intro">
-              <div className="uh-dash-head">
-                <PixelGlyph name="lamp" size={40} className="uh-dash-lamp" />
-                <h2 id={headingId} className="uh-h2 uh-dash-title">{t.title}</h2>
-              </div>
-              <p className="uh-dash-text">{t.text}</p>
-              <Link href={`/${locale}/prehled`} className="uh-dash-cta">
-                {t.cta} <span aria-hidden>→</span>
-              </Link>
+        <div className="uh-frame-in uh-dash-grid">
+          <div className="uh-dash-intro">
+            <div className="uh-dash-head">
+              <PixelGlyph name="lamp" size={40} className="uh-dash-lamp" />
+              <h2 id={headingId} className="uh-h2 uh-dash-title">{t.title}</h2>
             </div>
-          )}
+            <p className="uh-dash-text">{t.text}</p>
+            <Link href={`/${locale}/prehled`} className="uh-dash-cta">
+              {t.cta} <span aria-hidden>→</span>
+            </Link>
+          </div>
 
           <div className={`uh-dash-panel${guest ? " uh-dash-panel--guest" : ""}`} aria-busy={loading || undefined}>
             {loading && <span className="uh-sr">{t.loading}</span>}
@@ -99,7 +97,7 @@ export function HomeWorldDashboard({ locale }: { locale: Locale }) {
                   <PixelGlyph name="people" size={34} />
                 </span>
                 <div className="uh-dash-guest-copy">
-                  <h2 id={headingId} className="uh-h2 uh-dash-guest-title">{journey.guestTitle}</h2>
+                  <h3 className="uh-dash-guest-title">{journey.guestTitle}</h3>
                   <p className="uh-dash-guest">{journey.guestHint}</p>
                   <div className="uh-dash-guest-links">
                     <Link href={`/${locale}/prihlaseni?next=${next}`} className="uh-dash-link uh-dash-link-gold">{t.login}</Link>

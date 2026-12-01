@@ -8,7 +8,7 @@ import "@/components/home-world/base.css";
 import { HomeWorldHero } from "@/components/home-world/HomeWorldHero";
 import { HomeWorldDashboard } from "@/components/home-world/HomeWorldDashboard";
 import { HomeWorldSubjects } from "@/components/home-world/HomeWorldSubjects";
-import { HomeWorldGames } from "@/components/home-world/HomeWorldGames";
+import { HomeWorldBanner } from "@/components/home-world/HomeWorldBanner";
 import { HomeWorldStats } from "@/components/home-world/HomeWorldStats";
 import { HomeWorldBackdrop } from "@/components/home-world/HomeWorldBackdrop";
 import { HomeWorldPaths } from "@/components/home-world/HomeWorldPaths";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "", `${SITE_NAME} · ${home.titleLine1} ${home.titleLine2}`, home.subtitle, { absoluteTitle: true });
 }
 
-// Úvodní stránka „svět“: ilustrovaný hero, předměty, hry, osobní přehled a statistiky.
+// Úvodní stránka „svět“: ilustrovaný hero, osobní přehled, předměty, banner světů a statistiky.
 // Dřívější sekce Pro učitele, O nás a FAQ jsou na /o-nas.
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -61,9 +61,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <div className="uh-world">
         <div className="uh-stack">
           <HomeWorldPaths locale={locale} />
-          <HomeWorldSubjects locale={locale} />
-          <HomeWorldGames locale={locale} />
           <HomeWorldDashboard locale={locale} />
+          <HomeWorldSubjects locale={locale} />
+          <HomeWorldBanner locale={locale} />
           <HomeWorldStats locale={locale} />
         </div>
       </div>
