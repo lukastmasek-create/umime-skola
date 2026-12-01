@@ -96,7 +96,18 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
         await page.mouse.move(0, 0);
         await page.mouse.up();
       }
+      const cardLink = page.locator(".dash-card-link").first();
+      const cardArt = cardLink.locator(".dash-card-art");
+      const glint = () => cardArt.evaluate(el => getComputedStyle(el, "::before").animationName);
+      await cardLink.hover();
+      await expect.poll(glint).toBe("dash-card-glint");
+      await expect(cardArt.locator(".dash-card-badge")).toHaveCSS("animation-name", "dash-icon-pop");
+      await page.evaluate(() => { document.documentElement.dataset.motion = "off"; });
+      await expect.poll(glint).toBe("none");
+      await page.evaluate(() => { delete document.documentElement.dataset.motion; });
+      await expect.poll(glint).toBe("dash-card-glint");
       await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect.poll(glint).toBe("none");
       await weekly.locator("..").locator(".dash-panel-target").hover();
       await expect(weekly.locator("..")).toHaveCSS("translate", "none");
     }
