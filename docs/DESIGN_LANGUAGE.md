@@ -125,3 +125,5 @@ The coin/sound HUD now sits in normal flow above the hero, with a 44px sound tar
 The hero copy sits directly over the artwork with a feathered navy shade and text shadows for contrast. Use warm amber for the introductory label so it separates from the blue scenery. Keep the hero free of a visible frame. The yellow and violet actions lift on mouse hover and press down on activation. Both motion preferences disable movement while preserving visible feedback.
 
 The game lobby cards use opaque navy surfaces, destination-colored stepped edges and a compact dark shadow to separate the cards from the landscape. Use cream titles, light descriptions and raised, solid accent actions in the tab panels. The persistent shortcuts use quieter tinted actions. On phones, keep the three tabs on one row and allow translated labels to wrap inside each tab.
+
+Cursor effects (2026-12-01). The user removed the cursor-following glow and card spotlight.
