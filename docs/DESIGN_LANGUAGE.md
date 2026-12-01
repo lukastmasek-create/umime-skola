@@ -129,3 +129,6 @@ The hero copy sits directly over the artwork with a feathered navy shade and tex
 The game lobby cards use opaque navy surfaces, destination-colored stepped edges and a compact dark shadow to separate the cards from the landscape. Use cream titles, light descriptions and raised, solid accent actions in the tab panels. The persistent shortcuts use quieter tinted actions. On phones, keep the three tabs on one row and allow translated labels to wrap inside each tab.
 
 Cursor effects (2026-12-01). The user removed the cursor-following glow and card spotlight.
+
+### Pixel-arcade lobby cards (2026-12-01)
+User asked for more pixel-art, wider, deeper lobby cards. `home-unified.css` (end of file) widens `.home-games` to near full width, uses 8px stepped cuts, bevelled inner edge, scanline-tinted art, Pixelify titles, hard offset drop shadows and stepped hover lift/sheen/zoom. Reduced-motion and `data-motion="off"` disable movement.
