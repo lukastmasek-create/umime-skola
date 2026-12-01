@@ -158,7 +158,7 @@ export function HomeWorldBanner({ locale }: { locale: Locale }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     className="uhb-img uh-pixel"
-                    src={`/home/journey/${s.image}.webp`}
+                    src={s.key === "worlds" ? "/home/reference/world.webp" : `/home/journey/${s.image}.webp`}
                     sizes="(min-width: 1120px) 1072px, calc(100vw - 32px)"
                     width={724}
                     height={s.height}

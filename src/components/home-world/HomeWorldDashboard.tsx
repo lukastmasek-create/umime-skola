@@ -79,33 +79,19 @@ export function HomeWorldDashboard({ locale }: { locale: Locale }) {
       <div className="uh-frame">
         <div className="uh-frame-in uh-dash-grid">
           <div className="uh-dash-intro">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="reference-dash-art" src="/home/reference/explorer.webp" width={384} height={341} alt="" loading="lazy" />
             <div className="uh-dash-head">
-              <PixelGlyph name="lamp" size={40} className="uh-dash-lamp" />
+              <PixelGlyph name="crown" size={40} className="uh-dash-lamp" />
               <h2 id={headingId} className="uh-h2 uh-dash-title">{t.title}</h2>
             </div>
             <p className="uh-dash-text">{t.text}</p>
-            <Link href={`/${locale}/prehled`} className="uh-dash-cta">
-              {t.cta} <span aria-hidden>→</span>
-            </Link>
+
           </div>
 
-          <div className={`uh-dash-panel${guest ? " uh-dash-panel--guest" : ""}`} aria-busy={loading || undefined}>
+          {!guest && <div className="uh-dash-panel" aria-busy={loading || undefined}>
             {loading && <span className="uh-sr">{t.loading}</span>}
-            {guest ? (
-              <div className="uh-dash-guest-card">
-                <span className="uh-dash-avatar uh-dash-avatar-guest">
-                  <PixelGlyph name="people" size={34} />
-                </span>
-                <div className="uh-dash-guest-copy">
-                  <h3 className="uh-dash-guest-title">{journey.guestTitle}</h3>
-                  <p className="uh-dash-guest">{journey.guestHint}</p>
-                  <div className="uh-dash-guest-links">
-                    <Link href={`/${locale}/prihlaseni?next=${next}`} className="uh-dash-link uh-dash-link-gold">{t.login}</Link>
-                    <Link href={`/${locale}/registrace?next=${next}`} className="uh-dash-link">{t.register}</Link>
-                  </div>
-                </div>
-              </div>
-            ) : <>
+            <>
             <div className="uh-dash-level">
               {account === null ? (
                 <div className="uh-dash-level-row" aria-hidden>
@@ -186,10 +172,26 @@ export function HomeWorldDashboard({ locale }: { locale: Locale }) {
                 <button type="button" className="uh-retry" onClick={retry} disabled={loading}>{journey.retry}</button>
               </div>
             )}
-            </>}
-          </div>
+            </>
+          </div>}
+            <Link href={`/${locale}/prehled`} className="uh-dash-cta">
+              {t.cta} <span aria-hidden>→</span>
+            </Link>
         </div>
       </div>
+      {guest && <div className="uh-frame reference-guest-frame"><div className="uh-dash-panel uh-dash-panel--guest"><div className="uh-dash-guest-card">
+                <span className="uh-dash-avatar uh-dash-avatar-guest">
+                  <PixelGlyph name="people" size={34} />
+                </span>
+                <div className="uh-dash-guest-copy">
+                  <h3 className="uh-dash-guest-title">{journey.guestTitle}</h3>
+                  <p className="uh-dash-guest">{journey.guestHint}</p>
+                  <div className="uh-dash-guest-links">
+                    <Link href={`/${locale}/prihlaseni?next=${next}`} className="uh-dash-link uh-dash-link-gold">{t.login}</Link>
+                    <Link href={`/${locale}/registrace?next=${next}`} className="uh-dash-link">{t.register}</Link>
+                  </div>
+                </div>
+              </div></div></div>}
     </section>
   );
 }
