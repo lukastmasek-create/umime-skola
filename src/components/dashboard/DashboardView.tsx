@@ -134,6 +134,10 @@ export function DashboardView({
 
   return (
     <div className="dash">
+      <picture className="dash-landscape">
+        <source media="(max-width: 639px)" srcSet="/home/overview/night-village/landscape-mobile.webp" />
+        <img src="/home/overview/night-village/landscape.webp" alt="" width={960} height={1440} decoding="async" />
+      </picture>
       <div className="dash-night-sky" aria-hidden="true" />
       <DashSidebar t={t} hrefs={hrefs} settingsHref={`${p}/nastaveni`} settingsLabel={settingsLabel} />
       <div className="dash-main">

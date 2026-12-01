@@ -516,7 +516,7 @@ const SCENE: Node = (
     {forest("nt", NEAR_TREES, GROUND, "#0b1729")}
     {bigTree()}
     {ground()}
-    <g className="dash-hero-atom">
+    <g className="dash-hero-voxy">
       {rect("robotShadow", 226, 88, 14, 1, "#071226", { opacity: 0.65 })}
       <g className="dash-hero-step">
         {sprite("rb", ROBOT, 225, 75)}
