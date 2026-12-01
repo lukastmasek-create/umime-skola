@@ -1,11 +1,18 @@
 /* Homepage-only hero typography and actions; preserve the existing illustrated world. */
-.space-page.home-px .gradient-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  /* Feather the shade into the scene well beyond the text, without a card edge. */
-  background: radial-gradient(ellipse min(40rem, 93vw) 72% at 50% 48%, #071426d9 0%, #071426bf 42%, #07142659 72%, transparent 100%);
-}
 .home-px .home-hero-layout { width: 100%; padding: 64px 24px 48px; }
-.home-px .home-hero-copy { display: flex; flex-direction: column; align-items: center; gap: 24px; width: min(100%, 52rem); text-align: center; }
+.home-px .home-hero-copy { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 24px; width: min(100%, 52rem); text-align: center; }
+.home-px .home-hero-copy::before {
+  content: "";
+  position: absolute;
+  inset-block: -48px;
+  left: 50%;
+  width: min(100vw, calc(100% + 18rem));
+  translate: -50% 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Reach full transparency at the edges so the shade blends into the scenery. */
+  background: radial-gradient(ellipse 50% 50% at center, #071426bf 0%, #071426a6 38%, #07142648 70%, #07142600 100%);
+}
 .home-px .home-hero-badge { max-width: 100%; padding: 8px 14px; border: 1px solid #8a9ab1; border-radius: 6px; background: #10233be8; color: #e3ebf5; font: 700 .8125rem/1.5 var(--font-body), sans-serif; letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; }
 .space-page.home-px .gradient-hero .home-hero-title {
   margin: 0; max-width: 100%;
