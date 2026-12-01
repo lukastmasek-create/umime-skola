@@ -149,7 +149,7 @@ body:has(.home-px)::after {
   z-index: -1;
   pointer-events: none;
   background-repeat: no-repeat;
-  background-size: 100% auto;
+  background-size: 100% auto; /* image is 1.25x wider than the scene: zoomed out ~20%, edges mirrored */
   image-rendering: pixelated;
 }
 body:has(.home-px)::before {
