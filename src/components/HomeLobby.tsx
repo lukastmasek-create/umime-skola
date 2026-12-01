@@ -3,9 +3,10 @@
 import { Icon } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Gamepad2, Flame, Users, Play } from "lucide-react";
 import { PixelIcon } from "@/components/HomePixelArt";
+import { useMotionPreference } from "./useMotionPreference";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 
 type TabKey = "play" | "challenge" | "together";
@@ -33,7 +34,7 @@ function useUntilMidnight() {
 export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
   const left = useUntilMidnight();
-  const reduced = useReducedMotion();
+  const reduced = useMotionPreference();
   const l = `/${locale}`;
 
   const cards: Record<TabKey, Card[]> = {
@@ -71,7 +72,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
 
   return (
     <section className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="lobby-title">
-      <div className="lobby-shell">
+      <div className="lobby-shell" data-motion-reveal>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="hp-head">
             <PixelIcon kind="pad" />
@@ -101,18 +102,18 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.ul
               key={tab}
-              initial={reduced ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduced ? undefined : { opacity: 0, y: -5, transition: { duration: 0.12 } }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              initial={reduced ? false : { opacity: 0.65 }}
+              animate={{ opacity: 1 }}
+              exit={reduced ? undefined : { opacity: 0.55, transition: { duration: 0.1 } }}
+              transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-2 gap-3"
             >
               {cards[tab].map((c, i) => (
                 <motion.li
                   key={c.key + i}
-                  initial={reduced ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, delay: reduced ? 0 : i * 0.045, ease: [0.22, 1, 0.36, 1] }}
+                  initial={reduced ? false : { y: 14, scale: 0.97 }}
+                  animate={{ y: 0, scale: 1 }}
+                  transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 305, damping: 22, delay: i * 0.045 }}
                 >
                   <Link href={c.href} className={`lobby-card bg-gradient-to-br ${c.grad}`}>
                     <Icon name={c.icon} size={64} className="lobby-emoji" />

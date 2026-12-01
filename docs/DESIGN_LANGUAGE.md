@@ -105,3 +105,9 @@ Homepage headline and dashboard entry (2026-12-01): `home-hero-entry.css` uses t
 ### Active forest hero readability (2026-12-01)
 
 The active `.home-px` hero now uses bold Onest, cream introductory text and gold headline emphasis without neon glow. Keep the scenic background, adding a quiet navy shade behind the copy for contrast. `home-hero-entry.css` owns the centered responsive measure, 16–18px supporting copy, and equal-width yellow/violet primary actions with 17px wrapping labels; stack actions below 640px. Retain the dashboard entry below the actions. These scoped controls use their own classes so legacy pixel button rules and magnetic cursor movement cannot distort the labels or hit targets.
+
+### Playful site motion (2026-12-01)
+
+Use a quick squash and spring rebound for button-like controls, a short hover bounce for mouse users, and accent-colored pixel bursts on activation. Plain text links use a small ring. Keep keyboard activation and touch feedback, existing navigation and form behavior, and both motion preferences. Shared entrances should leave copy readable, and route transitions use opacity so fixed overlays keep their viewport positioning.
+
+On the forest homepage, stagger the hero and dashboard entry, send a short wave of fireflies through the scenery, and give the raised actions a passing sheen. The game lobby lifts its cards on hover and staggers them on category changes. The forest painting and control layout stay anchored.

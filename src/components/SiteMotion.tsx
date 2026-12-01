@@ -3,14 +3,9 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useMotionPreference } from "./useMotionPreference";
-
-// Celostránkový pohyb: světlo za kurzorem na kartách, klikací prstýnek na tlačítkách,
-// plynulý nástup bloků pod ohybem (IntersectionObserver bez sekání scroll-timeline) a jemný přechod mezi stránkami.
-// Mění jen CSS proměnné a třídy s opacity/translate — nic neposouvá rozložení ani neničí hover/rotate transformace.
-// Vypne se při prefers-reduced-motion i při přepínači „Animace“ (data-motion="off").
+import { startSiteInteractions } from "./site-interactions";
 
 const CARD = ".card, .px-box-hover, .pro-frame, .sets-tile, .edx-tile, .legal-card, .xc";
-const BTN = ".btn-bouncy, .btn-primary, .btn-cta, .px-btn, .lobby-cta";
 // Pozn.: .gc-item používá vlastní useReveal, proto ho sem nezařazujeme (zabrání dvojí animaci).
 const REVEAL = [
   ".reveal",
@@ -30,14 +25,8 @@ const REVEAL = [
   ".about-person",
   ".home-stat",
   ".home-tpoint",
+  "[data-motion-reveal]",
 ].join(", ");
-
-function motionOff() {
-  return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.documentElement.getAttribute("data-motion") === "off"
-  );
-}
 
 export function SiteMotion() {
   const pathname = usePathname();
@@ -46,7 +35,7 @@ export function SiteMotion() {
   // Jemný nástup obsahu při přepnutí stránky; opacity neovlivní position: fixed potomky.
   useEffect(() => {
     const main = document.getElementById("obsah");
-    if (!main || motionOff()) return;
+    if (!main || reduced) return;
     main.classList.remove("sm-page");
     void main.offsetWidth;
     main.classList.add("sm-page");
@@ -62,9 +51,13 @@ export function SiteMotion() {
     };
   }, [pathname, reduced]);
 
-  // Světlo na kartách a klikací prstýnek: jen pro myš, jeden posluchač na okno.
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!reduced) return startSiteInteractions();
+  }, [reduced]);
+
+  // Cursor spotlight on existing card surfaces.
+  useEffect(() => {
+    if (reduced) return;
     let lit: HTMLElement | null = null;
     let raf = 0;
     let nextCard: HTMLElement | null = null;
@@ -85,140 +78,104 @@ export function SiteMotion() {
     }
 
     function onMove(e: PointerEvent) {
-      if (e.pointerType !== "mouse" || motionOff()) return;
+      if (e.pointerType !== "mouse") return;
       cx = e.clientX;
       cy = e.clientY;
       nextCard = (e.target as Element | null)?.closest<HTMLElement>(CARD) ?? null;
       if (!raf) raf = requestAnimationFrame(applySpot);
     }
 
-    function onDown(e: PointerEvent) {
-      if (e.pointerType !== "mouse" || e.button !== 0 || motionOff()) return;
-      if (!(e.target as Element | null)?.closest(BTN)) return;
-      const ring = document.createElement("span");
-      ring.className = "sm-ring";
-      ring.setAttribute("aria-hidden", "true");
-      ring.style.left = `${e.clientX}px`;
-      ring.style.top = `${e.clientY}px`;
-      document.body.appendChild(ring);
-      const rm = () => ring.remove();
-      ring.addEventListener("animationend", rm, { once: true });
-      window.setTimeout(rm, 700);
+    function onLeave() {
+      nextCard = null;
+      if (!raf) raf = requestAnimationFrame(applySpot);
     }
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onDown, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onDown);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
       if (lit) {
         lit.style.removeProperty("--mx");
         lit.style.removeProperty("--my");
       }
     };
-  }, []);
+  }, [pathname, reduced]);
 
-  // Plynulý nástup bloků při doscrollování: co je už nad ohybem zůstane rovnou vidět (nulové bliknutí při SSR),
-  // co je níž na stránce dostane jednorázový nástup seskupený po řádcích.
+  // Keep below-fold content readable before and during enhancement. Observe only new content.
   useEffect(() => {
-    if (motionOff() || typeof IntersectionObserver === "undefined") return;
+    const main = document.getElementById("obsah");
+    if (!main || reduced || typeof IntersectionObserver === "undefined") return;
     const seen = new WeakSet<Element>();
+    const playing = new Set<HTMLElement>();
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (motionOff()) {
-          entries.forEach((e) => {
-            const el = e.target as HTMLElement;
-            el.classList.remove("sm-pre", "sm-in");
-            io.unobserve(el);
-          });
-          return;
-        }
-        // Seskupíme prvky, které vstoupily do pohledu ve stejném snímku, podle vodorovného řádku,
-        // aby mřížky karet nastupovaly zleva doprava bez laviny zpoždění.
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .map((e) => ({ el: e.target as HTMLElement, top: e.boundingClientRect.top, left: e.boundingClientRect.left }))
-          .sort((a, b) => (Math.abs(a.top - b.top) > 28 ? a.top - b.top : a.left - b.left));
-
-        let rowTop = -Infinity;
-        let col = 0;
-        for (const item of visible) {
-          const { el, top } = item;
-          io.unobserve(el);
-          if (Math.abs(top - rowTop) > 28) {
-            rowTop = top;
-            col = 0;
-          } else {
-            col++;
-          }
-          const explicitIdx = Number(el.style.getPropertyValue("--i"));
-          const slot = Number.isFinite(explicitIdx) && el.style.getPropertyValue("--i") !== "" ? explicitIdx : col;
-          const delay = Math.max(0, Math.min(slot, 3)) * 55;
-          el.style.setProperty("--sm-d", `${delay}ms`);
-          el.classList.remove("sm-pre");
-          el.classList.add("sm-in");
-          el.addEventListener(
-            "animationend",
-            () => {
-              el.classList.remove("sm-in");
-              el.style.removeProperty("--sm-d");
-            },
-            { once: true },
-          );
-        }
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
-    );
-
-    function scan() {
-      if (motionOff()) return;
-      const vh = window.innerHeight;
-      document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
-        if (seen.has(el)) return;
-        // Přeskočíme vnořené karty uvnitř už sledované karty a prvky s vlastním useReveal (.gc-item)
-        if (el.closest(".gc-item") || el.parentElement?.closest(REVEAL) || el.closest("dialog, [role=dialog], [data-no-reveal]")) {
-          seen.add(el);
-          return;
-        }
-        seen.add(el);
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 && r.height === 0) return;
-        if (r.top > vh * 0.96) {
-          el.classList.add("sm-pre");
-          io.observe(el);
-        }
-      });
+    function clear(el: HTMLElement) {
+      el.classList.remove("sm-in");
+      el.style.removeProperty("--sm-d");
+      playing.delete(el);
     }
 
-    const raf = requestAnimationFrame(scan);
-    let scanFrame = 0;
-    const mo = new MutationObserver(() => {
-      if (!scanFrame) scanFrame = requestAnimationFrame(() => {
-        scanFrame = 0;
-        scan();
-      });
-    });
-    const main = document.getElementById("obsah");
-    if (main) mo.observe(main, { childList: true, subtree: true });
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort(
+        (a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left,
+      );
+      let rowTop = -Infinity;
+      let column = 0;
+      for (const { target, boundingClientRect: { top } } of visible) {
+        const el = target as HTMLElement;
+        observer.unobserve(el);
+        if (el.matches(":focus-within") || !el.isConnected) continue;
+        column = top - rowTop > 28 ? 0 : column + 1;
+        if (column === 0) rowTop = top;
+        el.style.setProperty("--sm-d", `${Math.min(column, 3) * 55}ms`);
+        el.classList.add("sm-in");
+        playing.add(el);
+      }
+    }, { threshold: 0.06 });
 
-    // Pokud uživatel během prohlížení vypne animace v hlavičce, okamžitě odkryjeme čekající prvky.
-    const attrMo = new MutationObserver(() => {
-      if (!motionOff()) return;
-      document.querySelectorAll<HTMLElement>(".sm-pre, .sm-in").forEach((el) => {
-        el.classList.remove("sm-pre", "sm-in");
-      });
-    });
-    attrMo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+    function observe(el: Element) {
+      if (seen.has(el) || !main?.contains(el)) return;
+      seen.add(el);
+      if (el.closest(".gc-item, dialog, [role=dialog], [data-no-reveal]") || el.parentElement?.closest(REVEAL)) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width && rect.height && rect.top >= window.innerHeight) observer.observe(el);
+    }
 
+    main.querySelectorAll(REVEAL).forEach(observe);
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.removedNodes) {
+          if (!(node instanceof Element) || node.isConnected) continue;
+          const removed = Array.from(node.querySelectorAll<HTMLElement>(REVEAL));
+          if (node instanceof HTMLElement && node.matches(REVEAL)) removed.push(node);
+          for (const el of removed) {
+            observer.unobserve(el);
+            seen.delete(el);
+            if (playing.has(el)) clear(el);
+          }
+        }
+        for (const node of record.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          if (node.matches(REVEAL)) observe(node);
+          node.querySelectorAll(REVEAL).forEach(observe);
+        }
+      }
+    });
+    function onAnimationEnd(event: AnimationEvent) {
+      if (event.animationName === "site-rise" && event.target instanceof HTMLElement && playing.has(event.target)) {
+        clear(event.target);
+      }
+    }
+    mutations.observe(main, { childList: true, subtree: true });
+    main.addEventListener("animationend", onAnimationEnd);
+    main.addEventListener("animationcancel", onAnimationEnd);
     return () => {
-      cancelAnimationFrame(raf);
-      cancelAnimationFrame(scanFrame);
-      io.disconnect();
-      mo.disconnect();
-      attrMo.disconnect();
-      document.querySelectorAll<HTMLElement>(".sm-pre").forEach((el) => el.classList.remove("sm-pre"));
+      observer.disconnect();
+      mutations.disconnect();
+      main.removeEventListener("animationend", onAnimationEnd);
+      main.removeEventListener("animationcancel", onAnimationEnd);
+      for (const el of playing) clear(el);
     };
   }, [pathname, reduced]);
 

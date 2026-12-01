@@ -97,6 +97,9 @@ export default async function Home({
       <HomeCoinHud t={tt} />
       {/* Hero: heading and primary actions. */}
       <section className="gradient-hero relative isolate overflow-hidden">
+          <div className="home-hero-motes" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
+          </div>
           <div className="home-hero-layout relative mx-auto flex max-w-6xl flex-col items-center">
             <div className="home-hero-copy">
               <span style={{ ["--d" as string]: "0.05s" }} className="hero-in home-hero-badge">
@@ -104,12 +107,12 @@ export default async function Home({
               </span>
               <h1
                 className="home-hero-title hero-in neon-h1"
-                style={{ ["--d" as string]: "0.18s" }}
+                style={{ ["--d" as string]: "0.09s" }}
               >
                 <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
               </h1>
-              <p className="hero-in home-hero-lead" style={{ ["--d" as string]: "0.32s" }}>{dict.home.subtitle}</p>
-              <div className="hero-in home-hero-actions" style={{ ["--d" as string]: "0.46s" }}>
+              <p className="hero-in home-hero-lead" style={{ ["--d" as string]: "0.18s" }}>{dict.home.subtitle}</p>
+              <div className="hero-in home-hero-actions" style={{ ["--d" as string]: "0.25s" }}>
                 <Link
                   href={`/${locale}/kurzy/zakladni`}
                   className="home-hero-action home-hero-action--gold"
@@ -120,14 +123,14 @@ export default async function Home({
                   <span>{getLiveText(locale).join.title}</span>
                 </Link>
               </div>
-              <p className="hero-in home-hero-note" style={{ ["--d" as string]: "0.58s" }}>
+              <p className="hero-in home-hero-note" style={{ ["--d" as string]: "0.37s" }}>
                 {a.teacherHint}{" "}
                 <Link href={`/${locale}/registrace`} className="font-bold text-[var(--accent-green)] hover:underline">
                   {a.accountLink} →
                 </Link>
               </p>
             </div>
-            <aside className="home-dashboard-entry" aria-labelledby="home-dashboard-title">
+            <aside className="home-dashboard-entry hero-in" style={{ ["--d" as string]: "0.43s" }} aria-labelledby="home-dashboard-title">
               <span className="home-dashboard-entry-icon" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M3 3h7v7H3zM14 3h7v11h-7zM3 14h7v7H3zM14 18h7v3h-7z" />
