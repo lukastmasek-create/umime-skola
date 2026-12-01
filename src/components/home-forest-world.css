@@ -136,12 +136,37 @@
 @keyframes hp-scene-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hp-home-scene { animation: none; } }
 
-/* One picture spans the whole page, header to footer: it lives on the body and scrolls with the content. */
-html:has(.home-px) { background: #0b1f4a; }
-body:has(.home-px) {
-  background:
-    linear-gradient(#06122859, #06122840 40%, #06122866),
-    #1a4fb8 url(/home/world/home-cover-tall.webp) center top / 100% auto no-repeat;
+/* One picture spans the whole page, header to footer. Static (no scroll animation): the top part of the
+   picture sits at the top of the page, the bottom part at the bottom, and they fade into each other. */
+html:has(.home-px) { background: #0b3a8a; }
+body:has(.home-px) { position: relative; background: transparent; }
+body:has(.home-px)::before,
+body:has(.home-px)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  image-rendering: pixelated;
+}
+body:has(.home-px)::before {
+  top: 0;
+  height: 62%;
+  background-image: linear-gradient(#06122859, #06122840 60%, #06122866), url(/home/world/home-cover-top.webp);
+  background-position: 0 0, 50% 0;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+body:has(.home-px)::after {
+  bottom: 0;
+  height: 55%;
+  background-image: linear-gradient(#06122859, #06122866), url(/home/world/home-cover-bottom.webp);
+  background-position: 0 0, 50% 100%;
+  -webkit-mask-image: linear-gradient(transparent, #000 30%);
+  mask-image: linear-gradient(transparent, #000 30%);
 }
 body:has(.home-px) .hp-home-forest { display: none; }
 body:has(.home-px) > footer.site-footer.chrome-px {
@@ -156,11 +181,3 @@ body:has(.home-px) .chrome-sky { display: none; }
 body:has(.home-px) .space-page.home-px { background: transparent !important; }
 body:has(.home-px) .world::before,
 body:has(.home-px) .world::after { display: none !important; }
-
-/* The picture is taller than the page: slide it from its top to its bottom as the page scrolls (header → footer). */
-@keyframes hp-cover-pan { from { background-position: 50% 0%; } to { background-position: 50% 100%; } }
-@supports (animation-timeline: scroll()) {
-  body:has(.home-px) { animation: hp-cover-pan linear both; animation-timeline: scroll(root block); }
-}
-@media (prefers-reduced-motion: reduce) { body:has(.home-px) { animation: none; } }
-:root[data-motion="off"] body:has(.home-px) { animation: none; }
