@@ -1,20 +1,28 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, interpolate } from "remotion";
-import { C, heading, body, SLOW, useCurrentFrame, rawFrame } from "./theme";
+import { C, heading, body, ScaleCtx, useCurrentFrame, rawFrame } from "./theme";
+import { useVideoConfig } from "remotion";
 
-// Set true after dropping ElevenLabs export into public/voiceover.mp3
-const HAS_VO = true;
 import { Bg3D } from "./Bg3D";
 import { Scene, Kinetic, Letters, Card, Chip, Toast, Bar, Label, useSp } from "./ui";
 
-// [name, duration]
-const D = { hook: 130, pitch: 170, klass: 190, assign: 190, results: 200, kids: 220, live: 190, safe: 150, outro: 170 };
-const OV = 14;
-const order = ["hook", "pitch", "klass", "assign", "results", "kids", "live", "safe", "outro"] as const;
-const starts: Record<string, number> = {};
-let acc = 0;
-for (const k of order) { starts[k] = acc; acc += D[k] - OV; }
-export const TOTAL = Math.round((acc + OV) * SLOW);
+// Scene design length in "units" (internal animation timeline)
+const D = { hook: 130, pitch: 170, klass: 190, assign: 190, results: 200, kids: 220, live: 190, safe: 150, outro: 170, end1: 110 };
+export type Key = keyof typeof D;
+// Voiceover length per scene (s, after 1.12x speed-up). Scenes are timed to the voice.
+const VO_SEG: Partial<Record<Key, number>> = { hook: 1.07, pitch: 5.45, klass: 4.87, assign: 6.74, results: 5.0, kids: 5.58, live: 5.54, safe: 3.48, outro: 6.13 };
+const OV_F = 14;
+export const LEAD = (k: Key) => (k === "hook" ? 0.3 : 0.45);
+const winFrames = (k: Key) => (k === "hook" ? 96 : k === "end1" ? 105 : Math.round(30 * (LEAD(k) + (VO_SEG[k] ?? 0) + 0.7)));
+export const makePlan = (keys: Key[]) => {
+  let t = 0;
+  const items = keys.map((k) => { const W = winFrames(k); const it = { k, from: t, W, scale: W / D[k] }; t += W - OV_F; return it; });
+  return { items, total: t + OV_F };
+};
+export const PART1: Key[] = ["hook", "pitch", "klass", "assign", "results", "end1"];
+export const PART2: Key[] = ["kids", "live", "safe", "outro"];
+export const TOTAL1 = makePlan(PART1).total;
+export const TOTAL2 = makePlan(PART2).total;
 
 const Center: React.FC<{ children: React.ReactNode; gap?: number; top?: number }> = ({ children, gap = 50, top = 0 }) => (
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap, paddingTop: top, paddingInline: 40 }}>{children}</AbsoluteFill>
@@ -192,26 +200,38 @@ const Outro = () => {
   );
 };
 
-const scenes: Record<(typeof order)[number], React.FC> = { hook: Hook, pitch: Pitch, klass: Klass, assign: Assign, results: Results, kids: Kids, live: Live, safe: Safe, outro: Outro };
+const End1 = () => (
+  <Center gap={40}>
+    <Label text="Díl 1 · Pro učitele" color={C.green} delay={2} />
+    <Kinetic text="A co děti?" size={170} color={C.coral} delay={8} />
+    <Kinetic text="Pokračování →" size={90} color={C.white} delay={34} glow={false} />
+  </Center>
+);
 
-export const TeacherPromo: React.FC = () => {
+const scenes: Record<Key, React.FC> = { hook: Hook, pitch: Pitch, klass: Klass, assign: Assign, results: Results, kids: Kids, live: Live, safe: Safe, outro: Outro, end1: End1 };
+
+const Promo: React.FC<{ keys: Key[]; vo: string | null }> = ({ keys, vo }) => {
   const frame = rawFrame();
-  const vol = interpolate(frame, [0, 20, TOTAL - 50, TOTAL], [0, 0.8, 0.8, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const { durationInFrames } = useVideoConfig();
+  const plan = makePlan(keys);
+  const vol = interpolate(frame, [0, 20, durationInFrames - 40, durationInFrames], [0, 0.8, 0.8, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, #2a2680 0%, ${C.bg} 70%)` }}>
-      <Audio src={staticFile("music.m4a")} volume={vol * (HAS_VO ? 0.35 : 1)} loop />
-      {HAS_VO && <Audio src={staticFile("voiceover.mp3")} />}
+      <Audio src={staticFile("music.m4a")} volume={vol * (vo ? 0.3 : 1)} loop />
+      {vo && <Audio src={staticFile(vo)} />}
       <Bg3D />
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 50%, transparent 40%, rgba(5,4,25,0.55) 100%)" }} />
       <AbsoluteFill style={{ background: "rgba(13,11,46,0.28)" }} />
-      {order.map((k) => {
+      {plan.items.map(({ k, from, W, scale }) => {
         const S = scenes[k];
         return (
-          <Sequence key={k} from={Math.round(starts[k] * SLOW)} durationInFrames={Math.round(D[k] * SLOW)}>
-            <Scene dur={D[k]}><S /></Scene>
+          <Sequence key={k} from={from} durationInFrames={W}>
+            <ScaleCtx.Provider value={scale}><Scene dur={D[k]}><S /></Scene></ScaleCtx.Provider>
           </Sequence>
         );
       })}
     </AbsoluteFill>
   );
 };
+export const Part1: React.FC = () => <Promo keys={PART1} vo="voiceover-part1.mp3" />;
+export const Part2: React.FC = () => <Promo keys={PART2} vo="voiceover-part2.mp3" />;

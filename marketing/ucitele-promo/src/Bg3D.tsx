@@ -3,7 +3,6 @@ import { ThreeCanvas } from "@remotion/three";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
-import { TOTAL } from "./Promo";
 
 const COLORS = ["#3248f0", "#ff5a3c", "#ffc933", "#17a864", "#c4b5fd", "#5ab8ff"];
 const N = 18;
@@ -67,7 +66,7 @@ const Stars: React.FC = () => {
 };
 
 export const Bg3D: React.FC = () => {
-  const { width, height } = useVideoConfig();
+  const { width, height, durationInFrames: TOTAL } = useVideoConfig();
   const frame = useCurrentFrame();
   const camZ = interpolate(frame, [0, TOTAL], [8, 5.5]);
   const camX = Math.sin(frame / 120) * 0.8;
