@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, interpolate } from "remotion";
-import { C, heading, body, ScaleCtx, useCurrentFrame, rawFrame } from "./theme";
+import { C, heading, body, ScaleCtx, useCurrentFrame } from "./theme";
 import { useVideoConfig } from "remotion";
 
 import { Bg3D } from "./Bg3D";
@@ -211,13 +211,10 @@ const End1 = () => (
 const scenes: Record<Key, React.FC> = { hook: Hook, pitch: Pitch, klass: Klass, assign: Assign, results: Results, kids: Kids, live: Live, safe: Safe, outro: Outro, end1: Outro };
 
 const Promo: React.FC<{ keys: Key[]; vo: string | null }> = ({ keys, vo }) => {
-  const frame = rawFrame();
   const { durationInFrames } = useVideoConfig();
   const plan = makePlan(keys);
-  const vol = interpolate(frame, [0, 20, durationInFrames - 40, durationInFrames], [0, 0.8, 0.8, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, #2a2680 0%, ${C.bg} 70%)` }}>
-      <Audio src={staticFile("music.mp3")} volume={vol * (vo ? 0.3 : 1)} loop />
       {vo && <Audio src={staticFile(vo)} />}
       <Bg3D />
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 50%, transparent 40%, rgba(5,4,25,0.55) 100%)" }} />
