@@ -144,6 +144,11 @@
   margin-top: 10px;
 }
 .site-header.chrome-px #language-menu {
+  /* Leave room for the sticky header, menu gap and bottom edge in short viewports. */
+  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   transform-origin: top right;
   animation: chrome-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
