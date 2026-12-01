@@ -6775,9 +6775,9 @@ h2, h3 {
 }
 /* Všechny hranaté prvky (kromě kruhů a avatarů) bez zaoblení */
 .card, .hs-card, .hs-tile, .hs-pill, .hs-level, .pill, .btn-bouncy, .btn-lg, .lobby-panel,
-[class*="card"]:not([class*="rounded-full"]):not([class*="avatar"]):not(.dash *),
-[class*="panel"]:not([class*="rounded-full"]):not(.dash *),
-[class*="tile"]:not([class*="rounded-full"]) {
+[class*="card"]:not([class*="rounded-full"]):not([class*="avatar"]):not(.dash *):not(.uh-dash *),
+[class*="panel"]:not([class*="rounded-full"]):not(.dash *):not(.uh-dash *),
+[class*="tile"]:not([class*="rounded-full"]):not(.uh-dash *) {
   border-radius: 0 !important;
 }
 
@@ -7276,9 +7276,9 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .town3d-panel,
 .town3d-row,
 .xc,
-[class*="panel"]:not([class*="rounded-full"]):not(.dash *),
+[class*="panel"]:not([class*="rounded-full"]):not(.dash *):not(.uh-dash *),
 [class*="rounded-["]:not([class*="rounded-[50"]):not([class*="rounded-[999"]),
-[class*="tile"]:not([class*="rounded-full"]) {
+[class*="tile"]:not([class*="rounded-full"]):not(.uh-dash *) {
   border-radius: var(--radius-card) !important;
 }
 .acct-cta,
@@ -7308,9 +7308,9 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .town3d-tab {
   border-radius: var(--radius-btn) !important;
 }
-[class*="card"]:not([class*="rounded-full"]):not([class*="avatar"]):not(.dash *),
-[class*="panel"]:not([class*="rounded-full"]):not(.dash *) { border-radius: var(--radius-card) !important; }
-[class*="tile"]:not([class*="rounded-full"]) { border-radius: min(var(--radius-card), 22px) !important; }
+[class*="card"]:not([class*="rounded-full"]):not([class*="avatar"]):not(.dash *):not(.uh-dash *),
+[class*="panel"]:not([class*="rounded-full"]):not(.dash *):not(.uh-dash *) { border-radius: var(--radius-card) !important; }
+[class*="tile"]:not([class*="rounded-full"]):not(.uh-dash *) { border-radius: min(var(--radius-card), 22px) !important; }
 .px-skin .sets-tile, .px-skin .sets-sticky, .px-skin .lobby-panel { border-radius: var(--radius-card) !important; }
 .px-skin .lobby-cta, .px-skin .lobby-chip, .px-skin .sets-icon-btn, .px-skin .sets-num, .px-skin .sets-field { border-radius: var(--radius-btn) !important; }
 a[class*="rounded-full"], button[class*="rounded-full"], span[class*="rounded-full"]:not(:empty), .pill, .hs-pill, .lobby-pill, .lobby-tab, .lobby-tabs { border-radius: 999px !important; }

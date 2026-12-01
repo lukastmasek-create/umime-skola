@@ -71,3 +71,7 @@ Overview card refinements (2026-11-30): keep the dashboard grid and all pixel sc
 Dashboard interaction refinements (2026-11-30). Interactive panels, recommendations, progress tiles, navigation and controls share the pixel scene cards' stepped 3px hover lift, accent glow and 1px pressed position. Hover motion applies to fine pointers. Both motion preferences suppress translation while retaining state feedback. Dashboard columns respond to the main content width, with roomier destination cards and panels that adapt their chart and statistics to their own width.
 
 Destination badges scale their text to card width and use compact padding. The achievements badge shows the completion count, with the full localized status retained in its accessible label and tooltip.
+
+### Header and homepage dashboard corners (2026-12-01)
+
+The header underline repeats the logo block face colors in reading order: blue `#3248f0`, red `#ff5a3c`, yellow `#ffc933`, green `#17a864`, at full opacity. Homepage dashboard descendants (`.uh-dash`) are excluded from legacy class-substring card, panel and tile radius rules. Keep the existing stepped outer frame, 4px inset panel corners and 3px level/tile corners defined in `home-world/dashboard.css`; text-only guest card wrappers have no artificial rounded surface.
