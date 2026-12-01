@@ -217,7 +217,7 @@ const Promo: React.FC<{ keys: Key[]; vo: string | null }> = ({ keys, vo }) => {
   const vol = interpolate(frame, [0, 20, durationInFrames - 40, durationInFrames], [0, 0.8, 0.8, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, #2a2680 0%, ${C.bg} 70%)` }}>
-      <Audio src={staticFile("music.m4a")} volume={vol * (vo ? 0.3 : 1)} loop />
+      <Audio src={staticFile("music.mp3")} volume={vol * (vo ? 0.3 : 1)} loop />
       {vo && <Audio src={staticFile(vo)} />}
       <Bg3D />
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 50%, transparent 40%, rgba(5,4,25,0.55) 100%)" }} />
