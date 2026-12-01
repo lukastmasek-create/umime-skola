@@ -12,6 +12,7 @@ test("homepage entrances, pointer hover, and keyboard and touch feedback stay us
   await action.hover();
   await expect.poll(() => action.evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("home-action-sheen");
 
+  await page.locator("#hrat").scrollIntoViewIfNeeded();
   const tabs = page.locator(".home-game-tabs").getByRole("tab");
   const challenge = tabs.nth(1);
   await challenge.scrollIntoViewIfNeeded();
@@ -33,6 +34,7 @@ test("homepage entrances, pointer hover, and keyboard and touch feedback stay us
     await phone.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
     const mobile = await phone.newPage();
     await mobile.goto("/cs");
+    await mobile.locator("#hrat").scrollIntoViewIfNeeded();
     const together = mobile.locator(".home-game-tabs").getByRole("tab").nth(2);
     await together.tap();
     await expect(together).toHaveAttribute("aria-selected", "true");
@@ -67,6 +69,7 @@ test("shared header feedback and both motion preferences apply on another route"
   await page.goto("/cs");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("animation-name", "none");
   await expect(page.locator(".home-hero-motes")).toBeHidden();
+  await page.locator("#hrat").scrollIntoViewIfNeeded();
   const challenge = page.locator(".home-game-tabs").getByRole("tab").nth(1);
   await challenge.click();
   await expect(challenge).toHaveAttribute("aria-selected", "true");
