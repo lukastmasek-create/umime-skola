@@ -504,7 +504,7 @@
 .dash :where(.dash-card, .dash-panel, .dash-menu-btn, .dash-nav-link, .dash-customize,
   .dash-btn, .dash-claim, .dash-icon-btn, .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select) {
   --d-content-translate: none;
-  --d-feedback-duration: .18s;
+  --d-feedback-duration: .15s;
   --d-rest-step: 0px;
   --d-rest-highlight: #ffffff14;
   --d-rest-lowlight: transparent;
@@ -541,24 +541,30 @@
     .dash-card-link > .dash-card-body,
     .dash-panel > .dash-panel-head,
     :is(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-stat-link) > *,
+    .dash-hero-actions .dash-btn > span,
     .dash-rec > :is(.dash-rec-text, svg)
   ) {
     translate: var(--d-content-translate);
-    transition: translate var(--d-feedback-duration) ease-out;
+    transition: translate var(--d-feedback-duration) steps(2, end);
+  }
+  :root:not([data-motion="off"]) .dash :where(.dash-card-action, .dash-card-foot) > svg {
+    translate: var(--d-card-arrow-x, 0px) 0;
+    transition: translate var(--d-feedback-duration) steps(2, end);
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .dash-card:has(> .dash-card-link:hover), .dash-panel:has(.dash-panel-target:hover) {
     border-color: color-mix(in srgb, var(--tone) 54%, var(--d-line));
-    --d-content-translate: 0 -1px;
+    --d-content-translate: 0 -2px;
     box-shadow: var(--d-hover-shadow);
   }
   .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
     .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):hover {
-    --d-content-translate: 0 -1px;
+    --d-content-translate: 0 -2px;
     box-shadow: var(--d-hover-shadow);
   }
+  .dash-card-link:hover { --d-card-arrow-x: 2px; }
   .dash :where(.dash-menu-btn, .dash-nav-link:not([aria-current="page"]), .dash-customize, .dash-btn--ghost, .dash-icon-btn):hover {
     background-color: #203051;
     color: var(--d-cream);
@@ -574,18 +580,20 @@
 }
 .dash-card:has(> .dash-card-link:focus-visible), .dash-panel:has(.dash-panel-target:focus-visible) {
   border-color: color-mix(in srgb, var(--tone) 54%, var(--d-line));
-  --d-content-translate: 0 -1px;
+  --d-content-translate: 0 -2px;
   box-shadow: var(--d-hover-shadow);
 }
+.dash-card-link:focus-visible { --d-card-arrow-x: 2px; }
 .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
   .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):focus-visible {
-  --d-content-translate: 0 -1px;
+  --d-content-translate: 0 -2px;
   box-shadow: var(--d-hover-shadow);
 }
+.dash-card-link:active { --d-card-arrow-x: 0px; }
 .dash-card:has(> .dash-card-link:active), .dash-panel:has(.dash-panel-target:active),
 .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
   .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):active {
-  --d-content-translate: 0 1px;
+  --d-content-translate: 0 2px;
   --d-feedback-duration: .09s;
   box-shadow: var(--d-pressed-shadow);
 }
