@@ -6,6 +6,10 @@ for (const width of [320, 390, 1024, 1440]) {
     await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
     await page.goto("/cs/prehled");
     await page.getByRole("button", { name: "Odmítnout", exact: true }).click();
+    const landscape = page.locator(".dash-landscape img");
+    const landscapeFile = width < 640 ? "landscape-mobile.webp" : "landscape.webp";
+    await expect.poll(() => landscape.evaluate(img => img.naturalWidth)).toBe(width < 640 ? 480 : 960);
+    expect(await landscape.evaluate(img => img.currentSrc)).toContain(landscapeFile);
     await expect(page.locator(".dash-card")).toHaveCount(8);
     await expect(page.locator(".dash-card").first()).toHaveCSS("border-top-left-radius", "16px");
     await expect(page.locator(".dash-card-art").first()).toHaveCSS("border-top-left-radius", "13px");
@@ -49,11 +53,11 @@ test("overview artwork loads and ambient animation respects motion settings", as
   await page.getByRole("button", { name: "Odmítnout", exact: true }).click();
 
   const scene = page.locator(".dash-hero-scene");
-  const atom = scene.locator(".dash-hero-atom");
+  const voxy = scene.locator(".dash-hero-voxy");
   const cat = scene.locator(".dash-hero-cat");
   const skyAnimation = () => page.locator(".dash-night-sky").evaluate(el => getComputedStyle(el, "::before").animationName);
   await expect.poll(skyAnimation).toBe("dash-sky-drift");
-  await expect(atom).toHaveCSS("animation-name", "dash-hero-atom-walk");
+  await expect(voxy).toHaveCSS("animation-name", "dash-hero-voxy-walk");
   await expect(cat).toHaveCSS("animation-name", "dash-hero-cat-walk");
 
   const cards = page.locator(".dash-card-art img");
@@ -65,20 +69,20 @@ test("overview artwork loads and ambient animation respects motion settings", as
     sources.add(await art.getAttribute("src"));
   }
   expect(sources.size).toBe(8);
-  await expect(atom).toHaveCSS("animation-play-state", "paused");
+  await expect(voxy).toHaveCSS("animation-play-state", "paused");
 
   await scene.scrollIntoViewIfNeeded();
-  await expect(atom).toHaveCSS("animation-play-state", "running");
+  await expect(voxy).toHaveCSS("animation-play-state", "running");
   await page.locator(".dash-menu-btn").click();
   await expect(page.locator(".dash-nav-art")).toBeVisible();
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(atom).toHaveCSS("animation-name", "none");
+  await expect(voxy).toHaveCSS("animation-name", "none");
   await expect(cat).toHaveCSS("animation-name", "none");
   await expect.poll(skyAnimation).toBe("none");
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.evaluate(() => { document.documentElement.dataset.motion = "off"; });
-  await expect(atom).toHaveCSS("animation-name", "none");
+  await expect(voxy).toHaveCSS("animation-name", "none");
   await expect.poll(skyAnimation).toBe("none");
 });

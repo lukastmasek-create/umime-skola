@@ -36,6 +36,27 @@
     linear-gradient(180deg, #0d1736 0%, var(--d-bg) 40%, #081024 100%);
   background-size: 220px 220px, 260px 260px, 300px 300px, auto, auto, auto;
 }
+.dash-landscape {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 auto;
+  height: min(100%, max(58rem, 115vw));
+  overflow: clip;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 58%, transparent);
+}
+.dash-landscape img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: .88;
+}
+@media (max-width: 639px) {
+  .dash-landscape img { object-position: 70% top; }
+}
+
 /* Keep the moving sky to one bounded layer behind the static dashboard. */
 .dash-night-sky {
   position: absolute;
@@ -140,6 +161,10 @@
 
 /* ------------------------------------------------------------ main + hero */
 .dash-main { min-width: 0; width: 100%; max-width: 1600px; margin-inline: auto; container: dash-main / inline-size; padding: 20px clamp(12px, 2.4vw, 28px) 40px; display: flex; flex-direction: column; gap: 18px; }
+
+@media (min-width: 1280px) {
+  .dash-main { padding-inline: clamp(32px, 3.2vw, 56px); }
+}
 
 .dash-hero {
   position: relative; isolation: isolate; overflow: hidden; min-height: 236px;

@@ -97,8 +97,8 @@
 }
 
 /* The mascots walk across the foreground while the artwork stays fixed. */
-.dash-hero-atom {
-  animation: dash-hero-atom-walk 13s steps(30, end) infinite;
+.dash-hero-voxy {
+  animation: dash-hero-voxy-walk 13s steps(30, end) infinite;
 }
 .dash-hero-cat {
   animation: dash-hero-cat-walk 13s steps(22, end) infinite;
@@ -111,7 +111,7 @@
 .dash-hero-cat .dash-hero-step {
   animation-name: dash-hero-cat-step;
 }
-@keyframes dash-hero-atom-walk {
+@keyframes dash-hero-voxy-walk {
   0%, 12%, 100% { transform: translateX(0); }
   46%, 60% { transform: translateX(46px); }
   94% { transform: translateX(0); }
