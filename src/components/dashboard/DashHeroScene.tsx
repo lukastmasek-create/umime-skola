@@ -717,9 +717,6 @@ function glowDefs(): Node {
         <stop offset="50%" stopColor="#dff0ff" />
         <stop offset="100%" stopColor="#6aa0ea" />
       </linearGradient>
-      <filter id="dg-soft" x="-2%" y="-2%" width="104%" height="104%">
-        <feGaussianBlur stdDeviation="0.1" />
-      </filter>
       <filter id="dg-fog" x="-20%" y="-60%" width="140%" height="220%">
         <feGaussianBlur stdDeviation="3.2" />
       </filter>
@@ -1066,7 +1063,7 @@ export function DashHeroScene() {
         shapeRendering="geometricPrecision"
         focusable="false"
       >
-        <g filter="url(#dg-soft)">{SCENE}</g>
+        {SCENE}
       </svg>
       <div className="dash-hero-shade" />
     </div>

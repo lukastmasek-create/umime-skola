@@ -10,6 +10,8 @@ import { useEffect, useRef } from "react";
 
 const PX = 2; // jeden logický „pixel“ vrstvy = 2 CSS pixely
 const S = 2; // zadní buffer v dvojnásobném rozlišení (půl-pixelové detaily, méně kostičkovaný vzhled)
+const FRAME_INTERVAL = 1000 / 30 - 1; // Allow for small variations in frame timing.
+const GLOW_SIZE = 40;
 const INK = "#0b1230";
 const SUBJECT = ["#ffc933", "#ff8a6b", "#9fd0ff", "#7cf0d0", "#b49cff", "#ff9fb2"];
 
@@ -48,6 +50,20 @@ function motionOff(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-motion") === "off";
 }
 
+function makeGlow(color: string) {
+  const glow = document.createElement("canvas");
+  glow.width = glow.height = GLOW_SIZE;
+  const ctx = glow.getContext("2d");
+  if (!ctx) return glow;
+  const radius = GLOW_SIZE / 2;
+  const gradient = ctx.createRadialGradient(radius, radius, 0, radius, radius, radius);
+  gradient.addColorStop(0, color);
+  gradient.addColorStop(1, "transparent");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, GLOW_SIZE, GLOW_SIZE);
+  return glow;
+}
+
 export function DashScene() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -56,13 +72,14 @@ export function DashScene() {
     const host = canvas?.parentElement;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !host || !ctx) return;
+    const glows = [makeGlow("rgba(159, 208, 255, .16)"), makeGlow("rgba(255, 201, 51, .16)")];
 
     let W = 0;
     let H = 0;
     let raf = 0;
     let last = 0;
     let t = 0;
-    let visible = true;
+    let visible = false;
     let running = false;
     let narrow = false;
 
@@ -80,6 +97,7 @@ export function DashScene() {
     let coinTimer = 3;
     let emberTimer = 0;
     const mouse = { x: -999, y: -999 };
+    let pointer: { x: number; y: number } | null = null;
 
     const px = (x: number, y: number, w = 1, h = 1) => ctx.fillRect(Math.round(x * 2) / 2, Math.round(y * 2) / 2, w, h);
     // kotvy scény (podíl šířky/výšky banneru) odpovídají DashHeroScene
@@ -128,15 +146,18 @@ export function DashScene() {
     }
 
     function resize() {
-      const r = host!.getBoundingClientRect();
-      narrow = r.width < 640;
-      W = Math.max(1, Math.ceil(r.width / PX));
-      H = Math.max(1, Math.ceil(r.height / PX));
+      const { clientWidth, clientHeight } = canvas!;
+      const width = Math.max(1, Math.ceil(clientWidth / PX));
+      const height = Math.max(1, Math.ceil(clientHeight / PX));
+      if (W === width && H === height) return;
+      narrow = clientWidth < 640;
+      W = width;
+      H = height;
       canvas!.width = W * S;
       canvas!.height = H * S;
       ctx!.setTransform(S, 0, 0, S, 0, 0);
       seed();
-      draw();
+      if (running) draw();
     }
 
     function spawnMote() {
@@ -252,18 +273,13 @@ export function DashScene() {
     function draw() {
       ctx!.clearRect(0, 0, W, H);
 
-      // měkká bokeh světla plující vzhůru (jen vpravo, daleko od textu)
+      // Reuse the glow textures as the lights drift.
       for (let i = 0; i < (narrow ? 3 : 7); i++) {
         const k = (t * 0.02 + i / 7) % 1;
         const bx = W * (0.5 + 0.48 * ((i * 0.37) % 1)) + Math.sin(t * 0.4 + i) * 6;
         const by = H * (1.05 - k * 1.1);
         const rad = 10 + (i % 3) * 5;
-        const gr = ctx!.createRadialGradient(bx, by, 0, bx, by, rad);
-        const col = i % 2 ? "255,201,51" : "159,208,255";
-        gr.addColorStop(0, `rgba(${col},0.16)`);
-        gr.addColorStop(1, `rgba(${col},0)`);
-        ctx!.fillStyle = gr;
-        ctx!.fillRect(bx - rad, by - rad, rad * 2, rad * 2);
+        ctx!.drawImage(glows[i % 2], bx - rad, by - rad, rad * 2, rad * 2);
       }
 
       // hvězdy
@@ -321,16 +337,13 @@ export function DashScene() {
       }
       ctx!.globalAlpha = 1;
 
-      // jiskry z ohně: žlutá → oranžová → červená → tmavý kouř (s měkkou září)
-      ctx!.shadowColor = "#ff9a4a";
-      ctx!.shadowBlur = 6;
+      // jiskry z ohně: žlutá → oranžová → červená → tmavý kouř
       for (const e of embers) {
         const k = e.life / e.max;
         ctx!.globalAlpha = Math.min(1, (1 - k) * 1.6);
         ctx!.fillStyle = k < 0.3 ? "#ffe08b" : k < 0.6 ? "#ff8a6b" : k < 0.85 ? "#e5484d" : "#6b5a7a";
         px(e.x, e.y, k < 0.4 ? 2 : 1, k < 0.4 ? 2 : 1);
       }
-      ctx!.shadowBlur = 0;
       const f = fx.fire();
       ctx!.globalAlpha = 0.12 + Math.sin(t * 9) * 0.04;
       ctx!.fillStyle = "#ffb050";
@@ -350,8 +363,6 @@ export function DashScene() {
       for (const c of coins) drawCoin(c);
 
       // světlušky
-      ctx!.shadowColor = "#e9ff8a";
-      ctx!.shadowBlur = 8;
       for (const fl of flies) {
         const tw = Math.sin(t * fl.tw + fl.ph) * 0.5 + 0.5;
         ctx!.globalAlpha = (0.2 + tw * 0.15) * calm(fl.x);
@@ -361,17 +372,23 @@ export function DashScene() {
         ctx!.fillStyle = tw > 0.7 ? "#ffffff" : "#f6ff9a";
         px(fl.x, fl.y);
       }
-      ctx!.shadowBlur = 0;
       ctx!.globalAlpha = 1;
     }
 
     function frame(now: number) {
-      raf = 0;
       if (!running) return;
-      const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
-      last = now;
-      update(dt);
-      draw();
+      const elapsed = now - last;
+      if (elapsed >= FRAME_INTERVAL) {
+        last = now;
+        if (pointer) {
+          const r = host!.getBoundingClientRect();
+          mouse.x = pointer.x - r.left;
+          mouse.y = pointer.y - r.top;
+          pointer = null;
+        }
+        update(Math.min(0.05, elapsed / 1000));
+        draw();
+      }
       raf = requestAnimationFrame(frame);
     }
     function start() {
@@ -384,6 +401,7 @@ export function DashScene() {
       running = false;
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      onLeave();
     }
     function sync() {
       if (motionOff()) { stop(); ctx!.clearRect(0, 0, W, H); } else start();
@@ -392,14 +410,12 @@ export function DashScene() {
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); else stop(); });
     io.observe(host);
     const ro = new ResizeObserver(resize);
-    ro.observe(host);
+    ro.observe(canvas);
     const onVis = () => (document.hidden ? stop() : start());
     const onMove = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
+      if (running && e.pointerType === "mouse") pointer = { x: e.clientX, y: e.clientY };
     };
-    const onLeave = () => { mouse.x = -999; mouse.y = -999; };
+    const onLeave = () => { pointer = null; mouse.x = -999; mouse.y = -999; };
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mo = new MutationObserver(sync);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });

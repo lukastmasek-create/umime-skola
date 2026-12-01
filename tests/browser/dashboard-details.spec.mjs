@@ -74,12 +74,25 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
         [links.first(), links.first()],
         [page.locator(".dash-rec").first(), page.locator(".dash-rec").first()],
         [page.locator(".dash-nav-link").last(), page.locator(".dash-nav-link").last()],
+        [page.locator(".dash-customize"), page.locator(".dash-customize")],
       ];
+      await expect(page.locator(".dash-nav-link").last()).toHaveCSS("border-top-color", "rgb(83, 106, 140)");
       for (const [target, surface] of surfaces) {
-        await target.hover();
-        await expect(surface).toHaveCSS("translate", "0px -3px");
+        await target.scrollIntoViewIfNeeded();
+        const bounds = await surface.boundingBox();
+        const idle = await surface.evaluate(el => {
+          const { backgroundColor, borderTopColor, boxShadow } = getComputedStyle(el);
+          return { backgroundColor, borderTopColor, boxShadow };
+        });
+        await target.hover({ position: { x: 16, y: 2 } });
+        await expect.poll(() => surface.evaluate(el => {
+          const { backgroundColor, borderTopColor } = getComputedStyle(el);
+          return { backgroundColor, borderTopColor };
+        })).not.toEqual({ backgroundColor: idle.backgroundColor, borderTopColor: idle.borderTopColor });
+        expect(await surface.boundingBox()).toEqual(bounds);
         await page.mouse.down();
-        await expect(surface).toHaveCSS("translate", "0px 1px");
+        await expect(surface).not.toHaveCSS("box-shadow", idle.boxShadow);
+        expect(await surface.boundingBox()).toEqual(bounds);
         await page.mouse.move(0, 0);
         await page.mouse.up();
       }
