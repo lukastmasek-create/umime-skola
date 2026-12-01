@@ -78,4 +78,6 @@ The header underline repeats the logo block face colors in reading order: blue `
 
 ### Primary-school course controls (2026-12-01)
 
-`kurzy/[category]/catalog-controls.css` scopes the primary-school grade and mobile subject filters to `.course-catalog[data-category="zakladni"]`. Use bordered raised controls, readable Onest labels, a gold selected state with `aria-current`, a responsive grade grid, and subject icons/counts on phones. Course-list actions use the same gold accent. Preserve filter URLs, locale prefixes, island navigation and existing course data; respect theme and motion preferences.
+`kurzy/[category]/catalog-controls.css` scopes the primary-school grade and mobile subject filters to `.course-catalog[data-category="zakladni"]`. Use bordered raised controls, readable Onest labels, a gold selected state with `aria-current`, a free-flowing wrapping row of label-sized grade controls, and subject icons/counts on phones. Course-list actions use the same gold accent. Preserve filter URLs, locale prefixes, island navigation and existing course data; respect theme and motion preferences.
+
+Primary-school refinement: avoid a table-like filter grid on both phones and desktop. Keep filter labels at 1rem and allow wrapping without shrinking. Apply stepped pixel corners only to main `.course-paper` cards, with a matching inset surface and subject accent edge; preserve normal rounded filter controls. Course titles/descriptions stay in document flow, and grade badges wrap below titles when space is limited.

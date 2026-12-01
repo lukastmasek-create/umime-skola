@@ -1,19 +1,22 @@
 /* Primary-school controls: readable labels and the site's raised, ink-edged accents. */
+/* Free-flowing filters, with label-sized controls rather than table cells. */
 .course-catalog[data-category="zakladni"] .catalog-grade-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 12px;
-  padding: 18px;
+  padding: 0;
   margin-block: 24px;
-  border: 1px solid var(--border-soft);
-  border-radius: 16px;
-  background: var(--surface);
+  border: 0;
+  background: transparent;
 }
 .course-catalog[data-category="zakladni"] .catalog-filter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  flex: 0 1 auto;
+  max-width: 100%;
   min-width: 0;
   min-height: 48px;
   padding: 11px 14px;
@@ -22,10 +25,11 @@
   background: var(--surface-muted);
   color: var(--foreground);
   box-shadow: inset 0 2px #ffffff0b, 0 3px var(--shadow-ink);
-  font: 700 .9375rem/1.45 var(--font-body), system-ui, sans-serif;
+  font: 700 1rem/1.5 var(--font-body), system-ui, sans-serif;
   text-align: center;
   text-decoration: none;
   white-space: normal;
+  overflow-wrap: anywhere;
   transition: background-color .16s ease, border-color .16s ease, translate .16s ease;
 }
 .course-catalog[data-category="zakladni"] .catalog-filter[aria-current="page"] {
@@ -38,10 +42,10 @@
 .course-catalog[data-category="zakladni"] .catalog-filter[aria-current="page"]:hover { background: #ffda70; }
 .course-catalog[data-category="zakladni"] :is(.catalog-filter, .catalog-more, .catalog-map-reset):focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
 .course-catalog[data-category="zakladni"] .catalog-subject-list { gap: 12px; }
-.course-catalog[data-category="zakladni"] .catalog-subject-list .catalog-filter { flex: 1 1 145px; justify-content: flex-start; }
+.course-catalog[data-category="zakladni"] .catalog-subject-list .catalog-filter { flex: 0 1 auto; max-width: 100%; justify-content: flex-start; }
 .course-catalog[data-category="zakladni"] .catalog-subject-list .catalog-filter > svg { flex: none; }
 .course-catalog[data-category="zakladni"] .catalog-filter-count { margin-left: auto; padding: 2px 6px; border-radius: 5px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: .75rem; font-variant-numeric: tabular-nums; }
-.course-catalog[data-category="zakladni"] :is(.catalog-more, .catalog-map-reset) { min-height: 48px; padding: 12px 20px; border: 2px solid #9c710b; border-radius: 10px !important; background: #ffc933; color: #20192d; font: 700 .9375rem/1.45 var(--font-body), system-ui, sans-serif; }
+.course-catalog[data-category="zakladni"] :is(.catalog-more, .catalog-map-reset) { min-height: 48px; padding: 12px 20px; border: 2px solid #9c710b; border-radius: 10px !important; background: #ffc933; color: #20192d; font: 700 1rem/1.5 var(--font-body), system-ui, sans-serif; }
 .course-catalog[data-category="zakladni"] :is(.catalog-more, .catalog-map-reset):hover { background: #ffda70; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .course-catalog[data-category="zakladni"] .catalog-filter:hover { translate: 0 -2px; }
@@ -50,9 +54,33 @@
 @media (prefers-reduced-motion: reduce) { .course-catalog[data-category="zakladni"] .catalog-filter { transition: none; translate: none; } }
 html[data-motion="off"] .course-catalog[data-category="zakladni"] .catalog-filter { transition: none; translate: none; }
 @media (max-width: 399px) {
-  .course-catalog[data-category="zakladni"] .catalog-grade-list { padding: 12px; gap: 10px; }
+  .course-catalog[data-category="zakladni"] .catalog-grade-list { gap: 10px; }
 }
 
-@media (min-width: 640px) {
-  .course-catalog[data-category="zakladni"] .catalog-grade-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* Stepped corners belong to the main course cards, not the small filters. */
+.course-catalog[data-category="zakladni"] #vyber-kurzu .course-paper {
+  --catalog-cut: polygon(0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px));
+  min-width: 0;
+  padding: 26px 24px 24px;
+  gap: 14px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--catalog-cut);
+  background: var(--course-accent);
+  font-family: var(--font-body), system-ui, sans-serif;
 }
+.course-catalog[data-category="zakladni"] .course-paper::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  clip-path: var(--catalog-cut);
+  background: var(--surface);
+  border-top: 6px solid var(--course-accent);
+}
+.course-catalog[data-category="zakladni"] .course-paper::after { display: none; }
+.course-catalog[data-category="zakladni"] .course-paper > div { flex-wrap: wrap; row-gap: 10px; }
+.course-catalog[data-category="zakladni"] .course-paper h4 { flex: 1 1 180px; min-width: 0; font-size: 1.125rem; line-height: 1.5; overflow-wrap: anywhere; }
+.course-catalog[data-category="zakladni"] .course-paper p { font-size: 1rem; line-height: 1.65; overflow-wrap: anywhere; }
+.course-catalog[data-category="zakladni"] .course-paper > span:last-child { font-size: 1rem; line-height: 1.5; }
+.course-catalog[data-category="zakladni"] .course-paper:focus-visible { background: var(--foreground); }
