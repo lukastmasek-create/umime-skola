@@ -248,7 +248,7 @@
   border: 2px solid var(--d-ink); border-radius: 8px; background: var(--tone); color: #142239;
   font: 800 .95rem/1.2 var(--font-body), sans-serif; box-shadow: inset 0 2px #ffffff40, inset 0 -3px #071b2e26, 0 3px 0 var(--d-ink);
 }
-.dash-card-action svg {±ç\¢é]žÜ+Š×ºò+^šËh²×hºÐk¢G§¦*^ filter: invert(1) brightness(.2); }
+.dash-card-action svg { filter: invert(1) brightness(.2); }
 .dash-card--big .dash-card-art { aspect-ratio: 2.2 / 1; }
 .dash-card--big .dash-card-title { font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-family: var(--font-playful), var(--font-body), sans-serif; text-shadow: 2px 2px 0 #050a1a; }
 .dash-card--big .dash-card-desc { font-size: .95rem; line-height: 1.6; color: var(--d-text); }
