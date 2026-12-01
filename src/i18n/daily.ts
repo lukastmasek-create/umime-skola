@@ -47,7 +47,7 @@ export type DailyText = {
 const cs: DailyText = {
   goal: { title: "Dnešní cíl", progress: "{a} / {b} XP", done: "Cíl splněn!", levels: ["Pohoda", "Pravidelně", "Výzva"], hint: "Vyber si, kolik XP chceš dnes nasbírat." },
   title: "Denní výzvy",
-  nudgeStreak: "Tvoje série {n} dní dnes končí. Stačí jeden krátký test!",
+  nudgeStreak: "Tvoje {n}denní série dnes končí. Stačí jeden krátký test!",
   nudgeOpen: "Pokračovat",
   nudgeDismiss: "Zavřít",
   remindOn: "Zapnout upozornění",
