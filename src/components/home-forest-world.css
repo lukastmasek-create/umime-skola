@@ -181,16 +181,3 @@ body:has(.home-px) .chrome-sky { display: none; }
 body:has(.home-px) .space-page.home-px { background: transparent !important; }
 body:has(.home-px) .world::before,
 body:has(.home-px) .world::after { display: none !important; }
-
-/* Living pixel layer over the hero scene (HomeScene.tsx): decorative, behind the hero content. */
-.home-scene {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  user-select: none;
-  image-rendering: pixelated;
-}
-.gradient-hero > :not(.home-scene) { position: relative; z-index: 1; }
