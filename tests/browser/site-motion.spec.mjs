@@ -14,6 +14,8 @@ test("homepage entrances, pointer hover, and keyboard and touch feedback stay us
 
   const tabs = page.locator(".lobby-tabs").getByRole("tab");
   const challenge = tabs.nth(1);
+  await challenge.scrollIntoViewIfNeeded();
+  await expect(challenge).toBeInViewport({ ratio: 1 });
   await challenge.focus();
   await challenge.press("Enter");
   await expect(challenge).toHaveAttribute("aria-selected", "true");
