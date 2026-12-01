@@ -24,6 +24,17 @@
   min-height: 0;
   background-size: cover;
   background-position: center;
+  margin-bottom: -5vh;
+}
+/* Gentle blend: the top picture fades out and the bottom one fades in over a short overlap. */
+.hp-home-scene:first-child {
+  -webkit-mask-image: linear-gradient(#000 88%, transparent);
+  mask-image: linear-gradient(#000 88%, transparent);
+}
+.hp-home-scene:nth-child(2) {
+  margin-bottom: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 10%);
+  mask-image: linear-gradient(transparent, #000 10%);
 }
 .hp-home-forest-shade {
   position: absolute;
