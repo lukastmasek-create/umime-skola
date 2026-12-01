@@ -1,8 +1,6 @@
-import { SUBJECTS } from "@/lib/taxonomy";
 import { HomeCoinHud } from "@/components/HomeTrans";
 import Link from "next/link";
 import { getLiveText } from "@/i18n/live";
-import { HomeProgress } from "@/components/HomeProgress";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
 import "./home-pixel.css";
 import "./home-motion.css";
@@ -11,25 +9,16 @@ import "@/components/home-forest-world.css";
 import { LazyHomeLobby } from "@/components/HomeLazy";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { HeroTitle } from "@/components/HeroTitle";
-import { HangIcon } from "@/components/HangDecor";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
-import { HeroShowcase } from "@/components/HeroShowcase";
 import { HomeFx } from "@/components/HomeFx";
-import { HomeMarquee } from "@/components/HomeMarquee";
-import { getHomeHeroText } from "@/i18n/home-hero";
-import { getHomeText } from "@/i18n/home";
 import { getHomeAudienceText } from "@/i18n/home-teachers";
-import { getSubjectText } from "@/i18n/subjects";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/i18n/legal";
-import { getHomeExtraText } from "@/i18n/home-extra";
 import { getHomeTransText } from "@/i18n/home-trans";
-
-const TILE_COLORS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -48,11 +37,7 @@ export default async function Home({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
   const badge = dict.home.badge.replace(/^[^\p{L}\p{N}]+/u, "");
-  const h = getHomeText(locale as Locale);
   const a = getHomeAudienceText(locale as Locale);
-  const subjectText = getSubjectText(locale as Locale);
-  const x = getHomeExtraText(locale as Locale);
-  const badgeIcons = ["star", "check", "bulb", "flag"] as const;
   const tt = getHomeTransText(locale as Locale);
 
   // Strukturovaná data (schema.org): vyhledávače i AI modely z nich poznají, co web je a pro koho.
@@ -105,7 +90,7 @@ export default async function Home({
       />
       <HomeFx />
       <HomeCoinHud t={tt} />
-      {/* 1) Vesmír: hrdina a postup */}
+      {/* Hero: heading and primary actions. */}
       <section className="gradient-hero relative isolate overflow-hidden">
           <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-10 pt-12 sm:px-6 sm:pt-16 lg:pb-16 lg:pt-20">
             <div className="flex max-w-3xl flex-col items-center gap-6 text-center lg:max-w-2xl">
@@ -137,38 +122,15 @@ export default async function Home({
                 </Link>
               </p>
             </div>
-            <div className="hero-in-right w-full">
-              <HeroShowcase
-                locale={locale}
-                t={getHomeHeroText(locale as Locale)}
-                subjects={SUBJECTS.map((sj) => ({ slug: sj.slug, color: sj.color, label: subjectText.labels[sj.value] }))}
-              />
-            </div>
           </div>
       </section>
 
       <div id="hrat" className="zone hp-z1 home-anchor">
         <section className="reveal relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6">
-          <ul className="home-badges">
-            {x.badges.map((b, i) => (
-              <li key={b} className="home-badge" style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length] }}>
-                <span className="home-badge-ic" aria-hidden><HangIcon kind={badgeIcons[i]} size={16} /></span>
-                {b}
-              </li>
-            ))}
-          </ul>
-          <HomeProgress locale={locale} registerLabel={dict.home.createAccount} />
-          <div className="mt-4">
-            <DailyQuizTeaser locale={locale} />
-          </div>
+          <DailyQuizTeaser locale={locale} />
         </section>
 
         {/* 1b) Lobby: co dnes zahrajeme */}
-        <HomeMarquee
-          locale={locale}
-          label={h.subjectsTitle}
-          items={SUBJECTS.map((sj) => ({ slug: sj.slug, color: sj.color, label: subjectText.labels[sj.value] }))}
-        />
         <LazyHomeLobby locale={locale} t={getHomeLobbyText(locale)} />
       </div>
     </div>
