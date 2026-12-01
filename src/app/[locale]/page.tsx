@@ -6,6 +6,7 @@ import "./home-pixel.css";
 import "./home-motion.css";
 import "@/components/home-trans-cinematic.css";
 import "@/components/home-forest-world.css";
+import "./home-hero-entry.css";
 import { LazyHomeLobby } from "@/components/HomeLazy";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { HeroTitle } from "@/components/HeroTitle";
@@ -13,12 +14,15 @@ import { getHomeLobbyText } from "@/i18n/home-lobby";
 import { HomeFx } from "@/components/HomeFx";
 import { getHomeAudienceText } from "@/i18n/home-teachers";
 import { getDictionary } from "@/i18n/dictionaries";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale, tr8, type Locale } from "@/i18n/config";
+import { getDashboardText } from "@/i18n/dashboard";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/i18n/legal";
 import { getHomeTransText } from "@/i18n/home-trans";
+
+const OPEN_DASHBOARD = tr8("Otevřít přehled", "Open dashboard", "Übersicht öffnen", "Открыть обзор", "Відкрити огляд", "ダッシュボードを開く", "Abrir mi panel", "Ouvrir mon tableau de bord");
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -39,6 +43,7 @@ export default async function Home({
   const badge = dict.home.badge.replace(/^[^\p{L}\p{N}]+/u, "");
   const a = getHomeAudienceText(locale as Locale);
   const tt = getHomeTransText(locale as Locale);
+  const dashboard = getDashboardText(locale);
 
   // Strukturovaná data (schema.org): vyhledávače i AI modely z nich poznají, co web je a pro koho.
   // Znak „<“ se escapuje, aby JSON nemohl předčasně ukončit <script>.
@@ -98,7 +103,7 @@ export default async function Home({
                 {badge}
               </span>
               <h1
-                className="hero-in neon-h1 text-4xl leading-[1.3] sm:text-5xl lg:text-[3.25rem]"
+                className="home-hero-title hero-in neon-h1 text-4xl leading-[1.3] sm:text-5xl lg:text-[3.25rem]"
                 style={{ ["--d" as string]: "0.18s" }}
               >
                 <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
@@ -122,6 +127,21 @@ export default async function Home({
                 </Link>
               </p>
             </div>
+            <aside className="home-dashboard-entry" aria-labelledby="home-dashboard-title">
+              <span className="home-dashboard-entry-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M3 3h7v7H3zM14 3h7v11h-7zM3 14h7v7H3zM14 18h7v3h-7z" />
+                </svg>
+              </span>
+              <div className="home-dashboard-entry-copy">
+                <h2 id="home-dashboard-title">{dashboard.menuLink}</h2>
+                <p>{dashboard.description}</p>
+              </div>
+              <Link href={`/${locale}/prehled`} className="home-dashboard-entry-link">
+                <span>{OPEN_DASHBOARD[locale]}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </aside>
           </div>
       </section>
 
