@@ -7,13 +7,13 @@ import { Bg3D } from "./Bg3D";
 import { Scene, Kinetic, Letters, Card, Chip, Toast, Bar, Label, useSp } from "./ui";
 
 // Scene design length in "units" (internal animation timeline)
-const D = { hook: 130, pitch: 170, klass: 190, assign: 190, results: 200, kids: 220, live: 190, safe: 150, outro: 170, end1: 110 };
+const D = { hook: 130, pitch: 170, klass: 190, assign: 190, results: 200, kids: 220, live: 190, safe: 150, outro: 170, end1: 170 };
 export type Key = keyof typeof D;
 // Voiceover length per scene (s, after 1.12x speed-up). Scenes are timed to the voice.
 const VO_SEG: Partial<Record<Key, number>> = { hook: 1.07, pitch: 5.45, klass: 4.87, assign: 6.74, results: 5.0, kids: 5.58, live: 5.54, safe: 3.48, outro: 6.13 };
 const OV_F = 14;
 export const LEAD = (k: Key) => (k === "hook" ? 0.3 : 0.45);
-const winFrames = (k: Key) => (k === "hook" ? 96 : k === "end1" ? 105 : Math.round(30 * (LEAD(k) + (VO_SEG[k] ?? 0) + 0.7)));
+const winFrames = (k: Key) => (k === "hook" ? 96 : k === "end1" ? 150 : Math.round(30 * (LEAD(k) + (VO_SEG[k] ?? 0) + 0.7)));
 export const makePlan = (keys: Key[]) => {
   let t = 0;
   const items = keys.map((k) => { const W = winFrames(k); const it = { k, from: t, W, scale: W / D[k] }; t += W - OV_F; return it; });
@@ -208,7 +208,7 @@ const End1 = () => (
   </Center>
 );
 
-const scenes: Record<Key, React.FC> = { hook: Hook, pitch: Pitch, klass: Klass, assign: Assign, results: Results, kids: Kids, live: Live, safe: Safe, outro: Outro, end1: End1 };
+const scenes: Record<Key, React.FC> = { hook: Hook, pitch: Pitch, klass: Klass, assign: Assign, results: Results, kids: Kids, live: Live, safe: Safe, outro: Outro, end1: Outro };
 
 const Promo: React.FC<{ keys: Key[]; vo: string | null }> = ({ keys, vo }) => {
   const frame = rawFrame();
