@@ -244,6 +244,25 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
     };
   }, [open]);
 
+  function toggleMenu() {
+    setOpen(!open);
+    let currentGroup: string | null = null;
+    let longestMatch = 0;
+    // At 1200px and up the primary groups already live in the header.
+    if (!open && !window.matchMedia("(min-width: 1200px)").matches) {
+      for (const group of visibleGroups) {
+        for (const tab of group.items) {
+          const length = tab.href.split(/[?#]/)[0].length;
+          if (length > longestMatch && isActiveTab(pathname, tab)) {
+            currentGroup = group.key;
+            longestMatch = length;
+          }
+        }
+      }
+    }
+    setOpenKey(currentGroup);
+  }
+
   const itemClass = (active: boolean) =>
     `flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 text-sm font-bold ${
       active ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-[var(--border-soft)] bg-[var(--surface-muted)]"
@@ -254,7 +273,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => { setOpen(!open); setOpenKey(null); }}
+        onClick={toggleMenu}
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.closeMenu : t.menu}
