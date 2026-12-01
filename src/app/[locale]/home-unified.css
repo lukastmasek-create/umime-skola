@@ -68,6 +68,7 @@
 .space-page.home-px .home-dashboard-entry p { color: var(--home-muted); }
 .space-page.home-px .home-dashboard-entry-link { border-color: #7085a8; background: #193449; color: var(--home-cream); box-shadow: inset 0 1px #ffffff18, 0 3px #071226; }
 .space-page.home-px .home-dashboard-entry-link:hover { background: #254760; border-color: #8fd0ff; }
+.space-page.home-px .home-dashboard-entry-link > span { flex: 1 1 auto; min-width: 0; }
 /* No empty padded section when the visitor has no personal quiz status. */
 .home-px .home-daily-status:has(.home-daily-card) { padding-block: 0 24px; }
 .home-px .home-daily-card { color: var(--home-text); padding: 24px; }
