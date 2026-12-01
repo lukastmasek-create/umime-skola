@@ -271,6 +271,31 @@
 .dash-card--small .dash-card-body { gap: 8px; }
 .dash-card--small .dash-card-title { line-height: 1.35; }
 
+/* Compact featured cards only for confirmed guests; preserve all shortcuts. */
+.dash-layout--guest .dash-card--big .dash-card-art {
+  aspect-ratio: 2.6 / 1;
+  max-height: 150px;
+}
+.dash-layout--guest .dash-card--big .dash-card-title {
+  font-size: clamp(1.25rem, 1.7vw, 1.4rem);
+}
+.dash-layout--guest .dash-card--big .dash-card-body {
+  padding: 14px;
+  gap: 8px;
+}
+.dash-layout--guest .dash-card--big .dash-sublinks {
+  padding: 0 14px 14px;
+}
+@container (min-width: 40rem) {
+  .dash-layout--guest .dash-card--big .dash-card-art { max-height: 160px; }
+}
+@container (min-width: 72rem) {
+  /* Center featured cards on their own row, each 1.5x a regular card. */
+  .dash-layout--guest .dash-card--big:first-child { grid-column: 4 / span 3; }
+  .dash-layout--guest .dash-card--big:nth-child(2) { grid-column: 7 / span 3; }
+  .dash-layout--guest .dash-card--small:nth-child(3) { grid-column: 1 / span 2; }
+}
+
 /* ------------------------------------------------------------ panels */
 .dash-panel {
   container: dash-panel / inline-size;
