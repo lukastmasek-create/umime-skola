@@ -73,26 +73,30 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
 
   if (streak <= 0) return null;
 
+  const actionClass = "inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
+
   return (
-    <div className="border-b-2 border-[var(--edge)] bg-[var(--accent-yellow)] px-4 py-2 text-[#16132b]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 text-sm font-bold">
-        <span>{fill(t.nudgeStreak, streak)}</span>
-        <Link href={`/${locale}/kurzy/zakladni`} className="underline">
-          {t.nudgeOpen}
-        </Link>
-        {canNotify && !remind && (
-          <button type="button" onClick={enable} className="underline">
-            {t.remindOn}
-          </button>
-        )}
-        {remind && <span className="font-semibold">{t.remindOff}</span>}
+    <div className="streak-nudge shrink-0 border-b border-[#536a8c] bg-[#0c2036] px-3 pt-3 pb-2 text-[#fff2d4] min-[400px]:px-4 sm:px-6">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-start gap-2 text-sm xl:max-w-7xl">
+        <div className="flex flex-wrap items-center gap-x-4 font-semibold">
+          <p className="py-2 font-bold [overflow-wrap:anywhere]">{fill(t.nudgeStreak, streak)}</p>
+          <Link href={`/${locale}/kurzy/zakladni`} className={`${actionClass} text-[#ffd86b]`}>
+            {t.nudgeOpen}
+          </Link>
+          {canNotify && !remind && (
+            <button type="button" onClick={enable} className={actionClass}>
+              {t.remindOn}
+            </button>
+          )}
+          {remind && <span>{t.remindOff}</span>}
+        </div>
         <button
           type="button"
           onClick={() => {
             write(DISMISS_KEY, today());
             setStreak(0);
           }}
-          className="ml-auto"
+          className="grid size-11 place-items-center rounded-md hover:bg-[#153449] focus-visible:outline-2 focus-visible:outline-offset-2"
           aria-label={t.nudgeDismiss}
         >
           ✕

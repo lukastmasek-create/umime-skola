@@ -10,7 +10,7 @@
   --home-cut: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
   color: var(--home-text);
   font-family: var(--font-body), system-ui, sans-serif;
-  padding-bottom: 48px;
+  padding-block: 16px 48px;
 }
 .home-px *, .home-px *::before, .home-px *::after { box-sizing: border-box; }
 /* Two clipped layers draw a real stepped border instead of rounding a rectangular outline. */
@@ -186,7 +186,7 @@ html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transfo
 .home-px .home-destination:focus-visible { --frame-edge: #fff2d4; outline: none; }
 .home-px .home-destination:focus-visible .home-destination-action { outline: 3px solid #fff2d4; outline-offset: 3px; }
 .home-px :is(.home-game-tabs button, [role="tabpanel"]):focus-visible { outline: 3px solid #ffe08b; outline-offset: 4px; }
-.home-px .hp-hud { position: relative; inset: auto; z-index: 1; width: fit-content; margin: 16px 24px 0 auto; padding: 4px 8px 4px 12px; gap: 12px; border: 1px solid var(--home-line); border-radius: 8px; background: #0c2036e8; font: 700 .875rem/1.4 var(--font-body), sans-serif; box-shadow: 0 3px #071226; }
+.home-px .hp-hud { position: relative; inset: auto; z-index: 1; width: fit-content; margin: 0 24px 0 auto; padding: 4px 8px 4px 12px; gap: 12px; border: 1px solid var(--home-line); border-radius: 8px; background: #0c2036e8; font: 700 .875rem/1.4 var(--font-body), sans-serif; box-shadow: 0 3px #071226; }
 .home-px .hp-hud-sound { width: 44px; height: 44px; border-radius: 6px; font-size: 1.125rem; }
 .home-px .hp-hud-sound:focus-visible { outline: 3px solid #ffe08b; outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
