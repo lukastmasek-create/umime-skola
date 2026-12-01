@@ -1,0 +1,49 @@
+import { test, expect } from "@playwright/test";
+
+for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 1280], ["de", 390]]) {
+  test(`homepage actions, art and tabs fit ${locale} at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+    await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
+    await page.goto(`/${locale}`);
+    await expect(page.locator(".home-hero-action--gold")).toHaveAttribute("href", `/${locale}/kurzy/zakladni`);
+    await expect(page.locator(".home-hero-action--violet")).toHaveAttribute("href", `/${locale}/hrat-spolecne`);
+    await expect(page.locator(".home-dashboard-entry-link")).toHaveAttribute("href", `/${locale}/prehled`);
+    await page.locator("#hrat").scrollIntoViewIfNeeded();
+    await page.locator(".home-games").scrollIntoViewIfNeeded();
+    const panel = page.getByRole("tabpanel");
+    await expect(panel.locator("a")).toHaveCount(4);
+    const destinations = new Set();
+    for (const key of ["play", "challenge", "together"]) {
+      await page.locator(`#home-tab-${key}`).click();
+      await expect(page.locator(`#home-tab-${key}`)).toHaveAttribute("aria-selected", "true");
+      await expect(panel).toHaveAttribute("id", `home-panel-${key}`);
+      for (const href of await panel.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")))) destinations.add(href);
+    }
+    expect(destinations.size).toBe(10);
+    // Roving focus and automatic activation work independently of pointer input.
+    await page.locator("#home-tab-play").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#home-tab-challenge")).toBeFocused();
+    await expect(page.locator("#home-panel-challenge")).toBeVisible();
+    await page.keyboard.press("End");
+    await expect(page.locator("#home-tab-together")).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(page.locator("#home-tab-play")).toBeFocused();
+    await expect(page.locator(".home-game-shortcuts a")).toHaveCount(4);
+    for (const img of await panel.locator("img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
+    }
+    // Measure real element edges: the shared page clips horizontal overflow.
+    await page.locator("html").evaluate(el => { el.style.fontSize = "125%"; });
+    const overflow = await page.locator(".home-px a, .home-px button, .home-destination-copy").evaluateAll(elements => elements.filter(el => {
+      if (!el.getClientRects().length) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.left < -1 || rect.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 2;
+    }).map(el => el.textContent));
+    expect(overflow).toEqual([]);
+    await expect(page.locator(".home-destination").first()).toHaveCSS("transition-duration", "0s");
+  });
+}

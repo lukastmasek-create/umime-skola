@@ -38,7 +38,7 @@ export function DailyQuizTeaser({ locale }: { locale: Locale }) {
       : t.teaserWaiting;
 
   return (
-    <div className="card flex flex-wrap items-center gap-4 p-5">
+    <div className="home-daily-card home-main-frame flex flex-wrap items-center gap-4 p-5">
       <span className="home-guest-ic shrink-0" style={{ background: "var(--accent-yellow)", color: "#14132a" }} aria-hidden>
         <Icon name="daily" size={26} />
       </span>
