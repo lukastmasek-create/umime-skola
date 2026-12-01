@@ -42,7 +42,10 @@
 
 /* ---------------------------------------------------------------- hlavička */
 .site-header.chrome-px {
-  background: linear-gradient(#0a0f27 0 34%, #0d1431 34% 68%, #111a3b 68%) !important;
+  background-color: #0d1431 !important;
+  background-image: url("/brand/header-bg-v1.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
   border-bottom: 0 !important;
   box-shadow: 0 3px 0 0 var(--cp-edge), 0 8px 0 0 rgba(4, 6, 18, 0.35) !important;
   transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -53,7 +56,8 @@
   background: var(--cp-stripe); background-size: 280px 3px; opacity: 0.9; pointer-events: none;
 }
 .site-header.chrome-px[data-scrolled] {
-  background: linear-gradient(#080d22 0 34%, #0b122d 34% 68%, #0f1736 68%) !important;
+  background-color: #0b122d !important;
+  background-image: url("/brand/header-bg-v1.webp") !important;
   box-shadow: 0 3px 0 0 var(--cp-edge), 0 12px 26px rgba(3, 5, 16, 0.62) !important;
 }
 .site-header.chrome-px .chrome-sky .hps-stars { opacity: 0.7; }
