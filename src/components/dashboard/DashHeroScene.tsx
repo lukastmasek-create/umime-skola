@@ -2,8 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import "./dash-hero.css";
 
 // Dekorativní pixelová noční krajina pro uvítací banner nástěnky (16bitový styl).
-// Statická geometrie se sestaví jednou při načtení modulu.
-// Levá polovina je klidná a tmavá kvůli nadpisu, který
+// Statická geometrie se sestaví jednou při načtení modulu. Levá polovina je klidná a tmavá kvůli nadpisu, který
 // pokládá jiná komponenta; detaily (hrad, vodopád, oheň, robot, kočka) jsou vpravo.
 
 const W = 320;
@@ -32,6 +31,16 @@ const PAL: Record<string, string> = {
   a: "#e4f3ff",
   S: "#3d4072",
   s: "#272a52",
+  G: "#2e6a5c",
+  g: "#1d4a46",
+  T: "#3a2a20",
+  t: "#6b4a30",
+  V: "#7a5ee6",
+  v: "#4b38a8",
+  E: "#0d0b26",
+  F: "#ff6fa8",
+  U: "#5ab8ff",
+  W: "#ffffff",
 };
 
 type Node = ReactNode;
@@ -105,29 +114,16 @@ const SKY: [number, string][] = [
 ];
 
 function sky(): Node {
-  const bands: Node[] = [];
-  const dithers: Node[] = [];
-  const defs: Node[] = [];
-  SKY.forEach(([y, color], i) => {
-    const next = SKY[i + 1]?.[0] ?? 80;
-    bands.push(rect(`b${i}`, 0, y, W, next - y, color));
-    if (i > 0) {
-      // Šachovnicový přechod na hranici pásů (typický 16bitový dithering).
-      const pid = `dash-hero-dith-${i}`;
-      defs.push(
-        <pattern key={pid} id={pid} width={2} height={2} patternUnits="userSpaceOnUse">
-          <rect x={0} y={0} width={1} height={1} fill={color} />
-          <rect x={1} y={1} width={1} height={1} fill={color} />
-        </pattern>,
-      );
-      dithers.push(rect(`d${i}`, 0, y - 2, W, 2, `url(#${pid})`));
-    }
-  });
+  // Plynulý přechod místo pásů: méně „pixelů“, víc hloubky.
+  const stops = SKY.map(([y, c]) => <stop key={y} offset={`${Math.min(100, (y / 80) * 100)}%`} stopColor={c} />);
   return (
     <g>
-      <defs>{defs}</defs>
-      {bands}
-      {dithers}
+      <defs>
+        <linearGradient id="dash-sky-grad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+          {stops}
+        </linearGradient>
+      </defs>
+      <rect x={0} y={0} width={W} height={82} fill="url(#dash-sky-grad)" />
     </g>
   );
 }
@@ -187,42 +183,6 @@ function moon(): Node {
 }
 
 /* ---------- Hory, kopce, lesy ---------- */
-
-function mountains(): Node {
-  const peaks: [number, number, number][] = [
-    [-10, 50, 0.7],
-    [30, 46, 0.75],
-    [72, 52, 0.6],
-    [118, 44, 0.8],
-    [160, 49, 0.7],
-    [214, 40, 0.75],
-    [262, 47, 0.7],
-    [300, 42, 0.8],
-    [340, 48, 0.7],
-  ];
-  const tops: number[] = [];
-  const lit: boolean[] = [];
-  for (let x = 0; x < W; x++) {
-    let best = 999;
-    let side = false;
-    for (const [px, py, s] of peaks) {
-      const h = Math.round(py + Math.abs(x - px) * s);
-      if (h < best) {
-        best = h;
-        side = x < px;
-      }
-    }
-    tops.push(best);
-    lit.push(side);
-  }
-  const out: Node[] = columns("mt", tops, 0, 76, "#2c2470");
-  // Osvětlená (levá) úbočí a sněhové čepice nejvyšších štítů.
-  tops.forEach((t, x) => {
-    if (lit[x]) out.push(rect(`ml${x}`, x, t, 1, 3, "#4a3aa6"));
-    if (t <= 45) out.push(rect(`ms${x}`, x, t, 1, Math.min(2, 46 - t), "#b7a2ff", { opacity: 0.85 }));
-  });
-  return <g>{out}</g>;
-}
 
 function hills(): Node {
   const peaks: [number, number, number][] = [
@@ -429,16 +389,6 @@ const ROBOT = [
   "..hhh...hhh..",
 ];
 
-const BOOKS = [
-  "..rrrrrrr",
-  ".rCCCCCCr",
-  ".RRRRRRRR",
-  "AaaaaaaaA",
-  "AAAAAAAAA",
-  ".cCCCCCc.",
-  ".SSSSSSS.",
-];
-
 const CAT = [
   "C.....C.....",
   "CC...CC.....",
@@ -453,6 +403,16 @@ const CAT = [
   ".CCCCCCCCc.C",
   ".CCCCCCCCcCC",
   ".cCCc.cCCcc.",
+];
+
+const BOOKS = [
+  "..rrrrrrr",
+  ".rCCCCCCr",
+  ".RRRRRRRR",
+  "AaaaaaaaA",
+  "AAAAAAAAA",
+  ".cCCCCCc.",
+  ".SSSSSSS.",
 ];
 
 const FLAME_A = ["...O...", "...YO..", "..OYY..", "..YyYO.", ".OYyyO.", ".OYyyYO", "OYyCyYO", ".OYYYO."];
@@ -503,19 +463,569 @@ function ground(): Node {
   return <g>{out}</g>;
 }
 
+/* ---------- Další vrstvy detailů ---------- */
+
+/** Polární záře: dvě pomalu se vlnící opony, zleva ztlumené kvůli nadpisu. */
+function aurora(): Node {
+  const cols = ["#3ddc97", "#5ab8ff", "#b49cff"];
+  const layers: Node[] = [];
+  for (let layer = 0; layer < 2; layer++) {
+    const g: Node[] = [];
+    for (let x = 70; x < W; x++) {
+      const fade = Math.min(1, (x - 70) / 130);
+      const yc = 40 + Math.sin(x * 0.045 + layer * 2) * 7 + Math.sin(x * 0.11 + layer) * 2;
+      const hgt = 10 + Math.sin(x * 0.07 + layer) * 3;
+      const col = cols[Math.floor((x + layer * 38) / 58) % 3];
+      for (let k = 0; k < 4; k++) {
+        g.push(rect(`au${layer}-${x}-${k}`, x, Math.round(yc - hgt + (k * hgt) / 2), 1, Math.ceil(hgt / 2), col, { opacity: (0.04 + k * 0.035) * fade }));
+      }
+    }
+    layers.push(<g key={`al${layer}`} className={layer ? "dash-hero-aur2" : "dash-hero-aur1"}>{g}</g>);
+  }
+  return <g>{layers}</g>;
+}
+
+/** Mléčná dráha: šikmý pás drobných hvězd a pár barevných. */
+function milkyWay(): Node {
+  const r = rng(321);
+  const out: Node[] = [];
+  for (let i = 0; i < 150; i++) {
+    const u = r();
+    const x = 70 + u * 230;
+    const y = 26 + u * 28 + (r() - 0.5) * 16;
+    const hue = r();
+    out.push(rect(`mw${i}`, Math.round(x), Math.round(y), 1, 1, hue > 0.9 ? "#ff9fb2" : hue > 0.8 ? "#9fd0ff" : "#c8bfff", { opacity: 0.2 + r() * 0.35 }));
+  }
+  return <g>{out}</g>;
+}
+
+/** Souhvězdí s tečkovanými spojnicemi (hvězdy blikají). */
+function constellations(): Node {
+  const sets: [number, number][][] = [
+    [[108, 34], [118, 40], [129, 37], [139, 44], [144, 53]],
+    [[262, 33], [270, 38], [279, 35], [287, 41]],
+  ];
+  const out: Node[] = [];
+  sets.forEach((pts, si) => {
+    pts.forEach(([x, y], i) => {
+      if (i > 0) {
+        const [px, py] = pts[i - 1];
+        const n = Math.max(Math.abs(x - px), Math.abs(y - py));
+        for (let k = 2; k < n - 1; k += 2) out.push(rect(`cl${si}${i}${k}`, Math.round(px + ((x - px) * k) / n), Math.round(py + ((y - py) * k) / n), 1, 1, "#9fb4ff", { opacity: 0.35 }));
+      }
+    });
+    pts.forEach(([x, y], i) => {
+      out.push(
+        <g key={`cs${si}${i}`} className={["dash-hero-tw1", "dash-hero-tw2", "dash-hero-tw3"][(si + i) % 3]}>
+          <rect x={x - 1} y={y} width={3} height={1} fill="#fff2d4" opacity={0.7} />
+          <rect x={x} y={y - 1} width={1} height={3} fill="#fff2d4" opacity={0.7} />
+          <rect x={x} y={y} width={1} height={1} fill="#ffffff" />
+        </g>,
+      );
+    });
+  });
+  return <g>{out}</g>;
+}
+
+/** Kráter a prstence kolem měsíce. */
+function moonDetail(): Node {
+  const out: Node[] = [];
+  for (let a = 0; a < 40; a++) {
+    const ang = (a / 40) * Math.PI * 2;
+    out.push(rect(`mr${a}`, Math.round(200 + Math.cos(ang) * 15), Math.round(31 + Math.sin(ang) * 15), 1, 1, "#a98bff", { opacity: a % 2 ? 0.14 : 0.28 }));
+    if (a % 2) out.push(rect(`mq${a}`, Math.round(200 + Math.cos(ang) * 19), Math.round(31 + Math.sin(ang) * 19), 1, 1, "#7a5ee6", { opacity: 0.2 }));
+  }
+  out.push(rect("cr1", 198, 29, 2, 1, "#e6c46a"), rect("cr2", 197, 33, 1, 2, "#e6c46a"), rect("cr3", 200, 36, 2, 1, "#e6c46a"));
+  return <g>{out}</g>;
+}
+
+/** Oblaka prosvětlená měsícem, pomalu pluje sem a tam. */
+function clouds(): Node {
+  const defs: [number, number, number, string][] = [
+    [96, 38, 58, "dash-hero-cloud1"],
+    [186, 49, 52, "dash-hero-cloud2"],
+    [250, 36, 44, "dash-hero-cloud1"],
+  ];
+  const out: Node[] = [];
+  defs.forEach(([x0, y0, w, cls], ci) => {
+    const g: Node[] = [];
+    for (let i = 0; i < w; i++) {
+      const h = Math.round(Math.sin((i / w) * Math.PI) * 3 + Math.sin(i * 0.7 + ci) * 0.9);
+      if (h <= 0) continue;
+      g.push(rect(`cd${ci}${i}`, x0 + i, y0 - h, 1, h + 1, "#2a2a78", { opacity: 0.55 }));
+      g.push(rect(`ct${ci}${i}`, x0 + i, y0 - h, 1, 1, "#8070d8", { opacity: 0.5 }));
+    }
+    out.push(<g key={`cld${ci}`} className={cls}>{g}</g>);
+  });
+  return <g>{out}</g>;
+}
+
+/** Vesnice na protější strani údolí: komíny kouří, okna svítí, větrný mlýn se točí. */
+function village(): Node {
+  const out: Node[] = [];
+  const houses: [number, number, number][] = [
+    [132, 8, 6],
+    [141, 7, 5],
+    [149, 9, 7],
+  ];
+  const base = 79;
+  houses.forEach(([x, w, h], i) => {
+    out.push(rect(`vh${i}`, x, base - h, w, h, "#1e1c52"), rect(`vhl${i}`, x, base - h, 1, h, "#2e2a72"));
+    const rows = 3;
+    for (let k = 0; k < rows; k++) out.push(rect(`vr${i}${k}`, x - 1 + k, base - h - rows + k + 1, w + 2 - k * 2, 1, k === 0 ? "#6b52d0" : "#3a2f86"));
+    out.push(rect(`vw${i}`, x + 2, base - h + 2, 1, 2, "#ffc933"), rect(`vd${i}`, x + w - 3, base - 2, 1, 2, "#0d0b26"));
+    if (w > 7) out.push(rect(`vw2${i}`, x + 5, base - h + 2, 1, 2, "#ffe08b"));
+    out.push(rect(`vc${i}`, x + w - 2, base - h - 4, 1, 3, "#33287a"));
+    out.push(<g key={`vs${i}`} className="dash-hero-smoke" style={{ animationDelay: `${-i * 0.9}s` }}>{rect(`vsm${i}`, x + w - 2, base - h - 6, 1, 1, "#b7a2ff", { opacity: 0.6 })}</g>);
+  });
+  // Větrný mlýn: věž a dvě střídané sady lopatek.
+  const mx = 163;
+  out.push(rect("mw0", mx - 2, base - 14, 5, 14, "#2a2668"), rect("mw1", mx - 2, base - 14, 1, 14, "#3a3586"), rect("mw2", mx - 1, base - 16, 3, 2, "#4b38a8"), rect("mwd", mx, base - 3, 1, 3, "#0d0b26"), rect("mwi", mx, base - 9, 1, 2, "#ffc933"));
+  const cx = mx;
+  const cy = base - 16;
+  const blades = (diag: boolean) => {
+    const n: Node[] = [];
+    for (let i = 1; i <= 7; i++) {
+      if (!diag) n.push(rect(`b${i}a`, cx + i, cy, 1, 1, "#cfc6e2"), rect(`b${i}b`, cx - i, cy, 1, 1, "#cfc6e2"), rect(`b${i}c`, cx, cy + i, 1, 1, "#cfc6e2"), rect(`b${i}d`, cx, cy - i, 1, 1, "#cfc6e2"));
+      else n.push(rect(`b${i}a`, cx + i, cy + i, 1, 1, "#cfc6e2"), rect(`b${i}b`, cx - i, cy - i, 1, 1, "#cfc6e2"), rect(`b${i}c`, cx - i, cy + i, 1, 1, "#cfc6e2"), rect(`b${i}d`, cx + i, cy - i, 1, 1, "#cfc6e2"));
+    }
+    return n;
+  };
+  out.push(<g key="mba" className="dash-hero-wfA">{blades(false)}</g>, <g key="mbb" className="dash-hero-wfB">{blades(true)}</g>, rect("mhub", cx, cy, 1, 1, "#ff8a6b"));
+  return <g>{out}</g>;
+}
+
+/** Hrad: cihlová spára, prapory, pochodně, světýlka na cimbuří, druhá věžička a cesta k ohni. */
+function castleDetail(): Node {
+  const out: Node[] = [];
+  // Doplněný podklad kopce až k zemi.
+  out.push(rect("hillfill", 196, 82, 100, 4, "#1a1946"));
+  // Druhá, nižší věžička vlevo.
+  out.push(...tower("lt2", 212, 7, 50, 70), ...roof("l2r", 211, 9, 42, 51), ...windowAt("w9", 214, 56, 2));
+  // Cihly na hradbách.
+  for (let y = 52; y <= 58; y += 3) for (let x = 228 + ((y / 3) % 2) * 2; x < 262; x += 4) out.push(rect(`br${y}-${x}`, x, y, 1, 1, "#3a3586"));
+  // Prapory na zdi.
+  const banner = ["RRR", "RrR", "RRR", "RrR", "rRr", ".r."];
+  out.push(...sprite("bn1", banner, 232, 50), ...sprite("bn2", banner, 253, 50));
+  // Světýlka na cimbuří.
+  const bulbs = ["#ff9fb2", "#7cf0d0", "#ffc933", "#9fd0ff"];
+  for (let x = 229, i = 0; x < 261; x += 4, i++) {
+    out.push(<g key={`bl${i}`} className={["dash-hero-tw1", "dash-hero-tw2", "dash-hero-tw3"][i % 3]}>{rect(`blb${i}`, x, 47, 1, 1, bulbs[i % 4])}</g>);
+  }
+  // Pochodně u brány.
+  [241, 249].forEach((x, i) => {
+    out.push(rect(`tp${i}`, x, 56, 1, 3, "#3a2a20"));
+    out.push(
+      <g key={`tg${i}`} className="dash-hero-glow">
+        <g opacity={0.12}>{blob(`tgb${i}`, x, 55, 5, "#ffc933")}</g>
+      </g>,
+      <g key={`tfa${i}`} className="dash-hero-flameA">{rect(`tfa${i}`, x, 54, 1, 2, "#ffc933")}{rect(`tfaa${i}`, x, 53, 1, 1, "#ff8a6b")}</g>,
+      <g key={`tfb${i}`} className="dash-hero-flameB">{rect(`tfb${i}`, x, 54, 1, 2, "#ffe08b")}{rect(`tfbb${i}`, x + (i ? 1 : -1), 54, 1, 1, "#ff8a6b")}</g>,
+    );
+  });
+  // Cesta od brány dolů k táboru.
+  const path: [number, number, number][] = [[244, 60, 4], [243, 62, 5], [241, 64, 6], [240, 66, 7], [241, 68, 7], [243, 70, 7], [246, 72, 8], [249, 74, 8], [251, 76, 8], [252, 78, 8], [250, 80, 10], [248, 82, 10], [246, 84, 10]];
+  path.forEach(([x, y, w], i) => out.push(rect(`pa${i}`, x, y, w, 2, "#3a3568"), rect(`pah${i}`, x, y, w, 1, "#4a447c"), rect(`pas${i}`, x + w - 1, y + 1, 1, 1, "#26224a")));
+  return <g>{out}</g>;
+}
+
+/** Sova na větvi velkého stromu. */
+const OWL = ["b.bbb.b", "bbbbbbb", "bYYbYYb", "bYKbKYb", ".bbObb.", ".bbbbb.", ".b.b.b."];
+function owl(): Node {
+  return (
+    <g>
+      {sprite("ow", OWL, 291, 38)}
+      <g className="dash-hero-blink">{rect("owb1", 292, 40, 2, 2, "#4a3552")}{rect("owb2", 295, 40, 2, 2, "#4a3552")}</g>
+    </g>
+  );
+}
+
+/** Tábor: stan, dalekohled, knihy na polenu, svítící houby, rákosí a potok z jezírka. */
+const MUSH_U = [".UUU.", "UWUUU", "..a..", "..a.."];
+const MUSH_F = [".FFF.", "FFWFF", "..C..", "..C.."];
+function campDetail(): Node {
+  const out: Node[] = [];
+  // Potok: z jezírka doleva přes popředí, mizí do tmy.
+  const seg: [number, number, number][] = [[160, 86, 17], [144, 88, 18], [126, 90, 20], [106, 92, 22], [84, 94, 24]];
+  seg.forEach(([x, y, w], i) => {
+    const op = 1 - i * 0.14;
+    out.push(rect(`st${i}`, x, y, w, 2, "#2e4c96", { opacity: op }), rect(`stt${i}`, x, y, w, 1, "#4f7fd6", { opacity: op }));
+    out.push(<g key={`stA${i}`} className="dash-hero-wfA">{rect(`stAa${i}`, x + 3, y, 3, 1, "#9fd0ff", { opacity: op })}{rect(`stAb${i}`, x + w - 6, y + 1, 2, 1, "#9fd0ff", { opacity: op })}</g>);
+    out.push(<g key={`stB${i}`} className="dash-hero-wfB">{rect(`stBa${i}`, x + 8, y + 1, 3, 1, "#9fd0ff", { opacity: op })}{rect(`stBb${i}`, x + 1, y, 2, 1, "#9fd0ff", { opacity: op })}</g>);
+  });
+  [[170, 87], [152, 89], [134, 91], [113, 93]].forEach(([x, y], i) => out.push(rect(`sk${i}`, x, y, 3, 2, "#4a4e88"), rect(`sks${i}`, x, y + 1, 3, 1, "#22244c")));
+  // Stan se zářící klopou.
+  out.push(...roof("tent", 203, 20, 72, 86));
+  out.push(rect("tdoor", 211, 79, 4, 7, "#0d0b26"), rect("tdoor2", 212, 79, 2, 7, "#ffcf6a", { opacity: 0.55 }));
+  out.push(rect("tflag", 213, 69, 1, 3, "#cfc6e2"), rect("tflag2", 214, 69, 3, 2, "#ffc933"));
+  out.push(rect("trope1", 201, 84, 3, 1, "#8a7a6a"), rect("trope2", 223, 84, 3, 1, "#8a7a6a"));
+  // Dalekohled mezi stanem a robotem.
+  // Poleno s knihami u ohně.
+  out.push(rect("log", 246, 84, 10, 2, "#3a2a20"), rect("logt", 246, 84, 10, 1, "#6b4a30"));
+  out.push(rect("bk1", 249, 82, 6, 2, "#e5484d"), rect("bk1s", 249, 83, 6, 1, "#a3304a"), rect("bk2", 250, 80, 5, 2, "#4f7fd6"), rect("bk2s", 250, 81, 5, 1, "#2a4a96"), rect("bk3", 249, 78, 5, 2, "#ffc933"), rect("bk3s", 249, 79, 5, 1, "#c9890f"));
+  // Houby a květiny (zářící) u jezírka a stanu.
+  [[166, 82, MUSH_U], [198, 82, MUSH_F], [152, 83, MUSH_F], [229, 84, MUSH_U]].forEach(([x, y, sp], i) => {
+    out.push(<g key={`mg${i}`} className="dash-hero-glow"><g opacity={0.14}>{blob(`mgb${i}`, (x as number) + 2, (y as number) + 1, 5, i % 2 ? "#ff6fa8" : "#5ab8ff", GROUND + 1)}</g></g>);
+    out.push(...sprite(`mu${i}`, sp as string[], x as number, y as number));
+  });
+  // Rákosí a orosené kapradí u jezírka.
+  [168, 171, 196, 199].forEach((x, i) => out.push(rect(`rd${i}`, x, 77 + (i % 2), 1, 8 - (i % 2), "#1d4a46"), rect(`rdt${i}`, x, 76 + (i % 2), 1, 2, "#3a2a20")));
+  return <g>{out}</g>;
+}
+
+/** Popředí: silueta vysoké trávy a zářící květy. */
+function foregroundGrass(): Node {
+  const r = rng(555);
+  const out: Node[] = [];
+  for (let x = 0; x < W; x += 2 + Math.floor(r() * 3)) {
+    const h = 3 + Math.floor(r() * (x > 150 ? 6 : 3));
+    out.push(rect(`fg${x}`, x, H - h, 1, h, "#08101f"), rect(`fgl${x}`, x + 1, H - h + 1, 1, h - 1, "#0d1a30"));
+  }
+  const cols = ["#ff6fa8", "#5ab8ff", "#ffc933", "#b49cff"];
+  for (let i = 0; i < 16; i++) {
+    const x = 120 + Math.floor(r() * 190);
+    const y = H - 6 - Math.floor(r() * 3);
+    out.push(rect(`fs${i}`, x, y + 1, 1, 6, "#10261f"), <g key={`ff${i}`} className={["dash-hero-tw1", "dash-hero-tw2", "dash-hero-tw3"][i % 3]}>{rect(`fh${i}`, x, y, 1, 1, cols[i % 4])}{rect(`fh2${i}`, x - 1, y, 3, 1, cols[i % 4], { opacity: 0.4 })}</g>);
+  }
+  return <g>{out}</g>;
+}
+
+/* ---------- Jemné vrstvy: plynulé záře, mlha, paprsky a polovičně velké detaily ---------- */
+
+function glowDefs(): Node {
+  const g = (id: string, c: string, a: number) => (
+    <radialGradient key={id} id={id}>
+      <stop offset="0%" stopColor={c} stopOpacity={a} />
+      <stop offset="45%" stopColor={c} stopOpacity={a * 0.35} />
+      <stop offset="100%" stopColor={c} stopOpacity={0} />
+    </radialGradient>
+  );
+  return (
+    <defs>
+      {g("dg-gold", "#ffc933", 0.55)}
+      {g("dg-fire", "#ff9a4a", 0.6)}
+      {g("dg-moon", "#b9a6ff", 0.5)}
+      {g("dg-mint", "#7cf0d0", 0.45)}
+      {g("dg-blue", "#7fb4f0", 0.5)}
+      {g("dg-pink", "#ff6fa8", 0.45)}
+      <linearGradient id="dg-ray" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#d8ccff" stopOpacity={0.16} />
+        <stop offset="100%" stopColor="#d8ccff" stopOpacity={0} />
+      </linearGradient>
+      <linearGradient id="dg-water" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stopColor="#4f7fd6" />
+        <stop offset="50%" stopColor="#dff0ff" />
+        <stop offset="100%" stopColor="#6aa0ea" />
+      </linearGradient>
+      <filter id="dg-soft" x="-2%" y="-2%" width="104%" height="104%">
+        <feGaussianBlur stdDeviation="0.1" />
+      </filter>
+      <filter id="dg-fog" x="-20%" y="-60%" width="140%" height="220%">
+        <feGaussianBlur stdDeviation="3.2" />
+      </filter>
+    </defs>
+  );
+}
+
+function glow(id: string, kind: string, cx: number, cy: number, r: number, cls?: string): Node {
+  return <circle key={id} className={cls} cx={cx} cy={cy} r={r} fill={`url(#dg-${kind})`} />;
+}
+
+/** Plynulé záře: měsíc, okna, pochodně, oheň, lucerna, jezírko. */
+function softGlows(): Node {
+  const wins: [number, number][] = [[226, 45], [226, 52], [242, 37], [248, 37], [245, 44], [262, 47], [233, 54], [255, 54], [215, 57]];
+  return (
+    <g>
+      {glow("gm", "moon", 200, 31, 46)}
+      {wins.map(([x, y], i) => glow(`gw${i}`, "gold", x + 1, y + 1, 7, i % 3 ? undefined : "dash-hero-glow"))}
+      {glow("gt1", "fire", 241, 55, 9, "dash-hero-glow")}
+      {glow("gt2", "fire", 249, 55, 9, "dash-hero-glow")}
+      {glow("gf", "fire", 260, 80, 30, "dash-hero-glow")}
+      {glow("gl", "gold", 285, 53, 18, "dash-hero-lantern-glow")}
+      {glow("gp", "blue", 183, 82, 22)}
+      {glow("grb", "mint", 242, 78, 12, "dash-hero-glow")}
+      {glow("gv1", "gold", 135, 74, 8)}
+      {glow("gv2", "gold", 152, 72, 8)}
+    </g>
+  );
+}
+
+/** Paprsky měsíčního světla šikmo přes údolí. */
+function moonRays(): Node {
+  const out: Node[] = [];
+  [[-22, 18], [-10, 10], [4, 12], [18, 14], [34, 20]].forEach(([dx, w], i) => {
+    out.push(<polygon key={`ray${i}`} points={`${200 + dx * 0.15},34 ${200 + dx - w},86 ${200 + dx + w},86`} fill="url(#dg-ray)" opacity={0.55} />);
+  });
+  return <g className="dash-hero-rays">{out}</g>;
+}
+
+/** Mlha mezi vrstvami krajiny (rozostřené elipsy, pomalu plují). */
+function fog(): Node {
+  const rows: [number, number, number, number, string, string][] = [
+    [90, 62, 120, 5, "#6a5acd", "dash-hero-fog1"],
+    [210, 70, 140, 5, "#5a6ad8", "dash-hero-fog2"],
+    [60, 78, 150, 4, "#7a6ad8", "dash-hero-fog2"],
+    [270, 80, 110, 3.5, "#8f7af0", "dash-hero-fog1"],
+  ];
+  return (
+    <g filter="url(#dg-fog)">
+      {rows.map(([cx, cy, rx, ry, c, cls], i) => <ellipse key={`fg${i}`} className={cls} cx={cx} cy={cy} rx={rx} ry={ry} fill={c} opacity={0.11} />)}
+    </g>
+  );
+}
+
+/** Mikrohvězdy v půl-pixelovém rozlišení. */
+function microStars(): Node {
+  const r = rng(808);
+  const out: Node[] = [];
+  for (let i = 0; i < 260; i++) {
+    const x = r() * W;
+    const y = r() * 56;
+    const b = r();
+    out.push(rect(`ms${i}`, Math.round(x * 2) / 2, Math.round(y * 2) / 2, 0.5, 0.5, b > 0.8 ? "#fff2d4" : b > 0.5 ? "#c8d2ff" : "#9a86ff", { opacity: 0.25 + b * 0.5 }));
+  }
+  return <g>{out}</g>;
+}
+
+/** Hory v dvojnásobném rozlišení: neostré hrany, členitý hřeben, osvětlená úbočí a sníh. */
+function mountainsFine(): Node {
+  const peaks: [number, number, number][] = [[-10, 50, 0.7], [30, 46, 0.75], [72, 52, 0.6], [118, 44, 0.8], [160, 49, 0.7], [214, 40, 0.75], [262, 47, 0.7], [300, 42, 0.8], [340, 48, 0.7]];
+  const r = rng(77);
+  const out: Node[] = [];
+  const step = 0.5;
+  let prev = 0;
+  for (let x = 0; x < W; x += step) {
+    let best = 999;
+    let side = false;
+    for (const [px, py, sl] of peaks) {
+      const h = py + Math.abs(x - px) * sl;
+      if (h < best) { best = h; side = x < px; }
+    }
+    prev = prev * 0.6 + (r() - 0.5) * 1.6;
+    const top = Math.round((best + prev) * 2) / 2;
+    out.push(rect(`mf${x}`, x, top, step, 76 - top, "#2a2272"));
+    if (side) out.push(rect(`mfl${x}`, x, top, step, 3.5, "#4a3aa6", { opacity: 0.9 }));
+    else out.push(rect(`mfd${x}`, x, top + 1, step, 5, "#1f1a5c", { opacity: 0.7 }));
+    if (top <= 46) out.push(rect(`mfs${x}`, x, top, step, Math.min(3, 47 - top), "#cfc2ff", { opacity: 0.9 }));
+    // členité žíly v úbočí
+    if (r() > 0.93) out.push(rect(`mfv${x}`, x, top + 4, step, 4 + r() * 6, side ? "#5c4cc0" : "#16134a", { opacity: 0.45 }));
+  }
+  return <g>{out}</g>;
+}
+
+/** Borovice s nepravidelným okrajem v půl-pixelech (jehličí). */
+function treeFringe(id: string, xs: [number, number][], base: number, fill: string, hi: string): Node {
+  const r = rng(id.length * 31 + 9);
+  const out: Node[] = [];
+  xs.forEach(([cx, h], k) => {
+    const top = base - h;
+    for (let i = 0; i < h - 2; i++) {
+      const tier = i % 5;
+      const hw = Math.max(0, Math.floor(i / 3) + (tier === 4 ? 1 : 0) - (tier === 0 && i > 0 ? 1 : 0));
+      if (r() > 0.45) out.push(rect(`${id}fl${k}-${i}`, cx - hw - 0.5, top + i + (r() > 0.5 ? 0.5 : 0), 0.5, 0.5, fill));
+      if (r() > 0.45) out.push(rect(`${id}fr${k}-${i}`, cx + hw + 1, top + i + (r() > 0.5 ? 0.5 : 0), 0.5, 0.5, fill));
+      if (r() > 0.75) out.push(rect(`${id}fh${k}-${i}`, cx - hw + 0.5, top + i, 1, 0.5, hi, { opacity: 0.5 }));
+    }
+  });
+  return <g>{out}</g>;
+}
+
+/** Struktura kamene na hradu: drobné cihly a skvrny v půl-pixelech. */
+function castleStone(): Node {
+  const r = rng(404);
+  const out: Node[] = [];
+  const zones: [number, number, number, number][] = [[228, 50, 34, 10], [222, 40, 9, 20], [238, 31, 14, 29], [258, 42, 9, 18], [212, 50, 7, 20]];
+  zones.forEach(([x0, y0, w, h], zi) => {
+    for (let i = 0; i < w * h * 0.5; i++) {
+      const x = Math.round((x0 + r() * w) * 2) / 2;
+      const y = Math.round((y0 + r() * h) * 2) / 2;
+      const c = r();
+      out.push(rect(`cs${zi}-${i}`, x, y, c > 0.5 ? 1 : 0.5, 0.5, c > 0.66 ? "#4a44a0" : c > 0.33 ? "#1c1950" : "#38337e", { opacity: 0.5 }));
+    }
+    for (let y = y0 + 2; y < y0 + h; y += 3) out.push(rect(`cj${zi}-${y}`, x0, y, w, 0.5, "#1a1748", { opacity: 0.55 }));
+  });
+  return <g>{out}</g>;
+}
+
+/** Listí koruny velkého stromu a zrnitost kmene. */
+function leafDetail(): Node {
+  const r = rng(909);
+  const out: Node[] = [];
+  const crowns: [number, number, number][] = [[306, 20, 14], [287, 28, 10], [319, 32, 11], [296, 38, 8], [313, 42, 8], [282, 36, 6]];
+  for (let i = 0; i < 260; i++) {
+    const [cx, cy, rad] = crowns[i % crowns.length];
+    const a = r() * Math.PI * 2;
+    const d = rad * Math.sqrt(r());
+    const x = Math.round((cx + Math.cos(a) * d) * 2) / 2;
+    const y = Math.round((cy + Math.sin(a) * d) * 2) / 2;
+    const light = y < cy - rad * 0.25;
+    out.push(rect(`lv${i}`, x, y, 1, 0.5, light ? (i % 2 ? "#4a9a82" : "#2f7a6a") : i % 2 ? "#0a2230" : "#123a46", { opacity: 0.8 }));
+  }
+  for (let y = 36; y < 86; y += 1.5) out.push(rect(`bk${y}`, 300 + (r() > 0.5 ? 0.5 : 0), y, 0.5, 1 + r() * 2, "#5a4568", { opacity: 0.6 }));
+  return <g>{out}</g>;
+}
+
+/** Jemná tráva ve dvojnásobném rozlišení podél země. */
+function fineGrass(): Node {
+  const r = rng(1234);
+  const out: Node[] = [];
+  for (let x = 0; x < W; x += 0.5) {
+    if (r() > 0.55) continue;
+    const h = 1 + r() * (x > 150 ? 3.5 : 2);
+    out.push(rect(`fgr${x}`, x, GROUND - h + 1, 0.5, h, r() > 0.5 ? "#2e6a5c" : "#1d4a46", { opacity: 0.9 }));
+  }
+  return <g>{out}</g>;
+}
+
+/* ---------- Třetí vrstva detailů ---------- */
+
+/** Vzdálený hřeben v mlze: plynulý polygon pod ostrými horami. */
+function farRidge(): Node {
+  const pts: string[] = [`0,76`];
+  for (let x = 0; x <= W; x += 4) pts.push(`${x},${(52 + Math.sin(x * 0.035) * 6 + Math.sin(x * 0.09 + 1) * 3).toFixed(1)}`);
+  pts.push(`${W},76`);
+  return <polygon points={pts.join(" ")} fill="#3a3290" opacity={0.42} />;
+}
+
+/** Šindele na střechách hradu a stanu: jemné vodorovné spáry. */
+function shingles(): Node {
+  const out: Node[] = [];
+  const roofs: [number, number, number, number, string][] = [[221, 11, 31, 41, "a"], [236, 18, 20, 32, "b"], [257, 11, 34, 43, "c"], [211, 9, 42, 51, "d"], [203, 20, 72, 86, "e"]];
+  roofs.forEach(([x0, w, apex, base, id]) => {
+    const cx = x0 + w / 2;
+    const rows = base - apex;
+    for (let y = apex + 3; y < base - 1; y += 2) {
+      const hw = ((y - apex + 1) / rows) * (w / 2);
+      out.push(rect(`sh${id}${y}`, cx - hw, y + 0.5, hw * 2, 0.5, "#241a78", { opacity: 0.55 }));
+      for (let x = cx - hw + 1; x < cx + hw - 1; x += 3) out.push(rect(`shj${id}${y}-${x}`, x, y - 1, 0.5, 1.5, "#241a78", { opacity: 0.4 }));
+    }
+  });
+  return <g>{out}</g>;
+}
+
+/** Oblouková okna, vitráž, komín s kouřem a vlající praporek. */
+function castleFinish(): Node {
+  return (
+    <g>
+      {rect("ar1", 241, 35, 2, 1, "#ffe08b")}
+      {rect("ar2", 247, 35, 2, 1, "#ffe08b")}
+      {rect("mu1", 242, 37, 1, 3, "#1a1640")}
+      {rect("mu2", 248, 37, 1, 3, "#1a1640")}
+      {rect("sg1", 244, 43, 2, 1, "#ff6fa8")}
+      {rect("sg2", 244, 44, 2, 1, "#5ab8ff")}
+      {rect("sg3", 244, 45, 2, 1, "#7cf0d0")}
+      {rect("ck", 246, 28, 2, 3, "#33287a")}
+      <g className="dash-hero-smoke">{rect("cks", 246.5, 25, 1, 1, "#b7a2ff", { opacity: 0.7 })}</g>
+      <g className="dash-hero-smoke" style={{ animationDelay: "-1.6s" }}>{rect("cks2", 247, 25, 1, 1, "#b7a2ff", { opacity: 0.5 })}</g>
+      <g className="dash-hero-frame-b-slow">{rect("fw1", 250, 15, 1, 1, "#ff8a6b")}{rect("fw2", 250, 16, 1, 1, "#ff8a6b")}</g>
+      <g className="dash-hero-frame-a-slow">{rect("fw3", 250, 16, 1, 1, "#ff8a6b")}{rect("fw4", 250, 17, 1, 1, "#ff8a6b")}</g>
+    </g>
+  );
+}
+
+const FERN = ["..G.G..", ".GgGgG.", "GgG.GgG", ".G...G."];
+
+/** Vodopád: mokrý lesk, boční praménky, popínavé rostliny na útesu, kapradí a mechem obrostlé balvany. */
+function waterfallDetail(): Node {
+  const r = rng(2024);
+  const out: Node[] = [];
+  out.push(rect("wsh", 181, 48, 4, 33, "url(#dg-water)", { opacity: 0.45 }));
+  [[170, 56, 24], [196, 60, 20], [174, 62, 18]].forEach(([x, y, h], i) => {
+    out.push(rect(`tr${i}`, x, y, 1, h, "#9fd0ff", { opacity: 0.55 }));
+    out.push(<g key={`trb${i}`} className="dash-hero-wfB">{rect(`trbb${i}`, x, y + 3, 1, 3, "#e4f3ff", { opacity: 0.9 })}{rect(`trbc${i}`, x, y + 11, 1, 3, "#e4f3ff", { opacity: 0.9 })}</g>);
+  });
+  for (let i = 0; i < 18; i++) {
+    const x = 165 + Math.floor(r() * 36);
+    if (x > 178 && x < 188) continue;
+    const y = 49 + Math.floor(r() * 3);
+    const len = 3 + Math.floor(r() * 8);
+    out.push(rect(`vn${i}`, x, y, 0.5, len, "#2f6a52"));
+    for (let k = 1; k < len; k += 2) out.push(rect(`vl${i}-${k}`, x + (k % 4 ? 0.5 : -0.5), y + k, 1, 0.5, "#3f8a68"));
+  }
+  out.push(...sprite("fn1", FERN, 163, 79), ...sprite("fn2", FERN, 194, 79), ...sprite("fn3", FERN, 158, 82));
+  [[186, 83, 5], [168, 85, 4], [192, 85, 4]].forEach(([x, y, rad], i) => {
+    out.push(...blob(`bo${i}`, x, y, rad - 1, "#3d4072", GROUND), ...blob(`bm${i}`, x - 1, y - 1, Math.max(1, rad - 3), "#4a4e88", GROUND));
+    out.push(rect(`bms${i}`, x - rad + 1, y - rad + 1, rad, 1, "#2e6a5c"));
+  });
+  // Kruhy na hladině jezírka.
+  out.push(<g key="rp1" className="dash-hero-wfA">{rect("rp1a", 175, 83, 6, 1, "#c8e7ff", { opacity: 0.6 })}{rect("rp1b", 186, 84, 5, 1, "#c8e7ff", { opacity: 0.5 })}</g>);
+  out.push(<g key="rp2" className="dash-hero-wfB">{rect("rp2a", 173, 84, 8, 1, "#c8e7ff", { opacity: 0.4 })}{rect("rp2b", 185, 82, 7, 1, "#c8e7ff", { opacity: 0.55 })}</g>);
+  return <g>{out}</g>;
+}
+
+/** Lucerny podél cesty, plot, rozcestník, můstek přes potok a keře s bobulemi. */
+function pathDetail(): Node {
+  const out: Node[] = [];
+  [[237, 66], [255, 72]].forEach(([x, y], i) => {
+    out.push(rect(`lp${i}`, x, y, 1, 6, "#3a2a20"), rect(`lpt${i}`, x - 1, y - 2, 3, 2, "#ffc933"), rect(`lph${i}`, x - 1, y - 2, 3, 1, "#ffe08b"), rect(`lpc${i}`, x - 1, y - 3, 3, 1, "#3a2a20"));
+  });
+  for (let x = 224; x <= 236; x += 4) out.push(rect(`fp${x}`, x, 70, 1, 4, "#6b4a30"), rect(`fps${x}`, x, 70, 1, 1, "#8a6a4a"));
+  out.push(rect("fr1", 224, 71, 13, 1, "#3a2a20"), rect("fr2", 224, 73, 13, 1, "#3a2a20"));
+  out.push(rect("sp", 200, 76, 1, 10, "#6b4a30"), rect("spa", 198, 77, 6, 2, "#8a6a4a"), rect("spat", 204, 77.5, 1, 1, "#8a6a4a"), rect("spb", 199, 80, 5, 2, "#6b4a30"), rect("spbt", 198, 80.5, 1, 1, "#6b4a30"));
+  out.push(rect("brg", 146, 87, 14, 2, "#6b4a30"), rect("brg2", 146, 87, 14, 1, "#8a6a4a"), rect("bgr", 146, 85, 14, 1, "#3a2a20"));
+  for (let x = 147; x <= 159; x += 4) out.push(rect(`bgp${x}`, x, 85, 1, 4, "#3a2a20"));
+  [[120, 85], [133, 86], [111, 86]].forEach(([x, y], i) => {
+    out.push(...blob(`bu${i}`, x, y, 3, "#14343a", GROUND + 1), ...blob(`bul${i}`, x - 1, y - 1, 2, "#1d4a46", GROUND + 1));
+    out.push(rect(`bb1${i}`, x - 1, y - 1, 1, 1, "#e5484d"), rect(`bb2${i}`, x + 1, y, 1, 1, "#e5484d"));
+  });
+  return <g>{out}</g>;
+}
+
+/** Popředí: pampelišky, spadané lístky a okvětní plátky na zemi. */
+function foregroundExtras(): Node {
+  const r = rng(4242);
+  const out: Node[] = [];
+  for (let i = 0; i < 7; i++) {
+    const x = 110 + Math.floor(r() * 200);
+    const y = H - 9 - Math.floor(r() * 3);
+    out.push(rect(`ds${i}`, x, y, 0.5, 9, "#10261f"), rect(`dh${i}`, x - 1, y, 3, 1, "#c8d0ff", { opacity: 0.55 }), rect(`dh2${i}`, x, y - 1, 1, 3, "#c8d0ff", { opacity: 0.55 }), rect(`dc${i}`, x, y, 1, 1, "#ffffff"));
+    for (let k = 0; k < 6; k++) out.push(rect(`dd${i}${k}`, x + Math.cos(k) * 3, y + Math.sin(k) * 3, 0.5, 0.5, "#e8eaff", { opacity: 0.6 }));
+  }
+  for (let i = 0; i < 40; i++) {
+    const x = 90 + r() * 230;
+    const y = GROUND + 2 + r() * 8;
+    out.push(rect(`lf${i}`, Math.round(x * 2) / 2, Math.round(y * 2) / 2, 1, 0.5, i % 3 ? "#8a4a30" : i % 3 === 1 ? "#ff6fa8" : "#c9890f", { opacity: 0.6 }));
+  }
+  return <g>{out}</g>;
+}
+
 const SCENE: Node = (
   <>
+    {glowDefs()}
     {sky()}
+    {aurora()}
+    {microStars()}
     {stars()}
+    {milkyWay()}
+    {constellations()}
     {moon()}
-    {mountains()}
+    {moonDetail()}
+    {clouds()}
+    {moonRays()}
+    {farRidge()}
+    {mountainsFine()}
     {hills()}
+    {fog()}
     {forest("ft", FAR_TREES, 76, "#141b42")}
+    {treeFringe("ft", FAR_TREES, 76, "#141b42", "#232a66")}
     {castle()}
+    {castleDetail()}
+    {castleStone()}
+    {shingles()}
+    {castleFinish()}
     {waterfall()}
+    {waterfallDetail()}
     {forest("nt", NEAR_TREES, GROUND, "#0b1729")}
+    {treeFringe("nt", NEAR_TREES, GROUND, "#0b1729", "#16304a")}
+    {village()}
     {bigTree()}
+    {leafDetail()}
+    {owl()}
     {ground()}
+    {fineGrass()}
+    {campDetail()}
+    {pathDetail()}
+    {campfire()}
     <g className="dash-hero-voxy">
       {rect("robotShadow", 226, 88, 14, 1, "#071226", { opacity: 0.65 })}
       <g className="dash-hero-step">
@@ -527,7 +1037,9 @@ const SCENE: Node = (
       {rect("catShadow", 284, 93, 10, 1, "#071226", { opacity: 0.65 })}
       <g className="dash-hero-step">{sprite("ct", CAT, 283, 80)}</g>
     </g>
-    {campfire()}
+    {foregroundGrass()}
+    {foregroundExtras()}
+    {softGlows()}
   </>
 );
 
@@ -551,10 +1063,10 @@ export function DashHeroScene() {
         className="dash-hero-svg"
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMaxYMax slice"
-        shapeRendering="crispEdges"
+        shapeRendering="geometricPrecision"
         focusable="false"
       >
-        {SCENE}
+        <g filter="url(#dg-soft)">{SCENE}</g>
       </svg>
       <div className="dash-hero-shade" />
     </div>
