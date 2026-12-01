@@ -26,10 +26,27 @@
 .uh-hero-btn-ico { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
 .uh-home .uh-hero-btn:hover { translate: 0 -3px; box-shadow: inset 0 2px #ffffff55, 0 8px #061329; }
 .uh-home .uh-hero-btn:active { translate: 0 3px; box-shadow: inset 0 2px #ffffff40, 0 2px #061329; }
-.uh-hero-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.uh-home .uh-hero-chip { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 72px; padding: 14px 18px; border: 1px solid #94a8b96b; border-radius: 3px; background: #0e2338ed; color: #fff4e0; font-weight: 700; font-size: .9375rem; line-height: 1.4; text-decoration: none; box-shadow: 0 4px #061326; transition: background .18s, translate .18s; }
-.uh-hero-chip svg { flex: none; }
-.uh-home .uh-hero-chip:hover { background: #21435a; translate: 0 -3px; }
+.uh-hero-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.uh-home .uh-hero-chip {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  min-width: 0; min-height: 100px; padding: 20px 18px;
+  border: 1px solid #688096; border-top: 3px solid var(--shortcut-accent); border-radius: 8px;
+  background: linear-gradient(145deg, #20364e, #101f35);
+  color: #fff4e0; font: 700 1rem/1.5 var(--font-body), system-ui, sans-serif;
+  text-decoration: none; box-shadow: inset 0 1px #ffffff12, 0 4px #061326;
+  transition: background .18s ease, border-color .18s ease, translate .18s ease, box-shadow .18s ease;
+}
+.uh-shortcut-icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px;
+  border: 1px solid color-mix(in srgb, var(--shortcut-accent) 55%, #21324a); border-radius: 8px;
+  background: color-mix(in srgb, var(--shortcut-accent) 14%, #14253c);
+  box-shadow: inset 0 2px #ffffff0a, 0 2px #081626;
+}
+.uh-shortcut-label { flex: 1; min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.uh-shortcut-arrow { flex: none; color: var(--shortcut-accent); }
+.uh-home .uh-hero-chip:hover { background: linear-gradient(145deg, #2a435d, #182f47); border-color: var(--shortcut-accent); translate: 0 -3px; box-shadow: inset 0 1px #ffffff18, 0 7px #061326; }
+.uh-home .uh-hero-chip:active { translate: 0 1px; box-shadow: inset 0 1px #ffffff12, 0 2px #061326; }
+.uh-home .uh-hero-chip:focus-visible { outline: 3px solid var(--shortcut-accent); outline-offset: 4px; }
 .journey-guide { position: relative; align-self: end; justify-self: center; width: 260px; margin-bottom: 18px; text-align: center; }
 .uh-home .journey-mascot { display: block; border: 0; border-radius: 6px; padding: 0; background: none; color: inherit; cursor: pointer; margin: 0 auto; }
 .journey-mascot > svg { width: 250px; height: auto; filter: drop-shadow(0 4px 0 #020d25); }
@@ -51,6 +68,7 @@
 @keyframes journey-tail { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
 @media (max-width: 1023px) {
   .uh-home .uh-hero { min-height: 760px; }
+  .uh-hero-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .uh-hero-content { grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); }
   .journey-guide { width: 180px; }
   .journey-mascot > svg { width: 180px; }
@@ -66,11 +84,19 @@
   .uh-hero-desc { font-size: 1rem; line-height: 1.6; max-width: 28ch; margin-bottom: 24px; }
   .uh-hero-actions { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 420px; }
   .uh-home .uh-hero-btn { min-height: 88px; }
-  .uh-hero-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .uh-home .uh-hero-chip { padding: 14px 10px; min-height: 74px; gap: 8px; font-size: .8125rem; }
-  .uh-hero-chip svg { width: 25px; }
+  .uh-hero-chips { gap: 14px; }
+  .uh-home .uh-hero-chip { flex-direction: column; align-items: flex-start; padding: 18px; min-height: 140px; gap: 14px; }
+  .uh-shortcut-label { flex: none; }
+  .uh-shortcut-arrow { position: absolute; top: 24px; right: 16px; }
   .journey-guide { width: 180px; align-self: flex-end; margin-bottom: 0; margin-top: -6px; }
   .journey-mascot > svg { width: 172px; }
   .journey-guide-label { font-size: .6875rem; padding: 5px 8px; }
   .journey-speech { max-width: 190px; font-size: .8125rem; }
+}
+
+@media (max-width: 359px) {
+  .uh-hero-chips { grid-template-columns: minmax(0, 1fr); }
+  .uh-home .uh-hero-chip { flex-direction: row; align-items: center; min-height: 92px; }
+  .uh-shortcut-label { flex: 1; }
+  .uh-shortcut-arrow { position: static; }
 }

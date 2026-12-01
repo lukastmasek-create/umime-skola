@@ -85,3 +85,7 @@ Primary-school refinement: avoid a table-like filter grid on both phones and des
 ### Homepage primary actions (2026-12-01)
 
 Keep the first two hero actions yellow and purple: warm amber/yellow with dark copy for exploring, rich violet with cream copy for joining. Use subtle raised gradients, visible contrasting borders, Onest labels at 1.0625rem and supporting copy at .875rem. The two desktop actions share equal-width columns, stack below 768px, and grow vertically with translated text. Keep icons from shrinking and allow the copy to wrap without truncation. Preserve destinations and both motion preferences.
+
+### Homepage shortcuts (2026-12-01)
+
+The four hero shortcuts use raised navy panels with a restrained destination-colored top edge, inset pixel-icon tile, readable 1rem Onest label and decorative arrow. Keep them secondary to the yellow/purple primary actions. Use four columns on desktop, two below 1024px, and one below 360px. On phones the icon and label form a vertical stack; short rows return below 360px. Preserve real destinations, translated link names, visible focus states and motion preferences.
