@@ -31,14 +31,11 @@
   clip-path: var(--home-cut);
   background: var(--frame-fill, linear-gradient(145deg, #102940f5, #0c2036f5));
 }
-.space-page.home-px .gradient-hero::before { background: linear-gradient(#07142608, #07142620 80%, transparent); }
 .home-px .home-hero-layout { padding: clamp(32px, 5vw, 72px) 24px 32px; }
 .home-px .home-hero-copy {
   width: min(100%, 56rem);
   gap: 22px;
   padding: clamp(24px, 4vw, 48px);
-  --frame-edge: #657b9b;
-  --frame-fill: linear-gradient(145deg, #102940eb, #0c2036ed);
 }
 .home-px .home-hero-badge {
   padding: 0;
@@ -54,9 +51,7 @@
 .home-px .home-hero-lead { color: var(--home-text); max-width: 38rem; }
 .home-px .home-hero-actions { width: min(100%, 40rem); gap: 16px; }
 .home-px .home-hero-action { border-radius: 8px; min-height: 60px; }
-.home-px .home-hero-action--gold { background: linear-gradient(#ffdf87, #ffc933); border-color: #ffe6a4; color: #211b2c; }
-.home-px .home-hero-action--violet { background: linear-gradient(#6b4fd8, #4a36b8); border-color: #c7b6ff; color: #fff2d4; }
-.home-px .home-hero-note { color: var(--home-muted); font-size: 1rem; }
+.home-px .home-hero-note { color: var(--home-text); font-size: 1rem; }
 /* Personal hub: a bright sky-blue accent, distinct from the gold and violet primary actions. */
 .space-page.home-px .home-dashboard-entry {
   max-width: 56rem;
