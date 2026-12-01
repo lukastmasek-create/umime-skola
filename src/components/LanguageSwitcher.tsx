@@ -119,6 +119,17 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
             >
               <span className="text-base leading-none" aria-hidden>{localeFlags[locale]}</span>
               {localeNames[locale]}
+              {locale === current && (
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  className="ms-auto size-4 shrink-0"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path d="m3 8 3.25 3.25L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
             </Link>
           ))}
         </motion.div>
