@@ -80,36 +80,33 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
       for (const [target, surface] of surfaces) {
         await target.scrollIntoViewIfNeeded();
         const bounds = await surface.boundingBox();
-        const idle = await surface.evaluate(el => {
-          const { backgroundColor, borderRightColor, boxShadow } = getComputedStyle(el);
-          return { backgroundColor, borderRightColor, boxShadow };
-        });
+        const idleShadow = await surface.evaluate(el => getComputedStyle(el).boxShadow);
         await target.hover({ position: { x: 16, y: 2 } });
-        await expect.poll(() => surface.evaluate(el => {
-          const { backgroundColor, borderRightColor } = getComputedStyle(el);
-          return { backgroundColor, borderRightColor };
-        })).not.toEqual({ backgroundColor: idle.backgroundColor, borderRightColor: idle.borderRightColor });
+        await expect(surface).toHaveCSS("box-shadow", /inset.*0px (5px 5px|9px 8px) 0px$/);
+        await expect(surface).not.toHaveCSS("box-shadow", idleShadow);
         expect(await surface.boundingBox()).toEqual(bounds);
         await page.mouse.down();
-        await expect(surface).not.toHaveCSS("box-shadow", idle.boxShadow);
+        await expect(surface).toHaveCSS("box-shadow", /inset.*0px 2px 3px 0px$/);
         expect(await surface.boundingBox()).toEqual(bounds);
         await page.mouse.move(0, 0);
         await page.mouse.up();
       }
       const cardLink = page.locator(".dash-card-link").first();
       const cardArt = cardLink.locator(".dash-card-art");
-      const glint = () => cardArt.evaluate(el => getComputedStyle(el, "::before").animationName);
+      const card = cardLink.locator("..");
       await cardLink.hover();
-      await expect.poll(glint).toBe("dash-card-glint");
-      await expect(cardArt.locator(".dash-card-badge")).toHaveCSS("animation-name", "dash-icon-pop");
+      await expect(card).toHaveCSS("transition-property", /box-shadow/);
+      await expect.poll(() => cardArt.evaluate(el => getComputedStyle(el, "::before").content)).toBe("none");
+      await expect(cardArt.locator("img")).toHaveCSS("scale", "none");
       await page.evaluate(() => { document.documentElement.dataset.motion = "off"; });
-      await expect.poll(glint).toBe("none");
+      await expect(card).toHaveCSS("transition-property", "none");
+      await expect(card).toHaveCSS("box-shadow", /inset.*0px 9px 8px 0px$/);
       await page.evaluate(() => { delete document.documentElement.dataset.motion; });
-      await expect.poll(glint).toBe("dash-card-glint");
+      await expect(card).toHaveCSS("transition-property", /box-shadow/);
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await expect.poll(glint).toBe("none");
-      await weekly.locator("..").locator(".dash-panel-target").hover();
-      await expect(weekly.locator("..")).toHaveCSS("translate", "none");
+      await expect(card).toHaveCSS("transition-property", "none");
+      await expect(card).toHaveCSS("box-shadow", /inset.*0px 9px 8px 0px$/);
+      await page.mouse.move(0, 0);
     }
 
     await page.evaluate(() => { document.documentElement.style.fontSize = "125%"; });
