@@ -98,6 +98,7 @@
 
 /* ------------------------------------------------------------ sidebar */
 .dash-side-nav {
+  --dash-nav-art: url("/home/overview/planet-sidebar.webp");
   position: relative;
   z-index: 5;
   background: linear-gradient(180deg, #111a3b 0, #0e1634 120px, #0b1330 100%);
@@ -130,14 +131,26 @@
 }
 .dash-customize { margin-top: 12px; justify-content: center; font-size: .9375rem; }
 
+@media (max-width: 1023px) {
+  .dash-nav[data-open] {
+    background:
+      linear-gradient(180deg, #0e1634 0%, #0e16344d 100%),
+      var(--dash-nav-art) center bottom / cover no-repeat;
+  }
+}
+
 @media (min-width: 1024px) {
-  .dash { grid-template-columns: 232px minmax(0, 1fr); }
+  .dash { grid-template-columns: clamp(256px, 20vw, 288px) minmax(0, 1fr); }
   .dash-side-nav {
     position: sticky; top: var(--dash-top, 72px); align-self: start;
     height: calc(100vh - var(--dash-top, 72px)); overflow-y: auto; overscroll-behavior: contain;
     border-bottom: 0; border-right: 2px solid var(--d-line-soft);
     box-shadow: 4px 0 0 #050a1a66;
-    padding: 18px 12px 18px;
+    padding: 18px 16px;
+    background:
+      linear-gradient(180deg, #111a3b80 0%, #111a3b26 70%, transparent 100%),
+      var(--dash-nav-art) center bottom / cover no-repeat,
+      #15132b;
     display: flex; flex-direction: column;
     scrollbar-width: thin;
   }
