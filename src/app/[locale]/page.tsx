@@ -15,6 +15,7 @@ import { HangIcon } from "@/components/HangDecor";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { HomeFx } from "@/components/HomeFx";
+import { HomeScene } from "@/components/HomeScene";
 import { HomeMarquee } from "@/components/HomeMarquee";
 import { getHomeHeroText } from "@/i18n/home-hero";
 import { getHomeText } from "@/i18n/home";
@@ -107,6 +108,7 @@ export default async function Home({
       <HomeCoinHud t={tt} />
       {/* 1) Vesmír: hrdina a postup */}
       <section className="gradient-hero relative isolate overflow-hidden">
+          <HomeScene />
           <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-10 pt-12 sm:px-6 sm:pt-16 lg:pb-16 lg:pt-20">
             <div className="flex max-w-3xl flex-col items-center gap-6 text-center lg:max-w-2xl">
               <span style={{ ["--d" as string]: "0.05s" }} className="hero-in rounded-md border-2 border-[var(--edge)] bg-[var(--surface)]/80 px-2.5 py-1 text-xs font-bold uppercase tracking-widest shadow-[0_0_18px_rgba(124,108,255,0.45)]">
