@@ -134,9 +134,8 @@ export function DashboardView({
 
   return (
     <div className="dash">
-      <picture className="dash-landscape" aria-hidden="true">
+      <picture className="dash-landscape">
         <source media="(max-width: 639px)" srcSet="/home/overview/night-village/landscape-mobile.webp" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/home/overview/night-village/landscape.webp" alt="" width={960} height={1440} decoding="async" />
       </picture>
       <div className="dash-night-sky" aria-hidden="true" />
