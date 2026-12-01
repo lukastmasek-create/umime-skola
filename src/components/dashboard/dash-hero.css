@@ -96,6 +96,52 @@
   55% { opacity: 1; }
 }
 
+/* The mascots walk across the foreground while the artwork stays fixed. */
+.dash-hero-atom {
+  animation: dash-hero-atom-walk 13s steps(30, end) infinite;
+}
+.dash-hero-cat {
+  animation: dash-hero-cat-walk 13s steps(22, end) infinite;
+}
+.dash-hero-step {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dash-hero-step 13s steps(1, end) infinite;
+}
+.dash-hero-cat .dash-hero-step {
+  animation-name: dash-hero-cat-step;
+}
+@keyframes dash-hero-atom-walk {
+  0%, 12%, 100% { transform: translateX(0); }
+  46%, 60% { transform: translateX(46px); }
+  94% { transform: translateX(0); }
+}
+@keyframes dash-hero-cat-walk {
+  0%, 22%, 100% { transform: translateX(0); }
+  48%, 69% { transform: translateX(-36px); }
+  96% { transform: translateX(0); }
+}
+@keyframes dash-hero-step {
+  0%, 12%, 23%, 34%, 46%, 60%, 71%, 82%, 94%, 100% { transform: translateY(0); }
+  17%, 28%, 39%, 65%, 76%, 87% { transform: translateY(-1px); }
+}
+@keyframes dash-hero-cat-step {
+  0%, 22%, 32%, 42%, 48%, 100% { transform: none; }
+  27%, 37%, 45% { transform: translateY(-1px); }
+  64%, 75%, 85%, 96% { transform: scaleX(-1); }
+  70%, 80%, 90% { transform: translateY(-1px) scaleX(-1); }
+}
+.dash-hero-scene[data-offscreen] * {
+  animation-play-state: paused;
+}
+
+@media (max-width: 639px) {
+  .dash-hero-svg { height: 140px; }
+  .dash-hero-shade {
+    background: linear-gradient(180deg, transparent 122px, #081b2e 148px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dash-hero-scene * {
     animation: none !important;

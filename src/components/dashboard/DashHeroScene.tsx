@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import "./dash-hero.css";
 
 // Dekorativní pixelová noční krajina pro uvítací banner nástěnky (16bitový styl).
-// Bez textu a bez hooků: celá scéna se sestaví jednou při načtení modulu a funguje
-// na serveru i na klientovi. Levá polovina je klidná a tmavá kvůli nadpisu, který
+// Statická geometrie se sestaví jednou při načtení modulu.
+// Levá polovina je klidná a tmavá kvůli nadpisu, který
 // pokládá jiná komponenta; detaily (hrad, vodopád, oheň, robot, kočka) jsou vpravo.
 
 const W = 320;
@@ -429,6 +429,16 @@ const ROBOT = [
   "..hhh...hhh..",
 ];
 
+const BOOKS = [
+  "..rrrrrrr",
+  ".rCCCCCCr",
+  ".RRRRRRRR",
+  "AaaaaaaaA",
+  "AAAAAAAAA",
+  ".cCCCCCc.",
+  ".SSSSSSS.",
+];
+
 const CAT = [
   "C.....C.....",
   "CC...CC.....",
@@ -506,15 +516,37 @@ const SCENE: Node = (
     {forest("nt", NEAR_TREES, GROUND, "#0b1729")}
     {bigTree()}
     {ground()}
+    <g className="dash-hero-atom">
+      {rect("robotShadow", 226, 88, 14, 1, "#071226", { opacity: 0.65 })}
+      <g className="dash-hero-step">
+        {sprite("rb", ROBOT, 225, 75)}
+        {sprite("bk", BOOKS, 234, 80)}
+      </g>
+    </g>
+    <g className="dash-hero-cat">
+      {rect("catShadow", 284, 93, 10, 1, "#071226", { opacity: 0.65 })}
+      <g className="dash-hero-step">{sprite("ct", CAT, 283, 80)}</g>
+    </g>
     {campfire()}
-    <g>{sprite("rb", ROBOT, 236, 73)}</g>
-    <g>{sprite("ct", CAT, 268, 73)}</g>
   </>
 );
 
-export function DashHeroScene({ className }: { className?: string }) {
+export function DashHeroScene() {
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      scene.toggleAttribute("data-offscreen", !entry.isIntersecting);
+    });
+    observer.observe(scene);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className={"dash-hero-scene " + (className ?? "")} aria-hidden>
+    <div ref={sceneRef} className="dash-hero-scene" aria-hidden>
       <svg
         className="dash-hero-svg"
         viewBox={`0 0 ${W} ${H}`}
