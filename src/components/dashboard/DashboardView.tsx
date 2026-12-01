@@ -36,14 +36,14 @@ type Extra = {
 type Load<T> = "loading" | "error" | T;
 
 const DASHBOARD_ART = {
-  courses: "/dashboard/night-village/courses.webp",
-  games: "/dashboard/night-village/games.webp",
-  boards: "/dashboard/night-village/boards.webp",
-  pets: "/dashboard/night-village/pets.webp",
-  inventory: "/dashboard/night-village/inventory.webp",
-  achievements: "/dashboard/night-village/achievements.webp",
-  friends: "/dashboard/night-village/friends.webp",
-  shop: "/dashboard/night-village/shop.webp",
+  courses: "/home/overview/night-village/courses.webp",
+  games: "/home/overview/night-village/games.webp",
+  boards: "/home/overview/night-village/boards.webp",
+  pets: "/home/overview/night-village/pets.webp",
+  inventory: "/home/overview/night-village/inventory.webp",
+  achievements: "/home/overview/night-village/achievements.webp",
+  friends: "/home/overview/night-village/friends.webp",
+  shop: "/home/overview/night-village/shop.webp",
 };
 
 const nf = (locale: Locale, n: number) => new Intl.NumberFormat(locale).format(n);
