@@ -1,51 +1,35 @@
+import { SUBJECTS } from "@/lib/taxonomy";
+import { HomeCoinHud } from "@/components/HomeTrans";
 import Link from "next/link";
-import { CATEGORIES, SUBJECTS } from "@/lib/taxonomy";
-import { Icon } from "@/components/Icon";
 import { getLiveText } from "@/i18n/live";
 import { HomeProgress } from "@/components/HomeProgress";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
-import { TeacherCta } from "@/components/TeacherCta";
-import { Wave } from "@/components/SpaceDecor";
-import { PixelIcon } from "@/components/HomePixelArt";
 import "./home-pixel.css";
 import "./home-motion.css";
 import "@/components/home-trans-cinematic.css";
 import "@/components/home-forest-world.css";
-import { HomeCountUp } from "@/components/HomeCountUp";
-import { FaqItem } from "@/components/FaqItem";
-import { LazyHomeLobby, LazySubjectGlobe, LazyTownLife } from "@/components/HomeLazy";
+import { LazyHomeLobby } from "@/components/HomeLazy";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { HeroTitle } from "@/components/HeroTitle";
-import { TearCard } from "@/components/TearCard";
-import { PcardArt, PcardRing, PcardTape } from "@/components/PcardArt";
 import { HangIcon } from "@/components/HangDecor";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
-import { ResultsPreview } from "@/components/ResultsPreview";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { HomeFx } from "@/components/HomeFx";
 import { HomeMarquee } from "@/components/HomeMarquee";
 import { getHomeHeroText } from "@/i18n/home-hero";
 import { getHomeText } from "@/i18n/home";
-import { getHomeSubjectsHint } from "@/i18n/home-intro";
 import { getHomeAudienceText } from "@/i18n/home-teachers";
-import { getAudiencePagesText } from "@/i18n/audience";
 import { getSubjectText } from "@/i18n/subjects";
-import { ProHomeStrip } from "@/components/pro/ProHomeStrip";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/i18n/legal";
-import { locales } from "@/i18n/config";
 import { getHomeExtraText } from "@/i18n/home-extra";
-import { HomeSectionNav } from "@/components/HomeSectionNav";
-import { HomeTrans, HomeCoinHud } from "@/components/HomeTrans";
 import { getHomeTransText } from "@/i18n/home-trans";
 
 const TILE_COLORS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
-// Sekce „Jak to funguje“ je archivovaná (skrytá). Pro návrat stačí přepnout na true.
-const SHOW_HOW_IT_WORKS = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -66,28 +50,10 @@ export default async function Home({
   const badge = dict.home.badge.replace(/^[^\p{L}\p{N}]+/u, "");
   const h = getHomeText(locale as Locale);
   const a = getHomeAudienceText(locale as Locale);
-  const audience = getAudiencePagesText(locale as Locale);
-  const sample = [{ who: "A. K.", pct: 100 }, { who: "T. N.", pct: 100 }, { who: "E. P.", pct: 60 }, { who: "J. S.", pct: 20 }];
   const subjectText = getSubjectText(locale as Locale);
-  const heading = { fontFamily: "var(--font-heading)" };
   const x = getHomeExtraText(locale as Locale);
-  const navItems = [
-    { id: "hrat", label: x.nav.play },
-    { id: "predmety", label: x.nav.subjects },
-    { id: "stupne", label: x.nav.sections },
-    { id: "pro-ucitele", label: x.nav.teachers },
-    { id: "o-nas", label: x.nav.about },
-    { id: "otazky", label: x.nav.faq },
-  ];
-  const stats = [
-    { n: SUBJECTS.length, label: x.stats.subjects, ac: TILE_COLORS[0] },
-    { n: 5, label: x.stats.levels, ac: TILE_COLORS[1] },
-    { n: locales.length, label: x.stats.languages, ac: TILE_COLORS[2] },
-    { n: 0, label: x.stats.ads, ac: TILE_COLORS[3] },
-  ];
   const badgeIcons = ["star", "check", "bulb", "flag"] as const;
   const tt = getHomeTransText(locale as Locale);
-  const ticker = [...stats.map((st) => `${st.n} ${st.label}`), ...x.badges];
 
   // Strukturovaná data (schema.org): vyhledávače i AI modely z nich poznají, co web je a pro koho.
   // Znak „<“ se escapuje, aby JSON nemohl předčasně ukončit <script>.
@@ -181,8 +147,6 @@ export default async function Home({
           </div>
       </section>
 
-      <HomeSectionNav label={x.nav.label} items={navItems} />
-
       <div id="hrat" className="zone hp-z1 home-anchor">
         <section className="reveal relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6">
           <ul className="home-badges">
@@ -207,237 +171,6 @@ export default async function Home({
         />
         <LazyHomeLobby locale={locale} t={getHomeLobbyText(locale)} />
       </div>
-
-      <HomeTrans level={2} total={5} fill="#1b2558" label={x.nav.subjects} icons={[]} critters={[{ kind: "cat", dur: 40, delay: -6 }, { kind: "frog", dur: 52, delay: -20, left: true }, { kind: "chick", dur: 61, delay: -35 }]} scenery={[{ kind: "lamp", x: 60 }, { kind: "sign", x: 300 }, { kind: "crystal", x: 420 }]} stat={stats[0]} ticker={ticker} t={tt} />
-
-      {/* 2) Předměty: hory pod hvězdami */}
-      <section id="predmety" className="zone zone-globe hp-z2 home-anchor">
-        <div className="lobby-panel lobby-panel-wide relative z-10">
-          <div className="reveal mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <div className="hp-head">
-                <PixelIcon kind="globe" />
-                <h2 className="home-h2 text-2xl font-bold tracking-tight sm:text-3xl" style={heading}>
-                  {h.subjectsTitle}
-                </h2>
-              </div>
-              <p className="mt-1 max-w-xl text-sm text-[var(--muted)]">{getHomeSubjectsHint(locale, SUBJECTS.length)}</p>
-            </div>
-            <Link
-              href={`/${locale}/kurzy/zakladni`}
-              className="text-sm font-bold text-[var(--accent-green)] hover:underline"
-            >
-              {h.allCourses} →
-            </Link>
-          </div>
-          <div className="relative">
-          <LazySubjectGlobe
-            locale={locale as Locale}
-            subjects={SUBJECTS.map((subject) => ({
-              slug: subject.slug,
-              value: subject.value,
-              label: subjectText.labels[subject.value],
-              color: subject.color,
-            }))}
-          />
-          </div>
-          <ProHomeStrip locale={locale as Locale} />
-        </div>
-      </section>
-
-      {/* 4) Hory: jak to funguje */}
-      {SHOW_HOW_IT_WORKS && (
-        <section className="zone zone-peak">
-          <span className="px-stars" aria-hidden />
-          <Wave fill="#071427" />
-          <div className="relative z-10 pb-16 pt-16 sm:pb-32 sm:pt-24">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <h2 className="reveal mb-6 text-2xl font-bold tracking-tight sm:mb-8 sm:text-3xl" style={heading}>
-                {h.stepsTitle}
-              </h2>
-            </div>
-            {/* scéna jde přes celou sekci (až 1680 px), na telefonu od kraje ke kraji */}
-            <div className="mx-auto w-full max-w-[1680px] px-2 sm:px-4 lg:px-6">
-              <LazyTownLife steps={h.steps} locale={locale} />
-            </div>
-          </div>
-        </section>
-      )}
-
-      <HomeTrans level={3} total={5} fill="#241f58" label={x.nav.sections} icons={["pulse", "star", "search", "bolt"]} critters={[{ kind: "slime", dur: 60, delay: -14 }, { kind: "owl", dur: 48, delay: -30, left: true }]} scenery={[{ kind: "chest", x: 120 }, { kind: "lamp", x: 380 }]} stat={stats[1]} ticker={ticker} t={tt} />
-
-      {/* 5) Zpět do vesmíru: kategorie */}
-      <section id="stupne" className="zone hp-z3 home-anchor">
-        <div className="lobby-panel relative z-10">
-          <div className="reveal hp-head hp-head-center mb-7">
-            <PixelIcon kind="stairs" />
-            <h2 className="home-h2 home-h2-center text-center text-3xl font-bold tracking-tight sm:text-4xl" style={heading}>
-              {dict.home.pickSection}
-            </h2>
-            <PixelIcon kind="stairs" className="hp-ico-flip" />
-          </div>
-          <div className="pcard-pile pcard-row">
-            {CATEGORIES.map((cat, i) => (
-              <TearCard key={cat.slug} href={`/${locale}/kurzy/${cat.slug}`} className="reveal reveal-stagger pcard" stagger={i % 2} accent={TILE_COLORS[i % TILE_COLORS.length]}>
-                <span className="pcard-in">
-                  <PcardArt slug={cat.slug} />
-                  <span className="pcard-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                  <span className="pcard-iconwrap">
-                    <PcardRing />
-                    <Icon name={cat.slug} size={92} className="pcard-icon" />
-                  </span>
-                  <h3 className="pcard-title">{dict.categories[cat.slug].label}</h3>
-                  <p className="pcard-text">{dict.categories[cat.slug].description}</p>
-                  <span className="pcard-go" aria-hidden>→</span>
-                </span>
-                <PcardTape />
-              </TearCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <HomeTrans level={4} total={5} fill="#11223f" label={x.nav.teachers} icons={["flag", "check", "pulse", "bulb"]} critters={[{ kind: "dog", dur: 44, delay: -30 }, { kind: "robot", dur: 58, delay: -4, left: true }]} scenery={[{ kind: "sign", x: 40 }, { kind: "crystal", x: 250 }, { kind: "lamp", x: 440 }]} stat={stats[2]} ticker={ticker} t={tt} />
-
-      {/* 6) Pro učitele */}
-      <section id="pro-ucitele" className="zone hp-z4 home-anchor">
-        <div className="lobby-panel relative z-10">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-            <div>
-              <p className="reveal mb-2 text-xs font-bold uppercase tracking-widest text-[var(--accent-green)]">{a.teachers.eyebrow}</p>
-              <div className="reveal hp-head mb-4">
-                <PixelIcon kind="board" />
-                <h2 className="home-h2 text-2xl font-bold tracking-tight sm:text-3xl" style={heading}>
-                  {a.teachers.title}
-                </h2>
-              </div>
-              <p className="reveal mb-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{a.teachers.lead}</p>
-              <ul className="gcard-cycle grid gap-3 sm:grid-cols-2">
-                {a.teachers.points.map((point, i) => (
-                  <li key={point.title} className="reveal reveal-stagger gcard gcard-hover home-tpoint p-4" style={{ ["--i" as string]: i % 2 }}>
-                    <span className="home-tpoint-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="gcard-title mb-1">{point.title}</h3>
-                    <p className="text-sm leading-relaxed text-[var(--muted)]">{point.text}</p>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex flex-col items-start gap-2">
-                <TeacherCta locale={locale as Locale} className="btn-bouncy btn-cta btn-primary btn-lg">
-                  {a.teachers.cta}
-                </TeacherCta>
-                <p className="text-sm text-[var(--muted)]">{a.teachers.ctaHint}</p>
-                <Link href={`/${locale}/ucitele`} className="text-sm font-bold text-[var(--accent-green)] hover:underline">
-                  {audience.teachers.homeLink}
-                </Link>
-              </div>
-            </div>
-            {/* Ilustrační ukázka přehledu výsledků (není to živá data) */}
-            <ResultsPreview
-              className="reveal"
-              title={a.teachers.previewTitle}
-              due={a.teachers.previewDue}
-              badge={a.teachers.previewSample}
-              doneLabel={a.teachers.previewDone}
-              rows={sample}
-            />
-          </div>
-        </div>
-      </section>
-
-      <HomeTrans level={5} total={5} fill="#182046" label={x.nav.about} icons={["pulse", "star", "bolt", "check", "flag"]} critters={[{ kind: "owl", dur: 50, delay: -22, left: true }, { kind: "dog", dur: 66, delay: -41 }, { kind: "frog", dur: 55, delay: -10 }]} scenery={[{ kind: "chest", x: 200 }, { kind: "lamp", x: 90 }]} stat={stats[3]} ticker={ticker} t={tt} />
-
-      {/* 7) O nás */}
-      <section id="o-nas" className="zone hp-z5 home-anchor">
-        <div className="lobby-panel relative z-10">
-          <div className="about-top">
-            <div className="reveal">
-              <div className="hp-head about-head">
-                <PixelIcon kind="heart" size={52} />
-                <h2 className="about-title home-h2" style={heading}>{h.about.title}</h2>
-              </div>
-              <p className="about-lead">{h.about.lead}</p>
-            </div>
-            <aside className="about-note reveal" style={{ ["--ac" as string]: TILE_COLORS[0] }}>
-              <PcardTape />
-              <span className="about-note-ic"><HangIcon kind="flag" size={22} /></span>
-              <h3 style={heading}>{h.about.why.title}</h3>
-              <p>{h.about.why.text}</p>
-            </aside>
-          </div>
-
-          <ul className="home-stats reveal">
-            {stats.map((st, i) => (
-              <li key={st.label} className="home-stat" style={{ ["--ac" as string]: st.ac, ["--i" as string]: i }}>
-                <HomeCountUp value={st.n} delay={i * 120} className="home-stat-n" />
-                <span className="home-stat-l">{st.label}</span>
-              </li>
-            ))}
-          </ul>
-
-          <ol className="about-points">
-            {h.about.points.map((point, i) => (
-              <li key={point.title} className="about-point reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length], ["--i" as string]: i }}>
-                <span className="about-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <span className="about-pic"><HangIcon kind={(["bulb", "bolt", "star"] as const)[i % 3]} size={22} /></span>
-                <h3 style={heading}>{point.title}</h3>
-                <p>{point.text}</p>
-              </li>
-            ))}
-            <li className="about-point reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[3], ["--i" as string]: 3 }}>
-              <span className="about-num" aria-hidden>{String(h.about.points.length + 1).padStart(2, "0")}</span>
-              <span className="about-pic"><HangIcon kind="search" size={22} /></span>
-              <h3 style={heading}>{h.about.problem.title}</h3>
-              <p>{h.about.problem.text}</p>
-            </li>
-          </ol>
-
-          <h3 className="about-team-title reveal" style={heading}>{h.about.teamTitle}</h3>
-          <ul className="about-team">
-            {h.about.team.map((member, i) => (
-              <li key={member.name} className="about-person reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length], ["--i" as string]: i % 4 }}>
-                <span className="about-avatar" aria-hidden>
-                  {member.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
-                </span>
-                <h4 style={heading}>{member.name}</h4>
-                <span className="about-role">{member.role}</span>
-                <p>{member.bio}</p>
-              </li>
-            ))}
-          </ul>
-
-          <div className="about-contact reveal">
-            <span className="about-pic"><HangIcon kind="pulse" size={22} /></span>
-            <div className="about-contact-txt">
-              <a href={`mailto:${h.about.email}`}>{h.about.email}</a>
-            </div>
-            <Link href={`/${locale}/kontakt`} className="btn-bouncy btn-secondary btn-lg">
-              {h.about.contact} →
-            </Link>
-          </div>
-        </div>
-        <div className="relative z-10">
-        <div id="otazky" className="lobby-panel home-faq home-anchor">
-          <div className="reveal hp-head mb-5">
-            <PixelIcon kind="ask" />
-            <h2 className="home-h2 text-2xl font-bold tracking-tight sm:text-3xl" style={heading}>{x.faq.title}</h2>
-          </div>
-          <div className="home-faq-list">
-            {x.faq.items.map((item, i) => (
-              <FaqItem
-                key={item.q}
-                q={item.q}
-                a={item.a}
-                variant="home"
-                style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length], ["--i" as string]: i % 2 }}
-              />
-            ))}
-          </div>
-          <Link href={`/${locale}/ochrana-soukromi`} className="mt-4 inline-block text-sm font-bold text-[var(--accent-green)] hover:underline">
-            {x.faq.privacy} →
-          </Link>
-        </div>
-        </div>
-      </section>
     </div>
   );
 }
