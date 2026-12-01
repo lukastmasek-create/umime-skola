@@ -161,7 +161,7 @@ export default async function LocaleLayout({
                 <Link href={`/${locale}/pro`} className="sf-shop">{dict.nav.shop} <span aria-hidden>↗</span></Link>
               </div>
               <nav className="sf-links">
-                <Link href={`/${locale}#o-nas`} className="footer-link">
+                <Link href={`/${locale}/o-nas`} className="footer-link">
                   <SketchIcon kind="info" size={16} className="sketch-chip-ico" />
                   {home.about.title}
                 </Link>
