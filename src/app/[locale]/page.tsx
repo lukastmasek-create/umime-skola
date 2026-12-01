@@ -128,7 +128,7 @@ export default async function Home({
               </div>
               <p className="hero-in home-hero-note" style={{ ["--d" as string]: "0.37s" }}>
                 {a.teacherHint}{" "}
-                <Link href={`/${locale}/registrace`} className="font-bold text-[var(--accent-green)] hover:underline">
+                <Link href={`/${locale}/registrace`} className="home-hero-register">
                   {a.accountLink}
                 </Link>
               </p>
