@@ -141,20 +141,29 @@ p {
 
 /* Odkaz „Přeskočit na obsah“: skrytý, dokud na něj nepřejde klávesnice. */
 .skip-link {
-  position: absolute;
-  left: 0.75rem;
-  top: -4rem;
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
   z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: calc(100% - 1.5rem);
   padding: 0.6rem 1rem;
-  border-radius: 10px;
-  border: 2px solid var(--edge);
-  background: var(--surface);
-  color: var(--foreground);
+  border: 2px solid #16132b;
+  background: var(--accent-yellow);
+  color: #16132b;
   font-weight: 700;
-  transition: top 0.15s;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
 }
 .skip-link:focus {
-  top: 0.75rem;
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 0;
 }
 
 input,
@@ -6415,9 +6424,11 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
     opacity: 1 !important;
     transform: none !important;
   }
-  .site-header,
-  .skip-link {
+  .site-header {
     position: static !important;
+  }
+  .skip-link {
+    display: none;
   }
 }
 
