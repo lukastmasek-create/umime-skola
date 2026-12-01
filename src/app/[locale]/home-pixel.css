@@ -6,7 +6,6 @@
    Vše je pod `.home-px`, ostatní stránky se nemění.
    ===================================================================== */
 .space-page.home-px {
-  --muted: #dce3f8;
   --hp-edge: #070a1c;
   --hp-panel: #17204a;
   --hp-panel-2: #1f2b5e;
@@ -54,7 +53,7 @@
 
 /* ---------- nadpisy ---------- */
 .home-px :is(.home-h2, .about-title, .about-team-title, .lobby-shell h2, .pro-strip h2, .pro-strip h3) {
-  font-family: var(--font-playful), var(--font-body), system-ui, sans-serif !important;
+  font-family: var(--font-pixel), var(--font-heading), monospace !important;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: #fff;
@@ -65,9 +64,7 @@
   background: linear-gradient(90deg, #ffd86b 0 25%, #ff8a6b 25% 50%, #ff8fd0 50% 75%, #8fd0ff 75%);
 }
 .home-px :is(.gcard-title, .about-point h3, .about-person h4, .about-note h3, .about-problem h3, .pcard-title, .rp-title, .pro-tile .font-bold) {
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-weight: 800;
-  line-height: 1.3;
+  font-family: var(--font-pixel), var(--font-heading), monospace;
 }
 .home-px .text-\[var\(--accent-green\)\] { color: var(--hp-green) !important; }
 
@@ -210,7 +207,7 @@
 /* ---------- kompaktnější rytmus stránky ---------- */
 /* overflow: clip místo hidden, aby fungovala přilepená navigace sekcí */
 .space-page.home-px { overflow: clip; }
-.space-page.home-px .lobby-panel { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.space-page.home-px .lobby-panel { margin-top: 1.5rem; margin-bottom: 1.5rem; padding: clamp(18px, 3vw, 32px); }
 /* panel překrývá horní (prázdnou) část krajiny, takže mezi sekcemi nezůstává tolik oblohy */
 .home-px .hps-ground { margin-top: clamp(-96px, -6.5vw, -36px); }
 .home-px .home-anchor { scroll-margin-top: calc(var(--hn-top, 64px) + 64px); }
@@ -230,7 +227,7 @@
 .home-nav-link {
   position: relative;
   display: block; white-space: nowrap; padding: 6px 12px; border-radius: 10px;
-  font: 800 0.9375rem/1.3 var(--font-body), system-ui, sans-serif; letter-spacing: 0; color: #e1e8ff;
+  font: 700 0.78rem/1.2 var(--font-pixel), var(--font-body), monospace; letter-spacing: 0.02em; color: #cfd6ff;
   background: var(--hp-deep); box-shadow: 0 0 0 2px var(--hp-edge), inset 2px 2px 0 rgba(255, 255, 255, 0.08), inset -2px -2px 0 rgba(0, 0, 0, 0.3);
   margin: 2px; transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
 }
@@ -291,7 +288,7 @@
 .home-px .about-team { gap: 12px; margin-bottom: 22px; }
 .home-px .about-person { padding: 14px 14px 16px; }
 .home-px .about-avatar { width: 42px; height: 42px; margin-bottom: 10px; font-size: 0.95rem; }
-.home-px .about-role { margin: 2px 0 6px; font-size: 0.8125rem; }
+.home-px .about-role { margin: 2px 0 6px; font-size: 0.72rem; }
 .home-px .about-person p { font-size: 0.85rem; line-height: 1.5; }
 .home-px .about-contact { padding: 14px 18px; }
 @media (min-width: 640px) {
@@ -331,25 +328,23 @@
   .home-px .pcard-row .pcard-iconwrap { width: 64px; height: 64px; margin-top: 10px; }
   .home-px .pcard-row .pcard-icon { width: 50px !important; height: 50px !important; }
   .home-px .pcard-row .pcard-ring { display: none; }
-  .home-px .pcard-row .pcard-title { font-size: 1rem; margin: 6px 0 4px; }
-  .home-px .pcard-row .pcard-text { font-size: 0.875rem; line-height: 1.5; }
+  .home-px .pcard-row .pcard-title { font-size: 0.9rem; margin: 6px 0 4px; }
+  .home-px .pcard-row .pcard-text { font-size: 0.76rem; line-height: 1.4; }
   .home-px .pcard-row .pcard-tape { width: 60px; margin-left: -30px; height: 20px; top: -10px; }
-  .home-px .about-person p { font-size: 0.875rem; }
+  .home-px .about-person p { font-size: 0.82rem; }
   .home-px .about-contact { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
   .home-px .about-points { grid-template-columns: 1fr 1fr; column-gap: 14px; }
   .home-px .about-point { padding: 12px 0; }
   .home-px .about-point .about-pic { width: 36px; height: 36px; margin-bottom: 8px; }
   .home-px .about-num { top: 10px; right: 0; font-size: 1.5rem; }
-  .home-px .about-point h3 { font-size: 1rem; }
-  .home-px .about-point p { font-size: 0.875rem; line-height: 1.5; }
+  .home-px .about-point h3 { font-size: 0.95rem; }
+  .home-px .about-point p { font-size: 0.8rem; line-height: 1.45; }
   .home-px .home-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .home-px .home-badge { font-size: 0.8125rem; padding: 6px 8px 6px 4px; gap: 6px; }
+  .home-px .home-badge { font-size: 0.72rem; padding: 4px 8px 4px 4px; gap: 6px; }
   .home-px .home-badge-ic { width: 20px; height: 20px; flex: none; }
   .home-px .home-tpoint { padding: 12px 14px; }
   .home-px .lobby-panel { margin-top: 1rem; margin-bottom: 1rem; }
 }
-
-
 
 /* ---------- časté otázky ---------- */
 .home-faq-list { display: grid; gap: 10px; }
@@ -360,7 +355,7 @@
 }
 .home-faq-item summary {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none;
-  font: 800 1rem/1.4 var(--font-body), system-ui, sans-serif; color: #fff;
+  font: 700 0.95rem/1.35 var(--font-pixel), var(--font-heading), monospace; color: #fff;
 }
 .home-faq-item summary::-webkit-details-marker { display: none; }
 .home-faq-item summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 14px; }
@@ -372,7 +367,7 @@
 .home-faq-mark::before { width: 12px; height: 4px; }
 .home-faq-mark::after { width: 4px; height: 12px; transition: scale 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 .home-faq-item[open] .home-faq-mark::after { scale: 1 0; }
-.home-faq-item p { padding: 0 14px 14px; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+.home-faq-item p { padding: 0 14px 14px; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
 
 
 /* =====================================================================
@@ -426,20 +421,11 @@
 }
 :root[data-motion="off"] :is(.home-px .zone:hover .hpc-hop, .hp-head:hover .hp-ico, .hp-ico) { animation: none !important; }
 
-/* Obsah panelů používá stejné vnitřní okraje jako hero a lobby (max-w-6xl px-4 sm:px-6). */
-.space-page.home-px .zone > .lobby-panel {
-  box-sizing: border-box;
-  margin-top: 1rem !important;
-  margin-bottom: 1rem !important;
-  padding: clamp(20px, 2.5vw, 32px) max(16px, calc((100% - 72rem) / 2 + 24px)) !important;
-}
-@media (min-width: 640px) {
-  .space-page.home-px .zone > .lobby-panel {
-    padding-inline: max(24px, calc((100% - 72rem) / 2 + 24px)) !important;
-  }
-}
-/* panel předmětů nechává prostor za přechodem krajiny */
-.space-page.home-px .zone-globe > .lobby-panel { margin-top: clamp(24px, 3vw, 44px) !important; }
+/* panel předmětů nezakrývá přechod z hlíny */
+.home-px .zone-globe > .lobby-panel { margin-top: clamp(24px, 3vw, 44px) !important; }
+
+/* ---------- kompaktnější rozestupy ---------- */
+.space-page.home-px .lobby-panel { margin-top: 0.75rem !important; margin-bottom: 0.75rem !important; padding: clamp(14px, 2.2vw, 22px) !important; }
 .home-px .zone { padding-bottom: 0; }
 .home-px .hp-z1 > section { padding-top: 1rem !important; padding-bottom: 0.5rem !important; }
 
@@ -474,12 +460,12 @@
 }
 .home-px .hp-trans-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .home-px .hp-trans-lv {
-  font-family: var(--font-body), system-ui, sans-serif; font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: var(--font-pixel), monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
   background: var(--hp-gold); color: #1a1833; padding: 5px 8px;
   box-shadow: 0 0 0 3px var(--hp-edge), 3px 3px 0 3px var(--hp-edge);
 }
 .home-px .hp-trans-label {
-  font-family: var(--font-body), system-ui, sans-serif; font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: var(--font-pixel), monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
   text-shadow: 2px 2px 0 #000; white-space: nowrap;
 }
 .home-px .hp-trans-bar { display: inline-flex; gap: 3px; padding: 3px; background: var(--hp-edge); }
@@ -488,14 +474,23 @@
 .home-px .hp-trans.is-open .hp-trans-bar span.on { animation: hp-bar-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 0.08s); }
 @keyframes hp-bar-in { from { background: #2a3466; } }
 
+.home-px .hp-trans-icons { display: flex; gap: 8px; }
+.home-px .hp-trans-chip {
+  display: grid; place-items: center; width: 30px; height: 30px;
+  background: var(--hp-deep); border: 3px solid var(--ac); color: var(--ac);
+  box-shadow: 3px 3px 0 0 var(--hp-edge);
+  animation: hp-trans-bob 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.3s);
+}
+@keyframes hp-trans-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+
 .home-px .hp-trans-stat { display: flex; align-items: baseline; gap: 6px; }
 .home-px .hp-trans-stat-n { font-family: var(--font-pixel), monospace; font-size: 26px; color: var(--hp-gold); text-shadow: 3px 3px 0 #000; }
-.home-px .hp-trans-stat-l { font-size: 0.875rem; font-weight: 700; color: #e1e8ff; }
+.home-px .hp-trans-stat-l { font-size: 13px; font-weight: 700; color: #c9d2ff; }
 
 .home-px .hp-trans-tip {
   position: relative; z-index: 3;
   max-width: 72rem; margin: 0 auto; padding: 2px 16px 8px;
-  font-size: 0.9375rem; color: #e6ebff; display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: #dfe5ff; display: flex; align-items: center; gap: 6px;
 }
 .home-px .hp-trans-tip-ic { color: var(--hp-gold); display: inline-grid; }
 .home-px .hp-trans-tip b { color: var(--hp-gold); }
@@ -503,7 +498,7 @@
 .home-px .hp-trans-ticker {
   position: relative; z-index: 3; overflow: hidden;
   background: var(--hp-edge); border-block: 3px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-body), system-ui, sans-serif; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: var(--font-pixel), monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
   padding: 6px 0; white-space: nowrap;
 }
 .home-px .hp-trans-ticker-in { display: inline-flex; animation: hp-ticker 32s linear infinite; }
@@ -517,6 +512,14 @@
 .home-px .hp-trans-mid { transform: translate3d(0, calc(var(--p) * 8px), 0); will-change: transform; }
 .home-px .hp-trans-glow { filter: drop-shadow(0 0 5px rgba(255, 216, 107, 0.85)); animation: hp-glow 2.4s ease-in-out infinite; }
 @keyframes hp-glow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 216, 107, 0.85)); } 50% { filter: drop-shadow(0 0 2px rgba(255, 216, 107, 0.45)); } }
+.home-px .hp-trans-bubble {
+  position: absolute; left: 50%; bottom: 46px; translate: -50% 6px;
+  font-family: var(--font-pixel), monospace; font-size: 11px;
+  background: #fff; color: #1a1833; padding: 5px 8px;
+  box-shadow: 0 0 0 3px var(--hp-edge), 3px 3px 0 3px var(--hp-edge);
+  opacity: 0; transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), translate 0.24s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
+}
+.home-px .hp-trans:hover .hp-trans-bubble { opacity: 1; translate: -50% 0; }
 .home-px .hp-trans:hover .hpc-hop { animation: hpc-hop 0.45s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
 /* mince */
@@ -574,13 +577,14 @@
 
 @media (max-width: 640px) {
   .home-px .hp-trans { margin-top: -30px; }
+  .home-px .hp-trans-icons { display: none; }
   .home-px .hp-trans-stat-n { font-size: 20px; }
   .home-px .hp-trans-scene { height: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-px .hp-trans { opacity: 1; translate: none; transition: none; }
   .home-px .hp-gate { display: none; }
-  .home-px :is(.hp-trans-ticker-in, .hp-coin, .hp-trans-glow, .hp-hud-coins) { animation: none !important; }
+  .home-px :is(.hp-trans-chip, .hp-trans-ticker-in, .hp-coin, .hp-trans-glow, .hp-hud-coins) { animation: none !important; }
   .home-px .hp-trans-far, .home-px .hp-trans-mid { translate: none; }
 }
 :root[data-motion="off"] .home-px .hp-trans { opacity: 1; translate: none; }
@@ -592,7 +596,7 @@
 .home-px .hs-tile { min-width: 0; min-height: 78px; padding: 8px 3px; }
 .home-px .hs-tile-img { width: clamp(28px, 3vw, 36px); height: clamp(28px, 3vw, 36px); }
 .home-px .hs-tile-label { font-family: var(--font-body), system-ui, sans-serif; font-size: clamp(10px, 1.1vw, 12px); line-height: 1.2; text-align: center; white-space: normal; overflow-wrap: anywhere; overflow: visible; }
-.home-px .hs-label { font-size: 0.9375rem; line-height: 1.4; }
+.home-px .hs-label { font-size: 14px; line-height: 1.35; }
 .home-px .hs-sub, .home-px .hs-board { font-size: 12px; line-height: 1.4; }
 .home-px .hs-board li { min-width: 0; }
 .home-px .hs-name { min-width: 0; }
@@ -603,7 +607,7 @@
 .home-px .lobby-card > span:last-child span:first-child { font-size: clamp(16px, 1.6vw, 20px); }
 .home-px .lobby-card > span:last-child span:last-child { font-size: 13px; line-height: 1.35; }
 .home-px .lobby-card > span:last-child span:first-child {
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-heading), var(--font-body), sans-serif;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -622,24 +626,8 @@
 .home-px .lobby-chip { justify-content: center; min-height: 44px; flex: 1 1 170px; text-align: center; font-size: 14px; }
 .home-px .lobby-tab { font-family: var(--font-body), system-ui, sans-serif; font-weight: 800; font-size: 14px; }
 .home-px .zone :is(p, li) { line-height: 1.55; }
-/* Nadpisy mají hravý tvar, delší texty zůstávají v dobře čitelném Onestu. */
-.home-px .neon-h1 {
-  font-family: var(--font-playful), var(--font-hero), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: clamp(2.15rem, 5vw, 3.65rem);
-  line-height: 1.3;
-  letter-spacing: 0.005em;
-}
-:is(:lang(ru), :lang(uk), :lang(ja)) .home-px .neon-h1 { font-family: var(--font-hero), var(--font-body), system-ui, sans-serif; }
-.home-px :is(.home-h2, .about-title, .about-team-title, .lobby-shell h2) { font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.25; }
-.home-px :is(.lobby-panel, .lobby-shell) .text-sm { font-size: clamp(0.9375rem, 1.2vw, 1rem); line-height: 1.5; }
-.home-px .hs-tile-label { font-size: clamp(0.8125rem, 1.2vw, 0.9375rem); line-height: 1.3; }
-.home-px .hs-sub, .home-px .hs-board { font-size: 0.8125rem; }
-.home-px .lobby-card > span:last-child span:not(:first-child) { font-size: 0.875rem; }
-.home-px .lobby-feature-clock { font-size: 0.75rem; }
 @media (max-width: 639px) {
-  .space-page.home-px .zone > .lobby-panel { padding: 24px 16px !important; }
-  .home-px .lobby-shell { padding: 16px; }
+  .home-px .lobby-shell { padding: 14px; }
   .home-px .lobby-shell .grid { min-width: 0; }
   .home-px .lobby-shell .grid > li { min-width: 0; }
   .home-px .zone :is(.btn-bouncy, .btn-lg, .lobby-cta) { width: 100%; justify-content: center; text-align: center; }
@@ -648,8 +636,8 @@
   .home-px .lobby-card { min-height: 156px; }
   .home-px .lobby-card .lobby-emoji { width: 42px; height: 42px; }
   .home-px .lobby-card { padding: 12px; }
-  .home-px .lobby-card > span:last-child span:first-child { font-size: clamp(15px, 4vw, 18px); }
-  .home-px .lobby-card > span:last-child span:not(:first-child) { font-size: 13px; }
+  .home-px .lobby-card > span:last-child span:first-child { font-size: clamp(14px, 4vw, 18px); }
+  .home-px .lobby-card > span:last-child span:not(:first-child) { font-size: 12px; }
   .home-px .lobby-feature-card { min-height: 166px; }
   .home-px .lobby-feature-card .lobby-emoji { width: 36px; height: 36px; }
   .home-px .hs-chip { width: 52px; height: 52px; }
