@@ -11,10 +11,64 @@ html.lenis-smooth { scroll-behavior: auto; }
 html.lenis-stopped { overflow: clip; }
 body:has(dialog:modal) { overflow: hidden; }
 :is(dialog, [role="dialog"], .site-menu, .acct-pop, [data-lenis-prevent]) { overscroll-behavior: contain; }
-.sm-in { animation-duration: var(--motion-slow); animation-timing-function: var(--motion-ease); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .sm-in:not(:focus-within) {
+    animation: site-rise var(--motion-slow) var(--motion-ease) var(--sm-d, 0ms) both;
+  }
+}
+@keyframes site-rise {
+  0% { opacity: .58; translate: 0 16px; }
+  70% { opacity: 1; translate: 0 -2px; }
+  100% { opacity: 1; translate: none; }
+}
 /* Opacity avoids creating a containing block for fixed game overlays inside main. */
 main.sm-page { animation: smooth-page var(--motion-normal) var(--motion-ease); }
-@keyframes smooth-page { from { opacity: .75; } to { opacity: 1; } }
+@keyframes smooth-page { from { opacity: .86; } to { opacity: 1; } }
+
+.site-click-burst {
+  position: fixed;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  color: var(--motion-accent, var(--accent-yellow, #ffc933));
+  pointer-events: none;
+}
+.site-click-burst::before, .site-click-burst > i {
+  position: absolute;
+  display: block;
+  inset: 0 auto auto 0;
+}
+.site-click-burst::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  animation: site-click-ring 440ms var(--motion-ease) both;
+}
+.site-click-burst > i {
+  width: 5px;
+  height: 5px;
+  margin: -2px;
+  background: currentColor;
+  --spark-angle: 0deg;
+  animation: site-click-spark 490ms var(--motion-ease) both;
+}
+.site-click-burst > i:nth-child(2) { --spark-angle: 60deg; }
+.site-click-burst > i:nth-child(3) { --spark-angle: 120deg; }
+.site-click-burst > i:nth-child(4) { --spark-angle: 180deg; }
+.site-click-burst > i:nth-child(5) { --spark-angle: 240deg; }
+.site-click-burst > i:nth-child(6) { --spark-angle: 300deg; }
+.site-click-burst > i:nth-child(odd) { background: #fff3cc; }
+@keyframes site-click-ring {
+  from { opacity: .9; scale: .5; }
+  to { opacity: 0; scale: 3.2; }
+}
+@keyframes site-click-spark {
+  from { opacity: 1; transform: rotate(var(--spark-angle)) translateX(6px) rotate(45deg); }
+  to { opacity: 0; transform: rotate(var(--spark-angle)) translateX(34px) rotate(135deg) scale(.4); }
+}
 /* Remove the long unroll and per-child delays; the panel enters as one readable unit. */
 .acct-pop, .nav-panel, .site-menu, .menu-items { animation: none; transform-origin: top center; }
 .acct-pop > *:not(.pcard-tape) { animation: none; }
@@ -52,7 +106,9 @@ main.sm-page { animation: smooth-page var(--motion-normal) var(--motion-ease); }
   html { scroll-behavior: auto; }
   :root dialog, :root dialog[open], :root dialog::backdrop { transition: none; translate: none; scale: none; }
   main.sm-page { animation: none; }
+  .site-click-burst { display: none; }
 }
 :root[data-motion="off"] { scroll-behavior: auto; }
 :root[data-motion="off"] dialog, :root[data-motion="off"] dialog::backdrop { transition: none; translate: none; scale: none; }
 :root[data-motion="off"] main.sm-page { animation: none; }
+:root[data-motion="off"] .site-click-burst { display: none; }

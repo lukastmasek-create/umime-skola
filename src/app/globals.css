@@ -141,20 +141,29 @@ p {
 
 /* Odkaz „Přeskočit na obsah“: skrytý, dokud na něj nepřejde klávesnice. */
 .skip-link {
-  position: absolute;
-  left: 0.75rem;
-  top: -4rem;
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
   z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: calc(100% - 1.5rem);
   padding: 0.6rem 1rem;
-  border-radius: 10px;
-  border: 2px solid var(--edge);
-  background: var(--surface);
-  color: var(--foreground);
+  border: 2px solid #16132b;
+  background: var(--accent-yellow);
+  color: #16132b;
   font-weight: 700;
-  transition: top 0.15s;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
 }
 .skip-link:focus {
-  top: 0.75rem;
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 0;
 }
 
 input,
@@ -4157,33 +4166,6 @@ html.pencil-scroll::-webkit-scrollbar {
   to { width: 0%; }
 }
 
-/* Pohyb po celém webu (komponenta SiteMotion). Nic nemění rozložení. */
-:is(.card, .sets-tile, .edx-tile, .legal-card, .xc) {
-  /* Světlo za kurzorem: vrstva přes pozadí, mimo kartu není vidět. Karty s vlastním pozadím ji prostě nemají. */
-  background-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--brand-500) 14%, transparent), transparent 70%);
-}
-.sm-pre:not(:focus-within) { opacity: 0; }
-.sm-in { animation: sm-up 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--sm-d, 0ms); }
-@keyframes sm-up {
-  from { opacity: 0; translate: 0 16px; }
-  to { opacity: 1; translate: 0 0; }
-}
-main.sm-page { animation: sm-page 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes sm-page {
-  from { opacity: 0.65; translate: 0 8px; }
-  to { opacity: 1; translate: 0 0; }
-}
-.sm-ring {
-  position: fixed; z-index: 9999; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; pointer-events: none;
-  border: 2px solid var(--accent-yellow); animation: sm-ring 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-@keyframes sm-ring { to { transform: scale(4.2); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .sm-pre:not(:focus-within) { opacity: 1; }
-  .sm-in, main.sm-page, .sm-ring { animation: none; }
-}
-:root[data-motion="off"] .sm-pre:not(:focus-within) { opacity: 1; }
-:root[data-motion="off"] :is(.sm-in, main.sm-page, .sm-ring) { animation: none; }
 :root[data-motion="off"] .lg-thumb { transition: none; }
 
 /* Přihlášení: volba role s klouzavým jezdcem */
@@ -6437,9 +6419,11 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
     opacity: 1 !important;
     transform: none !important;
   }
-  .site-header,
-  .skip-link {
+  .site-header {
     position: static !important;
+  }
+  .skip-link {
+    display: none;
   }
 }
 
@@ -6864,9 +6848,8 @@ html { scrollbar-color: #8d99ff #1c1936; }
 }
 .card, .space-page .card {
   background-image:
-    radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--brand-500) 16%, transparent), transparent 70%),
     var(--mc-noise);
-  background-size: auto, 32px 32px;
+  background-size: 32px 32px;
 }
 .hs-card, .lobby-shell, .btn-secondary, .site-header {
   background-image: var(--mc-noise);
@@ -7408,14 +7391,7 @@ a[class*="rounded-full"], button[class*="rounded-full"], span[class*="rounded-fu
 :root[data-motion="off"] .home-bar,
 :root[data-motion="off"] .home-skel { animation: none !important; }
 
-/* ===== Homepage FX (HomeFx.tsx): záře za kurzorem, jiskry, 3D náklon, holo karty, pás předmětů ===== */
-.fx-glow {
-  position: fixed; left: 0; top: 0; z-index: 1; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%;
-  pointer-events: none; opacity: 0; mix-blend-mode: screen;
-  background: radial-gradient(closest-side, rgba(124, 108, 255, 0.16), rgba(255, 143, 208, 0.06) 55%, transparent);
-  transition: opacity 0.4s ease;
-  will-change: translate;
-}
+/* ===== Homepage FX (HomeFx.tsx): jiskry, 3D náklon, holo karty, pás předmětů ===== */
 /* Pixelová jiskra: hranatá, bez rozmazání. Vyletí (dx, dy), pak gravitací spadne (fall) a plynule zhasne. */
 .fx-spark {
   position: fixed; z-index: 60; width: var(--s, 4px); height: var(--s, 4px); margin: calc(var(--s, 4px) / -2) 0 0 calc(var(--s, 4px) / -2); pointer-events: none;
@@ -7505,11 +7481,11 @@ a[class*="rounded-full"], button[class*="rounded-full"], span[class*="rounded-fu
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-glow, .fx-spark { display: none; }
+  .fx-spark { display: none; }
   .hero-halo, .space-page .gradient-hero .neon-hl, .mq-track, .space-page .lobby-panel::before, .pcard:hover .pcard-icon { animation: none !important; }
   .mq { overflow-x: auto; }
 }
-:root[data-motion="off"] .fx-glow, :root[data-motion="off"] .fx-spark { display: none; }
+:root[data-motion="off"] .fx-spark { display: none; }
 :root[data-motion="off"] :is(.hero-halo, .mq-track, .space-page .lobby-panel::before, .space-page .gradient-hero .neon-hl) { animation: none !important; }
 :root[data-motion="off"] .mq { overflow-x: auto; }
 

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
+import { useMotionPreference } from "./useMotionPreference";
 
-// Efekty úvodní stránky (jen myš, ne dotyk): záře za kurzorem, pixelové jiskry za kurzorem,
+// Efekty úvodní stránky (jen myš, ne dotyk): pixelové jiskry za kurzorem,
 // magnetická hlavní tlačítka, 3D náklon karet a paralaxa karet v hero (.hs-card).
 // Všechno dobíhá s pružným zpožděním (lerp), takže pohyb nikdy neskáče za kurzorem.
 // Mění jen CSS proměnné a vlastnosti translate/transform, nic neposouvá rozložení.
@@ -28,15 +29,12 @@ function step(s: Spring, k: number, dt: number) {
 }
 
 export function HomeFx() {
+  const reduced = useMotionPreference();
   useEffect(() => {
+    if (reduced) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const page = document.querySelector<HTMLElement>(".space-page");
     if (!page) return;
-
-    const glow = document.createElement("div");
-    glow.className = "fx-glow";
-    glow.setAttribute("aria-hidden", "true");
-    document.body.appendChild(glow);
 
     const hero = page.querySelector<HTMLElement>(".gradient-hero");
     const heroCards = hero ? Array.from(hero.querySelectorAll<HTMLElement>(".hs-card")) : [];
@@ -51,8 +49,6 @@ export function HomeFx() {
     let sparks = 0;
     let active = false;
 
-    const gx = spring();
-    const gy = spring();
     const px = spring();
     const py = spring();
 
@@ -96,16 +92,8 @@ export function HomeFx() {
       raf = 0;
       const dt = Math.min(48, now - last);
       last = now;
-      if (motionOff()) {
-        glow.style.opacity = "0";
-        return;
-      }
+      if (motionOff()) return;
       let moving = false;
-
-      // záře
-      moving = step(gx, 0.22, dt) || moving;
-      moving = step(gy, 0.22, dt) || moving;
-      glow.style.translate = `${gx.v.toFixed(1)}px ${gy.v.toFixed(1)}px`;
 
       // 3D náklon: aktivní karta se natáčí ke kurzoru, opuštěné se pružně vrací
       const t = active ? (target?.closest<HTMLElement>(TILT) ?? null) : null;
@@ -194,21 +182,13 @@ export function HomeFx() {
       if (e.pointerType !== "mouse") return;
       const dx = e.clientX - mx;
       const dy = e.clientY - my;
-      if (!active) {
-        // první pohyb: záře se objeví rovnou pod kurzorem, ne odněkud z rohu
-        gx.v = gx.to = e.clientX;
-        gy.v = gy.to = e.clientY;
-      }
       active = true;
       mx = e.clientX;
       my = e.clientY;
       target = e.target as Element | null;
-      gx.to = mx;
-      gy.to = my;
       px.to = mx / window.innerWidth - 0.5;
       py.to = my / window.innerHeight - 0.5;
       if (motionOff()) return;
-      glow.style.opacity = "1";
 
       // jiskry podle uražené dráhy, ne podle času: když myš stojí, nic nepadá
       const dist = Math.hypot(mx - lastSparkX, my - lastSparkY);
@@ -222,26 +202,13 @@ export function HomeFx() {
     function onLeave() {
       active = false;
       target = null;
-      glow.style.opacity = "0";
       kick();
     }
-    function onDown(e: PointerEvent) {
-      if (e.pointerType !== "mouse" || motionOff()) return;
-      if (!(e.target as Element | null)?.closest("a, button, summary")) return;
-      // malý výbuch jisker při kliknutí na cokoli klikacího
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2 + Math.random() * 0.5;
-        spark(e.clientX, e.clientY, Math.cos(a), Math.sin(a) * 0.6 + 0.4);
-      }
-    }
-
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onDown, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onDown);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       for (const it of tilts.values()) {
         it.el.style.removeProperty("--rx");
@@ -254,10 +221,9 @@ export function HomeFx() {
         it.el.classList.remove("fx-mag-on");
       }
       heroCards.forEach((c) => c.style.removeProperty("translate"));
-      glow.remove();
       document.querySelectorAll(".fx-spark").forEach((s) => s.remove());
     };
-  }, []);
+  }, [reduced]);
 
   return null;
 }

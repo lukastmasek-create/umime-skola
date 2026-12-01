@@ -14,7 +14,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
 }
 
 /* Tmavý přechod zleva, aby krémový nadpis měl silný kontrast. */
@@ -96,6 +95,52 @@
   55% { opacity: 1; }
 }
 
+/* The mascots walk across the foreground while the artwork stays fixed. */
+.dash-hero-voxy {
+  animation: dash-hero-voxy-walk 13s steps(30, end) infinite;
+}
+.dash-hero-cat {
+  animation: dash-hero-cat-walk 13s steps(22, end) infinite;
+}
+.dash-hero-step {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dash-hero-step 13s steps(1, end) infinite;
+}
+.dash-hero-cat .dash-hero-step {
+  animation-name: dash-hero-cat-step;
+}
+@keyframes dash-hero-voxy-walk {
+  0%, 12%, 100% { transform: translateX(0); }
+  46%, 60% { transform: translateX(46px); }
+  94% { transform: translateX(0); }
+}
+@keyframes dash-hero-cat-walk {
+  0%, 22%, 100% { transform: translateX(0); }
+  48%, 69% { transform: translateX(-36px); }
+  96% { transform: translateX(0); }
+}
+@keyframes dash-hero-step {
+  0%, 12%, 23%, 34%, 46%, 60%, 71%, 82%, 94%, 100% { transform: translateY(0); }
+  17%, 28%, 39%, 65%, 76%, 87% { transform: translateY(-1px); }
+}
+@keyframes dash-hero-cat-step {
+  0%, 22%, 32%, 42%, 48%, 100% { transform: none; }
+  27%, 37%, 45% { transform: translateY(-1px); }
+  64%, 75%, 85%, 96% { transform: scaleX(-1); }
+  70%, 80%, 90% { transform: translateY(-1px) scaleX(-1); }
+}
+.dash-hero-scene[data-offscreen] * {
+  animation-play-state: paused;
+}
+
+@media (max-width: 639px) {
+  .dash-hero-svg { height: 140px; }
+  .dash-hero-shade {
+    background: linear-gradient(180deg, transparent 122px, #081b2e 148px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dash-hero-scene * {
     animation: none !important;
@@ -103,4 +148,65 @@
 }
 :root[data-motion="off"] .dash-hero-scene * {
   animation: none !important;
+}
+
+/* Živá canvas vrstva (DashScene) nad pixelovou scénou, pod textem banneru. */
+.dash-hero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+}
+
+/* Detaily scény: polární záře, oblaka, kouř z komínů, mrkání, ocas kočky, blikání antény. */
+.dash-hero-aur1 { animation: dash-hero-aur 7s ease-in-out infinite alternate; }
+.dash-hero-aur2 { animation: dash-hero-aur 9s ease-in-out -3s infinite alternate; }
+@keyframes dash-hero-aur {
+  from { opacity: 0.55; transform: translate(0, 0); }
+  to { opacity: 1; transform: translate(6px, 1px); }
+}
+.dash-hero-cloud1 { animation: dash-hero-drift 70s steps(44, end) infinite alternate; }
+.dash-hero-cloud2 { animation: dash-hero-drift 90s steps(36, end) -30s infinite alternate-reverse; }
+@keyframes dash-hero-drift {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(16px); }
+}
+.dash-hero-smoke { animation: dash-hero-smoke 3.2s steps(1, end) infinite; opacity: 0; }
+@keyframes dash-hero-smoke {
+  0% { opacity: 0; transform: translate(0, 2px); }
+  20% { opacity: 1; transform: translate(0, 0); }
+  50% { opacity: 0.8; transform: translate(1px, -2px); }
+  80% { opacity: 0.4; transform: translate(0, -4px); }
+}
+.dash-hero-blink { animation: dash-hero-blink 5s steps(1, end) infinite; opacity: 0; }
+@keyframes dash-hero-blink {
+  0% { opacity: 0; }
+  94% { opacity: 1; }
+  98% { opacity: 0; }
+}
+.dash-hero-frame-a-slow { animation: dash-hero-frame-a 0.9s steps(1, end) infinite; }
+.dash-hero-frame-b-slow { opacity: 0; animation: dash-hero-frame-b 0.9s steps(1, end) infinite; }
+.dash-hero-antenna { animation: dash-hero-antenna 1.6s steps(1, end) infinite; opacity: 0; }
+@keyframes dash-hero-antenna {
+  0% { opacity: 0; }
+  50% { opacity: 0.9; }
+}
+.dash-hero-cloud1, .dash-hero-cloud2 { transform-box: view-box; }
+
+.dash-hero-fog1 { animation: dash-hero-fogdrift 40s ease-in-out infinite alternate; }
+.dash-hero-fog2 { animation: dash-hero-fogdrift 55s ease-in-out -20s infinite alternate-reverse; }
+@keyframes dash-hero-fogdrift {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(14px); }
+}
+.dash-hero-rays { animation: dash-hero-aur 8s ease-in-out infinite alternate; }
+.dash-hero-fx { image-rendering: auto; }
+
+/* Na telefonu má scéna pevnou výšku (viz .dash-hero-svg), efekty ji musí kopírovat. */
+@media (max-width: 639px) {
+  .dash-hero-fx { bottom: auto; height: 140px; }
 }

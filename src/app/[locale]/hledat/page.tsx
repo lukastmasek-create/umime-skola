@@ -71,7 +71,14 @@ export default async function SiteSearchPage({ params, searchParams }: {
         <button className="btn-bouncy btn-primary btn-lg" type="submit">{t.submit[locale]}</button>
       </form>
       {foundCourses === null && <p className="mt-4" role="status">{t.unavailable[locale]}</p>}
-      {needle && sections.every(section => section.items.length === 0) && <p className="mt-4">{t.empty[locale]}</p>}
+      {needle && sections.every(section => section.items.length === 0) && (
+        <div className="mt-5 grid justify-items-start gap-3">
+          {foundCourses !== null && <p>{t.empty[locale]}</p>}
+          <Link href={`${prefix}/kurzy`} className="btn-bouncy btn-secondary min-h-11 max-w-full whitespace-normal text-left">
+            {t.browseCourses[locale]} <span aria-hidden>→</span>
+          </Link>
+        </div>
+      )}
       {sections.filter(section => section.items.length).map(section => (
         <section key={section.label} className="mt-6">
           <h2 className="mb-2 text-xl font-bold">{section.label}</h2>
