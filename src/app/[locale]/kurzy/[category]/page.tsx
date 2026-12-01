@@ -209,7 +209,7 @@ export default async function CategoryPage({
 
       <div id={COURSES_ANCHOR} className="scroll-mt-6">
       {!loadFailed && (courses.length > 0 || query) && (
-        <CourseSearch initialQuery={query} label={dict.category.searchLabel} />
+        <CourseSearch initialQuery={query} label={dict.category.searchLabel} primarySchool={category.slug === "zakladni"} />
       )}
       {courses.length === 0 ? (
         <div className="card p-10 text-center text-[var(--muted)]" role={loadFailed ? "alert" : undefined}>

@@ -82,6 +82,8 @@ The header underline repeats the logo block face colors in reading order: blue `
 
 Primary-school refinement: avoid a table-like filter grid on both phones and desktop. Keep filter labels at 1rem and allow wrapping without shrinking. Apply stepped pixel corners only to main `.course-paper` cards, with a matching inset surface and subject accent edge; preserve normal rounded filter controls. Course titles/descriptions stay in document flow, and grade badges wrap below titles when space is limited.
 
+Primary-school search: the search alone also uses a stepped gold frame, 16–24px responsive padding, a visible wrapping Onest label and a full-width inset search field at 1rem. Keep a clear keyboard focus state. This variant applies only to Základní škola; other categories keep their existing search, and the small grade/subject filters stay rounded. Search queries remain single-line, with the full prompt available in the wrapping label.
+
 ### Homepage primary actions (2026-12-01)
 
 Keep the first two hero actions yellow and purple: warm amber/yellow with dark copy for exploring, rich violet with cream copy for joining. Use subtle raised gradients, visible contrasting borders, Onest labels at 1.0625rem and supporting copy at .875rem. The two desktop actions share equal-width columns, stack below 768px, and grow vertically with translated text. Keep icons from shrinking and allow the copy to wrap without truncation. Preserve destinations and both motion preferences.
