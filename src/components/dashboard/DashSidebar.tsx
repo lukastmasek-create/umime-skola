@@ -82,6 +82,7 @@ export function DashSidebar({
             </li>
           ))}
         </ul>
+        <div className="dash-nav-art" aria-hidden="true" />
         <Link href={settingsHref} className="dash-customize" onClick={() => setOpen(false)}>
           <Settings size={22} aria-hidden="true" />
           <span>{settingsLabel}</span>
