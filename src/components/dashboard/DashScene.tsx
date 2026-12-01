@@ -252,6 +252,20 @@ export function DashScene() {
     function draw() {
       ctx!.clearRect(0, 0, W, H);
 
+      // měkká bokeh světla plující vzhůru (jen vpravo, daleko od textu)
+      for (let i = 0; i < (narrow ? 3 : 7); i++) {
+        const k = (t * 0.02 + i / 7) % 1;
+        const bx = W * (0.5 + 0.48 * ((i * 0.37) % 1)) + Math.sin(t * 0.4 + i) * 6;
+        const by = H * (1.05 - k * 1.1);
+        const rad = 10 + (i % 3) * 5;
+        const gr = ctx!.createRadialGradient(bx, by, 0, bx, by, rad);
+        const col = i % 2 ? "255,201,51" : "159,208,255";
+        gr.addColorStop(0, `rgba(${col},0.16)`);
+        gr.addColorStop(1, `rgba(${col},0)`);
+        ctx!.fillStyle = gr;
+        ctx!.fillRect(bx - rad, by - rad, rad * 2, rad * 2);
+      }
+
       // hvězdy
       for (const s of stars) {
         const tw = Math.sin(t * s.sp + s.ph) * 0.5 + 0.5;

@@ -888,6 +888,118 @@ function fineGrass(): Node {
   return <g>{out}</g>;
 }
 
+/* ---------- Třetí vrstva detailů ---------- */
+
+/** Vzdálený hřeben v mlze: plynulý polygon pod ostrými horami. */
+function farRidge(): Node {
+  const pts: string[] = [`0,76`];
+  for (let x = 0; x <= W; x += 4) pts.push(`${x},${(52 + Math.sin(x * 0.035) * 6 + Math.sin(x * 0.09 + 1) * 3).toFixed(1)}`);
+  pts.push(`${W},76`);
+  return <polygon points={pts.join(" ")} fill="#3a3290" opacity={0.42} />;
+}
+
+/** Šindele na střechách hradu a stanu: jemné vodorovné spáry. */
+function shingles(): Node {
+  const out: Node[] = [];
+  const roofs: [number, number, number, number, string][] = [[221, 11, 31, 41, "a"], [236, 18, 20, 32, "b"], [257, 11, 34, 43, "c"], [211, 9, 42, 51, "d"], [203, 20, 72, 86, "e"]];
+  roofs.forEach(([x0, w, apex, base, id]) => {
+    const cx = x0 + w / 2;
+    const rows = base - apex;
+    for (let y = apex + 3; y < base - 1; y += 2) {
+      const hw = ((y - apex + 1) / rows) * (w / 2);
+      out.push(rect(`sh${id}${y}`, cx - hw, y + 0.5, hw * 2, 0.5, "#241a78", { opacity: 0.55 }));
+      for (let x = cx - hw + 1; x < cx + hw - 1; x += 3) out.push(rect(`shj${id}${y}-${x}`, x, y - 1, 0.5, 1.5, "#241a78", { opacity: 0.4 }));
+    }
+  });
+  return <g>{out}</g>;
+}
+
+/** Oblouková okna, vitráž, komín s kouřem a vlající praporek. */
+function castleFinish(): Node {
+  return (
+    <g>
+      {rect("ar1", 241, 35, 2, 1, "#ffe08b")}
+      {rect("ar2", 247, 35, 2, 1, "#ffe08b")}
+      {rect("mu1", 242, 37, 1, 3, "#1a1640")}
+      {rect("mu2", 248, 37, 1, 3, "#1a1640")}
+      {rect("sg1", 244, 43, 2, 1, "#ff6fa8")}
+      {rect("sg2", 244, 44, 2, 1, "#5ab8ff")}
+      {rect("sg3", 244, 45, 2, 1, "#7cf0d0")}
+      {rect("ck", 246, 28, 2, 3, "#33287a")}
+      <g className="dash-hero-smoke">{rect("cks", 246.5, 25, 1, 1, "#b7a2ff", { opacity: 0.7 })}</g>
+      <g className="dash-hero-smoke" style={{ animationDelay: "-1.6s" }}>{rect("cks2", 247, 25, 1, 1, "#b7a2ff", { opacity: 0.5 })}</g>
+      <g className="dash-hero-frame-b-slow">{rect("fw1", 250, 15, 1, 1, "#ff8a6b")}{rect("fw2", 250, 16, 1, 1, "#ff8a6b")}</g>
+      <g className="dash-hero-frame-a-slow">{rect("fw3", 250, 16, 1, 1, "#ff8a6b")}{rect("fw4", 250, 17, 1, 1, "#ff8a6b")}</g>
+    </g>
+  );
+}
+
+const FERN = ["..G.G..", ".GgGgG.", "GgG.GgG", ".G...G."];
+
+/** Vodopád: mokrý lesk, boční praménky, popínavé rostliny na útesu, kapradí a mechem obrostlé balvany. */
+function waterfallDetail(): Node {
+  const r = rng(2024);
+  const out: Node[] = [];
+  out.push(rect("wsh", 181, 48, 4, 33, "url(#dg-water)", { opacity: 0.45 }));
+  [[170, 56, 24], [196, 60, 20], [174, 62, 18]].forEach(([x, y, h], i) => {
+    out.push(rect(`tr${i}`, x, y, 1, h, "#9fd0ff", { opacity: 0.55 }));
+    out.push(<g key={`trb${i}`} className="dash-hero-wfB">{rect(`trbb${i}`, x, y + 3, 1, 3, "#e4f3ff", { opacity: 0.9 })}{rect(`trbc${i}`, x, y + 11, 1, 3, "#e4f3ff", { opacity: 0.9 })}</g>);
+  });
+  for (let i = 0; i < 18; i++) {
+    const x = 165 + Math.floor(r() * 36);
+    if (x > 178 && x < 188) continue;
+    const y = 49 + Math.floor(r() * 3);
+    const len = 3 + Math.floor(r() * 8);
+    out.push(rect(`vn${i}`, x, y, 0.5, len, "#2f6a52"));
+    for (let k = 1; k < len; k += 2) out.push(rect(`vl${i}-${k}`, x + (k % 4 ? 0.5 : -0.5), y + k, 1, 0.5, "#3f8a68"));
+  }
+  out.push(...sprite("fn1", FERN, 163, 79), ...sprite("fn2", FERN, 194, 79), ...sprite("fn3", FERN, 158, 82));
+  [[186, 83, 5], [168, 85, 4], [192, 85, 4]].forEach(([x, y, rad], i) => {
+    out.push(...blob(`bo${i}`, x, y, rad - 1, "#3d4072", GROUND), ...blob(`bm${i}`, x - 1, y - 1, Math.max(1, rad - 3), "#4a4e88", GROUND));
+    out.push(rect(`bms${i}`, x - rad + 1, y - rad + 1, rad, 1, "#2e6a5c"));
+  });
+  // Kruhy na hladině jezírka.
+  out.push(<g key="rp1" className="dash-hero-wfA">{rect("rp1a", 175, 83, 6, 1, "#c8e7ff", { opacity: 0.6 })}{rect("rp1b", 186, 84, 5, 1, "#c8e7ff", { opacity: 0.5 })}</g>);
+  out.push(<g key="rp2" className="dash-hero-wfB">{rect("rp2a", 173, 84, 8, 1, "#c8e7ff", { opacity: 0.4 })}{rect("rp2b", 185, 82, 7, 1, "#c8e7ff", { opacity: 0.55 })}</g>);
+  return <g>{out}</g>;
+}
+
+/** Lucerny podél cesty, plot, rozcestník, můstek přes potok a keře s bobulemi. */
+function pathDetail(): Node {
+  const out: Node[] = [];
+  [[237, 66], [255, 72]].forEach(([x, y], i) => {
+    out.push(rect(`lp${i}`, x, y, 1, 6, "#3a2a20"), rect(`lpt${i}`, x - 1, y - 2, 3, 2, "#ffc933"), rect(`lph${i}`, x - 1, y - 2, 3, 1, "#ffe08b"), rect(`lpc${i}`, x - 1, y - 3, 3, 1, "#3a2a20"));
+  });
+  for (let x = 224; x <= 236; x += 4) out.push(rect(`fp${x}`, x, 70, 1, 4, "#6b4a30"), rect(`fps${x}`, x, 70, 1, 1, "#8a6a4a"));
+  out.push(rect("fr1", 224, 71, 13, 1, "#3a2a20"), rect("fr2", 224, 73, 13, 1, "#3a2a20"));
+  out.push(rect("sp", 200, 76, 1, 10, "#6b4a30"), rect("spa", 198, 77, 6, 2, "#8a6a4a"), rect("spat", 204, 77.5, 1, 1, "#8a6a4a"), rect("spb", 199, 80, 5, 2, "#6b4a30"), rect("spbt", 198, 80.5, 1, 1, "#6b4a30"));
+  out.push(rect("brg", 146, 87, 14, 2, "#6b4a30"), rect("brg2", 146, 87, 14, 1, "#8a6a4a"), rect("bgr", 146, 85, 14, 1, "#3a2a20"));
+  for (let x = 147; x <= 159; x += 4) out.push(rect(`bgp${x}`, x, 85, 1, 4, "#3a2a20"));
+  [[120, 85], [133, 86], [111, 86]].forEach(([x, y], i) => {
+    out.push(...blob(`bu${i}`, x, y, 3, "#14343a", GROUND + 1), ...blob(`bul${i}`, x - 1, y - 1, 2, "#1d4a46", GROUND + 1));
+    out.push(rect(`bb1${i}`, x - 1, y - 1, 1, 1, "#e5484d"), rect(`bb2${i}`, x + 1, y, 1, 1, "#e5484d"));
+  });
+  return <g>{out}</g>;
+}
+
+/** Popředí: pampelišky, spadané lístky a okvětní plátky na zemi. */
+function foregroundExtras(): Node {
+  const r = rng(4242);
+  const out: Node[] = [];
+  for (let i = 0; i < 7; i++) {
+    const x = 110 + Math.floor(r() * 200);
+    const y = H - 9 - Math.floor(r() * 3);
+    out.push(rect(`ds${i}`, x, y, 0.5, 9, "#10261f"), rect(`dh${i}`, x - 1, y, 3, 1, "#c8d0ff", { opacity: 0.55 }), rect(`dh2${i}`, x, y - 1, 1, 3, "#c8d0ff", { opacity: 0.55 }), rect(`dc${i}`, x, y, 1, 1, "#ffffff"));
+    for (let k = 0; k < 6; k++) out.push(rect(`dd${i}${k}`, x + Math.cos(k) * 3, y + Math.sin(k) * 3, 0.5, 0.5, "#e8eaff", { opacity: 0.6 }));
+  }
+  for (let i = 0; i < 40; i++) {
+    const x = 90 + r() * 230;
+    const y = GROUND + 2 + r() * 8;
+    out.push(rect(`lf${i}`, Math.round(x * 2) / 2, Math.round(y * 2) / 2, 1, 0.5, i % 3 ? "#8a4a30" : i % 3 === 1 ? "#ff6fa8" : "#c9890f", { opacity: 0.6 }));
+  }
+  return <g>{out}</g>;
+}
+
 const SCENE: Node = (
   <>
     {glowDefs()}
@@ -901,6 +1013,7 @@ const SCENE: Node = (
     {moonDetail()}
     {clouds()}
     {moonRays()}
+    {farRidge()}
     {mountainsFine()}
     {hills()}
     {fog()}
@@ -909,7 +1022,10 @@ const SCENE: Node = (
     {castle()}
     {castleDetail()}
     {castleStone()}
+    {shingles()}
+    {castleFinish()}
     {waterfall()}
+    {waterfallDetail()}
     {forest("nt", NEAR_TREES, GROUND, "#0b1729")}
     {treeFringe("nt", NEAR_TREES, GROUND, "#0b1729", "#16304a")}
     {village()}
@@ -919,11 +1035,13 @@ const SCENE: Node = (
     {ground()}
     {fineGrass()}
     {campDetail()}
+    {pathDetail()}
     {campfire()}
     <g>{sprite("rb", ROBOT, 236, 73)}</g>
     <g>{sprite("ct", CAT, 268, 73)}</g>
     {creatureLife()}
     {foregroundGrass()}
+    {foregroundExtras()}
     {softGlows()}
   </>
 );
