@@ -99,7 +99,7 @@ export default async function Home({
       {/* Hero: heading and primary actions. */}
       <section className="gradient-hero relative isolate" aria-labelledby="home-title">
           <div className="home-hero-layout relative mx-auto flex max-w-6xl flex-col items-center">
-            <div className="home-hero-copy home-main-frame">
+            <div className="home-hero-copy">
               <span style={{ ["--d" as string]: "0.05s" }} className="hero-in home-hero-badge">
                 {badge}
               </span>
