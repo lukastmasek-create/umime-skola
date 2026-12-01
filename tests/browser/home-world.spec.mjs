@@ -5,7 +5,7 @@ import { writeFile } from "node:fs/promises";
 // the current homepage; database-backed sign-in, scoring and saved progress
 // remain covered separately by smoke.spec.mjs against a disposable test DB.
 const COURSE_PATHS = ["zakladni", "stredni", "prijimacky", "maturita", "sablony"];
-const SUBJECTS = ["matematika", "cestina", "anglictina", "prirodopis", "dejepis", "fyzika", "zemepis", "chemie", "literatura", "nemcina", "hudebka"];
+const SUBJECTS = ["matematika", "cestina", "anglictina", "prirodopis", "dejepis", "zemepis"];
 const FOOTER_PATHS = ["o-nas", "kontakt", "ochrana-soukromi", "podminky", "zasady-cookies"];
 
 test.beforeEach(async ({ context }) => {
@@ -67,21 +67,18 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     }));
     expect(overflow).toEqual([]);
 
-    const art = page.locator(".uh-backdrop-img");
+    const art = page.locator(".reference-hero-art");
     await expect(art).toHaveJSProperty("complete", true);
     expect(await art.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
     await expect(art).toHaveAttribute("alt", "");
     await expect(art).toHaveCSS("object-fit", "cover");
-    expect(await art.evaluate(image => image.currentSrc))
-      .toContain(width < 1024 ? "journey-mobile.webp" : "journey-desktop.webp");
-    await expect(page.locator(".uh-backdrop")).toHaveCount(1);
-    const coverage = await page.locator(".uh-backdrop").evaluate(backdrop => {
-      const artRect = backdrop.getBoundingClientRect();
-      const stageRect = backdrop.closest(".site-stage").getBoundingClientRect();
-      return { top: Math.abs(artRect.top - stageRect.top), bottom: Math.abs(artRect.bottom - stageRect.bottom) };
-    });
-    expect(coverage.top).toBeLessThanOrEqual(1);
-    expect(coverage.bottom).toBeLessThanOrEqual(1);
+    await expect(page.locator(".reference-subject")).toHaveCount(6);
+    for (const image of await page.locator(".reference-subject img, .journey-path img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty("complete", true);
+      expect(await image.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
+    }
+    await page.locator(".uh-hero").scrollIntoViewIfNeeded();
 
     await page.screenshot({ path: testInfo.outputPath(`hero-${width}.png`) });
     await page.locator(".uh-stats").scrollIntoViewIfNeeded();
@@ -146,7 +143,7 @@ test("all five course destinations render and footer cookie information works", 
     await expect(page.getByRole("heading", { level: 1, name: title, exact: true })).toBeVisible();
   }
   for (const path of FOOTER_PATHS) {
-    await expect(page.locator(`footer a[href="/cs/${path}"]`)).toHaveCount(1);
+    await expect(page.locator(`footer a[href="/cs/${path}"]:visible`)).toHaveCount(1);
   }
   const cookies = page.locator("footer").getByRole("button", { name: "Informace o cookies", exact: true });
   await cookies.click();
@@ -209,24 +206,17 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("subject and discovery carousels work with keyboard and real destinations", async ({ page }) => {
+test("subject grid and discovery carousel work with keyboard and real destinations", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openHome(page);
-  const cards = page.locator(".uhs-card");
+  const cards = page.locator(".reference-subject");
   expect(await cards.evaluateAll(links => links.map(link => link.getAttribute("href"))))
     .toEqual(SUBJECTS.map(subject => `/cs/kurzy/zakladni?predmet=${subject}#vyber-kurzu`));
   await cards.first().focus();
-  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Tab");
   await expect(cards.nth(1)).toBeFocused();
-  await page.keyboard.press("End");
-  await expect(cards.last()).toBeFocused();
-  await expect(page.locator(".uhs-next")).toBeDisabled();
-  await page.keyboard.press("Home");
-  await expect(cards.first()).toBeFocused();
-  await expect(page.locator(".uhs-prev")).toBeDisabled();
-  await page.locator(".uhs-next").click();
-  await expect(page.locator(".uhs-dots .uh-dot").nth(1)).toHaveAttribute("aria-current", "true");
+  await expect(page.locator(".uhs-all")).toHaveAttribute("href", "/cs/kurzy");
 
   const dots = page.locator(".uhb-dots .uh-dot");
   await dots.first().focus();
@@ -245,20 +235,11 @@ test("subject and discovery carousels work with keyboard and real destinations",
     .toEqual(["zakladna", "mazlicci", "farma", "mesto", "ekonomika"].map(path => `/cs/stale-hry/${path}`));
 });
 
-test("global pause persists, ambient animation pauses offscreen, and the mascot responds", async ({ page }) => {
+test("global pause persists and the illustrated mascot responds", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openHome(page);
   await expect(page.locator(".journey-guide")).toHaveAttribute("data-active", "true");
-  await expect(page.locator(".journey-sky")).toHaveAttribute("data-active", "true");
-  await expect(page.locator(".journey-lake")).toHaveAttribute("data-active", "false");
-  await expect(page.locator(".journey-ripple-a")).toHaveCSS("animation-play-state", "paused");
-  await page.locator("footer").scrollIntoViewIfNeeded();
-  await expect(page.locator(".journey-sky")).toHaveAttribute("data-active", "false");
-  await expect(page.locator(".journey-cloud-a")).toHaveCSS("animation-play-state", "paused");
-  await expect(page.locator(".journey-guide")).toHaveAttribute("data-active", "false");
-  await expect(page.locator(".journey-robot .hp-run-eyes")).toHaveCSS("animation-play-state", "paused");
-
   const pause = page.locator(".journey-motion");
   await pause.click();
   await expect(pause).toHaveAttribute("aria-pressed", "true");
@@ -281,7 +262,6 @@ test("reduced motion is static while all learning controls remain available", as
   await openHome(page);
   await expect(page.locator(".journey-motion")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".journey-motion")).toBeDisabled();
-  await expect(page.locator(".journey-effects")).toHaveAttribute("data-reduced", "true");
   await expectNoRunningWorldAnimations(page);
   await expect(page.locator(".uhb-play")).toHaveCount(0);
   await expectCourseLinks(page.locator(".journey-path"));
@@ -380,7 +360,7 @@ test("record homepage performance evidence from a cold browser context", async (
 
   await openHome(page);
   const homepageUrl = page.url();
-  await page.locator(".uh-backdrop-img").evaluate(image => image.decode());
+  await page.locator(".reference-hero-art").evaluate(image => image.decode());
   await expect(page.locator(".uh-stats")).not.toHaveAttribute("aria-busy", "true");
   // Fixed settling interval makes the single lab sample reproducible. It is
   // included in the report, and no performance threshold fails this test.
@@ -437,3 +417,43 @@ test("record homepage performance evidence from a cold browser context", async (
   await testInfo.attach("homepage-performance", { path: reportPath, contentType: "application/json" });
   console.info(`Homepage lab evidence: ${JSON.stringify(report.metrics)}`);
 });
+
+// UI-only fixtures: real authentication and persistence are covered in smoke.spec.mjs.
+test("signed-in dashboard displays API progress and handles overview failure", async ({ page }) => {
+  await page.route("**/api/profil?summary=1", route => route.fulfill({ json: {
+    loggedIn: true, name: "UI fixture", avatar: "robot", title: null, points: 240,
+    school: null, unlocks: [], level: 3, xp: 240, percent: 67,
+    neededForNext: 100, intoLevel: 67,
+  } }));
+  let overviewFails = false;
+  await page.route("**/api/domov-prehled", route => overviewFails
+    ? route.fulfill({ status: 503, json: {} })
+    : route.fulfill({ json: { loggedIn: true, streak: 5, completedCourses: 12, badges: 3 } }));
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/cs");
+  await expect(page.locator('.uh-dash [role="progressbar"]')).toHaveAttribute("aria-valuenow", "67");
+  await expect(page.locator(".uh-dash-num")).toHaveText(["5", "12", "3"]);
+  await expect(page.locator(".uh-dash-guest-links")).toHaveCount(0);
+  overviewFails = true;
+  await page.reload();
+  await expect(page.locator(".uh-dash-feedback")).toBeVisible();
+  await expect(page.locator(".uh-dash-num > [aria-hidden]")).toHaveText(["—", "—", "—"]);
+  overviewFails = false;
+  await page.locator(".uh-dash-feedback button").click();
+  await expect(page.locator(".uh-dash-num")).toHaveText(["5", "12", "3"]);
+});
+
+for (const locale of ["de", "uk", "ja"]) {
+  test(`translated reference cards fit at 360px: ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 900 });
+    await page.goto(`/${locale}`);
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.locator(".reference-subject, .journey-path, .uh-hero-btn, .uh-hero-chip, .uh-dash-guest-links a").evaluateAll(elements => elements.flatMap(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.left < -1 || rect.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 1
+        ? [el.textContent.trim()] : [];
+    }));
+    expect(overflow).toEqual([]);
+    await expect(page.locator(".reference-subject").first()).toHaveAttribute("href", `/${locale}/kurzy/zakladni?predmet=matematika#vyber-kurzu`);
+  });
+}

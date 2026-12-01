@@ -10,7 +10,7 @@ import { HomeWorldDashboard } from "@/components/home-world/HomeWorldDashboard";
 import { HomeWorldSubjects } from "@/components/home-world/HomeWorldSubjects";
 import { HomeWorldBanner } from "@/components/home-world/HomeWorldBanner";
 import { HomeWorldStats } from "@/components/home-world/HomeWorldStats";
-import { HomeWorldBackdrop } from "@/components/home-world/HomeWorldBackdrop";
+import "@/components/home-world/reference.css";
 import { HomeWorldPaths } from "@/components/home-world/HomeWorldPaths";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -54,16 +54,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   };
 
   return (
-    <div className="uh-home">
-      <HomeWorldBackdrop />
+    <div className="uh-home reference-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <HomeWorldHero locale={locale} />
-      <div className="uh-world">
-        <div className="uh-stack">
+      <div className="reference-columns">
+        <div className="reference-column reference-start">
+          <HomeWorldHero locale={locale} />
           <HomeWorldPaths locale={locale} />
-          <HomeWorldDashboard locale={locale} />
+        </div>
+        <div className="reference-column reference-play">
           <HomeWorldSubjects locale={locale} />
           <HomeWorldBanner locale={locale} />
+        </div>
+        <div className="reference-column reference-progress">
+          <HomeWorldDashboard locale={locale} />
           <HomeWorldStats locale={locale} />
         </div>
       </div>
