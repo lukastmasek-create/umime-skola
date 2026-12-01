@@ -14,6 +14,7 @@ import type { Snapshot } from "@/components/DailyChallenges";
 import { DashSidebar, NAV_ICONS, type DashNavKey } from "./DashSidebar";
 import { DashSprite, type DashSpriteKind } from "./DashSprites";
 import { DashHeroScene } from "./DashHeroScene";
+import { DashScene } from "./DashScene";
 import "./dashboard.css";
 
 type SubLink = { key: string; href: string; label: string };
@@ -209,6 +210,7 @@ function Hero({
   return (
     <section className="dash-hero" aria-label={t.title}>
       <DashHeroScene />
+      <DashScene />
       <div className="dash-hero-copy">
         <h1 className="dash-hero-title">
           {!ready ? (
