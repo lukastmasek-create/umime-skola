@@ -57,18 +57,70 @@
 .home-px .home-hero-action--gold { background: linear-gradient(#ffdf87, #ffc933); border-color: #ffe6a4; color: #211b2c; }
 .home-px .home-hero-action--violet { background: linear-gradient(#6b4fd8, #4a36b8); border-color: #c7b6ff; color: #fff2d4; }
 .home-px .home-hero-note { color: var(--home-muted); font-size: 1rem; }
+/* Personal hub: a bright sky-blue accent, distinct from the gold and violet primary actions. */
 .space-page.home-px .home-dashboard-entry {
   max-width: 56rem;
   margin-top: 20px;
-  --frame-edge: var(--home-line);
-  --frame-fill: linear-gradient(145deg, #102940f5, #0c2036f5);
+  --frame-edge: linear-gradient(110deg, #a5e5ff, #548fc3 55%, #a98bff);
+  --frame-fill: radial-gradient(ellipse at 0% 50%, #28618a88, transparent 65%), linear-gradient(115deg, #163650, #132943 65%, #292b50);
+  transition: translate .18s steps(3, end);
 }
-.space-page.home-px .home-dashboard-entry-icon { border-color: #536a8c; background: #193449; color: #8fd0ff; }
-.space-page.home-px .home-dashboard-entry h2 { color: var(--home-cream); }
-.space-page.home-px .home-dashboard-entry p { color: var(--home-muted); }
-.space-page.home-px .home-dashboard-entry-link { --motion-accent: #8fd0ff; border-color: #7085a8; background: #193449; color: var(--home-cream); box-shadow: inset 0 1px #ffffff18, 0 3px #071226; }
-.space-page.home-px .home-dashboard-entry-link:hover { background: #254760; border-color: #8fd0ff; }
+.space-page.home-px .home-dashboard-entry::before {
+  background: var(--frame-fill);
+}
+.space-page.home-px .home-dashboard-entry-icon {
+  width: 56px;
+  height: 56px;
+  border-color: #9cddff;
+  background: linear-gradient(145deg, #3979a3, #204867);
+  color: #e4f7ff;
+  box-shadow: inset 0 2px #ffffff30, 0 4px #0b2037;
+  transition: transform .18s steps(3, end);
+}
+.space-page.home-px .home-dashboard-entry h2 {
+  color: #fff2d4;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  letter-spacing: -.015em;
+}
+.space-page.home-px .home-dashboard-entry p { color: #e0eafa; }
+.space-page.home-px .home-dashboard-entry-link {
+  border-color: #c4eeff;
+  background: linear-gradient(#bcecff, #75c4f4);
+  color: #102940;
+  box-shadow: inset 0 2px #ffffff99, 0 4px #24577d;
+  transition: translate .15s steps(2, end), box-shadow .15s, background .15s;
+}
 .space-page.home-px .home-dashboard-entry-link > span { flex: 1 1 auto; min-width: 0; }
+.space-page.home-px .home-dashboard-entry-link::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: translate .18s steps(3, end);
+}
+.space-page.home-px .home-dashboard-entry:focus-within { --frame-edge: #d3f2ff; }
+.space-page.home-px .home-dashboard-entry-link:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .space-page.home-px .home-dashboard-entry:hover { --frame-edge: #bcecff; translate: 0 -2px; }
+  .space-page.home-px .home-dashboard-entry:hover .home-dashboard-entry-icon { transform: translateY(-2px); }
+  .space-page.home-px .home-dashboard-entry-link:hover { background: linear-gradient(#e0f6ff, #98d9ff); border-color: #e0f6ff; translate: 0 -2px; box-shadow: inset 0 2px #ffffff99, 0 6px #24577d; }
+  .space-page.home-px .home-dashboard-entry-link:hover::after { translate: 3px 0; }
+}
+.space-page.home-px .home-dashboard-entry-link:active { translate: 0 2px; background: #75c4f4; box-shadow: inset 0 2px #24577d55, 0 1px #24577d; }
+@media (max-width: 639px) {
+  .space-page.home-px .home-dashboard-entry { grid-template-columns: 56px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .space-page.home-px :is(.home-dashboard-entry, .home-dashboard-entry-icon, .home-dashboard-entry-link),
+  .space-page.home-px .home-dashboard-entry-link::after { transition: none; translate: none !important; }
+  .space-page.home-px .home-dashboard-entry-icon { transform: none !important; }
+}
+html[data-motion="off"] .space-page.home-px :is(.home-dashboard-entry, .home-dashboard-entry-icon, .home-dashboard-entry-link),
+html[data-motion="off"] .space-page.home-px .home-dashboard-entry-link::after { transition: none; translate: none !important; }
+html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transform: none !important; }
 /* No empty padded section when the visitor has no personal quiz status. */
 .home-px .home-daily-status:has(.home-daily-card) { padding-block: 0 24px; }
 .home-px .home-daily-card { color: var(--home-text); padding: 24px; }

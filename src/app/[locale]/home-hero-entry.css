@@ -131,6 +131,7 @@ html[data-motion="off"] .home-px .home-hero-action { transition: none; }
   --motion-accent: #ffd86b;
 }
 .home-px .home-hero-action--violet { --motion-accent: #c9abff; }
+.home-px .home-dashboard-entry-link { --motion-accent: #8fd0ff; }
 
 
 .home-px .home-hero-motes { display: none; }

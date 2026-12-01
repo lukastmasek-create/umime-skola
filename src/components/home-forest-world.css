@@ -149,7 +149,8 @@ body:has(.home-px)::after {
   z-index: -1;
   pointer-events: none;
   background-repeat: no-repeat;
-  background-size: 100% auto; /* image is 1.25x wider again than before (mirrored edges), upscaled 3600px wide with Lanczos */
+  background-size: 100% auto;
+  image-rendering: pixelated;
 }
 body:has(.home-px)::before {
   top: 0;
