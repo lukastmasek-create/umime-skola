@@ -44,6 +44,8 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
       return rect.left < -1 || rect.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 2;
     }).map(el => el.textContent));
     expect(overflow).toEqual([]);
-    await expect(page.locator(".home-destination").first()).toHaveCSS("transition-duration", "0s");
+    const firstDestination = page.locator(".home-destination").first();
+    await expect(firstDestination).toHaveCSS("transition-property", "none");
+    await expect(firstDestination).toHaveCSS("translate", "none");
   });
 }
