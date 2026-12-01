@@ -11,8 +11,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## User repository workflow
 
 - Work only in `lukastmasek-create/umime-skola` on GitHub.
-- Merge completed changes into `main` after appropriate validation; do not stop at an unmerged pull request or ask for merge permission again unless a new decision is genuinely required.
-- Keep each change easy to reverse: use identifiable commits and pull requests, record the resulting merge commit SHA, and prepare to revert the change if requested.
+- Commit completed changes directly to `main`. Skip local lint, type checks, tests, builds, and other validation commands unless the user asks for them.
+- Keep each change easy to reverse with an identifiable commit and report the resulting commit SHA.
 - Reverse changes with a new revert commit rather than rewriting `main` history.
 
 ## Visual consistency
