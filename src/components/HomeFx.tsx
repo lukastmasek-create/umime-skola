@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useMotionPreference } from "./useMotionPreference";
 
 // Efekty úvodní stránky (jen myš, ne dotyk): záře za kurzorem, pixelové jiskry za kurzorem,
 // magnetická hlavní tlačítka, 3D náklon karet a paralaxa karet v hero (.hs-card).
@@ -28,7 +29,9 @@ function step(s: Spring, k: number, dt: number) {
 }
 
 export function HomeFx() {
+  const reduced = useMotionPreference();
   useEffect(() => {
+    if (reduced) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const page = document.querySelector<HTMLElement>(".space-page");
     if (!page) return;
@@ -225,23 +228,11 @@ export function HomeFx() {
       glow.style.opacity = "0";
       kick();
     }
-    function onDown(e: PointerEvent) {
-      if (e.pointerType !== "mouse" || motionOff()) return;
-      if (!(e.target as Element | null)?.closest("a, button, summary")) return;
-      // malý výbuch jisker při kliknutí na cokoli klikacího
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2 + Math.random() * 0.5;
-        spark(e.clientX, e.clientY, Math.cos(a), Math.sin(a) * 0.6 + 0.4);
-      }
-    }
-
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onDown, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onDown);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       for (const it of tilts.values()) {
         it.el.style.removeProperty("--rx");
@@ -257,7 +248,7 @@ export function HomeFx() {
       glow.remove();
       document.querySelectorAll(".fx-spark").forEach((s) => s.remove());
     };
-  }, []);
+  }, [reduced]);
 
   return null;
 }

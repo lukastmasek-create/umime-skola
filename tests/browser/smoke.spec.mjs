@@ -49,6 +49,7 @@ test("login, quiz completion and sandbox preview work through the real app", asy
 
   await page.goto("/cs/code");
   await page.getByRole("tab", { name: "Čistý list" }).click();
+  await expect(page.getByRole("combobox", { name: "Projekt" })).toHaveValue(/.+/);
   await page.getByRole("textbox", { name: "Kód souboru index.html", exact: true }).fill('<h1>Smoke preview</h1><script>document.body.dataset.ran="yes"</script>');
   const preview = page.frameLocator('iframe[title="Živý náhled"]');
   await expect(preview.getByRole("heading", { name: "Smoke preview" })).toBeVisible();

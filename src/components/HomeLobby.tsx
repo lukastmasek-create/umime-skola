@@ -90,7 +90,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
 
   return (
     <section className="home-games" aria-labelledby="lobby-title">
-      <div className="home-games-heading">
+      <div className="home-games-heading" data-motion-reveal>
         <Gamepad2 aria-hidden="true" size={28} />
         <h2 id="lobby-title">{t.title}</h2>
       </div>
