@@ -36,6 +36,17 @@ type Extra = {
 };
 type Load<T> = "loading" | "error" | T;
 
+const DASHBOARD_ART = {
+  courses: "/home/overview/night-village/courses.webp",
+  games: "/home/overview/night-village/games.webp",
+  boards: "/home/overview/night-village/boards.webp",
+  pets: "/home/overview/night-village/pets.webp",
+  inventory: "/home/overview/night-village/inventory.webp",
+  achievements: "/home/overview/night-village/achievements.webp",
+  friends: "/home/overview/night-village/friends.webp",
+  shop: "/home/overview/night-village/shop.webp",
+};
+
 const nf = (locale: Locale, n: number) => new Intl.NumberFormat(locale).format(n);
 
 // Načte JSON z API přehledu; null = host (nepřihlášený), "error" = výpadek.
@@ -124,6 +135,11 @@ export function DashboardView({
 
   return (
     <div className="dash">
+      <picture className="dash-landscape">
+        <source media="(max-width: 639px)" srcSet="/home/overview/night-village/landscape-mobile.webp" />
+        <img src="/home/overview/night-village/landscape.webp" alt="" width={960} height={1440} decoding="async" />
+      </picture>
+      <div className="dash-night-sky" aria-hidden="true" />
       <DashSidebar t={t} hrefs={hrefs} settingsHref={`${p}/nastaveni`} settingsLabel={settingsLabel} />
       <div className="dash-main">
         <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
@@ -135,7 +151,7 @@ export function DashboardView({
               <BigCard
                 tone="courses"
                 href={hrefs.courses}
-                art="/home/lobby/review-scene-v1.webp"
+                art={DASHBOARD_ART.courses}
                 title={t.nav.courses}
                 desc={t.desc.courses}
                 action={t.continueCourses}
@@ -146,7 +162,7 @@ export function DashboardView({
               <BigCard
                 tone="games"
                 href={hrefs.games}
-                art="/home/lobby/city-scene-v1.webp"
+                art={DASHBOARD_ART.games}
                 title={t.nav.games}
                 desc={t.desc.games}
                 action={t.playGames}
@@ -288,7 +304,7 @@ function BigCard({
       <Link href={href} className="dash-card-link">
         <span className="dash-card-art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={art} alt="" width={384} height={256} loading="eager" decoding="async" />
+          <img src={art} alt="" width={504} height={336} loading="eager" decoding="async" />
           <span className="dash-card-badge">
             <DashSprite kind={icon} size={34} />
           </span>
@@ -319,22 +335,13 @@ function BigCard({
   );
 }
 
-const SMALL_ART: Record<string, string> = {
-  boards: "/home/lobby/boards-scene-v1.webp",
-  pets: "/home/lobby/pets-scene-v1.webp",
-  inventory: "/home/lobby/economy-scene-v1.webp",
-  achievements: "/home/lobby/daily-scene-v1.webp",
-  friends: "/home/lobby/together-scene-v1.webp",
-  shop: "/home/lobby/shop-scene-v1.webp",
-};
-
-function SmallCard({ tone, href, title, desc, stat, compactStat, open }: { tone: DashNavKey; href: string; title: string; desc: string; stat?: string; compactStat?: string; open: string }) {
+function SmallCard({ tone, href, title, desc, stat, compactStat, open }: { tone: keyof typeof DASHBOARD_ART; href: string; title: string; desc: string; stat?: string; compactStat?: string; open: string }) {
   return (
     <li className="dash-card dash-card--small" data-tone={tone}>
       <Link href={href} className="dash-card-link">
         <span className="dash-card-art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={SMALL_ART[tone]} alt="" width={384} height={256} loading="lazy" decoding="async" />
+          <img src={DASHBOARD_ART[tone]} alt="" width={504} height={336} loading="lazy" decoding="async" />
           <span className="dash-card-badge">
             <DashSprite kind={NAV_ICONS[tone]} size={26} />
           </span>
@@ -591,7 +598,7 @@ function PetPanel({ t, extra, href }: { t: DashboardText; extra: Load<Extra>; hr
       ) : (
         <div className="dash-pet-empty">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/home/lobby/pets-scene-v1.webp" alt="" width={384} height={256} loading="lazy" />
+          <img src={DASHBOARD_ART.pets} alt="" width={504} height={336} loading="lazy" />
           <p>{t.petNone}</p>
           <Link href={href} className="dash-btn dash-btn--mint dash-panel-target">
             {t.petAdopt}
@@ -666,13 +673,13 @@ function RecommendPanel({ t, snap, extra, hrefs, p, loading }: { t: DashboardTex
   const recs: { key: string; href: string; title: string; hint: string; icon: DashSpriteKind; art: string }[] = [];
   if (snap) {
     const claimable = [...snap.quests, ...snap.weekly].filter((q) => q.done && !q.claimed).length + snap.achievements.filter((a) => a.done && !a.claimed).length;
-    if (claimable > 0) recs.push({ key: "claim", href: hrefs.achievements, title: fill(t.rec.claim, claimable), hint: t.rec.claimHint, icon: "chest", art: "/home/lobby/economy-scene-v1.webp" });
-    if (snap.streak.atRisk) recs.push({ key: "streak", href: hrefs.courses, title: fill(t.rec.streak, snap.streak.current), hint: t.rec.streakHint, icon: "flame", art: "/home/lobby/review-scene-v1.webp" });
-    if (snap.reviewDue > 0) recs.push({ key: "review", href: `${p}/opakovani`, title: fill(t.rec.review, snap.reviewDue), hint: t.rec.reviewHint, icon: "book", art: "/home/lobby/review-scene-v1.webp" });
-    if (snap.pet && snap.pet.hunger < 40) recs.push({ key: "pet", href: hrefs.pets, title: fill(t.rec.pet, snap.pet.name || t.nav.pets), hint: t.rec.petHint, icon: "paw", art: "/home/lobby/pets-scene-v1.webp" });
+    if (claimable > 0) recs.push({ key: "claim", href: hrefs.achievements, title: fill(t.rec.claim, claimable), hint: t.rec.claimHint, icon: "chest", art: DASHBOARD_ART.inventory });
+    if (snap.streak.atRisk) recs.push({ key: "streak", href: hrefs.courses, title: fill(t.rec.streak, snap.streak.current), hint: t.rec.streakHint, icon: "flame", art: DASHBOARD_ART.courses });
+    if (snap.reviewDue > 0) recs.push({ key: "review", href: `${p}/opakovani`, title: fill(t.rec.review, snap.reviewDue), hint: t.rec.reviewHint, icon: "book", art: DASHBOARD_ART.courses });
+    if (snap.pet && snap.pet.hunger < 40) recs.push({ key: "pet", href: hrefs.pets, title: fill(t.rec.pet, snap.pet.name || t.nav.pets), hint: t.rec.petHint, icon: "paw", art: DASHBOARD_ART.pets });
   }
-  recs.push({ key: "quiz", href: `${p}/denni-kviz`, title: t.rec.quiz, hint: t.rec.quizHint, icon: "target", art: "/home/lobby/daily-scene-v1.webp" });
-  recs.push({ key: "explore", href: hrefs.courses, title: t.rec.explore, hint: t.rec.exploreHint, icon: "book", art: "/home/lobby/review-scene-v1.webp" });
+  recs.push({ key: "quiz", href: `${p}/denni-kviz`, title: t.rec.quiz, hint: t.rec.quizHint, icon: "target", art: DASHBOARD_ART.games });
+  recs.push({ key: "explore", href: hrefs.courses, title: t.rec.explore, hint: t.rec.exploreHint, icon: "book", art: DASHBOARD_ART.courses });
   const shown = recs.slice(0, 3);
   return (
     <Panel icon="target" title={t.recommended} tone="coral">

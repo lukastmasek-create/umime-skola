@@ -1,9 +1,8 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import "./dash-hero.css";
 
 // Dekorativní pixelová noční krajina pro uvítací banner nástěnky (16bitový styl).
-// Bez textu a bez hooků: celá scéna se sestaví jednou při načtení modulu a funguje
-// na serveru i na klientovi. Levá polovina je klidná a tmavá kvůli nadpisu, který
+// Statická geometrie se sestaví jednou při načtení modulu. Levá polovina je klidná a tmavá kvůli nadpisu, který
 // pokládá jiná komponenta; detaily (hrad, vodopád, oheň, robot, kočka) jsou vpravo.
 
 const W = 320;
@@ -406,6 +405,16 @@ const CAT = [
   ".cCCc.cCCcc.",
 ];
 
+const BOOKS = [
+  "..rrrrrrr",
+  ".rCCCCCCr",
+  ".RRRRRRRR",
+  "AaaaaaaaA",
+  "AAAAAAAAA",
+  ".cCCCCCc.",
+  ".SSSSSSS.",
+];
+
 const FLAME_A = ["...O...", "...YO..", "..OYY..", "..YyYO.", ".OYyyO.", ".OYyyYO", "OYyCyYO", ".OYYYO."];
 const FLAME_B = ["....O..", "..OY...", "..YYO..", ".OYyY..", ".OYyyO.", "OYyyyO.", "OYyCyYO", ".OYYYO."];
 
@@ -632,7 +641,6 @@ function owl(): Node {
 }
 
 /** Tábor: stan, dalekohled, knihy na polenu, svítící houby, rákosí a potok z jezírka. */
-const TELESCOPE = ["....KKK", "...KLLK", "..KLLK.", ".KLLK..", "..hh...", "..hh...", ".h.h.h.", "h..h..h"];
 const MUSH_U = [".UUU.", "UWUUU", "..a..", "..a.."];
 const MUSH_F = [".FFF.", "FFWFF", "..C..", "..C.."];
 function campDetail(): Node {
@@ -652,7 +660,6 @@ function campDetail(): Node {
   out.push(rect("tflag", 213, 69, 1, 3, "#cfc6e2"), rect("tflag2", 214, 69, 3, 2, "#ffc933"));
   out.push(rect("trope1", 201, 84, 3, 1, "#8a7a6a"), rect("trope2", 223, 84, 3, 1, "#8a7a6a"));
   // Dalekohled mezi stanem a robotem.
-  out.push(...sprite("tel", TELESCOPE, 227, 78));
   // Poleno s knihami u ohně.
   out.push(rect("log", 246, 84, 10, 2, "#3a2a20"), rect("logt", 246, 84, 10, 1, "#6b4a30"));
   out.push(rect("bk1", 249, 82, 6, 2, "#e5484d"), rect("bk1s", 249, 83, 6, 1, "#a3304a"), rect("bk2", 250, 80, 5, 2, "#4f7fd6"), rect("bk2s", 250, 81, 5, 1, "#2a4a96"), rect("bk3", 249, 78, 5, 2, "#ffc933"), rect("bk3s", 249, 79, 5, 1, "#c9890f"));
@@ -681,24 +688,6 @@ function foregroundGrass(): Node {
     out.push(rect(`fs${i}`, x, y + 1, 1, 6, "#10261f"), <g key={`ff${i}`} className={["dash-hero-tw1", "dash-hero-tw2", "dash-hero-tw3"][i % 3]}>{rect(`fh${i}`, x, y, 1, 1, cols[i % 4])}{rect(`fh2${i}`, x - 1, y, 3, 1, cols[i % 4], { opacity: 0.4 })}</g>);
   }
   return <g>{out}</g>;
-}
-
-/** Mrkání očí a ocas kočky: překryvné snímky přes sprity. */
-function creatureLife(): Node {
-  return (
-    <g>
-      <g className="dash-hero-blink">
-        {rect("rbe1", 240, 78, 1, 1, "#dfe4f5")}
-        {rect("rbe2", 244, 78, 1, 1, "#dfe4f5")}
-        {rect("cte1", 269, 77, 1, 1, "#fff2d4")}
-        {rect("cte2", 273, 77, 1, 1, "#fff2d4")}
-      </g>
-      <g className="dash-hero-frame-a-slow">{rect("tla", 279, 80, 1, 1, "#fff2d4")}</g>
-      <g className="dash-hero-frame-b-slow">{rect("tlb", 280, 80, 1, 1, "#fff2d4")}{rect("tlb2", 280, 79, 1, 1, "#fff2d4")}</g>
-      <g className="dash-hero-antenna">{rect("an1", 241, 72, 3, 1, "#ffe08b")}{rect("an2", 242, 71, 1, 3, "#ffe08b")}</g>
-      <g className="dash-hero-glow"><g opacity={0.14}>{blob("rbg", 242, 78, 6, "#7cf0d0")}</g></g>
-    </g>
-  );
 }
 
 /* ---------- Jemné vrstvy: plynulé záře, mlha, paprsky a polovičně velké detaily ---------- */
@@ -1037,18 +1026,39 @@ const SCENE: Node = (
     {campDetail()}
     {pathDetail()}
     {campfire()}
-    <g>{sprite("rb", ROBOT, 236, 73)}</g>
-    <g>{sprite("ct", CAT, 268, 73)}</g>
-    {creatureLife()}
+    <g className="dash-hero-voxy">
+      {rect("robotShadow", 226, 88, 14, 1, "#071226", { opacity: 0.65 })}
+      <g className="dash-hero-step">
+        {sprite("rb", ROBOT, 225, 75)}
+        {sprite("bk", BOOKS, 234, 80)}
+      </g>
+    </g>
+    <g className="dash-hero-cat">
+      {rect("catShadow", 284, 93, 10, 1, "#071226", { opacity: 0.65 })}
+      <g className="dash-hero-step">{sprite("ct", CAT, 283, 80)}</g>
+    </g>
     {foregroundGrass()}
     {foregroundExtras()}
     {softGlows()}
   </>
 );
 
-export function DashHeroScene({ className }: { className?: string }) {
+export function DashHeroScene() {
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      scene.toggleAttribute("data-offscreen", !entry.isIntersecting);
+    });
+    observer.observe(scene);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className={"dash-hero-scene " + (className ?? "")} aria-hidden>
+    <div ref={sceneRef} className="dash-hero-scene" aria-hidden>
       <svg
         className="dash-hero-svg"
         viewBox={`0 0 ${W} ${H}`}

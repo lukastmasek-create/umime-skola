@@ -42,6 +42,8 @@
 
 /* ---------------------------------------------------------------- hlavička */
 .site-header.chrome-px {
+  /* Match the four face colors in public/brand/ikona.svg. */
+  --cp-stripe: linear-gradient(90deg, #3248f0 0 25%, #ff5a3c 25% 50%, #ffc933 50% 75%, #17a864 75%);
   background-color: #0d1431 !important;
   background-image: url("/brand/header-bg-v1.webp") !important;
   background-size: cover !important;
@@ -53,7 +55,7 @@
 .site-header.chrome-px::after {
   /* barevný proužek pod hlavičkou, jako podtržení nadpisů na úvodní stránce */
   content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px;
-  background: var(--cp-stripe); background-size: 280px 3px; opacity: 0.9; pointer-events: none;
+  background: var(--cp-stripe); background-size: 280px 3px; opacity: 1; pointer-events: none;
 }
 .site-header.chrome-px[data-scrolled] {
   background-color: #0b122d !important;
