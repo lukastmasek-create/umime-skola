@@ -136,16 +136,23 @@
 @keyframes hp-scene-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hp-home-scene { animation: none; } }
 
-/* Single cover picture: sticky, so it fills the window while the page scrolls over it (works on iOS too). */
-.home-px .hp-home-forest { display: block; overflow: visible; }
-.hp-home-cover {
-  position: sticky;
-  top: 0;
-  display: block;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  background: #1450c8 url(/home/world/home-cover.webp) center / cover no-repeat;
-  image-rendering: pixelated;
+/* One picture spans the whole page, header to footer: it lives on the body and scrolls with the content. */
+html:has(.home-px) { background: #0b1f4a; }
+body:has(.home-px) {
+  background:
+    linear-gradient(#06122859, #06122840 40%, #06122866),
+    #1a4fb8 url(/home/world/home-cover-3x.webp) center top / cover no-repeat;
 }
-.hp-home-forest-shade { background: linear-gradient(#06122833, #0612284d 55%, #06122866); }
+body:has(.home-px) .hp-home-forest { display: none; }
+body:has(.home-px) > footer.site-footer.chrome-px {
+  background: linear-gradient(#06122800, #06122899) !important;
+  box-shadow: none;
+}
+body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
+body:has(.home-px) .sf-scene,
+body:has(.home-px) .sf-ground,
+body:has(.home-px) .sf-seam,
+body:has(.home-px) .chrome-sky { display: none; }
+body:has(.home-px) .space-page.home-px { background: transparent !important; }
+body:has(.home-px) .world::before,
+body:has(.home-px) .world::after { display: none !important; }
