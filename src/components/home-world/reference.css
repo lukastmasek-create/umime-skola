@@ -186,3 +186,9 @@ body > .site-stage:has(.reference-home) > footer.site-footer.uh-footer { padding
 .site-stage:has(.reference-home) .uh-footer-h { display: none; }
 .site-stage:has(.reference-home) .uh-footer-links li { list-style: none; }
 .site-stage:has(.reference-home) .uh-footer-copy { text-align: center; background: none; }
+/* Preserve the shared shortcut markup while matching this compact reference. */
+.reference-home .uh-hero-chip { flex-direction: row; align-items: center; }
+.reference-home .uh-shortcut-icon { width: 30px; height: 30px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.reference-home .uh-shortcut-label { flex: 1; text-wrap: initial; }
+.reference-home .uh-hero-chip .uh-shortcut-arrow { position: static; width: 14px; height: 18px; color: #ffd35a; }
+.reference-home .uh-hero-chip:focus-visible { outline: 3px solid #fff0a1; outline-offset: -5px; }

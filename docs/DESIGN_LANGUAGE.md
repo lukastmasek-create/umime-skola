@@ -86,6 +86,10 @@ Primary-school refinement: avoid a table-like filter grid on both phones and des
 
 Keep the first two hero actions yellow and purple: warm amber/yellow with dark copy for exploring, rich violet with cream copy for joining. Use subtle raised gradients, visible contrasting borders, Onest labels at 1.0625rem and supporting copy at .875rem. The two desktop actions share equal-width columns, stack below 768px, and grow vertically with translated text. Keep icons from shrinking and allow the copy to wrap without truncation. Preserve destinations and both motion preferences.
 
+### Homepage shortcuts (2026-12-01)
+
+The four hero shortcuts use raised navy panels with a restrained destination-colored top edge, inset pixel-icon tile, readable 1rem Onest label and decorative arrow. Keep them secondary to the yellow/purple primary actions. Use four columns on desktop, two below 1024px, and one below 360px. On phones the icon and label form a vertical stack; short rows return below 360px. Preserve real destinations, translated link names, visible focus states and motion preferences.
+
 ## Reference homepage direction (2026-12-01, supersedes journey layout above)
 
 The user supplied a compact three-panel pixel-art reference and requested implementation. The active `.reference-home` now uses an ink-blue canvas, stepped illustrated subject cartridges, two-column school-path cards, raised gold actions, and a compact dashboard/statistics column. `reference.css` scopes this direction and adapts the reference's three sequential mobile sections into three columns on wide screens. `HomeWorldBackdrop` is no longer mounted here; the earlier journey assets remain available for other uses and reversal. The hero uses generated robot/cat artwork with a live accessible greeting target. The subject section is a six-card grid, with all additional subjects available from its all-courses link. The discovery carousel, real API data, translated labels, shared navigation, privacy controls, and footer links remain. See `REFERENCE_HOMEPAGE.md` for art provenance and rollback instructions.
