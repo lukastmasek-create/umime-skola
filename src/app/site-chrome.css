@@ -13,6 +13,51 @@
 .site-header a.header-shop { border: 2px solid transparent; background: transparent; color: var(--muted); box-shadow: none; }
 .site-header a.header-shop:hover, .site-header a.header-shop[aria-current] { background: transparent; color: var(--foreground); }
 .site-header :is(a, button):focus-visible, .site-footer :is(a, button):focus-visible { outline: 3px solid var(--accent-500); outline-offset: 3px; }
+
+.streak-nudge,
+.streak-nudge-content {
+  transition-property: none;
+}
+.streak-nudge {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-rows: 1fr;
+}
+.streak-nudge-clip {
+  min-height: 0;
+  overflow: clip;
+}
+.streak-nudge[data-dismissed] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .streak-nudge {
+    --streak-duration: 240ms;
+    transition: grid-template-rows var(--streak-duration) var(--motion-ease, ease-out),
+      visibility var(--streak-duration);
+  }
+  html:not([data-motion="off"]) .streak-nudge[data-dismissed] {
+    --streak-duration: var(--motion-fast, 180ms);
+  }
+  html:not([data-motion="off"]) .streak-nudge-content {
+    transition: opacity var(--streak-duration) ease, translate var(--streak-duration) var(--motion-ease, ease-out);
+  }
+  html:not([data-motion="off"]) .streak-nudge[data-dismissed] .streak-nudge-content {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  @starting-style {
+    html:not([data-motion="off"]) .streak-nudge:not([data-dismissed]) {
+      grid-template-rows: 0fr;
+    }
+    html:not([data-motion="off"]) .streak-nudge:not([data-dismissed]) .streak-nudge-content {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
 .site-menu { box-shadow: 0 14px 30px #0003; animation: chrome-in 220ms ease-out both; }
 .site-menu > div > div > button { border-color: var(--border); background: var(--surface-muted); }
 .menu-items { animation: chrome-in 180ms ease-out both; }
