@@ -74,7 +74,7 @@ test("overview artwork loads and ambient animation respects motion settings", as
   await scene.scrollIntoViewIfNeeded();
   await expect(voxy).toHaveCSS("animation-play-state", "running");
   await page.locator(".dash-menu-btn").click();
-  await expect(page.locator(".dash-nav-art")).toBeVisible();
+  await expect(page.locator(".dash-nav-art")).toHaveCount(0);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(voxy).toHaveCSS("animation-name", "none");

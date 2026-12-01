@@ -7,6 +7,7 @@ import "./home-motion.css";
 import "@/components/home-trans-cinematic.css";
 import "@/components/home-forest-world.css";
 import "./home-hero-entry.css";
+import "./home-unified.css";
 import { LazyHomeLobby } from "@/components/HomeLazy";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { HeroTitle } from "@/components/HeroTitle";
@@ -96,16 +97,17 @@ export default async function Home({
       <HomeFx />
       <HomeCoinHud t={tt} />
       {/* Hero: heading and primary actions. */}
-      <section className="gradient-hero relative isolate overflow-hidden">
+      <section className="gradient-hero relative isolate" aria-labelledby="home-title">
           <div className="home-hero-motes" aria-hidden="true">
             {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
           </div>
           <div className="home-hero-layout relative mx-auto flex max-w-6xl flex-col items-center">
-            <div className="home-hero-copy">
+            <div className="home-hero-copy home-main-frame">
               <span style={{ ["--d" as string]: "0.05s" }} className="hero-in home-hero-badge">
                 {badge}
               </span>
               <h1
+                id="home-title"
                 className="home-hero-title hero-in neon-h1"
                 style={{ ["--d" as string]: "0.09s" }}
               >
@@ -126,11 +128,11 @@ export default async function Home({
               <p className="hero-in home-hero-note" style={{ ["--d" as string]: "0.37s" }}>
                 {a.teacherHint}{" "}
                 <Link href={`/${locale}/registrace`} className="font-bold text-[var(--accent-green)] hover:underline">
-                  {a.accountLink} →
+                  {a.accountLink}
                 </Link>
               </p>
             </div>
-            <aside className="home-dashboard-entry hero-in" style={{ ["--d" as string]: "0.43s" }} aria-labelledby="home-dashboard-title">
+            <aside className="home-dashboard-entry home-main-frame hero-in" style={{ ["--d" as string]: "0.43s" }} aria-labelledby="home-dashboard-title">
               <span className="home-dashboard-entry-icon" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M3 3h7v7H3zM14 3h7v11h-7zM3 14h7v7H3zM14 18h7v3h-7z" />
@@ -142,14 +144,13 @@ export default async function Home({
               </div>
               <Link href={`/${locale}/prehled`} className="home-dashboard-entry-link">
                 <span>{OPEN_DASHBOARD[locale]}</span>
-                <span aria-hidden="true">→</span>
               </Link>
             </aside>
           </div>
       </section>
 
       <div id="hrat" className="zone hp-z1 home-anchor">
-        <section className="reveal relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6">
+        <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
           <DailyQuizTeaser locale={locale} />
         </section>
 

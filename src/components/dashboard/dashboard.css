@@ -114,15 +114,6 @@
 .dash-nav { display: none; padding: 4px 12px 16px; }
 .dash-nav[data-open] { display: block; animation: dash-drop .16s steps(4, end) both; }
 @keyframes dash-drop { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
-.dash-nav-art {
-  height: clamp(68px, 12vw, 110px);
-  margin-top: 12px;
-  border: 1px solid var(--d-line-soft);
-  border-radius: 10px;
-  background: linear-gradient(180deg, #0b133044, transparent 40%, #0b133066),
-    url("/home/overview/night-village/sidebar.webp") center 58% / cover no-repeat;
-  image-rendering: pixelated;
-}
 .dash-nav ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 .dash-nav-link, .dash-customize {
   display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px;
@@ -156,7 +147,6 @@
   .dash-nav ul { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .dash-customize { margin-top: auto; flex-shrink: 0; }
   .dash-nav ul { margin-bottom: 16px; }
-  .dash-nav-art { flex: 1 0 72px; max-height: 132px; margin: auto 0 14px; }
 }
 
 /* ------------------------------------------------------------ main + hero */

@@ -131,9 +131,7 @@ html[data-motion="off"] .home-px .home-hero-action { transition: none; }
   --motion-accent: #ffd86b;
 }
 .home-px .home-hero-action--violet { --motion-accent: #c9abff; }
-.home-px .home-dashboard-entry-link { --motion-accent: #ffd86b; }
-.home-px .lobby-card { --motion-accent: #8fd0ff; }
-.home-px .lobby-tab { --motion-accent: #b49cff; }
+
 
 .home-px .home-hero-motes { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -147,6 +145,7 @@ html[data-motion="off"] .home-px .home-hero-action { transition: none; }
     position: absolute;
     inset: 0;
     display: block;
+    overflow: clip;
     pointer-events: none;
     z-index: -1;
   }
@@ -182,18 +181,15 @@ html[data-motion="off"] .home-px .home-hero-action { transition: none; }
   :root:not([data-motion="off"]) .home-px .home-hero-action:focus-visible::after {
     animation: home-action-sheen 620ms var(--motion-ease);
   }
-  :root:not([data-motion="off"]) .home-px :is(.home-hero-action > span, .home-dashboard-entry-link > span:last-child, .lobby-card) {
-    transition: translate 260ms cubic-bezier(.2, .8, .25, 1.25), box-shadow var(--motion-fast) var(--motion-ease);
+  :root:not([data-motion="off"]) .home-px .home-hero-action > span {
+    transition: translate 260ms cubic-bezier(.2, .8, .25, 1.25);
   }
   :root:not([data-motion="off"]) .home-px .home-hero-action:active > span { translate: 0 3px; }
-  :root:not([data-motion="off"]) .home-px .home-dashboard-entry-link:focus-visible > span:last-child { translate: 4px 0; }
 
   @media (hover: hover) and (pointer: fine) {
     :root:not([data-motion="off"]) .home-px .home-hero-action:hover::after {
       animation: home-action-sheen 620ms var(--motion-ease);
     }
-    :root:not([data-motion="off"]) .home-px .home-dashboard-entry-link:hover > span:last-child { translate: 4px 0; }
-    :root:not([data-motion="off"]) .home-px .lobby-card:hover { translate: 0 -4px; }
   }
 }
 

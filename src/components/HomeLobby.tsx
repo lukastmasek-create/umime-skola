@@ -1,155 +1,118 @@
 "use client";
 
-import { Icon } from "@/components/Icon";
-import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
-import { Gamepad2, Flame, Users, Play } from "lucide-react";
-import { PixelIcon } from "@/components/HomePixelArt";
-import { useMotionPreference } from "./useMotionPreference";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Gamepad2, Flame, Users } from "lucide-react";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 
 type TabKey = "play" | "challenge" | "together";
-type Card = { key: string; href: string; icon: string; grad: string };
+type Destination = { key: string; path: string; tone: string };
+const DESTINATIONS: Record<string, Destination> = {
+  farm: { key: "farm", path: "/stale-hry/farma", tone: "mint" },
+  city: { key: "city", path: "/stale-hry/mesto", tone: "sky" },
+  economy: { key: "economy", path: "/stale-hry/ekonomika", tone: "coral" },
+  pets: { key: "pets", path: "/stale-hry/mazlicci", tone: "violet" },
+  daily: { key: "daily", path: "/denni-kviz", tone: "gold" },
+  escape: { key: "escape", path: "/unikovky", tone: "sky" },
+  review: { key: "review", path: "/opakovani", tone: "mint" },
+  boards: { key: "boards", path: "/zebricky", tone: "gold" },
+  together: { key: "together", path: "/hrat-spolecne", tone: "coral" },
+  shop: { key: "shop", path: "/obchod", tone: "violet" },
+};
+const TAB_KEYS: TabKey[] = ["play", "challenge", "together"];
+const TAB_ITEMS: Record<TabKey, string[]> = {
+  play: ["farm", "city", "economy", "pets"],
+  challenge: ["daily", "escape", "review", "boards"],
+  together: ["together", "boards", "shop", "escape"],
+};
+const TAB_ICONS = { play: Gamepad2, challenge: Flame, together: Users };
 
-// Zbývá do půlnoci (denní výzva se mění o půlnoci); před načtením prázdné, ať nedojde k nesouladu při hydrataci.
+// Keep the existing local-midnight countdown, without hydration-dependent server text.
 function useUntilMidnight() {
-  const [t, setT] = useState("");
+  const [left, setLeft] = useState("");
   useEffect(() => {
     const tick = () => {
       const now = new Date();
       const end = new Date(now);
       end.setHours(24, 0, 0, 0);
-      const s = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
-      const p = (n: number) => String(n).padStart(2, "0");
-      setT(`${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`);
+      const seconds = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
+      const pad = (n: number) => String(n).padStart(2, "0");
+      setLeft(`${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`);
     };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
-  return t;
+  return left;
 }
 
 export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const left = useUntilMidnight();
-  const reduced = useMotionPreference();
-  const l = `/${locale}`;
 
-  const cards: Record<TabKey, Card[]> = {
-    play: [
-      { key: "farm", href: `${l}/stale-hry/farma`, icon: "farm", grad: "from-[#2fae6d] to-[#0c3b2c]" },
-      { key: "city", href: `${l}/stale-hry/mesto`, icon: "city", grad: "from-[#3b5bff] to-[#0e1a5c]" },
-      { key: "economy", href: `${l}/stale-hry/ekonomika`, icon: "economy", grad: "from-[#e0584a] to-[#5a1f2b]" },
-      { key: "pets", href: `${l}/stale-hry/mazlicci`, icon: "pets", grad: "from-[#7b3dff] to-[#1a0d4d]" },
-    ],
-    challenge: [
-      { key: "daily", href: `${l}/denni-kviz`, icon: "daily", grad: "from-[#3b5bff] to-[#0e1a5c]" },
-      { key: "escape", href: `${l}/unikovky`, icon: "escape", grad: "from-[#1ec5ff] to-[#0a2b4d]" },
-      { key: "review", href: `${l}/opakovani`, icon: "review", grad: "from-[#f2a35e] to-[#7a2a2a]" },
-      { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#ffc933] to-[#7a4a0a]" },
-    ],
-    together: [
-      { key: "together", href: `${l}/hrat-spolecne`, icon: "together", grad: "from-[#e0584a] to-[#5a1f2b]" },
-      { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#ffc933] to-[#7a4a0a]" },
-      { key: "shop", href: `${l}/obchod`, icon: "shop-bag", grad: "from-[#7b3dff] to-[#1a0d4d]" },
-      { key: "escape", href: `${l}/unikovky`, icon: "escape", grad: "from-[#1ec5ff] to-[#0a2b4d]" },
-    ],
-  };
+  function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight": next = (index + 1) % TAB_KEYS.length; break;
+      case "ArrowLeft": next = (index + TAB_KEYS.length - 1) % TAB_KEYS.length; break;
+      case "Home": next = 0; break;
+      case "End": next = TAB_KEYS.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setTab(TAB_KEYS[next]);
+    buttons.current[next]?.focus();
+  }
 
-  const tabs: [TabKey, string, typeof Gamepad2][] = [
-    ["play", t.tabs.play, Gamepad2],
-    ["challenge", t.tabs.challenge, Flame],
-    ["together", t.tabs.together, Users],
-  ];
-  const quick: Record<string, Card> = {
-    daily: { key: "daily", href: `${l}/denni-kviz`, icon: "daily", grad: "from-[#e0584a] to-[#5a1f2b]" },
-    boards: { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#d69a27] to-[#5c3214]" },
-    review: { key: "review", href: `${l}/opakovani`, icon: "review", grad: "from-[#398d84] to-[#173e57]" },
-    shop: { key: "shop", href: `${l}/obchod`, icon: "shop-bag", grad: "from-[#754bd9] to-[#231651]" },
-  };
+  function destination(key: string, label?: string, compact = false) {
+    const item = DESTINATIONS[key];
+    const copy = t.games[key];
+    return (
+      <li key={key}>
+        <Link href={`/${locale}${item.path}`} className={`home-destination home-main-frame${compact ? " home-destination--compact" : ""}`} data-tone={item.tone}>
+          <span className="home-destination-art" aria-hidden="true">
+            <Image src={`/home/lobby/${key}-scene-v1.webp`} alt="" width={640} height={360} sizes="(max-width: 359px) 90vw, (max-width: 767px) 45vw, 260px" loading="lazy" />
+          </span>
+          <span className="home-destination-copy">
+            <span className="home-destination-title">{label || copy.name}</span>
+            <span className="home-destination-description">{copy.tag}</span>
+            {key === "daily" && (
+              <span className="home-destination-clock" aria-live="off">{t.endsIn} <span>{left || "--:--:--"}</span></span>
+            )}
+            <span className="home-destination-action" aria-hidden="true">{compact || key === "boards" || key === "shop" || key === "review" ? label || copy.name : t.playBtn}</span>
+          </span>
+        </Link>
+      </li>
+    );
+  }
 
   return (
-    <section className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="lobby-title">
-      <div className="lobby-shell" data-motion-reveal>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="hp-head">
-            <PixelIcon kind="pad" />
-            <h2 id="lobby-title" className="text-2xl font-bold tracking-tight sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
-              {t.title}
-            </h2>
-          </div>
-          <div role="tablist" aria-label={t.title} className="lobby-tabs">
-            {tabs.map(([k, label, TabIcon]) => (
-              <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className="lobby-tab">
-                {tab === k && (
-                  <motion.span
-                    layoutId={reduced ? undefined : "lobby-pill"}
-                    className="lobby-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7 }}
-                  />
-                )}
-                <span className="relative flex items-center gap-1.5">
-                  <TabIcon aria-hidden className="h-4 w-4" /> {label}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-5">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.ul
-              key={tab}
-              initial={reduced ? false : { opacity: 0.65 }}
-              animate={{ opacity: 1 }}
-              exit={reduced ? undefined : { opacity: 0.55, transition: { duration: 0.1 } }}
-              transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-2 gap-3"
-            >
-              {cards[tab].map((c, i) => (
-                <motion.li
-                  key={c.key + i}
-                  initial={reduced ? false : { y: 14, scale: 0.97 }}
-                  animate={{ y: 0, scale: 1 }}
-                  transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 305, damping: 22, delay: i * 0.045 }}
-                >
-                  <Link href={c.href} className={`lobby-card bg-gradient-to-br ${c.grad}`}>
-                    <Icon name={c.icon} size={64} className="lobby-emoji" />
-                    <span className="lobby-play" aria-hidden>
-                      <Play className="h-4 w-4" />
-                    </span>
-                    <span className="relative mt-auto block">
-                      <span className="block text-lg font-bold leading-tight">{t.games[c.key].name}</span>
-                      <span className="block text-xs text-white/75">{t.games[c.key].tag}</span>
-                    </span>
-                  </Link>
-                </motion.li>
-              ))}
-            </motion.ul>
-          </AnimatePresence>
-        </div>
-
-        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={t.promoTag}>
-          {t.quick.map(({ key, label }) => {
-            const c = quick[key];
-            return (
-              <li key={key} className="min-w-0">
-                <Link href={c.href} className={`lobby-card lobby-feature-card bg-gradient-to-br ${c.grad}`}>
-                  <Icon name={c.icon} size={64} className="lobby-emoji" />
-                  <span className="lobby-play" aria-hidden><Play className="h-4 w-4" /></span>
-                  <span className="relative mt-auto block min-w-0">
-                    <span className="block text-lg font-bold leading-tight">{label}</span>
-                    <span className="block text-xs text-white/85">{t.games[key].tag}</span>
-                    {key === "daily" && <span className="lobby-feature-clock block text-xs text-white/90" aria-live="off">{t.endsIn} <span className="font-mono tabular-nums">{left || "--:--:--"}</span></span>}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+    <section className="home-games" aria-labelledby="lobby-title">
+      <div className="home-games-heading" data-motion-reveal>
+        <Gamepad2 aria-hidden="true" size={28} />
+        <h2 id="lobby-title">{t.title}</h2>
       </div>
+      <div role="tablist" aria-label={t.title} className="home-game-tabs">
+        {TAB_KEYS.map((key, index) => {
+          const TabIcon = TAB_ICONS[key];
+          return (
+            <button key={key} ref={(el) => { buttons.current[index] = el; }} type="button" role="tab" id={`home-tab-${key}`} aria-controls={`home-panel-${key}`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1} onClick={() => setTab(key)} onKeyDown={(event) => navigateTabs(event, index)}>
+              <TabIcon aria-hidden="true" size={20} />
+              <span>{t.tabs[key]}</span>
+            </button>
+          );
+        })}
+      </div>
+      {TAB_KEYS.map((key) => (
+        <div key={key} id={`home-panel-${key}`} role="tabpanel" aria-labelledby={`home-tab-${key}`} hidden={tab !== key} tabIndex={0}>
+          {tab === key && <ul className="home-game-grid">{TAB_ITEMS[key].map((item) => destination(item))}</ul>}
+        </div>
+      ))}
+      <ul className="home-game-grid home-game-shortcuts" aria-label={t.quick.map(({ label }) => label).join(", ")}>
+        {t.quick.map(({ key, label }) => destination(key, label, true))}
+      </ul>
     </section>
   );
 }
