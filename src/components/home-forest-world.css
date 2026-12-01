@@ -135,3 +135,17 @@
 .hp-home-scene { animation: hp-scene-in .9s ease-out both; }
 @keyframes hp-scene-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hp-home-scene { animation: none; } }
+
+/* Single cover picture: sticky, so it fills the window while the page scrolls over it (works on iOS too). */
+.home-px .hp-home-forest { display: block; }
+.hp-home-cover {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  background: #1450c8 url(/home/world/home-cover.webp) center / cover no-repeat;
+  image-rendering: pixelated;
+}
+.hp-home-forest-shade { background: linear-gradient(#06122833, #0612284d 55%, #06122866); }
