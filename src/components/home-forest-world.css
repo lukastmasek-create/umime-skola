@@ -137,7 +137,7 @@
 @media (prefers-reduced-motion: reduce) { .hp-home-scene { animation: none; } }
 
 /* Single cover picture: sticky, so it fills the window while the page scrolls over it (works on iOS too). */
-.home-px .hp-home-forest { display: block; }
+.home-px .hp-home-forest { display: block; overflow: visible; }
 .hp-home-cover {
   position: sticky;
   top: 0;
