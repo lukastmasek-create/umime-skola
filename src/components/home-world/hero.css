@@ -11,14 +11,19 @@
 .uh-hero-title span { display: block; color: #ffd17a; }
 .uh-home .uh-hero-ribbon { margin: 0 0 16px; padding: 0; border: 0; background: none; color: #f9f0e2; font-family: var(--font-body), sans-serif; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.4; clip-path: none; text-shadow: 0 2px 4px #071226; }
 .uh-hero-desc { margin: 0 0 28px; max-width: 440px; font-size: 1.0625rem; line-height: 1.7; color: #d0e0ec; text-shadow: 0 2px 5px #071226; }
-.uh-hero-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
-.uh-home .uh-hero-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding: 13px 18px; border: 2px solid #071528; border-radius: 4px; text-decoration: none; box-shadow: inset 0 2px #ffffff40, 0 5px #061329; transition: translate .15s ease, box-shadow .15s ease; }
-.uh-home .uh-hero-btn--gold { background: #ffd17a; color: #25180c; }
-.uh-home .uh-hero-btn--violet { background: #172b49e8; color: #f7eedc; border-color: #8492a8; }
-.uh-hero-btn-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.uh-hero-btn-label { font-family: var(--font-body), sans-serif; font-size: 1rem; font-weight: 800; line-height: 1.2; }
-.uh-hero-btn-sub { font-size: .75rem; line-height: 1.4; opacity: .85; }
-.uh-hero-btn-ico { flex: none; }
+.uh-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px; width: 100%; }
+.uh-home .uh-hero-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 14px; min-width: 0; min-height: 88px; padding: 16px 18px; border: 2px solid #071528; border-radius: 8px; text-decoration: none; box-shadow: inset 0 2px #ffffff55, inset 0 -3px #00000018, 0 5px #061329; transition: translate .15s ease, box-shadow .15s ease; }
+.uh-home .uh-hero-btn--gold { background: linear-gradient(180deg, #ffe39b, #ffc34d); color: #2b1d0d; border-color: #9b6619; }
+.uh-home .uh-hero-btn--violet { background: linear-gradient(180deg, #7354b8, #503386); color: #fff8ed; border-color: #bc9cee; }
+.uh-hero-btn-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.uh-hero-btn-label { font-family: var(--font-body), sans-serif; font-size: 1.0625rem; font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.uh-hero-btn-sub { font-family: var(--font-body), sans-serif; font-size: .875rem; line-height: 1.5; text-wrap: balance; }
+.uh-hero-btn--gold .uh-hero-btn-sub { color: #57401d; }
+.uh-hero-btn--violet .uh-hero-btn-sub { color: #fff8ed; }
+.uh-home .uh-hero-btn--gold:hover { background: linear-gradient(180deg, #ffebb5, #ffce68); }
+.uh-home .uh-hero-btn--violet:hover { background: linear-gradient(180deg, #7d5fc2, #5a3c94); }
+.uh-home .uh-hero-btn:focus-visible { outline: 3px solid #fff4d2; outline-offset: 5px; }
+.uh-hero-btn-ico { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
 .uh-home .uh-hero-btn:hover { translate: 0 -3px; box-shadow: inset 0 2px #ffffff55, 0 8px #061329; }
 .uh-home .uh-hero-btn:active { translate: 0 3px; box-shadow: inset 0 2px #ffffff40, 0 2px #061329; }
 .uh-hero-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -49,7 +54,6 @@
   .uh-hero-content { grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); }
   .journey-guide { width: 180px; }
   .journey-mascot > svg { width: 180px; }
-  .uh-hero-btn-sub { max-width: 170px; }
 }
 @media (max-width: 767px) {
   .uh-home .uh-hero { min-height: 920px; padding-top: 18px; padding-bottom: 24px; }
@@ -60,9 +64,8 @@
   .uh-hero-copy { width: 100%; }
   .uh-home .uh-hero-title { font-size: clamp(3.75rem, 16vw, 5.2rem); margin-bottom: 22px; max-width: 100%; }
   .uh-hero-desc { font-size: 1rem; line-height: 1.6; max-width: 28ch; margin-bottom: 24px; }
-  .uh-hero-actions { flex-direction: column; align-items: stretch; gap: 12px; max-width: 350px; }
-  .uh-home .uh-hero-btn { min-height: 64px; }
-  .uh-hero-btn-sub { max-width: none; font-size: .75rem; }
+  .uh-hero-actions { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 420px; }
+  .uh-home .uh-hero-btn { min-height: 88px; }
   .uh-hero-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .uh-home .uh-hero-chip { padding: 14px 10px; min-height: 74px; gap: 8px; font-size: .8125rem; }
   .uh-hero-chip svg { width: 25px; }
