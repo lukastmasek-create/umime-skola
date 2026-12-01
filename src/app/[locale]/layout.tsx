@@ -37,6 +37,7 @@ import { SITE_URL } from "@/lib/seo";
 import { tr8 } from "@/i18n/config";
 
 const SKIP_LINK = tr8("Přeskočit na obsah", "Skip to content", "Zum Inhalt springen", "Перейти к содержимому", "Перейти до вмісту", "本文へスキップ", "Saltar al contenido", "Aller au contenu");
+const SITE_INFO_LINKS = tr8("Informace o webu", "Site information", "Informationen zur Website", "Информация о сайте", "Інформація про сайт", "サイト情報", "Información del sitio", "Informations sur le site");
 
 // Pixelový nadpisový font (Minecraft styl) s latin-ext pro češtinu.
 const heading = Pixelify_Sans({
@@ -160,7 +161,7 @@ export default async function LocaleLayout({
                 <Link href={`/${locale}`} aria-label="Učíme se hrou" className="sf-logo"><SiteLogo /></Link>
                 <Link href={`/${locale}/pro`} className="sf-shop">{dict.nav.shop} <span aria-hidden>↗</span></Link>
               </div>
-              <nav className="sf-links">
+              <nav className="sf-links" aria-label={SITE_INFO_LINKS[locale]}>
                 <Link href={`/${locale}/o-nas`} className="footer-link">
                   <SketchIcon kind="info" size={16} className="sketch-chip-ico" />
                   {home.about.title}
