@@ -117,7 +117,7 @@ export default async function Home({
               <p className="hero-in home-hero-lead" style={{ ["--d" as string]: "0.18s" }}>{dict.home.subtitle}</p>
               <div className="hero-in home-hero-actions" style={{ ["--d" as string]: "0.25s" }}>
                 <Link
-                  href={`/${locale}/kurzy/zakladni`}
+                  href={`/${locale}/kurzy`}
                   className="home-hero-action home-hero-action--gold"
                 >
                   <span>{a.playCta}</span>

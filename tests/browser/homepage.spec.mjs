@@ -7,7 +7,7 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
     await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
     await page.goto(`/${locale}`);
-    await expect(page.locator(".home-hero-action--gold")).toHaveAttribute("href", `/${locale}/kurzy/zakladni`);
+    await expect(page.locator(".home-hero-action--gold")).toHaveAttribute("href", `/${locale}/kurzy`);
     await expect(page.locator(".home-hero-action--violet")).toHaveAttribute("href", `/${locale}/hrat-spolecne`);
     await expect(page.locator(".home-dashboard-entry-link")).toHaveAttribute("href", `/${locale}/prehled`);
     await page.locator("#hrat").scrollIntoViewIfNeeded();
