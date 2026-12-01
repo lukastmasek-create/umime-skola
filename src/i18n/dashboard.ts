@@ -7,6 +7,8 @@ export type DashboardText = {
   description: string;
   navLabel: string;
   menu: string;
+  collapseSidebar: string;
+  expandSidebar: string;
   nav: {
     overview: string;
     courses: string;
@@ -102,6 +104,8 @@ const cs: DashboardText = {
   description: "Tvůj osobní přehled: kurzy, hry, úkoly, mazlíček a odměny na jednom místě.",
   navLabel: "Navigace přehledu",
   menu: "Menu přehledu",
+  collapseSidebar: "Sbalit postranní panel",
+  expandSidebar: "Rozbalit postranní panel",
   nav: {
     overview: "Přehled",
     courses: "Kurzy",
@@ -197,6 +201,8 @@ const en: DashboardText = {
   description: "Your personal dashboard: courses, games, tasks, pet and rewards in one place.",
   navLabel: "Dashboard navigation",
   menu: "Dashboard menu",
+  collapseSidebar: "Collapse sidebar",
+  expandSidebar: "Expand sidebar",
   nav: {
     overview: "Overview",
     courses: "Courses",
@@ -293,6 +299,8 @@ const de: DashboardText = {
   description: "Deine persönliche Übersicht: Kurse, Spiele, Aufgaben, Haustier und Belohnungen an einem Ort.",
   navLabel: "Navigation der Übersicht",
   menu: "Menü der Übersicht",
+  collapseSidebar: "Seitenleiste einklappen",
+  expandSidebar: "Seitenleiste ausklappen",
   nav: {
     overview: "Übersicht",
     courses: "Kurse",
@@ -387,6 +395,8 @@ const ru: DashboardText = {
   description: "Твой личный обзор: курсы, игры, задания, питомец и награды в одном месте.",
   navLabel: "Навигация обзора",
   menu: "Меню обзора",
+  collapseSidebar: "Свернуть боковую панель",
+  expandSidebar: "Развернуть боковую панель",
   nav: {
     overview: "Обзор",
     courses: "Курсы",

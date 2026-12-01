@@ -24,9 +24,21 @@ for (const width of [320, 390, 1024, 1440]) {
       await page.keyboard.press("Escape");
       await expect(page.locator(".dash-menu-btn")).toBeFocused();
     } else {
-      const nav = await page.locator(".dash-side-nav").boundingBox();
+      const sidebar = page.locator(".dash-side-nav");
+      const nav = await sidebar.boundingBox();
       const button = await settings.boundingBox();
       expect(nav.y + nav.height - button.y - button.height).toBeLessThan(30);
+      const toggle = page.getByRole("button", { name: "Sbalit postranní panel" });
+      await toggle.press("Enter");
+      const expand = page.getByRole("button", { name: "Rozbalit postranní panel" });
+      await expect(expand).toHaveAttribute("aria-expanded", "false");
+      await expect(expand).toBeFocused();
+      await expect(settings).toBeHidden();
+      await expect(sidebar).toHaveCSS("width", "22px");
+      await expand.press("Enter");
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+      await expect(sidebar).toHaveCSS("width", `${nav.width}px`);
+      await expect(settings).toBeVisible();
     }
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(page.locator(".dash-card").first()).toHaveCSS("animation-name", "none");
