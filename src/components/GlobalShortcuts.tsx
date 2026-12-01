@@ -8,18 +8,21 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { Group } from "@/lib/navigation";
 import type { Locale } from "@/i18n/config";
+import { getSettingsLookText, type SettingsLookText } from "@/i18n/settings-look";
+import { getShortcutOverlayText } from "@/i18n/shortcut-overlay";
 import { SketchIcon } from "@/components/SketchIcons";
 import { PcardTape } from "@/components/PcardArt";
 import { GROUP_SVG_ICON, isActiveTab, useVisibleNavigation } from "@/components/NavTabs";
 
 // Zkratky G + písmeno: stránka, kterou písmeno otevře. Když už na ní jste, zobrazí se její sekce (záložky).
-const LETTERS: Record<string, { path: string; label: string }> = {
-  H: { path: "", label: "Domů" },
-  K: { path: "/kurzy/zakladni", label: "Kurzy" },
-  D: { path: "/denni-kviz", label: "Denní kvíz" },
-  Z: { path: "/zebricky", label: "Žebříčky" },
-  O: { path: "/obchod", label: "Obchod" },
-  N: { path: "/nastaveni", label: "Nastavení" },
+type DestinationLabel = "scHome" | "scCourses" | "scQuiz" | "scBoards" | "scShop" | "scSettings";
+const LETTERS: Record<string, { path: string; label: DestinationLabel }> = {
+  H: { path: "", label: "scHome" },
+  K: { path: "/kurzy/zakladni", label: "scCourses" },
+  D: { path: "/denni-kviz", label: "scQuiz" },
+  Z: { path: "/zebricky", label: "scBoards" },
+  O: { path: "/obchod", label: "scShop" },
+  N: { path: "/nastaveni", label: "scSettings" },
 };
 
 const ARROWS = ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"];
@@ -35,20 +38,26 @@ function ShortcutKey({ children }: { children: string | number }) {
 }
 
 // Papírová karta s přehledem zkratek (styl jako karty na úvodní stránce).
-function ShortcutCard({ sections, onPick }: { sections: { label: string; el: HTMLElement }[] | null; onPick: (el: HTMLElement) => void }) {
-  const rows: [string, string][] = Object.entries(LETTERS).map(([k, v]) => [k, v.label]);
+function ShortcutCard({ sections, onPick, text, menuLabel, destinations }: {
+  sections: { label: string; el: HTMLElement }[] | null;
+  onPick: (el: HTMLElement) => void;
+  text: ReturnType<typeof getShortcutOverlayText>;
+  menuLabel: string;
+  destinations: Pick<SettingsLookText, DestinationLabel>;
+}) {
+  const rows: [string, string][] = Object.entries(LETTERS).map(([k, v]) => [k, destinations[v.label]]);
   return (
     <aside
-      aria-label="Přehled zkratek"
+      aria-label={text.overview}
       className="nav-panel pointer-events-auto fixed bottom-4 right-4 z-[95] w-64 max-w-[calc(100vw-2rem)] -rotate-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4 pt-5 shadow-[0_6px_0_var(--shadow-ink)]"
     >
       <PcardTape />
       <p className="mb-2 text-sm font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
-        Zkratky
+        {text.shortcuts}
       </p>
       <ul className="space-y-1.5 text-sm">
         <li className="flex items-center justify-between gap-2">
-          <span>Nabídka</span>
+          <span>{menuLabel}</span>
           <span className="flex gap-1"><kbd className={KBD}>G</kbd></span>
         </li>
         {rows.map(([k, label]) => (
@@ -61,16 +70,16 @@ function ShortcutCard({ sections, onPick }: { sections: { label: string; el: HTM
           </li>
         ))}
         <li className="flex items-center justify-between gap-2 text-[var(--muted)]">
-          <span>Skupina v nabídce</span>
+          <span>{text.menuGroup}</span>
           <kbd className={KBD}>1–9</kbd>
         </li>
       </ul>
 
       {sections && (
         <div className="mt-3 border-t-2 border-dashed border-[var(--border-soft)] pt-3">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">Sekce na této stránce</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{text.sections}</p>
           {sections.length === 0 ? (
-            <p className="text-sm text-[var(--muted)]">Na této stránce nejsou žádné sekce.</p>
+            <p className="text-sm text-[var(--muted)]">{text.noSections}</p>
           ) : (
             <ul className="space-y-1.5 text-sm">
               {sections.slice(0, 9).map((s, i) => (
@@ -237,6 +246,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
   };
 
   const current = groups.find((g) => g.key === expanded) ?? null;
+  const text = getShortcutOverlayText(locale);
 
   return (
     <AnimatePresence>
@@ -264,7 +274,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
           </p>
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-[var(--muted)] sm:inline">
-              {expanded ? "1–9 vybrat · Esc zpět" : "1–9 skupina · Esc zavře"} · šipky pohyb
+              {expanded || sections ? text.detailKeys : text.menuKeys} · {text.arrowKeys}
             </span>
             <button
               type="button"
@@ -333,7 +343,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
         )}
       </motion.div>
 
-      <ShortcutCard sections={sections} onPick={pick} />
+      <ShortcutCard sections={sections} onPick={pick} text={text} menuLabel={t.menu} destinations={getSettingsLookText(locale)} />
     </motion.div>}
     </AnimatePresence>
   );
