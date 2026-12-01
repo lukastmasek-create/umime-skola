@@ -75,3 +75,7 @@ Destination badges scale their text to card width and use compact padding. The a
 ### Header and homepage dashboard corners (2026-12-01)
 
 The header underline repeats the logo block face colors in reading order: blue `#3248f0`, red `#ff5a3c`, yellow `#ffc933`, green `#17a864`, at full opacity. Homepage dashboard descendants (`.uh-dash`) are excluded from legacy class-substring card, panel and tile radius rules. Keep the existing stepped outer frame, 4px inset panel corners and 3px level/tile corners defined in `home-world/dashboard.css`; text-only guest card wrappers have no artificial rounded surface.
+
+### Primary-school course controls (2026-12-01)
+
+`kurzy/[category]/catalog-controls.css` scopes the primary-school grade and mobile subject filters to `.course-catalog[data-category="zakladni"]`. Use bordered raised controls, readable Onest labels, a gold selected state with `aria-current`, a responsive grade grid, and subject icons/counts on phones. Course-list actions use the same gold accent. Preserve filter URLs, locale prefixes, island navigation and existing course data; respect theme and motion preferences.

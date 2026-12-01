@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "./catalog-controls.css";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { prisma } from "@/lib/prisma";
@@ -134,14 +135,14 @@ export default async function CategoryPage({
   }
 
   const chip = (active: boolean) =>
-    `pill inline-flex min-h-11 items-center px-4 py-2 text-sm ${
+    `catalog-filter pill inline-flex min-h-11 items-center px-4 py-2 text-sm ${
       active
         ? "bg-[var(--brand-500)] text-white"
         : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
     }`;
 
   return (
-    <div data-world={selectedSubject?.slug} className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+    <div data-category={category.slug} data-world={selectedSubject?.slug} className="course-catalog mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         {dict.categories[category.slug].label}
       </h1>
@@ -150,8 +151,8 @@ export default async function CategoryPage({
       </p>
 
       {availableGrades.length > 0 && (
-        <div className="mb-3 flex flex-wrap gap-2">
-          <Link prefetch={false} href={filterHref(selectedSubject?.slug)} className={chip(!selectedGrade)}>
+        <nav aria-label={getAllGradesLabel(locale as Locale)} className="catalog-grade-list mb-3 flex flex-wrap gap-2">
+          <Link prefetch={false} href={filterHref(selectedSubject?.slug)} className={chip(!selectedGrade)} aria-current={!selectedGrade ? "page" : undefined}>
             {getAllGradesLabel(locale as Locale)}
           </Link>
           {availableGrades.map((n) => (
@@ -160,16 +161,17 @@ export default async function CategoryPage({
               prefetch={false}
               href={filterHref(selectedSubject?.slug, n)}
               className={chip(selectedGrade === n)}
+              aria-current={selectedGrade === n ? "page" : undefined}
             >
               {gradeLabel(locale as Locale, category.slug, n)}
             </Link>
           ))}
-        </div>
+        </nav>
       )}
 
       {/* Na mobilu jednoduché tlačítko pro každý předmět; mapa ostrovů je od 640 px. */}
-      <nav aria-label={subjectText.all} className="mb-6 flex flex-wrap gap-2 sm:hidden">
-        <Link prefetch={false} href={filterHref(undefined, selectedGrade)} className={chip(!selectedSubject)}>
+      <nav aria-label={subjectText.all} className="catalog-subject-list mb-6 flex flex-wrap gap-2 sm:hidden">
+        <Link prefetch={false} href={filterHref(undefined, selectedGrade)} className={chip(!selectedSubject)} aria-current={!selectedSubject ? "page" : undefined}>
           {subjectText.all}
         </Link>
         {SUBJECTS.filter((subject) => (counts.get(subject.value) ?? 0) > 0).map((subject) => (
@@ -180,7 +182,11 @@ export default async function CategoryPage({
             className={chip(selectedSubject?.value === subject.value)}
             aria-current={selectedSubject?.value === subject.value ? "page" : undefined}
           >
-            {subjectText.labels[subject.value]} · {counts.get(subject.value)}
+            {category.slug === "zakladni" ? <>
+              <Icon name={subject.slug} size={28} />
+              <span>{subjectText.labels[subject.value]}</span>
+              <span className="catalog-filter-count">{counts.get(subject.value)}</span>
+            </> : <>{subjectText.labels[subject.value]} · {counts.get(subject.value)}</>}
           </Link>
         ))}
       </nav>
@@ -281,7 +287,7 @@ export default async function CategoryPage({
                   <Link
                     prefetch={false}
                     href={filterHref(subject.slug, selectedGrade)}
-                    className="btn-bouncy mt-5 inline-flex min-h-11 items-center rounded-full bg-[var(--brand-500)] px-5 py-2 text-sm font-semibold text-white"
+                    className="catalog-more btn-bouncy mt-5 inline-flex min-h-11 items-center rounded-full bg-[var(--brand-500)] px-5 py-2 text-sm font-semibold text-white"
                   >
                     {SHOW_ALL[locale as Locale]} ({totals.get(subjectKey)}) →
                   </Link>

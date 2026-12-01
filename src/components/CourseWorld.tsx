@@ -395,7 +395,7 @@ export function CourseWorld({ locale, islands, allHref, allLabel, noteLabel }: {
         <Link
           href={allHref}
           prefetch={false}
-          className="btn-bouncy absolute bottom-3 left-3 z-20 bg-[var(--surface)] px-3 py-1.5 text-xs font-bold sm:text-sm"
+          className="catalog-map-reset btn-bouncy absolute bottom-3 left-3 z-20 bg-[var(--surface)] px-3 py-1.5 text-xs font-bold sm:text-sm"
           aria-current={!selected ? "true" : undefined}
         >
           {allLabel}
