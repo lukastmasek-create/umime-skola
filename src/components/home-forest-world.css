@@ -24,15 +24,7 @@
   min-height: 0;
   background-size: cover;
   background-position: center;
-  -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent);
-  mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent);
-  margin-bottom: -16vh;
 }
-.hp-home-scene:first-child {
-  -webkit-mask-image: linear-gradient(#000 74%, transparent);
-  mask-image: linear-gradient(#000 74%, transparent);
-}
-.hp-home-scene:nth-last-child(2) { margin-bottom: 0; }
 .hp-home-forest-shade {
   position: absolute;
   inset: 0;
