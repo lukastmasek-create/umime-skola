@@ -264,10 +264,10 @@ function Hero({
         {guest && (
           <div className="dash-hero-actions">
             <Link href={`/${locale}/prihlaseni`} className="dash-btn dash-btn--gold">
-              <span>{auth.login}</span>
+              {auth.login}
             </Link>
             <Link href={`/${locale}/registrace`} className="dash-btn dash-btn--ghost">
-              <span>{auth.register}</span>
+              {auth.register}
             </Link>
           </div>
         )}
@@ -785,10 +785,10 @@ function GuestPanel({ t, locale, auth }: { t: DashboardText; locale: Locale; aut
       </div>
       <div className="dash-hero-actions">
         <Link href={`/${locale}/prihlaseni`} className="dash-btn dash-btn--gold">
-          <span>{auth.login}</span>
+          {auth.login}
         </Link>
         <Link href={`/${locale}/registrace`} className="dash-btn dash-btn--ghost">
-          <span>{auth.register}</span>
+          {auth.register}
         </Link>
       </div>
     </section>

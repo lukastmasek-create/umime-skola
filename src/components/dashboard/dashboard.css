@@ -500,51 +500,68 @@
 .dash-hero, .dash-card, .dash-panel { animation: dash-enter .28s ease-out both; }
 .dash-card:nth-child(2) { animation-delay: .04s; }
 .dash-card:nth-child(n + 3) { animation-delay: .08s; }
-/* Keep hit areas fixed while shadows and inner content move together. */
+/* Use the homepage dashboard button's stepped lift and press on each surface. */
 .dash :where(.dash-card, .dash-panel, .dash-menu-btn, .dash-nav-link, .dash-customize,
   .dash-btn, .dash-claim, .dash-icon-btn, .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select) {
-  --d-content-translate: none;
+  --d-surface-y: 0px;
   --d-feedback-duration: .15s;
   --d-rest-step: 0px;
   --d-rest-highlight: #ffffff14;
   --d-rest-lowlight: transparent;
   --d-panel-accent: transparent;
-  --d-hover-step: 3px;
+  --d-hover-step: 5px;
   --d-hover-blur: 5px;
-  --d-pressed-step: 1px;
   --d-hover-shadow:
-    inset 0 1px #ffffff38, inset 0 -2px #02061759, inset 0 3px 0 -1px var(--d-panel-accent),
+    inset 0 2px #ffffff45, inset 0 -2px #02061759, inset 0 3px 0 -1px var(--d-panel-accent),
     0 var(--d-hover-step) #050a1a, 0 calc(var(--d-hover-step) + 2px) var(--d-hover-blur) #02061780;
   --d-pressed-shadow:
-    inset 0 1px #03081780, inset 0 -2px #03081724, inset 0 3px 0 -1px var(--d-panel-accent),
-    0 var(--d-pressed-step) #050a1a, 0 2px 3px #02061740;
+    inset 0 2px #03081780, inset 0 -2px #03081724, inset 0 3px 0 -1px var(--d-panel-accent),
+    0 1px #050a1a, 0 2px 3px #02061740;
   box-shadow:
     inset 0 1px var(--d-rest-highlight), inset 0 -2px var(--d-rest-lowlight),
     inset 0 3px 0 -1px var(--d-panel-accent), 0 var(--d-rest-step) #050a1a, 0 0 transparent;
-  transition: box-shadow var(--d-feedback-duration) ease-out,
+  transition: translate var(--d-feedback-duration) steps(2, end), box-shadow var(--d-feedback-duration) ease-out,
     border-color var(--d-feedback-duration) ease-out, background-color var(--d-feedback-duration) ease-out;
 }
+.dash :where(.dash-panel-target) { --d-surface-y: inherit; }
 .dash :where(.dash-card, .dash-panel) {
-  --d-rest-step: 5px;
-  --d-hover-step: 7px;
+  --d-rest-step: 4px;
+  --d-hover-step: 6px;
   --d-hover-blur: 8px;
-  --d-pressed-step: 2px;
 }
 .dash :where(.dash-panel) { --d-panel-accent: color-mix(in srgb, var(--tone) 70%, transparent); }
-.dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize) { --d-rest-step: 2px; }
+.dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize) { --d-rest-step: 3px; }
 .dash :where(.dash-nav-link[aria-current="page"]) { --d-rest-highlight: #ffffff33; --d-rest-lowlight: #2a1d7a; }
 .dash :where(.dash-btn, .dash-claim) { --d-rest-step: 3px; --d-rest-highlight: #ffffff40; --d-rest-lowlight: #071b2e33; }
 .dash :where(.dash-chart-select) { --d-hover-step: 1px; --d-hover-blur: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .dash :where(.dash-card, .dash-panel, .dash-menu-btn, .dash-nav-link, .dash-customize,
+    .dash-btn:not(.dash-panel-target), .dash-claim, .dash-icon-btn:not(.dash-panel-target),
+    .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select) {
+    translate: 0 var(--d-surface-y);
+  }
+  /* Counter the visual movement so the original pointer target stays under the cursor. */
+  :root:not([data-motion="off"]) .dash :where(.dash-card-link, .dash-menu-btn, .dash-nav-link, .dash-customize,
+    .dash-btn:not(.dash-panel-target), .dash-claim, .dash-icon-btn:not(.dash-panel-target),
+    .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select) {
+    position: relative;
+  }
   :root:not([data-motion="off"]) .dash :where(
-    .dash-card-link > .dash-card-body,
-    .dash-panel > .dash-panel-head,
-    :is(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-stat-link) > *,
-    .dash-hero-actions .dash-btn > span,
-    .dash-rec > :is(.dash-rec-text, svg)
-  ) {
-    translate: var(--d-content-translate);
+    .dash-card-link, .dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
+    .dash-claim, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select
+  )::before {
+    content: "";
+    position: absolute;
+    inset: -2px 0;
+    border-radius: inherit;
+  }
+  :root:not([data-motion="off"]) .dash :where(
+    .dash-card-link, .dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
+    .dash-claim, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select
+  )::before,
+  :root:not([data-motion="off"]) .dash .dash-panel-target::after {
+    translate: 0 calc(-1 * var(--d-surface-y, 0px));
     transition: translate var(--d-feedback-duration) steps(2, end);
   }
   :root:not([data-motion="off"]) .dash :where(.dash-card-action, .dash-card-foot) > svg {
@@ -556,17 +573,17 @@
 @media (hover: hover) and (pointer: fine) {
   .dash-card:has(> .dash-card-link:hover), .dash-panel:has(.dash-panel-target:hover) {
     border-color: color-mix(in srgb, var(--tone) 54%, var(--d-line));
-    --d-content-translate: 0 -2px;
+    --d-surface-y: -2px;
     box-shadow: var(--d-hover-shadow);
   }
   .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
     .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):hover {
-    --d-content-translate: 0 -2px;
+    --d-surface-y: -2px;
     box-shadow: var(--d-hover-shadow);
   }
-  .dash-card-link:hover { --d-card-arrow-x: 2px; }
+  .dash-card-link:hover { --d-card-arrow-x: 3px; }
   .dash :where(.dash-menu-btn, .dash-nav-link:not([aria-current="page"]), .dash-customize, .dash-btn--ghost, .dash-icon-btn):hover {
-    background-color: #203051;
+    background-color: #253757;
     color: var(--d-cream);
   }
   .dash-nav-link[aria-current="page"]:hover { border-color: #ddd1ff; }
@@ -580,23 +597,26 @@
 }
 .dash-card:has(> .dash-card-link:focus-visible), .dash-panel:has(.dash-panel-target:focus-visible) {
   border-color: color-mix(in srgb, var(--tone) 54%, var(--d-line));
-  --d-content-translate: 0 -2px;
+  --d-surface-y: -2px;
   box-shadow: var(--d-hover-shadow);
 }
-.dash-card-link:focus-visible { --d-card-arrow-x: 2px; }
+.dash-card-link:focus-visible { --d-card-arrow-x: 3px; }
 .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
   .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):focus-visible {
-  --d-content-translate: 0 -2px;
+  --d-surface-y: -2px;
   box-shadow: var(--d-hover-shadow);
 }
 .dash-card-link:active { --d-card-arrow-x: 0px; }
 .dash-card:has(> .dash-card-link:active), .dash-panel:has(.dash-panel-target:active),
 .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
   .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):active {
-  --d-content-translate: 0 2px;
-  --d-feedback-duration: .09s;
+  --d-surface-y: 2px;
   box-shadow: var(--d-pressed-shadow);
 }
+.dash :where(.dash-menu-btn, .dash-nav-link:not([aria-current="page"]), .dash-customize, .dash-btn--ghost):active {
+  background-color: #111d36;
+}
+.dash :is(.dash-btn--gold, .dash-claim:enabled):active { background-color: #efb82a; }
 @media (max-width: 479px) {
   .dash { --d-space: 14px; }
   .dash-cards { gap: 10px; }

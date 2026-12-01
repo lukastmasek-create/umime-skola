@@ -82,15 +82,23 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
         const bounds = await surface.boundingBox();
         const idleShadow = await surface.evaluate(el => getComputedStyle(el).boxShadow);
         await target.hover({ position: { x: 16, y: 2 } });
-        await expect(surface).toHaveCSS("box-shadow", /inset.*0px (5px 5px|9px 8px) 0px$/);
+        await expect(surface).toHaveCSS("box-shadow", /inset.*0px (7px 5px|8px 8px) 0px$/);
         await expect(surface).not.toHaveCSS("box-shadow", idleShadow);
-        expect(await surface.boundingBox()).toEqual(bounds);
+        await expect(surface).toHaveCSS("translate", "0px -2px");
+        expect(await surface.boundingBox()).toEqual({ ...bounds, y: bounds.y - 2 });
         await page.mouse.down();
         await expect(surface).toHaveCSS("box-shadow", /inset.*0px 2px 3px 0px$/);
-        expect(await surface.boundingBox()).toEqual(bounds);
+        await expect(surface).toHaveCSS("translate", "0px 2px");
+        expect(await surface.boundingBox()).toEqual({ ...bounds, y: bounds.y + 2 });
         await page.mouse.move(0, 0);
         await page.mouse.up();
       }
+      const sidebarLink = page.locator(".dash-nav-link").last();
+      const sidebarBounds = await sidebarLink.boundingBox();
+      await page.mouse.move(sidebarBounds.x + 16, sidebarBounds.y + sidebarBounds.height - 1);
+      await expect(sidebarLink).toHaveCSS("translate", "0px -2px");
+      await page.mouse.move(0, 0);
+
       const cardLink = page.locator(".dash-card-link").first();
       const cardArt = cardLink.locator(".dash-card-art");
       const card = cardLink.locator("..");
@@ -100,12 +108,14 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
       await expect(cardArt.locator("img")).toHaveCSS("scale", "none");
       await page.evaluate(() => { document.documentElement.dataset.motion = "off"; });
       await expect(card).toHaveCSS("transition-property", "none");
-      await expect(card).toHaveCSS("box-shadow", /inset.*0px 9px 8px 0px$/);
+      await expect(card).toHaveCSS("translate", "none");
+      await expect(card).toHaveCSS("box-shadow", /inset.*0px 8px 8px 0px$/);
       await page.evaluate(() => { delete document.documentElement.dataset.motion; });
       await expect(card).toHaveCSS("transition-property", /box-shadow/);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await expect(card).toHaveCSS("transition-property", "none");
-      await expect(card).toHaveCSS("box-shadow", /inset.*0px 9px 8px 0px$/);
+      await expect(card).toHaveCSS("translate", "none");
+      await expect(card).toHaveCSS("box-shadow", /inset.*0px 8px 8px 0px$/);
       await page.mouse.move(0, 0);
     }
 
