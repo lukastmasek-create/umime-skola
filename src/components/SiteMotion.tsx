@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useMotionPreference } from "./useMotionPreference";
 import { startSiteInteractions } from "./site-interactions";
 
-const CARD = ".card, .px-box-hover, .pro-frame, .sets-tile, .edx-tile, .legal-card, .xc";
 // Pozn.: .gc-item používá vlastní useReveal, proto ho sem nezařazujeme (zabrání dvojí animaci).
 const REVEAL = [
   ".reveal",
@@ -54,54 +53,6 @@ export function SiteMotion() {
   useEffect(() => {
     if (!reduced) return startSiteInteractions();
   }, [reduced]);
-
-  // Cursor spotlight on existing card surfaces.
-  useEffect(() => {
-    if (reduced) return;
-    let lit: HTMLElement | null = null;
-    let raf = 0;
-    let nextCard: HTMLElement | null = null;
-    let cx = 0;
-    let cy = 0;
-
-    function applySpot() {
-      raf = 0;
-      if (lit && lit !== nextCard) {
-        lit.style.removeProperty("--mx");
-        lit.style.removeProperty("--my");
-      }
-      lit = nextCard;
-      if (!lit) return;
-      const r = lit.getBoundingClientRect();
-      lit.style.setProperty("--mx", `${(cx - r.left).toFixed(1)}px`);
-      lit.style.setProperty("--my", `${(cy - r.top).toFixed(1)}px`);
-    }
-
-    function onMove(e: PointerEvent) {
-      if (e.pointerType !== "mouse") return;
-      cx = e.clientX;
-      cy = e.clientY;
-      nextCard = (e.target as Element | null)?.closest<HTMLElement>(CARD) ?? null;
-      if (!raf) raf = requestAnimationFrame(applySpot);
-    }
-
-    function onLeave() {
-      nextCard = null;
-      if (!raf) raf = requestAnimationFrame(applySpot);
-    }
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
-      if (lit) {
-        lit.style.removeProperty("--mx");
-        lit.style.removeProperty("--my");
-      }
-    };
-  }, [pathname, reduced]);
 
   // Keep below-fold content readable before and during enhancement. Observe only new content.
   useEffect(() => {
