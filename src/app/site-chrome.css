@@ -22,6 +22,18 @@
   display: grid;
   flex-shrink: 0;
   grid-template-rows: 1fr;
+  background: #153449;
+  color: #fff2d4;
+}
+.streak-nudge-surface {
+  background: linear-gradient(110deg, #1d4358, #102940 75%);
+  border-bottom: 2px solid #d5ab52;
+  box-shadow: inset 0 1px #ffffff12;
+  color: #fff2d4;
+}
+.streak-nudge-content {
+  opacity: 1;
+  translate: 0 0;
 }
 .streak-nudge-clip {
   min-height: 0;

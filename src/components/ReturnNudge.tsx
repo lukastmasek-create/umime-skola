@@ -79,7 +79,7 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
   return (
     <div className="streak-nudge" data-dismissed={dismissed || undefined} inert={dismissed}>
       <div className="streak-nudge-clip">
-        <div className="border-b border-[#536a8c] bg-[#0c2036] px-3 pt-3 pb-2 text-[#fff2d4] min-[400px]:px-4 sm:px-6">
+        <div className="streak-nudge-surface px-3 pt-3 pb-2 min-[400px]:px-4 sm:px-6">
           <div className="streak-nudge-content mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-start gap-2 text-sm xl:max-w-7xl">
             <div className="flex flex-wrap items-center gap-x-4 font-semibold">
               <p className="py-2 font-bold [overflow-wrap:anywhere]">{fill(t.nudgeStreak, streak)}</p>
