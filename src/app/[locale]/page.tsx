@@ -1,4 +1,3 @@
-import { HomeCoinHud } from "@/components/HomeTrans";
 import Link from "next/link";
 import { getLiveText } from "@/i18n/live";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
@@ -22,7 +21,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/i18n/legal";
-import { getHomeTransText } from "@/i18n/home-trans";
 
 const OPEN_DASHBOARD = tr8("Otevřít přehled", "Open dashboard", "Übersicht öffnen", "Открыть обзор", "Відкрити огляд", "ダッシュボードを開く", "Abrir mi panel", "Ouvrir mon tableau de bord");
 
@@ -44,7 +42,6 @@ export default async function Home({
   const dict = getDictionary(locale as Locale);
   const badge = dict.home.badge.replace(/^[^\p{L}\p{N}]+/u, "");
   const a = getHomeAudienceText(locale as Locale);
-  const tt = getHomeTransText(locale as Locale);
   const dashboard = getDashboardText(locale);
 
   // Strukturovaná data (schema.org): vyhledávače i AI modely z nich poznají, co web je a pro koho.
@@ -96,7 +93,6 @@ export default async function Home({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <HomeFx />
-      <HomeCoinHud t={tt} />
       {/* Hero: heading and primary actions. */}
       <section className="gradient-hero relative isolate" aria-labelledby="home-title">
           <div className="home-hero-motes" aria-hidden="true">

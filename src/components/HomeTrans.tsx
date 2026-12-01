@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CritterKind } from "@/components/HomePixelArt";
-import { Sprite } from "@/components/HomePixelScene";
 import { HangIcon } from "@/components/HangDecor";
 import { HomeCountUp } from "@/components/HomeCountUp";
 import { HomeTransLandscape } from "@/components/HomeTransLandscape";
@@ -11,43 +10,17 @@ import type { HomeTransText } from "@/i18n/home-trans";
 // Herní přechod mezi sekcemi úvodní stránky („level“):
 // Schválená ilustrace ve dvou pásech, živé překlady, ticker, počítadlo a mince ke sbírání.
 // Animace běží jen poblíž obrazovky; bez scroll listenerů a animační smyčky.
-// Mince a zvuk sdílí stav s HomeCoinHud přes localStorage a událost „hp-store“.
 
 type Icon = "star" | "check" | "bulb" | "flag" | "bolt" | "search" | "pulse";
 type Scenery = "lamp" | "chest" | "sign" | "crystal";
 export type TransCritter = { kind: CritterKind; dur: number; delay: number; left?: boolean };
 
 const COLORS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
-const COIN = [".yyy.", "yyhyy", "yhyyy", "yyyyy", ".yyy."];
 
 function motionOff() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-motion") === "off";
 }
 
-// Sdílený stav mincí a zvuku v localStorage; změny hlásí událost „hp-store“.
-function readNum(key: string) {
-  try {
-    return Number(localStorage.getItem(key)) || 0;
-  } catch {
-    return 0;
-  }
-}
-function write(key: string, v: string) {
-  try {
-    localStorage.setItem(key, v);
-  } catch {
-    /* bez úložiště */
-  }
-  window.dispatchEvent(new Event("hp-store"));
-}
-function subscribe(cb: () => void) {
-  window.addEventListener("hp-store", cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    window.removeEventListener("hp-store", cb);
-    window.removeEventListener("storage", cb);
-  };
-}
 const noop = () => () => {};
 const today = () => Math.floor(Date.now() / 86_400_000);
 
@@ -150,7 +123,6 @@ export function HomeTrans({
     if (taken[i]) return;
     setTaken((s) => s.map((v, j) => (j === i ? true : v)));
     blip("coin");
-    write("hp-coins", String(readNum("hp-coins") + 1));
   }
 
   // Centers of the three coins in the original 2172px artwork.
@@ -236,31 +208,6 @@ export function HomeTrans({
         {t.level} {level}
       </span>
       <span className="hp-trans-dither hp-trans-dither-bottom" aria-hidden />
-    </div>
-  );
-}
-
-// Počítadlo sebraných mincí a přepínač 8-bit zvuků (výchozí vypnuto). Drží se v rohu obrazovky.
-export function HomeCoinHud({ t }: { t: HomeTransText }) {
-  const coins = useSyncExternalStore(subscribe, () => readNum("hp-coins"), () => 0);
-  const sound = useSyncExternalStore(subscribe, soundEnabled, () => false);
-
-  function toggle() {
-    write("hp-sound", sound ? "0" : "1");
-    if (!sound) blip("coin");
-  }
-
-  return (
-    <div className="hp-hud">
-      <span key={coins} className="hp-hud-coins" aria-label={`${t.coins}: ${coins}`}>
-        <svg viewBox="0 0 5 5" shapeRendering="crispEdges" aria-hidden>
-          <Sprite rows={COIN} pal={{ y: "#ffc933", h: "#fff3b0" }} x={0} y={0} />
-        </svg>
-        <span>× {coins}</span>
-      </span>
-      <button type="button" className="hp-hud-sound" onClick={toggle} aria-pressed={sound} aria-label={sound ? t.soundOff : t.soundOn} title={sound ? t.soundOff : t.soundOn}>
-        {sound ? "♪" : "×"}
-      </button>
     </div>
   );
 }

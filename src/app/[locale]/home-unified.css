@@ -200,9 +200,6 @@ html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transfo
 .home-px .home-destination:focus-visible { --frame-edge: #fff2d4; outline: none; }
 .home-px .home-destination:focus-visible .home-destination-action { outline: 3px solid #fff2d4; outline-offset: 3px; }
 .home-px :is(.home-game-tabs button, [role="tabpanel"]):focus-visible { outline: 3px solid #ffe08b; outline-offset: 4px; }
-.home-px .hp-hud { position: relative; inset: auto; z-index: 1; width: fit-content; margin: 0 24px 0 auto; padding: 4px 8px 4px 12px; gap: 12px; border: 1px solid var(--home-line); border-radius: 8px; background: #0c2036e8; font: 700 .875rem/1.4 var(--font-body), sans-serif; box-shadow: 0 3px #071226; }
-.home-px .hp-hud-sound { width: 44px; height: 44px; border-radius: 6px; font-size: 1.125rem; }
-.home-px .hp-hud-sound:focus-visible { outline: 3px solid #ffe08b; outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .home-px .home-game-grid > li:hover { filter: drop-shadow(0 7px 0 #071226aa); }
   .home-px .home-destination:hover { translate: 0 -5px; --frame-edge: var(--tone); }
@@ -233,7 +230,6 @@ html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transfo
   .home-px .home-destination-copy { padding: 16px 12px; }
   .home-px .home-dashboard-entry { padding: 24px 20px; }
   .home-px .home-daily-card .btn-bouncy { width: 100%; }
-  .home-px .hp-hud { margin-right: 16px; }
 }
 @media (max-width: 359px) {
   .home-px .home-game-grid { grid-template-columns: minmax(0, 1fr); }

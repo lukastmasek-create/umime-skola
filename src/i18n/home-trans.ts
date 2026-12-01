@@ -1,15 +1,12 @@
 import type { Locale } from "./config";
 
-// Texty herních přechodů mezi sekcemi úvodní stránky: level banner, tipy, bublina, mince a zvuk.
+// Texty herních přechodů mezi sekcemi úvodní stránky: level banner, tipy, bublina a mince.
 export type HomeTransText = {
   level: string;
   tip: string;
   tips: string[];
   hello: string;
-  coins: string;
   coinPick: string;
-  soundOn: string;
-  soundOff: string;
 };
 
 const cs: HomeTransText = {
@@ -23,10 +20,7 @@ const cs: HomeTransText = {
     "Pauza po 25 minutách pomáhá soustředění.",
   ],
   hello: "Ahoj!",
-  coins: "Mince",
   coinPick: "Sebrat minci",
-  soundOn: "Zapnout zvuky",
-  soundOff: "Vypnout zvuky",
 };
 
 const en: HomeTransText = {
@@ -40,10 +34,7 @@ const en: HomeTransText = {
     "A break after 25 minutes helps you focus.",
   ],
   hello: "Hi!",
-  coins: "Coins",
   coinPick: "Collect coin",
-  soundOn: "Turn sound on",
-  soundOff: "Turn sound off",
 };
 
 const de: HomeTransText = {
@@ -57,10 +48,7 @@ const de: HomeTransText = {
     "Eine Pause nach 25 Minuten hilft beim Konzentrieren.",
   ],
   hello: "Hallo!",
-  coins: "Münzen",
   coinPick: "Münze einsammeln",
-  soundOn: "Ton einschalten",
-  soundOff: "Ton ausschalten",
 };
 
 const ru: HomeTransText = {
@@ -74,10 +62,7 @@ const ru: HomeTransText = {
     "Перерыв через 25 минут помогает сосредоточиться.",
   ],
   hello: "Привет!",
-  coins: "Монеты",
   coinPick: "Собрать монету",
-  soundOn: "Включить звук",
-  soundOff: "Выключить звук",
 };
 
 const uk: HomeTransText = {
@@ -91,10 +76,7 @@ const uk: HomeTransText = {
     "Перерва через 25 хвилин допомагає зосередитися.",
   ],
   hello: "Привіт!",
-  coins: "Монети",
   coinPick: "Зібрати монету",
-  soundOn: "Увімкнути звук",
-  soundOff: "Вимкнути звук",
 };
 
 const ja: HomeTransText = {
@@ -108,10 +90,7 @@ const ja: HomeTransText = {
     "25分ごとの休憩が集中力を助けます。",
   ],
   hello: "こんにちは！",
-  coins: "コイン",
   coinPick: "コインを集める",
-  soundOn: "サウンドをオン",
-  soundOff: "サウンドをオフ",
 };
 
 const es: HomeTransText = {
@@ -125,10 +104,7 @@ const es: HomeTransText = {
     "Una pausa cada 25 minutos ayuda a concentrarse.",
   ],
   hello: "¡Hola!",
-  coins: "Monedas",
   coinPick: "Recoger moneda",
-  soundOn: "Activar sonido",
-  soundOff: "Desactivar sonido",
 };
 
 const fr: HomeTransText = {
@@ -142,10 +118,7 @@ const fr: HomeTransText = {
     "Une pause toutes les 25 minutes aide à se concentrer.",
   ],
   hello: "Salut !",
-  coins: "Pièces",
   coinPick: "Ramasser la pièce",
-  soundOn: "Activer le son",
-  soundOff: "Couper le son",
 };
 
 const TEXT: Record<Locale, HomeTransText> = { cs, en, de, ru, uk, ja, es, fr };
