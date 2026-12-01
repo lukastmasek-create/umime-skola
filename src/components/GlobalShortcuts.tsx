@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKe
 import { AnimatePresence, motion } from "motion/react";
 import { motionTokens, popupMotion } from "@/lib/motion";
 import { useMotionPreference } from "./useMotionPreference";
+import { getShortcutsEnabled, subscribeToShortcutsChange } from "@/lib/shortcut-preference";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { Group } from "@/lib/navigation";
@@ -145,7 +146,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
         el,
       }));
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
       if (e.key === "Escape") {
@@ -156,6 +157,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
         return;
       }
       const k = e.key.toUpperCase();
+      if ((!open && k !== "G") || !getShortcutsEnabled()) return;
       // Sekce aktuální stránky: číslice vybere záložku a nabídka se zavře.
       if (open && sections && /^[1-9]$/.test(e.key)) {
         e.preventDefault();
@@ -205,7 +207,13 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const unsubscribe = subscribeToShortcutsChange(() => {
+      if (!getShortcutsEnabled()) close();
+    });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      unsubscribe();
+    };
   }, [locale, router, open, expanded, sections, groups, pathname, show, close, pick]);
 
   // Fokus se přesune do nabídky (na dlaždice, nebo na podsekce po rozbalení skupiny).
