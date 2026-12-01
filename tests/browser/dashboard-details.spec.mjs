@@ -81,14 +81,14 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
         await target.scrollIntoViewIfNeeded();
         const bounds = await surface.boundingBox();
         const idle = await surface.evaluate(el => {
-          const { backgroundColor, borderTopColor, boxShadow } = getComputedStyle(el);
-          return { backgroundColor, borderTopColor, boxShadow };
+          const { backgroundColor, borderRightColor, boxShadow } = getComputedStyle(el);
+          return { backgroundColor, borderRightColor, boxShadow };
         });
         await target.hover({ position: { x: 16, y: 2 } });
         await expect.poll(() => surface.evaluate(el => {
-          const { backgroundColor, borderTopColor } = getComputedStyle(el);
-          return { backgroundColor, borderTopColor };
-        })).not.toEqual({ backgroundColor: idle.backgroundColor, borderTopColor: idle.borderTopColor });
+          const { backgroundColor, borderRightColor } = getComputedStyle(el);
+          return { backgroundColor, borderRightColor };
+        })).not.toEqual({ backgroundColor: idle.backgroundColor, borderRightColor: idle.borderRightColor });
         expect(await surface.boundingBox()).toEqual(bounds);
         await page.mouse.down();
         await expect(surface).not.toHaveCSS("box-shadow", idle.boxShadow);
