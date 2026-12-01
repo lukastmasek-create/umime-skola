@@ -282,7 +282,6 @@ html[data-motion="off"] :is(.site-header.chrome-px .nav-group, .site-header.chro
 .sf-seam { display: none; position: absolute !important; inset: 0 0 auto; margin: 0 !important; z-index: 2 !important; }
 body:has(.home-px) > footer.site-footer.chrome-px { box-shadow: none; }
 body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
-body:has(.home-px) .sf-seam { display: block; }
 
 .sf-copy { text-shadow: 0 2px 4px #000c; position: relative; z-index: 1; }
 
