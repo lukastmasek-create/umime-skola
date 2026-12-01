@@ -286,8 +286,9 @@ body:has(.home-px) .sf-seam { display: block; }
 /* Primary groups (Kurzy, Hry, Učivo) live in Menu until the header has room. */
 .site-header.chrome-px .site-header-in { flex-wrap: nowrap; }
 .site-header.chrome-px .header-primary-nav { display: none; flex: 0 0 auto; gap: 0.25rem; }
-@media (min-width: 1360px) {
+@media (min-width: 1200px) {
   .site-header.chrome-px .header-primary-nav { display: flex; }
   .site-header.chrome-px .site-menu .header-primary-group { display: none; }
 }
+.site-header.chrome-px .header-primary-nav { align-items: center; flex-direction: row; flex-wrap: nowrap; }
 .site-header.chrome-px .header-primary-nav > div > button { min-width: 44px; min-height: 44px; padding-inline: 0.625rem; white-space: nowrap; }
