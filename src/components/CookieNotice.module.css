@@ -85,4 +85,8 @@
 @media (prefers-reduced-motion: reduce) {
   .dialog[open] { animation: none; }
   .primary { transition: none; }
+  .primary:active { transform: none; }
 }
+:global(html[data-motion="off"]) .dialog[open] { animation: none; }
+:global(html[data-motion="off"]) .primary { transition: none; }
+:global(html[data-motion="off"]) .primary:active { transform: none; }
