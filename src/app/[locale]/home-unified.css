@@ -301,8 +301,8 @@ html[data-motion="off"] .home-px :is(.home-destination-art img, .home-destinatio
 .home-px .home-destination:active { translate: 0 4px; }
 .home-px .home-game-grid > li:has(.home-destination:active) { filter: drop-shadow(0 3px 0 #050d1c); }
 .home-px .home-destination:active .home-destination-action { translate: 0 2px; box-shadow: inset 0 3px #00000050; }
-@media (max-width: 639px) {
-  .home-px .home-destination-title { font-size: 1.125rem; }
+@media (max-width: 767px) {
+  .home-px .home-destination-title { font-size: 1.375rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-px .home-destination-art::before { display: none; }
