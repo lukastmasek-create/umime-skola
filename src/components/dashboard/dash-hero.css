@@ -116,3 +116,38 @@
   user-select: none;
   image-rendering: pixelated;
 }
+
+/* Detaily scény: polární záře, oblaka, kouř z komínů, mrkání, ocas kočky, blikání antény. */
+.dash-hero-aur1 { animation: dash-hero-aur 7s ease-in-out infinite alternate; }
+.dash-hero-aur2 { animation: dash-hero-aur 9s ease-in-out -3s infinite alternate; }
+@keyframes dash-hero-aur {
+  from { opacity: 0.55; transform: translate(0, 0); }
+  to { opacity: 1; transform: translate(6px, 1px); }
+}
+.dash-hero-cloud1 { animation: dash-hero-drift 70s steps(44, end) infinite alternate; }
+.dash-hero-cloud2 { animation: dash-hero-drift 90s steps(36, end) -30s infinite alternate-reverse; }
+@keyframes dash-hero-drift {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(16px); }
+}
+.dash-hero-smoke { animation: dash-hero-smoke 3.2s steps(1, end) infinite; opacity: 0; }
+@keyframes dash-hero-smoke {
+  0% { opacity: 0; transform: translate(0, 2px); }
+  20% { opacity: 1; transform: translate(0, 0); }
+  50% { opacity: 0.8; transform: translate(1px, -2px); }
+  80% { opacity: 0.4; transform: translate(0, -4px); }
+}
+.dash-hero-blink { animation: dash-hero-blink 5s steps(1, end) infinite; opacity: 0; }
+@keyframes dash-hero-blink {
+  0% { opacity: 0; }
+  94% { opacity: 1; }
+  98% { opacity: 0; }
+}
+.dash-hero-frame-a-slow { animation: dash-hero-frame-a 0.9s steps(1, end) infinite; }
+.dash-hero-frame-b-slow { opacity: 0; animation: dash-hero-frame-b 0.9s steps(1, end) infinite; }
+.dash-hero-antenna { animation: dash-hero-antenna 1.6s steps(1, end) infinite; opacity: 0; }
+@keyframes dash-hero-antenna {
+  0% { opacity: 0; }
+  50% { opacity: 0.9; }
+}
+.dash-hero-cloud1, .dash-hero-cloud2 { transform-box: view-box; }
