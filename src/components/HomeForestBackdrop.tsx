@@ -1,9 +1,4 @@
-// One pixel-art picture behind the whole homepage. Fixed to the viewport so it always fills the window.
+// The picture now lives on the body (see home-forest-world.css) so it spans the page and footer.
 export function HomeForestBackdrop() {
-  return (
-    <div className="hp-home-forest" aria-hidden="true">
-      <span className="hp-home-cover" />
-      <span className="hp-home-forest-shade" />
-    </div>
-  );
+  return null;
 }
