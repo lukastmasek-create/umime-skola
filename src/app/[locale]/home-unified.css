@@ -180,7 +180,15 @@ html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transfo
 .home-px .home-destination:active .home-destination-action { background: var(--tone); color: #071226; box-shadow: inset 0 2px #07122644; }
 @media (max-width: 767px) {
   .home-px .home-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .home-px .home-game-tabs button { flex: 1 1 8rem; padding-inline: 12px; }
+  .home-px .home-game-tabs button {
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 44px;
+    padding: 8px;
+    text-align: center;
+  }
+  .home-px .home-game-tabs button span { min-width: 0; max-width: 100%; }
 }
 @media (max-width: 639px) {
   .home-px .home-hero-layout { padding: 24px 16px; }

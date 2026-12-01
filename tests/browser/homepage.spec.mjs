@@ -12,6 +12,16 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     await expect(page.locator(".home-dashboard-entry-link")).toHaveAttribute("href", `/${locale}/prehled`);
     await page.locator("#hrat").scrollIntoViewIfNeeded();
     await page.locator(".home-games").scrollIntoViewIfNeeded();
+    if (width <= 390) {
+      const tabs = page.getByRole("tab");
+      const bounds = await tabs.evaluateAll(items => items.map(item => {
+        const { top, width, height } = item.getBoundingClientRect();
+        return { top, width, height };
+      }));
+      expect(bounds).toHaveLength(3);
+      expect(new Set(bounds.map(({ top }) => top)).size).toBe(1);
+      expect(bounds.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
+    }
     const panel = page.getByRole("tabpanel");
     await expect(panel.locator("a")).toHaveCount(4);
     const destinations = new Set();
