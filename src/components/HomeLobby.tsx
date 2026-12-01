@@ -1,116 +1,151 @@
 "use client";
 
+import { Icon } from "@/components/Icon";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { Gamepad2, Flame, Users } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Gamepad2, Flame, Users, Play } from "lucide-react";
 import { PixelIcon } from "@/components/HomePixelArt";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
-import "./home-lobby-fantasy.css";
 
-const destinations = {
-  farm: "/stale-hry/farma", city: "/stale-hry/mesto", economy: "/stale-hry/ekonomika",
-  pets: "/stale-hry/mazlicci", daily: "/denni-kviz", escape: "/unikovky",
-  review: "/opakovani", boards: "/zebricky", together: "/hrat-spolecne", shop: "/obchod",
-} as const;
-type GameKey = keyof typeof destinations;
 type TabKey = "play" | "challenge" | "together";
-const tabKeys: TabKey[] = ["play", "challenge", "together"];
-const gamesByTab: Record<TabKey, GameKey[]> = {
-  play: ["farm", "city", "economy", "pets"],
-  challenge: ["daily", "escape", "review", "boards"],
-  together: ["together", "boards", "shop", "escape"],
-};
-const tabIcons = { play: Gamepad2, challenge: Flame, together: Users };
+type Card = { key: string; href: string; icon: string; grad: string };
 
+// Zbývá do půlnoci (denní výzva se mění o půlnoci); před načtením prázdné, ať nedojde k nesouladu při hydrataci.
 function useUntilMidnight() {
-  const [remaining, setRemaining] = useState("");
+  const [t, setT] = useState("");
   useEffect(() => {
     const tick = () => {
       const now = new Date();
       const end = new Date(now);
       end.setHours(24, 0, 0, 0);
-      const seconds = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
-      const pad = (n: number) => String(n).padStart(2, "0");
-      setRemaining(`${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds % 3600 / 60))}:${pad(seconds % 60)}`);
+      const s = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
+      const p = (n: number) => String(n).padStart(2, "0");
+      setT(`${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`);
     };
     tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
   }, []);
-  return remaining;
-}
-
-function FantasyCard({ game, locale, t, label, remaining }: {
-  game: GameKey; locale: string; t: HomeLobbyText; label?: string; remaining: string;
-}) {
-  const titleId = useId();
-  const copy = t.games[game];
-  // The complete card and its raised action are one real link, with no nested controls.
-  const action = game === "boards" || game === "shop" ? copy.name : t.playBtn;
-  return (
-    <Link href={`/${locale}${destinations[game]}`} className="fantasy-entry" data-game={game} aria-labelledby={titleId}>
-      <span className="fantasy-art" aria-hidden="true">
-        {/* Decorative art is served directly to preserve its crisp pixel clusters. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/home/lobby/${game}-scene-v1.webp`} width={384} height={256} alt="" loading="lazy" decoding="async" draggable={false} />
-        <span className="fantasy-motes"><i /><i /><i /></span>
-      </span>
-      <span className="fantasy-content">
-        <span id={titleId} className="fantasy-entry-title">{label ?? copy.name}</span>
-        <span className="fantasy-entry-description">{copy.tag}</span>
-        {game === "daily" && (
-          <span className="fantasy-clock" aria-live="off">
-            {t.endsIn} <span>{remaining || "--:--:--"}</span>
-          </span>
-        )}
-        <span className="fantasy-action" aria-hidden="true"><span>{action}</span><span>→</span></span>
-      </span>
-      <span className="fantasy-corners" aria-hidden="true"><i /><i /><i /><i /></span>
-    </Link>
-  );
+  return t;
 }
 
 export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
-  const remaining = useUntilMidnight();
-  const id = useId();
-  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const navigateTabs = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let next: number;
-    if (event.key === "ArrowRight") next = (index + 1) % tabKeys.length;
-    else if (event.key === "ArrowLeft") next = (index + tabKeys.length - 1) % tabKeys.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = tabKeys.length - 1;
-    else return;
-    event.preventDefault();
-    setTab(tabKeys[next]);
-    buttons.current[next]?.focus();
+  const left = useUntilMidnight();
+  const reduced = useReducedMotion();
+  const l = `/${locale}`;
+
+  const cards: Record<TabKey, Card[]> = {
+    play: [
+      { key: "farm", href: `${l}/stale-hry/farma`, icon: "farm", grad: "from-[#2fae6d] to-[#0c3b2c]" },
+      { key: "city", href: `${l}/stale-hry/mesto`, icon: "city", grad: "from-[#3b5bff] to-[#0e1a5c]" },
+      { key: "economy", href: `${l}/stale-hry/ekonomika`, icon: "economy", grad: "from-[#e0584a] to-[#5a1f2b]" },
+      { key: "pets", href: `${l}/stale-hry/mazlicci`, icon: "pets", grad: "from-[#7b3dff] to-[#1a0d4d]" },
+    ],
+    challenge: [
+      { key: "daily", href: `${l}/denni-kviz`, icon: "daily", grad: "from-[#3b5bff] to-[#0e1a5c]" },
+      { key: "escape", href: `${l}/unikovky`, icon: "escape", grad: "from-[#1ec5ff] to-[#0a2b4d]" },
+      { key: "review", href: `${l}/opakovani`, icon: "review", grad: "from-[#f2a35e] to-[#7a2a2a]" },
+      { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#ffc933] to-[#7a4a0a]" },
+    ],
+    together: [
+      { key: "together", href: `${l}/hrat-spolecne`, icon: "together", grad: "from-[#e0584a] to-[#5a1f2b]" },
+      { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#ffc933] to-[#7a4a0a]" },
+      { key: "shop", href: `${l}/obchod`, icon: "shop-bag", grad: "from-[#7b3dff] to-[#1a0d4d]" },
+      { key: "escape", href: `${l}/unikovky`, icon: "escape", grad: "from-[#1ec5ff] to-[#0a2b4d]" },
+    ],
   };
+
+  const tabs: [TabKey, string, typeof Gamepad2][] = [
+    ["play", t.tabs.play, Gamepad2],
+    ["challenge", t.tabs.challenge, Flame],
+    ["together", t.tabs.together, Users],
+  ];
+  const quick: Record<string, Card> = {
+    daily: { key: "daily", href: `${l}/denni-kviz`, icon: "daily", grad: "from-[#e0584a] to-[#5a1f2b]" },
+    boards: { key: "boards", href: `${l}/zebricky`, icon: "boards", grad: "from-[#d69a27] to-[#5c3214]" },
+    review: { key: "review", href: `${l}/opakovani`, icon: "review", grad: "from-[#398d84] to-[#173e57]" },
+    shop: { key: "shop", href: `${l}/obchod`, icon: "shop-bag", grad: "from-[#754bd9] to-[#231651]" },
+  };
+
   return (
-    <section className="fantasy-lobby relative mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby={`${id}-title`}>
-      <div className="fantasy-shell">
-        <div className="fantasy-header">
-          <div className="hp-head"><PixelIcon kind="pad" /><h2 id={`${id}-title`} className="fantasy-heading">{t.title}</h2></div>
-          <div className="fantasy-tabs" role="tablist" aria-label={t.title}>
-            {tabKeys.map((key, index) => {
-              const TabIcon = tabIcons[key];
-              return <button key={key} ref={el => { buttons.current[index] = el; }} type="button" role="tab"
-                id={`${id}-tab-${key}`} aria-controls={`${id}-panel`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1}
-                onClick={() => setTab(key)} onKeyDown={event => navigateTabs(event, index)}>
-                <TabIcon size={17} aria-hidden="true" /><span>{t.tabs[key]}</span>
-              </button>;
-            })}
+    <section className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="lobby-title">
+      <div className="lobby-shell">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="hp-head">
+            <PixelIcon kind="pad" />
+            <h2 id="lobby-title" className="text-2xl font-bold tracking-tight sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
+              {t.title}
+            </h2>
+          </div>
+          <div role="tablist" aria-label={t.title} className="lobby-tabs">
+            {tabs.map(([k, label, TabIcon]) => (
+              <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className="lobby-tab">
+                {tab === k && (
+                  <motion.span
+                    layoutId={reduced ? undefined : "lobby-pill"}
+                    className="lobby-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7 }}
+                  />
+                )}
+                <span className="relative flex items-center gap-1.5">
+                  <TabIcon aria-hidden className="h-4 w-4" /> {label}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
-        <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${tab}`} className="fantasy-panel">
-          <ul key={tab} className="fantasy-grid">
-            {gamesByTab[tab].map(game => <li key={game}><FantasyCard game={game} locale={locale} t={t} remaining={remaining} /></li>)}
-          </ul>
+
+        <div className="mt-5">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.ul
+              key={tab}
+              initial={reduced ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -5, transition: { duration: 0.12 } }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-2 gap-3"
+            >
+              {cards[tab].map((c, i) => (
+                <motion.li
+                  key={c.key + i}
+                  initial={reduced ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.28, delay: reduced ? 0 : i * 0.045, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Link href={c.href} className={`lobby-card bg-gradient-to-br ${c.grad}`}>
+                    <Icon name={c.icon} size={64} className="lobby-emoji" />
+                    <span className="lobby-play" aria-hidden>
+                      <Play className="h-4 w-4" />
+                    </span>
+                    <span className="relative mt-auto block">
+                      <span className="block text-lg font-bold leading-tight">{t.games[c.key].name}</span>
+                      <span className="block text-xs text-white/75">{t.games[c.key].tag}</span>
+                    </span>
+                  </Link>
+                </motion.li>
+              ))}
+            </motion.ul>
+          </AnimatePresence>
         </div>
-        <ul className="fantasy-grid fantasy-quick" aria-label={t.title}>
+
+        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={t.promoTag}>
           {t.quick.map(({ key, label }) => {
-            if (!(key in destinations)) return null;
-            return <li key={key}><FantasyCard game={key as GameKey} locale={locale} t={t} label={label} remaining={remaining} /></li>;
+            const c = quick[key];
+            return (
+              <li key={key} className="min-w-0">
+                <Link href={c.href} className={`lobby-card lobby-feature-card bg-gradient-to-br ${c.grad}`}>
+                  <Icon name={c.icon} size={64} className="lobby-emoji" />
+                  <span className="lobby-play" aria-hidden><Play className="h-4 w-4" /></span>
+                  <span className="relative mt-auto block min-w-0">
+                    <span className="block text-lg font-bold leading-tight">{label}</span>
+                    <span className="block text-xs text-white/85">{t.games[key].tag}</span>
+                    {key === "daily" && <span className="lobby-feature-clock block text-xs text-white/90" aria-live="off">{t.endsIn} <span className="font-mono tabular-nums">{left || "--:--:--"}</span></span>}
+                  </span>
+                </Link>
+              </li>
+            );
           })}
         </ul>
       </div>
