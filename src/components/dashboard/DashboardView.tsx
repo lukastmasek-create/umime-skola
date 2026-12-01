@@ -134,7 +134,7 @@ export function DashboardView({
   if (me) stats.shop = fill(t.stat.points, nf(locale, me.points));
 
   return (
-    <div className="dash">
+    <div className="dash" data-no-motion-feedback>
       <picture className="dash-landscape">
         <source media="(max-width: 639px)" srcSet="/home/overview/night-village/landscape-mobile.webp" />
         <img src="/home/overview/night-village/landscape.webp" alt="" width={960} height={1440} decoding="async" />
