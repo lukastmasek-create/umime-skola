@@ -141,7 +141,7 @@ html:has(.home-px) { background: #0b1f4a; }
 body:has(.home-px) {
   background:
     linear-gradient(#06122859, #06122840 40%, #06122866),
-    #1a4fb8 url(/home/world/home-cover-3x.webp) center top / cover no-repeat;
+    #1a4fb8 url(/home/world/home-cover-tall.webp) center top / 100% auto no-repeat;
 }
 body:has(.home-px) .hp-home-forest { display: none; }
 body:has(.home-px) > footer.site-footer.chrome-px {
@@ -156,3 +156,11 @@ body:has(.home-px) .chrome-sky { display: none; }
 body:has(.home-px) .space-page.home-px { background: transparent !important; }
 body:has(.home-px) .world::before,
 body:has(.home-px) .world::after { display: none !important; }
+
+/* The picture is taller than the page: slide it from its top to its bottom as the page scrolls (header → footer). */
+@keyframes hp-cover-pan { from { background-position: 50% 0%; } to { background-position: 50% 100%; } }
+@supports (animation-timeline: scroll()) {
+  body:has(.home-px) { animation: hp-cover-pan linear both; animation-timeline: scroll(root block); }
+}
+@media (prefers-reduced-motion: reduce) { body:has(.home-px) { animation: none; } }
+:root[data-motion="off"] body:has(.home-px) { animation: none; }
