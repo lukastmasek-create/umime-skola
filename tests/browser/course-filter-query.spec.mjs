@@ -53,3 +53,24 @@ test("search field reflects the query on Back and Forward", async ({ page }) => 
   await page.goForward();
   await check("rovnice", "3");
 });
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("native course search keeps the current subject, grade and results anchor", async ({ page }) => {
+    test.skip(!process.env.TEST_DATABASE_URL, "Course search requires a disposable browser-test database.");
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto("/cs/kurzy/zakladni?predmet=matematika&trida=3&q=zlomky");
+    const field = page.getByRole("searchbox");
+    await expect(field).toHaveValue("zlomky");
+    const term = "rovnice & závorky";
+    await field.fill(term);
+    await field.press("Enter");
+    await expect.poll(() => Object.fromEntries(new URL(page.url()).searchParams)).toEqual({
+      predmet: "matematika", trida: "3", q: term,
+    });
+    expect(new URL(page.url()).hash).toBe("#vyber-kurzu");
+    await expect(field).toHaveValue(term);
+    await expect(page.locator('.catalog-grade-list a[aria-current="page"]')).toHaveAttribute("href", /trida=3/);
+    await expect(page.locator('.catalog-subject-list a[aria-current="page"]')).toHaveAttribute("href", /predmet=matematika/);
+  });
+});

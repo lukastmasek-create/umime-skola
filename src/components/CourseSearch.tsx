@@ -8,7 +8,15 @@ const LIST_HASH = "vyber-kurzu";
 
 // Hledání se spouští samo při psaní: po krátké pauze se dotaz zapíše do URL (?q=)
 // a server vrátí přefiltrovaný seznam. Ostatní filtry v URL (předmět, třída) zůstávají.
-export function CourseSearch({ initialQuery, label, primarySchool = false }: { initialQuery: string; label: string; primarySchool?: boolean }) {
+export function CourseSearch({
+  initialQuery, label, primarySchool = false, subjectSlug, grade,
+}: {
+  initialQuery: string;
+  label: string;
+  primarySchool?: boolean;
+  subjectSlug?: string;
+  grade?: number;
+}) {
   const router = useRouter();
   const [value, setValue] = useState(initialQuery);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -76,7 +84,9 @@ export function CourseSearch({ initialQuery, label, primarySchool = false }: { i
   );
 
   return (
-    <form role="search" onSubmit={onSubmit} className={primarySchool ? "catalog-search mb-6" : "mb-6"}>
+    <form role="search" action={`#${LIST_HASH}`} method="get" onSubmit={onSubmit} className={primarySchool ? "catalog-search mb-6" : "mb-6"}>
+      {subjectSlug && <input type="hidden" name="predmet" value={subjectSlug} />}
+      {grade !== undefined && <input type="hidden" name="trida" value={grade} />}
       {primarySchool ? (
         <label className="catalog-search-label">
           <span>{label}</span>
