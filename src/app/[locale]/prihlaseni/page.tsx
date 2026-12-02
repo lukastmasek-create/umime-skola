@@ -10,6 +10,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import { AuthShell, type AuthMood } from "@/components/AuthShell";
+import { HarborSwitch } from "@/components/AuthHarbor";
 
 const GREETING: Record<Locale, string> = {
   ...withFallbacks({
@@ -104,6 +105,7 @@ export default function PrihlaseniPage({
 
   return (
     <AuthShell
+      scene="door"
       mood={mood}
       greeting={GREETING[locale as Locale]}
     >
@@ -171,6 +173,7 @@ export default function PrihlaseniPage({
             {done ? `✓ ${f.done}` : loading ? dict.auth.login.submitting : dict.auth.login.submit}
           </button>
         </form>
+        <HarborSwitch locale={locale as Locale} to="register" />
       </div>
     </AuthShell>
   );

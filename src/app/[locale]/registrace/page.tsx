@@ -8,6 +8,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import { AuthShell, type AuthMood } from "@/components/AuthShell";
+import { HarborSwitch } from "@/components/AuthHarbor";
 import { signIn } from "next-auth/react";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { readNext } from "@/lib/auth-next";
@@ -225,7 +226,7 @@ export default function RegistracePage({
   }
 
   return (
-    <AuthShell mood={mood} greeting={GREETING[locale as Locale]}>
+    <AuthShell scene="wide" mood={mood} greeting={GREETING[locale as Locale]}>
       <div className="card auth-card w-full p-8">
         <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {dict.auth.register.title}
@@ -287,6 +288,7 @@ export default function RegistracePage({
             {loading ? dict.auth.register.submitting : dict.auth.register.submit}
           </button>
         </form>
+        <HarborSwitch locale={locale as Locale} to="login" />
       </div>
     </AuthShell>
   );

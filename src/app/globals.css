@@ -3549,6 +3549,86 @@ html.pencil-scroll .site-header-in {
   }
 }
 
+/* Přístav za přihlášením a registrací + přechod chůzí k domečku (AuthHarbor.tsx) */
+.harbor-stage { isolation: isolate; background: #0d1033; }
+.harbor-still {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  transform-origin: 50% 60%;
+  animation: harbor-breathe 26s ease-in-out infinite alternate;
+}
+@keyframes harbor-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+.harbor-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 55%, rgba(8, 9, 32, 0) 35%, rgba(8, 9, 32, 0.55) 100%),
+    linear-gradient(180deg, rgba(8, 9, 32, 0.18), rgba(8, 9, 32, 0.38));
+}
+.harbor-stage .auth-card { animation-delay: 0.12s; }
+.harbor-switch {
+  margin-top: 1.1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.harbor-switch a {
+  font-weight: 700;
+  color: var(--brand-500);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.harbor-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: #0d1033;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+  cursor: progress;
+}
+.harbor-fx[data-on] { opacity: 1; pointer-events: auto; }
+.harbor-fx video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+.harbor-skip {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 244, 214, 0.7);
+  background: rgba(13, 16, 51, 0.6);
+  color: #fff4d6;
+  font-weight: 700;
+  font-size: 0.875rem;
+  opacity: 0;
+  transition: opacity 0.4s ease-out 0.6s;
+  pointer-events: none;
+}
+.harbor-fx[data-on] .harbor-skip { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .harbor-still { animation: none; }
+  .harbor-fx { display: none; }
+}
+:root[data-motion="off"] .harbor-still { animation: none; }
+:root[data-motion="off"] .harbor-fx { display: none; }
+
 /* Uživatelský obchod jako přístav: tlačítka stánků, dopad koupené věci */
 .market-hit {
   background: transparent;

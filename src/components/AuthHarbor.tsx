@@ -1,0 +1,133 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { safeNext } from "@/lib/auth-next";
+import { prefersReducedMotion } from "@/lib/motion";
+import type { Locale } from "@/i18n/config";
+
+// Přechod mezi registrací a přihlášením: kamera projde po molu k domečku na lodi (zoom + chůze).
+// Registrace stojí na začátku záběru (široký přístav), přihlášení u dveří. Cesta tam přehraje video
+// dopředu, cesta zpět jeho obrácenou verzi; obě stránky mají jako pozadí přesně první, resp. poslední
+// políčko videa, takže po dojezdu vyměněná stránka neposkočí.
+
+export type HarborScene = "wide" | "door";
+
+const STILL: Record<HarborScene, string> = { wide: "/auth/harbor-start.webp", door: "/auth/harbor-end.webp" };
+// Z širokého záběru se jde dopředu ke dveřím, ze dveří se couvá zpět.
+const CLIP: Record<HarborScene, string> = { wide: "/auth/harbor-walk.mp4", door: "/auth/harbor-walk-rev.mp4" };
+const PLAY_RATE = 1.25;
+const SKIP_RATE = 6;
+const MAX_WAIT_MS = 7000;
+
+type Travel = (href: string) => void;
+const HarborContext = createContext<Travel | null>(null);
+
+type Copy = { skip: string; noAccount: string; register: string; haveAccount: string; login: string };
+const COPY: Record<Locale, Copy> = {
+  cs: { skip: "Přeskočit", noAccount: "Nemáš účet?", register: "Zaregistruj se", haveAccount: "Už máš účet?", login: "Přihlas se" },
+  en: { skip: "Skip", noAccount: "No account yet?", register: "Sign up", haveAccount: "Already have an account?", login: "Log in" },
+  de: { skip: "Überspringen", noAccount: "Noch kein Konto?", register: "Registrieren", haveAccount: "Schon ein Konto?", login: "Anmelden" },
+  ru: { skip: "Пропустить", noAccount: "Нет аккаунта?", register: "Зарегистрироваться", haveAccount: "Уже есть аккаунт?", login: "Войти" },
+  uk: { skip: "Пропустити", noAccount: "Немає акаунта?", register: "Зареєструватися", haveAccount: "Уже є акаунт?", login: "Увійти" },
+  ja: { skip: "スキップ", noAccount: "アカウントをお持ちでないですか？", register: "新規登録", haveAccount: "すでにアカウントをお持ちですか？", login: "ログイン" },
+  es: { skip: "Omitir", noAccount: "¿Aún no tienes cuenta?", register: "Regístrate", haveAccount: "¿Ya tienes cuenta?", login: "Inicia sesión" },
+  fr: { skip: "Passer", noAccount: "Pas encore de compte ?", register: "Inscris-toi", haveAccount: "Déjà un compte ?", login: "Connecte-toi" },
+};
+
+export function HarborBackdrop({ scene, children }: { scene: HarborScene; children: ReactNode }) {
+  const router = useRouter();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [travelling, setTravelling] = useState(false);
+  const targetRef = useRef<string | null>(null);
+  const doneRef = useRef(false);
+  const timerRef = useRef<number | null>(null);
+
+  const arrive = useCallback(() => {
+    if (doneRef.current || !targetRef.current) return;
+    doneRef.current = true;
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    router.push(targetRef.current);
+  }, [router]);
+
+  const travel = useCallback<Travel>((href) => {
+    if (targetRef.current) return;
+    const v = videoRef.current;
+    targetRef.current = href;
+    if (!v || prefersReducedMotion()) {
+      arrive();
+      return;
+    }
+    setTravelling(true);
+    v.currentTime = 0;
+    v.playbackRate = PLAY_RATE;
+    timerRef.current = window.setTimeout(arrive, MAX_WAIT_MS);
+    v.play().catch(() => arrive());
+  }, [arrive]);
+
+  const skip = useCallback(() => {
+    const v = videoRef.current;
+    if (!targetRef.current || doneRef.current) return;
+    if (v) v.playbackRate = SKIP_RATE;
+  }, []);
+
+  useEffect(() => {
+    if (!travelling) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === " " || e.key === "Enter") { e.preventDefault(); skip(); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [travelling, skip]);
+
+  useEffect(() => () => { if (timerRef.current !== null) window.clearTimeout(timerRef.current); }, []);
+
+  return (
+    <HarborContext.Provider value={travel}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img aria-hidden alt="" src={STILL[scene]} className="harbor-still" decoding="async" fetchPriority="high" />
+      <div aria-hidden className="harbor-scrim" />
+      {children}
+      <div className="harbor-fx" data-on={travelling ? "1" : undefined} aria-hidden={!travelling} onClick={skip}>
+        <video ref={videoRef} src={CLIP[scene]} poster={STILL[scene]} muted playsInline preload="auto" onEnded={arrive} />
+        <HarborSkipLabel />
+      </div>
+    </HarborContext.Provider>
+  );
+}
+
+function HarborSkipLabel() {
+  const locale = useLocaleFromPath();
+  return (
+    <button type="button" className="harbor-skip" tabIndex={-1}>
+      {COPY[locale].skip}
+    </button>
+  );
+}
+
+function useLocaleFromPath(): Locale {
+  const [locale, setLocale] = useState<Locale>("cs");
+  useEffect(() => {
+    const seg = window.location.pathname.split("/")[1] as Locale;
+    const id = window.setTimeout(() => { if (seg in COPY) setLocale(seg); }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
+  return locale;
+}
+
+// Odkaz „Nemáš účet? / Už máš účet?“ pod formulářem. Bez JavaScriptu a s modifikátory (nová karta) je to obyčejný odkaz.
+export function HarborSwitch({ locale, to }: { locale: Locale; to: "login" | "register" }) {
+  const travel = useContext(HarborContext);
+  const c = COPY[locale];
+  const base = `/${locale}/${to === "login" ? "prihlaseni" : "registrace"}`;
+  function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (!travel || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const next = safeNext(locale, new URLSearchParams(window.location.search).get("next"));
+    travel(next ? `${base}?next=${encodeURIComponent(next)}` : base);
+  }
+  return (
+    <p className="harbor-switch">
+      {to === "login" ? c.haveAccount : c.noAccount}{" "}
+      <a href={base} onClick={onClick}>{to === "login" ? c.login : c.register}</a>
+    </p>
+  );
+}
