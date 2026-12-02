@@ -176,7 +176,7 @@
 }
 .kc-slot {
   position: relative; --kc: #ffc933; --kc-dk: color-mix(in srgb, var(--kc) 55%, #07121f);
-  filter: drop-shadow(0 4px 0 var(--kc-dk)) drop-shadow(0 12px 12px rgba(3, 9, 18, 0.55));
+  filter: drop-shadow(0 4px 0 var(--kc-dk)) drop-shadow(0 12px 12px rgba(3, 9, 18, 0.55)) drop-shadow(0 0 7px color-mix(in srgb, var(--kc) 45%, transparent));
   transition: filter 0.28s ease;
 }
 .kc-slot:nth-child(2) { margin-bottom: 40px; }
@@ -188,7 +188,7 @@
   content: "";
   position: absolute;
   inset: 12px 9px -9px;
-  --s: 6px;
+  --s: 8px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--kc) 30%, #0a1a2e), #07121f);
 }
 
@@ -197,11 +197,11 @@
   z-index: 1;
   display: block;
   height: 100%;
-  padding: 2px; /* stepped edge in the accent colour */
-  --s: 6px;
+  padding: 3px; /* shining stepped edge in the accent colour */
+  --s: 8px;
   color: #fff2d4;
   text-decoration: none;
-  background: linear-gradient(180deg, var(--kc), color-mix(in srgb, var(--kc) 38%, #07121f));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--kc) 35%, #fff) 0%, var(--kc) 28%, var(--kc) 58%, color-mix(in srgb, var(--kc) 45%, #07121f) 100%);
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .kc-in {
@@ -211,10 +211,28 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  --s: 5px;
+  --s: 6.5px;
   background: linear-gradient(180deg, #18395a 0%, #102940 55%, #0c2036 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(3, 9, 18, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 0 rgba(3, 9, 18, 0.45), inset 0 0 20px -4px color-mix(in srgb, var(--kc) 55%, transparent);
 }
+/* bright pixel glints on the stepped corners (light comes from the upper left) */
+.kc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  --g: rgba(255, 255, 255, 0.95);
+  background:
+    linear-gradient(var(--g), var(--g)) calc(var(--s) * 2) 0 / 12px 3px no-repeat,
+    linear-gradient(var(--g), var(--g)) 0 calc(var(--s) * 2) / 3px 12px no-repeat,
+    linear-gradient(var(--g), var(--g)) var(--s) var(--s) / 5px 3px no-repeat,
+    linear-gradient(var(--g), var(--g)) calc(100% - var(--s) * 2) 100% / 10px 3px no-repeat,
+    linear-gradient(var(--g), var(--g)) 100% calc(100% - var(--s) * 2) / 3px 10px no-repeat;
+  opacity: 0.8;
+  transition: opacity 0.28s ease;
+}
+.kc-slot:hover .kc-card::before { opacity: 1; }
 /* two-step pixel corners on the card, its edge and the back plate */
 .kc-card, .kc-in, .kc-slot::before, .kc-step, .kc-go {
   clip-path: polygon(
@@ -299,7 +317,7 @@
   place-items: center;
   width: 32px; height: 32px;
   padding-bottom: 3px;
-  --s: 3px;
+  --s: 4px;
   background: linear-gradient(rgba(255, 255, 255, 0.5) 0 1px, transparent 1px), linear-gradient(var(--kc) calc(100% - 3px), var(--kc-dk) calc(100% - 3px));
   color: #07121f;
   font-weight: 800;
@@ -323,7 +341,7 @@
   width: 44px; height: 44px;
   margin-top: 10px;
   padding-bottom: 3px;
-  --s: 4px;
+  --s: 5px;
   background: linear-gradient(rgba(255, 255, 255, 0.5) 0 1px, transparent 1px), linear-gradient(var(--kc) calc(100% - 3px), var(--kc-dk) calc(100% - 3px));
   color: #07121f;
   font-size: 1.3rem;
@@ -342,7 +360,7 @@
 }
 .kc-card:focus-visible { outline: none; }
 .kc-slot:hover {
-  filter: drop-shadow(0 4px 0 var(--kc-dk)) drop-shadow(0 18px 16px rgba(3, 9, 18, 0.6)) drop-shadow(0 0 16px color-mix(in srgb, var(--kc) 65%, transparent));
+  filter: drop-shadow(0 4px 0 var(--kc-dk)) drop-shadow(0 18px 16px rgba(3, 9, 18, 0.6)) drop-shadow(0 0 10px color-mix(in srgb, var(--kc) 85%, transparent)) drop-shadow(0 0 26px color-mix(in srgb, var(--kc) 55%, transparent));
 }
 .kc-slot:has(.kc-card:focus-visible) {
   filter: drop-shadow(3px 0 0 #fff2d4) drop-shadow(-3px 0 0 #fff2d4) drop-shadow(0 3px 0 #fff2d4) drop-shadow(0 -3px 0 #fff2d4) drop-shadow(0 0 16px color-mix(in srgb, var(--kc) 65%, transparent));
@@ -373,7 +391,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kc-icon, .kc-glow { animation: none; }
-  .kc-slot, .kc-card, .kc-pad, .kc-go, .kc-icon, .kc-slot::before { transition: none; }
+  .kc-slot, .kc-card, .kc-card::before, .kc-pad, .kc-go, .kc-icon, .kc-slot::before { transition: none; }
   .kc-slot:hover .kc-card::after { animation: none; }
 }
 :root[data-motion="off"] .kc-icon,
