@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useMotionPreference } from "./useMotionPreference";
-import { startSiteInteractions } from "./site-interactions";
 
 // Pozn.: .gc-item používá vlastní useReveal, proto ho sem nezařazujeme (zabrání dvojí animaci).
 const REVEAL = [
@@ -31,29 +30,6 @@ export function SiteMotion() {
   const pathname = usePathname();
   const reduced = useMotionPreference();
 
-  // Jemný nástup obsahu při přepnutí stránky; opacity neovlivní position: fixed potomky.
-  useEffect(() => {
-    const main = document.getElementById("obsah");
-    if (!main || reduced) return;
-    main.classList.remove("sm-page");
-    void main.offsetWidth;
-    main.classList.add("sm-page");
-    const clear = (event?: AnimationEvent) => {
-      if (!event || event.target === main) main.classList.remove("sm-page");
-    };
-    main.addEventListener("animationend", clear);
-    const t = window.setTimeout(clear, 500);
-    return () => {
-      main.removeEventListener("animationend", clear);
-      window.clearTimeout(t);
-      main.classList.remove("sm-page");
-    };
-  }, [pathname, reduced]);
-
-  useEffect(() => {
-    if (!reduced) return startSiteInteractions();
-  }, [reduced]);
-
   // Keep below-fold content readable before and during enhancement. Observe only new content.
   useEffect(() => {
     const main = document.getElementById("obsah");
@@ -79,7 +55,7 @@ export function SiteMotion() {
         if (el.matches(":focus-within") || !el.isConnected) continue;
         column = top - rowTop > 28 ? 0 : column + 1;
         if (column === 0) rowTop = top;
-        el.style.setProperty("--sm-d", `${Math.min(column, 3) * 55}ms`);
+        el.style.setProperty("--sm-d", `${Math.min(column, 3) * 30}ms`);
         el.classList.add("sm-in");
         playing.add(el);
       }

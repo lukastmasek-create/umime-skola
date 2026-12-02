@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useReveal } from "./useReveal";
-import { tiltLeave, tiltMove } from "./cardTilt";
 import StudentArt from "./StudentArt";
 import type { FeatureKey } from "@/i18n/audience";
 
@@ -16,8 +15,7 @@ type Props = {
   index: number;
 };
 
-// Karta pro žáky: postupné vyjetí při scrollu, rostoucí sloupečky
-// a 3D náklon za kurzorem. Vše se vypíná při prefers-reduced-motion.
+// The list item handles scroll entry while the link owns focus feedback.
 export default function StudentFeatureCard({ href, title, text, accent, coverHeight, art, index }: Props) {
   const { ref, shown } = useReveal<HTMLLIElement>();
 
@@ -32,12 +30,12 @@ export default function StudentFeatureCard({ href, title, text, accent, coverHei
         href={href}
         className="gcard gcard-live group block"
         style={{ ["--ga" as string]: accent }}
-        onPointerMove={tiltMove}
-        onPointerLeave={tiltLeave}
+        data-motion-card
       >
         <span className="gcard-glow" aria-hidden="true" />
         <div className="gcard-cover" style={{ height: coverHeight }}>
           <StudentArt kind={art} />
+          <span className="motion-card-corners" aria-hidden="true" />
         </div>
         <div className="flex items-end justify-between gap-3 p-5">
           <div className="flex flex-col gap-2">

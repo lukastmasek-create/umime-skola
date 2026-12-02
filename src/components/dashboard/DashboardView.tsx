@@ -134,7 +134,7 @@ export function DashboardView({
   if (me) stats.shop = fill(t.stat.points, nf(locale, me.points));
 
   return (
-    <div className="dash" data-no-motion-feedback>
+    <div className="dash">
       <picture className="dash-landscape">
         <source media="(max-width: 639px)" srcSet="/home/overview/night-village/landscape-mobile.webp" />
         <img src="/home/overview/night-village/landscape.webp" alt="" width={960} height={1440} decoding="async" />
@@ -301,10 +301,11 @@ function BigCard({
 }) {
   return (
     <li className="dash-card dash-card--big" data-tone={tone}>
-      <Link href={href} className="dash-card-link">
+      <Link href={href} className="dash-card-link" data-motion-card>
         <span className="dash-card-art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={art} alt="" width={504} height={336} loading="eager" decoding="async" />
+          <span className="motion-card-corners" aria-hidden="true" />
           <span className="dash-card-badge">
             <DashSprite kind={icon} size={34} />
           </span>
@@ -338,10 +339,11 @@ function BigCard({
 function SmallCard({ tone, href, title, desc, stat, compactStat, open }: { tone: keyof typeof DASHBOARD_ART; href: string; title: string; desc: string; stat?: string; compactStat?: string; open: string }) {
   return (
     <li className="dash-card dash-card--small" data-tone={tone}>
-      <Link href={href} className="dash-card-link">
+      <Link href={href} className="dash-card-link" data-motion-card>
         <span className="dash-card-art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={DASHBOARD_ART[tone]} alt="" width={504} height={336} loading="lazy" decoding="async" />
+          <span className="motion-card-corners" aria-hidden="true" />
           <span className="dash-card-badge">
             <DashSprite kind={NAV_ICONS[tone]} size={26} />
           </span>

@@ -4,7 +4,7 @@ test.beforeEach(async ({ context }) => {
   await context.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
 });
 
-test("homepage entrances, pointer hover, and keyboard and touch feedback stay usable", async ({ browser, page }) => {
+test("homepage motion follows keyboard and touch selection", async ({ browser, page }) => {
   await page.goto("/cs");
   const hero = page.getByRole("heading", { level: 1 });
   await expect(hero).toHaveCSS("animation-name", "home-hero-arrive");
@@ -13,16 +13,23 @@ test("homepage entrances, pointer hover, and keyboard and touch feedback stay us
   await expect.poll(() => action.evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("home-action-sheen");
 
   await page.locator("#hrat").scrollIntoViewIfNeeded();
-  const tabs = page.locator(".home-game-tabs").getByRole("tab");
+  const tablist = page.locator(".home-game-tabs");
+  const tabs = tablist.getByRole("tab");
   const challenge = tabs.nth(1);
+  const indicator = () => tablist.evaluate(el => getComputedStyle(el, "::after").translate);
+  const initialPosition = await indicator();
   await challenge.scrollIntoViewIfNeeded();
   await expect(challenge).toBeInViewport({ ratio: 1 });
-  await challenge.focus();
-  await challenge.press("Enter");
+  await tabs.first().focus();
+  await tabs.first().press("ArrowRight");
+  await expect(challenge).toBeFocused();
   await expect(challenge).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator(".site-click-burst > i")).toHaveCount(6);
+  await expect.poll(indicator).not.toBe(initialPosition);
+
+  const firstCard = page.getByRole("tabpanel").getByRole("link").first();
   await expect(page.getByRole("tabpanel").getByRole("listitem").first()).toHaveCSS("animation-name", "home-game-arrive");
-  await expect(page.locator(".site-click-burst")).toHaveCount(0, { timeout: 2000 });
+  await firstCard.focus();
+  await expect(firstCard.locator(".motion-card-corners")).toHaveCSS("opacity", "1");
 
   const phone = await browser.newContext({
     baseURL: new URL(page.url()).origin,
@@ -38,7 +45,7 @@ test("homepage entrances, pointer hover, and keyboard and touch feedback stay us
     const together = mobile.locator(".home-game-tabs").getByRole("tab").nth(2);
     await together.tap();
     await expect(together).toHaveAttribute("aria-selected", "true");
-    await expect(mobile.locator(".site-click-burst > i")).toHaveCount(6);
+    await expect(mobile.locator(".home-game-tabs")).toHaveAttribute("data-tab", "together");
     const bounds = await mobile.locator(".home-hero-action, .home-dashboard-entry-link, .home-destination").evaluateAll(controls =>
       controls.every(el => {
         const { left, right } = el.getBoundingClientRect();
@@ -51,18 +58,22 @@ test("homepage entrances, pointer hover, and keyboard and touch feedback stay us
   }
 });
 
-test("shared header feedback and both motion preferences apply on another route", async ({ page }) => {
-  await page.goto("/cs/kontakt");
-  const menu = page.locator(".site-header button[aria-controls=mobile-menu]");
-  await menu.click();
-  await expect(menu).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator(".site-click-burst > i")).toHaveCount(6);
+test("shared scroll progress and card feedback respect both motion preferences", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 650 });
+  await page.goto("/cs/kurzy");
+  const progress = page.locator(".site-scroll-progress");
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => progress.evaluate(el => Number(el.style.getPropertyValue("--site-scroll-progress")))).toBeCloseTo(1, 2);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".site-click-burst")).toHaveCount(0);
-  await menu.click();
-  await expect(menu).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator(".site-click-burst")).toHaveCount(0);
+  await expect(progress).toBeHidden();
+  const course = page.locator(".kc-card").nth(1);
+  await course.focus();
+  await expect(page.locator(".kc-rot [data-active]")).toHaveText(await course.getByRole("heading").innerText());
+  const corners = course.locator(".motion-card-corners");
+  await expect(corners).toHaveCSS("opacity", "1");
+  await expect(corners).toHaveCSS("scale", "none");
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.evaluate(() => localStorage.setItem("motion", "off"));
@@ -74,5 +85,5 @@ test("shared header feedback and both motion preferences apply on another route"
   await challenge.click();
   await expect(challenge).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tabpanel").getByRole("listitem").first()).toHaveCSS("animation-name", "none");
-  await expect(page.locator(".site-click-burst")).toHaveCount(0);
+  await expect(progress).toBeHidden();
 });

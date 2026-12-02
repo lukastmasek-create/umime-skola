@@ -80,11 +80,13 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           href={`/${locale}${item.path}`}
           className={`home-destination home-main-frame${compact ? " home-destination--compact" : ""}`}
           data-tone={item.tone}
+          data-motion-card
           aria-labelledby={titleId}
           aria-describedby={descriptionId}
         >
           <span className="home-destination-art" aria-hidden="true">
             <Image src={`/home/lobby/${key}-scene-v1.webp`} alt="" width={640} height={360} sizes="(max-width: 359px) 90vw, (max-width: 767px) 45vw, 260px" loading="lazy" />
+            <span className="motion-card-corners" aria-hidden="true" />
           </span>
           <span className="home-destination-copy">
             <span id={titleId} className="home-destination-title">{label || copy.name}</span>
@@ -105,7 +107,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
         <Gamepad2 aria-hidden="true" size={28} />
         <h2 id="lobby-title">{t.title}</h2>
       </div>
-      <div role="tablist" aria-label={t.title} className="home-game-tabs">
+      <div role="tablist" aria-label={t.title} className="home-game-tabs" data-tab={tab}>
         {TAB_KEYS.map((key, index) => {
           const TabIcon = TAB_ICONS[key];
           return (

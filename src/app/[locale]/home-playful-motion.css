@@ -3,12 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  --motion-accent: #ffd86b;
 }
-:is(.home-px, .auth-stage) .home-hero-action--violet { --motion-accent: #c9abff; }
-.home-px .home-dashboard-entry-link { --motion-accent: #8fd0ff; }
-
-
 .home-px .home-hero-motes { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) :is(.home-px .home-hero-copy > .hero-in, .home-px .home-dashboard-entry.hero-in, .auth-stage .auth-card) {
@@ -88,25 +83,39 @@
   to { translate: 100% 0; }
 }
 
-/* Keep the themed hover treatment and use the same accent for pointer and keyboard activation. */
-.home-px .home-game-tabs button { --motion-accent: #ffd86b; }
-.home-px .home-destination { --motion-accent: var(--tone); }
+/* Equal-width tabs let the selection line follow focus without measuring translated labels. */
+.home-px .home-game-tabs[data-tab="challenge"] { --lobby-tab-index: 1; }
+.home-px .home-game-tabs[data-tab="together"] { --lobby-tab-index: 2; }
+.home-px .home-game-tabs::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -10px 0;
+  width: calc((100% - 2 * var(--lobby-tab-gap)) / 3);
+  height: 3px;
+  background: linear-gradient(90deg, #ffc933, #fff2d4);
+  border-radius: 2px;
+  box-shadow: 0 2px #071226;
+  translate: calc(var(--lobby-tab-index, 0) * (100% + var(--lobby-tab-gap))) 0;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: reduce) {
   :is(.home-px, .auth-stage) .home-hero-action:is(:hover, :active) { translate: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .home-px [role="tabpanel"] > .home-game-grid > li {
-    animation: home-game-arrive 460ms var(--motion-ease) var(--game-delay, 0ms) backwards;
+  :root:not([data-motion="off"]) .home-px .home-game-tabs::after {
+    transition: translate 280ms var(--motion-ease);
   }
-  .home-px .home-game-grid > li:nth-child(2) { --game-delay: 50ms; }
-  .home-px .home-game-grid > li:nth-child(3) { --game-delay: 100ms; }
-  .home-px .home-game-grid > li:nth-child(4) { --game-delay: 150ms; }
+  :root:not([data-motion="off"]) .home-px [role="tabpanel"] > .home-game-grid > li:not(:focus-within) {
+    animation: home-game-arrive 260ms var(--motion-ease) var(--game-delay, 0ms) backwards;
+  }
+  .home-px .home-game-grid > li:nth-child(2) { --game-delay: 30ms; }
+  .home-px .home-game-grid > li:nth-child(3) { --game-delay: 60ms; }
+  .home-px .home-game-grid > li:nth-child(4) { --game-delay: 90ms; }
   :root:not([data-motion="off"]) .home-px .home-destination:focus-visible .home-destination-art img {
     transform: scale(1.035);
   }
 }
 @keyframes home-game-arrive {
-  0% { opacity: .7; translate: 0 14px; scale: .975; }
-  68% { opacity: 1; translate: 0 -2px; scale: 1; }
-  100% { opacity: 1; translate: none; scale: none; }
+  from { opacity: .88; translate: 0 8px; }
+  to { opacity: 1; translate: none; }
 }

@@ -16,10 +16,8 @@ import { ReturnNudge } from "@/components/ReturnNudge";
 import { SiteLogo } from "@/components/SiteLogo";
 import { SketchIcon } from "@/components/SketchIcons";
 import { HeaderScroll } from "@/components/HeaderScroll";
-import { PencilScrollbar } from "@/components/PencilScrollbar";
 import { GlobalShortcuts } from "@/components/GlobalShortcuts";
 import { CookieNotice } from "@/components/CookieNotice";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import { SiteMotion } from "@/components/SiteMotion";
 import { OffscreenPause } from "@/components/OffscreenPause";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -145,9 +143,7 @@ export default async function LocaleLayout({
         </header>
         <ReturnNudge locale={locale as Locale} />
         <ParentalGuard locale={locale as Locale} />
-        <PencilScrollbar />
         <SiteMotion />
-        <SmoothScroll />
         <OffscreenPause />
         <GlobalShortcuts locale={locale} groups={groups} t={menuText} />
         <main id="obsah" tabIndex={-1} className="world flex-1 outline-none">{children}</main>

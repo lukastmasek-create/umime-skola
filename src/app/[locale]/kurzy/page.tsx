@@ -53,11 +53,12 @@ export default async function KurzyPage({
       <div className="kc-stairs">
         {CATEGORIES.map((cat, i) => (
           <div key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": ACCENTS[i % ACCENTS.length] } as CSSProperties}>
-            <Link href={`/${locale}/kurzy/${cat.slug}`} className="kc-card">
+            <Link href={`/${locale}/kurzy/${cat.slug}`} className="kc-card" data-motion-card>
               <div className="kc-in">
               <span className="kc-art">
                 <span className="kc-glow" aria-hidden />
                 <span className="kc-pad" aria-hidden />
+                <span className="motion-card-corners" aria-hidden="true" />
                 <span className="kc-step" aria-hidden>{i + 1}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="kc-icon" src={`/home/kurzy/${cat.slug}.webp`} width={512} height={512} alt="" aria-hidden loading="lazy" decoding="async" />
