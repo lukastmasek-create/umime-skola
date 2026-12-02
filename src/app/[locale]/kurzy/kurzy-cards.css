@@ -1,0 +1,219 @@
+/* /kurzy category cards: rising staircase of four raised cards, each one link.
+   Pixel art lives only in the icon; the card itself is smooth and readable. */
+
+.kc-stairs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: end;
+  padding: 8px 0 22px;
+  position: relative;
+}
+.kc-stairs::after { /* floor line the stairs stand on */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 6px; height: 4px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, rgba(255, 242, 212, 0.16) 0 14px, transparent 14px 24px);
+}
+.kc-slot { position: relative; --kc: #ffc933; --kc-dk: color-mix(in srgb, var(--kc) 55%, #07121f); }
+.kc-slot:nth-child(2) { margin-bottom: 40px; }
+.kc-slot:nth-child(3) { margin-bottom: 80px; }
+.kc-slot:nth-child(4) { margin-bottom: 120px; }
+
+/* back plate: a second, darker layer behind the card gives real depth and shows as the card lifts */
+.kc-slot::before {
+  content: "";
+  position: absolute;
+  inset: 12px 9px -9px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--kc) 30%, #0a1a2e), #07121f);
+  box-shadow: 0 18px 30px -12px rgba(3, 9, 18, 0.75);
+  transition: opacity 0.25s ease;
+}
+
+.kc-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff2d4;
+  text-decoration: none;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--kc) 28%, rgba(255, 242, 212, 0.1));
+  background: linear-gradient(180deg, #18395a 0%, #102940 55%, #0c2036 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 0 rgba(3, 9, 18, 0.45),
+    0 2px 0 var(--kc-dk),
+    0 10px 22px -8px rgba(3, 9, 18, 0.7),
+    0 0 0 0 transparent;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.kc-card::after { /* diagonal sheen that sweeps across on hover */
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 40%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* scene area with glow behind the icon */
+.kc-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 62%, color-mix(in srgb, var(--kc) 42%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--kc) 16%, #0c2036) 0%, #0c2036 100%);
+  border-bottom: 1px solid rgba(255, 242, 212, 0.08);
+}
+.kc-art::before { /* faint pixel grid */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 12px 12px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 60%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 50% 60%, #000 20%, transparent 78%);
+}
+.kc-glow { /* breathing halo */
+  position: absolute;
+  left: 50%; top: 58%;
+  width: 62%; aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--kc) 55%, transparent), transparent 68%);
+  filter: blur(6px);
+  opacity: 0.55;
+  animation: kc-breathe 4.2s ease-in-out infinite;
+}
+.kc-pad { /* shadow platform under the icon */
+  position: absolute;
+  left: 50%; bottom: 13%;
+  width: 46%; height: 12%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(3, 9, 18, 0.7), transparent 70%);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+.kc-icon {
+  position: relative;
+  z-index: 1;
+  width: clamp(88px, 46%, 132px);
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 0 rgba(3, 9, 18, 0.4)) drop-shadow(0 0 12px color-mix(in srgb, var(--kc) 55%, transparent));
+  animation: kc-bob 3.6s ease-in-out infinite;
+  transition: scale 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.28s ease;
+}
+.kc-step { /* step number, top left */
+  position: absolute;
+  z-index: 2;
+  left: 12px; top: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: var(--kc);
+  color: #07121f;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 0 var(--kc-dk);
+}
+
+.kc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+.kc-title { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.2; color: #fff2d4; }
+.kc-text { margin: 0; font-size: 1rem; line-height: 1.5; color: #b4c0d6; }
+.kc-go {
+  margin-top: auto;
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  margin-top: 10px;
+  border-radius: 12px;
+  background: var(--kc);
+  color: #07121f;
+  font-size: 1.3rem;
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 0 var(--kc-dk), 0 0 0 0 transparent;
+  transition: transform 0.2s ease, box-shadow 0.28s ease;
+}
+
+/* hover / focus: lift, glow, icon pop, sheen */
+@media (hover: hover) {
+  .kc-slot:hover .kc-card { transform: translateY(-8px); }
+  .kc-slot:hover .kc-card { border-color: color-mix(in srgb, var(--kc) 75%, transparent); }
+  .kc-slot:hover .kc-card::after { animation: kc-sheen 0.9s ease; }
+  .kc-slot:hover .kc-icon { scale: 1.1; animation-play-state: paused; }
+  .kc-slot:hover .kc-glow { opacity: 0.95; animation-play-state: paused; }
+  .kc-slot:hover .kc-pad { transform: scale(0.82); opacity: 0.8; }
+  .kc-slot:hover .kc-go { transform: translateX(3px); }
+}
+.kc-card:focus-visible { outline: 3px solid #fff2d4; outline-offset: 4px; }
+.kc-slot:hover .kc-card,
+.kc-card:focus-visible {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(3, 9, 18, 0.45),
+    0 2px 0 var(--kc-dk),
+    0 18px 30px -10px rgba(3, 9, 18, 0.75),
+    0 0 26px -2px color-mix(in srgb, var(--kc) 55%, transparent);
+}
+.kc-card:active { transform: translateY(-3px) scale(0.99); transition-duration: 0.08s; }
+.kc-slot:hover .kc-icon, .kc-card:focus-visible .kc-icon {
+  filter: drop-shadow(0 7px 0 rgba(3, 9, 18, 0.4)) drop-shadow(0 0 20px color-mix(in srgb, var(--kc) 85%, transparent));
+}
+.kc-card:focus-visible .kc-icon { scale: 1.1; }
+.kc-card:focus-visible .kc-go { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 0 var(--kc-dk), 0 0 16px color-mix(in srgb, var(--kc) 70%, transparent); }
+
+@keyframes kc-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes kc-breathe { 0%, 100% { opacity: 0.4; scale: 0.94; } 50% { opacity: 0.7; scale: 1.06; } }
+@keyframes kc-sheen { from { left: -60%; opacity: 1; } to { left: 130%; opacity: 1; } }
+
+/* tablet: two columns with a gentle stagger instead of tall stairs */
+@media (max-width: 1000px) {
+  .kc-stairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 22px; align-items: stretch; padding-bottom: 16px; }
+  .kc-stairs::after { display: none; }
+  .kc-slot:nth-child(n) { margin-bottom: 0; }
+  .kc-slot:nth-child(even) { margin-top: 28px; }
+}
+/* phone: single column */
+@media (max-width: 560px) {
+  .kc-stairs { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .kc-slot:nth-child(even) { margin-top: 0; }
+  .kc-art { aspect-ratio: 16 / 9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-icon, .kc-glow { animation: none; }
+  .kc-card, .kc-pad, .kc-go, .kc-icon, .kc-slot::before { transition: none; }
+  .kc-slot:hover .kc-card::after { animation: none; }
+}
+:root[data-motion="off"] .kc-icon,
+:root[data-motion="off"] .kc-glow { animation: none; }
+:root[data-motion="off"] .kc-card,
+:root[data-motion="off"] .kc-pad,
+:root[data-motion="off"] .kc-go,
+:root[data-motion="off"] .kc-icon,
+:root[data-motion="off"] .kc-slot::before { transition: none; }
+:root[data-motion="off"] .kc-slot:hover .kc-card::after { animation: none; }

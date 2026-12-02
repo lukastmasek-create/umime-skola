@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { Icon } from "@/components/Icon";
-import { TearCard } from "@/components/TearCard";
-import { PcardArt, PcardRing, PcardTape } from "@/components/PcardArt";
-
-const TILE_COLORS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
 import { notFound } from "next/navigation";
 import { CATEGORIES } from "@/lib/taxonomy";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import "./kurzy-cards.css";
+
+const ACCENTS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -39,23 +38,24 @@ export default async function KurzyPage({
       >
         {dict.templates.title} →
       </Link>
-      {/* Stejné ilustrované karty sekcí jako na úvodní stránce. */}
-      <div className="pcard-pile">
+      <div className="kc-stairs">
         {CATEGORIES.map((cat, i) => (
-          <TearCard key={cat.slug} href={`/${locale}/kurzy/${cat.slug}`} className="pcard" accent={TILE_COLORS[i % TILE_COLORS.length]}>
-            <span className="pcard-in">
-              <PcardArt slug={cat.slug} />
-              <span className="pcard-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-              <span className="pcard-iconwrap">
-                <PcardRing />
-                <Icon name={cat.slug} size={92} className="pcard-icon" />
+          <div key={cat.slug} className="kc-slot" style={{ "--kc": ACCENTS[i % ACCENTS.length] } as CSSProperties}>
+            <Link href={`/${locale}/kurzy/${cat.slug}`} className="kc-card">
+              <span className="kc-art">
+                <span className="kc-glow" aria-hidden />
+                <span className="kc-pad" aria-hidden />
+                <span className="kc-step" aria-hidden>{i + 1}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="kc-icon" src={`/home/kurzy/${cat.slug}.webp`} width={512} height={512} alt="" aria-hidden loading="lazy" decoding="async" />
               </span>
-              <h2 className="pcard-title">{dict.categories[cat.slug].label}</h2>
-              <p className="pcard-text">{dict.categories[cat.slug].description}</p>
-              <span className="pcard-go" aria-hidden>→</span>
-            </span>
-            <PcardTape />
-          </TearCard>
+              <div className="kc-body">
+                <h2 className="kc-title">{dict.categories[cat.slug].label}</h2>
+                <p className="kc-text">{dict.categories[cat.slug].description}</p>
+                <span className="kc-go" aria-hidden>→</span>
+              </div>
+            </Link>
+          </div>
         ))}
       </div>
     </div>
