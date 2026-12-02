@@ -284,8 +284,10 @@
 .modeCopy .modeMeta { color: var(--mode); font-size: .75rem; font-weight: 800; }
 
 .modeAction {
-  display: block;
-  align-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
   min-height: 44px;
   margin-top: auto;
   padding: .45rem .375rem;
@@ -296,7 +298,7 @@
   font: 700 clamp(.875rem, 1.4vw, 1rem)/1.18 var(--font-pixel), var(--font-body), sans-serif;
   text-align: center;
 }
-.modeAction span { display: inline-block; }
+.modeAction span { flex: none; }
 .modeLink:focus-visible .modeFace { --frame-edge: #fff3da; }
 
 @media (prefers-reduced-motion: no-preference) {
