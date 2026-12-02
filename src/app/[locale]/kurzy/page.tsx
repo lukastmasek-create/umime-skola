@@ -6,6 +6,8 @@ import { isLocale, type Locale } from "@/i18n/config";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { KurzyHero } from "@/components/KurzyHero";
+import { getKurzyHeroText } from "@/i18n/kurzy-hero";
 import "./kurzy-cards.css";
 
 const ACCENTS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
@@ -25,6 +27,7 @@ export default async function KurzyPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
+  const hero = getKurzyHeroText(locale as Locale);
 
   return (
     <div className="kc-page">
@@ -37,21 +40,19 @@ export default async function KurzyPage({
         </picture>
       </div>
       <div className="kc-wrap mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <header className="kc-head">
-        <h1 className="mb-2 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          {dict.kurzyPage.title}
-        </h1>
-        <p className="mb-4">{dict.kurzyPage.subtitle}</p>
-        <Link
-          href={`/${locale}/kurzy/sablony`}
-          className="kc-templates mb-8 inline-flex items-center gap-1.5 text-sm font-semibold"
-        >
-          {dict.templates.title} →
-        </Link>
-      </header>
+      <KurzyHero
+        eyebrow={hero.eyebrow}
+        title={dict.kurzyPage.title}
+        subtitle={dict.kurzyPage.subtitle}
+        target={hero.target}
+        labels={CATEGORIES.map((c) => dict.categories[c.slug].label)}
+        accents={ACCENTS}
+        templatesHref={`/${locale}/kurzy/sablony`}
+        templatesText={dict.templates.title}
+      />
       <div className="kc-stairs">
         {CATEGORIES.map((cat, i) => (
-          <div key={cat.slug} className="kc-slot" style={{ "--kc": ACCENTS[i % ACCENTS.length] } as CSSProperties}>
+          <div key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": ACCENTS[i % ACCENTS.length] } as CSSProperties}>
             <Link href={`/${locale}/kurzy/${cat.slug}`} className="kc-card">
               <span className="kc-art">
                 <span className="kc-glow" aria-hidden />

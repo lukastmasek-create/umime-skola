@@ -23,11 +23,137 @@
     linear-gradient(180deg, rgba(7, 18, 38, 0.55) 0%, rgba(7, 18, 38, 0.18) 38%, rgba(7, 18, 38, 0.5) 100%);
 }
 .kc-wrap { position: relative; z-index: 1; }
-.kc-head h1 { color: #fff2d4; text-shadow: 0 2px 0 rgba(7, 18, 38, 0.6), 0 0 22px rgba(7, 18, 38, 0.8); }
-.kc-head p { color: #dbe3f2; text-shadow: 0 1px 0 rgba(7, 18, 38, 0.7), 0 0 14px rgba(7, 18, 38, 0.8); max-width: 60ch; }
-.kc-templates { color: #ffc933; text-shadow: 0 1px 0 rgba(7, 18, 38, 0.7); }
-.kc-templates:hover { text-decoration: underline; }
-.kc-templates:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; border-radius: 4px; }
+/* centered header with depth */
+.kc-head {
+  --ex: 1px; --ey: 1.6px; --tx: 0px; --ty: 0px; --gx: 50%; --gy: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto 40px;
+  padding: 8px 0 4px;
+}
+.kc-head::before { /* soft light that follows the pointer */
+  content: "";
+  position: absolute;
+  inset: -30px -6% -20px;
+  z-index: -1;
+  background: radial-gradient(ellipse 46% 60% at var(--gx) var(--gy), rgba(255, 201, 51, 0.2), rgba(143, 208, 255, 0.08) 45%, transparent 72%);
+  transition: background-position 0.2s;
+  pointer-events: none;
+}
+.kc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(7, 18, 38, 0.72);
+  border: 1px solid rgba(255, 201, 51, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 0 rgba(7, 18, 38, 0.6), 0 0 18px -4px rgba(255, 201, 51, 0.5);
+  color: #ffd868;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.kc-eyebrow i { /* tiny pixel star */
+  width: 9px; height: 9px;
+  background: #ffc933;
+  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
+  animation: kc-twinkle 2.4s ease-in-out infinite;
+}
+.kc-eyebrow i:last-child { animation-delay: 1.2s; }
+
+.kc-ttl {
+  position: relative;
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  font-size: clamp(3.4rem, 11vw, 6.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #fff2d4;
+  /* extruded 3D letters: warm edge first, then deep navy; the stack leans away from the pointer */
+  text-shadow:
+    calc(var(--ex) * 1) calc(var(--ey) * 1) 0 #e0a410,
+    calc(var(--ex) * 2) calc(var(--ey) * 2) 0 #b8790a,
+    calc(var(--ex) * 3) calc(var(--ey) * 3) 0 #3a3a63,
+    calc(var(--ex) * 4) calc(var(--ey) * 4) 0 #2a2a4d,
+    calc(var(--ex) * 5) calc(var(--ey) * 5) 0 #1c1c3a,
+    calc(var(--ex) * 6) calc(var(--ey) * 6) 0 #12122a,
+    calc(var(--ex) * 8) calc(var(--ey) * 8 + 8px) 18px rgba(3, 9, 18, 0.7),
+    0 0 36px rgba(255, 201, 51, 0.35);
+}
+.kc-ttl-in { display: inline-block; translate: var(--tx) var(--ty); transition: translate 0.18s ease-out; }
+.kc-ch {
+  display: inline-block;
+  cursor: default;
+  animation: kc-wave 3.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.14s);
+  transition: color 0.15s ease, scale 0.15s ease;
+}
+.kc-ch:hover { color: var(--ca); scale: 1.18; animation: kc-hop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+.kc-spark { position: absolute; width: 14px; height: 14px; background: #fff2d4; pointer-events: none;
+  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
+  filter: drop-shadow(0 0 6px rgba(255, 242, 212, 0.9)); text-shadow: none; animation: kc-twinkle 3s ease-in-out infinite; }
+.kc-s1 { left: 8%; top: 4%; animation-delay: 0s; }
+.kc-s2 { right: 6%; top: -6%; width: 10px; height: 10px; background: #8fd0ff; animation-delay: 0.8s; }
+.kc-s3 { right: 14%; bottom: 8%; width: 12px; height: 12px; background: #ffc933; animation-delay: 1.5s; }
+.kc-s4 { left: 16%; bottom: 0; width: 9px; height: 9px; background: #7ee0b0; animation-delay: 2.1s; }
+
+.kc-sub {
+  margin: 0 0 14px;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  font-weight: 600;
+  color: #e6ecf8;
+  text-shadow: 0 1px 0 rgba(7, 18, 38, 0.8), 0 0 16px rgba(7, 18, 38, 0.9);
+}
+.kc-target {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 18px;
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: rgba(7, 18, 38, 0.62);
+  border: 1px solid rgba(255, 242, 212, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 0 rgba(3, 9, 18, 0.55);
+  color: #b4c0d6;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.kc-rot { display: inline-block; min-width: 9ch; text-align: left; color: var(--ra); text-shadow: 0 0 16px color-mix(in srgb, var(--ra) 70%, transparent); font-weight: 800; }
+.kc-rot b { display: inline-block; font-weight: inherit; animation: kc-swap 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.kc-templates {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffd868, #ffc933);
+  color: #07121f;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #b8790a, 0 8px 18px -6px rgba(255, 201, 51, 0.55);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.kc-templates:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #b8790a, 0 12px 24px -6px rgba(255, 201, 51, 0.8); }
+.kc-templates:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 0 #b8790a; }
+.kc-templates:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; }
+
+@keyframes kc-wave { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -5px; } }
+@keyframes kc-hop { 0% { translate: 0 0; } 40% { translate: 0 -16px; } 100% { translate: 0 0; } }
+@keyframes kc-twinkle { 0%, 100% { opacity: 0.25; scale: 0.7; } 50% { opacity: 1; scale: 1.15; } }
+@keyframes kc-swap { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
 @media (max-width: 760px) { .kc-bg img { object-position: 50% 50%; } }
 
 /* /kurzy category cards: rising staircase of four raised cards, each one link.
@@ -249,3 +375,21 @@
 :root[data-motion="off"] .kc-icon,
 :root[data-motion="off"] .kc-slot::before { transition: none; }
 :root[data-motion="off"] .kc-slot:hover .kc-card::after { animation: none; }
+
+@media (max-width: 560px) {
+  .kc-head { margin-bottom: 30px; }
+  .kc-eyebrow { font-size: 0.74rem; letter-spacing: 0.07em; padding: 6px 12px; }
+  .kc-rot { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-ch, .kc-spark, .kc-eyebrow i, .kc-rot b { animation: none; }
+  .kc-ch:hover { animation: none; }
+  .kc-ttl-in, .kc-templates { transition: none; }
+}
+:root[data-motion="off"] .kc-ch,
+:root[data-motion="off"] .kc-spark,
+:root[data-motion="off"] .kc-eyebrow i,
+:root[data-motion="off"] .kc-rot b { animation: none; }
+:root[data-motion="off"] .kc-ch:hover { animation: none; }
+:root[data-motion="off"] .kc-ttl-in,
+:root[data-motion="off"] .kc-templates { transition: none; }
