@@ -214,7 +214,7 @@ export default function RegistracePage({
         <span className="lg-thumb" aria-hidden="true" />
         {ROLES.map((k, i) => (
           <button key={k} type="button" role="radio" aria-checked={role === k} onClick={() => setRole(k)}>
-            {x.roles[i]}
+            <span>{x.roles[i]}</span>
           </button>
         ))}
       </div>

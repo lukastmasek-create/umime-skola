@@ -50,8 +50,8 @@
   inset: 7px 0 -7px;
   z-index: -1;
   pointer-events: none;
-  --auth-frame-outline: #111f31;
-  --frame-edge: #233550;
+  --auth-frame-outline: #090f1b;
+  --frame-edge: #121c2c;
   --frame-fill: #050d1c;
 }
 .auth-card .auth-field {
@@ -62,9 +62,11 @@
   font-size: .875rem;
   font-weight: 650;
 }
-.auth-card .auth-input {
+.auth-card :is(.auth-input, .lg-roles) {
   --field-border: #7189a7;
   --radius-btn: 8px;
+}
+.auth-card .auth-input {
   display: block;
   width: 100%;
   min-width: 0;
@@ -93,6 +95,38 @@
   background: var(--surface-muted);
 }
 .auth-card .auth-password-toggle:focus-visible { outline-offset: -3px; }
+.auth-card .lg-roles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 3px solid var(--field-border);
+  border-radius: var(--radius-btn) !important;
+  background: var(--surface);
+  box-shadow: inset 0 2px #00000040;
+}
+.auth-card .lg-roles :is(button, .lg-thumb) { border-radius: calc(var(--radius-btn) - 3px) !important; }
+.auth-card .lg-roles button > span { display: inline-block; }
+.auth-card .lg-roles button:focus-visible { outline-offset: -3px; }
+.auth-card .lg-roles button[aria-checked="true"]:focus-visible { outline-color: #211b2c; }
+.auth-card .harbor-switch a:focus-visible { color: var(--home-cream); text-underline-offset: 5px; }
+@media (hover: hover) and (pointer: fine) {
+  .auth-card .lg-roles button[aria-checked="false"]:hover > span,
+  .auth-card .harbor-switch a:hover { color: var(--home-cream); }
+  .auth-card .harbor-switch a:hover { text-underline-offset: 5px; }
+  .auth-card .home-hero-action--gold:enabled:hover {
+    --action-top: #ffeda9;
+    --action-base: #ffd553;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .auth-card .lg-roles button > span {
+    transition: color var(--motion-fast) ease, translate var(--motion-fast) var(--motion-ease);
+  }
+  :root:not([data-motion="off"]) .auth-card .harbor-switch a {
+    transition: color var(--motion-fast) ease, text-underline-offset var(--motion-fast) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .auth-card .lg-roles button:hover > span { translate: 0 -1px; }
+  }
+}
 .home-px .home-hero-layout { padding: clamp(32px, 5vw, 72px) 24px 32px; }
 .home-px .home-hero-copy {
   width: min(100%, 56rem);

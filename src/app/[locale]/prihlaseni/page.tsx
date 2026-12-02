@@ -90,7 +90,7 @@ export default function PrihlaseniPage({
         <span className="lg-thumb" aria-hidden="true" />
         {ROLES.map((k, i) => (
           <button key={k} type="button" role="radio" aria-checked={role === k} onClick={() => setRole(k)}>
-            {f.roles[i]}
+            <span>{f.roles[i]}</span>
           </button>
         ))}
       </div>
