@@ -7,7 +7,7 @@ test("the G shortcuts preference survives reload and can be re-enabled by keyboa
   await page.goto("/en/nastaveni");
 
   const settings = page.locator("main");
-  const section = settings.getByRole("button", { name: "Shortcuts", exact: true });
+  const section = settings.getByRole("button", { name: "Keyboard shortcuts", exact: true });
   const control = settings.getByRole("switch", { name: "Use G-key shortcuts" });
   const overlay = page.getByLabel("Shortcut reference", { exact: true });
 
