@@ -1,5 +1,6 @@
 import Link from "next/link";
 import "./catalog-controls.css";
+import "./subject-bg.css";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { prisma } from "@/lib/prisma";
@@ -144,11 +145,18 @@ export default async function CategoryPage({
     }`;
 
   return (
+    <div className="sb-page" data-subject={selectedSubject?.slug}>
+      {selectedSubject && (
+        <div className="sb-bg" aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/home/subjects/${selectedSubject.slug}-bg-v1.webp`} width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
+        </div>
+      )}
     <div data-category={category.slug} data-world={selectedSubject?.slug} className="course-catalog mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <h1 className="mb-1 text-3xl font-bold">
+      <h1 className="sb-title mb-1 text-3xl font-bold">
         {dict.categories[category.slug].label}
       </h1>
-      <p className="mb-8 text-[var(--muted)]">
+      <p className="sb-lead mb-8 text-[var(--muted)]">
         {dict.categories[category.slug].description}
       </p>
 
@@ -299,6 +307,7 @@ export default async function CategoryPage({
         </div>
       )}
       </div>
+    </div>
     </div>
   );
 }
