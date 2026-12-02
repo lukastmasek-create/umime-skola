@@ -1,3 +1,35 @@
+/* Page backdrop: the generated pixel-art dusk valley. The stone stairs in the picture climb
+   from lower left to upper right, echoing the card staircase. */
+.kc-page { position: relative; isolation: isolate; background: #0c2036; }
+.kc-bg {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  background: #0c2036;
+}
+.kc-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.kc-bg::after { /* keeps text and cards readable without hiding the art */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 55%, rgba(7, 18, 38, 0.5), rgba(7, 18, 38, 0.15) 70%),
+    linear-gradient(180deg, rgba(7, 18, 38, 0.55) 0%, rgba(7, 18, 38, 0.18) 38%, rgba(7, 18, 38, 0.5) 100%);
+}
+.kc-wrap { position: relative; z-index: 1; }
+.kc-head h1 { color: #fff2d4; text-shadow: 0 2px 0 rgba(7, 18, 38, 0.6), 0 0 22px rgba(7, 18, 38, 0.8); }
+.kc-head p { color: #dbe3f2; text-shadow: 0 1px 0 rgba(7, 18, 38, 0.7), 0 0 14px rgba(7, 18, 38, 0.8); max-width: 60ch; }
+.kc-templates { color: #ffc933; text-shadow: 0 1px 0 rgba(7, 18, 38, 0.7); }
+.kc-templates:hover { text-decoration: underline; }
+.kc-templates:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 760px) { .kc-bg img { object-position: 68% 40%; } }
+
 /* /kurzy category cards: rising staircase of four raised cards, each one link.
    Pixel art lives only in the icon; the card itself is smooth and readable. */
 

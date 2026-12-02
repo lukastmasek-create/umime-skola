@@ -27,17 +27,25 @@ export default async function KurzyPage({
   const dict = getDictionary(locale as Locale);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <h1 className="mb-2 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        {dict.kurzyPage.title}
-      </h1>
-      <p className="mb-4 text-[var(--muted)]">{dict.kurzyPage.subtitle}</p>
-      <Link
-        href={`/${locale}/kurzy/sablony`}
-        className="mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand-600)] hover:underline"
-      >
-        {dict.templates.title} →
-      </Link>
+    <div className="kc-page">
+      {/* Dekorativní pozadí: sticky vrstva o výšce okna, takže se nezvětšuje s délkou stránky. */}
+      <div className="kc-bg" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/home/kurzy/bg-v1.webp" width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
+      </div>
+      <div className="kc-wrap mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <header className="kc-head">
+        <h1 className="mb-2 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          {dict.kurzyPage.title}
+        </h1>
+        <p className="mb-4">{dict.kurzyPage.subtitle}</p>
+        <Link
+          href={`/${locale}/kurzy/sablony`}
+          className="kc-templates mb-8 inline-flex items-center gap-1.5 text-sm font-semibold"
+        >
+          {dict.templates.title} →
+        </Link>
+      </header>
       <div className="kc-stairs">
         {CATEGORIES.map((cat, i) => (
           <div key={cat.slug} className="kc-slot" style={{ "--kc": ACCENTS[i % ACCENTS.length] } as CSSProperties}>
@@ -57,6 +65,7 @@ export default async function KurzyPage({
             </Link>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );
