@@ -104,7 +104,7 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
       <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-[var(--brand-600)]">
         {t.levels[topic.level].title} · {t.levels[topic.level].hint}
       </p>
-      <h1 className="mb-3 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 className="mb-3 text-3xl font-bold">
         {topic.title}
       </h1>
       <p className="mb-6 text-lg text-[var(--muted)]">{topic.intro}</p>
@@ -132,7 +132,6 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
               id={`sekce-${i + 1}`}
               tabIndex={-1}
               className="mb-3 scroll-mt-28 rounded-sm text-xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
-              style={{ fontFamily: "var(--font-heading)" }}
             >
               {section.heading}
             </h2>

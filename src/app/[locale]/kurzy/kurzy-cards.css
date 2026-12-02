@@ -69,23 +69,13 @@
 .kc-ttl {
   position: relative;
   margin: 0 0 10px;
-  font-family: var(--font-heading);
+  font-family: var(--font-body), system-ui, sans-serif;
   font-size: clamp(3.4rem, 11vw, 6.6rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.01em;
+  line-height: 1.12;
   color: #fff2d4;
   overflow-wrap: anywhere;
-  /* Warm edges give way to a deeper navy letter shadow. */
-  text-shadow:
-    1px 1.6px 0 #e0a410,
-    2px 3.2px 0 #b8790a,
-    3px 4.8px 0 #3a3a63,
-    4px 6.4px 0 #2a2a4d,
-    5px 8.0px 0 #1c1c3a,
-    6px 9.6px 0 #12122a,
-    8px 20.8px 18px rgba(3, 9, 18, 0.7),
-    0 0 36px rgba(255, 201, 51, 0.35);
+  text-shadow: 0 2px 4px #071226, 0 5px 16px #071226;
 }
 .kc-sub {
   margin: 0 0 14px;

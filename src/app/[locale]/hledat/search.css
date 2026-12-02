@@ -71,7 +71,7 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
 .site-search-section h2 {
   margin-bottom: 12px;
   color: var(--home-cream);
-  font: 700 clamp(1.25rem, 3vw, 1.65rem)/1.25 var(--font-pixel), var(--font-body), sans-serif;
+  font: 800 clamp(1.25rem, 3vw, 1.65rem)/1.25 var(--font-body), system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 .site-search-grid {

@@ -207,7 +207,7 @@ export default function RegistracePage({
 
   return (
     <AuthShell scene="register" entry={switchEntry}>
-      <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 className="mb-1 text-2xl font-bold">
         {dict.auth.register.title}
       </h1>
       <p className="mb-4 text-sm text-[var(--muted)]">{role === "student" ? dict.auth.register.subtitle : x.sub[role]}</p>
@@ -246,13 +246,13 @@ export default function RegistracePage({
           onChange={setPassword}
         />
         <TurnstileWidget ref={captchaRef} onToken={setCaptchaToken} locale={locale} />
-        <p className="text-xs text-[var(--muted)]">
+        <p className="text-sm text-[var(--muted)]">
           {x.consentPre}{consentSpace}
           <Link href={`/${locale}/podminky`} className="font-semibold underline">{x.terms}</Link>{consentSpace}
           {x.and}{consentSpace}
           <Link href={`/${locale}/ochrana-soukromi`} className="font-semibold underline">{x.privacy}</Link>{x.consentEnd ?? "."}
         </p>
-        {role === "student" && <p className="text-xs text-[var(--muted)]">{x.under15}</p>}
+        {role === "student" && <p className="text-sm text-[var(--muted)]">{x.under15}</p>}
         {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
         <button
           type="submit"

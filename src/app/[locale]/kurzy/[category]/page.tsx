@@ -145,7 +145,7 @@ export default async function CategoryPage({
 
   return (
     <div data-category={category.slug} data-world={selectedSubject?.slug} className="course-catalog mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 className="mb-1 text-3xl font-bold">
         {dict.categories[category.slug].label}
       </h1>
       <p className="mb-8 text-[var(--muted)]">
@@ -231,7 +231,6 @@ export default async function CategoryPage({
               <section key={subjectKey}>
                 <h2
                   className="mb-5 flex items-center gap-3 text-2xl font-bold"
-                  style={{ fontFamily: "var(--font-heading)" }}
                 >
                   <span
                     aria-hidden

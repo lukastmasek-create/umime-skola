@@ -244,7 +244,7 @@ function AccountPanel({
           <Avatar id={account.avatar} icon={account.icon} size={64} frame={frame} />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-lg font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+          <p className="text-lg font-extrabold [overflow-wrap:anywhere]">
             {account.name ?? t.anonymous}
           </p>
           <p className="flex items-center gap-1 truncate text-sm font-bold text-[var(--accent-500)]">

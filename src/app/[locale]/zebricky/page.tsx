@@ -45,7 +45,6 @@ function RankBadge({ position }: { position: number }) {
   return (
     <span
       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-2 border-[var(--edge)] bg-[var(--surface-muted)] text-base font-extrabold text-[var(--foreground)]"
-      style={{ fontFamily: "var(--font-heading)" }}
     >
       {position}
     </span>
@@ -337,7 +336,7 @@ export default async function LeaderboardPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 className="mb-1 text-3xl font-bold">
         {t.title}
       </h1>
       <p className="mb-6 text-[var(--muted)]">
@@ -411,7 +410,7 @@ export default async function LeaderboardPage({
           myRank && (
             <div className="card mb-6 flex items-center justify-between gap-4 p-4">
               <span className="text-sm font-semibold text-[var(--muted)]">{t.yourRank}</span>
-              <span className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+              <span className="text-lg font-bold">
                 #{myRank.rank} · {myRank.points} {t.points.toLowerCase()}
               </span>
             </div>

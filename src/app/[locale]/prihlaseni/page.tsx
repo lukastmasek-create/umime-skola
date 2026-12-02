@@ -86,7 +86,7 @@ export default function PrihlaseniPage({
 
   return (
     <AuthShell scene="login" entry={switchEntry}>
-      <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 className="mb-1 text-2xl font-bold">
         {dict.auth.login.title}
       </h1>
       <p className="mb-4 text-sm text-[var(--muted)]">{dict.auth.login.subtitle}</p>
@@ -107,7 +107,7 @@ export default function PrihlaseniPage({
             onBlur={() => setEmailTouched(true)}
             className="auth-input"
           />
-          {emailBad && <p id="login-email-msg" className="text-xs font-semibold text-[var(--danger)]">{f.badEmail}</p>}
+          {emailBad && <p id="login-email-msg" className="text-sm font-semibold text-[var(--danger)]">{f.badEmail}</p>}
         </div>
         <AuthPasswordField
           id="login-password"

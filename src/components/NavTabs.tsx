@@ -134,7 +134,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
   }, [openKey]);
 
   const itemClass = (active: boolean) =>
-    `flex items-center gap-2 whitespace-nowrap rounded-lg border-2 px-3 py-2 text-sm font-semibold ${
+    `flex items-center gap-2 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${
       active
         ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]"
         : "border-transparent text-[var(--muted)] hover:border-[var(--edge)] hover:text-[var(--foreground)]"
@@ -190,7 +190,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
                 }}>
                 <div className="mb-1 flex items-center gap-3 rounded-xl bg-[var(--surface-muted)] px-3 py-2">
                   <GroupIcon id={group.key} size={44} />
-                  <span className="text-base font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+                  <span className="text-base font-extrabold">
                     {group.label}
                   </span>
                 </div>
@@ -310,10 +310,9 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                     type="button"
                     aria-expanded={expanded}
                     aria-controls={`menu-group-${group.key}`}
+                    data-active={active || undefined}
                     onClick={() => setOpenKey(expanded ? null : group.key)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-xl border-2 px-4 py-4 text-sm font-bold ${
-                      active ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-[var(--edge)] bg-[var(--surface)]"
-                    }`}
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-4 py-4 text-sm font-bold"
                   >
                     <span className="nav-group flex min-w-0 items-center gap-3 text-start">
                       <GroupIcon id={group.key} size={28} />

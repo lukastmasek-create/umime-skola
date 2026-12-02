@@ -53,7 +53,7 @@ function ShortcutCard({ sections, onPick, text, menuLabel, destinations }: {
       className="nav-panel pointer-events-auto fixed bottom-4 right-4 z-[95] w-64 max-w-[calc(100vw-2rem)] -rotate-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4 pt-5 shadow-[0_6px_0_var(--shadow-ink)]"
     >
       <PcardTape />
-      <p className="mb-2 text-sm font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+      <p className="mb-2 text-sm font-extrabold">
         {text.shortcuts}
       </p>
       <ul className="space-y-1.5 text-sm">
@@ -277,7 +277,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
         className="nav-panel w-full max-w-3xl rounded-3xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4 shadow-[0_8px_0_var(--shadow-ink)] sm:p-6"
       >
         <div className="mb-4 flex items-center justify-between gap-3">
-          <p className="text-lg font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+          <p className="text-lg font-extrabold">
             {t.menu}
           </p>
           <div className="flex items-center gap-3">
@@ -323,7 +323,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
 
         {current && (
           <div className="mt-4 rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-3">
-            <p className="mb-2 px-1 text-sm font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+            <p className="mb-2 px-1 text-sm font-extrabold">
               {current.label}
             </p>
             <div data-sub className="grid grid-cols-1 gap-2 sm:grid-cols-2">

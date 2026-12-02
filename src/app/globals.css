@@ -6807,11 +6807,6 @@ html { scrollbar-color: #8d99ff #1c1936; }
 /* Výběr jako v hotbaru: bílý rámeček po najetí */
 .btn-bouncy:hover, .btn-bouncy:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; }
 
-/* Navigace pixelovým fontem */
-.site-header a, .site-header button, .site-header summary {
-  font-family: var(--font-heading), system-ui, sans-serif;
-}
-
 /* Patička: blok trávy s hlínou */
 body > footer {
   position: relative;
@@ -6884,7 +6879,10 @@ hr {
   --px-notch: 0 -4px 0 0 var(--px-edge), 0 4px 0 0 var(--px-edge), -4px 0 0 0 var(--px-edge), 4px 0 0 0 var(--px-edge);
   --px-bevel: inset 4px 4px 0 0 var(--px-hi), inset -4px -4px 0 0 var(--px-lo);
 }
-.px-font, .px-skin .px-title, .px-skin .px-btn, .px-skin .px-chip, .px-skin .px-pill, .px-skin .px-card-title, .px-skin .px-eyebrow, .px-skin .neon-h1, .px-skin .lobby-cta, .px-skin .lobby-chip, .px-skin .sets-num, .px-skin .px-select, .px-inv-title, .px-card-num, .px-hot-n {
+.px-skin :is(.px-title, .px-btn, .px-chip, .px-pill, .px-card-title, .px-eyebrow) {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+.px-font, .px-skin .neon-h1, .px-skin .lobby-cta, .px-skin .lobby-chip, .px-skin .sets-num, .px-skin .px-select, .px-inv-title, .px-card-num, .px-hot-n {
   font-family: var(--font-pixel), var(--font-body), monospace;
   font-synthesis: none;
   font-size-adjust: 0.55;
@@ -6913,7 +6911,7 @@ hr {
 .px-stage-in { position: relative; z-index: 1; }
 
 /* Texty */
-.px-skin .px-title { font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; color: #fff; text-shadow: 3px 3px 0 #000, 0 0 0 transparent; text-wrap: balance; }
+.px-skin .px-title { font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; color: #fff; text-shadow: 0 2px 4px #000b; text-wrap: balance; overflow-wrap: anywhere; }
 .px-skin .px-sub { color: var(--px-dim); }
 .px-skin .px-eyebrow { color: var(--px-green); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 
