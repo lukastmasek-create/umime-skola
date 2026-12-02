@@ -10,11 +10,11 @@
   --home-cut: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
 }
 .auth-stage[data-scene] {
-  --home-panel-deep: #2b1c19;
-  --home-line: #b38360;
+  --home-panel-deep: #101831;
+  --home-line: #6a7bae;
   --home-cream: #fff3dc;
-  --home-text: #f5e1ca;
-  --home-muted: #dcc1a8;
+  --home-text: #edf0fc;
+  --home-muted: #c4cce5;
   --home-gold: #ffd092;
 }
 .space-page.home-px {
@@ -58,9 +58,9 @@
   inset: 7px 0 -7px;
   z-index: -1;
   pointer-events: none;
-  --auth-frame-outline: #1d1011;
-  --frame-edge: #331e1a;
-  --frame-fill: #1b1010;
+  --auth-frame-outline: #070a1c;
+  --frame-edge: #151d3d;
+  --frame-fill: #0c1128;
 }
 .auth-card .auth-field {
   display: grid;
@@ -191,9 +191,9 @@
   --frame-fill: radial-gradient(ellipse at 0% 50%, #28618a88, transparent 65%), linear-gradient(115deg, #163650, #132943 65%, #292b50);
 }
 .auth-stage[data-scene] .auth-card {
-  --auth-frame-outline: #2b1615;
-  --frame-edge: linear-gradient(110deg, #ffd8a1, #b37b57 55%, #deaf80);
-  --frame-fill: linear-gradient(135deg, #473026, #35221f 62%, #392329);
+  --auth-frame-outline: #0b1229;
+  --frame-edge: linear-gradient(110deg, #a4b9ee, #6074b0 60%, #b4a1ac);
+  --frame-fill: linear-gradient(135deg, #1f2b5e, #162143 62%, #1c2144);
   transition: translate 200ms var(--motion-ease);
 }
 .space-page.home-px .home-dashboard-entry { transition: translate .18s steps(3, end); }
@@ -234,12 +234,12 @@
   transition: translate .18s steps(3, end);
 }
 .space-page.home-px .home-dashboard-entry:focus-within { --frame-edge: #d3f2ff; }
-.auth-stage .auth-card:focus-within { --frame-edge: #ffe3b9; }
+.auth-stage .auth-card:focus-within { --frame-edge: #d3ddff; }
 .space-page.home-px .home-dashboard-entry-link:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
   .space-page.home-px .home-dashboard-entry:hover { --frame-edge: #bcecff; translate: 0 -2px; }
   .auth-stage .auth-card-slot:hover .auth-card { translate: 0 -5px; }
-  .auth-stage .auth-card-slot:hover .auth-card:where(:not(:focus-within)) { --frame-edge: #ffd8a1; }
+  .auth-stage .auth-card-slot:hover .auth-card:where(:not(:focus-within)) { --frame-edge: #a4b9ee; }
   .space-page.home-px .home-dashboard-entry:hover .home-dashboard-entry-icon { transform: translateY(-2px); }
   .space-page.home-px .home-dashboard-entry-link:hover { background: linear-gradient(#e0f6ff, #98d9ff); border-color: #e0f6ff; translate: 0 -2px; box-shadow: inset 0 2px #ffffff99, 0 6px #24577d; }
   .space-page.home-px .home-dashboard-entry-link:hover::after { translate: 3px 0; }

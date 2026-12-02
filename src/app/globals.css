@@ -3475,19 +3475,19 @@ a:hover .eco-ico,
   }
 }
 
-/* Library auth forms use warm, high-contrast field colors. */
+/* Library auth forms pair navy fields with warm focus accents. */
 .auth-stage .auth-card {
   color-scheme: dark;
   color: var(--foreground);
   --foreground: var(--home-text);
   --muted: var(--home-muted);
   --surface: var(--home-panel-deep);
-  --surface-muted: #432b24;
+  --surface-muted: #1f2b5e;
   --border-soft: var(--home-line);
   --edge: var(--home-line);
-  --field-border: #ae8264;
+  --field-border: #7686b5;
   --brand-500: #f3bf83;
-  --brand-100: #734737;
+  --brand-100: #34447b;
   --danger: #ffa9a0;
   padding: clamp(20px, 5vw, 32px);
   overflow-wrap: anywhere;
