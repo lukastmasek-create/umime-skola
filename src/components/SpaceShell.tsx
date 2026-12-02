@@ -39,8 +39,12 @@ export function SpaceShell({
         <Nebula className="absolute inset-0 -z-10" />
         <div className="lobby-panel relative z-10" style={panelStyle}>
           {back && (
-            <Link href={back.href} className="mb-4 inline-block text-sm font-bold text-[var(--accent-green)] hover:underline print:hidden">
-              ← {back.label}
+            <Link
+              href={back.href}
+              className="space-back-link mb-2 inline-flex min-h-11 min-w-11 max-w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-bold text-[var(--accent-green)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current print:hidden"
+            >
+              <span className="shrink-0" aria-hidden="true">←</span>
+              <span className="min-w-0 break-words underline underline-offset-4">{back.label}</span>
             </Link>
           )}
           {eyebrow && <p className="hero-in mb-2 text-xs font-bold uppercase tracking-widest text-[var(--accent-green)]">{eyebrow}</p>}
