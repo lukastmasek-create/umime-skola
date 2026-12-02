@@ -3563,28 +3563,30 @@ a:hover .eco-ico,
   object-position: center 62%;
 }
 .harbor-skip {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
+  position: fixed;
+  z-index: 41;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
   min-height: 44px;
   padding: 0 1.1rem;
   border-radius: 999px;
   border: 2px solid rgba(255, 244, 214, 0.7);
-  background: rgba(13, 16, 51, 0.6);
+  background: #0d1033;
   color: #fff4d6;
   font-weight: 700;
   font-size: 0.875rem;
-  opacity: 0;
-  transition: opacity 0.4s ease-out 0.6s;
-  pointer-events: none;
+  cursor: pointer;
 }
-.harbor-fx[data-on] .harbor-skip { opacity: 1; }
+.harbor-skip:focus-visible {
+  outline: 2px solid #fff4d6;
+  outline-offset: 3px;
+}
 @media (prefers-reduced-motion: reduce) {
   .harbor-still { animation: none; }
-  .harbor-fx { display: none; }
+  .harbor-fx, .harbor-skip { display: none; }
 }
 :root[data-motion="off"] .harbor-still { animation: none; }
-:root[data-motion="off"] .harbor-fx { display: none; }
+:root[data-motion="off"] :is(.harbor-fx, .harbor-skip) { display: none; }
 
 /* Uživatelský obchod jako přístav: tlačítka stánků, dopad koupené věci */
 .market-hit {
