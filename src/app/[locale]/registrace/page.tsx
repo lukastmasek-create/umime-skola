@@ -166,7 +166,6 @@ export default function RegistracePage({
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [walkTo, setWalkTo] = useState<string | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const captchaRef = useRef<TurnstileHandle>(null);
 
@@ -200,12 +199,11 @@ export default function RegistracePage({
       router.refresh();
       return;
     }
-    // Přihlášení nás čeká u dveří: cesta po molu se přehraje stejně jako při kliknutí na odkaz.
-    setWalkTo(authEntryHref(locale, "prihlaseni", { role: entry.role, next }));
+    router.push(authEntryHref(locale, "prihlaseni", { role: entry.role, next }));
   }
 
   return (
-    <AuthShell scene="wide" goTo={walkTo}>
+    <AuthShell scene="wide">
       <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         {dict.auth.register.title}
       </h1>

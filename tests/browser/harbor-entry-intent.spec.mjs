@@ -62,8 +62,10 @@ test("the normal-motion switch carries the teacher context", async ({ page }) =>
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(register);
   await expect(footer(page)).toHaveAttribute("href", signIn);
+  await expect(page.getByRole("main").locator("video")).toHaveCount(0);
   await footer(page).click();
-  await expect(page).toHaveURL(exact(signIn), { timeout: 10000 });
+  await expect(page).toHaveURL(exact(signIn), { timeout: 3000 });
+  await expect(page.getByRole("main").locator("video")).toHaveCount(0);
   await expect(selectedTeacher(page)).toBeChecked();
 });
 

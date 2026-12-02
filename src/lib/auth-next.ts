@@ -20,7 +20,7 @@ export function parseAuthRole(raw: AuthEntryQuery["role"]): AuthRole | null {
   return typeof raw === "string" && (AUTH_ROLES as readonly string[]).includes(raw) ? raw as AuthRole : null;
 }
 
-// Returns the same validated href for native navigation and the animated switch.
+// Share the same validated entry between both auth pages.
 export function authEntryHref(locale: string, page: "prihlaseni" | "registrace", query: AuthEntryQuery): string {
   const role = parseAuthRole(query.role);
   const next = typeof query.next === "string" ? safeNext(locale, query.next) : null;
