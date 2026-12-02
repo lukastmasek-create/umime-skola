@@ -77,7 +77,7 @@ export default async function SiteSearchPage({ params, searchParams }: {
             {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
           </div>
           <div className="site-search-field home-main-frame">
-            <input name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} />
+            <input key={query} name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} />
           </div>
           <div className="site-search-submit">
             <button className="home-main-frame home-hero-action home-hero-action--gold" type="submit">
@@ -86,6 +86,11 @@ export default async function SiteSearchPage({ params, searchParams }: {
           </div>
         </form>
       </div>
+      {query && (
+        <Link href={`${prefix}/hledat`} className="site-search-reset" prefetch={false}>
+          {t.clear[locale]}
+        </Link>
+      )}
       {!needle && (
         <nav className="site-search-section" aria-labelledby="search-browse-title">
           <h2 id="search-browse-title">{t.browseCategories[locale]}</h2>
