@@ -150,6 +150,10 @@ Header (2026-12-02): the `/kurzy` heading is centered and rendered by `component
 
 Stepped corners (2026-12-02): the `/kurzy` cards, their accent edge (`.kc-card` plus inner `.kc-in`) and the back plate use two-step pixel corners via `clip-path` (`--s` step size, 6px outer / 5px inner). Because `clip-path` clips `box-shadow` and `outline`, depth, hover glow and the keyboard focus ring are drawn with `filter: drop-shadow` on `.kc-slot`, which follows the stepped silhouette. The step-number tile and arrow button use the same corners at 3px / 4px steps; their raised bottom edge is a darker band inside the shape, since a box-shadow would be clipped.
 
+## Site search
+
+`/hledat` keeps the shared space scenery. The search form, shortcuts, results and empty states use the forest homepage’s navy stepped frames, cream copy and raised gold or violet actions. Search shares the homepage entrance, button sheen and one-shot motes. Cards lift with a small arrow nudge on hover and keyboard focus. Both motion preferences apply.
+
 ## Sign-in and registration
 
 `AuthShell` centers the forms over static library illustrations and pairs the header and footer’s navy surfaces and soft blue borders with cream headings and amber actions drawn from the library artwork. It keeps the stepped frame, raised buttons and card motion. Registration has extra room below the form and sits slightly above the stage midpoint. The auth pages switch directly and carry the selected role and return destination from the entry URL. Both motion preferences apply to the cards. Sign-in uses the reading room and frames its window on phones. Registration uses the wide library entrance and keeps the central arch in frame. Both backgrounds use an embedded blurred preview while the preloaded full-resolution AVIF arrives. WebP is the fallback. Both fill the stage with proportional cropping. Both forms use full-width inset fields with labels above and a shared eye toggle for password visibility. On fine-pointer hover, the card lifts above a stationary stepped shadow.

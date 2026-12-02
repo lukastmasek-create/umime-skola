@@ -1,18 +1,18 @@
 /* Motion for the current forest homepage. The text remains readable throughout entry. */
-:is(.home-px, .auth-stage) .home-hero-action {
+:is(.home-px, .auth-stage, .site-search) .home-hero-action {
   position: relative;
   isolation: isolate;
   overflow: clip;
 }
-.home-px .home-hero-motes { display: none; }
+:is(.home-px, .site-search) .home-hero-motes { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) :is(.home-px .home-hero-copy > .hero-in, .home-px .home-dashboard-entry.hero-in, .auth-stage .auth-card) {
+  :root:not([data-motion="off"]) :is(.home-px .home-hero-copy > .hero-in, .home-px .home-dashboard-entry.hero-in, .auth-stage .auth-card, .site-search .lobby-panel > h1, .site-search .site-search-form:not(:focus-within)) {
     animation: home-hero-arrive 570ms var(--motion-ease) var(--d, 0s) backwards;
   }
   :root:not([data-motion="off"]) .home-px .home-hero-title .neon-hl {
     animation: home-hero-accent 490ms var(--motion-ease) 180ms both;
   }
-  :root:not([data-motion="off"]) .home-px .home-hero-motes {
+  :root:not([data-motion="off"]) :is(.home-px, .site-search) .home-hero-motes {
     position: absolute;
     inset: 0;
     display: block;
@@ -40,7 +40,7 @@
   .home-hero-motes > :nth-child(7) { --mote-top: 59%; --mote-left: 94%; --mote-delay: 80ms; }
   .home-hero-motes > :nth-child(8) { --mote-top: 74%; --mote-left: 87%; --mote-delay: 230ms; --mote-color: #8fd0ff; }
 
-  :root:not([data-motion="off"]) :is(.home-px, .auth-stage) .home-hero-action::after {
+  :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action::after {
     content: "";
     position: absolute;
     z-index: -1;
@@ -49,16 +49,16 @@
     background: linear-gradient(110deg, transparent 30%, #fff8df55 49%, transparent 68%);
     translate: -100% 0;
   }
-  :root:not([data-motion="off"]) :is(.home-px, .auth-stage) .home-hero-action:focus-visible::after {
+  :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action:focus-visible::after {
     animation: home-action-sheen 620ms var(--motion-ease);
   }
-  :root:not([data-motion="off"]) :is(.home-px, .auth-stage) .home-hero-action > span {
+  :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action > span {
     transition: translate 260ms cubic-bezier(.2, .8, .25, 1.25);
   }
-  :root:not([data-motion="off"]) :is(.home-px, .auth-stage) .home-hero-action:active:where(:not(:disabled)) > span { translate: 0 3px; }
+  :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action:active:where(:not(:disabled)) > span { translate: 0 3px; }
 
   @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) :is(.home-px, .auth-stage) .home-hero-action:hover:where(:not(:disabled))::after {
+    :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action:hover:where(:not(:disabled))::after {
       animation: home-action-sheen 620ms var(--motion-ease);
     }
   }
@@ -99,13 +99,13 @@
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.home-px, .auth-stage) .home-hero-action:is(:hover, :active) { translate: none; }
+  :is(.home-px, .auth-stage, .site-search) .home-hero-action:is(:hover, :active) { translate: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .home-px .home-game-tabs::after {
     transition: translate 280ms var(--motion-ease);
   }
-  :root:not([data-motion="off"]) .home-px [role="tabpanel"] > .home-game-grid > li:not(:focus-within) {
+  :root:not([data-motion="off"]) :is(.home-px [role="tabpanel"] > .home-game-grid, .site-search-grid) > li:not(:focus-within) {
     animation: home-game-arrive 260ms var(--motion-ease) var(--game-delay, 0ms) backwards;
   }
   .home-px .home-game-grid > li:nth-child(2) { --game-delay: 30ms; }

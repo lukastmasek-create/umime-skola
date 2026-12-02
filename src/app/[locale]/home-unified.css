@@ -1,5 +1,5 @@
 /* The forest homepage and auth cards share stepped frames. */
-:is(.space-page.home-px, .auth-stage) {
+:is(.space-page.home-px, .auth-stage, .site-search) {
   --home-panel: #102940;
   --home-panel-deep: #0c2036;
   --home-line: #536a8c;
@@ -24,7 +24,7 @@
 }
 .home-px *, .home-px *::before, .home-px *::after { box-sizing: border-box; }
 /* Two clipped layers draw a real stepped border instead of rounding a rectangular outline. */
-:is(.space-page.home-px, .auth-stage) .home-main-frame {
+:is(.space-page.home-px, .auth-stage, .site-search) .home-main-frame {
   position: relative;
   isolation: isolate;
   clip-path: var(--home-cut);
@@ -32,7 +32,7 @@
   border-radius: 0 !important;
   background: var(--frame-edge, var(--home-line));
 }
-:is(.space-page.home-px, .auth-stage) .home-main-frame::before {
+:is(.space-page.home-px, .auth-stage, .site-search) .home-main-frame::before {
   content: "";
   position: absolute;
   inset: 2px;
@@ -179,7 +179,7 @@
 .space-page.home-px .gradient-hero .home-hero-title .neon-hl { color: #ffd86b; }
 .home-px .home-hero-lead { color: var(--home-text); max-width: 38rem; }
 .home-px .home-hero-actions { width: min(100%, 40rem); gap: 16px; }
-:is(.home-px, .auth-stage) .home-hero-action { border-radius: 8px; min-height: 60px; }
+:is(.home-px, .auth-stage, .site-search) .home-hero-action { border-radius: 8px; min-height: 60px; }
 .home-px .home-hero-note { color: var(--home-text); font-size: 1rem; }
 /* Personal hub: a bright sky-blue accent, distinct from the gold and violet primary actions. */
 .space-page.home-px .home-dashboard-entry {
@@ -368,7 +368,7 @@ html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transfo
 @media (max-width: 639px) {
   .home-px .home-hero-layout { padding: 24px 16px; }
   .home-px .home-hero-copy { padding: 28px 20px; gap: 20px; }
-  :is(.home-px, .auth-stage) .home-hero-action { padding-inline: 16px; }
+  :is(.home-px, .auth-stage, .site-search) .home-hero-action { padding-inline: 16px; }
   .home-px .home-games { padding-inline: 16px; }
   .home-px .home-games-heading { align-items: start; }
   .home-px .home-games-heading > svg { margin-top: 3px; }
@@ -493,7 +493,7 @@ html[data-motion="off"] .home-px .home-destination-action { transition: none; tr
 .home-px .home-hero-copy :is(.home-hero-badge, .home-hero-lead, .home-hero-note) {
   text-shadow: 0 1px 0 #071426, 0 2px 2px #071426, 0 4px 10px #071426cc;
 }
-:is(.home-px, .auth-stage) .home-hero-action {
+:is(.home-px, .auth-stage, .site-search) .home-hero-action {
   box-shadow: inset 0 2px #ffffff66, inset 0 -3px #00000030, 0 5px 0 #071426, 0 12px 14px #071426a6;
 }
 .home-px .home-dashboard-entry-depth {
@@ -504,8 +504,8 @@ html[data-motion="off"] .home-px .home-destination-action { transition: none; tr
 }
 .space-page.home-px .home-dashboard-entry-depth > .home-dashboard-entry { margin-top: 0; max-width: none; }
 @media (hover: hover) and (pointer: fine) {
-  :is(.home-px, .auth-stage) .home-hero-action:hover:where(:not(:disabled)) {
+  :is(.home-px, .auth-stage, .site-search) .home-hero-action:hover:where(:not(:disabled)) {
     box-shadow: inset 0 2px #ffffff90, inset 0 -3px #00000030, 0 8px 0 #071426, 0 16px 18px #071426b3;
   }
 }
-:is(.home-px, .auth-stage) .home-hero-action:active:where(:not(:disabled)) { box-shadow: inset 0 3px #00000038, 0 2px 0 #071426, 0 4px 6px #071426a6; }
+:is(.home-px, .auth-stage, .site-search) .home-hero-action:active:where(:not(:disabled)) { box-shadow: inset 0 3px #00000038, 0 2px 0 #071426, 0 4px 6px #071426a6; }

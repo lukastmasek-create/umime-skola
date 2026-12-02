@@ -34,7 +34,7 @@
 .home-px .home-hero-copy :is(.home-hero-badge, .home-hero-lead, .home-hero-note) {
   text-shadow: 0 1px 3px #071426, 0 2px 8px #071426;
 }
-:is(.home-px, .auth-stage) .home-hero-action {
+:is(.home-px, .auth-stage, .site-search) .home-hero-action {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 0; min-height: 62px; padding: 16px 24px;
   border: 2px solid; border-radius: 10px;
@@ -47,8 +47,8 @@
   text-align: center; text-decoration: none; white-space: normal; overflow-wrap: anywhere; text-wrap: balance;
   transition: translate .16s ease-out, box-shadow .16s ease-out, border-color .16s ease-out;
 }
-:is(.home-px, .auth-stage) .home-hero-action > span { min-width: 0; }
-.home-px .home-hero-action--gold {
+:is(.home-px, .auth-stage, .site-search) .home-hero-action > span { min-width: 0; }
+:is(.home-px, .site-search) .home-hero-action--gold {
   --action-top: #ffdf87;
   --action-base: #ffc933;
   --action-edge: #ffe6a4;
@@ -60,25 +60,25 @@
   --action-edge: #ffe2b6;
   --action-text: #2d1a16;
 }
-:is(.home-px, .auth-stage) .home-hero-action--violet {
+:is(.home-px, .auth-stage, .site-search) .home-hero-action--violet {
   --action-top: #6b4fd8;
   --action-base: #4a36b8;
   --action-edge: #c7b6ff;
   --action-text: #fff2d4;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.home-px, .auth-stage) .home-hero-action:hover:where(:not(:disabled)) {
+  :is(.home-px, .auth-stage, .site-search) .home-hero-action:hover:where(:not(:disabled)) {
     translate: 0 -3px;
     border-color: #fff4d2;
     box-shadow: inset 0 2px #ffffff90, inset 0 -3px #00000024, 0 8px #071426, 0 8px 18px color-mix(in srgb, var(--action-edge) 36%, transparent);
   }
 }
-:is(.home-px, .auth-stage) .home-hero-action:active:where(:not(:disabled)) {
+:is(.home-px, .auth-stage, .site-search) .home-hero-action:active:where(:not(:disabled)) {
   translate: 0 3px;
   box-shadow: inset 0 3px #00000038, 0 2px #071426;
   transition-duration: .06s;
 }
-:is(.home-px, .auth-stage) .home-hero-action:focus-visible { outline: 3px solid #fff4d2; outline-offset: 5px; }
+:is(.home-px, .auth-stage, .site-search) .home-hero-action:focus-visible { outline: 3px solid #fff4d2; outline-offset: 5px; }
 .home-px .home-hero-note { margin: 0; max-width: 36rem; color: #e1e9f3; font: 400 .9375rem/1.65 var(--font-body), sans-serif; text-wrap: balance; }
 .home-px .home-hero-register {
   --motion-accent: #ffda83;
@@ -110,8 +110,8 @@
   .home-px .home-hero-lead { font-size: 1rem; line-height: 1.7; }
   .home-px .home-hero-actions { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { :is(.home-px, .auth-stage) :is(.home-hero-action, .home-hero-register) { transition: none; translate: none; } }
-html[data-motion="off"] :is(.home-px, .auth-stage) :is(.home-hero-action, .home-hero-register) { transition: none; translate: none; }
+@media (prefers-reduced-motion: reduce) { :is(.home-px, .auth-stage, .site-search) :is(.home-hero-action, .home-hero-register) { transition: none; translate: none; } }
+html[data-motion="off"] :is(.home-px, .auth-stage, .site-search) :is(.home-hero-action, .home-hero-register) { transition: none; translate: none; }
 
 .space-page.home-px .home-dashboard-entry {
   --entry-cut: polygon(0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px));
