@@ -45,6 +45,54 @@
   clip-path: var(--home-cut);
   background: var(--frame-edge);
 }
+.auth-card-slot::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0 -7px;
+  z-index: -1;
+  pointer-events: none;
+  background: #050d1c;
+  clip-path: var(--home-cut);
+}
+.auth-card .auth-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--home-cream);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.auth-card .auth-input {
+  --field-border: #7189a7;
+  --radius-btn: 8px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border-style: solid;
+  padding: 10px 12px;
+  font-weight: 400;
+}
+.auth-card .auth-input:focus:not([aria-invalid="true"]) { border-color: var(--brand-500); }
+.auth-password { position: relative; min-width: 0; }
+.auth-card .auth-password .auth-input { padding-inline-end: calc(44px + .65rem); }
+.auth-password .auth-input::-ms-reveal { display: none; }
+.auth-card .auth-password-toggle {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--home-muted);
+}
+.auth-card .auth-password-toggle:is(:hover, :focus-visible) {
+  color: var(--home-cream);
+  background: var(--surface-muted);
+}
+.auth-card .auth-password-toggle:focus-visible { outline-offset: -3px; }
 .home-px .home-hero-layout { padding: clamp(32px, 5vw, 72px) 24px 32px; }
 .home-px .home-hero-copy {
   width: min(100%, 56rem);
@@ -74,8 +122,9 @@
 :is(.space-page.home-px .home-dashboard-entry, .auth-stage .auth-card) {
   --frame-edge: linear-gradient(110deg, #a5e5ff, #548fc3 55%, #a98bff);
   --frame-fill: radial-gradient(ellipse at 0% 50%, #28618a88, transparent 65%), linear-gradient(115deg, #163650, #132943 65%, #292b50);
-  transition: translate .18s steps(3, end);
 }
+.auth-stage .auth-card { transition: translate 200ms var(--motion-ease); }
+.space-page.home-px .home-dashboard-entry { transition: translate .18s steps(3, end); }
 .space-page.home-px .home-dashboard-entry::before {
   background: var(--frame-fill);
 }
@@ -115,7 +164,9 @@
 :is(.space-page.home-px .home-dashboard-entry, .auth-stage .auth-card):focus-within { --frame-edge: #d3f2ff; }
 .space-page.home-px .home-dashboard-entry-link:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  :is(.space-page.home-px .home-dashboard-entry, .auth-stage .auth-card):hover { --frame-edge: #bcecff; translate: 0 -2px; }
+  .space-page.home-px .home-dashboard-entry:hover { --frame-edge: #bcecff; translate: 0 -2px; }
+  .auth-stage .auth-card-slot:hover .auth-card { translate: 0 -5px; }
+  .auth-stage .auth-card-slot:hover .auth-card:where(:not(:focus-within)) { --frame-edge: #bcecff; }
   .space-page.home-px .home-dashboard-entry:hover .home-dashboard-entry-icon { transform: translateY(-2px); }
   .space-page.home-px .home-dashboard-entry-link:hover { background: linear-gradient(#e0f6ff, #98d9ff); border-color: #e0f6ff; translate: 0 -2px; box-shadow: inset 0 2px #ffffff99, 0 6px #24577d; }
   .space-page.home-px .home-dashboard-entry-link:hover::after { translate: 3px 0; }
@@ -376,8 +427,6 @@ html[data-motion="off"] .home-px .home-destination-action { transition: none; tr
   width: 100%;
   max-width: 56rem;
   margin-top: 20px;
-}
-:is(.home-px, .auth-stage) .home-dashboard-entry-depth {
   filter: drop-shadow(0 6px 0 #050d1c) drop-shadow(0 16px 12px #050d1cb3);
 }
 .space-page.home-px .home-dashboard-entry-depth > .home-dashboard-entry { margin-top: 0; max-width: none; }

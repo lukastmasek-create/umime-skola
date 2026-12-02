@@ -7,6 +7,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import { AuthShell } from "@/components/AuthShell";
+import { AuthPasswordField } from "@/components/AuthPasswordField";
 import { HarborSwitch } from "@/components/AuthHarbor";
 import { signIn } from "next-auth/react";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -218,36 +219,38 @@ export default function RegistracePage({
         ))}
       </div>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1 text-sm font-medium">
+        <label className="auth-field">
           {dict.auth.register.name}
           <input
+            name="name"
             type="text"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="rounded-lg border border-[var(--border-soft)] px-3 py-2 outline-none focus:border-[var(--brand-500)] focus:ring-2 focus:ring-[var(--brand-100)]"
+            className="auth-input"
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm font-medium">
+        <label className="auth-field">
           {dict.auth.register.email}
           <input
+            name="email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-lg border border-[var(--border-soft)] px-3 py-2 outline-none focus:border-[var(--brand-500)] focus:ring-2 focus:ring-[var(--brand-100)]"
+            className="auth-input"
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          {dict.auth.register.password}
-          <input
-            type="password"
-            required
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="rounded-lg border border-[var(--border-soft)] px-3 py-2 outline-none focus:border-[var(--brand-500)] focus:ring-2 focus:ring-[var(--brand-100)]"
-          />
-        </label>
+        <AuthPasswordField
+          id="register-password"
+          label={dict.auth.register.password}
+          locale={locale}
+          autoComplete="new-password"
+          minLength={8}
+          value={password}
+          onChange={setPassword}
+        />
         <TurnstileWidget ref={captchaRef} onToken={setCaptchaToken} locale={locale} />
         <p className="text-xs text-[var(--muted)]">
           {x.consentPre}{consentSpace}

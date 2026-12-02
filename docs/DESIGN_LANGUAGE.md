@@ -158,7 +158,7 @@ Stepped corners (2026-12-02): the `/kurzy` cards, their accent edge (`.kc-card` 
 
 ## Sign-in and registration
 
-`AuthShell` centers the forms over the harbor stills and shares the forest homepage’s navy palette, stepped frame, card entrance and hover lift, and raised gold action with its hover sheen and press feedback. The harbor video still connects the two routes, and both motion preferences apply to the cards and the transition. Keep the harbor imagery free of the assistant and speech bubble.
+`AuthShell` centers the forms over the harbor stills and shares the forest homepage’s navy palette, stepped frame, card entrance and hover lift, and raised gold action with its hover sheen and press feedback. The harbor video still connects the two routes, and both motion preferences apply to the cards and the transition. Keep the harbor imagery free of the assistant and speech bubble. Both forms use full-width inset fields with labels above and a shared eye toggle for password visibility. On fine-pointer hover, the card lifts above a stationary stepped shadow.
 
 Shining corners (2026-12-02): the `/kurzy` card corners use larger steps (8px outer, 6.5px inner) and a 3px bright accent edge with a light-to-dark gradient, an inner accent glow, white pixel glints on the upper-left and lower-right steps (`.kc-card::before`), a faint idle glow and a stronger two-layer glow on hover, all via `drop-shadow` on `.kc-slot`. Number tile and arrow button use 4px / 5px steps.
 
