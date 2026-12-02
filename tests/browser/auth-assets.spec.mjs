@@ -1,22 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-const assets = [
-  ["harbor-start.webp", "image/webp", "WEBP"],
-  ["harbor-end.webp", "image/webp", "WEBP"],
-  ["harbor-walk.mp4", "video/mp4", "ftyp"],
-  ["harbor-walk-rev.mp4", "video/mp4", "ftyp"],
-];
-
-for (const [file, type, signature] of assets) {
-  test(`harbor asset ${file} is served without a locale redirect`, async ({ request }) => {
+for (const scene of ["login", "register"]) {
+  const file = `library-${scene}.webp`;
+  test(`auth asset ${file} is served without a locale redirect`, async ({ request }) => {
     const response = await request.get(`/auth/${file}`, {
       headers: { "Accept-Language": "fr" },
       maxRedirects: 0,
     });
     expect(response.status()).toBe(200);
-    expect(response.headers()["content-type"]).toContain(type);
-    const bytes = await response.body();
-    expect(bytes.toString("ascii", type === "image/webp" ? 8 : 4, type === "image/webp" ? 12 : 8)).toBe(signature);
+    expect(response.headers()["content-type"]).toContain("image/webp");
+    expect((await response.body()).toString("ascii", 8, 12)).toBe("WEBP");
   });
 }
 

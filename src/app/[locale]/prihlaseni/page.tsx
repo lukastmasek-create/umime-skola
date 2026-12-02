@@ -81,7 +81,7 @@ export default function PrihlaseniPage({
   }
 
   return (
-    <AuthShell scene="door">
+    <AuthShell scene="login">
       <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         {dict.auth.login.title}
       </h1>

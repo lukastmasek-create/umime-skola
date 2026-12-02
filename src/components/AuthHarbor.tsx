@@ -6,9 +6,12 @@ import { useRouter } from "next/navigation";
 import { authEntryHref, type AuthEntryQuery } from "@/lib/auth-next";
 import type { Locale } from "@/i18n/config";
 
-export type HarborScene = "wide" | "door";
+export type AuthScene = "register" | "login";
 
-const STILL: Record<HarborScene, string> = { wide: "/auth/harbor-start.webp", door: "/auth/harbor-end.webp" };
+const STILL: Record<AuthScene, string> = {
+  register: "/auth/library-register.webp",
+  login: "/auth/library-login.webp",
+};
 
 type Copy = { noAccount: string; register: string; haveAccount: string; login: string };
 const COPY: Record<Locale, Copy> = {
@@ -22,12 +25,12 @@ const COPY: Record<Locale, Copy> = {
   fr: { noAccount: "Pas encore de compte ?", register: "Inscris-toi", haveAccount: "Déjà un compte ?", login: "Connecte-toi" },
 };
 
-export function HarborBackdrop({ scene, children }: { scene: HarborScene; children: ReactNode }) {
+export function HarborBackdrop({ scene, children }: { scene: AuthScene; children: ReactNode }) {
   const router = useRouter();
 
   // Header links also carry the current auth entry when switching forms.
   useEffect(() => {
-    const otherPage = scene === "wide" ? "prihlaseni" : "registrace";
+    const otherPage = scene === "register" ? "prihlaseni" : "registrace";
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
@@ -50,8 +53,8 @@ export function HarborBackdrop({ scene, children }: { scene: HarborScene; childr
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img aria-hidden alt="" src={STILL[scene]} className="harbor-still" decoding="async" fetchPriority="high" />
-      <div aria-hidden className="harbor-scrim" />
+      <img aria-hidden alt="" src={STILL[scene]} className="auth-backdrop" data-scene={scene} decoding="async" fetchPriority="high" />
+      <div aria-hidden className="auth-backdrop-scrim" />
       {children}
     </>
   );

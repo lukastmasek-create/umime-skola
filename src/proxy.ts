@@ -37,11 +37,11 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Statické soubory z public/ (rewards/, brand/, avatars-3d/, dolls/, draco/, city/, pets/, cosmetics/, game-sprites/, game-models/, home/, obrázky a videa přístavu v auth/, escape/, base/, farm/, room/, shop-models/, ikony/, arena/), ikony a manifest ze src/app
+  // Statické soubory z public/ (rewards/, brand/, avatars-3d/, dolls/, draco/, city/, pets/, cosmetics/, game-sprites/, game-models/, home/, obrázky a videa v auth/, escape/, base/, farm/, room/, shop-models/, ikony/, arena/), ikony a manifest ze src/app
   // a náhled odkazu se na jazykovou verzi nepřesměrovávají. Náhled leží v [locale] a Next ho pro
   // všechny jazyky servíruje pod zástupným segmentem „-“ (/-/opengraph-image.png).
   matcher: [
     "/api/:path*",
-    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|llms.txt|sw.js|rewards/|brand/|avatars-3d/|dolls/|draco/|city/|pets/|cosmetics/|game-sprites/|game-models/|home/|auth/harbor-(?:start\\.webp|end\\.webp|walk(?:-rev)?\\.mp4)$|scroll/|mestecko3d/|escape/|base/|farm/|room/|shop-models/|ikony/|arena/|icon.svg|apple-icon.png|manifest.webmanifest|-/).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|llms.txt|sw.js|rewards/|brand/|avatars-3d/|dolls/|draco/|city/|pets/|cosmetics/|game-sprites/|game-models/|home/|auth/(?:library-(?:login|register)\\.webp|harbor-(?:start\\.webp|end\\.webp|walk(?:-rev)?\\.mp4))$|scroll/|mestecko3d/|escape/|base/|farm/|room/|shop-models/|ikony/|arena/|icon.svg|apple-icon.png|manifest.webmanifest|-/).*)",
   ],
 };
