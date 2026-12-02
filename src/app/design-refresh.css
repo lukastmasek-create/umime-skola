@@ -128,7 +128,15 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   background: #101831f5;
 }
 @media (min-width: 68rem) {
-  .game-library-controls { grid-area: 1 / 1; align-self: center; }
+  .fs-inner:has(> .game-library-controls) { grid-template-columns: minmax(0, 1fr) max-content; }
+  .fs-inner:has(> .game-library-controls)::before {
+    content: "";
+    grid-area: 1 / 1 / 2 / -1;
+    background: #111831;
+    pointer-events: none;
+  }
+  .game-library-controls { grid-area: 1 / 2; align-self: center; }
+  .game-library-controls + * { grid-column: 1 / -1; }
 }
 
 .game-library-action {
