@@ -209,7 +209,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--muted)]">
         <span>{fillTokens(t.course, { n: p.q.course })}</span>
         {p.q.weak && <span className="pill bg-[var(--accent-pink)] px-2 py-0.5 text-white">{t.weakBadge}</span>}
-        {timeLeft > 0 && <span className="pill accent-paper px-2 py-0.5"><Ico e="⚡" /> {t.fastBadge} · {fillTokens(t.seconds, { n: Math.ceil(timeLeft / 1000) })}</span>}
+        {timeLeft > 0 && <span className="pill accent-fill px-2 py-0.5"><Ico e="⚡" /> {t.fastBadge} · {fillTokens(t.seconds, { n: Math.ceil(timeLeft / 1000) })}</span>}
       </div>
       <p className="mb-3 text-lg font-bold">{p.q.prompt}</p>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -233,7 +233,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           type="button"
           disabled={busy || g.meta.hints < 1 || p.hidden.length > 0}
           onClick={() => void post({ action: "hint" })}
-          className="btn-bouncy accent-paper px-3 py-1.5 text-sm font-bold disabled:opacity-40"
+          className="btn-bouncy accent-fill px-3 py-1.5 text-sm font-bold disabled:opacity-40"
         >
           <Ico e="💡" /> {t.useHint} ({g.meta.hints})
         </button>
@@ -303,7 +303,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
             role="tab"
             aria-selected={tab === x.id}
             onClick={() => setTab(x.id)}
-            className={`rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${tab === x.id ? "border-[var(--edge)] accent-paper" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"}`}
+            className={`rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${tab === x.id ? "border-[var(--edge)] accent-fill" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"}`}
           >
             {x.label}
           </button>
@@ -533,7 +533,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                           onChange?.();
                         }
                       }}
-                      className="btn-bouncy accent-paper px-3 py-1.5 text-sm font-bold disabled:opacity-45"
+                      className="btn-bouncy accent-fill px-3 py-1.5 text-sm font-bold disabled:opacity-45"
                     >
                       {t.giftSend} {amount.toLocaleString(locale)} {unit}
                     </button>

@@ -809,7 +809,7 @@ export function SpaceQuizGame({
       )}
 
       {phase === "playing" && hintOut && question && (
-        <p className="rounded-xl accent-paper px-4 py-2 text-sm font-semibold">
+        <p className="rounded-xl accent-fill px-4 py-2 text-sm font-semibold">
           💡 {t.hintText.replace("{a}", `„${question.options[hintOut[0]]}“`).replace("{b}", `„${question.options[hintOut[1]]}“`)}
         </p>
       )}
@@ -1053,7 +1053,7 @@ export function SpaceQuizGame({
             <ResultStars stars={completed ? starsFor(Math.max(0, asked - mistakes.length), asked) : 0} />
           )}
           {(newBest || best) && (
-            <p className={`pill self-start px-3 py-1.5 text-sm font-semibold ${newBest ? "accent-paper" : "bg-[var(--surface-muted)]"}`}>
+            <p className={`pill self-start px-3 py-1.5 text-sm font-semibold ${newBest ? "accent-fill" : "bg-[var(--surface-muted)]"}`}>
               🏆 {newBest ? ui.newBest : ui.bestSoFar}
               {best && !endless ? ` · ${"⭐".repeat(best.stars) || "–"}` : ""}
               {best ? ` · ${best.score} ${t.score.toLowerCase()}` : ""}

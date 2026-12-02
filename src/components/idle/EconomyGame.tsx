@@ -524,7 +524,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <span className="pill accent-paper px-3 py-1.5 text-sm font-extrabold">
+          <span className="pill accent-fill px-3 py-1.5 text-sm font-extrabold">
             <Ico e="💵" /> {m(liveCash)}
           </span>
           <span className="pill bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
@@ -545,7 +545,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             aria-pressed={state.speed === sp}
             disabled={busy}
             onClick={() => void act({ action: "setSpeed", value: sp })}
-            className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${state.speed === sp ? "accent-paper" : "bg-[var(--surface)]"}`}
+            className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${state.speed === sp ? "accent-fill" : "bg-[var(--surface)]"}`}
           >
             {sp}×
           </button>
@@ -579,7 +579,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                 aria-selected={ov === id}
                 type="button"
                 onClick={() => setOv(id)}
-                className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${ov === id ? "accent-paper" : "bg-[var(--surface)]"}`}
+                className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${ov === id ? "accent-fill" : "bg-[var(--surface)]"}`}
               >
                 {id === "summary" ? t.ovSummary : id === "earnings" ? t.ovEarnings : id === "assets" ? t.ovAssets : id === "education" ? t.ovEducation : t.ovMaterials}
               </button>
@@ -597,7 +597,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                       {m(worth)}
                     </p>
                   </div>
-                  <span className={`pill px-3 py-1.5 text-sm font-bold ${atPeak ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--surface)]"}`}>
+                  <span className={`pill px-3 py-1.5 text-sm font-bold ${atPeak ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--surface)]"}`}>
                     {atPeak ? <EmojiText text={t.atPeak} /> : `${m(worth - state.peak)} ${t.vsPeak}`}
                   </span>
                 </div>
@@ -814,7 +814,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                 type="button"
                 disabled={busy || state.edu >= MAX_EDU || data.points < data.eduCost}
                 onClick={() => void act({ action: "investEdu" }, () => t.toast.edu)}
-                className="btn-bouncy w-fit accent-paper px-4 py-2 text-sm font-bold disabled:opacity-45"
+                className="btn-bouncy w-fit accent-fill px-4 py-2 text-sm font-bold disabled:opacity-45"
               >
                 {state.edu >= MAX_EDU ? t.educationMax : fill(t.educationBuy, { n: state.edu + 1, p: data.eduCost })}
               </button>
@@ -844,7 +844,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                       const n = Math.floor(xAmount);
                       void act({ action: "exchange", direction: "sell", amount: n }, () => fill(t.exchange.sold, { n }));
                     }}
-                    className="btn-bouncy accent-paper [--paper-accent:var(--accent-green)] px-4 py-2 text-sm font-bold disabled:opacity-45"
+                    className="btn-bouncy accent-fill [--control-accent:var(--accent-green)] px-4 py-2 text-sm font-bold disabled:opacity-45"
                   >
                     {t.exchange.sell}
                   </button>
@@ -855,7 +855,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                       const n = Math.floor(xAmount);
                       void act({ action: "exchange", direction: "buy", amount: n }, () => fill(t.exchange.bought, { n }));
                     }}
-                    className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold disabled:opacity-45"
+                    className="btn-bouncy accent-fill px-4 py-2 text-sm font-bold disabled:opacity-45"
                   >
                     {t.exchange.buy}
                   </button>
@@ -904,7 +904,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                                 type="button"
                                 disabled={!!craftBusy || busy || (craft.buyLeft ?? 0) <= 0 || state.cash < price}
                                 onClick={() => void buyMaterial(x.id, x.names[locale])}
-                                className="btn-bouncy shrink-0 accent-paper px-2.5 py-1.5 text-xs font-bold disabled:opacity-45"
+                                className="btn-bouncy shrink-0 accent-fill px-2.5 py-1.5 text-xs font-bold disabled:opacity-45"
                               >
                                 <Ico e="🛒" /> {m(price)}
                               </button>
@@ -1297,7 +1297,7 @@ function Toast({ toast }: { toast: { text: string; ok: boolean } }) {
   return (
     <div
       role="status"
-      className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm shadow-lg ${toast.ok ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"}`}
+      className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm shadow-lg ${toast.ok ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"}`}
     >
       {toast.text}
     </div>

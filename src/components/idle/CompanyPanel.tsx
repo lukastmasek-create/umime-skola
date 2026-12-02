@@ -210,7 +210,7 @@ export function CompanyTab(props: Common) {
                 <div className="flex flex-wrap gap-1.5 text-xs font-bold">
                   {threatened && <span className="pill bg-[var(--danger-fill)] px-2 py-0.5 text-white"><Ico e="⚠" /> {t.events[ev!.def.id].title}</span>}
                   {rival && <span className="pill bg-[var(--danger-fill)] px-2 py-0.5 text-white"><Ico e="🎯" /> {t.detail.rivalTitle}</span>}
-                  {campaign && <span className="pill accent-paper px-2 py-0.5"><Ico e="📣" /> {t.detail.campaign}</span>}
+                  {campaign && <span className="pill accent-fill px-2 py-0.5"><Ico e="📣" /> {t.detail.campaign}</span>}
                 </div>
               )}
               <div className="mt-auto flex flex-wrap gap-2">
@@ -429,7 +429,7 @@ function CompanyDetail({ id, state, clock, multiplier, t, m, busy, act, onClose 
                   type="button"
                   disabled={busy}
                   onClick={() => void act({ action: "fundResponse", id }, () => t.toast.funded)}
-                  className="btn-bouncy w-fit accent-paper px-3 py-2 text-sm font-bold disabled:opacity-45"
+                  className="btn-bouncy w-fit accent-fill px-3 py-2 text-sm font-bold disabled:opacity-45"
                 >
                   {fill(t.detail.eventFund, { n: m(fundCost) })}
                 </button>
@@ -628,7 +628,7 @@ function CompanyDetail({ id, state, clock, multiplier, t, m, busy, act, onClose 
             {tasks.map((task) => (
               <li key={task.text} className="flex items-start gap-2">
                 <span
-                  className={`pill mt-0.5 shrink-0 px-2 py-0.5 text-xs font-bold ${task.done ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--surface-muted)]"}`}
+                  className={`pill mt-0.5 shrink-0 px-2 py-0.5 text-xs font-bold ${task.done ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--surface-muted)]"}`}
                 >
                   {task.done ? t.detail.taskDone : t.detail.taskTodo}
                 </span>

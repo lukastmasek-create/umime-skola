@@ -13,7 +13,7 @@ test("strong text contrast survives a different theme, size, and custom accent",
   const selected = page.getByRole("radio", { checked: true });
   await expect(selected).toBeVisible();
   expect(await selected.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(20);
-  await expect(selected).toHaveCSS("background-image", /rgb\(255, 255, 255\)/);
+  await expect(selected).toHaveCSS("background-image", /rgb\(255, 218, 157\).*rgb\(236, 169, 96\)/);
 
   const fill = await page.evaluate(() => {
     const swatch = document.createElement("span");

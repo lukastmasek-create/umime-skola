@@ -167,9 +167,9 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
                       <span
                         className={`grid h-9 w-9 place-items-center rounded-full text-sm font-bold ${
                           done
-                            ? "accent-paper [--paper-accent:var(--accent-green)]"
+                            ? "accent-fill [--control-accent:var(--accent-green)]"
                             : current && due
-                              ? "accent-paper"
+                              ? "accent-fill"
                               : "bg-[var(--surface-muted)] text-[var(--muted)]"
                         }`}
                       >

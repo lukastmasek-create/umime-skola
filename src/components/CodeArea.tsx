@@ -4,10 +4,10 @@ import type { FormEvent, KeyboardEvent, RefObject } from "react";
 import type { Suggest } from "@/components/useCodeKeys";
 
 const KIND: Record<Suggest["items"][number]["kind"], { label: string; cls: string }> = {
-  tag: { label: "tag", cls: "accent-paper [--paper-accent:#ff8a6b]" },
-  attr: { label: "atr", cls: "accent-paper [--paper-accent:#8fd0ff]" },
-  css: { label: "css", cls: "accent-paper [--paper-accent:#7ee0b0]" },
-  js: { label: "js", cls: "accent-paper [--paper-accent:#ffc933]" },
+  tag: { label: "tag", cls: "accent-fill [--control-accent:#ff8a6b]" },
+  attr: { label: "atr", cls: "accent-fill [--control-accent:#8fd0ff]" },
+  css: { label: "css", cls: "accent-fill [--control-accent:#7ee0b0]" },
+  js: { label: "js", cls: "accent-fill [--control-accent:#ffc933]" },
 };
 
 // Textové pole kódu s čísly řádků a našeptávacím seznamem u kurzoru.

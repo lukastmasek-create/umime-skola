@@ -413,7 +413,7 @@ function AccountPanel({
       <Link href={`/${locale}/profil`} onClick={onClose} className="btn-bouncy acct-cta mt-4 w-full bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white">
         {t.fullProfile}
       </Link>
-      <Link href={`/${locale}/prehled`} onClick={onClose} className="btn-bouncy acct-cta mt-2 w-full accent-paper px-3 py-2 text-sm font-bold">
+      <Link href={`/${locale}/prehled`} onClick={onClose} className="btn-bouncy acct-cta mt-2 w-full accent-fill px-3 py-2 text-sm font-bold">
         {getDashboardText(locale).menuLink}
       </Link>
       <div className="mt-2 grid grid-cols-2 gap-2 border-t-2 border-dashed border-[var(--edge)] pt-2 text-xs font-bold sm:text-sm">

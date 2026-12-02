@@ -309,7 +309,7 @@ export default function LabStage({ experiment }: { experiment: LabExperiment }) 
                   type="button"
                   aria-pressed={mode === m}
                   onClick={() => setMode(m)}
-                  className={`px-2.5 py-1 text-xs font-bold ${focus} ${mode === m ? "accent-paper" : "bg-[var(--surface)] text-[var(--foreground)]"}`}
+                  className={`px-2.5 py-1 text-xs font-bold ${focus} ${mode === m ? "accent-fill" : "bg-[var(--surface)] text-[var(--foreground)]"}`}
                 >
                   {m === "guided" ? T.ui.modeGuided : T.ui.modeFree}
                 </button>

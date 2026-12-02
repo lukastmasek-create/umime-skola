@@ -41,8 +41,8 @@ export function Pill({ children, tone = "plain" }: { children: ReactNode; tone?:
   const cls = {
     plain: "bg-[var(--surface-muted)]",
     danger: "bg-[var(--danger-fill)] text-white",
-    warn: "accent-paper",
-    good: "accent-paper [--paper-accent:var(--accent-green)]",
+    warn: "accent-fill",
+    good: "accent-fill [--control-accent:var(--accent-green)]",
     brand: "bg-[var(--brand-50)] text-[var(--brand-700)]",
   }[tone];
   return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ${cls}`}>{children}</span>;

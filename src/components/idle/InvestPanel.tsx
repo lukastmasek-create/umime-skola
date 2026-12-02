@@ -263,7 +263,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
                       disabled={busy}
                       aria-expanded={formOpen}
                       onClick={() => (formOpen ? setOrderFor(null) : openOrder(a.id))}
-                      className="btn-bouncy accent-paper px-3 py-2 text-sm font-bold disabled:opacity-45"
+                      className="btn-bouncy accent-fill px-3 py-2 text-sm font-bold disabled:opacity-45"
                     >
                       {ti.orderButton}
                     </button>
@@ -409,7 +409,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
             type="button"
             disabled={busy || clock < state.arbReadyAt || liveCash < 1}
             onClick={() => void act({ action: "arbitrage", amount: Math.min(liveCash, arbitrage.limit) }, (p) => fill(t.toast.profit, { n: m(p.gained?.profit ?? 0) }))}
-            className="btn-bouncy mt-auto accent-paper px-3 py-2 text-sm font-bold disabled:opacity-45"
+            className="btn-bouncy mt-auto accent-fill px-3 py-2 text-sm font-bold disabled:opacity-45"
           >
             {clock < state.arbReadyAt
               ? fill(t.arbitrageWait, { t: formatLeft(state.arbReadyAt - clock, t) })

@@ -105,7 +105,7 @@ export function OfflineManager({ locale }: { locale: Locale }) {
 
   return (
     <div className="grid gap-6">
-      <p className={`card p-3 text-sm font-semibold ${online ? "" : "accent-paper"}`}>{online ? t.offlineOnline : t.offlineOffline}</p>
+      <p className={`card p-3 text-sm font-semibold ${online ? "" : "accent-fill"}`}>{online ? t.offlineOnline : t.offlineOffline}</p>
       <section>
         <h2 className="mb-2 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.offlineSaved}
@@ -200,7 +200,7 @@ function OfflineQuiz({ course, onExit, t }: { course: OfflineCourse; onExit: () 
         <p className="mb-4 text-lg font-semibold">{q.prompt}</p>
         <div className="grid gap-2">
           {q.options.map((o, i) => {
-            const state = picked === null ? "" : i === q.correctIndex ? "accent-paper [--paper-accent:var(--accent-green)]" : i === picked ? "bg-[#ff5d73] text-white" : "";
+            const state = picked === null ? "" : i === q.correctIndex ? "accent-fill [--control-accent:var(--accent-green)]" : i === picked ? "bg-[#ff5d73] text-white" : "";
             return (
               <button key={i} type="button" onClick={() => pick(i)} className={`rounded-xl border-2 border-[var(--edge)] px-4 py-3 text-left text-sm font-semibold ${state || "bg-[var(--surface)]"}`}>
                 {o}

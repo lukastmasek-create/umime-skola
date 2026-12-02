@@ -48,7 +48,7 @@ export function CardsBlock({ items, labels }: { items: PracticeCard[]; labels: I
               type="button"
               aria-label={labels.flip}
               onClick={() => setOpen((s) => new Set(s.has(i) ? [...s].filter((x) => x !== i) : [...s, i]))}
-              className={`min-h-[5.5rem] rounded-2xl border-2 border-[var(--edge)] p-3 text-sm font-bold shadow-[0_3px_0_var(--shadow-ink)] transition-colors ${on ? "accent-paper" : "bg-[var(--surface)]"}`}
+              className={`min-h-[5.5rem] rounded-2xl border-2 border-[var(--edge)] p-3 text-sm font-bold shadow-[0_3px_0_var(--shadow-ink)] transition-colors ${on ? "accent-fill" : "bg-[var(--surface)]"}`}
             >
               {on ? back : front}
             </button>

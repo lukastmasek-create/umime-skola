@@ -31,7 +31,7 @@ export class SimErrorBoundary extends Component<Props, { failed: boolean }> {
         <p className="mt-2 text-[var(--muted)]">{this.props.message}</p>
         <button
           type="button"
-          className="mt-4 rounded-xl border-2 border-[var(--edge)] accent-paper px-4 py-2 font-bold"
+          className="mt-4 rounded-xl border-2 border-[var(--edge)] accent-fill px-4 py-2 font-bold"
           onClick={() => this.setState({ failed: false })}
         >
           {this.props.retryLabel}

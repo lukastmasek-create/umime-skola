@@ -137,7 +137,7 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
   const heading = { fontFamily: "var(--font-heading)" } as const;
   const cardTotal = Object.values(data.cards).reduce((a, b) => a + b, 0);
   const tabClass = (active: boolean) =>
-    `btn-bouncy px-4 py-2 text-sm font-bold ${active ? "accent-paper" : "bg-[var(--surface)]"}`;
+    `btn-bouncy px-4 py-2 text-sm font-bold ${active ? "accent-fill" : "bg-[var(--surface)]"}`;
 
   return (
     <div className="flex flex-col gap-5">
@@ -231,7 +231,7 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
                               post({ action: "place", slot: FURNITURE.indexOf(f), id: f.id })
                             : setSelected(selected === f.id ? null : f.id)
                       }
-                      className={`btn-bouncy px-3 py-1.5 text-xs font-bold ${selected === f.id ? "accent-paper" : "bg-[var(--surface)]"}`}
+                      className={`btn-bouncy px-3 py-1.5 text-xs font-bold ${selected === f.id ? "accent-fill" : "bg-[var(--surface)]"}`}
                     >
                       {placed ? t.remove : t.place}
                     </button>

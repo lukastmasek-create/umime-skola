@@ -122,7 +122,7 @@ export function ProfileCollection({
                 aria-pressed={fav}
                 aria-label={fav ? t.removeFavorite : t.addFavorite}
                 title={fav ? t.removeFavorite : t.addFavorite}
-                className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--edge)] text-base leading-none shadow-[0_2px_0_var(--shadow-ink)] ${fav ? "accent-paper" : "bg-[var(--surface)] text-[var(--muted)] hover:bg-[var(--surface-muted)]"}`}
+                className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--edge)] text-base leading-none shadow-[0_2px_0_var(--shadow-ink)] ${fav ? "accent-fill" : "bg-[var(--surface)] text-[var(--muted)] hover:bg-[var(--surface-muted)]"}`}
               >
                 {fav ? "★" : "☆"}
               </button>

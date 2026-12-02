@@ -178,7 +178,7 @@ export function Millionaire({
                   type="button"
                   onClick={() => setEnd({ kind: "took", points: pointsNow })}
                   disabled={picked !== null}
-                  className="btn-bouncy ml-auto rounded-full accent-paper px-3 py-1.5 text-sm font-bold disabled:opacity-40"
+                  className="btn-bouncy ml-auto rounded-full accent-fill px-3 py-1.5 text-sm font-bold disabled:opacity-40"
                 >
                   💰 {t.mil.take} ({pointsNow})
                 </button>

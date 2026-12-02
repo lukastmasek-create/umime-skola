@@ -530,7 +530,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
       case "banner":
         return <span className="block h-7 w-10 rounded border-2 border-[#16132b]" style={{ background: bannerCss(item.ref) }} />;
       case "title":
-        return <span className="pill whitespace-nowrap accent-paper px-1.5 py-0.5 text-xs">{item.names[locale]}</span>;
+        return <span className="pill whitespace-nowrap accent-fill px-1.5 py-0.5 text-xs">{item.names[locale]}</span>;
       case "pet":
         return <span className="text-xl">🎀</span>;
       default:
@@ -559,7 +559,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
               disabled={!w.ready}
               title={w.ready ? (lock ? m.worldHint.replace("{level}", String(w.unlock.level)).replace("{points}", String(w.unlock.points)) : undefined) : `${m.soon} · ${m.worldHint.replace("{level}", String(w.unlock.level)).replace("{points}", String(w.unlock.points))}`}
               onClick={() => pickWorld(w.id)}
-              className={`btn-bouncy flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold ${on ? "accent-paper" : "bg-[var(--surface)]"} ${w.ready ? "" : "cursor-not-allowed opacity-55"}`}
+              className={`btn-bouncy flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold ${on ? "accent-fill" : "bg-[var(--surface)]"} ${w.ready ? "" : "cursor-not-allowed opacity-55"}`}
             >
               <span aria-hidden>{w.ready && !lock ? w.icon : "🔒"}</span>
               {m.worlds[w.id]}
@@ -756,7 +756,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
       )}
       {/* hláška o nákupu či chybě: mimo scénu, aby byla vidět i ve 3D */}
       {toast && (
-        <div role="status" className={`fixed bottom-6 left-1/2 z-[70] max-w-[90vw] -translate-x-1/2 rounded-full border-2 border-[var(--edge)] px-4 py-2 text-sm font-bold shadow-[0_3px_0_var(--shadow-ink)] ${toast.ok ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"}`}>
+        <div role="status" className={`fixed bottom-6 left-1/2 z-[70] max-w-[90vw] -translate-x-1/2 rounded-full border-2 border-[var(--edge)] px-4 py-2 text-sm font-bold shadow-[0_3px_0_var(--shadow-ink)] ${toast.ok ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"}`}>
           {toast.text}
         </div>
       )}
@@ -855,7 +855,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
                           type="button"
                           disabled={busy !== null}
                           onClick={() => equip(item, isEquipped(item) && (item.kind === "frame" || item.kind === "banner"))}
-                          className={`btn-bouncy px-3 py-2 text-sm font-bold disabled:opacity-45 ${isEquipped(item) ? "bg-[var(--surface-muted)]" : "accent-paper"}`}
+                          className={`btn-bouncy px-3 py-2 text-sm font-bold disabled:opacity-45 ${isEquipped(item) ? "bg-[var(--surface-muted)]" : "accent-fill"}`}
                         >
                           {isEquipped(item) ? (item.kind === "frame" || item.kind === "banner" ? t.unequip : `✓ ${t.equipped}`) : t.equip}
                         </button>

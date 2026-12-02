@@ -309,7 +309,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
                 onClick={() => setExpanded(isOpen ? null : group.key)}
                 className={`relative flex flex-col items-center gap-2 rounded-2xl border-2 px-2 py-4 text-center transition-all ${
                   isOpen || active
-                    ? "border-[var(--edge)] accent-paper"
+                    ? "border-[var(--edge)] accent-fill"
                     : "border-[var(--border-soft)] bg-[var(--surface-muted)] text-[var(--foreground)]"
                 } ${shortcutOn ? "hover:-translate-y-0.5" : expanded ? "opacity-40" : ""}`}
               >
@@ -337,7 +337,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
                     aria-current={isActive ? "page" : undefined}
                     className={`flex items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-sm font-bold ${
                       isActive
-                        ? "border-[var(--edge)] accent-paper"
+                        ? "border-[var(--edge)] accent-fill"
                         : "border-[var(--border-soft)] bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--edge)]"
                     }`}
                   >

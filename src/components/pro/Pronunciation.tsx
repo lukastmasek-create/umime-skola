@@ -96,7 +96,7 @@ export function Pronunciation({ locale }: { locale: Locale }) {
           {words.length > 0 && (
             <p className="flex flex-wrap gap-1.5 text-sm font-semibold">
               {words.map((w, i) => (
-                <span key={i} className={`rounded-lg px-2 py-0.5 ${w.ok ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[#ff5d73] text-white"}`}>
+                <span key={i} className={`rounded-lg px-2 py-0.5 ${w.ok ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[#ff5d73] text-white"}`}>
                   {w.word}
                 </span>
               ))}

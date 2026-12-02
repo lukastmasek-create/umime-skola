@@ -405,7 +405,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
       className={`pill px-4 py-2 text-sm font-bold ${tab === id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
     >
       {label}
-      {badge ? <span className="ml-1.5 rounded-full accent-paper px-1.5 text-xs">{badge}</span> : null}
+      {badge ? <span className="ml-1.5 rounded-full accent-fill px-1.5 text-xs">{badge}</span> : null}
     </button>
   );
 
@@ -457,7 +457,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
       </div>
 
       {message && (
-        <div role="status" className="rounded-xl border-2 border-[var(--edge)] accent-paper px-4 py-2 text-sm font-bold">
+        <div role="status" className="rounded-xl border-2 border-[var(--edge)] accent-fill px-4 py-2 text-sm font-bold">
           {message}
         </div>
       )}
@@ -506,7 +506,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
                       setLessonId(m.id);
                     }}
                     aria-pressed={active}
-                    className={`flex flex-col gap-0.5 rounded-xl border-2 border-[var(--edge)] p-2 text-left text-xs shadow-[0_3px_0_var(--shadow-ink)] ${active ? "accent-paper" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"} ${locked ? "opacity-55" : ""}`}
+                    className={`flex flex-col gap-0.5 rounded-xl border-2 border-[var(--edge)] p-2 text-left text-xs shadow-[0_3px_0_var(--shadow-ink)] ${active ? "accent-fill" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"} ${locked ? "opacity-55" : ""}`}
                   >
                     <Art src={moduleIcon(m.id)} size={40} />
                     <span className="font-bold">{moduleName(m)}</span>
@@ -530,7 +530,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
                 onClick={() => selected !== null && startMove(selected)}
                 disabled={selected === null || state.items[selected]?.[0] === "core"}
                 aria-pressed={tool.kind === "move"}
-                className={`btn-bouncy px-3 py-1.5 text-xs font-bold disabled:opacity-50 ${tool.kind === "move" ? "accent-paper" : "bg-[var(--surface)]"}`}
+                className={`btn-bouncy px-3 py-1.5 text-xs font-bold disabled:opacity-50 ${tool.kind === "move" ? "accent-fill" : "bg-[var(--surface)]"}`}
               >
                 <Ico e="🚚" /> {t.build.move}
               </button>
@@ -605,7 +605,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
               );
             })}
             {arrived > 0 && (
-              <button type="button" onClick={() => act({ action: "collect" })} className="btn-bouncy self-start accent-paper px-5 py-2 font-bold">
+              <button type="button" onClick={() => act({ action: "collect" })} className="btn-bouncy self-start accent-fill px-5 py-2 font-bold">
                 <Ico e="🎁" /> {t.fleet.collect} ({arrived})
               </button>
             )}

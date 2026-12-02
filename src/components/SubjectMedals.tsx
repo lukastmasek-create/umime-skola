@@ -156,7 +156,7 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
             <p className="font-bold">
               {t[TIERS[hero.tier]]} · {hero.label}
             </p>
-            <button type="button" autoFocus onClick={dismiss} className="btn-bouncy accent-paper px-6 py-2 text-base font-extrabold">
+            <button type="button" autoFocus onClick={dismiss} className="btn-bouncy accent-fill px-6 py-2 text-base font-extrabold">
               {t.ok}
             </button>
           </div>

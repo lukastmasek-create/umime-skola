@@ -334,7 +334,7 @@ export function FamilyDuel({ locale }: { locale: Locale }) {
         <p className="mb-4 text-lg font-semibold">{cur.prompt}</p>
         <div className="grid gap-2">
           {cur.options.map((o, i) => {
-            const state = picked === null ? "" : i === cur.correctIndex ? "accent-paper [--paper-accent:var(--accent-green)]" : i === picked ? "bg-[#ff5d73] text-white" : "";
+            const state = picked === null ? "" : i === cur.correctIndex ? "accent-fill [--control-accent:var(--accent-green)]" : i === picked ? "bg-[#ff5d73] text-white" : "";
             return (
               <button key={i} type="button" disabled={picked !== null} onClick={() => answer(i)} className={`rounded-xl border-2 border-[var(--edge)] px-4 py-3 text-left text-sm font-semibold ${state || "bg-[var(--surface)]"}`}>
                 {o}

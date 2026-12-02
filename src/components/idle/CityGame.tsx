@@ -93,7 +93,7 @@ function ToolButton({ label, icon, active = false, onClick }: { label: string; i
       title={label}
       aria-label={label}
       className={`flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[var(--edge)] text-lg shadow-[0_3px_0_var(--shadow-ink)] ${
-        active ? "accent-paper" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
+        active ? "accent-fill" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
       }`}
     >
       <Ico e={icon} />
@@ -834,7 +834,7 @@ export function CityGame({ locale }: { locale: Locale }) {
               aria-selected={cat === c}
               onClick={() => setCat(c)}
               className={`rounded-lg border-2 px-3 py-1.5 text-sm font-semibold ${
-                cat === c ? "border-[var(--edge)] accent-paper" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
+                cat === c ? "border-[var(--edge)] accent-fill" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
               }`}
             >
               {t.cats[c]}

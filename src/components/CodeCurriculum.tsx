@@ -105,7 +105,7 @@ export function CodeCurriculum() {
                   transition={{ delay: i * 0.05 }}
                   className="flex gap-3 rounded-xl border-2 border-[#35305f] bg-[#221e44] p-3"
                 >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[#16132b] accent-paper [--paper-accent:#ffc933] font-extrabold">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[#16132b] accent-fill [--control-accent:#ffc933] font-extrabold">
                     {s.step}
                   </span>
                   <div className="min-w-0 flex-1">

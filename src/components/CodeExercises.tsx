@@ -305,7 +305,7 @@ export function CodeExercises() {
           <div className="border-b-2 border-[#35305f] bg-[#16132b] px-4 py-4 sm:px-5">
             <div className="flex flex-wrap items-center gap-2">
               <Pill color={LANG_COLOR[ex.lang]}>{LANG_LABEL[ex.lang]}</Pill>
-              <span className="rounded-md border-2 border-[#16132b] accent-paper [--paper-accent:#ffc933] px-2 py-0.5 text-xs font-extrabold">
+              <span className="rounded-md border-2 border-[#16132b] accent-fill [--control-accent:#ffc933] px-2 py-0.5 text-xs font-extrabold">
                 {ex.kind === "projekt" ? "PROJEKT" : "DOPLŇ"}
               </span>
               <span className="text-xs text-[#9d96bf]">{ex.topic}</span>
@@ -322,7 +322,7 @@ export function CodeExercises() {
                 type="button"
                 onClick={check}
                 title="Zkontrolovat (Enter posune na další místo, Ctrl+Enter zkontroluje)"
-                className="rounded-lg border-2 border-[#ffc933] accent-paper [--paper-accent:#ffc933] px-4 py-1.5 text-sm font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+                className="rounded-lg border-2 border-[#ffc933] accent-fill [--control-accent:#ffc933] px-4 py-1.5 text-sm font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
               >
                 <span className="inline-flex items-center gap-1.5"><SketchIcon kind="play" size={16} />Zkontrolovat</span>
               </button>
@@ -378,7 +378,7 @@ export function CodeExercises() {
                   >
                     {p.label}
                     {badge !== null && (
-                      <span className="rounded accent-paper [--paper-accent:#ff8a6b] px-1.5 text-xs">{badge}</span>
+                      <span className="rounded accent-fill [--control-accent:#ff8a6b] px-1.5 text-xs">{badge}</span>
                     )}
                   </button>
                 );
@@ -453,7 +453,7 @@ export function CodeExercises() {
       </div>
 
       {/* Stavový řádek */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-paper [--paper-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-fill [--control-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
         <span>✔ Splněno {passedCount} z {EXERCISES.length}</span>
         <span className="h-2.5 w-24 overflow-hidden rounded-full border border-[#16132b] bg-[#fff3c4]" aria-hidden>
           <motion.span

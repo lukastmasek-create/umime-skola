@@ -28,7 +28,7 @@ export function CodeWorkspace() {
               onClick={() => setMode(t.key)}
               className={`sk-tab inline-flex items-center gap-2 rounded-lg border-2 px-4 py-2 text-sm font-bold transition-transform active:translate-y-0.5 ${
                 active
-                  ? "border-[#ffc933] accent-paper [--paper-accent:#ffc933] shadow-[3px_3px_0_#16132b]"
+                  ? "border-[#ffc933] accent-fill [--control-accent:#ffc933] shadow-[3px_3px_0_#16132b]"
                   : "border-[#35305f] bg-[#221e44] text-[#cfc8e4] hover:border-[#8d99ff]"
               }`}
             >

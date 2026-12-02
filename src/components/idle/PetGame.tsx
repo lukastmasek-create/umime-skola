@@ -317,7 +317,7 @@ export function PetGame({ locale }: { locale: Locale }) {
 
         <section className="card flex flex-col gap-4 p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="pill accent-paper px-3 py-1.5 text-sm">
+            <span className="pill accent-fill px-3 py-1.5 text-sm">
               <Ico e="🪙" /> {coins.toLocaleString(locale)} {t.coins}
             </span>
             <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm">
@@ -352,7 +352,7 @@ export function PetGame({ locale }: { locale: Locale }) {
             <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">{fillN(t.perHour, Math.round(data.incomePerHour))}</span>
             <EventPill event={data.event} locale={locale} />
             {bonusPercent > 0 && (
-              <span className="pill accent-paper [--paper-accent:var(--accent-green)] px-3 py-1.5" title={t.learningHint}>
+              <span className="pill accent-fill [--control-accent:var(--accent-green)] px-3 py-1.5" title={t.learningHint}>
                 <Ico e="📚" /> {fillN(t.learningBonus, bonusPercent)}
               </span>
             )}
@@ -383,7 +383,7 @@ export function PetGame({ locale }: { locale: Locale }) {
               disabled={busy || data.points < TREAT_POINTS_COST}
               onClick={() => act({ action: "treat" })}
               title={t.treatHint}
-              className="btn-bouncy accent-paper px-3 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-bouncy accent-fill px-3 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Ico e="🍰" /> {fillN(t.treat, TREAT_POINTS_COST)}
             </button>
@@ -415,7 +415,7 @@ export function PetGame({ locale }: { locale: Locale }) {
                       <img loading="lazy" decoding="async" src={`/farm/icons/${id}.webp`} alt="" aria-hidden className="h-8 w-8 shrink-0 object-contain" onError={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = "hidden")} />
                       <span className="min-w-0 flex-1 truncate">{name}</span>
                       <span className="font-mono text-xs text-[var(--muted)]">×{qty}</span>
-                      <span className="pill accent-paper [--paper-accent:var(--accent-green)] px-2 py-0.5">{fillN(t.farmFeedGain, farmFeedGrowth(itemPrice(id)))}</span>
+                      <span className="pill accent-fill [--control-accent:var(--accent-green)] px-2 py-0.5">{fillN(t.farmFeedGain, farmFeedGrowth(itemPrice(id)))}</span>
                     </button>
                   </li>
                 );

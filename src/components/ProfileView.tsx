@@ -416,7 +416,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
       .map((x) => ({
         key: `t-${x.id}`,
         name: x.names[locale],
-        preview: <span className="pill accent-paper px-3 py-1 text-sm">{x.names[locale]}</span>,
+        preview: <span className="pill accent-fill px-3 py-1 text-sm">{x.names[locale]}</span>,
       })),
     ...favorites.frame
       .filter((f) => isFrameId(f))
@@ -504,7 +504,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                 {profile.name || t.anonymous}
               </h1>
               {profile.title && getTitle(profile.title) && (
-                <span className="pill accent-paper px-3 py-1 text-sm">{getTitle(profile.title)?.names[locale]}</span>
+                <span className="pill accent-fill px-3 py-1 text-sm">{getTitle(profile.title)?.names[locale]}</span>
               )}
             </div>
             <p className="text-sm text-[var(--muted)]">{profile.school ? profile.school.name : t.noSchool}</p>
@@ -597,7 +597,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
             <span aria-hidden>{MAIN_ICONS[x]}</span> {x === "craft" ? getCraftText(locale).tab : pt.tabs[x]}
           </button>
         ))}
-        <Link href={`/${locale}/obchod`} className="btn-bouncy ml-auto accent-paper px-4 py-2.5 text-sm font-bold">
+        <Link href={`/${locale}/obchod`} className="btn-bouncy ml-auto accent-fill px-4 py-2.5 text-sm font-bold">
           {t.shop} →
         </Link>
       </nav>
@@ -687,7 +687,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
               </p>
               <div className="mt-1 flex flex-wrap gap-2 text-xs">
                 {profile.title && getTitle(profile.title) && (
-                  <span className="pill accent-paper px-2 py-0.5">{getTitle(profile.title)?.names[locale]}</span>
+                  <span className="pill accent-fill px-2 py-0.5">{getTitle(profile.title)?.names[locale]}</span>
                 )}
                 {frame && <span className="pill bg-[var(--surface-muted)] px-2 py-0.5 font-semibold">{itemName("frame", frame, locale)}</span>}
                 {ownBanner && profile.banner && (
@@ -976,7 +976,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                   name: title.names[locale],
                   unlocked,
                   current: profile.title === title.id,
-                  preview: <span className="pill accent-paper px-3 py-1 text-sm">{title.names[locale]}</span>,
+                  preview: <span className="pill accent-fill px-3 py-1 text-sm">{title.names[locale]}</span>,
                   hint: unlocked ? null : unlockHint("title", title.id, locale),
                 };
               })}

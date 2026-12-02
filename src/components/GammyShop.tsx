@@ -310,7 +310,7 @@ export function GammyShop({
             <Heart aria-hidden className="h-4 w-4" fill={wishlist.includes(item.id) ? "currentColor" : "none"} style={{ color: "var(--g-accent)" }} />
           </button>
           {(sale || item.tag) && (
-            <span className="absolute left-2 top-2 rounded-full accent-paper [--paper-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
+            <span className="absolute left-2 top-2 rounded-full accent-fill [--control-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
               {sale ? `-${Math.round(DEAL_DISCOUNT * 100)} %` : item.tag === "new" ? t.tagNew : t.tagPopular}
             </span>
           )}
@@ -338,12 +338,12 @@ export function GammyShop({
               type="button"
               disabled={!snap || busy !== null || missing > 0}
               onClick={() => post({ action: "buy", id: item.id }, t.bought.replace("{name}", item.names[locale]), item.id)}
-              className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
+              className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
             >
               {snap && missing > 0 ? t.needPoints.replace("{n}", String(missing)) : <>{sale && <s className="opacity-60">{item.price}</s>} {price} · {t.buy}</>}
             </button>
           ) : (
-            <Link href={loginHref} className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-3 py-2 text-center text-sm font-bold">
+            <Link href={loginHref} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-2 text-center text-sm font-bold">
               {price} · {t.buy}
             </Link>
           )}
@@ -377,7 +377,7 @@ export function GammyShop({
     const price = salePrice(item, day);
     if (!loggedIn) {
       return (
-        <Link href={loginHref} className="block rounded-full accent-paper [--paper-accent:var(--g-accent)] px-3 py-2 text-center text-sm font-bold">
+        <Link href={loginHref} className="block rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-2 text-center text-sm font-bold">
           {price} · {t.buy}
         </Link>
       );
@@ -389,7 +389,7 @@ export function GammyShop({
         type="button"
         disabled={!snap || busy !== null || missing > 0}
         onClick={() => post({ action: "buy", id: item.id }, t.bought.replace("{name}", item.names[locale]), item.id)}
-        className="w-full rounded-full accent-paper [--paper-accent:var(--g-accent)] px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
+        className="w-full rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
       >
         {snap && missing > 0 ? t.needPoints.replace("{n}", String(missing)) : <>{sale && <s className="opacity-60">{item.price}</s>} {price} · {t.buy}</>}
       </button>
@@ -398,7 +398,7 @@ export function GammyShop({
 
   const dealCard = (item: ShopItem) => (
     <article key={item.id} className="gammy-panel relative flex min-w-0 flex-col gap-3 p-4 transition-transform hover:-translate-y-1">
-      <span className="absolute left-3 top-3 z-10 rounded-full accent-paper [--paper-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
+      <span className="absolute left-3 top-3 z-10 rounded-full accent-fill [--control-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
         -{Math.round(DEAL_DISCOUNT * 100)} %
       </span>
       <div className="flex h-24 items-center justify-center">
@@ -538,7 +538,7 @@ export function GammyShop({
                     onClick={() => setAmount(n)}
                     className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
                       amount === n
-                        ? "accent-paper [--paper-accent:var(--g-accent)]"
+                        ? "accent-fill [--control-accent:var(--g-accent)]"
                         : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--foreground)]"
                     }`}
                   >
@@ -570,7 +570,7 @@ export function GammyShop({
                 <button
                   type="button"
                   onClick={() => toast("Platby zatím nejsou spuštěné, brzy.")}
-                  className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-6 py-2 text-sm font-bold"
+                  className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-6 py-2 text-sm font-bold"
                 >
                   Zaplatit
                 </button>
@@ -599,7 +599,7 @@ export function GammyShop({
       <section className="px-5 py-10 sm:px-10">
         <div className="mb-5 flex items-center justify-between">
           <h2 className={heading} style={headingFont}>Oblíbené kategorie</h2>
-          <button type="button" onClick={() => { setKind("all"); scrollTo("zbozi"); }} className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-4 py-1.5 text-xs font-bold">
+          <button type="button" onClick={() => { setKind("all"); scrollTo("zbozi"); }} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-4 py-1.5 text-xs font-bold">
             Zobrazit vše
           </button>
         </div>
@@ -664,7 +664,7 @@ export function GammyShop({
                 aria-label="Kód voucheru"
                 className="min-w-0 basis-full rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm uppercase outline-none focus:border-[var(--g-accent)] sm:flex-1"
               />
-              <button type="submit" disabled={busy !== null} className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-5 py-2 text-sm font-bold disabled:opacity-50">
+              <button type="submit" disabled={busy !== null} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-5 py-2 text-sm font-bold disabled:opacity-50">
                 Uplatnit
               </button>
             </form>
@@ -696,7 +696,7 @@ export function GammyShop({
               ))}
             </div>
             <div className="mt-5 flex gap-3">
-              <Link href={`/${locale}/kurzy`} className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-5 py-2 text-xs font-bold">Vydělat body <ArrowUpRight aria-hidden className="inline h-3.5 w-3.5" /></Link>
+              <Link href={`/${locale}/kurzy`} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-5 py-2 text-xs font-bold">Vydělat body <ArrowUpRight aria-hidden className="inline h-3.5 w-3.5" /></Link>
               <Link href={`/${locale}/trziste`} className="rounded-full border border-[var(--g-accent)] px-5 py-2 text-xs font-bold text-[var(--g-accent)]">Tržiště hráčů</Link>
             </div>
           </div>
@@ -722,7 +722,7 @@ export function GammyShop({
                 <p className="text-xs font-extrabold uppercase tracking-wide text-[var(--g-accent)]"><Flame aria-hidden className="mr-1 inline h-4 w-4" />Hit týdne</p>
                 <Preview item={hit} locale={locale} avatar={snap?.equipped.avatar ?? null} />
                 <p className="text-sm font-bold">{hit.names[locale]}</p>
-                <button type="button" onClick={() => setPreviewId(hit.id)} className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-3 py-1.5 text-xs font-bold">
+                <button type="button" onClick={() => setPreviewId(hit.id)} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-1.5 text-xs font-bold">
                   {salePrice(hit, day)} · {x.preview}
                 </button>
               </div>
@@ -747,7 +747,7 @@ export function GammyShop({
             type="button"
             aria-pressed={onlyFav}
             onClick={() => { setOnlyFav((v) => !v); setShown(15); }}
-            className={`rounded-full px-4 py-1.5 text-xs font-bold ${onlyFav ? "accent-paper [--paper-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)]"}`}
+            className={`rounded-full px-4 py-1.5 text-xs font-bold ${onlyFav ? "accent-fill [--control-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)]"}`}
           >
             <Heart aria-hidden className="mr-1 inline h-3.5 w-3.5" fill="currentColor" />Oblíbené ({wishlist.length})
           </button>
@@ -762,7 +762,7 @@ export function GammyShop({
               role="tab"
               aria-selected={kind === k}
               onClick={() => { setKind(k); setShown(15); }}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold ${kind === k ? "accent-paper [--paper-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
+              className={`rounded-full px-4 py-1.5 text-xs font-bold ${kind === k ? "accent-fill [--control-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
             >
               {k === "all" ? "Vše" : t.tabs[k]}
             </button>
@@ -775,7 +775,7 @@ export function GammyShop({
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 2xl:grid-cols-6">{items.slice(0, shown).map(card)}</div>
             {items.length > shown && (
               <div className="mt-6 text-center">
-                <button type="button" onClick={() => setShown((n) => n + 15)} className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-6 py-2 text-sm font-bold">
+                <button type="button" onClick={() => setShown((n) => n + 15)} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-6 py-2 text-sm font-bold">
                   Zobrazit další ({items.length - shown})
                 </button>
               </div>
@@ -794,7 +794,7 @@ export function GammyShop({
               role="tab"
               aria-selected={more === m.id}
               onClick={() => setMore(m.id)}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold ${more === m.id ? "accent-paper [--paper-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
+              className={`rounded-full px-4 py-1.5 text-xs font-bold ${more === m.id ? "accent-fill [--control-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
             >
               {m.label}
             </button>
@@ -843,7 +843,7 @@ export function GammyShop({
                   aria-label="Text hodnocení"
                   className="rounded-2xl border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm outline-none focus:border-[var(--g-accent)]"
                 />
-                <button type="submit" className="self-start rounded-full accent-paper [--paper-accent:var(--g-accent)] px-6 py-2 text-sm font-bold">Odeslat hodnocení</button>
+                <button type="submit" className="self-start rounded-full accent-fill [--control-accent:var(--g-accent)] px-6 py-2 text-sm font-bold">Odeslat hodnocení</button>
               </form>
             ) : (
               <p className="mt-4 text-sm text-[var(--muted)]">
@@ -870,7 +870,7 @@ export function GammyShop({
       </section>
 
       {msg && (
-        <div role="status" className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full px-5 py-2 text-sm font-bold shadow-lg ${msg.ok ? "accent-paper [--paper-accent:var(--g-accent)]" : "bg-[#3a1212] text-[#ffb4b4]"}`}>
+        <div role="status" className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full px-5 py-2 text-sm font-bold shadow-lg ${msg.ok ? "accent-fill [--control-accent:var(--g-accent)]" : "bg-[#3a1212] text-[#ffb4b4]"}`}>
           {msg.text}
         </div>
       )}
@@ -922,7 +922,7 @@ export function GammyShop({
               placeholder="E-mail kamaráda"
               className="rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm outline-none focus:border-[var(--g-accent)]"
             />
-            <button type="submit" disabled={busy !== null} className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-4 py-2 text-sm font-bold disabled:opacity-50">
+            <button type="submit" disabled={busy !== null} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-4 py-2 text-sm font-bold disabled:opacity-50">
               {salePrice(giftItem, day)} · {x.gift}
             </button>
           </form>

@@ -215,7 +215,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                   type="button"
                   disabled={!!busy || inv <= 0}
                   onClick={() => act(`use:${r.id}`, { action: "use", id: r.id })}
-                  className="btn-bouncy accent-paper px-3 py-1 text-xs font-bold disabled:opacity-40"
+                  className="btn-bouncy accent-fill px-3 py-1 text-xs font-bold disabled:opacity-40"
                 >
                   {t.use}
                 </button>

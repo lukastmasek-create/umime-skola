@@ -75,7 +75,7 @@ function BlockView({ block, labels, live }: { block: Block; labels: { examples: 
       );
     case "tip":
       return (
-        <div className="rounded-xl border-2 border-[var(--edge)] accent-paper p-4">
+        <div className="rounded-xl border-2 border-[var(--edge)] accent-fill p-4">
           <span className="font-bold">{labels.tip}: </span>
           {block.text}
         </div>

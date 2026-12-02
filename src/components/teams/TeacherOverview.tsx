@@ -30,7 +30,7 @@ type Row = {
 type Sort = "name" | "progress" | "score";
 
 const GRADIENT = "linear-gradient(90deg, var(--brand-500), var(--accent-green))";
-const LEVEL_CLS = { ok: "bg-[var(--accent-green)] text-white", watch: "accent-paper", risk: "bg-[var(--danger-fill)] text-white" } as const;
+const LEVEL_CLS = { ok: "bg-[var(--accent-green)] text-white", watch: "accent-fill", risk: "bg-[var(--danger-fill)] text-white" } as const;
 
 /** Souhrn pro učitele: čísla přes všechny jeho týmy, tabulka žáků s filtry a řazením a detail žáka. */
 export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id: string; name: string }[] }) {

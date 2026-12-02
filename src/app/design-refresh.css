@@ -182,7 +182,7 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   background: var(--library-fill);
 }
 .game-library-action:is([aria-current="page"], .game-library-action-gold) {
-  --library-fill: linear-gradient(#fff calc(100% - 3px), #ffc34d 0);
+  --library-fill: linear-gradient(#ffdd78, #ffc34d);
   --library-edge: #ffeba5;
   --library-ink: #28182d;
 }

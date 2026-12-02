@@ -16,10 +16,11 @@
 .home-px .home-hero-badge { max-width: 100%; padding: 8px 14px; border: 1px solid #8a9ab1; border-radius: 6px; background: #10233be8; color: #e3ebf5; font: 700 1rem/1.5 var(--font-body), sans-serif; letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; }
 .space-page.home-px .gradient-hero .home-hero-title {
   margin: 0; max-width: 100%;
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-weight: 800;
+  font-family: var(--font-hero);
+  font-weight: 400;
   font-size: clamp(2.125rem, 4.5vw, 3.5rem);
-  line-height: 1.18; letter-spacing: -.015em;
+  line-height: 1.25; letter-spacing: var(--display-spacing);
+  -webkit-text-stroke: var(--display-outline); paint-order: stroke fill;
   color: #fff6e2; text-shadow: 0 2px 2px #071426, 0 4px 14px #071426aa;
   text-wrap: balance; overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
@@ -49,14 +50,14 @@
 }
 :is(.home-px, .auth-stage, .site-search) .home-hero-action > span { min-width: 0; }
 :is(.home-px, .site-search) .home-hero-action--gold {
-  --action-top: #fff;
-  --action-base: #fff;
+  --action-top: #ffdf87;
+  --action-base: #ffc933;
   --action-edge: #ffe6a4;
   --action-text: #211b2c;
 }
 .auth-stage :is(.home-hero-action--gold, .lg-roles) {
-  --action-top: #fff;
-  --action-base: #fff;
+  --action-top: #ffda9d;
+  --action-base: #eca960;
   --action-edge: #ffe2b6;
   --action-text: #2d1a16;
 }

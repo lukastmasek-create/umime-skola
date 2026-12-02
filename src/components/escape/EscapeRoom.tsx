@@ -329,7 +329,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
             key={r.id}
             title={progressLabel(i + 1)}
             className={`grid h-7 w-7 place-items-center rounded-full border-2 border-[var(--edge)] text-xs font-bold ${
-              done ? "accent-paper [--paper-accent:var(--accent-green)]" : current ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--faint)]"
+              done ? "accent-fill [--control-accent:var(--accent-green)]" : current ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--faint)]"
             }`}
           >
             {done ? "✓" : i + 1}
@@ -437,7 +437,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
                 {ui.hintsUsed}: {hints}
               </span>
               {saved && saved.xp > 0 && (
-                <span className="pill accent-paper px-3 py-1.5">
+                <span className="pill accent-fill px-3 py-1.5">
                   +{saved.xp} {ui.xp}
                 </span>
               )}
@@ -520,7 +520,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         </div>
         <button
           onClick={askAtom}
-          className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold"
+          className="btn-bouncy accent-fill px-4 py-2 text-sm font-bold"
         >
           🤖 {ui.askAtom}
         </button>

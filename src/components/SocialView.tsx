@@ -155,7 +155,7 @@ export function SocialView({ locale }: { locale: Locale }) {
                 )}
                 <div
                   className={`flex items-center gap-3 rounded-xl border-2 px-3 py-1.5 ${
-                    row.me ? "border-[var(--edge)] accent-paper" : "border-[var(--border-soft)]"
+                    row.me ? "border-[var(--edge)] accent-fill" : "border-[var(--border-soft)]"
                   }`}
                 >
                   <span className="w-6 text-sm font-bold">{i + 1}.</span>

@@ -222,7 +222,7 @@ export function PuzzleModal({
           <button
             onClick={onHint}
             disabled={hintsShown >= 3}
-            className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-bouncy accent-fill px-4 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
           >
             {hintsShown === 0 ? ui.hint : hintsShown >= 3 ? ui.noMoreHints : ui.hintNext}
           </button>

@@ -1066,7 +1066,7 @@ export function SubjectGlobe({ locale, subjects }: { locale: Locale; subjects: S
               {t.openCourses}
             </Link>
             {summary && summary.due > 0 && (
-              <Link href={`/${locale}/opakovani`} className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold">
+              <Link href={`/${locale}/opakovani`} className="btn-bouncy accent-fill px-4 py-2 text-sm font-bold">
                 {fmt(t.review, { n: summary.due })}
               </Link>
             )}

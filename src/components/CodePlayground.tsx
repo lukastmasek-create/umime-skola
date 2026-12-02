@@ -173,7 +173,7 @@ export function CodePlayground() {
       </div>
 
       {/* Stavový řádek */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-paper [--paper-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-fill [--control-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
         <span>HTML</span>
         <span>{code.split("\n").length} řádků</span>
         <span className="ml-auto hidden md:inline">Enter odsadí · {"( [ {"} · uvozovky se doplní · Ctrl+/ komentář · Tab odsadí · Esc opustí editor</span>

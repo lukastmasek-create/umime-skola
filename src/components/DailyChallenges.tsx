@@ -213,7 +213,7 @@ export function DailyChallenges({
               }`}
             >
               {s.label}
-              {s.ready > 0 && <span className="rounded-full accent-paper px-1.5 text-xs">{s.ready}</span>}
+              {s.ready > 0 && <span className="rounded-full accent-fill px-1.5 text-xs">{s.ready}</span>}
             </button>
           ))}
         </div>
@@ -252,7 +252,7 @@ export function DailyChallenges({
       <div className="flex flex-wrap gap-2">
         <Link
           href={`/${locale}/opakovani`}
-          className={`btn-bouncy px-4 py-2 text-sm font-bold ${reviewDue > 0 ? "accent-paper" : "bg-[var(--surface)]"}`}
+          className={`btn-bouncy px-4 py-2 text-sm font-bold ${reviewDue > 0 ? "accent-fill" : "bg-[var(--surface)]"}`}
         >
           {fill(getReviewText(locale).reviewCta, reviewDue)}
         </Link>

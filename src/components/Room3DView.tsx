@@ -122,7 +122,7 @@ export function Room3DView({
                 </button>
               )}
               {perk?.link && t.go[def.id] && (
-                <Link href={`/${locale}${perk.link}`} className="btn-bouncy accent-paper px-3 py-1.5 text-xs font-bold">
+                <Link href={`/${locale}${perk.link}`} className="btn-bouncy accent-fill px-3 py-1.5 text-xs font-bold">
                   {t.go[def.id]} →
                 </Link>
               )}

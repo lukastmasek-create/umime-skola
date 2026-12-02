@@ -200,7 +200,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   );
   const catLabel = (k: CatOrBundles) => (k === "bundles" ? c.bundles : t.cats[k]);
   const price = (n: number) => (
-    <span className="inline-flex items-center gap-1 rounded-full accent-paper px-2.5 py-0.5 text-sm font-extrabold">{n}</span>
+    <span className="inline-flex items-center gap-1 rounded-full accent-fill px-2.5 py-0.5 text-sm font-extrabold">{n}</span>
   );
   const sectionTitle = (text: string, action?: ReactNode) => (
     <div className="mb-2 flex items-center justify-between gap-2">
@@ -233,7 +233,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   };
   const topBadge = (item: ShopItem) =>
     item.tag === "popular" ? (
-      <span className="absolute left-3 top-3 rounded-md accent-paper px-2 py-0.5 text-xs font-extrabold">{c.topItem}</span>
+      <span className="absolute left-3 top-3 rounded-md accent-fill px-2 py-0.5 text-xs font-extrabold">{c.topItem}</span>
     ) : item.tag === "new" ? (
       <span className="absolute left-3 top-3 rounded-md bg-[var(--brand-fill)] px-2 py-0.5 text-xs font-extrabold text-white">{c.tags.new}</span>
     ) : null;
@@ -269,7 +269,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
               className={`rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${tab === k ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
             >
               {t.tabs[k]}
-              {k === "mine" && mine.length > 0 && <span className="ml-1.5 rounded-full accent-paper px-1.5 py-0.5 text-xs">{mine.length}</span>}
+              {k === "mine" && mine.length > 0 && <span className="ml-1.5 rounded-full accent-fill px-1.5 py-0.5 text-xs">{mine.length}</span>}
             </button>
           ))}
           <button
@@ -289,7 +289,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
           </button>
         </div>
         {shop && (
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full border-2 border-[var(--edge)] accent-paper px-3 py-1 text-sm font-extrabold lg:self-auto">
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full border-2 border-[var(--edge)] accent-fill px-3 py-1 text-sm font-extrabold lg:self-auto">
             {t.hist.balance.replace("{n}", String(shop.points))}
           </span>
         )}

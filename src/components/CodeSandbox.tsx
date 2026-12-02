@@ -492,7 +492,7 @@ export function CodeSandbox() {
                 type="button"
                 onClick={() => setCreating((c) => !c)}
                 aria-expanded={creating}
-                className="rounded-md border-2 border-[#ffc933] accent-paper [--paper-accent:#ffc933] px-2 py-1 text-xs font-bold"
+                className="rounded-md border-2 border-[#ffc933] accent-fill [--control-accent:#ffc933] px-2 py-1 text-xs font-bold"
               >
                 + Nový soubor
               </button>
@@ -644,7 +644,7 @@ export function CodeSandbox() {
       </div>
 
       {/* Stavový řádek */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-paper [--paper-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-fill [--control-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
         <span>{extOf(active).toUpperCase() || "TXT"}</span>
         <span>{content.split("\n").length} řádků</span>
         <span>{names.length} souborů</span>

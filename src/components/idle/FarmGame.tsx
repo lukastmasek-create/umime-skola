@@ -304,7 +304,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
         </div>
         <EventPill event={view.data.event} locale={locale} />
         {learningBonus > 0 && (
-          <span className="pill flex-wrap gap-x-2 accent-paper px-3 py-1 text-sm" title={t.speedHint}>
+          <span className="pill flex-wrap gap-x-2 accent-fill px-3 py-1 text-sm" title={t.speedHint}>
             <span><Ico e="⚡" /> {fill(t.speedBonus, { n: Math.round(learningBonus * 100) })}</span>
             {bonuses && (
               <span className="text-xs font-medium opacity-80">
@@ -331,7 +331,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             aria-selected={tab === x.id}
             onClick={() => setTab(x.id)}
             className={`rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${
-              tab === x.id ? "border-[var(--edge)] accent-paper" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
+              tab === x.id ? "border-[var(--edge)] accent-fill" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
             }`}
           >
             {x.label}
@@ -358,7 +358,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   aria-pressed={active}
                   onClick={() => setSeed(c.id)}
                   className={`flex items-center gap-2 rounded-xl border-2 p-2 text-left text-xs ${
-                    active ? "border-[var(--edge)] accent-paper" : "border-[var(--edge)]/40 bg-[var(--surface)]"
+                    active ? "border-[var(--edge)] accent-fill" : "border-[var(--edge)]/40 bg-[var(--surface)]"
                   } ${locked ? "opacity-45" : "hover:border-[var(--edge)]"}`}
                 >
                   <Sprite src={`/farm/icons/${c.id}.webp`} name={c.id} className="h-10 w-10 shrink-0" />
@@ -505,7 +505,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       <button
                         type="button"
                         onClick={() => act({ action: "collect", animal: a.id }, (s, n, b) => collect(s, a.id, n, b), (g) => fill(t.toast.collected, { n: g.items ?? 0 }))}
-                        className="btn-bouncy flex-1 accent-paper px-3 py-2 text-sm font-bold"
+                        className="btn-bouncy flex-1 accent-fill px-3 py-2 text-sm font-bold"
                       >
                         {fill(t.collect, { n: ready })}
                       </button>
@@ -571,7 +571,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     onClick={() => act({ action: "sell", item: id }, (s) => sell(s, id), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
-                    className="btn-bouncy shrink-0 accent-paper px-3 py-1.5 text-xs font-bold"
+                    className="btn-bouncy shrink-0 accent-fill px-3 py-1.5 text-xs font-bold"
                   >
                     <EmojiText text={fill(t.sell, { n: `🪙 ${itemPrice(id) * qty}` })} />
                   </button>
@@ -601,7 +601,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                         <li key={i.item} className="flex items-center gap-2">
                           <Sprite src={`/farm/icons/${i.item}.webp`} name={i.item} className="h-10 w-10 shrink-0" />
                           <span className="flex-1 font-semibold">{itemName(i.item)}</span>
-                          <span className={`pill px-2 py-0.5 text-xs ${have >= i.qty ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--surface-muted)]"}`}>
+                          <span className={`pill px-2 py-0.5 text-xs ${have >= i.qty ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--surface-muted)]"}`}>
                             {have}/{i.qty}
                           </span>
                         </li>
@@ -632,7 +632,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
         <div
           role="status"
           className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm shadow-lg ${
-            toast.ok ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"
+            toast.ok ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"
           }`}
         >
           {toast.text}

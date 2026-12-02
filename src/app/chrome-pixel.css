@@ -72,7 +72,12 @@
 }
 .site-header.chrome-px .chrome-sky .hps-stars { opacity: 0.7; }
 
-.site-header.chrome-px :is(.nav-group, .header-shop) { font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.site-header.chrome-px :is(.nav-group, .header-shop) {
+  font-family: var(--font-heading);
+  font-size: 1.125rem; font-weight: 600; line-height: 1.35;
+  letter-spacing: var(--display-spacing);
+  -webkit-text-stroke: var(--display-outline); paint-order: stroke fill;
+}
 
 /* skupiny navigace: bez rámu, po najetí plynule vystoupí jako tlačítko */
 .site-header.chrome-px .nav-group {
@@ -86,7 +91,7 @@
 }
 .site-header.chrome-px .nav-group[data-active]:not(:hover):not([aria-expanded="true"]) {
   /* aktivní skupina (zvýrazněná komponentou) */
-  color: #16132b; background: linear-gradient(#fff calc(100% - 3px), var(--cp-gold) 0) !important; text-shadow: none; box-shadow: var(--cp-frame), inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 4px 0 0 rgba(4, 6, 18, 0.55) !important;
+  color: #16132b; background: var(--cp-gold) !important; -webkit-text-stroke: 0; box-shadow: var(--cp-frame), inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 4px 0 0 rgba(4, 6, 18, 0.55) !important;
 }
 
 /* obchod */
@@ -211,8 +216,9 @@ html[data-motion="off"] .site-header.chrome-px .site-menu .menu-card > button:ho
 }
 
 .site-header.chrome-px .site-menu .menu-card > button[data-active] {
-  background: linear-gradient(#fff calc(100% - 3px), var(--cp-gold) 0) !important; color: #16132b;
+  background: var(--cp-gold) !important; color: #16132b;
 }
+.site-header.chrome-px .menu-card > button[data-active] .nav-group { -webkit-text-stroke: 0; }
 
 /* ---------------------------------------------------------------- patička */
 body > footer.site-footer.chrome-px {

@@ -82,7 +82,7 @@ export function TownStory({ locale, onClose }: { locale: Locale; onClose: () => 
     const hero = l.who === "hrdina";
     return (
       <div className="flex flex-col gap-4">
-        {reward !== null && at === 0 && <p className="pill self-start accent-paper px-3 py-1.5 text-sm font-bold">{t.reward.replace("{n}", String(reward))}</p>}
+        {reward !== null && at === 0 && <p className="pill self-start accent-fill px-3 py-1.5 text-sm font-bold">{t.reward.replace("{n}", String(reward))}</p>}
         <div className={`flex items-end gap-3 ${hero ? "flex-row-reverse" : ""}`}>
           <span aria-hidden className="story-portrait">
             {PORTRAIT[l.who]}

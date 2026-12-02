@@ -29,7 +29,7 @@ export function ParamControl({ def, value, onChange }: { def: ParamDef; value: n
               <label
                 key={c.value}
                 className={`cursor-pointer rounded-md border-2 px-2.5 py-1 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent-blue)] ${
-                  c.value === value ? "border-[var(--edge)] accent-paper font-bold" : "border-[var(--grid-edge,rgba(120,120,140,0.5))] bg-[var(--surface)] text-[var(--foreground)]"
+                  c.value === value ? "border-[var(--edge)] accent-fill font-bold" : "border-[var(--grid-edge,rgba(120,120,140,0.5))] bg-[var(--surface)] text-[var(--foreground)]"
                 }`}
               >
                 <input type="radio" name={id} className="sr-only" checked={c.value === value} onChange={() => onChange(c.value)} />

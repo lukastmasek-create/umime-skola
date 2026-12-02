@@ -139,7 +139,7 @@ export function CodeAssistant() {
                   aria-label="Tvoje otázka"
                   className="min-w-0 flex-1 rounded-lg border-2 border-[#35305f] bg-[#0f0d24] px-3 py-2 text-sm text-white outline-none focus:border-[#ffc933]"
                 />
-                <button disabled={busy || !text.trim()} className="rounded-lg border-2 border-[#ffc933] accent-paper [--paper-accent:#ffc933] px-3 py-2 text-sm font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50">
+                <button disabled={busy || !text.trim()} className="rounded-lg border-2 border-[#ffc933] accent-fill [--control-accent:#ffc933] px-3 py-2 text-sm font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50">
                   Poslat
                 </button>
               </form>
@@ -152,7 +152,7 @@ export function CodeAssistant() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full border-2 border-[var(--sketch-ink)] accent-paper [--paper-accent:#ffc933] px-4 py-3 text-sm font-extrabold shadow-[4px_4px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+        className="flex items-center gap-2 rounded-full border-2 border-[var(--sketch-ink)] accent-fill [--control-accent:#ffc933] px-4 py-3 text-sm font-extrabold shadow-[4px_4px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
       >
         <SketchIcon kind="sparkle" size={18} />
         {open ? "Zavřít" : "AI pomocník"}

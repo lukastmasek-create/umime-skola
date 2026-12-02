@@ -47,7 +47,7 @@ export function WeakSpots({ locale }: { locale: Locale }) {
                 <Link href={`/${locale}/kurzy/${w.href}`} className="font-bold hover:underline">
                   {w.title}
                 </Link>
-                {w.due > 0 && <span className="pill shrink-0 accent-paper px-2 py-0.5 text-xs font-bold">{t.weak.due.replace("{n}", String(w.due))}</span>}
+                {w.due > 0 && <span className="pill shrink-0 accent-fill px-2 py-0.5 text-xs font-bold">{t.weak.due.replace("{n}", String(w.due))}</span>}
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]" aria-hidden>
                 <div className="h-full rounded-full bg-[#ff5d73]" style={{ width: `${Math.round((w.count / max) * 100)}%` }} />

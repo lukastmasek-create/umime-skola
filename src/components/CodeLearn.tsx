@@ -117,7 +117,7 @@ export function CodeLearn() {
             <button
               type="button"
               onClick={() => (playing ? stopPlay() : startPlay())}
-              className="rounded-lg border-2 border-[#ffc933] accent-paper [--paper-accent:#ffc933] px-3 py-1 text-xs font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+              className="rounded-lg border-2 border-[#ffc933] accent-fill [--control-accent:#ffc933] px-3 py-1 text-xs font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
             >
               <span className="inline-flex items-center gap-1.5"><SketchIcon kind={playing ? "close" : "play"} size={16} />{playing ? "Stop" : "Přehrát"}</span>
             </button>

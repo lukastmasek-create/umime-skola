@@ -93,7 +93,7 @@ export function EndsIn({ endsAt, now, label }: { endsAt: number; now: () => numb
   const m = Math.floor(left / 60);
   const s = String(left % 60).padStart(2, "0");
   return (
-    <span className="pill tabular-nums accent-paper px-3 py-1 text-sm">
+    <span className="pill tabular-nums accent-fill px-3 py-1 text-sm">
       {label} {m}:{s}
     </span>
   );

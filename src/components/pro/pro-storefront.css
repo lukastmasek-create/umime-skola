@@ -31,7 +31,7 @@
 .ps-tier.is-selected { --ps-edge:var(--ps-cyan); background:var(--ps-cyan); }
 .ps-tier-inner { display:flex; flex-direction:column; align-items:stretch; margin:3px; padding:20px 20px 22px; height:calc(100% - 6px); background:linear-gradient(140deg,#101c38,#09152e); clip-path:var(--ps-cut); }
 .ps-tier.is-selected .ps-tier-inner { background:radial-gradient(ellipse at 50% 91%,#10424e88,transparent 70%),linear-gradient(140deg,#10203e,#08162e); box-shadow:inset 0 0 30px #1ae7ff17; }
-.ps-selected { position:absolute; right:12px; top:3px; z-index:1; background:linear-gradient(#fff calc(100% - 3px),var(--ps-cyan) 0); color:#032634; padding:5px 12px; font-size:1rem; font-weight:800; letter-spacing:.08em; }
+.ps-selected { position:absolute; right:12px; top:3px; z-index:1; background:var(--ps-cyan); color:#032634; padding:5px 12px; font-size:1rem; font-weight:800; letter-spacing:.08em; }
 .ps-world { width:192px; max-width:100%; aspect-ratio:1; margin:0 auto -2px; background-image:url('/home/pro-plan-worlds.webp'); background-repeat:no-repeat; background-size:300% 100%; image-rendering:auto; filter:drop-shadow(0 5px 10px #02081d); }
 .ps-world-individual { background-position:0 50%; }.ps-world-family { background-position:50% 50%; }.ps-world-school { background-position:100% 50%; }
 .ps-tier h2 { text-align:center; font-size:30px; line-height:1.05; font-weight:700; text-transform:uppercase; letter-spacing:.01em; margin:0; }
@@ -46,7 +46,7 @@
 .ps-perks li::before { content:""; position:absolute; width:3px; height:3px; left:0; top:.65em; background:#7b9cb9; }
 .ps-button { min-height:44px; padding:10px 13px; width:100%; font-size:1rem; font-weight:750; text-align:center; position:relative; cursor:pointer; transition:transform 160ms,filter 160ms,background-color 160ms; border-radius:0; }
 .ps-button span { margin-left:5px; }
-.ps-button-gold { color:#201805; background:linear-gradient(#fff calc(100% - 3px),#ffcf51 0); border:2px solid #fff1ba; box-shadow:0 0 0 2px #c99736,inset 0 -3px 0 #d4a337; clip-path:var(--ps-cut); }
+.ps-button-gold { color:#201805; background:linear-gradient(#ffeb9a,#ffcf51); border:2px solid #fff1ba; box-shadow:0 0 0 2px #c99736,inset 0 -3px 0 #d4a337; clip-path:var(--ps-cut); }
 .ps-button-outline { color:var(--ps-ink); background:#101d36; border:1px solid #8da5ca; box-shadow:inset 0 0 0 2px #101d36,inset 0 0 0 3px #5e789d66; }
 .ps-button:hover:not(:disabled) { filter:brightness(1.14); transform:translateY(-2px); }
 .ps-button:active:not(:disabled) { transform:translateY(1px); }

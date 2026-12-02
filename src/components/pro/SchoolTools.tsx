@@ -210,7 +210,7 @@ function Live({ t, teamId }: Common) {
     };
   }, [id, teamId, t]);
 
-  const tone = { done: "accent-paper [--paper-accent:var(--accent-green)]", tried: "accent-paper", viewed: "bg-[var(--surface-muted)]", new: "bg-[var(--surface)]" };
+  const tone = { done: "accent-fill [--control-accent:var(--accent-green)]", tried: "accent-fill", viewed: "bg-[var(--surface-muted)]", new: "bg-[var(--surface)]" };
   const stuck = data?.rows.filter((r) => r.stuck) ?? [];
   return (
     <div className="grid gap-4">

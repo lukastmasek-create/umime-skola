@@ -443,7 +443,7 @@ export function ScratchEditor({
               aria-selected={view === v}
               onClick={() => setView(v)}
               style={INK_STYLE}
-              className={`rounded-xl border-2 border-[#16132b] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5 ${view === v ? "accent-paper" : "paper-ink"}`}
+              className={`rounded-xl border-2 border-[#16132b] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5 ${view === v ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
             >
               {v === "studio" ? t.tabStudio : v === "lessons" ? t.tabLessons : t.tabAnimator}
             </button>
@@ -455,7 +455,7 @@ export function ScratchEditor({
           onClick={() => setCustomOpen((o) => !o)}
           aria-expanded={customOpen}
           style={INK_STYLE}
-          className="flex items-center gap-2 rounded-xl border-2 border-[#16132b] accent-paper [--paper-accent:#c9a8ff] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5"
+          className="flex items-center gap-2 rounded-xl border-2 border-[#16132b] accent-fill [--control-accent:#c9a8ff] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5"
         >
           <SlidersIcon size={18} /> {t.customize}
         </button>
@@ -654,7 +654,7 @@ function SpeedSlider({ value, onChange, t }: { value: number; onChange: (v: numb
         {SPEEDS.map((_, i) => (
           <span
             key={i}
-            className={`h-2.5 w-2.5 rounded-full border-2 border-[#16132b] ${i === value ? "accent-paper" : "paper-ink"}`}
+            className={`h-2.5 w-2.5 rounded-full border-2 border-[#16132b] ${i === value ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
           />
         ))}
       </div>
@@ -679,7 +679,7 @@ function SizeChooser({ label, value, onChange, t }: { label: string; value: Size
             aria-pressed={value === s}
             onClick={() => onChange(s)}
             style={INK_STYLE}
-            className={`flex-1 rounded-xl border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${value === s ? "accent-paper" : "paper-ink"}`}
+            className={`flex-1 rounded-xl border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${value === s ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
           >
             {names[s]}
           </button>
@@ -697,7 +697,7 @@ function PaletteItem({ type, t, large, onPick }: { type: BlockType; t: ScratchTe
         type="button"
         onClick={onPick}
         className={`flex flex-1 items-center gap-2 rounded-xl border-2 border-[#16132b] px-3 text-left font-semibold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${large ? "py-2.5 text-base" : "py-1.5 text-sm"}`}
-        style={{ background: `linear-gradient(#fff calc(100% - 3px), ${CAT_COLOR[SPECS[type].category]} 0)`, ...INK_STYLE }}
+        style={{ background: CAT_COLOR[SPECS[type].category], ...INK_STYLE }}
       >
         <BlockIcon type={type} size={large ? 22 : 18} className="shrink-0" />
         <span className="min-w-0">{previewLabel(type, t)}</span>
@@ -820,7 +820,7 @@ function BlockNode({
     <div ref={setNodeRef} className={`transition ${isDragging ? "opacity-40" : ""}`}>
       <div
         className={`flex items-center gap-1 border-2 border-[#16132b] pr-1 shadow-[2px_2px_0_#16132b] transition-transform ${isHat ? "rounded-t-[26px] rounded-b-lg pl-1" : ""} ${isActive ? "scale-[1.03] ring-4 ring-[#ffc933] ring-offset-2 ring-offset-[#fffaf0]" : ""}`}
-        style={{ background: `linear-gradient(#fff calc(100% - 3px), ${color} 0)`, ...(isHat ? {} : { borderRadius: SKETCH_RADIUS }) }}
+        style={{ background: color, ...(isHat ? {} : { borderRadius: SKETCH_RADIUS }) }}
       >
         <span {...listeners} {...attributes} aria-label={t.dragBlock} className="flex cursor-grab touch-none self-stretch items-center px-1">
           <GripIcon size={14} />
@@ -1002,7 +1002,7 @@ function ChallengePanel({
             aria-pressed={selected === id}
             onClick={() => onSelect(id)}
             style={INK_STYLE}
-            className={`rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-sm font-bold transition hover:-translate-y-0.5 ${selected === id ? "accent-paper" : "paper-ink"}`}
+            className={`rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-sm font-bold transition hover:-translate-y-0.5 ${selected === id ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
           >
             {t.challenges[id]?.title ?? id}
           </button>

@@ -15,7 +15,7 @@ const mondayOf = (d: Date) => addDays(d, -((d.getDay() + 6) % 7));
 const TONE_CLS: Record<Tone, string> = {
   done: "bg-[var(--surface-muted)]",
   high: "bg-[var(--brand-fill)] text-white [--muted:#e4d8ff]",
-  low: "accent-paper",
+  low: "accent-fill",
   plan: "bg-[var(--surface)] ring-1 ring-[var(--border-soft)]",
 };
 

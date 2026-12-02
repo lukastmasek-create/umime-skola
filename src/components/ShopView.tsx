@@ -108,7 +108,7 @@ export function Preview({ item, locale, avatar, heightClass = "h-28", plain = fa
     case "title":
       return (
         <div className={`${box}${well}`}>
-          <span className="pill accent-paper px-4 py-1.5 text-base">{item.names[locale]}</span>
+          <span className="pill accent-fill px-4 py-1.5 text-base">{item.names[locale]}</span>
         </div>
       );
     case "banner":
@@ -401,7 +401,7 @@ export function ShopView({ locale }: { locale: Locale }) {
                   disabled={busy !== null}
                   onClick={() => equip(item, isEquipped(item) && (item.kind === "frame" || item.kind === "banner"))}
                   className={`btn-bouncy px-3 py-2 text-sm font-bold disabled:opacity-45 ${
-                    isEquipped(item) ? "bg-[var(--surface-muted)]" : "accent-paper"
+                    isEquipped(item) ? "bg-[var(--surface-muted)]" : "accent-fill"
                   }`}
                 >
                   {isEquipped(item) ? (item.kind === "frame" || item.kind === "banner" ? `${t.unequip}` : `✓ ${t.equipped}`) : t.equip}
@@ -453,7 +453,7 @@ export function ShopView({ locale }: { locale: Locale }) {
         <Avatar id={over.avatar ?? ready?.equipped.avatar ?? "robot"} size={88} frame={frame && isFrameId(frame) ? frame : null} />
         <div className="rounded-lg bg-black/35 px-3 py-2 text-white">
           <p className="font-extrabold">{({ cs: "Ty", en: "You", de: "Du", ru: "Ты", uk: "Ти", ja: "あなた", es: "Tú", fr: "Toi" } as const)[locale]}</p>
-          {over.title && <span className="pill mt-1 accent-paper px-3 py-0.5 text-xs">{over.title}</span>}
+          {over.title && <span className="pill mt-1 accent-fill px-3 py-0.5 text-xs">{over.title}</span>}
         </div>
       </div>
     );
@@ -550,7 +550,7 @@ export function ShopView({ locale }: { locale: Locale }) {
               <article key={bundle.id} className="card flex flex-col gap-3 p-4" style={{ borderColor: bundle.color }}>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-bold">{bundle.names[locale]}</h3>
-                  <span className="pill accent-paper px-2 py-0.5 text-xs">-{Math.round(BUNDLE_DISCOUNT * 100)} %</span>
+                  <span className="pill accent-fill px-2 py-0.5 text-xs">-{Math.round(BUNDLE_DISCOUNT * 100)} %</span>
                 </div>
                 <ul className="flex flex-wrap gap-1.5 text-xs">
                   {all.map((i) => (
@@ -622,7 +622,7 @@ export function ShopView({ locale }: { locale: Locale }) {
             aria-selected={tab === k}
             onClick={() => setTab(k)}
             className={`rounded-lg border-2 px-3 py-1.5 text-sm font-semibold ${
-              tab === k ? "border-[var(--edge)] accent-paper" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
+              tab === k ? "border-[var(--edge)] accent-fill" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
             }`}
           >
             {k === "all" ? t.tabAll : t.tabs[k]}
@@ -733,7 +733,7 @@ export function ShopView({ locale }: { locale: Locale }) {
         <div
           role="status"
           className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm text-white shadow-lg ${
-            message.ok ? "!accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--danger-fill)]"
+            message.ok ? "!accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--danger-fill)]"
           }`}
         >
           {message.text}

@@ -75,7 +75,7 @@ export default function LabApp() {
                     aria-current={c.id === id ? "true" : undefined}
                     title={c.summary}
                     className={`min-h-10 rounded-md border-2 px-3 py-1.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-blue)] ${
-                      c.id === id ? "border-[var(--edge)] accent-paper" : "border-[var(--edge)] bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+                      c.id === id ? "border-[var(--edge)] accent-fill" : "border-[var(--edge)] bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
                     }`}
                   >
                     {c.title}

@@ -266,7 +266,7 @@ function AssignmentCard({ a, teacher, locale, teamId, groups, members }: { a: As
   const dueCls = a.due === "overdue" || a.due === "soon" ? "font-bold" : "";
   return (
     <div>
-      <Link href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className={`card flex flex-col gap-1.5 p-4 hover:-translate-y-0.5 ${a.due === "overdue" && !passed ? "!bg-[var(--brand-fill)] text-white [--foreground:#fff] [--muted:#e4d8ff]" : a.due === "soon" && !passed ? "!accent-paper" : ""}`}>
+      <Link href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className={`card flex flex-col gap-1.5 p-4 hover:-translate-y-0.5 ${a.due === "overdue" && !passed ? "!bg-[var(--brand-fill)] text-white [--foreground:#fff] [--muted:#e4d8ff]" : a.due === "soon" && !passed ? "!accent-fill" : ""}`}>
         <span className="flex flex-wrap items-center justify-between gap-2">
           <b className="text-lg">{a.title}{a.archived && <> <Pill>{t.archivedBadge}</Pill></>}</b>
           {teacher ? (

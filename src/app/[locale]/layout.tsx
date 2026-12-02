@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Onest } from "next/font/google";
+import { Jersey_10, Onest, Pangolin, Pixelify_Sans } from "next/font/google";
 import "../globals.css";
 import "../site-chrome.css";
 import "../learning-motion.css";
@@ -36,6 +36,26 @@ import { tr8 } from "@/i18n/config";
 
 const SKIP_LINK = tr8("Přeskočit na obsah", "Skip to content", "Zum Inhalt springen", "Перейти к содержимому", "Перейти до вмісту", "本文へスキップ", "Saltar al contenido", "Aller au contenu");
 const SITE_INFO_LINKS = tr8("Informace o webu", "Site information", "Informationen zur Website", "Информация о сайте", "Інформація про сайт", "サイト情報", "Información del sitio", "Informations sur le site");
+
+const heading = Pixelify_Sans({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: "variable",
+  variable: "--font-display",
+});
+
+const hero = Pangolin({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: "400",
+  preload: false,
+  variable: "--font-handwritten",
+});
+
+const arcade = Jersey_10({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  preload: false,
+  variable: "--font-arcade",
+});
 
 const body = Onest({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -80,7 +100,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`h-full antialiased ${body.variable}`}
+      className={`h-full antialiased ${body.variable} ${heading.variable} ${hero.variable} ${arcade.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

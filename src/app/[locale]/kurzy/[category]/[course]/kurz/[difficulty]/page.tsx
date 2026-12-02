@@ -91,7 +91,7 @@ export default async function CourseGamesPage({
                     className="game-tile card card-hover group relative flex items-center gap-4 p-4 pr-5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--brand-500)]"
                   >
                     {game.isNew && (
-                      <span className="pill absolute right-3 top-3 accent-paper px-2 py-0.5 text-xs font-extrabold">
+                      <span className="pill absolute right-3 top-3 accent-fill px-2 py-0.5 text-xs font-extrabold">
                         {ui.isNew}
                       </span>
                     )}

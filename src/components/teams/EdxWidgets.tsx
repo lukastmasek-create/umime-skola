@@ -21,7 +21,7 @@ function ArrowBtn({ href, label, className = "" }: { href: string; label: string
 export function EdxProCard({ locale }: { locale: Locale }) {
   const t = getTeamsEdx(locale);
   return (
-    <section className="flex items-center justify-between gap-3 rounded-3xl accent-paper p-5">
+    <section className="flex items-center justify-between gap-3 rounded-3xl accent-fill p-5">
       <div className="min-w-0">
         <h2 className="flex items-center gap-2 text-xl font-extrabold">{t.proTitle} <span className="rounded-full bg-[var(--brand-fill)] px-2 py-0.5 text-xs font-bold text-white">{t.proTag}</span></h2>
         <p className="mt-1 text-sm">{t.proText}</p>

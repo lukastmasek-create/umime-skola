@@ -1,5 +1,5 @@
 :root .pro-pixel-page {
-  --ps-display: var(--font-body);
+  --ps-display: var(--font-heading);
   --ps-edge: #557497;
   --pro-muted: #bbcae2;
   background: #0c142c;
