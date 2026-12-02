@@ -33,6 +33,18 @@
   clip-path: var(--home-cut);
   background: var(--frame-fill, linear-gradient(145deg, #102940f5, #0c2036f5));
 }
+/* The auth outline and accent use the same steps at successive insets. */
+.auth-stage .auth-card.home-main-frame { background: var(--home-line); }
+.auth-stage .auth-card.home-main-frame::before { inset: 6px; }
+.auth-stage .auth-card.home-main-frame::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -2;
+  pointer-events: none;
+  clip-path: var(--home-cut);
+  background: var(--frame-edge);
+}
 .home-px .home-hero-layout { padding: clamp(32px, 5vw, 72px) 24px 32px; }
 .home-px .home-hero-copy {
   width: min(100%, 56rem);
