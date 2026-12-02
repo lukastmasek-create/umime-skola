@@ -138,7 +138,7 @@ From `xl` (1280px) Přihlásit, Registrovat and Menu are equal 9.5rem × 44px ra
 
 Menu icon animations (2026-12-02): each group icon in the Menu popup plays its own one-shot animation (`mi-*` keyframes in `chrome-pixel.css`, picked by the `nav-ico-<kind>` class) when the popup opens, staggered per card via `--mi-d`. They do not loop or replay on hover; both motion preferences disable them.
 
-Auth role slider (2026-12-02): the Žák/Učitel/Rodič slider on `/prihlaseni` and `/registrace` (`.lg-roles`, `.lg-thumb`) shares the flat navy surface, fine border, and rounded corners of the input fields. A muted blue indicator and warm text show the selected role. On fine-pointer hover, role labels lift gently when motion is enabled.
+Auth role slider (2026-12-02): the Žák/Učitel/Rodič slider on `/prihlaseni` and `/registrace` (`.lg-roles`, `.lg-thumb`) shares the flat navy surface, fine border, and rounded corners of the input fields. The selected role uses the submit button’s gold gradient and dark text. On fine-pointer hover, role labels lift gently when motion is enabled.
 
 ### Course categories page (/kurzy, 2026-12-02)
 

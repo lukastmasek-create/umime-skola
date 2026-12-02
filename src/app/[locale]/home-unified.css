@@ -114,18 +114,19 @@
   font-size: .875rem;
   font-weight: 700;
 }
-.auth-card .lg-roles button[aria-checked="true"] { color: #ffe1a0; }
+.auth-card .lg-roles button[aria-checked="true"] { color: var(--action-text); }
 .auth-card .lg-thumb {
   position: absolute;
   inset: 4px auto 4px 4px;
   width: calc((100% - 8px) / 3);
   border-radius: 8px;
-  background: #31445e;
+  background: linear-gradient(var(--action-top), var(--action-base));
   pointer-events: none;
   translate: calc(var(--i, 0) * 100%) 0;
 }
 .auth-card .lg-roles button > span { display: inline-block; }
 .auth-card .lg-roles button:focus-visible { outline-offset: -3px; }
+.auth-card .lg-roles button[aria-checked="true"]:focus-visible { outline-color: var(--action-text); }
 @media (forced-colors: active) {
   .auth-card .lg-roles button[aria-checked="true"] { border: 1px solid Highlight; }
 }
