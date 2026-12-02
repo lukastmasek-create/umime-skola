@@ -203,16 +203,16 @@
 }
 .setsLink::before {
   inset: 0;
-  background: #61749a;
+  background: #46577c;
 }
 .setsLink::after {
   inset: 1px;
-  background: linear-gradient(#384a71, #293859);
-  box-shadow: inset 0 -3px #1f2c49;
+  background: linear-gradient(#0e172e, #0d152b);
+  box-shadow: inset 0 -3px #0b1328;
 }
 .setsLink svg { flex: none; }
 .setsLink:is(:hover, :focus-visible)::before { background: #a896d4; }
-.setsLink:is(:hover, :focus-visible)::after { background: #40547d; }
+.setsLink:is(:hover, :focus-visible)::after { background: #101a33; }
 
 .modes {
   padding-block: .4rem clamp(3rem, 7vw, 5rem);
