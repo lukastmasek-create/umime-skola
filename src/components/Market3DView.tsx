@@ -34,7 +34,7 @@ export function Market3DView({
     signsRef.current = signs;
     for (const [key, s] of Object.entries(signs)) {
       const el = layer.current?.querySelector<HTMLElement>(`[data-sign="${key}"]`);
-      if (el) el.innerHTML = `${s.name}<span class="block text-[10px] font-semibold text-white/80">${s.count}</span>`;
+      if (el) el.innerHTML = `${s.name}<span class="block text-xs font-semibold text-white/80">${s.count}</span>`;
     }
   }, [signs]);
 
@@ -62,7 +62,7 @@ export function Market3DView({
           d.type = "button";
           d.dataset.sign = key;
           d.className = "market3d-sign";
-          d.innerHTML = `${s.name}<span class="block text-[10px] font-semibold text-white/80">${s.count}</span>`;
+          d.innerHTML = `${s.name}<span class="block text-xs font-semibold text-white/80">${s.count}</span>`;
           d.addEventListener("click", () => handle?.open(key as MarketSpot));
           lay.appendChild(d);
           els.set(key, d);
@@ -90,7 +90,7 @@ export function Market3DView({
       <div ref={layer} className="pointer-events-none absolute inset-0" />
       {h && (
         <div className="pointer-events-none absolute left-1/2 top-3 z-[5] max-w-[20rem] -translate-x-1/2 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1.5 text-center text-sm font-bold shadow-[0_3px_0_var(--shadow-ink)]">
-          <span className="block text-[11px] font-extrabold text-[var(--brand-600)]">{h.npc}</span>
+          <span className="block text-xs font-extrabold text-[var(--brand-600)]">{h.npc}</span>
           {h.text}
         </div>
       )}

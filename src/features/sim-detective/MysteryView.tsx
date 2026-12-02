@@ -87,14 +87,14 @@ export function MysteryView(props: {
             tabIndex={tab === id ? 0 : -1}
             onKeyDown={onKey}
             onClick={() => setTab(id)}
-            className={`${btn} shrink-0 ${tab === id ? "!bg-[var(--brand-500)] !text-white" : ""}`}
+            className={`${btn} shrink-0 ${tab === id ? "!bg-[var(--brand-fill)] !text-white" : ""}`}
           >
             {T.tabs[id]}
           </button>
         ))}
       </div>
 
-      <p role="status" aria-live="polite" className={`min-h-5 text-sm font-semibold text-[var(--accent-green)] ${message ? "" : "invisible"}`}>
+      <p role="status" aria-live="polite" className={`min-h-5 text-sm font-semibold text-[var(--success-text)] ${message ? "" : "invisible"}`}>
         {message || "."}
       </p>
 

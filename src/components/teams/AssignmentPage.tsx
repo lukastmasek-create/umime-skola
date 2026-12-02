@@ -24,7 +24,7 @@ type Data =
   | { role: "STUDENT"; assignment: Meta; questions: PQ[]; attempts: { percent: number; createdAt: string }[]; left: number | null; best: number; feedback: string };
 type Result = { gainedXp?: number; correct: number; total: number; percent: number; passed: boolean; left: number | null; review: { id: number; correct: boolean; correctText: string; explanation: string }[] };
 
-const STATUS_CLS = { done: "bg-[color-mix(in_srgb,var(--accent-green)_18%,transparent)] text-[var(--accent-green)]", tried: "bg-[color-mix(in_srgb,var(--accent-yellow)_25%,transparent)]", viewed: "bg-[var(--brand-50)] text-[var(--brand-700)]", new: "bg-[var(--surface-muted)] text-[var(--muted)]" } as const;
+const STATUS_CLS = { done: "bg-[color-mix(in_srgb,var(--accent-green)_18%,transparent)] text-[var(--success-text)]", tried: "bg-[color-mix(in_srgb,var(--accent-yellow)_25%,transparent)]", viewed: "bg-[var(--brand-50)] text-[var(--brand-700)]", new: "bg-[var(--surface-muted)] text-[var(--muted)]" } as const;
 const statusLabel = (t: TeamsAll, s: Row["status"]) => ({ done: t.sDone, tried: t.sTried, viewed: t.sViewed, new: t.sNew })[s];
 const TILE = { done: "var(--accent-green)", tried: "var(--accent-yellow)", viewed: "var(--accent-blue)", new: "var(--border-soft)" } as const;
 const isOverdue = (dueAt: string | null) => !!dueAt && new Date(dueAt).getTime() < Date.now();
@@ -106,7 +106,7 @@ function TaskHeader({ t, locale, team, meta, count, overdue, actions }: { t: Tea
         <span className={chip}>{tfill(t.taskMeta, count, meta.passPercent)}</span>
         <span className={chip}>{meta.maxAttempts == null ? t.attUnlimited : tfill(t.attMax, meta.maxAttempts)}</span>
         {meta.dueAt && (
-          <span className={`rounded-full px-3 py-1 text-xs font-bold ${overdue ? "bg-[var(--danger)] text-white" : "bg-[var(--accent-yellow)] text-[#17142b]"}`}>
+          <span className={`rounded-full px-3 py-1 text-xs font-bold ${overdue ? "bg-[var(--danger-fill)] text-white" : "accent-paper"}`}>
             {tfill(t.due, fmtDate(locale, meta.dueAt))}{overdue && ` · ${t.afterDeadline}`}
           </span>
         )}
@@ -165,7 +165,7 @@ function TeacherTools({ t, locale, team, teamId, meta, onChanged, onDeleted, hea
           </div>
         </details>,
       )}
-      {notice && <p role="status" className="text-sm font-semibold text-[var(--accent-green)]">{notice.text} <Link href={notice.href} className="underline">{t.openCopy}</Link></p>}
+      {notice && <p role="status" className="text-sm font-semibold text-[var(--success-text)]">{notice.text} <Link href={notice.href} className="underline">{t.openCopy}</Link></p>}
       {error && <p className="text-sm font-semibold text-[var(--danger)]">{error}</p>}
 
       {mode === "edit" && (
@@ -257,7 +257,7 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
         <h2 className="text-lg font-extrabold">{t.overview}</h2>
         <button onClick={onRefresh} className="text-sm font-bold text-[var(--brand-600)]">{t.refresh}</button>
       </div>
-      {saved && <p role="status" className="text-sm font-semibold text-[var(--accent-green)]">{t.feedbackSaved}</p>}
+      {saved && <p role="status" className="text-sm font-semibold text-[var(--success-text)]">{t.feedbackSaved}</p>}
       {!data.everyone && <p className="text-sm text-[var(--muted)]">{tfill(t.onlyFor, data.rows.length)}</p>}
       <EdxStats
         label={t.overview}
@@ -277,7 +277,7 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
             {(["done", "tried", "viewed", "new"] as const).map((k) => (
               <span key={k} className="flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full" style={{ background: TILE[k] }} /><b>{count(k)}</b> <span className="text-[var(--muted)]">{statusLabel(t, k)}</span></span>
             ))}
-            {overdue && <span className="flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full bg-[var(--danger)]" /><b className="text-[var(--danger)]">{data.rows.filter(missing).length}</b> <span className="text-[var(--muted)]">{t.sMissing}</span></span>}
+            {overdue && <span className="flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-full bg-[var(--danger-fill)]" /><b className="text-[var(--danger)]">{data.rows.filter(missing).length}</b> <span className="text-[var(--muted)]">{t.sMissing}</span></span>}
           </p>
         </div>
       )}
@@ -296,8 +296,8 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
                   </span>
                 </td>
                 <td className="px-4 py-3" title={r.viewedAt ? `${t.colViewed}: ${fmtDate(locale, r.viewedAt)}` : undefined}>
-                  <span className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide ${missing(r) ? "bg-[color-mix(in_srgb,var(--danger)_18%,transparent)] text-[var(--danger)]" : STATUS_CLS[r.status]}`}>{missing(r) ? t.sMissing : statusLabel(t, r.status)}</span>
-                  {r.late && <span className="ml-1 rounded-full bg-[var(--accent-yellow)] px-2 py-0.5 text-xs font-bold text-[#16132b]">{t.late}</span>}
+                  <span className={`rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${missing(r) ? "bg-[color-mix(in_srgb,var(--danger)_18%,transparent)] text-[var(--danger)]" : STATUS_CLS[r.status]}`}>{missing(r) ? t.sMissing : statusLabel(t, r.status)}</span>
+                  {r.late && <span className="ml-1 rounded-full accent-paper px-2 py-0.5 text-xs font-bold">{t.late}</span>}
                 </td>
                 <td className="px-4 py-3">{r.attempts}</td>
                 <td className="px-4 py-3 font-bold">{r.attempts ? `${r.best} %` : <span className="font-normal text-[var(--muted)]">—</span>}</td>
@@ -333,7 +333,7 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
             {hard.slice(0, 10).map((q) => (
               <li key={q.i} className="text-sm">
                 <p className="flex items-baseline justify-between gap-3"><span className="min-w-0">{q.i + 1}. {q.prompt.replace(/___/g, "____")}</span><b className="shrink-0">{Math.round(q.rate * 100)} %</b></p>
-                <div className="mt-1 h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]" role="img" aria-label={tfill(t.wrongOf, q.wrong, q.attempts)}><div className="h-full bg-[var(--danger)]" style={{ width: `${Math.round(q.rate * 100)}%` }} /></div>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]" role="img" aria-label={tfill(t.wrongOf, q.wrong, q.attempts)}><div className="h-full bg-[var(--danger-fill)]" style={{ width: `${Math.round(q.rate * 100)}%` }} /></div>
                 <p className="text-xs text-[var(--muted)]">{tfill(t.wrongOf, q.wrong, q.attempts)} · {t.correctIs} <b>{q.answer}</b></p>
               </li>
             ))}
@@ -381,7 +381,7 @@ function Runner({ t, locale, data, url, onDone }: { t: TeamsAll; locale: Locale;
   if (result) {
     return (
       <section className="card flex flex-col gap-3 p-5">
-        <h2 className={`rounded-2xl p-4 text-2xl font-extrabold ${result.passed ? "bg-[var(--accent-green)] text-[#0d1f14]" : "bg-[var(--accent-yellow)] text-[#16132b]"}`}>{tfill(t.resultLine, result.correct, result.total, result.percent, result.passed ? t.passed : t.notPassed)}{result.passed && <> <Glyph name="party" className="size-[1em]" /></>}</h2>
+        <h2 className={`rounded-2xl p-4 text-2xl font-extrabold ${result.passed ? "accent-paper [--paper-accent:var(--accent-green)]" : "accent-paper"}`}>{tfill(t.resultLine, result.correct, result.total, result.percent, result.passed ? t.passed : t.notPassed)}{result.passed && <> <Glyph name="party" className="size-[1em]" /></>}</h2>
         <Progress value={result.correct} max={result.total} color={result.passed ? "var(--accent-green)" : "var(--accent-yellow)"} />
         <ol className="flex flex-col gap-2">
           {data.questions.map((q) => {
@@ -396,8 +396,8 @@ function Runner({ t, locale, data, url, onDone }: { t: TeamsAll; locale: Locale;
           })}
         </ol>
         <p className="text-sm text-[var(--muted)]">{result.gainedXp ? <b>{tfill(t.xpGained, result.gainedXp)} · </b> : null}{result.left == null ? t.unlimitedAttempts : tfill(t.leftN, result.left)}</p>
-        {result.review.some((r) => !r.correct) && <button onClick={() => setPractice(true)} className="btn-bouncy self-start bg-[var(--accent-yellow)] px-5 py-2 text-sm font-bold text-[#16132b]">{t.practiceWrong}</button>}
-        {(result.left == null || result.left > 0) && <button onClick={retry} className="btn-bouncy self-start bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white">{t.retry}</button>}
+        {result.review.some((r) => !r.correct) && <button onClick={() => setPractice(true)} className="btn-bouncy self-start accent-paper px-5 py-2 text-sm font-bold">{t.practiceWrong}</button>}
+        {(result.left == null || result.left > 0) && <button onClick={retry} className="btn-bouncy self-start bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.retry}</button>}
       </section>
     );
   }
@@ -419,7 +419,7 @@ function Runner({ t, locale, data, url, onDone }: { t: TeamsAll; locale: Locale;
           <p className="text-sm text-[var(--muted)]">{data.attempts.length ? tfill(t.prevAttempts, data.attempts.map((a) => `${a.percent} %`).join(", "), data.best) : t.notTried}</p>
           {data.attempts.length > 0 && <Progress value={Math.min(data.best, 100)} max={Math.max(data.assignment.passPercent, 1)} color={data.best >= data.assignment.passPercent ? "var(--accent-green)" : "var(--accent-yellow)"} label={`${data.best} % / ${data.assignment.passPercent} %`} />}
           {out ? <p className="font-bold text-[var(--danger)]">{t.outOfAttempts}</p> : (
-            <button onClick={() => setStarted(true)} className="btn-bouncy inline-flex items-center gap-2 self-start bg-[var(--brand-500)] px-6 py-3 text-sm font-bold text-white">
+            <button onClick={() => setStarted(true)} className="btn-bouncy inline-flex items-center gap-2 self-start bg-[var(--brand-fill)] px-6 py-3 text-sm font-bold text-white">
               <svg aria-hidden viewBox="0 0 24 24" className="size-4"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
               {data.attempts.length ? t.next : e.play}
             </button>
@@ -511,7 +511,7 @@ function Practice({ t, questions, review, onBack }: { t: TeamsAll; questions: PQ
       </ol>
       {checked && <p className="text-lg font-extrabold">{tfill(t.practiceDone, right, questions.length)}</p>}
       <div className="flex flex-wrap gap-3">
-        {!checked ? <button onClick={() => setChecked(true)} className="btn-bouncy bg-[var(--accent-green)] px-6 py-2.5 text-sm font-bold text-white">{t.practiceCheck}</button> : <button onClick={again} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white">{t.practiceAgain}</button>}
+        {!checked ? <button onClick={() => setChecked(true)} className="btn-bouncy bg-[var(--accent-green)] px-6 py-2.5 text-sm font-bold text-white">{t.practiceCheck}</button> : <button onClick={again} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.practiceAgain}</button>}
         <button onClick={onBack} className="text-sm font-bold">{t.practiceBack}</button>
       </div>
     </section>

@@ -47,7 +47,7 @@ export function WeakSpots({ locale }: { locale: Locale }) {
                 <Link href={`/${locale}/kurzy/${w.href}`} className="font-bold hover:underline">
                   {w.title}
                 </Link>
-                {w.due > 0 && <span className="pill shrink-0 bg-[var(--accent-yellow)] px-2 py-0.5 text-xs font-bold text-[#16132b]">{t.weak.due.replace("{n}", String(w.due))}</span>}
+                {w.due > 0 && <span className="pill shrink-0 accent-paper px-2 py-0.5 text-xs font-bold">{t.weak.due.replace("{n}", String(w.due))}</span>}
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]" aria-hidden>
                 <div className="h-full rounded-full bg-[#ff5d73]" style={{ width: `${Math.round((w.count / max) * 100)}%` }} />
@@ -56,7 +56,7 @@ export function WeakSpots({ locale }: { locale: Locale }) {
                 {t.weak.count.replace("{n}", String(w.count))}
                 {w.best !== null ? ` · ${t.weak.best.replace("{n}", String(w.best))}` : ""}
               </p>
-              <Link href={`/${locale}/opakovani?kurz=${w.courseId}`} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-center text-sm font-bold text-white">
+              <Link href={`/${locale}/opakovani?kurz=${w.courseId}`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-center text-sm font-bold text-white">
                 {t.weak.practice}
               </Link>
             </li>

@@ -93,7 +93,7 @@ function ToolButton({ label, icon, active = false, onClick }: { label: string; i
       title={label}
       aria-label={label}
       className={`flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[var(--edge)] text-lg shadow-[0_3px_0_var(--shadow-ink)] ${
-        active ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
+        active ? "accent-paper" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
       }`}
     >
       <Ico e={icon} />
@@ -671,7 +671,7 @@ export function CityGame({ locale }: { locale: Locale }) {
         {header}
         <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[var(--muted)]">{t.loginRequired}</p>
-          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">
+          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
             {t.login}
           </Link>
         </div>
@@ -706,9 +706,9 @@ export function CityGame({ locale }: { locale: Locale }) {
 
   const statBox = (label: string, value: string, sub?: string) => (
     <div className="rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2">
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{label}</p>
       <p className="text-lg font-extrabold leading-tight"><EmojiText text={value} /></p>
-      {sub && <p className="text-[11px] text-[var(--muted)]">{sub}</p>}
+      {sub && <p className="text-xs text-[var(--muted)]">{sub}</p>}
     </div>
   );
 
@@ -765,7 +765,7 @@ export function CityGame({ locale }: { locale: Locale }) {
           <div className="absolute bottom-2 left-2 right-2 z-10 max-w-sm rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 shadow-[0_4px_0_var(--shadow-ink)] sm:left-auto sm:right-2">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">{t.selected}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{t.selected}</p>
                 <p className="text-lg font-extrabold">
                   <Ico e={EMOJI[selectedDef.id]} /> {selectedDef.names[locale]}
                 </p>
@@ -802,7 +802,7 @@ export function CityGame({ locale }: { locale: Locale }) {
                   }).replace("++", "+")}
                 </li>
               ) : null}
-              <li className={notWorking.has(selected) ? "font-semibold text-[var(--danger)]" : "font-semibold text-[var(--accent-green)]"}>
+              <li className={notWorking.has(selected) ? "font-semibold text-[var(--danger)]" : "font-semibold text-[var(--success-text)]"}>
                 {notWorking.has(selected) ? (selectedDef.needsRail ? `${t.notConnected} ${t.needsRail}` : t.notConnected) : <><Ico e="✓" /> {t.working}</>}
               </li>
             </ul>
@@ -834,7 +834,7 @@ export function CityGame({ locale }: { locale: Locale }) {
               aria-selected={cat === c}
               onClick={() => setCat(c)}
               className={`rounded-lg border-2 px-3 py-1.5 text-sm font-semibold ${
-                cat === c ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
+                cat === c ? "border-[var(--edge)] accent-paper" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
               }`}
             >
               {t.cats[c]}
@@ -862,7 +862,7 @@ export function CityGame({ locale }: { locale: Locale }) {
                   <span className="text-2xl" aria-hidden>
                     <Ico e={EMOJI[def.id]} />
                   </span>
-                  <span className="text-[11px] font-semibold text-[var(--muted)]">
+                  <span className="text-xs font-semibold text-[var(--muted)]">
                     {def.size[0]}×{def.size[1]}
                   </span>
                 </span>
@@ -885,7 +885,7 @@ export function CityGame({ locale }: { locale: Locale }) {
       <ChallengePanel game="city" locale={locale} onChange={() => void sync()} />
 
       {message && (
-        <div role="status" className="pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit bg-[var(--danger)] px-4 py-2 text-sm text-white shadow-lg">
+        <div role="status" className="pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit bg-[var(--danger-fill)] px-4 py-2 text-sm text-white shadow-lg">
           {message}
         </div>
       )}

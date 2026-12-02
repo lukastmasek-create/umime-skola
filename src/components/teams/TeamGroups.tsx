@@ -87,11 +87,11 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
             }}
           >
             <input type="number" min={2} max={12} value={count} onChange={(ev) => setCount(Number(ev.target.value))} aria-label={t.groupCount} className="w-12 !border-0 bg-transparent text-center text-sm font-bold" />
-            <button disabled={students.length < 2} className="rounded-full bg-[var(--accent-yellow)] px-4 py-2 text-sm font-bold text-[#17142b] disabled:opacity-50">
+            <button disabled={students.length < 2} className="rounded-full accent-paper px-4 py-2 text-sm font-bold disabled:opacity-50">
               <Glyph name="dice" className="mr-1.5 size-[1.1em]" />{t.shuffle}
             </button>
           </form>
-          <button type="button" onClick={() => setAdding((v) => !v)} aria-expanded={adding} className="rounded-full bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">+ {e.gAdd}</button>
+          <button type="button" onClick={() => setAdding((v) => !v)} aria-expanded={adding} className="rounded-full bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">+ {e.gAdd}</button>
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
         <form className="card flex flex-wrap items-center gap-2 p-4" onSubmit={async (ev) => { ev.preventDefault(); if (await post({ action: "createGroup", name })) { setName(""); setAdding(false); } }}>
           <label htmlFor="new-group" className="sr-only">{t.newGroup}</label>
           <input id="new-group" value={name} onChange={(ev) => setName(ev.target.value)} maxLength={40} placeholder={t.groupNamePh} className={`${field} min-w-0 flex-1`} required autoFocus />
-          <button className="rounded-full bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white">{t.add}</button>
+          <button className="rounded-full bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.add}</button>
           <button type="button" onClick={() => setAdding(false)} className="px-3 text-sm font-bold text-[var(--muted)]">{e.gCancel}</button>
         </form>
       )}
@@ -157,7 +157,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
                     </div>
                     <div className="text-right">
                       <p className="text-xs text-[var(--muted)]">{e.gMembers}</p>
-                      <p className="text-2xl font-extrabold leading-none text-[var(--accent-green)]">{members.length}</p>
+                      <p className="text-2xl font-extrabold leading-none text-[var(--success-text)]">{members.length}</p>
                     </div>
                   </div>
                 </Zone>

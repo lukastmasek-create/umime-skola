@@ -43,13 +43,13 @@ export function SpaceShell({
           {back && (
             <Link
               href={back.href}
-              className="space-back-link mb-2 inline-flex min-h-11 min-w-11 max-w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-bold text-[var(--accent-green)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current print:hidden"
+              className="space-back-link mb-2 inline-flex min-h-11 min-w-11 max-w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-bold text-[var(--success-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current print:hidden"
             >
               <span className="shrink-0" aria-hidden="true">←</span>
               <span className="min-w-0 break-words underline underline-offset-4">{back.label}</span>
             </Link>
           )}
-          {eyebrow && <p className="hero-in mb-2 text-xs font-bold uppercase tracking-widest text-[var(--accent-green)]">{eyebrow}</p>}
+          {eyebrow && <p className="hero-in mb-2 text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{eyebrow}</p>}
           <h1 className="hero-in neon-h1 mb-3 text-3xl leading-[1.3] sm:text-4xl" style={{ ["--d" as string]: "0.1s" }}>
             {title}
           </h1>
@@ -58,7 +58,7 @@ export function SpaceShell({
               {subtitle}
             </p>
           )}
-          {note && <p className="mb-2 text-sm font-semibold text-[var(--accent-yellow)]">{note}</p>}
+          {note && <p className="mb-2 text-sm font-semibold text-[var(--warning-text)]">{note}</p>}
           <div className="mt-8">{children}</div>
         </div>
         <SectionWave fill="#0c0a24" glow="#8ea2ff" />

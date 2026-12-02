@@ -39,7 +39,7 @@ function OptionButton({
       onClick={onClick}
       className={`btn-bouncy rounded-full px-4 py-2 text-sm font-medium transition-colors ${
         active
-          ? "bg-[var(--brand-500)] text-white"
+          ? "bg-[var(--brand-fill)] text-white"
           : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
       }`}
     >

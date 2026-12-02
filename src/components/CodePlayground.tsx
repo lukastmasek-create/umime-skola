@@ -67,14 +67,14 @@ export function CodePlayground() {
       <div className="grid lg:grid-cols-[250px_1fr]">
         {/* Šablony a zadání */}
         <aside className="flex flex-col border-b-2 border-[#35305f] bg-[#1b1838] lg:border-b-0 lg:border-r-2">
-          <div className="p-3 text-[11px] font-extrabold uppercase tracking-widest text-[#9d96bf]">Šablony a zadání</div>
+          <div className="p-3 text-xs font-extrabold uppercase tracking-widest text-[#9d96bf]">Šablony a zadání</div>
           <nav aria-label="Šablony a zadání" className="flex max-h-[260px] flex-col gap-0.5 overflow-y-auto px-2 pb-3 lg:max-h-[640px]">
             {[
               { label: "Šablony", items: TEMPLATES.filter((t) => !t.task) },
               { label: "Zadání k vyřešení", items: TEMPLATES.filter((t) => t.task) },
             ].map((g) => (
               <div key={g.label} className="mb-2">
-                <div className="px-2 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#9d96bf]">{g.label}</div>
+                <div className="px-2 py-1 text-xs font-extrabold uppercase tracking-widest text-[#9d96bf]">{g.label}</div>
                 {g.items.map((t) => {
                   const active = t.id === tpl.id;
                   const edited = (drafts[t.id] ?? t.code) !== t.code;
@@ -161,9 +161,9 @@ export function CodePlayground() {
 
             {showPreview && (
               <div className="flex min-w-0 flex-col border-t-2 border-[#35305f] bg-white xl:border-l-2 xl:border-t-0">
-                <div className="flex items-center justify-between border-b border-[#d8d2c2] bg-[#f7efe0] px-3 py-1 text-[11px] font-bold text-[#16132b]">
+                <div className="flex items-center justify-between border-b border-[#d8d2c2] bg-[#f7efe0] px-3 py-1 text-xs font-bold text-[#16132b]">
                   <span>Náhled stránky</span>
-                  <span className="font-normal text-[#5b5480]">Ctrl+S = hned</span>
+                  <span className="font-normal text-[#bbb5d8]">Ctrl+S = hned</span>
                 </div>
                 <iframe title="Živý náhled" srcDoc={preview} sandbox="allow-scripts" className="h-[460px] w-full bg-white" />
               </div>
@@ -173,7 +173,7 @@ export function CodePlayground() {
       </div>
 
       {/* Stavový řádek */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] bg-[#ffc933] px-3 py-1.5 text-xs font-bold text-[#16132b]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-paper [--paper-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
         <span>HTML</span>
         <span>{code.split("\n").length} řádků</span>
         <span className="ml-auto hidden md:inline">Enter odsadí · {"( [ {"} · uvozovky se doplní · Ctrl+/ komentář · Tab odsadí · Esc opustí editor</span>

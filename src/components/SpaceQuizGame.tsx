@@ -196,7 +196,7 @@ function UpgradeShop({
               <button
                 onClick={() => onBuy(key)}
                 disabled={!canBuy}
-                className="btn-bouncy w-full rounded-full bg-[var(--brand-500)] px-3 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-bouncy w-full rounded-full bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {maxed ? t.maxed : `${t.buy} · ${cost}`}
               </button>
@@ -809,7 +809,7 @@ export function SpaceQuizGame({
       )}
 
       {phase === "playing" && hintOut && question && (
-        <p className="rounded-xl bg-[var(--accent-yellow)] px-4 py-2 text-sm font-semibold text-[#16132b]">
+        <p className="rounded-xl accent-paper px-4 py-2 text-sm font-semibold">
           💡 {t.hintText.replace("{a}", `„${question.options[hintOut[0]]}“`).replace("{b}", `„${question.options[hintOut[1]]}“`)}
         </p>
       )}
@@ -831,7 +831,7 @@ export function SpaceQuizGame({
         )}
         {flash && (
           <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
-            <span className="pill bg-[var(--danger)] px-4 py-2 text-sm text-white">{flash}</span>
+            <span className="pill bg-[var(--danger-fill)] px-4 py-2 text-sm text-white">{flash}</span>
           </div>
         )}
         {phase === "playing" && !paused && (
@@ -1015,7 +1015,7 @@ export function SpaceQuizGame({
               aria-valuenow={Math.round(100 - (autoElapsed / autoDelay) * 100)}
             >
               <div
-                className="h-full bg-[var(--brand-500)]"
+                className="h-full bg-[var(--brand-fill)]"
                 style={{ width: `${Math.max(0, 100 - (autoElapsed / autoDelay) * 100)}%`, transition: "width 0.1s linear" }}
               />
             </div>
@@ -1053,7 +1053,7 @@ export function SpaceQuizGame({
             <ResultStars stars={completed ? starsFor(Math.max(0, asked - mistakes.length), asked) : 0} />
           )}
           {(newBest || best) && (
-            <p className={`pill self-start px-3 py-1.5 text-sm font-semibold ${newBest ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface-muted)]"}`}>
+            <p className={`pill self-start px-3 py-1.5 text-sm font-semibold ${newBest ? "accent-paper" : "bg-[var(--surface-muted)]"}`}>
               🏆 {newBest ? ui.newBest : ui.bestSoFar}
               {best && !endless ? ` · ${"⭐".repeat(best.stars) || "–"}` : ""}
               {best ? ` · ${best.score} ${t.score.toLowerCase()}` : ""}

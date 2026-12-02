@@ -140,7 +140,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
         </div>
         <div className="card p-4">
           <p className="text-xs text-[var(--muted)]">{ti.profit}</p>
-          <p className={`text-xl font-bold ${pl >= 0 ? "text-[var(--accent-green)]" : "text-[var(--danger)]"}`}>
+          <p className={`text-xl font-bold ${pl >= 0 ? "text-[var(--success-text)]" : "text-[var(--danger)]"}`}>
             {pl >= 0 ? "+" : "−"}
             {m(Math.abs(pl))}
           </p>
@@ -177,7 +177,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
             type="button"
             aria-pressed={cat === id}
             onClick={() => setCat(id)}
-            className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${cat === id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}
+            className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${cat === id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
           >
             {id === "all" ? ti.all : <><Ico e={CAT_EMOJI[id]} /> {t.assetCategories[id]}</>}
           </button>
@@ -200,7 +200,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
             <article key={a.id} className={`card flex flex-col gap-2 p-4 ${locked ? "opacity-55" : ""}`}>
               <h3 className="flex items-center justify-between font-bold">
                 <span>{t.assets[a.id]}</span>
-                <span className={`text-sm ${price >= prev ? "text-[var(--accent-green)]" : "text-[var(--danger)]"}`}>{price >= prev ? "▲" : "▼"}</span>
+                <span className={`text-sm ${price >= prev ? "text-[var(--success-text)]" : "text-[var(--danger)]"}`}>{price >= prev ? "▲" : "▼"}</span>
               </h3>
               <p className="text-sm">
                 {t.price}: <b>{m(price)}</b>
@@ -238,7 +238,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
                       type="button"
                       disabled={busy || liveCash < 1}
                       onClick={() => void act({ action: "buyAsset", id: a.id, amount: chunk }, () => t.toast.bought)}
-                      className="btn-bouncy flex-1 bg-[var(--brand-500)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
+                      className="btn-bouncy flex-1 bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
                     >
                       {fill(t.invest, { n: m(chunk) })}
                     </button>
@@ -263,7 +263,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
                       disabled={busy}
                       aria-expanded={formOpen}
                       onClick={() => (formOpen ? setOrderFor(null) : openOrder(a.id))}
-                      className="btn-bouncy bg-[var(--accent-yellow)] px-3 py-2 text-sm font-bold text-[#16132b] disabled:opacity-45"
+                      className="btn-bouncy accent-paper px-3 py-2 text-sm font-bold disabled:opacity-45"
                     >
                       {ti.orderButton}
                     </button>
@@ -281,7 +281,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
                               disabled={disabled}
                               aria-pressed={orderKind === k}
                               onClick={() => pickKind(a.id, k)}
-                              className={`rounded-full px-2.5 py-1 text-xs font-bold disabled:opacity-40 ${orderKind === k ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}
+                              className={`rounded-full px-2.5 py-1 text-xs font-bold disabled:opacity-40 ${orderKind === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
                             >
                               {ti[KIND_KEY[k]]}
                             </button>
@@ -324,7 +324,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
                                 type="button"
                                 aria-pressed={orderShare === v}
                                 onClick={() => setOrderShare(v as number)}
-                                className={`rounded-full px-2.5 py-1 text-xs font-bold ${orderShare === v ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}
+                                className={`rounded-full px-2.5 py-1 text-xs font-bold ${orderShare === v ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
                               >
                                 {label}
                               </button>
@@ -336,7 +336,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
                         type="button"
                         disabled={busy || !(Number(orderPrice) > 0)}
                         onClick={() => placeOrder(a.id)}
-                        className="btn-bouncy bg-[var(--brand-500)] px-3 py-2 font-bold text-white disabled:opacity-45"
+                        className="btn-bouncy bg-[var(--brand-fill)] px-3 py-2 font-bold text-white disabled:opacity-45"
                       >
                         {ti.orderPlace}
                       </button>
@@ -409,7 +409,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
             type="button"
             disabled={busy || clock < state.arbReadyAt || liveCash < 1}
             onClick={() => void act({ action: "arbitrage", amount: Math.min(liveCash, arbitrage.limit) }, (p) => fill(t.toast.profit, { n: m(p.gained?.profit ?? 0) }))}
-            className="btn-bouncy mt-auto bg-[var(--accent-yellow)] px-3 py-2 text-sm font-bold text-[#16132b] disabled:opacity-45"
+            className="btn-bouncy mt-auto accent-paper px-3 py-2 text-sm font-bold disabled:opacity-45"
           >
             {clock < state.arbReadyAt
               ? fill(t.arbitrageWait, { t: formatLeft(state.arbReadyAt - clock, t) })

@@ -1,5 +1,11 @@
 # Site design reference
 
+## Readability baseline (2026-12-02)
+
+Use Onest or the classic system font for functional text. The smallest UI tier is 1rem (17px at the default setting and 16px with the smaller preset). Use the shared type tiers so the larger preset also scales labels, inputs, and help text. Let translated labels wrap and avoid fixed heights on controls that can span two lines.
+
+Use light text over dark panels and dark text on white faces. Colored actions with dark labels keep a white face and an accent edge. Use separate tokens for colored text and solid fills, including custom user accents, so legibility does not depend on the selected hue. Place essential chart and diagram information in readable HTML when the graphic scales down.
+
 ## PRO tariff comparison (2026-12-01)
 
 The expandable “Porovnat tarify” in `PaymentDemo.tsx` uses scoped `.ps-comparison` styles in `pro-storefront.css`: opaque navy surfaces in both themes, readable light Onest text, stepped cyan neon edging and distinct vertical dividers between Individual, Family and School. Keep selected-column tint restrained, with a localized selected badge. Benefits use separate list items, and the table scrolls within its keyboard-focusable region on narrow screens. Preserve pricing, billing switches and selection behavior.
@@ -134,11 +140,11 @@ Cursor effects (2026-12-01). The user removed the cursor-following glow and card
 User asked for more pixel-art, wider, deeper lobby cards. `home-unified.css` (end of file) widens `.home-games` to near full width, uses 8px stepped cuts, bevelled inner edge, scanline-tinted art, Pixelify titles, hard offset drop shadows and stepped hover lift/sheen/zoom. Reduced-motion and `data-motion="off"` disable movement.
 
 ### Header buttons and menu popup (2026-12-02)
-From `xl` (1280px) Přihlásit, Registrovat and Menu are equal 9.5rem × 44px raised buttons (`chrome-pixel.css`); below that they share 44px height. The Menu popup lays its group cards out as a centered flex row (`.menu-cards`): 14rem cards from `lg`, two per row from `sm`, one below; at 1200px+ the four non-primary groups sit on one row. Its background is the tiled pixel-art coding scene `public/brand/menu-code-bg.svg` (code lines, braces, cursor blocks) under a navy shade.
+From `xl` (1280px) Přihlásit, Registrovat and Menu are equal-width raised buttons capped at 9.5rem and 11vw (`chrome-pixel.css`). They have at least a 44px hit area and grow when labels wrap. The Menu popup lays its group cards out as a centered flex row (`.menu-cards`): 14rem cards from `lg`, two per row from `sm`, one below; at 1200px+ the four non-primary groups sit on one row. Its background is the tiled pixel-art coding scene `public/brand/menu-code-bg.svg` (code lines, braces, cursor blocks) under a navy shade.
 
 Menu icon animations (2026-12-02): each group icon in the Menu popup plays its own one-shot animation (`mi-*` keyframes in `chrome-pixel.css`, picked by the `nav-ico-<kind>` class) when the popup opens, staggered per card via `--mi-d`. They do not loop or replay on hover; both motion preferences disable them.
 
-Auth role slider (2026-12-02): the Žák/Učitel/Rodič slider on `/prihlaseni` and `/registrace` (`.lg-roles`, `.lg-thumb`) shares the flat navy surface, fine border, and rounded corners of the input fields. The selected role uses the submit button’s gold gradient and dark text. On fine-pointer hover, role labels lift gently when motion is enabled.
+Auth role slider (2026-12-02): the Žák/Učitel/Rodič slider on `/prihlaseni` and `/registrace` (`.lg-roles`) shares the flat navy surface, fine border, and rounded corners of the input fields. The selected role uses dark text on white with an amber edge. On fine-pointer hover, role labels lift gently when motion is enabled.
 
 ### Course categories page (/kurzy, 2026-12-02)
 

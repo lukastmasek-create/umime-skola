@@ -65,8 +65,8 @@ export function EdxAssistant({ locale, teams, urgent }: { locale: Locale; teams:
         {msgs.map((m, i) => (
           <div key={i} className={`flex items-start gap-3 ${m.from === "me" ? "flex-row-reverse" : ""}`}>
             {m.from === "ai" && <span aria-hidden className="mt-1 size-9 shrink-0 rounded-full" style={{ background: "radial-gradient(circle at 30% 30%, #d9ccff, #6c3df0 55%, #2a1a7a)" }} />}
-            <p className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm font-semibold ${m.from === "ai" ? "bg-[var(--surface-muted)]" : "bg-[var(--brand-500)] text-white"}`}>
-              {m.text} <span className="ml-1 text-[10px] font-normal opacity-60">{m.at}</span>
+            <p className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm font-semibold ${m.from === "ai" ? "bg-[var(--surface-muted)]" : "bg-[var(--brand-fill)] text-white"}`}>
+              {m.text} <span className="ml-1 text-xs font-normal opacity-60">{m.at}</span>
             </p>
           </div>
         ))}

@@ -104,7 +104,7 @@ export function ExamRunner({ locale }: { locale: Locale }) {
             <p className="mb-2 text-sm font-bold">{t.examSubject}</p>
             <div className="flex flex-wrap gap-2">
               {SUBJECTS.map((s) => (
-                <button key={s} type="button" onClick={() => setSubject(s)} className={`btn-bouncy px-4 py-2 text-sm font-bold ${subject === s ? "bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+                <button key={s} type="button" onClick={() => setSubject(s)} className={`btn-bouncy px-4 py-2 text-sm font-bold ${subject === s ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
                   {t.subjects[s]}
                 </button>
               ))}
@@ -114,14 +114,14 @@ export function ExamRunner({ locale }: { locale: Locale }) {
             <p className="mb-2 text-sm font-bold">{t.examSize}</p>
             <div className="flex flex-wrap gap-2">
               {EXAM_SIZES.map((n) => (
-                <button key={n} type="button" onClick={() => setSize(n)} className={`btn-bouncy px-4 py-2 text-sm font-bold ${size === n ? "bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+                <button key={n} type="button" onClick={() => setSize(n)} className={`btn-bouncy px-4 py-2 text-sm font-bold ${size === n ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
                   {t.examQuestions.replace("{n}", String(n))}
                 </button>
               ))}
             </div>
           </div>
           {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
-          <button type="button" onClick={start} disabled={phase === "loading"} className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white disabled:opacity-60">
+          <button type="button" onClick={start} disabled={phase === "loading"} className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white disabled:opacity-60">
             {phase === "loading" ? t.loading : t.examStart}
           </button>
         </div>
@@ -181,7 +181,7 @@ export function ExamRunner({ locale }: { locale: Locale }) {
                     {r.chosen === null ? t.noAnswer : r.options[r.chosen]}
                   </p>
                   <p className="text-sm">
-                    <span className="font-bold text-[var(--accent-green)]">{t.correctAnswer}: </span>
+                    <span className="font-bold text-[var(--success-text)]">{t.correctAnswer}: </span>
                     {r.options[r.correctIndex]}
                   </p>
                   {r.explanation && <p className="mt-1 text-sm text-[var(--muted)]">{r.explanation}</p>}
@@ -220,7 +220,7 @@ export function ExamRunner({ locale }: { locale: Locale }) {
               key={i}
               type="button"
               onClick={() => setAnswers((a) => ({ ...a, [q.id]: a[q.id] === i ? null : i }))}
-              className={`rounded-xl border-2 border-[var(--edge)] px-4 py-3 text-left text-sm font-semibold ${answers[q.id] === i ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}
+              className={`rounded-xl border-2 border-[var(--edge)] px-4 py-3 text-left text-sm font-semibold ${answers[q.id] === i ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
             >
               {o}
             </button>
@@ -233,11 +233,11 @@ export function ExamRunner({ locale }: { locale: Locale }) {
           {t.back}
         </button>
         {index < questions.length - 1 ? (
-          <button type="button" onClick={() => setIndex((i) => i + 1)} className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white">
+          <button type="button" onClick={() => setIndex((i) => i + 1)} className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white">
             {t.next}
           </button>
         ) : (
-          <button type="button" disabled={phase === "submitting"} onClick={() => void submit(questions, answers, subject)} className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white disabled:opacity-60">
+          <button type="button" disabled={phase === "submitting"} onClick={() => void submit(questions, answers, subject)} className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white disabled:opacity-60">
             {t.examFinish}
           </button>
         )}

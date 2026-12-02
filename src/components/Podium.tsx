@@ -47,7 +47,7 @@ export function Podium({
           <span
             className={`pill max-w-[7rem] truncate px-2 py-0.5 text-xs ${
               player.id === highlightId
-                ? "bg-[var(--brand-500)] text-white"
+                ? "bg-[var(--brand-fill)] text-white"
                 : "bg-[var(--surface)] text-[var(--foreground)]"
             }`}
           >

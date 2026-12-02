@@ -234,14 +234,14 @@ export function TestRunner({
         {!submitted ? (
           <button
             onClick={submitTest}
-            className="btn-bouncy rounded-full bg-[var(--brand-500)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-600)]"
+            className="btn-bouncy rounded-full bg-[var(--brand-fill)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-600)]"
           >
             {t.check}
           </button>
         ) : (
           <button
             onClick={() => window.location.reload()}
-            className="btn-bouncy rounded-full bg-[var(--brand-500)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-600)]"
+            className="btn-bouncy rounded-full bg-[var(--brand-fill)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-600)]"
           >
             {t.newTest}
           </button>

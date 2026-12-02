@@ -101,7 +101,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
     return (
       <div className="card flex flex-col items-start gap-3 p-6">
         <p className="text-[var(--muted)]">{t.loginNeeded}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">
+        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
           {t.login}
         </Link>
       </div>
@@ -156,7 +156,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
         </div>
         <DailyRecap locale={locale} refreshKey={xp} />
         {due > questions.length && (
-          <button onClick={restart} className="btn-bouncy self-start bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">
+          <button onClick={restart} className="btn-bouncy self-start bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
             {t.again}
           </button>
         )}
@@ -270,14 +270,14 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
             <button
               onClick={check}
               disabled={isTyped ? q.answers.some((_, i) => !(typed[i] ?? "").trim()) : choice === null}
-              className="btn-bouncy bg-[var(--brand-500)] px-6 py-2.5 text-sm font-bold text-white disabled:opacity-40"
+              className="btn-bouncy bg-[var(--brand-fill)] px-6 py-2.5 text-sm font-bold text-white disabled:opacity-40"
             >
               {t.check}
             </button>
             <kbd className="rounded-md border border-[var(--border-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--muted)]">Enter</kbd>
           </div>
         ) : (
-          <button onClick={next} className="btn-bouncy bg-[var(--brand-500)] px-6 py-2.5 text-sm font-bold text-white">
+          <button onClick={next} className="btn-bouncy bg-[var(--brand-fill)] px-6 py-2.5 text-sm font-bold text-white">
             {last ? t.finish : t.next}
           </button>
         )}

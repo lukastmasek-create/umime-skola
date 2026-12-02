@@ -128,7 +128,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="lobby-panel relative z-10">
           <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
             <div>
-              <p className="reveal mb-2 text-xs font-bold uppercase tracking-widest text-[var(--accent-green)]">{a.teachers.eyebrow}</p>
+              <p className="reveal mb-2 text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{a.teachers.eyebrow}</p>
               <div className="reveal hp-head mb-4">
                 <PixelIcon kind="board" />
                 <h2 className="home-h2 text-2xl font-bold tracking-tight sm:text-3xl" style={heading}>
@@ -150,7 +150,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   {a.teachers.cta}
                 </TeacherCta>
                 <p className="text-sm text-[var(--muted)]">{a.teachers.ctaHint}</p>
-                <Link href={`/${locale}/ucitele`} className="text-sm font-bold text-[var(--accent-green)] hover:underline">
+                <Link href={`/${locale}/ucitele`} className="text-sm font-bold text-[var(--success-text)] hover:underline">
                   {audience.teachers.homeLink}
                 </Link>
               </div>
@@ -187,7 +187,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 />
               ))}
             </div>
-            <Link href={`/${locale}/ochrana-soukromi`} className="mt-4 inline-block text-sm font-bold text-[var(--accent-green)] hover:underline">
+            <Link href={`/${locale}/ochrana-soukromi`} className="mt-4 inline-block text-sm font-bold text-[var(--success-text)] hover:underline">
               {x.faq.privacy} →
             </Link>
           </div>

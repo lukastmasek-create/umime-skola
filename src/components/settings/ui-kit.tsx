@@ -26,7 +26,7 @@ export function Switch({ checked, onChange, label }: { checked: boolean; onChang
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative h-6 w-11 rounded-full transition-colors ${checked ? "bg-[var(--brand-500)]" : "bg-[var(--field-border)]"}`}
+      className={`relative h-6 w-11 rounded-full transition-colors ${checked ? "bg-[var(--brand-fill)]" : "bg-[var(--field-border)]"}`}
     >
       <span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${checked ? "translate-x-5" : ""}`} />
     </button>
@@ -45,7 +45,7 @@ export function PreviewCard({ active, onClick, label, children }: { active: bool
     >
       <div className="p-3">{children}</div>
       <div className={`flex items-center gap-2 px-3 py-2.5 text-sm font-medium ${active ? "bg-[var(--brand-50)] text-[var(--brand-600)]" : "text-[var(--foreground)]"}`}>
-        <span className={`grid h-5 w-5 place-items-center rounded-full border-2 ${active ? "border-[var(--brand-500)] bg-[var(--brand-500)] text-white" : "border-[var(--field-border)]"}`}>
+        <span className={`grid h-5 w-5 place-items-center rounded-full border-2 ${active ? "border-[var(--brand-500)] bg-[var(--brand-fill)] text-white" : "border-[var(--field-border)]"}`}>
           {active && (
             <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M2.5 6.5l2.2 2.2L9.5 3.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -98,7 +98,7 @@ export function SegmentedPills<T extends string>({ value, options, onChange }: {
           role="radio"
           aria-checked={value === o.id}
           onClick={() => onChange(o.id)}
-          className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${value === o.id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
+          className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${value === o.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
         >
           {o.label}
         </button>

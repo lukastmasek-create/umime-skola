@@ -47,7 +47,7 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
     canPlay(a) && (
       <Link
         href={`/${locale}/tymy/${teamId}/zadani/${a.id}?hrat=1`}
-        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--brand-500)] font-bold text-white hover:brightness-110 ${big ? "justify-center px-5 py-2.5 text-sm" : "px-3.5 py-2 text-xs"}`}
+        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--brand-fill)] font-bold text-white hover:brightness-110 ${big ? "justify-center px-5 py-2.5 text-sm" : "px-3.5 py-2 text-xs"}`}
       >
         <svg aria-hidden viewBox="0 0 24 24" className="size-3.5">{ICON_PLAY}</svg>
         {e.play}
@@ -87,7 +87,7 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
                       </span>
                     </span>
                     <span aria-hidden className="hidden h-1.5 w-24 shrink-0 overflow-hidden rounded-full bg-[var(--surface-muted)] ring-1 ring-[var(--border-soft)] 2xl:block">
-                      <span className="block h-full rounded-full bg-[var(--brand-500)]" style={{ width: `${Math.round(frac(a) * 100)}%` }} />
+                      <span className="block h-full rounded-full bg-[var(--brand-fill)]" style={{ width: `${Math.round(frac(a) * 100)}%` }} />
                     </span>
                     <b className="w-14 shrink-0 text-right text-sm">{value(a)}</b>
                   </button>

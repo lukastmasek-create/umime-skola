@@ -434,7 +434,7 @@ export function ScratchEditor({
     <DndContext sensors={sensors} collisionDetection={collide} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActiveLabel(null)}>
     <div className="mb-5 flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" className="flex gap-2">
+        <div role="tablist" className="flex flex-wrap gap-2">
           {(["studio", "lessons", "animator"] as const).map((v) => (
             <button
               key={v}
@@ -443,7 +443,7 @@ export function ScratchEditor({
               aria-selected={view === v}
               onClick={() => setView(v)}
               style={INK_STYLE}
-              className={`rounded-xl border-2 border-[#16132b] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5 ${view === v ? "bg-[#ffc933]" : "bg-white"}`}
+              className={`rounded-xl border-2 border-[#16132b] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5 ${view === v ? "accent-paper" : "paper-ink"}`}
             >
               {v === "studio" ? t.tabStudio : v === "lessons" ? t.tabLessons : t.tabAnimator}
             </button>
@@ -455,7 +455,7 @@ export function ScratchEditor({
           onClick={() => setCustomOpen((o) => !o)}
           aria-expanded={customOpen}
           style={INK_STYLE}
-          className="flex items-center gap-2 rounded-xl border-2 border-[#16132b] bg-[#c9a8ff] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5"
+          className="flex items-center gap-2 rounded-xl border-2 border-[#16132b] accent-paper [--paper-accent:#c9a8ff] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5"
         >
           <SlidersIcon size={18} /> {t.customize}
         </button>
@@ -465,7 +465,7 @@ export function ScratchEditor({
       {view === "studio" && customOpen && (
         <section
           aria-label={t.customizeTitle}
-          className="flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] bg-[#fffaf0] p-5 shadow-[6px_6px_0_#16132b]"
+          className="flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] paper-ink p-5 shadow-[6px_6px_0_#16132b]"
         >
           <h2 className="text-xl font-bold" style={{ ...INK_STYLE, fontFamily: "var(--font-heading)" }}>
             {t.customizeTitle}
@@ -562,7 +562,7 @@ export function ScratchEditor({
           </button>
         </div>
 
-        <div className="rounded-2xl border-[3px] border-[#16132b] bg-[#fffaf0] p-3 shadow-[6px_6px_0_#16132b]" style={{ borderRadius: SKETCH_RADIUS }}>
+        <div className="rounded-2xl border-[3px] border-[#16132b] paper-ink p-3 shadow-[6px_6px_0_#16132b]" style={{ borderRadius: SKETCH_RADIUS }}>
           <Stage snap={snap} label={t.stage} moveMs={moveMsFor(SPEEDS[prefs.speed] ?? SPEEDS[DEFAULT_SPEED])} />
         </div>
 
@@ -589,7 +589,7 @@ export function ScratchEditor({
       </section>
 
       {/* Nabídka bloků */}
-      <aside className="order-2 flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] bg-[#fffaf0] p-4 lg:order-first lg:max-h-[78vh] lg:overflow-y-auto">
+      <aside className="order-2 flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] paper-ink p-4 lg:order-first lg:max-h-[78vh] lg:overflow-y-auto">
           <SpeedSlider value={prefs.speed} onChange={(speed) => changePrefs({ speed })} t={t} />
 
           <div role="heading" aria-level={2} className="font-bold text-[#16132b]" style={INK_STYLE}>{t.palette}</div>
@@ -616,7 +616,7 @@ export function ScratchEditor({
       </section>
     </div>
     )}
-    <DragOverlay>{activeLabel ? <div className="rounded-xl border-2 border-[#16132b] bg-[#fffaf0] px-3 py-1.5 text-sm font-semibold shadow-[3px_3px_0_#16132b]">{activeLabel}</div> : null}</DragOverlay>
+    <DragOverlay>{activeLabel ? <div className="rounded-xl border-2 border-[#16132b] paper-ink px-3 py-1.5 text-sm font-semibold shadow-[3px_3px_0_#16132b]">{activeLabel}</div> : null}</DragOverlay>
     </DndContext>
     </ActiveBlockCtx.Provider>
   );
@@ -654,7 +654,7 @@ function SpeedSlider({ value, onChange, t }: { value: number; onChange: (v: numb
         {SPEEDS.map((_, i) => (
           <span
             key={i}
-            className={`h-2.5 w-2.5 rounded-full border-2 border-[#16132b] ${i === value ? "bg-[#ffc933]" : "bg-white"}`}
+            className={`h-2.5 w-2.5 rounded-full border-2 border-[#16132b] ${i === value ? "accent-paper" : "paper-ink"}`}
           />
         ))}
       </div>
@@ -679,7 +679,7 @@ function SizeChooser({ label, value, onChange, t }: { label: string; value: Size
             aria-pressed={value === s}
             onClick={() => onChange(s)}
             style={INK_STYLE}
-            className={`flex-1 rounded-xl border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${value === s ? "bg-[#ffc933]" : "bg-white"}`}
+            className={`flex-1 rounded-xl border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${value === s ? "accent-paper" : "paper-ink"}`}
           >
             {names[s]}
           </button>
@@ -697,7 +697,7 @@ function PaletteItem({ type, t, large, onPick }: { type: BlockType; t: ScratchTe
         type="button"
         onClick={onPick}
         className={`flex flex-1 items-center gap-2 rounded-xl border-2 border-[#16132b] px-3 text-left font-semibold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${large ? "py-2.5 text-base" : "py-1.5 text-sm"}`}
-        style={{ background: CAT_COLOR[SPECS[type].category], ...INK_STYLE }}
+        style={{ background: `linear-gradient(#fff calc(100% - 3px), ${CAT_COLOR[SPECS[type].category]} 0)`, ...INK_STYLE }}
       >
         <BlockIcon type={type} size={large ? 22 : 18} className="shrink-0" />
         <span className="min-w-0">{previewLabel(type, t)}</span>
@@ -728,7 +728,7 @@ function WorkspaceDrop({
   onClearAll: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-[#16132b] bg-[#fffaf0] p-3">
+    <div className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-[#16132b] paper-ink p-3">
       <div className="flex items-center justify-between gap-2">
         <div role="heading" aria-level={2} className="font-bold text-[#16132b]" style={INK_STYLE}>{t.workspace}</div>
         <button
@@ -820,7 +820,7 @@ function BlockNode({
     <div ref={setNodeRef} className={`transition ${isDragging ? "opacity-40" : ""}`}>
       <div
         className={`flex items-center gap-1 border-2 border-[#16132b] pr-1 shadow-[2px_2px_0_#16132b] transition-transform ${isHat ? "rounded-t-[26px] rounded-b-lg pl-1" : ""} ${isActive ? "scale-[1.03] ring-4 ring-[#ffc933] ring-offset-2 ring-offset-[#fffaf0]" : ""}`}
-        style={{ background: color, ...(isHat ? {} : { borderRadius: SKETCH_RADIUS }) }}
+        style={{ background: `linear-gradient(#fff calc(100% - 3px), ${color} 0)`, ...(isHat ? {} : { borderRadius: SKETCH_RADIUS }) }}
       >
         <span {...listeners} {...attributes} aria-label={t.dragBlock} className="flex cursor-grab touch-none self-stretch items-center px-1">
           <GripIcon size={14} />
@@ -992,7 +992,7 @@ function ChallengePanel({
   status: "done" | "retry" | null;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border-[3px] border-[#16132b] bg-[#fffaf0] p-3 shadow-[4px_4px_0_#16132b]">
+    <div className="flex flex-col gap-3 rounded-2xl border-[3px] border-[#16132b] paper-ink p-3 shadow-[4px_4px_0_#16132b]">
       <div className="font-bold" style={INK_STYLE}>{t.challengesTitle}</div>
       <div className="flex flex-wrap gap-2">
         {CHALLENGE_IDS.map((id) => (
@@ -1002,7 +1002,7 @@ function ChallengePanel({
             aria-pressed={selected === id}
             onClick={() => onSelect(id)}
             style={INK_STYLE}
-            className={`rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-sm font-bold transition hover:-translate-y-0.5 ${selected === id ? "bg-[#ffc933]" : "bg-white"}`}
+            className={`rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-sm font-bold transition hover:-translate-y-0.5 ${selected === id ? "accent-paper" : "paper-ink"}`}
           >
             {t.challenges[id]?.title ?? id}
           </button>

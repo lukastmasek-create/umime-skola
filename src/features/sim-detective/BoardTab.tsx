@@ -126,7 +126,7 @@ export function BoardTab({ m, progress, update }: TabProps) {
         {st && <p className="mt-0.5 leading-snug text-[var(--muted)]">{st.text}</p>}
         <div className="mt-2 grid gap-1">
           <label className="grid gap-0.5">
-            <span className="text-[11px] text-[var(--faint)]">{T.board.place}</span>
+            <span className="text-xs text-[var(--faint)]">{T.board.place}</span>
             <select className={select} value={current} onChange={(e) => place(k, e.target.value)}>
               <option value={POOL}>{T.board.noPlace}</option>
               {slots.map((s) => (
@@ -217,7 +217,7 @@ export function BoardTab({ m, progress, update }: TabProps) {
                 className={`min-h-24 rounded-xl border-2 p-3 ${dragOver === s ? "border-[var(--brand-500)] bg-[var(--brand-50)]" : "border-[var(--border-soft)]"}`}
               >
                 <h4 className="text-sm font-bold">{slotLabel(s)}</h4>
-                <p className="mb-2 text-[11px] text-[var(--faint)]">
+                <p className="mb-2 text-xs text-[var(--faint)]">
                   {s.startsWith("suspect:") ? m.suspects.find((x) => x.id === s.slice(8))?.role : T.pillars[s.slice(7) as (typeof PILLARS)[number]].desc}
                 </p>
                 {inSlot.length === 0 ? <p className="text-xs text-[var(--faint)]">{T.board.drop}</p> : <ul className="grid gap-2">{inSlot.map(renderCard)}</ul>}
@@ -254,7 +254,7 @@ export function BoardTab({ m, progress, update }: TabProps) {
                 <li key={`${l.a}|${l.b}`} className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-xs">
                   <span className="leading-snug">
                     <strong>{itemTitle(m, l.a as ItemKey)}</strong>
-                    <span className={l.kind === "contradicts" ? " text-[var(--danger)]" : " text-[var(--accent-green)]"}> {l.kind === "contradicts" ? T.board.contradicts : T.board.supports} </span>
+                    <span className={l.kind === "contradicts" ? " text-[var(--danger)]" : " text-[var(--success-text)]"}> {l.kind === "contradicts" ? T.board.contradicts : T.board.supports} </span>
                     <strong>{itemTitle(m, l.b as ItemKey)}</strong>
                   </span>
                   <button type="button" className={btnSmall} onClick={() => removeLink(l.a, l.b)} aria-label={T.board.removeLink}>

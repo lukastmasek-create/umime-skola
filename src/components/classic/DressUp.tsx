@@ -240,7 +240,7 @@ export function DressUp({ t, questions, backHref }: { t: ClassicText; questions:
           </div>
           <div className="card flex flex-col gap-4 p-5">
             {nextSlot && (
-              <p className="text-sm font-bold uppercase tracking-wide text-[var(--accent-500)]">
+              <p className="text-sm font-bold uppercase tracking-wide text-[var(--notice-text)]">
                 {d.wearing}: {ICON[nextSlot]} {d.slots[nextSlot]}
               </p>
             )}

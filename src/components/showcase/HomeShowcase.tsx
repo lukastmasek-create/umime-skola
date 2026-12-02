@@ -18,7 +18,7 @@ export function HomeShowcase({ t }: { t: HomeShowcaseText }) {
       <h2 className="mb-3 text-2xl font-bold tracking-tight text-white sm:text-3xl" style={heading}>{t.title}</h2>
       <p className="mb-10 max-w-2xl text-white/75">{t.lead}</p>
 
-      <h3 className="mb-4 text-lg font-bold text-[var(--accent-yellow)]" style={heading}>{t.groups.motion}</h3>
+      <h3 className="mb-4 text-lg font-bold text-[var(--warning-text)]" style={heading}>{t.groups.motion}</h3>
       <div className="sc-grid mb-12">
         <Ripples c={c} />
         <Particles c={c} />
@@ -32,7 +32,7 @@ export function HomeShowcase({ t }: { t: HomeShowcaseText }) {
         <Shortcuts c={c} />
       </div>
 
-      <h3 className="mb-4 text-lg font-bold text-[var(--accent-yellow)]" style={heading}>{t.groups.effects}</h3>
+      <h3 className="mb-4 text-lg font-bold text-[var(--warning-text)]" style={heading}>{t.groups.effects}</h3>
       <div className="sc-grid mb-12">
         <Folder c={c} />
         <Loader c={c} />

@@ -136,7 +136,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
   const itemClass = (active: boolean) =>
     `flex items-center gap-2 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${
       active
-        ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]"
+        ? "border-[var(--edge)] accent-paper"
         : "border-transparent text-[var(--muted)] hover:border-[var(--edge)] hover:text-[var(--foreground)]"
     }`;
 
@@ -151,6 +151,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
               id={`nav-trigger-${group.key}`}
               type="button"
               aria-expanded={open}
+              data-active={active || undefined}
               aria-controls={`nav-panel-${group.key}`}
               onClick={() => setOpenKey(open ? null : group.key)}
               onKeyDown={(event) => {
@@ -167,7 +168,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
               }}
               className={`nav-group flex items-center gap-1 whitespace-nowrap rounded-lg border-2 px-2 py-1.5 text-sm font-semibold ${
                 active || open
-                  ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]"
+                  ? "border-[var(--edge)] accent-paper"
                   : "border-transparent text-[var(--muted)] hover:border-[var(--edge)] hover:text-[var(--foreground)]"
               }`}
             >
@@ -272,7 +273,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
 
   const itemClass = (active: boolean) =>
     `flex items-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold ${
-      active ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-[var(--border-soft)] bg-[var(--surface-muted)]"
+      active ? "border-[var(--edge)] accent-paper" : "border-[var(--border-soft)] bg-[var(--surface-muted)]"
     }`;
 
   return (

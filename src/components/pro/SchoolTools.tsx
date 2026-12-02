@@ -15,7 +15,7 @@ type Tab = "gaps" | "live" | "test" | "variants" | "exit" | "cover" | "meeting" 
 const TABS: Tab[] = ["gaps", "live", "test", "variants", "exit", "cover", "meeting", "pace", "content", "dilna", "support"];
 const heading = { fontFamily: "var(--font-heading)" } as const;
 const input = "rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm";
-const primary = "btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white disabled:opacity-50";
+const primary = "btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white disabled:opacity-50";
 
 type Common = { t: ProToolsText; locale: Locale; teamId: string };
 
@@ -60,7 +60,7 @@ export function SchoolTools({ locale }: { locale: Locale }) {
       </label>
       <div className="flex flex-wrap gap-2 print:hidden" role="tablist">
         {TABS.map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${tab === k ? "bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${tab === k ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
             {k === "dilna" ? getDilnaText(locale).tab : t.sTabs[k]}
           </button>
         ))}
@@ -90,7 +90,7 @@ function QList({ items, t, key0 = 1 }: { items: Q[]; t: ProToolsText; key0?: num
           <p className="font-semibold">{q.prompt}</p>
           <p className="text-sm text-[var(--muted)]">{q.options.map((o, j) => `${String.fromCharCode(65 + j)}) ${o}`).join("   ")}</p>
           <p className="text-sm">
-            <span className="font-bold text-[var(--accent-green)]">{t.sCorrect}: </span>
+            <span className="font-bold text-[var(--success-text)]">{t.sCorrect}: </span>
             {String.fromCharCode(65 + q.correctIndex)}) {q.options[q.correctIndex]}
           </p>
         </li>
@@ -144,14 +144,14 @@ function Gaps({ t, teamId, locale }: Common) {
               <button type="button" disabled={busy === c.courseId} onClick={() => void build(c, false)} className="btn-bouncy btn-secondary px-3 py-1.5 text-sm font-bold">
                 {t.sLessonBuild}
               </button>
-              <button type="button" disabled={busy === c.courseId} onClick={() => void build(c, true)} className="btn-bouncy bg-[var(--brand-500)] px-3 py-1.5 text-sm font-bold text-white">
+              <button type="button" disabled={busy === c.courseId} onClick={() => void build(c, true)} className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white">
                 {t.sAssignClass}
               </button>
             </span>
           </li>
         ))}
       </ul>
-      {msg && <p className="text-sm font-semibold text-[var(--accent-green)]">{msg}</p>}
+      {msg && <p className="text-sm font-semibold text-[var(--success-text)]">{msg}</p>}
       {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
       {lesson && (
         <section className="card grid gap-4 p-5">
@@ -210,7 +210,7 @@ function Live({ t, teamId }: Common) {
     };
   }, [id, teamId, t]);
 
-  const tone = { done: "bg-[var(--accent-green)] text-[#16132b]", tried: "bg-[var(--accent-yellow)] text-[#16132b]", viewed: "bg-[var(--surface-muted)]", new: "bg-[var(--surface)]" };
+  const tone = { done: "accent-paper [--paper-accent:var(--accent-green)]", tried: "accent-paper", viewed: "bg-[var(--surface-muted)]", new: "bg-[var(--surface)]" };
   const stuck = data?.rows.filter((r) => r.stuck) ?? [];
   return (
     <div className="grid gap-4">
@@ -360,13 +360,13 @@ function CoursePicker({ t, onPick, picked }: { t: ProToolsText; onPick: (slug: s
     <div className="grid gap-2">
       <form onSubmit={search} className="flex gap-2">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.sVarCourse} className={`${input} min-w-0 flex-1`} />
-        <button type="submit" className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+        <button type="submit" className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
           {t.search}
         </button>
       </form>
       <div className="flex flex-wrap gap-2">
         {hits.map((c) => (
-          <button key={c.slug} type="button" onClick={() => onPick(c.slug)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${picked === c.slug ? "bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+          <button key={c.slug} type="button" onClick={() => onPick(c.slug)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${picked === c.slug ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
             {c.title}
           </button>
         ))}
@@ -402,7 +402,7 @@ function Variants({ t, teamId }: Common) {
       <button type="button" onClick={() => void make()} disabled={!slug || busy} className={`${primary} w-fit`}>
         {busy ? t.thinking : t.sVarMake}
       </button>
-      {msg && <p className="text-sm font-semibold text-[var(--accent-green)]">{msg}</p>}
+      {msg && <p className="text-sm font-semibold text-[var(--success-text)]">{msg}</p>}
       {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
     </div>
   );
@@ -592,7 +592,7 @@ function Pace({ t, teamId }: Common) {
       <button type="button" onClick={() => void apply()} className={`${primary} w-fit`}>
         {t.sPaceApply}
       </button>
-      {msg && <p className="text-sm font-semibold text-[var(--accent-green)]">{msg}</p>}
+      {msg && <p className="text-sm font-semibold text-[var(--success-text)]">{msg}</p>}
       {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
     </div>
   );
@@ -644,7 +644,7 @@ function OwnContent({ t, teamId, locale }: Common) {
       {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
       {result && (
         <section className="card grid gap-3 p-5">
-          <p className="text-sm font-semibold text-[var(--accent-green)]">{t.sContentResult.replace("{n}", String(result.count))}</p>
+          <p className="text-sm font-semibold text-[var(--success-text)]">{t.sContentResult.replace("{n}", String(result.count))}</p>
           <QList items={result.questions} t={t} />
         </section>
       )}
@@ -659,7 +659,7 @@ function Support({ t, locale }: Common) {
         {t.sSupportTitle}
       </h2>
       <p className="text-sm text-[var(--muted)]">{t.sSupportText}</p>
-      <Link href={`/${locale}/kontakt`} className="btn-bouncy btn-lg w-fit bg-[var(--brand-500)] font-bold text-white">
+      <Link href={`/${locale}/kontakt`} className="btn-bouncy btn-lg w-fit bg-[var(--brand-fill)] font-bold text-white">
         {t.sSupportCta}
       </Link>
     </section>

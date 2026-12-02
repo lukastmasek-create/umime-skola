@@ -40,9 +40,9 @@ export function Progress({ value, max, color = "var(--accent-green)", label }: {
 export function Pill({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "danger" | "warn" | "good" | "brand" }) {
   const cls = {
     plain: "bg-[var(--surface-muted)]",
-    danger: "bg-[var(--danger)] text-white",
-    warn: "bg-[var(--accent-yellow)] text-[#16132b]",
-    good: "bg-[var(--accent-green)] text-[#0d1f14]",
+    danger: "bg-[var(--danger-fill)] text-white",
+    warn: "accent-paper",
+    good: "accent-paper [--paper-accent:var(--accent-green)]",
     brand: "bg-[var(--brand-50)] text-[var(--brand-700)]",
   }[tone];
   return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ${cls}`}>{children}</span>;
@@ -209,7 +209,7 @@ export function ProgressToast({ message, durationMs = 4000, onDone, closeLabel }
     return () => clearTimeout(id);
   }, [durationMs]);
   return (
-    <div role="status" className="card relative overflow-hidden p-3 pr-10 text-sm font-semibold text-[var(--accent-green)]">
+    <div role="status" className="card relative overflow-hidden p-3 pr-10 text-sm font-semibold text-[var(--success-text)]">
       {message}
       <button type="button" onClick={onDone} aria-label={closeLabel} className="absolute right-2 top-1.5 grid size-6 place-items-center rounded-md text-[var(--muted)] hover:text-[var(--foreground)]">×</button>
       <span aria-hidden className="absolute bottom-0 left-0 h-1 bg-[var(--accent-green)]" style={{ animation: `toast-shrink ${durationMs}ms linear forwards` }} />

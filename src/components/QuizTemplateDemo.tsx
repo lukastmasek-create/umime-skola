@@ -114,7 +114,7 @@ export function QuizTemplateDemo({
           <button
             onClick={() => choice !== null && setChecked(true)}
             disabled={choice === null}
-            className="btn-bouncy w-full rounded-full bg-[var(--brand-500)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-600)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-bouncy w-full rounded-full bg-[var(--brand-fill)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-600)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {dict.templates.checkAnswer}
           </button>

@@ -82,7 +82,7 @@ export function TownStory({ locale, onClose }: { locale: Locale; onClose: () => 
     const hero = l.who === "hrdina";
     return (
       <div className="flex flex-col gap-4">
-        {reward !== null && at === 0 && <p className="pill self-start bg-[var(--accent-yellow)] px-3 py-1.5 text-sm font-bold text-[#16132b]">{t.reward.replace("{n}", String(reward))}</p>}
+        {reward !== null && at === 0 && <p className="pill self-start accent-paper px-3 py-1.5 text-sm font-bold">{t.reward.replace("{n}", String(reward))}</p>}
         <div className={`flex items-end gap-3 ${hero ? "flex-row-reverse" : ""}`}>
           <span aria-hidden className="story-portrait">
             {PORTRAIT[l.who]}
@@ -149,7 +149,7 @@ export function TownStory({ locale, onClose }: { locale: Locale; onClose: () => 
               </span>
             </div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[var(--surface)]">
-              <div className="h-full rounded-full bg-[var(--brand-500)] transition-all" style={{ width: `${Math.min(100, (p.have / p.need) * 100)}%` }} />
+              <div className="h-full rounded-full bg-[var(--brand-fill)] transition-all" style={{ width: `${Math.min(100, (p.have / p.need) * 100)}%` }} />
             </div>
           </li>
         ))}
@@ -157,7 +157,7 @@ export function TownStory({ locale, onClose }: { locale: Locale; onClose: () => 
       {!state.loggedIn ? (
         <div className="flex flex-col items-start gap-2">
           <p className="text-sm text-[var(--muted)]">{t.login}</p>
-          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
             →
           </Link>
         </div>

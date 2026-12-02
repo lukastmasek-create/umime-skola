@@ -69,7 +69,7 @@ export function ProfileCollection({
             type="button"
             onClick={() => setFilter(c.id)}
             aria-pressed={filter === c.id}
-            className={`pill px-3 py-1.5 text-xs font-bold ${filter === c.id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
+            className={`pill px-3 py-1.5 text-xs font-bold ${filter === c.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
           >
             {c.label} <span className="opacity-70">{counts[c.id]}</span>
           </button>
@@ -88,7 +88,7 @@ export function ProfileCollection({
               {entry.unlocked ? (
                 <span className="text-xs text-[var(--faint)]">{entry.current ? t.selected : t.choose}</span>
               ) : (
-                <span className="flex flex-col items-center gap-0.5 text-xs font-semibold text-[var(--accent-500)]">
+                <span className="flex flex-col items-center gap-0.5 text-xs font-semibold text-[var(--notice-text)]">
                   <span aria-hidden></span>
                   {entry.hint?.text}
                   {entry.hint?.href && <span aria-hidden>→</span>}
@@ -122,7 +122,7 @@ export function ProfileCollection({
                 aria-pressed={fav}
                 aria-label={fav ? t.removeFavorite : t.addFavorite}
                 title={fav ? t.removeFavorite : t.addFavorite}
-                className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--edge)] text-base leading-none shadow-[0_2px_0_var(--shadow-ink)] ${fav ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)] text-[var(--muted)] hover:bg-[var(--surface-muted)]"}`}
+                className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--edge)] text-base leading-none shadow-[0_2px_0_var(--shadow-ink)] ${fav ? "accent-paper" : "bg-[var(--surface)] text-[var(--muted)] hover:bg-[var(--surface-muted)]"}`}
               >
                 {fav ? "★" : "☆"}
               </button>

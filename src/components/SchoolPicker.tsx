@@ -189,12 +189,12 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
             <button
               onClick={save}
               disabled={name.trim().length < 3 || status === "saving"}
-              className="btn-bouncy bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === "saving" ? t.saving : t.save}
             </button>
             {status === "saved" && (
-              <span className="text-sm font-semibold text-[var(--accent-green)]">{t.saved}</span>
+              <span className="text-sm font-semibold text-[var(--success-text)]">{t.saved}</span>
             )}
             {status === "error" && <span className="text-sm text-[var(--danger)]">{t.error}</span>}
           </div>

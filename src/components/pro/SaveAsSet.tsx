@@ -25,7 +25,7 @@ export function SaveAsSet({ locale, title, items }: { locale: Locale; title: str
   return (
     <div className="grid gap-2">
       {count > 0 ? (
-        <p className="text-sm font-semibold text-[var(--accent-green)]">
+        <p className="text-sm font-semibold text-[var(--success-text)]">
           {t.saveSetDone.replace("{n}", String(count))}{" "}
           <Link href={`/${locale}/hrat-spolecne/sady`} className="underline">
             {t.saveSetOpen}

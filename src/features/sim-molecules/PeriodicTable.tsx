@@ -31,7 +31,7 @@ export function PeriodicTable({ onAdd, onInspect, active }: { onAdd: (el: Elemen
               active === el.symbol ? "border-[var(--edge)] ring-2 ring-[#4da3ff]" : "border-[var(--edge)]/50"
             }`}
           >
-            <span className="text-[9px] opacity-70">{el.z}</span>
+            <span className="text-xs opacity-70">{el.z}</span>
             <span className="text-sm font-extrabold">{el.symbol}</span>
           </button>
         ))}

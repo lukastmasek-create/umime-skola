@@ -188,7 +188,7 @@ export default async function LeaderboardPage({
   const chip = (active: boolean) =>
     `pill px-4 py-2 text-sm ${
       active
-        ? "bg-[var(--brand-500)] text-white"
+        ? "bg-[var(--brand-fill)] text-white"
         : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
     }`;
 
@@ -267,7 +267,7 @@ export default async function LeaderboardPage({
                   <span className="block truncate text-xs text-[var(--faint)]">{row.school}</span>
                 )}
               </span>
-              <span className="text-lg tracking-widest text-[var(--accent-yellow)]" aria-label={`${row.stars}/3`}>
+              <span className="text-lg tracking-widest text-[var(--warning-text)]" aria-label={`${row.stars}/3`}>
                 {"★".repeat(row.stars)}
               </span>
               <span className="w-16 text-right font-bold tabular-nums">{mmss(row.seconds)}</span>

@@ -151,7 +151,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           <Ico e={ICON[game]} /> {t.title}
         </h2>
         <p className="mt-1 text-sm text-[var(--muted)]">{t.loginRequired}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy mt-3 inline-block bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy mt-3 inline-block bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
           {({ cs: "Přihlásit se", en: "Log in", de: "Anmelden", ru: "Войти", uk: "Увійти", ja: "ログイン", es: "Iniciar sesión", fr: "Se connecter" } as const)[locale]}
         </Link>
       </section>
@@ -209,7 +209,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--muted)]">
         <span>{fillTokens(t.course, { n: p.q.course })}</span>
         {p.q.weak && <span className="pill bg-[var(--accent-pink)] px-2 py-0.5 text-white">{t.weakBadge}</span>}
-        {timeLeft > 0 && <span className="pill bg-[var(--accent-yellow)] px-2 py-0.5 text-[#16132b]"><Ico e="⚡" /> {t.fastBadge} · {fillTokens(t.seconds, { n: Math.ceil(timeLeft / 1000) })}</span>}
+        {timeLeft > 0 && <span className="pill accent-paper px-2 py-0.5"><Ico e="⚡" /> {t.fastBadge} · {fillTokens(t.seconds, { n: Math.ceil(timeLeft / 1000) })}</span>}
       </div>
       <p className="mb-3 text-lg font-bold">{p.q.prompt}</p>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -233,7 +233,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           type="button"
           disabled={busy || g.meta.hints < 1 || p.hidden.length > 0}
           onClick={() => void post({ action: "hint" })}
-          className="btn-bouncy bg-[var(--accent-yellow)] px-3 py-1.5 text-sm font-bold text-[#16132b] disabled:opacity-40"
+          className="btn-bouncy accent-paper px-3 py-1.5 text-sm font-bold disabled:opacity-40"
         >
           <Ico e="💡" /> {t.useHint} ({g.meta.hints})
         </button>
@@ -269,7 +269,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           dismissResult();
           if (!r.boss && !data.pending) void startQuick();
         }}
-        className="btn-bouncy mt-3 bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white"
+        className="btn-bouncy mt-3 bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white"
       >
         {r.boss && !r.boss.done ? t.next : r.boss ? "OK" : t.next}
       </button>
@@ -303,7 +303,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
             role="tab"
             aria-selected={tab === x.id}
             onClick={() => setTab(x.id)}
-            className={`rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${tab === x.id ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"}`}
+            className={`rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${tab === x.id ? "border-[var(--edge)] accent-paper" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"}`}
           >
             {x.label}
           </button>
@@ -342,7 +342,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           ) : (
             <div>
               <p className="mb-3 text-sm text-[var(--muted)]">{t.quickHint}</p>
-              <button type="button" disabled={busy || !!pending} onClick={() => void startQuick()} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-45">
+              <button type="button" disabled={busy || !!pending} onClick={() => void startQuick()} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-45">
                 <Ico e="❓" /> {t.ask}
               </button>
               <p className="mt-3 text-xs text-[var(--faint)]">{t.adaptive}</p>
@@ -372,7 +372,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                   {next && !mine && !(result?.boss) && (
                     <div className="mt-2">
                       {ready && g.started ? (
-                        <button type="button" disabled={busy || !!pending} onClick={() => void startBoss()} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45">
+                        <button type="button" disabled={busy || !!pending} onClick={() => void startBoss()} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45">
                           <Ico e="⚔" /> {t.fight}
                         </button>
                       ) : (
@@ -447,7 +447,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                         onChange?.();
                       }
                     }}
-                    className="btn-bouncy bg-[var(--brand-500)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
+                    className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
                   >
                     {data.lastWeek.claimed ? t.claimed : `${t.claim} (${fillTokens(t.tierReward, { points: data.lastWeek.reward.points, xp: data.lastWeek.reward.xp })})`}
                   </button>
@@ -479,7 +479,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                           onChange?.();
                         }
                       }}
-                      className="btn-bouncy mt-2 bg-[var(--brand-500)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
+                      className="btn-bouncy mt-2 bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
                     >
                       {p.claimed ? t.claimed : t.claim}
                     </button>
@@ -533,7 +533,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                           onChange?.();
                         }
                       }}
-                      className="btn-bouncy bg-[var(--accent-yellow)] px-3 py-1.5 text-sm font-bold text-[#16132b] disabled:opacity-45"
+                      className="btn-bouncy accent-paper px-3 py-1.5 text-sm font-bold disabled:opacity-45"
                     >
                       {t.giftSend} {amount.toLocaleString(locale)} {unit}
                     </button>
@@ -560,7 +560,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                             onChange?.();
                           }
                         }}
-                        className="btn-bouncy bg-[var(--brand-500)] px-3 py-1 text-xs font-bold text-white disabled:opacity-45"
+                        className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1 text-xs font-bold text-white disabled:opacity-45"
                       >
                         {t.claim}
                       </button>

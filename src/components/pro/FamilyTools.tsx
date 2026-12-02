@@ -80,7 +80,7 @@ export function FamilyHub({ locale }: { locale: Locale }) {
             className="flex gap-2"
           >
             <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={t.famCode} className="min-w-0 flex-1 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm" />
-            <button type="submit" disabled={!code.trim()} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
+            <button type="submit" disabled={!code.trim()} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
               {t.famJoin}
             </button>
           </form>
@@ -90,7 +90,7 @@ export function FamilyHub({ locale }: { locale: Locale }) {
             {t.famStart}
           </button>
         )}
-        {msg && <p className="text-sm font-semibold text-[var(--accent-green)]">{msg}</p>}
+        {msg && <p className="text-sm font-semibold text-[var(--success-text)]">{msg}</p>}
         {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
       </div>
     );
@@ -107,7 +107,7 @@ export function FamilyHub({ locale }: { locale: Locale }) {
           <span className="text-sm text-[var(--muted)]">{t.famSeats.replace("{n}", String(view.seatsLeft))}</span>
         </div>
         <p className="text-sm text-[var(--muted)]">{t.famInviteHint}</p>
-        <button type="button" onClick={() => void invite()} disabled={view.seatsLeft <= 0} className="btn-bouncy btn-lg w-fit bg-[var(--brand-500)] font-bold text-white disabled:opacity-50">
+        <button type="button" onClick={() => void invite()} disabled={view.seatsLeft <= 0} className="btn-bouncy btn-lg w-fit bg-[var(--brand-fill)] font-bold text-white disabled:opacity-50">
           {t.create}
         </button>
         {link && (
@@ -290,13 +290,13 @@ export function FamilyDuel({ locale }: { locale: Locale }) {
           <p className="mb-2 text-sm font-bold">{t.duelCourse}</p>
           <form onSubmit={search} className="mb-2 flex gap-2">
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.offlineSearch} className="min-w-0 flex-1 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm" />
-            <button type="submit" className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+            <button type="submit" className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
               {t.search}
             </button>
           </form>
           <div className="flex flex-wrap gap-2">
             {hits.map((c) => (
-              <button key={c.slug} type="button" onClick={() => setSlug(c.slug)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${slug === c.slug ? "bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+              <button key={c.slug} type="button" onClick={() => setSlug(c.slug)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${slug === c.slug ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
                 {c.title}
               </button>
             ))}
@@ -306,14 +306,14 @@ export function FamilyDuel({ locale }: { locale: Locale }) {
           <p className="mb-2 text-sm font-bold">{t.duelHandicap}</p>
           <div className="flex flex-wrap gap-2">
             {([1, 2, 3] as Handicap[]).map((h) => (
-              <button key={h} type="button" onClick={() => setHandicap(cleanHandicap(h))} className={`btn-bouncy px-4 py-2 text-sm font-bold ${handicap === h ? "bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+              <button key={h} type="button" onClick={() => setHandicap(cleanHandicap(h))} className={`btn-bouncy px-4 py-2 text-sm font-bold ${handicap === h ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
                 {{ 1: t.duelH1, 2: t.duelH2, 3: t.duelH3 }[h]} · {t.duelBonus.replace("{n}", String(HANDICAPS[h].childBonus))}, {t.duelSeconds.replace("{n}", String(HANDICAPS[h].parentSeconds))}
               </button>
             ))}
           </div>
         </div>
         {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
-        <button type="button" onClick={() => void start()} className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white">
+        <button type="button" onClick={() => void start()} className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white">
           {t.duelStart}
         </button>
       </div>
@@ -334,7 +334,7 @@ export function FamilyDuel({ locale }: { locale: Locale }) {
         <p className="mb-4 text-lg font-semibold">{cur.prompt}</p>
         <div className="grid gap-2">
           {cur.options.map((o, i) => {
-            const state = picked === null ? "" : i === cur.correctIndex ? "bg-[var(--accent-green)] text-[#16132b]" : i === picked ? "bg-[#ff5d73] text-white" : "";
+            const state = picked === null ? "" : i === cur.correctIndex ? "accent-paper [--paper-accent:var(--accent-green)]" : i === picked ? "bg-[#ff5d73] text-white" : "";
             return (
               <button key={i} type="button" disabled={picked !== null} onClick={() => answer(i)} className={`rounded-xl border-2 border-[var(--edge)] px-4 py-3 text-left text-sm font-semibold ${state || "bg-[var(--surface)]"}`}>
                 {o}
@@ -344,7 +344,7 @@ export function FamilyDuel({ locale }: { locale: Locale }) {
         </div>
       </div>
       {picked !== null && (
-        <button type="button" onClick={() => next(score, who, step)} className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white">
+        <button type="button" onClick={() => next(score, who, step)} className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white">
           {t.duelNextTurn}
         </button>
       )}
@@ -380,7 +380,7 @@ export function HolidayPlan({ locale }: { locale: Locale }) {
           {t.holTo}
           <input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm font-normal" />
         </label>
-        <button type="submit" className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white">
+        <button type="submit" className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white">
           {t.holMake}
         </button>
       </form>

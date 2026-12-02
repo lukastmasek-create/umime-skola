@@ -108,7 +108,7 @@ export function Preview({ item, locale, avatar, heightClass = "h-28", plain = fa
     case "title":
       return (
         <div className={`${box}${well}`}>
-          <span className="pill bg-[var(--accent-yellow)] px-4 py-1.5 text-base text-[#16132b]">{item.names[locale]}</span>
+          <span className="pill accent-paper px-4 py-1.5 text-base">{item.names[locale]}</span>
         </div>
       );
     case "banner":
@@ -353,10 +353,10 @@ export function ShopView({ locale }: { locale: Locale }) {
         <div className="relative">
           <Preview item={item} locale={locale} avatar={ready?.equipped.avatar ?? null} />
           {onSale ? (
-            <span className="pill absolute left-2 top-2 bg-[var(--danger)] px-2 py-0.5 text-[11px] text-white">-{Math.round(DEAL_DISCOUNT * 100)} %</span>
+            <span className="pill absolute left-2 top-2 bg-[var(--danger-fill)] px-2 py-0.5 text-xs text-white">-{Math.round(DEAL_DISCOUNT * 100)} %</span>
           ) : (
             item.tag && (
-              <span className="pill absolute left-2 top-2 bg-[var(--accent-500)] px-2 py-0.5 text-[11px] text-white">
+              <span className="pill absolute left-2 top-2 bg-[var(--accent-500)] px-2 py-0.5 text-xs text-white">
                 {item.tag === "new" ? t.tagNew : t.tagPopular}
               </span>
             )
@@ -382,7 +382,7 @@ export function ShopView({ locale }: { locale: Locale }) {
               type="button"
               disabled={!ready || busy !== null || missing > 0}
               onClick={() => buy(item)}
-              className="btn-bouncy bg-[var(--brand-500)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-bouncy bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
             >
               {ready && missing > 0 ? (
                 t.needPoints.replace("{n}", String(missing))
@@ -394,14 +394,14 @@ export function ShopView({ locale }: { locale: Locale }) {
             </button>
           ) : (
             <>
-              <p className="text-sm font-semibold text-[var(--accent-green)]">✓ {t.owned}</p>
+              <p className="text-sm font-semibold text-[var(--success-text)]">✓ {t.owned}</p>
               {equippable && (
                 <button
                   type="button"
                   disabled={busy !== null}
                   onClick={() => equip(item, isEquipped(item) && (item.kind === "frame" || item.kind === "banner"))}
                   className={`btn-bouncy px-3 py-2 text-sm font-bold disabled:opacity-45 ${
-                    isEquipped(item) ? "bg-[var(--surface-muted)]" : "bg-[var(--accent-yellow)] text-[#16132b]"
+                    isEquipped(item) ? "bg-[var(--surface-muted)]" : "accent-paper"
                   }`}
                 >
                   {isEquipped(item) ? (item.kind === "frame" || item.kind === "banner" ? `${t.unequip}` : `✓ ${t.equipped}`) : t.equip}
@@ -453,7 +453,7 @@ export function ShopView({ locale }: { locale: Locale }) {
         <Avatar id={over.avatar ?? ready?.equipped.avatar ?? "robot"} size={88} frame={frame && isFrameId(frame) ? frame : null} />
         <div className="rounded-lg bg-black/35 px-3 py-2 text-white">
           <p className="font-extrabold">{({ cs: "Ty", en: "You", de: "Du", ru: "Ты", uk: "Ти", ja: "あなた", es: "Tú", fr: "Toi" } as const)[locale]}</p>
-          {over.title && <span className="pill mt-1 bg-[var(--accent-yellow)] px-3 py-0.5 text-xs text-[#16132b]">{over.title}</span>}
+          {over.title && <span className="pill mt-1 accent-paper px-3 py-0.5 text-xs">{over.title}</span>}
         </div>
       </div>
     );
@@ -512,11 +512,11 @@ export function ShopView({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm text-[var(--muted)]">{t.howToEarn}</span>
           {ready ? (
-            <Link href={`/${locale}/kurzy/zakladni`} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+            <Link href={`/${locale}/kurzy/zakladni`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
               {t.learn}
             </Link>
           ) : (
-            <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+            <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
               {t.login}
             </Link>
           )}
@@ -550,13 +550,13 @@ export function ShopView({ locale }: { locale: Locale }) {
               <article key={bundle.id} className="card flex flex-col gap-3 p-4" style={{ borderColor: bundle.color }}>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-bold">{bundle.names[locale]}</h3>
-                  <span className="pill bg-[var(--accent-yellow)] px-2 py-0.5 text-[11px] text-[#16132b]">-{Math.round(BUNDLE_DISCOUNT * 100)} %</span>
+                  <span className="pill accent-paper px-2 py-0.5 text-xs">-{Math.round(BUNDLE_DISCOUNT * 100)} %</span>
                 </div>
                 <ul className="flex flex-wrap gap-1.5 text-xs">
                   {all.map((i) => (
                     <li
                       key={i.id}
-                      className={`rounded-lg border-2 px-2 py-1 ${owned.has(i.id) ? "border-[var(--accent-green)] text-[var(--accent-green)]" : "border-[var(--edge)]"}`}
+                      className={`rounded-lg border-2 px-2 py-1 ${owned.has(i.id) ? "border-[var(--accent-green)] text-[var(--success-text)]" : "border-[var(--edge)]"}`}
                     >
                       {owned.has(i.id) ? "✓ " : ""}
                       {i.names[locale]}
@@ -567,7 +567,7 @@ export function ShopView({ locale }: { locale: Locale }) {
                   type="button"
                   disabled={!ready || done || busy !== null || points < price}
                   onClick={() => buyBundle(bundle)}
-                  className="btn-bouncy mt-auto bg-[var(--brand-500)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+                  className="btn-bouncy mt-auto bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {done ? (
                     x.bundleOwned
@@ -622,7 +622,7 @@ export function ShopView({ locale }: { locale: Locale }) {
             aria-selected={tab === k}
             onClick={() => setTab(k)}
             className={`rounded-lg border-2 px-3 py-1.5 text-sm font-semibold ${
-              tab === k ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
+              tab === k ? "border-[var(--edge)] accent-paper" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
             }`}
           >
             {k === "all" ? t.tabAll : t.tabs[k]}
@@ -649,7 +649,7 @@ export function ShopView({ locale }: { locale: Locale }) {
               onClick={async () => {
                 if (await buy(previewItem)) setPreviewId(null);
               }}
-              className="btn-bouncy mt-4 w-full bg-[var(--brand-500)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-bouncy mt-4 w-full bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
             >
               {priceOf(previewItem) > points ? t.needPoints.replace("{n}", String(priceOf(previewItem) - points)) : `${priceOf(previewItem)} · ${t.buy}`}
             </button>
@@ -683,7 +683,7 @@ export function ShopView({ locale }: { locale: Locale }) {
               <button
                 type="submit"
                 disabled={busy !== null || priceOf(giftItem) > points}
-                className="btn-bouncy flex-[2] bg-[var(--brand-500)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+                className="btn-bouncy flex-[2] bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {x.giftSend.replace("{n}", String(priceOf(giftItem)))}
               </button>
@@ -717,7 +717,7 @@ export function ShopView({ locale }: { locale: Locale }) {
                         <span className="font-semibold">{historyLine(row)}</span>
                         <span className="block text-xs text-[var(--muted)]">{new Date(row.createdAt).toLocaleString(locale)}</span>
                       </span>
-                      <span className={`shrink-0 font-extrabold ${row.amount < 0 ? "text-[var(--danger)]" : "text-[var(--accent-green)]"}`}>
+                      <span className={`shrink-0 font-extrabold ${row.amount < 0 ? "text-[var(--danger)]" : "text-[var(--success-text)]"}`}>
                         {row.amount === 0 ? "" : `${row.amount > 0 ? "+" : ""}${row.amount}`}
                       </span>
                     </li>
@@ -733,7 +733,7 @@ export function ShopView({ locale }: { locale: Locale }) {
         <div
           role="status"
           className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm text-white shadow-lg ${
-            message.ok ? "bg-[var(--accent-green)] !text-[#16132b]" : "bg-[var(--danger)]"
+            message.ok ? "!accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--danger-fill)]"
           }`}
         >
           {message.text}

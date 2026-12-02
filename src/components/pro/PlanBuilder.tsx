@@ -49,7 +49,7 @@ export function PlanBuilder({ t, locale }: { t: BuilderText; locale?: string }) 
         <div role="group" className="inline-flex rounded-full border-2 border-[var(--edge)] p-1">
           {[false, true].map((y) => (
             <button key={String(y)} type="button" aria-pressed={yearly === y} onClick={() => setYearly(y)}
-              className={`rounded-full px-5 py-2 text-sm font-bold ${yearly === y ? "bg-[var(--brand-500)] text-white" : "text-[var(--muted)]"}`}>{y ? t.yearly : t.monthly}</button>
+              className={`rounded-full px-5 py-2 text-sm font-bold ${yearly === y ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)]"}`}>{y ? t.yearly : t.monthly}</button>
           ))}
         </div>
       </div>

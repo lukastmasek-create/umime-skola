@@ -58,7 +58,7 @@ export function HomeProgress({ locale, registerLabel }: { locale: Locale; regist
           <p className="truncate text-lg font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
             {account.name ?? p.anonymous}
           </p>
-          <p className="text-sm font-bold text-[var(--accent-500)]">
+          <p className="text-sm font-bold text-[var(--notice-text)]">
             {t.progressLevel} {account.level}
           </p>
         </div>
@@ -86,7 +86,7 @@ export function HomeProgress({ locale, registerLabel }: { locale: Locale; regist
       <div className="flex flex-wrap gap-2">
         <Link
           href={`/${locale}/mapa`}
-          className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white"
+          className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white"
         >
           {t.continueLearning}
         </Link>

@@ -9,7 +9,7 @@ import type { Runner } from "../runner";
 import { T } from "../text";
 import type { BaseState, GraphDef } from "../types";
 
-const M = { l: 48, r: 12, t: 28, b: 32 };
+const M = { l: 75, r: 20, t: 34, b: 50 };
 
 const tick = (v: number, step: number) => {
   const a = Math.abs(v);
@@ -58,9 +58,9 @@ export function GraphPanel({ def, runner, version }: { def: GraphDef<BaseState>;
     const [x0, x1] = data.xr, [y0, y1] = data.yr;
     const X = (x: number) => M.l + ((x - x0) / (x1 - x0)) * pw;
     const Y = (y: number) => M.t + ph - ((y - y0) / (y1 - y0)) * ph;
-    ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+    ctx.font = "16px ui-sans-serif, system-ui, sans-serif";
     // mřížka a popisky os
-    const sx = niceStep(x1 - x0, Math.max(2, Math.floor(pw / 80))), sy = niceStep(y1 - y0, Math.max(2, Math.floor(ph / 40)));
+    const sx = niceStep(x1 - x0, Math.max(2, Math.floor(pw / 98))), sy = niceStep(y1 - y0, Math.max(2, Math.floor(ph / 40)));
     ctx.strokeStyle = th.grid;
     ctx.lineWidth = 1;
     ctx.fillStyle = th.muted;
@@ -70,7 +70,7 @@ export function GraphPanel({ def, runner, version }: { def: GraphDef<BaseState>;
       ctx.moveTo(X(x), M.t);
       ctx.lineTo(X(x), M.t + ph);
       ctx.stroke();
-      ctx.fillText(tick(Math.abs(x) < sx * 1e-6 ? 0 : x, sx), X(x), M.t + ph + 14);
+      ctx.fillText(tick(Math.abs(x) < sx * 1e-6 ? 0 : x, sx), X(x), M.t + ph + 20);
     }
     ctx.textAlign = "right";
     for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + sy * 1e-6; y += sy) {

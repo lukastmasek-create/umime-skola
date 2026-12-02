@@ -131,7 +131,7 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
                   <Icon name={r.slug} fluid className="absolute left-1/2 top-[55%] h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2" />
                 </span>
                 <span className="text-xs font-extrabold leading-tight">{r.label}</span>
-                {r.sum && <span className="text-[10px] font-semibold text-[var(--muted)]">{t.done.replace("{done}", String(r.sum.done)).replace("{total}", String(r.sum.total))}</span>}
+                {r.sum && <span className="text-xs font-semibold text-[var(--muted)]">{t.done.replace("{done}", String(r.sum.done)).replace("{total}", String(r.sum.total))}</span>}
               </Link>
             </li>
           );
@@ -156,7 +156,7 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
             <p className="font-bold">
               {t[TIERS[hero.tier]]} · {hero.label}
             </p>
-            <button type="button" autoFocus onClick={dismiss} className="btn-bouncy bg-[var(--accent-yellow)] px-6 py-2 text-base font-extrabold text-[#16132b]">
+            <button type="button" autoFocus onClick={dismiss} className="btn-bouncy accent-paper px-6 py-2 text-base font-extrabold">
               {t.ok}
             </button>
           </div>

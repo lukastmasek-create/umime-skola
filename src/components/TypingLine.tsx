@@ -43,7 +43,7 @@ export function TypingLine({ prefix, words, className = "" }: { prefix: string; 
     <p className={className}>
       <span className="sr-only">{prefix} {words.join(", ")}</span>
       <span aria-hidden="true">
-        {prefix} <b className="text-[var(--accent-yellow)]">{text}</b>
+        {prefix} <b className="text-[var(--warning-text)]">{text}</b>
         <span className="sc-caret" />
       </span>
     </p>

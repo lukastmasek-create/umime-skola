@@ -1551,7 +1551,7 @@ export function TownHub({ locale }: { locale: Locale }) {
                     </span>
                   </button>
                   {h > 0 && openNpc !== f.key && (
-                    <span aria-hidden className="pointer-events-none absolute -translate-x-1/2 text-[clamp(8px,0.9cqw,13px)] leading-none" style={{ left: 0, top: `${-(0.5 + s.tz / s.o + 0.4) * ((s.o / 1.6) * FIG * 100)}cqw` }}>
+                    <span aria-hidden className="pointer-events-none absolute -translate-x-1/2 text-xs leading-none" style={{ left: 0, top: `${-(0.5 + s.tz / s.o + 0.4) * ((s.o / 1.6) * FIG * 100)}cqw` }}>
                       {"❤️".repeat(Math.min(h, 3))}
                     </span>
                   )}
@@ -1583,7 +1583,7 @@ export function TownHub({ locale }: { locale: Locale }) {
             {CLASSIC_MINI_IDS.map((id) => {
               const pos: Pt = id === "fishing" ? [HUB.voda.laguna[0], HUB.voda.laguna[1] - 0.004] : id === "harvest" ? [(HUB.npc.farmar?.[0] ?? 0.9) - 0.035, (HUB.npc.farmar?.[1] ?? 0.82) - 0.01] : [(HUB.npc.pekar?.[0] ?? 0.4) + 0.045, (HUB.npc.pekar?.[1] ?? 0.7) - 0.01];
               return (
-                <button key={id} type="button" aria-label={miniText.names[id]} title={miniText.names[id]} onClick={() => openMini(id)} className="town-collect absolute z-[52] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--edge)] bg-[var(--surface)] px-1.5 py-0.5 leading-none shadow-[0_2px_0_var(--shadow-ink)]" style={{ ...at(pos), fontSize: "clamp(16px, 2.3cqw, 30px)" }}>
+                <button key={id} type="button" aria-label={miniText.names[id]} title={miniText.names[id]} onClick={() => openMini(id)} className="town-collect absolute z-[52] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--edge)] bg-[var(--surface)] px-1.5 py-0.5 leading-none shadow-[0_2px_0_var(--shadow-ink)]" style={{ ...at(pos), fontSize: "clamp(1rem, 2.3cqw, 30px)" }}>
                   {id === "fishing" ? "🎣" : id === "harvest" ? "🥕" : "🥐"}
                 </button>
               );
@@ -1606,7 +1606,7 @@ export function TownHub({ locale }: { locale: Locale }) {
               if (!pl) return null;
               const locked = p.world && !worldOpen(p.world) && p.world !== "pirate";
               return (
-                <div key={p.id} className={`${labelCls} pointer-events-none ${hover === p.id || near === p.id ? "scale-110" : ""}`} style={{ ...at(signOf(p.id)), minWidth: `${(pl.w * K / 16) * 100}%`, padding: "0.15cqw 0.5cqw", fontSize: "clamp(9px, 0.95cqw, 15px)" }}>
+                <div key={p.id} className={`${labelCls} pointer-events-none ${hover === p.id || near === p.id ? "scale-110" : ""}`} style={{ ...at(signOf(p.id)), minWidth: `${(pl.w * K / 16) * 100}%`, padding: "0.2rem 0.45rem", fontSize: "1rem" }}>
                   {p.icon} {tt.buildings[p.id].name}
                   {locked && <span className="ml-1 opacity-80">🔒</span>}
                 </div>
@@ -1799,7 +1799,7 @@ export function TownHub({ locale }: { locale: Locale }) {
             📋 {tt.quests.title}
           </h2>
           <p className="mb-3 text-sm text-[var(--muted)]">{tt.quests.text}</p>
-          <button type="button" onClick={() => setBoard(true)} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+          <button type="button" onClick={() => setBoard(true)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
             {tt.quests.open}
           </button>
         </section>
@@ -1819,7 +1819,7 @@ export function TownHub({ locale }: { locale: Locale }) {
         </h2>
         <p className="mb-3 text-sm text-[var(--muted)]">{tt.mine.text}</p>
         <div className="flex flex-wrap gap-2">
-          <Link href={`/${locale}/stale-hry/mesto`} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+          <Link href={`/${locale}/stale-hry/mesto`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
             {tt.mine.open}
           </Link>
           <Link href={`/${locale}/uzivatelsky-obchod`} className="btn-bouncy bg-[var(--surface)] px-4 py-2 text-sm font-bold">

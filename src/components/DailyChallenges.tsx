@@ -209,11 +209,11 @@ export function DailyChallenges({
               aria-selected={section === s.id}
               onClick={() => setSection(s.id)}
               className={`btn-bouncy flex items-center gap-2 px-3 py-1.5 text-sm font-bold ${
-                section === s.id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)]"
+                section === s.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)]"
               }`}
             >
               {s.label}
-              {s.ready > 0 && <span className="rounded-full bg-[var(--accent-yellow)] px-1.5 text-xs text-[#16132b]">{s.ready}</span>}
+              {s.ready > 0 && <span className="rounded-full accent-paper px-1.5 text-xs">{s.ready}</span>}
             </button>
           ))}
         </div>
@@ -252,7 +252,7 @@ export function DailyChallenges({
       <div className="flex flex-wrap gap-2">
         <Link
           href={`/${locale}/opakovani`}
-          className={`btn-bouncy px-4 py-2 text-sm font-bold ${reviewDue > 0 ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)]"}`}
+          className={`btn-bouncy px-4 py-2 text-sm font-bold ${reviewDue > 0 ? "accent-paper" : "bg-[var(--surface)]"}`}
         >
           {fill(getReviewText(locale).reviewCta, reviewDue)}
         </Link>
@@ -285,10 +285,10 @@ export function DailyChallenges({
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{t.questNames[q.id]}</p>
                 <div className="mt-1 h-2.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-                  <div className="h-full bg-[var(--brand-500)]" style={{ width: `${(q.progress / q.target) * 100}%` }} />
+                  <div className="h-full bg-[var(--brand-fill)]" style={{ width: `${(q.progress / q.target) * 100}%` }} />
                 </div>
               </div>
-              <span className="w-14 shrink-0 text-right text-xs font-bold text-[var(--accent-500)]">{fill(t.bonus, q.bonusXp)}</span>
+              <span className="w-14 shrink-0 text-right text-xs font-bold text-[var(--notice-text)]">{fill(t.bonus, q.bonusXp)}</span>
               {claimButton(`quest:${q.id}`, q.done, q.claimed)}
             </li>
           ))}
@@ -305,10 +305,10 @@ export function DailyChallenges({
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{t.weeklyNames[w.id]}</p>
                 <div className="mt-1 h-2.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-                  <div className="h-full bg-[var(--brand-500)]" style={{ width: `${(w.progress / w.target) * 100}%` }} />
+                  <div className="h-full bg-[var(--brand-fill)]" style={{ width: `${(w.progress / w.target) * 100}%` }} />
                 </div>
               </div>
-              <span className="w-14 shrink-0 text-right text-xs font-bold text-[var(--accent-500)]">{fill(t.bonus, w.bonusXp)}</span>
+              <span className="w-14 shrink-0 text-right text-xs font-bold text-[var(--notice-text)]">{fill(t.bonus, w.bonusXp)}</span>
               {claimButton(`weekly:${w.id}:${weekKey}`, w.done, w.claimed)}
             </li>
           ))}
@@ -326,7 +326,7 @@ export function DailyChallenges({
                 
               </span>
               <span className="min-w-0 flex-1 text-sm font-semibold">
-                {fill(t.days, m.days)} <span className="text-xs text-[var(--accent-500)]">{fill(t.bonus, m.bonusXp)}</span>
+                {fill(t.days, m.days)} <span className="text-xs text-[var(--notice-text)]">{fill(t.bonus, m.bonusXp)}</span>
               </span>
               {claimButton(`milestone:${m.id}`, m.reached, m.claimed)}
             </li>
@@ -348,7 +348,7 @@ export function DailyChallenges({
                   {a.icon}
                 </span>
                 <span className="min-w-0 flex-1 text-sm font-semibold">{t.achievementNames[a.id]}</span>
-                <span className="text-xs font-bold text-[var(--accent-500)]">{fill(t.bonus, a.bonusXp)}</span>
+                <span className="text-xs font-bold text-[var(--notice-text)]">{fill(t.bonus, a.bonusXp)}</span>
                 {a.done ? (
                   claimButton(`achievement:${a.id}`, true, a.claimed)
                 ) : (
@@ -397,7 +397,7 @@ export function DailyRecap({ locale, refreshKey = 0 }: { locale: Locale; refresh
         <p className="font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
           {fill(t.streak, snap.streak.current)}
         </p>
-        {ready > 0 && <p className="text-xs font-semibold text-[var(--accent-500)]">{fill(t.recapClaimable, ready)}</p>}
+        {ready > 0 && <p className="text-xs font-semibold text-[var(--notice-text)]">{fill(t.recapClaimable, ready)}</p>}
       </div>
       <a
         href={`/${locale}${ready > 0 ? "/profil" : ""}`}

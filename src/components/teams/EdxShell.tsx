@@ -20,7 +20,7 @@ export function EdxShell({ locale, title, subtitle, children }: { locale: Locale
           </div>
           <nav className="edx-pill-nav" aria-label={title}>
             {links.map(([path, label]) => (
-              <Link key={path} href={`/${locale}/${path}`} aria-current={path === "tymy" ? "page" : undefined} className={`rounded-full px-5 py-2 text-sm font-bold ${path === "tymy" ? "bg-[var(--brand-500)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}>{label}</Link>
+              <Link key={path} href={`/${locale}/${path}`} aria-current={path === "tymy" ? "page" : undefined} className={`rounded-full px-5 py-2 text-sm font-bold ${path === "tymy" ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}>{label}</Link>
             ))}
           </nav>
         </header>

@@ -93,7 +93,7 @@
 
 .home-px .hp-gate-plate {
   position: absolute; z-index: 7; left: 50%; top: 50%; translate: -50% -40%;
-  font-family: var(--font-pixel), monospace; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap;
+  font-family: var(--font-pixel), monospace; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap;
   background: var(--hp-gold); color: #1a1833; padding: 8px 12px; pointer-events: none;
   box-shadow: 0 0 0 3px var(--hp-edge), 4px 4px 0 3px var(--hp-edge);
 }

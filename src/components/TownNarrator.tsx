@@ -110,11 +110,11 @@ export function TownNarrator({
       >
         <div className="flex shrink-0 flex-col items-center gap-1">
           <Portrait art={art} talking={!tw.done} className="h-16 w-16 sm:h-24 sm:w-24" />
-          <span className="max-w-24 text-center text-[11px] font-extrabold leading-tight">{name}</span>
+          <span className="max-w-24 text-center text-xs font-extrabold leading-tight">{name}</span>
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          {title && <span className="mb-1 self-start rounded-full bg-[var(--brand-500)] px-2.5 py-0.5 text-xs font-extrabold text-white">{title}</span>}
-          <p aria-live="polite" className="min-h-[3.2rem] flex-1 text-[clamp(14px,1.6cqw,20px)] font-bold leading-snug">
+          {title && <span className="mb-1 self-start rounded-full bg-[var(--brand-fill)] px-2.5 py-0.5 text-xs font-extrabold text-white">{title}</span>}
+          <p aria-live="polite" className="min-h-[3.2rem] flex-1 text-[clamp(1rem,1.6cqw,20px)] font-bold leading-snug">
             {tw.text}
             {!tw.done && <span className="town-caret" aria-hidden />}
           </p>

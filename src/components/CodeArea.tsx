@@ -4,10 +4,10 @@ import type { FormEvent, KeyboardEvent, RefObject } from "react";
 import type { Suggest } from "@/components/useCodeKeys";
 
 const KIND: Record<Suggest["items"][number]["kind"], { label: string; cls: string }> = {
-  tag: { label: "tag", cls: "bg-[#ff8a6b] text-[#16132b]" },
-  attr: { label: "atr", cls: "bg-[#8fd0ff] text-[#16132b]" },
-  css: { label: "css", cls: "bg-[#7ee0b0] text-[#16132b]" },
-  js: { label: "js", cls: "bg-[#ffc933] text-[#16132b]" },
+  tag: { label: "tag", cls: "accent-paper [--paper-accent:#ff8a6b]" },
+  attr: { label: "atr", cls: "accent-paper [--paper-accent:#8fd0ff]" },
+  css: { label: "css", cls: "accent-paper [--paper-accent:#7ee0b0]" },
+  js: { label: "js", cls: "accent-paper [--paper-accent:#ffc933]" },
 };
 
 // Textové pole kódu s čísly řádků a našeptávacím seznamem u kurzoru.
@@ -44,7 +44,7 @@ export function CodeArea({
         {!wrap && (
           <div
             aria-hidden
-            className="sticky left-0 z-[2] shrink-0 select-none border-r-2 border-[#1d1a3a] bg-[#0f0d24] py-3 pl-3 pr-3 text-right font-mono text-[13px] leading-6 text-[#5b5480] sm:text-sm"
+            className="sticky left-0 z-[2] shrink-0 select-none border-r-2 border-[#1d1a3a] bg-[#0f0d24] py-3 pl-3 pr-3 text-right font-mono text-xs leading-6 text-[#bbb5d8] sm:text-sm"
           >
             {lines.map((_, i) => (
               <div key={i}>{i + 1}</div>
@@ -66,7 +66,7 @@ export function CodeArea({
           aria-label={label}
           aria-autocomplete="list"
           style={wrap ? undefined : { minWidth: `${longest + 8}ch` }}
-          className={`block min-w-0 flex-1 resize-none bg-transparent px-4 py-3 font-mono text-[13px] leading-6 text-[#f6f1e4] caret-[#ffc933] outline-none sm:text-sm ${
+          className={`block min-w-0 flex-1 resize-none bg-transparent px-4 py-3 font-mono text-xs leading-6 text-[#f6f1e4] caret-[#ffc933] outline-none sm:text-sm ${
             wrap ? "w-full whitespace-pre-wrap break-words" : "overflow-hidden whitespace-pre"
           }`}
         />
@@ -94,11 +94,11 @@ export function CodeArea({
                   active ? "bg-[#2c2a52] text-white" : "text-[#cfc8e4] hover:bg-[#25215a]"
                 }`}
               >
-                <span className={`rounded px-1 font-sans text-[10px] font-extrabold uppercase ${KIND[it.kind].cls}`}>
+                <span className={`rounded px-1 font-sans text-xs font-extrabold uppercase ${KIND[it.kind].cls}`}>
                   {KIND[it.kind].label}
                 </span>
                 <span className="font-mono">{it.label}</span>
-                <span className="ml-auto truncate pl-2 font-sans text-[11px] text-[#7d76a3]">{it.detail}</span>
+                <span className="ml-auto truncate pl-2 font-sans text-xs text-[#bbb5d8]">{it.detail}</span>
               </li>
             );
           })}

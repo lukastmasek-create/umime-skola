@@ -70,7 +70,7 @@ function ChatBubble({ role, children }: { role: Msg["role"]; children: React.Rea
   return (
     <div className={`flex items-end gap-2 ${mine ? "justify-end" : "justify-start"}`}>
       {!mine && <ExaminerAvatar />}
-      <div className={`relative max-w-[82%] whitespace-pre-wrap rounded-[1.25rem] px-4 py-3 text-[0.95rem] leading-relaxed sm:max-w-[72%] ${mine ? "rounded-br-md font-semibold text-[#16132b]" : "rounded-bl-md text-[#f2fbff]"}`}
+      <div className={`relative max-w-[82%] whitespace-pre-wrap rounded-[1.25rem] px-4 py-3 text-xs leading-relaxed sm:max-w-[72%] ${mine ? "rounded-br-md font-semibold text-[#16132b]" : "rounded-bl-md text-[#f2fbff]"}`}
         style={
           mine
             ? { background: "linear-gradient(90deg, #ffd24d, #ff8fd0)", boxShadow: "0 4px 0 rgba(8,5,30,0.55), 0 0 1.6em rgba(255,143,208,0.25)" }
@@ -237,7 +237,7 @@ export function OralExam({ locale }: { locale: Locale }) {
           <p className="gradient-text w-fit rounded-xl px-3 text-4xl font-extrabold tabular-nums">{verdict.score}/10</p>
           {verdict.right.length > 0 && (
             <div>
-              <p className="text-sm font-bold text-[var(--accent-green)]">{t.oralRight}</p>
+              <p className="text-sm font-bold text-[var(--success-text)]">{t.oralRight}</p>
               <ul className="list-disc pl-5 text-sm text-[#e6e2f5]">{verdict.right.map((x, i) => <li key={i}>{x}</li>)}</ul>
             </div>
           )}

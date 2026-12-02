@@ -53,7 +53,7 @@ export function EconomyNews({ locale }: { locale: Locale }) {
   return (
     <div className="mt-6 flex flex-col gap-4">
       {overtaken && (
-        <div role="status" className="border-2 border-[var(--edge)] bg-[var(--accent-yellow)] px-4 py-3 text-[#16132b]">
+        <div role="status" className="border-2 border-[var(--edge)] accent-paper px-4 py-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold">
             <span>{t.overtookYou.replace("{actor}", overtaken.actorName)}</span>
             <Link href={`/${locale}/stale-hry/ekonomika`} className="underline">

@@ -29,7 +29,7 @@ export function ShopTabs({ panels }: { panels: Record<TabId, ReactNode> }) {
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
             className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-              tab === t.id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--brand-50)] text-[var(--brand-700)] hover:bg-[var(--brand-100,var(--brand-50))]"
+              tab === t.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--brand-50)] text-[var(--brand-700)] hover:bg-[var(--brand-100,var(--brand-50))]"
             }`}
           >
             {t.label}
@@ -51,7 +51,7 @@ export function ProCard() {
   ];
   return (
     <div className="card relative mb-10 p-6">
-      <span className="pill absolute -top-3 left-6 bg-[var(--brand-500)] px-3 py-1 text-white">PRO</span>
+      <span className="pill absolute -top-3 left-6 bg-[var(--brand-fill)] px-3 py-1 text-white">PRO</span>
       <h2 className="mb-1 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         UčímePRO
       </h2>
@@ -74,7 +74,7 @@ export function ProCard() {
           ))}
         </tbody>
       </table>
-      <button disabled className="w-full cursor-not-allowed rounded-full bg-[var(--brand-500)] px-4 py-2 text-sm font-semibold text-white opacity-60">
+      <button disabled className="w-full cursor-not-allowed rounded-full bg-[var(--brand-fill)] px-4 py-2 text-sm font-semibold text-white opacity-60">
         Brzy dostupné
       </button>
     </div>
@@ -140,7 +140,7 @@ export function MaterialShop({ locale, loggedIn }: { locale: Locale; loggedIn: b
             <button
               onClick={() => buy(m.id)}
               disabled={!loggedIn || busy || view?.buyLeft === 0}
-              className="btn-bouncy mt-2 w-full rounded-full bg-[var(--brand-500)] px-3 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-bouncy mt-2 w-full rounded-full bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               Koupit za {BUY_PRICE[m.rarity]}
             </button>
@@ -223,7 +223,7 @@ export function LimitedShop({ locale, loggedIn }: { locale: Locale; loggedIn: bo
                 <button
                   onClick={() => buy(item.id)}
                   disabled={!loggedIn || busy || soldOut}
-                  className="btn-bouncy mt-2 rounded-full bg-[var(--brand-500)] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="btn-bouncy mt-2 rounded-full bg-[var(--brand-fill)] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {soldOut ? "Vyprodáno" : `Koupit za ${item.price} bodů`}
                 </button>

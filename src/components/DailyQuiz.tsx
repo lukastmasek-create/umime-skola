@@ -205,7 +205,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
       ) : (
         <ol className="flex flex-col gap-1.5">
           {rows.map((r, i) => (
-            <li key={`${r.name}-${i}`} className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold ${r.you ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface-muted)]"}`}>
+            <li key={`${r.name}-${i}`} className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold ${r.you ? "accent-paper" : "bg-[var(--surface-muted)]"}`}>
               <span className="w-6 text-center font-extrabold">{i + 1}</span>
               <span className="min-w-0 flex-1 truncate">
                 {r.name}
@@ -216,7 +216,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
               </span>
               <span className="tabular-nums">{r.score}/10</span>
               <span className="w-16 text-right font-extrabold tabular-nums">
-                {r.points} <span className="text-[10px] font-semibold opacity-70">{t.pointsShort}</span>
+                {r.points} <span className="text-xs font-semibold opacity-70">{t.pointsShort}</span>
               </span>
               <span className="w-14 text-right tabular-nums text-xs opacity-70">{formatTime(r.seconds)}</span>
             </li>
@@ -261,7 +261,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
           </span>
           <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">{t.bestStreak.replace("{n}", String(r.bestStreak))}</span>
           <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-bold">{t.points.replace("{n}", String(r.points))}</span>
-          {showGain && r.xp > 0 && <span className="pill bg-[var(--accent-yellow)] px-3 py-1.5 text-sm font-bold text-[#16132b]">{t.gained.replace("{n}", String(r.xp))}</span>}
+          {showGain && r.xp > 0 && <span className="pill accent-paper px-3 py-1.5 text-sm font-bold">{t.gained.replace("{n}", String(r.xp))}</span>}
         </div>
         {r.flawless && <p className="text-sm font-bold">🌟 {t.flawless}</p>}
         <p className="text-sm text-[var(--muted)]">{t.tomorrow.replace("{t}", left)}</p>
@@ -281,7 +281,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
       <div className="flex flex-col gap-4">
         <div className="card flex flex-col items-start gap-3 p-6">
           <p className="text-[var(--muted)]">{t.guest}</p>
-          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">
+          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
             {t.login}
           </Link>
         </div>
@@ -309,7 +309,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSubject(s.value)}
-                    className={`pill px-3 py-1.5 text-sm font-semibold transition ${active ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)] hover:-translate-y-0.5"}`}
+                    className={`pill px-3 py-1.5 text-sm font-semibold transition ${active ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] hover:-translate-y-0.5"}`}
                   >
                     <Icon name={s.slug} size={22} className="mr-1.5 align-middle" />{subjectName(s.value)}
                   </button>
@@ -330,7 +330,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
                   aria-pressed={difficulty === n}
                   aria-label={`${n} – ${t.levels[n - 1]}`}
                   onClick={() => setDifficulty(n)}
-                  className={`pill min-w-14 px-3 py-1.5 text-sm font-bold transition ${difficulty === n ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface-muted)] hover:-translate-y-0.5"}`}
+                  className={`pill min-w-14 px-3 py-1.5 text-sm font-bold transition ${difficulty === n ? "accent-paper" : "bg-[var(--surface-muted)] hover:-translate-y-0.5"}`}
                 >
                   {n} ★
                 </button>
@@ -381,7 +381,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         <span>{t.question.replace("{a}", String(index + 1)).replace("{b}", String(total))}</span>
         <span className="flex flex-wrap items-center gap-2">
           <span className="pill bg-[var(--surface-muted)] px-2.5 py-1 tabular-nums">✅ {t.scoreNow.replace("{n}", String(score))}</span>
-          {streak >= 2 && <span className="pill bg-[var(--accent-yellow)] px-2.5 py-1 text-[#16132b]">{t.streak.replace("{n}", String(streak))}</span>}
+          {streak >= 2 && <span className="pill accent-paper px-2.5 py-1">{t.streak.replace("{n}", String(streak))}</span>}
           <span className="pill bg-[var(--surface-muted)] px-2.5 py-1 tabular-nums">
             {points} {t.pointsShort}
           </span>
@@ -389,7 +389,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         </span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]" aria-hidden>
-        <div className="h-full rounded-full bg-[var(--brand-500)] transition-[width]" style={{ width: `${((index + (fb ? 1 : 0)) / total) * 100}%` }} />
+        <div className="h-full rounded-full bg-[var(--brand-fill)] transition-[width]" style={{ width: `${((index + (fb ? 1 : 0)) / total) * 100}%` }} />
       </div>
       {timedRun && (
         <div className="flex items-center gap-2" aria-label={t.timedLabel}>

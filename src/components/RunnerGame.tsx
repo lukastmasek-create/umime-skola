@@ -2014,7 +2014,7 @@ export function RunnerGame({
               role="status"
               aria-live="polite"
               className={`pointer-events-none absolute left-1/2 top-[6.5rem] z-10 -translate-x-1/2 sm:top-28 rounded-2xl px-4 py-2 text-center text-lg font-extrabold text-white shadow-lg ${
-                feedback.good ? "bg-[var(--accent-green)]" : "bg-[var(--danger)]"
+                feedback.good ? "bg-[var(--accent-green)]" : "bg-[var(--danger-fill)]"
               }`}
             >
               {feedback.text}
@@ -2058,7 +2058,7 @@ export function RunnerGame({
                         isRight
                           ? "border-[var(--accent-green)] bg-[var(--accent-green)]/15"
                           : isWrong
-                            ? "border-[var(--danger)] bg-[var(--danger)]/10"
+                            ? "border-[var(--danger)] bg-[var(--danger-fill)]/10"
                             : "border-[#e0dccf] bg-white text-[#16132b] hover:border-[#3248f0]"
                       }`}
                     >

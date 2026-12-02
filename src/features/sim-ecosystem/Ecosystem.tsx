@@ -99,7 +99,7 @@ function Slider(props: {
 const card = "rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4 sm:p-5";
 const btn =
   "inline-flex min-h-11 items-center justify-center rounded-xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] px-4 py-2 text-sm font-bold hover:bg-[var(--brand-50)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-500)] disabled:opacity-50";
-const btnPrimary = `${btn} !bg-[var(--brand-500)] !text-white hover:!bg-[var(--brand-600)]`;
+const btnPrimary = `${btn} !bg-[var(--brand-fill)] !text-white hover:!bg-[var(--brand-600)]`;
 
 export default function Ecosystem() {
   const reduced = useReducedMotion();

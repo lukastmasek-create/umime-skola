@@ -61,7 +61,7 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
 
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
         <header className="mb-12 max-w-2xl">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--accent-green)]">{t.nav}</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{t.nav}</p>
           <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl" style={heading}>
             {t.title}
           </h1>
@@ -104,7 +104,7 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
         </div>
 
         <div className="mt-10">
-          <Link href={`/${locale}/ucitele`} className="font-semibold text-[var(--accent-green)] hover:underline">
+          <Link href={`/${locale}/ucitele`} className="font-semibold text-[var(--success-text)] hover:underline">
             {t.teachersLink}
           </Link>
         </div>

@@ -233,7 +233,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
         {header}
         <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[var(--muted)]">{t.loginRequired}</p>
-          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">
+          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
             {t.login}
           </Link>
         </div>
@@ -263,7 +263,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
   const stockValue = stockEntries.reduce((s, [id, q]) => s + itemPrice(id) * q, 0);
 
   const badge = (n: number) =>
-    n > 0 ? <span className="ml-1.5 rounded-full bg-[var(--accent-500)] px-1.5 py-0.5 text-[11px] font-bold text-white">{n}</span> : null;
+    n > 0 ? <span className="ml-1.5 rounded-full bg-[var(--accent-500)] px-1.5 py-0.5 text-xs font-bold text-white">{n}</span> : null;
 
   const tabs: { id: Tab; label: string; n: number }[] = [
     { id: "field", label: t.tabs.field, n: ripeCount },
@@ -304,7 +304,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
         </div>
         <EventPill event={view.data.event} locale={locale} />
         {learningBonus > 0 && (
-          <span className="pill flex-wrap gap-x-2 bg-[var(--accent-yellow)] px-3 py-1 text-sm text-[#16132b]" title={t.speedHint}>
+          <span className="pill flex-wrap gap-x-2 accent-paper px-3 py-1 text-sm" title={t.speedHint}>
             <span><Ico e="⚡" /> {fill(t.speedBonus, { n: Math.round(learningBonus * 100) })}</span>
             {bonuses && (
               <span className="text-xs font-medium opacity-80">
@@ -331,7 +331,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             aria-selected={tab === x.id}
             onClick={() => setTab(x.id)}
             className={`rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${
-              tab === x.id ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
+              tab === x.id ? "border-[var(--edge)] accent-paper" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
             }`}
           >
             {x.label}
@@ -358,7 +358,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   aria-pressed={active}
                   onClick={() => setSeed(c.id)}
                   className={`flex items-center gap-2 rounded-xl border-2 p-2 text-left text-xs ${
-                    active ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-[var(--edge)]/40 bg-[var(--surface)]"
+                    active ? "border-[var(--edge)] accent-paper" : "border-[var(--edge)]/40 bg-[var(--surface)]"
                   } ${locked ? "opacity-45" : "hover:border-[var(--edge)]"}`}
                 >
                   <Sprite src={`/farm/icons/${c.id}.webp`} name={c.id} className="h-10 w-10 shrink-0" />
@@ -378,7 +378,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
               type="button"
               disabled={ripeCount === 0}
               onClick={() => act({ action: "harvestAll" }, (s, n, b) => harvestAll(s, n, b), (g) => fill(t.toast.harvested, { n: g.items ?? 0 }))}
-              className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+              className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
             >
               <Ico e="🧺" /> {t.harvestAll} {ripeCount > 0 && `(${ripeCount})`}
             </button>
@@ -418,7 +418,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       name={plot ? plot.crop : "wheat"}
                       className={`h-full w-full ${ripe ? "farm-ripe" : ""}`}
                     />
-                    <span className="absolute inset-x-0 bottom-0 bg-black/45 px-1 py-0.5 text-center text-[11px] font-bold text-white">
+                    <span className="absolute inset-x-0 bottom-0 bg-black/45 px-1 py-0.5 text-center text-xs font-bold text-white">
                       <EmojiText text={!plot ? t.emptyPlot : ripe ? `✓ ${t.ripe}` : formatLeft(left, t)} />
                     </span>
                   </button>
@@ -464,7 +464,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
               type="button"
               disabled={readyAnimals === 0}
               onClick={() => act({ action: "collectAll" }, (s, n, b) => collectAll(s, n, b), (g) => fill(t.toast.collected, { n: g.items ?? 0 }))}
-              className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+              className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
             >
               <Ico e="🧺" /> {t.collectAll}
             </button>
@@ -505,7 +505,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       <button
                         type="button"
                         onClick={() => act({ action: "collect", animal: a.id }, (s, n, b) => collect(s, a.id, n, b), (g) => fill(t.toast.collected, { n: g.items ?? 0 }))}
-                        className="btn-bouncy flex-1 bg-[var(--accent-yellow)] px-3 py-2 text-sm font-bold text-[#16132b]"
+                        className="btn-bouncy flex-1 accent-paper px-3 py-2 text-sm font-bold"
                       >
                         {fill(t.collect, { n: ready })}
                       </button>
@@ -534,14 +534,14 @@ export function FarmGame({ locale }: { locale: Locale }) {
               <span className="text-[var(--muted)]">{state.siloUpgrades} / {MAX_SILO_UPGRADES}</span>
             </div>
             <div className="h-3.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-              <div className={`h-full transition-all ${used >= capacity ? "bg-[var(--danger)]" : "bg-[var(--accent-green)]"}`} style={{ width: `${Math.min(100, (used / capacity) * 100)}%` }} />
+              <div className={`h-full transition-all ${used >= capacity ? "bg-[var(--danger-fill)]" : "bg-[var(--accent-green)]"}`} style={{ width: `${Math.min(100, (used / capacity) * 100)}%` }} />
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 disabled={stockEntries.length === 0}
                 onClick={() => act({ action: "sell", item: "all" }, (s) => sell(s, "all"), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
-                className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+                className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
               >
                 <Ico e="💰" /> {fill(t.sellAll, { n: stockValue })}
               </button>
@@ -571,7 +571,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     onClick={() => act({ action: "sell", item: id }, (s) => sell(s, id), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
-                    className="btn-bouncy shrink-0 bg-[var(--accent-yellow)] px-3 py-1.5 text-xs font-bold text-[#16132b]"
+                    className="btn-bouncy shrink-0 accent-paper px-3 py-1.5 text-xs font-bold"
                   >
                     <EmojiText text={fill(t.sell, { n: `🪙 ${itemPrice(id) * qty}` })} />
                   </button>
@@ -601,7 +601,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                         <li key={i.item} className="flex items-center gap-2">
                           <Sprite src={`/farm/icons/${i.item}.webp`} name={i.item} className="h-10 w-10 shrink-0" />
                           <span className="flex-1 font-semibold">{itemName(i.item)}</span>
-                          <span className={`pill px-2 py-0.5 text-xs ${have >= i.qty ? "bg-[var(--accent-green)] text-[#16132b]" : "bg-[var(--surface-muted)]"}`}>
+                          <span className={`pill px-2 py-0.5 text-xs ${have >= i.qty ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--surface-muted)]"}`}>
                             {have}/{i.qty}
                           </span>
                         </li>
@@ -615,7 +615,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                     type="button"
                     disabled={!ok}
                     onClick={() => act({ action: "deliver", order: o.id }, undefined, (g) => fill(t.toast.delivered, { n: g.coins ?? o.coins }))}
-                    className="btn-bouncy mt-auto bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+                    className="btn-bouncy mt-auto bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
                   >
                     <Ico e="📦" /> {t.deliver}
                   </button>
@@ -632,7 +632,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
         <div
           role="status"
           className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm shadow-lg ${
-            toast.ok ? "bg-[var(--accent-green)] text-[#16132b]" : "bg-[var(--danger)] text-white"
+            toast.ok ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"
           }`}
         >
           {toast.text}

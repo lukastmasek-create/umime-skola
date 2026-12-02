@@ -121,13 +121,13 @@
   border: 1px solid #7a7197;
   background: #1b1735;
   color: #f2eaff;
-  font-size: .76rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 
 .eyebrow {
   color: #ded4f9;
-  font-size: .8rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 
@@ -143,7 +143,7 @@
 .journey .nextSubject {
   margin-top: .22rem;
   color: #e0d5f1;
-  font-size: .85rem;
+  font-size: 1rem;
 }
 
 .continue {
@@ -254,7 +254,7 @@
   margin: .25rem 0 0;
   padding: 0;
   color: var(--map-muted);
-  font-size: .8rem;
+  font-size: 1rem;
   font-weight: 700;
   list-style: none;
 }
@@ -321,7 +321,7 @@
   border: 1px solid #686183;
   border-radius: .3rem;
   background: #17142c;
-  font-size: .8rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 
@@ -346,7 +346,7 @@
 .gradeLabel {
   margin: 0 0 .5rem;
   color: var(--region);
-  font-size: .8rem;
+  font-size: 1rem;
   font-weight: 850;
 }
 
@@ -430,8 +430,8 @@
   overflow-wrap: anywhere;
 }
 
-.checkpointInfo strong { font-size: .92rem; }
-.checkpointInfo small { color: var(--map-muted); font-size: .75rem; }
+.checkpointInfo strong { font-size: 1rem; }
+.checkpointInfo small { color: var(--map-muted); font-size: 1rem; }
 .arrow { padding: .35rem; color: var(--region); }
 
 .continue:focus-visible,

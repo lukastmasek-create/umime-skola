@@ -99,7 +99,7 @@ export function TeamsHome({ locale }: { locale: Locale }) {
     return (
       <div className="card flex flex-col items-start gap-3 p-6">
         <p className="text-[var(--muted)]">{t.loginNeeded}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">{t.login}</Link>
+        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">{t.login}</Link>
       </div>
     );
 
@@ -157,7 +157,7 @@ export function TeamsHome({ locale }: { locale: Locale }) {
             {teams?.map((tm) => {
               // Barva karty podle naléhavosti (jako priorita v rozvrhu): fialová = po termínu, limetková = brzy končí.
               const tone = tm.overdue > 0 ? "high" : tm.soon > 0 ? "low" : "plain";
-              const toneCls = { high: "!bg-[var(--brand-500)] text-white [--foreground:#fff] [--muted:#e4d8ff]", low: "!bg-[var(--accent-yellow)] text-[#17142b] [--foreground:#17142b] [--muted:#44501a]", plain: "" }[tone];
+              const toneCls = { high: "!bg-[var(--brand-fill)] text-white [--foreground:#fff] [--muted:#e4d8ff]", low: "!accent-paper", plain: "" }[tone];
               return (
                 <li key={tm.id}>
                   <Link href={`/${locale}/tymy/${tm.id}`} className={`card flex h-full items-start gap-3 p-4 hover:-translate-y-0.5 ${toneCls}`}>
@@ -194,13 +194,13 @@ export function TeamsHome({ locale }: { locale: Locale }) {
               <input type="checkbox" checked={teacher} onChange={(e) => setTeacher(e.target.checked)} className="size-4" />
               {t.iAmTeacher}
             </label>
-            <button className="btn-bouncy self-start bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white">{t.create}</button>
+            <button className="btn-bouncy self-start bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.create}</button>
           </form>
           <form className="card flex flex-col gap-3 p-5" onSubmit={(e) => { e.preventDefault(); void act({ action: "join", code }); }}>
             <h2 className="text-lg font-extrabold">{t.joinTitle}</h2>
             <p className="text-sm text-[var(--muted)]">{t.joinHint}</p>
             <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} placeholder={t.codePh} aria-label={t.codePh} className="rounded-xl border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-2 text-sm uppercase tracking-widest" />
-            <button className="btn-bouncy self-start bg-[var(--accent-yellow)] px-5 py-2 text-sm font-bold text-[#17142b]">{t.join}</button>
+            <button className="btn-bouncy self-start accent-paper px-5 py-2 text-sm font-bold">{t.join}</button>
           </form>
         </div>
       </div>

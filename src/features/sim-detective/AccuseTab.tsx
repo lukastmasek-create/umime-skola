@@ -37,7 +37,7 @@ export function AccuseTab({ m, progress, update }: TabProps) {
       <section className={card} aria-live="polite">
         <h3 className="text-xl font-bold">
           {T.accuse.resultTitle}: {g.title}
-          <span className="ml-3 text-base text-[var(--accent-yellow)]" aria-label={T.stars(v.stars)}>
+          <span className="ml-3 text-base text-[var(--warning-text)]" aria-label={T.stars(v.stars)}>
             <span aria-hidden>{"★".repeat(v.stars)}{"☆".repeat(3 - v.stars)}</span>
           </span>
         </h3>

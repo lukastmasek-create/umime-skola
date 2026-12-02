@@ -215,14 +215,14 @@ export function PuzzleModal({
           <button
             onClick={check}
             disabled={!canCheck}
-            className="btn-bouncy bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {ui.check}
           </button>
           <button
             onClick={onHint}
             disabled={hintsShown >= 3}
-            className="btn-bouncy bg-[var(--accent-yellow)] px-4 py-2 text-sm font-bold text-[#16132b] disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
           >
             {hintsShown === 0 ? ui.hint : hintsShown >= 3 ? ui.noMoreHints : ui.hintNext}
           </button>

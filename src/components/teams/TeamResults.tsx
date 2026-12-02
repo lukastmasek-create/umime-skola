@@ -138,7 +138,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
     { key: "missing", v: split.missing, c: "var(--danger)", label: e.rMissing },
   ];
   const donutTotal = donut.reduce((n, d) => n + d.v, 0);
-  const chip = { ok: "bg-[color-mix(in_srgb,var(--accent-green)_18%,transparent)] text-[var(--accent-green)]", mid: "bg-[color-mix(in_srgb,var(--accent-yellow)_22%,transparent)] text-[var(--foreground)]", out: "bg-[color-mix(in_srgb,var(--danger)_18%,transparent)] text-[var(--danger)]" } as const;
+  const chip = { ok: "bg-[color-mix(in_srgb,var(--accent-green)_18%,transparent)] text-[var(--success-text)]", mid: "bg-[color-mix(in_srgb,var(--accent-yellow)_22%,transparent)] text-[var(--foreground)]", out: "bg-[color-mix(in_srgb,var(--danger)_18%,transparent)] text-[var(--danger)]" } as const;
   const chipLabel = { ok: e.rDone, mid: e.rMid, out: e.rMissing } as const;
   return (
     <section className="print-area flex flex-col gap-5">
@@ -148,7 +148,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
           <p className="text-sm text-[var(--muted)]">{teamName} · {new Date().toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}{overallAvg != null && <> · {e.rAvg}: <b className="text-[var(--foreground)]">{overallAvg} %</b></>}</p>
         </div>
         <details className="relative print:hidden">
-          <summary className="btn-bouncy cursor-pointer list-none bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">Export</summary>
+          <summary className="btn-bouncy cursor-pointer list-none bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">Export</summary>
           <div className="card absolute right-0 z-20 mt-2 flex w-52 flex-col p-1.5" role="menu">
             {([[t.exportCsv, exportCsv], [t.exportXlsx, exportXlsx], [t.printPdf, () => window.print()]] as [string, () => void][]).map(([label, fn]) => (
               <button key={label} role="menuitem" onClick={(ev) => { (ev.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); fn(); }} className="rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-[var(--surface-muted)]">{label}</button>
@@ -176,7 +176,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
             </svg>
             <div className="absolute inset-0 grid place-content-center text-center">
               <span className="text-4xl font-extrabold leading-none">{donutTotal}</span>
-              <span className="mt-1 text-[10px] text-[var(--muted)]">{e.rDonutSub}</span>
+              <span className="mt-1 text-xs text-[var(--muted)]">{e.rDonutSub}</span>
             </div>
           </div>
           <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-[var(--muted)]">
@@ -187,15 +187,24 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
         <section className="card flex flex-col gap-3 p-5" aria-label={e.rRadar}>
           <h3 className="text-sm font-bold text-[var(--muted)]">{e.rRadar}</h3>
           {trend.length >= 3 ? <Radar points={trend} /> : <TrendChart points={trend} />}
+          <ol className="flex flex-col gap-1">
+            {trend.map((point, i) => (
+              <li key={point.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-2 text-xs">
+                <span className="font-bold text-[var(--brand-600)]">{i + 1}.</span>
+                <span>{point.title}</span>
+                <span className="font-bold tabular-nums">{point.avg == null ? "–" : `${point.avg} %`}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="card flex flex-col gap-4 p-5" aria-label={e.rBars}>
           <h3 className="text-sm font-bold text-[var(--muted)]">{e.rBars}</h3>
           {byGroup.slice(0, 4).map((g) => (
             <div key={g.name} className="flex flex-col gap-1.5">
-              <div className="flex items-baseline justify-between text-sm"><b className="truncate">{g.name}</b><span className="text-xs text-[var(--muted)]">{g.pct}%</span></div>
+              <div className="flex items-baseline justify-between text-sm"><b className="min-w-0 [overflow-wrap:anywhere]">{g.name}</b><span className="text-xs text-[var(--muted)]">{g.pct}%</span></div>
               <div className="grid grid-cols-10 gap-1" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={g.pct}>
-                {Array.from({ length: 10 }, (_, i) => <span key={i} className={`h-2 rounded-sm ${g.pct > i * 10 ? "bg-[var(--brand-500)]" : "bg-[var(--surface-muted)]"}`} />)}
+                {Array.from({ length: 10 }, (_, i) => <span key={i} className={`h-2 rounded-sm ${g.pct > i * 10 ? "bg-[var(--brand-fill)]" : "bg-[var(--surface-muted)]"}`} />)}
               </div>
             </div>
           ))}
@@ -204,7 +213,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
 
       <div className="flex flex-wrap items-center gap-2 print:hidden">
         {([["all", e.rAll], ["ok", e.rDone], ["mid", e.rMid], ["out", e.rMissing]] as const).map(([k, label]) => (
-          <button key={k} type="button" aria-pressed={pill === k} onClick={() => setPill(k)} className={`rounded-full px-4 py-1.5 text-sm font-bold ${pill === k ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)] text-[var(--muted)]"}`}>{label} <span className="opacity-70">{counts[k]}</span></button>
+          <button key={k} type="button" aria-pressed={pill === k} onClick={() => setPill(k)} className={`rounded-full px-4 py-1.5 text-sm font-bold ${pill === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)] text-[var(--muted)]"}`}>{label} <span className="opacity-70">{counts[k]}</span></button>
         ))}
         <select value={sort} onChange={(ev) => setSort(ev.target.value as typeof sort)} aria-label={t.sortLabel} className={`${field} ml-auto`}>
           <option value="name">{t.sortName}</option>
@@ -241,11 +250,11 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
                   <span className="absolute inset-x-0 h-0.5 rounded bg-[var(--border-soft)]" />
                   <span className="absolute h-0.5 rounded bg-[var(--accent-green)] opacity-70" style={{ left: `${pass}%`, right: 0 }} />
                   {avg != null && <span className="absolute size-3 -translate-x-1/2 rounded-full border-2 border-[var(--surface)]" style={{ left: `${Math.min(avg, 100)}%`, background: avg >= pass ? "var(--accent-green)" : "var(--accent-yellow)" }} title={`${avg} %`} />}
-                  <span className="absolute -bottom-3 left-0 text-[10px] text-[var(--muted)]">0</span>
-                  <span className="absolute -bottom-3 text-[10px] text-[var(--muted)]" style={{ left: `${pass}%` }}>{pass}</span>
-                  <span className="absolute -bottom-3 right-0 text-[10px] text-[var(--muted)]">100</span>
+                  <span className="absolute -bottom-3 left-0 text-xs text-[var(--muted)]">0</span>
+                  <span className="absolute -bottom-3 text-xs text-[var(--muted)]" style={{ left: `${pass}%` }}>{pass}</span>
+                  <span className="absolute -bottom-3 right-0 text-xs text-[var(--muted)]">100</span>
                 </span>
-                <span className="justify-self-end md:justify-self-center"><span className={`inline-block rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide ${chip[st]}`}>{chipLabel[st]}</span></span>
+                <span className="justify-self-end md:justify-self-center"><span className={`inline-block rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${chip[st]}`}>{chipLabel[st]}</span></span>
               </li>
             );
           })}
@@ -285,7 +294,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
                     const strong = c.overdue || c.attempts > 0;
                     return (
                       <td key={a.id} className="px-3 py-3">
-                        <span className={`inline-block min-w-14 rounded-lg px-2 py-1 text-center text-xs font-bold ${c.overdue ? "bg-[var(--danger)] text-white" : strong ? CLS[c.status] : "font-normal text-[var(--muted)]"}`} title={c.overdue ? t.sMissing : label(c)}>
+                        <span className={`inline-block min-w-14 rounded-lg px-2 py-1 text-center text-xs font-bold ${c.overdue ? "bg-[var(--danger-fill)] text-white" : strong ? CLS[c.status] : "font-normal text-[var(--muted)]"}`} title={c.overdue ? t.sMissing : label(c)}>
                           {c.overdue ? t.sMissing : c.attempts ? `${c.best} %` : label(c)}{c.late && c.status === "done" ? ` · ${t.late}` : ""}
                         </span>
                       </td>
@@ -319,8 +328,8 @@ function Radar({ points }: { points: { id: string; title: string; avg: number | 
       <polygon points={shape} fill="var(--brand-500)" fillOpacity={0.3} stroke="var(--brand-500)" strokeWidth="2" />
       {points.map((p, i) => {
         const [x, y] = at(i, R + 14);
-        const label = p.title.length > 11 ? `${p.title.slice(0, 10)}…` : p.title;
-        return <text key={p.id} x={x} y={y} textAnchor={Math.abs(x - c) < 4 ? "middle" : x > c ? "start" : "end"} dominantBaseline="middle" fontSize="8" fill="var(--muted)">{label}</text>;
+        const label = i + 1;
+        return <text key={p.id} x={x} y={y} textAnchor={Math.abs(x - c) < 4 ? "middle" : x > c ? "start" : "end"} dominantBaseline="middle" fontSize="16" fontWeight="700" fill="var(--foreground)">{label}</text>;
       })}
     </svg>
   );
@@ -346,7 +355,7 @@ function TrendChart({ points }: { points: { id: string; title: string; avg: numb
           <g key={p.id}>
             <rect x={x} y={H - h} width={bw} height={h} rx={4} fill="var(--brand-500)"><title>{`${p.title}: ${p.avg ?? "-"} %`}</title></rect>
             {p.avg != null && <text x={x + bw / 2} y={H - h - 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">{p.avg}</text>}
-            <text x={x + bw / 2} y={H + 16} textAnchor="middle" fontSize="10" fill="var(--muted)">{p.title.length > 12 ? `${p.title.slice(0, 11)}…` : p.title}</text>
+            <text x={x + bw / 2} y={H + 16} textAnchor="middle" fontSize="20" fontWeight="700" fill="var(--foreground)">{i + 1}</text>
           </g>
         );
       })}

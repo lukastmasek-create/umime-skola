@@ -55,7 +55,7 @@
   border: 1px solid rgba(255, 201, 51, 0.55);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 0 rgba(7, 18, 38, 0.6), 0 0 18px -4px rgba(255, 201, 51, 0.5);
   color: #ffd868;
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -112,10 +112,10 @@
   min-height: 44px;
   padding: 8px 20px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #ffd868, #ffc933);
+  background: linear-gradient(#fff calc(100% - 3px), #ffc933 0);
   color: #07121f;
   font-weight: 800;
-  font-size: 0.98rem;
+  font-size: 1rem;
   text-decoration: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #b8790a, 0 8px 18px -6px rgba(255, 201, 51, 0.55);
   transition: transform 0.18s ease, box-shadow 0.2s ease;
@@ -386,5 +386,5 @@
 
 @media (max-width: 560px) {
   .kc-head { margin-bottom: 30px; }
-  .kc-eyebrow { font-size: 0.74rem; letter-spacing: 0.07em; padding: 6px 12px; }
+  .kc-eyebrow { font-size: 1rem; letter-spacing: 0.07em; padding: 6px 12px; }
 }

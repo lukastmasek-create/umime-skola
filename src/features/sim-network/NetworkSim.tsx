@@ -1103,7 +1103,7 @@ export default function NetworkSim() {
                 <ul className="mt-1 flex flex-col gap-1">
                   {check.items.map((i, k) => (
                     <li key={k} className="flex gap-2">
-                      <span className={`font-bold ${i.ok ? "text-[var(--accent-green)]" : "text-[var(--danger)]"}`}>{i.ok ? "Ano" : "Ne"}</span>
+                      <span className={`font-bold ${i.ok ? "text-[var(--success-text)]" : "text-[var(--danger)]"}`}>{i.ok ? "Ano" : "Ne"}</span>
                       <span>{i.text}</span>
                     </li>
                   ))}

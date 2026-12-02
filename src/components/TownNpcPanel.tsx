@@ -165,7 +165,7 @@ export function TownNpcPanel({
       <div className="mx-auto flex max-w-3xl gap-3 rounded-3xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 shadow-[0_6px_0_var(--shadow-ink)] sm:p-4">
         <div className="flex shrink-0 flex-col items-center gap-1">
           <Portrait art={art} talking={!typed.done} className="h-20 w-20 sm:h-24 sm:w-24" />
-          <div className="text-center text-[11px] font-extrabold leading-tight">
+          <div className="text-center text-xs font-extrabold leading-tight">
             <div>{text.name}</div>
             <div className="font-semibold text-[var(--muted)]">{text.role}</div>
           </div>

@@ -96,9 +96,9 @@ export function TeamChat({ locale, teamId, assignmentId, userId, height = "h-80"
                         {m.teacher && <b className="ml-1 rounded-full bg-[var(--brand-50)] px-1.5 text-[var(--brand-700)]">{t.teacherBadge}</b>}
                       </span>
                     )}
-                    <span className={`whitespace-pre-wrap break-words px-4 py-2 text-sm ${mine ? "rounded-3xl rounded-br-md bg-[var(--brand-500)] text-white" : "rounded-3xl rounded-bl-md bg-[var(--surface)]"}`}>{m.text}</span>
+                    <span className={`whitespace-pre-wrap break-words px-4 py-2 text-sm ${mine ? "rounded-3xl rounded-br-md bg-[var(--brand-fill)] text-white" : "rounded-3xl rounded-bl-md bg-[var(--surface)]"}`}>{m.text}</span>
                   </div>
-                  <span className="mb-1 flex shrink-0 items-center gap-1.5 text-[10px] text-[var(--muted)]">
+                  <span className="mb-1 flex shrink-0 items-center gap-1.5 text-xs text-[var(--muted)]">
                     {hm(m.createdAt)}
                     {(mine || mod) && (
                       <button type="button" onClick={() => remove(m.id)} className="opacity-0 hover:text-[var(--danger)] focus-visible:opacity-100 group-hover:opacity-100" aria-label={t.deleteMsg}><Glyph name="close" className="size-4" /></button>
@@ -113,7 +113,7 @@ export function TeamChat({ locale, teamId, assignmentId, userId, height = "h-80"
       {error && <p className="text-sm font-semibold text-[var(--danger)]">{error}</p>}
       <form onSubmit={send} className="flex items-center gap-2 rounded-full border border-[var(--field-border)] bg-[var(--surface)] py-1.5 pl-4 pr-1.5">
         <input value={text} onChange={(ev) => setText(ev.target.value)} maxLength={500} placeholder={t.msgPh} aria-label={t.msgPh} className="min-w-0 flex-1 !border-0 bg-transparent py-1.5 text-sm outline-none" />
-        <button aria-label={t.send} title={t.send} className="grid size-9 place-items-center rounded-full bg-[var(--brand-500)] text-white">
+        <button aria-label={t.send} title={t.send} className="grid size-9 place-items-center rounded-full bg-[var(--brand-fill)] text-white">
           <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z" /></svg>
         </button>
       </form>

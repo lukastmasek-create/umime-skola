@@ -86,7 +86,7 @@ export function CodeAssistant() {
               </span>
               <div className="min-w-0 flex-1">
                 <h2 className="text-sm font-bold leading-tight text-white">AI pomocník</h2>
-                <p className="text-[11px] text-[#9d96bf]">Ptej se na kód, chyby i nápady</p>
+                <p className="text-xs text-[#9d96bf]">Ptej se na kód, chyby i nápady</p>
               </div>
               {msgs.length > 0 && (
                 <button type="button" onClick={() => { setMsgs([]); setError(""); }} title="Nový rozhovor" className="rounded-md px-2 py-1 text-xs font-bold text-[#cfc8e4] hover:bg-[#2c2a52]">
@@ -139,7 +139,7 @@ export function CodeAssistant() {
                   aria-label="Tvoje otázka"
                   className="min-w-0 flex-1 rounded-lg border-2 border-[#35305f] bg-[#0f0d24] px-3 py-2 text-sm text-white outline-none focus:border-[#ffc933]"
                 />
-                <button disabled={busy || !text.trim()} className="rounded-lg border-2 border-[#ffc933] bg-[#ffc933] px-3 py-2 text-sm font-bold text-[#16132b] shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50">
+                <button disabled={busy || !text.trim()} className="rounded-lg border-2 border-[#ffc933] accent-paper [--paper-accent:#ffc933] px-3 py-2 text-sm font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50">
                   Poslat
                 </button>
               </form>
@@ -152,7 +152,7 @@ export function CodeAssistant() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full border-2 border-[var(--sketch-ink)] bg-[#ffc933] px-4 py-3 text-sm font-extrabold text-[#16132b] shadow-[4px_4px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+        className="flex items-center gap-2 rounded-full border-2 border-[var(--sketch-ink)] accent-paper [--paper-accent:#ffc933] px-4 py-3 text-sm font-extrabold shadow-[4px_4px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
       >
         <SketchIcon kind="sparkle" size={18} />
         {open ? "Zavřít" : "AI pomocník"}

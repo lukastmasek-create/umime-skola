@@ -700,7 +700,7 @@ export function TownLife({ steps, locale = "cs" }: { steps: TownStep[]; locale?:
           {/* odemčené budovy: zlatá aura a hvězdička nad dveřmi */}
           {doors.map((d, i) => (
             <span key={i} aria-hidden className="pointer-events-none absolute" style={{ ...at(d), width: "9%", aspectRatio: "1 / 1", transform: "translate(-50%,-70%)", opacity: reached > i ? 1 : 0, transition: "opacity 0.7s", background: "radial-gradient(circle, rgba(255,214,90,0.5), rgba(255,214,90,0) 65%)" }}>
-              <span className="town-pop absolute left-1/2 top-[8%] -translate-x-1/2 text-[clamp(14px,2.2vw,26px)]" style={{ animationPlayState: reached > i ? "running" : "paused" }}></span>
+              <span className="town-pop absolute left-1/2 top-[8%] -translate-x-1/2 text-[clamp(1rem,2.2vw,26px)]" style={{ animationPlayState: reached > i ? "running" : "paused" }}></span>
             </span>
           ))}
           {/* kliknutelné budovy */}

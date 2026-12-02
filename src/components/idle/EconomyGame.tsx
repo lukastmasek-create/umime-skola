@@ -325,7 +325,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
           <Ico e="💰" /> {t.title}
         </h1>
         <p className="max-w-md text-[var(--muted)]">{t.loginHint}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2 font-bold text-white">
+        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 font-bold text-white">
           {t.login}
         </Link>
       </div>
@@ -369,7 +369,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             type="button"
             disabled={busy || !form.name.trim()}
             onClick={() => void act({ action: "create", ...form }, () => t.toast.created)}
-            className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 font-bold text-white disabled:opacity-45"
+            className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 font-bold text-white disabled:opacity-45"
           >
             {t.create.start} · {fill(t.create.startMoney, { n: money(startCash, cur, locale) })}
           </button>
@@ -524,7 +524,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <span className="pill bg-[var(--accent-yellow)] px-3 py-1.5 text-sm font-extrabold text-[#16132b]">
+          <span className="pill accent-paper px-3 py-1.5 text-sm font-extrabold">
             <Ico e="💵" /> {m(liveCash)}
           </span>
           <span className="pill bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
@@ -545,7 +545,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             aria-pressed={state.speed === sp}
             disabled={busy}
             onClick={() => void act({ action: "setSpeed", value: sp })}
-            className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${state.speed === sp ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)]"}`}
+            className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${state.speed === sp ? "accent-paper" : "bg-[var(--surface)]"}`}
           >
             {sp}×
           </button>
@@ -561,7 +561,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             aria-selected={tab === id}
             type="button"
             onClick={() => setTab(id)}
-            className={`btn-bouncy px-4 py-2 text-sm font-bold ${tab === id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}
+            className={`btn-bouncy px-4 py-2 text-sm font-bold ${tab === id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
           >
             {id === "bank" ? <EmojiText text={bt.tab} /> : t.tabs[id]}
             {id === "hustle" && readyHustles > 0 ? ` (${readyHustles})` : ""}
@@ -579,7 +579,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                 aria-selected={ov === id}
                 type="button"
                 onClick={() => setOv(id)}
-                className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${ov === id ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)]"}`}
+                className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${ov === id ? "accent-paper" : "bg-[var(--surface)]"}`}
               >
                 {id === "summary" ? t.ovSummary : id === "earnings" ? t.ovEarnings : id === "assets" ? t.ovAssets : id === "education" ? t.ovEducation : t.ovMaterials}
               </button>
@@ -597,7 +597,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                       {m(worth)}
                     </p>
                   </div>
-                  <span className={`pill px-3 py-1.5 text-sm font-bold ${atPeak ? "bg-[var(--accent-green)] text-[#16132b]" : "bg-[var(--surface)]"}`}>
+                  <span className={`pill px-3 py-1.5 text-sm font-bold ${atPeak ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--surface)]"}`}>
                     {atPeak ? <EmojiText text={t.atPeak} /> : `${m(worth - state.peak)} ${t.vsPeak}`}
                   </span>
                 </div>
@@ -690,7 +690,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                     </div>
                     <div className="h-2.5 overflow-hidden rounded-full bg-[var(--surface-muted)]">
                       <div
-                        className={`h-full rounded-full ${p.cost ? "bg-[var(--danger)]" : "bg-[var(--accent-green)]"}`}
+                        className={`h-full rounded-full ${p.cost ? "bg-[var(--danger-fill)]" : "bg-[var(--accent-green)]"}`}
                         style={{ width: `${(p.value / incomeScale) * 100}%` }}
                       />
                     </div>
@@ -760,7 +760,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                         <b>{m(c.perHour)} {t.perHourShort}</b>
                       </div>
                       <div className="h-2.5 overflow-hidden rounded-full bg-[var(--surface-muted)]">
-                        <div className="h-full rounded-full bg-[var(--brand-500)]" style={{ width: `${(c.perHour / companyScale) * 100}%` }} />
+                        <div className="h-full rounded-full bg-[var(--brand-fill)]" style={{ width: `${(c.perHour / companyScale) * 100}%` }} />
                       </div>
                     </div>
                   ))
@@ -814,7 +814,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                 type="button"
                 disabled={busy || state.edu >= MAX_EDU || data.points < data.eduCost}
                 onClick={() => void act({ action: "investEdu" }, () => t.toast.edu)}
-                className="btn-bouncy w-fit bg-[var(--accent-yellow)] px-4 py-2 text-sm font-bold text-[#16132b] disabled:opacity-45"
+                className="btn-bouncy w-fit accent-paper px-4 py-2 text-sm font-bold disabled:opacity-45"
               >
                 {state.edu >= MAX_EDU ? t.educationMax : fill(t.educationBuy, { n: state.edu + 1, p: data.eduCost })}
               </button>
@@ -844,7 +844,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                       const n = Math.floor(xAmount);
                       void act({ action: "exchange", direction: "sell", amount: n }, () => fill(t.exchange.sold, { n }));
                     }}
-                    className="btn-bouncy bg-[var(--accent-green)] px-4 py-2 text-sm font-bold text-[#16132b] disabled:opacity-45"
+                    className="btn-bouncy accent-paper [--paper-accent:var(--accent-green)] px-4 py-2 text-sm font-bold disabled:opacity-45"
                   >
                     {t.exchange.sell}
                   </button>
@@ -855,7 +855,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                       const n = Math.floor(xAmount);
                       void act({ action: "exchange", direction: "buy", amount: n }, () => fill(t.exchange.bought, { n }));
                     }}
-                    className="btn-bouncy bg-[var(--accent-yellow)] px-4 py-2 text-sm font-bold text-[#16132b] disabled:opacity-45"
+                    className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold disabled:opacity-45"
                   >
                     {t.exchange.buy}
                   </button>
@@ -896,7 +896,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="block truncate text-sm font-bold">{x.names[locale]}</span>
-                                <span className="block text-[11px] text-[var(--muted)]">
+                                <span className="block text-xs text-[var(--muted)]">
                                   {ct.rarities[x.rarity]} · {fill(t.materials.owned, { n: craft.mats?.[x.id] ?? 0 })}
                                 </span>
                               </span>
@@ -904,7 +904,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                                 type="button"
                                 disabled={!!craftBusy || busy || (craft.buyLeft ?? 0) <= 0 || state.cash < price}
                                 onClick={() => void buyMaterial(x.id, x.names[locale])}
-                                className="btn-bouncy shrink-0 bg-[var(--accent-yellow)] px-2.5 py-1.5 text-xs font-bold text-[#16132b] disabled:opacity-45"
+                                className="btn-bouncy shrink-0 accent-paper px-2.5 py-1.5 text-xs font-bold disabled:opacity-45"
                               >
                                 <Ico e="🛒" /> {m(price)}
                               </button>
@@ -952,7 +952,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                     type="button"
                     disabled={busy}
                     onClick={() => void act({ action: "buyBoost", id }, () => nd.bought)}
-                    className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+                    className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
                   >
                     {nd.buyBoost} · {m(price)}
                   </button>
@@ -1008,7 +1008,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                       type="button"
                       disabled={busy}
                       onClick={() => void act({ action: "buyNeed", id, amount: Math.ceil(room) }, () => nd.bought)}
-                      className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+                      className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
                     >
                       {fill(nd.fill, { n: MAX_NEED_DAYS })}
                     </button>
@@ -1062,7 +1062,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             <div>
               <div className="mb-1 text-sm">{fill(w.energy, { n: Math.floor(state.energy) })}</div>
               <div className="h-2 overflow-hidden rounded-full bg-[var(--surface)]">
-                <div className="h-full bg-[var(--brand-500)]" style={{ width: `${Math.min(100, state.energy)}%` }} />
+                <div className="h-full bg-[var(--brand-fill)]" style={{ width: `${Math.min(100, state.energy)}%` }} />
               </div>
             </div>
 
@@ -1099,7 +1099,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                   type="button"
                   disabled={busy || !job || sick || onVacation || shiftWait > 0 || noTransport || state.energy < needEnergy}
                   onClick={() => void act({ action: "startShift" }, eventText)}
-                  className="btn-bouncy w-fit bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+                  className="btn-bouncy w-fit bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
                 >
                   {w.shiftStart}
                 </button>
@@ -1127,7 +1127,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                 type="button"
                 disabled={busy || !job || !!state.shift || job.rank >= MAX_JOB_RANK || promoWait > 0 || job.points < nextPoints}
                 onClick={() => void act({ action: "requestPromotion" }, eventText)}
-                className="btn-bouncy rounded-lg bg-[var(--brand-500)] px-3 py-2 text-left text-sm font-bold text-white disabled:opacity-45"
+                className="btn-bouncy rounded-lg bg-[var(--brand-fill)] px-3 py-2 text-left text-sm font-bold text-white disabled:opacity-45"
               >
                 {promoWait > 0 ? fill(w.wait, { t: formatLeft(promoWait, t) }) : w.promo}
                 <span className="block text-xs font-normal opacity-80">{fill(w.promoChance, { n: Math.round(promoPct) })}</span>
@@ -1193,7 +1193,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                       type="button"
                       disabled={busy || !!state.shift || locked}
                       onClick={() => void act({ action: "takeJob", id: j.id }, () => t.toast.job)}
-                      className="btn-bouncy mt-auto bg-[var(--brand-500)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
+                      className="btn-bouncy mt-auto bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
                     >
                       {locked ? <><Ico e="🔒" /> {fill(w.eduReq, { n: j.edu })}</> : t.take}
                     </button>
@@ -1282,7 +1282,7 @@ function Group<K extends string>({ label, values, value, names, onPick }: { labe
           type="button"
           aria-pressed={value === v}
           onClick={() => onPick(v)}
-          className={`btn-bouncy px-3 py-1.5 text-sm font-semibold ${value === v ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}
+          className={`btn-bouncy px-3 py-1.5 text-sm font-semibold ${value === v ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
         >
           {names[v]}
         </button>
@@ -1297,7 +1297,7 @@ function Toast({ toast }: { toast: { text: string; ok: boolean } }) {
   return (
     <div
       role="status"
-      className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm shadow-lg ${toast.ok ? "bg-[var(--accent-green)] text-[#16132b]" : "bg-[var(--danger)] text-white"}`}
+      className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm shadow-lg ${toast.ok ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"}`}
     >
       {toast.text}
     </div>

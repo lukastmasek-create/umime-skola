@@ -45,7 +45,7 @@ function assemble(starter: string, answers: string[]) {
 
 function Pill({ children, color }: { children: ReactNode; color: string }) {
   return (
-    <span className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold text-[#16132b]" style={{ background: color }}>
+    <span className="rounded-md px-2 py-0.5 font-mono text-xs font-bold text-[#16132b]" style={{ background: color }}>
       {children}
     </span>
   );
@@ -68,7 +68,7 @@ function FillEditor({
   const segs = starter.split("___");
   const lines = starter.split("\n").length;
   const width = Math.max(48, ...starter.split("\n").map((l) => l.length + 8));
-  const textClass = "px-4 py-3 font-mono text-[13px] leading-6 sm:text-sm";
+  const textClass = "px-4 py-3 font-mono text-xs leading-6 sm:text-sm";
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>, k: number) {
     if ((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "Enter")) {
@@ -85,7 +85,7 @@ function FillEditor({
     <div ref={boxRef} className="flex min-w-full">
       <div
         aria-hidden
-        className="sticky left-0 z-[2] shrink-0 select-none border-r-2 border-[#1d1a3a] bg-[#0f0d24] py-3 pl-3 pr-3 text-right font-mono text-[13px] leading-6 text-[#5b5480] sm:text-sm"
+        className="sticky left-0 z-[2] shrink-0 select-none border-r-2 border-[#1d1a3a] bg-[#0f0d24] py-3 pl-3 pr-3 text-right font-mono text-xs leading-6 text-[#bbb5d8] sm:text-sm"
       >
         {Array.from({ length: lines }, (_, i) => (
           <div key={i}>{i + 1}</div>
@@ -107,7 +107,7 @@ function FillEditor({
                 autoComplete="off"
                 autoCapitalize="off"
                 style={{ width: `${Math.max(3, (answers[k] ?? "").length + 1)}ch` }}
-                className="mx-0.5 h-6 border-b-2 border-[#ffc933] bg-[#ffc933]/15 px-1 align-top font-mono text-[#ffe08a] outline-none transition-colors focus:bg-[#ffc933]/35 placeholder:text-[#7d76a3]"
+                className="mx-0.5 h-6 border-b-2 border-[#ffc933] bg-[#ffc933]/15 px-1 align-top font-mono text-[#ffe08a] outline-none transition-colors focus:bg-[#ffc933]/35 placeholder:text-[#bbb5d8]"
               />
             )}
           </span>
@@ -199,14 +199,14 @@ export function CodeExercises() {
         {/* Průzkumník */}
         <aside className="flex flex-col border-b-2 border-[#35305f] bg-[#1b1838] lg:border-b-0 lg:border-r-2">
           <div className="flex flex-col gap-2 p-3">
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#9d96bf]">Průzkumník</span>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#9d96bf]">Průzkumník</span>
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Hledat cvičení…"
               aria-label="Hledat cvičení"
-              className="w-full rounded-md border-2 border-[#35305f] bg-[#0f0d24] px-2.5 py-1.5 text-sm text-white outline-none placeholder:text-[#5b5480] focus:border-[#ffc933]"
+              className="w-full rounded-md border-2 border-[#35305f] bg-[#0f0d24] px-2.5 py-1.5 text-sm text-white outline-none placeholder:text-[#bbb5d8] focus:border-[#ffc933]"
             />
           </div>
 
@@ -222,12 +222,12 @@ export function CodeExercises() {
                     type="button"
                     onClick={() => setClosed((c) => ({ ...c, [g.key]: !c[g.key] }))}
                     aria-expanded={open}
-                    className="flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-[11px] font-extrabold uppercase tracking-widest text-[#9d96bf] hover:bg-[#25215a] hover:text-white"
+                    className="flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-xs font-extrabold uppercase tracking-widest text-[#9d96bf] hover:bg-[#25215a] hover:text-white"
                   >
-                    <span aria-hidden className="w-3 text-[10px]">{open ? "▾" : "▸"}</span>
+                    <span aria-hidden className="w-3 text-xs">{open ? "▾" : "▸"}</span>
                     <SketchIcon kind={g.icon} size={14} />
-                    <span className="truncate">{g.label}</span>
-                    <span className="ml-auto rounded bg-[#2c2a52] px-1.5 text-[10px] tracking-normal text-[#cfc8e4]">
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{g.label}</span>
+                    <span className="ml-auto rounded bg-[#2c2a52] px-1.5 text-xs tracking-normal text-[#cfc8e4]">
                       {doneInGroup}/{items.length}
                     </span>
                   </button>
@@ -257,7 +257,7 @@ export function CodeExercises() {
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="block truncate font-medium">{e.title}</span>
-                                <span className="block truncate font-mono text-[11px] text-[#7d76a3]">{fileName(e)}</span>
+                                <span className="block truncate font-mono text-xs text-[#bbb5d8]">{fileName(e)}</span>
                               </span>
                               {done && (
                                 <span className="font-bold text-[#7ee0b0]" aria-label="Splněno">
@@ -297,7 +297,7 @@ export function CodeExercises() {
           </div>
 
           {/* Cesta */}
-          <div className="border-b border-[#35305f] px-4 py-1.5 font-mono text-[11px] text-[#7d76a3]">
+          <div className="border-b border-[#35305f] px-4 py-1.5 font-mono text-xs text-[#bbb5d8]">
             cvičení › {GROUPS.find((g) => g.key === groupOf(ex))?.label} › {fileName(ex)}
           </div>
 
@@ -305,7 +305,7 @@ export function CodeExercises() {
           <div className="border-b-2 border-[#35305f] bg-[#16132b] px-4 py-4 sm:px-5">
             <div className="flex flex-wrap items-center gap-2">
               <Pill color={LANG_COLOR[ex.lang]}>{LANG_LABEL[ex.lang]}</Pill>
-              <span className="rounded-md border-2 border-[#16132b] bg-[#ffc933] px-2 py-0.5 text-[11px] font-extrabold text-[#16132b]">
+              <span className="rounded-md border-2 border-[#16132b] accent-paper [--paper-accent:#ffc933] px-2 py-0.5 text-xs font-extrabold">
                 {ex.kind === "projekt" ? "PROJEKT" : "DOPLŇ"}
               </span>
               <span className="text-xs text-[#9d96bf]">{ex.topic}</span>
@@ -322,7 +322,7 @@ export function CodeExercises() {
                 type="button"
                 onClick={check}
                 title="Zkontrolovat (Enter posune na další místo, Ctrl+Enter zkontroluje)"
-                className="rounded-lg border-2 border-[#ffc933] bg-[#ffc933] px-4 py-1.5 text-sm font-bold text-[#16132b] shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+                className="rounded-lg border-2 border-[#ffc933] accent-paper [--paper-accent:#ffc933] px-4 py-1.5 text-sm font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
               >
                 <span className="inline-flex items-center gap-1.5"><SketchIcon kind="play" size={16} />Zkontrolovat</span>
               </button>
@@ -378,7 +378,7 @@ export function CodeExercises() {
                   >
                     {p.label}
                     {badge !== null && (
-                      <span className="rounded bg-[#ff8a6b] px-1.5 text-[10px] text-[#16132b]">{badge}</span>
+                      <span className="rounded accent-paper [--paper-accent:#ff8a6b] px-1.5 text-xs">{badge}</span>
                     )}
                   </button>
                 );
@@ -440,7 +440,7 @@ export function CodeExercises() {
                       <p className="mb-2 text-xs text-[#ffd2c5]">
                         Nejdřív zkus sám. Když to nevyjde, podívej se sem a doplň jen to, co chybí.
                       </p>
-                      <pre className="overflow-x-auto rounded-xl border-2 border-dashed border-[#ff8a6b] bg-[#2a1c33] p-3 font-mono text-[13px] leading-6 text-[#ffd2c5]">
+                      <pre className="overflow-x-auto rounded-xl border-2 border-dashed border-[#ff8a6b] bg-[#2a1c33] p-3 font-mono text-xs leading-6 text-[#ffd2c5]">
                         {ex.solution}
                       </pre>
                     </div>
@@ -453,7 +453,7 @@ export function CodeExercises() {
       </div>
 
       {/* Stavový řádek */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] bg-[#ffc933] px-3 py-1.5 text-xs font-bold text-[#16132b]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-paper [--paper-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
         <span>✔ Splněno {passedCount} z {EXERCISES.length}</span>
         <span className="h-2.5 w-24 overflow-hidden rounded-full border border-[#16132b] bg-[#fff3c4]" aria-hidden>
           <motion.span

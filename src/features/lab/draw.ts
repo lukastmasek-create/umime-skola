@@ -89,7 +89,7 @@ export function arrow(c: Ctx, x1: number, y1: number, x2: number, y2: number, co
 export function text(c: Ctx, s: string, x: number, y: number, color: string, opts: { size?: number; align?: CanvasTextAlign; bold?: boolean; base?: CanvasTextBaseline } = {}) {
   c.save();
   c.fillStyle = color;
-  c.font = `${opts.bold ? "600 " : ""}${opts.size ?? 12}px ui-sans-serif, system-ui, sans-serif`;
+  c.font = `${opts.bold ? "600 " : ""}${Math.max(16, opts.size ?? 16)}px ui-sans-serif, system-ui, sans-serif`;
   c.textAlign = opts.align ?? "left";
   c.textBaseline = opts.base ?? "alphabetic";
   c.fillText(s, x, y);

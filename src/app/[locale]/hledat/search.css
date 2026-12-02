@@ -4,7 +4,7 @@
 }
 .site-search .lobby-panel > h1 {
   color: var(--home-cream);
-  font: 800 clamp(2.25rem, 5vw, 4rem)/1.1 var(--font-body), system-ui, sans-serif;
+  font: 800 clamp(2.25rem, 5vw, 4rem)/1.35 var(--font-body), system-ui, sans-serif;
   letter-spacing: -.035em;
   text-shadow: 0 3px 0 #071226, 0 8px 18px #071226b3;
 }
@@ -71,7 +71,7 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
 .site-search-section h2 {
   margin-bottom: 12px;
   color: var(--home-cream);
-  font: 800 clamp(1.25rem, 3vw, 1.65rem)/1.25 var(--font-body), system-ui, sans-serif;
+  font: 800 clamp(1.25rem, 3vw, 1.65rem)/1.35 var(--font-body), system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 .site-search-grid {
@@ -131,7 +131,7 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
 .site-search-description {
   margin-top: 4px;
   color: var(--home-muted);
-  font-size: .9375rem;
+  font-size: 1rem;
 }
 .site-search-arrow {
   display: grid;

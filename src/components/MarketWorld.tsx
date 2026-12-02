@@ -530,7 +530,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
       case "banner":
         return <span className="block h-7 w-10 rounded border-2 border-[#16132b]" style={{ background: bannerCss(item.ref) }} />;
       case "title":
-        return <span className="pill whitespace-nowrap bg-[var(--accent-yellow)] px-1.5 py-0.5 text-[9px] text-[#16132b]">{item.names[locale]}</span>;
+        return <span className="pill whitespace-nowrap accent-paper px-1.5 py-0.5 text-xs">{item.names[locale]}</span>;
       case "pet":
         return <span className="text-xl">🎀</span>;
       default:
@@ -559,12 +559,12 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
               disabled={!w.ready}
               title={w.ready ? (lock ? m.worldHint.replace("{level}", String(w.unlock.level)).replace("{points}", String(w.unlock.points)) : undefined) : `${m.soon} · ${m.worldHint.replace("{level}", String(w.unlock.level)).replace("{points}", String(w.unlock.points))}`}
               onClick={() => pickWorld(w.id)}
-              className={`btn-bouncy flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold ${on ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)]"} ${w.ready ? "" : "cursor-not-allowed opacity-55"}`}
+              className={`btn-bouncy flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold ${on ? "accent-paper" : "bg-[var(--surface)]"} ${w.ready ? "" : "cursor-not-allowed opacity-55"}`}
             >
               <span aria-hidden>{w.ready && !lock ? w.icon : "🔒"}</span>
               {m.worlds[w.id]}
-              {!w.ready && <span className="pill bg-[var(--surface-muted)] px-1.5 text-[10px]">{m.soon}</span>}
-              {lock && <span className="pill bg-[var(--surface-muted)] px-1.5 text-[10px]">{ut.locked}</span>}
+              {!w.ready && <span className="pill bg-[var(--surface-muted)] px-1.5 text-xs">{m.soon}</span>}
+              {lock && <span className="pill bg-[var(--surface-muted)] px-1.5 text-xs">{ut.locked}</span>}
             </button>
           );
         })}
@@ -657,20 +657,20 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
             const a = data.kotvy[key];
             const c = countOf(key);
             return (
-              <div key={`s-${key}`} className="pointer-events-none absolute z-[3] -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-[#16132b] bg-[#3a2a1a] px-2 py-0.5 text-center text-[10px] font-extrabold leading-tight text-[#ffd76b] shadow-[0_2px_0_rgba(0,0,0,0.4)] sm:text-xs" style={{ left: `${a.nazev[0] * 100}%`, top: `${a.nazev[1] * 100}%` }}>
+              <div key={`s-${key}`} className="pointer-events-none absolute z-[3] -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-[#16132b] bg-[#3a2a1a] px-2 py-0.5 text-center text-xs font-extrabold leading-tight text-[#ffd76b] shadow-[0_2px_0_rgba(0,0,0,0.4)] sm:text-xs" style={{ left: `${a.nazev[0] * 100}%`, top: `${a.nazev[1] * 100}%` }}>
                 {wt.stalls[key].name}
-                <span className="block text-[9px] font-semibold text-white/80 sm:text-[10px]">{c.have}/{c.total}</span>
+                <span className="block text-xs font-semibold text-white/80 sm:text-xs">{c.have}/{c.total}</span>
               </div>
             );
           })}
-          <div className="pointer-events-none absolute z-[3] -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-[#16132b] bg-[#3a2a1a] px-2 py-0.5 text-[10px] font-extrabold text-[#ffd76b] sm:text-xs" style={{ left: `${data.lod[0] * 100}%`, top: `${data.lod[1] * 100 + def.prop.labelDy}%` }}>
+          <div className="pointer-events-none absolute z-[3] -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-[#16132b] bg-[#3a2a1a] px-2 py-0.5 text-xs font-extrabold text-[#ffd76b] sm:text-xs" style={{ left: `${data.lod[0] * 100}%`, top: `${data.lod[1] * 100 + def.prop.labelDy}%` }}>
             ⚓ {wt.stalls.lod.name}
           </div>
 
           {/* bublina obchodníka */}
           {hover && hover !== "lod" && (
             <div className="pointer-events-none absolute z-[5] max-w-[16rem] -translate-x-1/2 -translate-y-full rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1.5 text-center text-xs font-bold shadow-[0_3px_0_var(--shadow-ink)] sm:text-sm" style={{ left: `${data.kotvy[hover].bublina[0] * 100}%`, top: `${data.kotvy[hover].bublina[1] * 100}%` }}>
-              <span className="block text-[10px] font-extrabold text-[var(--brand-600)]">{wt.stalls[hover].npc}</span>
+              <span className="block text-xs font-extrabold text-[var(--brand-600)]">{wt.stalls[hover].npc}</span>
               {wt.stalls[hover].hello[0]}
             </div>
           )}
@@ -756,7 +756,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
       )}
       {/* hláška o nákupu či chybě: mimo scénu, aby byla vidět i ve 3D */}
       {toast && (
-        <div role="status" className={`fixed bottom-6 left-1/2 z-[70] max-w-[90vw] -translate-x-1/2 rounded-full border-2 border-[var(--edge)] px-4 py-2 text-sm font-bold shadow-[0_3px_0_var(--shadow-ink)] ${toast.ok ? "bg-[var(--accent-green)] text-[#16132b]" : "bg-[var(--danger)] text-white"}`}>
+        <div role="status" className={`fixed bottom-6 left-1/2 z-[70] max-w-[90vw] -translate-x-1/2 rounded-full border-2 border-[var(--edge)] px-4 py-2 text-sm font-bold shadow-[0_3px_0_var(--shadow-ink)] ${toast.ok ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"}`}>
           {toast.text}
         </div>
       )}
@@ -791,7 +791,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
                   <h3 className="font-bold">{bundle.names[locale]}</h3>
                   <ul className="flex flex-wrap gap-1.5 text-xs">
                     {bundle.itemIds.map((id) => (
-                      <li key={id} className={`rounded-lg border-2 px-2 py-0.5 ${owned.has(id) ? "border-[var(--accent-green)] text-[var(--accent-green)]" : "border-[var(--edge)]"}`}>
+                      <li key={id} className={`rounded-lg border-2 px-2 py-0.5 ${owned.has(id) ? "border-[var(--accent-green)] text-[var(--success-text)]" : "border-[var(--edge)]"}`}>
                         {owned.has(id) ? "✓ " : ""}
                         {SHOP_ITEMS.find((i) => i.id === id)?.names[locale]}
                       </li>
@@ -801,7 +801,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
                     type="button"
                     disabled={done || busy !== null || points < price}
                     onClick={() => void post({ action: "buyBundle", id: bundle.id }, x.bundleBought.replace("{name}", bundle.names[locale]), `bundle-${bundle.id}`)}
-                    className="btn-bouncy bg-[var(--brand-500)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
+                    className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
                   >
                     {done ? x.bundleOwned : `⭐ ${price} (${full}) · ${x.bundleBuy}`}
                   </button>
@@ -828,9 +828,9 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
                   <div className="relative">
                     <Preview item={item} locale={locale} avatar={ready?.equipped.avatar ?? null} />
                     {onSale ? (
-                      <span className="pill absolute left-2 top-2 bg-[var(--danger)] px-2 py-0.5 text-[11px] text-white">-{Math.round(DEAL_DISCOUNT * 100)} %</span>
+                      <span className="pill absolute left-2 top-2 bg-[var(--danger-fill)] px-2 py-0.5 text-xs text-white">-{Math.round(DEAL_DISCOUNT * 100)} %</span>
                     ) : (
-                      item.tag && <span className="pill absolute left-2 top-2 bg-[var(--accent-500)] px-2 py-0.5 text-[11px] text-white">{item.tag === "new" ? t.tagNew : t.tagPopular}</span>
+                      item.tag && <span className="pill absolute left-2 top-2 bg-[var(--accent-500)] px-2 py-0.5 text-xs text-white">{item.tag === "new" ? t.tagNew : t.tagPopular}</span>
                     )}
                   </div>
                   <h3 className="text-sm font-bold leading-tight">{item.names[locale]}</h3>
@@ -839,7 +839,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
                       type="button"
                       disabled={!ready || busy !== null || missing > 0}
                       onClick={() => buy(item, open)}
-                      className="btn-bouncy bg-[var(--brand-500)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+                      className="btn-bouncy bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       {ready && missing > 0 ? t.needPoints.replace("{n}", String(missing)) : (
                         <>
@@ -849,13 +849,13 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
                     </button>
                   ) : (
                     <>
-                      <p className="text-sm font-semibold text-[var(--accent-green)]">✓ {t.owned}</p>
+                      <p className="text-sm font-semibold text-[var(--success-text)]">✓ {t.owned}</p>
                       {equippable && (
                         <button
                           type="button"
                           disabled={busy !== null}
                           onClick={() => equip(item, isEquipped(item) && (item.kind === "frame" || item.kind === "banner"))}
-                          className={`btn-bouncy px-3 py-2 text-sm font-bold disabled:opacity-45 ${isEquipped(item) ? "bg-[var(--surface-muted)]" : "bg-[var(--accent-yellow)] text-[#16132b]"}`}
+                          className={`btn-bouncy px-3 py-2 text-sm font-bold disabled:opacity-45 ${isEquipped(item) ? "bg-[var(--surface-muted)]" : "accent-paper"}`}
                         >
                           {isEquipped(item) ? (item.kind === "frame" || item.kind === "banner" ? t.unequip : `✓ ${t.equipped}`) : t.equip}
                         </button>
@@ -896,7 +896,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
             {!ready && <p className="mb-3 text-sm text-[var(--muted)]">{m.loginHint}</p>}
             {ready && needLevel && <p className="mb-3 text-sm font-bold text-[var(--danger)]">{ut.needLevel.replace("{level}", String(w.unlock.level))}</p>}
             {ready && !needLevel && missing > 0 && <p className="mb-3 text-sm font-bold text-[var(--danger)]">{ut.needPoints.replace("{n}", String(missing))}</p>}
-            <button type="button" disabled={!ready || busy !== null || needLevel || missing > 0} onClick={() => unlockWorld(w.id)} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45">
+            <button type="button" disabled={!ready || busy !== null || needLevel || missing > 0} onClick={() => unlockWorld(w.id)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45">
               {ut.button.replace("{points}", String(w.unlock.points))}
             </button>
           </Modal>
@@ -913,7 +913,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
               <input type="email" value={gift.email} onChange={(e) => setGift({ id: gift.id, email: e.target.value })} className="rounded-lg border border-[var(--border-soft)] px-3 py-2 outline-none focus:border-[var(--brand-500)]" />
             </label>
             <div className="mt-3 flex gap-2">
-              <button type="button" disabled={busy !== null || !gift.email.includes("@")} onClick={() => sendGift(item, gift.email)} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45">
+              <button type="button" disabled={busy !== null || !gift.email.includes("@")} onClick={() => sendGift(item, gift.email)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45">
                 {m.giftSend}
               </button>
               <button type="button" onClick={() => setGift(null)} className="btn-bouncy bg-[var(--surface)] px-4 py-2 text-sm font-bold">

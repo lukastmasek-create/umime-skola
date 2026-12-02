@@ -265,22 +265,22 @@ export default function Encyclopedia3D() {
 const CSS = `
 .enc3d-card{border:2px solid var(--edge,#3b3f66);border-radius:12px;background:var(--surface,#171a33);padding:12px}
 .enc3d-input{border:2px solid var(--edge,#3b3f66);border-radius:8px;background:transparent;color:inherit;padding:8px 10px;font-weight:400}
-.enc3d-chip,.enc3d-btn{border:2px solid var(--edge,#3b3f66);border-radius:999px;background:transparent;color:inherit;padding:4px 12px;font-size:.875rem;cursor:pointer}
+.enc3d-chip,.enc3d-btn{border:2px solid var(--edge,#3b3f66);border-radius:999px;background:transparent;color:inherit;padding:4px 12px;font-size:1rem;cursor:pointer}
 .enc3d-btn{border-radius:8px}
-.enc3d-chip.is-on{background:#7c6cff;border-color:#7c6cff;color:#fff}
+.enc3d-chip.is-on{background:#4636b3;border-color:#a99bff;color:#fff}
 .enc3d-chip:focus-visible,.enc3d-btn:focus-visible,.enc3d-part:focus-visible,.enc3d-input:focus-visible,.enc3d-canvas:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 .enc3d-viewer{position:relative}
 .enc3d-stage{position:relative;height:min(68vh,36rem);min-height:20rem;border-radius:12px;overflow:hidden;border:2px solid var(--edge,#3b3f66);background:radial-gradient(ellipse at 50% 35%,#2a2f5c 0%,#12142a 70%)}
 .enc3d-canvas{position:absolute;inset:0;touch-action:none}
 .enc3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.enc3d-hotspot{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(124,108,255,.85);color:#fff;font-size:11px;font-weight:700;line-height:1;pointer-events:auto;cursor:pointer;padding:0}
+.enc3d-hotspot{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(124,108,255,.85);color:#fff;font-size:1rem;font-weight:700;line-height:1;pointer-events:auto;cursor:pointer;padding:0}
 .enc3d-hotspot.is-selected{background:#ffb703;color:#000;box-shadow:0 0 0 4px rgba(255,183,3,.35)}
-.enc3d-help{position:absolute;left:10px;bottom:6px;right:10px;margin:0;font-size:.7rem;color:#c8cbe6;pointer-events:none;text-shadow:0 1px 2px #000}
+.enc3d-help{position:absolute;left:10px;bottom:6px;right:10px;margin:0;font-size:1rem;color:#c8cbe6;pointer-events:none;text-shadow:0 1px 2px #000}
 .enc3d-placeholder{display:flex;align-items:center;justify-content:center;min-height:20rem;border-radius:12px;border:2px dashed var(--edge,#3b3f66);color:var(--muted,#aab)}
-.enc3d-part{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:2px solid transparent;border-radius:8px;background:transparent;color:inherit;padding:4px 6px;font-size:.875rem;cursor:pointer}
+.enc3d-part{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:2px solid transparent;border-radius:8px;background:transparent;color:inherit;padding:4px 6px;font-size:1rem;cursor:pointer}
 .enc3d-part:hover{background:rgba(124,108,255,.15)}
 .enc3d-part.is-selected{border-color:#ffb703;background:rgba(255,183,3,.12)}
 .enc3d-part.is-hit{text-decoration:underline}
-.enc3d-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#7c6cff;color:#fff;font-size:11px;font-weight:700;flex:none}
+.enc3d-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#7c6cff;color:#fff;font-size:1rem;font-weight:700;flex:none}
 @media (prefers-reduced-motion:reduce){.enc3d-root *{transition:none!important;animation:none!important}}
 `;

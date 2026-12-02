@@ -127,7 +127,7 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
     return (
       <div className="card flex flex-col items-start gap-3 p-6">
         <p className="text-[var(--muted)]">{t.loginNeeded}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">
+        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
           {t.login}
         </Link>
       </div>
@@ -137,7 +137,7 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
   const heading = { fontFamily: "var(--font-heading)" } as const;
   const cardTotal = Object.values(data.cards).reduce((a, b) => a + b, 0);
   const tabClass = (active: boolean) =>
-    `btn-bouncy px-4 py-2 text-sm font-bold ${active ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)]"}`;
+    `btn-bouncy px-4 py-2 text-sm font-bold ${active ? "accent-paper" : "bg-[var(--surface)]"}`;
 
   return (
     <div className="flex flex-col gap-5">
@@ -231,7 +231,7 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
                               post({ action: "place", slot: FURNITURE.indexOf(f), id: f.id })
                             : setSelected(selected === f.id ? null : f.id)
                       }
-                      className={`btn-bouncy px-3 py-1.5 text-xs font-bold ${selected === f.id ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)]"}`}
+                      className={`btn-bouncy px-3 py-1.5 text-xs font-bold ${selected === f.id ? "accent-paper" : "bg-[var(--surface)]"}`}
                     >
                       {placed ? t.remove : t.place}
                     </button>
@@ -240,7 +240,7 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
                       type="button"
                       disabled={busy || data.points < f.price}
                       onClick={() => post({ action: "buy", id: f.id })}
-                      className="btn-bouncy bg-[var(--brand-500)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
+                      className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
                     >
                       {fill(t.buy, f.price)}
                     </button>

@@ -76,7 +76,7 @@ export function ParentalGuard({ locale }: { locale: Locale }) {
             }}
           >
             <input type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} placeholder={t.pin} className="rounded-xl border-2 border-white/40 bg-white/10 px-3 py-2 text-sm text-white" />
-            <button type="submit" className="btn-bouncy bg-[var(--accent-yellow)] px-4 py-2 text-sm font-bold text-[#16132b]">
+            <button type="submit" className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold">
               {t.unlock}
             </button>
           </form>

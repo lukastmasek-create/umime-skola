@@ -453,12 +453,12 @@ export default function Constellation({ data }: { data: ConstellationData }) {
         }
         g.globalAlpha = 1;
         const focus = n.id === sel || n.id === hoverRef.current || v.hitSet.has(n.id) || (sel && (v.pre.has(n.id) || v.dep.has(n.id)) && c.k > 0.6);
-        if (visible && (focus || c.k >= 1.5)) labels.push({ text: n.title, x, y: y + r + 13, strong: !!focus });
+        if (visible && (focus || c.k >= 1.5)) labels.push({ text: n.title, x, y: y + r + 19, strong: !!focus });
       }
 
       // Názvy předmětů při malém přiblížení.
       if (c.k < 1.1 && v.subjectFilter === "all") {
-        g.font = "700 13px system-ui, sans-serif";
+        g.font = "700 17px system-ui, sans-serif";
         g.textAlign = "center";
         for (const s of subjects) {
           const members = nodes.filter((n) => n.subject === s.slug);
@@ -481,7 +481,7 @@ export default function Constellation({ data }: { data: ConstellationData }) {
       // Popisky (nakonec, aby je nepřekrývaly hvězdy).
       g.textAlign = "center";
       for (const l of labels) {
-        g.font = `${l.strong ? 700 : 400} ${l.strong ? 13 : 11}px system-ui, sans-serif`;
+        g.font = `${l.strong ? 700 : 500} 16px system-ui, sans-serif`;
         g.lineWidth = 3;
         g.strokeStyle = "rgba(10,12,30,0.85)";
         g.strokeText(l.text, l.x, l.y);
@@ -724,8 +724,8 @@ export default function Constellation({ data }: { data: ConstellationData }) {
 const CSS = `
 .kon-card{border:2px solid var(--edge,#3b3f66);border-radius:12px;background:var(--surface,#171a33);padding:12px}
 .kon-input{border:2px solid var(--edge,#3b3f66);border-radius:8px;background:transparent;color:inherit;padding:8px 10px;font-weight:400}
-.kon-input option{color:#000}
-.kon-btn,.kon-chip{border:2px solid var(--edge,#3b3f66);border-radius:8px;background:transparent;color:inherit;padding:6px 12px;font-size:.875rem;cursor:pointer}
+.kon-input option{color:var(--foreground);background:var(--surface)}
+.kon-btn,.kon-chip{border:2px solid var(--edge,#3b3f66);border-radius:8px;background:transparent;color:inherit;padding:6px 12px;font-size:1rem;cursor:pointer}
 .kon-chip{border-radius:999px;padding:3px 10px}
 .kon-btn:hover,.kon-chip:hover{background:rgba(124,108,255,.18)}
 .kon-btn:focus-visible,.kon-chip:focus-visible,.kon-input:focus-visible,.kon-link:focus-visible,.kon-canvas:focus-visible,.kon-list:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
@@ -733,6 +733,6 @@ const CSS = `
 .kon-canvas{display:block;touch-action:none}
 .kon-link{background:none;border:0;color:inherit;text-align:left;padding:2px 0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(160,170,230,.5);text-underline-offset:3px}
 .kon-link.is-sel{font-weight:700;text-decoration-color:#ffd166}
-.kon-sub{color:var(--muted,#9aa);font-size:.8em}
+.kon-sub{color:var(--muted);font-size:1rem}
 .kon-list{max-height:22rem;overflow:auto;padding-right:6px}
 `;

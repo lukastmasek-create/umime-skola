@@ -115,7 +115,7 @@ export default async function CoursePage({
             <span
               className={`pill h-10 w-10 items-center justify-center text-base font-bold ${
                 available
-                  ? "bg-[var(--brand-500)] text-white"
+                  ? "bg-[var(--brand-fill)] text-white"
                   : "bg-[var(--surface-muted)] text-[var(--faint)]"
               }`}
             >

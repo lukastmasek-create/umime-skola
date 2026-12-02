@@ -109,7 +109,7 @@ export function SocialView({ locale }: { locale: Locale }) {
     return (
       <div className="card flex flex-col items-start gap-3 p-6">
         <p className="text-[var(--muted)]">{t.loginNeeded}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">
+        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
           {t.login}
         </Link>
       </div>
@@ -148,14 +148,14 @@ export function SocialView({ locale }: { locale: Locale }) {
             {league.rows.map((row, i) => (
               <li key={row.id}>
                 {i === 0 && league.promote > 0 && (
-                  <p className="my-1 text-xs font-bold text-[var(--accent-500)]">▲ {t.promoteZone}</p>
+                  <p className="my-1 text-xs font-bold text-[var(--notice-text)]">▲ {t.promoteZone}</p>
                 )}
                 {i === league.rows.length - league.demote && league.demote > 0 && (
                   <p className="my-1 text-xs font-bold text-[var(--danger)]">▼ {t.demoteZone}</p>
                 )}
                 <div
                   className={`flex items-center gap-3 rounded-xl border-2 px-3 py-1.5 ${
-                    row.me ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-[var(--border-soft)]"
+                    row.me ? "border-[var(--edge)] accent-paper" : "border-[var(--border-soft)]"
                   }`}
                 >
                   <span className="w-6 text-sm font-bold">{i + 1}.</span>
@@ -185,7 +185,7 @@ export function SocialView({ locale }: { locale: Locale }) {
             }}
           >
             <input className={input} value={name} onChange={(e) => setName(e.target.value)} maxLength={30} placeholder={t.groupNamePlaceholder} />
-            <button disabled={busy || name.trim().length < 2} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">
+            <button disabled={busy || name.trim().length < 2} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">
               {t.create}
             </button>
           </form>
@@ -273,7 +273,7 @@ export function SocialView({ locale }: { locale: Locale }) {
             </div>
             {d.incoming && (
               <div className="flex gap-2">
-                <button disabled={busy} onClick={() => act({ action: "accept", duelId: d.id })} className="btn-bouncy bg-[var(--brand-500)] px-3 py-1.5 text-xs font-bold text-white">
+                <button disabled={busy} onClick={() => act({ action: "accept", duelId: d.id })} className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-bold text-white">
                   {t.accept}
                 </button>
                 <button disabled={busy} onClick={() => act({ action: "decline", duelId: d.id })} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-xs font-bold">

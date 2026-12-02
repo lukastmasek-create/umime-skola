@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Pixelify_Sans, Onest, Pangolin, Jersey_10 } from "next/font/google";
+import { Onest } from "next/font/google";
 import "../globals.css";
 import "../site-chrome.css";
 import "../learning-motion.css";
@@ -36,29 +36,6 @@ import { tr8 } from "@/i18n/config";
 
 const SKIP_LINK = tr8("Přeskočit na obsah", "Skip to content", "Zum Inhalt springen", "Перейти к содержимому", "Перейти до вмісту", "本文へスキップ", "Saltar al contenido", "Aller au contenu");
 const SITE_INFO_LINKS = tr8("Informace o webu", "Site information", "Informationen zur Website", "Информация о сайте", "Інформація про сайт", "サイト情報", "Información del sitio", "Informations sur le site");
-
-// Pixelový nadpisový font (Minecraft styl) s latin-ext pro češtinu.
-const heading = Pixelify_Sans({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: "variable",
-  variable: "--font-heading",
-});
-
-// Písmo hlavního nadpisu úvodní stránky (ručně psané, s azbukou a latin-ext).
-const heroFont = Pangolin({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: "400",
-  preload: false,
-  variable: "--font-hero",
-});
-
-// Pixelové písmo pro nadpisy a tlačítka „arkádového“ vzhledu (Stálé hry, Únikovky, Materiály, Moje sady).
-const pixel = Jersey_10({
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  preload: false,
-  variable: "--font-pixel",
-});
 
 const body = Onest({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -103,7 +80,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`h-full antialiased ${heading.variable} ${body.variable} ${heroFont.variable} ${pixel.variable}`}
+      className={`h-full antialiased ${body.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

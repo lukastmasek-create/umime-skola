@@ -49,7 +49,7 @@ export function MistakeNotebook({ locale }: { locale: Locale }) {
               <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                 {g.title}
               </h2>
-              <Link href={`/${locale}/opakovani?kurz=${g.id}`} className="btn-bouncy bg-[var(--brand-500)] px-3 py-1.5 text-sm font-bold text-white print:hidden">
+              <Link href={`/${locale}/opakovani?kurz=${g.id}`} className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white print:hidden">
                 {t.practice}
               </Link>
             </div>
@@ -60,7 +60,7 @@ export function MistakeNotebook({ locale }: { locale: Locale }) {
                     {i + 1}. {e.prompt}
                   </p>
                   <p className="mt-1 text-sm">
-                    <span className="font-bold text-[var(--accent-green)]">{t.correctAnswer}: </span>
+                    <span className="font-bold text-[var(--success-text)]">{t.correctAnswer}: </span>
                     {e.answer}
                   </p>
                   {e.explanation && <p className="mt-1 text-sm text-[var(--muted)]">{e.explanation}</p>}

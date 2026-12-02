@@ -1010,13 +1010,13 @@ export function SubjectGlobe({ locale, subjects }: { locale: Locale; subjects: S
                 >
                   <span className="flex items-center gap-2">
                     <Icon name={s.slug} size={32} className="shrink-0" />
-                    <span className="text-[13px] font-bold leading-tight">{s.label}</span>
+                    <span className="text-xs font-bold leading-tight">{s.label}</span>
                   </span>
                   <span className="h-1.5 overflow-hidden rounded-full bg-black/15" aria-hidden>
                     <span className="block h-full rounded-full bg-[#16132b]/70" style={{ width: `${pct}%`, transition: "width 0.6s ease" }} />
                   </span>
                   {sum && sum.due > 0 && (
-                    <span className="absolute -right-1.5 -top-1.5 rounded-full border-2 border-[#16132b] bg-[#ffd24d] px-1.5 text-[11px] font-extrabold leading-5" title={fmt(t.review, { n: sum.due })}>
+                    <span className="absolute -right-1.5 -top-1.5 rounded-full border-2 border-[#16132b] bg-[#ffd24d] px-1.5 text-xs font-extrabold leading-5" title={fmt(t.review, { n: sum.due })}>
                       {sum.due}
                     </span>
                   )}
@@ -1066,7 +1066,7 @@ export function SubjectGlobe({ locale, subjects }: { locale: Locale; subjects: S
               {t.openCourses}
             </Link>
             {summary && summary.due > 0 && (
-              <Link href={`/${locale}/opakovani`} className="btn-bouncy bg-[var(--accent-yellow)] px-4 py-2 text-sm font-bold text-[#16132b]">
+              <Link href={`/${locale}/opakovani`} className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold">
                 {fmt(t.review, { n: summary.due })}
               </Link>
             )}

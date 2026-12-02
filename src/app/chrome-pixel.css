@@ -24,14 +24,21 @@
   --surface: var(--cp-panel);
   --surface-muted: var(--cp-panel-2);
   --foreground: #f6f1e4;
-  --muted: #cfc8e4;
+  --muted: #e0e0ef;
   --faint: #9d96bf;
   --edge: var(--cp-edge);
   --border: #2c3a7a;
   --border-soft: #2c3a7a;
   --shadow-ink: rgba(4, 6, 18, 0.6);
   --focus-ring: #8ea2ff;
-  --brand-500: #5a6cff;
+  --brand-500: #aab4ff;
+  --brand-600: #bcc4ff;
+  --brand-700: #d3d8ff;
+  --brand-50: #2a3361;
+  --success-text: #92f0bf;
+  --warning-text: #ffe091;
+  --info-text: #a5dcff;
+  --notice-text: #ffb5a8;
   --accent-500: #ff7a5c;
   color: var(--foreground);
   isolation: isolate;
@@ -77,9 +84,9 @@
   translate: 0 -1px;
   color: #fff; background: var(--cp-panel-2) !important; box-shadow: var(--cp-ctl) !important;
 }
-.site-header.chrome-px .nav-group[class*="bg-"]:not(:hover):not([aria-expanded="true"]) {
+.site-header.chrome-px .nav-group[data-active]:not(:hover):not([aria-expanded="true"]) {
   /* aktivní skupina (zvýrazněná komponentou) */
-  color: #16132b; background: var(--cp-gold) !important; text-shadow: none; box-shadow: var(--cp-frame), inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 4px 0 0 rgba(4, 6, 18, 0.55) !important;
+  color: #16132b; background: linear-gradient(#fff calc(100% - 3px), var(--cp-gold) 0) !important; text-shadow: none; box-shadow: var(--cp-frame), inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 4px 0 0 rgba(4, 6, 18, 0.55) !important;
 }
 
 /* obchod */
@@ -188,7 +195,7 @@ html[data-motion="off"] .site-header.chrome-px .site-menu .menu-card > button:ho
 
 /* Přihlásit, Registrovat and Menu share one size */
 .site-header.chrome-px :is(a[href$="/prihlaseni"], a[href$="/registrace"], button[aria-controls="mobile-menu"]) {
-  box-sizing: border-box; height: 44px; min-height: 44px; padding-block: 0; white-space: nowrap;
+  box-sizing: border-box; min-height: 44px; padding-block: .25rem; white-space: nowrap;
   align-items: center; justify-content: center;
 }
 .site-header.chrome-px a[href$="/prihlaseni"] {
@@ -196,7 +203,7 @@ html[data-motion="off"] .site-header.chrome-px .site-menu .menu-card > button:ho
 }
 @media (min-width: 1280px) {
   .site-header.chrome-px :is(a[href$="/prihlaseni"], a[href$="/registrace"], button[aria-controls="mobile-menu"]) {
-    width: 9.5rem; padding-inline: 0.75rem; white-space: normal; text-align: center;
+    width: min(9.5rem, 11vw); min-height: max(44px, 3rem); padding-inline: 0.75rem; white-space: normal; text-align: center;
   }
 }
 .site-header.chrome-px .site-menu > div > div > button {
@@ -204,7 +211,7 @@ html[data-motion="off"] .site-header.chrome-px .site-menu .menu-card > button:ho
 }
 
 .site-header.chrome-px .site-menu .menu-card > button[data-active] {
-  background: var(--cp-gold) !important; color: #16132b;
+  background: linear-gradient(#fff calc(100% - 3px), var(--cp-gold) 0) !important; color: #16132b;
 }
 
 /* ---------------------------------------------------------------- patička */
@@ -285,7 +292,7 @@ body > footer.site-footer.chrome-px::before {
 .site-footer.chrome-px .sketch-chip:active {
   translate: 0 2px; transition-duration: 0.08s;
 }
-.site-footer.chrome-px .sf-contact .footer-link { font-family: var(--font-body), sans-serif; font-size: 0.9rem; font-weight: 600; }
+.site-footer.chrome-px .sf-contact .footer-link { font-family: var(--font-body), sans-serif; font-size: 1rem; font-weight: 600; }
 .site-footer.chrome-px .sketch-chip-ico { color: var(--cp-gold); }
 
 .sf-ground { margin-top: 12px !important; }
@@ -293,7 +300,7 @@ body > footer.site-footer.chrome-px::before {
 .sf-copy {
   position: relative; z-index: 1; margin: 0; padding: 12px 16px 16px; text-align: center;
   background: linear-gradient(#0a0f2400, #0a0f24d9 60%); box-shadow: none;
-  color: #f3dcc0; font-family: var(--font-body), system-ui, sans-serif; font-size: .9375rem;
+  color: #f3dcc0; font-family: var(--font-body), system-ui, sans-serif; font-size: 1rem;
 }
 
 @media (max-width: 639px) {

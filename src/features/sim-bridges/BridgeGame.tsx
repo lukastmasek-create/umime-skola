@@ -85,7 +85,7 @@ export function BridgeGame() {
             type="button"
             aria-pressed={l.id === levelId}
             onClick={() => setLevelId(l.id)}
-            className={`${btn} ${l.id === levelId ? "!bg-[var(--brand-500)] !text-white" : ""}`}
+            className={`${btn} ${l.id === levelId ? "!bg-[var(--brand-fill)] !text-white" : ""}`}
           >
             <span className="font-mono text-xs opacity-80">{l.sandbox ? "∞" : i + 1}</span>
             {l.name}
@@ -612,7 +612,7 @@ function Workbench({ level, onDone, onNext }: { level: Level; onDone: (id: strin
                   setTool(t);
                   setPending(null);
                 }}
-                className={`${btn} flex-1 ${tool === t ? "!bg-[var(--brand-500)] !text-white" : ""}`}
+                className={`${btn} flex-1 ${tool === t ? "!bg-[var(--brand-fill)] !text-white" : ""}`}
               >
                 {T.tools[t]}
               </button>
@@ -634,15 +634,15 @@ function Workbench({ level, onDone, onNext }: { level: Level; onDone: (id: strin
                     setTool("build");
                   }}
                   title={T.materials[id].note}
-                  className={`${btn} !justify-start !text-left ${mat === id ? "!bg-[var(--brand-500)] !text-white" : ""}`}
+                  className={`${btn} !justify-start !text-left ${mat === id ? "!bg-[var(--brand-fill)] !text-white" : ""}`}
                 >
                   <span aria-hidden className="inline-block h-3 w-3 shrink-0 border border-black" style={{ background: m.color }} />
                   <span className="min-w-0">
                     <span className="block leading-tight">
-                      <span className="font-mono text-[10px] opacity-70">{i + 1} </span>
+                      <span className="font-mono text-xs opacity-70">{i + 1} </span>
                       {T.materials[id].name}
                     </span>
-                    <span className="block text-[10px] font-normal opacity-80">
+                    <span className="block text-xs font-normal opacity-80">
                       {m.costPerM} Kč/m · {Math.round(m.tensionCap / 1000)} kN
                     </span>
                   </span>
@@ -669,7 +669,7 @@ function Workbench({ level, onDone, onNext }: { level: Level; onDone: (id: strin
           {level.budget !== null && (
             <div className="mt-2 h-2 w-full bg-[var(--surface-muted)]" aria-hidden>
               <div
-                className={`h-full ${overBudget ? "bg-[var(--danger)]" : "bg-[var(--accent-green)]"}`}
+                className={`h-full ${overBudget ? "bg-[var(--danger-fill)]" : "bg-[var(--accent-green)]"}`}
                 style={{ width: `${Math.min(100, (cost.total / level.budget) * 100)}%` }}
               />
             </div>
@@ -679,7 +679,7 @@ function Workbench({ level, onDone, onNext }: { level: Level; onDone: (id: strin
               {rigid.enough ? T.rigidityOk : T.rigidityLow} ({rigid.members} + {rigid.reactions} {rigid.enough ? "≥" : "<"} {2 * rigid.joints})
             </p>
           )}
-          {!deck.continuous && design.members.length > 0 && <p className="mt-1 text-xs text-[var(--accent-yellow)]">{T.preflight.noDeck}</p>}
+          {!deck.continuous && design.members.length > 0 && <p className="mt-1 text-xs text-[var(--warning-text)]">{T.preflight.noDeck}</p>}
         </section>
 
         <section className="space-y-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 text-sm">

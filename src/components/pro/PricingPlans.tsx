@@ -33,7 +33,7 @@ export function PricingPlans({ plans, labels, locale }: { plans: PlanCard[]; lab
             type="button"
             aria-pressed={yearly === y}
             onClick={() => setYearly(y)}
-            className={`rounded-full px-5 py-2 text-sm font-bold transition-colors ${yearly === y ? "bg-[var(--brand-500)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}
+            className={`rounded-full px-5 py-2 text-sm font-bold transition-colors ${yearly === y ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}
           >
             {y ? labels.yearly : labels.monthly}
           </button>
@@ -66,7 +66,7 @@ export function PricingPlans({ plans, labels, locale }: { plans: PlanCard[]; lab
               <ul className="mt-5 grid gap-2.5">
                 {p.perks.map((perk, k) => (
                   <li key={perk} style={{ "--i": k } as CSSProperties} className="pro-perk flex items-start gap-2.5 border-t border-[var(--edge)]/20 pt-2.5 text-sm">
-                    <ProIcon name="check" className="mt-0.5 size-4 shrink-0 text-[var(--accent-green)]" />
+                    <ProIcon name="check" className="mt-0.5 size-4 shrink-0 text-[var(--success-text)]" />
                     <span>{perk}</span>
                   </li>
                 ))}

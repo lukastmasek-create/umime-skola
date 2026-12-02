@@ -20,7 +20,7 @@ type CourseRef = { slug?: string; courseId?: string; title: string };
 
 const input = "w-full rounded-xl border-2 border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm";
 const btn = "btn-secondary px-3 py-1.5 text-sm font-bold";
-const primary = "btn-bouncy bg-[var(--brand-500)] px-4 py-2 font-bold text-white disabled:opacity-50";
+const primary = "btn-bouncy bg-[var(--brand-fill)] px-4 py-2 font-bold text-white disabled:opacity-50";
 
 const blankStep = (): StoryStep => ({ clue: "", question: "", options: ["", ""], correctIndex: 0 });
 
@@ -175,7 +175,7 @@ export function DilnaTool({ locale }: { locale: Locale }) {
 
       <div className="flex flex-wrap gap-2" role="tablist">
         {(["make", "library", "shared"] as Tab[]).map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${tab === k ? "bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${tab === k ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
             {k === "make" ? t.tabMake : k === "library" ? t.tabLibrary : t.tabShared}
           </button>
         ))}
@@ -190,7 +190,7 @@ export function DilnaTool({ locale }: { locale: Locale }) {
             <p className="text-sm font-bold">{t.kindLabel}</p>
             <div className="flex flex-wrap gap-2">
               {DILNA_KINDS.map((k) => (
-                <button key={k} type="button" disabled={!!draft} aria-pressed={kind === k} onClick={() => setKind(k)} className={`px-3 py-1.5 text-sm font-bold ${kind === k ? "btn-bouncy bg-[var(--brand-500)] text-white" : "btn-secondary"} disabled:opacity-50`}>
+                <button key={k} type="button" disabled={!!draft} aria-pressed={kind === k} onClick={() => setKind(k)} className={`px-3 py-1.5 text-sm font-bold ${kind === k ? "btn-bouncy bg-[var(--brand-fill)] text-white" : "btn-secondary"} disabled:opacity-50`}>
                   {t.kinds[k].name}
                 </button>
               ))}
@@ -206,7 +206,7 @@ export function DilnaTool({ locale }: { locale: Locale }) {
               <p className="text-sm font-bold">{t.sourceLabel}</p>
               <div className="flex flex-wrap gap-2">
                 {(["text", "course", "gap"] as Source[]).map((s) => (
-                  <button key={s} type="button" aria-pressed={source === s} onClick={() => { setSource(s); setCourse(null); }} className={`px-3 py-1.5 text-sm font-bold ${source === s ? "btn-bouncy bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+                  <button key={s} type="button" aria-pressed={source === s} onClick={() => { setSource(s); setCourse(null); }} className={`px-3 py-1.5 text-sm font-bold ${source === s ? "btn-bouncy bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
                     {s === "text" ? t.sourceText : s === "course" ? t.sourceCourse : t.sourceGap}
                   </button>
                 ))}
@@ -308,7 +308,7 @@ export function DilnaTool({ locale }: { locale: Locale }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-bold">{g.title}</span>
                   <span className="text-xs text-[var(--muted)]">{t.kinds[g.game.kind].name}</span>
-                  {g.sharedAt && <span className="rounded-full bg-[var(--brand-500)] px-2 py-0.5 text-xs font-bold text-white">{t.sharedBadge}</span>}
+                  {g.sharedAt && <span className="rounded-full bg-[var(--brand-fill)] px-2 py-0.5 text-xs font-bold text-white">{t.sharedBadge}</span>}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" onClick={() => setPlaying(g.game)} className={btn}>{t.play}</button>

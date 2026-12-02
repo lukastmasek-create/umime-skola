@@ -44,7 +44,7 @@ export default function DetectiveApp() {
               <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--muted)]">{m.tagline}</p>
               <p className="mt-3 text-sm" aria-label={p?.best && p.best.grade !== "D" ? T.stars(p.best.stars) : T.notSolved}>
                 {p?.best && p.best.grade !== "D" ? (
-                  <span className="font-bold text-[var(--accent-green)]">
+                  <span className="font-bold text-[var(--success-text)]">
                     {T.solved}
                     <span aria-hidden> · {"★".repeat(p.best.stars)}{"☆".repeat(3 - p.best.stars)}</span>
                   </span>

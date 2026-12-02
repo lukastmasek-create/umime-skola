@@ -168,7 +168,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
             >
               <span aria-hidden>{def.icon}</span>
               <span>{def.names[locale]}</span>
-              <span className={`font-mono ${ok ? "text-[var(--accent-green)]" : "text-[var(--danger)]"}`}>
+              <span className={`font-mono ${ok ? "text-[var(--success-text)]" : "text-[var(--danger)]"}`}>
                 {have(id)}/{c}
               </span>
             </li>
@@ -215,7 +215,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                   type="button"
                   disabled={!!busy || inv <= 0}
                   onClick={() => act(`use:${r.id}`, { action: "use", id: r.id })}
-                  className="btn-bouncy bg-[var(--accent-yellow)] px-3 py-1 text-xs font-bold text-[#16132b] disabled:opacity-40"
+                  className="btn-bouncy accent-paper px-3 py-1 text-xs font-bold disabled:opacity-40"
                 >
                   {t.use}
                 </button>
@@ -223,7 +223,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                   type="button"
                   disabled={!!busy || !affordable}
                   onClick={() => act(`craft:${r.id}`, { action: "craft", id: r.id })}
-                  className="btn-bouncy bg-[var(--brand-500)] px-3 py-1 text-xs font-bold text-white disabled:opacity-40"
+                  className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1 text-xs font-bold text-white disabled:opacity-40"
                 >
                   {busy === `craft:${r.id}` ? t.crafting : t.craft}
                 </button>
@@ -231,7 +231,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
             </>
           ) : owned ? (
             <>
-              <span className="text-xs font-bold text-[var(--accent-green)]">✓ {t.owned}</span>
+              <span className="text-xs font-bold text-[var(--success-text)]">✓ {t.owned}</span>
               {(r.output === "avatar" || r.output === "title" || r.output === "banner") && onWardrobe && (
                 <button type="button" onClick={onWardrobe} className="text-xs font-bold text-[var(--brand-600)] hover:underline">
                   {t.equipHint} →
@@ -247,7 +247,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                 type="button"
                 disabled={!!busy || !affordable}
                 onClick={() => act(`craft:${r.id}`, { action: "craft", id: r.id })}
-                className="btn-bouncy bg-[var(--brand-500)] px-3 py-1 text-xs font-bold text-white disabled:opacity-40"
+                className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1 text-xs font-bold text-white disabled:opacity-40"
               >
                 {busy === `craft:${r.id}` ? t.crafting : t.craft}
               </button>
@@ -310,7 +310,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
           </div>
         )}
         {toast && (
-          <p role="status" className={`pill self-start px-3 py-1 text-sm ${toast.ok ? "bg-[var(--accent-green)] text-white" : "bg-[var(--danger)] text-white"}`}>
+          <p role="status" className={`pill self-start px-3 py-1 text-sm ${toast.ok ? "bg-[var(--accent-green)] text-white" : "bg-[var(--danger-fill)] text-white"}`}>
             {toast.text}
           </p>
         )}
@@ -324,7 +324,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
             role="tab"
             aria-selected={tab === x}
             onClick={() => setTab(x)}
-            className={`btn-bouncy flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold ${tab === x ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}
+            className={`btn-bouncy flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold ${tab === x ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
           >
             <span aria-hidden>{TAB_ICON[x]}</span> {t.tabs[x]}
           </button>
@@ -354,7 +354,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                   aria-pressed={data.focus === w}
                   disabled={!!busy}
                   onClick={() => data.focus !== w && act(`focus:${w}`, { action: "focus", world: w })}
-                  className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${data.focus === w ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}
+                  className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${data.focus === w ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
                 >
                   {WORLD_ICON[w]} {t.worlds[w]}
                 </button>
@@ -394,7 +394,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                             </span>
                             <span className="min-w-0">
                               <span className="block truncate text-sm font-bold">{def.names[locale]}</span>
-                              <span className="block text-[11px] text-[var(--muted)]">{t.rarities[rar]}</span>
+                              <span className="block text-xs text-[var(--muted)]">{t.rarities[rar]}</span>
                             </span>
                             <span className="ml-auto font-mono text-sm font-bold">{count}</span>
                           </div>
@@ -405,7 +405,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                                 title={`${t.refineTitle}: ${REFINE_COST} × ${def.names[locale]} → 1 × ${MATERIALS.find((x) => x.world === w && x.rarity === up)?.names[locale]}`}
                                 disabled={!!busy || count < REFINE_COST}
                                 onClick={() => act(`refine:${def.id}`, { action: "refine", id: def.id })}
-                                className="rounded-md border-2 border-[var(--edge)] px-1.5 py-0.5 text-[11px] font-bold disabled:opacity-40"
+                                className="rounded-md border-2 border-[var(--edge)] px-1.5 py-0.5 text-xs font-bold disabled:opacity-40"
                               >
                                 ⬆ {t.refineAction}
                               </button>
@@ -415,7 +415,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                                 type="button"
                                 disabled={!!busy || data.buyLeft <= 0 || data.points < price}
                                 onClick={() => act(`buy:${def.id}`, { action: "buy", id: def.id, count: 1 })}
-                                className="rounded-md border-2 border-[var(--edge)] px-1.5 py-0.5 text-[11px] font-bold disabled:opacity-40"
+                                className="rounded-md border-2 border-[var(--edge)] px-1.5 py-0.5 text-xs font-bold disabled:opacity-40"
                               >
                                 🛒 {t.buyFor.replace("{n}", String(price))}
                               </button>
@@ -425,7 +425,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
                                 type="button"
                                 disabled={!!busy || data.buyLeft <= 0}
                                 onClick={() => act(`buyCash:${def.id}`, { action: "buyCash", id: def.id, count: 1 })}
-                                className="rounded-md border-2 border-[var(--edge)] px-1.5 py-0.5 text-[11px] font-bold disabled:opacity-40"
+                                className="rounded-md border-2 border-[var(--edge)] px-1.5 py-0.5 text-xs font-bold disabled:opacity-40"
                               >
                                 💱 {t.buyCashFor.replace("{n}", String(CASH_PRICE[rar]))}
                               </button>

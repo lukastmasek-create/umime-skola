@@ -38,7 +38,7 @@ export function PopulationChart({ history, scale }: Props) {
     const muted = cs.getPropertyValue("--border-soft").trim() || "#888";
     const text = cs.getPropertyValue("--muted").trim() || "#888";
     const padL = 8;
-    const padB = 18;
+    const padB = 24;
     const padT = 6;
     const gw = w - padL - 6;
     const gh = h - padB - padT;
@@ -57,16 +57,17 @@ export function PopulationChart({ history, scale }: Props) {
     const span = Math.max(1, d1 - d0);
     // roky na ose x
     ctx.fillStyle = text;
-    ctx.font = "11px system-ui, sans-serif";
+    ctx.font = "16px system-ui, sans-serif";
     ctx.textBaseline = "top";
-    for (let d = Math.ceil(d0 / 360) * 360; d <= d1; d += 360) {
+    const yearStep = Math.max(1, Math.ceil(span / 360 / Math.max(1, Math.floor(gw / 84)))) * 360;
+    for (let d = Math.ceil(d0 / yearStep) * yearStep; d <= d1; d += yearStep) {
       const x = padL + ((d - d0) / span) * gw;
       ctx.strokeStyle = muted;
       ctx.beginPath();
       ctx.moveTo(x + 0.5, padT);
       ctx.lineTo(x + 0.5, padT + gh);
       ctx.stroke();
-      ctx.fillText(`rok ${d / 360}`, Math.min(x + 3, w - 40), padT + gh + 3);
+      ctx.fillText(`rok ${d / 360}`, Math.min(x + 3, w - ctx.measureText(`rok ${d / 360}`).width - 3), padT + gh + 3);
     }
     ctx.lineWidth = 2;
     for (const s of SERIES) {

@@ -105,7 +105,7 @@ export function OfflineManager({ locale }: { locale: Locale }) {
 
   return (
     <div className="grid gap-6">
-      <p className={`card p-3 text-sm font-semibold ${online ? "" : "bg-[var(--accent-yellow)] text-[#16132b]"}`}>{online ? t.offlineOnline : t.offlineOffline}</p>
+      <p className={`card p-3 text-sm font-semibold ${online ? "" : "accent-paper"}`}>{online ? t.offlineOnline : t.offlineOffline}</p>
       <section>
         <h2 className="mb-2 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.offlineSaved}
@@ -120,7 +120,7 @@ export function OfflineManager({ locale }: { locale: Locale }) {
                   {c.title} <span className="text-[var(--muted)]">· {c.questions.length}</span>
                 </span>
                 <span className="flex gap-2">
-                  <button type="button" onClick={() => setPlaying(c)} className="btn-bouncy bg-[var(--brand-500)] px-3 py-1.5 text-sm font-bold text-white">
+                  <button type="button" onClick={() => setPlaying(c)} className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white">
                     {t.offlinePlay}
                   </button>
                   <button type="button" onClick={() => void remove(c.slug)} className="btn-bouncy btn-secondary px-3 py-1.5 text-sm font-bold">
@@ -138,7 +138,7 @@ export function OfflineManager({ locale }: { locale: Locale }) {
         </h2>
         <form onSubmit={search} className="mb-3 flex gap-2">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.offlineSearch} className="min-w-0 flex-1 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm" />
-          <button type="submit" disabled={!online} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
+          <button type="submit" disabled={!online} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
             {t.search}
           </button>
         </form>
@@ -185,7 +185,7 @@ function OfflineQuiz({ course, onExit, t }: { course: OfflineCourse; onExit: () 
     return (
       <div className="card p-6 text-center">
         <p className="mb-3 text-xl font-bold">{t.offlineDone.replace("{c}", String(right)).replace("{n}", String(order.length))}</p>
-        <button type="button" onClick={onExit} className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white">
+        <button type="button" onClick={onExit} className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white">
           {t.back}
         </button>
       </div>
@@ -200,7 +200,7 @@ function OfflineQuiz({ course, onExit, t }: { course: OfflineCourse; onExit: () 
         <p className="mb-4 text-lg font-semibold">{q.prompt}</p>
         <div className="grid gap-2">
           {q.options.map((o, i) => {
-            const state = picked === null ? "" : i === q.correctIndex ? "bg-[var(--accent-green)] text-[#16132b]" : i === picked ? "bg-[#ff5d73] text-white" : "";
+            const state = picked === null ? "" : i === q.correctIndex ? "accent-paper [--paper-accent:var(--accent-green)]" : i === picked ? "bg-[#ff5d73] text-white" : "";
             return (
               <button key={i} type="button" onClick={() => pick(i)} className={`rounded-xl border-2 border-[var(--edge)] px-4 py-3 text-left text-sm font-semibold ${state || "bg-[var(--surface)]"}`}>
                 {o}
@@ -215,7 +215,7 @@ function OfflineQuiz({ course, onExit, t }: { course: OfflineCourse; onExit: () 
           {t.offlineExit}
         </button>
         {picked !== null && (
-          <button type="button" onClick={() => { setPicked(null); setPos((p) => p + 1); }} className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white">
+          <button type="button" onClick={() => { setPicked(null); setPos((p) => p + 1); }} className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white">
             {t.next}
           </button>
         )}

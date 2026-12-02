@@ -30,7 +30,7 @@ type Row = {
 type Sort = "name" | "progress" | "score";
 
 const GRADIENT = "linear-gradient(90deg, var(--brand-500), var(--accent-green))";
-const LEVEL_CLS = { ok: "bg-[var(--accent-green)] text-white", watch: "bg-[var(--accent-yellow)] text-[#16132b]", risk: "bg-[var(--danger)] text-white" } as const;
+const LEVEL_CLS = { ok: "bg-[var(--accent-green)] text-white", watch: "accent-paper", risk: "bg-[var(--danger-fill)] text-white" } as const;
 
 /** Souhrn pro učitele: čísla přes všechny jeho týmy, tabulka žáků s filtry a řazením a detail žáka. */
 export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id: string; name: string }[] }) {
@@ -143,7 +143,7 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
           <h3 className="font-extrabold">{t.table.title}</h3>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.table.title}>
             {[{ id: "all", label: t.table.all }, ...(teams.length > 1 ? teams.map((x) => ({ id: x.id, label: x.name })) : []), { id: "risk", label: t.table.risk }].map((f) => (
-              <button key={f.id} type="button" aria-pressed={team === f.id} onClick={() => setTeam(f.id)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${team === f.id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"}`}>
+              <button key={f.id} type="button" aria-pressed={team === f.id} onClick={() => setTeam(f.id)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${team === f.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}>
                 {f.label}
               </button>
             ))}
@@ -213,7 +213,7 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
                 ))}
               </ul>
             )}
-            <Link href={`/${locale}/tymy/${open.teamId}`} className="btn-bouncy mt-auto inline-flex items-center justify-center gap-1.5 bg-[var(--brand-500)] px-4 py-2.5 text-center text-sm font-bold text-white">{t.detail.open} <Glyph name="arrowRight" /></Link>
+            <Link href={`/${locale}/tymy/${open.teamId}`} className="btn-bouncy mt-auto inline-flex items-center justify-center gap-1.5 bg-[var(--brand-fill)] px-4 py-2.5 text-center text-sm font-bold text-white">{t.detail.open} <Glyph name="arrowRight" /></Link>
           </div>
         </dialog>
       )}

@@ -329,7 +329,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
             key={r.id}
             title={progressLabel(i + 1)}
             className={`grid h-7 w-7 place-items-center rounded-full border-2 border-[var(--edge)] text-xs font-bold ${
-              done ? "bg-[var(--accent-green)] text-[#16132b]" : current ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)] text-[var(--faint)]"
+              done ? "accent-paper [--paper-accent:var(--accent-green)]" : current ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--faint)]"
             }`}
           >
             {done ? "✓" : i + 1}
@@ -393,7 +393,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
           <p className="max-w-2xl rounded-lg bg-[var(--surface)]/90 px-3 py-2 text-sm text-[var(--foreground)]">{next.intro}</p>
         </div>
         <p className="text-sm text-[var(--faint)]">{ui.nextRoomNote}</p>
-        <button onClick={enterNextRoom} className="btn-bouncy bg-[var(--brand-500)] px-6 py-3 text-sm font-bold text-white">
+        <button onClick={enterNextRoom} className="btn-bouncy bg-[var(--brand-fill)] px-6 py-3 text-sm font-bold text-white">
           {ui.nextRoom} →
         </button>
       </div>
@@ -416,7 +416,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
               <span className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
                 {ui.stars}
               </span>
-              <span className="text-3xl tracking-widest text-[var(--accent-yellow)]" aria-label={`${stars}/3`}>
+              <span className="text-3xl tracking-widest text-[var(--warning-text)]" aria-label={`${stars}/3`}>
                 {"★".repeat(stars)}
                 <span className="text-[var(--border-soft)]">{"★".repeat(3 - stars)}</span>
               </span>
@@ -437,7 +437,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
                 {ui.hintsUsed}: {hints}
               </span>
               {saved && saved.xp > 0 && (
-                <span className="pill bg-[var(--accent-yellow)] px-3 py-1.5 text-[#16132b]">
+                <span className="pill accent-paper px-3 py-1.5">
                   +{saved.xp} {ui.xp}
                 </span>
               )}
@@ -471,7 +471,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         <div className="flex flex-wrap items-center gap-4">
           <button
             onClick={() => setPhase("mode")}
-            className="btn-bouncy bg-[var(--brand-500)] px-6 py-3 text-sm font-bold text-white"
+            className="btn-bouncy bg-[var(--brand-fill)] px-6 py-3 text-sm font-bold text-white"
           >
             {ui.playAgain}
           </button>
@@ -520,7 +520,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         </div>
         <button
           onClick={askAtom}
-          className="btn-bouncy bg-[var(--accent-yellow)] px-4 py-2 text-sm font-bold text-[#16132b]"
+          className="btn-bouncy accent-paper px-4 py-2 text-sm font-bold"
         >
           🤖 {ui.askAtom}
         </button>

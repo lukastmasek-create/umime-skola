@@ -120,9 +120,9 @@ function LessonCard({ t, locale, id }: { t: BaseText; locale: Locale; id: string
         {def.names[locale]}
       </p>
       {bits.length > 0 && <p className="mt-1 text-xs font-semibold text-[var(--muted)]"><EmojiText text={bits.join("  ·  ")} /></p>}
-      <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[var(--accent-500)]">{t.build.howTitle}</p>
+      <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[var(--notice-text)]">{t.build.howTitle}</p>
       <p className="mt-1">{lesson.how}</p>
-      <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[var(--accent-500)]">{t.build.factTitle}</p>
+      <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[var(--notice-text)]">{t.build.factTitle}</p>
       <p className="mt-1 text-[var(--muted)]">{lesson.fact}</p>
     </div>
   );
@@ -382,7 +382,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
     return (
       <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
         <p>{t.loginPrompt}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 font-bold text-white">
+        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 font-bold text-white">
           {t.login}
         </Link>
       </div>
@@ -402,10 +402,10 @@ export function BaseGame({ locale }: { locale: Locale }) {
       type="button"
       onClick={() => setTab(id)}
       aria-pressed={tab === id}
-      className={`pill px-4 py-2 text-sm font-bold ${tab === id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
+      className={`pill px-4 py-2 text-sm font-bold ${tab === id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
     >
       {label}
-      {badge ? <span className="ml-1.5 rounded-full bg-[var(--accent-yellow)] px-1.5 text-[11px] text-[#16132b]">{badge}</span> : null}
+      {badge ? <span className="ml-1.5 rounded-full accent-paper px-1.5 text-xs">{badge}</span> : null}
     </button>
   );
 
@@ -457,7 +457,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
       </div>
 
       {message && (
-        <div role="status" className="rounded-xl border-2 border-[var(--edge)] bg-[var(--accent-yellow)] px-4 py-2 text-sm font-bold text-[#16132b]">
+        <div role="status" className="rounded-xl border-2 border-[var(--edge)] accent-paper px-4 py-2 text-sm font-bold">
           {message}
         </div>
       )}
@@ -506,11 +506,11 @@ export function BaseGame({ locale }: { locale: Locale }) {
                       setLessonId(m.id);
                     }}
                     aria-pressed={active}
-                    className={`flex flex-col gap-0.5 rounded-xl border-2 border-[var(--edge)] p-2 text-left text-xs shadow-[0_3px_0_var(--shadow-ink)] ${active ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"} ${locked ? "opacity-55" : ""}`}
+                    className={`flex flex-col gap-0.5 rounded-xl border-2 border-[var(--edge)] p-2 text-left text-xs shadow-[0_3px_0_var(--shadow-ink)] ${active ? "accent-paper" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"} ${locked ? "opacity-55" : ""}`}
                   >
                     <Art src={moduleIcon(m.id)} size={40} />
                     <span className="font-bold">{moduleName(m)}</span>
-                    <span className="text-[11px] opacity-80">
+                    <span className="text-xs opacity-80">
                       {locked ? `${t.build.needLevel} ${m.level}` : `💰 ${fmt(m.cost)}${m.pointsCost ? ` · <Ico e="⭐" /> ${m.pointsCost}` : ""}`}
                     </span>
                   </button>
@@ -519,7 +519,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => setTool({ kind: "demolish" })} aria-pressed={tool.kind === "demolish"} className={`btn-bouncy px-3 py-1.5 text-xs font-bold ${tool.kind === "demolish" ? "bg-[var(--danger)] text-white" : "bg-[var(--surface)]"}`}>
+              <button type="button" onClick={() => setTool({ kind: "demolish" })} aria-pressed={tool.kind === "demolish"} className={`btn-bouncy px-3 py-1.5 text-xs font-bold ${tool.kind === "demolish" ? "bg-[var(--danger-fill)] text-white" : "bg-[var(--surface)]"}`}>
                 <Ico e="🗑" /> {t.build.demolish}
               </button>
               <button type="button" onClick={() => setRot((r) => (r === 0 ? 1 : 0))} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-xs font-bold">
@@ -530,7 +530,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
                 onClick={() => selected !== null && startMove(selected)}
                 disabled={selected === null || state.items[selected]?.[0] === "core"}
                 aria-pressed={tool.kind === "move"}
-                className={`btn-bouncy px-3 py-1.5 text-xs font-bold disabled:opacity-50 ${tool.kind === "move" ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface)]"}`}
+                className={`btn-bouncy px-3 py-1.5 text-xs font-bold disabled:opacity-50 ${tool.kind === "move" ? "accent-paper" : "bg-[var(--surface)]"}`}
               >
                 <Ico e="🚚" /> {t.build.move}
               </button>
@@ -596,7 +596,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
                           <option key={d.id} value={d.id}>{d.names[locale]} · {formatDuration(missionDurationMs(d, def), t.units)}</option>
                         ))}
                       </select>
-                      <button type="button" onClick={() => picked && sendShip(ship, picked)} className="btn-bouncy bg-[var(--brand-500)] px-4 py-1.5 text-sm font-bold text-white">
+                      <button type="button" onClick={() => picked && sendShip(ship, picked)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-1.5 text-sm font-bold text-white">
                         {t.fleet.send}
                       </button>
                     </div>
@@ -605,7 +605,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
               );
             })}
             {arrived > 0 && (
-              <button type="button" onClick={() => act({ action: "collect" })} className="btn-bouncy self-start bg-[var(--accent-yellow)] px-5 py-2 font-bold text-[#16132b]">
+              <button type="button" onClick={() => act({ action: "collect" })} className="btn-bouncy self-start accent-paper px-5 py-2 font-bold">
                 <Ico e="🎁" /> {t.fleet.collect} ({arrived})
               </button>
             )}
@@ -632,7 +632,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
                       type="button"
                       disabled={locked || stats.shipyards < 1}
                       onClick={() => act({ action: "buildShip", type: s.id })}
-                      className="btn-bouncy bg-[var(--brand-500)] px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+                      className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
                     >
                       {locked ? `${t.build.needLevel} ${s.level}` : t.fleet.buildShip}
                     </button>
@@ -740,7 +740,7 @@ function DebriefModal({
   return (
     <div role="dialog" aria-modal="true" aria-label={t.debrief.title} className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div className="card max-h-[90vh] w-full max-w-lg overflow-y-auto p-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-[var(--accent-500)]">{t.debrief.title}</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-[var(--notice-text)]">{t.debrief.title}</p>
         <p className="mt-1 text-lg font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>{text.question}</p>
         <div className="mt-4 flex flex-col gap-2">
           {text.options.map((option, i) => {
@@ -764,7 +764,7 @@ function DebriefModal({
               {result.correct ? `${t.debrief.correct} +${result.science} ${t.debrief.science}` : t.debrief.wrong}
             </p>
             <p className="mt-1 text-[var(--muted)]">{text.explanation}</p>
-            <button type="button" onClick={onClose} className="btn-bouncy mt-4 bg-[var(--brand-500)] px-4 py-2 font-bold text-white">
+            <button type="button" onClick={onClose} className="btn-bouncy mt-4 bg-[var(--brand-fill)] px-4 py-2 font-bold text-white">
               {t.debrief.next}
             </button>
           </div>
@@ -907,7 +907,7 @@ function SpaceMap({
                     <option key={s.id} value={s.id}>{getShip(s.type)!.names[locale]}</option>
                   ))}
                 </select>
-                <button type="button" onClick={() => chosen && onSend(chosen.id, dest.id)} className="btn-bouncy bg-[var(--brand-500)] px-4 py-1.5 font-bold text-white">
+                <button type="button" onClick={() => chosen && onSend(chosen.id, dest.id)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-1.5 font-bold text-white">
                   {t.fleet.send}
                 </button>
               </div>

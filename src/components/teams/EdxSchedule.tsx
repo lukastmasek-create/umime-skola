@@ -14,8 +14,8 @@ const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), 
 const mondayOf = (d: Date) => addDays(d, -((d.getDay() + 6) % 7));
 const TONE_CLS: Record<Tone, string> = {
   done: "bg-[var(--surface-muted)]",
-  high: "bg-[var(--brand-500)] text-white [--muted:#e4d8ff]",
-  low: "bg-[var(--accent-yellow)] text-[#17142b] [--muted:#44501a]",
+  high: "bg-[var(--brand-fill)] text-white [--muted:#e4d8ff]",
+  low: "accent-paper",
   plan: "bg-[var(--surface)] ring-1 ring-[var(--border-soft)]",
 };
 
@@ -59,7 +59,7 @@ export function EdxSchedule({ locale, items }: { locale: Locale; items: Deadline
             const today = ymd(d) === ymd(now);
             return (
               <div key={ymd(d)} className="flex flex-col gap-2 rounded-3xl bg-[var(--surface-muted)] p-2">
-                <p className={`rounded-2xl px-3 py-2 text-sm font-bold ${today ? "bg-[var(--brand-500)] text-white" : "text-[var(--muted)]"}`}>{wk(d)} {d.getDate()}</p>
+                <p className={`rounded-2xl px-3 py-2 text-sm font-bold ${today ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)]"}`}>{wk(d)} {d.getDate()}</p>
                 {list.length === 0 && <p className="rounded-2xl border border-dashed border-[var(--border-soft)] p-3 text-sm text-[var(--muted)]">• {t.schNone}</p>}
                 {list.map((x) => {
                   const k = tone(x);

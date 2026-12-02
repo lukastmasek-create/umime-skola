@@ -33,7 +33,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
       {/* Hlavní blok stránky */}
       <section className="zone zone-tech">
         <div className="mx-auto max-w-4xl px-4 pb-20 pt-14 text-center sm:px-6 sm:pt-20">
-          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[var(--accent-green)]">{t.nav}</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{t.nav}</p>
           <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl" style={heading}>
             {intro.title}
           </h1>
@@ -57,7 +57,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
         {/* Tři kroky jako zvýrazněné karty; prostřední je vybraná */}
         <section className="mb-16">
-          <p className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-[var(--accent-green)]">{t.stepsTitle}</p>
+          <p className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{t.stepsTitle}</p>
           <ol className="gcard-cycle mt-8 grid gap-6 md:grid-cols-3">
             {t.steps.map((step, i) => {
               const featured = i === 1;
@@ -147,7 +147,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         <section className="mb-12">
           <h2 className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.operatorTitle}</h2>
           <p className="mb-3 text-[var(--muted)]">{intro.operator}</p>
-          <Link href={`/${locale}/kontakt`} className="font-semibold text-[var(--accent-green)] hover:underline">{intro.contact}</Link>
+          <Link href={`/${locale}/kontakt`} className="font-semibold text-[var(--success-text)] hover:underline">{intro.contact}</Link>
         </section>
 
         {/* Závěrečný CTA pás */}
@@ -159,7 +159,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         </section>
 
         <div className="mt-10">
-          <Link href={`/${locale}/zaci`} className="font-semibold text-[var(--accent-green)] hover:underline">
+          <Link href={`/${locale}/zaci`} className="font-semibold text-[var(--success-text)] hover:underline">
             {t.studentsLink}
           </Link>
         </div>

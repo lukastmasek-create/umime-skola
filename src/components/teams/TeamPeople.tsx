@@ -183,7 +183,7 @@ function BulkAdd({ t, teamId, onDone }: { t: TeamsAll; teamId: string; onDone: (
         <select value={role} onChange={(e) => setRole(e.target.value)} aria-label={t.teacher} className={field}><option value="STUDENT">{t.student}</option><option value="TEACHER">{t.teacher}</option></select>
         <button disabled={busy} className={primaryBtn}>{t.add}</button>
       </div>
-      {msg && <p role="status" className={`text-sm font-semibold ${msg.ok ? "text-[var(--accent-green)]" : "text-[var(--danger)]"}`}>{msg.text}</p>}
+      {msg && <p role="status" className={`text-sm font-semibold ${msg.ok ? "text-[var(--success-text)]" : "text-[var(--danger)]"}`}>{msg.text}</p>}
     </form>
   );
 }

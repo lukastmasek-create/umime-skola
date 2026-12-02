@@ -39,7 +39,7 @@ function Finished({ t, lines, onRestart }: { t: DilnaText; lines: string[]; onRe
         <p key={l} className="font-semibold">{l}</p>
       ))}
       <div className="flex justify-center">
-        <button type="button" onClick={onRestart} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 font-bold text-white">{t.playAgain}</button>
+        <button type="button" onClick={onRestart} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 font-bold text-white">{t.playAgain}</button>
       </div>
     </div>
   );
@@ -75,7 +75,7 @@ function PlayPairs({ pairs, t, onRestart }: { pairs: { left: string; right: stri
         <div className="grid gap-2">
           {lefts.map((i) => (
             <button key={`l${i}`} type="button" aria-pressed={sel === i} disabled={done.includes(i)} onClick={() => setSel(i)}
-              className={`rounded-xl border-2 p-4 text-left text-lg font-bold ${done.includes(i) ? "opacity-30" : ""} ${sel === i ? "border-[var(--brand-500)] bg-[var(--brand-500)] text-white" : "border-[var(--line)]"}`}>
+              className={`rounded-xl border-2 p-4 text-left text-lg font-bold ${done.includes(i) ? "opacity-30" : ""} ${sel === i ? "border-[var(--brand-500)] bg-[var(--brand-fill)] text-white" : "border-[var(--line)]"}`}>
               {pairs[i].left}
             </button>
           ))}
@@ -161,7 +161,7 @@ function PlayStory({ steps, t, onRestart }: { steps: { clue: string; question: s
       <div className="grid gap-2">
         {s.options.map((o, k) => (
           <button key={k} type="button" disabled={solved} onClick={() => pick(k)}
-            className={`rounded-xl border-2 p-4 text-left text-lg font-bold ${solved && k === s.correctIndex ? "border-[var(--brand-500)] bg-[var(--brand-500)] text-white" : ""} ${wrongAt === k ? "border-red-500" : "border-[var(--line)]"}`}>
+            className={`rounded-xl border-2 p-4 text-left text-lg font-bold ${solved && k === s.correctIndex ? "border-[var(--brand-500)] bg-[var(--brand-fill)] text-white" : ""} ${wrongAt === k ? "border-red-500" : "border-[var(--line)]"}`}>
             {o}
           </button>
         ))}
@@ -170,7 +170,7 @@ function PlayStory({ steps, t, onRestart }: { steps: { clue: string; question: s
       {solved && (
         <div className="flex flex-wrap items-center gap-3">
           <p className="font-bold">{t.rightAnswer}</p>
-          <button type="button" onClick={next} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 font-bold text-white">
+          <button type="button" onClick={next} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 font-bold text-white">
             {step + 1 === steps.length ? t.finishedTitle : t.nextStep}
           </button>
         </div>
@@ -204,7 +204,7 @@ function PlaySpeak({ prompts, t, onRestart }: { prompts: { prompt: string; model
         <button type="button" onClick={() => setShown(true)} className="btn-secondary w-fit px-4 py-2 font-bold">{t.showAnswer}</button>
       )}
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => mark(true)} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 font-bold text-white">{t.markRight}</button>
+        <button type="button" onClick={() => mark(true)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 font-bold text-white">{t.markRight}</button>
         <button type="button" onClick={() => mark(false)} className="btn-secondary px-4 py-2 font-bold">{t.markWrong}</button>
       </div>
     </>

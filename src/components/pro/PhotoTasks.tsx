@@ -68,7 +68,7 @@ export function PhotoTasks({ locale }: { locale: Locale }) {
                   {i + 1}. {ex.question}
                 </p>
                 {shown[i] ? (
-                  <p className="mt-1 text-sm text-[var(--accent-green)]">
+                  <p className="mt-1 text-sm text-[var(--success-text)]">
                     {t.correctAnswer}: {ex.answer}
                   </p>
                 ) : (

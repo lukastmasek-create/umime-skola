@@ -197,7 +197,7 @@ export function Wheel({
         <button
           onClick={() => spin()}
           disabled={spinning || onCooldown}
-          className="btn-bouncy rounded-full bg-[var(--brand-500)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--brand-600)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-bouncy rounded-full bg-[var(--brand-fill)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--brand-600)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {spinning
             ? dict.shop.spinning

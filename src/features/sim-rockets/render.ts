@@ -223,7 +223,7 @@ export function drawLocal(ctx: CanvasRenderingContext2D, s: FlightState, info: R
   const bar = nice.find((n) => n >= target) ?? nice[nice.length - 1];
   ctx.fillStyle = "#f6f1e4";
   ctx.fillRect(12, h - 18, Math.round(bar * sc), 3);
-  ctx.font = "11px ui-monospace, monospace";
+  ctx.font = "16px ui-monospace, monospace";
   ctx.fillText(bar >= 1000 ? `${bar / 1000} km` : `${bar} m`, 12, h - 24);
 }
 
@@ -312,7 +312,7 @@ export function drawMap(ctx: CanvasRenderingContext2D, s: FlightState, info: Roc
       ctx.lineWidth = 1.5;
       ctx.strokeRect(Math.round(px - 4), Math.round(py - 4), 8, 8);
       ctx.fillStyle = "#f6f1e4";
-      ctx.font = "11px ui-monospace, monospace";
+      ctx.font = "16px ui-monospace, monospace";
       ctx.fillText(label, Math.round(px + 8), Math.round(py + 4));
     };
     mark(el.periapsis * Math.cos(el.argPeri), el.periapsis * Math.sin(el.argPeri), "Pe", "#3ddc97");

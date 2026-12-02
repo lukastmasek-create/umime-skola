@@ -91,7 +91,7 @@ export function WitnessesTab({ m, progress, update, notify }: TabProps) {
         <div className="mt-4 grid gap-2">
           {choices.map((c, i) => (
             <button key={i} type="button" className={`${btn} !justify-start text-left`} onClick={() => choose(c)}>
-              {c.requires && <span className="mr-2 text-xs font-bold text-[var(--accent-500)]">{T.witnesses.showEvidence}:</span>}
+              {c.requires && <span className="mr-2 text-xs font-bold text-[var(--notice-text)]">{T.witnesses.showEvidence}:</span>}
               {c.text.replace(/^Ukázat /, "")}
             </button>
           ))}

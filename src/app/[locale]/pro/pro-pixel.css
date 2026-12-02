@@ -12,7 +12,7 @@
 .pro-pixel-page .ps-button-gold:focus-visible { outline: 0; }
 .pro-pixel-page .ps-eyebrow, .pro-pixel-page .ps-summary-label { letter-spacing: .12em; }
 .pro-pixel-page .ps-tier h2 { text-transform: none; }
-.pro-pixel-page .ps-feature-title { font-size: .875rem; }
+.pro-pixel-page .ps-feature-title { font-size: 1rem; }
 
 .pro-details {
   display: grid;
@@ -74,7 +74,7 @@
   overflow-wrap: anywhere;
 }
 
-.pro-frame-inner p { font-size: .9375rem; }
+.pro-frame-inner p { font-size: 1rem; }
 
 .pro-frame-line {
   flex-direction: row;
@@ -120,7 +120,7 @@
 }
 
 .pro-compare-options > div + div { border-color: #337688; background: #123545; }
-.pro-compare-options dt { color: var(--pro-muted); font-size: .8125rem; }
+.pro-compare-options dt { color: var(--pro-muted); font-size: 1rem; }
 .pro-compare-options dd { margin: 2px 0 0; font-weight: 650; }
 .pro-compare-options > div + div dd { color: #8aebf4; }
 

@@ -150,7 +150,7 @@ export function drawNet(ctx: CanvasRenderingContext2D, st: NetRender, th: Theme)
   for (let x = 20; x < GRID_W; x += 40) for (let y = 20; y < GRID_H; y += 40) ctx.fillRect(x - 1, y - 1, 2, 2);
 
   const byId = new Map(topo.devices.map((d) => [d.id, d]));
-  ctx.font = "600 10px system-ui, sans-serif";
+  ctx.font = "600 16px system-ui, sans-serif";
   ctx.textBaseline = "middle";
   for (const c of topo.cables) {
     const a = byId.get(c.a.dev);
@@ -179,7 +179,7 @@ export function drawNet(ctx: CanvasRenderingContext2D, st: NetRender, th: Theme)
       const ly = from.y + dy * k;
       ctx.fillStyle = th.surface;
       const tw = ctx.measureText(name).width + 6;
-      ctx.fillRect(lx - tw / 2, ly - 7, tw, 14);
+      ctx.fillRect(lx - tw / 2, ly - 10, tw, 20);
       ctx.fillStyle = th.muted;
       ctx.fillText(name, lx, ly);
     }
@@ -208,13 +208,13 @@ export function drawNet(ctx: CanvasRenderingContext2D, st: NetRender, th: Theme)
     ctx.restore();
     ctx.textAlign = "center";
     ctx.fillStyle = th.fg;
-    ctx.font = "700 12px system-ui, sans-serif";
+    ctx.font = "700 17px system-ui, sans-serif";
     ctx.fillText(d.name, d.x, d.y + 28);
     const firstIp = d.ifaces.map((_, i) => ifaceAddr(d, i)).find((a) => a !== null);
     if (firstIp && d.kind !== "switch") {
-      ctx.font = "600 10px system-ui, sans-serif";
+      ctx.font = "600 16px system-ui, sans-serif";
       ctx.fillStyle = th.muted;
-      ctx.fillText(`${formatIPv4(firstIp.ip)}/${firstIp.prefix}`, d.x, d.y + 41);
+      ctx.fillText(`${formatIPv4(firstIp.ip)}/${firstIp.prefix}`, d.x, d.y + 47);
     }
   }
 

@@ -24,8 +24,8 @@ type Props = {
 
 const W = 320;
 const H = 170;
-const PAD = { l: 58, r: 10, t: 10, b: 20 };
-const GRID_STEPS = 4;
+const PAD = { l: 76, r: 12, t: 16, b: 12 };
+const GRID_STEPS = 3;
 
 export function PriceChart({ points, from, to, label, format, axisFormat, timeLabel, leftLabel, rightLabel, reference, color }: Props) {
   const uid = useId().replace(/:/g, "");
@@ -79,63 +79,60 @@ export function PriceChart({ points, from, to, label, format, axisFormat, timeLa
   };
 
   return (
-    <div className="flex flex-col gap-1">
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="h-auto w-full touch-none select-none"
-        role="img"
-        aria-label={label}
-        onPointerMove={onMove}
-        onPointerDown={onMove}
-        onPointerLeave={() => setHover(null)}
-      >
-        <defs>
-          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={stroke} stopOpacity="0.32" />
-            <stop offset="100%" stopColor={stroke} stopOpacity="0" />
-          </linearGradient>
-        </defs>
+    <div className="flex min-w-0 flex-col gap-1">
+      <div className="overflow-x-auto" role="region" aria-label={label} tabIndex={0}>
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="h-auto w-full min-w-80 touch-pan-x select-none"
+          role="img"
+          aria-label={label}
+          onPointerMove={onMove}
+          onPointerDown={onMove}
+          onPointerLeave={() => setHover(null)}
+        >
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={stroke} stopOpacity="0.32" />
+              <stop offset="100%" stopColor={stroke} stopOpacity="0" />
+            </linearGradient>
+          </defs>
 
-        {grid.map((g, i) => (
-          <g key={i}>
-            <line x1={PAD.l} x2={W - PAD.r} y1={g.y} y2={g.y} stroke="var(--edge)" strokeOpacity="0.5" strokeWidth="0.8" strokeDasharray={i === 0 ? undefined : "2 3"} />
-            <text x={PAD.l - 5} y={g.y + 3} textAnchor="end" fontSize="9" fill="var(--muted)">
-              {(axisFormat ?? format)(g.v)}
-            </text>
-          </g>
-        ))}
+          {grid.map((g, i) => (
+            <g key={i}>
+              <line x1={PAD.l} x2={W - PAD.r} y1={g.y} y2={g.y} stroke="var(--edge)" strokeOpacity="0.5" strokeWidth="0.8" strokeDasharray={i === 0 ? undefined : "2 3"} />
+              <text x={PAD.l - 5} y={g.y + 3} textAnchor="end" fontSize="16" fill="var(--foreground)">
+                {(axisFormat ?? format)(g.v)}
+              </text>
+            </g>
+          ))}
 
-        <polygon points={area} fill={`url(#${gradId})`} />
-        <polyline points={line} fill="none" stroke={stroke} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <polygon points={area} fill={`url(#${gradId})`} />
+          <polyline points={line} fill="none" stroke={stroke} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
 
-        {reference && (
-          <g>
-            <line x1={PAD.l} x2={W - PAD.r} y1={Y(reference.v)} y2={Y(reference.v)} stroke="var(--accent-yellow)" strokeWidth="1.2" strokeDasharray="4 3" />
-            <text x={W - PAD.r} y={Y(reference.v) - 3} textAnchor="end" fontSize="9" fill="var(--accent-yellow)">
-              {reference.label}
-            </text>
-          </g>
-        )}
+          {reference && (
+            <g>
+              <line x1={PAD.l} x2={W - PAD.r} y1={Y(reference.v)} y2={Y(reference.v)} stroke="var(--accent-yellow)" strokeWidth="1.2" strokeDasharray="4 3" />
+            </g>
+          )}
 
-        <text x={PAD.l} y={H - 5} fontSize="9" fill="var(--muted)">
-          {leftLabel}
-        </text>
-        <text x={W - PAD.r} y={H - 5} textAnchor="end" fontSize="9" fill="var(--muted)">
-          {rightLabel}
-        </text>
-
-        {cur && hover !== null && (
-          <g pointerEvents="none">
-            <line x1={coords[hover][0]} x2={coords[hover][0]} y1={PAD.t} y2={base} stroke="var(--muted)" strokeWidth="0.8" />
-            <circle cx={coords[hover][0]} cy={coords[hover][1]} r="3.2" fill={stroke} stroke="var(--surface)" strokeWidth="1.5" />
-          </g>
-        )}
-      </svg>
+          {cur && hover !== null && (
+            <g pointerEvents="none">
+              <line x1={coords[hover][0]} x2={coords[hover][0]} y1={PAD.t} y2={base} stroke="var(--muted)" strokeWidth="0.8" />
+              <circle cx={coords[hover][0]} cy={coords[hover][1]} r="3.2" fill={stroke} stroke="var(--surface)" strokeWidth="1.5" />
+            </g>
+          )}
+        </svg>
+      </div>
+      <div className="flex flex-wrap justify-between gap-x-3 text-xs text-[var(--muted)]">
+        <span>{leftLabel}</span>
+        <span>{rightLabel}</span>
+      </div>
+      {reference && <p className="text-xs text-[var(--warning-text)]">{reference.label}</p>}
       <p className="flex flex-wrap justify-between gap-x-3 text-xs text-[var(--muted)]" aria-live="off">
         <span>
           <b className="text-[var(--foreground)]">{format(cur ? cur.v : last.v)}</b>
         </span>
-        <span>{cur ? timeLabel(cur.t) : rightLabel}</span>
+        {cur && <span>{timeLabel(cur.t)}</span>}
       </p>
     </div>
   );

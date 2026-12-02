@@ -77,7 +77,7 @@ function Dots({ n }: { n: number }) {
   return (
     <span className="inline-flex gap-1" aria-hidden>
       {Array.from({ length: HUSTLE_MAX_EXPERIENCE }, (_, i) => (
-        <span key={i} className={`h-2 w-2 rounded-full ${i < n ? "bg-[var(--brand-500)]" : "bg-[var(--surface-muted)]"}`} />
+        <span key={i} className={`h-2 w-2 rounded-full ${i < n ? "bg-[var(--brand-fill)]" : "bg-[var(--surface-muted)]"}`} />
       ))}
     </span>
   );
@@ -113,7 +113,7 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
         <div>
           <p className="text-xs uppercase tracking-wide text-[var(--muted)]">{t.running}</p>
           <p className="text-2xl font-bold">
-            {running.length} {dueCount > 0 && <span className="text-base text-[var(--accent-yellow)]">· {dueCount} <Ico e="✓" /></span>}
+            {running.length} {dueCount > 0 && <span className="text-base text-[var(--warning-text)]">· {dueCount} <Ico e="✓" /></span>}
           </p>
         </div>
         <div>
@@ -148,7 +148,7 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
                 </div>
                 <div className="text-right">
                   <p className="text-2xl font-bold">{m(slot.value)}</p>
-                  <p className={`text-sm font-bold ${profit >= 0 ? "text-[var(--accent-green)]" : "text-[var(--danger)]"}`}>
+                  <p className={`text-sm font-bold ${profit >= 0 ? "text-[var(--success-text)]" : "text-[var(--danger)]"}`}>
                     {profit >= 0 ? "▲" : "▼"} {m(Math.abs(profit))}
                   </p>
                 </div>
@@ -167,9 +167,9 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
                       <span
                         className={`grid h-9 w-9 place-items-center rounded-full text-sm font-bold ${
                           done
-                            ? "bg-[var(--accent-green)] text-[#16132b]"
+                            ? "accent-paper [--paper-accent:var(--accent-green)]"
                             : current && due
-                              ? "bg-[var(--accent-yellow)] text-[#16132b]"
+                              ? "accent-paper"
                               : "bg-[var(--surface-muted)] text-[var(--muted)]"
                         }`}
                       >
@@ -220,7 +220,7 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
                 <div className="flex flex-col gap-2">
                   <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
                     <div
-                      className="h-full bg-[var(--brand-500)] transition-[width]"
+                      className="h-full bg-[var(--brand-fill)] transition-[width]"
                       style={{ width: `${Math.min(100, (1 - phaseLeft(slot, h.id) / (def.gapSec * 1000)) * 100)}%` }}
                     />
                   </div>
@@ -250,7 +250,7 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
                     type="button"
                     disabled={busy || !canTopUp}
                     onClick={() => void act({ action: "topUpHustle", id: h.id, stake: topUp })}
-                    className="btn-bouncy rounded-lg bg-[var(--brand-500)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
+                    className="btn-bouncy rounded-lg bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
                   >
                     {fill(t.topUp, { n: m(topUp) })}
                   </button>
@@ -343,7 +343,7 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
                           type="button"
                           disabled={busy || !canAfford}
                           onClick={() => void act({ action: "startHustle", id: h.id, stake })}
-                          className="btn-bouncy bg-[var(--brand-500)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
+                          className="btn-bouncy bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
                         >
                           {fill(t.startBtn, { n: m(stake) })}
                         </button>

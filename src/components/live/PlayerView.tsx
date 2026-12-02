@@ -107,7 +107,7 @@ export function PlayerView({
     <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm font-bold">
       <span className="min-w-0 truncate">{me.name}</span>
       <span className="flex items-center gap-3">
-        {me.streak >= 2 && <span className="pill bg-[var(--accent-yellow)] px-2 py-0.5 text-[#16132b]">🔥 {fmt(t.play.streak, { n: me.streak })}</span>}
+        {me.streak >= 2 && <span className="pill accent-paper px-2 py-0.5">🔥 {fmt(t.play.streak, { n: me.streak })}</span>}
         <span className="font-mono tabular-nums">
           {view.mode === "GOLD"
             ? `🪙 ${me.gold}`
@@ -161,7 +161,7 @@ export function PlayerView({
             {t.end.title}
           </h1>
           {me && <p className="text-xl font-bold">{fmt(t.end.yourPlace, { n: me.rank })}</p>}
-          {view.reward && <p className="pill bg-[var(--accent-yellow)] px-3 py-1 text-sm text-[#16132b]">{fmt(t.end.reward, view.reward)}</p>}
+          {view.reward && <p className="pill accent-paper px-3 py-1 text-sm">{fmt(t.end.reward, view.reward)}</p>}
           {top && (
             <p className="text-sm text-[var(--muted)]">
               {t.end.winner}: <strong className="text-[var(--foreground)]">{top.name}</strong>

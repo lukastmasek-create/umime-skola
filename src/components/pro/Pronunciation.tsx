@@ -70,7 +70,7 @@ export function Pronunciation({ locale }: { locale: Locale }) {
       {!supported && <p className="text-sm font-semibold text-[#ff5d73]">{t.pronUnsupported}</p>}
       <div className="flex flex-wrap gap-2">
         {LANGS.map((l) => (
-          <button key={l.code} type="button" onClick={() => setLang(l.code)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${lang === l.code ? "bg-[var(--brand-500)] text-white" : "btn-secondary"}`}>
+          <button key={l.code} type="button" onClick={() => setLang(l.code)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${lang === l.code ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
             {l.label}
           </button>
         ))}
@@ -80,7 +80,7 @@ export function Pronunciation({ locale }: { locale: Locale }) {
         <button type="button" onClick={play} disabled={!target.trim()} className="btn-bouncy btn-secondary btn-lg disabled:opacity-50">
           🔊 {t.pronListen}
         </button>
-        <button type="button" onClick={hear} disabled={!supported || !target.trim()} className={`btn-bouncy btn-lg font-bold disabled:opacity-50 ${listening ? "bg-[#ff5d73] text-white" : "bg-[var(--brand-500)] text-white"}`}>
+        <button type="button" onClick={hear} disabled={!supported || !target.trim()} className={`btn-bouncy btn-lg font-bold disabled:opacity-50 ${listening ? "bg-[#ff5d73] text-white" : "bg-[var(--brand-fill)] text-white"}`}>
           🎤 {listening ? t.pronStop : t.pronSpeak}
         </button>
       </div>
@@ -96,7 +96,7 @@ export function Pronunciation({ locale }: { locale: Locale }) {
           {words.length > 0 && (
             <p className="flex flex-wrap gap-1.5 text-sm font-semibold">
               {words.map((w, i) => (
-                <span key={i} className={`rounded-lg px-2 py-0.5 ${w.ok ? "bg-[var(--accent-green)] text-[#16132b]" : "bg-[#ff5d73] text-white"}`}>
+                <span key={i} className={`rounded-lg px-2 py-0.5 ${w.ok ? "accent-paper [--paper-accent:var(--accent-green)]" : "bg-[#ff5d73] text-white"}`}>
                   {w.word}
                 </span>
               ))}

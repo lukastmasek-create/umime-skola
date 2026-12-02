@@ -404,7 +404,7 @@ export function CodeSandbox() {
           className="flex min-w-0 flex-1 items-center gap-2 py-1.5 pl-3 text-left font-mono text-sm text-white"
         >
           <span className="truncate">{n.includes("/") ? n.slice(n.lastIndexOf("/") + 1) : n}</span>
-          <span className="ml-auto shrink-0 text-[11px] text-[#7d76a3]">{files[n].split("\n").length} ř.</span>
+          <span className="ml-auto shrink-0 text-xs text-[#bbb5d8]">{files[n].split("\n").length} ř.</span>
         </button>
         <button
           type="button"
@@ -414,7 +414,7 @@ export function CodeSandbox() {
             setRenameError("");
           }}
           aria-label={`Přejmenovat ${n}`}
-          className="grid h-6 w-6 shrink-0 place-items-center rounded text-[11px] text-[#9d96bf] hover:bg-[#3a2a4a] hover:text-white"
+          className="grid h-6 w-6 shrink-0 place-items-center rounded text-xs text-[#9d96bf] hover:bg-[#3a2a4a] hover:text-white"
         >
           ✎
         </button>
@@ -452,10 +452,10 @@ export function CodeSandbox() {
         {/* Soubory */}
         <aside className="flex flex-col border-b-2 border-[#35305f] bg-[#1b1838] lg:border-b-0 lg:border-r-2">
           <div className="flex flex-col gap-2 p-3">
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#9d96bf]">Soubory projektu</span>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#9d96bf]">Soubory projektu</span>
             {loggedIn ? (
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-extrabold uppercase tracking-widest text-[#9d96bf]" htmlFor="projekt-vyber">
+                <label className="text-xs font-extrabold uppercase tracking-widest text-[#9d96bf]" htmlFor="projekt-vyber">
                   Projekt
                 </label>
                 <select
@@ -492,7 +492,7 @@ export function CodeSandbox() {
                 type="button"
                 onClick={() => setCreating((c) => !c)}
                 aria-expanded={creating}
-                className="rounded-md border-2 border-[#ffc933] bg-[#ffc933] px-2 py-1 text-xs font-bold text-[#16132b]"
+                className="rounded-md border-2 border-[#ffc933] accent-paper [--paper-accent:#ffc933] px-2 py-1 text-xs font-bold"
               >
                 + Nový soubor
               </button>
@@ -540,7 +540,7 @@ export function CodeSandbox() {
                   placeholder="např. js/app.js"
                   aria-label="Jméno nového souboru"
                   autoFocus
-                  className="w-full rounded-md border-2 border-[#35305f] bg-[#0f0d24] px-2.5 py-1.5 font-mono text-sm text-white outline-none placeholder:text-[#5b5480] focus:border-[#ffc933]"
+                  className="w-full rounded-md border-2 border-[#35305f] bg-[#0f0d24] px-2.5 py-1.5 font-mono text-sm text-white outline-none placeholder:text-[#bbb5d8] focus:border-[#ffc933]"
                 />
                 {newError && <p className="text-xs text-[#ff9a8a]">{newError}</p>}
                 <button type="submit" className="self-start rounded-md bg-[#17a864] px-3 py-1 text-xs font-bold text-white">
@@ -562,7 +562,7 @@ export function CodeSandbox() {
             {groups.map((g) => (
               <div key={g.dir || "root"}>
                 {g.dir && (
-                  <div className="px-2 py-1 font-mono text-[11px] font-bold text-[#9d96bf]"><span className="inline-flex items-center gap-1.5"><SketchIcon kind="folder" size={14} />{g.dir}/</span></div>
+                  <div className="px-2 py-1 font-mono text-xs font-bold text-[#9d96bf]"><span className="inline-flex items-center gap-1.5"><SketchIcon kind="folder" size={14} />{g.dir}/</span></div>
                 )}
                 {g.items.map((n) => fileRow(n))}
               </div>
@@ -632,9 +632,9 @@ export function CodeSandbox() {
 
             {showPreview && (
               <div className="flex min-w-0 flex-col border-t-2 border-[#35305f] bg-white xl:border-l-2 xl:border-t-0">
-                <div className="flex items-center justify-between border-b border-[#d8d2c2] bg-[#f7efe0] px-3 py-1 text-[11px] font-bold text-[#16132b]">
+                <div className="flex items-center justify-between border-b border-[#d8d2c2] bg-[#f7efe0] px-3 py-1 text-xs font-bold text-[#16132b]">
                   <span>Náhled stránky</span>
-                  <span className="font-normal text-[#5b5480]">Ctrl+S = hned</span>
+                  <span className="font-normal text-[#bbb5d8]">Ctrl+S = hned</span>
                 </div>
                 <iframe title="Živý náhled" srcDoc={shown} sandbox="allow-scripts" className="h-[460px] w-full bg-white" />
               </div>
@@ -644,7 +644,7 @@ export function CodeSandbox() {
       </div>
 
       {/* Stavový řádek */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] bg-[#ffc933] px-3 py-1.5 text-xs font-bold text-[#16132b]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t-2 border-[#35305f] accent-paper [--paper-accent:#ffc933] px-3 py-1.5 text-xs font-bold">
         <span>{extOf(active).toUpperCase() || "TXT"}</span>
         <span>{content.split("\n").length} řádků</span>
         <span>{names.length} souborů</span>

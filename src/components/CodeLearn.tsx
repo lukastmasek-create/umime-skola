@@ -117,19 +117,19 @@ export function CodeLearn() {
             <button
               type="button"
               onClick={() => (playing ? stopPlay() : startPlay())}
-              className="rounded-lg border-2 border-[#ffc933] bg-[#ffc933] px-3 py-1 text-xs font-bold text-[#16132b] shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+              className="rounded-lg border-2 border-[#ffc933] accent-paper [--paper-accent:#ffc933] px-3 py-1 text-xs font-bold shadow-[3px_3px_0_#16132b] transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
             >
               <span className="inline-flex items-center gap-1.5"><SketchIcon kind={playing ? "close" : "play"} size={16} />{playing ? "Stop" : "Přehrát"}</span>
             </button>
           </div>
 
-          <div className="max-h-[480px] overflow-auto py-3 font-mono text-[13px] leading-7 sm:text-sm">
+          <div className="max-h-[480px] overflow-auto py-3 font-mono text-xs leading-7 sm:text-sm">
             {file.lines.map((l, i) => {
               const active = line === i;
               const clickable = !!l.explain;
               return (
                 <div key={`${file.name}-${i}`} className="flex">
-                  <span className="w-10 shrink-0 select-none pr-3 text-right text-[#6f6a8f]">{i + 1}</span>
+                  <span className="w-10 shrink-0 select-none pr-3 text-right text-[#bbb5d8]">{i + 1}</span>
                   <button
                     type="button"
                     disabled={!clickable}

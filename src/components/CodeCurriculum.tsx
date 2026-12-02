@@ -18,7 +18,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
           return (
             <div key={i}>
               {b.title && <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#9d96bf]">{b.title}</p>}
-              <pre className="overflow-x-auto rounded-xl border-2 border-[#35305f] bg-[#0f0d24] p-3 font-mono text-[13px] leading-6 text-[#f6f1e4]">
+              <pre className="overflow-x-auto rounded-xl border-2 border-[#35305f] bg-[#0f0d24] p-3 font-mono text-xs leading-6 text-[#f6f1e4]">
                 {b.code.split("\n").map((line, j) => (
                   <div key={j}>{tokenize(line)}</div>
                 ))}
@@ -40,7 +40,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
                   {b.rows.map((r, j) => (
                     <tr key={j} className="border-t border-[#35305f] text-[#cfc8e4]">
                       {r.map((cell, k) => (
-                        <td key={k} className="px-3 py-2 align-top font-mono text-[13px] text-[#f6f1e4]">{cell}</td>
+                        <td key={k} className="px-3 py-2 align-top font-mono text-xs text-[#f6f1e4]">{cell}</td>
                       ))}
                     </tr>
                   ))}
@@ -105,7 +105,7 @@ export function CodeCurriculum() {
                   transition={{ delay: i * 0.05 }}
                   className="flex gap-3 rounded-xl border-2 border-[#35305f] bg-[#221e44] p-3"
                 >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[#16132b] bg-[#ffc933] font-extrabold text-[#16132b]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[#16132b] accent-paper [--paper-accent:#ffc933] font-extrabold">
                     {s.step}
                   </span>
                   <div className="min-w-0 flex-1">

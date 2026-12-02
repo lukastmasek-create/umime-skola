@@ -139,7 +139,7 @@ export default async function CategoryPage({
   const chip = (active: boolean) =>
     `catalog-filter pill inline-flex min-h-11 items-center px-4 py-2 text-sm ${
       active
-        ? "bg-[var(--brand-500)] text-white"
+        ? "bg-[var(--brand-fill)] text-white"
         : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
     }`;
 
@@ -288,7 +288,7 @@ export default async function CategoryPage({
                   <Link
                     prefetch={false}
                     href={filterHref(subject.slug, selectedGrade)}
-                    className="catalog-more btn-bouncy mt-5 inline-flex min-h-11 items-center rounded-full bg-[var(--brand-500)] px-5 py-2 text-sm font-semibold text-white"
+                    className="catalog-more btn-bouncy mt-5 inline-flex min-h-11 items-center rounded-full bg-[var(--brand-fill)] px-5 py-2 text-sm font-semibold text-white"
                   >
                     {SHOW_ALL[locale as Locale]} ({totals.get(subjectKey)}) →
                   </Link>

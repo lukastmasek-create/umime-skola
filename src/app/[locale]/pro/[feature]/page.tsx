@@ -55,7 +55,7 @@ export default async function ProToolPage({ params }: { params: Promise<{ locale
                 {t.gateLogin}
               </Link>
             )}
-            <Link href={`/${locale}/pro`} className="btn-bouncy btn-lg bg-[var(--brand-500)] font-bold text-white">
+            <Link href={`/${locale}/pro`} className="btn-bouncy btn-lg bg-[var(--brand-fill)] font-bold text-white">
               {t.gatePlans}
             </Link>
           </div>

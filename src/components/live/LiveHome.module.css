@@ -53,7 +53,7 @@
   text-shadow: 0 2px #12152c, 0 4px 12px #080b1b;
 }
 .header h1 {
-  font: 800 clamp(2.5rem, 7vw, 5rem)/1.12 var(--font-body), system-ui, sans-serif;
+  font: 800 clamp(2.5rem, 7vw, 5rem)/1.35 var(--font-body), system-ui, sans-serif;
   color: inherit;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -118,12 +118,12 @@
 .actions p {
   margin-top: .375rem;
   color: var(--live-muted);
-  font-size: .9rem;
+  font-size: 1rem;
   text-wrap: pretty;
 }
 
 .primary:global(.game-library-action) {
-  --library-fill: linear-gradient(color-mix(in srgb, var(--card-accent) 62%, white) 45%, var(--card-accent) 45%);
+  --library-fill: linear-gradient(#fff calc(100% - 3px), var(--card-accent) 0);
   --library-edge: color-mix(in srgb, var(--card-accent) 58%, white);
   --library-ink: var(--primary-ink);
   min-height: 54px;
@@ -147,7 +147,7 @@
   display: grid;
   gap: .375rem;
   margin-top: auto;
-  font-size: .875rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 .field input {
@@ -190,7 +190,7 @@
   gap: .375rem;
   padding: .375rem 1.25rem;
   color: var(--live-muted);
-  font-size: .8125rem;
+  font-size: 1rem;
   font-weight: 800;
   text-align: center;
   overflow-wrap: anywhere;
@@ -243,7 +243,7 @@
   background: #0c2036;
   box-shadow: 0 4px #071226;
   color: #ffda7c;
-  font: 800 clamp(1.6rem, 4vw, 2.25rem)/1.2 var(--font-body), system-ui, sans-serif;
+  font: 800 clamp(1.6rem, 4vw, 2.25rem)/1.35 var(--font-body), system-ui, sans-serif;
   text-wrap: balance;
 }
 .modeHeading svg { flex: none; }
@@ -333,14 +333,14 @@
 }
 .modeCopy h3 {
   color: var(--live-cream);
-  font: 800 clamp(1.2rem, 2vw, 1.65rem)/1.25 var(--font-body), system-ui, sans-serif;
+  font: 800 clamp(1.2rem, 2vw, 1.65rem)/1.35 var(--font-body), system-ui, sans-serif;
 }
 .modeCopy p {
   color: var(--live-muted);
-  font-size: .9rem;
+  font-size: 1rem;
   line-height: 1.45;
 }
-.modeCopy .modeMeta { color: var(--card-accent); font-size: .75rem; font-weight: 800; }
+.modeCopy .modeMeta { color: var(--card-accent); font-size: 1rem; font-weight: 800; }
 
 .modeAction {
   display: flex;
@@ -351,10 +351,10 @@
   margin-top: auto;
   padding: .45rem .375rem;
   clip-path: var(--button-cut);
-  background: linear-gradient(color-mix(in srgb, var(--card-accent) 68%, white) 45%, var(--card-accent) 45%);
+  background: linear-gradient(#fff calc(100% - 3px), var(--card-accent) 0);
   box-shadow: inset 0 2px #ffffff80, inset 0 -4px #00000040;
   color: #0c1729;
-  font: 700 clamp(.875rem, 1.4vw, 1rem)/1.35 var(--font-body), system-ui, sans-serif;
+  font: 700 clamp(1rem, 1.4vw, 1rem)/1.35 var(--font-body), system-ui, sans-serif;
   text-align: center;
 }
 .modeAction span { flex: none; }

@@ -29,7 +29,7 @@ for (const locale of ["cs", "fr", "es", "ru", "uk"]) {
       }
       if (width >= 1280) {
         const guestBounds = await Promise.all([login, register, menu].map(control => control.boundingBox()));
-        expect(guestBounds.map(box => Math.round(box.height))).toEqual([44, 44, 44]);
+        expect(guestBounds.every(box => box.height >= 44)).toBe(true);
         expect(new Set(guestBounds.map(box => Math.round(box.width))).size).toBe(1);
       }
     }

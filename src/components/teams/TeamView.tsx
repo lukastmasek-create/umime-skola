@@ -202,7 +202,7 @@ export function TeamView({ locale, teamId }: { locale: Locale; teamId: string })
           {active.length === 0 && <p className="card p-6 text-center text-[var(--muted)]">{teacher ? t.noTasksT : t.noTasksS}</p>}
           <div className="flex flex-wrap items-center gap-2">
             {([["all", t.filterAll], ["open", t.filterOpen], ["done", t.filterDone], ["late", t.filterLate]] as const).map(([k, label]) => (
-              <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={`rounded-full px-4 py-1.5 text-sm font-bold ${filter === k ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)] text-[var(--muted)]"}`}>{label}</button>
+              <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={`rounded-full px-4 py-1.5 text-sm font-bold ${filter === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)] text-[var(--muted)]"}`}>{label}</button>
             ))}
             <select value={sort} onChange={(e) => setSort(e.target.value as "manual" | "due" | "name")} aria-label={t.sortManual} className={`${field} ml-auto`}>
               <option value="manual">{t.sortManual}</option>
@@ -266,7 +266,7 @@ function AssignmentCard({ a, teacher, locale, teamId, groups, members }: { a: As
   const dueCls = a.due === "overdue" || a.due === "soon" ? "font-bold" : "";
   return (
     <div>
-      <Link href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className={`card flex flex-col gap-1.5 p-4 hover:-translate-y-0.5 ${a.due === "overdue" && !passed ? "!bg-[var(--brand-500)] text-white [--foreground:#fff] [--muted:#e4d8ff]" : a.due === "soon" && !passed ? "!bg-[var(--accent-yellow)] text-[#17142b] [--foreground:#17142b] [--muted:#44501a]" : ""}`}>
+      <Link href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className={`card flex flex-col gap-1.5 p-4 hover:-translate-y-0.5 ${a.due === "overdue" && !passed ? "!bg-[var(--brand-fill)] text-white [--foreground:#fff] [--muted:#e4d8ff]" : a.due === "soon" && !passed ? "!accent-paper" : ""}`}>
         <span className="flex flex-wrap items-center justify-between gap-2">
           <b className="text-lg">{a.title}{a.archived && <> <Pill>{t.archivedBadge}</Pill></>}</b>
           {teacher ? (
@@ -336,7 +336,7 @@ function NewAssignment({ locale, teamId, groups, students, onCreated }: { locale
     fetch("/api/live/sets").then((r) => r.json()).then((d) => Array.isArray(d.sets) && setSets(d.sets)).catch(() => {});
   }, [open, courses.length]);
 
-  if (!open) return <button onClick={() => setOpen(true)} className="btn-bouncy ml-auto bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white">{t.newTask}</button>;
+  if (!open) return <button onClick={() => setOpen(true)} className="btn-bouncy ml-auto bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.newTask}</button>;
 
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((p) => ({ ...p, [k]: v }));
   async function submit(e: React.FormEvent) {
@@ -365,7 +365,7 @@ function NewAssignment({ locale, teamId, groups, students, onCreated }: { locale
       <h2 className="text-lg font-extrabold">{t.newTaskTitle}</h2>
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.srcCourse}>
         {([["course", t.srcCourse], ["set", t.srcSet], ["subject", t.srcSubject]] as const).map(([k, l]) => (
-          <button type="button" key={k} role="radio" aria-checked={source === k} onClick={() => setSource(k)} className={`rounded-full px-4 py-1.5 text-sm font-bold ${source === k ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)]"}`}>{l}</button>
+          <button type="button" key={k} role="radio" aria-checked={source === k} onClick={() => setSource(k)} className={`rounded-full px-4 py-1.5 text-sm font-bold ${source === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)]"}`}>{l}</button>
         ))}
       </div>
       {source === "course" && (
@@ -398,7 +398,7 @@ function NewAssignment({ locale, teamId, groups, students, onCreated }: { locale
       <AudiencePicker t={t} groups={groups} students={students} value={aud} onChange={setAud} />
       {error && <p className="text-sm font-semibold text-[var(--danger)]">{error}</p>}
       <div className="flex gap-2">
-        <button disabled={busy} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white disabled:opacity-60">{t.assign}</button>
+        <button disabled={busy} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white disabled:opacity-60">{t.assign}</button>
         <button type="button" disabled={busy} onClick={() => setOpen(false)} className="px-3 text-sm font-bold disabled:opacity-60">{t.cancel}</button>
       </div>
       {delivering && (

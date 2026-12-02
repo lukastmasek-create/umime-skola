@@ -128,7 +128,7 @@ export function ActivityMap({ c }: { c: C }) {
             <i key={i} data-l={l} tabIndex={0} onPointerEnter={() => setTip(c.heatmapTip.replace("{n}", String(l * 3)))} onFocus={() => setTip(c.heatmapTip.replace("{n}", String(l * 3)))} />
           ))}
         </div>
-        <p style={{ fontWeight: 700, fontSize: "0.85rem", minHeight: "1.3em" }} aria-live="polite">{tip}</p>
+        <p style={{ fontWeight: 700, fontSize: "1rem", minHeight: "1.3em" }} aria-live="polite">{tip}</p>
         <div className="sc-legend">
           {c.heatmapLess}
           {["#26224a", "#245f49", "#2f9a72", "#3ddc97", "#b8ffd9"].map((col) => <i key={col} style={{ background: col }} />)}

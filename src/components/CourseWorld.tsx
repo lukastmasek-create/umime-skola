@@ -372,7 +372,7 @@ export function CourseWorld({ locale, islands, allHref, allLabel, noteLabel }: {
                 )}
               </span>
               <span
-                className="absolute left-1/2 top-[86%] flex -translate-x-1/2 flex-col items-center gap-0.5 whitespace-nowrap rounded-full border-2 border-[#16132b] px-3 py-0.5 text-center text-[11px] font-extrabold leading-tight text-[#16132b] shadow-[0_3px_0_rgba(0,0,0,0.35)] sm:text-sm"
+                className="absolute left-1/2 top-[86%] flex -translate-x-1/2 flex-col items-center gap-0.5 whitespace-nowrap rounded-full border-2 border-[#16132b] px-3 py-0.5 text-center text-xs font-extrabold leading-tight text-[#16132b] shadow-[0_3px_0_rgba(0,0,0,0.35)] sm:text-sm"
                 style={{ background: isl.color, outline: isl.active ? "3px solid #fff" : undefined }}
               >
                 <span>

@@ -73,7 +73,7 @@ export default async function ShopPage({
         featured={
           <article className="gammy-panel flex h-full flex-col gap-4 p-5">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full bg-[var(--g-accent)] px-3 py-1 text-xs font-bold text-[var(--g-accent-ink)]">Poklad</span>
+              <span className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-3 py-1 text-xs font-bold">Poklad</span>
               <span className="rounded-full border border-[var(--g-line)] px-3 py-1 text-xs font-bold text-[var(--muted)]">{FEATURED_PACKAGE.points} bodů</span>
             </div>
             <div className="flex flex-1 items-center justify-center rounded-2xl bg-[var(--g-bg)] p-4">
@@ -90,12 +90,12 @@ export default async function ShopPage({
             {PAYMENTS_ENABLED ? (
               <div className="flex items-center justify-between gap-3">
                 <p className="text-2xl font-bold">{FEATURED_PACKAGE.price}</p>
-                <a href="#body" className="rounded-full bg-[var(--g-accent)] px-5 py-2 text-sm font-bold text-[var(--g-accent-ink)]">
+                <a href="#body" className="rounded-full accent-paper [--paper-accent:var(--g-accent)] px-5 py-2 text-sm font-bold">
                   Vybrat
                 </a>
               </div>
             ) : (
-              <a href={`/${locale}/kurzy`} className="self-start rounded-full bg-[var(--g-accent)] px-5 py-2 text-sm font-bold text-[var(--g-accent-ink)]">
+              <a href={`/${locale}/kurzy`} className="self-start rounded-full accent-paper [--paper-accent:var(--g-accent)] px-5 py-2 text-sm font-bold">
                 Získat body učením
               </a>
             )}
@@ -130,7 +130,7 @@ export default async function ShopPage({
           <span className="block text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>{pm.title}</span>
           <span className="block text-sm text-[var(--muted)]">{pm.intro}</span>
         </span>
-        <span className="btn-bouncy rounded-full bg-[var(--brand-500)] px-4 py-2 text-sm font-semibold text-white">{pm.open}</span>
+        <span className="btn-bouncy rounded-full bg-[var(--brand-fill)] px-4 py-2 text-sm font-semibold text-white">{pm.open}</span>
       </a>
     </div>
   );

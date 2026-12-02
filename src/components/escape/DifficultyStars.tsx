@@ -12,7 +12,7 @@ export function DifficultyStars({
   return (
     <span className={`inline-flex items-center tracking-tight ${className}`} role="img" aria-label={label} title={label}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <span key={n} aria-hidden className={n <= value ? "text-[var(--accent-yellow)]" : "text-[var(--border-soft)]"}>
+        <span key={n} aria-hidden className={n <= value ? "text-[var(--warning-text)]" : "text-[var(--border-soft)]"}>
           ★
         </span>
       ))}

@@ -210,12 +210,12 @@ export function FinishCard({
           </span>
         )}
         {session && record.best && (
-          <span className={`pill px-3 py-1.5 text-sm font-semibold ${record.isNew ? "bg-[var(--accent-yellow)] text-[#16132b]" : "bg-[var(--surface-muted)]"}`}>
+          <span className={`pill px-3 py-1.5 text-sm font-semibold ${record.isNew ? "accent-paper" : "bg-[var(--surface-muted)]"}`}>
             🏆 {record.isNew ? session.newBestLabel : session.bestLabel}: {"⭐".repeat(record.best.stars) || "–"}
           </span>
         )}
         {gained > 0 && (
-          <span className="pill bg-[var(--accent-yellow)] px-3 py-1.5 text-sm font-bold text-[#16132b]">
+          <span className="pill accent-paper px-3 py-1.5 text-sm font-bold">
             +{gained} {t.xpLabel}
           </span>
         )}

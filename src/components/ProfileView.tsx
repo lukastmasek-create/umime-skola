@@ -124,7 +124,7 @@ function XpRing({ level, percent, label }: { level: number; percent: number; lab
         <span className="text-3xl font-extrabold leading-none" style={{ fontFamily: "var(--font-heading)" }}>
           {level}
         </span>
-        <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide opacity-70">{label}</span>
+        <span className="mt-0.5 text-xs font-semibold uppercase tracking-wide opacity-70">{label}</span>
       </div>
     </div>
   );
@@ -382,7 +382,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
         <p className="mb-3 text-[var(--muted)]">{t.loginRequired}</p>
         <Link
           href={`/${locale}/prihlaseni?next=${encodeURIComponent(`/${locale}/profil`)}`}
-          className="btn-bouncy inline-block bg-[var(--brand-500)] px-5 py-2 text-sm font-bold text-white"
+          className="btn-bouncy inline-block bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white"
         >
           {getDictionary(locale).nav.login} →
         </Link>
@@ -416,7 +416,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
       .map((x) => ({
         key: `t-${x.id}`,
         name: x.names[locale],
-        preview: <span className="pill bg-[var(--accent-yellow)] px-3 py-1 text-sm text-[#16132b]">{x.names[locale]}</span>,
+        preview: <span className="pill accent-paper px-3 py-1 text-sm">{x.names[locale]}</span>,
       })),
     ...favorites.frame
       .filter((f) => isFrameId(f))
@@ -504,7 +504,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                 {profile.name || t.anonymous}
               </h1>
               {profile.title && getTitle(profile.title) && (
-                <span className="pill bg-[var(--accent-yellow)] px-3 py-1 text-sm text-[#16132b]">{getTitle(profile.title)?.names[locale]}</span>
+                <span className="pill accent-paper px-3 py-1 text-sm">{getTitle(profile.title)?.names[locale]}</span>
               )}
             </div>
             <p className="text-sm text-[var(--muted)]">{profile.school ? profile.school.name : t.noSchool}</p>
@@ -535,19 +535,19 @@ export function ProfileView({ locale }: { locale: Locale }) {
               <p className="text-2xl font-extrabold" style={heading}>
                 {profile.points ?? 0}
               </p>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statPoints}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statPoints}</p>
             </div>
             <Link href={`/${locale}/zebricky`} className="rounded-2xl bg-[var(--surface-muted)] p-3 text-center hover:bg-[var(--surface)] sm:text-left">
               <p className="text-2xl font-extrabold" style={heading}>
                 {profile.rank != null ? `#${profile.rank}` : "—"}
               </p>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statRank}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statRank}</p>
             </Link>
             <div className="rounded-2xl bg-[var(--surface-muted)] p-3 text-center sm:text-left">
               <p className="text-2xl font-extrabold" style={heading}>
                 {profile.players ?? 0}
               </p>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statPlayers}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statPlayers}</p>
             </div>
           </div>
         </div>
@@ -591,13 +591,13 @@ export function ProfileView({ locale }: { locale: Locale }) {
             aria-selected={mainTab === x}
             onClick={() => setMainTab(x)}
             className={`btn-bouncy flex items-center gap-2 px-5 py-2.5 text-sm font-extrabold sm:text-base ${
-              mainTab === x ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"
+              mainTab === x ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"
             }`}
           >
             <span aria-hidden>{MAIN_ICONS[x]}</span> {x === "craft" ? getCraftText(locale).tab : pt.tabs[x]}
           </button>
         ))}
-        <Link href={`/${locale}/obchod`} className="btn-bouncy ml-auto bg-[var(--accent-yellow)] px-4 py-2.5 text-sm font-bold text-[#16132b]">
+        <Link href={`/${locale}/obchod`} className="btn-bouncy ml-auto accent-paper px-4 py-2.5 text-sm font-bold">
           {t.shop} →
         </Link>
       </nav>
@@ -687,7 +687,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
               </p>
               <div className="mt-1 flex flex-wrap gap-2 text-xs">
                 {profile.title && getTitle(profile.title) && (
-                  <span className="pill bg-[var(--accent-yellow)] px-2 py-0.5 text-[#16132b]">{getTitle(profile.title)?.names[locale]}</span>
+                  <span className="pill accent-paper px-2 py-0.5">{getTitle(profile.title)?.names[locale]}</span>
                 )}
                 {frame && <span className="pill bg-[var(--surface-muted)] px-2 py-0.5 font-semibold">{itemName("frame", frame, locale)}</span>}
                 {ownBanner && profile.banner && (
@@ -703,7 +703,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                 )}
               </div>
             </div>
-            <button type="button" onClick={() => setTab("look")} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+            <button type="button" onClick={() => setTab("look")} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
               {hx.editLook}
             </button>
           </section>
@@ -729,7 +729,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                     <span className="text-base text-[var(--faint)]"> / {k.total}</span>
                   </span>
                   <span className="h-2 overflow-hidden rounded-full bg-[var(--surface)]" aria-hidden>
-                    <span className="block h-full rounded-full bg-[var(--brand-500)]" style={{ width: `${Math.round((k.have / Math.max(1, k.total)) * 100)}%` }} />
+                    <span className="block h-full rounded-full bg-[var(--brand-fill)]" style={{ width: `${Math.round((k.have / Math.max(1, k.total)) * 100)}%` }} />
                   </span>
                 </button>
               ))}
@@ -753,7 +753,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
               aria-selected={tab === x.id}
               onClick={() => setTab(x.id)}
               className={`btn-bouncy px-4 py-2 text-sm font-bold ${
-                tab === x.id ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface)]"
+                tab === x.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"
               }`}
             >
               {x.label}
@@ -846,7 +846,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                         key={p}
                         onClick={() => updateCustom((cur) => ({ ...cur, pattern: p }))}
                         className={`btn-bouncy px-3 py-1.5 text-sm font-semibold ${
-                          custom.pattern === p ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)]"
+                          custom.pattern === p ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)]"
                         }`}
                       >
                         {c.patterns[p]}
@@ -889,7 +889,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                                     worn: on ? cur.worn.filter((w) => w !== a.id) : [...cur.worn, a.id].slice(-MAX_WORN),
                                   }))
                                 }
-                                className={`btn-bouncy px-3 py-1.5 text-sm font-semibold ${on ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)]"}`}
+                                className={`btn-bouncy px-3 py-1.5 text-sm font-semibold ${on ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)]"}`}
                               >
                                 {rec?.icon} {rec?.names[locale] ?? a.id}
                               </button>
@@ -920,7 +920,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                                 }))
                               }
                               className={`btn-bouncy px-3 py-1.5 text-sm font-semibold ${
-                                on ? "bg-[var(--brand-500)] text-white" : "bg-[var(--surface-muted)] line-through opacity-70"
+                                on ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] line-through opacity-70"
                               }`}
                             >
                               {c.toggles[tg]}
@@ -976,7 +976,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                   name: title.names[locale],
                   unlocked,
                   current: profile.title === title.id,
-                  preview: <span className="pill bg-[var(--accent-yellow)] px-3 py-1 text-sm text-[#16132b]">{title.names[locale]}</span>,
+                  preview: <span className="pill accent-paper px-3 py-1 text-sm">{title.names[locale]}</span>,
                   hint: unlocked ? null : unlockHint("title", title.id, locale),
                 };
               })}

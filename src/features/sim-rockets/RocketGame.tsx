@@ -100,7 +100,7 @@ export function RocketGame() {
             type="button"
             aria-pressed={m.id === missionId}
             onClick={() => setMissionId(m.id)}
-            className={`${btn} ${m.id === missionId ? "!bg-[var(--brand-500)] !text-white" : ""}`}
+            className={`${btn} ${m.id === missionId ? "!bg-[var(--brand-fill)] !text-white" : ""}`}
           >
             <span className="font-mono text-xs opacity-80">{m.objective.kind === "free" ? "∞" : i + 1}</span>
             {m.name}
@@ -128,7 +128,7 @@ export function RocketGame() {
             aria-selected={tab === t}
             aria-controls={`rk-panel-${t}`}
             onClick={() => setTab(t)}
-            className={`${btn} ${tab === t ? "!bg-[var(--brand-500)] !text-white" : ""}`}
+            className={`${btn} ${tab === t ? "!bg-[var(--brand-fill)] !text-white" : ""}`}
           >
             {T.tabs[t]}
           </button>
@@ -330,7 +330,7 @@ function Builder({
           </dl>
           {mission.budget !== null && (
             <div className="mt-2 h-2 w-full bg-[var(--surface-muted)]" aria-hidden>
-              <div className={`h-full ${overBudget ? "bg-[var(--danger)]" : "bg-[var(--accent-green)]"}`} style={{ width: `${Math.min(100, (info.cost / mission.budget) * 100)}%` }} />
+              <div className={`h-full ${overBudget ? "bg-[var(--danger-fill)]" : "bg-[var(--accent-green)]"}`} style={{ width: `${Math.min(100, (info.cost / mission.budget) * 100)}%` }} />
             </div>
           )}
           <ul className="mt-2 space-y-1 text-xs" aria-live="polite">
@@ -339,17 +339,17 @@ function Builder({
                 {T.issue[i]}
               </li>
             ))}
-            {lowTwr && <li className="text-[var(--accent-yellow)]">{T.warn.lowTwr}</li>}
-            {stageNoEngine && <li className="text-[var(--accent-yellow)]">{T.warn.stageNoEngine}</li>}
-            {missionIssues.includes("budget") && <li className="text-[var(--accent-yellow)]">{T.warn.budget}</li>}
-            {missionIssues.includes("payload") && <li className="text-[var(--accent-yellow)]">{T.warn.payload}</li>}
+            {lowTwr && <li className="text-[var(--warning-text)]">{T.warn.lowTwr}</li>}
+            {stageNoEngine && <li className="text-[var(--warning-text)]">{T.warn.stageNoEngine}</li>}
+            {missionIssues.includes("budget") && <li className="text-[var(--warning-text)]">{T.warn.budget}</li>}
+            {missionIssues.includes("payload") && <li className="text-[var(--warning-text)]">{T.warn.payload}</li>}
           </ul>
         </section>
 
         {dvs.length > 0 && info.totalFuel > 0 && (
           <section className={card} aria-label={T.dvTable.title}>
             <h2 className="text-sm font-bold">{T.dvTable.title}</h2>
-            <p className="mt-1 font-mono text-xs text-[var(--accent-yellow)]">{T.dvTable.formula}</p>
+            <p className="mt-1 font-mono text-xs text-[var(--warning-text)]">{T.dvTable.formula}</p>
             <div className="mt-2 overflow-x-auto">
               <table className="w-full min-w-[420px] text-left text-xs">
                 <thead className="text-[var(--faint)]">
@@ -408,7 +408,7 @@ function StackView({ design, info, edit }: { design: RocketDesign; info: ReturnT
         const first = index === design.parts.length - 1 || stageOf[index + 1] !== stageOf[index];
         return (
           <li key={`${id}-${index}`}>
-            {first && <p className="mb-0.5 mt-1 text-[10px] font-bold uppercase tracking-widest text-[var(--faint)]">{T.stageLabel} {stageOf[index] + 1}</p>}
+            {first && <p className="mb-0.5 mt-1 text-xs font-bold uppercase tracking-widest text-[var(--faint)]">{T.stageLabel} {stageOf[index] + 1}</p>}
             <div className="flex items-center gap-2 rounded-lg border border-[var(--border-soft)] bg-[var(--surface-muted)] p-1.5">
               <span
                 aria-hidden
@@ -672,7 +672,7 @@ function Flight({ design, missionId, onBuild, onDone }: { design: RocketDesign; 
           </button>
           <div role="group" aria-label={T.viewLabel} className="ml-auto flex gap-1">
             {(["local", "map"] as const).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`${btn} ${view === v ? "!bg-[var(--brand-500)] !text-white" : ""}`}>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`${btn} ${view === v ? "!bg-[var(--brand-fill)] !text-white" : ""}`}>
                 {T.views[v]}
               </button>
             ))}
@@ -684,7 +684,7 @@ function Flight({ design, missionId, onBuild, onDone }: { design: RocketDesign; 
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--faint)]">{T.attitude}</p>
             <div role="radiogroup" aria-label={T.attitude} className="mt-1 grid grid-cols-2 gap-1">
               {(["auto", "pitch", "prograde", "retrograde"] as const).map((m) => (
-                <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={`${btn} !px-2 !py-1.5 !text-xs ${mode === m ? "!bg-[var(--brand-500)] !text-white" : ""}`}>
+                <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={`${btn} !px-2 !py-1.5 !text-xs ${mode === m ? "!bg-[var(--brand-fill)] !text-white" : ""}`}>
                   {T.modes[m]}
                 </button>
               ))}
@@ -721,7 +721,7 @@ function Flight({ design, missionId, onBuild, onDone }: { design: RocketDesign; 
             <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[var(--faint)]">{T.warp}</p>
             <div role="group" aria-label={T.warp} className="mt-1 flex flex-wrap gap-1">
               {WARPS.map((w) => (
-                <button key={w} type="button" aria-pressed={warp === w} onClick={() => setWarp(w)} className={`${btn} !px-2 !py-1 !text-xs ${warp === w ? "!bg-[var(--brand-500)] !text-white" : ""}`}>
+                <button key={w} type="button" aria-pressed={warp === w} onClick={() => setWarp(w)} className={`${btn} !px-2 !py-1 !text-xs ${warp === w ? "!bg-[var(--brand-fill)] !text-white" : ""}`}>
                   {w}×
                 </button>
               ))}

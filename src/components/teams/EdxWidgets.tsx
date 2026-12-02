@@ -12,7 +12,7 @@ const short = (s: string, n = 8) => (s.length > n ? s.slice(0, n - 1) + "…" : 
 
 function ArrowBtn({ href, label, className = "" }: { href: string; label: string; className?: string }) {
   return (
-    <Link href={href} aria-label={label} className={`grid size-12 shrink-0 place-items-center rounded-full bg-[var(--brand-500)] text-white ${className}`}>
+    <Link href={href} aria-label={label} className={`grid size-12 shrink-0 place-items-center rounded-full bg-[var(--brand-fill)] text-white ${className}`}>
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
     </Link>
   );
@@ -21,9 +21,9 @@ function ArrowBtn({ href, label, className = "" }: { href: string; label: string
 export function EdxProCard({ locale }: { locale: Locale }) {
   const t = getTeamsEdx(locale);
   return (
-    <section className="flex items-center justify-between gap-3 rounded-3xl bg-[var(--accent-yellow)] p-5 text-[#17142b]">
+    <section className="flex items-center justify-between gap-3 rounded-3xl accent-paper p-5">
       <div className="min-w-0">
-        <h2 className="flex items-center gap-2 text-xl font-extrabold">{t.proTitle} <span className="rounded-full bg-[var(--brand-500)] px-2 py-0.5 text-xs font-bold text-white">{t.proTag}</span></h2>
+        <h2 className="flex items-center gap-2 text-xl font-extrabold">{t.proTitle} <span className="rounded-full bg-[var(--brand-fill)] px-2 py-0.5 text-xs font-bold text-white">{t.proTag}</span></h2>
         <p className="mt-1 text-sm">{t.proText}</p>
       </div>
       <ArrowBtn href={`/${locale}/pro`} label={t.proTitle} />
@@ -57,10 +57,10 @@ export function EdxProductivity({ locale, teams }: { locale: Locale; teams: Team
       ) : (
         <div className="min-h-48 w-full flex-1" aria-hidden>
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -20 }}>
+            <AreaChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: 0 }}>
               <CartesianGrid stroke="var(--border-soft)" vertical={false} />
-              <XAxis dataKey="name" tick={{ fill: "var(--muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
-              <YAxis allowDecimals={false} tick={{ fill: "var(--muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
+              <XAxis dataKey="name" tick={{ fill: "var(--muted)", fontSize: 16 }} axisLine={false} tickLine={false} />
+              <YAxis allowDecimals={false} tick={{ fill: "var(--muted)", fontSize: 16 }} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={{ background: "var(--surface-muted)", border: 0, borderRadius: 12, color: "var(--foreground)" }} />
               <Area type="monotone" dataKey="assigned" name={t.prodAssigned} stroke="var(--brand-600)" fill="var(--brand-500)" fillOpacity={0.18} strokeWidth={2} dot={{ r: 4, fill: "var(--brand-500)", strokeWidth: 0 }} />
               <Area type="monotone" dataKey="done" name={t.prodDone} stroke="var(--brand-500)" fill="var(--brand-500)" fillOpacity={0.4} strokeWidth={2} dot={{ r: 4, fill: "var(--brand-500)", strokeWidth: 0 }} />
@@ -87,7 +87,7 @@ export function EdxProgress({ locale, teams, nextDue }: { locale: Locale; teams:
   const w = (n: number) => `${all ? (n / all) * 100 : 0}%`;
   const tile = (n: number, label: string, icon: React.ReactNode, filled = false) => (
     <div className="flex flex-col items-center gap-1 py-3">
-      <span aria-hidden className={`grid size-11 place-items-center rounded-full ${filled ? "bg-[var(--brand-500)] text-white" : ""}`}>
+      <span aria-hidden className={`grid size-11 place-items-center rounded-full ${filled ? "bg-[var(--brand-fill)] text-white" : ""}`}>
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{icon}</svg>
       </span>
       <b className="text-2xl font-extrabold">{n}</b>
@@ -166,7 +166,7 @@ export function EdxPoints({ locale, teams }: { locale: Locale; teams: TeamRow[] 
             return (
               <div key={r.name} className="flex min-w-0 flex-1 flex-col items-center gap-2">
                 <div className="flex h-32 w-full max-w-14 items-end">
-                  <span className={`flex w-full items-end justify-center rounded-2xl pb-1.5 text-xs font-bold ${hot ? "bg-[var(--brand-500)] text-white" : "border-2 border-[var(--brand-500)] bg-[var(--brand-50)]"}`} style={{ height: `${Math.max(r.pct, 14)}%` }}>{r.pct}%</span>
+                  <span className={`flex w-full items-end justify-center rounded-2xl pb-1.5 text-xs font-bold ${hot ? "bg-[var(--brand-fill)] text-white" : "border-2 border-[var(--brand-500)] bg-[var(--brand-50)]"}`} style={{ height: `${Math.max(r.pct, 14)}%` }}>{r.pct}%</span>
                 </div>
                 <span className="w-full truncate text-center text-xs text-[var(--muted)]">{r.name}</span>
               </div>

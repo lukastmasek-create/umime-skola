@@ -313,7 +313,7 @@ export function Crossword({
                     }}
                   >
                     {grid.nums[r][c] !== null && (
-                      <span className="absolute left-0.5 top-0 text-[9px] font-bold leading-none text-[var(--faint)]">{grid.nums[r][c]}</span>
+                      <span className="absolute left-0.5 top-0 text-xs font-bold leading-none text-[var(--faint)]">{grid.nums[r][c]}</span>
                     )}
                     {shown}
                   </button>

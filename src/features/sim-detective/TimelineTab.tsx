@@ -36,13 +36,13 @@ export function TimelineTab({ m, progress }: TabProps) {
               />
               {rows.map((s) => (
                 <div key={s.id} className="relative mb-1 h-9 border-b border-[var(--border-soft)]">
-                  <span className="absolute left-1 top-0 z-10 text-[11px] font-bold text-[var(--muted)]">{s.name}</span>
+                  <span className="absolute left-1 top-0 z-10 text-xs font-bold text-[var(--muted)]">{s.name}</span>
                   {shown
                     .filter((x) => x.suspectId === s.id)
                     .map((x) => (
                       <div
                         key={x.id}
-                        className={`absolute bottom-1 h-4 rounded-sm border text-[10px] leading-4 ${x.verified ? "border-[var(--brand-500)] bg-[var(--brand-500)] text-white" : "border-dashed border-[var(--faint)] bg-[var(--surface-muted)] text-[var(--muted)]"} ${inConflict.has(x.id) ? "!border-[var(--danger)] !border-2 ring-2 ring-[var(--danger)]" : ""}`}
+                        className={`absolute bottom-1 h-4 rounded-sm border text-xs leading-4 ${x.verified ? "border-[var(--brand-500)] bg-[var(--brand-fill)] text-white" : "border-dashed border-[var(--faint)] bg-[var(--surface-muted)] text-[var(--muted)]"} ${inConflict.has(x.id) ? "!border-[var(--danger)] !border-2 ring-2 ring-[var(--danger)]" : ""}`}
                         style={{ left: `${pct(x.from)}%`, width: `${Math.max(1.5, pct(x.to) - pct(x.from))}%` }}
                         title={`${fmtTime(x.from)}–${fmtTime(x.to)} ${placeName(m, x.placeId)}`}
                       >
@@ -51,7 +51,7 @@ export function TimelineTab({ m, progress }: TabProps) {
                     ))}
                 </div>
               ))}
-              <div className="mt-1 flex justify-between text-[10px] text-[var(--faint)]">
+              <div className="mt-1 flex justify-between text-xs text-[var(--faint)]">
                 <span>{fmtTime(lo)}</span>
                 <span>{T.timeline.crimeWindow}: {fmtTime(m.crime.from)}–{fmtTime(m.crime.to)}</span>
                 <span>{fmtTime(hi)}</span>

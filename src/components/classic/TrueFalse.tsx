@@ -172,7 +172,7 @@ export function TrueFalse({
             <div className="h-full rounded-full transition-[width] duration-200" style={{ width: `${pct}%`, background: pct < 25 ? "#ff5d73" : "var(--accent-500)" }} />
           </div>
           {bonusPop > 0 && (
-            <span key={bonusPop} className="tf-bonus self-center rounded-full bg-[var(--accent-yellow)] px-3 py-1 text-sm font-extrabold text-[#16132b]">
+            <span key={bonusPop} className="tf-bonus self-center rounded-full accent-paper px-3 py-1 text-sm font-extrabold">
               +{BONUS} s ⏱️
             </span>
           )}

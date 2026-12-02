@@ -186,7 +186,7 @@ export function PetGame({ locale }: { locale: Locale }) {
         {header}
         <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[var(--muted)]">{t.loginRequired}</p>
-          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-500)] px-5 py-2.5 text-sm font-bold text-white">
+          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
             {t.login}
           </Link>
         </div>
@@ -207,7 +207,7 @@ export function PetGame({ locale }: { locale: Locale }) {
   const state = data.state;
   const hoursSince = Math.max(0, (nowMs - receivedAt) / 3_600_000);
   const toastEl = message && (
-    <div role="status" className="pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit bg-[var(--danger)] px-4 py-2 text-sm text-white shadow-lg">
+    <div role="status" className="pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit bg-[var(--danger-fill)] px-4 py-2 text-sm text-white shadow-lg">
       {message}
     </div>
   );
@@ -240,7 +240,7 @@ export function PetGame({ locale }: { locale: Locale }) {
                 type="button"
                 disabled={disabled}
                 onClick={() => act({ action: "adopt", species: s.id })}
-                className="btn-bouncy mt-1 w-full bg-[var(--brand-500)] px-2 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-bouncy mt-1 w-full bg-[var(--brand-fill)] px-2 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isActive ? "●" : !owned && !affordable ? fillN(t.needPoints, s.pointsCost - data.points) : owned ? t.switchPet : t.adopt}
               </button>
@@ -317,7 +317,7 @@ export function PetGame({ locale }: { locale: Locale }) {
 
         <section className="card flex flex-col gap-4 p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="pill bg-[var(--accent-yellow)] px-3 py-1.5 text-sm text-[#16132b]">
+            <span className="pill accent-paper px-3 py-1.5 text-sm">
               <Ico e="🪙" /> {coins.toLocaleString(locale)} {t.coins}
             </span>
             <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm">
@@ -341,7 +341,7 @@ export function PetGame({ locale }: { locale: Locale }) {
               aria-valuemin={0}
               aria-valuemax={100}
             >
-              <div className="h-full bg-[var(--brand-500)]" style={{ width: `${level.percent}%`, transition: "width 0.4s ease" }} />
+              <div className="h-full bg-[var(--brand-fill)]" style={{ width: `${level.percent}%`, transition: "width 0.4s ease" }} />
             </div>
           </div>
 
@@ -352,7 +352,7 @@ export function PetGame({ locale }: { locale: Locale }) {
             <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">{fillN(t.perHour, Math.round(data.incomePerHour))}</span>
             <EventPill event={data.event} locale={locale} />
             {bonusPercent > 0 && (
-              <span className="pill bg-[var(--accent-green)] px-3 py-1.5 text-[#16132b]" title={t.learningHint}>
+              <span className="pill accent-paper [--paper-accent:var(--accent-green)] px-3 py-1.5" title={t.learningHint}>
                 <Ico e="📚" /> {fillN(t.learningBonus, bonusPercent)}
               </span>
             )}
@@ -366,7 +366,7 @@ export function PetGame({ locale }: { locale: Locale }) {
               type="button"
               disabled={busy || coins < feedPrice}
               onClick={() => act({ action: "feed" })}
-              className="btn-bouncy bg-[var(--brand-500)] px-3 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-bouncy bg-[var(--brand-fill)] px-3 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Ico e="🍖" /> {fillN(t.feed, feedPrice)}
             </button>
@@ -383,7 +383,7 @@ export function PetGame({ locale }: { locale: Locale }) {
               disabled={busy || data.points < TREAT_POINTS_COST}
               onClick={() => act({ action: "treat" })}
               title={t.treatHint}
-              className="btn-bouncy bg-[var(--accent-yellow)] px-3 py-2.5 text-sm font-bold text-[#16132b] disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-bouncy accent-paper px-3 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Ico e="🍰" /> {fillN(t.treat, TREAT_POINTS_COST)}
             </button>
@@ -415,7 +415,7 @@ export function PetGame({ locale }: { locale: Locale }) {
                       <img loading="lazy" decoding="async" src={`/farm/icons/${id}.webp`} alt="" aria-hidden className="h-8 w-8 shrink-0 object-contain" onError={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = "hidden")} />
                       <span className="min-w-0 flex-1 truncate">{name}</span>
                       <span className="font-mono text-xs text-[var(--muted)]">×{qty}</span>
-                      <span className="pill bg-[var(--accent-green)] px-2 py-0.5 text-[#16132b]">{fillN(t.farmFeedGain, farmFeedGrowth(itemPrice(id)))}</span>
+                      <span className="pill accent-paper [--paper-accent:var(--accent-green)] px-2 py-0.5">{fillN(t.farmFeedGain, farmFeedGrowth(itemPrice(id)))}</span>
                     </button>
                   </li>
                 );
@@ -447,7 +447,7 @@ export function PetGame({ locale }: { locale: Locale }) {
                   type="button"
                   disabled={busy || maxed || coins < cost}
                   onClick={() => act({ action: "upgrade", upgrade: id })}
-                  className="btn-bouncy w-full bg-[var(--brand-500)] px-3 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                  className="btn-bouncy w-full bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {maxed ? t.maxed : <><Ico e="🪙" /> {fillN(t.buy, cost)}</>}
                 </button>

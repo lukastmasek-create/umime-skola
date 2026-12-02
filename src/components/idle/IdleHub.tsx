@@ -61,7 +61,7 @@ function Row({
     >
       <div className="flex items-start justify-between gap-3">
         <p className={`text-sm font-semibold leading-snug ${claimed ? "text-[var(--muted)] line-through" : ""}`}>{text}</p>
-        <span className="pill shrink-0 bg-[var(--accent-yellow)] px-2 py-0.5 text-[#16132b]">+{reward} {tr(HUB_TEXT.points, locale)}</span>
+        <span className="pill shrink-0 accent-paper px-2 py-0.5">+{reward} {tr(HUB_TEXT.points, locale)}</span>
       </div>
       <Bar value={value} max={target} done={done} />
       <div className="flex items-center justify-between gap-2">
@@ -69,13 +69,13 @@ function Row({
           {fmtNum(value)} / {fmtNum(target)}
         </span>
         {claimed ? (
-          <span className="text-xs font-bold text-[var(--accent-green)]"><Ico e="✓" /> {tr(HUB_TEXT.claimed, locale)}</span>
+          <span className="text-xs font-bold text-[var(--success-text)]"><Ico e="✓" /> {tr(HUB_TEXT.claimed, locale)}</span>
         ) : (
           <button
             type="button"
             onClick={onClaim}
             disabled={!done || busy}
-            className={`btn-bouncy px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40 ${done ? "bg-[var(--accent-green)]" : "bg-[var(--brand-500)]"}`}
+            className={`btn-bouncy px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40 ${done ? "bg-[var(--accent-green)]" : "bg-[var(--brand-fill)]"}`}
           >
             {tr(HUB_TEXT.claim, locale)}
           </button>

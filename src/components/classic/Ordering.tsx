@@ -107,7 +107,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
           </ol>
           {roundDone ? (
             <div className="flex flex-col items-start gap-3">
-              <p className="font-bold text-[var(--accent-green)]">{t.ordering.done}</p>
+              <p className="font-bold text-[var(--success-text)]">{t.ordering.done}</p>
               <button type="button" onClick={nextRound} autoFocus className="btn-bouncy btn-primary px-5 py-2 font-bold">
                 {index + 1 < deck.length ? t.ordering.next : t.finish}
               </button>

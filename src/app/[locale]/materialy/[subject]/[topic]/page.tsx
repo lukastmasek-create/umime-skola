@@ -75,7 +75,7 @@ function BlockView({ block, labels, live }: { block: Block; labels: { examples: 
       );
     case "tip":
       return (
-        <div className="rounded-xl border-2 border-[var(--edge)] bg-[var(--accent-yellow)] p-4 text-[#16132b]">
+        <div className="rounded-xl border-2 border-[var(--edge)] accent-paper p-4">
           <span className="font-bold">{labels.tip}: </span>
           {block.text}
         </div>
@@ -160,11 +160,11 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
           <p className="text-sm text-[var(--muted)]">{t.practiceHint}</p>
           <div className="flex flex-wrap gap-2">
             {courses.map((c) => (
-              <Link key={c.slug} href={`/${locale}/kurzy/${c.category}/${c.slug}`} className="btn-bouncy bg-[var(--brand-500)] px-4 py-2 text-sm font-bold text-white">
+              <Link key={c.slug} href={`/${locale}/kurzy/${c.category}/${c.slug}`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
                 {c.title}
               </Link>
             ))}
-            <Link href={practiceHref} className={`btn-bouncy px-4 py-2 text-sm font-bold ${courses.length ? "bg-[var(--surface)]" : "bg-[var(--brand-500)] text-white"}`}>
+            <Link href={practiceHref} className={`btn-bouncy px-4 py-2 text-sm font-bold ${courses.length ? "bg-[var(--surface)]" : "bg-[var(--brand-fill)] text-white"}`}>
               {courses.length ? t.allCourses : t.practice} →
             </Link>
           </div>

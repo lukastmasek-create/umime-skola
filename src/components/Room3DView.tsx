@@ -116,17 +116,17 @@ export function Room3DView({
                       window.setTimeout(() => setGained(null), 2200);
                     }
                   }}
-                  className="btn-bouncy bg-[var(--brand-500)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+                  className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
                 >
                   {usedToday ? t.usedToday : t.use[def.id]}
                 </button>
               )}
               {perk?.link && t.go[def.id] && (
-                <Link href={`/${locale}${perk.link}`} className="btn-bouncy bg-[var(--accent-yellow)] px-3 py-1.5 text-xs font-bold text-[#16132b]">
+                <Link href={`/${locale}${perk.link}`} className="btn-bouncy accent-paper px-3 py-1.5 text-xs font-bold">
                   {t.go[def.id]} →
                 </Link>
               )}
-              {gained && <span className="text-sm font-extrabold text-[var(--accent-green)]">{gained}</span>}
+              {gained && <span className="text-sm font-extrabold text-[var(--success-text)]">{gained}</span>}
             </div>
           </div>
         )}

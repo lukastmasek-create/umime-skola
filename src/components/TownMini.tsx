@@ -300,7 +300,7 @@ export function MiniGame({ locale, game, left, onClose, onReward }: { locale: Lo
               {t.score.replace("{n}", String(result.score))}
             </p>
             <div className="flex flex-wrap gap-2">
-              {result.points > 0 && <span className="pill bg-[var(--accent-yellow)] px-3 py-1.5 text-sm font-bold text-[#16132b]">+{result.points} {t.points}</span>}
+              {result.points > 0 && <span className="pill accent-paper px-3 py-1.5 text-sm font-bold">+{result.points} {t.points}</span>}
               {result.xp > 0 && <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-bold">+{result.xp} XP</span>}
             </div>
           </>

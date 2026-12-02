@@ -279,7 +279,7 @@ export function AiSpace({ locale }: { locale: Locale }) {
         {groups.length === 0 && <p className="px-1 py-2 text-xs text-[var(--faint)]">{t.noChats}</p>}
         {groups.map((g) => (
           <div key={g.label} className="mb-3">
-            <p className="mb-1 px-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--faint)]">{g.label}</p>
+            <p className="mb-1 px-1 text-xs font-extrabold uppercase tracking-wider text-[var(--faint)]">{g.label}</p>
             <ul className="grid gap-0.5">
               {g.items.map((c) => (
                 <li key={c.id} className={`group flex items-center gap-1 rounded-xl ${c.id === activeId ? "bg-[var(--surface-muted)]" : "hover:bg-[var(--surface-muted)]"}`}>
@@ -327,7 +327,7 @@ export function AiSpace({ locale }: { locale: Locale }) {
         ))}
       </div>
       <div className="border-t-2 border-[var(--border-soft)] pt-3">
-        <p className="mb-1.5 px-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--faint)]">{t.helpers}</p>
+        <p className="mb-1.5 px-1 text-xs font-extrabold uppercase tracking-wider text-[var(--faint)]">{t.helpers}</p>
         <ul className="grid grid-cols-2 gap-1">
           {HELPERS.filter((h) => h.slug === "code" || featureAvailableIn(h.slug, locale)).map((h) => (
             <li key={h.slug}>
@@ -338,7 +338,7 @@ export function AiSpace({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-        <p className="mt-2 px-1 text-[11px] text-[var(--faint)]">{t.savedLocal}</p>
+        <p className="mt-2 px-1 text-xs text-[var(--faint)]">{t.savedLocal}</p>
       </div>
     </nav>
   );
@@ -419,7 +419,7 @@ export function AiSpace({ locale }: { locale: Locale }) {
                       {TOOL_ICON[k]}
                     </span>
                     <span className="text-sm font-extrabold leading-tight">{t.tools[k].name}</span>
-                    <span className="text-[11px] leading-snug text-[var(--muted)]">{t.tools[k].desc}</span>
+                    <span className="text-xs leading-snug text-[var(--muted)]">{t.tools[k].desc}</span>
                   </button>
                 ))}
               </div>
@@ -435,7 +435,7 @@ export function AiSpace({ locale }: { locale: Locale }) {
             <div className="mx-auto grid max-w-3xl gap-4">
               {msgs.map((m, i) =>
                 m.role === "user" ? (
-                  <div key={i} className="grid max-w-[85%] justify-self-end gap-2 rounded-2xl rounded-br-md bg-[var(--brand-500)] px-4 py-2 text-sm text-white">
+                  <div key={i} className="grid max-w-[85%] justify-self-end gap-2 rounded-2xl rounded-br-md bg-[var(--brand-fill)] px-4 py-2 text-sm text-white">
                     {m.image && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={m.image} alt={t.photoAlt} className="max-h-56 rounded-xl object-contain" />
@@ -554,7 +554,7 @@ export function AiSpace({ locale }: { locale: Locale }) {
                 </button>
               )}
             </div>
-            <p className="mt-1 flex flex-wrap justify-between gap-x-3 text-[11px] text-[var(--faint)]">
+            <p className="mt-1 flex flex-wrap justify-between gap-x-3 text-xs text-[var(--faint)]">
               <span>{t.disclaimer}</span>
               <span className="hidden sm:inline">{t.hint}</span>
             </p>

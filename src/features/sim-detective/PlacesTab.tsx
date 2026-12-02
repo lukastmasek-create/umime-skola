@@ -48,7 +48,7 @@ export function PlacesTab({ m, progress, update, notify }: TabProps) {
           {m.places.map((p) => (
             <button key={p.id} type="button" aria-pressed={p.id === place.id} onClick={() => setPlaceId(p.id)} className={`${btn} ${p.id === place.id ? "!bg-[var(--brand-100)]" : ""}`}>
               {p.name}
-              {p.id === m.crime.placeId && <span className="ml-2 text-[11px] font-normal text-[var(--faint)]">({T.places.crimeScene})</span>}
+              {p.id === m.crime.placeId && <span className="ml-2 text-xs font-normal text-[var(--faint)]">({T.places.crimeScene})</span>}
             </button>
           ))}
         </div>
