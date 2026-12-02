@@ -25,12 +25,24 @@ const GREETING: Record<Locale, string> = {
 };
 
 // Doplňkové texty formuláře (pole s plovoucími popisky, zobrazení hesla, stav tlačítka).
-const FORM_TEXT = withFallbacks({
+type LoginCopy = {
+  badEmail: string;
+  showPass: string;
+  hidePass: string;
+  done: string;
+  who: string;
+  roles: readonly [string, string, string];
+};
+const FORM_TEXT: Record<Locale, LoginCopy> = {
   cs: { badEmail: "Zadej platný e-mail", showPass: "Zobrazit heslo", hidePass: "Skrýt heslo", done: "Přihlášeno", who: "Kdo se přihlašuje", roles: ["Žák", "Učitel", "Rodič"] },
   en: { badEmail: "Enter a valid e-mail", showPass: "Show password", hidePass: "Hide password", done: "Logged in", who: "Who is logging in", roles: ["Student", "Teacher", "Parent"] },
   de: { badEmail: "Gib eine gültige E-Mail ein", showPass: "Passwort anzeigen", hidePass: "Passwort verbergen", done: "Angemeldet", who: "Wer meldet sich an", roles: ["Schüler", "Lehrer", "Eltern"] },
   ru: { badEmail: "Введи действительный e-mail", showPass: "Показать пароль", hidePass: "Скрыть пароль", done: "Вход выполнен", who: "Кто входит", roles: ["Ученик", "Учитель", "Родитель"] },
-});
+  uk: { badEmail: "Введи дійсну адресу електронної пошти", showPass: "Показати пароль", hidePass: "Приховати пароль", done: "Вхід виконано", who: "Хто входить", roles: ["Учень", "Учитель", "Батьки"] },
+  ja: { badEmail: "有効なメールアドレスを入力してください", showPass: "パスワードを表示", hidePass: "パスワードを非表示", done: "ログインしました", who: "ログインする方", roles: ["生徒", "先生", "保護者"] },
+  es: { badEmail: "Introduce un correo electrónico válido", showPass: "Mostrar contraseña", hidePass: "Ocultar contraseña", done: "Sesión iniciada", who: "Quién inicia sesión", roles: ["Estudiante", "Profesor", "Padre o madre"] },
+  fr: { badEmail: "Saisis une adresse e-mail valide", showPass: "Afficher le mot de passe", hidePass: "Masquer le mot de passe", done: "Connexion réussie", who: "Qui se connecte", roles: ["Élève", "Enseignant", "Parent"] },
+};
 const ROLES = ["student", "teacher", "parent"] as const;
 // Kam se po přihlášení jde, když nepřišel odkaz s cílem: podle zvolené role.
 const ROLE_HOME = { student: "kurzy", teacher: "tymy", parent: "nastaveni" } as const;
