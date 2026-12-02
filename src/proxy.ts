@@ -42,6 +42,6 @@ export const config = {
   // všechny jazyky servíruje pod zástupným segmentem „-“ (/-/opengraph-image.png).
   matcher: [
     "/api/:path*",
-    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|llms.txt|sw.js|rewards/|brand/|avatars-3d/|dolls/|draco/|city/|pets/|cosmetics/|game-sprites/|game-models/|home/|auth/(?:library-(?:login|register)\\.webp|harbor-(?:start\\.webp|end\\.webp|walk(?:-rev)?\\.mp4))$|scroll/|mestecko3d/|escape/|base/|farm/|room/|shop-models/|ikony/|arena/|icon.svg|apple-icon.png|manifest.webmanifest|-/).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|llms.txt|sw.js|rewards/|brand/|avatars-3d/|dolls/|draco/|city/|pets/|cosmetics/|game-sprites/|game-models/|home/|auth/(?:library-(?:login|register)\\.(?:avif|webp)|harbor-(?:start\\.webp|end\\.webp|walk(?:-rev)?\\.mp4))$|scroll/|mestecko3d/|escape/|base/|farm/|room/|shop-models/|ikony/|arena/|icon.svg|apple-icon.png|manifest.webmanifest|-/).*)",
   ],
 };

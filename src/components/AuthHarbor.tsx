@@ -8,11 +8,6 @@ import type { Locale } from "@/i18n/config";
 
 export type AuthScene = "register" | "login";
 
-const STILL: Record<AuthScene, string> = {
-  register: "/auth/library-register.webp",
-  login: "/auth/library-login.webp",
-};
-
 type Copy = { noAccount: string; register: string; haveAccount: string; login: string };
 const COPY: Record<Locale, Copy> = {
   cs: { noAccount: "Nemáš účet?", register: "Zaregistruj se", haveAccount: "Už máš účet?", login: "Přihlas se" },
@@ -27,6 +22,7 @@ const COPY: Record<Locale, Copy> = {
 
 export function HarborBackdrop({ scene, entry: { role, next }, children }: { scene: AuthScene; entry: AuthEntryQuery; children: ReactNode }) {
   const router = useRouter();
+  const background = `/auth/library-${scene}`;
 
   // Header links also carry the current auth entry when switching forms.
   useEffect(() => {
@@ -47,8 +43,12 @@ export function HarborBackdrop({ scene, entry: { role, next }, children }: { sce
 
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img aria-hidden alt="" src={STILL[scene]} className="auth-backdrop" data-scene={scene} decoding="async" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/avif" href={`${background}.avif`} fetchPriority="high" />
+      <picture aria-hidden="true">
+        <source srcSet={`${background}.avif`} type="image/avif" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" src={`${background}.webp`} className="auth-backdrop" decoding="async" fetchPriority="high" />
+      </picture>
       <div aria-hidden className="auth-backdrop-scrim" />
       {children}
     </>

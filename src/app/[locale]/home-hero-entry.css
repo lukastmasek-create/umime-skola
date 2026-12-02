@@ -48,12 +48,17 @@
   transition: translate .16s ease-out, box-shadow .16s ease-out, border-color .16s ease-out;
 }
 :is(.home-px, .auth-stage) .home-hero-action > span { min-width: 0; }
-:is(.home-px, .auth-stage) .home-hero-action--gold,
-.auth-stage .lg-roles {
+.home-px .home-hero-action--gold {
   --action-top: #ffdf87;
   --action-base: #ffc933;
   --action-edge: #ffe6a4;
   --action-text: #211b2c;
+}
+.auth-stage :is(.home-hero-action--gold, .lg-roles) {
+  --action-top: #ffda9d;
+  --action-base: #eca960;
+  --action-edge: #ffe2b6;
+  --action-text: #2d1a16;
 }
 :is(.home-px, .auth-stage) .home-hero-action--violet {
   --action-top: #6b4fd8;

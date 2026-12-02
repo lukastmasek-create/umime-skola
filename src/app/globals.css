@@ -3475,20 +3475,20 @@ a:hover .eco-ico,
   }
 }
 
-/* Auth forms over the library use the homepage's fixed navy palette. */
+/* Library auth forms use warm, high-contrast field colors. */
 .auth-stage .auth-card {
   color-scheme: dark;
   color: var(--foreground);
   --foreground: var(--home-text);
   --muted: var(--home-muted);
   --surface: var(--home-panel-deep);
-  --surface-muted: #10243b;
+  --surface-muted: #432b24;
   --border-soft: var(--home-line);
   --edge: var(--home-line);
-  --field-border: #8a9ab1;
-  --brand-500: #c7b6ff;
-  --brand-100: #4a36b8;
-  --danger: #ff9a94;
+  --field-border: #ae8264;
+  --brand-500: #f3bf83;
+  --brand-100: #734737;
+  --danger: #ffa9a0;
   padding: clamp(20px, 5vw, 32px);
   overflow-wrap: anywhere;
 }
@@ -3506,7 +3506,20 @@ a:hover .eco-ico,
 }
 
 /* Knihovna za přihlášením a registrací */
-.auth-stage { isolation: isolate; background: #0d1033; }
+.auth-stage {
+  isolation: isolate;
+  --auth-focal-point: center 38%;
+  background: #281918 var(--auth-preview, none) var(--auth-focal-point) / cover no-repeat;
+}
+/* Blurred 80 × 45 preview of the login artwork. */
+.auth-stage[data-scene="login"] {
+  --auth-preview: url("data:image/webp;base64,UklGRgACAABXRUJQVlA4IPQBAADwDgCdASpQAC0APtVYpE2oJKMiMRQLaQAaiWQAqScOTblxgkQ4KoCnxGToTL3lXkj0bTOyreayAVEhyY8awRR5Uzkw1q1ySbH+rx0FbJRVv5YrohZ8lqds4VLvQLvC38gL80wvtPF0FLuIEzvUOMhXCOos9fpOYpgq9/18QKO1QAD+40iR4vJiYScXU1ze3BzCwR+i36EHWbIO0XDGEYZ5SPG5gIXbs6ec583IEhx1P2rnuwDW71l2fp2Uao7wXsZQZ1oxvrT+yYUy23oAhDGT3NzsLicHx8Vc9xhWi2miug8XlCDsQZX1qUnN2lTWgjKoMlbyP7GLzUkcQ8r9tHcXgGArq0r+Tmd8PzFPqjAMJJda+mbfufiADdSI80DSby9wheb3WvTZxCh2V/5eR9lnZ0G9C1f/WTGWYu7z1eMhX7cd98BAUokRLuP/RhRJX8bT62OPQlmaqhmDL96wnsqnef3RkPxanSfaNKEv5Ez4MvhNOy3nwsD7rsFNPML32CmOoxH+JJJa5Hec62TSALF+NWxXz9XfEeiMZt+mJjnLLNv2yEYp5GY+YUcTQbMGBlMR+xGornNayPx437Ehst1YmlQgnXc+CuyLyoyd1EZ9YRqu1k10S1OiRyMAD1dS/+/ytLNbQh2kdeQcw166VNjHHAAAAA==");
+}
+/* Blurred 80 × 45 preview of the register artwork. */
+.auth-stage[data-scene="register"] {
+  --auth-preview: url("data:image/webp;base64,UklGRiICAABXRUJQVlA4IBYCAACwDgCdASpQAC0APsVSokwnpSMiMRn+2PAYiWQAnTNjUca6QWIE8GNU4XBnGU3oiq/sPeLL+uog7ql8mwHE7nQZqKW4v4IrqyVJ+UxwcKFFClEtsZy/wDIFbN2j5VqlRwRAvoo+4kwMPUMECLubFAyAnRpJu9sGSQr9nRfYFegA/uz683GXalbp1puUiuxiOJYTDKgyuGWBaKVIQY6BYG9oNKXV+oJZl9X4BqxOD6UPgCpqyiaXutZ0Df2ul0YJCTYgo8Q7s4wCrSVKPVAKCTFgQiHDyeMQzSwmfz7wuqhcn8/c0JwKJxiubpHdxo5SemBYd9zLA85MMcyYzn1ox0VZpPcDZk3tMmsaiyoMmtEuh0MSCZaa6QfWuJIkMLEdYbBVDEhzWsHwkeE+9V35HDsX9QIScS5tqbxRbc6/o7HEWHiFdIjnquMb0lR58li8eXhlXgSRKA1lBP8UfBbXXDW3y0Tw/pfhFiCdy1u63fX66hOcN/UEaq2vGAw+a12qvJSfCo6U57YRvOZoFwPq7X/V4B2pTCg1kcYG53K+e6woLJbU8xwyvCL0D4pZP816l65kEoi762++BK89j95ggQdpQg/iz/qTSHI/WeBWbRYn7Hx9/Vey9ww0sn/e5NSg1OXMvmoMv7Zi7wpq1z9qZvn4WWBCDN4Q/US8sMO7zvLUyt8N0O1d9kEahgs5/ETi9hBk9sKAAAA=");
+  padding-block: clamp(24px, 4vh, 40px) clamp(56px, 8vh, 80px);
+}
 .auth-backdrop {
   position: absolute;
   inset: 0;
@@ -3514,10 +3527,10 @@ a:hover .eco-ico,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: var(--auth-focal-point);
 }
 @media (max-width: 640px) {
-  .auth-backdrop[data-scene="login"] { object-position: 20% 38%; }
+  .auth-stage[data-scene="login"] { --auth-focal-point: 20% 38%; }
 }
 .auth-backdrop-scrim {
   position: absolute;
@@ -3525,8 +3538,8 @@ a:hover .eco-ico,
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(120% 90% at 50% 55%, rgba(8, 9, 32, 0) 35%, rgba(8, 9, 32, 0.55) 100%),
-    linear-gradient(180deg, rgba(8, 9, 32, 0.18), rgba(8, 9, 32, 0.38));
+    radial-gradient(120% 90% at 50% 55%, transparent 35%, #21131566 100%),
+    linear-gradient(180deg, #21131519, #21131547);
 }
 .harbor-switch {
   margin-top: 1.1rem;
