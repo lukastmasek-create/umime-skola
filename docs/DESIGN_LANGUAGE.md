@@ -137,3 +137,5 @@ User asked for more pixel-art, wider, deeper lobby cards. `home-unified.css` (en
 From `xl` (1280px) Přihlásit, Registrovat and Menu are equal 9.5rem × 44px raised buttons (`chrome-pixel.css`); below that they share 44px height. The Menu popup lays its group cards out as a centered flex row (`.menu-cards`): 14rem cards from `lg`, two per row from `sm`, one below; at 1200px+ the four non-primary groups sit on one row. Its background is the tiled pixel-art coding scene `public/brand/menu-code-bg.svg` (code lines, braces, cursor blocks) under a navy shade.
 
 Menu icon animations (2026-12-02): each group icon in the Menu popup plays its own one-shot animation (`mi-*` keyframes in `chrome-pixel.css`, picked by the `nav-ico-<kind>` class) when the popup opens, staggered per card via `--mi-d`. They do not loop or replay on hover; both motion preferences disable them.
+
+Auth role slider (2026-12-02): the Žák/Učitel/Rodič slider on `/prihlaseni` and `/registrace` (`.lg-roles`, `.lg-thumb`) is a fully rounded pill (999px) for track, segments and thumb, overriding the global stepped-corner rules.
