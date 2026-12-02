@@ -25,14 +25,34 @@ export function CourseSearch({ initialQuery, label, primarySchool = false }: { i
     router.replace(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
   };
 
+  // Server navigation can change q without remounting this field.
   useEffect(() => {
+    if (initialQuery === lastApplied.current) return;
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => apply(value), DEBOUNCE_MS);
+    lastApplied.current = initialQuery;
+    setValue(initialQuery);
+  }, [initialQuery]);
+
+  useEffect(() => {
+    const restoreFromHistory = () => {
+      if (timer.current) clearTimeout(timer.current);
+      const queries = new URLSearchParams(window.location.search).getAll("q");
+      const query = queries.length === 1 ? queries[0].trim().slice(0, 100) : "";
+      lastApplied.current = query;
+      setValue(query);
+    };
+    window.addEventListener("popstate", restoreFromHistory);
     return () => {
+      window.removeEventListener("popstate", restoreFromHistory);
       if (timer.current) clearTimeout(timer.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+  }, []);
+
+  const onChange = (next: string) => {
+    setValue(next);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => apply(next), DEBOUNCE_MS);
+  };
 
   // Enter (a formulář bez JS) použije hledání hned, bez čekání na pauzu.
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -46,7 +66,7 @@ export function CourseSearch({ initialQuery, label, primarySchool = false }: { i
       type="search"
       name="q"
       value={value}
-      onChange={(e) => setValue(e.target.value)}
+      onChange={(e) => onChange(e.target.value)}
       aria-label={label}
       placeholder={label}
       maxLength={100}

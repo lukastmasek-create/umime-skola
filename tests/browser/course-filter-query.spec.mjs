@@ -27,3 +27,29 @@ for (const [locale, width] of [["cs", 390], ["en", 1280]]) {
     expect(new URL(page.url()).searchParams.get("q")).toBe(query);
   });
 }
+
+test("search field reflects the query on Back and Forward", async ({ page }) => {
+  test.skip(!process.env.TEST_DATABASE_URL, "Course search requires a disposable browser-test database.");
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.goto("/cs/kurzy/zakladni?q=zlomky");
+  const field = page.getByRole("searchbox");
+  const grades = page.locator(".catalog-grade-list");
+  const thirdGrade = grades.locator('a[href*="trida=3"]');
+  const allGrades = grades.getByRole("link").first();
+  async function check(query, grade) {
+    await expect.poll(() => Object.fromEntries(new URL(page.url()).searchParams)).toEqual(grade ? { q: query, trida: grade } : { q: query });
+    await expect(field).toHaveValue(query);
+    await expect(grade ? thirdGrade : allGrades).toHaveAttribute("aria-current", "page");
+  }
+  await check("zlomky");
+  await thirdGrade.click();
+  await check("zlomky", "3");
+  await field.fill("rovnice");
+  await check("rovnice", "3");
+  await page.goBack();
+  await check("zlomky");
+  await page.goForward();
+  await check("rovnice", "3");
+});
