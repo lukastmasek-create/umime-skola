@@ -28,7 +28,7 @@
 .kc-templates { color: #ffc933; text-shadow: 0 1px 0 rgba(7, 18, 38, 0.7); }
 .kc-templates:hover { text-decoration: underline; }
 .kc-templates:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; border-radius: 4px; }
-@media (max-width: 760px) { .kc-bg img { object-position: 68% 40%; } }
+@media (max-width: 760px) { .kc-bg img { object-position: 50% 50%; } }
 
 /* /kurzy category cards: rising staircase of four raised cards, each one link.
    Pixel art lives only in the icon; the card itself is smooth and readable. */

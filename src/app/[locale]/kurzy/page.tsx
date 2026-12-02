@@ -30,8 +30,11 @@ export default async function KurzyPage({
     <div className="kc-page">
       {/* Dekorativní pozadí: sticky vrstva o výšce okna, takže se nezvětšuje s délkou stránky. */}
       <div className="kc-bg" aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/home/kurzy/bg-v1.webp" width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
+        <picture>
+          <source media="(max-width: 760px)" srcSet="/home/kurzy/bg-v1-mobile.webp" width={1024} height={1536} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/home/kurzy/bg-v1.webp" width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
+        </picture>
       </div>
       <div className="kc-wrap mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <header className="kc-head">
