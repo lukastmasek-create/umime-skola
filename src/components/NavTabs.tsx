@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Settings } from "lucide-react";
+import { Check, Settings } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { motionTokens, popupMotion } from "@/lib/motion";
 import { useMotionPreference } from "./useMotionPreference";
@@ -79,6 +79,9 @@ function LanguageLinks({ locale, className, onPick }: { locale: Locale; classNam
           className={className(l === locale)}
         >
           {localeNames[l]}
+          {l === locale && (
+            <Check aria-hidden="true" focusable="false" className="ms-auto size-4 shrink-0" />
+          )}
         </Link>
       ))}
     </>
