@@ -39,6 +39,8 @@ export function HarborBackdrop({ scene, goTo, children }: { scene: HarborScene; 
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
   const fxRef = useRef<HTMLDivElement>(null);
+  const skipRef = useRef<HTMLButtonElement>(null);
+  const locale = useLocaleFromPath();
   const [travelling, setTravelling] = useState(false);
   const targetRef = useRef<string | null>(null);
   const doneRef = useRef(false);
@@ -88,7 +90,13 @@ export function HarborBackdrop({ scene, goTo, children }: { scene: HarborScene; 
 
   useEffect(() => {
     if (!travelling) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === " " || e.key === "Enter") { e.preventDefault(); skip(); } };
+    skipRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "Escape" && (e.target === skipRef.current || (e.key !== " " && e.key !== "Enter"))) return;
+      e.preventDefault();
+      skip();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [travelling, skip]);
@@ -123,20 +131,15 @@ export function HarborBackdrop({ scene, goTo, children }: { scene: HarborScene; 
       <img aria-hidden alt="" src={STILL[scene]} className="harbor-still" decoding="async" fetchPriority="high" />
       <div aria-hidden className="harbor-scrim" />
       {children}
-      <div ref={fxRef} className="harbor-fx" data-on={travelling ? "1" : undefined} aria-hidden={!travelling} onClick={skip}>
+      <div ref={fxRef} className="harbor-fx" data-on={travelling ? "1" : undefined} aria-hidden="true" onClick={skip}>
         <video ref={videoRef} src={CLIP[scene]} poster={STILL[scene]} muted playsInline preload="auto" onEnded={arrive} />
-        <HarborSkipLabel />
       </div>
+      {travelling && (
+        <button ref={skipRef} type="button" className="harbor-skip" onClick={skip}>
+          {COPY[locale].skip}
+        </button>
+      )}
     </HarborContext.Provider>
-  );
-}
-
-function HarborSkipLabel() {
-  const locale = useLocaleFromPath();
-  return (
-    <button type="button" className="harbor-skip" tabIndex={-1}>
-      {COPY[locale].skip}
-    </button>
   );
 }
 
