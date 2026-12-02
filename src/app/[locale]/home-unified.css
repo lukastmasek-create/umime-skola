@@ -34,9 +34,9 @@
   background: var(--frame-fill, linear-gradient(145deg, #102940f5, #0c2036f5));
 }
 /* The auth outline and accent use the same steps at successive insets. */
-.auth-stage .auth-card.home-main-frame { background: var(--home-line); }
-.auth-stage .auth-card.home-main-frame::before { inset: 6px; }
-.auth-stage .auth-card.home-main-frame::after {
+.auth-stage .auth-card-slot > .home-main-frame { background: var(--auth-frame-outline, var(--home-line)); }
+.auth-stage .auth-card-slot > .home-main-frame::before { inset: 6px; }
+.auth-stage .auth-card-slot > .home-main-frame::after {
   content: "";
   position: absolute;
   inset: 2px;
@@ -45,14 +45,14 @@
   clip-path: var(--home-cut);
   background: var(--frame-edge);
 }
-.auth-card-slot::before {
-  content: "";
+.auth-stage .auth-card-slot > .auth-card-shadow {
   position: absolute;
-  inset: 5px 0 -7px;
+  inset: 7px 0 -7px;
   z-index: -1;
   pointer-events: none;
-  background: #050d1c;
-  clip-path: var(--home-cut);
+  --auth-frame-outline: #111f31;
+  --frame-edge: #233550;
+  --frame-fill: #050d1c;
 }
 .auth-card .auth-field {
   display: grid;
