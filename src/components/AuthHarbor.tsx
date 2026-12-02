@@ -78,6 +78,24 @@ export function HarborBackdrop({ scene, children }: { scene: HarborScene; childr
     return () => window.removeEventListener("keydown", onKey);
   }, [travelling, skip]);
 
+  // Totéž udělá odkaz v hlavičce (Přihlásit / Registrovat) i jakýkoli jiný odkaz na druhou stránku.
+  useEffect(() => {
+    const otherPage = scene === "wide" ? "prihlaseni" : "registrace";
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || (a.target && a.target !== "_self") || a.origin !== window.location.origin) return;
+      const locale = window.location.pathname.split("/")[1];
+      if (a.pathname.replace(/\/$/, "") !== `/${locale}/${otherPage}`) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const next = safeNext(locale, new URLSearchParams(window.location.search).get("next"));
+      travel(next ? `${a.pathname}?next=${encodeURIComponent(next)}` : a.pathname + a.search);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [scene, travel]);
+
   useEffect(() => () => { if (timerRef.current !== null) window.clearTimeout(timerRef.current); }, []);
 
   return (
