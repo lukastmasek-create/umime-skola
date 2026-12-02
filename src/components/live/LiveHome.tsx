@@ -64,7 +64,10 @@ export function LiveHome({ locale }: { locale: Locale }) {
                     name="pin"
                     type="text"
                     value={pin}
-                    onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    onChange={(e) => {
+                      const ascii = e.target.value.replace(/[０-９]/g, (digit) => String(digit.charCodeAt(0) - 0xff10));
+                      setPin(ascii.replace(/\D/g, "").slice(0, 6));
+                    }}
                     inputMode="numeric"
                     autoComplete="off"
                     enterKeyHint="go"
