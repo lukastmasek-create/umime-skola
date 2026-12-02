@@ -103,21 +103,114 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   .refresh-map-progress,
   .refresh-dashboard-dialog[open], .refresh-game-option[data-answer-state="correct"],
   .refresh-chest-choice[data-picking="true"] svg, .refresh-chest-result > :first-child, .refresh-price { animation: none; }
-  .refresh-mode-art img, .refresh-pro-compare summary span, .refresh-map-filters button, .refresh-game-nav a, .site-search-link { transition: none; }
+  .refresh-mode-art img, .refresh-pro-compare summary span, .refresh-map-filters button, .site-search-link { transition: none; }
   .refresh-mode-link:is(:hover, :focus-visible) img { transform: none; }
-  .refresh-map-filters button:hover, .refresh-game-nav a:hover { translate: none; }
+  .refresh-map-filters button:hover { translate: none; }
 }
 :root[data-motion="off"] :is(.refresh-map-progress, .refresh-dashboard-dialog[open], .refresh-game-option[data-answer-state="correct"], .refresh-chest-choice[data-picking="true"] svg, .refresh-chest-result > :first-child, .refresh-price) { animation: none; }
-:root[data-motion="off"] :is(.refresh-mode-art img, .refresh-pro-compare summary span, .refresh-map-filters button, .refresh-game-nav a, .site-search-link) { transition: none; }
+:root[data-motion="off"] :is(.refresh-mode-art img, .refresh-pro-compare summary span, .refresh-map-filters button, .site-search-link) { transition: none; }
 :root[data-motion="off"] .refresh-mode-link:is(:hover, :focus-visible) img { transform: none; }
-:root[data-motion="off"] :is(.refresh-map-filters button:hover, .refresh-game-nav a:hover) { translate: none; }
+:root[data-motion="off"] :is(.refresh-map-filters button:hover) { translate: none; }
 
-.refresh-game-nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin-block: 0 1.25rem; }
-.refresh-game-nav a { display: inline-flex; min-height: 44px; align-items: center; padding: .4rem .85rem; border: 1px solid #65749f; border-radius: 8px; background: #1f2a4b; color: #fff; font-size: .875rem; font-weight: 800; transition: translate 0.2s var(--ui-ease), background-color var(--ui-press) var(--ui-ease), border-color var(--ui-press) var(--ui-ease); }
-.refresh-game-nav a:hover { translate: 0 -2px; background: #344875; }
-.refresh-game-nav a:active { translate: 0 1px; transition-duration: 0.08s; }
-.refresh-game-nav [aria-current="page"] { background: #ffd677; color: #201632; border-color: #ffd677; }
-.refresh-game-nav [aria-current="page"]:hover { background: #ffe49e; }
+/* The three library pages share the same first row and button geometry. */
+.game-library-nav {
+  display: grid;
+  justify-content: center;
+  gap: clamp(.375rem, 1.5vw, .75rem);
+  grid-template-columns: repeat(3, minmax(0, 13rem));
+  padding: .875rem max(.75rem, env(safe-area-inset-left), env(safe-area-inset-right)) 1.125rem;
+  background: #111831;
+}
+
+.game-library-controls {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 clamp(.75rem, 3vw, 2rem) .5rem;
+  background: #111831;
+}
+
+.game-library-action {
+  --library-cut: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
+  --library-fill: linear-gradient(#303e64, #1d284a);
+  --library-edge: #798cbe;
+  --library-ink: #fff3da;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--library-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: .9375rem;
+  font-weight: 800;
+  line-height: 1.18;
+  text-align: center;
+  text-decoration: none;
+}
+
+.game-library-action::before,
+.game-library-action > span,
+.game-library-action > span::before {
+  clip-path: var(--library-cut);
+}
+.game-library-action::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0 0;
+  z-index: -1;
+  background: #070a1b;
+}
+.game-library-action > span {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  align-content: center;
+  padding: .5rem clamp(.25rem, 1.5vw, .875rem);
+  background: var(--library-edge);
+  overflow-wrap: anywhere;
+}
+.game-library-action > span::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--library-fill);
+}
+.game-library-action:is([aria-current="page"], .game-library-action-gold) {
+  --library-fill: linear-gradient(#ffdd78, #ffc34d);
+  --library-edge: #ffeba5;
+  --library-ink: #28182d;
+}
+.game-library-action-violet {
+  --library-fill: linear-gradient(#7847c8, #502f9b);
+  --library-edge: #c4a0ff;
+}
+.game-library-action:disabled {
+  --library-fill: linear-gradient(#39425e, #293149);
+  --library-edge: #626d89;
+  --library-ink: #e4e6f4;
+  cursor: not-allowed;
+}
+.game-library-action:focus-visible {
+  outline: 2px solid #ffdc7f;
+  outline-offset: 3px;
+}
+.game-library-action:focus-visible > span { filter: brightness(1.13); }
+@media (hover: hover) {
+  .game-library-action:not(:disabled):hover > span { filter: brightness(1.13); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .game-library-action > span { transition: translate 150ms steps(3, end), filter 150ms ease; }
+  :root:not([data-motion="off"]) .game-library-action:focus-visible > span { translate: 0 -2px; }
+  @media (hover: hover) {
+    :root:not([data-motion="off"]) .game-library-action:not(:disabled):hover > span { translate: 0 -2px; }
+  }
+  :root:not([data-motion="off"]) .game-library-action:not(:disabled):active > span { translate: 0 3px; }
+}
+
 .refresh-game-hud { position: relative; padding: .65rem .85rem; border: 1px solid var(--border-soft); border-radius: 9px; background: var(--surface); color: var(--foreground); font-variant-numeric: tabular-nums; }
 .refresh-game-screen { border: 2px solid var(--edge); box-shadow: var(--game-panel-shadow); }
 

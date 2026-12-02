@@ -21,7 +21,7 @@ const TEXT: Record<Locale, { enter: string; exit: string; back: string }> = {
 // Obal hry: tlačítko „Celá obrazovka“ roztáhne na celou obrazovku celý obal (hru, ovládací tlačítka,
 // vysvětlení i výsledky), takže všechno zůstane uvnitř. Prohlížeče bez Fullscreen API (iPhone) dostanou
 // záložní režim: obal přes celé okno. Esc ukončí režim v obou případech.
-export function FullscreenFrame({ locale, children, backHref }: { locale: Locale; children: React.ReactNode; backHref?: string }) {
+export function FullscreenFrame({ locale, children, backHref, toolbar }: { locale: Locale; children: React.ReactNode; backHref?: string; toolbar?: React.ReactNode }) {
   const t = TEXT[locale];
   const ref = useRef<HTMLDivElement>(null);
   const [native, setNative] = useState(false);
@@ -74,8 +74,9 @@ export function FullscreenFrame({ locale, children, backHref }: { locale: Locale
   return (
     <div ref={ref} className={`fs-frame ${active ? "is-fs" : ""} ${fallback ? "is-fs-fallback" : ""}`}>
       <div className="fs-inner">
+        {toolbar}
         {/* Ve fullscreenu tlačítko plave nad hrou (nesjede při posouvání a panely ho nepřekryjí). */}
-        <div className={active ? "fs-bar flex gap-2" : "mb-2 flex items-center justify-between gap-2"}>
+        <div className={active ? "fs-bar flex gap-2" : toolbar ? "game-library-controls" : "mb-2 flex items-center justify-between gap-2"}>
           {backHref && (
             <Link
               href={backHref}

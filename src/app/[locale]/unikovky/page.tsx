@@ -44,15 +44,17 @@ export default async function EscapeRoomsPage({
   }));
 
   return (
-    <PxStage>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <PxHeader title={t.title} subtitle={t.subtitle} />
-        <GameLibraryNav locale={locale} current="unikovky" />
+    <>
+      <GameLibraryNav locale={locale} current="unikovky" />
+      <PxStage>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <PxHeader title={t.title} subtitle={t.subtitle} />
 
-        <EscapeList locale={locale as Locale} t={t} cards={cards} />
+          <EscapeList locale={locale as Locale} t={t} cards={cards} />
 
-        <p className="px-box mt-8 px-4 py-3 text-sm text-[var(--px-dim)]">{t.note}</p>
-      </div>
-    </PxStage>
+          <p className="px-box mt-8 px-4 py-3 text-sm text-[var(--px-dim)]">{t.note}</p>
+        </div>
+      </PxStage>
+    </>
   );
 }

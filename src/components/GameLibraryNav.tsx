@@ -15,10 +15,10 @@ export function GameLibraryNav({ locale, current }: { locale: Locale; current: S
   } satisfies Record<Section, string>;
 
   return (
-    <nav className="refresh-game-nav" aria-label={label[locale]}>
+    <nav className="game-library-nav" aria-label={label[locale]}>
       {Object.entries(destinations).map(([path, name]) => (
-        <Link key={path} href={`/${locale}/${path}`} aria-current={current === path ? "page" : undefined}>
-          {name}
+        <Link key={path} href={`/${locale}/${path}`} className="game-library-action" aria-current={current === path ? "page" : undefined}>
+          <span>{name}</span>
         </Link>
       ))}
     </nav>

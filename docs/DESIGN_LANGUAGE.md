@@ -161,3 +161,9 @@ Stepped corners (2026-12-02): the `/kurzy` cards, their accent edge (`.kc-card` 
 Shining corners (2026-12-02): the `/kurzy` card corners use larger steps (8px outer, 6.5px inner) and a 3px bright accent edge with a light-to-dark gradient, an inner accent glow, white pixel glints on the upper-left and lower-right steps (`.kc-card::before`), a faint idle glow and a stronger two-layer glow on hover, all via `drop-shadow` on `.kc-slot`. Number tile and arrow button use 4px / 5px steps.
 
 Pointer light (2026-12-02): the soft light that follows the cursor on `/kurzy` is no longer a box behind the heading (its edge showed as a hard cut-off). It is a separate layer inside the viewport-sized `.kc-bg`. Its transform keeps the gradient fixed within that layer as it follows a fine mouse pointer. It rests near the top centre on touchscreens and when either motion preference is active.
+
+## Game library entry pages
+
+Hrát společně, Stálé hry and Únikovky share one navigation row at the top of the route, with the current page in gold. Keep the localized links, keyboard focus and the stable stepped shadows while the button faces move. Both motion preferences apply.
+
+The Hrát společně hero uses the supplied dusk plaza, with a tiny embedded WebP preview and two proportionally cropped WebP sizes. Keep the scene visible above the navy join and host panels. Use the gold and violet primary actions from the homepage palette and keep fullscreen, the six-digit room code, saved sets and each mode link available.
