@@ -114,7 +114,10 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
         <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
           {topic.sections.map((section, i) => (
             <li key={section.heading}>
-              <a href={`#sekce-${i + 1}`} className="font-semibold text-[var(--brand-600)] hover:underline">
+              <a
+                href={`#sekce-${i + 1}`}
+                className="flex min-h-11 items-center rounded-md px-2 py-2 font-semibold text-[var(--brand-600)] underline decoration-[var(--border-soft)] underline-offset-4 hover:bg-[var(--brand-50)] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              >
                 {section.heading}
               </a>
             </li>
@@ -124,8 +127,13 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
 
       <div className="flex flex-col gap-10">
         {topic.sections.map((section, i) => (
-          <section key={section.heading} id={`sekce-${i + 1}`} className="scroll-mt-28">
-            <h2 className="mb-3 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          <section key={section.heading}>
+            <h2
+              id={`sekce-${i + 1}`}
+              tabIndex={-1}
+              className="mb-3 scroll-mt-28 rounded-sm text-xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+              style={{ fontFamily: "var(--font-heading)" }}
+            >
               {section.heading}
             </h2>
             <div className="flex flex-col gap-4">
