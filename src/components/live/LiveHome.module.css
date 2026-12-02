@@ -11,8 +11,8 @@
   isolation: isolate;
   display: grid;
   align-items: end;
-  min-height: clamp(32rem, 49vw, 44rem);
-  padding-block: clamp(4.5rem, 10vw, 10rem) clamp(1.25rem, 3vw, 2.75rem);
+  min-height: clamp(31rem, 43vw, 39rem);
+  padding-block: clamp(4rem, 7vw, 7.25rem) clamp(1.125rem, 2vw, 2rem);
   background: #23234f;
 }
 
@@ -66,46 +66,52 @@
 
 .actions {
   display: grid;
-  gap: 1rem;
-  max-width: 50rem;
+  gap: clamp(.875rem, 2vw, 1.5rem);
+  max-width: 58rem;
   margin-inline: auto;
 }
 
-.actions > :is(form, section) {
-  --panel-tint: #e6b765;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
+.panel {
+  --card-accent: #ffd273;
+  --primary-ink: #27192d;
+}
+.panel.host {
+  --card-accent: #bc9aff;
+  --primary-ink: #1c1232;
+}
+.panel .cardFace {
+  --frame-edge: var(--card-accent);
   gap: .875rem;
-  padding: clamp(1.125rem, 3vw, 1.5rem);
+  padding: clamp(1rem, 3vw, 1.625rem);
 }
-.actions > :is(form, section)::before,
-.actions > :is(form, section)::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
+.panel .cardFace::before {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 24%, #172440), #111b35 62%);
+}
+.panelHeading {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.65rem, 2vw, 1rem);
+}
+.panelIcon {
+  display: grid;
+  width: clamp(2.5rem, 5vw, 3.25rem);
+  aspect-ratio: 1;
+  place-items: center;
   clip-path: var(--panel-cut);
-  pointer-events: none;
+  background: var(--card-accent);
+  color: #17213a;
+  box-shadow: inset 0 3px #ffffff80, inset 0 -4px #00000040;
 }
-.actions > :is(form, section)::before {
-  bottom: -6px;
-  background: linear-gradient(var(--panel-tint) calc(100% - 6px), #080b1b 0);
-}
-.actions > :is(form, section)::after {
-  inset: 2px;
-  background: linear-gradient(145deg, #1e2947, #111b35);
-}
-.actions > .host { --panel-tint: #ae8be3; }
-
 .actions h2 {
-  color: inherit;
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  color: var(--card-accent);
+  font-size: clamp(1.45rem, 3vw, 2rem);
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.13;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .actions p {
   margin-top: .375rem;
@@ -113,6 +119,27 @@
   font-size: .9rem;
   text-wrap: pretty;
 }
+
+.primary:global(.game-library-action) {
+  --library-fill: linear-gradient(color-mix(in srgb, var(--card-accent) 62%, white) 45%, var(--card-accent) 45%);
+  --library-edge: color-mix(in srgb, var(--card-accent) 58%, white);
+  --library-ink: var(--primary-ink);
+  min-height: 54px;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+}
+.primary:global(.game-library-action):disabled {
+  --library-fill: linear-gradient(#544936, #3e352e);
+  --library-edge: #8d795c;
+  --library-ink: #ffedc9;
+}
+.primary:global(.game-library-action) > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  overflow: hidden;
+}
+.primary svg { flex: none; }
 
 .field {
   display: grid;
@@ -165,7 +192,18 @@
 .setsLink:is(:hover, :focus-visible) { text-decoration: underline; }
 
 .modes {
-  padding-block: 1.5rem clamp(3rem, 7vw, 5rem);
+  padding-block: .4rem clamp(3rem, 7vw, 5rem);
+  background: radial-gradient(ellipse at 50% 0, #56468a33, transparent 56%);
+}
+.modes::before {
+  display: block;
+  width: min(100%, 48rem);
+  height: 10px;
+  margin: 0 auto clamp(.75rem, 2vw, 1.25rem);
+  background:
+    linear-gradient(#ffd780, #ffd780) center / 8px 8px no-repeat,
+    linear-gradient(90deg, transparent, #ffca6c 29%, #ffd780 50%, #bc9aff 71%, transparent) center / 100% 2px no-repeat;
+  content: "";
 }
 .modeHeading {
   display: flex;
@@ -194,6 +232,7 @@
 }
 .modeGrid li { display: grid; min-width: 0; }
 
+.panel,
 .modeLink {
   position: relative;
   isolation: isolate;
@@ -203,7 +242,7 @@
   color: inherit;
   text-decoration: none;
 }
-.modeLink::before {
+:is(.panel, .modeLink)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -211,8 +250,8 @@
   clip-path: var(--panel-cut);
   background: #050d1c;
 }
-.modeFace {
-  --frame-edge: color-mix(in srgb, var(--mode) 82%, #172643);
+.cardFace {
+  --frame-edge: color-mix(in srgb, var(--card-accent) 82%, #172643);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -221,7 +260,7 @@
   clip-path: var(--panel-cut);
   background: var(--frame-edge);
 }
-.modeFace::before {
+.cardFace::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -234,12 +273,16 @@
 .modeArt {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 9;
+  display: grid;
+  height: clamp(6.75rem, 12vw, 8.5rem);
+  place-items: center;
   overflow: hidden;
-  border-bottom: 3px solid var(--mode);
-  background: color-mix(in srgb, var(--mode) 16%, #10172e);
+  border-bottom: 3px solid var(--card-accent);
+  background: radial-gradient(ellipse at 50% 72%, color-mix(in srgb, var(--card-accent) 36%, #111938), #111938 76%);
 }
-.modeArt::after {
+.modeArt::after,
+.panelHeading::after,
+.primary > span::after {
   content: "";
   position: absolute;
   z-index: 1;
@@ -248,20 +291,13 @@
   background: linear-gradient(105deg, transparent 38%, #ffffff55 49%, transparent 62%);
   translate: -125% 0;
 }
-.modeScene {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .modeEmblem {
-  position: absolute;
-  inset: auto auto .2rem .25rem;
-  width: clamp(2.5rem, 13%, 4.5rem);
+  display: block;
+  width: clamp(4rem, 8vw, 5rem);
   height: auto;
-  filter: drop-shadow(0 3px 4px #050d1c) drop-shadow(0 1px 5px #050d1c);
+  filter: drop-shadow(0 5px 5px #050d1c);
 }
-.modeArt :global(.motion-card-corners) { z-index: 2; --tone: var(--mode); }
+.modeArt :global(.motion-card-corners) { z-index: 2; --tone: var(--card-accent); }
 
 .modeCopy {
   display: flex;
@@ -281,7 +317,7 @@
   font-size: .9rem;
   line-height: 1.45;
 }
-.modeCopy .modeMeta { color: var(--mode); font-size: .75rem; font-weight: 800; }
+.modeCopy .modeMeta { color: var(--card-accent); font-size: .75rem; font-weight: 800; }
 
 .modeAction {
   display: flex;
@@ -292,34 +328,42 @@
   margin-top: auto;
   padding: .45rem .375rem;
   clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
-  background: linear-gradient(color-mix(in srgb, var(--mode) 68%, white) 45%, var(--mode) 45%);
+  background: linear-gradient(color-mix(in srgb, var(--card-accent) 68%, white) 45%, var(--card-accent) 45%);
   box-shadow: inset 0 2px #ffffff80, inset 0 -4px #00000040;
   color: #0c1729;
   font: 700 clamp(.875rem, 1.4vw, 1rem)/1.18 var(--font-pixel), var(--font-body), sans-serif;
   text-align: center;
 }
 .modeAction span { flex: none; }
-.modeLink:focus-visible .modeFace { --frame-edge: #fff3da; }
+:is(.modeLink:focus-visible, .panel:has(:focus-visible)) .cardFace { --frame-edge: #fff3da; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(:root:not([data-motion="off"])) .modeFace { transition: translate 160ms steps(4, end); }
-  :global(:root:not([data-motion="off"])) :is(.modeScene, .modeEmblem, .modeAction span) {
+  :global(:root:not([data-motion="off"])) .cardFace { transition: translate 160ms steps(4, end); }
+  :global(:root:not([data-motion="off"])) :is(.modeEmblem, .panelIcon svg, .modeAction span, .primary svg) {
     transition: transform 230ms var(--ui-ease);
   }
-  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .modeFace { translate: 0 -5px; }
-  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .modeScene { transform: scale(1.06); }
-  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .modeAction span { transform: translateX(3px); }
+  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible, .panel:has(:focus-visible)) .cardFace {
+    translate: 0 -5px;
+  }
+  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible .modeAction span, .primary:focus-visible svg) {
+    transform: translateX(3px);
+  }
   @media (hover: hover) and (pointer: fine) {
-    :global(:root:not([data-motion="off"])) .modeLink:hover .modeFace { translate: 0 -5px; }
-    :global(:root:not([data-motion="off"])) .modeLink:hover .modeScene { transform: scale(1.06); }
-    :global(:root:not([data-motion="off"])) .modeLink:hover .modeEmblem { transform: translateY(-4px) rotate(-5deg); }
-    :global(:root:not([data-motion="off"])) .modeLink:hover .modeAction span { transform: translateX(3px); }
-    :global(:root:not([data-motion="off"])) .modeLink:hover .modeArt::after {
+    :global(:root:not([data-motion="off"])) :is(.modeLink:hover, .panel:hover) .cardFace { translate: 0 -5px; }
+      :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeEmblem, .panel:hover .panelIcon svg) {
+      transform: translateY(-3px) rotate(-5deg) scale(1.06);
+    }
+    :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeAction span, .primary:not(:disabled):hover svg) {
+      transform: translateX(3px);
+    }
+    :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeArt, .panel:hover .panelHeading, .primary:not(:disabled):hover > span)::after {
       translate: 125% 0;
       transition: translate 520ms steps(8, end);
     }
   }
-  :global(:root:not([data-motion="off"])) .modeLink:active .modeFace { translate: 0 3px; }
+  :global(:root:not([data-motion="off"])) :is(.modeLink:active, .panel:has(.primary:not(:disabled):active)) .cardFace {
+    translate: 0 3px;
+  }
 }
 
 @keyframes plaza-enter {
@@ -333,7 +377,7 @@
 @media (width < 44rem) {
   .hero {
     min-height: 0;
-    padding-block-start: clamp(2.5rem, 11vw, 4rem);
+    padding-block-start: clamp(4rem, 13vw, 5rem);
     background: #10152e;
   }
 

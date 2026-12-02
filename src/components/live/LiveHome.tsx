@@ -1,6 +1,6 @@
 "use client";
 
-import { Gamepad2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Gamepad2, KeyRound, Play } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type CSSProperties, type FormEvent } from "react";
@@ -9,15 +9,6 @@ import { tr8, type Locale } from "@/i18n/config";
 import { isSyncMode, MODES } from "@/lib/live/logic";
 import { MODE_ACCENT } from "./shared";
 import styles from "./LiveHome.module.css";
-
-const MODE_SCENE = {
-  QUIZ: "review",
-  RACE: "city",
-  GOLD: "economy",
-  STREAK: "daily",
-  SURVIVAL: "escape",
-  TEAMS: "together",
-} satisfies Record<(typeof MODES)[number], string>;
 
 const paced = tr8("Vlastní tempo", "Own pace", "Eigenes Tempo", "Свой темп", "Власний темп", "自分のペース", "Ritmo propio", "À son rythme");
 const together = tr8("Společná kola", "Shared rounds", "Gemeinsame Runden", "Общие раунды", "Спільні раунди", "同時ラウンド", "Rondas en grupo", "Manches communes");
@@ -57,45 +48,55 @@ export function LiveHome({ locale }: { locale: Locale }) {
           </header>
 
           <div className={styles.actions}>
-            <form onSubmit={submit} aria-labelledby="join-title">
-              <div>
-                <h2 id="join-title">{t.join.title}</h2>
-                <p id="join-hint">{t.join.hint}</p>
-              </div>
-              <div className={styles.field}>
-                <label htmlFor="live-pin">{t.join.pin}</label>
-                <input
-                  id="live-pin"
-                  name="pin"
-                  type="text"
-                  value={pin}
-                  onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  inputMode="numeric"
-                  autoComplete="off"
-                  enterKeyHint="go"
-                  aria-describedby="join-hint"
-                  placeholder="000000"
-                />
-              </div>
-              <button type="submit" disabled={pin.length !== 6} className="game-library-action game-library-action-gold">
-                <span>{t.join.button} <span aria-hidden>→</span></span>
-              </button>
-            </form>
+            <div className={styles.panel}>
+              <form onSubmit={submit} aria-labelledby="join-title" className={styles.cardFace}>
+                <div className={styles.panelHeading}>
+                  <span className={styles.panelIcon} aria-hidden="true"><KeyRound size={25} /></span>
+                  <div>
+                    <h2 id="join-title">{t.join.title}</h2>
+                    <p id="join-hint">{t.join.hint}</p>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label htmlFor="live-pin">{t.join.pin}</label>
+                  <input
+                    id="live-pin"
+                    name="pin"
+                    type="text"
+                    value={pin}
+                    onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    inputMode="numeric"
+                    autoComplete="off"
+                    enterKeyHint="go"
+                    aria-describedby="join-hint"
+                    placeholder="000000"
+                  />
+                </div>
+                <button type="submit" disabled={pin.length !== 6} className={`game-library-action ${styles.primary}`}>
+                  <span>{t.join.button} <ArrowRight size={19} aria-hidden="true" /></span>
+                </button>
+              </form>
+            </div>
 
-            <section aria-labelledby="host-title" className={styles.host}>
-              <div>
-                <h2 id="host-title">{t.host.title}</h2>
-                <p>{t.host.hint}</p>
-              </div>
-              <div className={styles.hostActions}>
-                <Link href={`${roomPath}/nova`} className="game-library-action game-library-action-violet">
-                  <span>{t.host.button} <span aria-hidden>→</span></span>
-                </Link>
-                <Link href={`${roomPath}/sady`} className={styles.setsLink}>
-                  {t.create.manageSets} <span aria-hidden>↗</span>
-                </Link>
-              </div>
-            </section>
+            <div className={`${styles.panel} ${styles.host}`}>
+              <section aria-labelledby="host-title" className={styles.cardFace}>
+                <div className={styles.panelHeading}>
+                  <span className={styles.panelIcon} aria-hidden="true"><Play size={25} /></span>
+                  <div>
+                    <h2 id="host-title">{t.host.title}</h2>
+                    <p>{t.host.hint}</p>
+                  </div>
+                </div>
+                <div className={styles.hostActions}>
+                  <Link href={`${roomPath}/nova`} className={`game-library-action ${styles.primary}`}>
+                    <span>{t.host.button} <ArrowRight size={19} aria-hidden="true" /></span>
+                  </Link>
+                  <Link href={`${roomPath}/sady`} className={styles.setsLink}>
+                    {t.create.manageSets} <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
       </div>
@@ -107,7 +108,7 @@ export function LiveHome({ locale }: { locale: Locale }) {
         </h2>
         <ul className={styles.modeGrid}>
           {MODES.map((mode) => (
-            <li key={mode} style={{ "--mode": MODE_ACCENT[mode] } as CSSProperties} data-motion-reveal>
+            <li key={mode} style={{ "--card-accent": MODE_ACCENT[mode] } as CSSProperties} data-motion-reveal>
               <Link
                 href={`${roomPath}/nova?mode=${mode}`}
                 className={styles.modeLink}
@@ -115,10 +116,8 @@ export function LiveHome({ locale }: { locale: Locale }) {
                 aria-labelledby={`mode-${mode}-title`}
                 aria-describedby={`mode-${mode}-description`}
               >
-                <div className={styles.modeFace}>
+                <div className={styles.cardFace}>
                   <div className={styles.modeArt} aria-hidden="true">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className={styles.modeScene} src={`/home/lobby/${MODE_SCENE[mode]}-scene-v1.webp`} alt="" width={640} height={360} loading="lazy" decoding="async" />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img className={styles.modeEmblem} src={`/arena/emblem-${mode.toLowerCase()}.webp`} alt="" width={80} height={80} loading="lazy" decoding="async" />
                     <span className="motion-card-corners" />

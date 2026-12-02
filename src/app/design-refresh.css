@@ -113,14 +113,23 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   background: #111831;
 }
 
+.fs-inner:has(> .game-library-controls) { display: grid; grid-template-columns: minmax(0, 1fr); }
+.fs-inner:has(> .game-library-controls) > .game-library-nav { grid-area: 1 / 1; }
+.game-library-controls,
+.game-library-controls + * { grid-area: 2 / 1; }
 .game-library-controls {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 clamp(.75rem, 3vw, 2rem) .5rem;
-  background: #111831;
+  z-index: 1;
+  align-self: start;
+  justify-self: end;
+  margin: .5rem max(.75rem, env(safe-area-inset-right));
 }
-
-.game-library-controls > button { min-height: 44px; }
+.game-library-controls > button {
+  min-height: 44px;
+  background: #101831f5;
+}
+@media (min-width: 68rem) {
+  .game-library-controls { grid-area: 1 / 1; align-self: center; }
+}
 
 .game-library-action {
   --library-cut: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
