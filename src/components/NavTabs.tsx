@@ -302,7 +302,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
               const expanded = openKey === group.key;
               const active = group.items.some((tab) => isActiveTab(pathname, tab));
               return (
-                <div key={group.key} className={`menu-card w-full sm:w-[calc(50%-0.375rem)] lg:w-[17rem] ${PRIMARY_GROUPS.has(group.key) ? "header-primary-group" : ""}`}>
+                <div key={group.key} className={`menu-card w-full sm:w-[calc(50%-0.375rem)] lg:w-[14rem] ${PRIMARY_GROUPS.has(group.key) ? "header-primary-group" : ""}`}>
                   <button
                     type="button"
                     aria-expanded={expanded}

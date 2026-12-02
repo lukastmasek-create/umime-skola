@@ -174,9 +174,21 @@
   image-rendering: pixelated;
 }
 .site-header.chrome-px .site-menu .nav-group { text-shadow: 2px 2px 0 #000; }
-/* roomier menu card headers: space around the label pill and inside the card button */
-.site-header.chrome-px .site-menu .menu-card > button { padding: 1rem 1.25rem; min-height: 4rem; }
-.site-header.chrome-px .site-menu .menu-card > button .nav-group { gap: 0.75rem; padding: 0.5rem 1.1rem 0.5rem 0.75rem; }
+/* menu cards: compact header button; the whole card animates on hover, the label never does */
+.site-header.chrome-px .site-menu .menu-card > button {
+  padding: 0.75rem 1rem; min-height: 3rem;
+  transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease !important;
+}
+.site-header.chrome-px .site-menu .menu-card > button:hover { translate: 0 -3px; filter: brightness(1.14); box-shadow: var(--cp-ctl-up) !important; }
+.site-header.chrome-px .site-menu .menu-card > button:active { translate: 0 2px; transition-duration: 0.08s !important; }
+.site-header.chrome-px .site-menu .menu-card > button .nav-group,
+.site-header.chrome-px .site-menu .menu-card > button .nav-group:hover {
+  gap: 0.625rem; padding: 0; translate: none !important; background: transparent !important;
+  box-shadow: none !important; transition: none !important; color: inherit;
+}
+@media (prefers-reduced-motion: reduce) { .site-header.chrome-px .site-menu .menu-card > button { transition: none !important; } }
+html[data-motion="off"] .site-header.chrome-px .site-menu .menu-card > button { transition: none !important; }
+html[data-motion="off"] .site-header.chrome-px .site-menu .menu-card > button:hover { translate: none; }
 
 /* Přihlásit, Registrovat and Menu share one size */
 .site-header.chrome-px :is(a[href$="/prihlaseni"], a[href$="/registrace"], button[aria-controls="mobile-menu"]) {
