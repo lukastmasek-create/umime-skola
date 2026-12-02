@@ -10,7 +10,7 @@ import { AuthShell } from "@/components/AuthShell";
 import { HarborSwitch } from "@/components/AuthHarbor";
 import { signIn } from "next-auth/react";
 import { notifyAccountChanged } from "@/lib/account-events";
-import { readNext } from "@/lib/auth-next";
+import { authEntryHref, AUTH_ROLES as ROLES, parseAuthRole, readNext, type AuthEntryQuery } from "@/lib/auth-next";
 import { TurnstileWidget, type TurnstileHandle } from "@/components/TurnstileWidget";
 
 // Volba role (stejná jako u přihlášení), souhlas s podmínkami a upozornění pro děti do 15 let.
@@ -140,31 +140,26 @@ const EXTRA_TEXT: Record<Locale, RegistrationCopy> = {
     under15: "Tu as moins de 15 ans ? Demande à un parent de lire les conditions avec toi et d’autoriser ton inscription.",
   },
 };
-const ROLES = ["student", "teacher", "parent"] as const;
 type RoleKey = (typeof ROLES)[number];
 // Kam se po registraci jde, když nepřišel odkaz s cílem (stejně jako po přihlášení).
 const ROLE_HOME: Record<RoleKey, string> = { student: "kurzy", teacher: "tymy", parent: "nastaveni" };
-
-function parseRole(r: string | string[] | undefined): RoleKey {
-  return typeof r === "string" && (ROLES as readonly string[]).includes(r) ? (r as RoleKey) : "student";
-}
 
 export default function RegistracePage({
   params,
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ role?: string | string[] }>;
+  searchParams: Promise<AuthEntryQuery>;
 }) {
   const { locale } = use(params);
-  const { role: roleParam } = use(searchParams);
+  const entry = use(searchParams);
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
   const x = EXTRA_TEXT[locale as Locale];
   const consentSpace = locale === "ja" ? "" : " ";
 
   const router = useRouter();
-  const [role, setRole] = useState<RoleKey>(() => parseRole(roleParam));
+  const [role, setRole] = useState<RoleKey>(() => parseAuthRole(entry.role) ?? "student");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -205,7 +200,7 @@ export default function RegistracePage({
       return;
     }
     // Přihlášení nás čeká u dveří: cesta po molu se přehraje stejně jako při kliknutí na odkaz.
-    setWalkTo(`/${locale}/prihlaseni${next ? `?next=${encodeURIComponent(next)}` : ""}`);
+    setWalkTo(authEntryHref(locale, "prihlaseni", { role: entry.role, next }));
   }
 
   return (
@@ -270,7 +265,7 @@ export default function RegistracePage({
           <span>{loading ? dict.auth.register.submitting : dict.auth.register.submit}</span>
         </button>
       </form>
-      <HarborSwitch locale={locale as Locale} to="login" />
+      <HarborSwitch locale={locale as Locale} to="login" entry={entry} />
     </AuthShell>
   );
 }

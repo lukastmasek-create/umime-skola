@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { safeNext } from "@/lib/auth-next";
+import { authEntryHref, type AuthEntryQuery } from "@/lib/auth-next";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { Locale } from "@/i18n/config";
 
@@ -99,13 +99,17 @@ export function HarborBackdrop({ scene, goTo, children }: { scene: HarborScene; 
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!a || (a.target && a.target !== "_self") || a.origin !== window.location.origin) return;
+      if (!a || a.closest(".harbor-switch") || (a.target && a.target !== "_self") || a.origin !== window.location.origin) return;
       const locale = window.location.pathname.split("/")[1];
       if (a.pathname.replace(/\/$/, "") !== `/${locale}/${otherPage}`) return;
       e.preventDefault();
       e.stopPropagation();
-      const next = safeNext(locale, new URLSearchParams(window.location.search).get("next"));
-      travel(next ? `${a.pathname}?next=${encodeURIComponent(next)}` : a.pathname + a.search);
+      const current = new URLSearchParams(window.location.search);
+      const oneValue = (key: string) => {
+        const values = current.getAll(key);
+        return values.length === 1 ? values[0] : null;
+      };
+      travel(authEntryHref(locale, otherPage, { role: oneValue("role"), next: oneValue("next") }));
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
@@ -147,20 +151,19 @@ function useLocaleFromPath(): Locale {
 }
 
 // Odkaz „Nemáš účet? / Už máš účet?“ pod formulářem. Bez JavaScriptu a s modifikátory (nová karta) je to obyčejný odkaz.
-export function HarborSwitch({ locale, to }: { locale: Locale; to: "login" | "register" }) {
+export function HarborSwitch({ locale, to, entry }: { locale: Locale; to: "login" | "register"; entry: AuthEntryQuery }) {
   const travel = useContext(HarborContext);
   const c = COPY[locale];
-  const base = `/${locale}/${to === "login" ? "prihlaseni" : "registrace"}`;
+  const href = authEntryHref(locale, to === "login" ? "prihlaseni" : "registrace", entry);
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (!travel || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    const next = safeNext(locale, new URLSearchParams(window.location.search).get("next"));
-    travel(next ? `${base}?next=${encodeURIComponent(next)}` : base);
+    travel(href);
   }
   return (
     <p className="harbor-switch">
       {to === "login" ? c.haveAccount : c.noAccount}{" "}
-      <a href={base} onClick={onClick}>{to === "login" ? c.login : c.register}</a>
+      <a href={href} onClick={onClick}>{to === "login" ? c.login : c.register}</a>
     </p>
   );
 }
