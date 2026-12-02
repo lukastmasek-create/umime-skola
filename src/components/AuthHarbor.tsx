@@ -25,7 +25,7 @@ const COPY: Record<Locale, Copy> = {
   fr: { noAccount: "Pas encore de compte ?", register: "Inscris-toi", haveAccount: "Déjà un compte ?", login: "Connecte-toi" },
 };
 
-export function HarborBackdrop({ scene, children }: { scene: AuthScene; children: ReactNode }) {
+export function HarborBackdrop({ scene, entry: { role, next }, children }: { scene: AuthScene; entry: AuthEntryQuery; children: ReactNode }) {
   const router = useRouter();
 
   // Header links also carry the current auth entry when switching forms.
@@ -39,16 +39,11 @@ export function HarborBackdrop({ scene, children }: { scene: AuthScene; children
       if (a.pathname.replace(/\/$/, "") !== `/${locale}/${otherPage}`) return;
       e.preventDefault();
       e.stopPropagation();
-      const current = new URLSearchParams(window.location.search);
-      const oneValue = (key: string) => {
-        const values = current.getAll(key);
-        return values.length === 1 ? values[0] : null;
-      };
-      router.push(authEntryHref(locale, otherPage, { role: oneValue("role"), next: oneValue("next") }));
+      router.push(authEntryHref(locale, otherPage, { role, next }));
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [router, scene]);
+  }, [router, scene, role, next]);
 
   return (
     <>
