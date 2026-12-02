@@ -19,13 +19,14 @@
   position: absolute;
   inset: 0;
   background:
+    radial-gradient(circle 520px at var(--px, 50%) var(--py, 28%), rgba(255, 201, 51, 0.16), rgba(143, 208, 255, 0.06) 48%, transparent 72%),
     radial-gradient(ellipse 80% 70% at 50% 55%, rgba(7, 18, 38, 0.5), rgba(7, 18, 38, 0.15) 70%),
     linear-gradient(180deg, rgba(7, 18, 38, 0.55) 0%, rgba(7, 18, 38, 0.18) 38%, rgba(7, 18, 38, 0.5) 100%);
 }
 .kc-wrap { position: relative; z-index: 1; }
 /* centered header with depth */
 .kc-head {
-  --ex: 1px; --ey: 1.6px; --tx: 0px; --ty: 0px; --gx: 50%; --gy: 50%;
+  --ex: 1px; --ey: 1.6px; --tx: 0px; --ty: 0px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -34,15 +35,7 @@
   margin: 0 auto 40px;
   padding: 8px 0 4px;
 }
-.kc-head::before { /* soft light that follows the pointer */
-  content: "";
-  position: absolute;
-  inset: -30px -6% -20px;
-  z-index: -1;
-  background: radial-gradient(ellipse 46% 60% at var(--gx) var(--gy), rgba(255, 201, 51, 0.2), rgba(143, 208, 255, 0.08) 45%, transparent 72%);
-  transition: background-position 0.2s;
-  pointer-events: none;
-}
+
 .kc-eyebrow {
   display: inline-flex;
   align-items: center;

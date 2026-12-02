@@ -53,8 +53,10 @@ export function KurzyHero({ eyebrow, title, subtitle, target, labels, accents, t
         el.style.setProperty("--ey", `${(1.6 - ny * 0.9).toFixed(2)}px`);
         el.style.setProperty("--tx", `${(nx * 6).toFixed(1)}px`);
         el.style.setProperty("--ty", `${(ny * 3).toFixed(1)}px`);
-        el.style.setProperty("--gx", `${(50 + nx * 28).toFixed(1)}%`);
-        el.style.setProperty("--gy", `${(50 + ny * 28).toFixed(1)}%`);
+        // světlo za kurzorem je vrstva přes celé okno (sticky pozadí), ne jen přes hlavičku
+        const pg = el.closest<HTMLElement>(".kc-page");
+        pg?.style.setProperty("--px", `${pe.clientX}px`);
+        pg?.style.setProperty("--py", `${pe.clientY}px`);
       });
     };
     const slotIndex = (t: EventTarget | null) => {
