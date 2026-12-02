@@ -166,4 +166,6 @@ Pointer light (2026-12-02): the soft light that follows the cursor on `/kurzy` i
 
 Hrát společně, Stálé hry and Únikovky share one navigation row at the top of the route, with the current page in gold. Keep the localized links, keyboard focus and the stable stepped shadows while the button faces move. Both motion preferences apply.
 
-The Hrát společně hero uses the supplied dusk plaza, with a tiny embedded WebP preview and two proportionally cropped WebP sizes. Keep the scene visible above the navy join and host panels. Use the gold and violet primary actions from the homepage palette and keep fullscreen, the six-digit room code, saved sets and each mode link available.
+The Hrát společně hero uses the supplied dusk plaza, with a tiny embedded WebP preview and two proportionally cropped WebP sizes. On phones, the smaller WebP fills a shorter artwork area that fades into the navy join and host panels. Use the gold and violet primary actions from the homepage palette and keep fullscreen, the six-digit room code, saved sets and each mode link available.
+
+The game mode grid borrows the homepage lobby’s illustrated covers, cream pixel titles, and accent actions. Each mode keeps its emblem, pace label and preset host link. Use a fixed stepped shadow under the moving face, one column below 360px, two on phones and tablets, and three on desktop. Keep the existing site reveal and corner effects, and respect both motion preferences.
