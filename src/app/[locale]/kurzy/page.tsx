@@ -54,6 +54,7 @@ export default async function KurzyPage({
         {CATEGORIES.map((cat, i) => (
           <div key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": ACCENTS[i % ACCENTS.length] } as CSSProperties}>
             <Link href={`/${locale}/kurzy/${cat.slug}`} className="kc-card">
+              <div className="kc-in">
               <span className="kc-art">
                 <span className="kc-glow" aria-hidden />
                 <span className="kc-pad" aria-hidden />
@@ -65,6 +66,7 @@ export default async function KurzyPage({
                 <h2 className="kc-title">{dict.categories[cat.slug].label}</h2>
                 <p className="kc-text">{dict.categories[cat.slug].description}</p>
                 <span className="kc-go" aria-hidden>→</span>
+              </div>
               </div>
             </Link>
           </div>
