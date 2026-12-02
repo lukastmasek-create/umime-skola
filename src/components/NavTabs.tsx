@@ -222,6 +222,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
   const open = openedPath !== null && openedPath === pathname;
   const setOpen = (value: boolean) => setOpenedPath(value ? pathname : null);
   const [openKey, setOpenKey] = useState<string | null>(null);
+  const [langOpen, setLangOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const visibleGroups = useVisibleNavigation(groups);
@@ -337,8 +338,21 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                       ))}
                       {group.key === "settings" && (
                         <>
-                          <p className="mt-1 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{t.languages}</p>
-                          <LanguageLinks locale={locale} className={itemClass} onPick={() => setOpen(false)} />
+                          <button
+                            type="button"
+                            aria-expanded={langOpen}
+                            aria-controls="menu-languages"
+                            onClick={() => setLangOpen(!langOpen)}
+                            className="mt-1 flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] px-3 py-2.5 text-left text-sm font-bold"
+                          >
+                            {t.languages}
+                            <span aria-hidden><SketchIcon kind={langOpen ? "chevronUp" : "chevron"} size={16} /></span>
+                          </button>
+                          {langOpen && (
+                            <div id="menu-languages" className="grid grid-cols-1 gap-1">
+                              <LanguageLinks locale={locale} className={itemClass} onPick={() => setOpen(false)} />
+                            </div>
+                          )}
                         </>
                       )}
                     </motion.div>
