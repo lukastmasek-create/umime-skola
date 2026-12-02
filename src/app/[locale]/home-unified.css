@@ -63,18 +63,19 @@
   font-weight: 650;
 }
 .auth-card :is(.auth-input, .lg-roles) {
-  --field-border: #7189a7;
-  --radius-btn: 8px;
+  border: 1px solid #7189a7;
+  border-radius: 12px;
+  background: var(--surface);
 }
 .auth-card .auth-input {
   display: block;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border-style: solid;
-  padding: 10px 12px;
+  padding: 12px 14px;
   font-weight: 400;
 }
+.auth-card .auth-input[aria-invalid="true"] { border-color: var(--danger); }
 .auth-card .auth-input:focus:not([aria-invalid="true"]) { border-color: var(--brand-500); }
 .auth-password { position: relative; min-width: 0; }
 .auth-card .auth-password .auth-input { padding-inline-end: calc(44px + .65rem); }
@@ -88,6 +89,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
+  border-radius: 8px;
   color: var(--home-muted);
 }
 .auth-card .auth-password-toggle:is(:hover, :focus-visible) {
@@ -96,16 +98,37 @@
 }
 .auth-card .auth-password-toggle:focus-visible { outline-offset: -3px; }
 .auth-card .lg-roles {
+  position: relative;
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 3px solid var(--field-border);
-  border-radius: var(--radius-btn) !important;
-  background: var(--surface);
-  box-shadow: inset 0 2px #00000040;
+  padding: 4px;
 }
-.auth-card .lg-roles :is(button, .lg-thumb) { border-radius: calc(var(--radius-btn) - 3px) !important; }
+.auth-card .lg-roles button {
+  position: relative;
+  z-index: 1;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.auth-card .lg-roles button[aria-checked="true"] { color: #ffe1a0; }
+.auth-card .lg-thumb {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 8px;
+  background: #31445e;
+  pointer-events: none;
+  translate: calc(var(--i, 0) * 100%) 0;
+}
 .auth-card .lg-roles button > span { display: inline-block; }
 .auth-card .lg-roles button:focus-visible { outline-offset: -3px; }
-.auth-card .lg-roles button[aria-checked="true"]:focus-visible { outline-color: #211b2c; }
+@media (forced-colors: active) {
+  .auth-card .lg-roles button[aria-checked="true"] { border: 1px solid Highlight; }
+}
 .auth-card .harbor-switch a:focus-visible { color: var(--home-cream); text-underline-offset: 5px; }
 @media (hover: hover) and (pointer: fine) {
   .auth-card .lg-roles button[aria-checked="false"]:hover > span,
@@ -117,6 +140,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .auth-card .lg-thumb { transition: translate var(--motion-normal) var(--motion-ease); }
   :root:not([data-motion="off"]) .auth-card .lg-roles button > span {
     transition: color var(--motion-fast) ease, translate var(--motion-fast) var(--motion-ease);
   }
