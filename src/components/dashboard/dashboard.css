@@ -342,16 +342,8 @@
 .dash-card--small .dash-card-body { gap: 8px; }
 .dash-card--small .dash-card-title { line-height: 1.35; }
 
-/* Guest destinations: constrain featured widths at every breakpoint,
-   while allowing their shortcut lists to wrap naturally. */
-.dash-layout--guest .dash-card--big {
-  grid-column: 1 / -1;
-  width: min(100%, 340px);
-  justify-self: center;
-}
 .dash-layout--guest .dash-card--big .dash-card-art {
   aspect-ratio: 2.8 / 1;
-  max-height: 120px;
 }
 .dash-layout--guest .dash-card--big .dash-card-title {
   font-size: 1.3rem;
@@ -362,18 +354,6 @@
 }
 .dash-layout--guest .dash-card--big .dash-sublinks {
   padding: 0 14px 14px;
-}
-@container (min-width: 32rem) {
-  .dash-layout--guest .dash-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .dash-layout--guest .dash-card--big:first-child { grid-column: 1 / span 3; justify-self: end; }
-  .dash-layout--guest .dash-card--big:nth-child(2) { grid-column: 4 / span 3; justify-self: start; }
-  .dash-layout--guest .dash-card--small { grid-column: span 2; }
-}
-@container (min-width: 54rem) {
-  .dash-layout--guest .dash-cards { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .dash-layout--guest .dash-card--big:first-child { grid-column: 4 / span 3; }
-  .dash-layout--guest .dash-card--big:nth-child(2) { grid-column: 7 / span 3; }
-  .dash-layout--guest .dash-card--small:nth-child(3) { grid-column: 1 / span 2; }
 }
 
 /* ------------------------------------------------------------ panels */
