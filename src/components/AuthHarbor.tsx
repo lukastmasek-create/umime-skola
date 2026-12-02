@@ -38,6 +38,7 @@ const COPY: Record<Locale, Copy> = {
 export function HarborBackdrop({ scene, children }: { scene: HarborScene; children: ReactNode }) {
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const fxRef = useRef<HTMLDivElement>(null);
   const [travelling, setTravelling] = useState(false);
   const targetRef = useRef<string | null>(null);
   const doneRef = useRef(false);
@@ -57,6 +58,15 @@ export function HarborBackdrop({ scene, children }: { scene: HarborScene; childr
     if (!v || prefersReducedMotion()) {
       arrive();
       return;
+    }
+    // Video zabere přesně plochu scény (stejný ořez jako obrázek pozadí), takže hlavička zůstane vidět.
+    const stage = v.closest(".harbor-stage")?.getBoundingClientRect();
+    const fx = fxRef.current;
+    if (stage && fx) {
+      fx.style.top = `${stage.top}px`;
+      fx.style.left = `${stage.left}px`;
+      fx.style.width = `${stage.width}px`;
+      fx.style.height = `${stage.height}px`;
     }
     setTravelling(true);
     v.currentTime = 0;
@@ -104,7 +114,7 @@ export function HarborBackdrop({ scene, children }: { scene: HarborScene; childr
       <img aria-hidden alt="" src={STILL[scene]} className="harbor-still" decoding="async" fetchPriority="high" />
       <div aria-hidden className="harbor-scrim" />
       {children}
-      <div className="harbor-fx" data-on={travelling ? "1" : undefined} aria-hidden={!travelling} onClick={skip}>
+      <div ref={fxRef} className="harbor-fx" data-on={travelling ? "1" : undefined} aria-hidden={!travelling} onClick={skip}>
         <video ref={videoRef} src={CLIP[scene]} poster={STILL[scene]} muted playsInline preload="auto" onEnded={arrive} />
         <HarborSkipLabel />
       </div>
