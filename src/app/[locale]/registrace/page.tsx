@@ -6,12 +6,13 @@ import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
+import { AuthRolePicker } from "@/components/AuthRolePicker";
 import { AuthShell } from "@/components/AuthShell";
 import { AuthPasswordField } from "@/components/AuthPasswordField";
 import { HarborSwitch } from "@/components/AuthHarbor";
 import { signIn } from "next-auth/react";
 import { notifyAccountChanged } from "@/lib/account-events";
-import { authEntryHref, AUTH_ROLES as ROLES, parseAuthRole, readNext, type AuthEntryQuery } from "@/lib/auth-next";
+import { authEntryHref, parseAuthRole, readNext, type AuthEntryQuery, type AuthRole } from "@/lib/auth-next";
 import { TurnstileWidget, type TurnstileHandle } from "@/components/TurnstileWidget";
 
 // Volba role (stejná jako u přihlášení), souhlas s podmínkami a upozornění pro děti do 15 let.
@@ -141,9 +142,8 @@ const EXTRA_TEXT: Record<Locale, RegistrationCopy> = {
     under15: "Tu as moins de 15 ans ? Demande à un parent de lire les conditions avec toi et d’autoriser ton inscription.",
   },
 };
-type RoleKey = (typeof ROLES)[number];
 // Kam se po registraci jde, když nepřišel odkaz s cílem (stejně jako po přihlášení).
-const ROLE_HOME: Record<RoleKey, string> = { student: "kurzy", teacher: "tymy", parent: "nastaveni" };
+const ROLE_HOME: Record<AuthRole, string> = { student: "kurzy", teacher: "tymy", parent: "nastaveni" };
 
 export default function RegistracePage({
   params,
@@ -160,7 +160,10 @@ export default function RegistracePage({
   const consentSpace = locale === "ja" ? "" : " ";
 
   const router = useRouter();
-  const [role, setRole] = useState<RoleKey>(() => parseAuthRole(entry.role) ?? "student");
+  const [pickedRole, setPickedRole] = useState<AuthRole | null>(null);
+  const entryRole = pickedRole ?? parseAuthRole(entry.role);
+  const role = entryRole ?? "student";
+  const switchEntry = { role: entryRole, next: entry.next };
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -199,23 +202,16 @@ export default function RegistracePage({
       router.refresh();
       return;
     }
-    router.push(authEntryHref(locale, "prihlaseni", { role: entry.role, next }));
+    router.push(authEntryHref(locale, "prihlaseni", { role: entryRole, next }));
   }
 
   return (
-    <AuthShell scene="register">
+    <AuthShell scene="register" entry={switchEntry}>
       <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         {dict.auth.register.title}
       </h1>
       <p className="mb-4 text-sm text-[var(--muted)]">{role === "student" ? dict.auth.register.subtitle : x.sub[role]}</p>
-      <div className="lg-roles mb-5" role="radiogroup" aria-label={x.who} style={{ ["--i" as string]: ROLES.indexOf(role) }}>
-        <span className="lg-thumb" aria-hidden="true" />
-        {ROLES.map((k, i) => (
-          <button key={k} type="button" role="radio" aria-checked={role === k} onClick={() => setRole(k)}>
-            <span>{x.roles[i]}</span>
-          </button>
-        ))}
-      </div>
+      <AuthRolePicker label={x.who} labels={x.roles} role={role} onPick={setPickedRole} />
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <label className="auth-field">
           {dict.auth.register.name}
@@ -266,7 +262,7 @@ export default function RegistracePage({
           <span>{loading ? dict.auth.register.submitting : dict.auth.register.submit}</span>
         </button>
       </form>
-      <HarborSwitch locale={locale as Locale} to="login" entry={entry} />
+      <HarborSwitch locale={locale as Locale} to="login" entry={switchEntry} />
     </AuthShell>
   );
 }

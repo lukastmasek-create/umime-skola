@@ -1,5 +1,5 @@
 "use client";
-import { AUTH_ROLES as ROLES, parseAuthRole, readNext, type AuthEntryQuery } from "@/lib/auth-next";
+import { parseAuthRole, readNext, type AuthEntryQuery, type AuthRole } from "@/lib/auth-next";
 
 import { useState, use } from "react";
 import { signIn } from "next-auth/react";
@@ -8,6 +8,7 @@ import { notifyAccountChanged } from "@/lib/account-events";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
+import { AuthRolePicker } from "@/components/AuthRolePicker";
 import { AuthShell } from "@/components/AuthShell";
 import { AuthPasswordField } from "@/components/AuthPasswordField";
 import { HarborSwitch } from "@/components/AuthHarbor";
@@ -52,7 +53,10 @@ export default function PrihlaseniPage({
   const [loading, setLoading] = useState(false);
   const [emailTouched, setEmailTouched] = useState(false);
   const [done, setDone] = useState(false);
-  const [role, setRole] = useState<(typeof ROLES)[number]>(() => parseAuthRole(entry.role) ?? "student");
+  const [pickedRole, setPickedRole] = useState<AuthRole | null>(null);
+  const entryRole = pickedRole ?? parseAuthRole(entry.role);
+  const role = entryRole ?? "student";
+  const switchEntry = { role: entryRole, next: entry.next };
   const f = FORM_TEXT[locale as Locale];
   const emailBad = emailTouched && email.length > 0 && !EMAIL_RE.test(email);
 
@@ -81,19 +85,12 @@ export default function PrihlaseniPage({
   }
 
   return (
-    <AuthShell scene="login">
+    <AuthShell scene="login" entry={switchEntry}>
       <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         {dict.auth.login.title}
       </h1>
       <p className="mb-4 text-sm text-[var(--muted)]">{dict.auth.login.subtitle}</p>
-      <div className="lg-roles mb-5" role="radiogroup" aria-label={f.who} style={{ ["--i" as string]: ROLES.indexOf(role) }}>
-        <span className="lg-thumb" aria-hidden="true" />
-        {ROLES.map((k, i) => (
-          <button key={k} type="button" role="radio" aria-checked={role === k} onClick={() => setRole(k)}>
-            <span>{f.roles[i]}</span>
-          </button>
-        ))}
-      </div>
+      <AuthRolePicker label={f.who} labels={f.roles} role={role} onPick={setPickedRole} />
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="auth-field">
           <label htmlFor="login-email">{dict.auth.login.email}</label>
@@ -130,7 +127,7 @@ export default function PrihlaseniPage({
           <span>{done ? `✓ ${f.done}` : loading ? dict.auth.login.submitting : dict.auth.login.submit}</span>
         </button>
       </form>
-      <HarborSwitch locale={locale as Locale} to="register" entry={entry} />
+      <HarborSwitch locale={locale as Locale} to="register" entry={switchEntry} />
     </AuthShell>
   );
 }
