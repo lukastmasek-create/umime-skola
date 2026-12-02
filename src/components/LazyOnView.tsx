@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Props = {
   children: React.ReactNode;
+  fallback?: React.ReactNode;
   /** Výška držáku, dokud obsah není vykreslený (odhad, aby se stránka při načtení nehýbala). */
   placeholderHeight?: number;
   id?: string;
@@ -17,7 +18,7 @@ type Props = {
   style?: React.CSSProperties;
 };
 
-export function LazyOnView({ children, placeholderHeight = 320, id, className, style }: Props) {
+export function LazyOnView({ children, fallback = null, placeholderHeight = 320, id, className, style }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
 
@@ -46,7 +47,7 @@ export function LazyOnView({ children, placeholderHeight = 320, id, className, s
 
   return (
     <div ref={ref} id={id} className={className} style={{ ...style, minHeight }} aria-busy={!near}>
-      {near ? children : null}
+      {near ? children : fallback}
     </div>
   );
 }

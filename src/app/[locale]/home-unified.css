@@ -310,3 +310,30 @@ html[data-motion="off"] .home-px :is(.home-destination-art img, .home-destinatio
 }
 html[data-motion="off"] .home-px .home-destination-art::before { display: none; }
 html[data-motion="off"] .home-px .home-destination-action { transition: none; translate: none !important; }
+
+/* Quiet, non-interactive preview shown before the lobby is near or its chunk is ready. */
+.home-px .home-lobby-loading-label {
+  margin: 0 0 24px;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--home-cream);
+  text-align: center;
+  font-weight: 700;
+}
+.home-px .home-lobby-skeleton {
+  --frame-edge: #536a8c;
+  --frame-fill: #0c2036;
+  min-inline-size: 0;
+  padding: 12px;
+}
+.home-px .home-lobby-skeleton-art {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #193449;
+}
+.home-px .home-game-shortcuts .home-lobby-skeleton-art { aspect-ratio: 2.4; }
+.home-px .home-lobby-skeleton-copy { display: grid; gap: 12px; padding: 16px 8px; }
+.home-px .home-lobby-skeleton-copy > i { height: 12px; width: 65%; background: #3a526e; }
+.home-px .home-lobby-skeleton-copy > i:nth-child(2) { width: 90%; }
+.home-px .home-lobby-skeleton-copy > i:last-child { height: 44px; width: 100%; background: #264560; }

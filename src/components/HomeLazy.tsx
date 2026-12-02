@@ -2,10 +2,10 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { LazyOnView } from "./LazyOnView";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 
 // Těžké sekce úvodní stránky (plátno, obrázky, animace) se stáhnou a spustí až kousek před tím,
 // než se objeví na obrazovce. Do té doby je v HTML jen místo držák s odkazy a texty pro vyhledávače.
@@ -56,12 +56,38 @@ const SubjectGlobe = dynamic(() => import("./SubjectGlobe").then((m) => m.Subjec
 const TownLife = dynamic(() => import("./TownLife").then((m) => m.TownLife), { ssr: false });
 const PlanetLive = dynamic(() => import("./PlanetLive").then((m) => m.PlanetLive), { ssr: false });
 
-const HomeLobby = dynamic(() => import("./HomeLobby").then((m) => m.HomeLobby), { ssr: false, loading: () => <div className="min-h-[520px]" /> });
+const HomeLobby = lazy(() => import("./HomeLobby").then((m) => ({ default: m.HomeLobby })));
+const loadingGames = tr8(
+  "Načítáme hry…", "Loading games…", "Spiele werden geladen…", "Загружаем игры…",
+  "Завантажуємо ігри…", "ゲームを読み込み中…", "Cargando juegos…", "Chargement des jeux…",
+);
+
+function HomeLobbyFallback({ title, message }: { title: string; message: string }) {
+  return (
+    <div className="home-games home-lobby-loading" aria-busy="true">
+      <div className="home-games-heading"><h2>{title}</h2></div>
+      <p className="home-lobby-loading-label">{message}</p>
+      {[false, true].map((compact) => (
+        <div key={String(compact)} className={`home-game-grid${compact ? " home-game-shortcuts" : ""}`} aria-hidden="true">
+          {Array.from({ length: 4 }, (_, index) => (
+            <div className="home-main-frame home-lobby-skeleton" key={index}>
+              <span className="home-lobby-skeleton-art" />
+              <span className="home-lobby-skeleton-copy"><i /><i /><i /></span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function LazyHomeLobby({ locale, t }: { locale: Locale; t: HomeLobbyText }) {
+  const fallback = <HomeLobbyFallback title={t.title} message={loadingGames[locale]} />;
   return (
-    <LazyOnView placeholderHeight={520}>
-      <HomeLobby locale={locale} t={t} />
+    <LazyOnView placeholderHeight={520} fallback={fallback}>
+      <Suspense fallback={fallback}>
+        <HomeLobby locale={locale} t={t} />
+      </Suspense>
     </LazyOnView>
   );
 }
