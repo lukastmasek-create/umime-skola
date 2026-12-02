@@ -27,5 +27,8 @@ for (const [locale, width, heading, labels] of locales) {
     await expect(courses).toBeFocused();
     await page.goto(`/${locale}/hledat?q=zzzsitematchnone92839`);
     await expect(browse).toHaveCount(0);
+    const fallback = main.getByRole("link", { name: locale === "cs" ? "Prohlédnout kurzy" : "Browse courses", exact: true });
+    const fallbackRect = await fallback.boundingBox();
+    expect(fallbackRect?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 }

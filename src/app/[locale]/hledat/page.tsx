@@ -21,6 +21,7 @@ const publishedCourses = unstable_cache(async () => prisma.course.findMany({
 }), ["published-course-search"], { revalidate: 300 });
 
 const gameSlugs = ["zakladna", "mazlicci", "farma", "mesto", "ekonomika"];
+const browseLinkClass = "btn-bouncy btn-secondary inline-flex min-h-[44px] max-w-full items-center gap-2 whitespace-normal px-3 py-2 text-left";
 type SearchResult = { title: string; description: string | null; href: string };
 
 export const metadata: Metadata = { robots: { index: false, follow: true } };
@@ -80,8 +81,8 @@ export default async function SiteSearchPage({ params, searchParams }: {
               ["stale-hry", t.games[locale]],
             ] as const).map(([path, label]) => (
               <li key={path} className="max-w-full">
-                <Link href={`${prefix}/${path}`} className="btn-bouncy btn-secondary min-h-11 max-w-full whitespace-normal text-left" prefetch={false}>
-                  {label} <span aria-hidden>→</span>
+                <Link href={`${prefix}/${path}`} className={browseLinkClass} prefetch={false}>
+                  <span className="min-w-0 break-words">{label}</span> <span className="shrink-0" aria-hidden>→</span>
                 </Link>
               </li>
             ))}
@@ -92,8 +93,8 @@ export default async function SiteSearchPage({ params, searchParams }: {
       {needle && sections.every(section => section.items.length === 0) && (
         <div className="mt-5 grid justify-items-start gap-3">
           {foundCourses !== null && <p>{t.empty[locale]}</p>}
-          <Link href={`${prefix}/kurzy`} className="btn-bouncy btn-secondary min-h-11 max-w-full whitespace-normal text-left">
-            {t.browseCourses[locale]} <span aria-hidden>→</span>
+          <Link href={`${prefix}/kurzy`} className={browseLinkClass}>
+            <span className="min-w-0 break-words">{t.browseCourses[locale]}</span> <span className="shrink-0" aria-hidden>→</span>
           </Link>
         </div>
       )}
