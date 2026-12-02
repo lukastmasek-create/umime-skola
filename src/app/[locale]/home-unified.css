@@ -100,10 +100,27 @@
   transform: rotate(45deg);
   transition: translate .18s steps(3, end);
 }
-:is(.space-page.home-px .home-dashboard-entry, .auth-stage .auth-card):focus-within { --frame-edge: #d3f2ff; }
+.space-page.home-px .home-dashboard-entry:focus-within { --frame-edge: #d3f2ff; }
+/* Keep the stepped frame lit without losing its gradient when a form control has focus. */
+.auth-stage .auth-card:focus-within { --frame-edge: linear-gradient(110deg, #e1f8ff, #90c6f0 55%, #cbb8ff); }
+
+.auth-card .lg-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.auth-card .lg-thumb {
+  box-sizing: border-box;
+  border: 2px solid #fff0b0;
+  pointer-events: none;
+}
+.auth-stage .auth-card .lg-roles > button:focus-visible { outline-offset: -4px; }
+.auth-stage .auth-card .lg-roles > button[aria-checked="true"]:focus-visible { outline-color: #211b2c; }
+@media (forced-colors: active) {
+  .auth-card .lg-roles > button[aria-checked="true"] { border: 2px solid Highlight; }
+  .auth-stage .auth-card .lg-roles > button[aria-checked="true"]:focus-visible { outline-color: ButtonText; }
+}
 .space-page.home-px .home-dashboard-entry-link:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  :is(.space-page.home-px .home-dashboard-entry, .auth-stage .auth-card):hover { --frame-edge: #bcecff; translate: 0 -2px; }
+  .space-page.home-px .home-dashboard-entry:hover { --frame-edge: #bcecff; translate: 0 -2px; }
+  .auth-stage .auth-card:hover { translate: 0 -2px; }
+  .auth-stage .auth-card:hover:not(:focus-within) { --frame-edge: linear-gradient(110deg, #c0eeff, #70addc 55%, #bca4ff); }
   .space-page.home-px .home-dashboard-entry:hover .home-dashboard-entry-icon { transform: translateY(-2px); }
   .space-page.home-px .home-dashboard-entry-link:hover { background: linear-gradient(#e0f6ff, #98d9ff); border-color: #e0f6ff; translate: 0 -2px; box-shadow: inset 0 2px #ffffff99, 0 6px #24577d; }
   .space-page.home-px .home-dashboard-entry-link:hover::after { translate: 3px 0; }
