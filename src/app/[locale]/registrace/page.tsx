@@ -27,7 +27,18 @@ const GREETING: Record<Locale, string> = {
 };
 
 // Volba role (stejná jako u přihlášení), souhlas s podmínkami a upozornění pro děti do 15 let.
-const EXTRA_TEXT = withFallbacks({
+type RegistrationCopy = {
+  who: string;
+  roles: readonly [string, string, string];
+  sub: Record<"student" | "teacher" | "parent", string>;
+  consentPre: string;
+  terms: string;
+  and: string;
+  privacy: string;
+  consentEnd?: string;
+  under15: string;
+};
+const EXTRA_TEXT: Record<Locale, RegistrationCopy> = {
   cs: {
     who: "Kdo se registruje",
     roles: ["Žák", "Učitel", "Rodič"],
@@ -84,7 +95,64 @@ const EXTRA_TEXT = withFallbacks({
     privacy: "политику конфиденциальности",
     under15: "Тебе меньше 15 лет? Попроси родителей прочитать условия вместе с тобой и дать согласие.",
   },
-});
+  uk: {
+    who: "Хто реєструється",
+    roles: ["Учень", "Учитель", "Батьки"],
+    sub: {
+      student: "Безкоштовний обліковий запис: збирай бали, виконуй завдання й стеж за своїм прогресом.",
+      teacher: "Безкоштовно й без реклами: після реєстрації можна створити клас і дати перше завдання.",
+      parent: "Безкоштовно: після реєстрації можна прив’язати обліковий запис дитини й стежити за її прогресом.",
+    },
+    consentPre: "Реєструючись, ти погоджуєшся з",
+    terms: "умовами користування",
+    and: "і береш до відома",
+    privacy: "політику конфіденційності",
+    under15: "Тобі ще немає 15 років? Попроси когось із батьків прочитати умови разом з тобою та дати згоду на реєстрацію.",
+  },
+  ja: {
+    who: "登録する方",
+    roles: ["生徒", "先生", "保護者"],
+    sub: {
+      student: "無料アカウントでポイントを集めたり、課題に取り組んだり、自分の学習の進み具合を確認したりできます。",
+      teacher: "無料で広告はありません。登録後はクラスを作成し、最初の課題を出せます。",
+      parent: "無料で登録できます。登録後はお子さまのアカウントを連携し、学習の進み具合を確認できます。",
+    },
+    consentPre: "登録すると、",
+    terms: "利用規約",
+    and: "に同意し、",
+    privacy: "プライバシーポリシー",
+    consentEnd: "を確認したことになります。",
+    under15: "15歳未満の場合は、保護者と一緒に利用規約を読み、登録の同意を得てください。",
+  },
+  es: {
+    who: "Quién se registra",
+    roles: ["Estudiante", "Profesor", "Padre o madre"],
+    sub: {
+      student: "Cuenta gratuita: gana puntos, completa tareas y comprueba cómo mejoras.",
+      teacher: "Gratis y sin anuncios: al registrarte podrás crear una clase y asignar la primera tarea.",
+      parent: "Gratis: al registrarte podrás vincular la cuenta de tu hijo o hija y ver su progreso.",
+    },
+    consentPre: "Al registrarte, aceptas las",
+    terms: "condiciones de uso",
+    and: "y tomas conocimiento de la",
+    privacy: "política de privacidad",
+    under15: "¿Tienes menos de 15 años? Pide a tu padre o a tu madre que lea las condiciones contigo y autorice tu registro.",
+  },
+  fr: {
+    who: "Qui crée un compte",
+    roles: ["Élève", "Enseignant", "Parent"],
+    sub: {
+      student: "Compte gratuit : gagne des points, fais des exercices et suis tes progrès.",
+      teacher: "Gratuit et sans publicité : après l’inscription, tu peux créer une classe et donner ton premier devoir.",
+      parent: "Gratuit : après l’inscription, tu peux associer le compte de ton enfant et suivre ses progrès.",
+    },
+    consentPre: "En t’inscrivant, tu acceptes les",
+    terms: "conditions d’utilisation",
+    and: "et prends connaissance de la",
+    privacy: "politique de confidentialité",
+    under15: "Tu as moins de 15 ans ? Demande à un parent de lire les conditions avec toi et d’autoriser ton inscription.",
+  },
+};
 const ROLES = ["student", "teacher", "parent"] as const;
 type RoleKey = (typeof ROLES)[number];
 // Kam se po registraci jde, když nepřišel odkaz s cílem (stejně jako po přihlášení).
@@ -106,6 +174,7 @@ export default function RegistracePage({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
   const x = EXTRA_TEXT[locale as Locale];
+  const consentSpace = locale === "ja" ? "" : " ";
 
   const router = useRouter();
   const [role, setRole] = useState<RoleKey>(() => parseRole(roleParam));
@@ -203,10 +272,10 @@ export default function RegistracePage({
           </label>
           <TurnstileWidget ref={captchaRef} onToken={setCaptchaToken} locale={locale} />
           <p className="text-xs text-[var(--muted)]">
-            {x.consentPre}{" "}
-            <Link href={`/${locale}/podminky`} className="font-semibold underline">{x.terms}</Link>{" "}
-            {x.and}{" "}
-            <Link href={`/${locale}/ochrana-soukromi`} className="font-semibold underline">{x.privacy}</Link>.
+            {x.consentPre}{consentSpace}
+            <Link href={`/${locale}/podminky`} className="font-semibold underline">{x.terms}</Link>{consentSpace}
+            {x.and}{consentSpace}
+            <Link href={`/${locale}/ochrana-soukromi`} className="font-semibold underline">{x.privacy}</Link>{x.consentEnd ?? "."}
           </p>
           {role === "student" && <p className="text-xs text-[var(--muted)]">{x.under15}</p>}
           {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
