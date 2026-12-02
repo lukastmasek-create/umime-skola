@@ -348,11 +348,17 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                             {t.languages}
                             <span aria-hidden><SketchIcon kind={langOpen ? "chevronUp" : "chevron"} size={16} /></span>
                           </button>
+                          <AnimatePresence initial={false}>
                           {langOpen && (
-                            <div id="menu-languages" className="grid grid-cols-1 gap-1">
+                            <motion.div key="menu-languages" id="menu-languages"
+                              initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: reduced ? 0 : motionTokens.duration.normal, ease: motionTokens.easing.smooth }}
+                              className="grid grid-cols-1 gap-1 overflow-hidden">
                               <LanguageLinks locale={locale} className={itemClass} onPick={() => setOpen(false)} />
-                            </div>
+                            </motion.div>
                           )}
+                          </AnimatePresence>
                         </>
                       )}
                     </motion.div>
