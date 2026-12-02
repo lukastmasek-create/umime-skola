@@ -338,3 +338,37 @@ body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
 }
 .site-header.chrome-px .header-primary-nav { align-items: center; flex-direction: row; flex-wrap: nowrap; }
 .site-header.chrome-px .header-primary-nav > div > button { min-width: 44px; min-height: 44px; padding-inline: 0.625rem; white-space: nowrap; }
+
+/* Menu rolldown: every group icon plays its own animation once when the menu opens, staggered per card */
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-town { animation: mi-hop .8s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-courses { animation: mi-flip .9s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-settings { animation: mi-spin 1s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-games { animation: mi-wobble .8s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-shop { animation: mi-swing 1s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-study { animation: mi-nod .8s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-extras { animation: mi-pop .7s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-together { animation: mi-sway .9s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-boards { animation: mi-tada 1s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .sketch-nav-ico.nav-ico-info { animation: mi-beat .8s ease-in-out var(--mi-d, 0ms) 1 both; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(1) { --mi-d: 190ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(2) { --mi-d: 260ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(3) { --mi-d: 330ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(4) { --mi-d: 400ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(5) { --mi-d: 470ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(6) { --mi-d: 540ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(7) { --mi-d: 610ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(8) { --mi-d: 680ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(9) { --mi-d: 750ms; }
+.site-header.chrome-px .site-menu .menu-card:nth-child(10) { --mi-d: 820ms; }
+@keyframes mi-hop { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } 55% { transform: translateY(0); } 72% { transform: translateY(-2px); } }
+@keyframes mi-flip { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-14deg) scale(1.1); } 70% { transform: rotate(8deg); } }
+@keyframes mi-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes mi-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } }
+@keyframes mi-swing { 0%, 100% { transform: rotate(0); transform-origin: 50% 0; } 25% { transform: rotate(-18deg); transform-origin: 50% 0; } 55% { transform: rotate(14deg); transform-origin: 50% 0; } 80% { transform: rotate(-5deg); transform-origin: 50% 0; } }
+@keyframes mi-nod { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.25); } 65% { transform: scale(0.92); } }
+@keyframes mi-pop { 0% { transform: scale(0.3) rotate(-30deg); } 55% { transform: scale(1.3) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes mi-sway { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-4px) rotate(-6deg); } 60% { transform: translateX(4px) rotate(6deg); } 85% { transform: translateX(-2px); } }
+@keyframes mi-tada { 0%, 100% { transform: scale(1) rotate(0); } 15% { transform: scale(0.9) rotate(-4deg); } 30%, 50% { transform: scale(1.2) rotate(6deg); } 40%, 60% { transform: scale(1.2) rotate(-6deg); } }
+@keyframes mi-beat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.3); } 45% { transform: scale(1); } 65% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .site-header.chrome-px .site-menu .sketch-nav-ico { animation: none !important; } }
+html[data-motion="off"] .site-header.chrome-px .site-menu .sketch-nav-ico { animation: none !important; }

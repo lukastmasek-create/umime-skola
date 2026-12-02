@@ -38,7 +38,7 @@ export const GROUP_SVG_ICON: Record<string, SketchIconKind> = {
 };
 
 function GroupIcon({ id, size }: { id: string; size: number }) {
-  const className = "nav-ico sketch-nav-ico shrink-0";
+  const className = `nav-ico sketch-nav-ico nav-ico-${id} shrink-0`;
   if (id === "settings") return <Settings size={size} className={className} aria-hidden="true" />;
   const kind = GROUP_SVG_ICON[id];
   if (!kind) return null;
