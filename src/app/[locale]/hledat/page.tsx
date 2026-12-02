@@ -93,6 +93,7 @@ export default async function SiteSearchPage({ params, searchParams }: {
               ["stale-hry", t.games[locale]],
             ] as const).map(([path, label]) => (
               <li key={path} data-search-kind={path}>
+                <span className="home-frame-shadow home-main-frame" aria-hidden="true" />
                 <Link href={`${prefix}/${path}`} className="site-search-shortcut home-main-frame" prefetch={false}>
                   <strong>{label}</strong>
                 </Link>
