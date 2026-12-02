@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return found ? { title: found.topic.title, description: found.topic.intro } : {};
 }
 
-function BlockView({ block, labels, live }: { block: Block; labels: { examples: string; tip: string }; live: InteractiveLabels }) {
+function BlockView({ block, labels, live, headingId }: { block: Block; headingId: string; labels: { examples: string; tip: string }; live: InteractiveLabels }) {
   switch (block.type) {
     case "quiz":
       return <QuizBlock question={block.question} options={block.options} answer={block.answer} why={block.why} labels={live} />;
@@ -37,7 +37,12 @@ function BlockView({ block, labels, live }: { block: Block; labels: { examples: 
     }
     case "table":
       return (
-        <div className="overflow-x-auto rounded-xl border-2 border-[var(--edge)]">
+        <div
+          role="group"
+          aria-labelledby={headingId}
+          tabIndex={0}
+          className="overflow-x-auto rounded-xl border-2 border-[var(--edge)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        >
           <table className="w-full min-w-[20rem] border-collapse text-left text-sm">
             <thead className="bg-[var(--brand-50)] text-[var(--brand-700)]">
               <tr>
@@ -142,7 +147,7 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
             </h2>
             <div className="flex flex-col gap-4">
               {section.blocks.map((block, j) => (
-                <BlockView key={j} block={block} labels={t} live={t.interactive} />
+                <BlockView key={j} block={block} labels={t} live={t.interactive} headingId={`sekce-${i + 1}`} />
               ))}
             </div>
           </section>
