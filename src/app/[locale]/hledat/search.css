@@ -17,44 +17,21 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   gap: 12px;
   padding: clamp(14px, 3vw, 24px);
 }
-/* The wrapper takes its shadow from the clipped faces and keeps focus outlines visible. */
-.site-search-control {
-  --search-depth: 5px;
-  position: relative;
-  display: grid;
-  min-width: 0;
-  max-width: 100%;
-  filter: drop-shadow(0 var(--search-depth) #071226);
-}
-.site-search-control:has(:focus-visible) {
-  outline: 2px solid var(--home-cream);
-  outline-offset: 3px;
-}
-.site-search .site-search-field {
-  --frame-edge: #8a9ab1;
-  --frame-fill: var(--home-panel-deep);
-  display: grid;
-}
 .site-search-form input {
+  position: relative;
   min-width: 0;
-  width: 100%;
-  min-height: 56px;
-  padding: 10px 16px;
-  border: 0;
-  background: transparent;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #8a9ab1;
+  border-radius: 8px;
+  background: var(--home-panel-deep);
   color: var(--home-cream);
   color-scheme: dark;
   font: inherit;
 }
-.site-search .site-search-action.home-hero-action {
-  --frame-edge: var(--action-edge);
-  --frame-fill: linear-gradient(var(--action-top), var(--action-base));
-  min-height: 56px;
-  box-shadow: none;
-  translate: none;
-}
-.site-search :is(.site-search-action, .site-search-field, .site-search-card):focus-within {
-  --frame-edge: var(--home-cream);
+.site-search-form input:focus-visible {
+  outline: 2px solid var(--home-cream);
+  outline-offset: -3px;
 }
 .site-search .site-search-form .home-hero-motes { z-index: 0; }
 .site-search-section, .site-search .site-search-notice { margin-top: 24px; }
@@ -72,6 +49,9 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
 .site-search-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .site-search-grid > li {
   --game-delay: 80ms;
+  display: grid;
+  min-width: 0;
+  filter: drop-shadow(0 4px #071226);
 }
 .site-search-grid > li:first-child { --game-delay: 20ms; }
 .site-search-grid > li:nth-child(2) { --game-delay: 50ms; }
@@ -81,9 +61,10 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
 .site-search .site-search-card {
   --frame-edge: var(--search-accent, var(--home-line));
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
   padding: 14px 16px;
-  text-align: center;
   min-height: 56px;
   color: var(--home-cream);
   font-size: 1rem;
@@ -95,6 +76,19 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   color: var(--home-muted);
   font-size: .9375rem;
 }
+.site-search-arrow {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  background: var(--home-panel-deep);
+  color: var(--search-accent, var(--home-gold));
+}
+.site-search-grid > li:has(.site-search-card:focus-visible) {
+  outline: 2px solid var(--home-cream);
+  outline-offset: 3px;
+}
 .site-search .site-search-card:is(:hover, :focus-visible) { --frame-edge: var(--home-cream); }
 .site-search .site-search-notice {
   display: grid;
@@ -102,35 +96,18 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   gap: 12px;
   padding: 16px 18px;
 }
+.site-search-notice .home-hero-action { gap: .5em; }
 @media (max-width: 639px) {
   .site-search .site-search-form, .site-search-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) .site-search-control {
-    transition: filter 180ms var(--motion-ease);
-  }
-  html:not([data-motion="off"]) .site-search-control > :is(.site-search-action, .site-search-card) {
-    transition: translate 180ms var(--motion-ease);
-  }
-  html:not([data-motion="off"]) .site-search-control:has(> :is(.site-search-action, .site-search-card):focus-visible) {
-    --search-depth: 8px;
-  }
-  html:not([data-motion="off"]) .site-search-control > :is(.site-search-action, .site-search-card):focus-visible {
-    translate: 0 -3px;
-  }
+  html:not([data-motion="off"]) .site-search-card,
+  html:not([data-motion="off"]) .site-search-arrow { transition: translate 150ms steps(3, end); }
+  html:not([data-motion="off"]) .site-search-card:focus-visible { translate: 0 -2px; }
+  html:not([data-motion="off"]) .site-search-card:focus-visible .site-search-arrow { translate: 3px 0; }
   @media (hover: hover) and (pointer: fine) {
-    html:not([data-motion="off"]) .site-search-control:hover:has(> :is(.site-search-action, .site-search-card)) {
-      --search-depth: 8px;
-    }
-    html:not([data-motion="off"]) .site-search-control:hover > :is(.site-search-action, .site-search-card) {
-      translate: 0 -3px;
-    }
+    html:not([data-motion="off"]) .site-search-card:hover { translate: 0 -3px; }
+    html:not([data-motion="off"]) .site-search-card:hover .site-search-arrow { translate: 3px 0; }
   }
-  html:not([data-motion="off"]) .site-search-control:has(> :is(.site-search-action, .site-search-card):active) {
-    --search-depth: 2px;
-  }
-  html:not([data-motion="off"]) .site-search-control > :is(.site-search-action, .site-search-card):active {
-    translate: 0 3px;
-    transition-duration: 80ms;
-  }
+  html:not([data-motion="off"]) .site-search-card:active { translate: 0 2px; }
 }

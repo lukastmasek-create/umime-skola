@@ -74,16 +74,8 @@ export default async function SiteSearchPage({ params, searchParams }: {
         <div className="home-hero-motes" aria-hidden="true">
           {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
         </div>
-        <div className="site-search-control">
-          <div className="site-search-field home-main-frame">
-            <input name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} />
-          </div>
-        </div>
-        <div className="site-search-control">
-          <button className="site-search-action home-main-frame home-hero-action home-hero-action--gold" type="submit">
-            <span>{t.submit[locale]}</span>
-          </button>
-        </div>
+        <input name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} />
+        <button className="home-hero-action home-hero-action--gold" type="submit"><span>{t.submit[locale]}</span></button>
       </form>
       {!needle && (
         <nav className="site-search-section" aria-labelledby="search-browse-title">
@@ -94,9 +86,10 @@ export default async function SiteSearchPage({ params, searchParams }: {
               ["materialy", t.materials[locale]],
               ["stale-hry", t.games[locale]],
             ] as const).map(([path, label]) => (
-              <li key={path} data-search-kind={path} className="site-search-control">
+              <li key={path} data-search-kind={path}>
                 <Link href={`${prefix}/${path}`} className="site-search-card home-main-frame" prefetch={false}>
                   <strong>{label}</strong>
+                  <span className="site-search-arrow" aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
@@ -107,11 +100,9 @@ export default async function SiteSearchPage({ params, searchParams }: {
       {needle && sections.every(section => section.items.length === 0) && (
         <div className="site-search-notice home-main-frame">
           {foundCourses !== null && <p>{t.empty[locale]}</p>}
-          <div className="site-search-control">
-            <Link href={`${prefix}/kurzy`} className="site-search-action home-main-frame home-hero-action home-hero-action--violet">
-              <span>{t.browseCourses[locale]}</span>
-            </Link>
-          </div>
+          <Link href={`${prefix}/kurzy`} className="home-hero-action home-hero-action--violet">
+            <span>{t.browseCourses[locale]}</span> <span aria-hidden="true">→</span>
+          </Link>
         </div>
       )}
       {sections.filter(section => section.items.length).map(section => (
@@ -119,12 +110,13 @@ export default async function SiteSearchPage({ params, searchParams }: {
           <h2>{section.label}</h2>
           <ul className="site-search-grid">
             {section.items.map(item => (
-              <li key={item.href} className="site-search-control">
+              <li key={item.href}>
                 <Link href={item.href} className="site-search-card home-main-frame" prefetch={false}>
                   <span>
                     <strong>{item.title}</strong>
                     {item.description && <span className="site-search-description line-clamp-2">{item.description}</span>}
                   </span>
+                  <span className="site-search-arrow" aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
