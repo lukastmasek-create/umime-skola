@@ -3,6 +3,7 @@ import { tr8 } from "@/i18n/config";
 export const siteSearch = {
   title: tr8("Hledat na webu", "Search the site", "Website durchsuchen", "Поиск по сайту", "Пошук на сайті", "サイト内検索", "Buscar en el sitio", "Rechercher sur le site"),
   submit: tr8("Hledat", "Search", "Suchen", "Найти", "Шукати", "検索", "Buscar", "Rechercher"),
+  browseCategories: tr8("Procházet podle kategorií", "Browse by category", "Nach Kategorie stöbern", "Смотреть по категориям", "Переглянути за категоріями", "カテゴリから探す", "Explorar por categoría", "Parcourir par catégorie"),
   courses: tr8("Kurzy", "Courses", "Kurse", "Курсы", "Курси", "コース", "Cursos", "Cours"),
   materials: tr8("Materiály", "Materials", "Materialien", "Материалы", "Матеріали", "教材", "Materiales", "Ressources"),
   games: tr8("Hry", "Games", "Spiele", "Игры", "Ігри", "ゲーム", "Juegos", "Jeux"),
