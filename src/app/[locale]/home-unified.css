@@ -33,6 +33,29 @@
   clip-path: var(--home-cut);
   background: var(--frame-fill, linear-gradient(145deg, #102940f5, #0c2036f5));
 }
+/* Auth accent is a separate three-pixel ring, clipped by the same outer
+   steps as the regular frame. The cutout follows those steps on the inside. */
+.auth-stage .auth-card.home-main-frame { background: var(--home-line); }
+.auth-stage .auth-card.home-main-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--frame-edge, var(--home-line));
+  clip-path: polygon(evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    15px 3px, calc(100% - 15px) 3px,
+    calc(100% - 15px) 9px, calc(100% - 9px) 9px,
+    calc(100% - 9px) 15px, calc(100% - 3px) 15px,
+    calc(100% - 3px) calc(100% - 15px), calc(100% - 9px) calc(100% - 15px),
+    calc(100% - 9px) calc(100% - 9px), calc(100% - 15px) calc(100% - 9px),
+    calc(100% - 15px) calc(100% - 3px), 15px calc(100% - 3px),
+    15px calc(100% - 9px), 9px calc(100% - 9px),
+    9px calc(100% - 15px), 3px calc(100% - 15px),
+    3px 15px, 9px 15px, 9px 9px, 15px 9px, 15px 3px
+  );
+}
 .home-px .home-hero-layout { padding: clamp(32px, 5vw, 72px) 24px 32px; }
 .home-px .home-hero-copy {
   width: min(100%, 56rem);
