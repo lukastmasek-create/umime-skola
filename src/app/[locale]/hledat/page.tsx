@@ -70,6 +70,24 @@ export default async function SiteSearchPage({ params, searchParams }: {
         <input name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} className="min-h-11 min-w-0 flex-1 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-3" />
         <button className="btn-bouncy btn-primary btn-lg" type="submit">{t.submit[locale]}</button>
       </form>
+      {!needle && (
+        <nav className="mt-6" aria-labelledby="search-browse-title">
+          <h2 id="search-browse-title" className="mb-3 text-lg font-bold">{t.browseCategories[locale]}</h2>
+          <ul className="flex flex-wrap gap-2">
+            {([
+              ["kurzy", t.courses[locale]],
+              ["materialy", t.materials[locale]],
+              ["stale-hry", t.games[locale]],
+            ] as const).map(([path, label]) => (
+              <li key={path} className="max-w-full">
+                <Link href={`${prefix}/${path}`} className="btn-bouncy btn-secondary min-h-11 max-w-full whitespace-normal text-left" prefetch={false}>
+                  {label} <span aria-hidden>→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {foundCourses === null && <p className="mt-4" role="status">{t.unavailable[locale]}</p>}
       {needle && sections.every(section => section.items.length === 0) && (
         <div className="mt-5 grid justify-items-start gap-3">
