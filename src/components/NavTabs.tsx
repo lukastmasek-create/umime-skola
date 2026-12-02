@@ -293,12 +293,12 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
           aria-label={t.menu}
           className="site-menu absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b-2 border-[var(--edge)] bg-[var(--surface)] px-4 pb-5 pt-4"
         >
-          <div className="mx-auto grid max-w-6xl items-start gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="menu-cards mx-auto flex max-w-[84rem] flex-wrap items-start justify-center gap-3">
             {visibleGroups.map((group) => {
               const expanded = openKey === group.key;
               const active = group.items.some((tab) => isActiveTab(pathname, tab));
               return (
-                <div key={group.key} className={PRIMARY_GROUPS.has(group.key) ? "header-primary-group" : undefined}>
+                <div key={group.key} className={`menu-card w-full sm:w-[calc(50%-0.375rem)] lg:w-[17rem] ${PRIMARY_GROUPS.has(group.key) ? "header-primary-group" : ""}`}>
                   <button
                     type="button"
                     aria-expanded={expanded}

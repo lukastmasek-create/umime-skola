@@ -132,3 +132,6 @@ Cursor effects (2026-12-01). The user removed the cursor-following glow and card
 
 ### Pixel-arcade lobby cards (2026-12-01)
 User asked for more pixel-art, wider, deeper lobby cards. `home-unified.css` (end of file) widens `.home-games` to near full width, uses 8px stepped cuts, bevelled inner edge, scanline-tinted art, Pixelify titles, hard offset drop shadows and stepped hover lift/sheen/zoom. Reduced-motion and `data-motion="off"` disable movement.
+
+### Header buttons and menu popup (2026-12-02)
+From `xl` (1280px) Přihlásit, Registrovat and Menu are equal 9.5rem × 44px raised buttons (`chrome-pixel.css`); below that they share 44px height. The Menu popup lays its group cards out as a centered flex row (`.menu-cards`): 17rem cards from `lg`, two per row from `sm`, one below; at 1200px+ the four non-primary groups sit on one row. Its background is the tiled pixel-art coding scene `public/brand/menu-code-bg.svg` (code lines, braces, cursor blocks) under a navy shade.

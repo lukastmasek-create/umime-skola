@@ -166,7 +166,28 @@
   border-bottom: 0 !important; background: #111a3b !important;
   box-shadow: 0 3px 0 0 var(--cp-edge), 0 14px 30px rgba(0, 0, 0, 0.45) !important;
 }
+.site-header.chrome-px .site-menu {
+  /* coding pixel art: syntax-colored code lines, braces and cursor blocks, tiled */
+  background-image: linear-gradient(rgba(15, 23, 56, 0.35), rgba(15, 23, 56, 0.55)), url("/brand/menu-code-bg.svg") !important;
+  background-size: auto, 640px 320px !important;
+  background-repeat: no-repeat, repeat !important;
+  image-rendering: pixelated;
+}
 .site-header.chrome-px .site-menu .nav-group { text-shadow: 2px 2px 0 #000; }
+
+/* Přihlásit, Registrovat and Menu share one size */
+.site-header.chrome-px :is(a[href$="/prihlaseni"], a[href$="/registrace"], button[aria-controls="mobile-menu"]) {
+  box-sizing: border-box; height: 44px; min-height: 44px; padding-block: 0; white-space: nowrap;
+  align-items: center; justify-content: center;
+}
+.site-header.chrome-px a[href$="/prihlaseni"] {
+  border: 0 !important; margin: 3px; background: var(--cp-panel-2); color: #fff; box-shadow: var(--cp-ctl);
+}
+@media (min-width: 1280px) {
+  .site-header.chrome-px :is(a[href$="/prihlaseni"], a[href$="/registrace"], button[aria-controls="mobile-menu"]) {
+    width: 9.5rem; padding-inline: 0.75rem;
+  }
+}
 .site-header.chrome-px .site-menu > div > div > button {
   border: 0 !important; border-radius: 14px !important; background: var(--cp-panel-2) !important; box-shadow: var(--cp-ctl) !important; margin: 3px;
 }
