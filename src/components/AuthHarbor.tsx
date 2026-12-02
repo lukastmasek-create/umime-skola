@@ -35,7 +35,7 @@ const COPY: Record<Locale, Copy> = {
   fr: { skip: "Passer", noAccount: "Pas encore de compte ?", register: "Inscris-toi", haveAccount: "Déjà un compte ?", login: "Connecte-toi" },
 };
 
-export function HarborBackdrop({ scene, children }: { scene: HarborScene; children: ReactNode }) {
+export function HarborBackdrop({ scene, goTo, children }: { scene: HarborScene; goTo?: string | null; children: ReactNode }) {
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
   const fxRef = useRef<HTMLDivElement>(null);
@@ -74,6 +74,11 @@ export function HarborBackdrop({ scene, children }: { scene: HarborScene; childr
     timerRef.current = window.setTimeout(arrive, MAX_WAIT_MS);
     v.play().catch(() => arrive());
   }, [arrive]);
+
+  // Stránka může cestu spustit sama (po úspěšné registraci), nejen kliknutím na odkaz.
+  useEffect(() => {
+    if (goTo) travel(goTo);
+  }, [goTo, travel]);
 
   const skip = useCallback(() => {
     const v = videoRef.current;

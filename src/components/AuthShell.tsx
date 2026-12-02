@@ -10,7 +10,7 @@ import { HarborBackdrop, type HarborScene } from "@/components/AuthHarbor";
 
 export type AuthMood = "idle" | "joy" | "oops";
 
-export function AuthShell({ mood, greeting, aside, scene, children }: { mood: AuthMood; greeting: string; aside?: ReactNode; scene: HarborScene; children: ReactNode }) {
+export function AuthShell({ mood, greeting, aside, scene, goTo, children }: { mood: AuthMood; greeting: string; aside?: ReactNode; scene: HarborScene; goTo?: string | null; children: ReactNode }) {
   const [look, setLook] = useState(0);
   useEffect(() => {
     const id = window.setTimeout(() => setLook(getHeroLook()), 0);
@@ -19,7 +19,7 @@ export function AuthShell({ mood, greeting, aside, scene, children }: { mood: Au
   const sprite = heroSpriteUrl(mood === "joy" ? "radost" : "stoji", look);
   return (
     <div className="gradient-hero auth-stage harbor-stage relative flex min-h-[calc(100vh-140px)] items-center justify-center overflow-hidden px-4 py-10 sm:px-6 sm:py-16">
-    <HarborBackdrop scene={scene}>
+    <HarborBackdrop scene={scene} goTo={goTo}>
       <div className="relative z-10 flex w-full max-w-3xl flex-col items-center gap-4 md:flex-row md:items-end md:gap-8">
         <div className="flex shrink-0 flex-col items-center md:w-64">
           <p className="auth-bubble relative mb-2 max-w-[16rem] rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] px-4 py-2 text-center text-sm font-bold shadow-[0_4px_0_var(--shadow-ink)]">{greeting}</p>
