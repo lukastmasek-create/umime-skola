@@ -68,13 +68,16 @@ export default async function CategoryPage({
   const gradeNumber = typeof trida === "string" ? Number(trida) : NaN;
   const selectedGrade = availableGrades.includes(gradeNumber) ? gradeNumber : undefined;
 
+  const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
+
   // Po výběru předmětu se stránka posune rovnou na seznam kurzů (kotva), jinak je pod velkou mapou ostrovů.
   const COURSES_ANCHOR = "vyber-kurzu";
   const filterHref = (subjectSlug?: string, grade?: number) => {
-    const query = new URLSearchParams();
-    if (subjectSlug) query.set("predmet", subjectSlug);
-    if (grade) query.set("trida", String(grade));
-    const qs = query.toString();
+    const params = new URLSearchParams();
+    if (subjectSlug) params.set("predmet", subjectSlug);
+    if (grade) params.set("trida", String(grade));
+    if (query) params.set("q", query);
+    const qs = params.toString();
     return `/${locale}/kurzy/${category.slug}${qs ? `?${qs}` : ""}${subjectSlug ? `#${COURSES_ANCHOR}` : ""}`;
   };
 
@@ -110,7 +113,6 @@ export default async function CategoryPage({
   }
 
   // Hledání mezi právě zobrazenými kurzy (po filtru předmětu a třídy).
-  const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
   if (query) courses = courses.filter(courseQueryFilter(query));
 
   // Seskupení: předmět -> kategorie (obor) -> kurzy. V přehledu (bez předmětu a hledání) jen ukázka.
