@@ -333,8 +333,8 @@ function AccountPanel({
               disabled={busy}
               onClick={() => onSave({ title: x.id })}
               aria-pressed={selected}
-              className={`pill border-2 px-2.5 py-0.5 text-xs font-bold hover:bg-[var(--surface-muted)] ${
-                selected ? "border-[var(--edge)] bg-[var(--accent-500)] text-white" : "border-[var(--edge)] bg-[var(--surface)]"
+              className={`pill border-2 border-[var(--edge)] px-2.5 py-0.5 text-xs font-bold ${
+                selected ? "bg-[var(--accent-500)] text-[#16132b]" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
               }`}
             >
               {x.names[locale]}
