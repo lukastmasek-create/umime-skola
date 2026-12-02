@@ -1,5 +1,5 @@
 "use client";
-import { readNext } from "@/lib/auth-next";
+import { AUTH_ROLES as ROLES, parseAuthRole, readNext, type AuthEntryQuery } from "@/lib/auth-next";
 
 import { useState, use } from "react";
 import { signIn } from "next-auth/react";
@@ -30,7 +30,6 @@ const FORM_TEXT: Record<Locale, LoginCopy> = {
   es: { badEmail: "Introduce un correo electrónico válido", showPass: "Mostrar contraseña", hidePass: "Ocultar contraseña", done: "Sesión iniciada", who: "Quién inicia sesión", roles: ["Estudiante", "Profesor", "Padre o madre"] },
   fr: { badEmail: "Saisis une adresse e-mail valide", showPass: "Afficher le mot de passe", hidePass: "Masquer le mot de passe", done: "Connexion réussie", who: "Qui se connecte", roles: ["Élève", "Enseignant", "Parent"] },
 };
-const ROLES = ["student", "teacher", "parent"] as const;
 // Kam se po přihlášení jde, když nepřišel odkaz s cílem: podle zvolené role.
 const ROLE_HOME = { student: "kurzy", teacher: "tymy", parent: "nastaveni" } as const;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,10 +40,13 @@ const labelCls =
 
 export default function PrihlaseniPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<AuthEntryQuery>;
 }) {
   const { locale } = use(params);
+  const entry = use(searchParams);
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
 
@@ -56,7 +58,7 @@ export default function PrihlaseniPage({
   const [showPass, setShowPass] = useState(false);
   const [emailTouched, setEmailTouched] = useState(false);
   const [done, setDone] = useState(false);
-  const [role, setRole] = useState<(typeof ROLES)[number]>("student");
+  const [role, setRole] = useState<(typeof ROLES)[number]>(() => parseAuthRole(entry.role) ?? "student");
   const f = FORM_TEXT[locale as Locale];
   const emailBad = emailTouched && email.length > 0 && !EMAIL_RE.test(email);
 
@@ -150,7 +152,7 @@ export default function PrihlaseniPage({
           <span>{done ? `✓ ${f.done}` : loading ? dict.auth.login.submitting : dict.auth.login.submit}</span>
         </button>
       </form>
-      <HarborSwitch locale={locale as Locale} to="register" />
+      <HarborSwitch locale={locale as Locale} to="register" entry={entry} />
     </AuthShell>
   );
 }
