@@ -172,24 +172,34 @@
 
 .hostActions {
   display: grid;
-  gap: .125rem;
+  gap: .5rem;
   margin-top: auto;
 }
 
 .setsLink {
   display: flex;
+  justify-self: center;
   min-height: 44px;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: .375rem;
-  padding: .375rem;
+  padding: .375rem .875rem;
+  border: 1px solid #536086;
+  border-radius: 6px;
+  background: #0b1124;
+  box-shadow: 0 2px #080c18;
   color: var(--live-muted);
-  font-size: .9rem;
+  font-size: .8125rem;
   font-weight: 800;
   text-align: center;
   overflow-wrap: anywhere;
 }
-.setsLink:is(:hover, :focus-visible) { text-decoration: underline; }
+.setsLink svg { flex: none; }
+.setsLink:is(:hover, :focus-visible) {
+  border-color: #9e8bc9;
+  background: #19233d;
+}
 
 .modes {
   padding-block: .4rem clamp(3rem, 7vw, 5rem);
