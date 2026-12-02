@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Settings } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { motionTokens, popupMotion } from "@/lib/motion";
 import { useMotionPreference } from "./useMotionPreference";
@@ -37,9 +38,11 @@ export const GROUP_SVG_ICON: Record<string, SketchIconKind> = {
 };
 
 function GroupIcon({ id, size }: { id: string; size: number }) {
+  const className = "nav-ico sketch-nav-ico shrink-0";
+  if (id === "settings") return <Settings size={size} className={className} aria-hidden="true" />;
   const kind = GROUP_SVG_ICON[id];
   if (!kind) return null;
-  return <SketchIcon kind={kind} size={size} className="nav-ico sketch-nav-ico shrink-0" />;
+  return <SketchIcon kind={kind} size={size} className={className} />;
 }
 
 // Na širokých obrazovkách zůstávají v liště jen tyto skupiny, ostatní jsou v tlačítku Menu.
@@ -264,7 +267,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
   }
 
   const itemClass = (active: boolean) =>
-    `flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 text-sm font-bold ${
+    `flex items-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold ${
       active ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-[var(--border-soft)] bg-[var(--surface-muted)]"
     }`;
 
@@ -304,15 +307,15 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                     aria-expanded={expanded}
                     aria-controls={`menu-group-${group.key}`}
                     onClick={() => setOpenKey(expanded ? null : group.key)}
-                    className={`flex w-full items-center justify-between gap-2 rounded-xl border-2 px-3 py-3 text-left text-sm font-bold ${
+                    className={`flex w-full items-center justify-between gap-3 rounded-xl border-2 px-4 py-4 text-sm font-bold ${
                       active ? "border-[var(--edge)] bg-[var(--accent-yellow)] text-[#16132b]" : "border-[var(--edge)] bg-[var(--surface)]"
                     }`}
                   >
-                    <span className="nav-group flex items-center gap-2">
+                    <span className="nav-group flex min-w-0 items-center gap-3 text-start">
                       <GroupIcon id={group.key} size={28} />
                       {group.label}
                     </span>
-                    <span aria-hidden><SketchIcon kind={expanded ? "chevronUp" : "chevron"} size={16} /></span>
+                    <span aria-hidden className="shrink-0"><SketchIcon kind={expanded ? "chevronUp" : "chevron"} size={16} /></span>
                   </button>
                   <AnimatePresence initial={false}>
                   {expanded && (
