@@ -79,12 +79,12 @@
   --card-accent: #bc9aff;
   --primary-ink: #1c1232;
 }
-.panel .cardFace {
+.panel .steppedFace {
   --frame-edge: var(--card-accent);
   gap: .875rem;
   padding: clamp(1rem, 3vw, 1.625rem);
 }
-.panel .cardFace::before {
+.panel .steppedFace::before {
   background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 24%, #172440), #111b35 62%);
 }
 .panelHeading {
@@ -250,7 +250,7 @@
   clip-path: var(--panel-cut);
   background: #050d1c;
 }
-.cardFace {
+.steppedFace {
   --frame-edge: color-mix(in srgb, var(--card-accent) 82%, #172643);
   position: relative;
   isolation: isolate;
@@ -260,7 +260,7 @@
   clip-path: var(--panel-cut);
   background: var(--frame-edge);
 }
-.cardFace::before {
+.steppedFace::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -335,21 +335,21 @@
   text-align: center;
 }
 .modeAction span { flex: none; }
-:is(.modeLink:focus-visible, .panel:has(:focus-visible)) .cardFace { --frame-edge: #fff3da; }
+:is(.modeLink:focus-visible, .panel:has(:focus-visible)) .steppedFace { --frame-edge: #fff3da; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(:root:not([data-motion="off"])) .cardFace { transition: translate 160ms steps(4, end); }
+  :global(:root:not([data-motion="off"])) .steppedFace { transition: translate 160ms steps(4, end); }
   :global(:root:not([data-motion="off"])) :is(.modeEmblem, .panelIcon svg, .modeAction span, .primary svg) {
     transition: transform 230ms var(--ui-ease);
   }
-  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible, .panel:has(:focus-visible)) .cardFace {
+  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible, .panel:has(:focus-visible)) .steppedFace {
     translate: 0 -5px;
   }
   :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible .modeAction span, .primary:focus-visible svg) {
     transform: translateX(3px);
   }
   @media (hover: hover) and (pointer: fine) {
-    :global(:root:not([data-motion="off"])) :is(.modeLink:hover, .panel:hover) .cardFace { translate: 0 -5px; }
+    :global(:root:not([data-motion="off"])) :is(.modeLink:hover, .panel:hover) .steppedFace { translate: 0 -5px; }
       :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeEmblem, .panel:hover .panelIcon svg) {
       transform: translateY(-3px) rotate(-5deg) scale(1.06);
     }
@@ -361,7 +361,7 @@
       transition: translate 520ms steps(8, end);
     }
   }
-  :global(:root:not([data-motion="off"])) :is(.modeLink:active, .panel:has(.primary:not(:disabled):active)) .cardFace {
+  :global(:root:not([data-motion="off"])) :is(.modeLink:active, .panel:has(.primary:not(:disabled):active)) .steppedFace {
     translate: 0 3px;
   }
 }

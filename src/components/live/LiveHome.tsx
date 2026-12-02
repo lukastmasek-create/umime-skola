@@ -49,7 +49,7 @@ export function LiveHome({ locale }: { locale: Locale }) {
 
           <div className={styles.actions}>
             <div className={styles.panel}>
-              <form onSubmit={submit} aria-labelledby="join-title" className={styles.cardFace}>
+              <form onSubmit={submit} aria-labelledby="join-title" className={styles.steppedFace}>
                 <div className={styles.panelHeading}>
                   <span className={styles.panelIcon} aria-hidden="true"><KeyRound size={25} /></span>
                   <div>
@@ -79,7 +79,7 @@ export function LiveHome({ locale }: { locale: Locale }) {
             </div>
 
             <div className={`${styles.panel} ${styles.host}`}>
-              <section aria-labelledby="host-title" className={styles.cardFace}>
+              <section aria-labelledby="host-title" className={styles.steppedFace}>
                 <div className={styles.panelHeading}>
                   <span className={styles.panelIcon} aria-hidden="true"><Play size={25} /></span>
                   <div>
@@ -116,7 +116,7 @@ export function LiveHome({ locale }: { locale: Locale }) {
                 aria-labelledby={`mode-${mode}-title`}
                 aria-describedby={`mode-${mode}-description`}
               >
-                <div className={styles.cardFace}>
+                <div className={styles.steppedFace}>
                   <div className={styles.modeArt} aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img className={styles.modeEmblem} src={`/arena/emblem-${mode.toLowerCase()}.webp`} alt="" width={80} height={80} loading="lazy" decoding="async" />
