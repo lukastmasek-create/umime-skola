@@ -1,5 +1,5 @@
-/* Active forest homepage. Shared dashboard palette; scope every surface to this route. */
-.space-page.home-px {
+/* The forest homepage and auth cards share the same palette and stepped frames. */
+:is(.space-page.home-px, .auth-stage) {
   --home-panel: #102940;
   --home-panel-deep: #0c2036;
   --home-line: #536a8c;
@@ -8,13 +8,15 @@
   --home-muted: #b4c0d6;
   --home-gold: #ffc933;
   --home-cut: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
+}
+.space-page.home-px {
   color: var(--home-text);
   font-family: var(--font-body), system-ui, sans-serif;
   padding-block: 16px 48px;
 }
 .home-px *, .home-px *::before, .home-px *::after { box-sizing: border-box; }
 /* Two clipped layers draw a real stepped border instead of rounding a rectangular outline. */
-.space-page.home-px .home-main-frame {
+:is(.space-page.home-px, .auth-stage) .home-main-frame {
   position: relative;
   isolation: isolate;
   clip-path: var(--home-cut);
@@ -22,7 +24,7 @@
   border-radius: 0 !important;
   background: var(--frame-edge, var(--home-line));
 }
-.space-page.home-px .home-main-frame::before {
+:is(.space-page.home-px, .auth-stage) .home-main-frame::before {
   content: "";
   position: absolute;
   inset: 2px;
@@ -50,12 +52,14 @@
 .space-page.home-px .gradient-hero .home-hero-title .neon-hl { color: #ffd86b; }
 .home-px .home-hero-lead { color: var(--home-text); max-width: 38rem; }
 .home-px .home-hero-actions { width: min(100%, 40rem); gap: 16px; }
-.home-px .home-hero-action { border-radius: 8px; min-height: 60px; }
+:is(.home-px, .auth-stage) .home-hero-action { border-radius: 8px; min-height: 60px; }
 .home-px .home-hero-note { color: var(--home-text); font-size: 1rem; }
 /* Personal hub: a bright sky-blue accent, distinct from the gold and violet primary actions. */
 .space-page.home-px .home-dashboard-entry {
   max-width: 56rem;
   margin-top: 20px;
+}
+:is(.space-page.home-px .home-dashboard-entry, .auth-stage .auth-card) {
   --frame-edge: linear-gradient(110deg, #a5e5ff, #548fc3 55%, #a98bff);
   --frame-fill: radial-gradient(ellipse at 0% 50%, #28618a88, transparent 65%), linear-gradient(115deg, #163650, #132943 65%, #292b50);
   transition: translate .18s steps(3, end);
@@ -96,10 +100,10 @@
   transform: rotate(45deg);
   transition: translate .18s steps(3, end);
 }
-.space-page.home-px .home-dashboard-entry:focus-within { --frame-edge: #d3f2ff; }
+:is(.space-page.home-px .home-dashboard-entry, .auth-stage .auth-card):focus-within { --frame-edge: #d3f2ff; }
 .space-page.home-px .home-dashboard-entry-link:focus-visible { outline: 3px solid #fff2d4; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  .space-page.home-px .home-dashboard-entry:hover { --frame-edge: #bcecff; translate: 0 -2px; }
+  :is(.space-page.home-px .home-dashboard-entry, .auth-stage .auth-card):hover { --frame-edge: #bcecff; translate: 0 -2px; }
   .space-page.home-px .home-dashboard-entry:hover .home-dashboard-entry-icon { transform: translateY(-2px); }
   .space-page.home-px .home-dashboard-entry-link:hover { background: linear-gradient(#e0f6ff, #98d9ff); border-color: #e0f6ff; translate: 0 -2px; box-shadow: inset 0 2px #ffffff99, 0 6px #24577d; }
   .space-page.home-px .home-dashboard-entry-link:hover::after { translate: 3px 0; }
@@ -109,10 +113,12 @@
   .space-page.home-px .home-dashboard-entry { grid-template-columns: 56px minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .auth-stage .auth-card,
   .space-page.home-px :is(.home-dashboard-entry, .home-dashboard-entry-icon, .home-dashboard-entry-link),
   .space-page.home-px .home-dashboard-entry-link::after { transition: none; translate: none !important; }
   .space-page.home-px .home-dashboard-entry-icon { transform: none !important; }
 }
+html[data-motion="off"] .auth-stage .auth-card,
 html[data-motion="off"] .space-page.home-px :is(.home-dashboard-entry, .home-dashboard-entry-icon, .home-dashboard-entry-link),
 html[data-motion="off"] .space-page.home-px .home-dashboard-entry-link::after { transition: none; translate: none !important; }
 html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transform: none !important; }
@@ -223,7 +229,7 @@ html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transfo
 @media (max-width: 639px) {
   .home-px .home-hero-layout { padding: 24px 16px; }
   .home-px .home-hero-copy { padding: 28px 20px; gap: 20px; }
-  .home-px .home-hero-action { padding-inline: 16px; }
+  :is(.home-px, .auth-stage) .home-hero-action { padding-inline: 16px; }
   .home-px .home-games { padding-inline: 16px; }
   .home-px .home-games-heading { align-items: start; }
   .home-px .home-games-heading > svg { margin-top: 3px; }
@@ -348,19 +354,21 @@ html[data-motion="off"] .home-px .home-destination-action { transition: none; tr
 .home-px .home-hero-copy :is(.home-hero-badge, .home-hero-lead, .home-hero-note) {
   text-shadow: 0 1px 0 #071426, 0 2px 2px #071426, 0 4px 10px #071426cc;
 }
-.home-px .home-hero-action {
+:is(.home-px, .auth-stage) .home-hero-action {
   box-shadow: inset 0 2px #ffffff66, inset 0 -3px #00000030, 0 5px 0 #071426, 0 12px 14px #071426a6;
 }
 .home-px .home-dashboard-entry-depth {
   width: 100%;
   max-width: 56rem;
   margin-top: 20px;
+}
+:is(.home-px, .auth-stage) .home-dashboard-entry-depth {
   filter: drop-shadow(0 6px 0 #050d1c) drop-shadow(0 16px 12px #050d1cb3);
 }
 .space-page.home-px .home-dashboard-entry-depth > .home-dashboard-entry { margin-top: 0; max-width: none; }
 @media (hover: hover) and (pointer: fine) {
-  .home-px .home-hero-action:hover {
+  :is(.home-px, .auth-stage) .home-hero-action:hover:where(:not(:disabled)) {
     box-shadow: inset 0 2px #ffffff90, inset 0 -3px #00000030, 0 8px 0 #071426, 0 16px 18px #071426b3;
   }
 }
-.home-px .home-hero-action:active { box-shadow: inset 0 3px #00000038, 0 2px 0 #071426, 0 4px 6px #071426a6; }
+:is(.home-px, .auth-stage) .home-hero-action:active:where(:not(:disabled)) { box-shadow: inset 0 3px #00000038, 0 2px 0 #071426, 0 4px 6px #071426a6; }

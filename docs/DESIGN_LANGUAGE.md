@@ -155,3 +155,7 @@ Header (2026-12-02): the `/kurzy` heading is centered and rendered by `component
 After a successful registration whose automatic sign-in fails, the page hands `goTo` to `AuthShell` and the same walk plays before landing on login. A portrait version is requested in `docs/HARBOR_MOBILE_PROMPT.md`.
 
 Stepped corners (2026-12-02): the `/kurzy` cards, their accent edge (`.kc-card` plus inner `.kc-in`) and the back plate use two-step pixel corners via `clip-path` (`--s` step size, 6px outer / 5px inner). Because `clip-path` clips `box-shadow` and `outline`, depth, hover glow and the keyboard focus ring are drawn with `filter: drop-shadow` on `.kc-slot`, which follows the stepped silhouette. The step-number tile and arrow button use the same corners at 3px / 4px steps; their raised bottom edge is a darker band inside the shape, since a box-shadow would be clipped.
+
+## Sign-in and registration
+
+`AuthShell` centers the forms over the harbor stills and shares the forest homepage’s navy palette, stepped frame, card entrance and hover lift, and raised gold action with its hover sheen and press feedback. The harbor video still connects the two routes, and both motion preferences apply to the cards and the transition. Keep the harbor imagery free of the assistant and speech bubble.

@@ -78,7 +78,6 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 .refresh-pro-table th { color: #ffe1a0; }
 .refresh-pro-table [data-selected="true"] { background: #3a3450; }
 .refresh-price { display: inline-block; font-variant-numeric: tabular-nums; animation: refresh-rise var(--ui-panel) var(--ui-ease) both; }
-.world .auth-card { background: var(--surface); box-shadow: 0 5px 0 color-mix(in srgb, var(--edge) 45%, transparent), 0 18px 44px #090c2333; }
 .world .auth-card input:not([type="checkbox"]) { min-height: 44px; }
 .refresh-settings-row h3, .world .auth-card h1 { text-wrap: balance; }
 

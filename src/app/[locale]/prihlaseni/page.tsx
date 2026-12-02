@@ -1,6 +1,5 @@
 "use client";
 import { readNext } from "@/lib/auth-next";
-import { withFallbacks } from "@/i18n/config";
 
 import { useState, use } from "react";
 import { signIn } from "next-auth/react";
@@ -9,21 +8,8 @@ import { notifyAccountChanged } from "@/lib/account-events";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
-import { AuthShell, type AuthMood } from "@/components/AuthShell";
+import { AuthShell } from "@/components/AuthShell";
 import { HarborSwitch } from "@/components/AuthHarbor";
-
-const GREETING: Record<Locale, string> = {
-  ...withFallbacks({
-  cs: "Ahoj! Přihlas se a pokračuj ve hře.",
-  en: "Hi! Log in and keep playing.",
-  de: "Hallo! Melde dich an und spiel weiter.",
-  ru: "Привет! Войди и продолжай играть.",
-  }),
-  uk: "Привіт! Увійди і продовжуй гру.",
-  ja: "こんにちは！ログインしてゲームを続けよう。",
-  es: "¡Hola! Inicia sesión y sigue jugando.",
-  fr: "Salut ! Connecte-toi et continue de jouer.",
-};
 
 // Doplňkové texty formuláře (pole s plovoucími popisky, zobrazení hesla, stav tlačítka).
 type LoginCopy = {
@@ -67,7 +53,6 @@ export default function PrihlaseniPage({
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [mood, setMood] = useState<AuthMood>("idle");
   const [showPass, setShowPass] = useState(false);
   const [emailTouched, setEmailTouched] = useState(false);
   const [done, setDone] = useState(false);
@@ -90,91 +75,82 @@ export default function PrihlaseniPage({
 
     if (result?.error) {
       setError(dict.auth.login.error);
-      setMood("oops");
-      setTimeout(() => setMood("idle"), 900);
       return;
     }
-    setMood("joy");
     setDone(true);
 
     notifyAccountChanged();
-    await new Promise((r) => setTimeout(r, 700)); // maskot se stihne zaradovat
     router.push(readNext(locale) ?? `/${locale}/${ROLE_HOME[role]}`);
     router.refresh();
   }
 
   return (
-    <AuthShell
-      scene="door"
-      mood={mood}
-      greeting={GREETING[locale as Locale]}
-    >
-      <div className="card auth-card w-full p-8">
-        <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          {dict.auth.login.title}
-        </h1>
-        <p className="mb-4 text-sm text-[var(--muted)]">{dict.auth.login.subtitle}</p>
-        <div className="lg-roles mb-5" role="radiogroup" aria-label={f.who} style={{ ["--i" as string]: ROLES.indexOf(role) }}>
-          <span className="lg-thumb" aria-hidden="true" />
-          {ROLES.map((k, i) => (
-            <button key={k} type="button" role="radio" aria-checked={role === k} onClick={() => setRole(k)}>
-              {f.roles[i]}
-            </button>
-          ))}
-        </div>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div className="auth-field" style={{ ["--d" as string]: "70ms" }}>
-            <div className="relative">
-              <input
-                id="login-email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder=" "
-                value={email}
-                aria-invalid={emailBad}
-                aria-describedby={emailBad ? "login-email-msg" : undefined}
-                onChange={(e) => setEmail(e.target.value)}
-                onBlur={() => setEmailTouched(true)}
-                className={inputCls}
-              />
-              <label htmlFor="login-email" className={labelCls}>{dict.auth.login.email}</label>
-            </div>
-            {emailBad && <p id="login-email-msg" className="mt-1 text-xs font-semibold text-[var(--danger)]">{f.badEmail}</p>}
-          </div>
-          <div className="auth-field relative" style={{ ["--d" as string]: "140ms" }}>
-            <input
-              id="login-password"
-              type={showPass ? "text" : "password"}
-              required
-              autoComplete="current-password"
-              placeholder=" "
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className={`${inputCls} pr-11`}
-            />
-            <label htmlFor="login-password" className={labelCls}>{dict.auth.login.password}</label>
-            <button
-              type="button"
-              onClick={() => setShowPass((v) => !v)}
-              aria-pressed={showPass}
-              aria-label={showPass ? f.hidePass : f.showPass}
-              className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-muted)]"
-            >
-              <span aria-hidden>{showPass ? "🙈" : "👁️"}</span>
-            </button>
-          </div>
-          {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
-          <button
-            type="submit"
-            disabled={loading || done}
-            className={`btn-bouncy rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-80 ${done ? "bg-[var(--accent-green)]" : "bg-[var(--brand-500)] hover:bg-[var(--brand-600)]"}`}
-          >
-            {done ? `✓ ${f.done}` : loading ? dict.auth.login.submitting : dict.auth.login.submit}
+    <AuthShell scene="door">
+      <h1 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+        {dict.auth.login.title}
+      </h1>
+      <p className="mb-4 text-sm text-[var(--muted)]">{dict.auth.login.subtitle}</p>
+      <div className="lg-roles mb-5" role="radiogroup" aria-label={f.who} style={{ ["--i" as string]: ROLES.indexOf(role) }}>
+        <span className="lg-thumb" aria-hidden="true" />
+        {ROLES.map((k, i) => (
+          <button key={k} type="button" role="radio" aria-checked={role === k} onClick={() => setRole(k)}>
+            {f.roles[i]}
           </button>
-        </form>
-        <HarborSwitch locale={locale as Locale} to="register" />
+        ))}
       </div>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div>
+          <div className="relative">
+            <input
+              id="login-email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder=" "
+              value={email}
+              aria-invalid={emailBad}
+              aria-describedby={emailBad ? "login-email-msg" : undefined}
+              onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => setEmailTouched(true)}
+              className={inputCls}
+            />
+            <label htmlFor="login-email" className={labelCls}>{dict.auth.login.email}</label>
+          </div>
+          {emailBad && <p id="login-email-msg" className="mt-1 text-xs font-semibold text-[var(--danger)]">{f.badEmail}</p>}
+        </div>
+        <div className="relative">
+          <input
+            id="login-password"
+            type={showPass ? "text" : "password"}
+            required
+            autoComplete="current-password"
+            placeholder=" "
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className={`${inputCls} pr-11`}
+          />
+          <label htmlFor="login-password" className={labelCls}>{dict.auth.login.password}</label>
+          <button
+            type="button"
+            onClick={() => setShowPass((v) => !v)}
+            aria-pressed={showPass}
+            aria-label={showPass ? f.hidePass : f.showPass}
+            className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-muted)]"
+          >
+            <span aria-hidden>{showPass ? "🙈" : "👁️"}</span>
+          </button>
+        </div>
+        {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
+        <button
+          type="submit"
+          disabled={loading || done}
+          className="home-hero-action home-hero-action--gold"
+          data-done={done || undefined}
+        >
+          <span>{done ? `✓ ${f.done}` : loading ? dict.auth.login.submitting : dict.auth.login.submit}</span>
+        </button>
+      </form>
+      <HarborSwitch locale={locale as Locale} to="register" />
     </AuthShell>
   );
 }
