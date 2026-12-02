@@ -337,3 +337,30 @@ html[data-motion="off"] .home-px .home-destination-action { transition: none; tr
 .home-px .home-lobby-skeleton-copy > i { height: 12px; width: 65%; background: #3a526e; }
 .home-px .home-lobby-skeleton-copy > i:nth-child(2) { width: 90%; }
 .home-px .home-lobby-skeleton-copy > i:last-child { height: 44px; width: 100%; background: #264560; }
+
+/* Hero depth (2026-12-02): extruded headline, layered copy shadows, and a hard + soft shadow under the dashboard card. */
+.space-page.home-px .gradient-hero .home-hero-title {
+  text-shadow: 0 1px 0 #e4d3a8, 0 2px 0 #c2ae82, 0 3px 0 #8f7d58, 0 4px 0 #071426, 0 5px 0 #071426, 0 10px 18px #071426d9;
+}
+.space-page.home-px .gradient-hero .home-hero-title .neon-hl {
+  text-shadow: 0 1px 0 #f0b93a, 0 2px 0 #c68f1c, 0 3px 0 #8f6310, 0 4px 0 #071426, 0 5px 0 #071426, 0 11px 20px #071426d9;
+}
+.home-px .home-hero-copy :is(.home-hero-badge, .home-hero-lead, .home-hero-note) {
+  text-shadow: 0 1px 0 #071426, 0 2px 2px #071426, 0 4px 10px #071426cc;
+}
+.home-px .home-hero-action {
+  box-shadow: inset 0 2px #ffffff66, inset 0 -3px #00000030, 0 5px 0 #071426, 0 12px 14px #071426a6;
+}
+.home-px .home-dashboard-entry-depth {
+  width: 100%;
+  max-width: 56rem;
+  margin-top: 20px;
+  filter: drop-shadow(0 6px 0 #050d1c) drop-shadow(0 16px 12px #050d1cb3);
+}
+.space-page.home-px .home-dashboard-entry-depth > .home-dashboard-entry { margin-top: 0; max-width: none; }
+@media (hover: hover) and (pointer: fine) {
+  .home-px .home-hero-action:hover {
+    box-shadow: inset 0 2px #ffffff90, inset 0 -3px #00000030, 0 8px 0 #071426, 0 16px 18px #071426b3;
+  }
+}
+.home-px .home-hero-action:active { box-shadow: inset 0 3px #00000038, 0 2px 0 #071426, 0 4px 6px #071426a6; }

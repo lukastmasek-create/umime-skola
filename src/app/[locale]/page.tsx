@@ -129,6 +129,7 @@ export default async function Home({
                 </Link>
               </p>
             </div>
+            <div className="home-dashboard-entry-depth">
             <aside className="home-dashboard-entry home-main-frame hero-in" style={{ ["--d" as string]: "0.43s" }} aria-labelledby="home-dashboard-title">
               <span className="home-dashboard-entry-icon" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -143,6 +144,7 @@ export default async function Home({
                 <span>{OPEN_DASHBOARD[locale]}</span>
               </Link>
             </aside>
+            </div>
           </div>
       </section>
 
