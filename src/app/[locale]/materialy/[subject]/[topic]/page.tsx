@@ -98,9 +98,14 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
 
   return (
     <article data-world={subject.slug} className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-      <Link href={`/${locale}/materialy/${slug}`} className="mb-4 inline-flex text-sm font-semibold text-[var(--brand-600)] hover:underline">
-        ← {label}
-      </Link>
+      {/* Native fragment navigation also moves focus to the matching level heading. */}
+      <a
+        href={`/${locale}/materialy/${slug}#uroven-${topic.level}`}
+        className="mb-4 inline-flex min-h-11 max-w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-[var(--brand-600)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+      >
+        <span aria-hidden="true">←</span>
+        <span className="break-words underline underline-offset-4">{label}</span>
+      </a>
       <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-[var(--brand-600)]">
         {t.levels[topic.level].title} · {t.levels[topic.level].hint}
       </p>

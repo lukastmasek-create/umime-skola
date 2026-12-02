@@ -53,8 +53,13 @@ export default async function MaterialsSubjectPage({ params }: { params: Promise
 
       <div className="flex flex-col gap-12">
         {levels.map((level) => (
-          <section key={level} id={`uroven-${level}`} className="scroll-mt-28">
-            <h2 className="mb-1 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          <section key={level}>
+            <h2
+              id={`uroven-${level}`}
+              tabIndex={-1}
+              className="mb-1 scroll-mt-28 rounded-sm text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+              style={{ fontFamily: "var(--font-heading)" }}
+            >
               {t.levels[level].title}
             </h2>
             <p className="mb-5 text-sm font-semibold uppercase tracking-wide text-[var(--brand-600)]">{t.levels[level].hint}</p>
