@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Gamepad2, Flame, Users } from "lucide-react";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 
@@ -51,6 +51,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const left = useUntilMidnight();
+  const cardId = useId();
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number;
@@ -69,15 +70,25 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   function destination(key: string, label?: string, compact = false) {
     const item = DESTINATIONS[key];
     const copy = t.games[key];
+    // Some destinations appear both in a tab panel and in the shortcut grid.
+    const id = `${cardId}-${compact ? "quick" : "panel"}-${key}`;
+    const titleId = `${id}-title`;
+    const descriptionId = `${id}-description`;
     return (
       <li key={key}>
-        <Link href={`/${locale}${item.path}`} className={`home-destination home-main-frame${compact ? " home-destination--compact" : ""}`} data-tone={item.tone}>
+        <Link
+          href={`/${locale}${item.path}`}
+          className={`home-destination home-main-frame${compact ? " home-destination--compact" : ""}`}
+          data-tone={item.tone}
+          aria-labelledby={titleId}
+          aria-describedby={descriptionId}
+        >
           <span className="home-destination-art" aria-hidden="true">
             <Image src={`/home/lobby/${key}-scene-v1.webp`} alt="" width={640} height={360} sizes="(max-width: 359px) 90vw, (max-width: 767px) 45vw, 260px" loading="lazy" />
           </span>
           <span className="home-destination-copy">
-            <span className="home-destination-title">{label || copy.name}</span>
-            <span className="home-destination-description">{copy.tag}</span>
+            <span id={titleId} className="home-destination-title">{label || copy.name}</span>
+            <span id={descriptionId} className="home-destination-description">{copy.tag}</span>
             {key === "daily" && (
               <span className="home-destination-clock" aria-live="off">{t.endsIn} <span>{left || "--:--:--"}</span></span>
             )}
