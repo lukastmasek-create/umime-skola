@@ -152,7 +152,7 @@ Stepped corners (2026-12-02): the `/kurzy` cards, their accent edge (`.kc-card` 
 
 ## Site search
 
-`/hledat` keeps the shared space scenery. The search form, shortcuts, results and empty states use the forest homepage’s navy stepped frames, cream copy and raised gold or violet actions. Search shares the homepage entrance, button sheen and one-shot motes. The search input and submit button share a stepped frame. The three category shortcuts use centered labels, accent-tinted bevels and the same stationary stepped shadow as the auth cards. Result cards lift with a small arrow nudge on hover and keyboard focus. Both motion preferences apply.
+`/hledat` keeps the shared space scenery. The search form, shortcuts, results and empty states use the forest homepage’s navy stepped frames, cream copy and raised gold or violet actions. Search shares the homepage entrance, button sheen and one-shot motes. The search input and submit button share a stepped frame. The search form and category shortcuts lift over the same stationary stepped shadow as the auth cards. Category shortcuts use centered labels and accent-tinted bevels. Result cards lift with a small arrow nudge on hover and keyboard focus. Both motion preferences apply.
 
 ## Sign-in and registration
 

@@ -70,19 +70,22 @@ export default async function SiteSearchPage({ params, searchParams }: {
 
   return (
     <SpaceShell title={t.title[locale]} className="site-search">
-      <form role="search" action={`${prefix}/hledat`} method="get" className="site-search-form home-main-frame">
-        <div className="home-hero-motes" aria-hidden="true">
-          {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
-        </div>
-        <div className="site-search-field home-main-frame">
-          <input name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} />
-        </div>
-        <div className="site-search-submit">
-          <button className="home-main-frame home-hero-action home-hero-action--gold" type="submit">
-            <span>{t.submit[locale]}</span>
-          </button>
-        </div>
-      </form>
+      <div className="site-search-form-slot">
+        <span className="home-frame-shadow home-main-frame" aria-hidden="true" />
+        <form role="search" action={`${prefix}/hledat`} method="get" className="site-search-form home-main-frame">
+          <div className="home-hero-motes" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
+          </div>
+          <div className="site-search-field home-main-frame">
+            <input name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} />
+          </div>
+          <div className="site-search-submit">
+            <button className="home-main-frame home-hero-action home-hero-action--gold" type="submit">
+              <span>{t.submit[locale]}</span>
+            </button>
+          </div>
+        </form>
+      </div>
       {!needle && (
         <nav className="site-search-section" aria-labelledby="search-browse-title">
           <h2 id="search-browse-title">{t.browseCategories[locale]}</h2>

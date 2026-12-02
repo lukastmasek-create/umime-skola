@@ -42,9 +42,9 @@
   background: var(--frame-fill, linear-gradient(145deg, #102940f5, #0c2036f5));
 }
 /* The outline and accent use the same steps at successive insets. */
-:is(.auth-stage .auth-card-slot > .home-main-frame, .site-search-shortcuts > li > .home-frame-shadow) { background: var(--auth-frame-outline, var(--home-line)); }
-:is(.auth-stage .auth-card-slot > .home-main-frame, .site-search-shortcuts > li > .home-frame-shadow)::before { inset: 6px; }
-:is(.auth-stage .auth-card-slot > .home-main-frame, .site-search-shortcuts > li > .home-frame-shadow)::after {
+:is(.auth-stage .auth-card-slot > .home-main-frame, .site-search .home-frame-shadow) { background: var(--auth-frame-outline, var(--home-line)); }
+:is(.auth-stage .auth-card-slot > .home-main-frame, .site-search .home-frame-shadow)::before { inset: 6px; }
+:is(.auth-stage .auth-card-slot > .home-main-frame, .site-search .home-frame-shadow)::after {
   content: "";
   position: absolute;
   inset: 2px;
@@ -53,7 +53,7 @@
   clip-path: var(--home-cut);
   background: var(--frame-edge);
 }
-:is(.auth-stage .auth-card-slot, .site-search-shortcuts > li) > .home-frame-shadow {
+:is(.auth-stage, .site-search) .home-frame-shadow.home-main-frame {
   position: absolute;
   inset: 7px 0 -7px;
   z-index: -1;

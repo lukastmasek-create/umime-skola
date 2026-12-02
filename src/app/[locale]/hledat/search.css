@@ -87,11 +87,11 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.site-search-shortcuts > li {
+.site-search-form-slot, .site-search-shortcuts > li {
   position: relative;
   isolation: isolate;
-  filter: none;
 }
+.site-search-shortcuts > li { filter: none; }
 .site-search .site-search-shortcut {
   --frame-edge: var(--search-accent);
   --frame-fill: linear-gradient(180deg,
@@ -107,6 +107,7 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   text-shadow: 0 2px #071226;
   overflow-wrap: anywhere;
 }
+.site-search-form-slot:hover > .site-search-form,
 .site-search .site-search-shortcut:is(:hover, :focus-visible) {
   --frame-edge: var(--home-cream);
 }
@@ -141,10 +142,11 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) :is(.site-search-card, .site-search-shortcut),
-  html:not([data-motion="off"]) .site-search-arrow { transition: translate 150ms steps(3, end); }
+  html:not([data-motion="off"]) :is(.site-search-arrow, .site-search-form) { transition: translate 150ms steps(3, end); }
   html:not([data-motion="off"]) :is(.site-search-card, .site-search-shortcut):focus-visible { translate: 0 -2px; }
   html:not([data-motion="off"]) .site-search-card:focus-visible .site-search-arrow { translate: 3px 0; }
   @media (hover: hover) and (pointer: fine) {
+    html:not([data-motion="off"]) .site-search-form-slot:hover > .site-search-form { translate: 0 -3px; }
     html:not([data-motion="off"]) :is(.site-search-card, .site-search-shortcut):hover { translate: 0 -3px; }
     html:not([data-motion="off"]) .site-search-card:hover .site-search-arrow { translate: 3px 0; }
   }
