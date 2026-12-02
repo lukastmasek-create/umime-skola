@@ -41,7 +41,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
     const links = page.locator(".dash-stat-link");
     await expect(links).toHaveCount(6);
     expect(await links.evaluateAll(es => es.map(el => el.getAttribute("href"))))
-      .toEqual(["/cs/profil#prehled", "/cs/profil#prehled", "/cs/profil#ukoly", "/cs/profil#ukoly", "/cs/profil#ukoly", "/cs/zebricky"]);
+      .toEqual(["/cs/profil#prehled", "/cs/profil#prehled", "/cs/profil#ukoly", "/cs/profil#ukoly-uspechy", "/cs/profil#ukoly", "/cs/zebricky"]);
     await links.last().focus();
     await expect(links.last()).toBeFocused();
     const day = page.locator(".dash-chart-select").last();
@@ -148,5 +148,38 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
     const heading = await activityHeading.boundingBox();
     await page.mouse.click(heading.x + heading.width / 2, heading.y + heading.height / 2);
     await expect(page).toHaveURL(/\/cs\/profil#ukoly$/);
+  });
+}
+
+for (const width of [390, 1440]) {
+  test(`profile section links scroll after loading at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.route("**/api/profil?summary=1", r => r.fulfill({ json: account }));
+    await page.route("**/api/profil", async r => {
+      await new Promise(resolve => setTimeout(resolve, 400));
+      await r.fulfill({ json: account });
+    });
+    await page.route("**/api/prehled", r => r.fulfill({ json: { rank: 10, pet: null, cards: null, friends: null, days: [] } }));
+    await page.route("**/api/denni-vyzvy", r => r.fulfill({ json: snapshot }));
+    await page.goto("/cs/prehled");
+    await page.getByRole("button", { name: "Odmítnout", exact: true }).click();
+    await page.locator(".dash-widgets .dash-panel-target").first().click();
+    await expect(page).toHaveURL(/\/profil#ukoly$/);
+    await expect(page.locator('#ukoly [role="tab"]').filter({ hasText: "Dnešní úkoly" })).toHaveAttribute("aria-selected", "true");
+    await expect.poll(() => page.locator("#ukoly").evaluate(el => Math.round(el.getBoundingClientRect().top))).toBeLessThan(160);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+
+    await page.goto("/cs/prehled");
+    await page.locator(".dash-widgets .dash-panel-target").nth(1).click();
+    await expect(page).toHaveURL(/\/profil#ukoly-tydenni$/);
+    await expect(page.locator('#ukoly [role="tab"]').filter({ hasText: "Týdenní" })).toHaveAttribute("aria-selected", "true");
+    await expect.poll(() => page.locator("#ukoly").evaluate(el => Math.round(el.getBoundingClientRect().top))).toBeLessThan(160);
+
+    await page.goto("/cs/profil#sbirka");
+    await expect(page.locator("#sbirka")).toBeFocused();
+    await page.evaluate(() => { window.location.hash = "ukoly-uspechy"; });
+    await expect(page.locator('#ukoly [role="tab"]').filter({ hasText: "Milníky" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#ukoly")).toBeFocused();
   });
 }

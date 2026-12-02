@@ -75,7 +75,7 @@ const MAIN_ICONS: Record<MainTab, string> = { overview: "", collection: "", craf
 const HASH: Record<MainTab, string> = { overview: "prehled", collection: "sbirka", craft: "craftovani", tasks: "ukoly" };
 
 // Staré odkazy na #satnik ukážou Sbírku, kde je Šatník teď.
-const LEGACY_HASH: Record<string, MainTab> = { satnik: "collection" };
+const LEGACY_HASH: Record<string, MainTab> = { satnik: "collection", "ukoly-tydenni": "tasks", "ukoly-uspechy": "tasks" };
 
 // Odemčení z klíče (avatar:, title:, frame:, banner:, pet:, city:, acc:) na lidský název.
 function unlockLabel(key: string, locale: Locale): string | null {
@@ -203,6 +203,10 @@ export function ProfileView({ locale }: { locale: Locale }) {
   const c = getCustomText(locale);
   const pt = getProfileTabsText(locale);
   const [mainTab, setMainTabState] = useState<MainTab>("overview");
+  const [profileHash, setProfileHash] = useState("");
+  const [taskSection, setTaskSection] = useState<"daily" | "weekly" | "more">("daily");
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const pendingScroll = useRef(false);
   const [slot, setSlot] = useState<Slot | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState(false);
@@ -218,7 +222,12 @@ export function ProfileView({ locale }: { locale: Locale }) {
     const fromHash = () => {
       const h = window.location.hash.replace("#", "");
       const found = LEGACY_HASH[h] ?? MAIN_TABS.find((x) => x === h || HASH[x] === h);
-      if (found) setMainTabState(found);
+      if (found) {
+        pendingScroll.current = true;
+        setProfileHash(h);
+        setMainTabState(found);
+        setTaskSection(h === "ukoly-tydenni" ? "weekly" : h === "ukoly-uspechy" ? "more" : "daily");
+      }
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -236,6 +245,20 @@ export function ProfileView({ locale }: { locale: Locale }) {
   // Tým žáka: undefined = ještě se načítá, null = žádný tým. Tlačítko podle toho ukáže můj tým, nebo založit / připojit.
   const [team, setTeam] = useState<{ id: string; name: string } | null | undefined>(undefined);
   const loggedIn = profile?.loggedIn ?? false;
+  // The target mounts after the profile request and hash-selected tab are ready.
+  useEffect(() => {
+    if (!loggedIn || !pendingScroll.current) return;
+    const frame = requestAnimationFrame(() => {
+      const target = sectionRef.current;
+      if (!target) return;
+      const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
+      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - headerHeight - 16, behavior: "instant" });
+      target.focus({ preventScroll: true });
+      pendingScroll.current = false;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [loggedIn, mainTab, taskSection, profileHash]);
+
   useEffect(() => {
     if (!loggedIn) return;
     let cancelled = false;
@@ -582,6 +605,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
 
       {profile.degraded && <p className="text-sm text-[var(--faint)]">{t.degraded}</p>}
 
+      <div ref={sectionRef} id={HASH[mainTab]} tabIndex={-1} className="flex flex-col gap-6">
       <nav className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t.shop}>
         {MAIN_TABS.map((x) => (
           <button
@@ -738,7 +762,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
         </div>
       )}
 
-      {mainTab === "tasks" && <DailyChallenges locale={locale} showAchievements variant="tabs" />}
+      {mainTab === "tasks" && <DailyChallenges key={taskSection} locale={locale} showAchievements variant="tabs" initialSection={taskSection} />}
 
       {mainTab === "craft" && <CraftPanel locale={locale} onUnlocked={() => setProfileVersion((v) => v + 1)} onWardrobe={() => setMainTab("collection")} />}
 
@@ -1071,6 +1095,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
       </section>
       )}
       {mainTab === "collection" && <SubjectMedals locale={locale} />}
+      </div>
       {error && <p className="text-sm text-[var(--danger)]">{t.error}</p>}
     </div>
   );
