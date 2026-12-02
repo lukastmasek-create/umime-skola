@@ -74,8 +74,14 @@ export default async function SiteSearchPage({ params, searchParams }: {
         <div className="home-hero-motes" aria-hidden="true">
           {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
         </div>
-        <input name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} />
-        <button className="home-hero-action home-hero-action--gold" type="submit"><span>{t.submit[locale]}</span></button>
+        <div className="site-search-field home-main-frame">
+          <input name="q" type="search" defaultValue={query} maxLength={100} aria-label={t.title[locale]} />
+        </div>
+        <div className="site-search-submit">
+          <button className="home-main-frame home-hero-action home-hero-action--gold" type="submit">
+            <span>{t.submit[locale]}</span>
+          </button>
+        </div>
       </form>
       {!needle && (
         <nav className="site-search-section" aria-labelledby="search-browse-title">
@@ -87,9 +93,8 @@ export default async function SiteSearchPage({ params, searchParams }: {
               ["stale-hry", t.games[locale]],
             ] as const).map(([path, label]) => (
               <li key={path} data-search-kind={path}>
-                <Link href={`${prefix}/${path}`} className="site-search-card home-main-frame" prefetch={false}>
+                <Link href={`${prefix}/${path}`} className="site-search-shortcut home-main-frame" prefetch={false}>
                   <strong>{label}</strong>
-                  <span className="site-search-arrow" aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}

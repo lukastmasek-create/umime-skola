@@ -17,21 +17,37 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   gap: 12px;
   padding: clamp(14px, 3vw, 24px);
 }
+.site-search-field {
+  --frame-edge: #8a9ab1;
+  --frame-fill: var(--home-panel-deep);
+  display: grid;
+  min-width: 0;
+}
 .site-search-form input {
-  position: relative;
   min-width: 0;
   min-height: 48px;
   padding: 10px 14px;
-  border: 1px solid #8a9ab1;
-  border-radius: 8px;
-  background: var(--home-panel-deep);
+  border: 0;
+  background: transparent;
   color: var(--home-cream);
   color-scheme: dark;
   font: inherit;
 }
-.site-search-form input:focus-visible {
+.site-search-submit {
+  display: grid;
+  min-width: 0;
+  filter: drop-shadow(0 5px #071226);
+}
+.site-search .site-search-submit .home-hero-action {
+  --frame-edge: var(--action-edge);
+  --frame-fill: linear-gradient(var(--action-top), var(--action-base));
+  box-shadow: none;
+}
+.site-search-field:focus-within,
+.site-search-submit:has(:focus-visible) .home-main-frame { --frame-edge: var(--home-cream); }
+.site-search-submit:has(:focus-visible) {
   outline: 2px solid var(--home-cream);
-  outline-offset: -3px;
+  outline-offset: 3px;
 }
 .site-search .site-search-form .home-hero-motes { z-index: 0; }
 .site-search-section, .site-search .site-search-notice { margin-top: 24px; }
@@ -71,6 +87,27 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+.site-search-shortcuts > li {
+  filter: drop-shadow(0 7px color-mix(in srgb, var(--search-accent) 25%, #071226));
+}
+.site-search .site-search-shortcut {
+  --frame-edge: var(--search-accent);
+  --frame-fill: linear-gradient(180deg,
+    color-mix(in srgb, var(--search-accent) 22%, #203551),
+    #142940 55%, #0c2036);
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 12px 16px;
+  color: var(--home-cream);
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 2px #071226;
+  overflow-wrap: anywhere;
+}
+.site-search .site-search-shortcut:is(:hover, :focus-visible) {
+  --frame-edge: var(--home-cream);
+}
 .site-search-description {
   margin-top: 4px;
   color: var(--home-muted);
@@ -85,7 +122,7 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   background: var(--home-panel-deep);
   color: var(--search-accent, var(--home-gold));
 }
-.site-search-grid > li:has(.site-search-card:focus-visible) {
+.site-search-grid > li:has(:is(.site-search-card, .site-search-shortcut):focus-visible) {
   outline: 2px solid var(--home-cream);
   outline-offset: 3px;
 }
@@ -101,13 +138,13 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   .site-search .site-search-form, .site-search-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) .site-search-card,
+  html:not([data-motion="off"]) :is(.site-search-card, .site-search-shortcut),
   html:not([data-motion="off"]) .site-search-arrow { transition: translate 150ms steps(3, end); }
-  html:not([data-motion="off"]) .site-search-card:focus-visible { translate: 0 -2px; }
+  html:not([data-motion="off"]) :is(.site-search-card, .site-search-shortcut):focus-visible { translate: 0 -2px; }
   html:not([data-motion="off"]) .site-search-card:focus-visible .site-search-arrow { translate: 3px 0; }
   @media (hover: hover) and (pointer: fine) {
-    html:not([data-motion="off"]) .site-search-card:hover { translate: 0 -3px; }
+    html:not([data-motion="off"]) :is(.site-search-card, .site-search-shortcut):hover { translate: 0 -3px; }
     html:not([data-motion="off"]) .site-search-card:hover .site-search-arrow { translate: 3px 0; }
   }
-  html:not([data-motion="off"]) .site-search-card:active { translate: 0 2px; }
+  html:not([data-motion="off"]) :is(.site-search-card, .site-search-shortcut):active { translate: 0 2px; }
 }
