@@ -1,6 +1,7 @@
 import Link from "next/link";
 import "./catalog-controls.css";
 import "./subject-bg.css";
+import "./subject-cards.css";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { prisma } from "@/lib/prisma";
@@ -18,6 +19,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { COURSE_RESULTS_ANCHOR, courseCatalogQuery, readCourseCatalogState, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { courseQueryFilter } from "@/lib/course-search";
 import { CourseSearch } from "@/components/CourseSearch";
+import { SubjectCards } from "@/components/SubjectCards";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { tr8 } from "@/i18n/config";
@@ -169,7 +171,23 @@ export default async function CategoryPage({
         </nav>
       )}
 
-      {/* Výběr předmětu: jednoduché tlačítko pro každý předmět. */}
+      {category.slug === "zakladni" ? (
+        <SubjectCards
+          ariaLabel={subjectText.all}
+          allHref={filterHref(undefined, selectedGrade)}
+          allLabel={subjectText.all}
+          allActive={!selectedSubject}
+          items={SUBJECTS.filter((subject) => (counts.get(subject.value) ?? 0) > 0).map((subject) => ({
+            slug: subject.slug,
+            label: subjectText.labels[subject.value],
+            color: subject.color,
+            count: counts.get(subject.value) ?? 0,
+            href: filterHref(subject.slug, selectedGrade),
+            active: selectedSubject?.value === subject.value,
+          }))}
+        />
+      ) : (
+      /* Výběr předmětu: jednoduché tlačítko pro každý předmět. */
       <nav aria-label={subjectText.all} className="catalog-subject-list mb-6 flex flex-wrap gap-2">
         <Link prefetch={false} href={filterHref(undefined, selectedGrade)} className={chip(!selectedSubject)} aria-current={!selectedSubject ? "page" : undefined}>
           {subjectText.all}
@@ -190,6 +208,7 @@ export default async function CategoryPage({
           </Link>
         ))}
       </nav>
+      )}
 
       <div id={COURSE_RESULTS_ANCHOR} className="scroll-mt-6">
       {!loadFailed && (courses.length > 0 || query) && (
