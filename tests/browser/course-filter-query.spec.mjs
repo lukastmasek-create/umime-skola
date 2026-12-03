@@ -7,7 +7,7 @@ for (const [locale, width] of [["cs", 390], ["en", 1280]]) {
     await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
     const query = "sčítání & dělení";
     await page.goto(`/${locale}/kurzy/zakladni?q=${encodeURIComponent(query)}`);
-    const grades = page.locator(".catalog-grade-list");
+    const grades = page.locator(".gs-nav");
     const grade = grades.locator('a[href*="trida=3"]');
     const allGrades = grades.getByRole("link").first();
     const href = await grade.getAttribute("href");
@@ -35,7 +35,7 @@ test("search field reflects the query on Back and Forward", async ({ page }) => 
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.goto("/cs/kurzy/zakladni?q=zlomky");
   const field = page.getByRole("searchbox");
-  const grades = page.locator(".catalog-grade-list");
+  const grades = page.locator(".gs-nav");
   const thirdGrade = grades.locator('a[href*="trida=3"]');
   const allGrades = grades.getByRole("link").first();
   async function check(query, grade) {
@@ -70,7 +70,7 @@ test.describe("without JavaScript", () => {
     });
     expect(new URL(page.url()).hash).toBe("#vyber-kurzu");
     await expect(field).toHaveValue(term);
-    await expect(page.locator('.catalog-grade-list a[aria-current="page"]')).toHaveAttribute("href", /trida=3/);
+    await expect(page.locator('.gs-nav a[aria-current="page"]')).toHaveAttribute("href", /trida=3/);
     const subject = page.locator('.sc-nav a.sc-card[href*="predmet=matematika"]');
     await expect(subject).toHaveAttribute("aria-current", "page");
     await expect(subject).toHaveAttribute("href", /predmet=matematika/);

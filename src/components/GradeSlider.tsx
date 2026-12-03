@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { startTransition, useCallback, useEffect, useOptimistic, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -24,12 +24,18 @@ export function GradeSlider({ ariaLabel, options }: Props) {
   const scrubRef = useRef<number | null>(null);
   const [scrub, setScrubState] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
-  const [pending, setPending] = useState<{ from: string; to: number } | null>(null);
 
   const activeIndex = Math.max(0, options.findIndex((option) => option.active));
-  const activeKey = options[activeIndex]?.key ?? "";
-  // Po klepnutí se destička posune hned; jakmile stránka přijde s novou třídou, `from` už nesedí a čekání se ignoruje.
-  const shown = scrub ?? (pending && pending.from === activeKey ? pending.to : activeIndex);
+  // The thumb can lead during navigation, but the committed URL is the source of truth afterward.
+  const [optimisticIndex, showOptimisticGrade] = useOptimistic(activeIndex);
+  const shown = scrub ?? optimisticIndex;
+
+  const navigate = (index: number) => {
+    startTransition(() => {
+      showOptimisticGrade(index);
+      router.push(options[index].href);
+    });
+  };
 
   const setScrub = (value: number | null) => {
     scrubRef.current = value;
@@ -102,10 +108,7 @@ export function GradeSlider({ ariaLabel, options }: Props) {
     if (chosen === null) return;
     const target = commit ? chosen : null;
     setScrub(null);
-    if (target !== null && target !== activeIndex) {
-      setPending({ from: activeKey, to: target });
-      router.push(options[target].href);
-    }
+    if (target !== null && target !== activeIndex) navigate(target);
   };
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -146,7 +149,11 @@ export function GradeSlider({ ariaLabel, options }: Props) {
             aria-current={option.active ? "page" : undefined}
             data-on={index === shown ? "" : undefined}
             draggable={false}
-            onClick={() => { if (!option.active) setPending({ from: activeKey, to: index }); }}
+            onNavigate={(event) => {
+              if (option.active) return;
+              event.preventDefault();
+              navigate(index);
+            }}
           >
             {option.label}
           </Link>
