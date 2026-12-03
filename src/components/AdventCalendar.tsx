@@ -9,6 +9,7 @@ import { ADVENT_DOORS, adventPrize } from "@/lib/advent";
 import { BANNERS, type FrameId } from "@/lib/cosmetics";
 import { getShopItem, type ShopItem } from "@/lib/shop";
 import { notifyAccountChanged } from "@/lib/account-events";
+import { prefersReducedMotion } from "@/lib/motion";
 import { useAccount } from "@/lib/use-account";
 
 type CalendarState = { today: number; opened: number[] };
@@ -17,7 +18,7 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 // --- Pixel art: každý znak v řádku je jeden pixel, barvy podle palety. ---
 type PixelSprite = { rows: readonly string[]; palette: Record<string, string> };
 
-const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bow", PixelSprite> = {
+const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bow" | "moon", PixelSprite> = {
   star: {
     palette: { y: "#ffc933", h: "#fff0a8", o: "#b8741a" },
     rows: [
@@ -86,6 +87,20 @@ const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bo
       ".yyhyyyy.",
       ".yyyyyyy.",
       "..yyyyy..",
+    ],
+  },
+  moon: {
+    palette: { y: "#fff3c4", h: "#ffffff" },
+    rows: [
+      "...yyyy..",
+      "..yyhh...",
+      ".yyh.....",
+      ".yyh.....",
+      ".yyh.....",
+      ".yyyh....",
+      "..yyyyy..",
+      "...yyyy..",
+      ".........",
     ],
   },
   bow: {
@@ -198,6 +213,20 @@ const FLAKES = Array.from({ length: 18 }, (_, i) => ({
   delay: -((i * 7) % 13),
   drift: ((i % 5) - 2) * 10,
 }));
+// Velké ostré vločky před dvířky (blíž k divákovi) a hvězdy na obloze za nimi.
+const NEAR_FLAKES = Array.from({ length: 9 }, (_, i) => ({
+  left: (i * 41 + 17) % 100,
+  size: 7 + (i % 3) * 2,
+  duration: 6 + ((i * 3) % 5),
+  delay: -((i * 5) % 9),
+  drift: ((i % 5) - 2) * 18,
+}));
+const STARS = Array.from({ length: 22 }, (_, i) => ({
+  x: (i * 43 + 9) % 100,
+  y: (i * 17 + 5) % 38,
+  size: i % 4 === 0 ? 4 : 3,
+  delay: -((i * 7) % 11) / 3,
+}));
 // Přidá se při „zatřesení“ sněhem: víc a rychlejších vloček.
 const EXTRA_FLAKES = Array.from({ length: 34 }, (_, i) => ({
   left: (i * 23 + 5) % 100,
@@ -228,6 +257,8 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   const drag = useRef<{ day: number; id: number; x0: number; y0: number; width: number; active: boolean; angle: number } | null>(null);
   const suppressClick = useRef(false);
   const timers = useRef<number[]>([]);
+  const depthRef = useRef<HTMLDivElement>(null);
+  const depthFrame = useRef(0);
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
   };
@@ -235,6 +266,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
     const list = timers.current;
     return () => list.forEach((id) => window.clearTimeout(id));
   }, []);
+  useEffect(() => () => cancelAnimationFrame(depthFrame.current), []);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -271,6 +303,45 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           : { text: t.lead, error: false });
 
   const avatarId = account?.loggedIn ? account.avatar : "robot";
+
+  // Hloubka scény: ukazatel myši publikuje --hx/--hy (−1…1) na obalu, vrstvy se podle nich posouvají a panel se nakloní.
+  // Jen myš a jen když pohyb není omezený; jeden zápis na snímek.
+  function depthMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || prefersReducedMotion() || depthFrame.current) return;
+    const { clientX, clientY } = event;
+    depthFrame.current = requestAnimationFrame(() => {
+      depthFrame.current = 0;
+      const el = depthRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const clamp = (n: number) => Math.max(-1, Math.min(1, n));
+      el.style.setProperty("--hx", clamp(((clientX - rect.left) / rect.width - 0.5) * 2).toFixed(3));
+      el.style.setProperty("--hy", clamp(((clientY - rect.top) / rect.height - 0.5) * 2).toFixed(3));
+    });
+  }
+
+  function depthReset() {
+    cancelAnimationFrame(depthFrame.current);
+    depthFrame.current = 0;
+    depthRef.current?.style.removeProperty("--hx");
+    depthRef.current?.style.removeProperty("--hy");
+  }
+
+  // Náklon jednoho okénka k ukazateli.
+  function tiltDoor(event: ReactPointerEvent<HTMLButtonElement>) {
+    if (event.pointerType !== "mouse" || prefersReducedMotion() || drag.current?.active) return;
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    el.style.setProperty("--tx", Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2)).toFixed(3));
+    el.style.setProperty("--ty", Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2)).toFixed(3));
+  }
+
+  function untiltDoor(event: ReactPointerEvent<HTMLButtonElement>) {
+    event.currentTarget.style.removeProperty("--tx");
+    event.currentTarget.style.removeProperty("--ty");
+  }
 
   function recall(day: number) {
     setPrizeView({ day, amount: null, fresh: false, duplicate: false });
@@ -378,7 +449,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
 
   return (
     <section className="home-advent mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="advent-title">
-      <div className="home-advent-depth">
+      <div ref={depthRef} className="home-advent-depth" onPointerMove={depthMove} onPointerLeave={depthReset}>
         <div className={`advent home-main-frame${fx.lights ? " is-lights" : ""}${fx.snow ? " is-blizzard" : ""}`}>
           <button type="button" className="advent-garland" aria-label={t.lights} onClick={lightShow}>
             <svg viewBox="0 0 100 28" preserveAspectRatio="none">
@@ -388,8 +459,33 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
               <i key={i} style={{ "--i": i, "--bulb": BULB_COLORS[i % BULB_COLORS.length] } as Vars} />
             ))}
           </button>
-          <div className="advent-snow" aria-hidden="true">
+          <div className="advent-scene" aria-hidden="true">
+            <div className="advent-stars">
+              {STARS.map((star, i) => (
+                <i key={i} style={{ "--x": `${star.x}%`, "--y": `${star.y}%`, "--z": `${star.size}px`, "--d": `${star.delay}s` } as Vars} />
+              ))}
+            </div>
+            <PixelArt sprite={SPRITES.moon} className="advent-moon" />
+            <div className="advent-trees is-far" />
+            <div className="advent-trees is-mid" />
+            <div className="advent-trees is-near" />
+          </div>
+          <div className="advent-snow is-far" aria-hidden="true">
             {FLAKES.map((flake, i) => (
+              <i
+                key={i}
+                style={{
+                  "--x": `${flake.left}%`,
+                  "--s": `${Math.max(2, flake.size - 1)}px`,
+                  "--t": `${flake.duration}s`,
+                  "--w": `${flake.delay}s`,
+                  "--drift": `${flake.drift}px`,
+                } as Vars}
+              />
+            ))}
+          </div>
+          <div className="advent-snow is-near" aria-hidden="true">
+            {NEAR_FLAKES.map((flake, i) => (
               <i
                 key={i}
                 style={{
@@ -482,23 +578,36 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                       else void openDoor(day);
                     }}
                     onPointerDown={isOpen || locked ? undefined : (event) => onPointerDown(event, day)}
-                    onPointerMove={isOpen || locked ? undefined : (event) => onPointerMove(event, day)}
+                    onPointerMove={(event) => {
+                      tiltDoor(event);
+                      if (!isOpen && !locked) onPointerMove(event, day);
+                    }}
+                    onPointerLeave={untiltDoor}
                     onPointerUp={isOpen || locked ? undefined : (event) => endDrag(event, day, false)}
                     onPointerCancel={isOpen || locked ? undefined : (event) => endDrag(event, day, true)}
                     style={{ "--face": color.face, "--shade": color.shade, "--ink": color.ink, "--ring": color.ring, "--i": index } as Vars}
                   >
-                    <span className="advent-room" aria-hidden="true" style={shown.banner && isOpen ? ({ background: shown.banner } as CSSProperties) : undefined}>
-                      {isOpen && (
-                        <>
-                          <PrizeArt shown={shown} avatarId={avatarId} fallback={glyph} />
-                          <b className="advent-amount">+{amount}</b>
-                        </>
-                      )}
-                    </span>
-                    {hasGift && !isOpen && <PixelArt sprite={SPRITES.bow} className="advent-bow" />}
-                    <span className="advent-leaf" aria-hidden="true">
-                      <span className="advent-num">{day}</span>
-                      {locked ? <PixelArt sprite={SPRITES.lock} className="advent-lock" /> : <i className="advent-knob" />}
+                    <i className="advent-cast" aria-hidden="true" />
+                    <span className="advent-box" aria-hidden="true">
+                      <span className="advent-wall advent-wall-l" />
+                      <span className="advent-wall advent-wall-r" />
+                      <span className="advent-wall advent-wall-t" />
+                      <span className="advent-wall advent-wall-b" />
+                      <span className="advent-room" style={shown.banner && isOpen ? ({ background: shown.banner } as CSSProperties) : undefined}>
+                        {isOpen && (
+                          <>
+                            <PrizeArt shown={shown} avatarId={avatarId} fallback={glyph} />
+                            <b className="advent-amount">+{amount}</b>
+                          </>
+                        )}
+                      </span>
+                      <span className="advent-leaf-back" />
+                      <span className="advent-leaf">
+                        <span className="advent-num">{day}</span>
+                        {locked ? <PixelArt sprite={SPRITES.lock} className="advent-lock" /> : <i className="advent-knob" />}
+                        <i className="advent-leaf-edge" />
+                      </span>
+                      {hasGift && !isOpen && <PixelArt sprite={SPRITES.bow} className="advent-bow" />}
                     </span>
                     {fresh === day && isOpen && (
                       <span className="advent-burst" aria-hidden="true">
