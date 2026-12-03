@@ -194,6 +194,11 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   --library-edge: #ffeba5;
   --library-ink: #28182d;
 }
+.game-library-nav .game-library-action[aria-current="page"] > span {
+  text-decoration: underline;
+  text-decoration-thickness: .12em;
+  text-underline-offset: .2em;
+}
 .game-library-action-violet {
   --library-fill: linear-gradient(#7847c8, #502f9b);
   --library-edge: #c4a0ff;
