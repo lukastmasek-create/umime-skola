@@ -2,6 +2,7 @@ import { Icon } from "@/components/Icon";
 import Link from "next/link";
 import { cache } from "react";
 import { notFound } from "next/navigation";
+import { COURSE_RESULTS_ANCHOR, courseCatalogQuery, readCourseCatalogState, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { prisma } from "@/lib/prisma";
 import { CATEGORIES, SUBJECTS, getCategoryBySlug, type CategorySlug } from "@/lib/taxonomy";
 import { courseJsonLd, courseMetaDescription, serializeJsonLd, type CourseSeoInput } from "@/lib/course-seo";
@@ -91,8 +92,10 @@ export async function generateMetadata({
 
 export default async function CoursePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; category: string; course: string }>;
+  searchParams: Promise<CourseCatalogParams>;
 }) {
   const { locale, category: categorySlug, course: courseSlug } = await params;
   if (!isLocale(locale)) notFound();
@@ -104,14 +107,17 @@ export default async function CoursePage({
 
   const course = await getCourse(courseSlug, category.value).catch(() => null);
 
+  const { subject: returnSubject, grade: returnGrade, query: returnQuery } = readCourseCatalogState(category.slug, await searchParams);
+  const returnSuffix = courseCatalogQuery(returnSubject?.slug, returnGrade, returnQuery);
+  // A native link keeps the result fragment intact with and without JavaScript.
   const backToCategory = (
-    <Link
-      href={`/${locale}/kurzy/${category.slug}`}
+    <a
+      href={`/${locale}/kurzy/${category.slug}${returnSuffix}${returnSuffix ? `#${COURSE_RESULTS_ANCHOR}` : ""}`}
       className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-[var(--foreground)] underline underline-offset-4"
     >
       <span aria-hidden="true">←</span>
       <span>{dict.course.backToCategory}</span>
-    </Link>
+    </a>
   );
 
   if (!course) {

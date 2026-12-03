@@ -8,7 +8,6 @@ import {
   GRADES,
   SUBJECTS,
   getCategoryBySlug,
-  getSubjectBySlug,
   type SubjectValue,
 } from "@/lib/taxonomy";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -16,6 +15,7 @@ import { siteSearch } from "@/i18n/site-search";
 import { getSubjectText } from "@/i18n/subjects";
 import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
 import { isLocale, type Locale } from "@/i18n/config";
+import { COURSE_RESULTS_ANCHOR, courseCatalogQuery, readCourseCatalogState, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { courseQueryFilter } from "@/lib/course-search";
 import { CourseSearch } from "@/components/CourseSearch";
 import type { Metadata } from "next";
@@ -51,35 +51,24 @@ export default async function CategoryPage({
   searchParams,
 }: {
   params: Promise<{ locale: string; category: string }>;
-  searchParams: Promise<{ predmet?: string | string[]; trida?: string | string[]; q?: string | string[] }>;
+  searchParams: Promise<CourseCatalogParams>;
 }) {
   const { locale, category: categorySlug } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
   const subjectText = getSubjectText(locale as Locale);
-  const { predmet, trida, q } = await searchParams;
 
   const category = getCategoryBySlug(categorySlug);
   if (!category) notFound();
 
-  // Hodnota z URL musí být platný předmět, ať do Prisma nikdy nepošleme
-  // libovolný string z query parametru.
-  const selectedSubject = getSubjectBySlug(typeof predmet === "string" ? predmet : undefined);
+  const { subject: selectedSubject, grade: selectedGrade, query } = readCourseCatalogState(category.slug, await searchParams);
   const availableGrades = GRADES[category.slug];
-  const gradeNumber = typeof trida === "string" ? Number(trida) : NaN;
-  const selectedGrade = availableGrades.includes(gradeNumber) ? gradeNumber : undefined;
+  const courseReturnQuery = courseCatalogQuery(selectedSubject?.slug, selectedGrade, query);
 
-  const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
-
-  // Po výběru předmětu se stránka posune rovnou na seznam kurzů (kotva), jinak je pod velkou mapou ostrovů.
-  const COURSES_ANCHOR = "vyber-kurzu";
+  // Výběr předmětu a vymazání hledání odkazují přímo na seznam kurzů.
   const filterHref = (subjectSlug?: string, grade?: number, { clearSearch = false } = {}) => {
-    const params = new URLSearchParams();
-    if (subjectSlug) params.set("predmet", subjectSlug);
-    if (grade) params.set("trida", String(grade));
-    if (query && !clearSearch) params.set("q", query);
-    const qs = params.toString();
-    return `/${locale}/kurzy/${category.slug}${qs ? `?${qs}` : ""}${subjectSlug || clearSearch ? `#${COURSES_ANCHOR}` : ""}`;
+    const suffix = courseCatalogQuery(subjectSlug, grade, clearSearch ? undefined : query);
+    return `/${locale}/kurzy/${category.slug}${suffix}${subjectSlug || clearSearch ? `#${COURSE_RESULTS_ANCHOR}` : ""}`;
   };
 
   const counts = new Map<string, number>();
@@ -202,7 +191,7 @@ export default async function CategoryPage({
         ))}
       </nav>
 
-      <div id={COURSES_ANCHOR} className="scroll-mt-6">
+      <div id={COURSE_RESULTS_ANCHOR} className="scroll-mt-6">
       {!loadFailed && (courses.length > 0 || query) && (
         <CourseSearch
           initialQuery={query}
@@ -267,7 +256,7 @@ export default async function CategoryPage({
                           <Link
                             key={course.id}
                             prefetch={false}
-                            href={`/${locale}/kurzy/${category.slug}/${course.slug}`}
+                            href={`/${locale}/kurzy/${category.slug}/${course.slug}${courseReturnQuery}`}
                             className="card card-hover course-paper flex flex-col gap-2 overflow-hidden p-5 pt-6"
                             style={{ borderTop: `8px solid ${subject?.color ?? "var(--edge)"}`, "--course-accent": subject?.color ?? "var(--surface-muted)" } as React.CSSProperties}
                           >
