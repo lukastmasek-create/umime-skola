@@ -10,10 +10,12 @@ import "./home-unified.css";
 import "./home-playful-motion.css";
 import "./home-depth.css";
 import "./home-continue.css";
+import "./home-hero-depth.css";
 import { LazyHomeLobby } from "@/components/HomeLazy";
 import { HomeContinue } from "@/components/HomeContinue";
 import { getTestText } from "@/i18n/test";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
+import { HeroDepth } from "@/components/HeroDepth";
 import { HeroTitle } from "@/components/HeroTitle";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
 import { HomeFx } from "@/components/HomeFx";
@@ -102,7 +104,7 @@ export default async function Home({
           <div className="home-hero-motes" aria-hidden="true">
             {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
           </div>
-          <div className="home-hero-layout relative mx-auto flex max-w-6xl flex-col items-center">
+          <HeroDepth className="home-hero-layout relative mx-auto flex max-w-6xl flex-col items-center">
             <div className="home-hero-copy">
               <span style={{ ["--d" as string]: "0.05s" }} className="hero-in home-hero-badge">
                 {badge}
@@ -149,7 +151,7 @@ export default async function Home({
               </Link>
             </aside>
             </div>
-          </div>
+          </HeroDepth>
       </section>
 
       <div id="hrat" className="zone hp-z1 home-anchor">
