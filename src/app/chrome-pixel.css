@@ -233,11 +233,13 @@ body > footer.site-footer.chrome-px {
 }
 .sf-scene {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: var(--scene);
   background-size: cover; background-position: center bottom; opacity: .9;
   -webkit-mask-image: linear-gradient(transparent, #000 30%);
   mask-image: linear-gradient(transparent, #000 30%);
   animation: sf-scene-in .9s ease-out both;
 }
+@media (max-width: 1023px) { .sf-scene { background-image: var(--scene-m, var(--scene)); } }
 @keyframes sf-scene-in { from { opacity: 0; } to { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .sf-scene { animation: none; } }
 body > footer.site-footer.chrome-px::before {
