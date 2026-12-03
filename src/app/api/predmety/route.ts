@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { REVIEW_GAME, courseStatus, dueIds, normalizeReview } from "@/lib/review";
+import { matchesCourseSubjectScope, readCourseSubjectScope } from "@/lib/course-catalog-state";
 import { CATEGORIES, SUBJECTS } from "@/lib/taxonomy";
 
 type CourseRow = { id: string; slug: string; title: string; category: string; grade: number | null; subject: string | null };
@@ -30,17 +31,21 @@ export type SubjectSummary = {
   due: number;
 };
 
-// GET: postup přihlášeného hráče po předmětech (pro globus na úvodní stránce).
-export async function GET() {
+// Bez filtru zůstává postup napříč všemi kurzy pro globus a medaile.
+export async function GET(request: Request) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return NextResponse.json({ loggedIn: false });
 
+  const scope = readCourseSubjectScope(new URL(request.url).searchParams);
+  if (!scope) return NextResponse.json({ error: "invalid_scope" }, { status: 400 });
+
   try {
-    const [courses, row] = await Promise.all([
+    const [published, row] = await Promise.all([
       loadCourses(),
       prisma.idleState.findUnique({ where: { userId_game: { userId, game: REVIEW_GAME } } }),
     ]);
+    const courses = published.filter((course) => matchesCourseSubjectScope(course, scope));
     const state = normalizeReview(row?.data);
     const subjectOf = new Map(courses.map((c) => [c.id, c.subject]));
     const due = dueIds(state, Date.now());
