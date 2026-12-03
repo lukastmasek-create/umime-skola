@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { fillAdvent, getAdventText } from "@/i18n/advent";
 import { Avatar } from "@/components/Avatar";
 import { adventPrize } from "@/lib/advent";
 import { notifyAccountChanged } from "@/lib/account-events";
+import { prefersReducedMotion } from "@/lib/motion";
 import { BANNERS, type FrameId } from "@/lib/cosmetics";
 import { getShopItem, type ShopItem } from "@/lib/shop";
 
@@ -72,6 +73,21 @@ export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale:
     }
   }
 
+  // Náhled se při pohybu myši mírně natáčí, jako by stál ve výloze.
+  function tilt(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const clamp = (n: number) => Math.max(-1, Math.min(1, n)).toFixed(3);
+    event.currentTarget.style.setProperty("--sx", clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2));
+    event.currentTarget.style.setProperty("--sy", clamp(((event.clientY - rect.top) / rect.height - 0.5) * 2));
+  }
+
+  function untilt(event: ReactPointerEvent<HTMLDivElement>) {
+    event.currentTarget.style.removeProperty("--sx");
+    event.currentTarget.style.removeProperty("--sy");
+  }
+
   const failed = items.some((item) => wear[item.id] === "error");
 
   return (
@@ -94,16 +110,19 @@ export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale:
         )}
         <h3 id="advent-dialog-title">{fillAdvent(t.giftTitle, { d: view.day })}</h3>
 
-        <div className="advent-stage" style={stage ? ({ background: stage } as CSSProperties) : undefined} aria-hidden="true">
-          {avatar ? (
-            <Avatar id={avatar.ref} size={104} frame={frame ? (frame.ref as FrameId) : null} />
-          ) : frame ? (
-            <Avatar id={avatarId} size={104} frame={frame.ref as FrameId} />
-          ) : title ? (
-            <span className="advent-stage-title">{title.names[locale]}</span>
-          ) : stage ? null : (
-            <span className="advent-stage-points">+{points}</span>
-          )}
+        <div className="advent-stage" onPointerMove={tilt} onPointerLeave={untilt} style={stage ? ({ background: stage } as CSSProperties) : undefined} aria-hidden="true">
+          <span className="advent-stage-art">
+            {avatar ? (
+              <Avatar id={avatar.ref} size={104} frame={frame ? (frame.ref as FrameId) : null} />
+            ) : frame ? (
+              <Avatar id={avatarId} size={104} frame={frame.ref as FrameId} />
+            ) : title ? (
+              <span className="advent-stage-title">{title.names[locale]}</span>
+            ) : stage ? null : (
+              <span className="advent-stage-points">+{points}</span>
+            )}
+          </span>
+          {(avatar || frame) && <i className="advent-stage-shadow" />}
         </div>
 
         {items.length > 0 && (
