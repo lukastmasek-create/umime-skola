@@ -37,6 +37,8 @@ import { tr8 } from "@/i18n/config";
 const SKIP_LINK = tr8("Přeskočit na obsah", "Skip to content", "Zum Inhalt springen", "Перейти к содержимому", "Перейти до вмісту", "本文へスキップ", "Saltar al contenido", "Aller au contenu");
 const SITE_INFO_LINKS = tr8("Informace o webu", "Site information", "Informationen zur Website", "Информация о сайте", "Інформація про сайт", "サイト情報", "Información del sitio", "Informations sur le site");
 
+const CONTACT_EMAIL_BREAK = CONTACT_EMAIL.lastIndexOf("@") + 1;
+
 const heading = Pixelify_Sans({
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: "variable",
@@ -179,7 +181,7 @@ export default async function LocaleLayout({
               <div className="sf-contact">
                 <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link">
                   <SketchIcon kind="mail" size={16} className="sketch-chip-ico" />
-                  {CONTACT_EMAIL}
+                  <span>{CONTACT_EMAIL.slice(0, CONTACT_EMAIL_BREAK)}<wbr />{CONTACT_EMAIL.slice(CONTACT_EMAIL_BREAK)}</span>
                 </a>
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
                   <SketchIcon kind="camera" size={16} className="sketch-chip-ico" />
