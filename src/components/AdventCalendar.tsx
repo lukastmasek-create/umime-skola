@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { fillAdvent, getAdventText } from "@/i18n/advent";
 import { Avatar } from "@/components/Avatar";
+import { AdventPrizeDialog, type PrizeView } from "@/components/AdventPrizeDialog";
 import { ADVENT_DOORS, adventPrize } from "@/lib/advent";
 import { BANNERS, type FrameId } from "@/lib/cosmetics";
 import { getShopItem, type ShopItem } from "@/lib/shop";
@@ -197,6 +198,16 @@ const FLAKES = Array.from({ length: 18 }, (_, i) => ({
   delay: -((i * 7) % 13),
   drift: ((i % 5) - 2) * 10,
 }));
+// Přidá se při „zatřesení“ sněhem: víc a rychlejších vloček.
+const EXTRA_FLAKES = Array.from({ length: 34 }, (_, i) => ({
+  left: (i * 23 + 5) % 100,
+  size: 3 + (i % 4),
+  duration: 2.6 + ((i * 3) % 6) / 2,
+  delay: -((i * 5) % 7) / 2,
+  drift: ((i % 7) - 3) * 16,
+}));
+const OPEN_ANGLE = -78;
+const COMMIT_ANGLE = -40;
 const BURST = Array.from({ length: 14 }, (_, i) => {
   const angle = (i / 14) * Math.PI * 2 + 0.2;
   const reach = 34 + (i % 3) * 14;
@@ -211,6 +222,19 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   const [busy, setBusy] = useState<number | null>(null);
   const [fresh, setFresh] = useState<number | null>(null);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
+  const [prizeView, setPrizeView] = useState<PrizeView | null>(null);
+  const [shake, setShake] = useState<number | null>(null);
+  const [fx, setFx] = useState({ lights: false, snow: false });
+  const drag = useRef<{ day: number; id: number; x0: number; y0: number; width: number; active: boolean; angle: number } | null>(null);
+  const suppressClick = useRef(false);
+  const timers = useRef<number[]>([]);
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  };
+  useEffect(() => {
+    const list = timers.current;
+    return () => list.forEach((id) => window.clearTimeout(id));
+  }, []);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -241,14 +265,76 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
     (allOpen
       ? { text: t.merry, error: false }
       : !todayOpen
-        ? { text: fillAdvent(t.today, { d: state.today }), error: false }
+        ? { text: `${fillAdvent(t.today, { d: state.today })} ${t.drag}`, error: false }
         : pending <= 0
           ? { text: t.caughtUp, error: false }
           : { text: t.lead, error: false });
 
+  const avatarId = account?.loggedIn ? account.avatar : "robot";
+
   function recall(day: number) {
-    const names = (adventPrize(day)?.items ?? []).map((id) => getShopItem(id)?.names[locale]).filter(Boolean).join(", ");
-    setMessage({ text: names ? fillAdvent(t.recall, { d: day, i: names }) : fillAdvent(t.opened, { n: adventPrize(day)?.points ?? 0 }), error: false });
+    setPrizeView({ day, amount: null, fresh: false, duplicate: false });
+  }
+
+  // Zamčené okénko se zatřese a řekne, kdy se otevře.
+  function nudge(day: number) {
+    setShake(day);
+    setMessage({ text: fillAdvent(t.locked, { d: day }), error: false });
+    later(() => setShake(null), 600);
+  }
+
+  function lightShow() {
+    setFx((f) => ({ ...f, lights: true }));
+    later(() => setFx((f) => ({ ...f, lights: false })), 5200);
+  }
+
+  function shakeSnow() {
+    setFx((f) => ({ ...f, snow: true }));
+    later(() => setFx((f) => ({ ...f, snow: false })), 4800);
+  }
+
+  // Přetahování dvířek: vodorovný tah vlevo otáčí dvířka kolem pantů; po puštění za čtyřicet stupňů se otevřou.
+  function onPointerDown(event: ReactPointerEvent<HTMLButtonElement>, day: number) {
+    if (event.button !== 0 || busy !== null) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    drag.current = { day, id: event.pointerId, x0: event.clientX, y0: event.clientY, width: Math.max(rect.width, 1), active: false, angle: 0 };
+  }
+
+  function onPointerMove(event: ReactPointerEvent<HTMLButtonElement>, day: number) {
+    const d = drag.current;
+    if (!d || d.day !== day || d.id !== event.pointerId) return;
+    const dx = event.clientX - d.x0;
+    const dy = event.clientY - d.y0;
+    if (!d.active) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      d.active = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.classList.add("is-dragging");
+    }
+    d.angle = Math.max(OPEN_ANGLE, Math.min(0, (dx / (d.width * 0.85)) * -OPEN_ANGLE));
+    event.currentTarget.style.setProperty("--drag", `${d.angle}deg`);
+  }
+
+  function endDrag(event: ReactPointerEvent<HTMLButtonElement>, day: number, cancelled: boolean) {
+    const d = drag.current;
+    if (!d || d.day !== day || d.id !== event.pointerId) return;
+    drag.current = null;
+    if (!d.active) return;
+    const el = event.currentTarget;
+    // Po tahu přijde ještě klik; ten se musí zahodit, ať dvířka neotevře podruhé.
+    suppressClick.current = true;
+    later(() => (suppressClick.current = false), 80);
+    const clear = () => {
+      el.classList.remove("is-dragging", "is-committing");
+      el.style.removeProperty("--drag");
+    };
+    if (!cancelled && d.angle <= COMMIT_ANGLE) {
+      el.classList.add("is-committing");
+      el.style.setProperty("--drag", `${OPEN_ANGLE}deg`);
+      void openDoor(day).finally(clear);
+    } else {
+      clear();
+    }
   }
 
   async function openDoor(day: number) {
@@ -274,6 +360,8 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
         const base = names ? fillAdvent(t.wonItems, { d: day, n: data.amount, i: names }) : fillAdvent(t.won, { d: day, n: data.amount });
         setMessage({ text: dupe ? `${base} ${t.dupe}` : base, error: false });
         notifyAccountChanged();
+        // Dárek se ukáže, až se dvířka rozevřou.
+        later(() => setPrizeView({ day, amount: data.amount, fresh: true, duplicate: dupe }), 850);
       } else if (res.status === 409 && data?.error === "already-open") {
         await load();
       } else {
@@ -291,15 +379,15 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   return (
     <section className="home-advent mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="advent-title">
       <div className="home-advent-depth">
-        <div className="advent home-main-frame">
-          <div className="advent-garland" aria-hidden="true">
+        <div className={`advent home-main-frame${fx.lights ? " is-lights" : ""}${fx.snow ? " is-blizzard" : ""}`}>
+          <button type="button" className="advent-garland" aria-label={t.lights} onClick={lightShow}>
             <svg viewBox="0 0 100 28" preserveAspectRatio="none">
               <path d={`M0 6${" q6.25 18 12.5 0".repeat(BULBS)}`} fill="none" vectorEffect="non-scaling-stroke" />
             </svg>
             {Array.from({ length: BULBS }, (_, i) => (
               <i key={i} style={{ "--i": i, "--bulb": BULB_COLORS[i % BULB_COLORS.length] } as Vars} />
             ))}
-          </div>
+          </button>
           <div className="advent-snow" aria-hidden="true">
             {FLAKES.map((flake, i) => (
               <i
@@ -313,10 +401,26 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                 } as Vars}
               />
             ))}
+            {fx.snow &&
+              EXTRA_FLAKES.map((flake, i) => (
+                <i
+                  key={`extra-${i}`}
+                  className="is-extra"
+                  style={{
+                    "--x": `${flake.left}%`,
+                    "--s": `${flake.size}px`,
+                    "--t": `${flake.duration}s`,
+                    "--w": `${flake.delay}s`,
+                    "--drift": `${flake.drift}px`,
+                  } as Vars}
+                />
+              ))}
           </div>
 
           <header className="advent-head">
-            <PixelArt sprite={SPRITES.tree} className="advent-head-tree" />
+            <button type="button" className="advent-tree" aria-label={t.snow} onClick={shakeSnow}>
+              <PixelArt sprite={SPRITES.tree} className="advent-head-tree" />
+            </button>
             <div className="advent-head-copy">
               <h2 id="advent-title">{t.title}</h2>
               <p className="advent-lead">{t.lead}</p>
@@ -359,6 +463,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                 day === ADVENT_DOORS ? "is-finale" : "",
                 hasGift ? "has-gift" : "",
                 busy === day ? "is-busy" : "",
+                shake === day ? "is-shake" : "",
                 fresh === day ? "is-fresh" : "",
               ]
                 .filter(Boolean)
@@ -368,16 +473,24 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     className={classes}
-                    disabled={locked}
+                    aria-disabled={locked || undefined}
                     aria-label={label}
                     title={locked ? `${fillAdvent(t.locked, { d: day })}${hasGift ? ` · ${t.special}` : ""}` : isOpen ? giftNames || undefined : t.ready}
-                    onClick={() => void openDoor(day)}
+                    onClick={() => {
+                      if (suppressClick.current) return;
+                      if (locked) nudge(day);
+                      else void openDoor(day);
+                    }}
+                    onPointerDown={isOpen || locked ? undefined : (event) => onPointerDown(event, day)}
+                    onPointerMove={isOpen || locked ? undefined : (event) => onPointerMove(event, day)}
+                    onPointerUp={isOpen || locked ? undefined : (event) => endDrag(event, day, false)}
+                    onPointerCancel={isOpen || locked ? undefined : (event) => endDrag(event, day, true)}
                     style={{ "--face": color.face, "--shade": color.shade, "--ink": color.ink, "--ring": color.ring, "--i": index } as Vars}
                   >
                     <span className="advent-room" aria-hidden="true" style={shown.banner && isOpen ? ({ background: shown.banner } as CSSProperties) : undefined}>
                       {isOpen && (
                         <>
-                          <PrizeArt shown={shown} avatarId={account?.loggedIn ? account.avatar : "robot"} fallback={glyph} />
+                          <PrizeArt shown={shown} avatarId={avatarId} fallback={glyph} />
                           <b className="advent-amount">+{amount}</b>
                         </>
                       )}
@@ -402,6 +515,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           <div className="advent-drift" aria-hidden="true" />
         </div>
       </div>
+      {prizeView && <AdventPrizeDialog locale={locale} view={prizeView} avatarId={avatarId} onClose={() => setPrizeView(null)} />}
     </section>
   );
 }

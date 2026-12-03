@@ -1,0 +1,141 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { Locale } from "@/i18n/config";
+import { fillAdvent, getAdventText } from "@/i18n/advent";
+import { Avatar } from "@/components/Avatar";
+import { adventPrize } from "@/lib/advent";
+import { notifyAccountChanged } from "@/lib/account-events";
+import { BANNERS, type FrameId } from "@/lib/cosmetics";
+import { getShopItem, type ShopItem } from "@/lib/shop";
+
+type Vars = CSSProperties & Record<`--${string}`, string | number>;
+type WearState = "idle" | "busy" | "done" | "error";
+
+const CONFETTI_COLORS = ["#ff5a4d", "#ffc933", "#3ddc97", "#5ab8ff", "#fff2d4"] as const;
+const CONFETTI = Array.from({ length: 36 }, (_, i) => ({
+  left: (i * 29 + 7) % 100,
+  delay: ((i * 13) % 20) / 20,
+  duration: 1.6 + ((i * 7) % 10) / 10,
+  drift: ((i % 7) - 3) * 14,
+  color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+}));
+
+// Jak se věc nasadí přes /api/profil (stejné tělo jako v profilu).
+function wearBody(item: ShopItem): Record<string, string> | null {
+  switch (item.kind) {
+    case "avatar": return { avatar: item.ref };
+    case "title": return { title: item.ref };
+    case "frame": return { frame: item.ref };
+    case "banner": return { banner: item.ref };
+    default: return null;
+  }
+}
+
+export type PrizeView = { day: number; amount: number | null; fresh: boolean; duplicate: boolean };
+
+// Okno s dárkem: velký náhled věci, body a tlačítka „nasadit hned“. Otevře se po otevření okénka
+// i při klepnutí na už otevřené okénko.
+export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale: Locale; view: PrizeView; avatarId: string; onClose: () => void }) {
+  const t = getAdventText(locale);
+  const ref = useRef<HTMLDialogElement>(null);
+  const [wear, setWear] = useState<Record<string, WearState>>({});
+  const prize = adventPrize(view.day);
+  const items = (prize?.items ?? []).map((id) => getShopItem(id)).filter((item): item is ShopItem => Boolean(item));
+  const avatar = items.find((i) => i.kind === "avatar");
+  const frame = items.find((i) => i.kind === "frame");
+  const banner = items.find((i) => i.kind === "banner");
+  const title = items.find((i) => i.kind === "title");
+  const stage = banner && banner.ref in BANNERS ? BANNERS[banner.ref] : undefined;
+  const points = view.amount ?? prize?.points ?? 0;
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, []);
+
+  async function wearItem(item: ShopItem) {
+    const body = wearBody(item);
+    if (!body || wear[item.id] === "busy") return;
+    setWear((w) => ({ ...w, [item.id]: "busy" }));
+    try {
+      const res = await fetch("/api/profil", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error();
+      setWear((w) => ({ ...w, [item.id]: "done" }));
+      notifyAccountChanged();
+    } catch {
+      setWear((w) => ({ ...w, [item.id]: "error" }));
+    }
+  }
+
+  const failed = items.some((item) => wear[item.id] === "error");
+
+  return (
+    <dialog
+      ref={ref}
+      className="advent-dialog"
+      aria-labelledby="advent-dialog-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+    >
+      <div className="advent-dialog-card home-main-frame">
+        {view.fresh && (
+          <div className="advent-confetti" aria-hidden="true">
+            {CONFETTI.map((piece, i) => (
+              <i key={i} style={{ "--l": `${piece.left}%`, "--dl": `${piece.delay}s`, "--du": `${piece.duration}s`, "--dr": `${piece.drift}px`, "--c": piece.color } as Vars} />
+            ))}
+          </div>
+        )}
+        <h3 id="advent-dialog-title">{fillAdvent(t.giftTitle, { d: view.day })}</h3>
+
+        <div className="advent-stage" style={stage ? ({ background: stage } as CSSProperties) : undefined} aria-hidden="true">
+          {avatar ? (
+            <Avatar id={avatar.ref} size={104} frame={frame ? (frame.ref as FrameId) : null} />
+          ) : frame ? (
+            <Avatar id={avatarId} size={104} frame={frame.ref as FrameId} />
+          ) : title ? (
+            <span className="advent-stage-title">{title.names[locale]}</span>
+          ) : stage ? null : (
+            <span className="advent-stage-points">+{points}</span>
+          )}
+        </div>
+
+        {items.length > 0 && (
+          <ul className="advent-gifts">
+            {items.map((item) => (
+              <li key={item.id}>
+                {wearBody(item) ? (
+                  <button
+                    type="button"
+                    className="advent-wear"
+                    onClick={() => void wearItem(item)}
+                    disabled={wear[item.id] === "busy" || wear[item.id] === "done"}
+                    aria-live="polite"
+                  >
+                    {fillAdvent(wear[item.id] === "done" ? t.worn : t.wear, { i: item.names[locale] })}
+                  </button>
+                ) : (
+                  <span className="advent-gift-name">{item.names[locale]}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p className="advent-points">+{points} {t.unit}</p>
+        {view.duplicate && <p className="advent-note">{t.dupe}</p>}
+        {failed && <p className="advent-note is-error" role="alert">{t.wearFailed}</p>}
+
+        <button type="button" className="advent-close" onClick={() => ref.current?.close()}>
+          {t.close}
+        </button>
+      </div>
+    </dialog>
+  );
+}
