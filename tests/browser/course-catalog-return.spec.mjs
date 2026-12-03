@@ -24,7 +24,7 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(page).toHaveURL(url => url.pathname + url.search + url.hash === results);
       await expect(page.getByRole("searchbox")).toHaveValue("rovnice & závorky");
       await expect(page.locator(".sb-page")).toHaveAttribute("data-subject", "matematika");
-      await expect(page.locator('.catalog-grade-list [aria-current="page"]')).toHaveAttribute("href", /trida=3/);
+      await expect(page.locator('.gs-nav [aria-current="page"]')).toHaveAttribute("href", /trida=3/);
     });
   });
 }
