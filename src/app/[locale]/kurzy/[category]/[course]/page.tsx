@@ -20,6 +20,7 @@ const sampleLabel = tr8("Ukázková otázka", "Sample question", "Beispielfrage"
 const solutionLabel = tr8("Zobrazit řešení", "Show solution", "Lösung anzeigen", "Показать решение", "Показати розв’язок", "解答を見る", "Mostrar solución", "Afficher la solution");
 
 const DIFFICULTIES = [1, 2, 3, 4, 5];
+const sampleSummary = "min-h-11 cursor-pointer content-center py-2";
 
 // Metadata a stránka sdílejí výsledek v rámci jednoho požadavku.
 const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)[number]["value"]) => {
@@ -164,13 +165,13 @@ export default async function CoursePage({
 
       {sample && (
         <details className="card mb-7 p-4">
-          <summary className="cursor-pointer font-bold">{sampleLabel[locale]}</summary>
+          <summary className={`${sampleSummary} font-bold`}>{sampleLabel[locale]}</summary>
           <p className="mt-4 font-semibold">{sample.prompt}</p>
           <ol className="mt-3 grid list-inside list-decimal gap-2 sm:grid-cols-2">
             {sample.options.map((option, index) => <li key={index} className="rounded-lg bg-[var(--surface-muted)] p-2">{option}</li>)}
           </ol>
           <details className="mt-4">
-            <summary className="cursor-pointer font-semibold">{solutionLabel[locale]}</summary>
+            <summary className={`${sampleSummary} font-semibold`}>{solutionLabel[locale]}</summary>
             <p className="mt-2"><strong>{sample.options[sample.correctIndex]}</strong>{sample.explanation && <> · {sample.explanation}</>}</p>
           </details>
         </details>
