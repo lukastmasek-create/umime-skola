@@ -494,9 +494,9 @@
   border: 3px solid #0b1220;
 }
 .home-px .advent-wear { color: #14132a; background: var(--home-gold); box-shadow: 0 4px 0 #0b1220; transition: translate 0.12s ease, box-shadow 0.12s ease; }
-@media (hover: hover) { .home-px .advent-wear:not(:disabled):hover { translate: 0 -2px; box-shadow: 0 6px 0 #0b1220; } }
-.home-px .advent-wear:not(:disabled):active { translate: 0 3px; box-shadow: 0 1px 0 #0b1220; }
-.home-px .advent-wear:disabled { cursor: default; color: #07210f; background: #3ddc97; }
+@media (hover: hover) { .home-px .advent-wear:not([aria-disabled="true"]):hover { translate: 0 -2px; box-shadow: 0 6px 0 #0b1220; } }
+.home-px .advent-wear:not([aria-disabled="true"]):active { translate: 0 3px; box-shadow: 0 1px 0 #0b1220; }
+.home-px .advent-wear[aria-disabled="true"] { cursor: default; color: #07210f; background: #3ddc97; }
 .home-px .advent-close { color: var(--home-cream); background: transparent; border-color: var(--home-line); }
 .home-px .advent-close:hover { background: #ffffff14; }
 .home-px .advent-wear:focus-visible,

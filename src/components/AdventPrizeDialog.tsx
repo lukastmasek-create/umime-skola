@@ -40,6 +40,7 @@ export type PrizeView = { day: number; amount: number | null; fresh: boolean; du
 export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale: Locale; view: PrizeView; avatarId: string; onClose: () => void }) {
   const t = getAdventText(locale);
   const ref = useRef<HTMLDialogElement>(null);
+  const wearLocked = useRef(new Set<string>());
   const [wear, setWear] = useState<Record<string, WearState>>({});
   const prize = adventPrize(view.day);
   const items = (prize?.items ?? []).map((id) => getShopItem(id)).filter((item): item is ShopItem => Boolean(item));
@@ -61,7 +62,9 @@ export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale:
 
   async function wearItem(item: ShopItem) {
     const body = wearBody(item);
-    if (!body || wear[item.id] === "busy") return;
+    // The button stays focusable, so explicitly prevent duplicate activation while pending or after success.
+    if (!body || wearLocked.current.has(item.id)) return;
+    wearLocked.current.add(item.id);
     setWear((w) => ({ ...w, [item.id]: "busy" }));
     try {
       const res = await fetch("/api/profil", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -69,6 +72,7 @@ export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale:
       setWear((w) => ({ ...w, [item.id]: "done" }));
       notifyAccountChanged();
     } catch {
+      wearLocked.current.delete(item.id);
       setWear((w) => ({ ...w, [item.id]: "error" }));
     }
   }
@@ -130,15 +134,19 @@ export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale:
             {items.map((item) => (
               <li key={item.id}>
                 {wearBody(item) ? (
-                  <button
-                    type="button"
-                    className="advent-wear"
-                    onClick={() => void wearItem(item)}
-                    disabled={wear[item.id] === "busy" || wear[item.id] === "done"}
-                    aria-live="polite"
-                  >
-                    {fillAdvent(wear[item.id] === "done" ? t.worn : t.wear, { i: item.names[locale] })}
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="advent-wear"
+                      onClick={() => void wearItem(item)}
+                      aria-disabled={wear[item.id] === "busy" || wear[item.id] === "done" || undefined}
+                    >
+                      {fillAdvent(wear[item.id] === "done" ? t.worn : t.wear, { i: item.names[locale] })}
+                    </button>
+                    <span className="sr-only" role="status">
+                      {wear[item.id] === "done" ? fillAdvent(t.worn, { i: item.names[locale] }) : ""}
+                    </span>
+                  </>
                 ) : (
                   <span className="advent-gift-name">{item.names[locale]}</span>
                 )}
