@@ -1,0 +1,32 @@
+/* Keep the expanded marker and color feedback; suppress only the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .disclosure,
+  .disclosure > p,
+  .disclosure > summary > *,
+  .disclosure > summary > :global(.home-faq-mark)::after {
+    transition: none !important;
+  }
+
+  .disclosure::details-content { transition: none !important; }
+  .disclosure { rotate: none !important; }
+  .disclosure,
+  .disclosure > summary > * {
+    translate: none !important;
+    scale: none !important;
+  }
+}
+
+:global(html[data-motion="off"]) .disclosure,
+:global(html[data-motion="off"]) .disclosure > p,
+:global(html[data-motion="off"]) .disclosure > summary > *,
+:global(html[data-motion="off"]) .disclosure > summary > :global(.home-faq-mark)::after {
+  transition: none !important;
+}
+
+:global(html[data-motion="off"]) .disclosure::details-content { transition: none !important; }
+:global(html[data-motion="off"]) .disclosure { rotate: none !important; }
+:global(html[data-motion="off"]) .disclosure,
+:global(html[data-motion="off"]) .disclosure > summary > * {
+  translate: none !important;
+  scale: none !important;
+}
