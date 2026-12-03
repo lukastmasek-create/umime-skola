@@ -1,4 +1,8 @@
+import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
+import { SubjectWorld } from "@/components/subject-world/SubjectWorld";
+import "@/components/subject-world/subject-world.css";
+import { getSubjectText } from "@/i18n/subjects";
 import Link from "next/link";
 import { cache } from "react";
 import { notFound } from "next/navigation";
@@ -23,7 +27,6 @@ const sampleLabel = tr8("Ukázková otázka", "Sample question", "Beispielfrage"
 const solutionLabel = tr8("Zobrazit řešení", "Show solution", "Lösung anzeigen", "Показать решение", "Показати розв’язок", "解答を見る", "Mostrar solución", "Afficher la solution");
 
 const DIFFICULTIES = [1, 2, 3, 4, 5];
-const sampleSummary = "min-h-11 cursor-pointer content-center py-2";
 
 // Metadata a stránka sdílejí výsledek v rámci jednoho požadavku.
 const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)[number]["value"]) => {
@@ -113,7 +116,7 @@ export default async function CoursePage({
   const backToCategory = (
     <a
       href={`/${locale}/kurzy/${category.slug}${returnSuffix}${returnSuffix ? `#${COURSE_RESULTS_ANCHOR}` : ""}`}
-      className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-[var(--foreground)] underline underline-offset-4"
+      className="sw-back"
     >
       <span aria-hidden="true">←</span>
       <span>{dict.course.backToCategory}</span>
@@ -135,88 +138,93 @@ export default async function CoursePage({
   const isAvailable = (n: number) => course.levels.some((l) => l.order === n);
 
   const grid = (kind: "kurz" | "test") => (
-    <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <ol className="sw-path">
       {DIFFICULTIES.map((n) => {
         const available = isAvailable(n);
-        const className = `level-card card flex flex-col items-center gap-2 p-4 text-center ${
-          available ? "is-unlocked" : "is-locked"
-        }`;
         const content = (
-          <>
-            <span
-              className={`pill h-10 w-10 items-center justify-center text-base font-bold ${
-                available
-                  ? "bg-[var(--brand-fill)] text-white"
-                  : "bg-[var(--surface-muted)] text-[var(--faint)]"
-              }`}
-            >
-              {available ? n : ""}
+          <span className="sw-stage-in">
+            <span className="sw-num" aria-hidden={!available}>{available ? n : "🔒"}</span>
+            <h3 className="sw-name">{t.difficulties[n - 1]}</h3>
+            <span className="sw-pips" aria-hidden="true">
+              {DIFFICULTIES.map((p) => <i key={p} data-on={p <= n ? "" : undefined} style={{ "--p": p } as CSSProperties} />)}
             </span>
-            <h3 className="text-sm font-semibold">{t.difficulties[n - 1]}</h3>
-            <p className="text-xs text-[var(--faint)]">
-              {available ? `${kind === "kurz" ? t.openCourse : t.openTest} →` : t.locked}
-            </p>
-          </>
+            <span className="sw-go">{available ? `${kind === "kurz" ? t.openCourse : t.openTest} →` : t.locked}</span>
+          </span>
         );
-        return available ? (
-          <Link key={n} href={`${base}/${kind}/${n}`} className={className}>
-            {content}
-          </Link>
-        ) : (
-          <div key={n} className={className}>
-            {content}
-          </div>
+        return (
+          <li key={n} className="sw-stage sw-up" data-state={available ? "open" : "locked"} style={{ "--i": n } as CSSProperties}>
+            {available ? (
+              <Link href={`${base}/${kind}/${n}`} className="sw-stage-link">{content}</Link>
+            ) : (
+              <div className="sw-stage-link">{content}</div>
+            )}
+          </li>
         );
       })}
-    </div>
+    </ol>
   );
 
   const sample = course.questions.find(question => question.options.length === 4 && question.correctIndex >= 0 && question.correctIndex < 4);
   const subject = SUBJECTS.find((item) => item.value === course.subject);
   const seo = seoInput(locale as Locale, category.slug, course);
   const jsonLd = courseJsonLd(seo, courseMetaDescription(seo, dict.categories[category.slug].description));
+  const subjectLabel = subject ? getSubjectText(locale as Locale).labels[subject.value] : null;
   return (
-    <div data-world={subject?.slug} className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
-      <LastCourseMark category={category.slug} course={course.slug} title={course.title} kind="overview" />
-      <div className="mb-4">{backToCategory}</div>
-      <header className="card refresh-course-intro">
-        {subject && <span className="refresh-course-icon" aria-hidden><Icon name={subject.slug} size={56} /></span>}
-        <div>
-          <h1 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>{course.title}</h1>
-          {course.description && <p className="mt-2 text-[var(--muted)]">{course.description}</p>}
-          <div className="flex flex-wrap gap-2">
-            {course.grade && <p className="refresh-course-meta">{gradeLabel(locale, category.slug, course.grade)}</p>}
-            <p className="refresh-course-meta">{questionsLabel[locale]} <strong>{new Intl.NumberFormat(locale).format(course.total)}</strong></p>
-          </div>
+    <div data-world={subject?.slug} className="sw-page">
+      <SubjectWorld slug={subject?.slug} />
+      <div className="sw-wrap">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+        <LastCourseMark category={category.slug} course={course.slug} title={course.title} kind="overview" />
+        {backToCategory}
+        <div className="sw-shadow sw-up">
+          <header className="sw-hero">
+            <div className="sw-hero-in">
+              {subject && <span className="sw-hero-icon" aria-hidden><Icon name={subject.slug} size={64} /></span>}
+              <div>
+                {subjectLabel && <p className="sw-eyebrow">{subjectLabel}</p>}
+                <h1 className="sw-title">{course.title}</h1>
+                {course.description && <p className="sw-lead">{course.description}</p>}
+                <div className="sw-chips">
+                  {course.grade && <p className="sw-chip">{gradeLabel(locale, category.slug, course.grade)}</p>}
+                  <p className="sw-chip">{questionsLabel[locale]} <strong>{new Intl.NumberFormat(locale).format(course.total)}</strong></p>
+                </div>
+              </div>
+            </div>
+          </header>
         </div>
-      </header>
 
-      {sample && (
-        <details className="card mb-7 p-4">
-          <summary className={`${sampleSummary} font-bold`}>{sampleLabel[locale]}</summary>
-          <p className="mt-4 font-semibold">{sample.prompt}</p>
-          <ol className="mt-3 grid list-inside list-decimal gap-2 sm:grid-cols-2">
-            {sample.options.map((option, index) => <li key={index} className="rounded-lg bg-[var(--surface-muted)] p-2">{option}</li>)}
-          </ol>
-          <details className="mt-4">
-            <summary className={`${sampleSummary} font-semibold`}>{solutionLabel[locale]}</summary>
-            <p className="mt-2"><strong>{sample.options[sample.correctIndex]}</strong>{sample.explanation && <> · {sample.explanation}</>}</p>
+        {sample && (
+          <details className="sw-sample sw-up" style={{ "--i": 1 } as CSSProperties}>
+            <summary>{sampleLabel[locale]}</summary>
+            <div className="sw-sample-body">
+              <p><strong>{sample.prompt}</strong></p>
+              <ol>
+                {sample.options.map((option, index) => <li key={index}>{option}</li>)}
+              </ol>
+              <details className="mt-4">
+                <summary>{solutionLabel[locale]}</summary>
+                <p className="mt-2"><strong>{sample.options[sample.correctIndex]}</strong>{sample.explanation && <> · {sample.explanation}</>}</p>
+              </details>
+            </div>
           </details>
-        </details>
-      )}
+        )}
 
-      <h2 className="mb-1 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        {t.coursesTitle}
-      </h2>
-      <p className="mb-4 text-sm text-[var(--faint)]">{t.coursesSubtitle}</p>
-      {grid("kurz")}
+        <section className="sw-sec" data-kind="kurz">
+          <div className="sw-sec-head">
+            <h2><span className="sw-mark" aria-hidden />{t.coursesTitle}</h2>
+            <p>{t.coursesSubtitle}</p>
+          </div>
+          {grid("kurz")}
+        </section>
 
-      <h2 className="mb-1 mt-12 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        {t.testsTitle}
-      </h2>
-      <p className="mb-4 text-sm text-[var(--faint)]">{t.testsSubtitle}</p>
-      {grid("test")}
+        <section className="sw-sec" data-kind="test">
+          <div className="sw-sec-head">
+            <h2><span className="sw-mark" aria-hidden />{t.testsTitle}</h2>
+            <p>{t.testsSubtitle}</p>
+          </div>
+          {grid("test")}
+        </section>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,10 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Icon } from "@/components/Icon";
+import { SubjectWorld } from "@/components/subject-world/SubjectWorld";
+import { getSubjectText } from "@/i18n/subjects";
 import { notFound } from "next/navigation";
-import { getCategoryBySlug } from "@/lib/taxonomy";
+import { SUBJECTS, getCategoryBySlug } from "@/lib/taxonomy";
 import { ACTIVE_GAMES, runLength, type GameInfo } from "@/lib/games";
 import { canPlay } from "@/lib/game-fit";
 import { runnerAllowed } from "@/lib/runner";
@@ -10,6 +14,7 @@ import { gameMeta, getGamesUiText } from "@/i18n/games-meta";
 import { getTestText } from "@/i18n/test";
 import { isLocale, type Locale } from "@/i18n/config";
 import type { GameQuestion } from "@/i18n/game";
+import "@/components/subject-world/subject-world.css";
 import { LastCourseMark } from "@/components/LastCourseMark";
 import { GameBestBadge } from "@/components/GameBestBadge";
 
@@ -34,9 +39,11 @@ export default async function CourseGamesPage({
   let courseTitle: string | null = null;
   let available = false;
   let questions: GameQuestion[] = [];
+  let subjectValue: string | null = null;
   try {
     const data = await loadGameQuestions(courseSlug, category.value, difficulty, 40);
     courseTitle = data?.title ?? null;
+    subjectValue = data?.subject ?? null;
     available = data?.hasLevel ?? false;
     questions = data?.questions ?? [];
   } catch {
@@ -53,76 +60,77 @@ export default async function CourseGamesPage({
     { kind: "classic", title: ui.classic, hint: ui.classicHint, icon: "🧠" },
   ];
 
+  const subject = SUBJECTS.find((item) => item.value === subjectValue);
+  const subjectLabel = subject ? getSubjectText(locale as Locale).labels[subject.value] : null;
+  let order = 0;
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
-      <LastCourseMark category={categorySlug} course={courseSlug} title={courseTitle} kind="kurz" difficulty={difficulty} />
-      <Link
-        href={courseHref}
-        className="mb-4 inline-block text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]"
-      >
-        ← {courseTitle}
-      </Link>
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        {gameText.games} · {testText.difficulties[difficulty - 1]}
-      </h1>
-      <p className="mb-2 text-[var(--muted)]">{testText.coursesSubtitle}</p>
-      <p className="mb-8 text-sm text-[var(--faint)]">
-        {ui.length}: {runLength(difficulty)} {ui.questions}
-      </p>
+    <div data-world={subject?.slug} className="sw-page">
+      <SubjectWorld slug={subject?.slug} />
+      <div className="sw-wrap">
+        <LastCourseMark category={categorySlug} course={courseSlug} title={courseTitle} kind="kurz" difficulty={difficulty} />
+        <Link href={courseHref} className="sw-back">
+          <span aria-hidden>←</span>
+          <span>{courseTitle}</span>
+        </Link>
+        <div className="sw-shadow sw-up">
+          <header className="sw-hero">
+            <div className="sw-hero-in">
+              {subject && <span className="sw-hero-icon" aria-hidden><Icon name={subject.slug} size={64} /></span>}
+              <div>
+                {subjectLabel && <p className="sw-eyebrow">{subjectLabel} · {courseTitle}</p>}
+                <h1 className="sw-title">{gameText.games} · {testText.difficulties[difficulty - 1]}</h1>
+                <p className="sw-lead">{testText.coursesSubtitle}</p>
+                <div className="sw-chips">
+                  <p className="sw-chip">{ui.length}: <strong>{runLength(difficulty)} {ui.questions}</strong></p>
+                  <p className="sw-chip"><strong>{playable.length}</strong> {gameText.games}</p>
+                </div>
+              </div>
+            </div>
+          </header>
+        </div>
 
-      {sections.map((sec) => {
-        const list = playable.filter((g) => g.kind === sec.kind);
-        if (list.length === 0) return null;
-        const isAction = sec.kind === "action";
-        return (
-          <section key={sec.kind} className="mb-12 last:mb-0">
-            <div className="mb-1 flex flex-wrap items-center gap-3">
-              <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-                <span aria-hidden>{sec.icon}</span> {sec.title}
-              </h2>
-              <span className="pill bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-bold text-[var(--muted)]">{list.length}</span>
-            </div>
-            <p className="mb-5 max-w-2xl text-sm text-[var(--muted)]">{sec.hint}</p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((game) => {
-                const meta = gameMeta(game.slug, locale as Locale);
-                return (
-                  <Link
-                    key={game.slug}
-                    href={`${courseHref}/kurz/${difficulty}/hra/${game.slug}`}
-                    className="game-tile card card-hover group relative flex items-center gap-4 p-4 pr-5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--brand-500)]"
-                  >
-                    {game.isNew && (
-                      <span className="pill absolute right-3 top-3 accent-fill px-2 py-0.5 text-xs font-extrabold">
-                        {ui.isNew}
-                      </span>
-                    )}
-                    <span
-                      className="game-tile-emoji flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-4xl transition-transform"
-                      style={{ background: isAction ? "rgba(124,108,255,0.18)" : "rgba(34,197,94,0.16)" }}
-                      aria-hidden
-                    >
-                      {game.emoji}
-                    </span>
-                    <span className="flex min-w-0 flex-1 flex-col gap-1">
-                      <span className="pr-14 font-bold leading-tight">{meta.name}</span>
-                      <span className="line-clamp-2 text-xs leading-snug text-[var(--muted)]">{meta.tag}</span>
-                      <GameBestBadge game={game.slug} course={courseSlug} level={difficulty} label={ui.best} />
-                    </span>
-                    <span
-                      aria-hidden
-                      className="shrink-0 text-lg font-bold text-[var(--faint)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--brand-600)]"
-                    >
-                      →
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
-      {hiddenSome && <p className="text-xs text-[var(--faint)]">ℹ️ {ui.hidden}</p>}
+        {sections.map((sec) => {
+          const list = playable.filter((g) => g.kind === sec.kind);
+          if (list.length === 0) return null;
+          return (
+            <section key={sec.kind} className="sw-sec" data-kind={sec.kind}>
+              <div className="sw-sec-head">
+                <h2>
+                  <span className="sw-mark" aria-hidden />
+                  <span aria-hidden>{sec.icon}</span> {sec.title}
+                  <span className="sw-count">{list.length}</span>
+                </h2>
+                <p>{sec.hint}</p>
+              </div>
+              <ul className="sw-games">
+                {list.map((game) => {
+                  const meta = gameMeta(game.slug, locale as Locale);
+                  const i = order++;
+                  return (
+                    <li key={game.slug} className="sw-game sw-up" style={{ "--i": Math.min(i, 14) } as CSSProperties}>
+                      <Link href={`${courseHref}/kurz/${difficulty}/hra/${game.slug}`} className="sw-game-link">
+                        <span className="sw-game-in">
+                          {game.isNew && <span className="sw-new">{ui.isNew}</span>}
+                          <span className="sw-game-emoji" aria-hidden>{game.emoji}</span>
+                          <span className="sw-game-body">
+                            <span className="sw-game-name">{meta.name}</span>
+                            <span className="sw-game-tag">{meta.tag}</span>
+                            <span className="sw-game-best">
+                              <GameBestBadge game={game.slug} course={courseSlug} level={difficulty} label={ui.best} />
+                            </span>
+                          </span>
+                          <span className="sw-arrow" aria-hidden>→</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+        {hiddenSome && <p className="sw-note">ℹ️ {ui.hidden}</p>}
+      </div>
     </div>
   );
 }

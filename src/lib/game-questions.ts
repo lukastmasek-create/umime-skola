@@ -13,11 +13,12 @@ export async function loadGameQuestions(
   difficulty: number,
   size: number,
   seen: SeenRounds = [],
-): Promise<{ title: string; questions: GameQuestion[]; hasLevel: boolean } | null> {
+): Promise<{ title: string; subject: string | null; questions: GameQuestion[]; hasLevel: boolean } | null> {
   const course = await prisma.course.findFirst({
     where: { slug: courseSlug, category, published: true },
     select: {
       title: true,
+      subject: true,
       levels: { where: { order: difficulty, published: true }, select: { id: true } },
       questions: {
         where: notPlaceholderQuestion(),
@@ -50,5 +51,5 @@ export async function loadGameQuestions(
     correctIndex: q.correctIndex,
     explanation: q.explanation,
   }));
-  return { title: course.title, questions, hasLevel: course.levels.length > 0 };
+  return { title: course.title, subject: course.subject, questions, hasLevel: course.levels.length > 0 };
 }
