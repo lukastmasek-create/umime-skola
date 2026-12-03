@@ -103,14 +103,21 @@ const Source: React.FC<{ text: string; delay?: number }> = ({ text, delay = 20 }
 /* ---------- icons (plain SVG, no emoji fonts needed) ---------- */
 
 const Controller: React.FC<{ size?: number; color?: string }> = ({ size = 520, color = C.violet }) => (
-  <svg width={size} height={size * 0.62} viewBox="40 20 500 320">
-    <path d="M120 40h280c60 0 100 50 112 130l8 70c6 50-22 82-62 82-34 0-52-22-72-52H234c-20 30-38 52-72 52-40 0-68-32-62-82l8-70C120 90 60 40 120 40Z" fill={color} stroke="#080b2a" strokeWidth="14" strokeLinejoin="round" />
-    <rect x="112" y="116" width="26" height="86" rx="8" fill="#fff3d6" />
-    <rect x="82" y="146" width="86" height="26" rx="8" fill="#fff3d6" />
-    <circle cx="378" cy="124" r="20" fill={C.yellow} />
-    <circle cx="428" cy="162" r="20" fill={C.coral} />
-    <circle cx="328" cy="162" r="20" fill={C.mint} />
-    <circle cx="378" cy="198" r="20" fill={C.blue} />
+  <svg width={size} height={size * 0.6} viewBox="-20 20 640 390">
+    <rect x="120" y="44" width="120" height="50" rx="22" fill="#2b2f8f" stroke="#080b2a" strokeWidth="12" />
+    <rect x="360" y="44" width="120" height="50" rx="22" fill="#2b2f8f" stroke="#080b2a" strokeWidth="12" />
+    <path d="M150 70H450C520 70 560 110 580 190L600 290C612 350 570 382 520 372C480 364 460 332 440 292C430 272 420 264 400 264H200C180 264 170 272 160 292C140 332 120 364 80 372C30 382 -12 350 0 290L20 190C40 110 80 70 150 70Z" fill={color} stroke="#080b2a" strokeWidth="12" strokeLinejoin="round" />
+    <path d="M150 84H450C500 84 535 112 552 170" fill="none" stroke="#ffffff" strokeOpacity="0.28" strokeWidth="10" strokeLinecap="round" />
+    <rect x="108" y="156" width="84" height="30" rx="9" fill={C.cream} stroke="#080b2a" strokeWidth="6" />
+    <rect x="135" y="129" width="30" height="84" rx="9" fill={C.cream} stroke="#080b2a" strokeWidth="6" />
+    <circle cx="450" cy="138" r="21" fill={C.yellow} stroke="#080b2a" strokeWidth="6" />
+    <circle cx="482" cy="171" r="21" fill={C.coral} stroke="#080b2a" strokeWidth="6" />
+    <circle cx="450" cy="204" r="21" fill={C.blue} stroke="#080b2a" strokeWidth="6" />
+    <circle cx="418" cy="171" r="21" fill={C.mint} stroke="#080b2a" strokeWidth="6" />
+    <circle cx="238" cy="226" r="34" fill="#1b2268" stroke="#080b2a" strokeWidth="6" />
+    <circle cx="238" cy="226" r="19" fill="#5560d8" />
+    <circle cx="362" cy="226" r="34" fill="#1b2268" stroke="#080b2a" strokeWidth="6" />
+    <circle cx="362" cy="226" r="19" fill="#5560d8" />
   </svg>
 );
 
@@ -167,11 +174,11 @@ export const Hook: React.FC<Props> = ({ from }) => {
         ]}
       />
       <Stage>
-        <div style={{ position: "relative", width: 900, height: 700 }}>
-          <div style={{ position: "absolute", left: 90, top: 60, transform: `scale(${pad}) rotate(${Math.sin(frame / 3) * 3}deg) translateY(${Math.sin(frame / 4) * 10}px)`, filter: "drop-shadow(0 0 40px rgba(124,92,255,.7))" }}>
-            <Controller />
+        <div style={{ position: "relative", width: 900, height: 760 }}>
+          <div style={{ position: "absolute", left: 60, top: 0, transform: `scale(${pad}) rotate(${Math.sin(frame / 3) * 3}deg) translateY(${Math.sin(frame / 4) * 10}px)`, filter: "drop-shadow(0 0 40px rgba(124,92,255,.7))" }}>
+            <Controller size={780} />
           </div>
-          <div style={{ position: "absolute", left: 280, top: 400, transform: `scale(${book}) rotate(${-6 * sad}deg) translateY(${sad * 40}px)`, opacity: book }}>
+          <div style={{ position: "absolute", left: 280, top: 480, transform: `scale(${book}) rotate(${-6 * sad}deg) translateY(${sad * 40}px)`, opacity: book }}>
             <BookIcon size={340} dull={sad} />
           </div>
         </div>
