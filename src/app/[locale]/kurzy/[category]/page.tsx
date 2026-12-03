@@ -169,6 +169,7 @@ export default async function CategoryPage({
         </nav>
       )}
 
+      {/* Výběr předmětu: jednoduché tlačítko pro každý předmět. */}
       <nav aria-label={subjectText.all} className="catalog-subject-list mb-6 flex flex-wrap gap-2">
         <Link prefetch={false} href={filterHref(undefined, selectedGrade)} className={chip(!selectedSubject)} aria-current={!selectedSubject ? "page" : undefined}>
           {subjectText.all}
