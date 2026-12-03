@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { getDailyQuizText } from "@/i18n/daily-quiz";
+import { dailyQuizMsToReset } from "@/lib/daily-quiz";
+import { dayKey } from "@/lib/gamify";
 import { useAccount } from "@/lib/use-account";
 import type { Locale } from "@/i18n/config";
 
-type Status = { loggedIn: boolean; started: boolean; finished: boolean; score: number; points: number; msToNext: number };
+type Status = { loggedIn: boolean; date: string; started: boolean; finished: boolean; score: number; points: number };
 
 // Karta na úvodní stránce: stav dnešního denního kvízu a odkaz na hru.
 export function DailyQuizTeaser({ locale }: { locale: Locale }) {
@@ -17,25 +19,51 @@ export function DailyQuizTeaser({ locale }: { locale: Locale }) {
   const [s, setS] = useState<Status | null>(null);
 
   useEffect(() => {
-    if (!loggedIn) return;
-    const controller = new AbortController();
-    fetch("/api/denni-kviz", { signal: controller.signal })
-      .then((r) => r.json())
-      .then((d) => !controller.signal.aborted && !d.error && setS(d))
-      .catch(() => {});
-    return () => controller.abort();
+    if (!loggedIn) {
+      setS(null);
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout>;
+    let controller: AbortController | undefined;
+    let requestedDay: string | undefined;
+
+    function syncDay() {
+      const now = Date.now();
+      const day = dayKey(new Date(now));
+      clearTimeout(timer);
+      timer = setTimeout(syncDay, dailyQuizMsToReset(now));
+      if (day === requestedDay) return;
+
+      requestedDay = day;
+      setS(null);
+      controller?.abort();
+      const request = new AbortController();
+      controller = request;
+      fetch("/api/denni-kviz", { signal: request.signal })
+        .then((r) => r.ok ? r.json() : null)
+        .then((d: Status | null) => {
+          if (!request.signal.aborted && d?.date === day && day === dayKey(new Date())) setS(d);
+        })
+        .catch(() => {});
+    }
+
+    syncDay();
+    window.addEventListener("pageshow", syncDay);
+    document.addEventListener("visibilitychange", syncDay);
+    return () => {
+      clearTimeout(timer);
+      controller?.abort();
+      window.removeEventListener("pageshow", syncDay);
+      document.removeEventListener("visibilitychange", syncDay);
+    };
   }, [loggedIn]);
 
-  // Obecnou pozvánku na denní kvíz ukazuje lobby hned pod tímto blokem; tady jen osobní stav
-  // (rozehraný nebo dokončený kvíz), aby se stejná nabídka neopakovala dvakrát za sebou.
-  if (!loggedIn || !s || !s.loggedIn || !(s.started || s.finished)) return null;
-  const left = `${Math.floor(s.msToNext / 3_600_000)} h ${Math.floor((s.msToNext % 3_600_000) / 60_000)} min`;
-  const done = s.loggedIn && s.finished;
+  // The lobby owns the live countdown; this card shows only the current day's personal result.
+  if (!loggedIn || !s?.loggedIn || !(s.started || s.finished)) return null;
+  const done = s.finished;
   const text = done
-    ? t.teaserDone.replace("{n}", String(s.score)).replace("{p}", String(s.points)).replace("{t}", left)
-    : s.loggedIn && s.started
-      ? t.teaserContinue
-      : t.teaserWaiting;
+    ? t.teaserDone.replace("{n}", String(s.score)).replace("{p}", String(s.points))
+    : t.teaserContinue;
 
   return (
     <div className="home-daily-card home-main-frame flex flex-wrap items-center gap-4 p-5">
