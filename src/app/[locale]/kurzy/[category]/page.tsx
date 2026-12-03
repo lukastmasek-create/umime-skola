@@ -31,6 +31,8 @@ import { tr8 } from "@/i18n/config";
 const PREVIEW_PER_SUBJECT = 6;
 const SHOW_ALL = tr8("Zobrazit vše", "Show all", "Alle anzeigen", "Показать все", "Показати все", "すべて表示", "Ver todo", "Tout afficher");
 
+const CLEAR_FILTERS = tr8("Zrušit filtry", "Clear filters", "Filter zurücksetzen", "Сбросить фильтры", "Скинути фільтри", "絞り込みを解除", "Quitar filtros", "Effacer les filtres");
+
 export const revalidate = 0;
 
 type Course = {
@@ -68,6 +70,7 @@ export default async function CategoryPage({
   const { subject: selectedSubject, grade: selectedGrade, query } = readCourseCatalogState(category.slug, await searchParams);
   const availableGrades = GRADES[category.slug];
   const courseReturnQuery = courseCatalogQuery(selectedSubject?.slug, selectedGrade, query);
+  const clearFiltersHref = `/${locale}/kurzy/${category.slug}${courseCatalogQuery(undefined, undefined, query)}#${COURSE_RESULTS_ANCHOR}`;
 
   // Výběr předmětu a vymazání hledání odkazují přímo na seznam kurzů.
   const filterHref = (subjectSlug?: string, grade?: number, { clearSearch = false } = {}) => {
@@ -109,6 +112,8 @@ export default async function CategoryPage({
   // Hledání mezi právě zobrazenými kurzy (po filtru předmětu a třídy).
   const hasSearchCandidates = courses.length > 0;
   if (query) courses = courses.filter(courseQueryFilter(query));
+  const canClearSearch = !loadFailed && query && hasSearchCandidates;
+  const canClearFilters = !loadFailed && (selectedSubject || selectedGrade);
 
   // Seskupení: předmět -> kategorie (obor) -> kurzy. V přehledu (bez předmětu a hledání) jen ukázka.
   const collapsed = !selectedSubject && !query;
@@ -202,14 +207,26 @@ export default async function CategoryPage({
                   ? dict.category.noCoursesFiltered
                   : dict.category.noCourses}
           </p>
-          {!loadFailed && query && hasSearchCandidates && (
-            <Link
-              prefetch={false}
-              href={filterHref(selectedSubject?.slug, selectedGrade, { clearSearch: true })}
-              className="mt-4 inline-flex min-h-11 max-w-full items-center px-3 py-2 font-semibold text-[var(--foreground)] underline underline-offset-4"
-            >
-              {siteSearch.clear[locale]}
-            </Link>
+          {(canClearSearch || canClearFilters) && (
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {canClearSearch && (
+                <Link
+                  prefetch={false}
+                  href={filterHref(selectedSubject?.slug, selectedGrade, { clearSearch: true })}
+                  className="inline-flex min-h-11 max-w-full items-center px-3 py-2 font-semibold text-[var(--foreground)] underline underline-offset-4"
+                >
+                  {siteSearch.clear[locale]}
+                </Link>
+              )}
+              {canClearFilters && (
+                <a
+                  href={clearFiltersHref}
+                  className="inline-flex min-h-11 max-w-full items-center px-3 py-2 font-semibold text-[var(--foreground)] underline underline-offset-4"
+                >
+                  {CLEAR_FILTERS[locale]}
+                </a>
+              )}
+            </div>
           )}
         </div>
       ) : (
