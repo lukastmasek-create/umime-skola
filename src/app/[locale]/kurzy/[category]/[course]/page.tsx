@@ -23,6 +23,8 @@ export const revalidate = 0;
 
 const questionsLabel = tr8("Počet otázek", "Questions", "Anzahl der Fragen", "Количество вопросов", "Кількість запитань", "問題数", "Preguntas", "Nombre de questions");
 
+const sectionNavLabel = tr8("Sekce kurzu", "Course sections", "Kursbereiche", "Разделы курса", "Розділи курсу", "コースのセクション", "Secciones del curso", "Sections du cours");
+
 const sampleLabel = tr8("Ukázková otázka", "Sample question", "Beispielfrage", "Пример вопроса", "Приклад запитання", "例題", "Pregunta de ejemplo", "Question d’exemple");
 const solutionLabel = tr8("Zobrazit řešení", "Show solution", "Lösung anzeigen", "Показать решение", "Показати розв’язок", "解答を見る", "Mostrar solución", "Afficher la solution");
 
@@ -193,6 +195,11 @@ export default async function CoursePage({
           </header>
         </div>
 
+        <nav className="sw-section-nav" aria-label={sectionNavLabel[locale]}>
+          <a href="#kurzy-kurzu"><span>{t.coursesTitle}</span><span aria-hidden="true">↓</span></a>
+          <a href="#testy-kurzu"><span>{t.testsTitle}</span><span aria-hidden="true">↓</span></a>
+        </nav>
+
         {sample && (
           <details className="sw-sample sw-up" style={{ "--i": 1 } as CSSProperties}>
             <summary>{sampleLabel[locale]}</summary>
@@ -211,7 +218,7 @@ export default async function CoursePage({
 
         <section className="sw-sec" data-kind="kurz">
           <div className="sw-sec-head">
-            <h2><span className="sw-mark" aria-hidden />{t.coursesTitle}</h2>
+            <h2 id="kurzy-kurzu" tabIndex={-1}><span className="sw-mark" aria-hidden />{t.coursesTitle}</h2>
             <p>{t.coursesSubtitle}</p>
           </div>
           {grid("kurz")}
@@ -219,7 +226,7 @@ export default async function CoursePage({
 
         <section className="sw-sec" data-kind="test">
           <div className="sw-sec-head">
-            <h2><span className="sw-mark" aria-hidden />{t.testsTitle}</h2>
+            <h2 id="testy-kurzu" tabIndex={-1}><span className="sw-mark" aria-hidden />{t.testsTitle}</h2>
             <p>{t.testsSubtitle}</p>
           </div>
           {grid("test")}
