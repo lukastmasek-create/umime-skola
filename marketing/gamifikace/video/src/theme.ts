@@ -1,4 +1,4 @@
-export const FONT = "Fredoka, system-ui, sans-serif";
+export const FONT = "Nunito, system-ui, sans-serif";
 export const C = {
   navy: "#10163f",
   ink: "#080b2a",

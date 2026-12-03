@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, FPS } from "./theme";
 import { Chip } from "./parts";
-import { Burst, Glow, Ring, SpeedLines, Wipe } from "./fx";
+import { Glow, Ring, SpeedLines, Wipe } from "./fx";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const STROKE = { WebkitTextStroke: "10px #080b2a", paintOrder: "stroke fill" } as const;
@@ -48,10 +48,9 @@ const Phrases: React.FC<{ from: number; items: Item[]; accent: string; top?: num
   const shake = it.shake ? Math.sin(local * 1.9) * 26 * Math.max(0, 1 - local / 14) : 0;
   return (
     <>
-    <Burst at={Math.round(it.t * FPS) - from} x={540} y={top + size * 0.8} n={12} power={300} colors={[it.color ?? accent, C.cream, it.color ?? accent]} life={22} />
     <div
       style={{
-        position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 700,
+        position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800,
         fontSize: size, lineHeight: 1.08, ...STROKE, transform: `scale(${punch}) translateX(${shake}px)`,
       }}
     >
@@ -157,7 +156,6 @@ export const Hook: React.FC<Props> = ({ from }) => {
   return (
     <Shell>
       <Glow color={C.violet} y={1050} />
-      <Burst at={8} y={1000} n={18} power={420} />
       <Ring at={8} y={1000} color={C.violet} />
       <Phrases
         from={from}
@@ -191,7 +189,6 @@ export const Lazy: React.FC<Props> = ({ from }) => {
       <Glow color={C.mint} y={1050} />
       <SpeedLines at={48} color={C.mint} y={1050} />
       <Ring at={48} y={1050} color={C.mint} />
-      <Burst at={48} y={1050} n={20} power={480} colors={[C.mint, C.cream, C.yellow]} />
       <Phrases
         from={from}
         accent={C.coral}
@@ -221,9 +218,7 @@ export const Meta: React.FC<Props> = ({ from }) => {
   return (
     <Shell>
       <Glow color={C.yellow} y={1050} />
-      <Burst at={8} y={1050} n={14} power={400} />
       <Ring at={56} x={760} y={1260} color={C.coral} />
-      <Burst at={56} x={760} y={1260} n={16} power={300} colors={[C.coral, C.yellow, C.cream]} />
       <Phrases
         from={from}
         accent={C.blue}
@@ -235,13 +230,13 @@ export const Meta: React.FC<Props> = ({ from }) => {
       <Stage>
         <div style={{ position: "relative", transform: `scale(${card}) rotate(${-4 + (1 - card) * 20}deg)` }}>
           <div style={{ width: 640, height: 780, borderRadius: 40, background: C.cream, boxShadow: "0 40px 80px rgba(0,0,0,.45), 0 10px 0 #d9c9a0", padding: "60px 56px", boxSizing: "border-box" }}>
-            <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 46, color: C.panel }}>Bai, Hew &amp; Huang</div>
+            <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, color: C.panel }}>Bai, Hew &amp; Huang</div>
             <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 34, color: "#5a6199", marginTop: 6 }}>Educational Research Review</div>
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <div key={i} style={{ height: 18, borderRadius: 9, background: "#cfd8f5", marginTop: i === 0 ? 70 : 34, width: i % 3 === 2 ? "62%" : "100%" }} />
             ))}
           </div>
-          <div style={{ position: "absolute", right: -50, bottom: -40, transform: `scale(${stamp}) rotate(-12deg)`, background: C.coral, borderRadius: 30, padding: "8px 40px", fontFamily: FONT, fontWeight: 700, fontSize: 110, color: "#fff", boxShadow: "0 10px 0 #b3321a" }}>2020</div>
+          <div style={{ position: "absolute", right: -50, bottom: -40, transform: `scale(${stamp}) rotate(-12deg)`, background: C.coral, borderRadius: 30, padding: "8px 40px", fontFamily: FONT, fontWeight: 800, fontSize: 110, color: "#fff", boxShadow: "0 10px 0 #b3321a" }}>2020</div>
         </div>
       </Stage>
     </Shell>
@@ -263,17 +258,15 @@ export const Numbers: React.FC<Props> = ({ from }) => {
   const b = pop(frame, 26, 9, 200);
   const tile = (bg: string, shadow: string, scale: number, big: React.ReactNode, label: string) => (
     <div style={{ transform: `scale(${scale}) rotate(${(1 - scale) * -10}deg)`, opacity: Math.min(1, scale * 2), background: bg, borderRadius: 50, boxShadow: `0 16px 0 ${shadow}`, padding: "28px 70px 34px", textAlign: "center", minWidth: 600 }}>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 190, lineHeight: 1, color: C.ink }}>{big}</div>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 70, color: C.ink, opacity: 0.8 }}>{label}</div>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 190, lineHeight: 1, color: C.ink }}>{big}</div>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 70, color: C.ink, opacity: 0.8 }}>{label}</div>
     </div>
   );
   return (
     <Shell>
       <Glow color={C.blue} y={1000} />
       <Ring at={2} y={880} color={C.blue} />
-      <Burst at={2} y={880} n={16} power={420} colors={[C.blue, C.cream, C.yellow]} />
       <Ring at={26} y={1200} color={C.mint} />
-      <Burst at={26} y={1200} n={20} power={460} colors={[C.mint, C.cream, C.yellow]} />
       <Phrases
         from={from}
         accent={C.yellow}
@@ -302,7 +295,6 @@ export const Result: React.FC<Props> = ({ from }) => {
     <Shell>
       <Glow color={C.mint} y={1000} />
       <SpeedLines at={2} color={C.coral} />
-      <Burst at={99} x={800} y={820} n={22} power={520} colors={[C.yellow, C.cream, C.coral]} />
       <Ring at={99} x={800} y={820} color={C.yellow} />
       <Phrases
         from={from}
@@ -316,12 +308,12 @@ export const Result: React.FC<Props> = ({ from }) => {
       />
       <Stage dy={30}>
         {frame < 26 ? (
-          <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 420, color: C.coral, ...STROKE, transform: `scale(${q}) rotate(${(1 - q) * 25}deg)` }}>?</div>
+          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 420, color: C.coral, ...STROKE, transform: `scale(${q}) rotate(${(1 - q) * 25}deg)` }}>?</div>
         ) : (
           <div style={{ position: "relative", display: "flex", alignItems: "flex-end", gap: 70, height: 520 }}>
             <div style={{ width: 230, height: 230 * bars, borderRadius: 30, background: "#6b74c9", boxShadow: "0 10px 0 #3a4399" }} />
             <div style={{ width: 230, height: 380 * bars, borderRadius: 30, background: C.mint, boxShadow: "0 10px 0 #1fa56b" }} />
-            <div style={{ position: "absolute", right: -110, top: -70, transform: `scale(${g}) rotate(8deg)`, background: C.yellow, borderRadius: 40, boxShadow: "0 12px 0 #c99410", padding: "6px 44px 12px", fontFamily: FONT, fontWeight: 700, fontSize: 130, color: C.ink, opacity: Math.min(1, g * 2) }}>
+            <div style={{ position: "absolute", right: -110, top: -70, transform: `scale(${g}) rotate(8deg)`, background: C.yellow, borderRadius: 40, boxShadow: "0 12px 0 #c99410", padding: "6px 44px 12px", fontFamily: FONT, fontWeight: 800, fontSize: 130, color: C.ink, opacity: Math.min(1, g * 2) }}>
               g = 0,5
             </div>
           </div>
@@ -345,19 +337,15 @@ export const Pillars: React.FC<Props> = ({ from }) => {
     return (
       <div style={{ transform: `translateX(${(1 - s) * (d % 2 ? 500 : -500)}px) scale(${1 + (all > 0.01 ? 0.04 * Math.sin(Math.min(1, all) * Math.PI) : 0)})`, opacity: Math.min(1, s * 2), display: "flex", alignItems: "center", gap: 36, background: bg, borderRadius: 60, boxShadow: `0 14px 0 ${shadow}`, padding: "22px 60px 22px 36px", width: 760 }}>
         <div style={{ width: 120, height: 120, borderRadius: 60, background: "rgba(8,11,42,.18)", display: "flex", alignItems: "center", justifyContent: "center" }}>{icon}</div>
-        <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 100, color: C.ink }}>{label}</div>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 100, color: C.ink }}>{label}</div>
       </div>
     );
   };
   return (
     <Shell>
       <Glow color={C.violet} y={1050} />
-      <Burst at={74} x={540} y={820} n={12} power={300} colors={[C.blue, C.cream]} />
-      <Burst at={98} x={540} y={1010} n={12} power={300} colors={[C.yellow, C.cream]} />
-      <Burst at={122} x={540} y={1200} n={12} power={300} colors={[C.mint, C.cream]} />
       <SpeedLines at={143} color={C.yellow} y={1010} />
       <Ring at={143} y={1010} color={C.yellow} size={700} />
-      <Burst at={143} y={1010} n={28} power={640} />
       <Phrases
         from={from}
         accent={C.violet}
@@ -388,15 +376,12 @@ export const Points: React.FC<Props> = ({ from }) => {
   const cell = (s: number, label: string, bg: string, shadow: string, icon: React.ReactNode, rot: number) => (
     <div style={{ transform: `scale(${s}) rotate(${rot * (2 - s)}deg)`, opacity: Math.min(1, s * 2), textAlign: "center" }}>
       <div style={{ width: 270, height: 270, borderRadius: 70, background: bg, boxShadow: `0 16px 0 ${shadow}`, display: "flex", alignItems: "center", justifyContent: "center" }}>{icon}</div>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 64, color: C.cream, marginTop: 30, ...STROKE, WebkitTextStroke: "8px #080b2a" }}>{label}</div>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 64, color: C.cream, marginTop: 30, ...STROKE, WebkitTextStroke: "8px #080b2a" }}>{label}</div>
     </div>
   );
   return (
     <Shell>
       <Glow color={C.yellow} y={1000} />
-      <Burst at={1} x={234} y={980} n={12} power={300} colors={[C.yellow, C.cream]} />
-      <Burst at={21} x={540} y={980} n={12} power={300} colors={[C.blue, C.cream]} />
-      <Burst at={43} x={846} y={980} n={12} power={300} colors={[C.coral, C.yellow]} />
       <Phrases
         from={from}
         accent={C.yellow}
@@ -452,7 +437,7 @@ export const Xp: React.FC<Props> = ({ from }) => {
           {star(hits[2], 480, 20, 90)}
           {star(hits[3], 640, 0, 120)}
           {star(hits[4], 760, 20, 90)}
-          <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 80, color: C.cream, marginTop: 50, textAlign: "center", ...STROKE, WebkitTextStroke: "8px #080b2a" }}>
+          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 80, color: C.cream, marginTop: 50, textAlign: "center", ...STROKE, WebkitTextStroke: "8px #080b2a" }}>
             +1 <span style={{ color: C.mint }}>správně</span>
           </div>
         </div>
@@ -473,8 +458,6 @@ export const Win: React.FC<Props> = ({ from }) => {
       <Glow color={C.mint} y={1000} size={1100} />
       <SpeedLines at={4} color={C.mint} y={1000} life={20} />
       <Ring at={4} y={1000} color={C.mint} size={700} />
-      <Burst at={4} y={1000} n={34} power={700} />
-      <Burst at={13} y={1000} n={22} power={520} colors={[C.yellow, C.cream, C.mint]} />
       <Phrases
         from={from}
         accent={C.mint}
@@ -506,7 +489,6 @@ export const Context: React.FC<Props> = ({ from }) => {
   return (
     <Shell>
       <Glow color={C.blue} y={1000} />
-      <Burst at={8} y={1000} n={14} power={420} colors={[C.blue, C.cream, C.mint]} />
       <Phrases
         from={from}
         accent={C.yellow}
@@ -527,7 +509,7 @@ export const Context: React.FC<Props> = ({ from }) => {
             </g>
             <circle cx="150" cy="150" r="18" fill={C.yellow} stroke="#080b2a" strokeWidth="6" />
           </svg>
-          <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 52, color: C.cream, marginTop: 6 }}>Hamari, Koivisto &amp; Sarsa</div>
+          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 52, color: C.cream, marginTop: 6 }}>Hamari, Koivisto &amp; Sarsa</div>
           <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 40, color: "#b9c4ff" }}>2014 · 24 studií · záleží na kontextu</div>
         </div>
       </Stage>
@@ -544,7 +526,6 @@ export const End: React.FC<Props> = ({ from }) => {
     <Shell>
       <Glow color={C.violet} y={1100} size={1100} />
       <Ring at={68} y={1000} color={C.yellow} size={600} />
-      <Burst at={68} y={1000} n={30} power={640} />
       <Ring at={92} y={1000} color={C.violet} size={600} />
       <Phrases
         from={from}
@@ -559,8 +540,8 @@ export const End: React.FC<Props> = ({ from }) => {
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 44 }}>
           <Img src={staticFile("ikona.svg")} style={{ width: 240, height: 240, transform: `scale(${icon})` }} />
           <div style={{ transform: `scale(${pro})`, opacity: Math.min(1, pro * 2), display: "flex", alignItems: "center", gap: 26 }}>
-            <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 92, color: C.cream, ...STROKE }}>Učíme</div>
-            <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 92, color: "#fff", background: `linear-gradient(160deg, #9b82ff, ${C.violet})`, borderRadius: 30, padding: "4px 36px", boxShadow: "0 10px 0 #4a34c4" }}>PRO</div>
+            <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 92, color: C.cream, ...STROKE }}>Učíme</div>
+            <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 92, color: "#fff", background: `linear-gradient(160deg, #9b82ff, ${C.violet})`, borderRadius: 30, padding: "4px 36px", boxShadow: "0 10px 0 #4a34c4" }}>PRO</div>
           </div>
           <div style={{ opacity: Math.min(1, url * 2), transform: `translateY(${(1 - url) * 30}px)` }}>
             <Chip label="ucimesehrou.org" bg={C.yellow} size={52} />

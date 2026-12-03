@@ -29,7 +29,7 @@ export const Headline: React.FC<{ lines: string[]; accent: string }> = ({ lines,
     <div
       style={{
         position: "absolute", top: 230, left: 0, right: 0, textAlign: "center",
-        fontFamily: FONT, fontWeight: 700, fontSize: size, lineHeight: 1.1,
+        fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.1,
         WebkitTextStroke: "10px #080b2a", paintOrder: "stroke fill",
       }}
     >
@@ -65,7 +65,7 @@ export const Notebook: React.FC<{ scale?: number; rot?: number }> = ({ scale = 1
       <div key={i} style={{ position: "absolute", top: 30, left: 70 + i * 120, width: 36, height: 36, borderRadius: 18, background: C.navy }} />
     ))}
     <div style={{ position: "absolute", left: 84, top: 96, bottom: 0, width: 5, background: C.coral, opacity: 0.7 }} />
-    <div style={{ position: "absolute", left: 120, top: 270, fontFamily: FONT, fontWeight: 700, fontSize: 68, color: C.panel, whiteSpace: "nowrap" }}>
+    <div style={{ position: "absolute", left: 120, top: 270, fontFamily: FONT, fontWeight: 800, fontSize: 68, color: C.panel, whiteSpace: "nowrap" }}>
       2/3 + 3/4 = <span style={{ color: C.coral }}>?</span>
     </div>
   </div>

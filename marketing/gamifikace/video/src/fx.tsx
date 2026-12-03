@@ -11,34 +11,6 @@ const PALETTE = [C.yellow, C.coral, C.blue, C.mint, C.cream];
 
 export const WipeCtx = React.createContext<string>(C.blue);
 
-// Short confetti-like burst. `at` is the scene-relative frame it fires on.
-export const Burst: React.FC<{ at: number; x?: number; y?: number; n?: number; power?: number; colors?: string[]; life?: number }> = ({ at, x = 540, y = 960, n = 16, power = 340, colors = PALETTE, life = 30 }) => {
-  const d = useCurrentFrame() - at;
-  if (d < 0 || d > life) return null;
-  const p = d / life;
-  const ease = 1 - Math.pow(1 - p, 3);
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {Array.from({ length: n }).map((_, i) => {
-        const a = (i / n) * Math.PI * 2 + rnd(i) * 0.6;
-        const dist = power * ease * (0.55 + rnd(i + 9) * 0.9);
-        const size = 14 + rnd(i + 3) * 26;
-        const round = rnd(i + 5) > 0.5;
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute", left: x + Math.cos(a) * dist - size / 2, top: y + Math.sin(a) * dist + p * p * 90 - size / 2,
-              width: size, height: size, borderRadius: round ? "50%" : size * 0.22, background: colors[i % colors.length],
-              opacity: 1 - p * p, transform: `rotate(${p * (200 + rnd(i) * 300)}deg) scale(${1 - p * 0.4})`,
-            }}
-          />
-        );
-      })}
-    </AbsoluteFill>
-  );
-};
-
 export const Ring: React.FC<{ at: number; x?: number; y?: number; color?: string; size?: number; life?: number }> = ({ at, x = 540, y = 960, color = C.cream, size = 500, life = 22 }) => {
   const d = useCurrentFrame() - at;
   if (d < 0 || d > life) return null;
