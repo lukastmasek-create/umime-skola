@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { tr8, type Locale } from "@/i18n/config";
-import { lastCoursePath, loadLastCourse, type LastCourse } from "@/lib/last-course";
+import { LAST_COURSE_KEY, lastCoursePath, loadLastCourse, type LastCourse } from "@/lib/last-course";
 
 const HEADING = tr8("Pokračuj v učení", "Keep learning", "Weiterlernen", "Продолжить обучение", "Продовжити навчання", "学習をつづける", "Sigue aprendiendo", "Continuer à apprendre");
 const ACTION = tr8("Pokračovat", "Continue", "Weiter", "Продолжить", "Продовжити", "続ける", "Continuar", "Continuer");
@@ -11,7 +11,23 @@ const ACTION = tr8("Pokračovat", "Continue", "Weiter", "Продолжить", 
 // Karta „kde jsi skončil“: ukáže se jen tehdy, když si toto zařízení opravdu pamatuje otevřený kurz.
 export function HomeContinue({ locale, difficulties }: { locale: Locale; difficulties: readonly string[] }) {
   const [last, setLast] = useState<LastCourse | null>(null);
-  useEffect(() => setLast(loadLastCourse()), []);
+  useEffect(() => {
+    const refresh = () => setLast(loadLastCourse());
+    const onStorage = ({ key }: StorageEvent) => {
+      if (key === LAST_COURSE_KEY || key === null) refresh();
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) refresh();
+    };
+
+    refresh();
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, []);
   if (!last) return null;
 
   const level = last.difficulty ? difficulties[last.difficulty - 1] : null;
