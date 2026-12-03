@@ -85,17 +85,22 @@ export default async function CoursePage({
 
   const course = await getCourse(courseSlug, category.value).catch(() => null);
 
+  const backToCategory = (
+    <Link
+      href={`/${locale}/kurzy/${category.slug}`}
+      className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-[var(--foreground)] underline underline-offset-4"
+    >
+      <span aria-hidden="true">←</span>
+      <span>{dict.course.backToCategory}</span>
+    </Link>
+  );
+
   if (!course) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16 text-center">
         <div className="card p-10">
           <p className="text-[var(--muted)]">{dict.course.notFound}</p>
-          <Link
-            href={`/${locale}/kurzy/${category.slug}`}
-            className="mt-4 inline-block text-sm font-semibold text-[var(--brand-600)] hover:underline"
-          >
-            ← {dict.course.backToCategory}
-          </Link>
+          <div className="mt-4">{backToCategory}</div>
         </div>
       </div>
     );
@@ -145,12 +150,7 @@ export default async function CoursePage({
   const subject = SUBJECTS.find((item) => item.value === course.subject);
   return (
     <div data-world={subject?.slug} className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
-      <Link
-        href={`/${locale}/kurzy/${category.slug}`}
-        className="mb-4 inline-block text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]"
-      >
-        ← {dict.course.backToCategory}
-      </Link>
+      <div className="mb-4">{backToCategory}</div>
       <header className="card refresh-course-intro">
         {subject && <span className="refresh-course-icon" aria-hidden><Icon name={subject.slug} size={56} /></span>}
         <div>
