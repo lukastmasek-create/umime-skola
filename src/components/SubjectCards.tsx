@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { useAccount } from "@/lib/use-account";
+import { tr8, type Locale } from "@/i18n/config";
+import type { CategorySlug } from "@/lib/taxonomy";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { SubjectSummary } from "@/app/api/predmety/route";
 
@@ -21,10 +23,23 @@ type Props = {
   allLabel: string;
   allActive: boolean;
   selectedSlug?: string;
+  category: CategorySlug;
+  grade?: number;
+  locale: Locale;
   items: SubjectCardItem[];
 };
 
 const WORLD_DIR = "/home/subjects";
+const COMPLETED = tr8(
+  "Dokončeno: {done} z {total}",
+  "Courses completed: {done} of {total}",
+  "Abgeschlossene Kurse: {done} von {total}",
+  "Пройдено курсов: {done} из {total}",
+  "Пройдено курсів: {done} з {total}",
+  "完了したコース：{total}件中{done}件",
+  "Cursos completados: {done} de {total}",
+  "Cours terminés : {done} sur {total}",
+);
 
 // Pixel motes rising behind the icon (only while the card is hovered, focused or selected) and the burst on click.
 const MOTES = [
@@ -43,10 +58,15 @@ const BURST = Array.from({ length: 10 }, (_, i) => {
 const TILT_X = 9;
 const TILT_Y = 12;
 
-export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selectedSlug, items }: Props) {
+export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selectedSlug, category, grade, locale, items }: Props) {
   const root = useRef<HTMLElement>(null);
   const [account] = useAccount();
-  const [progress, setProgress] = useState<Record<string, SubjectSummary> | null>(null);
+  const descriptionId = useId();
+  const number = new Intl.NumberFormat(locale);
+  const scope = new URLSearchParams({ category });
+  if (grade !== undefined) scope.set("trida", String(grade));
+  const progressUrl = `/api/predmety?${scope}`;
+  const [progress, setProgress] = useState<{ url: string; subjects: Record<string, SubjectSummary> } | null>(null);
   const [preview, setPreview] = useState<{ host: HTMLElement; selected: string; slug: string; visible: boolean } | null>(null);
   const [bursts, setBursts] = useState<{ id: number; slug: string }[]>([]);
   const frame = useRef(0);
@@ -60,14 +80,16 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
   useEffect(() => {
     if (!account?.loggedIn) return;
     const controller = new AbortController();
-    fetch("/api/predmety", { signal: controller.signal })
-      .then((response) => response.json())
+    fetch(progressUrl, { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
       .then((result) => {
-        if (result.loggedIn && result.subjects) setProgress(result.subjects);
+        if (!controller.signal.aborted && result?.loggedIn && result.subjects) {
+          setProgress({ url: progressUrl, subjects: result.subjects });
+        }
       })
       .catch(() => {});
     return () => controller.abort();
-  }, [account?.loggedIn]);
+  }, [account?.loggedIn, progressUrl]);
 
   useEffect(() => {
     const pending = timers.current;
@@ -129,8 +151,10 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
       </Link>
       <ul className="sc-grid">
         {items.map((item, index) => {
-          const summary = account?.loggedIn ? progress?.[item.slug] : undefined;
-          const pct = summary && summary.total > 0 ? Math.round((summary.done / summary.total) * 100) : null;
+          const summary = account?.loggedIn && progress?.url === progressUrl ? progress.subjects[item.slug] : undefined;
+          // If the catalogue has changed more recently than the progress cache, don't display mismatched counts.
+          const hasProgress = summary && summary.total === item.count && summary.total > 0;
+          const progressId = hasProgress ? `${descriptionId}-${item.slug}` : undefined;
           return (
             <li key={item.slug} className="sc-slot" style={{ "--sc": item.color, "--i": index } as CSSProperties}>
               <Link
@@ -138,6 +162,7 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
                 href={item.href}
                 className="sc-card"
                 aria-current={item.active ? "page" : undefined}
+                aria-describedby={progressId}
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") startPreview(item); }}
                 onPointerMove={track}
                 onPointerLeave={(event) => { settle(event); stopPreview(); }}
@@ -165,9 +190,12 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
                     ))}
                   </span>
                   <span className="sc-name">{item.label}</span>
-                  {pct !== null && (
+                  {hasProgress && (
                     <span className="sc-bar" aria-hidden>
-                      <span style={{ width: `${pct}%` }} />
+                      <span id={progressId} className="sr-only">
+                        {COMPLETED[locale].replace("{done}", number.format(summary.done)).replace("{total}", number.format(summary.total))}
+                      </span>
+                      <span style={{ width: `${(summary.done / summary.total) * 100}%` }} />
                     </span>
                   )}
                 </span>

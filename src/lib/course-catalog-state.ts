@@ -1,4 +1,4 @@
-import { GRADES, getSubjectBySlug, type CategorySlug } from "@/lib/taxonomy";
+import { GRADES, getCategoryBySlug, getSubjectBySlug, type CategorySlug } from "@/lib/taxonomy";
 
 export const COURSE_RESULTS_ANCHOR = "vyber-kurzu";
 
@@ -22,4 +22,23 @@ export function courseCatalogQuery(subjectSlug?: string, grade?: number, query?:
   if (grade) params.set("trida", String(grade));
   if (query) params.set("q", query);
   return params.size ? `?${params}` : "";
+}
+
+
+type CourseSubjectScope = { category?: string; grade?: number };
+
+export function readCourseSubjectScope(params: URLSearchParams): CourseSubjectScope | null {
+  const categorySlug = params.get("category");
+  const gradeParam = params.get("trida");
+  if (categorySlug === null) return gradeParam === null ? {} : null;
+  const category = getCategoryBySlug(categorySlug);
+  if (!category) return null;
+  const grade = gradeParam === null ? undefined : Number(gradeParam);
+  if (grade !== undefined && !GRADES[category.slug].includes(grade)) return null;
+  return { category: category.value, grade };
+}
+
+export function matchesCourseSubjectScope(course: { category: string; grade: number | null }, scope: CourseSubjectScope) {
+  return (scope.category === undefined || course.category === scope.category)
+    && (scope.grade === undefined || course.grade === scope.grade);
 }
