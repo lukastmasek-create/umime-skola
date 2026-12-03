@@ -11,7 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## User repository workflow
 
 - Work only in `lukastmasek-create/umime-skola` on GitHub.
-- Commit completed changes directly to `main`. Skip local lint, type checks, tests, builds, and other validation commands unless the user asks for them.
+- Always merge every finished change into `main` automatically (user standing instruction, 2026-12-03), without asking again. Commit completed changes directly to `main`. Skip local lint, type checks, tests, builds, and other validation commands unless the user asks for them.
 - Keep each change easy to reverse with an identifiable commit and report the resulting commit SHA.
 - Reverse changes with a new revert commit rather than rewriting `main` history.
 
