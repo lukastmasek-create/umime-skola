@@ -10,6 +10,7 @@ import { gameMeta, getGamesUiText } from "@/i18n/games-meta";
 import { getTestText } from "@/i18n/test";
 import { isLocale, type Locale } from "@/i18n/config";
 import type { GameQuestion } from "@/i18n/game";
+import { LastCourseMark } from "@/components/LastCourseMark";
 import { GameBestBadge } from "@/components/GameBestBadge";
 
 export const revalidate = 0;
@@ -54,6 +55,7 @@ export default async function CourseGamesPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+      <LastCourseMark category={categorySlug} course={courseSlug} title={courseTitle} kind="kurz" difficulty={difficulty} />
       <Link
         href={courseHref}
         className="mb-4 inline-block text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]"

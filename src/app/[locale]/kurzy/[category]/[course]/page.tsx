@@ -10,6 +10,7 @@ import { getTestText } from "@/i18n/test";
 import { isLocale, tr8, type Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { LastCourseMark } from "@/components/LastCourseMark";
 import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const revalidate = 0;
@@ -150,6 +151,7 @@ export default async function CoursePage({
   const subject = SUBJECTS.find((item) => item.value === course.subject);
   return (
     <div data-world={subject?.slug} className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+      <LastCourseMark category={category.slug} course={course.slug} title={course.title} kind="overview" />
       <div className="mb-4">{backToCategory}</div>
       <header className="card refresh-course-intro">
         {subject && <span className="refresh-course-icon" aria-hidden><Icon name={subject.slug} size={56} /></span>}

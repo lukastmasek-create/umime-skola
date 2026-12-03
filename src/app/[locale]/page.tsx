@@ -9,7 +9,10 @@ import "./home-hero-entry.css";
 import "./home-unified.css";
 import "./home-playful-motion.css";
 import "./home-depth.css";
+import "./home-continue.css";
 import { LazyHomeLobby } from "@/components/HomeLazy";
+import { HomeContinue } from "@/components/HomeContinue";
+import { getTestText } from "@/i18n/test";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { HeroTitle } from "@/components/HeroTitle";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
@@ -150,6 +153,7 @@ export default async function Home({
       </section>
 
       <div id="hrat" className="zone hp-z1 home-anchor">
+        <HomeContinue locale={locale as Locale} difficulties={getTestText(locale as Locale).difficulties} />
         <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
           <DailyQuizTeaser locale={locale} />
         </section>

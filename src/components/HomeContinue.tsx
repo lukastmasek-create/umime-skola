@@ -1,0 +1,38 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { tr8, type Locale } from "@/i18n/config";
+import { lastCoursePath, loadLastCourse, type LastCourse } from "@/lib/last-course";
+
+const HEADING = tr8("Pokračuj v učení", "Keep learning", "Weiterlernen", "Продолжить обучение", "Продовжити навчання", "学習をつづける", "Sigue aprendiendo", "Continuer à apprendre");
+const ACTION = tr8("Pokračovat", "Continue", "Weiter", "Продолжить", "Продовжити", "続ける", "Continuar", "Continuer");
+
+// Karta „kde jsi skončil“: ukáže se jen tehdy, když si toto zařízení opravdu pamatuje otevřený kurz.
+export function HomeContinue({ locale, difficulties }: { locale: Locale; difficulties: readonly string[] }) {
+  const [last, setLast] = useState<LastCourse | null>(null);
+  useEffect(() => setLast(loadLastCourse()), []);
+  if (!last) return null;
+
+  const level = last.difficulty ? difficulties[last.difficulty - 1] : null;
+  return (
+    <section className="home-continue mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="home-continue-title">
+      <div className="home-continue-depth">
+        <div className="home-dashboard-entry home-main-frame">
+          <span className="home-dashboard-entry-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+              <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z" />
+            </svg>
+          </span>
+          <div className="home-dashboard-entry-copy">
+            <h2 id="home-continue-title">{HEADING[locale]}</h2>
+            <p>{level ? `${last.title} · ${level}` : last.title}</p>
+          </div>
+          <Link href={`/${locale}${lastCoursePath(last)}`} className="home-dashboard-entry-link">
+            <span>{ACTION[locale]}</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

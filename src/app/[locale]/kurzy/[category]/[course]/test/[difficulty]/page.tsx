@@ -4,6 +4,7 @@ import { getCategoryBySlug } from "@/lib/taxonomy";
 import { getTestText } from "@/i18n/test";
 import { isLocale, type Locale } from "@/i18n/config";
 import { TestRunner, type TestQuestion } from "@/components/TestRunner";
+import { LastCourseMark } from "@/components/LastCourseMark";
 import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 
 export const revalidate = 0;
@@ -72,6 +73,7 @@ export default async function CourseTestPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <LastCourseMark category={categorySlug} course={courseSlug} title={courseTitle} kind="test" difficulty={difficulty} />
       <TestRunner
         locale={locale as Locale}
         courseId={courseId}

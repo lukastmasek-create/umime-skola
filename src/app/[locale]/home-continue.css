@@ -1,0 +1,12 @@
+/* "Keep learning" card (2026-12-03): reuses the dashboard entry frame, adds its own depth wrapper. */
+.home-px .home-continue { padding-block: 0 24px; }
+.home-px .home-continue-depth {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  filter: drop-shadow(0 6px 0 #050d1c) drop-shadow(0 16px 12px #050d1cb3);
+}
+.space-page.home-px .home-continue-depth > .home-dashboard-entry { margin-top: 0; max-width: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .home-px .home-continue-depth { animation: home-hero-arrive 570ms var(--motion-ease) backwards; }
+}
