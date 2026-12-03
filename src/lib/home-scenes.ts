@@ -3,6 +3,8 @@ export type TimeOfDay = "day" | "dusk" | "night";
 export type Season = "spring" | "summer" | "autumn" | "winter";
 
 export type HomeScene = { src: string; times: TimeOfDay[]; seasons: Season[] };
+/** A picked picture: landscape file plus an optional portrait file for narrow screens. */
+export type PickedScene = { src: string; mobile?: string };
 
 const ALL: Season[] = ["spring", "summer", "autumn", "winter"];
 
@@ -33,8 +35,20 @@ export function seasonOf(date: Date): Season {
   return "winter";
 }
 
+// Christmas set, shown 1 to 26 December. Order is fixed: homepage top (hero), homepage lower part, footer.
+export const CHRISTMAS_SCENES: PickedScene[] = [
+  { src: "/home/christmas/hero-v1.webp", mobile: "/home/christmas/hero-v1-mobile.webp" },
+  { src: "/home/christmas/page-v1.webp", mobile: "/home/christmas/page-v1-mobile.webp" },
+  { src: "/home/christmas/footer-v1.webp", mobile: "/home/christmas/footer-v1-mobile.webp" },
+];
+
+export function isChristmasSeason(date: Date): boolean {
+  return date.getMonth() === 11 && date.getDate() <= 26;
+}
+
 /** Best four scenes for this moment, best match first. Ties rotate daily so it stays fresh. */
-export function pickScenes(date: Date, count = 4): string[] {
+export function pickScenes(date: Date, count = 4): PickedScene[] {
+  if (isChristmasSeason(date)) return CHRISTMAS_SCENES.slice(0, count);
   const t = timeOfDay(date);
   const s = seasonOf(date);
   const dayOfYear = Math.floor((date.getTime() - new Date(date.getFullYear(), 0, 0).getTime()) / 86400000);
@@ -45,5 +59,5 @@ export function pickScenes(date: Date, count = 4): string[] {
   }))
     .sort((a, b) => b.score - a.score || a.tie - b.tie)
     .slice(0, count)
-    .map((x) => x.sc.src);
+    .map((x) => ({ src: x.sc.src }));
 }

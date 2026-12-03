@@ -22,9 +22,13 @@
   position: relative;
   flex: 1 1 0;
   min-height: 0;
+  background-image: var(--scene);
   background-size: cover;
   background-position: center;
   margin-bottom: -5vh;
+}
+@media (max-width: 1023px) {
+  .hp-home-scene { background-image: var(--scene-m, var(--scene)); }
 }
 /* Gentle blend: the top picture fades out and the bottom one fades in over a short overlap. */
 .hp-home-scene:first-child {
