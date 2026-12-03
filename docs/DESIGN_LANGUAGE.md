@@ -21,7 +21,7 @@ The site combines a dark navy arcade/forest world with warm illustrated statione
 - Navigation: site-chrome.css, chrome-pixel.css and the shared header/footer components establish compact raised controls, dark ink shadows, and clear focus states.
 - Header widths: the right-hand action group must fit from 360px without horizontal scroll (note `html { overflow-x: clip }` hides overflow from `scrollWidth`; measure element `right` edges). Below `md` the shop, account level and language flag/chevron collapse to icons with aria-labels; the full logo appears from `lg`, the Menu text from `xl`, the login text from 480px. Header controls keep 44×44px hit areas (global `button { min-width: 0 }` overrides Tailwind `min-w-*`, so chrome-pixel.css sets it).
 - Homepage: the active page is `.uh-home`, composed by `src/components/home-world/*`. `HomeWorldBackdrop` and `backdrop.css` place one continuous generated journey behind the homepage and its footer inside the shared `.site-stage`. `home-pixel.css`, `.home-px`, and `HomeForestBackdrop` describe the earlier homepage and are not the active backdrop. Keep homepage overrides scoped; preserve the other learning routes' surfaces.
-- Courses: taxonomy and localized dictionaries drive subject colors, Icon illustrations and CourseWorld navigation. Preserve readable controls and search rather than copying decorative promo layouts into learning exercises.
+- Courses: taxonomy and localized dictionaries drive subject colors and Icon illustrations. Preserve readable controls and search rather than copying decorative promo layouts into learning exercises.
 - Shop: category-style cards already reuse yellow, coral and blue accents, illustrations and slight tilts. Reuse the existing visual family.
 
 ## Homepage game lobby

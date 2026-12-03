@@ -62,7 +62,7 @@ export function HomeQuickStart({ locale, categories, subjects }: { locale: Local
         <svg viewBox="0 0 220 32" preserveAspectRatio="none"><path key={subject || "empty"} d="M 2 17 C 60 -4, 100 38, 158 17 S 200 16, 218 16" /></svg>
         <span className="home-finder-route-destination">★</span>
       </div>
-      <Link href={href} className="btn-bouncy btn-primary home-finder-go" onClick={() => { if (subject) sessionStorage.setItem("course-subject-arrival", subject); }}>{text.go[locale]} <span aria-hidden>→</span></Link>
+      <Link href={href} className="btn-bouncy btn-primary home-finder-go">{text.go[locale]} <span aria-hidden>→</span></Link>
     </div>
   );
 }

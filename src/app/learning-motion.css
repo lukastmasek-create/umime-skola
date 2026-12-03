@@ -26,10 +26,6 @@
 .course-paper:is(:hover,:focus-visible)::after { transform: none; }
 .course-paper:is(:hover,:focus-visible) .course-paper-icon { transform: translateY(-4px) rotate(0); opacity: .8; }
 .course-paper:focus-visible { outline: 3px solid var(--accent-yellow); outline-offset: 3px; }
-.course-island-arriving > span:first-child { animation: island-land .6s ease-out both; }
-.course-arrival-badge { position: absolute; z-index: 15; padding: .25rem .6rem; border: 2px solid #16132b; border-radius: 999px; background: #ffe67c; color: #16132b; font-size: 1rem; font-weight: 800; white-space: nowrap; pointer-events: none; animation: island-badge .6s ease-out both; }
-@keyframes island-badge { 0% { opacity: 0; transform: translate(-145px,-115px) scale(.75); } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-130%) scale(.85); } }
-@keyframes island-land { 0% { filter: brightness(1); } 55% { filter: brightness(1.65) drop-shadow(0 0 24px #ffe67c); } 100% { filter: brightness(1); } }
 
 .completion-journey { width: min(100%, 320px); margin: .8rem auto .3rem; padding: .65rem 1rem; border: 2px solid var(--edge); border-radius: 16px; background: var(--surface-muted); color: var(--foreground); text-align: center; }
 .completion-journey-title { font-size: 1rem; font-weight: 800; }
