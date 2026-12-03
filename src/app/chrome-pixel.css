@@ -430,6 +430,32 @@ body > footer.site-footer.chrome-px {
   mask-image: linear-gradient(transparent, #000 30%);
 }
 @media (max-width: 1023px) { .sf-scene { background-image: var(--scene-m, var(--scene)); } }
+
+/* Give the seasonal illustration its own space after the readable link panel.
+   Keep the sky and foreground in the frame and reuse the existing portrait art. */
+.sf-scene--christmas {
+  display: block;
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  inline-size: min(100%, 78rem);
+  block-size: min(65vw, 42rem);
+  margin: 1rem auto 0;
+  background-position: center 20%;
+  opacity: 1;
+  mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent);
+}
+@media (max-width: 1023px) {
+  .sf-scene--christmas {
+    inline-size: min(100%, 28rem);
+    block-size: auto;
+    aspect-ratio: 2 / 3;
+    background-position: center;
+  }
+}
+/* The winter scene already includes its own ground. */
+.sf-scene--christmas + .sf-ground { display: none; }
+
 body > footer.site-footer.chrome-px::before {
   content: ""; display: block; position: absolute; inset: 0 0 auto; top: 0; width: auto; height: 3px;
   background: var(--cp-stripe); background-size: 280px 3px; box-shadow: none; z-index: 2;

@@ -145,7 +145,6 @@ export default async function LocaleLayout({
         <GlobalShortcuts locale={locale} groups={groups} t={menuText} />
         <main id="obsah" tabIndex={-1} className="world flex-1 outline-none">{children}</main>
         <footer className="site-footer chrome-px relative">
-          <FooterScene />
           <PixelSeam seed={47} className="sf-seam" />
           <PixelSky seed={47} moon="moon" className="chrome-sky" />
           <div className="sf-wrap mx-auto max-w-6xl px-4 sm:px-6">
@@ -189,6 +188,7 @@ export default async function LocaleLayout({
               </div>
             </div>
           </div>
+          <FooterScene />
           <PixelGround kind="forest" seed={77} className="sf-ground" bare />
           <p className="sf-copy">
             &copy; {new Date().getFullYear()} {dict.footer.rights}
