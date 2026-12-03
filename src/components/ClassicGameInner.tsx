@@ -7,8 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { GameQuestion } from "@/i18n/game";
 import { gameMeta, getGamesUiText } from "@/i18n/games-meta";
 import { readBest, type Best } from "@/lib/game-best";
-import { GAMES, type ClassicSlug } from "@/lib/games";
-import { ArenaBackdrop, type ArenaKey } from "@/components/arena/ArenaBackdrop";
+import { GAMES, type ArenaTone, type ClassicSlug } from "@/lib/games";
 import { Bingo } from "./classic/Bingo";
 import { Blitz } from "./classic/Blitz";
 import { Crossword } from "./classic/Crossword";
@@ -28,10 +27,10 @@ import { TrueFalse } from "./classic/TrueFalse";
 import { WordSearch } from "./classic/WordSearch";
 import { ClassicSessionContext } from "./classic/shared";
 
-// Každá hra má vlastní barvu pozadí (WebGL), podle pořadí v seznamu her.
-const ARENA_KEYS: ArenaKey[] = ["quiz", "race", "gold", "streak", "survival", "teams"];
-function arenaKey(game: ClassicSlug): ArenaKey {
-  return ARENA_KEYS[Math.max(0, GAMES.findIndex((g) => g.slug === game)) % ARENA_KEYS.length];
+// Každá hra má vlastní akcent podle pořadí v seznamu.
+const ARENA_TONES: ArenaTone[] = ["quiz", "race", "gold", "streak", "survival", "teams"];
+function arenaTone(game: ClassicSlug): ArenaTone {
+  return ARENA_TONES[Math.max(0, GAMES.findIndex((g) => g.slug === game)) % ARENA_TONES.length];
 }
 
 // Klasické hry nad otázkami kurzu. Nejdřív jednotná úvodní obrazovka (jak hrát, rekord, start),
@@ -65,7 +64,8 @@ export function ClassicGameInner({
   useEffect(() => {
     if (started) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.code !== "Enter" || e.repeat) return;
+      if (e.code !== "Enter" || e.repeat || e.defaultPrevented) return;
+      if (e.target instanceof Element && e.target.closest("a[href], button")) return;
       e.preventDefault();
       setStarted(true);
     };
@@ -75,8 +75,7 @@ export function ClassicGameInner({
 
   if (!started) {
     return (
-      <div className="fs-classic arena-stage flex flex-col gap-4 p-5 sm:p-8">
-        <ArenaBackdrop variant={arenaKey(game)} />
+      <div className="fs-classic arena-stage flex flex-col gap-4 p-5 sm:p-8" data-arena={arenaTone(game)}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link href={backHref} className="text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]">
             {t.back}
@@ -97,26 +96,27 @@ export function ClassicGameInner({
             </h1>
             <p className="text-sm text-[var(--muted)]">{meta.tag}</p>
           </div>
-          <button type="button" onClick={() => setStarted(true)} autoFocus className="arena-btn">
-            ▶ {ui.start}
-          </button>
         </div>
-        <div className="arena-panel game-instructions">
-          <h2 className="mb-2 font-sans text-sm font-bold" style={{ color: "#ffd24d" }}>⌨️ {t.controlsLabel}</h2>
-          <p className="max-w-prose text-sm">{t.controls[game]}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <section className="game-instructions">
+            <h2 className="mb-2">{ui.howTo}</h2>
+            <p className="max-w-prose text-sm">{t.games[game].intro}</p>
+          </section>
+          <section className="game-instructions">
+            <h2 className="mb-2">⌨️ {t.controlsLabel}</h2>
+            <p className="max-w-prose text-sm">{t.controls[game]}</p>
+          </section>
         </div>
-        <div className="arena-panel game-instructions">
-          <h2 className="mb-2 font-sans text-sm font-bold">{ui.howTo}</h2>
-          <p className="max-w-prose text-sm text-[var(--muted)]">{t.games[game].intro}</p>
-        </div>
+        <button type="button" onClick={() => setStarted(true)} className="arena-btn self-start">
+          ▶ {ui.start}
+        </button>
       </div>
     );
   }
 
   return (
     <ClassicSessionContext.Provider value={{ game, course: courseSlug, level: difficulty, newBestLabel: ui.newBest, bestLabel: ui.bestSoFar }}>
-      <div className="arena-stage p-3 sm:p-6">
-        <ArenaBackdrop variant={arenaKey(game)} />
+      <div className="arena-stage p-3 sm:p-6" data-arena={arenaTone(game)}>
         <ClassicGameBody t={t} game={game} questions={questions} difficulty={difficulty} backHref={backHref} />
       </div>
     </ClassicSessionContext.Provider>

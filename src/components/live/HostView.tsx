@@ -144,8 +144,8 @@ export function HostView({
     return (
       <div className="flex flex-col gap-6">
         {header}
-        <div className="card flex flex-col items-center gap-2 p-6 text-center">
-          <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+        <header className="game-result-hero flex flex-col items-center gap-3 text-center">
+          <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {t.end.title}
           </h2>
           {top[0] && (
@@ -154,6 +154,11 @@ export function HostView({
             </p>
           )}
           {top.length > 0 && <Podium players={top} anonymous="" />}
+        </header>
+        <div className="game-result-actions justify-center">
+          <Link href={`/${locale}/hrat-spolecne/nova`} className="btn-bouncy game-result-primary font-bold">
+            {t.end.newGame}
+          </Link>
         </div>
         {view.teams && (
           <div className="card flex flex-col gap-2 p-5">
@@ -166,9 +171,6 @@ export function HostView({
         <div className="card p-5">
           <Leaderboard {...boardProps} />
         </div>
-        <Link href={`/${locale}/hrat-spolecne/nova`} className="btn-bouncy btn-primary btn-lg self-center">
-          {t.end.newGame}
-        </Link>
       </div>
     );
   }

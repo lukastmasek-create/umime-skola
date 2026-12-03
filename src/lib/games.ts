@@ -90,6 +90,20 @@ export const GAMES: GameInfo[] = [
 // Hry, které se nabízejí hráčům (bez archivovaných).
 export const ACTIVE_GAMES = GAMES.filter((g) => !g.archived);
 
+export type ArenaTone = "quiz" | "race" | "gold" | "streak" | "survival" | "teams";
+
+export const GAME_ARENA_TONE: Partial<Record<GameSlug, ArenaTone>> = {
+  "space-invaders": "survival",
+  "pac-man": "gold",
+  snake: "race",
+  breakout: "quiz",
+  tetris: "teams",
+  mole: "streak",
+  ninja: "survival",
+  minesweeper: "quiz",
+  runner: "race",
+};
+
 export function getGame(slug: string) {
   return GAMES.find((g) => g.slug === slug);
 }

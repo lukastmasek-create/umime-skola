@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArenaBackdrop, GAME_ARENA } from "@/components/arena/ArenaBackdrop";
+import { GameResultStat } from "@/components/arena/GameResultStat";
 import { SpaceEngine, GAME_HEIGHT, GAME_WIDTH, type EngineConfig } from "@/lib/space-engine";
 import { PacmanEngine } from "@/lib/pacman-engine";
 import { SnakeEngine } from "@/lib/snake-engine";
@@ -12,7 +12,7 @@ import { MoleEngine } from "@/lib/mole-engine";
 import { NinjaEngine } from "@/lib/ninja-engine";
 import { MinesweeperEngine } from "@/lib/minesweeper-engine";
 import type { HeldKey } from "@/lib/arcade-base";
-import { GAMES, runLength, type GameSlug } from "@/lib/games";
+import { GAME_ARENA_TONE, GAMES, runLength, type GameSlug } from "@/lib/games";
 import { readBest, saveBest, starsFor, type Best } from "@/lib/game-best";
 import { getGamesUiText } from "@/i18n/games-meta";
 import { getArcadeText, isArcadeSlug } from "@/i18n/arcade";
@@ -122,7 +122,7 @@ function HoldButton({
 
 function ResultStars({ stars }: { stars: number }) {
   return (
-    <div className="flex gap-1 text-3xl leading-none" aria-label={`${stars}/3`}>
+    <div className="flex gap-1 text-3xl leading-none" role="img" aria-label={`${stars}/3 ★`}>
       {[0, 1, 2].map((i) => (
         <span key={i} className="finish-star" style={{ animationDelay: `${i * 0.18}s`, opacity: i < stars ? 1 : 0.2, filter: i < stars ? undefined : "grayscale(1)" }} aria-hidden>
           ⭐
@@ -740,8 +740,7 @@ export function SpaceQuizGame({
   }
 
   return (
-    <div className="fs-game arena-stage refresh-game-shell flex flex-col gap-4 p-4 sm:p-6">
-      <ArenaBackdrop variant={GAME_ARENA[game] ?? "neutral"} />
+    <div className="fs-game arena-stage refresh-game-shell flex flex-col gap-4 p-4 sm:p-6" data-arena={GAME_ARENA_TONE[game]} data-phase={phase}>
       <div className="refresh-game-hud flex flex-wrap items-center justify-between gap-2">
         <div className="fs-title">
           <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
@@ -814,7 +813,7 @@ export function SpaceQuizGame({
         </p>
       )}
 
-      <div className="fs-stage arena-screen refresh-game-screen relative overflow-hidden rounded-2xl" data-intro={phase === "intro"}>
+      <div className="fs-stage arena-screen refresh-game-screen relative overflow-hidden rounded-2xl" data-intro={phase === "intro"} hidden={phase === "result"}>
         <canvas
           ref={canvasRef}
           width={GAME_WIDTH}
@@ -846,10 +845,14 @@ export function SpaceQuizGame({
           </button>
         )}
         {phase === "intro" && (
-          <div className="fs-intro flex flex-col items-center justify-center gap-3 bg-[#101e34]/95 p-4 text-center">
+          <div className="fs-intro flex flex-col items-center justify-center gap-3 bg-[var(--surface)] p-4 text-center">
             <span aria-hidden className="arena-emoji shrink-0">{emoji}</span>
-            <h2 className="text-2xl font-black sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>{t.title}</h2>
-            <p className="max-w-md text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
+            <section className="game-instructions w-full max-w-prose text-start">
+              <h2 className="mb-2">{ui.howTo}</h2>
+              <p className="text-sm">{t.intro}</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
+              {game === "space-invaders" && <p className="mt-2 text-sm text-[var(--muted)]">💡 {t.tipDodge}</p>}
+            </section>
             <button
               type="button"
               onClick={() => startRun()}
@@ -861,15 +864,16 @@ export function SpaceQuizGame({
           </div>
         )}
         {paused && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/65 backdrop-blur-sm">
+          <div className="absolute inset-0 flex flex-col items-center justify-center-safe gap-3 overflow-y-auto bg-[var(--background)]/95 p-3 text-center">
             <p className="text-2xl font-extrabold text-white" style={{ fontFamily: "var(--font-heading)" }}>
               ⏸ {t.paused}
             </p>
+            <p className="max-w-prose text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
             <button
               type="button"
               onClick={resumeGame}
               autoFocus
-              className="arena-btn"
+              className="arena-btn shrink-0"
             >
               ▶ {t.resume}
             </button>
@@ -886,7 +890,6 @@ export function SpaceQuizGame({
 
       {phase === "intro" && (
         <div className="flex flex-col gap-4">
-          <p className="game-instructions text-sm text-[var(--muted)]">{t.intro}</p>
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
             {!endless && (
               <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
@@ -900,7 +903,6 @@ export function SpaceQuizGame({
               </span>
             )}
           </div>
-          {game === "space-invaders" && <p className="text-xs text-[var(--faint)]">💡 {t.tipDodge}</p>}
           <DifficultyPicker t={t} value={difficulty} onChange={setDifficulty} />
           <UpgradeShop t={t} coins={coins} upgrades={upgrades} onBuy={buy} />
           {!hasCourseQuestions && <p className="text-xs text-[var(--faint)]">{t.demoNote}</p>}
@@ -1045,71 +1047,65 @@ export function SpaceQuizGame({
       )}
 
       {phase === "result" && (
-        <div className="fs-panel arena-panel flex flex-col gap-4">
-          <p className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-            {completed ? t.runComplete : `${t.gameOver} 💥`}
-          </p>
-          {!endless && asked > 0 && (
-            <ResultStars stars={completed ? starsFor(Math.max(0, asked - mistakes.length), asked) : 0} />
-          )}
-          {(newBest || best) && (
-            <p className={`pill self-start px-3 py-1.5 text-sm font-semibold ${newBest ? "accent-fill" : "bg-[var(--surface-muted)]"}`}>
-              🏆 {newBest ? ui.newBest : ui.bestSoFar}
-              {best && !endless ? ` · ${"⭐".repeat(best.stars) || "–"}` : ""}
-              {best ? ` · ${best.score} ${t.score.toLowerCase()}` : ""}
-            </p>
-          )}
-          <p className="text-sm">
-            {t.earned}: <span className="font-bold text-[#ffc933]">+{score}</span>
-            {bestCombo > 1 && (
-              <span className="ml-3 font-bold">
-                🔥 {t.combo} ×{bestCombo} (+{bestCombo * 3})
-              </span>
+        <div className="flex flex-col gap-5">
+          <header className="game-result-hero flex flex-col items-start gap-3" data-arena={completed ? undefined : "streak"}>
+            <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+              {completed ? t.runComplete : `${t.gameOver} 💥`}
+            </h2>
+            {!endless && asked > 0 && (
+              <ResultStars stars={completed ? starsFor(Math.max(0, asked - mistakes.length), asked) : 0} />
             )}
-          </p>
+            {asked > 0 && (
+              <p className="text-sm font-semibold">
+                {t.summary.replace("{a}", String(Math.max(0, asked - mistakes.length))).replace("{b}", String(asked))}
+                {mistakes.length === 0 && ` · ${t.noMistakes}`}
+              </p>
+            )}
+          </header>
+          <dl className="game-result-stats">
+            <GameResultStat label={t.earned}>+{score}</GameResultStat>
+            {bestCombo > 1 && (
+              <GameResultStat label={t.combo}>🔥 ×{bestCombo} (+{bestCombo * 3})</GameResultStat>
+            )}
+            {(newBest || best) && (
+              <GameResultStat label={newBest ? ui.newBest : ui.bestSoFar}>
+                {best ? `🏆 ${best.score} ${t.score.toLowerCase()}` : "🏆"}
+                {best && !endless ? ` · ${"⭐".repeat(best.stars) || "–"}` : ""}
+              </GameResultStat>
+            )}
+          </dl>
+          <div className="game-result-actions">
+            <button type="button" onClick={() => startRun()} className="arena-btn">
+              {t.again}
+            </button>
+            {mistakes.length > 0 && (
+              <button type="button" onClick={() => startRun(mistakes)} className="arena-btn arena-btn-ghost">
+                🔁 {t.practiceMistakes} ({mistakes.length})
+              </button>
+            )}
+            <Link href={backHref} className="btn-bouncy font-semibold">
+              {t.backToCourse}
+            </Link>
+          </div>
           <CompletionJourney locale={locale} xp={xpGained} levelComplete={completed && mistakes.length === 0} />
           <DailyRecap locale={locale} refreshKey={xpGained} />
-          {asked > 0 && (
-            <p className="text-sm font-semibold">
-              {t.summary.replace("{a}", String(Math.max(0, asked - mistakes.length))).replace("{b}", String(asked))}
-              {mistakes.length === 0 && ` · ${t.noMistakes}`}
-            </p>
-          )}
           {mistakes.length > 0 && (
-            <div className="flex flex-col gap-2 rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
-              <p className="font-semibold">📚 {t.reviewTitle}</p>
-              <ul className="flex flex-col gap-2">
+            <details className="game-result-review text-sm">
+              <summary>📚 {t.reviewTitle} ({mistakes.length})</summary>
+              <ul className="mt-3 flex flex-col gap-2">
                 {mistakes.map((m) => (
-                  <li key={m.prompt} className="rounded-lg bg-[var(--surface)] p-3">
+                  <li key={m.prompt} className="rounded-lg bg-[var(--surface-muted)] p-3">
                     <p className="font-semibold">{m.prompt}</p>
                     <p className="text-[#ffc933]">✓ {m.options[m.correctIndex]}</p>
                     <p className="text-xs text-[var(--muted)]">{m.explanation}</p>
                   </li>
                 ))}
               </ul>
-              <button
-                type="button"
-                onClick={() => startRun(mistakes)}
-                className="arena-btn arena-btn-ghost self-start"
-              >
-                🔁 {t.practiceMistakes} ({mistakes.length})
-              </button>
-            </div>
+            </details>
           )}
           <DifficultyPicker t={t} value={difficulty} onChange={setDifficulty} />
           <UpgradeShop t={t} coins={coins} upgrades={upgrades} onBuy={buy} />
           <p className="text-xs text-[var(--faint)]">🏆 {t.completionBonus}</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              onClick={() => startRun()}
-              className="arena-btn"
-            >
-              {t.again}
-            </button>
-            <Link href={backHref} className="text-sm font-semibold text-[#ffc933] hover:underline">
-              {t.backToCourse}
-            </Link>
-          </div>
         </div>
       )}
     </div>

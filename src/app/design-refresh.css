@@ -37,7 +37,7 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 .refresh-world-card:focus-visible, .refresh-room-qr:focus-visible { outline: 3px solid var(--accent-yellow); outline-offset: 3px; }
 
 .refresh-host-lobby { display: grid; gap: 1rem; width: min(100%, 64rem); margin-inline: auto; }
-.card.refresh-host-invite { background: radial-gradient(ellipse at 50% 15%, #25366a, #101934 75%); color: #fff; }
+.card.refresh-host-invite { background: var(--surface); color: var(--foreground); }
 .refresh-host-invite p:not(.refresh-room-pin) { color: #e5e9fa; }
 .refresh-room-pin { font-size: clamp(2.65rem, 8vw, 5.85rem); line-height: 1; letter-spacing: .13em; color: #fff4c7; font-variant-numeric: tabular-nums; }
 .refresh-room-qr { display: inline-flex; border: 3px solid #ffedaf; border-radius: 7px; overflow: hidden; background: white; }
@@ -45,24 +45,87 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 .refresh-game-shell { --game-panel-shadow: 0 5px 0 #070c204d, 0 16px 40px #070c2033; }
 .refresh-game-question, .refresh-game-shell .refresh-host-roster, .refresh-chest-stage, .refresh-chest-result { box-shadow: var(--game-panel-shadow); }
 .refresh-game-option[data-answer-state="correct"] { animation: refresh-rise var(--ui-panel) var(--ui-ease) both; }
-.card.refresh-chest-stage { background: radial-gradient(ellipse at 50% 100%, #683e40, #211932 75%); color: #fff1cb; }
+.card.refresh-chest-stage { background: var(--surface); color: var(--foreground); }
 .refresh-chest-choice[data-picking="true"] { border-color: #ffd474; opacity: 1; }
 .refresh-chest-choice[data-picking="true"] svg { animation: refresh-chest-pick var(--ui-panel) var(--ui-ease) both; }
-.card.refresh-chest-result { color: #fff1cb; background: radial-gradient(ellipse at 50% 25%, #755031, #211932 75%); }
+.card.refresh-chest-result { color: var(--foreground); background: var(--surface-muted); }
 .refresh-chest-result > :first-child { animation: refresh-rise var(--ui-panel) var(--ui-ease) both; }
+
+.world:has(.game-page) {
+  --w-bg: none;
+  --w-pat: none;
+  background: #0b1430;
+}
+
+.game-page {
+  color-scheme: dark;
+  --game-ink: #071226;
+  --game-gold: #ffc933;
+  --game-mint: #7ee0b0;
+  --game-sky: #8fd0ff;
+  --game-coral: #ff8a6b;
+  --game-violet: #a98bff;
+  --game-accent: var(--game-gold);
+  --background: #0b1430;
+  --foreground: #fff2d4;
+  --muted: #dce3f1;
+  --faint: #b4c0d6;
+  --surface: #102940;
+  --surface-muted: #203d59;
+  --border-soft: #536a8c;
+  --edge: #6a86a9;
+  --shadow-ink: var(--game-ink);
+  --field-border: var(--edge);
+  --brand-50: #2b3963;
+  --brand-100: #394b78;
+  --brand-500: #c9b8ff;
+  --brand-600: #d6c9ff;
+  --brand-700: #e5dcff;
+  --brand-fill: #554097;
+  --accent-yellow: var(--game-gold);
+  --accent-500: var(--game-coral);
+  --accent-blue: var(--game-sky);
+  --accent-green: #3ddc97;
+  --accent-pink: #ff8fc0;
+  --danger: #ffabab;
+  --success-text: var(--game-mint);
+  --warning-text: #ffe091;
+  --info-text: var(--game-sky);
+  --notice-text: #ffb5a8;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.game-page [data-arena="quiz"] { --game-accent: var(--game-sky); }
+.game-page [data-arena="race"] { --game-accent: var(--game-mint); }
+.game-page [data-arena="streak"] { --game-accent: var(--game-coral); }
+.game-page [data-arena="survival"] { --game-accent: var(--game-violet); }
+.game-page [data-arena="teams"] { --game-accent: #ff8fc0; }
 
 .game-page-panel,
 .game-page.fs-frame:not(.is-fs) > .fs-inner {
   min-width: 0;
-  padding: clamp(.375rem, 1.5vw, 1.25rem);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--background) 94%, var(--edge));
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--shadow-ink) 32%, transparent);
+  padding: clamp(.5rem, 1.8vw, 1.25rem);
+  border: 2px solid var(--border-soft);
+  background: #0c2036;
+  box-shadow: inset 0 2px #ffffff18, 0 7px var(--game-ink);
+  border-radius: 12px !important;
+  corner-shape: notch;
 }
 
-.game-page {
-  font-family: var(--font-sans);
+.game-page .arena-stage {
+  background: var(--background);
+  color: var(--foreground);
+  border: 2px solid var(--border-soft);
+  border-top: 4px solid var(--game-accent);
+  border-radius: 0;
+  clip-path: var(--pixel-corner-cut);
+  box-shadow: inset 0 -5px var(--game-ink);
+}
+
+.game-page .card {
+  border-radius: 10px !important;
+  corner-shape: notch;
 }
 
 .game-page-toolbar {
@@ -104,43 +167,37 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   line-height: 1.5;
 }
 
-.game-page :is(.arena-stage, .economy-game) {
-  color-scheme: dark;
-  --foreground: #fff2d4;
-  --muted: #dce5f4;
-  --faint: #bfcee4;
-  --surface: #172c48;
-  --surface-muted: #233e5d;
-  --border-soft: #536e90;
-  --edge: #6a86a9;
-  --field-border: var(--edge);
-  --brand-50: #2d436f;
-  --brand-500: #aab4ff;
-  --brand-600: #bcc7ff;
-  --accent-yellow: #ffd24d;
-  --accent-green: #3ddc97;
-  --success-text: #92f0bf;
-  --warning-text: #ffe091;
-  --info-text: #a5dcff;
-  --notice-text: #ffb5a8;
-  color: var(--foreground);
-}
-
-.game-page .arena-bg { filter: brightness(.55); }
-
-.game-page .arena-stage :where(h1:not(.refresh-game-prompt)),
-.game-page .economy-game h1,
-:root:not([data-theme="light"]) .game-page :where(h1:not(.refresh-game-prompt)) {
+.game-page :where(h1:not(.refresh-game-prompt), .game-result-hero h2) {
   -webkit-text-stroke: var(--display-outline);
   paint-order: stroke fill;
 }
 
+.game-page .arena-stage {
+  --game-panel-shadow: 0 5px var(--game-ink);
+}
+
+.game-page .lobby-panel {
+  background: var(--surface);
+  border-color: var(--border-soft);
+  box-shadow: inset 0 2px #ffffff18, 0 5px var(--game-ink) !important;
+}
+
 .game-page :where(.arena-panel),
-.game-page .arena-stage .card:where(:not(.refresh-host-invite, .refresh-chest-stage, .refresh-chest-result)) {
+.game-page .arena-stage .card:where(:not(.refresh-chest-result)) {
   background: var(--surface);
   color: var(--foreground);
   border-color: var(--border-soft);
   backdrop-filter: none;
+  box-shadow: inset 0 2px #ffffff18, 0 5px var(--game-ink);
+}
+
+.game-page :is(.arena-panel, .arena-screen, .refresh-game-hud, .game-instructions, .lobby-panel) {
+  border-radius: 8px !important;
+  corner-shape: notch;
+}
+
+.game-page .arena-panel {
+  box-shadow: inset 0 2px #ffffff18, 0 5px var(--game-ink) !important;
 }
 
 .game-page :where(.arena-panel, .game-instructions) {
@@ -148,9 +205,102 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   min-width: 0;
 }
 
-.game-page .arena-stage .game-instructions {
+.game-page .game-instructions {
   background: var(--surface);
-  border-radius: var(--radius-lg);
+  border-inline-start: 4px solid var(--game-accent);
+  box-shadow: inset 0 2px #ffffff18, 0 4px var(--game-ink);
+}
+
+.game-page :is(.game-instructions h2, .game-instructions h3) {
+  color: var(--game-accent);
+  font: 800 1rem/1.35 var(--font-sans);
+}
+
+.game-page :is(.arena-btn, .game-result-actions > :is(a, button)) {
+  min-height: 44px;
+  border-radius: 6px !important;
+  corner-shape: notch;
+  box-shadow: inset 0 2px #ffffff38, inset 0 -3px #00000035, 0 4px var(--game-ink);
+}
+
+.game-page :is(.arena-btn:not(.arena-btn-ghost), .arena-stage .btn-primary, .game-result-primary) {
+  background: var(--game-gold);
+  color: var(--game-ink);
+}
+
+.game-page .arena-btn-ghost,
+.game-page .game-result-actions > :is(a, button):not(.game-result-primary, .arena-btn) {
+  background: var(--surface-muted);
+  color: var(--foreground);
+  border: 1px solid var(--border-soft);
+}
+
+.game-page .game-result-hero {
+  padding: clamp(1rem, 4vw, 2rem);
+  border-top: 4px solid var(--game-accent);
+  background: var(--surface);
+  box-shadow: inset 0 2px #ffffff18, inset 0 -5px var(--game-ink);
+  clip-path: var(--pixel-corner-cut);
+}
+
+.game-page .game-result-hero :is(h1, h2) {
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.game-page .game-result-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: .75rem;
+  width: 100%;
+}
+
+.game-page .game-result-stats > * {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  padding: .8rem;
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--game-sky);
+  border-radius: 8px;
+  corner-shape: notch;
+  background: var(--surface);
+  box-shadow: 0 4px var(--game-ink);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.game-page .game-result-stats > :nth-child(3n + 2) { border-top-color: var(--game-mint); }
+.game-page .game-result-stats > :nth-child(3n) { border-top-color: var(--game-violet); }
+.game-page .game-result-stats :is(dd, li strong) {
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-page .game-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+}
+
+.game-page .game-result-actions > :is(a, button) { padding: .65rem 1rem; }
+.game-page .game-result-review {
+  padding: .85rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  corner-shape: notch;
+  background: var(--surface);
+}
+
+.game-page .game-result-review summary {
+  color: var(--game-sky);
+  cursor: pointer;
+  font-weight: 750;
 }
 
 .game-page .fs-title { min-width: 0; }
@@ -172,10 +322,13 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 .game-page .fs-intro { position: relative; }
 .game-page .fs-intro .arena-emoji { font-size: clamp(2.5rem, 7vw, 4.5rem); }
 .game-page.is-fs:has(.fs-stage[data-intro="true"]) .fs-game { overflow-y: auto; }
+.game-page.is-fs .fs-game[data-phase="result"] { overflow-y: auto; }
 .game-page .refresh-room-pin {
   font-size: clamp(1.625rem, 8vw, 4.75rem);
   letter-spacing: .08em;
 }
+
+:root[data-motion="off"] .game-page :is(.arena-emoji, .arena-emblem, .finish-star) { animation: none; }
 
 .refresh-worlds-title { margin: 1.3rem 0 .8rem; font: 800 clamp(1.2rem, 3vw, 1.6rem)/1.35 var(--font-body), system-ui, sans-serif; }
 .refresh-world-cover { min-height: 10rem; aspect-ratio: 16 / 9; }

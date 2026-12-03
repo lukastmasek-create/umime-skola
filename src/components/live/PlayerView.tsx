@@ -140,7 +140,7 @@ export function PlayerView({
         <h1 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {view.title}
         </h1>
-        <p className="text-[var(--muted)]">{t.lobby.waitingHost}</p>
+        <p className="game-instructions text-sm">{t.lobby.waitingHost}</p>
         {me && (
           <p className="text-sm">
             {t.lobby.youAre} <strong>{me.name}</strong> · {t.lobby.players}: {view.counts.players}
@@ -156,17 +156,30 @@ export function PlayerView({
     const top = view.leaderboard[0];
     return (
       <div className="mx-auto flex max-w-xl flex-col gap-4">
-        <div className="card flex flex-col items-center gap-2 p-6 text-center">
-          <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+        <header className="game-result-hero flex flex-col items-center gap-3 text-center">
+          <h1 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {t.end.title}
           </h1>
-          {me && <p className="text-xl font-bold">{fmt(t.end.yourPlace, { n: me.rank })}</p>}
-          {view.reward && <p className="pill accent-fill px-3 py-1 text-sm">{fmt(t.end.reward, view.reward)}</p>}
           {top && (
             <p className="text-sm text-[var(--muted)]">
               {t.end.winner}: <strong className="text-[var(--foreground)]">{top.name}</strong>
             </p>
           )}
+        </header>
+        {(me || view.reward) && (
+          <ul className="game-result-stats">
+            {me && <li><strong>{fmt(t.end.yourPlace, { n: me.rank })}</strong></li>}
+            {view.reward && <li><strong>{fmt(t.end.reward, view.reward)}</strong></li>}
+          </ul>
+        )}
+        <div className="game-result-actions justify-center">
+          <Link
+            href={`/${locale}/hrat-spolecne`}
+            onClick={() => forget(view.pin)}
+            className="btn-bouncy game-result-primary font-bold"
+          >
+            {t.end.playAgain}
+          </Link>
         </div>
         <div className="card p-5">
           <Leaderboard {...boardProps} limit={10} />
@@ -179,13 +192,6 @@ export function PlayerView({
             <TeamScores teams={view.teams} names={teamNames} meTeam={me?.team} />
           </div>
         )}
-        <Link
-          href={`/${locale}/hrat-spolecne`}
-          onClick={() => forget(view.pin)}
-          className="btn-bouncy btn-primary btn-lg self-center"
-        >
-          {t.end.playAgain}
-        </Link>
       </div>
     );
   }

@@ -6,7 +6,6 @@ import { fmt, getLiveText, type LiveText } from "@/i18n/live";
 import { tr8, type Locale } from "@/i18n/config";
 import { useAccount } from "@/lib/use-account";
 import { forget, liveApi, savePlayer, useLiveView, useStoredIdentity, type Identity } from "./api";
-import { ArenaBackdrop, type ArenaKey } from "@/components/arena/ArenaBackdrop";
 import { HostView } from "./HostView";
 import { PlayerView } from "./PlayerView";
 
@@ -84,7 +83,6 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
   if (!identity)
     return (
       <div className="arena-stage px-3 py-6 sm:px-4 sm:py-16">
-        <ArenaBackdrop variant="neutral" />
         <JoinForm locale={locale} pin={pin} onJoined={() => {}} />
       </div>
     );
@@ -110,8 +108,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
 
   return (
     <div className="fs-classic">
-      <div className="arena-stage refresh-game-shell w-full p-3 sm:p-6" style={{ minHeight: "70vh" }}>
-        <ArenaBackdrop variant={view.mode.toLowerCase() as ArenaKey} />
+      <div className="arena-stage refresh-game-shell w-full p-3 sm:p-6" style={{ minHeight: "70vh" }} data-arena={view.mode.toLowerCase()}>
         {identity.kind === "host" ? (
           <HostView locale={locale} t={t} view={view} identity={identity} serverNow={serverNow} />
         ) : (

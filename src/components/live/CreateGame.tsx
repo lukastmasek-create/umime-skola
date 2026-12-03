@@ -9,7 +9,6 @@ import type { Locale } from "@/i18n/config";
 import type { LiveMode, SetItem } from "@/lib/live/types";
 import { liveApi, saveHost } from "./api";
 import { errorText } from "./LiveRoom";
-import { ArenaBackdrop, type ArenaKey } from "@/components/arena/ArenaBackdrop";
 import { CountGlyph, CourseGlyph, DifficultyGlyph, SearchGlyph, SetGlyph } from "./FormIcons";
 import { MODE_ACCENT } from "./shared";
 
@@ -108,13 +107,12 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
   const label = "flex flex-col gap-1 text-sm font-semibold";
 
   return (
-    <form onSubmit={submit} className="arena-stage mx-auto flex max-w-4xl flex-col gap-6 p-4 sm:p-8">
-      <ArenaBackdrop variant={mode.toLowerCase() as ArenaKey} />
+    <form onSubmit={submit} className="arena-stage mx-auto flex max-w-4xl flex-col gap-6 p-4 sm:p-8" data-arena={mode.toLowerCase()}>
       <div>
         <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.create.title}
         </h1>
-        <p style={{ color: "#cfc8e4" }}>{t.create.subtitle}</p>
+        <p className="game-instructions mt-3">{t.create.subtitle}</p>
       </div>
 
       <div className="lobby-panel text-[#f4f3ff]" style={{ ["--ink" as string]: "rgba(244,239,227,0.88)" } as CSSProperties}>

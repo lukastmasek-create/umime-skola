@@ -347,7 +347,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
         <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           <Ico e="💰" /> {t.title}
         </h1>
-        <p className="mb-5 max-w-2xl text-[var(--muted)]">{t.intro}</p>
+        <p className="game-instructions mb-5 mt-2 max-w-2xl">{t.intro}</p>
         <section className="card flex max-w-2xl flex-col gap-4 p-5">
           <h2 className="text-lg font-bold">{t.create.title}</h2>
           <p className="text-sm text-[var(--muted)]">{t.create.hint}</p>
@@ -507,12 +507,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
   const tabs: Tab[] = ["overview", "work", "needs", "companies", "invest", "bank", "hustle", "board"];
 
   return (
-    <div className="economy-game relative overflow-hidden rounded-[32px] bg-[#0b0c10] p-3 sm:p-6">
-      <div className="bk-aurora" aria-hidden>
-        <i />
-        <i />
-        <i />
-      </div>
+    <div className="bg-[var(--background)] p-3 sm:p-6">
       <div className="relative">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>

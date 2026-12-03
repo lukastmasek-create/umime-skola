@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { GameResultStat } from "@/components/arena/GameResultStat";
 import { ART_ITEM_ROOMS } from "@/lib/escape/art";
 import { LabScene } from "./LabScene";
 import { RoomScene } from "./RoomScene";
@@ -342,8 +343,8 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   if (phase === "mode") {
     return (
       <div className="card grid gap-6 p-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-        <div className="flex flex-col gap-4">
-          <p className="max-w-2xl text-[var(--muted)]">{escape.rooms[0].intro}</p>
+        <div className="game-instructions flex flex-col gap-4">
+          <p className="max-w-2xl">{escape.rooms[0].intro}</p>
           <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-[var(--muted)]">
             {stepper}
             <span>{fill(getEscapeText(locale).list.roomsCount, { n: escape.rooms.length })}</span>
@@ -403,45 +404,47 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   if (phase === "won" || phase === "lost") {
     const won = phase === "won";
     return (
-      <div className="card flex flex-col items-start gap-5 p-6">
-        {stepper}
-        <h2 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          {won ? ui.winTitle : loseReason === "time" ? ui.loseTime : ui.loseDanger}
-        </h2>
-        <p className="max-w-2xl text-[var(--muted)]">{won ? room.winMessage : ui.loseText}</p>
+      <div className="flex flex-col gap-5">
+        <header className="game-result-hero flex flex-col items-start gap-3" data-arena={won ? "race" : "streak"}>
+          {stepper}
+          <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+            {won ? ui.winTitle : loseReason === "time" ? ui.loseTime : ui.loseDanger}
+          </h2>
+          <p className="max-w-2xl text-[var(--muted)]">{won ? room.winMessage : ui.loseText}</p>
+        </header>
+
+        {won && (
+          <dl className="game-result-stats">
+            <GameResultStat label={ui.stars}>
+              <span role="img" aria-label={`${stars}/3 ★`} className="tracking-wider text-[var(--game-gold)]">
+                {"★".repeat(stars)}<span className="text-[var(--border-soft)]">{"★".repeat(3 - stars)}</span>
+              </span>
+            </GameResultStat>
+            <GameResultStat label={ui.timeUsed}>{mmss(seconds)}</GameResultStat>
+            <GameResultStat label={ui.mistakes}>{mistakes}</GameResultStat>
+            <GameResultStat label={ui.hintsUsed}>{hints}</GameResultStat>
+            {saved && saved.xp > 0 && <GameResultStat label={ui.xp}>+{saved.xp}</GameResultStat>}
+          </dl>
+        )}
+
+        <div className="game-result-actions">
+          <button type="button" onClick={() => setPhase("mode")} className="btn-bouncy game-result-primary font-bold">
+            {ui.playAgain}
+          </button>
+          <Link href={listHref} className="btn-bouncy font-semibold">
+            ← {ui.backToRooms}
+          </Link>
+        </div>
 
         {won && (
           <>
-            <div className="flex items-center gap-3">
-              <span className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
-                {ui.stars}
-              </span>
-              <span className="text-3xl tracking-widest text-[var(--warning-text)]" aria-label={`${stars}/3`}>
-                {"★".repeat(stars)}
-                <span className="text-[var(--border-soft)]">{"★".repeat(3 - stars)}</span>
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2 text-sm font-semibold">
-              <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
-                {ui.timeUsed}: {mmss(seconds)}
-              </span>
-              {stageTimes.map((t, i) => (
-                <span key={i} className="pill bg-[var(--surface)] px-3 py-1.5 font-medium text-[var(--muted)]">
-                  {progressLabel(i + 1)}: {mmss(t - (stageTimes[i - 1] ?? 0))}
-                </span>
-              ))}
-              <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
-                {ui.mistakes}: {mistakes}
-              </span>
-              <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
-                {ui.hintsUsed}: {hints}
-              </span>
-              {saved && saved.xp > 0 && (
-                <span className="pill accent-fill px-3 py-1.5">
-                  +{saved.xp} {ui.xp}
-                </span>
-              )}
-            </div>
+            {stageTimes.length > 0 && (
+              <dl className="game-result-stats">
+                {stageTimes.map((time, i) => (
+                  <GameResultStat key={i} label={progressLabel(i + 1)}>{mmss(time - (stageTimes[i - 1] ?? 0))}</GameResultStat>
+                ))}
+              </dl>
+            )}
             {saveState === "saved" && <DailyRecap locale={locale} refreshKey={saved?.xp ?? 0} />}
             {saved && saved.unlocked.length > 0 && (
               <div className="rounded-xl bg-[var(--brand-50)] px-4 py-3 text-sm">
@@ -467,18 +470,6 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
             {saveState === "error" && <p className="text-sm text-[var(--danger)]">{ui.saveError}</p>}
           </>
         )}
-
-        <div className="flex flex-wrap items-center gap-4">
-          <button
-            onClick={() => setPhase("mode")}
-            className="btn-bouncy bg-[var(--brand-fill)] px-6 py-3 text-sm font-bold text-white"
-          >
-            {ui.playAgain}
-          </button>
-          <Link href={listHref} className="text-sm font-semibold text-[var(--brand-600)] hover:underline">
-            ← {ui.backToRooms}
-          </Link>
-        </div>
       </div>
     );
   }
@@ -528,6 +519,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="flex flex-col gap-3">
+          <p className="game-instructions text-sm">{ui.combineHint}</p>
           <div className="card overflow-hidden p-0">
             {room.theme ? (
               <RoomScene
@@ -552,8 +544,8 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
               />
             )}
           </div>
-          <div className="min-h-14 rounded-xl bg-[var(--surface-muted)] px-4 py-3 text-sm" aria-live="polite">
-            {message ?? <span className="text-[var(--faint)]">{ui.combineHint}</span>}
+          <div className={message ? "min-h-14 rounded-xl bg-[var(--surface-muted)] px-4 py-3 text-sm" : "sr-only"} aria-live="polite">
+            {message}
           </div>
         </div>
 
