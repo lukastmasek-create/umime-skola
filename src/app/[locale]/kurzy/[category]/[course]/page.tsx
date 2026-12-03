@@ -3,7 +3,8 @@ import Link from "next/link";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { CATEGORIES, SUBJECTS, getCategoryBySlug } from "@/lib/taxonomy";
+import { CATEGORIES, SUBJECTS, getCategoryBySlug, type CategorySlug } from "@/lib/taxonomy";
+import { courseJsonLd, courseMetaDescription, serializeJsonLd, type CourseSeoInput } from "@/lib/course-seo";
 import { getDictionary } from "@/i18n/dictionaries";
 import { gradeLabel } from "@/i18n/grades";
 import { getTestText } from "@/i18n/test";
@@ -49,6 +50,22 @@ const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)
   return { ...course, total };
 });
 
+function seoInput(locale: Locale, categorySlug: CategorySlug, course: NonNullable<Awaited<ReturnType<typeof getCourse>>>): CourseSeoInput {
+  const dict = getDictionary(locale);
+  return {
+    locale,
+    categorySlug,
+    categoryLabel: dict.categories[categorySlug].label,
+    coursesLabel: dict.kurzyPage.title,
+    courseSlug: course.slug,
+    title: course.title,
+    description: course.description,
+    gradeLabel: course.grade ? gradeLabel(locale, categorySlug, course.grade) : null,
+    questionCount: course.total,
+    levelCount: course.levels.length,
+  };
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -60,11 +77,12 @@ export async function generateMetadata({
   try {
     const course = await getCourse(courseSlug, category.value);
     if (!course) return { robots: { index: false } };
+    const dict = getDictionary(locale);
     return pageMetadata(
       locale,
       `/kurzy/${categorySlug}/${courseSlug}`,
       course.title,
-      course.description || getDictionary(locale).categories[category.slug].description,
+      courseMetaDescription(seoInput(locale, category.slug, course), dict.categories[category.slug].description),
     );
   } catch {
     return {};
@@ -149,8 +167,11 @@ export default async function CoursePage({
 
   const sample = course.questions.find(question => question.options.length === 4 && question.correctIndex >= 0 && question.correctIndex < 4);
   const subject = SUBJECTS.find((item) => item.value === course.subject);
+  const seo = seoInput(locale as Locale, category.slug, course);
+  const jsonLd = courseJsonLd(seo, courseMetaDescription(seo, dict.categories[category.slug].description));
   return (
     <div data-world={subject?.slug} className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <LastCourseMark category={category.slug} course={course.slug} title={course.title} kind="overview" />
       <div className="mb-4">{backToCategory}</div>
       <header className="card refresh-course-intro">
