@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Gamepad2, Flame, Users } from "lucide-react";
+import { dailyQuizMsToReset } from "@/lib/daily-quiz";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 
 type TabKey = "play" | "challenge" | "together";
@@ -34,10 +35,7 @@ function DailyCountdown({ label }: { label: string }) {
   useEffect(() => {
     let timer: number | undefined;
     const tick = () => {
-      const now = new Date();
-      const end = new Date(now);
-      end.setHours(24, 0, 0, 0);
-      const seconds = Math.max(0, Math.floor((end.getTime() - now.getTime()) / 1000));
+      const seconds = Math.ceil(dailyQuizMsToReset(Date.now()) / 1000);
       const pad = (n: number) => String(n).padStart(2, "0");
       setLeft(`${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`);
     };

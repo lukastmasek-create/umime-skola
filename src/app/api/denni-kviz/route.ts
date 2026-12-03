@@ -5,7 +5,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { awardActivityXp, lockActivityUser } from "@/lib/activity-xp";
 import { dailyQuizBoard } from "@/lib/daily-quiz-board";
-import { DAY_MS, dayKey } from "@/lib/gamify";
+import { dayKey } from "@/lib/gamify";
 import { SUBJECTS } from "@/lib/taxonomy";
 import {
   FLAWLESS_BONUS_XP,
@@ -13,6 +13,7 @@ import {
   TIMED_GRACE_MS,
   TIMED_SECONDS,
   clampDifficulty,
+  dailyQuizMsToReset,
   summarize,
   xpFor,
   type QuizConfig,
@@ -177,7 +178,7 @@ export async function GET() {
       timedSeconds: TIMED_SECONDS,
       msLeft: state && started && !state.finishedAt ? msLeftFor(state, now) : null,
       seconds: state ? secondsOf(state) : 0,
-      msToNext: Date.parse(date) + DAY_MS - now,
+      msToNext: dailyQuizMsToReset(now),
       ...(await board(date, userId)),
     });
   } catch {

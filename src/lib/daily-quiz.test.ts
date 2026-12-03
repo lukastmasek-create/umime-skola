@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pointsFor, summarize } from "./daily-quiz.ts";
+import { dailyQuizMsToReset, pointsFor, summarize } from "./daily-quiz.ts";
 
 test("body rostou se sérií a obtížností", () => {
   assert.equal(pointsFor(3, 1, false), 3);
@@ -16,4 +16,10 @@ test("série se přeruší špatnou odpovědí a bezchybné kolo dává bonus", 
   const all = summarize(Array.from({ length: 10 }, () => ({ correct: true })), cfg);
   assert.equal(all.flawless, true);
   assert.equal(all.points, 1 + 2 + 3 + 4 + 5 * 6 + 10);
+});
+
+test("the quiz resets at midnight UTC, including on daylight-saving transition dates", () => {
+  assert.equal(dailyQuizMsToReset(Date.parse("2026-03-29T22:00:00Z")), 7_200_000);
+  assert.equal(dailyQuizMsToReset(Date.parse("2026-12-03T23:59:59.999Z")), 1);
+  assert.equal(dailyQuizMsToReset(Date.parse("2026-12-04T00:00:00Z")), 86_400_000);
 });
