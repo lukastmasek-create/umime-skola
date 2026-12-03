@@ -111,3 +111,109 @@ Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit 
 - Check that the middle band stays calm; the page adds a navy gradient on top, as on `/kurzy`.
 - Convert with the same pipeline as the other backgrounds (WebP, 1536 × 1024, keep the PNG source under `docs/art-sources/subjects/`).
 - Nothing in the site code reads these files yet; wiring them in is a small follow-up once the images exist.
+
+---
+
+# Course pages: image prompts for GPT
+
+One backdrop per subject for the single course page (`/kurzy/<category>/<course>`), in the same 15 worlds as the selection backdrops above but seen **from inside** (a cosy room or workshop at night), so opening a course feels like stepping into the subject's world. The course page is a narrow centred column (header card, sample question, five difficulty cards), so each prompt keeps a wide calm band in the middle.
+
+How to use: send all 15 at once, one message each; each prompt is self-contained. Attach the matching selection backdrop `public/home/subjects/<slug>-bg-v1.webp` to each as the style and palette reference.
+
+Save as `public/home/subjects/<slug>-course-v1.webp` (1536 × 1024), PNG source in `docs/art-sources/subjects/`. For the optional phone version, replace `3:2 landscape (1536 × 1024)` with `2:3 portrait (1024 × 1536)`.
+
+## 1. cestina
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a cosy night-time writing room seen from inside: a wooden desk with a giant quill in an inkwell and a glowing lamp at the left, a tall window showing the same hilltop tower outside, stacked parchment scrolls and an open book at the right, golden lanterns hanging from the beams. Yellow and gold accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 2. literatura
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: an interior reading hall at night: tall bookshelves with rolling ladders on both sides, a glowing pink lamp, a stack of books forming a stair at the right, pages floating up like fireflies, a round window with a crescent moon. Pink and rose accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 3. anglictina
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a cosy riverside study at night: a window looking onto the clock tower and bridge, a red telephone booth and a red bus silhouette at the left edge, a desk lamp and an open dictionary at the right, speech-bubble shaped lanterns. Sky-blue accents with a little red. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 4. nemcina
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a warm timber-framed room at night: carved wooden beams, a tiled stove glowing at the left, a pretzel-shaped hanging lamp, a window with the snowy alpine village outside, a bakery shelf with loaves at the right. Orange and amber accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 5. rustina
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a snug winter room at night: frosted window showing onion-dome towers in snow, a samovar-like kettle and a row of nesting dolls on a shelf at the left, a thick rug, glowing coral lanterns, falling snow outside. Coral, red and cream accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 6. matematika
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a glowing geometry workshop at night: a large compass and ruler on a stone table at the left, floating cubes, pyramids and polygons at the right, an abacus with glowing beads, stepping stones of light along the floor. No digits or symbols. Mint-green and teal accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 7. dejepis
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: an ancient museum hall at night: broken marble columns and an arch framing both sides, clay amphorae on plinths, a torch on the wall, a window showing the distant castle on its hill, a stone floor with soft mist. Lilac and violet accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 8. zemepis
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a map-maker's observatory room at night: a large globe on a stand at the left, a brass telescope at a round window showing a harbour with a sailboat, rolled maps in a rack at the right, a compass inlaid in the floor. Teal and turquoise accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 9. prirodopis
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a night-time greenhouse and forest edge: giant glowing mushrooms and ferns at both sides, a terrarium with a small lizard, a frog on a lily pad in a pond, an owl on a branch, green fireflies. Lime and leaf-green accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 10. fyzika
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a night-time physics workshop: a big pendulum at the left, a horseshoe magnet and a coil with arcing light, a small rocket model on a stand at the right, a prism splitting a beam of light, a glowing atom with orbiting rings high in the upper corner. Rose and pink accents with a little electric blue. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 11. chemie
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: an alchemist's laboratory at night: shelves of bubbling flasks and glowing bottles on both sides, a cauldron with purple smoke at the left, crystals growing from the floor at the right, floating molecule chains in the air. Purple and magenta accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 12. obcanka
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a calm council chamber at night: stone columns on both sides, a big stone scale of justice at the left, a ballot box on a plinth at the right, tall windows with the town square and its lanterns outside. Do not show any real flag or emblem. Periwinkle blue accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 13. hudebka
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a small concert hall at night: a grand piano and a harp at the left, a giant violin leaning on the wall and a drum at the right, glowing musical notes drifting like fireflies, string lights across the ceiling, a round window with the moon. Warm gold and soft yellow accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 14. francouzstina
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a Parisian-style café interior at night: a big arched window showing the riverside boulevard and the distant iron tower, small round tables and a striped awning at the left, croissants and baguettes on a counter at the right, flower boxes. Raspberry pink and rose accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## 15. spanelstina
+
+```
+Create a 3:2 landscape (1536 × 1024) background illustration. Painterly 16-bit pixel-art, crisp stepped pixels, night lighting, deep navy and indigo tones, warm glowing lanterns, soft mist, same look as the attached reference. Scene: a warm tiled courtyard room at night: arches and terracotta pots on both sides, a guitar leaning on a bench at the left, a folding fan and castanets on a table at the right, strings of red and orange paper lanterns overhead. Red, orange and terracotta accents. Simple, uncluttered composition. Keep a wide calm, dark vertical band in the centre (about 60% of the width), because the course page puts a narrow column of cards there. Put all the detail on the left and right edges and in the upper part. No text, no letters, no numbers, no logos, no people, no watermark, no UI.
+```
+
+## After generation
+
+- Check for stray lettering or digits (clocks, signs, book spines) and for a real flag in `obcanka`.
+- Check that the centre band is calm and dark; the page will add a navy shade on top.
+- Nothing in the site code reads `*-course-v1.webp` yet; wiring is a small follow-up once the images exist.
