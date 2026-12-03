@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { useAccount } from "@/lib/use-account";
+import { prefersReducedMotion } from "@/lib/motion";
 import type { SubjectSummary } from "@/app/api/predmety/route";
 
 // Výběr předmětu na stránce kategorie kurzů: karty ve stejném stupňovitém stylu jako schody na /kurzy.
@@ -24,6 +25,23 @@ type Props = {
 
 const WORLD_DIR = "/home/subjects";
 
+// Pixel motes rising behind the icon (only while the card is hovered, focused or selected) and the burst on click.
+const MOTES = [
+  { x: "14%", z: 4, d: "2.2s", dl: "0s" },
+  { x: "30%", z: 3, d: "2.8s", dl: "-1.1s" },
+  { x: "46%", z: 5, d: "2.4s", dl: "-0.5s" },
+  { x: "62%", z: 3, d: "3s", dl: "-1.9s" },
+  { x: "78%", z: 4, d: "2.3s", dl: "-0.8s" },
+  { x: "88%", z: 3, d: "2.7s", dl: "-1.5s" },
+];
+const BURST = Array.from({ length: 10 }, (_, i) => {
+  const angle = (i / 10) * Math.PI * 2;
+  const reach = 46 + (i % 3) * 14;
+  return { tx: Math.round(Math.cos(angle) * reach), ty: Math.round(Math.sin(angle) * reach * 0.8), delay: (i % 4) * 20 };
+});
+const TILT_X = 9;
+const TILT_Y = 12;
+
 export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, items }: Props) {
   const root = useRef<HTMLElement>(null);
   const [account] = useAccount();
@@ -31,6 +49,10 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, items }:
   const [host, setHost] = useState<HTMLElement | null>(null);
   const [shown, setShown] = useState<string | null>(null);
   const [previewing, setPreviewing] = useState(false);
+  const [bursts, setBursts] = useState<{ id: number; slug: string }[]>([]);
+  const frame = useRef(0);
+  const timers = useRef(new Set<number>());
+  const nextBurst = useRef(0);
 
   useEffect(() => {
     const backdrop = root.current?.closest(".sb-page")?.querySelector<HTMLElement>(".sb-bg") ?? null;
@@ -49,6 +71,51 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, items }:
     return () => controller.abort();
   }, [account?.loggedIn]);
 
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      cancelAnimationFrame(frame.current);
+      pending.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
+
+  // The card leans toward the pointer and a soft light follows it. The slot (not the tilted card) is measured so the
+  // rectangle stays stable while the card rotates. Touch pointers and both motion settings skip all of it.
+  const track = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
+    const card = event.currentTarget;
+    const slot = card.parentElement;
+    if (!slot) return;
+    const { clientX, clientY } = event;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const box = slot.getBoundingClientRect();
+      if (box.width === 0 || box.height === 0) return;
+      const px = Math.min(1, Math.max(0, (clientX - box.left) / box.width));
+      const py = Math.min(1, Math.max(0, (clientY - box.top) / box.height));
+      card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      card.style.setProperty("--ry", `${((px - 0.5) * TILT_Y).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${((0.5 - py) * TILT_X).toFixed(2)}deg`);
+    });
+  };
+  const settle = (event: ReactPointerEvent<HTMLElement>) => {
+    cancelAnimationFrame(frame.current);
+    const card = event.currentTarget;
+    for (const name of ["--mx", "--my", "--rx", "--ry"]) card.style.removeProperty(name);
+  };
+
+  const burst = (slug: string) => {
+    if (prefersReducedMotion()) return;
+    const id = nextBurst.current++;
+    setBursts((current) => [...current, { id, slug }]);
+    const timer = window.setTimeout(() => {
+      timers.current.delete(timer);
+      setBursts((current) => current.filter((entry) => entry.id !== id));
+    }, 800);
+    timers.current.add(timer);
+  };
+
   const startPreview = (item: SubjectCardItem) => {
     if (!host || item.active) return;
     setShown(item.slug);
@@ -62,26 +129,41 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, items }:
         {allLabel}
       </Link>
       <ul className="sc-grid">
-        {items.map((item) => {
+        {items.map((item, index) => {
           const summary = account?.loggedIn ? progress?.[item.slug] : undefined;
           const pct = summary && summary.total > 0 ? Math.round((summary.done / summary.total) * 100) : null;
           return (
-            <li key={item.slug} className="sc-slot" style={{ "--sc": item.color } as CSSProperties}>
+            <li key={item.slug} className="sc-slot" style={{ "--sc": item.color, "--i": index } as CSSProperties}>
               <Link
                 prefetch={false}
                 href={item.href}
                 className="sc-card"
                 aria-current={item.active ? "page" : undefined}
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") startPreview(item); }}
-                onPointerLeave={stopPreview}
+                onPointerMove={track}
+                onPointerLeave={(event) => { settle(event); stopPreview(); }}
+                onClick={() => burst(item.slug)}
                 onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) startPreview(item); }}
                 onBlur={stopPreview}
               >
                 <span className="sc-in">
                   <span className="sc-art">
                     <span className="sc-glow" aria-hidden />
+                    <span className="sc-pad" aria-hidden />
+                    <span className="sc-motes" aria-hidden>
+                      {MOTES.map((mote, i) => (
+                        <i key={i} style={{ "--x": mote.x, "--z": `${mote.z}px`, "--d": mote.d, "--dl": mote.dl } as CSSProperties} />
+                      ))}
+                    </span>
                     <Icon name={item.slug} size={64} className="sc-icon" />
                     <span className="sc-count">{item.count}</span>
+                    {bursts.filter((entry) => entry.slug === item.slug).map((entry) => (
+                      <span key={entry.id} className="sc-burst" aria-hidden>
+                        {BURST.map((bit, i) => (
+                          <i key={i} style={{ "--tx": `${bit.tx}px`, "--ty": `${bit.ty}px`, animationDelay: `${bit.delay}ms` } as CSSProperties} />
+                        ))}
+                      </span>
+                    ))}
                   </span>
                   <span className="sc-name">{item.label}</span>
                   {pct !== null && (
