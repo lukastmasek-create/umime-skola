@@ -109,15 +109,19 @@ export default function PrihlaseniPage({
           />
           {emailBad && <p id="login-email-msg" className="text-sm font-semibold text-[var(--danger)]">{f.badEmail}</p>}
         </div>
-        <AuthPasswordField
-          id="login-password"
-          label={dict.auth.login.password}
-          locale={locale}
-          autoComplete="current-password"
-          value={password}
-          onChange={setPassword}
-        />
-        {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
+        <div>
+          <AuthPasswordField
+            id="login-password"
+            label={dict.auth.login.password}
+            locale={locale}
+            autoComplete="current-password"
+            value={password}
+            onChange={setPassword}
+          />
+          <div role="alert" aria-atomic="true">
+            {error && <p className="mt-4 text-sm text-[var(--danger)]">{error}</p>}
+          </div>
+        </div>
         <button
           type="submit"
           disabled={loading || done}
