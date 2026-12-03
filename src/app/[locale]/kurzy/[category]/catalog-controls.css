@@ -41,10 +41,6 @@
 .course-catalog[data-category="zakladni"] .catalog-filter:hover { border-color: #dca200; background: color-mix(in srgb, #ffc933 14%, var(--surface-muted)); }
 .course-catalog[data-category="zakladni"] .catalog-filter[aria-current="page"]:hover { background: #ffda70; }
 .course-catalog[data-category="zakladni"] :is(.catalog-filter, .catalog-more, .catalog-map-reset):focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
-.course-catalog[data-category="zakladni"] .catalog-subject-list { gap: 12px; }
-.course-catalog[data-category="zakladni"] .catalog-subject-list .catalog-filter { flex: 0 1 auto; max-width: 100%; justify-content: flex-start; }
-.course-catalog[data-category="zakladni"] .catalog-subject-list .catalog-filter > svg { flex: none; }
-.course-catalog[data-category="zakladni"] .catalog-filter-count { margin-left: auto; padding: 2px 6px; border-radius: 5px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: 1rem; font-variant-numeric: tabular-nums; }
 .course-catalog[data-category="zakladni"] :is(.catalog-more, .catalog-map-reset) { min-height: 48px; padding: 12px 20px; border: 2px solid #9c710b; border-radius: 10px !important; background: #ffc933; color: #20192d; font: 700 1rem/1.5 var(--font-body), system-ui, sans-serif; }
 .course-catalog[data-category="zakladni"] :is(.catalog-more, .catalog-map-reset):hover { background: #ffda70; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

@@ -171,44 +171,20 @@ export default async function CategoryPage({
         </nav>
       )}
 
-      {category.slug === "zakladni" ? (
-        <SubjectCards
-          ariaLabel={subjectText.all}
-          allHref={filterHref(undefined, selectedGrade)}
-          allLabel={subjectText.all}
-          allActive={!selectedSubject}
-          items={SUBJECTS.filter((subject) => (counts.get(subject.value) ?? 0) > 0).map((subject) => ({
-            slug: subject.slug,
-            label: subjectText.labels[subject.value],
-            color: subject.color,
-            count: counts.get(subject.value) ?? 0,
-            href: filterHref(subject.slug, selectedGrade),
-            active: selectedSubject?.value === subject.value,
-          }))}
-        />
-      ) : (
-      /* Výběr předmětu: jednoduché tlačítko pro každý předmět. */
-      <nav aria-label={subjectText.all} className="catalog-subject-list mb-6 flex flex-wrap gap-2">
-        <Link prefetch={false} href={filterHref(undefined, selectedGrade)} className={chip(!selectedSubject)} aria-current={!selectedSubject ? "page" : undefined}>
-          {subjectText.all}
-        </Link>
-        {SUBJECTS.filter((subject) => (counts.get(subject.value) ?? 0) > 0).map((subject) => (
-          <Link
-            key={subject.slug}
-            prefetch={false}
-            href={filterHref(subject.slug, selectedGrade)}
-            className={chip(selectedSubject?.value === subject.value)}
-            aria-current={selectedSubject?.value === subject.value ? "page" : undefined}
-          >
-            {category.slug === "zakladni" ? <>
-              <Icon name={subject.slug} size={28} />
-              <span>{subjectText.labels[subject.value]}</span>
-              <span className="catalog-filter-count">{counts.get(subject.value)}</span>
-            </> : <>{subjectText.labels[subject.value]} · {counts.get(subject.value)}</>}
-          </Link>
-        ))}
-      </nav>
-      )}
+      <SubjectCards
+        ariaLabel={subjectText.all}
+        allHref={filterHref(undefined, selectedGrade)}
+        allLabel={subjectText.all}
+        allActive={!selectedSubject}
+        items={SUBJECTS.filter((subject) => (counts.get(subject.value) ?? 0) > 0).map((subject) => ({
+          slug: subject.slug,
+          label: subjectText.labels[subject.value],
+          color: subject.color,
+          count: counts.get(subject.value) ?? 0,
+          href: filterHref(subject.slug, selectedGrade),
+          active: selectedSubject?.value === subject.value,
+        }))}
+      />
 
       <div id={COURSE_RESULTS_ANCHOR} className="scroll-mt-6">
       {!loadFailed && (courses.length > 0 || query) && (
