@@ -1,0 +1,1 @@
+export const M4 = {"hook": 3, "vetsina": 41, "kurzy": 86, "kvizy": 103, "hry": 120, "nastroje": 135, "reklam": 179, "kdo": 202, "pro": 238, "c200": 269, "d30": 326, "mnohem": 359, "kazdou": 417, "ucime": 491, "objev": 523};

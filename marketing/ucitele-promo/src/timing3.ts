@@ -1,0 +1,1 @@
+export const M3 = {"hook": 3, "vsechno": 48, "subj": [76, 101, 120, 137, 154, 175, 195, 217, 236], "jazyky": 278, "lang": [305, 330, 349, 373, 399], "od": 421, "maturita": 460, "ucime": 483, "objev": 518};
