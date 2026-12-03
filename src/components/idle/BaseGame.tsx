@@ -424,7 +424,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
         <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.title}
         </h1>
-        <p className="mt-1 max-w-2xl text-[var(--muted)]">{t.intro}</p>
+        <p className="game-instructions mt-2 max-w-2xl">{t.intro}</p>
       </div>
 
       {/* zdroje */}

@@ -251,21 +251,19 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
 
   const finishedView = (r: Result, showGain: boolean) => (
     <div className="flex flex-col gap-4">
-      <div className="card flex flex-col items-start gap-3 p-6">
-        <h2 className="text-2xl font-bold" style={heading}>
+      <header className="game-result-hero flex flex-col items-start gap-3">
+        <h2 className="font-bold" style={heading}>
           {t.score.replace("{n}", String(r.score))}
         </h2>
-        <div className="flex flex-wrap gap-2">
-          <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
-            {t.time}: <span className="tabular-nums">{formatTime(r.seconds)}</span>
-          </span>
-          <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">{t.bestStreak.replace("{n}", String(r.bestStreak))}</span>
-          <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-bold">{t.points.replace("{n}", String(r.points))}</span>
-          {showGain && r.xp > 0 && <span className="pill accent-fill px-3 py-1.5 text-sm font-bold">{t.gained.replace("{n}", String(r.xp))}</span>}
-        </div>
-        {r.flawless && <p className="text-sm font-bold">🌟 {t.flawless}</p>}
+        {r.flawless && <p className="text-sm font-bold text-[var(--game-gold)]">🌟 {t.flawless}</p>}
         <p className="text-sm text-[var(--muted)]">{t.tomorrow.replace("{t}", left)}</p>
-      </div>
+      </header>
+      <ul className="game-result-stats">
+        <li>{t.time} <strong className="text-xl tabular-nums text-[var(--foreground)]">{formatTime(r.seconds)}</strong></li>
+        <li>{t.bestStreak.replace("{n}", String(r.bestStreak))}</li>
+        <li>{t.points.replace("{n}", String(r.points))}</li>
+        {showGain && r.xp > 0 && <li>{t.gained.replace("{n}", String(r.xp))}</li>}
+      </ul>
       {board(r.top, r.rank)}
       {localPanel}
     </div>
@@ -338,8 +336,8 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
             </div>
           </fieldset>
 
-          <label className="flex cursor-pointer items-center gap-3 text-sm font-semibold">
-            <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} className="h-5 w-5" />
+          <label className="game-instructions flex cursor-pointer items-center gap-3 text-sm font-semibold">
+            <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} className="h-5 w-5 shrink-0" />
             <span>
               ⏱ {t.timedLabel} <span className="font-normal text-[var(--muted)]">({t.timedHint.replace("{s}", String(data.timedSeconds))})</span>
             </span>

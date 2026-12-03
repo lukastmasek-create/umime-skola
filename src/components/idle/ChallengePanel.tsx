@@ -257,7 +257,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
       {r.gained.shield && <p className="text-sm font-semibold"><Ico e="🛡" /> {t.gainedShield}</p>}
       {r.gained.hint && <p className="text-sm font-semibold"><Ico e="💡" /> {t.gainedHint}</p>}
       {r.boss?.done && (
-        <div className="mt-3 rounded-xl bg-[var(--surface)] p-3">
+        <div className="game-result-hero mt-3" data-arena={r.boss.won ? "race" : "streak"}>
           <p className="font-extrabold">{r.boss.won ? <><Ico e="🏆" /> {t.bossWon}</> : t.bossLost}</p>
           {r.boss.won && <p className="mt-1 text-sm">{chapters[r.boss.chapter - 1]?.win}</p>}
           {r.boss.won && r.boss.lives >= BOSS_LIVES && <p className="text-sm font-semibold">{t.flawless}</p>}

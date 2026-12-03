@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { GameQuestion } from "@/i18n/game";
-import { runLength } from "@/lib/games";
+import { GAME_ARENA_TONE, runLength } from "@/lib/games";
 import { readBest, saveBest, type Best } from "@/lib/game-best";
 import {
   RUNNER_BOSS_HITS,
@@ -17,7 +17,7 @@ import {
   type RunnerBossQuestion,
   type RunnerPlan,
 } from "@/lib/runner";
-import { ArenaBackdrop, GAME_ARENA } from "@/components/arena/ArenaBackdrop";
+import { GameResultStat } from "@/components/arena/GameResultStat";
 import { GameFrame, type AnswerResult } from "./classic/shared";
 
 const TXT = {
@@ -1969,8 +1969,7 @@ export function RunnerGame({
   const stars = runnerStars(right, results.length);
 
   return (
-    <div className="arena-stage p-3 sm:p-6">
-      <ArenaBackdrop variant={GAME_ARENA.runner} />
+    <div className="arena-stage p-3 sm:p-6" data-arena={GAME_ARENA_TONE.runner}>
     <GameFrame
       title={t.title}
       intro={t.intro}
@@ -1987,6 +1986,17 @@ export function RunnerGame({
             ]
       }
     >
+      {phase === "ready" && (
+        <div className="game-instructions flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-[1_1_16rem]">
+            <p className="text-sm">⌨️ {t.controls}</p>
+            {best && <p className="mt-2 text-sm text-[var(--faint)]">{t.best}: {"⭐".repeat(best.stars)} · {best.score}</p>}
+          </div>
+          <button type="button" onClick={() => api.current?.start()} className="arena-btn">
+            ▶ {t.start}
+          </button>
+        </div>
+      )}
       <div className="arena-panel" style={{ padding: 12 }}>
         <div
           ref={hostRef}
@@ -2022,24 +2032,6 @@ export function RunnerGame({
               </p>
             )}
           </div>
-
-          {phase === "ready" && (
-            <div className="paper-ink absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col items-center gap-3 overflow-y-auto rounded-t-3xl p-4 text-center shadow-xl sm:p-5">
-              <p className="max-w-md text-sm text-[var(--muted)]">{t.controls}</p>
-              {best && (
-                <p className="text-xs font-semibold text-[#5f5978]">
-                  {t.best}: {"⭐".repeat(best.stars)} · {best.score}
-                </p>
-              )}
-              <button
-                type="button"
-                onClick={() => api.current?.start()}
-                className="arena-btn shrink-0"
-              >
-                {t.start}
-              </button>
-            </div>
-          )}
 
           {phase === "boss" && (
             <div className="paper-ink absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col gap-3 overflow-y-auto rounded-t-3xl p-4 shadow-xl sm:p-5">
@@ -2087,23 +2079,21 @@ export function RunnerGame({
           )}
 
           {(phase === "won" || phase === "lost") && (
-            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-[rgba(44,20,96,0.55)] p-6 text-center text-white backdrop-blur-sm">
-              <h2 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-                {phase === "won" ? t.won : t.lost}
-              </h2>
-              <div aria-label={`${stars}/3`} className="text-3xl leading-none" aria-hidden>
-                {"⭐".repeat(stars)}
-                <span className="opacity-30">{"⭐".repeat(3 - stars)}</span>
-              </div>
-              <div className="flex flex-wrap justify-center gap-2 text-sm font-semibold">
-                <span className="rounded-full bg-white/20 px-3 py-1.5">
-                  {t.correctN}: {right}/{results.length}
-                </span>
-                <span className="rounded-full bg-white/20 px-3 py-1.5">
-                  {t.crewEnd}: {crew}
-                </span>
-              </div>
-              <div className="flex flex-wrap justify-center gap-3">
+            <div className="absolute inset-0 z-20 flex touch-pan-y select-text flex-col justify-center-safe gap-4 overflow-y-auto bg-[var(--background)] p-3 sm:p-6">
+              <header className="game-result-hero" data-arena={phase === "lost" ? "streak" : "race"}>
+                <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+                  {phase === "won" ? t.won : t.lost}
+                </h2>
+                <div role="img" aria-label={`${stars}/3 ★`} className="mt-3 text-3xl leading-none">
+                  {"⭐".repeat(stars)}
+                  <span className="opacity-30">{"⭐".repeat(3 - stars)}</span>
+                </div>
+              </header>
+              <dl className="game-result-stats">
+                <GameResultStat label={t.correctN}>{right}/{results.length}</GameResultStat>
+                <GameResultStat label={t.crewEnd}>{crew}</GameResultStat>
+              </dl>
+              <div className="game-result-actions">
                 <button type="button" onClick={restart} className="arena-btn">
                   {t.again}
                 </button>
@@ -2114,7 +2104,7 @@ export function RunnerGame({
             </div>
           )}
         </div>
-        <p className="mt-3 text-center text-sm text-[var(--muted)]">{t.controls}</p>
+        {phase === "run" && <p className="mt-3 text-center text-sm text-[var(--muted)]">{t.controls}</p>}
       </div>
     </GameFrame>
     </div>

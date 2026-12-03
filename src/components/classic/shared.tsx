@@ -8,6 +8,7 @@ import { saveBest, readBest, starsFor, type Best } from "@/lib/game-best";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { getAvatarModel } from "@/lib/avatars3d";
 import { useAccount } from "@/lib/use-account";
+import { GameResultStat } from "@/components/arena/GameResultStat";
 
 // Která hra, kurz a obtížnost se hraje: FinishCard podle toho ukládá osobní rekord.
 export type ClassicSession = { game: string; course: string; level: number; newBestLabel: string; bestLabel: string };
@@ -171,60 +172,56 @@ export function FinishCard({
     }
   }
   return (
-    <div className="card flex flex-col items-start gap-3 p-6">
-      <div className="flex w-full items-center justify-between gap-4">
-        <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          {t.doneTitle}
-        </h2>
-        {showAvatar && <ProfileAvatar id={myAvatar ?? undefined} label={t.doneTitle} mood={mood} className="h-[170px] w-[130px]" svgSize={72} />}
-      </div>
-      {total > 0 && (
-        <div className="flex items-center gap-3" aria-label={t.end.stars[level]}>
-          <div className="flex gap-1 text-3xl leading-none" aria-hidden>
-            {[0, 1, 2].map((i) => (
-              <span key={i} className="finish-star" style={{ animationDelay: `${i * 0.18}s`, opacity: i < level ? 1 : 0.2, filter: i < level ? undefined : "grayscale(1)" }}>
-                ⭐
-              </span>
-            ))}
-          </div>
-          <span className="font-bold">{t.end.stars[level]}</span>
+    <div className="flex flex-col gap-5">
+      <header className="game-result-hero flex flex-wrap items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>{t.doneTitle}</h2>
+          {total > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <div className="flex gap-1 text-3xl leading-none" aria-hidden>
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="finish-star" style={{ animationDelay: `${i * 0.18}s`, opacity: i < level ? 1 : 0.2, filter: i < level ? undefined : "grayscale(1)" }}>
+                    ⭐
+                  </span>
+                ))}
+              </div>
+              <span className="font-bold text-[var(--game-gold)]">{t.end.stars[level]}</span>
+            </div>
+          )}
         </div>
-      )}
-      <div className="flex flex-wrap gap-2">
-        <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
-          {t.time}: <span className="tabular-nums">{formatTime(seconds)}</span>
-        </span>
+        {showAvatar && <ProfileAvatar id={myAvatar ?? undefined} label={t.doneTitle} mood={mood} className="h-[170px] w-[130px]" svgSize={72} />}
+      </header>
+      <dl className="game-result-stats">
+        <GameResultStat label={t.time}>{formatTime(seconds)}</GameResultStat>
         {stats.map((s) => (
-          <span key={s.label} className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
-            {s.label}: <span className="tabular-nums">{s.value}</span>
-          </span>
+          <GameResultStat key={s.label} label={s.label}>{s.value}</GameResultStat>
         ))}
-        {total > 0 && (
-          <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
-            {t.end.accuracy}: <span className="tabular-nums">{pct} %</span>
-          </span>
-        )}
-        {streak > 1 && (
-          <span className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
-            {t.end.streak}: <span className="tabular-nums">{streak}</span> 🔥
-          </span>
-        )}
+        {total > 0 && <GameResultStat label={t.end.accuracy}>{pct} %</GameResultStat>}
+        {streak > 1 && <GameResultStat label={t.end.streak}>🔥 {streak}</GameResultStat>}
         {session && record.best && (
-          <span className={`pill px-3 py-1.5 text-sm font-semibold ${record.isNew ? "accent-fill" : "bg-[var(--surface-muted)]"}`}>
-            🏆 {record.isNew ? session.newBestLabel : session.bestLabel}: {"⭐".repeat(record.best.stars) || "–"}
-          </span>
+          <GameResultStat label={record.isNew ? session.newBestLabel : session.bestLabel}>
+            {"⭐".repeat(record.best.stars) || "–"}
+          </GameResultStat>
         )}
-        {gained > 0 && (
-          <span className="pill accent-fill px-3 py-1.5 text-sm font-bold">
-            +{gained} {t.xpLabel}
-          </span>
-        )}
+        {gained > 0 && <GameResultStat label={t.xpLabel}>+{gained}</GameResultStat>}
+      </dl>
+      <div className="game-result-actions">
+        <button type="button" onClick={onAgain} className="btn-bouncy game-result-primary font-bold">
+          {t.again}
+        </button>
+        <Link href={backHref} className="btn-bouncy font-semibold">
+          {t.back}
+        </Link>
+        <button type="button" onClick={share} className="btn-bouncy font-semibold">
+          {copied ? t.end.copied : t.end.share}
+        </button>
       </div>
-      {hadMistakes && <p className="text-sm text-[var(--muted)]">{t.reviewHint}</p>}
+      {hadMistakes && misses.length === 0 && <p className="text-sm text-[var(--muted)]">{t.reviewHint}</p>}
       {misses.length > 0 && (
-        <div className="w-full">
-          <h3 className="mb-2 text-lg font-bold">{t.end.mistakesTitle}</h3>
-          <ul className="flex flex-col gap-2">
+        <details className="game-result-review">
+          <summary>{t.end.mistakesTitle}</summary>
+          <p className="mt-3 text-sm text-[var(--muted)]">{t.reviewHint}</p>
+          <ul className="mt-3 flex flex-col gap-2">
             {misses.slice(0, 6).map(({ q }) => (
               <li key={q.id} className="rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3 text-sm">
                 <p className="font-bold">{q.prompt}</p>
@@ -239,20 +236,9 @@ export function FinishCard({
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       )}
       {children}
-      <div className="flex flex-wrap gap-3 pt-1">
-        <button type="button" onClick={onAgain} className="btn-bouncy btn-primary btn-lg">
-          {t.again}
-        </button>
-        <Link href={backHref} className="btn-bouncy btn-secondary btn-lg">
-          {t.back}
-        </Link>
-        <button type="button" onClick={share} className="btn-bouncy btn-secondary btn-lg">
-          {copied ? t.end.copied : t.end.share}
-        </button>
-      </div>
     </div>
   );
 }

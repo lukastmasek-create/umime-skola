@@ -182,7 +182,11 @@ A short gold-to-violet divider leads from the plaza into the game mode grid. The
 
 ### Playable game pages (2026-12-03)
 
-The shared game frame uses opaque, theme-aware panels and responsive padding for course and custom-set games, live rooms, escape rooms, the daily quiz and persistent games. Arena panels use solid navy and cream over shaded artwork. Titles keep the selected heading font. Use Onest for prompts, instructions and controls, and let translated labels wrap. Keep fullscreen actions in the toolbar's layout so longer labels have room, and let instruction and feedback panels grow or scroll when they share space with a game canvas. Live answer tiles keep their colors and shapes, with dark text on bright fills and light text on muted fills.
+The shared game frame uses the homepage and dashboard's solid navy and cream palette in both themes, with gold actions and sky, mint, coral and violet accents. Arena frames and result headers reuse the homepage's stepped corner shape. Inset bevels and hard offset shadows define panel depth. Game page backgrounds, arena backdrops and live setup panels are flat navy. Keep the actual game scenes and boards inside their play areas.
+
+Course and custom-set games group the goal and controls before Start. Arcade controls are also visible from pause. Escape room controls sit above the scene. The daily quiz, live rooms and persistent games highlight their setup and contextual instructions where the player needs them. Use the selected heading font for titles and Onest for prompts, instructions and controls. Keep the fullscreen toolbar in flow and let translated copy wrap.
+
+Game endings use a result header, labelled score and reward tiles, and prominent replay or return actions. Keep the existing stars, records, rewards and scoreboards. Put lengthy answer reviews in expandable panels. Live answer tiles retain their colors and shapes with readable text in every state.
 
 ### Subject backdrops (2026-12-02)
 

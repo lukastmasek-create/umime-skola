@@ -653,7 +653,7 @@ export function CityGame({ locale }: { locale: Locale }) {
       <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         <Ico e="🏙" /> {t.title}
       </h1>
-      <p className="mb-6 max-w-3xl text-[var(--muted)]">{t.subtitle}</p>
+      <p className="game-instructions mb-6 max-w-3xl">{t.subtitle}</p>
     </>
   );
 
