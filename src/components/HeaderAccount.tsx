@@ -1,9 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { popupMotion } from "@/lib/motion";
-import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
@@ -17,7 +14,7 @@ import { useAccount } from "@/lib/use-account";
 import { bannerCss, bannerLiveAttrs, isBannerId, isFrameId } from "@/lib/cosmetics";
 import type { Locale } from "@/i18n/config";
 import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
-import { PcardRing, PcardTape } from "@/components/PcardArt";
+import { PcardRing } from "@/components/PcardArt";
 
 type Account = NonNullable<ReturnType<typeof useAccount>[0]>;
 type LoggedIn = Extract<Account, { loggedIn: true }>;
@@ -109,13 +106,13 @@ export function HeaderAccount({
   if (!account.loggedIn) {
     return (
       <>
-        <Link href={`/${locale}/prihlaseni`} aria-label={loginLabel} className={`inline-flex min-h-11 items-center justify-center whitespace-nowrap ${linkClass}`}>
+        <Link href={`/${locale}/prihlaseni`} aria-label={loginLabel} className={`chrome-header-action inline-flex min-h-11 items-center justify-center whitespace-nowrap ${linkClass}`}>
           <SketchIcon kind="user" size={18} className="shrink-0 min-[480px]:hidden" />
           <span className="hidden min-[480px]:inline">{loginLabel}</span>
         </Link>
         <Link
           href={`/${locale}/registrace`}
-          className="btn-bouncy hidden sm:inline-flex whitespace-nowrap bg-[var(--brand-fill)] px-2.5 py-1.5 text-xs font-bold text-white sm:px-4 sm:text-sm"
+          className="chrome-header-action btn-bouncy hidden sm:inline-flex whitespace-nowrap bg-[var(--brand-fill)] px-2.5 py-1.5 text-xs font-bold text-white sm:px-4 sm:text-sm"
         >
           <SketchIcon kind="rocket" size={18} className="mr-1.5 hidden shrink-0 sm:inline-block" />
           {registerLabel}
@@ -136,7 +133,7 @@ export function HeaderAccount({
         aria-haspopup="dialog"
         aria-controls="header-account-panel"
         aria-label={`${t.nav}, ${t.level} ${account.level}`}
-        className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-[5px] text-sm font-bold hover:bg-[var(--surface-muted)] md:py-0.5 md:pl-0.5 md:pr-3"
+        className="chrome-header-action flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-[5px] text-sm font-bold hover:bg-[var(--surface-muted)] md:py-0.5 md:pl-0.5 md:pr-3"
       >
         <Avatar id={account.avatar} icon={account.icon} size={30} frame={isFrameId(account.frame) ? account.frame : null} />
         {/* Na telefonech a menších tabletech zůstane jen avatar, úroveň čte čtečka z aria-label. */}
@@ -145,10 +142,8 @@ export function HeaderAccount({
         </span>
       </button>
 
-      <AnimatePresence>
       {open && (
         <AccountPanel
-          key="account"
           account={account}
           locale={locale}
           t={t}
@@ -161,7 +156,6 @@ export function HeaderAccount({
           }}
         />
       )}
-      </AnimatePresence>
     </div>
   );
 }
@@ -217,24 +211,21 @@ function AccountPanel({
   const toNext = account.neededForNext - account.intoLevel;
   const lockedAvatars = AVATARS.length - ownedAvatars.length;
 
-  const reduced = useMotionPreference();
   return (
-    <motion.div
-      {...popupMotion(reduced)}
+    <div
       role="dialog"
       id="header-account-panel"
       tabIndex={-1}
       aria-label={t.nav}
-      className="acct-pop absolute inset-x-4 top-full z-50 mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto p-4 sm:inset-x-auto sm:left-auto sm:right-0 sm:w-[min(22rem,calc(100vw-2rem))] sm:max-h-[calc(100vh-6rem)]"
+      className="acct-pop chrome-menu-enter absolute inset-x-4 top-full z-50 p-4 sm:inset-x-auto sm:left-auto sm:right-0 sm:w-[min(24rem,calc(100vw-2rem))]"
     >
-      <PcardTape />
       <button type="button" className="acct-close" aria-label={getHomeText(locale).closeMenu} onClick={onClose}>
         <SketchIcon kind="close" size={18} />
       </button>
 
       <div
         {...(banner ? { "data-banner": banner } : {})}
-        className={`-mx-4 -mt-4 mb-1 flex items-center gap-3 rounded-t-[20px] px-4 pb-3 pt-4 ${
+        className={`-mx-4 -mt-4 mb-1 flex items-center gap-3 pb-3 pe-14 ps-4 pt-4 ${
           banner ? `${bannerLiveAttrs(banner).className} text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.65)]` : ""
         }`}
         style={banner ? { background: bannerCss(banner) } : undefined}
@@ -247,13 +238,13 @@ function AccountPanel({
           <p className="text-lg font-extrabold [overflow-wrap:anywhere]">
             {account.name ?? t.anonymous}
           </p>
-          <p className="flex items-center gap-1 truncate text-sm font-bold text-[var(--notice-text)]">
-            <SketchIcon kind="sparkle" size={14} className="acct-bob shrink-0" />
-            <span className="truncate">{title ? title.names[locale] : t.noTitle}</span>
+          <p className="flex items-start gap-1 text-sm font-bold text-[var(--notice-text)]">
+            <SketchIcon kind="sparkle" size={14} className="shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{title ? title.names[locale] : t.noTitle}</span>
           </p>
-          <p className={`flex items-center gap-1 truncate text-xs ${banner ? "text-white/90" : "text-[var(--muted)]"}`}>
-            <SketchIcon kind="school" size={14} className="acct-bob shrink-0" />
-            <span className="truncate">
+          <p className={`flex items-start gap-1 text-xs ${banner ? "text-white/90" : "text-[var(--muted)]"}`}>
+            <SketchIcon kind="school" size={14} className="shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">
               {account.school ? `${account.school.name}${account.school.city ? `, ${account.school.city}` : ""}` : t.noSchool}
             </span>
           </p>
@@ -265,9 +256,7 @@ function AccountPanel({
       <div className="mt-4">
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm font-bold">
           <span className="flex items-center gap-2">
-            <span className="acct-bob">
-              <Ico kind="level" />
-            </span>
+            <Ico kind="level" />
             {t.level} {account.level}
           </span>
           <span className="text-right text-xs font-semibold leading-snug text-[var(--muted)]">{fill(t.toNext, toNext)}</span>
@@ -428,7 +417,7 @@ function AccountPanel({
           <span className="truncate">{t.logout}</span>
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

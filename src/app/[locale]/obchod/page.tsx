@@ -10,6 +10,8 @@ import { Icon } from "@/components/Icon";
 import { GammyShop } from "@/components/GammyShop";
 import { getPlayerMarketText } from "@/i18n/player-market";
 import { staticPageMetadata } from "@/lib/seo";
+import { ShopModel } from "@/components/ShopModel";
+import "@/components/account-surfaces.css";
 
 export const revalidate = 0;
 
@@ -123,14 +125,14 @@ export default async function ShopPage({
 
       <a
         href={`/${locale}/trziste`}
-        className="card card-hover mt-12 flex items-center gap-4 p-6"
+        className="shop-market card card-hover mt-12 p-5 sm:p-6"
       >
-        <span aria-hidden className="text-5xl"></span>
-        <span className="flex-1">
+        <span aria-hidden="true" className="shop-market-art"><ShopModel id="shop-bag" size={48} /></span>
+        <span>
           <span className="block text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>{pm.title}</span>
           <span className="block text-sm text-[var(--muted)]">{pm.intro}</span>
         </span>
-        <span className="btn-bouncy rounded-full bg-[var(--brand-fill)] px-4 py-2 text-sm font-semibold text-white">{pm.open}</span>
+        <span className="shop-market-action btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-semibold text-white">{pm.open}</span>
       </a>
     </div>
   );

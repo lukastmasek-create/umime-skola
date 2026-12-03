@@ -1,0 +1,203 @@
+/* The route owns the scenery. Only the decorative layer is clipped, leaving game overlays free. */
+main.world:has(> .game-page-scenery) {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-page-scenery {
+  position: relative;
+  isolation: isolate;
+  flex: 1 0 auto;
+  min-inline-size: 0;
+  --scenery-sky: #152341;
+  --scenery-ground: #0c152c;
+  --scenery-accent: #ffd168;
+  --scenery-secondary: #7893ff;
+  --scenery-line: color-mix(in srgb, var(--scenery-secondary) 26%, transparent);
+  --scenery-star: color-mix(in srgb, var(--scenery-accent) 49%, transparent);
+  --scenery-glow: color-mix(in srgb, var(--scenery-accent) 21%, transparent);
+  --scenery-haze: color-mix(in srgb, var(--scenery-secondary) 35%, transparent);
+  --scenery-horizon: polygon(0 60%, 7% 60%, 7% 46%, 16% 46%, 16% 60%, 28% 60%, 28% 73%, 54% 73%, 54% 60%, 69% 60%, 69% 46%, 82% 46%, 82% 60%, 92% 60%, 92% 35%, 100% 35%, 100% 100%, 0 100%);
+  --scenery-pattern:
+    radial-gradient(circle, var(--scenery-star) 0 1px, transparent 2px) 8px 11px / 39px 39px,
+    linear-gradient(var(--scenery-line) 1px, transparent 1px) 0 0 / 39px 39px,
+    linear-gradient(90deg, var(--scenery-line) 1px, transparent 1px) 0 0 / 39px 39px;
+}
+
+:root .game-page-scenery.space-page { overflow: visible; }
+
+:root[data-theme="light"] .game-page-scenery:not(.space-page) {
+  --scenery-sky: #f3f6ff;
+  --scenery-ground: #dce5f8;
+  --scenery-star: color-mix(in srgb, var(--scenery-accent) 72%, #354c7b 28%);
+  --scenery-glow: color-mix(in srgb, var(--scenery-accent) 23%, transparent);
+  --scenery-haze: color-mix(in srgb, var(--scenery-secondary) 24%, transparent);
+}
+
+.game-page-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 2% 12%, var(--scenery-haze), transparent 58%) 0 0 / 100% 46rem no-repeat,
+    radial-gradient(ellipse at 94% 24%, var(--scenery-glow), transparent 53%) 0 0 / 100% 46rem no-repeat,
+    linear-gradient(var(--scenery-sky), var(--scenery-ground));
+}
+
+.game-page-backdrop::before,
+.game-page-backdrop::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+}
+
+.game-page-backdrop::before {
+  inset-block-start: 0;
+  block-size: min(100%, 51rem);
+  background: var(--scenery-pattern);
+  mask-image: linear-gradient(#000 12%, #0009 52%, transparent 100%);
+}
+
+.game-page-backdrop::after {
+  inset-block-end: 0;
+  block-size: clamp(5rem, 19svh, 13rem);
+  background: linear-gradient(105deg, var(--scenery-line), transparent 61%, var(--scenery-haze));
+  clip-path: var(--scenery-horizon);
+}
+
+.game-page-sparks {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: min(100%, 28rem);
+  background:
+    linear-gradient(var(--scenery-star), var(--scenery-star)) 7% 24% / 5px 5px,
+    linear-gradient(var(--scenery-star), var(--scenery-star)) 12% 61% / 3px 3px,
+    linear-gradient(var(--scenery-star), var(--scenery-star)) 21% 37% / 3px 3px,
+    linear-gradient(var(--scenery-star), var(--scenery-star)) 84% 31% / 4px 4px,
+    linear-gradient(var(--scenery-star), var(--scenery-star)) 95% 16% / 4px 4px,
+    linear-gradient(var(--scenery-star), var(--scenery-star)) 91% 68% / 6px 6px;
+  background-repeat: no-repeat;
+  opacity: .8;
+}
+
+/* A single pass of decorative light leaves the composited layer idle while a game runs. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .game-page-sparks {
+    animation: game-page-sparks 1.2s cubic-bezier(.15, .65, .25, 1);
+  }
+}
+
+@keyframes game-page-sparks {
+  from { opacity: .15; transform: translateY(10px); }
+  35% { opacity: 1; }
+  to { opacity: .8; transform: translateY(0); }
+}
+
+.game-page-scenery[data-game-scenery="maze"] {
+  --scenery-accent: #ffd158;
+  --scenery-secondary: #6f7dff;
+  --scenery-pattern:
+    radial-gradient(circle, var(--scenery-star) 0 1.5px, transparent 2px) 0 7px / 21px 42px,
+    linear-gradient(var(--scenery-line) 2px, transparent 2px 5px, var(--scenery-line) 5px 7px, transparent 7px) 0 10px / 21px 42px,
+    linear-gradient(90deg, var(--scenery-line) 2px, transparent 2px 5px, var(--scenery-line) 5px 7px, transparent 7px) 15px 3px / 84px 30px;
+}
+
+.game-page-scenery[data-game-scenery="maze"] .game-page-backdrop::after {
+  block-size: clamp(6rem, 26svh, 15rem);
+  background: repeating-linear-gradient(0deg, var(--scenery-haze) 0 2px, transparent 2px 5px, var(--scenery-line) 5px 7px, transparent 7px 21px);
+  clip-path: polygon(0 0, 8% 0, 8% 21%, 17% 21%, 17% 43%, 27% 43%, 27% 65%, 40% 65%, 40% 85%, 63% 85%, 63% 65%, 75% 65%, 75% 43%, 87% 43%, 87% 21%, 96% 21%, 96% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.game-page-scenery[data-game-scenery="orbit"] {
+  --scenery-accent: #9defff;
+  --scenery-secondary: #9a7aff;
+  --scenery-pattern:
+    radial-gradient(circle, var(--scenery-star) 0 1px, transparent 2px) 7px 14px / 67px 71px,
+    radial-gradient(circle, var(--scenery-star) 0 1px, transparent 1.5px) 24px 18px / 41px 47px,
+    radial-gradient(ellipse at 94% 10%, transparent 58%, var(--scenery-line) 58.2% 58.6%, transparent 58.8%);
+}
+
+.game-page-scenery[data-game-scenery="grove"] {
+  --scenery-accent: #c1e39a;
+  --scenery-secondary: #469d97;
+  --scenery-pattern:
+    radial-gradient(circle, var(--scenery-star) 0 1px, transparent 2px) 4px 14px / 52px 63px,
+    repeating-linear-gradient(111deg, transparent 0 2.5rem, var(--scenery-line) 2.5rem 2.6rem, transparent 2.6rem 5.2rem);
+  --scenery-horizon: polygon(0 73%, 5% 73%, 5% 53%, 2% 53%, 9% 12%, 16% 53%, 13% 53%, 13% 67%, 19% 67%, 19% 54%, 17% 54%, 23% 24%, 29% 54%, 26% 54%, 26% 72%, 69% 72%, 69% 59%, 66% 59%, 73% 29%, 80% 59%, 77% 59%, 77% 70%, 86% 70%, 86% 49%, 83% 49%, 91% 5%, 99% 49%, 96% 49%, 96% 66%, 100% 66%, 100% 100%, 0 100%);
+}
+
+.game-page-scenery[data-game-scenery="keep"] {
+  --scenery-accent: #ffe295;
+  --scenery-secondary: #a483e1;
+  --scenery-pattern:
+    linear-gradient(var(--scenery-line) 1px, transparent 1px) 0 0 / 100% 26px,
+    repeating-linear-gradient(90deg, var(--scenery-line) 0 1px, transparent 1px 52px) 0 0 / 100% 52px;
+  --scenery-horizon: polygon(0 55%, 3% 55%, 3% 36%, 6% 36%, 6% 55%, 10% 55%, 10% 36%, 13% 36%, 13% 55%, 18% 55%, 18% 75%, 35% 75%, 35% 61%, 39% 61%, 39% 75%, 59% 75%, 59% 66%, 64% 66%, 64% 75%, 80% 75%, 80% 54%, 85% 54%, 85% 32%, 89% 32%, 89% 54%, 93% 54%, 93% 32%, 97% 32%, 97% 54%, 100% 54%, 100% 100%, 0 100%);
+}
+
+.game-page-scenery[data-game-scenery="blocks"] {
+  --scenery-accent: #fac0e8;
+  --scenery-secondary: #ae8cff;
+  --scenery-pattern:
+    linear-gradient(var(--scenery-line) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, var(--scenery-line) 1px, transparent 1px) 0 0 / 26px 26px,
+    conic-gradient(var(--scenery-line) 25%, transparent 25% 50%, var(--scenery-line) 50% 75%, transparent 75%) 0 0 / 104px 104px;
+}
+
+.game-page-scenery[data-game-scenery="sparks"] {
+  --scenery-accent: #ffc284;
+  --scenery-secondary: #ca819f;
+  --scenery-pattern:
+    radial-gradient(circle, var(--scenery-star) 0 1px, transparent 2px) 5px 9px / 69px 39px,
+    repeating-linear-gradient(125deg, transparent 0 4.5rem, var(--scenery-line) 4.5rem 4.6rem, transparent 4.6rem 5rem, var(--scenery-line) 5rem 5.06rem, transparent 5.06rem 7rem);
+}
+
+.game-page-scenery[data-game-scenery="puzzle"] {
+  --scenery-accent: #8fe6d6;
+  --scenery-secondary: #859bfc;
+}
+
+.game-page-scenery[data-game-scenery="plaza"] {
+  --scenery-accent: #ffd18a;
+  --scenery-secondary: #bd90ff;
+  --scenery-pattern:
+    radial-gradient(ellipse, var(--scenery-star) 0 2px, transparent 3px) 3px 11px / 72px 54px,
+    repeating-linear-gradient(45deg, transparent 0 33px, var(--scenery-line) 33px 34px),
+    repeating-linear-gradient(-45deg, transparent 0 33px, var(--scenery-line) 33px 34px);
+}
+
+.game-page-scenery[data-game-scenery="city"] {
+  --scenery-accent: #a7e8ff;
+  --scenery-secondary: #679bec;
+  --scenery-horizon: polygon(0 43%, 5% 43%, 5% 27%, 11% 27%, 11% 55%, 15% 55%, 15% 40%, 20% 40%, 20% 67%, 27% 67%, 27% 51%, 34% 51%, 34% 77%, 64% 77%, 64% 59%, 72% 59%, 72% 74%, 79% 74%, 79% 51%, 84% 51%, 84% 23%, 90% 23%, 90% 56%, 96% 56%, 96% 32%, 100% 32%, 100% 100%, 0 100%);
+}
+
+.game-page-scenery[data-game-scenery="calendar"] {
+  --scenery-accent: #ffc980;
+  --scenery-secondary: #91a1df;
+  --scenery-pattern:
+    linear-gradient(var(--scenery-line) 2px, transparent 2px) 0 15px / 46px 39px,
+    linear-gradient(90deg, var(--scenery-line) 1px, transparent 1px) 0 0 / 46px 39px,
+    radial-gradient(circle, var(--scenery-star) 0 1px, transparent 2px) 23px 4px / 92px 78px;
+}
+
+.game-page-scenery[data-game-scenery="molecules"] {
+  --scenery-accent: #9af4c9;
+  --scenery-secondary: #76c0d3;
+  --scenery-pattern:
+    radial-gradient(circle, var(--scenery-star) 0 2px, transparent 3px) 18px 23px / 64px 32px,
+    radial-gradient(circle, var(--scenery-line) 0 3px, transparent 4px) 2px 6px / 64px 32px,
+    repeating-linear-gradient(45deg, transparent 0 22px, var(--scenery-line) 22px 23px),
+    repeating-linear-gradient(135deg, transparent 0 22px, var(--scenery-line) 22px 23px);
+}
+
+.game-page-scenery[data-game-scenery="circuits"] {
+  --scenery-accent: #b7ee99;
+  --scenery-secondary: #69c5df;
+  --scenery-pattern:
+    radial-gradient(circle, var(--scenery-star) 0 2px, transparent 3px) 16px 3px / 58px 38px,
+    linear-gradient(var(--scenery-line) 2px, transparent 2px 6px, var(--scenery-line) 6px 7px, transparent 7px) 0 23px / 58px 38px,
+    linear-gradient(90deg, var(--scenery-line) 1px, transparent 1px) 20px 11px / 58px 19px;
+}

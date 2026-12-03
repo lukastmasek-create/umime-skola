@@ -20,13 +20,6 @@
 @keyframes proof-dot { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
 @keyframes proof-check { to { stroke-dashoffset: 0; } }
 
-.course-paper { position: relative; isolation: isolate; transition: transform .2s ease-out, box-shadow .2s ease-out; }
-.course-paper::after { content: ""; position: absolute; top: 0; right: 0; width: 24px; height: 24px; background: linear-gradient(225deg, var(--surface-muted) 50%, transparent 51%); filter: drop-shadow(-2px 2px 1px rgba(0,0,0,.15)); transform: translate(24px,-24px); transition: transform .2s ease-out; }
-.course-paper-icon { position: absolute; right: 10px; bottom: 8px; z-index: -1; opacity: .28; transform: translateY(8px) rotate(-5deg); transition: transform .2s ease-out, opacity .2s ease-out; }
-.course-paper:is(:hover,:focus-visible)::after { transform: none; }
-.course-paper:is(:hover,:focus-visible) .course-paper-icon { transform: translateY(-4px) rotate(0); opacity: .8; }
-.course-paper:focus-visible { outline: 3px solid var(--accent-yellow); outline-offset: 3px; }
-
 .completion-journey { width: min(100%, 320px); margin: .8rem auto .3rem; padding: .65rem 1rem; border: 2px solid var(--edge); border-radius: 16px; background: var(--surface-muted); color: var(--foreground); text-align: center; }
 .completion-journey-title { font-size: 1rem; font-weight: 800; }
 .completion-journey-track { position: relative; height: 42px; margin: .5rem 18px .2rem; }

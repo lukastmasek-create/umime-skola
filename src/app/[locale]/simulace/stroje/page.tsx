@@ -1,3 +1,4 @@
+import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import { experimentalMetadata, requireExperimentalAccess } from "@/features/experimental/gate";
 import { MachinesLoader } from "@/features/sim-machines/MachinesLoader";
 
@@ -7,8 +8,8 @@ export default async function MachinesPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   await requireExperimentalAccess(locale);
   return (
-    <div className="space-page">
+    <GamePageScenery variant="blocks" className="space-page">
       <MachinesLoader />
-    </div>
+    </GamePageScenery>
   );
 }

@@ -11,8 +11,10 @@ export default async function PlayTogetherPage({ params }: { params: Promise<{ l
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <FullscreenFrame locale={locale} toolbar={<GameLibraryNav locale={locale} current="hrat-spolecne" />}>
-      <LiveHome locale={locale} />
-    </FullscreenFrame>
+    <div className="game-library-together">
+      <FullscreenFrame locale={locale} toolbar={<GameLibraryNav locale={locale} current="hrat-spolecne" />}>
+        <LiveHome locale={locale} />
+      </FullscreenFrame>
+    </div>
   );
 }

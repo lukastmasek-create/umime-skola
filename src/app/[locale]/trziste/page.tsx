@@ -12,10 +12,10 @@ export default async function TrzistePage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   const t = getPlayerMarketText(locale as Locale);
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <h1 className="mb-6 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        {t.title}
-      </h1>
+    <div className="site-page-content mx-auto max-w-6xl">
+      <header className="site-page-heading">
+        <h1>{t.title}</h1>
+      </header>
       <PlayerMarket locale={locale as Locale} />
     </div>
   );

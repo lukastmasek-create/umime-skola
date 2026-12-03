@@ -1,3 +1,4 @@
+import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import { notFound } from "next/navigation";
 import { CreateGame } from "@/components/live/CreateGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
@@ -13,10 +14,12 @@ export default async function NewLiveGamePage({ params, searchParams }: {
   const { mode } = await searchParams;
   const initialMode = MODES.find((option) => option === mode);
   return (
-    <div className="px-4 py-10 sm:px-6 sm:py-16">
-      <FullscreenFrame locale={locale as Locale}>
-        <CreateGame locale={locale} initialMode={initialMode} />
-      </FullscreenFrame>
-    </div>
+    <GamePageScenery variant="plaza">
+      <div className="px-3 py-6 sm:px-6 sm:py-12">
+        <FullscreenFrame locale={locale as Locale}>
+          <CreateGame locale={locale} initialMode={initialMode} />
+        </FullscreenFrame>
+      </div>
+    </GamePageScenery>
   );
 }

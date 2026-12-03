@@ -1,3 +1,4 @@
+import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EscapeRoom } from "@/components/escape/EscapeRoom";
@@ -24,30 +25,32 @@ export default async function EscapeRoomPage({
   const roomCount = getEscape(room, locale as Locale)?.rooms.length ?? 1;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <FullscreenFrame locale={locale as Locale}>
-        <Link
-          href={`/${locale}/unikovky`}
-          className="mb-3 inline-block text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]"
-        >
-          ← {t.ui.backToRooms}
-        </Link>
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <h1 className="text-2xl font-bold sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
-            {meta?.name ?? t.list.title}
-          </h1>
-          <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-            {meta && <span className="pill bg-[var(--surface)] px-3 py-1">{meta.subject}</span>}
-            <span className="pill flex items-center gap-1.5 bg-[var(--surface)] px-3 py-1">
-              <DifficultyStars value={difficulty} label={`${t.list.difficulty}: ${level} (${difficulty}/5)`} />
-              {level}
-            </span>
-            <span className="pill bg-[var(--surface)] px-3 py-1">🚪 {fill(t.list.roomsCount, { n: roomCount })}</span>
-            <span className="pill bg-[var(--surface)] px-3 py-1">⏱ {fill(t.list.minutes, { min: Math.round(escapeTimeLimit(room) / 60) })}</span>
+    <GamePageScenery variant="keep">
+      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
+        <FullscreenFrame locale={locale as Locale}>
+          <Link
+            href={`/${locale}/unikovky`}
+            className="mb-3 inline-block text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]"
+          >
+            ← {t.ui.backToRooms}
+          </Link>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <h1 className="text-2xl font-bold sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
+              {meta?.name ?? t.list.title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+              {meta && <span className="pill bg-[var(--surface)] px-3 py-1">{meta.subject}</span>}
+              <span className="pill flex items-center gap-1.5 bg-[var(--surface)] px-3 py-1">
+                <DifficultyStars value={difficulty} label={`${t.list.difficulty}: ${level} (${difficulty}/5)`} />
+                {level}
+              </span>
+              <span className="pill bg-[var(--surface)] px-3 py-1">🚪 {fill(t.list.roomsCount, { n: roomCount })}</span>
+              <span className="pill bg-[var(--surface)] px-3 py-1">⏱ {fill(t.list.minutes, { min: Math.round(escapeTimeLimit(room) / 60) })}</span>
+            </div>
           </div>
-        </div>
-        <EscapeRoom locale={locale as Locale} roomId={room} />
-      </FullscreenFrame>
-    </div>
+          <EscapeRoom locale={locale as Locale} roomId={room} />
+        </FullscreenFrame>
+      </div>
+    </GamePageScenery>
   );
 }

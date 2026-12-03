@@ -18,7 +18,6 @@ export function HomeForestBackdrop() {
           style={{ ["--scene" as string]: `url(${src})`, ["--scene-m" as string]: `url(${mobile ?? src})` }}
         />
       ))}
-      <span className="hp-home-forest-shade" />
     </div>
   );
 }

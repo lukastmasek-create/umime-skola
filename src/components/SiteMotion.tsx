@@ -26,6 +26,8 @@ const REVEAL = [
   "[data-motion-reveal]",
 ].join(", ");
 
+const REVEAL_BOUNDARY = ".gc-item, .game-page, dialog, [role=dialog], [data-no-reveal]";
+
 export function SiteMotion() {
   const pathname = usePathname();
   const reduced = useMotionPreference();
@@ -35,6 +37,7 @@ export function SiteMotion() {
     const main = document.getElementById("obsah");
     if (!main || reduced || typeof IntersectionObserver === "undefined") return;
     const seen = new WeakSet<Element>();
+    const belowViewport = new WeakSet<Element>();
     const playing = new Set<HTMLElement>();
 
     function clear(el: HTMLElement) {
@@ -44,15 +47,26 @@ export function SiteMotion() {
     }
 
     const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort(
-        (a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left,
-      );
+      const visible: IntersectionObserverEntry[] = [];
+      for (const entry of entries) {
+        const { target, boundingClientRect: rect } = entry;
+        if (entry.isIntersecting) {
+          observer.unobserve(target);
+          if (belowViewport.has(target)) visible.push(entry);
+        } else if (rect.width && rect.height && rect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) {
+          // Use the observer's geometry so newly mounted grids require no synchronous layout reads.
+          belowViewport.add(target);
+        } else if (!belowViewport.has(target)) {
+          observer.unobserve(target);
+        }
+      }
+
+      visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
       let rowTop = -Infinity;
       let column = 0;
       for (const { target, boundingClientRect: { top } } of visible) {
         const el = target as HTMLElement;
-        observer.unobserve(el);
-        if (el.matches(":focus-within") || !el.isConnected) continue;
+        if (!main.contains(el) || el.matches(":focus-within")) continue;
         column = top - rowTop > 28 ? 0 : column + 1;
         if (column === 0) rowTop = top;
         el.style.setProperty("--sm-d", `${Math.min(column, 3) * 30}ms`);
@@ -62,28 +76,30 @@ export function SiteMotion() {
     }, { threshold: 0.06 });
 
     function observe(el: Element) {
-      if (seen.has(el) || !main?.contains(el)) return;
+      if (!(el instanceof HTMLElement) || seen.has(el) || !main?.contains(el)) return;
       seen.add(el);
-      if (el.closest(".gc-item, dialog, [role=dialog], [data-no-reveal]") || el.parentElement?.closest(REVEAL)) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.width && rect.height && rect.top >= window.innerHeight) observer.observe(el);
+      if (el.closest(REVEAL_BOUNDARY) || el.parentElement?.closest(REVEAL)) return;
+      observer.observe(el);
     }
 
     main.querySelectorAll(REVEAL).forEach(observe);
     const mutations = new MutationObserver((records) => {
       for (const record of records) {
+        // Gameplay, modal and rendered card internals can update frequently without adding a site reveal.
+        if (record.target instanceof Element && record.target.closest(`${REVEAL_BOUNDARY}, ${REVEAL}`)) continue;
         for (const node of record.removedNodes) {
-          if (!(node instanceof Element) || node.isConnected) continue;
+          if (!(node instanceof Element) || main.contains(node) || node.matches(REVEAL_BOUNDARY)) continue;
           const removed = Array.from(node.querySelectorAll<HTMLElement>(REVEAL));
           if (node instanceof HTMLElement && node.matches(REVEAL)) removed.push(node);
           for (const el of removed) {
             observer.unobserve(el);
             seen.delete(el);
+            belowViewport.delete(el);
             if (playing.has(el)) clear(el);
           }
         }
         for (const node of record.addedNodes) {
-          if (!(node instanceof Element)) continue;
+          if (!(node instanceof Element) || !main.contains(node) || node.matches(REVEAL_BOUNDARY)) continue;
           if (node.matches(REVEAL)) observe(node);
           node.querySelectorAll(REVEAL).forEach(observe);
         }

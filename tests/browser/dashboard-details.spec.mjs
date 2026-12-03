@@ -103,7 +103,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
       const cardArt = cardLink.locator(".dash-card-art");
       const card = cardLink.locator("..");
       await cardLink.hover();
-      await expect(card).toHaveCSS("transition-property", /box-shadow/);
+      await expect(card).toHaveCSS("transition-property", "translate");
       await expect.poll(() => cardArt.evaluate(el => getComputedStyle(el, "::before").content)).toBe("none");
       await expect(cardArt.locator("img")).toHaveCSS("scale", "none");
       await page.evaluate(() => { document.documentElement.dataset.motion = "off"; });
@@ -111,7 +111,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280, 1440, 1920]) {
       await expect(card).toHaveCSS("translate", "none");
       await expect(card).toHaveCSS("box-shadow", /inset.*0px 8px 8px 0px$/);
       await page.evaluate(() => { delete document.documentElement.dataset.motion; });
-      await expect(card).toHaveCSS("transition-property", /box-shadow/);
+      await expect(card).toHaveCSS("transition-property", "translate");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await expect(card).toHaveCSS("transition-property", "none");
       await expect(card).toHaveCSS("translate", "none");

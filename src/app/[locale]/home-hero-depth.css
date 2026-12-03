@@ -1,99 +1,40 @@
-/* Homepage hero depth (2026-12-03): hard extruded title, raised badge, pointer parallax (--hx/--hy from HeroDepth),
-   looping motes, a travelling word wave and idle glints on the actions. Imported last. */
-
-/* Static depth: stacked hard shadows read as a solid slab under the lettering. */
+/* Keep the hero's lettering raised with static hard shadows. */
 .space-page.home-px .gradient-hero .home-hero-title {
-  text-shadow:
-    0 1px 0 #0b1830, 0 2px 0 #0b1830, 0 3px 0 #0b1830, 0 4px 0 #071426,
-    0 5px 0 #071426, 0 6px 0 #071426, 0 14px 18px #071426b3;
+  text-shadow: 0 2px #0b1830, 0 4px #071426, 0 6px #071426, 0 11px 15px #071426b3;
 }
 .space-page.home-px .gradient-hero .home-hero-title .neon-hl {
-  text-shadow:
-    0 1px 0 #7a4d10, 0 2px 0 #7a4d10, 0 3px 0 #5a380c, 0 4px 0 #071426,
-    0 5px 0 #071426, 0 6px 0 #071426, 0 14px 18px #071426b3;
+  text-shadow: 0 2px #7a4d10, 0 4px #5a380c, 0 6px #071426, 0 11px 15px #071426b3;
 }
 .home-px .home-hero-badge {
-  display: inline-flex; align-items: center; gap: 10px;
-  border-color: #b9c8de;
-  box-shadow: inset 0 2px #ffffff30, inset 0 -3px #00000050, 0 4px 0 #071426, 0 10px 14px #071426a6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 .home-px .home-hero-badge::before {
-  content: ""; flex: none; width: 8px; height: 8px; background: #ffc933; box-shadow: 0 0 8px #ffc933, 1px 1px 0 #7a4d10;
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: #ffc933;
+  box-shadow: 1px 1px #7a4d10, 0 0 8px #ffc933;
+  rotate: 45deg;
 }
-.home-px .home-hero-lead { text-shadow: 0 1px 0 #071426, 0 2px 0 #071426, 0 5px 12px #071426cc; }
+.home-px .home-hero-lead { text-shadow: 0 1px #071426, 0 5px 12px #071426cc; }
 .home-px .home-hero-register { text-decoration-thickness: 2px; }
-:is(.home-px) .home-hero-action {
-  box-shadow: inset 0 2px #ffffff66, inset 0 -4px #0000002e, 0 6px 0 #071426, 0 16px 16px #071426a6;
-}
-.home-px .home-hero-action--violet { box-shadow: inset 0 2px #ffffff40, inset 0 -4px #00000040, 0 6px 0 #071426, 0 16px 18px #1b0f5acc; }
-
-@media (hover: hover) and (pointer: fine) {
-  :is(.home-px) .home-hero-action:hover:where(:not(:disabled)) {
-    box-shadow: inset 0 2px #ffffff90, inset 0 -4px #0000002e, 0 9px 0 #071426, 0 20px 22px #071426b3, 0 0 24px color-mix(in srgb, var(--action-edge) 40%, transparent);
-  }
-}
-:is(.home-px) .home-hero-action:active:where(:not(:disabled)) { box-shadow: inset 0 3px #00000038, 0 2px 0 #071426, 0 5px 6px #071426a6; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Pointer parallax: layers move against the pointer, nearer layers move more. */
-  :root:not([data-motion="off"]) .space-page.home-px .gradient-hero .home-hero-title {
-    text-shadow:
-      calc(var(--hx, 0) * -1px) calc(1px + var(--hy, 0) * -1px) 0 #0b1830,
-      calc(var(--hx, 0) * -2px) calc(2px + var(--hy, 0) * -2px) 0 #0b1830,
-      calc(var(--hx, 0) * -3px) calc(3px + var(--hy, 0) * -3px) 0 #0b1830,
-      calc(var(--hx, 0) * -4px) calc(4px + var(--hy, 0) * -4px) 0 #071426,
-      calc(var(--hx, 0) * -5px) calc(5px + var(--hy, 0) * -5px) 0 #071426,
-      calc(var(--hx, 0) * -6px) calc(6px + var(--hy, 0) * -6px) 0 #071426,
-      calc(var(--hx, 0) * -8px) calc(14px + var(--hy, 0) * -6px) 18px #071426b3;
-    transition: text-shadow .16s ease-out;
+  :root:not([data-motion="off"]) .home-px .home-hero-badge::before {
+    animation: home-hero-gem-settle 440ms var(--motion-ease) 160ms backwards;
   }
-  :root:not([data-motion="off"]) .space-page.home-px .gradient-hero .home-hero-title .neon-hl {
-    text-shadow:
-      calc(var(--hx, 0) * -1px) calc(1px + var(--hy, 0) * -1px) 0 #7a4d10,
-      calc(var(--hx, 0) * -2px) calc(2px + var(--hy, 0) * -2px) 0 #7a4d10,
-      calc(var(--hx, 0) * -3px) calc(3px + var(--hy, 0) * -3px) 0 #5a380c,
-      calc(var(--hx, 0) * -4px) calc(4px + var(--hy, 0) * -4px) 0 #071426,
-      calc(var(--hx, 0) * -5px) calc(5px + var(--hy, 0) * -5px) 0 #071426,
-      calc(var(--hx, 0) * -6px) calc(6px + var(--hy, 0) * -6px) 0 #071426,
-      calc(var(--hx, 0) * -8px) calc(14px + var(--hy, 0) * -6px) 18px #071426b3;
+  :root:not([data-motion="off"]) .space-page.home-px .home-hero-title .neon-hl .hero-w {
+    animation: home-hero-word-settle 420ms var(--motion-ease) calc(220ms + var(--i, 0) * 40ms) backwards;
   }
-  :root:not([data-motion="off"]) .home-px .home-hero-motes { translate: calc(var(--hx, 0) * -14px) calc(var(--hy, 0) * -10px); transition: translate .22s ease-out; }
-  :root:not([data-motion="off"]) .home-px .home-dashboard-entry-depth { translate: calc(var(--hx, 0) * 5px) calc(var(--hy, 0) * 3px); transition: translate .22s ease-out; }
-  :root:not([data-motion="off"]) .home-px .home-hero-copy::before { translate: calc(-50% + var(--hx, 0) * 10px) calc(var(--hy, 0) * 6px); transition: translate .26s ease-out; }
-
-  /* Ambient life: motes keep rising, the second title line ripples word by word, the badge gem twinkles. */
-  :root:not([data-motion="off"]) .home-px .home-hero-motes > i {
-    animation: home-hero-mote var(--mote-dur, 5.2s) ease-in-out calc(1.2s + var(--mote-delay, 0ms)) infinite both;
-  }
-  .home-hero-motes > :nth-child(2n) { --mote-dur: 6.4s; }
-  .home-hero-motes > :nth-child(3n) { --mote-dur: 4.6s; }
-  :root:not([data-motion="off"]) .space-page.home-px .home-hero-title .hero-w {
-    animation: home-word-float 5.2s ease-in-out calc(1.4s + var(--i, 0) * .22s) infinite;
-  }
-  :root:not([data-motion="off"]) .home-px .home-hero-badge::before { animation: home-gem-twinkle 2.8s steps(4, end) infinite; }
-
-  /* Idle glints: the actions catch the light now and then, offset so they never flash together. */
-  :root:not([data-motion="off"]) .home-px .home-hero-action--gold::after { animation: home-action-idle 7s ease-in-out 2.2s infinite; }
-  :root:not([data-motion="off"]) .home-px .home-hero-action--violet::after { animation: home-action-idle 7s ease-in-out 5.7s infinite; }
-  :root:not([data-motion="off"]) .home-px .home-hero-action > span { text-shadow: 0 1px 0 #ffffff33; }
 }
-
-/* OffscreenPause already pauses elements; pseudo-elements do not inherit that state. */
-.home-px .gradient-hero.anim-idle .home-hero-badge::before,
-.home-px .gradient-hero.anim-idle .home-hero-action::after,
-.home-px .gradient-hero.anim-idle .home-dashboard-entry-link::after {
-  animation-play-state: paused !important;
+@keyframes home-hero-gem-settle {
+  from { scale: .6; opacity: .7; }
+  to { scale: 1; opacity: 1; }
 }
-
-@keyframes home-word-float {
-  0%, 62%, 100% { translate: 0 0; }
-  31% { translate: 0 -.07em; }
-}
-@keyframes home-gem-twinkle {
-  0%, 100% { scale: 1; opacity: 1; }
-  50% { scale: 1.45; opacity: .7; }
-}
-@keyframes home-action-idle {
-  0%, 70% { translate: -100% 0; }
-  88%, 100% { translate: 100% 0; }
+@keyframes home-hero-word-settle {
+  from { translate: 0 .11em; }
+  to { translate: none; }
 }

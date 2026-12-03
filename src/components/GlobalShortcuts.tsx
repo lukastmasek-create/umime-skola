@@ -1,9 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { motionTokens, popupMotion } from "@/lib/motion";
-import { useMotionPreference } from "./useMotionPreference";
 import { getShortcutsEnabled, subscribeToShortcutsChange } from "@/lib/shortcut-preference";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -12,7 +9,6 @@ import type { Locale } from "@/i18n/config";
 import { getSettingsLookText, type SettingsLookText } from "@/i18n/settings-look";
 import { getShortcutOverlayText } from "@/i18n/shortcut-overlay";
 import { SketchIcon } from "@/components/SketchIcons";
-import { PcardTape } from "@/components/PcardArt";
 import { GROUP_SVG_ICON, isActiveTab, useVisibleNavigation } from "@/components/NavTabs";
 
 // Zkratky G + písmeno: stránka, kterou písmeno otevře. Když už na ní jste, zobrazí se její sekce (záložky).
@@ -50,9 +46,8 @@ function ShortcutCard({ sections, onPick, text, menuLabel, destinations }: {
   return (
     <aside
       aria-label={text.overview}
-      className="nav-panel pointer-events-auto fixed bottom-4 right-4 z-[95] w-64 max-w-[calc(100vw-2rem)] -rotate-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4 pt-5 shadow-[0_6px_0_var(--shadow-ink)]"
+      className="shortcut-surface shortcut-guide"
     >
-      <PcardTape />
       <p className="mb-2 text-sm font-extrabold">
         {text.shortcuts}
       </p>
@@ -85,9 +80,9 @@ function ShortcutCard({ sections, onPick, text, menuLabel, destinations }: {
             <ul className="space-y-1.5 text-sm">
               {sections.slice(0, 9).map((s, i) => (
                 <li key={i}>
-                  <button type="button" onClick={() => onPick(s.el)} className="flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left font-semibold hover:bg-[var(--surface-muted)]">
+                  <button type="button" onClick={() => onPick(s.el)} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 py-1 text-left font-semibold hover:bg-[var(--surface-muted)]">
                     <ShortcutKey>{i + 1}</ShortcutKey>
-                    <span className="truncate">{s.label}</span>
+                    <span className="min-w-0">{s.label}</span>
                   </button>
                 </li>
               ))}
@@ -100,7 +95,6 @@ function ShortcutCard({ sections, onPick, text, menuLabel, destinations }: {
 }
 
 export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Locale; groups: Group[]; t: { menu: string; closeMenu: string } }) {
-  const reduced = useMotionPreference();
   const router = useRouter();
   const pathname = usePathname();
   const groups = useVisibleNavigation(navigation);
@@ -131,6 +125,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
 
   // Vybere sekci (záložku) a nabídku zavře.
   const pick = useCallback((el: HTMLElement) => {
+    el.focus({ preventScroll: true });
     el.click();
     setOpenPath(null);
     setExpanded(null);
@@ -149,6 +144,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
       if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      if (!open && el?.closest('dialog[open], [role="dialog"]')) return;
       if (e.key === "Escape") {
         // Esc zavře nejdřív podmenu sekcí, pak rozbalenou skupinu, až potom celou nabídku.
         if (open && sections) setSections(null);
@@ -256,103 +252,98 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
   const current = groups.find((g) => g.key === expanded) ?? null;
   const text = getShortcutOverlayText(locale);
 
+  if (!open) return null;
+
   return (
-    <AnimatePresence>
-    {open && <motion.div
-      key="shortcuts"
+    <div
       ref={panelRef}
       role="dialog"
       aria-modal="true"
       aria-label={t.menu}
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      transition={{ duration: reduced ? 0 : motionTokens.duration.fast }}
-      className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-[rgba(8,12,30,0.55)] p-3 pt-[8vh] sm:p-6"
+      className="shortcut-overlay"
       onPointerDown={(e) => {
         if (e.target === e.currentTarget) close();
       }}
     >
-      <motion.div
-        {...popupMotion(reduced)}
-        onKeyDown={onArrow}
-        className="nav-panel w-full max-w-3xl rounded-3xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4 shadow-[0_8px_0_var(--shadow-ink)] sm:p-6"
-      >
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <p className="text-lg font-extrabold">
-            {t.menu}
-          </p>
-          <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-[var(--muted)] sm:inline">
-              {expanded || sections ? text.detailKeys : text.menuKeys} · {text.arrowKeys}
-            </span>
-            <button
-              type="button"
-              onClick={close}
-              aria-label={t.closeMenu}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[var(--edge)] bg-[var(--surface-muted)]"
-            >
-              <SketchIcon kind="close" size={18} />
-            </button>
-          </div>
-        </div>
-
-        <div data-tiles className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {groups.map((group, i) => {
-            const isOpen = expanded === group.key;
-            // Když je některá skupina rozbalená, zkratky ostatních dlaždic jsou vypnuté.
-            const shortcutOn = !expanded;
-            const active = group.items.some((tab) => isActiveTab(pathname, tab));
-            return (
-              <button
-                key={group.key}
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setExpanded(isOpen ? null : group.key)}
-                className={`relative flex flex-col items-center gap-2 rounded-2xl border-2 px-2 py-4 text-center transition-all ${
-                  isOpen || active
-                    ? "border-[var(--edge)] accent-fill"
-                    : "border-[var(--border-soft)] bg-[var(--surface-muted)] text-[var(--foreground)]"
-                } ${shortcutOn ? "hover:-translate-y-0.5" : expanded ? "opacity-40" : ""}`}
-              >
-                {shortcutOn && i < 9 && <ShortcutKey>{i + 1}</ShortcutKey>}
-                <SketchIcon kind={GROUP_SVG_ICON[group.key]} size={56} />
-                <span className="text-sm font-bold leading-tight">{group.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {current && (
-          <div className="mt-4 rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-3">
-            <p className="mb-2 px-1 text-sm font-extrabold">
-              {current.label}
+      <div className="shortcut-layout" onKeyDown={onArrow}>
+        <div className="shortcut-surface">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <p className="text-lg font-extrabold">
+              {t.menu}
             </p>
-            <div data-sub className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {current.items.map((tab, i) => {
-                const isActive = isActiveTab(pathname, tab);
-                return (
-                  <Link
-                    key={tab.key}
-                    href={tab.href}
-                    onClick={close}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`flex items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-sm font-bold ${
-                      isActive
-                        ? "border-[var(--edge)] accent-fill"
-                        : "border-[var(--border-soft)] bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--edge)]"
-                    }`}
-                  >
-                    {i < 9 && <ShortcutKey>{i + 1}</ShortcutKey>}
-                    <span>{tab.label}</span>
-                  </Link>
-                );
-              })}
+            <div className="flex items-center gap-3">
+              <span className="hidden text-xs text-[var(--muted)] sm:inline">
+                {expanded || sections ? text.detailKeys : text.menuKeys} · {text.arrowKeys}
+              </span>
+              <button
+                type="button"
+                onClick={close}
+                aria-label={t.closeMenu}
+                className="flex size-11 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--edge)] bg-[var(--surface-muted)]"
+              >
+                <SketchIcon kind="close" size={18} />
+              </button>
             </div>
           </div>
-        )}
-      </motion.div>
 
-      <ShortcutCard sections={sections} onPick={pick} text={text} menuLabel={t.menu} destinations={getSettingsLookText(locale)} />
-    </motion.div>}
-    </AnimatePresence>
+          <div data-tiles className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {groups.map((group, i) => {
+              const isOpen = expanded === group.key;
+              // Když je některá skupina rozbalená, zkratky ostatních dlaždic jsou vypnuté.
+              const shortcutOn = !expanded;
+              const active = group.items.some((tab) => isActiveTab(pathname, tab));
+              return (
+                <button
+                  key={group.key}
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setExpanded(isOpen ? null : group.key)}
+                  className={`shortcut-tile relative flex min-w-0 flex-col items-center gap-2 rounded-xl border-2 px-2 py-3 text-center ${
+                    isOpen || active
+                      ? "border-[var(--edge)] accent-fill"
+                      : "border-[var(--border-soft)] bg-[var(--surface-muted)] text-[var(--foreground)]"
+                  }`}
+                >
+                  {shortcutOn && i < 9 && <ShortcutKey>{i + 1}</ShortcutKey>}
+                  <SketchIcon kind={GROUP_SVG_ICON[group.key]} size={36} />
+                  <span className="max-w-full text-sm font-bold leading-tight">{group.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {current && (
+            <div className="mt-4 rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] p-3">
+              <p className="mb-2 px-1 text-sm font-extrabold">
+                {current.label}
+              </p>
+              <div data-sub className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {current.items.map((tab, i) => {
+                  const isActive = isActiveTab(pathname, tab);
+                  return (
+                    <Link
+                      key={tab.key}
+                      href={tab.href}
+                      prefetch={false}
+                      onClick={close}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`shortcut-tile flex min-h-11 min-w-0 items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-sm font-bold ${
+                        isActive
+                          ? "border-[var(--edge)] accent-fill"
+                          : "border-[var(--border-soft)] bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--edge)]"
+                      }`}
+                    >
+                      {i < 9 && <ShortcutKey>{i + 1}</ShortcutKey>}
+                      <span>{tab.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+        <ShortcutCard sections={sections} onPick={pick} text={text} menuLabel={t.menu} destinations={getSettingsLookText(locale)} />
+      </div>
+    </div>
   );
 }

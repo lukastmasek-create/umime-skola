@@ -39,11 +39,11 @@ export default async function ContactPage({
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        {t.title}
-      </h1>
-      <p className="mb-8 text-[var(--muted)]">{t.subtitle}</p>
+    <div className="site-page-content mx-auto max-w-3xl">
+      <header className="site-page-heading">
+        <h1>{t.title}</h1>
+        <p>{t.subtitle}</p>
+      </header>
       <ContactForm locale={locale as Locale} initialCategory={initial.category} initialTopic={initial.topic} defaultName={name} defaultEmail={email} />
     </div>
   );

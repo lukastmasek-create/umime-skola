@@ -3,14 +3,38 @@
 import { useSyncExternalStore } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
+const listeners = new Set<() => void>();
+let media: MediaQueryList | undefined;
+let observer: MutationObserver | undefined;
+
+function notifyListeners() {
+  for (const listener of [...listeners]) listener();
+}
+
 function subscribe(notify: () => void) {
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const observer = new MutationObserver(notify);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
-  media.addEventListener("change", notify);
-  return () => { observer.disconnect(); media.removeEventListener("change", notify); };
+  listeners.add(notify);
+  if (!media) {
+    media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    media.addEventListener("change", notifyListeners);
+    observer = new MutationObserver(notifyListeners);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+  }
+
+  return () => {
+    listeners.delete(notify);
+    if (listeners.size) return;
+    media?.removeEventListener("change", notifyListeners);
+    observer?.disconnect();
+    media = undefined;
+    observer = undefined;
+  };
+}
+
+function getSnapshot() {
+  if (!media) return prefersReducedMotion();
+  return media.matches || document.documentElement.dataset.motion === "off";
 }
 
 export function useMotionPreference() {
-  return useSyncExternalStore(subscribe, prefersReducedMotion, () => true);
+  return useSyncExternalStore(subscribe, getSnapshot, () => true);
 }

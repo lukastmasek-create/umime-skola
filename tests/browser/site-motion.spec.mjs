@@ -25,6 +25,7 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
   await expect(challenge).toBeFocused();
   await expect(challenge).toHaveAttribute("aria-selected", "true");
   await expect.poll(indicator).not.toBe(initialPosition);
+  await expect(challenge.locator("svg")).toHaveCSS("animation-name", "home-tab-activate");
 
   const firstCard = page.getByRole("tabpanel").getByRole("link").first();
   await expect(page.getByRole("tabpanel").getByRole("listitem").first()).toHaveCSS("animation-name", "home-game-arrive");
@@ -84,6 +85,7 @@ test("shared scroll progress and card feedback respect both motion preferences",
   const challenge = page.locator(".home-game-tabs").getByRole("tab").nth(1);
   await challenge.click();
   await expect(challenge).toHaveAttribute("aria-selected", "true");
+  await expect(challenge.locator("svg")).toHaveCSS("animation-name", "none");
   await expect(page.getByRole("tabpanel").getByRole("listitem").first()).toHaveCSS("animation-name", "none");
   await expect(progress).toBeHidden();
 });

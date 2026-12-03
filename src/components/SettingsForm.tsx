@@ -18,6 +18,7 @@ import { ParentalSection } from "@/components/settings/ParentalSection";
 import { PreviewCard, SegmentedPills, SettingRow, ThemeMini } from "@/components/settings/ui-kit";
 import { getSettingsLookText } from "@/i18n/settings-look";
 import { ACCENT_PRESETS, DEFAULT_ACCENT, applyAccent, normalizeHex } from "@/lib/accent";
+import "./account-surfaces.css";
 
 type Theme = "light" | "dark" | "system";
 type FontStyle = "playful" | "classic";
@@ -36,8 +37,10 @@ function OptionButton({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`btn-bouncy rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+      aria-pressed={active}
+      className={`settings-choice btn-bouncy px-4 py-2 text-sm font-medium ${
         active
           ? "bg-[var(--brand-fill)] text-white"
           : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
@@ -157,30 +160,26 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-8">
-      <nav className="flex flex-wrap gap-1.5 md:flex-col md:self-start md:gap-2" aria-label={dict.settings.title}>
+    <div className="settings-grid">
+      <nav className="settings-nav" aria-label={dict.settings.title}>
         {SECTIONS.map((s) => (
           <button
             key={s}
             type="button"
             onClick={() => setSection(s)}
             aria-current={section === s ? "page" : undefined}
-            className={`btn-bouncy flex items-center gap-3 rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-colors ${
-              section === s
-                ? "border-[var(--accent-500)] bg-[var(--brand-50)] text-[var(--foreground)]"
-                : "border-transparent text-[var(--muted)] hover:border-[var(--border-soft)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
-            }`}
+            className="settings-nav-button"
           >
             {sectionLabels[s]}
           </button>
         ))}
       </nav>
 
-      <div className="flex min-w-0 flex-col gap-4">
+      <div key={section} className="settings-content flex min-w-0 flex-col gap-4">
       {section === "graphics" && (
         <div className="flex flex-col gap-4">
           <SettingRow title={look.themes} hint={look.themesHint}>
-            <div role="radiogroup" aria-label={look.themes} className="grid gap-3 sm:grid-cols-3">
+            <div role="radiogroup" aria-label={look.themes} className="settings-theme-grid">
               <PreviewCard active={theme === "light"} onClick={() => applyTheme("light")} label={dict.settings.themeLight}>
                 <ThemeMini mode="light" />
               </PreviewCard>
@@ -197,7 +196,7 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
             title={look.accent}
             hint={look.accentHint}
             control={
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {ACCENT_PRESETS.map((c) => (
                   <button
                     key={c}
@@ -212,7 +211,7 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
               </div>
             }
           >
-            <div className="flex items-center justify-end gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
               <span className="text-xs text-[var(--faint)]">{look.customColor}</span>
               <label className="flex items-center gap-1 rounded-lg border border-[var(--field-border)] bg-[var(--surface)] px-2.5 py-1.5 text-sm font-medium">
                 #

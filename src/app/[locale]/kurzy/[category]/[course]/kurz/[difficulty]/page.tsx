@@ -107,13 +107,15 @@ export default async function CourseGamesPage({
                   const meta = gameMeta(game.slug, locale as Locale);
                   const i = order++;
                   return (
-                    <li key={game.slug} className="sw-game sw-up" style={{ "--i": Math.min(i, 14) } as CSSProperties}>
+                    <li key={game.slug} className="sw-game sw-up" style={{ "--i": Math.min(i, 5) } as CSSProperties}>
                       <Link href={`${courseHref}/kurz/${difficulty}/hra/${game.slug}`} className="sw-game-link">
                         <span className="sw-game-in">
-                          {game.isNew && <span className="sw-new">{ui.isNew}</span>}
                           <span className="sw-game-emoji" aria-hidden>{game.emoji}</span>
                           <span className="sw-game-body">
-                            <span className="sw-game-name">{meta.name}</span>
+                            <span className="sw-game-heading">
+                              <span className="sw-game-name">{meta.name}</span>
+                              {game.isNew && <span className="sw-new">{ui.isNew}</span>}
+                            </span>
                             <span className="sw-game-tag">{meta.tag}</span>
                             <span className="sw-game-best">
                               <GameBestBadge game={game.slug} course={courseSlug} level={difficulty} label={ui.best} />

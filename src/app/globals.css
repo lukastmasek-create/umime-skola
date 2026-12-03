@@ -32,8 +32,8 @@
   --notice-text: #a42e1d;
   --field-border: #8a849f;
   --pixel-corner-cut: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
-  --radius-card: 32px;
-  --radius-btn: 22px;
+  --radius-card: 16px;
+  --radius-btn: 10px;
   --space-section: 5rem;
   /* Kategoriální barvy grafů (ověřeny validátorem palety, světlý povrch) */
   --cat-1: #2a78d6;
@@ -207,7 +207,6 @@ p {
 :focus-visible {
   outline: 3px solid var(--focus-ring, var(--brand-500));
   outline-offset: 2px;
-  border-radius: 6px;
 }
 :root:not([data-theme="light"]) {
   --focus-ring: #8ea2ff;
@@ -311,7 +310,7 @@ textarea,
   border: 2px solid var(--edge);
   border-radius: var(--radius-card);
   box-shadow: 0 4px 0 var(--shadow-ink);
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  transition: transform 180ms ease-out;
 }
 
 .card-hover:hover {
@@ -339,7 +338,7 @@ textarea,
   border: 2px solid var(--edge);
   border-radius: var(--radius-btn);
   box-shadow: 0 4px 0 var(--shadow-ink);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 140ms ease-out;
 }
 
 .btn-bouncy:hover {
@@ -1903,6 +1902,7 @@ a:hover .eco-ico,
 .world {
   position: relative;
   isolation: isolate;
+  min-inline-size: 0;
   --w-bg:
     radial-gradient(ellipse 80% 40% at 15% 0%, rgba(124, 108, 255, 0.26), transparent 70%),
     radial-gradient(ellipse 70% 35% at 90% 30%, rgba(255, 93, 115, 0.14), transparent 70%),
@@ -3135,62 +3135,6 @@ a:hover .eco-ico,
   }
 }
 
-/* Hlavička a menu: 3D ikony skupin, karty v nabídkách, kompaktní lišta po rolování, třpyt loga */
-.nav-ico {
-  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
-}
-.nav-group:hover .nav-ico,
-.nav-group:focus-visible .nav-ico,
-[aria-expanded="true"] .nav-ico {
-  animation: nav-wiggle 0.7s ease-in-out;
-  transform: scale(1.15);
-}
-@keyframes nav-wiggle {
-  0% { transform: rotate(0) scale(1); }
-  25% { transform: rotate(-12deg) scale(1.2); }
-  55% { transform: rotate(9deg) scale(1.2); }
-  100% { transform: rotate(0) scale(1.15); }
-}
-.nav-caret {
-  display: inline-block;
-  transition: transform 0.25s;
-}
-.nav-caret-open {
-  transform: rotate(180deg);
-}
-.nav-panel {
-  transform-origin: 20px 0;
-  animation: nav-panel-in 0.22s cubic-bezier(0.2, 1.3, 0.4, 1) both;
-}
-@keyframes nav-panel-in {
-  from { opacity: 0; transform: translateY(-8px) scale(0.94); }
-}
-.nav-item {
-  animation: nav-item-in 0.28s ease-out var(--d, 0ms) both;
-  transition: transform 0.15s;
-}
-.nav-item:hover {
-  transform: translateX(4px);
-}
-@keyframes nav-item-in {
-  from { opacity: 0; transform: translateX(-10px); }
-}
-.site-header {
-  transition: background-color 0.25s, box-shadow 0.25s;
-}
-.site-header-in {
-  transition: padding 0.25s;
-}
-/* Bez backdrop-filter: rozmazání hlavičky by se při každém posunu přepočítávalo nad animovaným obsahem. */
-.site-header[data-scrolled] {
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-}
-.site-header[data-scrolled] .site-header-in {
-  padding-top: 0.2rem;
-  padding-bottom: 0.2rem;
-}
 /* Kreslená čára přes celou šířku stránky (src/components/SketchEdge.tsx): hlavička dole, patička nahoře */
 .sketch-edge {
   position: absolute;
@@ -3283,21 +3227,6 @@ a:hover .eco-ico,
   margin-right: 0.35rem;
   flex-shrink: 0;
 }
-.sketch-chip:hover .sketch-chip-ico {
-  animation: nav-wiggle 0.5s ease-in-out infinite;
-}
-/* Ikony v navigaci se pořád lehce kývou, po najetí se rozkmitají */
-.sketch-nav-ico {
-  animation: sketch-idle 3.6s ease-in-out infinite;
-}
-.nav-group:hover .sketch-nav-ico {
-  animation: nav-wiggle 0.5s ease-in-out infinite;
-}
-@keyframes sketch-idle {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-2px) rotate(-3deg); }
-}
-
 /* Odkazy v patičce jako nálepky s černým obrysem a tvrdým stínem (stejně jako tlačítka a karty) */
 .sketch-chip {
   display: inline-flex;
@@ -3336,10 +3265,7 @@ a:hover .eco-ico,
   .sketch-edge,
   .sketch-edge-line,
   .sketch-edge-guide,
-  .sketch-doodle,
-  .sketch-nav-ico,
-  .sketch-chip:hover .sketch-chip-ico,
-  .nav-group:hover .sketch-nav-ico {
+  .sketch-doodle {
     animation: none;
   }
 }
@@ -3527,9 +3453,6 @@ a:hover .eco-ico,
   100% { transform: translateX(120%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-group:hover .nav-ico,
-  .nav-panel,
-  .nav-item,
   .site-logo::after {
     animation: none;
   }
@@ -6142,21 +6065,11 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
   .pcard-pile { gap: 24px; }
 }
 
-/* Účet v hlavičce (HeaderAccount): papírová karta z homepage. Barvy jdou z tématu,
-   takže ve světlém i tmavém režimu vypadá stejně čistě. Ikony sedí na světlém štítku (.acct-chip). */
+/* HeaderAccount details. The surrounding popup shares the chrome menu surface. */
 .acct-pop {
-  --r: -1.2deg;
   --ac: #8f86ff;
-  position: absolute;
-  background: var(--surface);
   color: var(--foreground);
-  border: 2px solid var(--edge);
-  border-radius: 22px;
-  box-shadow: 7px 9px 0 var(--shadow-ink, rgba(8, 8, 24, 0.55));
-  transform: rotate(var(--r));
-  transform-origin: top right;
 }
-.acct-pop .pcard-tape { top: -13px; }
 .acct-pop .pcard-ring { left: -10px; top: -10px; width: calc(100% + 20px); height: calc(100% + 20px); color: var(--ac); }
 .acct-chip {
   display: inline-grid; place-items: center; flex-shrink: 0; padding: 3px; border-radius: 10px;
@@ -6175,98 +6088,13 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
 .acct-stat dt { line-height: 1.2; }
 .acct-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 2px solid #16132b; }
 .acct-link { display: inline-flex; align-items: center; gap: 4px; }
-@media (prefers-reduced-motion: reduce) {
-  .acct-pop { transform: none; }
-}
-
-/* Animace účtu: všechny jen pro uživatele, kteří pohyb nemají vypnutý. */
-@media (prefers-reduced-motion: no-preference) {
-  /* Okno se rozbalí shora jako papír, s lehkým překmitem a dopadem do naklonění. */
-  @keyframes acct-unroll {
-    0% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-18px) rotate(calc(var(--r) - 6deg)) scaleY(0.7); }
-    45% { opacity: 1; clip-path: inset(-60px -60px -60px -60px); transform: translateY(8px) rotate(calc(var(--r) + 3deg)) scaleY(1.03); }
-    72% { transform: translateY(-3px) rotate(calc(var(--r) - 1deg)) scaleY(1); }
-    100% { opacity: 1; clip-path: inset(-60px -60px -60px -60px); transform: translateY(0) rotate(var(--r)) scaleY(1); }
-  }
-  .acct-pop { animation: acct-unroll 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-
-  /* Sekce naskakují postupně: každý další prvek o 60 ms později. */
-  @keyframes acct-up {
-    from { opacity: 0; transform: translateY(16px) scale(0.96); }
-    to { opacity: 1; transform: none; }
-  }
-  .acct-pop > *:not(.pcard-tape) { animation: acct-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .acct-pop > *:nth-child(2) { animation-delay: 0.14s; }
-  .acct-pop > *:nth-child(3) { animation-delay: 0.2s; }
-  .acct-pop > *:nth-child(4) { animation-delay: 0.26s; }
-  .acct-pop > *:nth-child(5) { animation-delay: 0.32s; }
-  .acct-pop > *:nth-child(6) { animation-delay: 0.38s; }
-  .acct-pop > *:nth-child(7) { animation-delay: 0.44s; }
-  .acct-pop > *:nth-child(8) { animation-delay: 0.5s; }
-  .acct-pop > *:nth-child(9) { animation-delay: 0.56s; }
-  .acct-pop > *:nth-child(10) { animation-delay: 0.62s; }
-  .acct-pop > *:nth-child(11) { animation-delay: 0.68s; }
-  .acct-pop > *:nth-child(12) { animation-delay: 0.74s; }
-  .acct-pop > *:nth-child(13) { animation-delay: 0.8s; }
-  .acct-pop > *:nth-child(14) { animation-delay: 0.86s; }
-  .acct-pop > *:nth-child(n + 15) { animation-delay: 0.92s; }
-
-  /* Statistiky vyskočí s přeskokem, jedna po druhé. */
-  @keyframes acct-bounce-in {
-    0% { opacity: 0; transform: scale(0.5); }
-    60% { opacity: 1; transform: scale(1.08); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-  .acct-stat { animation: acct-bounce-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-  .acct-stat:nth-child(1) { animation-delay: 0.3s; }
-  .acct-stat:nth-child(2) { animation-delay: 0.38s; }
-  .acct-stat:nth-child(3) { animation-delay: 0.46s; }
-
-  /* Ukazatel levelu se plní od nuly. */
-  @keyframes acct-grow {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-  .acct-fill { transform-origin: left center; animation: acct-grow 1s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-
-  /* Kroužek kolem avataru se kreslí jako tužkou. */
-  .acct-pop .pcard-ring path { stroke-dasharray: 500; stroke-dashoffset: 500; animation: acct-draw 1s 0.2s ease-out forwards; }
-  @keyframes acct-draw {
-    to { stroke-dashoffset: 0; }
-  }
-
-  /* Páska se přilepí shora. */
-  @keyframes acct-tape {
-    from { opacity: 0; translate: 0 -16px; }
-    to { opacity: 1; translate: 0 0; }
-  }
-  .acct-pop .pcard-tape { animation: acct-tape 0.5s 0.05s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-
-  /* Ikony se pohupují, když je uživatel najede, a výběr avataru nebo titulu cvrnkne. */
-  @keyframes acct-wiggle {
-    0%, 100% { transform: rotate(0) scale(1); }
-    25% { transform: rotate(-12deg) scale(1.15); }
-    50% { transform: rotate(9deg) scale(1.12); }
-    75% { transform: rotate(-4deg) scale(1.05); }
-  }
-  .acct-pop :is(button, a):hover .acct-chip { animation: acct-wiggle 0.6s ease-in-out; }
-  @keyframes acct-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
-  }
-  .acct-pop .acct-bob { animation: acct-bob 2.4s ease-in-out infinite; }
-  @keyframes acct-select {
-    0% { transform: scale(0.7); }
-    60% { transform: scale(1.12); }
-    100% { transform: scale(1); }
-  }
-  .acct-pop [aria-pressed="true"] { animation: acct-select 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .acct-pop :is(button, a):active { transform: scale(0.94); }
-}
-
 /* Úspora výkonu: animace bloků mimo obrazovku jsou pozastavené (viz OffscreenPause). */
 .anim-idle,
-.anim-idle * {
+.anim-idle *,
+.anim-idle::before,
+.anim-idle::after,
+.anim-idle *::before,
+.anim-idle *::after {
   animation-play-state: paused !important;
 }
 
@@ -6688,24 +6516,10 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
 :root[data-motion="off"] .hero-pixel .hp-fish { opacity: 0; }
 
 
-/* =====================================================================
-   Minecraft / pixel vrstva pro celý web: hranaté bloky se zkosením (světlo
-   vlevo nahoře, stín vpravo dole), pixelový font nadpisů, schodovité okraje,
-   blokový posuvník a kurzor. Vše jde přes tokeny a jednu vrstvu, komponenty se nemění.
-   ===================================================================== */
+/* Shared pixel edging. Components with illustrated or stepped silhouettes own their corner shape. */
 :root {
-  --radius-card: 0px;
-  --radius-btn: 0px;
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
-  --mc-light: rgba(255, 255, 255, 0.24);
-  --mc-dark: rgba(0, 0, 0, 0.38);
+  --mc-light: rgba(255, 255, 255, 0.14);
+  --mc-dark: rgba(0, 0, 0, 0.28);
 }
 :root[data-theme="light"] {
   --mc-light: rgba(255, 255, 255, 0.55);
@@ -6758,39 +6572,11 @@ h2, h3 {
   border-width: 2px;
   box-shadow: inset 2px 2px 0 var(--mc-light), inset -2px -2px 0 var(--mc-dark);
 }
-/* Všechny hranaté prvky (kromě kruhů a avatarů) bez zaoblení */
-.card, .hs-card, .hs-tile, .hs-pill, .hs-level, .pill, .btn-bouncy, .btn-lg, .lobby-panel,
-[class*="card"]:not([class*="rounded-full"]):not([class*="avatar"]):not(.dash *):not(.uh-dash *),
-[class*="panel"]:not([class*="rounded-full"]):not(.dash *):not(.uh-dash *),
-[class*="tile"]:not([class*="rounded-full"]):not(.uh-dash *) {
-  border-radius: 0 !important;
-}
-
-/* Pole jako vnořený slot (tmavý vnitřní stín) */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(:where(.auth-input)),
-select,
-textarea {
-  border-radius: 0;
-  border-width: 3px;
-  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.35), inset -3px -3px 0 rgba(255, 255, 255, 0.06);
-}
-
-/* Pixelová mřížka bloků na pozadí stránky (prosvítá jen tam, kde sekce nemají vlastní pozadí) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 2px, transparent 2px);
-  background-size: 32px 32px;
-}
-:root[data-theme="light"] body::before {
-  background-image:
-    linear-gradient(rgba(22, 19, 43, 0.05) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(22, 19, 43, 0.05) 2px, transparent 2px);
+/* A default shape for plain form fields. Keep component styles and utilities free to override it. */
+@layer base {
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], .auth-input), select, textarea) {
+    border-radius: var(--radius-btn);
+  }
 }
 
 /* Segmentované ukazatele jako XP lišta v Minecraftu */
@@ -6808,7 +6594,6 @@ body::before {
 
 /* Výběr textu a fokus */
 ::selection { background: #ffd24d; color: #16132b; }
-:focus-visible { border-radius: 0; outline-offset: 0; }
 
 /* Blokový posuvník */
 html { scrollbar-color: #8d99ff #1c1936; }
@@ -6848,16 +6633,14 @@ html { scrollbar-color: #8d99ff #1c1936; }
   --mc-grass: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 shape-rendering=%22crispEdges%22%3E%3Crect x=%220%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%221%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%222%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%223%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%224%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%225%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%226%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%227%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%228%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%229%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%2210%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%2211%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%2212%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%2213%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%2214%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%2215%22 y=%220%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%220%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%221%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%222%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%223%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%224%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%225%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%226%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%227%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%228%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%229%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%2210%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2211%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%2212%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%2213%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2214%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2215%22 y=%221%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%220%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%221%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%222%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%223%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%224%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%225%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%226%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%227%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%228%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%229%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%2210%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2211%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2212%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%2213%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2214%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%2215%22 y=%222%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%220%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%221%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%223%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%224%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%225%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%226%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%227%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%228%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%229%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2210%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%2211%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2212%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%2213%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%2214%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%2215%22 y=%223%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%220%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%221%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%222%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%223%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%224%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%225%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%226%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%227%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%228%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%229%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%2210%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%2211%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%2212%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%2213%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%2214%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%2215%22 y=%224%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%220%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%221%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%222%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%234aa32e%22/%3E%3Crect x=%223%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%236fd44a%22/%3E%3Crect x=%224%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%235fbf3a%22/%3E%3Crect x=%225%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%226%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%227%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%228%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%229%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2210%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2211%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2212%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2213%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%2214%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%233f9027%22/%3E%3Crect x=%2215%22 y=%225%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%221%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%222%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%223%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%224%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%225%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%226%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%227%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%229%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2210%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2211%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2212%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%2213%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2214%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2215%22 y=%226%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%221%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%222%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%223%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%224%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%225%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%226%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%227%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%229%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%2210%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2211%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%2212%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%2213%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%2214%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2215%22 y=%227%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%221%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%222%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%223%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%224%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%225%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%226%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%227%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%229%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2210%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%2211%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%2212%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2213%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2214%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%2215%22 y=%228%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%221%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%222%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%223%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%224%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%225%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%226%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%227%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%228%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%229%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%2210%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2211%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2212%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%2213%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2214%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%2215%22 y=%229%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%221%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%222%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%223%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%224%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%225%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%226%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%227%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%229%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%2211%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2212%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2213%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2214%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2215%22 y=%2210%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%220%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%221%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%222%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%223%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%224%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%225%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%226%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%227%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%229%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2210%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%2211%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2212%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%2213%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2214%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%2215%22 y=%2211%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%221%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%222%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%223%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%224%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%225%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%226%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%227%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%229%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%2210%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2211%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2212%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2213%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%2214%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2215%22 y=%2212%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%221%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%222%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%223%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%224%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%225%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%226%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%227%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%229%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2210%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%2211%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%2212%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2213%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2214%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2215%22 y=%2213%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%221%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%222%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%223%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%224%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%237d5a3c%22/%3E%3Crect x=%225%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%226%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%227%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%229%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2210%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%2211%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2212%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2213%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2214%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2215%22 y=%2214%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%220%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%221%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%222%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%223%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%224%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%23523823%22/%3E%3Crect x=%225%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%226%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%23755238%22/%3E%3Crect x=%227%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%228%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%229%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%235f4129%22/%3E%3Crect x=%2210%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2211%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2212%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2213%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2214%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3Crect x=%2215%22 y=%2215%22 width=%221%22 height=%221%22 fill=%22%236b4a2f%22/%3E%3C/svg%3E");
 }
 .card, .space-page .card {
-  background-image:
-    var(--mc-noise);
-  background-size: 32px 32px;
+  background-image: linear-gradient(145deg, rgba(148, 166, 230, 0.075), transparent 55%);
 }
 .hs-card, .lobby-shell, .btn-secondary, .site-header {
   background-image: var(--mc-noise);
   background-size: 32px 32px;
 }
 .site-header { background-image: var(--mc-noise) !important; border-bottom: 4px solid #05040f !important; }
-.hs-card, .lobby-shell, .btn-secondary, .card, .site-header { image-rendering: pixelated; }
+.hs-card, .lobby-shell, .site-header { image-rendering: pixelated; }
 
 /* Výběr jako v hotbaru: bílý rámeček po najetí */
 .btn-bouncy:hover, .btn-bouncy:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; }
@@ -6886,13 +6669,8 @@ body > footer::before {
 }
 body > footer .sketch-edge, body > footer .sketch-doodles { display: none; }
 
-/* Avatary jako hlavy v Minecraftu: čtverce */
-.hs-avatar, [class*="avatar"] img, img[class*="avatar"] { border-radius: 0 !important; }
-
-/* Textové pilulky a ikonová tlačítka také hranatě (prázdné tečky a kolečka zůstávají) */
-a[class*="rounded-full"], button[class*="rounded-full"], span[class*="rounded-full"]:not(:empty) {
-  border-radius: 0 !important;
-}
+/* The pixel showcase avatar keeps its block silhouette. */
+.hs-avatar { border-radius: 0; }
 
 /* Oddělovače z pixelových bloků */
 hr {
@@ -6903,13 +6681,6 @@ hr {
 }
 
 
-/* Minecraft: zbylé karty a panely (podle vlastních tříd) jsou hranaté a mají zkosený blok */
-.about-contact,.about-note,.about-person,.about-problem,.acct-cta,.acct-pop,.acct-stat,.arena-btn,.arena-mode,.arena-panel,.arena-pin-cell,.arena-stage,.code-shell,.code-shell .sk-tab,.code-shell [class*="rounded-lg"],.code-shell [class*="rounded-md"],.code-shell [class*="rounded-xl"],.cs-files li,.cs-mini,.cs-mini-p,.def-scene,.edx .card,.edx select,.edx textarea,.edx-tile,.faq-item,.gammy,.gammy-panel,.gcard-live,.gcard-live .gcard-cover,.gs-pop,.hang-badge,.hang-in,.hang-msg-tx,.hang-panel,.home-exercise,.home-exercise-answer,.home-finder,.home-finder-go,.home-finder-select,.legal-badge,.legal-card,.legal-summary,.legal-table-wrap,.lobby-bar,.lobby-card,.lobby-clock,.market-card,.mini-card,.mini-ing,.mini-opt,.mini-receipt,.mini-shelf,.pcard,.pcard-ghost,.pcard-in,.pcard-mini-well,.rp-paper,.rp-stat,.sets-field,.sets-tile,.shop-pcard .card,.shop-pcard .gammy-panel,.skip-link,.sk-ai > button,.sk-ai > div,.town3d-card,.town3d-panel,.town3d-row,.town3d-tab,.xc,.sketch-chip,[class*="rounded-["]:not([class*="rounded-[50"]):not([class*="rounded-[999"]) {
-  border-radius: 0 !important;
-}
-.about-contact,.about-note,.about-person,.about-problem,.acct-stat,.acct-pop,.faq-item,.legal-card,.lobby-card,.market-card,.mini-card,.pcard,.town3d-card,.sets-tile,.edx-tile,.rp-stat,.home-exercise,.home-finder,.sketch-chip,.arena-panel,.hang-panel,.gammy-panel {
-  box-shadow: inset 3px 3px 0 var(--mc-light), inset -3px -3px 0 var(--mc-dark), 0 5px 0 var(--shadow-ink) !important;
-}
 .about-person, .legal-card, .faq-item { border-width: 3px; }
 .sketch-chip { font-family: var(--font-heading), system-ui, sans-serif; }
 /* ===================================================================

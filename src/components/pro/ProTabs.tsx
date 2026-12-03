@@ -2,12 +2,13 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { getProTabsText } from "@/i18n/pro-tabs";
 import { PRO_TABS, proTabPath, type ProTab } from "@/lib/pro-tools/features";
+import "../account-surfaces.css";
 
 // Přepínač záložek Pro / Rodina / Škola (každá záložka je samostatná stránka).
 export function ProTabs({ locale, active }: { locale: Locale; active: ProTab }) {
   const t = getProTabsText(locale);
   return (
-    <nav aria-label="UčímePRO" className="mb-6 flex flex-wrap gap-2">
+    <nav aria-label="UčímePRO" className="pro-tabs mb-6">
       {PRO_TABS.map((tab) => {
         const isActive = tab === active;
         return (

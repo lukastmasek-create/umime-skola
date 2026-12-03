@@ -41,14 +41,10 @@ type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: n
 type Coin = { x: number; y: number; vx: number; vy: number; life: number; max: number; ph: number };
 type Fly = { x: number; y: number; ang: number; sp: number; ph: number; tw: number };
 type Bat = { x: number; y: number; vx: number; ph: number };
-type Wisp = { x: number; y: number; w: number; sp: number; ph: number };
+type Wisp = { x: number; y: number; w: number; sp: number };
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
-
-function motionOff(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-motion") === "off";
-}
 
 function makeGlow(color: string) {
   const glow = document.createElement("canvas");
@@ -64,6 +60,20 @@ function makeGlow(color: string) {
   return glow;
 }
 
+function makeMist() {
+  const mist = document.createElement("canvas");
+  mist.width = 80;
+  mist.height = 9;
+  const ctx = mist.getContext("2d");
+  if (!ctx) return mist;
+  ctx.fillStyle = "#b8a8ff";
+  for (let x = 0; x < mist.width; x++) {
+    const h = Math.round(Math.sin(x / (mist.width - 1) * Math.PI) * 3 + Math.sin(x * 0.4) * 0.75);
+    ctx.fillRect(x, 4 - h, 1, h * 2 + 1);
+  }
+  return mist;
+}
+
 export function DashScene() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -73,6 +83,9 @@ export function DashScene() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !host || !ctx) return;
     const glows = [makeGlow("rgba(159, 208, 255, .16)"), makeGlow("rgba(255, 201, 51, .16)")];
+    const mist = makeMist();
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionOff = () => mq.matches || document.documentElement.dataset.motion === "off";
 
     let W = 0;
     let H = 0;
@@ -98,6 +111,7 @@ export function DashScene() {
     let emberTimer = 0;
     const mouse = { x: -999, y: -999 };
     let pointer: { x: number; y: number } | null = null;
+    let pointerBounds: DOMRect | null = null;
 
     const px = (x: number, y: number, w = 1, h = 1) => ctx.fillRect(Math.round(x * 2) / 2, Math.round(y * 2) / 2, w, h);
     // kotvy scény (podíl šířky/výšky banneru) odpovídají DashHeroScene
@@ -130,7 +144,7 @@ export function DashScene() {
 
     function seed() {
       stars.length = 0;
-      const sn = Math.round((W * H) / (narrow ? 420 : 520));
+      const sn = Math.min(narrow ? 48 : 128, Math.round(W * H / 520));
       for (let i = 0; i < sn; i++) {
         // hvězdy hlavně v horní části oblohy, vlevo řidčeji
         const x = rnd(0, W);
@@ -138,7 +152,7 @@ export function DashScene() {
         stars.push({ x, y: rnd(0, H * 0.62), ph: rnd(0, 6.28), sp: rnd(0.8, 2.6), big: x > W * 0.45 && Math.random() < 0.12 });
       }
       wisps.length = 0;
-      for (let i = 0; i < (narrow ? 2 : 4); i++) wisps.push({ x: rnd(0, W), y: rnd(H * 0.12, H * 0.5), w: Math.round(rnd(40, 80)), sp: rnd(0.8, 1.8), ph: rnd(0, 6) });
+      for (let i = 0; i < (narrow ? 2 : 4); i++) wisps.push({ x: rnd(0, W), y: rnd(H * 0.12, H * 0.5), w: Math.round(rnd(40, 80)), sp: rnd(0.8, 1.8) });
       flies.length = 0;
       const fn = narrow ? 8 : 16;
       for (let i = 0; i < fn; i++) flies.push({ x: rnd(W * 0.45, W), y: rnd(H * 0.55, H * 0.9), ang: rnd(0, 6.28), sp: rnd(2, 5), ph: rnd(0, 6.28), tw: rnd(1.5, 3.2) });
@@ -146,6 +160,7 @@ export function DashScene() {
     }
 
     function resize() {
+      pointerBounds = null;
       const { clientWidth, clientHeight } = canvas!;
       const width = Math.max(1, Math.ceil(clientWidth / PX));
       const height = Math.max(1, Math.ceil(clientHeight / PX));
@@ -156,8 +171,8 @@ export function DashScene() {
       canvas!.width = W * S;
       canvas!.height = H * S;
       ctx!.setTransform(S, 0, 0, S, 0, 0);
+      ctx!.imageSmoothingEnabled = false;
       seed();
-      if (running) draw();
     }
 
     function spawnMote() {
@@ -297,12 +312,8 @@ export function DashScene() {
 
       // noční mlžné pásy
       for (const w of wisps) {
-        for (let i = 0; i < w.w; i++) {
-          const h = Math.round(Math.sin((i / w.w) * Math.PI) * 3 + Math.sin(i * 0.4 + w.ph + t * 0.3) * 0.8);
-          ctx!.globalAlpha = 0.07 * (0.4 + calm(w.x + i) * 0.6);
-          ctx!.fillStyle = "#b8a8ff";
-          px(w.x + i, w.y - h, 1, h * 2 + 1);
-        }
+        ctx!.globalAlpha = 0.07 * (0.4 + calm(w.x + w.w / 2) * 0.6);
+        ctx!.drawImage(mist, Math.round(w.x), Math.round(w.y) - 4, w.w, mist.height);
       }
       ctx!.globalAlpha = 1;
 
@@ -381,7 +392,7 @@ export function DashScene() {
       if (elapsed >= FRAME_INTERVAL) {
         last = now;
         if (pointer) {
-          const r = host!.getBoundingClientRect();
+          const r = pointerBounds ??= host!.getBoundingClientRect();
           mouse.x = pointer.x - r.left;
           mouse.y = pointer.y - r.top;
           pointer = null;
@@ -415,12 +426,13 @@ export function DashScene() {
     const onMove = (e: PointerEvent) => {
       if (running && e.pointerType === "mouse") pointer = { x: e.clientX, y: e.clientY };
     };
-    const onLeave = () => { pointer = null; mouse.x = -999; mouse.y = -999; };
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onLeave = () => { pointer = null; pointerBounds = null; mouse.x = -999; mouse.y = -999; };
+    const onScroll = () => { pointerBounds = null; };
     const mo = new MutationObserver(sync);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
     mq.addEventListener("change", sync);
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("scroll", onScroll, { passive: true });
     host.addEventListener("pointermove", onMove, { passive: true });
     host.addEventListener("pointerleave", onLeave);
 
@@ -432,6 +444,7 @@ export function DashScene() {
       io.disconnect(); ro.disconnect(); mo.disconnect();
       mq.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("scroll", onScroll);
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
     };

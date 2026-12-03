@@ -2,6 +2,7 @@ import { getLegalPage } from "@/i18n/legal";
 import type { Locale } from "@/i18n/config";
 import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
 import { SketchEdge } from "@/components/SketchEdge";
+import "./account-surfaces.css";
 
 // Kreslený vzhled zásad: lepené karty s černým obrysem a tvrdým stínem, barevné odznaky s ikonami
 // a skicovaná čára pod nadpisem. Stejné prvky jako hlavička, patička a karty na zbytku webu.
@@ -66,7 +67,7 @@ export function LegalPageView({ kind, locale }: { kind: "privacy" | "terms" | "c
               </ul>
             )}
             {s.table && (
-              <div className="legal-table-wrap">
+                <div className="legal-table-wrap" tabIndex={0} role="region" aria-label={s.h}>
                 <table className="legal-table">
                   <thead>
                     <tr>

@@ -1,0 +1,383 @@
+/* Shared by the three game library entry routes. */
+.game-library-nav.game-library-menu {
+  position: relative;
+  padding-block: .875rem 1rem;
+  background: radial-gradient(ellipse at 50% 0, #263653, transparent 70%), #111831;
+}
+
+.game-library-menu::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #597398 28%, #ddb46b 50%, #597398 72%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.game-library-menu .game-library-action:not([aria-current]) {
+  --library-fill: linear-gradient(#2c3b60, #1a2543);
+  --library-edge: #5e739d;
+}
+
+.game-library-menu .game-library-action > span {
+  padding-inline: clamp(.375rem, 1.5vw, .875rem);
+}
+
+.game-library-menu .game-library-menu-icon {
+  display: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-end: .375rem;
+  vertical-align: -.2em;
+}
+
+@media (min-width: 34rem) {
+  .game-library-menu .game-library-menu-icon { display: inline-block; }
+}
+
+.game-library-together,
+.game-library-together .fs-frame.is-fs { background: #10152e; }
+
+.game-library-together :is(.game-library-controls, .fs-bar) > button {
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid #899abe;
+  border-radius: .55rem;
+  background: #121b33;
+  box-shadow: inset 0 2px #ffffff18, 0 3px #090e20;
+  color: #fff3da;
+  line-height: 1.25;
+}
+
+.game-library-together :is(.game-library-controls, .fs-bar) > button:is(:hover, :focus-visible) {
+  border-color: #ffda7c;
+  background: #1c2a48;
+}
+
+.game-library-browse.px-stage {
+  --browse-sky: #1c3658;
+  --browse-light: #9de4d6;
+  --browse-ground: #101c34;
+  padding-block: clamp(2rem, 5vw, 4.25rem) clamp(3rem, 8vw, 5rem);
+  background: radial-gradient(ellipse 66% 30rem at 30% 0, var(--browse-sky), transparent),
+    linear-gradient(#111831, #10182c 55%, var(--browse-ground));
+}
+
+.game-library-browse.game-library-escape {
+  --browse-sky: #332652;
+  --browse-light: #cfbaff;
+  --browse-ground: #211a38;
+}
+
+.game-library-browse .px-sky::before {
+  animation: none;
+  opacity: .43;
+}
+
+.game-library-browse .px-sky::after {
+  top: clamp(1.75rem, 5vw, 4rem);
+  right: max(8%, calc((100% - 65rem) / 2));
+  background: var(--browse-light);
+  box-shadow: -4px 0 var(--browse-light), 4px 0 var(--browse-light),
+    0 -4px var(--browse-light), 0 4px var(--browse-light), inset 6px 6px var(--browse-sky);
+  opacity: .55;
+}
+
+.game-library-browse .px-ground {
+  height: 1.25rem;
+  background: linear-gradient(180deg, transparent, #0d1426),
+    repeating-linear-gradient(90deg, var(--browse-ground) 0 12px, #26334c 12px 24px);
+  opacity: .75;
+}
+
+.game-library-content {
+  width: min(100%, 71rem);
+  margin-inline: auto;
+  padding-inline: max(clamp(.875rem, 4vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.game-library-content > header {
+  gap: .45rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.game-library-content > header .px-title {
+  color: #fff3da;
+  font-size: clamp(2.15rem, 6vw, 4.5rem);
+}
+
+.game-library-content > header .px-sub {
+  max-width: 58ch;
+  color: #e0e6f4;
+  line-height: 1.6;
+}
+
+.game-library-content .game-library-section-title {
+  margin: 0 0 .85rem;
+  color: #fff3da;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.game-library-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(.875rem, 2vw, 1.5rem);
+}
+
+.game-library-groups { align-items: start; }
+
+@media (min-width: 35rem) {
+  .game-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 65rem) {
+  .game-library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.game-library-card {
+  --world-accent: #ffd86b;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid #51678e;
+  border-radius: .85rem;
+  background: #14213c;
+  box-shadow: 0 4px #0a1328, 0 8px 18px #080f2233;
+  color: #fff3da;
+  text-decoration: none;
+}
+
+.game-library-card:focus-visible { border-color: var(--world-accent); }
+
+.game-library-art {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(9.75rem, 19vw, 12rem);
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .4rem;
+  overflow: hidden;
+  padding: .7rem;
+  border-radius: calc(.85rem - 1px) calc(.85rem - 1px) 0 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--world-accent) 65%, #40577c);
+  background:
+    radial-gradient(ellipse at 50% 92%, color-mix(in srgb, var(--world-accent) 72%, #172643), transparent 67%),
+    radial-gradient(circle, #f8f6df30 1px, transparent 2px) 4px 8px / 23px 23px,
+    linear-gradient(150deg, color-mix(in srgb, var(--world-accent) 28%, #172643), #16233f 77%);
+}
+
+.game-library-art .motion-card-corners {
+  inset: 5px;
+  z-index: 0;
+  --tone: var(--world-accent);
+  filter: none;
+}
+
+.game-library-art .game-library-scene {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  width: min(90%, 15rem);
+  height: calc(100% - .5rem);
+  max-height: 10.25rem;
+  translate: -50% 0;
+  transform-origin: center bottom;
+  animation: none;
+}
+
+/* The dioramas stay still until hovered or focused. Only the active card animates. */
+.game-library-art .px-fr { animation-play-state: paused; }
+:root[data-motion="off"] .game-library-art .px-fr { animation: none; }
+
+.game-library-chip {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  padding: .23rem .55rem;
+  border: 1px solid #b1c2e270;
+  border-radius: .4rem;
+  background: #121d35;
+  color: #fff3da;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.game-library-rating {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 1.7rem;
+}
+
+.game-library-card-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  padding: clamp(.8rem, 2.2vw, 1.2rem);
+}
+
+.game-library-card-title {
+  color: #fff3da;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.game-library-room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .85rem;
+  row-gap: .35rem;
+  margin-top: .15rem;
+  padding-bottom: .35rem;
+}
+
+.game-library-card-action {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: .5rem;
+  margin-top: auto;
+  padding: .4rem .65rem;
+  border: 1px solid #fff4;
+  border-radius: .4rem;
+  background: var(--world-accent);
+  box-shadow: inset 0 2px #ffffff70, inset 0 -3px #00000036;
+  color: #141d31;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.game-library-card-locked .game-library-card-action {
+  background: #2a3956;
+  box-shadow: inset 0 2px #ffffff18;
+  color: #e2e8f6;
+}
+
+.game-library-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 0 0 clamp(1.7rem, 4vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+
+.game-library-shortcuts li { display: flex; flex: 1 1 8rem; min-width: 0; }
+
+.game-library-shortcuts li > :is(a, span) {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .65rem;
+  border: 1px solid #53688f;
+  border-radius: .5rem;
+  background: #172541;
+  box-shadow: 0 3px #091427;
+  color: #fff3da;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.game-library-shortcuts .px-icon { flex: none; color: var(--world-accent); }
+
+.game-library-shortcuts a:is(:hover, :focus-visible) {
+  border-color: var(--world-accent);
+  background: #233451;
+}
+
+.game-library-filters {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+  padding: clamp(.8rem, 2.5vw, 1.25rem);
+  border: 1px solid #51678e;
+  border-radius: .85rem;
+  background: #14213c;
+  box-shadow: 0 4px #0a1328;
+}
+
+.game-library-sort {
+  display: grid;
+  min-width: 0;
+  gap: .5rem;
+}
+
+@media (min-width: 47rem) {
+  .game-library-filters { grid-template-columns: minmax(0, 1fr) minmax(11rem, .34fr); }
+}
+
+.game-library-filters .game-library-filter {
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .4rem .6rem;
+  border: 1px solid #6b81ab;
+  border-radius: .45rem;
+  background: #1c2c49;
+  color: #fff3da;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.game-library-filter:is(:hover, :focus-visible) { border-color: #d7c3ff; }
+.game-library-filters .game-library-filter[aria-pressed="true"] {
+  border-color: #ffe6a4;
+  background: #ffd887;
+  color: #211a30;
+}
+
+.game-library-note {
+  margin-top: clamp(1.65rem, 4vw, 2.75rem);
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid var(--browse-light);
+  border-radius: .3rem .6rem .6rem .3rem;
+  background: #121d35;
+  color: #d9e3f7;
+  font-size: 1rem;
+}
+
+.game-library-community { margin-top: 1.25rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .game-library-content > header:not(:focus-within) {
+    animation: library-heading-in 250ms var(--motion-ease, ease-out);
+  }
+  :root:not([data-motion="off"]) a.game-library-card {
+    transition: translate 180ms var(--motion-ease, ease-out);
+  }
+  :root:not([data-motion="off"]) .game-library-art .game-library-scene {
+    transition: scale 240ms var(--motion-ease, ease-out);
+  }
+  :root:not([data-motion="off"]) a.game-library-card:focus-visible { translate: 0 -3px; }
+  :root:not([data-motion="off"]) a.game-library-card:focus-visible .px-fr { animation-play-state: running; }
+  :root:not([data-motion="off"]) a.game-library-card:focus-visible .game-library-scene { scale: 1.045; }
+
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) a.game-library-card:hover { translate: 0 -3px; }
+    :root:not([data-motion="off"]) a.game-library-card:hover .px-fr { animation-play-state: running; }
+    :root:not([data-motion="off"]) a.game-library-card:hover .game-library-scene { scale: 1.045; }
+  }
+
+  :root:not([data-motion="off"]) a.game-library-card:active { translate: 0 1px; }
+}
+
+@keyframes library-heading-in {
+  from { opacity: .8; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}

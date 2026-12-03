@@ -6,6 +6,7 @@ import { getMaterialsText } from "@/i18n/materials";
 import { isLocale, type Locale } from "@/i18n/config";
 import { SpaceShell } from "@/components/SpaceShell";
 import { PxCard } from "@/components/pixel/PixelKit";
+import "./materials.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -19,9 +20,9 @@ export default async function MaterialsIndexPage({ params }: { params: Promise<{
   const t = getMaterialsText(locale as Locale);
 
   return (
-    <SpaceShell title={t.title} subtitle={t.subtitle} note={t.czechOnlyNote || undefined} wide pixel>
+    <SpaceShell title={t.title} subtitle={t.subtitle} note={t.czechOnlyNote || undefined} wide pixel className="materials-index">
       <div className="px-grid">
-        {getMaterialSubjects().map((subject, i) => {
+        {getMaterialSubjects().map((subject) => {
           const topics = getTopics(subject.slug);
           const levels = [...new Set(topics.map((x) => x.level))].sort();
           return (
@@ -29,7 +30,6 @@ export default async function MaterialsIndexPage({ params }: { params: Promise<{
               key={subject.slug}
               href={`/${locale}/materialy/${subject.slug}`}
               accent={subject.color}
-              num={i + 1}
               icon={<Icon name={subject.slug} size={92} />}
               title={materialSubjectLabel(subject, locale as Locale)}
               text={`${t.topics}: ${topics.length}`}

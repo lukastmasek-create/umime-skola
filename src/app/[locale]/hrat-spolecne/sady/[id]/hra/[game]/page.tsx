@@ -1,3 +1,4 @@
+import { GamePageScenery, getGameScenery } from "@/components/arena/GamePageScenery";
 import { notFound } from "next/navigation";
 import { ClassicGame } from "@/components/ClassicGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
@@ -21,10 +22,12 @@ export default async function PlaySetGamePage({ params }: { params: Promise<{ lo
   if (!canPlay(game.slug, pool, DIFFICULTY)) notFound();
   const backHref = `/${locale}/hrat-spolecne/sady/${id}`;
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <FullscreenFrame locale={locale as Locale} backHref={backHref}>
-        <ClassicGame locale={locale as Locale} game={game.slug} questions={pool} difficulty={DIFFICULTY} courseSlug={`set-${id}`} backHref={backHref} />
-      </FullscreenFrame>
-    </div>
+    <GamePageScenery variant={getGameScenery(game.slug)}>
+      <div className="mx-auto max-w-4xl px-3 py-6 sm:px-6 sm:py-10">
+        <FullscreenFrame locale={locale as Locale} backHref={backHref}>
+          <ClassicGame locale={locale as Locale} game={game.slug} questions={pool} difficulty={DIFFICULTY} courseSlug={`set-${id}`} backHref={backHref} />
+        </FullscreenFrame>
+      </div>
+    </GamePageScenery>
   );
 }

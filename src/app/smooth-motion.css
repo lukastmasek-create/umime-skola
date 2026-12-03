@@ -8,6 +8,114 @@
 html { scroll-padding-top: 6rem; }
 body:has(dialog:modal) { overflow: hidden; }
 :is(dialog, [role="dialog"], .site-menu, .acct-pop) { overscroll-behavior: contain; }
+main.world:has(.fs-frame.is-fs-fallback) { z-index: 50; }
+
+.site-page-content {
+  width: 100%;
+  padding: clamp(1.75rem, 5vw, 4rem) clamp(.875rem, 3vw, 1.5rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.site-page-heading {
+  display: grid;
+  justify-items: start;
+  gap: .55rem;
+  margin-block-end: clamp(1.25rem, 3vw, 2rem);
+}
+
+.site-page-heading::before {
+  content: "";
+  inline-size: 3rem;
+  block-size: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand-500) 0 72%, transparent 72% 82%, var(--accent-yellow) 82%);
+  transform-origin: left center;
+}
+
+.site-page-heading h1 {
+  font: 700 clamp(1.875rem, 1.55rem + 1.65vw, 3rem) / 1.12 var(--font-heading);
+}
+
+.site-page-heading p {
+  max-inline-size: 65ch;
+  color: var(--muted);
+}
+
+.site-page-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block-end: 1.25rem;
+}
+
+.site-page-filters a {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .site-page-heading::before {
+    animation: site-heading-accent 260ms var(--motion-ease) both;
+  }
+  :root:not([data-motion="off"]) .site-page-filters a {
+    transition: background-color var(--motion-fast) ease, translate var(--motion-fast) var(--motion-ease);
+  }
+  :root:not([data-motion="off"]) .site-page-filters a:active { translate: 0 1px; }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .site-page-filters a:hover:not(:active) { translate: 0 -2px; }
+  }
+}
+
+@keyframes site-heading-accent {
+  from { opacity: .5; scale: .65 1; }
+  to { opacity: 1; scale: 1; }
+}
+
+.shortcut-overlay {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(.75rem, 3vw, 2rem);
+  background: #080c1ecc;
+}
+
+.shortcut-layout {
+  display: grid;
+  align-items: start;
+  gap: .75rem;
+  width: min(100%, 64rem);
+  margin-inline: auto;
+}
+
+.shortcut-surface {
+  min-inline-size: 0;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: inset 0 1px #ffffff18, 0 5px 0 var(--shadow-ink);
+}
+
+@media (min-width: 56rem) {
+  .shortcut-layout { grid-template-columns: minmax(0, 1fr) minmax(14rem, 16rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .shortcut-layout {
+    animation: site-rise var(--motion-fast) var(--motion-ease) both;
+  }
+  :root:not([data-motion="off"]) .shortcut-tile {
+    transition: translate var(--motion-fast) var(--motion-ease);
+  }
+  :root:not([data-motion="off"]) .shortcut-tile:active { translate: 0 1px; }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .shortcut-tile:hover:not(:active) { translate: 0 -2px; }
+  }
+}
 
 .site-scroll-progress {
   position: absolute;
@@ -69,10 +177,6 @@ body:has(dialog:modal) { overflow: hidden; }
   to { opacity: 1; translate: none; }
 }
 
-/* Remove the long unroll and per-child delays; the panel enters as one readable unit. */
-.acct-pop, .nav-panel, .site-menu, .menu-items { animation: none; transform-origin: top center; }
-.acct-pop > *:not(.pcard-tape) { animation: none; }
-.acct-pop .acct-bob { animation: none; }
 .xc-body { transition-timing-function: var(--motion-ease); transition-duration: var(--motion-normal); }
 /* Native dialogs stay visible in the top layer while their close transition finishes.
    Unsupported browsers keep immediate native dismissal. */

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Asterisk, Check, CircleDot, Coins, Eye, Flame, Heart, Package, Receipt, Shapes, Star, Zap } from "lucide-react";
 import { ShopModel } from "@/components/ShopModel";
 import { PcardRing, PcardTape } from "@/components/PcardArt";
-import { pcardTiltLeave, pcardTiltMove } from "@/components/pcardTilt";
+import { prefersReducedMotion } from "@/lib/motion";
 import { Modal, Preview, type Snapshot } from "@/components/ShopView";
 import { MaterialShop, LimitedShop, ProCard } from "@/components/ShopSections";
 import { PAYMENTS_ENABLED } from "@/lib/payments";
@@ -78,7 +78,7 @@ const VOUCHER_ERRORS: Record<string, string> = {
 };
 
 function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth", block: "start" });
 }
 
 export function GammyShop({
@@ -297,7 +297,7 @@ export function GammyShop({
     const equippable = ["avatar", "title", "frame", "banner"].includes(item.kind);
     const on = snap?.equipped[item.kind as keyof Snapshot["equipped"]] === item.ref;
     return (
-      <article key={item.id} className="gammy-panel flex flex-col gap-3 p-3 transition-transform hover:-translate-y-1">
+      <article key={item.id} className="gammy-panel shop-item flex min-w-0 flex-col gap-3 p-3">
         <div className="relative">
           <Preview item={item} locale={locale} avatar={snap?.equipped.avatar ?? null} />
           <button
@@ -305,12 +305,12 @@ export function GammyShop({
             onClick={() => toggleWish(item.id)}
             aria-pressed={wishlist.includes(item.id)}
             aria-label={wishlist.includes(item.id) ? x.unfav : x.fav}
-            className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] text-base leading-none transition-transform hover:scale-110"
+            className="shop-favorite flex items-center justify-center rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] text-base leading-none"
           >
             <Heart aria-hidden className="h-4 w-4" fill={wishlist.includes(item.id) ? "currentColor" : "none"} style={{ color: "var(--g-accent)" }} />
           </button>
           {(sale || item.tag) && (
-            <span className="absolute left-2 top-2 rounded-full accent-fill [--control-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
+            <span className="shop-item-tag rounded-full accent-fill [--control-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
               {sale ? `-${Math.round(DEAL_DISCOUNT * 100)} %` : item.tag === "new" ? t.tagNew : t.tagPopular}
             </span>
           )}
@@ -347,7 +347,7 @@ export function GammyShop({
               {price} · {t.buy}
             </Link>
           )}
-          <div className="flex justify-center gap-4 text-xs font-semibold text-[var(--muted)]">
+          <div className="shop-item-actions flex flex-wrap justify-center gap-x-3 text-xs font-semibold text-[var(--muted)]">
             <button type="button" onClick={() => setPreviewId(item.id)} className="hover:text-[var(--g-accent)]">
               <Eye aria-hidden className="mr-1 inline h-3.5 w-3.5" />{x.preview}
             </button>
@@ -397,7 +397,7 @@ export function GammyShop({
   };
 
   const dealCard = (item: ShopItem) => (
-    <article key={item.id} className="gammy-panel relative flex min-w-0 flex-col gap-3 p-4 transition-transform hover:-translate-y-1">
+    <article key={item.id} className="gammy-panel shop-item relative flex min-w-0 flex-col gap-3 p-4">
       <span className="absolute left-3 top-3 z-10 rounded-full accent-fill [--control-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
         -{Math.round(DEAL_DISCOUNT * 100)} %
       </span>
@@ -413,10 +413,10 @@ export function GammyShop({
   );
 
   const tiles = [
-    { label: "Mince", sub: "dobít body", icon: Coins, bg: "linear-gradient(135deg, #3248f0, #5a6cff)", onPick: () => scrollTo("body") },
-    { label: "Materiály", sub: "suroviny", icon: Package, bg: "linear-gradient(135deg, #ffc933, #ff8a6b)", onPick: () => { setMore("materialy"); scrollTo("dalsi"); } },
-    { label: "Modely", sub: "sběratelské", icon: Shapes, bg: "linear-gradient(135deg, #17a864, #3ddc97)", onPick: () => { setMore("modely"); scrollTo("dalsi"); } },
-    { label: "Kolo štěstí", sub: "zatoč", icon: CircleDot, bg: "linear-gradient(135deg, #29a3ff, #3248f0)", onPick: () => { setMore("kolo"); scrollTo("dalsi"); } },
+    { label: "Mince", sub: "dobít body", icon: Coins, accent: "#b3a5ff", onPick: () => scrollTo("body") },
+    { label: "Materiály", sub: "suroviny", icon: Package, accent: "#ffd36b", onPick: () => { setMore("materialy"); scrollTo("dalsi"); } },
+    { label: "Modely", sub: "sběratelské", icon: Shapes, accent: "#7ee0b0", onPick: () => { setMore("modely"); scrollTo("dalsi"); } },
+    { label: "Kolo štěstí", sub: "zatoč", icon: CircleDot, accent: "#8fd0ff", onPick: () => { setMore("kolo"); scrollTo("dalsi"); } },
   ];
 
   const heading = "text-2xl font-bold sm:text-3xl";
@@ -464,7 +464,7 @@ export function GammyShop({
           <div className="min-w-0 lg:col-span-1">{featured}</div>
 
           <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
-            <div className="grid gap-4 sm:grid-cols-3">{dealItems.map(dealCard)}</div>
+            <div className="shop-deal-grid">{dealItems.map(dealCard)}</div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {tiles.map((tile) => (
@@ -472,8 +472,8 @@ export function GammyShop({
                   key={tile.label}
                   type="button"
                   onClick={tile.onPick}
-                  className="flex flex-col items-start gap-2 rounded-2xl p-4 text-left text-white transition-transform hover:-translate-y-1"
-                  style={{ background: tile.bg }}
+                  className="shop-quick-link flex flex-col items-start gap-2 p-3 text-left sm:p-4"
+                  style={{ ["--shop-tile-accent" as string]: tile.accent }}
                 >
                   <tile.icon aria-hidden className="h-7 w-7" />
                   <span className="text-base font-bold leading-tight">{tile.label}</span>
@@ -482,13 +482,13 @@ export function GammyShop({
               ))}
             </div>
 
-            <div className="flex gap-2 overflow-x-auto pb-1">
+            <div className="shop-kind-grid">
               {SHOP_KINDS.map((k) => (
                 <button
                   key={k}
                   type="button"
                   onClick={() => { setKind(k); setShown(15); scrollTo("zbozi"); }}
-                  className="flex min-w-[84px] flex-col items-center gap-1 rounded-2xl p-2 text-xs font-semibold text-[var(--muted)] transition-colors hover:bg-[var(--g-panel)] hover:text-[var(--foreground)]"
+                  className="shop-kind-button flex min-w-0 flex-col items-center gap-1 p-2 text-xs font-semibold text-[var(--muted)]"
                 >
                   <ShopModel id={KIND_MODEL[k]} size={44} />
                   {t.tabs[k]}
@@ -513,7 +513,7 @@ export function GammyShop({
                 <div className="flex items-center gap-3">
                   <ShopModel id={KIND_MODEL[hit.kind]} size={72} />
                   <div className="min-w-0">
-                    <p className="truncate font-bold">{hit.names[locale]}</p>
+                    <p className="wrap-anywhere font-bold">{hit.names[locale]}</p>
                     <p className="text-xs text-[var(--muted)]">{t.tabs[hit.kind]}</p>
                   </div>
                 </div>
@@ -580,30 +580,21 @@ export function GammyShop({
         </div>
       </section>
 
-      {/* Běžící pás */}
-      <div className="gammy-marquee py-2.5" aria-hidden>
-        <div className="gammy-marquee-track">
-          {[0, 1].map((n) => (
-            <div key={n} className="flex shrink-0 items-center">
-              {MARQUEE.map((w) => (
-                <span key={w + n} className="flex items-center gap-6 px-6 text-sm font-extrabold">
-                  {w} <Asterisk aria-hidden className="h-4 w-4" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+      <div className="shop-ribbon" aria-hidden="true">
+        {MARQUEE.map((word) => (
+          <span key={word}>{word} <Asterisk className="h-4 w-4" /></span>
+        ))}
       </div>
 
       {/* Oblíbené kategorie */}
       <section className="px-5 py-10 sm:px-10">
-        <div className="mb-5 flex items-center justify-between">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className={heading} style={headingFont}>Oblíbené kategorie</h2>
           <button type="button" onClick={() => { setKind("all"); scrollTo("zbozi"); }} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-4 py-1.5 text-xs font-bold">
             Zobrazit vše
           </button>
         </div>
-        <div className="pcard-shelf grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="shop-category-grid">
           {[
             ...SHOP_KINDS.map((k) => ({
               key: k,
@@ -621,7 +612,7 @@ export function GammyShop({
             })),
           ].map((c, i) => (
             <div key={c.key} className="pcard-slot" style={{ ["--ac" as string]: TILE_ACCENTS[i % TILE_ACCENTS.length], ["--r" as string]: `${TILE_TILTS[i % TILE_TILTS.length]}deg` }}>
-              <button type="button" onClick={c.onPick} onPointerMove={pcardTiltMove} onPointerLeave={pcardTiltLeave} className="pcard pcard-shop pcard-mini w-full">
+              <button type="button" onClick={c.onPick} className="pcard pcard-shop pcard-mini w-full">
                 <span className="pcard-in">
                   <span className="pcard-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                   <span className="pcard-iconwrap pcard-mini-well">
@@ -695,7 +686,7 @@ export function GammyShop({
                 </span>
               ))}
             </div>
-            <div className="mt-5 flex gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link href={`/${locale}/kurzy`} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-5 py-2 text-xs font-bold">Vydělat body <ArrowUpRight aria-hidden className="inline h-3.5 w-3.5" /></Link>
               <Link href={`/${locale}/trziste`} className="rounded-full border border-[var(--g-accent)] px-5 py-2 text-xs font-bold text-[var(--g-accent)]">Tržiště hráčů</Link>
             </div>
@@ -706,7 +697,7 @@ export function GammyShop({
       {/* Zboží */}
       <section id="zbozi" className="scroll-mt-4 px-5 pb-10 sm:px-10">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className={heading} style={headingFont}>Zboží</h2>
+          <h2 id="shop-product-title" className={heading} style={headingFont}>Zboží</h2>
           <input
             value={query}
             onChange={(e) => { setQuery(e.target.value); setShown(15); }}
@@ -742,7 +733,7 @@ export function GammyShop({
             )}
           </div>
         )}
-        <div role="tablist" className="mb-5 flex flex-wrap gap-2">
+        <div role="group" aria-labelledby="shop-product-title" className="shop-filter-bar mb-5">
           <button
             type="button"
             aria-pressed={onlyFav}
@@ -759,8 +750,8 @@ export function GammyShop({
           {(["all", ...SHOP_KINDS] as const).map((k) => (
             <button
               key={k}
-              role="tab"
-              aria-selected={kind === k}
+              type="button"
+              aria-pressed={kind === k}
               onClick={() => { setKind(k); setShown(15); }}
               className={`rounded-full px-4 py-1.5 text-xs font-bold ${kind === k ? "accent-fill [--control-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
             >
@@ -772,7 +763,7 @@ export function GammyShop({
           <p className="gammy-panel p-6 text-sm text-[var(--muted)]">Nic jsme nenašli.</p>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 2xl:grid-cols-6">{items.slice(0, shown).map(card)}</div>
+            <div className="shop-product-grid">{items.slice(0, shown).map(card)}</div>
             {items.length > shown && (
               <div className="mt-6 text-center">
                 <button type="button" onClick={() => setShown((n) => n + 15)} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-6 py-2 text-sm font-bold">
@@ -786,13 +777,13 @@ export function GammyShop({
 
       {/* Další: materiály, limitky, kolo, PRO */}
       <section id="dalsi" className="scroll-mt-4 px-5 pb-12 sm:px-10">
-        <h2 className={`${heading} mb-4`} style={headingFont}>Další nabídka</h2>
-        <div role="tablist" className="mb-5 flex flex-wrap gap-2">
+        <h2 id="shop-more-title" className={`${heading} mb-4`} style={headingFont}>Další nabídka</h2>
+        <div role="group" aria-labelledby="shop-more-title" className="shop-filter-bar mb-5">
           {MORE_TABS.map((m) => (
             <button
               key={m.id}
-              role="tab"
-              aria-selected={more === m.id}
+              type="button"
+              aria-pressed={more === m.id}
               onClick={() => setMore(m.id)}
               className={`rounded-full px-4 py-1.5 text-xs font-bold ${more === m.id ? "accent-fill [--control-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
             >

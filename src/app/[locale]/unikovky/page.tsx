@@ -46,13 +46,13 @@ export default async function EscapeRoomsPage({
   return (
     <>
       <GameLibraryNav locale={locale} current="unikovky" />
-      <PxStage>
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <PxStage className="game-library-browse game-library-escape">
+        <div className="game-library-content">
           <PxHeader title={t.title} subtitle={t.subtitle} />
 
           <EscapeList locale={locale as Locale} t={t} cards={cards} />
 
-          <p className="px-box mt-8 px-4 py-3 text-sm text-[var(--px-dim)]">{t.note}</p>
+          <p className="game-library-note">{t.note}</p>
         </div>
       </PxStage>
     </>

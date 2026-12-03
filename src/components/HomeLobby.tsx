@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Gamepad2, Flame, Users } from "lucide-react";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
-import { tiltLeave, tiltMove } from "./cardTilt";
 
 type TabKey = "play" | "challenge" | "together";
 type Destination = { key: string; path: string; tone: string };
@@ -29,10 +28,11 @@ const TAB_ITEMS: Record<TabKey, string[]> = {
 };
 const TAB_ICONS = { play: Gamepad2, challenge: Flame, together: Users };
 
-// Keep the existing local-midnight countdown, without hydration-dependent server text.
-function useUntilMidnight() {
+// Only this clock rerenders each second, and only while its card is mounted.
+function DailyCountdown({ label }: { label: string }) {
   const [left, setLeft] = useState("");
   useEffect(() => {
+    let timer: number | undefined;
     const tick = () => {
       const now = new Date();
       const end = new Date(now);
@@ -41,17 +41,25 @@ function useUntilMidnight() {
       const pad = (n: number) => String(n).padStart(2, "0");
       setLeft(`${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`);
     };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
+    const sync = () => {
+      window.clearInterval(timer);
+      if (document.hidden) return;
+      tick();
+      timer = window.setInterval(tick, 1000);
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
-  return left;
+  return <span className="home-destination-clock" aria-live="off">{label} <span>{left || "--:--:--"}</span></span>;
 }
 
 export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const left = useUntilMidnight();
   const cardId = useId();
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -80,23 +88,26 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
         <Link
           href={`/${locale}${item.path}`}
           className={`home-destination home-main-frame${compact ? " home-destination--compact" : ""}`}
-          data-tone={item.tone}
+          data-tone={compact && key === "boards" ? "sky" : item.tone}
           data-motion-card
-          onPointerMove={tiltMove}
-          onPointerLeave={tiltLeave}
           aria-labelledby={titleId}
           aria-describedby={descriptionId}
         >
           <span className="home-destination-art" aria-hidden="true">
-            <Image src={`/home/lobby/${key}-scene-v1.webp`} alt="" width={640} height={360} sizes="(max-width: 359px) 90vw, (max-width: 767px) 45vw, 260px" loading="lazy" />
+            <Image
+              src={`/home/lobby/${key}-scene-v1.webp`}
+              alt=""
+              width={640}
+              height={360}
+              sizes="(max-width: 359px) 90vw, (max-width: 1023px) 44vw, (max-width: 1920px) 22vw, 430px"
+              loading="lazy"
+            />
             <span className="motion-card-corners" aria-hidden="true" />
           </span>
           <span className="home-destination-copy">
             <span id={titleId} className="home-destination-title">{label || copy.name}</span>
             <span id={descriptionId} className="home-destination-description">{copy.tag}</span>
-            {key === "daily" && (
-              <span className="home-destination-clock" aria-live="off">{t.endsIn} <span>{left || "--:--:--"}</span></span>
-            )}
+            {key === "daily" && <DailyCountdown label={t.endsIn} />}
             <span className="home-destination-action" aria-hidden="true">{compact || key === "boards" || key === "shop" || key === "review" ? label || copy.name : t.playBtn}</span>
           </span>
         </Link>

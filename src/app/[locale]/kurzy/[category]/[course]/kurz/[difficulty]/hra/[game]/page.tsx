@@ -11,6 +11,7 @@ import { SpaceQuizGame } from "@/components/SpaceQuizGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
 import { ClassicGame } from "@/components/ClassicGame";
 import { RunnerGame } from "@/components/RunnerGame";
+import { GamePageScenery, getGameScenery } from "@/components/arena/GamePageScenery";
 import { runnerAllowed, runnerPlayable } from "@/lib/runner";
 
 export const revalidate = 0;
@@ -83,39 +84,38 @@ export default async function CourseGamePage({
   if (!title) notFound();
 
   const backHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}`;
+  let gameContent: React.ReactNode;
+  let width = "max-w-3xl";
+
   if (game.slug === "runner") {
     if (!runnerPlayable(questions)) notFound();
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <FullscreenFrame locale={locale as Locale} backHref={backHref}>
-          <RunnerGame locale={locale} courseSlug={courseSlug} backHref={backHref} questions={questions} level={difficulty} />
-        </FullscreenFrame>
-      </div>
+    gameContent = <RunnerGame locale={locale} courseSlug={courseSlug} backHref={backHref} questions={questions} level={difficulty} />;
+  } else if (isClassicSlug(game.slug)) {
+    width = "max-w-4xl";
+    gameContent = (
+      <ClassicGame locale={locale as Locale} game={game.slug} questions={questions} difficulty={difficulty} courseSlug={courseSlug} backHref={backHref} />
     );
-  }
-  if (isClassicSlug(game.slug)) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-        <FullscreenFrame locale={locale as Locale} backHref={backHref}>
-          <ClassicGame locale={locale as Locale} game={game.slug} questions={questions} difficulty={difficulty} courseSlug={courseSlug} backHref={backHref} />
-        </FullscreenFrame>
-      </div>
+  } else {
+    gameContent = (
+      <SpaceQuizGame
+        locale={locale as Locale}
+        courseSlug={courseSlug}
+        courseTitle={title}
+        backHref={backHref}
+        questions={questions}
+        game={game.slug}
+        level={difficulty}
+      />
     );
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <FullscreenFrame locale={locale as Locale} backHref={backHref}>
-        <SpaceQuizGame
-          locale={locale as Locale}
-          courseSlug={courseSlug}
-          courseTitle={title}
-          backHref={backHref}
-          questions={questions}
-          game={game.slug}
-          level={difficulty}
-        />
-      </FullscreenFrame>
-    </div>
+    <GamePageScenery variant={getGameScenery(game.slug)}>
+      <div className={`mx-auto px-3 py-6 sm:px-6 sm:py-10 ${width}`}>
+        <FullscreenFrame locale={locale as Locale} backHref={backHref}>
+          {gameContent}
+        </FullscreenFrame>
+      </div>
+    </GamePageScenery>
   );
 }

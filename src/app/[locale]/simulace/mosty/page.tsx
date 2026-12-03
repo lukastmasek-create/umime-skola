@@ -1,3 +1,4 @@
+import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import { requireExperimentalAccess, experimentalMetadata } from "@/features/experimental/gate";
 import { BridgeGameLazy } from "@/features/sim-bridges/BridgeGameLazy";
 import { T } from "@/features/sim-bridges/text";
@@ -9,8 +10,8 @@ export default async function BridgesPage({ params }: { params: Promise<{ locale
   await requireExperimentalAccess(locale);
 
   return (
-    <div className="space-page min-h-screen">
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <GamePageScenery variant="city" className="space-page">
+      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
         <header className="mb-5">
           <span className="inline-flex items-center rounded-md border-2 border-[var(--edge)] bg-[var(--surface)] px-2.5 py-1 text-xs font-bold uppercase tracking-widest">
             {T.experimentalBadge}
@@ -21,7 +22,7 @@ export default async function BridgesPage({ params }: { params: Promise<{ locale
           <p className="mt-2 max-w-2xl text-[var(--muted)]">{T.intro}</p>
         </header>
         <BridgeGameLazy />
-      </main>
-    </div>
+      </div>
+    </GamePageScenery>
   );
 }

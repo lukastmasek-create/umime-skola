@@ -3,7 +3,7 @@
   --live-muted: #d3ddf2;
   --button-cut: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
   --panel-cut: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
-  background: #10152e;
+  background: radial-gradient(ellipse 66% 38rem at 50% 62%, #1b2342, transparent), #10152e;
   color: var(--live-cream);
 }
 
@@ -70,7 +70,7 @@
 .actions {
   display: grid;
   gap: clamp(.875rem, 2vw, 1.5rem);
-  max-width: 58rem;
+  max-width: 60rem;
   margin-inline: auto;
 }
 
@@ -156,7 +156,7 @@
   min-width: 0;
   min-height: 3.25rem;
   border: 1px solid #8898c5;
-  border-radius: 4px;
+  border-radius: .5rem;
   background: #0c142a;
   padding: .375rem .5rem;
   color: var(--live-cream);
@@ -217,8 +217,8 @@
 .setsLink:is(:hover, :focus-visible)::after { background: #101a33; }
 
 .modes {
-  padding-block: .4rem clamp(3rem, 7vw, 5rem);
-  background: radial-gradient(ellipse at 50% 0, #56468a33, transparent 56%);
+  padding-block: clamp(.75rem, 2vw, 1.25rem) clamp(3rem, 7vw, 5rem);
+  background: radial-gradient(ellipse 48% 17rem at 50% 0, #56468a33, transparent);
 }
 .modes::before {
   display: block;
@@ -251,7 +251,7 @@
 
 .modeGrid {
   display: grid;
-  gap: clamp(.85rem, 2.4vw, 1.75rem);
+  gap: clamp(.85rem, 2.4vw, 1.5rem);
   padding: 0;
   list-style: none;
 }
@@ -303,7 +303,10 @@
   place-items: center;
   overflow: hidden;
   border-bottom: 3px solid var(--card-accent);
-  background: radial-gradient(ellipse at 50% 72%, color-mix(in srgb, var(--card-accent) 36%, #111938), #111938 76%);
+  background:
+    radial-gradient(ellipse at 50% 72%, color-mix(in srgb, var(--card-accent) 40%, #111938), transparent 76%),
+    radial-gradient(circle, #e5eeff2e 1px, transparent 2px) 7px 4px / 24px 24px,
+    #111938;
 }
 .modeArt::after,
 .panelHeading::after,

@@ -142,14 +142,14 @@ export default async function CoursePage({
       {DIFFICULTIES.map((n) => {
         const available = isAvailable(n);
         const content = (
-          <span className="sw-stage-in">
+          <div className="sw-stage-in">
             <span className="sw-num" aria-hidden={!available}>{available ? n : "🔒"}</span>
             <h3 className="sw-name">{t.difficulties[n - 1]}</h3>
             <span className="sw-pips" aria-hidden="true">
-              {DIFFICULTIES.map((p) => <i key={p} data-on={p <= n ? "" : undefined} style={{ "--p": p } as CSSProperties} />)}
+              {DIFFICULTIES.map((p) => <i key={p} data-on={p <= n ? "" : undefined} />)}
             </span>
             <span className="sw-go">{available ? `${kind === "kurz" ? t.openCourse : t.openTest} →` : t.locked}</span>
-          </span>
+          </div>
         );
         return (
           <li key={n} className="sw-stage sw-up" data-state={available ? "open" : "locked"} style={{ "--i": n } as CSSProperties}>

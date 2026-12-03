@@ -21,7 +21,7 @@
   padding: clamp(.75rem, 3vw, 1.75rem);
   border: 2px solid #565075;
   border-radius: 1.1rem;
-  box-shadow: 0 5px 0 #100d22;
+  box-shadow: 0 5px #100d22;
   background: #222046;
 }
 
@@ -34,6 +34,7 @@
   overflow: hidden;
   border-radius: inherit;
   background:
+    radial-gradient(ellipse at 85% 20%, color-mix(in srgb, var(--region) 15%, transparent), transparent 62%),
     radial-gradient(circle at 1px 1px, #a9a0d76b 1px, transparent 1.5px) 20px 12px / 93px 39px,
     radial-gradient(circle at 1px 1px, #b3a4df86 1px, transparent 1.5px) 49px 2px / 73px 53px,
     linear-gradient(145deg, #201e41, #332852);
@@ -119,6 +120,7 @@
   margin-bottom: .6rem;
   padding: .22rem .55rem;
   border: 1px solid #7a7197;
+  border-radius: 6px;
   background: #1b1735;
   color: #f2eaff;
   font-size: 1rem;
@@ -176,7 +178,6 @@
   color: #fff0dc;
   text-align: center;
   text-decoration: none;
-  transition: background-color .18s, border-color .18s;
 }
 
 .campfire:hover {
@@ -228,7 +229,6 @@
   inset: 38% 24% 0;
   background: linear-gradient(#fff4ab, #ffc059);
   clip-path: polygon(48% 0, 67% 0, 67% 29%, 84% 29%, 84% 52%, 100% 52%, 100% 90%, 80% 90%, 80% 100%, 20% 100%, 20% 87%, 0 87%, 0 69%, 18% 69%, 18% 50%, 34% 50%, 34% 28%, 48% 28%);
-  animation: embers 1.3s steps(4, end) infinite alternate;
   content: "";
 }
 
@@ -269,9 +269,10 @@
 
 .region {
   overflow: hidden;
-  border: 1px solid var(--map-edge);
-  border-radius: .75rem;
+  border: 1px solid color-mix(in srgb, var(--region) 32%, var(--map-edge));
+  border-radius: .85rem;
   background: var(--map-night);
+  box-shadow: 0 3px #100d22;
 }
 
 .regionHeading { margin: 0; }
@@ -287,13 +288,15 @@
   min-height: 4.25rem;
   padding: .55rem .85rem .65rem;
   border: 0;
-  background: transparent;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--region) 12%, var(--map-night)), var(--map-night) 72%);
   color: var(--map-ink);
   text-align: start;
   cursor: pointer;
 }
 
-.regionButton:hover { background: #6660903a; }
+.regionButton:is(:hover, [aria-expanded="true"]) {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--region) 23%, var(--map-night)), var(--map-night) 82%);
+}
 
 .subjectIcon {
   display: grid;
@@ -307,9 +310,6 @@
 
 .subject {
   justify-self: start;
-  padding: .2rem .35rem;
-  border-radius: .25rem;
-  background: #151329d9;
   font-size: 1rem;
   font-weight: 850;
   overflow-wrap: anywhere;
@@ -394,7 +394,7 @@
   background: color-mix(in srgb, var(--region) 13%, #1e1a34);
 }
 
-.checkpoint:hover::before { border-color: var(--region); }
+.checkpoint:is(:hover, :focus-visible)::before { border-color: var(--region); }
 
 .marker {
   --marker-color: #9187a9;
@@ -454,9 +454,30 @@
   }
 
   .hearth { height: 6.2rem; margin: 0; }
+  .regionButton { padding-inline: .55rem; }
+  .subjectIcon { width: 2.25rem; height: 2.25rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .campfire { transition: none; }
-  .flame::after { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion="off"])) .arrow {
+    transition: translate 160ms var(--motion-ease, ease-out);
+  }
+  :global(:root:not([data-motion="off"])) .checkpoint:focus-visible .arrow { translate: 3px 0; }
+  :global(:root:not([data-motion="off"])) .campfire:focus-visible .hearth[data-lit="true"] .flame::after {
+    animation: embers 700ms steps(3, end) 2 alternate;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :global(:root:not([data-motion="off"])) .checkpoint:hover .arrow { translate: 3px 0; }
+    :global(:root:not([data-motion="off"])) .campfire:hover .hearth[data-lit="true"] .flame::after {
+      animation: embers 700ms steps(3, end) 2 alternate;
+    }
+  }
+  :global(:root:not([data-motion="off"])) .trail:not([hidden]):not(:focus-within) {
+    animation: trail-in 190ms var(--motion-ease, ease-out) backwards;
+  }
+}
+
+@keyframes trail-in {
+  from { opacity: .8; translate: 0 -3px; }
+  to { opacity: 1; translate: none; }
 }

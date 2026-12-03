@@ -15,11 +15,16 @@ export function HeaderScroll() {
 
     let frame = 0;
     let lastProgress = -1;
+    let range = 0;
+    let measureRange = true;
     const update = () => {
       frame = 0;
       const top = scroller.scrollTop;
-      const range = reduced ? 0 : scroller.scrollHeight - scroller.clientHeight;
-      // The header's height changes when it compacts. Use two thresholds to avoid flicker.
+      if (!reduced && (measureRange || !resize)) {
+        range = scroller.scrollHeight - scroller.clientHeight;
+        measureRange = false;
+      }
+      // Separate thresholds keep the scrolled styling stable near the top.
       const threshold = header.hasAttribute("data-scrolled") ? 16 : 32;
       header.toggleAttribute("data-scrolled", top > threshold);
       if (reduced) return;
@@ -33,19 +38,23 @@ export function HeaderScroll() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const invalidateRange = () => {
+      measureRange = true;
+      schedule();
+    };
 
-    const resize = !reduced && typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    const resize = !reduced && typeof ResizeObserver !== "undefined" ? new ResizeObserver(invalidateRange) : null;
     resize?.observe(document.body);
     update();
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("pageshow", schedule);
+    window.addEventListener("resize", invalidateRange);
+    window.addEventListener("pageshow", invalidateRange);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       resize?.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("pageshow", schedule);
+      window.removeEventListener("resize", invalidateRange);
+      window.removeEventListener("pageshow", invalidateRange);
     };
   }, [reduced]);
 

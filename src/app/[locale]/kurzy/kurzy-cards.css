@@ -48,6 +48,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  max-width: 100%;
   margin: 0 0 14px;
   padding: 6px 16px;
   border-radius: 999px;
@@ -59,8 +60,10 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 .kc-eyebrow i { /* tiny pixel star */
+  flex: none;
   width: 9px; height: 9px;
   background: #ffc933;
   clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
@@ -68,15 +71,17 @@
 
 .kc-ttl {
   position: relative;
+  max-width: 100%;
   margin: 0 0 10px;
   font-family: var(--font-heading);
   letter-spacing: var(--display-spacing);
   -webkit-text-stroke: var(--display-outline); paint-order: stroke fill;
-  font-size: clamp(3.4rem, 11vw, 6.6rem);
+  font-size: clamp(2.45rem, 9.5vw, 6.6rem);
   font-weight: 800;
   line-height: 1.12;
   color: #fff2d4;
   overflow-wrap: anywhere;
+  text-wrap: balance;
   text-shadow: 0 2px 4px #071226, 0 5px 16px #071226;
 }
 .kc-sub {
@@ -93,6 +98,7 @@
   justify-content: center;
   align-items: baseline;
   gap: 4px 10px;
+  max-width: 100%;
   margin: 0 0 18px;
   padding: 8px 18px;
   border-radius: 14px;
@@ -102,6 +108,7 @@
   color: #b4c0d6;
   font-size: 1.05rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 .kc-rot { display: inline-grid; min-width: 0; text-align: center; overflow-wrap: anywhere; color: var(--ra); text-shadow: 0 0 16px color-mix(in srgb, var(--ra) 70%, transparent); font-weight: 800; }
 /* The localized labels share a cell so changing the preview never shifts the layout. */
@@ -120,7 +127,6 @@
   font-size: 1rem;
   text-decoration: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #b8790a, 0 8px 18px -6px rgba(255, 201, 51, 0.55);
-  transition: transform 0.18s ease, box-shadow 0.2s ease;
 }
 .kc-templates:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #b8790a, 0 12px 24px -6px rgba(255, 201, 51, 0.8); }
 .kc-templates:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 0 #b8790a; }
@@ -165,8 +171,6 @@
 }
 .kc-slot {
   position: relative; --kc: #ffc933; --kc-dk: color-mix(in srgb, var(--kc) 55%, #07121f);
-  filter: drop-shadow(0 4px 0 var(--kc-dk)) drop-shadow(0 12px 12px rgba(3, 9, 18, 0.55)) drop-shadow(0 0 7px color-mix(in srgb, var(--kc) 45%, transparent));
-  transition: filter 0.28s ease;
 }
 .kc-slot:nth-child(2) { margin-bottom: 40px; }
 .kc-slot:nth-child(3) { margin-bottom: 80px; }
@@ -176,9 +180,9 @@
 .kc-slot::before {
   content: "";
   position: absolute;
-  inset: 12px 9px -9px;
+  inset: 9px 0 -7px;
   --s: 8px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--kc) 30%, #0a1a2e), #07121f);
+  background: linear-gradient(180deg, #10243b 72%, var(--kc-dk) 92%, #07121f 100%);
 }
 
 .kc-card {
@@ -191,7 +195,6 @@
   color: #fff2d4;
   text-decoration: none;
   background: linear-gradient(135deg, color-mix(in srgb, var(--kc) 35%, #fff) 0%, var(--kc) 28%, var(--kc) 58%, color-mix(in srgb, var(--kc) 45%, #07121f) 100%);
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .kc-in {
   position: relative;
@@ -219,7 +222,6 @@
     linear-gradient(var(--g), var(--g)) calc(100% - var(--s) * 2) 100% / 10px 3px no-repeat,
     linear-gradient(var(--g), var(--g)) 100% calc(100% - var(--s) * 2) / 3px 10px no-repeat;
   opacity: 0.8;
-  transition: opacity 0.28s ease;
 }
 .kc-slot:has(.kc-card:focus-visible) .kc-card::before { opacity: 1; }
 /* two-step pixel corners on the card, its edge and the back plate */
@@ -274,9 +276,7 @@
   translate: -50% -50%;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--kc) 55%, transparent), transparent 68%);
-  filter: blur(6px);
   opacity: 0.55;
-  transition: opacity 240ms var(--motion-ease);
 }
 .kc-pad { /* shadow platform under the icon */
   position: absolute;
@@ -285,7 +285,6 @@
   translate: -50% 0;
   border-radius: 50%;
   background: radial-gradient(ellipse, rgba(3, 9, 18, 0.7), transparent 70%);
-  transition: transform 0.28s ease, opacity 0.28s ease;
 }
 .kc-icon {
   position: relative;
@@ -294,8 +293,7 @@
   height: auto;
   aspect-ratio: 1;
   image-rendering: pixelated;
-  filter: drop-shadow(0 5px 0 rgba(3, 9, 18, 0.4)) drop-shadow(0 0 12px color-mix(in srgb, var(--kc) 55%, transparent));
-  transition: scale 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.28s ease;
+  filter: drop-shadow(0 4px 0 rgba(3, 9, 18, 0.42));
 }
 .kc-step { /* step number, top left */
   position: absolute;
@@ -316,8 +314,10 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
-  padding: 16px 18px 18px;
+  min-width: 0;
+  gap: .55rem;
+  padding: clamp(.85rem, 2.5vw, 1.1rem);
+  overflow-wrap: anywhere;
 }
 .kc-title { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.2; color: #fff2d4; }
 .kc-text { margin: 0; font-size: 1rem; line-height: 1.5; color: #b4c0d6; }
@@ -327,20 +327,20 @@
   display: grid;
   place-items: center;
   width: 44px; height: 44px;
-  margin-top: 10px;
   padding-bottom: 3px;
   --s: 5px;
   background: linear-gradient(rgba(255, 255, 255, 0.5) 0 1px, transparent 1px), linear-gradient(var(--kc) calc(100% - 3px), var(--kc-dk) calc(100% - 3px));
   color: #07121f;
   font-size: 1.3rem;
   font-weight: 800;
-  transition: transform 0.2s ease;
 }
 
 /* Keep the focus outline on the stationary slot so the layout stays stable. */
 .kc-card:focus-visible { outline: none; }
 .kc-slot:has(.kc-card:focus-visible) {
-  filter: drop-shadow(3px 0 0 #fff2d4) drop-shadow(-3px 0 0 #fff2d4) drop-shadow(0 3px 0 #fff2d4) drop-shadow(0 -3px 0 #fff2d4) drop-shadow(0 0 16px color-mix(in srgb, var(--kc) 65%, transparent));
+  outline: 3px solid #fff2d4;
+  outline-offset: 5px;
+  border-radius: 12px;
 }
 .kc-card:focus-visible .kc-glow { opacity: .9; }
 @media (forced-colors: active) {
@@ -348,13 +348,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .kc-slot:hover:not(:focus-within) {
-    filter: drop-shadow(0 4px 0 var(--kc-dk)) drop-shadow(0 16px 14px rgba(3, 9, 18, 0.58)) drop-shadow(0 0 14px color-mix(in srgb, var(--kc) 70%, transparent));
-  }
   .kc-slot:hover .kc-glow { opacity: .9; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) :is(.kc-card, .kc-go, .kc-pad, .kc-templates) { transition: transform 180ms var(--motion-ease, ease-out); }
+  :root:not([data-motion="off"]) .kc-icon { transition: scale 180ms var(--motion-ease, ease-out); }
+  :root:not([data-motion="off"]) .kc-glow { transition: opacity 180ms var(--motion-ease, ease-out); }
   :root:not([data-motion="off"]) .kc-templates:active { transform: translateY(1px); }
   :root:not([data-motion="off"]) .kc-card:focus-visible .kc-go { transform: translateX(3px); }
   @media (hover: hover) and (pointer: fine) {

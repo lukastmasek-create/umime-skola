@@ -1,3 +1,4 @@
+import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import { experimentalMetadata, requireExperimentalAccess } from "@/features/experimental/gate";
 import { MoleculesLoader } from "@/features/sim-molecules/MoleculesLoader";
 
@@ -7,8 +8,8 @@ export default async function MoleculesPage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   await requireExperimentalAccess(locale);
   return (
-    <div className="space-page">
+    <GamePageScenery variant="molecules" className="space-page">
       <MoleculesLoader />
-    </div>
+    </GamePageScenery>
   );
 }

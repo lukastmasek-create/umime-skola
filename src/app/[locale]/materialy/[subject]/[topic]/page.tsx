@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { getMaterialSubject, getTopic, materialSubjectLabel } from "@/lib/materials";
 import type { Block } from "@/lib/materials/types";
 import { getMaterialsText } from "@/i18n/materials";
@@ -8,6 +9,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { CardsBlock, QuizBlock, TopicPractice, type InteractiveLabels } from "@/components/MaterialInteractive";
 import { topicPractice } from "@/lib/materials/practice";
 import { relatedCourses } from "@/lib/materials/courses";
+import "../../materials.css";
 
 type Params = { locale: string; subject: string; topic: string };
 
@@ -102,24 +104,24 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
   const courses = await relatedCourses(subject.value, topic);
 
   return (
-    <article data-world={subject.slug} className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <article data-world={subject.slug} className="materials-reading mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" style={{ "--materials-accent": subject.color } as CSSProperties}>
       {/* Native fragment navigation also moves focus to the matching level heading. */}
       <a
         href={`/${locale}/materialy/${slug}#uroven-${topic.level}`}
-        className="mb-4 inline-flex min-h-11 max-w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-[var(--brand-600)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        className="materials-back"
       >
         <span aria-hidden="true">←</span>
         <span className="break-words underline underline-offset-4">{label}</span>
       </a>
-      <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-[var(--brand-600)]">
-        {t.levels[topic.level].title} · {t.levels[topic.level].hint}
-      </p>
-      <h1 className="mb-3 text-3xl font-bold">
-        {topic.title}
-      </h1>
-      <p className="mb-6 text-lg text-[var(--muted)]">{topic.intro}</p>
+      <header className="materials-hero">
+        <div>
+          <p className="materials-note">{t.levels[topic.level].title} · {t.levels[topic.level].hint}</p>
+          <h1>{topic.title}</h1>
+          <p className="materials-lead">{topic.intro}</p>
+        </div>
+      </header>
 
-      <nav aria-label={t.contents} className="card mb-8 p-4">
+      <nav aria-label={t.contents} className="materials-contents mb-8 p-4">
         <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{t.contents}</p>
         <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
           {topic.sections.map((section, i) => (
@@ -137,7 +139,7 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
 
       <div className="flex flex-col gap-10">
         {topic.sections.map((section, i) => (
-          <section key={section.heading}>
+          <section key={section.heading} className="materials-reading-section">
             <h2
               id={`sekce-${i + 1}`}
               tabIndex={-1}
@@ -154,7 +156,7 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
         ))}
       </div>
 
-      <aside className="card mt-10 border-l-8 p-5" style={{ borderLeftColor: subject.color }}>
+      <aside className="materials-contents mt-10 p-5">
         <h2 className="mb-2 text-lg font-bold">{t.remember}</h2>
         <ul className="flex list-disc flex-col gap-1.5 pl-5 leading-relaxed">
           {topic.remember.map((item, i) => (
@@ -181,17 +183,15 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
         </div>
       )}
 
-      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+      <div className="materials-page-links">
         {prev ? (
-          <Link href={`/${locale}/materialy/${slug}/${prev.slug}`} className="card card-hover p-4">
+          <Link href={`/${locale}/materialy/${slug}/${prev.slug}`} className="materials-topic-link">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">← {t.prev}</span>
             <span className="mt-1 block font-semibold">{prev.title}</span>
           </Link>
-        ) : (
-          <span />
-        )}
+        ) : null}
         {next && (
-          <Link href={`/${locale}/materialy/${slug}/${next.slug}`} className="card card-hover p-4 text-right">
+          <Link href={`/${locale}/materialy/${slug}/${next.slug}`} className="materials-topic-link">
             <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{t.next} →</span>
             <span className="mt-1 block font-semibold">{next.title}</span>
           </Link>

@@ -2,9 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Settings } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { motionTokens, popupMotion } from "@/lib/motion";
-import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Group, Tab } from "@/lib/navigation";
@@ -38,7 +35,7 @@ export const GROUP_SVG_ICON: Record<string, SketchIconKind> = {
 };
 
 function GroupIcon({ id, size }: { id: string; size: number }) {
-  const className = `nav-ico sketch-nav-ico nav-ico-${id} shrink-0`;
+  const className = "nav-ico shrink-0";
   if (id === "settings") return <Settings size={size} className={className} aria-hidden="true" />;
   const kind = GROUP_SVG_ICON[id];
   if (!kind) return null;
@@ -56,7 +53,7 @@ export function isActiveTab(pathname: string | null, tab: Tab) {
 }
 
 // Odkazy na jazyky: přepnou jazyk a zůstanou na stejné stránce.
-function LanguageLinks({ locale, className, onPick }: { locale: Locale; className: (active: boolean) => string; onPick?: () => void }) {
+function LanguageLinks({ locale, onPick }: { locale: Locale; onPick: () => void }) {
   const pathname = usePathname();
   const rest = pathname?.replace(/^\/(cs|en|de|ru|uk|ja|es|fr)(?=\/|$)/, "") || "";
   // This component mounts only inside an opened menu. Include the current filters
@@ -74,9 +71,9 @@ function LanguageLinks({ locale, className, onPick }: { locale: Locale; classNam
           aria-current={l === locale ? "true" : undefined}
           onClick={() => {
             setLocaleCookie(l);
-            onPick?.();
+            onPick();
           }}
-          className={className(l === locale)}
+          className="chrome-menu-link"
         >
           {localeNames[l]}
           {l === locale && (
@@ -88,10 +85,24 @@ function LanguageLinks({ locale, className, onPick }: { locale: Locale; classNam
   );
 }
 
+function MenuLink({ tab, pathname, onPick }: { tab: Tab; pathname: string | null; onPick: () => void }) {
+  return (
+    <Link
+      href={tab.href}
+      prefetch={false}
+      onClick={onPick}
+      aria-current={isActiveTab(pathname, tab) ? "page" : undefined}
+      className="chrome-menu-link"
+    >
+      <span>{tab.label}</span>
+      <span aria-hidden className="chrome-menu-arrow">→</span>
+    </Link>
+  );
+}
+
 // Řada hlavních rozbalovacích skupin pod logem (jen na širokých obrazovkách);
 // ostatní skupiny a celou navigaci na užších obrazovkách nabízí MobileMenu.
 export function NavTabs({ groups }: { groups: Group[] }) {
-  const reduced = useMotionPreference();
   const pathname = usePathname();
   const [opened, setOpened] = useState<{ key: string; path: string | null } | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -133,20 +144,13 @@ export function NavTabs({ groups }: { groups: Group[] }) {
     };
   }, [openKey]);
 
-  const itemClass = (active: boolean) =>
-    `flex items-center gap-2 rounded-lg border-2 px-3 py-2 text-sm font-semibold ${
-      active
-        ? "border-[var(--edge)] accent-fill"
-        : "border-transparent text-[var(--muted)] hover:border-[var(--edge)] hover:text-[var(--foreground)]"
-    }`;
-
   return (
     <nav ref={rootRef} aria-label={NAV_LABEL[locale]} className="header-primary-nav min-w-0 flex-nowrap items-center">
       {groups.filter((group) => PRIMARY_GROUPS.has(group.key)).map((group) => {
         const open = openKey === group.key;
         const active = group.items.some((tab) => isActiveTab(pathname, tab));
         return (
-          <div key={group.key} className="relative">
+          <div key={group.key} className="relative" data-nav-group={group.key}>
             <button
               id={`nav-trigger-${group.key}`}
               type="button"
@@ -174,11 +178,10 @@ export function NavTabs({ groups }: { groups: Group[] }) {
             >
               <GroupIcon id={group.key} size={18} />
               {group.label}
-              <span aria-hidden className={`nav-caret ${open ? "nav-caret-open" : ""}`}><SketchIcon kind="chevron" size={14} /></span>
+              <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={14} /></span>
             </button>
-            <AnimatePresence>
             {open && (
-              <motion.div key={group.key} {...popupMotion(reduced)} id={`nav-panel-${group.key}`} role="group" aria-labelledby={`nav-trigger-${group.key}`} className="nav-panel absolute left-0 top-full z-50 mt-1 flex min-w-60 flex-col gap-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-2 shadow-[0_6px_0_var(--shadow-ink)]"
+              <div id={`nav-panel-${group.key}`} role="group" aria-labelledby={`nav-trigger-${group.key}`} className="chrome-dropdown chrome-nav-dropdown absolute left-0 top-full z-50"
                 onKeyDown={(event) => {
                   if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
                   const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"));
@@ -189,27 +192,15 @@ export function NavTabs({ groups }: { groups: Group[] }) {
                     (current + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
                   links[next]?.focus();
                 }}>
-                <div className="mb-1 flex items-center gap-3 rounded-xl bg-[var(--surface-muted)] px-3 py-2">
-                  <GroupIcon id={group.key} size={44} />
-                  <span className="text-base font-extrabold">
-                    {group.label}
-                  </span>
+                <div className="chrome-nav-heading" aria-hidden="true">
+                  <GroupIcon id={group.key} size={28} />
+                  <span>{group.label}</span>
                 </div>
-                {group.items.map((tab, i) => (
-                  <Link
-                    key={tab.key}
-                    href={tab.href}
-                    onClick={() => setOpenKey(null)}
-                    aria-current={isActiveTab(pathname, tab) ? "page" : undefined}
-                    className={`nav-item ${itemClass(isActiveTab(pathname, tab))}`}
-                    style={{ ["--d" as string]: `${i * 45}ms` }}
-                  >
-                    {tab.label}
-                  </Link>
+                {group.items.map((tab) => (
+                  <MenuLink key={tab.key} tab={tab} pathname={pathname} onPick={() => setOpenKey(null)} />
                 ))}
-              </motion.div>
+              </div>
             )}
-            </AnimatePresence>
           </div>
         );
       })}
@@ -221,7 +212,6 @@ export function NavTabs({ groups }: { groups: Group[] }) {
 // rozklikávají, otevřená je vždy jen jedna.
 export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Group[]; t: MenuText }) {
   const pathname = usePathname();
-  const reduced = useMotionPreference();
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const open = openedPath !== null && openedPath === pathname;
   const setOpen = (value: boolean) => setOpenedPath(value ? pathname : null);
@@ -257,8 +247,10 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
     let currentGroup: string | null = null;
     let longestMatch = 0;
     // At 1200px and up the primary groups already live in the header.
-    if (!open && !window.matchMedia("(min-width: 1200px)").matches) {
+    if (!open) {
+      const desktop = window.matchMedia("(min-width: 1200px)").matches;
       for (const group of visibleGroups) {
+        if (desktop && PRIMARY_GROUPS.has(group.key)) continue;
         for (const tab of group.items) {
           const length = tab.href.split(/[?#]/)[0].length;
           if (length > longestMatch && isActiveTab(pathname, tab)) {
@@ -269,12 +261,8 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
       }
     }
     setOpenKey(currentGroup);
+    setLangOpen(false);
   }
-
-  const itemClass = (active: boolean) =>
-    `flex items-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold ${
-      active ? "border-[var(--edge)] accent-fill" : "border-[var(--border-soft)] bg-[var(--surface-muted)]"
-    }`;
 
   return (
     <div ref={menuRef}>
@@ -285,59 +273,40 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.closeMenu : t.menu}
-        className="btn-bouncy flex min-h-11 items-center justify-center gap-1.5 bg-[var(--surface)] px-2.5 py-1.5 text-sm font-bold sm:gap-2 sm:px-3"
+        className="chrome-header-action btn-bouncy flex min-h-11 items-center justify-center gap-1.5 bg-[var(--surface)] px-2.5 py-1.5 text-sm font-bold sm:gap-2 sm:px-3"
       >
         <span aria-hidden><SketchIcon kind={open ? "close" : "menu"} size={20} /></span>
         <span className="hidden xl:inline">{open ? t.closeMenu : t.menu}</span>
       </button>
 
-      <AnimatePresence>
       {open && (
-        <motion.div
-          key="mobile-menu"
-          {...popupMotion(reduced)}
+        <nav
           id="mobile-menu"
-          role="navigation"
           aria-label={t.menu}
-          className="site-menu absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b-2 border-[var(--edge)] bg-[var(--surface)] px-4 pb-5 pt-4"
+          className="site-menu chrome-menu-enter absolute inset-x-0 top-full z-40"
         >
-          <div className="menu-cards mx-auto flex max-w-[84rem] flex-wrap items-start justify-center gap-3">
+          <div className="menu-cards">
             {visibleGroups.map((group) => {
               const expanded = openKey === group.key;
               const active = group.items.some((tab) => isActiveTab(pathname, tab));
               return (
-                <div key={group.key} className={`menu-card w-full sm:w-[calc(50%-0.375rem)] lg:w-[14rem] ${PRIMARY_GROUPS.has(group.key) ? "header-primary-group" : ""}`}>
+                <div key={group.key} data-nav-group={group.key} className={`menu-card ${PRIMARY_GROUPS.has(group.key) ? "header-primary-group" : ""}`}>
                   <button
                     type="button"
                     aria-expanded={expanded}
                     aria-controls={`menu-group-${group.key}`}
                     data-active={active || undefined}
                     onClick={() => setOpenKey(expanded ? null : group.key)}
-                    className="flex w-full items-center justify-between gap-3 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-4 py-4 text-sm font-bold"
+                    className="menu-card-trigger"
                   >
-                    <span className="nav-group flex min-w-0 items-center gap-3 text-start">
-                      <GroupIcon id={group.key} size={28} />
-                      {group.label}
-                    </span>
-                    <span aria-hidden className="shrink-0"><SketchIcon kind={expanded ? "chevronUp" : "chevron"} size={16} /></span>
+                    <span className="menu-card-icon"><GroupIcon id={group.key} size={22} /></span>
+                    <span className="menu-card-label">{group.label}</span>
+                    <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={16} /></span>
                   </button>
-                  <AnimatePresence initial={false}>
                   {expanded && (
-                    <motion.div key={group.key}
-                      initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: reduced ? 0 : motionTokens.duration.normal, ease: motionTokens.easing.smooth }}
-                      id={`menu-group-${group.key}`} className="menu-items mt-2 grid grid-cols-1 gap-1 overflow-hidden">
+                    <div id={`menu-group-${group.key}`} className="menu-items chrome-menu-enter">
                       {group.items.map((tab) => (
-                        <Link
-                          key={tab.key}
-                          href={tab.href}
-                          onClick={() => setOpen(false)}
-                          aria-current={isActiveTab(pathname, tab) ? "page" : undefined}
-                          className={itemClass(isActiveTab(pathname, tab))}
-                        >
-                          {tab.label}
-                        </Link>
+                        <MenuLink key={tab.key} tab={tab} pathname={pathname} onPick={() => setOpen(false)} />
                       ))}
                       {group.key === "settings" && (
                         <>
@@ -346,34 +315,26 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                             aria-expanded={langOpen}
                             aria-controls="menu-languages"
                             onClick={() => setLangOpen(!langOpen)}
-                            className="mt-1 flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] px-3 py-2.5 text-left text-sm font-bold"
+                            className="chrome-menu-link"
                           >
                             {t.languages}
-                            <span aria-hidden><SketchIcon kind={langOpen ? "chevronUp" : "chevron"} size={16} /></span>
+                            <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={16} /></span>
                           </button>
-                          <AnimatePresence initial={false}>
                           {langOpen && (
-                            <motion.div key="menu-languages" id="menu-languages"
-                              initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: reduced ? 0 : motionTokens.duration.normal, ease: motionTokens.easing.smooth }}
-                              className="grid grid-cols-1 gap-1 overflow-hidden">
-                              <LanguageLinks locale={locale} className={itemClass} onPick={() => setOpen(false)} />
-                            </motion.div>
+                            <div id="menu-languages" className="menu-languages chrome-menu-enter">
+                              <LanguageLinks locale={locale} onPick={() => setOpen(false)} />
+                            </div>
                           )}
-                          </AnimatePresence>
                         </>
                       )}
-                    </motion.div>
+                    </div>
                   )}
-                  </AnimatePresence>
                 </div>
               );
             })}
           </div>
-        </motion.div>
+        </nav>
       )}
-      </AnimatePresence>
     </div>
   );
 }
@@ -382,7 +343,7 @@ export function HeaderShop({ locale, label }: { locale: Locale; label: string })
   const pathname = usePathname();
   const href = `/${locale}/pro`;
   return (
-    <Link href={href} aria-label={label} aria-current={pathname === href ? "page" : undefined} className="header-shop inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 px-2 sm:px-3">
+    <Link href={href} aria-label={label} aria-current={pathname === href ? "page" : undefined} className="chrome-header-action header-shop inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 px-2 sm:px-3">
       <GroupIcon id="shop" size={20} />
       <span className="hidden md:inline">{label}</span>
     </Link>

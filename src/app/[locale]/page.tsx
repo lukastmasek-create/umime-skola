@@ -12,15 +12,13 @@ import "./home-depth.css";
 import "./home-continue.css";
 import "./home-advent.css";
 import "./home-hero-depth.css";
-import { LazyHomeLobby } from "@/components/HomeLazy";
+import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
 import { AdventCalendar } from "@/components/AdventCalendar";
 import { getTestText } from "@/i18n/test";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
-import { HeroDepth } from "@/components/HeroDepth";
 import { HeroTitle } from "@/components/HeroTitle";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
-import { HomeFx } from "@/components/HomeFx";
 import { getHomeAudienceText } from "@/i18n/home-teachers";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, tr8, type Locale } from "@/i18n/config";
@@ -100,13 +98,12 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <HomeFx />
       {/* Hero: heading and primary actions. */}
       <section className="gradient-hero relative isolate" aria-labelledby="home-title">
           <div className="home-hero-motes" aria-hidden="true">
             {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
           </div>
-          <HeroDepth className="home-hero-layout relative mx-auto flex max-w-6xl flex-col items-center">
+          <div className="home-hero-layout relative mx-auto flex max-w-6xl flex-col items-center">
             <div className="home-hero-copy">
               <span style={{ ["--d" as string]: "0.05s" }} className="hero-in home-hero-badge">
                 {badge}
@@ -153,7 +150,7 @@ export default async function Home({
               </Link>
             </aside>
             </div>
-          </HeroDepth>
+          </div>
       </section>
 
       <div id="hrat" className="zone hp-z1 home-anchor">
@@ -164,7 +161,7 @@ export default async function Home({
         </section>
 
         {/* 1b) Lobby: co dnes zahrajeme */}
-        <LazyHomeLobby locale={locale} t={getHomeLobbyText(locale)} />
+        <HomeLobby locale={locale} t={getHomeLobbyText(locale)} />
       </div>
     </div>
   );

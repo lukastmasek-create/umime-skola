@@ -1,27 +1,32 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-test("the pre-hydration lobby placeholder is static and has no fake controls", async ({ browser, baseURL }) => {
+test("the initial document contains the lobby and its links before hydration", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
   try {
     await page.goto("/cs");
-    const loading = page.locator(".home-lobby-loading");
-    await expect(loading.getByText("Načítáme hry…", { exact: true })).toBeVisible();
-    await expect(loading).toHaveAttribute("aria-busy", "true");
-    await expect(loading.locator("a, button, [role=tab]")).toHaveCount(0);
-    await expect(loading.locator(".home-lobby-skeleton")).toHaveCount(8);
-    await expect(loading.locator(".home-lobby-skeleton").first()).toHaveCSS("animation-name", "none");
+    const lobby = page.locator(".home-games");
+    const panel = lobby.getByRole("tabpanel");
+    await expect(lobby.getByRole("heading", { name: "Co dnes zahrajeme?" })).toBeVisible();
+    await expect(lobby.getByRole("tab", { selected: true })).toHaveText("Hry");
+    await expect(panel.getByRole("link")).toHaveCount(4);
+    await expect(panel.getByRole("link", { name: "Farma" })).toHaveAttribute("href", "/cs/stale-hry/farma");
+    await expect(lobby.locator(".home-game-shortcuts a")).toHaveCount(4);
+    await expect(panel.locator("img").first()).toHaveAttribute("loading", "lazy");
   } finally {
     await page.close();
   }
 });
 
-test("the placeholder is replaced by the real lobby after scrolling", async ({ page }) => {
+test("lobby tabs switch the server-rendered default panel after hydration", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.goto("/en");
-  await page.locator("#hrat").scrollIntoViewIfNeeded();
-  await expect(page.locator("#home-tab-play")).toBeVisible();
-  await expect(page.locator(".home-lobby-loading")).toHaveCount(0);
-  await expect(page.locator("#home-panel-play a")).toHaveCount(4);
+  const lobby = page.locator(".home-games");
+  await expect(lobby.getByRole("tabpanel").locator("a")).toHaveCount(4);
+  await expect(lobby.locator(".home-game-shortcuts .home-destination-clock > span")).toHaveText(/^\d{2}:\d{2}:\d{2}$/);
+  const challenge = lobby.getByRole("tab", { name: "Challenges" });
+  await challenge.click();
+  await expect(challenge).toHaveAttribute("aria-selected", "true");
+  await expect(lobby.getByRole("tabpanel").getByRole("link", { name: "Daily quiz" })).toHaveAttribute("href", "/en/denni-kviz");
 });

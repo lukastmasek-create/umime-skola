@@ -335,42 +335,42 @@ export default async function LeaderboardPage({
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-      <h1 className="mb-1 text-3xl font-bold">
-        {t.title}
-      </h1>
-      <p className="mb-6 text-[var(--muted)]">
-        {tab === "skoly"
-          ? t.schoolsSubtitle
-          : tab === "skola" && mySchool
-            ? mySchool.name
-            : tab === "unikovky"
-              ? t.escapeSubtitle
-              : tab === "hry"
-                ? t.idleSubtitle
-                : t.subtitle}
-      </p>
+    <div className="site-page-content mx-auto max-w-4xl">
+      <header className="site-page-heading">
+        <h1>{t.title}</h1>
+        <p>
+          {tab === "skoly"
+            ? t.schoolsSubtitle
+            : tab === "skola" && mySchool
+              ? mySchool.name
+              : tab === "unikovky"
+                ? t.escapeSubtitle
+                : tab === "hry"
+                  ? t.idleSubtitle
+                  : t.subtitle}
+        </p>
+      </header>
 
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Link href={base} className={chip(tab === "hraci")}>
+      <nav className="site-page-filters" aria-label={t.title}>
+        <Link href={base} className={chip(tab === "hraci")} aria-current={tab === "hraci" ? "page" : undefined}>
           {t.tabPlayers}
         </Link>
-        <Link href={`${base}?tab=skola`} className={chip(tab === "skola")}>
+        <Link href={`${base}?tab=skola`} className={chip(tab === "skola")} aria-current={tab === "skola" ? "page" : undefined}>
           {t.tabMySchool}
         </Link>
-        <Link href={`${base}?tab=skoly`} className={chip(tab === "skoly")}>
+        <Link href={`${base}?tab=skoly`} className={chip(tab === "skoly")} aria-current={tab === "skoly" ? "page" : undefined}>
           {t.tabSchools}
         </Link>
-        <Link href={`${base}?tab=unikovky`} className={chip(tab === "unikovky")}>
+        <Link href={`${base}?tab=unikovky`} className={chip(tab === "unikovky")} aria-current={tab === "unikovky" ? "page" : undefined}>
           {t.tabEscape}
         </Link>
-        <Link href={`${base}?tab=hry`} className={chip(tab === "hry")}>
+        <Link href={`${base}?tab=hry`} className={chip(tab === "hry")} aria-current={tab === "hry" ? "page" : undefined}>
           {t.tabIdle}
         </Link>
-      </div>
+      </nav>
 
       {tab === "unikovky" && (
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div className="site-page-filters">
           {escapeText.list.rooms
             .filter((r) => r.available)
             .map((r) => (
@@ -393,7 +393,7 @@ export default async function LeaderboardPage({
       )}
 
       {tab === "skoly" && (
-        <div className="mb-6 flex gap-2">
+        <div className="site-page-filters">
           <Link href={`${base}?tab=skoly`} className={chip(!sortByAverage)}>
             {t.total}
           </Link>
@@ -408,7 +408,7 @@ export default async function LeaderboardPage({
           <p className="mb-6 text-sm text-[var(--faint)]">{t.loginHint}</p>
         ) : (
           myRank && (
-            <div className="card mb-6 flex items-center justify-between gap-4 p-4">
+            <div className="card mb-6 flex flex-wrap items-center justify-between gap-3 p-4">
               <span className="text-sm font-semibold text-[var(--muted)]">{t.yourRank}</span>
               <span className="text-lg font-bold">
                 #{myRank.rank} · {myRank.points} {t.points.toLowerCase()}

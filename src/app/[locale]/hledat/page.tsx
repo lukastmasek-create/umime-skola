@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SpaceShell } from "@/components/SpaceShell";
-import { isLocale } from "@/i18n/config";
+import { SketchIcon } from "@/components/SketchIcons";
+import { isLocale, type Locale } from "@/i18n/config";
 import { siteSearch as t } from "@/i18n/site-search";
 import { getEscapeText } from "@/i18n/escape";
 import { getIdleText } from "@/i18n/idle";
@@ -27,6 +28,15 @@ const publishedCourses = unstable_cache(async () => prisma.course.findMany({
 const gameSlugs = ["zakladna", "mazlicci", "farma", "mesto", "ekonomika"];
 type SearchResult = { title: string; description: string | null; href: string };
 
+function getSearchGames(locale: Locale, prefix: string): SearchResult[] {
+  const live = getLiveText(locale);
+  return [
+    ...getIdleText(locale).games.flatMap((game, i) => gameSlugs[i] ? [{ title: game.name, description: game.description, href: `${prefix}/stale-hry/${gameSlugs[i]}` }] : []),
+    ...getEscapeText(locale).list.rooms.filter(room => room.available).map(room => ({ title: room.name, description: room.description, href: `${prefix}/unikovky/${room.id}` })),
+    ...MODES.map(mode => ({ title: live.create.modes[mode].name, description: live.create.modes[mode].description, href: `${prefix}/hrat-spolecne/nova?mode=${mode}` })),
+  ];
+}
+
 export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default async function SiteSearchPage({ params, searchParams }: {
@@ -47,22 +57,18 @@ export default async function SiteSearchPage({ params, searchParams }: {
     const category = CATEGORIES.find(c => c.value === course.category);
     return category ? [{ ...course, href: `${prefix}/kurzy/${category.slug}/${course.slug}` }] : [];
   });
-  const materials = getMaterialSubjects().flatMap(subject => getTopics(subject.slug).map(topic => ({
-    title: topic.title,
-    description: topic.intro,
-    href: `${prefix}/materialy/${subject.slug}/${topic.slug}`,
-  })));
-  const live = getLiveText(locale);
-  const games = [
-    ...getIdleText(locale).games.flatMap((game, i) => gameSlugs[i] ? [{ title: game.name, description: game.description, href: `${prefix}/stale-hry/${gameSlugs[i]}` }] : []),
-    ...getEscapeText(locale).list.rooms.filter(room => room.available).map(room => ({ title: room.name, description: room.description, href: `${prefix}/unikovky/${room.id}` })),
-    ...MODES.map(mode => ({ title: live.create.modes[mode].name, description: live.create.modes[mode].description, href: `${prefix}/hrat-spolecne/nova?mode=${mode}` })),
-  ];
-
   const sections = needle ? [
     { kind: "kurzy", label: t.courses[locale], items: courses },
-    { kind: "materialy", label: t.materials[locale], items: materials },
-    { kind: "stale-hry", label: t.games[locale], items: games },
+    {
+      kind: "materialy",
+      label: t.materials[locale],
+      items: getMaterialSubjects().flatMap(subject => getTopics(subject.slug).map(topic => ({
+        title: topic.title,
+        description: topic.intro,
+        href: `${prefix}/materialy/${subject.slug}/${topic.slug}`,
+      }))),
+    },
+    { kind: "stale-hry", label: t.games[locale], items: getSearchGames(locale, prefix) },
   ].map(section => ({
     ...section,
     items: section.items.filter(match).sort((a, b) => Number(normalizeSearchText(b.title).includes(needle)) - Number(normalizeSearchText(a.title).includes(needle))).slice(0, 20),
@@ -96,13 +102,14 @@ export default async function SiteSearchPage({ params, searchParams }: {
           <h2 id="search-browse-title">{t.browseCategories[locale]}</h2>
           <ul className="site-search-grid site-search-shortcuts">
             {([
-              ["kurzy", t.courses[locale]],
-              ["materialy", t.materials[locale]],
-              ["stale-hry", t.games[locale]],
-            ] as const).map(([path, label]) => (
+              ["kurzy", t.courses[locale], "courses"],
+              ["materialy", t.materials[locale], "study"],
+              ["stale-hry", t.games[locale], "gamepad"],
+            ] as const).map(([path, label, icon]) => (
               <li key={path} data-search-kind={path}>
                 <span className="home-frame-shadow home-main-frame" aria-hidden="true" />
                 <Link href={`${prefix}/${path}`} className="site-search-shortcut home-main-frame" prefetch={false}>
+                  <span className="site-search-emblem"><SketchIcon kind={icon} size={26} /></span>
                   <strong>{label}</strong>
                 </Link>
               </li>
@@ -128,7 +135,7 @@ export default async function SiteSearchPage({ params, searchParams }: {
                 <Link href={item.href} className="site-search-card home-main-frame" prefetch={false}>
                   <span>
                     <strong>{item.title}</strong>
-                    {item.description && <span className="site-search-description line-clamp-2">{item.description}</span>}
+                      {item.description && <span className="site-search-description">{item.description}</span>}
                   </span>
                   <span className="site-search-arrow" aria-hidden="true">→</span>
                 </Link>

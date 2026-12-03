@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Avatar } from "@/components/Avatar";
@@ -70,12 +70,24 @@ type Tab = "look" | "avatars" | "titles" | "frames" | "banners";
 // Šatník je sloučený do Sbírky (nahoře „Co mám teď na sobě“), proto zůstávají čtyři hlavní záložky.
 type MainTab = "overview" | "collection" | "craft" | "tasks";
 const MAIN_TABS: MainTab[] = ["overview", "collection", "craft", "tasks"];
-const MAIN_ICONS: Record<MainTab, string> = { overview: "", collection: "", craft: "", tasks: "" };
 
 const HASH: Record<MainTab, string> = { overview: "prehled", collection: "sbirka", craft: "craftovani", tasks: "ukoly" };
 
 // Staré odkazy na #satnik ukážou Sbírku, kde je Šatník teď.
 const LEGACY_HASH: Record<string, MainTab> = { satnik: "collection" };
+
+function navigateProfileTabs(event: KeyboardEvent<HTMLDivElement>) {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("[role='tab']"));
+  const current = tabs.indexOf(event.target as HTMLButtonElement);
+  if (current < 0) return;
+
+  event.preventDefault();
+  const step = event.key === "ArrowLeft" ? -1 : 1;
+  const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (current + step + tabs.length) % tabs.length;
+  tabs[next].focus();
+  tabs[next].click();
+}
 
 // Odemčení z klíče (avatar:, title:, frame:, banner:, pet:, city:, acc:) na lidský název.
 function unlockLabel(key: string, locale: Locale): string | null {
@@ -462,7 +474,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
   return (
     <div className="flex flex-col gap-6">
       {/* Hlavička: animované pozadí nahoře, avatar přes okraj, jméno, tým a statistiky */}
-      <section className="card overflow-hidden p-0">
+      <section className="card profile-hero overflow-hidden p-0">
         <div
           data-banner={ownBanner ? profile.banner ?? undefined : undefined}
           className={`relative h-36 sm:h-44 ${ownBanner ? bannerLiveAttrs(profile.banner ?? "").className : "profile-hero-bg"}`}
@@ -481,7 +493,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="relative grid gap-5 px-4 pb-6 sm:grid-cols-[auto_1fr_auto] sm:gap-8 sm:px-8">
+        <div className="profile-hero-grid relative px-4 pb-6 sm:px-6">
           <div className="-mt-20 flex flex-col items-center sm:-mt-28">
             <ProfileAvatar
               id={profile.avatar}
@@ -500,7 +512,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
 
           <div className="flex min-w-0 flex-col gap-3 pt-1 sm:pt-6">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate text-3xl font-bold leading-tight" style={heading}>
+              <h1 className="text-3xl font-bold leading-tight" style={heading}>
                 {profile.name || t.anonymous}
               </h1>
               {profile.title && getTitle(profile.title) && (
@@ -530,7 +542,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
             )}
           </div>
 
-          <div className="grid grid-cols-3 gap-3 sm:w-52 sm:grid-cols-1 sm:pt-6">
+          <div className="profile-stats">
             <div className="rounded-2xl bg-[var(--surface-muted)] p-3 text-center sm:text-left">
               <p className="text-2xl font-extrabold" style={heading}>
                 {profile.points ?? 0}
@@ -582,26 +594,32 @@ export function ProfileView({ locale }: { locale: Locale }) {
 
       {profile.degraded && <p className="text-sm text-[var(--faint)]">{t.degraded}</p>}
 
-      <nav className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t.shop}>
-        {MAIN_TABS.map((x) => (
-          <button
-            key={x}
-            type="button"
-            role="tab"
-            aria-selected={mainTab === x}
-            onClick={() => setMainTab(x)}
-            className={`btn-bouncy flex items-center gap-2 px-5 py-2.5 text-sm font-extrabold sm:text-base ${
-              mainTab === x ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"
-            }`}
-          >
-            <span aria-hidden>{MAIN_ICONS[x]}</span> {x === "craft" ? getCraftText(locale).tab : pt.tabs[x]}
-          </button>
-        ))}
-        <Link href={`/${locale}/obchod`} className="btn-bouncy ml-auto accent-fill px-4 py-2.5 text-sm font-bold">
+      <nav className="profile-nav" aria-label={t.title}>
+        <div className="profile-tabs" role="tablist" aria-label={t.title} onKeyDown={navigateProfileTabs}>
+          {MAIN_TABS.map((x) => (
+            <button
+              key={x}
+              id={`profile-tab-${x}`}
+              type="button"
+              role="tab"
+              aria-selected={mainTab === x}
+              aria-controls="profile-panel"
+              tabIndex={mainTab === x ? 0 : -1}
+              onClick={() => setMainTab(x)}
+              className={`btn-bouncy px-3 py-2.5 text-sm font-extrabold ${
+                mainTab === x ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"
+              }`}
+            >
+              {x === "craft" ? getCraftText(locale).tab : pt.tabs[x]}
+            </button>
+          ))}
+        </div>
+        <Link href={`/${locale}/obchod`} className="btn-bouncy accent-fill px-4 py-2.5 text-sm font-bold">
           {t.shop} →
         </Link>
       </nav>
 
+      <div id="profile-panel" className="flex min-w-0 flex-col gap-6" role="tabpanel" aria-labelledby={`profile-tab-${mainTab}`} tabIndex={0}>
       {mainTab === "overview" && (
         <div className="flex flex-col gap-6">
           <div className="grid gap-4 md:grid-cols-2">
@@ -745,12 +763,16 @@ export function ProfileView({ locale }: { locale: Locale }) {
       {/* Šatník */}
       {mainTab === "collection" && (
       <section>
-        <div className="mb-4 flex flex-wrap gap-2" role="tablist">
+        <div className="profile-tabs mb-4" role="tablist" aria-label={pt.tabs.collection} onKeyDown={navigateProfileTabs}>
           {tabs.map((x) => (
             <button
               key={x.id}
+              id={`profile-wardrobe-tab-${x.id}`}
+              type="button"
               role="tab"
               aria-selected={tab === x.id}
+              aria-controls="profile-wardrobe-panel"
+              tabIndex={tab === x.id ? 0 : -1}
               onClick={() => setTab(x.id)}
               className={`btn-bouncy px-4 py-2 text-sm font-bold ${
                 tab === x.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"
@@ -761,6 +783,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
           ))}
         </div>
 
+        <div id="profile-wardrobe-panel" role="tabpanel" aria-labelledby={`profile-wardrobe-tab-${tab}`} tabIndex={0}>
         {tab === "look" && (
           <div className="card flex flex-col gap-5 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1068,9 +1091,11 @@ export function ProfileView({ locale }: { locale: Locale }) {
           </>
         )}
 
+        </div>
       </section>
       )}
       {mainTab === "collection" && <SubjectMedals locale={locale} />}
+      </div>
       {error && <p className="text-sm text-[var(--danger)]">{t.error}</p>}
     </div>
   );

@@ -8,6 +8,7 @@
   --hp-deep: #071b2e;
 }
 .home-px .hp-home-forest {
+  --forest-blend: clamp(72px, 16svh, 180px);
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -18,41 +19,33 @@
   flex-direction: column;
   background: #081b30;
 }
-.hp-home-scene {
+.home-px .hp-home-scene {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
   background-image: var(--scene);
   background-size: cover;
   background-position: center;
-  margin-bottom: -5vh;
 }
 @media (max-width: 1023px) {
-  .hp-home-scene { background-image: var(--scene-m, var(--scene)); }
+  .home-px .hp-home-scene { background-image: var(--scene-m, var(--scene)); }
 }
-/* Gentle blend: the top picture fades out and the bottom one fades in over a short overlap. */
-.hp-home-scene:first-child {
-  -webkit-mask-image: linear-gradient(#000 88%, transparent);
-  mask-image: linear-gradient(#000 88%, transparent);
-}
-.hp-home-scene:nth-child(2) {
-  margin-bottom: 0;
-  -webkit-mask-image: linear-gradient(transparent, #000 10%);
-  mask-image: linear-gradient(transparent, #000 10%);
-}
-.hp-home-forest-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#06122820, #06122838 50%, #06122828);
+/* Fade the upper picture across the exact overlap with the opaque lower picture. */
+.home-px .hp-home-scene:has(+ .hp-home-scene) {
+  z-index: 1;
+  margin-bottom: calc(-1 * var(--forest-blend));
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--forest-blend)), transparent);
+  mask-image: linear-gradient(#000 calc(100% - var(--forest-blend)), transparent);
 }
 /* Soft edges: dark vignette on the sides, top and bottom so the picture settles into the page. */
-.hp-home-forest::after {
+.home-px .hp-home-forest::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   background:
     linear-gradient(90deg, #061228d9, #06122800 14%, #06122800 86%, #061228d9),
-    linear-gradient(#061228cc, #06122800 8%, #06122800 92%, #061228f2);
+    linear-gradient(#061228cc, #06122820 8%, #06122838 50%, #06122828 92%, #061228f2);
 }
 .space-page.home-px :is(.zone, .gradient-hero) {
   background: transparent !important;
@@ -148,6 +141,3 @@
 }
 :root[data-motion="off"] .home-px .hp-sprite,
 :root[data-motion="off"] .home-px .hp-sprite * { animation: none !important; }
-.hp-home-scene { animation: hp-scene-in .9s ease-out both; }
-@keyframes hp-scene-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .hp-home-scene { animation: none; } }

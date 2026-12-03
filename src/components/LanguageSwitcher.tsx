@@ -3,9 +3,6 @@
 import { SketchIcon } from "@/components/SketchIcons";
 
 import { useState, useRef, useEffect } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { popupMotion } from "@/lib/motion";
-import { useMotionPreference } from "./useMotionPreference";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { locales, localeNames, localeFlags, tr8, type Locale } from "@/i18n/config";
@@ -14,13 +11,12 @@ import { setLocaleCookie } from "@/lib/locale-cookie";
 const LANGUAGE_LABEL = tr8("Jazyk", "Language", "Sprache", "Язык", "Мова", "言語", "Idioma", "Langue");
 
 export function LanguageSwitcher({ current }: { current: Locale }) {
-  const reduced = useMotionPreference();
   const pathname = usePathname();
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const open = openedPath !== null && openedPath === pathname;
   const ref = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const keyboardOpen = useRef(false);
+  const keyboardOpen = useRef<"first" | "last" | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -40,8 +36,9 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpenedPath(null);
     }
     if (keyboardOpen.current) {
-      keyboardOpen.current = false;
-      ref.current?.querySelector<HTMLAnchorElement>("#language-menu a")?.focus();
+      const links = ref.current?.querySelectorAll<HTMLAnchorElement>("#language-menu a");
+      (keyboardOpen.current === "last" ? links?.[links.length - 1] : links?.[0])?.focus();
+      keyboardOpen.current = null;
     }
     document.addEventListener("pointerdown", onClick);
     document.addEventListener("keydown", onKey);
@@ -69,26 +66,28 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
         type="button"
         onClick={() => setOpenedPath(open ? null : pathname)}
         onKeyDown={(event) => {
-          if (event.key !== "ArrowDown") return;
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
           event.preventDefault();
-          if (open) ref.current?.querySelector<HTMLAnchorElement>("#language-menu a")?.focus();
-          else {
-            keyboardOpen.current = true;
+          const position = event.key === "ArrowUp" ? "last" : "first";
+          if (open) {
+            const links = ref.current?.querySelectorAll<HTMLAnchorElement>("#language-menu a");
+            (position === "last" ? links?.[links.length - 1] : links?.[0])?.focus();
+          } else {
+            keyboardOpen.current = position;
             setOpenedPath(pathname);
           }
         }}
-        className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-2.5 py-1 text-sm font-semibold hover:bg-[var(--surface-muted)]"
+        className="chrome-header-action flex min-h-11 items-center justify-center gap-1.5 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-2.5 py-1 text-sm font-semibold hover:bg-[var(--surface-muted)]"
         aria-label={`${LANGUAGE_LABEL[current]}: ${localeNames[current]}`}
         aria-expanded={open}
         aria-controls="language-menu"
       >
         <span className="text-base leading-none" aria-hidden>{localeFlags[current]}</span>
         <span>{current.toUpperCase()}</span>
-        <span className="text-[var(--muted)]"><SketchIcon kind="chevron" size={14} /></span>
+        <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={14} /></span>
       </button>
-      <AnimatePresence>
       {open && (
-        <motion.div key="language-menu" {...popupMotion(reduced)} id="language-menu" className="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-1.5 shadow-[4px_4px_0_var(--shadow-ink)]"
+        <div id="language-menu" className="chrome-dropdown chrome-language-dropdown absolute right-0 top-full z-50"
           onKeyDown={(event) => {
             if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
             const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"));
@@ -111,11 +110,7 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
                 setOpenedPath(null);
                 setLocaleCookie(locale);
               }}
-              className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
-                locale === current
-                  ? "bg-[var(--brand-50)] text-[var(--brand-700)]"
-                  : "hover:bg-[var(--surface-muted)]"
-              }`}
+              className="chrome-menu-link"
             >
               <span className="text-base leading-none" aria-hidden>{localeFlags[locale]}</span>
               {localeNames[locale]}
@@ -132,9 +127,8 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
               )}
             </Link>
           ))}
-        </motion.div>
+        </div>
       )}
-      </AnimatePresence>
     </div>
   );
 }

@@ -3,32 +3,68 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-// Úspora výkonu: bloky obsahu (sekce stránky uvnitř <main>), které nejsou na obrazovce ani s rezervou,
-// dostanou třídu „anim-idle“ a jejich animace se pozastaví (CSS v globals.css). Prohlížeč pak
-// nepřepočítává styly a nepřekresluje pixely pro desítky nekonečných animací mimo obrazovku.
-// Jakmile se blok přiblíží, animace běží dál tam, kde byla.
+function pageBlocks(parent: Element) {
+  return Array.from(parent.children).filter(
+    (el): el is HTMLElement => el instanceof HTMLElement && !el.matches("script, style, link, template, [hidden]"),
+  );
+}
 
 export function OffscreenPause() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    // Stránky mají obvykle jeden obalovací prvek (např. div.space-page), takže se bere jeho obsah.
-    const root = document.querySelector("main");
-    let top = root ? Array.from(root.children) : [];
-    if (top.length === 1) top = Array.from(top[0].children);
-    const blocks = top.filter((el): el is HTMLElement => el instanceof HTMLElement && el.tagName !== "SCRIPT");
-    if (!blocks.length) return;
+    const root = document.getElementById("obsah");
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    let wrapper: HTMLElement | null = null;
+    let blocks = new Set<HTMLElement>();
+    let frame = 0;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) e.target.classList.toggle("anim-idle", !e.isIntersecting);
+        for (const entry of entries) {
+          const block = entry.target as HTMLElement;
+          if (blocks.has(block)) block.classList.toggle("anim-idle", !entry.isIntersecting);
+        }
       },
       { rootMargin: "300px 0px" },
     );
-    blocks.forEach((b) => io.observe(b));
+
+    function syncBlocks() {
+      frame = 0;
+      if (!root) return;
+      const top = pageBlocks(root);
+      const nextWrapper = top.length === 1 ? top[0] : null;
+      if (nextWrapper !== wrapper) {
+        wrapper = nextWrapper;
+        mutations.disconnect();
+        mutations.observe(root, { childList: true });
+        if (wrapper) mutations.observe(wrapper, { childList: true });
+      }
+
+      const inner = wrapper ? pageBlocks(wrapper) : [];
+      const next = new Set(inner.length ? inner : top);
+      for (const block of blocks) {
+        if (next.has(block)) continue;
+        io.unobserve(block);
+        block.classList.remove("anim-idle");
+      }
+      for (const block of next) {
+        if (!blocks.has(block)) io.observe(block);
+      }
+      blocks = next;
+    }
+
+    // Streamed route sections can mount later. Watch the page and its immediate wrapper only.
+    const mutations = new MutationObserver(() => {
+      if (!frame) frame = requestAnimationFrame(syncBlocks);
+    });
+    mutations.observe(root, { childList: true });
+    syncBlocks();
+
     return () => {
       io.disconnect();
-      blocks.forEach((b) => b.classList.remove("anim-idle"));
+      mutations.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+      for (const block of blocks) block.classList.remove("anim-idle");
     };
   }, [pathname]);
 

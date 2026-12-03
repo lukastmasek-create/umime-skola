@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { getMaterialSubject, getTopics, materialSubjectLabel } from "@/lib/materials";
 import { getMaterialsText } from "@/i18n/materials";
 import { isLocale, type Locale } from "@/i18n/config";
+import "../materials.css";
 
 type Params = { locale: string; subject: string };
 
@@ -26,27 +28,26 @@ export default async function MaterialsSubjectPage({ params }: { params: Promise
   const levels = ([1, 2, 3, 4] as const).filter((level) => topics.some((x) => x.level === level));
 
   return (
-    <div data-world={subject.slug} className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <Link href={`/${locale}/materialy`} className="mb-4 inline-flex text-sm font-semibold text-[var(--brand-600)] hover:underline">
-        ← {t.allSubjects}
+    <div data-world={subject.slug} className="materials-subject mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16" style={{ "--materials-accent": subject.color } as CSSProperties}>
+      <Link href={`/${locale}/materialy`} className="materials-back">
+        <span aria-hidden="true">←</span> {t.allSubjects}
       </Link>
-      <h1 className="mb-2 flex items-center gap-3 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        <span
-          aria-hidden
-          className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[var(--edge)] text-2xl"
-          style={{ background: subject.color }}
-        >
-          <Icon name={subject.slug} size={36} />
+      <header className="materials-hero">
+        <span className="materials-emblem" aria-hidden="true">
+          <Icon name={subject.slug} size={52} />
         </span>
-        {label}
-      </h1>
-      <p className="mb-2 text-[var(--muted)]">{t.subtitle}</p>
-      {t.czechOnlyNote && <p className="mb-6 text-sm font-semibold text-[var(--brand-600)]">{t.czechOnlyNote}</p>}
+        <div>
+          <h1>{label}</h1>
+          <p className="materials-lead">{t.subtitle}</p>
+          {t.czechOnlyNote && <p className="materials-note">{t.czechOnlyNote}</p>}
+        </div>
+      </header>
 
-      <nav aria-label={t.contents} className="mb-10 mt-6 flex flex-wrap gap-2">
+      <nav aria-label={t.contents} className="materials-levels">
         {levels.map((level) => (
-          <a key={level} href={`#uroven-${level}`} className="pill bg-[var(--surface-muted)] px-4 py-2 text-sm text-[var(--muted)] hover:bg-[var(--brand-50)]">
-            {t.levels[level].title} · {t.levels[level].hint}
+          <a key={level} href={`#uroven-${level}`}>
+            <strong>{t.levels[level].title}</strong>
+            <span>{t.levels[level].hint}</span>
           </a>
         ))}
       </nav>
@@ -63,7 +64,7 @@ export default async function MaterialsSubjectPage({ params }: { params: Promise
               {t.levels[level].title}
             </h2>
             <p className="mb-5 text-sm font-semibold uppercase tracking-wide text-[var(--brand-600)]">{t.levels[level].hint}</p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="materials-topic-grid">
               {topics
                 .filter((x) => x.level === level)
                 .map((topic) => (
@@ -71,11 +72,12 @@ export default async function MaterialsSubjectPage({ params }: { params: Promise
                     key={topic.slug}
                     prefetch={false}
                     href={`/${locale}/materialy/${slug}/${topic.slug}`}
-                    className="card card-hover flex flex-col gap-2 overflow-hidden p-5 pt-6"
-                    style={{ borderTop: `8px solid ${subject.color}` }}
+                    className="materials-topic-link"
+                    data-motion-reveal=""
                   >
                     <h3 className="text-lg font-semibold">{topic.title}</h3>
                     <p className="text-sm text-[var(--muted)]">{topic.intro}</p>
+                    <span className="materials-arrow" aria-hidden="true">→</span>
                   </Link>
                 ))}
             </div>

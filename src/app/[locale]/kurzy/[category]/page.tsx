@@ -244,25 +244,26 @@ export default async function CategoryPage({
                             key={course.id}
                             prefetch={false}
                             href={`/${locale}/kurzy/${category.slug}/${course.slug}${courseReturnQuery}`}
-                            className="card card-hover course-paper flex flex-col gap-2 overflow-hidden p-5 pt-6"
-                            style={{ borderTop: `8px solid ${subject?.color ?? "var(--edge)"}`, "--course-accent": subject?.color ?? "var(--surface-muted)" } as React.CSSProperties}
+                            className="card course-paper"
+                            style={{ "--course-accent": subject?.color ?? "var(--edge)" } as React.CSSProperties}
                           >
-                            <span className="course-paper-icon" aria-hidden><Icon name={subject?.slug ?? "literatura"} size={36} /></span>
-                            <div className="flex items-start justify-between gap-2">
-                              <h4 className="text-lg font-semibold">{course.title}</h4>
+                            <div className="course-paper-heading">
+                              <span className="course-paper-icon" aria-hidden><Icon name={subject?.slug ?? "literatura"} size={30} /></span>
                               {course.grade && (
-                                <span className="pill shrink-0 bg-[var(--brand-50)] px-2.5 py-1 text-xs text-[var(--brand-700)]">
+                                <span className="course-paper-grade">
                                   {gradeLabel(locale as Locale, category.slug, course.grade)}
                                 </span>
                               )}
                             </div>
+                            <h4 className="text-lg font-semibold">{course.title}</h4>
                             {course.description && (
                               <p className="text-sm text-[var(--muted)]">
                                 {course.description}
                               </p>
                             )}
-                            <span className="mt-auto pt-2 text-sm font-semibold text-[var(--brand-600)]">
+                            <span className="course-paper-open">
                               {dict.category.viewLevels}
+                              <span aria-hidden="true">→</span>
                             </span>
                           </Link>
                         ))}
