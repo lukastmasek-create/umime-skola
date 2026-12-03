@@ -1,5 +1,12 @@
 // Společná logika denního kvízu (server i klient): nastavení hry, bodování, série.
 
+import { DAY_MS, startOfUtcDay } from "@/lib/gamify";
+
+// The quiz is shared across time zones and begins a new round at midnight UTC.
+export function dailyQuizMsToReset(now: number): number {
+  return startOfUtcDay(now).getTime() + DAY_MS - now;
+}
+
 export const QUIZ_SIZE = 10;
 export const TIMED_SECONDS = 20; // limit na otázku v časovém režimu
 export const TIMED_GRACE_MS = 3000; // tolerance na dobu odezvy sítě

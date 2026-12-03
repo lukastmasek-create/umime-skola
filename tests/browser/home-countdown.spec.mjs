@@ -32,3 +32,26 @@ for (const [locale, width] of [["cs", 390], ["de", 390], ["en", 1280]]) {
     }
   });
 }
+
+for (const [timezoneId, before, reset] of [
+  ["Europe/Prague", "2026-12-03T23:59:58Z", "2026-12-04T00:00:00Z"],
+  ["America/New_York", "2026-07-14T23:59:58Z", "2026-07-15T00:00:00Z"],
+]) {
+  test.describe(timezoneId, () => {
+    test.use({ timezoneId });
+    test("both homepage timers follow the quiz's UTC reset", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 900 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.clock.setFixedTime(new Date(before));
+      await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+      await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
+      await page.goto("/cs");
+      await page.locator("#home-tab-play").focus();
+      await page.keyboard.press("ArrowRight");
+      const digits = page.locator(".home-destination-clock > span");
+      await expect(digits).toHaveText(["00:00:02", "00:00:02"]);
+      await page.clock.setFixedTime(new Date(reset));
+      await expect(digits).toHaveText(["24:00:00", "24:00:00"]);
+    });
+  });
+}
