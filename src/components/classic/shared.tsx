@@ -52,7 +52,7 @@ export function GameFrame({
         <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {title}
         </h1>
-        <p className="min-w-[16rem] flex-[1_1_20rem] text-sm text-[var(--muted)]">{intro}</p>
+        <p className="min-w-0 flex-[1_1_20rem] text-sm text-[var(--muted)]">{intro}</p>
       </header>
       {stats && (
         <div className="flex flex-wrap gap-2">
