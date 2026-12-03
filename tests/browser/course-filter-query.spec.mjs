@@ -74,3 +74,26 @@ test.describe("without JavaScript", () => {
     await expect(page.locator('.catalog-subject-list a[aria-current="page"]')).toHaveAttribute("href", /predmet=matematika/);
   });
 });
+
+test.describe("empty course search", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 900 }, hasTouch: true });
+  test("clear search restores courses without dropping the selected subject or grade", async ({ page }) => {
+    test.skip(!process.env.TEST_DATABASE_URL, "Course search requires a disposable browser-test database.");
+    const filters = "predmet=matematika&trida=3";
+    const term = "zz-no-course-match-8414";
+    await page.goto(`/cs/kurzy/zakladni?${filters}&q=${term}#vyber-kurzu`);
+    const field = page.getByRole("searchbox");
+    const clear = page.getByRole("link", { name: "Vymazat hledání" });
+    await expect(field).toHaveValue(term);
+    await expect(clear).toHaveAttribute("href", `/cs/kurzy/zakladni?${filters}#vyber-kurzu`);
+    expect((await clear.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await clear.tap();
+    await expect(page).toHaveURL(url => url.search === `?${filters}` && url.hash === "#vyber-kurzu");
+    await expect(field).toHaveValue("");
+    await expect(clear).toHaveCount(0);
+    await expect(page.locator("#vyber-kurzu .course-paper").first()).toBeVisible();
+    await page.goBack();
+    await expect(field).toHaveValue(term);
+    await expect(clear).toBeVisible();
+  });
+});

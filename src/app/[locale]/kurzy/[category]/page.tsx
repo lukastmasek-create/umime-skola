@@ -12,6 +12,7 @@ import {
   type SubjectValue,
 } from "@/lib/taxonomy";
 import { getDictionary } from "@/i18n/dictionaries";
+import { siteSearch } from "@/i18n/site-search";
 import { getSubjectText } from "@/i18n/subjects";
 import { CourseWorld } from "@/components/CourseWorld";
 import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
@@ -73,13 +74,13 @@ export default async function CategoryPage({
 
   // Po výběru předmětu se stránka posune rovnou na seznam kurzů (kotva), jinak je pod velkou mapou ostrovů.
   const COURSES_ANCHOR = "vyber-kurzu";
-  const filterHref = (subjectSlug?: string, grade?: number) => {
+  const filterHref = (subjectSlug?: string, grade?: number, { clearSearch = false } = {}) => {
     const params = new URLSearchParams();
     if (subjectSlug) params.set("predmet", subjectSlug);
     if (grade) params.set("trida", String(grade));
-    if (query) params.set("q", query);
+    if (query && !clearSearch) params.set("q", query);
     const qs = params.toString();
-    return `/${locale}/kurzy/${category.slug}${qs ? `?${qs}` : ""}${subjectSlug ? `#${COURSES_ANCHOR}` : ""}`;
+    return `/${locale}/kurzy/${category.slug}${qs ? `?${qs}` : ""}${subjectSlug || clearSearch ? `#${COURSES_ANCHOR}` : ""}`;
   };
 
   const counts = new Map<string, number>();
@@ -114,6 +115,7 @@ export default async function CategoryPage({
   }
 
   // Hledání mezi právě zobrazenými kurzy (po filtru předmětu a třídy).
+  const hasSearchCandidates = courses.length > 0;
   if (query) courses = courses.filter(courseQueryFilter(query));
 
   // Seskupení: předmět -> kategorie (obor) -> kurzy. V přehledu (bez předmětu a hledání) jen ukázka.
@@ -229,13 +231,24 @@ export default async function CategoryPage({
       )}
       {courses.length === 0 ? (
         <div className="card p-10 text-center text-[var(--muted)]" role={loadFailed ? "alert" : undefined}>
-          {loadFailed
-            ? dict.category.loadFailed
-            : query
-              ? dict.category.noSearchResults
-              : selectedSubject || selectedGrade
-                ? dict.category.noCoursesFiltered
-                : dict.category.noCourses}
+          <p>
+            {loadFailed
+              ? dict.category.loadFailed
+              : query
+                ? dict.category.noSearchResults
+                : selectedSubject || selectedGrade
+                  ? dict.category.noCoursesFiltered
+                  : dict.category.noCourses}
+          </p>
+          {!loadFailed && query && hasSearchCandidates && (
+            <Link
+              prefetch={false}
+              href={filterHref(selectedSubject?.slug, selectedGrade, { clearSearch: true })}
+              className="mt-4 inline-flex min-h-11 max-w-full items-center px-3 py-2 font-semibold text-[var(--foreground)] underline underline-offset-4"
+            >
+              {siteSearch.clear[locale]}
+            </Link>
+          )}
         </div>
       ) : (
         <div className="flex flex-col gap-12">
