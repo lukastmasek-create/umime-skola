@@ -144,6 +144,7 @@
 .home-px .advent-door:focus-visible { outline: 3px solid var(--home-gold); outline-offset: 5px; }
 .home-px .advent-door.is-locked { cursor: not-allowed; }
 .home-px .advent-door.is-open { cursor: default; }
+.home-px .advent-door.is-open.has-gift { cursor: pointer; }
 .home-px .advent-door.is-busy { cursor: progress; }
 
 /* Zadní stěna: teplé světlo uvnitř okénka. */
@@ -167,6 +168,22 @@
   letter-spacing: 0.04em;
   color: #fff6dc;
   text-shadow: 1px 0 #4a1d10, -1px 0 #4a1d10, 0 1px #4a1d10, 0 2px 0 #4a1d10;
+}
+
+/* Náhled věci z obchodu uvnitř okénka (skutečný avatar a rámeček) a mašle na dvířkách s dárkem. */
+.home-px .advent-art { display: grid; place-items: center; width: 46px; height: 46px; }
+@media (min-width: 640px) { .home-px .advent-art { scale: 1.3; } }
+.home-px .advent-prize-spacer { display: block; }
+.home-px .advent-bow {
+  position: absolute;
+  z-index: 3;
+  top: -9px;
+  left: 50%;
+  translate: -50% 0;
+  width: 30%;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 #06101c);
+  pointer-events: none;
 }
 
 /* Přední dvířka se otáčejí kolem levého okraje. */

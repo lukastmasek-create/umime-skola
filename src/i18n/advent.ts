@@ -4,14 +4,14 @@ import { tr8, type Locale } from "@/i18n/config";
 const TEXT = {
   title: tr8("Adventní kalendář", "Advent calendar", "Adventskalender", "Адвент-календарь", "Адвент-календар", "アドベントカレンダー", "Calendario de adviento", "Calendrier de l'Avent"),
   lead: tr8(
-    "Každý den nové okénko s dárkem. Zmeškané okénko můžeš otevřít později.",
-    "A new door with a gift every day. Missed one? Open it any time.",
-    "Jeden Tag, ein neues Türchen mit Geschenk. Verpasst? Du kannst es jederzeit öffnen.",
-    "Каждый день — новое окошко с подарком. Пропустил? Открой позже.",
-    "Щодня нове віконце з подарунком. Пропустив? Відкрий пізніше.",
-    "毎日ひとつ、新しい扉にプレゼント。開けそびれても後から開けられます。",
-    "Cada día, una ventana nueva con un regalo. ¿Te perdiste una? Ábrela cuando quieras.",
-    "Chaque jour, une nouvelle case avec un cadeau. Raté une case ? Ouvre-la quand tu veux.",
+    "Každý den nové okénko: body, avatary, rámečky, tituly i pozadí profilu. Zmeškané otevřeš později.",
+    "A new door every day: points, avatars, frames, titles and profile backgrounds. Missed one? Open it later.",
+    "Jeden Tag, ein neues Türchen: Punkte, Avatare, Rahmen, Titel und Profilhintergründe. Verpasst? Öffne es später.",
+    "Каждый день новое окошко: баллы, аватары, рамки, титулы и фоны профиля. Пропустил? Открой позже.",
+    "Щодня нове віконце: бали, аватари, рамки, титули та фони профілю. Пропустив? Відкрий пізніше.",
+    "毎日あたらしい扉：ポイント、アバター、フレーム、称号、プロフィール背景。開けそびれても後から開けられます。",
+    "Cada día, una ventana nueva: puntos, avatares, marcos, títulos y fondos de perfil. ¿Te perdiste una? Ábrela después.",
+    "Chaque jour, une nouvelle case : points, avatars, cadres, titres et fonds de profil. Raté une case ? Ouvre-la plus tard.",
   ),
   progress: tr8("{n} z 24 otevřeno", "{n} of 24 opened", "{n} von 24 geöffnet", "Открыто {n} из 24", "Відкрито {n} з 24", "24 個中 {n} 個を開封", "{n} de 24 abiertas", "{n} cases sur 24 ouvertes"),
   door: tr8("Okénko {d}", "Door {d}", "Türchen {d}", "Окошко {d}", "Віконце {d}", "{d}日目の扉", "Ventana {d}", "Case {d}"),
@@ -26,6 +26,23 @@ const TEXT = {
     "Dárek z okénka {d}: +{n} bodů!", "Gift from door {d}: +{n} points!", "Geschenk aus Türchen {d}: +{n} Punkte!",
     "Подарок из окошка {d}: +{n} баллов!", "Подарунок із віконця {d}: +{n} балів!", "{d}日目のプレゼント：+{n}ポイント！",
     "Regalo de la ventana {d}: +{n} puntos", "Cadeau de la case {d} : +{n} points !",
+  ),
+  special: tr8(
+    "Skrývá speciální dárek", "Hides a special gift", "Birgt ein besonderes Geschenk", "Скрывает особый подарок",
+    "Ховає особливий подарунок", "特別なプレゼントが入っています", "Esconde un regalo especial", "Cache un cadeau spécial",
+  ),
+  wonItems: tr8(
+    "Okénko {d}: {i} + {n} bodů!", "Door {d}: {i} + {n} points!", "Türchen {d}: {i} + {n} Punkte!", "Окошко {d}: {i} + {n} баллов!",
+    "Віконце {d}: {i} + {n} балів!", "{d}日目：{i} と {n}ポイント！", "Ventana {d}: {i} + {n} puntos", "Case {d} : {i} + {n} points !",
+  ),
+  recall: tr8(
+    "Okénko {d}: {i}", "Door {d}: {i}", "Türchen {d}: {i}", "Окошко {d}: {i}", "Віконце {d}: {i}", "{d}日目：{i}", "Ventana {d}: {i}", "Case {d} : {i}",
+  ),
+  dupe: tr8(
+    "Něco z toho už máš, tak ti připadly body navíc.", "You already had part of it, so you got bonus points instead.",
+    "Einen Teil hattest du schon, dafür gibt es Bonuspunkte.", "Часть наград у тебя уже была, поэтому добавили бонусные баллы.",
+    "Частина нагород у тебе вже була, тож додано бонусні бали.", "すでに持っていたものは、代わりにボーナスポイントになりました。",
+    "Ya tenías parte del premio, así que recibes puntos extra.", "Tu avais déjà une partie du cadeau, alors voici des points bonus.",
   ),
   today: tr8(
     "Dnes na tebe čeká okénko {d}.", "Door {d} is waiting for you today.", "Heute wartet Türchen {d} auf dich.", "Сегодня тебя ждёт окошко {d}.",
@@ -55,5 +72,5 @@ export function getAdventText(locale: Locale): AdventText {
   return Object.fromEntries(Object.entries(TEXT).map(([key, value]) => [key, value[locale]])) as AdventText;
 }
 
-export const fillAdvent = (template: string, values: { d?: number; n?: number }) =>
-  template.replace("{d}", String(values.d ?? "")).replace("{n}", String(values.n ?? ""));
+export const fillAdvent = (template: string, values: { d?: number; n?: number; i?: string }) =>
+  template.replace("{d}", String(values.d ?? "")).replace("{n}", String(values.n ?? "")).replace("{i}", values.i ?? "");

@@ -6,17 +6,46 @@ export const ADVENT_DOORS = 24;
 export const ADVENT_LAST_VISIBLE_DAY = 26;
 export const ADVENT_TIME_ZONE = "Europe/Prague";
 
-// Body za okénko (index 0 = okénko 1). Velká okénka: 6, 12, 18 a štědrovečerní 24.
-export const ADVENT_REWARDS: readonly number[] = [
-  5, 5, 10, 5, 5, 15,
-  5, 10, 5, 5, 10, 20,
-  5, 5, 10, 5, 10, 25,
-  5, 10, 5, 10, 5, 50,
+// Odměna za okénko: body a případně věci z katalogu obchodu (ids z SHOP_ITEMS, ověřuje advent.test.ts).
+// Věc se připíše jako odemčení; kdo ji už má, dostane místo ní ADVENT_DUPLICATE_RATE její ceny v bodech.
+export type AdventPrize = { points: number; items?: readonly string[] };
+
+export const ADVENT_DUPLICATE_RATE = 0.25;
+
+export const ADVENT_PRIZES: readonly AdventPrize[] = [
+  { points: 10 },
+  { points: 10 },
+  { points: 15 },
+  { points: 10 },
+  { points: 15 },
+  { points: 20, items: ["frame-candy"] }, // 6. prosince, Mikuláš
+  { points: 10 },
+  { points: 15 },
+  { points: 10, items: ["title-dreamer"] },
+  { points: 20 },
+  { points: 10 },
+  { points: 15, items: ["banner-snow"] },
+  { points: 15 },
+  { points: 10, items: ["title-fairy-friend"] },
+  { points: 25 },
+  { points: 10, items: ["avatar-winter"] },
+  { points: 15 },
+  { points: 15, items: ["frame-ice"] },
+  { points: 20 },
+  { points: 15, items: ["banner-aurora"] },
+  { points: 25, items: ["title-firefly"] }, // 21. prosince, slunovrat
+  { points: 15, items: ["avatar-fairy"] },
+  { points: 40 },
+  { points: 100, items: ["banner-christmas", "avatar-skritek"] }, // Štědrý den
 ];
 
-export function adventReward(day: number): number {
-  return Number.isInteger(day) && day >= 1 && day <= ADVENT_DOORS ? ADVENT_REWARDS[day - 1] : 0;
+export function adventPrize(day: number): AdventPrize | null {
+  return Number.isInteger(day) && day >= 1 && day <= ADVENT_DOORS ? ADVENT_PRIZES[day - 1] : null;
 }
+
+export const adventReward = (day: number): number => adventPrize(day)?.points ?? 0;
+
+export const duplicateBonus = (price: number): number => Math.max(1, Math.round(price * ADVENT_DUPLICATE_RATE));
 
 export const adventSource = (year: number, day: number) => `advent:${year}:${day}`;
 export const adventSourcePrefix = (year: number) => `advent:${year}:`;

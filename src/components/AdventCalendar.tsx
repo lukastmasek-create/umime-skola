@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import type { Locale } from "@/i18n/config";
 import { fillAdvent, getAdventText } from "@/i18n/advent";
-import { ADVENT_DOORS, adventReward } from "@/lib/advent";
+import { Avatar } from "@/components/Avatar";
+import { ADVENT_DOORS, adventPrize } from "@/lib/advent";
+import { BANNERS, type FrameId } from "@/lib/cosmetics";
+import { getShopItem, type ShopItem } from "@/lib/shop";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { useAccount } from "@/lib/use-account";
 
@@ -13,7 +16,7 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 // --- Pixel art: každý znak v řádku je jeden pixel, barvy podle palety. ---
 type PixelSprite = { rows: readonly string[]; palette: Record<string, string> };
 
-const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock", PixelSprite> = {
+const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bow", PixelSprite> = {
   star: {
     palette: { y: "#ffc933", h: "#fff0a8", o: "#b8741a" },
     rows: [
@@ -70,6 +73,31 @@ const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock", PixelSprite> =
       "....t....",
     ],
   },
+  medal: {
+    palette: { r: "#e0443e", b: "#3b6fe0", y: "#ffc933", h: "#fff0a8" },
+    rows: [
+      ".r.....b.",
+      ".rr...bb.",
+      "..rr.bb..",
+      "...rbb...",
+      "..yyyyy..",
+      ".yyhhhyy.",
+      ".yyhyyyy.",
+      ".yyyyyyy.",
+      "..yyyyy..",
+    ],
+  },
+  bow: {
+    palette: { y: "#ffc933", h: "#fff0a8", o: "#b8741a" },
+    rows: [
+      "..yyy.yyy..",
+      ".yhhyoyhhy.",
+      ".yhyyoyyhy.",
+      "..yyyoyyy..",
+      "....yoy....",
+      "....y.y....",
+    ],
+  },
   lock: {
     palette: { o: "#ffe6b3", k: "#3a2410" },
     rows: [
@@ -112,6 +140,39 @@ function PixelArt({ sprite, className }: { sprite: PixelSprite; className?: stri
       ))}
     </svg>
   );
+}
+
+// Co se ukáže za otevřeným okénkem: skutečný náhled věci z obchodu (avatar, rámeček na tvém avataru,
+// ikona titulu), pozadí profilu jako stěna místnosti; jen body mají pixelový dárek.
+type Shown = { shop: ShopItem[]; banner: string | null; art: "avatar" | "frame" | "title" | "none" };
+
+function shownPrize(day: number): Shown {
+  const shop = (adventPrize(day)?.items ?? []).map((id) => getShopItem(id)).filter((item): item is ShopItem => Boolean(item));
+  const banner = shop.find((item) => item.kind === "banner");
+  const art = shop.some((i) => i.kind === "avatar") ? "avatar" : shop.some((i) => i.kind === "frame") ? "frame" : shop.some((i) => i.kind === "title") ? "title" : "none";
+  return { shop, banner: banner && banner.ref in BANNERS ? BANNERS[banner.ref] : null, art };
+}
+
+function PrizeArt({ shown, avatarId, fallback }: { shown: Shown; avatarId: string; fallback: PixelSprite }) {
+  const avatar = shown.shop.find((i) => i.kind === "avatar");
+  const frame = shown.shop.find((i) => i.kind === "frame");
+  if (shown.art === "avatar" && avatar) {
+    return (
+      <span className="advent-art">
+        <Avatar id={avatar.ref} size={46} frame={frame ? (frame.ref as FrameId) : null} />
+      </span>
+    );
+  }
+  if (shown.art === "frame" && frame) {
+    return (
+      <span className="advent-art">
+        <Avatar id={avatarId} size={46} frame={frame.ref as FrameId} />
+      </span>
+    );
+  }
+  if (shown.art === "title") return <PixelArt sprite={SPRITES.medal} className="advent-prize" />;
+  if (shown.art === "none" && shown.banner) return <span className="advent-prize-spacer" />;
+  return <PixelArt sprite={fallback} className="advent-prize" />;
 }
 
 // Pět barev dvířek se střídá tak, aby se na mřížce 4, 6 i 8 sloupců nevytvořily pruhy.
@@ -185,8 +246,14 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           ? { text: t.caughtUp, error: false }
           : { text: t.lead, error: false });
 
+  function recall(day: number) {
+    const names = (adventPrize(day)?.items ?? []).map((id) => getShopItem(id)?.names[locale]).filter(Boolean).join(", ");
+    setMessage({ text: names ? fillAdvent(t.recall, { d: day, i: names }) : fillAdvent(t.opened, { n: adventPrize(day)?.points ?? 0 }), error: false });
+  }
+
   async function openDoor(day: number) {
-    if (busy !== null || opened.has(day) || day > state!.today) return;
+    if (opened.has(day)) return recall(day);
+    if (busy !== null || day > state!.today) return;
     setBusy(day);
     setMessage(null);
     try {
@@ -199,7 +266,13 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
       if (res.ok && data?.ok === true) {
         setState({ today: data.today, opened: data.opened });
         setFresh(day);
-        setMessage({ text: fillAdvent(t.won, { d: day, n: data.amount }), error: false });
+        const names = ((data.items ?? []) as { id: string; duplicate: boolean }[])
+          .map((entry) => getShopItem(entry.id)?.names[locale])
+          .filter(Boolean)
+          .join(", ");
+        const dupe = ((data.items ?? []) as { duplicate: boolean }[]).some((entry) => entry.duplicate);
+        const base = names ? fillAdvent(t.wonItems, { d: day, n: data.amount, i: names }) : fillAdvent(t.won, { d: day, n: data.amount });
+        setMessage({ text: dupe ? `${base} ${t.dupe}` : base, error: false });
         notifyAccountChanged();
       } else if (res.status === 409 && data?.error === "already-open") {
         await load();
@@ -266,19 +339,25 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
               const isOpen = opened.has(day);
               const locked = day > state.today;
               const isToday = day === state.today && !isOpen;
-              const amount = adventReward(day);
+              const prize = adventPrize(day);
+              const amount = prize?.points ?? 0;
+              const shown = shownPrize(day);
+              const hasGift = shown.shop.length > 0;
+              const giftNames = shown.shop.map((item) => item.names[locale]).join(", ");
               const color = day === ADVENT_DOORS ? FINALE_COLOR : DOOR_COLORS[index % DOOR_COLORS.length];
               const glyph = SPRITES[GLYPH_CYCLE[index % GLYPH_CYCLE.length]];
+              const special = hasGift ? ` ${t.special}.` : "";
               const label = isOpen
-                ? `${fillAdvent(t.door, { d: day })}. ${fillAdvent(t.opened, { n: amount })}`
+                ? `${fillAdvent(t.door, { d: day })}. ${giftNames ? `${giftNames}. ` : ""}${fillAdvent(t.opened, { n: amount })}`
                 : locked
-                  ? `${fillAdvent(t.door, { d: day })}. ${fillAdvent(t.locked, { d: day })}`
-                  : `${fillAdvent(t.door, { d: day })}. ${t.ready}`;
+                  ? `${fillAdvent(t.door, { d: day })}. ${fillAdvent(t.locked, { d: day })}.${special}`
+                  : `${fillAdvent(t.door, { d: day })}. ${t.ready}.${special}`;
               const classes = [
                 "advent-door",
                 isOpen ? "is-open" : locked ? "is-locked" : "is-ready",
                 isToday ? "is-today" : "",
                 day === ADVENT_DOORS ? "is-finale" : "",
+                hasGift ? "has-gift" : "",
                 busy === day ? "is-busy" : "",
                 fresh === day ? "is-fresh" : "",
               ]
@@ -289,20 +368,21 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     className={classes}
-                    disabled={locked || isOpen}
+                    disabled={locked}
                     aria-label={label}
-                    title={locked ? fillAdvent(t.locked, { d: day }) : isOpen ? undefined : t.ready}
+                    title={locked ? `${fillAdvent(t.locked, { d: day })}${hasGift ? ` · ${t.special}` : ""}` : isOpen ? giftNames || undefined : t.ready}
                     onClick={() => void openDoor(day)}
                     style={{ "--face": color.face, "--shade": color.shade, "--ink": color.ink, "--ring": color.ring, "--i": index } as Vars}
                   >
-                    <span className="advent-room" aria-hidden="true">
+                    <span className="advent-room" aria-hidden="true" style={shown.banner && isOpen ? ({ background: shown.banner } as CSSProperties) : undefined}>
                       {isOpen && (
                         <>
-                          <PixelArt sprite={glyph} className="advent-prize" />
+                          <PrizeArt shown={shown} avatarId={account?.loggedIn ? account.avatar : "robot"} fallback={glyph} />
                           <b className="advent-amount">+{amount}</b>
                         </>
                       )}
                     </span>
+                    {hasGift && !isOpen && <PixelArt sprite={SPRITES.bow} className="advent-bow" />}
                     <span className="advent-leaf" aria-hidden="true">
                       <span className="advent-num">{day}</span>
                       {locked ? <PixelArt sprite={SPRITES.lock} className="advent-lock" /> : <i className="advent-knob" />}

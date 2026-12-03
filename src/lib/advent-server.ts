@@ -1,12 +1,13 @@
 import type { PrismaClient } from "@prisma/client";
-import { adventReward, adventSource, adventSourcePrefix, adventWindow, canOpenDoor, openedDays } from "@/lib/advent";
+import { adventPrize, adventSource, adventSourcePrefix, adventWindow, canOpenDoor, duplicateBonus, openedDays } from "@/lib/advent";
+import { getShopItem, unlockKey } from "@/lib/shop";
 
 export type AdventState =
   | { active: false }
   | { active: true; year: number; today: number; opened: number[] };
 
 export type AdventOpenResult =
-  | { ok: true; day: number; amount: number; points: number; opened: number[]; today: number }
+  | { ok: true; day: number; amount: number; items: { id: string; duplicate: boolean }[]; points: number; opened: number[]; today: number }
   | { ok: false; status: 400 | 404 | 409; error: "inactive" | "locked" | "unknown-user" | "already-open" };
 
 async function readOpened(db: Pick<PrismaClient, "xpEvent">, userId: string, year: number) {
@@ -28,7 +29,9 @@ export async function openAdventDoor(db: PrismaClient, userId: string, day: unkn
   const window = adventWindow(now);
   if (!window.active) return { ok: false, status: 409, error: "inactive" };
   if (!canOpenDoor(day, window.today)) return { ok: false, status: 400, error: "locked" };
-  const amount = adventReward(day);
+  const prize = adventPrize(day);
+  const items = (prize?.items ?? []).map((id) => getShopItem(id));
+  if (!prize || items.some((item) => !item)) throw new Error(`advent prize ${day} references an unknown shop item`);
   const source = adventSource(window.year, day);
 
   return db.$transaction(async (tx) => {
@@ -39,18 +42,35 @@ export async function openAdventDoor(db: PrismaClient, userId: string, day: unkn
     const already = await tx.xpEvent.findFirst({ where: { userId, source }, select: { id: true } });
     if (already) return { ok: false, status: 409, error: "already-open" } as const;
 
+    // Věc se odemkne jako při koupi; kdo ji už má, dostane místo ní část její ceny v bodech.
+    const granted: { id: string; duplicate: boolean }[] = [];
+    let amount = prize.points;
+    for (const item of items) {
+      if (!item) continue;
+      const key = unlockKey(item);
+      const had = await tx.unlock.findUnique({ where: { userId_key: { userId, key } }, select: { id: true } });
+      if (had) {
+        amount += duplicateBonus(item.price);
+      } else {
+        await tx.unlock.create({ data: { userId, key } });
+      }
+      granted.push({ id: item.id, duplicate: Boolean(had) });
+    }
+
     const updated = await tx.user.update({
       where: { id: userId },
       data: { points: { increment: amount } },
       select: { points: true },
     });
     await tx.pointTransaction.create({ data: { userId, amount, reason: `Adventní kalendář ${window.year}: okénko ${day}` } });
-    await tx.xpEvent.create({ data: { userId, amount, source } });
+    // XP jen za základní body, ať se úroveň nedá získat opakovanými duplikáty.
+    await tx.xpEvent.create({ data: { userId, amount: prize.points, source } });
 
     return {
       ok: true,
       day,
       amount,
+      items: granted,
       points: updated.points,
       opened: await readOpened(tx, userId, window.year),
       today: window.today,
