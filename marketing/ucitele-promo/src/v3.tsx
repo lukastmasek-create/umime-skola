@@ -3,7 +3,8 @@ import { AbsoluteFill, Audio, Img, Sequence, interpolate, Easing, staticFile } f
 import { C, heading, useCurrentFrame } from "./theme";
 import { Flash, Mask, Pop, Tag, smooth, clamp } from "./fx";
 import { DepthBg, Track } from "./depth";
-import { MathIcon, BookIcon, AtomIcon, FlaskIcon, HourglassIcon, GlobeIcon, FlowerIcon, NotesIcon, ScalesIcon, BubbleIcon } from "./icons";
+import { Cinema, Shock, Streak } from "./cine";
+import { HeroIcon, MathIcon, BookIcon, AtomIcon, FlaskIcon, HourglassIcon, GlobeIcon, FlowerIcon, NotesIcon, ScalesIcon, BubbleIcon } from "./icons";
 import { M3 } from "./timing3";
 
 export const V3_TOTAL = 600;
@@ -30,7 +31,41 @@ const LANG = [
 const E = { ...clamp, easing: Easing.inOut(Easing.cubic) };
 const SF = M3.subj, LF = M3.lang;
 
-export const Courses: React.FC = () => {
+const Climb: React.FC = () => {
+  const f = useCurrentFrame() + (M3.od - 6); // absolute frame (we live inside a Sequence)
+  const t0 = M3.od - 6, X0 = 90, W = 100, RISE = 82, BASE = 1580;
+  const pos = interpolate(f, [M3.od - 2, M3.maturita - 2], [0, 8], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const i = Math.min(8, Math.floor(pos)), fr = pos - i;
+  const hop = Math.abs(Math.sin(fr * Math.PI)) * 46 * (pos < 8 ? 1 : 0);
+  const stepTop = (k: number) => BASE - (k + 1) * RISE;
+  const x = X0 + (pos < 8 ? i + fr : 8) * W + 50;
+  const y = stepTop(Math.min(8, Math.round(pos < 8 ? i + Math.min(1, fr * 1.6) : 8))) + 4 - hop;
+  const win = interpolate(f, [M3.maturita, M3.maturita + 14], [0, 1], { ...clamp, easing: smooth });
+  const cols = ["#3a8dff", "#3fb0ff", "#2fd0c0", "#3ddc97", "#8be05a", "#ffd24d", "#ffb347", "#ff8a5c", "#ff5a7a"];
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: X0 + 8 * W + 50, top: stepTop(8), width: 0, height: 0, opacity: win }}>
+        <div style={{ position: "absolute", left: -900, top: -900, width: 1800, height: 1800, background: "repeating-conic-gradient(from 0deg, rgba(255,230,160,0.0) 0deg 9deg, rgba(255,230,160,0.35) 11deg 13deg, rgba(255,230,160,0) 15deg 22deg)", WebkitMaskImage: "radial-gradient(circle, #000 0%, transparent 65%)", maskImage: "radial-gradient(circle, #000 0%, transparent 65%)", transform: `rotate(${f * 0.8}deg)`, mixBlendMode: "screen" }} />
+      </div>
+      {cols.map((c, k) => {
+        const p = interpolate(f - t0 - k * 1.5, [0, 10], [0, 1], { ...clamp, easing: smooth });
+        return (
+          <div key={k} style={{ position: "absolute", left: X0 + k * W, top: stepTop(k) + (1 - p) * 120, width: W + 1, height: BASE - stepTop(k) + 400, opacity: p, background: `linear-gradient(180deg, ${c}, ${c}aa 40%, ${c}22)`, borderTop: "10px solid rgba(255,255,255,0.55)", borderRadius: "10px 10px 0 0", boxShadow: "0 -6px 30px rgba(0,0,0,0.25)" }}>
+            <div style={{ textAlign: "center", marginTop: 12, fontFamily: heading, fontWeight: 800, fontSize: 44, color: "#1b1740", opacity: 0.8 }}>{k + 1}</div>
+          </div>
+        );
+      })}
+      {/* flag on the summit */}
+      <div style={{ position: "absolute", left: X0 + 8 * W + 70, top: stepTop(8) - 190 * win, width: 8, height: 190 * win, background: "#e8e0ff", borderRadius: 4 }} />
+      <div style={{ position: "absolute", left: X0 + 8 * W + 78, top: stepTop(8) - 190 * win, width: 120 * win, height: 80, background: "#ff5a3c", clipPath: "polygon(0 0,100% 50%,0 100%)", transform: `skewY(${Math.sin(f / 4) * 6}deg)` }} />
+      <div style={{ position: "absolute", left: x, top: y, transform: "translate(-50%,-100%)", zIndex: 5 }}>
+        <HeroIcon phase={f / 2.2} cheer={win > 0.3 ? 1 : 0} size={250} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const CoursesInner: React.FC = () => {
   const f = useCurrentFrame();
   // subject carousel index (continuous: always gliding from word to word)
   const aS = interpolate(f, [SF[0] - 30, ...SF.map((x) => x - 3), M3.jazyky - 6, M3.jazyky + 16], [-1.3, ...SF.map((_, i) => i), 8, 9.6], E);
@@ -88,19 +123,21 @@ export const Courses: React.FC = () => {
         );
       })}
 
-      {/* grades */}
-      <Sequence from={M3.od - 4} durationInFrames={M3.ucime - M3.od + 2}><Pop dur={M3.ucime - M3.od + 2} inF={10} outF={10}>
-        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 44, flexDirection: "column" }}>
-          <Mask text="Od 1. třídy" size={124} color={C.yellow} delay={0} stagger={3} />
-          <div style={{ display: "flex", gap: 14 }}>
-            {Array.from({ length: 9 }).map((_, i) => {
-              const on = interpolate(f - (M3.od - 4), [3 + i * 3, 10 + i * 3], [0, 1], { ...clamp, easing: smooth });
-              return <div key={i} style={{ width: 84, height: 84, borderRadius: 26, display: "grid", placeItems: "center", fontFamily: heading, fontWeight: 800, fontSize: 48, color: on > 0.5 ? "#1b1740" : "#fff", background: `rgba(255,210,77,${0.12 + on * 0.88})`, border: `3px solid ${C.yellow}`, transform: `translateY(${(1 - on) * 36}px) scale(${0.8 + on * 0.2})`, opacity: 0.4 + 0.6 * on, boxShadow: on > 0.5 ? `0 12px 0 #b88a00, 0 0 30px ${C.yellow}77` : "none" }}>{i + 1}</div>;
-            })}
-          </div>
-          <Mask text="až po maturitu" size={112} color={C.coral} delay={M3.maturita - M3.od - 6} stagger={3} />
+      {/* grades: determination climb */}
+      <Sequence from={M3.od - 6} durationInFrames={M3.ucime - M3.od + 4}><Pop dur={M3.ucime - M3.od + 4} inF={8} outF={8}>
+        <AbsoluteFill>
+          <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 170, flexDirection: "column", gap: 0 }}>
+            <Mask text="Od 1. třídy" size={124} color={C.yellow} delay={0} stagger={3} />
+            <Mask text="až po maturitu" size={112} color={C.coral} delay={M3.maturita - M3.od - 2} stagger={3} />
+          </AbsoluteFill>
+          <Climb />
         </AbsoluteFill>
       </Pop></Sequence>
+      <Shock at={M3.vsechno - 1} y={820} color="#ffb08a" />
+      <Streak at={M3.vsechno - 1} y={820} color="#ffb08a" />
+      <Shock at={M3.maturita} x={90 + 8 * 100 + 50} y={850} color="#ffe9b0" max={1800} />
+      <Streak at={M3.maturita} y={850} color="#ffe9b0" />
+      <Streak at={M3.objev - 2} y={900} color="#8fd0ff" />
 
       {/* outro */}
       <Sequence from={M3.ucime - 8} durationInFrames={V3_TOTAL - M3.ucime + 8}>
@@ -120,3 +157,7 @@ export const Courses: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const Courses: React.FC = () => (
+  <Cinema total={V3_TOTAL} impacts={[M3.vsechno - 1, M3.maturita, M3.objev - 2]}><CoursesInner /></Cinema>
+);

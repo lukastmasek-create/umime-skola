@@ -168,3 +168,23 @@ export const BrowserIcon: React.FC<{ size?: number; grow: number }> = ({ size = 
     </svg>
   );
 };
+
+/* ---------- little hero with backpack (flat 2D) ---------- */
+export const HeroIcon: React.FC<{ phase: number; cheer: number; size?: number }> = ({ phase, cheer, size = 240 }) => {
+  const sw = Math.sin(phase) * 26 * (1 - cheer);
+  const arm = (side: number) => (cheer > 0.5 ? (side > 0 ? -150 : 150) : -sw * side * 1.1);
+  return (
+    <svg width={size * 0.6} height={size} viewBox="0 0 120 200" style={{ overflow: "visible", filter: "drop-shadow(0 16px 14px rgba(0,0,0,0.45))" }}>
+      <rect x={16} y={62} width={34} height={64} rx={14} fill="#2461c4" />
+      <g transform={`rotate(${sw} 50 128)`}><rect x={42} y={124} width={18} height={62} rx={9} fill="#2b2a78" /><rect x={38} y={178} width={30} height={14} rx={7} fill="#fff" /></g>
+      <g transform={`rotate(${-sw} 70 128)`}><rect x={62} y={124} width={18} height={62} rx={9} fill="#3a3aa8" /><rect x={58} y={178} width={30} height={14} rx={7} fill="#fff" /></g>
+      <rect x={34} y={64} width={54} height={70} rx={22} fill="#ff7a5c" /><rect x={34} y={64} width={54} height={22} rx={11} fill="#ff9c7a" />
+      <g transform={`rotate(${arm(1)} 82 78)`}><rect x={78} y={72} width={14} height={50} rx={7} fill="#ff7a5c" /><circle cx={85} cy={124} r={8} fill="#ffd0a6" /></g>
+      <g transform={`rotate(${arm(-1)} 40 78)`}><rect x={30} y={72} width={14} height={50} rx={7} fill="#ff6a48" /><circle cx={37} cy={124} r={8} fill="#ffd0a6" /></g>
+      <circle cx={62} cy={40} r={27} fill="#ffd0a6" />
+      <path d="M34 38 Q36 8 64 10 Q92 12 90 40 Q76 24 60 28 Q44 26 34 38Z" fill="#3b2a24" />
+      <circle cx={72} cy={44} r={3.6} fill="#2b1d1d" /><circle cx={54} cy={44} r={3.6} fill="#2b1d1d" />
+      <path d={cheer > 0.5 ? "M54 54 Q63 64 72 54" : "M56 55 Q63 59 70 55"} stroke="#b0523b" strokeWidth={3.5} fill="none" strokeLinecap="round" />
+    </svg>
+  );
+};

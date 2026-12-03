@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Img, Sequence, interpolate, Easing, staticFile } f
 import { C, heading, useCurrentFrame } from "./theme";
 import { Flash, Mask, Pop, Tag, Small, smooth, clamp } from "./fx";
 import { DepthBg } from "./depth";
+import { Cinema, Shock, Streak } from "./cine";
 import { CoinIcon, GiftIcon, BrowserIcon } from "./icons";
 import { M4 } from "./timing4";
 
@@ -26,7 +27,7 @@ const Orbit: React.FC<{ cx: number; cy: number; rx: number; ry: number; n: numbe
   </>
 );
 
-export const Price: React.FC = () => {
+const PriceInner: React.FC = () => {
   const f = useCurrentFrame();
   const camX = interpolate(f, [0, M4.vetsina - 8, M4.vetsina + 18, M4.kdo - 14, M4.kdo + 10, M4.mnohem - 14, M4.mnohem + 10, M4.kazdou - 14, M4.kazdou + 12, V4_TOTAL], [0, 0, 1, 1, 2, 2, 3, 3, 4, 4], E);
   const wx = -camX * W;
@@ -73,6 +74,13 @@ export const Price: React.FC = () => {
         <At x={sx(3) - 205} y={1530} op={bars}><Tag text="Jiné weby" color="#b3b2d6" size={44} /></At>
         <At x={sx(3) + 205} y={1530} op={bars}><Tag text="Učíme se hrou" color={C.green} size={44} /></At>
 
+        {/* 4: growth line behind the site */}
+        <svg style={{ position: "absolute", left: sx(4) - 540, top: 0, overflow: "visible" }} width={W} height={1920}>
+          {(() => { const d = "M 110 1560 L 330 1430 L 470 1480 L 660 1250 L 800 1300 L 960 760"; const k = interpolate(f, [M4.kazdou + 40, M4.kazdou + 96], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+            return (<><path d={d} fill="none" stroke="#3ddc97" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} style={{ filter: "drop-shadow(0 0 18px #3ddc97)" }} />
+              {k > 0.97 && <polygon points="960,700 915,790 1005,790" fill="#3ddc97" style={{ filter: "drop-shadow(0 0 18px #3ddc97)" }} />}</>); })()}
+        </svg>
+
         {/* 4: site + flying coins */}
         <At x={sx(4)} y={1040} s={0.78 + 0.3 * grow}><BrowserIcon size={760} grow={grow} /></At>
         {Array.from({ length: 12 }).map((_, i) => {
@@ -83,6 +91,12 @@ export const Price: React.FC = () => {
         })}
       </AbsoluteFill>
 
+      <Shock at={5} y={900} color="#ffd24d" />
+      <Streak at={5} y={900} color="#ffd24d" />
+      <Shock at={M4.vetsina + 14} y={900} color="#7dffc4" max={1400} />
+      <Streak at={M4.kazdou + 70} y={1040} color="#ffe9b0" />
+      <Shock at={M4.kazdou + 70} y={1040} color="#ffe9b0" max={1700} />
+      <Streak at={M4.objev - 2} y={900} color="#8fd0ff" />
       {/* hook */}
       <Sequence from={0} durationInFrames={M4.vetsina + 6}><Pop dur={M4.vetsina + 6} outF={10} inF={10}>
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 240, flexDirection: "column", gap: 8 }}>
@@ -160,3 +174,7 @@ export const Price: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const Price: React.FC = () => (
+  <Cinema total={V4_TOTAL} impacts={[5, M4.vetsina + 14, M4.kazdou + 70, M4.objev - 2]}><PriceInner /></Cinema>
+);

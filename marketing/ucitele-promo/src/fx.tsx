@@ -24,7 +24,7 @@ export const Mask: React.FC<{ text: string; size?: number; color?: string; delay
         const p = interpolate(f - delay - i * stagger, [0, 24], [0, 1], { ...clamp, easing: smooth });
         return (
           <span key={i} style={{ display: "inline-block", overflow: "hidden", padding: `${size * 0.08}px ${size * 0.04}px ${size * 0.16}px`, margin: `${-size * 0.08}px ${-size * 0.04}px ${-size * 0.16}px` }}>
-            <span style={{ display: "inline-block", transform: `translateY(${(1 - p) * 125}%) rotate(${(1 - p) * 7}deg)`, transformOrigin: "0% 100%", textShadow: glow ? `0 0 26px ${color}88, 0 0 80px ${color}44, 0 6px 0 rgba(0,0,0,0.22)` : "0 6px 0 rgba(0,0,0,0.22)" }}>{w}</span>
+            <span style={{ display: "inline-block", transform: `translateY(${(1 - p) * 125}%) rotate(${(1 - p) * 7}deg)`, transformOrigin: "0% 100%", textShadow: glow ? `-3px 0 0 rgba(255,40,100,0.5), 3px 0 0 rgba(0,200,255,0.5), 0 0 26px ${color}88, 0 0 80px ${color}44, 0 6px 0 rgba(0,0,0,0.22)` : "0 6px 0 rgba(0,0,0,0.22)" }}>{w}</span>
           </span>
         );
       })}
