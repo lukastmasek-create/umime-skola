@@ -2,13 +2,15 @@
 
 Rojo project that syncs source files into Roblox Studio.
 
+Rojo owns every folder it maps, and it removes anything else inside them. The mapped folders use `UmeSkola*` names so they never overlap with an existing game's `Shared`, `Server` or `Client` folders.
+
 ## Layout
 
 | Folder | Maps to |
 | --- | --- |
-| `src/server` | `ServerScriptService.Server` |
-| `src/shared` | `ReplicatedStorage.Shared` |
-| `src/client` | `StarterPlayer.StarterPlayerScripts.Client` |
+| `src/server` | `ServerScriptService.UmeSkolaServer` |
+| `src/shared` | `ReplicatedStorage.UmeSkolaShared` |
+| `src/client` | `StarterPlayer.StarterPlayerScripts.UmeSkolaClient` |
 
 ## Setup
 

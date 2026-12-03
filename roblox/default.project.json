@@ -5,14 +5,14 @@
 
 		"ServerScriptService": {
 			"$className": "ServerScriptService",
-			"Server": {
+			"UmeSkolaServer": {
 				"$path": "src/server"
 			}
 		},
 
 		"ReplicatedStorage": {
 			"$className": "ReplicatedStorage",
-			"Shared": {
+			"UmeSkolaShared": {
 				"$path": "src/shared"
 			}
 		},
@@ -21,7 +21,7 @@
 			"$className": "StarterPlayer",
 			"StarterPlayerScripts": {
 				"$className": "StarterPlayerScripts",
-				"Client": {
+				"UmeSkolaClient": {
 					"$path": "src/client"
 				}
 			}
