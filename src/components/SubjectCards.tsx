@@ -20,6 +20,7 @@ type Props = {
   allHref: string;
   allLabel: string;
   allActive: boolean;
+  selectedSlug?: string;
   items: SubjectCardItem[];
 };
 
@@ -42,22 +43,19 @@ const BURST = Array.from({ length: 10 }, (_, i) => {
 const TILT_X = 9;
 const TILT_Y = 12;
 
-export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, items }: Props) {
+export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selectedSlug, items }: Props) {
   const root = useRef<HTMLElement>(null);
   const [account] = useAccount();
   const [progress, setProgress] = useState<Record<string, SubjectSummary> | null>(null);
-  const [host, setHost] = useState<HTMLElement | null>(null);
-  const [shown, setShown] = useState<string | null>(null);
-  const [previewing, setPreviewing] = useState(false);
+  const [preview, setPreview] = useState<{ host: HTMLElement; selected: string; slug: string; visible: boolean } | null>(null);
   const [bursts, setBursts] = useState<{ id: number; slug: string }[]>([]);
   const frame = useRef(0);
   const timers = useRef(new Set<number>());
   const nextBurst = useRef(0);
 
-  useEffect(() => {
-    const backdrop = root.current?.closest(".sb-page")?.querySelector<HTMLElement>(".sb-bg") ?? null;
-    setHost(backdrop);
-  }, []);
+  const currentPreview = preview?.selected === selectedSlug ? preview : null;
+  // Clear a preview from another selection before rendering a new backdrop.
+  if (preview && !currentPreview) setPreview(null);
 
   useEffect(() => {
     if (!account?.loggedIn) return;
@@ -117,11 +115,12 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, items }:
   };
 
   const startPreview = (item: SubjectCardItem) => {
-    if (!host || item.active) return;
-    setShown(item.slug);
-    setPreviewing(true);
+    if (!selectedSlug || item.active) return;
+    // Filter links can replace the server-rendered backdrop without remounting these cards.
+    const host = root.current?.closest(".sb-page")?.querySelector<HTMLElement>(".sb-bg");
+    if (host) setPreview({ host, selected: selectedSlug, slug: item.slug, visible: true });
   };
-  const stopPreview = () => setPreviewing(false);
+  const stopPreview = () => setPreview((current) => current?.visible ? { ...current, visible: false } : current);
 
   return (
     <nav ref={root} aria-label={ariaLabel} className="sc-nav">
@@ -177,10 +176,10 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, items }:
           );
         })}
       </ul>
-      {host && shown && createPortal(
+      {currentPreview && createPortal(
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="sb-preview" data-on={previewing ? "" : undefined} src={`${WORLD_DIR}/${shown}-bg-v1.webp`} width={1536} height={1024} alt="" aria-hidden decoding="async" />,
-        host,
+        <img className="sb-preview" data-on={currentPreview.visible ? "" : undefined} src={`${WORLD_DIR}/${currentPreview.slug}-bg-v1.webp`} width={1536} height={1024} alt="" aria-hidden decoding="async" />,
+        currentPreview.host,
       )}
     </nav>
   );

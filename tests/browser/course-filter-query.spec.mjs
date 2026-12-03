@@ -71,7 +71,9 @@ test.describe("without JavaScript", () => {
     expect(new URL(page.url()).hash).toBe("#vyber-kurzu");
     await expect(field).toHaveValue(term);
     await expect(page.locator('.catalog-grade-list a[aria-current="page"]')).toHaveAttribute("href", /trida=3/);
-    await expect(page.locator('.catalog-subject-list a[aria-current="page"]')).toHaveAttribute("href", /predmet=matematika/);
+    const subject = page.locator('.sc-nav a.sc-card[href*="predmet=matematika"]');
+    await expect(subject).toHaveAttribute("aria-current", "page");
+    await expect(subject).toHaveAttribute("href", /predmet=matematika/);
   });
 });
 

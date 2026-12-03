@@ -176,6 +176,7 @@ export default async function CategoryPage({
         allHref={filterHref(undefined, selectedGrade)}
         allLabel={subjectText.all}
         allActive={!selectedSubject}
+        selectedSlug={selectedSubject?.slug}
         items={SUBJECTS.filter((subject) => (counts.get(subject.value) ?? 0) > 0).map((subject) => ({
           slug: subject.slug,
           label: subjectText.labels[subject.value],
