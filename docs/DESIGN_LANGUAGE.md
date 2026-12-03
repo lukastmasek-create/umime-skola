@@ -24,6 +24,10 @@ The site combines a dark navy arcade/forest world with warm illustrated statione
 - Courses: taxonomy and localized dictionaries drive subject colors and Icon illustrations. Preserve readable controls and search rather than copying decorative promo layouts into learning exercises.
 - Shop: category-style cards already reuse yellow, coral and blue accents, illustrations and slight tilts. Reuse the existing visual family.
 
+## Advent calendar (2026-12-03)
+
+`AdventCalendar.tsx` and `src/app/[locale]/home-advent.css` render a logged-in-only section on the homepage between "Keep learning" and the daily quiz card. It shows from 1 to 26 December (Prague time) and renders nothing otherwise. Reuse the stepped `.home-main-frame` with a red-gold-green edge, a navy-to-pine fill, a pine garland with twinkling bulbs, pixel snowfall and a snow drift along the bottom edge. 24 doors in five rotating colours (the 24th is gold) swing open around the left edge onto a warm lit room with a pixel-art prize and the point amount. Today's door pulses and wobbles, earlier unopened doors carry a gold spark and can be opened late, future doors are dimmed with a lock. Pixel sprites are drawn as crisp SVG from character grids in the component. Respect `prefers-reduced-motion` and `data-motion="off"`. Rewards live in `src/lib/advent.ts` (`ADVENT_REWARDS`); an opened door is the `XpEvent` with source `advent:<year>:<day>`, so there is no table.
+
 ## Homepage game lobby
 
 `HomeLobby.tsx` and `home-lobby-fantasy.css` own this section. Keep the cards separate from historical `.lobby-card` styles: the old broad card selectors caused text, controls and countdown overlaps. The new `.fantasy-*` classes are scoped to the lobby.
