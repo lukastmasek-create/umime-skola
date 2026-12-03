@@ -2,6 +2,7 @@
 
 import { useRef, type CSSProperties, type MouseEvent } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import styles from "./FaqItem.module.css";
 
 // Položka FAQ: nativní <details> (funguje i bez JS, čtečky ji znají), jen s plynulou animací výšky.
 // Při kliknutí se výška animuje přes Web Animations API, odpověď se zároveň prolne a značka/šipka se otočí.
@@ -92,7 +93,7 @@ export function FaqItem({
   const isHome = variant === "home";
 
   return (
-    <details ref={el} className={isHome ? "home-faq-item" : "faq-item"} style={style}>
+    <details ref={el} className={`${isHome ? "home-faq-item" : "faq-item"} ${styles.disclosure}`} style={style}>
       <summary onClick={onClick}>
         <span>{q}</span>
         {isHome ? (
