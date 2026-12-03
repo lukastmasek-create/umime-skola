@@ -8,6 +8,7 @@ import "@/components/home-forest-world.css";
 import "./home-hero-entry.css";
 import "./home-unified.css";
 import "./home-playful-motion.css";
+import "./home-depth.css";
 import { LazyHomeLobby } from "@/components/HomeLazy";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { HeroTitle } from "@/components/HeroTitle";

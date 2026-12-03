@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Gamepad2, Flame, Users } from "lucide-react";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
+import { tiltLeave, tiltMove } from "./cardTilt";
 
 type TabKey = "play" | "challenge" | "together";
 type Destination = { key: string; path: string; tone: string };
@@ -81,6 +82,8 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           className={`home-destination home-main-frame${compact ? " home-destination--compact" : ""}`}
           data-tone={item.tone}
           data-motion-card
+          onPointerMove={tiltMove}
+          onPointerLeave={tiltLeave}
           aria-labelledby={titleId}
           aria-describedby={descriptionId}
         >

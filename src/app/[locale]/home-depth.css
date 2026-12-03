@@ -1,0 +1,109 @@
+/* Homepage card depth (2026-12-03): layered shadows, art vignette, pointer tilt with parallax art,
+   idle art drift, glints, tone glow and a rising entrance. Imported last, after home-unified.css.
+   Every moving part sits inside the no-preference block, so both motion preferences keep static depth only. */
+
+/* Static depth: darker art edges, tone-colored glow under the hard shadow, tone underline track. */
+.home-px .home-destination-art::after {
+  background:
+    radial-gradient(130% 95% at 50% 0%, #0000 52%, #050d1cb3 100%),
+    repeating-linear-gradient(0deg, #0000 0 3px, #0000002e 3px 4px);
+}
+.home-px .home-game-grid > li:has(> [data-tone="mint"]) { --glow: #7ee0b0; }
+.home-px .home-game-grid > li:has(> [data-tone="sky"]) { --glow: #8fd0ff; }
+.home-px .home-game-grid > li:has(> [data-tone="coral"]) { --glow: #ff8a6b; }
+.home-px .home-game-grid > li:has(> [data-tone="violet"]) { --glow: #a98bff; }
+.home-px .home-game-grid > li:has(> [data-tone="gold"]) { --glow: #ffc933; }
+.home-px .home-destination-title {
+  align-self: flex-start;
+  padding-bottom: 4px;
+  background: linear-gradient(var(--tone), var(--tone)) 0 100% / 0 3px no-repeat;
+}
+.home-px .home-destination-action::after { transition: translate .16s steps(3, end); }
+
+@media (hover: hover) and (pointer: fine) {
+  .home-px .home-game-grid > li:hover {
+    filter: drop-shadow(0 14px 0 #050d1c) drop-shadow(0 22px 16px #050d1cc0) drop-shadow(0 0 22px color-mix(in srgb, var(--glow, #ffc933) 45%, transparent));
+  }
+  .home-px .home-destination:hover .home-destination-title { background-size: 100% 3px; }
+  .home-px .home-destination:hover .home-destination-action::after { translate: 4px 0; }
+}
+.home-px .home-destination:focus-visible .home-destination-title { background-size: 100% 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Tilt: the list item owns the perspective, the card rotates, the art slides against the tilt. */
+  :root:not([data-motion="off"]) .home-px .home-game-grid > li { perspective: 900px; }
+  :root:not([data-motion="off"]) .space-page.home-px .home-destination.home-main-frame {
+    transform: rotateX(calc(var(--rx, 0deg) * .75)) rotateY(calc(var(--ry, 0deg) * .75));
+    transition: translate .16s steps(4, end), transform .24s cubic-bezier(.2, .8, .2, 1);
+  }
+  :root:not([data-motion="off"]) .home-px .home-destination-art img {
+    translate: calc(var(--px, 0) * -7px) calc(var(--py, 0) * -5px);
+    transition: transform .3s ease-out, filter .22s ease-out, translate .24s cubic-bezier(.2, .8, .2, 1);
+  }
+  :root:not([data-motion="off"]) .home-px .home-destination-title { transition: background-size .32s steps(8, end); }
+
+  /* Idle life: slow art drift and an occasional glint, offset per card so the row never moves in unison. */
+  :root:not([data-motion="off"]) .home-px .home-destination-art img {
+    animation: home-art-drift 13s ease-in-out var(--art-delay, 0s) infinite alternate;
+  }
+  :root:not([data-motion="off"]) .home-px .home-destination-art::before {
+    animation: home-art-glint 9s steps(10, end) var(--art-delay, 0s) infinite;
+  }
+  .home-px .home-game-grid > li:nth-child(2) { --art-delay: -3s; }
+  .home-px .home-game-grid > li:nth-child(3) { --art-delay: -6s; }
+  .home-px .home-game-grid > li:nth-child(4) { --art-delay: -9s; }
+  .home-px .home-game-shortcuts > li:nth-child(odd) { --art-delay: -4.5s; }
+
+  /* Entrance: the card rises out of depth instead of sliding in flat. */
+  :root:not([data-motion="off"]) .home-px [role="tabpanel"] > .home-game-grid > li:not(:focus-within) { animation: none; }
+  :root:not([data-motion="off"]) .home-px [role="tabpanel"] > .home-game-grid > li:not(:focus-within) .home-destination {
+    animation: home-depth-arrive 520ms var(--motion-ease) var(--game-delay, 0ms) backwards;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .home-px .home-destination:hover .home-destination-art::before {
+      animation: home-art-glint-hover .55s steps(8, end) both;
+    }
+    :root:not([data-motion="off"]) .home-px .home-destination:hover .home-destination-art img { animation-play-state: paused; }
+  }
+
+  /* Dashboard entry icon and arrow. */
+  :root:not([data-motion="off"]) .space-page.home-px .home-dashboard-entry-icon { animation: home-icon-bob 3.6s ease-in-out infinite; }
+  :root:not([data-motion="off"]) .space-page.home-px .home-dashboard-entry-link::after { animation: home-arrow-nudge 2.4s steps(4, end) 1.2s infinite; }
+
+  /* Shortcut row rises as it scrolls into view where scroll-driven animations exist. */
+  @supports (animation-timeline: view()) {
+    :root:not([data-motion="off"]) .home-px .home-game-shortcuts > li .home-destination {
+      animation: home-depth-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes home-depth-arrive {
+  from { opacity: .7; transform: translateY(26px) rotateX(14deg) scale(.95); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes home-art-drift {
+  from { scale: 1; }
+  to { scale: 1.06; }
+}
+/* Resting position is off to the left; the glint crosses once per cycle. */
+@keyframes home-art-glint {
+  0%, 78% { translate: -120% 0; }
+  92%, 100% { translate: 120% 0; }
+}
+@keyframes home-art-glint-hover {
+  from { translate: -120% 0; }
+  to { translate: 120% 0; }
+}
+@keyframes home-icon-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+@keyframes home-arrow-nudge {
+  0%, 60%, 100% { translate: 0 0; }
+  80% { translate: 3px 0; }
+}
