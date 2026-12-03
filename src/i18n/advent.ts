@@ -44,6 +44,18 @@ const TEXT = {
     "Частина нагород у тебе вже була, тож додано бонусні бали.", "すでに持っていたものは、代わりにボーナスポイントになりました。",
     "Ya tenías parte del premio, así que recibes puntos extra.", "Tu avais déjà une partie du cadeau, alors voici des points bonus.",
   ),
+  drag: tr8(
+    "Klepni na něj, nebo dvířka přetáhni do strany.", "Tap it, or drag the door aside.", "Tippe darauf oder ziehe das Türchen zur Seite.",
+    "Нажми на него или потяни дверцу в сторону.", "Натисни на нього або потягни дверцята вбік.", "タップするか、扉を横へドラッグしてください。",
+    "Tócala o arrastra la puerta hacia un lado.", "Touche-la ou fais glisser la porte sur le côté.",
+  ),
+  lights: tr8("Rozsvítit světýlka", "Light up the lights", "Lichter anschalten", "Зажечь гирлянду", "Засвітити гірлянду", "ライトをつける", "Encender las luces", "Allumer les guirlandes"),
+  snow: tr8("Zatřást sněhem", "Shake the snow", "Schnee schütteln", "Встряхнуть снег", "Струсити сніг", "雪をふらせる", "Sacudir la nieve", "Secouer la neige"),
+  giftTitle: tr8("Dárek z okénka {d}", "Gift from door {d}", "Geschenk aus Türchen {d}", "Подарок из окошка {d}", "Подарунок із віконця {d}", "{d}日目のプレゼント", "Regalo de la ventana {d}", "Cadeau de la case {d}"),
+  wear: tr8("Nasadit: {i}", "Wear: {i}", "Tragen: {i}", "Надеть: {i}", "Одягнути: {i}", "つける：{i}", "Usar: {i}", "Porter : {i}"),
+  worn: tr8("Nasazeno: {i}", "Worn: {i}", "Getragen: {i}", "Надето: {i}", "Одягнено: {i}", "つけました：{i}", "Puesto: {i}", "Porté : {i}"),
+  wearFailed: tr8("Nasazení se nepovedlo.", "Could not wear it.", "Das Anlegen hat nicht geklappt.", "Не удалось надеть.", "Не вдалося одягнути.", "つけられませんでした。", "No se pudo usar.", "Impossible de le porter."),
+  close: tr8("Zavřít", "Close", "Schließen", "Закрыть", "Закрити", "閉じる", "Cerrar", "Fermer"),
   today: tr8(
     "Dnes na tebe čeká okénko {d}.", "Door {d} is waiting for you today.", "Heute wartet Türchen {d} auf dich.", "Сегодня тебя ждёт окошко {d}.",
     "Сьогодні на тебе чекає віконце {d}.", "今日は{d}日目の扉が待っています。", "Hoy te espera la ventana {d}.", "Aujourd'hui, la case {d} t'attend.",
