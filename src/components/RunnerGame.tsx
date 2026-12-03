@@ -1996,35 +1996,36 @@ export function RunnerGame({
           <div ref={mountRef} className="absolute inset-0" />
           <style>{`@keyframes rn-pop{0%{transform:translateY(-34px) scale(.8);opacity:0}60%{transform:translateY(5px) scale(1.04);opacity:1}100%{transform:none;opacity:1}}.rn-pop{animation:rn-pop .45s ease-out}`}</style>
 
-          {phase === "run" && rowsDone < plan.rows.length && (
-            <div
-              key={rowsDone}
-              className="rn-pop pointer-events-none absolute inset-x-3 top-3 z-10 mx-auto max-w-xl rounded-3xl border-4 border-white bg-[#3248f0] px-5 py-3 text-center text-lg font-extrabold leading-snug text-white shadow-[0_6px_0_#1d2a9e] sm:text-2xl"
-            >
-              <span className="mr-2 inline-block rounded-full bg-[#ffc933] px-2.5 text-base text-[#2a1a6b]">
-                {rowsDone + 1}/{plan.rows.length}
-              </span>
-              {plan.rows[rowsDone].prompt}
-            </div>
-          )}
-
-          {feedback && (
-            <div
-              key={feedback.id}
-              role="status"
-              aria-live="polite"
-              className={`pointer-events-none absolute left-1/2 top-[6.5rem] z-10 -translate-x-1/2 sm:top-28 rounded-2xl px-4 py-2 text-center text-lg font-extrabold text-white shadow-lg ${
-                feedback.good ? "bg-[var(--accent-green)]" : "bg-[var(--danger-fill)]"
-              }`}
-            >
-              {feedback.text}
-              {feedback.sub && <span className="block text-sm font-semibold">{feedback.sub}</span>}
-            </div>
-          )}
+          <div className="pointer-events-none absolute inset-x-3 top-3 z-10 mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
+            {phase === "run" && rowsDone < plan.rows.length && (
+              <p
+                key={rowsDone}
+                className="rn-pop w-full rounded-3xl border-2 border-[#8499ff] bg-[#1d2a78] px-3 py-2 text-lg font-extrabold leading-snug text-white shadow-[0_4px_0_#111c54] sm:px-5 sm:py-3 sm:text-2xl"
+              >
+                <span className="mr-2 inline-block rounded-full bg-[#ffc933] px-2.5 text-base text-[#2a1a6b]">
+                  {rowsDone + 1}/{plan.rows.length}
+                </span>
+                {plan.rows[rowsDone].prompt}
+              </p>
+            )}
+            {feedback && (
+              <p
+                key={feedback.id}
+                role="status"
+                aria-live="polite"
+                className={`max-w-full rounded-2xl px-4 py-2 text-lg font-extrabold shadow-lg ${
+                  feedback.good ? "bg-[#7ee0b0] text-[#12293b]" : "bg-[var(--danger-fill)] text-white"
+                }`}
+              >
+                {feedback.text}
+                {feedback.sub && <span className="block text-sm font-semibold">{feedback.sub}</span>}
+              </p>
+            )}
+          </div>
 
           {phase === "ready" && (
-            <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-3 rounded-t-3xl bg-white/95 p-5 text-center text-[#16132b] shadow-xl">
-              <p className="max-w-md text-sm text-[#4f4a66]">{t.controls}</p>
+            <div className="paper-ink absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col items-center gap-3 overflow-y-auto rounded-t-3xl p-4 text-center shadow-xl sm:p-5">
+              <p className="max-w-md text-sm text-[var(--muted)]">{t.controls}</p>
               {best && (
                 <p className="text-xs font-semibold text-[#5f5978]">
                   {t.best}: {"⭐".repeat(best.stars)} · {best.score}
@@ -2033,7 +2034,7 @@ export function RunnerGame({
               <button
                 type="button"
                 onClick={() => api.current?.start()}
-                className="arena-btn"
+                className="arena-btn shrink-0"
               >
                 {t.start}
               </button>
@@ -2041,7 +2042,7 @@ export function RunnerGame({
           )}
 
           {phase === "boss" && (
-            <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 rounded-t-3xl bg-white/95 p-4 text-[#16132b] shadow-xl sm:p-5">
+            <div className="paper-ink absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col gap-3 overflow-y-auto rounded-t-3xl p-4 shadow-xl sm:p-5">
               <p className="text-xs font-bold uppercase tracking-wide text-[#2336d1]">{t.bossFight}</p>
               <p className="text-base font-bold sm:text-lg">{bossQ.prompt}</p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -2113,7 +2114,7 @@ export function RunnerGame({
             </div>
           )}
         </div>
-        <p className="mt-3 text-center text-xs text-[#c9c3e0]">{t.controls}</p>
+        <p className="mt-3 text-center text-sm text-[var(--muted)]">{t.controls}</p>
       </div>
     </GameFrame>
     </div>

@@ -50,15 +50,15 @@ export function HostView({
 
   const header = (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-      <div className="min-w-0">
-        <h1 className="truncate text-xl font-bold sm:text-2xl" style={{ fontFamily: "var(--font-heading)" }}>
+      <div className="min-w-0 flex-[1_1_14rem]">
+        <h1 className="text-xl font-bold sm:text-2xl" style={{ fontFamily: "var(--font-heading)" }}>
           {view.title}
         </h1>
         <p className="text-sm text-[var(--muted)]">
           {modeName} · {t.lobby.players}: {view.counts.players}
         </p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="pill bg-[var(--surface)] px-3 py-1 font-mono text-sm">{view.pin}</span>
         {view.status !== "ENDED" && view.status !== "LOBBY" && (
           <button type="button" onClick={() => control("end")} disabled={busy} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
@@ -181,12 +181,12 @@ export function HostView({
     return (
       <div className="flex flex-col gap-4">
         {header}
-        <div className="card flex flex-col gap-4 p-5">
-          <div className="flex items-center justify-between text-sm font-semibold text-[var(--muted)]">
+        <div className="card refresh-game-question flex flex-col gap-4 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[var(--muted)]">
             <span>{fmt(t.play.questionOf, { n: q.index + 1, total: view.total })}</span>
             <span>{fmt(t.play.answered, { n: view.counts.answered, total: view.counts.players })}</span>
           </div>
-          <h2 className="text-2xl font-bold leading-snug sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
+          <h2 className="refresh-game-prompt text-xl font-bold sm:text-2xl">
             {q.prompt}
           </h2>
           {!reveal && q.startedAt !== null && q.seconds !== null && <Countdown startedAt={q.startedAt} seconds={q.seconds} now={serverNow} />}

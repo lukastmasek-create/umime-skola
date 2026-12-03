@@ -168,7 +168,7 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
                       className="live-item flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--ac)_18%,transparent)]"
                       style={{ animationDelay: `${Math.min(i, 14) * 0.03}s`, background: on ? "color-mix(in srgb, var(--ac) 35%, transparent)" : undefined }}
                     >
-                      <span className="truncate">{c.title}</span>
+                      <span className="min-w-0 wrap-anywhere">{c.title}</span>
                       {c.grade ? <span className="shrink-0 text-xs opacity-70">{c.grade}.</span> : null}
                     </button>
                   );

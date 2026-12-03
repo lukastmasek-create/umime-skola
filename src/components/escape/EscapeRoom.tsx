@@ -341,10 +341,10 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
 
   if (phase === "mode") {
     return (
-      <div className="card grid gap-6 p-6 md:grid-cols-[1fr_minmax(0,22rem)]">
+      <div className="card grid gap-6 p-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div className="flex flex-col gap-4">
           <p className="max-w-2xl text-[var(--muted)]">{escape.rooms[0].intro}</p>
-          <div className="flex items-center gap-3 text-sm font-semibold text-[var(--muted)]">
+          <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-[var(--muted)]">
             {stepper}
             <span>{fill(getEscapeText(locale).list.roomsCount, { n: escape.rooms.length })}</span>
           </div>
@@ -490,7 +490,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   return (
     <div className="flex flex-col gap-4">
       <div className="card flex flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {stepper}
           <div className="leading-tight">
             <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{progressLabel(stage + 1)}</p>
@@ -526,7 +526,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         </button>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="flex flex-col gap-3">
           <div className="card overflow-hidden p-0">
             {room.theme ? (
@@ -576,7 +576,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
                         onClick={() => handleInventory(id)}
                         title={item.description}
                         aria-pressed={isSelected}
-                        className={`flex w-full items-center gap-3 rounded-lg border-2 px-3 py-2 text-left text-sm font-semibold ${
+                        className={`flex w-full flex-wrap items-center gap-3 rounded-lg border-2 px-3 py-2 text-left text-sm font-semibold ${
                           isSelected
                             ? "border-[var(--brand-500)] bg-[var(--brand-50)]"
                             : "border-[var(--edge)] bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
@@ -589,7 +589,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
                         ) : (
                           <span className="grid h-9 w-9 shrink-0 place-items-center text-xl">{item.symbol}</span>
                         )}
-                        <span className="flex-1">{item.name}</span>
+                        <span className="min-w-0 flex-[1_1_6rem] wrap-anywhere">{item.name}</span>
                         {isSelected && <span className="text-xs text-[var(--brand-600)]">{ui.selected}</span>}
                       </button>
                     </li>

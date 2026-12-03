@@ -7,10 +7,10 @@ import type { LiveMode, PlayerRow } from "@/lib/live/types";
 
 // Čtyři barvy a tvary možností jako v kvízech: poznají se i bez barev.
 export const OPTION_STYLES = [
-  { bg: "#ff5a3c", fg: "#ffffff", shape: "▲" },
+  { bg: "#ff5a3c", fg: "#16132b", shape: "▲" },
   { bg: "#29a3ff", fg: "#10213a", shape: "◆" },
   { bg: "#ffc933", fg: "#16132b", shape: "●" },
-  { bg: "#17a864", fg: "#ffffff", shape: "■" },
+  { bg: "#17a864", fg: "#16132b", shape: "■" },
 ] as const;
 
 export function OptionButton({
@@ -40,9 +40,8 @@ export function OptionButton({
       data-answer-state={state ?? undefined}
       className="btn-bouncy refresh-game-option relative flex min-h-20 w-full items-center gap-3 px-4 py-3 text-left text-base font-bold disabled:cursor-default sm:min-h-24 sm:text-lg"
       style={{
-        background: s.bg,
-        color: s.fg,
-        opacity: dim ? 0.7 : 1,
+        background: dim ? `color-mix(in srgb, ${s.bg} 30%, var(--surface))` : s.bg,
+        color: dim ? "var(--foreground)" : s.fg,
         outline: state === "correct" ? "4px solid var(--foreground)" : state === "chosen" ? "4px dashed var(--foreground)" : undefined,
         outlineOffset: 2,
       }}
@@ -50,10 +49,10 @@ export function OptionButton({
       <span aria-hidden className="text-2xl">
         {s.shape}
       </span>
-      <span className="min-w-0 flex-1 break-words">{label}</span>
+      <span className="min-w-0 flex-1 wrap-anywhere">{label}</span>
       {state === "correct" && <span aria-hidden className="text-2xl">✓</span>}
       {typeof count === "number" && (
-        <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-sm font-extrabold text-white">{count}</span>
+        <span className="shrink-0 rounded-full bg-[#16132b] px-2.5 py-0.5 text-sm font-extrabold text-white">{count}</span>
       )}
     </button>
   );

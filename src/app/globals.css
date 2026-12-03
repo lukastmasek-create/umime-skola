@@ -2595,13 +2595,12 @@ a:hover .eco-ico,
   overflow-y: auto;
   padding: 2rem clamp(1rem, 10vw, 8rem);
   border-radius: inherit;
-  background: color-mix(in srgb, var(--surface) 95%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--surface);
 }
 .fs-frame.is-fs .fs-start {
   position: sticky;
   bottom: 0;
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--surface) 95%, transparent);
+  box-shadow: 0 0 0 6px var(--surface);
 }
 
 /* Klasické hry na celou obrazovku: obsah na střed a zvětšený, aby vyplnil velkou obrazovku. */
@@ -2704,10 +2703,15 @@ a:hover .eco-ico,
   }
 }
 .fs-frame.is-fs .fs-bar {
-  position: fixed;
+  position: sticky;
   top: 0.5rem;
-  right: 0.75rem;
   z-index: 200;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 
@@ -3010,7 +3014,6 @@ a:hover .eco-ico,
 }
 .fs-frame.is-fs .fs-bar {
   top: max(0.5rem, env(safe-area-inset-top));
-  right: max(0.75rem, env(safe-area-inset-right));
 }
 @media (pointer: coarse), (max-height: 520px) {
   .fs-frame.is-fs .fs-game {

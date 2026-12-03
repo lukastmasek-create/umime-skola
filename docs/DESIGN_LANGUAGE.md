@@ -180,6 +180,10 @@ The Hrát společně hero uses the supplied dusk plaza, with a tiny embedded Web
 
 A short gold-to-violet divider leads from the plaza into the game mode grid. The mode cards use their original emblems on tinted backdrops, with cream pixel titles and accent actions. Each mode keeps its pace label and preset host link. The join, host and mode cards share a stepped face lift over a fixed shadow. Use one mode column below 360px, two on phones and tablets, and three on desktop. Keep the existing site reveal and corner effects, and respect both motion preferences.
 
+### Playable game pages (2026-12-03)
+
+The shared game frame uses opaque, theme-aware panels and responsive padding for course and custom-set games, live rooms, escape rooms, the daily quiz and persistent games. Arena panels use solid navy and cream over shaded artwork. Titles keep the selected heading font. Use Onest for prompts, instructions and controls, and let translated labels wrap. Keep fullscreen actions in the toolbar's layout so longer labels have room, and let instruction and feedback panels grow or scroll when they share space with a game canvas. Live answer tiles keep their colors and shapes, with dark text on bright fills and light text on muted fills.
+
 ### Subject backdrops (2026-12-02)
 
 `/kurzy/<category>?predmet=<slug>` shows a generated pixel-art backdrop for the chosen subject, `public/home/subjects/<slug>-bg-v1.webp` (1536 × 1024, recompressed to about 200 KB; PNG sources in `docs/art-sources/subjects/`; prompts in `docs/COURSE_BACKGROUND_PROMPTS.md`). It reuses the `/kurzy` approach: a decorative sticky layer one viewport tall (`.sb-bg` in `kurzy/[category]/subject-bg.css`) with a navy shade, and the heading switches to cream with a text shadow. Without a selected subject the page has no backdrop. There are no portrait versions yet, so phones use the landscape image with `object-fit: cover`.

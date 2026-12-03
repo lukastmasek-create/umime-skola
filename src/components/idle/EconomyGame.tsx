@@ -142,7 +142,7 @@ function Donut({ parts, centerLabel, centerValue, shareLabel }: { parts: DonutPa
           <li key={p.label} className="flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-2">
               <i className="inline-block h-3 w-3 shrink-0 rounded-sm" style={{ background: p.color }} />
-              <span className="truncate">{p.label}</span>
+              <span className="min-w-0 wrap-anywhere">{p.label}</span>
             </span>
             <b className="shrink-0">{total > 0 ? Math.round((p.value / total) * 100) : 0} %</b>
           </li>
@@ -507,7 +507,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
   const tabs: Tab[] = ["overview", "work", "needs", "companies", "invest", "bank", "hustle", "board"];
 
   return (
-    <div className="relative overflow-hidden rounded-[32px] bg-[#0b0c10] p-3 text-white sm:p-6">
+    <div className="economy-game relative overflow-hidden rounded-[32px] bg-[#0b0c10] p-3 sm:p-6">
       <div className="bk-aurora" aria-hidden>
         <i />
         <i />
@@ -895,7 +895,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                                 <Ico e={x.icon} />
                               </span>
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate text-sm font-bold">{x.names[locale]}</span>
+                                <span className="block wrap-anywhere text-sm font-bold">{x.names[locale]}</span>
                                 <span className="block text-xs text-[var(--muted)]">
                                   {ct.rarities[x.rarity]} · {fill(t.materials.owned, { n: craft.mats?.[x.id] ?? 0 })}
                                 </span>

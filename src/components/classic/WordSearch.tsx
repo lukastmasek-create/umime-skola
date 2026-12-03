@@ -147,7 +147,7 @@ export function WordSearch({
                     className="flex aspect-square items-center justify-center rounded-md text-sm font-extrabold sm:text-base"
                     style={{
                       background: isSel ? "var(--accent-500)" : (color ?? "transparent"),
-                      color: isSel ? "#fff" : color ? "#16132b" : "var(--foreground)",
+                      color: isSel || color ? "#16132b" : "var(--foreground)",
                       transition: "background 0.12s",
                     }}
                   >

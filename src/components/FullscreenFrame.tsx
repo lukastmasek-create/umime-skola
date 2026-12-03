@@ -72,11 +72,10 @@ export function FullscreenFrame({ locale, children, backHref, toolbar }: { local
   }, [fallback]);
 
   return (
-    <div ref={ref} className={`fs-frame ${active ? "is-fs" : ""} ${fallback ? "is-fs-fallback" : ""}`}>
+    <div ref={ref} className={`fs-frame ${toolbar ? "" : "game-page"} ${active ? "is-fs" : ""} ${fallback ? "is-fs-fallback" : ""}`}>
       <div className="fs-inner">
         {toolbar}
-        {/* Ve fullscreenu tlačítko plave nad hrou (nesjede při posouvání a panely ho nepřekryjí). */}
-        <div className={active ? "fs-bar flex gap-2" : toolbar ? "game-library-controls" : "mb-2 flex items-center justify-between gap-2"}>
+        <div className={active ? "fs-bar" : toolbar ? "game-library-controls" : "game-page-toolbar"}>
           {backHref && (
             <Link
               href={backHref}
@@ -98,7 +97,6 @@ export function FullscreenFrame({ locale, children, backHref, toolbar }: { local
             {active ? `✕ ${t.exit}` : `⛶ ${t.enter}`}
           </button>
         </div>
-        {active && <div aria-hidden className="h-9 shrink-0" />}
         {children}
       </div>
     </div>

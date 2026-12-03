@@ -91,7 +91,7 @@ export function ClassicGameInner({
           <span className="game-intro-emoji flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[var(--surface-muted)] text-5xl" aria-hidden>
             {emoji}
           </span>
-          <div className="min-w-[12rem] flex-1">
+          <div className="min-w-0 flex-[1_1_12rem]">
             <h1 className="text-2xl font-bold sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
               {meta.name}
             </h1>
@@ -101,13 +101,13 @@ export function ClassicGameInner({
             ▶ {ui.start}
           </button>
         </div>
-        <div className="arena-panel p-4" style={{ padding: 16 }}>
-          <h2 className="mb-1 text-sm font-bold uppercase tracking-wide" style={{ color: "#ffc933" }}>⌨️ {t.controlsLabel}</h2>
-          <p className="text-sm font-semibold">{t.controls[game]}</p>
+        <div className="arena-panel game-instructions">
+          <h2 className="mb-2 font-sans text-sm font-bold" style={{ color: "#ffd24d" }}>⌨️ {t.controlsLabel}</h2>
+          <p className="max-w-prose text-sm">{t.controls[game]}</p>
         </div>
-        <div className="arena-panel" style={{ padding: 16 }}>
-          <h2 className="mb-1 text-sm font-bold uppercase tracking-wide text-[var(--faint)]">{ui.howTo}</h2>
-          <p className="text-sm">{t.games[game].intro}</p>
+        <div className="arena-panel game-instructions">
+          <h2 className="mb-2 font-sans text-sm font-bold">{ui.howTo}</h2>
+          <p className="max-w-prose text-sm text-[var(--muted)]">{t.games[game].intro}</p>
         </div>
       </div>
     );

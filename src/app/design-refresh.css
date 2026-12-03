@@ -37,7 +37,7 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 .refresh-world-card:focus-visible, .refresh-room-qr:focus-visible { outline: 3px solid var(--accent-yellow); outline-offset: 3px; }
 
 .refresh-host-lobby { display: grid; gap: 1rem; width: min(100%, 64rem); margin-inline: auto; }
-.refresh-host-invite { background: radial-gradient(ellipse at 50% 15%, #25366a, #101934 75%); color: #fff; }
+.card.refresh-host-invite { background: radial-gradient(ellipse at 50% 15%, #25366a, #101934 75%); color: #fff; }
 .refresh-host-invite p:not(.refresh-room-pin) { color: #e5e9fa; }
 .refresh-room-pin { font-size: clamp(2.65rem, 8vw, 5.85rem); line-height: 1; letter-spacing: .13em; color: #fff4c7; font-variant-numeric: tabular-nums; }
 .refresh-room-qr { display: inline-flex; border: 3px solid #ffedaf; border-radius: 7px; overflow: hidden; background: white; }
@@ -45,11 +45,137 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 .refresh-game-shell { --game-panel-shadow: 0 5px 0 #070c204d, 0 16px 40px #070c2033; }
 .refresh-game-question, .refresh-game-shell .refresh-host-roster, .refresh-chest-stage, .refresh-chest-result { box-shadow: var(--game-panel-shadow); }
 .refresh-game-option[data-answer-state="correct"] { animation: refresh-rise var(--ui-panel) var(--ui-ease) both; }
-.refresh-chest-stage { background: radial-gradient(ellipse at 50% 100%, #683e40, #211932 75%); color: #fff1cb; }
+.card.refresh-chest-stage { background: radial-gradient(ellipse at 50% 100%, #683e40, #211932 75%); color: #fff1cb; }
 .refresh-chest-choice[data-picking="true"] { border-color: #ffd474; opacity: 1; }
 .refresh-chest-choice[data-picking="true"] svg { animation: refresh-chest-pick var(--ui-panel) var(--ui-ease) both; }
-.refresh-chest-result { color: #fff1cb; background: radial-gradient(ellipse at 50% 25%, #755031, #211932 75%); }
+.card.refresh-chest-result { color: #fff1cb; background: radial-gradient(ellipse at 50% 25%, #755031, #211932 75%); }
 .refresh-chest-result > :first-child { animation: refresh-rise var(--ui-panel) var(--ui-ease) both; }
+
+.game-page-panel,
+.game-page.fs-frame:not(.is-fs) > .fs-inner {
+  min-width: 0;
+  padding: clamp(.375rem, 1.5vw, 1.25rem);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--background) 94%, var(--edge));
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--shadow-ink) 32%, transparent);
+}
+
+.game-page {
+  font-family: var(--font-sans);
+}
+
+.game-page-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+
+.game-page :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  white-space: normal;
+}
+
+.game-page :is(button, input, select, textarea, .btn-bouncy, .btn-lg, .pill) {
+  font-family: var(--font-sans);
+}
+
+.game-page .font-mono { font-family: var(--font-mono); }
+
+.game-page :is(h1, h2, h3) {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  -webkit-font-smoothing: auto;
+}
+
+.game-page h1:where(:not(.refresh-game-prompt)) {
+  font-size: clamp(1.625rem, 1.375rem + 1.4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.game-page :is(.game-instructions, .refresh-game-prompt) {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.game-page :is(.arena-stage, .economy-game) {
+  color-scheme: dark;
+  --foreground: #fff2d4;
+  --muted: #dce5f4;
+  --faint: #bfcee4;
+  --surface: #172c48;
+  --surface-muted: #233e5d;
+  --border-soft: #536e90;
+  --edge: #6a86a9;
+  --field-border: var(--edge);
+  --brand-50: #2d436f;
+  --brand-500: #aab4ff;
+  --brand-600: #bcc7ff;
+  --accent-yellow: #ffd24d;
+  --accent-green: #3ddc97;
+  --success-text: #92f0bf;
+  --warning-text: #ffe091;
+  --info-text: #a5dcff;
+  --notice-text: #ffb5a8;
+  color: var(--foreground);
+}
+
+.game-page .arena-bg { filter: brightness(.55); }
+
+.game-page .arena-stage :where(h1:not(.refresh-game-prompt)),
+.game-page .economy-game h1,
+:root:not([data-theme="light"]) .game-page :where(h1:not(.refresh-game-prompt)) {
+  -webkit-text-stroke: var(--display-outline);
+  paint-order: stroke fill;
+}
+
+.game-page :where(.arena-panel),
+.game-page .arena-stage .card:where(:not(.refresh-host-invite, .refresh-chest-stage, .refresh-chest-result)) {
+  background: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border-soft);
+  backdrop-filter: none;
+}
+
+.game-page :where(.arena-panel, .game-instructions) {
+  padding: clamp(.75rem, 2.5vw, 1.25rem);
+  min-width: 0;
+}
+
+.game-page .arena-stage .game-instructions {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+}
+
+.game-page .fs-title { min-width: 0; }
+.game-page .fs-tip {
+  padding: .5rem .75rem;
+  color: var(--muted);
+}
+.game-page .fs-stage[data-intro="true"] {
+  display: grid;
+  flex: 1 0 auto;
+  min-height: 14rem;
+}
+.game-page .fs-stage[data-intro="true"] canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+}
+.game-page .fs-intro { position: relative; }
+.game-page .fs-intro .arena-emoji { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+.game-page.is-fs:has(.fs-stage[data-intro="true"]) .fs-game { overflow-y: auto; }
+.game-page .refresh-room-pin {
+  font-size: clamp(1.625rem, 8vw, 4.75rem);
+  letter-spacing: .08em;
+}
 
 .refresh-worlds-title { margin: 1.3rem 0 .8rem; font: 800 clamp(1.2rem, 3vw, 1.6rem)/1.35 var(--font-body), system-ui, sans-serif; }
 .refresh-world-cover { min-height: 10rem; aspect-ratio: 16 / 9; }

@@ -799,13 +799,13 @@ export function SpaceQuizGame({
       </div>
 
       {(phase === "playing" || phase === "explain") && question && (
-        <p className="arena-panel text-lg font-black" style={{ padding: "12px 18px", borderColor: "rgba(255,201,51,.55)" }}>
+        <p className="arena-panel refresh-game-prompt text-lg font-bold" style={{ borderColor: "rgba(255,201,51,.55)" }}>
           {question.prompt}
         </p>
       )}
 
       {phase === "playing" && qIndex === 0 && !paused && (
-        <p className="fs-tip arena-panel text-xs text-[var(--muted)]" style={{ padding: "8px 14px", borderRadius: 14 }}>⌨️ {t.controls}</p>
+        <p className="fs-tip arena-panel game-instructions text-sm">⌨️ {t.controls}</p>
       )}
 
       {phase === "playing" && hintOut && question && (
@@ -814,7 +814,7 @@ export function SpaceQuizGame({
         </p>
       )}
 
-      <div className="fs-stage arena-screen refresh-game-screen relative overflow-hidden rounded-2xl">
+      <div className="fs-stage arena-screen refresh-game-screen relative overflow-hidden rounded-2xl" data-intro={phase === "intro"}>
         <canvas
           ref={canvasRef}
           width={GAME_WIDTH}
@@ -824,7 +824,7 @@ export function SpaceQuizGame({
         />
         {toast && !flash && (
           <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
-            <span className="rounded-xl bg-[color-mix(in_srgb,var(--accent-green)_85%,black)] px-3 py-2 text-center text-xs font-semibold text-white shadow-lg">
+            <span className="rounded-xl bg-[#7ee0b0] px-3 py-2 text-center text-xs font-semibold text-[#12293b] shadow-lg">
               {toast}
             </span>
           </div>
@@ -840,21 +840,21 @@ export function SpaceQuizGame({
             onClick={pauseGame}
             aria-label={t.pause}
             title={`${t.pause} (P)`}
-            className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white/30 bg-black/45 text-sm text-white hover:bg-black/65"
+            className="absolute right-2 top-2 flex size-11 items-center justify-center rounded-full border-2 border-white/50 bg-[#101e34] text-sm text-white hover:bg-[#243f60]"
           >
             ⏸
           </button>
         )}
         {phase === "intro" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[rgba(10,8,28,0.62)] p-4 text-center backdrop-blur-[3px]">
-            <span aria-hidden className="arena-emoji">{emoji}</span>
-            <h2 className="text-2xl font-black text-white sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>{t.title}</h2>
-            <p className="max-w-md text-xs font-semibold text-white sm:text-sm">⌨️ {t.controls}</p>
+          <div className="fs-intro flex flex-col items-center justify-center gap-3 bg-[#101e34]/95 p-4 text-center">
+            <span aria-hidden className="arena-emoji shrink-0">{emoji}</span>
+            <h2 className="text-2xl font-black sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>{t.title}</h2>
+            <p className="max-w-md text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
             <button
               type="button"
               onClick={() => startRun()}
               autoFocus
-              className="arena-btn"
+              className="arena-btn shrink-0"
             >
               ▶ {t.start}
             </button>
@@ -886,7 +886,7 @@ export function SpaceQuizGame({
 
       {phase === "intro" && (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-[var(--muted)]">{t.intro}</p>
+          <p className="game-instructions text-sm text-[var(--muted)]">{t.intro}</p>
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
             {!endless && (
               <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
@@ -952,7 +952,7 @@ export function SpaceQuizGame({
           {pad.keys.includes("fire") && (
             <HoldButton
               onHold={(down) => setHeld("fire", down)}
-              className={`btn-bouncy h-14 flex-1 select-none rounded-2xl bg-[var(--accent-500)] text-sm font-bold text-white ${pad.wide ? "" : "sm:max-w-xs"}`}
+              className={`btn-bouncy min-h-14 flex-1 select-none rounded-2xl bg-[var(--accent-500)] px-2 py-2 text-sm font-bold text-[#16132b] ${pad.wide ? "" : "sm:max-w-xs"}`}
             >
               {emoji} {t.fire}
             </HoldButton>
@@ -971,7 +971,7 @@ export function SpaceQuizGame({
           </HoldButton>
           <HoldButton
             onHold={(down) => setHeld("fire", down)}
-            className="btn-bouncy h-14 flex-1 select-none rounded-2xl bg-[var(--accent-500)] text-sm font-bold text-white sm:max-w-xs"
+            className="btn-bouncy min-h-14 flex-1 select-none rounded-2xl bg-[var(--accent-500)] px-2 py-2 text-sm font-bold text-[#16132b] sm:max-w-xs"
           >
             🔫 {t.fire}
           </HoldButton>

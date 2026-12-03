@@ -12,11 +12,13 @@ export default async function DailyQuizPage({ params }: { params: Promise<{ loca
   const t = getDailyQuizText(locale as Locale);
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        📅 {t.title}
-      </h1>
-      <p className="mb-8 max-w-2xl text-[var(--muted)]">{t.subtitle}</p>
-      <DailyQuiz locale={locale as Locale} />
+      <div className="game-page game-page-panel">
+        <h1 className="mb-2 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          📅 {t.title}
+        </h1>
+        <p className="mb-6 max-w-2xl text-[var(--muted)]">{t.subtitle}</p>
+        <DailyQuiz locale={locale as Locale} />
+      </div>
     </div>
   );
 }

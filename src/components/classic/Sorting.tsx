@@ -144,10 +144,10 @@ export function Sorting({
       ) : (
         <div className="flex flex-col items-center gap-4">
           <div className="grid w-full max-w-md grid-cols-2 text-center text-sm font-bold">
-            <span className="text-[#ff5d73]">← {t.sort.wrong}</span>
-            <span className="text-[#2ea36b]">{t.sort.right} →</span>
+            <span className="text-[var(--danger)]">← {t.sort.wrong}</span>
+            <span className="text-[var(--success-text)]">{t.sort.right} →</span>
           </div>
-          <div className="relative h-60 w-full max-w-md select-none sm:h-64">
+          <div className="relative w-full max-w-md select-none">
             {items[index + 1] && (
               <div className="card absolute inset-0 translate-y-2 scale-[0.96] opacity-70" aria-hidden />
             )}
@@ -158,11 +158,11 @@ export function Sorting({
               onPointerMove={onMove}
               onPointerUp={onUp}
               onPointerCancel={onUp}
-              className="card absolute inset-0 flex cursor-grab touch-pan-y flex-col justify-center gap-4 p-6 text-center active:cursor-grabbing"
+              className="card relative flex min-h-60 cursor-grab touch-pan-y flex-col justify-center gap-4 p-4 text-center active:cursor-grabbing sm:min-h-64 sm:p-6"
               style={{
                 transform: `translateX(${offset}px) rotate(${offset / 18}deg)`,
                 transition: dragging ? "none" : "transform 0.22s ease, background 0.2s",
-                background: tint === "transparent" ? undefined : tint,
+                background: tint === "transparent" ? undefined : `linear-gradient(${tint}, ${tint}), var(--surface)`,
                 opacity: fly !== 0 ? 0 : 1,
               }}
             >

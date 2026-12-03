@@ -104,11 +104,11 @@ export function PlayerView({
   );
 
   const hud = me && (
-    <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm font-bold">
-      <span className="min-w-0 truncate">{me.name}</span>
-      <span className="flex items-center gap-3">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm font-bold">
+      <span className="min-w-0 wrap-anywhere">{me.name}</span>
+      <span className="flex min-w-0 flex-wrap items-center gap-2">
         {me.streak >= 2 && <span className="pill accent-fill px-2 py-0.5">🔥 {fmt(t.play.streak, { n: me.streak })}</span>}
-        <span className="font-mono tabular-nums">
+        <span className="wrap-anywhere font-mono tabular-nums">
           {view.mode === "GOLD"
             ? `🪙 ${me.gold}`
             : view.mode === "RACE"
@@ -205,9 +205,9 @@ export function PlayerView({
             <p className="text-sm text-[var(--muted)]">{t.play.spectating}</p>
           </div>
         )}
-        <div className="card refresh-game-question flex flex-col gap-4 p-5">
+        <div className="card refresh-game-question flex flex-col gap-4 p-4 sm:p-5">
           <span className="text-sm font-semibold text-[var(--muted)]">{fmt(t.play.questionOf, { n: question.index + 1, total: view.total })}</span>
-          <h1 className="text-xl font-bold leading-snug sm:text-2xl" style={{ fontFamily: "var(--font-heading)" }}>
+          <h1 className="refresh-game-prompt text-xl font-bold sm:text-2xl">
             {question.prompt}
           </h1>
           {!reveal && question.startedAt !== null && question.seconds !== null && <Countdown startedAt={question.startedAt} seconds={question.seconds} now={serverNow} />}
@@ -225,7 +225,7 @@ export function PlayerView({
           </div>
           {!reveal && me?.answeredCurrent && <p className="text-center font-semibold text-[var(--muted)]">{t.play.waitingOthers}</p>}
           {reveal && (
-            <div className="flex flex-col items-center gap-1 rounded-xl p-3 text-center" style={{ background: gotRight ? "var(--accent-green)" : "var(--surface-muted)", color: gotRight ? "#fff" : "inherit" }}>
+            <div className="flex flex-col items-center gap-1 rounded-xl p-3 text-center" style={{ background: gotRight ? "var(--accent-green)" : "var(--surface-muted)", color: gotRight ? "#12293b" : "inherit" }}>
               <p className="text-xl font-extrabold">{chosen === null ? t.play.timeUp : gotRight ? t.play.correct : t.play.wrong}</p>
               {gotRight && me && <p className="font-mono font-bold">+{me.lastPoints}</p>}
               {question.explanation && <p className="text-sm">{question.explanation}</p>}
@@ -288,8 +288,8 @@ export function PlayerView({
           <p className="text-xl font-extrabold">{chestResult.text}</p>
         </div>
       ) : (
-        <div className="card refresh-game-question flex flex-col gap-4 p-5">
-          <h1 className="text-xl font-bold leading-snug sm:text-2xl" style={{ fontFamily: "var(--font-heading)" }}>
+        <div className="card refresh-game-question flex flex-col gap-4 p-4 sm:p-5">
+          <h1 className="refresh-game-prompt text-xl font-bold sm:text-2xl">
             {shown.prompt}
           </h1>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -305,7 +305,7 @@ export function PlayerView({
             ))}
           </div>
           {feedback && (
-            <div className="rounded-xl p-3 text-center" style={{ background: feedback.correct ? "var(--accent-green)" : "var(--surface-muted)", color: feedback.correct ? "#fff" : "inherit" }}>
+            <div className="rounded-xl p-3 text-center" style={{ background: feedback.correct ? "var(--accent-green)" : "var(--surface-muted)", color: feedback.correct ? "#12293b" : "inherit" }}>
               <p className="text-lg font-extrabold">
                 {feedback.correct ? t.play.correct : t.play.wrong}
                 {view.mode === "STREAK" && feedback.correct && ` +${feedback.points}`}
