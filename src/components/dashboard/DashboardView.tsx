@@ -658,10 +658,12 @@ function ProgressPanel({ t, locale, me, snap, extra, loading }: { t: DashboardTe
           {items.map((it) => (
             <li key={it.label} data-tone={it.tone}>
               <Link href={it.href} className="dash-stat-link">
-                <DashSprite kind={it.icon} size={24} />
+                <span className="dash-stat-icon" aria-hidden>
+                  <DashSprite kind={it.icon} size={24} />
+                  <span className="dash-stat-arrow">›</span>
+                </span>
                 <strong>{it.value}</strong>
                 <span>{it.label}</span>
-                <span className="dash-stat-arrow" aria-hidden>›</span>
               </Link>
             </li>
           ))}

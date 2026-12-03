@@ -471,6 +471,7 @@ body > footer.site-footer.chrome-px::before {
 .site-footer.chrome-px .footer-link,
 .site-footer.chrome-px .sketch-chip {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; margin: 3px;
+  min-inline-size: 0; max-inline-size: calc(100% - 6px); overflow-wrap: anywhere; white-space: normal;
   border: 0 !important; border-radius: 10px !important;
   background: var(--cp-panel-2) !important; color: #f6f1e4;
   font-family: var(--font-body), system-ui, sans-serif; font-size: 1rem; font-weight: 600;
@@ -483,7 +484,7 @@ body > footer.site-footer.chrome-px::before {
   background: var(--cp-panel-3) !important; color: #fff; text-decoration: none;
 }
 .site-footer.chrome-px .sf-contact .footer-link { font-family: var(--font-body), sans-serif; font-size: 1rem; font-weight: 600; }
-.site-footer.chrome-px .sketch-chip-ico { color: var(--cp-gold); }
+.site-footer.chrome-px .sketch-chip-ico { flex: none; color: var(--cp-gold); }
 
 .sf-ground { margin-top: 12px !important; }
 .sf-copy {
@@ -527,13 +528,20 @@ body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
 
 /* Primary groups (Kurzy, Hry, Učivo) live in Menu until the header has room. */
 .site-header.chrome-px .site-header-in { flex-wrap: nowrap; padding-block: 0.375rem; }
-.site-header.chrome-px .header-primary-nav { display: none; flex: 0 0 auto; gap: 0.25rem; }
+.site-header.chrome-px .header-primary-nav { display: none; flex: 0 1 auto; gap: 0.25rem; }
 @media (min-width: 1200px) {
   .site-header.chrome-px .header-primary-nav { display: flex; }
   .site-header.chrome-px .site-menu .header-primary-group { display: none; }
 }
 .site-header.chrome-px .header-primary-nav { align-items: center; flex-direction: row; flex-wrap: nowrap; }
-.site-header.chrome-px .header-primary-nav > div > button { min-width: 44px; min-height: 44px; padding-inline: 0.625rem; white-space: nowrap; }
+.site-header.chrome-px .header-primary-nav > div { min-width: 44px; }
+.site-header.chrome-px .header-primary-nav > div > button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.625rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
 /* Fit the desktop nav and account controls without hiding labels or shrinking hit areas. */
 @media (min-width: 1200px) {

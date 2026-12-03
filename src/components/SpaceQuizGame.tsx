@@ -829,8 +829,8 @@ export function SpaceQuizGame({
           </div>
         )}
         {flash && (
-          <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
-            <span className="pill bg-[var(--danger-fill)] px-4 py-2 text-sm text-white">{flash}</span>
+          <div className="pointer-events-none absolute inset-s-2 inset-e-16 top-3 flex justify-center">
+            <span className="pill bg-[var(--danger-fill)] px-4 py-2 text-center text-sm text-white">{flash}</span>
           </div>
         )}
         {phase === "playing" && !paused && (
@@ -988,7 +988,7 @@ export function SpaceQuizGame({
       )}
 
       {showExplanation && (
-        <div className="fs-panel arena-panel flex flex-col gap-3">
+        <div className="arena-panel flex flex-col gap-3">
           <p
             className={`pill self-start px-3 py-1.5 text-sm font-semibold ${
               resolved.kind === "correct"

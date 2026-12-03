@@ -69,11 +69,11 @@ export function Countdown({ startedAt, seconds, now, label }: { startedAt: numbe
   const left = Math.max(0, startedAt + seconds * 1000 - now());
   const pct = Math.min(100, (left / (seconds * 1000)) * 100);
   return (
-    <div className="flex items-center gap-3">
-      <div className="h-4 flex-1 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={seconds} aria-valuenow={Math.ceil(left / 1000)}>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="h-4 flex-[1_1_6rem] overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={seconds} aria-valuenow={Math.ceil(left / 1000)}>
         <div className="h-full rounded-full" style={{ width: `${pct}%`, background: pct > 30 ? "var(--accent-green)" : "var(--accent-500)", transition: "width 0.1s linear" }} />
       </div>
-      <span className="w-14 text-right font-mono text-lg font-extrabold tabular-nums">
+      <span className="ms-auto min-w-0 text-end font-mono text-lg font-extrabold tabular-nums wrap-anywhere">
         {label ? `${label} ` : ""}
         {Math.ceil(left / 1000)}
       </span>

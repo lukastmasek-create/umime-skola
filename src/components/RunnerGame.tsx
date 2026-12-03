@@ -1997,6 +1997,14 @@ export function RunnerGame({
           </button>
         </div>
       )}
+      {phase === "run" && rowsDone < plan.rows.length && (
+        <p className="arena-panel refresh-game-prompt text-lg font-bold">
+          <span className="me-2 inline-block rounded-full bg-[#ffc933] px-2.5 text-base text-[#2a1a6b]">
+            {rowsDone + 1}/{plan.rows.length}
+          </span>
+          {plan.rows[rowsDone].prompt}
+        </p>
+      )}
       <div className="arena-panel" style={{ padding: 12 }}>
         <div
           ref={hostRef}
@@ -2004,20 +2012,7 @@ export function RunnerGame({
           style={{ background: SKY_CSS }}
         >
           <div ref={mountRef} className="absolute inset-0" />
-          <style>{`@keyframes rn-pop{0%{transform:translateY(-34px) scale(.8);opacity:0}60%{transform:translateY(5px) scale(1.04);opacity:1}100%{transform:none;opacity:1}}.rn-pop{animation:rn-pop .45s ease-out}`}</style>
-
           <div className="pointer-events-none absolute inset-x-3 top-3 z-10 mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
-            {phase === "run" && rowsDone < plan.rows.length && (
-              <p
-                key={rowsDone}
-                className="rn-pop w-full rounded-3xl border-2 border-[#8499ff] bg-[#1d2a78] px-3 py-2 text-lg font-extrabold leading-snug text-white shadow-[0_4px_0_#111c54] sm:px-5 sm:py-3 sm:text-2xl"
-              >
-                <span className="mr-2 inline-block rounded-full bg-[#ffc933] px-2.5 text-base text-[#2a1a6b]">
-                  {rowsDone + 1}/{plan.rows.length}
-                </span>
-                {plan.rows[rowsDone].prompt}
-              </p>
-            )}
             {feedback && (
               <p
                 key={feedback.id}

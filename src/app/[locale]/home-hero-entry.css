@@ -13,7 +13,7 @@
   /* Reach full transparency at the edges so the shade blends into the scenery. */
   background: radial-gradient(ellipse 50% 50% at center, #071426bf 0%, #071426a6 38%, #07142648 70%, #07142600 100%);
 }
-.home-px .home-hero-badge { max-width: 100%; padding: 8px 14px; border: 1px solid #8a9ab1; border-radius: 6px; background: #10233be8; color: #e3ebf5; font: 700 1rem/1.5 var(--font-body), sans-serif; letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; }
+.home-px .home-hero-badge { max-width: 100%; padding: 8px 14px; border: 1px solid #8a9ab1; border-radius: 6px; background: #10233be8; color: #e3ebf5; font: 700 1rem/1.5 var(--font-body), sans-serif; letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
 .space-page.home-px .gradient-hero .home-hero-title {
   margin: 0; max-width: 100%;
   font-family: var(--font-hero);
@@ -178,7 +178,6 @@ html[data-motion="off"] :is(.home-px, .auth-stage, .site-search) :is(.home-hero-
   overflow-wrap: anywhere;
 }
 .space-page.home-px .home-dashboard-entry-link > span:first-child { min-width: 0; }
-.space-page.home-px .home-dashboard-entry-link > span:last-child { flex: none; }
 .space-page.home-px .home-dashboard-entry-link:hover { background: #ffe298; }
 .space-page.home-px .home-dashboard-entry-link:active { background: #efb52a; box-shadow: inset 0 2px #dca324; }
 .space-page.home-px .home-dashboard-entry-link:focus-visible { outline: 3px solid #fff3da; outline-offset: 4px; }
