@@ -208,6 +208,10 @@ At the user's request the homepage shows one "Pokračuj v učení" card above th
 
 From 1 to 26 December (visitor's local date) `pickScenes` in `src/lib/home-scenes.ts` returns the fixed Christmas set instead of the time/season pool: hero (top of the homepage), page (lower homepage) and footer, in `public/home/christmas/<hero|page|footer>-v1.webp` (1536 × 1024) with portrait `-mobile.webp` files (1024 × 1536) used below 1024px through the `--scene` / `--scene-m` custom properties on `.hp-home-scene` and `.sf-scene`. Sources are in `docs/art-sources/christmas/`, prompts in `docs/CHRISTMAS_BACKGROUND_PROMPTS.md`. The page and footer pictures contain a tiny Santa sleigh, as requested. The footer scene shows on every route, not just the homepage.
 
+### Wide, compact game interfaces (2026-12-03)
+
+Game routes (course and custom-set games, live play, daily quiz, escape rooms, persistent games) wrap their content in `.game-shell` instead of per-page `max-w-*`/`py-*` classes: up to 90rem wide with slim padding. `src/components/arena/game-compact.css`, imported by `GamePageScenery`, tightens the frame, toolbar, arena panels, HUD and prompt, and caps the action-game canvas at the viewport height (`100svh - 17rem`, 3:2) from 900px up, so question, playfield and controls fit one screen. Classic games use a one-row `GameFrame` header and shorter answer buttons in `QuestionCard`. Fullscreen mode and simulations are unchanged.
+
 ### Course page and game picker worlds (2026-12-03)
 
 `/kurzy/<category>/<course>` and `/kurzy/<category>/<course>/kurz/<n>` (the game chooser) share `src/components/subject-world/` (`SubjectWorld.tsx`, `subject-world.css`, motifs in `src/lib/subject-world.ts`). The page root is `.sw-page[data-world=<subject slug>]`; a sticky one-viewport `.sw-bg` holds a coded backdrop: a panning pattern layer, two drifting glow orbs, ten floating glyphs and per-subject extras on `::before`/`::after`.

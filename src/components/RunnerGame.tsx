@@ -2008,7 +2008,7 @@ export function RunnerGame({
       <div className="arena-panel" style={{ padding: 12 }}>
         <div
           ref={hostRef}
-          className="relative h-[min(78vh,720px)] min-h-[480px] w-full touch-none select-none overflow-hidden rounded-2xl"
+          className="relative h-[min(calc(100svh_-_16rem),720px)] min-h-[420px] w-full touch-none select-none overflow-hidden rounded-2xl"
           style={{ background: SKY_CSS }}
         >
           <div ref={mountRef} className="absolute inset-0" />

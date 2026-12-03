@@ -10,7 +10,7 @@ export default async function CityPage({ params }: { params: Promise<{ locale: s
 
   return (
     <GamePageScenery variant="city">
-      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-12">
+      <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <CityGame locale={locale as Locale} />
         </FullscreenFrame>

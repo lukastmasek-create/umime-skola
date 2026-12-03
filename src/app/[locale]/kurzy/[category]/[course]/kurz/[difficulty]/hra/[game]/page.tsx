@@ -85,13 +85,11 @@ export default async function CourseGamePage({
 
   const backHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}`;
   let gameContent: React.ReactNode;
-  let width = "max-w-3xl";
 
   if (game.slug === "runner") {
     if (!runnerPlayable(questions)) notFound();
     gameContent = <RunnerGame locale={locale} courseSlug={courseSlug} backHref={backHref} questions={questions} level={difficulty} />;
   } else if (isClassicSlug(game.slug)) {
-    width = "max-w-4xl";
     gameContent = (
       <ClassicGame locale={locale as Locale} game={game.slug} questions={questions} difficulty={difficulty} courseSlug={courseSlug} backHref={backHref} />
     );
@@ -111,7 +109,7 @@ export default async function CourseGamePage({
 
   return (
     <GamePageScenery variant={getGameScenery(game.slug)}>
-      <div className={`mx-auto px-3 py-6 sm:px-6 sm:py-10 ${width}`}>
+      <div className="game-shell">
         <FullscreenFrame locale={locale as Locale} backHref={backHref}>
           {gameContent}
         </FullscreenFrame>

@@ -13,7 +13,7 @@ export default async function DailyQuizPage({ params }: { params: Promise<{ loca
   const t = getDailyQuizText(locale as Locale);
   return (
     <GamePageScenery variant="calendar">
-      <div className="mx-auto max-w-3xl px-3 py-6 sm:px-6 sm:py-12">
+      <div className="game-shell">
         <div className="game-page game-page-panel">
           <h1 className="mb-2 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             📅 {t.title}

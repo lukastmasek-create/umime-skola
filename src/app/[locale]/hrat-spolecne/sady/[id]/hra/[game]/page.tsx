@@ -23,7 +23,7 @@ export default async function PlaySetGamePage({ params }: { params: Promise<{ lo
   const backHref = `/${locale}/hrat-spolecne/sady/${id}`;
   return (
     <GamePageScenery variant={getGameScenery(game.slug)}>
-      <div className="mx-auto max-w-4xl px-3 py-6 sm:px-6 sm:py-10">
+      <div className="game-shell">
         <FullscreenFrame locale={locale as Locale} backHref={backHref}>
           <ClassicGame locale={locale as Locale} game={game.slug} questions={pool} difficulty={DIFFICULTY} courseSlug={`set-${id}`} backHref={backHref} />
         </FullscreenFrame>
