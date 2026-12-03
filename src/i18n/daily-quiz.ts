@@ -94,7 +94,7 @@ const cs: DailyQuizText = {
   starting: "Připravuji otázky…",
   teaserWaiting: "Dnešní kvíz čeká: 10 otázek, vyber si téma a obtížnost.",
   teaserContinue: "Máš rozehráno, dohraj to!",
-  teaserDone: "Dnes máš {n} / 10 a {p} bodů. Nový kvíz za {t}.",
+  teaserDone: "Dnes máš {n} / 10 a {p} bodů.",
   teaserPlay: "Hrát",
   teaserOpen: "Žebříček",
 };
@@ -142,7 +142,7 @@ const en: DailyQuizText = {
   starting: "Preparing questions…",
   teaserWaiting: "Today's quiz is waiting: 10 questions, pick a topic and difficulty.",
   teaserContinue: "You have one in progress, finish it!",
-  teaserDone: "Today: {n} / 10 and {p} points. New quiz in {t}.",
+  teaserDone: "Today: {n} / 10 and {p} points.",
   teaserPlay: "Play",
   teaserOpen: "Leaderboard",
 };
@@ -190,7 +190,7 @@ const de: DailyQuizText = {
   starting: "Fragen werden vorbereitet…",
   teaserWaiting: "Das heutige Quiz wartet: 10 Fragen, wähle Thema und Schwierigkeit.",
   teaserContinue: "Du hast eins begonnen, spiel es zu Ende!",
-  teaserDone: "Heute: {n} / 10 und {p} Punkte. Neues Quiz in {t}.",
+  teaserDone: "Heute: {n} / 10 und {p} Punkte.",
   teaserPlay: "Spielen",
   teaserOpen: "Rangliste",
 };
@@ -238,7 +238,7 @@ const ru: DailyQuizText = {
   starting: "Готовлю вопросы…",
   teaserWaiting: "Квиз дня ждёт: 10 вопросов, выбери тему и сложность.",
   teaserContinue: "Квиз начат, доиграй его!",
-  teaserDone: "Сегодня: {n} / 10 и {p} очков. Новый квиз через {t}.",
+  teaserDone: "Сегодня: {n} / 10 и {p} очков.",
   teaserPlay: "Играть",
   teaserOpen: "Рейтинг",
 };
@@ -287,7 +287,7 @@ const uk: DailyQuizText = {
   starting: "Готую питання…",
   teaserWaiting: "Сьогоднішня вікторина чекає: 10 питань, обери тему і складність.",
   teaserContinue: "Вікторина розпочата, доведи її до кінця!",
-  teaserDone: "Сьогодні: {n} / 10 і {p} балів. Нова вікторина через {t}.",
+  teaserDone: "Сьогодні: {n} / 10 і {p} балів.",
   teaserPlay: "Грати",
   teaserOpen: "Рейтинг",
 };
@@ -335,7 +335,7 @@ const ja: DailyQuizText = {
   starting: "問題を準備中…",
   teaserWaiting: "今日のクイズが待っています: 10問。テーマと難易度を選んでください。",
   teaserContinue: "途中のクイズがあります。続きを解きましょう！",
-  teaserDone: "今日: {n} / 10、{p} ポイント。次のクイズは {t} 後です。",
+  teaserDone: "今日: {n} / 10、{p} ポイント。",
   teaserPlay: "プレイ",
   teaserOpen: "ランキング",
 };
@@ -383,7 +383,7 @@ const es: DailyQuizText = {
   starting: "Preparando preguntas…",
   teaserWaiting: "El quiz de hoy te espera: 10 preguntas, elige tema y dificultad.",
   teaserContinue: "¡Tienes uno a medias, termínalo!",
-  teaserDone: "Hoy: {n} / 10 y {p} puntos. Nuevo quiz en {t}.",
+  teaserDone: "Hoy: {n} / 10 y {p} puntos.",
   teaserPlay: "Jugar",
   teaserOpen: "Clasificación",
 };
@@ -431,7 +431,7 @@ const fr: DailyQuizText = {
   starting: "Préparation des questions…",
   teaserWaiting: "Le quiz du jour t'attend : 10 questions, choisis un thème et une difficulté.",
   teaserContinue: "Tu as un quiz en cours, termine-le !",
-  teaserDone: "Aujourd'hui : {n} / 10 et {p} points. Nouveau quiz dans {t}.",
+  teaserDone: "Aujourd'hui : {n} / 10 et {p} points.",
   teaserPlay: "Jouer",
   teaserOpen: "Classement",
 };
