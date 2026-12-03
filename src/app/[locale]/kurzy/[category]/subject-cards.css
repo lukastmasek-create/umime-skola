@@ -25,11 +25,12 @@
 @media (min-width: 640px) { .sc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .sc-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
-/* The shadow sits on the slot because clip-path on the card would cut off its own box-shadow. */
+/* The glow sits on the slot because clip-path on the card would cut off its own box-shadow. It is symmetric (no hard offset slab),
+   so the stepped corners look identical at the top and the bottom. */
 .sc-slot {
   --sc: #ffc933;
   position: relative;
-  filter: drop-shadow(0 4px 0 color-mix(in srgb, var(--sc) 45%, #07121f)) drop-shadow(0 8px 8px rgba(3, 9, 18, 0.45));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sc) 38%, transparent)) drop-shadow(0 6px 10px rgba(3, 9, 18, 0.4));
 }
 
 .sc-card, .sc-in {
@@ -62,9 +63,9 @@
   height: 100%;
   overflow: hidden;
   background: linear-gradient(180deg, #18395a 0%, #102940 55%, #0c2036 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 18px -4px color-mix(in srgb, var(--sc) 50%, transparent);
+  box-shadow: inset 0 0 18px -4px color-mix(in srgb, var(--sc) 50%, transparent);
 }
-.sc-card[aria-current="page"] .sc-in { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 28px -2px color-mix(in srgb, var(--sc) 75%, transparent), inset 0 -5px 0 var(--sc); }
+.sc-card[aria-current="page"] .sc-in { box-shadow: inset 0 0 28px -2px color-mix(in srgb, var(--sc) 75%, transparent); }
 
 .sc-art {
   position: relative;
@@ -181,7 +182,7 @@
 @keyframes sc-sheen { from { transform: translateX(-160%) skewX(-18deg); opacity: 1; } to { transform: translateX(420%) skewX(-18deg); opacity: 1; } }
 @keyframes sc-hop { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-14px) scale(1.2) rotate(-6deg); } 70% { transform: translateY(2px) scale(0.96); } 100% { transform: translateY(0) scale(1); } }
 @keyframes sc-mote { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-74px) rotate(90deg); opacity: 0; } }
-@keyframes sc-pulse { 50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 38px 0 color-mix(in srgb, var(--sc) 90%, transparent), inset 0 -5px 0 var(--sc); } }
+@keyframes sc-pulse { 50% { box-shadow: inset 0 0 38px 0 color-mix(in srgb, var(--sc) 90%, transparent); } }
 @keyframes sc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes sc-shine { to { background-position: -250% 0; } }
 @keyframes sc-burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(120deg); opacity: 0; } }

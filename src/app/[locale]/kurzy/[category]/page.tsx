@@ -2,6 +2,7 @@ import Link from "next/link";
 import "./catalog-controls.css";
 import "./subject-bg.css";
 import "./subject-cards.css";
+import "./grade-slider.css";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { prisma } from "@/lib/prisma";
@@ -20,6 +21,7 @@ import { COURSE_RESULTS_ANCHOR, courseCatalogQuery, readCourseCatalogState, type
 import { courseQueryFilter } from "@/lib/course-search";
 import { CourseSearch } from "@/components/CourseSearch";
 import { SubjectCards } from "@/components/SubjectCards";
+import { GradeSlider } from "@/components/GradeSlider";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { tr8 } from "@/i18n/config";
@@ -129,13 +131,6 @@ export default async function CategoryPage({
     sections.get(sectionKey)!.push(course);
   }
 
-  const chip = (active: boolean) =>
-    `catalog-filter pill inline-flex min-h-11 items-center px-4 py-2 text-sm ${
-      active
-        ? "bg-[var(--brand-fill)] text-white"
-        : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
-    }`;
-
   return (
     <div className="sb-page" data-subject={selectedSubject?.slug}>
       {selectedSubject && (
@@ -153,22 +148,18 @@ export default async function CategoryPage({
       </p>
 
       {availableGrades.length > 0 && (
-        <nav aria-label={getAllGradesLabel(locale as Locale)} className="catalog-grade-list mb-3 flex flex-wrap gap-2">
-          <Link prefetch={false} href={filterHref(selectedSubject?.slug)} className={chip(!selectedGrade)} aria-current={!selectedGrade ? "page" : undefined}>
-            {getAllGradesLabel(locale as Locale)}
-          </Link>
-          {availableGrades.map((n) => (
-            <Link
-              key={n}
-              prefetch={false}
-              href={filterHref(selectedSubject?.slug, n)}
-              className={chip(selectedGrade === n)}
-              aria-current={selectedGrade === n ? "page" : undefined}
-            >
-              {gradeLabel(locale as Locale, category.slug, n)}
-            </Link>
-          ))}
-        </nav>
+        <GradeSlider
+          ariaLabel={getAllGradesLabel(locale as Locale)}
+          options={[
+            { key: "all", label: getAllGradesLabel(locale as Locale), href: filterHref(selectedSubject?.slug), active: !selectedGrade },
+            ...availableGrades.map((n) => ({
+              key: String(n),
+              label: gradeLabel(locale as Locale, category.slug, n),
+              href: filterHref(selectedSubject?.slug, n),
+              active: selectedGrade === n,
+            })),
+          ]}
+        />
       )}
 
       <SubjectCards
