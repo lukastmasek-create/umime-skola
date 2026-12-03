@@ -14,7 +14,6 @@ import {
 import { getDictionary } from "@/i18n/dictionaries";
 import { siteSearch } from "@/i18n/site-search";
 import { getSubjectText } from "@/i18n/subjects";
-import { CourseWorld } from "@/components/CourseWorld";
 import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
 import { isLocale, type Locale } from "@/i18n/config";
 import { courseQueryFilter } from "@/lib/course-search";
@@ -182,7 +181,7 @@ export default async function CategoryPage({
       )}
 
       {/* Na mobilu jednoduché tlačítko pro každý předmět; mapa ostrovů je od 640 px. */}
-      <nav aria-label={subjectText.all} className="catalog-subject-list mb-6 flex flex-wrap gap-2 sm:hidden">
+      <nav aria-label={subjectText.all} className="catalog-subject-list mb-6 flex flex-wrap gap-2">
         <Link prefetch={false} href={filterHref(undefined, selectedGrade)} className={chip(!selectedSubject)} aria-current={!selectedSubject ? "page" : undefined}>
           {subjectText.all}
         </Link>
@@ -202,22 +201,6 @@ export default async function CategoryPage({
           </Link>
         ))}
       </nav>
-      <div className="hidden sm:block">
-      <CourseWorld
-        locale={locale}
-        allHref={filterHref(undefined, selectedGrade)}
-        allLabel={subjectText.all}
-        noteLabel={subjectText.worldNote}
-        islands={SUBJECTS.map((subject) => ({
-          slug: subject.slug,
-          label: subjectText.labels[subject.value],
-          color: subject.color,
-          count: counts.get(subject.value) ?? 0,
-          href: filterHref(subject.slug, selectedGrade),
-          active: selectedSubject?.value === subject.value,
-        }))}
-      />
-      </div>
 
       <div id={COURSES_ANCHOR} className="scroll-mt-6">
       {!loadFailed && (courses.length > 0 || query) && (
