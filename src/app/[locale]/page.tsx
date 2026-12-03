@@ -10,9 +10,11 @@ import "./home-unified.css";
 import "./home-playful-motion.css";
 import "./home-depth.css";
 import "./home-continue.css";
+import "./home-advent.css";
 import "./home-hero-depth.css";
 import { LazyHomeLobby } from "@/components/HomeLazy";
 import { HomeContinue } from "@/components/HomeContinue";
+import { AdventCalendar } from "@/components/AdventCalendar";
 import { getTestText } from "@/i18n/test";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { HeroDepth } from "@/components/HeroDepth";
@@ -156,6 +158,7 @@ export default async function Home({
 
       <div id="hrat" className="zone hp-z1 home-anchor">
         <HomeContinue locale={locale as Locale} difficulties={getTestText(locale as Locale).difficulties} />
+        <AdventCalendar locale={locale as Locale} />
         <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
           <DailyQuizTeaser locale={locale} />
         </section>
