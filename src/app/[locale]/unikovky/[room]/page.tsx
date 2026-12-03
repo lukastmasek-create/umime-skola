@@ -26,7 +26,7 @@ export default async function EscapeRoomPage({
 
   return (
     <GamePageScenery variant="keep">
-      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
+      <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <Link
             href={`/${locale}/unikovky`}

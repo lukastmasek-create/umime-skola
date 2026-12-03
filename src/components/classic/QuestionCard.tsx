@@ -21,13 +21,13 @@ export function QuestionCard({
   votes?: number[];
 }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       <p className="text-lg font-bold sm:text-xl" style={{ fontFamily: "var(--font-heading)" }}>
         {q.prompt}
       </p>
       {q.image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img loading="lazy" decoding="async" src={q.image} alt="" className="max-h-56 w-auto max-w-full self-start rounded-xl border border-[var(--border)] object-contain" />
+        <img loading="lazy" decoding="async" src={q.image} alt="" className="max-h-40 w-auto max-w-full self-start rounded-xl border border-[var(--border)] object-contain" />
       )}
       <div className="grid gap-2 sm:grid-cols-2">
         {q.options.map((opt, i) => {
@@ -46,7 +46,7 @@ export function QuestionCard({
               type="button"
               disabled={disabled || revealed || gone}
               onClick={() => onPick(i)}
-              className={`card relative flex min-h-14 items-center gap-3 overflow-hidden p-3 text-left text-sm font-semibold transition hover:-translate-y-0.5 sm:text-base ${gone ? "invisible" : ""}`}
+              className={`card relative flex min-h-12 items-center gap-3 overflow-hidden px-3 py-2 text-left text-sm font-semibold transition hover:-translate-y-0.5 sm:text-base ${gone ? "invisible" : ""}`}
               style={style}
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] text-xs font-extrabold">

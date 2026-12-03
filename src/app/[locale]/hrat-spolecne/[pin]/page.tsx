@@ -9,7 +9,7 @@ export default async function LiveRoomPage({ params }: { params: Promise<{ local
   if (!isLocale(locale) || !/^\d{6}$/.test(pin)) notFound();
   return (
     <GamePageScenery variant="plaza">
-      <div className="mx-auto max-w-5xl px-3 py-6 sm:px-6 sm:py-12">
+      <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <LiveRoom locale={locale as Locale} pin={pin} />
         </FullscreenFrame>

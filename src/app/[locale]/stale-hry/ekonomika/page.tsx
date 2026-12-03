@@ -13,7 +13,7 @@ export default async function EconomyPage({ params }: { params: Promise<{ locale
     <GamePageScenery variant="city">
       {/* Tržní zprávy patří ke hře, ne do hlavičky celého webu. */}
       <EconomyTicker locale={locale as Locale} inGame />
-      <div className="mx-auto max-w-5xl px-3 py-6 sm:px-6 sm:py-12">
+      <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <EconomyGame locale={locale as Locale} />
         </FullscreenFrame>

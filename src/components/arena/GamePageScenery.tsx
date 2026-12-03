@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { GameSlug } from "@/lib/games";
 import "./game-page-scenery.css";
+import "./game-compact.css";
 
 type GameScenery =
   | "maze" | "orbit" | "grove" | "keep" | "blocks" | "sparks"

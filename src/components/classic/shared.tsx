@@ -44,15 +44,15 @@ export function GameFrame({
   children: ReactNode;
 }) {
   return (
-    <div className="fs-classic flex flex-col gap-5">
-      <header className="game-instructions">
+    <div className="fs-classic flex flex-col gap-3">
+      <header className="game-instructions flex flex-wrap items-center gap-x-4 gap-y-1">
         <Link href={backHref} className="text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]">
           {backLabel}
         </Link>
-        <h1 className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+        <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {title}
         </h1>
-        <p className="mt-2 max-w-prose text-sm text-[var(--muted)]">{intro}</p>
+        <p className="min-w-[16rem] flex-[1_1_20rem] text-sm text-[var(--muted)]">{intro}</p>
       </header>
       {stats && (
         <div className="flex flex-wrap gap-2">

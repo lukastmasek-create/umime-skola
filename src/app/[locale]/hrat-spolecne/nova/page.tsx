@@ -15,7 +15,7 @@ export default async function NewLiveGamePage({ params, searchParams }: {
   const initialMode = MODES.find((option) => option === mode);
   return (
     <GamePageScenery variant="plaza">
-      <div className="px-3 py-6 sm:px-6 sm:py-12">
+      <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <CreateGame locale={locale} initialMode={initialMode} />
         </FullscreenFrame>
