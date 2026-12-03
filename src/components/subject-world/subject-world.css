@@ -586,3 +586,45 @@
 @media (max-width: 359px) {
   .sw-path { grid-template-columns: 1fr; }
 }
+
+/* ---------- Scénické prvky zbylých předmětů (každý z 15 má vlastní) ---------- */
+
+/* Čeština: zvýrazňovač přejíždí řádek sešitu */
+.sw-page[data-world="cestina"] .sw-bg::before { left: -30%; top: 34vh; width: 60%; height: 3.2rem; background: linear-gradient(90deg, transparent, rgba(255, 215, 94, 0.22), rgba(255, 215, 94, 0.3), transparent); transform: skewX(-18deg); }
+/* Literatura: svíčka u knihy, plamen mírně kolísá */
+.sw-page[data-world="literatura"] .sw-bg::before { right: 6vw; top: 6vh; width: 26vmin; height: 26vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 217, 138, 0.5), rgba(255, 158, 199, 0.12) 50%, transparent 70%); }
+/* Angličtina: dvě obrysové bubliny s řečí */
+.sw-page[data-world="anglictina"] .sw-bg::before { left: 5vw; bottom: 10vh; width: 24vmin; height: 20vmin; border: 3px solid rgba(143, 208, 255, 0.35); border-radius: 50% 50% 50% 8%; }
+.sw-page[data-world="anglictina"] .sw-bg::after { right: 8vw; top: 16vh; width: 16vmin; height: 13vmin; border: 3px solid rgba(255, 143, 176, 0.35); border-radius: 50% 50% 8% 50%; }
+/* Němčina: vlající pruhy černá-červená-zlatá u spodního okraje */
+.sw-page[data-world="nemcina"] .sw-bg::before { left: -5vw; right: -5vw; bottom: 0; height: 22vh; background: linear-gradient(0deg, rgba(255, 206, 0, 0.16) 0 33%, rgba(221, 0, 0, 0.18) 33% 66%, rgba(0, 0, 0, 0.3) 66%); transform-origin: left center; }
+/* Ruština: polární záře */
+.sw-page[data-world="rustina"] .sw-bg::before { left: -10vw; right: -10vw; top: 8vh; height: 30vh; background: linear-gradient(90deg, transparent, rgba(255, 138, 107, 0.32), rgba(232, 241, 255, 0.28), rgba(255, 138, 107, 0.2), transparent); filter: blur(28px); }
+/* Občanská výchova: váhy spravedlnosti se naklánějí */
+.sw-page[data-world="obcanka"] .sw-bg::before {
+  right: 6vw; top: 14vh; width: 36vmin; height: 2.2rem;
+  background: radial-gradient(circle at 0 50%, rgba(255, 215, 94, 0.5) 0.9rem, transparent calc(0.9rem + 1px)), radial-gradient(circle at 100% 50%, rgba(255, 215, 94, 0.5) 0.9rem, transparent calc(0.9rem + 1px)), linear-gradient(rgba(155, 179, 255, 0.5), rgba(155, 179, 255, 0.5)) center / 100% 3px no-repeat;
+}
+/* Francouzština: reflektor věže se kývá nad městem */
+.sw-page[data-world="francouzstina"] .sw-bg::before { left: 50%; bottom: 0; width: 60vmin; height: 90vh; margin-left: -30vmin; background: linear-gradient(0deg, rgba(255, 215, 94, 0.28), transparent 85%); clip-path: polygon(50% 100%, 40% 0, 60% 0); transform-origin: 50% 100%; }
+/* Španělština: slunce s pomalu se otáčejícími paprsky */
+.sw-page[data-world="spanelstina"] .sw-bg::before { right: -22vmin; top: -22vmin; width: 70vmin; height: 70vmin; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 200, 80, 0.16) 0 6deg, transparent 6deg 18deg); mask-image: radial-gradient(circle, #000 15%, transparent 70%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .sw-page[data-world="cestina"] .sw-bg::before { animation: sw-hl 11s ease-in-out infinite; }
+  :root:not([data-motion="off"]) .sw-page[data-world="literatura"] .sw-bg::before { animation: sw-flicker 3.2s ease-in-out infinite alternate; }
+  :root:not([data-motion="off"]) .sw-page[data-world="anglictina"] .sw-bg::before { animation: sw-float 6s ease-in-out infinite alternate; }
+  :root:not([data-motion="off"]) .sw-page[data-world="anglictina"] .sw-bg::after { animation: sw-float 7.5s ease-in-out -3s infinite alternate; }
+  :root:not([data-motion="off"]) .sw-page[data-world="nemcina"] .sw-bg::before { animation: sw-flag 4.5s ease-in-out infinite alternate; }
+  :root:not([data-motion="off"]) .sw-page[data-world="rustina"] .sw-bg::before { animation: sw-aurora 14s ease-in-out infinite alternate; }
+  :root:not([data-motion="off"]) .sw-page[data-world="obcanka"] .sw-bg::before { animation: sw-tilt 6s ease-in-out infinite alternate; }
+  :root:not([data-motion="off"]) .sw-page[data-world="francouzstina"] .sw-bg::before { animation: sw-beam 9s ease-in-out infinite alternate; }
+  :root:not([data-motion="off"]) .sw-page[data-world="spanelstina"] .sw-bg::before { animation: sw-ring 90s linear infinite; }
+}
+@keyframes sw-hl { 0% { translate: 0 0; opacity: 0; } 15%, 75% { opacity: 1; } 100% { translate: 230% 0; opacity: 0; } }
+@keyframes sw-flicker { from { scale: 0.92; opacity: 0.75; } to { scale: 1.08; opacity: 1; } }
+@keyframes sw-float { from { translate: 0 8px; } to { translate: 0 -14px; } }
+@keyframes sw-flag { from { transform: skewY(-2.5deg) scaleY(0.92); } to { transform: skewY(2.5deg) scaleY(1.05); } }
+@keyframes sw-aurora { from { translate: -6vw 0; scale: 1 0.85; opacity: 0.7; } to { translate: 6vw 3vh; scale: 1 1.2; opacity: 1; } }
+@keyframes sw-tilt { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes sw-beam { from { rotate: -24deg; } to { rotate: 24deg; } }
