@@ -4,13 +4,17 @@ import type { Metadata } from "next";
 import { getMaterialSubjects, getTopics, materialSubjectLabel } from "@/lib/materials";
 import { getMaterialsText } from "@/i18n/materials";
 import { isLocale, type Locale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { materialsIndexJsonLd } from "@/lib/materials-seo";
 import { SpaceShell } from "@/components/SpaceShell";
 import { PxCard } from "@/components/pixel/PixelKit";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getMaterialsText(locale).title };
+  const t = getMaterialsText(locale);
+  return pageMetadata(locale, "/materialy", t.title, t.subtitle);
 }
 
 export default async function MaterialsIndexPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -20,6 +24,7 @@ export default async function MaterialsIndexPage({ params }: { params: Promise<{
 
   return (
     <SpaceShell title={t.title} subtitle={t.subtitle} note={t.czechOnlyNote || undefined} wide pixel>
+      <JsonLd data={materialsIndexJsonLd(locale as Locale, t.title, t.subtitle)} />
       <div className="px-grid">
         {getMaterialSubjects().map((subject, i) => {
           const topics = getTopics(subject.slug);

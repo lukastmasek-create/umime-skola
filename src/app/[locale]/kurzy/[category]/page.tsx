@@ -20,7 +20,9 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { courseQueryFilter } from "@/lib/course-search";
 import { CourseSearch } from "@/components/CourseSearch";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { SITE_URL, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbList, collectionPage, graph, siteHome } from "@/lib/structured-data";
 import { tr8 } from "@/i18n/config";
 
 // Přehled bez vybraného předmětu ukazuje z každého předmětu jen pár kurzů a odkaz na celý seznam,
@@ -146,8 +148,17 @@ export default async function CategoryPage({
         : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
     }`;
 
+  // Strukturovaná data patří kanonické stránce kategorie, ne konkrétnímu filtru nebo hledání.
+  const categoryInfo = dict.categories[category.slug];
+  const categoryUrl = `${SITE_URL}/${locale}/kurzy/${category.slug}`;
+  const categoryLd = graph(
+    breadcrumbList([siteHome(locale as Locale), { name: dict.kurzyPage.title, url: `${SITE_URL}/${locale}/kurzy` }, { name: categoryInfo.label, url: categoryUrl }]),
+    collectionPage({ locale: locale as Locale, name: categoryInfo.label, description: categoryInfo.description, url: categoryUrl }),
+  );
+
   return (
     <div className="sb-page" data-subject={selectedSubject?.slug}>
+      <JsonLd data={categoryLd} />
       {selectedSubject && (
         <div className="sb-bg" aria-hidden>
           {/* eslint-disable-next-line @next/next/no-img-element */}

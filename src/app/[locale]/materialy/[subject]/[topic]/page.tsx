@@ -8,13 +8,17 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { CardsBlock, QuizBlock, TopicPractice, type InteractiveLabels } from "@/components/MaterialInteractive";
 import { topicPractice } from "@/lib/materials/practice";
 import { relatedCourses } from "@/lib/materials/courses";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { materialTopicJsonLd } from "@/lib/materials-seo";
 
 type Params = { locale: string; subject: string; topic: string };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { subject: slug, topic: topicSlug } = await params;
+  const { locale, subject: slug, topic: topicSlug } = await params;
   const found = getTopic(slug, topicSlug);
-  return found ? { title: found.topic.title, description: found.topic.intro } : {};
+  if (!isLocale(locale) || !found) return {};
+  return pageMetadata(locale, `/materialy/${slug}/${topicSlug}`, found.topic.title, found.topic.intro);
 }
 
 function BlockView({ block, labels, live, headingId }: { block: Block; headingId: string; labels: { examples: string; tip: string }; live: InteractiveLabels }) {
@@ -103,6 +107,18 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
 
   return (
     <article data-world={subject.slug} className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <JsonLd
+        data={materialTopicJsonLd({
+          locale: locale as Locale,
+          indexTitle: t.title,
+          subjectSlug: slug,
+          subjectLabel: label,
+          topicSlug,
+          title: topic.title,
+          intro: topic.intro,
+          levelLabel: `${t.levels[topic.level].title} · ${t.levels[topic.level].hint}`,
+        })}
+      />
       {/* Native fragment navigation also moves focus to the matching level heading. */}
       <a
         href={`/${locale}/materialy/${slug}#uroven-${topic.level}`}

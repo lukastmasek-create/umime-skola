@@ -5,6 +5,9 @@ import type { Metadata } from "next";
 import { getMaterialSubject, getTopics, materialSubjectLabel } from "@/lib/materials";
 import { getMaterialsText } from "@/i18n/materials";
 import { isLocale, type Locale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { materialSubjectJsonLd } from "@/lib/materials-seo";
 
 type Params = { locale: string; subject: string };
 
@@ -12,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, subject: slug } = await params;
   const subject = getMaterialSubject(slug);
   if (!isLocale(locale) || !subject) return {};
-  return { title: `${materialSubjectLabel(subject, locale)} – ${getMaterialsText(locale).title}` };
+  const t = getMaterialsText(locale);
+  return pageMetadata(locale, `/materialy/${slug}`, `${materialSubjectLabel(subject, locale)} – ${t.title}`, t.subtitle);
 }
 
 export default async function MaterialsSubjectPage({ params }: { params: Promise<Params> }) {
@@ -27,6 +31,16 @@ export default async function MaterialsSubjectPage({ params }: { params: Promise
 
   return (
     <div data-world={subject.slug} className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <JsonLd
+        data={materialSubjectJsonLd({
+          locale: locale as Locale,
+          indexTitle: t.title,
+          subjectSlug: slug,
+          subjectLabel: label,
+          description: t.subtitle,
+          topics,
+        })}
+      />
       <Link href={`/${locale}/materialy`} className="mb-4 inline-flex text-sm font-semibold text-[var(--brand-600)] hover:underline">
         ← {t.allSubjects}
       </Link>

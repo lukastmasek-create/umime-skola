@@ -1,5 +1,8 @@
 import { tr8, type Locale } from "@/i18n/config";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_URL } from "@/lib/seo";
+import { breadcrumbList, graph, publisher, serializeJsonLd, siteHome } from "@/lib/structured-data";
+
+export { serializeJsonLd };
 
 export type CourseSeoInput = {
   locale: Locale;
@@ -41,36 +44,24 @@ export function courseUrl(locale: Locale, categorySlug: string, courseSlug: stri
 // jsou na stránce schované v rozbalovátku a značky pro kvízy mají přísné podmínky.
 export function courseJsonLd(input: CourseSeoInput, description: string) {
   const url = courseUrl(input.locale, input.categorySlug, input.courseSlug);
-  const home = `${SITE_URL}/${input.locale}`;
-  const category = `${home}/kurzy/${input.categorySlug}`;
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: SITE_NAME, item: home },
-          { "@type": "ListItem", position: 2, name: input.coursesLabel, item: `${home}/kurzy` },
-          { "@type": "ListItem", position: 3, name: input.categoryLabel, item: category },
-          { "@type": "ListItem", position: 4, name: input.title, item: url },
-        ],
-      },
-      {
-        "@type": "Course",
-        name: input.title,
-        description,
-        url,
-        inLanguage: input.locale,
-        isAccessibleForFree: true,
-        ...(input.gradeLabel ? { educationalLevel: input.gradeLabel } : {}),
-        provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-        hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
-      },
-    ],
-  };
-}
-
-// Obsah jde do <script>, proto se „<“ escapuje (stejně jako na úvodní stránce).
-export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  const home = siteHome(input.locale);
+  return graph(
+    breadcrumbList([
+      home,
+      { name: input.coursesLabel, url: `${home.url}/kurzy` },
+      { name: input.categoryLabel, url: `${home.url}/kurzy/${input.categorySlug}` },
+      { name: input.title, url },
+    ]),
+    {
+      "@type": "Course",
+      name: input.title,
+      description,
+      url,
+      inLanguage: input.locale,
+      isAccessibleForFree: true,
+      ...(input.gradeLabel ? { educationalLevel: input.gradeLabel } : {}),
+      provider: publisher,
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
+    },
+  );
 }
