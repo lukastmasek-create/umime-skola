@@ -193,6 +193,29 @@
 }
 .sw-chip strong { color: var(--sw-a); }
 
+/* Shortcuts from the course overview to its two level grids. */
+.sw-section-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
+.sw-section-nav > a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .4rem .8rem;
+  border: 2px solid rgba(255, 242, 212, .32);
+  border-radius: 8px;
+  background: #111f3a;
+  color: var(--sw-cream);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.sw-section-nav > a > [aria-hidden] { flex: none; }
+.sw-section-nav > a:hover { border-color: var(--sw-cream); }
+.sw-section-nav > a:focus-visible,
+.sw-sec-head h2[id]:focus-visible { outline: 2px solid var(--sw-cream); outline-offset: 3px; }
+.sw-sec-head h2[id] { scroll-margin-block-start: 1rem; }
+
 /* ---------- Ukázková otázka ---------- */
 .sw-sample {
   margin-bottom: 1.75rem;
