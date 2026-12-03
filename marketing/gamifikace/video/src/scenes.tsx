@@ -164,8 +164,8 @@ export const Hook: React.FC<Props> = ({ from }) => {
         accent={C.yellow}
         items={[
           { t: 0.0, lines: ["Počkej."], color: C.yellow },
-          { t: 0.63, lines: ["Proč tě *hra*", "drží u obrazovky", "*hodiny*…"] },
-          { t: 2.61, lines: ["a *učení*", "ne?"], color: C.coral },
+          { t: 0.64, lines: ["Proč tě *hra*", "drží u obrazovky", "*hodiny*…"] },
+          { t: 2.62, lines: ["a *učení*", "ne?"], color: C.coral },
         ]}
       />
       <Stage>
@@ -184,20 +184,20 @@ export const Hook: React.FC<Props> = ({ from }) => {
 
 export const Lazy: React.FC<Props> = ({ from }) => {
   const frame = useCurrentFrame();
-  const x = pop(frame, 46, 8, 220);
-  const flash = interpolate(frame, [Math.round(1.52 * FPS), Math.round(1.52 * FPS) + 3, Math.round(1.52 * FPS) + 12], [0, 0.35, 0], clamp);
+  const x = pop(frame, 48, 8, 220);
+  const flash = interpolate(frame, [Math.round(1.59 * FPS), Math.round(1.59 * FPS) + 3, Math.round(1.59 * FPS) + 12], [0, 0.35, 0], clamp);
   return (
     <Shell>
       <Glow color={C.mint} y={1050} />
-      <SpeedLines at={46} color={C.mint} y={1050} />
-      <Ring at={46} y={1050} color={C.mint} />
-      <Burst at={46} y={1050} n={20} power={480} colors={[C.mint, C.cream, C.yellow]} />
+      <SpeedLines at={48} color={C.mint} y={1050} />
+      <Ring at={48} y={1050} color={C.mint} />
+      <Burst at={48} y={1050} n={20} power={480} colors={[C.mint, C.cream, C.yellow]} />
       <Phrases
         from={from}
         accent={C.coral}
         items={[
-          { t: 3.71, lines: ["Není to tím,", "že jsi ~líný~."] },
-          { t: 5.22, lines: ["Vůbec", "ne!"], color: C.mint, shake: true },
+          { t: 3.65, lines: ["Není to tím,", "že jsi ~líný~."] },
+          { t: 5.17, lines: ["Vůbec", "ne!"], color: C.mint, shake: true },
         ]}
         max={150}
       />
@@ -228,8 +228,8 @@ export const Meta: React.FC<Props> = ({ from }) => {
         from={from}
         accent={C.blue}
         items={[
-          { t: 6.05, lines: ["Vědci to", "*změřili.*"] },
-          { t: 7.29, lines: ["*Metaanalýza*", "z roku 2020"], color: C.yellow },
+          { t: 5.99, lines: ["Vědci to", "*změřili.*"] },
+          { t: 7.25, lines: ["*Metaanalýza*", "z roku 2020"], color: C.yellow },
         ]}
       />
       <Stage>
@@ -278,7 +278,7 @@ export const Numbers: React.FC<Props> = ({ from }) => {
         from={from}
         accent={C.yellow}
         items={[
-          { t: 9.31, lines: ["*30* zásahů"], color: C.blue },
+          { t: 9.29, lines: ["*30* zásahů"], color: C.blue },
           { t: 10.1, lines: ["přes *3 000*", "studentů"], color: C.mint },
         ]}
       />
@@ -297,7 +297,7 @@ export const Result: React.FC<Props> = ({ from }) => {
   const frame = useCurrentFrame();
   const q = pop(frame, 2, 8, 220);
   const bars = interpolate(frame, [26, 52], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
-  const g = pop(frame, Math.round((15.3 - 12.0) * FPS), 7, 200);
+  const g = pop(frame, Math.round((15.29 - 11.97) * FPS), 7, 200);
   return (
     <Shell>
       <Glow color={C.mint} y={1000} />
@@ -308,9 +308,9 @@ export const Result: React.FC<Props> = ({ from }) => {
         from={from}
         accent={C.yellow}
         items={[
-          { t: 12.03, lines: ["A výsledek?"], color: C.coral },
-          { t: 12.88, lines: ["Studenti s hrou", "se učili *líp.*"], color: C.mint },
-          { t: 15.3, lines: ["*Střední efekt*"], color: C.yellow },
+          { t: 12.0, lines: ["A výsledek?"], color: C.coral },
+          { t: 12.87, lines: ["Studenti s hrou", "se učili *líp.*"], color: C.mint },
+          { t: 15.29, lines: ["*Střední efekt*"], color: C.yellow },
         ]}
         max={118}
       />
@@ -327,17 +327,17 @@ export const Result: React.FC<Props> = ({ from }) => {
           </div>
         )}
       </Stage>
-      <Source text="Hedgesovo g · Bai, Hew & Huang (2020)" delay={Math.round((15.3 - 12.0) * FPS)} />
+      <Source text="Hedgesovo g · Bai, Hew & Huang (2020)" delay={Math.round((15.29 - 11.97) * FPS)} />
     </Shell>
   );
 };
 
 export const Pillars: React.FC<Props> = ({ from }) => {
   const frame = useCurrentFrame();
-  const t0 = Math.round((19.65 - 17.15) * FPS);
-  const t1 = Math.round((20.43 - 17.15) * FPS);
-  const t2 = Math.round((21.13 - 17.15) * FPS);
-  const tAll = Math.round((21.86 - 17.15) * FPS);
+  const t0 = Math.round((19.67 - 17.22) * FPS);
+  const t1 = Math.round((20.47 - 17.22) * FPS);
+  const t2 = Math.round((21.27 - 17.22) * FPS);
+  const tAll = Math.round((21.97 - 17.22) * FPS);
   const all = pop(frame, tAll, 8, 200);
   const glow = interpolate(frame, [tAll, tAll + 6, tAll + 20], [0, 1, 0.3], clamp);
   const row = (label: string, bg: string, shadow: string, d: number, icon: React.ReactNode) => {
@@ -352,19 +352,19 @@ export const Pillars: React.FC<Props> = ({ from }) => {
   return (
     <Shell>
       <Glow color={C.violet} y={1050} />
-      <Burst at={75} x={540} y={820} n={12} power={300} colors={[C.blue, C.cream]} />
+      <Burst at={74} x={540} y={820} n={12} power={300} colors={[C.blue, C.cream]} />
       <Burst at={98} x={540} y={1010} n={12} power={300} colors={[C.yellow, C.cream]} />
-      <Burst at={119} x={540} y={1200} n={12} power={300} colors={[C.mint, C.cream]} />
-      <SpeedLines at={141} color={C.yellow} y={1010} />
-      <Ring at={141} y={1010} color={C.yellow} size={700} />
-      <Burst at={141} y={1010} n={28} power={640} />
+      <Burst at={122} x={540} y={1200} n={12} power={300} colors={[C.mint, C.cream]} />
+      <SpeedLines at={143} color={C.yellow} y={1010} />
+      <Ring at={143} y={1010} color={C.yellow} size={700} />
+      <Burst at={143} y={1010} n={28} power={640} />
       <Phrases
         from={from}
         accent={C.violet}
         items={[
-          { t: 17.22, lines: ["A další", "*analýza?*"], color: C.blue },
-          { t: 18.43, lines: ["Hrou vylepšíš…"], color: C.yellow },
-          { t: 21.86, lines: ["*Všechno*", "najednou!"], color: C.yellow },
+          { t: 17.29, lines: ["A další", "*analýza?*"], color: C.blue },
+          { t: 18.53, lines: ["Hrou vylepšíš…"], color: C.yellow },
+          { t: 21.97, lines: ["*Všechno*", "najednou!"], color: C.yellow },
         ]}
         max={124}
       />
@@ -383,8 +383,8 @@ export const Pillars: React.FC<Props> = ({ from }) => {
 export const Points: React.FC<Props> = ({ from }) => {
   const frame = useCurrentFrame();
   const a = pop(frame, 0, 8, 230);
-  const b = pop(frame, Math.round((23.6 - 22.9) * FPS), 8, 230);
-  const c = pop(frame, Math.round((24.34 - 22.9) * FPS), 8, 230);
+  const b = pop(frame, Math.round((23.62 - 22.97) * FPS), 8, 230);
+  const c = pop(frame, Math.round((24.39 - 22.97) * FPS), 8, 230);
   const cell = (s: number, label: string, bg: string, shadow: string, icon: React.ReactNode, rot: number) => (
     <div style={{ transform: `scale(${s}) rotate(${rot * (2 - s)}deg)`, opacity: Math.min(1, s * 2), textAlign: "center" }}>
       <div style={{ width: 270, height: 270, borderRadius: 70, background: bg, boxShadow: `0 16px 0 ${shadow}`, display: "flex", alignItems: "center", justifyContent: "center" }}>{icon}</div>
@@ -401,9 +401,9 @@ export const Points: React.FC<Props> = ({ from }) => {
         from={from}
         accent={C.yellow}
         items={[
-          { t: 22.97, lines: ["*Body.*"], color: C.yellow },
-          { t: 23.6, lines: ["Body. *Úrovně.*"], color: C.blue },
-          { t: 24.34, lines: ["Body. Úrovně. *Série.*"], color: C.coral },
+          { t: 23.04, lines: ["*Body.*"], color: C.yellow },
+          { t: 23.62, lines: ["Body. *Úrovně.*"], color: C.blue },
+          { t: 24.39, lines: ["Body. Úrovně. *Série.*"], color: C.coral },
         ]}
         max={118}
       />
@@ -437,8 +437,8 @@ export const Xp: React.FC<Props> = ({ from }) => {
         from={from}
         accent={C.mint}
         items={[
-          { t: 25.04, lines: ["*Mozek*", "miluje"], color: C.mint },
-          { t: 25.93, lines: ["malé *výhry.*"], color: C.yellow },
+          { t: 25.12, lines: ["*Mozek*", "miluje"], color: C.mint },
+          { t: 26.07, lines: ["malé *výhry.*"], color: C.yellow },
         ]}
         max={140}
       />
@@ -479,8 +479,8 @@ export const Win: React.FC<Props> = ({ from }) => {
         from={from}
         accent={C.mint}
         items={[
-          { t: 28.62, lines: ["*Jo!*"], color: C.mint, shake: true },
-          { t: 29.08, lines: ["Jdeš na to!"], color: C.yellow },
+          { t: 28.81, lines: ["*Jo!*"], color: C.mint, shake: true },
+          { t: 29.31, lines: ["Jdeš na to!"], color: C.yellow },
         ]}
         max={170}
       />
@@ -502,7 +502,7 @@ export const Context: React.FC<Props> = ({ from }) => {
   const frame = useCurrentFrame();
   const card = pop(frame, 6, 12, 150);
   const needle = interpolate(frame, [8, 30, 44, 60, 70], [-60, 55, -25, 25, 0], { ...clamp, easing: (x) => x });
-  const second = Math.round((31.6 - 29.8) * FPS);
+  const second = Math.round((31.85 - 30.03) * FPS);
   return (
     <Shell>
       <Glow color={C.blue} y={1000} />
@@ -511,8 +511,8 @@ export const Context: React.FC<Props> = ({ from }) => {
         from={from}
         accent={C.yellow}
         items={[
-          { t: 29.83, lines: ["A ano…", "nejde to *samo*", "od sebe."], color: C.coral },
-          { t: 31.6, lines: ["Záleží na tom,", "*jak to uděláš.*"], color: C.yellow },
+          { t: 30.1, lines: ["A ano…", "nejde to *samo*", "od sebe."], color: C.coral },
+          { t: 31.85, lines: ["Záleží na tom,", "*jak to uděláš.*"], color: C.yellow },
         ]}
         max={118}
       />
@@ -537,9 +537,9 @@ export const Context: React.FC<Props> = ({ from }) => {
 
 export const End: React.FC<Props> = ({ from }) => {
   const frame = useCurrentFrame();
-  const icon = pop(frame, Math.round((35.75 - 33.5) * FPS), 8, 180);
-  const pro = pop(frame, Math.round((35.75 - 33.5) * FPS) + 8, 10, 150);
-  const url = pop(frame, Math.round((35.75 - 33.5) * FPS) + 16, 12, 140);
+  const icon = pop(frame, Math.round((35.95 - 33.69) * FPS), 8, 180);
+  const pro = pop(frame, Math.round((35.95 - 33.69) * FPS) + 8, 10, 150);
+  const url = pop(frame, Math.round((35.95 - 33.69) * FPS) + 16, 12, 140);
   return (
     <Shell>
       <Glow color={C.violet} y={1100} size={1100} />
@@ -550,8 +550,8 @@ export const End: React.FC<Props> = ({ from }) => {
         from={from}
         accent={C.yellow}
         items={[
-          { t: 33.58, lines: ["Proto u nás", "procvičuješ", "*jako ve hře.*"], color: C.yellow },
-          { t: 35.75, lines: ["*Zkus to!*"], color: C.yellow },
+          { t: 33.76, lines: ["Proto u nás", "procvičuješ", "*jako ve hře.*"], color: C.yellow },
+          { t: 35.95, lines: ["*Zkus to!*"], color: C.yellow },
         ]}
         max={128}
       />
