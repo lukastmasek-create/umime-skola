@@ -473,10 +473,16 @@ html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transfo
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.home-px .home-game-shortcuts {
+.home-px .home-game-shortcut-group {
   margin-top: clamp(24px, 3vw, 38px);
   padding-top: clamp(20px, 2.5vw, 30px);
   border-top: 1px solid #8fd0ff55;
+}
+.home-px .home-game-shortcut-heading {
+  margin: 0 0 12px;
+  color: var(--home-cream);
+  font: 800 1.125rem/1.35 var(--font-body), system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
 .home-px .home-destination--compact .home-destination-art { aspect-ratio: 2.4; }
 .home-px .home-destination--compact .home-destination-action {
