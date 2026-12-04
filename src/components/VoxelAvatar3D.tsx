@@ -1,0 +1,220 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { prefersReducedMotion } from "@/lib/motion";
+import type { AvatarForm, FigureTraits } from "@/lib/voxel-forms";
+import { startVoxelMorph, type VoxelMorph, type VoxelPose } from "./voxel-morph";
+import { createVoxelFigure, createVoxelForm, type VoxelFormObject } from "./voxel-form";
+import type { FormState } from "./Avatar3D";
+
+const HEIGHT = 1.9;
+
+// Postavička z kostek pro avatary, které mají jen SVG: stojí na místě, dýchá, tažením se otáčí
+// a kliknutím se rozpadne a složí ve své vozidlo nebo předmět (stejně jako 3D avatary).
+// Načítá se přes next/dynamic (ProfileAvatar), takže three.js stahuje jen ten, kdo ji vidí.
+export default function VoxelAvatar3D({
+  traits,
+  label,
+  forms,
+  formRef,
+  clickTransforms,
+  onTransform,
+  onReady,
+  onError,
+}: {
+  traits: FigureTraits;
+  label: string;
+  forms: AvatarForm[];
+  formRef?: { current: (() => FormState) | null };
+  clickTransforms?: boolean;
+  onTransform?: (state: FormState) => void;
+  onReady: () => void;
+  onError: () => void;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const handlers = useRef({ onReady, onError, onTransform, clickTransforms, forms });
+  useEffect(() => {
+    handlers.current = { onReady, onError, onTransform, clickTransforms, forms };
+  });
+  const traitsKey = JSON.stringify(traits);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      handlers.current.onError();
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
+    renderer.domElement.style.touchAction = "pan-y";
+    el.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = env;
+    scene.environmentIntensity = 0.8;
+    const key = new THREE.DirectionalLight(0xfff1dc, 2.2);
+    key.position.set(-2.5, 4, 4);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.radius = 6;
+    key.shadow.bias = -0.0005;
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xdfe8ff, 1.2);
+    rim.position.set(2, 3, -4);
+    scene.add(rim);
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(1.4, 48), new THREE.ShadowMaterial({ opacity: 0.16 }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+    const resize = () => {
+      const { clientWidth: w, clientHeight: h } = el;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const distance = Math.max(5.1, HEIGHT / (1.72 * halfFov), 2.2 / (1.75 * halfFov * Math.max(.25, camera.aspect)));
+      camera.position.set(0, HEIGHT / 2 + .18, distance);
+      camera.lookAt(0, HEIGHT / 2, 0);
+      camera.updateProjectionMatrix();
+    };
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(el);
+    resize();
+
+    const pivot = new THREE.Group();
+    scene.add(pivot);
+    const figure = createVoxelFigure(JSON.parse(traitsKey) as FigureTraits, pivot, HEIGHT);
+    const reduceMotion = prefersReducedMotion();
+    let morph: VoxelMorph | null = null;
+    let shape: VoxelFormObject | null = null;
+    let shapeIndex = -1;
+    let characterPose: VoxelPose | null = null;
+    let time = 0;
+    let shapeTime = 0;
+
+    // Postavička → první tvar → další → … → zpět postavička.
+    const toggleForm = (): FormState => {
+      const list = handlers.current.forms;
+      if (!list.length) return { on: false, back: false };
+      const still = prefersReducedMotion();
+      if (morph) {
+        morph.finish();
+        morph = null;
+      }
+      if (!shape || shapeIndex + 1 < list.length) {
+        if (!shape) characterPose = figure.capture();
+        const leaving = shape;
+        shapeIndex = shape ? shapeIndex + 1 : 0;
+        shape = createVoxelForm(list[shapeIndex], characterPose!, pivot);
+        shapeTime = 0;
+        figure.group.visible = false;
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), leaving?.capture() ?? characterPose);
+        leaving?.dispose();
+        return { on: true, back: shapeIndex >= list.length - 1 };
+      }
+      const leavingPose = shape.capture();
+      shape.dispose();
+      shape = null;
+      shapeIndex = -1;
+      figure.group.visible = true;
+      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), leavingPose);
+      return { on: false, back: false };
+    };
+    if (formRef) formRef.current = toggleForm;
+
+    let dragX: number | null = null;
+    let moved = 0;
+    let hop = 0;
+    const onDown = (e: PointerEvent) => {
+      dragX = e.clientX;
+      moved = 0;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (dragX === null) return;
+      if (e.buttons === 0) {
+        dragX = null;
+        return;
+      }
+      const dx = e.clientX - dragX;
+      dragX = e.clientX;
+      moved += Math.abs(dx);
+      (shape?.group ?? figure.group).rotation.y += dx * 0.012;
+    };
+    const onUp = () => {
+      if (dragX !== null && moved < 6) {
+        if (handlers.current.clickTransforms) handlers.current.onTransform?.(toggleForm());
+        else hop = 1;
+      }
+      dragX = null;
+    };
+    const onCancel = () => {
+      dragX = null;
+    };
+    const canvas = renderer.domElement;
+    canvas.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
+
+    const clock = new THREE.Clock();
+    const tick = () => {
+      const dt = Math.min(clock.getDelta(), 0.1);
+      if (!reduceMotion) {
+        time += dt;
+        hop = Math.max(0, hop - dt * 2.5);
+        figure.group.position.y = Math.sin(hop * Math.PI) * .25;
+        figure.group.scale.set(1 - .012 * Math.sin(time * 2.1), 1 + .02 * Math.sin(time * 2.1), 1 - .012 * Math.sin(time * 2.1));
+        figure.animate(time, dt);
+        if (shape) shape.animate((shapeTime += dt), dt);
+      }
+      if (morph && (prefersReducedMotion() || !morph.update(dt))) {
+        morph.finish();
+        morph = null;
+      }
+      renderer.render(scene, camera);
+    };
+    const visibility = new IntersectionObserver(([entry]) => {
+      clock.getDelta();
+      renderer.setAnimationLoop(entry.isIntersecting ? tick : null);
+    });
+    visibility.observe(el);
+    renderer.render(scene, camera);
+    handlers.current.onReady();
+
+    return () => {
+      visibility.disconnect();
+      resizeObserver.disconnect();
+      renderer.setAnimationLoop(null);
+      canvas.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+      morph?.finish();
+      shape?.dispose();
+      figure.dispose();
+      if (formRef) formRef.current = null;
+      ground.geometry.dispose();
+      (ground.material as THREE.Material).dispose();
+      env.dispose();
+      pmrem.dispose();
+      renderer.dispose();
+      canvas.remove();
+    };
+  }, [traitsKey, formRef]);
+
+  return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
+}

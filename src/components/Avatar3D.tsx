@@ -272,11 +272,12 @@ export default function Avatar3D({
         shape = createVoxelForm(list[shapeIndex], characterPose, pivot);
         shapeTime = 0;
         model.visible = false;
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.pose, leaving?.pose ?? characterPose);
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), leaving?.capture() ?? characterPose);
         leaving?.dispose();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
       const leaving = shape;
+      const leavingPose = leaving.capture();
       shape = null;
       shapeIndex = -1;
       model.visible = true;
@@ -284,7 +285,7 @@ export default function Avatar3D({
       leaving.dispose();
       if (character && !still) {
         model.visible = false;
-        morph = startVoxelMorph(pivot, model, character, leaving.pose);
+        morph = startVoxelMorph(pivot, model, character, leavingPose);
       }
       return { on: false, back: false };
     };

@@ -4,7 +4,9 @@ type Cell = { position: THREE.Vector3; color: THREE.Color };
 export type VoxelPose = { cells: Cell[]; center: THREE.Vector3; size: number };
 export type VoxelMorph = { update: (delta: number) => boolean; finish: () => void; mesh: THREE.InstancedMesh };
 
-const MAX_CELLS = 720;
+const MAX_CELLS = 1600;
+// Jemnost mřížky: postava se rozpadne na kostičky o velikosti 1/GRID své výšky.
+export const GRID = 34;
 const DURATION = 1.16;
 
 function colorOf(material: THREE.Material) {
@@ -46,7 +48,7 @@ export function captureVoxelPose(model: THREE.Object3D, parent: THREE.Object3D):
   const size = Math.max(dimensions.x, dimensions.y, dimensions.z);
   if (!parts.length || !(size > 0)) return null;
 
-  const cellSize = size / 23;
+  const cellSize = size / GRID;
   const pixels = new Map<THREE.Texture, Uint8ClampedArray | null>();
   const occupied = new Map<string, Cell>();
   const local = new THREE.Vector3(), point = new THREE.Vector3(), uv = new THREE.Vector2();
@@ -66,7 +68,7 @@ export function captureVoxelPose(model: THREE.Object3D, parent: THREE.Object3D):
       const texture = (material as THREE.MeshStandardMaterial).map;
       if (texture && !pixels.has(texture)) pixels.set(texture, texturePixels(texture));
       const textureData = texture && pixels.get(texture);
-      const stride = Math.max(3, Math.floor(group.count / 2400) * 3);
+      const stride = Math.max(3, Math.floor(group.count / 9000) * 3);
       for (let i = group.start; i + 2 < group.start + group.count; i += stride) {
         const a = indices ? indices.getX(i) : i;
         const b = indices ? indices.getX(i + 1) : i + 1;
@@ -152,7 +154,7 @@ export function startVoxelMorph(parent: THREE.Object3D, model: THREE.Object3D, n
       cube.rotation.set(turn * .34, turn * .76, turn * .21);
       const resolve = 1 - ease(clamp((progress - .82) / .18));
       const appear = original ? 1 : .24 + ease(clamp(progress * 5 + phase * .28)) * .76;
-      const scale = span / 23 * (.54 + phase * .38) * appear * resolve;
+      const scale = span / GRID * (.54 + phase * .38) * appear * resolve;
       cube.scale.setScalar(Math.max(scale, .00001));
       cube.updateMatrix();
       mesh.setMatrixAt(i, cube.matrix);

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Avatar } from "@/components/Avatar";
 import { AvatarFrame } from "@/components/AvatarFrame";
 import { getAvatarModel } from "@/lib/avatars3d";
+import { getAvatar } from "@/lib/avatars";
 import type { FrameId } from "@/lib/cosmetics";
 import { getAvatarForms } from "@/lib/voxel-forms";
 import type { FormState } from "@/components/Avatar3D";
@@ -12,6 +13,8 @@ import type { AvatarCustom, AvatarParts } from "@/lib/avatar-custom";
 
 // three.js se stáhne jen tehdy, když má zvolený avatar 3D model.
 const Avatar3D = dynamic(() => import("@/components/Avatar3D"), { ssr: false });
+// Avatary jen s SVG dostanou v profilu postavičku z kostek, aby se také mohly proměnit.
+const VoxelAvatar3D = dynamic(() => import("@/components/VoxelAvatar3D"), { ssr: false });
 
 // Avatar v hlavičce profilu: živá 3D postava, pokud ji avatar má, jinak (a do načtení) SVG.
 export function ProfileAvatar({
@@ -38,8 +41,10 @@ export function ProfileAvatar({
   // Popisky tlačítka proměny; bez nich se tlačítko nezobrazí.
   transformLabels?: { to: string; back: string };
 }) {
-  const model = getAvatarModel(id);
+  const glb = getAvatarModel(id);
   const forms = getAvatarForms(id);
+  // Co se v profilu kreslí ve 3D: model z Blenderu, nebo postavička z kostek (jen tam, kde jde proměnit).
+  const model = glb ?? (transformLabels && forms ? `voxel:${id}` : null);
   const formRef = useRef<(() => FormState) | null>(null);
   const [transformed, setTransformed] = useState<{ model: string | null } & FormState>({ model, on: false, back: false });
   const current = transformed.model === model ? transformed : { on: false, back: false };
@@ -69,9 +74,10 @@ export function ProfileAvatar({
         </span>
       )}
       <div className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>
+        {glb ? (
         <Avatar3D
           key={model}
-          src={model}
+          src={glb}
           label={label}
           custom={custom}
           onParts={onParts}
@@ -84,6 +90,21 @@ export function ProfileAvatar({
           onReady={() => setState({ model, status: "ready" })}
           onError={() => setState({ model, status: "failed" })}
         />
+        ) : (
+          forms && (
+            <VoxelAvatar3D
+              key={model}
+              traits={getAvatar(id)}
+              label={label}
+              forms={forms}
+              formRef={formRef}
+              clickTransforms={Boolean(transformLabels)}
+              onTransform={(next) => setTransformed({ model, ...next })}
+              onReady={() => setState({ model, status: "ready" })}
+              onError={() => setState({ model, status: "failed" })}
+            />
+          )
+        )}
       </div>
       {ready && forms && transformLabels && (
         <button

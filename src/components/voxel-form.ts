@@ -1,13 +1,17 @@
 import * as THREE from "three";
-import { buildFormModel, FORM_MOTION, FORM_YAW, type AvatarForm, type EmitterSpec, type FormCell, type FormRole, type Paint, type PartSpec } from "@/lib/voxel-forms";
+import {
+  buildAvatarFigure, buildFormModel, FORM_MOTION, FORM_YAW,
+  type AvatarForm, type EmitterSpec, type FigureTraits, type FormCell, type FormModel, type FormMotion, type FormRole, type Paint, type PartSpec,
+} from "@/lib/voxel-forms";
 import type { VoxelPose } from "./voxel-morph";
 
-const MAX_MORPH_CELLS = 720;
+const MAX_MORPH_CELLS = 1600;
 const MAX_PARTICLES = 90;
 
 export type VoxelFormObject = {
   group: THREE.Group;
-  pose: VoxelPose;
+  /** Kostičky tvaru v souřadnicích rodiče, jak právě stojí (i po otočení tažením). */
+  capture: () => VoxelPose;
   animate: (time: number, dt: number) => void;
   dispose: () => void;
 };
@@ -56,21 +60,50 @@ const AXES = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: 
  * (wheels, propellers, flags, a hammer) and particles (exhaust, smoke, sparks, bubbles) play in `animate`.
  */
 export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D): VoxelFormObject {
-  const cs = character.size / 23;
   const palette = paletteOf(character);
-  const paint = (c: Paint) => (c.startsWith("#") ? new THREE.Color(c) : palette[c as FormRole].clone());
-  const model = buildFormModel(form);
   let floor = Infinity;
   for (const cell of character.cells) floor = Math.min(floor, cell.position.y);
-  floor -= cs / 2;
+  floor -= character.size / 68;
+  return createVoxelObject(buildFormModel(form), parent, {
+    cs: character.size / 23,
+    paint: (c) => (c.startsWith("#") ? new THREE.Color(c) : palette[c as FormRole].clone()),
+    position: new THREE.Vector3(character.center.x, floor, character.center.z),
+    yaw: FORM_YAW[form.kind],
+    motion: FORM_MOTION[form.kind],
+    size: character.size,
+    name: "Voxel form",
+  });
+}
 
+/** Postavička z kostek pro avatary bez 3D modelu, vysoká `height`, stojí na y = 0 rodiče. */
+export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, height: number): VoxelFormObject {
+  const model = buildAvatarFigure(traits);
+  let top = 0;
+  for (const cell of model.cells) top = Math.max(top, cell.y + .5 + model.cell / 2);
+  const cs = height / top;
+  return createVoxelObject(model, parent, {
+    cs,
+    paint: (c) => new THREE.Color(c.startsWith("#") ? c : "#b5c8e3"),
+    position: new THREE.Vector3(0, 0, 0),
+    yaw: 0,
+    motion: "still",
+    size: height,
+    name: "Voxel figure",
+  });
+}
+
+type ObjectOptions = { cs: number; paint: (c: Paint) => THREE.Color; position: THREE.Vector3; yaw: number; motion: FormMotion; size: number; name: string };
+
+function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: ObjectOptions): VoxelFormObject {
+  const { cs, paint, motion } = options;
   const group = new THREE.Group();
-  group.name = "Voxel form";
-  group.position.set(character.center.x, floor, character.center.z);
-  group.rotation.y = FORM_YAW[form.kind];
+  group.name = options.name;
+  group.position.copy(options.position);
+  group.rotation.y = options.yaw;
   parent.add(group);
 
-  const geometry = new THREE.BoxGeometry(cs, cs, cs);
+  const geometry = new THREE.BoxGeometry(cs * model.cell, cs * model.cell, cs * model.cell);
+  const dot = new THREE.BoxGeometry(cs, cs, cs);
   const solid = new THREE.MeshStandardMaterial({ roughness: .8, metalness: .08 });
   const glow = new THREE.MeshBasicMaterial({ toneMapped: false });
   const toLocal = (x: number, y: number, z: number, out = new THREE.Vector3()) => out.set(x * cs, (y + .5) * cs, z * cs);
@@ -88,7 +121,7 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
     group.add(part);
     const mesh = new THREE.InstancedMesh(geometry, spec.glow ? glow : solid, cells.length);
     mesh.castShadow = !spec.glow;
-    const colors = cells.map((cell) => paint(cell.c));
+    const colors = cells.map((cell) => paint(cell.c).multiplyScalar(cell.t ?? 1));
     cells.forEach((cell, i) => {
       toLocal(cell.x - spec.pivot[0], cell.y - spec.pivot[1], cell.z - spec.pivot[2], holder.position);
       holder.updateMatrix();
@@ -103,7 +136,7 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
   // Částice: malá zásoba kostiček na zdroj, které se znovu používají.
   const emitters: EmitterObject[] = model.emitters.map((spec) => {
     const count = Math.min(MAX_PARTICLES, Math.ceil((spec.burst ? spec.burst.count * Math.ceil(spec.life / spec.burst.period + 1) : spec.rate * spec.life) * 1.2) + 2);
-    const mesh = new THREE.InstancedMesh(geometry, spec.glow ? glow : solid, count);
+    const mesh = new THREE.InstancedMesh(dot, spec.glow ? glow : solid, count);
     mesh.frustumCulled = false;
     holder.position.set(0, 0, 0);
     holder.scale.setScalar(0);
@@ -114,22 +147,23 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
   });
 
   // Cíl proměny: stejné kostky v souřadnicích rodiče, seřazené odspodu jako při rozpadu postavy.
-  group.updateMatrix();
   const cells = model.cells;
   const order = cells.map((_, i) => i).sort((a, b) => cells[a].y - cells[b].y || Math.atan2(cells[a].z, cells[a].x) - Math.atan2(cells[b].z, cells[b].x));
   const skip = Math.max(1, order.length / MAX_MORPH_CELLS);
   const picked = Array.from({ length: Math.min(MAX_MORPH_CELLS, order.length) }, (_, i) => order[Math.floor(i * skip)]);
-  const poseCells = picked.map((i) => ({
-    position: toLocal(cells[i].x, cells[i].y, cells[i].z).applyMatrix4(group.matrix),
-    color: colorsByCell.get(cells[i])!.clone(),
-  }));
-  const bounds = new THREE.Box3().setFromPoints(poseCells.map((c) => c.position));
-  // Velikost kostek během proměny se řídí velikostí postavy, aby se kostky nezvětšily.
-  const pose: VoxelPose = { cells: poseCells, center: bounds.getCenter(new THREE.Vector3()), size: character.size };
+  const capture = (): VoxelPose => {
+    group.updateMatrix();
+    const poseCells = picked.map((i) => ({
+      position: toLocal(cells[i].x, cells[i].y, cells[i].z).applyMatrix4(group.matrix),
+      color: colorsByCell.get(cells[i])!.clone(),
+    }));
+    const bounds = new THREE.Box3().setFromPoints(poseCells.map((c) => c.position));
+    // Velikost kostek během proměny se řídí velikostí postavy, aby se kostky nezvětšily.
+    return { cells: poseCells, center: bounds.getCenter(new THREE.Vector3()), size: options.size };
+  };
 
   const baseY = group.position.y;
   const baseYaw = group.rotation.y;
-  const motion = FORM_MOTION[form.kind];
   const color = new THREE.Color();
   const dim = new THREE.Color("#1d1830");
 
@@ -148,7 +182,8 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
         partCells.forEach((cell, i) => {
           const along = cell.x - spec.pivot[0];
           const sway = Math.sin(t * anim.speed - Math.abs(along) * .9) * anim.amp * Math.min(1, Math.abs(along) / 2);
-          toLocal(along, cell.y - spec.pivot[1], cell.z - spec.pivot[2] + sway, holder.position);
+          const up = anim.axis === "y" ? sway : 0;
+          toLocal(along, cell.y - spec.pivot[1] + up, cell.z - spec.pivot[2] + sway - up, holder.position);
           holder.scale.setScalar(1);
           holder.updateMatrix();
           mesh.setMatrixAt(i, holder.matrix);
@@ -219,7 +254,7 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
 
   return {
     group,
-    pose,
+    capture,
     animate(time, dt) {
       if (motion === "drive") {
         group.position.y = baseY + Math.abs(Math.sin(time * 9)) * cs * .12;
@@ -243,6 +278,7 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
       for (const part of parts) part.mesh.dispose();
       for (const emitter of emitters) emitter.mesh.dispose();
       geometry.dispose();
+      dot.dispose();
       solid.dispose();
       glow.dispose();
     },

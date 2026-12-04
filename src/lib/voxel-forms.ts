@@ -7,7 +7,8 @@
 export type FormRole = "main" | "second" | "accent" | "light" | "dark";
 export type Paint = FormRole | `#${string}`;
 export type Vec3 = [number, number, number];
-export type FormCell = { x: number; y: number; z: number; c: Paint; p: string };
+// t = odstín kostičky (lehký šum jasu), aby plochy z menších kostek nepůsobily ploše.
+export type FormCell = { x: number; y: number; z: number; c: Paint; p: string; t?: number };
 export type FormMotion = "drive" | "hover" | "spin" | "sail" | "still";
 export type Axis = "x" | "y" | "z";
 
@@ -15,7 +16,7 @@ export type PartAnim =
   | { kind: "spin"; axis: Axis; speed: number }
   | { kind: "swing"; axis: Axis; amp: number; speed: number; phase?: number }
   | { kind: "strike"; axis: Axis; amp: number; speed: number }
-  | { kind: "wave"; amp: number; speed: number }
+  | { kind: "wave"; amp: number; speed: number; axis?: "y" | "z" }
   | { kind: "blink"; speed: number }
   | { kind: "flicker"; speed: number }
   | { kind: "float"; amp: number; speed: number };
@@ -34,12 +35,13 @@ export type EmitterSpec = {
   glow?: boolean;
   burst?: { period: number; count: number };
 };
-export type FormModel = { cells: FormCell[]; parts: Record<string, PartSpec>; emitters: EmitterSpec[] };
+// cell = velikost kostičky v jednotkách mřížky (po zjemnění 1/2).
+export type FormModel = { cells: FormCell[]; parts: Record<string, PartSpec>; emitters: EmitterSpec[]; cell: number };
 
 export type FormKind =
   | "car" | "plane" | "rocket" | "ufo" | "ship" | "submarine" | "tower" | "castle" | "house" | "igloo" | "treehouse"
   | "mushroom" | "carriage" | "anvil" | "train" | "helicopter" | "balloon" | "windmill" | "lighthouse" | "ferris"
-  | "fountain" | "tractor";
+  | "fountain" | "tractor" | "broom" | "carpet" | "motorbike" | "bus" | "sled" | "wagon" | "firetruck";
 
 type FormOptions = { ears?: boolean; tail?: boolean; haunted?: boolean };
 export type AvatarForm = { kind: FormKind; options?: FormOptions };
@@ -47,7 +49,8 @@ export type AvatarForm = { kind: FormKind; options?: FormOptions };
 const car = (o: FormOptions = {}): AvatarForm => ({ kind: "car", options: o });
 const f = (kind: FormKind, options?: FormOptions): AvatarForm => ({ kind, options });
 
-// Postava → tvary, kterými se kliknutím postupně prochází (postava → první → druhý → zpět postava).
+// Postava → tvary, kterými se kliknutím postupně prochází (postava → první → druhý → … → zpět postava).
+// Každá postava má mezi tvary aspoň jedno vozidlo.
 const AVATAR_FORMS: Record<string, AvatarForm[]> = {
   fox: [car({ ears: true, tail: true }), f("tractor")],
   cat: [car({ ears: true, tail: true }), f("balloon")],
@@ -63,19 +66,58 @@ const AVATAR_FORMS: Record<string, AvatarForm[]> = {
   zralok: [f("submarine"), f("ship")],
   "pearl-diver": [f("submarine"), f("lighthouse")],
   wizard: [f("tower"), f("balloon")],
-  carodejnice: [f("tower"), f("mushroom")],
-  "moon-witch": [f("tower"), f("ferris")],
-  "dragon-mage": [f("tower"), f("castle")],
+  carodejnice: [f("tower"), f("broom"), f("mushroom")],
+  "moon-witch": [f("tower"), f("broom"), f("ferris")],
+  "dragon-mage": [f("tower"), f("carpet"), f("castle")],
+  // Avatary bez 3D modelu: postavička z kostek podle SVG (buildAvatarFigure) a její vozidlo.
+  ninja: [f("motorbike"), f("helicopter")],
+  king: [f("carriage"), f("castle")],
+  founder: [car(), f("house")],
+  chemik: [f("balloon"), f("fountain")],
+  captain: [f("ship"), f("lighthouse")],
+  "sea-wolf": [f("ship"), f("submarine")],
+  mermaid: [f("submarine"), f("fountain")],
+  fairy: [f("carpet"), f("mushroom")],
+  ranger: [f("tractor"), f("treehouse")],
+  knight: [f("carriage"), f("castle")],
+  princess: [f("carriage"), f("castle")],
+  diver: [f("submarine"), f("lighthouse")],
+  octopus: [f("submarine"), f("ship")],
+  frog: [f("ship"), f("mushroom")],
+  penguin: [f("sled"), f("igloo")],
+  unicorn: [f("balloon"), f("castle")],
+  koala: [car({ ears: true }), f("treehouse")],
+  llama: [f("wagon"), f("windmill")],
+  capybara: [f("bus", { ears: true }), f("fountain")],
+  yeti: [f("sled"), f("igloo")],
+  doctor: [f("helicopter"), f("house")],
+  chef: [f("bus"), f("house")],
+  firefighter: [f("firetruck"), f("helicopter")],
+  detective: [car(), f("lighthouse")],
+  pilot: [f("plane"), f("helicopter")],
+  inventor: [f("balloon"), f("windmill")],
+  archaeologist: [f("wagon"), f("tower")],
+  sailor: [f("ship"), f("lighthouse")],
+  explorer: [f("balloon"), f("treehouse")],
+  elf: [f("wagon"), f("treehouse")],
+  dwarf: [f("train"), f("anvil")],
+  vampire: [f("broom"), f("castle")],
+  mummy: [f("carpet"), f("tower")],
+  "robot-dino": [f("rocket"), f("train")],
+  phoenix: [f("plane"), f("rocket")],
+  cosmic: [f("ufo"), f("rocket")],
+  piratka: [f("ship"), f("lighthouse")],
+  kosmonautka: [f("rocket"), f("ufo")],
   dragon: [f("castle"), f("train")],
   princ: [f("castle"), f("carriage")],
   "royal-guard": [f("castle"), f("train")],
-  panda: [f("house"), f("ferris")],
-  ghost: [f("house", { haunted: true }), f("ferris")],
-  winter: [f("igloo"), f("train")],
-  "forest-spirit": [f("treehouse"), f("windmill")],
-  veverka: [f("treehouse"), f("ferris")],
-  skritek: [f("mushroom"), f("windmill")],
-  "amber-druid": [f("mushroom"), f("fountain")],
+  panda: [f("house"), f("bus", { ears: true }), f("ferris")],
+  ghost: [f("house", { haunted: true }), f("ship", { haunted: true }), f("ferris")],
+  winter: [f("igloo"), f("sled"), f("train")],
+  "forest-spirit": [f("treehouse"), f("wagon"), f("windmill")],
+  veverka: [f("treehouse"), f("motorbike", { tail: true }), f("ferris")],
+  skritek: [f("mushroom"), f("wagon"), f("windmill")],
+  "amber-druid": [f("mushroom"), f("carpet"), f("fountain")],
   pumpkin: [f("carriage"), f("house")],
   blacksmith: [f("anvil"), f("train")],
 };
@@ -88,14 +130,16 @@ export function getAvatarForms(id: string | null | undefined): AvatarForm[] | nu
 export const FORM_YAW: Record<FormKind, number> = {
   car: -0.55, plane: -0.55, rocket: 0.4, ufo: 0, ship: -0.55, submarine: -0.55, tower: 0.35, castle: 0.35, house: 0.45,
   igloo: 0.5, treehouse: 0.4, mushroom: 0.35, carriage: -0.55, anvil: -0.5, train: -0.55, helicopter: -0.55, balloon: 0.3,
-  windmill: 0.3, lighthouse: 0.3, ferris: 0.25, fountain: 0.3, tractor: -0.55,
+  windmill: 0.3, lighthouse: 0.3, ferris: 0.25, fountain: 0.3, tractor: -0.55, broom: -0.55, carpet: -0.45,
+  motorbike: -0.55, bus: -0.55, sled: -0.55, wagon: -0.55, firetruck: -0.55,
 };
 
 export const FORM_MOTION: Record<FormKind, FormMotion> = {
   car: "drive", plane: "hover", rocket: "hover", ufo: "spin", ship: "sail", submarine: "hover", tower: "still",
   castle: "still", house: "still", igloo: "still", treehouse: "still", mushroom: "still", carriage: "drive", anvil: "still",
   train: "drive", helicopter: "hover", balloon: "hover", windmill: "still", lighthouse: "still", ferris: "still",
-  fountain: "still", tractor: "drive",
+  fountain: "still", tractor: "drive", broom: "hover", carpet: "hover", motorbike: "drive", bus: "drive", sled: "drive",
+  wagon: "drive", firetruck: "drive",
 };
 
 const TIRE = "#1d1830", RIM = "#cfc8e4", GLASS = "#7fb8ff", LAMP = "#ffd24d", RED = "#ff5a5a", FLAME = "#ff8a3d";
@@ -167,22 +211,39 @@ class Grid {
     }
   }
   /** Jen kostky na povrchu, vycentrované v x a z, spodek na y = 0; stejně se posunou osy částí a zdroje částic. */
+  /**
+   * Každá kostka mřížky se rozdělí na 2 × 2 × 2 menší. Vnitřní se vynechají a na hranách a rozích
+   * plných těles se odeberou vnější, takže tvary mají zkosené hrany a víc detailu.
+   */
   model(): FormModel {
     const all = [...this.cells.values()];
-    const hidden = (x: number, y: number, z: number, p: string) => this.cells.get(`${x},${y},${z}`)?.p === p;
-    const shell = all.filter(({ x, y, z, p }) =>
-      !hidden(x + 1, y, z, p) || !hidden(x - 1, y, z, p) || !hidden(x, y + 1, z, p) || !hidden(x, y - 1, z, p) || !hidden(x, y, z + 1, p) || !hidden(x, y, z - 1, p));
+    const filled = (x: number, y: number, z: number, p: string) => this.cells.get(`${x},${y},${z}`)?.p === p;
+    const shell: FormCell[] = [];
+    for (const v of all) {
+      const { x, y, z, p } = v;
+      let neighbours = 0;
+      for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) if (filled(x + a, y + b, z + c, p)) neighbours++;
+      if (neighbours === 6) continue;
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+        const open = +!filled(x + sx, y, z, p) + +!filled(x, y + sy, z, p) + +!filled(x, y, z + sz, p);
+        if (open === 0 || (open >= 2 && neighbours >= 3)) continue;
+        const hash = Math.sin((x * 2 + sx) * 12.99 + (y * 2 + sy) * 78.23 + (z * 2 + sz) * 37.72) * 43758.5;
+        shell.push({ ...v, x: x + sx * .25, y: y + sy * .25, z: z + sz * .25, t: .93 + (hash - Math.floor(hash)) * .1 });
+      }
+    }
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, z0 = Infinity, z1 = -Infinity;
     for (const v of shell) {
       x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z);
     }
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    y0 += .25; // spodní plocha nejnižší kostičky leží na nule
     const move = ([x, y, z]: Vec3): Vec3 => [x - cx, y - y0, z - cz];
     const parts = Object.fromEntries(Object.entries(this.parts).map(([name, spec]) => [name, { ...spec, pivot: move(spec.pivot) }]));
     return {
       cells: shell.map((v) => ({ ...v, x: v.x - cx, y: v.y - y0, z: v.z - cz })),
       parts,
       emitters: this.emitters.map((e) => ({ ...e, at: move(e.at) })),
+      cell: .5,
     };
   }
 }
@@ -296,7 +357,8 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
     g.part("beam", { pivot: [0, 3, 0], glow: true }, () => g.disc(0, 0, 2, 3, 3, LAMP));
     g.emit({ at: [0, 2, 0], area: [3, 0, 3], dir: [0, -3, 0], spread: .3, rate: 14, life: .8, size: .35, grow: .4, colors: ["#9dffb0", LAMP], glow: true });
   },
-  ship(g) {
+  ship(g, o) {
+    const sail = o.haunted ? "dark" : "light";
     for (let y = 0; y <= 4; y++) {
       const w = 1 + y;
       g.box(-9 + (4 - y), 9 - (4 - y), y, y, -w, w, y < 2 ? "dark" : "main");
@@ -307,16 +369,25 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
     g.box(-9, 8, 4, 4, 5, 5, "light");
     g.box(0, 0, 6, 19, 0, 0, WOOD);
     g.part("sail", { pivot: [1, 12, 0], anim: { kind: "swing", axis: "y", amp: .12, speed: 1.4 } }, () => {
-      g.box(1, 1, 8, 17, -5, 5, "light");
+      g.box(1, 1, 8, 17, -5, 5, sail);
       g.box(1, 1, 11, 13, -5, 5, "second");
+      if (o.haunted) for (const [y, z] of [[9, -3], [15, 2], [12, 4]]) g.set(1, y, z, "#12102a");
     });
     g.box(-6, -6, 7, 13, 0, 0, WOOD);
-    g.part("jib", { pivot: [-5, 10, 0], anim: { kind: "swing", axis: "y", amp: .12, speed: 1.4, phase: 1 } }, () => g.box(-5, -5, 8, 12, -3, 3, "light"));
-    g.part("flag", { pivot: [0, 18, 0], anim: { kind: "wave", amp: .7, speed: 6 } }, () => g.box(-3, -1, 18, 19, 0, 0, "accent"));
+    g.part("jib", { pivot: [-5, 10, 0], anim: { kind: "swing", axis: "y", amp: .12, speed: 1.4, phase: 1 } }, () => g.box(-5, -5, 8, 12, -3, 3, sail));
+    g.part("flag", { pivot: [0, 18, 0], anim: { kind: "wave", amp: .7, speed: 6 } }, () => g.box(-3, -1, 18, 19, 0, 0, o.haunted ? "dark" : "accent"));
     g.box(-9, -6, 6, 8, -3, 3, "second");
     g.box(-8, -7, 7, 7, 4, 4, GLASS);
     g.box(-8, -7, 7, 7, -4, -4, GLASS);
     g.emit({ at: [12, 1, 0], area: [0, 0, 3], dir: [2, 4, 0], spread: 2, gravity: 14, rate: 10, life: .7, size: .4, grow: .6, colors: [WHITE, "#bfe6ff"] });
+    if (o.haunted) {
+      g.part("lanterns", { pivot: [-9, 8, 0], anim: { kind: "blink", speed: 2.5 }, glow: true }, () => {
+        g.set(-10, 8, 3, "#9dffb0");
+        g.set(-10, 8, -3, "#9dffb0");
+        g.set(9, 7, 0, "#9dffb0");
+      });
+      g.emit({ at: [0, 10, 0], area: [18, 10, 10], dir: [0, .7, 0], spread: .5, rate: 5, life: 2, size: .3, grow: .5, colors: ["#9dffb0", WHITE], glow: true });
+    }
   },
   submarine(g) {
     g.box(-9, 9, 2, 7, -3, 3, "main");
@@ -649,7 +720,258 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
     g.box(-8, -7, 3, 4, -1, 1, "dark");
     g.emit(exhaust([4, 14, 1], [-1, 3, 0], true));
   },
+  firetruck(g) {
+    g.box(-12, 12, 2, 7, -4, 4, "#e0362c");
+    g.box(6, 12, 8, 11, -4, 4, "#e0362c");
+    g.box(10, 12, 9, 10, -3, 3, GLASS);
+    g.box(7, 9, 9, 10, -4, -4, GLASS);
+    g.box(7, 9, 9, 10, 4, 4, GLASS);
+    g.box(-12, 12, 4, 4, -4, 4, "main");
+    g.box(-12, 5, 8, 8, -4, 4, RIM);
+    g.box(13, 13, 2, 4, -4, 4, RIM);
+    g.part("siren", { pivot: [9, 12, 0], anim: { kind: "blink", speed: 5 }, glow: true }, () => {
+      g.set(8, 12, -2, "#4a8bff");
+      g.set(8, 12, 2, RED);
+      g.set(9, 12, 0, "#4a8bff");
+      g.set(10, 12, -2, RED);
+      g.set(10, 12, 2, "#4a8bff");
+    });
+    g.part("ladder", { pivot: [-8, 9, 0], anim: { kind: "swing", axis: "z", amp: .12, speed: 1.2 } }, () => {
+      for (const z of [-2, 2]) g.box(-12, 4, 9, 9, z, z, RIM);
+      for (let x = -11; x <= 3; x += 2) g.box(x, x, 9, 9, -1, 1, RIM);
+    });
+    g.box(-10, -10, 3, 6, 4, 4, "light");
+    g.box(-12, -11, 3, 5, -5, -5, LAMP);
+    g.part("lights", { pivot: [12, 4, 0], anim: { kind: "blink", speed: 1.2 }, glow: true }, () => {
+      g.set(13, 5, -3, LAMP);
+      g.set(13, 5, 3, LAMP);
+    });
+    for (const x of [-8, 0, 8]) for (const z of [-5, 5]) g.wheel(x, 2, z, z, 2, TIRE, RIM, -8);
+    g.box(-13, -13, 6, 6, 0, 0, IRON);
+    g.emit({ at: [-14, 6, 0], dir: [-6, 3, 0], spread: 1.2, gravity: 12, rate: 26, life: .9, size: .35, grow: 1.2, colors: [WATER, "#8fd3ff", WHITE] });
+    g.emit(exhaust([-13, 1, 3], [-3, .5, 0], true));
+  },
+  broom(g) {
+    g.line([-10, 6, 0], [11, 8, 0], WOOD);
+    g.box(-10, -10, 5, 7, -1, 1, "main");
+    g.part("bristles", { pivot: [-10, 6, 0], anim: { kind: "swing", axis: "y", amp: .12, speed: 4 } }, () => {
+      for (let x = -17; x <= -11; x++) {
+        const r = 1 + (-10 - x) * .4;
+        for (let y = -Math.ceil(r); y <= r; y++) for (let z = -Math.ceil(r); z <= r; z++)
+          if (y * y + z * z <= r * r + r * .6) g.set(x, 6 + y, z, (y + z + x) % 3 === 0 ? "#b8862f" : "#d9a441");
+      }
+    });
+    g.box(-3, 2, 8, 8, -1, 1, "main");
+    g.box(-3, -3, 9, 10, -1, 1, "main");
+    g.box(-3, 2, 8, 8, 0, 0, "accent");
+    g.box(6, 6, 5, 7, 0, 0, "dark");
+    g.part("lantern", { pivot: [6, 4, 0], anim: { kind: "swing", axis: "x", amp: .35, speed: 3 }, glow: true }, () => g.box(6, 6, 3, 4, 0, 0, LAMP));
+    g.emit({ at: [-18, 6, 0], area: [0, 2, 2], dir: [-4, .4, 0], spread: .8, rate: 16, life: .8, size: .3, grow: 0, colors: [LAMP, "accent", WHITE], glow: true });
+  },
+  carpet(g) {
+    g.part("carpet", { pivot: [-10, 4, 0], anim: { kind: "wave", axis: "y", amp: .6, speed: 5 } }, () => {
+      for (let x = -9; x <= 9; x++) for (let z = -6; z <= 6; z++) {
+        const edge = Math.abs(x) === 9 || Math.abs(z) === 6;
+        const diamond = (Math.abs(x % 6) + Math.abs(z)) % 6 === 2;
+        g.set(x, 4, z, edge ? "second" : diamond ? "accent" : "main");
+      }
+      for (let z = -6; z <= 6; z += 2) {
+        g.set(-10, 4, z, "light");
+        g.set(10, 4, z, "light");
+      }
+    });
+    g.part("cushion", { pivot: [0, 5, 0], anim: { kind: "float", amp: .3, speed: 5 } }, () => {
+      g.box(-3, 3, 5, 5, -3, 3, "second");
+      g.box(-3, 3, 6, 6, -3, -3, "accent");
+    });
+    g.part("lamp", { pivot: [2, 7, 2], anim: { kind: "flicker", speed: 9 }, glow: true }, () => {
+      g.box(1, 3, 6, 6, 1, 3, LAMP);
+      g.set(2, 7, 2, FLAME);
+    });
+    g.emit({ at: [0, 3, 0], area: [18, 0, 12], dir: [0, -1.2, 0], spread: .6, rate: 12, life: 1, size: .25, grow: 0, colors: [LAMP, "accent", WHITE], glow: true });
+  },
+  motorbike(g, o) {
+    g.wheel(-6, 3, 0, 0, 2.5, TIRE, RIM, -11);
+    g.wheel(7, 3, 0, 0, 2.5, TIRE, RIM, -11);
+    g.line([-6, 3, 1], [-1, 6, 1], "main");
+    g.line([-6, 3, -1], [-1, 6, -1], "main");
+    g.box(-2, 2, 3, 5, -1, 1, IRON);
+    g.box(-1, 4, 6, 7, -1, 1, "main");
+    g.box(0, 3, 7, 7, 0, 0, "light");
+    g.box(-5, -1, 7, 7, -1, 1, "dark");
+    g.box(-7, -5, 6, 6, -1, 1, "main");
+    g.line([7, 3, 1], [5, 9, 1], RIM);
+    g.line([7, 3, -1], [5, 9, -1], RIM);
+    g.box(5, 5, 9, 9, -3, 3, "dark");
+    g.box(5, 9, 6, 6, 0, 0, "accent");
+    g.part("light", { pivot: [6, 8, 0], anim: { kind: "blink", speed: 1.4 }, glow: true }, () => g.set(6, 8, 0, LAMP));
+    g.box(-7, -2, 3, 3, 2, 2, RIM);
+    g.emit(exhaust([-8, 3, 2], [-3, .5, 0]));
+    if (o.tail) g.part("tail", { pivot: [-6, 8, 0], anim: { kind: "swing", axis: "y", amp: .3, speed: 6 } }, () => {
+      g.box(-8, -7, 8, 10, -1, 1, "main");
+      g.box(-10, -9, 10, 12, -1, 1, "main");
+      g.box(-10, -9, 13, 13, -1, 1, "light");
+    });
+  },
+  bus(g, o) {
+    g.box(-11, 11, 2, 10, -4, 4, "main");
+    g.box(-11, 11, 4, 4, -4, 4, "second");
+    g.box(-11, 11, 10, 10, -4, 4, "light");
+    g.part("windows", { pivot: [0, 7, 0], anim: { kind: "blink", speed: .5 }, glow: true }, () => {
+      for (let x = -9; x <= 8; x++) if (x % 3 !== 0) for (const z of [-4, 4]) g.box(x, x, 7, 8, z, z, GLASS);
+    });
+    g.box(11, 11, 6, 9, -3, 3, GLASS);
+    g.box(11, 11, 10, 10, -2, 2, "accent");
+    g.box(-1, 1, 2, 8, 4, 4, "dark");
+    g.part("lights", { pivot: [11, 4, 0], anim: { kind: "blink", speed: 1.2 }, glow: true }, () => {
+      g.set(11, 4, -3, LAMP);
+      g.set(11, 4, 3, LAMP);
+    });
+    g.set(-11, 4, -3, RED);
+    g.set(-11, 4, 3, RED);
+    for (const x of [-7, 7]) for (const z of [-5, 5]) g.wheel(x, 2, z, z, 2, TIRE, RIM, -7);
+    if (o.ears) for (const x of [-8, 8]) g.box(x - 1, x, 11, 12, -1, 0, "dark");
+    g.emit(exhaust([-12, 1, 3], [-3, .5, 0], true));
+  },
+  sled(g) {
+    for (const z of [-3, 3]) {
+      g.box(-8, 8, 0, 0, z, z, RIM);
+      g.set(9, 1, z, RIM);
+      g.box(10, 10, 2, 3, z, z, RIM);
+      g.box(-5, -5, 1, 1, z, z, RIM);
+      g.box(5, 5, 1, 1, z, z, RIM);
+    }
+    g.box(-7, 7, 2, 2, -3, 3, WOOD);
+    g.box(-7, 6, 3, 4, -3, -3, "main");
+    g.box(-7, 6, 3, 4, 3, 3, "main");
+    g.box(-8, -7, 3, 8, -3, 3, "main");
+    g.box(-8, -7, 8, 8, -3, 3, "accent");
+    g.box(-7, 6, 4, 4, -3, -3, "accent");
+    g.box(-7, 6, 4, 4, 3, 3, "accent");
+    g.box(-5, -2, 3, 6, -2, 1, "second");
+    g.box(-4, -3, 7, 7, -1, 0, "light");
+    g.box(0, 3, 3, 5, 0, 2, "light");
+    g.box(0, 3, 4, 4, 1, 1, RED);
+    g.part("bells", { pivot: [7, 4, 0], anim: { kind: "swing", axis: "x", amp: .3, speed: 7 }, glow: true }, () => {
+      g.set(7, 4, -3, LAMP);
+      g.set(7, 4, 3, LAMP);
+    });
+    g.emit({ at: [-9, .5, 0], area: [0, 0, 6], dir: [-2.5, 2.5, 0], spread: 1.2, gravity: 8, rate: 16, life: .7, size: .35, grow: .8, colors: [WHITE, SNOW] });
+    g.emit({ at: [0, 16, 0], area: [22, 1, 12], dir: [.3, -2, 0], spread: .4, rate: 8, life: 4, size: .3, grow: .8, colors: [WHITE, SNOW] });
+  },
+  wagon(g) {
+    g.box(-7, 7, 4, 4, -4, 4, WOOD);
+    g.box(-7, 7, 5, 6, -4, -4, WOOD);
+    g.box(-7, 7, 5, 6, 4, 4, WOOD);
+    g.box(-7, -7, 5, 6, -4, 4, WOOD);
+    g.box(7, 7, 5, 6, -4, 4, WOOD);
+    g.box(-7, 7, 6, 6, -4, -4, "main");
+    g.box(-7, 7, 6, 6, 4, 4, "main");
+    g.ellipsoid(0, 7, 0, 5, 2, 3, (x, y, z) => ((x * 5 + y * 3 + z * 7) % 4 === 0 ? "accent" : (x + z) % 3 === 0 ? "second" : LEAF), true);
+    for (const x of [-4, 4]) for (const z of [-5, 5]) g.wheel(x, 3, z, z, 3, WOOD, "dark", -4);
+    g.box(8, 12, 4, 4, 0, 0, WOOD);
+    g.box(12, 12, 4, 4, -2, 2, WOOD);
+    g.box(-7, -7, 7, 10, 4, 4, WOOD);
+    g.part("lantern", { pivot: [-7, 10, 4], anim: { kind: "swing", axis: "x", amp: .3, speed: 4 }, glow: true }, () => g.set(-7, 9, 5, LAMP));
+    g.emit({ at: [0, 9, 0], area: [12, 6, 8], dir: [0, .5, 0], spread: .8, rate: 5, life: 2, size: .25, grow: 0, colors: ["#d9ff7a", LAMP], glow: true });
+  },
 };
+
+export type FigureTraits = { bg: string; skin: string; head: "round" | "box" | "ghost"; ears: string; eyes: string; mouth: string };
+
+const shade = (hex: string, k: number): Paint => {
+  const n = parseInt(hex.slice(1, 7), 16);
+  const ch = (v: number) => Math.max(0, Math.min(255, Math.round(k < 1 ? v * k : v + (255 - v) * (k - 1)))).toString(16).padStart(2, "0");
+  return `#${ch(n >> 16)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
+};
+
+/** Postavička z kostek podle vlastností SVG avatara (pro avatary bez 3D modelu); kouká ve směru +z. */
+export function buildAvatarFigure(t: FigureTraits): FormModel {
+  const g = new Grid();
+  const skin = t.skin as Paint, cloth = t.bg as Paint, clothDark = shade(t.bg, .62), skinDark = shade(t.skin, .7);
+  const EYE = "#16132b", MOUTH = "#6b1f2a";
+  const headY = 15;
+  if (t.head === "ghost") {
+    g.ellipsoid(0, headY, 0, 5, 5, 5, skin);
+    for (let y = 3; y < headY; y++) g.disc(0, 0, 4.5 - (headY - y) * .05, y, y, skin);
+    for (const x of [-3, 0, 3]) g.box(x, x + 1, 1, 2, -2, 2, skin);
+    g.part("arms", { pivot: [0, 9, 0], anim: { kind: "swing", axis: "z", amp: .12, speed: 2 } }, () => {
+      g.box(-7, -5, 8, 9, -1, 1, skin);
+      g.box(5, 7, 8, 9, -1, 1, skin);
+    });
+  } else {
+    g.box(-3, -1, 0, 3, -1, 1, clothDark);
+    g.box(1, 3, 0, 3, -1, 1, clothDark);
+    g.box(-3, -1, 0, 0, -1, 2, "#2a2340");
+    g.box(1, 3, 0, 0, -1, 2, "#2a2340");
+    g.box(-4, 4, 4, 10, -2, 2, cloth);
+    g.box(-4, 4, 4, 4, -2, 2, clothDark);
+    g.box(-1, 1, 6, 9, 3, 3, shade(t.bg, 1.35));
+    g.part("arms", { pivot: [0, 9, 0], anim: { kind: "swing", axis: "x", amp: .08, speed: 2.4 } }, () => {
+      g.box(-6, -5, 5, 9, -1, 1, cloth);
+      g.box(5, 6, 5, 9, -1, 1, cloth);
+      g.box(-6, -5, 4, 4, -1, 1, skin);
+      g.box(5, 6, 4, 4, -1, 1, skin);
+    });
+    if (t.head === "box") g.box(-5, 5, 11, 20, -4, 4, skin);
+    else g.ellipsoid(0, headY, 0, 5, 5, 5, skin);
+  }
+  if (t.ears === "hair") g.ellipsoid(0, headY + 1, -1, 5, 5, 5, (x, y, z) => (z > 3 && y < 3 ? skin : clothDark), true);
+  const face = t.head === "box" ? 5 : 6;
+  // Oči a pusa leží na přední ploše hlavy; u kulaté hlavy o kostku blíž ke středu po stranách.
+  const front = (x: number, y: number, c: Paint) => {
+    let z = face;
+    while (z > 0 && !g.has(x, y, z)) z--;
+    g.set(x, y, z, c);
+  };
+  if (t.eyes === "visor") for (let x = -4; x <= 4; x++) for (const y of [16, 17]) front(x, y, "#7fd8ff");
+  else if (t.eyes === "one") {
+    for (const [x, y] of [[-1, 16], [0, 16], [1, 16], [0, 17], [0, 15]]) front(x, y, WHITE);
+    front(0, 16, EYE);
+  } else if (t.eyes === "big") for (const sx of [-2, 2]) {
+    for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) front(sx + x - (sx < 0 ? 1 : 0), 16 + y, WHITE);
+    front(sx, 16, EYE);
+  } else if (t.eyes === "sleepy") for (const sx of [-2, 2]) {
+    front(sx - 1, 16, EYE);
+    front(sx, 16, EYE);
+  } else if (t.eyes === "goggles") for (const sx of [-2, 2]) {
+    for (const [x, y] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) front(sx + x, 16 + y, LAMP);
+    front(sx, 16, GLASS);
+  } else for (const sx of [-2, 2]) front(sx, 16, EYE);
+  if (t.mouth === "open" || t.mouth === "teeth") {
+    for (const x of [-1, 0, 1]) front(x, 12, MOUTH);
+    for (const x of [-1, 0, 1]) front(x, 13, t.mouth === "teeth" ? WHITE : MOUTH);
+  } else if (t.mouth === "flat") for (const x of [-1, 0, 1]) front(x, 13, EYE);
+  else if (t.mouth === "cat") for (const [x, y] of [[-2, 13], [-1, 12], [0, 13], [1, 12], [2, 13]]) front(x, y, EYE);
+  else for (const [x, y] of [[-2, 13], [-1, 12], [0, 12], [1, 12], [2, 13]]) front(x, y, EYE);
+  for (const sx of [-3, 3]) front(sx, 14, shade(t.skin.startsWith("#") ? t.skin : "#ffb26b", .85));
+  const top = t.head === "box" ? 20 : headY + 5;
+  if (t.ears === "cat" || t.ears === "fox") for (const sx of [-1, 1]) {
+    g.box(sx * 4 - 1, sx * 4 + 1, top, top, -1, 1, skin);
+    g.box(sx * 4 - (sx < 0 ? 1 : 0), sx * 4 + (sx > 0 ? 1 : 0), top + 1, top + 1, 0, 0, skin);
+    g.set(sx * 4 + sx, top + 2, 0, t.ears === "fox" ? "#2a2340" : skin);
+  } else if (t.ears === "bear") for (const sx of [-1, 1]) g.box(sx * 4 - 1, sx * 4 + 1, top - 1, top + 1, -1, 0, skinDark);
+  else if (t.ears === "antenna") g.part("antenna", { pivot: [0, top, 0], anim: { kind: "swing", axis: "z", amp: .25, speed: 3 } }, () => {
+    g.box(0, 0, top, top + 3, 0, 0, IRON);
+    g.box(-1, 1, top + 4, top + 5, -1, 1, LAMP);
+  });
+  else if (t.ears === "horns") for (const sx of [-1, 1]) {
+    g.box(sx * 4, sx * 4, top - 1, top + 1, 0, 0, "#f6f1e4");
+    g.set(sx * 5, top + 2, 0, "#f6f1e4");
+  } else if (t.ears === "crown") {
+    g.disc(0, 0, 3.5, top, top, LAMP);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      g.set(Math.round(Math.cos(a) * 3), top + 1, Math.round(Math.sin(a) * 3), i % 2 ? LAMP : RED);
+    }
+  } else if (t.ears === "band") for (let a = 0; a < 24; a++) {
+    const r = t.head === "box" ? 0 : 5.4;
+    if (t.head === "box") break;
+    g.set(Math.round(Math.cos(a / 24 * Math.PI * 2) * r), headY + 3, Math.round(Math.sin(a / 24 * Math.PI * 2) * r), RED);
+  }
+  if (t.ears === "band" && t.head === "box") g.box(-5, 5, 18, 18, -4, 4, RED);
+  return g.model();
+}
 
 export function buildFormModel(form: AvatarForm): FormModel {
   const g = new Grid();
