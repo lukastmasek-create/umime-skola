@@ -68,6 +68,7 @@ import { BarChart3, Briefcase, Home, Layers, Trophy } from "lucide-react";
 import { InvestPanel } from "./InvestPanel";
 import type { Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
+import { VoxelBurst } from "./VoxelBurst";
 
 type View = { data: Payload; receivedAt: number };
 type Load = "loading" | "login" | "unavailable" | "ready";
@@ -252,6 +253,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
         const before = lastCashRef.current;
         if (body.action === "restart" || body.action === "create") {
           setBankLog([]);
+          setBankPulse(0);
         } else if (before) {
           // Změna hotovosti způsobená samotnou akcí, bez příjmu, který mezitím naběhl.
           const expected = before.cash + (before.rate * (data.now - before.now)) / 3_600_000;
@@ -519,8 +521,9 @@ export function EconomyGame({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <span className="pill accent-fill px-3 py-1.5 text-sm font-extrabold">
+          <span className="pill relative accent-fill px-3 py-1.5 text-sm font-extrabold">
             <Ico e="💵" /> {m(liveCash)}
+            {bankPulse > 0 && <VoxelBurst key={bankPulse} kind="coin" className="left-3 top-1/2" />}
           </span>
           <span className="pill bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
             <Ico e="🏆" /> {t.netWorth}: {m(worth)}

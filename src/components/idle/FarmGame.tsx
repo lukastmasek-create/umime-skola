@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getFarmText } from "@/i18n/farm";
 import { notifyAccountChanged } from "@/lib/account-events";
+import { prefersReducedMotion } from "@/lib/motion";
 import {
   ANIMALS,
   ANIMAL_BATCH_CAP,
@@ -46,6 +47,7 @@ import { EventPill, type EventInfo } from "@/components/idle/EventPill";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
+import { VoxelBurst } from "./VoxelBurst";
 
 type Payload = {
   state: FarmState;
@@ -109,6 +111,8 @@ export function FarmGame({ locale }: { locale: Locale }) {
   const [seed, setSeed] = useState<CropId>("wheat");
   const [nowMs, setNowMs] = useState(0);
   const [toast, setToast] = useState<{ text: string; ok: boolean } | null>(null);
+  const [harvestFx, setHarvestFx] = useState<Record<number, number>>({});
+  const harvestCount = useRef(0);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const pending = useRef(0);
   const viewRef = useRef<View | null>(null);
@@ -167,6 +171,14 @@ export function FarmGame({ locale }: { locale: Locale }) {
       if (!result.ok) {
         say(errorText(result.error));
         return;
+      }
+      if ((body.action === "harvest" || body.action === "harvestAll") && !prefersReducedMotion()) {
+        const id = ++harvestCount.current;
+        const changes: Record<number, number> = {};
+        current.data.state.plots.forEach((plot, i) => {
+          if (plot && !result.state.plots[i]) changes[i] = id;
+        });
+        setHarvestFx((active) => ({ ...active, ...changes }));
       }
       const next: View = {
         receivedAt: current.receivedAt,
@@ -394,6 +406,8 @@ export function FarmGame({ locale }: { locale: Locale }) {
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
             {state.plots.map((plot, i) => {
               const progress = plotProgress(plot, clock, learningBonus);
+              const stage = stageOf(progress);
+              const effect = harvestFx[i];
               const ripe = !!plot && progress >= 1;
               const left = plot ? Math.max(0, (1 - progress) * (cropDef(plot.crop).minutes * 60_000)) / (1 + learningBonus) : 0;
               const label = !plot ? t.emptyPlot : ripe ? `${cropDef(plot.crop).names[locale]}: ${t.ripe}` : `${cropDef(plot.crop).names[locale]}: ${fill(t.growing, { t: formatLeft(left, t) })}`;
@@ -409,15 +423,29 @@ export function FarmGame({ locale }: { locale: Locale }) {
                         act({ action: "harvest", plot: i }, (s, n, b) => harvest(s, i, n, b), (g) => fill(t.toast.harvested, { n: g.items ?? 1 }));
                       }
                     }}
-                    className={`group relative block aspect-square w-full overflow-hidden rounded-xl border-2 bg-[#cfe9b0] ${
+                    className={`farm-plot group relative block aspect-square w-full overflow-hidden rounded-xl border-2 bg-[#cfe9b0] ${
                       ripe ? "border-[var(--accent-green)] shadow-[0_0_18px_rgba(120,220,150,0.7)]" : "border-[var(--edge)]/50"
                     } transition-transform hover:scale-[1.03]`}
                   >
-                    <Sprite
-                      src={plot ? `/farm/crops/${plot.crop}_${stageOf(progress)}.webp` : "/farm/soil.webp"}
-                      name={plot ? plot.crop : "wheat"}
-                      className={`h-full w-full ${ripe ? "farm-ripe" : ""}`}
-                    />
+                    {plot && (
+                      <span key={`${plot.crop}-${plot.plantedAt}-${stage}`} className="farm-voxel-grow absolute inset-0 block">
+                        <Sprite
+                          src={`/farm/crops/${plot.crop}_${stage}.webp`}
+                          name={plot.crop}
+                          className={`h-full w-full ${ripe ? "farm-ripe" : ""}`}
+                        />
+                      </span>
+                    )}
+                    {effect && (
+                      <VoxelBurst key={effect} kind="harvest" className="left-1/2 top-[60%]" onComplete={() => {
+                        setHarvestFx((active) => {
+                          if (active[i] !== effect) return active;
+                          const next = { ...active };
+                          delete next[i];
+                          return next;
+                        });
+                      }} />
+                    )}
                     <span className="absolute inset-x-0 bottom-0 bg-black/45 px-1 py-0.5 text-center text-xs font-bold text-white">
                       <EmojiText text={!plot ? t.emptyPlot : ripe ? `✓ ${t.ripe}` : formatLeft(left, t)} />
                     </span>

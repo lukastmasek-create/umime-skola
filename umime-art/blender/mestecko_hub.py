@@ -1,10 +1,12 @@
 """Městečko jako hub (stránka /mestecko): větší denní městečko s hlavní ulicí, druhou řadou domů, parkem, schody na kopec
 s vchody do pohádkového lesa a hradu, přístavem a lagunou dole a startovací rampou rakety. Domovní štíty (prázdné desky) vykreslí
-web s názvy sekcí. Stavební prvky bere z mestecko.py (úvodní městečko se nemění). Průhledný obrázek 2000 × 2100.
-Spuštění: python mestecko_hub.py [--preview]    Výstup: out/mesto_hub/f_0001.png a out/mesto_hub/kotvy.json
+web s názvy sekcí. Stavební prvky bere z mestecko.py. Průhledný obrázek 2000 × 2500.
+Spuštění: blender -b --python umime-art/blender/mestecko_hub.py -- --voxel
+Výstup: out/mesto_hub/ (obrázek, dva překryvy a kotvy).
 """
 import json
 import sys, os
+from mathutils import Vector
 sys.path.insert(0, os.path.dirname(__file__))
 from mestecko import *
 
@@ -886,6 +888,14 @@ def build_world():
     if "--masks" in sys.argv:
         render_masks()
         return
+    if "--voxel" in sys.argv:
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        from voxel_sprite import render_voxel_sprite
+        folder = Path(OUT) / "mesto_hub"
+        render_voxel_sprite(sc, folder / "f_0001.png", divisions=196, layer_of=depth_layer,
+                            layer_paths={1: folder / "hub-a.png", 2: folder / "hub-b.png"})
+        return
     sys.argv += ["--frame", "1"] if "--frame" not in sys.argv else []
     run(lambda t: None, "mesto_hub")
 
@@ -895,11 +905,17 @@ def build_world():
 DEPTH_A, DEPTH_B = 3.3, 9.0
 
 
+def depth_layer(obj):
+    points = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+    xs, ys, zs = (tuple(p[axis] for p in points) for axis in range(3))
+    if max(zs) < .7 or max(xs) - min(xs) > 10 or max(ys) - min(ys) > 10:
+        return 0
+    center = (min(ys) + max(ys)) / 2
+    return 1 if center < DEPTH_A else 2 if center < DEPTH_B else 0
+
+
 def render_masks():
     """Rychlý plochý snímek (Workbench): R = budovy a stromy přední řady (y < DEPTH_A), G = druhá řada (DEPTH_A až DEPTH_B). Ostatní černě."""
-    import mathutils
-    hist = {}
-
     def flat(name, rgb):
         m = bpy.data.materials.new(name)
         m.use_nodes = True
@@ -912,27 +928,16 @@ def render_masks():
         nt.links.new(em.outputs[0], out.inputs[0])
         return m
 
-    mats = {"none": flat("m_none", (0, 0, 0)), "A": flat("m_A", (1, 0, 0)), "B": flat("m_B", (0, 1, 0))}
+    mats = (flat("m_none", (0, 0, 0)), flat("m_A", (1, 0, 0)), flat("m_B", (0, 1, 0)))
     for o in bpy.data.objects:
         if o.type != "MESH":
             continue
-        pts = [o.matrix_world @ mathutils.Vector(c) for c in o.bound_box]
-        zs = [p.z for p in pts]
-        xs = [p.x for p in pts]
-        ys = [p.y for p in pts]
-        height = max(zs)
-        wide = max(xs) - min(xs) > 10 or max(ys) - min(ys) > 10
-        cy = (min(ys) + max(ys)) / 2
-        cls = "none"
-        if height >= 0.7 and not wide:
-            cls = "A" if cy < DEPTH_A else "B" if cy < DEPTH_B else "none"
-            hist[round(cy)] = hist.get(round(cy), 0) + 1
+        material = mats[depth_layer(o)]
         if not o.material_slots:
-            o.data.materials.append(mats[cls])
+            o.data.materials.append(material)
         for slot in o.material_slots:
             slot.link = "OBJECT"
-            slot.material = mats[cls]
-    print("HIST", sorted(hist.items()))
+            slot.material = material
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.samples = 16

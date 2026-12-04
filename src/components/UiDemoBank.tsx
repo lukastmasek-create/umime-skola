@@ -3,11 +3,11 @@
 import "./UiDemoBank.css";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import NumberFlow from "@number-flow/react";
-import confetti from "canvas-confetti";
 import Tilt from "react-parallax-tilt";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from "recharts";
 import { Home, BarChart3, ArrowLeftRight, Wallet, Layers, Bell, SlidersHorizontal, ArrowUpRight, ArrowUp, ArrowDown, ListFilter, RefreshCw } from "lucide-react";
 import { clsx } from "clsx";
+import { VoxelBurst } from "./idle/VoxelBurst";
 
 type Icon = ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
 
@@ -123,7 +123,6 @@ export function BankTab({ data }: { data?: BankData }) {
   const [filter, setFilter] = useState<"all" | "income" | "spending">("all");
   const rows = d.tx.filter((t) => filter === "all" || t.kind === filter);
   const root = useRef<HTMLDivElement>(null);
-  const balanceCard = useRef<HTMLDivElement>(null);
   const balanceRef = useRef(d.balance.value);
   useEffect(() => {
     balanceRef.current = d.balance.value;
@@ -148,25 +147,12 @@ export function BankTab({ data }: { data?: BankData }) {
     };
   }, [data]);
 
-  // Oslava: po akci, která přidala peníze, vyletí zlaté konfety z karty zůstatku a karta jednou poskočí.
+  // The balance card plays the voxel burst when a confirmed action adds money.
   const celebrate = d.celebrate ?? 0;
   useEffect(() => {
     if (celebrate === last.current) return;
     last.current = celebrate;
-    const t = window.setTimeout(() => {
-      setPopKey((k) => k + 1);
-      if (noMotion()) return;
-      const r = balanceCard.current?.getBoundingClientRect();
-      void confetti({
-        particleCount: 46,
-        spread: 75,
-        startVelocity: 28,
-        scalar: 0.9,
-        colors: ["#ffd24d", "#ffb020", "#fff3b0", "#7fb4ff"],
-        origin: r ? { x: (r.left + r.width / 2) / window.innerWidth, y: (r.top + r.height * 0.55) / window.innerHeight } : { x: 0.5, y: 0.5 },
-        disableForReducedMotion: true,
-      });
-    }, 0);
+    const t = window.setTimeout(() => setPopKey(celebrate), 0);
     return () => window.clearTimeout(t);
   }, [celebrate]);
 
@@ -260,7 +246,8 @@ export function BankTab({ data }: { data?: BankData }) {
 
           {/* Prostřední sloupec: zůstatek, cíle */}
           <div className="flex flex-col gap-3">
-            <div key={popKey} ref={balanceCard} className={clsx("bk-in relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#7fb4ff] via-[#e4f0ff] to-[#7fb4ff] p-5 text-[#0b0c10]", popKey > 0 && "bk-pop")} style={step(2)}>
+            <div key={popKey} className={clsx("bk-in relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#7fb4ff] via-[#e4f0ff] to-[#7fb4ff] p-5 text-[#0b0c10]", popKey > 0 && "bk-pop")} style={step(2)}>
+              {popKey > 0 && <VoxelBurst kind="coin" className="left-1/2 top-[66%]" />}
               <div className="flex items-center justify-between">
                 <p className="font-semibold">{d.labels.balance}</p>
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white"><ArrowUpRight aria-hidden className="h-4 w-4" /></span>

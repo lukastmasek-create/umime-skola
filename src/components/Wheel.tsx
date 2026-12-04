@@ -49,7 +49,7 @@ export function Wheel({
   const [shown, setShown] = useState(initialPoints);
   const shownRef = useRef(initialPoints);
   const [burst, setBurst] = useState(0);
-  // Po dotočení se kolo rozpadne (sprite z Blenderu) a pak se složí zpět.
+  // The wheel breaks into voxels after it lands and reforms on its stand.
   const [shatter, setShatter] = useState(0);
   const [reform, setReform] = useState(false);
   const timers = useRef<{ spin?: number; reform?: number }>({});
@@ -74,7 +74,7 @@ export function Wheel({
     const start = performance.now();
     let raf = 0;
     const tick = (nowMs: number) => {
-      const k = Math.min(1, (nowMs - start) / 1200);
+      const k = prefersReducedMotion() ? 1 : Math.min(1, (nowMs - start) / 1200);
       const v = Math.round(from + (points - from) * (1 - (1 - k) ** 3));
       shownRef.current = v;
       setShown(v);
@@ -89,6 +89,10 @@ export function Wheel({
 
   async function spin(extra = false) {
     if (spinning || (onCooldown && !extra) || !loggedIn) return;
+    window.clearTimeout(timers.current.reform);
+    setShatter(0);
+    setReform(false);
+    setBurst(0);
     setError(null);
     setWonAmount(null);
     setWonItem(null);

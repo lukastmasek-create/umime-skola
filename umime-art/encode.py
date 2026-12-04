@@ -491,6 +491,17 @@ def hub():
     shutil.copy(os.path.join(ROOT, "out", "mesto_hub", "kotvy.json"), os.path.join(ROOT, "..", "src", "components", "mesto-hub-kotvy.json"))
 
 
+def hub_voxel():
+    """Publish the voxel map and the occlusion layers from the same render."""
+    source = os.path.join(ROOT, "out", "mesto_hub")
+    target = os.path.join(DEST, "..", "mesto")
+    for frame, name in (("f_0001", "hub"), ("hub-a", "hub-a"), ("hub-b", "hub-b")):
+        path = os.path.join(target, f"{name}.webp")
+        with Image.open(os.path.join(source, f"{frame}.png")) as image:
+            image.save(path, format="WEBP", quality=87, method=5, alpha_quality=96)
+        print(f"{name}.webp", round(os.path.getsize(path) / 1024), "kB")
+
+
 def les():
     svet("les", "les", ["vila", "hajny", "rezbar", "malirka", "bylinkarka"], ("domek", "domek"), (640, 704))
 
@@ -516,6 +527,7 @@ if __name__ == "__main__":
     if "kosmicka" in what: kosmicka()
     if "nastup" in what: nastup()
     if "hub" in what: hub()
+    if "hub_voxel" in what: hub_voxel()
     if "les" in what: les()
     if "hrad" in what: hrad()
     if "more" in what: more()

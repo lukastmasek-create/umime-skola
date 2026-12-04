@@ -93,14 +93,19 @@ def material_style(material):
             return srgb(node.inputs["Color1"].default_value), srgb(node.inputs["Mortar"].default_value), "wall", False
         if node.type == "TEX_CHECKER":
             return srgb(node.inputs["Color1"].default_value), srgb(node.inputs["Color2"].default_value), "floor", False
+    base = surface.inputs["Base Color"]
+    if base.is_linked:
+        source = base.links[0].from_node
+        if source.type == "MIX_RGB" and source.blend_type == "MULTIPLY" and not source.inputs["Color1"].is_linked:
+            base = source.inputs["Color1"]
     return (
-        srgb(surface.inputs["Base Color"].default_value), None,
+        srgb(base.default_value), None,
         "glow" if surface.inputs["Emission Strength"].default_value > 0 else "",
         surface.inputs["Transmission Weight"].default_value > 0.5,
     )
 
 
-def scene_geometry(objects=None):
+def scene_geometry(objects=None, layer_of=None):
     graph = bpy.context.evaluated_depsgraph_get()
     vertices, triangles, styles = [], [], []
     for obj in bpy.context.scene.objects if objects is None else objects:
@@ -113,7 +118,8 @@ def scene_geometry(objects=None):
         try:
             mesh.calc_loop_triangles()
             matrix = model.matrix_world
-            materials = [material_style(slot.material) for slot in model.material_slots]
+            tag = (layer_of(obj),) if layer_of else ()
+            materials = [material_style(slot.material) + tag for slot in model.material_slots]
             offset = len(vertices)
             vertices.extend(matrix @ v.co for v in mesh.vertices)
             if materials:
@@ -125,8 +131,8 @@ def scene_geometry(objects=None):
     return BVHTree.FromPolygons(vertices, triangles, all_triangles=True), styles, vertices
 
 
-def voxelize(step, directions=((1, 1), (2, -1), (0, 1)), objects=None, include_occluded=False):
-    tree, styles, vertices = scene_geometry(objects)
+def voxelize(step, directions=((1, 1), (2, -1), (0, 1)), objects=None, include_occluded=False, layer_of=None):
+    tree, styles, vertices = scene_geometry(objects, layer_of)
     limits = [
         (math.floor(min(v[i] for v in vertices) / step) - 1, math.ceil(max(v[i] for v in vertices) / step) + 1)
         for i in range(3)
