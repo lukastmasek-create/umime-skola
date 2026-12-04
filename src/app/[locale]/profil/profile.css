@@ -151,7 +151,11 @@
   background: var(--profile-face);
 }
 
-.profile-page :is(.profile-tile, .profile-action, a.card, button.card)::after {
+/* Leave a layer above the stepped face for feedback without covering labels. */
+.profile-page :is(.profile-tile, .profile-action)::before { z-index: -3; }
+.profile-page :is(.profile-tile, .profile-action)::after { z-index: -2; }
+
+.profile-page :is(a.card, button.card)::after {
   background:
     linear-gradient(112deg, transparent 38%, var(--profile-sheen, #d5e8ff32) 50%, transparent 62%) 100% 0 / 260% 100% no-repeat,
     var(--profile-face);
@@ -418,6 +422,7 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
   --profile-edge-start: #fff4cc;
   --profile-edge-end: #a06e20;
   --profile-sheen: #fff9db99;
+  --profile-feedback-ink: #855019;
   color: #20192d;
 }
 
@@ -517,7 +522,7 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
 }
 
 @media (forced-colors: active) {
-  .profile-backdrops { display: none; }
+  .profile-backdrops, .profile-fireflies, .profile-feedback { display: none; }
 
   .profile-page :is(.profile-frame, .card, .profile-tile, .profile-action) {
     border: 1px solid CanvasText;

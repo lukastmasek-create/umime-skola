@@ -398,6 +398,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
           href={`/${locale}/prihlaseni?next=${encodeURIComponent(`/${locale}/profil`)}`}
           className="btn-bouncy profile-action profile-action-primary"
         >
+          <span className="profile-feedback" aria-hidden="true" />
           {getDictionary(locale).nav.login} <span aria-hidden="true">→</span>
         </Link>
       </section>
@@ -501,15 +502,18 @@ export function ProfileView({ locale }: { locale: Locale }) {
             )}
             <div className="profile-actions">
               <Link href={`/${locale}/nastaveni`} className="btn-bouncy profile-action profile-action-primary">
+                <span className="profile-feedback" aria-hidden="true" />
                 {hx.editProfile}
               </Link>
               {team !== undefined &&
                 (team ? (
                   <Link href={`/${locale}/tymy/${team.id}`} className="btn-bouncy profile-action">
+                    <span className="profile-feedback" aria-hidden="true" />
                     {hx.myTeam}: {team.name}
                   </Link>
                 ) : (
                   <Link href={`/${locale}/tymy`} className="btn-bouncy profile-action">
+                    <span className="profile-feedback" aria-hidden="true" />
                     {hx.joinTeam}
                   </Link>
                 ))}
@@ -551,6 +555,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                 onClick={() => setMainTab(x)}
                 className="btn-bouncy profile-action"
               >
+                <span className="profile-feedback" aria-hidden="true" />
                 <Icon size={20} aria-hidden="true" />
                 <span>{x === "craft" ? getCraftText(locale).tab : pt.tabs[x]}</span>
               </button>
@@ -558,6 +563,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
           })}
         </div>
         <Link href={`/${locale}/obchod`} className="btn-bouncy profile-action profile-shop">
+          <span className="profile-feedback" aria-hidden="true" />
           <ShoppingBag size={20} aria-hidden="true" />
           {t.shop} <span aria-hidden="true">→</span>
         </Link>
@@ -605,6 +611,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                 <p>{hx.statPoints}</p>
               </div>
               <Link href={`/${locale}/zebricky`} className="profile-tile profile-stat">
+                <span className="profile-feedback" aria-hidden="true" />
                 <p className="profile-stat-value">
                   <Trophy size={20} aria-hidden="true" /> {profile.rank != null ? `#${profile.rank}` : "—"}
                 </p>
@@ -671,6 +678,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                 ] as const
               ).map(([key, href, Icon, tone]) => (
                 <Link key={key} href={`/${locale}${href}`} className="profile-tile profile-shortcut" data-profile-tone={tone}>
+                  <span className="profile-feedback" aria-hidden="true" />
                   <Icon size={22} aria-hidden="true" />
                   <span>{pt.quickLinks[key]}</span>
                   <span className="ml-auto" aria-hidden="true">→</span>
@@ -720,6 +728,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
               </div>
             </div>
             <button type="button" onClick={() => setTab("look")} className="btn-bouncy profile-action profile-action-primary">
+              <span className="profile-feedback" aria-hidden="true" />
               {hx.editLook}
             </button>
           </section>
@@ -738,6 +747,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                   className="profile-tile profile-collection-stat"
                   data-profile-tone={k.tone}
                 >
+                  <span className="profile-feedback" aria-hidden="true" />
                   <span className="text-sm font-bold">
                     {pt.kinds[k.id]}
                   </span>
@@ -775,6 +785,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
               onClick={() => setTab(x.id)}
               className="btn-bouncy profile-action"
             >
+              <span className="profile-feedback" aria-hidden="true" />
               {x.label}
             </button>
           ))}
