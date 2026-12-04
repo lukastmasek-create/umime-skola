@@ -7,6 +7,12 @@
   --profile-violet: #a98bff;
   --profile-tone: var(--profile-gold);
   --profile-inset: clamp(1rem, 3vw, 1.65rem);
+  --profile-small-cut: polygon(
+    0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0,
+    calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)
+  );
   --foreground: #fff2d4;
   --muted: #dce3f1;
   --faint: #b4c0d6;
@@ -28,6 +34,8 @@
   --display-spacing: normal;
   --radius-card: 18px;
   --radius-btn: 10px;
+  position: relative;
+  isolation: isolate;
   min-height: min(75svh, 42rem);
   color-scheme: dark;
   color: var(--foreground);
@@ -42,12 +50,52 @@
 .profile-page [data-profile-tone="coral"] { --profile-tone: var(--profile-coral); }
 .profile-page [data-profile-tone="violet"] { --profile-tone: var(--profile-violet); }
 
-.profile-page .profile-frame {
+/* The faces carry the corner cut so controls keep their full hit area and focus outline. */
+.profile-page :is(.profile-frame, .card, .profile-tile, .profile-action) {
+  --profile-cut: var(--pixel-corner-cut);
+  --profile-rim: 2px;
+  --profile-edge-start: color-mix(in srgb, var(--profile-tone) 68%, var(--edge));
+  --profile-edge-end: color-mix(in srgb, var(--profile-tone) 24%, var(--border-soft));
+  --profile-face: linear-gradient(155deg, #1d3655, var(--surface) 66%, #0c2036);
+  position: relative;
+  isolation: isolate;
   min-width: 0;
-  border: 1px solid color-mix(in srgb, var(--profile-tone) 22%, var(--border-soft));
-  border-radius: var(--radius-card);
-  background: var(--profile-face, linear-gradient(155deg, #18314b, var(--surface) 70%));
-  box-shadow: 0 10px 32px #07122650;
+  border: 0;
+  border-radius: 0 !important;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 0 #071226cc) drop-shadow(0 10px 16px #07122655);
+}
+
+.profile-page :is(.profile-tile, .profile-action, a.card, button.card) {
+  --profile-cut: var(--profile-small-cut);
+  --profile-rim: 1px;
+  filter: drop-shadow(0 3px 0 #071226c0);
+}
+
+.profile-page :is(.profile-frame, .card, .profile-tile, .profile-action)::before,
+.profile-page :is(.profile-frame, .card, .profile-tile, .profile-action)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: var(--profile-cut);
+  pointer-events: none;
+}
+
+.profile-page :is(.profile-frame, .card, .profile-tile, .profile-action)::before {
+  inset: 0;
+  background: linear-gradient(145deg, var(--profile-edge-start), var(--profile-edge-end) 64%, var(--profile-edge-start));
+}
+
+.profile-page :is(.profile-frame, .card, .profile-tile, .profile-action)::after {
+  inset: var(--profile-rim);
+  background: var(--profile-face);
+}
+
+.profile-page :is(.profile-tile, .profile-action, a.card, button.card)::after {
+  background:
+    linear-gradient(112deg, transparent 38%, var(--profile-sheen, #d5e8ff32) 50%, transparent 62%) 100% 0 / 260% 100% no-repeat,
+    var(--profile-face);
 }
 
 .profile-page :is(h2, h3) { text-shadow: none; }
@@ -60,8 +108,18 @@
   letter-spacing: -.025em;
 }
 
-.profile-guest {
-  --profile-face: radial-gradient(ellipse at 50% 0, #343a63, var(--surface) 78%);
+.profile-title::after {
+  content: "";
+  display: block;
+  width: min(100%, 4rem);
+  height: 3px;
+  margin: .36em auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--profile-gold), var(--profile-coral), var(--profile-violet));
+}
+
+.profile-page .profile-guest {
+  --profile-face: radial-gradient(ellipse at 50% 0, #3b4375, var(--surface) 78%);
   display: grid;
   justify-items: center;
   width: min(100%, 43rem);
@@ -71,13 +129,22 @@
   text-align: center;
 }
 
-.profile-hero {
-  --profile-face: radial-gradient(ellipse at 0% 40%, #303858, transparent 70%), var(--surface);
+.profile-page .profile-hero {
+  --profile-rim: 3px;
+  --profile-edge-start: #ffe2a1;
+  --profile-edge-end: #5a629b;
+  --profile-face:
+    radial-gradient(ellipse at 18% 44%, #333b69, transparent 58%),
+    radial-gradient(ellipse at 92% 10%, #1b3857, transparent 62%),
+    var(--surface);
 }
+
+.profile-hero:has(> .profile-cover) { padding-top: var(--profile-rim); }
 
 .profile-cover {
   min-height: clamp(8rem, 18vw, 12rem);
-  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+  margin-inline: var(--profile-rim);
+  clip-path: var(--profile-cut);
   background: var(--profile-banner);
 }
 
@@ -94,6 +161,8 @@
 }
 
 .profile-portrait {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -148,13 +217,9 @@
   gap: .55rem;
 }
 
-.profile-page :is(.profile-stat, .profile-shortcut, .profile-collection-stat) {
-  min-width: 0;
+.profile-page .profile-tile {
+  --profile-face: linear-gradient(155deg, color-mix(in srgb, var(--profile-tone) 14%, var(--surface-muted)), var(--surface));
   padding: .65rem;
-  border: 1px solid color-mix(in srgb, var(--profile-tone) 45%, var(--border-soft));
-  border-radius: var(--radius-btn);
-  background: linear-gradient(155deg, color-mix(in srgb, var(--profile-tone) 13%, var(--surface-muted)), var(--surface));
-  box-shadow: 0 2px 6px #07122636;
   overflow-wrap: anywhere;
 }
 
@@ -182,7 +247,7 @@
 }
 
 .profile-stat-value svg { flex: none; color: var(--profile-tone); }
-.profile-stat span { color: var(--profile-tone); }
+.profile-stat span { display: inline-block; color: var(--profile-tone); }
 a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underline; }
 
 .profile-progress {
@@ -215,6 +280,8 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
 }
 
 .profile-xp-fill {
+  position: relative;
+  overflow: hidden;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--profile-gold), var(--profile-coral));
@@ -245,28 +312,34 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
 
 .profile-page .btn-bouncy {
   min-height: 44px;
-  border-width: 1px;
-  box-shadow: 0 2px 6px #07122644;
   font-family: var(--font-body), system-ui, sans-serif;
   line-height: 1.35;
   white-space: normal;
 }
 
-.profile-page .btn-bouncy:hover {
-  outline: none;
-  box-shadow: 0 4px 10px #07122666;
+.profile-page .btn-bouncy:not(.profile-action) {
+  border-width: 1px;
+  box-shadow: 0 2px 6px #07122644;
 }
 
-.profile-page .btn-bouncy:active { box-shadow: 0 1px 3px #07122655; }
+.profile-page .btn-bouncy:hover { outline: none; }
+.profile-page .btn-bouncy:not(.profile-action):hover { box-shadow: 0 4px 10px #07122666; }
+.profile-page .btn-bouncy:not(.profile-action):active { box-shadow: 0 1px 3px #07122655; }
+
+.profile-page :is(.profile-action:is(:hover, :active), .card.card-hover:hover) {
+  transform: none;
+  box-shadow: none;
+}
 
 .profile-page .profile-action {
+  --profile-edge-start: color-mix(in srgb, var(--profile-tone) 44%, var(--edge));
+  --profile-face: linear-gradient(160deg, var(--surface-muted), #172e49);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .4rem;
   padding: .55rem .85rem;
   color: var(--foreground);
-  background: var(--surface-muted);
   font-size: 1rem;
   font-weight: 750;
 }
@@ -274,29 +347,30 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
 .profile-action svg,
 .profile-shortcut svg { flex: none; }
 
-.profile-page :is(.profile-action-primary, .btn-bouncy[role="tab"][aria-selected="true"]) {
+.profile-page :is(.profile-action-primary, .profile-action[aria-selected="true"]) {
+  --profile-face: linear-gradient(155deg, #ffe18f, var(--profile-gold) 68%);
+  --profile-edge-start: #fff4cc;
+  --profile-edge-end: #a06e20;
+  --profile-sheen: #fff9db99;
+  color: #20192d;
+}
+
+.profile-page .btn-bouncy[role="tab"][aria-selected="true"]:not(.profile-action) {
   border-color: #926b16;
   color: #20192d;
   background: var(--profile-gold);
 }
 
 .profile-page .profile-shop {
-  border-color: var(--profile-violet);
-  background: #322953;
+  --profile-edge-start: var(--profile-violet);
+  --profile-face: linear-gradient(160deg, #403363, #282342);
 }
 
-.profile-page :is(.btn-bouncy, .profile-stat, .profile-shortcut, .profile-collection-stat):focus-visible {
+.profile-page :is(.btn-bouncy, .profile-tile, a.card, button.card):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
-.profile-page .card {
-  border: 1px solid var(--border-soft);
-  background: linear-gradient(155deg, #1a3452, var(--surface) 65%);
-  box-shadow: 0 8px 22px #07122638;
-}
-
-.profile-page .card[data-profile-tone] { border-color: color-mix(in srgb, var(--profile-tone) 26%, var(--border-soft)); }
 .profile-page .pill { font-family: var(--font-body), system-ui, sans-serif; }
 
 .profile-shortcuts,
@@ -337,13 +411,21 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
   background: var(--profile-tone);
 }
 
-.profile-page :is(a.profile-stat, .profile-shortcut, .profile-collection-stat):is(:hover, :focus-visible) {
-  border-color: var(--profile-tone);
+.profile-page :is(.profile-frame, section.card):focus-within::before,
+.profile-page :is(.profile-action, a.profile-tile, button.profile-tile, a.card, button.card):focus-visible::before {
+  filter: brightness(1.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-page :is(.profile-frame, section.card, .profile-tile, .profile-action, a.card, button.card):hover::before {
+    filter: brightness(1.3);
+  }
 }
 
 @media (min-width: 40rem) {
   .profile-hero-grid { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
   .profile-identity { align-items: flex-start; padding-top: .75rem; text-align: start; }
+  .profile-identity .profile-title::after { margin-inline-start: 0; }
   .profile-actions, .profile-owned { justify-content: flex-start; }
   .profile-stats { grid-column: 1 / -1; }
   .profile-tabs-main, .profile-collection-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -367,18 +449,6 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
   .profile-stat-value { justify-content: flex-start; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .profile-page :is(.profile-shortcut, .profile-collection-stat) {
-    transition: translate 160ms var(--motion-ease, ease-out), border-color 160ms ease;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) .profile-page :is(.profile-shortcut, .profile-collection-stat):hover {
-      translate: 0 -2px;
-    }
-  }
-}
-
 :root[data-motion="off"] .profile-page :is(.btn-bouncy, .card-hover) { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -386,5 +456,16 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
 }
 
 @media (forced-colors: active) {
+  .profile-page :is(.profile-frame, .card, .profile-tile, .profile-action) {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    filter: none;
+  }
+
+  .profile-page :is(.profile-frame, .card, .profile-tile, .profile-action)::before,
+  .profile-page :is(.profile-frame, .card, .profile-tile, .profile-action)::after {
+    content: none;
+  }
+
   .profile-page .btn-bouncy[role="tab"][aria-selected="true"] { border-color: Highlight; }
 }

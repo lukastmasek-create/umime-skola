@@ -84,7 +84,9 @@ The desktop sidebar spans 256–288px when open. A chevron halfway down its oute
 
 ## Personal profile (/profil)
 
-`profil/profile.css` draws on the site's navy-and-cream palette with soft gradients, rounded panels, Onest typography and gold primary actions in both themes. Use simple line icons for navigation and reserve the voxel treatment for avatar and reward models. The header displays the player's equipped banner and interactive avatar. Keep the identity, XP and tab labels in document flow. The overview, collection, crafting and tasks keep their existing hash and keyboard navigation. The guest view provides the localized sign-in link.
+`profil/profile.css` uses stepped, two-layer frames for the main panels and shallow corner steps for controls. Keep the navy-and-cream palette, Onest typography, line icons and gold primary actions in both themes. Voxel detail belongs to the avatar and reward models. The header displays the player's equipped banner and interactive avatar. The overview, collection, crafting and tasks keep their hash and keyboard navigation. The guest view provides the localized sign-in link.
+
+`profil/profile-motion.css` adds a drifting glow and soft motes above the fold, a slow orbit behind the avatar and periodic light sweeps over the XP fill and selected main tab. Fine pointers get lift, icon motion and passing sheen on interactive controls. Keyboard focus gets a visible outline and the same sheen. Respect both motion preferences and keep all labels and controls in document flow.
 
 ## Earlier homepage world layout (2026-11-30)
 

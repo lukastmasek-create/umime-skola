@@ -1,0 +1,235 @@
+.profile-ambient {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(42rem, 100%);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(black 58%, transparent);
+}
+
+.profile-ambient::before,
+.profile-ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.profile-ambient::before {
+  background:
+    radial-gradient(ellipse at 9% 29%, #7855cf72, transparent 56%),
+    radial-gradient(ellipse at 91% 48%, #4280b064, transparent 53%),
+    radial-gradient(ellipse at 52% 0%, #bd814832, transparent 45%);
+}
+
+.profile-ambient::after {
+  background:
+    radial-gradient(2px 2px at 4% 18%, #ffe1a1, transparent),
+    radial-gradient(3px 3px at 9% 55%, #c3adff, transparent),
+    radial-gradient(2px 2px at 17% 9%, #aecfff, transparent),
+    radial-gradient(2px 2px at 28% 42%, #ffe1a1, transparent),
+    radial-gradient(2px 2px at 73% 10%, #aecfff, transparent),
+    radial-gradient(2px 2px at 81% 60%, #c3adff, transparent),
+    radial-gradient(3px 3px at 94% 31%, #ffe1a1, transparent),
+    radial-gradient(2px 2px at 97% 68%, #aecfff, transparent);
+  opacity: .7;
+}
+
+.profile-portrait::before,
+.profile-portrait::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .6rem 0 auto;
+  width: min(94%, 12rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.profile-portrait::before {
+  background: radial-gradient(circle, #c0aeff63, #777de43d 40%, transparent 72%);
+}
+
+.profile-portrait::after {
+  border: 1px solid #b0bcf662;
+  background:
+    radial-gradient(4px 4px at 50% 1%, #fff0bb 45%, transparent 95%),
+    radial-gradient(3px 3px at 15% 85%, #a9ddff 45%, transparent 95%),
+    radial-gradient(3px 3px at 94% 72%, #d7bcff 45%, transparent 95%);
+  opacity: .65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .profile-ambient::before {
+    animation: profile-glow-drift 14s ease-in-out infinite alternate;
+  }
+
+  :root:not([data-motion="off"]) .profile-ambient::after {
+    animation: profile-motes-drift 9s ease-in-out infinite alternate;
+  }
+
+  :root:not([data-motion="off"]) .profile-page .profile-portrait::before {
+    animation: profile-portrait-glow 5s ease-in-out infinite alternate;
+  }
+
+  :root:not([data-motion="off"]) .profile-page .profile-portrait::after {
+    animation: profile-portrait-orbit 24s linear infinite;
+    transition: opacity var(--motion-normal) ease, scale var(--motion-normal) var(--motion-ease);
+  }
+
+  :root:not([data-motion="off"]) .profile-page .profile-hero::before {
+    animation: profile-edge-pulse 6s ease-in-out infinite alternate;
+  }
+
+  :root:not([data-motion="off"]) .profile-page .profile-xp-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 32%, #fff8ccbc 50%, transparent 68%);
+    animation: profile-xp-glint 5.6s ease-in-out infinite;
+  }
+
+  :root:not([data-motion="off"]) .profile-page :where(.profile-tabs-main) .profile-action[aria-selected="true"]::after {
+    animation: profile-tab-glint 7s ease-in-out infinite;
+  }
+
+  :root:not([data-motion="off"]) .profile-page .profile-action[aria-selected="true"] > svg {
+    animation: profile-tab-icon 360ms var(--motion-ease);
+  }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-hero, .profile-guest, .profile-progress, .profile-nav),
+  :root:not([data-motion="off"]) .profile-page .profile-panel > :not(.animate-pulse) {
+    animation: profile-arrive 380ms var(--motion-ease) var(--profile-entry-delay, 0ms) backwards;
+  }
+
+  .profile-progress { --profile-entry-delay: 65ms; }
+  .profile-nav { --profile-entry-delay: 120ms; }
+  .profile-panel > * { --profile-entry-delay: 45ms; }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-frame, .card, .profile-tile, .profile-action)::before {
+    transition: filter var(--motion-fast) ease;
+  }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-action, a.profile-tile, button.profile-tile, a.card, button.card):not(:disabled) {
+    transition: translate var(--motion-normal) var(--motion-ease);
+  }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-action, a.profile-tile, button.profile-tile, a.card, button.card):not(:disabled):active {
+    translate: 0 2px;
+    transition-duration: 85ms;
+  }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-action, a.profile-tile, button.profile-tile, a.card, button.card):focus-visible::after {
+    animation: profile-surface-sheen 530ms var(--motion-ease);
+  }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-action, .profile-shortcut) > svg,
+  :root:not([data-motion="off"]) .profile-page a.profile-stat .profile-stat-value svg {
+    transition: scale var(--motion-normal) var(--motion-ease), rotate var(--motion-normal) var(--motion-ease);
+  }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-shortcut > span:last-child, a.profile-stat p:last-child > span, .profile-level-badge img) {
+    transition: translate var(--motion-normal) var(--motion-ease), rotate var(--motion-normal) var(--motion-ease);
+  }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-action, .profile-shortcut):focus-visible > svg,
+  :root:not([data-motion="off"]) .profile-page a.profile-stat:focus-visible .profile-stat-value svg {
+    scale: 1.14;
+    rotate: -8deg;
+  }
+
+  :root:not([data-motion="off"]) .profile-page :is(.profile-shortcut:focus-visible > span:last-child, a.profile-stat:focus-visible p:last-child > span) {
+    translate: 4px 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .profile-page :is(.profile-action, a.profile-tile, button.profile-tile, a.card, button.card):hover:not(:disabled, :active) {
+      translate: 0 -4px;
+    }
+
+    :root:not([data-motion="off"]) .profile-page :is(.profile-action, a.profile-tile, button.profile-tile, a.card, button.card):hover:not(:disabled)::after {
+      animation: profile-surface-sheen 530ms var(--motion-ease);
+    }
+
+    :root:not([data-motion="off"]) .profile-page :is(.profile-action, .profile-shortcut):hover > svg,
+    :root:not([data-motion="off"]) .profile-page a.profile-stat:hover .profile-stat-value svg {
+      scale: 1.14;
+      rotate: -8deg;
+    }
+
+    :root:not([data-motion="off"]) .profile-page :is(.profile-shortcut:hover > span:last-child, a.profile-stat:hover p:last-child > span) {
+      translate: 4px 0;
+    }
+
+    :root:not([data-motion="off"]) .profile-page .profile-portrait:hover::after {
+      opacity: 1;
+      scale: 1.07;
+    }
+
+    :root:not([data-motion="off"]) .profile-page .profile-progress:hover .profile-level-badge img {
+      translate: 0 -4px;
+      rotate: -6deg;
+    }
+  }
+}
+
+@keyframes profile-glow-drift {
+  from { opacity: .7; transform: scale(1.02) translateX(-1%); }
+  to { opacity: 1; transform: scale(1.12) translateX(2%); }
+}
+
+@keyframes profile-motes-drift {
+  from { opacity: .38; translate: 0 10px; }
+  to { opacity: .85; translate: 0 -12px; }
+}
+
+@keyframes profile-portrait-glow {
+  from { opacity: .66; scale: .94; }
+  to { opacity: 1; scale: 1.12; }
+}
+
+@keyframes profile-portrait-orbit {
+  to { rotate: 1turn; }
+}
+
+@keyframes profile-edge-pulse {
+  from { opacity: .76; }
+  to { opacity: 1; }
+}
+
+@keyframes profile-xp-glint {
+  0%, 62% { translate: -100% 0; }
+  82%, 100% { translate: 100% 0; }
+}
+
+@keyframes profile-tab-glint {
+  0%, 68% { background-position: 100% 0, 0 0; }
+  84%, 100% { background-position: 0 0, 0 0; }
+}
+
+@keyframes profile-surface-sheen {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: 0 0, 0 0; }
+}
+
+@keyframes profile-arrive {
+  from { opacity: .9; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes profile-tab-icon {
+  from { transform: translateY(3px) scale(.86); }
+  60% { transform: translateY(-2px) scale(1.12); }
+  to { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .profile-ambient,
+  .profile-portrait::before,
+  .profile-portrait::after {
+    display: none;
+  }
+}

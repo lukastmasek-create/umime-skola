@@ -540,19 +540,19 @@ export function ProfileView({ locale }: { locale: Locale }) {
           </div>
 
           <div className="profile-stats">
-            <div className="profile-stat">
+            <div className="profile-tile profile-stat">
               <p className="profile-stat-value">
                 <Coins size={20} aria-hidden="true" /> {profile.points ?? 0}
               </p>
               <p>{hx.statPoints}</p>
             </div>
-            <Link href={`/${locale}/zebricky`} className="profile-stat" data-profile-tone="sky">
+            <Link href={`/${locale}/zebricky`} className="profile-tile profile-stat" data-profile-tone="sky">
               <p className="profile-stat-value">
                 <Trophy size={20} aria-hidden="true" /> {profile.rank != null ? `#${profile.rank}` : "—"}
               </p>
               <p>{hx.statRank} <span aria-hidden="true">→</span></p>
             </Link>
-            <div className="profile-stat" data-profile-tone="mint">
+            <div className="profile-tile profile-stat" data-profile-tone="mint">
               <p className="profile-stat-value">
                 <Users size={20} aria-hidden="true" /> {profile.players ?? 0}
               </p>
@@ -620,7 +620,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
         </Link>
       </nav>
 
-      <div id="profile-panel" className="flex min-w-0 flex-col gap-6" role="tabpanel" aria-labelledby={`profile-tab-${mainTab}`} tabIndex={0}>
+      <div id="profile-panel" className="profile-panel flex min-w-0 flex-col gap-6" role="tabpanel" aria-labelledby={`profile-tab-${mainTab}`} tabIndex={0}>
       {mainTab === "overview" && (
         <div className="flex flex-col gap-6">
           <div className="grid gap-4 md:grid-cols-2">
@@ -674,7 +674,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                   ["shop", "/obchod", ShoppingBag, "coral"],
                 ] as const
               ).map(([key, href, Icon, tone]) => (
-                <Link key={key} href={`/${locale}${href}`} className="profile-shortcut" data-profile-tone={tone}>
+                <Link key={key} href={`/${locale}${href}`} className="profile-tile profile-shortcut" data-profile-tone={tone}>
                   <Icon size={22} aria-hidden="true" />
                   <span>{pt.quickLinks[key]}</span>
                   <span className="ml-auto" aria-hidden="true">→</span>
@@ -739,7 +739,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
                   key={k.id}
                   type="button"
                   onClick={() => setTab(k.id)}
-                  className="profile-collection-stat"
+                  className="profile-tile profile-collection-stat"
                   data-profile-tone={k.tone}
                 >
                   <span className="text-sm font-bold">
