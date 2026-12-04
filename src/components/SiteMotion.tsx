@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useMotionPreference } from "./useMotionPreference";
 
@@ -28,9 +28,35 @@ const REVEAL = [
 
 const REVEAL_BOUNDARY = ".gc-item, .game-page, dialog, [role=dialog], [data-no-reveal]";
 
+// Route change: the new page settles in with a short fade and rise. Web Animations leave no class or
+// inline style behind, so content is fully visible if the animation never runs (no JS, reduced motion).
+const ROUTE_ENTER: Keyframe[] = [
+  { opacity: 0.35, transform: "translateY(10px)" },
+  { opacity: 1, transform: "none" },
+];
+const ROUTE_TIMING: KeyframeAnimationOptions = { duration: 300, easing: "cubic-bezier(.22, 1, .36, 1)" };
+
 export function SiteMotion() {
   const pathname = usePathname();
   const reduced = useMotionPreference();
+  const lastPath = useRef<string | null>(null);
+
+  // Layout effect: runs after the new route is in the DOM and before it is painted.
+  useLayoutEffect(() => {
+    const previous = lastPath.current;
+    lastPath.current = pathname;
+    if (previous === null || previous === pathname || reduced) return;
+    const main = document.getElementById("obsah");
+    if (!main || typeof main.animate !== "function" || document.visibilityState === "hidden") return;
+    // Game screens and fullscreen frames manage their own presentation.
+    if (main.querySelector(".game-page, .fs-frame.is-fs-fallback")) return;
+    main.getAnimations().forEach((animation) => {
+      if (animation.id === "route-enter") animation.cancel();
+    });
+    const animation = main.animate(ROUTE_ENTER, ROUTE_TIMING);
+    animation.id = "route-enter";
+    return () => animation.cancel();
+  }, [pathname, reduced]);
 
   // Keep below-fold content readable before and during enhancement. Observe only new content.
   useEffect(() => {
@@ -69,7 +95,7 @@ export function SiteMotion() {
         if (!main.contains(el) || el.matches(":focus-within")) continue;
         column = top - rowTop > 28 ? 0 : column + 1;
         if (column === 0) rowTop = top;
-        el.style.setProperty("--sm-d", `${Math.min(column, 3) * 30}ms`);
+        el.style.setProperty("--sm-d", `${Math.min(column, 4) * 55}ms`);
         el.classList.add("sm-in");
         playing.add(el);
       }

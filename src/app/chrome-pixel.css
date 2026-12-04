@@ -16,6 +16,8 @@
   --cp-frame: 0 0 0 3px var(--cp-edge);
   --cp-bevel: inset 0 2px 0 0 var(--cp-hi), inset 0 -3px 0 0 var(--cp-lo);
   --cp-ctl: var(--cp-frame), var(--cp-bevel), 0 4px 0 0 rgba(4, 6, 18, 0.55);
+  /* pressed: the face sinks into its ink shadow (shadow 4px -> 1px while it moves down) */
+  --cp-ctl-down: var(--cp-frame), inset 0 2px 0 0 var(--cp-lo), inset 0 -1px 0 0 var(--cp-hi), 0 1px 0 0 rgba(4, 6, 18, 0.55);
   --cp-stripe: linear-gradient(90deg, #ffd86b 0 25%, #ff8a6b 25% 50%, #ff8fd0 50% 75%, #8fd0ff 75%);
 
   /* tokeny pro vnořené komponenty (jazyk, účet, menu, rozbalovací panely) */
@@ -51,8 +53,9 @@
   font-family: var(--font-body), system-ui, sans-serif;
   /* Match the four face colors in public/brand/ikona.svg. */
   --cp-stripe: linear-gradient(90deg, #3248f0 0 25%, #ff5a3c 25% 50%, #ffc933 50% 75%, #17a864 75%);
-  --chrome-ease: cubic-bezier(0.2, 0.8, 0.25, 1);
-  --chrome-speed: 160ms;
+  /* follow the shared motion tokens in smooth-motion.css */
+  --chrome-ease: var(--ease-out, cubic-bezier(0.2, 0.8, 0.25, 1));
+  --chrome-speed: var(--dur-fast, 160ms);
   --chrome-menu-radius: 16px;
   --chrome-menu-edge: #40558a;
   --chrome-menu-ink: #0c1830;
@@ -129,9 +132,12 @@
 .site-header.chrome-px .chrome-header-action[href$="/registrace"] {
   --header-control-fill: var(--cp-blue);
 }
+.site-header.chrome-px .chrome-header-action:is([aria-controls], [href$="/prihlaseni"], [href$="/registrace"]):active {
+  box-shadow: var(--cp-ctl-down) !important;
+}
 
 .site-header.chrome-px :is(.chrome-header-action, .site-search-link, .site-logo, .nav-group):focus-visible {
-  outline: 2px solid #ffd782;
+  outline: 3px solid #ffd782;
   outline-offset: 3px;
 }
 
@@ -354,7 +360,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .site-search-link, .nav-group, .menu-card-trigger) {
-    transition: translate var(--chrome-speed) var(--chrome-ease);
+    transition: translate var(--dur-base, 240ms) var(--ease-spring, var(--chrome-ease)),
+      background-color var(--chrome-speed) ease, border-color var(--chrome-speed) ease, color var(--chrome-speed) ease,
+      box-shadow var(--dur-base, 240ms) var(--chrome-ease);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -369,6 +377,12 @@
 
   html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .site-search-link, .nav-group, .menu-card-trigger):active {
     translate: 0 1px;
+    transition-duration: var(--dur-press, 90ms);
+    transition-timing-function: var(--ease-press, ease-out);
+  }
+
+  html:not([data-motion="off"]) .site-header.chrome-px .chrome-menu-link {
+    transition: background-color var(--chrome-speed) ease, border-color var(--chrome-speed) ease, color var(--chrome-speed) ease;
   }
 
   html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-dropdown, .chrome-menu-enter) {
@@ -491,6 +505,9 @@ body > footer.site-footer.chrome-px::before {
   margin: 3px;
 }
 .sf-shop:hover { background-color: #495ae0; }
+.sf-shop:active {
+  box-shadow: var(--cp-frame), inset 3px 3px 0 rgba(0, 0, 0, 0.26), inset -3px -3px 0 rgba(255, 255, 255, 0.12), 0 2px 0 0 rgba(4, 6, 18, 0.55);
+}
 
 .sf-links, .sf-contact { display: flex; flex-wrap: wrap; gap: 10px 12px; }
 .sf-contact { margin-top: 14px; padding-top: 16px; border-top: 2px dashed rgba(122, 138, 210, 0.3); }
@@ -502,14 +519,18 @@ body > footer.site-footer.chrome-px::before {
   border: 0 !important; border-radius: 10px !important;
   background: var(--cp-panel-2) !important; color: #f6f1e4;
   font-family: var(--font-body), system-ui, sans-serif; font-size: 1rem; font-weight: 600;
-  box-shadow: var(--cp-ctl) !important; text-decoration: none;
+  box-shadow: var(--cp-ctl) !important;
+  /* gold underline under the label (not the icon) that tucks up on hover/focus */
+  text-decoration: underline 2px transparent; text-underline-offset: 7px;
   transform: none;
   transition: none;
 }
-.site-footer.chrome-px .footer-link:hover,
-.site-footer.chrome-px .sketch-chip:hover {
-  background: var(--cp-panel-3) !important; color: #fff; text-decoration: none;
+.site-footer.chrome-px .footer-link:is(:hover, :focus-visible),
+.site-footer.chrome-px .sketch-chip:is(:hover, :focus-visible) {
+  background: var(--cp-panel-3) !important; color: #fff;
+  text-decoration-color: var(--cp-gold); text-underline-offset: 4px;
 }
+.site-footer.chrome-px :is(.footer-link, .sketch-chip):active { box-shadow: var(--cp-ctl-down) !important; }
 .site-footer.chrome-px .sf-contact .footer-link { font-family: var(--font-body), sans-serif; font-size: 1rem; font-weight: 600; }
 .site-footer.chrome-px .sketch-chip-ico { flex: none; color: var(--cp-gold); }
 
@@ -527,7 +548,16 @@ body > footer.site-footer.chrome-px::before {
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .site-footer.chrome-px :is(.footer-link, .sketch-chip, .sf-shop) {
-    transition: translate 160ms ease-out;
+    transition: translate var(--dur-base, 240ms) var(--ease-spring, ease-out), background-color var(--dur-fast, 160ms) ease,
+      color var(--dur-fast, 160ms) ease, box-shadow var(--dur-base, 240ms) var(--ease-out, ease-out),
+      text-decoration-color var(--dur-fast, 160ms) ease, text-underline-offset var(--dur-base, 240ms) var(--ease-out, ease-out);
+  }
+  html:not([data-motion="off"]) .site-footer.chrome-px .sketch-chip-ico {
+    transition: rotate var(--dur-base, 240ms) var(--ease-spring, ease-out), scale var(--dur-base, 240ms) var(--ease-spring, ease-out);
+  }
+  html:not([data-motion="off"]) .site-footer.chrome-px :is(.footer-link, .sketch-chip):is(:hover, :focus-visible) .sketch-chip-ico {
+    rotate: -8deg;
+    scale: 1.12;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -537,7 +567,9 @@ body > footer.site-footer.chrome-px::before {
   }
 
   html:not([data-motion="off"]) .site-footer.chrome-px :is(.footer-link, .sketch-chip, .sf-shop):active {
-    translate: 0 1px;
+    translate: 0 2px;
+    transition-duration: var(--dur-press, 90ms);
+    transition-timing-function: var(--ease-press, ease-out);
   }
 }
 

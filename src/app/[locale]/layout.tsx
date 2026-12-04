@@ -9,6 +9,7 @@ import "../chrome-pixel.css";
 import "../design-refresh.css";
 import "../smooth-motion.css";
 import "../type-refresh.css";
+import "../interaction-refresh.css";
 import { siteSearch } from "@/i18n/site-search";
 import { HeaderShop, MobileMenu, NavTabs } from "@/components/NavTabs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";

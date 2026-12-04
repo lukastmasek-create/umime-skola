@@ -1,0 +1,241 @@
+/* =====================================================================
+   Interaction layer (2026-12-04): hover, press, focus and route motion.
+   Imported LAST in the locale layout, so it settles shared rules from
+   globals.css without editing it. Page CSS (home-*.css, kurzy/*.css) still
+   loads after this file, so overrides aimed at page selectors carry extra
+   specificity on purpose.
+
+   Rules of the layer
+   - Motion tokens live in smooth-motion.css (--dur-*, --ease-*, --lift-*).
+   - Only transform-family properties (transform, translate, scale, rotate),
+     opacity, filter and shadows move. No width/height/top/left/padding.
+   - will-change is set only while a card is hovered or tilted.
+   - Hover = lift with a small spring overshoot and a deeper shadow.
+     Press = the face sinks into its ink shadow (translate down, shadow shrinks).
+   - Every moving rule sits behind `prefers-reduced-motion: no-preference`
+     and `:root:not([data-motion="off"])`; colours, shadows and focus rings
+     remain for everyone.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------- focus */
+/* One ring colour per surface: gold on navy (dark theme, space pages, chrome, dashboard),
+   deep brand blue on the light theme. Both exceed 3:1 against their surroundings. */
+:root[data-theme="light"] { --focus-ring: #2336b7; }
+:root:not([data-theme="light"]),
+.space-page, .home-px, .chrome-px, .dash, .gcard, .pcard-slot { --focus-ring: #ffd86b; }
+
+/* :where keeps this at the specificity of the global :focus-visible rule, so component rings
+   (inset offsets on clipped cards, accent colours) still win. */
+:where(a, button, summary, [role="button"], [role="tab"], [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring, var(--brand-500));
+  outline-offset: 2px;
+}
+/* Header/footer: chrome-pixel.css removes outlines from some raised buttons; restore a visible ring. */
+.site-header.chrome-px :is(a, button):focus-visible,
+.site-footer.chrome-px :is(a, button):focus-visible {
+  outline: 3px solid #ffd86b !important;
+  outline-offset: 3px;
+}
+.skip-link:focus { outline: 3px solid #16132b; outline-offset: 2px; }
+
+/* ------------------------------------------------- default control feel */
+/* Lowest priority (cascade layer `base`): Tailwind utilities and every component rule win.
+   Elements without their own transition get short colour/shadow fades instead of hard swaps. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(:root:not([data-motion="off"])) :where(a, button, summary, [role="button"], [role="tab"]) {
+      transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity;
+      transition-duration: var(--dur-fast, 160ms);
+      transition-timing-function: var(--ease-out, ease-out);
+    }
+  }
+  :where(a, button, summary, [role="button"], [role="tab"]) { -webkit-tap-highlight-color: transparent; }
+}
+
+/* ------------------------------------------------------- text links */
+/* Inline links in running copy: a thin underline that thickens and tucks up on hover. */
+:where(main) :where(p, li, dd, td, figcaption, blockquote) > a:not([class]),
+.legal-card a:not([class]) {
+  text-decoration-line: underline;
+  text-decoration-thickness: .08em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: .24em;
+}
+:where(main) :where(p, li, dd, td, figcaption, blockquote) > a:not([class]):is(:hover, :focus-visible),
+.legal-card a:not([class]):is(:hover, :focus-visible) {
+  text-decoration-thickness: .14em;
+  text-decoration-color: currentColor;
+  text-underline-offset: .16em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) :where(main) :where(p, li, dd, td, figcaption, blockquote) > a:not([class]),
+  :root:not([data-motion="off"]) .legal-card a:not([class]) {
+    transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease,
+      text-decoration-thickness var(--dur-base) var(--ease-out), text-underline-offset var(--dur-base) var(--ease-out);
+  }
+}
+
+/* ------------------------------------------------------------ buttons */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .btn-bouncy:not(.site-header .btn-bouncy) {
+    transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out),
+      filter var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+  :root:not([data-motion="off"]) .btn-bouncy:not(.site-header .btn-bouncy, :disabled):hover { transform: translateY(var(--lift-sm)); }
+  :root:not([data-motion="off"]) .btn-bouncy:not(.site-header .btn-bouncy, :disabled):active {
+    transform: translateY(3px);
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-press);
+  }
+  :root:not([data-motion="off"]) :is(.px-btn, .px-chip) {
+    transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out),
+      filter var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+  :root:not([data-motion="off"]) :is(.px-btn, .px-chip):active:not(:disabled) {
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-press);
+  }
+  :root:not([data-motion="off"]) .pcard-buy {
+    transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-press) var(--ease-press);
+  }
+  :root:not([data-motion="off"]) .pcard-buy:active { transform: translate(2px, 2px); transition-duration: var(--dur-press); }
+}
+.pcard-buy:active { box-shadow: 1px 2px 0 rgba(8, 8, 24, 0.5); }
+
+/* -------------------------------------------------- generic .card-hover */
+/* Lift with a slight overshoot, deeper ink shadow; press sinks the card into its shadow. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .card.card-hover {
+    transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out),
+      border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .card.card-hover:hover { transform: translateY(var(--lift-md)); will-change: transform; }
+  }
+  :root:not([data-motion="off"]) .card.card-hover:active {
+    transform: translateY(var(--press-y));
+    box-shadow: 0 1px 0 var(--shadow-ink), inset 0 2px 0 var(--mc-light, transparent);
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-press);
+  }
+}
+
+/* ------------------------------------------- student/teacher cards (.gcard-live) */
+/* Permanent will-change on every card kept many layers alive; promote only while in use. */
+.gcard-live { will-change: auto; }
+.gcard-live:is(:hover, [data-tilting]) { will-change: transform; }
+a.gcard-live:is(:hover, :focus-visible), .gcard-live.gcard-hover:hover { border-color: color-mix(in srgb, var(--ga) 70%, var(--edge)); }
+/* The old cursor glow span becomes a one-shot light sweep (transform only). */
+.gcard-live > .gcard-glow {
+  display: block;
+  z-index: 2;
+  inset: 0 auto 0 0;
+  width: 55%;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16) 50%, transparent);
+  mix-blend-mode: screen;
+  translate: -120% 0;
+  transform: skewX(-14deg);
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .gcard-live {
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out),
+      background-color var(--dur-base) ease, border-color var(--dur-fast) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) :is(a.gcard-live, .gcard-live.gcard-hover):hover > .gcard-glow {
+      animation: ir-sheen var(--dur-sheen) var(--ease-out) both;
+    }
+  }
+  :root:not([data-motion="off"]) a.gcard-live:focus-visible > .gcard-glow { animation: ir-sheen var(--dur-sheen) var(--ease-out) both; }
+  :root:not([data-motion="off"]) a.gcard-live:active { transition-duration: var(--dur-press); }
+  /* Scroll entrance: shorter, and only for items useReveal marked as below the fold. */
+  .gc-item.is-in {
+    transition: opacity var(--dur-slow) ease-out, transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+  .gc-item.is-in .gcard-bars i { transition-delay: calc(var(--i, 0) * 55ms + 160ms + var(--n) * 40ms); }
+  /* Content is visible unless JS marked it pending; a focused item never waits. */
+  .gc-item:not([data-reveal="pending"]):not(.is-in),
+  .gc-item[data-reveal="pending"]:focus-within { opacity: 1; transform: none; }
+  .gc-item:not([data-reveal="pending"]):not(.is-in) .gcard-bars i { transform: none; }
+}
+@media (scripting: none) {
+  .gc-item { opacity: 1 !important; transform: none !important; }
+  .gc-item .gcard-bars i { transform: none !important; }
+}
+
+/* --------------------------------------------- paper cards (.pcard: TearCard, PaperCard, shop) */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .pcard {
+    transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .pcard:hover:not(.is-lift, .is-drag, .is-fly) { will-change: transform; }
+  /* Press: the card drops into its hard shadow (7px 9px -> 3px 4px). Drag states keep their own look. */
+  :root:not([data-motion="off"]) .pcard:active:not(.is-lift, .is-drag, .is-fly, .is-tear) {
+    transform: rotate(calc(var(--r) * 0.35 + var(--dr, 0deg))) translate(3px, 4px);
+    box-shadow: 3px 4px 0 rgba(8, 8, 24, 0.55);
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-press);
+  }
+  /* pcardTilt lerps the tilt in JS; a CSS transition on top would only add lag. */
+  :root:not([data-motion="off"]) .pcard-in[data-tilting] { transition: background-color var(--dur-base) ease; will-change: transform; }
+  :root:not([data-motion="off"]) .pcard-in::after { transition: opacity var(--dur-base) ease, background-position var(--dur-sheen) var(--ease-out); }
+}
+
+/* ------------------------------------------------------- ExpandCard (.xc) */
+/* The accent edge grew by animating width (layout); scale it instead. */
+.xc::before { width: 7px; transform-origin: left center; transform: scaleX(.58); }
+.xc.is-open::before { width: 7px; transform: none; }
+.xc:hover { border-color: var(--xc); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .xc {
+    transition: border-color var(--dur-fast) ease, box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-spring);
+  }
+  :root:not([data-motion="off"]) .xc::before { transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) ease; }
+  :root:not([data-motion="off"]) .xc:hover::before { transform: scaleX(.8); opacity: .8; }
+  :root:not([data-motion="off"]) .xc.is-open::before { transform: none; opacity: 1; }
+  :root:not([data-motion="off"]) .xc-plus { transition: transform var(--dur-base) var(--ease-spring), background-color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+  :root:not([data-motion="off"]) .xc:has(> .xc-head:active) { transform: translateY(1px); transition-duration: var(--dur-press); }
+  /* Opening uses opacity + grid rows only; the inner padding is fixed so no padding animates. */
+  :root:not([data-motion="off"]) .xc-inner { transition: opacity var(--dur-base) ease; }
+}
+/* The bottom gap is a spacer inside the clipped content, not padding, so nothing jumps or reflows
+   outside the grid-row animation when the card opens or closes. */
+.xc-inner, .xc.is-open .xc-inner { padding-bottom: 0; }
+.xc-inner::after { content: ""; display: block; height: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .xc::before { transition: none; }
+  .xc:hover { transform: none; }
+}
+:root[data-motion="off"] .xc::before { transition: none; }
+:root[data-motion="off"] .xc:hover { transform: none; }
+
+/* ------------------------------------------------------ route changes */
+/* Full-page navigations (language switch, reloads) cross-fade where the browser supports
+   cross-document view transitions. Client-side route changes use SiteMotion's short rise. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: ir-vt-out 160ms cubic-bezier(.22, 1, .36, 1) both; }
+  ::view-transition-new(root) { animation: ir-vt-in 300ms cubic-bezier(.22, 1, .36, 1) both; }
+}
+:root[data-motion="off"]::view-transition-group(*),
+:root[data-motion="off"]::view-transition-old(*),
+:root[data-motion="off"]::view-transition-new(*) { animation: none !important; }
+
+@keyframes ir-vt-out { to { opacity: 0; } }
+@keyframes ir-vt-in { from { opacity: 0; translate: 0 10px; } }
+@keyframes ir-sheen {
+  0% { opacity: 0; translate: -120% 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; translate: 220% 0; }
+}
+
+/* ------------------------------------------- motion off: static states only */
+@media (prefers-reduced-motion: reduce) {
+  .gcard-live > .gcard-glow { animation: none !important; opacity: 0; }
+  .card.card-hover:is(:hover, :active), .btn-bouncy:is(:hover, :active) { transform: none; }
+}
+:root[data-motion="off"] .gcard-live > .gcard-glow { animation: none !important; opacity: 0; }
+:root[data-motion="off"] :is(.card.card-hover, .btn-bouncy):is(:hover, :active) { transform: none; }
