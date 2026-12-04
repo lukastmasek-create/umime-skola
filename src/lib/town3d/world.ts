@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { voxelEllipsoid } from "@/lib/voxel-primitives";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { figureUrl, loadGltf, makeHero, makeLoop, type Figure } from "./kit";
 import {
@@ -227,11 +228,12 @@ export function createWorld(container: HTMLElement, opts: WorldOpts): WorldHandl
   ground.receiveShadow = true;
   // kopce a hory na obzoru
   const r = rand(3);
+  const hillGeometry = voxelEllipsoid(1, 1, 1, 11, true);
   for (let i = 0; i < 26; i++) {
     const a = (i / 26) * Math.PI * 2;
     const dist = 105 + r() * 25;
     const h = 8 + r() * 10;
-    const hill = add(new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), std(r() < 0.5 ? "#7cbf68" : "#8fcf78", { flatShading: true })));
+    const hill = add(new THREE.Mesh(hillGeometry, std(r() < 0.5 ? "#7cbf68" : "#8fcf78", { flatShading: true })));
     hill.scale.set(16 + r() * 10, h, 16 + r() * 10);
     hill.position.set(Math.cos(a) * dist, 0, Math.sin(a) * dist);
   }

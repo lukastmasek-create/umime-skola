@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { voxelDisc, voxelEllipsoid, voxelGlyph } from "@/lib/voxel-primitives";
 import type { SpeciesId } from "@/lib/idle/pets";
 
 // Rekvizity, které se u mazlíčka objeví při akcích: miska s oblíbeným jídlem při krmení, míč při hraní,
@@ -32,30 +33,18 @@ function mesh(geometry: THREE.BufferGeometry, material: THREE.Material, position
 }
 
 function ellipsoid(rx: number, ry: number, rz: number, material: THREE.Material, position: [number, number, number] = [0, 0, 0]) {
-  const m = mesh(new THREE.SphereGeometry(1, 20, 14), material, position);
-  m.scale.set(rx, ry, rz);
-  return m;
+  return mesh(voxelEllipsoid(rx, ry, rz), material, position);
 }
 
 // Miska: soustruhem vytvořený profil s tlustým okrajem, uvnitř tmavší dno.
 export function makeBowl() {
   const group = new THREE.Group();
-  const profile = [
-    [0.0, 0.0],
-    [0.26, 0.0],
-    [0.3, 0.03],
-    [0.5, 0.2],
-    [0.54, 0.27],
-    [0.5, 0.29],
-    [0.46, 0.26],
-    [0.28, 0.1],
-    [0.0, 0.08],
-  ].map(([x, y]) => new THREE.Vector2(x, y));
-  const bowl = mesh(new THREE.LatheGeometry(profile, 40), std("#3248f0", { roughness: 0.3, side: THREE.DoubleSide }));
-  group.add(bowl);
-  const rim = mesh(new THREE.TorusGeometry(0.5, 0.025, 10, 40), std("#ffffff", { roughness: 0.35 }), [0, 0.28, 0]);
-  rim.rotation.x = Math.PI / 2;
-  group.add(rim);
+  const casing = std("#405ad0", { roughness: .8 });
+  group.add(mesh(voxelDisc(.28, .075), casing, [0, .0375, 0]));
+  for (const [radius, inner, y] of [[.33, .22, .09], [.39, .27, .146], [.45, .32, .202], [.50, .38, .258]]) {
+    group.add(mesh(voxelDisc(radius, .058, 11, inner), casing, [0, y, 0]));
+  }
+  group.add(mesh(voxelDisc(.524, .045, 11, .399), std("#f3eddf"), [0, .29, 0]));
   // Tlapka na boku misky.
   const paw = new THREE.Group();
   paw.add(ellipsoid(0.07, 0.06, 0.012, std("#ffffff"), [0, -0.02, 0]));
@@ -262,9 +251,10 @@ export function makeFeedingProp(species: SpeciesId) {
 
 export function makeBall() {
   const g = new THREE.Group();
-  const ball = mesh(new THREE.SphereGeometry(0.2, 24, 18), std("#ff5a3c", { roughness: 0.3 }));
+  const ball = mesh(voxelEllipsoid(.2, .2, .2, 9), std("#ef7756", { roughness: .78 }));
   g.add(ball);
-  const stripe = mesh(new THREE.TorusGeometry(0.2, 0.025, 8, 28), std("#ffffff", { roughness: 0.3 }));
+  const stripe = mesh(voxelDisc(.208, .036, 9, .171), std("#fff0cf"));
+  stripe.rotation.x = Math.PI / 2;
   g.add(stripe);
   const stripe2 = stripe.clone();
   stripe2.rotation.y = Math.PI / 2;
@@ -274,25 +264,14 @@ export function makeBall() {
 }
 
 export function makeHeart(color = "#ff5a7a") {
-  const s = new THREE.Shape();
-  s.moveTo(0, -0.12);
-  s.bezierCurveTo(-0.2, 0.02, -0.14, 0.18, 0, 0.08);
-  s.bezierCurveTo(0.14, 0.18, 0.2, 0.02, 0, -0.12);
-  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2 });
-  geo.center();
-  return mesh(geo, std(color, { roughness: 0.3, transparent: true }));
+  const art = [".##.##.", "#######", "#######", ".#####.", "..###..", "...#..."];
+  return mesh(voxelGlyph(art, .28, .062), std(color, { roughness: .78, transparent: true }));
 }
 
 export function makeStar() {
-  const pts: THREE.Vector2[] = [];
-  for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? 0.11 : 0.05;
-    const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
-    pts.push(new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r));
-  }
-  const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: 0.03, bevelEnabled: false });
-  geo.center();
-  return mesh(geo, std("#ffd24d", { roughness: 0.25, metalness: 0.4, emissive: "#ffb300", emissiveIntensity: 0.5, transparent: true }));
+  const art = ["...#...", "...#...", "#######", ".#####.", "..###..", ".##.##."];
+  return mesh(voxelGlyph(art, .23, .052),
+    std("#ffd24d", { roughness: .72, metalness: .22, emissive: "#ffb300", emissiveIntensity: .34, transparent: true }));
 }
 
 // Nastaví průhlednost celé skupiny (materiály se při vytvoření označily transparent jen tam, kde je třeba).

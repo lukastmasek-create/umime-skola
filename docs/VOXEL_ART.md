@@ -5,18 +5,20 @@ The December 4 art direction uses small, hard-edged cubes with matte faces, step
 ## Completed passes
 
 - Rebuilt all 302 shipped GLBs. Models use flat voxel faces with material-specific detail. Names, pivots, placements, skin weights, morph targets and animation tracks carry through from the authored meshes. Keep these contracts when changing assets for recoloring, costumes, accessories and poses.
-- Re-rendered avatar portraits and podium figures, pet expressions, accessories and shop previews. Re-rendered the room and furniture with the existing camera and floor anchors.
+- Re-rendered avatar portraits and podium figures, pet expressions, accessories and shop previews. Re-rendered the room and furniture with the existing camera and floor anchors. Town's character strips now use the same models and clips as its live figures.
 - Rebuilt arcade models and their matching sprite-sheet cells. The atlas metadata and canvas footprints carry through.
-- Rebuilt the 14 transparent profile frames and the Farm crop stages, animals, item art and panorama.
-
-- Rebuilt all 40 profile backgrounds and 30 animated loops. The active homepage has seasonal voxel landscapes for daylight, dusk, night and Christmas.
+- Rebuilt the 14 transparent profile frames and the Farm crop stages, animals, item art and panorama. Live profile figures display the worn frame during and after their transitions.
+- Rebuilt all 40 profile backgrounds and 30 animated loops. The homepage has seasonal voxel landscapes for daylight, dusk, night and Christmas. The dashboard has matching moonlit cards, sidebar and responsive backdrops.
 - Updated all five endless game card scenes and route backgrounds. City has regenerated day, night, rotation, transport and terrain sprites from its map renderer. Space Base has new modules, all corridor connections, ships and destination art.
+- Rebuilt the reward sprites, display cabinet, shop wheel, live leaderboard podium and pet toys. The wheel sectors follow `WHEEL_PRIZES`, and the cabinet keeps the existing shelf positions.
 
 ## Motion
 
 Live avatars scatter and regroup as colored cubes when the player switches or customizes them. Pets assemble on entry and change scale through the same transition when they grow. The motion samples the actual mesh surfaces and paints at most 720 cubes in one Three.js draw call. It hands back to the existing model, material and animation system at the end of the effect.
 
 City and Space Base reveal new placements in staggered cells and release cubical fragments on removal. An idle route begins with a staggered voxel wipe under the controls. Library cards show their own short loop on hover or keyboard focus. Space Base launches a rocket, Pets hop, Farm crops grow, City traffic rolls, and Economy drops coins onto a stack. Motion follows the site setting and the system preference.
+
+The shop wheel scatters at its final angle and reforms on its stand. The reward chest lid opens around its rear hinge. Coins turn, and badges, gems and trophies have short highlight loops with static images for reduced motion.
 
 The approach draws from [MagicaVoxel's frame-based animation tools](https://github.com/ephtracy/ephtracy.github.io), [MonoGame's screen wipe tutorial](https://docs.monogame.net/articles/tutorials/advanced/2d_shaders/05_transition_effect/index.html) and [Three.js instanced meshes](https://threejs.org/docs/pages/InstancedMesh.html).
 
@@ -29,6 +31,7 @@ Work from the repository root. Start the model conversion from the authored or p
 - Model thumbnails use `node tools/voxel/render-previews.mjs <glb paths>` with installed project dependencies and Chromium. Set `CHROMIUM` if needed.
 - Frames use `python tools/voxel/frames.py` with Pillow.
 - Farm uses `blender -b --python umime-art/scripts/farm.py -- <render-dir>` followed by `python umime-art/scripts/farm_publish.py <render-dir>`.
-- Backgrounds and dioramas use `python tools/voxel/environments.py [banners] [home] [games] [motion]`. Space Base uses `python tools/voxel/base-art.py`.
+- Backgrounds and dioramas use `python tools/voxel/environments.py [banners] [home] [dashboard] [games] [motion]`. Space Base uses `python tools/voxel/base-art.py`.
 - City uses `node tools/voxel/city-art.mjs`, with `@napi-rs/canvas` installed in `VOXEL_TOOLS`. The output stays in the native City projection.
 - Room sprites use the same Blender/Pillow pipeline as Farm. Render `room.py` and `room_iso.py` into a working directory, then publish the room images with the existing `room_publish.py` and `room_iso_publish.py` tools.
+- Rewards and the display cabinet use `python tools/voxel/rewards.py`. The spinning wheel, storefront and shatter atlas use `python tools/wheel-disk.py`.

@@ -1,6 +1,6 @@
 """Render profile banners, homepage worlds and endless-game scenery from cuboids.
 
-Usage: python tools/voxel/environments.py [banners] [home] [games] [motion]
+Usage: python tools/voxel/environments.py [banners] [home] [dashboard] [games] [motion]
 """
 from math import cos, pi, sin, sqrt
 from pathlib import Path
@@ -539,6 +539,27 @@ def banners():
         print("banner", key, flush=True)
 
 
+def sleigh(image):
+    world = Diorama()
+    world.box(-3.2, -.55, .4, 3.26, 1.33, .77, "#ce7067")
+    for y in (-.68, .68):
+        world.box(-3.36, y, 0, 3.63, .18, .16, "#d5b275")
+        world.box(.21, y, .10, .36, .18, .20, "#d5b275")
+    world.box(-2.16, -.26, 1.16, .69, .65, .71, "#bd6f69")
+    world.box(-2.13, -.23, 1.84, .60, .58, .49, "#e1b8a1")
+    world.box(-2.23, -.28, 2.26, .79, .71, .22, "#f5ded3")
+    world.box(-2.21, -.21, 2.48, .57, .53, .41, "#d17570")
+    world.box(-3.11, -.41, 1.11, .59, .66, .64, "#afd5b6")
+    world.box(.29, -.19, .48, 1.55, .11, .12, "#d8b27f")
+    for x in (1.83, 4.12):
+        world.box(x, 0, .57, 1.38, .52, .55, "#ac8677")
+        world.box(x + 1.09, -.12, .98, .51, .51, .50, "#bc9782")
+        world.box(x + 1.48, -.10, 1.37, .16, .16, .38, "#e0bbaa")
+        for a in (.12, 1.03):
+            world.box(x + a, .11, .12, .22, .31, .49, "#97746e")
+    return world.render(image.size, max(3.2, image.width / 168), (image.width * .76, image.height * .22), background=image)
+
+
 def homepage():
     worlds = (
         ("dusk", "forest"), ("pirate", "coast"), ("sea", "summer"), ("grove", "glade"),
@@ -551,7 +572,26 @@ def homepage():
     for key, kind in (("hero", "winter"), ("page", "snow"), ("footer", "winter")):
         for suffix, size in (("", (1400, 920)), ("-mobile", (720, 1040))):
             picture, palette = scene("snow", kind, key, size)
+            if key in {"page", "footer"}:
+                picture = sleigh(picture)
             save(floating_lights(picture, palette, key), PUBLIC / "home/christmas" / f"{key}-v1{suffix}.webp")
+
+
+def dashboard():
+    folder = PUBLIC / "home/overview/night-village"
+    rooms = {
+        "courses": ("dusk", "keep"), "games": ("dusk", "base"), "boards": ("gold", "keep"),
+        "pets": ("grove", "pets"), "inventory": ("village", "village"),
+        "achievements": ("gold", "economy"), "friends": ("dusk", "glade"),
+        "shop": ("amber", "village"), "sidebar": ("village", "village"),
+    }
+    for key, (theme, kind) in rooms.items():
+        picture, palette = scene(theme, kind, key, (504, 336))
+        save(floating_lights(picture, palette, key), folder / f"{key}.webp")
+    landscape, palette = scene("village", "village", "dashboard", (960, 1440))
+    landscape = floating_lights(landscape, palette, "dashboard")
+    save(landscape, folder / "landscape.webp")
+    save(landscape.resize((480, 720), Image.Resampling.LANCZOS), folder / "landscape-mobile.webp")
 
 
 def games():
@@ -578,6 +618,6 @@ def game_motion():
 
 
 if __name__ == "__main__":
-    groups = {"banners": banners, "home": homepage, "games": games, "motion": game_motion}
+    groups = {"banners": banners, "home": homepage, "dashboard": dashboard, "games": games, "motion": game_motion}
     for group in sys.argv[1:] or groups:
         groups[group]()

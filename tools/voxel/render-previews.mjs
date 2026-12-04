@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Render thumbnails from the same GLBs the site loads. Requires the project's
 // npm dependencies and Chromium (set CHROMIUM if it is not at /usr/bin/chromium).
+// Town figures keep their existing square sprite-sheet frames and foot anchors.
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { extname, resolve, relative, sep } from "node:path";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
@@ -45,12 +46,14 @@ function boundsOf(model) {
 window.capture = async (url, kind, shots) => {
   const { scene: model, animations } = await loader.loadAsync(url);
   scene.add(model);
-  const clip = kind === "shop" ? animations[0] : animations.find((value) => value.name === "klid");
+  const tracks = kind === "town" ? animations.flatMap((clip) => clip.tracks) : [];
+  const clip = tracks.length ? new THREE.AnimationClip("town", -1, tracks)
+    : kind === "shop" ? animations[0] : animations.find((value) => value.name === "klid");
   const mixer = new THREE.AnimationMixer(model);
   if (clip) mixer.clipAction(clip).play();
   mixer.setTime(0);
   const output = {};
-  for (const { id, width, height, samples = 1 } of shots) {
+  for (const { id, width, height, samples = 1, frame } of shots) {
     if (kind === "pet") {
       model.traverse((part) => {
         const match = /^nalada_([a-z]+)_/.exec(part.name);
@@ -61,6 +64,7 @@ window.capture = async (url, kind, shots) => {
     const center = bounds.getCenter(new THREE.Vector3());
     const dims = bounds.getSize(new THREE.Vector3());
     const portrait = id === "portret";
+    if (frame) center.set(0, frame[1], 0);
     if (portrait) {
       let head;
       model.traverse((part) => { if (!head && /_hlava_model$/.test(part.name)) head = part; });
@@ -74,7 +78,7 @@ window.capture = async (url, kind, shots) => {
       }
     }
     const direction = kind === "avatar" ? [portrait ? .12 : .23, .105, 1]
-      : kind === "pet" ? [.29, .20, 1] : [.55, .50, 1];
+      : kind === "pet" ? [.29, .20, 1] : kind === "town" ? [0, .165, 1] : [.55, .50, 1];
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .01, 1000);
     camera.position.copy(center).addScaledVector(new THREE.Vector3(...direction).normalize(), Math.max(dims.length(), 1) * 2.5);
     camera.lookAt(center);
@@ -90,14 +94,14 @@ window.capture = async (url, kind, shots) => {
       }
     }
     const aspect = width / height;
-    const half = portrait ? Math.max(dims.y * .33, dims.x * .27)
+    const half = frame ? frame[0] * .5 : portrait ? Math.max(dims.y * .33, dims.x * .27)
       : Math.max(horizontal / aspect, vertical) * (kind === "shop" ? 1.22 : 1.08);
     Object.assign(camera, { left: -half * aspect, right: half * aspect, top: half, bottom: -half });
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
     const frames = [];
     for (let frame = 0; frame < samples; frame++) {
-      if (kind === "shop" && clip) mixer.setTime(clip.duration * frame / samples);
+      if ((kind === "shop" || kind === "town") && clip) mixer.setTime(clip.duration * frame / samples);
       renderer.render(scene, camera);
       frames.push(renderer.domElement.toDataURL("image/png").split(",")[1]);
     }
@@ -140,8 +144,21 @@ const browser = await chromium.launch({
   args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
 });
 
-function previewTasks(file) {
+const townFrames = {
+  hrdina: [1.6, .55], knihovnice: [1.7, .62], pekar: [1.9, .62], farmar: [1.9, .62],
+  babicka: [1.7, .55], kluk: [1.7, .55], pes: [1.3, .28], kocka: [1.2, .27],
+  ovce: [1.4, .33], slepice: [.9, .20],
+};
+
+async function previewTasks(file) {
   const path = file.slice(0, -4);
+  if (path.startsWith("public/home/mesto3d/")) {
+    const id = path.split("/").at(-1);
+    const frame = townFrames[id.split("_")[0]];
+    const target = "public/home/mesto/" + id.replaceAll("_", "-") + ".webp";
+    const { width, height } = await sharp(resolve(root, target)).metadata();
+    return ["town", [{ id, target, width: height, height, samples: width / height, frame, sheet: true }]];
+  }
   if (path.includes("/accessories/")) return ["prop", [{ id: "preview", target: path + ".png", width: 512, height: 512 }]];
   if (path.startsWith("public/avatars-3d/")) return ["avatar", [
     { id: "portret", target: path + "-portret.webp", width: 384, height: 384, shrink: 256 },
@@ -157,28 +174,40 @@ function previewTasks(file) {
 }
 
 try {
+  const widths = new Map();
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   await page.waitForFunction(() => !!window.capture);
   for (const path of process.argv.slice(2)) {
     const file = relative(root, resolve(path));
-    const [kind, shots] = previewTasks(file);
+    const [kind, shots] = await previewTasks(file);
     const output = await page.evaluate(({ url, kind, shots }) => window.capture(url, kind, shots), {
       url: "/" + file, kind, shots,
     });
-    for (const { id, target, width, height, shrink, crop, samples } of shots) {
+    for (const { id, target, width, height, shrink, crop, samples, sheet } of shots) {
       const frames = output[id].map((frame) => Buffer.from(frame, "base64"));
       let outputImage = sharp(frames[0]);
-      if (samples > 1) {
+      if (sheet) {
+        outputImage = sharp({ create: { width: width * samples, height, channels: 4, background: "#00000000" } })
+          .composite(frames.map((input, frame) => ({ input, left: frame * width, top: 0 })));
+      } else if (samples > 1) {
         const rgba = await Promise.all(frames.map((frame) => sharp(frame).ensureAlpha().raw().toBuffer()));
         outputImage = sharp(Buffer.concat(rgba), { raw: { width, height: height * samples, pageHeight: height, channels: 4 } });
       }
       if (crop) outputImage = outputImage.trim({ background: "#00000000" }).resize({ height: 256 });
       if (shrink) outputImage = outputImage.resize(shrink, shrink);
-      if (target.endsWith(".webp")) outputImage = outputImage.webp({ quality: 87, effort: 3, delay: 83, loop: 0 });
-      await outputImage.toFile(resolve(root, target));
+      if (target.endsWith(".webp")) outputImage = outputImage.webp({ quality: 87, effort: 3, ...(sheet ? {} : { delay: 83, loop: 0 }) });
+      const info = await outputImage.toFile(resolve(root, target));
+      if (crop) widths.set(file.split("/").at(-1).slice(0, -4), info.width);
     }
     console.log("Rendered", file);
+  }
+  if (widths.size) {
+    const path = resolve(root, "src/lib/avatars3d.ts");
+    const previous = await readFile(path, "utf8");
+    const updated = previous.replace(/(file: "([^"]+)", figureWidth: )\d+/g, (match, prefix, id) =>
+      widths.has(id) ? prefix + widths.get(id) : match);
+    if (previous !== updated) await writeFile(path, updated);
   }
 } finally {
   await browser.close();

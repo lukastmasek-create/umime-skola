@@ -141,8 +141,9 @@
 
 .profile-page .profile-hero-bg {
   background:
-    radial-gradient(ellipse at 68% 15%, #8982df71, transparent 56%),
-    linear-gradient(125deg, #1d3762, #212650 50%, #513978);
+    linear-gradient(125deg, #1d376259, #21265012 50%, #51397866),
+    url(/cosmetics/banners/town-forest.webp) center 56% / cover no-repeat,
+    #212650;
   animation: none;
 }
 

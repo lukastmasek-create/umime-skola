@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { WHEEL_EXTRA_PRICE, WHEEL_PRIZES } from "@/lib/wheel";
 import { WHEEL_LABEL_RADIUS } from "@/lib/rewards";
+import { prefersReducedMotion } from "@/lib/motion";
+import { RewardImage } from "./RewardImage";
 import { Icon } from "@/components/Icon";
 import layout from "./kolo-stojan.json";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -50,6 +52,15 @@ export function Wheel({
   // Po dotočení se kolo rozpadne (sprite z Blenderu) a pak se složí zpět.
   const [shatter, setShatter] = useState(0);
   const [reform, setReform] = useState(false);
+  const timers = useRef<{ spin?: number; reform?: number }>({});
+
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      window.clearTimeout(pending.spin);
+      window.clearTimeout(pending.reform);
+    };
+  }, []);
 
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 30000);
@@ -104,19 +115,27 @@ export function Wheel({
 
       setRotation(newRotation);
 
-      window.setTimeout(() => {
+      const animate = !prefersReducedMotion();
+      const finish = () => {
         setSpinning(false);
         setWonAmount(data.amount);
         setWonItem(data.item ?? null);
         const won = WHEEL_PRIZES[prizeIndex].item;
         setWonIcon(data.item && won ? ICON_FILE[won.kind] : null);
-        setBurst((b) => b + 1);
-        setShatter((n) => n + 1);
         setReform(false);
-        window.setTimeout(() => setReform(true), 1000);
+        if (animate && !prefersReducedMotion()) {
+          setBurst((b) => b + 1);
+          setShatter((n) => n + 1);
+          timers.current.reform = window.setTimeout(() => setReform(true), 1000);
+        } else {
+          setBurst(0);
+          setShatter(0);
+        }
         setPoints(data.points);
         setNextSpinAt(data.nextSpinAt);
-      }, 4000);
+      };
+      if (animate) timers.current.spin = window.setTimeout(finish, 4000);
+      else finish();
     } catch {
       setError("Něco se pokazilo.");
       setSpinning(false);
@@ -136,12 +155,12 @@ export function Wheel({
         <img loading="lazy" decoding="async" src="/home/obchod/kolo-stojan.webp" alt="" aria-hidden draggable={false} className="absolute inset-0 h-full w-full select-none" />
         <div className="absolute aspect-square" style={{ left: `${layout.cx * 100}%`, top: `${layout.cy * 100}%`, width: `${layout.disk * 100}%`, transform: "translate(-50%, -50%)" }}>
           <div
-            className={`absolute inset-0 ${reform ? "wheel-reform" : ""}`}
+            className={`wheel-disk absolute inset-0 ${reform ? "wheel-reform" : ""}`}
+            data-shattering={shatter > 0 && !reform ? "" : undefined}
             style={{
               transform: `rotate(${rotation}deg)`,
               transition: spinning ? "transform 4s cubic-bezier(0.17,0.67,0.12,1)" : "none",
               filter: "drop-shadow(0 6px 8px rgba(10,6,40,0.45))",
-              visibility: shatter > 0 && !reform ? "hidden" : "visible",
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -174,7 +193,7 @@ export function Wheel({
               key={shatter}
               aria-hidden
               className="wheel-shatter pointer-events-none absolute z-20 block"
-              style={{ left: "-31.6%", top: "-31.6%", width: "163.3%", height: "163.3%", backgroundImage: "url(/home/obchod/kolo-rozpad.webp)" }}
+              style={{ left: "-31.6%", top: "-31.6%", width: "163.3%", height: "163.3%", transform: `rotate(${rotation}deg)`, backgroundImage: "url(/home/obchod/kolo-rozpad.webp)" }}
             />
           )}
           <span
@@ -257,8 +276,9 @@ function WheelWin({ label, icon, cx, cy }: { label: string; icon: string | null;
         ))}
       </div>
       <div className="wheel-chest absolute left-1/2 top-[10%] flex -translate-x-1/2 flex-col items-center">
+        <RewardImage name="truhla-otevreni" size={176} className="h-40 w-40" />
         {icon && (
-          <Icon name={icon} fluid className="h-40 w-40 drop-shadow-[0_10px_16px_rgba(0,0,0,0.45)]" />
+          <Icon name={icon} fluid className="absolute top-12 h-14 w-14 drop-shadow-[0_10px_16px_rgba(0,0,0,0.45)]" />
         )}
         <span className="whitespace-nowrap text-4xl font-extrabold text-[#ffd23a]" style={{ fontFamily: "var(--font-heading)", textShadow: "0 0 4px #16132b, 0 3px 0 #16132b" }}>
           {label}

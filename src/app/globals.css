@@ -2889,7 +2889,7 @@ a:hover .eco-ico,
     opacity: 0;
   }
 }
-/* Rozpad kola po zatočení: 20 snímků z Blenderu, přehraje se jednou. */
+/* Twenty voxel frames follow the wheel's final rotation. */
 .wheel-shatter {
   background-repeat: no-repeat;
   background-size: 2000% 100%;
@@ -2904,11 +2904,12 @@ a:hover .eco-ico,
   animation: wheel-reform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 @keyframes wheel-reform {
-  from {
-    transform: scale(0.3);
-    opacity: 0;
-  }
+  from { scale: .3; opacity: 0; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .wheel-disk[data-shattering] { visibility: hidden; }
+}
+:root[data-motion="off"] :is(.wheel-shatter, .wheel-win) { display: none; }
 .wheel-chest {
   animation: wheel-chest 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
@@ -2962,6 +2963,8 @@ a:hover .eco-ico,
   .wheel-coin {
     animation: none;
   }
+  .wheel-win,
+  .wheel-shatter,
   .wheel-confetti,
   .wheel-coin {
     display: none;

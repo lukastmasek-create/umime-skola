@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { voxelEllipsoid } from "@/lib/voxel-primitives";
 import { sfx } from "@/lib/market-sfx";
 import { canvasTex, clamp01, createStage, lerp, makeHero, makeLoop, makeModel, overlayFx, smooth, softDot, std, type Figure, irisIn, irisOut } from "./kit";
 
@@ -95,7 +96,7 @@ function makeIsland(r: number, palms: number) {
   const g = new THREE.Group();
   const sand = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.25, 0.6, 24), std("#f2d9a0", 0.9));
   sand.position.y = 0.1;
-  const hill = new THREE.Mesh(new THREE.SphereGeometry(r * 0.8, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), std("#4fae5a", 0.85));
+  const hill = new THREE.Mesh(voxelEllipsoid(r * .8, r * .8, r * .8, 12, true), std("#4fae5a", 0.85));
   hill.scale.y = 0.55;
   hill.position.y = 0.35;
   g.add(sand, hill);

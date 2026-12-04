@@ -10,6 +10,7 @@ import { clone as cloneModel } from "three/addons/utils/SkeletonUtils.js";
 import { DRACO_DECODER_PATH, getAvatarModel } from "@/lib/avatars3d";
 import { AVATAR_REACTIONS, GESTURES, bodySway, resetMotion, smooth, type Gesture, type Motion } from "@/components/motion-gestures";
 import { prefersReducedMotion } from "@/lib/motion";
+import { voxelDisc, voxelGlyph } from "@/lib/voxel-primitives";
 
 export type StageEntry = { id: string; name: string; avatar: string | null; value: string };
 
@@ -41,7 +42,10 @@ const SEAT_GAP = 0.9;
 const std = (color: string | number, rough = 0.55, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
 
 function box(w: number, h: number, d: number, m: THREE.Material, r = 0.03) {
-  const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001)), m);
+  const geometry = r > 0
+    ? new RoundedBoxGeometry(w, h, d, 1, Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001))
+    : new THREE.BoxGeometry(w, h, d);
+  const mesh = new THREE.Mesh(geometry, m);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   return mesh;
@@ -357,30 +361,41 @@ const PROPS: Record<Activity, () => Prop> = { eat: cupcake, drink: juice, read: 
 // --- odměny za místa: pohár, medaile a růžice ---
 function trophyCup(): THREE.Group {
   const g = new THREE.Group();
-  const gold = std("#ffcf33", 0.2, 0.95);
-  const profile = [[0.001, 0], [0.09, 0], [0.09, 0.03], [0.04, 0.06], [0.03, 0.2], [0.07, 0.24], [0.11, 0.32], [0.12, 0.42], [0.1, 0.46], [0.001, 0.46]].map(([x, y]) => new THREE.Vector2(x, y));
-  const cup = new THREE.Mesh(new THREE.LatheGeometry(profile, 32), gold);
-  cup.castShadow = true;
-  g.add(cup);
-  for (const sx of [-1, 1]) {
-    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.013, 8, 20, Math.PI), gold);
-    handle.position.set(sx * 0.115, 0.36, 0);
-    handle.rotation.z = sx > 0 ? -Math.PI / 2 : Math.PI / 2;
-    g.add(handle);
+  const gold = std("#ffce57", .72, .30);
+  const highlight = std("#ffe198", .66, .32);
+  for (const [w, depth, h, y] of [[.19, .16, .051, .027], [.13, .11, .04, .07], [.055, .06, .12, .148], [.12, .11, .035, .22]]) {
+    const plinth = box(w, h, depth, gold, 0);
+    plinth.position.y = y;
+    g.add(plinth);
+  }
+  for (let i = 0; i < 7; i++) {
+    const radius = .072 + i * .0084;
+    const ring = new THREE.Mesh(voxelDisc(radius, .032, 6, radius * .62), i === 6 ? highlight : gold);
+    ring.position.y = .248 + i * .032;
+    ring.castShadow = true;
+    g.add(ring);
+  }
+  for (const side of [-1, 1]) {
+    for (const [x, y, w, h] of [[.136, .394, .073, .027], [.171, .359, .023, .06], [.132, .324, .064, .023]]) {
+      const handle = box(w, h, .033, gold, 0);
+      handle.position.set(side * x, y, 0);
+      g.add(handle);
+    }
   }
   return g;
 }
 
 function medal(color: string, ribbon: string): THREE.Group {
   const g = new THREE.Group();
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.02, 40), std(color, 0.22, 0.95));
+  const disc = new THREE.Mesh(voxelDisc(.104, .03, 9), std(color, 0.22, 0.95));
   disc.rotation.x = Math.PI / 2;
   disc.position.y = 0.26;
   disc.castShadow = true;
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.01, 8, 40), std(color, 0.15, 1));
-  rim.position.y = 0.26;
-  const star = new THREE.Mesh(new THREE.CircleGeometry(0.05, 5), std("#ffffff", 0.3, 0.6));
-  star.position.set(0, 0.26, 0.0115);
+  const rim = new THREE.Mesh(voxelDisc(.109, .023, 9, .079), std(color, 0.15, 1));
+  rim.position.set(0, .26, .014);
+  rim.rotation.x = Math.PI / 2;
+  const star = new THREE.Mesh(voxelGlyph(["..#..", "..#..", "#####", ".###.", ".#.#."], .098, .008), std("#ffffff", 0.3, 0.6));
+  star.position.set(0, .26, .023);
   const band = box(0.07, 0.15, 0.012, std(ribbon, 0.7), 0.004);
   band.position.y = 0.4;
   const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.08, 16), std("#3a2b7d", 0.5));
@@ -398,9 +413,9 @@ function rosette(color: string): THREE.Group {
     tail.rotation.z = sx * 0.22;
     g.add(tail);
   }
-  const ruffle = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.015, 24), m);
+  const ruffle = new THREE.Mesh(voxelDisc(.076, .018, 6), m);
   ruffle.rotation.x = Math.PI / 2;
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 20), std("#fff6dc", 0.4));
+  const core = new THREE.Mesh(voxelDisc(.042, .022, 5), std("#fff6dc", 0.4));
   core.rotation.x = Math.PI / 2;
   core.position.z = 0.006;
   g.add(ruffle, core);
@@ -645,10 +660,10 @@ export default function LeaderboardStage3D({
     const podiumTops: THREE.Mesh[] = [];
     for (let i = 0; i < 3; i++) {
       const h = PODIUM_H[i];
-      const body = box(1.1, h, 1.0, new THREE.MeshPhysicalMaterial({ color: "#f4ecff", roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.25 }), 0.05);
+      const body = box(1.1, h, 1.0, new THREE.MeshPhysicalMaterial({ color: "#f4ecff", roughness: .77, clearcoat: .12, clearcoatRoughness: .55 }), 0);
       body.position.set(PODIUM_X[i], h / 2, 0);
       stage.add(body);
-      const cap = box(1.14, 0.07, 1.04, std(PODIUM_COLOR[i], 0.28, 0.65), 0.03);
+      const cap = box(1.14, 0.07, 1.04, std(PODIUM_COLOR[i], .67, .30), 0);
       cap.position.set(PODIUM_X[i], h + 0.01, 0);
       podiumTops.push(cap);
       stage.add(cap);

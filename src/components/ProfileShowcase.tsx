@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { RewardImage } from "@/components/RewardImage";
 import { getBadgeTier } from "@/lib/rewards";
+import { prefersReducedMotion } from "@/lib/motion";
 import layout from "./vitrina.json";
 import type { Locale } from "@/i18n/config";
 
@@ -86,7 +87,7 @@ export function ProfileShowcase({
 
 function ShowcaseItem({ item, x, y, w, openLabel }: { item: Item; x: number; y: number; w: number; openLabel: string }) {
   const [hot, setHot] = useState(false);
-  const name = hot && item.hover && item.unlocked ? item.hover : item.image;
+  const name = hot && item.hover && item.unlocked && !prefersReducedMotion() ? item.hover : item.image;
   const body = (
     <>
       <span className={`showcase-item block transition-transform duration-300 ${hot && item.unlocked ? "-translate-y-2 scale-105" : ""}`} style={item.unlocked ? undefined : { filter: "grayscale(1) brightness(0.55)", opacity: 0.5 }}>

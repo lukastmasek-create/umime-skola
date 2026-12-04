@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Avatar } from "@/components/Avatar";
+import { AvatarFrame } from "@/components/AvatarFrame";
 import { getAvatarModel } from "@/lib/avatars3d";
 import type { FrameId } from "@/lib/cosmetics";
 import type { VoxelPose } from "./voxel-morph";
@@ -51,6 +52,15 @@ export function ProfileAvatar({
       >
         <Avatar id={id} size={svgSize} frame={frame} />
       </div>
+      {ready && frame && (
+        <span
+          className="pointer-events-none absolute left-1/2 top-[11%] -translate-x-1/2"
+          style={{ width: svgSize, height: svgSize }}
+          aria-hidden
+        >
+          <AvatarFrame key={frame} id={frame} size={svgSize} />
+        </span>
+      )}
       <div className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>
         <Avatar3D
           key={model}
