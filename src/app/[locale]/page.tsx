@@ -153,12 +153,14 @@ export default async function Home({
           </div>
       </section>
 
-      <div id="hrat" className="zone hp-z1 home-anchor">
-        <HomeContinue locale={locale as Locale} difficulties={getTestText(locale as Locale).difficulties} />
-        <AdventCalendar locale={locale as Locale} />
-        <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
-          <DailyQuizTeaser locale={locale} />
-        </section>
+      <div className="zone hp-z1 home-lobby-zone">
+        <div id="home-lobby-intro">
+          <HomeContinue locale={locale as Locale} difficulties={getTestText(locale as Locale).difficulties} />
+          <AdventCalendar locale={locale as Locale} />
+          <section className="home-daily-status relative mx-auto max-w-6xl px-4 sm:px-6">
+            <DailyQuizTeaser locale={locale} />
+          </section>
+        </div>
 
         {/* 1b) Lobby: co dnes zahrajeme */}
         <HomeLobby locale={locale} t={getHomeLobbyText(locale)} />
