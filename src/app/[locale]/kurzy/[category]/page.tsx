@@ -150,7 +150,7 @@ export default async function CategoryPage({
       {selectedSubject && (
         <div className="sb-bg" aria-hidden>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/home/subjects/${selectedSubject.slug}-bg-v1.webp`} width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
+          <img className="sb-selected" src={`/home/subjects/${selectedSubject.slug}-bg-v1.webp`} width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
         </div>
       )}
     <div data-category={category.slug} data-world={selectedSubject?.slug} className="course-catalog mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">

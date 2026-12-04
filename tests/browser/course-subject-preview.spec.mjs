@@ -1,6 +1,26 @@
 import { test, expect } from "@playwright/test";
+import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { randomUUID } from "node:crypto";
 
-test.skip(!process.env.TEST_DATABASE_URL, "Subject previews require a disposable browser-test database with primary-school math and physics.");
+const url = process.env.TEST_DATABASE_URL;
+test.skip(!url, "Subject previews require a disposable browser-test database.");
+if (url && !new URL(url).pathname.endsWith("_test")) throw new Error("Disposable TEST_DATABASE_URL ending in _test required");
+
+const db = url ? new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) }) : null;
+const fixtureId = randomUUID();
+const courses = ["MATEMATIKA", "FYZIKA", "PRIRODOPIS"].map((subject) => ({
+  slug: `subject-preview-${fixtureId}-${subject.toLowerCase()}`,
+  title: `Subject preview ${subject}`,
+  category: "ZAKLADNI",
+  subject,
+  published: true,
+}));
+test.beforeAll(async () => { await db.course.createMany({ data: courses }); });
+test.afterAll(async () => {
+  await db.course.deleteMany({ where: { slug: { in: courses.map((course) => course.slug) } } });
+  await db.$disconnect();
+});
 
 const path = "/cs/kurzy/zakladni";
 test.beforeEach(async ({ page }) => {
@@ -27,6 +47,24 @@ for (const direct of [true, false]) {
     await physics.hover();
     await expect(preview).toHaveAttribute("src", /fyzika-bg/, { timeout: 3500 });
     expect(new URL(page.url()).searchParams.get("predmet")).toBe("matematika");
+    if (direct) {
+      const art = "**/home/subjects/prirodopis-bg-v1.webp";
+      let release;
+      const ready = new Promise((resolve) => { release = resolve; });
+      await page.route(art, async (route) => {
+        await ready;
+        await route.continue();
+      });
+      const requested = page.waitForRequest(art);
+      try {
+        await page.locator('.sc-card[href*="predmet=prirodopis"]').hover();
+        await requested;
+        await expect(preview).toHaveAttribute("src", /fyzika-bg/);
+      } finally {
+        release();
+      }
+      await expect(preview).toHaveAttribute("src", /prirodopis-bg/);
+    }
     await page.mouse.move(5, 5);
     await expect(preview).toHaveCount(0);
     await math.focus();
