@@ -84,9 +84,11 @@ The desktop sidebar spans 256–288px when open. A chevron halfway down its oute
 
 ## Personal profile (/profil)
 
-`profil/profile.css` uses stepped, two-layer frames for the main panels and shallow corner steps for controls. Keep the navy-and-cream palette, Onest typography, line icons and gold primary actions in both themes. Voxel detail belongs to the avatar and reward models. The header displays the player's equipped banner and interactive avatar. The overview, collection, crafting and tasks keep their hash and keyboard navigation. The guest view provides the localized sign-in link.
+`profil/profile.css` keeps the compact identity header and tab navigation together. The overview groups the XP, level badge, points and leaderboard stats in one stepped panel. Collection counts live with their wardrobe controls. The player's equipped banner sits behind the identity and interactive avatar. Keep the navy-and-cream palette, Onest typography, stepped frames and gold primary actions in both themes. The overview, collection, crafting and tasks keep their hash and keyboard navigation. The guest view provides the localized sign-in link.
 
-`profil/profile-motion.css` adds a drifting glow and soft motes above the fold, a slow orbit behind the avatar and periodic light sweeps over the XP fill and selected main tab. Fine pointers get lift, icon motion and passing sheen on interactive controls. Keyboard focus gets a visible outline and the same sheen. Respect both motion preferences and keep all labels and controls in document flow.
+The generated lantern river illustration in `public/home/profil/lantern-river-v1*.webp` uses the homepage's blue-hour forest and amber lantern palette. The decorative picture fades into navy as the page scrolls. A smaller WebP and a center-right crop keep the bridge and lodge in view on phones. Voxel detail belongs to the avatar and reward models.
+
+`profil/profile-motion.css` gives the avatar a slow orbit and runs light sweeps over the XP fill and selected tab. Fine pointers get lift, icon motion and sheen on interactive controls. Keyboard focus gets a visible outline and the same sheen. Both motion preferences apply.
 
 ## Earlier homepage world layout (2026-11-30)
 

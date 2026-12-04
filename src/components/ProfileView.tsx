@@ -473,13 +473,13 @@ export function ProfileView({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="profile-frame profile-hero">
+    <div className="flex flex-col gap-4 sm:gap-5">
+      <header className="profile-hero">
         {ownBanner && profile.banner && (
           <div
             aria-hidden="true"
             data-banner={profile.banner}
-            className={`profile-cover relative overflow-hidden ${bannerLiveAttrs(profile.banner).className}`}
+            className={`profile-cover ${bannerLiveAttrs(profile.banner).className}`}
             style={{ "--profile-banner": bannerCss(profile.banner) } as CSSProperties}
           >
             <BannerVoxels id={profile.banner} />
@@ -487,29 +487,18 @@ export function ProfileView({ locale }: { locale: Locale }) {
         )}
 
         <div className="profile-hero-grid">
-          <div className="profile-portrait">
-            <ProfileAvatar
-              id={profile.avatar}
-              label={getAvatar(profile.avatar).names[locale]}
-              frame={frame}
-              custom={custom}
-              onParts={(p) => setParts({ avatar: avatarId, parts: p })}
-              snapshotRef={snapshotRef}
-              transformLabels={{ to: c.transform, back: c.transformBack }}
-              className="profile-avatar-stage"
-              svgSize={150}
-            />
-            <p className="mt-2 text-center text-xs text-[var(--faint)]">
-              {getAvatar(profile.avatar).names[locale]} · {c.dragHint}
-            </p>
-          </div>
-
           <div className="profile-identity">
             <h1 className="profile-title">{profile.name || t.anonymous}</h1>
             {profile.title && getTitle(profile.title) && (
               <span className="pill accent-fill px-3 py-1">{getTitle(profile.title)?.names[locale]}</span>
             )}
-            <p className="text-sm text-[var(--muted)]">{profile.school ? profile.school.name : t.noSchool}</p>
+            {profile.school ? (
+              <p className="text-sm text-[var(--muted)]">{profile.school.name}</p>
+            ) : (
+              <Link href={`/${locale}/nastaveni`} className="text-sm font-bold text-[var(--brand-600)] hover:underline">
+                {t.chooseSchool} <span aria-hidden="true">→</span>
+              </Link>
+            )}
             <div className="profile-actions">
               <Link href={`/${locale}/nastaveni`} className="btn-bouncy profile-action profile-action-primary">
                 {hx.editProfile}
@@ -525,72 +514,26 @@ export function ProfileView({ locale }: { locale: Locale }) {
                   </Link>
                 ))}
             </div>
-            {!profile.school && (
-              <Link href={`/${locale}/nastaveni`} className="text-sm font-bold text-[var(--brand-600)] hover:underline">
-                {t.chooseSchool} <span aria-hidden="true">→</span>
-              </Link>
-            )}
-            <ul className="profile-owned" aria-label={pt.tabs.collection}>
-              {collection.map((item) => (
-                <li key={item.id} data-profile-tone={item.tone}>
-                  <strong>{item.have}</strong> {pt.kinds[item.id]}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="profile-stats">
-            <div className="profile-tile profile-stat">
-              <p className="profile-stat-value">
-                <Coins size={20} aria-hidden="true" /> {profile.points ?? 0}
-              </p>
-              <p>{hx.statPoints}</p>
-            </div>
-            <Link href={`/${locale}/zebricky`} className="profile-tile profile-stat" data-profile-tone="sky">
-              <p className="profile-stat-value">
-                <Trophy size={20} aria-hidden="true" /> {profile.rank != null ? `#${profile.rank}` : "—"}
-              </p>
-              <p>{hx.statRank} <span aria-hidden="true">→</span></p>
-            </Link>
-            <div className="profile-tile profile-stat" data-profile-tone="mint">
-              <p className="profile-stat-value">
-                <Users size={20} aria-hidden="true" /> {profile.players ?? 0}
-              </p>
-              <p>{hx.statPlayers}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="profile-frame profile-progress" data-profile-tone="sky">
-        <XpRing level={level} percent={profile.percent ?? 0} label={t.level} />
-        <div className="flex min-w-0 flex-col gap-2">
-          <div
-            className="profile-xp-track"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(profile.percent ?? 0)}
-            aria-label={t.level}
-          >
-            <div
-              className="profile-xp-fill"
-              style={{ width: `${Math.max(0, Math.min(100, profile.percent ?? 0))}%` }}
+          <div className="profile-portrait">
+            <ProfileAvatar
+              id={profile.avatar}
+              label={getAvatar(profile.avatar).names[locale]}
+              frame={frame}
+              custom={custom}
+              onParts={(p) => setParts({ avatar: avatarId, parts: p })}
+              snapshotRef={snapshotRef}
+              transformLabels={{ to: c.transform, back: c.transformBack }}
+              className="profile-avatar-stage"
+              svgSize={108}
             />
+            <p className="profile-portrait-note">
+              {getAvatar(profile.avatar).names[locale]} · {c.dragHint}
+            </p>
           </div>
-          <p className="text-sm text-[var(--muted)]">
-            <span className="font-bold text-[var(--foreground)]">
-              {profile.xp ?? 0} {t.xp}
-            </span>{" "}
-            · {fill(hx.xpToNext, remaining)}
-          </p>
         </div>
-        <div className="profile-level-badge">
-          <LevelBadge level={level} locale={locale} size={56} />
-        </div>
-      </section>
-
-      {profile.degraded && <p className="profile-notice" role="status">{t.degraded}</p>}
+      </header>
 
       <nav className="profile-frame profile-nav" data-profile-tone="violet" aria-label={t.title}>
         <div className="profile-tabs profile-tabs-main" role="tablist" aria-label={t.title} onKeyDown={navigateProfileTabs}>
@@ -620,9 +563,62 @@ export function ProfileView({ locale }: { locale: Locale }) {
         </Link>
       </nav>
 
+      {profile.degraded && <p className="profile-notice" role="status">{t.degraded}</p>}
+
       <div id="profile-panel" className="profile-panel flex min-w-0 flex-col gap-6" role="tabpanel" aria-labelledby={`profile-tab-${mainTab}`} tabIndex={0}>
       {mainTab === "overview" && (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4 sm:gap-5">
+          <section className="profile-frame profile-overview" data-profile-tone="sky">
+            <div className="profile-progress">
+              <XpRing level={level} percent={profile.percent ?? 0} label={t.level} />
+              <div className="flex min-w-0 flex-col gap-2">
+                <div
+                  className="profile-xp-track"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(profile.percent ?? 0)}
+                  aria-label={t.level}
+                >
+                  <div
+                    className="profile-xp-fill"
+                    style={{ width: `${Math.max(0, Math.min(100, profile.percent ?? 0))}%` }}
+                  />
+                </div>
+                <p className="text-sm text-[var(--muted)]">
+                  <span className="font-bold text-[var(--foreground)]">
+                    {profile.xp ?? 0} {t.xp}
+                  </span>{" "}
+                  · {fill(hx.xpToNext, remaining)}
+                </p>
+              </div>
+              <div className="profile-level-badge">
+                <LevelBadge level={level} locale={locale} size={56} />
+              </div>
+            </div>
+
+            <div className="profile-stats">
+              <div className="profile-tile profile-stat" data-profile-tone="gold">
+                <p className="profile-stat-value">
+                  <Coins size={20} aria-hidden="true" /> {profile.points ?? 0}
+                </p>
+                <p>{hx.statPoints}</p>
+              </div>
+              <Link href={`/${locale}/zebricky`} className="profile-tile profile-stat">
+                <p className="profile-stat-value">
+                  <Trophy size={20} aria-hidden="true" /> {profile.rank != null ? `#${profile.rank}` : "—"}
+                </p>
+                <p>{hx.statRank} <span aria-hidden="true">→</span></p>
+              </Link>
+              <div className="profile-tile profile-stat" data-profile-tone="mint">
+                <p className="profile-stat-value">
+                  <Users size={20} aria-hidden="true" /> {profile.players ?? 0}
+                </p>
+                <p>{hx.statPlayers}</p>
+              </div>
+            </div>
+          </section>
+
           <div className="grid gap-4 md:grid-cols-2">
             <section className="card p-5" data-profile-tone="mint">
               <h2 className="text-xl font-bold" style={heading}>

@@ -14,8 +14,12 @@ export default async function ProfilePage({
 
   return (
     <div className="profile-page">
-      <div className="profile-ambient" aria-hidden="true" />
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <picture className="profile-backdrop" aria-hidden="true">
+        <source media="(max-width: 639px)" srcSet="/home/profil/lantern-river-v1-small.webp" width={960} height={640} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/home/profil/lantern-river-v1.webp" width={1536} height={1024} alt="" decoding="async" fetchPriority="high" />
+      </picture>
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-9">
         <ProfileView locale={locale as Locale} />
       </div>
     </div>
