@@ -75,7 +75,7 @@ const DOWN = new THREE.Vector3(0, -1, 0);
  * (wheels, propellers, flags, a hammer), particles (exhaust, smoke, sparks, bubbles), real lights,
  * light cones and ripples play in `animate`.
  */
-export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D): VoxelFormObject {
+export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D, opts: { lights?: boolean } = {}): VoxelFormObject {
   const palette = paletteOf(character);
   let floor = Infinity;
   for (const cell of character.cells) floor = Math.min(floor, cell.position.y);
@@ -88,12 +88,12 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
     motion: FORM_MOTION[form.kind],
     size: character.size,
     name: "Voxel form",
-    lights: true,
+    lights: opts.lights ?? true,
   });
 }
 
 /** Postavička z kostek pro avatary bez 3D modelu, vysoká `height`, stojí na y = 0 rodiče. */
-export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, height: number): VoxelFormObject {
+export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, height: number, opts: { lights?: boolean } = {}): VoxelFormObject {
   const model = buildAvatarFigure(traits);
   let top = 0;
   for (const cell of model.cells) top = Math.max(top, cell.y + 1 + model.cell / 2);
@@ -106,7 +106,7 @@ export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, 
     motion: "still",
     size: height,
     name: "Voxel figure",
-    lights: true,
+    lights: opts.lights ?? true,
   });
 }
 
