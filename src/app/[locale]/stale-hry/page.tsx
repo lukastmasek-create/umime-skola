@@ -86,6 +86,13 @@ export default async function IdleGamesPage({
                           <PxIcon name="chest" scale={8} />
                         </span>
                       )}
+                      {path && (
+                        <span
+                          className="game-library-voxel-motion"
+                          style={{ "--voxel-loop": `url(/arena/idle-${path}-motion.webp)` } as CSSProperties}
+                          aria-hidden
+                        />
+                      )}
                       <span className="motion-card-corners" aria-hidden />
                       <span className="game-library-chip">{href ? solo[locale] : t.soon}</span>
                     </div>

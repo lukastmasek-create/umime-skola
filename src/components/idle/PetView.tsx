@@ -37,10 +37,10 @@ export function PetView({
   const ready = state.status === "ready";
   return (
     <div className="relative h-[250px] w-[250px]">
-      <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${ready ? "opacity-0" : "opacity-100"}`}>
+      <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}>
         <PetArt species={species} stage={stage} mood={mood} maxed={maxed} size={230} accessory={accessory} />
       </div>
-      <div className={`absolute inset-0 transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0"}`}>
+      <div className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>
         <Pet3D
           species={species}
           stage={stage}

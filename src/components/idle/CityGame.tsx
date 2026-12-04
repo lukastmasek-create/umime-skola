@@ -29,6 +29,7 @@ import { EventPill, type EventInfo } from "@/components/idle/EventPill";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
+import { createPlacementVoxels } from "./placement-voxels";
 
 type Payload = {
   state: CityState;
@@ -378,6 +379,9 @@ export function CityGame({ locale }: { locale: Locale }) {
 
     const ctx = canvas.getContext("2d")!;
     let raf = 0;
+    const placementVoxels = createPlacementVoxels();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const animatePlacement = () => !reducedMotion.matches && document.documentElement.dataset.motion !== "off";
     let last = performance.now();
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -398,6 +402,7 @@ export function CityGame({ locale }: { locale: Locale }) {
           time: now / 1000,
           traffic: trafficRef.current,
           sprites: spritesRef.current,
+          voxelMotion: placementVoxels(d.city.items, now / 1000, animatePlacement()),
         });
       }
       raf = requestAnimationFrame(frame);

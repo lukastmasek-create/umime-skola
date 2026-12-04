@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Avatar } from "@/components/Avatar";
 import { getAvatarModel } from "@/lib/avatars3d";
 import type { FrameId } from "@/lib/cosmetics";
+import type { VoxelPose } from "./voxel-morph";
 import type { AvatarCustom, AvatarParts } from "@/lib/avatar-custom";
 
 // three.js se stáhne jen tehdy, když má zvolený avatar 3D model.
@@ -33,6 +34,7 @@ export function ProfileAvatar({
   mood?: "sad" | "happy";
 }) {
   const model = getAvatarModel(id);
+  const voxelPose = useRef<VoxelPose | null>(null);
   const [state, setState] = useState<{ model: string | null; status: "loading" | "ready" | "failed" }>({
     model,
     status: "loading",
@@ -45,14 +47,15 @@ export function ProfileAvatar({
   return (
     <div className={`relative shrink-0 self-center ${className}`}>
       <div
-        className={`absolute inset-0 flex items-end justify-center pb-6 transition-opacity duration-300 ${ready ? "opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 flex items-end justify-center pb-6 transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}
       >
         <Avatar id={id} size={svgSize} frame={frame} />
       </div>
-      <div className={`absolute inset-0 transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0"}`}>
+      <div className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>
         <Avatar3D
           key={model}
           src={model}
+          voxelPose={voxelPose}
           label={label}
           custom={custom}
           onParts={onParts}

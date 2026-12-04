@@ -18,6 +18,7 @@ import {
   type AvatarParts,
 } from "@/lib/avatar-custom";
 import { prefersReducedMotion } from "@/lib/motion";
+import { captureVoxelPose, startVoxelMorph, type VoxelMorph, type VoxelPose } from "./voxel-morph";
 
 // Vzory se kreslí přímo do materiálu podle polohy na těle (modely nemají UV souřadnice).
 // Šedá kopie textury pro přebarvení: jas se natáhne tak, aby světlá místa byla skoro bílá
@@ -116,6 +117,7 @@ export default function Avatar3D({
   custom,
   onParts,
   snapshotRef,
+  voxelPose,
   mood,
 }: {
   src: string;
@@ -126,6 +128,7 @@ export default function Avatar3D({
   onParts?: (parts: AvatarParts) => void;
   // Sem se po načtení modelu vloží funkce, která vyfotí portrét postavy (data URL) pro malé ikonky.
   snapshotRef?: { current: (() => string | null) | null };
+  voxelPose?: { current: VoxelPose | null };
   // Nálada: „sad“ = po prohře se postava pořád smutně svěšuje (klip smutek), „happy“ = tančí a raduje se.
   mood?: "sad" | "happy";
 }) {
@@ -192,11 +195,21 @@ export default function Avatar3D({
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
     camera.position.set(0, 1.2, 5.1);
     camera.lookAt(0, 1.02, 0);
+    let framing: { width: number; height: number; center: number } | null = null;
+    const frameModel = () => {
+      if (!framing) return;
+      const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const distance = Math.max(5.1, framing.height / (1.72 * halfFov), framing.width / (1.75 * halfFov * Math.max(.25, camera.aspect)));
+      const center = Math.max(1.02, framing.center);
+      camera.position.set(0, center + .18, distance);
+      camera.lookAt(0, center, 0);
+    };
 
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = el;
       renderer.setSize(w, h, false);
       camera.aspect = w / Math.max(h, 1);
+      frameModel();
       camera.updateProjectionMatrix();
     };
     const resizeObserver = new ResizeObserver(resize);
@@ -218,6 +231,20 @@ export default function Avatar3D({
     const pivot = new THREE.Group();
     pivot.position.y = PIVOT_Y;
     scene.add(pivot);
+    let morph: VoxelMorph | null = null;
+    let lastPose = voxelPose?.current ?? null;
+    const transform = () => {
+      if (!model || prefersReducedMotion()) {
+        if (voxelPose) voxelPose.current = null;
+        return;
+      }
+      morph?.finish();
+      const next = captureVoxelPose(model, pivot);
+      if (!next) return;
+      morph = startVoxelMorph(pivot, model, next, lastPose);
+      lastPose = next;
+      if (voxelPose) voxelPose.current = next;
+    };
     const motion: Motion = { y: 0, rotX: 0, rotY: 0, rotZ: 0, sx: 1, sy: 1 };
     // Výsledný pohyb, který se vykresluje: plynule doběhne za cílem gesta, takže žádný přechod nepůsobí skokem.
     const shown: Motion = { y: 0, rotX: 0, rotY: 0, rotZ: 0, sx: 1, sy: 1 };
@@ -245,6 +272,10 @@ export default function Avatar3D({
         });
         model.position.y = -PIVOT_Y;
         pivot.add(model);
+        const bounds = new THREE.Box3().setFromObject(model);
+        const size = bounds.getSize(new THREE.Vector3());
+        framing = { width: size.x, height: size.y, center: bounds.getCenter(new THREE.Vector3()).y };
+        frameModel();
 
         // Zjistí, co jde na modelu upravit, a uloží si původní vzhled.
         const slotMats: Record<string, THREE.MeshStandardMaterial[]> = {};
@@ -323,7 +354,11 @@ export default function Avatar3D({
           const headWorn = ids.some((id) => ACCESSORIES.find((a) => a.id === id)?.mount === "head");
           if (headWorn) for (const n of hatNodes) n.visible = false;
         };
+        let previousCustomization: string | null = null;
         applyRef.current = (c) => {
+          const signature = JSON.stringify(c ?? null);
+          const changed = previousCustomization !== null && previousCustomization !== signature;
+          previousCustomization = signature;
           for (const slot of SLOTS) {
             for (const mat of slotMats[slot] ?? []) {
               const hex = c?.colors[slot];
@@ -352,6 +387,7 @@ export default function Avatar3D({
             u.uPat.value = pat;
             u.uCol2.value.set(c?.patternColor ?? "#ffffff");
           }
+          if (changed) transform();
         };
         applyRef.current(customRef.current);
         handlers.current.onParts?.(parts);
@@ -372,6 +408,9 @@ export default function Avatar3D({
             const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 30);
             cam.position.set(0, lookY + height * 0.04, viewH / 2 / Math.tan((12 * Math.PI) / 180));
             cam.lookAt(0, lookY, 0);
+            const modelWasVisible = model.visible;
+            model.visible = true;
+            if (morph) morph.mesh.visible = false;
             ground.visible = false;
             renderer.setPixelRatio(1);
             renderer.setSize(SIZE, SIZE, false);
@@ -379,6 +418,8 @@ export default function Avatar3D({
             let url = renderer.domElement.toDataURL("image/webp", 0.86);
             if (!url.startsWith("data:image/webp")) url = renderer.domElement.toDataURL("image/png");
             ground.visible = true;
+            model.visible = modelWasVisible;
+            if (morph) morph.mesh.visible = true;
             pivot.position.copy(saved.pos);
             pivot.rotation.copy(saved.rot);
             pivot.scale.copy(saved.scale);
@@ -479,6 +520,7 @@ export default function Avatar3D({
             gesture = { t: 0, g };
           }
         };
+        transform();
         renderer.render(scene, camera);
         handlers.current.onReady();
       },
@@ -600,6 +642,10 @@ export default function Avatar3D({
       pivot.position.y = PIVOT_Y + shown.y;
       pivot.rotation.set(shown.rotX, shown.rotY, shown.rotZ);
       pivot.scale.set(shown.sx, shown.sy, shown.sx);
+      if (morph && (prefersReducedMotion() || !morph.update(dt))) {
+        morph.finish();
+        morph = null;
+      }
       renderer.render(scene, camera);
     };
     const visibility = new IntersectionObserver(([entry]) => {
@@ -618,6 +664,9 @@ export default function Avatar3D({
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
       mixer?.stopAllAction();
+      morph?.finish();
+      applyRef.current = () => {};
+      if (snapshotRef) snapshotRef.current = null;
       scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
         if (!mesh.isMesh) return;
@@ -633,7 +682,7 @@ export default function Avatar3D({
       renderer.dispose();
       canvas.remove();
     };
-  }, [src, snapshotRef]);
+  }, [src, snapshotRef, voxelPose]);
 
   return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
 }

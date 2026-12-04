@@ -12,6 +12,7 @@ import { makeBall, makeFeedingProp, makeHeart, makeStar, setOpacity } from "@/co
 import { IDLE_GESTURES, clamp01, easeOutBack, resetMotion, type Gesture, type Motion } from "@/components/motion-gestures";
 import type { SpeciesId } from "@/lib/idle/pets";
 import { prefersReducedMotion } from "@/lib/motion";
+import { captureVoxelPose, startVoxelMorph, type VoxelMorph, type VoxelPose } from "../voxel-morph";
 
 // Velikost podle fáze růstu, stejně jako u 2D mazlíčků.
 const STAGE_SCALE = { 1: 0.78, 2: 0.9, 3: 1 } as const;
@@ -36,6 +37,7 @@ type Props = {
 // Kliknutí ho rozradostní, tažení otáčí. Načítá se přes next/dynamic (PetView).
 export default function Pet3D({ species, stage, mood, accessory, action, label, onReady, onError }: Props) {
   const box = useRef<HTMLDivElement>(null);
+  const previousPose = useRef<VoxelPose | null>(null);
   const handlers = useRef({ onReady, onError });
   useEffect(() => {
     handlers.current = { onReady, onError };
@@ -133,6 +135,24 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
     const motion: Motion = { y: 0, rotX: 0, rotY: 0, rotZ: 0, sx: 1, sy: 1 };
     let baseRotY = 0;
     let stageScale: number = STAGE_SCALE[live.current.stage];
+    let morph: VoxelMorph | null = null;
+    const transform = (scaleRatio = 1) => {
+      if (!model || prefersReducedMotion()) {
+        previousPose.current = null;
+        return;
+      }
+      morph?.finish();
+      const next = captureVoxelPose(model, holder);
+      if (!next) return;
+      const prior = previousPose.current;
+      const start = prior && scaleRatio !== 1 ? {
+        ...prior,
+        center: prior.center.clone().multiplyScalar(scaleRatio),
+        cells: prior.cells.map((cell) => ({ ...cell, position: cell.position.clone().multiplyScalar(scaleRatio) })),
+      } : prior;
+      morph = startVoxelMorph(holder, model, next, start);
+      previousPose.current = next;
+    };
     let dragging = false;
     const effects: Effect[] = [];
     let idle: { t: number; variant: Gesture } | null = null;
@@ -269,7 +289,11 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
           for (const m of MOODS) for (const n of moodNodes[m] ?? []) n.visible = m === value;
         };
         apply.current.stage = (value) => {
-          stageScale = STAGE_SCALE[value];
+          const next = STAGE_SCALE[value];
+          if (stageScale === next) return;
+          const ratio = stageScale / next;
+          stageScale = next;
+          transform(ratio);
         };
 
         // Doplněk: načte se jeho GLB a připne na kotvu (kotva má měřítko hlavy mazlíčka).
@@ -317,6 +341,8 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
         apply.current.mood(live.current.mood);
         apply.current.stage(live.current.stage);
         apply.current.accessory(live.current.accessory);
+        holder.scale.setScalar(stageScale);
+        transform();
         renderer.render(scene, camera);
         handlers.current.onReady();
       },
@@ -387,6 +413,10 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
       holder.position.y = motion.y;
       holder.rotation.set(motion.rotX, baseRotY + motion.rotY, motion.rotZ);
       holder.scale.set(stageScale * motion.sx, stageScale * motion.sy, stageScale * motion.sx);
+      if (morph && (prefersReducedMotion() || !morph.update(dt))) {
+        morph.finish();
+        morph = null;
+      }
       renderer.render(scene, camera);
     };
     const visibility = new IntersectionObserver(([entry]) => {
@@ -405,6 +435,7 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
       mixer?.stopAllAction();
+      morph?.finish();
       for (const fx of effects) fx.dispose();
       disposeTree(scene);
       env.dispose();

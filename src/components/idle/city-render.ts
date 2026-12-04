@@ -10,6 +10,7 @@
 import { CITY_SIZE, footprint, getItem, type Placed } from "@/lib/idle/city";
 import { createTraffic, vehicleParts, type Traffic } from "./city-traffic";
 import { drawBirds, drawLiveEffects } from "./city-effects";
+import { drawPlacementFragments, paintVoxelPlacement, type PlacementVoxel } from "./placement-voxels";
 
 export const TW = 64;
 export const TH = 32;
@@ -30,6 +31,7 @@ export type Scene = {
   time: number;
   traffic: Traffic;
   sprites: SpriteStore | null;
+  voxelMotion?: PlacementVoxel[];
 };
 
 type Pt = readonly [number, number];
@@ -1758,17 +1760,22 @@ export function drawCity(ctx: CanvasRenderingContext2D, width: number, height: n
       draw: () => {
         const key = rot === 1 && w !== h ? `${id}_r` : id;
         const sprite = scene.sprites?.get(key);
+        const assembly = scene.voxelMotion?.find(({ item, mode }) =>
+          mode === "assemble" && item[0] === id && item[1] === x && item[2] === y && item[3] === rot);
         if (sprite) {
-          drawFootprintSprite(ctx, sprite, x, y, w, h);
-          const night = scene.night > 0.05 ? scene.sprites?.get(`${key}_noc`) : null;
-          if (night) {
-            ctx.globalAlpha = Math.min(1, scene.night * 1.4);
-            drawFootprintSprite(ctx, night, x, y, w, h);
-            ctx.globalAlpha = 1;
-          }
-          // Kouř, majáky, voda a mince se kreslí přes nehybný sprite (jen pro základní polohu budovy).
-          if (key === id) {
-            const rect = footprintRect(sprite, x, y, w, h);
+          const rect = footprintRect(sprite, x, y, w, h);
+          const draw = () => {
+            drawFootprintSprite(ctx, sprite, x, y, w, h);
+            const night = scene.night > 0.05 ? scene.sprites?.get(`${key}_noc`) : null;
+            if (night) {
+              ctx.globalAlpha = Math.min(1, scene.night * 1.4);
+              drawFootprintSprite(ctx, night, x, y, w, h);
+              ctx.globalAlpha = 1;
+            }
+          };
+          if (assembly) paintVoxelPlacement(ctx, rect, assembly.progress, true, draw);
+          else draw();
+          if (key === id && (!assembly || assembly.progress >= .65)) {
             drawLiveEffects(ctx, id, rect, scene.time, (index * 0.137) % 1, scene.night, !scene.notWorking.has(index), (def.yield ?? 0) > 0);
           }
         } else {
@@ -1789,6 +1796,25 @@ export function drawCity(ctx: CanvasRenderingContext2D, width: number, height: n
       },
     });
   });
+
+  for (const effect of scene.voxelMotion ?? []) {
+    const [id, x, y, rot] = effect.item;
+    const def = getItem(id);
+    if (!def) continue;
+    const [w, h] = footprint(def, rot);
+    const center = P(x + w / 2, y + h / 2);
+    drawables.push({
+      depth: x + w - 1 + (y + h - 1) + .05 * (w + h),
+      draw: () => {
+        if (effect.mode === "break" && !scene.items.some(([, ix, iy]) => ix === x && iy === y)) {
+          const sprite = scene.sprites?.get(rot && w !== h ? `${id}_r` : id);
+          if (sprite) paintVoxelPlacement(ctx, footprintRect(sprite, x, y, w, h), effect.progress, false,
+            () => drawFootprintSprite(ctx, sprite, x, y, w, h));
+        }
+        drawPlacementFragments(ctx, center[0], center[1] - 4, Math.min(84, (w + h) * 21), effect);
+      },
+    });
+  }
 
   for (const v of scene.traffic.vehicles) {
     for (const part of vehicleParts(v)) {

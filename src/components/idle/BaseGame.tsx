@@ -31,6 +31,7 @@ import { notifyAccountChanged } from "@/lib/account-events";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
+import { createPlacementVoxels } from "./placement-voxels";
 
 type Stats = {
   energyProduced: number;
@@ -261,6 +262,9 @@ export function BaseGame({ locale }: { locale: Locale }) {
     const observer = new ResizeObserver(resize);
     observer.observe(wrap);
     let raf = 0;
+    const placementVoxels = createPlacementVoxels();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const animatePlacement = () => !reducedMotion.matches && document.documentElement.dataset.motion !== "off";
     const start = performance.now();
     const loop = () => {
       const canvas = canvasRef.current;
@@ -291,6 +295,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
               ghost = { id: def.id, x: gx, y: gy, rot: l.rot, valid: canPlace(l.state, def.id, gx, gy, l.rot, { level: l.data.level, points: l.data.points }).ok };
             }
           }
+          const time = (performance.now() - start) / 1000;
           drawBase(ctx, px, dpr, {
             items: l.state.items,
             idle: l.idleSet,
@@ -300,7 +305,8 @@ export function BaseGame({ locale }: { locale: Locale }) {
             hidden: movingIndex >= 0 ? movingIndex : null,
             demolish: l.tool.kind === "demolish",
             docked: l.state.ships.filter((s) => !s.mission).length,
-            time: (performance.now() - start) / 1000,
+            time,
+            voxelMotion: placementVoxels(l.state.items, time, animatePlacement()),
           });
         }
       }

@@ -1,5 +1,6 @@
 // Vykreslovač Základny: pohled shora na mřížku modulů ve vesmíru. Čistý canvas bez knihoven.
 
+import { drawPlacementFragments, paintVoxelPlacement, type PlacementVoxel } from "./placement-voxels";
 import { BASE_SIZE, footprint, getModule, type BaseCat, type Placed } from "@/lib/idle/base";
 
 export type BaseGhost = { id: string; x: number; y: number; rot: 0 | 1; valid: boolean };
@@ -16,6 +17,7 @@ export type BaseScene = {
   demolish: boolean;
   docked: number;
   time: number;
+  voxelMotion?: PlacementVoxel[];
 };
 
 export const CAT_COLORS: Record<BaseCat, string> = {
@@ -381,7 +383,11 @@ export function drawBase(ctx: CanvasRenderingContext2D, size: number, dpr: numbe
     if (!def) return;
     const [w, h] = footprint(def, rot);
     const mask = id === "corridor" ? (at(x + 1, y) ? 1 : 0) | (at(x - 1, y) ? 2 : 0) | (at(x, y + 1) ? 4 : 0) | (at(x, y - 1) ? 8 : 0) : 15;
-    drawModule(ctx, id, x, y, w, h, cell, scene.time, scene.idle.has(index), scene.docked, rot, mask);
+    const draw = () => drawModule(ctx, id, x, y, w, h, cell, scene.time, scene.idle.has(index), scene.docked, rot, mask);
+    const assembly = scene.voxelMotion?.find(({ item, mode }) =>
+      mode === "assemble" && item[0] === id && item[1] === x && item[2] === y && item[3] === rot);
+    if (assembly) paintVoxelPlacement(ctx, { x: x * cell, y: y * cell, w: w * cell, h: h * cell }, assembly.progress, true, draw);
+    else draw();
     if (scene.selected === index) {
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 3;
@@ -391,6 +397,19 @@ export function drawBase(ctx: CanvasRenderingContext2D, size: number, dpr: numbe
       ctx.setLineDash([]);
     }
   });
+
+  for (const effect of scene.voxelMotion ?? []) {
+    const [id, x, y, rot] = effect.item;
+    const def = getModule(id);
+    if (!def) continue;
+    const [w, h] = footprint(def, rot);
+    if (effect.mode === "break") {
+      const covered = scene.items.some(([, ix, iy]) => ix === x && iy === y);
+      if (!covered) paintVoxelPlacement(ctx, { x: x * cell, y: y * cell, w: w * cell, h: h * cell }, effect.progress, false,
+        () => drawModule(ctx, id, x, y, w, h, cell, scene.time, false, 0, rot, 0));
+    }
+    drawPlacementFragments(ctx, (x + w / 2) * cell, (y + h / 2) * cell, cell * Math.min(2, (w + h) * .70), effect);
+  }
 
   if (scene.ghost) {
     const def = getModule(scene.ghost.id);

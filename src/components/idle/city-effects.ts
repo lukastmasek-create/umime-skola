@@ -12,9 +12,11 @@ function blob(ctx: Ctx, x: number, y: number, rx: number, ry: number, color: str
   if (alpha <= 0.01) return;
   ctx.globalAlpha = Math.min(1, alpha);
   ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU);
-  ctx.fill();
+  ctx.fillRect(x - rx, y - ry, rx * 2, ry * 2);
+  ctx.fillStyle = "#fff3";
+  ctx.fillRect(x - rx, y - ry, rx * 2, Math.max(.4, ry * .31));
+  ctx.fillStyle = "#18244044";
+  ctx.fillRect(x + rx * .54, y - ry, rx * .46, ry * 2);
   ctx.globalAlpha = 1;
 }
 

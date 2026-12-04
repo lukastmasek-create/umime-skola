@@ -9,6 +9,14 @@ type GameScenery =
 
 type IdleWorld = "zakladna" | "mazlicci" | "farma" | "mesto" | "ekonomika";
 
+const VOXEL_ROWS = 6;
+const VOXEL_COLUMNS = 12;
+const VOXEL_WIPE = Array.from({ length: VOXEL_ROWS * VOXEL_COLUMNS }, (_, i) => {
+  const x = i % VOXEL_COLUMNS;
+  const y = Math.floor(i / VOXEL_COLUMNS);
+  return { delay: x * 24 + y * 35 + (i * 13 % 47), face: 20 + (i * 19 % 39) };
+});
+
 const GAME_SCENERY = {
   "space-invaders": "orbit",
   "pac-man": "maze",
@@ -62,6 +70,16 @@ export function GamePageScenery({
         aria-hidden="true"
       >
         <span className="game-page-sparks" />
+        {idleWorld && (
+          <span className="game-page-voxel-wipe">
+            {VOXEL_WIPE.map(({ delay, face }, index) => (
+              <i
+                key={index}
+                style={{ "--voxel-delay": `${delay}ms`, "--voxel-face": `${face}%` } as CSSProperties}
+              />
+            ))}
+          </span>
+        )}
       </div>
       {children}
     </div>

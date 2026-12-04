@@ -1,6 +1,6 @@
 """Render profile banners, homepage worlds and endless-game scenery from cuboids.
 
-Usage: python tools/voxel/environments.py [banners] [home] [games]
+Usage: python tools/voxel/environments.py [banners] [home] [games] [motion]
 """
 from math import cos, pi, sin, sqrt
 from pathlib import Path
@@ -197,7 +197,7 @@ def village(world, floor, palette, rng, winter=False):
         world.box(x - .08, y - .08, floor(x, y) + 1.64, .58, .58, .48, light)
 
 
-def bank(world, x, y, z, palette):
+def bank(world, x, y, z, palette, phase):
     _, _, _, _, stone, accent = palette
     world.platform(x - 1, y - 1, z, 17, 12, stone, "#514658")
     tower(world, x, y, z, 14, 8, 8, stone, "#86656d", light_color(palette))
@@ -206,14 +206,21 @@ def bank(world, x, y, z, palette):
         world.box(x + j - .43, y + 8.45, z + 6.6, .87, .87, .43, accent)
     world.box(x + .4, y + 8.25, z + 7.1, 13.2, 1.34, .82, "#7b545f")
     for j in range(7):
-        world.box(x + 1 + j * .9, y + 9.7, z + .2, .74, .6, .36 + j * .1, accent)
+        count = j // 2 + 2
+        for coin in range(count):
+            wave = sin(phase * 2 * pi - j * .42 - coin * .30)
+            rise = max(0, wave - .7) * (3.8 if coin == count - 1 else .27)
+            world.box(x + 1 + j * 1.53, y + 9.7, z + .20 + coin * .25 + rise,
+                      1.24, 1.04, .23, shade(accent, .85 + coin * .08))
+            world.box(x + 1.24 + j * 1.53, y + 10.02, z + .43 + coin * .25 + rise,
+                      .64, .48, .07, shade(accent, 1.16))
 
 
 def light_color(palette):
     return blend(palette[-1], "#f0f3ff", .15)
 
 
-def city(world, floor, palette, rng, economy=False):
+def city(world, floor, palette, rng, economy=False, phase=0):
     _, _, top, _, stone, light = palette
     for i in range(-30, 30, 2):
         for j in (-3, -1, 1, 3):
@@ -227,13 +234,14 @@ def city(world, floor, palette, rng, economy=False):
             h = rng.randint(5, 15) + (3 if row == 0 else 0)
             color = blend(stone, ("#716b99", "#426e84", "#c18782")[i % 3], .44)
             tower(world, x, y, 0, 5 + i % 3, 5 + i % 2, h, color, shade(color, .75), light)
-    for x, y, color in ((-21, 2, "#f7bf5e"), (-7, -1, "#ef8c81"), (5, 2, "#6aabdf"), (20, 0, "#83d0a8")):
+    for i, (x, y, color) in enumerate(((-21, 2, "#f7bf5e"), (-7, -1, "#ef8c81"), (5, 2, "#6aabdf"), (20, 0, "#83d0a8"))):
+        x += 2.2 * sin(phase * 2 * pi + i * .83)
         world.box(x, y, .21, 2.4, 1.1, .68, color)
         world.box(x + .54, y + .12, .89, 1.15, .84, .40, "#9cd3dd")
         for a in (.4, 1.92):
             world.box(x + a, y + 1.03, .17, .27, .16, .32, "#293247")
     if economy:
-        bank(world, -9, 5, 0, palette)
+        bank(world, -9, 5, 0, palette, phase)
 
 
 def coast(world, floor, palette, rng, kind):
@@ -281,15 +289,16 @@ def animals(world, x, y, z, color, light, pet=False):
     world.box(x + body - .18, y + .07, z + 1.21, .86, .52, .43, shade(color, .84))
 
 
-def farming(world, palette, rng, pets=False):
+def farming(world, palette, rng, pets=False, phase=0):
     _, _, top, _, stone, light = palette
     world.platform(-24, -14, .32, 46, 28, shade(top, .85), "#735566")
     if pets:
         cottage(world, -15, -8, .32, 9, 7, 5, "#bba4a7", "#9d657a", light)
         fence(world, -2, 8, .32, 13, "#e1c3a9")
         fence(world, 11, -4, .32, 12, "#d4b8a0", 0, 1)
-        for x, y, c, accent in ((-4, 4, "#e8a65e", "#ffe2b7"), (4, 1, "#c5bdce", "#f0e3db"), (8, -5, "#a3c48e", "#e1e9ab"), (14, 5, "#ba867c", "#ffeac1")):
-            animals(world, x, y, .32, c, accent, True)
+        for i, (x, y, c, accent) in enumerate(((-4, 4, "#e8a65e", "#ffe2b7"), (4, 1, "#c5bdce", "#f0e3db"), (8, -5, "#a3c48e", "#e1e9ab"), (14, 5, "#ba867c", "#ffeac1"))):
+            p = phase * 2 * pi + i * .71
+            animals(world, x + .42 * sin(p), y + .33 * sin(p * 2), .32 + .74 * max(0, sin(p)), c, accent, True)
         for x, y in ((-19, 3), (-11, 5), (17, -8)):
             foliage(world, x, y, .32, 1.2, ("#657756", "#7aa177", "#8cab7f", "#6d9d77"))
     else:
@@ -301,7 +310,8 @@ def farming(world, palette, rng, pets=False):
                 world.box(x, y, .33, 3.4, 4, .28, "#875b49")
                 for i in range(3):
                     for j in range(4):
-                        tall = .51 + .19 * ((i * 5 + j + col) % 4)
+                        wave = (1 + sin(phase * 2 * pi - (j + col + row) * .79)) / 2
+                        tall = (.51 + .19 * ((i * 5 + j + col) % 4)) * (.56 + .48 * wave)
                         world.box(x + .3 + i, y + .39 + j * .91, .61, .22, .21, tall, "#8abc65")
                         world.box(x + .16 + i, y + .26 + j * .91, .61 + tall, .52, .43, .30,
                                   ("#edbc67", "#f99271", "#9fc161", "#fbc577")[(col + row) % 4])
@@ -313,7 +323,7 @@ def farming(world, palette, rng, pets=False):
         world.box(x, y, .32, .25, .26, .21, rng.choice(("#f4cd70", "#ef9bb0", "#82b881")))
 
 
-def space(world, palette, kind):
+def space(world, palette, kind, phase=0):
     _, _, top, stone, metal, light = palette
     if kind in {"orbit", "comet"}:
         voxel_ball(world, -18, 4, 3, 7.5, "#858bd5" if kind == "orbit" else "#8bcfe2", .65)
@@ -338,9 +348,17 @@ def space(world, palette, kind):
                 for j in range(4):
                     world.box(x + i * .85, -12 + j * .72, 1.05 + j * .11, .77, .63, .18,
                               ("#386c9f", "#547cae", "#5c96bc")[(i + j) % 3])
+        lift = 4.2 * sin(phase * pi) ** 2
         for z, w in ((-1, 2.8), (1, 2.7), (3, 2.5), (5, 2.1), (6.6, 1.4), (7.7, .6)):
-            world.box(19 - w / 2, 5 - w / 2, z, w, w, 1.7 if z < 6 else 1.06,
+            world.box(19 - w / 2, 5 - w / 2, z + lift, w, w, 1.7 if z < 6 else 1.06,
                       "#de986e" if z in (1, 6.6) else "#d2ddeb")
+        for i in range(round(lift * 9)):
+            angle = i * 2.4
+            spread = .31 + (i % 5) * .17
+            z = lift - 1.55 - i * .13
+            if z > -2.02:
+                world.box(19 + cos(angle) * spread, 5 + sin(angle) * spread, z, .37, .39, .41,
+                          ("#fff2aa", "#f7a16d", "#8dd8dc", "#b2c5e1")[i % 4])
         voxel_ball(world, 21, -14, 7, 3.4, "#8b91c6", .58)
 
 
@@ -438,7 +456,7 @@ def special(world, floor, palette, rng, kind):
             world.box(x + 5.0 * s, y + .16 * s, z + 4.3 * s, s * 1.77, s * 1.35, s * .89, "#90b681")
 
 
-def scene(theme, kind, seed, size):
+def scene(theme, kind, seed, size, phase=0):
     palette = THEMES[theme]
     world = Diorama()
     rng = Random(seed)
@@ -454,15 +472,15 @@ def scene(theme, kind, seed, size):
         floor = terrain(world, palette[2], palette[3], water=water, shore=water, snow=snow,
                         winter=snow, field=field, molten=molten)
     if orbit:
-        space(world, palette, kind)
+        space(world, palette, kind, phase)
     elif water:
         coast(world, floor, palette, rng, kind)
     elif under:
         underwater(world, floor, palette, rng, kind == "jelly")
     elif kind in {"city", "economy"}:
-        city(world, floor, palette, rng, kind == "economy")
+        city(world, floor, palette, rng, kind == "economy", phase)
     elif kind in {"farm", "pets"}:
-        farming(world, palette, rng, kind == "pets")
+        farming(world, palette, rng, kind == "pets", phase)
     elif kind in {"castle", "keep", "ruins"}:
         trees(world, floor, rng, palette[2], False, 15)
         keep(world, palette, floor, kind)
@@ -547,7 +565,19 @@ def games():
     save(floating_lights(backdrop, palette, "space-quiz"), PUBLIC / "game-sprites/space/pozadi_mlhovina.webp", 83)
 
 
+def game_motion():
+    for key, (theme, kind) in GAMES.items():
+        frames = []
+        for i in range(24):
+            phase = i / 24
+            frame, palette = scene(theme, kind, key, (780, 430), phase)
+            frames.append(floating_lights(frame, palette, key, phase))
+        frames[0].save(PUBLIC / "arena" / f"idle-{key}-motion.webp", save_all=True,
+                       append_images=frames[1:], loop=0, duration=92, quality=80, method=3)
+        print("motion", key, flush=True)
+
+
 if __name__ == "__main__":
-    groups = {"banners": banners, "home": homepage, "games": games}
+    groups = {"banners": banners, "home": homepage, "games": games, "motion": game_motion}
     for group in sys.argv[1:] or groups:
         groups[group]()
