@@ -14,7 +14,10 @@ export type SeenRounds = string[][];
 /** Pevný seznam klíčů stavu, aby šlo snadno zjistit, které otázky už padly. */
 export const GAME_ROTATION = "rotace";
 
-/** Kolik posledních kol si pamatujeme, aby stav ne rostl donekonečna. */
+export const COURSE_TEST_BANK_SIZE = 48;
+export const QUESTIONS_PER_TEST = 10;
+
+/** Šest kol pokryje celou banku i při přechodu mezi dvěma cykly. */
 export const MAX_ROUNDS = 6;
 
 /** Zapamatuje si odehrané kolo a starší kola zahodí. */
@@ -31,15 +34,15 @@ export function seenCount(rounds: SeenRounds): number {
 
 /**
  * Seřadí otázky pro další kolo: nejdřív ty, které ještě nepadly, pak ty
- * nejdéle neviděné. Pořadí uvnitř skupin se nemění, aby šla doplnit
- * náhodnost až v klientovi.
+ * nejdéle neviděné. Pořadí zobrazených otázek v kole rozhoduje při
+ * přechodu mezi cykly, i když se banka vyčerpá uprostřed testu.
  */
 export function rotationOrder<T extends { id: string }>(rows: readonly T[], rounds: SeenRounds): T[] {
-  // kdy naposledy se otázka objevila (vyšší = novější); 0 = nikdy
   const lastSeen = new Map<string, number>();
-  rounds.forEach((round, index) => {
-    for (const id of round) lastSeen.set(id, index + 1);
-  });
+  let position = 0;
+  for (const round of rounds) {
+    for (const id of round) lastSeen.set(id, ++position);
+  }
   const fresh: T[] = [];
   const rest: { row: T; seen: number }[] = [];
   for (const row of rows) {

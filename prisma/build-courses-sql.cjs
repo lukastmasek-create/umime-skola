@@ -32,6 +32,7 @@ function seededRandom(seed) {
 const isPlaceholder = (prompt) => /\(rozšíření \d+\)/.test(prompt) || TITLE_PLACEHOLDER_PREFIXES.some((p) => String(prompt).trimStart().startsWith(p));
 const esc = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const SUBJECTS = ["CESTINA", "LITERATURA", "ANGLICTINA", "NEMCINA", "RUSTINA", "MATEMATIKA", "DEJEPIS", "ZEMEPIS", "PRIRODOPIS", "FYZIKA", "CHEMIE", "OBCANKA", "HUDEBKA", "FRANCOUZSTINA", "SPANELSTINA"];
+const MIN_QUESTIONS_PER_DIFFICULTY = 48;
 
 const problems = [];
 const seenSlugs = new Set();
@@ -94,8 +95,9 @@ for (const file of files) {
       }
       const all = [correct, ...wrong];
       if (new Set(all.map((x) => String(x).trim())).size !== 4) problems.push(`${at}: duplicitní možnosti (${prompt})`);
-      if (seenPrompts.has(prompt)) problems.push(`${at}: duplicitní otázka`);
-      seenPrompts.add(prompt);
+      const promptKey = String(prompt).trim().toLocaleLowerCase("cs").replace(/\s+/g, " ");
+      if (seenPrompts.has(promptKey)) problems.push(`${at}: duplicitní otázka`);
+      seenPrompts.add(promptKey);
       if (prompt.includes("___")) problems.push(`${at}: otázka s ___ patří do psaných testů, ne sem`);
       if (isPlaceholder(prompt) || /^Kurz „.*“ se zaměřuje na uvedené téma\.$/.test(explanation)) problems.push(`${at}: šablonová otázka o názvu kurzu`);
 
@@ -113,6 +115,9 @@ for (const file of files) {
     });
 
     for (let n = 1; n <= 5; n++) {
+      if (perDifficulty[n] < MIN_QUESTIONS_PER_DIFFICULTY) {
+        problems.push(`${where}: obtížnost ${n} má ${perDifficulty[n]} otázek, minimum je ${MIN_QUESTIONS_PER_DIFFICULTY}`);
+      }
       levelRows.push(
         `(${esc(`l_${course.slug}_${n}`)},${esc("Test " + n)},${n},${perDifficulty[n] > 0},${esc(courseId)},NOW(),NOW())`,
       );

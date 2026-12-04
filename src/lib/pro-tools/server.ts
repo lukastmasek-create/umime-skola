@@ -4,22 +4,24 @@ import { REVIEW_GAME, dueIds, normalizeReview, type ReviewState } from "@/lib/re
 import type { FreshCourse, WeakCourse } from "@/lib/pro-tools/plan";
 import { CATEGORIES } from "@/lib/taxonomy";
 
+type GameStateDb = Pick<Prisma.TransactionClient, "idleState">;
+
 export async function loadReview(userId: string): Promise<ReviewState> {
   const row = await prisma.idleState.findUnique({ where: { userId_game: { userId, game: REVIEW_GAME } } });
   return normalizeReview(row?.data);
 }
 
-export async function saveGameState(userId: string, game: string, data: unknown) {
+export async function saveGameState(userId: string, game: string, data: unknown, db: GameStateDb = prisma) {
   const json = data as Prisma.InputJsonValue;
-  await prisma.idleState.upsert({
+  await db.idleState.upsert({
     where: { userId_game: { userId, game } },
     create: { userId, game, data: json },
     update: { data: json },
   });
 }
 
-export async function loadGameState(userId: string, game: string): Promise<unknown> {
-  const row = await prisma.idleState.findUnique({ where: { userId_game: { userId, game } } });
+export async function loadGameState(userId: string, game: string, db: GameStateDb = prisma): Promise<unknown> {
+  const row = await db.idleState.findUnique({ where: { userId_game: { userId, game } } });
   return row?.data ?? null;
 }
 

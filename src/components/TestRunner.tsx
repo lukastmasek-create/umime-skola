@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { TestText } from "@/i18n/test";
-import { rotationOrder, type SeenRounds } from "@/lib/game-rotation";
+import { QUESTIONS_PER_TEST, rotationOrder, type SeenRounds } from "@/lib/game-rotation";
 import { loadSeenRounds, rememberSeenRound } from "@/lib/game-rotation-client";
 
 export type TestQuestion = {
@@ -17,8 +17,6 @@ export type TestQuestion = {
   correctIndex: number;
   explanation: string;
 };
-
-const QUESTIONS_PER_TEST = 10;
 
 const normalize = (value: string) => value.trim().toLowerCase();
 
@@ -78,6 +76,7 @@ export function TestRunner({
   const [choices, setChoices] = useState<Record<string, number | null>>({});
   const [submitted, setSubmitted] = useState(false);
   const [xpGained, setXpGained] = useState(0);
+  const [savingRotation, setSavingRotation] = useState(false);
 
   // Přihlášený žák dostane výběr s rotací už ze serveru. Host si rotaci řeší
   // až v prohlížeči (localStorage), proto se jeho otázky zvolí po mountnutí –
@@ -111,11 +110,14 @@ export function TestRunner({
     const ids = activeQuestions.map((q) => q.id).filter(Boolean);
     if (ids.length && courseSlug && difficulty) {
       if (loggedIn) {
-        fetch("/api/hra/otacky", {
+        // Nový test načítá stav ze serveru, proto s obnovením stránky počkáme.
+        setSavingRotation(true);
+        void fetch("/api/hra/otacky", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ category: categorySlug, course: courseSlug, difficulty, ids }),
-        }).catch(() => {});
+          keepalive: true,
+        }).catch(() => {}).finally(() => setSavingRotation(false));
       } else {
         rememberSeenRound(courseSlug, difficulty, ids);
       }
@@ -313,6 +315,7 @@ export function TestRunner({
         ) : (
           <button
             onClick={() => window.location.reload()}
+            disabled={savingRotation}
             className="btn-bouncy rounded-full bg-[var(--brand-fill)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-600)]"
           >
             {t.newTest}

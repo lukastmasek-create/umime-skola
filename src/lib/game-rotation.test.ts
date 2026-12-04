@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { MAX_ROUNDS, rememberRound, rotationOrder, seenCount } from "./game-rotation.ts";
+import { COURSE_TEST_BANK_SIZE, MAX_ROUNDS, QUESTIONS_PER_TEST, rememberRound, rotationOrder, seenCount, type SeenRounds } from "./game-rotation.ts";
 
 const q = (...ids: string[]) => ids.map((id) => ({ id }));
 
@@ -46,4 +46,21 @@ test("rotace nemění sadu otázek, jen pořadí", () => {
   const order = rotationOrder(all, [["b", "d"]]);
   assert.equal(order.length, all.length);
   assert.deepEqual(new Set(order.map((r) => r.id)), new Set(["a", "b", "c", "d", "e"]));
+});
+
+test("otázka se neopakuje před průchodem 48 otázkami ani na hranici kola", () => {
+  const bank = q(...Array.from({ length: COURSE_TEST_BANK_SIZE }, (_, i) => String(i)));
+  const reversed = [...bank].reverse();
+  const played: string[] = [];
+  let rounds: SeenRounds = [];
+  const attempts = Math.ceil(3 * COURSE_TEST_BANK_SIZE / QUESTIONS_PER_TEST);
+  for (let i = 0; i < attempts; i++) {
+    const candidates = i % 2 === 0 ? bank : reversed;
+    const next = rotationOrder(candidates, rounds).slice(0, QUESTIONS_PER_TEST).map((question) => question.id);
+    played.push(...next);
+    rounds = rememberRound(rounds, next);
+  }
+  for (let i = 0; i + COURSE_TEST_BANK_SIZE <= played.length; i++) {
+    assert.equal(new Set(played.slice(i, i + COURSE_TEST_BANK_SIZE)).size, COURSE_TEST_BANK_SIZE);
+  }
 });

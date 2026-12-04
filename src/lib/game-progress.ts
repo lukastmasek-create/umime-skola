@@ -1,5 +1,7 @@
+import { lockActivityUser } from "@/lib/activity-xp";
 import { auth } from "@/lib/auth";
 import { MAX_ROUNDS, rememberRound, type SeenRounds } from "@/lib/game-rotation";
+import { prisma } from "@/lib/prisma";
 import { loadGameState, saveGameState } from "@/lib/pro-tools/server";
 
 // Otáčky otázek pro jednoho žáka a jednu obtížnost kurzu. Klíč má tvar
@@ -40,7 +42,11 @@ export async function loadRotation(userId: string, key: string): Promise<Rotatio
 
 /** Zapamatuje odehrané kolo a uloží stav. Volá se po dohrání kola. */
 export async function notePlayedRound(userId: string, key: string, ids: readonly string[]): Promise<RotationState> {
-  const next = rememberRound(await loadRotation(userId, key), ids);
-  await saveGameState(userId, key, { rounds: next });
-  return next;
+  return prisma.$transaction(async (tx) => {
+    await lockActivityUser(tx, userId);
+    const rounds = parseRotation(await loadGameState(userId, key, tx));
+    const next = rememberRound(rounds, ids);
+    await saveGameState(userId, key, { rounds: next }, tx);
+    return next;
+  });
 }

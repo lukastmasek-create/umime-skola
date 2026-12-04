@@ -1,4 +1,4 @@
-import { MAX_ROUNDS, type SeenRounds } from "@/lib/game-rotation";
+import { MAX_ROUNDS, rememberRound, type SeenRounds } from "@/lib/game-rotation";
 
 // Rotace otázek pro hosta (bez přihlášení): stav se drží v prohlížeči.
 // Přihlášený žák má totéž v databázi (src/lib/game-progress.ts), aby o otáčky
@@ -43,7 +43,5 @@ export function loadSeenRounds(courseSlug: string, level: number): SeenRounds {
 export function rememberSeenRound(courseSlug: string, level: number, ids: readonly string[]): void {
   if (typeof window === "undefined") return;
   const key = storageKey(courseSlug, level);
-  const clean = [...new Set(ids.map((id) => String(id).trim()).filter(Boolean))];
-  if (clean.length === 0) return;
-  write(key, [...read(key), clean].slice(-MAX_ROUNDS));
+  write(key, rememberRound(read(key), ids));
 }

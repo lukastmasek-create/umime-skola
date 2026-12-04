@@ -7,12 +7,10 @@ import { TestRunner, type TestQuestion } from "@/components/TestRunner";
 import { LastCourseMark } from "@/components/LastCourseMark";
 import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 import { loadRotation, optionalUserId, rotationKey } from "@/lib/game-progress";
-import { rotationOrder, type SeenRounds } from "@/lib/game-rotation";
+import { COURSE_TEST_BANK_SIZE, QUESTIONS_PER_TEST, rotationOrder, type SeenRounds } from "@/lib/game-rotation";
 import { PageBackdrop } from "@/components/PageBackdrop";
 
 export const revalidate = 0;
-
-const QUESTIONS_PER_TEST = 10;
 
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
@@ -48,6 +46,8 @@ export default async function CourseTestPage({
         title: true,
         questions: {
           where: { difficulty, ...notPlaceholderQuestion() },
+          // Při nadbytku použijeme nejnovější pořadí stabilně pro každý pokus.
+          orderBy: [{ order: "desc" }, { id: "asc" }],
           select: {
             id: true,
             prompt: true,
@@ -66,7 +66,7 @@ export default async function CourseTestPage({
       return q.answers.length > 0
         ? gaps === q.answers.length
         : q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4;
-    });
+    }).slice(0, COURSE_TEST_BANK_SIZE);
   } catch {
     courseTitle = null;
   }
@@ -97,7 +97,7 @@ export default async function CourseTestPage({
         title={`${courseTitle} · ${t.difficulties[difficulty - 1]}`}
         t={t}
         questions={questions}
-        pool={pool}
+        pool={userId ? undefined : pool}
         courseSlug={courseSlug}
         categorySlug={categorySlug}
         loggedIn={!!userId}

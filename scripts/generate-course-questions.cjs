@@ -1,7 +1,7 @@
 // Generátor doplňujících otázek ke kurzům (hybridní přístup).
 //
 //   node scripts/generate-course-questions.cjs --write
-//       zapíše prisma/content-extra/<soubor>/zz-topup-arena.cjs
+//       zapíše prisma/content-extra/<soubor>/zz-topup-d-arena.cjs
 //   node scripts/generate-course-questions.cjs
 //       jen spočítá pokrytí, nic nezapisuje
 //   node scripts/generate-course-questions.cjs --list
@@ -14,7 +14,7 @@
 //
 // Režim doplňování (TOPUP_ONLY): obsah už obsahuje dřívější doplnění
 // (topup-9-arena.cjs a další), proto se negenerují znovu základní otázky
-// enginu – pouze se dopočítá schodek do 30 otázek na obtížnost. Tím zůstávají
+// enginu – pouze se dopočítá schodek do cíle na obtížnost. Tím zůstávají
 // id stávajících otázek nedotčená a nové otázky dostanou id až za nimi.
 //
 // Každý kurz dostane 20 nových otázek: 4 na každou obtížnost 1–5.
@@ -35,9 +35,9 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..");
 const CONTENT_DIR = path.join(ROOT, "prisma", "content");
 const EXTRA_DIR = path.join(ROOT, "prisma", "content-extra");
-const OUT_NAME = "zz-topup-b-arena.cjs";
+const OUT_NAME = "zz-topup-d-arena.cjs";
 // Doplňovací režim: obsah už má dřívější doplnění, generuje se jen schodek
-// do cíle 30/obtížnost (základní otázky enginu se negenerují znovu).
+// do cíle na obtížnost (základní otázky enginu se negenerují znovu).
 const TOPUP_ONLY = true;
 const PER_LEVEL = 4;
 const LEVELS = [1, 2, 3, 4, 5];
@@ -2874,7 +2874,7 @@ function main() {
       stats.missing.push(`${course.slug}: ${error.message}`);
       continue;
     }
-    // kontrola cíle: aspoň 30 otázek na každou obtížnost (obsah + doplněk)
+    // Kontrola cíle pro každou obtížnost (obsah + doplněk).
     const final = countPerLevel([...course.questions, ...rows]);
     const deficits = LEVELS.filter((l) => final[l] < TARGET_PER_LEVEL);
     const covered = TOPUP_ONLY ? deficits.length === 0 : rows.length >= TARGET;
