@@ -1,9 +1,26 @@
 /* Shared UI rhythm. Only opacity and transforms move during popup/reveal motion. */
 :root {
-  --motion-fast: 180ms;
-  --motion-normal: 280ms;
-  --motion-slow: 460ms;
-  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  /* Shared motion tokens (2026-12-04). Durations stay short: press < hover < panel < entrance. */
+  --dur-press: 90ms;    /* pointer down, sink into the ink shadow */
+  --dur-fast: 160ms;    /* colour, underline, small controls */
+  --dur-base: 240ms;    /* hover lift, shadow deepening, tab swaps */
+  --dur-slow: 380ms;    /* one-time entrances, panels */
+  --dur-sheen: 620ms;   /* the light sweep across a card face */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);        /* smooth deceleration */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);  /* small overshoot for lifts */
+  --ease-soft-spring: cubic-bezier(.3, 1.3, .5, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-press: cubic-bezier(.3, 0, .5, 1);
+  --lift-sm: -2px;
+  --lift-md: -4px;
+  --lift-lg: -6px;
+  --press-y: 2px;
+
+  /* Older names keep working and now follow the shared set. */
+  --motion-fast: var(--dur-fast);
+  --motion-normal: var(--dur-base);
+  --motion-slow: var(--dur-slow);
+  --motion-ease: var(--ease-out);
 }
 html { scroll-padding-top: 6rem; }
 body:has(dialog:modal) { overflow: hidden; }
@@ -127,6 +144,18 @@ main.world:has(.fs-frame.is-fs-fallback) { z-index: 50; }
   scale: var(--site-scroll-progress, 0) 1;
   pointer-events: none;
 }
+/* Where scroll-driven animations exist the compositor draws the progress line; HeaderScroll then
+   skips its per-frame writes. Elsewhere the custom property from HeaderScroll is used. */
+@supports (animation-timeline: scroll()) {
+  .site-scroll-progress {
+    animation: site-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes site-scroll-progress {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
 
 @media (prefers-reduced-motion: reduce), print {
   .site-scroll-progress { display: none; }
@@ -161,19 +190,21 @@ main.world:has(.fs-frame.is-fs-fallback) { z-index: 50; }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .motion-card-corners {
     scale: .94;
-    transition: opacity 140ms ease-out, scale 240ms var(--motion-ease);
+    transition: opacity var(--dur-fast) var(--ease-out), scale var(--dur-base) var(--ease-spring);
   }
   :root:not([data-motion="off"]) [data-motion-card]:focus-visible .motion-card-corners { scale: 1; }
   @media (hover: hover) and (pointer: fine) {
     :root:not([data-motion="off"]) [data-motion-card]:hover .motion-card-corners { scale: 1; }
   }
-  :root:not([data-motion="off"]) [data-motion-card]:active .motion-card-corners { scale: .94; transition-duration: 80ms; }
+  :root:not([data-motion="off"]) [data-motion-card]:active .motion-card-corners { scale: .94; transition-duration: var(--dur-press); }
   :root:not([data-motion="off"]) .sm-in:not(:focus-within):not(:active) {
-    animation: site-rise 280ms var(--motion-ease) var(--sm-d, 0ms) both;
+    animation: site-rise var(--dur-slow) var(--ease-out) var(--sm-d, 0ms) both;
   }
 }
+/* Copy stays legible from the first frame; the block only settles upwards. */
 @keyframes site-rise {
-  from { opacity: .9; translate: 0 8px; }
+  from { opacity: .55; translate: 0 14px; }
+  60% { opacity: 1; }
   to { opacity: 1; translate: none; }
 }
 
