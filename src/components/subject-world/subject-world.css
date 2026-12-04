@@ -37,6 +37,8 @@
   z-index: 0;
   pointer-events: none;
   background: var(--sw-sky);
+  /* Big decorative layer: isolate its layout and paint from the page under it. */
+  contain: strict;
 }
 .sw-bg::before,
 .sw-bg::after {
@@ -78,6 +80,10 @@
   white-space: nowrap;
   text-shadow: 0 2px 0 rgba(5, 16, 28, 0.5);
 }
+/* Depth and colour variety without extra elements: every third glyph sits further back (dimmer, mixed
+   into the sky), every fourth borrows the world's second accent. Static colours only. */
+.sw-glyphs i:nth-child(3n + 1) { color: color-mix(in srgb, var(--sw-a) 55%, #0b1630); text-shadow: none; }
+.sw-glyphs i:nth-child(4n + 2) { color: var(--sw-b, var(--sw-a)); }
 
 /* ---------- Obal obsahu ---------- */
 .sw-wrap {

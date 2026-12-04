@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Nebula } from "@/components/SpaceDecor";
 import { prefersReducedMotion } from "@/lib/motion";
+import { glowSprite } from "@/lib/fx-canvas";
 
 // Živé pozadí úvodní scény. Mlhovina se počítá ve WebGL (fraktální šum s deformací, pomalu se
 // vlní a posouvá se za kurzorem); nad ní je 2D vrstva s hvězdami v několika hloubkách, padajícími
@@ -10,6 +11,8 @@ import { prefersReducedMotion } from "@/lib/motion";
 // letí za kurzorem s pružinou, naklání se do zatáček a za sebou nechává plamen a jiskry.
 // Kliknutí ji vymrští. Bez myši (telefon) loď plave po vlastní dráze. Při omezení animací
 // v systému zůstane jen statická mlhovina a hvězdy.
+// Výkon: záře se kreslí z předkreslených spritů (žádné přechody, stíny ani řetězce barev ve smyčce),
+// částice se recyklují ze zásobníku, stopa komety je kruhový buffer, smyčka stojí mimo obrazovku i ve skrytém panelu.
 
 const SHIP_SRC = "/home/hero/lod-strip.webp";
 const SHIP_FRAMES = 12;
@@ -114,7 +117,8 @@ type Spark = {
   life: number;
   max: number;
   size: number;
-  kind: 0 | 1;
+  kind: 0 | 1 | 2 | 3; // 0 plamen lodi, 1 výbuch, 2 teplý prach komety, 3 ledový prach komety
+  drag: number;
 };
 type Meteor = {
   x: number;
@@ -125,6 +129,45 @@ type Meteor = {
   life: number;
   max: number;
 };
+
+// Recyklace částic: odumřelá částice se vrátí do zásobníku a příští výtrysk ji znovu použije.
+function spawn(list: Spark[], free: Spark[], cap: number): Spark | null {
+  if (list.length >= cap) return null;
+  const s: Spark = free.pop() ?? { x: 0, y: 0, vx: 0, vy: 0, life: 0, max: 1, size: 1, kind: 0, drag: 1.6 };
+  list.push(s);
+  return s;
+}
+function kill(list: Spark[], free: Spark[], i: number) {
+  const s = list[i];
+  list[i] = list[list.length - 1];
+  list.pop();
+  free.push(s);
+}
+
+// Předkreslená stopa padající hvězdy (vodorovně, hlava vpravo); ve smyčce se jen otočí a natáhne.
+let streakSprite: HTMLCanvasElement | null = null;
+function meteorStreak(): HTMLCanvasElement {
+  if (streakSprite) return streakSprite;
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 8;
+  const g = c.getContext("2d");
+  if (g) {
+    const lg = g.createLinearGradient(256, 0, 0, 0);
+    lg.addColorStop(0, "rgba(255,255,255,0.95)");
+    lg.addColorStop(0.2, "rgba(160,200,255,0.5)");
+    lg.addColorStop(1, "rgba(120,150,255,0)");
+    g.fillStyle = lg;
+    g.beginPath();
+    g.moveTo(0, 4);
+    g.lineTo(252, 1.6);
+    g.arc(252, 4, 2.4, -Math.PI / 2, Math.PI / 2);
+    g.lineTo(0, 4);
+    g.fill();
+  }
+  streakSprite = c;
+  return c;
+}
 
 const TAU = Math.PI * 2;
 
@@ -143,7 +186,7 @@ export function HeroSky({
     const shipCv = ship$.current;
     const host = glCv?.parentElement;
     if (!glCv || !fxCv || !shipCv || !host) return;
-    const reduced = prefersReducedMotion();
+    let reduced = prefersReducedMotion();
     const fine = window.matchMedia(
       "(hover: hover) and (pointer: fine)",
     ).matches;
@@ -155,6 +198,8 @@ export function HeroSky({
     // WebGL se zapne až po prvním vykreslení (idle), aby nebrzdil načtení stránky.
     let gl: WebGL2RenderingContext | null = null;
     let u: (n: string) => WebGLUniformLocation | null = () => null;
+    let uTime: WebGLUniformLocation | null = null;
+    let uMouse: WebGLUniformLocation | null = null;
     let glOk = false;
     const initGL = () => {
       if (disposed) return;
@@ -184,7 +229,14 @@ export function HeroSky({
           g.enableVertexAttribArray(loc);
           g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
           u = (n) => g.getUniformLocation(prog, n);
+          uTime = u("uTime");
+          uMouse = u("uMouse");
           glOk = true;
+          // mlhovina vznikla až po prvním měření: hned ji nastavit na skutečnou velikost
+          if (W > 0) {
+            resize(W, H);
+            if (!raf) draw(performance.now());
+          }
         } catch {
           setFallback(true);
         }
@@ -218,10 +270,9 @@ export function HeroSky({
     let W = 0,
       H = 0,
       dpr = 1;
-    const resize = () => {
-      const r = host.getBoundingClientRect();
-      W = Math.max(1, r.width);
-      H = Math.max(1, r.height);
+    const resize = (w: number, h: number) => {
+      W = Math.max(1, w);
+      H = Math.max(1, h);
       dpr = Math.min(window.devicePixelRatio || 1, 1.25); // 2D vrstvy se mažou celé každý snímek
       fxCv.width = shipCv.width = Math.round(W * dpr);
       fxCv.height = shipCv.height = Math.round(H * dpr);
@@ -233,8 +284,27 @@ export function HeroSky({
         gl.uniform2f(u("uRes"), glCv.width, glCv.height);
       }
     };
+    // poloha hostitele pro přepočet kurzoru: měří se jednou a znovu až po scrollu nebo změně velikosti
+    let hostRect: DOMRect | null = null;
+    const hostBox = () => hostRect ?? (hostRect = host.getBoundingClientRect());
+    const forgetRect = () => {
+      hostRect = null;
+    };
+
+    // záře: jeden předkreslený sprite na barvu, kreslí se s globalAlpha
+    const G_WHITE = glowSprite("255,255,255");
+    const G_BLUE = glowSprite("188,214,255");
+    const G_WARM = glowSprite("255,233,176");
+    const G_FLAME = [glowSprite("120,150,255"), glowSprite("255,190,70"), glowSprite("255,246,210")];
+    const G_PINK = glowSprite("255,150,200");
+    const G_DUST_WARM = glowSprite("255,226,170");
+    const G_DUST_COOL = glowSprite("200,228,255");
+    const G_SHIP = glowSprite("150,170,255", 0.05);
+    const G_COMET = glowSprite("150,200,255", 0.05);
+    const STREAK = meteorStreak();
 
     const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+    // hvězdy seřazené podle barvy: fillStyle se mění jen třikrát za snímek
     const stars: Star[] = Array.from({ length: 150 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
@@ -243,8 +313,10 @@ export function HeroSky({
       ph: Math.random() * TAU,
       sp: rnd(0.6, 2.2),
       hue: Math.random() < 0.2 ? 210 : Math.random() < 0.3 ? 40 : 0,
-    }));
+    })).sort((a, b) => a.hue - b.hue);
     const sparks: Spark[] = [];
+    const cdust: Spark[] = [];
+    const free: Spark[] = [];
     const meteors: Meteor[] = [];
     let nextMeteor = 1.2;
     let comet: {
@@ -256,23 +328,40 @@ export function HeroSky({
       seed: number;
     } | null = null;
     let nextComet = withComet ? 2 : Infinity;
-    // prachové částice: drag určuje, jak rychle se zpomalují (menší = delší stopa za kometou)
-    const cdust: {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      life: number;
-      max: number;
-      size: number;
-      warm: boolean;
-      drag: number;
-    }[] = [];
-    // stopa komety: pozice hlavy za poslední chvíli (s časem, kdy tam byla)
+    // stopa komety: kruhový buffer pozic hlavy za poslední chvíli (bez alokací ve smyčce)
     const TRAIL_LIFE = 1.6;
+    const TRAIL_CAP = 512;
+    const trX = new Float64Array(TRAIL_CAP);
+    const trY = new Float64Array(TRAIL_CAP);
+    const trT = new Float64Array(TRAIL_CAP);
+    let trHead = 0; // index nejstaršího záznamu
+    let trLen = 0;
+    const trAt = (i: number) => (trHead + i) % TRAIL_CAP;
     const STREAKS = 36;
     const TRAIL_SEEDS = Array.from({ length: STREAKS }, () => Math.random());
-    let trail: { x: number; y: number; t: number }[] = [];
+    let posX = 0,
+      posY = 0;
+    // pozice na stopě ve stáří `age` (interpolace v historii pozic hlavy), výsledek v posX/posY
+    const posAt = (age: number, sec: number, fx: number, fy: number) => {
+      const target = sec - age;
+      for (let i = trLen - 1; i > 0; i--) {
+        const a = trAt(i - 1);
+        if (trT[a] <= target) {
+          const b = trAt(i);
+          const f = (target - trT[a]) / Math.max(1e-6, trT[b] - trT[a]);
+          posX = trX[a] + (trX[b] - trX[a]) * f;
+          posY = trY[a] + (trY[b] - trY[a]) * f;
+          return;
+        }
+      }
+      if (trLen) {
+        posX = trX[trHead];
+        posY = trY[trHead];
+      } else {
+        posX = fx;
+        posY = fy;
+      }
+    };
     const cometImg = new Image();
     let cometReady = false;
     cometImg.onload = () => {
@@ -292,7 +381,7 @@ export function HeroSky({
     sprite.src = SHIP_SRC;
 
     const onMove = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
+      const r = hostBox();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
       mouse.inside =
@@ -309,24 +398,25 @@ export function HeroSky({
     };
     const burst = (x: number, y: number, n: number, power: number) => {
       for (let i = 0; i < n; i++) {
+        const s = spawn(sparks, free, 420);
+        if (!s) break;
         const a = Math.random() * TAU,
           v = rnd(40, power);
-        sparks.push({
-          x,
-          y,
-          vx: Math.cos(a) * v,
-          vy: Math.sin(a) * v,
-          life: 0,
-          max: rnd(0.5, 1.1),
-          size: rnd(1.5, 3.2),
-          kind: 1,
-        });
+        s.x = x;
+        s.y = y;
+        s.vx = Math.cos(a) * v;
+        s.vy = Math.sin(a) * v;
+        s.life = 0;
+        s.max = rnd(0.5, 1.1);
+        s.size = rnd(1.5, 3.2);
+        s.kind = 1;
+        s.drag = 1.6;
       }
     };
     const onDown = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("a,button,input,[role=button]"))
         return;
-      const r = host.getBoundingClientRect();
+      const r = hostBox();
       const x = e.clientX - r.left,
         y = e.clientY - r.top;
       if (x < 0 || y < 0 || x > r.width || y > r.height) return;
@@ -334,19 +424,19 @@ export function HeroSky({
         // kliknutí na kometu: sprška ledových jisker a kometa na chvíli přidá
         comet.boost = 1.6;
         for (let i = 0; i < 42; i++) {
+          const d = spawn(cdust, free, 420);
+          if (!d) break;
           const a = Math.random() * TAU,
             v = rnd(60, 420);
-          cdust.push({
-            x: comet.x,
-            y: comet.y,
-            vx: Math.cos(a) * v,
-            vy: Math.sin(a) * v,
-            life: 0,
-            max: rnd(0.7, 1.6),
-            size: rnd(1.6, 3.6),
-            warm: Math.random() < 0.35,
-            drag: 0.9,
-          });
+          d.x = comet.x;
+          d.y = comet.y;
+          d.vx = Math.cos(a) * v;
+          d.vy = Math.sin(a) * v;
+          d.life = 0;
+          d.max = rnd(0.7, 1.6);
+          d.size = rnd(1.6, 3.6);
+          d.kind = Math.random() < 0.35 ? 2 : 3;
+          d.drag = 0.9;
         }
         if (!raf) kick();
         return;
@@ -363,13 +453,22 @@ export function HeroSky({
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("scroll", forgetRect, { passive: true, capture: true });
     host.addEventListener("pointerleave", onLeave);
 
+    // záře z předkresleného spritu: střed (x, y), poloměr r, průhlednost a
+    const glow = (c: CanvasRenderingContext2D, img: HTMLCanvasElement, x: number, y: number, r: number, a: number) => {
+      if (a <= 0.01) return;
+      c.globalAlpha = a > 1 ? 1 : a;
+      c.drawImage(img, x - r, y - r, r * 2, r * 2);
+    };
+
+    let emitAcc = 0; // zlomek částice plamene přenesený do dalšího snímku
     let lastT = performance.now();
     const t0 = lastT;
     const draw = (now: number) => {
       if (disposed) return;
-      const dt = Math.min(0.05, (now - lastT) / 1000);
+      const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000));
       lastT = now;
       const sec = (now - t0) / 1000;
 
@@ -378,35 +477,42 @@ export function HeroSky({
       mouse.sy += (mouse.ny - mouse.sy) * Math.min(1, dt * 3);
 
       if (gl && glOk) {
-        gl.uniform1f(u("uTime"), reduced ? 14 : sec);
-        gl.uniform2f(u("uMouse"), mouse.sx, mouse.sy);
+        gl.uniform1f(uTime, reduced ? 14 : sec);
+        gl.uniform2f(uMouse, mouse.sx, mouse.sy);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, W, H);
       sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.globalAlpha = 1;
       sctx.clearRect(0, 0, W, H);
 
-      // hvězdy ve třech hloubkách: dál = pomalejší a méně citlivé na kurzor
-      for (const s of stars) {
+      // hvězdy ve třech hloubkách: dál = pomalejší a méně citlivé na kurzor; velké mají měkkou záři a paprsky
+      let hue = -1;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
         const depth = 0.25 + s.layer * 0.35;
         const drift = reduced ? 0 : sec * (2 + s.layer * 3);
         const x = (((s.x * W - drift - mouse.sx * 24 * depth) % W) + W) % W;
         const y = s.y * H - mouse.sy * 16 * depth;
         const tw = reduced ? 0.8 : 0.55 + 0.45 * Math.sin(sec * s.sp + s.ph);
-        ctx.globalAlpha = tw * (0.45 + depth * 0.5);
-        ctx.fillStyle =
-          s.hue === 210 ? "#bcd6ff" : s.hue === 40 ? "#ffe9b0" : "#ffffff";
-        ctx.beginPath();
-        ctx.arc(x, y, s.r * (0.7 + depth * 0.5), 0, TAU);
-        ctx.fill();
-        if (s.r > 1.5) {
-          // paprsky u největších hvězd
-          ctx.globalAlpha = tw * 0.35;
-          ctx.fillRect(x - s.r * 4, y - 0.4, s.r * 8, 0.8);
-          ctx.fillRect(x - 0.4, y - s.r * 4, 0.8, s.r * 8);
+        if (s.hue !== hue) {
+          hue = s.hue;
+          ctx.fillStyle = hue === 210 ? "#bcd6ff" : hue === 40 ? "#ffe9b0" : "#ffffff";
         }
+        const size = s.r * (0.7 + depth * 0.5) * 2;
+        if (s.r > 1.5) {
+          glow(ctx, hue === 210 ? G_BLUE : hue === 40 ? G_WARM : G_WHITE, x, y, s.r * 6, tw * 0.55);
+          // paprsky u největších hvězd: při záblesku se protáhnou
+          const ray = s.r * (3 + 2.2 * tw);
+          ctx.globalAlpha = tw * 0.4;
+          ctx.fillRect(x - ray, y - 0.4, ray * 2, 0.8);
+          ctx.fillRect(x - 0.4, y - ray, 0.8, ray * 2);
+        }
+        ctx.globalAlpha = tw * (0.45 + depth * 0.5);
+        ctx.fillRect(x - size / 2, y - size / 2, size, size);
       }
       ctx.globalAlpha = 1;
 
@@ -434,29 +540,20 @@ export function HeroSky({
           m.x += m.vx * dt;
           m.y += m.vy * dt;
           if (m.life > m.max) {
-            meteors.splice(i, 1);
+            meteors[i] = meteors[meteors.length - 1];
+            meteors.pop();
             continue;
           }
           const k = Math.sin((m.life / m.max) * Math.PI);
-          const n = Math.hypot(m.vx, m.vy);
-          const tx = m.x - (m.vx / n) * m.len,
-            ty = m.y - (m.vy / n) * m.len;
-          const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
-          g.addColorStop(0, `rgba(255,255,255,${0.95 * k})`);
-          g.addColorStop(0.2, `rgba(160,200,255,${0.5 * k})`);
-          g.addColorStop(1, "rgba(120,150,255,0)");
-          ctx.strokeStyle = g;
-          ctx.lineWidth = 2.2;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(tx, ty);
-          ctx.stroke();
-          const hg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 9);
-          hg.addColorStop(0, `rgba(255,255,255,${k})`);
-          hg.addColorStop(1, "rgba(255,255,255,0)");
-          ctx.fillStyle = hg;
-          ctx.fillRect(m.x - 9, m.y - 9, 18, 18);
+          const n = Math.hypot(m.vx, m.vy) || 1;
+          const cx = m.vx / n,
+            cy = m.vy / n;
+          // stopa: předkreslený pruh otočený po směru letu
+          ctx.setTransform(dpr * cx, dpr * cy, -dpr * cy, dpr * cx, dpr * m.x, dpr * m.y);
+          ctx.globalAlpha = k;
+          ctx.drawImage(STREAK, -m.len, -2.2, m.len, 4.4);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          glow(ctx, G_WHITE, m.x, m.y, 9, k);
         }
 
         // --- kometa z Blenderu: prolétá z pravého horního rohu doleva dolů, u kurzoru zrychlí ---
@@ -484,7 +581,8 @@ export function HeroSky({
           comet.y += comet.vy * speed * dt;
           if (comet.x < -420 || comet.y > H + 300) {
             comet = null;
-            trail = [];
+            trLen = 0;
+            trHead = 0;
           } else {
             const scale =
               Math.min(1.05, Math.max(0.55, W / 1300)) *
@@ -507,62 +605,58 @@ export function HeroSky({
               hy = COMET_HEAD.y * size;
             // animovaná stopa: pamatujeme si, kde hlava byla, a kreslíme pás od hlavy dozadu
             // (zužuje se, bliká a postupně hasne), takže vždy sleduje skutečnou dráhu komety
-            trail.push({ x: px, y: py, t: sec });
-            while (trail.length && sec - trail[0].t > TRAIL_LIFE) trail.shift();
-            // pozice na stopě ve stáří `age` (interpolace v historii pozic hlavy)
-            const posAt = (age: number) => {
-              const target = sec - age;
-              for (let i = trail.length - 1; i > 0; i--) {
-                if (trail[i - 1].t <= target) {
-                  const p0 = trail[i - 1],
-                    p1 = trail[i];
-                  const f = (target - p0.t) / Math.max(1e-6, p1.t - p0.t);
-                  return {
-                    x: p0.x + (p1.x - p0.x) * f,
-                    y: p0.y + (p1.y - p0.y) * f,
-                  };
-                }
-              }
-              return trail.length
-                ? { x: trail[0].x, y: trail[0].y }
-                : { x: px, y: py };
-            };
-            ctx.save();
+            if (trLen === TRAIL_CAP) {
+              trHead = (trHead + 1) % TRAIL_CAP;
+              trLen--;
+            }
+            const slot = trAt(trLen);
+            trX[slot] = px;
+            trY[slot] = py;
+            trT[slot] = sec;
+            trLen++;
+            while (trLen && sec - trT[trHead] > TRAIL_LIFE) {
+              trHead = (trHead + 1) % TRAIL_CAP;
+              trLen--;
+            }
             ctx.globalCompositeOperation = "lighter";
             ctx.lineCap = "round";
             // tok částic: každá proudí od hlavy dozadu po stopě a pořád se pohybuje
             // (věk se stále mění), boční chvění je malé a jiné u každé částice
             for (let k = 0; k < STREAKS; k++) {
-              const u = (sec * 0.55 + TRAIL_SEEDS[k]) % 1; // 0 u hlavy, 1 na konci
-              const age = u * TRAIL_LIFE;
+              const uu = (sec * 0.55 + TRAIL_SEEDS[k]) % 1; // 0 u hlavy, 1 na konci
+              const age = uu * TRAIL_LIFE;
               const age2 = Math.min(TRAIL_LIFE, age + 0.06); // krátká úsečka = pohyb
-              const p = posAt(age),
-                q = posAt(age2);
-              const nx = -(q.y - p.y),
-                ny = q.x - p.x;
+              posAt(age, sec, px, py);
+              const p0x = posX,
+                p0y = posY;
+              posAt(age2, sec, px, py);
+              const nx = -(posY - p0y),
+                ny = posX - p0x;
               const nl = Math.hypot(nx, ny) || 1;
               const wob =
-                Math.sin(sec * (3 + k * 0.13) + k) * (4 + 10 * u) * scale;
+                Math.sin(sec * (3 + k * 0.13) + k) * (4 + 10 * uu) * scale;
               const ox = (nx / nl) * wob,
                 oy = (ny / nl) * wob;
               const fade =
-                Math.pow(1 - u, 1.4) * (0.7 + 0.3 * Math.sin(sec * 11 + k));
-              ctx.strokeStyle = `rgba(${k % 3 === 0 ? "255,236,190" : "190,220,255"},${0.7 * fade})`;
-              ctx.lineWidth = (1.2 + 2.2 * (1 - u)) * scale;
+                Math.pow(1 - uu, 1.4) * (0.7 + 0.3 * Math.sin(sec * 11 + k));
+              ctx.strokeStyle = k % 3 === 0 ? "rgb(255,236,190)" : "rgb(190,220,255)";
+              ctx.globalAlpha = 0.7 * fade;
+              ctx.lineWidth = (1.2 + 2.2 * (1 - uu)) * scale;
               ctx.beginPath();
-              ctx.moveTo(p.x + ox, p.y + oy);
-              ctx.lineTo(q.x + ox, q.y + oy);
+              ctx.moveTo(p0x + ox, p0y + oy);
+              ctx.lineTo(posX + ox, posY + oy);
               ctx.stroke();
             }
-            ctx.restore();
-            ctx.save();
-            ctx.globalAlpha = Math.min(
+            const fadeIn = Math.max(0, Math.min(
               1,
               (W + 260 - comet.x) / 160,
               (comet.x + 420) / 200,
-            );
-            ctx.shadowColor = "rgba(150,200,255,0.5)";
-            ctx.shadowBlur = 26;
+            ));
+            // měkké halo místo shadowBlur (ten se počítá znovu v každém snímku)
+            glow(ctx, G_COMET, px, py, 90 * scale, 0.55 * fadeIn);
+            ctx.globalCompositeOperation = "source-over";
+            ctx.globalAlpha = fadeIn;
+            ctx.save();
             ctx.translate(px, py);
             ctx.rotate(angle);
             ctx.scale(-1, 1);
@@ -578,16 +672,18 @@ export function HeroSky({
               size,
             );
             ctx.restore();
+            ctx.globalAlpha = 1;
             // občas z komety odletí padající hvězda
             if (Math.random() < dt * 0.35)
               nextMeteor = Math.min(nextMeteor, 0.05);
           }
         }
+        ctx.globalCompositeOperation = "lighter";
         for (let i = cdust.length - 1; i >= 0; i--) {
           const d = cdust[i];
           d.life += dt;
           if (d.life >= d.max) {
-            cdust.splice(i, 1);
+            kill(cdust, free, i);
             continue;
           }
           d.x += d.vx * dt;
@@ -595,20 +691,10 @@ export function HeroSky({
           d.vx *= 1 - dt * d.drag;
           d.vy *= 1 - dt * d.drag;
           const k = 1 - d.life / d.max;
-          const c = d.warm ? "255,226,170" : "200,228,255";
-          const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.size * 3);
-          g.addColorStop(0, `rgba(${c},${0.85 * k})`);
-          g.addColorStop(1, `rgba(${c},0)`);
-          ctx.fillStyle = g;
-          ctx.fillRect(
-            d.x - d.size * 3,
-            d.y - d.size * 3,
-            d.size * 6,
-            d.size * 6,
-          );
+          glow(ctx, d.kind === 2 ? G_DUST_WARM : G_DUST_COOL, d.x, d.y, d.size * 3, 0.85 * k);
         }
-        if (cdust.length > 420) cdust.splice(0, cdust.length - 420);
         ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
       }
 
       // --- loď ---
@@ -645,73 +731,67 @@ export function HeroSky({
         ship.ang += da * Math.min(1, dt * (sp > 40 ? 7 : 2));
         ship.boost = Math.max(0, ship.boost - dt * 1.6);
 
-        // jiskry a plamen za lodí
-        const tail = {
-          x: ship.x - Math.cos(ship.ang) * 70,
-          y: ship.y - Math.sin(ship.ang) * 70,
-        };
-        const n = sp > 120 ? 3 : 1;
-        for (let i = 0; i < n; i++) {
-          const spread = rnd(-0.28, 0.28);
-          const back = ship.ang + Math.PI + spread;
+        // jiskry a plamen za lodí: počet podle času (stejně hustý plamen při 60 i 144 Hz)
+        const tailX = ship.x - Math.cos(ship.ang) * 70,
+          tailY = ship.y - Math.sin(ship.ang) * 70;
+        emitAcc += (sp > 120 ? 180 : 60) * dt;
+        while (emitAcc >= 1) {
+          emitAcc -= 1;
+          const s = spawn(sparks, free, 420);
+          if (!s) break;
+          const back = ship.ang + Math.PI + rnd(-0.28, 0.28);
           const v = rnd(70, 190) + sp * 0.15;
-          sparks.push({
-            x: tail.x,
-            y: tail.y,
-            vx: Math.cos(back) * v,
-            vy: Math.sin(back) * v,
-            life: 0,
-            max: rnd(0.45, 0.95),
-            size: rnd(1.4, 3.6),
-            kind: 0,
-          });
+          s.x = tailX;
+          s.y = tailY;
+          s.vx = Math.cos(back) * v;
+          s.vy = Math.sin(back) * v;
+          s.life = 0;
+          s.max = rnd(0.45, 0.95);
+          s.size = rnd(1.4, 3.6);
+          s.kind = 0;
+          s.drag = 1.6;
         }
+        if (emitAcc > 1) emitAcc = 0;
       }
       sctx.globalCompositeOperation = "lighter";
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.life += dt;
         if (s.life >= s.max) {
-          sparks.splice(i, 1);
+          kill(sparks, free, i);
           continue;
         }
         s.x += s.vx * dt;
         s.y += s.vy * dt;
-        s.vx *= 1 - dt * 1.6;
-        s.vy *= 1 - dt * 1.6;
+        s.vx *= 1 - dt * s.drag;
+        s.vy *= 1 - dt * s.drag;
         const k = 1 - s.life / s.max;
         // plamen přechází z bílé přes žlutou a oranžovou do modré
-        const c =
+        const img =
           s.kind === 0
-            ? k > 0.7
-              ? "255,246,210"
-              : k > 0.4
-                ? "255,190,70"
-                : "120,150,255"
+            ? G_FLAME[k > 0.7 ? 2 : k > 0.4 ? 1 : 0]
             : k > 0.5
-              ? "255,255,255"
-              : "255,150,200";
-        const rad = s.size * (0.6 + k * 1.8);
-        const g = sctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, rad * 2.2);
-        g.addColorStop(0, `rgba(${c},${0.85 * k})`);
-        g.addColorStop(1, `rgba(${c},0)`);
-        sctx.fillStyle = g;
-        sctx.fillRect(s.x - rad * 2.2, s.y - rad * 2.2, rad * 4.4, rad * 4.4);
+              ? G_WHITE
+              : G_PINK;
+        glow(sctx, img, s.x, s.y, s.size * (0.6 + k * 1.8) * 2.2, 0.85 * k);
       }
       sctx.globalCompositeOperation = "source-over";
-      if (sparks.length > 420) sparks.splice(0, sparks.length - 420);
+      sctx.globalAlpha = 1;
 
       if (spriteReady && withShip) {
         // na telefonu je loď menší, aby nezakrývala text a tlačítka hero
         const scale = (W < 640 ? 0.26 : 0.4) + ship.boost * 0.05;
         const frame = Math.floor((reduced ? 0 : sec * 24) % SHIP_FRAMES);
+        // halo pod lodí (místo shadowBlur, který se přepočítává v každém snímku); při výtrysku zesílí
+        sctx.globalCompositeOperation = "lighter";
+        glow(sctx, G_SHIP, ship.x, ship.y, SHIP_W * scale * 0.6, 0.4 + ship.boost * 0.35);
+        sctx.globalCompositeOperation = "source-over";
+        sctx.globalAlpha = 1;
         sctx.save();
         sctx.translate(ship.x, ship.y);
         sctx.rotate(ship.ang);
         // příčný náklon do zatáčky jako mírné zploštění výšky
         sctx.scale(1, 1 - Math.min(0.14, Math.abs(ship.roll) * 0.12));
-        sctx.shadowColor = "rgba(150,170,255,0.55)";
-        sctx.shadowBlur = 24;
         sctx.drawImage(
           sprite,
           frame * SHIP_W,
@@ -726,29 +806,51 @@ export function HeroSky({
         sctx.restore();
       }
 
-      if (visible && !reduced) raf = requestAnimationFrame(draw);
+      if (visible && !reduced && !document.hidden) raf = requestAnimationFrame(draw);
       else raf = 0;
     };
     function kick() {
-      if (!raf && visible && !disposed) {
+      if (!raf && visible && !disposed && !reduced && !document.hidden) {
         lastT = performance.now();
         raf = requestAnimationFrame(draw);
       }
     }
 
-    const ro = new ResizeObserver(() => {
-      resize();
+    const ro = new ResizeObserver((entries) => {
+      const e = entries[entries.length - 1];
+      resize(e.contentRect.width, e.contentRect.height);
+      forgetRect();
+      if (reduced || !visible) draw(performance.now());
       kick();
-      if (reduced) draw(performance.now());
     });
     ro.observe(host);
-    resize();
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       kick();
     });
     io.observe(host);
-    raf = requestAnimationFrame(draw);
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else kick();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    // přepínač „Animace“ nebo systémová preference za běhu: zastavit na klidném snímku, nebo znovu rozběhnout
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotion = () => {
+      const next = prefersReducedMotion();
+      if (next === reduced) return;
+      reduced = next;
+      if (reduced) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        draw(performance.now());
+      } else kick();
+    };
+    media.addEventListener("change", onMotion);
+    const mo = new MutationObserver(onMotion);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
 
     return () => {
       disposed = true;
@@ -760,8 +862,12 @@ export function HeroSky({
       if (idleTimer !== undefined) window.clearTimeout(idleTimer);
       ro.disconnect();
       io.disconnect();
+      mo.disconnect();
+      media.removeEventListener("change", onMotion);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("scroll", forgetRect, { capture: true });
       host.removeEventListener("pointerleave", onLeave);
     };
   }, [withComet, withShip]);

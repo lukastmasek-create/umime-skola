@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import NumberFlow from "@number-flow/react";
-import confetti from "canvas-confetti";
+import { celebrate } from "@/lib/celebrate";
 import type { HomeShowcaseText } from "@/i18n/home-showcase";
 
 type C = HomeShowcaseText["cards"];
@@ -254,7 +254,7 @@ export function Rewards({ c }: { c: C }) {
   const [level, setLevel] = useState(4);
   function burst(x: number, y: number, n = 80) {
     if (noMotion()) return;
-    void confetti({ particleCount: n, spread: 70, origin: { x, y }, disableForReducedMotion: true });
+    celebrate({ origin: { x, y }, power: n / 40 });
   }
   return (
     <Card title={c.rewards}>

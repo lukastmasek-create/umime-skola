@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, type RefObject } from "react";
+import { useMotionPreference } from "./useMotionPreference";
 
 // Přechod mezi sekcemi úvodní stránky. Vrstvy zespodu nahoru (vše leží POD obsahem sekce, z-index: -1):
 // 1) barevné prolnutí: spodní část sekce se plynule mění na barvu další sekce,
@@ -8,6 +9,8 @@ import { useEffect, useState } from "react";
 // 3) světelný paprsek přejíždí přes hranu,
 // 4) SVG jiskry a hvězdičky plující přes hranu.
 // Morfování se vypne při reduced-motion nebo přepínači Animace (data-motion="off").
+// Výkon: SMIL morfování se pozastaví, když je přechod mimo obrazovku nebo je panel skrytý (pauseAnimations),
+// a záře čar je levný široký tah pod čarou místo filtru drop-shadow, který by se přepočítával v každém snímku.
 
 const W = 2880;
 const H = 160;
@@ -52,21 +55,31 @@ function Spark({ size, color }: { size: number; color: string }) {
   );
 }
 
-function useMorph(): boolean {
-  const [on, setOn] = useState(false);
+// SMIL běží jen tehdy, když je přechod vidět a panel je aktivní.
+function useSmilPause(ref: RefObject<HTMLDivElement | null>, on: boolean) {
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const check = () => setOn(!mq.matches && document.documentElement.getAttribute("data-motion") !== "off");
-    check();
-    mq.addEventListener("change", check);
-    const obs = new MutationObserver(check);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
-    return () => {
-      mq.removeEventListener("change", check);
-      obs.disconnect();
+    const host = ref.current;
+    if (!host || !on) return;
+    const svgs = Array.from(host.querySelectorAll("svg"));
+    let onScreen = true;
+    const apply = () => {
+      const run = onScreen && !document.hidden;
+      for (const svg of svgs) {
+        if (run) svg.unpauseAnimations();
+        else svg.pauseAnimations();
+      }
     };
-  }, []);
-  return on;
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      apply();
+    }, { rootMargin: "100px 0px" });
+    io.observe(host);
+    document.addEventListener("visibilitychange", apply);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", apply);
+    };
+  }, [ref, on]);
 }
 
 function Morph({ on, a, b, dur, begin = "0s" }: { on: boolean; a: string; b: string; dur: string; begin?: string }) {
@@ -74,34 +87,44 @@ function Morph({ on, a, b, dur, begin = "0s" }: { on: boolean; a: string; b: str
   return <animate attributeName="d" values={`${a};${b};${a}`} dur={dur} begin={begin} repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1 0.45 0 0.55 1" />;
 }
 
+// Čára vlny se září: pod ostrou čarou leží široký průsvitný tah (levná „bloom“ záře bez filtru).
+function GlowLine({ a, b, on, dur, begin, color, width, opacity = 1 }: { a: string; b: string; on: boolean; dur: string; begin?: string; color: string; width: number; opacity?: number }) {
+  return (
+    <>
+      <path d={a} fill="none" stroke={color} strokeOpacity={0.16 * opacity} strokeWidth={width + 6} strokeLinejoin="round" vectorEffect="non-scaling-stroke">
+        <Morph on={on} a={a} b={b} dur={dur} begin={begin} />
+      </path>
+      <path d={a} fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={width} vectorEffect="non-scaling-stroke" className="section-wave-line" style={{ filter: "none" }}>
+        <Morph on={on} a={a} b={b} dur={dur} begin={begin} />
+      </path>
+    </>
+  );
+}
+
 export function SectionWave({ fill, glow = "#8ea2ff", className = "" }: { fill: string; glow?: string; className?: string }) {
-  const morph = useMorph();
+  const morph = !useMotionPreference();
+  const wave = useRef<HTMLDivElement>(null);
+  useSmilPause(wave, morph);
   return (
     <div aria-hidden className={`section-blend ${className}`} style={{ ["--sb-fill" as string]: fill, ["--sb-glow" as string]: glow }}>
-      <div className="section-wave">
+      <div className="section-wave" ref={wave}>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="section-wave-drift section-wave-back" shapeRendering="crispEdges">
           <path d={BACK_A.fill} fill={glow} fillOpacity={0.08}>
             <Morph on={morph} a={BACK_A.fill} b={BACK_B.fill} dur="13s" />
           </path>
-          <path d={BACK_A.line} fill="none" stroke={glow} strokeOpacity={0.55} strokeWidth={2} vectorEffect="non-scaling-stroke" className="section-wave-line">
-            <Morph on={morph} a={BACK_A.line} b={BACK_B.line} dur="13s" />
-          </path>
+          <GlowLine a={BACK_A.line} b={BACK_B.line} on={morph} dur="13s" color={glow} width={2} opacity={0.55} />
         </svg>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="section-wave-drift section-wave-mid" shapeRendering="crispEdges">
           <path d={MID_A.fill} fill={glow} fillOpacity={0.14}>
             <Morph on={morph} a={MID_A.fill} b={MID_B.fill} dur="9s" begin="-3s" />
           </path>
-          <path d={MID_A.line} fill="none" stroke={glow} strokeOpacity={0.7} strokeWidth={1.5} vectorEffect="non-scaling-stroke" className="section-wave-line">
-            <Morph on={morph} a={MID_A.line} b={MID_B.line} dur="9s" begin="-3s" />
-          </path>
+          <GlowLine a={MID_A.line} b={MID_B.line} on={morph} dur="9s" begin="-3s" color={glow} width={1.5} opacity={0.7} />
         </svg>
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="section-wave-drift section-wave-front" shapeRendering="crispEdges">
           <path d={FRONT_A.fill} fill={fill}>
             <Morph on={morph} a={FRONT_A.fill} b={FRONT_B.fill} dur="7s" />
           </path>
-          <path d={FRONT_A.line} fill="none" stroke={glow} strokeWidth={2.5} vectorEffect="non-scaling-stroke" className="section-wave-line">
-            <Morph on={morph} a={FRONT_A.line} b={FRONT_B.line} dur="7s" />
-          </path>
+          <GlowLine a={FRONT_A.line} b={FRONT_B.line} on={morph} dur="7s" color={glow} width={2.5} />
         </svg>
       </div>
       <span className="section-sweep" />

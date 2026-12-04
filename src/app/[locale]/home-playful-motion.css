@@ -39,6 +39,11 @@
   .home-hero-motes > :nth-child(6) { --mote-top: 38%; --mote-left: 83%; --mote-delay: 200ms; --mote-size: 4px; }
   .home-hero-motes > :nth-child(7) { --mote-top: 59%; --mote-left: 94%; --mote-delay: 80ms; }
   .home-hero-motes > :nth-child(8) { --mote-top: 74%; --mote-left: 87%; --mote-delay: 230ms; --mote-color: #8fd0ff; }
+  /* Shape variety: every third mote is a pixel cross (hard copies of itself on each side, plus the soft glow). */
+  .home-hero-motes > :nth-child(3n) {
+    width: 3px;
+    box-shadow: 0 -3px currentColor, 0 3px currentColor, -3px 0 currentColor, 3px 0 currentColor, 0 0 13px currentColor;
+  }
 
   :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action::after {
     content: "";

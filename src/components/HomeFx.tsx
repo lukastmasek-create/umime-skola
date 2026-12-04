@@ -11,9 +11,16 @@ import { useMotionPreference } from "./useMotionPreference";
 
 const TILT = ".space-page :is(.fx-tilt, .gcard-hover, .about-person, .about-note, .about-problem, .pro-tile, .rp-paper, .home-stat, .home-tpoint)";
 const MAGNET = ".space-page .btn-cta, .space-page .fx-magnet";
-const SPARK_COLORS = ["#ffc933", "#ff8fd0", "#8fd0ff", "#7ee0b0", "#b49cff"];
+const SPARK_COLORS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0", "#b49cff", "#fff2d4"];
 const MAX_TILT = 7; // stupně
 const MAX_SPARKS = 18;
+// Tvary jisker: čtvereček s tmavým lemem, pixelový křížek (hvězdička) a „X“ z rohových pixelů.
+// Kreslí se ostrými stíny bez rozmazání, takže zůstávají pixelové.
+const SPARK_SHAPES = [
+  "0 0 0 1px rgba(7, 10, 28, 0.6)",
+  "0 calc(var(--s) * -1) var(--c), 0 var(--s) var(--c), calc(var(--s) * -1) 0 var(--c), var(--s) 0 var(--c)",
+  "calc(var(--s) * -1) calc(var(--s) * -1) var(--c), var(--s) var(--s) var(--c), calc(var(--s) * -1) var(--s) var(--c), var(--s) calc(var(--s) * -1) var(--c)",
+];
 
 function motionOff(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.getAttribute("data-motion") === "off";
@@ -46,11 +53,25 @@ export function HomeFx() {
     let target: Element | null = null;
     let lastSparkX = 0;
     let lastSparkY = 0;
-    let sparks = 0;
     let active = false;
 
     const px = spring();
     const py = spring();
+
+    // Rozměry prvků se měří jen jednou, když se nad ně kurzor dostane, a znovu po scrollu nebo změně okna.
+    // Ve smyčce se tak nečte rozložení (žádné vynucené přepočty uprostřed snímku).
+    const rects = new WeakMap<Element, { gen: number; r: DOMRect }>();
+    let rectGen = 0;
+    function rectOf(el: Element): DOMRect {
+      const hit = rects.get(el);
+      if (hit && hit.gen === rectGen) return hit.r;
+      const r = el.getBoundingClientRect();
+      rects.set(el, { gen: rectGen, r });
+      return r;
+    }
+    function invalidate() {
+      rectGen++;
+    }
 
     type Tilt = { el: HTMLElement; rx: Spring; ry: Spring; on: boolean };
     const tilts = new Map<HTMLElement, Tilt>();
@@ -64,35 +85,57 @@ export function HomeFx() {
       }
     }
 
+    // Zásobník jisker: prvky se vytvoří jednou a recyklují, animuje je Web Animations API
+    // (jen transform a opacity, běží na kompozitoru). Žádné vytváření prvků ani čtení rozložení za pohybu.
+    const pool: HTMLSpanElement[] = [];
+    const busy = new Set<HTMLSpanElement>();
+    function sparkEl(): HTMLSpanElement | null {
+      const free = pool.find((el) => !busy.has(el));
+      if (free) return free;
+      if (pool.length >= MAX_SPARKS) return null;
+      const el = document.createElement("span");
+      el.setAttribute("aria-hidden", "true");
+      el.style.cssText = "position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:var(--s);height:var(--s);background:var(--c);opacity:0;will-change:transform,opacity;";
+      document.body.appendChild(el);
+      pool.push(el);
+      return el;
+    }
+
     function spark(x: number, y: number, dx: number, dy: number) {
-      if (sparks >= MAX_SPARKS) return;
-      sparks++;
-      const s = document.createElement("span");
-      s.className = "fx-spark";
-      s.setAttribute("aria-hidden", "true");
-      s.style.left = `${x}px`;
-      s.style.top = `${y}px`;
+      if (busy.size >= MAX_SPARKS) return;
+      const s = sparkEl();
+      if (!s) return;
+      busy.add(s);
+      const size = Math.random() < 0.3 ? 4 : 3;
+      const shape = SPARK_SHAPES[Math.floor(Math.random() * SPARK_SHAPES.length)];
       s.style.setProperty("--c", SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)]);
-      // jiskra odletí proti směru pohybu a pak spadne
+      s.style.setProperty("--s", `${size}px`);
+      s.style.boxShadow = shape;
+      // jiskra odletí proti směru pohybu, vyskočí a gravitací spadne; souřadnice na celé pixely, ať je ostrá
       const len = Math.hypot(dx, dy) || 1;
-      s.style.setProperty("--dx", `${(-dx / len) * (10 + Math.random() * 14) + (Math.random() - 0.5) * 16}px`);
-      s.style.setProperty("--fall", `${26 + Math.random() * 24}px`);
-      s.style.setProperty("--s", `${Math.random() < 0.3 ? 8 : 4}px`);
-      document.body.appendChild(s);
-      const done = () => {
-        if (!s.isConnected) return;
-        s.remove();
-        sparks--;
-      };
-      s.addEventListener("animationend", done, { once: true });
-      window.setTimeout(done, 1100);
+      const x0 = Math.round(x - size / 2);
+      const y0 = Math.round(y - size / 2);
+      const ox = Math.round((-dx / len) * (10 + Math.random() * 14) + (Math.random() - 0.5) * 16);
+      const up = 10 + Math.random() * 12;
+      const fall = 26 + Math.random() * 24;
+      const anim = s.animate(
+        [
+          { transform: `translate(${x0}px, ${y0}px) scale(1.5)`, opacity: 1 },
+          { transform: `translate(${Math.round(x0 + ox * 0.45)}px, ${Math.round(y0 - up)}px) scale(1)`, opacity: 1, offset: 0.3 },
+          { transform: `translate(${x0 + ox}px, ${Math.round(y0 + fall)}px) scale(0.5)`, opacity: 0 },
+        ],
+        { duration: 760 + Math.random() * 220, easing: "cubic-bezier(0.33, 1, 0.68, 1)", fill: "forwards" },
+      );
+      const done = () => busy.delete(s);
+      anim.onfinish = done;
+      anim.oncancel = done;
     }
 
     function frame(now: number) {
       raf = 0;
       const dt = Math.min(48, now - last);
       last = now;
-      if (motionOff()) return;
+      if (motionOff() || document.hidden) return;
       let moving = false;
 
       // 3D náklon: aktivní karta se natáčí ke kurzoru, opuštěné se pružně vrací
@@ -104,7 +147,7 @@ export function HomeFx() {
       for (const it of tilts.values()) {
         const hot = it.el === t;
         if (hot) {
-          const r = it.el.getBoundingClientRect();
+          const r = rectOf(it.el);
           const u = (mx - r.left) / r.width;
           const v = (my - r.top) / r.height;
           it.ry.to = (u - 0.5) * 2 * MAX_TILT;
@@ -141,7 +184,7 @@ export function HomeFx() {
       for (const it of mags.values()) {
         const hot = it.el === m;
         if (hot) {
-          const r = it.el.getBoundingClientRect();
+          const r = rectOf(it.el);
           it.x.to = (mx - (r.left + r.width / 2)) * 0.2;
           it.y.to = (my - (r.top + r.height / 2)) * 0.28;
         } else {
@@ -163,7 +206,7 @@ export function HomeFx() {
 
       // paralaxa karet v hero
       if (hero && heroCards.length) {
-        const hr = hero.getBoundingClientRect();
+        const hr = rectOf(hero);
         if (hr.bottom > 0 && hr.top < window.innerHeight) {
           const a = step(px, 0.08, dt);
           const b = step(py, 0.08, dt);
@@ -206,10 +249,14 @@ export function HomeFx() {
     }
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
+    window.addEventListener("scroll", invalidate, { passive: true, capture: true });
+    window.addEventListener("resize", invalidate, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", invalidate, { capture: true });
+      window.removeEventListener("resize", invalidate);
       for (const it of tilts.values()) {
         it.el.style.removeProperty("--rx");
         it.el.style.removeProperty("--ry");
@@ -221,7 +268,10 @@ export function HomeFx() {
         it.el.classList.remove("fx-mag-on");
       }
       heroCards.forEach((c) => c.style.removeProperty("translate"));
-      document.querySelectorAll(".fx-spark").forEach((s) => s.remove());
+      for (const el of pool) {
+        el.getAnimations().forEach((a) => a.cancel());
+        el.remove();
+      }
     };
   }, [reduced]);
 

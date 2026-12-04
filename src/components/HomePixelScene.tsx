@@ -121,27 +121,33 @@ export function PixelSky({ seed, moon = false, clouds = true, className = "", ch
     });
   const a = tile(397, 263, 16);
   const b = tile(263, 331, 10);
-  const idA = `hps-a-${seed}`;
-  const idB = `hps-b-${seed}`;
   const cl = clouds ? Array.from({ length: 3 }, (_, i) => ({ top: 6 + r() * 40, left: (i * 37 + r() * 20) % 100, scale: 4 + Math.floor(r() * 3), delay: -r() * 160 })) : [];
+  // Blikající hvězdy jsou ve vlastních vrstvách a bliká celá vrstva (jen opacity, skládá to GPU).
+  // Dřív se animovaly obdélníky uvnitř <pattern>, což nutilo prohlížeč překreslit celou oblohu v každém snímku.
+  const layer = (group: number) => {
+    const id = `hps-a-${seed}-${group}`;
+    return (
+      <svg key={group} className={`hps-star-layer${group ? ` hps-tw hps-tw-${group}` : ""}`} width="100%" height="100%" shapeRendering="crispEdges">
+        <defs>
+          <pattern id={id} width="397" height="263" patternUnits="userSpaceOnUse">
+            {a.map((s, i) => (s.blink === group ? <PixelStar key={i} x={s.x} y={s.y} big={s.s > 3} color={s.c} /> : null))}
+          </pattern>
+          {group === 0 && (
+            <pattern id={`hps-b-${seed}`} width="263" height="331" patternUnits="userSpaceOnUse">
+              {b.map((s, i) => (
+                <rect key={i} x={s.x} y={s.y} width={3} height={3} fill={s.c} opacity={0.6} />
+              ))}
+            </pattern>
+          )}
+        </defs>
+        {group === 0 && <rect width="100%" height="100%" fill={`url(#hps-b-${seed})`} />}
+        <rect width="100%" height="100%" fill={`url(#${id})`} />
+      </svg>
+    );
+  };
   return (
     <div aria-hidden className={`hps-sky ${className}`}>
-      <svg className="hps-stars" width="100%" height="100%" shapeRendering="crispEdges">
-        <defs>
-          <pattern id={idA} width="397" height="263" patternUnits="userSpaceOnUse">
-            {a.map((s, i) => (
-              <rect key={i} x={s.x} y={s.y} width={s.s} height={s.s} fill={s.c} className={`hps-star hps-star-${s.blink}`} />
-            ))}
-          </pattern>
-          <pattern id={idB} width="263" height="331" patternUnits="userSpaceOnUse">
-            {b.map((s, i) => (
-              <rect key={i} x={s.x} y={s.y} width={3} height={3} fill={s.c} opacity={0.6} />
-            ))}
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${idB})`} />
-        <rect width="100%" height="100%" fill={`url(#${idA})`} />
-      </svg>
+      <div className="hps-stars">{[0, 1, 2].map(layer)}</div>
       {moon && (
         <svg className={`hps-moon hps-moon-${moon}`} viewBox={moon === "moon" ? "0 0 8 8" : "0 0 12 8"} shapeRendering="crispEdges">
           <Sprite rows={moon === "moon" ? MOON : PLANET} pal={moon === "moon" ? P_MOON : P_PLANET} x={0} y={0} />
@@ -153,13 +159,29 @@ export function PixelSky({ seed, moon = false, clouds = true, className = "", ch
           className="hps-cloud"
           viewBox="0 0 11 4"
           shapeRendering="crispEdges"
-          style={{ top: `${c.top}%`, left: `${c.left}%`, width: 11 * c.scale, height: 4 * c.scale, animationDelay: `${c.delay}s` }}
+          // větší mrak je blíž: pluje rychleji a je výraznější (jednoduchá paralaxa hloubky)
+          style={{ top: `${c.top}%`, left: `${c.left}%`, width: 11 * c.scale, height: 4 * c.scale, animationDelay: `${c.delay}s`, animationDuration: `${260 - c.scale * 24}s`, opacity: 0.45 + c.scale * 0.05 }}
         >
           <Sprite rows={CLOUD} pal={P_CLOUD} x={0} y={0} />
         </svg>
       ))}
       {children}
     </div>
+  );
+}
+
+// Hvězda na mřížce 3 px: malá je jeden čtvereček, velká je pixelový křížek s krémovým jádrem a slabšími rameny.
+function PixelStar({ x, y, big, color }: { x: number; y: number; big: boolean; color: string }) {
+  if (!big) return <rect x={x} y={y} width={3} height={3} fill={color} />;
+  return (
+    <g fill={color}>
+      <rect x={x} y={y - 3} width={3} height={3} opacity={0.55} />
+      <rect x={x - 3} y={y} width={9} height={3} opacity={0.55} />
+      <rect x={x} y={y + 3} width={3} height={3} opacity={0.55} />
+      <rect x={x} y={y} width={3} height={3} fill="#fff8e6" />
+      <rect x={x} y={y - 6} width={3} height={3} opacity={0.2} />
+      <rect x={x} y={y + 6} width={3} height={3} opacity={0.2} />
+    </g>
   );
 }
 

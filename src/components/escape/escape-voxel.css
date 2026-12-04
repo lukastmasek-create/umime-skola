@@ -155,11 +155,49 @@
   animation: escape-voxel-door-light 1450ms ease-out both;
 }
 
+/* Cubes pop out fast with a small overshoot, hang for a beat at the top of their arc, then tumble
+   down under gravity and fade. Only transform and opacity animate (compositor-only). */
 @keyframes escape-cube-fly {
-  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.25); }
-  14% { opacity: 1; }
-  58% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--cube-x), var(--cube-y)) rotate(var(--cube-turn)) scale(.55); }
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.25); animation-timing-function: cubic-bezier(.12, .7, .3, 1); }
+  10% { opacity: 1; transform: translate(calc(var(--cube-x) * .32), calc(var(--cube-y) * .32)) rotate(calc(var(--cube-turn) * .15)) scale(1.2); }
+  46% { opacity: 1; transform: translate(calc(var(--cube-x) * .86), calc(var(--cube-y) * .86 - 1.6cqw)) rotate(calc(var(--cube-turn) * .55)) scale(1); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  100% { opacity: 0; transform: translate(var(--cube-x), calc(var(--cube-y) + 5cqw)) rotate(var(--cube-turn)) scale(.5); }
+}
+/* A short pixel shock ring and a bright core flash at the burst origin. */
+.escape-cube-burst::before,
+.escape-cube-burst::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.escape-cube-burst::before {
+  width: 12cqw;
+  aspect-ratio: 1;
+  margin: -6cqw 0 0 -6cqw;
+  border: 3px solid #fff3bd;
+  box-shadow: 0 0 0 2px #ffc93366, inset 0 0 0 2px #ffc93366;
+  animation: escape-burst-ring 460ms cubic-bezier(.2, .8, .3, 1) both;
+}
+.escape-cube-burst::after {
+  width: 4cqw;
+  aspect-ratio: 1;
+  margin: -2cqw 0 0 -2cqw;
+  background: radial-gradient(circle, #fffbe8 0 30%, #ffd26099 45%, transparent 70%);
+  animation: escape-burst-flash 320ms ease-out both;
+}
+.escape-cube-burst[data-exit="true"]::before { width: 26cqw; margin: -13cqw 0 0 -13cqw; animation-duration: 760ms; }
+.escape-cube-burst[data-exit="true"]::after { width: 9cqw; margin: -4.5cqw 0 0 -4.5cqw; animation-duration: 560ms; }
+@keyframes escape-burst-ring {
+  0% { opacity: .95; transform: scale(.15); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes escape-burst-flash {
+  0% { opacity: 0; transform: scale(.4); }
+  30% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(.8); }
 }
 
 @keyframes escape-voxel-door-light {
