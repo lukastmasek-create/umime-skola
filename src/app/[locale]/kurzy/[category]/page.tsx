@@ -29,7 +29,16 @@ import { tr8 } from "@/i18n/config";
 // Přehled bez vybraného předmětu ukazuje z každého předmětu jen pár kurzů a odkaz na celý seznam,
 // jinak by stránka měla stovky karet (na mobilu přes 100 000 px).
 const PREVIEW_PER_SUBJECT = 6;
-const SHOW_ALL = tr8("Zobrazit vše", "Show all", "Alle anzeigen", "Показать все", "Показати все", "すべて表示", "Ver todo", "Tout afficher");
+const ALL_SUBJECT_COURSES = tr8(
+  "Všechny kurzy: {subject}",
+  "All courses: {subject}",
+  "Alle Kurse: {subject}",
+  "Все курсы: {subject}",
+  "Усі курси: {subject}",
+  "全コース：{subject}",
+  "Todos los cursos: {subject}",
+  "Tous les cours : {subject}",
+);
 
 const CLEAR_FILTERS = tr8("Zrušit filtry", "Clear filters", "Filter zurücksetzen", "Сбросить фильтры", "Скинути фільтри", "絞り込みを解除", "Quitar filtros", "Effacer les filtres");
 
@@ -295,9 +304,12 @@ export default async function CategoryPage({
                   <Link
                     prefetch={false}
                     href={filterHref(subject.slug, selectedGrade)}
-                    className="catalog-more btn-bouncy mt-5 inline-flex min-h-11 items-center rounded-full bg-[var(--brand-fill)] px-5 py-2 text-sm font-semibold text-white"
+                    className="catalog-more btn-bouncy mt-5 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-[var(--brand-fill)] px-5 py-2 text-sm font-semibold text-white"
                   >
-                    {SHOW_ALL[locale as Locale]} ({totals.get(subjectKey)}) →
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      {ALL_SUBJECT_COURSES[locale].replace("{subject}", subjectText.labels[subject.value])} ({totals.get(subjectKey)})
+                    </span>
+                    <span aria-hidden="true" className="shrink-0">→</span>
                   </Link>
                 )}
               </section>
