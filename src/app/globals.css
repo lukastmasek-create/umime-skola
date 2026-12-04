@@ -3049,8 +3049,27 @@ a:hover .eco-ico,
     background-position: -130% 0;
   }
 }
-.medal-celebrate {
+dialog.medal-celebrate {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: inherit;
+  background: transparent;
   animation: medal-fade 0.25s ease-out both;
+}
+.medal-celebrate::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+:root[data-motion="off"] dialog.medal-celebrate,
+:root[data-motion="off"] .medal-celebrate :is(.medal-pop, .confetti i) {
+  animation: none;
 }
 @keyframes medal-fade {
   from {
@@ -3106,6 +3125,7 @@ a:hover .eco-ico,
 @media (prefers-reduced-motion: reduce) {
   .medal-gold::after,
   .medal-shine,
+  dialog.medal-celebrate,
   .confetti i,
   .medal-pop {
     animation: none;
