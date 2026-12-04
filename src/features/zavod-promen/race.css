@@ -786,19 +786,28 @@
 
 /* Výsledky */
 .zp-results {
-  place-content: stretch;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(620px, calc(100% - 1rem));
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0;
   overflow-y: auto;
-  background: rgba(22, 19, 43, 0.55);
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 14px;
+  background: var(--zp-panel);
+  color: var(--zp-cream);
 }
 
+.zp-results::backdrop { background: rgba(22, 19, 43, 0.55); }
+
 .zp-result-card {
-  width: min(620px, 100%);
-  margin: auto;
-  padding: 1.2rem 1.3rem 1.4rem;
+  padding: clamp(.85rem, 3vw, 1.3rem);
   background: var(--zp-panel);
   border: 3px solid var(--zp-edge);
   border-radius: 14px;
-  box-shadow: 0 6px 0 #0c0a1c;
   text-align: left;
 }
 
