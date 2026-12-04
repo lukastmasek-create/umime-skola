@@ -100,10 +100,10 @@ def material_style(material):
     )
 
 
-def scene_geometry():
+def scene_geometry(objects=None):
     graph = bpy.context.evaluated_depsgraph_get()
     vertices, triangles, styles = [], [], []
-    for obj in bpy.context.scene.objects:
+    for obj in bpy.context.scene.objects if objects is None else objects:
         if obj.type not in {"MESH", "FONT", "CURVE"}:
             continue
         model = obj.evaluated_get(graph)
@@ -125,14 +125,14 @@ def scene_geometry():
     return BVHTree.FromPolygons(vertices, triangles, all_triangles=True), styles, vertices
 
 
-def voxelize(step):
-    tree, styles, vertices = scene_geometry()
+def voxelize(step, directions=((1, 1), (2, -1), (0, 1)), objects=None, include_occluded=False):
+    tree, styles, vertices = scene_geometry(objects)
     limits = [
         (math.floor(min(v[i] for v in vertices) / step) - 1, math.ceil(max(v[i] for v in vertices) / step) + 1)
         for i in range(3)
     ]
     cells = {}
-    for axis, direction in ((1, 1), (2, -1), (0, 1)):
+    for axis, direction in directions:
         a, b = [i for i in range(3) if i != axis]
         ray = [0, 0, 0]
         ray[axis] = direction
@@ -142,15 +142,20 @@ def voxelize(step):
             for v in range(*limits[b]):
                 origin = [0.0, 0.0, 0.0]
                 origin[a], origin[b], origin[axis] = (u + 0.5) * step, (v + 0.5) * step, start
-                hit, normal, index, _ = tree.ray_cast(Vector(origin), ray)
-                if hit is None:
-                    continue
-                # Move inward so a plane exactly on a grid boundary occupies its own block.
-                key = tuple(math.floor(n / step) for n in hit - normal * 0.00004)
-                style = styles[index]
-                rank = (style[2] in {"wall", "floor"}, axis != 1)
-                if key not in cells or rank < cells[key][1]:
-                    cells[key] = (style, rank)
+                origin = Vector(origin)
+                while True:
+                    hit, normal, index, _ = tree.ray_cast(origin, ray)
+                    if hit is None:
+                        break
+                    # A boundary plane occupies the voxel on its solid side.
+                    key = tuple(math.floor(n / step) for n in hit - normal * 0.00004)
+                    style = styles[index]
+                    rank = (style[2] in {"wall", "floor"}, axis != 1)
+                    if key not in cells or rank < cells[key][1]:
+                        cells[key] = (style, rank)
+                    if not include_occluded:
+                        break
+                    origin = hit + ray * max(step * .004, .0001)
     return cells
 
 

@@ -18,6 +18,9 @@ import sys
 
 import bpy
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from voxel_sprite import render_voxel_sprite
+
 ARGS = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
 OUT = ARGS[0] if ARGS else "farm_out"
 GROUP = ARGS[1] if len(ARGS) > 1 else None
@@ -152,8 +155,7 @@ def catcher(size=8, z=0.0):
 
 def render(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    bpy.context.scene.render.filepath = path
-    bpy.ops.render.render(write_still=True)
+    render_voxel_sprite(bpy.context.scene, path)
     print("OK", path, flush=True)
 
 

@@ -12,6 +12,10 @@ The expandable “Porovnat tarify” in `PaymentDemo.tsx` uses scoped `.ps-compa
 
 User-approved visual direction, 2026-11-30: keep the generated 16-bit medieval pixel scenes, but integrate their cards with the overall website: navy panels, cream Onest labels, yellow/coral/blue/mint accents, compact spacing and raised accent-colored actions. No tape. The previous standalone parchment-and-wood treatment was replaced at the user's request.
 
+## Voxel artwork (2026-12-04)
+
+Use a dense cube grid for original 3D art. Keep small face details, visible stepped edges, matte face shading and clear silhouettes at thumbnail size. Use stronger top lighting and darker side faces to show depth. Existing item IDs, material and node names, attachment points, sprite footprints and animation clips are asset contracts. The regeneration commands and rollout status are in `docs/VOXEL_ART.md`.
+
 ## Established visual system
 
 The site combines a dark navy arcade/forest world with warm illustrated stationery. Pixel details belong in navigation, scenery, HUDs and small accents; promotional cards can use rounded, hand-cut paper shapes. Avoid treating every surface as a neon game cartridge.

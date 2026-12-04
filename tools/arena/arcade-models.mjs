@@ -1,5 +1,6 @@
-// Low-poly geometry shared by the GLB exports and the arcade sprite sheets.
+// Geometry shared by the voxel GLB exports and arcade sprite sheets.
 import * as T from "three";
+import { voxelSurface } from "../voxel/surface.mjs";
 
 const ink = "#22223b", cream = "#fff0bd", steel = "#93b6d3";
 const glow = "#ecfdff", green = "#53ca8d", mint = "#a8eb8e", emerald = "#248876";
@@ -154,26 +155,35 @@ function space(name, frame = "") {
 function pacman(name, frame = "") {
   const g = model(name);
   if (name === "pac") {
-    const angle = { zavrena: .07, pootevrena: .37, otevrena: .66 }[frame] ?? .53;
-    const points = [[0,0]];
-    for (let i = 0; i <= 13; i++) {
-      const a = angle + i * (2 * Math.PI - 2 * angle) / 13;
-      points.push([Math.cos(a) * .63, Math.sin(a) * .63]);
-    }
-    poly(g, points, .42, gold);
-    facet(g, "#ffe598", -.24, .3, .23, .23, .10, .025).rotation.z = .65;
-    disc(g, ink, .09, .31, .23, .07, .03);
+    const opening = { zavrena: .07, pootevrena: .21, otevrena: .34 }[frame] ?? .22;
+    tile(g, .72, 1.17, .44, "#ad580d", -.22);
+    tile(g, .65, .94, .08, "#ffb43d", -.23, 0, .23);
+    tile(g, .75, .24, .45, gold, .15, .26 + opening);
+    tile(g, .75, .23, .45, "#eb8a29", .15, -.26 - opening);
+    tile(g, .23, .15, .16, "#63778c", .39, .25 + opening, .24);
+    tile(g, .23, .15, .16, "#63778c", .39, -.25 - opening, .24);
+    tile(g, .28, .34, .10, ink, -.28, .20, .29);
+    tile(g, .12, .17, .07, glow, -.23, .22, .35);
+    for (const y of [-.39, .40]) tile(g, .13, .18, .10, cream, -.49, y, .26);
+    tile(g, .10, .20, .16, cobalt, -.50, .58);
     return g;
   }
   if (frame !== "jen_oci") {
     const tint = frame === "vystraseny_blik" ? "#f8e5ef" : ghostColors[name.slice(5)];
     const bob = frame.endsWith("2") ? -.08 : .02;
-    poly(g, [[-.61,-.62],[-.61,.19],[-.43,.47],[-.22,.63],[.22,.63],[.48,.45],[.61,.18],[.61,-.62],[.41,-.39+bob],[.20,-.61],[0,-.42-bob],[-.20,-.61],[-.41,-.39+bob]], .48, tint);
-    facet(g, frame === "vystraseny_blik" ? cobalt : tint, -.35, .31, .245, .15, .12, .022);
+    tile(g, 1.13, .85, .43, tint, 0, .03);
+    tile(g, .82, .30, .36, tint, .04, .51);
+    tile(g, .25, .18, .25, cream, -.15, .70);
+    tile(g, .72, .40, .12, "#424467", 0, .11, .26);
+    for (const side of [-1, 1]) {
+      tile(g, .20, .33, .28, tint, side * .43, -.45 + bob * side);
+      tile(g, .21, .24, .26, tint, side * .60, -.14);
+    }
+    tile(g, .24, .11, .10, frame === "vystraseny_blik" ? cobalt : glow, 0, -.24, .28);
   }
   for (const x of [-.22,.22]) {
-    disc(g, cream, x, .12, .26, .172, .12);
-    disc(g, ink, x + .04, .079, .34, .075, .04);
+    tile(g, .24, .23, .10, cream, x, .12, .33);
+    tile(g, .084, .115, .055, ink, x + .04, .079, .39);
   }
   return g;
 }
@@ -261,9 +271,11 @@ function arcadeProp(game, name, frame = "") {
     facet(g, "#d9a49c", 0, .23, .39, .27, .16, .145, 1);
     facet(g, "#4e2e49", 0, .29, .51, .14, .09, .064);
   } else if (name === "hrac") {
-    tile(g, .62, .69, .36, cobalt, 0, -.24);
-    tile(g, .55, .5, .44, "#eeb195", 0, .31);
-    tile(g, .72, .16, .52, coral, 0, .59);
+    tile(g, .62, .69, .36, "#258973", 0, -.24);
+    tile(g, .55, .5, .44, "#bc7b69", 0, .31);
+    tile(g, .67, .24, .52, "#f2ae3c", 0, .60);
+    tile(g, .34, .18, .06, "#c8feea", 0, .35, .24);
+    tile(g, .26, .26, .09, "#4fbca0", .09, -.20, .22);
     for (const side of [-1,1]) {
       tile(g, .25, .33, .30, steel, side * .18, -.69);
       tile(g, .18, .36, .25, cream, side * .43, -.19);
@@ -284,7 +296,7 @@ function arcadeProp(game, name, frame = "") {
   return g;
 }
 
-export function makeModel(game, name, frame = "") {
+function shapeModel(game, name, frame) {
   if (game === "space") return space(name, frame);
   if (game === "pacman") return pacman(name, frame);
   if (game === "snake") return snake(name);
@@ -293,4 +305,35 @@ export function makeModel(game, name, frame = "") {
     return fruit(name, { jablko: coral, meloun: green, ananas: gold, kiwi: "#b08b62", pomeranc: "#fca04d" }[name], frame === "pulky");
   }
   return arcadeProp(game, name, frame);
+}
+
+
+export function makeModel(game, name, frame = "") {
+  const shape = shapeModel(game, name, frame);
+  shape.updateMatrixWorld(true);
+  const extent = new T.Box3().setFromObject(shape).getSize(new T.Vector3());
+  const spacing = Math.max(extent.x, extent.y, extent.z) / 42;
+  const result = model(name);
+  shape.traverse((part) => {
+    if (!part.isMesh) return;
+    const source = part.geometry.getAttribute("position");
+    const point = new T.Vector3();
+    const positions = new Float32Array(source.count * 3);
+    for (let i = 0; i < source.count; i++) {
+      point.fromBufferAttribute(source, i).applyMatrix4(part.matrixWorld).toArray(positions, i * 3);
+    }
+    const voxel = voxelSurface(positions, part.geometry.index?.array, spacing);
+    if (!voxel) return;
+    const geometry = new T.BufferGeometry();
+    geometry.setAttribute("position", new T.Float32BufferAttribute(voxel.attributes.POSITION, 3));
+    geometry.setAttribute("normal", new T.Float32BufferAttribute(voxel.attributes.NORMAL, 3));
+    geometry.setAttribute("color", new T.Float32BufferAttribute(voxel.attributes.COLOR_0, 3));
+    geometry.setIndex(voxel.indices);
+    const material = part.material;
+    material.vertexColors = true;
+    const block = new T.Mesh(geometry, material);
+    result.add(block);
+    part.geometry.dispose();
+  });
+  return result;
 }

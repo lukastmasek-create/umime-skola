@@ -28,7 +28,7 @@ function renderSprite(object, width, height, bounds) {
 
   object.traverse((mesh) => {
     if (!mesh.isMesh) return;
-    const { index, attributes: { position, normal } } = mesh.geometry;
+    const { index, attributes: { position, normal, color: tint } } = mesh.geometry;
     const normalMatrix = new Matrix3().getNormalMatrix(mesh.matrixWorld);
     const color = mesh.material.color;
     const count = index?.count ?? position.count;
@@ -49,7 +49,7 @@ function renderSprite(object, width, height, bounds) {
         minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
       }
       const intensity = .48 + .62 * Math.max(0, surfaceNormal.normalize().dot(light));
-      const fill = color.clone().multiplyScalar(intensity);
+      const fill = color.clone().multiplyScalar(intensity * (tint?.getX(index ? index.getX(i) : i) ?? 1));
       if (intensity > .87) fill.lerp(new Color("#fff0d9"), (intensity - .87) * .24);
       triangles.push({ vertices, depth: a.z + b.z + c.z, fill: `#${fill.getHexString()}` });
     }
