@@ -1,5 +1,6 @@
 "use client";
 
+import { prefersReducedMotion } from "@/lib/motion";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -17,7 +18,6 @@ import {
   type AvatarCustom,
   type AvatarParts,
 } from "@/lib/avatar-custom";
-import { prefersReducedMotion } from "@/lib/motion";
 import { captureVoxelPose, startVoxelMorph, type VoxelMorph, type VoxelPose } from "./voxel-morph";
 import { createVoxelForm, type VoxelFormObject } from "./voxel-form";
 import type { AvatarForm } from "@/lib/voxel-forms";
@@ -234,7 +234,8 @@ export default function Avatar3D({
     resizeObserver.observe(el);
     resize();
 
-    const reduceMotion = prefersReducedMotion();
+    const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionOff = () => prefersReducedMotion(systemMotion);
     const clock = new THREE.Clock();
     let mixer: THREE.AnimationMixer | null = null;
     let model: THREE.Object3D | null = null;
@@ -259,7 +260,7 @@ export default function Avatar3D({
       const list = formSpec.current;
       const idle = { on: shape !== null, back: shape !== null && list !== null && list !== undefined && shapeIndex >= list.length - 1 };
       if (!model || !list?.length) return idle;
-      const still = prefersReducedMotion();
+      const still = motionOff();
       if (morph) {
         morph.finish();
         morph = null;
@@ -480,7 +481,7 @@ export default function Avatar3D({
         const clip = (name: string) => gltf.animations.find((c) => c.name === name);
         const idleClip = clip("klid");
         const idle = idleClip ? mixer.clipAction(idleClip) : null;
-        if (idle && !reduceMotion) idle.play();
+        idle?.play();
         const actions = new Map<string, THREE.AnimationAction>();
         for (const c of gltf.animations) {
           if (c.name === "klid") continue;
@@ -497,7 +498,7 @@ export default function Avatar3D({
         clipBusy = () => once !== null;
         playClip = (name, force = false) => {
           const act = actions.get(name);
-          if (!act || reduceMotion) return false;
+          if (!act || motionOff()) return false;
           if (once) {
             // Další kliknutí přeruší běžící klip (zkrátka plynule: jeho váha se jen přepne na nový).
             if (!force) return false;
@@ -548,7 +549,7 @@ export default function Avatar3D({
         };
         // Kliknutí: klip z modelu (radost, salto, tanec…) a k tomu pohyb celé postavy, každé kliknutí jiné.
         playJoy = () => {
-          if (reduceMotion) return;
+          if (motionOff()) return;
           // Náhodná reakce, nikdy stejná dvakrát po sobě. Model nemusí mít všechny klipy (starší modely mají jen
           // klid a radost), takže chybějící klip nahradí pohyb celé postavy, pokud k němu existuje.
           const choices = CLICK_REACTIONS.map((r, i) => [r, i] as const).filter(([[name, g], i]) => i !== reaction && (actions.has(name) || g));
@@ -623,10 +624,11 @@ export default function Avatar3D({
     // Mimo obrazovku se nevykresluje (šetří baterii na telefonech).
     const tick = () => {
       const dt = Math.min(clock.getDelta(), 0.1);
-      updateClip(dt);
-      mixer?.update(dt);
+      const still = motionOff();
       resetMotion(motion);
-      if (!reduceMotion) {
+      if (!still) {
+        updateClip(dt);
+        mixer?.update(dt);
         if (gesture) {
           gesture.t += dt;
           gesture.g.run(Math.min(1, gesture.t / gesture.g.duration), motion);
@@ -676,7 +678,7 @@ export default function Avatar3D({
         for (const e of eyes) e.o.scale.y = e.sy * (1 - 0.88 * blink);
       }
       // vyhlazení: každý kanál doběhne za cílovou hodnotou (exponenciálně), gesta na sebe navazují
-      const a = 1 - Math.exp(-dt * 20);
+      const a = still ? 1 : 1 - Math.exp(-dt * 20);
       shown.y += (motion.y - shown.y) * a;
       shown.rotX = angleTo(shown.rotX, motion.rotX, a);
       shown.rotY = angleTo(shown.rotY, motion.rotY, a);
@@ -686,8 +688,8 @@ export default function Avatar3D({
       pivot.position.y = PIVOT_Y + shown.y;
       pivot.rotation.set(shown.rotX, shown.rotY, shown.rotZ);
       pivot.scale.set(shown.sx, shown.sy, shown.sx);
-      if (shape && !reduceMotion) shape.animate((shapeTime += dt), dt);
-      if (morph && (prefersReducedMotion() || !morph.update(dt))) {
+      if (shape && !still) shape.animate((shapeTime += dt), dt);
+      if (morph && (still || !morph.update(dt))) {
         morph.finish();
         morph = null;
       }
