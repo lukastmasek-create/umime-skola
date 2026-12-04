@@ -163,6 +163,17 @@ export function getAvatarForms(id: string | null | undefined): AvatarForm[] | nu
   return (id && AVATAR_FORMS[id]) || null;
 }
 
+/** Stabilní klíč tvaru včetně voleb (uši, ocas, strašidelná verze) pro mezipaměť sestavených modelů. */
+export function formKey(form: AvatarForm): string {
+  const o = form.options ?? {};
+  return `${form.kind}:${o.ears ? "e" : ""}${o.tail ? "t" : ""}${o.haunted ? "h" : ""}`;
+}
+
+/** Stabilní klíč postavičky z kostek podle vlastností SVG avatara. */
+export function figureKey(t: FigureTraits): string {
+  return `figure:${t.id ?? ""}|${t.bg}|${t.skin}|${t.head}|${t.ears}|${t.eyes}|${t.mouth}`;
+}
+
 /** Natočení tvaru kolem svislé osy, aby byl vidět ze tří čtvrtin. */
 export const FORM_YAW: Record<FormKind, number> = {
   car: -0.55, plane: -0.55, rocket: 0.4, ufo: 0.3, ship: -0.55, submarine: -0.55, tower: 0.35, castle: 0.35, house: 0.45,
@@ -198,6 +209,16 @@ const hash3 = (a: number, b: number, c: number) => {
   return h - Math.floor(h);
 };
 const mod = (a: number, n: number) => ((a % n) + n) % n;
+/**
+ * Klíč buňky mřížky: celočíselné souřadnice se sbalí do jednoho čísla (rychlejší Map než řetězce),
+ * neceločíselné zůstanou jako řetězec, aby se nic nesloučilo.
+ */
+const cellKey = (x: number, y: number, z: number): number | string =>
+  Number.isInteger(x) && Number.isInteger(y) && Number.isInteger(z) && Math.abs(x) < 512 && Math.abs(y) < 512 && Math.abs(z) < 512
+    ? ((x + 512) * 1024 + (y + 512)) * 1024 + (z + 512)
+    : `${x},${y},${z}`;
+/** Jak moc se smí odstín sousedních kostiček lišit podle materiálu (lak je hladký, kámen a listí neklidné). */
+const JITTER: Partial<Record<Mat, number>> = { paint: .035, glass: .03, clear: .02, metal: .05, tire: .04, water: .06 };
 
 /** Odstín pro jednu jemnou kostičku podle materiálu: spáry prken a cihel, listí, běhoun, odlesky. */
 function pattern(m: Mat | undefined, X: number, Y: number, Z: number, flat: boolean, cx: number, cy: number, cz: number): number {
@@ -215,21 +236,32 @@ function pattern(m: Mat | undefined, X: number, Y: number, Z: number, flat: bool
     case "leaf": return .82 + hash3(Math.floor(X / 3), Math.floor(Y / 3), Math.floor(Z / 3)) * .32;
     case "snow": return hash3(X, Y, Z) > .93 ? 1.14 : 1.02;
     case "tire": return (X + Y) & 1 ? .76 : 1;
-    case "metal": return Y & 1 ? .94 : 1.05;
+    case "metal":
+      // Kartáčovaný kov s nýty na plochách: světlý bod na křížení spár, spára o odstín tmavší.
+      if (flat && mod(X, 4) === 1 && mod(Z, 4) === 1) return 1.22;
+      if (!flat && mod(Y, 4) === 0 && mod(X + Z, 4) === 2) return 1.2;
+      return Y & 1 ? .93 : 1.05;
     case "glass": {
       const d = mod(X + Y + Z, 7);
       return d === 0 ? 1.45 : d === 1 ? 1.2 : .9;
     }
-    case "water": return .88 + hash3(X, Y, Z) * .22;
-    case "paint": return 1.01;
+    case "water": {
+      // Pěna a odlesky na hladině, hloubka po stranách.
+      const h = hash3(X, Y, Z);
+      if (flat) return h > .9 ? 1.32 : .92 + h * .18;
+      return .8 + h * .16;
+    }
+    case "paint": return flat ? 1.04 : 1;
     default: return 1;
   }
 }
 
+const SIDES: readonly Vec3[] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+
 type Surface = (x: number, y: number, z: number, c: Paint, p: string) => Paint | undefined | void;
 
 class Grid {
-  cells = new Map<string, FormCell>();
+  cells = new Map<number | string, FormCell>();
   parts: Record<string, PartSpec> = {};
   emitters: EmitterSpec[] = [];
   lights: LightSpec[] = [];
@@ -241,10 +273,10 @@ class Grid {
   private material: Mat | null = null;
   private wheels = 0;
   set(x: number, y: number, z: number, c: Paint) {
-    this.cells.set(`${x},${y},${z}`, { x, y, z, c, p: this.current, m: MAT_OF[c] ?? this.material ?? undefined });
+    this.cells.set(cellKey(x, y, z), { x, y, z, c, p: this.current, m: MAT_OF[c] ?? this.material ?? undefined });
   }
   has(x: number, y: number, z: number) {
-    return this.cells.has(`${x},${y},${z}`);
+    return this.cells.has(cellKey(x, y, z));
   }
   part(name: string, spec: PartSpec, draw: () => void) {
     const previous = this.current;
@@ -372,14 +404,14 @@ class Grid {
    * Model je vycentrovaný v x a z se spodkem na y = 0; stejně se posunou osy částí, zdroje částic a světla.
    */
   model(): FormModel {
-    const key = (x: number, y: number, z: number) => `${x},${y},${z}`;
+    const key = cellKey;
     const solid = (x: number, y: number, z: number) => this.cells.has(key(x, y, z));
     const same = (x: number, y: number, z: number, p: string) => this.cells.get(key(x, y, z))?.p === p;
-    const out = new Map<string, FormCell>();
+    const out = new Map<number | string, FormCell>();
     for (const v of this.cells.values()) {
       const { x, y, z, p } = v;
       let neighbours = 0;
-      for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) if (same(x + a, y + b, z + c, p)) neighbours++;
+      for (const [a, b, c] of SIDES) if (same(x + a, y + b, z + c, p)) neighbours++;
       if (neighbours === 6) continue;
       const glow = this.parts[p]?.glow;
       for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
@@ -387,7 +419,8 @@ class Grid {
         const open = +ox + +oy + +oz;
         if (open === 0 || (open >= 2 && neighbours >= 3)) continue;
         const X = 2 * x + (sx > 0 ? 0 : -1), Y = 2 * y + (sy > 0 ? 0 : -1), Z = 2 * z + (sz > 0 ? 0 : -1);
-        let t = .96 + hash3(X, Y, Z) * .08;
+        const jitter = glow ? .03 : JITTER[v.m ?? "plain"] ?? .07;
+        let t = 1 - jitter + hash3(X, Y, Z) * jitter * 2;
         if (!glow) {
           let n = 0;
           for (const a of [0, sx]) for (const b of [0, sy]) for (const c of [0, sz]) if (solid(x + a, y + b, z + c)) n++;
@@ -520,6 +553,17 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
     });
     g.fine(7.25, 3.75, -.25, RIM);
     g.fine(7.25, 3.75, 6.25, RIM);
+    g.surface((x, y, z, c) => {
+      if (c !== "main") return;
+      const side = z < 0 || z > 6;
+      // Lemy nad koly, větrací štěrbiny na kapotě a tmavý práh pod dveřmi.
+      for (const wx of [1, 12]) {
+        const d = Math.hypot(x - wx, y - 1.1);
+        if (side && y > 1.6 && d > 1.85 && d < 2.45) return "dark";
+      }
+      if (!side && y > 4.1 && x > 11.4 && x < 14.6 && Math.abs(z - 3) < .9 && Math.round(x * 2) & 1) return "dark";
+      if (side && y < 2.4 && x > 3.4 && x < 9.6) return "dark";
+    });
     for (const x of [1, 12]) for (const [z0, z1] of [[-1, 0], [6, 7]]) g.wheel(x, 1, z0, z1, 1.6, TIRE, RIM, -9);
     g.part("lights", { pivot: [16, 3, 3], glow: true, halo: 1.3 }, () => {
       g.set(16, 3, 0, LAMP);
@@ -586,6 +630,13 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
       const d = Math.hypot(x - .5, Math.abs(z) - 7.5);
       if (top && d < 1.9) return d < .9 ? "accent" : "light";
       if (Math.abs(y - 4.25) < .1 && Math.abs(z) > 2) return "second";
+    });
+    g.surface((x, y, z, c) => {
+      if (c !== "main") return;
+      // Spáry panelů na trupu a řada nýtů podél náběžné hrany křídel.
+      if (Math.abs(z) < 2.6 && y > 2.6 && (Math.abs(x + 2.25) < .1 || Math.abs(x - 4.75) < .1)) return "dark";
+      const wing = y > 7 || (y > 2 && y < 2.6);
+      if (wing && Math.abs(x - 3.25) < .1 && Math.abs(z) > 2.6 && mod(Math.round(z * 2), 3) === 0) return RIM;
     });
     g.part("prop", { pivot: [10, 4, 0], anim: { kind: "spin", axis: "x", speed: 30 } }, () => {
       g.box(10, 10, 0, 8, 0, 0, WOOD);
@@ -705,10 +756,16 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
   ship(g, o) {
     const sail: Paint = o.haunted ? "dark" : "light";
     const glowC: Paint = o.haunted ? GREEN_GLOW : WARM;
-    for (let y = 0; y <= 5; y++) {
-      const w = Math.min(5, 1 + y);
-      g.box(-10 + Math.max(0, 3 - y), 10 - Math.max(0, 5 - y), y, y, -w, w, y < 2 ? "dark" : y === 2 ? "second" : y === 5 ? WOOD : "main");
-    }
+    // Trup z prken: dřevěný vzor kreslí spáry mezi řadami i v barvách postavy.
+    g.mat("wood", () => {
+      for (let y = 0; y <= 5; y++) {
+        const w = Math.min(5, 1 + y);
+        g.box(-10 + Math.max(0, 3 - y), 10 - Math.max(0, 5 - y), y, y, -w, w, y < 2 ? "dark" : y === 2 ? "second" : y === 5 ? WOOD : "main");
+      }
+    });
+    g.surface((_x, y, _z, c, p) => {
+      if (!p && c === "main" && Math.abs(y - 4.25) < .1) return "accent";
+    });
     g.line([10, 6, 0], [14, 8, 0], WOOD);
     g.box(11, 11, 4, 5, 0, 0, "accent");
     g.fine(11.75, 5.25, 0, GOLD);
@@ -1581,6 +1638,13 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
       g.set(13, 5, 3, LAMP);
     });
     for (const z of [-3, 3]) g.beam({ at: [13.6, 5, z], dir: [1, -.1, 0], length: 8, radius: 1.8, color: LAMP, opacity: .28, part: "lights" });
+    g.surface((x, y, z, c, p) => {
+      if (p || (c !== "#e0362c" && c !== "main") || Math.abs(z) < 4.1) return;
+      for (const wx of [-8, 0, 8]) {
+        const d = Math.hypot(x - wx, y - 2);
+        if (y > 2 && d > 2.2 && d < 2.8) return "dark";
+      }
+    });
     for (const x of [-8, 0, 8]) for (const z of [-5, 5]) g.wheel(x, 2, z, z, 2, TIRE, RIM, -8, RIM, HUB);
     g.box(-13, -13, 6, 8, 0, 0, IRON);
     g.box(-14, -14, 8, 8, 0, 0, BRASS);
@@ -1735,6 +1799,13 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
     });
     g.box(12, 12, 2, 2, -4, 4, RIM);
     g.box(-12, -12, 2, 2, -4, 4, RIM);
+    g.surface((x, y, z, c, p) => {
+      if (p || (c !== "main" && c !== "second") || Math.abs(z) < 4.1) return;
+      for (const wx of [-7, 7]) {
+        const d = Math.hypot(x - wx, y - 2);
+        if (y > 2 && d > 2.2 && d < 2.8) return "dark";
+      }
+    });
     for (const x of [-7, 7]) for (const z of [-5, 5]) g.wheel(x, 2, z, z, 2, TIRE, RIM, -7, RIM, HUB);
     if (o.ears) for (const x of [-8, 8]) {
       g.box(x - 1, x, 11, 12, -1, 0, "dark");
