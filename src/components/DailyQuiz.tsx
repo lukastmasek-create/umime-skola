@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { getDailyQuizText } from "@/i18n/daily-quiz";
+import { dailyQuizRetryLabel, getDailyQuizText } from "@/i18n/daily-quiz";
 import { getSubjectText } from "@/i18n/subjects";
 import { SUBJECTS } from "@/lib/taxonomy";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -157,8 +157,23 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
     }
   }, [msLeft, playing, timedRun, fb, busy, pending, answer]);
 
+  function loadError() {
+    return (
+      <div className="card flex flex-col items-start gap-3 p-6">
+        <p role="alert" className="text-[var(--muted)]">{t.error}</p>
+        {/* Reload the saved quiz state instead of repeating an answer submission. */}
+        <a
+          href={`/${locale}/denni-kviz`}
+          className="btn-primary inline-flex min-h-11 max-w-full items-center px-5 py-2 text-sm font-bold"
+        >
+          {dailyQuizRetryLabel[locale]}
+        </a>
+      </div>
+    );
+  }
+
   if (data === "loading") return <div className="card h-48 animate-pulse bg-[var(--surface-muted)]" aria-hidden />;
-  if (data === "error") return <p className="card p-6 text-[var(--muted)]">{t.error}</p>;
+  if (data === "error") return loadError();
 
   const heading = { fontFamily: "var(--font-heading)" } as const;
   const hours = Math.floor(data.msToNext / 3_600_000);
@@ -358,7 +373,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   }
 
   const q = data.questions[index];
-  if (!q) return <p className="card p-6 text-[var(--muted)]">{t.error}</p>;
+  if (!q) return loadError();
 
   function next() {
     setFb(null);
