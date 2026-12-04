@@ -32,6 +32,14 @@ const TEXT = {
   close: tr8("Zavřít", "Close", "Schließen", "Закрыть", "Закрити", "閉じる", "Cerrar", "Fermer"),
 };
 
+function openNotice(dialog: HTMLDialogElement | null) {
+  if (!dialog || dialog.open) return;
+  dialog.showModal();
+  // Start at the privacy explanation instead of scrolling straight to its actions.
+  dialog.querySelector<HTMLElement>("#cookie-notice-title")?.focus({ preventScroll: true });
+  dialog.scrollTop = 0;
+}
+
 // Both actions keep only essential cookies; there are no optional cookies to enable.
 export function CookieNotice({ locale }: { locale: Locale }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -45,7 +53,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
       // The notice remains usable when browser storage is blocked.
     }
     const element = dialog.current;
-    if (!acknowledged && element && !element.open) element.showModal();
+    if (!acknowledged) openNotice(element);
     return () => element?.close();
   }, []);
 
@@ -60,7 +68,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <button type="button" className="sketch-chip" onClick={() => dialog.current?.showModal()}>
+      <button type="button" className="sketch-chip" onClick={() => openNotice(dialog.current)}>
         {TEXT.reopen[locale]}
       </button>
       <dialog
@@ -83,7 +91,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
               <path fill="#80ffe0" d="M27 2h2v2h2v2h-2v2h-2V6h-2V4h2zM2 25h2v2h2v2H4v2H2v-2H0v-2h2z" />
             </svg>
           </div>
-          <h2 id="cookie-notice-title" className={styles.title}>
+          <h2 id="cookie-notice-title" className={styles.title} tabIndex={-1}>
             {TEXT.title[locale]}<span>{TEXT.highlight[locale]}</span>
           </h2>
           <p id="cookie-notice-description" className={styles.description}>{TEXT.description[locale]}</p>
@@ -93,7 +101,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
           </div>
           <p className={styles.analytics}>{TEXT.analytics[locale]}</p>
           <div className={styles.actions}>
-            <button type="button" className={styles.primary} onClick={dismiss} autoFocus>{TEXT.continue[locale]} <span aria-hidden="true">→</span></button>
+            <button type="button" className={styles.primary} onClick={dismiss}>{TEXT.continue[locale]} <span aria-hidden="true">→</span></button>
             <button type="button" className={styles.primary} style={{ background: "#18264a", boxShadow: "0 5px 0 #090f27" }} onClick={dismiss} title={TEXT.essential[locale]}>{TEXT.reject[locale]}</button>
             <Link href={`/${locale}/zasady-cookies`} className={styles.details} onClick={() => dialog.current?.close()}>{getFooterLinks(locale).cookies}</Link>
           </div>
