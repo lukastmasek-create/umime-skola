@@ -415,7 +415,8 @@
   font: 800 1rem/1.35 var(--font-body), sans-serif; overflow-wrap: anywhere;
 }
 .dash-claim span { max-width: 100%; font-size: 1rem; }
-.dash-claim:disabled { opacity: .65; cursor: wait; }
+.dash-claim[aria-disabled="true"] { cursor: wait; background-color: #bd9d45; }
+.dash-claim[aria-disabled="true"]:focus-visible { outline: 2px solid var(--d-cream); outline-offset: 3px; }
 
 .dash-bar { position: relative; display: block; height: 10px; border: 2px solid #050a1a; border-radius: 3px; background: #1b2a48; overflow: hidden; --bar: var(--d-gold); }
 .dash-bar[data-tone="mint"] { --bar: #3fd88a; }
@@ -624,7 +625,7 @@
     box-shadow: var(--d-hover-shadow);
   }
   .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
-    .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):hover {
+    .dash-claim:not([aria-disabled="true"]), .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):hover {
     --d-surface-y: -2px;
     box-shadow: var(--d-hover-shadow);
   }
@@ -634,7 +635,7 @@
     color: var(--d-cream);
   }
   .dash-nav-link[aria-current="page"]:hover { border-color: #ddd1ff; }
-  .dash :is(.dash-btn--gold, .dash-claim:enabled):hover { background-color: #ffd758; }
+  .dash :is(.dash-btn--gold, .dash-claim:not([aria-disabled="true"])):hover { background-color: #ffd758; }
   .dash-btn--mint:hover { background-color: #93e8bd; }
   .dash-sublinks a:hover { background-color: #1d3858; }
   .dash-stat-link:hover { background-color: color-mix(in srgb, var(--tone) 14%, transparent); }
@@ -649,21 +650,21 @@
 }
 .dash-card-link:focus-visible { --d-card-arrow-x: 3px; }
 .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
-  .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):focus-visible {
+  .dash-claim:not([aria-disabled="true"]), .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):focus-visible {
   --d-surface-y: -2px;
   box-shadow: var(--d-hover-shadow);
 }
 .dash-card-link:active { --d-card-arrow-x: 0px; }
 .dash-card:has(> .dash-card-link:active), .dash-panel:has(.dash-panel-target:active),
 .dash :where(.dash-menu-btn, .dash-nav-link, .dash-customize, .dash-btn:not(.dash-panel-target),
-  .dash-claim:enabled, .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):active {
+  .dash-claim:not([aria-disabled="true"]), .dash-icon-btn:not(.dash-panel-target), .dash-sublinks a, .dash-stat-link, .dash-rec, .dash-chart-select):active {
   --d-surface-y: 2px;
   box-shadow: var(--d-pressed-shadow);
 }
 .dash :where(.dash-menu-btn, .dash-nav-link:not([aria-current="page"]), .dash-customize, .dash-btn--ghost):active {
   background-color: #111d36;
 }
-.dash :is(.dash-btn--gold, .dash-claim:enabled):active { background-color: #efb82a; }
+.dash :is(.dash-btn--gold, .dash-claim:not([aria-disabled="true"])):active { background-color: #efb82a; }
 @media (max-width: 479px) {
   .dash { --d-space: 14px; }
   .dash-cards { gap: 10px; }
