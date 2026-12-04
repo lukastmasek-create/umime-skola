@@ -34,17 +34,14 @@ export function Switch({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 // Karta s náhledem a „radio“ kolečkem pod ním.
-export function PreviewCard({ active, onClick, label, children }: { active: boolean; onClick: () => void; label: string; children: React.ReactNode }) {
+export function PreviewCard({ active, name, value, onChange, label, children }: { active: boolean; name: string; value: string; onChange: () => void; label: string; children: React.ReactNode }) {
   return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={active}
-      onClick={onClick}
-      className={`settings-preview flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 text-left ${active ? "border-[var(--brand-500)]" : "border-[var(--border-soft)] hover:border-[var(--edge)]"}`}
+    <label
+      className={`settings-preview relative flex cursor-pointer min-w-0 flex-col overflow-hidden rounded-2xl border-2 text-left ${active ? "border-[var(--brand-500)]" : "border-[var(--border-soft)] hover:border-[var(--edge)]"}`}
     >
-      <div className="p-3">{children}</div>
-      <div className={`flex w-full flex-1 items-center gap-2 px-3 py-2.5 text-sm font-medium ${active ? "bg-[var(--brand-50)] text-[var(--brand-600)]" : "text-[var(--foreground)]"}`}>
+      <input type="radio" name={name} value={value} checked={active} onChange={onChange} className="sr-only" />
+      <span className="p-3">{children}</span>
+      <span className={`flex w-full flex-1 items-center gap-2 px-3 py-2.5 text-sm font-medium ${active ? "bg-[var(--brand-50)] text-[var(--brand-600)]" : "text-[var(--foreground)]"}`}>
         <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${active ? "border-[var(--brand-500)] bg-[var(--brand-fill)] text-white" : "border-[var(--field-border)]"}`}>
           {active && (
             <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -53,28 +50,28 @@ export function PreviewCard({ active, onClick, label, children }: { active: bool
           )}
         </span>
         <span className="min-w-0 wrap-anywhere">{label}</span>
-      </div>
-    </button>
+      </span>
+    </label>
   );
 }
 
 // Miniatura okna aplikace pro náhled motivu.
 export function ThemeMini({ mode }: { mode: "light" | "dark" | "split" }) {
   const pane = (dark: boolean) => (
-    <div className={`flex h-full flex-1 gap-1.5 p-1.5 ${dark ? "bg-[#2b3340]" : "bg-[#f6f6fb]"}`}>
-      <div className={`w-1/5 rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
-      <div className="flex flex-1 flex-col gap-1.5">
-        <div className={`h-2 w-1/2 rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
-        <div className="grid flex-1 grid-cols-2 gap-1.5">
+    <span className={`flex h-full flex-1 gap-1.5 p-1.5 ${dark ? "bg-[#2b3340]" : "bg-[#f6f6fb]"}`}>
+      <span className={`w-1/5 rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
+      <span className="flex flex-1 flex-col gap-1.5">
+        <span className={`h-2 w-1/2 rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
+        <span className="grid flex-1 grid-cols-2 gap-1.5">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className={`rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
+            <span key={i} className={`rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
           ))}
-        </div>
-      </div>
-    </div>
+        </span>
+      </span>
+    </span>
   );
   return (
-    <div className="flex h-24 overflow-hidden rounded-lg border border-black/10" aria-hidden>
+    <span className="flex h-24 overflow-hidden rounded-lg border border-black/10" aria-hidden>
       {mode === "light" && pane(false)}
       {mode === "dark" && pane(true)}
       {mode === "split" && (
@@ -83,7 +80,7 @@ export function ThemeMini({ mode }: { mode: "light" | "dark" | "split" }) {
           {pane(true)}
         </>
       )}
-    </div>
+    </span>
   );
 }
 
