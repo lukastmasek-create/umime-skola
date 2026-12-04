@@ -64,7 +64,7 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
   }, [t.nudgeStreak]);
 
   async function enable() {
-    if (typeof Notification === "undefined") return;
+    if (remind || typeof Notification === "undefined") return;
     const permission = await Notification.requestPermission();
     if (permission === "granted") {
       write(REMIND_KEY, "1");
@@ -86,12 +86,18 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
               <Link href={`/${locale}/kurzy/zakladni`} className={`${actionClass} text-[#ffd86b]`}>
                 {t.nudgeOpen}
               </Link>
-              {canNotify && !remind && (
-                <button type="button" onClick={enable} className={actionClass}>
-                  {t.remindOn}
+              {canNotify && (
+                <button
+                  type="button"
+                  onClick={enable}
+                  aria-disabled={remind || undefined}
+                  tabIndex={remind ? -1 : undefined}
+                  className={`${actionClass}${remind ? " gap-1.5 cursor-default no-underline text-[#b3f4d0]" : ""}`}
+                >
+                  {remind && <span aria-hidden="true">✓</span>}
+                  <span aria-live="polite">{remind ? t.remindOff : t.remindOn}</span>
                 </button>
               )}
-              {remind && <span>{t.remindOff}</span>}
             </div>
             <button
               type="button"
