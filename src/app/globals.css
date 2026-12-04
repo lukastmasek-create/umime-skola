@@ -2652,12 +2652,6 @@ a:hover .eco-ico,
   min-height: 0;
   background: #000;
 }
-.fs-frame.is-fs .fs-stage canvas {
-  width: 100% !important;
-  height: 100% !important;
-  aspect-ratio: auto !important;
-  object-fit: contain;
-}
 .fs-frame.is-fs .fs-start {
   position: sticky;
   bottom: 0;

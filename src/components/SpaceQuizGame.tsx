@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { GameResultStat } from "@/components/arena/GameResultStat";
 import { SpaceEngine, GAME_HEIGHT, GAME_WIDTH, type EngineConfig } from "@/lib/space-engine";
@@ -813,13 +813,18 @@ export function SpaceQuizGame({
         </p>
       )}
 
-      <div className="fs-stage arena-screen refresh-game-screen relative overflow-hidden rounded-2xl" data-intro={phase === "intro"} hidden={phase === "result"}>
+      <div
+        className="fs-stage arena-screen refresh-game-screen relative overflow-hidden rounded-2xl"
+        data-intro={phase === "intro"}
+        hidden={phase === "result"}
+        style={{ "--arcade-aspect": `${GAME_WIDTH} / ${GAME_HEIGHT}` } as CSSProperties}
+      >
         <canvas
           ref={canvasRef}
           width={GAME_WIDTH}
           height={GAME_HEIGHT}
           className="block h-auto w-full"
-          style={{ aspectRatio: `${GAME_WIDTH} / ${GAME_HEIGHT}`, touchAction: "none" }}
+          style={{ aspectRatio: "var(--arcade-aspect)", touchAction: "none" }}
         />
         {toast && !flash && (
           <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">

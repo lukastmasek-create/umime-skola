@@ -228,7 +228,7 @@ From 1 to 26 December in the visitor's time zone, `pickScenes` in `src/lib/home-
 
 ### Wide, compact game interfaces (2026-12-03)
 
-Game routes (course and custom-set games, live play, daily quiz, escape rooms, persistent games) wrap their content in `.game-shell` instead of per-page `max-w-*`/`py-*` classes: up to 90rem wide with slim padding. `src/components/arena/game-compact.css`, imported by `GamePageScenery`, tightens the frame, toolbar, arena panels, HUD and prompt, and caps the action-game canvas at the viewport height (`100svh - 17rem`, 3:2) from 900px up, so question, playfield and controls fit one screen. Classic games use a one-row `GameFrame` header and shorter answer buttons in `QuestionCard`. Fullscreen mode and simulations are unchanged.
+Game routes (course and custom-set games, live play, daily quiz, escape rooms, persistent games) wrap their content in `.game-shell` instead of per-page `max-w-*`/`py-*` classes: up to 90rem wide with slim padding. `src/components/arena/game-compact.css`, imported by `GamePageScenery`, tightens the frame, toolbar, arena panels, HUD and prompt. From 900px wide, the 640 × 420 arcade playfield and its overlays fit the available width and a viewport-based height budget. Fullscreen centers the same proportions within the available space. The 2D engines draw at the displayed size and device pixel ratio while keeping game coordinates fixed. Classic games use a one-row `GameFrame` header and shorter answer buttons in `QuestionCard`.
 
 ### Course page and game picker worlds (2026-12-03)
 

@@ -338,10 +338,16 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 }
 .game-page.is-fs .fs-game > :not(.fs-stage) { flex-shrink: 0; }
 .game-page.is-fs .fs-stage[data-intro="false"] {
+  container-type: size;
   flex: 1 0 auto;
   min-height: clamp(8rem, 38dvh, 18rem);
 }
-.game-page.is-fs .fs-stage[data-intro="false"] canvas { position: absolute; inset: 0; }
+.game-page.is-fs .fs-stage[data-intro="false"] canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: min(100%, calc(100cqh * var(--arcade-aspect)));
+}
 .game-page .refresh-room-pin {
   font-size: clamp(1.625rem, 8vw, 4.75rem);
   letter-spacing: .08em;

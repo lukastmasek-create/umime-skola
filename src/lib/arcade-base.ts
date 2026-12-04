@@ -1,5 +1,6 @@
 import type { EngineCallbacks, EngineConfig } from "./space-engine";
 import { drawFloatTexts, sfx, stepFloatTexts, type FloatText } from "./game-fx";
+import { observeGameCanvas } from "./game-canvas";
 
 export const W = 640;
 export const H = 420;
@@ -111,7 +112,7 @@ export function drawLabel(
 // časový limit otázky, částice a vznášející se texty. Konkrétní hra dodá pravidla.
 export abstract class ArcadeEngine {
   protected ctx: CanvasRenderingContext2D;
-  protected dpr: number;
+  private readonly canvasSize: ReturnType<typeof observeGameCanvas>;
   protected raf = 0;
   protected last = 0;
   protected running = false;
@@ -136,10 +137,8 @@ export abstract class ArcadeEngine {
     protected canvas: HTMLCanvasElement,
     protected cb: EngineCallbacks,
   ) {
-    this.dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = W * this.dpr;
-    canvas.height = H * this.dpr;
     this.ctx = canvas.getContext("2d")!;
+    this.canvasSize = observeGameCanvas(canvas, W, H);
     window.addEventListener("keydown", this.onKeyDown);
     window.addEventListener("keyup", this.onKeyUp);
     canvas.addEventListener("pointerdown", this.onPointerDown);
@@ -151,6 +150,7 @@ export abstract class ArcadeEngine {
 
   destroy() {
     cancelAnimationFrame(this.raf);
+    this.canvasSize.disconnect();
     window.removeEventListener("keydown", this.onKeyDown);
     window.removeEventListener("keyup", this.onKeyUp);
     this.canvas.removeEventListener("pointerdown", this.onPointerDown);
@@ -312,8 +312,9 @@ export abstract class ArcadeEngine {
   };
 
   private render() {
+    this.canvasSize.applySize();
     const ctx = this.ctx;
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.setTransform(this.canvas.width / W, 0, 0, this.canvas.height / H, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     if (this.shake > 0) ctx.translate((Math.random() - 0.5) * 8 * this.shake * 3, (Math.random() - 0.5) * 8 * this.shake * 3);

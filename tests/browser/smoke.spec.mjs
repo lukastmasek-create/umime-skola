@@ -31,6 +31,37 @@ test.beforeEach(async ({ context }) => {
   await context.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
 });
 
+test.describe("desktop arcade scaling", () => {
+  test.use({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1.5 });
+
+  for (const game of ["space-invaders", "pac-man"]) {
+    test(`${game} fits the playfield and renders at the display resolution`, async ({ page }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(Element.prototype, "requestFullscreen", { value: undefined, configurable: true });
+      });
+      await page.goto(`/cs/kurzy/zakladni/${course.slug}/kurz/3/hra/${game}`);
+      await page.locator(".fs-intro .arena-btn").click();
+      const canvas = page.locator('.fs-stage[data-intro="false"] canvas');
+      await expect(canvas).toBeVisible();
+
+      const expectSharpPlayfield = () => expect.poll(() => canvas.evaluate((el) => {
+        const { width, height } = el.getBoundingClientRect();
+        return Math.max(
+          Math.abs(width - height * 640 / 420),
+          Math.abs(el.width - width * devicePixelRatio),
+          Math.abs(el.height - height * devicePixelRatio),
+        );
+      })).toBeLessThan(2);
+
+      await expectSharpPlayfield();
+      await page.getByRole("button", { name: /Celá obrazovka/ }).click();
+      await expect(page.locator(".fs-frame")).toHaveClass(/is-fs-fallback/);
+      await page.setViewportSize({ width: 1920, height: 900 });
+      await expectSharpPlayfield();
+    });
+  }
+});
+
 test("login, quiz completion and sandbox preview work through the real app", async ({ page }) => {
   await page.goto("/cs/prihlaseni");
   await page.locator("#login-email").fill(email);

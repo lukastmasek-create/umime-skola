@@ -1,4 +1,5 @@
 import { drawFloatTexts, sfx, stepFloatTexts, type FloatText } from "./game-fx";
+import { observeGameCanvas } from "./game-canvas";
 import { Sprites } from "./sprites";
 
 const ALIEN_TYPES = ["kyklop", "krab", "chobotnice", "ufo"];
@@ -58,7 +59,7 @@ const PICKUP_COLORS: Record<PickupKind, string> = { shield: "#5ab8ff", rapid: "#
 export class SpaceEngine {
   private sp = new Sprites("space");
   private ctx: CanvasRenderingContext2D;
-  private dpr: number;
+  private readonly canvasSize: ReturnType<typeof observeGameCanvas>;
   private raf = 0;
   private last = 0;
   private running = false;
@@ -100,10 +101,8 @@ export class SpaceEngine {
     private canvas: HTMLCanvasElement,
     private cb: EngineCallbacks,
   ) {
-    this.dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = GAME_WIDTH * this.dpr;
-    canvas.height = GAME_HEIGHT * this.dpr;
     this.ctx = canvas.getContext("2d")!;
+    this.canvasSize = observeGameCanvas(canvas, GAME_WIDTH, GAME_HEIGHT);
     window.addEventListener("keydown", this.onKeyDown);
     window.addEventListener("keyup", this.onKeyUp);
     canvas.addEventListener("pointerdown", this.onPointerDown);
@@ -119,6 +118,7 @@ export class SpaceEngine {
 
   destroy() {
     cancelAnimationFrame(this.raf);
+    this.canvasSize.disconnect();
     window.removeEventListener("keydown", this.onKeyDown);
     window.removeEventListener("keyup", this.onKeyUp);
     this.canvas.removeEventListener("pointerdown", this.onPointerDown);
@@ -793,8 +793,9 @@ export class SpaceEngine {
   }
 
   private draw() {
+    this.canvasSize.applySize();
     const ctx = this.ctx;
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.setTransform(this.canvas.width / GAME_WIDTH, 0, 0, this.canvas.height / GAME_HEIGHT, 0, 0);
     this.drawBackground();
 
     ctx.save();
