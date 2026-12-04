@@ -6,8 +6,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { getAvatar } from "@/lib/avatars";
 import { prefersReducedMotion } from "@/lib/motion";
 import { getAvatarForms, type AvatarForm, type FormKind } from "@/lib/voxel-forms";
-import { createVoxelFigure, createVoxelForm, type VoxelFormObject } from "@/components/voxel-form";
-import { glowTexture, startVoxelMorph, type VoxelMorph, type VoxelPose } from "@/components/voxel-morph";
+import { compileVoxelForms, createVoxelFigure, createVoxelForm, prewarmVoxelFigure, type VoxelFormObject } from "@/components/voxel-form";
+import { disposeVoxelMorphPool, glowTexture, reserveVoxelMorphs, startVoxelMorph, type VoxelMorph, type VoxelPose } from "@/components/voxel-morph";
 import type { Question } from "./questions";
 import { FORM_TEXT, TERRAIN_TEXT, T } from "./text";
 import {
@@ -138,6 +138,8 @@ type Racer = {
   root: THREE.Group;
   pivot: THREE.Group;
   shapes: Record<FormId, VoxelFormObject>;
+  /** Kostičky každého tvaru, sejmuté jednou při stavbě (proměna je pak nesnímá znovu). */
+  poses: Record<FormId, VoxelPose>;
   morph: VoxelMorph | null;
   tag: THREE.Sprite | null;
   ai: { pending: { form: FormId; at: number } | null; decided: number; lead: number } | null;
@@ -627,6 +629,8 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     return { kind, options: own?.options };
   };
 
+  // Šablony postaviček se připraví předem (tvary se pak staví z mezipaměti pod načítací obrazovkou).
+  for (const cfg of config.racers) prewarmVoxelFigure(getAvatar(cfg.avatar));
   const racers: Racer[] = [];
   const startLanes = config.racers.length <= 3 ? [0, 1, 2] : [1, 0, 2, 1];
   for (let i = 0; i < config.racers.length; i++) {
@@ -645,6 +649,8 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       shape.group.visible = false;
       shapes[form] = shape;
     }
+    const poses = { walk: pose } as Record<FormId, VoxelPose>;
+    for (const form of ["car", "boat", "plane"] as const) poses[form] = shapes[form].capture();
     const lane = startLanes[i % startLanes.length];
     // Startovní rošt: hráč vpředu uprostřed, soupeři kousek za sebou.
     const d = cfg.player ? 0 : -2.6 * (i % 2 ? 1 : 0.5) - (i > 2 ? 2.4 : 0);
@@ -658,7 +664,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     }
     racers.push({
       cfg, d, x, y: 0, lane, speed: 0, form: "walk", morphLeft: 0, boost: 0, slow: 0, nextGate: 0, finished: null, transforms: 0,
-      root, pivot, shapes, morph: null, tag,
+      root, pivot, shapes, poses, morph: null, tag,
       ai: cfg.player ? null : { pending: null, decided: -1, lead: cfg.skill?.lead ?? 0.6 },
     });
     await yieldFrame();
@@ -731,23 +737,27 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       r.morph = null;
     }
     const leaving = r.shapes[r.form];
-    const before: VoxelPose = leaving.capture();
+    const before: VoxelPose = r.poses[r.form];
     leaving.group.visible = false;
     const next = r.shapes[form];
     next.group.visible = true;
     r.form = form;
     r.morphLeft = MORPH_PENALTY_TIME;
     r.transforms++;
-    if (!reduceMotion && !prefersReducedMotion()) r.morph = startVoxelMorph(r.pivot, next.group, next.capture(), before);
+    if (!reduceMotion && !prefersReducedMotion()) r.morph = startVoxelMorph(r.pivot, next.group, r.poses[form], before);
   };
 
   // Zahřátí shaderů: všechny tvary a jedna proměna se zkompilují ještě pod načítací obrazovkou,
   // aby první proměna v závodě necukla.
   for (const r of racers) for (const id of FORM_IDS) r.shapes[id].group.visible = true;
-  const warm = reduceMotion ? null : startVoxelMorph(player.pivot, player.shapes.walk.group, player.shapes.walk.capture(), player.shapes.car.capture());
+  // Kostky a efekty proměn jsou ze zásoby scény a jejich materiály se neuvolňují, takže tahle kompilace
+  // platí po celý závod; sady pro souběžné proměny všech závodníků se vytvoří dopředu.
+  if (!reduceMotion) reserveVoxelMorphs(player.pivot, racers.length);
+  const warm = reduceMotion ? null : startVoxelMorph(player.pivot, player.shapes.walk.group, player.poses.walk, player.poses.car);
   camera.position.set(0, 5, 12);
   camera.lookAt(0, 1, 0);
-  renderer.compile(scene, camera);
+  // Celá scéna včetně sdílených materiálů tvarů; závodníci nemají bodová světla, takže bez nich.
+  await compileVoxelForms(renderer, scene, camera, { lights: false }).catch(() => {});
   warm?.finish();
   for (const r of racers) for (const id of FORM_IDS) r.shapes[id].group.visible = id === "walk";
 
@@ -1061,6 +1071,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       world.traverse((o) => {
         if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
       });
+      disposeVoxelMorphPool(scene);
       for (const item of disposables) item.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

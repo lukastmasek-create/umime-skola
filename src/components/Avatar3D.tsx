@@ -18,8 +18,11 @@ import {
   type AvatarCustom,
   type AvatarParts,
 } from "@/lib/avatar-custom";
-import { captureVoxelPose, startVoxelMorph, type VoxelMorph, type VoxelPose } from "./voxel-morph";
-import { createVoxelForm, type VoxelFormObject } from "./voxel-form";
+import {
+  captureVoxelPose, disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle,
+  type MorphStage, type VoxelMorph, type VoxelPose,
+} from "./voxel-morph";
+import { compileVoxelForms, createVoxelForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { AvatarForm } from "@/lib/voxel-forms";
 
 export type FormState = { on: boolean; back: boolean };
@@ -255,6 +258,42 @@ export default function Avatar3D({
     let shapeTime = 0;
     let shapeIndex = -1;
     let characterPose: VoxelPose | null = null;
+    const stage: MorphStage = { renderer, scene, camera };
+    // Další tvar se v klidu postaví a jeho shadery předkompilují dopředu (skrytý), takže kliknutí jen
+    // přepne viditelnost a proměna necukne. Změna vzhledu postavy (barvy, doplňky) připravený tvar zneplatní.
+    let prepared: { index: number; form: AvatarForm; version: number; shape: VoxelFormObject; warm: boolean } | null = null;
+    let lookVersion = 0;
+    let cancelPrepare = () => {};
+    let cancelFormWarmup = () => {};
+    // Odložené uvolnění opuštěných tvarů: až po proměně a po pár klidných snímcích, ne uprostřed přechodu.
+    const retired: VoxelFormObject[] = [];
+    let calm = 0;
+    const prepareNext = () => {
+      cancelPrepare();
+      cancelPrepare = whenIdle(() => {
+        cancelPrepare = () => {};
+        const list = formSpec.current;
+        if (disposed || !model || morph || !list?.length) return;
+        const index = shape ? shapeIndex + 1 : 0;
+        if (index >= list.length) return; // další krok vrací postavu, ta je zkompilovaná
+        if (prepared && prepared.index === index && prepared.form === list[index] && prepared.version === lookVersion) {
+          if (prepared.warm) return;
+          warmVoxelTarget(stage, pivot, prepared.shape.group, [model, shape?.group]);
+          prepared.warm = true;
+          return;
+        }
+        if (prepared) retired.push(prepared.shape);
+        prepared = null;
+        const pose = shape ? characterPose : captureVoxelPose(model, pivot);
+        if (!pose) return;
+        if (!shape) characterPose = pose;
+        const built = createVoxelForm(list[index], pose, pivot);
+        built.group.visible = false;
+        prepared = { index, form: list[index], version: lookVersion, shape: built, warm: false };
+        // Kompilace až v další volné chvíli, ať stavba a překlad neběží v jednom snímku.
+        prepareNext();
+      });
+    };
     // Postava → první tvar → další tvar → … → zpět postava; mezi tvary se kostky přeskládají rovnou.
     const toggleForm = (): FormState => {
       const list = formSpec.current;
@@ -265,29 +304,44 @@ export default function Avatar3D({
         morph.finish();
         morph = null;
       }
+      cancelPrepare();
       if (!shape || shapeIndex + 1 < list.length) {
-        if (!shape) characterPose = captureVoxelPose(model, pivot);
-        if (!characterPose) return idle;
+        const index = shape ? shapeIndex + 1 : 0;
         const leaving = shape;
-        shapeIndex = shape ? shapeIndex + 1 : 0;
-        shape = createVoxelForm(list[shapeIndex], characterPose, pivot);
+        const start = leaving ? leaving.capture() : captureVoxelPose(model, pivot);
+        if (!leaving) characterPose = start;
+        if (!characterPose || !start) return idle;
+        const ready = prepared && prepared.index === index && prepared.form === list[index] && prepared.version === lookVersion ? prepared : null;
+        if (prepared && !ready) retired.push(prepared.shape);
+        prepared = null;
+        shapeIndex = index;
+        shape = ready?.shape ?? createVoxelForm(list[index], characterPose, pivot);
+        shape.group.visible = true;
         shapeTime = 0;
         model.visible = false;
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), leaving?.capture() ?? characterPose);
-        leaving?.dispose();
+        if (leaving) {
+          leaving.group.visible = false;
+          retired.push(leaving);
+        }
+        // Nepřipravený tvar se předkompiluje v druhém snímku proměny, během rozletu kostek.
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), start, { stage: ready?.warm ? null : stage });
+        else prepareNext();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
       const leaving = shape;
       const leavingPose = leaving.capture();
       shape = null;
       shapeIndex = -1;
+      if (prepared) retired.push(prepared.shape);
+      prepared = null;
+      leaving.group.visible = false;
+      retired.push(leaving);
       model.visible = true;
       const character = captureVoxelPose(model, pivot);
-      leaving.dispose();
       if (character && !still) {
         model.visible = false;
-        morph = startVoxelMorph(pivot, model, character, leavingPose);
-      }
+        morph = startVoxelMorph(pivot, model, character, leavingPose, { stage });
+      } else prepareNext();
       return { on: false, back: false };
     };
     if (formRef) formRef.current = toggleForm;
@@ -392,6 +446,8 @@ export default function Avatar3D({
                 if (def.mount === "head") acc.scene.position.y = -headNode!.position.y;
                 host.add(acc.scene);
                 worn.set(id, acc.scene);
+                lookVersion++;
+                if (prepared) prepareNext();
               },
               undefined,
               () => loadingAcc.delete(id),
@@ -401,6 +457,8 @@ export default function Avatar3D({
           if (headWorn) for (const n of hatNodes) n.visible = false;
         };
         applyRef.current = (c) => {
+          lookVersion++;
+          if (prepared) prepareNext();
           for (const slot of SLOTS) {
             for (const mat of slotMats[slot] ?? []) {
               const hex = c?.colors[slot];
@@ -563,8 +621,22 @@ export default function Avatar3D({
             gesture = { t: 0, g };
           }
         };
+        // Shadery kostek proměny (i jejich stínu) se přeloží hned pod načítáním, ne při prvním kliknutí.
+        prewarmVoxelMorph(stage, pivot);
+        const forms = formSpec.current;
+        if (forms?.length) {
+          // Sdílené materiály tvarů (i ve stavu se třemi světly tvaru) a geometrie všech tvarů této postavy
+          // se připraví hned a ve volných chvílích, takže ani první proměna nic nestaví ani nepřekládá.
+          compileVoxelForms(renderer, scene, camera).catch(() => {});
+          const pose = captureVoxelPose(model, pivot);
+          if (pose) {
+            characterPose = pose;
+            cancelFormWarmup = prewarmVoxelForms(forms, pose);
+          }
+        }
         renderer.render(scene, camera);
         handlers.current.onReady();
+        if (forms?.length) prepareNext();
       },
       undefined,
       () => {
@@ -692,8 +764,12 @@ export default function Avatar3D({
       if (morph && (still || !morph.update(dt))) {
         morph.finish();
         morph = null;
+        prepareNext();
       }
       renderer.render(scene, camera);
+      // Opuštěné tvary se uvolní po jednom, až proměna doběhne a scéna je pár snímků v klidu.
+      if (morph) calm = 0;
+      else if (++calm > 8 && retired.length) retired.shift()!.dispose();
     };
     const visibility = new IntersectionObserver(([entry]) => {
       clock.getDelta();
@@ -711,8 +787,13 @@ export default function Avatar3D({
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
       mixer?.stopAllAction();
+      cancelPrepare();
+      cancelFormWarmup();
       morph?.finish();
       shape?.dispose();
+      prepared?.shape.dispose();
+      for (const old of retired) old.dispose();
+      disposeVoxelMorphPool(scene);
       if (formRef) formRef.current = null;
       applyRef.current = () => {};
       if (snapshotRef) snapshotRef.current = null;
