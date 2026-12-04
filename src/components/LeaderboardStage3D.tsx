@@ -2,15 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { clone as cloneModel } from "three/addons/utils/SkeletonUtils.js";
-import { DRACO_DECODER_PATH, getAvatarModel } from "@/lib/avatars3d";
+import { getAvatarModel } from "@/lib/avatars3d";
 import { AVATAR_REACTIONS, GESTURES, bodySway, resetMotion, smooth, type Gesture, type Motion } from "@/components/motion-gestures";
 import { prefersReducedMotion } from "@/lib/motion";
 import { voxelDisc, voxelGlyph } from "@/lib/voxel-primitives";
+import { easeOutBack, loadGltfCached, markShared, roomEnvironment, viewerPixelRatio } from "@/lib/three-viewer";
 
 export type StageEntry = { id: string; name: string; avatar: string | null; value: string };
 
@@ -449,6 +448,7 @@ type ActorState = {
   baseY: number;
   center: number;
   phase: number;
+  enterAt: number; // čas nástupu (postavy po načtení naskočí postupně, ne všechny naráz)
 };
 
 function crown() {
@@ -507,7 +507,7 @@ export default function LeaderboardStage3D({
       handlers.current.onError();
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    renderer.setPixelRatio(viewerPixelRatio());
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.shadowMap.enabled = true;
@@ -519,9 +519,8 @@ export default function LeaderboardStage3D({
 
     const reduceMotion = prefersReducedMotion();
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
+    const room = roomEnvironment(renderer);
+    scene.environment = room.texture;
     scene.environmentIntensity = 0.75;
     const key = new THREE.DirectionalLight(0xfff0d8, 2.4);
     key.position.set(-3, 6, 5);
@@ -760,8 +759,6 @@ export default function LeaderboardStage3D({
 
     const actors: ActorState[] = [];
     const disposables: { dispose: () => void }[] = [];
-    const draco = new DRACOLoader().setDecoderPath(DRACO_DECODER_PATH).setDecoderConfig({ type: "wasm" });
-    const loader = new GLTFLoader().setDRACOLoader(draco);
     const crownMesh = crown();
     const crownBase = { y: 0 };
     let ready = false;
@@ -772,7 +769,8 @@ export default function LeaderboardStage3D({
     for (const s of slots) files.add(getAvatarModel(s.entry.avatar) ?? fallbackFile);
     const loaded = new Map<string, GLTF>();
 
-    Promise.all([...files].map((f) => loader.loadAsync(f).then((g) => loaded.set(f, g)).catch(() => null))).then(() => {
+    // Sdílená mezipaměť: při přepnutí žebříčku se avatary znovu nestahují ani nedekódují.
+    Promise.all([...files].map((f) => loadGltfCached(f).then((g) => loaded.set(f, g)).catch(() => null))).then(() => {
       if (disposed) return;
       if (!loaded.has(fallbackFile) && loaded.size === 0) {
         handlers.current.onError();
@@ -782,7 +780,7 @@ export default function LeaderboardStage3D({
         const file = getAvatarModel(slot.entry.avatar) ?? fallbackFile;
         const gltf = loaded.get(file) ?? loaded.get(fallbackFile) ?? [...loaded.values()][0];
         if (!gltf) return;
-        const model = cloneModel(gltf.scene);
+        const model = markShared(cloneModel(gltf.scene));
         model.traverse((o) => {
           if ((o as THREE.Mesh).isMesh) o.castShadow = true;
         });
@@ -896,9 +894,12 @@ export default function LeaderboardStage3D({
           baseY: center,
           center,
           phase: n * 0.9,
+          enterAt: 0,
         });
       });
       fitCamera();
+      // postupný nástup v pořadí míst (od 1.), ne všichni naráz
+      actors.forEach((a, i) => (a.enterAt = elapsed + 0.08 + i * 0.07));
       renderer.render(scene, camera);
       ready = true;
       handlers.current.onReady();
@@ -1109,9 +1110,11 @@ export default function LeaderboardStage3D({
           sh.sy += (m.sy - sh.sy) * k;
         }
         const sh = a.shown;
+        // nástup: postava vyskočí z malého měřítka s jemným překmitem (při omezeném pohybu už stojí)
+        const e = reduceMotion ? 1 : Math.max(0.001, easeOutBack((elapsed - a.enterAt) / 0.5));
         a.pivot.position.y = a.center + sh.y;
         a.pivot.rotation.set(sh.rotX, sh.rotY, sh.rotZ);
-        a.pivot.scale.set(sh.sx, sh.sy, sh.sx);
+        a.pivot.scale.set(sh.sx * e, sh.sy * e, sh.sx * e);
       }
 
       if (!reduceMotion) {
@@ -1172,7 +1175,7 @@ export default function LeaderboardStage3D({
       actors.forEach((a) => a.mixer.stopAllAction());
       scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
-        if (!mesh.isMesh) return;
+        if (!mesh.isMesh || mesh.userData.shared) return; // avatary patří sdílené mezipaměti modelů
         mesh.geometry.dispose();
         for (const mat of [mesh.material].flat()) {
           for (const value of Object.values(mat)) if (value instanceof THREE.Texture) value.dispose();
@@ -1182,10 +1185,9 @@ export default function LeaderboardStage3D({
       disposables.forEach((d) => d.dispose());
       fwDisposables.forEach((d) => d.dispose());
       confetti.dispose();
-      env.dispose();
-      pmrem.dispose();
-      draco.dispose();
+      room.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       canvas.remove();
     };
   }, [entryKey, highlightId]); // eslint-disable-line react-hooks/exhaustive-deps

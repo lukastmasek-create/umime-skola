@@ -2,6 +2,8 @@ import * as THREE from "three";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { createStage, loadGltf } from "./kit";
 import { hero } from "./scenery";
+import { damp, dampAngle, easeOutBack, precompile } from "@/lib/three-viewer";
+import { prefersReducedMotion } from "@/lib/motion";
 
 // Živý 3D pokoj: místnost a nábytek z Blenderu (umime-art/blender/pokoj3d.py → public/room/3d), každý kus má své
 // přirozené místo jako ve skutečném pokoji. Po pokoji chodí hráčův avatar (poskakuje), klik na nábytek ho pošle
@@ -51,6 +53,9 @@ export function createRoom3D(
   scene.background = new THREE.Color("#2a2340");
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
   const cam = { theta: 0.62, phi: 0.62, dist: 11.5, target: new THREE.Vector3(0, 0.9, 0) };
+  // kamera plynule dohání tažení a kolečko (místo skoků po pixelech); při omezeném pohybu hned
+  const view = { theta: cam.theta, phi: cam.phi, dist: cam.dist };
+  const reduced = prefersReducedMotion();
 
   // ---- světlo: denní z okna, teplá lampa
   scene.add(new THREE.HemisphereLight("#fff4e0", "#5a4030", 0.85));
@@ -94,6 +99,9 @@ export function createRoom3D(
 
   // ---- nábytek
   const furn = new Map<string, THREE.Group>();
+  // nově postavený kus „vyskočí“ (měřítko s jemným překmitem), odebraný se schová hned
+  const appear = new Map<string, number>();
+  const hoverScale = new Map<string, number>();
   for (const [id, s] of Object.entries(ROOM_SPOTS)) {
     const g = new THREE.Group();
     g.position.set(s.x, 0, s.z);
@@ -248,7 +256,8 @@ export function createRoom3D(
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (document.hidden) return;
+    // mimo obrazovku nebo na skryté záložce se nic nepočítá ani nekreslí
+    if (!stage.active()) return;
     time += dt;
     // samo se občas projde po pokoji
     if (!target && (idleT -= dt) <= 0) {
@@ -274,10 +283,7 @@ export function createRoom3D(
         }
       } else {
         heroRoot.position.addScaledVector(d.normalize(), step);
-        const want = Math.atan2(d.x, d.z);
-        let diff = want - heroRoot.rotation.y;
-        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-        heroRoot.rotation.y += diff * Math.min(1, dt * 10);
+        heroRoot.rotation.y = dampAngle(heroRoot.rotation.y, Math.atan2(d.x, d.z), 10, dt);
         walking = true;
       }
     }
@@ -288,10 +294,21 @@ export function createRoom3D(
     figureUpdate?.(dt);
     (mixer as THREE.AnimationMixer | null)?.update(dt);
     for (const [id, g] of furn) {
-      const k = id === hovered ? 1.03 : 1;
-      g.scale.setScalar(g.scale.x + (k - g.scale.x) * Math.min(1, dt * 10));
+      if (!g.visible) continue;
+      const hs = damp(hoverScale.get(id) ?? 1, id === hovered ? 1.03 : 1, 10, dt);
+      hoverScale.set(id, hs);
+      let a = appear.get(id) ?? 1;
+      if (a < 1) {
+        a = Math.min(1, a + dt / 0.5);
+        appear.set(id, a);
+      }
+      g.scale.setScalar(hs * (a < 1 ? Math.max(0.001, easeOutBack(Math.max(0, a))) : 1));
     }
-    camera.position.set(cam.target.x + Math.sin(cam.theta) * Math.cos(cam.phi) * cam.dist, cam.target.y + Math.sin(cam.phi) * cam.dist, cam.target.z + Math.cos(cam.theta) * Math.cos(cam.phi) * cam.dist);
+    const lam = reduced ? 1000 : 9;
+    view.theta = damp(view.theta, cam.theta, lam, dt);
+    view.phi = damp(view.phi, cam.phi, lam, dt);
+    view.dist = damp(view.dist, cam.dist, lam, dt);
+    camera.position.set(cam.target.x + Math.sin(view.theta) * Math.cos(view.phi) * view.dist, cam.target.y + Math.sin(view.phi) * view.dist, cam.target.z + Math.cos(view.theta) * Math.cos(view.phi) * view.dist);
     camera.lookAt(cam.target);
     renderer.render(scene, camera);
     if (labelCb) {
@@ -304,18 +321,40 @@ export function createRoom3D(
       );
     }
   };
-  void Promise.race([Promise.all(loads), new Promise((r) => window.setTimeout(r, 4000))]).then(() => (stage.el.style.opacity = "1"));
+  // shadery a textury se připraví předem, ať první snímek po odkrytí nezadrhne
+  let revealed = false;
+  void Promise.race([Promise.all(loads), new Promise((r) => window.setTimeout(r, 4000))])
+    .then(() => {
+      if (disposed) return;
+      resize();
+      camera.position.set(cam.target.x + Math.sin(view.theta) * Math.cos(view.phi) * view.dist, cam.target.y + Math.sin(view.phi) * view.dist, cam.target.z + Math.cos(view.theta) * Math.cos(view.phi) * view.dist);
+      camera.lookAt(cam.target);
+      precompile(renderer, scene, camera);
+      revealed = true;
+      stage.el.style.opacity = "1";
+    });
   raf = requestAnimationFrame(frame);
+  let disposed = false;
 
   return {
     setPlaced(ids) {
-      for (const [id, g] of furn) g.visible = ids.includes(id);
+      for (const [id, g] of furn) {
+        const on = ids.includes(id);
+        // až po odkrytí scény: nově postavený kus naskočí s pružinou, při prvním načtení už stojí
+        if (on && !g.visible && revealed && !reduced) {
+          appear.set(id, 0);
+          g.scale.setScalar(0.001);
+        }
+        if (!on) appear.delete(id);
+        g.visible = on;
+      }
     },
     walkTo,
     labels(cb) {
       labelCb = cb;
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
       el.removeEventListener("pointerdown", onDown);

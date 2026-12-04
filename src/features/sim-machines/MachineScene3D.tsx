@@ -116,8 +116,9 @@ export default function MachineScene3D(props: MachineSceneProps) {
     const h = host;
     const m = model;
     const { scene, camera, canvas, controls } = h;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x556688, 1.1));
-    const key = new THREE.DirectionalLight(0xffffff, 2.4);
+    // okolí (environment v sceneHost) přidává měkké světlo, nebe/zem je proto o kus slabší
+    scene.add(new THREE.HemisphereLight(0xeef3ff, 0x4a5470, 0.85));
+    const key = new THREE.DirectionalLight(0xfff3e4, 2.4); // teplé klíčové shora, chladné doplňkové zezadu
     key.position.set(6, 10, 8);
     scene.add(key);
     const fill = new THREE.DirectionalLight(0x9fb8ff, 0.9);

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { prefersReducedMotion } from "@/lib/motion";
+import { disposeObject, easeOutBack, fadeInCanvas, roomEnvironment, tuneRenderer, viewerPixelRatio } from "@/lib/three-viewer";
 import { BUILDERS } from "./builders";
 import type { BuiltModel } from "./builders/common";
 import type { ModelEntry } from "./types";
@@ -25,19 +26,6 @@ export type ViewerProps = {
 };
 
 const HIGHLIGHT = new THREE.Color("#ffd166");
-
-function disposeTree(root: THREE.Object3D) {
-  root.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (m.geometry) m.geometry.dispose();
-    const mats = m.material ? (Array.isArray(m.material) ? m.material : [m.material]) : [];
-    for (const mt of mats) {
-      for (const v of Object.values(mt)) if (v instanceof THREE.Texture) v.dispose();
-      mt.dispose();
-    }
-    if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
-  });
-}
 
 function eachMaterial(root: THREE.Object3D, fn: (m: THREE.Material, mesh: THREE.Object3D) => void) {
   root.traverse((o) => {
@@ -76,11 +64,11 @@ export default function Viewer3D(props: ViewerProps) {
       propsRef.current.onError(UI.noWebgl);
       return;
     }
-    const baseRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const baseRatio = viewerPixelRatio();
     let ratio = baseRatio;
-    renderer.setPixelRatio(ratio);
+    // sRGB výstup a neutrální tónování (drží barvy dílů, jen změkčí přepaly odlesků)
+    tuneRenderer(renderer);
     renderer.localClippingEnabled = true;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -88,16 +76,23 @@ export default function Viewer3D(props: ViewerProps) {
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+    // měkké odlesky okolí: kovové díly (motor, počítač, elektronika) bez nich působí černě a ploše
+    const room = roomEnvironment(renderer);
+    scene.environment = room.texture;
+    scene.environmentIntensity = 0.4;
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-    scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x303848, 1.5));
-    const key = new THREE.DirectionalLight(0xffffff, 2.4);
+    scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x303848, 1.2));
+    const key = new THREE.DirectionalLight(0xfff3e4, 2.4); // teplé klíčové shora, chladné doplňkové zezadu
     key.position.set(5, 9, 7);
     const fill = new THREE.DirectionalLight(0x9db8ff, 0.9);
     fill.position.set(-6, 3, -5);
     scene.add(key, fill);
 
     const built: BuiltModel = BUILDERS[entry.id]();
-    scene.add(built.root);
+    // nosič modelu: při otevření model jemně „naskočí“ (měřítko), řez i štítky se drží modelu
+    const presenter = new THREE.Group();
+    presenter.add(built.root);
+    scene.add(presenter);
 
     // Rovina řezu sdílená všemi materiály modelu.
     const cs = entry.crossSection;
@@ -225,6 +220,7 @@ export default function Viewer3D(props: ViewerProps) {
     };
     document.addEventListener("visibilitychange", onVis);
     let reduced = prefersReducedMotion();
+    let enterT = reduced ? 1 : 0;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onMq = () => {
       reduced = prefersReducedMotion();
@@ -312,12 +308,18 @@ export default function Viewer3D(props: ViewerProps) {
     function frame(now: number) {
       raf = 0;
       if (document.hidden || !onScreen) return;
-      const rawDt = now - last;
+      const rawDt = Math.max(0, now - last);
       last = now;
       const dt = Math.min(0.1, rawDt / 1000);
       const p = propsRef.current;
       const animating = entry.animated && p.playing;
       if (animating) simT += dt * p.speed;
+      const entering = enterT < 1;
+      if (entering) {
+        enterT = reduced ? 1 : Math.min(1, enterT + dt / 0.6);
+        presenter.scale.setScalar(0.86 + 0.14 * easeOutBack(enterT, 1.6));
+        dirtyRef.current = true;
+      }
 
       // Adaptivní rozlišení: při pomalém vykreslování se sníží, při rychlém se pomalu vrátí.
       if (animating || dirtyRef.current) {
@@ -347,7 +349,8 @@ export default function Viewer3D(props: ViewerProps) {
         renderer.render(scene, camera);
         placeLabels(p);
       }
-      schedule();
+      // další snímek navazuje na tento (čas se neměří od konce vykreslení, jinak by animace zpomalovaly)
+      if (!document.hidden && onScreen) raf = requestAnimationFrame(frame);
     }
     function schedule() {
       if (!raf && !document.hidden && onScreen) {
@@ -355,6 +358,10 @@ export default function Viewer3D(props: ViewerProps) {
         raf = requestAnimationFrame(frame);
       }
     }
+    // shadery a textury se připraví před prvním snímkem, plátno se pak plynule objeví
+    if (!reduced) presenter.scale.setScalar(0.86);
+    renderer.compile(scene, camera);
+    fadeInCanvas(renderer.domElement, reduced);
     schedule();
 
     return () => {
@@ -370,7 +377,8 @@ export default function Viewer3D(props: ViewerProps) {
       renderer.domElement.removeEventListener("webglcontextlost", onLost);
       controls.stopListenToKeyEvents();
       controls.dispose();
-      disposeTree(scene);
+      disposeObject(scene, false);
+      room.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();

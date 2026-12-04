@@ -27,7 +27,9 @@ export function Butterfly3D({ size = 84, className = "" }: { size?: number; clas
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(size, size);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
+        renderer.toneMapping = THREE.NeutralToneMapping;
+        // plátno se po prvním snímku plynule prolne přes statický render (žádné bliknutí při výměně)
+        renderer.domElement.style.cssText = "position:relative;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1)";
         host.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
@@ -151,13 +153,17 @@ export function Butterfly3D({ size = 84, className = "" }: { size?: number; clas
         butterfly.rotation.x = -0.35;
         scene.add(butterfly);
 
-        const clock = new THREE.Clock();
         let raf = 0;
+        let t = 0;
+        let last = performance.now();
         let visible = true;
         // Smyčka se plánuje jen když je motýl vidět a záložka je aktivní. Mimo to se nevolá
         // requestAnimationFrame vůbec, takže skrytý motýl nezatěžuje CPU.
         const kick = () => {
-          if (!raf && visible && !document.hidden && !stop) raf = requestAnimationFrame(tick);
+          if (!raf && visible && !document.hidden && !stop) {
+            last = performance.now(); // po pauze pokračuje plynule, bez skoku v čase
+            raf = requestAnimationFrame(tick);
+          }
         };
         const io = new IntersectionObserver(([e]) => {
           visible = e.isIntersecting;
@@ -165,11 +171,12 @@ export function Butterfly3D({ size = 84, className = "" }: { size?: number; clas
         });
         io.observe(host);
         document.addEventListener("visibilitychange", kick);
-        const tick = () => {
+        const tick = (now = performance.now()) => {
           raf = 0;
           if (!visible || document.hidden) return;
           raf = requestAnimationFrame(tick);
-          const t = clock.getElapsedTime();
+          t += Math.min(0.05, Math.max(0, now - last) / 1000);
+          last = now;
           // Mávání: rychlé mávnutí, pak chvíli plachtí; křídla se přitom lehce kroutí.
           const beat = Math.sin(t * 9) * (0.55 + 0.35 * Math.sin(t * 1.3));
           for (const { pivot, sx } of wings) {
@@ -181,8 +188,14 @@ export function Butterfly3D({ size = 84, className = "" }: { size?: number; clas
           butterfly.rotation.z = Math.sin(t * 1.1) * 0.12;
           renderer.render(scene, camera);
         };
+        renderer.compile(scene, camera);
         tick();
-        setLive(true);
+        requestAnimationFrame(() => {
+          if (stop) return;
+          renderer.domElement.style.opacity = "1";
+          // statický obrázek zmizí až po prolnutí
+          window.setTimeout(() => !stop && setLive(true), 520);
+        });
 
         cleanup = () => {
           cancelAnimationFrame(raf);
@@ -198,6 +211,7 @@ export function Butterfly3D({ size = 84, className = "" }: { size?: number; clas
             if (m.isMesh && m.geometry !== wingGeo) m.geometry.dispose();
           });
           renderer.dispose();
+          renderer.forceContextLoss();
           renderer.domElement.remove();
         };
       })

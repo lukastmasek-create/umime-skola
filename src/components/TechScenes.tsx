@@ -39,6 +39,7 @@ function useScene(host: React.RefObject<HTMLElement | null>, setup: Setup, minWi
         const s = setupRef.current(three, renderer, el);
         if (!s) {
           renderer.dispose();
+          renderer.forceContextLoss();
           renderer.domElement.remove();
           return;
         }
@@ -67,10 +68,13 @@ function useScene(host: React.RefObject<HTMLElement | null>, setup: Setup, minWi
             const m = o as InstanceType<T["Mesh"]>;
             if (m.geometry) m.geometry.dispose();
             const mat = m.material as InstanceType<T["Material"]> | InstanceType<T["Material"]>[] | undefined;
-            if (Array.isArray(mat)) mat.forEach((x) => x.dispose());
-            else mat?.dispose();
+            for (const x of mat ? [mat].flat() : []) {
+              for (const v of Object.values(x)) if (v && (v as InstanceType<T["Texture"]>).isTexture) (v as InstanceType<T["Texture"]>).dispose();
+              x.dispose();
+            }
           });
           renderer.dispose();
+          renderer.forceContextLoss(); // malé ikony mají každá svůj kontext; prohlížeč jich drží jen ~16
           renderer.domElement.remove();
         };
       })

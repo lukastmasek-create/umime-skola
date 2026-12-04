@@ -2,6 +2,8 @@ import * as THREE from "three";
 import type { StallKey, WorldId } from "@/lib/market-worlds";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { canvasTex, createStage, loadGltf, makeLoop, makeModel, softDot, std, type Figure } from "./kit";
+import { damp, precompile } from "@/lib/three-viewer";
+import { prefersReducedMotion } from "@/lib/motion";
 import { forestTrees, glowSprite, gradientSky, ground, hero, noiseTex, placeModel, rand, sparklePoints, sunLight, waterMat } from "./scenery";
 
 // Uživatelský obchod jako živá 3D scéna: náměstíčko s pěti tematickými stánky do oblouku (modely stanek-<svět>
@@ -358,6 +360,10 @@ export function createMarket3D(container: HTMLElement, opts: MarketOpts): Market
   scene.environmentIntensity = 0.4;
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1400);
   const cam = { theta: 0, phi: 0.42, dist: 23, target: new THREE.Vector3(0, 1.6, -3) };
+  // zobrazená kamera plynule dohání tažení a kolečko; při omezeném pohybu hned
+  const view = { theta: cam.theta, phi: cam.phi, dist: cam.dist };
+  const camLambda = prefersReducedMotion() ? 1000 : 9;
+  const stallScale = new Map<MarketSpot, number>();
   const resize = () => {
     const { w, h } = stage.size();
     renderer.setSize(w, h, false);
@@ -519,20 +525,21 @@ export function createMarket3D(container: HTMLElement, opts: MarketOpts): Market
   let raf = 0;
   let last = performance.now();
   let time = 0;
-  // mimo obrazovku (scroll, jiná část stránky) se nic nepočítá ani nekreslí
-  let onScreen = true;
-  const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting));
-  io.observe(container);
   const prevLabel = new Map<MarketSpot, string>();
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (document.hidden || !onScreen) return;
+    // mimo obrazovku (scroll, jiná část stránky) nebo na skryté záložce se nic nepočítá ani nekreslí
+    if (!stage.active()) return;
     time += dt;
     env.update(time, dt);
     for (const l of loops) l.update(dt);
-    stallObj.forEach((g, key) => g.scale.setScalar(hovered === key ? 1.04 : 1));
+    stallObj.forEach((g, key) => {
+      const k = damp(stallScale.get(key) ?? 1, hovered === key ? 1.04 : 1, 12, dt);
+      stallScale.set(key, k);
+      g.scale.setScalar(k);
+    });
     if (f) {
       const r = f.root;
       if (path.length) {
@@ -557,13 +564,10 @@ export function createMarket3D(container: HTMLElement, opts: MarketOpts): Market
       } else f.pose("stoji");
       f.update(dt);
     }
-    camera.position.set(
-      cam.target.x + Math.sin(cam.theta) * Math.cos(cam.phi) * cam.dist,
-      cam.target.y + Math.sin(cam.phi) * cam.dist,
-      cam.target.z + Math.cos(cam.theta) * Math.cos(cam.phi) * cam.dist,
-    );
-    camera.lookAt(cam.target);
-    sky?.position.copy(camera.position);
+    view.theta = damp(view.theta, cam.theta, camLambda, dt);
+    view.phi = damp(view.phi, cam.phi, camLambda, dt);
+    view.dist = damp(view.dist, cam.dist, camLambda, dt);
+    placeCamera();
     renderer.render(scene, camera);
     if (labelCb) {
       const { w, h } = stage.size();
@@ -581,10 +585,25 @@ export function createMarket3D(container: HTMLElement, opts: MarketOpts): Market
       if (changed.length) labelCb(changed);
     }
   };
-  void Promise.race([Promise.all(loads), new Promise((r) => window.setTimeout(r, 4000))]).then(() => {
-    stage.el.style.opacity = "1";
-  });
+  function placeCamera() {
+    camera.position.set(
+      cam.target.x + Math.sin(view.theta) * Math.cos(view.phi) * view.dist,
+      cam.target.y + Math.sin(view.phi) * view.dist,
+      cam.target.z + Math.cos(view.theta) * Math.cos(view.phi) * view.dist,
+    );
+    camera.lookAt(cam.target);
+    sky?.position.copy(camera.position);
+  }
+  // shadery a textury se připraví předem, ať první snímek po odkrytí nezadrhne
+  void Promise.race([Promise.all(loads), new Promise((r) => window.setTimeout(r, 4000))])
+    .then(() => {
+      if (disposed) return;
+      placeCamera();
+      precompile(renderer, scene, camera);
+      stage.el.style.opacity = "1";
+    });
   raf = requestAnimationFrame(frame);
+  let disposed = false;
 
   return {
     labels(cb) {
@@ -592,9 +611,9 @@ export function createMarket3D(container: HTMLElement, opts: MarketOpts): Market
     },
     open,
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
-      io.disconnect();
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);

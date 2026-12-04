@@ -2,13 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { DRACO_DECODER_PATH } from "@/lib/avatars3d";
 import { SLOTS, type Slot } from "@/lib/dress";
 import type { Mood, Worn } from "./DollSvg";
 import { prefersReducedMotion } from "@/lib/motion";
+import { contactShadow, damp, disposeObject, easeOutBack, roomEnvironment, sharedGltfLoader, viewerPixelRatio } from "@/lib/three-viewer";
 
 export type DollEvent = { id: number; kind: "happy" | "sad" | "dress" | "wave" | "finish"; slot?: Slot };
 
@@ -58,7 +55,7 @@ export default function DollView3D({
       handlers.current.onError();
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(viewerPixelRatio(2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.shadowMap.enabled = true;
@@ -69,8 +66,8 @@ export default function DollView3D({
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const room = roomEnvironment(renderer);
+    scene.environment = room.texture;
     scene.environmentIntensity = 0.85;
     const key = new THREE.DirectionalLight(0xfff1dc, 2.4);
     key.position.set(-2.5, 4, 4);
@@ -91,6 +88,10 @@ export default function DollView3D({
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
+    // měkká kontaktní skvrna pod chodidly: panenka stojí i tam, kam ostrý stín nedosáhne
+    const blob = contactShadow(0.55, 0.22);
+    blob.position.y = 0.002;
+    scene.add(blob);
 
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 30);
     const resize = () => {
@@ -114,6 +115,8 @@ export default function DollView3D({
     let model: THREE.Object3D | null = null;
     let mixer: THREE.AnimationMixer | null = null;
     let spin = 0; // ručně nastavené natočení
+    let shownSpin = 0; // zobrazené natočení plynule dohání tažení (setrvačnost místo trhání)
+    let enterT = -1; // nástup po načtení: 0 → 1
     let dragX: number | null = null;
     let lastEvent = -1;
     let moodTarget: Mood = "neutral";
@@ -121,8 +124,8 @@ export default function DollView3D({
     let blinkAt = 1.5 + Math.random() * 2;
     let blinkT = -1;
 
-    const draco = new DRACOLoader().setDecoderPath(DRACO_DECODER_PATH).setDecoderConfig({ type: "wasm" });
-    new GLTFLoader().setDRACOLoader(draco).load(
+    // sdílený loader (jeden Draco dekodér pro web); model se nesdílí, protože se mu mění barvy kusů
+    sharedGltfLoader().load(
       `/dolls/panenka-${dollId}.glb`,
       (gltf) => {
         if (disposed) return;
@@ -221,6 +224,10 @@ export default function DollView3D({
         };
         applyRef.current(state.current.worn, state.current.mood, state.current.event);
         mixer.update(0);
+        // shadery se přeloží hned, ať první snímek s panenkou nezadrhne; pak krátký nástup
+        renderer.compile(scene, camera);
+        enterT = reduceMotion ? 1 : 0;
+        pivot.scale.setScalar(reduceMotion ? 1 : 0.001);
         renderer.render(scene, camera);
         handlers.current.onReady?.();
       },
@@ -280,7 +287,14 @@ export default function DollView3D({
         const b = dict.blink;
         if (b !== undefined) inf[b] = blink;
       }
-      pivot.rotation.y = spin;
+      shownSpin = reduceMotion ? spin : damp(shownSpin, spin, 12, dt);
+      pivot.rotation.y = shownSpin;
+      if (enterT >= 0 && enterT < 1) {
+        enterT = Math.min(1, enterT + dt / 0.55);
+        const e = easeOutBack(enterT, 1.2);
+        pivot.scale.setScalar(Math.max(0.001, e));
+        blob.scale.setScalar(Math.max(0.001, Math.min(1, e)));
+      }
       renderer.render(scene, camera);
     };
     const visibility = new IntersectionObserver(([entry]) => {
@@ -301,15 +315,10 @@ export default function DollView3D({
       window.removeEventListener("pointercancel", onUp);
       mixer?.stopAllAction();
       if (model) mixer?.uncacheRoot(model);
-      scene.traverse((o) => {
-        const mesh = o as THREE.Mesh;
-        if (!mesh.isMesh) return;
-        mesh.geometry.dispose();
-        for (const m of [mesh.material].flat()) m.dispose();
-      });
-      pmrem.dispose();
-      draco.dispose();
+      disposeObject(scene);
+      room.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     };
   }, [dollId]);

@@ -1,29 +1,15 @@
 import * as THREE from "three";
-import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { DRACO_DECODER_PATH } from "@/lib/avatars3d";
+import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
+import { loadGltfCached, roomEnvironment, viewerPixelRatio, watchActivity } from "@/lib/three-viewer";
 
 // Společný základ 3D městečka: načtení postav z Blenderu (public/avatars-3d, animace „klid“ a „radost“),
 // procedurální chůze (pohupování, náklon, mávání rukama) a pomocníci pro 3D cut scény (plátno, překryv, úklid).
 
 export const figureUrl = (name: string) => `/home/mesto3d/${name}.glb`;
 
-let loader: GLTFLoader | null = null;
-const cache = new Map<string, Promise<GLTF>>();
-
+// Sdílený loader a mezipaměť GLB celého webu (jeden Draco dekodér i pro žebříček, panenky…).
 export function loadGltf(url: string): Promise<GLTF> {
-  if (!loader) {
-    const draco = new DRACOLoader().setDecoderPath(DRACO_DECODER_PATH).setDecoderConfig({ type: "wasm" });
-    loader = new GLTFLoader().setDRACOLoader(draco);
-  }
-  let p = cache.get(url);
-  if (!p) {
-    p = loader.loadAsync(url);
-    cache.set(url, p);
-    p.catch(() => cache.delete(url));
-  }
-  return p;
+  return loadGltfCached(url);
 }
 
 export type Pose = "chuze" | "stoji" | "radost";
@@ -111,6 +97,8 @@ export type Stage = {
   overlay: HTMLDivElement;
   size: () => { w: number; h: number };
   env: THREE.Texture;
+  /** Plátno je na obrazovce a záložka je vidět (jinak se nemusí nic počítat ani kreslit). */
+  active: () => boolean;
   dispose: (scenes: THREE.Object3D[]) => void;
 };
 
@@ -122,7 +110,7 @@ export function createStage(container: HTMLElement): Stage | null {
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(viewerPixelRatio());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -142,9 +130,9 @@ export function createStage(container: HTMLElement): Stage | null {
     '<div data-flash style="position:absolute;inset:0;background:#fff;opacity:0"></div>';
   el.appendChild(overlay);
   container.appendChild(el);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
+  const room = roomEnvironment(renderer);
+  const env = room.texture;
+  const activity = watchActivity(container);
   const size = () => ({ w: Math.max(1, container.clientWidth), h: Math.max(1, container.clientHeight) });
   const { w, h } = size();
   renderer.setSize(w, h, false);
@@ -154,7 +142,9 @@ export function createStage(container: HTMLElement): Stage | null {
     overlay,
     size,
     env,
+    active: activity.active,
     dispose(scenes) {
+      activity.stop();
       for (const s of scenes)
         s.traverse((o) => {
           const m = o as THREE.Mesh;
@@ -162,7 +152,7 @@ export function createStage(container: HTMLElement): Stage | null {
           if (m.geometry) m.geometry.dispose();
           if (m.material) for (const mt of [m.material].flat()) disposeMat(mt as THREE.Material);
         });
-      env.dispose();
+      room.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       el.remove();

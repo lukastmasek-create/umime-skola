@@ -70,8 +70,9 @@ export default function MoleculeScene3D(props: MoleculeSceneProps) {
     }
     const h = host;
     const { scene, camera, canvas, controls } = h;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x6677aa, 1.0));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+    // okolí (environment v sceneHost) přidává měkké světlo, nebe/zem je proto o kus slabší
+    scene.add(new THREE.HemisphereLight(0xeef3ff, 0x5a6596, 0.8));
+    const sun = new THREE.DirectionalLight(0xfff5e8, 2.2); // teplé klíčové, chladné doplňkové (rim)
     sun.position.set(4, 7, 6);
     scene.add(sun);
     const rim = new THREE.DirectionalLight(0x9fb8ff, 0.8);

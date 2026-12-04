@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { reducedMotion } from "./webgl";
+import { fadeInCanvas, roomEnvironment } from "@/lib/three-viewer";
 
 // Společný „hostitel“ scény: renderer, kamera, ovládání myší/dotykem/klávesnicí, smyčka vykreslování,
 // která se zastaví mimo obrazovku i při skryté záložce, adaptivní rozlišení a úklid všech GPU zdrojů.
@@ -38,6 +39,9 @@ export function createSceneHost(container: HTMLElement, opts: SceneHostOptions =
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: opts.background == null, powerPreference: "default" });
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  // neutrální tónování drží barvy prvků a dílů, jen změkčí přepálené odlesky
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1;
   const canvas = renderer.domElement;
   canvas.style.display = "block";
   canvas.style.width = "100%";
@@ -45,9 +49,14 @@ export function createSceneHost(container: HTMLElement, opts: SceneHostOptions =
   canvas.style.touchAction = "none";
   canvas.tabIndex = 0;
   container.appendChild(canvas);
+  fadeInCanvas(canvas, reduced);
 
   const scene = new THREE.Scene();
   if (opts.background != null) scene.background = new THREE.Color(opts.background);
+  // měkké odlesky okolí: kovové díly a lesklé atomy bez nich působí ploše a tmavě
+  const room = roomEnvironment(renderer);
+  scene.environment = room.texture;
+  scene.environmentIntensity = 0.45;
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
   camera.position.set(...(opts.cameraPosition ?? [6, 4, 9]));
 
@@ -67,6 +76,7 @@ export function createSceneHost(container: HTMLElement, opts: SceneHostOptions =
   let intersecting = true;
   let last = performance.now();
   let elapsed = 0;
+  let inLoop = false;
   const frameTimes: number[] = [];
 
   const resize = () => {
@@ -94,7 +104,8 @@ export function createSceneHost(container: HTMLElement, opts: SceneHostOptions =
   document.addEventListener("visibilitychange", onVisibility);
   const onChange = () => {
     needsRender = true;
-    schedule();
+    // uvnitř smyčky (změna z controls.update) si další snímek naplánuje smyčka sama a čas běží dál
+    if (!inLoop) schedule();
   };
   controls.addEventListener("change", onChange);
 
@@ -126,7 +137,10 @@ export function createSceneHost(container: HTMLElement, opts: SceneHostOptions =
     last = now;
     elapsed += dt;
     const t0 = performance.now();
-    controls.update();
+    // update() vrací true, dokud se kamera (i doběh tlumení) hýbe
+    inLoop = true;
+    const moving = controls.update();
+    inLoop = false;
     opts.onFrame?.(dt, elapsed);
     const animating = opts.continuous?.() ?? false;
     if (animating || needsRender) {
@@ -134,7 +148,8 @@ export function createSceneHost(container: HTMLElement, opts: SceneHostOptions =
       needsRender = false;
       if (animating) adapt(Math.max(dt * 1000, performance.now() - t0));
     }
-    if (!raf && (animating || controls.enableDamping)) raf = requestAnimationFrame(loop);
+    // V klidu se smyčka zastaví úplně (žádné prázdné snímky); probudí ji ovládání, invalidate() nebo viditelnost.
+    if (!raf && (animating || moving || needsRender)) raf = requestAnimationFrame(loop);
   }
 
   function schedule() {
@@ -163,6 +178,7 @@ export function createSceneHost(container: HTMLElement, opts: SceneHostOptions =
       canvas.removeEventListener("webglcontextrestored", onRestored);
       controls.dispose();
       disposeTree(scene);
+      room.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();

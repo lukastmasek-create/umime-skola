@@ -1062,9 +1062,10 @@ export function RunnerGame({
       projectiles: [] as { mesh: THREE.Mesh; t: number; from: THREE.Vector3; to: THREE.Vector3 }[],
     };
 
-    // ----- Renderer a scéna (vyšší rozlišení: supersampling i na běžných displejích)
+    // ----- Renderer a scéna (vyšší rozlišení: supersampling i na běžných displejích; strop 2, nad ním už
+    // oko rozdíl nepozná a telefony s ×3 displejem by kreslily o polovinu víc pixelů)
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio, 1.5), 2.5));
+    renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio, 1.5), 2));
     texAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
@@ -1917,6 +1918,7 @@ export function RunnerGame({
       projGeo.dispose();
       projMat.dispose();
       renderer.dispose();
+      renderer.forceContextLoss(); // kontext se vrátí hned, ne až po úklidu paměti (další hra ho potřebuje)
       renderer.domElement.remove();
     };
     // Texty se mění jen s jazykem; hra se staví znovu jen pro nový plán.
