@@ -610,3 +610,71 @@
 .escape-voxel-dialog::backdrop {
   background: #080c22bd;
 }
+
+/* Each puzzle editor carries a close-up of its target and the prop for its controls. */
+.escape-voxel-dialog {
+  --puzzle-metal: #a986d0;
+  --puzzle-surface: #222747;
+}
+
+.escape-voxel-dialog[data-device="route"] { --puzzle-metal: #93d981; --puzzle-surface: #203d38; }
+.escape-voxel-dialog[data-device="circuit"] { --puzzle-metal: #6cf0d1; --puzzle-surface: #163d49; }
+.escape-voxel-dialog[data-device="mosaic"] { --puzzle-metal: #c497fd; --puzzle-surface: #392952; }
+.escape-voxel-dialog[data-device="balance"] { --puzzle-metal: #f8c575; --puzzle-surface: #45344a; }
+.escape-voxel-dialog[data-device="switches"] { --puzzle-metal: #8ed6ff; --puzzle-surface: #293d5d; }
+.escape-voxel-dialog[data-device="wheels"] { --puzzle-metal: #ffb57d; --puzzle-surface: #53374b; }
+.escape-voxel-dialog[data-device="keypad"] { --puzzle-metal: #b6aaff; --puzzle-surface: #313457; }
+.escape-voxel-dialog[data-device="sliders"] { --puzzle-metal: #e6a1e8; --puzzle-surface: #402d52; }
+.escape-voxel-dialog[data-device="wires"] { --puzzle-metal: #8ed8eb; --puzzle-surface: #283f61; }
+.escape-voxel-dialog[data-device="drawers"] { --puzzle-metal: #e6b278; --puzzle-surface: #4a3543; }
+.escape-voxel-dialog[data-device="swap"] { --puzzle-metal: #e89ee5; --puzzle-surface: #3d2c53; }
+.escape-voxel-dialog[data-device="rack"] { --puzzle-metal: #f1d286; --puzzle-surface: #45394f; }
+.escape-voxel-dialog[data-device="tuner"] { --puzzle-metal: #8ce2d2; --puzzle-surface: #25434c; }
+.escape-voxel-dialog[data-device="switchboard"] { --puzzle-metal: #ff9a8d; --puzzle-surface: #513748; }
+.escape-voxel-dialog[data-device="inscription"] { --puzzle-metal: #e7d2a4; --puzzle-surface: #46374f; }
+
+.escape-puzzle-art {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  height: clamp(5.2rem, 26vw, 8rem);
+  margin-block-end: 1rem;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--puzzle-metal) 80%, #353454);
+  background: #171d35;
+  box-shadow: 0 3px #151931;
+}
+
+.escape-puzzle-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.escape-puzzle-art > img {
+  object-fit: cover;
+}
+
+.escape-puzzle-device {
+  min-width: 0;
+  min-height: 0;
+  padding: .2rem .35rem;
+  border-inline-start: 2px solid var(--puzzle-metal);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11px, #d5e0ff16 11px 12px),
+    repeating-linear-gradient(0deg, transparent 0 11px, #d5e0ff16 11px 12px),
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--puzzle-metal) 30%, var(--puzzle-surface)), var(--puzzle-surface) 75%);
+}
+
+.escape-puzzle-device img {
+  object-fit: contain;
+  filter: drop-shadow(0 3px 1px #080b22a0);
+}
+
+.escape-voxel-dialog[data-device] :is(.escape-mechanism, .escape-combination, .escape-tuner) {
+  border-color: color-mix(in srgb, var(--puzzle-metal) 66%, #4f6185);
+  background: var(--puzzle-surface);
+}
+
+.escape-voxel-dialog[data-device] :is(.escape-order-slots button, .escape-match-drawers label) {
+  border-inline-start: 4px solid var(--puzzle-metal);
+}

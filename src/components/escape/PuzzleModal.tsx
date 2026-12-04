@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { getMechanismText } from "@/i18n/escape-mechanisms";
 import { ROOM_PUZZLES, swapTiles } from "@/lib/escape/mechanisms";
 import { PxIcon } from "@/components/pixel/PixelKit";
 import { CombinationLock } from "./CombinationLock";
 import { MechanismBoard } from "./MechanismBoard";
+import { voxelArt } from "./RoomScene";
 import type { Puzzle } from "@/lib/escape/types";
 import type { EscapeText } from "@/i18n/escape";
 
@@ -47,6 +49,12 @@ export function PuzzleModal({
   const tuner = profile?.choice === "tuner";
   const code = puzzle.type === "code" ? puzzle.answers.find((answer) => /^[0-9]+$/.test(answer)) : undefined;
   const lock = code && profile ? profile.lock : undefined;
+  const device = mechanism?.kind ?? {
+    code: lock ?? "inscription",
+    choice: tuner ? "tuner" : "switchboard",
+    order: orderedTiles ? "swap" : "rack",
+    match: profile?.match ?? "wires",
+  }[puzzle.type];
   const boardText = getMechanismText(locale);
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -113,6 +121,7 @@ export function PuzzleModal({
     <dialog
       ref={dialogRef}
       className="escape-voxel-dialog"
+      data-device={device}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
@@ -130,6 +139,26 @@ export function PuzzleModal({
           <button ref={closeRef} type="button" onClick={onClose} className="text-sm font-semibold text-[var(--muted)] hover:underline">
             {ui.close}
           </button>
+        </div>
+        <div className="escape-puzzle-art" aria-hidden="true">
+          <Image
+            src={voxelArt(roomId, `puzzles/${puzzle.id}`)}
+            alt=""
+            width={480}
+            height={208}
+            loading="eager"
+            unoptimized
+          />
+          <div className="escape-puzzle-device">
+            <Image
+              src={voxelArt("devices", device)}
+              alt=""
+              width={240}
+              height={176}
+              loading="eager"
+              unoptimized
+            />
+          </div>
         </div>
         <p className="mb-4 text-sm text-[var(--muted)]">{mechanism ? help[0] : puzzle.prompt}</p>
 
