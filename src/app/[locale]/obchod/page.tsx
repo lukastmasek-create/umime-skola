@@ -12,6 +12,7 @@ import { getPlayerMarketText } from "@/i18n/player-market";
 import { staticPageMetadata } from "@/lib/seo";
 import { ShopModel } from "@/components/ShopModel";
 import "@/components/account-surfaces.css";
+import { PageBackdrop } from "@/components/PageBackdrop";
 
 export const revalidate = 0;
 
@@ -68,6 +69,7 @@ export default async function ShopPage({
 
   return (
     <div className="shop-pcard mx-auto max-w-[96rem] px-4 py-6 sm:px-6 sm:py-10 lg:px-10">
+      <PageBackdrop variant="arcade" />
       <GammyShop
         locale={locale as Locale}
         loggedIn={!!userId}

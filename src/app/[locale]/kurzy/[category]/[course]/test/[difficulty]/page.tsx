@@ -8,6 +8,7 @@ import { LastCourseMark } from "@/components/LastCourseMark";
 import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 import { loadRotation, optionalUserId, rotationKey } from "@/lib/game-progress";
 import { rotationOrder, type SeenRounds } from "@/lib/game-rotation";
+import { PageBackdrop } from "@/components/PageBackdrop";
 
 export const revalidate = 0;
 
@@ -87,6 +88,7 @@ export default async function CourseTestPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <PageBackdrop variant="library" />
       <LastCourseMark category={categorySlug} course={courseSlug} title={courseTitle} kind="test" difficulty={difficulty} />
       <TestRunner
         locale={locale as Locale}

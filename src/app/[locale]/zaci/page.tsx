@@ -4,6 +4,7 @@ import { FEATURE_KEYS, getAudiencePagesText, type FeatureKey } from "@/i18n/audi
 import { isLocale, type Locale } from "@/i18n/config";
 import { staticPageMetadata } from "@/lib/seo";
 import StudentFeatureCard from "@/components/StudentFeatureCard";
+import { PageBackdrop } from "@/components/PageBackdrop";
 
 export const generateMetadata = staticPageMetadata("/zaci");
 
@@ -48,7 +49,8 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
   const heading = { fontFamily: "var(--font-heading)" };
 
   return (
-    <div className="relative isolate overflow-hidden">
+    <div className="pbd-host relative isolate overflow-hidden">
+      <PageBackdrop variant="meadow-dawn" />
       {/* Měkké barevné pozadí za stránkou */}
       <div
         aria-hidden="true"
