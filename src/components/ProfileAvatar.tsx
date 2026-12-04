@@ -78,6 +78,8 @@ export function ProfileAvatar({
           mood={mood}
           form={form}
           formRef={formRef}
+          clickTransforms={Boolean(transformLabels)}
+          onTransform={(on) => setTransformed({ model, on })}
           onReady={() => setState({ model, status: "ready" })}
           onError={() => setState({ model, status: "failed" })}
         />

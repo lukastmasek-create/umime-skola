@@ -122,6 +122,8 @@ export default function Avatar3D({
   mood,
   form,
   formRef,
+  clickTransforms,
+  onTransform,
 }: {
   src: string;
   label: string;
@@ -137,6 +139,9 @@ export default function Avatar3D({
   // který vrací, jestli je postava po přepnutí proměněná.
   form?: AvatarForm | null;
   formRef?: { current: (() => boolean) | null };
+  // Kliknutí na postavu ji promění (místo radosti), když má svůj tvar; onTransform hlásí nový stav.
+  clickTransforms?: boolean;
+  onTransform?: (on: boolean) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const moodRef = useRef(mood);
@@ -144,9 +149,9 @@ export default function Avatar3D({
     moodRef.current = mood;
   }, [mood]);
   // Callbacky v refu, aby se scéna nestavěla znovu při každém renderu rodiče.
-  const handlers = useRef({ onReady, onError, onParts });
+  const handlers = useRef({ onReady, onError, onParts, onTransform, clickTransforms });
   useEffect(() => {
-    handlers.current = { onReady, onError, onParts };
+    handlers.current = { onReady, onError, onParts, onTransform, clickTransforms };
   });
   // Úpravy vzhledu se použijí bez nového sestavení scény.
   const formSpec = useRef(form);
@@ -582,7 +587,10 @@ export default function Avatar3D({
       (shape?.group ?? model).rotation.y += dx * 0.012;
     };
     const onUp = () => {
-      if (dragX !== null && moved < 6) playJoy();
+      if (dragX !== null && moved < 6) {
+        if (handlers.current.clickTransforms && formSpec.current) handlers.current.onTransform?.(toggleForm());
+        else playJoy();
+      }
       dragX = null;
     };
     // Posouvání stránky prstem gesto zruší: nic se nespustí ani neotočí.
