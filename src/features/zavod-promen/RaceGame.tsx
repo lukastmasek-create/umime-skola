@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type Ref } from "react";
 import { Avatar } from "@/components/Avatar";
 import { AVATARS, DEFAULT_AVATAR, getAvatar } from "@/lib/avatars";
 import { useAccount } from "@/lib/use-account";
@@ -78,6 +78,15 @@ export default function RaceGame() {
   const [settings, setSettings] = useState<Settings>({ avatar: DEFAULT_AVATAR, subject: "mix", tempo: "normal" });
   const [touched, setTouched] = useState(false);
   const [run, setRun] = useState<Run | null>(null);
+  const startButton = useRef<HTMLButtonElement>(null);
+  const returnToSetup = useRef(false);
+
+  useEffect(() => {
+    if (!run && returnToSetup.current) {
+      returnToSetup.current = false;
+      startButton.current?.focus();
+    }
+  }, [run]);
 
   // Uložené nastavení, jinak avatar z účtu.
   useEffect(() => {
@@ -116,16 +125,24 @@ export default function RaceGame() {
           key={run.key}
           run={run}
           onAgain={() => setRun((previous) => makeRun(previous?.settings ?? settings, (previous?.key ?? 0) + 1))}
-          onSettings={() => setRun(null)}
+          onSettings={() => {
+            returnToSetup.current = true;
+            setRun(null);
+          }}
         />
       ) : (
-        <Menu settings={settings} update={update} onStart={start} />
+        <Menu settings={settings} update={update} onStart={start} startButton={startButton} />
       )}
     </div>
   );
 }
 
-function Menu({ settings, update, onStart }: { settings: Settings; update: (patch: Partial<Settings>) => void; onStart: () => void }) {
+function Menu({ settings, update, onStart, startButton }: {
+  settings: Settings;
+  update: (patch: Partial<Settings>) => void;
+  onStart: () => void;
+  startButton: Ref<HTMLButtonElement>;
+}) {
   const chosen = getAvatar(settings.avatar);
   return (
     <section className="zp-menu" aria-labelledby="zp-title">
@@ -212,7 +229,7 @@ function Menu({ settings, update, onStart }: { settings: Settings; update: (patc
             <p>{T.howGate}</p>
           </div>
 
-          <button type="button" className="zp-start" onClick={onStart}>
+          <button type="button" ref={startButton} className="zp-start" onClick={onStart}>
             {T.start}
           </button>
         </div>
@@ -243,6 +260,8 @@ function FormIcon({ form }: { form: FormId }) {
 function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void; onSettings: () => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasHost = useRef<HTMLDivElement>(null);
+  const pauseButton = useRef<HTMLButtonElement>(null);
+  const pauseDialog = useRef<HTMLDialogElement>(null);
   const engineRef = useRef<RaceEngine | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [hud, setHud] = useState<HudState | null>(null);
@@ -329,16 +348,29 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
     });
   }, []);
 
+  useEffect(() => {
+    const dialog = pauseDialog.current;
+    if (!paused || !racing || !dialog) return;
+    const active = document.activeElement;
+    const opener = active instanceof HTMLElement && stageRef.current?.contains(active) ? active : pauseButton.current;
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [paused, racing]);
+
   // Klávesy: ← → / A D pruhy, 1–4 proměny, P nebo Esc pauza.
   useEffect(() => {
     if (!racing) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       const engine = engineRef.current;
       if (!engine) return;
       const key = e.key.toLowerCase();
       if (key === "p" || key === "escape") {
-        if (key === "escape" && document.fullscreenElement) return;
+        // Escape is handled by the open dialog or by the browser's native fullscreen.
+        if (e.repeat || (key === "escape" && (paused || document.fullscreenElement))) return;
         e.preventDefault();
         togglePause();
         return;
@@ -456,7 +488,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
                   <span className="sr-only">{T.time}: </span>
                   {formatTime(hud.time)}
                 </div>
-                <button type="button" className="zp-icon-btn" onClick={() => togglePause()} aria-label={paused ? T.resume : T.pause} title={`${T.pause} (P)`}>
+                <button ref={pauseButton} type="button" className="zp-icon-btn" onClick={() => togglePause()} aria-label={T.pause} aria-haspopup="dialog" title={`${T.pause} (P)`}>
                   {paused ? "▶" : "❚❚"}
                 </button>
                 <button type="button" className="zp-icon-btn" onClick={toggleFullscreen} aria-label={fullscreen ? T.exitFullscreen : T.fullscreen} title={fullscreen ? T.exitFullscreen : T.fullscreen}>
@@ -547,11 +579,19 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
             </div>
 
             {paused && (
-              <div className="zp-overlay zp-pause">
-                <h2>{T.paused}</h2>
+              <dialog
+                ref={pauseDialog}
+                className="zp-pause"
+                aria-labelledby="zp-pause-title"
+                onCancel={(event) => {
+                  event.preventDefault();
+                  togglePause(false);
+                }}
+              >
+                <h2 id="zp-pause-title">{T.paused}</h2>
                 <button type="button" className="zp-start" onClick={() => togglePause(false)}>{T.resume}</button>
                 <button type="button" className="zp-btn" onClick={onSettings}>{T.quit}</button>
-              </div>
+              </dialog>
             )}
           </>
         )}
