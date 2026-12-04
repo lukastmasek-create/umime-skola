@@ -9,7 +9,7 @@ export default async function BasePage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
 
   return (
-    <GamePageScenery variant="orbit" idleWorld="zakladna">
+    <GamePageScenery variant="orbit">
       <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <BaseGame locale={locale as Locale} />

@@ -30,6 +30,7 @@ type Props = {
 };
 
 const WORLD_DIR = "/home/subjects";
+const HOVER_PREVIEW_DELAY_MS = 500;
 const COMPLETED = tr8(
   "Dokončeno: {done} z {total}",
   "Courses completed: {done} of {total}",
@@ -70,6 +71,7 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
   const [preview, setPreview] = useState<{ host: HTMLElement; selected: string; slug: string; visible: boolean } | null>(null);
   const [bursts, setBursts] = useState<{ id: number; slug: string }[]>([]);
   const frame = useRef(0);
+  const previewTimer = useRef(0);
   const timers = useRef(new Set<number>());
   const nextBurst = useRef(0);
 
@@ -98,6 +100,8 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
       pending.forEach((timer) => window.clearTimeout(timer));
     };
   }, []);
+
+  useEffect(() => () => window.clearTimeout(previewTimer.current), [category, grade, selectedSlug]);
 
   // The card leans toward the pointer and a soft light follows it. The slot (not the tilted card) is measured so the
   // rectangle stays stable while the card rotates. Touch pointers and both motion settings skip all of it.
@@ -136,13 +140,21 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
     timers.current.add(timer);
   };
 
-  const startPreview = (item: SubjectCardItem) => {
+  const startPreview = (item: SubjectCardItem, delay = 0) => {
+    window.clearTimeout(previewTimer.current);
     if (!selectedSlug || item.active) return;
-    // Filter links can replace the server-rendered backdrop without remounting these cards.
-    const host = root.current?.closest(".sb-page")?.querySelector<HTMLElement>(".sb-bg");
-    if (host) setPreview({ host, selected: selectedSlug, slug: item.slug, visible: true });
+    const showPreview = () => {
+      // Filter links can replace the server-rendered backdrop without remounting these cards.
+      const host = root.current?.closest(".sb-page")?.querySelector<HTMLElement>(".sb-bg");
+      if (host) setPreview({ host, selected: selectedSlug, slug: item.slug, visible: true });
+    };
+    if (delay) previewTimer.current = window.setTimeout(showPreview, delay);
+    else showPreview();
   };
-  const stopPreview = () => setPreview((current) => current?.visible ? { ...current, visible: false } : current);
+  const stopPreview = () => {
+    window.clearTimeout(previewTimer.current);
+    setPreview((current) => current?.visible ? { ...current, visible: false } : current);
+  };
 
   return (
     <nav ref={root} aria-label={ariaLabel} className="sc-nav">
@@ -163,10 +175,10 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
                 className="sc-card"
                 aria-current={item.active ? "page" : undefined}
                 aria-describedby={progressId}
-                onPointerEnter={(event) => { if (event.pointerType === "mouse") startPreview(item); }}
+                onPointerEnter={(event) => { if (event.pointerType === "mouse") startPreview(item, HOVER_PREVIEW_DELAY_MS); }}
                 onPointerMove={track}
                 onPointerLeave={(event) => { settle(event); stopPreview(); }}
-                onClick={() => burst(item.slug)}
+                onClick={() => { stopPreview(); burst(item.slug); }}
                 onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) startPreview(item); }}
                 onBlur={stopPreview}
               >

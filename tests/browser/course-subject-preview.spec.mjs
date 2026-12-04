@@ -21,6 +21,10 @@ for (const direct of [true, false]) {
     await expect(math).toHaveAttribute("aria-current", "page");
     await expect(page.locator(".sb-bg > img").first()).toHaveAttribute("src", /matematika-bg/);
     await physics.hover();
+    await math.hover();
+    await page.waitForTimeout(600);
+    await expect(page.locator(".sb-bg .sb-preview")).toHaveCount(0);
+    await physics.hover();
     await expect(preview).toHaveAttribute("src", /fyzika-bg/, { timeout: 3500 });
     expect(new URL(page.url()).searchParams.get("predmet")).toBe("matematika");
     await page.mouse.move(5, 5);

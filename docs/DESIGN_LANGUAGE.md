@@ -112,7 +112,7 @@ The header underline repeats the logo block face colors in reading order: blue `
 
 `kurzy/[category]/catalog-controls.css` scopes the primary-school grade and mobile subject filters to `.course-catalog[data-category="zakladni"]`. Use bordered raised controls, readable Onest labels, a gold selected state with `aria-current`, a free-flowing wrapping row of label-sized grade controls, and subject icons/counts on phones. Course-list actions use the same gold accent. Preserve filter URLs, locale prefixes, island navigation and existing course data; respect theme and motion preferences.
 
-Primary-school refinement: avoid a table-like filter grid on both phones and desktop. Keep filter labels at 1rem and allow wrapping without shrinking. Apply stepped pixel corners only to main `.course-paper` cards, with a matching inset surface and subject accent edge; preserve normal rounded filter controls. Course titles/descriptions stay in document flow, and grade badges wrap below titles when space is limited.
+Primary-school refinement: avoid a table-like filter grid on both phones and desktop. Keep filter labels at 1rem and allow wrapping without shrinking. The main `.course-paper` cards have a stepped subject-colored edge, an inset surface and a fixed stepped ink shadow. Course titles use a warm, theme-aware text color and descriptions stay in document flow. Each card is one link with a raised gold action and a single arrow. Keep rounded filter controls.
 
 Primary-school search: the search uses an unfilled outer container and a stepped yellow field border, 16–24px responsive padding, a visible wrapping Onest label and a full-width inset search field at 1rem. Keep a clear keyboard focus state. This variant applies only to Základní škola; other categories keep their existing search, and the small grade/subject filters stay rounded. Search queries remain single-line, with the full prompt available in the wrapping label.
 
@@ -202,7 +202,7 @@ Game endings use a result header, labelled score and reward tiles, and prominent
 
 ### Subject backdrops (2026-12-02)
 
-`/kurzy/<category>?predmet=<slug>` shows a generated pixel-art backdrop for the chosen subject, `public/home/subjects/<slug>-bg-v1.webp` (1536 × 1024, recompressed to about 200 KB; PNG sources in `docs/art-sources/subjects/`; prompts in `docs/COURSE_BACKGROUND_PROMPTS.md`). It reuses the `/kurzy` approach: a decorative sticky layer one viewport tall (`.sb-bg` in `kurzy/[category]/subject-bg.css`) with a navy shade, and the heading switches to cream with a text shadow. Without a selected subject the page has no backdrop. There are no portrait versions yet, so phones use the landscape image with `object-fit: cover`.
+`/kurzy/<category>?predmet=<slug>` shows a generated pixel-art backdrop for the chosen subject, `public/home/subjects/<slug>-bg-v1.webp` (1536 × 1024, recompressed to about 200 KB; PNG sources in `docs/art-sources/subjects/`; prompts in `docs/COURSE_BACKGROUND_PROMPTS.md`). It reuses the `/kurzy` approach: a decorative sticky layer one viewport tall (`.sb-bg` in `kurzy/[category]/subject-bg.css`) with a navy shade, and the heading switches to cream with a text shadow. Other subjects preview after 500 ms of mouse hover or immediately on keyboard focus. Leaving a card clears any pending preview. Without a selected subject the page has no backdrop. There are no portrait versions yet, so phones use the landscape image with `object-fit: cover`.
 
 ### Homepage card depth (2026-12-03)
 

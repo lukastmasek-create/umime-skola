@@ -37,14 +37,14 @@ type Extra = {
 type Load<T> = "loading" | "error" | T;
 
 const DASHBOARD_ART = {
-  courses: "/home/overview/night-village/courses.webp",
-  games: "/home/overview/night-village/games.webp",
-  boards: "/home/overview/night-village/boards.webp",
-  pets: "/home/overview/night-village/pets.webp",
-  inventory: "/home/overview/night-village/inventory.webp",
-  achievements: "/home/overview/night-village/achievements.webp",
-  friends: "/home/overview/night-village/friends.webp",
-  shop: "/home/overview/night-village/shop.webp",
+  courses: "/home/overview/night-village/courses.webp?v=2",
+  games: "/home/overview/night-village/games.webp?v=2",
+  boards: "/home/overview/night-village/boards.webp?v=2",
+  pets: "/home/overview/night-village/pets.webp?v=2",
+  inventory: "/home/overview/night-village/inventory.webp?v=2",
+  achievements: "/home/overview/night-village/achievements.webp?v=2",
+  friends: "/home/overview/night-village/friends.webp?v=2",
+  shop: "/home/overview/night-village/shop.webp?v=2",
 };
 
 const nf = (locale: Locale, n: number) => new Intl.NumberFormat(locale).format(n);
@@ -136,8 +136,8 @@ export function DashboardView({
   return (
     <div className="dash">
       <picture className="dash-landscape">
-        <source media="(max-width: 639px)" srcSet="/home/overview/night-village/landscape-mobile.webp" />
-        <img src="/home/overview/night-village/landscape.webp" alt="" width={960} height={1440} decoding="async" />
+        <source media="(max-width: 639px)" srcSet="/home/overview/night-village/landscape-mobile.webp?v=2" />
+        <img src="/home/overview/night-village/landscape.webp?v=2" alt="" width={960} height={1440} decoding="async" />
       </picture>
       <div className="dash-night-sky" aria-hidden="true" />
       <DashSidebar t={t} hrefs={hrefs} settingsHref={`${p}/nastaveni`} settingsLabel={settingsLabel} />

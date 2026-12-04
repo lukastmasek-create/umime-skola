@@ -9,7 +9,7 @@ export default async function PetsPage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
 
   return (
-    <GamePageScenery variant="grove" idleWorld="mazlicci">
+    <GamePageScenery variant="grove">
       <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <PetGame locale={locale as Locale} />

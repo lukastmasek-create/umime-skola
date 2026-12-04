@@ -10,7 +10,7 @@ export default async function EconomyPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
 
   return (
-    <GamePageScenery variant="city" idleWorld="ekonomika">
+    <GamePageScenery variant="city">
       {/* Tržní zprávy patří ke hře, ne do hlavičky celého webu. */}
       <EconomyTicker locale={locale as Locale} inGame />
       <div className="game-shell">
