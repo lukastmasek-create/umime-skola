@@ -1,5 +1,7 @@
-import { withFallbacks } from "./config";
+import { tr8, withFallbacks } from "./config";
 import type { Locale } from "./config";
+
+export const dailyQuizRetryLabel = tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Попробовать снова", "Спробувати знову", "もう一度試す", "Intentar de nuevo", "Réessayer");
 
 export type DailyQuizText = {
   nav: string;
