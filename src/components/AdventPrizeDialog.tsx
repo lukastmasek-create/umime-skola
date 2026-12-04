@@ -55,7 +55,11 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      // A scrollable body can otherwise become the browser’s initial focus target.
+      dialog.querySelector<HTMLButtonElement>(".advent-wear, .advent-quiz-option, .advent-close")?.focus();
+    }
     return () => {
       if (dialog.open) dialog.close();
     };
@@ -106,65 +110,69 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
       }}
     >
       <div className="advent-dialog-card home-main-frame">
-        {view.fresh && (
-          <div className="advent-confetti" aria-hidden="true">
-            {CONFETTI.map((piece, i) => (
-              <i key={i} style={{ "--l": `${piece.left}%`, "--dl": `${piece.delay}s`, "--du": `${piece.duration}s`, "--dr": `${piece.drift}px`, "--c": piece.color } as Vars} />
-            ))}
-          </div>
-        )}
-        <h3 id="advent-dialog-title">{fillAdvent(t.giftTitle, { d: view.day })}</h3>
+        <div className="advent-dialog-scroll">
+          {view.fresh && (
+            <div className="advent-confetti" aria-hidden="true">
+              {CONFETTI.map((piece, i) => (
+                <i key={i} style={{ "--l": `${piece.left}%`, "--dl": `${piece.delay}s`, "--du": `${piece.duration}s`, "--dr": `${piece.drift}px`, "--c": piece.color } as Vars} />
+              ))}
+            </div>
+          )}
+          <h3 id="advent-dialog-title">{fillAdvent(t.giftTitle, { d: view.day })}</h3>
 
-        <div className="advent-stage" onPointerMove={tilt} onPointerLeave={untilt} style={stage ? ({ background: stage } as CSSProperties) : undefined} aria-hidden="true">
-          <span className="advent-stage-art">
-            {avatar ? (
-              <Avatar id={avatar.ref} size={104} frame={frame ? (frame.ref as FrameId) : null} />
-            ) : frame ? (
-              <Avatar id={avatarId} size={104} frame={frame.ref as FrameId} />
-            ) : title ? (
-              <span className="advent-stage-title">{title.names[locale]}</span>
-            ) : stage ? null : (
-              <span className="advent-stage-points">+{points}</span>
-            )}
-          </span>
-          {(avatar || frame) && <i className="advent-stage-shadow" />}
+          <div className="advent-stage" onPointerMove={tilt} onPointerLeave={untilt} style={stage ? ({ background: stage } as CSSProperties) : undefined} aria-hidden="true">
+            <span className="advent-stage-art">
+              {avatar ? (
+                <Avatar id={avatar.ref} size={104} frame={frame ? (frame.ref as FrameId) : null} />
+              ) : frame ? (
+                <Avatar id={avatarId} size={104} frame={frame.ref as FrameId} />
+              ) : title ? (
+                <span className="advent-stage-title">{title.names[locale]}</span>
+              ) : stage ? null : (
+                <span className="advent-stage-points">+{points}</span>
+              )}
+            </span>
+            {(avatar || frame) && <i className="advent-stage-shadow" />}
+          </div>
+
+          {items.length > 0 && (
+            <ul className="advent-gifts">
+              {items.map((item) => (
+                <li key={item.id}>
+                  {wearBody(item) ? (
+                    <>
+                      <button
+                        type="button"
+                        className="advent-wear"
+                        onClick={() => void wearItem(item)}
+                        aria-disabled={wear[item.id] === "busy" || wear[item.id] === "done" || undefined}
+                      >
+                        {fillAdvent(wear[item.id] === "done" ? t.worn : t.wear, { i: item.names[locale] })}
+                      </button>
+                      <span className="sr-only" role="status">
+                        {wear[item.id] === "done" ? fillAdvent(t.worn, { i: item.names[locale] }) : ""}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="advent-gift-name">{item.names[locale]}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <p className="advent-points">+{points} {t.unit}</p>
+          {view.duplicate && <p className="advent-note">{t.dupe}</p>}
+          {failed && <p className="advent-note is-error" role="alert">{t.wearFailed}</p>}
+
+          <AdventQuizCard locale={locale} day={view.day} year={year} />
         </div>
 
-        {items.length > 0 && (
-          <ul className="advent-gifts">
-            {items.map((item) => (
-              <li key={item.id}>
-                {wearBody(item) ? (
-                  <>
-                    <button
-                      type="button"
-                      className="advent-wear"
-                      onClick={() => void wearItem(item)}
-                      aria-disabled={wear[item.id] === "busy" || wear[item.id] === "done" || undefined}
-                    >
-                      {fillAdvent(wear[item.id] === "done" ? t.worn : t.wear, { i: item.names[locale] })}
-                    </button>
-                    <span className="sr-only" role="status">
-                      {wear[item.id] === "done" ? fillAdvent(t.worn, { i: item.names[locale] }) : ""}
-                    </span>
-                  </>
-                ) : (
-                  <span className="advent-gift-name">{item.names[locale]}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <p className="advent-points">+{points} {t.unit}</p>
-        {view.duplicate && <p className="advent-note">{t.dupe}</p>}
-        {failed && <p className="advent-note is-error" role="alert">{t.wearFailed}</p>}
-
-        <AdventQuizCard locale={locale} day={view.day} year={year} />
-
-        <button type="button" className="advent-close" onClick={() => ref.current?.close()}>
-          {t.close}
-        </button>
+        <div className="advent-dialog-actions">
+          <button type="button" className="advent-close" onClick={() => ref.current?.close()}>
+            {t.close}
+          </button>
+        </div>
       </div>
     </dialog>
   );
