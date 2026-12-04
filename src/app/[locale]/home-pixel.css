@@ -510,7 +510,8 @@
 .home-px .hp-trans-far { transform: translate3d(0, calc(var(--p) * 18px), 0); will-change: transform; }
 .home-px .hp-trans-mid { transform: translate3d(0, calc(var(--p) * 8px), 0); will-change: transform; }
 .home-px .hp-trans-glow { filter: drop-shadow(0 0 5px rgba(255, 216, 107, 0.85)); animation: hp-glow 2.4s ease-in-out infinite; }
-@keyframes hp-glow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 216, 107, 0.85)); } 50% { filter: drop-shadow(0 0 2px rgba(255, 216, 107, 0.45)); } }
+/* Static glow, pulsing opacity only: the drop-shadow is rasterised once instead of every frame. */
+@keyframes hp-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
 .home-px .hp-trans-bubble {
   position: absolute; left: 50%; bottom: 46px; translate: -50% 6px;
   font-family: var(--font-pixel), monospace; font-size: 1rem;

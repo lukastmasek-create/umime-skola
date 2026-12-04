@@ -18,6 +18,26 @@
   display: flex;
   flex-direction: column;
   background: #081b30;
+  /* Large static decoration: keep its layout and paint isolated from the page. */
+  contain: strict;
+}
+/* Fireflies and motes (ForestFireflies): pixel canvas over the hero part of the scenery, above the vignette.
+   The canvas is sized in whole 3px cells by script; pixelated scaling keeps every mote a crisp square. */
+.hp-forest-fx {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: min(100%, 140svh);
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.hp-forest-fx canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  image-rendering: pixelated;
 }
 .home-px .hp-home-scene {
   position: relative;
