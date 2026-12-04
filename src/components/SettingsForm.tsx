@@ -247,6 +247,8 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
 
           <SettingRow title={dict.settings.fontStyle} hint={look.fontStyleHint}>
             <SegmentedPills
+              name="settings-font-style"
+              label={dict.settings.fontStyle}
               value={font}
               onChange={applyFont}
               options={[
@@ -258,6 +260,8 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
 
           <SettingRow title={dict.settings.fontSize} hint={look.fontSizeHint}>
             <SegmentedPills
+              name="settings-font-size"
+              label={dict.settings.fontSize}
               value={fontSize}
               onChange={applyFontSize}
               options={[

@@ -65,7 +65,8 @@
   gap: 10px;
 }
 
-.settings-preview:has(> input:focus-visible) {
+.settings-preview:has(> input:focus-visible),
+.settings-choice:has(> input:focus-visible) {
   outline: 3px solid var(--focus-ring, var(--brand-500));
   outline-offset: 2px;
 }

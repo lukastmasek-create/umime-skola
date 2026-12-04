@@ -84,21 +84,18 @@ export function ThemeMini({ mode }: { mode: "light" | "dark" | "split" }) {
   );
 }
 
-// Miniatura tabulky/seznamu pro náhled hustoty písma apod.
-export function SegmentedPills<T extends string>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
+// Skupina vzájemně se vylučujících voleb.
+export function SegmentedPills<T extends string>({ name, label, value, options, onChange }: { name: string; label: string; value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <div role="radiogroup" className="flex flex-wrap gap-2">
+    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => (
-        <button
+        <label
           key={o.id}
-          type="button"
-          role="radio"
-          aria-checked={value === o.id}
-          onClick={() => onChange(o.id)}
-          className={`settings-choice px-4 py-2 text-sm font-medium ${value === o.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
+          className={`settings-choice relative inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ${value === o.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
         >
-          {o.label}
-        </button>
+          <input type="radio" name={name} value={o.id} checked={value === o.id} onChange={() => onChange(o.id)} className="sr-only" />
+          <span className="min-w-0 wrap-anywhere">{o.label}</span>
+        </label>
       ))}
     </div>
   );
