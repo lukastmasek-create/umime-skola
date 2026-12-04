@@ -82,6 +82,10 @@ The desktop sidebar spans 256–288px when open. A chevron halfway down its oute
 - Theme: like the game lobby, the dashboard is an illustrated night scene with a fixed navy palette in both light and dark themes; it still honours font-size and motion settings.
 - Data: only real values from `/api/profil?summary=1`, `/api/denni-vyzvy` and `/api/prehled`. Missing data shows nothing or an honest empty state, never placeholder numbers.
 
+## Personal profile (/profil)
+
+`profil/profile.css` draws on the site's navy-and-cream palette with soft gradients, rounded panels, Onest typography and gold primary actions in both themes. Use simple line icons for navigation and reserve the voxel treatment for avatar and reward models. The header displays the player's equipped banner and interactive avatar. Keep the identity, XP and tab labels in document flow. The overview, collection, crafting and tasks keep their existing hash and keyboard navigation. The guest view provides the localized sign-in link.
+
 ## Earlier homepage world layout (2026-11-30)
 
 The November 30 design used a continuous dusk river journey from a mountain castle and waterfall through a forest creek and old bridge to a lantern-lit lake. `src/components/home-world/*` contains the related hero, five course entry points, dashboard panel, subject carousel, discovery carousel and statistics components. The teachers, about and FAQ sections are on `/o-nas`.

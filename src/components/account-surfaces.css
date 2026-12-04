@@ -8,7 +8,6 @@
 }
 
 .settings-nav,
-.profile-nav,
 .pro-tabs {
   --account-menu-edge: color-mix(in srgb, var(--brand-500) 30%, var(--border-soft));
   display: grid;
@@ -68,8 +67,6 @@
 
 .settings-choice,
 .settings-switch,
-.profile-nav .btn-bouncy,
-.profile-tabs .btn-bouncy,
 .pro-tabs .btn-bouncy {
   min-height: 44px;
   max-width: 100%;
@@ -123,8 +120,6 @@
   .settings-nav { grid-template-columns: minmax(0, 1fr); }
 }
 
-.profile-nav .btn-bouncy,
-.profile-tabs .btn-bouncy,
 .pro-tabs .btn-bouncy {
   display: grid;
   align-content: center;
@@ -133,51 +128,8 @@
   text-align: center;
 }
 
-.profile-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(14px, 2vw, 24px);
-}
-
-.profile-page .profile-hero-bg {
-  background:
-    linear-gradient(125deg, #1d376259, #21265012 50%, #51397866),
-    url(/cosmetics/banners/town-forest.webp) center 56% / cover no-repeat,
-    #212650;
-  animation: none;
-}
-
-.profile-hero h1 { text-wrap: balance; }
-.profile-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
-  gap: 8px;
-}
-
-.profile-stats > * {
-  min-width: 0;
-  padding: clamp(8px, 1.5vw, 14px);
-  border: 1px solid var(--border-soft);
-  border-radius: 11px;
-}
-
-.profile-stats > * > :first-child { font-variant-numeric: tabular-nums; }
-.profile-tabs,
 .pro-tabs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
-.profile-tabs { display: grid; min-width: 0; gap: 8px; }
-.profile-nav .btn-bouncy { border-color: var(--account-menu-edge); }
-.profile-nav [aria-selected="true"], .pro-tabs [aria-current="page"] { border-color: var(--brand-500); }
-
-@media (min-width: 40rem) {
-  .profile-hero-grid { grid-template-columns: auto minmax(0, 1fr); }
-  .profile-stats { grid-column: 1 / -1; }
-}
-
-@media (min-width: 53rem) {
-  .profile-hero-grid { grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 20%); }
-  .profile-stats { grid-column: auto; grid-template-columns: 1fr; padding-top: 24px; }
-  .profile-nav { grid-template-columns: minmax(0, 1fr) minmax(6rem, auto); }
-}
+.pro-tabs [aria-current="page"] { border-color: var(--brand-500); }
 
 .shop-pcard .gammy {
   --g-bg: #14213f;
