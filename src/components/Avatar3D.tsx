@@ -18,7 +18,7 @@ import {
   type AvatarParts,
 } from "@/lib/avatar-custom";
 import { prefersReducedMotion } from "@/lib/motion";
-import { captureVoxelPose, startVoxelMorph, type VoxelMorph, type VoxelPose } from "./voxel-morph";
+import { captureVoxelPose, startVoxelMorph, type VoxelMorph } from "./voxel-morph";
 import { createVoxelForm, type VoxelFormObject } from "./voxel-form";
 import type { AvatarForm } from "@/lib/voxel-forms";
 
@@ -119,7 +119,6 @@ export default function Avatar3D({
   custom,
   onParts,
   snapshotRef,
-  voxelPose,
   mood,
   form,
   formRef,
@@ -132,7 +131,6 @@ export default function Avatar3D({
   onParts?: (parts: AvatarParts) => void;
   // Sem se po načtení modelu vloží funkce, která vyfotí portrét postavy (data URL) pro malé ikonky.
   snapshotRef?: { current: (() => string | null) | null };
-  voxelPose?: { current: VoxelPose | null };
   // Nálada: „sad“ = po prohře se postava pořád smutně svěšuje (klip smutek), „happy“ = tančí a raduje se.
   mood?: "sad" | "happy";
   // Proměna postavy v předmět, vozidlo nebo stavbu (lib/voxel-forms). Do formRef se vloží přepínač,
@@ -244,22 +242,8 @@ export default function Avatar3D({
     pivot.position.y = PIVOT_Y;
     scene.add(pivot);
     let morph: VoxelMorph | null = null;
-    let lastPose = voxelPose?.current ?? null;
     let shape: VoxelFormObject | null = null;
     let shapeTime = 0;
-    const transform = () => {
-      if (shape) return;
-      if (!model || prefersReducedMotion()) {
-        if (voxelPose) voxelPose.current = null;
-        return;
-      }
-      morph?.finish();
-      const next = captureVoxelPose(model, pivot);
-      if (!next) return;
-      morph = startVoxelMorph(pivot, model, next, lastPose);
-      lastPose = next;
-      if (voxelPose) voxelPose.current = next;
-    };
     // Postava se rozpadne na kostky a složí v svůj tvar, nebo zpátky. Vrací, jestli je po přepnutí proměněná.
     const toggleForm = () => {
       const spec = formSpec.current;
@@ -276,7 +260,6 @@ export default function Avatar3D({
         shapeTime = 0;
         model.visible = false;
         if (!still) morph = startVoxelMorph(pivot, shape.group, shape.pose, character);
-        lastPose = shape.pose;
         return true;
       }
       const leaving = shape;
@@ -288,8 +271,6 @@ export default function Avatar3D({
         model.visible = false;
         morph = startVoxelMorph(pivot, model, character, leaving.pose);
       }
-      lastPose = character;
-      if (voxelPose) voxelPose.current = character;
       return false;
     };
     if (formRef) formRef.current = toggleForm;
@@ -402,11 +383,7 @@ export default function Avatar3D({
           const headWorn = ids.some((id) => ACCESSORIES.find((a) => a.id === id)?.mount === "head");
           if (headWorn) for (const n of hatNodes) n.visible = false;
         };
-        let previousCustomization: string | null = null;
         applyRef.current = (c) => {
-          const signature = JSON.stringify(c ?? null);
-          const changed = previousCustomization !== null && previousCustomization !== signature;
-          previousCustomization = signature;
           for (const slot of SLOTS) {
             for (const mat of slotMats[slot] ?? []) {
               const hex = c?.colors[slot];
@@ -435,7 +412,6 @@ export default function Avatar3D({
             u.uPat.value = pat;
             u.uCol2.value.set(c?.patternColor ?? "#ffffff");
           }
-          if (changed) transform();
         };
         applyRef.current(customRef.current);
         handlers.current.onParts?.(parts);
@@ -570,7 +546,6 @@ export default function Avatar3D({
             gesture = { t: 0, g };
           }
         };
-        transform();
         renderer.render(scene, camera);
         handlers.current.onReady();
       },
@@ -735,7 +710,7 @@ export default function Avatar3D({
       renderer.dispose();
       canvas.remove();
     };
-  }, [src, snapshotRef, voxelPose, formRef]);
+  }, [src, snapshotRef, formRef]);
 
   return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
 }

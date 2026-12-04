@@ -6,7 +6,6 @@ import { Avatar } from "@/components/Avatar";
 import { AvatarFrame } from "@/components/AvatarFrame";
 import { getAvatarModel } from "@/lib/avatars3d";
 import type { FrameId } from "@/lib/cosmetics";
-import type { VoxelPose } from "./voxel-morph";
 import { getAvatarForm } from "@/lib/voxel-forms";
 import type { AvatarCustom, AvatarParts } from "@/lib/avatar-custom";
 
@@ -39,7 +38,6 @@ export function ProfileAvatar({
   transformLabels?: { to: string; back: string };
 }) {
   const model = getAvatarModel(id);
-  const voxelPose = useRef<VoxelPose | null>(null);
   const form = getAvatarForm(id);
   const formRef = useRef<(() => boolean) | null>(null);
   const [transformed, setTransformed] = useState<{ model: string | null; on: boolean }>({ model, on: false });
@@ -73,7 +71,6 @@ export function ProfileAvatar({
         <Avatar3D
           key={model}
           src={model}
-          voxelPose={voxelPose}
           label={label}
           custom={custom}
           onParts={onParts}
