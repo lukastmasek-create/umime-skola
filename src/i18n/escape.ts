@@ -43,9 +43,7 @@ export type EscapeText = {
     hint: string;
     hintNext: string;
     noMoreHints: string;
-    askAtom: string;
-    atomLabel: string;
-    atomDone: string;
+    tryDoor: string;
     wrong: string;
     solved: string;
     cantCombine: string;
@@ -127,9 +125,7 @@ const cs: EscapeText = {
     hint: "Nápověda",
     hintNext: "Další nápověda",
     noMoreHints: "Další nápověda už není.",
-    askAtom: "Zeptat se robota Atoma",
-    atomLabel: "Atom",
-    atomDone: "Už ti nemám co poradit. Zkus dveře.",
+    tryDoor: "Zkus otevřít dveře.",
     wrong: "To není správně. Nebezpečí roste!",
     solved: "Vyřešeno!",
     cantCombine: "Tyhle dvě věci se spolu nespojí.",
@@ -210,9 +206,7 @@ const en: EscapeText = {
     hint: "Hint",
     hintNext: "Next hint",
     noMoreHints: "No more hints.",
-    askAtom: "Ask robot Atom",
-    atomLabel: "Atom",
-    atomDone: "I have no more advice. Try the door.",
+    tryDoor: "Try opening the door.",
     wrong: "That's not right. The danger is rising!",
     solved: "Solved!",
     cantCombine: "Those two don't combine.",
@@ -293,9 +287,7 @@ const de: EscapeText = {
     hint: "Hinweis",
     hintNext: "Nächster Hinweis",
     noMoreHints: "Keine weiteren Hinweise.",
-    askAtom: "Roboter Atom fragen",
-    atomLabel: "Atom",
-    atomDone: "Ich habe keinen Rat mehr. Versuch die Tür.",
+    tryDoor: "Versuch, die Tür zu öffnen.",
     wrong: "Das stimmt nicht. Die Gefahr steigt!",
     solved: "Gelöst!",
     cantCombine: "Diese beiden passen nicht zusammen.",
@@ -376,9 +368,7 @@ const ru: EscapeText = {
     hint: "Подсказка",
     hintNext: "Следующая подсказка",
     noMoreHints: "Подсказок больше нет.",
-    askAtom: "Спросить робота Атома",
-    atomLabel: "Атом",
-    atomDone: "Больше советовать нечего. Попробуй дверь.",
+    tryDoor: "Попробуй открыть дверь.",
     wrong: "Это неверно. Опасность растёт!",
     solved: "Решено!",
     cantCombine: "Эти два предмета не соединяются.",
@@ -459,9 +449,7 @@ const uk: EscapeText = {
     hint: "Підказка",
     hintNext: "Наступна підказка",
     noMoreHints: "Підказок більше немає.",
-    askAtom: "Запитати робота Атома",
-    atomLabel: "Атом",
-    atomDone: "Більше порад не маю. Спробуй двері.",
+    tryDoor: "Спробуй відчинити двері.",
     wrong: "Не так. Небезпека зростає!",
     solved: "Розв'язано!",
     cantCombine: "Ці два предмети не поєднуються.",
@@ -542,9 +530,7 @@ const ja: EscapeText = {
     hint: "ヒント",
     hintNext: "次のヒント",
     noMoreHints: "これ以上ヒントはありません。",
-    askAtom: "ロボットのアトムに聞く",
-    atomLabel: "アトム",
-    atomDone: "もうアドバイスはありません。ドアを試してみてください。",
+    tryDoor: "ドアを開けてみてください。",
     wrong: "それは違います。危険度が上がっています！",
     solved: "解けました！",
     cantCombine: "その 2 つは組み合わせられません。",
@@ -625,9 +611,7 @@ const es: EscapeText = {
     hint: "Pista",
     hintNext: "Siguiente pista",
     noMoreHints: "No hay más pistas.",
-    askAtom: "Preguntar al robot Átomo",
-    atomLabel: "Átomo",
-    atomDone: "No tengo más consejos. Prueba con la puerta.",
+    tryDoor: "Prueba a abrir la puerta.",
     wrong: "¡Eso no es correcto! ¡El peligro sube!",
     solved: "¡Resuelto!",
     cantCombine: "Esos dos no se combinan.",
@@ -708,9 +692,7 @@ const fr: EscapeText = {
     hint: "Indice",
     hintNext: "Indice suivant",
     noMoreHints: "Plus d'indices.",
-    askAtom: "Demander au robot Atome",
-    atomLabel: "Atome",
-    atomDone: "Je n'ai plus de conseils. Essaie la porte.",
+    tryDoor: "Essaie d’ouvrir la porte.",
     wrong: "Ce n'est pas ça. Le danger monte !",
     solved: "Résolu !",
     cantCombine: "Ces deux objets ne se combinent pas.",

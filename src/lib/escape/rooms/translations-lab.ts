@@ -105,7 +105,6 @@ const en: LabText = {
     computer: { label: "Computer", lockedMessage: "The computer wants a card login. Select the card in your inventory and click the computer." },
     door: { label: "Door", lockedMessage: "The door has an electronic lock. First you must switch off the cooling on the computer." },
     reactor: { label: "Reactor", message: "The reactor hums and flashes. It won't stop until you solve all the riddles." },
-    robot: { label: "Robot Atom" },
   },
 };
 
@@ -179,7 +178,6 @@ const de: LabText = {
     computer: { label: "Computer", lockedMessage: "Der Computer will eine Anmeldung per Karte. Wähle die Karte im Inventar aus und klicke auf den Computer." },
     door: { label: "Tür", lockedMessage: "Die Tür hat ein elektronisches Schloss. Zuerst musst du am Computer die Kühlung ausschalten." },
     reactor: { label: "Reaktor", message: "Der Reaktor brummt und blinkt. Er hält nicht an, bis du alle Rätsel gelöst hast." },
-    robot: { label: "Roboter Atom" },
   },
 };
 
@@ -253,7 +251,6 @@ const ru: LabText = {
     computer: { label: "Компьютер", lockedMessage: "Компьютер требует вход по карте. Выбери карту в инвентаре и нажми на компьютер." },
     door: { label: "Дверь", lockedMessage: "Дверь закрыта электронным замком. Сначала нужно отключить охлаждение на компьютере." },
     reactor: { label: "Реактор", message: "Реактор гудит и мигает. Он не остановится, пока ты не решишь все загадки." },
-    robot: { label: "Робот Атом" },
   },
 };
 

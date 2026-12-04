@@ -6,7 +6,7 @@
 Všechny místnosti sdílejí kostru z `src/lib/escape/rooms/kit.ts`, takže klikací místa mají stejné
 obdélníky (SVG 800 × 450, viz `RoomScene.tsx`):
     a 70,70,190×140 · b 300,110,130×190 · c 80,290,210×100 · d 470,20,120×70
-    e 470,250,120×100 · door 640,120,120×270 · examine 595,220,40×100 · robot 305,330,90×90
+    e 470,250,120×100 · door 640,120,120×270 · examine 595,220,40×100
 
 Výstup do `<složka>/<místnost>/`: `bg.png`, `st_<stav>.png` (b_open, d_used, e_on, door_open)
 a `it_<id>.png` (key, note1..4, partB, partC, tool, card). Na weby je převede `escape_publish.py`.
@@ -67,15 +67,6 @@ def base(wall, floor, sun="#fff1dc"):
     s.data.angle = math.radians(5)
     light("AREA", (-3, -6, 4), 140, 6.0, "#cfe6ff", (math.radians(80), 0, math.radians(-30)))
     box(-40, 386, 840, 392, 0.4, M("#6f6250", rough=0.9), front=0.0, bevel=0)
-
-
-def robot():
-    cyl(350, 372, 30, 28, M("#8fd0ff", rough=0.3), front=0.0, bevel=0.01)
-    sphere(350, 340, 24, M("#d9e2ee", rough=0.25), front=0.0, sz=0.85)
-    sphere(341, 338, 4, M(INK, rough=0.3), front=0.42)
-    sphere(359, 338, 4, M(INK, rough=0.3), front=0.42)
-    cyl(350, 312, 1.8, 14, M(INK), front=0.0)
-    sphere(350, 304, 5, M("#ff5a3c", emit=1.5, rough=0.2), front=0.2)
 
 
 def door(panel, frame, s, kind="plain", light_col="#fff0b0", trim="#c9a46a"):
@@ -231,7 +222,6 @@ def museum(s):
     sphere(615, 252, 17, M("#cfc8b8", rough=0.6), front=0.0, sz=1.15)
     cone(615, 254, 3, 8, M("#bfb6a2", rough=0.6), front=0.2)
     door("#6b3f23", "#c9a46a", s, "double")
-    robot()
 
 
 def expedition(s):
@@ -279,7 +269,6 @@ def expedition(s):
     # examine: sud
     barrel(615, "#8b5e3c")
     door("#d9c08a", "#8b5e3c", s, "flap", "#bfe8ff", "#6b4a2a")
-    robot()
 
 
 def jungle(s):
@@ -328,7 +317,6 @@ def jungle(s):
     for (dx, dy) in ((-12, 0), (8, -6), (14, 4), (-2, 6)):
         sphere(615 + dx, 266 + dy, 3, M("#ffffff"), front=0.38)
     door("#8f9a82", "#6f7a62", s, "stone", "#d8ffb0")
-    robot()
 
 
 def pirate(s):
@@ -397,7 +385,6 @@ def pirate(s):
         sphere(573, 267, 4, M("#ffd24d", emit=6.0), front=0.2)
     barrel(615, "#5a3d27")
     door("#4a3322", "#2a1d12", s, "porthole", "#fff0c0", "#c9a24a")
-    robot()
 
 
 def kitchen(s):
@@ -447,7 +434,6 @@ def kitchen(s):
     box(586, 292, 596, 298, 0.05, M("#16132b"), front=0.1, bevel=0.002)
     box(634, 292, 644, 298, 0.05, M("#16132b"), front=0.1, bevel=0.002)
     door("#f6f0e0", "#b8c4d6", s, "window", "#fff4d0", "#cfd8e3")
-    robot()
 
 
 def library(s):
@@ -507,7 +493,6 @@ def library(s):
     sphere(615, 268, 17, M("#3b82f6", rough=0.35), front=0.18)
     torus(615, 268, 21, 2, M("#c9a46a", metal=0.8, rough=0.3), rot=(90, 0, 0), front=0.14)
     door("#6b3f23", "#5a3a24", s, "double")
-    robot()
 
 
 def observatory(s):
@@ -555,7 +540,6 @@ def observatory(s):
     for (dx, dy) in ((-6, -6), (7, -2), (-2, 6), (6, 9), (-9, 4)):
         sphere(615 + dx, 268 + dy, 1.6, M("#fff4c0", emit=5.0), front=0.19)
     door("#2a2f55", "#ffd24d", s, "porthole", "#cfe8ff", "#ffd24d")
-    robot()
 
 
 def castle(s):
@@ -606,7 +590,6 @@ def castle(s):
     box(606, 246, 624, 252, 0.04, M("#16132b"), front=0.22, bevel=0.002)
     cyl(615, 232, 3, 18, M("#c0392b", rough=0.5), front=0.1)
     door("#5a3a24", "#6f6a60", s, "plank", "#fff1c0", "#444a58")
-    robot()
 
 
 ROOMS = dict(museum=museum, expedition=expedition, jungle=jungle, pirate=pirate, kitchen=kitchen, library=library, observatory=observatory, castle=castle)

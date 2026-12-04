@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { GameResultStat } from "@/components/arena/GameResultStat";
-import { ART_ITEM_ROOMS } from "@/lib/escape/art";
-import { LabScene } from "./LabScene";
-import { RoomScene } from "./RoomScene";
+import { PxIcon } from "@/components/pixel/PixelKit";
+import { RoomScene, voxelArt } from "./RoomScene";
 import { PuzzleModal } from "./PuzzleModal";
 import { getEscape } from "@/lib/escape/rewards";
 import { computeStars, DANGER_PER_MISTAKE, DANGER_PER_MISTAKE_RELAXED } from "@/lib/escape/score";
@@ -76,8 +76,6 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
 
   const room = escape.rooms[stage];
   const lastStage = stage === escape.rooms.length - 1;
-  // Ikony předmětů z Blenderu jsou u všech místností (první i druhé); bez nich se kreslí emoji.
-  const hasItemArt = ART_ITEM_ROOMS.includes(room.id);
 
   const itemById = (id: string) => room.items.find((i) => i.id === id);
 
@@ -191,23 +189,22 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
     setActive({ puzzle, layout });
   }
 
-  // Robot Atom poradí k první nevyřešené hádance v pořadí místnosti.
-  function askAtom() {
+  function showRoomHint() {
     if (phase !== "playing" || active) return;
     const nextId = room.order.find((id) => !solved.includes(id));
     const puzzle = nextId ? room.puzzles.find((p) => p.id === nextId) : undefined;
     if (!nextId || !puzzle) {
-      flash(`${ui.atomLabel}: ${ui.atomDone}`);
+      flash(ui.tryDoor);
       return;
     }
     const level = puzzleHints[nextId] ?? 0;
     if (level >= 3) {
-      flash(`${ui.atomLabel}: ${puzzle.hints[2]}`);
+      flash(puzzle.hints[2]);
       return;
     }
     setPuzzleHints((prev) => ({ ...prev, [nextId]: level + 1 }));
     setHints((n) => n + 1);
-    flash(`${ui.atomLabel}: ${puzzle.hints[level]}`);
+    flash(puzzle.hints[level]);
   }
 
   function handleHotspot(h: Hotspot) {
@@ -215,11 +212,6 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
 
     if (h.kind === "examine") {
       flash(h.message);
-      return;
-    }
-
-    if (h.kind === "robot") {
-      askAtom();
       return;
     }
 
@@ -329,7 +321,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
           <li
             key={r.id}
             title={progressLabel(i + 1)}
-            className={`grid h-7 w-7 place-items-center rounded-full border-2 border-[var(--edge)] text-xs font-bold ${
+            className={`grid h-7 w-7 place-items-center border-2 border-[var(--edge)] text-xs font-bold ${
               done ? "accent-fill [--control-accent:var(--accent-green)]" : current ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--faint)]"
             }`}
           >
@@ -342,27 +334,30 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
 
   if (phase === "mode") {
     return (
-      <div className="card grid gap-6 p-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-        <div className="game-instructions flex flex-col gap-4">
-          <p className="max-w-2xl">{escape.rooms[0].intro}</p>
-          <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-[var(--muted)]">
-            {stepper}
-            <span>{fill(getEscapeText(locale).list.roomsCount, { n: escape.rooms.length })}</span>
+      <div className="escape-voxel-game grid items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+        <RoomScene room={escape.rooms[0]} />
+        <div className="escape-voxel-panel card grid gap-6 p-4 sm:p-6">
+          <div className="game-instructions flex flex-col gap-4">
+            <p className="max-w-2xl">{escape.rooms[0].intro}</p>
+            <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-[var(--muted)]">
+              {stepper}
+              <span>{fill(getEscapeText(locale).list.roomsCount, { n: escape.rooms.length })}</span>
+            </div>
           </div>
-        </div>
-        <div>
-          <h2 className="mb-3 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-            {ui.modeTitle}
-          </h2>
-          <div className="grid gap-3">
-            <button onClick={() => startGame(false)} className="card card-hover p-4 text-left">
-              <span className="block text-lg font-bold">⏱ {ui.timed}</span>
-              <span className="text-sm text-[var(--muted)]">{fill(ui.timedDesc, { min: Math.round(limitSeconds / 60) })}</span>
-            </button>
-            <button onClick={() => startGame(true)} className="card card-hover p-4 text-left">
-              <span className="block text-lg font-bold">🌿 {ui.relaxed}</span>
-              <span className="text-sm text-[var(--muted)]">{ui.relaxedDesc}</span>
-            </button>
+          <div>
+            <h2 className="mb-3 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+              {ui.modeTitle}
+            </h2>
+            <div className="grid gap-3">
+              <button onClick={() => startGame(false)} className="escape-voxel-mode card card-hover p-4 text-left">
+                <span className="flex items-center gap-2 text-lg font-bold"><PxIcon name="hourglass" scale={2} /> {ui.timed}</span>
+                <span className="text-sm text-[var(--muted)]">{fill(ui.timedDesc, { min: Math.round(limitSeconds / 60) })}</span>
+              </button>
+              <button onClick={() => startGame(true)} className="escape-voxel-mode card card-hover p-4 text-left">
+                <span className="flex items-center gap-2 text-lg font-bold"><PxIcon name="star" scale={2} /> {ui.relaxed}</span>
+                <span className="text-sm text-[var(--muted)]">{ui.relaxedDesc}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -372,11 +367,12 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   if (phase === "between") {
     const next = escape.rooms[stage + 1];
     return (
-      <div className="card flex flex-col items-start gap-5 p-6">
+      <div className="escape-voxel-game escape-voxel-panel card flex flex-col items-start gap-5 p-4 sm:p-6">
         {stepper}
         <h2 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {fill(ui.roomDone, { n: stage + 1 })}
         </h2>
+        <RoomScene room={room} solved={solved} used={used} completed />
         <div className="flex flex-wrap gap-2 text-sm font-semibold">
           <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
             {ui.timeUsed}: {mmss(seconds)}
@@ -388,10 +384,10 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
             {ui.hintsUsed}: {hints}
           </span>
         </div>
-        <div className="w-full rounded-xl border-2 border-[var(--edge)] p-4" style={{ background: next.theme?.wall }}>
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[#16132b]/70">{progressLabel(stage + 2)}</p>
-          <h3 className="mb-2 text-xl font-bold text-[#16132b]">{next.theme?.title}</h3>
-          <p className="max-w-2xl rounded-lg bg-[var(--surface)]/90 px-3 py-2 text-sm text-[var(--foreground)]">{next.intro}</p>
+        <div className="escape-voxel-panel card w-full p-4">
+          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{progressLabel(stage + 2)}</p>
+          <h3 className="mb-2 text-xl font-bold">{next.theme?.title}</h3>
+          <p className="max-w-2xl text-sm text-[var(--foreground)]">{next.intro}</p>
         </div>
         <p className="text-sm text-[var(--faint)]">{ui.nextRoomNote}</p>
         <button onClick={enterNextRoom} className="btn-bouncy bg-[var(--brand-fill)] px-6 py-3 text-sm font-bold text-white">
@@ -404,14 +400,15 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   if (phase === "won" || phase === "lost") {
     const won = phase === "won";
     return (
-      <div className="flex flex-col gap-5">
-        <header className="game-result-hero flex flex-col items-start gap-3" data-arena={won ? "race" : "streak"}>
+      <div className="escape-voxel-game flex flex-col gap-5">
+        <header className="escape-voxel-panel game-result-hero flex flex-col items-start gap-3" data-arena={won ? "race" : "streak"}>
           {stepper}
           <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {won ? ui.winTitle : loseReason === "time" ? ui.loseTime : ui.loseDanger}
           </h2>
           <p className="max-w-2xl text-[var(--muted)]">{won ? room.winMessage : ui.loseText}</p>
         </header>
+        {won && <RoomScene room={room} solved={solved} used={used} completed />}
 
         {won && (
           <dl className="game-result-stats">
@@ -479,8 +476,8 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   const puzzlesHere = room.puzzles.length;
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="card flex flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3">
+    <div className="escape-voxel-game flex flex-col gap-4">
+      <div className="escape-voxel-panel card flex flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3">
         <div className="flex flex-wrap items-center gap-3">
           {stepper}
           <div className="leading-tight">
@@ -510,47 +507,32 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
           </div>
         </div>
         <button
-          onClick={askAtom}
-          className="btn-bouncy accent-fill px-4 py-2 text-sm font-bold"
+          onClick={showRoomHint}
+          className="btn-bouncy accent-fill flex items-center gap-2 px-4 py-2 text-sm font-bold"
         >
-          🤖 {ui.askAtom}
+          <PxIcon name="book" scale={2} /> {ui.hint}
         </button>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="flex flex-col gap-3">
           <p className="game-instructions text-sm">{ui.combineHint}</p>
-          <div className="card overflow-hidden p-0">
-            {room.theme ? (
-              <RoomScene
-                key={room.id}
-                roomId={room.id}
-                theme={room.theme}
-                hotspots={room.hotspots}
-                solved={solved}
-                used={used}
-                danger={danger}
-                selectedItem={selected}
-                onHotspot={handleHotspot}
-              />
-            ) : (
-              <LabScene
-                hotspots={room.hotspots}
-                solved={solved}
-                used={used}
-                danger={danger}
-                selectedItem={selected}
-                onHotspot={handleHotspot}
-              />
-            )}
-          </div>
-          <div className={message ? "min-h-14 rounded-xl bg-[var(--surface-muted)] px-4 py-3 text-sm" : "sr-only"} aria-live="polite">
+          <RoomScene
+            key={room.id}
+            room={room}
+            solved={solved}
+            used={used}
+            danger={danger}
+            selectedItem={selected}
+            onHotspot={handleHotspot}
+          />
+          <div className={message ? "escape-voxel-panel min-h-14 bg-[var(--surface-muted)] px-4 py-3 text-sm" : "sr-only"} aria-live="polite">
             {message}
           </div>
         </div>
 
         <aside className="flex flex-col gap-4">
-          <section className="card p-4">
+          <section className="escape-voxel-panel card p-4">
             <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-[var(--muted)]">
               {ui.inventory}
             </h3>
@@ -563,24 +545,25 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
                   if (!item) return null;
                   const isSelected = selected === id;
                   return (
-                    <li key={id}>
+                    <li key={id} className="escape-voxel-inventory-item">
                       <button
                         onClick={() => handleInventory(id)}
                         title={item.description}
                         aria-pressed={isSelected}
-                        className={`flex w-full flex-wrap items-center gap-3 rounded-lg border-2 px-3 py-2 text-left text-sm font-semibold ${
+                        className={`flex w-full flex-wrap items-center gap-3 border-2 px-3 py-2 text-left text-sm font-semibold ${
                           isSelected
                             ? "border-[var(--brand-500)] bg-[var(--brand-50)]"
                             : "border-[var(--edge)] bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
                         }`}
                       >
-                        {hasItemArt ? (
-                          // Ikony předmětů jsou vyrenderované v Blenderu (umime-art/scripts/).
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img loading="lazy" decoding="async" src={`/escape/${room.id}/items/${item.id}.webp`} alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
-                        ) : (
-                          <span className="grid h-9 w-9 shrink-0 place-items-center text-xl">{item.symbol}</span>
-                        )}
+                        <Image
+                          src={voxelArt(room.id, `items/${item.id}`)}
+                          alt=""
+                          width={36}
+                          height={36}
+                          className="h-9 w-9 shrink-0"
+                          unoptimized
+                        />
                         <span className="min-w-0 flex-[1_1_6rem] wrap-anywhere">{item.name}</span>
                         {isSelected && <span className="text-xs text-[var(--brand-600)]">{ui.selected}</span>}
                       </button>
@@ -592,13 +575,13 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
           </section>
 
           {notes.length > 0 && (
-            <section className="card p-4">
+            <section className="escape-voxel-panel card p-4">
               <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-[var(--muted)]">
                 {ui.notes}
               </h3>
               <ul className="flex flex-col gap-2 text-sm">
                 {notes.map((item) => (
-                  <li key={item!.id} className="rounded-lg bg-[var(--surface-muted)] px-3 py-2">
+                  <li key={item!.id} className="border-s-2 border-[var(--edge)] bg-[var(--surface-muted)] px-3 py-2">
                     <span className="font-bold">{item!.name}: </span>
                     {item!.note}
                   </li>

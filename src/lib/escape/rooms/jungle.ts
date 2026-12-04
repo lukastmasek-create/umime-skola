@@ -29,7 +29,6 @@ export const JUNGLE_KIT: RoomKit = {
     e: { label: "Strážce džungle", icon: "🦉" },
     door: { label: "Starobylá brána", icon: "🚪" },
     examine: { label: "Houba", icon: "🍄", message: "Obrovská červená houba. Jíst ji nedoporučuji, spíš se na ni jen dívej." },
-    robot: "Průvodce Atom",
   },
   lockedB: "Schránka je zamčená. Potřebuješ klíček. Vyber ho v inventáři a klikni na schránku.",
   lockedD: "V koruně stromu se něco třpytí, ale je to vysoko. Potřebuješ něco dlouhého s hákem.",

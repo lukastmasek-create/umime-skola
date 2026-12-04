@@ -29,7 +29,6 @@ export const KITCHEN_KIT: RoomKit = {
     e: { label: "Digitální trouba", icon: "🔥" },
     door: { label: "Dveře kuchyně", icon: "🚪" },
     examine: { label: "Kastrol", icon: "🍲", message: "V kastrolu se něco vaří. Voní to skvěle, ale na to teď není čas." },
-    robot: "Pomocník Atom",
   },
   lockedB: "Spižírna je zamčená. Potřebuješ klíč. Vyber ho v inventáři a klikni na spižírnu.",
   lockedD: "Na horní polici je něco užitečného, ale je vysoko. Potřebuješ něco dlouhého.",

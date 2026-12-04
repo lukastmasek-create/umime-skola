@@ -31,7 +31,7 @@ type HotspotBase = {
   y: number;
   w: number;
   h: number;
-  // Emoji, kterým obecná scéna místnost vykreslí (laboratoř má vlastní kresbu).
+  // Ikona místa v původní definici hádanky.
   icon?: string;
 };
 
@@ -52,12 +52,11 @@ export type Hotspot =
       message: string;
       lockedMessage: string;
     })
-  | (HotspotBase & { kind: "examine"; message: string })
-  | (HotspotBase & { kind: "robot" });
+  | (HotspotBase & { kind: "examine"; message: string });
 
 export type Recipe = { a: string; b: string; result: string; message: string };
 
-// Barvy obecné scény (RoomScene) pro místnosti bez vlastní kresby.
+// Barvy a název místnosti.
 export type RoomTheme = { wall: string; floor: string; accent: string; title: string };
 
 export type Room = {
@@ -69,7 +68,7 @@ export type Room = {
   recipes: Recipe[];
   puzzles: Puzzle[];
   hotspots: Hotspot[];
-  // Pořadí hádanek pro nápovědu od robota.
+  // Pořadí hádanek pro nápovědu.
   order: string[];
   winMessage: string;
 };

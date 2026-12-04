@@ -44,6 +44,10 @@ The site's existing category and shop cards keep their established stationery tr
 
 On the homepage only, `home-world/backdrop.css` integrates that same footer content into the final lake scene of the continuous journey. The locale layout's `.site-stage` wraps both `main.world` and the footer; the homepage mural resolves against this shared stage. The homepage hides the separate campfire art and colored top rule, and uses a dark translucent footer surface to retain readable links without introducing a hard landscape boundary. Other routes keep the global footer treatment above. Preserve fullscreen town selectors for the nested footer.
 
+## Escape rooms
+
+The nine escape adventures use individually colored voxel artwork for both stages, the catalog, and inventory. The renderer in `umime-art/scripts/escape_voxel.py` projects square faces from high-density cube grids built from the authored props. Runtime art is served as WebP, with small transparent overlays for state changes. Puzzle controls stay as localized HTML over the scene with high-contrast markers. Completing a puzzle or using a tool releases a short burst of cubes, and a larger burst accompanies the animated exit. Respect both motion settings. The hint button stays in the room controls.
+
 ## Motion and responsive behavior
 
 Use restrained pixel motes, gentle hover lift and short tab transitions. Honor both prefers-reduced-motion and data-motion="off". Preserve real links, keyboard focus, localized copy and the daily countdown. Test two-column phone layouts at 360/390px and a single column below 360px. Keep corner fittings and shadows visible; avoid overflow clipping and text/sticker collisions.

@@ -21,7 +21,7 @@ export type RoomKit = {
   noteLabel?: { name: string; description: string };
   things: { key: Thing; partB: Thing; partC: Thing; tool: Thing; card: Thing };
   recipeMessage: string;
-  places: { a: Place; b: Place; c: Place; d: Place; e: Place; door: Place; examine: Place & { message: string }; robot: string };
+  places: { a: Place; b: Place; c: Place; d: Place; e: Place; door: Place; examine: Place & { message: string } };
   lockedB: string;
   lockedD: string;
   lockedE: string;
@@ -64,7 +64,6 @@ export function buildRoom(k: RoomKit): Room {
     hotspot({ id: "e", kind: "puzzle", label: k.places.e.label, icon: k.places.e.icon, x: 470, y: 250, w: 120, h: 100, puzzleId: "e", requiresItem: "card", lockedMessage: k.lockedE }),
     hotspot({ id: "door", kind: "puzzle", label: k.places.door.label, icon: k.places.door.icon, x: 640, y: 120, w: 120, h: 270, puzzleId: "door", requiresSolved: "e", lockedMessage: k.lockedDoor }),
     hotspot({ id: "examine", kind: "examine", label: k.places.examine.label, icon: k.places.examine.icon, x: 595, y: 220, w: 40, h: 100, message: k.places.examine.message }),
-    hotspot({ id: "robot", kind: "robot", label: k.places.robot, icon: "🤖", x: 305, y: 330, w: 90, h: 90 }),
   ];
   return {
     id: k.id,

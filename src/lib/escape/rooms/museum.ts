@@ -29,7 +29,6 @@ export const MUSEUM_KIT: RoomKit = {
     e: { label: "Strážní automat", icon: "🛡️" },
     door: { label: "Hlavní dveře", icon: "🚪" },
     examine: { label: "Busta", icon: "🗿", message: "Kamenná busta s přísným výrazem. Nic užitečného, ale působí vznešeně." },
-    robot: "Strážce Atom",
   },
   lockedB: "Vitrína je zamčená. Potřebuješ klíč. Vyber ho v inventáři a klikni na vitrínu.",
   lockedD: "Na římse něco leží, ale nedosáhneš tam. Zkus vyrobit něco, čím se dá sáhnout daleko.",

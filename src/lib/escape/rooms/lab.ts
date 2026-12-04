@@ -202,7 +202,6 @@ export const LAB_ROOM: Room = {
       h: 100,
       message: "Reaktor bzučí a bliká. Dokud nevyřešíš všechny hádanky, nezastaví se.",
     },
-    { id: "robot", kind: "robot", label: "Robot Atom", x: 305, y: 330, w: 90, h: 90 },
   ],
   order: ["periodic", "cabinet", "safety", "computer", "door"],
   winMessage:

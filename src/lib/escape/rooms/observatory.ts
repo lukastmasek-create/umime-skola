@@ -29,7 +29,6 @@ export const OBSERVATORY_KIT: RoomKit = {
     e: { label: "Velký dalekohled", icon: "🔭" },
     door: { label: "Dveře kupole", icon: "🚪" },
     examine: { label: "Glóbus oblohy", icon: "🌌", message: "Glóbus ukazuje souhvězdí. Je krásný, ale s útěkem ti nepomůže." },
-    robot: "Pomocník Atom",
   },
   lockedB: "Skříňka je zamčená. Potřebuješ klíč. Vyber ho v inventáři a klikni na skříňku.",
   lockedD: "Na vysoké polici je něco užitečného, ale nedosáhneš tam. Potřebuješ něco dlouhého s magnetem.",

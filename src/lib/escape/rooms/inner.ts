@@ -20,7 +20,7 @@ export type InnerText = {
   // Hláška u místa c, dokud není vyřešené b ({b} = název místa b).
   lockedC: string;
   things: { key: Thing; card: Thing };
-  places: { a: Place; b: Place; c: Place; d: Place; door: Place; examine: Place & { message: string }; robot: string };
+  places: { a: Place; b: Place; c: Place; d: Place; door: Place; examine: Place & { message: string } };
   lockedB: string;
   lockedD: string;
   lockedDoor: string;
@@ -31,7 +31,7 @@ export type InnerText = {
   door: Omit<CodePuzzle, "id" | "type" | "rewardItems">;
 };
 
-// Barvy druhých místností (nemají vyrenderovanou grafiku, kreslí je RoomScene).
+// Barvy druhých místností.
 export const INNER_THEMES: Record<string, Omit<RoomTheme, "title">> = {
   lab: { wall: "#d3e4ea", floor: "#6f7f8a", accent: "#3fb6a8" },
   museum: { wall: "#ddd6c8", floor: "#9a8f7c", accent: "#a8865a" },
@@ -62,7 +62,6 @@ export function buildInnerRoom(escapeId: string, t: InnerText): Room {
     { id: "d", kind: "puzzle", label: t.places.d.label, icon: t.places.d.icon, x: 455, y: 50, w: 145, h: 125, puzzleId: "d", requiresItem: "card", lockedMessage: t.lockedD },
     { id: "door", kind: "puzzle", label: t.places.door.label, icon: t.places.door.icon, x: 640, y: 110, w: 125, h: 275, puzzleId: "door", requiresSolved: "d", lockedMessage: t.lockedDoor },
     { id: "examine", kind: "examine", label: t.places.examine.label, icon: t.places.examine.icon, x: 470, y: 240, w: 115, h: 120, message: t.places.examine.message },
-    { id: "robot", kind: "robot", label: t.places.robot, icon: "🤖", x: 300, y: 330, w: 90, h: 90 },
   ];
   return {
     id: `${escapeId}-2`,

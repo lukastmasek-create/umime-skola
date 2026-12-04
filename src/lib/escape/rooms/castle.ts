@@ -29,7 +29,6 @@ export const CASTLE_KIT: RoomKit = {
     e: { label: "Padací most", icon: "🌉" },
     door: { label: "Hradní brána", icon: "🚪" },
     examine: { label: "Rytířské brnění", icon: "🛡️", message: "Brnění stojí jako živé. Je těžké a s útěkem ti nepomůže." },
-    robot: "Pomocník Atom",
   },
   lockedB: "Zbrojnice je zamčená. Potřebuješ klíč. Vyber ho v inventáři a klikni na zbrojnici.",
   lockedD: "Ve vysokém výklenku je něco užitečného, ale nedosáhneš tam. Potřebuješ lano s hákem.",

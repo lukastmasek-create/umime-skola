@@ -29,7 +29,6 @@ export const PIRATE_KIT: RoomKit = {
     e: { label: "Parrot", icon: "🦜" },
     door: { label: "Cabin door", icon: "🚪" },
     examine: { label: "Barrel", icon: "🛢️", message: "V sudu je rum. Žádný pirát se ho nedotkne, dokud nesplníš úkoly." },
-    robot: "Pirát Atom",
   },
   lockedB: "Truhla je zamčená. Potřebuješ klíč. Vyber ho v inventáři a klikni na truhlu.",
   lockedD: "Na stěžni něco visí, ale je to příliš vysoko. Potřebuješ něco s hákem a lanem.",

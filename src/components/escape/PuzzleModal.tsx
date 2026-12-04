@@ -69,7 +69,7 @@ export function PuzzleModal({
           : Object.keys(assigned).length === puzzle.pairs.length;
 
   const chip =
-    "rounded-lg border-2 border-[var(--edge)] px-3 py-2 text-left text-sm font-semibold transition-colors";
+    "border-2 border-[var(--edge)] px-3 py-2 text-left text-sm font-semibold transition-colors";
 
   return (
     <div
@@ -77,7 +77,7 @@ export function PuzzleModal({
       onClick={onClose}
     >
       <div
-        className={`card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 ${flash ? "outline outline-4 outline-[var(--danger)]" : ""}`}
+        className={`escape-voxel-panel card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 ${flash ? "outline outline-4 outline-[var(--danger)]" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-start justify-between gap-3">
@@ -98,7 +98,7 @@ export function PuzzleModal({
             placeholder={puzzle.placeholder}
             autoComplete="off"
             spellCheck={false}
-            className="w-full rounded-lg border-2 border-[var(--border-soft)] px-3 py-2 text-lg font-bold outline-none focus:border-[var(--brand-500)]"
+            className="w-full border-2 border-[var(--border-soft)] px-3 py-2 text-lg font-bold outline-none focus:border-[var(--brand-500)]"
           />
         )}
 

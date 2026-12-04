@@ -23,7 +23,6 @@ import bpy
 from mathutils import Vector
 
 OUT = (sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else (sys.argv[1] if len(sys.argv) > 1 else "lab_out"))
-os.makedirs(OUT, exist_ok=True)
 
 INK = "#16132b"
 
@@ -370,14 +369,6 @@ def build_room(s):
     cyl(615, 322, 20, 6, mat("#444a58", metal=0.7, rough=0.35), front=0.03)
     # Žádné dodatečné světlo: výřez stavu reaktoru pak zahrnuje jen reaktor a nepřepíše okolí.
 
-    # --- Robot Atom (320..380 × 308..386) ---
-    cyl(350, 372, 30, 28, mat("#8fd0ff", rough=0.3), front=0.0, bevel=0.01)
-    sphere(350, 340, 24, mat("#d9e2ee", rough=0.25), front=0.0, sz=0.85)
-    sphere(341, 338, 4, mat(INK, rough=0.3), front=0.42)
-    sphere(359, 338, 4, mat(INK, rough=0.3), front=0.42)
-    cyl(350, 312, 1.8, 14, mat(INK), front=0.0)
-    sphere(350, 304, 5, mat("#ff5a3c", emit=1.5, rough=0.2), front=0.2)
-
     # Stíny pod předměty: tmavý podlahový pás
     box(-40, 386, 840, 392, 0.4, mat("#8a7a60", rough=0.9), front=0.0, bevel=0)
 
@@ -486,6 +477,7 @@ ICONS = {
 
 
 def main():
+    os.makedirs(OUT, exist_ok=True)
     only = os.environ.get("LAB_ONLY")
     jobs = [("bg", DEFAULT)] + [("st_" + k, {**DEFAULT, **v}) for k, v in STATES.items()]
     for name, state in jobs:

@@ -14,7 +14,7 @@ Převod do `public/escape/<místnost>-2/` dělá `escape_inner_publish.py`.
 Souřadnice odpovídají SVG 800 × 450 (1 jednotka = 100 px v Blenderu, jako u `escape_rooms.py`).
 Každé klikací místo má obdélník z `inner.ts`, předměty do něj sedí:
     a 50,50 180×130 · b 270,160 150×150 · c 50,250 200×120 · d 455,50 145×125
-    door 640,110 125×275 · examine 470,240 115×120 · robot 300,330 90×90
+    door 640,110 125×275 · examine 470,240 115×120
 """
 
 import math
@@ -112,7 +112,7 @@ def scene(wall, floor, mortar_w, mortar_f, sun="#fff1dc"):
 
 
 # --------------------------------------------------------------------------------------------
-# Místnosti (každá má a, b, c, d, examine, dveře a robota v obdélnících z inner.ts)
+# Místnosti (každá má a, b, c, d, examine, dveře v obdélnících z inner.ts)
 # --------------------------------------------------------------------------------------------
 
 
@@ -149,7 +149,6 @@ def museum(s):
         box(x - 3, 280, x + 3, 344, 0.1, M("#6b4a2a", rough=0.7), front=0.0, bevel=0)
     box(486, 262, 568, 280, 0.14, M("#8b5e3c", rough=0.6), front=0.0, bevel=0.01)
     E.door("#6b3f23", "#c9a46a", s, "double")
-    E.robot()
 
 
 def expedition(s):
@@ -177,7 +176,6 @@ def expedition(s):
     box(490, 300, 566, FLOOR, 0.3, M("#d9534f", rough=0.5), bevel=0.03)
     box(516, 284, 540, 300, 0.12, M("#c0443f", rough=0.5), bevel=0.01)
     E.door("#7a5a3a", "#c9a24a", s, "plank", "#fff0b0", "#6b4a2a")
-    E.robot()
 
 
 def jungle(s):
@@ -211,7 +209,6 @@ def jungle(s):
     for ex in (518, 536):
         sphere(ex, 280, 4, M("#ffd24d", emit=2.5), front=0.24)
     E.door("#8f9a82", "#6f7a62", s, "stone", "#d8ffb0")
-    E.robot()
 
 
 def pirate(s):
@@ -247,7 +244,6 @@ def pirate(s):
     box(495, 290, 559, 298, 0.08, M("#444a58", metal=0.8, rough=0.35), front=0.0, bevel=0.005)
     torus(527, 350, 22, 6, M("#444a58", metal=0.8, rough=0.35), rot=(90, 0, 0), front=0.0)
     E.door("#4a3322", "#c9a46a", s, "porthole", "#fff0c0", "#c9a24a")
-    E.robot()
 
 
 def kitchen(s):
@@ -281,7 +277,6 @@ def kitchen(s):
     for (dx, dy, r) in ((-22, 280, 18), (0, 268, 22), (22, 280, 18), (-10, 250, 16), (12, 248, 16)):
         sphere(527 + dx, dy, r, M("#3f9c3a", rough=0.55), front=0.0, sz=0.8)
     E.door("#7a4b2a", "#c0c8d4", s, "window", "#bfe8ff", "#8b5e3c")
-    E.robot()
 
 
 def library(s):
@@ -314,7 +309,6 @@ def library(s):
         a = math.radians(-60 + i * 40)
         box(540 - 20, 300 + i * 4, 540 + 20, 302 + i * 4, 0.01, M("#16132b", rough=0.7), front=0.12, bevel=0).rotation_euler = (0, 0, a)
     E.door("#5a3d27", "#c9a46a", s, "double")
-    E.robot()
 
 
 def observatory(s):
@@ -344,7 +338,6 @@ def observatory(s):
     sphere(527, FLOOR - 66, 42, M("#4a4038", rough=0.9), front=0.0, sz=0.82)
     sphere(514, FLOOR - 78, 9, M("#8f8478", rough=0.9), front=0.05)
     E.door("#e9eef5", "#8f9aaa", s, "porthole", "#bfe8ff", "#ff8a3d")
-    E.robot()
 
 
 def castle(s):
@@ -375,7 +368,6 @@ def castle(s):
     for i, (dx, c) in enumerate(((-16, "#ff8a3d"), (0, "#ffc933"), (16, "#ff5a3c"))):
         cone(527 + dx, 350, 6, 22, M(c, emit=5.0), front=0.3)
     E.door("#4a3322", "#6f6a5f", s, "stone", "#ffb347", "#8a8a7a")
-    E.robot()
 
 
 def lab(s):
@@ -406,7 +398,6 @@ def lab(s):
     box(512, FLOOR - 120, 542, FLOOR - 104, 0.04, M("#16132b", rough=0.4), front=0.0, bevel=0.005)
     cyl(540, FLOOR - 114, 2.5, 22, M("#16132b", rough=0.4), front=0.02)
     E.door("#8f9aa8", "#5a6772", s, "plain", "#bfe8ff", "#3fb6a8")
-    E.robot()
 
 
 ROOMS = dict(

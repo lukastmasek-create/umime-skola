@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { EscapeText } from "@/i18n/escape";
 import type { Locale } from "@/i18n/config";
 import { PxIcon, PxRow } from "@/components/pixel/PixelKit";
-import { PxScene } from "@/components/pixel/PixelScene";
+import { voxelArt } from "./RoomScene";
 
 export type EscapeCard = EscapeText["list"]["rooms"][number] & {
   difficulty: number;
@@ -142,7 +143,14 @@ export function EscapeList({ locale, t, cards }: { locale: Locale; t: EscapeText
                 const content = (
                   <>
                     <div className="game-library-art">
-                      <PxScene id={room.id} className="game-library-scene" />
+                      <Image
+                        src={voxelArt(room.id, "cover")}
+                        alt=""
+                        width={640}
+                        height={360}
+                        className="game-library-scene escape-voxel-cover"
+                        unoptimized
+                      />
                       <span className="motion-card-corners" aria-hidden />
                       <span className="game-library-chip">{room.subject}</span>
                       {room.best ? (

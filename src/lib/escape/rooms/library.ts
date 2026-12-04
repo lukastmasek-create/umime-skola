@@ -29,7 +29,6 @@ export const LIBRARY_KIT: RoomKit = {
     e: { label: "Katalogový počítač", icon: "💻" },
     door: { label: "Dveře knihovny", icon: "🚪" },
     examine: { label: "Globus", icon: "🌍", message: "Globus se tiše otáčí. Je hezký, ale s útěkem ti nepomůže." },
-    robot: "Knihomol Atom",
   },
   lockedB: "Skříň je zamčená. Potřebuješ klíč. Vyber ho v inventáři a klikni na skříň.",
   lockedD: "Na nejvyšší polici je něco užitečného, ale je moc vysoko. Potřebuješ žebřík.",

@@ -1,0 +1,220 @@
+.escape-voxel-game {
+  --escape-ink: #171a29;
+}
+
+.escape-voxel-game :is(.card, .pill, .btn-bouncy, .game-instructions, .game-result-hero) {
+  border-radius: 0;
+}
+
+.escape-voxel-game .escape-voxel-panel,
+.escape-voxel-game.escape-voxel-panel {
+  background-image: linear-gradient(135deg, #7d89b018 0 14%, transparent 14% 86%, #191f3730 86%);
+  box-shadow: inset 0 3px #ffffff18, 0 5px var(--escape-ink);
+}
+
+.escape-voxel-game .escape-voxel-mode {
+  border-inline-start: 4px solid #ffc96a;
+}
+
+.escape-voxel-game .escape-voxel-mode + .escape-voxel-mode {
+  border-inline-start-color: #77edb0;
+}
+
+.escape-voxel-scene {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  background: #232b42;
+  box-shadow: inset 0 0 0 4px #151725;
+}
+
+.escape-voxel-art,
+.escape-voxel-danger {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.escape-voxel-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.escape-voxel-patch {
+  position: absolute;
+  visibility: hidden;
+  max-width: none;
+}
+
+.escape-voxel-patch[data-visible="true"] {
+  visibility: visible;
+  animation: escape-voxel-reveal 420ms steps(7, end) both;
+}
+
+.escape-voxel-scene[data-completed="true"] .escape-voxel-patch:not([data-state="door"]) {
+  animation: none;
+}
+
+.escape-voxel-patch[data-state="door"][data-visible="true"] {
+  animation-duration: 950ms;
+}
+
+@keyframes escape-voxel-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+.escape-voxel-danger {
+  background: linear-gradient(90deg, #b11b3f, transparent 33% 67%, #b11b3f);
+}
+
+.escape-voxel-scene .escape-voxel-hotspot {
+  appearance: none;
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.escape-voxel-hotspot:is(:hover, :focus-visible) {
+  z-index: 1;
+  outline: 2px dashed #ffe49a;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 1px #232633, inset 0 0 0 1px #232633;
+}
+
+.escape-voxel-marker {
+  position: absolute;
+  inset: 3px 4px auto auto;
+  display: grid;
+  place-items: center;
+  width: clamp(11px, 2.2cqw, 21px);
+  aspect-ratio: 1;
+  background: #ffd260;
+  color: #14251e;
+  border: 1px solid #3c301e;
+  box-shadow: -2px 2px #30202a, inset 0 2px #fff3bd;
+  font: 800 clamp(9px, 1.8cqw, 17px)/1 var(--font-heading), monospace;
+  pointer-events: none;
+}
+
+.escape-voxel-hotspot[data-solved="true"] .escape-voxel-marker {
+  background: #77edb0;
+  box-shadow: -2px 2px #142c24, inset 0 2px #c2ffdb;
+}
+
+.escape-voxel-scene[data-using-item="true"] .escape-voxel-hotspot[data-kind="use"][data-solved="false"] .escape-voxel-marker {
+  background: #8de0ff;
+  box-shadow: -2px 2px #19344a, inset 0 2px #e3faff;
+}
+
+.escape-cube-burst {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.escape-cube-burst > i {
+  position: absolute;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  background: var(--cube-color);
+  box-shadow: -2px 2px #242b48, inset 0 2px #fff9;
+  opacity: 0;
+  animation: escape-cube-fly 720ms cubic-bezier(.15, .55, .28, 1) var(--cube-delay) both;
+}
+
+.escape-cube-burst[data-exit="true"] > i {
+  animation-duration: 1450ms;
+}
+
+.escape-voxel-exit {
+  position: absolute;
+  pointer-events: none;
+}
+
+.escape-voxel-exit-light {
+  position: absolute;
+  inset: 5% 2%;
+  background: radial-gradient(ellipse at center, #fff4ad 0 18%, #ffc75677 40%, transparent 73%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: escape-voxel-door-light 1450ms ease-out both;
+}
+
+@keyframes escape-cube-fly {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.25); }
+  14% { opacity: 1; }
+  58% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--cube-x), var(--cube-y)) rotate(var(--cube-turn)) scale(.55); }
+}
+
+@keyframes escape-voxel-door-light {
+  0%, 100% { opacity: 0; }
+  27% { opacity: .8; }
+  50% { opacity: .35; }
+}
+
+.escape-voxel-inventory-item {
+  animation: escape-voxel-pocket 370ms steps(6, end) both;
+}
+
+@keyframes escape-voxel-pocket {
+  from { opacity: .25; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[data-motion="off"] :is(.escape-voxel-patch, .escape-voxel-inventory-item) {
+  animation: none;
+}
+
+[data-motion="off"] :is(.escape-cube-burst, .escape-voxel-exit-light) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escape-voxel-patch[data-visible="true"],
+  .escape-voxel-inventory-item {
+    animation: none;
+  }
+
+  .escape-cube-burst,
+  .escape-voxel-exit-light {
+    display: none;
+  }
+}
+
+.game-library-art .game-library-scene.escape-voxel-cover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  translate: none;
+}
+
+.escape-voxel-scene {
+  outline: 2px solid #675c89;
+  outline-offset: -2px;
+}
+
+.escape-cube-burst > i::after {
+  content: "";
+  position: absolute;
+  inset: -2px 2px 2px -2px;
+  background: color-mix(in srgb, var(--cube-color) 56%, #16202d);
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 46% 45%, 46% 100%, 0 100%);
+}

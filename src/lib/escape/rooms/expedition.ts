@@ -29,7 +29,6 @@ export const EXPEDITION_KIT: RoomKit = {
     e: { label: "Vysílačka", icon: "📡" },
     door: { label: "Výjezd ze stanu", icon: "🚪" },
     examine: { label: "Sud s vodou", icon: "🛢️", message: "Sud je skoro prázdný. Rozhodně nemáš času nazbyt." },
-    robot: "Průvodce Atom",
   },
   lockedB: "Truhla je zamčená. Potřebuješ klíč. Vyber ho v inventáři a klikni na truhlu.",
   lockedD: "Na palmě visí něco užitečného, ale ve výšce. Potřebuješ něco, co se dá hodit nahoru.",
