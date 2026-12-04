@@ -98,7 +98,8 @@ export default function VoxelAvatar3D({
     const pivot = new THREE.Group();
     scene.add(pivot);
     const figure = createVoxelFigure(JSON.parse(traitsKey) as FigureTraits, pivot, HEIGHT);
-    const reduceMotion = prefersReducedMotion();
+    const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionOff = () => prefersReducedMotion(systemMotion);
     let morph: VoxelMorph | null = null;
     let shape: VoxelFormObject | null = null;
     let shapeIndex = -1;
@@ -110,7 +111,7 @@ export default function VoxelAvatar3D({
     const toggleForm = (): FormState => {
       const list = handlers.current.forms;
       if (!list.length) return { on: false, back: false };
-      const still = prefersReducedMotion();
+      const still = motionOff();
       if (morph) {
         morph.finish();
         morph = null;
@@ -173,7 +174,8 @@ export default function VoxelAvatar3D({
     const clock = new THREE.Clock();
     const tick = () => {
       const dt = Math.min(clock.getDelta(), 0.1);
-      if (!reduceMotion) {
+      const still = motionOff();
+      if (!still) {
         time += dt;
         hop = Math.max(0, hop - dt * 2.5);
         figure.group.position.y = Math.sin(hop * Math.PI) * .25;
@@ -181,7 +183,7 @@ export default function VoxelAvatar3D({
         figure.animate(time, dt);
         if (shape) shape.animate((shapeTime += dt), dt);
       }
-      if (morph && (prefersReducedMotion() || !morph.update(dt))) {
+      if (morph && (still || !morph.update(dt))) {
         morph.finish();
         morph = null;
       }
