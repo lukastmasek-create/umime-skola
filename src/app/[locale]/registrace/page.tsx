@@ -4,7 +4,7 @@ import { useState, useRef, use } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale, tr8, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import { AuthRolePicker } from "@/components/AuthRolePicker";
 import { AuthShell } from "@/components/AuthShell";
@@ -142,6 +142,17 @@ const EXTRA_TEXT: Record<Locale, RegistrationCopy> = {
     under15: "Tu as moins de 15 ans ? Demande à un parent de lire les conditions avec toi et d’autoriser ton inscription.",
   },
 };
+const REGISTRATION_UNCONFIRMED = tr8(
+  "Registraci se nepodařilo potvrdit. Zkontroluj připojení a zkus to znovu.",
+  "We couldn’t confirm your registration. Check your connection and try again.",
+  "Deine Registrierung konnte nicht bestätigt werden. Prüfe deine Verbindung und versuche es erneut.",
+  "Не удалось подтвердить регистрацию. Проверь подключение и попробуй ещё раз.",
+  "Не вдалося підтвердити реєстрацію. Перевір з’єднання та спробуй ще раз.",
+  "登録を確認できませんでした。通信環境を確認して、もう一度お試しください。",
+  "No pudimos confirmar tu registro. Comprueba tu conexión e inténtalo de nuevo.",
+  "Impossible de confirmer ton inscription. Vérifie ta connexion et réessaie.",
+);
+
 // Kam se po registraci jde, když nepřišel odkaz s cílem (stejně jako po přihlášení).
 const ROLE_HOME: Record<AuthRole, string> = { student: "kurzy", teacher: "tymy", parent: "nastaveni" };
 
@@ -157,6 +168,7 @@ export default function RegistracePage({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
   const x = EXTRA_TEXT[locale as Locale];
+  const unconfirmedMessage = REGISTRATION_UNCONFIRMED[locale];
   const consentSpace = locale === "ja" ? "" : " ";
 
   const router = useRouter();
@@ -177,15 +189,22 @@ export default function RegistracePage({
     setError(null);
     setLoading(true);
 
-    const res = await fetch("/api/registrace", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password, turnstileToken: captchaToken }),
-    });
-
-    setLoading(false);
-    // Token platí jen jednou, po každém pokusu se widget resetuje.
-    captchaRef.current?.reset();
+    let res: Response;
+    try {
+      res = await fetch("/api/registrace", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password, turnstileToken: captchaToken }),
+      });
+    } catch {
+      // The response can be lost even if the request reached the server.
+      setError(unconfirmedMessage);
+      return;
+    } finally {
+      setLoading(false);
+      // Token platí jen jednou, po každém pokusu se widget resetuje.
+      captchaRef.current?.reset();
+    }
 
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
@@ -246,14 +265,18 @@ export default function RegistracePage({
           onChange={setPassword}
         />
         <TurnstileWidget ref={captchaRef} onToken={setCaptchaToken} locale={locale} />
-        <p className="text-sm text-[var(--muted)]">
-          {x.consentPre}{consentSpace}
-          <Link href={`/${locale}/podminky`} className="font-semibold underline">{x.terms}</Link>{consentSpace}
-          {x.and}{consentSpace}
-          <Link href={`/${locale}/ochrana-soukromi`} className="font-semibold underline">{x.privacy}</Link>{x.consentEnd ?? "."}
-        </p>
-        {role === "student" && <p className="text-sm text-[var(--muted)]">{x.under15}</p>}
-        {error && <p className="text-sm text-[var(--danger)]">{error}</p>}
+        <div>
+          <p className="text-sm text-[var(--muted)]">
+            {x.consentPre}{consentSpace}
+            <Link href={`/${locale}/podminky`} className="font-semibold underline">{x.terms}</Link>{consentSpace}
+            {x.and}{consentSpace}
+            <Link href={`/${locale}/ochrana-soukromi`} className="font-semibold underline">{x.privacy}</Link>{x.consentEnd ?? "."}
+          </p>
+          {role === "student" && <p className="mt-4 text-sm text-[var(--muted)]">{x.under15}</p>}
+          <div role="alert" aria-atomic="true">
+            {error && <p className="mt-4 text-sm text-[var(--danger)]">{error}</p>}
+          </div>
+        </div>
         <button
           type="submit"
           disabled={loading}
