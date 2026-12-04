@@ -59,6 +59,39 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const cardId = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const heading = headingRef.current;
+    const intro = document.getElementById("home-lobby-intro");
+    if (location.hash !== "#hrat" || !heading || !intro) return;
+
+    // Signed-in panels above the lobby can arrive after the initial fragment scroll.
+    // Keep that landing in view only until the visitor starts interacting.
+    const listeners = new AbortController();
+    const observer = new ResizeObserver(() => {
+      if (location.hash !== "#hrat" || (document.activeElement !== heading && document.activeElement !== document.body)) {
+        stop();
+        return;
+      }
+      const top = heading.getBoundingClientRect().top;
+      const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+      if (top < headerBottom || top + heading.offsetHeight > window.innerHeight) {
+        heading.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+      if (document.activeElement === document.body) heading.focus({ preventScroll: true });
+    });
+    function stop() {
+      observer.disconnect();
+      listeners.abort();
+    }
+    for (const event of ["pointerdown", "touchstart", "wheel", "keydown", "hashchange"]) {
+      window.addEventListener(event, stop, { passive: true, signal: listeners.signal });
+    }
+    observer.observe(intro);
+    return stop;
+  }, []);
+
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number;
@@ -114,10 +147,10 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   }
 
   return (
-    <section className="home-games" aria-labelledby="lobby-title">
+    <section className="home-games" aria-labelledby="hrat">
       <div className="home-games-heading" data-motion-reveal>
         <Gamepad2 aria-hidden="true" size={28} />
-        <h2 id="lobby-title">{t.title}</h2>
+        <h2 id="hrat" ref={headingRef} className="home-anchor" tabIndex={-1}>{t.title}</h2>
       </div>
       <div role="tablist" aria-label={t.title} className="home-game-tabs" data-tab={tab}>
         {TAB_KEYS.map((key, index) => {
