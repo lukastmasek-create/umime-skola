@@ -42,13 +42,42 @@
   background: var(--profile-night);
 }
 
-.profile-backdrop {
+.profile-backdrops {
+  --profile-scene-step: clamp(26rem, 76svh, 42rem);
+  --profile-scene-blend: clamp(5rem, 16svh, 9rem);
   position: absolute;
   z-index: -1;
-  inset: 0 0 auto;
-  display: block;
-  height: min(100%, clamp(35rem, 90svh, 58rem));
+  inset: 0;
   pointer-events: none;
+}
+
+.profile-backdrop {
+  --profile-mobile-focus: 79%;
+  position: absolute;
+  inset: 0;
+}
+
+.profile-backdrop[data-scene="bridge"] {
+  --profile-mobile-focus: 67%;
+  inset-block-start: clamp(25rem, 40%, var(--profile-scene-step));
+}
+
+.profile-backdrop[data-scene="lake"] {
+  --profile-mobile-focus: 75%;
+  inset-block-start: clamp(46rem, 70%, calc(2 * var(--profile-scene-step)));
+}
+
+/* Each layer extends to the end of the page, so its fade always has scenery underneath. */
+.profile-backdrop + .profile-backdrop {
+  mask-image: linear-gradient(to bottom, transparent, black var(--profile-scene-blend));
+}
+
+.profile-backdrop picture {
+  position: sticky;
+  top: 0;
+  display: block;
+  height: min(100%, 100vh);
+  height: min(100%, 100lvh);
 }
 
 .profile-backdrop img {
@@ -59,11 +88,19 @@
   object-position: center 43%;
 }
 
-.profile-backdrop::after {
+.profile-backdrop picture::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #0b143050, #0b143014 38%, #0b14308c 72%, var(--profile-night));
+  background: linear-gradient(180deg, #0b143050, #0b143014 38%, #0b143045);
+}
+
+.profile-backdrops::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5rem;
+  background: linear-gradient(transparent, var(--profile-night));
 }
 
 .profile-page [data-profile-tone="gold"] { --profile-tone: var(--profile-gold); }
@@ -464,7 +501,7 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
 }
 
 @media (max-width: 639px) {
-  .profile-backdrop img { object-position: 79% center; }
+  .profile-backdrop img { object-position: var(--profile-mobile-focus) center; }
 }
 
 @media (max-width: 359px) {
@@ -480,7 +517,7 @@ a.profile-stat:is(:hover, :focus-visible) p:last-child { text-decoration: underl
 }
 
 @media (forced-colors: active) {
-  .profile-backdrop { display: none; }
+  .profile-backdrops { display: none; }
 
   .profile-page :is(.profile-frame, .card, .profile-tile, .profile-action) {
     border: 1px solid CanvasText;

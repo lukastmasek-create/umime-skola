@@ -86,7 +86,7 @@ The desktop sidebar spans 256–288px when open. A chevron halfway down its oute
 
 `profil/profile.css` keeps the compact identity header and tab navigation together. The overview groups the XP, level badge, points and leaderboard stats in one stepped panel. Collection counts live with their wardrobe controls. The player's equipped banner sits behind the identity and interactive avatar. Keep the navy-and-cream palette, Onest typography, stepped frames and gold primary actions in both themes. The overview, collection, crafting and tasks keep their hash and keyboard navigation. The guest view provides the localized sign-in link.
 
-The generated lantern river illustration in `public/home/profil/lantern-river-v1*.webp` uses the homepage's blue-hour forest and amber lantern palette. The decorative picture fades into navy as the page scrolls. A smaller WebP and a center-right crop keep the bridge and lodge in view on phones. Voxel detail belongs to the avatar and reward models.
+The generated river, woodland bridge and lakeside illustrations in `public/home/profil/lantern-*-v1*.webp` use the homepage's blue-hour forest and amber lantern palette. Viewport-height pictures stay behind the profile as its content grows. The lower scenes overlap with a soft blend, and the footer edge fades into navy. Smaller WebPs and scene-specific crops retain the lanterns and buildings on phones. Voxel detail belongs to the avatar and reward models.
 
 `profil/profile-motion.css` gives the avatar a slow orbit and runs light sweeps over the XP fill and selected tab. Fine pointers get lift, icon motion and sheen on interactive controls. Keyboard focus gets a visible outline and the same sheen. Both motion preferences apply.
 
