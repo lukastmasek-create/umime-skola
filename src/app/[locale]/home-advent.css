@@ -427,7 +427,10 @@
   justify-items: center;
   padding: 28px 22px 22px;
   text-align: center;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
 }
 .home-px .advent-dialog-card > * { position: relative; z-index: 1; }
 .home-px .advent-dialog h3 {
@@ -504,6 +507,67 @@
 .home-px .advent-points { margin: 0; font-size: 1.5rem; color: var(--home-gold); text-shadow: 0 2px 0 #0b1220; }
 .home-px .advent-note { margin: 0; font-size: 1rem; line-height: 1.4; color: var(--home-muted); }
 .home-px .advent-note.is-error { color: #ffb3a8; }
+
+/* ---------- vánoční kvíz v okně s dárkem ---------- */
+.home-px .advent-quiz {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 14px 16px;
+  text-align: left;
+  background: #081a2de6;
+  border: 3px solid #0b1220;
+  box-shadow: inset 0 3px 0 #ffffff14, 0 4px 0 #0b1220;
+}
+.home-px .advent-quiz-tag { margin: 0; font-family: var(--font-pixel); font-size: 1.0625rem; line-height: 1.2; color: var(--home-gold); }
+.home-px .advent-quiz-q { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; color: var(--home-cream); }
+.home-px .advent-quiz-options { display: grid; gap: 8px; }
+.home-px .advent-quiz-option {
+  appearance: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 44px;
+  padding: 9px 12px;
+  text-align: left;
+  font: 600 1rem/1.3 var(--font-body), system-ui, sans-serif;
+  color: var(--home-cream);
+  background: #12304e;
+  border: 3px solid #0b1220;
+  box-shadow: 0 3px 0 #0b1220;
+  cursor: pointer;
+  transition: translate 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+.home-px .advent-quiz-option > span { min-width: 0; overflow-wrap: anywhere; }
+.home-px .advent-quiz-key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  font: 700 1rem/1 var(--font-pixel);
+  color: #14132a;
+  background: var(--home-gold);
+  border: 2px solid #0b1220;
+}
+@media (hover: hover) { .home-px .advent-quiz-option:not([aria-disabled="true"]):hover { translate: 0 -2px; box-shadow: 0 5px 0 #0b1220; background: #1a4268; } }
+.home-px .advent-quiz-option:not([aria-disabled="true"]):active { translate: 0 2px; box-shadow: 0 1px 0 #0b1220; }
+.home-px .advent-quiz-option[aria-disabled="true"] { cursor: default; }
+.home-px .advent-quiz-option.is-right { color: #07210f; background: #3ddc97; }
+.home-px .advent-quiz-option.is-wrong { color: #2a0907; background: #ff8a7a; }
+.home-px .advent-quiz-option.is-dim { opacity: 0.6; }
+.home-px .advent-quiz-option:focus-visible { outline: 3px solid var(--home-cream); outline-offset: 2px; }
+.home-px .advent-quiz-result:empty { display: none; }
+.home-px .advent-quiz-result { display: grid; gap: 6px; }
+.home-px .advent-quiz-verdict,
+.home-px .advent-quiz-why { margin: 0; font-size: 1rem; line-height: 1.45; }
+.home-px .advent-quiz-verdict { font-weight: 700; }
+.home-px .advent-quiz-verdict.is-right { color: #7cf0bd; }
+.home-px .advent-quiz-verdict.is-wrong { color: #ffb3a8; }
+.home-px .advent-quiz-why { color: var(--home-muted); }
 .home-px .advent-confetti { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; container-type: size; }
 .home-px .advent-confetti i {
   position: absolute;

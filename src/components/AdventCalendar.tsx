@@ -12,7 +12,7 @@ import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useAccount } from "@/lib/use-account";
 
-type CalendarState = { today: number; opened: number[] };
+type CalendarState = { today: number; opened: number[]; year: number };
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
 // --- Pixel art: každý znak v řádku je jeden pixel, barvy podle palety. ---
@@ -273,7 +273,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
       const res = await fetch("/api/advent", { signal });
       const data = await res.json();
       if (signal?.aborted) return;
-      setState(data?.active === true ? { today: data.today, opened: data.opened } : null);
+      setState(data?.active === true ? { today: data.today, opened: data.opened, year: Number.isInteger(data.year) ? data.year : new Date().getFullYear() } : null);
     } catch {
       /* Kalendář je bonus: když se nenačte, na stránce prostě není. */
     }
@@ -421,7 +421,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data?.ok === true) {
-        setState({ today: data.today, opened: data.opened });
+        setState((previous) => ({ today: data.today, opened: data.opened, year: previous?.year ?? new Date().getFullYear() }));
         setFresh(day);
         const names = ((data.items ?? []) as { id: string; duplicate: boolean }[])
           .map((entry) => getShopItem(entry.id)?.names[locale])
@@ -624,7 +624,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           <div className="advent-drift" aria-hidden="true" />
         </div>
       </div>
-      {prizeView && <AdventPrizeDialog locale={locale} view={prizeView} avatarId={avatarId} onClose={() => setPrizeView(null)} />}
+      {prizeView && <AdventPrizeDialog locale={locale} view={prizeView} year={state.year} avatarId={avatarId} onClose={() => setPrizeView(null)} />}
     </section>
   );
 }

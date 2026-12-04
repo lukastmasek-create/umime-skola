@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as R
 import type { Locale } from "@/i18n/config";
 import { fillAdvent, getAdventText } from "@/i18n/advent";
 import { Avatar } from "@/components/Avatar";
+import { AdventQuizCard } from "@/components/AdventQuizCard";
 import { adventPrize } from "@/lib/advent";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -37,7 +38,7 @@ export type PrizeView = { day: number; amount: number | null; fresh: boolean; du
 
 // Okno s dárkem: velký náhled věci, body a tlačítka „nasadit hned“. Otevře se po otevření okénka
 // i při klepnutí na už otevřené okénko.
-export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale: Locale; view: PrizeView; avatarId: string; onClose: () => void }) {
+export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { locale: Locale; view: PrizeView; year: number; avatarId: string; onClose: () => void }) {
   const t = getAdventText(locale);
   const ref = useRef<HTMLDialogElement>(null);
   const wearLocked = useRef(new Set<string>());
@@ -158,6 +159,8 @@ export function AdventPrizeDialog({ locale, view, avatarId, onClose }: { locale:
         <p className="advent-points">+{points} {t.unit}</p>
         {view.duplicate && <p className="advent-note">{t.dupe}</p>}
         {failed && <p className="advent-note is-error" role="alert">{t.wearFailed}</p>}
+
+        <AdventQuizCard locale={locale} day={view.day} year={year} />
 
         <button type="button" className="advent-close" onClick={() => ref.current?.close()}>
           {t.close}

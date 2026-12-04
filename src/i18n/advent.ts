@@ -55,6 +55,18 @@ const TEXT = {
   wear: tr8("Nasadit: {i}", "Wear: {i}", "Tragen: {i}", "Надеть: {i}", "Одягнути: {i}", "つける：{i}", "Usar: {i}", "Porter : {i}"),
   worn: tr8("Nasazeno: {i}", "Worn: {i}", "Getragen: {i}", "Надето: {i}", "Одягнено: {i}", "つけました：{i}", "Puesto: {i}", "Porté : {i}"),
   wearFailed: tr8("Nasazení se nepovedlo.", "Could not wear it.", "Das Anlegen hat nicht geklappt.", "Не удалось надеть.", "Не вдалося одягнути.", "つけられませんでした。", "No se pudo usar.", "Impossible de le porter."),
+  quizTag: tr8(
+    "Vánoční kvíz: české tradice", "Czech Christmas quiz", "Quiz zu tschechischen Weihnachten", "Викторина: чешское Рождество",
+    "Вікторина: чеське Різдво", "チェコのクリスマス・クイズ", "Quiz de la Navidad checa", "Quiz de Noël tchèque",
+  ),
+  quizRight: tr8("Správně!", "Correct!", "Richtig!", "Верно!", "Правильно!", "正解！", "¡Correcto!", "Exact !"),
+  quizWrong: tr8("Tentokrát ne.", "Not this time.", "Diesmal nicht.", "В этот раз нет.", "Цього разу ні.", "おしい！", "Esta vez no.", "Pas cette fois."),
+  quizAnswerWas: tr8(
+    "Správná odpověď: {i}.", "Correct answer: {i}.", "Richtige Antwort: {i}.", "Правильный ответ: {i}.",
+    "Правильна відповідь: {i}.", "正解：{i}", "Respuesta correcta: {i}.", "Bonne réponse : {i}.",
+  ),
+  quizCorrectMark: tr8("správná odpověď", "correct answer", "richtige Antwort", "правильный ответ", "правильна відповідь", "正解", "respuesta correcta", "bonne réponse"),
+  quizYourMark: tr8("tvoje odpověď", "your answer", "deine Antwort", "твой ответ", "твоя відповідь", "あなたの答え", "tu respuesta", "ta réponse"),
   close: tr8("Zavřít", "Close", "Schließen", "Закрыть", "Закрити", "閉じる", "Cerrar", "Fermer"),
   today: tr8(
     "Dnes na tebe čeká okénko {d}.", "Door {d} is waiting for you today.", "Heute wartet Türchen {d} auf dich.", "Сегодня тебя ждёт окошко {d}.",
