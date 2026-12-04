@@ -201,6 +201,7 @@ export function PlayerView({
     const reveal = view.status === "REVEAL";
     const chosen = me?.choice ?? null;
     const gotRight = me?.correct === true;
+    const waiting = !reveal && me?.answeredCurrent;
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
         {hud}
@@ -229,14 +230,17 @@ export function PlayerView({
               />
             ))}
           </div>
-          {!reveal && me?.answeredCurrent && <p className="text-center font-semibold text-[var(--muted)]">{t.play.waitingOthers}</p>}
-          {reveal && (
-            <div className="flex flex-col items-center gap-1 rounded-xl p-3 text-center" style={{ background: gotRight ? "var(--accent-green)" : "var(--surface-muted)", color: gotRight ? "#12293b" : "inherit" }}>
-              <p className="text-xl font-extrabold">{chosen === null ? t.play.timeUp : gotRight ? t.play.correct : t.play.wrong}</p>
-              {gotRight && me && <p className="font-mono font-bold">+{me.lastPoints}</p>}
-              {question.explanation && <p className="text-sm">{question.explanation}</p>}
-            </div>
-          )}
+          {/* Keep the live region mounted before the first status update. */}
+          <div role="status" aria-atomic="true" className={reveal || waiting ? undefined : "absolute"}>
+            {waiting && <p className="text-center font-semibold text-[var(--muted)]">{t.play.waitingOthers}</p>}
+            {reveal && (
+              <div className="flex flex-col items-center gap-1 rounded-xl p-3 text-center" style={{ background: gotRight ? "var(--accent-green)" : "var(--surface-muted)", color: gotRight ? "#12293b" : "inherit" }}>
+                <p className="text-xl font-extrabold">{chosen === null ? t.play.timeUp : gotRight ? t.play.correct : t.play.wrong}</p>
+                {gotRight && me && <p className="font-mono font-bold">+{me.lastPoints}</p>}
+                {question.explanation && <p className="text-sm">{question.explanation}</p>}
+              </div>
+            )}
+          </div>
         </div>
         {reveal && (
           <div className="card p-5">
