@@ -38,7 +38,7 @@ export function ProfileAvatar({
   className?: string;
   svgSize?: number;
   mood?: "sad" | "happy";
-  // Popisky tlačítka proměny; bez nich se tlačítko nezobrazí.
+  // Popisky pro přístupné ovládání proměny přímo na avataru.
   transformLabels?: { to: string; back: string };
 }) {
   const glb = getAvatarModel(id);
@@ -57,8 +57,23 @@ export function ProfileAvatar({
 
   if (!model || state.status === "failed") return <Avatar id={id} size={svgSize} frame={frame} />;
   const ready = state.status === "ready";
+  const transformControl = ready && forms ? transformLabels : undefined;
   return (
-    <div className={`relative shrink-0 self-center ${className}`}>
+    <div
+      className={`relative shrink-0 self-center ${className}`}
+      role={transformControl ? "button" : undefined}
+      tabIndex={transformControl ? 0 : undefined}
+      aria-label={transformControl ? label : undefined}
+      aria-description={transformControl ? (current.back ? transformControl.back : transformControl.to) : undefined}
+      aria-pressed={transformControl ? current.on : undefined}
+      onKeyDown={transformControl ? (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        if (event.repeat) return;
+        const next = formRef.current?.();
+        if (next) setTransformed({ model, ...next });
+      } : undefined}
+    >
       <div
         className={`absolute inset-0 flex items-end justify-center pb-6 transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}
       >
@@ -106,21 +121,6 @@ export function ProfileAvatar({
           )
         )}
       </div>
-      {ready && forms && transformLabels && (
-        <button
-          type="button"
-          onClick={() => setTransformed({ model, ...(formRef.current?.() ?? { on: false, back: false }) })}
-          aria-pressed={current.on}
-          className="btn-bouncy absolute bottom-0 right-0 z-10 flex min-h-11 items-center gap-1.5 border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1.5 text-sm font-bold text-[var(--foreground)]"
-        >
-          <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1" />
-            <rect x="14" y="14" width="7" height="7" rx="1" />
-            <path d="M14 6.5h3.5V10M10 17.5H6.5V14" />
-          </svg>
-          {current.back ? transformLabels.back : transformLabels.to}
-        </button>
-      )}
     </div>
   );
 }

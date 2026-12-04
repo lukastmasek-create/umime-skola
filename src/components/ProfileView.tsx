@@ -532,9 +532,6 @@ export function ProfileView({ locale }: { locale: Locale }) {
               className="profile-avatar-stage"
               svgSize={108}
             />
-            <p className="profile-portrait-note">
-              {getAvatar(profile.avatar).names[locale]} · {c.dragHint}
-            </p>
           </div>
         </div>
       </header>
