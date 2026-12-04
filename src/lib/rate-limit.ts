@@ -17,7 +17,10 @@ export async function withinRateLimit(key: string, limit: number, windowSec: num
       RETURNING "count"`;
     return Number(rows[0]?.count ?? 0) <= limit;
   } catch (error) {
-    console.error("Limit požadavků selhal:", error);
+    // Log only the key family (e.g. "reg", "login"), never the email or IP inside it.
+    const family = key.split(":")[0];
+    const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    console.error(`Limit požadavků selhal (${family}):`, message, error instanceof Error ? error.stack : "");
     return process.env.NODE_ENV !== "production";
   }
 }
