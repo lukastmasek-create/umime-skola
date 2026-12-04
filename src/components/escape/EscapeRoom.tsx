@@ -71,6 +71,11 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   const timerRef = useRef<number | null>(null);
   const messageTimerRef = useRef<number | null>(null);
   const secondsRef = useRef(0);
+  const completionHeading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (phase === "between" || phase === "won") completionHeading.current?.focus();
+  }, [phase]);
 
   useEffect(() => {
     return () => {
@@ -382,7 +387,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
     return (
       <div className="escape-voxel-game escape-voxel-panel card flex flex-col items-start gap-5 p-4 sm:p-6">
         {stepper}
-        <h2 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 ref={completionHeading} tabIndex={-1} className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {fill(ui.roomDone, { n: stage + 1 })}
         </h2>
         <RoomScene room={room} solved={solved} used={used} completed />
@@ -416,7 +421,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
       <div className="escape-voxel-game flex flex-col gap-5">
         <header className="escape-voxel-panel game-result-hero flex flex-col items-start gap-3" data-arena={won ? "race" : "streak"}>
           {stepper}
-          <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          <h2 ref={won ? completionHeading : undefined} tabIndex={won ? -1 : undefined} className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {won ? ui.winTitle : loseReason === "time" ? ui.loseTime : ui.loseDanger}
           </h2>
           <p className="max-w-2xl text-[var(--muted)]">{won ? room.winMessage : ui.loseText}</p>

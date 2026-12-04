@@ -49,6 +49,7 @@ export function PuzzleModal({
   const lock = code && profile ? profile.lock : undefined;
   const boardText = getMechanismText(locale);
   const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const flashTimer = useRef<number | null>(null);
   const [text, setText] = useState("");
@@ -60,8 +61,11 @@ export function PuzzleModal({
 
   useEffect(() => {
     const opener = document.activeElement;
+    const dialog = dialogRef.current;
+    dialog?.showModal();
     closeRef.current?.focus({ preventScroll: true });
     return () => {
+      dialog?.close();
       if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     };
@@ -106,20 +110,19 @@ export function PuzzleModal({
     "border-2 border-[var(--edge)] px-3 py-2 text-left text-sm font-semibold transition-colors";
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      className="escape-voxel-dialog"
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      <div
-        className={`escape-voxel-panel card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 ${flash ? "outline outline-4 outline-[var(--danger)]" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        onClick={(e) => e.stopPropagation()}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") onClose();
-        }}
-      >
+      <div className={`escape-voxel-panel card max-h-[90dvh] w-full max-w-lg overflow-y-auto p-6 ${flash ? "outline outline-4 outline-[var(--danger)]" : ""}`}>
         <div className="mb-3 flex items-start justify-between gap-3">
           <h2 id={titleId} className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {puzzle.title}
@@ -349,6 +352,6 @@ export function PuzzleModal({
           {flash && <span className="text-sm font-semibold text-[var(--danger)]">{ui.wrong}</span>}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
