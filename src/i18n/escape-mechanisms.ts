@@ -66,6 +66,8 @@ const COPY = {
   swap: tr8("Vyber dvě pozice a vyměň je.", "Select two positions to swap them.", "Wähle zwei Positionen, um sie zu tauschen.", "Выбери две позиции, чтобы поменять их местами.", "Вибери дві позиції, щоб поміняти їх місцями.", "2つの位置を選ぶと入れ替わります。", "Elige dos posiciones para intercambiarlas.", "Sélectionne deux positions pour les échanger."),
   dials: tr8("Číslice", "Digits", "Ziffern", "Цифры", "Цифри", "数字", "Dígitos", "Chiffres"),
   channel: tr8("Kanál", "Channel", "Kanal", "Канал", "Канал", "チャンネル", "Canal", "Canal"),
+  previousChannel: tr8("Předchozí kanál", "Previous channel", "Vorheriger Kanal", "Предыдущий канал", "Попередній канал", "前のチャンネル", "Canal anterior", "Canal précédent"),
+  nextChannel: tr8("Další kanál", "Next channel", "Nächster Kanal", "Следующий канал", "Наступний канал", "次のチャンネル", "Canal siguiente", "Canal suivant"),
 } as const;
 
 export function getMechanismText(locale: Locale) {

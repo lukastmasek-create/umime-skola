@@ -194,8 +194,22 @@ export function PuzzleModal({
               <strong>{puzzle.options[choice ?? 0]}</strong>
             </output>
             <div className="escape-tuner-controls">
-              <button type="button" className="escape-mechanism-tile" onClick={() => setChoice(((choice ?? 0) + puzzle.options.length - 1) % puzzle.options.length)}>◀</button>
-              <button type="button" className="escape-mechanism-tile" onClick={() => setChoice(((choice ?? 0) + 1) % puzzle.options.length)}>▶</button>
+              <button
+                type="button"
+                className="escape-mechanism-tile"
+                aria-label={boardText.previousChannel}
+                onClick={() => setChoice(((choice ?? 0) + puzzle.options.length - 1) % puzzle.options.length)}
+              >
+                <span aria-hidden="true">◀</span>
+              </button>
+              <button
+                type="button"
+                className="escape-mechanism-tile"
+                aria-label={boardText.nextChannel}
+                onClick={() => setChoice(((choice ?? 0) + 1) % puzzle.options.length)}
+              >
+                <span aria-hidden="true">▶</span>
+              </button>
             </div>
           </div>
         ) : (
