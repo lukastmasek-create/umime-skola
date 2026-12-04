@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
 import { SketchEdge } from "@/components/SketchEdge";
 import "./account-surfaces.css";
+import { PageBackdrop } from "@/components/PageBackdrop";
 
 // Kreslený vzhled zásad: lepené karty s černým obrysem a tvrdým stínem, barevné odznaky s ikonami
 // a skicovaná čára pod nadpisem. Stejné prvky jako hlavička, patička a karty na zbytku webu.
@@ -17,6 +18,7 @@ export function LegalPageView({ kind, locale }: { kind: "privacy" | "terms" | "c
   const page = getLegalPage(kind, locale);
   return (
     <div className="legal-page mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+      <PageBackdrop variant="library" />
       <header className="legal-hero">
         <span className="legal-hero-ico" aria-hidden>
           <SketchIcon kind={HERO_ICON[kind]} size={40} />

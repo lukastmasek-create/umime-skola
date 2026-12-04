@@ -14,6 +14,7 @@ import { getEscapeText } from "@/i18n/escape";
 import { getIdleText } from "@/i18n/idle";
 import { ROOMS } from "@/lib/escape/rewards";
 import { staticPageMetadata } from "@/lib/seo";
+import { PageBackdrop } from "@/components/PageBackdrop";
 
 export const revalidate = 0;
 
@@ -336,6 +337,7 @@ export default async function LeaderboardPage({
 
   return (
     <div className="site-page-content mx-auto max-w-4xl">
+      <PageBackdrop variant="arcade" />
       <header className="site-page-heading">
         <h1>{t.title}</h1>
         <p>

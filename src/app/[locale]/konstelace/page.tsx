@@ -2,6 +2,7 @@ import { experimentalMetadata, requireExperimentalAccess } from "@/features/expe
 import Constellation from "@/features/constellation/Constellation";
 import { buildConstellationData } from "@/features/constellation/concepts";
 import { T } from "@/features/constellation/text";
+import { PageBackdrop } from "@/components/PageBackdrop";
 
 export const metadata = experimentalMetadata(T.pageTitle, T.metaDescription);
 
@@ -14,6 +15,7 @@ export default async function ConstellationPage({ params }: { params: Promise<{ 
 
   return (
     <main className="mx-auto max-w-6xl space-y-4 px-4 py-8 sm:px-6">
+      <PageBackdrop variant="starfield" />
       <header>
         <span className="inline-block rounded-md border-2 border-[var(--edge)] px-2 py-0.5 text-xs font-bold uppercase tracking-widest">{T.experimentalBadge}</span>
         <h1 className="mt-2 text-3xl font-bold">{T.pageTitle}</h1>

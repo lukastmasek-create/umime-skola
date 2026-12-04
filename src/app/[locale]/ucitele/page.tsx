@@ -9,6 +9,7 @@ import { getAudiencePagesText } from "@/i18n/audience";
 import { getTeacherIntro } from "@/i18n/teacher-intro";
 import { isLocale, type Locale } from "@/i18n/config";
 import { staticPageMetadata } from "@/lib/seo";
+import { PageBackdrop } from "@/components/PageBackdrop";
 
 export const generateMetadata = staticPageMetadata("/ucitele");
 
@@ -30,6 +31,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
 
   return (
     <>
+      <PageBackdrop variant="blueprint" />
       {/* Hlavní blok stránky */}
       <section className="zone zone-tech">
         <div className="mx-auto max-w-4xl px-4 pb-20 pt-14 text-center sm:px-6 sm:pt-20">

@@ -25,6 +25,7 @@ import { GradeSlider } from "@/components/GradeSlider";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { tr8 } from "@/i18n/config";
+import { PageBackdrop } from "@/components/PageBackdrop";
 
 // Přehled bez vybraného předmětu ukazuje z každého předmětu jen pár kurzů a odkaz na celý seznam,
 // jinak by stránka měla stovky karet (na mobilu přes 100 000 px).
@@ -147,6 +148,7 @@ export default async function CategoryPage({
 
   return (
     <div className="sb-page" data-subject={selectedSubject?.slug}>
+      {!selectedSubject && <PageBackdrop variant="night-forest" />}
       {selectedSubject && (
         <div className="sb-bg" aria-hidden>
           {/* eslint-disable-next-line @next/next/no-img-element */}
