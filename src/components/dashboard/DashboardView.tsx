@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/Avatar";
 import { useAccount } from "@/lib/use-account";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -412,10 +412,13 @@ function Bar({ value, max, tone, label, valueText }: { value: number; max: numbe
 // Vyzvednutí odměny přes stávající /api/denni-vyzvy (stejně jako v profilu).
 function useClaim(onSnap: (s: Snapshot) => void, t: DashboardText) {
   const [busy, setBusy] = useState<string | null>(null);
+  const claimLocked = useRef(false);
   const [failed, setFailed] = useState(false);
   const [live, setLive] = useState("");
   async function claim(id: string) {
-    if (busy) return;
+    // Keep the focused button available to the keyboard, but accept only one request per panel.
+    if (claimLocked.current) return;
+    claimLocked.current = true;
     setBusy(id);
     setFailed(false);
     try {
@@ -428,6 +431,7 @@ function useClaim(onSnap: (s: Snapshot) => void, t: DashboardText) {
     } catch {
       setFailed(true);
     } finally {
+      claimLocked.current = false;
       setBusy(null);
     }
   }
@@ -486,7 +490,7 @@ function TaskRow({
         )}
       </span>
       {done && !claimed ? (
-        <button type="button" className="dash-claim" disabled={busy !== null} aria-busy={busy === claimId} onClick={() => onClaim(claimId)}>
+        <button type="button" className="dash-claim" aria-disabled={busy !== null || undefined} aria-busy={busy === claimId} onClick={() => onClaim(claimId)}>
           {claimLabel} <span>{bonus}</span>
         </button>
       ) : (
