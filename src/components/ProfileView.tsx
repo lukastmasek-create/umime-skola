@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { BookOpen, Coins, LayoutDashboard, ListChecks, Package, ShoppingBag, Sparkles, Target, Trophy, Users } from "lucide-react";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Avatar } from "@/components/Avatar";
 import { LevelBadge } from "@/components/LevelBadge";
@@ -71,6 +72,7 @@ type Tab = "look" | "avatars" | "titles" | "frames" | "banners";
 // Šatník je sloučený do Sbírky (nahoře „Co mám teď na sobě“), proto zůstávají čtyři hlavní záložky.
 type MainTab = "overview" | "collection" | "craft" | "tasks";
 const MAIN_TABS: MainTab[] = ["overview", "collection", "craft", "tasks"];
+const MAIN_TAB_ICONS = { overview: LayoutDashboard, collection: Package, craft: Sparkles, tasks: ListChecks };
 
 const HASH: Record<MainTab, string> = { overview: "prehled", collection: "sbirka", craft: "craftovani", tasks: "ukoly" };
 
@@ -110,7 +112,7 @@ function XpRing({ level, percent, label }: { level: number; percent: number; lab
   const c = 2 * Math.PI * r;
   const off = c * (1 - Math.max(0, Math.min(100, percent)) / 100);
   return (
-    <div className="relative h-[112px] w-[112px] shrink-0">
+    <div className="profile-xp-ring">
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden>
         <defs>
           <linearGradient id="xpg" x1="0" y1="0" x2="1" y2="1">
@@ -118,8 +120,7 @@ function XpRing({ level, percent, label }: { level: number; percent: number; lab
             <stop offset="100%" stopColor="#ff7a3c" />
           </linearGradient>
         </defs>
-        <circle cx="60" cy="60" r={r} fill="none" stroke="#16132b" strokeOpacity="0.12" strokeWidth="12" />
-        <circle cx="60" cy="60" r={r + 7} fill="none" stroke="#16132b" strokeOpacity="0.2" strokeWidth="1.5" strokeDasharray="2 6" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke="var(--surface-muted)" strokeWidth="12" />
         <circle
           cx="60"
           cy="60"
@@ -133,11 +134,11 @@ function XpRing({ level, percent, label }: { level: number; percent: number; lab
           style={{ ["--c" as string]: c, ["--o" as string]: off }}
         />
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <span className="text-3xl font-extrabold leading-none" style={{ fontFamily: "var(--font-heading)" }}>
           {level}
         </span>
-        <span className="mt-0.5 text-xs font-semibold uppercase tracking-wide opacity-70">{label}</span>
+        <span className="mt-0.5 text-xs font-semibold leading-tight text-[var(--faint)]">{label}</span>
       </div>
     </div>
   );
@@ -390,16 +391,16 @@ export function ProfileView({ locale }: { locale: Locale }) {
 
   if (!profile.loggedIn) {
     return (
-      <div className="card p-8 text-center">
-        <h1 className="mb-2 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>{t.title}</h1>
-        <p className="mb-3 text-[var(--muted)]">{t.loginRequired}</p>
+      <section className="profile-frame profile-guest">
+        <h1 className="profile-title">{t.title}</h1>
+        <p className="max-w-prose text-[var(--muted)]">{t.loginRequired}</p>
         <Link
           href={`/${locale}/prihlaseni?next=${encodeURIComponent(`/${locale}/profil`)}`}
-          className="btn-bouncy inline-block bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white"
+          className="btn-bouncy profile-action profile-action-primary"
         >
-          {getDictionary(locale).nav.login} →
+          {getDictionary(locale).nav.login} <span aria-hidden="true">→</span>
         </Link>
-      </div>
+      </section>
     );
   }
 
@@ -408,7 +409,6 @@ export function ProfileView({ locale }: { locale: Locale }) {
   const remaining = (profile.neededForNext ?? 0) - (profile.intoLevel ?? 0);
   const frame: FrameId | null = isFrameId(profile.frame) ? profile.frame : null;
   const ownBanner = !!profile.banner && !!BANNERS[profile.banner];
-  const banner = ownBanner && profile.banner ? bannerCss(profile.banner) : DEFAULT_BANNER;
   const ownedFrames = FRAME_IDS.filter((f) => unlocks.includes(`frame:${f}`));
   const ownedBanners = Object.keys(BANNERS).filter((b) => unlocks.includes(`banner:${b}`));
   const hx = getProfileHeroText(locale);
@@ -445,12 +445,12 @@ export function ProfileView({ locale }: { locale: Locale }) {
   const wornNames = (custom.worn ?? [])
     .map((id) => RECIPES.find((r) => r.ref === id && r.category === "avatar-acc")?.names[locale])
     .filter((x): x is string => !!x);
-  const collection: { id: keyof typeof pt.kinds; icon: string; have: number; total: number; tab: Tab }[] = [
-    { id: "avatars", icon: "", have: AVATARS.filter((a) => isAvatarUnlocked(a, level, unlocks)).length, total: AVATARS.length, tab: "avatars" },
-    { id: "titles", icon: "", have: TITLES.filter((x) => isTitleUnlocked(x, level, unlocks)).length, total: TITLES.length, tab: "titles" },
-    { id: "frames", icon: "", have: ownedFrames.length, total: FRAME_IDS.length, tab: "frames" },
-    { id: "banners", icon: "", have: ownedBanners.length, total: Object.keys(BANNERS).length, tab: "banners" },
-  ];
+  const collection = [
+    { id: "avatars", have: ownedAvatars, total: AVATARS.length, tone: "sky" },
+    { id: "titles", have: ownedTitles, total: TITLES.length, tone: "coral" },
+    { id: "frames", have: ownedFrames.length, total: FRAME_IDS.length, tone: "mint" },
+    { id: "banners", have: ownedBanners.length, total: Object.keys(BANNERS).length, tone: "violet" },
+  ] as const;
   const activeSlot: Slot | null = currentParts ? (slot && currentParts.slots.includes(slot) ? slot : (currentParts.slots[0] ?? null)) : null;
   const heading = { fontFamily: "var(--font-heading)" };
 
@@ -474,29 +474,20 @@ export function ProfileView({ locale }: { locale: Locale }) {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Hlavička: animované pozadí nahoře, avatar přes okraj, jméno, tým a statistiky */}
-      <section className="card profile-hero overflow-hidden p-0">
-        <div
-          data-banner={ownBanner ? profile.banner ?? undefined : undefined}
-          className={`relative h-36 sm:h-44 ${ownBanner ? bannerLiveAttrs(profile.banner ?? "").className : "profile-hero-bg"}`}
-          style={ownBanner ? { background: banner } : undefined}
-        >
-          {ownBanner && <BannerVoxels id={profile.banner} />}
-          <div className="absolute right-4 top-4 flex items-center gap-2 sm:right-6">
-            <span title={t.titles} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ff7a3c] text-sm font-extrabold text-white shadow">
-              {ownedTitles}
-            </span>
-            <span title={t.avatars} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#5a6cff] text-sm font-extrabold text-white shadow">
-              {ownedAvatars}
-            </span>
-            <span title={pt.kinds.frames} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#16132b] text-sm font-extrabold text-white shadow">
-              {ownedFrames.length + ownedBanners.length}
-            </span>
+      <section className="profile-frame profile-hero">
+        {ownBanner && profile.banner && (
+          <div
+            aria-hidden="true"
+            data-banner={profile.banner}
+            className={`profile-cover relative overflow-hidden ${bannerLiveAttrs(profile.banner).className}`}
+            style={{ "--profile-banner": bannerCss(profile.banner) } as CSSProperties}
+          >
+            <BannerVoxels id={profile.banner} />
           </div>
-        </div>
+        )}
 
-        <div className="profile-hero-grid relative px-4 pb-6 sm:px-6">
-          <div className="-mt-20 flex flex-col items-center sm:-mt-28">
+        <div className="profile-hero-grid">
+          <div className="profile-portrait">
             <ProfileAvatar
               id={profile.avatar}
               label={getAvatar(profile.avatar).names[locale]}
@@ -505,75 +496,77 @@ export function ProfileView({ locale }: { locale: Locale }) {
               onParts={(p) => setParts({ avatar: avatarId, parts: p })}
               snapshotRef={snapshotRef}
               transformLabels={{ to: c.transform, back: c.transformBack }}
-              className="h-[230px] w-[190px] sm:h-[270px] sm:w-[230px]"
+              className="profile-avatar-stage"
               svgSize={150}
             />
-            <p className="mt-1 text-center text-xs text-[var(--faint)]">
+            <p className="mt-2 text-center text-xs text-[var(--faint)]">
               {getAvatar(profile.avatar).names[locale]} · {c.dragHint}
             </p>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-3 pt-1 sm:pt-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-3xl font-bold leading-tight" style={heading}>
-                {profile.name || t.anonymous}
-              </h1>
-              {profile.title && getTitle(profile.title) && (
-                <span className="pill accent-fill px-3 py-1 text-sm">{getTitle(profile.title)?.names[locale]}</span>
-              )}
-            </div>
+          <div className="profile-identity">
+            <h1 className="profile-title">{profile.name || t.anonymous}</h1>
+            {profile.title && getTitle(profile.title) && (
+              <span className="pill accent-fill px-3 py-1">{getTitle(profile.title)?.names[locale]}</span>
+            )}
             <p className="text-sm text-[var(--muted)]">{profile.school ? profile.school.name : t.noSchool}</p>
-            <div className="mt-1 flex flex-wrap gap-2">
-              <Link href={`/${locale}/nastaveni`} className="btn-bouncy bg-[#16132b] px-5 py-2.5 text-sm font-bold text-white">
+            <div className="profile-actions">
+              <Link href={`/${locale}/nastaveni`} className="btn-bouncy profile-action profile-action-primary">
                 {hx.editProfile}
               </Link>
               {team !== undefined &&
                 (team ? (
-                  <Link href={`/${locale}/tymy/${team.id}`} className="btn-bouncy border-2 border-[#16132b] px-5 py-2.5 text-sm font-bold">
+                  <Link href={`/${locale}/tymy/${team.id}`} className="btn-bouncy profile-action">
                     {hx.myTeam}: {team.name}
                   </Link>
                 ) : (
-                  <Link href={`/${locale}/tymy`} className="btn-bouncy border-2 border-[#16132b] px-5 py-2.5 text-sm font-bold">
+                  <Link href={`/${locale}/tymy`} className="btn-bouncy profile-action">
                     {hx.joinTeam}
                   </Link>
                 ))}
             </div>
             {!profile.school && (
-              <Link href={`/${locale}/nastaveni`} className="text-sm font-bold text-[var(--brand-600)]">
-                {t.chooseSchool} →
+              <Link href={`/${locale}/nastaveni`} className="text-sm font-bold text-[var(--brand-600)] hover:underline">
+                {t.chooseSchool} <span aria-hidden="true">→</span>
               </Link>
             )}
+            <ul className="profile-owned" aria-label={pt.tabs.collection}>
+              {collection.map((item) => (
+                <li key={item.id} data-profile-tone={item.tone}>
+                  <strong>{item.have}</strong> {pt.kinds[item.id]}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="profile-stats">
-            <div className="rounded-2xl bg-[var(--surface-muted)] p-3 text-center sm:text-left">
-              <p className="text-2xl font-extrabold" style={heading}>
-                {profile.points ?? 0}
+            <div className="profile-stat">
+              <p className="profile-stat-value">
+                <Coins size={20} aria-hidden="true" /> {profile.points ?? 0}
               </p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statPoints}</p>
+              <p>{hx.statPoints}</p>
             </div>
-            <Link href={`/${locale}/zebricky`} className="rounded-2xl bg-[var(--surface-muted)] p-3 text-center hover:bg-[var(--surface)] sm:text-left">
-              <p className="text-2xl font-extrabold" style={heading}>
-                {profile.rank != null ? `#${profile.rank}` : "—"}
+            <Link href={`/${locale}/zebricky`} className="profile-stat" data-profile-tone="sky">
+              <p className="profile-stat-value">
+                <Trophy size={20} aria-hidden="true" /> {profile.rank != null ? `#${profile.rank}` : "—"}
               </p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statRank}</p>
+              <p>{hx.statRank} <span aria-hidden="true">→</span></p>
             </Link>
-            <div className="rounded-2xl bg-[var(--surface-muted)] p-3 text-center sm:text-left">
-              <p className="text-2xl font-extrabold" style={heading}>
-                {profile.players ?? 0}
+            <div className="profile-stat" data-profile-tone="mint">
+              <p className="profile-stat-value">
+                <Users size={20} aria-hidden="true" /> {profile.players ?? 0}
               </p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.statPlayers}</p>
+              <p>{hx.statPlayers}</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Úroveň a postup: samostatná karta, na mobilu nad hlavičkou */}
-      <section className="card order-first flex flex-wrap items-center gap-5 p-5 md:order-none">
+      <section className="profile-frame profile-progress" data-profile-tone="sky">
         <XpRing level={level} percent={profile.percent ?? 0} label={t.level} />
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
           <div
-            className="h-3 overflow-hidden rounded-full bg-[var(--surface-muted)]"
+            className="profile-xp-track"
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
@@ -581,7 +574,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
             aria-label={t.level}
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#ffd23a] to-[#ff7a3c]"
+              className="profile-xp-fill"
               style={{ width: `${Math.max(0, Math.min(100, profile.percent ?? 0))}%` }}
             />
           </div>
@@ -592,33 +585,38 @@ export function ProfileView({ locale }: { locale: Locale }) {
             · {fill(hx.xpToNext, remaining)}
           </p>
         </div>
-        <LevelBadge level={level} locale={locale} size={64} />
+        <div className="profile-level-badge">
+          <LevelBadge level={level} locale={locale} size={56} />
+        </div>
       </section>
 
-      {profile.degraded && <p className="text-sm text-[var(--faint)]">{t.degraded}</p>}
+      {profile.degraded && <p className="profile-notice" role="status">{t.degraded}</p>}
 
-      <nav className="profile-nav" aria-label={t.title}>
-        <div className="profile-tabs" role="tablist" aria-label={t.title} onKeyDown={navigateProfileTabs}>
-          {MAIN_TABS.map((x) => (
-            <button
-              key={x}
-              id={`profile-tab-${x}`}
-              type="button"
-              role="tab"
-              aria-selected={mainTab === x}
-              aria-controls="profile-panel"
-              tabIndex={mainTab === x ? 0 : -1}
-              onClick={() => setMainTab(x)}
-              className={`btn-bouncy px-3 py-2.5 text-sm font-extrabold ${
-                mainTab === x ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"
-              }`}
-            >
-              {x === "craft" ? getCraftText(locale).tab : pt.tabs[x]}
-            </button>
-          ))}
+      <nav className="profile-frame profile-nav" data-profile-tone="violet" aria-label={t.title}>
+        <div className="profile-tabs profile-tabs-main" role="tablist" aria-label={t.title} onKeyDown={navigateProfileTabs}>
+          {MAIN_TABS.map((x) => {
+            const Icon = MAIN_TAB_ICONS[x];
+            return (
+              <button
+                key={x}
+                id={`profile-tab-${x}`}
+                type="button"
+                role="tab"
+                aria-selected={mainTab === x}
+                aria-controls="profile-panel"
+                tabIndex={mainTab === x ? 0 : -1}
+                onClick={() => setMainTab(x)}
+                className="btn-bouncy profile-action"
+              >
+                <Icon size={20} aria-hidden="true" />
+                <span>{x === "craft" ? getCraftText(locale).tab : pt.tabs[x]}</span>
+              </button>
+            );
+          })}
         </div>
-        <Link href={`/${locale}/obchod`} className="btn-bouncy accent-fill px-4 py-2.5 text-sm font-bold">
-          {t.shop} →
+        <Link href={`/${locale}/obchod`} className="btn-bouncy profile-action profile-shop">
+          <ShoppingBag size={20} aria-hidden="true" />
+          {t.shop} <span aria-hidden="true">→</span>
         </Link>
       </nav>
 
@@ -626,7 +624,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
       {mainTab === "overview" && (
         <div className="flex flex-col gap-6">
           <div className="grid gap-4 md:grid-cols-2">
-            <section className="card p-5">
+            <section className="card p-5" data-profile-tone="mint">
               <h2 className="text-xl font-bold" style={heading}>
                 {hx.recent}
               </h2>
@@ -644,7 +642,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
               )}
             </section>
 
-            <section className="card p-5">
+            <section className="card p-5" data-profile-tone="coral">
               <h2 className="text-xl font-bold" style={heading}>
                 {hx.favorites}
               </h2>
@@ -664,21 +662,22 @@ export function ProfileView({ locale }: { locale: Locale }) {
             </section>
           </div>
 
-          <section className="card p-5">
+          <section className="card p-5" data-profile-tone="sky">
             <h2 className="mb-3 text-xl font-bold" style={heading}>
               {pt.quick}
             </h2>
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="profile-shortcuts">
               {(
                 [
-                  ["courses", "/kurzy"],
-                  ["review", "/opakovani"],
-                  ["shop", "/obchod"],
+                  ["courses", "/kurzy", BookOpen, "sky"],
+                  ["review", "/opakovani", Target, "mint"],
+                  ["shop", "/obchod", ShoppingBag, "coral"],
                 ] as const
-              ).map(([k, href]) => (
-                <Link key={k} href={`/${locale}${href}`} className="card-hover flex items-center gap-3 rounded-2xl bg-[var(--surface-muted)] px-4 py-3 font-bold">
-                  {pt.quickLinks[k]}
-                  <span className="ml-auto text-[var(--faint)]">→</span>
+              ).map(([key, href, Icon, tone]) => (
+                <Link key={key} href={`/${locale}${href}`} className="profile-shortcut" data-profile-tone={tone}>
+                  <Icon size={22} aria-hidden="true" />
+                  <span>{pt.quickLinks[key]}</span>
+                  <span className="ml-auto" aria-hidden="true">→</span>
                 </Link>
               ))}
             </div>
@@ -699,11 +698,11 @@ export function ProfileView({ locale }: { locale: Locale }) {
       {mainTab === "collection" && (
         <div className="flex flex-col gap-6">
           {/* Co mám teď na sobě: nahoře sloučené Sbírky, odkud se hned dá upravit vzhled */}
-          <section className="card flex flex-wrap items-center gap-4 p-5">
+          <section className="card flex flex-wrap items-center gap-4 p-5" data-profile-tone="violet">
             <Avatar id={avatarId} icon={profile.icon} size={72} frame={frame} />
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-wide text-[var(--faint)]">{hx.wornNow}</p>
-              <p className="truncate text-lg font-extrabold" style={heading}>
+              <p className="text-lg font-extrabold" style={heading}>
                 {getAvatar(profile.avatar).names[locale]}
               </p>
               <div className="mt-1 flex flex-wrap gap-2 text-xs">
@@ -724,33 +723,34 @@ export function ProfileView({ locale }: { locale: Locale }) {
                 )}
               </div>
             </div>
-            <button type="button" onClick={() => setTab("look")} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
+            <button type="button" onClick={() => setTab("look")} className="btn-bouncy profile-action profile-action-primary">
               {hx.editLook}
             </button>
           </section>
 
-          <section className="card p-5">
+          <section className="card p-5" data-profile-tone="sky">
             <h2 className="text-xl font-bold" style={heading}>
               {pt.collectionTitle}
             </h2>
             <p className="mb-4 text-sm text-[var(--muted)]">{pt.collectionHint}</p>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="profile-collection-grid">
               {collection.map((k) => (
                 <button
                   key={k.id}
                   type="button"
-                  onClick={() => setTab(k.tab)}
-                  className="card-hover flex flex-col gap-2 rounded-2xl bg-[var(--surface-muted)] p-4 text-left"
+                  onClick={() => setTab(k.id)}
+                  className="profile-collection-stat"
+                  data-profile-tone={k.tone}
                 >
                   <span className="text-sm font-bold">
-                    {k.icon} {pt.kinds[k.id]}
+                    {pt.kinds[k.id]}
                   </span>
                   <span className="text-2xl font-extrabold tabular-nums" style={heading}>
                     {k.have}
                     <span className="text-base text-[var(--faint)]"> / {k.total}</span>
                   </span>
-                  <span className="h-2 overflow-hidden rounded-full bg-[var(--surface)]" aria-hidden>
-                    <span className="block h-full rounded-full bg-[var(--brand-fill)]" style={{ width: `${Math.round((k.have / Math.max(1, k.total)) * 100)}%` }} />
+                  <span className="profile-mini-track" aria-hidden>
+                    <span style={{ width: `${Math.round((k.have / Math.max(1, k.total)) * 100)}%` }} />
                   </span>
                 </button>
               ))}
@@ -777,9 +777,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
               aria-controls="profile-wardrobe-panel"
               tabIndex={tab === x.id ? 0 : -1}
               onClick={() => setTab(x.id)}
-              className={`btn-bouncy px-4 py-2 text-sm font-bold ${
-                tab === x.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"
-              }`}
+              className="btn-bouncy profile-action"
             >
               {x.label}
             </button>
@@ -791,7 +789,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
           <div className="card flex flex-col gap-5 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="max-w-xl text-sm text-[var(--muted)]">{c.hint}</p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs text-[var(--faint)]">
                   {saveState === "saving" ? c.saving : saveState === "saved" ? `✓ ${c.saved}` : ""}
                 </span>
@@ -1099,7 +1097,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
       )}
       {mainTab === "collection" && <SubjectMedals locale={locale} />}
       </div>
-      {error && <p className="text-sm text-[var(--danger)]">{t.error}</p>}
+      {error && <p className="profile-notice text-[var(--danger)]" role="alert">{t.error}</p>}
     </div>
   );
 }

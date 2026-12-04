@@ -82,6 +82,10 @@ The desktop sidebar spans 256–288px when open. A chevron halfway down its oute
 - Theme: like the game lobby, the dashboard is an illustrated night scene with a fixed navy palette in both light and dark themes; it still honours font-size and motion settings.
 - Data: only real values from `/api/profil?summary=1`, `/api/denni-vyzvy` and `/api/prehled`. Missing data shows nothing or an honest empty state, never placeholder numbers.
 
+## Personal profile (/profil)
+
+`profil/profile.css` draws on the site's navy-and-cream palette with soft gradients, rounded panels, Onest typography and gold primary actions in both themes. Use simple line icons for navigation and reserve the voxel treatment for avatar and reward models. The header displays the player's equipped banner and interactive avatar. Keep the identity, XP and tab labels in document flow. The overview, collection, crafting and tasks keep their existing hash and keyboard navigation. The guest view provides the localized sign-in link.
+
 ## Earlier homepage world layout (2026-11-30)
 
 The November 30 design used a continuous dusk river journey from a mountain castle and waterfall through a forest creek and old bridge to a lantern-lit lake. `src/components/home-world/*` contains the related hero, five course entry points, dashboard panel, subject carousel, discovery carousel and statistics components. The teachers, about and FAQ sections are on `/o-nas`.
@@ -202,7 +206,7 @@ Game endings use a result header, labelled score and reward tiles, and prominent
 
 ### Subject backdrops (2026-12-02)
 
-`/kurzy/<category>?predmet=<slug>` shows a generated pixel-art backdrop for the chosen subject, `public/home/subjects/<slug>-bg-v1.webp` (1536 × 1024, recompressed to about 200 KB; PNG sources in `docs/art-sources/subjects/`; prompts in `docs/COURSE_BACKGROUND_PROMPTS.md`). It reuses the `/kurzy` approach: a decorative sticky layer one viewport tall (`.sb-bg` in `kurzy/[category]/subject-bg.css`) with a navy shade, and the heading switches to cream with a text shadow. Other subjects preview after 500 ms of mouse hover or immediately on keyboard focus. Leaving a card clears any pending preview. Without a selected subject the page has no backdrop. There are no portrait versions yet, so phones use the landscape image with `object-fit: cover`.
+`/kurzy/<category>?predmet=<slug>` shows a generated pixel-art backdrop for the chosen subject, `public/home/subjects/<slug>-bg-v1.webp` (1536 × 1024, recompressed to about 200 KB; PNG sources in `docs/art-sources/subjects/`; prompts in `docs/COURSE_BACKGROUND_PROMPTS.md`). It reuses the `/kurzy` approach: a decorative sticky layer one viewport tall (`.sb-bg` in `kurzy/[category]/subject-bg.css`) with a navy shade, and the heading switches to cream with a text shadow. Previews wait for 500 ms of mouse hover or start loading on keyboard focus. Between cards, the displayed image stays visible until the next one is ready. Leaving the grid restores the selected scene, and clicking a subject keeps the preview in place until the new selection's image is ready. Without a selected subject the page has no backdrop. There are no portrait versions yet, so phones use the landscape image with `object-fit: cover`.
 
 ### Homepage card depth (2026-12-03)
 

@@ -155,6 +155,9 @@ class Grid {
   set(x: number, y: number, z: number, c: Paint) {
     this.cells.set(`${x},${y},${z}`, { x, y, z, c, p: this.current });
   }
+  has(x: number, y: number, z: number) {
+    return this.cells.has(`${x},${y},${z}`);
+  }
   part(name: string, spec: PartSpec, draw: () => void) {
     const previous = this.current;
     this.parts[name] = spec;
