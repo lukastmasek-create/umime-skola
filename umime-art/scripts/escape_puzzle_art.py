@@ -112,8 +112,8 @@ def wheels(m):
     for middle in (3, 7, 11):
         m.box(middle - 1, 1, 4, 3, 5, 1, GOLD)
         m.box(middle - 1, 2, 5, 3, 3, 1, CREAM)
-        m.box(middle, 2, 6, 1, 3, 1, NAVY)
-        m.brick(middle, 2, 7, CORAL)
+        m.box(middle, 2, 6, 1, 3, 1, WOOD)
+        m.brick(middle, 2, 7, GOLD)
 
 
 def keypad(m):
@@ -211,6 +211,99 @@ DEVICES = {
     "swap": swap, "rack": rack, "tuner": tuner, "switchboard": switchboard, "inscription": inscription,
 }
 
+DEVICE_PALETTES = {
+    "mosaic": {BLUE: "#8bbce7", PURPLE: "#ae94dd", CORAL: "#edabbf", GOLD: "#f7d693"},
+    "sliders": {CORAL: "#be9ce0", GOLD: "#d8bee9", MINT: "#a5dfd9", BLUE: "#8ccdea"},
+    "swap": {CORAL: "#eaa6b5", GOLD: "#f6d29e", PURPLE: "#bb9cdf", BLUE: "#94bee6", MINT: "#aacee0"},
+    "rack": {CORAL: "#dfa981", PURPLE: "#b2a1c9", BLUE: "#9bb6cb"},
+    "switchboard": {MINT: "#e6af9b", BLUE: "#eed1af", GOLD: "#f2c5a1"},
+    "wires": {CORAL: "#e2a38e", MINT: "#8ed9c1", GOLD: "#f2d494"},
+}
+
+# Additional parts use half-size cubes so they can sit between the larger features.
+# Parts are independent of puzzle states, codes, and solution paths.
+FITTINGS = {
+    "route": (
+        (3, 5, 6, 2, 1, 3, WOOD), (2, 4, 9, 4, 3, 2, MINT),
+        (17, 15, 6, 2, 2, 3, "#426e65"), (2, 15, 10, 2, 1, 1, CREAM),
+        (22, 7, 7, 1, 2, 3, GOLD), (21, 7, 9, 3, 2, 1, CORAL),
+    ),
+    "circuit": (
+        *((x, y, 10, 1, 2, 1, GOLD) for x in (9, 11, 13, 15) for y in (4, 12)),
+        (3, 12, 8, 3, 2, 2, CORAL), (18, 3, 8, 2, 3, 1, CREAM),
+        (22, 3, 7, 2, 2, 3, BLUE), (4, 9, 8, 2, 1, 1, MINT),
+    ),
+    "mosaic": (
+        *((x, y, 8, 1, 2, 1, CREAM) for x, y in ((4, 2), (11, 11), (17, 15), (20, 7))),
+        *((x, 18, 6, 2, 1, 1, GOLD) for x in range(2, 22, 3)),
+    ),
+    "balance": (
+        (15, 8, 20, 3, 2, 2, CREAM), (14, 11, 11, 4, 1, 1, CORAL),
+        (8, 8, 3, 1, 3, 3, GOLD), (20, 8, 3, 1, 3, 3, GOLD), (4, 11, 11, 2, 2, 1, GOLD),
+        (23, 10, 12, 2, 1, 1, CREAM),
+    ),
+    "switches": (
+        *((2 + 6 * x, 2 + 6 * y, 8, 1, 1, 1, BLUE)
+          for x in range(3) for y in range(3) if (x + 2 * y) % 3 == 1),
+        *((3 + x, 16, 5, 1, 1, 1, GOLD) for x in (0, 3, 6, 9, 12, 15)),
+        (0, 2, 6, 2, 3, 1, CREAM),
+    ),
+    "wheels": (
+        *((x, 3, 10, 1, 1, 1, BLUE) for x in (6, 14, 22)),
+        *((x, 10, 9, 2, 2, 1, CREAM) for x in (4, 12, 20)),
+        (13, 12, 5, 3, 2, 2, GOLD), (2, 12, 4, 2, 2, 1, NAVY),
+    ),
+    "keypad": (
+        *((3 + 6 * x, 8 + 4 * y, 8, 1, 1, 1, CREAM) for x in range(3) for y in range(3)),
+        (3, 1, 6, 12, 1, 1, STEEL), (13, 2, 8, 2, 1, 1, MINT), (2, 20, 8, 1, 1, 1, CORAL),
+    ),
+    "sliders": (
+        *((x, y, 6, 1, 1, 1, CREAM) for x in (3, 9, 15, 21) for y in (3, 7, 11, 15, 17)),
+        (20, 14, 10, 3, 1, 1, GOLD), (14, 6, 10, 3, 1, 1, NAVY),
+    ),
+    "wires": (
+        *((x, y, 8, 2, 1, 1, STEEL) for x in (1, 25) for y in (2, 6, 10)),
+        (7, 2, 6, 1, 4, 1, CREAM), (14, 7, 6, 1, 4, 1, BLUE),
+        (20, 7, 6, 1, 5, 1, GOLD), (12, 14, 5, 7, 1, 1, STEEL),
+    ),
+    "drawers": (
+        *((x, 14, z, 2, 1, 1, CREAM) for x in (6, 18) for z in (4, 8)),
+        (2, 11, 13, 22, 1, 1, GOLD), (3, 3, 16, 18, 1, 1, CREAM),
+    ),
+    "swap": (
+        (2, 1, 6, 3, 1, 1, GOLD), (16, 1, 6, 3, 1, 1, CORAL),
+        (4, 12, 6, 3, 1, 1, BLUE), (15, 12, 6, 3, 1, 1, MINT),
+        (10, 8, 4, 2, 1, 1, CREAM),
+    ),
+    "rack": (
+        *((x, y, 8, 1, 1, 1, CREAM) for x in (1, 7, 13, 19, 25, 28) for y in (1, 11)),
+        (2, 4, 6, 2, 3, 1, "#715f92"),
+        (16, 8, 6, 2, 3, 1, CORAL), (21, 4, 8, 2, 2, 1, GOLD),
+    ),
+    "tuner": (
+        *((x, 15, 6, 1, 1, 1, GOLD) for x in range(5, 13, 2)),
+        (18, 14, 7, 1, 2, 1, BLUE), (22, 10, 2, 2, 2, 2, CORAL),
+        (21, 3, 22, 1, 1, 1, CREAM),
+    ),
+    "switchboard": (
+        *((x, 3, 6, 2, 2, 1, color) for x, color in ((3, BLUE), (11, GOLD), (19, MINT))),
+        *((x, 12, 5, 2, 1, 1, STEEL) for x in (2, 8, 14, 21)),
+    ),
+    "inscription": (
+        (5, 3, 6, 15, 1, 1, GOLD), (5, 14, 6, 10, 1, 1, "#9d705e"),
+        (21, 11, 8, 2, 1, 1, CORAL), (8, 7, 8, 4, 1, 1, PURPLE),
+    ),
+}
+
+
+def refine(model, name):
+    detail = Model()
+    for (x, y, z), color in model.cells.items():
+        detail.box(2 * x, 2 * y, 2 * z, 2, 2, 2, color)
+    for fitting in FITTINGS[name]:
+        detail.box(*fitting)
+    return detail
+
 # Viewed from +x, +y, and above. Coordinates define each exposed cube face.
 FACES = (
     ((0, 0, 1), ((0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)), 1.12),
@@ -219,20 +312,20 @@ FACES = (
 )
 
 
-def render_device(model):
+def render_device(model, colors):
     def projection(x, y, z):
         return x - y, (x + y) * 0.49 - z * 1.3
 
     faces = []
     cells = model.cells
     for (x, y, z), color in sorted(cells.items(), key=lambda pair: (sum(pair[0]), pair[0])):
-        tone = bytes.fromhex(color[1:])
-        grain = ((x * 19 + y * 31 + z * 47) % 11 - 5) * 0.012
+        tone = bytes.fromhex(colors.get(color, color)[1:])
+        grain = ((x * 19 ^ y * 31 ^ z * 47) % 13 - 6) * 0.008
         for (dx, dy, dz), corners, shade in FACES:
             if (x + dx, y + dy, z + dz) in cells:
                 continue
             points = [projection(x + a, y + b, z + c) for a, b, c in corners]
-            face_color = tuple(min(255, round(channel * (shade + grain))) for channel in tone)
+            face_color = tuple(min(255, round(channel * (shade + grain) + 7)) for channel in tone)
             faces.append((points, face_color))
 
     xs, ys = zip(*(point for polygon, _ in faces for point in polygon))
@@ -298,7 +391,8 @@ def main():
     for name, build in DEVICES.items():
         model = Model()
         build(model)
-        render_device(model).save(directory / f"{name}.webp", quality=91, method=5)
+        art = render_device(refine(model, name), DEVICE_PALETTES.get(name, {}))
+        art.save(directory / f"{name}.webp", quality=91, method=5)
 
     rooms = room_hotspots()
     count = 0

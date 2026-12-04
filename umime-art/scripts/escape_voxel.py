@@ -25,6 +25,7 @@ sys.path.insert(0, str(SCRIPTS))
 import escape_inner as inner
 import escape_rooms as outer
 import lab
+from escape_scene_detail import FINISHES, floor_carving, room_relief, set_dressing, wall_joint
 
 ROOT = SCRIPTS.parent.parent
 ART = ROOT / "public" / "escape" / "voxel"
@@ -44,24 +45,24 @@ FACES = (
 
 # Wall, grout, and floor colors are tuned together for each room.
 PALETTES = {
-    "lab": ("#376588", "#243d60", "#536889"),
-    "lab-2": ("#414f88", "#2a305d", "#346b87"),
-    "museum": ("#385c72", "#233b51", "#664c77"),
-    "museum-2": ("#66466e", "#402b57", "#3c6980"),
-    "expedition": ("#866043", "#523940", "#476a7c"),
-    "expedition-2": ("#6c4a59", "#462e47", "#93632e"),
-    "jungle": ("#2e6652", "#1a3e45", "#3d5773"),
-    "jungle-2": ("#32736d", "#234d5b", "#666e37"),
-    "pirate": ("#4d6d86", "#2b4664", "#865139"),
-    "pirate-2": ("#355c7d", "#203956", "#5f4674"),
-    "kitchen": ("#856075", "#573c61", "#566c8a"),
-    "kitchen-2": ("#4d7b85", "#33526a", "#7c4256"),
-    "library": ("#685581", "#433960", "#98703d"),
-    "library-2": ("#764d58", "#512f47", "#395a76"),
-    "observatory": ("#273665", "#182448", "#4b447a"),
-    "observatory-2": ("#43427e", "#2b2b58", "#366487"),
-    "castle": ("#536486", "#36445e", "#674c66"),
-    "castle-2": ("#4a5777", "#2b365a", "#6a6541"),
+    "lab": ("#5f91aa", "#4c738f", "#779bb4"),
+    "lab-2": ("#687caf", "#52678f", "#6f98b2"),
+    "museum": ("#739ba8", "#577d90", "#8ba1ae"),
+    "museum-2": ("#a48aa9", "#87728f", "#8ea5b5"),
+    "expedition": ("#be9a73", "#a57c5c", "#71949f"),
+    "expedition-2": ("#9f8390", "#826772", "#b99b6d"),
+    "jungle": ("#659c79", "#4a7c68", "#7d9a8b"),
+    "jungle-2": ("#579990", "#467e78", "#91a377"),
+    "pirate": ("#7fa7b8", "#62889e", "#b3896a"),
+    "pirate-2": ("#6d9db4", "#538299", "#8990a9"),
+    "kitchen": ("#b890a6", "#9d778f", "#8ca2b5"),
+    "kitchen-2": ("#76adb3", "#5a8c9a", "#a6798c"),
+    "library": ("#9a82aa", "#7c6892", "#ac916f"),
+    "library-2": ("#ae8792", "#8e6d81", "#7498ae"),
+    "observatory": ("#536d9e", "#3f5585", "#716b9f"),
+    "observatory-2": ("#727caf", "#565d92", "#7799b5"),
+    "castle": ("#8497af", "#657b98", "#96849d"),
+    "castle-2": ("#798ba9", "#5a7396", "#a19b77"),
 }
 
 
@@ -71,7 +72,8 @@ def rgb(hex_color):
 
 def saturated(color):
     hue, light, saturation = colorsys.rgb_to_hls(*(channel / 255 for channel in color))
-    saturation = min(0.94, saturation * 1.18)
+    light += 0.07 * (1 - light) * min(1, light * 5)
+    saturation = min(0.90, saturation * 1.09)
     return tuple(round(channel * 255) for channel in colorsys.hls_to_rgb(hue, light, saturation))
 
 
@@ -152,22 +154,27 @@ def voxelize(step):
     return cells
 
 
-def face_color(style, cell, side, shade, palette):
+def face_color(style, cell, side, shade, palette, finish):
     base, alternate, texture, glass = style
     x, y, z = cell
     salt = ((x * 73856093 ^ y * 19349663 ^ z * 83492791) & 31) / 31
-    noise = (salt - 0.5) * (0.13 if texture else 0.17)
+    noise = (salt - 0.5) * (0.105 if texture else 0.17)
     if texture == "wall":
         base, alternate = palette[:2]
-        if z % 7 == 0 or (x + (3 if z // 7 % 2 else 0)) % 12 == 0:
+        if wall_joint(x, z, finish):
             base = alternate
-        noise += 0.035 * ((x // 12 + z // 7) % 3 - 1)
+        noise += 0.03 * ((x // 12 + z // 7 * 2) % 4 - 1.5)
     if texture == "floor":
-        noise -= 0.13 if (x // 6 + z // 6) % 2 else 0
+        grout, inlay = floor_carving(x, z, finish)
+        noise -= 0.15 if grout else 0.05 if (x // 7 + z // 7) % 2 else 0
         base = palette[2]
+        if inlay:
+            base = tuple((2 * a + b) / 3 for a, b in zip(base, palette[3]))
+    if texture == "relief":
+        noise *= 0.65
     if glass:
         base = tuple(round(v * 0.80 + c * 0.20) for v, c in zip(base, (87, 181, 223)))
-    light = (1.11, 0.89, 0.67)[side] * shade + noise
+    light = (1.14, 0.94, 0.73)[side] * shade + noise
     if texture == "glow":
         light = (1.26, 1.18, 0.86)[side] + noise
     return tuple(max(0, min(255, round(channel * light + (9 if side == 2 and i == 2 else 0)))) for i, channel in enumerate(base))
@@ -175,14 +182,18 @@ def face_color(style, cell, side, shade, palette):
 
 def render(room_id, icon=False):
     width, height = (144, 144) if icon else ROOM_SIZE
-    step = 0.045 if icon else 0.056
+    step = 0.031 if icon else 0.037
     cells = voxelize(step)
+    finish = FINISHES[room_id]
+    if not icon:
+        room_relief(cells, step, finish)
+        set_dressing(cells, step, finish, room_id.endswith("-2"))
     scale = width / (2.7 if icon else 8)
     left = -4 if icon else 0
     center = 4.5 if icon else 2.25
     image = Image.new("RGBA" if icon else "RGB", (width, height), (0, 0, 0, 0) if icon else (21, 29, 46))
     draw = ImageDraw.Draw(image)
-    palette = [rgb(color) for color in PALETTES[room_id]]
+    palette = [rgb(color) for color in (*PALETTES[room_id], finish.accent)]
     styles = {}
 
     def project(x, y, z):
@@ -203,13 +214,16 @@ def render(room_id, icon=False):
                 continue
             if style not in styles:
                 styles[style] = (saturated(style[0]), *style[1:])
-            color = face_color(styles[style], cell, side, shade, palette)
+            color = face_color(styles[style], cell, side, shade, palette, finish)
             draw.polygon([points[i] for i in corners], fill=color)
     if not icon:
         # Keep the square edges crisp while lighting the room as a whole.
         yy, xx = np.ogrid[0:height, 0:width]
-        light = 1.03 - 0.19 * ((xx / width - 0.38) ** 2 + (yy / height - 0.37) ** 2)
+        spotlight = np.exp(-3.3 * ((xx / width - 0.26) ** 2 + (yy / height - 0.24) ** 2))
+        edge = ((xx / width - 0.46) ** 2 + (yy / height - 0.42) ** 2)
+        light = 1.00 + spotlight * 0.12 - edge * 0.20
         pixels = np.asarray(image).astype(np.float32) * light[:, :, np.newaxis]
+        pixels += spotlight[:, :, np.newaxis] * (5, 2, 0)
         image = Image.fromarray(np.uint8(np.clip(pixels, 0, 255)))
     return image, len(cells)
 

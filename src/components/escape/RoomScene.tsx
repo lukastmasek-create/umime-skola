@@ -10,7 +10,8 @@ const ART = "/escape/voxel";
 const WIDTH = 1200;
 const HEIGHT = 675;
 const patchesByRoom: Record<string, Record<string, readonly number[]>> = manifest;
-const cubeColors = ["#ffd260", "#fff1bd", "#77edb0", "#78caff", "#f7a16d"];
+const itemCubeColors = ["#79e8bc", "#c5ffe4", "#75def1"];
+const exitCubeColors = ["#ffda78", "#fff2be", "#eca94a"];
 
 export function voxelArt(roomId: string, file: string) {
   return `${ART}/${roomId}/${file}.webp`;
@@ -26,18 +27,19 @@ function hotspotStyle({ x, y, w, h }: Hotspot): CSSProperties {
 }
 
 function CubeBurst({ exit = false }: { exit?: boolean }) {
-  const count = exit ? 36 : 14;
+  const count = exit ? 64 : 26;
+  const colors = exit ? exitCubeColors : itemCubeColors;
   return (
     <span className="escape-cube-burst" data-exit={exit} aria-hidden="true">
       {Array.from({ length: count }, (_, index) => {
         const angle = (index / count) * 2 * Math.PI;
-        const distance = (exit ? 26 : 9) * (0.65 + ((index * 7) % 9) / 10);
+        const distance = (exit ? 29 : 10) * (0.55 + ((index * 7) % 13) / 14);
         const style = {
-          "--cube-color": cubeColors[index % cubeColors.length],
-          "--cube-size": `${4 + (index % 4) * (exit ? 2 : 1)}px`,
+          "--cube-color": colors[index % colors.length],
+          "--cube-size": `${3 + (index % 5) * (exit ? 1.5 : 1)}px`,
           "--cube-x": `${Math.cos(angle) * distance}cqw`,
           "--cube-y": `${Math.sin(angle) * distance * 0.7 - 2}cqw`,
-          "--cube-delay": `${(index % (exit ? 9 : 5)) * 27}ms`,
+          "--cube-delay": `${(index % (exit ? 13 : 7)) * 25}ms`,
           "--cube-turn": `${(index % 2 ? -1 : 1) * (120 + index * 13)}deg`,
         } as CSSProperties;
         return <i key={index} style={style} />;
