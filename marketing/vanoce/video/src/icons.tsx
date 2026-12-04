@@ -196,10 +196,10 @@ const SHADE: Record<string, string> = { [C.coral]: "#b3321a", [C.blue]: "#2f6fc4
 export const Door: React.FC<{ size: number; num: number; color: string; open?: number; gold?: boolean; children?: React.ReactNode }> = ({ size, num, color, open = 0, gold, children }) => {
   const base = gold ? C.yellow : color;
   return (
-    <div style={{ width: size, height: size, position: "relative", perspective: size * 4 }}>
+    <div style={{ width: size, height: size, position: "relative" }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: size * 0.14, background: "radial-gradient(circle at 50% 55%, #ffe9b0, #f3a93c)", boxShadow: `inset 0 ${size * 0.05}px ${size * 0.1}px rgba(0,0,0,.35)`, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>{children}</div>
-      <div style={{ position: "absolute", inset: 0, borderRadius: size * 0.14, background: base, boxShadow: `0 ${size * 0.07}px 0 ${SHADE[base] ?? "#8a5a10"}`, transformOrigin: "left center", transform: `rotateY(${-open * 115}deg)`, backfaceVisibility: "hidden", display: "flex", alignItems: "center", justifyContent: "center", border: `${Math.max(3, size * 0.03)}px solid rgba(8,11,42,.35)`, boxSizing: "border-box" }}>
-        <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: size * 0.46, color: INK, lineHeight: 1 }}>{num}</div>
+      <div style={{ position: "absolute", inset: 0, borderRadius: size * 0.14, background: base, boxShadow: `0 ${size * 0.07}px 0 ${SHADE[base] ?? "#8a5a10"}`, transformOrigin: "left center", transform: `scaleX(${Math.max(0.03, 1 - Math.min(1, open))})`, opacity: open > 0.97 ? 0 : 1, display: "flex", alignItems: "center", justifyContent: "center", border: `${Math.max(3, size * 0.03)}px solid rgba(8,11,42,.35)`, boxSizing: "border-box" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: size * 0.46, color: INK, lineHeight: 1 }}>{num}</div>
         <div style={{ position: "absolute", right: size * 0.1, top: "50%", width: size * 0.09, height: size * 0.09, borderRadius: "50%", background: INK, opacity: 0.55 }} />
       </div>
     </div>

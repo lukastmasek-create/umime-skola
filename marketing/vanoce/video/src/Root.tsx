@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
+import "@fontsource/nunito/latin-800.css";
+import "@fontsource/nunito/latin-900.css";
+import "@fontsource/nunito/latin-ext-800.css";
+import "@fontsource/nunito/latin-ext-900.css";
 import { Composition, continueRender, delayRender } from "remotion";
-import "@fontsource/fredoka/latin-500.css";
-import "@fontsource/fredoka/latin-600.css";
-import "@fontsource/fredoka/latin-700.css";
-import "@fontsource/fredoka/latin-ext-500.css";
-import "@fontsource/fredoka/latin-ext-600.css";
-import "@fontsource/fredoka/latin-ext-700.css";
 import { Vanoce } from "./Video";
 import { FPS, TOTAL } from "./theme";
 
@@ -14,7 +12,7 @@ const SAMPLE = "Pozor! S Vánocemi do hry přichází spousta odměn. Adventní 
 export const Root: React.FC = () => {
   const [handle] = useState(() => delayRender("fonts"));
   useEffect(() => {
-    Promise.all([500, 600, 700].map((w) => document.fonts.load(`${w} 60px Fredoka`, SAMPLE)))
+    Promise.all([800, 900].map((w) => document.fonts.load(`${w} 60px Nunito`, SAMPLE)))
       .catch(() => undefined)
       .finally(() => continueRender(handle));
   }, [handle]);

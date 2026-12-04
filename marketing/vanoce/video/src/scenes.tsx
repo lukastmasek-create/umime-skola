@@ -1,8 +1,8 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C, FONT, FPS, SCENE_SEC } from "./theme";
 import { Chip } from "./parts";
-import { Burst, Glow, Ring, SpeedLines } from "./fx";
+import { Burst, Glow, Ring } from "./fx";
 import { Phrases, Props, Shell, Stage, STROKE, clamp, pop } from "./kit";
 import { AvatarIcon, BannerIcon, BaseIcon, CityIcon, Clock, Door, FrameIcon, Gnome, GiftBody, GiftLid, MedalIcon, PawIcon, Stall, Star, Tree, Village } from "./icons";
 
@@ -12,15 +12,15 @@ const at = (i: number, sec: number) => Math.round((sec - SCENE_SEC[i]) * FPS);
 const Tile: React.FC<{ s: number; label: string; bg: string; shadow: string; icon: React.ReactNode; rot?: number; size?: number }> = ({ s, label, bg, shadow, icon, rot = 0, size = 270 }) => (
   <div style={{ transform: `scale(${s}) rotate(${rot * (2 - s)}deg)`, opacity: Math.min(1, s * 2), textAlign: "center" }}>
     <div style={{ width: size, height: size, borderRadius: size * 0.26, background: bg, boxShadow: `0 16px 0 ${shadow}`, display: "flex", alignItems: "center", justifyContent: "center" }}>{icon}</div>
-    <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 60, color: C.cream, marginTop: 30, ...STROKE, WebkitTextStroke: "8px #080b2a" }}>{label}</div>
+    <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 60, color: C.cream, marginTop: 30, ...STROKE }}>{label}</div>
   </div>
 );
 
 const Boost: React.FC<{ s: number; title: string; value: string; bg: string; shadow: string; icon: React.ReactNode; w?: number }> = ({ s, title, value, bg, shadow, icon, w = 440 }) => (
   <div style={{ transform: `scale(${s}) rotate(${(1 - s) * -8}deg)`, opacity: Math.min(1, s * 2), width: w, background: bg, borderRadius: 54, boxShadow: `0 16px 0 ${shadow}`, padding: "26px 20px 30px", textAlign: "center" }}>
     <div style={{ display: "flex", justifyContent: "center" }}>{icon}</div>
-    <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 64, color: C.ink, opacity: 0.85, marginTop: 6 }}>{title}</div>
-    <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 136, lineHeight: 1.05, color: C.ink }}>{value}</div>
+    <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 64, color: C.ink, opacity: 0.85, marginTop: 6 }}>{title}</div>
+    <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 118, lineHeight: 1.05, color: C.ink, whiteSpace: "nowrap" }}>{value}</div>
   </div>
 );
 
@@ -44,7 +44,6 @@ export const Hook: React.FC<Props> = ({ from }) => {
       <Burst at={6} y={1050} n={16} power={400} colors={[C.coral, C.yellow, C.cream, C.mint]} />
       <Burst at={lid} y={1000} n={34} power={620} colors={[C.coral, C.yellow, C.cream, C.mint, C.blue]} />
       <Ring at={lid} y={1000} color={C.yellow} size={620} />
-      <SpeedLines at={lid} color={C.coral} y={1000} life={18} />
       <Phrases
         from={from}
         accent={C.coral}
@@ -177,7 +176,7 @@ export const Late: React.FC<Props> = ({ from }) => {
       <Stage dy={30}>
         <div style={{ position: "relative", transform: `scale(${d * pulse}) rotate(${(1 - d) * -12}deg)` }}>
           <Door size={430} num={9} color={C.violet} open={open}>
-            <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 700, color: C.ink }}>
+            <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 800, color: C.ink }}>
               <div style={{ fontSize: 150, lineHeight: 1 }}>+10</div>
               <div style={{ fontSize: 56 }}>bodů</div>
             </div>
@@ -222,7 +221,7 @@ export const Eve: React.FC<Props> = ({ from }) => {
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 70 }}>
           <div style={{ transform: `scale(${door})` }}>
             <Door size={290} num={24} color={C.yellow} gold open={open}>
-              <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 700, color: C.ink }}>
+              <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 800, color: C.ink }}>
                 <div style={{ fontSize: 112, lineHeight: 1 }}>+100</div>
               </div>
             </Door>
@@ -259,7 +258,7 @@ export const Markets: React.FC<Props> = ({ from }) => {
         items={[
           { t: 22.4, lines: ["Celý *prosinec*"], color: C.coral },
           { t: 23.94, lines: ["*Vánoční trhy*"], color: C.yellow },
-          { t: 25.36, lines: ["*Město* +*25 %*", "víc"], color: C.blue },
+          { t: 25.36, lines: ["*Město* +*25 %*"], color: C.blue },
           { t: 28.02, lines: ["*Mazlíčci* +*10 %*"], color: C.coral },
         ]}
         max={124}
@@ -322,8 +321,8 @@ export const Meteors: React.FC<Props> = ({ from }) => {
       <Stage dy={20}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
           <div style={{ transform: `scale(${card}) rotate(${(1 - card) * 12 - 3}deg)`, width: 560, borderRadius: 44, overflow: "hidden", background: C.cream, boxShadow: "0 16px 0 #d9c9a0, 0 40px 70px rgba(0,0,0,.4)" }}>
-            <div style={{ background: C.coral, padding: "10px 0 14px", textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 70, color: "#fff", letterSpacing: 4 }}>PROSINEC</div>
-            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 20, padding: "6px 0 18px", fontFamily: FONT, fontWeight: 700, fontSize: 190, color: C.panel, lineHeight: 1.1 }}>
+            <div style={{ background: C.coral, padding: "10px 0 14px", textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 70, color: "#fff", letterSpacing: 4 }}>PROSINEC</div>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 20, padding: "6px 0 18px", fontFamily: FONT, fontWeight: 800, fontSize: 190, color: C.panel, lineHeight: 1.1 }}>
               <span style={{ transform: `scale(${n12})`, display: "inline-block" }}>12</span>
               <span style={{ fontSize: 120, color: C.coral, opacity: n15 }}>–</span>
               <span style={{ transform: `scale(${n15})`, display: "inline-block" }}>15</span>
@@ -379,40 +378,36 @@ export const End: React.FC<Props> = ({ from }) => {
   const door = pop(frame, 4, 9, 180);
   const openAt = at(8, 42.3);
   const open = pop(frame, openAt, 13, 110);
-  const swap = at(8, 43.26);
+  const swap = at(8, 43.15);
   const doorOut = interpolate(frame, [swap - 2, swap + 6], [1, 0], clamp);
-  const brand = pop(frame, swap + 2, 9, 170);
-  const pro = pop(frame, swap + 9, 10, 150);
-  const url = pop(frame, swap + 16, 12, 140);
+  const logo = pop(frame, swap + 4, 16, 140);
+  const url = pop(frame, swap + 18, 16, 140);
   return (
     <Shell>
       <Glow color={C.coral} y={1050} size={1100} />
-      <Burst at={openAt} y={1000} n={28} power={560} colors={[C.yellow, C.cream, C.coral, C.mint]} />
+      <Burst at={openAt} y={1000} n={14} power={500} colors={[C.yellow, C.cream, C.coral, C.mint]} />
       <Ring at={openAt} y={1000} color={C.yellow} size={620} />
-      <Burst at={swap + 2} y={1000} n={32} power={680} colors={[C.coral, C.yellow, C.cream, C.mint, C.blue]} />
-      <Ring at={swap + 2} y={1000} color={C.violet} size={620} />
+      <Burst at={swap + 4} y={1000} n={14} power={560} colors={[C.coral, C.yellow, C.cream, C.mint, C.blue]} />
       <Phrases
         from={from}
         accent={C.yellow}
         items={[
           { t: 40.3, lines: ["*Přihlas se*"], color: C.coral },
           { t: 41.28, lines: ["a otevři", "*první okénko.*"], color: C.yellow },
-          { t: 43.26, lines: ["*Učíme PRO!*"], color: C.yellow },
+          { t: 43.15, lines: ["Objev svět,", "*kde učení baví*"], color: C.yellow },
         ]}
-        max={132}
+        max={118}
       />
-      <Stage dy={40}>
-        <div style={{ position: "relative", width: 900, height: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div style={{ position: "absolute", opacity: doorOut, transform: `scale(${door * (0.6 + 0.4 * doorOut)})` }}>
+      <Stage dy={110}>
+        <div style={{ position: "relative", width: 960, height: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ position: "absolute", opacity: doorOut, transform: `scale(${door * (0.7 + 0.3 * doorOut)})` }}>
             <Door size={400} num={1} color={C.coral} open={open}><Star size={230} /></Door>
           </div>
-          <div style={{ position: "absolute", display: "flex", flexDirection: "column", alignItems: "center", gap: 44 }}>
-            <div style={{ transform: `scale(${brand})`, display: "flex", alignItems: "center", gap: 26 }}>
-              <Tree size={150} />
-              <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 100, color: C.cream, ...STROKE }}>Učíme</div>
-              <div style={{ transform: `scale(${pro})`, fontFamily: FONT, fontWeight: 700, fontSize: 100, color: "#fff", background: `linear-gradient(160deg, #9b82ff, ${C.violet})`, borderRadius: 30, padding: "4px 36px", boxShadow: "0 10px 0 #4a34c4" }}>PRO</div>
+          <div style={{ position: "absolute", display: "flex", flexDirection: "column", alignItems: "center", gap: 56 }}>
+            <div style={{ opacity: Math.min(1, logo * 1.6), transform: `translateY(${(1 - logo) * 30}px)` }}>
+              <Img src={staticFile("logo.svg")} style={{ width: 900 }} />
             </div>
-            <div style={{ opacity: Math.min(1, url * 2), transform: `translateY(${(1 - url) * 30}px)` }}><Chip label="ucimesehrou.org" bg={C.yellow} size={56} /></div>
+            <div style={{ opacity: Math.min(1, url * 1.6), transform: `translateY(${(1 - url) * 24}px)` }}><Chip label="ucimesehrou.org" bg={C.yellow} size={56} /></div>
           </div>
         </div>
       </Stage>

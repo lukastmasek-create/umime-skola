@@ -41,5 +41,5 @@ export const Background: React.FC = () => {
 };
 
 export const Chip: React.FC<{ label: string; bg: string; fg?: string; size?: number; style?: React.CSSProperties }> = ({ label, bg, fg = C.ink, size = 40, style }) => (
-  <div style={{ fontFamily: "Fredoka, system-ui, sans-serif", fontWeight: 600, fontSize: size, color: fg, background: bg, borderRadius: 999, padding: `${size * 0.3}px ${size * 0.8}px`, boxShadow: "0 8px 0 rgba(0,0,0,.25)", whiteSpace: "nowrap", ...style }}>{label}</div>
+  <div style={{ fontFamily: "Nunito, system-ui, sans-serif", fontWeight: 800, fontSize: size, color: fg, background: bg, borderRadius: 999, padding: `${size * 0.3}px ${size * 0.8}px`, boxShadow: "0 8px 0 rgba(0,0,0,.25)", whiteSpace: "nowrap", ...style }}>{label}</div>
 );

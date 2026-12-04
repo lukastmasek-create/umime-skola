@@ -26,6 +26,6 @@ export const Vanoce: React.FC = () => (
         );
       })}
     </Camera>
-    <Audio src={staticFile("voice.mp3")} />
+    <Audio src={staticFile("voice-trim.mp3")} />
   </AbsoluteFill>
 );

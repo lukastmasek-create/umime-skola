@@ -7,7 +7,7 @@
     "render": "remotion render src/index.ts Vanoce out/vanoce.mp4"
   },
   "dependencies": {
-    "@fontsource/fredoka": "5.1.1",
+    "@fontsource/nunito": "^5.1.1",
     "@remotion/cli": "4.0.250",
     "react": "18.3.1",
     "react-dom": "18.3.1",
