@@ -10,6 +10,7 @@ import { ProfileShowcase } from "@/components/ProfileShowcase";
 import { SubjectMedals } from "@/components/SubjectMedals";
 import { DailyChallenges } from "@/components/DailyChallenges";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
+import { BannerVoxels } from "@/components/BannerVoxels";
 import { getProfileHeroText } from "@/i18n/profile-hero";
 import { AVATARS, getAvatar, isAvatarUnlocked } from "@/lib/avatars";
 import { TITLES, getTitle, isTitleUnlocked } from "@/lib/titles";
@@ -480,6 +481,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
           className={`relative h-36 sm:h-44 ${ownBanner ? bannerLiveAttrs(profile.banner ?? "").className : "profile-hero-bg"}`}
           style={ownBanner ? { background: banner } : undefined}
         >
+          {ownBanner && <BannerVoxels id={profile.banner} />}
           <div className="absolute right-4 top-4 flex items-center gap-2 sm:right-6">
             <span title={t.titles} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ff7a3c] text-sm font-extrabold text-white shadow">
               {ownedTitles}

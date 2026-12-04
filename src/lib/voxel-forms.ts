@@ -877,7 +877,306 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
   },
 };
 
-export type FigureTraits = { bg: string; skin: string; head: "round" | "box" | "ghost"; ears: string; eyes: string; mouth: string };
+export type FigureTraits = { id?: string; bg: string; skin: string; head: "round" | "box" | "ghost"; ears: string; eyes: string; mouth: string };
+
+type FigureKit = { g: Grid; skin: Paint; cloth: Paint; clothDark: Paint; top: number; headY: number; box: boolean };
+// Postavy, které místo nohou mají ocas, sukni nebo chapadla.
+const LEGLESS = new Set(["mermaid", "princess"]);
+const GOLD = "#ffc933", BLACK = "#211c33", HAT_WHITE = "#f4f1ea";
+
+/** Brim hat: crown of the hat sits on top of the head, brim around it. */
+function hat(k: FigureKit, crown: Paint, brim: Paint, height = 3, brimR = 6.5, crownR = 4) {
+  k.g.disc(0, 0, brimR, k.top - 1, k.top - 1, brim);
+  k.g.disc(0, 0, crownR, k.top, k.top + height - 1, crown);
+}
+function helmet(k: FigureKit, c: Paint) {
+  k.g.ellipsoid(0, k.headY + 1, 0, 6, 5, 6, (x, y, z) => (z > 3 && y < 3 && Math.abs(x) < 5 ? GLASS : c), true);
+}
+function inHand(k: FigureKit, draw: () => void, name = "tool") {
+  k.g.part(name, { pivot: [6, 4, 0], anim: { kind: "swing", axis: "x", amp: .18, speed: 2.4 } }, draw);
+}
+
+// Doplňky, podle kterých se postavičky poznají (klobouky, nástroje, křídla…).
+const FIGURE_KITS: Record<string, (k: FigureKit) => void> = {
+  ninja(k) {
+    k.g.box(-5, 5, 13, 14, 4, 6, BLACK);
+    k.g.part("ties", { pivot: [0, 18, -5], anim: { kind: "swing", axis: "y", amp: .5, speed: 5 } }, () => k.g.box(-1, 1, 17, 18, -7, -6, RED));
+    k.g.line([-3, 5, -3], [3, 11, -3], "#9aa4c4");
+  },
+  king(k) {
+    k.g.part("cape", { pivot: [0, 10, -3], anim: { kind: "swing", axis: "x", amp: .08, speed: 1.8 } }, () => k.g.box(-5, 5, 1, 10, -3, -3, RED));
+    inHand(k, () => {
+      k.g.box(6, 6, 4, 11, 1, 1, GOLD);
+      k.g.box(5, 7, 12, 13, 0, 2, RED);
+    });
+  },
+  founder(k) {
+    k.g.box(-4, -1, 16, 16, 6, 6, BLACK);
+    k.g.box(1, 4, 16, 16, 6, 6, BLACK);
+    k.g.box(0, 0, 5, 9, 3, 3, RED);
+  },
+  chemik(k) {
+    k.g.box(-4, 4, 4, 10, -2, 2, HAT_WHITE);
+    k.g.box(-6, 6, 9, 9, -1, 1, HAT_WHITE);
+    k.g.box(-4, 4, 17, 17, 5, 6, "#3ddc97");
+    inHand(k, () => {
+      k.g.box(6, 6, 5, 6, 1, 2, GLASS);
+      k.g.box(6, 6, 4, 4, 1, 2, "#3ddc97");
+    });
+    k.g.emit({ at: [6, 7, 2], dir: [0, 1.5, 0], spread: .5, rate: 4, life: 1, size: .25, grow: 1.4, colors: ["#3ddc97", WHITE], glow: true });
+  },
+  captain(k) {
+    hat(k, HAT_WHITE, BLACK, 2, 5.5, 5);
+    k.g.box(-1, 1, k.top, k.top + 1, 5, 5, GOLD);
+  },
+  "sea-wolf"(k) {
+    hat(k, BLACK, BLACK, 2, 6.5);
+    k.g.box(-1, 1, k.top + 1, k.top + 1, 4, 4, WHITE);
+    k.g.box(1, 3, 16, 17, 6, 6, BLACK);
+    k.g.line([1, 18, 5], [5, 15, 4], BLACK);
+  },
+  mermaid(k) {
+    k.g.part("tail", { pivot: [0, 3, 0], anim: { kind: "swing", axis: "z", amp: .18, speed: 2.2 } }, () => {
+      k.g.box(-3, 3, 0, 3, -2, 2, "#2fb8a8");
+      k.g.box(-2, 2, -2, -1, -1, 1, "#2fb8a8");
+      k.g.box(-5, -2, -3, -3, -1, 1, "#7ee0d0");
+      k.g.box(2, 5, -3, -3, -1, 1, "#7ee0d0");
+    });
+    k.g.emit({ at: [0, 18, 3], area: [10, 6, 4], dir: [0, 1.2, 0], spread: .4, rate: 3, life: 1.6, size: .25, grow: 1.4, colors: ["#bfe6ff", WHITE] });
+  },
+  fairy(k) {
+    for (const sx of [-1, 1]) k.g.part(`wing${sx}`, { pivot: [sx * 2, 8, -3], anim: { kind: "swing", axis: "y", amp: .45, speed: 9, phase: sx > 0 ? 0 : Math.PI } }, () => {
+      k.g.box(sx * 3, sx * 8, 7, 12, -3, -3, "#e6c8ff");
+      k.g.box(sx * 3, sx * 6, 4, 6, -3, -3, "#bfe6ff");
+    });
+    inHand(k, () => {
+      k.g.box(6, 6, 4, 9, 1, 1, GOLD);
+      k.g.set(6, 10, 1, LAMP);
+    });
+    k.g.emit({ at: [0, 10, -3], area: [14, 10, 4], dir: [0, -.6, 0], spread: .5, rate: 7, life: 1.4, size: .22, grow: 0, colors: [LAMP, WHITE, "#ff9ec7"], glow: true });
+  },
+  ranger(k) {
+    hat(k, "#6b8a3a", "#4e6a2a", 2, 7);
+    k.g.box(-1, 1, k.top, k.top, 4, 4, GOLD);
+  },
+  knight(k) {
+    k.g.ellipsoid(0, k.headY + 1, 0, 6, 5, 6, (x, y, z) => (z > 4 && y < 2 && y > -2 && Math.abs(x) < 4 ? BLACK : RIM), true);
+    k.g.box(0, 0, k.top + 1, k.top + 3, -1, 1, RED);
+    inHand(k, () => {
+      k.g.box(6, 6, 5, 14, 1, 1, RIM);
+      k.g.box(5, 7, 5, 5, 0, 2, GOLD);
+    });
+    k.g.box(-7, -7, 4, 9, -1, 3, "#5a6cff");
+    k.g.box(-7, -7, 6, 7, 1, 1, GOLD);
+  },
+  princess(k) {
+    for (let y = 0; y <= 5; y++) k.g.disc(0, 0, 5 - y * .4, y, y, y % 2 ? k.cloth : shade(String(k.cloth), 1.2));
+    k.g.part("wand", { pivot: [6, 4, 0], anim: { kind: "swing", axis: "z", amp: .3, speed: 3 } }, () => {
+      k.g.box(6, 6, 4, 8, 1, 1, GOLD);
+      k.g.box(5, 7, 9, 9, 1, 1, LAMP);
+      k.g.box(6, 6, 8, 10, 1, 1, LAMP);
+    });
+    k.g.emit({ at: [6, 10, 1], dir: [0, .8, 0], spread: 1.2, rate: 6, life: 1, size: .22, grow: 0, colors: [LAMP, "#ff9ec7"], glow: true });
+  },
+  diver(k) {
+    k.g.ellipsoid(0, k.headY, 0, 7, 7, 7, (x, y, z) => (z > 3 && Math.abs(x) < 4 && Math.abs(y) < 4 ? GLASS : "#c99a3a"));
+    for (const [x, y] of [[-4, 0], [4, 0], [0, 4]]) k.g.set(x, k.headY + y, 6, "#8a6a2a");
+    k.g.box(-3, 3, 5, 10, -4, -3, "#c99a3a");
+    k.g.emit({ at: [0, k.top + 2, 0], dir: [0, 2, 0], spread: .6, rate: 4, life: 1.8, size: .3, grow: 1.4, colors: ["#bfe6ff", WHITE] });
+  },
+  octopus(k) {
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const x = Math.round(Math.cos(a) * 3), z = Math.round(Math.sin(a) * 3);
+      k.g.part(`arm${i}`, { pivot: [x, 4, z], anim: { kind: "swing", axis: Math.abs(x) > Math.abs(z) ? "z" : "x", amp: .3, speed: 3, phase: i } }, () => {
+        k.g.line([x, 4, z], [Math.round(x * 1.9), 0, Math.round(z * 1.9)], k.skin);
+        k.g.set(Math.round(x * 1.9), 0, Math.round(z * 1.9), shade(String(k.skin), 1.3));
+      });
+    }
+  },
+  frog(k) {
+    for (const sx of [-1, 1]) {
+      k.g.ellipsoid(sx * 3, k.top - 1, 1, 2, 2, 2, k.skin);
+      k.g.set(sx * 3, k.top - 1, 3, WHITE);
+      k.g.set(sx * 3, k.top - 1, 4, BLACK);
+    }
+  },
+  penguin(k) {
+    k.g.box(-3, 3, 4, 9, 3, 3, WHITE);
+    k.g.box(-2, 2, 12, 14, 3, 6, WHITE);
+    k.g.box(-1, 1, 14, 14, 6, 7, FLAME);
+    k.g.box(-3, -1, 0, 0, 0, 3, FLAME);
+    k.g.box(1, 3, 0, 0, 0, 3, FLAME);
+  },
+  unicorn(k) {
+    for (let i = 0; i < 4; i++) k.g.set(0, k.top + i, 3 - Math.floor(i / 2), i % 2 ? GOLD : LAMP);
+    const mane = ["#ff7a8a", "#ffd24d", "#3ddc97", "#5ab8ff", "#a87bff"];
+    k.g.part("mane", { pivot: [0, k.top, -3], anim: { kind: "swing", axis: "x", amp: .15, speed: 3 } }, () => {
+      mane.forEach((c, i) => k.g.box(-1, 1, k.top - i * 2, k.top - i * 2 + 1, -5 - Math.floor(i / 2), -4 - Math.floor(i / 2), c as Paint));
+    });
+    k.g.emit({ at: [0, k.top + 3, 2], dir: [0, .8, 0], spread: 1.4, rate: 5, life: 1.2, size: .22, grow: 0, colors: mane as Paint[], glow: true });
+  },
+  koala(k) {
+    for (const sx of [-1, 1]) k.g.ellipsoid(sx * 5, k.top - 2, 0, 2, 2, 1, (x, y, z) => (z > 0 && Math.abs(x) < 2 && Math.abs(y) < 2 ? "#f0c8d8" : "#8a8aa0"));
+    k.g.box(-1, 1, 13, 15, 5, 6, BLACK);
+  },
+  llama(k) {
+    for (const sx of [-1, 1]) k.g.box(sx * 3, sx * 3, k.top, k.top + 3, 0, 0, k.skin);
+    k.g.disc(0, 0, 4.5, 4, 10, (x, y, z) => ((x + y + z) % 2 ? k.cloth : shade(String(k.cloth), 1.15)));
+    k.g.box(-4, 4, 7, 7, -3, 3, RED);
+  },
+  capybara(k) {
+    k.g.box(-2, 2, 12, 14, 5, 7, shade(String(k.skin), .85));
+    k.g.box(-1, 1, 14, 14, 7, 7, BLACK);
+    k.g.ellipsoid(0, k.top + 1, 0, 2, 1, 2, FLAME);
+    k.g.set(0, k.top + 3, 0, LEAF);
+  },
+  yeti(k) {
+    k.g.disc(0, 0, 5, 3, 11, (x, y, z) => ((x * 3 + y * 7 + z * 5) % 4 === 0 ? ICE : SNOW));
+    for (const sx of [-1, 1]) k.g.line([sx * 4, k.top - 1, 0], [sx * 6, k.top + 2, 0], ICE);
+    k.g.emit({ at: [0, 22, 0], area: [12, 2, 8], dir: [0, -1.5, 0], spread: .3, rate: 4, life: 3, size: .25, grow: 1, colors: [WHITE] });
+  },
+  doctor(k) {
+    k.g.box(-4, 4, 4, 10, -2, 2, HAT_WHITE);
+    k.g.box(-3, 3, 4, 4, 2, 2, HAT_WHITE);
+    k.g.line([-3, 10, 3], [0, 7, 3], BLACK);
+    k.g.line([3, 10, 3], [0, 7, 3], BLACK);
+    k.g.box(0, 0, 6, 6, 3, 3, RIM);
+    k.g.disc(0, 4, 1.5, k.top - 1, k.top - 1, RIM);
+    k.g.box(-1, 1, 7, 9, -3, -3, RED);
+    k.g.box(-2, 2, 8, 8, -3, -3, RED);
+  },
+  chef(k) {
+    k.g.disc(0, 0, 4, k.top, k.top + 1, HAT_WHITE);
+    k.g.ellipsoid(0, k.top + 4, 0, 5, 3, 5, HAT_WHITE);
+    k.g.box(-4, 4, 4, 10, 3, 3, HAT_WHITE);
+    inHand(k, () => {
+      k.g.box(6, 6, 4, 10, 1, 1, WOOD);
+      k.g.box(5, 7, 11, 12, 1, 1, WOOD);
+    });
+    k.g.emit(smoke([0, k.top + 8, 0], 1));
+  },
+  firefighter(k) {
+    k.g.ellipsoid(0, k.headY + 2, 0, 6, 4, 6, "#e0362c", true);
+    k.g.disc(0, 0, 7, k.headY + 2, k.headY + 2, "#e0362c");
+    k.g.box(-1, 1, k.headY + 3, k.headY + 5, 5, 6, GOLD);
+    k.g.box(-4, 4, 5, 5, -2, 2, LAMP);
+    k.g.box(-4, 4, 8, 8, -2, 2, LAMP);
+  },
+  detective(k) {
+    hat(k, "#8a6a4a", "#6a4a2a", 3, 5.5);
+    k.g.box(-1, 1, k.top - 1, k.top - 1, 5, 7, "#6a4a2a");
+    k.g.box(-4, 4, 4, 10, -2, 2, "#b08a5a");
+    inHand(k, () => {
+      k.g.box(6, 6, 4, 7, 1, 1, WOOD);
+      k.g.wheel(6, 9, 1, 1, 1.5, RIM, GLASS);
+    });
+  },
+  pilot(k) {
+    k.g.ellipsoid(0, k.headY + 1, 0, 6, 5, 6, "#8a5a3c", true);
+    k.g.box(-4, 4, k.top - 1, k.top - 1, 5, 6, BLACK);
+    for (const sx of [-2, 2]) k.g.set(sx, k.top - 1, 7, GLASS);
+    k.g.part("scarf", { pivot: [3, 10, -3], anim: { kind: "wave", amp: .8, speed: 7 } }, () => k.g.box(-6, 3, 10, 10, -3, -3, WHITE));
+  },
+  inventor(k) {
+    k.g.box(-5, 5, k.top - 2, k.top - 2, -5, 6, "#6a5a4a");
+    for (const sx of [-2, 2]) k.g.set(sx, k.top - 2, 7, LAMP);
+    k.g.part("gear", { pivot: [0, 8, -4], anim: { kind: "spin", axis: "z", speed: 2 } }, () => {
+      k.g.wheel(0, 8, -4, -4, 3, RIM, IRON);
+      for (const [x, y] of [[0, 4], [0, -4], [4, 0], [-4, 0]]) k.g.set(x, 8 + y, -4, RIM);
+    });
+    inHand(k, () => k.g.box(6, 6, 4, 9, 1, 1, IRON));
+  },
+  archaeologist(k) {
+    hat(k, "#c8a46a", "#a8844a", 2, 7);
+    k.g.box(-4, 4, k.top, k.top, -4, 4, "#6a4a2a");
+    inHand(k, () => {
+      k.g.box(6, 6, 4, 8, 1, 1, WOOD);
+      k.g.box(6, 6, 9, 10, 1, 1, FLAME);
+    });
+    k.g.emit({ at: [6, 11, 1], dir: [0, 2, 0], spread: .4, rate: 12, life: .4, size: .3, grow: .2, colors: [FLAME, LAMP], glow: true });
+  },
+  sailor(k) {
+    k.g.disc(0, 0, 5, k.top - 1, k.top, HAT_WHITE);
+    k.g.box(-1, 1, k.top, k.top, 4, 5, "#2a4a9a");
+    k.g.box(-4, 4, 9, 10, -3, -3, "#2a4a9a");
+    k.g.box(-2, 2, 8, 9, 3, 3, "#2a4a9a");
+  },
+  explorer(k) {
+    hat(k, "#e8d8a8", "#c8b888", 3, 7);
+    k.g.box(-4, 4, k.top, k.top, -4, 4, "#6b8a3a");
+    k.g.box(-2, 2, 8, 8, 3, 4, BLACK);
+    k.g.box(-2, -1, 8, 8, 5, 5, GLASS);
+    k.g.box(1, 2, 8, 8, 5, 5, GLASS);
+  },
+  elf(k) {
+    for (const sx of [-1, 1]) k.g.line([sx * 5, k.headY, 0], [sx * 8, k.headY + 3, 0], k.skin);
+    k.g.cone(0, 0, 5, k.top - 1, 6, LEAF);
+    k.g.part("bell", { pivot: [0, k.top + 5, 0], anim: { kind: "swing", axis: "z", amp: .4, speed: 4 } }, () => k.g.set(2, k.top + 5, 0, GOLD));
+  },
+  dwarf(k) {
+    k.g.ellipsoid(0, 10, 3, 4, 4, 2, "#b8622a");
+    k.g.box(-1, 1, 6, 7, 4, 5, "#b8622a");
+    k.g.ellipsoid(0, k.headY + 2, 0, 6, 4, 6, RIM, true);
+    k.g.set(0, k.top + 2, 0, GOLD);
+    k.g.part("pick", { pivot: [6, 4, 0], anim: { kind: "swing", axis: "z", amp: .5, speed: 3 } }, () => {
+      k.g.box(6, 6, 4, 11, 1, 1, WOOD);
+      k.g.box(4, 8, 12, 12, 1, 1, IRON);
+    });
+  },
+  vampire(k) {
+    k.g.part("cape", { pivot: [0, 11, -3], anim: { kind: "swing", axis: "x", amp: .1, speed: 1.6 } }, () => {
+      k.g.box(-6, 6, 1, 11, -3, -3, BLACK);
+      k.g.box(-6, 6, 1, 6, -3, -3, RED);
+      k.g.box(-6, -5, 11, 13, -2, 2, RED);
+      k.g.box(5, 6, 11, 13, -2, 2, RED);
+    });
+    k.g.set(-1, 12, 6, WHITE);
+    k.g.set(1, 12, 6, WHITE);
+    k.g.emit({ at: [0, k.top + 4, 0], area: [16, 4, 4], dir: [1.5, .5, 0], spread: 1, rate: 1.5, life: 2.4, size: .35, grow: 1, colors: [BLACK] });
+  },
+  mummy(k) {
+    for (const cell of [...k.g.cells.values()]) if (cell.p === "" && (cell.y + cell.x) % 3 === 0 && cell.c !== "#16132b") k.g.set(cell.x, cell.y, cell.z, shade(String(k.skin), .82));
+    k.g.part("strip", { pivot: [4, 10, 2], anim: { kind: "wave", amp: .6, speed: 4 } }, () => k.g.box(5, 9, 10, 10, 2, 2, String(k.skin) as Paint));
+  },
+  "robot-dino"(k) {
+    k.g.part("tail", { pivot: [0, 4, -3], anim: { kind: "swing", axis: "y", amp: .3, speed: 3 } }, () => {
+      k.g.box(-2, 2, 3, 5, -6, -3, k.skin);
+      k.g.box(-1, 1, 2, 3, -9, -7, k.skin);
+    });
+    for (let y = 6; y <= k.top + 1; y += 2) k.g.set(0, y, y > 10 ? -5 : -3, LAMP);
+  },
+  phoenix(k) {
+    for (const sx of [-1, 1]) k.g.part(`wing${sx}`, { pivot: [sx * 4, 9, -2], anim: { kind: "swing", axis: "z", amp: .35, speed: 5, phase: sx > 0 ? 0 : Math.PI } }, () => {
+      for (let i = 0; i < 5; i++) k.g.box(sx * (5 + i), sx * (5 + i), 7 + Math.floor(i / 2), 11 - Math.floor(i / 3), -2, -2, i % 2 ? FLAME : LAMP);
+    });
+    k.g.emit({ at: [0, k.top + 2, 0], area: [6, 2, 4], dir: [0, 3, 0], spread: 1, rate: 16, life: .5, size: .35, grow: .2, colors: [FLAME, LAMP, RED], glow: true });
+  },
+  cosmic(k) {
+    helmet(k, "#3a2a6a");
+    k.g.emit({ at: [0, 12, 0], area: [16, 18, 10], dir: [0, 0, 0], spread: .3, rate: 8, life: 1.4, size: .22, grow: 0, colors: [WHITE, LAMP, "#b8c1ff"], glow: true });
+  },
+  piratka(k) {
+    hat(k, BLACK, BLACK, 2, 6.5);
+    k.g.part("feather", { pivot: [2, k.top + 2, 0], anim: { kind: "swing", axis: "z", amp: .25, speed: 3 } }, () => k.g.line([2, k.top + 2, 0], [5, k.top + 6, -1], RED));
+    inHand(k, () => {
+      k.g.box(6, 6, 5, 12, 1, 1, RIM);
+      k.g.box(5, 7, 5, 5, 1, 1, GOLD);
+    });
+  },
+  kosmonautka(k) {
+    helmet(k, HAT_WHITE);
+    k.g.box(-3, 3, 5, 10, -4, -3, HAT_WHITE);
+    k.g.part("lights", { pivot: [0, 8, 3], anim: { kind: "blink", speed: 3 }, glow: true }, () => {
+      k.g.set(-1, 8, 3, RED);
+      k.g.set(1, 8, 3, "#3ddc97");
+    });
+    k.g.part("antenna", { pivot: [3, k.top + 1, 0], anim: { kind: "swing", axis: "z", amp: .3, speed: 4 } }, () => {
+      k.g.box(3, 3, k.top + 1, k.top + 3, 0, 0, IRON);
+      k.g.set(3, k.top + 4, 0, LAMP);
+    });
+  },
+};
 
 const shade = (hex: string, k: number): Paint => {
   const n = parseInt(hex.slice(1, 7), 16);
@@ -900,10 +1199,12 @@ export function buildAvatarFigure(t: FigureTraits): FormModel {
       g.box(5, 7, 8, 9, -1, 1, skin);
     });
   } else {
-    g.box(-3, -1, 0, 3, -1, 1, clothDark);
-    g.box(1, 3, 0, 3, -1, 1, clothDark);
-    g.box(-3, -1, 0, 0, -1, 2, "#2a2340");
-    g.box(1, 3, 0, 0, -1, 2, "#2a2340");
+    if (!LEGLESS.has(t.id ?? "")) {
+      g.box(-3, -1, 0, 3, -1, 1, clothDark);
+      g.box(1, 3, 0, 3, -1, 1, clothDark);
+      g.box(-3, -1, 0, 0, -1, 2, "#2a2340");
+      g.box(1, 3, 0, 0, -1, 2, "#2a2340");
+    }
     g.box(-4, 4, 4, 10, -2, 2, cloth);
     g.box(-4, 4, 4, 4, -2, 2, clothDark);
     g.box(-1, 1, 6, 9, 3, 3, shade(t.bg, 1.35));
@@ -970,6 +1271,8 @@ export function buildAvatarFigure(t: FigureTraits): FormModel {
     g.set(Math.round(Math.cos(a / 24 * Math.PI * 2) * r), headY + 3, Math.round(Math.sin(a / 24 * Math.PI * 2) * r), RED);
   }
   if (t.ears === "band" && t.head === "box") g.box(-5, 5, 18, 18, -4, 4, RED);
+  const kit = t.id ? FIGURE_KITS[t.id] : undefined;
+  kit?.({ g, skin, cloth, clothDark, top, headY, box: t.head === "box" });
   return g.model();
 }
 
