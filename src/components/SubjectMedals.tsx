@@ -1,7 +1,7 @@
 "use client";
 import { withFallbacks } from "@/i18n/config";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { RewardImage } from "@/components/RewardImage";
 import { Icon } from "@/components/Icon";
@@ -60,6 +60,17 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
   const labels = getSubjectText(locale).labels;
   const [data, setData] = useState<Record<string, SubjectSummary> | null>(null);
   const [queue, setQueue] = useState<Won[]>([]);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const hero = queue[0];
+  const celebrating = Boolean(hero);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (celebrating && !dialog.open) dialog.showModal();
+    if (!celebrating && dialog.open) dialog.close();
+  }, [celebrating]);
+
 
   useEffect(() => {
     let alive = true;
@@ -103,7 +114,6 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
   }
 
   if (!data) return null;
-  const hero = queue[0];
   const medals = rows.filter((r) => r.tier >= 0).length;
   const courses = rows.reduce((n, r) => n + (r.sum?.done ?? 0), 0);
 
@@ -138,30 +148,47 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
         })}
       </ul>
 
-      {hero && (
-        <div className="medal-celebrate fixed inset-0 z-[80] flex items-center justify-center bg-black/65 p-4" role="dialog" aria-modal="true" aria-label={t.congrats} onClick={dismiss}>
-          <div className="confetti" aria-hidden>
-            {Array.from({ length: 36 }, (_, i) => (
-              <i key={i} style={{ ["--i" as string]: i }} />
-            ))}
+      <dialog
+        ref={dialogRef}
+        className="medal-celebrate"
+        aria-labelledby="subject-medal-title"
+        aria-describedby="subject-medal-result"
+        onCancel={(event) => {
+          // Acknowledge one queued medal, keeping the dialog open until the last one.
+          event.preventDefault();
+          dismiss();
+        }}
+      >
+        {hero && (
+          <div
+            className="relative flex min-h-full items-center justify-center p-4"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) dismiss();
+            }}
+          >
+            <div className="confetti" aria-hidden>
+              {Array.from({ length: 36 }, (_, i) => (
+                <i key={i} style={{ ["--i" as string]: i }} />
+              ))}
+            </div>
+            <div className="relative z-10 flex min-w-0 max-w-sm flex-col items-center gap-3 rounded-3xl border-4 border-[#16132b] bg-[var(--surface)] p-6 text-center shadow-[0_8px_0_rgba(0,0,0,0.4)]">
+              <h3 id="subject-medal-title" className="text-2xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+                {t.congrats}
+              </h3>
+              <span className="medal-pop relative block w-48 max-w-full" aria-hidden>
+                <RewardImage name={`medaile_${TIERS[hero.tier]}`} size={256} className="h-auto w-full drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]" preload />
+                <Icon name={hero.slug} fluid className="absolute left-1/2 top-[55%] h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2" />
+              </span>
+              <p id="subject-medal-result" className="font-bold" aria-live="polite" aria-atomic="true">
+                {t[TIERS[hero.tier]]} · {hero.label}
+              </p>
+              <button type="button" onClick={dismiss} className="btn-bouncy accent-fill min-h-11 px-6 py-2 text-base font-extrabold">
+                {t.ok}
+              </button>
+            </div>
           </div>
-          <div className="relative z-10 flex max-w-sm flex-col items-center gap-3 rounded-3xl border-4 border-[#16132b] bg-[var(--surface)] p-6 text-center shadow-[0_8px_0_rgba(0,0,0,0.4)]" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-2xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
-              {t.congrats}
-            </h3>
-            <span className="medal-pop relative block w-48">
-              <RewardImage name={`medaile_${TIERS[hero.tier]}`} size={256} className="h-auto w-full drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]" preload />
-              <Icon name={hero.slug} fluid className="absolute left-1/2 top-[55%] h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2" />
-            </span>
-            <p className="font-bold">
-              {t[TIERS[hero.tier]]} · {hero.label}
-            </p>
-            <button type="button" autoFocus onClick={dismiss} className="btn-bouncy accent-fill px-6 py-2 text-base font-extrabold">
-              {t.ok}
-            </button>
-          </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }
