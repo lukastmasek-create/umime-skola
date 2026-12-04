@@ -3,6 +3,8 @@ import type { Locale } from "./config";
 
 export const dailyQuizRetryLabel = tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Попробовать снова", "Спробувати знову", "もう一度試す", "Intentar de nuevo", "Réessayer");
 
+export const dailyQuizNewDayLabel = tr8("Otevřít nový kvíz", "Open the new quiz", "Neues Quiz öffnen", "Открыть новый квиз", "Відкрити нову вікторину", "新しいクイズを開く", "Abrir el nuevo quiz", "Ouvrir le nouveau quiz");
+
 export type DailyQuizText = {
   nav: string;
   title: string;

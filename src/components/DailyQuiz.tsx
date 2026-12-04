@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { dailyQuizRetryLabel, getDailyQuizText } from "@/i18n/daily-quiz";
+import { dailyQuizNewDayLabel, dailyQuizRetryLabel, getDailyQuizText } from "@/i18n/daily-quiz";
 import { getSubjectText } from "@/i18n/subjects";
 import { SUBJECTS } from "@/lib/taxonomy";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { QuestionCard } from "@/components/classic/QuestionCard";
 import { formatTime } from "@/lib/classic-games";
+import { DAY_MS } from "@/lib/gamify";
 import type { Locale } from "@/i18n/config";
 
 type Q = { id: string; prompt: string; options: string[] };
@@ -16,6 +17,7 @@ type Row = { name: string; score: number; points: number; difficulty: number; se
 type Config = { subject: string | null; difficulty: number; timed: boolean };
 type Load = {
   loggedIn: boolean;
+  date?: string;
   started: boolean;
   questions: Q[];
   answers: { id: string; choice: number; correct: boolean }[];
@@ -33,6 +35,7 @@ type Load = {
   top: Row[];
   rank: number | null;
 };
+type LoadedQuiz = Load & { resetAt: number };
 type Feedback = { choice: number; correct: boolean; timedOut: boolean; correctIndex: number; explanation: string; gainedXp: number; gainedPoints: number };
 type Result = { score: number; points: number; xp: number; bestStreak: number; flawless: boolean; seconds: number; top: Row[]; rank: number | null };
 type Local = { date: string; score: number; difficulty: number; subject: string | null; points: number };
@@ -57,12 +60,49 @@ function writeLocal(entry: Local) {
   }
 }
 
+function QuizReset({ locale, resetAt }: { locale: Locale; resetAt: number }) {
+  const t = getDailyQuizText(locale);
+  const [minutesLeft, setMinutesLeft] = useState(() => Math.max(0, Math.ceil((resetAt - Date.now()) / 60_000)));
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    function sync() {
+      clearTimeout(timer);
+      const left = Math.max(0, resetAt - Date.now());
+      const minutes = Math.ceil(left / 60_000);
+      setMinutesLeft(minutes);
+      if (minutes > 0) timer = setTimeout(sync, left - (minutes - 1) * 60_000);
+    }
+
+    sync();
+    window.addEventListener("pageshow", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("pageshow", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [resetAt]);
+
+  if (minutesLeft === 0) {
+    // Keep the previous result visible until the learner chooses to load the new day.
+    return (
+      <a href={`/${locale}/denni-kviz`} className="btn-secondary inline-flex min-h-11 max-w-full items-center px-5 py-2 text-sm font-bold">
+        {dailyQuizNewDayLabel[locale]}
+      </a>
+    );
+  }
+
+  const left = `${Math.floor(minutesLeft / 60)} h ${minutesLeft % 60} min`;
+  return <p className="text-sm tabular-nums text-[var(--muted)]">{t.tomorrow.replace("{t}", left)}</p>;
+}
+
 // Denní kvíz: výběr tématu a obtížnosti (1–5), deset otázek, volitelně na čas. Odpovědi ověřuje server (api/denni-kviz),
 // za správné jsou XP a body, série bezchybných odpovědí dává bonus, na konci žebříček dne.
 export function DailyQuiz({ locale }: { locale: Locale }) {
   const t = getDailyQuizText(locale);
   const labels = getSubjectText(locale).labels;
-  const [data, setData] = useState<Load | "loading" | "error">("loading");
+  const [data, setData] = useState<LoadedQuiz | "loading" | "error">("loading");
   const [index, setIndex] = useState(0);
   const [fb, setFb] = useState<Feedback | null>(null);
   const [busy, setBusy] = useState(false);
@@ -90,7 +130,9 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
       .then((d: Load & { error?: string }) => {
         if (cancelled) return;
         if (d.error) return setData("error");
-        setData(d);
+        const dayStart = d.date ? Date.parse(`${d.date}T00:00:00Z`) : NaN;
+        const resetAt = Number.isFinite(dayStart) ? dayStart + DAY_MS : Date.now() + d.msToNext;
+        setData({ ...d, resetAt });
         setLocal(readLocal());
         if (d.started && !d.finished) {
           setIndex(Math.min(d.answers.length, d.questions.length - 1));
@@ -176,9 +218,6 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   if (data === "error") return loadError();
 
   const heading = { fontFamily: "var(--font-heading)" } as const;
-  const hours = Math.floor(data.msToNext / 3_600_000);
-  const minutes = Math.floor((data.msToNext % 3_600_000) / 60_000);
-  const left = `${hours} h ${minutes} min`;
   const subjectName = (value: string | null) => (value ? labels[value as keyof typeof labels] : t.allTopics);
 
   async function start() {
@@ -271,7 +310,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
           {t.score.replace("{n}", String(r.score))}
         </h2>
         {r.flawless && <p className="text-sm font-bold text-[var(--game-gold)]">🌟 {t.flawless}</p>}
-        <p className="text-sm text-[var(--muted)]">{t.tomorrow.replace("{t}", left)}</p>
+        <QuizReset locale={locale} resetAt={data.resetAt} />
       </header>
       <ul className="game-result-stats">
         <li>{t.time} <strong className="text-xl tabular-nums text-[var(--foreground)]">{formatTime(r.seconds)}</strong></li>
@@ -363,7 +402,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
             <button type="button" className="btn-bouncy btn-primary btn-lg" onClick={start} disabled={starting}>
               {starting ? t.starting : t.start}
             </button>
-            <p className="text-sm text-[var(--muted)]">{t.tomorrow.replace("{t}", left)}</p>
+            <QuizReset locale={locale} resetAt={data.resetAt} />
           </div>
         </div>
         {board(data.top, data.rank)}
