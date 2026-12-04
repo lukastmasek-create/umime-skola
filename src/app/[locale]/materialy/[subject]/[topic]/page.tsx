@@ -104,7 +104,7 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
   const courses = await relatedCourses(subject.value, topic);
 
   return (
-    <article data-world={subject.slug} className="materials-reading mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" style={{ "--materials-accent": subject.color } as CSSProperties}>
+    <article data-world={subject.slug} className="materials-reading type-prose mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" style={{ "--materials-accent": subject.color } as CSSProperties}>
       {/* Native fragment navigation also moves focus to the matching level heading. */}
       <a
         href={`/${locale}/materialy/${slug}#uroven-${topic.level}`}

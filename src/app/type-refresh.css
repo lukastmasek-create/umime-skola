@@ -1,0 +1,192 @@
+/* Typography refresh (2026-12-04).
+   Tokens and the font chains live in globals.css (html block and @theme); this file
+   applies them. Base rules sit in cascade layers so Tailwind utilities and component
+   CSS keep the last word; the unlayered block at the end fixes specific components.
+   Rules: Onest for body and controls, playful faces for headings and navigation,
+   classic = Onest throughout, smallest UI tier 1rem, labels wrap. */
+
+/* Outline and drop shadow that follow the text colour: alpha rises with the lettering's
+   lightness, so light lettering on dark surfaces gets the ink outline and drop while dark
+   ink (light theme, paper and yellow cards) gets nothing. Kept out of globals.css so
+   Tailwind's optimiser never has to parse relative colours. */
+html {
+  --display-outline-auto: 1px oklch(from currentColor 0 0 0 / calc((l - .6) * 4));
+  --display-shadow-auto: 0 max(1px, .06em) 0 oklch(from currentColor .14 .03 285 / calc((l - .6) * 2));
+}
+html[data-font="classic"] {
+  --display-outline-auto: 0 transparent;
+  --display-shadow-auto: none;
+}
+
+@layer base {
+  html {
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    /* Pangolin and Jersey 10 ship one weight. Synthetic bold smears pixel and
+       handwritten strokes, so bold requests show the real face instead. Onest and
+       Pixelify Sans are variable and cover their weights. */
+    font-synthesis-weight: none;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    line-height: var(--lh-heading);
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Display headings: per-face spacing comes from --display-spacing (globals.css);
+     the outline and drop appear only behind light lettering. */
+  :where(h1, h2, h3) {
+    -webkit-text-stroke: var(--display-outline-auto);
+    paint-order: stroke fill;
+    text-shadow: var(--display-shadow-auto);
+  }
+
+  :where(p, li, dd, blockquote, figcaption) {
+    text-wrap: pretty;
+  }
+
+  /* Japanese: headings break between phrases rather than inside a word, and lines
+     follow strict kinsoku rules. */
+  :where(h1, h2, h3, h4, h5, h6, summary, legend):lang(ja) {
+    word-break: auto-phrase;
+  }
+  html:lang(ja) {
+    line-break: strict;
+  }
+
+  a {
+    text-decoration-thickness: max(1px, .08em);
+    text-underline-offset: .2em;
+    text-decoration-skip-ink: auto;
+  }
+
+  :where(code, kbd, samp, pre) {
+    font-feature-settings: "liga" 0, "calt" 0;
+  }
+
+  :where(abbr[title]) {
+    text-decoration: underline dotted;
+    text-underline-offset: .2em;
+  }
+
+  /* Digits that count, tick or line up in columns keep a fixed width so values do not jitter. */
+  :where(table, time, output, meter, progress, [role="timer"],
+    [class*="count"], [class*="Count"], [class*="timer"], [class*="Timer"],
+    [class*="clock"], [class*="Clock"], [class*="score"], [class*="Score"],
+    [class*="-num"], [class*="Num"], [class*="price"], [class*="Price"],
+    [class*="stat-n"], [class*="Stat"], [class*="streak"], [class*="Streak"],
+    [class*="hud"], [class*="Hud"], [class*="pin-cell"]) {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Shared tiers for new markup. Font family follows the tier: headings get the
+     playful face (Onest in classic), lead and body stay Onest. */
+  .type-hero, .type-display, .type-h1, .type-h2, .type-h3, .type-h4 {
+    font-family: var(--font-heading);
+    letter-spacing: var(--display-spacing);
+    text-wrap: balance;
+  }
+  .type-hero { font-size: var(--type-hero); line-height: var(--lh-display); }
+  .type-display { font-size: var(--type-display); line-height: var(--lh-display); }
+  .type-h1 { font-size: var(--type-h1); line-height: var(--lh-heading); }
+  .type-h2 { font-size: var(--type-h2); line-height: var(--lh-heading); }
+  .type-h3 { font-size: var(--type-h3); line-height: var(--lh-heading); }
+  .type-h4 { font-size: var(--type-h4); line-height: var(--lh-snug); }
+  .type-lead { font-size: var(--type-lead); line-height: var(--lh-prose); max-width: var(--measure); text-wrap: pretty; }
+  .type-ui { font-size: var(--type-ui); line-height: 1.45; }
+  .type-caps { font-size: var(--type-ui); text-transform: uppercase; letter-spacing: var(--caps-spacing); }
+  .type-num { font-variant-numeric: tabular-nums; }
+
+  /* Long-form reading: legal pages, study materials, about copy. */
+  .type-prose,
+  .legal-page {
+    line-height: var(--lh-prose);
+    hanging-punctuation: first allow-end;
+  }
+  :is(.type-prose, .legal-page) :where(p, li, dd, blockquote, figcaption) {
+    max-width: var(--measure);
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+  /* Paragraph rhythm where the parent does not already space its children with gap. */
+  :is(.type-prose, .legal-page) :where(:not(.flex, .grid, [class*="space-y-"]) > p + p) {
+    margin-top: .85em;
+  }
+  :is(.type-prose, .legal-page) :where(h2, h3) {
+    scroll-margin-top: 6rem;
+  }
+  :is(.type-prose, .legal-page) :where(td, th) {
+    hyphens: auto;
+  }
+}
+
+@layer utilities {
+  /* All-caps labels without an explicit tracking utility get caps tracking. */
+  .uppercase:not([class*="tracking-"]) {
+    letter-spacing: var(--caps-spacing);
+  }
+}
+
+/* ---------- Targeted fixes (unlayered) ---------- */
+
+/* Tailwind's tracking-tight on display headings squeezed the pixel faces together. */
+:is(h1, h2, h3, h4):is(.tracking-tight, .tracking-tighter) {
+  letter-spacing: var(--display-spacing);
+}
+
+/* Negative tracking written for Onest, now set in Pixelify Sans or Jersey 10. */
+:root :is(.gcard-title, .pcard-title, .rp-title, .hang-title, .about-title, .profile-title, .ps-intro h1) {
+  letter-spacing: var(--display-spacing);
+}
+:root :is(.gcard-big, .about-num, .ps-tier-price strong) {
+  letter-spacing: 0;
+}
+:root .home-px .lobby-card > span:last-child span:first-child,
+:root .space-page.home-px .home-dashboard-entry h2 {
+  letter-spacing: var(--display-spacing);
+}
+
+/* Pangolin hero headline: handwriting needs little extra spacing. */
+:root .space-page.home-px .gradient-hero .home-hero-title {
+  letter-spacing: var(--hero-spacing);
+}
+
+/* Jersey 10 is condensed: give its labels and numbers the arcade spacing. */
+:root :is(.px-select, .px-hotbar .px-hot-n, .px-card-num, .px-inv-title, .px-skin .sets-num, .px-skin .lobby-chip),
+:root .home-px :is(.pcard-num, .about-role, .hp-trans-stat-n, .home-tpoint-num, .lobby-tab, .home-faq-item summary),
+:root .home-stat-n {
+  letter-spacing: var(--pixel-spacing);
+}
+:root .home-px :is(.home-h2, .about-title, .about-team-title, .lobby-shell h2, .pro-strip h2, .pro-strip h3),
+:root .home-px :is(.gcard-title, .about-point h3, .about-person h4, .about-note h3, .about-problem h3, .pcard-title, .rp-title) {
+  letter-spacing: var(--pixel-spacing);
+}
+
+/* Legal pages: comfortable measure and leading in the cards. */
+:root .legal-intro {
+  max-width: var(--measure);
+  line-height: var(--lh-prose);
+}
+:root .legal-card > p,
+:root .legal-list {
+  line-height: var(--lh-prose);
+}
+:root .legal-table {
+  line-height: 1.5;
+}
+
+/* About page copy reads as prose. */
+:root :is(.about-lead, .about-note p, .about-point p, .about-problem p) {
+  line-height: var(--lh-prose);
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+/* Escape-room and race controls: text in buttons, readouts and key hints stays at the
+   1rem UI tier (glyphs inside puzzle tiles keep their own size). */
+:root :is(.escape-board-secondary, .escape-board-count, .escape-board-readout > span, .escape-tuner-display small),
+:root .zp-form kbd {
+  font-size: var(--type-ui);
+}
