@@ -9,15 +9,15 @@ export type PickedScene = { src: string; mobile?: string };
 const ALL: Season[] = ["spring", "summer", "autumn", "winter"];
 
 export const HOME_SCENES: HomeScene[] = [
-  { src: "/home/world/world-1.webp", times: ["dusk"], seasons: ["spring", "summer", "autumn"] }, // dusk valley
-  { src: "/home/world/world-2.webp", times: ["dusk", "night"], seasons: ["spring", "summer"] }, // lantern lake
-  { src: "/home/world/world-3.webp", times: ["day"], seasons: ["spring", "summer"] }, // sunny coast
-  { src: "/home/world/world-4.webp", times: ["night"], seasons: ALL }, // night bridge
-  { src: "/home/world/world-5.webp", times: ["night"], seasons: ["autumn", "winter"] }, // storm ruins
-  { src: "/home/world/world-6.webp", times: ["day"], seasons: ["spring", "summer", "autumn"] }, // sunny valley
-  { src: "/home/world/world-7.webp", times: ["dusk", "night"], seasons: ["autumn", "winter"] }, // storm coast
-  { src: "/home/world/world-8.webp", times: ["night"], seasons: ["spring", "autumn"] }, // purple village
-  { src: "/home/world/world-9.webp", times: ["night"], seasons: ALL }, // starry forest
+  { src: "/home/world/world-1.webp?v=2", times: ["dusk"], seasons: ["spring", "summer", "autumn"] }, // dusk valley
+  { src: "/home/world/world-2.webp?v=2", times: ["dusk", "night"], seasons: ["spring", "summer"] }, // lantern lake
+  { src: "/home/world/world-3.webp?v=2", times: ["day"], seasons: ["spring", "summer"] }, // sunny coast
+  { src: "/home/world/world-4.webp?v=2", times: ["night"], seasons: ALL }, // night bridge
+  { src: "/home/world/world-5.webp?v=2", times: ["night"], seasons: ["autumn", "winter"] }, // storm ruins
+  { src: "/home/world/world-6.webp?v=2", times: ["day"], seasons: ["spring", "summer", "autumn"] }, // sunny valley
+  { src: "/home/world/world-7.webp?v=2", times: ["dusk", "night"], seasons: ["autumn", "winter"] }, // storm coast
+  { src: "/home/world/world-8.webp?v=2", times: ["night"], seasons: ["spring", "autumn"] }, // purple village
+  { src: "/home/world/world-9.webp?v=2", times: ["night"], seasons: ALL }, // starry forest
 ];
 
 export function timeOfDay(date: Date): TimeOfDay {
@@ -37,9 +37,9 @@ export function seasonOf(date: Date): Season {
 
 // Christmas set, shown 1 to 26 December. Order is fixed: homepage top (hero), homepage lower part, footer.
 export const CHRISTMAS_SCENES: PickedScene[] = [
-  { src: "/home/christmas/hero-v1.webp", mobile: "/home/christmas/hero-v1-mobile.webp" },
-  { src: "/home/christmas/page-v1.webp", mobile: "/home/christmas/page-v1-mobile.webp" },
-  { src: "/home/christmas/footer-v1.webp", mobile: "/home/christmas/footer-v1-mobile.webp" },
+  { src: "/home/christmas/hero-v1.webp?v=2", mobile: "/home/christmas/hero-v1-mobile.webp?v=2" },
+  { src: "/home/christmas/page-v1.webp?v=2", mobile: "/home/christmas/page-v1-mobile.webp?v=2" },
+  { src: "/home/christmas/footer-v1.webp?v=2", mobile: "/home/christmas/footer-v1-mobile.webp?v=2" },
 ];
 
 export function isChristmasSeason(date: Date): boolean {

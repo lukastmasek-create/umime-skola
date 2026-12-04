@@ -427,7 +427,7 @@
 .dash-pet-link, .dash-pet-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; text-align: center; border-radius: 10px; }
 .dash-pet-stage {
   display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; max-height: 160px; border-radius: 10px; overflow: hidden;
-  background: linear-gradient(#0b1a3055, #0b1a3099), url("/home/overview/night-village/sidebar.webp") center / cover no-repeat; image-rendering: pixelated; border: 1px solid #b8d6eb26;
+  background: linear-gradient(#0b1a3055, #0b1a3099), url("/home/overview/night-village/sidebar.webp?v=2") center / cover no-repeat; image-rendering: pixelated; border: 1px solid #b8d6eb26;
 }
 .dash-pet-stage img { width: auto; height: 82%; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 4px 0 #0008); }
 .dash-pet-name { color: var(--d-cream); font: 800 1.05rem/1.2 var(--font-body), sans-serif; }
