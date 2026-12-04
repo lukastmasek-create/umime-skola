@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const pin = "051234";
 
-async function setUp(page, locale, width) {
+async function setUp(page, locale, width, explanation = "Answer explanation") {
   let phase = "question";
   let index = 0;
   let choice = null;
@@ -25,7 +25,7 @@ async function setUp(page, locale, width) {
       total: 2, endsAt: null, counts: { players: 2, answered: choice === null ? 0 : 1 }, leaderboard: [],
       question: {
         index, prompt: index ? "Next question" : "First question", options: ["Alpha", "Beta", "Gamma", "Delta"],
-        startedAt: null, seconds: null, ...(phase === "reveal" ? { correctIndex: 0, explanation: "Answer explanation" } : {}),
+        startedAt: null, seconds: null, ...(phase === "reveal" ? { correctIndex: 0, explanation } : {}),
       },
       me: { id: "ada", name: "Ada", choice, answeredCurrent: choice !== null, correct: phase === "reveal" && choice === 0, score: 0, streak: 0, rank: 1, lastPoints: 100 },
     },
@@ -55,6 +55,7 @@ test("Czech mobile quiz updates the existing status after a keyboard answer and 
   expect((await status.boundingBox()).width).toBeLessThan(320);
   reveal();
   await expect(status).toContainText("Správně!");
+  await expect(status).not.toContainText("Správná odpověď");
   await expect(status).toContainText("Answer explanation");
   expect(await status.evaluate((node) => node === window.liveQuizStatus)).toBe(true);
   next();
@@ -70,5 +71,24 @@ test("English desktop quiz announces timeout without an answer submission", asyn
   await expect(status).toBeEmpty();
   reveal();
   await expect(status).toContainText("Time's up");
+  await expect(status).toContainText("Correct answer: Alpha");
   expect(sent()).toBe(0);
+});
+
+test("Czech mobile quiz names the correct option after a wrong answer without an explanation", async ({ page }) => {
+  const { card, sent, reveal } = await setUp(page, "cs", 320, "");
+  const status = card.getByRole("status");
+  await expect(status).toBeEmpty();
+  await expect(card.locator('[data-answer-state="correct"]')).toHaveCount(0);
+  const wrongAnswer = card.getByRole("button", { name: "Beta", exact: true });
+  await wrongAnswer.focus();
+  await page.keyboard.press("Enter");
+  await expect(status).toHaveText("Odpověď odeslána, čekáme na ostatní…");
+  await expect(card.locator('[data-answer-state="correct"]')).toHaveCount(0);
+  reveal();
+  await expect(status).toContainText("Špatně");
+  await expect(status).toContainText("Správná odpověď: Alpha");
+  await expect(status).not.toContainText("Answer explanation");
+  expect((await status.boundingBox()).width).toBeLessThan(320);
+  expect(sent()).toBe(1);
 });

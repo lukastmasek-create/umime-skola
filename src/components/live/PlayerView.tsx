@@ -201,6 +201,7 @@ export function PlayerView({
     const reveal = view.status === "REVEAL";
     const chosen = me?.choice ?? null;
     const gotRight = me?.correct === true;
+    const correctAnswer = reveal && !gotRight && question.correctIndex != null ? question.options[question.correctIndex] : undefined;
     const waiting = !reveal && me?.answeredCurrent;
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
@@ -237,6 +238,11 @@ export function PlayerView({
               <div className="flex flex-col items-center gap-1 rounded-xl p-3 text-center" style={{ background: gotRight ? "var(--accent-green)" : "var(--surface-muted)", color: gotRight ? "#12293b" : "inherit" }}>
                 <p className="text-xl font-extrabold">{chosen === null ? t.play.timeUp : gotRight ? t.play.correct : t.play.wrong}</p>
                 {gotRight && me && <p className="font-mono font-bold">+{me.lastPoints}</p>}
+                {correctAnswer && (
+                  <p className="type-ui min-w-0 max-w-full wrap-anywhere">
+                    <strong>{t.play.correctAnswer}:</strong> {correctAnswer}
+                  </p>
+                )}
                 {question.explanation && <p className="text-sm">{question.explanation}</p>}
               </div>
             )}
