@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fill } from "@/i18n/profile";
 import { getReviewText } from "@/i18n/review";
+import { siteSearch } from "@/i18n/site-search";
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import type { Locale } from "@/i18n/config";
@@ -112,10 +113,16 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   if (questions.length === 0) {
     return (
       <div className="card p-8 text-center">
-        <p className="text-xl font-bold" style={heading}>
+        <h2 className="text-xl font-bold" style={heading}>
           {t.nothingDue}
-        </p>
+        </h2>
         <p className="mt-2 text-sm text-[var(--muted)]">{t.nothingDueHint}</p>
+        <Link
+          href={`/${locale}/kurzy`}
+          className="btn-bouncy mt-4 inline-flex min-h-11 max-w-full items-center justify-center bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white"
+        >
+          {siteSearch.browseCourses[locale]}
+        </Link>
       </div>
     );
   }
