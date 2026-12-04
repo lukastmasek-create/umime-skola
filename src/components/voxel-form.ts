@@ -3,10 +3,12 @@ import {
   buildAvatarFigure, buildFormModel, FORM_MOTION, FORM_YAW,
   type AvatarForm, type EmitterSpec, type FigureTraits, type FormCell, type FormModel, type FormMotion, type FormRole, type Paint, type PartSpec,
 } from "@/lib/voxel-forms";
-import type { VoxelPose } from "./voxel-morph";
+import { glowTexture, type VoxelPose } from "./voxel-morph";
 
 const MAX_MORPH_CELLS = 1600;
-const MAX_PARTICLES = 90;
+const MAX_PARTICLES = 120;
+const MAX_LIGHTS = 3;
+const MAX_HALO_POINTS = 48;
 
 export type VoxelFormObject = {
   group: THREE.Group;
@@ -48,16 +50,30 @@ export function paletteOf(pose: VoxelPose): Record<FormRole, THREE.Color> {
   return { main, second, accent, light, dark };
 }
 
-type PartObject = { spec: PartSpec; holder: THREE.Group; mesh: THREE.InstancedMesh; cells: FormCell[]; colors: THREE.Color[] };
-type Particle = { x: number; y: number; z: number; vx: number; vy: number; vz: number; age: number; life: number };
-type EmitterObject = { spec: EmitterSpec; mesh: THREE.InstancedMesh; particles: Particle[]; debt: number; nextBurst: number; colors: THREE.Color[] };
+type Shading = "solid" | "paint" | "metal" | "glass" | "clear" | "glow";
+type Layer = { mesh: THREE.InstancedMesh; cells: FormCell[]; colors: THREE.Color[]; phases: number[] };
+type PartObject = {
+  spec: PartSpec;
+  holder: THREE.Group;
+  base: THREE.Vector3;
+  layers: Layer[];
+  halo: THREE.PointsMaterial | null;
+  lights: { light: THREE.PointLight; intensity: number }[];
+  beams: { material: THREE.ShaderMaterial; opacity: number; pulse: number }[];
+  dynamic: boolean;
+};
+type Particle = { x: number; y: number; z: number; vx: number; vy: number; vz: number; age: number; life: number; tint: number };
+type EmitterObject = { spec: EmitterSpec; mesh: THREE.InstancedMesh; particles: Particle[]; debt: number; nextBurst: number; colors: THREE.Color[]; ramp: THREE.Color[] | null };
+type RingObject = { mesh: THREE.Mesh; material: THREE.MeshBasicMaterial; from: number; to: number; period: number; offset: number; opacity: number };
 
 const AXES = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+const DOWN = new THREE.Vector3(0, -1, 0);
 
 /**
  * Builds the character's form (vehicle, object or building) in the coordinate system of `parent`,
  * standing where the character stands and colored by the character's own palette. Moving parts
- * (wheels, propellers, flags, a hammer) and particles (exhaust, smoke, sparks, bubbles) play in `animate`.
+ * (wheels, propellers, flags, a hammer), particles (exhaust, smoke, sparks, bubbles), real lights,
+ * light cones and ripples play in `animate`.
  */
 export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D): VoxelFormObject {
   const palette = paletteOf(character);
@@ -72,6 +88,7 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
     motion: FORM_MOTION[form.kind],
     size: character.size,
     name: "Voxel form",
+    lights: true,
   });
 }
 
@@ -79,7 +96,7 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
 export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, height: number): VoxelFormObject {
   const model = buildAvatarFigure(traits);
   let top = 0;
-  for (const cell of model.cells) top = Math.max(top, cell.y + .5 + model.cell / 2);
+  for (const cell of model.cells) top = Math.max(top, cell.y + 1 + model.cell / 2);
   const cs = height / top;
   return createVoxelObject(model, parent, {
     cs,
@@ -89,10 +106,39 @@ export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, 
     motion: "still",
     size: height,
     name: "Voxel figure",
+    lights: true,
   });
 }
 
-type ObjectOptions = { cs: number; paint: (c: Paint) => THREE.Color; position: THREE.Vector3; yaw: number; motion: FormMotion; size: number; name: string };
+type ObjectOptions = {
+  cs: number; paint: (c: Paint) => THREE.Color; position: THREE.Vector3; yaw: number; motion: FormMotion; size: number; name: string; lights: boolean;
+};
+
+const BEAM_VERTEX = `
+varying vec2 vUv;
+varying vec3 vNormalView;
+varying vec3 vViewDir;
+void main() {
+  vUv = uv;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vNormalView = normalize(normalMatrix * normal);
+  vViewDir = normalize(-mv.xyz);
+  gl_Position = projectionMatrix * mv;
+}
+`;
+const BEAM_FRAGMENT = `
+uniform vec3 color;
+uniform float opacity;
+varying vec2 vUv;
+varying vec3 vNormalView;
+varying vec3 vViewDir;
+void main() {
+  float facing = pow(abs(dot(normalize(vNormalView), normalize(vViewDir))), 1.4);
+  float alpha = pow(vUv.y, 1.6) * facing * opacity;
+  gl_FragColor = vec4(color, alpha);
+  #include <colorspace_fragment>
+}
+`;
 
 function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: ObjectOptions): VoxelFormObject {
   const { cs, paint, motion } = options;
@@ -102,48 +148,188 @@ function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: Ob
   group.rotation.y = options.yaw;
   parent.add(group);
 
+  // Bod modelu → místo ve skupině. Spodek nejnižší kostičky leží půl kostky nad počátkem, jako dřív.
+  const P = (x: number, y: number, z: number, out = new THREE.Vector3()) => out.set(x * cs, (y + 1) * cs, z * cs);
+
   const geometry = new THREE.BoxGeometry(cs * model.cell, cs * model.cell, cs * model.cell);
   const dot = new THREE.BoxGeometry(cs, cs, cs);
-  const solid = new THREE.MeshStandardMaterial({ roughness: .8, metalness: .08 });
-  const glow = new THREE.MeshBasicMaterial({ toneMapped: false });
-  const toLocal = (x: number, y: number, z: number, out = new THREE.Vector3()) => out.set(x * cs, (y + .5) * cs, z * cs);
+  const materials: Record<Shading, THREE.Material> = {
+    solid: new THREE.MeshStandardMaterial({ roughness: .82, metalness: .04 }),
+    paint: new THREE.MeshStandardMaterial({ roughness: .36, metalness: .16 }),
+    metal: new THREE.MeshStandardMaterial({ roughness: .3, metalness: .82 }),
+    glass: new THREE.MeshStandardMaterial({ roughness: .06, metalness: .2, envMapIntensity: 1.6 }),
+    clear: new THREE.MeshStandardMaterial({ roughness: .05, metalness: .1, envMapIntensity: 1.6, transparent: true, opacity: .38, depthWrite: false }),
+    glow: new THREE.MeshBasicMaterial({ toneMapped: false }),
+  };
+  const spark = new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  const disposables: { dispose: () => void }[] = [];
   const holder = new THREE.Object3D();
+  const shadingOf = (cell: FormCell, glow: boolean): Shading => {
+    if (glow) return "glow";
+    switch (cell.m) {
+      case "metal": case "glass": case "clear": case "paint": return cell.m;
+      default: return "solid";
+    }
+  };
 
-  // Každá část má vlastní skupinu s osou v pivotu, aby se mohla točit nebo kývat.
+  // Každá část má vlastní skupinu s osou v pivotu, aby se mohla točit, kývat nebo kroužit.
   const byPart = new Map<string, FormCell[]>();
+  for (const name of Object.keys(model.parts)) byPart.set(name, []);
   for (const cell of model.cells) (byPart.get(cell.p) ?? byPart.set(cell.p, []).get(cell.p)!).push(cell);
   const parts: PartObject[] = [];
+  const partByName = new Map<string, PartObject>();
   const colorsByCell = new Map<FormCell, THREE.Color>();
   for (const [name, cells] of byPart) {
     const spec: PartSpec = model.parts[name] ?? { pivot: [0, 0, 0] };
     const part = new THREE.Group();
-    toLocal(...spec.pivot, part.position);
+    const base = P(...spec.pivot);
+    part.position.copy(base);
     group.add(part);
-    const mesh = new THREE.InstancedMesh(geometry, spec.glow ? glow : solid, cells.length);
-    mesh.castShadow = !spec.glow;
-    const colors = cells.map((cell) => paint(cell.c).multiplyScalar(cell.t ?? 1));
-    cells.forEach((cell, i) => {
-      toLocal(cell.x - spec.pivot[0], cell.y - spec.pivot[1], cell.z - spec.pivot[2], holder.position);
-      holder.updateMatrix();
-      mesh.setMatrixAt(i, holder.matrix);
-      mesh.setColorAt(i, colors[i]);
-      colorsByCell.set(cell, colors[i]);
+    const glow = !!spec.glow;
+    const buckets = new Map<Shading, FormCell[]>();
+    for (const cell of cells) {
+      const kind = shadingOf(cell, glow);
+      (buckets.get(kind) ?? buckets.set(kind, []).get(kind)!).push(cell);
+    }
+    const layers: Layer[] = [];
+    for (const [kind, list] of buckets) {
+      const mesh = new THREE.InstancedMesh(geometry, materials[kind], list.length);
+      mesh.castShadow = kind !== "glow" && kind !== "clear";
+      if (kind === "clear") mesh.renderOrder = 2;
+      const colors = list.map((cell) => paint(cell.c).multiplyScalar(cell.t ?? 1));
+      list.forEach((cell, i) => {
+        P(cell.x, cell.y, cell.z, holder.position).sub(base);
+        holder.updateMatrix();
+        mesh.setMatrixAt(i, holder.matrix);
+        mesh.setColorAt(i, colors[i]);
+        colorsByCell.set(cell, colors[i]);
+      });
+      part.add(mesh);
+      layers.push({ mesh, cells: list, colors, phases: list.map((c) => c.x * .8 + c.y * .6 + c.z * .5) });
+    }
+
+    // Záře kolem svítících kostek: měkké body sečtené do světla, jedna kulička na shluk kostiček.
+    let halo: THREE.PointsMaterial | null = null;
+    if (glow && cells.length) {
+      const clusters = new Map<string, { p: THREE.Vector3; c: THREE.Color; n: number }>();
+      for (const cell of cells) {
+        const key = `${Math.round(cell.x / 1.5)},${Math.round(cell.y / 1.5)},${Math.round(cell.z / 1.5)}`;
+        const cluster = clusters.get(key) ?? clusters.set(key, { p: new THREE.Vector3(), c: new THREE.Color(0, 0, 0), n: 0 }).get(key)!;
+        cluster.p.add(P(cell.x, cell.y, cell.z).sub(base));
+        cluster.c.add(paint(cell.c));
+        cluster.n++;
+      }
+      const list = [...clusters.values()];
+      const step = Math.max(1, list.length / MAX_HALO_POINTS);
+      const picked = Array.from({ length: Math.min(MAX_HALO_POINTS, list.length) }, (_, i) => list[Math.floor(i * step)]);
+      const positions = new Float32Array(picked.length * 3);
+      const tints = new Float32Array(picked.length * 3);
+      picked.forEach(({ p, c, n }, i) => {
+        p.multiplyScalar(1 / n).toArray(positions, i * 3);
+        c.multiplyScalar(1 / n).toArray(tints, i * 3);
+      });
+      const haloGeometry = new THREE.BufferGeometry();
+      haloGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      haloGeometry.setAttribute("color", new THREE.BufferAttribute(tints, 3));
+      halo = new THREE.PointsMaterial({
+        size: cs * 9 * (spec.halo ?? 1), map: glowTexture(), vertexColors: true, transparent: true, opacity: .45,
+        blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+      });
+      const points = new THREE.Points(haloGeometry, halo);
+      points.renderOrder = 3;
+      part.add(points);
+      disposables.push(haloGeometry, halo);
+    }
+    const anim = spec.anim?.kind;
+    const object: PartObject = {
+      spec, holder: part, base, layers, halo, lights: [], beams: [],
+      dynamic: !!spec.twinkle || anim === "blink" || anim === "flicker",
+    };
+    parts.push(object);
+    partByName.set(name, object);
+  }
+
+  // Skutečná světla (nejvýš tři): svítí na tvar i okolí a blikají se svou částí.
+  const lights = options.lights ? model.lights.slice(0, MAX_LIGHTS) : [];
+  for (const spec of lights) {
+    const owner = spec.part ? partByName.get(spec.part) : undefined;
+    const intensity = spec.intensity * (4 * cs) ** 2;
+    const light = new THREE.PointLight(paint(spec.color), intensity, spec.range * cs, 2);
+    P(...spec.at, light.position);
+    if (owner) {
+      light.position.sub(owner.base);
+      owner.holder.add(light);
+      owner.lights.push({ light, intensity });
+    } else group.add(light);
+    disposables.push(light);
+  }
+
+  // Světelné kužele: reflektory, paprsek majáku, vlečný paprsek, plamen motoru.
+  for (const spec of model.beams) {
+    const owner = spec.part ? partByName.get(spec.part) : undefined;
+    const coneGeometry = new THREE.ConeGeometry(spec.radius * cs, spec.length * cs, 24, 1, true);
+    coneGeometry.translate(0, -spec.length * cs / 2, 0);
+    const material = new THREE.ShaderMaterial({
+      uniforms: { color: { value: paint(spec.color) }, opacity: { value: spec.opacity } },
+      vertexShader: BEAM_VERTEX, fragmentShader: BEAM_FRAGMENT,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     });
-    part.add(mesh);
-    parts.push({ spec, holder: part, mesh, cells, colors });
+    const cone = new THREE.Mesh(coneGeometry, material);
+    cone.renderOrder = 4;
+    cone.quaternion.setFromUnitVectors(DOWN, new THREE.Vector3(...spec.dir).normalize());
+    P(...spec.at, cone.position);
+    const entry = { material, opacity: spec.opacity, pulse: spec.pulse ?? 0 };
+    if (owner) {
+      cone.position.sub(owner.base);
+      owner.holder.add(cone);
+      owner.beams.push(entry);
+    } else {
+      group.add(cone);
+      if (entry.pulse) parts.push({ spec: { pivot: [0, 0, 0] }, holder: new THREE.Group(), base: new THREE.Vector3(), layers: [], halo: null, lights: [], beams: [entry], dynamic: true });
+    }
+    disposables.push(coneGeometry, material);
+  }
+
+  // Rozbíhavé kruhy na zemi a na vodě.
+  const ringGeometry = new THREE.RingGeometry(.86, 1, 48);
+  ringGeometry.rotateX(-Math.PI / 2);
+  const rings: RingObject[] = [];
+  for (const spec of model.rings) {
+    const count = spec.count ?? 1;
+    for (let i = 0; i < count; i++) {
+      const material = new THREE.MeshBasicMaterial({ color: paint(spec.color), transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+      const mesh = new THREE.Mesh(ringGeometry, material);
+      mesh.renderOrder = 1;
+      P(...spec.at, mesh.position);
+      group.add(mesh);
+      rings.push({ mesh, material, from: spec.from, to: spec.to, period: spec.period, offset: i / count, opacity: spec.opacity ?? .4 });
+      disposables.push(material);
+    }
+  }
+  function animateRings(t: number | null) {
+    for (const ring of rings) {
+      const k = t === null ? (.4 + ring.offset) % 1 : (t / ring.period + ring.offset) % 1;
+      ring.mesh.scale.setScalar(Math.max(1e-4, (ring.from + (ring.to - ring.from) * k) * cs));
+      ring.material.opacity = ring.opacity * (1 - k) * Math.min(1, k * 6);
+    }
   }
 
   // Částice: malá zásoba kostiček na zdroj, které se znovu používají.
   const emitters: EmitterObject[] = model.emitters.map((spec) => {
     const count = Math.min(MAX_PARTICLES, Math.ceil((spec.burst ? spec.burst.count * Math.ceil(spec.life / spec.burst.period + 1) : spec.rate * spec.life) * 1.2) + 2);
-    const mesh = new THREE.InstancedMesh(dot, spec.glow ? glow : solid, count);
+    const mesh = new THREE.InstancedMesh(dot, spec.glow ? spark : materials.solid, count);
     mesh.frustumCulled = false;
+    mesh.renderOrder = spec.glow ? 3 : 0;
     holder.position.set(0, 0, 0);
     holder.scale.setScalar(0);
     holder.updateMatrix();
-    for (let i = 0; i < count; i++) mesh.setMatrixAt(i, holder.matrix);
+    for (let i = 0; i < count; i++) {
+      mesh.setMatrixAt(i, holder.matrix);
+      mesh.setColorAt(i, new THREE.Color(0, 0, 0));
+    }
+    holder.scale.setScalar(1);
     group.add(mesh);
-    return { spec, mesh, particles: [], debt: 0, nextBurst: 0, colors: spec.colors.map(paint) };
+    return { spec, mesh, particles: [], debt: 0, nextBurst: 0, colors: spec.colors.map(paint), ramp: spec.ramp ? spec.ramp.map(paint) : null };
   });
 
   // Cíl proměny: stejné kostky v souřadnicích rodiče, seřazené odspodu jako při rozpadu postavy.
@@ -154,7 +340,7 @@ function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: Ob
   const capture = (): VoxelPose => {
     group.updateMatrix();
     const poseCells = picked.map((i) => ({
-      position: toLocal(cells[i].x, cells[i].y, cells[i].z).applyMatrix4(group.matrix),
+      position: P(cells[i].x, cells[i].y, cells[i].z).applyMatrix4(group.matrix),
       color: colorsByCell.get(cells[i])!.clone(),
     }));
     const bounds = new THREE.Box3().setFromPoints(poseCells.map((c) => c.position));
@@ -165,36 +351,82 @@ function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: Ob
   const baseY = group.position.y;
   const baseYaw = group.rotation.y;
   const color = new THREE.Color();
-  const dim = new THREE.Color("#1d1830");
+  const offset = new THREE.Vector3();
+  const center = new THREE.Vector3();
 
   function animateParts(t: number) {
-    for (const { spec, holder: part, mesh, cells: partCells, colors } of parts) {
+    for (const part of parts) {
+      const { spec, holder: node, base } = part;
       const anim = spec.anim;
-      if (!anim) continue;
-      if (anim.kind === "spin") part.setRotationFromAxisAngle(AXES[anim.axis], t * anim.speed);
-      else if (anim.kind === "swing") part.setRotationFromAxisAngle(AXES[anim.axis], Math.sin(t * anim.speed + (anim.phase ?? 0)) * anim.amp);
-      else if (anim.kind === "strike") part.setRotationFromAxisAngle(AXES[anim.axis], -anim.amp * Math.abs(Math.sin(t * anim.speed)) ** .7);
-      else if (anim.kind === "float") part.position.y = (spec.pivot[1] + .5 + Math.sin(t * anim.speed) * anim.amp) * cs;
-      else if (anim.kind === "flicker") {
-        const k = .75 + .25 * Math.sin(t * anim.speed) * Math.sin(t * anim.speed * 1.7 + 1);
-        part.scale.set(.9 + k * .1, k * 1.15, .9 + k * .1);
-      } else if (anim.kind === "wave") {
-        partCells.forEach((cell, i) => {
-          const along = cell.x - spec.pivot[0];
-          const sway = Math.sin(t * anim.speed - Math.abs(along) * .9) * anim.amp * Math.min(1, Math.abs(along) / 2);
-          const up = anim.axis === "y" ? sway : 0;
-          toLocal(along, cell.y - spec.pivot[1] + up, cell.z - spec.pivot[2] + sway - up, holder.position);
-          holder.scale.setScalar(1);
-          holder.updateMatrix();
-          mesh.setMatrixAt(i, holder.matrix);
+      node.position.copy(base);
+      let level = 1;
+      if (anim) switch (anim.kind) {
+        case "spin":
+          node.setRotationFromAxisAngle(AXES[anim.axis], t * anim.speed);
+          break;
+        case "swing":
+          node.setRotationFromAxisAngle(AXES[anim.axis], Math.sin(t * anim.speed + (anim.phase ?? 0)) * anim.amp);
+          break;
+        case "strike":
+          node.setRotationFromAxisAngle(AXES[anim.axis], -anim.amp * Math.abs(Math.sin(t * anim.speed)) ** .7);
+          break;
+        case "float":
+          node.position.y += Math.sin(t * anim.speed) * anim.amp * cs;
+          break;
+        case "flicker": {
+          const k = .75 + .25 * Math.sin(t * anim.speed) * Math.sin(t * anim.speed * 1.7 + 1);
+          node.scale.set(.9 + k * .1, k * 1.15, .9 + k * .1);
+          level = .45 + .65 * k;
+          break;
+        }
+        case "orbit": {
+          const angle = t * anim.speed + (anim.phase ?? 0);
+          P(...anim.center, center);
+          offset.copy(base).sub(center).applyAxisAngle(AXES[anim.axis], angle);
+          node.position.copy(center).add(offset);
+          if (!anim.upright) node.setRotationFromAxisAngle(AXES[anim.axis], angle);
+          break;
+        }
+        case "wave":
+          for (const layer of part.layers) {
+            layer.cells.forEach((cell, i) => {
+              const along = cell.x - spec.pivot[0];
+              const sway = Math.sin(t * anim.speed - Math.abs(along) * .9) * anim.amp * Math.min(1, Math.abs(along) / 2);
+              const up = anim.axis === "y" ? sway : 0;
+              holder.position.set(along * cs, (cell.y - spec.pivot[1] + up) * cs, (cell.z - spec.pivot[2] + sway - up) * cs);
+              holder.updateMatrix();
+              layer.mesh.setMatrixAt(i, holder.matrix);
+            });
+            layer.mesh.instanceMatrix.needsUpdate = true;
+          }
+          break;
+        case "blink":
+          break;
+      }
+      if (spec.bob) node.position.y += Math.sin(t * spec.bob.speed) * spec.bob.amp * cs;
+      if (!part.dynamic) continue;
+      const tw = spec.twinkle;
+      const blink = anim?.kind === "blink" ? anim.speed : 0;
+      // Jas celé části (pro záři, světla a kužele); u běžící vlny je to průměr.
+      const twLevel = tw ? (tw.chase ? (tw.low ?? 0) + (1 - (tw.low ?? 0)) * .5 : (tw.low ?? 0) + (1 - (tw.low ?? 0)) * (.5 + .5 * Math.sin(t * tw.speed * Math.PI + (tw.phase ?? 0)))) : 1;
+      const partLevel = level * twLevel * (blink ? .7 : 1);
+      for (const layer of part.layers) {
+        layer.colors.forEach((base, i) => {
+          let k = level;
+          if (tw) {
+            const low = tw.low ?? 0;
+            k *= tw.chase ? low + (1 - low) * (.5 + .5 * Math.sin(t * tw.speed * Math.PI + (tw.phase ?? 0) - layer.phases[i])) : twLevel;
+          }
+          if (blink) k *= .35 + .65 * (.5 + .5 * Math.sin(t * blink * Math.PI + layer.phases[i] * 1.6));
+          layer.mesh.setColorAt(i, color.copy(base).multiplyScalar(k));
         });
-        mesh.instanceMatrix.needsUpdate = true;
-      } else if (anim.kind === "blink") {
-        colors.forEach((base, i) => {
-          const on = .5 + .5 * Math.sin(t * anim.speed * Math.PI + i * 1.3);
-          mesh.setColorAt(i, color.copy(dim).lerp(base, .35 + .65 * on));
-        });
-        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+        if (layer.mesh.instanceColor) layer.mesh.instanceColor.needsUpdate = true;
+      }
+      if (part.halo) part.halo.opacity = .45 * Math.min(1.2, partLevel);
+      for (const { light, intensity } of part.lights) light.intensity = intensity * partLevel;
+      for (const beam of part.beams) {
+        const pulse = beam.pulse ? .78 + .22 * Math.sin(t * beam.pulse) : 1;
+        beam.material.uniforms.opacity.value = beam.opacity * Math.min(1.1, partLevel) * pulse;
       }
     }
   }
@@ -209,7 +441,7 @@ function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: Ob
         particles.push({
           x: spec.at[0] + (Math.random() - .5) * area[0], y: spec.at[1] + (Math.random() - .5) * area[1], z: spec.at[2] + (Math.random() - .5) * area[2],
           vx: spec.dir[0] + (Math.random() - .5) * spread, vy: spec.dir[1] + (Math.random() - .5) * spread, vz: spec.dir[2] + (Math.random() - .5) * spread,
-          age: 0, life: spec.life * (.75 + Math.random() * .5),
+          age: 0, life: spec.life * (.75 + Math.random() * .5), tint: Math.floor(Math.random() * emitter.colors.length),
         });
       };
       if (spec.burst) {
@@ -224,12 +456,23 @@ function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: Ob
           emitter.debt--;
         }
       }
+      const drag = spec.drag ? Math.exp(-spec.drag * dt) : 1;
+      const swirl = (spec.swirl ?? 0) * dt;
+      const cos = Math.cos(swirl), sin = Math.sin(swirl);
       for (const p of particles) {
         p.age += dt;
         p.vy -= (spec.gravity ?? 0) * dt;
+        p.vx *= drag;
+        p.vy *= drag;
+        p.vz *= drag;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         p.z += p.vz * dt;
+        if (swirl) {
+          const dx = p.x - spec.at[0], dz = p.z - spec.at[2];
+          p.x = spec.at[0] + dx * cos - dz * sin;
+          p.z = spec.at[2] + dx * sin + dz * cos;
+        }
       }
       for (let i = particles.length - 1; i >= 0; i--) if (particles[i].age >= particles[i].life) particles.splice(i, 1);
       for (let i = 0; i < emitter.mesh.count; i++) {
@@ -238,19 +481,31 @@ function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: Ob
           const k = p.age / p.life;
           const grow = 1 + ((spec.grow ?? 1) - 1) * k;
           const fade = k > .7 ? 1 - (k - .7) / .3 : 1;
-          toLocal(p.x, p.y, p.z, holder.position);
-          holder.scale.setScalar(spec.size * grow * fade);
+          const appear = Math.min(1, k * 8);
+          P(p.x, p.y, p.z, holder.position);
+          holder.scale.setScalar(Math.max(1e-4, spec.size * grow * fade * appear));
           holder.rotation.set(p.age * 2, p.age * 3, 0);
-          emitter.mesh.setColorAt(i, emitter.colors[i % emitter.colors.length]);
+          if (emitter.ramp) {
+            const at = Math.min(.999, k) * (emitter.ramp.length - 1);
+            const j = Math.floor(at);
+            color.copy(emitter.ramp[j]).lerp(emitter.ramp[Math.min(j + 1, emitter.ramp.length - 1)], at - j);
+          } else color.copy(emitter.colors[p.tint]);
+          // Svítící částice se sčítají se scénou, proto mizí ztmavnutím.
+          if (spec.glow) color.multiplyScalar(fade);
+          emitter.mesh.setColorAt(i, color);
         } else holder.scale.setScalar(0);
         holder.updateMatrix();
         emitter.mesh.setMatrixAt(i, holder.matrix);
       }
       holder.rotation.set(0, 0, 0);
+      holder.scale.setScalar(1);
       emitter.mesh.instanceMatrix.needsUpdate = true;
       if (emitter.mesh.instanceColor) emitter.mesh.instanceColor.needsUpdate = true;
     }
   }
+
+  animateParts(0);
+  animateRings(null);
 
   return {
     group,
@@ -271,16 +526,19 @@ function createVoxelObject(model: FormModel, parent: THREE.Object3D, options: Ob
         group.rotation.z = Math.sin(time * 1.6) * .03;
       }
       animateParts(time);
+      animateRings(time);
       animateParticles(Math.min(dt, .05), time);
     },
     dispose() {
       group.removeFromParent();
-      for (const part of parts) part.mesh.dispose();
+      for (const part of parts) for (const layer of part.layers) layer.mesh.dispose();
       for (const emitter of emitters) emitter.mesh.dispose();
+      for (const item of disposables) item.dispose();
+      ringGeometry.dispose();
       geometry.dispose();
       dot.dispose();
-      solid.dispose();
-      glow.dispose();
+      for (const material of Object.values(materials)) material.dispose();
+      spark.dispose();
     },
   };
 }
