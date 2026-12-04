@@ -168,9 +168,12 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           {tab === key && <ul className="home-game-grid">{TAB_ITEMS[key].map((item) => destination(item))}</ul>}
         </div>
       ))}
-      <ul className="home-game-grid home-game-shortcuts" aria-label={t.quick.map(({ label }) => label).join(", ")}>
-        {t.quick.map(({ key, label }) => destination(key, label, true))}
-      </ul>
+      <div className="home-game-shortcut-group">
+        <h3 id={`${cardId}-shortcuts`} className="home-game-shortcut-heading">{t.quickTitle}</h3>
+        <ul className="home-game-grid home-game-shortcuts" aria-labelledby={`${cardId}-shortcuts`}>
+          {t.quick.map(({ key, label }) => destination(key, label, true))}
+        </ul>
+      </div>
     </section>
   );
 }

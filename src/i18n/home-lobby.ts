@@ -10,6 +10,7 @@ export type HomeLobbyText = {
   promoCta: string;
   endsIn: string;
   playBtn: string;
+  quickTitle: string;
   quick: { label: string; key: string }[];
   games: Record<string, { name: string; tag: string }>;
 };
@@ -23,6 +24,7 @@ const cs: HomeLobbyText = {
   promoCta: "Spustit kvíz",
   endsIn: "Končí za",
   playBtn: "Hrát",
+  quickTitle: "Rychlé odkazy",
   quick: [
     { key: "daily", label: "Denní kvíz" },
     { key: "boards", label: "Žebříčky" },
@@ -52,6 +54,7 @@ const en: HomeLobbyText = {
   promoCta: "Start the quiz",
   endsIn: "Ends in",
   playBtn: "Play",
+  quickTitle: "Quick links",
   quick: [
     { key: "daily", label: "Daily quiz" },
     { key: "boards", label: "Leaderboards" },
@@ -81,6 +84,7 @@ const de: HomeLobbyText = {
   promoCta: "Quiz starten",
   endsIn: "Endet in",
   playBtn: "Spielen",
+  quickTitle: "Schnellzugriff",
   quick: [
     { key: "daily", label: "Tagesquiz" },
     { key: "boards", label: "Ranglisten" },
@@ -110,6 +114,7 @@ const ru: HomeLobbyText = {
   promoCta: "Начать викторину",
   endsIn: "Закончится через",
   playBtn: "Играть",
+  quickTitle: "Быстрые ссылки",
   quick: [
     { key: "daily", label: "Викторина дня" },
     { key: "boards", label: "Рейтинги" },
@@ -139,6 +144,7 @@ const uk: HomeLobbyText = {
   promoCta: "Почати вікторину",
   endsIn: "Закінчиться через",
   playBtn: "Грати",
+  quickTitle: "Швидкі посилання",
   quick: [
     { key: "daily", label: "Щоденна вікторина" },
     { key: "boards", label: "Рейтинги" },
@@ -168,6 +174,7 @@ const ja: HomeLobbyText = {
   promoCta: "クイズを始める",
   endsIn: "終了まで",
   playBtn: "プレイ",
+  quickTitle: "クイックリンク",
   quick: [
     { key: "daily", label: "デイリークイズ" },
     { key: "boards", label: "ランキング" },
@@ -197,6 +204,7 @@ const es: HomeLobbyText = {
   promoCta: "Empezar el test",
   endsIn: "Termina en",
   playBtn: "Jugar",
+  quickTitle: "Enlaces rápidos",
   quick: [
     { key: "daily", label: "Test diario" },
     { key: "boards", label: "Clasificaciones" },
@@ -226,6 +234,7 @@ const fr: HomeLobbyText = {
   promoCta: "Lancer le quiz",
   endsIn: "Se termine dans",
   playBtn: "Jouer",
+  quickTitle: "Accès rapides",
   quick: [
     { key: "daily", label: "Quiz du jour" },
     { key: "boards", label: "Classements" },
