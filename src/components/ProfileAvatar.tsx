@@ -7,6 +7,7 @@ import { AvatarFrame } from "@/components/AvatarFrame";
 import { getAvatarModel } from "@/lib/avatars3d";
 import type { FrameId } from "@/lib/cosmetics";
 import type { VoxelPose } from "./voxel-morph";
+import { getAvatarForm } from "@/lib/voxel-forms";
 import type { AvatarCustom, AvatarParts } from "@/lib/avatar-custom";
 
 // three.js se stáhne jen tehdy, když má zvolený avatar 3D model.
@@ -23,6 +24,7 @@ export function ProfileAvatar({
   className = "h-[190px] w-[150px]",
   svgSize = 104,
   mood,
+  transformLabels,
 }: {
   id: string | undefined;
   label: string;
@@ -33,9 +35,15 @@ export function ProfileAvatar({
   className?: string;
   svgSize?: number;
   mood?: "sad" | "happy";
+  // Popisky tlačítka proměny; bez nich se tlačítko nezobrazí.
+  transformLabels?: { to: string; back: string };
 }) {
   const model = getAvatarModel(id);
   const voxelPose = useRef<VoxelPose | null>(null);
+  const form = getAvatarForm(id);
+  const formRef = useRef<(() => boolean) | null>(null);
+  const [transformed, setTransformed] = useState<{ model: string | null; on: boolean }>({ model, on: false });
+  const isTransformed = transformed.model === model && transformed.on;
   const [state, setState] = useState<{ model: string | null; status: "loading" | "ready" | "failed" }>({
     model,
     status: "loading",
@@ -71,10 +79,27 @@ export function ProfileAvatar({
           onParts={onParts}
           snapshotRef={snapshotRef}
           mood={mood}
+          form={form}
+          formRef={formRef}
           onReady={() => setState({ model, status: "ready" })}
           onError={() => setState({ model, status: "failed" })}
         />
       </div>
+      {ready && form && transformLabels && (
+        <button
+          type="button"
+          onClick={() => setTransformed({ model, on: formRef.current?.() ?? false })}
+          aria-pressed={isTransformed}
+          className="btn-bouncy absolute bottom-0 right-0 z-10 flex min-h-11 items-center gap-1.5 border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1.5 text-sm font-bold text-[var(--foreground)]"
+        >
+          <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <path d="M14 6.5h3.5V10M10 17.5H6.5V14" />
+          </svg>
+          {isTransformed ? transformLabels.back : transformLabels.to}
+        </button>
+      )}
     </div>
   );
 }

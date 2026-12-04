@@ -19,6 +19,8 @@ import {
 } from "@/lib/avatar-custom";
 import { prefersReducedMotion } from "@/lib/motion";
 import { captureVoxelPose, startVoxelMorph, type VoxelMorph, type VoxelPose } from "./voxel-morph";
+import { createVoxelForm, type VoxelFormObject } from "./voxel-form";
+import type { AvatarForm } from "@/lib/voxel-forms";
 
 // Vzory se kreslí přímo do materiálu podle polohy na těle (modely nemají UV souřadnice).
 // Šedá kopie textury pro přebarvení: jas se natáhne tak, aby světlá místa byla skoro bílá
@@ -119,6 +121,8 @@ export default function Avatar3D({
   snapshotRef,
   voxelPose,
   mood,
+  form,
+  formRef,
 }: {
   src: string;
   label: string;
@@ -131,6 +135,10 @@ export default function Avatar3D({
   voxelPose?: { current: VoxelPose | null };
   // Nálada: „sad“ = po prohře se postava pořád smutně svěšuje (klip smutek), „happy“ = tančí a raduje se.
   mood?: "sad" | "happy";
+  // Proměna postavy v předmět, vozidlo nebo stavbu (lib/voxel-forms). Do formRef se vloží přepínač,
+  // který vrací, jestli je postava po přepnutí proměněná.
+  form?: AvatarForm | null;
+  formRef?: { current: (() => boolean) | null };
 }) {
   const box = useRef<HTMLDivElement>(null);
   const moodRef = useRef(mood);
@@ -143,6 +151,10 @@ export default function Avatar3D({
     handlers.current = { onReady, onError, onParts };
   });
   // Úpravy vzhledu se použijí bez nového sestavení scény.
+  const formSpec = useRef(form);
+  useEffect(() => {
+    formSpec.current = form;
+  }, [form]);
   const customRef = useRef(custom);
   const applyRef = useRef<(c: AvatarCustom | undefined) => void>(() => {});
   useEffect(() => {
@@ -233,7 +245,10 @@ export default function Avatar3D({
     scene.add(pivot);
     let morph: VoxelMorph | null = null;
     let lastPose = voxelPose?.current ?? null;
+    let shape: VoxelFormObject | null = null;
+    let shapeTime = 0;
     const transform = () => {
+      if (shape) return;
       if (!model || prefersReducedMotion()) {
         if (voxelPose) voxelPose.current = null;
         return;
@@ -245,6 +260,39 @@ export default function Avatar3D({
       lastPose = next;
       if (voxelPose) voxelPose.current = next;
     };
+    // Postava se rozpadne na kostky a složí v svůj tvar, nebo zpátky. Vrací, jestli je po přepnutí proměněná.
+    const toggleForm = () => {
+      const spec = formSpec.current;
+      if (!model || !spec) return false;
+      const still = prefersReducedMotion();
+      if (morph) {
+        morph.finish();
+        morph = null;
+      }
+      if (!shape) {
+        const character = captureVoxelPose(model, pivot);
+        if (!character) return false;
+        shape = createVoxelForm(spec, character, pivot);
+        shapeTime = 0;
+        model.visible = false;
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.pose, character);
+        lastPose = shape.pose;
+        return true;
+      }
+      const leaving = shape;
+      shape = null;
+      model.visible = true;
+      const character = captureVoxelPose(model, pivot);
+      leaving.dispose();
+      if (character && !still) {
+        model.visible = false;
+        morph = startVoxelMorph(pivot, model, character, leaving.pose);
+      }
+      lastPose = character;
+      if (voxelPose) voxelPose.current = character;
+      return false;
+    };
+    if (formRef) formRef.current = toggleForm;
     const motion: Motion = { y: 0, rotX: 0, rotY: 0, rotZ: 0, sx: 1, sy: 1 };
     // Výsledný pohyb, který se vykresluje: plynule doběhne za cílem gesta, takže žádný přechod nepůsobí skokem.
     const shown: Motion = { y: 0, rotX: 0, rotY: 0, rotZ: 0, sx: 1, sy: 1 };
@@ -411,6 +459,7 @@ export default function Avatar3D({
             const modelWasVisible = model.visible;
             model.visible = true;
             if (morph) morph.mesh.visible = false;
+            if (shape) shape.group.visible = false;
             ground.visible = false;
             renderer.setPixelRatio(1);
             renderer.setSize(SIZE, SIZE, false);
@@ -420,6 +469,7 @@ export default function Avatar3D({
             ground.visible = true;
             model.visible = modelWasVisible;
             if (morph) morph.mesh.visible = true;
+            if (shape) shape.group.visible = true;
             pivot.position.copy(saved.pos);
             pivot.rotation.copy(saved.rot);
             pivot.scale.copy(saved.scale);
@@ -554,7 +604,7 @@ export default function Avatar3D({
       const dx = e.clientX - dragX;
       dragX = e.clientX;
       moved += Math.abs(dx);
-      model.rotation.y += dx * 0.012;
+      (shape?.group ?? model).rotation.y += dx * 0.012;
     };
     const onUp = () => {
       if (dragX !== null && moved < 6) playJoy();
@@ -642,6 +692,7 @@ export default function Avatar3D({
       pivot.position.y = PIVOT_Y + shown.y;
       pivot.rotation.set(shown.rotX, shown.rotY, shown.rotZ);
       pivot.scale.set(shown.sx, shown.sy, shown.sx);
+      if (shape && !reduceMotion) shape.animate((shapeTime += dt));
       if (morph && (prefersReducedMotion() || !morph.update(dt))) {
         morph.finish();
         morph = null;
@@ -665,6 +716,8 @@ export default function Avatar3D({
       window.removeEventListener("pointercancel", onCancel);
       mixer?.stopAllAction();
       morph?.finish();
+      shape?.dispose();
+      if (formRef) formRef.current = null;
       applyRef.current = () => {};
       if (snapshotRef) snapshotRef.current = null;
       scene.traverse((o) => {
@@ -682,7 +735,7 @@ export default function Avatar3D({
       renderer.dispose();
       canvas.remove();
     };
-  }, [src, snapshotRef, voxelPose]);
+  }, [src, snapshotRef, voxelPose, formRef]);
 
   return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
 }

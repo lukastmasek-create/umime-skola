@@ -502,6 +502,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
               custom={custom}
               onParts={(p) => setParts({ avatar: avatarId, parts: p })}
               snapshotRef={snapshotRef}
+              transformLabels={{ to: c.transform, back: c.transformBack }}
               className="h-[230px] w-[190px] sm:h-[270px] sm:w-[230px]"
               svgSize={150}
             />

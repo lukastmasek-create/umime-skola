@@ -18,6 +18,8 @@ export type CustomText = {
   saved: string;
   dragHint: string;
   noParts: string;
+  transform: string;
+  transformBack: string;
 };
 
 const cs: CustomText = {
@@ -36,6 +38,8 @@ const cs: CustomText = {
   saved: "Uloženo",
   dragHint: "Tažením postavu otočíš, kliknutím se zaraduje.",
   noParts: "Tenhle avatar zatím nejde upravit.",
+  transform: "Proměnit",
+  transformBack: "Zpátky v postavu",
 };
 
 const en: CustomText = {
@@ -54,6 +58,8 @@ const en: CustomText = {
   saved: "Saved",
   dragHint: "Drag to turn the character, click to make it happy.",
   noParts: "This avatar can't be customised yet.",
+  transform: "Transform",
+  transformBack: "Change back",
 };
 
 const de: CustomText = {
@@ -72,6 +78,8 @@ const de: CustomText = {
   saved: "Gespeichert",
   dragHint: "Ziehen dreht die Figur, Klicken macht sie froh.",
   noParts: "Dieser Avatar lässt sich noch nicht anpassen.",
+  transform: "Verwandeln",
+  transformBack: "Zurückverwandeln",
 };
 
 const ru: CustomText = {
@@ -90,6 +98,8 @@ const ru: CustomText = {
   saved: "Сохранено",
   dragHint: "Потяни, чтобы повернуть, клик — персонаж обрадуется.",
   noParts: "Этого аватара пока нельзя изменить.",
+  transform: "Превратить",
+  transformBack: "Вернуть облик",
 };
 
 const texts: Record<Locale, CustomText> = {
@@ -110,6 +120,8 @@ const texts: Record<Locale, CustomText> = {
     saved: "Збережено",
     dragHint: "Перетягни, щоб повернути персонажа, клік — і він зрадіє.",
     noParts: "Цей аватар поки що не можна змінити.",
+    transform: "Перетворити",
+    transformBack: "Повернути вигляд",
   },
   ja: {
     tab: "外見",
@@ -127,6 +139,8 @@ const texts: Record<Locale, CustomText> = {
     saved: "保存しました",
     dragHint: "ドラッグするとキャラクターが回ります。クリックすると喜びます。",
     noParts: "このアバターはまだ変更できません。",
+    transform: "へんしん",
+    transformBack: "もとにもどる",
   },
   es: {
     tab: "Aspecto",
@@ -144,6 +158,8 @@ const texts: Record<Locale, CustomText> = {
     saved: "Guardado",
     dragHint: "Arrastra para girar al personaje; haz clic y se alegrará.",
     noParts: "Este avatar todavía no se puede personalizar.",
+    transform: "Transformar",
+    transformBack: "Volver a la forma",
   },
   fr: {
     tab: "Apparence",
@@ -161,6 +177,8 @@ const texts: Record<Locale, CustomText> = {
     saved: "Enregistré",
     dragHint: "Fais glisser pour tourner le personnage, clique pour le rendre heureux.",
     noParts: "Cet avatar ne peut pas encore être personnalisé.",
+    transform: "Transformer",
+    transformBack: "Reprendre sa forme",
   },
 };
 
