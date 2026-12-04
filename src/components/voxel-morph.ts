@@ -3,13 +3,28 @@ import * as THREE from "three";
 type Cell = { position: THREE.Vector3; color: THREE.Color };
 export type VoxelPose = { cells: Cell[]; center: THREE.Vector3; size: number };
 export type VoxelMorph = { update: (delta: number) => boolean; finish: () => void; mesh: THREE.InstancedMesh };
+/** Renderer, scéna a kamera, ve kterých se proměna kreslí (pro předkompilaci shaderů). */
+export type MorphStage = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.Camera };
+export type VoxelMorphOptions = {
+  /**
+   * Když je zadané, proměna ve svém druhém snímku (během rozletu) předkompiluje shadery nového modelu
+   * ve stavu, v jakém se objeví, takže dopad nového tvaru necukne. Bez něj se nic nekompiluje.
+   */
+  stage?: MorphStage | null;
+};
 
 const MAX_CELLS = 1600;
 // Jemnost mřížky: postava se rozpadne na kostičky o velikosti 1/GRID své výšky.
 export const GRID = 34;
 const DURATION = 1.75;
+// Nejdelší krok animace za snímek: zaseknutý snímek animaci zpomalí, ale nepřeskočí její kus.
+const MAX_STEP = 1 / 20;
 const ENERGY = new THREE.Color("#7fe3ff");
 const SPARKS = 240;
+// Kolik volných sad (kostky + efekty) si jedna scéna drží pro další proměny.
+const POOL_KEEP = 6;
+// Kdy se objeví nový model (podíl délky proměny) a kdy kostky zmizí úplně.
+const REVEAL = .88;
 
 let glowCache: THREE.CanvasTexture | null = null;
 /** Měkká kulatá skvrna světla pro záře a jiskry (sdílená, nikdy se neuvolňuje). */
@@ -32,102 +47,191 @@ export function glowTexture(): THREE.Texture {
   return glowCache;
 }
 
-function colorOf(material: THREE.Material) {
-  const paint = material as THREE.MeshStandardMaterial;
-  return paint.color?.clone() ?? new THREE.Color("#b5c8e3");
+/** Spustí úlohu, až má prohlížeč volnou chvíli (nebo nejpozději po `timeout` ms). Vrací zrušení. */
+export function whenIdle(task: () => void, timeout = 1200): () => void {
+  if (typeof window === "undefined") return () => {};
+  // Safari requestIdleCallback nemá: tam stačí krátké odložení.
+  const idle = window as unknown as {
+    requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+    cancelIdleCallback?: (id: number) => void;
+  };
+  if (typeof idle.requestIdleCallback === "function") {
+    const id = idle.requestIdleCallback(() => task(), { timeout });
+    return () => idle.cancelIdleCallback?.(id);
+  }
+  const id = window.setTimeout(task, 160);
+  return () => window.clearTimeout(id);
 }
 
-function texturePixels(map: THREE.Texture) {
-  const source = map.image as CanvasImageSource & { width?: number; height?: number };
-  if (!source?.width || !source.height) return null;
-  try {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 64;
-    const context = canvas.getContext("2d", { willReadFrequently: true });
-    if (!context) return null;
-    context.drawImage(source, 0, 0, 64, 64);
-    return context.getImageData(0, 0, 64, 64).data;
-  } catch {
-    return null;
+// ---------- Snímání tvaru ----------
+// Barvy textur a vzorky trojúhelníků se počítají jen jednou na texturu/geometrii; další snímek
+// stejného modelu jen přepočítá polohy (bez plátna, getImageData a nových vektorů pro každý bod).
+
+const TEX = 64;
+let sampler: CanvasRenderingContext2D | null | undefined;
+const pixelCache = new WeakMap<THREE.Texture, { version: number; data: Uint8ClampedArray | null }>();
+
+function texturePixels(map: THREE.Texture): Uint8ClampedArray | null {
+  const cached = pixelCache.get(map);
+  if (cached && cached.version === map.version) return cached.data;
+  let data: Uint8ClampedArray | null = null;
+  const source = map.image as (CanvasImageSource & { width?: number; height?: number }) | null | undefined;
+  if (source?.width && source.height) {
+    try {
+      if (sampler === undefined) {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = TEX;
+        sampler = canvas.getContext("2d", { willReadFrequently: true });
+      }
+      if (sampler) {
+        sampler.clearRect(0, 0, TEX, TEX);
+        sampler.drawImage(source, 0, 0, TEX, TEX);
+        data = sampler.getImageData(0, 0, TEX, TEX).data;
+      }
+    } catch {
+      data = null;
+    }
   }
+  pixelCache.set(map, { version: map.version, data });
+  return data;
 }
+
+/** Těžiště vybraných trojúhelníků (v souřadnicích geometrie) a barva textury v nich (lineární RGB). */
+type Samples = { points: Float32Array; tints: Float32Array | null };
+const sampleCache = new WeakMap<THREE.BufferGeometry, Map<string, Samples>>();
+const uvScratch = new THREE.Vector2();
+const tintScratch = new THREE.Color();
+
+function samplesOf(geometry: THREE.BufferGeometry, start: number, end: number, texture: THREE.Texture | null): Samples | null {
+  const positions = geometry.getAttribute("position") as THREE.BufferAttribute | undefined;
+  if (!positions) return null;
+  const textureData = texture ? texturePixels(texture) : null;
+  const uvs = geometry.getAttribute("uv") as THREE.BufferAttribute | undefined;
+  const tinted = !!(texture && textureData && uvs);
+  const key = `${start}:${end}:${positions.version}:${tinted && texture ? `${texture.id}@${texture.version}` : "-"}`;
+  let perGeometry = sampleCache.get(geometry);
+  const cached = perGeometry?.get(key);
+  if (cached) return cached;
+
+  const indices = geometry.index;
+  const count = end - start;
+  const stride = Math.max(3, Math.floor(count / 9000) * 3);
+  const total = Math.max(0, Math.floor((count - 2 + stride - 1) / stride));
+  const points = new Float32Array(total * 3);
+  const tints = tinted ? new Float32Array(total * 3) : null;
+  let n = 0;
+  for (let i = start; i + 2 < end; i += stride) {
+    const a = indices ? indices.getX(i) : i;
+    const b = indices ? indices.getX(i + 1) : i + 1;
+    const c = indices ? indices.getX(i + 2) : i + 2;
+    points[n * 3] = (positions.getX(a) + positions.getX(b) + positions.getX(c)) / 3;
+    points[n * 3 + 1] = (positions.getY(a) + positions.getY(b) + positions.getY(c)) / 3;
+    points[n * 3 + 2] = (positions.getZ(a) + positions.getZ(b) + positions.getZ(c)) / 3;
+    if (tints && texture && textureData && uvs) {
+      uvScratch.set(uvs.getX(a), uvs.getY(a));
+      texture.transformUv(uvScratch);
+      const u = Math.min(TEX - 1, Math.max(0, Math.floor(uvScratch.x * TEX)));
+      const v = Math.min(TEX - 1, Math.max(0, Math.floor(uvScratch.y * TEX)));
+      const p = (v * TEX + u) * 4;
+      tintScratch.setRGB(textureData[p] / 255, textureData[p + 1] / 255, textureData[p + 2] / 255, THREE.SRGBColorSpace);
+      tints[n * 3] = tintScratch.r;
+      tints[n * 3 + 1] = tintScratch.g;
+      tints[n * 3 + 2] = tintScratch.b;
+    }
+    n++;
+  }
+  const samples: Samples = { points: n * 3 === points.length ? points : points.slice(0, n * 3), tints: tints && (n * 3 === tints.length ? tints : tints.slice(0, n * 3)) };
+  if (!perGeometry) sampleCache.set(geometry, (perGeometry = new Map()));
+  perGeometry.set(key, samples);
+  return samples;
+}
+
+const FALLBACK_PAINT = new THREE.Color("#b5c8e3");
+const inverseScratch = new THREE.Matrix4();
+const boundsScratch = new THREE.Box3();
+const boxScratch = new THREE.Box3();
+const scaleScratch = new THREE.Vector3();
+const sizeScratch = new THREE.Vector3();
+const occupied = new Map<number, number>();
+const cellXYZ: number[] = [];
+const cellRGB: number[] = [];
 
 /** Sample colored surface cells in the parent coordinate system. */
 export function captureVoxelPose(model: THREE.Object3D, parent: THREE.Object3D): VoxelPose | null {
-  parent.updateWorldMatrix(true, true);
-  const inverse = parent.matrixWorld.clone().invert();
-  const bounds = new THREE.Box3();
+  model.updateWorldMatrix(true, true);
+  parent.updateWorldMatrix(true, false);
+  inverseScratch.copy(parent.matrixWorld).invert();
+  const bounds = boundsScratch.makeEmpty();
   const parts: { mesh: THREE.Mesh; matrix: THREE.Matrix4 }[] = [];
   model.traverseVisible((part) => {
     const mesh = part as THREE.Mesh;
-    if (!mesh.isMesh || mesh.getWorldScale(new THREE.Vector3()).lengthSq() < 1e-5) return;
+    if (!mesh.isMesh || scaleScratch.setFromMatrixScale(mesh.matrixWorld).lengthSq() < 1e-5) return;
     if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
     if (!mesh.geometry.boundingBox) return;
-    const matrix = inverse.clone().multiply(mesh.matrixWorld);
-    bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(matrix));
+    const matrix = new THREE.Matrix4().multiplyMatrices(inverseScratch, mesh.matrixWorld);
+    bounds.union(boxScratch.copy(mesh.geometry.boundingBox).applyMatrix4(matrix));
     parts.push({ mesh, matrix });
   });
-  const dimensions = bounds.getSize(new THREE.Vector3());
+  const dimensions = bounds.getSize(sizeScratch);
   const size = Math.max(dimensions.x, dimensions.y, dimensions.z);
   if (!parts.length || !(size > 0)) return null;
 
   const cellSize = size / GRID;
-  const pixels = new Map<THREE.Texture, Uint8ClampedArray | null>();
-  const occupied = new Map<string, Cell>();
-  const local = new THREE.Vector3(), point = new THREE.Vector3(), uv = new THREE.Vector2();
+  const inv = 1 / cellSize;
+  occupied.clear();
+  cellXYZ.length = 0;
+  cellRGB.length = 0;
   for (const { mesh, matrix } of parts) {
-    const geom = mesh.geometry;
-    const positions = geom.getAttribute("position");
-    const uvAttribute = geom.getAttribute("uv");
+    const geometry = mesh.geometry;
+    const positions = geometry.getAttribute("position");
     if (!positions) continue;
-    const indices = geom.index;
-    const count = indices ? indices.count : positions.count;
-    const materials = [mesh.material].flat();
-    const groups = geom.groups.length ? geom.groups : [{ start: 0, count, materialIndex: 0 }];
+    const count = geometry.index ? geometry.index.count : positions.count;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    const groups = geometry.groups.length ? geometry.groups : [{ start: 0, count, materialIndex: 0 }];
+    const e = matrix.elements;
     for (const group of groups) {
-      const material = materials[group.materialIndex ?? 0];
+      const material = materials[group.materialIndex ?? 0] as THREE.MeshStandardMaterial | undefined;
       if (!material || material.opacity < .1) continue;
-      const paint = colorOf(material);
-      const texture = (material as THREE.MeshStandardMaterial).map;
-      if (texture && !pixels.has(texture)) pixels.set(texture, texturePixels(texture));
-      const textureData = texture && pixels.get(texture);
-      const stride = Math.max(3, Math.floor(group.count / 9000) * 3);
-      for (let i = group.start; i + 2 < group.start + group.count; i += stride) {
-        const a = indices ? indices.getX(i) : i;
-        const b = indices ? indices.getX(i + 1) : i + 1;
-        const c = indices ? indices.getX(i + 2) : i + 2;
-        point.fromBufferAttribute(positions, a)
-          .add(local.fromBufferAttribute(positions, b))
-          .add(local.fromBufferAttribute(positions, c))
-          .multiplyScalar(1 / 3)
-          .applyMatrix4(matrix);
-        const x = Math.round(point.x / cellSize);
-        const y = Math.round(point.y / cellSize);
-        const z = Math.round(point.z / cellSize);
-        const key = `${x}/${y}/${z}`;
+      const paint = material.color ?? FALLBACK_PAINT;
+      const samples = samplesOf(geometry, group.start, Math.min(count, group.start + group.count), material.map ?? null);
+      if (!samples) continue;
+      const { points, tints } = samples;
+      for (let s = 0; s < points.length; s += 3) {
+        const x = points[s], y = points[s + 1], z = points[s + 2];
+        const qx = Math.round((e[0] * x + e[4] * y + e[8] * z + e[12]) * inv);
+        const qy = Math.round((e[1] * x + e[5] * y + e[9] * z + e[13]) * inv);
+        const qz = Math.round((e[2] * x + e[6] * y + e[10] * z + e[14]) * inv);
+        const key = ((qx + 2048) * 4096 + (qy + 2048)) * 4096 + (qz + 2048);
         if (occupied.has(key)) continue;
-        const color = paint.clone();
-        if (texture && textureData && uvAttribute) {
-          uv.set(uvAttribute.getX(a), uvAttribute.getY(a));
-          texture.transformUv(uv);
-          const u = Math.min(63, Math.max(0, Math.floor(uv.x * 64)));
-          const v = Math.min(63, Math.max(0, Math.floor(uv.y * 64)));
-          const start = (v * 64 + u) * 4;
-          color.multiply(new THREE.Color().setRGB(
-            textureData[start] / 255, textureData[start + 1] / 255, textureData[start + 2] / 255, THREE.SRGBColorSpace,
-          ));
-        }
-        occupied.set(key, { position: new THREE.Vector3(x, y, z).multiplyScalar(cellSize), color });
+        occupied.set(key, cellXYZ.length);
+        cellXYZ.push(qx, qy, qz);
+        if (tints) cellRGB.push(paint.r * tints[s], paint.g * tints[s + 1], paint.b * tints[s + 2]);
+        else cellRGB.push(paint.r, paint.g, paint.b);
       }
     }
   }
 
+  const total = cellXYZ.length / 3;
+  if (!total) return null;
   const center = bounds.getCenter(new THREE.Vector3());
-  const rank = (v: THREE.Vector3) => v.y * 3 / cellSize + Math.atan2(v.z - center.z, v.x - center.x);
-  const ordered = [...occupied.values()].sort((a, b) => rank(a.position) - rank(b.position));
-  if (!ordered.length) return null;
-  const skip = Math.max(1, ordered.length / MAX_CELLS);
-  const cells = Array.from({ length: Math.min(MAX_CELLS, ordered.length) }, (_, i) => ordered[Math.floor(i * skip)]);
+  // Pořadí odspodu nahoru a dokola kolem osy (snímací kruh tak uvolňuje kostky postupně).
+  const rank = new Float64Array(total);
+  const order = new Uint32Array(total);
+  for (let i = 0; i < total; i++) {
+    order[i] = i;
+    rank[i] = cellXYZ[i * 3 + 1] * 3 + Math.atan2(cellXYZ[i * 3 + 2] * cellSize - center.z, cellXYZ[i * 3] * cellSize - center.x);
+  }
+  order.sort((a, b) => rank[a] - rank[b]);
+  const skip = Math.max(1, total / MAX_CELLS);
+  const picked = Math.min(MAX_CELLS, total);
+  const cells: Cell[] = new Array(picked);
+  for (let i = 0; i < picked; i++) {
+    const k = order[Math.floor(i * skip)];
+    cells[i] = {
+      position: new THREE.Vector3(cellXYZ[k * 3] * cellSize, cellXYZ[k * 3 + 1] * cellSize, cellXYZ[k * 3 + 2] * cellSize),
+      color: new THREE.Color(cellRGB[k * 3], cellRGB[k * 3 + 1], cellRGB[k * 3 + 2]),
+    };
+  }
   return { cells, center, size };
 }
 
@@ -142,6 +246,11 @@ function boundsOf(pose: VoxelPose, center: THREE.Vector3): Bounds {
   return { minY, maxY: Math.max(maxY, minY + 1e-4), radius };
 }
 
+// ---------- Zásoba kostek a efektů ----------
+// Kostky, jiskry, kruhy i záblesk se pro každou scénu vytvoří jednou a pak se jen znovu používají.
+// Materiály se mezi proměnami neuvolňují, takže jejich shadery zůstanou zkompilované a další proměna
+// nic nepřekládá (dřívější uvolnění po každé proměně smazalo program a příští proměna ho stavěla znovu).
+
 /** Materiál kostek, které při letu svítí vlastní barvou (atribut instanceGlow, 0 = bez záře). */
 function glowingMaterial() {
   const material = new THREE.MeshStandardMaterial({ roughness: .55, metalness: .1 });
@@ -151,219 +260,494 @@ function glowingMaterial() {
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvGlow = instanceGlow;");
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", "#include <common>\nvarying float vGlow;")
-      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vGlow * 1.6;");
+      // Záře roste s barvou kostky, ale světlé barvy se nepřepálí do bílé.
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * (vGlow * 1.35 / (1.0 + 0.35 * dot(diffuseColor.rgb, vec3(0.333))));");
   };
-  material.customProgramCacheKey = () => "voxel-morph-glow";
+  material.customProgramCacheKey = () => "voxel-morph-glow-v2";
   return material;
 }
 
-/**
- * Proměna z kostek: snímací kruh projede starým tvarem a uvolní kostky, ty se rozletí ve víru kolem osy,
- * svítí a převrací se, pak se odspodu skládají do nového tvaru za druhým kruhem. Na konci se nový model
- * objeví v záblesku s rázovou vlnou po zemi. Všechny efekty jsou potomci `mesh`, takže se skryjí s ním.
- */
-export function startVoxelMorph(parent: THREE.Object3D, model: THREE.Object3D, next: VoxelPose, previous?: VoxelPose | null): VoxelMorph {
+// Údaje o každé kostce v jednom poli: start, cíl, barvy, časy a dráha letu.
+const SX = 0, SY = 1, SZ = 2, TX = 3, TY = 4, TZ = 5, R0 = 6, G0 = 7, B0 = 8, R1 = 9, G1 = 10, B1 = 11;
+const J = 12, TS = 13, TE = 14, A0 = 15, TURN = 16, RAD0 = 17, RAD1 = 18, RMAX = 19, ARC = 20, SPIN = 21, FLAGS = 22;
+const STRIDE = 23;
+const HAS_ORIGINAL = 1, SPARK_RELEASE = 2, SPARK_LAND = 4;
+// Jiskra: poloha, rychlost, barva, stáří, délka života.
+const PX = 0, PY = 1, PZ = 2, VX = 3, VY = 4, VZ = 5, CR = 6, CG = 7, CB = 8, AGE = 9, LIFE = 10;
+const SPARK_STRIDE = 11;
+
+type Rig = {
+  mesh: THREE.InstancedMesh;
+  geometry: THREE.BoxGeometry;
+  glow: THREE.InstancedBufferAttribute;
+  colors: THREE.InstancedBufferAttribute;
+  data: Float32Array;
+  sparkGeometry: THREE.BufferGeometry;
+  sparkMaterial: THREE.PointsMaterial;
+  sparkPoints: THREE.Points;
+  sparkState: Float32Array;
+  rings: THREE.Mesh[];
+  ringMaterials: THREE.MeshBasicMaterial[];
+  flash: THREE.Sprite;
+  flashMaterial: THREE.SpriteMaterial;
+};
+type Pool = { material: THREE.MeshStandardMaterial; ringGeometry: THREE.RingGeometry; free: Rig[]; disposed: boolean };
+const pools = new WeakMap<THREE.Object3D, Pool>();
+
+function rootOf(object: THREE.Object3D) {
+  let root = object;
+  while (root.parent) root = root.parent;
+  return root;
+}
+
+function poolFor(parent: THREE.Object3D): Pool {
+  const root = rootOf(parent);
+  let pool = pools.get(root);
+  if (!pool) {
+    const ringGeometry = new THREE.RingGeometry(.9, 1, 64);
+    ringGeometry.rotateX(-Math.PI / 2);
+    pool = { material: glowingMaterial(), ringGeometry, free: [], disposed: false };
+    pools.set(root, pool);
+  }
+  return pool;
+}
+
+function createRig(pool: Pool): Rig {
   const geometry = new THREE.BoxGeometry(1, 1, 1);
-  const material = glowingMaterial();
-  const amount = Math.max(next.cells.length, previous?.cells.length ?? 0);
-  const glow = new THREE.InstancedBufferAttribute(new Float32Array(amount), 1);
+  const glow = new THREE.InstancedBufferAttribute(new Float32Array(MAX_CELLS), 1);
   glow.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute("instanceGlow", glow);
-  const mesh = new THREE.InstancedMesh(geometry, material, amount);
+  const mesh = new THREE.InstancedMesh(geometry, pool.material, MAX_CELLS);
   mesh.name = "Voxel transition";
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  // Barva instancí existuje od začátku, aby se varianta shaderu neměnila při prvním setColorAt.
+  const colors = new THREE.InstancedBufferAttribute(new Float32Array(MAX_CELLS * 3), 3);
+  colors.setUsage(THREE.DynamicDrawUsage);
+  mesh.instanceColor = colors;
   mesh.frustumCulled = false;
   mesh.castShadow = true;
-  parent.add(mesh);
-
-  const span = next.size;
-  const axis = next.center.clone();
-  const from = previous?.cells.length ? boundsOf(previous, axis) : { minY: next.center.y - span * .3, maxY: next.center.y + span * .5, radius: span * .45 };
-  const to = boundsOf(next, axis);
-  const hash = (i: number, k: number) => {
-    const h = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
-    return h - Math.floor(h);
-  };
-
-  const fragments = Array.from({ length: amount }, (_, i) => {
-    const target = next.cells[Math.floor(i * next.cells.length / amount)];
-    const original = previous?.cells[Math.floor(i * previous.cells.length / amount)];
-    const j = hash(i, 1);
-    const angle = i * 2.399963;
-    const radius = span * (.19 + hash(i, 2) * .26);
-    const start = original?.position.clone() ?? axis.clone().add(new THREE.Vector3(
-      Math.cos(angle) * radius, (hash(i, 3) - .3) * span * .86, Math.sin(angle) * radius,
-    ));
-    const h0 = Math.min(1, Math.max(0, (start.y - from.minY) / (from.maxY - from.minY)));
-    const h1 = (target.position.y - to.minY) / (to.maxY - to.minY);
-    const a0 = Math.atan2(start.z - axis.z, start.x - axis.x);
-    const a1 = Math.atan2(target.position.z - axis.z, target.position.x - axis.x);
-    const turn = ((a1 - a0) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) + Math.PI * 2 * (j > .55 ? 1 : 0) + Math.PI;
-    return {
-      target, original, start, j,
-      ts: .02 + h0 * .2 + j * .05,
-      te: .5 + h1 * .3 + j * .05,
-      a0, turn,
-      r0: Math.hypot(start.x - axis.x, start.z - axis.z),
-      r1: Math.hypot(target.position.x - axis.x, target.position.z - axis.z),
-      rm: span * (.38 + j * .22),
-      arc: span * (.12 + j * .2),
-      spin: (2 + j * 3) * (i % 2 ? 1 : -1),
-    };
-  });
 
   // Jiskry: zásoba bodů, které se sčítají se scénou a mizí ztmavnutím.
-  const sparkPositions = new Float32Array(SPARKS * 3);
-  const sparkColors = new Float32Array(SPARKS * 3);
   const sparkGeometry = new THREE.BufferGeometry();
-  sparkGeometry.setAttribute("position", new THREE.BufferAttribute(sparkPositions, 3).setUsage(THREE.DynamicDrawUsage));
-  sparkGeometry.setAttribute("color", new THREE.BufferAttribute(sparkColors, 3).setUsage(THREE.DynamicDrawUsage));
+  sparkGeometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(SPARKS * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  sparkGeometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(SPARKS * 3), 3).setUsage(THREE.DynamicDrawUsage));
   const sparkMaterial = new THREE.PointsMaterial({
-    size: span / GRID * 3.2, map: glowTexture(), vertexColors: true, transparent: true,
+    size: .1, map: glowTexture(), vertexColors: true, transparent: true,
     blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
   });
   const sparkPoints = new THREE.Points(sparkGeometry, sparkMaterial);
   sparkPoints.frustumCulled = false;
   sparkPoints.renderOrder = 5;
   mesh.add(sparkPoints);
-  type Spark = { p: THREE.Vector3; v: THREE.Vector3; c: THREE.Color; age: number; life: number };
-  const sparks: Spark[] = [];
-  const emit = (at: THREE.Vector3, c: THREE.Color, speed: number) => {
-    if (sparks.length >= SPARKS) return;
-    const v = new THREE.Vector3(Math.random() - .5, Math.random() * .8 + .1, Math.random() - .5).normalize().multiplyScalar(speed * (.4 + Math.random() * .8));
-    sparks.push({ p: at.clone(), v, c: c.clone().lerp(ENERGY, .4), age: 0, life: .35 + Math.random() * .45 });
-  };
 
   // Kruhy: snímací (projede starým tvarem), stavěcí (jede nahoru s novým) a rázová vlna po zemi.
-  const ringGeometry = new THREE.RingGeometry(.9, 1, 64);
-  ringGeometry.rotateX(-Math.PI / 2);
-  const ringMaterial = () => new THREE.MeshBasicMaterial({
-    color: ENERGY, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
-  });
-  const scan = new THREE.Mesh(ringGeometry, ringMaterial());
-  const build = new THREE.Mesh(ringGeometry, ringMaterial());
-  const shock = new THREE.Mesh(ringGeometry, ringMaterial());
-  for (const ring of [scan, build, shock]) {
-    ring.position.set(axis.x, 0, axis.z);
+  const ringMaterials = [0, 1, 2].map(() => new THREE.MeshBasicMaterial({
+    color: ENERGY, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false,
+    side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false,
+  }));
+  const rings = ringMaterials.map((material) => {
+    const ring = new THREE.Mesh(pool.ringGeometry, material);
     ring.renderOrder = 4;
-    ring.visible = false;
+    ring.frustumCulled = false;
     mesh.add(ring);
-  }
+    return ring;
+  });
   const flashMaterial = new THREE.SpriteMaterial({ map: glowTexture(), color: ENERGY, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   const flash = new THREE.Sprite(flashMaterial);
-  flash.position.copy(axis);
   flash.renderOrder = 6;
-  flash.visible = false;
+  flash.frustumCulled = false;
   mesh.add(flash);
 
-  const cube = new THREE.Object3D();
-  const color = new THREE.Color();
-  const point = new THREE.Vector3();
+  return {
+    mesh, geometry, glow, colors, data: new Float32Array(MAX_CELLS * STRIDE),
+    sparkGeometry, sparkMaterial, sparkPoints, sparkState: new Float32Array(SPARKS * SPARK_STRIDE),
+    rings, ringMaterials, flash, flashMaterial,
+  };
+}
+
+function disposeRig(rig: Rig) {
+  rig.mesh.removeFromParent();
+  rig.mesh.dispose();
+  rig.geometry.dispose();
+  rig.sparkGeometry.dispose();
+  rig.sparkMaterial.dispose();
+  for (const material of rig.ringMaterials) material.dispose();
+  rig.flashMaterial.dispose();
+}
+
+function acquire(pool: Pool): Rig {
+  const rig = pool.free.pop() ?? createRig(pool);
+  rig.mesh.visible = true;
+  rig.mesh.position.set(0, 0, 0);
+  rig.mesh.rotation.set(0, 0, 0);
+  rig.mesh.scale.set(1, 1, 1);
+  return rig;
+}
+
+function release(pool: Pool, rig: Rig) {
+  rig.mesh.removeFromParent();
+  if (pool.disposed || pool.free.length >= POOL_KEEP) disposeRig(rig);
+  else pool.free.push(rig);
+}
+
+/** Jedna neviditelná kostka a všechny efekty připravené k vykreslení (pro zahřátí shaderů). */
+function primeRig(rig: Rig) {
+  const { mesh } = rig;
+  mesh.count = 1;
+  const matrix = mesh.instanceMatrix.array as Float32Array;
+  matrix.fill(0, 0, 16);
+  matrix[15] = 1;
+  (rig.colors.array as Float32Array).fill(0, 0, 3);
+  (rig.glow.array as Float32Array)[0] = 0;
+  markRange(mesh.instanceMatrix, 16);
+  markRange(rig.colors, 3);
+  markRange(rig.glow, 1);
+  const sparkColors = rig.sparkGeometry.getAttribute("color") as THREE.BufferAttribute;
+  (sparkColors.array as Float32Array).fill(0, 0, 3);
+  sparkColors.needsUpdate = true;
+  rig.sparkGeometry.setDrawRange(0, 1);
+  rig.sparkPoints.visible = true;
+  for (const ring of rig.rings) ring.visible = true;
+  for (const material of rig.ringMaterials) material.opacity = 0;
+  rig.flash.visible = true;
+  rig.flashMaterial.opacity = 0;
+}
+
+function markRange(attribute: THREE.BufferAttribute, count: number) {
+  attribute.clearUpdateRanges();
+  attribute.addUpdateRange(0, count);
+  attribute.needsUpdate = true;
+}
+
+/**
+ * Předkompiluje shadery scény pro dva stavy: během letu kostek (`show` skrytý) a po dopadu (`show` viditelný).
+ * `hide` jsou objekty, které při proměně zmizí (starý tvar). Viditelnost se hned vrátí; nic se nevykreslí.
+ */
+function compileStates(stage: MorphStage, show: THREE.Object3D | null, hide: readonly (THREE.Object3D | null | undefined)[]) {
+  const hidden = hide.filter((o): o is THREE.Object3D => !!o && o !== show);
+  const saved = hidden.map((o) => o.visible);
+  const shown = show?.visible ?? false;
+  try {
+    for (const o of hidden) o.visible = false;
+    if (show) show.visible = false;
+    stage.renderer.compile(stage.scene, stage.camera);
+    if (show) {
+      show.visible = true;
+      stage.renderer.compile(stage.scene, stage.camera);
+    }
+  } catch {
+    // Ztracený kontext a podobně: shadery se pak přeloží při prvním vykreslení jako dřív.
+  } finally {
+    if (show) show.visible = shown;
+    hidden.forEach((o, i) => (o.visible = saved[i]));
+  }
+}
+
+/**
+ * Zahřeje proměnu ve scéně: jednou vykreslí scénu s neviditelnou sadou kostek a efektů, takže se přeloží
+ * jejich shadery včetně stínové varianty pro instance. Volat po načtení modelu (pod načítáním).
+ */
+export function prewarmVoxelMorph(stage: MorphStage, parent: THREE.Object3D) {
+  const pool = poolFor(parent);
+  const rig = acquire(pool);
+  primeRig(rig);
+  parent.add(rig.mesh);
+  try {
+    stage.renderer.render(stage.scene, stage.camera);
+  } catch {
+    // bez zahřátí
+  }
+  release(pool, rig);
+}
+
+/**
+ * Předkompiluje skrytý nový tvar `show` (např. připravený v klidu před kliknutím) i se sadou proměny
+ * pro stav, ve kterém se objeví: `hide` (starý tvar nebo postava) skryté. Nic se nevykreslí.
+ */
+export function warmVoxelTarget(stage: MorphStage, parent: THREE.Object3D, show: THREE.Object3D, hide: readonly (THREE.Object3D | null | undefined)[] = []) {
+  const pool = poolFor(parent);
+  const rig = acquire(pool);
+  primeRig(rig);
+  parent.add(rig.mesh);
+  compileStates(stage, show, hide);
+  release(pool, rig);
+}
+
+/** Připraví dopředu `count` sad pro souběžné proměny (např. víc závodníků najednou). */
+export function reserveVoxelMorphs(parent: THREE.Object3D, count: number) {
+  const pool = poolFor(parent);
+  while (pool.free.length < Math.min(count, POOL_KEEP)) pool.free.push(createRig(pool));
+}
+
+/** Uvolní zásobu proměn scény (volat při odpojení scény, před `renderer.dispose()`). */
+export function disposeVoxelMorphPool(root: THREE.Object3D) {
+  const key = rootOf(root);
+  const pool = pools.get(key);
+  if (!pool) return;
+  pools.delete(key);
+  pool.disposed = true;
+  for (const rig of pool.free) disposeRig(rig);
+  pool.free.length = 0;
+  pool.material.dispose();
+  pool.ringGeometry.dispose();
+}
+
+const hash = (i: number, k: number) => {
+  const h = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+  return h - Math.floor(h);
+};
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+const smooth = (x: number) => x * x * (3 - 2 * x);
+const smoother = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
+const easeOut = (x: number) => 1 - (1 - x) ** 3;
+const bump = (p: number, a: number, b: number) => (p > a && p < b ? Math.sin(Math.PI * (p - a) / (b - a)) : 0);
+
+function showRing(ring: THREE.Mesh, material: THREE.MeshBasicMaterial, y: number, radius: number, opacity: number) {
+  ring.visible = opacity > .01;
+  ring.position.y = y;
+  ring.scale.setScalar(Math.max(radius, 1e-4));
+  material.opacity = opacity;
+}
+
+/**
+ * Proměna z kostek: snímací kruh projede starým tvarem a uvolní kostky, ty se rozletí ve víru kolem osy,
+ * svítí a převrací se, pak se odspodu skládají do nového tvaru za druhým kruhem a při dopadu krátce pruží.
+ * Na konci se nový model objeví v záblesku s rázovou vlnou po zemi. Všechny efekty jsou potomci `mesh`,
+ * takže se skryjí s ním. Kostky a efekty pocházejí ze zásoby scény a po `finish` se do ní vrátí.
+ */
+export function startVoxelMorph(
+  parent: THREE.Object3D, model: THREE.Object3D, next: VoxelPose, previous?: VoxelPose | null, options: VoxelMorphOptions = {},
+): VoxelMorph {
+  const pool = poolFor(parent);
+  const rig = acquire(pool);
+  const { mesh, data, glow, colors, sparkState, sparkGeometry, sparkMaterial, sparkPoints, rings, ringMaterials, flash, flashMaterial } = rig;
+  const nextCount = next.cells.length;
+  const prevCount = previous?.cells.length ?? 0;
+  const amount = Math.min(MAX_CELLS, Math.max(nextCount, prevCount));
+  mesh.count = Math.max(1, amount);
+  parent.add(mesh);
+
+  const span = next.size;
+  const axisX = next.center.x, axisZ = next.center.z;
+  const axis = new THREE.Vector3(axisX, next.center.y, axisZ);
+  const to = nextCount ? boundsOf(next, axis) : { minY: 0, maxY: 1, radius: span * .45 };
+  const from = previous && prevCount ? boundsOf(previous, axis) : { minY: next.center.y - span * .3, maxY: next.center.y + span * .5, radius: span * .45 };
   const cell = span / GRID;
+
+  // Výpočet dráhy každé kostky jednou na začátku (bez objektů na kostku).
+  const flashColor = new THREE.Color(0, 0, 0);
+  for (let i = 0; i < amount && nextCount; i++) {
+    const target = next.cells[Math.floor(i * nextCount / amount)];
+    const original = prevCount ? previous!.cells[Math.floor(i * prevCount / amount)] : undefined;
+    const o = i * STRIDE;
+    const j = hash(i, 1);
+    let sx: number, sy: number, sz: number;
+    if (original) {
+      sx = original.position.x; sy = original.position.y; sz = original.position.z;
+    } else {
+      const angle = i * 2.399963;
+      const radius = span * (.19 + hash(i, 2) * .26);
+      sx = axisX + Math.cos(angle) * radius;
+      sy = next.center.y + (hash(i, 3) - .3) * span * .86;
+      sz = axisZ + Math.sin(angle) * radius;
+    }
+    const tp = target.position;
+    const h0 = clamp((sy - from.minY) / (from.maxY - from.minY));
+    const h1 = clamp((tp.y - to.minY) / (to.maxY - to.minY));
+    const a0 = Math.atan2(sz - axisZ, sx - axisX);
+    const a1 = Math.atan2(tp.z - axisZ, tp.x - axisX);
+    const r0 = Math.hypot(sx - axisX, sz - axisZ);
+    const r1 = Math.hypot(tp.x - axisX, tp.z - axisZ);
+    const c0 = original?.color ?? target.color;
+    data[o + SX] = sx; data[o + SY] = sy; data[o + SZ] = sz;
+    data[o + TX] = tp.x; data[o + TY] = tp.y; data[o + TZ] = tp.z;
+    data[o + R0] = c0.r; data[o + G0] = c0.g; data[o + B0] = c0.b;
+    data[o + R1] = target.color.r; data[o + G1] = target.color.g; data[o + B1] = target.color.b;
+    data[o + J] = j;
+    // Uvolnění odspodu za snímacím kruhem, dopad odspodu za stavěcím; vnější kostky o chlup později.
+    const outer = clamp(r0 / Math.max(from.radius, 1e-4));
+    data[o + TS] = .02 + h0 * .2 + j * .04 + outer * .02;
+    data[o + TE] = .52 + h1 * .28 + j * .04;
+    data[o + A0] = a0;
+    data[o + TURN] = ((a1 - a0) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) + Math.PI * 2 * (j > .55 ? 1 : 0) + Math.PI;
+    data[o + RAD0] = r0;
+    data[o + RAD1] = r1;
+    data[o + RMAX] = span * (.38 + j * .22);
+    data[o + ARC] = span * (.12 + j * .2);
+    data[o + SPIN] = (2 + j * 3) * (i % 2 ? 1 : -1);
+    data[o + FLAGS] = (original ? HAS_ORIGINAL : 0) | (hash(i, 7) < .15 ? SPARK_RELEASE : 0) | (hash(i, 8) < .25 ? SPARK_LAND : 0);
+    if (i % 25 === 0) flashColor.add(target.color);
+  }
+  // Záblesk má trochu barvy nového tvaru, aby jen nebělal.
+  const flashLuma = Math.max(1e-4, (flashColor.r + flashColor.g + flashColor.b) / 3);
+  flashColor.multiplyScalar(.75 / flashLuma);
+  flashMaterial.color.copy(ENERGY).lerp(flashColor, .35);
+  sparkMaterial.size = cell * 3.2;
+  flash.position.copy(axis);
+  for (const ring of rings) ring.position.set(axisX, 0, axisZ);
+  const [scan, build, shock] = rings;
+  const [scanMaterial, buildMaterial, shockMaterial] = ringMaterials;
+  shockMaterial.color.copy(ENERGY).lerp(flashColor, .25);
+
+  const matrices = mesh.instanceMatrix.array as Float32Array;
+  const colorArray = colors.array as Float32Array;
+  const glowArray = glow.array as Float32Array;
+  const sparkPositions = sparkGeometry.getAttribute("position") as THREE.BufferAttribute;
+  const sparkColors = sparkGeometry.getAttribute("color") as THREE.BufferAttribute;
+  const sparkPositionArray = sparkPositions.array as Float32Array;
+  const sparkColorArray = sparkColors.array as Float32Array;
+  let sparkCount = 0;
+  const emit = (x: number, y: number, z: number, r: number, g: number, b: number, speed: number) => {
+    if (sparkCount >= SPARKS) return;
+    let vx = Math.random() - .5, vy = Math.random() * .8 + .1, vz = Math.random() - .5;
+    const k = speed * (.4 + Math.random() * .8) / Math.max(1e-4, Math.hypot(vx, vy, vz));
+    vx *= k; vy *= k; vz *= k;
+    const s = sparkCount++ * SPARK_STRIDE;
+    sparkState[s + PX] = x; sparkState[s + PY] = y; sparkState[s + PZ] = z;
+    sparkState[s + VX] = vx; sparkState[s + VY] = vy; sparkState[s + VZ] = vz;
+    // Jiskry se sčítají se scénou: barva míří k energii a je o něco tlumenější, aby se nepřepálily.
+    sparkState[s + CR] = (r + (ENERGY.r - r) * .4) * .8;
+    sparkState[s + CG] = (g + (ENERGY.g - g) * .4) * .8;
+    sparkState[s + CB] = (b + (ENERGY.b - b) * .4) * .8;
+    sparkState[s + AGE] = 0;
+    sparkState[s + LIFE] = .35 + Math.random() * .45;
+  };
+
   let elapsed = 0;
   let last = 0;
+  let frames = 0;
   let active = true;
   let shocked = false;
-  const clamp = (x: number) => Math.min(1, Math.max(0, x));
-  const ease = (x: number) => x * x * (3 - 2 * x);
-  const bump = (p: number, a: number, b: number) => (p > a && p < b ? Math.sin(Math.PI * (p - a) / (b - a)) : 0);
 
   function paint(progress: number, dt: number) {
-    model.visible = progress >= .88;
-    const scanY = from.minY + (from.maxY - from.minY) * clamp(progress / .24);
-    const vanish = 1 - ease(clamp((progress - .88) / .12));
-    fragments.forEach((f, i) => {
-      const { target, original, start, j, ts, te } = f;
+    model.visible = progress >= REVEAL;
+    const scanY = from.minY + (from.maxY - from.minY) * smooth(clamp(progress / .24));
+    const vanish = 1 - smooth(clamp((progress - REVEAL) / (1 - REVEAL)));
+    const emitting = dt > 0;
+    for (let i = 0; i < amount; i++) {
+      const o = i * STRIDE;
+      const ts = data[o + TS], te = data[o + TE], j = data[o + J], flags = data[o + FLAGS];
+      const hasOriginal = (flags & HAS_ORIGINAL) !== 0;
       const u = clamp((progress - ts) / (te - ts));
-      const e = ease(u);
+      const e = smoother(u);
       const air = Math.sin(Math.PI * u);
-      let shine = 0;
+      let px: number, py: number, pz: number, tumble = 0, shine: number;
       if (u <= 0) {
-        cube.position.copy(start);
-        cube.rotation.set(0, 0, 0);
-        if (original) shine = clamp(1 - Math.abs(start.y - scanY) / (span * .07)) * .9;
+        px = data[o + SX]; py = data[o + SY]; pz = data[o + SZ];
+        // Kostky těsně pod snímacím kruhem se rozsvítí, než je kruh uvolní.
+        shine = hasOriginal ? clamp(1 - Math.abs(py - scanY) / (span * .07)) * .9 : 0;
       } else if (u >= 1) {
-        cube.position.copy(target.position);
-        cube.rotation.set(0, 0, 0);
-        shine = clamp(1 - (progress - te) / .08);
+        px = data[o + TX]; py = data[o + TY]; pz = data[o + TZ];
+        shine = clamp(1 - (progress - te) / .1);
       } else {
-        const angle = f.a0 + f.turn * e;
-        const base = f.r0 + (f.r1 - f.r0) * e;
-        const r = base + (f.rm - base) * air;
-        cube.position.set(axis.x + Math.cos(angle) * r, start.y + (target.position.y - start.y) * e + air * f.arc, axis.z + Math.sin(angle) * r);
-        const tumble = air * f.spin;
-        cube.rotation.set(tumble * .9, tumble * 1.3, tumble * .5);
+        const angle = data[o + A0] + data[o + TURN] * e;
+        const base = data[o + RAD0] + (data[o + RAD1] - data[o + RAD0]) * e;
+        const r = base + (data[o + RMAX] - base) * air;
+        px = axisX + Math.cos(angle) * r;
+        py = data[o + SY] + (data[o + TY] - data[o + SY]) * e + air * data[o + ARC];
+        pz = axisZ + Math.sin(angle) * r;
+        tumble = air * data[o + SPIN];
         shine = .25 + .75 * air;
       }
-      const born = original ? 1 : ease(clamp((progress - ts) / .08));
-      const pop = progress > te ? 1 + .45 * clamp(1 - (progress - te) / .06) : 1;
-      const scale = cell * (.62 + j * .3) * born * (1 - .35 * air) * pop * vanish;
-      cube.scale.setScalar(Math.max(scale, 1e-5));
-      cube.updateMatrix();
-      mesh.setMatrixAt(i, cube.matrix);
-      color.copy(original?.color ?? target.color).lerp(target.color, e).lerp(ENERGY, .55 * air);
-      mesh.setColorAt(i, color);
-      glow.setX(i, shine);
-      // Jiskry při uvolnění a při dopadu kostky.
-      if (dt > 0) {
-        if (last < ts && progress >= ts && hash(i, 7) < .15) emit(start, color, span * .5);
-        if (last < te && progress >= te && hash(i, 8) < .25) emit(target.position, target.color, span * .6);
-      }
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    glow.needsUpdate = true;
+      const born = hasOriginal ? 1 : smooth(clamp((progress - ts) / .08));
+      // Uvolnění: kostka krátce povyskočí; dopad: krátké pružení (přeskok a usazení).
+      const lift = hasOriginal && u > 0 && u < .18 ? 1 + .18 * Math.sin(Math.PI * u / .18) : 1;
+      const k = (progress - te) / .1;
+      const pop = k > 0 && k < 1 ? 1 + .38 * Math.sin(Math.PI * k) * (1 - k) : 1;
+      const scale = Math.max(1e-5, cell * (.62 + j * .3) * born * (1 - .32 * air) * lift * pop * vanish);
 
-    const showRing = (ring: THREE.Mesh, y: number, radius: number, opacity: number) => {
-      ring.visible = opacity > .01;
-      ring.position.y = y;
-      ring.scale.setScalar(Math.max(radius, 1e-4));
-      (ring.material as THREE.MeshBasicMaterial).opacity = opacity;
-    };
-    showRing(scan, scanY, from.radius * 1.15 + cell * 2, previous ? bump(progress, 0, .26) * .85 : 0);
-    const buildH = clamp((progress - .5) / .3);
-    showRing(build, to.minY + (to.maxY - to.minY) * buildH, to.radius * 1.15 + cell * 2, bump(progress, .48, .87) * .85);
-    const k = clamp((progress - .86) / .14);
-    showRing(shock, to.minY - cell * .4, span * (.3 + k * 1.0), progress > .86 ? (1 - k) * .8 : 0);
+      const m = i * 16;
+      if (tumble === 0) {
+        matrices[m] = scale; matrices[m + 1] = 0; matrices[m + 2] = 0;
+        matrices[m + 4] = 0; matrices[m + 5] = scale; matrices[m + 6] = 0;
+        matrices[m + 8] = 0; matrices[m + 9] = 0; matrices[m + 10] = scale;
+      } else {
+        // Rotace Euler XYZ (tumble * 0.9, 1.3, 0.5) a měřítko přímo do matice instance.
+        const a = Math.cos(tumble * .9), b = Math.sin(tumble * .9);
+        const c = Math.cos(tumble * 1.3), d = Math.sin(tumble * 1.3);
+        const ce = Math.cos(tumble * .5), f = Math.sin(tumble * .5);
+        const ae = a * ce, af = a * f, be = b * ce, bf = b * f;
+        matrices[m] = c * ce * scale; matrices[m + 1] = (af + be * d) * scale; matrices[m + 2] = (bf - ae * d) * scale;
+        matrices[m + 4] = -c * f * scale; matrices[m + 5] = (ae - bf * d) * scale; matrices[m + 6] = (be + af * d) * scale;
+        matrices[m + 8] = d * scale; matrices[m + 9] = -b * c * scale; matrices[m + 10] = a * c * scale;
+      }
+      matrices[m + 3] = 0; matrices[m + 7] = 0; matrices[m + 11] = 0;
+      matrices[m + 12] = px; matrices[m + 13] = py; matrices[m + 14] = pz; matrices[m + 15] = 1;
+
+      // Barva: ze staré do nové, v letu zabarvená energií.
+      const tint = .45 * air;
+      let cr = data[o + R0] + (data[o + R1] - data[o + R0]) * e;
+      let cg = data[o + G0] + (data[o + G1] - data[o + G0]) * e;
+      let cb = data[o + B0] + (data[o + B1] - data[o + B0]) * e;
+      cr += (ENERGY.r - cr) * tint;
+      cg += (ENERGY.g - cg) * tint;
+      cb += (ENERGY.b - cb) * tint;
+      colorArray[i * 3] = cr; colorArray[i * 3 + 1] = cg; colorArray[i * 3 + 2] = cb;
+      glowArray[i] = Math.min(1, shine);
+
+      // Jiskry při uvolnění a při dopadu kostky.
+      if (emitting) {
+        if ((flags & SPARK_RELEASE) && last < ts && progress >= ts) emit(data[o + SX], data[o + SY], data[o + SZ], cr, cg, cb, span * .5);
+        if ((flags & SPARK_LAND) && last < te && progress >= te) emit(data[o + TX], data[o + TY], data[o + TZ], data[o + R1], data[o + G1], data[o + B1], span * .6);
+      }
+    }
+    markRange(mesh.instanceMatrix, amount * 16);
+    markRange(colors, amount * 3);
+    markRange(glow, amount);
+
+    showRing(scan, scanMaterial, scanY, from.radius * 1.15 + cell * 2, prevCount ? bump(progress, 0, .26) * .7 : 0);
+    const buildH = smooth(clamp((progress - .5) / .32));
+    showRing(build, buildMaterial, to.minY + (to.maxY - to.minY) * buildH, to.radius * 1.15 + cell * 2, bump(progress, .48, .87) * .7);
+    const wave = clamp((progress - .86) / .14);
+    showRing(shock, shockMaterial, to.minY - cell * .4, span * (.3 + easeOut(wave) * 1.05), progress > .86 ? (1 - wave) * (1 - wave) * .75 : 0);
     const f = bump(progress, .84, .98);
     flash.visible = f > .01;
-    flashMaterial.opacity = f * .8;
-    flash.scale.setScalar(span * (.4 + 1.2 * clamp((progress - .84) / .14)));
-    if (dt > 0 && !shocked && progress >= .86) {
+    flashMaterial.opacity = f * .55;
+    flash.scale.setScalar(span * (.4 + 1.2 * easeOut(clamp((progress - .84) / .14))));
+    if (emitting && !shocked && progress >= .86) {
       shocked = true;
-      for (let n = 0; n < 40; n++) {
-        const a = (n / 40) * Math.PI * 2;
-        point.set(axis.x + Math.cos(a) * to.radius * .8, to.minY, axis.z + Math.sin(a) * to.radius * .8);
-        emit(point, ENERGY, span * .7);
+      const ringRadius = to.radius * .8;
+      for (let n = 0; n < 36; n++) {
+        const a = (n / 36) * Math.PI * 2;
+        emit(axisX + Math.cos(a) * ringRadius, to.minY, axisZ + Math.sin(a) * ringRadius, ENERGY.r, ENERGY.g, ENERGY.b, span * .7);
       }
     }
 
-    for (let i = sparks.length - 1; i >= 0; i--) {
-      const s = sparks[i];
-      s.age += dt;
-      if (s.age >= s.life) {
-        sparks.splice(i, 1);
+    // Jiskry: pohyb, tlumení a mizení; dohořelé se nahradí poslední živou (bez přerovnání pole).
+    const fall = span * 1.6 * dt;
+    const drag = Math.exp(-2.2 * dt);
+    for (let i = 0; i < sparkCount; i++) {
+      const s = i * SPARK_STRIDE;
+      sparkState[s + AGE] += dt;
+      if (sparkState[s + AGE] >= sparkState[s + LIFE]) {
+        sparkCount--;
+        if (i < sparkCount) sparkState.copyWithin(s, sparkCount * SPARK_STRIDE, (sparkCount + 1) * SPARK_STRIDE);
+        i--;
         continue;
       }
-      s.v.y -= span * 1.6 * dt;
-      s.v.multiplyScalar(Math.exp(-2.2 * dt));
-      s.p.addScaledVector(s.v, dt);
+      sparkState[s + VY] -= fall;
+      sparkState[s + VX] *= drag; sparkState[s + VY] *= drag; sparkState[s + VZ] *= drag;
+      sparkState[s + PX] += sparkState[s + VX] * dt;
+      sparkState[s + PY] += sparkState[s + VY] * dt;
+      sparkState[s + PZ] += sparkState[s + VZ] * dt;
     }
-    for (let i = 0; i < SPARKS; i++) {
-      const s = sparks[i];
-      if (s) {
-        s.p.toArray(sparkPositions, i * 3);
-        const fade = 1 - s.age / s.life;
-        sparkColors[i * 3] = s.c.r * fade;
-        sparkColors[i * 3 + 1] = s.c.g * fade;
-        sparkColors[i * 3 + 2] = s.c.b * fade;
-      } else {
-        sparkColors[i * 3] = sparkColors[i * 3 + 1] = sparkColors[i * 3 + 2] = 0;
-      }
+    for (let i = 0; i < sparkCount; i++) {
+      const s = i * SPARK_STRIDE;
+      const life = 1 - sparkState[s + AGE] / sparkState[s + LIFE];
+      const fade = life * life;
+      sparkPositionArray[i * 3] = sparkState[s + PX];
+      sparkPositionArray[i * 3 + 1] = sparkState[s + PY];
+      sparkPositionArray[i * 3 + 2] = sparkState[s + PZ];
+      sparkColorArray[i * 3] = sparkState[s + CR] * fade;
+      sparkColorArray[i * 3 + 1] = sparkState[s + CG] * fade;
+      sparkColorArray[i * 3 + 2] = sparkState[s + CB] * fade;
     }
-    sparkGeometry.attributes.position.needsUpdate = true;
-    sparkGeometry.attributes.color.needsUpdate = true;
-    sparkGeometry.setDrawRange(0, Math.max(1, sparks.length));
+    sparkPoints.visible = sparkCount > 0;
+    if (sparkCount > 0) {
+      markRange(sparkPositions, sparkCount * 3);
+      markRange(sparkColors, sparkCount * 3);
+    }
+    sparkGeometry.setDrawRange(0, Math.max(1, sparkCount));
     last = progress;
   }
 
@@ -371,15 +755,13 @@ export function startVoxelMorph(parent: THREE.Object3D, model: THREE.Object3D, n
     if (!active) return;
     active = false;
     model.visible = true;
-    mesh.removeFromParent();
-    mesh.dispose();
-    geometry.dispose();
-    material.dispose();
-    sparkGeometry.dispose();
-    sparkMaterial.dispose();
-    ringGeometry.dispose();
-    for (const ring of [scan, build, shock]) (ring.material as THREE.Material).dispose();
-    flashMaterial.dispose();
+    release(pool, rig);
+  }
+
+  if (!nextCount) {
+    // Prázdný cíl: nic k proměně, model se ukáže hned.
+    finish();
+    return { mesh, finish, update: () => false };
   }
 
   paint(0, 0);
@@ -387,7 +769,10 @@ export function startVoxelMorph(parent: THREE.Object3D, model: THREE.Object3D, n
     mesh,
     finish,
     update(delta) {
-      elapsed += delta;
+      if (!active) return false;
+      // Druhý snímek (první už ukázal rozlet ze starých dat): předkompilovat nový model, než se objeví.
+      if (++frames === 2 && options.stage) compileStates(options.stage, model, []);
+      elapsed += Math.min(Math.max(delta, 0), MAX_STEP);
       if (elapsed >= DURATION) finish();
       else paint(elapsed / DURATION, Math.min(delta, .05));
       return active;

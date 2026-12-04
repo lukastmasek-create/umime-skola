@@ -5,7 +5,10 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { AvatarForm, FigureTraits } from "@/lib/voxel-forms";
-import { startVoxelMorph, type VoxelMorph, type VoxelPose } from "./voxel-morph";
+import {
+  disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle,
+  type MorphStage, type VoxelMorph, type VoxelPose,
+} from "./voxel-morph";
 import { createVoxelFigure, createVoxelForm, type VoxelFormObject } from "./voxel-form";
 import type { FormState } from "./Avatar3D";
 
@@ -106,6 +109,37 @@ export default function VoxelAvatar3D({
     let characterPose: VoxelPose | null = null;
     let time = 0;
     let shapeTime = 0;
+    let disposed = false;
+    const stage: MorphStage = { renderer, scene, camera };
+    // Další tvar se v klidu postaví a předkompiluje (skrytý), kliknutí ho jen ukáže a proměna necukne.
+    let prepared: { index: number; form: AvatarForm; shape: VoxelFormObject; warm: boolean } | null = null;
+    let cancelPrepare = () => {};
+    // Opuštěné tvary se uvolní až po proměně a pár klidných snímcích.
+    const retired: VoxelFormObject[] = [];
+    let calm = 0;
+    const prepareNext = () => {
+      cancelPrepare();
+      cancelPrepare = whenIdle(() => {
+        cancelPrepare = () => {};
+        const list = handlers.current.forms;
+        if (disposed || morph || !list.length) return;
+        const index = shape ? shapeIndex + 1 : 0;
+        if (index >= list.length) return;
+        if (prepared && prepared.index === index && prepared.form === list[index]) {
+          if (prepared.warm) return;
+          warmVoxelTarget(stage, pivot, prepared.shape.group, [figure.group, shape?.group]);
+          prepared.warm = true;
+          return;
+        }
+        if (prepared) retired.push(prepared.shape);
+        prepared = null;
+        characterPose ??= figure.capture();
+        const built = createVoxelForm(list[index], characterPose, pivot);
+        built.group.visible = false;
+        prepared = { index, form: list[index], shape: built, warm: false };
+        prepareNext();
+      });
+    };
 
     // Postavička → první tvar → další → … → zpět postavička.
     const toggleForm = (): FormState => {
@@ -116,23 +150,39 @@ export default function VoxelAvatar3D({
         morph.finish();
         morph = null;
       }
+      cancelPrepare();
       if (!shape || shapeIndex + 1 < list.length) {
-        if (!shape) characterPose = figure.capture();
+        const index = shape ? shapeIndex + 1 : 0;
         const leaving = shape;
-        shapeIndex = shape ? shapeIndex + 1 : 0;
-        shape = createVoxelForm(list[shapeIndex], characterPose!, pivot);
+        const start = leaving ? leaving.capture() : figure.capture();
+        if (!leaving) characterPose = start;
+        const ready = prepared && prepared.index === index && prepared.form === list[index] ? prepared : null;
+        if (prepared && !ready) retired.push(prepared.shape);
+        prepared = null;
+        shapeIndex = index;
+        shape = ready?.shape ?? createVoxelForm(list[index], characterPose ?? start, pivot);
+        shape.group.visible = true;
         shapeTime = 0;
         figure.group.visible = false;
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), leaving?.capture() ?? characterPose);
-        leaving?.dispose();
+        if (leaving) {
+          leaving.group.visible = false;
+          retired.push(leaving);
+        }
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), start, { stage: ready?.warm ? null : stage });
+        else prepareNext();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
-      const leavingPose = shape.capture();
-      shape.dispose();
+      const leaving = shape;
+      const leavingPose = leaving.capture();
+      leaving.group.visible = false;
+      retired.push(leaving);
+      if (prepared) retired.push(prepared.shape);
+      prepared = null;
       shape = null;
       shapeIndex = -1;
       figure.group.visible = true;
-      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), leavingPose);
+      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), leavingPose, { stage });
+      else prepareNext();
       return { on: false, back: false };
     };
     if (formRef) formRef.current = toggleForm;
@@ -186,16 +236,22 @@ export default function VoxelAvatar3D({
       if (morph && (still || !morph.update(dt))) {
         morph.finish();
         morph = null;
+        prepareNext();
       }
       renderer.render(scene, camera);
+      if (morph) calm = 0;
+      else if (++calm > 8 && retired.length) retired.shift()!.dispose();
     };
     const visibility = new IntersectionObserver(([entry]) => {
       clock.getDelta();
       renderer.setAnimationLoop(entry.isIntersecting ? tick : null);
     });
     visibility.observe(el);
+    // Shadery kostek proměny se přeloží hned, ne při prvním kliknutí.
+    prewarmVoxelMorph(stage, pivot);
     renderer.render(scene, camera);
     handlers.current.onReady();
+    if (handlers.current.forms.length) prepareNext();
 
     return () => {
       visibility.disconnect();
@@ -205,8 +261,13 @@ export default function VoxelAvatar3D({
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
+      disposed = true;
+      cancelPrepare();
       morph?.finish();
       shape?.dispose();
+      prepared?.shape.dispose();
+      for (const old of retired) old.dispose();
+      disposeVoxelMorphPool(scene);
       figure.dispose();
       if (formRef) formRef.current = null;
       ground.geometry.dispose();

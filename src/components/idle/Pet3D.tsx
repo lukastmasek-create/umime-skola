@@ -12,7 +12,9 @@ import { makeBall, makeFeedingProp, makeHeart, makeStar, setOpacity } from "@/co
 import { IDLE_GESTURES, clamp01, easeOutBack, resetMotion, type Gesture, type Motion } from "@/components/motion-gestures";
 import type { SpeciesId } from "@/lib/idle/pets";
 import { prefersReducedMotion } from "@/lib/motion";
-import { captureVoxelPose, startVoxelMorph, type VoxelMorph, type VoxelPose } from "../voxel-morph";
+import {
+  captureVoxelPose, disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, type MorphStage, type VoxelMorph, type VoxelPose,
+} from "../voxel-morph";
 
 // Velikost podle fáze růstu, stejně jako u 2D mazlíčků.
 const STAGE_SCALE = { 1: 0.78, 2: 0.9, 3: 1 } as const;
@@ -136,6 +138,7 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
     let baseRotY = 0;
     let stageScale: number = STAGE_SCALE[live.current.stage];
     let morph: VoxelMorph | null = null;
+    const morphStage: MorphStage = { renderer, scene, camera };
     const transform = (scaleRatio = 1) => {
       if (!model || prefersReducedMotion()) {
         previousPose.current = null;
@@ -150,7 +153,8 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
         center: prior.center.clone().multiplyScalar(scaleRatio),
         cells: prior.cells.map((cell) => ({ ...cell, position: cell.position.clone().multiplyScalar(scaleRatio) })),
       } : prior;
-      morph = startVoxelMorph(holder, model, next, start);
+      // morphStage: doplněk načtený až během proměny se předkompiluje, než se mazlíček objeví.
+      morph = startVoxelMorph(holder, model, next, start, { stage: morphStage });
       previousPose.current = next;
     };
     let dragging = false;
@@ -342,6 +346,8 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
         apply.current.stage(live.current.stage);
         apply.current.accessory(live.current.accessory);
         holder.scale.setScalar(stageScale);
+        // Shadery mazlíčka i kostek proměny se přeloží teď (model je ještě vidět), ne až při dopadu.
+        if (!prefersReducedMotion()) prewarmVoxelMorph(morphStage, holder);
         transform();
         renderer.render(scene, camera);
         handlers.current.onReady();
@@ -436,6 +442,7 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
       window.removeEventListener("pointercancel", onCancel);
       mixer?.stopAllAction();
       morph?.finish();
+      disposeVoxelMorphPool(scene);
       for (const fx of effects) fx.dispose();
       disposeTree(scene);
       env.dispose();
