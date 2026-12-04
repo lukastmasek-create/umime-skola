@@ -1,7 +1,7 @@
 // Generátor doplňujících otázek ke kurzům (hybridní přístup).
 //
 //   node scripts/generate-course-questions.cjs --write
-//       zapíše prisma/content-extra/<soubor>/topup-9-arena.cjs
+//       zapíše prisma/content-extra/<soubor>/zz-topup-arena.cjs
 //   node scripts/generate-course-questions.cjs
 //       jen spočítá pokrytí, nic nezapisuje
 //   node scripts/generate-course-questions.cjs --list
@@ -9,7 +9,13 @@
 //
 // Otázky se přidávají na konec doplňujících souborů, takže indexy stávajících
 // otázek (a tím jejich id q_<slug>_<index>) zůstávají stejné. Výstupní soubor
-// proto musí v každém adresáři zůstat poslední (viz jméno topup-9-arena.cjs).
+// proto musí v každém adresáři zůstat poslední. Prefix „zz-“ je v repozitáři
+// zavedená konvence pro soubory řazené nakonec (zz-* > topup-9-arena.cjs).
+//
+// Režim doplňování (TOPUP_ONLY): obsah už obsahuje dřívější doplnění
+// (topup-9-arena.cjs a další), proto se negenerují znovu základní otázky
+// enginu – pouze se dopočítá schodek do 30 otázek na obtížnost. Tím zůstávají
+// id stávajících otázek nedotčená a nové otázky dostanou id až za nimi.
 //
 // Každý kurz dostane 20 nových otázek: 4 na každou obtížnost 1–5.
 // Obtížnost odpovídá velikosti čísel a počtu kroků, ne pořadí otázky.
@@ -29,7 +35,10 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..");
 const CONTENT_DIR = path.join(ROOT, "prisma", "content");
 const EXTRA_DIR = path.join(ROOT, "prisma", "content-extra");
-const OUT_NAME = "topup-9-arena.cjs";
+const OUT_NAME = "zz-topup-arena.cjs";
+// Doplňovací režim: obsah už má dřívější doplnění, generuje se jen schodek
+// do cíle 30/obtížnost (základní otázky enginu se negenerují znovu).
+const TOPUP_ONLY = true;
 const PER_LEVEL = 4;
 const LEVELS = [1, 2, 3, 4, 5];
 const TARGET = PER_LEVEL * LEVELS.length;
@@ -1693,6 +1702,27 @@ const CONCEPT_BANKS = {};
 for (const file of fs.readdirSync(path.join(__dirname, "course-facts")).filter((f) => f.endsWith(".cjs") && !f.startsWith("_")).sort()) {
   Object.assign(CONCEPT_BANKS, require(path.join(__dirname, "course-facts", file)));
 }
+// stejná instance compose, kterou používají banky – při doplňování na 30/obtížnost
+// ji přepneme na vyšší cíl, aby z banky šlo vytěžit víc otázek (základ zůstává 20)
+const { compose } = require(path.join(__dirname, "course-facts", "_compose.cjs"));
+
+// resolveBank s dočasně vyšším cílem (jen pro doplňování), poté zase zpět
+function resolveBankDeep(bank) {
+  const prev = compose.targetOverride;
+  compose.targetOverride = 170;
+  let deep;
+  try {
+    deep = resolveBank(bank, new Set());
+  } finally {
+    compose.targetOverride = prev;
+  }
+  // sjednocení s normálním během: stejný pojem může v různých bězích dostat
+  // jiný popis (rok vs. význam); extractTermDefPairs pak takový pojem vyřadí
+  const normal = resolveBank(bank, new Set());
+  const seen = new Set(deep.map((r) => norm(r[0]) + "|" + norm(r[1])));
+  const extra = normal.filter((r) => !seen.has(norm(r[0]) + "|" + norm(r[1])));
+  return deep.concat(extra);
+}
 
 // z banky se sestaví 20 otázek: 4 na každou obtížnost. Když je pro danou
 // obtížnost málo položek, půjčí se z nejbližších obtížností (otázka zůstává
@@ -2370,6 +2400,402 @@ const MATH_SPEC = {
   "mat-s-goniometrie": { topics: [["goniometry", {}], ["pythagoras", {}]] },
 };
 
+// ---------- doplnění na 30 otázek na každou obtížnost ----------
+//
+// Základní generátor výše přidá 20 otázek (4 na obtížnost). Aby se testy
+// (10 otázek) mohly střídat bez opakování, potřebuje každá obtížnost aspoň
+// 30 otázek. Tahle část dopočítá chybějící otázky nad rámec základu – stejnými
+// bezpečnými mechanismy (slovíčka, počítání, znalostní banky), jen s novým
+// semenem, aby se základní otázky nezměnily a jen se připojily další.
+
+const TARGET_PER_LEVEL = 30;
+
+function countPerLevel(rows) {
+  const c = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  for (const r of rows) if (c[r[0]] != null) c[r[0]] += 1;
+  return c;
+}
+
+// tři různé špatné odpovědi z nabídky (vynechá zakázané), deterministicky
+function pickWrongs(pool, exclude, rng) {
+  const banned = new Set(exclude.map((x) => norm(x)));
+  const out = [];
+  for (const v of shuffle(rng, pool)) {
+    const t = String(v).trim();
+    if (!t || banned.has(norm(t))) continue;
+    banned.add(norm(t));
+    out.push(t);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+// z řádků banky vytěží dvojice pojem–popis (oběma směry), ze kterých lze
+// bezpečně stavět další otázky: popis je vždy jednoznačný pojem kurzu.
+function extractTermDefPairs(rows) {
+  const fwd = [
+    /^Co znamená pojem (.+)\?$/, /^Co si představit pod pojmem (.+)\?$/,
+    /^Co je (.+)\?$/, /^Co znamená (.+)\?$/, /^Jak bys popsal (.+)\?$/,
+    /^Které tvrzení platí pro (.+)\?$/, /^Co označuje výraz (.+)\?$/,
+  ];
+  const rev = [
+    /^Který pojem znamená „(.+)“\?$/, /^Který pojem odpovídá popisu „(.+)“\?$/,
+    /^Který výraz odpovídá popisu „(.+)“\?$/, /^Který pojem popisuje: (.+)\?$/,
+    /^Které slovo označuje: (.+)\?$/, /^Jak se nazývá: (.+)\?$/,
+    /^Jak se nazývá jev: (.+)\?$/, /^Jak se nazývá pojem s významem „(.+)“\?$/,
+    /^Který útvar odpovídá popisu „(.+)“\?$/, /^Jaký pojem se skrývá za popisem „(.+)“\?$/,
+    /^Který výraz odpovídá: (.+)\?$/, /^Co označuje popis „(.+)“\?$/,
+    /^Které slovo odpovídá popisu „(.+)“\?$/, /^Který jev odpovídá pravidlu „(.+)“\?$/,
+    /^Jak se nazývá (.+)\?$/,
+  ];
+  const cleanTerm = (s) => {
+    const t = String(s).trim();
+    if (!t || t.length > 44 || /[.!?]$/.test(t) || /["„“]/.test(t)) return null;
+    if (t.split(/\s+/).length > 6 || /^pojem\s/i.test(t)) return null;
+    return t;
+  };
+  const cleanDef = (s) => {
+    const t = String(s).trim();
+    if (!t || t.length > 90 || /[.!?]$/.test(t) || /["„“]/.test(t)) return null;
+    if (t.split(/\s+/).length > 14) return null;
+    return t;
+  };
+  // sebereme všechny dvojice a zahodíme nejednoznačné: pojem s víc popisy
+  // i popis s víc pojmy (např. pravopisné pravidlo platí pro víc slov)
+  const termDefs = new Map();
+  const defTerms = new Map();
+  const observe = (term, def) => {
+    const tk = norm(term);
+    const dk = norm(def);
+    if (!termDefs.has(tk)) termDefs.set(tk, { term, defs: new Map() });
+    termDefs.get(tk).defs.set(dk, def);
+    if (!defTerms.has(dk)) defTerms.set(dk, { def, terms: new Map() });
+    defTerms.get(dk).terms.set(tk, term);
+  };
+  for (const r of rows) {
+    const prompt = String(r[0]).trim();
+    const answer = String(r[1]).trim();
+    let term = null;
+    let def = null;
+    for (const re of fwd) {
+      const m = prompt.match(re);
+      if (m) { term = cleanTerm(m[1]); def = cleanDef(answer); break; }
+    }
+    if (!term) {
+      for (const re of rev) {
+        const m = prompt.match(re);
+        if (m) { term = cleanTerm(answer); def = cleanDef(m[1]); break; }
+      }
+    }
+    if (term && def) observe(term, def);
+  }
+  const badTerms = new Set([...termDefs.entries()].filter(([, v]) => v.defs.size > 1).map(([k]) => k));
+  const badDefs = new Set([...defTerms.entries()].filter(([, v]) => v.terms.size > 1).map(([k]) => k));
+  const out = [];
+  for (const [tk, v] of termDefs) {
+    if (badTerms.has(tk) || v.defs.size !== 1) continue;
+    const [dk, def] = [...v.defs.entries()][0];
+    if (badDefs.has(dk)) continue;
+    out.push({ term: v.term, def });
+  }
+  return out;
+}
+
+// další slovíčkové otázky: víc formulací než základ, aby se banka nevyčerpala
+const VOCAB_FORMS_EXTRA = [
+  [(p) => `Jak se řekne „${p.cs}“?`, "target"],
+  [(p) => `Který výraz znamená „${p.cs}“?`, "target"],
+  [(p) => `Najdi český ekvivalent: ${p.target}`, "cs"],
+  [(p) => `Správný překlad „${p.cs}“ je…`, "target"],
+  [(p) => `Správný překlad ${p.target} je…`, "cs"],
+  [(p) => `Které slovo odpovídá českému „${p.cs}“?`, "target"],
+  [(p) => `Jaký český výraz odpovídá ${p.target}?`, "cs"],
+  [(p) => `Vyber překlad, který sedí: „${p.cs}“`, "target"],
+  [(p) => `Vyber překlad, který sedí: ${p.target}`, "cs"],
+  [(p) => `Do cizího jazyka přelož: „${p.cs}“`, "target"],
+  [(p) => `Do češtiny přelož: ${p.target}`, "cs"],
+  [(p) => `Přelož slovo „${p.cs}“.`, "target"],
+  [(p) => `Přelož slovo ${p.target}.`, "cs"],
+  [(p) => `Jak zní překlad „${p.cs}“?`, "target"],
+  [(p) => `Jak zní český překlad ${p.target}?`, "cs"],
+  [(p) => `Který výraz je překladem „${p.cs}“?`, "target"],
+  [(p) => `Který český výraz je překladem ${p.target}?`, "cs"],
+  [(p) => `Co znamená ${p.target} v češtině?`, "cs"],
+  [(p) => `Jak se vyjádří „${p.cs}“ v cizím jazyce?`, "target"],
+  [(p) => `Vyber správný cizí výraz pro „${p.cs}“.`, "target"],
+  [(p) => `Vyber správný český výraz pro ${p.target}.`, "cs"],
+  [(p) => `Najdi překlad k „${p.cs}“.`, "target"],
+  [(p) => `Najdi překlad k ${p.target}.`, "cs"],
+];
+
+// ověření překladu (pravda/nepravda s opravou) – další kapacita i pro kurzy
+// s málo slovíčky; špatné možnosti jsou jiná slovíčka ze stejného kurzu
+function vocabVerifyCandidates(vocab, rng) {
+  const { adverb, pairs } = vocab;
+  if (pairs.length < 4) return [];
+  const targets = pairs.map((p) => p.target);
+  // „špatný“ překlad se musí lišit i po odebrání interpunkce – jinak by
+  // „Очень приятно.“ bylo falešně označené jako chybný překlad „очень приятно“
+  const loose = (s) => norm(s).replace(/[.!?,;:…]+$/g, "").replace(/\s+/g, " ").trim();
+  const out = [];
+  const used = new Set();
+  const push = (prompt, correct, wrong, explanation) => {
+    const key = norm(prompt);
+    if (used.has(key) || wrong.length < 3) return;
+    used.add(key);
+    out.push({ prompt, correct, wrong, explanation });
+  };
+  for (const pair of pairs) {
+    // heslo s uvozovkami/apostrofy se do ověření překladu nehodí (nejednoznačné)
+    if (/['„“"]/.test(pair.cs) || /['„“"]/.test(pair.target)) continue;
+    const expl = `„${pair.cs}“ se ${adverb} řekne ${pair.target}.`;
+    push(
+      `Je překlad „${pair.cs}“ → ${pair.target} správný?`,
+      "Ano, je správný.",
+      pickWrongs(targets.filter((t) => loose(t) !== loose(pair.target)), [pair.target], rng).map((t) => `Ne, správně je ${t}.`),
+      expl,
+    );
+    for (const shown of shuffle(rng, targets.filter((t) => loose(t) !== loose(pair.target)))) {
+      const more = pickWrongs(targets, [pair.target, shown], rng).slice(0, 2).map((t) => `Ne, správně je ${t}.`);
+      push(
+        `Je překlad „${pair.cs}“ → ${shown} správný?`,
+        `Ne, správně je ${pair.target}.`,
+        ["Ano, je správný.", ...more],
+        expl,
+      );
+    }
+  }
+  return out;
+}
+
+// Rovnoměrně rozdělí kandidáty (nezávislé na obtížnosti) mezi obtížnosti,
+// které ještě potřebují otázky. Každý kandidát přijde do té obtížnosti,
+// která má zrovna největší schodek – žádná obtížnost tak nezůstane prázdná.
+function distribute(candidates, need, made, rng, add) {
+  const pool = shuffle(rng, candidates);
+  for (const c of pool) {
+    const levels = LEVELS.filter((l) => made[l] < need[l])
+      .sort((a, b) => (need[b] - made[b]) - (need[a] - made[a]));
+    if (levels.length === 0) break;
+    for (const l of levels) {
+      if (add(l, c.prompt, c.correct, c.wrong, c.explanation)) break;
+    }
+  }
+}
+
+function vocabCandidates(vocab, rng) {
+  const { adverb, pairs } = vocab;
+  if (pairs.length < 4) return [];
+  const out = [];
+  const used = new Set();
+  const push = (prompt, correct, wrong, explanation) => {
+    const key = norm(prompt);
+    if (used.has(key) || wrong.length < 3) return;
+    used.add(key);
+    out.push({ prompt, correct, wrong, explanation });
+  };
+  for (const pair of pairs) {
+    for (const [tmpl, side] of VOCAB_FORMS_EXTRA) {
+      const askTarget = side === "target";
+      const correct = askTarget ? pair.target : pair.cs;
+      const wrong = pickWrongs(pairs.map((p) => (askTarget ? p.target : p.cs)), [correct], rng);
+      const explanation = askTarget ? `„${pair.cs}“ se ${adverb} řekne ${pair.target}.` : `${pair.target} znamená ${pair.cs}.`;
+      push(tmpl(pair), correct, wrong, explanation);
+    }
+  }
+  return out;
+}
+
+// další početní otázky ze stejných témat kurzu (nové semeno → jiné příklady)
+function topUpMath(spec, need, made, rng, add) {
+  for (const level of LEVELS) {
+    if (made[level] >= need[level]) continue;
+    const makers = spec.topics.map((name) => {
+      const [topicName, config] = Array.isArray(name) ? name : [name, undefined];
+      const factory = topics[topicName];
+      if (!factory) return null;
+      return factory(config || {});
+    }).filter(Boolean);
+    for (let guard = 0; guard < 6000 && made[level] < need[level]; guard++) {
+      const maker = makers.length ? makers[guard % makers.length] : topics.simpleNumbers();
+      const item = maker(level, rng);
+      add(level, item.prompt, item.correct, item.wrong, item.explanation);
+      if (guard % 3 === 2 && made[level] < need[level]) {
+        const extra = topics.simpleNumbers()(level, rng);
+        add(level, extra.prompt, extra.correct, extra.wrong, extra.explanation);
+      }
+    }
+  }
+}
+
+// další znalostní otázky z banky: nové formulace MCQ + ověřování dvojic
+// „Patří pojem k popisu?“ (pravda/nepravda s opravou). Všechny vycházejí
+// ze stejných jednoznačných faktů, ze kterých banka staví původní otázky.
+function bankCandidates(course, rng) {
+  const bank = CONCEPT_BANKS[course.slug];
+  if (!bank) return [];
+  const resolved = resolveBankDeep(bank);
+  const pairs = extractTermDefPairs(resolved);
+  if (pairs.length < 4) return [];
+  const defs = pairs.map((p) => p.def);
+  const terms = pairs.map((p) => p.term);
+  const fwdForms = [
+    (t) => `Co znamená pojem ${t}?`,
+    (t) => `Jak bys popsal ${t}?`,
+    (t) => `Co označuje výraz ${t}?`,
+    (t) => `Které tvrzení platí pro ${t}?`,
+    (t) => `Vyber správný popis pojmu ${t}.`,
+    (t) => `K čemu se vztahuje pojem ${t}?`,
+    (t) => `Co si představit pod pojmem ${t}?`,
+    (t) => `Čeho se týká pojem ${t}?`,
+  ];
+  const revForms = [
+    (d) => `Který pojem odpovídá popisu „${d}“?`,
+    (d) => `Jak se nazývá: ${d}?`,
+    (d) => `Který výraz odpovídá popisu „${d}“?`,
+    (d) => `Který pojem popisuje: ${d}?`,
+    (d) => `Které slovo označuje: ${d}?`,
+    (d) => `Jaký pojem se skrývá za popisem „${d}“?`,
+  ];
+  const out = [];
+  const used = new Set();
+  const push = (prompt, correct, wrong, explanation) => {
+    const key = norm(prompt);
+    if (used.has(key) || wrong.length < 3) return;
+    used.add(key);
+    out.push({ prompt, correct, wrong, explanation });
+  };
+  for (const pair of shuffle(rng, pairs)) {
+    // MCQ dopředu (pojem → popis) a pozpátku (popis → pojem)
+    for (const form of fwdForms) push(form(pair.term), pair.def, pickWrongs(defs, [pair.def], rng), `${pair.term}: ${pair.def}.`);
+    for (const form of revForms) push(form(pair.def), pair.term, pickWrongs(terms, [pair.term], rng), `Odpověď: ${pair.term}.`);
+    // pravda: pojem patří ke svému popisu
+    push(
+      `Patří pojem „${pair.term}“ k popisu „${pair.def}“?`,
+      "Ano, patří.",
+      pickWrongs(defs, [pair.def], rng).map((d) => `Ne, patří k popisu „${d}“.`),
+      `${pair.term}: ${pair.def}.`,
+    );
+    // nepravda: pojem přiřazený k cizímu popisu (správně se opraví)
+    for (const shown of shuffle(rng, defs.filter((d) => norm(d) !== norm(pair.def)))) {
+      const more = pickWrongs(defs, [pair.def, shown], rng).slice(0, 2).map((d) => `Ne, patří k popisu „${d}“.`);
+      push(
+        `Patří pojem „${pair.term}“ k popisu „${shown}“?`,
+        `Ne, patří k popisu „${pair.def}“.`,
+        ["Ano, patří.", ...more],
+        `${pair.term}: ${pair.def}.`,
+      );
+    }
+  }
+  return out;
+}
+
+// poslední záchrana pro banky bez dvojic pojem–popis (pravopis, čísla…):
+// ověření odpovědi „Je odpověď X správná na otázku Q?“ (pravda i nepravda).
+function genericCandidates(course, rng) {
+  const bank = CONCEPT_BANKS[course.slug];
+  if (!bank) return [];
+  const resolved = resolveBankDeep(bank);
+  // společný fond odpovědí celé banky: každá jiná odpověď je pro dané zadání
+  // špatná, takže z ní jde bezpečně udělat „nepravdivou“ variantu ověření
+  const allAnswers = [];
+  const seenAns = new Set();
+  for (const r of resolved) {
+    const a = String(r[1]).trim();
+    if (a && a.length <= 60 && !seenAns.has(norm(a))) { seenAns.add(norm(a)); allAnswers.push(a); }
+  }
+  const out = [];
+  const used = new Set();
+  const push = (prompt, correct, wrong, explanation) => {
+    const key = norm(prompt);
+    if (used.has(key) || wrong.length < 3) return;
+    used.add(key);
+    out.push({ prompt, correct, wrong, explanation });
+  };
+  for (const r of shuffle(rng, resolved)) {
+    const prompt = String(r[0]).trim();
+    const correct = String(r[1]).trim();
+    const wrongs = (r[2] || []).map((x) => String(x).trim()).filter(Boolean);
+    if (!prompt || !correct || wrongs.length < 3) continue;
+    if (prompt.length > 120 || correct.length > 60) continue;
+    const expl = `${prompt} → ${correct}.`;
+    // jiné formulace téhož zadání (fungují i když má banka málo různých odpovědí)
+    for (const wrap of [(q) => `Vyber správnou odpověď. ${q}`, (q) => `Která odpověď je správná? ${q}`, (q) => `Rozhodni a vyber: ${q}`]) {
+      push(wrap(prompt), correct, wrongs.slice(0, 3), expl);
+    }
+    // pravda: správná odpověď je skutečně správná
+    push(
+      `Je odpověď „${correct}“ správná na otázku „${prompt}“?`,
+      "Ano, je správná.",
+      wrongs.slice(0, 3).map((w) => `Ne, správná je „${w}“.`),
+      expl,
+    );
+    // nepravda: nabídneme jinou odpověď z banky, správně se opraví
+    const candidates = [...wrongs, ...allAnswers.filter((a) => norm(a) !== norm(correct))];
+    const shownSeen = new Set();
+    for (const shown of shuffle(rng, candidates)) {
+      if (norm(shown) === norm(correct) || shownSeen.has(norm(shown))) continue;
+      shownSeen.add(norm(shown));
+      const others = candidates.filter((w) => norm(w) !== norm(shown) && norm(w) !== norm(correct)).slice(0, 2).map((w) => `Ne, správná je „${w}“.`);
+      push(
+        `Je odpověď „${shown}“ správná na otázku „${prompt}“?`,
+        `Ne, správná je „${correct}“.`,
+        ["Ano, je správná.", ...others],
+        expl,
+      );
+    }
+  }
+  return out;
+}
+
+function topUpCourse(course, baseRows) {
+  const existing = countPerLevel(course.questions);
+  const base = countPerLevel(baseRows);
+  const need = {};
+  let totalNeed = 0;
+  for (const l of LEVELS) {
+    need[l] = Math.max(0, TARGET_PER_LEVEL - existing[l] - base[l]);
+    totalNeed += need[l];
+  }
+  if (totalNeed === 0) return baseRows;
+  const rng = seededRandom(`arena30:${course.slug}`);
+  const seen = new Set([...course.questions, ...baseRows].map((q) => norm(q[1])));
+  const made = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const extra = [];
+  const add = (level, prompt, correct, wrong, explanation) => {
+    if (made[level] >= need[level]) return false;
+    const p = String(prompt).trim();
+    if (!p || p.includes("___") || /\(rozšíření \d+\)/i.test(p) || /^Kurz „.*“/.test(p)) return false;
+    if (seen.has(norm(p))) return false;
+    const opts = [correct, ...wrong].map((x) => String(x).trim());
+    if (opts.some((x) => !x) || new Set(opts.map(norm)).size !== 4) return false;
+    seen.add(norm(p));
+    made[level] += 1;
+    extra.push([level, p, opts[0], opts.slice(1), String(explanation).trim()]);
+    return true;
+  };
+  const remaining = () => LEVELS.reduce((s, l) => s + (need[l] - made[l]), 0);
+
+  const vocab = mineVocabulary(course, course.subject);
+  const hasBank = !!CONCEPT_BANKS[course.slug];
+  const spec = MATH_SPEC[course.slug];
+
+  // kandidáti nezávislí na obtížnosti se rozdělí rovnoměrně mezi obtížnosti
+  const candidates = [];
+  if (vocab && vocab.pairs.length >= 4) {
+    candidates.push(...vocabCandidates(vocab, rng));
+    candidates.push(...vocabVerifyCandidates(vocab, rng));
+  }
+  if (hasBank) candidates.push(...bankCandidates(course, rng));
+  if (candidates.length) distribute(candidates, need, made, rng, add);
+  // počítání je od stupňů odvozené přímo (velikost čísel), proto po úrovních
+  if (remaining() > 0 && spec) topUpMath(spec, need, made, rng, add);
+  // poslední záchrana pro banky bez dvojic pojem–popis (pravopis, čísla…)
+  if (remaining() > 0 && hasBank) distribute(genericCandidates(course, rng), need, made, rng, add);
+
+  return [...baseRows, ...extra];
+}
+
 // ---------- main ----------
 
 function main() {
@@ -2377,26 +2803,42 @@ function main() {
   const write = args.includes("--write");
   const only = (args.find((a) => a.startsWith("--only=")) || "").split("=")[1];
   const courses = loadCourses().filter((c) => !only || c.slug === only);
-  const stats = { missing: [], covered: 0, rows: 0, vocab: 0, math: 0 };
+  const stats = { missing: [], covered: 0, rows: 0, vocab: 0, math: 0, short: [], full: 0 };
   const out = new Map();
   for (const course of courses) {
     let rows;
     try {
-      rows = generateForCourse(course);
+      if (TOPUP_ONLY) {
+        // obsah už obsahuje dřívější doplnění – dopočítáme jen schodek
+        rows = topUpCourse(course, []);
+      } else {
+        const base = generateForCourse(course);
+        rows = topUpCourse(course, base);
+      }
     } catch (error) {
       stats.missing.push(`${course.slug}: ${error.message}`);
       continue;
     }
-    if (rows.length >= TARGET) {
-      stats.covered++;
-      stats.rows += TARGET;
+    // kontrola cíle: aspoň 30 otázek na každou obtížnost (obsah + doplněk)
+    const final = countPerLevel([...course.questions, ...rows]);
+    const deficits = LEVELS.filter((l) => final[l] < TARGET_PER_LEVEL);
+    const covered = TOPUP_ONLY ? deficits.length === 0 : rows.length >= TARGET;
+    if (rows.length) {
+      stats.rows += rows.length;
       // první otázka prozradí, který engine kurz pokryl
       if (/^(Které slovo|Co znamená)/.test(rows[0][1])) stats.vocab++;
       else stats.math++;
       if (!out.has(course.stem)) out.set(course.stem, {});
-      out.get(course.stem)[course.slug] = rows.slice(0, TARGET);
+      out.get(course.stem)[course.slug] = rows;
+    }
+    if (covered) {
+      stats.covered++;
+      if (deficits.length === 0) stats.full++;
     } else {
       stats.missing.push(course.slug);
+    }
+    if (deficits.length) {
+      stats.short.push(`${course.slug}: ${LEVELS.map((l) => final[l]).join("/")} (chybí na ${deficits.join(",")})`);
     }
   }
   console.log(
@@ -2404,7 +2846,11 @@ function main() {
     `(slovíčka ${stats.vocab}, počítání ${stats.math}), nových otázek: ${stats.rows}`,
   );
   console.log(`Bez generátoru: ${stats.missing.length} kurzů`);
-  if (args.includes("--list")) console.log(stats.missing.join("\n"));
+  console.log(`Splněno 30/obtížnost: ${stats.full}/${courses.length}, nedostačující: ${stats.short.length}`);
+  if (args.includes("--list")) {
+    if (stats.missing.length) console.log(stats.missing.join("\n"));
+    if (stats.short.length) console.log(stats.short.join("\n"));
+  }
   if (write) {
     for (const [stem, extra] of out) {
       const dir = path.join(EXTRA_DIR, stem);

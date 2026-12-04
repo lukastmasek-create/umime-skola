@@ -3,9 +3,11 @@
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import type { Locale } from "@/i18n/config";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { TestText } from "@/i18n/test";
+import { rotationOrder, type SeenRounds } from "@/lib/game-rotation";
+import { loadSeenRounds, rememberSeenRound } from "@/lib/game-rotation-client";
 
 export type TestQuestion = {
   id: string;
@@ -16,7 +18,18 @@ export type TestQuestion = {
   explanation: string;
 };
 
+const QUESTIONS_PER_TEST = 10;
+
 const normalize = (value: string) => value.trim().toLowerCase();
+
+function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 function gapParts(prompt: string) {
   return prompt.split("___");
@@ -41,6 +54,11 @@ export function TestRunner({
   title,
   t,
   questions,
+  pool,
+  courseSlug,
+  categorySlug,
+  loggedIn = false,
+  initialRounds = [],
   backHref,
 }: {
   locale: Locale;
@@ -49,6 +67,11 @@ export function TestRunner({
   title: string;
   t: TestText;
   questions: TestQuestion[];
+  pool?: TestQuestion[];
+  courseSlug?: string;
+  categorySlug?: string;
+  loggedIn?: boolean;
+  initialRounds?: SeenRounds;
   backHref: string;
 }) {
   const [typed, setTyped] = useState<Record<string, string[]>>({});
@@ -56,16 +79,47 @@ export function TestRunner({
   const [submitted, setSubmitted] = useState(false);
   const [xpGained, setXpGained] = useState(0);
 
+  // Přihlášený žák dostane výběr s rotací už ze serveru. Host si rotaci řeší
+  // až v prohlížeči (localStorage), proto se jeho otázky zvolí po mountnutí –
+  // díky tomu nevzniká nesoulad mezi serverem a klientem při hydrataci.
+  const [activeQuestions, setActiveQuestions] = useState<TestQuestion[]>(loggedIn ? questions : []);
+  const [ready, setReady] = useState(loggedIn);
+
+  useEffect(() => {
+    if (loggedIn) return;
+    const level = difficulty ?? 1;
+    const rounds = courseSlug ? loadSeenRounds(courseSlug, level) : initialRounds;
+    const source = pool && pool.length ? pool : questions;
+    const ordered = rotationOrder(shuffle(source), rounds);
+    setActiveQuestions(ordered.slice(0, QUESTIONS_PER_TEST));
+    setReady(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loggedIn, courseSlug, difficulty]);
+
   const correctCount = submitted
-    ? questions.filter((q) => isCorrect(q, typed[q.id], choices[q.id])).length
+    ? activeQuestions.filter((q) => isCorrect(q, typed[q.id], choices[q.id])).length
     : 0;
-  const percent = questions.length ? Math.round((correctCount / questions.length) * 100) : 0;
+  const percent = activeQuestions.length ? Math.round((correctCount / activeQuestions.length) * 100) : 0;
   const gradeIndex = percent >= 90 ? 0 : percent >= 75 ? 1 : percent >= 50 ? 2 : percent >= 30 ? 3 : 4;
 
   async function submitTest() {
     setSubmitted(true);
-    const results = questions.map((q) => ({ id: q.id, correct: isCorrect(q, typed[q.id], choices[q.id]) }));
+    const results = activeQuestions.map((q) => ({ id: q.id, correct: isCorrect(q, typed[q.id], choices[q.id]) }));
     const correct = results.filter((r) => r.correct).length;
+    // Rotace: zapamatujeme si, které otázky tohle kolo obsahovalo, aby se při
+    // příštím testu neopakovaly. Host do prohlížeče, přihlášený na server.
+    const ids = activeQuestions.map((q) => q.id).filter(Boolean);
+    if (ids.length && courseSlug && difficulty) {
+      if (loggedIn) {
+        fetch("/api/hra/otacky", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ category: categorySlug, course: courseSlug, difficulty, ids }),
+        }).catch(() => {});
+      } else {
+        rememberSeenRound(courseSlug, difficulty, ids);
+      }
+    }
     // Chyby se zapíšou do opakování a výsledek do mapy kurzů (hostům se nic neuloží).
     fetch("/api/opakovani", {
       method: "POST",
@@ -98,7 +152,25 @@ export function TestRunner({
     });
   }
 
-  if (questions.length === 0) {
+  if (!ready) {
+    return (
+      <div className="flex flex-col gap-5" aria-busy="true">
+        <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          {title}
+        </h1>
+        <div className="card flex flex-col gap-3 p-5">
+          <div className="h-4 w-24 animate-pulse rounded bg-[var(--surface-muted)]" />
+          <div className="h-6 w-3/4 animate-pulse rounded bg-[var(--surface-muted)]" />
+          <div className="grid gap-2 sm:grid-cols-2">
+            <div className="h-10 animate-pulse rounded-xl bg-[var(--surface-muted)]" />
+            <div className="h-10 animate-pulse rounded-xl bg-[var(--surface-muted)]" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeQuestions.length === 0) {
     return (
       <div className="card p-10 text-center text-[var(--muted)]">
         {t.empty}
@@ -124,7 +196,7 @@ export function TestRunner({
         <div className="card flex flex-col items-center gap-1 p-6 text-center">
           <p className="text-sm text-[var(--muted)]">{t.result}</p>
           <p className="text-4xl font-bold text-[var(--brand-600)]" style={{ fontFamily: "var(--font-heading)" }}>
-            {correctCount} / {questions.length}
+            {correctCount} / {activeQuestions.length}
           </p>
           <p className="text-sm">
             {t.grade}: <span className="font-bold">{gradeIndex + 1}</span> · {t.gradeNames[gradeIndex]} ({percent} %)
@@ -134,7 +206,7 @@ export function TestRunner({
       )}
       {submitted && <DailyRecap locale={locale} refreshKey={xpGained} />}
 
-      {questions.map((q, qi) => {
+      {activeQuestions.map((q, qi) => {
         const ok = submitted && isCorrect(q, typed[q.id], choices[q.id]);
         const parts = gapParts(q.prompt);
         const typedQuestion = q.answers.length > 0;

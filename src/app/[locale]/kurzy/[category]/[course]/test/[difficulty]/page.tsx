@@ -6,6 +6,8 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { TestRunner, type TestQuestion } from "@/components/TestRunner";
 import { LastCourseMark } from "@/components/LastCourseMark";
 import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
+import { loadRotation, optionalUserId, rotationKey } from "@/lib/game-progress";
+import { rotationOrder, type SeenRounds } from "@/lib/game-rotation";
 
 export const revalidate = 0;
 
@@ -69,7 +71,19 @@ export default async function CourseTestPage({
   }
   if (!courseTitle) notFound();
 
-  const questions = shuffle(pool).slice(0, QUESTIONS_PER_TEST);
+  // Rotace otázek: přihlášený žák má odehraná kola uložená u sebe, takže se mu
+  // otázky neopakují, dokud neprojde celou banku. Host si rotaci drží v
+  // prohlížeči – server mu pošle celou banku a výběr řeší klient (TestRunner).
+  let userId: string | null = null;
+  let rounds: SeenRounds = [];
+  try {
+    userId = await optionalUserId();
+    if (userId) rounds = await loadRotation(userId, rotationKey(category.value, courseSlug, difficulty));
+  } catch {
+    userId = null;
+    rounds = [];
+  }
+  const questions = rotationOrder(shuffle(pool), rounds).slice(0, QUESTIONS_PER_TEST);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
@@ -81,6 +95,11 @@ export default async function CourseTestPage({
         title={`${courseTitle} · ${t.difficulties[difficulty - 1]}`}
         t={t}
         questions={questions}
+        pool={pool}
+        courseSlug={courseSlug}
+        categorySlug={categorySlug}
+        loggedIn={!!userId}
+        initialRounds={rounds}
         backHref={`/${locale}/kurzy/${categorySlug}/${courseSlug}`}
       />
     </div>
