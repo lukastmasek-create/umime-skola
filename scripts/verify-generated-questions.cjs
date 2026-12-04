@@ -14,7 +14,7 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..");
 const CONTENT_DIR = path.join(ROOT, "prisma", "content");
 const EXTRA_DIR = path.join(ROOT, "prisma", "content-extra");
-const OUT_NAME = "zz-topup-arena.cjs";
+const OUT_NAME = "zz-topup-b-arena.cjs";
 const PI = 3.14;
 // jazykové předměty, u nichž se kontrolují překladové dvojice
 const LANG_SUBJECTS = { ANGLICTINA: 1, NEMCINA: 1, RUSTINA: 1, FRANCOUZSTINA: 1, SPANELSTINA: 1 };
