@@ -11,6 +11,8 @@ import { getEscape } from "@/lib/escape/rewards";
 import { computeStars, DANGER_PER_MISTAKE, DANGER_PER_MISTAKE_RELAXED } from "@/lib/escape/score";
 import type { Hotspot, Puzzle } from "@/lib/escape/types";
 import { getEscapeText } from "@/i18n/escape";
+import { mechanismHints } from "@/i18n/escape-mechanisms";
+import { ROOM_PUZZLES } from "@/lib/escape/mechanisms";
 import { getAvatar } from "@/lib/avatars";
 import { getTitle } from "@/lib/titles";
 import { DailyRecap } from "@/components/DailyChallenges";
@@ -25,6 +27,9 @@ function shuffleIndices(length: number): number[] {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (length > 1 && arr.every((item, index) => item === index)) {
+    [arr[0], arr[1]] = [arr[1], arr[0]];
   }
   return arr;
 }
@@ -189,6 +194,11 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
     setActive({ puzzle, layout });
   }
 
+  function hintsFor(puzzle: Puzzle) {
+    const profile = ROOM_PUZZLES[room.id];
+    return profile?.device === puzzle.id ? mechanismHints(profile.mechanism, locale) : puzzle.hints;
+  }
+
   function showRoomHint() {
     if (phase !== "playing" || active) return;
     const nextId = room.order.find((id) => !solved.includes(id));
@@ -199,12 +209,12 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
     }
     const level = puzzleHints[nextId] ?? 0;
     if (level >= 3) {
-      flash(puzzle.hints[2]);
+      flash(hintsFor(puzzle)[2]);
       return;
     }
     setPuzzleHints((prev) => ({ ...prev, [nextId]: level + 1 }));
     setHints((n) => n + 1);
-    flash(puzzle.hints[level]);
+    flash(hintsFor(puzzle)[level]);
   }
 
   function handleHotspot(h: Hotspot) {
@@ -308,7 +318,10 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   }
 
   const stars = computeStars({ seconds, mistakes, hints, relaxed, limitSeconds });
-  const notes = inventory.map((id) => itemById(id)).filter((i) => i?.note);
+  const notes = inventory.flatMap((id) => {
+    const item = itemById(id);
+    return item?.note ? [{ id, name: item.name, note: item.note }] : [];
+  });
   const progressLabel = (n: number) => fill(ui.roomProgress, { n, total: escape.rooms.length });
 
   // Řada teček s místnostmi: hotové, aktuální a zbývající.
@@ -581,9 +594,9 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
               </h3>
               <ul className="flex flex-col gap-2 text-sm">
                 {notes.map((item) => (
-                  <li key={item!.id} className="border-s-2 border-[var(--edge)] bg-[var(--surface-muted)] px-3 py-2">
-                    <span className="font-bold">{item!.name}: </span>
-                    {item!.note}
+                  <li key={item.id} className="border-s-2 border-[var(--edge)] bg-[var(--surface-muted)] px-3 py-2">
+                    <span className="font-bold">{item.name}: </span>
+                    {item.note}
                   </li>
                 ))}
               </ul>
@@ -596,6 +609,10 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         <PuzzleModal
           key={active.puzzle.id}
           puzzle={active.puzzle}
+          roomId={room.id}
+          locale={locale}
+          notes={notes}
+          help={hintsFor(active.puzzle)}
           layout={active.layout}
           ui={ui}
           hintsShown={puzzleHints[active.puzzle.id] ?? 0}

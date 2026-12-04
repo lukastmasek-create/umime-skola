@@ -46,7 +46,7 @@ On the homepage only, `home-world/backdrop.css` integrates that same footer cont
 
 ## Escape rooms
 
-The nine escape adventures use individually colored voxel artwork for both stages, the catalog, and inventory. The renderer in `umime-art/scripts/escape_voxel.py` projects square faces from high-density cube grids built from the authored props. Runtime art is served as WebP, with small transparent overlays for state changes. Puzzle controls stay as localized HTML over the scene with high-contrast markers. Completing a puzzle or using a tool releases a short burst of cubes, and a larger burst accompanies the animated exit. Respect both motion settings. The hint button stays in the room controls.
+The nine escape adventures use individually colored voxel artwork for both stages, the catalog, and inventory. The renderer in `umime-art/scripts/escape_voxel.py` projects square faces from high-density cube grids built from the authored props. Runtime art is served as WebP, with small transparent overlays for state changes. Puzzle controls stay as localized HTML over the scene with high-contrast markers. Completing a puzzle or using a tool releases a short burst of cubes, and a larger burst accompanies the animated exit. Respect both motion settings. The hint button stays in the room controls. Each stage has its own authored physical puzzle in `src/lib/escape/mechanisms.ts`. Preserve the existing inventory chains and clues when changing a prop. Other props use rotating dials, sliders, keypads, switches, wire connectors, or movable tiles, and the exit lock can display the notes the player has collected.
 
 ## Motion and responsive behavior
 

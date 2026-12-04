@@ -1,6 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import type { Locale } from "@/i18n/config";
+import { getMechanismText } from "@/i18n/escape-mechanisms";
+import { ROOM_PUZZLES, swapTiles } from "@/lib/escape/mechanisms";
+import { PxIcon } from "@/components/pixel/PixelKit";
+import { CombinationLock } from "./CombinationLock";
+import { MechanismBoard } from "./MechanismBoard";
 import type { Puzzle } from "@/lib/escape/types";
 import type { EscapeText } from "@/i18n/escape";
 
@@ -10,6 +16,10 @@ const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, "");
 
 export function PuzzleModal({
   puzzle,
+  roomId,
+  locale,
+  notes,
+  help,
   layout,
   ui,
   hintsShown,
@@ -19,6 +29,10 @@ export function PuzzleModal({
   onClose,
 }: {
   puzzle: Puzzle;
+  roomId: string;
+  locale: Locale;
+  notes: { id: string; name: string; note: string }[];
+  help: readonly string[];
   layout: number[];
   ui: UI;
   hintsShown: number;
@@ -27,12 +41,31 @@ export function PuzzleModal({
   onWrong: () => void;
   onClose: () => void;
 }) {
+  const profile = ROOM_PUZZLES[roomId];
+  const mechanism = profile?.device === puzzle.id ? profile.mechanism : undefined;
+  const orderedTiles = profile?.order === "swap";
+  const tuner = profile?.choice === "tuner";
+  const code = puzzle.type === "code" ? puzzle.answers.find((answer) => /^[0-9]+$/.test(answer)) : undefined;
+  const lock = code && profile ? profile.lock : undefined;
+  const boardText = getMechanismText(locale);
+  const titleId = useId();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const flashTimer = useRef<number | null>(null);
   const [text, setText] = useState("");
-  const [choice, setChoice] = useState<number | null>(null);
-  const [sequence, setSequence] = useState<number[]>([]);
+  const [choice, setChoice] = useState<number | null>(tuner ? 0 : null);
+  const [sequence, setSequence] = useState<number[]>(orderedTiles ? layout : []);
   const [leftPick, setLeftPick] = useState<number | null>(null);
   const [assigned, setAssigned] = useState<Record<number, number>>({});
   const [flash, setFlash] = useState(false);
+
+  useEffect(() => {
+    const opener = document.activeElement;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, []);
 
   function verdict(ok: boolean) {
     if (ok) {
@@ -40,7 +73,8 @@ export function PuzzleModal({
       return;
     }
     setFlash(true);
-    window.setTimeout(() => setFlash(false), 900);
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFlash(false), 900);
     onWrong();
   }
 
@@ -61,7 +95,7 @@ export function PuzzleModal({
 
   const canCheck =
     puzzle.type === "code"
-      ? text.trim().length > 0
+      ? lock && code ? text.length === code.length : text.trim().length > 0
       : puzzle.type === "choice"
         ? choice !== null
         : puzzle.type === "order"
@@ -78,19 +112,38 @@ export function PuzzleModal({
     >
       <div
         className={`escape-voxel-panel card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6 ${flash ? "outline outline-4 outline-[var(--danger)]" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") onClose();
+        }}
       >
         <div className="mb-3 flex items-start justify-between gap-3">
-          <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          <h2 id={titleId} className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {puzzle.title}
           </h2>
-          <button onClick={onClose} className="text-sm font-semibold text-[var(--muted)] hover:underline">
+          <button ref={closeRef} type="button" onClick={onClose} className="text-sm font-semibold text-[var(--muted)] hover:underline">
             {ui.close}
           </button>
         </div>
-        <p className="mb-4 text-sm text-[var(--muted)]">{puzzle.prompt}</p>
+        <p className="mb-4 text-sm text-[var(--muted)]">{mechanism ? help[0] : puzzle.prompt}</p>
 
-        {puzzle.type === "code" && (
+        {puzzle.id === "door" && notes.length > 0 && (
+          <details className="escape-board-reference mb-4">
+            <summary>{ui.notes}</summary>
+            <ul className="grid gap-2 text-sm">
+              {notes.map((item) => <li key={item.id}><strong>{item.name}</strong> · {item.note}</li>)}
+            </ul>
+          </details>
+        )}
+        {mechanism && (
+          <MechanismBoard spec={mechanism} locale={locale} reset={ui.reset} check={ui.check} verdict={verdict} />
+        )}
+        {!mechanism && puzzle.type === "code" && (lock && code ? (
+          <CombinationLock style={lock} size={code.length} value={text} label={boardText.dials} onChange={setText} />
+        ) : (
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -100,13 +153,26 @@ export function PuzzleModal({
             spellCheck={false}
             className="w-full border-2 border-[var(--border-soft)] px-3 py-2 text-lg font-bold outline-none focus:border-[var(--brand-500)]"
           />
-        )}
+        ))}
 
-        {puzzle.type === "choice" && (
-          <div className="grid gap-2">
+        {!mechanism && puzzle.type === "choice" && (tuner ? (
+          <div className="escape-tuner">
+            <output className="escape-tuner-display" aria-live="polite">
+              <small>{boardText.channel} {String((choice ?? 0) + 1).padStart(2, "0")}</small>
+              <strong>{puzzle.options[choice ?? 0]}</strong>
+            </output>
+            <div className="escape-tuner-controls">
+              <button type="button" className="escape-mechanism-tile" onClick={() => setChoice(((choice ?? 0) + puzzle.options.length - 1) % puzzle.options.length)}>◀</button>
+              <button type="button" className="escape-mechanism-tile" onClick={() => setChoice(((choice ?? 0) + 1) % puzzle.options.length)}>▶</button>
+            </div>
+          </div>
+        ) : (
+          <div className="escape-choice-switches grid gap-2">
             {puzzle.options.map((option, i) => (
               <button
                 key={option}
+                type="button"
+                aria-pressed={choice === i}
                 onClick={() => setChoice(i)}
                 className={`${chip} ${choice === i ? "bg-[var(--brand-50)] outline outline-2 outline-[var(--brand-500)]" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"}`}
               >
@@ -114,9 +180,26 @@ export function PuzzleModal({
               </button>
             ))}
           </div>
-        )}
+        ))}
 
-        {puzzle.type === "order" && (
+        {!mechanism && puzzle.type === "order" && (orderedTiles ? (
+          <div className="grid gap-3">
+            <p className="text-sm text-[var(--muted)]">{boardText.swap}</p>
+            <ol className="escape-order-slots">
+              {sequence.map((itemIndex, position) => (
+                <li key={position}>
+                  <button type="button" aria-pressed={leftPick === position} className={chip} onClick={() => {
+                    if (leftPick !== null && leftPick !== position) setSequence(swapTiles(sequence, leftPick, position));
+                    setLeftPick(leftPick === null ? position : null);
+                  }}>
+                    <span aria-hidden="true">{position + 1}</span>{puzzle.items[itemIndex]}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button type="button" className="escape-board-secondary" onClick={() => { setSequence(layout); setLeftPick(null); }}>{ui.reset}</button>
+          </div>
+        ) : (
           <div className="flex flex-col gap-3">
             <p className="text-xs text-[var(--faint)]">{ui.orderHint}</p>
             <ol className="flex min-h-12 flex-col gap-1.5">
@@ -151,17 +234,44 @@ export function PuzzleModal({
               {ui.reset}
             </button>
           </div>
-        )}
+        ))}
 
-        {puzzle.type === "match" && (
-          <div className="flex flex-col gap-3">
+        {!mechanism && puzzle.type === "match" && (profile?.match === "drawers" ? (
+          <div className="escape-match-drawers">
+            {puzzle.pairs.map(([left], index) => (
+              <label key={left}>
+                <span>{left}</span>
+                <select value={assigned[index] ?? ""} onChange={(e) => {
+                  const value = e.target.value;
+                  setAssigned((previous) => {
+                    const next = { ...previous };
+                    if (!value) delete next[index];
+                    else next[index] = Number(value);
+                    return next;
+                  });
+                }}>
+                  <option value="">—</option>
+                  {layout.map((right) => (
+                    <option key={right} value={right} disabled={Object.entries(assigned).some(([row, value]) => Number(row) !== index && value === right)}>
+                      {puzzle.pairs[right][1]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+        ) : (
+          <div className="escape-match-wires flex flex-col gap-3">
             <p className="text-xs text-[var(--faint)]">{ui.matchHint}</p>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-2">
                 {puzzle.pairs.map(([left], i) => (
                   <button
                     key={left}
-                    onClick={() => setLeftPick(i)}
+                    type="button"
+                    aria-pressed={leftPick === i}
+                    data-wired={assigned[i] !== undefined}
+                    onClick={() => setLeftPick(leftPick === i ? null : i)}
                     className={`${chip} ${leftPick === i ? "bg-[var(--brand-50)] outline outline-2 outline-[var(--brand-500)]" : "bg-[var(--surface)]"}`}
                   >
                     {left}
@@ -177,9 +287,17 @@ export function PuzzleModal({
                 {layout.map((rightIndex) => (
                   <button
                     key={rightIndex}
+                    type="button"
+                    data-wired={Object.values(assigned).includes(rightIndex)}
                     onClick={() => {
                       if (leftPick === null) return;
-                      setAssigned((a) => ({ ...a, [leftPick]: rightIndex }));
+                      setAssigned((previous) => {
+                        const next = { ...previous };
+                        const oldRow = Object.keys(next).find((row) => next[Number(row)] === rightIndex);
+                        if (oldRow !== undefined) delete next[Number(oldRow)];
+                        next[leftPick] = rightIndex;
+                        return next;
+                      });
                       setLeftPick(null);
                     }}
                     className={`${chip} bg-[var(--surface)] hover:bg-[var(--surface-muted)]`}
@@ -199,27 +317,29 @@ export function PuzzleModal({
               {ui.reset}
             </button>
           </div>
-        )}
+        ))}
 
         {hintsShown > 0 && (
           <ul className="mt-4 flex flex-col gap-1.5">
-            {puzzle.hints.slice(0, hintsShown).map((hint) => (
-              <li key={hint} className="rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-sm">
-                💡 {hint}
+            {help.slice(0, hintsShown).map((hint) => (
+              <li key={hint} className="flex items-start gap-2 bg-[var(--surface-muted)] px-3 py-2 text-sm">
+                <PxIcon name="book" scale={2} /> <span>{hint}</span>
               </li>
             ))}
           </ul>
         )}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <button
+          {!mechanism && <button
+            type="button"
             onClick={check}
             disabled={!canCheck}
             className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {ui.check}
-          </button>
+          </button>}
           <button
+            type="button"
             onClick={onHint}
             disabled={hintsShown >= 3}
             className="btn-bouncy accent-fill px-4 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50"
