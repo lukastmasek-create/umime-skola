@@ -6,7 +6,8 @@ import { Avatar } from "@/components/Avatar";
 import { AvatarFrame } from "@/components/AvatarFrame";
 import { getAvatarModel } from "@/lib/avatars3d";
 import type { FrameId } from "@/lib/cosmetics";
-import { getAvatarForm } from "@/lib/voxel-forms";
+import { getAvatarForms } from "@/lib/voxel-forms";
+import type { FormState } from "@/components/Avatar3D";
 import type { AvatarCustom, AvatarParts } from "@/lib/avatar-custom";
 
 // three.js se stáhne jen tehdy, když má zvolený avatar 3D model.
@@ -38,10 +39,10 @@ export function ProfileAvatar({
   transformLabels?: { to: string; back: string };
 }) {
   const model = getAvatarModel(id);
-  const form = getAvatarForm(id);
-  const formRef = useRef<(() => boolean) | null>(null);
-  const [transformed, setTransformed] = useState<{ model: string | null; on: boolean }>({ model, on: false });
-  const isTransformed = transformed.model === model && transformed.on;
+  const forms = getAvatarForms(id);
+  const formRef = useRef<(() => FormState) | null>(null);
+  const [transformed, setTransformed] = useState<{ model: string | null } & FormState>({ model, on: false, back: false });
+  const current = transformed.model === model ? transformed : { on: false, back: false };
   const [state, setState] = useState<{ model: string | null; status: "loading" | "ready" | "failed" }>({
     model,
     status: "loading",
@@ -76,19 +77,19 @@ export function ProfileAvatar({
           onParts={onParts}
           snapshotRef={snapshotRef}
           mood={mood}
-          form={form}
+          forms={forms}
           formRef={formRef}
           clickTransforms={Boolean(transformLabels)}
-          onTransform={(on) => setTransformed({ model, on })}
+          onTransform={(next) => setTransformed({ model, ...next })}
           onReady={() => setState({ model, status: "ready" })}
           onError={() => setState({ model, status: "failed" })}
         />
       </div>
-      {ready && form && transformLabels && (
+      {ready && forms && transformLabels && (
         <button
           type="button"
-          onClick={() => setTransformed({ model, on: formRef.current?.() ?? false })}
-          aria-pressed={isTransformed}
+          onClick={() => setTransformed({ model, ...(formRef.current?.() ?? { on: false, back: false }) })}
+          aria-pressed={current.on}
           className="btn-bouncy absolute bottom-0 right-0 z-10 flex min-h-11 items-center gap-1.5 border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1.5 text-sm font-bold text-[var(--foreground)]"
         >
           <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -96,7 +97,7 @@ export function ProfileAvatar({
             <rect x="14" y="14" width="7" height="7" rx="1" />
             <path d="M14 6.5h3.5V10M10 17.5H6.5V14" />
           </svg>
-          {isTransformed ? transformLabels.back : transformLabels.to}
+          {current.back ? transformLabels.back : transformLabels.to}
         </button>
       )}
     </div>
