@@ -1,5 +1,5 @@
 // Nezávislá kontrola vygenerovaných doplňujících otázek.
-// Projde prisma/content-extra/*/topup-9-arena.cjs a u každé otázky znovu
+// Projde prisma/content-extra/*/zz-topup-arena.cjs a u každé otázky znovu
 // spočítá odpověď z textu zadání (aritmetika, převody jednotek, procenta,
 // obvody, obsahy, objemy, rovnice, poměry) a porovná ji s uloženou odpovědí.
 // Jazykové otázky kontroluje proti zdrojovým dvojicím v prisma/content.
@@ -14,7 +14,7 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..");
 const CONTENT_DIR = path.join(ROOT, "prisma", "content");
 const EXTRA_DIR = path.join(ROOT, "prisma", "content-extra");
-const OUT_NAME = "topup-9-arena.cjs";
+const OUT_NAME = "zz-topup-arena.cjs";
 const PI = 3.14;
 // jazykové předměty, u nichž se kontrolují překladové dvojice
 const LANG_SUBJECTS = { ANGLICTINA: 1, NEMCINA: 1, RUSTINA: 1, FRANCOUZSTINA: 1, SPANELSTINA: 1 };
@@ -282,36 +282,141 @@ function numbersMatch(a, b) {
   return Math.abs(a - b) < 0.02 || Math.abs(a - b) < Math.abs(b) * 0.005;
 }
 
+// stejná instance compose jako v generátoru – při ověřování doplňkových
+// otázek ji přepneme na vyšší cíl, aby banka vrátila i facts použité top-upem
+const { compose } = require(path.join(__dirname, "course-facts", "_compose.cjs"));
+
+// dvojice pojem–popis vytěžené z banky (pro ověření „Patří pojem k popisu?“)
+const TERM_DEF_FWD = [
+  /^Co znamená pojem (.+)\?$/, /^Co si představit pod pojmem (.+)\?$/,
+  /^Co je (.+)\?$/, /^Co znamená (.+)\?$/, /^Jak bys popsal (.+)\?$/,
+  /^Které tvrzení platí pro (.+)\?$/, /^Co označuje výraz (.+)\?$/,
+  /^Vyber správný popis pojmu (.+)\.$/, /^K čemu se vztahuje pojem (.+)\?$/,
+  /^Čeho se týká pojem (.+)\?$/, /^Co vystihuje pojem (.+)\?$/,
+  /^Jaký je význam pojmu (.+)\?$/,
+];
+const TERM_DEF_REV = [
+  /^Který pojem znamená „(.+)“\?$/, /^Který pojem odpovídá popisu „(.+)“\?$/,
+  /^Který výraz odpovídá popisu „(.+)“\?$/, /^Který pojem popisuje: (.+)\?$/,
+  /^Které slovo označuje: (.+)\?$/, /^Jak se nazývá: (.+)\?$/,
+  /^Jak se nazývá jev: (.+)\?$/, /^Jak se nazývá pojem s významem „(.+)“\?$/,
+  /^Který útvar odpovídá popisu „(.+)“\?$/, /^Jaký pojem se skrývá za popisem „(.+)“\?$/,
+  /^Který výraz odpovídá: (.+)\?$/, /^Co označuje popis „(.+)“\?$/,
+  /^Které slovo odpovídá popisu „(.+)“\?$/, /^Který jev odpovídá pravidlu „(.+)“\?$/,
+  /^Jak se nazývá (.+)\?$/,
+];
+
 function verifyFacts(bank, rows, avoid = []) {
   // u znalostních otázek ověříme, že zadání i odpověď pochází z banky a že
   // mezi špatnými možnostmi není správná odpověď
   const problems = [];
   let checked = 0;
   const items = [];
+  const deepChosen = [];
+  const collect = (resolved, into, chosen) => {
+    for (const entry of resolved || []) {
+      const head = { prompt: entry[0], correct: entry[1], wrong: entry[2] };
+      into.push(head);
+      if (chosen) chosen.push(head);
+      for (const v of entry[5] || []) into.push({ prompt: v[0], correct: v[1], wrong: v[2] });
+    }
+  };
   // banka může být funkce: zavolá se se stejným seznamem zadání jako
-  // v generátoru, takže musí dát přesně tytéž otázky (jinak jsou soubory
-  // na disku zastaralé nebo se banka chová nedeterministicky)
+  // v generátoru. Základní otázky vznikly s cílem 20, doplňkové s vyšším
+  // cílem – ověříme proti sjednocení obou běhů.
   if (typeof bank === "function") {
-    bank = bank({ avoid }) || [];
+    const prev = compose.targetOverride;
+    compose.targetOverride = 170;
+    try { collect(bank({ avoid: [] }), items, deepChosen); } finally { compose.targetOverride = prev; }
+    // generátor doplňuje z dvojice běhů s avoid=[] (hluboký + normální);
+    // normální běh se skutečným avoid může dát jiný platný popis téhož pojmu.
+    // Sjednotíme všechny – odpověď je správná, pokud sedí na kterýkoli běh.
+    collect(bank({ avoid: [] }), items);
+    collect(bank({ avoid }), items);
+  } else {
+    collect(bank, items, deepChosen);
   }
-  for (const entry of bank || []) {
-    items.push({ prompt: entry[0], correct: entry[1], wrong: entry[2] });
-    for (const v of entry[5] || []) items.push({ prompt: v[0], correct: v[1], wrong: v[2] });
+  // jedno zadání může mít v různých bězích banky víc platných odpovědí
+  // (např. pojem má popis i rok); všechny jsou věcně správné, bereme kteroukoli
+  const byPrompt = new Map();
+  const addAnswer = (map, key, value) => {
+    const k = norm(key);
+    if (!map.has(k)) map.set(k, new Set());
+    map.get(k).add(norm(value));
+  };
+  for (const i of items) addAnswer(byPrompt, i.prompt, i.correct);
+  // dvojice pojem–popis jen ze zvolených zadání (stejně jako generátor)
+  const termDef = new Map();
+  const defTerm = new Map();
+  for (const i of deepChosen) {
+    const p = String(i.prompt).trim();
+    let term = null;
+    let def = null;
+    for (const re of TERM_DEF_FWD) { const m = p.match(re); if (m) { term = m[1]; def = String(i.correct).trim(); break; } }
+    if (!term) for (const re of TERM_DEF_REV) { const m = p.match(re); if (m) { term = String(i.correct).trim(); def = m[1]; break; } }
+    if (term && def) { addAnswer(termDef, term, def); addAnswer(defTerm, def, term); }
   }
-  const byPrompt = new Map(items.map((i) => [norm(i.prompt), i]));
+
+  const checkOptions = (row) => {
+    if (row[3].some((w) => norm(w) === norm(row[2]))) problems.push(`špatná možnost je shodná se správnou: ${row[1]}`);
+  };
+  // platné odpovědi na zadání: sjednocení přímých zadání banky a odvozených
+  // dvojic pojem–popis. Generátor může zvolit popis z jednoho běhu banky,
+  // zatímco jiný běh (s jiným avoid) přiřadí stejný pojem k jinému popisu –
+  // oba popisy jsou věcně správné, proto bereme kterýkoli.
+  const answersFor = (prompt) => {
+    const valid = new Set(byPrompt.get(norm(prompt)) || []);
+    for (const re of TERM_DEF_FWD) {
+      const mm = prompt.match(re);
+      if (mm) { const s = termDef.get(norm(mm[1])); if (s) for (const d of s) valid.add(d); break; }
+    }
+    for (const re of TERM_DEF_REV) {
+      const mm = prompt.match(re);
+      if (mm) { const s = defTerm.get(norm(mm[1])); if (s) for (const t of s) valid.add(t); break; }
+    }
+    return valid;
+  };
+  const checkDirect = (row, answers) => {
+    checked++;
+    if (!answers.has(norm(row[2]))) problems.push(`odpověď nesedí na banku (${[...answers].join(" / ")} vs ${row[2]}): ${row[1]}`);
+    checkOptions(row);
+  };
+
   for (const row of rows) {
-    const item = byPrompt.get(norm(row[1]));
-    if (!item) {
-      problems.push(`otázka není v bance: ${row[1]}`);
+    const prompt = String(row[1]);
+    const answer = String(row[2]);
+    const direct = answersFor(prompt);
+    if (direct.size) { checkDirect(row, direct); continue; }
+    // jiné formulace téhož zadání (obal „Vyber správnou odpověď. …“)
+    let m = prompt.match(/^(?:Vyber správnou odpověď\. |Která odpověď je správná\? |Rozhodni a vyber: )([\s\S]+)$/);
+    if (m) { const inner = answersFor(m[1]); if (inner.size) { checkDirect(row, inner); continue; } }
+    // ověření odpovědi: „Je odpověď „a“ správná na otázku „q“?“
+    m = prompt.match(/^Je odpověď „(.+)“ správná na otázku „(.+)“\?$/);
+    if (m) {
+      const valid = answersFor(m[2]);
+      if (valid.size) {
+        checked++;
+        const shownOk = valid.has(norm(m[1]));
+        const corr = answer.match(/^Ne, správná je „(.+)“\.$/);
+        const ok = shownOk ? norm(answer) === norm("Ano, je správná.") : !!corr && valid.has(norm(corr[1]));
+        if (!ok) problems.push(`ověření odpovědi nesedí: ${prompt}`);
+        checkOptions(row);
+        continue;
+      }
+    }
+    // ověření dvojice: „Patří pojem „t“ k popisu „d“?“
+    m = prompt.match(/^Patří pojem „(.+)“ k popisu „(.+)“\?$/);
+    if (m && termDef.has(norm(m[1]))) {
+      checked++;
+      const valid = termDef.get(norm(m[1]));
+      const shownOk = valid.has(norm(m[2]));
+      const corr = answer.match(/^Ne, patří k popisu „(.+)“\.$/);
+      const ok = shownOk ? norm(answer) === norm("Ano, patří.") : !!corr && valid.has(norm(corr[1]));
+      if (!ok) problems.push(`ověření dvojice nesedí: ${prompt}`);
+      checkOptions(row);
       continue;
     }
-    checked++;
-    if (norm(item.correct) !== norm(row[2])) {
-      problems.push(`odpověď nesedí na banku (${item.correct} vs ${row[2]}): ${row[1]}`);
-    }
-    if (row[3].some((w) => norm(w) === norm(row[2]))) {
-      problems.push(`špatná možnost je shodná se správnou: ${row[1]}`);
-    }
+    problems.push(`otázka není v bance: ${prompt}`);
   }
   return { checked, problems };
 }
@@ -403,28 +508,70 @@ function verifyLanguage(courseIndex, rows) {
     return h.split(" ").includes(n) || stem(h) === stem(n);
   };
 
+  // šablony zadání → [regulární výraz, zda je odpovědí cizí slovo]
+  const FORMS = [
+    [/^Které slovo znamená „(.+)“\?$/, true],
+    [/^Co znamená (.+) v češtině\?$/, false],
+    [/^Co znamená (.+)\?$/, false],
+    [/^Přelož do cizího jazyka: „(.+)“$/, true],
+    [/^Přelož do češtiny: (.+)$/, false],
+    [/^Který výraz odpovídá českému „(.+)“\?$/, true],
+    [/^Jaký je český význam slova (.+)\?$/, false],
+    [/^Vyber správný překlad slova „(.+)“\.$/, true],
+    [/^Vyber správný překlad slova (.+)\.$/, false],
+    [/^Jak se řekne „(.+)“\?$/, true],
+    [/^Který výraz znamená „(.+)“\?$/, true],
+    [/^Co je (.+)\?$/, false],
+    [/^Najdi český ekvivalent: (.+)$/, false],
+    [/^Správný překlad „(.+)“ je…$/, true],
+    [/^Správný překlad (.+) je…$/, false],
+    [/^Které slovo odpovídá českému „(.+)“\?$/, true],
+    [/^Jaký český výraz odpovídá (.+)\?$/, false],
+    [/^Vyber překlad, který sedí: „(.+)“$/, true],
+    [/^Vyber překlad, který sedí: (.+)$/, false],
+    [/^Do cizího jazyka přelož: „(.+)“$/, true],
+    [/^Do češtiny přelož: (.+)$/, false],
+    [/^Přelož slovo „(.+)“\.$/, true],
+    [/^Přelož slovo (.+)\.$/, false],
+    [/^Jak zní překlad „(.+)“\?$/, true],
+    [/^Jak zní český překlad (.+)\?$/, false],
+    [/^Který výraz je překladem „(.+)“\?$/, true],
+    [/^Který český výraz je překladem (.+)\?$/, false],
+    [/^Co znamená (.+) v češtině\?$/, false],
+    [/^Jak se vyjádří „(.+)“ v cizím jazyce\?$/, true],
+    [/^Vyber správný cizí výraz pro „(.+)“\.$/, true],
+    [/^Vyber správný český výraz pro (.+)\.$/, false],
+    [/^Najdi překlad k „(.+)“\.$/, true],
+    [/^Najdi překlad k (.+)\.$/, false],
+  ];
+
   for (const row of rows) {
     const prompt = String(row[1]);
     const correct = String(row[2]);
+    // ověření překladu: „Je překlad „cs“ → target správný?“ (pravda/nepravda)
+    const tv = prompt.match(/^Je překlad „(.+)“ → (.+) správný\?$/);
+    if (tv) {
+      const sources = courseIndex.get(norm(tv[1]));
+      if (!sources || !sources.length) { problems.push(`heslo „${tv[1]}“ není v obsahu kurzu: ${prompt}`); continue; }
+      checked++;
+      const claimed = tv[2];
+      const isTrue = sources.some((src) => matches(src.target, claimed));
+      const realTargets = sources.map((x) => x.target);
+      if (isTrue) {
+        if (norm(correct) !== norm("Ano, je správný.")) problems.push(`ověření překladu: čekáno „Ano, je správný.“: ${prompt}`);
+      } else {
+        const ok = realTargets.some((t) => norm(correct) === norm(`Ne, správně je ${t}.`));
+        if (!ok) problems.push(`ověření překladu: oprava nesedí (${realTargets.join(" / ")}): ${prompt}`);
+      }
+      continue;
+    }
     // najdeme heslový tvar podle šablony zadání
     let needle = null;
     let wantTarget = false;
-    const p1 = prompt.match(/^Které slovo znamená „(.+)“\?$/);
-    const p2 = prompt.match(/^Co znamená (.+)\?$/);
-    const p3 = prompt.match(/^Přelož do cizího jazyka: „(.+)“$/);
-    const p4 = prompt.match(/^Přelož do češtiny: (.+)$/);
-    const p5 = prompt.match(/^Který výraz odpovídá českému „(.+)“\?$/);
-    const p6 = prompt.match(/^Jaký je český význam slova (.+)\?$/);
-    const p7 = prompt.match(/^Vyber správný překlad slova „(.+)“\.$/);
-    const p8 = prompt.match(/^Vyber správný překlad slova (.+)\.$/);
-    if (p1) { needle = p1[1]; wantTarget = true; }
-    else if (p2) { needle = p2[1]; wantTarget = false; }
-    else if (p3) { needle = p3[1]; wantTarget = true; }
-    else if (p4) { needle = p4[1]; wantTarget = false; }
-    else if (p5) { needle = p5[1]; wantTarget = true; }
-    else if (p6) { needle = p6[1]; wantTarget = false; }
-    else if (p7) { needle = p7[1]; wantTarget = true; }
-    else if (p8) { needle = p8[1]; wantTarget = false; }
+    for (const [re, target] of FORMS) {
+      const m = prompt.match(re);
+      if (m) { needle = m[1]; wantTarget = target; break; }
+    }
     if (needle === null) continue;
     const sources = courseIndex.get(norm(needle));
     if (!sources || !sources.length) {
@@ -535,8 +682,8 @@ function main() {
       const CZ = /[ěščřžýáíéůúťďň]/;
       const isVocabRow = (r) => {
         const p = String(r[1]);
-        if (/^(Přelož do cizího jazyka|Přelož do češtiny|Který výraz odpovídá|Jaký je český význam|Vyber správný překlad|Které slovo znamená)/.test(p)) return true;
-        const m = p.match(/^Co znamená (?:pojem )?(.+?)\??$/);
+        if (/^(Přelož do cizího jazyka|Přelož do češtiny|Který výraz odpovídá českému|Jaký je český význam|Vyber správný překlad|Které slovo znamená|Jak se řekne|Který výraz znamená|Najdi český ekvivalent|Správný překlad|Které slovo odpovídá českému|Jaký český výraz odpovídá|Vyber překlad, který sedí|Do cizího jazyka přelož|Do češtiny přelož|Přelož slovo|Jak zní překlad|Jak zní český překlad|Který výraz je překladem|Který český výraz je překladem|Jak se vyjádří|Vyber správný cizí výraz|Vyber správný český výraz|Najdi překlad k|Je překlad|Co znamená .+ v češtině\?)/.test(p)) return true;
+        const m = p.match(/^Co (?:znamená(?: pojem)?|je) (.+?)\??$/);
         if (!m) return false;
         return !CZ.test(m[1]);
       };

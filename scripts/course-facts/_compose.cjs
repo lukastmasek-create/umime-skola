@@ -47,6 +47,7 @@ function normFact(fact) {
 function dedupeItems(items) {
   const promptAnswer = new Map();
   const answerOwner = new Map();
+  const termAnswer = new Map();
   const out = [];
   for (const item of items) {
     // zadání už bylo použité s jinou odpovědí → zahodit celý fakt
@@ -54,6 +55,15 @@ function dedupeItems(items) {
       const prev = promptAnswer.get(norm(p));
       return prev !== undefined && prev !== item.answer;
     })) continue;
+    // při doplňování: stejný pojem se dvěma různými odpověďmi (např. rok i
+    // popis téhož jevu) by vytvořil nejednoznačné otázky – druhý fakt zahodíme
+    if (compose.targetOverride) {
+      const terms = item.prompts
+        .map((p) => { const m = String(p).match(/^Co (?:je|znamená)(?: pojem)? (.+)\?$/); return m ? norm(m[1]) : null; })
+        .filter(Boolean);
+      if (terms.some((t) => termAnswer.has(t) && termAnswer.get(t) !== norm(item.answer))) continue;
+      for (const t of terms) if (!termAnswer.has(t)) termAnswer.set(t, norm(item.answer));
+    }
     // odpověď už jednou jako popis má jiný pojem → zahodit (nejednoznačné);
     // pravopisná cvičení mají stejnou odpověď (písmeno) u různých slov, tam
     // se pravidlo neuplatní – každé zadání míří na jiné slovo
@@ -90,7 +100,10 @@ function wrongsFor(extra, answer, seed) {
  * @param {Object} opts  { seed, target }
  */
 function compose(facts, opts = {}) {
-  const target = opts.target || 20;
+  // `compose.targetOverride` (nastavuje generátor při doplňování na 30/obtížnost)
+  // povolí víc otázek z téže banky; bez něj zůstává výstup beze změny (20).
+  const topUp = !!compose.targetOverride;
+  const target = opts.target || compose.targetOverride || 20;
   const banned = new Set((opts.avoid || []).map(norm));
   const seed = opts.seed || 1;
   const items = dedupeItems(facts.map(normFact));
@@ -103,7 +116,7 @@ function compose(facts, opts = {}) {
   const rows = [];
   const used = new Set();
   const answerCount = new Map();
-  const MAX_PER_ANSWER = 2;
+  const MAX_PER_ANSWER = opts.maxPerAnswer || (topUp ? 12 : 2);
 
   const tryAdd = (level, item, prompt) => {
     const p = String(prompt).trim();
@@ -116,6 +129,19 @@ function compose(facts, opts = {}) {
     if (/^Který pojem znamená „(.+)“\?$/.test(p)) {
       const d = p.match(/^Který pojem znamená „(.+)“\?$/)[1];
       variants.push(`Jak se nazývá: ${d}?`, `Který výraz odpovídá popisu „${d}“?`, `Který pojem popisuje: ${d}?`);
+    }
+    // při doplňování víc formulací ze stejného faktu (jen když je cíl vyšší)
+    if (topUp) {
+      const fwd = p.match(/^Co (?:je|znamená)(?: pojem)? (.+)\?$/) || p.match(/^Co si představit pod pojmem (.+)\?$/) || p.match(/^Jak bys popsal (.+)\?$/);
+      if (fwd) {
+        const x = fwd[1];
+        variants.push(`Vyber správný popis pojmu ${x}.`, `K čemu se vztahuje pojem ${x}?`, `Čeho se týká pojem ${x}?`, `Co vystihuje pojem ${x}?`, `Jaký je význam pojmu ${x}?`);
+      }
+      const rev = p.match(/^Který pojem (?:znamená|odpovídá popisu|popisuje) „?(.+?)“?\?$/) || p.match(/^Jak se nazývá(?: jev| pojem s významem)?:? ?„?(.+?)“?\?$/) || p.match(/^Které slovo označuje: (.+)\?$/);
+      if (rev) {
+        const d = rev[1];
+        variants.push(`Jaký pojem se skrývá za popisem „${d}“?`, `Který výraz odpovídá: ${d}?`, `Co označuje popis „${d}“?`, `Jak se nazývá pojem s významem „${d}“?`, `Které slovo odpovídá popisu „${d}“?`);
+      }
     }
     if (!p) return false;
     // vyber první variantu zadání, která nekoliduje se stávajícími otázkami
