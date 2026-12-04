@@ -65,6 +65,11 @@
   gap: 10px;
 }
 
+.settings-preview:has(> input:focus-visible) {
+  outline: 3px solid var(--focus-ring, var(--brand-500));
+  outline-offset: 2px;
+}
+
 .settings-choice,
 .settings-switch,
 .pro-tabs .btn-bouncy {

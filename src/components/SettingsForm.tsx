@@ -180,13 +180,13 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
         <div className="flex flex-col gap-4">
           <SettingRow title={look.themes} hint={look.themesHint}>
             <div role="radiogroup" aria-label={look.themes} className="settings-theme-grid">
-              <PreviewCard active={theme === "light"} onClick={() => applyTheme("light")} label={dict.settings.themeLight}>
+              <PreviewCard active={theme === "light"} name="settings-theme" value="light" onChange={() => applyTheme("light")} label={dict.settings.themeLight}>
                 <ThemeMini mode="light" />
               </PreviewCard>
-              <PreviewCard active={theme === "dark"} onClick={() => applyTheme("dark")} label={dict.settings.themeDark}>
+              <PreviewCard active={theme === "dark"} name="settings-theme" value="dark" onChange={() => applyTheme("dark")} label={dict.settings.themeDark}>
                 <ThemeMini mode="dark" />
               </PreviewCard>
-              <PreviewCard active={theme === "system"} onClick={() => applyTheme("system")} label={dict.settings.themeSystem}>
+              <PreviewCard active={theme === "system"} name="settings-theme" value="system" onChange={() => applyTheme("system")} label={dict.settings.themeSystem}>
                 <ThemeMini mode="split" />
               </PreviewCard>
             </div>
