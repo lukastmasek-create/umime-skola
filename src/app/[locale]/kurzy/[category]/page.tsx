@@ -284,7 +284,7 @@ export default async function CategoryPage({
                                 </span>
                               )}
                             </div>
-                            <h4 className="text-lg font-semibold">{course.title}</h4>
+                            <h4 className="text-lg font-bold">{course.title}</h4>
                             {course.description && (
                               <p className="text-sm text-[var(--muted)]">
                                 {course.description}
