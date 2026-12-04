@@ -9,7 +9,7 @@ export default async function FarmPage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
 
   return (
-    <GamePageScenery variant="grove">
+    <GamePageScenery variant="grove" idleWorld="farma">
       <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <FarmGame locale={locale as Locale} />

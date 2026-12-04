@@ -3,7 +3,7 @@
 // npm dependencies and Chromium (set CHROMIUM if it is not at /usr/bin/chromium).
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { basename, extname, resolve, relative, sep } from "node:path";
+import { extname, resolve, relative, sep } from "node:path";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
 
@@ -153,7 +153,7 @@ function previewTasks(file) {
     { id: "loop", target: path + ".webp", width: 288, height: 288, samples: 24 },
     { id: "preview", target: path + ".png", width: 512, height: 512 },
   ]];
-  return ["prop", [{ id: "preview", target: "public/room/furniture/" + basename(path) + ".webp", width: 256, height: 256 }]];
+  throw new Error(`No preview layout defined for ${file}`);
 }
 
 try {

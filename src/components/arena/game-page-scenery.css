@@ -60,6 +60,14 @@ main.world:has(> .game-page-scenery) {
   mask-image: linear-gradient(#000 12%, #0009 52%, transparent 100%);
 }
 
+.game-page-backdrop[data-idle-world]::before {
+  block-size: min(100%, 51rem);
+  background:
+    linear-gradient(color-mix(in srgb, var(--scenery-sky) 30%, transparent), var(--scenery-ground)),
+    var(--idle-scenery) center 38% / cover no-repeat;
+  mask-image: linear-gradient(#000 18%, #000d 52%, transparent 100%);
+}
+
 .game-page-backdrop::after {
   inset-block-end: 0;
   block-size: clamp(5rem, 19svh, 13rem);

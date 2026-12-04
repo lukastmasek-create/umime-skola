@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PxHeader, PxIcon, PxStage, type PxIconName } from "@/components/pixel/PixelKit";
-import { PxScene } from "@/components/pixel/PixelScene";
+import Image from "next/image";
 import { IdleHub } from "@/components/idle/IdleHub";
 import { getIdleText } from "@/i18n/idle";
 import { isLocale, tr8, type Locale } from "@/i18n/config";
@@ -17,9 +17,6 @@ const solo = tr8("Pro jednoho", "Single-player", "Einzelspieler", "Для одн
 const worlds = tr8("Herní světy", "Game worlds", "Spielwelten", "Игровые миры", "Ігрові світи", "ゲームの世界", "Mundos de juego", "Mondes de jeu");
 
 const HOT_ICON: PxIconName[] = ["door", "heart", "star", "chest", "star"];
-
-// Vyrenderovaná diorámata (pás 24 snímků) ve stejném pořadí jako hry.
-const ART = ["zakladna", "mazlicci", "farma", "mesto", "ekonomika"] as const;
 
 export const generateMetadata = staticPageMetadata("/stale-hry");
 
@@ -75,8 +72,15 @@ export default async function IdleGamesPage({
                 const body = (
                   <>
                     <div className="game-library-art">
-                      {ART[i] ? (
-                        <PxScene id={ART[i]} className="game-library-scene" />
+                      {path ? (
+                        <Image
+                          src={`/arena/idle-${path}.webp`}
+                          alt=""
+                          width={1250}
+                          height={690}
+                          className="game-library-scene game-library-voxel-cover"
+                          unoptimized
+                        />
                       ) : (
                         <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center text-[#14112f]">
                           <PxIcon name="chest" scale={8} />

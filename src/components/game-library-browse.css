@@ -190,6 +190,15 @@
   animation: none;
 }
 
+.game-library-art .game-library-scene.game-library-voxel-cover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  translate: none;
+}
+
 /* The dioramas stay still until hovered or focused. Only the active card animates. */
 .game-library-art .px-fr { animation-play-state: paused; }
 :root[data-motion="off"] .game-library-art .px-fr { animation: none; }

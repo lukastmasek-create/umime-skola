@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { GameSlug } from "@/lib/games";
 import "./game-page-scenery.css";
 import "./game-compact.css";
@@ -6,6 +6,8 @@ import "./game-compact.css";
 type GameScenery =
   | "maze" | "orbit" | "grove" | "keep" | "blocks" | "sparks"
   | "puzzle" | "plaza" | "city" | "calendar" | "molecules" | "circuits";
+
+type IdleWorld = "zakladna" | "mazlicci" | "farma" | "mesto" | "ekonomika";
 
 const GAME_SCENERY = {
   "space-invaders": "orbit",
@@ -43,15 +45,22 @@ export function getGameScenery(game: GameSlug): GameScenery {
 export function GamePageScenery({
   variant,
   className = "",
+  idleWorld,
   children,
 }: {
   variant: GameScenery;
   className?: string;
+  idleWorld?: IdleWorld;
   children: ReactNode;
 }) {
   return (
     <div className={`game-page-scenery ${className}`} data-game-scenery={variant} data-no-reveal>
-      <div className="game-page-backdrop" aria-hidden="true">
+      <div
+        className="game-page-backdrop"
+        data-idle-world={idleWorld}
+        style={idleWorld ? { "--idle-scenery": `url(/arena/idle-${idleWorld}.webp)` } as CSSProperties : undefined}
+        aria-hidden="true"
+      >
         <span className="game-page-sparks" />
       </div>
       {children}

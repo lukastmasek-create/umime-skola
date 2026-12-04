@@ -8,7 +8,7 @@
 // car_<barva>_<x|y> a train_<lead|wagon>_<x|y> (vystředěné na bod na zemi).
 
 import { CITY_SIZE, footprint, getItem, type Placed } from "@/lib/idle/city";
-import { vehicleParts, type Traffic } from "./city-traffic";
+import { createTraffic, vehicleParts, type Traffic } from "./city-traffic";
 import { drawBirds, drawLiveEffects } from "./city-effects";
 
 export const TW = 64;
@@ -93,7 +93,7 @@ function shade(hex: string, amount: number): string {
   const r = f((n >> 16) & 255);
   const g = f((n >> 8) & 255);
   const b = f(n & 255);
-  return `rgb(${r},${g},${b})`;
+  return "#" + [r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("");
 }
 
 function hash(a: number, b: number): number {
@@ -181,6 +181,20 @@ function box(
   const rightWall = shade(wall, -0.3);
   poly(ctx, [D, C, C0, D0], leftWall, "rgba(0,0,0,0.25)");
   poly(ctx, [C, B, B0, C0], rightWall, "rgba(0,0,0,0.25)");
+  const brickRows = Math.max(1, Math.round((z1 - z0) / 3.8));
+  for (const [bottom, end, top, opposite, length, face] of [
+    [D0, C0, D, C, w, leftWall], [C0, B0, C, B, h, rightWall],
+  ] as const) {
+    const cols = Math.max(2, Math.round(length * 7));
+    for (let row = 0; row < brickRows; row++) {
+      for (let col = row % 2; col < cols; col++) {
+        const texture = hash(col + (opts.seed ?? 0), row + length);
+        if (texture > .46) continue;
+        wallRect(ctx, bottom, end, top, opposite, (col + .10) / cols, (col + .92) / cols,
+          (row + .12) / brickRows, (row + .87) / brickRows, shade(face, texture > .21 ? .09 : -.09));
+      }
+    }
+  }
 
   if (opts.windows) {
     const { cols, rows, lit, glass } = opts.windows;
@@ -226,18 +240,31 @@ function box(
 
   if (opts.roofStyle === "gable") {
     const rh = Math.min(16, (z1 - z0) * 0.7 + 6);
-    if (w >= h) {
-      const R1 = P(gx, gy + h / 2, z1 + rh);
-      const R2 = P(gx + w, gy + h / 2, z1 + rh);
-      poly(ctx, [A, B, R2, R1], shade(roof, -0.25), "rgba(0,0,0,0.25)");
-      poly(ctx, [C, B, R2], rightWall, "rgba(0,0,0,0.25)");
-      poly(ctx, [D, C, R2, R1], roof, "rgba(0,0,0,0.3)");
-    } else {
-      const R1 = P(gx + w / 2, gy, z1 + rh);
-      const R2 = P(gx + w / 2, gy + h, z1 + rh);
-      poly(ctx, [A, D, R2, R1], shade(roof, -0.25), "rgba(0,0,0,0.25)");
-      poly(ctx, [D, C, R2], leftWall, "rgba(0,0,0,0.25)");
-      poly(ctx, [C, B, R1, R2], roof, "rgba(0,0,0,0.3)");
+    poly(ctx, [A, B, C, D], roof);
+    const acrossX = w < h;
+    const steps = 7;
+    for (let i = 0; i < steps; i++) {
+      const inset = (i / steps) * (acrossX ? w : h) * .485;
+      const rx = gx + (acrossX ? inset : 0), ry = gy + (acrossX ? 0 : inset);
+      const rw = w - (acrossX ? inset * 2 : 0), rd = h - (acrossX ? 0 : inset * 2);
+      const base = z1 + rh * i / steps;
+      const top = base + rh / steps;
+      const l = P(rx, ry + rd, top), c = P(rx + rw, ry + rd, top), r = P(rx + rw, ry, top);
+      const t = P(rx, ry, top);
+      poly(ctx, [l, c, P(rx + rw, ry + rd, base), P(rx, ry + rd, base)], shade(roof, -.19));
+      poly(ctx, [c, r, P(rx + rw, ry, base), P(rx + rw, ry + rd, base)], shade(roof, -.32));
+      poly(ctx, [t, r, c, l], shade(roof, i % 2 ? .14 : .08));
+      const length = acrossX ? rd : rw;
+      const count = Math.max(2, Math.round(length * 9));
+      for (let j = 0; j < count; j++) {
+        const shadeTile = hash(j, i + length);
+        if (shadeTile < .4) continue;
+        const u = (j + .13) / count, v = (j + .77) / count;
+        const p = acrossX
+          ? [P(rx + rw, ry + rd * u, top), P(rx + rw, ry + rd * v, top), P(rx + rw, ry + rd * v, base), P(rx + rw, ry + rd * u, base)]
+          : [P(rx + rw * u, ry + rd, top), P(rx + rw * v, ry + rd, top), P(rx + rw * v, ry + rd, base), P(rx + rw * u, ry + rd, base)];
+        poly(ctx, p, shade(roof, (acrossX ? -.32 : -.19) + shadeTile * .16));
+      }
     }
   } else {
     poly(ctx, [A, B, C, D], roof, "rgba(0,0,0,0.3)");
@@ -261,11 +288,16 @@ function tree(ctx: CanvasRenderingContext2D, cx: number, cy: number, seed: numbe
   const tints = ["#3f9d4a", "#4aa84f", "#5cb85c", "#3a8f55"];
   const c = tints[Math.floor(seed * 4) % 4];
   ellipseAt(ctx, cx, cy + 2 * scale, 11 * scale, 5 * scale, "rgba(0,0,0,0.22)");
-  ctx.fillStyle = "#6b4a2b";
-  ctx.fillRect(cx - 2 * scale, cy - 12 * scale, 4 * scale, 14 * scale);
-  ellipseAt(ctx, cx, cy - 20 * scale, 11 * scale, 10 * scale, shade(c, -0.18));
-  ellipseAt(ctx, cx - 3 * scale, cy - 24 * scale, 9 * scale, 8 * scale, c);
-  ellipseAt(ctx, cx + 4 * scale, cy - 21 * scale, 7 * scale, 6 * scale, shade(c, 0.12));
+  const center = unproject(cx, cy);
+  const x = center.gx, y = center.gy;
+  box(ctx, x - .07 * scale, y - .07 * scale, .14 * scale, .14 * scale, 0, 15 * scale, "#8c6748", "#a58057");
+  for (const [dx, dy, z, width, tint] of [
+    [-.18, -.07, 12, .36, -.12], [.03, -.14, 14, .29, -.04], [-.07, .04, 13, .33, .05],
+    [-.15, -.08, 19, .32, .04], [.02, .04, 21, .22, .12], [-.11, -.04, 24, .20, .15],
+  ]) {
+    box(ctx, x + dx * scale, y + dy * scale, width * scale, width * scale, z * scale, (z + 6) * scale,
+      shade(c, tint), shade(c, tint + .13));
+  }
 }
 
 function bush(ctx: CanvasRenderingContext2D, cx: number, cy: number, seed: number) {
@@ -1320,12 +1352,25 @@ function drawBuilding(ctx: CanvasRenderingContext2D, id: string, gx: number, gy:
       break;
     }
     case "spire": {
-      const base = P(gx + w / 2, gy + h / 2, art.hz + 8);
-      poly(ctx, [[base[0] - 9, base[1]], [base[0], base[1] - 38], [base[0] + 9, base[1]]], shade(art.roof, 0.05), "rgba(0,0,0,0.3)");
-      poly(ctx, [[base[0], base[1] + 2], [base[0], base[1] - 38], [base[0] + 9, base[1]]], "rgba(0,0,0,0.2)");
-      ctx.fillStyle = "#ffd24d";
-      ctx.fillRect(base[0] - 0.8, base[1] - 50, 1.6, 12);
-      ctx.fillRect(base[0] - 3.5, base[1] - 46, 7, 1.6);
+      const pair = id === "cathedral";
+      const centers = pair
+        ? [[gx + w * .17, gy + h * .74], [gx + w * .70, gy + h * .74]]
+        : [[gx + w / 2, gy + h / 2]];
+      for (const [tx, ty] of centers) {
+        const half = pair ? .23 : .19;
+        const top = art.hz + (pair ? 18 : 12);
+        box(ctx, tx - half, ty - half, half * 2, half * 2, art.hz - 11, top,
+          "#cdd1ce", "#6f8e98", { windows: { cols: 2, rows: 2, lit: night > NIGHT_LIT, glass: "#537eac" } });
+        for (let i = 0; i < 10; i++) {
+          const r = half - i * half * .092;
+          box(ctx, tx - r, ty - r, 2 * r, 2 * r, top + i * 2.45, top + (i + 1) * 2.45,
+            pair ? "#538a87" : art.roof, pair ? "#81b3a5" : shade(art.roof, .22));
+        }
+        const apex = P(tx, ty, top + 24);
+        ctx.fillStyle = "#ffd24d";
+        ctx.fillRect(apex[0] - 1, apex[1] - 9, 2, 10);
+        ctx.fillRect(apex[0] - 3, apex[1] - 7, 6, 2);
+      }
       break;
     }
     case "dome": {
@@ -1604,6 +1649,65 @@ const CAR_SPRITES: Record<string, string> = {
   "#8b5cf6": "fialove",
   "#14b8a6": "tyrkysove",
 };
+
+/** Render one static map asset in its original atlas footprint. */
+export function drawCitySprite(ctx: CanvasRenderingContext2D, key: string, width: number, height: number) {
+  const scale = 2;
+  const car = /^car_([a-z]+)_([xy])$/.exec(key);
+  const train = /^train_(lead|wagon)_([xy])$/.exec(key);
+  if (car || train) {
+    const alongX = (car ?? train)?.[2] === "x";
+    const color = car ? Object.keys(CAR_SPRITES).find((value) => CAR_SPRITES[value] === car[1]) ?? "#df7282"
+      : train?.[1] === "lead" ? "#d95d69" : "#547eac";
+    const len = train ? .68 : .49, wid = train ? .28 : .23;
+    const w = alongX ? len : wid, h = alongX ? wid : len;
+    ctx.setTransform(scale, 0, 0, scale, width / 2, height / 2);
+    box(ctx, -w / 2, -h / 2, w, h, 0, train ? 9 : 6, color, shade(color, .21));
+    box(ctx, -w * .27, -h * .28, w * .55, h * .55, train ? 9 : 6, train ? 13 : 10, "#789bb5", "#c5e1e6");
+    box(ctx, w * .16, h * .26, w * .16, h * .15, 2, 4, "#ffe7ae", "#ffefca");
+    return;
+  }
+  const ground = key.startsWith("grass_");
+  const road = /^road_(\d+)$/.exec(key);
+  const track = /^(rail|crossing)_(x|y|xy)$/.exec(key);
+  if (ground || road || track) {
+    ctx.setTransform(scale, 0, 0, scale, width / 2, height - TH * scale);
+    const color = ground ? key.endsWith("a") ? "#68a665" : "#71ad68" : "#75906b";
+    drawPaving(ctx, 1, 1, color);
+    const neighbours = (mask: number) => new Set([1, 2, 4, 8].filter((bit) => (bit & mask) !== 0)
+      .map((bit) => bit === 1 ? 1 : bit === 2 ? -1 : bit === 4 ? CITY_SIZE : -CITY_SIZE));
+    const tracks = neighbours(track?.[2] === "xy" ? 15 : track?.[2] === "y" ? 12 : 3);
+    if (road || track?.[1] === "crossing") drawRoad(ctx, 0, 0, neighbours(road ? Number(road[1]) : track?.[2] === "y" ? 3 : 12),
+      tracks, track?.[1] === "crossing", null);
+    else if (track) drawRails(ctx, 0, 0, tracks);
+    return;
+  }
+
+  const id = key.replace(/_noc$/, "").replace(/_r$/, "");
+  const def = getItem(id);
+  if (!def) throw new Error(`Unknown City sprite ${key}`);
+  const [w, h] = footprint(def, key.endsWith("_r") || key.endsWith("_r_noc") ? 1 : 0);
+  ctx.setTransform(scale, 0, 0, scale, h * TW, height - (w + h) * TH);
+  if (!["tree", "bush", "bench", "bin", "flag", "lamp", "mailbox", "statue", "flowerbed"].includes(id)) {
+    const scenery = ["cottage", "house", "forest", "park", "pond", "lake", "mountain", "allotments"].includes(id);
+    drawPaving(ctx, w, h, scenery ? "#7daf68" : "#a5a8a0");
+  }
+  const scene: Scene = {
+    items: [], notWorking: new Set(), ghosts: [], hover: null, selected: null,
+    night: Number(key.endsWith("_noc")), time: 0, traffic: createTraffic(), sprites: null,
+  };
+  drawItem(ctx, id, 0, 0, w, h, scene, new Set());
+}
+
+function drawPaving(ctx: CanvasRenderingContext2D, w: number, h: number, color: string) {
+  const segments = 8;
+  for (let y = 0; y < h * segments; y++) {
+    for (let x = 0; x < w * segments; x++) {
+      const tone = (hash(x + .1, y + .3) - .55) * .19;
+      groundDiamond(ctx, x / segments, y / segments, 1 / segments, 1 / segments, shade(color, tone));
+    }
+  }
+}
 
 // --- hlavní kreslení ---
 
