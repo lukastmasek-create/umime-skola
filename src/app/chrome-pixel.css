@@ -438,18 +438,19 @@ body > footer.site-footer.chrome-px {
   position: relative;
   inset: auto;
   z-index: 0;
-  inline-size: min(100%, 78rem);
-  block-size: min(65vw, 42rem);
-  margin: 1rem auto 0;
+  inline-size: 100%;
+  block-size: min(66.67vw, 52rem);
+  margin: 1rem 0 0;
   background-position: center 20%;
   opacity: 1;
   mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent);
 }
 @media (max-width: 1023px) {
   .sf-scene--christmas {
-    inline-size: min(100%, 28rem);
+    inline-size: 100%;
     block-size: auto;
     aspect-ratio: 2 / 3;
+    max-block-size: 44rem;
     background-position: center;
   }
 }

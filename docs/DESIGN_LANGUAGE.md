@@ -206,7 +206,7 @@ At the user's request the homepage shows one "Pokračuj v učení" card above th
 
 ### Christmas backgrounds (2026-12-03)
 
-From 1 to 26 December (visitor's local date) `pickScenes` in `src/lib/home-scenes.ts` returns the fixed Christmas set instead of the time/season pool: hero (top of the homepage), page (lower homepage) and footer, in `public/home/christmas/<hero|page|footer>-v1.webp` (1536 × 1024) with portrait `-mobile.webp` files (1024 × 1536) used below 1024px through the `--scene` / `--scene-m` custom properties on `.hp-home-scene` and `.sf-scene`. Sources are in `docs/art-sources/christmas/`, prompts in `docs/CHRISTMAS_BACKGROUND_PROMPTS.md`. The page and footer pictures contain a tiny Santa sleigh, as requested. The footer scene shows on every route, not just the homepage.
+From 1 to 26 December (visitor's local date) `pickScenes` in `src/lib/home-scenes.ts` returns the fixed Christmas set instead of the time/season pool: hero (top of the homepage), page (lower homepage) and footer, in `public/home/christmas/<hero|page|footer>-v1.webp` (1536 × 1024) with portrait `-mobile.webp` files (1024 × 1536) used below 1024px through the `--scene` / `--scene-m` custom properties on `.hp-home-scene` and `.sf-scene`. Sources are in `docs/art-sources/christmas/`, prompts in `docs/CHRISTMAS_BACKGROUND_PROMPTS.md`. The page and footer pictures contain a tiny Santa sleigh, as requested. The footer scene shows on every route, not just the homepage. In the footer the Christmas picture spans the full page width (`.sf-scene--christmas` in `chrome-pixel.css`), no side margins, height capped at 52rem on desktop and 44rem on portrait.
 
 ### Wide, compact game interfaces (2026-12-03)
 
