@@ -14,6 +14,16 @@ import { Countdown, EndsIn, Leaderboard, OptionButton, TeamScores } from "./shar
 
 const lockLabel = tr8("Zamknout připojování", "Lock joining", "Beitritt sperren", "Закрыть вход", "Закрити вхід", "参加をロック", "Cerrar el acceso", "Fermer les inscriptions");
 const unlockLabel = tr8("Povolit připojování", "Allow joining", "Beitritt erlauben", "Открыть вход", "Відкрити вхід", "参加を許可", "Permitir el acceso", "Ouvrir les inscriptions");
+const manualCopyLabel = tr8(
+  "Odkaz ke hře. Zkopírujte ho ručně.",
+  "Game link. Copy it manually.",
+  "Spiellink. Kopiere ihn manuell.",
+  "Ссылка на игру. Скопируйте её вручную.",
+  "Посилання на гру. Скопіюйте його вручну.",
+  "ゲームのリンクです。手動でコピーしてください。",
+  "Enlace del juego. Cópialo manualmente.",
+  "Lien du jeu. Copiez-le manuellement.",
+);
 
 export function HostView({
   locale,
@@ -32,6 +42,7 @@ export function HostView({
   const [error, setError] = useState<string | null>(null);
   const locked = view.settings.joinLocked === true;
   const [copied, setCopied] = useState(false);
+  const [showCopyFallback, setShowCopyFallback] = useState(false);
   const unit = view.mode === "GOLD" ? t.end.gold : view.mode === "RACE" ? t.end.progress : view.mode === "SURVIVAL" ? t.end.lives : t.end.score;
   const teamNames = t.play.teamNames;
   const teams = view.teams && <TeamScores teams={view.teams} names={teamNames} />;
@@ -99,11 +110,30 @@ export function HostView({
                 await navigator.clipboard.writeText(joinUrl);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1500);
-              } catch {}
+              } catch {
+                setCopied(false);
+                setShowCopyFallback(true);
+              }
             }}
           >
             {copied ? t.lobby.copied : t.lobby.copyLink}
           </button>
+          <p role="status" className="sr-only">
+            {copied ? t.lobby.copied : showCopyFallback ? manualCopyLabel[locale] : ""}
+          </p>
+          {showCopyFallback && (
+            <label className="grid w-full min-w-0 max-w-sm gap-2 text-left text-sm font-semibold [overflow-wrap:anywhere]">
+              {manualCopyLabel[locale]}
+              <input
+                type="text"
+                readOnly
+                spellCheck={false}
+                value={joinUrl}
+                onFocus={(event) => event.currentTarget.select()}
+                className="min-h-11 w-full min-w-0 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-3 font-mono text-base focus-visible:outline-2 focus-visible:outline-offset-2"
+              />
+            </label>
+          )}
           <p className="text-sm text-[var(--muted)]">
             {view.title} · {modeName} · {fmt(t.lobby.questions, { n: view.total })}
           </p>

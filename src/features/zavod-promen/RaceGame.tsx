@@ -258,6 +258,7 @@ function FormIcon({ form }: { form: FormId }) {
 }
 
 function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void; onSettings: () => void }) {
+  const raceRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasHost = useRef<HTMLDivElement>(null);
   const pauseButton = useRef<HTMLButtonElement>(null);
@@ -273,6 +274,10 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
   const [best, setBest] = useState<{ time: number | null; isNew: boolean }>({ time: null, isNew: false });
   const feedbackId = useRef(0);
   const phaseRef = useRef<HudState["phase"] | null>(null);
+
+  useEffect(() => {
+    if (run.key > 1) raceRef.current?.focus({ preventScroll: true });
+  }, [run.key]);
 
   useEffect(() => {
     const host = canvasHost.current;
@@ -438,7 +443,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
   const showCountdown = hud?.phase === "countdown" && status === "ready";
 
   return (
-    <section className="zp-race" aria-label={T.pageTitle}>
+    <section ref={raceRef} className="zp-race" aria-label={T.pageTitle} tabIndex={-1}>
       <div
         ref={stageRef}
         className={`zp-stage${fullscreen ? " is-fullscreen" : ""}${hud?.boost ? " is-boost" : ""}`}
@@ -613,14 +618,30 @@ function Results({
 }) {
   const correct = result.answers.filter((a) => a.correct).length;
   const missed = result.answers.filter((a) => !a.correct);
-  const againRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => againRef.current?.focus(), []);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    titleRef.current?.focus({ preventScroll: true });
+    dialog.scrollTop = 0;
+    return () => dialog.close();
+  }, []);
   const medal = result.place === 1 ? "is-gold" : result.place === 2 ? "is-silver" : result.place === 3 ? "is-bronze" : "";
   return (
-    <div className="zp-overlay zp-results" role="dialog" aria-modal="true" aria-labelledby="zp-result-title">
+    <dialog
+      ref={dialogRef}
+      className="zp-results"
+      aria-labelledby="zp-result-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onSettings();
+      }}
+    >
       <div className="zp-result-card">
         <p className="zp-kicker">{T.finishTitle}</p>
-        <h2 id="zp-result-title" className={`zp-result-place ${medal}`}>{T.resultPlace(result.place)}</h2>
+        <h2 ref={titleRef} id="zp-result-title" tabIndex={-1} className={`zp-result-place ${medal}`}>{T.resultPlace(result.place)}</h2>
         <dl className="zp-result-stats">
           <div>
             <dt>{T.resultTime}</dt>
@@ -671,10 +692,10 @@ function Results({
         )}
 
         <div className="zp-result-actions">
-          <button ref={againRef} type="button" className="zp-start" onClick={onAgain}>{T.again}</button>
+          <button type="button" className="zp-start" onClick={onAgain}>{T.again}</button>
           <button type="button" className="zp-btn" onClick={onSettings}>{T.settings}</button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

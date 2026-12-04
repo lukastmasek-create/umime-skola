@@ -89,3 +89,43 @@ test("the two final-door wearables keep independent controls and status", async 
   await page.keyboard.press("Escape");
   await expect(door).toBeFocused();
 });
+
+test("Advent Close stays reachable on a short phone while the gift scrolls", async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 480 }, hasTouch: true, isMobile: true });
+  try {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => {
+      localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
+      localStorage.setItem("motion", "off");
+      localStorage.setItem("fontSize", "large");
+    });
+    let writes = 0;
+    await page.route(/\/api\/profil(?:\?|$)/, (route) => {
+      if (route.request().method() === "POST") writes += 1;
+      return route.fulfill({ json: account });
+    });
+    await page.route("**/api/advent", (route) => route.fulfill({ json: { active: true, today: 24, opened: [24] } }));
+    await page.goto("/cs");
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+    await expect(page.locator("html")).toHaveAttribute("data-font-size", "large");
+    const door = page.getByRole("button", { name: /^Okénko 24\./ });
+    await door.tap();
+    const dialog = page.getByRole("dialog", { name: "Dárek z okénka 24" });
+    const close = dialog.getByRole("button", { name: "Zavřít", exact: true });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    const initialClose = await close.boundingBox();
+    expect(initialClose.height).toBeGreaterThanOrEqual(44);
+    const lastAnswer = dialog.locator(".advent-quiz-option").last();
+    await lastAnswer.focus();
+    await expect(lastAnswer).toBeInViewport({ ratio: 1 });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    expect(Math.abs((await close.boundingBox()).y - initialClose.y)).toBeLessThan(1);
+    await page.keyboard.press("Tab");
+    await expect(close).toBeFocused();
+    await close.tap();
+    await expect(dialog).toHaveCount(0);
+    expect(writes).toBe(0);
+  } finally {
+    await page.close();
+  }
+});
