@@ -9,7 +9,7 @@ import {
   disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle,
   type MorphStage, type VoxelMorph, type VoxelPose,
 } from "./voxel-morph";
-import { createVoxelFigure, createVoxelForm, type VoxelFormObject } from "./voxel-form";
+import { compileVoxelForms, createVoxelFigure, createVoxelForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { FormState } from "./Avatar3D";
 
 const HEIGHT = 1.9;
@@ -249,6 +249,13 @@ export default function VoxelAvatar3D({
     visibility.observe(el);
     // Shadery kostek proměny se přeloží hned, ne při prvním kliknutí.
     prewarmVoxelMorph(stage, pivot);
+    let cancelFormWarmup = () => {};
+    if (handlers.current.forms.length) {
+      // Sdílené materiály tvarů (i ve stavu se světly tvaru) a geometrie tvarů se připraví dopředu.
+      compileVoxelForms(renderer, scene, camera).catch(() => {});
+      characterPose = figure.capture();
+      cancelFormWarmup = prewarmVoxelForms(handlers.current.forms, characterPose);
+    }
     renderer.render(scene, camera);
     handlers.current.onReady();
     if (handlers.current.forms.length) prepareNext();
@@ -263,6 +270,7 @@ export default function VoxelAvatar3D({
       window.removeEventListener("pointercancel", onCancel);
       disposed = true;
       cancelPrepare();
+      cancelFormWarmup();
       morph?.finish();
       shape?.dispose();
       prepared?.shape.dispose();

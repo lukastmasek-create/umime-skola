@@ -22,7 +22,7 @@ import {
   captureVoxelPose, disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle,
   type MorphStage, type VoxelMorph, type VoxelPose,
 } from "./voxel-morph";
-import { createVoxelForm, type VoxelFormObject } from "./voxel-form";
+import { compileVoxelForms, createVoxelForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { AvatarForm } from "@/lib/voxel-forms";
 
 export type FormState = { on: boolean; back: boolean };
@@ -264,6 +264,7 @@ export default function Avatar3D({
     let prepared: { index: number; form: AvatarForm; version: number; shape: VoxelFormObject; warm: boolean } | null = null;
     let lookVersion = 0;
     let cancelPrepare = () => {};
+    let cancelFormWarmup = () => {};
     // Odložené uvolnění opuštěných tvarů: až po proměně a po pár klidných snímcích, ne uprostřed přechodu.
     const retired: VoxelFormObject[] = [];
     let calm = 0;
@@ -622,9 +623,20 @@ export default function Avatar3D({
         };
         // Shadery kostek proměny (i jejich stínu) se přeloží hned pod načítáním, ne při prvním kliknutí.
         prewarmVoxelMorph(stage, pivot);
+        const forms = formSpec.current;
+        if (forms?.length) {
+          // Sdílené materiály tvarů (i ve stavu se třemi světly tvaru) a geometrie všech tvarů této postavy
+          // se připraví hned a ve volných chvílích, takže ani první proměna nic nestaví ani nepřekládá.
+          compileVoxelForms(renderer, scene, camera).catch(() => {});
+          const pose = captureVoxelPose(model, pivot);
+          if (pose) {
+            characterPose = pose;
+            cancelFormWarmup = prewarmVoxelForms(forms, pose);
+          }
+        }
         renderer.render(scene, camera);
         handlers.current.onReady();
-        if (formSpec.current?.length) prepareNext();
+        if (forms?.length) prepareNext();
       },
       undefined,
       () => {
@@ -776,6 +788,7 @@ export default function Avatar3D({
       window.removeEventListener("pointercancel", onCancel);
       mixer?.stopAllAction();
       cancelPrepare();
+      cancelFormWarmup();
       morph?.finish();
       shape?.dispose();
       prepared?.shape.dispose();

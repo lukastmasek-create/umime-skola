@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { getAvatar } from "@/lib/avatars";
 import { prefersReducedMotion } from "@/lib/motion";
 import { getAvatarForms, type AvatarForm, type FormKind } from "@/lib/voxel-forms";
-import { createVoxelFigure, createVoxelForm, type VoxelFormObject } from "@/components/voxel-form";
+import { compileVoxelForms, createVoxelFigure, createVoxelForm, prewarmVoxelFigure, type VoxelFormObject } from "@/components/voxel-form";
 import { disposeVoxelMorphPool, glowTexture, reserveVoxelMorphs, startVoxelMorph, type VoxelMorph, type VoxelPose } from "@/components/voxel-morph";
 import type { Question } from "./questions";
 import { FORM_TEXT, TERRAIN_TEXT, T } from "./text";
@@ -629,6 +629,8 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     return { kind, options: own?.options };
   };
 
+  // Šablony postaviček se připraví předem (tvary se pak staví z mezipaměti pod načítací obrazovkou).
+  for (const cfg of config.racers) prewarmVoxelFigure(getAvatar(cfg.avatar));
   const racers: Racer[] = [];
   const startLanes = config.racers.length <= 3 ? [0, 1, 2] : [1, 0, 2, 1];
   for (let i = 0; i < config.racers.length; i++) {
@@ -754,7 +756,8 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   const warm = reduceMotion ? null : startVoxelMorph(player.pivot, player.shapes.walk.group, player.poses.walk, player.poses.car);
   camera.position.set(0, 5, 12);
   camera.lookAt(0, 1, 0);
-  renderer.compile(scene, camera);
+  // Celá scéna včetně sdílených materiálů tvarů; závodníci nemají bodová světla, takže bez nich.
+  await compileVoxelForms(renderer, scene, camera, { lights: false }).catch(() => {});
   warm?.finish();
   for (const r of racers) for (const id of FORM_IDS) r.shapes[id].group.visible = id === "walk";
 
