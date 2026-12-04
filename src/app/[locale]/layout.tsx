@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Jersey_10, Onest, Pangolin, Pixelify_Sans } from "next/font/google";
+import { DotGothic16, Jersey_10, Onest, Pangolin, Pixelify_Sans } from "next/font/google";
 import "../globals.css";
 import "../site-chrome.css";
 import "../learning-motion.css";
@@ -8,6 +8,7 @@ import "../pixel-scene.css";
 import "../chrome-pixel.css";
 import "../design-refresh.css";
 import "../smooth-motion.css";
+import "../type-refresh.css";
 import { siteSearch } from "@/i18n/site-search";
 import { HeaderShop, MobileMenu, NavTabs } from "@/components/NavTabs";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -39,15 +40,22 @@ const SITE_INFO_LINKS = tr8("Informace o webu", "Site information", "Information
 
 const CONTACT_EMAIL_BREAK = CONTACT_EMAIL.lastIndexOf("@") + 1;
 
+// Font loading. Every face swaps in over a metric-matched local fallback (adjustFontFallback,
+// on by default) so the late swap does not shift layout. Only Pixelify Sans and Onest are
+// preloaded: they carry the header, headings and body on every route. globals.css chains the
+// variables so missing glyphs fall through to a face that has them:
+// Jersey 10 (Latin only) -> Pixelify Sans (Latin + Cyrillic) -> DotGothic16 (Japanese) -> Onest.
 const heading = Pixelify_Sans({
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: "variable",
+  display: "swap",
   variable: "--font-display",
 });
 
 const hero = Pangolin({
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: "400",
+  display: "swap",
   preload: false,
   variable: "--font-handwritten",
 });
@@ -55,12 +63,23 @@ const hero = Pangolin({
 const arcade = Jersey_10({
   subsets: ["latin", "latin-ext"],
   weight: "400",
+  display: "swap",
   preload: false,
   variable: "--font-arcade",
 });
 
+// Pixel display face for Japanese headings: Pixelify Sans and Jersey 10 have no kana or kanji.
+// Not preloaded; the browser fetches only the unicode-range slices a Japanese page uses.
+const pixelJapanese = DotGothic16({
+  weight: "400",
+  display: "swap",
+  preload: false,
+  variable: "--font-pixel-jp",
+});
+
 const body = Onest({
   subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
   variable: "--font-body",
 });
 
@@ -102,14 +121,14 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`h-full antialiased ${body.variable} ${heading.variable} ${hero.variable} ${arcade.variable}`}
+      className={`h-full antialiased ${body.variable} ${heading.variable} ${hero.variable} ${arcade.variable} ${pixelJapanese.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body
         className="min-h-full flex flex-col text-[var(--foreground)]"
-        style={{ fontFamily: "var(--font-body), var(--font-sans)" }}
+        style={{ fontFamily: "var(--font-copy)" }}
       >
         <a href="#obsah" className="skip-link">
           {SKIP_LINK[locale as Locale]}
