@@ -3,10 +3,12 @@
 // packages installed in VOXEL_TOOLS (or in the usual Node resolution path).
 // Pass source GLBs to rebuild them; --output DIR mirrors paths under public/.
 // --compress-only packs GLBs already produced by the arcade art generator.
-import { mkdir, rename, stat } from "node:fs/promises";
+// --finish-only updates the shading of shipped GLBs without voxelizing again.
+import { copyFile, mkdir, rename, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { voxelSurface } from "./surface.mjs";
+import { finishVoxelDocument } from "./finish.mjs";
 
 const require = process.env.VOXEL_TOOLS
   ? createRequire(resolve(process.env.VOXEL_TOOLS, "package.json"))
@@ -75,16 +77,33 @@ function rebuildPrimitive(doc, primitive, spacing, buffer) {
 
 async function rebuild(file, output) {
   const document = await io.read(file);
-  if (!compressOnly) rebuildDocument(document, file);
-  await document.transform(
-    prune({ propertyTypes: [PropertyType.ACCESSOR], keepAttributes: true, keepSolidTextures: true }),
-    draco({ encodeSpeed: 6, decodeSpeed: 6, quantizePosition: 16 }),
-  );
+  if (!compressOnly && !finishOnly) rebuildDocument(document, file);
+  const finished = finishVoxelDocument(document, Accessor);
+  if (finishOnly && !finished && file === output) {
+    console.log(`${relative(process.cwd(), file)}  finish already applied or no triangle normals`);
+    return;
+  }
   const path = resolve(output);
   await mkdir(dirname(path), { recursive: true });
   // Keep the original readable until the entire replacement is written.
   const temp = join(dirname(path), "." + basename(path) + ".tmp.glb");
-  await io.write(temp, document);
+  if (finishOnly && !finished) {
+    await copyFile(file, temp);
+  } else {
+    await document.transform(prune({ propertyTypes: [PropertyType.ACCESSOR], keepAttributes: true, keepSolidTextures: true }));
+    if (finishOnly) {
+      // The high-level draco() transform welds vertices first. Retain the
+      // authored vertices and morph-target indexing for this shading-only pass.
+      document.createExtension(KHRDracoMeshCompression).setRequired(true).setEncoderOptions({
+        method: KHRDracoMeshCompression.EncoderMethod.EDGEBREAKER,
+        encodeSpeed: 6, decodeSpeed: 6,
+        quantizationBits: { POSITION: 16, COLOR: 12 },
+      });
+    } else {
+      await document.transform(draco({ encodeSpeed: 6, decodeSpeed: 6, quantizePosition: 16, quantizeColor: 12 }));
+    }
+    await io.write(temp, document);
+  }
   await rename(temp, path);
   console.log(`${relative(process.cwd(), path)}  ${Math.round((await stat(path)).size / 1024)} KiB`);
 }
@@ -119,7 +138,8 @@ function rebuildDocument(document, file) {
 
 const args = process.argv.slice(2);
 const compressOnly = args[0] === "--compress-only";
-if (compressOnly) args.shift();
+const finishOnly = args[0] === "--finish-only";
+if (compressOnly || finishOnly) args.shift();
 const destination = args[0] === "--output" ? args.splice(0, 2)[1] : null;
 if (!args.length) throw new Error("Pass one or more .glb files from public/");
 for (const file of args) {

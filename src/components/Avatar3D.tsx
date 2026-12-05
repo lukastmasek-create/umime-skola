@@ -300,6 +300,7 @@ export default function Avatar3D({
       const idle = { on: shape !== null, back: shape !== null && list !== null && list !== undefined && shapeIndex >= list.length - 1 };
       if (!model || !list?.length) return idle;
       const still = motionOff();
+      const inFlight = still ? null : morph?.capture();
       if (morph) {
         morph.finish();
         morph = null;
@@ -324,7 +325,7 @@ export default function Avatar3D({
           retired.push(leaving);
         }
         // Nepřipravený tvar se předkompiluje v druhém snímku proměny, během rozletu kostek.
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), start, { stage: ready?.warm ? null : stage });
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, { stage: ready?.warm ? null : stage });
         else prepareNext();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
@@ -340,7 +341,7 @@ export default function Avatar3D({
       const character = captureVoxelPose(model, pivot);
       if (character && !still) {
         model.visible = false;
-        morph = startVoxelMorph(pivot, model, character, leavingPose, { stage });
+        morph = startVoxelMorph(pivot, model, character, inFlight ?? leavingPose, { stage });
       } else prepareNext();
       return { on: false, back: false };
     };
@@ -700,7 +701,8 @@ export default function Avatar3D({
       resetMotion(motion);
       if (!still) {
         updateClip(dt);
-        mixer?.update(dt);
+        const rebuildingAvatar = morph && !shape && !model?.visible;
+        if (!rebuildingAvatar) mixer?.update(dt);
         if (gesture) {
           gesture.t += dt;
           gesture.g.run(Math.min(1, gesture.t / gesture.g.duration), motion);
@@ -747,7 +749,7 @@ export default function Avatar3D({
         nextBlink -= dt;
         const blink = nextBlink < 0 ? Math.max(0, 1 - Math.abs(nextBlink + 0.07) / 0.07) : 0;
         if (nextBlink < -0.14) nextBlink = 2.5 + Math.random() * 3.5;
-        for (const e of eyes) e.o.scale.y = e.sy * (1 - 0.88 * blink);
+        if (!rebuildingAvatar) for (const e of eyes) e.o.scale.y = e.sy * (1 - 0.88 * blink);
       }
       // vyhlazení: každý kanál doběhne za cílovou hodnotou (exponenciálně), gesta na sebe navazují
       const a = still ? 1 : 1 - Math.exp(-dt * 20);
@@ -760,7 +762,7 @@ export default function Avatar3D({
       pivot.position.y = PIVOT_Y + shown.y;
       pivot.rotation.set(shown.rotX, shown.rotY, shown.rotZ);
       pivot.scale.set(shown.sx, shown.sy, shown.sx);
-      if (shape && !still) shape.animate((shapeTime += dt), dt);
+      if (shape?.group.visible && !still) shape.animate((shapeTime += dt), dt);
       if (morph && (still || !morph.update(dt))) {
         morph.finish();
         morph = null;

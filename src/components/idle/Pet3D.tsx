@@ -144,14 +144,19 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
         previousPose.current = null;
         return;
       }
+      const inFlight = morph?.capture();
       morph?.finish();
       const next = captureVoxelPose(model, holder);
       if (!next) return;
-      const prior = previousPose.current;
+      const prior = inFlight ?? previousPose.current;
       const start = prior && scaleRatio !== 1 ? {
-        ...prior,
+        size: prior.size * scaleRatio,
         center: prior.center.clone().multiplyScalar(scaleRatio),
-        cells: prior.cells.map((cell) => ({ ...cell, position: cell.position.clone().multiplyScalar(scaleRatio) })),
+        cells: prior.cells.map((cell) => ({
+          ...cell,
+          position: cell.position.clone().multiplyScalar(scaleRatio),
+          scale: cell.scale === undefined ? undefined : cell.scale * scaleRatio,
+        })),
       } : prior;
       // morphStage: doplněk načtený až během proměny se předkompiluje, než se mazlíček objeví.
       morph = startVoxelMorph(holder, model, next, start, { stage: morphStage });
@@ -394,7 +399,7 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
 
     const tick = () => {
       const dt = Math.min(clock.getDelta(), 0.1);
-      mixer?.update(dt);
+      if (!morph || model?.visible) mixer?.update(dt);
       resetMotion(motion);
       for (let i = effects.length - 1; i >= 0; i--) {
         const fx = effects[i];
