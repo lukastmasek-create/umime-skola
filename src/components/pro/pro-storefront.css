@@ -289,7 +289,18 @@
 }
 .ps-comparison ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; list-style: square; }
 .ps-comparison li::marker { color: #83cbd5; }
+@media (max-width: 767px) {
+  .ps-comparison tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: min(34vw, 9.3rem);
+    box-shadow: 2px 0 #497c91;
+  }
+}
 @media (max-width: 639px) {
   .ps-comparison .ps-comparison-scroll { padding-inline: 8px; }
+  .ps-comparison table { min-width: 600px; }
   .ps-comparison :is(th, td) { padding: 14px; }
+  .ps-comparison tr > :first-child { padding-inline: 10px; }
 }
