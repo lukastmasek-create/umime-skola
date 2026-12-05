@@ -67,25 +67,25 @@
 }
 
 .course-catalog #vyber-kurzu .course-paper {
-  --course-face: linear-gradient(155deg, color-mix(in srgb, var(--course-accent) 15%, var(--surface)), var(--surface) 60%);
+  --course-face: linear-gradient(155deg, color-mix(in srgb, var(--catalog-accent) 15%, var(--surface)), var(--surface) 60%);
   position: relative;
-  isolation: isolate;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   gap: .65rem;
   min-width: 0;
   padding: clamp(.85rem, 3vw, 1.25rem);
-  border: 1px solid color-mix(in srgb, var(--course-accent) 48%, var(--edge));
+  border: 1px solid color-mix(in srgb, var(--catalog-accent) 48%, var(--edge));
   border-radius: 14px !important;
   background: var(--course-face);
-  box-shadow: inset 0 3px var(--course-accent), 0 4px color-mix(in srgb, var(--shadow-ink) 48%, transparent);
+  box-shadow: inset 0 3px var(--catalog-accent), 0 4px color-mix(in srgb, var(--shadow-ink) 48%, transparent);
   font-family: var(--font-body), system-ui, sans-serif;
   text-wrap: wrap;
   transition: none;
 }
 
 .course-paper h4 {
-  color: color-mix(in srgb, var(--foreground) 90%, #ffc933);
+  color: color-mix(in srgb, var(--foreground) 90%, var(--catalog-accent));
   line-height: 1.25;
 }
 .course-paper-heading {
@@ -101,21 +101,23 @@
   place-items: center;
   width: 2.45rem;
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--course-accent) 50%, var(--edge));
+  border: 1px solid color-mix(in srgb, var(--catalog-accent) 50%, var(--edge));
   border-radius: 8px;
-  background: color-mix(in srgb, var(--course-accent) 16%, var(--surface-muted));
+  background: color-mix(in srgb, var(--catalog-accent) 16%, var(--surface-muted));
 }
 .course-paper-grade {
   display: inline-block;
   padding: .18rem .5rem;
-  border: 1px solid color-mix(in srgb, var(--course-accent) 28%, var(--edge));
+  border: 1px solid color-mix(in srgb, var(--catalog-accent) 28%, var(--edge));
   border-radius: 7px;
-  background: color-mix(in srgb, var(--course-accent) 8%, var(--surface-muted));
+  background: color-mix(in srgb, var(--catalog-accent) 8%, var(--surface-muted));
   color: var(--foreground);
   font-weight: 650;
   font-size: 1rem;
 }
 .course-paper-open {
+  --open-bevel: inset 0 1px var(--catalog-accent-glint), inset 0 -2px color-mix(in srgb, var(--catalog-accent-edge) 44%, transparent);
+  position: relative;
   display: flex;
   align-self: flex-start;
   align-items: center;
@@ -124,19 +126,21 @@
   max-width: 100%;
   min-height: 2.5rem;
   padding: .35rem .75rem;
-  border: 1px solid #9c710b;
+  border: 1px solid var(--catalog-accent-edge);
   border-radius: 7px;
-  background: #ffc933;
-  box-shadow: inset 0 1px #ffedac, inset 0 -3px #d89c1d;
+  background: linear-gradient(var(--catalog-accent-top), var(--catalog-accent));
+  box-shadow: var(--open-bevel), 0 4px var(--catalog-accent-edge), 0 6px 8px #0005;
   color: #20192d;
   font-size: 1rem;
   font-weight: 750;
   line-height: 1.25;
 }
 .course-paper-open > span { flex: none; }
-.course-catalog #vyber-kurzu .course-paper:is(:hover, :focus-visible) { border-color: var(--course-accent); }
+.course-catalog #vyber-kurzu .course-paper:is(:hover, :focus-visible) { border-color: var(--catalog-accent); }
 .course-paper:focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
-.course-paper:is(:hover, :focus-visible) .course-paper-open { background: #ffda70; }
+.course-paper:is(:hover, :focus-visible) .course-paper-open {
+  background: linear-gradient(var(--catalog-accent-glint), var(--catalog-accent-hover));
+}
 
 /* Clip the face layers so the link can cast a stepped shadow and keep its focus outline. */
 .course-catalog[data-category="zakladni"] #vyber-kurzu .course-paper {
@@ -145,24 +149,32 @@
   border-radius: 0 !important;
   background: transparent;
   box-shadow: none;
+}
+.course-paper-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Filter only the frame so the link can preserve the action's 3D layers. */
+.course-catalog[data-category="zakladni"] .course-paper-frame {
   filter: drop-shadow(4px 6px 0 #070a18);
 }
-.course-catalog[data-category="zakladni"] .course-paper::before,
-.course-catalog[data-category="zakladni"] .course-paper::after {
+.course-catalog[data-category="zakladni"] .course-paper-frame::before,
+.course-catalog[data-category="zakladni"] .course-paper-frame::after {
   content: "";
   position: absolute;
-  z-index: -1;
   clip-path: var(--catalog-cut);
   pointer-events: none;
 }
-.course-catalog[data-category="zakladni"] .course-paper::before {
+.course-catalog[data-category="zakladni"] .course-paper-frame::before {
   inset: 0;
-  background: linear-gradient(155deg, color-mix(in srgb, var(--course-accent) 70%, white), var(--course-accent) 38%, color-mix(in srgb, var(--course-accent) 55%, var(--edge)));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--catalog-accent) 70%, white), var(--catalog-accent) 38%, color-mix(in srgb, var(--catalog-accent) 55%, var(--edge)));
 }
-.course-catalog[data-category="zakladni"] .course-paper::after {
+.course-catalog[data-category="zakladni"] .course-paper-frame::after {
   inset: 3px 2px 2px;
   background: var(--course-face);
-  box-shadow: inset 0 1px color-mix(in srgb, var(--course-accent) 28%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--catalog-accent) 28%, transparent);
 }
 
 .course-paper-light {
@@ -190,7 +202,7 @@
   }
   .course-paper-light::before {
     inset: 0;
-    background: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 35%), color-mix(in srgb, var(--course-accent) 24%, transparent), transparent 75%);
+    background: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 35%), color-mix(in srgb, var(--catalog-accent) 24%, transparent), transparent 75%);
     transition: opacity var(--dur-base) var(--ease-out);
   }
   .course-paper-light::after {
@@ -208,6 +220,31 @@
   }
   :root:not([data-motion="off"]) .course-paper:focus-visible .course-paper-open > span { translate: 2px 0; }
   @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) :is(.course-paper, .course-paper-open) { transform-style: preserve-3d; }
+    :root:not([data-motion="off"]) .course-paper-open {
+      --open-depth: 12px;
+      transform: translateZ(var(--open-depth));
+      box-shadow: var(--open-bevel);
+    }
+
+    :root:not([data-motion="off"]) .course-paper-open::before,
+    :root:not([data-motion="off"]) .course-paper-open::after {
+      content: "";
+      position: absolute;
+      inset: -1px -1px -3px;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    :root:not([data-motion="off"]) .course-paper-open::before {
+      transform: translateZ(calc(-1 * var(--open-depth)));
+      background: var(--catalog-accent-edge);
+      box-shadow: 0 4px 7px #0006;
+    }
+    :root:not([data-motion="off"]) .course-paper-open::after {
+      transform: translateZ(calc(-.5 * var(--open-depth)));
+      background: color-mix(in srgb, var(--catalog-accent-edge) 72%, var(--catalog-accent));
+    }
+
     :root:not([data-motion="off"]) .course-paper:hover .course-paper-open > span { translate: 2px 0; }
   }
 }

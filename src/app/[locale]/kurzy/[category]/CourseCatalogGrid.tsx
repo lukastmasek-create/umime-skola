@@ -13,7 +13,6 @@ type Props = {
   locale: Locale;
   category: CategorySlug;
   icon: string;
-  accent: string;
   returnQuery: string;
   openLabel: string;
   previewUrl?: string;
@@ -21,7 +20,7 @@ type Props = {
   viewAll?: ReactNode;
 };
 
-export function CourseCatalogGrid({ courses, locale, category, icon, accent, returnQuery, openLabel, previewUrl, total, viewAll }: Props) {
+export function CourseCatalogGrid({ courses, locale, category, icon, returnQuery, openLabel, previewUrl, total, viewAll }: Props) {
   const grid = useRef<HTMLDivElement>(null);
   const [preview, setPreview] = useState<{ url: string; courses: CatalogCourse[] } | null>(null);
 
@@ -77,7 +76,7 @@ export function CourseCatalogGrid({ courses, locale, category, icon, accent, ret
             )}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((course) => (
-                <CourseCatalogCardLink key={course.id} href={`/${locale}/kurzy/${category}/${course.slug}${returnQuery}`} accent={accent}>
+                <CourseCatalogCardLink key={course.id} href={`/${locale}/kurzy/${category}/${course.slug}${returnQuery}`}>
                   <div className="course-paper-heading">
                     <span className="course-paper-icon" aria-hidden><Icon name={icon} size={30} /></span>
                     {course.grade && (

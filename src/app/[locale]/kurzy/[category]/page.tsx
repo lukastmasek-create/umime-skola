@@ -275,7 +275,6 @@ export default async function CategoryPage({
                   locale={locale}
                   category={category.slug}
                   icon={subject?.slug ?? "literatura"}
-                  accent={subject?.color ?? "var(--edge)"}
                   returnQuery={courseReturnQuery}
                   openLabel={dict.category.viewLevels}
                   previewUrl={previewUrl}

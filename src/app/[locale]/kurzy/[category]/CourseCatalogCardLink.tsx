@@ -1,20 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { tiltLeave, tiltMove } from "@/components/cardTilt";
 
-export function CourseCatalogCardLink({ href, accent, children }: { href: string; accent: string; children: ReactNode }) {
+export function CourseCatalogCardLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link
       href={href}
       prefetch={false}
       className="card course-paper"
-      style={{ "--course-accent": accent } as CSSProperties}
       onPointerMove={tiltMove}
       onPointerLeave={tiltLeave}
       onPointerCancel={tiltLeave}
     >
+      <span className="course-paper-frame" aria-hidden="true" />
       {children}
       <span className="course-paper-light" aria-hidden="true" />
     </Link>
