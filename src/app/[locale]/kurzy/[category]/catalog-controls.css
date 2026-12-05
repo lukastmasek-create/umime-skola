@@ -205,6 +205,24 @@
   pointer-events: none;
 }
 
+.course-paper[data-opening] .course-paper-open {
+  width: var(--open-end-width);
+  translate: var(--open-slide) 0;
+  padding-inline-start: .75rem;
+  padding-inline-end: var(--open-marker-space);
+  background: linear-gradient(105deg, var(--catalog-accent-glint), var(--catalog-accent));
+}
+.course-paper[data-opening] .course-paper-open-arrow {
+  inset-inline-start: calc(100% - var(--open-marker-size) - var(--open-marker-inset));
+}
+.course-paper[data-opening] .course-paper-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--catalog-accent) 38%, transparent), color-mix(in srgb, var(--catalog-accent) 25%, transparent));
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .course-catalog #vyber-kurzu .course-paper {
     transform: perspective(640px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -240,17 +258,10 @@
   :root:not([data-motion="off"]) .course-paper-open-arrow {
     transition: inset-inline-start var(--open-duration) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   }
-  :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-open {
-    padding-inline-start: .75rem;
-    padding-inline-end: var(--open-marker-space);
-    background: linear-gradient(105deg, var(--catalog-accent-glint), var(--catalog-accent));
+  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-open {
     animation: course-open-slide var(--open-duration) var(--ease-out) both;
   }
-  :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-open-arrow {
-    inset-inline-start: calc(100% - var(--open-marker-size) - var(--open-marker-inset));
-  }
-  :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-light::before {
-    background: linear-gradient(105deg, color-mix(in srgb, var(--catalog-accent) 38%, transparent), color-mix(in srgb, var(--catalog-accent) 25%, transparent));
+  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-light::before {
     transform-origin: left center;
     animation: course-open-sweep var(--open-duration) var(--ease-out) both;
   }
