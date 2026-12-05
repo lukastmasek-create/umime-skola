@@ -3,7 +3,7 @@
 import { MODES, isChoice, isSyncMode } from "@/lib/live/logic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { fmt, getLiveText } from "@/i18n/live";
 import type { Locale } from "@/i18n/config";
 import type { LiveMode, SetItem } from "@/lib/live/types";
@@ -46,6 +46,7 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
   const t = getLiveText(locale);
   const router = useRouter();
   const [source, setSource] = useState<"course" | "set">("course");
+  const sourceId = useId();
   const [courses, setCourses] = useState<Course[] | null>(null);
   const [sets, setSets] = useState<SetRow[] | null | "login">(null);
   const [query, setQuery] = useState("");
@@ -116,33 +117,40 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
       </div>
 
       <div className="lobby-panel text-[#f4f3ff]" style={{ ["--ink" as string]: "rgba(244,239,227,0.88)" } as CSSProperties}>
-        <h2 className="mb-8 text-center text-3xl font-bold tracking-tight sm:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 id={sourceId} className="mb-8 text-center text-3xl font-bold tracking-tight sm:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>
           {t.create.source}
         </h2>
 
-        <div role="tablist" className="mx-auto mb-6 grid max-w-xl grid-cols-2 gap-4">
+        <div role="radiogroup" aria-labelledby={sourceId} className="mx-auto mb-6 grid max-w-xl grid-cols-2 gap-4">
           {(["course", "set"] as const).map((s, i) => {
             const accent = s === "course" ? "#8fd0ff" : "#c9a8ff";
             const on = source === s;
+            const id = `${sourceId}-${s}`;
             return (
-              <div key={s} className="hero-in" style={{ ["--d" as string]: `${i * 0.08}s` } as CSSProperties}>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  onClick={() => setSource(s)}
-                  className="group flex w-full flex-col items-center gap-2 rounded-[22px] border-2 border-[var(--ink)] p-4 shadow-[7px_9px_0_rgba(8,8,24,0.55)] transition-[transform,box-shadow,background] duration-300 ease-out hover:-translate-y-1 hover:shadow-[11px_14px_0_rgba(8,8,24,0.55)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none"
+              <div key={s} className="hero-in relative min-w-0" style={{ ["--d" as string]: `${i * 0.08}s` } as CSSProperties}>
+                <input
+                  id={id}
+                  type="radio"
+                  name={`${sourceId}-source`}
+                  value={s}
+                  checked={on}
+                  onChange={() => setSource(s)}
+                  className="peer sr-only"
+                />
+                <label
+                  htmlFor={id}
+                  className="group relative flex h-full w-full cursor-pointer flex-col items-center gap-2 rounded-[22px] border-2 border-[var(--ink)] p-3 text-center shadow-[7px_9px_0_rgba(8,8,24,0.55)] transition-[transform,box-shadow,background] duration-300 ease-out wrap-anywhere hover:-translate-y-1 hover:shadow-[11px_14px_0_rgba(8,8,24,0.55)] active:translate-y-0 active:scale-[0.98] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-solid peer-focus-visible:outline-[#ffd86b] motion-reduce:transition-none sm:p-4"
                   style={{
                     background: `color-mix(in srgb, ${accent} ${on ? 40 : 15}%, #1b1a30)`,
-                    outline: on ? "3px solid #fff" : "none",
-                    outlineOffset: 4,
-                  } as CSSProperties}
+                    borderColor: on ? accent : undefined,
+                  }}
                 >
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl border-2 border-[var(--ink)] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none" style={{ background: `color-mix(in srgb, ${accent} 42%, #1b1a30)` }}>
+                  {on && <span aria-hidden="true" className="absolute end-2 top-1 text-sm font-bold" style={{ color: accent }}>✓</span>}
+                  <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-2xl border-2 border-[var(--ink)] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none" style={{ background: `color-mix(in srgb, ${accent} 42%, #1b1a30)` }}>
                     {s === "course" ? <CourseGlyph size={38} /> : <SetGlyph size={38} />}
                   </span>
                   <span className="font-extrabold">{s === "course" ? t.create.fromCourse : t.create.fromSet}</span>
-                </button>
+                </label>
               </div>
             );
           })}
