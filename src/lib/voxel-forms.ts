@@ -1,3 +1,4 @@
+import { buildEvolutionCharacter, isEvolutionCharacter } from "./voxel-evolution-characters";
 // Proměny 3D postav: každý avatar se dá rozpadnout na kostičky a složit v předmět, vozidlo nebo stavbu.
 // Tvary jsou čistá data v mřížce (x = dopředu, y = nahoru, z = do strany), barvy jsou role z palety postavy
 // (main, second, accent, light, dark), nebo pevné barvy materiálů jako pneumatiky a sklo.
@@ -2360,6 +2361,7 @@ const shade = (hex: string, k: number): Paint => {
 
 /** Postavička z kostek podle vlastností SVG avatara (pro avatary bez 3D modelu); kouká ve směru +z. */
 export function buildAvatarFigure(t: FigureTraits): FormModel {
+  if (isEvolutionCharacter(t.id)) return buildEvolutionCharacter(t.id);
   const g = new Grid();
   const skin = t.skin as Paint, cloth = t.bg as Paint, clothDark = shade(t.bg, .62), clothLight = shade(t.bg, 1.35), skinDark = shade(t.skin, .7);
   const EYE = "#16132b", MOUTH = "#6b1f2a", SHOE = "#2a2340";
