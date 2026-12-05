@@ -13,10 +13,9 @@ import { tiltLeave, tiltMove } from "./cardTilt";
 
 // Výběr předmětu na stránce kategorie kurzů: karty ve stejném stupňovitém stylu jako schody na /kurzy.
 // Každá karta je obyčejný odkaz na filtr předmětu (funguje i bez JavaScriptu). Přihlášenému se pod názvem
-// ukáže skutečný postup z /api/predmety. Je-li předmět už vybraný, najetí na jinou kartu na chvíli ukáže
-// její svět v pozadí stránky (.sb-bg); bez vybraného předmětu se pozadí nemění.
+// ukáže skutečný postup z /api/predmety. Najetí nebo fokus ukáže svět předmětu v pozadí stránky (.sb-bg).
 
-export type SubjectCardItem = { slug: string; label: string; color: string; count: number; href: string; active: boolean };
+export type SubjectCardItem = { slug: string; label: string; color: string; count: number; href: string; active: boolean; backgroundSrc: string };
 
 type Props = {
   ariaLabel: string;
@@ -30,8 +29,6 @@ type Props = {
   items: SubjectCardItem[];
 };
 
-const WORLD_DIR = "/home/subjects";
-const HOVER_PREVIEW_DELAY_MS = 320;
 const COMPLETED = tr8(
   "Dokončeno: {done} z {total}",
   "Courses completed: {done} of {total}",
@@ -58,9 +55,9 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
   if (grade !== undefined) scope.set("trida", String(grade));
   const progressUrl = `/api/predmety?${scope}`;
   const [progress, setProgress] = useState<{ url: string; subjects: Record<string, SubjectSummary> } | null>(null);
-  const [preview, setPreview] = useState<{ host: HTMLElement; selected: string; src: string; visible: boolean } | null>(null);
+  const [preview, setPreview] = useState<{ host: HTMLElement; selected?: string; src: string; visible: boolean } | null>(null);
   const [bursts, setBursts] = useState<{ id: number; slug: string }[]>([]);
-  const previewTimer = useRef(0);
+  const pendingPreview = useRef<HTMLImageElement | null>(null);
   const committingSelection = useRef(false);
   const timers = useRef(new Set<number>());
   const nextBurst = useRef(0);
@@ -85,14 +82,13 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
   }, []);
 
   const cancelPreview = useCallback(() => {
-    window.clearTimeout(previewTimer.current);
-    previewTimer.current = 0;
+    pendingPreview.current = null;
   }, []);
 
   useEffect(() => {
     committingSelection.current = false;
     return cancelPreview;
-  }, [cancelPreview, category, grade, selectedSlug]);
+  }, [cancelPreview, selectedSlug]);
 
   useEffect(() => {
     if (!preview || preview.selected === selectedSlug) return;
@@ -122,27 +118,26 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
     if (committingSelection.current) return;
     setPreview((current) => current?.visible && current.selected === selectedSlug ? { ...current, visible: false } : current);
   };
-  const startPreview = (item: SubjectCardItem, delay = 0) => {
+  const startPreview = async (item: SubjectCardItem) => {
     cancelPreview();
-    if (!selectedSlug || committingSelection.current || (item.active && !preview?.visible)) return;
-    const timer = window.setTimeout(async () => {
-      if (item.active) {
-        stopPreview();
-        return;
-      }
-      // Filter links can replace the server-rendered backdrop without remounting these cards.
-      const host = root.current?.closest(".sb-page")?.querySelector<HTMLElement>(".sb-bg");
-      if (!host) return;
-      const image = new Image();
-      image.src = `${WORLD_DIR}/${item.slug}-bg-v1.webp`;
-      try {
-        await image.decode();
-      } catch {
-        return;
-      }
-      if (previewTimer.current === timer) setPreview({ host, selected: selectedSlug, src: image.src, visible: true });
-    }, delay);
-    previewTimer.current = timer;
+    if (committingSelection.current) return;
+    if (item.active) {
+      stopPreview();
+      return;
+    }
+    const host = root.current?.closest(".sb-page")?.querySelector<HTMLElement>(".sb-bg");
+    if (!host) return;
+    const image = new Image();
+    pendingPreview.current = image;
+    image.src = item.backgroundSrc;
+    try {
+      await image.decode();
+    } catch {
+      return;
+    }
+    if (pendingPreview.current === image) {
+      setPreview({ host, selected: selectedSlug, src: item.backgroundSrc, visible: true });
+    }
   };
 
   return (
@@ -161,14 +156,14 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
           const hasProgress = summary && summary.total === item.count && summary.total > 0;
           const progressId = hasProgress ? `${descriptionId}-${item.slug}` : undefined;
           return (
-            <li key={item.slug} className="sc-slot" style={{ "--sc": item.color, "--i": index } as CSSProperties}>
+            <li key={item.slug} className="sc-slot" style={{ "--subject-accent": item.color, "--i": index } as CSSProperties}>
               <Link
                 prefetch={false}
                 href={item.href}
                 className="sc-card"
                 aria-current={item.active ? "page" : undefined}
                 aria-describedby={progressId}
-                onPointerEnter={(event) => { if (event.pointerType === "mouse") startPreview(item, HOVER_PREVIEW_DELAY_MS); }}
+                onPointerEnter={(event) => { if (event.pointerType === "mouse") void startPreview(item); }}
                 onPointerMove={tiltMove}
                 onPointerLeave={(event) => { tiltLeave(event); cancelPreview(); }}
                 onPointerCancel={(event) => { tiltLeave(event); cancelPreview(); }}
@@ -177,7 +172,7 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
                   cancelPreview();
                   committingSelection.current = !item.active;
                 }}
-                onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) startPreview(item); }}
+                onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) void startPreview(item); }}
               >
                 <span className="sc-in">
                   <span className="sc-art">
@@ -208,7 +203,7 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
           );
         })}
       </ul>
-      {selectedSlug && preview && createPortal(
+      {preview && createPortal(
         // eslint-disable-next-line @next/next/no-img-element
         <img className="sb-preview" data-on={preview.visible ? "" : undefined} src={preview.src} width={1536} height={1024} alt="" aria-hidden />,
         preview.host,

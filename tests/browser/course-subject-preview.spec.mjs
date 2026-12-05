@@ -9,13 +9,21 @@ if (url && !new URL(url).pathname.endsWith("_test")) throw new Error("Disposable
 
 const db = url ? new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) }) : null;
 const fixtureId = randomUUID();
-const courses = ["MATEMATIKA", "FYZIKA", "PRIRODOPIS"].map((subject) => ({
-  slug: `subject-preview-${fixtureId}-${subject.toLowerCase()}`,
-  title: `Subject preview ${subject}`,
-  category: "ZAKLADNI",
-  subject,
-  published: true,
-}));
+const categories = [
+  ["zakladni", "ZAKLADNI", "#ffc933"],
+  ["stredni", "STREDNI", "#ff8a6b"],
+  ["prijimacky", "PRIJIMACKY", "#8fd0ff"],
+  ["maturita", "MATURITA", "#7ee0b0"],
+];
+const courses = categories.flatMap(([, category]) =>
+  ["CESTINA", "MATEMATIKA", "FYZIKA", "PRIRODOPIS"].map((subject) => ({
+    slug: `subject-preview-${fixtureId}-${category.toLowerCase()}-${subject.toLowerCase()}`,
+    title: `Subject preview ${subject}`,
+    category,
+    subject,
+    published: true,
+  })),
+);
 test.beforeAll(async () => { await db.course.createMany({ data: courses }); });
 test.afterAll(async () => {
   await db.course.deleteMany({ where: { slug: { in: courses.map((course) => course.slug) } } });
@@ -27,45 +35,55 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
 });
-for (const direct of [true, false]) {
-  test(`subject card previews after ${direct ? "direct load" : "changing filters"}`, async ({ page }) => {
-    await page.goto(direct ? `${path}?predmet=matematika` : path);
+for (const [slug, , accent] of categories) {
+  test(`${slug} shares the catalog controls and preloads its first hover`, async ({ page }) => {
+    const art = "/home/subjects/cestina-bg-v1.webp";
+    const requested = page.waitForRequest((request) => new URL(request.url()).pathname === art);
+    await page.goto(`/cs/kurzy/${slug}`);
+    await requested;
+    const search = page.locator(".catalog-search-field");
+    await expect(search).toBeVisible();
+    expect(await search.evaluate((el) => getComputedStyle(el).getPropertyValue("--catalog-accent").trim())).toBe(accent);
+    await expect(page.locator(`link[rel="preload"][as="image"][href="${art}"]`)).toHaveCount(1);
+
+    const czech = page.locator('.sc-card[href*="predmet=cestina"]');
+    const preview = page.locator(".sb-bg .sb-preview[data-on]");
+    await czech.hover();
+    await expect(preview).toHaveAttribute("src", art);
+    expect(new URL(page.url()).searchParams.has("predmet")).toBe(false);
+    await page.mouse.move(5, 5);
+    await expect(preview).toHaveCount(0);
+    await expect(page.locator(".pbd--night-forest")).toBeVisible();
+  });
+}
+
+test("subject previews preserve the displayed art while loading and after filter navigation", async ({ page }) => {
+  const art = "**/home/subjects/prirodopis-bg-v1.webp";
+  let release;
+  const ready = new Promise((resolve) => { release = resolve; });
+  await page.route(art, async (route) => {
+    await ready;
+    await route.continue();
+  });
+  const requested = page.waitForRequest(art);
+  try {
+    await page.goto(`${path}?predmet=matematika`, { waitUntil: "domcontentloaded" });
+    await requested;
     const math = page.locator('.sc-card[href*="predmet=matematika"]');
     const physics = page.locator('.sc-card[href*="predmet=fyzika"]');
+    const selected = page.locator(".sb-selected");
     const preview = page.locator(".sb-bg .sb-preview[data-on]");
-    if (!direct) {
-      await physics.hover();
-      await expect(page.locator(".sb-bg")).toHaveCount(0);
-      await math.click();
-    }
     await expect(math).toHaveAttribute("aria-current", "page");
-    await expect(page.locator(".sb-bg > img").first()).toHaveAttribute("src", /matematika-bg/);
+    await expect(selected).toHaveAttribute("src", /matematika-bg/);
+
     await physics.hover();
+    await expect(preview).toHaveAttribute("src", /fyzika-bg/);
+    await page.locator('.sc-card[href*="predmet=prirodopis"]').hover();
+    await expect(preview).toHaveAttribute("src", /fyzika-bg/);
+    release();
+    await expect(preview).toHaveAttribute("src", /prirodopis-bg/);
+
     await math.hover();
-    await page.waitForTimeout(600);
-    await expect(page.locator(".sb-bg .sb-preview")).toHaveCount(0);
-    await physics.hover();
-    await expect(preview).toHaveAttribute("src", /fyzika-bg/, { timeout: 3500 });
-    expect(new URL(page.url()).searchParams.get("predmet")).toBe("matematika");
-    if (direct) {
-      const art = "**/home/subjects/prirodopis-bg-v1.webp";
-      let release;
-      const ready = new Promise((resolve) => { release = resolve; });
-      await page.route(art, async (route) => {
-        await ready;
-        await route.continue();
-      });
-      const requested = page.waitForRequest(art);
-      try {
-        await page.locator('.sc-card[href*="predmet=prirodopis"]').hover();
-        await requested;
-        await expect(preview).toHaveAttribute("src", /fyzika-bg/);
-      } finally {
-        release();
-      }
-      await expect(preview).toHaveAttribute("src", /prirodopis-bg/);
-    }
-    await page.mouse.move(5, 5);
     await expect(preview).toHaveCount(0);
     await math.focus();
     const subjectCards = page.locator(".sc-card");
@@ -77,13 +95,14 @@ for (const direct of [true, false]) {
     await expect(preview).toHaveAttribute("src", /fyzika-bg/);
     await page.keyboard.press("Enter");
     await expect(physics).toHaveAttribute("aria-current", "page");
-    await expect(page.locator(".sb-bg > img").first()).toHaveAttribute("src", /fyzika-bg/);
-    await expect(page.locator(".sb-bg .sb-preview")).toHaveCount(0);
+    await expect(selected).toHaveAttribute("src", /fyzika-bg/);
+    await expect(preview).toHaveCount(0);
+
     await page.locator(".sc-all").click();
-    await expect(page.locator(".sb-bg")).toHaveCount(0);
-    await math.click();
-    await expect(math).toHaveAttribute("aria-current", "page");
-    await physics.hover();
-    await expect(preview).toHaveAttribute("src", /fyzika-bg/, { timeout: 3500 });
-  });
-}
+    await expect(selected).toHaveCount(0);
+    await math.hover();
+    await expect(preview).toHaveAttribute("src", /matematika-bg/);
+  } finally {
+    release();
+  }
+});

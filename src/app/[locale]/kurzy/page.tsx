@@ -11,8 +11,6 @@ import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { getKurzyHeroText } from "@/i18n/kurzy-hero";
 import "./kurzy-cards.css";
 
-const ACCENTS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
-
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -48,13 +46,13 @@ export default async function KurzyPage({
         subtitle={dict.kurzyPage.subtitle}
         target={hero.target}
         labels={CATEGORIES.map((c) => dict.categories[c.slug].label)}
-        accents={ACCENTS}
+        accents={CATEGORIES.map((category) => category.accent)}
         templatesHref={`/${locale}/kurzy/sablony`}
         templatesText={dict.templates.title}
       />
       <div className="kc-stairs">
         {CATEGORIES.map((cat, i) => (
-          <div key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": ACCENTS[i % ACCENTS.length] } as CSSProperties}>
+          <div key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": cat.accent } as CSSProperties}>
             <Link href={`/${locale}/kurzy/${cat.slug}`} className="kc-card" data-motion-card>
               <div className="kc-in">
               <span className="kc-art">

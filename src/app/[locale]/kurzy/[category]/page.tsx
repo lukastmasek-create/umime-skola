@@ -24,6 +24,7 @@ import { CourseSearch } from "@/components/CourseSearch";
 import { SubjectCards } from "@/components/SubjectCards";
 import { GradeSlider } from "@/components/GradeSlider";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { tr8 } from "@/i18n/config";
 import { PageBackdrop } from "@/components/PageBackdrop";
@@ -42,6 +43,8 @@ const ALL_SUBJECT_COURSES = tr8(
 );
 
 const CLEAR_FILTERS = tr8("Zrušit filtry", "Clear filters", "Filter zurücksetzen", "Сбросить фильтры", "Скинути фільтри", "絞り込みを解除", "Quitar filtros", "Effacer les filtres");
+
+const subjectBackground = (slug: string) => `/home/subjects/${slug}-bg-v1.webp`;
 
 export const revalidate = 0;
 
@@ -137,17 +140,30 @@ export default async function CategoryPage({
     else groups.set(subjectKey, [course]);
   }
 
+  const subjectItems = SUBJECTS.filter(({ value }) => (counts.get(value) ?? 0) > 0).map((subject) => ({
+    slug: subject.slug,
+    label: subjectText.labels[subject.value],
+    color: subject.color,
+    count: counts.get(subject.value) ?? 0,
+    href: filterHref(subject.slug, selectedGrade),
+    active: subject.value === selectedSubject?.value,
+    backgroundSrc: subjectBackground(subject.slug),
+  }));
+
   return (
     <div className="sb-page" data-subject={selectedSubject?.slug}>
+      {subjectItems.filter((item) => !item.active).map(({ backgroundSrc }) => (
+        <link key={backgroundSrc} rel="preload" as="image" href={backgroundSrc} media="(any-hover: hover) and (any-pointer: fine)" fetchPriority="low" />
+      ))}
       {!selectedSubject && <PageBackdrop variant="night-forest" />}
-      {selectedSubject && (
-        <div className="sb-bg" aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sb-selected" src={`/home/subjects/${selectedSubject.slug}-bg-v1.webp`} width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
-        </div>
-      )}
+      <div className="sb-bg" aria-hidden>
+        {selectedSubject && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="sb-selected" src={subjectBackground(selectedSubject.slug)} width={1536} height={1024} alt="" decoding="async" fetchPriority="high" />
+        )}
+      </div>
       <ReturnNudgeSlot />
-    <div data-category={category.slug} data-world={selectedSubject?.slug} className="course-catalog mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+    <div data-category={category.slug} data-world={selectedSubject?.slug} style={{ "--catalog-accent": category.accent } as CSSProperties} className="course-catalog mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <h1 className="sb-title mb-1 text-3xl font-bold">
         {dict.categories[category.slug].label}
       </h1>
@@ -171,6 +187,7 @@ export default async function CategoryPage({
       )}
 
       <SubjectCards
+        key={`${category.slug}:${selectedGrade ?? ""}`}
         ariaLabel={subjectText.all}
         allHref={filterHref(undefined, selectedGrade)}
         allLabel={subjectText.all}
@@ -179,14 +196,7 @@ export default async function CategoryPage({
         category={category.slug}
         grade={selectedGrade}
         locale={locale}
-        items={SUBJECTS.filter((subject) => (counts.get(subject.value) ?? 0) > 0).map((subject) => ({
-          slug: subject.slug,
-          label: subjectText.labels[subject.value],
-          color: subject.color,
-          count: counts.get(subject.value) ?? 0,
-          href: filterHref(subject.slug, selectedGrade),
-          active: selectedSubject?.value === subject.value,
-        }))}
+        items={subjectItems}
       />
 
       <div id={COURSE_RESULTS_ANCHOR} className="scroll-mt-6">
@@ -194,7 +204,6 @@ export default async function CategoryPage({
         <CourseSearch
           initialQuery={query}
           label={dict.category.searchLabel}
-          primarySchool={category.slug === "zakladni"}
           subjectSlug={selectedSubject?.slug}
           grade={selectedGrade}
         />

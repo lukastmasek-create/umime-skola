@@ -1,5 +1,5 @@
 /* Subject picker on /kurzy/<category>: raised cards with the same stepped corners as the /kurzy staircase.
-   Fixed navy palette with cream labels in both themes; the subject colour only trims the edge and glow. */
+   Fixed navy palette with cream labels in both themes; the subject or category accent trims the edge and glow. */
 .sc-nav { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
 
 .sc-all {
@@ -16,9 +16,9 @@
   font: 700 1rem/1.5 var(--font-body), system-ui, sans-serif;
   text-decoration: none;
 }
-.sc-all:hover { border-color: #dca200; background: color-mix(in srgb, #ffc933 14%, var(--surface-muted)); }
-.sc-all[aria-current="page"] { background: #ffc933; color: #20192d; border-color: #9c710b; box-shadow: inset 0 2px #fff3bd, 0 3px var(--shadow-ink); }
-.sc-all[aria-current="page"]:hover { background: #ffda70; }
+.sc-all:hover { border-color: var(--catalog-accent-edge); background: color-mix(in srgb, var(--catalog-accent) 14%, var(--surface-muted)); }
+.sc-all[aria-current="page"] { background: var(--catalog-accent); color: #20192d; border-color: var(--catalog-accent-edge); box-shadow: inset 0 2px var(--catalog-accent-glint), 0 3px var(--shadow-ink); }
+.sc-all[aria-current="page"]:hover { background: var(--catalog-accent-hover); }
 .sc-all:focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
 
 .sc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; margin: 0; padding: 0; list-style: none; }
@@ -28,7 +28,7 @@
 /* The glow sits on the slot because clip-path on the card would cut off its own box-shadow. It is symmetric (no hard offset slab),
    so the stepped corners look identical at the top and the bottom. */
 .sc-slot {
-  --sc: #ffc933;
+  --sc: var(--catalog-subject-accent, var(--subject-accent, var(--catalog-accent)));
   position: relative;
   isolation: isolate;
 }
@@ -54,7 +54,7 @@
   --s: 6px;
   display: block;
   height: 100%;
-  padding: 3px; /* edge in the subject colour */
+  padding: 3px; /* accent edge */
   color: #fff2d4;
   text-decoration: none;
   background: color-mix(in srgb, var(--sc) 30%, #1d3b5c);

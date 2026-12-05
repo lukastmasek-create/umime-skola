@@ -9,28 +9,33 @@ export const CATEGORIES: {
   value: "ZAKLADNI" | "STREDNI" | "PRIJIMACKY" | "MATURITA";
   label: string;
   description: string;
+  accent: string;
 }[] = [
   {
     slug: "zakladni",
     value: "ZAKLADNI",
+    accent: "#ffc933",
     label: "Základní škola",
     description: "Kurzy a procvičování pro žáky základních škol.",
   },
   {
     slug: "stredni",
     value: "STREDNI",
+    accent: "#ff8a6b",
     label: "Střední škola",
     description: "Látka a příprava pro studenty středních škol.",
   },
   {
     slug: "prijimacky",
     value: "PRIJIMACKY",
+    accent: "#8fd0ff",
     label: "Přijímačky",
     description: "Příprava na přijímací zkoušky na střední školy.",
   },
   {
     slug: "maturita",
     value: "MATURITA",
+    accent: "#7ee0b0",
     label: "Maturita",
     description: "Příprava na maturitní zkoušku ze všech předmětů.",
   },
