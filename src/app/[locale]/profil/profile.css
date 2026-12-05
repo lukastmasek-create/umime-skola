@@ -250,6 +250,38 @@
   height: var(--profile-avatar-height);
 }
 
+.profile-avatar-transition {
+  display: grid;
+  width: min(100%, 14rem);
+  gap: .25rem;
+  margin-block-start: .35rem;
+  padding: .4rem;
+  border-radius: var(--radius-btn);
+  background: var(--profile-night);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.profile-avatar-transition select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .3rem .4rem;
+  border: 1px solid var(--edge);
+  font: inherit;
+}
+
+.profile-avatar-transition select:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.profile-avatar-transition select:disabled {
+  opacity: .7;
+}
+
 .profile-identity {
   display: flex;
   min-width: 0;

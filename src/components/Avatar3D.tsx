@@ -20,7 +20,7 @@ import {
 } from "@/lib/avatar-custom";
 import {
   captureVoxelPose, disposeVoxelMorphPool, prepareVoxelSurface, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle, withFullVoxelSurface,
-  type MorphStage, type VoxelMorph, type VoxelPose,
+  type MorphStage, type VoxelMorph, type VoxelMorphStyle, type VoxelPose,
 } from "./voxel-morph";
 import { compileVoxelForms, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { AvatarForm } from "@/lib/voxel-forms";
@@ -127,6 +127,7 @@ export default function Avatar3D({
   mood,
   forms,
   formRef,
+  morphStyle,
   clickTransforms,
   onTransform,
 }: {
@@ -145,6 +146,7 @@ export default function Avatar3D({
   // který vrací, jestli je postava po přepnutí proměněná.
   forms?: AvatarForm[] | null;
   formRef?: { current: (() => FormState) | null };
+  morphStyle?: VoxelMorphStyle;
   // Kliknutí na postavu ji promění (místo radosti), když má svůj tvar; onTransform hlásí nový stav.
   clickTransforms?: boolean;
   onTransform?: (state: FormState) => void;
@@ -155,9 +157,9 @@ export default function Avatar3D({
     moodRef.current = mood;
   }, [mood]);
   // Callbacky v refu, aby se scéna nestavěla znovu při každém renderu rodiče.
-  const handlers = useRef({ onReady, onError, onParts, onTransform, clickTransforms });
+  const handlers = useRef({ onReady, onError, onParts, onTransform, clickTransforms, morphStyle });
   useEffect(() => {
-    handlers.current = { onReady, onError, onParts, onTransform, clickTransforms };
+    handlers.current = { onReady, onError, onParts, onTransform, clickTransforms, morphStyle };
   });
   // Úpravy vzhledu se použijí bez nového sestavení scény.
   const formSpec = useRef(forms);
@@ -308,6 +310,7 @@ export default function Avatar3D({
       const list = formSpec.current;
       const idle = { on: shape !== null, back: shape !== null && list !== null && list !== undefined && shapeIndex >= list.length - 1 };
       if (!model || !list?.length) return idle;
+      const style = handlers.current.morphStyle;
       const still = motionOff();
       const inFlight = still ? null : morph?.capture();
       if (morph) {
@@ -336,7 +339,7 @@ export default function Avatar3D({
         // Nepřipravený tvar se předkompiluje v druhém snímku proměny, během rozletu kostek.
         if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, {
           stage: ready?.warm ? null : stage,
-          style: morphStyleForForm(list[index]),
+          style: style ?? morphStyleForForm(list[index]),
           dissolve: { source: inFlight ? null : leaving?.group ?? model },
         });
         else prepareNext();
@@ -355,7 +358,9 @@ export default function Avatar3D({
       if (character && !still) {
         model.visible = false;
         morph = startVoxelMorph(pivot, model, character, inFlight ?? leavingPose, {
-          stage, style: "cascade", dissolve: { source: inFlight ? null : leaving.group },
+          stage,
+          style: style ?? "cascade",
+          dissolve: { source: inFlight ? null : leaving.group },
         });
       } else prepareNext();
       return { on: false, back: false };

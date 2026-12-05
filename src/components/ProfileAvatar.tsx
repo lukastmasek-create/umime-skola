@@ -10,6 +10,7 @@ import type { FrameId } from "@/lib/cosmetics";
 import { getProfileAvatarForms } from "@/lib/voxel-forms";
 import type { FormState } from "@/components/Avatar3D";
 import type { AvatarCustom, AvatarParts } from "@/lib/avatar-custom";
+import type { VoxelMorphStyle } from "@/lib/avatar-transition";
 
 // three.js se stáhne jen tehdy, když má zvolený avatar 3D model.
 const Avatar3D = dynamic(() => import("@/components/Avatar3D"), { ssr: false });
@@ -28,6 +29,7 @@ export function ProfileAvatar({
   svgSize = 104,
   mood,
   transformLabels,
+  morphStyle,
 }: {
   id: string | undefined;
   label: string;
@@ -40,6 +42,7 @@ export function ProfileAvatar({
   mood?: "sad" | "happy";
   // Popisky pro přístupné ovládání proměny přímo na avataru.
   transformLabels?: { to: string; back: string };
+  morphStyle?: VoxelMorphStyle;
 }) {
   const traits = getAvatar(id);
   const glb = getAvatarModel(transformLabels ? traits.id : id);
@@ -101,6 +104,7 @@ export function ProfileAvatar({
           mood={mood}
           forms={forms}
           formRef={formRef}
+          morphStyle={morphStyle}
           clickTransforms={Boolean(transformLabels)}
           onTransform={(next) => setTransformed({ model, ...next })}
           onReady={() => setState({ model, status: "ready" })}
@@ -114,6 +118,7 @@ export function ProfileAvatar({
               label={label}
               forms={forms}
               formRef={formRef}
+              morphStyle={morphStyle}
               clickTransforms={Boolean(transformLabels)}
               onTransform={(next) => setTransformed({ model, ...next })}
               onReady={() => setState({ model, status: "ready" })}

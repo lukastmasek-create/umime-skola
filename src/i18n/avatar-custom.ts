@@ -1,6 +1,7 @@
 import { withFallbacks } from "./config";
 import type { Locale } from "./config";
 import type { Pattern, Slot, Toggle } from "@/lib/avatar-custom";
+import type { AvatarTransition } from "@/lib/avatar-transition";
 
 export type CustomText = {
   tab: string;
@@ -20,6 +21,9 @@ export type CustomText = {
   noParts: string;
   transform: string;
   transformBack: string;
+  transition: string;
+  transitionError: string;
+  transitions: Record<AvatarTransition, string>;
 };
 
 const cs: CustomText = {
@@ -40,6 +44,9 @@ const cs: CustomText = {
   noParts: "Tenhle avatar zatím nejde upravit.",
   transform: "Proměnit",
   transformBack: "Zpátky v postavu",
+  transition: "Efekt proměny",
+  transitionError: "Efekt proměny se nepodařilo uložit.",
+  transitions: { auto: "Automaticky", spiral: "Spirála", bloom: "Rozkvět", weave: "Proplétání", cascade: "Kaskáda" },
 };
 
 const en: CustomText = {
@@ -60,6 +67,9 @@ const en: CustomText = {
   noParts: "This avatar can't be customised yet.",
   transform: "Transform",
   transformBack: "Change back",
+  transition: "Character transition",
+  transitionError: "Couldn’t save the transition.",
+  transitions: { auto: "Automatic", spiral: "Spiral", bloom: "Bloom", weave: "Weave", cascade: "Cascade" },
 };
 
 const de: CustomText = {
@@ -80,6 +90,9 @@ const de: CustomText = {
   noParts: "Dieser Avatar lässt sich noch nicht anpassen.",
   transform: "Verwandeln",
   transformBack: "Zurückverwandeln",
+  transition: "Verwandlungseffekt",
+  transitionError: "Der Effekt konnte nicht gespeichert werden.",
+  transitions: { auto: "Automatisch", spiral: "Spirale", bloom: "Aufblühen", weave: "Geflecht", cascade: "Kaskade" },
 };
 
 const ru: CustomText = {
@@ -100,6 +113,9 @@ const ru: CustomText = {
   noParts: "Этого аватара пока нельзя изменить.",
   transform: "Превратить",
   transformBack: "Вернуть облик",
+  transition: "Эффект превращения",
+  transitionError: "Не удалось сохранить эффект.",
+  transitions: { auto: "Авто", spiral: "Спираль", bloom: "Расцвет", weave: "Плетение", cascade: "Каскад" },
 };
 
 const texts: Record<Locale, CustomText> = {
@@ -122,6 +138,9 @@ const texts: Record<Locale, CustomText> = {
     noParts: "Цей аватар поки що не можна змінити.",
     transform: "Перетворити",
     transformBack: "Повернути вигляд",
+    transition: "Ефект перетворення",
+    transitionError: "Не вдалося зберегти ефект.",
+    transitions: { auto: "Авто", spiral: "Спіраль", bloom: "Розквіт", weave: "Плетіння", cascade: "Каскад" },
   },
   ja: {
     tab: "外見",
@@ -141,6 +160,9 @@ const texts: Record<Locale, CustomText> = {
     noParts: "このアバターはまだ変更できません。",
     transform: "へんしん",
     transformBack: "もとにもどる",
+    transition: "変身エフェクト",
+    transitionError: "エフェクトを保存できませんでした。",
+    transitions: { auto: "自動", spiral: "らせん", bloom: "開花", weave: "編み込み", cascade: "カスケード" },
   },
   es: {
     tab: "Aspecto",
@@ -160,6 +182,9 @@ const texts: Record<Locale, CustomText> = {
     noParts: "Este avatar todavía no se puede personalizar.",
     transform: "Transformar",
     transformBack: "Volver a la forma",
+    transition: "Transición del personaje",
+    transitionError: "No se pudo guardar la transición.",
+    transitions: { auto: "Automática", spiral: "Espiral", bloom: "Floración", weave: "Trenzado", cascade: "Cascada" },
   },
   fr: {
     tab: "Apparence",
@@ -179,6 +204,9 @@ const texts: Record<Locale, CustomText> = {
     noParts: "Cet avatar ne peut pas encore être personnalisé.",
     transform: "Transformer",
     transformBack: "Reprendre sa forme",
+    transition: "Transition du personnage",
+    transitionError: "Impossible d’enregistrer la transition.",
+    transitions: { auto: "Automatique", spiral: "Spirale", bloom: "Éclosion", weave: "Tressage", cascade: "Cascade" },
   },
 };
 

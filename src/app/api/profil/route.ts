@@ -7,11 +7,15 @@ import { AVATARS, DEFAULT_AVATAR, isAvatarUnlocked } from "@/lib/avatars";
 import { TITLES, isTitleUnlocked } from "@/lib/titles";
 import { MAX_FAVORITES, STYLE_GAME, isBannerId, isFavoriteTarget, isFrameId, normalizeStyle } from "@/lib/cosmetics";
 import { normalizeCustom } from "@/lib/avatar-custom";
+import { isAvatarTransition } from "@/lib/avatar-transition";
 import { avatarIconVersions, isIconData, saveAvatarIcon } from "@/lib/avatar-icon";
 import { avatarIconUrl } from "@/lib/avatar-icon-url";
 import { normalizeState as normalizePets, levelInfo } from "@/lib/idle/pets";
 import { computeCity, normalizeCity } from "@/lib/idle/city";
 import type { Prisma } from "@prisma/client";
+
+// Samostatný záznam odděluje uložení efektu od změn ozdob profilu.
+const AVATAR_TRANSITION_GAME = "profile-avatar-transition";
 
 export async function GET(request: Request) {
   const session = await auth();
@@ -58,11 +62,15 @@ export async function GET(request: Request) {
 
     // Doplňky profilu: pozice v žebříčku, mazlíčci a město. Když něco selže, prostě chybí.
     const now = Date.now();
-    const [ahead, total, petRow, cityRow] = await Promise.all([
+    const [ahead, total, petRow, cityRow, transitionRow] = await Promise.all([
       prisma.user.count({ where: { points: { gt: user?.points ?? 0 } } }).catch(() => null),
       prisma.user.count().catch(() => null),
       prisma.idleState.findUnique({ where: { userId_game: { userId, game: "mazlicci" } } }).catch(() => null),
       prisma.idleState.findUnique({ where: { userId_game: { userId, game: "mesto" } } }).catch(() => null),
+      prisma.idleState.findUnique({
+        where: { userId_game: { userId, game: AVATAR_TRANSITION_GAME } },
+        select: { data: true },
+      }).catch(() => null),
     ]);
     let pets: { owned: number; active: string | null; name: string; level: number } | null = null;
     try {
@@ -80,8 +88,10 @@ export async function GET(request: Request) {
       const stats = computeCity(normalizeCity(cityRow?.data, now), 0);
       city = { buildings: stats.buildings, population: Math.floor(stats.population) };
     } catch {}
+    const avatarTransition = transitionRow?.data;
     return NextResponse.json({
       ...profile,
+      avatarTransition: isAvatarTransition(avatarTransition) ? avatarTransition : "auto",
       rank: ahead === null ? null : ahead + 1,
       players: total,
       pets,
@@ -117,6 +127,20 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({}));
 
   try {
+    const avatarTransition = body?.avatarTransition;
+    if (avatarTransition !== undefined) {
+      if (!isAvatarTransition(avatarTransition)) {
+        return NextResponse.json({ error: "Neznámý efekt proměny." }, { status: 400 });
+      }
+      const game = AVATAR_TRANSITION_GAME;
+      await prisma.idleState.upsert({
+        where: { userId_game: { userId, game } },
+        create: { userId, game, data: avatarTransition },
+        update: { data: avatarTransition },
+      });
+      return NextResponse.json({ avatarTransition });
+    }
+
     const level = levelProgress(await getXp(userId)).level;
     const unlocks = (
       await prisma.unlock.findMany({ where: { userId }, select: { key: true } })

@@ -36,6 +36,7 @@ import {
 } from "@/lib/avatar-custom";
 import { fill, getProfileText } from "@/i18n/profile";
 import { getCustomText } from "@/i18n/avatar-custom";
+import { AVATAR_TRANSITIONS, isAvatarTransition, type AvatarTransition } from "@/lib/avatar-transition";
 import { getProfileTabsText } from "@/i18n/profile-tabs";
 import { getCraftText } from "@/i18n/craft";
 import { RECIPES } from "@/lib/craft";
@@ -48,6 +49,7 @@ type Profile = {
   degraded?: boolean;
   name?: string | null;
   avatar?: string;
+  avatarTransition?: AvatarTransition;
   title?: string | null;
   frame?: string | null;
   banner?: string | null;
@@ -219,8 +221,9 @@ export function ProfileView({ locale }: { locale: Locale }) {
   const [mainTab, setMainTabState] = useState<MainTab>("overview");
   const [slot, setSlot] = useState<Slot | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<"profile" | "avatar-transition" | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
+  const [pendingTransition, setPendingTransition] = useState<AvatarTransition | null>(null);
   const [tab, setTab] = useState<Tab>("look");
   const [parts, setParts] = useState<{ avatar: string; parts: AvatarParts } | null>(null);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
@@ -300,7 +303,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
   }, [profileVersion]);
 
   async function post(key: string, body: unknown, apply: (p: Profile) => Profile) {
-    setError(false);
+    setError(null);
     setSaving(key);
     try {
       const res = await fetch("/api/profil", {
@@ -312,16 +315,23 @@ export function ProfileView({ locale }: { locale: Locale }) {
       setProfile((p) => (p ? apply(p) : p));
       notifyAccountChanged();
     } catch {
-      setError(true);
+      setError(key === "avatar-transition" ? "avatar-transition" : "profile");
     }
     setSaving(null);
+  }
+
+  async function changeAvatarTransition(value: string) {
+    if (!isAvatarTransition(value)) return;
+    setPendingTransition(value);
+    await post("avatar-transition", { avatarTransition: value }, (p) => ({ ...p, avatarTransition: value }));
+    setPendingTransition(null);
   }
 
   const favorites: Favorites = profile?.favorites ?? EMPTY_FAVORITES;
 
   // Hvězdička se projeví hned, na server se uloží na pozadí a při chybě se vrátí zpět.
   async function toggleFavorite(kind: FavoriteKind, id: string, on: boolean) {
-    setError(false);
+    setError(null);
     const withList = (p: Profile, list: string[]): Profile => ({ ...p, favorites: { ...(p.favorites ?? EMPTY_FAVORITES), [kind]: list } });
     const before = favorites[kind];
     const optimistic = on ? [...before.filter((x) => x !== id), id] : before.filter((x) => x !== id);
@@ -338,7 +348,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
       notifyAccountChanged();
     } catch {
       setProfile((p) => (p ? withList(p, before) : p));
-      setError(true);
+      setError("profile");
     }
   }
 
@@ -378,7 +388,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
             if (fresh && "icon" in fresh) setProfile((p) => (p ? { ...p, icon: fresh.icon } : p));
           } catch {
             setSaveState("idle");
-            setError(true);
+            setError("profile");
           }
         }, 600);
         return { ...p, custom: { ...p.custom, [id]: next } };
@@ -404,6 +414,8 @@ export function ProfileView({ locale }: { locale: Locale }) {
     );
   }
 
+  const avatarTransition = pendingTransition ?? profile.avatarTransition ?? "auto";
+  const transitionError = error === "avatar-transition";
   const level = profile.level ?? 1;
   const unlocks = profile.unlocks ?? [];
   const remaining = (profile.neededForNext ?? 0) - (profile.intoLevel ?? 0);
@@ -528,9 +540,30 @@ export function ProfileView({ locale }: { locale: Locale }) {
               onParts={(p) => setParts({ avatar: avatarId, parts: p })}
               snapshotRef={snapshotRef}
               transformLabels={{ to: c.transform, back: c.transformBack }}
+              morphStyle={avatarTransition === "auto" ? undefined : avatarTransition}
               className="profile-avatar-stage"
               svgSize={108}
             />
+            <div className="profile-avatar-transition type-ui">
+              <label htmlFor="profile-avatar-transition">{c.transition}</label>
+              <select
+                id="profile-avatar-transition"
+                value={avatarTransition}
+                onChange={(event) => changeAvatarTransition(event.currentTarget.value)}
+                disabled={saving !== null || profile.degraded}
+                aria-busy={saving === "avatar-transition"}
+                aria-describedby={transitionError ? "profile-avatar-transition-error" : undefined}
+              >
+                {AVATAR_TRANSITIONS.map((value) => (
+                  <option key={value} value={value}>{c.transitions[value]}</option>
+                ))}
+              </select>
+              {transitionError && (
+                <p id="profile-avatar-transition-error" className="text-[var(--danger)]" role="alert">
+                  {c.transitionError}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </header>
@@ -1100,7 +1133,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
       )}
       {mainTab === "collection" && <SubjectMedals locale={locale} />}
       </div>
-      {error && <p className="profile-notice text-[var(--danger)]" role="alert">{t.error}</p>}
+      {error === "profile" && <p className="profile-notice text-[var(--danger)]" role="alert">{t.error}</p>}
     </div>
   );
 }

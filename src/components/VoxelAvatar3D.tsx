@@ -7,7 +7,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 import type { AvatarForm, FigureTraits } from "@/lib/voxel-forms";
 import {
   disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle,
-  type MorphStage, type VoxelMorph, type VoxelPose,
+  type MorphStage, type VoxelMorph, type VoxelMorphStyle, type VoxelPose,
 } from "./voxel-morph";
 import { compileVoxelForms, createVoxelFigure, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { FormState } from "./Avatar3D";
@@ -22,6 +22,7 @@ export default function VoxelAvatar3D({
   label,
   forms,
   formRef,
+  morphStyle,
   clickTransforms,
   onTransform,
   onReady,
@@ -31,15 +32,16 @@ export default function VoxelAvatar3D({
   label: string;
   forms: AvatarForm[];
   formRef?: { current: (() => FormState) | null };
+  morphStyle?: VoxelMorphStyle;
   clickTransforms?: boolean;
   onTransform?: (state: FormState) => void;
   onReady: () => void;
   onError: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
-  const handlers = useRef({ onReady, onError, onTransform, clickTransforms, forms });
+  const handlers = useRef({ onReady, onError, onTransform, clickTransforms, forms, morphStyle });
   useEffect(() => {
-    handlers.current = { onReady, onError, onTransform, clickTransforms, forms };
+    handlers.current = { onReady, onError, onTransform, clickTransforms, forms, morphStyle };
   });
   const traitsKey = JSON.stringify(traits);
 
@@ -143,7 +145,7 @@ export default function VoxelAvatar3D({
 
     // Postavička → první tvar → další → … → zpět postavička.
     const toggleForm = (): FormState => {
-      const list = handlers.current.forms;
+      const { forms: list, morphStyle } = handlers.current;
       if (!list.length) return { on: false, back: false };
       const still = motionOff();
       const inFlight = still ? null : morph?.capture();
@@ -171,7 +173,7 @@ export default function VoxelAvatar3D({
         }
         if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, {
           stage: ready?.warm ? null : stage,
-          style: morphStyleForForm(list[index]),
+          style: morphStyle ?? morphStyleForForm(list[index]),
           dissolve: { source: inFlight ? null : leaving?.group ?? figure.group },
         });
         else prepareNext();
@@ -187,7 +189,9 @@ export default function VoxelAvatar3D({
       shapeIndex = -1;
       figure.group.visible = true;
       if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, {
-        stage, style: "cascade", dissolve: { source: inFlight ? null : leaving.group },
+        stage,
+        style: morphStyle ?? "cascade",
+        dissolve: { source: inFlight ? null : leaving.group },
       });
       else prepareNext();
       return { on: false, back: false };

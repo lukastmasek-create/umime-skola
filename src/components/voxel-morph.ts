@@ -1,4 +1,7 @@
 import * as THREE from "three";
+import type { VoxelMorphStyle } from "@/lib/avatar-transition";
+
+export type { VoxelMorphStyle } from "@/lib/avatar-transition";
 
 type Cell = { position: THREE.Vector3; color: THREE.Color; scale?: number; tumble?: number };
 export type VoxelPose = { cells: Cell[]; center: THREE.Vector3; size: number };
@@ -10,7 +13,6 @@ export type VoxelMorph = {
 };
 /** Renderer, scéna a kamera, ve kterých se proměna kreslí (pro předkompilaci shaderů). */
 export type MorphStage = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.Camera };
-export type VoxelMorphStyle = "spiral" | "bloom" | "weave" | "cascade";
 export type VoxelMorphOptions = {
   style?: VoxelMorphStyle;
   /** Model surfaces owned by a profile preview can dissolve into and out of the cubes. */
