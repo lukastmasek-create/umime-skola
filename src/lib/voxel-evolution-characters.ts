@@ -161,7 +161,7 @@ function decorate(id: EvolutionCharacterId, g: Grid, base: Paint, trim: Paint, g
       crown(g, trim, glow);
       g.ellipsoid(0, 9, 6, 3, 3, 2, "#fff5db"); break;
     case "phoenix-warrior":
-      wings(g, trim, "flame");
+      wings(g, trim, glow);
       g.part("crest", { pivot: [0, 21, 0], anim: { kind: "swing", axis: "z", amp: .13, speed: 2.4 }, glow: true }, () => {
         for (let i = 0; i < 5; i++) g.ellipsoid(i - 2, 24 + i % 3, 0, 1, 3, 2, i % 2 ? trim : glow);
       }); break;
