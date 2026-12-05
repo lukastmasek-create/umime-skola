@@ -1,0 +1,396 @@
+.island-app {
+  --island-ink: #0c1b2d;
+  --island-panel: #142a40;
+  --island-deep: #102238;
+  --island-line: #30475d;
+  --island-cream: #fff0d3;
+  --island-muted: #a9bdcc;
+  --island-gold: #f3cd85;
+  --island-mint: #91d6b3;
+  --island-purple: #c1b4ed;
+  isolation: isolate;
+  position: relative;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) clamp(14px, 3vw, 40px) 64px;
+  color: var(--island-cream);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.55;
+  color-scheme: dark;
+}
+.island-app::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 18% 0, #263d4555, transparent 53%), radial-gradient(ellipse at 91% 20%, #41406433, transparent 43%);
+}
+.island-app *, .island-dialog * { box-sizing: border-box; }
+.island-app button, .island-app select, .island-app input { font: inherit; }
+.island-app button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.island-app button:disabled { cursor: not-allowed; }
+.island-app button:focus-visible, .island-app select:focus-visible, .island-app input:focus-visible, .island-app summary:focus-visible { outline: 3px solid #ffe4a8; outline-offset: 4px; }
+.island-app h1, .island-app h2, .island-app h3, .island-app p { margin: 0; }
+.island-app h2, .island-app h3 { color: var(--island-cream); }
+.island-app svg { flex-shrink: 0; }
+.island-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+.island-eyebrow { display: flex; align-items: center; gap: 9px; color: var(--island-mint); font-size: .68rem; font-weight: 750; letter-spacing: .16em; }
+.island-eyebrow > span { width: 7px; height: 7px; background: var(--island-mint); box-shadow: 0 0 0 4px #91d6b311; }
+.island-heading h1 { font-family: var(--font-heading), monospace; font-weight: 700; font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1.08; letter-spacing: -.025em; color: var(--island-gold); margin-top: 10px; text-shadow: 3px 4px #0b182c; }
+.island-heading h1 > span { display: inline-block; font: 500 clamp(.9rem, 1.8vw, 1.2rem) var(--font-body), system-ui, sans-serif; color: #d3dedc; letter-spacing: .02em; margin-left: 18px; vertical-align: middle; text-shadow: none; }
+.island-description { max-width: 650px; color: var(--island-muted); font-size: .94rem; margin-top: 12px !important; }
+.island-heading-actions { display: grid; justify-items: end; gap: 17px; padding-top: 7px; flex-shrink: 0; }
+.island-private { display: flex; align-items: center; gap: 7px; border: 1px solid #41576a; border-radius: 30px; background: #19304488; padding: 5px 11px; font-size: .72rem; color: #c2d5d9; }
+.island-top-actions { display: flex; gap: 8px; }
+.island-app .island-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; border: 1px solid #3e5264; border-radius: 9px; background: #182b3e; color: #d4dfdc; box-shadow: 0 3px #091827; }
+.island-app .island-icon-button:hover { border-color: var(--island-gold); color: var(--island-gold); }
+.island-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border: 1px solid #314555; border-radius: 10px; padding: 11px 16px; background: #13283a; margin-bottom: 18px; box-shadow: 0 4px 0 #07172688, inset 0 1px #56707822; }
+.island-supplies { display: flex; align-items: center; gap: clamp(13px, 2.8vw, 32px); flex-wrap: wrap; }
+.island-supply { display: flex; align-items: center; gap: 6px; }
+.island-supply > span:last-child { color: #a3b9c9; font-size: .73rem; }
+.island-resource-amount { display: inline-flex; align-items: center; gap: 7px; color: var(--island-cream); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.island-resource-amount svg { color: #d5bd85; }
+.island-supply.is-sparks svg { color: #ffd682; }
+.island-supply.is-crystal svg { color: #b7adf7; }
+.island-supply.is-herbs svg, .island-supply.is-seeds svg { color: #8ed3b0; }
+.island-resource-amount.is-missing { color: #f6a795; }
+.island-save { display: flex; align-items: center; gap: 7px; font-size: .7rem; color: #a3bdc5; }
+.island-save i { width: 6px; height: 6px; border-radius: 50%; background: #87c9aa; }
+.island-save[data-status="saving"] i { background: var(--island-gold); }
+.island-save[data-status="offline"] i, .island-save[data-status="error"] i { background: #f5ac99; }
+.island-save button { background: transparent; color: var(--island-gold); text-decoration: underline; border: 0; padding: 4px; }
+.island-main-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 22px; }
+.island-world-column { min-width: 0; }
+.island-world-frame { border: 1px solid #42626b; border-radius: 12px; background: #0d2535; overflow: hidden; box-shadow: 0 8px 0 #07172499, 0 22px 45px #06141f44; }
+.island-world-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #1b3341; padding: 10px 15px; border-bottom: 1px solid #2e505a; font-size: .73rem; color: #c4d9d4; }
+.island-world-heading > span:first-child { display: flex; gap: 8px; align-items: center; }
+.island-world-heading > span:last-child { color: #8fafb6; white-space: nowrap; }
+.island-world-message { display: flex; align-items: center; gap: 10px; min-height: 55px; margin-top: 12px; padding: 10px 14px; color: #d7daca; font-size: .81rem; }
+.island-world-message > svg { color: var(--island-gold); }
+.island-travel-note { display: flex; align-items: center; gap: 16px; padding: 20px; background: #152a3a99; border: 1px solid #2d4352; border-radius: 10px; }
+.island-travel-art { display: flex; align-items: center; justify-content: center; width: 62px; height: 62px; flex-shrink: 0; color: #e4c28a; background: #34434055; border-radius: 8px; }
+.island-travel-note h2 { font-size: .95rem; margin-bottom: 5px; }
+.island-travel-note p { color: var(--island-muted); font-size: .79rem; max-width: 510px; }
+.island-travel-note > .island-text-button { margin-left: auto; flex-shrink: 0; }
+.island-journal { background: linear-gradient(160deg, #1d3143, #11273a); border: 1px solid #4d554e; border-top: 3px solid #d5b475; border-radius: 8px 8px 12px 12px; box-shadow: 0 7px 0 #09192588; padding: 19px 17px 0; }
+.island-journal-header { display: flex; align-items: center; gap: 11px; margin-bottom: 20px; }
+.island-journal-icon { color: #e6c68b; padding: 10px; background: #e6c68b0c; border: 1px solid #caae6e33; border-radius: 9px; }
+.island-journal-header h2 { font-family: var(--font-heading), monospace; font-size: 1.35rem; letter-spacing: .01em; }
+.island-journal-header p { font-size: .72rem; color: var(--island-muted); margin-top: 2px; }
+.island-quest-progress > span { display: flex; justify-content: space-between; font-size: .7rem; color: #b9c6c8; }
+.island-quest-progress strong { font-weight: 650; color: var(--island-gold); }
+.island-quest-progress progress { display: block; width: 100%; height: 5px; margin: 9px 0 14px; appearance: none; border: 0; border-radius: 3px; background: #0b1c2d; overflow: hidden; }
+.island-quest-progress progress::-webkit-progress-bar { background: #0b1c2d; }
+.island-quest-progress progress::-webkit-progress-value { background: linear-gradient(90deg, #bba57d, #f3cf86); }
+.island-quest-progress progress::-moz-progress-bar { background: #e7c37e; }
+.island-quests { list-style: none; padding: 0; margin: 0; }
+.island-quests li { border-bottom: 1px solid #53677522; }
+.island-quests li:last-child { border: 0; }
+.island-quests button { display: flex; align-items: flex-start; width: 100%; padding: 13px 0; gap: 10px; text-align: left; background: none; color: #d1d9d7; border: 0; border-radius: 4px; }
+.island-quest-marker { display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; flex-shrink: 0; border: 1px solid #4c6575; border-radius: 6px; color: #a0b6c4; font-size: .72rem; margin-top: 1px; background: #10273a; }
+.island-quest-text { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.island-quest-text strong { font-size: .78rem; font-weight: 650; }
+.island-quest-text small { font-size: .68rem; line-height: 1.5; color: #92abba; }
+.island-quest-count { margin-top: 3px; font-size: .65rem; color: #8ba3b5; font-variant-numeric: tabular-nums; }
+.island-quests .is-next .island-quest-marker { border-color: #bfa064; color: #f1d29a; background: #e6c88b11; }
+.island-quests .is-next .island-quest-text strong { color: var(--island-gold); }
+.island-quests .is-done .island-quest-marker { border-color: #588773; color: #9cdebb; background: #46775c33; }
+.island-quests .is-done .island-quest-count { color: #9bc5a8; }
+.island-quests button:hover .island-quest-text strong { color: var(--island-gold); }
+.island-mastery { margin-top: 19px; padding-top: 17px; border-top: 1px dashed #51687566; }
+.island-mastery h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .78rem; margin-bottom: 12px; }
+.island-mastery h3 span { font-size: .65rem; font-weight: 500; color: #95b0c0; }
+.island-mastery > p { font-size: .75rem; color: #91aabc; padding-bottom: 12px; }
+.island-mastery-row { display: flex; align-items: center; gap: 9px; font-size: .69rem; color: #b5c5ce; margin-bottom: 10px; }
+.island-mastery-row > span { width: 72px; }
+.island-mastery-track { flex: 1; height: 4px; overflow: hidden; background: #0b1c2e; border-radius: 2px; }
+.island-mastery-track i { display: block; height: 100%; background: #97c5b4; }
+.island-mastery-row > small { width: 32px; text-align: right; color: #9fbdc3; }
+.island-journal-foot { display: flex; align-items: center; gap: 8px; background: #0d1e2e77; border-top: 1px solid #2f4655; margin: 17px -17px 0; padding: 13px 17px; border-radius: 0 0 11px 11px; font-size: .68rem; color: #aca8c9; }
+.island-journal-foot > span { flex: 1; }
+.island-app .island-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border: 1px solid #f9dfa5; border-bottom: 3px solid #b68b49; border-radius: 7px; padding: 10px 17px; font-weight: 750; font-size: .85rem; line-height: 1.35; color: #332b22; background: linear-gradient(#f5d896, #ebc37a); box-shadow: 0 3px 0 #07152299; transition: transform 140ms, filter 140ms; }
+.island-app .island-button:not(:disabled):hover { filter: brightness(1.07); transform: translateY(-2px); }
+.island-app .island-button:not(:disabled):active { transform: translateY(1px); }
+.island-app .island-button:disabled { filter: saturate(.25); opacity: .48; }
+.island-app .island-button-small { min-height: 40px; padding: 8px 12px; font-size: .78rem; }
+.island-app .island-button-blue { color: #172f42; border-color: #c0e0e9; border-bottom-color: #538da5; background: linear-gradient(#add5e2, #84bccc); }
+.island-app .island-button-mint { color: #163d30; border-color: #c5ebcb; border-bottom-color: #5f9a7d; background: linear-gradient(#b1deb9, #8bcca9); }
+.island-app .island-text-button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 44px; border: 0; border-radius: 4px; padding: 8px 0; color: var(--island-gold); font-size: .8rem; font-weight: 600; background: transparent; text-align: left; }
+.island-app .island-text-button:hover { color: #ffe6b4; }
+.island-app .island-text-button:disabled { opacity: .45; }
+.island-app .island-inline-link { background: none; border: none; color: #b7d9ca; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+.island-dialog { color: var(--island-cream); width: min(760px, calc(100vw - 28px)); max-width: none; max-height: min(90svh, 960px); margin: auto; padding: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: #12273b; border: 1px solid #7a7b67; border-top: 3px solid #e6c58e; border-radius: 12px; box-shadow: 0 0 0 4px #0c1c2b88, 0 25px 100px #000b; color-scheme: dark; }
+.island-dialog::backdrop { background: #04101edb; backdrop-filter: blur(5px); }
+.island-dialog[open] { animation: island-dialog-enter .18s ease-out; }
+.island-dialog-content { background: radial-gradient(ellipse at top, #34485544, transparent 65%); }
+.island-dialog-head { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 3; background: #1a3043f5; padding: 17px 24px; border-bottom: 1px solid #405464; }
+.island-dialog-symbol { color: #e3cb99; }
+.island-dialog-head h2 { font-family: var(--font-heading), monospace; font-weight: 600; font-size: 1.7rem; line-height: 1.1; flex: 1; }
+.island-dialog-head .island-icon-button { width: 44px; height: 44px; min-width: 44px; box-shadow: none; }
+.island-dialog-body { padding: 20px 24px 24px; }
+.island-dialog-supplies { display: flex; align-items: center; justify-content: flex-end; gap: 19px; margin-bottom: 16px; font-size: .8rem; }
+.island-dialog-status { min-height: 20px; margin-top: 20px !important; padding-top: 12px; border-top: 1px solid #38506366; color: #a6bcbf; font-size: .76rem; }
+.island-intro { color: #b8cbd0; font-size: .9rem; line-height: 1.7; margin-bottom: 20px !important; }
+.island-muted { color: var(--island-muted) !important; }
+.island-smallprint { font-size: .72rem; color: #93abbc; line-height: 1.7; margin-top: 16px !important; }
+.island-error { background: #713e3e55; border: 1px solid #b96c5a77; border-radius: 7px; color: #f5c2ae; padding: 11px 15px; margin: 12px 0; font-size: .83rem; }
+.island-fieldset { border: none; margin: 0 0 16px; padding: 0; }
+.island-fieldset legend { font-size: .74rem; color: #a7bccc; margin-bottom: 8px; font-weight: 650; }
+.island-subjects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.island-subjects button { border: 1px solid #41596a; background: #183044; border-radius: 6px; min-height: 43px; padding: 9px 7px; color: #c3d3d9; font-size: .77rem; }
+.island-subjects button[aria-pressed="true"] { background: #71624144; color: #f1d49e; border-color: #cfb47d; }
+.island-learning-options { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 19px; }
+.island-learning-options label { display: flex; align-items: center; gap: 9px; font-size: .74rem; color: #b3c5cd; }
+.island-learning-options select { min-height: 38px; border: 1px solid #435c6d; border-radius: 5px; background: #142a3d; color: #d8e2de; padding: 4px 25px 4px 9px; font-size: .76rem; }
+.island-learning-options p { font-size: .71rem; color: #96b0bf; }
+.island-question { border: 1px solid #435469; background: #0d2136; border-radius: 10px; padding: 22px; }
+.island-question-top { display: flex; justify-content: space-between; gap: 14px; color: #a99fd0; font-size: .7rem; margin-bottom: 14px; }
+.island-question h3 { font-weight: 600; font-size: clamp(1.05rem, 3vw, 1.3rem); line-height: 1.65; margin-bottom: 20px; }
+.island-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.island-answers button { display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid #3c526a; background: #19314a; color: #dce5e4; border-radius: 7px; min-height: 56px; padding: 10px 13px; font-size: .86rem; }
+.island-answers button > span:nth-child(2) { flex: 1; overflow-wrap: anywhere; }
+.island-answer-letter { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 27px; border-radius: 4px; background: #0d2135; color: #99aec3; font-size: .71rem; }
+.island-answers button:not(:disabled):hover { border-color: #e0c58e; color: #ffe6b6; }
+.island-answers button.is-correct { border-color: #85c8a9; background: #315e4c66; color: #c2f0d7; }
+.island-answers button.is-wrong { border-color: #c98273; background: #603f4266; color: #f2c0b3; }
+.island-answers button:disabled:not(.is-correct):not(.is-wrong) { opacity: .65; }
+.island-answer-feedback { border-top: 1px solid #475970; margin-top: 20px; padding-top: 18px; }
+.island-answer-feedback > strong { color: #9dddbb; }
+.island-answer-feedback.is-wrong > strong { color: #e7bd9c; }
+.island-answer-feedback p { color: #c3d3db; font-size: .87rem; line-height: 1.7; margin: 8px 0 16px; }
+.island-plots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.island-plot { display: flex; flex-direction: column; align-items: center; padding: 12px 10px; text-align: center; border: 1px solid #3d5a58; background: #223b3466; border-radius: 8px; }
+.island-plot.is-grown { border-color: #9aca9b; background: #3a624044; }
+.island-plot-number { color: #9ab8ad; font-size: .67rem; text-transform: uppercase; letter-spacing: .07em; }
+.island-plant { width: 100%; height: 105px; image-rendering: pixelated; margin: 8px 0; }
+.island-plot > strong { color: #d4e4cc; font-size: .74rem; min-height: 35px; display: flex; align-items: center; }
+.island-plot p { color: #9fbbb1; font-size: .64rem; min-height: 32px; margin: 5px 0 9px; }
+.island-growth { height: 4px; background: #0e241e; width: 90%; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.island-growth > span { display: block; height: 100%; background: #96d4a0; }
+.island-plot .island-button { width: 100%; margin-top: auto; }
+.island-plot-wait { display: flex; align-items: center; gap: 5px; font-size: .62rem; min-height: 40px; color: #b9caaa; }
+.island-gathering { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px; }
+.island-gathering article { text-align: center; padding: 20px 15px; border: 1px solid #3a5265; background: #162e43; border-radius: 9px; }
+.island-resource-art { display: flex; justify-content: center; align-items: center; height: 110px; color: #c6a575; background: radial-gradient(ellipse, #9d815e22, transparent 65%); }
+.island-resource-art.is-crystal { color: #b8a7f1; background: radial-gradient(ellipse, #a788e82a, transparent 65%); }
+.island-gathering h3 { font-size: 1rem; margin-bottom: 8px; }
+.island-gathering p { color: var(--island-muted); font-size: .8rem; }
+.island-exchange { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0; color: #678298; }
+.island-recipes { display: grid; gap: 11px; }
+.island-recipes article { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid #3c5365; border-radius: 9px; background: #19314788; }
+.island-recipe-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #a9d8b2; background: #77aa8122; border-radius: 9px; }
+.island-recipe-icon.is-focus { color: #cbb3ed; background: #b795e122; }
+.island-recipe-icon.is-lens { color: #edd296; background: #e7c98a22; }
+.island-recipe-info { flex: 1; min-width: 0; }
+.island-recipe-info h3 { font-size: .9rem; }
+.island-recipe-info p { color: #a5bdc9; font-size: .75rem; margin-top: 4px; }
+.island-recipe-cost { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 9px; font-size: .76rem; }
+.island-bag { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 18px; padding: 12px 14px; border: 1px dashed #40596b; border-radius: 6px; color: #aabfca; font-size: .74rem; }
+.island-bag strong { color: #dcdac9; }
+.island-activity-links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.island-guardian-art { display: block; width: 100%; background: linear-gradient(#172a38, #14332d); border: 1px solid #36554f; border-radius: 8px; margin-bottom: 16px; }
+.island-battle-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 18px; }
+.island-battle-bars > div > span { display: flex; justify-content: space-between; font-size: .8rem; color: #c4d6ce; }
+.island-battle-bars strong { color: #94bab0; font-size: .7rem; }
+.island-battle-bars meter { appearance: none; display: block; width: 100%; height: 9px; margin-top: 6px; background: #0b1d2b; border: none; border-radius: 3px; }
+.island-battle-bars meter::-webkit-meter-bar { background: #0b1d2b; border: 0; }
+.island-battle-bars meter::-webkit-meter-optimum-value { background: #8bcbad; }
+.island-battle-bars meter::-moz-meter-bar { background: #8bcbad; }
+.island-battle-bars > div:last-child meter::-webkit-meter-optimum-value { background: #c4b995; }
+.island-battle-bars > div:last-child meter::-moz-meter-bar { background: #c4b995; }
+.island-intent { display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: #e9c3840c; border: 1px solid #b1a07555; border-radius: 7px; margin-bottom: 15px; color: #e2c893; }
+.island-intent div { flex: 1; }
+.island-intent small { display: block; font-size: .61rem; letter-spacing: .08em; color: #a9b5b3; margin-bottom: 4px; }
+.island-intent strong { font-size: .84rem; font-weight: 600; }
+.island-intent > span { font-size: .71rem; color: #aabbbd; }
+.island-battle-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.island-battle-actions button { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; border: 1px solid #526574; background: #21394b; color: #e5d6b8; padding: 15px 9px; border-radius: 7px; }
+.island-battle-actions strong { font-size: .83rem; }
+.island-battle-actions small { font-size: .67rem; color: #9fb6bf; }
+.island-battle-actions button:hover:not(:disabled) { border-color: var(--island-gold); background: #304352; }
+.island-battle-actions button:disabled { opacity: .4; }
+.island-guardian-start { display: flex; align-items: center; gap: 20px; margin: 18px 0; }
+.island-guardian-start > p { flex: 1; color: #b5c8cb; font-size: .83rem; }
+.island-feedback-note { background: #223c4e; border-left: 3px solid #92bfb1; color: #caddda; font-size: .82rem; padding: 13px 15px; margin-top: 15px !important; border-radius: 0 6px 6px 0; }
+.island-puzzle-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 22px; }
+.island-puzzle-tabs button { text-align: left; padding: 11px 10px; border: 1px solid #44596e; background: #183044; color: #b9cbd2; border-radius: 6px; }
+.island-puzzle-tabs button > span { display: flex; gap: 7px; align-items: center; font-size: .77rem; }
+.island-puzzle-tabs button > small { display: block; font-size: .62rem; color: #91a9bc; margin-top: 5px; }
+.island-puzzle-tabs button[aria-pressed="true"] { color: #dcc8f7; background: #8f6ab522; border-color: #a798c7; }
+.island-puzzles section > h3 { font-size: 1.02rem; margin-bottom: 9px; }
+.island-puzzles section > p { color: #aac3ce; font-size: .84rem; line-height: 1.7; }
+.island-balance { display: block; width: 100%; height: 220px; background: radial-gradient(ellipse, #61789222, transparent 66%); }
+.island-balance-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 5px 10px; }
+.island-balance-inputs label { display: flex; flex-direction: column; gap: 9px; color: #aebfce; font-size: .75rem; }
+.island-balance-inputs strong { text-align: center; color: #d7e2db; font-size: .83rem; }
+.island-balance-inputs input { width: 100%; min-height: 30px; accent-color: #c1b2ee; }
+.island-experiment-readout { padding: 14px; text-align: center; background: #071d2c66; border: 1px dashed #456075; border-radius: 6px; margin-top: 19px !important; color: #cbd9dc !important; font-size: .82rem !important; }
+.island-fraction-lab { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 25px; margin-top: 14px; }
+.island-fraction-lab svg { width: 100%; max-height: 220px; }
+.island-fraction-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.island-fraction-tiles button { min-height: 60px; display: grid; align-content: center; gap: 3px; background: #24394f; border: 1px solid #506079; border-radius: 7px; color: #c2d3d8; }
+.island-fraction-tiles button small { font-size: .74rem; opacity: .75; }
+.island-fraction-tiles button[aria-pressed="true"] { color: #f8dfaa; background: #bba36844; border-color: #d2b77b; }
+.island-circuit { width: 100%; height: 220px; margin-top: 10px; }
+.island-switches { display: flex; gap: 10px; }
+.island-switches button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 14px 8px; background: #192f43; color: #d1dbdd; border: 1px solid #455b6e; border-radius: 7px; font-size: .79rem; }
+.island-switches i { display: block; position: relative; width: 41px; height: 23px; border-radius: 13px; background: #496070; }
+.island-switches i::after { content: ""; position: absolute; width: 17px; height: 17px; border-radius: 50%; top: 3px; left: 3px; background: #b4c6cf; transition: transform .16s; }
+.island-switches button[aria-checked="true"] i { background: #6ea78b; }
+.island-switches button[aria-checked="true"] i::after { transform: translateX(18px); background: #e4efd3; }
+.island-switches small { font-size: .67rem; color: #96b1bd; }
+.island-puzzle-bottom { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+.island-puzzle-bottom > span { font-size: .72rem; }
+.island-success { display: flex; align-items: center; gap: 9px; color: #a6d9bb; font-size: .85rem; }
+.island-beacon { text-align: center; }
+.island-beacon-emblem { position: relative; display: flex; align-items: center; justify-content: center; width: 160px; height: 150px; margin: 3px auto 13px; color: #9c9e8d; background: radial-gradient(circle, #73889122, transparent 70%); }
+.island-beacon.is-lit .island-beacon-emblem { color: #ffe0a2; background: radial-gradient(circle, #efc87944, transparent 70%); }
+.island-beacon.is-lit .island-beacon-emblem i { position: absolute; width: 6px; height: 6px; background: #ffdd93; box-shadow: 0 0 9px #edba67; animation: island-star 2.8s ease-in-out infinite; }
+.island-beacon-emblem i:nth-of-type(1) { top: 17px; left: 23px; }
+.island-beacon-emblem i:nth-of-type(2) { top: 45px; right: 3px; animation-delay: .6s; }
+.island-beacon-emblem i:nth-of-type(3) { top: 94px; left: 5px; animation-delay: 1.2s; }
+.island-beacon h3 { font-family: var(--font-heading), monospace; font-size: 2rem; margin-bottom: 10px; }
+.island-beacon .island-intro { max-width: 540px; margin-left: auto; margin-right: auto; }
+.island-beacon-requirements { display: grid; gap: 8px; max-width: 470px; margin: 20px auto 25px; }
+.island-beacon-requirements button { display: flex; align-items: center; gap: 10px; background: #1b3245; border: 1px solid #41596b; color: #b6c7d0; border-radius: 7px; padding: 11px 14px; font-size: .83rem; text-align: left; }
+.island-beacon-requirements button > span { flex: 1; }
+.island-beacon-requirements button.is-done { border-color: #4a7565; color: #aad7b9; background: #2f5b4022; }
+.island-completion-stats { display: flex; justify-content: center; gap: 25px; margin: 18px 0 25px; color: #9bb9be; font-size: .72rem; }
+.island-completion-stats strong { display: block; color: #efd39a; font-family: var(--font-heading), monospace; font-size: 1.8rem; }
+.island-camp-welcome { display: flex; align-items: center; gap: 20px; padding: 15px; border: 1px solid #b39c6944; border-radius: 8px; background: #b39c690b; }
+.island-camp-welcome > svg { color: #ddc18d; }
+.island-camp-welcome h3 { font-size: 1rem; margin-bottom: 6px; }
+.island-camp-welcome p { color: #b5c7c9; font-size: .83rem; }
+.island-guide { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 21px; }
+.island-guide li { display: flex; gap: 14px; align-items: flex-start; }
+.island-guide li > span { color: #e7c98c; background: #78663b33; border: 1px solid #9a875e77; border-radius: 6px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: .75rem; flex-shrink: 0; }
+.island-guide strong { font-size: .88rem; }
+.island-guide p { color: #a6becb; font-size: .8rem; line-height: 1.65; margin-top: 5px; }
+.island-camp-progress { display: flex; flex-wrap: wrap; gap: 15px; padding: 17px 0; margin-top: 18px; border-top: 1px solid #3b5261; font-size: .72rem; color: #9bb5c0; }
+.island-camp-progress strong { color: #e3cdab; }
+.island-reset { border-top: 1px solid #3b5261; padding-top: 14px; font-size: .78rem; }
+.island-reset summary { color: #9fbbbf; cursor: pointer; min-height: 32px; }
+.island-reset p { color: #c9ab9c; font-size: .77rem; margin: 10px 0; }
+.island-loading { text-align: center; min-height: 65svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.island-loading h1 { font-family: var(--font-heading), monospace; font-size: 3.5rem; color: var(--island-gold); }
+.island-loading p { color: var(--island-muted); }
+.island-loading-mark { color: var(--island-gold); padding: 18px; }
+.island-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@keyframes island-dialog-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes island-star { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+@media (min-width: 1450px) { .island-main-layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 26px; } .island-journal { padding-left: 20px; padding-right: 20px; } .island-journal-foot { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; } }
+@media (max-width: 1120px) { .island-main-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 17px; } .island-supply > span:last-child { display: none; } .island-travel-note { flex-wrap: wrap; } .island-travel-note > div:nth-child(2) { flex: 1; } }
+@media (max-width: 860px) { .island-main-layout { grid-template-columns: 1fr; } .island-journal { max-width: none; } .island-quests { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; } .island-quests li:nth-last-child(-n+2) { border-bottom: none; } .island-mastery { max-width: 100%; } .island-mastery-row > span { width: 95px; } .island-heading h1 > span { display: block; margin: 6px 0 0; } .island-travel-note { flex-wrap: nowrap; } .island-supply > span:last-child { display: inline; } }
+@media (max-width: 600px) {
+  .island-app { padding: 23px 13px 40px; }
+  .island-heading { gap: 12px; margin-bottom: 20px; }
+  .island-eyebrow { font-size: .55rem; letter-spacing: .08em; }
+  .island-heading h1 { font-size: 3.15rem; }
+  .island-heading h1 > span { font-size: .9rem; }
+  .island-description { font-size: .8rem; max-width: 340px; }
+  .island-private { font-size: .62rem; padding: 5px 7px; gap: 5px; }
+  .island-heading-actions { gap: 13px; padding-top: 1px; }
+  .island-top-actions { gap: 5px; }
+  .island-toolbar { padding: 11px 12px; gap: 10px; }
+  .island-supplies { width: 100%; justify-content: space-between; gap: 7px; }
+  .island-supply { gap: 4px; }
+  .island-supply > span:last-child { display: none; }
+  .island-supply .island-resource-amount { gap: 5px; font-size: .88rem; }
+  .island-save { font-size: .65rem; }
+  .island-travel-note { flex-wrap: wrap; padding: 15px; gap: 13px; }
+  .island-travel-art { width: 47px; height: 47px; }
+  .island-travel-note > div:nth-child(2) { flex: 1; min-width: 170px; }
+  .island-travel-note h2 { font-size: .85rem; }
+  .island-travel-note p { font-size: .74rem; }
+  .island-travel-note > .island-text-button { margin: 0 0 0 60px; min-height: 36px; }
+  .island-world-message { padding: 8px 5px; font-size: .75rem; }
+  .island-quests { grid-template-columns: 1fr; }
+  .island-quests li:nth-last-child(2) { border-bottom: 1px solid #53677522; }
+  .island-quest-text strong { font-size: .84rem; }
+  .island-quest-text small { font-size: .72rem; }
+  .island-dialog { width: calc(100vw - 16px); max-height: 94svh; border-radius: 9px; }
+  .island-dialog-head { padding: 13px 15px; gap: 9px; }
+  .island-dialog-head h2 { font-size: 1.43rem; }
+  .island-dialog-body { padding: 15px; }
+  .island-dialog-supplies { justify-content: center; gap: 19px; font-size: .73rem; }
+  .island-intro { font-size: .82rem; }
+  .island-subjects { grid-template-columns: repeat(2, 1fr); }
+  .island-subjects button { font-size: .8rem; }
+  .island-learning-options { gap: 8px; }
+  .island-question { padding: 16px 13px; }
+  .island-question-top { font-size: .63rem; }
+  .island-question h3 { font-size: 1.07rem; }
+  .island-answers { grid-template-columns: 1fr; }
+  .island-answers button { min-height: 52px; }
+  .island-plots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .island-plant { height: 92px; }
+  .island-plot p { min-height: 24px; font-size: .69rem; }
+  .island-plot > strong { font-size: .8rem; min-height: 25px; }
+  .island-plot .island-button { font-size: .82rem; }
+  .island-gathering { gap: 10px; }
+  .island-gathering article { padding: 13px 10px; }
+  .island-resource-art { height: 100px; }
+  .island-gathering h3 { font-size: .84rem; }
+  .island-gathering p { font-size: .73rem; }
+  .island-gathering .island-button { font-size: .73rem; padding: 9px; }
+  .island-recipes article { flex-wrap: wrap; gap: 11px; padding: 13px; }
+  .island-recipe-icon { width: 44px; height: 44px; }
+  .island-recipe-info { min-width: 150px; }
+  .island-recipes article > .island-button { margin-left: 55px; }
+  .island-battle-bars { gap: 15px; }
+  .island-battle-bars > div > span { font-size: .73rem; }
+  .island-intent { padding: 12px; }
+  .island-intent strong { font-size: .77rem; }
+  .island-battle-actions { gap: 6px; }
+  .island-battle-actions strong { font-size: .78rem; }
+  .island-battle-actions small { font-size: .62rem; }
+  .island-guardian-start { flex-direction: column; align-items: stretch; gap: 13px; }
+  .island-puzzle-tabs { gap: 6px; }
+  .island-puzzle-tabs button { padding: 9px 5px; text-align: center; }
+  .island-puzzle-tabs button > span { flex-direction: column; font-size: .71rem; gap: 5px; }
+  .island-puzzle-tabs button > small { display: none; }
+  .island-balance { height: auto; }
+  .island-balance-inputs { gap: 16px; margin: 0; }
+  .island-balance-inputs label { font-size: .68rem; }
+  .island-balance-inputs strong { font-size: .76rem; }
+  .island-fraction-lab { grid-template-columns: 1fr; gap: 12px; }
+  .island-fraction-lab svg { height: 170px; }
+  .island-fraction-tiles button { min-height: 49px; }
+  .island-circuit { height: auto; }
+  .island-switches { gap: 7px; }
+  .island-switches button { font-size: .73rem; }
+  .island-beacon h3 { font-size: 1.65rem; }
+  .island-beacon-requirements button { font-size: .76rem; }
+  .island-completion-stats { gap: 14px; font-size: .63rem; }
+  .island-camp-welcome { align-items: flex-start; gap: 12px; padding: 13px; }
+  .island-camp-welcome > svg { width: 33px; height: 33px; }
+  .island-camp-welcome h3 { font-size: .9rem; }
+}
+@media (max-width: 370px) { .island-heading-actions .island-private { max-width: 92px; text-align: center; font-size: .59rem; line-height: 1.3; } .island-heading h1 { font-size: 2.65rem; } .island-eyebrow { max-width: 180px; font-size: .5rem; } .island-dialog-body { padding: 12px; } .island-dialog-supplies { gap: 14px; } }
+/* Body copy and primary controls retain the site's readable 1rem floor. */
+.island-description, .island-intro, .island-question h3, .island-answer-feedback p,
+.island-guide p, .island-camp-welcome p, .island-puzzles section > p,
+.island-guardian-start > p, .island-recipe-info p, .island-gathering p,
+.island-app .island-button, .island-app .island-text-button,
+.island-app .island-answers button, .island-app .island-subjects button,
+.island-learning-options select, .island-beacon-requirements button,
+.island-quest-text strong, .island-travel-note p { font-size: 1rem; }
+.island-quest-text small, .island-dialog-status, .island-smallprint,
+.island-feedback-note, .island-learning-options label, .island-learning-options p,
+.island-puzzle-tabs button > span, .island-switches button,
+.island-balance-inputs label, .island-balance-inputs strong,
+.island-battle-actions small, .island-plot p, .island-reset p { font-size: .875rem; }
+.island-journal-header p, .island-save, .island-mastery-row,
+.island-mastery-row > small, .island-journal-foot, .island-question-top,
+.island-quest-count, .island-quest-progress > span { font-size: .8rem; }
+.island-plot > strong, .island-battle-actions strong, .island-recipe-info h3,
+.island-gathering h3, .island-mastery h3, .island-travel-note h2,
+.island-camp-welcome h3, .island-intent strong { font-size: 1rem; }
+.island-plot > strong { min-height: 48px; }
+.island-plot p { min-height: 44px; }
+.island-dialog-head h2:focus { outline: none; }
+@media (max-width: 600px) { .island-heading { flex-wrap: wrap; } .island-heading > div:first-child { flex: 1 1 210px; } .island-heading-actions { display: flex; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; } .island-private { font-size: .78rem; } .island-heading h1 > span { display: inline-block; margin-left: 12px; } .island-heading h1 { font-size: 3rem; } .island-plot > strong { min-height: 48px; } .island-dialog-head h2 { font-size: 1.5rem; } .island-recipes article > .island-button { margin-left: 0; width: 100%; } .island-mastery-row > span { width: 90px; } }
+@media (prefers-reduced-motion: reduce) { .island-app *, .island-app *::before, .island-app *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .island-app .island-button:hover, .island-app .island-button:active { transform: none; } }
+html[data-motion="off"] .island-app *, html[data-motion="off"] .island-app *::before, html[data-motion="off"] .island-app *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html[data-motion="off"] .island-app .island-button:hover, html[data-motion="off"] .island-app .island-button:active { transform: none; }
