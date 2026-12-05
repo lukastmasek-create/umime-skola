@@ -36,6 +36,8 @@
   outline: 3px solid #ffd86b !important;
   outline-offset: 3px;
 }
+/* Keyboard bypass is a navigation aid, not a decorative transition. */
+.skip-link { transition: none; }
 .skip-link:focus { outline: 3px solid #16132b; outline-offset: 2px; }
 
 /* ------------------------------------------------- default control feel */
