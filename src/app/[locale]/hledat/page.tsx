@@ -26,6 +26,9 @@ const publishedCourses = unstable_cache(async () => prisma.course.findMany({
 }), ["published-course-search"], { revalidate: 300 });
 
 const gameSlugs = ["zakladna", "mazlicci", "farma", "mesto", "ekonomika"];
+const pageSize = 20;
+type SearchKind = "kurzy" | "materialy" | "stale-hry";
+type SearchParams = Partial<Record<"q" | SearchKind, string | string[]>>;
 type SearchResult = { title: string; description: string | null; href: string };
 
 function getSearchGames(locale: Locale, prefix: string): SearchResult[] {
@@ -41,11 +44,12 @@ export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default async function SiteSearchPage({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ q?: string | string[] }>;
+  searchParams: Promise<SearchParams>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { q } = await searchParams;
+  const requested = await searchParams;
+  const { q } = requested;
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
   const needle = normalizeSearchText(query);
   const match = courseQueryFilter(query);
@@ -57,7 +61,7 @@ export default async function SiteSearchPage({ params, searchParams }: {
     const category = CATEGORIES.find(c => c.value === course.category);
     return category ? [{ ...course, href: `${prefix}/kurzy/${category.slug}/${course.slug}` }] : [];
   });
-  const sections = needle ? [
+  const groups: { kind: SearchKind; label: string; items: SearchResult[] }[] = needle ? [
     { kind: "kurzy", label: t.courses[locale], items: courses },
     {
       kind: "materialy",
@@ -69,10 +73,26 @@ export default async function SiteSearchPage({ params, searchParams }: {
       }))),
     },
     { kind: "stale-hry", label: t.games[locale], items: getSearchGames(locale, prefix) },
-  ].map(section => ({
-    ...section,
-    items: section.items.filter(match).sort((a, b) => Number(normalizeSearchText(b.title).includes(needle)) - Number(normalizeSearchText(a.title).includes(needle))).slice(0, 20),
-  })) : [];
+  ] : [];
+  const sections = groups.map(section => {
+    const matches = section.items.filter(match).sort((a, b) =>
+      Number(normalizeSearchText(b.title).includes(needle)) - Number(normalizeSearchText(a.title).includes(needle)));
+    const total = Math.max(1, Math.ceil(matches.length / pageSize));
+    const input = requested[section.kind];
+    const page = typeof input === "string" && /^[1-9]\d*$/.test(input)
+      ? Math.min(Number(input), total)
+      : 1;
+    return { ...section, page, total, items: matches.slice((page - 1) * pageSize, page * pageSize) };
+  });
+
+  function pageHref(kind: SearchKind, page: number) {
+    const params = new URLSearchParams({ q: query });
+    for (const section of sections) {
+      const current = section.kind === kind ? page : section.page;
+      if (current > 1) params.set(section.kind, String(current));
+    }
+    return `${prefix}/hledat?${params}#search-results-${kind}`;
+  }
 
   return (
     <SpaceShell title={t.title[locale]} className="site-search">
@@ -128,20 +148,41 @@ export default async function SiteSearchPage({ params, searchParams }: {
       )}
       {sections.filter(section => section.items.length).map(section => (
         <section key={section.kind} className="site-search-section" data-search-kind={section.kind}>
-          <h2>{section.label}</h2>
+          <h2
+            id={`search-results-${section.kind}`}
+            tabIndex={section.total > 1 ? -1 : undefined}
+            aria-describedby={section.total > 1 ? `search-page-${section.kind}` : undefined}
+          >{section.label}</h2>
           <ul className="site-search-grid">
             {section.items.map(item => (
               <li key={item.href}>
                 <Link href={item.href} className="site-search-card home-main-frame" prefetch={false}>
                   <span>
                     <strong>{item.title}</strong>
-                      {item.description && <span className="site-search-description">{item.description}</span>}
+                    {item.description && <span className="site-search-description">{item.description}</span>}
                   </span>
                   <span className="site-search-arrow" aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
           </ul>
+          {section.total > 1 && (
+            <nav className="site-search-pages" aria-label={`${section.label}: ${t.pages[locale]}`}>
+              <span id={`search-page-${section.kind}`}>
+                {t.pageOf[locale].replace("{page}", String(section.page)).replace("{total}", String(section.total))}
+              </span>
+              {section.page > 1 && (
+                <a href={pageHref(section.kind, section.page - 1)}>
+                  <span aria-hidden="true">←</span> {t.previous[locale]}
+                </a>
+              )}
+              {section.page < section.total && (
+                <a href={pageHref(section.kind, section.page + 1)}>
+                  {t.next[locale]} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </nav>
+          )}
         </section>
       ))}
     </SpaceShell>
