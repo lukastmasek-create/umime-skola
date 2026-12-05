@@ -1,4 +1,5 @@
-import { buildEvolutionCharacter, isEvolutionCharacter } from "./voxel-evolution-characters";
+import { buildEvolutionCharacter, isEvolutionCharacter, EVOLUTION_CHARACTER_IDS } from "./voxel-evolution-characters";
+import { EVOLUTION_FORM_BUILDERS, EVOLUTION_FORM_IDS, EVOLUTION_FORM_SPECS, evolutionShowcaseForms, type EvolutionFormKind } from "./voxel-evolution-forms";
 // Proměny 3D postav: každý avatar se dá rozpadnout na kostičky a složit v předmět, vozidlo nebo stavbu.
 // Tvary jsou čistá data v mřížce (x = dopředu, y = nahoru, z = do strany), barvy jsou role z palety postavy
 // (main, second, accent, light, dark), nebo pevné barvy materiálů jako pneumatiky a sklo.
@@ -79,7 +80,7 @@ export type FormModel = {
 };
 
 export type FormKind =
-  | HeroFormKind
+  | HeroFormKind | EvolutionFormKind
   | "car" | "plane" | "rocket" | "ufo" | "ship" | "submarine" | "tower" | "castle" | "house" | "igloo" | "treehouse"
   | "mushroom" | "carriage" | "anvil" | "train" | "helicopter" | "balloon" | "windmill" | "lighthouse" | "ferris"
   | "fountain" | "tractor" | "broom" | "carpet" | "motorbike" | "bus" | "sled" | "wagon" | "firetruck";
@@ -93,6 +94,7 @@ const f = (kind: FormKind, options?: FormOptions): AvatarForm => ({ kind, option
 // Postava → tvary, kterými se kliknutím postupně prochází (postava → první → druhý → … → zpět postava).
 // Každá postava má mezi tvary aspoň jedno vozidlo.
 const AVATAR_FORMS: Record<string, AvatarForm[]> = {
+  ...Object.fromEntries(EVOLUTION_CHARACTER_IDS.map(id => [id, evolutionShowcaseForms(id)])),
   fox: [car({ ears: true, tail: true }), f("tractor"), f("lantern-moth"), f("orbital-greenhouse")],
   cat: [car({ ears: true, tail: true }), f("balloon"), f("lantern-moth"), f("orbital-greenhouse")],
   robopes: [car({ ears: true }), f("tractor"), f("clockwork-beetle"), f("clockwork-airship")],
@@ -191,6 +193,7 @@ export function figureKey(t: FigureTraits): string {
 
 /** Natočení tvaru kolem svislé osy, aby byl vidět ze tří čtvrtin. */
 export const FORM_YAW: Record<FormKind, number> = {
+  ...Object.fromEntries(EVOLUTION_FORM_IDS.map(kind => [kind, EVOLUTION_FORM_SPECS[kind].yaw])) as Record<EvolutionFormKind, number>,
   car: -0.55, plane: -0.55, rocket: 0.4, ufo: 0.3, ship: -0.55, submarine: -0.55, tower: 0.35, castle: 0.35, house: 0.45,
   igloo: 0.5, treehouse: 0.4, mushroom: 0.35, carriage: -0.55, anvil: -0.5, train: -0.55, helicopter: -0.55, balloon: 0.3,
   windmill: 0.3, lighthouse: 0.3, ferris: 0.25, fountain: 0.3, tractor: -0.55, broom: -0.55, carpet: -0.45,
@@ -201,6 +204,7 @@ export const FORM_YAW: Record<FormKind, number> = {
 };
 
 export const FORM_MOTION: Record<FormKind, FormMotion> = {
+  ...Object.fromEntries(EVOLUTION_FORM_IDS.map(kind => [kind, EVOLUTION_FORM_SPECS[kind].motion])) as Record<EvolutionFormKind, FormMotion>,
   car: "drive", plane: "hover", rocket: "hover", ufo: "still", ship: "sail", submarine: "hover", tower: "still",
   castle: "still", house: "still", igloo: "still", treehouse: "still", mushroom: "still", carriage: "drive", anvil: "still",
   train: "drive", helicopter: "hover", balloon: "hover", windmill: "still", lighthouse: "still", ferris: "still",
@@ -214,12 +218,14 @@ export const FORM_MOTION: Record<FormKind, FormMotion> = {
 // Higher density within the existing profile camera. Wide forms use a finer
 // view scale to leave room for their moving wings, feet and tusks.
 export const FORM_RESOLUTION: Partial<Record<FormKind, number>> = {
+  ...Object.fromEntries(EVOLUTION_FORM_IDS.map(kind => [kind, EVOLUTION_FORM_SPECS[kind].resolution])) as Record<EvolutionFormKind, number>,
   observatory: 2.2, "reef-gate": 2.16, "sky-citadel": 2.33, "clockwork-beetle": 2.5,
   "frost-mammoth": 2.5, "lantern-moth": 3.15,
   "aurora-drake": 3.2, "orbital-greenhouse": 2.65, "clockwork-airship": 2.9,
 };
 
 export const FORM_LIFT: Partial<Record<FormKind, number>> = {
+  ...Object.fromEntries(EVOLUTION_FORM_IDS.map(kind => [kind, EVOLUTION_FORM_SPECS[kind].lift])) as Record<EvolutionFormKind, number>,
   observatory: .055, "reef-gate": .05, "clockwork-beetle": .05, "lantern-moth": .16,
   "aurora-drake": .12, "orbital-greenhouse": .08, "clockwork-airship": .13,
 };
@@ -589,6 +595,7 @@ function flier(g: Grid, name: string, r: number, y: number, speed: number, phase
 
 const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions, detailed: boolean) => void> = {
   ...HERO_FORM_BUILDERS,
+  ...EVOLUTION_FORM_BUILDERS,
   car(g, o, detailed) {
     g.mat("paint", () => {
       g.box(-3, 15, 2, 4, 0, 6, "main");
