@@ -105,14 +105,20 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
 
   return (
     <article data-world={subject.slug} className="materials-reading type-prose mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" style={{ "--materials-accent": subject.color } as CSSProperties}>
-      {/* Native fragment navigation also moves focus to the matching level heading. */}
-      <a
-        href={`/${locale}/materialy/${slug}#uroven-${topic.level}`}
-        className="materials-back"
-      >
-        <span aria-hidden="true">←</span>
-        <span className="break-words underline underline-offset-4">{label}</span>
-      </a>
+      <nav className="materials-trail" aria-label={t.title}>
+        <ol role="list">
+          <li>
+            <Link href={`/${locale}/materialy`} className="materials-back">{t.nav}</Link>
+          </li>
+          <li>
+            <span aria-hidden="true">›</span>
+            {/* Native fragment navigation also moves focus to the matching level heading. */}
+            <a href={`/${locale}/materialy/${slug}#uroven-${topic.level}`} className="materials-back">
+              {label}
+            </a>
+          </li>
+        </ol>
+      </nav>
       <header className="materials-hero">
         <div>
           <p className="materials-note">{t.levels[topic.level].title} · {t.levels[topic.level].hint}</p>

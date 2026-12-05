@@ -67,6 +67,27 @@
 .materials-back:hover { border-color: var(--materials-line); text-decoration: underline; }
 .materials-back:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
+.materials-trail { margin-block-end: .85rem; }
+.materials-trail > ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  list-style: none;
+}
+.materials-trail li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.materials-trail li > span { flex: none; color: var(--muted); }
+.materials-trail .materials-back {
+  min-width: 0;
+  margin: 0;
+  text-decoration: underline;
+}
+
 .materials-hero {
   display: flex;
   align-items: center;
