@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
+import { useId, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
 import type { Locale } from "@/i18n/config";
 import { tiltLeave, tiltMove } from "@/components/cardTilt";
@@ -22,7 +22,6 @@ export function CourseSampleQuestion({
   const [choice, setChoice] = useState<Choice | null>(null);
   const promptId = useId();
   const solutionId = useId();
-  const solution = useRef<HTMLDetailsElement>(null);
   const t = getAnswerFeedbackText(locale);
   const correct = sample.options[sample.correctIndex];
   const why = sample.explanation.trim();
@@ -38,7 +37,6 @@ export function CourseSampleQuestion({
       y = 100 * (event.clientY - top) / Math.max(height, 1);
     }
     setChoice((previous) => ({ index, attempt: (previous?.attempt ?? 0) + 1, x, y }));
-    if (solution.current) solution.current.open = true;
   }
 
   return (
@@ -55,7 +53,7 @@ export function CourseSampleQuestion({
                 className="sw-sample-option"
                 disabled={!interactive}
                 aria-pressed={!!picked}
-                aria-controls={solutionId}
+                aria-controls={choice ? solutionId : undefined}
                 data-result={result}
                 onClick={(event) => pick(index, event)}
                 onPointerMove={tiltMove}
@@ -80,22 +78,24 @@ export function CourseSampleQuestion({
       <p className="sr-only" role="status">
         {choice && <span key={choice.attempt}>{verdict} {t.rightAnswer}: {correct}</span>}
       </p>
-      <details ref={solution} id={solutionId} className="sw-sample-solution course-disclosure mt-4" data-result={outcome || undefined}>
-        <summary>
-          <span className="sw-solution-show">{showSolution}</span>
-          <span className="sw-solution-hide">{hideSolution}</span>
-        </summary>
-        <div key={choice?.attempt ?? 0} className="sw-sample-feedback">
-          {verdict && <p className="sw-sample-verdict"><strong>{verdict}</strong></p>}
-          <p><strong>{t.rightAnswer}:</strong> {correct}</p>
-          {why && (
-            <div className="sw-sample-why">
-              <p><strong>{t.why}</strong></p>
-              <p>{why}</p>
-            </div>
-          )}
-        </div>
-      </details>
+      {choice && (
+        <details key={choice.attempt} id={solutionId} open className="sw-sample-solution course-disclosure mt-4" data-result={outcome || undefined}>
+          <summary>
+            <span className="sw-solution-show">{showSolution}</span>
+            <span className="sw-solution-hide">{hideSolution}</span>
+          </summary>
+          <div className="sw-sample-feedback">
+            {verdict && <p className="sw-sample-verdict"><strong>{verdict}</strong></p>}
+            <p><strong>{t.rightAnswer}:</strong> {correct}</p>
+            {why && (
+              <div className="sw-sample-why">
+                <p><strong>{t.why}</strong></p>
+                <p>{why}</p>
+              </div>
+            )}
+          </div>
+        </details>
+      )}
     </div>
   );
 }

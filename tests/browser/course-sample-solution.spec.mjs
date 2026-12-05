@@ -32,9 +32,9 @@ for (const [locale, width, sampleName, show, hide, touch] of [
   ["fr", 390, "Question d’exemple", "Afficher la solution", "Masquer la solution", false],
 ]) {
   test.describe(locale, () => {
-    test.use({ hasTouch: touch, javaScriptEnabled: touch, reducedMotion: "reduce" });
+    test.use({ hasTouch: touch, reducedMotion: "reduce" });
 
-    test("the sample solution reveals and hides independently", async ({ page }) => {
+    test("the answer stays hidden until a choice and the solution can still be toggled", async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       if (touch) await page.addInitScript(() => {
         localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
@@ -49,30 +49,53 @@ for (const [locale, width, sampleName, show, hide, touch] of [
       await sampleControl.press("Enter");
       const prompt = page.getByText("Fixture sample prompt");
       await expect(prompt).toBeVisible();
-      const solution = sample.locator("details > summary").last();
-      await expect(solution).toContainText(show, { useInnerText: true });
-      const box = await solution.boundingBox();
+      const solution = sample.locator(".sw-sample-solution");
+      const correct = sample.getByRole("button", { name: "Gamma", exact: true });
+      await expect(solution).toHaveCount(0);
+      await expect(answer).toHaveCount(0);
+      await expect(sample.locator("[data-result]")).toHaveCount(0);
+      await expect(correct).toBeEnabled();
+
+      if (touch) await correct.tap();
+      else await correct.press("Space");
+      await expect(correct).toHaveAttribute("data-result", "correct");
+      await expect(solution).toHaveJSProperty("open", true);
+      await expect(answer).toBeVisible();
+
+      const summary = solution.locator("summary");
+      await expect(summary).toContainText(hide, { useInnerText: true });
+      const box = await summary.boundingBox();
       expect(box.height).toBeGreaterThanOrEqual(44);
       expect(box.x + box.width).toBeLessThanOrEqual(width);
       if (touch) {
-        await solution.tap({ position: { x: box.width - 8, y: box.height / 2 } });
+        await summary.tap({ position: { x: box.width - 8, y: box.height / 2 } });
       } else {
-        await page.keyboard.press("Tab");
-        await expect(solution).toBeFocused();
-        await expect(solution).toHaveCSS("outline-style", "solid");
-        await page.keyboard.press("Space");
-        await expect(solution).toBeFocused();
+        await summary.press("Space");
+        await expect(summary).toBeFocused();
+        await expect(summary).toHaveCSS("outline-style", "solid");
       }
-      await expect(solution).toContainText(hide, { useInnerText: true });
-      await expect(answer).toBeVisible();
-      expect(await solution.evaluate((el) => getComputedStyle(el, "::after").rotate)).toBe("90deg");
-      await solution.press("Enter");
-      await expect(solution).toContainText(show, { useInnerText: true });
+      await expect(summary).toContainText(show, { useInnerText: true });
       await expect(answer).toBeHidden();
+      await summary.press("Enter");
+      await expect(summary).toContainText(hide, { useInnerText: true });
+      await expect(answer).toBeVisible();
       await expect(prompt).toBeVisible();
     });
   });
 }
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the sample opens without revealing the answer", async ({ page }) => {
+    await page.goto(`/cs${path}`);
+    const sample = page.locator("details.sw-sample");
+    await sample.locator(":scope > summary").press("Enter");
+    await expect(sample.getByText("Fixture sample prompt")).toBeVisible();
+    await expect(sample.getByRole("button", { name: "Gamma", exact: true })).toBeDisabled();
+    await expect(sample.locator(".sw-sample-solution, [data-result]")).toHaveCount(0);
+  });
+});
 
 test("sample answers open the explanation and distinguish a wrong pick from the right answer", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
