@@ -57,3 +57,9 @@
 .sx-stage:not([data-floating="true"]) .sx-stage-float-btn{display:none;}
 @media(prefers-reduced-motion:reduce){.sx-stage .sx-deco{animation:none!important;}}
 @media(forced-colors:active){.sx-stage::before{background:CanvasText}.sx-stage-scene,.sx-stage-selector{background:Canvas}.sx-stage-selector select{color:CanvasText;background:Canvas;border:1px solid CanvasText}}
+
+.sx-stage-form-tools{flex:1 0 100%;display:flex;align-items:center;gap:.45rem;min-width:0;padding:0 .25rem .25rem;}
+.sx-stage-form-tools label{font-size:.68rem;color:#c4b5df;}
+.sx-stage-form-tools select{flex:1;min-width:0;font:inherit;font-size:.75rem;color:#f3e7ff;color-scheme:dark;background:#211a35;border:1px solid #86709b80;padding:.35rem;border-radius:4px;}
+.sx-stage-form-tools select:focus-visible{outline:2px solid #e8c98c;outline-offset:2px;}
+.sx-stage-form-tools .sx-btn[aria-pressed="true"]{color:#f5d894;background:#55436b;}

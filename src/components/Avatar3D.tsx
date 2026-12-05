@@ -19,6 +19,7 @@ import {
   type AvatarParts,
   type Slot,
 } from "@/lib/avatar-custom";
+import { playCompanionMorph } from "@/lib/game-fx";
 import type { StageView } from "@/components/stage-view";
 import { createProfileStage, type ShowcaseBounds } from "./profile-stage-3d";
 import {
@@ -136,6 +137,7 @@ export default function Avatar3D({
   viewRef,
   maxPixelRatio = 2,
   showcaseStage = false,
+  characterId,
   highlightSlot,
 }: {
   src: string;
@@ -162,6 +164,7 @@ export default function Avatar3D({
   // Strop poměru pixelů vykreslování (výchozí 2, jako dřív).
   maxPixelRatio?: number;
   showcaseStage?: boolean;
+  characterId?: string;
   // Část postavy, která jemně pulzuje svitem (materiály podle SLOT_MATERIAL); null = nic.
   highlightSlot?: Slot | null;
 }) {
@@ -240,7 +243,7 @@ export default function Avatar3D({
     scene.add(ground);
 
     const camera = new THREE.PerspectiveCamera(showcaseStage ? 34 : 30, 1, 0.1, 60);
-    const presentation = showcaseStage ? createProfileStage(scene,camera) : null;
+    const presentation = showcaseStage ? createProfileStage(scene,camera,characterId) : null;
     if(presentation){ground.position.y=.008;const fill=new THREE.DirectionalLight('#c3b4ff',.65);fill.position.set(4,2,2);scene.add(fill);}
     let avatarBounds:ShowcaseBounds = {radius:.8,bottom:0,top:1.9};
     const stageBounds=(b:ShowcaseBounds):ShowcaseBounds=>({radius:b.radius,bottom:b.bottom+.9,top:b.top+.9});
@@ -349,11 +352,14 @@ export default function Avatar3D({
       });
     };
     // Postava → první tvar → další tvar → … → zpět postava; mezi tvary se kostky přeskládají rovnou.
-    const toggleForm = (): FormState => {
+    const toggleForm = (requested?:number): FormState => {
       yawGoal = null;
       const list = formSpec.current;
       const idle = { on: shape !== null, back: shape !== null && list !== null && list !== undefined && shapeIndex >= list.length - 1 };
       if (!model || !list?.length) return idle;
+      const currentIndex=shape?shapeIndex:-1;
+      const index=requested??(currentIndex+1<list.length?currentIndex+1:-1);
+      if(!Number.isInteger(index)||index < -1||index>=list.length||index===currentIndex)return {on:!!shape,back:!!shape&&shapeIndex>=list.length-1,index:currentIndex,total:list.length};
       const style = handlers.current.morphStyle;
       const still = motionOff();
       const inFlight = still ? null : morph?.capture();
@@ -362,8 +368,7 @@ export default function Avatar3D({
         morph = null;
       }
       cancelPrepare();
-      if (!shape || shapeIndex + 1 < list.length) {
-        const index = shape ? shapeIndex + 1 : 0;
+      if (index >= 0) {
         const leaving = shape;
         const start = leaving ? leaving.capture() : captureCharacter();
         const palettePose = poseVersion === lookVersion ? characterPose : captureCharacter();
@@ -375,6 +380,7 @@ export default function Avatar3D({
         shape = ready?.shape ?? createVoxelForm(list[index], palettePose, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
+        if(presentation&&!still)playCompanionMorph(characterId??src,list[index].kind,"start");
         presentation?.focus(stageBounds(shape.stageBounds),still?undefined:{from:leaving?stageBounds(leaving.stageBounds):avatarBounds,duration:1.55});
         model.visible = false;
         if (leaving) {
@@ -391,10 +397,11 @@ export default function Avatar3D({
         return { on: true, back: shapeIndex >= list.length - 1, index: shapeIndex, total: list.length };
       }
       const leaving = shape;
+      if(!leaving)return {on:false,back:false,index:-1,total:list.length};
       const leavingPose = leaving.capture();
       shape = null;
       shapeIndex = -1;
-      if (prepared) retired.push(prepared.shape);
+      if(presentation&&!still)playCompanionMorph(characterId??src,"base","start");      if (prepared) retired.push(prepared.shape);
       prepared = null;
       leaving.group.visible = false;
       retired.push(leaving);
@@ -439,6 +446,8 @@ export default function Avatar3D({
           if (Number.isFinite(z)) zoomGoal = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
         },
         getZoom: () => zoomGoal,
+        selectForm: (index) => {yawGoal=null;handlers.current.onTransform?.(toggleForm(index));},
+        setEnvironmentVisible: (visible) => presentation?.setEnvironmentVisible(visible),
         skipTransformation: () => { if(morph){morph.finish();morph=null;prepareNext();} },
         rotateBy: (rad) => {
           const obj = activeYaw();
@@ -894,6 +903,7 @@ export default function Avatar3D({
       pivot.scale.set(shown.sx, shown.sy, shown.sx);
       if (shape?.group.visible && !still && !morph) shape.animate((shapeTime += dt), dt);
       if (morph && (still || !morph.update(dt))) {
+        if(presentation&&!still)playCompanionMorph(characterId??src,shapeIndex<0?"base":formSpec.current?.[shapeIndex]?.kind??"base","reveal");
         morph.finish();
         morph = null;
         prepareNext();
@@ -948,7 +958,7 @@ export default function Avatar3D({
       renderer.dispose();
       canvas.remove();
     };
-  }, [src, snapshotRef, formRef, viewRef, showcaseStage]);
+  }, [src, snapshotRef, formRef, viewRef, showcaseStage, characterId]);
 
   return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
 }

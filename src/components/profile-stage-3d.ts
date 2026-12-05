@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { evolutionIdle } from "@/lib/voxel-evolution-forms";
+import { createProfileDiorama } from "./profile-diorama";
 
 export type ShowcaseBounds = { radius: number; bottom: number; top: number };
 const DEFAULT: ShowcaseBounds = {radius: .8, bottom: 0, top: 1.9};
@@ -28,16 +29,18 @@ export function unionShowcase(a: ShowcaseBounds,b: ShowcaseBounds): ShowcaseBoun
 }
 
 /** Independent presentation rig: no pedestal voxels ever enter a character's capture or morph. */
-export function createProfileStage(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+export function createProfileStage(scene: THREE.Scene, camera: THREE.PerspectiveCamera, characterId?: string) {
   const group = new THREE.Group();
   group.name = "Profile showcase podium";
   scene.add(group);
+  const diorama=createProfileDiorama(characterId);
+  group.add(diorama.group);
   const unit = .12;
   const cube = new THREE.BoxGeometry(1,1,1);
-  const stone = new THREE.MeshStandardMaterial({color:"#39354e",roughness:.92,metalness:.06});
+  const stone = new THREE.MeshStandardMaterial({color:diorama.theme.dark,roughness:.92,metalness:.06});
   const base = new THREE.MeshStandardMaterial({color:"#27243c",roughness:.88,metalness:.1});
   const trim = new THREE.MeshStandardMaterial({color:"#9c794b",roughness:.53,metalness:.35});
-  const surface = new THREE.MeshStandardMaterial({color:"#514b69",roughness:.9,metalness:.05});
+  const surface = new THREE.MeshStandardMaterial({color:diorama.theme.ground,roughness:.9,metalness:.05});
   const energy = new THREE.MeshStandardMaterial({color:GOLD,emissive:GOLD,emissiveIntensity:.18,roughness:.66});
   const transform = new THREE.Object3D();
   const edge = (r:number,z:number) => r-Math.max(0,Math.abs(z)-Math.floor(r*.5));
@@ -95,9 +98,10 @@ export function createProfileStage(scene: THREE.Scene, camera: THREE.Perspective
     camera.position.set(Math.sin(yaw)*distance*Math.cos(PITCH),shown.center+Math.sin(PITCH)*distance,Math.cos(yaw)*distance*Math.cos(PITCH));
     camera.lookAt(0,shown.center,0);
     energy.emissiveIntensity=.20+.85*arc;
+    diorama.update(dt,still,(active?envelope:target).radius>.99,arc);
   }
-  return { group,focus,update,setAccent,dispose(){
-    if(disposed)return;disposed=true;group.removeFromParent();
+  return { group,focus,update,setAccent,setEnvironmentVisible:(visible:boolean)=>diorama.setVisible(visible),dispose(){
+    if(disposed)return;disposed=true;diorama.dispose();group.removeFromParent();
     group.traverse(o=>{if(o instanceof THREE.InstancedMesh)o.dispose();});
     cube.dispose();for(const m of [stone,base,trim,surface,energy])m.dispose();
   }};

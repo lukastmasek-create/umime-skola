@@ -9,6 +9,9 @@ export type StageView = {
   reset(): void;
   /** Finish an active transformation immediately, retaining its destination. */
   skipTransformation?(): void;
+  /** Select a showcase form by its existing list index; -1 returns to the character. */
+  selectForm?(index:number):void;
+  setEnvironmentVisible?(visible:boolean):void;
 };
 
 export const STAGE_ZOOM_MIN = 0.7;

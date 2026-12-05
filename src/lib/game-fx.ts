@@ -273,3 +273,20 @@ export function drawVoxelCube(ctx: CanvasRenderingContext2D, x: number, y: numbe
 
 // Barevné konfety po správné odpovědi (paleta herních stránek).
 export const CONFETTI_COLORS = ["#ffc933", "#7ee0b0", "#8fd0ff", "#ff8a6b", "#a98bff"];
+
+// Short phase-aligned motifs share the existing game mute preference. No ambient autoplay.
+let lastMorphSound=-Infinity;
+export function playCompanionMorph(id:string,kind:string,phase:"start"|"reveal"){
+  if(typeof document==="undefined"||document.hidden||isMuted())return;
+  const now=performance.now();if(now-lastMorphSound<95)return;lastMorphSound=now;
+  let hash=0;for(const c of id)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
+  const freq=200+hash%140;
+  const vehicle=kind==="car"||kind==="ship"||kind==="plane";
+  if(phase==="start"){
+    const wave:OscillatorType=vehicle?"triangle":hash%3===0?"sine":"triangle";
+    play([{freq:vehicle?freq*.5:freq,to:freq*1.4,dur:.23,type:wave,vol:.042},{freq:freq*1.5,to:freq*2,dur:.14,at:.09,type:"sine",vol:.032}]);
+    if(vehicle)noise(.095,.018);
+  }else{
+    play([{freq:freq*1.5,dur:.10,type:"triangle",vol:.038},{freq:freq*2,at:.07,dur:.18,type:"sine",vol:.040},{freq:freq*3,at:.13,dur:.17,type:"sine",vol:.025}]);
+  }
+}

@@ -145,6 +145,7 @@ export function ProfileAvatar({
           viewRef={viewRef}
           maxPixelRatio={maxPixelRatio}
           showcaseStage={showcaseStage}
+          characterId={equipped.id}
           highlightSlot={highlightSlot}
         />
         ) : (

@@ -11,6 +11,7 @@ import {
 } from "./voxel-morph";
 import { compileVoxelForms, createVoxelFigure, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { FormState } from "./Avatar3D";
+import { playCompanionMorph } from "@/lib/game-fx";
 import type { StageView } from "./stage-view";
 import { createProfileStage, evolutionStageIdle } from "./profile-stage-3d";
 import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
@@ -107,7 +108,7 @@ export default function VoxelAvatar3D({
     scene.add(ground);
 
     const camera = new THREE.PerspectiveCamera(showcaseStage ? 34 : 30, 1, 0.1, 60);
-    const presentation = showcaseStage ? createProfileStage(scene,camera) : null;
+    const presentation = showcaseStage ? createProfileStage(scene,camera,figureTraits.id) : null;
     if(presentation){ground.position.y=.008;const fill=new THREE.DirectionalLight('#c3b4ff',.65);fill.position.set(4,2,2);scene.add(fill);}
     // Zoom = přiblížení (1 = výchozí záběr): vzdálenost kamery od cíle se dělí zoomem.
     const ZOOM_MIN = 0.7;
@@ -185,9 +186,12 @@ export default function VoxelAvatar3D({
     };
 
     // Postavička → první tvar → další → … → zpět postavička.
-    const toggleForm = (): FormState => {
+    const toggleForm = (requested?:number): FormState => {
       const { forms: list, morphStyle } = handlers.current;
       if (!list.length) return { on: false, back: false };
+      const currentIndex=shape?shapeIndex:-1;
+      const index=requested??(currentIndex+1<list.length?currentIndex+1:-1);
+      if(!Number.isInteger(index)||index < -1||index>=list.length||index===currentIndex)return {on:!!shape,back:!!shape&&shapeIndex>=list.length-1,index:currentIndex,total:list.length};
       const still = motionOff();
       const inFlight = still ? null : morph?.capture();
       if (morph) {
@@ -195,8 +199,7 @@ export default function VoxelAvatar3D({
         morph = null;
       }
       cancelPrepare();
-      if (!shape || shapeIndex + 1 < list.length) {
-        const index = shape ? shapeIndex + 1 : 0;
+      if (index >= 0) {
         const leaving = shape;
         const start = leaving ? leaving.capture() : figure.capture();
         if (!leaving) characterPose = start;
@@ -207,6 +210,7 @@ export default function VoxelAvatar3D({
         shape = ready?.shape ?? createVoxelForm(list[index], characterPose ?? start, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
+        if(presentation&&!still)playCompanionMorph(figureTraits.id??"voxel",list[index].kind,"start");
         const choreography = themedVehicleSpec(list[index]) ?? evolutionFormSpec(list[index].kind) ?? evolution;
         const duration = choreography?.duration ?? 1.55;
         presentation?.focus(shape.stageBounds, still ? undefined : {from:leaving?.stageBounds ?? figure.stageBounds,duration,accent:choreography?.accent});
@@ -227,6 +231,7 @@ export default function VoxelAvatar3D({
         return { on: true, back: shapeIndex >= list.length - 1, index: shapeIndex, total: list.length };
       }
       const leaving = shape;
+      if(!leaving)return {on:false,back:false,index:-1,total:list.length};
       const leavingPose = leaving.capture();
       leaving.group.visible = false;
       retired.push(leaving);
@@ -234,7 +239,7 @@ export default function VoxelAvatar3D({
       prepared = null;
       shape = null;
       shapeIndex = -1;
-      figure.group.visible = true;
+      if(presentation&&!still)playCompanionMorph(figureTraits.id??"voxel","base","start");      figure.group.visible = true;
       presentation?.focus(figure.stageBounds, still ? undefined : {from:leaving.stageBounds,duration:evolution?.duration ?? 1.55,accent:evolution?.accent});
       if(still) presentation?.setAccent(evolution?.accent);
       if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, {
@@ -262,6 +267,8 @@ export default function VoxelAvatar3D({
           if (Number.isFinite(z)) zoomGoal = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
         },
         getZoom: () => zoomGoal,
+        selectForm: (index) => {yawGoal=null;handlers.current.onTransform?.(toggleForm(index));},
+        setEnvironmentVisible: (visible) => presentation?.setEnvironmentVisible(visible),
         skipTransformation: () => { if(morph){morph.finish();morph=null;prepareNext();} },
         rotateBy: (rad) => {
           if (!Number.isFinite(rad)) return;
@@ -348,6 +355,7 @@ export default function VoxelAvatar3D({
         if(!presentation) applyCamera();
       }
       if (morph && (still || !morph.update(dt))) {
+        if(presentation&&!still)playCompanionMorph(figureTraits.id??"voxel",shapeIndex<0?"base":handlers.current.forms[shapeIndex]?.kind??"base","reveal");
         morph.finish();
         morph = null;
         prepareNext();
