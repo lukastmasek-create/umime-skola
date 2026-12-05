@@ -89,7 +89,7 @@ export function CooperativeRaids({ signInUrl }: { signInUrl: string }) {
 
   if (loadError) return <StudioPanel><StudioEmpty title="Výpravu se nepodařilo načíst">Stav události se čte ze serveru. Nezobrazujeme odhadované zdraví bosse ani příspěvky.</StudioEmpty><StudioButton onClick={() => void load()} variant="primary">Zkusit znovu</StudioButton></StudioPanel>;
   if (!data) return <StudioPanel aria-live="polite">Načítám společný cíl…</StudioPanel>;
-  if (!data.loggedIn) return <StudioPanel><StudioCallout tone="info">Příspěvky se ověřují proti přihlášenému účtu, aby nešlo měnit zdraví bosse z prohlížeče.</StudioCallout><Link className={styles.signInLink} href={signInUrl}>Přihlásit se a pokračovat <ArrowRight size={15} aria-hidden /></Link></StudioPanel>;
+  if (!data.loggedIn) return <StudioPanel><StudioCallout tone="info"><span className="login-prompt-text">Příspěvky se ověřují proti přihlášenému účtu, aby nešlo měnit zdraví bosse z prohlížeče.</span></StudioCallout><Link className="login-prompt-action" href={signInUrl}>Přihlásit se a pokračovat <ArrowRight size={15} aria-hidden /></Link></StudioPanel>;
   if (data.error || !data.event) return <StudioPanel><StudioEmpty title="Výprava teď není dostupná">Databáze nevrátila ověřitelný stav události.</StudioEmpty></StudioPanel>;
 
   const event = data.event;

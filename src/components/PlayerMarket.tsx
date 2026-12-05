@@ -300,7 +300,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
           {msg.text}
         </p>
       )}
-      {!loggedIn && <p className="rounded-xl bg-[var(--surface)] px-3 py-2 text-sm font-semibold">{t.login}</p>}
+      {!loggedIn && <p className="rounded-xl bg-[var(--surface)] px-3 py-2 font-semibold login-prompt-text">{t.login}</p>}
 
       {/* kategorie */}
       {tab !== "history" && (

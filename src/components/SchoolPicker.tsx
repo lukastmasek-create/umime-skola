@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getContactText } from "@/i18n/contact";
 import { getCommunityText } from "@/i18n/community";
+import { getDictionary } from "@/i18n/dictionaries";
 import { notifyAccountChanged } from "@/lib/account-events";
 import type { Locale } from "@/i18n/config";
 
@@ -109,10 +110,10 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
       </p>
 
       {loading ? null : !loggedIn ? (
-        <p className="text-sm text-[var(--muted)]">
+        <p className="login-prompt-text">
           {t.loginRequired}{" "}
-          <Link href={`/${locale}/prihlaseni`} className="font-semibold text-[var(--brand-600)] hover:underline">
-            →
+          <Link href={`/${locale}/prihlaseni`}>
+            {getDictionary(locale).nav.login}
           </Link>
         </p>
       ) : (

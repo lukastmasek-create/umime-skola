@@ -48,7 +48,7 @@ export function ParentalSection({ locale }: { locale: Locale }) {
       <h2 className="text-lg font-bold" style={headingStyle}>
         {t.parental}
       </h2>
-      {loaded && !pc && <p className="text-sm text-[var(--muted)]">{t.loginFirst}</p>}
+      {loaded && !pc && <p className="login-prompt-text">{t.loginFirst}</p>}
       {pc && (
         <>
           <p className="text-sm text-[var(--muted)]">{t.parentalHint}</p>

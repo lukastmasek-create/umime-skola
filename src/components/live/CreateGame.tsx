@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { fmt, getLiveText, liveCoursePicker } from "@/i18n/live";
+import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import type { LiveMode, SetItem } from "@/lib/live/types";
 import { liveApi, saveHost } from "./api";
@@ -224,10 +225,10 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
               )}
             </BentoTile>
           ) : sets === "login" ? (
-            <p className="text-[var(--muted)] sm:col-span-2">
+            <p className="sm:col-span-2 login-prompt-text">
               {t.create.loginForSets}{" "}
-              <Link href={`/${locale}/prihlaseni`} className="font-bold text-[var(--brand-600)] hover:underline">
-                →
+              <Link href={`/${locale}/prihlaseni`}>
+                {getDictionary(locale).nav.login}
               </Link>
             </p>
           ) : (

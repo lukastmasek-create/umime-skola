@@ -49,7 +49,7 @@ export function AccountSection({ locale }: { locale: Locale }) {
       <h2 className="text-lg font-bold" style={headingStyle}>
         {t.account}
       </h2>
-      {!loggedIn && <p className="text-sm text-[var(--muted)]">{t.loginFirst}</p>}
+      {!loggedIn && <p className="login-prompt-text">{t.loginFirst}</p>}
       {acct && (
         <>
           <form

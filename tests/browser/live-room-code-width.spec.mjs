@@ -28,7 +28,7 @@ test("Japanese join accepts pasted full-width and mixed room codes", async ({ pa
   await expect(page).toHaveURL(/\/ja\/hrat-spolecne\/123456$/);
 });
 
-test("Czech join preserves ordinary leading zeroes", async ({ page }) => {
+test("Czech join preserves leading zeroes and hides the nickname form for unknown rooms", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.goto("/cs/hrat-spolecne");
   const pin = page.locator("#live-pin");
@@ -36,4 +36,10 @@ test("Czech join preserves ordinary leading zeroes", async ({ page }) => {
   await pin.fill("000 017");
   await expect(pin).toHaveValue("000017");
   await expect(join).toBeEnabled();
+  await join.click();
+  const room = page.locator(".game-shell");
+  await expect(room.getByRole("alert")).toHaveText("Hra s tímto kódem neexistuje.");
+  await expect(room.locator('input[autocomplete="nickname"]')).toHaveCount(0);
+  await room.getByRole("link", { name: "Hrát společně", exact: true }).click();
+  await expect(pin).toBeVisible();
 });

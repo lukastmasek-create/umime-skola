@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { SpaceShell } from "@/components/SpaceShell";
 import { isLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { gameMeta } from "@/i18n/games-meta";
 import { getSetsExtraText } from "@/i18n/sets-extra";
 import { canPlay } from "@/lib/game-fit";
@@ -23,10 +24,11 @@ export default async function PlaySetPage({ params }: { params: Promise<{ locale
   const back = `/${locale}/hrat-spolecne/sady`;
   if (set === "login") {
     return (
-      <SpaceShell title={t.playTitle} subtitle={t.playLogin} back={{ href: back, label: t.backToSet }}>
+      <SpaceShell title={t.playTitle} back={{ href: back, label: t.backToSet }}>
         <div className="sets-tile mx-auto flex max-w-md flex-col items-center gap-4 text-center">
-          <Link href={`/${locale}/prihlaseni`} className="lobby-cta">
-            →
+          <p className="login-prompt-text">{t.playLogin}</p>
+          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
+            {getDictionary(locale).nav.login}
           </Link>
         </div>
       </SpaceShell>

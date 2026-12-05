@@ -517,7 +517,7 @@ export function ShopView({ locale }: { locale: Locale }) {
             {t.yourPoints}: <span className="text-[var(--brand-600)]">{points.toLocaleString(locale)}</span>
           </p>
         ) : (
-          <p className="text-sm text-[var(--muted)]">{t.loginRequired}</p>
+          <p className="login-prompt-text">{t.loginRequired}</p>
         )}
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm text-[var(--muted)]">{t.howToEarn}</span>
@@ -526,7 +526,7 @@ export function ShopView({ locale }: { locale: Locale }) {
               {t.learn}
             </Link>
           ) : (
-            <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white">
+            <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
               {t.login}
             </Link>
           )}

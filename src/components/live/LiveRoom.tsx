@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { fmt, getLiveText, type LiveText } from "@/i18n/live";
 import { tr8, type Locale } from "@/i18n/config";
 import { useAccount } from "@/lib/use-account";
-import { forget, liveApi, savePlayer, useLiveView, useStoredIdentity, type Identity } from "./api";
+import { forget, liveApi, savePlayer, useLiveView, useStoredIdentity, type ApiResult } from "./api";
 import { HostView } from "./HostView";
 import { PlayerView } from "./PlayerView";
 
@@ -20,13 +20,34 @@ export function errorText(t: LiveText, code: string | null | undefined): string 
   return t.errors[code] ?? t.errors.default;
 }
 
-function JoinForm({ locale, pin, onJoined }: { locale: Locale; pin: string; onJoined: (id: Identity) => void }) {
+function RoomError({ locale, error }: { locale: Locale; error: string }) {
+  const t = getLiveText(locale);
+  return (
+    <div className="card mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
+      <p role="alert" className="text-lg font-semibold">{errorText(t, error)}</p>
+      <Link href={`/${locale}/hrat-spolecne`} className="btn-bouncy btn-primary btn-lg">
+        {t.title}
+      </Link>
+    </div>
+  );
+}
+
+function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
   const t = getLiveText(locale);
   const [account] = useAccount();
+  const [roomCheck, setRoomCheck] = useState<ApiResult<Record<string, unknown>> | null>(null);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const loggedIn = account && account.loggedIn ? account : null;
+
+  useEffect(() => {
+    let ignore = false;
+    void liveApi(`/rooms/${pin}/join`).then((result) => {
+      if (!ignore) setRoomCheck(result);
+    });
+    return () => { ignore = true; };
+  }, [pin]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -36,8 +57,11 @@ function JoinForm({ locale, pin, onJoined }: { locale: Locale; pin: string; onJo
     setBusy(false);
     if (!r.ok) return setError(r.error);
     savePlayer(pin, r.token, r.name);
-    onJoined({ kind: "player", token: r.token, name: r.name });
   }
+
+  if (!roomCheck) return <p role="status" className="p-6 text-center">{t.create.loading}</p>;
+  if (!roomCheck.ok) return <RoomError locale={locale} error={roomCheck.error} />;
+  if (error === "room-not-found") return <RoomError locale={locale} error={error} />;
 
   return (
     <form onSubmit={submit} className="card mx-auto flex max-w-md flex-col gap-4 p-4 sm:p-6">
@@ -83,11 +107,12 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
   if (!identity)
     return (
       <div className="arena-stage px-3 py-6 sm:px-4 sm:py-16">
-        <JoinForm locale={locale} pin={pin} onJoined={() => {}} />
+        <JoinForm locale={locale} pin={pin} />
       </div>
     );
 
-  if (error === "room-not-found" || (error === "unauthorized" && !view)) {
+  if (error === "room-not-found") return <RoomError locale={locale} error={error} />;
+  if (error === "unauthorized" && !view) {
     return (
       <div className="card mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
         <p className="font-semibold">{errorText(t, error)}</p>

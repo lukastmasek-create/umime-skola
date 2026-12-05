@@ -252,7 +252,7 @@ export default async function LeaderboardPage({
   } else if (failed) {
     content = <div className="card p-8 text-center text-[var(--muted)]">{t.unavailable}</div>;
   } else if ((tab === "skola" || (tab === "unikovky" && schoolScope)) && !userId) {
-    content = <div className="card p-8 text-center text-[var(--muted)]">{t.loginHint}</div>;
+    content = <div className="card p-8 text-center login-prompt-text">{t.loginHint}</div>;
   } else if (tab === "unikovky" && !(schoolScope && !mySchool)) {
     content =
       escapeRows.length === 0 ? (
@@ -404,7 +404,7 @@ export default async function LeaderboardPage({
 
       {tab === "hraci" &&
         (!userId ? (
-          <p className="mb-6 text-sm text-[var(--faint)]">{t.loginHint}</p>
+          <p className="mb-6 login-prompt-text">{t.loginHint}</p>
         ) : (
           myRank && (
             <div className="card mb-6 flex flex-wrap items-center justify-between gap-3 p-4">

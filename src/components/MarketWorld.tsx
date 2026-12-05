@@ -574,9 +574,9 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
       </div>
 
       {state.status === "guest" && (
-        <p className="mb-3 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-4 py-2 text-sm">
+        <p className="mb-3 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-4 py-2 login-prompt-text">
           {m.loginHint}{" "}
-          <Link href={`/${locale}/prihlaseni`} className="font-bold text-[var(--brand-600)] underline">
+          <Link href={`/${locale}/prihlaseni`}>
             {m.login}
           </Link>
         </p>
@@ -893,7 +893,7 @@ export function MarketWorld({ locale, initialWorld, film = false }: { locale: Lo
         return (
           <Modal title={`${w.icon} ${ut.title}`} onClose={() => setUnlockId(null)} closeLabel={m.close}>
             <p className="mb-3 text-sm font-semibold">{ut.text.replace("{name}", m.worlds[w.id]).replace("{level}", String(w.unlock.level)).replace("{points}", String(w.unlock.points))}</p>
-            {!ready && <p className="mb-3 text-sm text-[var(--muted)]">{m.loginHint}</p>}
+            {!ready && <p className="mb-3 login-prompt-text">{m.loginHint}</p>}
             {ready && needLevel && <p className="mb-3 text-sm font-bold text-[var(--danger)]">{ut.needLevel.replace("{level}", String(w.unlock.level))}</p>}
             {ready && !needLevel && missing > 0 && <p className="mb-3 text-sm font-bold text-[var(--danger)]">{ut.needPoints.replace("{n}", String(missing))}</p>}
             <button type="button" disabled={!ready || busy !== null || needLevel || missing > 0} onClick={() => unlockWorld(w.id)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45">

@@ -326,8 +326,8 @@ export function EconomyGame({ locale }: { locale: Locale }) {
         <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           <Ico e="💰" /> {t.title}
         </h1>
-        <p className="max-w-md text-[var(--muted)]">{t.loginHint}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 font-bold text-white">
+        <p className="max-w-md login-prompt-text">{t.loginHint}</p>
+        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
           {t.login}
         </Link>
       </div>

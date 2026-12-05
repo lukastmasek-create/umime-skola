@@ -98,8 +98,8 @@ export function TeamsHome({ locale }: { locale: Locale }) {
   if (!auth)
     return (
       <div className="card flex flex-col items-start gap-3 p-6">
-        <p className="text-[var(--muted)]">{t.loginNeeded}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">{t.login}</Link>
+        <p className="login-prompt-text">{t.loginNeeded}</p>
+        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">{t.login}</Link>
       </div>
     );
 

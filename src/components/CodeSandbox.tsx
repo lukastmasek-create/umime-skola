@@ -483,8 +483,8 @@ export function CodeSandbox() {
                 </div>
               </div>
             ) : (
-              <p className="text-xs leading-relaxed text-[#9d96bf]">
-                Projekt je jen v tomhle prohlížeči. <Link href="/cs/prihlaseni" className="font-bold text-[#ffc933] underline">Přihlas se</Link>, ulož ho na účet a otevři ho na jakémkoli zařízení.
+              <p className="login-prompt-text">
+                Projekt je jen v tomhle prohlížeči. <Link href="/cs/prihlaseni">Přihlas se</Link>, ulož ho na účet a otevři ho na jakémkoli zařízení.
               </p>
             )}
             <div className="flex flex-wrap gap-1.5">

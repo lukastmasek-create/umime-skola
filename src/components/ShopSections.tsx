@@ -124,9 +124,9 @@ export function MaterialShop({ locale, loggedIn }: { locale: Locale; loggedIn: b
         {view?.points !== undefined ? ` · Tvoje body: ${view.points}` : ""}
       </p>
       {!loggedIn && (
-        <p className="mb-4 text-sm text-[var(--muted)]">
+        <p className="mb-4 login-prompt-text">
           Nakupovat můžeš po přihlášení.{" "}
-          <Link href={`/${locale}/prihlaseni`} className="font-semibold text-[var(--brand-600)] hover:underline">
+          <Link href={`/${locale}/prihlaseni`}>
             Přihlásit se
           </Link>
         </p>
@@ -200,9 +200,9 @@ export function LimitedShop({ locale, loggedIn }: { locale: Locale; loggedIn: bo
     <div>
       <p className="mb-5 text-sm text-[var(--muted)]">Limitované avatary, rámečky, bannery a tituly. Každý kus má sériové číslo a po vyprodání už nepřibude.</p>
       {!loggedIn && (
-        <p className="mb-4 text-sm text-[var(--muted)]">
+        <p className="mb-4 login-prompt-text">
           Nakupovat můžeš po přihlášení.{" "}
-          <Link href={`/${locale}/prihlaseni`} className="font-semibold text-[var(--brand-600)] hover:underline">
+          <Link href={`/${locale}/prihlaseni`}>
             Přihlásit se
           </Link>
         </p>

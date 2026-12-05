@@ -1024,9 +1024,9 @@ function ChallengePanel({
 function SaveStatus({ loggedIn, save, t, loginHref }: { loggedIn: boolean; save: SaveState; t: ScratchText; loginHref: string }) {
   if (!loggedIn) {
     return (
-      <div className="flex flex-wrap items-center gap-x-2 text-sm text-[var(--muted)]">
+      <div className="flex flex-wrap items-center gap-x-2 login-prompt-text">
         {t.loginHint}
-        <Link href={loginHref} className="font-bold text-[var(--foreground)] underline decoration-2 underline-offset-2">
+        <Link href={loginHref}>
           {t.loginLink}
         </Link>
       </div>

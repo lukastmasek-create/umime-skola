@@ -210,9 +210,9 @@ export function Wheel({
       </div>
 
       {!loggedIn ? (
-        <p className="text-sm text-[var(--muted)]">
+        <p className="login-prompt-text">
           {dict.shop.loginToSpin}{" "}
-          <Link href={`/${locale}/prihlaseni`} className="font-semibold text-[var(--brand-600)] hover:underline">
+          <Link href={`/${locale}/prihlaseni`}>
             {dict.nav.login}
           </Link>
         </p>

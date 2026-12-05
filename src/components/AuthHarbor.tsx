@@ -59,7 +59,7 @@ export function HarborSwitch({ locale, to, entry }: { locale: Locale; to: "login
   const c = COPY[locale];
   const href = authEntryHref(locale, to === "login" ? "prihlaseni" : "registrace", entry);
   return (
-    <p className="harbor-switch">
+    <p className={to === "login" ? "harbor-switch login-prompt-text" : "harbor-switch"}>
       {to === "login" ? c.haveAccount : c.noAccount}{" "}
       <Link href={href}>{to === "login" ? c.login : c.register}</Link>
     </p>

@@ -58,6 +58,10 @@ async function loadRoom(pin: string, db: Prisma.TransactionClient = prisma): Pro
 
 // --- Založení a připojení ---
 
+export async function assertRoomExists(pin: string): Promise<void> {
+  await loadRoom(pin);
+}
+
 export async function createRoom(input: {
   hostUserId: string | null;
   title: string;

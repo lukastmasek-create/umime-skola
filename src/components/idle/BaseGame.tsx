@@ -387,8 +387,8 @@ export function BaseGame({ locale }: { locale: Locale }) {
   if (load === "login") {
     return (
       <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
-        <p>{t.loginPrompt}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 font-bold text-white">
+        <p className="login-prompt-text">{t.loginPrompt}</p>
+        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
           {t.login}
         </Link>
       </div>

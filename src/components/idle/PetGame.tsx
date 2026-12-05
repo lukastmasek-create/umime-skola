@@ -185,8 +185,8 @@ export function PetGame({ locale }: { locale: Locale }) {
       <div>
         {header}
         <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[var(--muted)]">{t.loginRequired}</p>
-          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
+          <p className="login-prompt-text">{t.loginRequired}</p>
+          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
             {t.login}
           </Link>
         </div>

@@ -55,19 +55,19 @@
   margin: 0 auto clamp(1.125rem, 3vw, 2rem);
   padding: .5rem clamp(.5rem, 3vw, 1.5rem);
   text-align: center;
-  text-shadow: 0 1px 5px #080b1ba6;
 }
 .header::before {
   position: absolute;
   z-index: -1;
-  inset: -.5rem 0;
-  background: radial-gradient(ellipse, #10152ee6 30%, #10152eba 55%, transparent 76%);
+  inset: -2rem -1rem;
+  background: radial-gradient(ellipse, #0b1129d9 12%, #0b112994 45%, transparent 74%);
   pointer-events: none;
   content: "";
 }
 .header h1 {
   font: 800 clamp(2.5rem, 7vw, 5rem)/1.35 var(--font-heading);
   color: inherit;
+  text-shadow: 0 2px 0 #090e23, 0 5px 16px #070d24bf;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -77,6 +77,7 @@
   margin: .625rem auto 0;
   font-size: clamp(1rem, 2vw, 1.125rem);
   font-weight: 700;
+  text-shadow: 0 1px 2px #090e23, 0 2px 8px #090e23d9;
   text-wrap: balance;
 }
 
@@ -108,7 +109,6 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: clamp(.65rem, 2vw, 1rem);
-  text-shadow: 0 1px 3px #050d1c80;
 }
 .panelIcon {
   display: grid;
@@ -125,6 +125,7 @@
   font-size: clamp(1.45rem, 3vw, 2rem);
   font-weight: 900;
   line-height: 1.13;
+  text-shadow: 0 2px 0 #050d1caa;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -335,11 +336,11 @@
   gap: .425rem;
   padding: clamp(.6rem, 2vw, 1.125rem);
   overflow-wrap: anywhere;
-  text-shadow: 0 1px 3px #050d1c80;
 }
 .modeCopy h3 {
   color: var(--live-cream);
   font: 800 clamp(1.2rem, 2vw, 1.65rem)/1.35 var(--font-heading);
+  text-shadow: 0 2px 0 #050d1c, 0 3px 8px #050d1c80;
 }
 .modeCopy p {
   color: var(--live-muted);
@@ -367,18 +368,43 @@
 .modeAction span { flex: none; }
 :is(.modeLink:focus-visible, .panel:has(:focus-visible)) .steppedFace { --frame-edge: #fff3da; }
 
-@media (prefers-reduced-motion: no-preference) {
-  :global(:root:not([data-motion="off"])) .modeLink .steppedFace { transition: translate var(--dur-fast) var(--ease-out); }
-  :global(:root:not([data-motion="off"])) :is(.modeAction span, .primary svg) { transition: translate var(--dur-fast) var(--ease-out); }
-  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .steppedFace { translate: 0 -2px; }
-  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible .modeAction span, .primary:focus-visible svg) { translate: 2px 0; }
-  @media (hover: hover) and (pointer: fine) {
-    :global(:root:not([data-motion="off"])) .modeLink:hover .steppedFace { translate: 0 -2px; }
-    :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeAction span, .primary:not(:disabled):hover svg) { translate: 2px 0; }
-  }
-  :global(:root:not([data-motion="off"])) .modeLink:active .steppedFace { translate: 0 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .modeLink:hover .steppedFace { --frame-edge: color-mix(in srgb, var(--card-accent) 70%, white); }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion="off"])) :is(.modeLink .steppedFace, .setsLink) {
+    transition: translate var(--dur-base) var(--ease-spring);
+  }
+  :global(:root:not([data-motion="off"])) .modeEmblem { transition: scale var(--dur-base) var(--ease-out); }
+  :global(:root:not([data-motion="off"])) .modeArt::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(110deg, transparent 30%, #fff8df40 50%, transparent 70%);
+    translate: -100% 0;
+    pointer-events: none;
+    content: "";
+  }
+  :global(:root:not([data-motion="off"])) :is(.modeAction span, .primary svg) { transition: translate var(--dur-fast) var(--ease-out); }
+  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .steppedFace { translate: 0 var(--lift-md); }
+  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .modeEmblem { scale: 1.075; }
+  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .modeArt::after { animation: plaza-sheen var(--dur-sheen) var(--ease-out); }
+  :global(:root:not([data-motion="off"])) .setsLink:focus-visible { translate: 0 var(--lift-sm); }
+  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible .modeAction span, .primary:focus-visible svg) { translate: 3px 0; }
+  @media (hover: hover) and (pointer: fine) {
+    :global(:root:not([data-motion="off"])) .modeLink:hover .steppedFace { translate: 0 var(--lift-md); }
+    :global(:root:not([data-motion="off"])) .modeLink:hover .modeEmblem { scale: 1.075; }
+    :global(:root:not([data-motion="off"])) .modeLink:hover .modeArt::after { animation: plaza-sheen var(--dur-sheen) var(--ease-out); }
+    :global(:root:not([data-motion="off"])) .setsLink:hover { translate: 0 var(--lift-sm); }
+    :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeAction span, .primary:not(:disabled):hover svg) { translate: 3px 0; }
+  }
+  :global(:root:not([data-motion="off"])) :is(.modeLink:active .steppedFace, .setsLink:active) { translate: 0 var(--press-y); }
+}
+
+@keyframes plaza-sheen {
+  to { translate: 100% 0; }
+}
 @keyframes plaza-enter {
   from { opacity: .75; translate: 0 5px; }
 }

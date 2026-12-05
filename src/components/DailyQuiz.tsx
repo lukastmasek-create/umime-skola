@@ -341,8 +341,8 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
     return (
       <div className="flex flex-col gap-4">
         <div className="card flex flex-col items-start gap-3 p-6">
-          <p className="text-[var(--muted)]">{t.guest}</p>
-          <Link href={`/${locale}/prihlaseni`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">
+          <p className="login-prompt-text">{t.guest}</p>
+          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
             {t.login}
           </Link>
         </div>

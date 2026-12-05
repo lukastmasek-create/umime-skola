@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, ClipboardList, Copy, ImagePlus, Pencil, Play, Plus,
 import { PxIcon } from "@/components/pixel/PixelKit";
 import { Icon } from "@/components/Icon";
 import { fmt, getLiveText } from "@/i18n/live";
+import { getDictionary } from "@/i18n/dictionaries";
 import { getSetsExtraText } from "@/i18n/sets-extra";
 import type { Locale } from "@/i18n/config";
 import { MAX_IMAGE_CHARS, isChoice } from "@/lib/live/logic";
@@ -229,9 +230,9 @@ export function SetsEditor({ locale }: { locale: Locale }) {
   if (login) {
     return (
       <div className="sets-tile mx-auto flex max-w-md flex-col items-center gap-4 text-center">
-        <p>{t.sets.loginRequired}</p>
-        <Link href={`/${locale}/prihlaseni`} className="lobby-cta">
-          {t.join.button}
+        <p className="login-prompt-text">{t.sets.loginRequired}</p>
+        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
+          {getDictionary(locale).nav.login}
         </Link>
       </div>
     );

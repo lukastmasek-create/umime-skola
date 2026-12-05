@@ -263,7 +263,7 @@ function Hero({
         )}
         {guest && (
           <div className="dash-hero-actions">
-            <Link href={`/${locale}/prihlaseni`} className="dash-btn dash-btn--gold">
+            <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
               {auth.login}
             </Link>
             <Link href={`/${locale}/registrace`} className="dash-btn dash-btn--ghost">
@@ -789,10 +789,10 @@ function GuestPanel({ t, locale, auth }: { t: DashboardText; locale: Locale; aut
       <DashSprite kind="chest" size={48} />
       <div>
         <h2>{t.guestTitle}</h2>
-        <p>{t.guestText}</p>
+        <p className="login-prompt-text">{t.guestText}</p>
       </div>
       <div className="dash-hero-actions">
-        <Link href={`/${locale}/prihlaseni`} className="dash-btn dash-btn--gold">
+        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
           {auth.login}
         </Link>
         <Link href={`/${locale}/registrace`} className="dash-btn dash-btn--ghost">

@@ -393,12 +393,11 @@ export function ProfileView({ locale }: { locale: Locale }) {
     return (
       <section className="profile-frame profile-guest">
         <h1 className="profile-title">{t.title}</h1>
-        <p className="max-w-prose text-[var(--muted)]">{t.loginRequired}</p>
+        <p className="max-w-prose login-prompt-text">{t.loginRequired}</p>
         <Link
           href={`/${locale}/prihlaseni?next=${encodeURIComponent(`/${locale}/profil`)}`}
-          className="btn-bouncy profile-action profile-action-primary"
+          className="login-prompt-action"
         >
-          <span className="profile-feedback" aria-hidden="true" />
           {getDictionary(locale).nav.login} <span aria-hidden="true">→</span>
         </Link>
       </section>

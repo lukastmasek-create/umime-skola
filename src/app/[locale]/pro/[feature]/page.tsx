@@ -48,10 +48,10 @@ export default async function ProToolPage({ params }: { params: Promise<{ locale
       ) : (
         <div className="card p-6">
           <h2 className="mb-1 text-lg font-bold">{t.gateTitle}</h2>
-          <p className="mb-4 text-sm text-[var(--muted)]">{featureTier(feature) === "FAMILY" ? t.gateFamily : featureTier(feature) === "SCHOOL" ? t.gateSchool : t.gateText}</p>
+          <p className={loggedIn ? "mb-4 text-sm text-[var(--muted)]" : "mb-4 login-prompt-text"}>{featureTier(feature) === "FAMILY" ? t.gateFamily : featureTier(feature) === "SCHOOL" ? t.gateSchool : t.gateText}</p>
           <div className="flex flex-wrap gap-2">
             {!loggedIn && (
-              <Link href={`/${locale}/prihlaseni`} className="btn-bouncy btn-secondary btn-lg">
+              <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
                 {t.gateLogin}
               </Link>
             )}

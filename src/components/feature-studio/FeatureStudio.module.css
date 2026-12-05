@@ -311,7 +311,6 @@
 .heroScene .stageContent { min-height: 165px; padding: .7rem; }
 .sceneCaptionCopy { max-width: 180px; padding: .4rem .55rem; color: #f2e2c6; border: 1px solid rgba(240,223,192,.22); border-radius: 5px; background: rgba(16,27,42,.66); font-size: 1rem; font-weight: 700; }
 .gateActions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; margin-top: 1rem; }
-.signInLink { display: inline-flex; align-items: center; gap: .45rem; color: #f3cd8c; font-weight: 780; text-decoration: underline; text-underline-offset: 3px; }
 .statusRetry { border: 0; padding: .12rem .28rem; color: #ffdda0; background: transparent; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font-weight: 700; }
 .loadingPanel { display: flex; align-items: center; gap: .7rem; min-height: 100px; color: #dce4d7; }
 .campaignColor { width: 100%; height: 56px; border-radius: 6px; background-image: linear-gradient(120deg,rgba(13,25,34,.1),rgba(13,25,34,.85)), repeating-linear-gradient(90deg,rgba(240,223,192,.3) 0 4px,transparent 4px 12px); }

@@ -11,7 +11,7 @@ export default async function LiveRoomPage({ params }: { params: Promise<{ local
     <GamePageScenery variant="plaza">
       <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
-          <LiveRoom locale={locale as Locale} pin={pin} />
+          <LiveRoom key={pin} locale={locale as Locale} pin={pin} />
         </FullscreenFrame>
       </div>
     </GamePageScenery>

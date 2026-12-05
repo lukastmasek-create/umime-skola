@@ -48,9 +48,9 @@ export default async function ProPage({ params }: { params: Promise<{ locale: st
 
         <div className="ps-frame pro-frame">
           <div className="pro-frame-inner pro-frame-line">
-            <p>{t.status[status]}</p>
+            <p className={status === "guest" ? "login-prompt-text" : undefined}>{t.status[status]}</p>
             {status === "guest" && (
-              <Link href={`/${locale}/prihlaseni`} className="btn-bouncy btn-secondary btn-lg">
+              <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
                 {t.status.login}
               </Link>
             )}

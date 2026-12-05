@@ -140,8 +140,8 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
     return (
       <section className="card flex flex-col items-start gap-3 p-5">
         <h2 className="text-xl font-bold">{t.title}</h2>
-        <p className="text-[var(--muted)]">{t.loginHint}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy btn-primary px-4 py-2 text-sm font-bold">
+        <p className="login-prompt-text">{t.loginHint}</p>
+        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
           {t.login}
         </Link>
       </section>

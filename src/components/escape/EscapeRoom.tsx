@@ -11,6 +11,7 @@ import { getEscape } from "@/lib/escape/rewards";
 import { computeStars, DANGER_PER_MISTAKE, DANGER_PER_MISTAKE_RELAXED } from "@/lib/escape/score";
 import type { Hotspot, Puzzle } from "@/lib/escape/types";
 import { getEscapeText } from "@/i18n/escape";
+import { getDictionary } from "@/i18n/dictionaries";
 import { mechanismHints } from "@/i18n/escape-mechanisms";
 import { ROOM_PUZZLES } from "@/lib/escape/mechanisms";
 import { getAvatar } from "@/lib/avatars";
@@ -475,10 +476,10 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
               </div>
             )}
             {saveState === "login" && (
-              <p className="text-sm text-[var(--muted)]">
+              <p className="login-prompt-text">
                 {ui.loginToSave}{" "}
-                <Link href={`/${locale}/prihlaseni`} className="font-semibold text-[var(--brand-600)] hover:underline">
-                  →
+                <Link href={`/${locale}/prihlaseni`}>
+                  {getDictionary(locale).nav.login}
                 </Link>
               </p>
             )}

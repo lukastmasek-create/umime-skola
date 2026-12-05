@@ -132,8 +132,8 @@ export function IdleHub({ locale }: { locale: Locale }) {
     return (
       <section className="card mt-10 flex flex-col items-start gap-3 p-5">
         <h2 className="text-xl font-bold">{tr(HUB_TEXT.title, locale)}</h2>
-        <p className="text-[var(--muted)]">{tr(HUB_TEXT.loginHint, locale)}</p>
-        <Link href={`/${locale}/prihlaseni`} className="btn-bouncy btn-primary btn-lg">
+        <p className="login-prompt-text">{tr(HUB_TEXT.loginHint, locale)}</p>
+        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
           {tr(HUB_TEXT.login, locale)}
         </Link>
       </section>

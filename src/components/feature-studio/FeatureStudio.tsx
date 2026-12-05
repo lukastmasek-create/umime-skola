@@ -86,10 +86,10 @@ export function FeatureStudio({ feature, locale = "cs" }: { feature: FeatureId; 
           <StudioCallout tone={persisted.status === "error" ? "warning" : "info"}>
             {persisted.status === "error"
               ? "Soukromá data se nepodařilo načíst. Z bezpečnostních důvodů se neotevře prázdný sešit, který by mohl přepsat uloženou práci. Zkus načtení znovu."
-              : "Tento pracovní prostor obsahuje soukromá data a ukládá se k uživatelskému účtu. Přihlas se, abys otevřel/a pouze své vlastní záznamy."}
+              : <span className="login-prompt-text">Tento pracovní prostor obsahuje soukromá data a ukládá se k uživatelskému účtu. Přihlas se, abys otevřel/a pouze své vlastní záznamy.</span>}
           </StudioCallout>
           <div className={styles.gateActions}>
-            {persisted.status === "error" ? <StudioButton variant="primary" onClick={persisted.retry}><RotateCcw size={16} aria-hidden /> Zkusit znovu</StudioButton> : <Link className={styles.signInLink} href={signInUrl}>Přihlásit se bezpečně <ArrowUpRight size={15} aria-hidden /></Link>}
+            {persisted.status === "error" ? <StudioButton variant="primary" onClick={persisted.retry}><RotateCcw size={16} aria-hidden /> Zkusit znovu</StudioButton> : <Link className="login-prompt-action" href={signInUrl}>Přihlásit se bezpečně <ArrowUpRight size={15} aria-hidden /></Link>}
             <span className={styles.smallText}>Přímá adresa nenahrazuje ověření přístupu; obsah čte server jen pro přihlášeného vlastníka.</span>
           </div>
         </StudioPanel>

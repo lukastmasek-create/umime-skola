@@ -54,6 +54,39 @@
   background: #1c2a48;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .game-library-together .game-library-action > span::after {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: 55%;
+    background: linear-gradient(110deg, transparent, #fff8df59, transparent);
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+  }
+  :root:not([data-motion="off"]) .game-library-together .game-library-action:focus-visible > span::after {
+    animation: ir-sheen var(--dur-sheen) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .game-library-together :is(.game-library-controls, .fs-bar) > button {
+    transition: translate var(--dur-base) var(--ease-spring);
+  }
+  :root:not([data-motion="off"]) .game-library-together :is(.game-library-controls, .fs-bar) > button:focus-visible {
+    translate: 0 var(--lift-sm);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .game-library-together .game-library-action:not(:disabled):hover > span::after {
+      animation: ir-sheen var(--dur-sheen) var(--ease-out);
+    }
+    :root:not([data-motion="off"]) .game-library-together :is(.game-library-controls, .fs-bar) > button:hover {
+      translate: 0 var(--lift-sm);
+    }
+  }
+  :root:not([data-motion="off"]) .game-library-together :is(.game-library-controls, .fs-bar) > button:active {
+    translate: 0 var(--press-y);
+  }
+}
+
 .game-library-browse.px-stage {
   --browse-sky: #1c3658;
   --browse-light: #9de4d6;

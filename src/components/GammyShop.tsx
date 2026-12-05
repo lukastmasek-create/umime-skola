@@ -453,7 +453,7 @@ export function GammyShop({
             {loggedIn ? (
               <span className="rounded-full bg-[var(--g-panel-2)] px-3 py-1 font-bold text-[var(--g-accent)]">Tvoje body: {points}</span>
             ) : (
-              <Link href={loginHref} className="rounded-full border border-[var(--g-accent)] px-3 py-1 font-bold text-[var(--g-accent)]">
+              <Link href={loginHref} className="login-prompt-action">
                 Přihlásit se
               </Link>
             )}
@@ -838,7 +838,7 @@ export function GammyShop({
               </form>
             ) : (
               <p className="mt-4 text-sm text-[var(--muted)]">
-                Hodnotit můžeš po přihlášení. <Link href={loginHref} className="font-bold text-[var(--g-accent)] hover:underline">Přihlásit se</Link>
+                Hodnotit můžeš po přihlášení. <Link href={loginHref}>Přihlásit se</Link>
               </p>
             )}
           </div>

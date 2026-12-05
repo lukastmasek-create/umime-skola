@@ -33,7 +33,7 @@ export function NotificationsSection({ locale, onSaved }: { locale: Locale; onSa
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-[var(--faint)]">{t.notifyHint}</p>
-      {state && !state.loggedIn && <p className="text-sm text-[var(--muted)]">{t.notifyLogin}</p>}
+      {state && !state.loggedIn && <p className="login-prompt-text">{t.notifyLogin}</p>}
       {state?.loggedIn && (
         <>
           <SettingRow

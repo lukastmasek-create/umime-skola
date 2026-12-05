@@ -76,6 +76,58 @@
 }
 
 /* ------------------------------------------------------------ buttons */
+.login-prompt-text {
+  color: inherit;
+  font-size: var(--type-body);
+  font-weight: 550;
+  line-height: var(--lh-body);
+}
+.login-prompt-text > a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline .1em;
+  text-underline-offset: .22em;
+}
+.login-prompt-text > a:is(:hover, :focus-visible) {
+  text-decoration-thickness: .16em;
+  text-underline-offset: .15em;
+}
+.login-prompt-action {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .5rem 1rem;
+  border: 1px solid #fff2bd;
+  border-radius: .5rem;
+  background: linear-gradient(#ffe49b, #ffca60);
+  box-shadow: inset 0 -3px #8f500d45, 0 3px #10172a;
+  color: #28182d;
+  font: 800 var(--type-body)/1.3 var(--font-body), system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.login-prompt-action:is(:hover, :focus-visible) {
+  box-shadow: inset 0 -3px #8f500d45, 0 4px #10172a;
+  filter: brightness(1.08);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .login-prompt-text > a {
+    transition: text-decoration-thickness var(--dur-fast) var(--ease-out), text-underline-offset var(--dur-fast) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .login-prompt-action {
+    transition: translate var(--dur-base) var(--ease-spring), filter var(--dur-fast) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .login-prompt-action:focus-visible { translate: 0 var(--lift-sm); }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .login-prompt-action:hover { translate: 0 var(--lift-sm); }
+  }
+  :root:not([data-motion="off"]) .login-prompt-action:active { translate: 0 var(--press-y); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .btn-bouncy:not(.site-header .btn-bouncy) {
     transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out),
