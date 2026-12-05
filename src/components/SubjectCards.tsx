@@ -29,6 +29,13 @@ type Props = {
   items: SubjectCardItem[];
 };
 
+type Preview = {
+  host: HTMLElement;
+  selected?: string;
+  layers: { id: number; src: string }[];
+  visible: boolean;
+};
+
 const COMPLETED = tr8(
   "Dokončeno: {done} z {total}",
   "Courses completed: {done} of {total}",
@@ -55,9 +62,10 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
   if (grade !== undefined) scope.set("trida", String(grade));
   const progressUrl = `/api/predmety?${scope}`;
   const [progress, setProgress] = useState<{ url: string; subjects: Record<string, SubjectSummary> } | null>(null);
-  const [preview, setPreview] = useState<{ host: HTMLElement; selected?: string; src: string; visible: boolean } | null>(null);
+  const [preview, setPreview] = useState<Preview | null>(null);
   const [bursts, setBursts] = useState<{ id: number; slug: string }[]>([]);
   const pendingPreview = useRef<HTMLImageElement | null>(null);
+  const nextPreview = useRef(0);
   const committingSelection = useRef(false);
   const timers = useRef(new Set<number>());
   const nextBurst = useRef(0);
@@ -97,7 +105,9 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
     let active = true;
     const ready = image ? image.decode() : Promise.resolve();
     void ready.catch(() => {}).then(() => {
-      if (active) setPreview((current) => current === preview ? null : current);
+      if (active) {
+        setPreview((current) => current === preview ? { ...preview, selected: selectedSlug, visible: false } : current);
+      }
     });
     return () => { active = false; };
   }, [preview, selectedSlug]);
@@ -136,8 +146,26 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
       return;
     }
     if (pendingPreview.current === image) {
-      setPreview({ host, selected: selectedSlug, src: item.backgroundSrc, visible: true });
+      const layer = { id: nextPreview.current++, src: item.backgroundSrc };
+      setPreview((current) => {
+        const layers = current?.host === host ? current.layers : [];
+        return {
+          host,
+          selected: selectedSlug,
+          layers: layers.at(-1)?.src === layer.src ? layers : [...layers, layer],
+          visible: true,
+        };
+      });
     }
+  };
+
+  const finishFade = (id: number) => {
+    setPreview((current) => {
+      if (!current) return current;
+      const index = current.layers.findIndex((layer) => layer.id === id);
+      // This layer is now opaque, so any layers behind it can be removed.
+      return index > 0 ? { ...current, layers: current.layers.slice(index) } : current;
+    });
   };
 
   return (
@@ -204,8 +232,12 @@ export function SubjectCards({ ariaLabel, allHref, allLabel, allActive, selected
         })}
       </ul>
       {preview && createPortal(
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="sb-preview" data-on={preview.visible ? "" : undefined} src={preview.src} width={1536} height={1024} alt="" aria-hidden />,
+        <div className="sb-preview-stack" data-on={preview.visible ? "" : undefined}>
+          {preview.layers.map(({ id, src }) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={id} className="sb-preview" src={src} width={1536} height={1024} alt="" onAnimationEnd={() => finishFade(id)} />
+          ))}
+        </div>,
         preview.host,
       )}
     </nav>

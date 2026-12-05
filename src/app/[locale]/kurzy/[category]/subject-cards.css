@@ -143,7 +143,8 @@
   }
   :root:not([data-motion="off"]) .sc-card {
     transform: perspective(640px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: translate var(--dur-fast) var(--ease-out), scale var(--dur-press) var(--ease-out);
+    transition: translate var(--dur-fast) var(--ease-out), scale var(--dur-press) var(--ease-out),
+      background-color var(--dur-base) var(--ease-in-out);
   }
   :root:not([data-motion="off"]) .sc-card[data-tilting] { will-change: transform; }
   :root:not([data-motion="off"]) .sc-card:is(:focus-visible, [data-tilting]:hover) { translate: 0 -3px; }

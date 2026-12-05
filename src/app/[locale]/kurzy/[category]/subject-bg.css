@@ -22,7 +22,7 @@
     radial-gradient(ellipse 80% 70% at 50% 55%, rgba(7, 18, 38, 0.55), rgba(7, 18, 38, 0.2) 70%),
     linear-gradient(180deg, rgba(7, 18, 38, 0.6) 0%, rgba(7, 18, 38, 0.25) 38%, rgba(7, 18, 38, 0.6) 100%);
 }
-.sb-bg:has(.sb-selected, .sb-preview[data-on])::after { opacity: 1; }
+.sb-bg:has(.sb-selected, .sb-preview-stack[data-on])::after { opacity: 1; }
 :root[data-theme="light"] .sb-page:not([data-subject]) .sb-bg::after {
   background: linear-gradient(180deg, #f8f6ffdc, #f8f6ffb8 50%, #f8f6ffdc);
 }
@@ -30,10 +30,14 @@
 .sb-page[data-subject] .sb-title { color: #fff2d4; text-shadow: 0 2px 10px rgba(7, 18, 38, 0.85); }
 .sb-page[data-subject] .sb-lead { color: #dbe4f5; text-shadow: 0 1px 8px rgba(7, 18, 38, 0.85); }
 @media (max-width: 760px) { .sb-bg img { object-position: 50% 50%; } }
-/* World preview from the subject cards: a second image over the selected subject's art. */
-.sb-preview { position: absolute; inset: 0; opacity: 0; }
-.sb-preview[data-on] { opacity: 1; }
+/* Fade each decoded image over the scene already on screen. */
+.sb-preview-stack, .sb-preview { position: absolute; inset: 0; }
+.sb-preview-stack { opacity: 0; }
+.sb-preview-stack[data-on] { opacity: 1; }
+.sb-preview { animation: sb-preview-in 0s var(--ease-in-out) both; }
+@keyframes sb-preview-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .sb-preview,
-  :root:not([data-motion="off"]) .sb-bg::after { transition: opacity var(--dur-fast) var(--ease-out); }
+  :root:not([data-motion="off"]) .sb-preview { animation-duration: var(--dur-slow); }
+  :root:not([data-motion="off"]) .sb-preview-stack,
+  :root:not([data-motion="off"]) .sb-bg::after { transition: opacity var(--dur-slow) var(--ease-in-out); }
 }
