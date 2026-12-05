@@ -1,0 +1,543 @@
+"use client";
+
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CarFront, Crosshair, Footprints, Pause, Plane, Play as PlayIcon, Sailboat, Target } from "lucide-react";
+import { Avatar } from "@/components/Avatar";
+import { DEFAULT_AVATAR } from "@/lib/avatars";
+import { prefersReducedMotion } from "@/lib/motion";
+import { useAccount } from "@/lib/use-account";
+import { isSubjectId, makeDeck, SUBJECTS, type Question, type SubjectId } from "@/features/zavod-promen/questions";
+import { FORM_TEXT } from "@/features/zavod-promen/text";
+import { FORM_IDS } from "@/features/zavod-promen/track";
+import {
+  advance, ANSWER_INDEXES, ARCHERY_LIMIT, archeryPosition, ARENAS, ARROW_FLIGHT, createPlay,
+  dodgePosition, FORMS_EVERY, jump, jumpHeight, LETTERS, MODES, ROUNDS, targetProgress,
+  type AnswerIndex, type Mode, type Move, type Play, type Result,
+} from "./game";
+import type { ArenaScene } from "./scene";
+import styles from "./arena.module.css";
+
+type Run = { seed: number; index: number; deck: Question[]; results: Result[] };
+const FORM_ICONS = [Footprints, CarFront, Sailboat, Plane];
+const KEYS: Partial<Record<string, Move>> = {
+  arrowleft: "left", a: "left", arrowright: "right", d: "right",
+  arrowup: "jump", w: "jump", " ": "jump", arrowdown: "crouch", s: "crouch",
+};
+const CONTROLS = [
+  { move: "left", name: "Vlevo", icon: ArrowLeft },
+  { move: "jump", name: "Skok", icon: ArrowUp },
+  { move: "crouch", name: "Přikrčit", icon: ArrowDown },
+  { move: "right", name: "Vpravo", icon: ArrowRight },
+] as const;
+const HEIGHT_NAMES = { low: "Nízký let", middle: "Střední let", high: "Vysoký let" };
+const FEEDBACK = { correct: "Správně!", wrong: "Tahle odpověď není správná", missed: "Správný terč uletěl" };
+const SCORE_CORRECT = 100;
+const HIT_PENALTY = 20;
+
+function shoot(play: Play | null, paused: boolean, answer: AnswerIndex) {
+  if (play && !paused && !play.resolved && !play.shot) play.shot = { answer, at: play.elapsed };
+}
+
+function randomSeed() {
+  return Math.floor(Math.random() * 0x100000000);
+}
+
+export default function VoxelArena({ mode }: { mode: Mode }) {
+  const [account] = useAccount();
+  const avatar = account?.loggedIn ? account.avatar : DEFAULT_AVATAR;
+  const [subject, setSubject] = useState<SubjectId>("mix");
+  const [run, setRun] = useState<Run | null>(null);
+  const [summary, setSummary] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [currentHits, setCurrentHits] = useState(0);
+  const [incoming, setIncoming] = useState("");
+  const [notice, setNotice] = useState(false);
+  const world = useRef<HTMLDivElement>(null);
+  const scene = useRef<ArenaScene | null>(null);
+  const play = useRef<Play | null>(null);
+  const held = useRef(new Map<string, Move>());
+  const stop = useRef(false);
+  const questionTitle = useRef<HTMLHeadingElement>(null);
+  const overlayTitle = useRef<HTMLHeadingElement>(null);
+  const startButton = useRef<HTMLButtonElement>(null);
+  const targets = useRef<(HTMLElement | null)[]>([]);
+  const timer = useRef<HTMLSpanElement>(null);
+  const track = useRef<HTMLSpanElement>(null);
+  const fallbackPlayer = useRef<HTMLDivElement>(null);
+
+  const isArchery = mode === "archery";
+  const config = MODES[mode];
+  const alternate = MODES[isArchery ? "dodge" : "archery"];
+  const index = run?.index ?? 0;
+  const round = run?.deck[index];
+  const feedback = run?.results[index];
+  const active = !!round && !feedback;
+  const formIndex = Math.floor(index / FORMS_EVERY);
+  const form = FORM_IDS[formIndex];
+  const FormIcon = FORM_ICONS[formIndex];
+  const correct = run?.results.filter((result) => result.outcome === "correct").length ?? 0;
+  const hits = (run?.results.reduce((sum, result) => sum + result.hits, 0) ?? 0) + currentHits;
+  const score = Math.max(0, correct * SCORE_CORRECT - hits * HIT_PENALTY);
+
+  useEffect(() => {
+    const host = world.current;
+    if (!host) return;
+    const controller = new AbortController();
+    import("./scene").then(async ({ createScene }) => {
+      if (controller.signal.aborted) return;
+      const view = await createScene(host, avatar, mode, controller.signal);
+      if (controller.signal.aborted) view.dispose();
+      else scene.current = view;
+    }).catch(() => {
+      // The DOM arena and its controls also work without WebGL.
+    });
+    return () => {
+      controller.abort();
+      scene.current?.dispose();
+      scene.current = null;
+    };
+  }, [avatar, mode]);
+
+  useEffect(() => {
+    if (paused || feedback || summary) overlayTitle.current?.focus({ preventScroll: true });
+    else if (active) questionTitle.current?.focus({ preventScroll: true });
+  }, [active, index, paused, feedback, summary, run?.seed]);
+
+  useEffect(() => {
+    const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const togglePause = (value: boolean) => {
+      stop.current = value;
+      held.current.clear();
+      setPaused(value);
+    };
+
+    const keyDown = (event: KeyboardEvent) => {
+      const current = play.current;
+      if (!current || current.resolved || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "Escape" && !event.repeat) {
+        event.preventDefault();
+        togglePause(!stop.current);
+        return;
+      }
+      if (stop.current || event.defaultPrevented) return;
+
+      if (mode === "archery") {
+        const answer = ANSWER_INDEXES.find((option) => String(option + 1) === event.key);
+        if (answer !== undefined && !event.repeat) {
+          event.preventDefault();
+          shoot(current, false, answer);
+        }
+        return;
+      }
+
+      const key = event.key.toLowerCase();
+      const move = KEYS[key];
+      if (!move || (key === " " && event.target instanceof HTMLButtonElement)) return;
+      event.preventDefault();
+      if (move === "jump") {
+        if (!event.repeat) jump(current);
+      } else {
+        held.current.set(key, move);
+      }
+    };
+    const keyUp = (event: KeyboardEvent) => {
+      held.current.delete(event.key.toLowerCase());
+    };
+    const onBlur = () => {
+      held.current.clear();
+    };
+    const onVisibility = () => {
+      if (document.hidden && play.current && !play.current.resolved) togglePause(true);
+    };
+
+    let animation = 0;
+    let last = 0;
+    let lastDraw = 0;
+    let sceneryTime = 0;
+    let lastNotice = 0;
+    let lastTarget = "";
+    let lastPlay: Play | null = null;
+    const tick = (now: number) => {
+      const delta = last ? Math.min((now - last) / 1000, 0.05) : 0;
+      last = now;
+      const current = play.current;
+      const still = prefersReducedMotion(systemMotion);
+      const frozen = stop.current;
+      if (current !== lastPlay) {
+        lastPlay = current;
+        lastTarget = "";
+        lastNotice = 0;
+      }
+      if (!frozen) {
+        sceneryTime += delta;
+        if (current && !current.resolved) {
+          const event = advance(current, mode, delta, new Set(held.current.values()));
+          if (event === "collision") {
+            lastNotice = current.elapsed + 1;
+            setCurrentHits(current.collisions);
+            setNotice(true);
+          } else if (event) {
+            setRun((previous) => previous ? { ...previous, results: [...previous.results, event] } : null);
+            setNotice(false);
+            setIncoming("");
+            setCurrentHits(0);
+            held.current.clear();
+          }
+        }
+      }
+
+      let shot = null;
+      if (current && !current.resolved && mode === "archery") {
+        for (const option of ANSWER_INDEXES) {
+          const position = archeryPosition(option, current.elapsed, current.form, still);
+          const target = targets.current[option];
+          if (target) {
+            target.style.left = `${position.x}%`;
+            target.style.top = `${position.y}%`;
+          }
+        }
+        if (current.shot) {
+          const impact = current.shot.at + ARROW_FLIGHT;
+          shot = {
+            target: archeryPosition(current.shot.answer, impact, current.form, still),
+            progress: Math.max(0, Math.min(1, (current.elapsed - current.shot.at) / ARROW_FLIGHT)),
+          };
+        }
+        const remaining = Math.max(0, ARCHERY_LIMIT - current.elapsed);
+        const seconds = `${Math.ceil(remaining)} s`;
+        if (timer.current && timer.current.textContent !== seconds) timer.current.textContent = seconds;
+        if (track.current) track.current.style.transform = `scaleX(${remaining / ARCHERY_LIMIT})`;
+      }
+
+      if (current && !current.resolved && mode === "dodge") {
+        const progress = targetProgress(current);
+        const target = current.wave[current.nextTarget];
+        const shown = progress >= 0 && progress < 1;
+        const label = shown ? `${HEIGHT_NAMES[target.height]}: ${current.question.options[target.answer]}` : "";
+        if (label !== lastTarget) {
+          lastTarget = label;
+          setIncoming(label);
+        }
+        for (const option of ANSWER_INDEXES) {
+          const element = targets.current[option];
+          if (!element) continue;
+          element.hidden = !shown || target.answer !== option;
+          if (!element.hidden) {
+            const position = dodgePosition(target.height, progress);
+            if (element.dataset.heightLabel !== HEIGHT_NAMES[target.height]) {
+              element.dataset.heightLabel = HEIGHT_NAMES[target.height];
+            }
+            element.style.left = `${position.x}%`;
+            element.style.top = `${position.y}%`;
+            element.style.setProperty("--target-scale", still ? "1" : String(0.78 + progress * 0.27));
+          }
+        }
+        if (timer.current) {
+          const counter = `Terč ${current.nextTarget + 1} / 3`;
+          if (timer.current.textContent !== counter) timer.current.textContent = counter;
+        }
+        if (track.current) track.current.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+        if (lastNotice && current.elapsed >= lastNotice) {
+          lastNotice = 0;
+          setNotice(false);
+        }
+      }
+
+      const lift = current ? jumpHeight(current) : 0;
+      if (fallbackPlayer.current) {
+        const lane = current?.lane ?? 0;
+        fallbackPlayer.current.style.transform = `translate(calc(-50% + ${lane * 105}px), ${lift * -28}px) scaleY(${current?.crouched ? 0.55 : 1})`;
+      }
+      if (scene.current && now - lastDraw >= 1000 / 30) {
+        scene.current.draw({
+          time: sceneryTime,
+          delta: lastDraw ? Math.min((now - lastDraw) / 1000, 0.05) : 0,
+          form: current?.form ?? "walk",
+          lane: current?.lane ?? 0, lift, crouched: current?.crouched ?? false, still, paused: frozen, shot,
+        });
+        lastDraw = now;
+      }
+      animation = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("keydown", keyDown);
+    window.addEventListener("keyup", keyUp);
+    window.addEventListener("blur", onBlur);
+    document.addEventListener("visibilitychange", onVisibility);
+    animation = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(animation);
+      window.removeEventListener("keydown", keyDown);
+      window.removeEventListener("keyup", keyUp);
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [mode]);
+
+  const prepare = (question: Question, index: number, seed: number) => {
+    play.current = createPlay(question, index, seed);
+    stop.current = false;
+    held.current.clear();
+    setPaused(false);
+    setIncoming("");
+    setNotice(false);
+    setCurrentHits(0);
+  };
+
+  const start = () => {
+    const seed = randomSeed();
+    const deck = makeDeck(subject, ROUNDS, seed);
+    prepare(deck[0], 0, seed);
+    setSummary(false);
+    setRun({ seed, index: 0, deck, results: [] });
+  };
+
+  const next = () => {
+    if (!run || !feedback) return;
+    if (run.index + 1 === ROUNDS) {
+      setSummary(true);
+      return;
+    }
+    const nextIndex = run.index + 1;
+    prepare(run.deck[nextIndex], nextIndex, run.seed);
+    setRun({ ...run, index: nextIndex });
+  };
+
+  const reset = () => {
+    play.current = null;
+    stop.current = false;
+    held.current.clear();
+    setRun(null);
+    setSummary(false);
+    setPaused(false);
+    setIncoming("");
+    setNotice(false);
+    setCurrentHits(0);
+    requestAnimationFrame(() => startButton.current?.focus({ preventScroll: true }));
+  };
+
+  const toggle = () => {
+    if (!active) return;
+    stop.current = !stop.current;
+    held.current.clear();
+    setPaused(stop.current);
+  };
+
+  const moveStart = (key: string, move: Move) => {
+    const current = play.current;
+    if (!current || current.resolved || stop.current) return;
+    if (move === "jump") jump(current);
+    else held.current.set(key, move);
+  };
+
+  const touchKey = (event: ReactKeyboardEvent<HTMLButtonElement>, move: Move, down: boolean) => {
+    if (![" ", "Enter"].includes(event.key)) return;
+    event.preventDefault();
+    const key = `control-${move}`;
+    if (!down) held.current.delete(key);
+    else if (!event.repeat) moveStart(key, move);
+  };
+
+  return (
+    <section className={styles.root} data-mode={mode} data-running={active} aria-labelledby="va-title">
+      <nav className={styles.nav} aria-label="Hry s proměnami">
+        <Link href="/cs/zavod-promen">Závod proměn</Link>
+        <Link href={`/cs/${MODES.archery.path}`} aria-current={isArchery ? "page" : undefined}>Lukostřelba</Link>
+        <Link href={`/cs/${MODES.dodge.path}`} aria-current={isArchery ? undefined : "page"}>Uhni!</Link>
+      </nav>
+      <header className={styles.title}>
+        {isArchery ? <Crosshair aria-hidden="true" /> : <Target aria-hidden="true" />}
+        <div>
+          <h1 className="type-h1" id="va-title">{config.title}</h1>
+          <p>{config.description}</p>
+        </div>
+      </header>
+
+      <div className={styles.layout}>
+        <aside className={styles.sidebar}>
+          {!active && !feedback && !summary && (
+            <div className={styles.panel}>
+              <label className={styles.sectionTitle} htmlFor="va-subject">Téma otázek</label>
+              <select id="va-subject" value={subject} onChange={(event) => {
+                if (isSubjectId(event.target.value)) setSubject(event.target.value);
+              }}>
+                {SUBJECTS.map((item) => <option value={item.id} key={item.id}>{item.title}</option>)}
+              </select>
+              <p>{SUBJECTS.find((item) => item.id === subject)?.description}</p>
+            </div>
+          )}
+          <div className={styles.panel}>
+            <h2 className={styles.sectionTitle}>Jak hrát</h2>
+            {isArchery ? (
+              <ul className={styles.instructions}>
+                <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> nebo klikni na terč a vystřel.</li>
+                <li>Na každou otázku máš {ARCHERY_LIMIT} sekund.</li>
+              </ul>
+            ) : (
+              <ul className={styles.instructions}>
+                <li><kbd>←</kbd> <kbd>→</kbd> Drž šipku a uhni do strany.</li>
+                <li><kbd>↑</kbd> Přeskoč nízký terč.</li>
+                <li><kbd>↓</kbd> Pod vysokým terčem se přikrč.</li>
+                <li>Pusť ovládání a zůstaň stát pro správnou odpověď.</li>
+              </ul>
+            )}
+          </div>
+          <div className={styles.panel}>
+            <h2 className={styles.sectionTitle}>Proměny</h2>
+            <ol className={styles.forms}>
+              {FORM_IDS.map((id, i) => {
+                const Icon = FORM_ICONS[i];
+                return (
+                  <li key={id} aria-current={id === form ? "step" : undefined}>
+                    <Icon aria-hidden="true" />
+                    <span>{FORM_TEXT[id].name}</span>
+                    <span className={styles.formName}>{ARENAS[id].name}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </aside>
+
+        <div className={styles.cabinet} data-form={form}>
+          <div className={styles.hud}>
+            <span className={styles.arenaName}><span aria-hidden="true" />{ARENAS[form].name}</span>
+            <div className={styles.stats}>
+              <span>Body <strong>{score}</strong></span>
+              <span>Otázka <strong>{run ? index + 1 : 0}/{ROUNDS}</strong></span>
+              {active && <button type="button" className={styles.iconButton} aria-label={paused ? "Pokračovat" : "Pozastavit"} onClick={toggle}>
+                {paused ? <PlayIcon aria-hidden="true" /> : <Pause aria-hidden="true" />}
+              </button>}
+            </div>
+          </div>
+
+          {active && round && (
+            <div className={styles.question}>
+              <h2 ref={questionTitle} tabIndex={-1}>{round.prompt}</h2>
+              <span className={styles.counter} ref={timer} key={index}>{isArchery ? `${ARCHERY_LIMIT} s` : "Terč 1 / 3"}</span>
+              <span className={styles.track} aria-hidden="true"><span ref={track} /></span>
+            </div>
+          )}
+
+          <div className={styles.stage} data-phase={summary ? "summary" : feedback ? "feedback" : active ? "play" : "ready"}>
+            <div className={styles.world} ref={world} aria-hidden="true">
+              <div className={styles.fallback} aria-hidden="true">
+                <div className={styles.fallbackPlayer} ref={fallbackPlayer}>
+                  {form === "walk" ? <Avatar id={avatar} size={86} /> : <FormIcon />}
+                  {isArchery && <span className={styles.fallbackBow} />}
+                </div>
+              </div>
+            </div>
+            <span className={styles.sun} aria-hidden="true" />
+
+            {!run && (
+              <>
+                <div className={styles.previewTargets} aria-hidden="true">
+                  {LETTERS.map((letter, option) => <span key={letter} data-option={option}>{letter}</span>)}
+                </div>
+                <div className={styles.startLayer}>
+                  <button type="button" className={styles.primary} onClick={start} ref={startButton}><PlayIcon aria-hidden="true" /> Spustit hru</button>
+                </div>
+              </>
+            )}
+
+            {active && round && !paused && (
+              <div className={styles.targets} key={index}>
+                {ANSWER_INDEXES.map((option) => {
+                  const ref = (element: HTMLElement | null) => { targets.current[option] = element; };
+                  const badge = <span className={styles.badge} aria-hidden="true">{LETTERS[option]}</span>;
+                  if (isArchery) {
+                    return <button type="button" className={styles.target} data-option={option} key={option} ref={ref}
+                      aria-label={`${LETTERS[option]}: ${round.options[option]}`}
+                      aria-keyshortcuts={String(option + 1)}
+                      onClick={() => shoot(play.current, stop.current, option)}>
+                      {badge}<span>{round.options[option]}</span>
+                    </button>;
+                  }
+                  return <div className={styles.target} data-option={option} key={option} hidden ref={ref}>
+                    {badge}<span>{round.options[option]}</span>
+                  </div>;
+                })}
+              </div>
+            )}
+
+            {notice && active && !paused && <p className={styles.notice}>Chybný terč tě trefil · −{HIT_PENALTY} bodů</p>}
+            {mode === "dodge" && <span className="sr-only" role="status">{incoming}</span>}
+
+            {paused && active && (
+              <div className={styles.overlay}>
+                <div className={styles.dialog}>
+                  <h2 tabIndex={-1} ref={overlayTitle}>Pozastaveno</h2>
+                  <div className={styles.actions}>
+                    <button className={styles.primary} type="button" onClick={toggle}>Pokračovat</button>
+                    <button className={styles.secondary} type="button" onClick={reset}>Ukončit hru</button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {feedback && !summary && (
+              <div className={styles.overlay}>
+                <div className={styles.dialog} data-outcome={feedback.outcome}>
+                  <h2 tabIndex={-1} ref={overlayTitle}>{FEEDBACK[feedback.outcome]}</h2>
+                  <p><strong>{feedback.question.options[feedback.question.correct]}</strong></p>
+                  <p>{feedback.question.explain}</p>
+                  <button type="button" className={styles.primary} onClick={next}>
+                    {index + 1 === ROUNDS ? "Zobrazit výsledky" : "Další otázka"}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {summary && run && (
+              <div className={styles.overlay}>
+                <div className={styles.dialog}>
+                  <h2 tabIndex={-1} ref={overlayTitle}>Dohráno!</h2>
+                  <p><strong>{correct} / {ROUNDS} správných odpovědí</strong> · {score} bodů</p>
+                  {!isArchery && <p>Zásahy od chybných terčů: {hits}</p>}
+                  <div className={styles.actions}>
+                    <button type="button" className={styles.primary} onClick={start}>Hrát znovu</button>
+                    <button type="button" className={styles.secondary} onClick={reset}>Změnit téma</button>
+                    <Link className={styles.secondary} href={`/cs/${alternate.path}`}>{alternate.title}</Link>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {isArchery ? (
+            <div className={styles.footer}><Crosshair aria-hidden="true" /> Klikni na terč nebo vystřel klávesami 1–3.</div>
+          ) : (
+            <div className={styles.pad} aria-label="Pohyb postavy" role="group">
+              {CONTROLS.map(({ move, name, icon: Icon }) => (
+                <button type="button" key={move} disabled={!active || paused}
+                  onPointerDown={(event) => {
+                    if (event.button !== 0) return;
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                    moveStart(`pointer-${event.pointerId}`, move);
+                  }}
+                  onLostPointerCapture={(event) => { held.current.delete(`pointer-${event.pointerId}`); }}
+                  onKeyDown={(event) => touchKey(event, move, true)}
+                  onKeyUp={(event) => touchKey(event, move, false)}
+                  onBlur={() => { held.current.delete(`control-${move}`); }}
+                ><Icon aria-hidden="true" /> <span>{name}</span></button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {summary && run && run.results.some((result) => result.outcome !== "correct") && (
+        <section className={styles.review} aria-labelledby="va-review">
+          <h2 className={styles.sectionTitle} id="va-review">K procvičení</h2>
+          <ul>
+            {run.results.filter((result) => result.outcome !== "correct").map(({ question }) => (
+              <li key={question.prompt}><strong>{question.prompt}</strong><p>{question.explain}</p></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </section>
+  );
+}

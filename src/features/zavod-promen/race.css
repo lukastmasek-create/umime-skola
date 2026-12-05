@@ -1036,3 +1036,24 @@
   animation: none !important;
   transition: none !important;
 }
+
+.zp-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.zp-related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.3rem 0.65rem;
+  background: var(--zp-panel-2);
+  border: 1px solid var(--zp-edge);
+  border-radius: 4px;
+  color: var(--zp-cream);
+  text-decoration: none;
+}
+
+.zp-related a:hover { border-color: var(--zp-yellow); }

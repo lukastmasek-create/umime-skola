@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type Ref } from "react";
+import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { AVATARS, DEFAULT_AVATAR, getAvatar } from "@/lib/avatars";
 import { useAccount } from "@/lib/use-account";
@@ -150,6 +151,10 @@ function Menu({ settings, update, onStart, startButton }: {
         <p className="zp-kicker">{T.kicker}</p>
         <h1 id="zp-title" className="zp-title">{T.pageTitle}</h1>
         <p className="zp-lead">{T.lead}</p>
+        <nav className="zp-related" aria-label="Další hry s proměnami">
+          <Link href="/cs/lukostrelba">Lukostřelba</Link>
+          <Link href="/cs/uhni">Uhni!</Link>
+        </nav>
       </header>
 
       <div className="zp-menu-grid">
