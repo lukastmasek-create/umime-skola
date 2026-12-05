@@ -16,6 +16,7 @@ export type HudText = {
   xpToNext: string; // {n}
   rank: string; // {n} {m}
   rankShort: string; // {n}
+  rankLabel: string;
   points: string;
   upcoming: string;
   upcomingAt: string; // {name} {n}
@@ -73,6 +74,7 @@ const cs: HudText = {
   xpToNext: "{n} XP do dalšího levelu",
   rank: "#{n} z {m} hráčů",
   rankShort: "#{n}",
+  rankLabel: "Pořadí",
   points: "Body",
   upcoming: "Další odměna",
   upcomingAt: "{name} · úroveň {n}",
@@ -130,6 +132,7 @@ const en: HudText = {
   xpToNext: "{n} XP to next level",
   rank: "#{n} of {m} players",
   rankShort: "#{n}",
+  rankLabel: "Rank",
   points: "Points",
   upcoming: "Next reward",
   upcomingAt: "{name} · level {n}",
