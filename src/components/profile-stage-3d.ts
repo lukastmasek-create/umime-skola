@@ -5,7 +5,7 @@ export type ShowcaseBounds = { radius: number; bottom: number; top: number };
 const DEFAULT: ShowcaseBounds = {radius: .8, bottom: 0, top: 1.9};
 const GOLD = "#e5ba77";
 const PITCH = .12;
-const PLATFORM_RADIUS = 1.05;
+const PLATFORM_RADIUS = 1.23;
 const PLATFORM_BOTTOM = -.28;
 
 /** The radius is yaw invariant. Include the stepped platform and conservative motion margins.
@@ -70,7 +70,7 @@ export function createProfileStage(scene: THREE.Scene, camera: THREE.Perspective
   inlay.instanceMatrix.needsUpdate=true;inlay.receiveShadow=true;group.add(inlay);
   let target=DEFAULT, envelope=DEFAULT, duration=1.55, elapsed=0, accent=new THREE.Color(GOLD);
   let shown=fitShowcase(DEFAULT,camera.aspect,camera.fov);
-  let disposed=false;
+  let disposed=false, active=false;
   const setAccent=(value?:string)=>{
     accent.set(value&&/^#[0-9a-f]{6}$/i.test(value)?value:GOLD);
     energy.color.copy(accent);energy.emissive.copy(accent);
@@ -79,9 +79,9 @@ export function createProfileStage(scene: THREE.Scene, camera: THREE.Perspective
     target=bounds;envelope=transition?unionShowcase(transition.from,bounds):bounds;
     duration=Math.max(.2,transition?.duration??1.55);elapsed=0;setAccent(transition?.accent);
   }
-  function update(dt:number,still:boolean,zoom:number,morphing:boolean,snap=false){
+  function update(dt:number,still:boolean,zoom:number,morphing:boolean|undefined,snap=false){
     if(disposed)return;
-    const active=morphing&&!still;
+    if(morphing!==undefined)active=morphing&&!still;
     elapsed=active?Math.min(duration,elapsed+Math.max(0,Math.min(.05,dt))):0;
     const p=elapsed/duration;
     const arc=active?Math.sin(p*Math.PI):0;

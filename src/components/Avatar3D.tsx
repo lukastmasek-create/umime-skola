@@ -254,7 +254,7 @@ export default function Avatar3D({
     let zoomGoal = 1;
     let zoomShown = 1;
     const applyCamera = () => {
-      if(presentation){presentation.update(0,false,zoomShown,false,true);return;}
+      if(presentation){presentation.update(0,false,zoomShown,undefined,true);return;}
       camera.position.set(0, camBase.ty + (camBase.cy - camBase.ty) / zoomShown, camBase.dist / zoomShown);
       camera.lookAt(0, camBase.ty, 0);
     };

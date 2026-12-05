@@ -88,12 +88,12 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
     setZoomUi(1);
   }, [appearance.avatar]);
   useEffect(() => {
-    if (drawerOpen) {
+    if (drawerOpen && previewId) {
       setPreviewId(null);
       setFormState({ on: false, back: false });
       setZoomUi(1);
     }
-  }, [drawerOpen]);
+  }, [drawerOpen, previewId]);
 
   // ---- Zoom a otáčení z tlačítek ----
   const zoomBy = useCallback((delta: number) => {
