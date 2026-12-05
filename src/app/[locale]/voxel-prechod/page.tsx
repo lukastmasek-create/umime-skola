@@ -1,8 +1,8 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { experimentalMetadata } from "@/features/experimental/gate";
 import { isLocale } from "@/i18n/config";
 import { PageBackdrop } from "@/components/PageBackdrop";
-import { VoxelTransitionLink } from "@/components/VoxelTransitionLink";
 
 // Unlisted test page: reachable only by its URL (not in navigation or the sitemap, never indexed).
 export const metadata = experimentalMetadata("Voxelový přechod – test", "Testovací stránka přechodu mezi stránkami.");
@@ -40,13 +40,15 @@ export default async function VoxelTransitionTestPage({ params }: { params: Prom
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {DESTINATIONS.map((d) => (
           <li key={d.path}>
-            <VoxelTransitionLink
+            <Link
               href={`/${locale}${d.path}`}
+              data-voxel-link
+              prefetch
               className="card flex min-h-[96px] items-center justify-between gap-3 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] px-5 py-4 text-[var(--foreground)] no-underline"
             >
               <span className="type-h3" style={{ fontFamily: "var(--font-display)" }}>{cs ? d.cs : d.en}</span>
               <span aria-hidden="true" className="type-h4">→</span>
-            </VoxelTransitionLink>
+            </Link>
           </li>
         ))}
       </ul>

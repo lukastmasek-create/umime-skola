@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { snapshotViewport, type PageSnapshot } from "./voxel-page-snapshot";
+import { prefersReducedMotion } from "./motion";
 
 /**
  * Page-to-page voxel rebuild. The current viewport becomes a wall of cubes whose front faces carry
@@ -16,8 +17,8 @@ import { snapshotViewport, type PageSnapshot } from "./voxel-page-snapshot";
  */
 
 export type VoxelTransitionOptions = {
-  /** Destination pathname (with locale), used to detect that the new page is on screen. */
-  pathname: string;
+  /** Match the route and its filters before capturing the destination. */
+  destination: URL;
   /** Starts the client navigation, e.g. () => router.push(href). */
   navigate: () => void;
   /** Viewport point the sweep starts from (usually the click). */
@@ -38,14 +39,14 @@ const LEAVE_CLEAR = .22;
 const BUILD_SPAN = 1.15;
 const BUILD_LIFE = .74;
 const MIN_BUILD_START = .55;
-const SETTLE_MS = 320;
-const ARRIVAL_TIMEOUT_MS = 7000;
+const ARRIVAL_TIMEOUT_MS = 2500;
+const STAGE_TIMEOUT_MS = 900;
 const FADE_IN = .12;
 const FADE_OUT = .38;
 const MAX_STEP = 1 / 30;
 const VOID = new THREE.Color("#060a19");
 
-let running = false;
+let cancelActive: (() => void) | null = null;
 
 const VERTEX = /* glsl */ `
 uniform float uTime;
@@ -143,7 +144,7 @@ function hash(i: number, salt: number) {
 }
 
 function samePath(a: string, b: string) {
-  const trim = (p: string) => decodeURIComponent(p).replace(/\/+$/, "") || "/";
+  const trim = (p: string) => p.replace(/\/+$/, "") || "/";
   return trim(a) === trim(b);
 }
 
@@ -153,10 +154,6 @@ function nextFrame() {
 
 function wait(ms: number) {
   return new Promise<void>((resolve) => window.setTimeout(resolve, ms));
-}
-
-function reducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off";
 }
 
 function smooth(t: number) {
@@ -252,14 +249,18 @@ function orderDelays(snapshot: PageSnapshot, cell: number, origin: { x: number; 
   return delays;
 }
 
-export async function runVoxelPageTransition({ pathname, navigate, origin }: VoxelTransitionOptions): Promise<void> {
-  if (typeof window === "undefined" || running) return;
-  if (reducedMotion()) {
+export async function runVoxelPageTransition({ destination, navigate, origin }: VoxelTransitionOptions): Promise<void> {
+  if (typeof window === "undefined") return;
+  if (cancelActive) {
+    cancelActive();
     navigate();
     return;
   }
-  running = true;
-
+  const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (prefersReducedMotion(systemMotion) || document.hidden) {
+    navigate();
+    return;
+  }
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -275,7 +276,6 @@ export async function runVoxelPageTransition({ pathname, navigate, origin }: Vox
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   } catch {
-    running = false;
     navigate();
     return;
   }
@@ -297,7 +297,14 @@ export async function runVoxelPageTransition({ pathname, navigate, origin }: Vox
 
   const box = new THREE.BoxGeometry(1, 1, 1);
   const layers: Layer[] = [];
+  let cancelled = false;
+  let navigated = false;
+  const cancel = () => { cancelled = true; };
+  cancelActive = cancel;
+  window.addEventListener("popstate", cancel);
   const cleanup = () => {
+    cancel();
+    window.removeEventListener("popstate", cancel);
     canvas.remove();
     for (const layer of layers) {
       layer.mesh.geometry.dispose();
@@ -308,125 +315,142 @@ export async function runVoxelPageTransition({ pathname, navigate, origin }: Vox
     renderer.dispose();
     renderer.forceContextLoss();
     document.documentElement.style.cursor = previousCursor;
-    running = false;
+    cancelActive = null;
   };
 
-  let before: PageSnapshot;
   try {
-    before = await snapshotViewport(cols, rows, cell, textureScale, canvas);
-  } catch {
-    cleanup();
+    const before = await snapshotViewport(cols, rows, cell, textureScale, canvas);
+    if (cancelled) return;
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(vw, vh, false);
+    renderer.setClearColor(VOID, 1);
+
+    // World units are CSS pixels; x grows right, y grows up (screen y negated), z faces the viewer.
+    // At z = 0 the camera maps world pixels 1:1 onto the viewport.
+    const fov = 30;
+    const distance = (vh / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
+    const camera = new THREE.PerspectiveCamera(fov, vw / vh, 10, distance + 6000);
+    camera.position.set(vw / 2, -vh / 2, distance);
+    camera.lookAt(vw / 2, -vh / 2, 0);
+
+    const view = new THREE.Vector2(vw, vh);
+    const shared = { cell, view, fall: vh * 2.3 };
+    const scene = new THREE.Scene();
+    const leaveDelays = orderDelays(before, cell, start, LEAVE_SPAN, false);
+    const leave = buildLayer(box, before, leaveDelays, "LEAVE", shared);
+    layers.push(leave);
+    scene.add(leave.mesh);
+
+    renderer.compile(scene, camera);
+    renderer.render(scene, camera);
+    document.body.appendChild(canvas);
+
     navigate();
-    return;
-  }
+    navigated = true;
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setSize(vw, vh, false);
-  renderer.setClearColor(VOID, 1);
-
-  // World units are CSS pixels; x grows right, y grows up (screen y negated), z faces the viewer.
-  // At z = 0 the camera maps world pixels 1:1 onto the viewport.
-  const fov = 30;
-  const distance = (vh / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
-  const camera = new THREE.PerspectiveCamera(fov, vw / vh, 10, distance + 6000);
-  camera.position.set(vw / 2, -vh / 2, distance);
-  camera.lookAt(vw / 2, -vh / 2, 0);
-
-  const view = new THREE.Vector2(vw, vh);
-  const shared = { cell, view, fall: vh * 2.3 };
-  const scene = new THREE.Scene();
-  const leaveDelays = orderDelays(before, cell, start, LEAVE_SPAN, false);
-  const leave = buildLayer(box, before, leaveDelays, "LEAVE", shared);
-  layers.push(leave);
-  scene.add(leave.mesh);
-
-  renderer.compile(scene, camera);
-  renderer.render(scene, camera);
-  document.body.appendChild(canvas);
-
-  try {
-    navigate();
-  } catch {
-    // Navigation errors surface on the destination; the overlay still runs and leaves.
-  }
-
-  // Destination: wait for the route, let it render, load fonts and finish its own entry motion,
-  // then capture it. The build layer is created here so its shader compiles off the busy frames.
-  let build: Layer | null = null;
-  let buildReady = false;
-  const navigationStarted = performance.now();
-  void (async () => {
-    while (!samePath(location.pathname, pathname) && performance.now() - navigationStarted < ARRIVAL_TIMEOUT_MS) {
-      await nextFrame();
-    }
-    await Promise.race([document.fonts?.ready, wait(SETTLE_MS)]);
-    await wait(SETTLE_MS);
-    await nextFrame();
-    try {
-      const after = await snapshotViewport(cols, rows, cell, textureScale, canvas);
-      build = buildLayer(box, after, orderDelays(after, cell, start, BUILD_SPAN, true), "BUILD", shared);
-      layers.push(build);
-      build.mesh.visible = false;
-      scene.add(build.mesh);
-      renderer.compile(scene, camera);
-    } catch {
-      build = null;
-    }
-    buildReady = true;
-  })();
-
-  // A cell is rebuilt only after its old cube has popped clear, so the two never share a spot.
-  const scheduleBuild = (layer: Layer, at: number) => {
-    const attribute = layer.mesh.geometry.getAttribute("aAnim") as THREE.InstancedBufferAttribute;
-    const anim = attribute.array as Float32Array;
-    let latest = 0;
-    for (let i = 0; i < leaveDelays.length; i++) {
-      const delay = Math.max(anim[i * 4], leaveDelays[i] + LEAVE_CLEAR - at);
-      anim[i * 4] = delay;
-      if (delay > latest) latest = delay;
-    }
-    attribute.needsUpdate = true;
-    return latest;
-  };
-
-  let elapsed = 0;
-  let buildAt = -1;
-  let buildEnd = 0;
-  let doneAt = -1;
-  let last = performance.now();
-  await new Promise<void>((resolve) => {
-    const tick = (now: number) => {
-      elapsed += Math.min(MAX_STEP, Math.max(0, (now - last) / 1000));
-      last = now;
-      if (buildAt < 0 && buildReady && elapsed >= MIN_BUILD_START) {
-        buildAt = elapsed;
-        if (build) {
-          buildEnd = scheduleBuild(build, buildAt) + BUILD_LIFE;
-          build.mesh.visible = true;
+    // Capture the requested tab and give the visible stage a chance to draw before the rebuild.
+    let build: Layer | null = null;
+    let buildReady = false;
+    const navigationStarted = performance.now();
+    const atDestination = () => samePath(location.pathname, destination.pathname) && location.search === destination.search;
+    const stageLoading = () => {
+      const stage = document.querySelector("[data-voxel-loading]");
+      if (!stage) return false;
+      const rect = stage.getBoundingClientRect();
+      return rect.top < vh && rect.bottom > 0;
+    };
+    void (async () => {
+      try {
+        while (!cancelled && !atDestination() && performance.now() - navigationStarted < ARRIVAL_TIMEOUT_MS) {
+          await nextFrame();
         }
+        if (cancelled || !atDestination()) return;
+        await Promise.race([document.fonts.ready, wait(220)]);
+        await nextFrame();
+        const stageDeadline = performance.now() + STAGE_TIMEOUT_MS;
+        while (!cancelled && stageLoading() && performance.now() < stageDeadline) {
+          await nextFrame();
+        }
+        if (cancelled || !atDestination()) return;
+        const after = await snapshotViewport(cols, rows, cell, textureScale, canvas);
+        if (cancelled || !atDestination()) return;
+        build = buildLayer(box, after, orderDelays(after, cell, start, BUILD_SPAN, true), "BUILD", shared);
+        layers.push(build);
+        build.mesh.visible = false;
+        scene.add(build.mesh);
+        renderer.compile(scene, camera);
+      } catch {
+        build = null;
+      } finally {
+        buildReady = true;
       }
-      leave.mesh.material.uniforms.uTime.value = elapsed;
-      if (build && buildAt >= 0) build.mesh.material.uniforms.uTime.value = elapsed - buildAt;
-      const leaveDone = elapsed >= LEAVE_SPAN + LEAVE_LIFE;
-      if (leaveDone) leave.mesh.visible = false;
-      if (doneAt < 0 && buildAt >= 0 && leaveDone && elapsed >= buildAt + buildEnd) doneAt = elapsed;
+    })();
 
-      renderer.render(scene, camera);
-      if (doneAt < 0) {
-        canvas.style.opacity = String(smooth(elapsed / FADE_IN));
-      } else {
-        const out = smooth((elapsed - doneAt - .05) / FADE_OUT);
-        canvas.style.opacity = String(1 - out);
-        if (out >= 1) {
+    // A cell is rebuilt only after its old cube has popped clear, so the two never share a spot.
+    const scheduleBuild = (layer: Layer, at: number) => {
+      const attribute = layer.mesh.geometry.getAttribute("aAnim") as THREE.InstancedBufferAttribute;
+      const anim = attribute.array as Float32Array;
+      let latest = 0;
+      for (let i = 0; i < leaveDelays.length; i++) {
+        const delay = Math.max(anim[i * 4], leaveDelays[i] + LEAVE_CLEAR - at);
+        anim[i * 4] = delay;
+        if (delay > latest) latest = delay;
+      }
+      attribute.needsUpdate = true;
+      return latest;
+    };
+
+    let elapsed = 0;
+    let buildAt = -1;
+    let buildEnd = 0;
+    let doneAt = -1;
+    let last = performance.now();
+    await new Promise<void>((resolve, reject) => {
+      const tick = (now: number) => {
+        if (cancelled || window.innerWidth !== vw || window.innerHeight !== vh || prefersReducedMotion(systemMotion) || renderer.getContext().isContextLost()) {
           resolve();
           return;
         }
-      }
-      requestAnimationFrame(tick);
-    };
-    last = performance.now();
-    requestAnimationFrame(tick);
-  });
+        elapsed += Math.min(MAX_STEP, Math.max(0, (now - last) / 1000));
+        last = now;
+        if (buildAt < 0 && buildReady && elapsed >= MIN_BUILD_START) {
+          buildAt = elapsed;
+          if (build) {
+            buildEnd = scheduleBuild(build, buildAt) + BUILD_LIFE;
+            build.mesh.visible = true;
+          }
+        }
+        leave.mesh.material.uniforms.uTime.value = elapsed;
+        if (build && buildAt >= 0) build.mesh.material.uniforms.uTime.value = elapsed - buildAt;
+        const leaveDone = elapsed >= LEAVE_SPAN + LEAVE_LIFE;
+        if (leaveDone) leave.mesh.visible = false;
+        if (doneAt < 0 && buildAt >= 0 && leaveDone && elapsed >= buildAt + buildEnd) doneAt = elapsed;
 
-  cleanup();
+        try {
+          renderer.render(scene, camera);
+        } catch (error) {
+          reject(error);
+          return;
+        }
+        if (doneAt < 0) {
+          canvas.style.opacity = String(smooth(elapsed / FADE_IN));
+        } else {
+          const out = smooth((elapsed - doneAt - .05) / FADE_OUT);
+          canvas.style.opacity = String(1 - out);
+          if (out >= 1) {
+            resolve();
+            return;
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+      last = performance.now();
+      requestAnimationFrame(tick);
+    });
+  } catch {
+    if (!cancelled && !navigated) navigate();
+  } finally {
+    cleanup();
+  }
 }

@@ -8,6 +8,7 @@ import { isLocale, tr8, type Locale } from "@/i18n/config";
 import { Avatar } from "@/components/Avatar";
 import { Podium } from "@/components/Podium";
 import { LeaderboardStage } from "@/components/LeaderboardStage";
+import type { StageEntry } from "@/components/LeaderboardStage3D";
 import { RewardImage } from "@/components/RewardImage";
 import { TROPHIES } from "@/lib/rewards";
 import { getEscapeText } from "@/i18n/escape";
@@ -15,6 +16,9 @@ import { getIdleText } from "@/i18n/idle";
 import { ROOMS } from "@/lib/escape/rewards";
 import { staticPageMetadata } from "@/lib/seo";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import { getCustomText } from "@/i18n/avatar-custom";
+import { getAvatar } from "@/lib/avatars";
+import "./leaderboard.css";
 
 export const revalidate = 0;
 
@@ -31,6 +35,18 @@ const mmss = (total: number) => `${Math.floor(total / 60)}:${String(total % 60).
 
 type Player = { id: string; name: string | null; points: number; avatar: string | null };
 type SchoolRow = { id: string; name: string; city: string; total: number; players: number; average: number };
+
+const RANKING_CHARACTERS = ["cat", "fox", "astronaut", "owl", "pirate", "dragon", "panda", "wizard", "penguin", "ninja", "robot"];
+
+function rankingPlayer<T extends Omit<Player, "points">>(player: T) {
+  const alias = rankingAlias(player.id);
+  const character = RANKING_CHARACTERS[parseInt(alias.slice(1), 16) % RANKING_CHARACTERS.length];
+  return {
+    ...player,
+    name: player.name?.trim() || alias,
+    avatar: player.avatar ? getAvatar(player.avatar).id : character,
+  };
+}
 
 function RankBadge({ position }: { position: number }) {
   const trophy = TROPHIES[position - 1];
@@ -119,8 +135,8 @@ export default async function LeaderboardPage({
         where: { points: { gt: 0 } },
         orderBy: [{ points: "desc" }, { createdAt: "asc" }],
         take: 20,
-        select: { id: true, name: true, points: true },
-      })).map(player => ({ ...player, name: player.name?.trim() || rankingAlias(player.id), avatar: null }));
+        select: { id: true, name: true, points: true, avatar: true },
+      })).map(rankingPlayer);
       if (me) {
         const ahead = await prisma.user.count({ where: { points: { gt: me.points } } });
         myRank = { rank: ahead + 1, points: me.points };
@@ -130,8 +146,8 @@ export default async function LeaderboardPage({
         where: { schoolId: mySchool.id, points: { gt: 0 } },
         orderBy: [{ points: "desc" }, { createdAt: "asc" }],
         take: 20,
-        select: { id: true, name: true, points: true },
-      })).map(player => ({ ...player, name: player.name?.trim() || rankingAlias(player.id), avatar: null }));
+        select: { id: true, name: true, points: true, avatar: true },
+      })).map(rankingPlayer);
     } else if (tab === "skoly") {
       const grouped = await prisma.user.groupBy({
         by: ["schoolId"],
@@ -174,7 +190,7 @@ export default async function LeaderboardPage({
       const [users, runs] = await Promise.all([
         prisma.user.findMany({
           where: { id: { in: ids } },
-          select: { id: true, name: true },
+          select: { id: true, name: true, avatar: true },
         }),
         prisma.escapeRun.findMany({
           where: { room: roomId, relaxed: false, userId: { in: ids } },
@@ -188,9 +204,7 @@ export default async function LeaderboardPage({
         const run = runs.find((r) => r.userId === b.userId && r.seconds === seconds);
         return [
           {
-            id: user.id,
-            name: user.name?.trim() || rankingAlias(user.id),
-            avatar: null,
+            ...rankingPlayer(user),
             school: null,
             seconds,
             stars: run?.stars ?? 1,
@@ -203,35 +217,27 @@ export default async function LeaderboardPage({
     failed = true;
   }
 
-
   const base = `/${locale}/zebricky`;
 
   const playerList = (
-    <>
-      <LeaderboardStage
-        entries={top.slice(0, 11).map((p) => ({ id: p.id, name: p.name || t.anonymous, avatar: p.avatar, value: String(p.points) }))}
-        highlightId={userId}
-        label={t.title}
-        fallback={<Podium players={top} anonymous={t.anonymous} highlightId={userId} />}
-      />
-      <ol className="flex flex-col gap-3">
-        {top.map((player, i) => (
-          <li
-            key={player.id}
-            className={`card flex items-center gap-4 px-4 py-3 ${
-              player.id === userId ? "outline outline-2 outline-offset-2 outline-[var(--brand-500)]" : ""
-            }`}
-          >
-            <RankBadge position={i + 1} />
-            <Avatar id={player.avatar} size={36} />
-            <span className="flex-1 truncate font-semibold">{player.name || t.anonymous}</span>
-            <span className="font-bold tabular-nums">{player.points}</span>
-          </li>
-        ))}
-      </ol>
-    </>
+    <ol className="flex flex-col gap-3">
+      {top.map((player, i) => (
+        <li
+          key={player.id}
+          className={`card flex items-center gap-4 px-4 py-3 ${
+            player.id === userId ? "outline outline-2 outline-offset-2 outline-[var(--brand-500)]" : ""
+          }`}
+        >
+          <RankBadge position={i + 1} />
+          <Avatar id={player.avatar} size={36} />
+          <span className="flex-1 truncate font-semibold">{player.name || t.anonymous}</span>
+          <span className="font-bold tabular-nums">{player.points}</span>
+        </li>
+      ))}
+    </ol>
   );
 
+  let stageEntries: StageEntry[] = [];
   let content: React.ReactNode;
   if (tab === "hry") {
     content = (
@@ -254,17 +260,16 @@ export default async function LeaderboardPage({
   } else if ((tab === "skola" || (tab === "unikovky" && schoolScope)) && !userId) {
     content = <div className="card p-8 text-center login-prompt-text">{t.loginHint}</div>;
   } else if (tab === "unikovky" && !(schoolScope && !mySchool)) {
+    stageEntries = escapeRows.slice(0, 11).map((row) => ({
+      id: row.id,
+      name: row.name || t.anonymous,
+      avatar: row.avatar,
+      value: mmss(row.seconds),
+    }));
     content =
       escapeRows.length === 0 ? (
         <div className="card p-8 text-center text-[var(--muted)]">{t.noRuns}</div>
       ) : (
-        <>
-        <LeaderboardStage
-          entries={escapeRows.slice(0, 11).map((r) => ({ id: r.id, name: r.name || t.anonymous, avatar: r.avatar, value: mmss(r.seconds) }))}
-          highlightId={userId}
-          label={t.title}
-          fallback={null}
-        />
         <ol className="flex flex-col gap-3">
           {escapeRows.map((row, i) => (
             <li
@@ -288,7 +293,6 @@ export default async function LeaderboardPage({
             </li>
           ))}
         </ol>
-        </>
       );
   } else if ((tab === "skola" || tab === "unikovky") && !mySchool) {
     content = (
@@ -345,78 +349,97 @@ export default async function LeaderboardPage({
       </div>
     );
   } else {
+    stageEntries = top.slice(0, 11).map((player) => ({
+      id: player.id,
+      name: player.name || t.anonymous,
+      avatar: player.avatar,
+      value: String(player.points),
+    }));
     content = playerList;
   }
 
+  const hasStage = stageEntries.length > 0;
   return (
-    <div className="site-page-content mx-auto max-w-4xl">
+    <div className="leaderboard-page" data-no-reveal>
       <PageBackdrop variant="arcade" />
-      <header className="site-page-heading">
-        <h1>{t.title}</h1>
-        <p>
-          {tab === "skoly"
-            ? t.schoolsSubtitle
-            : tab === "skola" && mySchool
-              ? mySchool.name
-              : tab === "unikovky"
-                ? t.escapeSubtitle
-                : tab === "hry"
-                  ? t.idleSubtitle
-                  : t.subtitle}
-        </p>
-      </header>
+      <div className="leaderboard-hero" data-has-stage={hasStage ? "" : undefined}>
+        <div className="leaderboard-controls">
+          <header className="site-page-heading">
+            <h1>{t.title}</h1>
+            <p>
+              {tab === "skoly"
+                ? t.schoolsSubtitle
+                : tab === "skola" && mySchool
+                  ? mySchool.name
+                  : tab === "unikovky"
+                    ? t.escapeSubtitle
+                    : tab === "hry"
+                      ? t.idleSubtitle
+                      : t.subtitle}
+            </p>
+          </header>
 
-      <nav className="site-page-filters" aria-label={t.title}>
-        <RankingFilter href={base} current={tab === "hraci" ? "page" : undefined}>{t.tabPlayers}</RankingFilter>
-        <RankingFilter href={`${base}?tab=skola`} current={tab === "skola" ? "page" : undefined}>{t.tabMySchool}</RankingFilter>
-        <RankingFilter href={`${base}?tab=skoly`} current={tab === "skoly" ? "page" : undefined}>{t.tabSchools}</RankingFilter>
-        <RankingFilter href={`${base}?tab=unikovky`} current={tab === "unikovky" ? "page" : undefined}>{t.tabEscape}</RankingFilter>
-        <RankingFilter href={`${base}?tab=hry`} current={tab === "hry" ? "page" : undefined}>{t.tabIdle}</RankingFilter>
-      </nav>
-
-      {tab === "unikovky" && (
-        <div className="site-page-filters">
-          <nav aria-label={filterNames.room[locale]} className="flex min-w-0 flex-wrap gap-[.45rem]">
-            {escapeText.list.rooms.filter((r) => r.available).map((r) => (
-              <RankingFilter
-                key={r.id}
-                href={`${base}?tab=unikovky&room=${r.id}${schoolScope ? "&rozsah=skola" : ""}`}
-                current={roomId === r.id ? "true" : undefined}
-              >
-                {r.name}
-              </RankingFilter>
-            ))}
+          <nav className="site-page-filters" aria-label={t.title}>
+            <RankingFilter href={base} current={tab === "hraci" ? "page" : undefined}>{t.tabPlayers}</RankingFilter>
+            <RankingFilter href={`${base}?tab=skola`} current={tab === "skola" ? "page" : undefined}>{t.tabMySchool}</RankingFilter>
+            <RankingFilter href={`${base}?tab=skoly`} current={tab === "skoly" ? "page" : undefined}>{t.tabSchools}</RankingFilter>
+            <RankingFilter href={`${base}?tab=unikovky`} current={tab === "unikovky" ? "page" : undefined}>{t.tabEscape}</RankingFilter>
+            <RankingFilter href={`${base}?tab=hry`} current={tab === "hry" ? "page" : undefined}>{t.tabIdle}</RankingFilter>
           </nav>
-          <span aria-hidden className="mx-1 hidden w-0.5 self-stretch rounded bg-[var(--border-soft)] sm:block" />
-          <nav aria-label={filterNames.scope[locale]} className="flex min-w-0 basis-full flex-wrap gap-[.45rem] sm:basis-auto">
-            <RankingFilter href={`${base}?tab=unikovky&room=${roomId}`} current={!schoolScope ? "true" : undefined}>{t.scopeAll}</RankingFilter>
-            <RankingFilter href={`${base}?tab=unikovky&room=${roomId}&rozsah=skola`} current={schoolScope ? "true" : undefined}>{t.scopeSchool}</RankingFilter>
-          </nav>
-        </div>
-      )}
 
-      {tab === "skoly" && (
-        <nav className="site-page-filters" aria-label={filterNames.sort[locale]}>
-          <RankingFilter href={`${base}?tab=skoly`} current={!sortByAverage ? "true" : undefined}>{t.total}</RankingFilter>
-          <RankingFilter href={`${base}?tab=skoly&razeni=prumer`} current={sortByAverage ? "true" : undefined}>{t.average}</RankingFilter>
-        </nav>
-      )}
-
-      {tab === "hraci" &&
-        (!userId ? (
-          <p className="mb-6 login-prompt-text">{t.loginHint}</p>
-        ) : (
-          myRank && (
-            <div className="card mb-6 flex flex-wrap items-center justify-between gap-3 p-4">
-              <span className="text-sm font-semibold text-[var(--muted)]">{t.yourRank}</span>
-              <span className="text-lg font-bold">
-                #{myRank.rank} · {myRank.points} {t.points.toLowerCase()}
-              </span>
+          {tab === "unikovky" && (
+            <div className="site-page-filters">
+              <nav aria-label={filterNames.room[locale]} className="flex min-w-0 flex-wrap gap-[.45rem]">
+                {escapeText.list.rooms.filter((r) => r.available).map((r) => (
+                  <RankingFilter
+                    key={r.id}
+                    href={`${base}?tab=unikovky&room=${r.id}${schoolScope ? "&rozsah=skola" : ""}`}
+                    current={roomId === r.id ? "true" : undefined}
+                  >
+                    {r.name}
+                  </RankingFilter>
+                ))}
+              </nav>
+              <span aria-hidden className="mx-1 hidden w-0.5 self-stretch rounded bg-[var(--border-soft)] sm:block" />
+              <nav aria-label={filterNames.scope[locale]} className="flex min-w-0 basis-full flex-wrap gap-[.45rem] sm:basis-auto">
+                <RankingFilter href={`${base}?tab=unikovky&room=${roomId}`} current={!schoolScope ? "true" : undefined}>{t.scopeAll}</RankingFilter>
+                <RankingFilter href={`${base}?tab=unikovky&room=${roomId}&rozsah=skola`} current={schoolScope ? "true" : undefined}>{t.scopeSchool}</RankingFilter>
+              </nav>
             </div>
-          )
-        ))}
+          )}
 
-      {content}
+          {tab === "skoly" && (
+            <nav className="site-page-filters" aria-label={filterNames.sort[locale]}>
+              <RankingFilter href={`${base}?tab=skoly`} current={!sortByAverage ? "true" : undefined}>{t.total}</RankingFilter>
+              <RankingFilter href={`${base}?tab=skoly&razeni=prumer`} current={sortByAverage ? "true" : undefined}>{t.average}</RankingFilter>
+            </nav>
+          )}
+
+          {tab === "hraci" &&
+            (!userId ? (
+              <p className="mb-6 login-prompt-text">{t.loginHint}</p>
+            ) : (
+              myRank && (
+                <div className="card mb-6 flex flex-wrap items-center justify-between gap-3 p-4">
+                  <span className="text-sm font-semibold text-[var(--muted)]">{t.yourRank}</span>
+                  <span className="text-lg font-bold">
+                    #{myRank.rank} · {myRank.points} {t.points.toLowerCase()}
+                  </span>
+                </div>
+              )
+            ))}
+        </div>
+        {hasStage && (
+          <LeaderboardStage
+            entries={stageEntries}
+            highlightId={userId}
+            label={t.title}
+            transformLabel={getCustomText(locale).transform}
+            fallback={<Podium players={stageEntries} anonymous={t.anonymous} highlightId={userId} />}
+          />
+        )}
+      </div>
+      <div className="leaderboard-results">{content}</div>
     </div>
   );
 }

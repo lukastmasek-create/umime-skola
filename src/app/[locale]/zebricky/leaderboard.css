@@ -1,0 +1,66 @@
+.leaderboard-page {
+  min-block-size: calc(100svh - 3.5rem);
+  --leaderboard-gutter: clamp(.875rem, 3vw, 2rem);
+}
+
+.leaderboard-hero {
+  display: flex;
+  flex-direction: column;
+}
+
+.leaderboard-hero[data-has-stage] {
+  min-block-size: calc(100svh - 3.5rem);
+}
+
+.leaderboard-controls {
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--leaderboard-gutter) 0;
+}
+
+.leaderboard-results {
+  padding: 1.5rem var(--leaderboard-gutter) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.leaderboard-stage {
+  position: relative;
+  flex: 1 0 max(20rem, 50svh);
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #6a4fd6 0%, #3a2b7d 55%, #221a52 100%);
+}
+
+.leaderboard-character {
+  position: absolute;
+  translate: -50% -50%;
+  background: transparent;
+  border: 0;
+  border-radius: .5rem;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.leaderboard-character:focus-visible {
+  outline: 3px solid #ffc933;
+  outline-offset: 3px;
+}
+
+/* The route uses the voxel transition in place of its decorative and reveal animations. */
+.leaderboard-page .pbd-view {
+  position: relative;
+  top: auto;
+}
+
+:root .leaderboard-page .site-page-heading::before,
+.leaderboard-page .pbd * {
+  animation: none !important;
+}
+
+:root .leaderboard-page .site-page-filters a,
+:root .leaderboard-page .site-page-filters a:is(:hover, :active) {
+  transition: none;
+  translate: none;
+}
+
+:root:has(.leaderboard-page)::view-transition-group(root),
+:root:has(.leaderboard-page)::view-transition-old(root),
+:root:has(.leaderboard-page)::view-transition-new(root) {
+  animation: none;
+}
