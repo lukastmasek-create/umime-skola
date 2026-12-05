@@ -86,7 +86,8 @@
           3,
           1
         ]
-      }
+      },
+      "res": 2
     },
     "pac": {
       "file": "pac.webp",
@@ -108,7 +109,8 @@
           2,
           0
         ]
-      }
+      },
+      "res": 2
     },
     "tecky": {
       "file": "tecky.webp",

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, toStatements, type Statement } from "@/lib/classic-games";
@@ -182,21 +183,15 @@ export function Sorting({
           </div>
           <p className="text-xs text-[var(--faint)]">{t.sort.hint}</p>
           {last && (
-            <div
-              className="w-full max-w-md rounded-xl p-3 text-sm"
-              style={{ background: last.ok ? "rgba(126,224,176,0.3)" : "rgba(255,93,115,0.15)" }}
-              aria-live="polite"
-            >
-              {last.ok ? (
-                <p className="font-semibold">✓ {t.sort.wasRight}</p>
-              ) : (
-                <>
-                  <p className="font-semibold">
-                    ✗ {t.sort.wasWrong} {t.sort.correctIs}: {last.item.correct}
-                  </p>
-                  <p className="text-xs text-[var(--muted)]">{last.item.explanation}</p>
-                </>
-              )}
+            <div className="w-full max-w-md">
+              <AnswerFeedback
+                key={`${last.item.id ?? last.item.correct}-${last.ok}`}
+                kind={last.ok ? "correct" : "wrong"}
+                answer={last.item.correct}
+                explanation={last.item.explanation}
+                seed={last.item.id ?? last.item.correct}
+                compact
+              />
             </div>
           )}
         </div>

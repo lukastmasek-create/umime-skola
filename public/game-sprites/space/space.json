@@ -20,7 +20,8 @@
           2,
           0
         ]
-      }
+      },
+      "res": 2
     },
     "bossove": {
       "file": "bossove.webp",
@@ -62,7 +63,8 @@
           7,
           0
         ]
-      }
+      },
+      "res": 2
     },
     "lod": {
       "file": "lod.webp",
@@ -100,7 +102,8 @@
           6,
           0
         ]
-      }
+      },
+      "res": 2
     },
     "mimozemstane": {
       "file": "mimozemstane.webp",
@@ -238,7 +241,8 @@
           7,
           3
         ]
-      }
+      },
+      "res": 2
     },
     "pozadi_hvezdy_1": {
       "file": "pozadi_hvezdy_1.webp",

@@ -1,5 +1,5 @@
 import type { EngineCallbacks, EngineConfig } from "./space-engine";
-import { drawFloatTexts, sfx, stepFloatTexts, type FloatText } from "./game-fx";
+import { CONFETTI_COLORS, drawFloatTexts, drawVoxelCube, sfx, stepFloatTexts, type FloatText } from "./game-fx";
 import { observeGameCanvas } from "./game-canvas";
 
 export const W = 640;
@@ -19,7 +19,7 @@ export const OPPOSITE: Record<Dir, Dir> = { left: "right", right: "left", up: "d
 
 export const ANSWER_COLORS = ["#7c6cff", "#ff5d73", "#ffb020", "#22c55e"];
 
-export type Particle = { x: number; y: number; vx: number; vy: number; life: number; color: string; size: number };
+export type Particle = { x: number; y: number; vx: number; vy: number; life: number; color: string; size: number; max?: number; drag?: number };
 
 const KEY_MAP: Record<string, HeldKey> = {
   ArrowLeft: "left",
@@ -245,13 +245,14 @@ export abstract class ArcadeEngine {
     this.over = true;
     sfx("correct");
     this.flashColor = "#7ee0b0";
-    this.flashA = 0.35;
+    this.flashA = 0.28;
+    this.celebrate();
     this.cb.onHit(index, true);
   }
 
   protected wrong(index: number) {
     sfx("wrong");
-    this.shake = 0.3;
+    this.shake = 0.22;
     this.flashColor = "#ff5d73";
     this.flashA = 0.3;
     this.cb.onHit(index, false);
@@ -275,8 +276,27 @@ export abstract class ArcadeEngine {
   protected burst(x: number, y: number, color: string, n = 18) {
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
-      const sp = 50 + Math.random() * 150;
-      this.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.7, color, size: 3 + Math.random() * 2 });
+      const sp = 50 + Math.random() * 160;
+      const life = 0.6 + Math.random() * 0.35;
+      this.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life, max: life, color, size: 3.5 + Math.random() * 3 });
+    }
+  }
+
+  // Správná odpověď: z horního okraje se snese déšť barevných voxelových konfet.
+  protected celebrate(n = 34) {
+    for (let i = 0; i < n; i++) {
+      const life = 1.1 + Math.random() * 0.6;
+      this.particles.push({
+        x: Math.random() * W,
+        y: -10 - Math.random() * 60,
+        vx: (Math.random() - 0.5) * 60,
+        vy: 40 + Math.random() * 80,
+        life,
+        max: life,
+        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+        size: 4 + Math.random() * 3,
+        drag: 1,
+      });
     }
   }
 
@@ -294,19 +314,24 @@ export abstract class ArcadeEngine {
         }
         if (this.timeLeft <= 0) this.timeout();
       }
-      this.shake = Math.max(0, this.shake - dt);
-      this.flashA = Math.max(0, this.flashA - dt * 1.4);
-      this.banner = Math.max(0, this.banner - dt);
-      this.particles = this.particles.filter((p) => {
-        p.life -= dt;
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.vy += 160 * dt;
-        return p.life > 0;
-      });
-      this.texts = stepFloatTexts(this.texts, dt);
-      if (!this.over) this.update(dt);
     }
+    // Efekty doběhnou i po zastavení hry (konfety po správné odpovědi nezamrznou ve vzduchu).
+    this.shake = Math.max(0, this.shake - dt);
+    this.flashA = Math.max(0, this.flashA - dt * 1.4);
+    this.banner = Math.max(0, this.banner - dt);
+    this.particles = this.particles.filter((p) => {
+      p.life -= dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.drag) {
+        p.vx += Math.sin(p.life * 7 + p.size) * 30 * dt;
+        p.vy = Math.min(p.vy + 60 * dt, 140);
+      } else p.vy += 260 * dt;
+      return p.life > 0;
+    });
+    if (this.particles.length > 260) this.particles.splice(0, this.particles.length - 260);
+    this.texts = stepFloatTexts(this.texts, dt);
+    if (this.running && !this.over) this.update(dt);
     this.render();
     this.raf = requestAnimationFrame(this.tick);
   };
@@ -320,9 +345,9 @@ export abstract class ArcadeEngine {
     if (this.shake > 0) ctx.translate((Math.random() - 0.5) * 8 * this.shake * 3, (Math.random() - 0.5) * 8 * this.shake * 3);
     this.draw(ctx);
     for (const p of this.particles) {
-      ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 2));
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 2.5));
+      const k = p.max ? 0.55 + 0.45 * Math.min(1, p.life / p.max) : 1;
+      drawVoxelCube(ctx, p.x, p.y, p.size * k, p.color);
     }
     ctx.globalAlpha = 1;
     drawFloatTexts(ctx, this.texts);

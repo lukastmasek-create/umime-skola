@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -2039,8 +2040,16 @@ export function RunnerGame({
                 })}
               </div>
               {revealed ? (
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm text-[#4f4a66]">{bossQ.explanation}</p>
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="afb-light min-w-0 flex-1">
+                    <AnswerFeedback
+                      kind={revealed.ok ? "correct" : "wrong"}
+                      answer={bossQ.options[bossQ.correctIndex]}
+                      explanation={bossQ.explanation}
+                      seed={bossQ.prompt}
+                      showWhyOnCorrect
+                    />
+                  </div>
                   <button
                     type="button"
                     onClick={() => api.current?.next()}

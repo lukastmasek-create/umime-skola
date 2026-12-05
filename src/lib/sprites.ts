@@ -2,7 +2,8 @@
 // skupina = jeden list .webp, snímky jsou v mřížce a velikost buňky je 2× větší než ve hře.
 // Když se list nenačte (nebo ještě nenačetl), draw() vrátí false a hra nakreslí původní tvar kódem.
 
-type Group = { file: string; cell: [number, number]; cols: number; frames: Record<string, [number, number]> };
+// `res`: list je navíc res× ostřejší (buňka v obrázku má cell × res pixelů, ve hře se kreslí stejně velká).
+type Group = { file: string; cell: [number, number]; cols: number; frames: Record<string, [number, number]>; res?: number };
 type Meta = { groups: Record<string, Group> };
 
 export class Sprites {
@@ -45,6 +46,7 @@ export class Sprites {
     const img = g && this.images.get(g.file);
     if (!g || !pos || !img) return false;
     const [cw, ch] = g.cell;
+    const r = g.res ?? 1;
     const dw = w ?? cw / 2;
     const dh = h ?? ch / 2;
     ctx.save();
@@ -52,7 +54,7 @@ export class Sprites {
     ctx.translate(cx, opts.anchorBottom ? cy - dh / 2 : cy);
     if (opts.rot) ctx.rotate(opts.rot);
     if (opts.flip) ctx.scale(-1, 1);
-    ctx.drawImage(img, pos[0] * cw, pos[1] * ch, cw, ch, -dw / 2, -dh / 2, dw, dh);
+    ctx.drawImage(img, pos[0] * cw * r, pos[1] * ch * r, cw * r, ch * r, -dw / 2, -dh / 2, dw, dh);
     ctx.restore();
     return true;
   }

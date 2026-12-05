@@ -26,7 +26,8 @@
           0,
           0
         ]
-      }
+      },
+      "res": 2
     },
     "krtek": {
       "file": "krtek.webp",
@@ -68,7 +69,8 @@
           3,
           1
         ]
-      }
+      },
+      "res": 2
     },
     "hlina": {
       "file": "hlina.webp",

@@ -212,3 +212,52 @@ export function drawFloatTexts(ctx: CanvasRenderingContext2D, list: FloatText[])
   }
   ctx.restore();
 }
+
+// Voxelové částice: malá kostička se světlým vrškem a tmavším bokem, ať výbuchy sedí ke 3D modelům.
+const SHADES = new Map<string, [string, string]>();
+
+function shadeHex(hex: string, k: number): string {
+  let h = hex.slice(1);
+  if (h.length === 3) h = h.replace(/./g, (c) => c + c);
+  const n = parseInt(h, 16);
+  const f = (v: number) => Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k))));
+  return `rgb(${f((n >> 16) & 255)},${f((n >> 8) & 255)},${f(n & 255)})`;
+}
+
+function shades(color: string): [string, string] {
+  let s = SHADES.get(color);
+  if (!s) {
+    s = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(color) ? [shadeHex(color, 0.45), shadeHex(color, -0.38)] : [color, color];
+    SHADES.set(color, s);
+  }
+  return s;
+}
+
+export function drawVoxelCube(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, color: string) {
+  const s = Math.max(1.5, size);
+  const d = s * 0.42;
+  const [light, dark] = shades(color);
+  const l = x - s / 2;
+  const t = y - s / 2 + d / 2;
+  ctx.fillStyle = color;
+  ctx.fillRect(l, t, s, s);
+  ctx.fillStyle = light;
+  ctx.beginPath();
+  ctx.moveTo(l, t);
+  ctx.lineTo(l + d, t - d);
+  ctx.lineTo(l + s + d, t - d);
+  ctx.lineTo(l + s, t);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = dark;
+  ctx.beginPath();
+  ctx.moveTo(l + s, t);
+  ctx.lineTo(l + s + d, t - d);
+  ctx.lineTo(l + s + d, t + s - d);
+  ctx.lineTo(l + s, t + s);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// Barevné konfety po správné odpovědi (paleta herních stránek).
+export const CONFETTI_COLORS = ["#ffc933", "#7ee0b0", "#8fd0ff", "#ff8a6b", "#a98bff"];

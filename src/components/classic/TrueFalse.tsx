@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
@@ -191,10 +192,14 @@ export function TrueFalse({
               </p>
               <p className="text-xs font-bold uppercase tracking-wide text-[var(--faint)]">{t.tf.claim}</p>
               <p className="rounded-2xl bg-[var(--surface)] px-5 py-2 text-2xl font-extrabold">{s.shown}</p>
-              {feedback && !feedback.ok && (
-                <p className="text-sm font-semibold">
-                  {feedback.s.truth ? t.tf.wasTrue : `${t.tf.wasLie} · ✓ ${feedback.s.correct}`} · −{PENALTY} s
-                </p>
+              {feedback && (
+                <AnswerFeedback
+                  kind={feedback.ok ? "correct" : "wrong"}
+                  answer={feedback.ok ? undefined : feedback.s.truth ? t.tf.wasTrue : `${t.tf.wasLie} · ✓ ${feedback.s.correct}`}
+                  seed={feedback.s.id ?? feedback.s.shown}
+                  note={feedback.ok ? undefined : `−${PENALTY} s`}
+                  compact
+                />
               )}
             </div>
           )}

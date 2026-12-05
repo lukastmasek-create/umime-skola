@@ -24,7 +24,8 @@
           3,
           0
         ]
-      }
+      },
+      "res": 2
     },
     "micek": {
       "file": "micek.webp",
@@ -38,7 +39,8 @@
           0,
           0
         ]
-      }
+      },
+      "res": 2
     },
     "odpovedi": {
       "file": "odpovedi.webp",
@@ -64,7 +66,8 @@
           3,
           0
         ]
-      }
+      },
+      "res": 2
     },
     "palka": {
       "file": "palka.webp",
@@ -78,7 +81,8 @@
           0,
           0
         ]
-      }
+      },
+      "res": 2
     }
   }
 }

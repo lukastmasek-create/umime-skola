@@ -13,6 +13,8 @@ The December 4 art direction uses small, hard-edged cubes with matte faces, step
 - Updated all five endless game card scenes and route backgrounds. City has regenerated day, night, rotation, transport and terrain sprites from its map renderer. Space Base has new modules, all corridor connections, ships and destination art.
 - Rebuilt the reward sprites, display cabinet, shop wheel, live leaderboard podium and pet toys. The wheel sectors follow `WHEEL_PRIZES`, and the cabinet keeps the existing shelf positions.
 
+- Arcade pass 2 (2026-12-05): `tools/arena/arcade-models.mjs` samples a denser grid (largest extent / 60 instead of / 42). `tools/arena/build-arcade-art.mjs` renders sprite cells at 2× (`res: 2` in each regenerated group of `<game>.json`; `Sprites.draw` reads it, so in-game sizes are unchanged), with stronger top light and darker sides, plus a thin ink outline (`#1b1830`) around each silhouette. Cells that are not generated from models are upscaled from the previous sheet. GLBs are re-packed with `--compress-only`.
+
 ## Motion
 
 Live avatars scatter and regroup as colored cubes when the player switches or customizes them. Pets assemble on entry and change scale through the same transition when they grow. The motion samples the actual mesh surfaces and paints at most 720 cubes in one Three.js draw call. It hands back to the existing model, material and animation system at the end of the effect.

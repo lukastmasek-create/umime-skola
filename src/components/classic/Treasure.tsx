@@ -138,7 +138,7 @@ export function Treasure({
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
           <div className="card flex flex-col gap-4 p-5">
             {phase === "question" && q ? (
-              <QuestionCard q={q} picked={picked} onPick={answer} />
+              <QuestionCard q={q} picked={picked} onPick={answer} compactFeedback />
             ) : (
               <p className="text-lg font-bold">⛏️ {t.quiz.pickTile}</p>
             )}

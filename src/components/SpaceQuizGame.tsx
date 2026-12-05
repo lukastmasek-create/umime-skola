@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ANSWER_LETTERS, GameAnswerList } from "@/components/arena/GameAnswerList";
@@ -888,25 +889,14 @@ export function SpaceQuizGame({
       tabIndex={isGalaxy ? -1 : undefined}
     >
       {isGalaxy && <h2 className="refresh-game-prompt font-bold">{question.prompt}</h2>}
-      <p
-        className={`pill self-start px-3 py-1.5 text-sm font-semibold ${
-          resolved.kind === "correct"
-            ? "bg-[color-mix(in_srgb,var(--accent-green)_20%,var(--surface))] text-[var(--foreground)]"
-            : "bg-[color-mix(in_srgb,var(--danger)_18%,var(--surface))] text-[var(--foreground)]"
-        }`}
-      >
-        {resolved.kind === "correct"
-          ? `${t.correct} +${resolved.pts}`
-          : resolved.kind === "missed"
-            ? t.missed
-            : t.wrong}
-      </p>
-      <div className="rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
-        <p className="mb-1 font-semibold">
-          💡 {t.whyCorrect}: <span className="text-[#ffc933]">{question.options[question.correctIndex]}</span>
-        </p>
-        <p className="text-[var(--muted)]">{question.explanation}</p>
-      </div>
+      <AnswerFeedback
+        kind={resolved.kind}
+        answer={question.options[question.correctIndex]}
+        explanation={question.explanation}
+        points={resolved.kind === "correct" ? resolved.pts : undefined}
+        seed={question.id ?? question.prompt}
+        showWhyOnCorrect
+      />
       {autoContinuing && (
         <div
           className="h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]"

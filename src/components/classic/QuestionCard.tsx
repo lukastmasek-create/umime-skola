@@ -2,10 +2,14 @@
 
 import type { Ref } from "react";
 import type { Shuffled } from "@/lib/classic-games";
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 
 const LETTERS = ["A", "B", "C", "D"];
+// Každé písmeno má svou barvu (zlatá, nebeská, korálová, mátová), ať se odpovědi dají snadno rozlišit.
+const TONES = ["#ffc933", "#8fd0ff", "#ff8a6b", "#7ee0b0"];
 
-// Otázka se čtyřmi možnostmi. Po výběru (`picked`) se správná odpověď zvýrazní zeleně a špatná červeně.
+// Otázka se čtyřmi možnostmi. Po výběru (`picked`) se správná odpověď zvýrazní zeleně a špatná červeně
+// a pod otázkou se ukáže přátelská reakce (pochvala, nebo správná odpověď s vysvětlením).
 export function QuestionCard({
   q,
   picked,
@@ -14,6 +18,9 @@ export function QuestionCard({
   disabled = false,
   votes,
   promptRef,
+  feedback = true,
+  feedbackNote,
+  compactFeedback = false,
 }: {
   q: Shuffled;
   picked: number | null;
@@ -22,8 +29,13 @@ export function QuestionCard({
   disabled?: boolean;
   votes?: number[];
   promptRef?: Ref<HTMLHeadingElement>;
+  feedback?: boolean;
+  feedbackNote?: string;
+  compactFeedback?: boolean;
 }) {
   const promptClass = "refresh-game-prompt text-lg font-bold wrap-anywhere sm:text-xl";
+  const revealed = picked !== null;
+  const answeredRight = revealed && picked === q.correct;
   return (
     <div className="flex flex-col gap-2">
       {promptRef ? (
@@ -38,27 +50,22 @@ export function QuestionCard({
       <div className="grid gap-2 sm:grid-cols-2">
         {q.options.map((opt, i) => {
           const gone = hidden.includes(i);
-          const revealed = picked !== null;
-          const style: React.CSSProperties = revealed
-            ? i === q.correct
-              ? { borderColor: "#2ea36b", background: "rgba(126,224,176,0.35)" }
-              : i === picked
-                ? { borderColor: "#ff5d73", background: "rgba(255,93,115,0.18)" }
-                : { opacity: 0.55 }
-            : {};
+          const state = !revealed ? "" : i === q.correct ? "qc-right" : i === picked ? "qc-wrong" : "qc-dim";
           return (
             <button
               key={i}
               type="button"
               disabled={disabled || revealed || gone}
               onClick={() => onPick(i)}
-              className={`card relative flex min-h-12 min-w-0 items-center gap-3 overflow-hidden px-3 py-2 text-left text-base font-semibold leading-snug transition hover:-translate-y-0.5 ${gone ? "invisible" : ""}`}
-              style={style}
+              className={`qc-option card relative flex min-h-12 min-w-0 items-center gap-3 overflow-hidden px-3 py-2 text-left text-base font-semibold leading-snug transition hover:-translate-y-0.5 ${state} ${gone ? "invisible" : ""}`}
+              style={{ "--qc-c": TONES[i % TONES.length] } as React.CSSProperties}
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] text-xs font-extrabold">
+              <span className="qc-letter flex h-7 w-7 shrink-0 items-center justify-center text-sm font-extrabold">
                 {LETTERS[i]}
               </span>
               <span className="relative z-10 min-w-0 wrap-anywhere">{opt}</span>
+              {state === "qc-right" && <span className="qc-mark relative z-10" aria-hidden>✓</span>}
+              {state === "qc-wrong" && <span className="qc-mark relative z-10" aria-hidden>✗</span>}
               {votes && !revealed && (
                 <span
                   aria-hidden
@@ -71,6 +78,16 @@ export function QuestionCard({
           );
         })}
       </div>
+      {feedback && revealed && q.correct >= 0 && (
+        <AnswerFeedback
+          kind={answeredRight ? "correct" : "wrong"}
+          answer={q.options[q.correct]}
+          explanation={q.explanation}
+          seed={q.id ?? q.prompt}
+          note={feedbackNote}
+          compact={compactFeedback}
+        />
+      )}
     </div>
   );
 }

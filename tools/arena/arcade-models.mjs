@@ -312,7 +312,7 @@ export function makeModel(game, name, frame = "") {
   const shape = shapeModel(game, name, frame);
   shape.updateMatrixWorld(true);
   const extent = new T.Box3().setFromObject(shape).getSize(new T.Vector3());
-  const spacing = Math.max(extent.x, extent.y, extent.z) / 42;
+  const spacing = Math.max(extent.x, extent.y, extent.z) / 60;
   const result = model(name);
   shape.traverse((part) => {
     if (!part.isMesh) return;

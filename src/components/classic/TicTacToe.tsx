@@ -177,7 +177,7 @@ export function TicTacToe({
         } else setCell(null);
         setPhase("bot");
       },
-      ok ? 700 : 2200,
+      ok ? 1000 : 3600,
     );
   }
 
@@ -260,13 +260,7 @@ export function TicTacToe({
           </p>
           {phase === "question" && q && (
             <div className="card p-5">
-              <QuestionCard q={q} picked={picked} onPick={answer} />
-              {note && (
-                <p className={`mt-3 text-sm font-semibold ${picked === q.correct ? "text-[#2ea36b]" : "text-[#ff5d73]"}`}>
-                  {note}
-                  {picked !== q.correct && q.explanation ? ` ${q.explanation}` : ""}
-                </p>
-              )}
+              <QuestionCard q={q} picked={picked} onPick={answer} feedbackNote={note || undefined} />
             </div>
           )}
         </div>

@@ -20,6 +20,17 @@ globalThis.FileReader ??= class {
 };
 
 const light = new Vector3(-.48, .65, .68).normalize();
+// Atlas cells are drawn at RES × the stored cell size; `res` in the metadata tells the game.
+const RES = 2;
+const INK = "#1b1830";
+
+// Cartoon ink outline around the sprite silhouette, so small voxel shapes read on any backdrop.
+async function outlined(svg, width, height) {
+  const sprite = await sharp(svg).png().toBuffer();
+  const mask = await sharp(sprite).extractChannel("alpha").blur(1.3 * RES / 2 + .3).threshold(18).toBuffer();
+  const ink = await sharp({ create: { width, height, channels: 3, background: INK } }).joinChannel(mask).png().toBuffer();
+  return sharp(ink).composite([{ input: sprite }]).png().toBuffer();
+}
 
 function renderSprite(object, width, height, bounds) {
   object.updateMatrixWorld(true);
@@ -48,7 +59,7 @@ function renderSprite(object, width, height, bounds) {
         minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x);
         minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
       }
-      const intensity = .48 + .62 * Math.max(0, surfaceNormal.normalize().dot(light));
+      const intensity = .42 + .72 * Math.max(0, surfaceNormal.normalize().dot(light));
       const fill = color.clone().multiplyScalar(intensity * (tint?.getX(index ? index.getX(i) : i) ?? 1));
       if (intensity > .87) fill.lerp(new Color("#fff0d9"), (intensity - .87) * .24);
       triangles.push({ vertices, depth: a.z + b.z + c.z, fill: `#${fill.getHexString()}` });
@@ -63,7 +74,7 @@ function renderSprite(object, width, height, bounds) {
   const y = (v) => (height * top / 100 + (maxY - v.y) * scaleY).toFixed(2);
   const polygons = triangles.sort((a, b) => a.depth - b.depth).map(({ vertices, fill }) => {
     const points = vertices.map((v) => `${x(v)},${y(v)}`).join(" ");
-    return `<polygon points="${points}" fill="${fill}" stroke="${fill}" stroke-width=".42" stroke-linejoin="round"/>`;
+    return `<polygon points="${points}" fill="${fill}" stroke="${fill}" stroke-width="${(.42 * RES).toFixed(2)}" stroke-linejoin="round"/>`;
   });
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${polygons.join("")}</svg>`);
 }
@@ -123,22 +134,30 @@ for (const game of (await readdir(modelsDir)).sort()) {
 for (const game of (await readdir(spritesDir)).sort()) {
   const metaPath = join(spritesDir, game, `${game}.json`);
   const { groups } = JSON.parse(await readFile(metaPath, "utf8"));
-  for (const [group, { file, cell: [width, height], cols, frames }] of Object.entries(groups)) {
+  const meta = JSON.parse(await readFile(metaPath, "utf8"));
+  for (const [group, entry] of Object.entries(groups)) {
+    const { file, cell: [width, height], cols, frames } = entry;
     const entries = Object.entries(frames).map(([frame, position]) => [spriteFor(game, group, frame), position]);
     if (entries.every(([sprite]) => sprite === null)) continue;
     const path = join(dirname(metaPath), file);
     const old = await readFile(path);
+    // A previous run may already have stored this sheet at a higher resolution.
+    const oldRes = entry.res ?? 1;
     const rows = 1 + Math.max(...entries.map(([, [, y]]) => y));
+    const w = width * RES, h = height * RES;
     const cells = await Promise.all(entries.map(async ([sprite, [col, row]]) => {
-      const left = col * width, top = row * height;
+      const left = col * w, top = row * h;
       const input = sprite
-        ? await sharp(renderSprite(makeModel(game, sprite[0], sprite[1]), width, height, sprite[2])).png().toBuffer()
-        : await sharp(old).extract({ left, top, width, height }).png().toBuffer();
+        ? await outlined(renderSprite(makeModel(game, sprite[0], sprite[1]), w, h, sprite[2]), w, h)
+        : await sharp(await sharp(old).extract({ left: col * width * oldRes, top: row * height * oldRes, width: width * oldRes, height: height * oldRes }).png().toBuffer())
+          .resize(w, h, { kernel: "lanczos3" }).png().toBuffer();
       return { input, left, top };
     }));
     const atlas = await sharp({
-      create: { width: cols * width, height: rows * height, channels: 4, background: "#00000000" },
+      create: { width: cols * w, height: rows * h, channels: 4, background: "#00000000" },
     }).composite(cells).webp({ lossless: entries.some(([sprite]) => !sprite), quality: 90, alphaQuality: 100 }).toBuffer();
     await writeFile(path, atlas);
+    meta.groups[group].res = RES;
   }
+  await writeFile(metaPath, `${JSON.stringify(meta, null, 2)}\n`);
 }

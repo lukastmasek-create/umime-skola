@@ -172,12 +172,7 @@ export function Blitz({
               style={{ width: `${pct}%`, background: pct < 25 ? "#ff5d73" : "var(--accent-500)" }}
             />
           </div>
-          {q && <QuestionCard q={q} picked={picked} onPick={pick} />}
-          {picked !== null && picked !== q?.correct && q && (
-            <p className="text-sm font-semibold text-[#ff5d73]">
-              {t.quiz.wrongAnswer} −{PENALTY} s · {t.quiz.correctWas}: {q.options[q.correct]}
-            </p>
-          )}
+          {q && <QuestionCard q={q} picked={picked} onPick={pick} compactFeedback feedbackNote={picked !== null && picked !== q.correct ? `−${PENALTY} s` : undefined} />}
         </div>
       )}
     </GameFrame>

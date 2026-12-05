@@ -1,4 +1,4 @@
-import { drawFloatTexts, sfx, stepFloatTexts, type FloatText } from "./game-fx";
+import { CONFETTI_COLORS, drawFloatTexts, drawVoxelCube, sfx, stepFloatTexts, type FloatText } from "./game-fx";
 import { observeGameCanvas } from "./game-canvas";
 import { Sprites } from "./sprites";
 
@@ -37,7 +37,7 @@ type Alien = {
 };
 type Bullet = { x: number; y: number };
 type Bolt = { x: number; y: number; vy: number };
-type Particle = { x: number; y: number; vx: number; vy: number; life: number; color: string };
+type Particle = { x: number; y: number; vx: number; vy: number; life: number; color: string; size?: number; fall?: boolean };
 type Ring = { x: number; y: number; r: number; life: number; color: string };
 type PickupKind = "shield" | "rapid" | "slow";
 type Pickup = { x: number; y: number; kind: PickupKind; t: number };
@@ -243,8 +243,25 @@ export class SpaceEngine {
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
       const sp = 40 + Math.random() * 160;
-      this.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.6 + Math.random() * 0.5, color });
+      this.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.6 + Math.random() * 0.5, color, size: 3 + Math.random() * 3 });
     }
+  }
+
+  // Správná odpověď: shora se snese déšť barevných voxelových konfet.
+  private celebrate(n = 34) {
+    for (let i = 0; i < n; i++) {
+      this.particles.push({
+        x: Math.random() * GAME_WIDTH,
+        y: -10 - Math.random() * 60,
+        vx: (Math.random() - 0.5) * 60,
+        vy: 50 + Math.random() * 80,
+        life: 1.2 + Math.random() * 0.6,
+        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+        size: 4 + Math.random() * 3,
+        fall: true,
+      });
+    }
+    if (this.particles.length > 300) this.particles.splice(0, this.particles.length - 300);
   }
 
   // Pohyb vetřelce v rámci vlny. Vzorec se mění podle pořadí otázky, ať se kolo neopakuje.
@@ -312,6 +329,7 @@ export class SpaceEngine {
       p.life -= dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
+      if (p.fall) p.vx += Math.sin(p.life * 7 + (p.size ?? 0)) * 30 * dt;
       return p.life > 0;
     });
 
@@ -444,6 +462,7 @@ export class SpaceEngine {
       if (a.correct) {
         this.setRunning(false);
         this.flash = { color: "#7ee0b0", a: 0.22 };
+        this.celebrate();
         sfx("correct");
       } else {
         this.flash = { color: "#ff3355", a: 0.25 };
@@ -887,9 +906,8 @@ export class SpaceEngine {
     }
 
     for (const p of this.particles) {
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x, p.y, 3, 3);
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
+      drawVoxelCube(ctx, p.x, p.y, (p.size ?? 3) * (0.55 + 0.45 * Math.min(1, p.life)), p.color);
     }
     ctx.globalAlpha = 1;
 

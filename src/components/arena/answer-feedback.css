@@ -1,0 +1,261 @@
+/* Přátelská reakce na odpověď (AnswerFeedback) a dlaždice odpovědí v QuestionCard.
+   Animují se jen transform a opacity; obě nastavení pohybu je vypínají. */
+
+.afb {
+  --afb-ok: var(--game-mint, #2ea36b);
+  --afb-miss: var(--game-coral, #ff8a6b);
+  --afb-tone: var(--afb-ok);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid color-mix(in srgb, var(--afb-tone) 70%, transparent);
+  border-inline-start-width: 6px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--afb-tone) 14%, var(--surface, #102940));
+  color: var(--foreground);
+  box-shadow: 0 4px var(--shadow-ink, rgba(7, 18, 38, 0.45));
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.afb-miss {
+  --afb-tone: var(--afb-miss);
+}
+
+.afb-compact {
+  gap: 0.25rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.afb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  margin: 0;
+  font-weight: 800;
+}
+
+.afb-title {
+  font-family: var(--font-heading, inherit);
+  font-size: 1.15rem;
+}
+
+.afb-compact .afb-title {
+  font-size: 1.05rem;
+}
+
+/* Odznak ve tvaru voxelové kostky: světlý vršek, tmavší boky. */
+.afb-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  flex: none;
+  border-radius: 4px;
+  background: var(--afb-tone);
+  color: #10213a;
+  font-size: 1.05rem;
+  font-weight: 900;
+  box-shadow:
+    inset 0 3px rgba(255, 255, 255, 0.45),
+    inset -3px 0 rgba(0, 0, 0, 0.18),
+    inset 0 -4px rgba(0, 0, 0, 0.28);
+}
+
+.afb-points,
+.afb-note {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--afb-tone) 28%, transparent);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.afb-answer {
+  margin: 0;
+}
+
+.afb-answer strong {
+  color: var(--game-gold, #9a6b00);
+}
+
+.afb-label {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.afb-why {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: var(--surface-muted, rgba(0, 0, 0, 0.06));
+}
+
+.afb-why p {
+  margin: 0;
+}
+
+.afb-why .afb-label {
+  margin-bottom: 0.2rem;
+}
+
+.afb-why-inline {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.afb-comfort {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.afb-confetti {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline-start: 1.6rem;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.afb-confetti i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--c);
+  box-shadow: inset 0 2px rgba(255, 255, 255, 0.5), inset -2px -2px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+}
+
+/* Dlaždice odpovědí (QuestionCard). */
+.qc-option {
+  --qc-tone: var(--qc-c, #8fd0ff);
+}
+
+.qc-letter {
+  background: var(--qc-tone) !important;
+  color: #10213a;
+  border-radius: 5px !important;
+  box-shadow:
+    inset 0 2px rgba(255, 255, 255, 0.45),
+    inset 0 -3px rgba(0, 0, 0, 0.25);
+}
+
+.qc-option.qc-right {
+  border-color: var(--game-mint, #2ea36b) !important;
+  background: color-mix(in srgb, var(--game-mint, #7ee0b0) 30%, var(--surface, #fff)) !important;
+}
+
+.qc-option.qc-wrong {
+  border-color: var(--game-coral, #ff5d73) !important;
+  background: color-mix(in srgb, var(--game-coral, #ff5d73) 20%, var(--surface, #fff)) !important;
+}
+
+.qc-option.qc-dim {
+  opacity: 0.5;
+}
+
+.qc-mark {
+  margin-inline-start: auto;
+  flex: none;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .afb {
+    animation: afb-in 320ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+  }
+
+  :root:not([data-motion="off"]) .afb-ok .afb-badge {
+    animation: afb-pop 520ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) 80ms both;
+  }
+
+  :root:not([data-motion="off"]) .afb-miss .afb-badge {
+    animation: afb-wobble 520ms ease-out 60ms both;
+  }
+
+  :root:not([data-motion="off"]) .afb-confetti i {
+    animation: afb-cube 900ms cubic-bezier(0.2, 0.7, 0.3, 1) calc(var(--i) * 25ms) both;
+  }
+
+  :root:not([data-motion="off"]) .afb-confetti i:nth-child(1) { --dx: -46px; --dy: -34px; --r: -200deg; }
+  :root:not([data-motion="off"]) .afb-confetti i:nth-child(2) { --dx: -18px; --dy: -52px; --r: 160deg; }
+  :root:not([data-motion="off"]) .afb-confetti i:nth-child(3) { --dx: 14px; --dy: -48px; --r: -140deg; }
+  :root:not([data-motion="off"]) .afb-confetti i:nth-child(4) { --dx: 44px; --dy: -30px; --r: 220deg; }
+  :root:not([data-motion="off"]) .afb-confetti i:nth-child(5) { --dx: 62px; --dy: -6px; --r: -120deg; }
+  :root:not([data-motion="off"]) .afb-confetti i:nth-child(6) { --dx: -60px; --dy: -8px; --r: 180deg; }
+  :root:not([data-motion="off"]) .afb-confetti i:nth-child(7) { --dx: 30px; --dy: 22px; --r: -90deg; }
+  :root:not([data-motion="off"]) .afb-confetti i:nth-child(8) { --dx: -30px; --dy: 24px; --r: 120deg; }
+
+  :root:not([data-motion="off"]) .qc-option.qc-right {
+    animation: qc-pop 420ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+  }
+
+  :root:not([data-motion="off"]) .qc-option.qc-wrong {
+    animation: qc-shake 380ms ease-out both;
+  }
+
+  :root:not([data-motion="off"]) .qc-option:not(:disabled):active {
+    transform: translateY(2px) scale(0.98);
+  }
+}
+
+@keyframes afb-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes afb-pop {
+  0% { transform: scale(0.3) rotate(-25deg); }
+  60% { transform: scale(1.25) rotate(6deg); }
+  100% { transform: none; }
+}
+
+@keyframes afb-wobble {
+  0%, 100% { transform: none; }
+  25% { transform: rotate(-12deg); }
+  55% { transform: rotate(9deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+@keyframes afb-cube {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); }
+}
+
+@keyframes qc-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes qc-shake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+
+@media (forced-colors: active) {
+  .afb-confetti { display: none; }
+}
+
+/* Světlý papírový panel (bossova otázka v běhu). */
+.afb-light {
+  --foreground: #16132b;
+  --muted: #4f4a66;
+  --surface: #fffdf6;
+  --surface-muted: #f3efe2;
+  --game-gold: #8a4f00;
+  --game-mint: #1f9a62;
+  --game-coral: #e0513a;
+  --shadow-ink: rgba(22, 19, 43, 0.18);
+}

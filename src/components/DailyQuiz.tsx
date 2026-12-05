@@ -7,6 +7,7 @@ import { dailyQuizNewDayLabel, dailyQuizRetryLabel, getDailyQuizText } from "@/i
 import { getSubjectText } from "@/i18n/subjects";
 import { SUBJECTS } from "@/lib/taxonomy";
 import { notifyAccountChanged } from "@/lib/account-events";
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { QuestionCard } from "@/components/classic/QuestionCard";
 import { formatTime } from "@/lib/classic-games";
 import { DAY_MS } from "@/lib/gamify";
@@ -471,18 +472,17 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         </div>
       )}
       <div className="card refresh-game-question p-4">
-        <QuestionCard q={shown} picked={fb && fb.choice >= 0 ? fb.choice : fb ? 99 : null} onPick={answer} disabled={busy} promptRef={stepHeading} />
+        <QuestionCard q={shown} picked={fb && fb.choice >= 0 ? fb.choice : fb ? 99 : null} onPick={answer} disabled={busy} promptRef={stepHeading} feedback={false} />
         {fb && (
           <div className="mt-3 flex flex-col gap-2">
-            <p className="font-bold">
-              {fb.correct ? `✅ ${t.correct}` : `❌ ${fb.timedOut ? t.timeUp : t.wrong}: ${t.correctWas}: ${q.options[fb.correctIndex]}`}
-              {(fb.gainedPoints > 0 || fb.gainedXp > 0) && (
-                <span className="ml-2 text-sm text-[var(--muted)]">
-                  {t.points.replace("{n}", String(fb.gainedPoints))} · {t.gained.replace("{n}", String(fb.gainedXp))}
-                </span>
-              )}
-            </p>
-            {fb.explanation && <p className="text-sm text-[var(--muted)]">{fb.explanation}</p>}
+            <AnswerFeedback
+              kind={fb.correct ? "correct" : fb.timedOut ? "timeUp" : "wrong"}
+              answer={q.options[fb.correctIndex]}
+              explanation={fb.explanation}
+              seed={q.id}
+              showWhyOnCorrect
+              note={fb.gainedPoints > 0 || fb.gainedXp > 0 ? `${t.points.replace("{n}", String(fb.gainedPoints))} · ${t.gained.replace("{n}", String(fb.gainedXp))}` : undefined}
+            />
             <button type="button" onClick={pending ? showResult : next} className="btn-bouncy btn-primary self-start px-5 py-2 text-sm font-bold">
               {pending ? t.finish : t.next}
             </button>

@@ -120,8 +120,8 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
         qi: s.qi + 1,
         streak: 0,
         reveal: { q: e.q, picked: i },
-        revealT: 1300,
-        freeze: 1300,
+        revealT: 2200,
+        freeze: 2200,
         results,
         missed,
       };
@@ -233,8 +233,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
           )}
           {g.phase === "play" && shown && (
             <div className="card p-4">
-              <QuestionCard q={shown} picked={g.reveal ? g.reveal.picked : null} onPick={pick} disabled={!!g.reveal} />
-              {g.reveal && g.reveal.picked !== g.reveal.q.correct && g.reveal.q.explanation && <p className="mt-2 text-sm text-[var(--muted)]">{g.reveal.q.explanation}</p>}
+              <QuestionCard q={shown} picked={g.reveal ? g.reveal.picked : null} onPick={pick} disabled={!!g.reveal} compactFeedback />
             </div>
           )}
           {g.phase === "play" && !shown && <p className="text-sm font-semibold text-[var(--muted)]">{d.waiting}</p>}
