@@ -2,16 +2,16 @@
 
 INSERT INTO "Course" ("id","title","slug","description","published","category","subject","section","grade","createdAt","updatedAt") VALUES
 ('c_cj-c-tenari-a-knihy','Čtenáři a knihy','cj-c-tenari-a-knihy','Práce s krátkým textem, hlavní myšlenka a informace v textu.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Čtenářská gramotnost',5,NOW(),NOW()),
-('c_lit-basne-a-rymy','Báseň a rým','lit-basne-a-rymy','Základní pojmy poezie, verš, sloka a rým.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Poezie',6,NOW(),NOW()),
-('c_nj-kazdodenni-komunikace','Němčina v každodenním životě','nj-kazdodenni-komunikace','Pozdravy, nakupování, čas a jednoduché věty v němčině.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Konverzace',6,NOW(),NOW()),
-('c_rj-cestovani','Ruština: cestování','rj-cestovani','Základní ruská slovíčka pro cestu, město a dopravu.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Slovní zásoba',7,NOW(),NOW()),
-('c_mat-procenta-v-praxi','Procenta v praxi','mat-procenta-v-praxi','Výpočty s procenty, slevami a zdražením.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Procenta',7,NOW(),NOW()),
-('c_zem-voda-na-zemi','Voda na Zemi','zem-voda-na-zemi','Oceány, řeky, jezera, koloběh vody a význam vody.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Hydrosféra',6,NOW(),NOW()),
-('c_prir-lidske-telo','Lidské tělo','prir-lidske-telo','Orgány, orgánové soustavy a péče o zdraví.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Člověk',8,NOW(),NOW()),
-('c_obc-financni-gramotnost','Finanční gramotnost','obc-financni-gramotnost','Rozpočet, příjmy, výdaje, spoření a bezpečné placení.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Hospodářství',8,NOW(),NOW()),
-('c_hudba-nastroje-a-zvuk','Nástroje a zvuk','hudba-nastroje-a-zvuk','Hudební nástroje, vlastnosti zvuku a základní hudební pojmy.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Hudební nauka',5,NOW(),NOW()),
-('c_fr-jidlo-a-rodina','Francouzština: jídlo a rodina','fr-jidlo-a-rodina','Základní slovní zásoba pro rodinu, jídlo a jednoduché věty.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Slovní zásoba',7,NOW(),NOW()),
-('c_es-mesto-a-smer','Španělština: město a směry','es-mesto-a-smer','Slovní zásoba pro orientaci ve městě a cestování.',true,'ZAKLADNI'::"Category",'CESTINA'::"Subject",'Konverzace',7,NOW(),NOW())
+('c_lit-basne-a-rymy','Báseň a rým','lit-basne-a-rymy','Základní pojmy poezie, verš, sloka a rým.',true,'ZAKLADNI'::"Category",'LITERATURA'::"Subject",'Poezie',6,NOW(),NOW()),
+('c_nj-kazdodenni-komunikace','Němčina v každodenním životě','nj-kazdodenni-komunikace','Pozdravy, nakupování, čas a jednoduché věty v němčině.',true,'ZAKLADNI'::"Category",'NEMCINA'::"Subject",'Konverzace',6,NOW(),NOW()),
+('c_rj-cestovani','Ruština: cestování','rj-cestovani','Základní ruská slovíčka pro cestu, město a dopravu.',true,'ZAKLADNI'::"Category",'RUSTINA'::"Subject",'Slovní zásoba',7,NOW(),NOW()),
+('c_mat-procenta-v-praxi','Procenta v praxi','mat-procenta-v-praxi','Výpočty s procenty, slevami a zdražením.',true,'ZAKLADNI'::"Category",'MATEMATIKA'::"Subject",'Procenta',7,NOW(),NOW()),
+('c_zem-voda-na-zemi','Voda na Zemi','zem-voda-na-zemi','Oceány, řeky, jezera, koloběh vody a význam vody.',true,'ZAKLADNI'::"Category",'ZEMEPIS'::"Subject",'Hydrosféra',6,NOW(),NOW()),
+('c_prir-lidske-telo','Lidské tělo','prir-lidske-telo','Orgány, orgánové soustavy a péče o zdraví.',true,'ZAKLADNI'::"Category",'PRIRODOPIS'::"Subject",'Člověk',8,NOW(),NOW()),
+('c_obc-financni-gramotnost','Finanční gramotnost','obc-financni-gramotnost','Rozpočet, příjmy, výdaje, spoření a bezpečné placení.',true,'ZAKLADNI'::"Category",'OBCANKA'::"Subject",'Hospodářství',8,NOW(),NOW()),
+('c_hudba-nastroje-a-zvuk','Nástroje a zvuk','hudba-nastroje-a-zvuk','Hudební nástroje, vlastnosti zvuku a základní hudební pojmy.',true,'ZAKLADNI'::"Category",'HUDEBKA'::"Subject",'Hudební nauka',5,NOW(),NOW()),
+('c_fr-jidlo-a-rodina','Francouzština: jídlo a rodina','fr-jidlo-a-rodina','Základní slovní zásoba pro rodinu, jídlo a jednoduché věty.',true,'ZAKLADNI'::"Category",'FRANCOUZSTINA'::"Subject",'Slovní zásoba',7,NOW(),NOW()),
+('c_es-mesto-a-smer','Španělština: město a směry','es-mesto-a-smer','Slovní zásoba pro orientaci ve městě a cestování.',true,'ZAKLADNI'::"Category",'SPANELSTINA'::"Subject",'Konverzace',7,NOW(),NOW())
 ON CONFLICT ("slug") DO NOTHING;
 
 INSERT INTO "Level" ("id","title","order","published","courseId","createdAt","updatedAt") VALUES

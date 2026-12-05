@@ -1,5 +1,5 @@
 // Další kurzy napříč předměty. Každý kurz má vlastní předmět a otázky.
-const course = (slug, title, desc, subject, section, grade, qs) => ({ slug, title, desc, section, grade, qs });
+const course = (slug, title, desc, subject, section, grade, qs) => ({ slug, title, desc, section, grade, subject, qs });
 const q = (difficulty, prompt, correct, wrong, explanation) => [difficulty, prompt, correct, wrong, explanation];
 
 module.exports = {
