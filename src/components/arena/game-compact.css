@@ -66,7 +66,7 @@
 }
 
 .galaxy-panel {
-  block-size: clamp(9rem, 27svh, 13rem);
+  block-size: clamp(10rem, 32svh, 16rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   touch-action: pan-y pinch-zoom;
@@ -80,7 +80,14 @@
 }
 
 .galaxy-panel .game-answer-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  line-height: var(--lh-body);
+}
+
+.galaxy-panel .game-answer-list > li {
+  padding: .375rem .5rem;
+  border-radius: 6px;
+  background: var(--surface-muted);
 }
 
 .galaxy-panel:has(> .fs-intro) {
@@ -122,6 +129,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .galaxy-countdown span {
+    animation: galaxy-countdown-tick 110ms steps(1, end);
+  }
+}
+
+@keyframes galaxy-countdown-tick {
+  from {
+    background: var(--game-gold);
+    color: var(--game-ink);
+    box-shadow: 0 1px var(--game-ink);
+  }
+}
+
 .fs-game[data-galaxy] .fs-pad > button {
   height: auto;
   min-height: 44px;
@@ -141,7 +162,7 @@
 
 @media (min-width: 760px) {
   .galaxy-layout:not([hidden]) {
-    --galaxy-width: min(64%, max(17rem, calc((100svh - 13rem) * 640 / 420)));
+    --galaxy-width: min(58%, max(17rem, calc((100svh - 13rem) * 640 / 420)));
     grid-template-columns: minmax(0, var(--galaxy-width)) minmax(0, 1fr);
     grid-template-rows: auto;
     max-inline-size: 76rem;
