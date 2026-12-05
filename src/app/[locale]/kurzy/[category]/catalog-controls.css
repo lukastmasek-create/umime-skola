@@ -67,9 +67,6 @@
 }
 
 .course-catalog #vyber-kurzu .course-paper {
-  --open-duration: 500ms;
-  --open-expand-ease: cubic-bezier(.22, .75, .22, 1);
-  --open-release-ease: cubic-bezier(.4, 0, .22, 1);
   --course-face: linear-gradient(155deg, color-mix(in srgb, var(--catalog-accent) 15%, var(--surface)), var(--surface) 60%);
   position: relative;
   z-index: 0;
@@ -165,7 +162,7 @@
 .course-catalog #vyber-kurzu .course-paper:is(:hover, :focus-visible) { border-color: var(--catalog-accent); }
 .course-paper:focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
 .course-paper:is(:hover, :focus-visible) .course-paper-open {
-  border-color: color-mix(in srgb, var(--catalog-accent-edge) 70%, var(--catalog-accent-glint));
+  background: linear-gradient(var(--catalog-accent-glint), var(--catalog-accent-hover));
 }
 
 /* Clip the face layers so the link can cast a stepped shadow and keep its focus outline. */
@@ -214,17 +211,6 @@
   pointer-events: none;
 }
 
-.course-paper[data-opening] .course-paper-open {
-  width: var(--open-start-width);
-  translate: var(--open-travel) 0;
-  padding-inline-start: .75rem;
-  padding-inline-end: var(--open-marker-space);
-  background: linear-gradient(105deg, var(--catalog-accent-glint), var(--catalog-accent));
-}
-.course-paper[data-opening] .course-paper-open-arrow {
-  inset-inline-start: calc(100% - var(--open-marker-size) - var(--open-marker-inset));
-}
-
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .course-catalog #vyber-kurzu .course-paper {
     transform: perspective(640px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -234,10 +220,27 @@
   :root:not([data-motion="off"]) .course-paper[data-tilting] { will-change: transform; }
   :root:not([data-motion="off"]) .course-paper:active { scale: .98; }
 
+  .course-paper-light::before, .course-paper-light::after {
+    content: "";
+    position: absolute;
+    opacity: 0;
+  }
+  .course-paper-light::before {
+    inset: 0;
+    background: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 35%), color-mix(in srgb, var(--catalog-accent) 24%, transparent), transparent 75%);
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+  .course-paper-light::after {
+    inset: -20% auto -20% 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent);
+  }
+  :root:not([data-motion="off"]) .course-paper:not([data-opening]):is(:focus-visible, [data-tilting]:hover) .course-paper-light::before { opacity: 1; }
+  :root:not([data-motion="off"]) .course-paper:not([data-opening]):is(:focus-visible, [data-tilting]:hover) .course-paper-light::after { animation: sc-sheen var(--dur-sheen) var(--ease-out); }
   :root:not([data-motion="off"]) .course-paper-icon { transition: transform var(--dur-base) var(--ease-spring); }
   :root:not([data-motion="off"]) .course-paper:is(:focus-visible, [data-tilting]:hover) .course-paper-icon { transform: translateY(-4px) scale(1.1) rotate(-5deg); }
 
-  :root:not([data-motion="off"]) .course-paper:not([data-opening]) .course-paper-effects {
+  :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-effects {
     --ripple-x: var(--card-cursor-x, 50%);
     --ripple-y: var(--card-cursor-y, 50%);
     display: block;
@@ -246,17 +249,6 @@
     z-index: -1;
     pointer-events: none;
     border-radius: inherit;
-  }
-  :root:not([data-motion="off"]) .course-paper:focus-visible:not([data-ripple]:hover) .course-paper-effects {
-    --ripple-x: 50%;
-    --ripple-y: 50%;
-  }
-  :root:not([data-motion="off"]) .course-paper:not([data-opening]):focus-visible .course-paper-effects,
-  :root:not([data-motion="off"]) .course-paper[data-ripple]:hover:not([data-opening]) .course-paper-effects {
-    --card-veil: course-card-veil 300ms var(--ease-out) both;
-    --card-outline: course-card-outline 430ms var(--ease-out) both;
-    --card-ripple: course-card-ripple 560ms var(--ease-out) both;
-    --card-ring: course-card-ring 470ms var(--ease-out) both;
   }
   .course-paper-effects::before,
   .course-paper-effects::after {
@@ -269,7 +261,7 @@
   .course-paper-effects::before {
     clip-path: var(--catalog-cut, none);
     background: color-mix(in srgb, var(--catalog-accent-glint) 5%, transparent);
-    animation: var(--card-veil, none);
+    animation: course-card-veil 300ms var(--ease-out) both;
   }
   .course-paper-effects::after {
     inset: -1px;
@@ -277,7 +269,7 @@
     border: 1px solid var(--catalog-accent-glint);
     box-shadow: inset 0 0 12px color-mix(in srgb, var(--catalog-accent) 30%, transparent);
     opacity: 0;
-    animation: var(--card-outline, none);
+    animation: course-card-outline 430ms var(--ease-out) both;
   }
   .course-paper-ripple {
     position: absolute;
@@ -304,38 +296,15 @@
       color-mix(in srgb, var(--catalog-accent-glint) 23%, transparent),
       color-mix(in srgb, var(--catalog-accent) 17%, transparent) 55%,
       color-mix(in srgb, var(--catalog-accent) 9%, transparent));
-    animation: var(--card-ripple, none);
+    animation: course-card-ripple 560ms var(--ease-out) both;
   }
   .course-paper-ripple::after {
     border: 1px solid color-mix(in srgb, var(--catalog-accent-glint) 72%, transparent);
     box-shadow: 0 0 10px color-mix(in srgb, var(--catalog-accent-glint) 48%, transparent);
-    animation: var(--card-ring, none);
+    animation: course-card-ring 470ms var(--ease-out) both;
   }
 
   :root:not([data-motion="off"]) .course-paper-open-arrow { transition: transform var(--dur-fast) var(--ease-out); }
-  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-open {
-    animation: course-open-slide var(--open-duration) both;
-  }
-  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-open-label {
-    animation: course-open-label var(--open-duration) var(--ease-out) both;
-  }
-  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-open-arrow {
-    animation: course-open-marker var(--open-duration) both;
-  }
-  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-light::before {
-    /* The rounded, feathered edges extend past the clip when the card is full. */
-    content: "";
-    position: absolute;
-    inset: 0 -8%;
-    border-radius: 7% / 50%;
-    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-    background: linear-gradient(110deg,
-      color-mix(in srgb, var(--catalog-accent-glint) 24%, transparent),
-      color-mix(in srgb, var(--catalog-accent) 37%, transparent) 55%,
-      color-mix(in srgb, var(--catalog-accent-glint) 32%, transparent));
-    transform-origin: left center;
-    animation: course-open-sweep var(--open-duration) both;
-  }
   :root:not([data-motion="off"]) .course-paper:not([data-opening]):focus-visible .course-paper-open-arrow { transform: translateX(2px); }
   @media (hover: hover) and (pointer: fine) {
     :root:not([data-motion="off"]) :is(.course-paper, .course-paper-open) { transform-style: preserve-3d; }
@@ -388,54 +357,4 @@
   from { opacity: 0; scale: 0; }
   18% { opacity: .85; }
   to { opacity: 0; scale: .89; }
-}
-
-@keyframes course-open-slide {
-  from, 8% {
-    width: var(--open-start-width);
-    translate: 0 0;
-    padding-inline: var(--open-marker-space) .75rem;
-  }
-  from { scale: 1; }
-  8% {
-    scale: 1 .93;
-    animation-timing-function: var(--open-expand-ease);
-  }
-  52% {
-    width: var(--open-peak-width);
-    translate: 0 0;
-    scale: 1 1.03;
-    padding-inline: .75rem var(--open-marker-space);
-    animation-timing-function: var(--open-release-ease);
-  }
-  to {
-    width: var(--open-start-width);
-    translate: var(--open-travel) 0;
-    scale: 1;
-    padding-inline: .75rem var(--open-marker-space);
-  }
-}
-
-@keyframes course-open-marker {
-  from, 8% { inset-inline-start: var(--open-marker-inset); }
-  8% { animation-timing-function: var(--open-expand-ease); }
-  30% { scale: .82; opacity: .48; }
-  52%, to { inset-inline-start: calc(100% - var(--open-marker-size) - var(--open-marker-inset)); }
-  from, 8%, 52%, to { scale: 1; opacity: 1; }
-}
-
-@keyframes course-open-label {
-  from, 8%, 52%, to { translate: 0 0; }
-  28% { translate: 0 2px; }
-}
-
-@keyframes course-open-sweep {
-  from, 8% { opacity: 0; transform: translateX(7%) scaleX(0); }
-  8% { animation-timing-function: var(--open-expand-ease); }
-  52% {
-    opacity: 1;
-    transform: translateX(0) scaleX(1);
-    animation-timing-function: var(--open-release-ease);
-  }
-  to { opacity: 0; transform: translateX(93%) scaleX(0); }
 }
