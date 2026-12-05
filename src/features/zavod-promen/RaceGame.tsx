@@ -282,6 +282,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
   useEffect(() => {
     const host = canvasHost.current;
     if (!host) return;
+    const loading = new AbortController();
     let alive = true;
     let engine: RaceEngine | null = null;
     (async () => {
@@ -289,9 +290,10 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
         const { createRaceEngine } = await import("./engine");
         if (!alive) return;
         engine = await createRaceEngine(
-          { container: host, track: run.track, deck: run.deck, racers: run.racers, tempo: TEMPO[run.settings.tempo], seed: run.seed },
+          { container: host, track: run.track, deck: run.deck, racers: run.racers, tempo: TEMPO[run.settings.tempo], seed: run.seed, signal: loading.signal },
           {
             onHud: (next) => {
+              if (!alive) return;
               if (phaseRef.current === "countdown" && next.phase === "race") setGo(true);
               phaseRef.current = next.phase;
               setHud(next);
@@ -326,6 +328,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
     })();
     return () => {
       alive = false;
+      loading.abort();
       engineRef.current = null;
       engine?.dispose();
     };

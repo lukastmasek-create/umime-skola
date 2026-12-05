@@ -1,14 +1,16 @@
-// 3D část Závodu proměn: trať z kostiček, závodníci z voxelových postaviček a jejich proměny
+// 3D část Závodu proměn: trať z kostiček, profiloví avataři a jejich proměny
 // (stejné tvary a stejný přechod jako v profilu: voxel-form + voxel-morph), brány s odpověďmi a kamera.
 // Načítá se jen přes dynamický import z RaceGame, takže three.js stahuje jen ten, kdo závodí.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { getAvatar } from "@/lib/avatars";
 import { prefersReducedMotion } from "@/lib/motion";
-import { getAvatarForms, type AvatarForm, type FormKind } from "@/lib/voxel-forms";
-import { compileVoxelForms, createVoxelFigure, createVoxelForm, prewarmVoxelFigure, type VoxelFormObject } from "@/components/voxel-form";
-import { disposeVoxelMorphPool, glowTexture, reserveVoxelMorphs, startVoxelMorph, type VoxelMorph, type VoxelPose } from "@/components/voxel-morph";
+import { contactShadow, damp, disposeObject } from "@/lib/three-viewer";
+import { getProfileAvatarForms, type FormKind } from "@/lib/voxel-forms";
+import { compileVoxelForms, createVoxelForm, morphStyleForForm, type VoxelFormObject } from "@/components/voxel-form";
+import { disposeVoxelMorphPool, glowTexture, prewarmVoxelMorph, reserveVoxelMorphs, startVoxelMorph, type VoxelMorph, type VoxelPose } from "@/components/voxel-morph";
 import type { Question } from "./questions";
+import { createRaceWalker, loadRaceAvatar, type RaceWalker } from "./race-avatar";
 import { FORM_TEXT, TERRAIN_TEXT, T } from "./text";
 import {
   BOOST_TIME, FORM_IDS, LANE_WIDTH, MORPH_PENALTY_TIME, SLOW_TIME, TERRAIN_FORM, WARN_DISTANCE,
@@ -32,6 +34,7 @@ export type EngineConfig = {
   racers: RacerConfig[];
   tempo: number;
   seed: number;
+  signal?: AbortSignal;
 };
 
 export type HudRacer = { id: string; name: string; avatar: string; player: boolean; progress: number; finished: boolean };
@@ -75,7 +78,9 @@ const FIGURE_HEIGHT = 2.1;
 const COUNTDOWN = 3;
 const AFTER_FINISH = 2.6;
 const HUD_INTERVAL = 0.1;
-const FORM_KIND: Record<Exclude<FormId, "walk">, FormKind> = { car: "car", boat: "ship", plane: "plane" };
+const VEHICLES = ["car", "boat", "plane"] as const;
+const FORM_KIND: Record<(typeof VEHICLES)[number], FormKind> = { car: "car", boat: "ship", plane: "plane" };
+const SHADOW_SIZE: Record<FormId, readonly [number, number]> = { walk: [.78, .68], car: [.95, 1.22], boat: [.8, 1.35], plane: [1.32, .94] };
 const PANEL_COLORS = ["#ff7b6b", "#ffd24d", "#5aa8ff"];
 
 const C = {
@@ -137,10 +142,14 @@ type Racer = {
   transforms: number;
   root: THREE.Group;
   pivot: THREE.Group;
-  shapes: Record<FormId, VoxelFormObject>;
-  /** Kostičky každého tvaru, sejmuté jednou při stavbě (proměna je pak nesnímá znovu). */
+  shapes: Record<FormId, VoxelFormObject> & { walk: RaceWalker };
+  /** Neutrální cílové pózy, připravené před startem závodu. */
   poses: Record<FormId, VoxelPose>;
   morph: VoxelMorph | null;
+  formTime: number;
+  stridePhase: number;
+  strideStrength: number;
+  shadow: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   tag: THREE.Sprite | null;
   ai: { pending: { form: FormId; at: number } | null; decided: number; lead: number } | null;
 };
@@ -179,10 +188,12 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 export async function createRaceEngine(config: EngineConfig, callbacks: EngineCallbacks): Promise<RaceEngine> {
   const { container, track, deck } = config;
   const rng: Rng = makeRng(config.seed ^ 0x5eed);
-  const reduceMotion = prefersReducedMotion();
+  const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionOff = () => prefersReducedMotion(systemMotion);
   const bodyFont = fontFamily("--font-body", "system-ui, sans-serif");
   const displayFont = fontFamily("--font-display", "system-ui, sans-serif");
   if (typeof document !== "undefined" && document.fonts?.ready) await document.fonts.ready;
+  config.signal?.throwIfAborted();
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
@@ -256,6 +267,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   const solid = keep(new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0 }));
   const glowSolid = keep(new THREE.MeshBasicMaterial({ toneMapped: false }));
   const yieldFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  const avatarAssets = config.racers.map((racer) => loadRaceAvatar(racer.avatar, config.signal));
 
   // Voda: vlnky ve vertex shaderu, světlejší hřebeny ve fragmentu.
   const waterUniforms = { uTime: { value: 0 } };
@@ -362,6 +374,18 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   // ---------- Stavba trati ----------
   const world = new THREE.Group();
   scene.add(world);
+  const releaseScene = () => {
+    renderer.setAnimationLoop(null);
+    resizeObserver.disconnect();
+    world.traverse((object) => {
+      if (object instanceof THREE.InstancedMesh) object.dispose();
+    });
+    disposeVoxelMorphPool(scene);
+    for (const item of disposables) item.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    canvas.remove();
+  };
   const zOf = (d: number) => -d;
 
   const tree = (b: VoxelBatch, x: number, z: number, s: number, pine: boolean) => {
@@ -624,13 +648,12 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   }
 
   // ---------- Závodníci ----------
-  const formFor = (avatar: string, kind: FormKind): AvatarForm => {
-    const own = getAvatarForms(avatar)?.find((f) => f.kind === kind);
-    return { kind, options: own?.options };
-  };
-
-  // Šablony postaviček se připraví předem (tvary se pak staví z mezipaměti pod načítací obrazovkou).
-  for (const cfg of config.racers) prewarmVoxelFigure(getAvatar(cfg.avatar));
+  const avatars = await Promise.all(avatarAssets);
+  if (config.signal?.aborted) {
+    for (const avatar of avatars) if (avatar) disposeObject(avatar.scene);
+    releaseScene();
+    config.signal.throwIfAborted();
+  }
   const racers: Racer[] = [];
   const startLanes = config.racers.length <= 3 ? [0, 1, 2] : [1, 0, 2, 1];
   for (let i = 0; i < config.racers.length; i++) {
@@ -640,17 +663,33 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     pivot.rotation.y = Math.PI;
     root.add(pivot);
     world.add(root);
-    const figure = createVoxelFigure(getAvatar(cfg.avatar), pivot, FIGURE_HEIGHT, { lights: false });
-    const pose = figure.capture();
-    const shapes = { walk: figure } as Record<FormId, VoxelFormObject>;
-    for (const form of ["car", "boat", "plane"] as const) {
-      const shape = createVoxelForm(formFor(cfg.avatar, FORM_KIND[form]), pose, pivot, { lights: false });
+    const avatar = getAvatar(cfg.avatar);
+    const figure = createRaceWalker(avatar, avatars[i], pivot, FIGURE_HEIGHT);
+    const pose = figure.restPose;
+    const vehiclePose = { ...pose, size: FIGURE_HEIGHT, center: new THREE.Vector3(0, pose.center.y, 0) };
+    const forms = getProfileAvatarForms(avatar.id);
+    const shapes = { walk: figure } as Racer["shapes"];
+    const poses = { walk: pose } as Record<FormId, VoxelPose>;
+    for (const form of VEHICLES) {
+      const kind = FORM_KIND[form];
+      const spec = forms.find((entry) => entry.kind === kind) ?? { kind };
+      const shape = createVoxelForm(spec, vehiclePose, pivot, { detailed: true, lights: false });
       shape.group.rotation.y = -Math.PI / 2;
+      shape.animate(0, 0);
+      poses[form] = shape.capture();
       shape.group.visible = false;
       shapes[form] = shape;
     }
-    const poses = { walk: pose } as Record<FormId, VoxelPose>;
-    for (const form of ["car", "boat", "plane"] as const) poses[form] = shapes[form].capture();
+    // The full-resolution meshes draw once. The soft contact decal carries the racer shadow.
+    pivot.traverse((part) => { part.castShadow = false; });
+    const shadow = contactShadow(1, .32) as Racer["shadow"];
+    keep(shadow.geometry);
+    keep(shadow.material);
+    if (shadow.material.map) keep(shadow.material.map);
+    shadow.material.fog = true;
+    const [shadowX, shadowY] = SHADOW_SIZE.walk;
+    shadow.scale.set(shadowX, shadowY, 1);
+    world.add(shadow);
     const lane = startLanes[i % startLanes.length];
     // Startovní rošt: hráč vpředu uprostřed, soupeři kousek za sebou.
     const d = cfg.player ? 0 : -2.6 * (i % 2 ? 1 : 0.5) - (i > 2 ? 2.4 : 0);
@@ -664,7 +703,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     }
     racers.push({
       cfg, d, x, y: 0, lane, speed: 0, form: "walk", morphLeft: 0, boost: 0, slow: 0, nextGate: 0, finished: null, transforms: 0,
-      root, pivot, shapes, poses, morph: null, tag,
+      root, pivot, shapes, poses, morph: null, formTime: 0, stridePhase: 0, strideStrength: 0, shadow, tag,
       ai: cfg.player ? null : { pending: null, decided: -1, lead: cfg.skill?.lead ?? 0.6 },
     });
     await yieldFrame();
@@ -690,7 +729,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   type Bit = { p: THREE.Vector3; v: THREE.Vector3; age: number; life: number; size: number; color: THREE.Color; spin: number };
   const bits: Bit[] = [];
   const burst = (at: THREE.Vector3, colors: number[], count: number) => {
-    if (reduceMotion) return;
+    if (motionOff()) return;
     for (let i = 0; i < count && bits.length < BURST; i++) {
       const a = rng() * Math.PI * 2;
       const up = 3 + rng() * 6;
@@ -730,41 +769,61 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   };
 
   // ---------- Proměny ----------
+  const resetStride = (r: Racer) => {
+    const walk = r.shapes.walk;
+    walk.group.position.y = 0;
+    walk.group.rotation.z = 0;
+    walk.setStride?.(0);
+    r.stridePhase = 0;
+    r.strideStrength = 0;
+  };
+
   const transform = (r: Racer, form: FormId) => {
     if (r.form === form) return;
-    const animated = !reduceMotion && !prefersReducedMotion();
+    const animated = !motionOff();
     const inFlight = animated ? r.morph?.capture() : null;
     if (r.morph) {
       r.morph.finish();
       r.morph = null;
     }
     const leaving = r.shapes[r.form];
-    const before = inFlight ?? r.poses[r.form];
+    const before = animated ? inFlight ?? leaving.capture() : null;
     leaving.group.visible = false;
     const next = r.shapes[form];
     next.group.visible = true;
+    if (form === "walk") resetStride(r);
+    next.animate(0, 0);
     r.form = form;
+    r.formTime = 0;
     r.morphLeft = MORPH_PENALTY_TIME;
     r.transforms++;
-    if (animated) {
-      next.animate(0, 0);
-      r.morph = startVoxelMorph(r.pivot, next.group, r.poses[form], before, { style: form === "car" ? "weave" : form === "boat" ? "cascade" : "spiral" });
+    if (before) {
+      r.morph = startVoxelMorph(r.pivot, next.group, r.poses[form], before, {
+        style: form === "walk" ? "cascade" : morphStyleForForm({ kind: FORM_KIND[form] }),
+        duration: MORPH_PENALTY_TIME,
+        castShadow: false,
+        dissolve: { source: inFlight ? null : leaving.group },
+      });
     }
   };
 
   // Zahřátí shaderů: všechny tvary a jedna proměna se zkompilují ještě pod načítací obrazovkou,
   // aby první proměna v závodě necukla.
   for (const r of racers) for (const id of FORM_IDS) r.shapes[id].group.visible = true;
-  // Kostky a efekty proměn jsou ze zásoby scény a jejich materiály se neuvolňují, takže tahle kompilace
-  // platí po celý závod; sady pro souběžné proměny všech závodníků se vytvoří dopředu.
-  if (!reduceMotion) reserveVoxelMorphs(player.pivot, racers.length);
-  const warm = reduceMotion ? null : startVoxelMorph(player.pivot, player.shapes.walk.group, player.poses.walk, player.poses.car);
-  camera.position.set(0, 5, 12);
+  reserveVoxelMorphs(player.pivot, racers.length);
+  camera.position.set(0, 6, 28);
   camera.lookAt(0, 1, 0);
-  // Celá scéna včetně sdílených materiálů tvarů; závodníci nemají bodová světla, takže bez nich.
   await compileVoxelForms(renderer, scene, camera, { lights: false }).catch(() => {});
-  warm?.finish();
-  for (const r of racers) for (const id of FORM_IDS) r.shapes[id].group.visible = id === "walk";
+  const upload = new THREE.WebGLRenderTarget(1, 1);
+  try {
+    // A hidden draw also uploads the meshes and textures before a player can switch forms.
+    renderer.setRenderTarget(upload);
+    prewarmVoxelMorph({ renderer, scene, camera }, player.pivot);
+  } finally {
+    renderer.setRenderTarget(null);
+    upload.dispose();
+    for (const r of racers) for (const id of FORM_IDS) r.shapes[id].group.visible = id === "walk";
+  }
 
   // ---------- Simulace ----------
   type Phase = "ready" | "countdown" | "race" | "finish" | "done";
@@ -857,6 +916,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   };
 
   const step = (dt: number) => {
+    const still = motionOff();
     clockTime += dt;
     waterUniforms.uTime.value = clockTime;
     if (phase === "countdown") {
@@ -898,21 +958,32 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       const lean = THREE.MathUtils.clamp(tx - r.x, -1.5, 1.5);
       r.root.rotation.y = -lean * 0.12;
       r.root.rotation.z = -lean * (r.form === "plane" ? 0.22 : r.form === "walk" ? 0.03 : 0.06);
-      // Chůze: poskakování a kolébání postavičky.
-      const figure = r.shapes.walk.group;
-      if (r.form === "walk" && figure.visible && !reduceMotion) {
-        const pace = clockTime * (6 + r.speed * 0.9);
-        figure.position.y = Math.abs(Math.sin(pace)) * Math.min(0.16, r.speed * 0.02);
-        figure.rotation.z = Math.sin(pace) * Math.min(0.08, r.speed * 0.01);
-      } else {
-        figure.position.y = 0;
-        figure.rotation.z = 0;
-      }
-      const currentShape = r.shapes[r.form];
-      if (!reduceMotion && currentShape.group.visible) currentShape.animate(clockTime, dt);
-      if (r.morph && (prefersReducedMotion() || !r.morph.update(dt))) {
-        r.morph.finish();
-        r.morph = null;
+      const [shadowX, shadowY] = SHADOW_SIZE[r.form];
+      r.shadow.visible = terrain !== "water";
+      r.shadow.position.set(r.x, .04, zOf(r.d));
+      r.shadow.scale.x = still ? shadowX : damp(r.shadow.scale.x, shadowX, 9, dt);
+      r.shadow.scale.y = still ? shadowY : damp(r.shadow.scale.y, shadowY, 9, dt);
+      r.shadow.material.opacity = .32 / (1 + Math.max(0, r.y) * .55);
+
+      if (r.morph) {
+        // Hold both silhouettes in their captured pose until their cube handoff finishes.
+        if (still || !r.morph.update(dt)) {
+          r.morph.finish();
+          r.morph = null;
+        }
+      } else if (!still) {
+        if (r.form === "walk") {
+          const figure = r.shapes.walk;
+          r.stridePhase += r.speed * dt * 1.8;
+          r.strideStrength = damp(r.strideStrength, Math.min(1, r.speed / 8), 10, dt);
+          const swing = Math.sin(r.stridePhase) * r.strideStrength;
+          figure.group.position.y = Math.abs(swing) * .13;
+          figure.group.rotation.z = swing * .06;
+          figure.setStride?.(swing);
+        }
+        r.shapes[r.form].animate(r.formTime += dt, dt);
+      } else if (r.form === "walk") {
+        resetStride(r);
       }
     }
 
@@ -947,7 +1018,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       camLook.lerp(tmpLook, k);
     }
     camera.position.copy(camPos);
-    if (shake > 0 && !reduceMotion) camera.position.add(tmp.set((Math.random() - 0.5) * shake * 0.6, (Math.random() - 0.5) * shake * 0.4, 0));
+    if (shake > 0 && !still) camera.position.add(tmp.set((Math.random() - 0.5) * shake * 0.6, (Math.random() - 0.5) * shake * 0.4, 0));
     camera.lookAt(camLook);
     const fov = (camera.aspect < 0.8 ? 74 : camera.aspect < 1.2 ? 68 : 60) + (player.boost > 0 ? 5 : 0);
     if (Math.abs(camera.fov - fov) > 0.05) {
@@ -1067,21 +1138,12 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     dispose() {
       if (disposed) return;
       disposed = true;
-      renderer.setAnimationLoop(null);
-      resizeObserver.disconnect();
       canvas.removeEventListener("webglcontextlost", onContextLost);
       for (const r of racers) {
         r.morph?.finish();
         for (const id of FORM_IDS) r.shapes[id].dispose();
       }
-      world.traverse((o) => {
-        if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
-      });
-      disposeVoxelMorphPool(scene);
-      for (const item of disposables) item.dispose();
-      renderer.dispose();
-      renderer.forceContextLoss();
-      canvas.remove();
+      releaseScene();
     },
   };
 }

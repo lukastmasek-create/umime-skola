@@ -15,8 +15,11 @@ export type VoxelMorph = {
 export type MorphStage = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.Camera };
 export type VoxelMorphOptions = {
   style?: VoxelMorphStyle;
-  /** Model surfaces owned by a profile preview can dissolve into and out of the cubes. */
+  /** Duration in seconds. Interactive races match the visual to their transformation penalty. */
+  duration?: number;
+  /** Owned model surfaces can dissolve into and out of the cubes. */
   dissolve?: { source?: THREE.Object3D | null };
+  castShadow?: boolean;
   /**
    * Když je zadané, proměna ve svém druhém snímku (během rozletu) předkompiluje shadery nového modelu
    * ve stavu, v jakém se objeví, takže dopad nového tvaru necukne. Bez něj se nic nekompiluje.
@@ -660,11 +663,13 @@ export function startVoxelMorph(
   parent: THREE.Object3D, model: THREE.Object3D, next: VoxelPose, previous?: VoxelPose | null, options: VoxelMorphOptions = {},
 ): VoxelMorph {
   const style = options.style ?? "spiral";
+  const duration = options.duration !== undefined && Number.isFinite(options.duration) && options.duration > 0 ? options.duration : DURATION;
   const energy = MORPH_ENERGY[style];
   const topDown = style === "cascade";
   const pool = poolFor(parent);
   const rig = acquire(pool);
   const { mesh, data, glow, colors, sparkState, sparkGeometry, sparkMaterial, sparkPoints, rings, ringMaterials, flash, flashMaterial } = rig;
+  mesh.castShadow = options.castShadow ?? true;
   const nextCount = next.cells.length;
   const prevCount = previous?.cells.length ?? 0;
   const source = options.dissolve?.source;
@@ -990,8 +995,8 @@ export function startVoxelMorph(
       if (++frames === 2 && options.stage) compileStates(options.stage, model, [source]);
       const dt = Number.isFinite(delta) ? Math.min(Math.max(delta, 0), MAX_STEP) : 0;
       elapsed += dt;
-      if (elapsed >= DURATION) finish();
-      else paint(elapsed / DURATION, dt);
+      if (elapsed >= duration) finish();
+      else paint(elapsed / duration, dt);
       return active;
     },
   };
