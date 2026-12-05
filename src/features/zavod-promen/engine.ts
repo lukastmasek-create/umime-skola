@@ -748,7 +748,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     r.transforms++;
     if (animated) {
       next.animate(0, 0);
-      r.morph = startVoxelMorph(r.pivot, next.group, r.poses[form], before);
+      r.morph = startVoxelMorph(r.pivot, next.group, r.poses[form], before, { style: form === "car" ? "weave" : form === "boat" ? "cascade" : "spiral" });
     }
   };
 

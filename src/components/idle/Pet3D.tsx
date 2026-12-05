@@ -159,7 +159,7 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
         })),
       } : prior;
       // morphStage: doplněk načtený až během proměny se předkompiluje, než se mazlíček objeví.
-      morph = startVoxelMorph(holder, model, next, start, { stage: morphStage });
+      morph = startVoxelMorph(holder, model, next, start, { stage: morphStage, style: start ? "bloom" : "cascade" });
       previousPose.current = next;
     };
     let dragging = false;

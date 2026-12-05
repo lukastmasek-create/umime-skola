@@ -37,6 +37,10 @@ The shop wheel scatters at its final angle and reforms on its stand. The reward 
 
 The approach draws from [MagicaVoxel's frame-based animation tools](https://github.com/ephtracy/ephtracy.github.io), [MonoGame's screen wipe tutorial](https://docs.monogame.net/articles/tutorials/advanced/2d_shaders/05_transition_effect/index.html) and [Three.js instanced meshes](https://threejs.org/docs/pages/InstancedMesh.html).
 
+### Transition choreography
+
+Profile forms choose a path that suits their motion. Flying forms use the spiral, ground vehicles build from two interleaved ribbons, and stationary forms open into a radial burst. Water forms and the return to the avatar rebuild from the top down. Pet entrances cascade, growth bursts outward, and race cars and boats use the same ribbon and cascade paths.
+
 ### Hero profile forms
 
 The 67 avatar cycles each end with a themed hero form before returning to the character. Click the portrait or use Enter or Space on the focused avatar. The observatory tilts its telescope, the reef gate floats a pearl, and the sky citadel waves its banners. The beetle steps on six rigid legs, the mammoth swings its trunk, and the moth flaps and leaves a lantern trail.

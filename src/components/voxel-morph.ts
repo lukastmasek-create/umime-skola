@@ -10,7 +10,9 @@ export type VoxelMorph = {
 };
 /** Renderer, scéna a kamera, ve kterých se proměna kreslí (pro předkompilaci shaderů). */
 export type MorphStage = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.Camera };
+export type VoxelMorphStyle = "spiral" | "bloom" | "weave" | "cascade";
 export type VoxelMorphOptions = {
+  style?: VoxelMorphStyle;
   /**
    * Když je zadané, proměna ve svém druhém snímku (během rozletu) předkompiluje shadery nového modelu
    * ve stavu, v jakém se objeví, takže dopad nového tvaru necukne. Bez něj se nic nekompiluje.
@@ -25,6 +27,12 @@ const DURATION = 1.55;
 // Nejdelší krok animace za snímek: zaseknutý snímek animaci zpomalí, ale nepřeskočí její kus.
 const MAX_STEP = 1 / 20;
 const ENERGY = new THREE.Color("#7fe3ff");
+const MORPH_ENERGY: Record<VoxelMorphStyle, THREE.Color> = {
+  spiral: ENERGY,
+  bloom: new THREE.Color("#ffd48e"),
+  weave: new THREE.Color("#b1c6ff"),
+  cascade: new THREE.Color("#7ff0d6"),
+};
 const SPARKS = 240;
 // Kolik volných sad (kostky + efekty) si jedna scéna drží pro další proměny.
 const POOL_KEEP = 6;
@@ -561,6 +569,9 @@ function showRing(ring: THREE.Mesh, material: THREE.MeshBasicMaterial, y: number
 export function startVoxelMorph(
   parent: THREE.Object3D, model: THREE.Object3D, next: VoxelPose, previous?: VoxelPose | null, options: VoxelMorphOptions = {},
 ): VoxelMorph {
+  const style = options.style ?? "spiral";
+  const energy = MORPH_ENERGY[style];
+  const topDown = style === "cascade";
   const pool = poolFor(parent);
   const rig = acquire(pool);
   const { mesh, data, glow, colors, sparkState, sparkGeometry, sparkMaterial, sparkPoints, rings, ringMaterials, flash, flashMaterial } = rig;
@@ -614,16 +625,18 @@ export function startVoxelMorph(
     data[o + J] = j;
     // Uvolnění odspodu za snímacím kruhem, dopad odspodu za stavěcím; vnější kostky o chlup později.
     const outer = clamp(r0 / Math.max(from.radius, 1e-4));
-    data[o + TS] = .02 + h0 * .2 + j * .04 + outer * .02;
-    data[o + TE] = .52 + h1 * .28 + j * .04;
+    const release = style === "bloom" ? outer : topDown ? 1 - h0 : h0;
+    const landing = topDown ? 1 - h1 : h1;
+    data[o + TS] = .02 + release * .2 + j * .04 + outer * .02;
+    data[o + TE] = .52 + landing * .28 + j * .04;
     data[o + A0] = a0;
-    // One forward orbit plus the shortest angle to the actual landing cell.
+    // Add a full orbit for the spiral. Both polar paths end at the actual cell.
     const delta = a1 - a0;
-    data[o + TURN] = Math.PI * 2 + Math.atan2(Math.sin(delta), Math.cos(delta));
+    data[o + TURN] = (style === "spiral" ? Math.PI * 2 : 0) + Math.atan2(Math.sin(delta), Math.cos(delta));
     data[o + RAD0] = r0;
     data[o + RAD1] = r1;
-    data[o + RMAX] = span * (.38 + j * .22);
-    data[o + ARC] = span * (.12 + j * .2);
+    data[o + RMAX] = span * (style === "bloom" ? .43 + j * .23 : .38 + j * .22);
+    data[o + ARC] = span * (topDown ? .18 + j * .23 : .12 + j * .2);
     data[o + SPIN] = (2 + j * 3) * (i % 2 ? 1 : -1);
     data[o + SCALE0] = original?.scale ?? sourceCell * .93;
     data[o + TUMBLE0] = original?.tumble ?? 0;
@@ -634,14 +647,15 @@ export function startVoxelMorph(
   // Záblesk má trochu barvy nového tvaru, aby jen nebělal.
   const flashPeak = Math.max(1e-4, flashColor.r, flashColor.g, flashColor.b);
   flashColor.multiplyScalar(1 / flashPeak);
-  flashMaterial.color.copy(ENERGY).lerp(flashColor, .35);
+  flashMaterial.color.copy(energy).lerp(flashColor, .35);
   sparkMaterial.size = cell * 3.2;
   flash.position.copy(axis);
   for (const ring of rings) ring.position.set(axisX, 0, axisZ);
   const [scan, build, shock] = rings;
   const [scanMaterial, buildMaterial, shockMaterial] = ringMaterials;
-  buildMaterial.color.copy(ENERGY).lerp(flashColor, .5);
-  shockMaterial.color.copy(ENERGY).lerp(flashColor, .35);
+  scanMaterial.color.copy(energy);
+  buildMaterial.color.copy(energy).lerp(flashColor, .5);
+  shockMaterial.color.copy(energy).lerp(flashColor, .35);
 
   const matrices = mesh.instanceMatrix.array as Float32Array;
   const colorArray = colors.array as Float32Array;
@@ -660,9 +674,9 @@ export function startVoxelMorph(
     sparkState[s + PX] = x; sparkState[s + PY] = y; sparkState[s + PZ] = z;
     sparkState[s + VX] = vx; sparkState[s + VY] = vy; sparkState[s + VZ] = vz;
     // Jiskry se sčítají se scénou: barva míří k energii a je o něco tlumenější, aby se nepřepálily.
-    sparkState[s + CR] = (r + (ENERGY.r - r) * .4) * .8;
-    sparkState[s + CG] = (g + (ENERGY.g - g) * .4) * .8;
-    sparkState[s + CB] = (b + (ENERGY.b - b) * .4) * .8;
+    sparkState[s + CR] = (r + (energy.r - r) * .4) * .8;
+    sparkState[s + CG] = (g + (energy.g - g) * .4) * .8;
+    sparkState[s + CB] = (b + (energy.b - b) * .4) * .8;
     sparkState[s + AGE] = 0;
     sparkState[s + LIFE] = .35 + Math.random() * .45;
   };
@@ -675,7 +689,8 @@ export function startVoxelMorph(
 
   function paint(progress: number, dt: number) {
     model.visible = progress >= REVEAL;
-    const scanY = from.minY + (from.maxY - from.minY) * smooth(clamp(progress / .24));
+    const scanH = smooth(clamp(progress / .24));
+    const scanY = from.minY + (from.maxY - from.minY) * (topDown ? 1 - scanH : scanH);
     const vanish = 1 - smooth(clamp((progress - REVEAL) / (1 - REVEAL)));
     const emitting = dt > 0;
     for (let i = 0; i < amount; i++) {
@@ -694,13 +709,25 @@ export function startVoxelMorph(
         px = data[o + TX]; py = data[o + TY]; pz = data[o + TZ];
         shine = clamp(1 - (progress - te) / .1);
       } else {
-        const angle = data[o + A0] + data[o + TURN] * e;
-        const base = data[o + RAD0] + (data[o + RAD1] - data[o + RAD0]) * e;
-        const r = base + (data[o + RMAX] - base) * air;
-        px = axisX + Math.cos(angle) * r;
         py = data[o + SY] + (data[o + TY] - data[o + SY]) * e + air * data[o + ARC];
-        pz = axisZ + Math.sin(angle) * r;
-        tumble += air * data[o + SPIN];
+        if (style === "weave" || topDown) {
+          px = data[o + SX] + (data[o + TX] - data[o + SX]) * e;
+          pz = data[o + SZ] + (data[o + TZ] - data[o + SZ]) * e;
+          if (!topDown) {
+            // Alternating ribbons pass on opposite sides of the profile.
+            const side = i & 1 ? 1 : -1;
+            px += side * span * (.25 + j * .14) * air;
+            pz += side * span * .22 * air * Math.cos(Math.PI * u);
+          }
+        } else {
+          const angle = data[o + A0] + data[o + TURN] * e;
+          const base = data[o + RAD0] + (data[o + RAD1] - data[o + RAD0]) * e;
+          const reach = style === "bloom" ? air * air : air;
+          const r = base + (data[o + RMAX] - base) * reach;
+          px = axisX + Math.cos(angle) * r;
+          pz = axisZ + Math.sin(angle) * r;
+        }
+        tumble += air * data[o + SPIN] * (topDown ? .55 : 1);
         shine = .25 + .75 * air;
       }
       const born = hasOriginal && !(flags & SPLIT) ? 1 : smooth(clamp((progress - ts) / .08));
@@ -737,9 +764,9 @@ export function startVoxelMorph(
       let cr = data[o + R0] + (data[o + R1] - data[o + R0]) * e;
       let cg = data[o + G0] + (data[o + G1] - data[o + G0]) * e;
       let cb = data[o + B0] + (data[o + B1] - data[o + B0]) * e;
-      cr += (ENERGY.r - cr) * tint;
-      cg += (ENERGY.g - cg) * tint;
-      cb += (ENERGY.b - cb) * tint;
+      cr += (energy.r - cr) * tint;
+      cg += (energy.g - cg) * tint;
+      cb += (energy.b - cb) * tint;
       colorArray[i * 3] = cr; colorArray[i * 3 + 1] = cg; colorArray[i * 3 + 2] = cb;
       glowArray[i] = Math.min(1, shine);
 
@@ -753,9 +780,11 @@ export function startVoxelMorph(
     markRange(colors, amount * 3);
     markRange(glow, amount);
 
-    showRing(scan, scanMaterial, scanY, from.radius * 1.15 + cell * 2, prevCount ? bump(progress, 0, .26) * .7 : 0);
+    const scanRadius = style === "bloom" ? from.radius * (.4 + .75 * scanH) : from.radius * 1.15;
+    showRing(scan, scanMaterial, scanY, scanRadius + cell * 2, prevCount ? bump(progress, 0, .26) * .7 : 0);
     const buildH = smooth(clamp((progress - .5) / .32));
-    showRing(build, buildMaterial, to.minY + (to.maxY - to.minY) * buildH, to.radius * 1.15 + cell * 2, bump(progress, .48, .87) * .7);
+    const buildY = to.minY + (to.maxY - to.minY) * (topDown ? 1 - buildH : buildH);
+    showRing(build, buildMaterial, buildY, to.radius * 1.15 + cell * 2, bump(progress, .48, .87) * .7);
     const wave = clamp((progress - .86) / .14);
     showRing(shock, shockMaterial, to.minY - cell * .4, span * (.3 + easeOut(wave) * 1.05), progress > .86 ? (1 - wave) * (1 - wave) * .75 : 0);
     const f = bump(progress, .84, .98);
@@ -767,7 +796,7 @@ export function startVoxelMorph(
       const ringRadius = to.radius * .8;
       for (let n = 0; n < 36; n++) {
         const a = (n / 36) * Math.PI * 2;
-        emit(axisX + Math.cos(a) * ringRadius, to.minY, axisZ + Math.sin(a) * ringRadius, ENERGY.r, ENERGY.g, ENERGY.b, span * .7);
+        emit(axisX + Math.cos(a) * ringRadius, to.minY, axisZ + Math.sin(a) * ringRadius, energy.r, energy.g, energy.b, span * .7);
       }
     }
 
