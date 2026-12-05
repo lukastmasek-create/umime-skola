@@ -66,10 +66,12 @@ LOBBY = {
 NIGHT_SKIES = {"aurora", "city", "deep", "dusk", "gold", "nebula", "pirate", "space", "storm", "village", "volcano"}
 
 
-def terrain(world, top, stone, water=False, snow=False, winter=False, field=False, shore=False, molten=False):
+def terrain(world, top, stone, water=False, snow=False, winter=False, field=False, shore=False, molten=False, extended=False):
     height = {}
-    for i in range(-48, 48, 2):
-        for j in range(-29, 28, 2):
+    xs = range(-84, 84, 2) if extended else range(-48, 48, 2)
+    ys = range(-63, 64, 2) if extended else range(-29, 28, 2)
+    for i in xs:
+        for j in ys:
             river = -1 + 4 * sin(j * .17)
             if field:
                 z = 0 if i < -12 or i > 6 else -1
@@ -83,6 +85,9 @@ def terrain(world, top, stone, water=False, snow=False, winter=False, field=Fals
                 z = round((cos(i * .15) + sin(j * .23) - .2) * 1.5)
             if winter:
                 z += round(1.4 * cos(i * .27 + j * .12))
+            if extended and not (water or molten or field):
+                shoulder = max(0., -j-22., abs(i)-38.)
+                z += round(min(15., shoulder*.29) * (.63+.37*sin(i*.095+j*.10)))
             height[i, j] = z
     water_color = shade(top, 1.08)
     for (i, j), z in height.items():
@@ -105,7 +110,8 @@ def terrain(world, top, stone, water=False, snow=False, winter=False, field=Fals
             world.box(i + .17, j + .17, z, .6 + noise * 10, .45, .05, shade(color, 1.19))
         if not water and not molten and (i * 7 + j * 5) % 19 < 3:
             world.box(i + .2, j + .2, z, .55, .51, .38, shade(top, 1.24 if snow else 1.06))
-    return lambda x, y: height.get((max(-48, min(46, int(x // 2 * 2))), max(-29, min(27, int((y + 29) // 2 * 2 - 29)))), 0)
+    return lambda x, y: height.get((max(xs[0], min(xs[-1], int(x // 2 * 2))),
+                                    max(ys[0], min(ys[-1], int((y - ys[0]) // 2 * 2 + ys[0])))), 0)
 
 
 def trees(world, floor, rng, top, snow, count=24):
@@ -456,11 +462,10 @@ def special(world, floor, palette, rng, kind):
             world.box(x + 5.0 * s, y + .16 * s, z + 4.3 * s, s * 1.77, s * 1.35, s * .89, "#90b681")
 
 
-def scene(theme, kind, seed, size, phase=0):
+def build_world(theme, kind, seed, phase=0, extended=False):
     palette = THEMES[theme]
     world = Diorama()
     rng = Random(seed)
-    nocturnal = theme in NIGHT_SKIES
     water = kind in {"coast", "summer", "lagoon", "pirate", "harbor"}
     under = kind in {"reef", "jelly"}
     orbit = kind in {"orbit", "comet", "base"}
@@ -470,7 +475,7 @@ def scene(theme, kind, seed, size, phase=0):
     floor = lambda x, y: 0
     if not orbit:
         floor = terrain(world, palette[2], palette[3], water=water, shore=water, snow=snow,
-                        winter=snow, field=field, molten=molten)
+                        winter=snow, field=field, molten=molten, extended=extended)
     if orbit:
         space(world, palette, kind, phase)
     elif water:
@@ -496,6 +501,13 @@ def scene(theme, kind, seed, size, phase=0):
     else:
         special(world, floor, palette, rng, kind)
 
+    return world, palette, floor, rng
+
+
+def scene(theme, kind, seed, size, phase=0):
+    world, palette, _, rng = build_world(theme, kind, seed, phase)
+    orbit = kind in {"orbit", "comet", "base"}
+    nocturnal = theme in NIGHT_SKIES
     w, h = size
     background = sky(size, palette[:2])
     if not orbit:

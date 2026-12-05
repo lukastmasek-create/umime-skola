@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { BookOpen, Coins, LayoutDashboard, ListChecks, Package, ShoppingBag, Sparkles, Target, Trophy, Users } from "lucide-react";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -11,11 +11,11 @@ import { ProfileShowcase } from "@/components/ProfileShowcase";
 import { SubjectMedals } from "@/components/SubjectMedals";
 import { DailyChallenges } from "@/components/DailyChallenges";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
-import { BannerVoxels } from "@/components/BannerVoxels";
+import { ProfileBanner, profileBannerBackground } from "@/components/ProfileBanner";
 import { getProfileHeroText } from "@/i18n/profile-hero";
 import { AVATARS, getAvatar, isAvatarUnlocked } from "@/lib/avatars";
 import { TITLES, getTitle, isTitleUnlocked } from "@/lib/titles";
-import { BANNERS, EMPTY_FAVORITES, FRAME_IDS, bannerAttrs, bannerCss, bannerLiveAttrs, isFrameId, type FavoriteKind, type Favorites, type FrameId } from "@/lib/cosmetics";
+import { BANNERS, EMPTY_FAVORITES, FRAME_IDS, isBannerId, isFrameId, type FavoriteKind, type Favorites, type FrameId } from "@/lib/cosmetics";
 import { unlockHint } from "@/lib/unlock-hints";
 import { SHOP_ITEMS } from "@/lib/shop";
 import {
@@ -420,7 +420,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
   const unlocks = profile.unlocks ?? [];
   const remaining = (profile.neededForNext ?? 0) - (profile.intoLevel ?? 0);
   const frame: FrameId | null = isFrameId(profile.frame) ? profile.frame : null;
-  const ownBanner = !!profile.banner && !!BANNERS[profile.banner];
+  const equippedBanner = isBannerId(profile.banner) ? profile.banner : null;
   const ownedFrames = FRAME_IDS.filter((f) => unlocks.includes(`frame:${f}`));
   const ownedBanners = Object.keys(BANNERS).filter((b) => unlocks.includes(`banner:${b}`));
   const hx = getProfileHeroText(locale);
@@ -447,11 +447,11 @@ export function ProfileView({ locale }: { locale: Locale }) {
       .filter((f) => isFrameId(f))
       .map((f) => ({ key: `f-${f}`, name: itemName("frame", f, locale), preview: <Avatar id={avatarId} icon={profile.icon} size={56} frame={f} /> })),
     ...favorites.banner
-      .filter((b) => BANNERS[b])
+      .filter(isBannerId)
       .map((b) => ({
         key: `b-${b}`,
         name: itemName("banner", b, locale),
-        preview: <div className="h-12 w-20 rounded-xl" style={{ background: bannerCss(b) }} />,
+        preview: <div className="h-12 w-20 rounded-xl" style={{ background: profileBannerBackground(b) }} />,
       })),
   ];
   const wornNames = (custom.worn ?? [])
@@ -487,16 +487,7 @@ export function ProfileView({ locale }: { locale: Locale }) {
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
       <header className="profile-hero">
-        {ownBanner && profile.banner && (
-          <div
-            aria-hidden="true"
-            data-banner={profile.banner}
-            className={`profile-cover ${bannerLiveAttrs(profile.banner).className}`}
-            style={{ "--profile-banner": bannerCss(profile.banner) } as CSSProperties}
-          >
-            <BannerVoxels id={profile.banner} />
-          </div>
-        )}
+        {equippedBanner && <ProfileBanner key={equippedBanner} id={equippedBanner} />}
 
         <div className="profile-hero-grid">
           <div className="profile-identity">
@@ -743,15 +734,15 @@ export function ProfileView({ locale }: { locale: Locale }) {
                   <span className="pill accent-fill px-2 py-0.5">{getTitle(profile.title)?.names[locale]}</span>
                 )}
                 {frame && <span className="pill bg-[var(--surface-muted)] px-2 py-0.5 font-semibold">{itemName("frame", frame, locale)}</span>}
-                {ownBanner && profile.banner && (
-                  <span className="pill bg-[var(--surface-muted)] px-2 py-0.5 font-semibold">{itemName("banner", profile.banner, locale)}</span>
+                {equippedBanner && (
+                  <span className="pill bg-[var(--surface-muted)] px-2 py-0.5 font-semibold">{itemName("banner", equippedBanner, locale)}</span>
                 )}
                 {wornNames.map((n) => (
                   <span key={n} className="pill bg-[var(--surface-muted)] px-2 py-0.5 font-semibold">
                     {n}
                   </span>
                 ))}
-                {!(profile.title && getTitle(profile.title)) && !frame && !ownBanner && wornNames.length === 0 && (
+                {!(profile.title && getTitle(profile.title)) && !frame && !equippedBanner && wornNames.length === 0 && (
                   <span className="text-[var(--faint)]">{hx.noWorn}</span>
                 )}
               </div>
@@ -1114,9 +1105,8 @@ export function ProfileView({ locale }: { locale: Locale }) {
                   current: profile.banner === b,
                   preview: (
                     <div
-                      {...bannerAttrs(b)}
-                      className="banner-anim h-16 w-full rounded-xl"
-                      style={{ background: bannerCss(b), filter: owned ? undefined : "grayscale(1) opacity(0.5)" }}
+                      className="h-16 w-full rounded-xl"
+                      style={{ background: profileBannerBackground(b), filter: owned ? undefined : "grayscale(1) opacity(0.5)" }}
                     />
                   ),
                   hint: owned ? null : unlockHint("banner", b, locale),

@@ -83,6 +83,7 @@ Work from the repository root. Start the model conversion from the authored or p
 - Frames use `python tools/voxel/frames.py` with Pillow.
 - Farm uses `blender -b --python umime-art/scripts/farm.py -- <render-dir>` followed by `python umime-art/scripts/farm_publish.py <render-dir>`.
 - Backgrounds and dioramas use `python tools/voxel/environments.py [banners] [home] [dashboard] [games] [motion]`. Space Base uses `python tools/voxel/base-art.py`.
+- Equipped profile banners use the 1,200 × 400 Canopy Rise loops in `public/cosmetics/banners/canopy-rise/`. `python tools/voxel/canopy.py` regenerates the diorama loops and their posters with NumPy, Pillow, ModernGL with EGL, and FFmpeg. Use `--stills` to review the framing or pass individual banner IDs to rebuild them. Prastarý háj uses the individually rendered Canopy Rise master, which the default batch skips.
 - City uses `node tools/voxel/city-art.mjs`, with `@napi-rs/canvas` installed in `VOXEL_TOOLS`. The output stays in the native City projection.
 - Room sprites use the same Blender/Pillow pipeline as Farm. Render `room.py` and `room_iso.py` into a working directory, then publish the room images with the existing `room_publish.py` and `room_iso_publish.py` tools.
 - Town uses `blender -b --python umime-art/blender/mestecko_hub.py -- --voxel`, then `python umime-art/encode.py hub_voxel`. The map and both depth layers must come from the same render. Use `node tools/voxel/render-previews.mjs public/home/mesto3d/*.glb` for the character strips.
