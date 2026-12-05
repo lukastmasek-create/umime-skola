@@ -30,5 +30,5 @@
 .sb-preview { position: absolute; inset: 0; opacity: 0; }
 .sb-preview[data-on] { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .sb-preview { transition: opacity 0.3s ease; }
+  :root:not([data-motion="off"]) .sb-preview { transition: opacity var(--dur-fast) var(--ease-out); }
 }

@@ -82,11 +82,8 @@
 .site-header.chrome-px .chrome-sky .hps-stars { opacity: 0.7; }
 .site-header.chrome-px .chrome-sky .hps-star { animation: none; }
 
-.site-header.chrome-px :is(.nav-group, .header-shop) {
-  font: 600 1.125rem/1.35 var(--font-heading), system-ui, sans-serif;
-  letter-spacing: var(--display-spacing);
-  -webkit-text-stroke: var(--display-outline);
-  paint-order: stroke fill;
+.site-header.chrome-px :is(.nav-group, .header-shop, .chrome-header-action) {
+  font: 700 1rem/1.25 var(--font-body), system-ui, sans-serif;
 }
 
 .site-header.chrome-px :is(.chrome-header-action, .site-search-link, .nav-group) {
@@ -114,7 +111,6 @@
 .site-header.chrome-px .nav-group[data-active] {
   background: var(--cp-gold);
   color: #16132b;
-  -webkit-text-stroke: 0;
   box-shadow: var(--cp-frame), inset 0 2px #ffffff60, inset 0 -3px #00000036;
 }
 

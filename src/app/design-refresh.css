@@ -542,6 +542,7 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .game-library-action > span { transition: translate var(--dur-fast, 160ms) steps(3, end), filter var(--dur-fast, 160ms) ease; }
+  :root:not([data-motion="off"]) .game-library-together .game-library-action > span { transition-timing-function: var(--ease-out); }
   :root:not([data-motion="off"]) .game-library-action:not(:disabled):active > span { transition-duration: var(--dur-press, 90ms); }
   :root:not([data-motion="off"]) .game-library-action:focus-visible > span { translate: 0 -2px; }
   @media (hover: hover) {

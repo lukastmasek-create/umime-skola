@@ -48,9 +48,22 @@
 }
 
 .header {
-  margin-bottom: clamp(1.125rem, 3vw, 2rem);
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto clamp(1.125rem, 3vw, 2rem);
+  padding: .5rem clamp(.5rem, 3vw, 1.5rem);
   text-align: center;
-  text-shadow: 0 2px #12152c, 0 4px 12px #080b1b;
+  text-shadow: 0 1px 5px #080b1ba6;
+}
+.header::before {
+  position: absolute;
+  z-index: -1;
+  inset: -.5rem 0;
+  background: radial-gradient(ellipse, #10152ee6 30%, #10152eba 55%, transparent 76%);
+  pointer-events: none;
+  content: "";
 }
 .header h1 {
   font: 800 clamp(2.5rem, 7vw, 5rem)/1.35 var(--font-heading);
@@ -91,12 +104,11 @@
   background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 24%, #172440), #111b35 62%);
 }
 .panelHeading {
-  position: relative;
-  overflow: hidden;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: clamp(.65rem, 2vw, 1rem);
+  text-shadow: 0 1px 3px #050d1c80;
 }
 .panelIcon {
   display: grid;
@@ -308,17 +320,6 @@
     radial-gradient(circle, #e5eeff2e 1px, transparent 2px) 7px 4px / 24px 24px,
     #111938;
 }
-.modeArt::after,
-.panelHeading::after,
-.primary > span::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, #ffffff55 49%, transparent 62%);
-  translate: -125% 0;
-}
 .modeEmblem {
   display: block;
   width: clamp(4rem, 8vw, 5rem);
@@ -334,6 +335,7 @@
   gap: .425rem;
   padding: clamp(.6rem, 2vw, 1.125rem);
   overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px #050d1c80;
 }
 .modeCopy h3 {
   color: var(--live-cream);
@@ -360,37 +362,21 @@
   color: #0c1729;
   font: 700 clamp(1rem, 1.4vw, 1rem)/1.35 var(--font-body), system-ui, sans-serif;
   text-align: center;
+  text-shadow: none;
 }
 .modeAction span { flex: none; }
 :is(.modeLink:focus-visible, .panel:has(:focus-visible)) .steppedFace { --frame-edge: #fff3da; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(:root:not([data-motion="off"])) .steppedFace { transition: translate 160ms steps(4, end); }
-  :global(:root:not([data-motion="off"])) :is(.modeEmblem, .panelIcon svg, .modeAction span, .primary svg) {
-    transition: transform 230ms var(--ui-ease);
-  }
-  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible, .panel:has(:focus-visible)) .steppedFace {
-    translate: 0 -5px;
-  }
-  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible .modeAction span, .primary:focus-visible svg) {
-    transform: translateX(3px);
-  }
+  :global(:root:not([data-motion="off"])) .modeLink .steppedFace { transition: translate var(--dur-fast) var(--ease-out); }
+  :global(:root:not([data-motion="off"])) :is(.modeAction span, .primary svg) { transition: translate var(--dur-fast) var(--ease-out); }
+  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .steppedFace { translate: 0 -2px; }
+  :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible .modeAction span, .primary:focus-visible svg) { translate: 2px 0; }
   @media (hover: hover) and (pointer: fine) {
-    :global(:root:not([data-motion="off"])) :is(.modeLink:hover, .panel:hover) .steppedFace { translate: 0 -5px; }
-      :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeEmblem, .panel:hover .panelIcon svg) {
-      transform: translateY(-3px) rotate(-5deg) scale(1.06);
-    }
-    :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeAction span, .primary:not(:disabled):hover svg) {
-      transform: translateX(3px);
-    }
-    :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeArt, .panel:hover .panelHeading, .primary:not(:disabled):hover > span)::after {
-      translate: 125% 0;
-      transition: translate 520ms steps(8, end);
-    }
+    :global(:root:not([data-motion="off"])) .modeLink:hover .steppedFace { translate: 0 -2px; }
+    :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeAction span, .primary:not(:disabled):hover svg) { translate: 2px 0; }
   }
-  :global(:root:not([data-motion="off"])) :is(.modeLink:active, .panel:has(.primary:not(:disabled):active)) .steppedFace {
-    translate: 0 3px;
-  }
+  :global(:root:not([data-motion="off"])) .modeLink:active .steppedFace { translate: 0 2px; }
 }
 
 @keyframes plaza-enter {

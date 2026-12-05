@@ -30,7 +30,15 @@
 .sc-slot {
   --sc: #ffc933;
   position: relative;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sc) 38%, transparent)) drop-shadow(0 6px 10px rgba(3, 9, 18, 0.4));
+  isolation: isolate;
+}
+.sc-slot::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px 3px 0;
+  border-radius: 12px;
+  box-shadow: 0 6px 10px #03091266;
 }
 
 .sc-card, .sc-in {
@@ -113,9 +121,9 @@
 .sc-bar { display: block; height: 5px; margin: -2px 12px 14px; border-radius: 3px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
 .sc-bar > span:last-child { display: block; height: 100%; border-radius: 3px; background: var(--sc); }
 
-/* Layers that only exist for the effects: pointer light, sheen, motes, floor shadow and click burst. */
+/* Hover light and sheen sit above the card face without affecting its layout. */
 .sc-in::before, .sc-in::after { content: ""; position: absolute; pointer-events: none; opacity: 0; }
-.sc-in::before { inset: 0; z-index: 3; background: radial-gradient(circle 90px at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.2), transparent 70%); }
+.sc-in::before { inset: 0; z-index: 3; background: radial-gradient(circle 110px at 50% 35%, #ffffff29, transparent 70%); }
 .sc-in::after { z-index: 3; inset: -20% auto -20% 0; width: 40%; transform: translateX(-160%) skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent); }
 .sc-pad {
   position: absolute;
@@ -125,64 +133,34 @@
   border-radius: 50%;
   background: radial-gradient(ellipse, rgba(3, 9, 18, 0.7), transparent 70%);
 }
-.sc-motes, .sc-burst { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-.sc-motes i { position: absolute; bottom: 18px; left: var(--x); width: var(--z); height: var(--z); background: color-mix(in srgb, var(--sc) 70%, #fff); opacity: 0; }
-.sc-burst { z-index: 4; }
+.sc-burst { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
 .sc-burst i { position: absolute; left: 50%; top: 56%; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: color-mix(in srgb, var(--sc) 65%, #fff); opacity: 0; }
 
-@media (hover: hover) and (pointer: fine) {
-  .sc-slot { transition: opacity 0.2s ease; }
-  .sc-grid:has(.sc-card:hover) .sc-slot:not(:hover) { opacity: 0.72; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* cards rise in one after another; "backwards" so the hover dimming is not held back by the finished animation */
-  :root:not([data-motion="off"]) .sc-slot { animation: sc-rise 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
-
-  /* lean toward the pointer (the variables come from SubjectCards) */
+  :root:not([data-motion="off"]) .sc-slot {
+    animation: sc-rise var(--dur-base) var(--ease-out) backwards;
+    animation-delay: calc(min(var(--i, 0), 6) * 25ms);
+  }
   :root:not([data-motion="off"]) .sc-card {
     transform: perspective(640px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 0.14s ease-out, translate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.16s ease, background-color 0.2s ease;
+    transition: translate var(--dur-fast) var(--ease-out), scale var(--dur-press) var(--ease-out);
   }
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) { translate: 0 -4px; will-change: transform; }
-  :root:not([data-motion="off"]) .sc-card:active { scale: 0.96; }
+  :root:not([data-motion="off"]) .sc-card[data-tilting] { will-change: transform; }
+  :root:not([data-motion="off"]) .sc-card:is(:focus-visible, [data-tilting]:hover) { translate: 0 -3px; }
+  :root:not([data-motion="off"]) .sc-card:active { scale: .98; }
 
-  /* pointer light, sheen and glow */
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) .sc-in::before { opacity: 1; }
-  :root:not([data-motion="off"]) .sc-card:focus-visible .sc-in::before { background: radial-gradient(circle 110px at 50% 35%, rgba(255, 255, 255, 0.16), transparent 70%); }
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) .sc-in::after { animation: sc-sheen 0.75s ease-out; }
-  :root:not([data-motion="off"]) .sc-glow { transition: opacity 0.24s ease, scale 0.3s ease; }
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) .sc-glow { scale: 1.2; }
+  :root:not([data-motion="off"]) .sc-in::before,
+  :root:not([data-motion="off"]) .sc-glow { transition: opacity var(--dur-fast) var(--ease-out); }
+  :root:not([data-motion="off"]) .sc-card:is(:focus-visible, [data-tilting]:hover) .sc-in::before { opacity: 1; }
+  :root:not([data-motion="off"]) .sc-card:is(:focus-visible, [data-tilting]:hover) .sc-in::after { animation: sc-sheen 340ms var(--ease-out); }
 
-  /* icon hop, floor shadow and count badge */
-  :root:not([data-motion="off"]) .sc-icon { transition: transform 0.32s cubic-bezier(0.2, 1.5, 0.4, 1); }
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) .sc-icon { transform: translateY(-6px) scale(1.14) rotate(-5deg); }
-  :root:not([data-motion="off"]) .sc-card[aria-current="page"] .sc-icon { animation: sc-hop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1); }
-  :root:not([data-motion="off"]) .sc-pad { transition: scale 0.3s ease, opacity 0.3s ease; }
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) .sc-pad { scale: 0.7 1; opacity: 0.6; }
-  :root:not([data-motion="off"]) .sc-count { transition: transform 0.24s cubic-bezier(0.2, 1.5, 0.4, 1); }
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) .sc-count { transform: scale(1.14) rotate(4deg); }
-
-  /* motes rise while the card is in use and keep drifting on the selected one, which also pulses */
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) .sc-motes i,
-  :root:not([data-motion="off"]) .sc-card[aria-current="page"] .sc-motes i { animation: sc-mote var(--d) ease-out infinite; animation-delay: var(--dl); }
-  :root:not([data-motion="off"]) .sc-card[aria-current="page"] .sc-in { animation: sc-pulse 2.8s ease-in-out infinite; }
-
-  /* progress fills in, then shimmers while hovered */
+  :root:not([data-motion="off"]) .sc-icon { transition: transform var(--dur-fast) var(--ease-out); }
+  :root:not([data-motion="off"]) .sc-card:is(:focus-visible, [data-tilting]:hover) .sc-icon { transform: translateY(-3px) scale(1.06); }
   :root:not([data-motion="off"]) .sc-bar > span:last-child { transform-origin: left; animation: sc-fill 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  :root:not([data-motion="off"]) .sc-card:is(:hover, :focus-visible) .sc-bar > span:last-child {
-    background: linear-gradient(90deg, var(--sc) 0 35%, color-mix(in srgb, var(--sc) 40%, #fff) 50%, var(--sc) 65%) 0 0 / 250% 100%;
-    animation: sc-fill 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both, sc-shine 1.1s linear infinite;
-  }
-
   :root:not([data-motion="off"]) .sc-burst i { animation: sc-burst 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) both; }
 }
 
 @keyframes sc-rise { from { opacity: 0; translate: 0 18px; scale: 0.92; } to { opacity: 1; translate: 0 0; scale: 1; } }
 @keyframes sc-sheen { from { transform: translateX(-160%) skewX(-18deg); opacity: 1; } to { transform: translateX(420%) skewX(-18deg); opacity: 1; } }
-@keyframes sc-hop { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-14px) scale(1.2) rotate(-6deg); } 70% { transform: translateY(2px) scale(0.96); } 100% { transform: translateY(0) scale(1); } }
-@keyframes sc-mote { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-74px) rotate(90deg); opacity: 0; } }
-@keyframes sc-pulse { 50% { box-shadow: inset 0 0 38px 0 color-mix(in srgb, var(--sc) 90%, transparent); } }
 @keyframes sc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes sc-shine { to { background-position: -250% 0; } }
 @keyframes sc-burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(120deg); opacity: 0; } }

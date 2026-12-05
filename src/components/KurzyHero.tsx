@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { useMotionPreference } from "./useMotionPreference";
 
 type Props = {
   eyebrow: string;
@@ -18,38 +17,6 @@ type Props = {
 export function KurzyHero({ eyebrow, title, subtitle, target, labels, accents, templatesHref, templatesText }: Props) {
   const root = useRef<HTMLElement>(null);
   const [selected, setSelected] = useState(0);
-  const reduced = useMotionPreference();
-
-  useEffect(() => {
-    const page = root.current?.closest<HTMLElement>(".kc-page");
-    const backdrop = page?.querySelector<HTMLElement>(".kc-bg");
-    if (!page || !backdrop || reduced) return;
-
-    const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    const moveLight = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !pointer.matches) return;
-      x = event.clientX;
-      y = event.clientY;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const bounds = backdrop.getBoundingClientRect();
-        backdrop.style.setProperty("--px", `${x - bounds.left}px`);
-        backdrop.style.setProperty("--py", `${y - bounds.top}px`);
-      });
-    };
-
-    page.addEventListener("pointermove", moveLight, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      page.removeEventListener("pointermove", moveLight);
-      backdrop.style.removeProperty("--px");
-      backdrop.style.removeProperty("--py");
-    };
-  }, [reduced]);
 
   useEffect(() => {
     const page = root.current?.closest(".kc-page");

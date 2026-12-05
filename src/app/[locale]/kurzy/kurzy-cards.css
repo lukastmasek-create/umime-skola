@@ -22,16 +22,15 @@
     radial-gradient(ellipse 80% 70% at 50% 55%, rgba(7, 18, 38, 0.5), rgba(7, 18, 38, 0.15) 70%),
     linear-gradient(180deg, rgba(7, 18, 38, 0.55) 0%, rgba(7, 18, 38, 0.18) 38%, rgba(7, 18, 38, 0.5) 100%);
 }
-/* Move the soft light as a separate layer so its gradient does not repaint on pointer input. */
 .kc-bg::before {
   content: "";
   position: absolute;
   z-index: 1;
-  inset: 0 auto auto 0;
+  inset: 28svh auto auto 50%;
   width: min(1040px, 135vw);
   aspect-ratio: 1;
   background: radial-gradient(circle closest-side, #ffc93329, #8fd0ff0f 48%, transparent 72%);
-  transform: translate(var(--px, 50vw), var(--py, 28svh)) translate(-50%, -50%);
+  translate: -50% -50%;
 }
 .kc-wrap { position: relative; z-index: 1; }
 /* centered header with depth */
@@ -352,15 +351,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) :is(.kc-card, .kc-go, .kc-pad, .kc-templates) { transition: transform 180ms var(--motion-ease, ease-out); }
-  :root:not([data-motion="off"]) .kc-icon { transition: scale 180ms var(--motion-ease, ease-out); }
-  :root:not([data-motion="off"]) .kc-glow { transition: opacity 180ms var(--motion-ease, ease-out); }
+  :root:not([data-motion="off"]) :is(.kc-card, .kc-go, .kc-pad, .kc-templates) { transition: transform var(--dur-fast) var(--ease-out); }
+  :root:not([data-motion="off"]) .kc-icon { transition: scale var(--dur-fast) var(--ease-out); }
+  :root:not([data-motion="off"]) .kc-glow { transition: opacity var(--dur-fast) var(--ease-out); }
   :root:not([data-motion="off"]) .kc-templates:active { transform: translateY(1px); }
   :root:not([data-motion="off"]) .kc-card:focus-visible .kc-go { transform: translateX(3px); }
   @media (hover: hover) and (pointer: fine) {
     :root:not([data-motion="off"]) .kc-templates:hover:not(:active) { transform: translateY(-2px); }
     :root:not([data-motion="off"]) .kc-slot:hover .kc-card { transform: translateY(-4px); }
-    :root:not([data-motion="off"]) .kc-slot:hover .kc-card::after { animation: kc-sheen 460ms var(--motion-ease); }
+    :root:not([data-motion="off"]) .kc-slot:hover .kc-card::after { animation: kc-sheen 320ms var(--ease-out); }
     :root:not([data-motion="off"]) .kc-slot:hover .kc-icon { scale: 1.07; }
     :root:not([data-motion="off"]) .kc-slot:hover .kc-pad { transform: scale(.88); }
     :root:not([data-motion="off"]) .kc-slot:hover .kc-go { transform: translateX(3px); }
