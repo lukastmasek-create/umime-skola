@@ -39,6 +39,8 @@ for (const [locale, width, motion, on, enabledText, close] of [
     }));
     await page.goto(`/${locale}`);
     const nudge = page.locator(".streak-nudge");
+    const card = nudge.locator(".streak-nudge-content");
+    const title = card.locator(".streak-nudge-title");
     const enable = nudge.getByRole("button", { name: on });
     const dismiss = nudge.getByRole("button", { name: close, exact: true });
     const continueLink = nudge.getByRole("link");
@@ -46,8 +48,8 @@ for (const [locale, width, motion, on, enabledText, close] of [
     await expect(continueLink).toHaveAttribute("href", `/${locale}/kurzy/zakladni`);
     await expect(nudge).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(nudge.locator(".streak-nudge-surface")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await expect(nudge.locator(".streak-nudge-content")).toHaveCSS("background-image", /^linear-gradient/);
-    await expect(nudge.locator(".streak-nudge-title")).toHaveCSS("color", "rgb(255, 242, 212)");
+    await expect(card).toHaveCSS("background-image", /^linear-gradient/);
+    await expect(title).toHaveCSS("color", "rgb(255, 242, 212)");
     await expect(scene).toHaveCSS("background-image", /url\(/);
     expect(await scene.evaluate((el) => {
       const bounds = el.getBoundingClientRect();
@@ -58,12 +60,18 @@ for (const [locale, width, motion, on, enabledText, close] of [
     })).toBe(true);
     if (motion === "full") {
       await expect.poll(() => page.evaluate(() => window.streakTransitions)).toContain("entry");
-      await continueLink.hover();
-      await expect(continueLink).toHaveCSS("translate", "0px -2px");
-      await page.mouse.move(0, 0);
     } else {
       await expect(nudge).toHaveCSS("transition-property", "none");
+      await expect(card).toHaveCSS("transition-property", "none");
     }
+    await title.hover();
+    await expect(card).toHaveCSS("border-top-color", "rgb(126, 154, 184)");
+    if (motion === "full") {
+      await continueLink.hover();
+      await expect(continueLink).toHaveCSS("translate", "0px -2px");
+    }
+    await page.mouse.move(0, 0);
+    await expect(card).toHaveCSS("border-top-color", "rgb(80, 104, 134)");
     for (const control of [continueLink, enable, dismiss]) {
       const box = await control.boundingBox();
       expect(box.height).toBeGreaterThanOrEqual(44);
