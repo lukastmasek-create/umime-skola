@@ -471,13 +471,13 @@ function aurora(): Node {
   const layers: Node[] = [];
   for (let layer = 0; layer < 2; layer++) {
     const g: Node[] = [];
-    for (let x = 70; x < W; x++) {
+    for (let x = 70; x < W; x += 2) {
       const fade = Math.min(1, (x - 70) / 130);
       const yc = 40 + Math.sin(x * 0.045 + layer * 2) * 7 + Math.sin(x * 0.11 + layer) * 2;
       const hgt = 10 + Math.sin(x * 0.07 + layer) * 3;
       const col = cols[Math.floor((x + layer * 38) / 58) % 3];
       for (let k = 0; k < 4; k++) {
-        g.push(rect(`au${layer}-${x}-${k}`, x, Math.round(yc - hgt + (k * hgt) / 2), 1, Math.ceil(hgt / 2), col, { opacity: (0.04 + k * 0.035) * fade }));
+        g.push(rect(`au${layer}-${x}-${k}`, x, Math.round(yc - hgt + (k * hgt) / 2), 2, Math.ceil(hgt / 2), col, { opacity: (0.04 + k * 0.035) * fade }));
       }
     }
     layers.push(<g key={`al${layer}`} className={layer ? "dash-hero-aur2" : "dash-hero-aur1"}>{g}</g>);
@@ -708,6 +708,7 @@ function glowDefs(): Node {
       {g("dg-mint", "#7cf0d0", 0.45)}
       {g("dg-blue", "#7fb4f0", 0.5)}
       {g("dg-pink", "#ff6fa8", 0.45)}
+      {g("dg-fog", "#8f7af0", 0.18)}
       <linearGradient id="dg-ray" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#d8ccff" stopOpacity={0.16} />
         <stop offset="100%" stopColor="#d8ccff" stopOpacity={0} />
@@ -717,9 +718,6 @@ function glowDefs(): Node {
         <stop offset="50%" stopColor="#dff0ff" />
         <stop offset="100%" stopColor="#6aa0ea" />
       </linearGradient>
-      <filter id="dg-fog" x="-20%" y="-60%" width="140%" height="220%">
-        <feGaussianBlur stdDeviation="3.2" />
-      </filter>
     </defs>
   );
 }
@@ -756,17 +754,17 @@ function moonRays(): Node {
   return <g className="dash-hero-rays">{out}</g>;
 }
 
-/** Mlha mezi vrstvami krajiny (rozostřené elipsy, pomalu plují). */
+/** Plynulý přechod nahrazuje opakovaný přepočet rozostřené mlhy. */
 function fog(): Node {
-  const rows: [number, number, number, number, string, string][] = [
-    [90, 62, 120, 5, "#6a5acd", "dash-hero-fog1"],
-    [210, 70, 140, 5, "#5a6ad8", "dash-hero-fog2"],
-    [60, 78, 150, 4, "#7a6ad8", "dash-hero-fog2"],
-    [270, 80, 110, 3.5, "#8f7af0", "dash-hero-fog1"],
+  const rows = [
+    [90, 62, 120, 8],
+    [210, 70, 140, 8],
+    [60, 78, 150, 7],
+    [270, 80, 110, 6],
   ];
   return (
-    <g filter="url(#dg-fog)">
-      {rows.map(([cx, cy, rx, ry, c, cls], i) => <ellipse key={`fg${i}`} className={cls} cx={cx} cy={cy} rx={rx} ry={ry} fill={c} opacity={0.11} />)}
+    <g fill="url(#dg-fog)">
+      {rows.map(([cx, cy, rx, ry]) => <ellipse key={cy} cx={cx} cy={cy} rx={rx} ry={ry} />)}
     </g>
   );
 }
