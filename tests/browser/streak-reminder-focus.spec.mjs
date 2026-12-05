@@ -45,7 +45,8 @@ for (const [locale, width, motion, on, enabledText, close] of [
     const scene = page.locator(".hp-home-scene").first();
     await expect(continueLink).toHaveAttribute("href", `/${locale}/kurzy/zakladni`);
     await expect(nudge).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await expect(nudge.locator(".streak-nudge-content")).toHaveCSS("background-image", "none");
+    await expect(nudge.locator(".streak-nudge-surface")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(nudge.locator(".streak-nudge-content")).toHaveCSS("background-image", /^linear-gradient/);
     await expect(nudge.locator(".streak-nudge-title")).toHaveCSS("color", "rgb(255, 242, 212)");
     await expect(scene).toHaveCSS("background-image", /url\(/);
     expect(await scene.evaluate((el) => {

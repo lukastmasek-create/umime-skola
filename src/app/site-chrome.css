@@ -23,12 +23,6 @@
   display: grid;
   flex-shrink: 0;
   grid-template-rows: 1fr;
-  color: var(--foreground);
-}
-.world:has(> .home-px > .hp-home-forest, .game-page) > .streak-nudge {
-  color: #fff2d4;
-  --nudge-hint: #e0eafa;
-  --nudge-text-shadow: 0 1px 2px var(--nudge-ink), 0 0 8px #071226cc;
 }
 .streak-nudge-surface {
   padding: .65rem clamp(.65rem, 3vw, 1.5rem) .8rem;
@@ -41,6 +35,13 @@
   inline-size: min(100%, 80rem);
   margin-inline: auto;
   padding: .6rem .7rem;
+  border: 1px solid #506886;
+  border-inline-start: 4px solid var(--nudge-gold);
+  border-radius: 10px;
+  corner-shape: notch;
+  background: linear-gradient(115deg, #1d3650, #102940 45%, #0c2036);
+  box-shadow: inset 0 2px #ffffff16, 0 4px var(--nudge-ink);
+  color: #fff2d4;
   opacity: 1;
   translate: 0 0;
   scale: 1;
@@ -52,7 +53,6 @@
   align-items: center;
   gap: .65rem;
   overflow-wrap: anywhere;
-  text-shadow: var(--nudge-text-shadow, none);
 }
 .streak-nudge-badge {
   display: grid;
@@ -71,7 +71,7 @@
 }
 .streak-nudge-hint {
   margin-block-start: .2rem;
-  color: var(--nudge-hint, var(--muted));
+  color: #c4d2e7;
   line-height: 1.4;
 }
 .streak-nudge-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -89,7 +89,7 @@
   corner-shape: notch;
   background: #203d59;
   box-shadow: inset 0 2px #ffffff16, inset 0 -3px #00000030, 0 3px var(--nudge-ink);
-  color: #fff2d4;
+  color: inherit;
   font: 750 var(--type-ui)/1.25 var(--font-copy);
   text-align: center;
   text-decoration: none;

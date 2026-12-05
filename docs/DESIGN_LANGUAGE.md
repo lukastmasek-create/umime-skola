@@ -192,7 +192,7 @@ The hero copy sits directly over the artwork with a feathered navy shade and tex
 
 The game lobby cards use opaque navy surfaces, destination-colored stepped edges and a compact dark shadow to separate the cards from the landscape. Use cream titles, light descriptions and raised, solid accent actions in the tab panels. The persistent shortcuts use quieter tinted actions. On phones, keep the three tabs on one row and allow translated labels to wrap inside each tab.
 
-The evening streak reminder sits at the top of the main content over the page backdrop. The home forest extends behind it, and shadows on the cream copy keep the artwork visible. Continue is gold, enabling notifications is secondary, and an enabled reminder has a mint confirmation. On phones the actions wrap below the copy and the close button stays beside the message. The reminder opens with a short slide and fade, then collapses on dismissal. Controls keep 44px targets, lift on fine-pointer hover, and sink on press. Both motion preferences keep the feedback instant.
+The evening streak reminder sits in a navy card with a gold edge at the top of the main content. The forest artwork remains visible around the card. Continue is gold, enabling notifications is secondary, and an enabled reminder has a mint confirmation. On phones the actions wrap below the copy and the close button stays beside the message. The reminder opens with a short slide and fade, then collapses on dismissal. Controls keep 44px targets, lift on fine-pointer hover, and sink on press. Both motion preferences keep the feedback instant.
 
 Cursor effects (2026-12-01). The user removed the cursor-following glow and card spotlight.
 
