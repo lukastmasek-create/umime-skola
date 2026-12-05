@@ -44,6 +44,7 @@ type Pickup = { x: number; y: number; kind: PickupKind; t: number };
 
 export const GAME_WIDTH = 640;
 export const GAME_HEIGHT = 420;
+export const SPACE_FIRE_COOLDOWN = 0.65;
 
 const ALIEN_STYLES = [
   { body: "#7c6cff", dark: "#4b3fd1" },
@@ -69,6 +70,7 @@ export class SpaceEngine {
   private pointerTarget: number | null = null;
   private pointerFire = false;
   private cooldown = 0;
+  private shotInterval = SPACE_FIRE_COOLDOWN;
   private aliens: Alien[] = [];
   private bullets: Bullet[] = [];
   private bolts: Bolt[] = [];
@@ -85,8 +87,7 @@ export class SpaceEngine {
   private time = 0;
   private spawn = 1;
   private descent = 0;
-  private config: EngineConfig = { fireCooldown: 0.35, alienSpeedFactor: 1 };
-  private shake = 0;
+  private config: EngineConfig = { fireCooldown: SPACE_FIRE_COOLDOWN, alienSpeedFactor: 1 };
   private flash = { color: "#ffffff", a: 0 };
   private muzzle = 0;
   private invuln = 0;
@@ -105,10 +106,12 @@ export class SpaceEngine {
     this.canvasSize = observeGameCanvas(canvas, GAME_WIDTH, GAME_HEIGHT);
     window.addEventListener("keydown", this.onKeyDown);
     window.addEventListener("keyup", this.onKeyUp);
+    window.addEventListener("blur", this.clearInput);
     canvas.addEventListener("pointerdown", this.onPointerDown);
     canvas.addEventListener("pointermove", this.onPointerMove);
     canvas.addEventListener("pointerup", this.onPointerUp);
     canvas.addEventListener("pointercancel", this.onPointerUp);
+    canvas.addEventListener("lostpointercapture", this.onPointerUp);
     this.raf = requestAnimationFrame(this.tick);
   }
 
@@ -121,23 +124,26 @@ export class SpaceEngine {
     this.canvasSize.disconnect();
     window.removeEventListener("keydown", this.onKeyDown);
     window.removeEventListener("keyup", this.onKeyUp);
+    window.removeEventListener("blur", this.clearInput);
     this.canvas.removeEventListener("pointerdown", this.onPointerDown);
     this.canvas.removeEventListener("pointermove", this.onPointerMove);
     this.canvas.removeEventListener("pointerup", this.onPointerUp);
     this.canvas.removeEventListener("pointercancel", this.onPointerUp);
+    this.canvas.removeEventListener("lostpointercapture", this.onPointerUp);
   }
 
   setRunning(running: boolean) {
     this.running = running;
-    if (!running) {
-      this.input = { left: false, right: false, fire: false };
-      this.pointerTarget = null;
-      this.pointerFire = false;
-    }
+    if (!running) this.clearInput();
   }
 
+  private clearInput = () => {
+    this.input = { left: false, right: false, fire: false };
+    this.onPointerUp();
+  };
+
   setInput(partial: Partial<typeof this.input>) {
-    this.input = { ...this.input, ...partial };
+    if (this.running) this.input = { ...this.input, ...partial };
   }
 
   popText(text: string, color = "#ffe066", x = this.shipX, y = SHIP_Y - 40) {
@@ -210,13 +216,11 @@ export class SpaceEngine {
 
   private onKeyDown = (e: KeyboardEvent) => {
     if (!this.running || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target instanceof Element && e.target.closest("button, a[href], input, select, textarea, summary, [contenteditable]")) return;
     if (e.code === "ArrowLeft" || e.code === "KeyA") this.input.left = true;
     else if (e.code === "ArrowRight" || e.code === "KeyD") this.input.right = true;
     else if (e.code === "Space") this.input.fire = true;
-    else {
-      if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.code)) return;
-      if (e.target instanceof Element && e.target.closest(".arcade-question")) return;
-    }
+    else return;
     e.preventDefault();
   };
 
@@ -277,7 +281,6 @@ export class SpaceEngine {
       return;
     }
     this.invuln = 1.5;
-    this.shake = 14;
     this.flash = { color: "#ff3355", a: 0.35 };
     this.burst(this.shipX, SHIP_Y, "#ff5d73", 22);
     sfx("damage");
@@ -287,7 +290,6 @@ export class SpaceEngine {
   private update(dt: number) {
     this.time += dt;
     this.spawn += dt;
-    this.shake = Math.max(0, this.shake - dt * 40);
     this.flash.a = Math.max(0, this.flash.a - dt * 1.6);
     this.muzzle = Math.max(0, this.muzzle - dt * 12);
     this.banner = Math.max(0, this.banner - dt);
@@ -329,10 +331,11 @@ export class SpaceEngine {
     this.rapid = Math.max(0, this.rapid - dt);
     this.slow = Math.max(0, this.slow - dt);
 
-    this.cooldown -= dt;
+    this.cooldown = Math.max(0, this.cooldown - dt);
     if ((this.input.fire || this.pointerFire) && this.cooldown <= 0) {
       this.bullets.push({ x: this.shipX, y: SHIP_Y - 18 });
-      this.cooldown = this.config.fireCooldown * (this.rapid > 0 ? 0.45 : 1);
+      this.shotInterval = this.config.fireCooldown * (this.rapid > 0 ? 0.45 : 1);
+      this.cooldown = this.shotInterval;
       this.muzzle = 1;
       sfx("shoot");
     }
@@ -351,8 +354,7 @@ export class SpaceEngine {
       if (a.y + a.h >= LANDING_Y) {
         a.alive = false;
         if (a.correct) {
-          this.running = false;
-          this.shake = 16;
+          this.setRunning(false);
           this.flash = { color: "#ff3355", a: 0.4 };
           this.burst(a.x + a.w / 2, a.y + a.h / 2, "#ff5d73");
           sfx("miss");
@@ -440,12 +442,10 @@ export class SpaceEngine {
       this.bullets.splice(bi, 1);
       this.burst(p.x + a.w / 2, p.y + a.h / 2, a.color, a.correct ? 30 : 18);
       if (a.correct) {
-        this.running = false;
-        this.shake = 8;
+        this.setRunning(false);
         this.flash = { color: "#7ee0b0", a: 0.22 };
         sfx("correct");
       } else {
-        this.shake = 10;
         this.flash = { color: "#ff3355", a: 0.25 };
         sfx("wrong");
       }
@@ -758,6 +758,15 @@ export class SpaceEngine {
 
   private drawHud() {
     const ctx = this.ctx;
+    const charge = 1 - this.cooldown / this.shotInterval;
+    ctx.fillStyle = "#102940";
+    ctx.fillRect(GAME_WIDTH - 116, GAME_HEIGHT - 24, 102, 12);
+    ctx.strokeStyle = "#b4c0d6";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(GAME_WIDTH - 116, GAME_HEIGHT - 24, 102, 12);
+    ctx.fillStyle = "#ffc933";
+    ctx.fillRect(GAME_WIDTH - 113, GAME_HEIGHT - 21, 96 * charge, 6);
+
     const active: { icon: string; left: number; color: string }[] = [];
     if (this.rapid > 0) active.push({ icon: PICKUP_ICONS.rapid, left: this.rapid / 6, color: PICKUP_COLORS.rapid });
     if (this.slow > 0) active.push({ icon: PICKUP_ICONS.slow, left: this.slow / 6, color: PICKUP_COLORS.slow });
@@ -802,7 +811,6 @@ export class SpaceEngine {
     this.drawBackground();
 
     ctx.save();
-    if (this.shake > 0) ctx.translate((Math.random() - 0.5) * this.shake, (Math.random() - 0.5) * this.shake);
 
     ctx.strokeStyle = "rgba(255,93,115,0.35)";
     ctx.setLineDash([6, 6]);

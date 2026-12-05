@@ -57,6 +57,110 @@
   touch-action: pan-y pinch-zoom;
 }
 
+.galaxy-layout:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .625rem;
+  align-items: start;
+  overflow-anchor: none;
+}
+
+.galaxy-panel {
+  block-size: clamp(9rem, 27svh, 13rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-gutter: stable;
+  border-inline-start: 4px solid var(--game-gold);
+}
+
+.galaxy-panel .arcade-question {
+  max-block-size: none;
+  overflow: visible;
+}
+
+.galaxy-panel .game-answer-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.galaxy-panel:has(> .fs-intro) {
+  overflow: hidden;
+}
+
+.galaxy-panel > .fs-intro {
+  block-size: 100%;
+}
+
+.galaxy-instructions {
+  min-block-size: 0;
+  inline-size: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.galaxy-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.galaxy-countdown span {
+  display: grid;
+  place-items: center;
+  min-inline-size: 1.65em;
+  padding: .15em .3em;
+  border: 2px solid var(--game-gold);
+  border-radius: 8px;
+  corner-shape: notch;
+  background: var(--surface);
+  color: var(--game-gold);
+  box-shadow: 0 4px var(--game-ink);
+  font: var(--type-h1)/1.1 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.fs-game[data-galaxy] .fs-pad > button {
+  height: auto;
+  min-height: 44px;
+  touch-action: none;
+}
+
+.game-page.is-fs .fs-game[data-galaxy] {
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 759px) {
+  .fs-game[data-galaxy] .refresh-game-hud > div:last-child {
+    inline-size: 100%;
+    gap: .25rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .galaxy-layout:not([hidden]) {
+    --galaxy-width: min(64%, max(17rem, calc((100svh - 13rem) * 640 / 420)));
+    grid-template-columns: minmax(0, var(--galaxy-width)) minmax(0, 1fr);
+    grid-template-rows: auto;
+    max-inline-size: 76rem;
+    inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  .galaxy-screen {
+    grid-area: 1 / 1;
+  }
+
+  .galaxy-panel {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    block-size: auto;
+    contain: size;
+  }
+}
+
 .game-page-scenery .game-page :is(.arena-panel, .game-instructions) {
   padding: .5rem .875rem;
 }
@@ -81,7 +185,7 @@
 
 /* Limit the playfield and its overlays together so a wide window does not increase their height. */
 @media (min-width: 900px) {
-  .game-page-scenery .fs-frame:not(.is-fs) .fs-stage[data-intro="false"] {
+  .game-page-scenery .fs-frame:not(.is-fs) .fs-stage[data-intro="false"]:not(.galaxy-screen) {
     inline-size: min(100%, max(22rem, calc((100svh - 22rem) * var(--arcade-aspect))));
     margin-inline: auto;
   }

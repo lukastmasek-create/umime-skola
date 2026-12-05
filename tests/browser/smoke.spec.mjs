@@ -63,22 +63,44 @@ test.describe("desktop arcade scaling", () => {
   }
 });
 
-test("Galaxy Defence contains scroll gestures and paging keys during play", async ({ page }) => {
+test("Galaxy Defence gives time to read and keeps the arena still through pause", async ({ page }) => {
+  await page.addInitScript(() => { window.__QUIZ_TEST__ = true; });
   await page.goto(`/cs/kurzy/zakladni/${course.slug}/kurz/3/hra/space-invaders`);
   const game = page.locator(".fs-game");
+  const canvas = game.locator("canvas");
+  const countdown = game.locator(".galaxy-countdown");
+  await expect(game.locator(".galaxy-instructions")).toContainText("mezerník");
   await game.locator(".fs-intro .arena-btn").click();
+  await expect(countdown).toBeVisible();
+  expect(await page.evaluate(() => window.__quizEngine.config.fireCooldown)).toBe(0.65);
+  expect(await page.evaluate(() => window.__quizEngine.running)).toBe(false);
   await expect(game).toHaveCSS("overscroll-behavior-y", "contain");
 
+  const playfield = await canvas.boundingBox();
+  const isWheelPrevented = () => canvas.evaluate((el) =>
+    !el.dispatchEvent(new WheelEvent("wheel", { deltaY: 100, bubbles: true, cancelable: true })),
+  );
   const isPagingPrevented = () => game.evaluate((arena) =>
     ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].every((code) =>
       !arena.dispatchEvent(new KeyboardEvent("keydown", { code, bubbles: true, cancelable: true })),
     ),
   );
   expect(await isPagingPrevented()).toBe(true);
+  expect(await isWheelPrevented()).toBe(true);
 
   await page.keyboard.press("p");
   await expect(game).not.toHaveAttribute("data-contain-game-scroll");
+  await expect(countdown).toBeHidden();
+  await expect(game.locator(".galaxy-panel")).toContainText("mezerník");
+  expect(await canvas.boundingBox()).toEqual(playfield);
   expect(await isPagingPrevented()).toBe(false);
+  expect(await isWheelPrevented()).toBe(false);
+
+  await page.keyboard.press("p");
+  await expect(countdown).toBeVisible();
+  await expect(countdown).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.__quizEngine.running)).toBe(true);
+  expect(await canvas.boundingBox()).toEqual(playfield);
 });
 
 test.describe("touch arcade controls", () => {

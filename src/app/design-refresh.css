@@ -333,12 +333,12 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   padding: .5rem 1rem;
   color: var(--muted);
 }
-.game-page .fs-stage[data-intro="true"] {
+.game-page .fs-stage[data-intro="true"]:not(.galaxy-screen) {
   display: grid;
   flex: 1 0 auto;
   min-height: 14rem;
 }
-.game-page .fs-stage[data-intro="true"] canvas {
+.game-page .fs-stage[data-intro="true"]:not(.galaxy-screen) canvas {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -353,12 +353,12 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   scroll-padding-block: .75rem;
 }
 .game-page.is-fs .fs-game > :not(.fs-stage) { flex-shrink: 0; }
-.game-page.is-fs .fs-stage[data-intro="false"] {
+.game-page.is-fs .fs-stage[data-intro="false"]:not(.galaxy-screen) {
   container-type: size;
   flex: 1 0 auto;
   min-height: clamp(8rem, 38dvh, 18rem);
 }
-.game-page.is-fs .fs-stage[data-intro="false"] canvas {
+.game-page.is-fs .fs-stage[data-intro="false"]:not(.galaxy-screen) canvas {
   position: absolute;
   inset: 0;
   margin: auto;

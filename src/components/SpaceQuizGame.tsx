@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ANSWER_LETTERS, GameAnswerList } from "@/components/arena/GameAnswerList";
 import { GameResultStat } from "@/components/arena/GameResultStat";
-import { SpaceEngine, GAME_HEIGHT, GAME_WIDTH, type EngineConfig } from "@/lib/space-engine";
+import { SpaceEngine, GAME_HEIGHT, GAME_WIDTH, SPACE_FIRE_COOLDOWN, type EngineConfig } from "@/lib/space-engine";
 import { PacmanEngine } from "@/lib/pacman-engine";
 import { SnakeEngine } from "@/lib/snake-engine";
 import { BreakoutEngine } from "@/lib/breakout-engine";
@@ -45,6 +45,7 @@ type Resolved = { kind: "correct" | "wrong" | "missed"; pts?: number };
 // Jak dlouho zůstane vysvětlení na obrazovce, než hra sama pokračuje.
 const AUTO_CONTINUE_MS = { correct: 4500, other: 7000 };
 const BASE_FIRE_COOLDOWN = 0.35;
+const WAVE_COUNTDOWN_SECONDS = 3;
 
 // Obtížnost: snadná je výchozí. Zpomaluje hru, prodlužuje čas na otázku, přidává životy a nápovědy.
 type Difficulty = "easy" | "normal" | "hard";
@@ -229,6 +230,7 @@ export function SpaceQuizGame({
 }) {
   const base = getGameText(locale);
   const ui = getGamesUiText(locale);
+  const isGalaxy = game === "space-invaders";
   // Had je nekonečná hra: otázky se opakují, dokud hráč nepřijde o všechny životy.
   const endless = game === "snake";
   // Hledání min: hráč si volí políčko, otázky se berou z kola a po špatné odpovědi přijde další.
@@ -251,6 +253,8 @@ export function SpaceQuizGame({
   const source = hasCourseQuestions ? questions : t.questions;
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const arenaRef = useRef<HTMLDivElement>(null);
+  const galaxyReadRef = useRef<HTMLDivElement>(null);
   const explainSinceRef = useRef(0);
   const nextStepRef = useRef<() => void>(() => {});
   const engineRef = useRef<QuizEngine | null>(null);
@@ -270,6 +274,7 @@ export function SpaceQuizGame({
   const [asked, setAsked] = useState(0);
   const [run, setRun] = useState<GameQuestion[]>([]);
   const [phase, setPhase] = useState<Phase>("intro");
+  const [countdown, setCountdown] = useState(0);
   const [qIndex, setQIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(DIFFICULTIES.easy.lives);
@@ -346,7 +351,10 @@ export function SpaceQuizGame({
     engineRef.current = engine;
     // Testovací háček: automatické testy (umime-art/../tests) si přes něj vezmou engine.
     if ((window as unknown as { __QUIZ_TEST__?: boolean }).__QUIZ_TEST__) (window as unknown as { __quizEngine?: QuizEngine }).__quizEngine = engine;
-    engine.loadQuestion([...ANSWER_LETTERS], 0, { fireCooldown: BASE_FIRE_COOLDOWN, alienSpeedFactor: 1 });
+    engine.loadQuestion([...ANSWER_LETTERS], 0, {
+      fireCooldown: game === "space-invaders" ? SPACE_FIRE_COOLDOWN : BASE_FIRE_COOLDOWN,
+      alienSpeedFactor: 1,
+    });
     return () => {
       engine.destroy();
       engineRef.current = null;
@@ -389,7 +397,7 @@ export function SpaceQuizGame({
       [...ANSWER_LETTERS],
       q.correctIndex,
       {
-        fireCooldown: BASE_FIRE_COOLDOWN * (1 - 0.2 * upgrades.fire),
+        fireCooldown: (isGalaxy ? SPACE_FIRE_COOLDOWN : BASE_FIRE_COOLDOWN) * (1 - 0.2 * upgrades.fire),
         alienSpeedFactor: (1 - 0.15 * upgrades.slow) * DIFFICULTIES[difficulty].speed,
         timeFactor: DIFFICULTIES[difficulty].time,
         round: index,
@@ -453,7 +461,12 @@ export function SpaceQuizGame({
     } else {
       loadQuestion(newRun[0], 0, newRun.length);
     }
-    engineRef.current?.setRunning(true);
+    startWave();
+  }
+
+  function startWave() {
+    engineRef.current?.setRunning(!isGalaxy);
+    if (isGalaxy) setCountdown(WAVE_COUNTDOWN_SECONDS);
     setPaused(false);
     setPhase("playing");
   }
@@ -491,7 +504,10 @@ export function SpaceQuizGame({
 
   function finishRun(survived: boolean) {
     reportAnswers();
-    engineRef.current?.loadQuestion([], 0, { fireCooldown: BASE_FIRE_COOLDOWN, alienSpeedFactor: 1 });
+    engineRef.current?.loadQuestion([], 0, {
+      fireCooldown: isGalaxy ? SPACE_FIRE_COOLDOWN : BASE_FIRE_COOLDOWN,
+      alienSpeedFactor: 1,
+    });
     sfx(survived ? "win" : "lose");
     const comboBonus = bestCombo > 1 ? bestCombo * 3 : 0;
     const nextCoins = coins + score + comboBonus;
@@ -531,9 +547,7 @@ export function SpaceQuizGame({
     setQIndex(next);
     setResolved(null);
     loadQuestion(run[next], next, run.length);
-    engineRef.current?.setRunning(true);
-    setPaused(false);
-    setPhase("playing");
+    startWave();
   }
 
   function enterExplain() {
@@ -549,7 +563,7 @@ export function SpaceQuizGame({
   }
 
   function resumeGame() {
-    if (phase === "playing") engineRef.current?.setRunning(true);
+    if (phase === "playing" && countdown === 0) engineRef.current?.setRunning(true);
     setPaused(false);
   }
 
@@ -683,12 +697,9 @@ export function SpaceQuizGame({
   });
 
   useEffect(() => {
-    if (phase !== "explain" || paused) return;
+    if (isGalaxy || phase !== "explain" || paused) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.code !== "Space" && e.code !== "Enter") return;
-      if (game === "space-invaders" && e.code === "Space" && !(e.target instanceof HTMLButtonElement)) {
-        e.preventDefault();
-      }
       if (e.repeat) return;
       if (Date.now() - explainSinceRef.current < 500) return;
       e.preventDefault();
@@ -696,12 +707,12 @@ export function SpaceQuizGame({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [game, phase, paused]);
+  }, [isGalaxy, phase, paused]);
 
   // Akční hry jedou po sobě: po vysvětlení se sama načte další otázka,
   // dokud hráč hru nepozastaví. U posledního kola nebo po prohře se nepokračuje.
   useEffect(() => {
-    if (phase !== "explain" || paused || !resolved) return;
+    if (isGalaxy || phase !== "explain" || paused || !resolved) return;
     if (lives <= 0 || qIndex + 1 >= run.length) return;
     const delay = resolved.kind === "correct" ? AUTO_CONTINUE_MS.correct : AUTO_CONTINUE_MS.other;
     const id = window.setInterval(() => {
@@ -713,7 +724,21 @@ export function SpaceQuizGame({
       }
     }, 100);
     return () => window.clearInterval(id);
-  }, [phase, paused, resolved, lives, qIndex, run.length]);
+  }, [isGalaxy, phase, paused, resolved, lives, qIndex, run.length]);
+
+  useEffect(() => {
+    if (phase !== "playing" || paused || countdown <= 0) return;
+    const id = window.setTimeout(() => {
+      if (countdown === 1) engineRef.current?.setRunning(true);
+      setCountdown(countdown - 1);
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [phase, paused, countdown]);
+
+  useEffect(() => {
+    if (!isGalaxy || (phase !== "playing" && phase !== "explain")) return;
+    galaxyReadRef.current?.focus({ preventScroll: true });
+  }, [isGalaxy, paused, phase, qIndex]);
 
   // Pauza klávesou P nebo Esc a automaticky, když hráč přepne na jinou záložku.
   useEffect(() => {
@@ -736,20 +761,245 @@ export function SpaceQuizGame({
 
   const question = run[qIndex];
   const promptId = useId();
-  const containGameScroll = game === "space-invaders" && phase === "playing" && !paused;
+  const containGameScroll = isGalaxy && phase === "playing" && !paused;
+  useEffect(() => {
+    const arena = arenaRef.current;
+    if (!containGameScroll || !arena) return;
+    const canScrollPanel = (target: EventTarget | null) => {
+      const panel = target instanceof Element && target.closest(".galaxy-panel");
+      return panel && panel.scrollHeight > panel.clientHeight;
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !canScrollPanel(e.target)) e.preventDefault();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.code) && !canScrollPanel(e.target)) {
+        e.preventDefault();
+      }
+      if (countdown > 0 && e.code === "Space" && e.target instanceof Element && arena.contains(e.target) &&
+          !e.target.closest("button, a[href], input, select, textarea, summary")) {
+        e.preventDefault();
+      }
+    };
+    arena.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      arena.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [containGameScroll, countdown]);
   const showExplanation = phase === "explain" && question && resolved;
   const lastQuestion = qIndex + 1 >= run.length;
-  const autoContinuing = lives > 0 && !lastQuestion;
+  const runTotal = phase === "intro" ? Math.min(runLength(level), source.length) : run.length;
+  const displayedLives = phase === "intro" ? DIFFICULTIES[difficulty].lives + upgrades.life : Math.max(lives, 0);
+  const autoContinuing = !isGalaxy && lives > 0 && !lastQuestion;
   const autoDelay = resolved?.kind === "correct" ? AUTO_CONTINUE_MS.correct : AUTO_CONTINUE_MS.other;
 
   function setHeld(key: HeldKey, down: boolean) {
     engineRef.current?.setInput({ [key]: down });
   }
 
+  const hint = phase === "playing" && hintOut && question && (
+    <p className="rounded-xl accent-fill px-4 py-2 text-sm font-semibold">
+      💡 {t.hintText.replace("{a}", `„${question.options[hintOut[0]]}“`).replace("{b}", `„${question.options[hintOut[1]]}“`)}
+    </p>
+  );
+
+  const questionPanel = (phase === "playing" || phase === "explain") && question && (
+    <div
+      key={qIndex}
+      className={`arcade-question ${isGalaxy ? "" : "arena-panel"}`}
+      role="region"
+      aria-labelledby={promptId}
+      tabIndex={0}
+      ref={isGalaxy ? galaxyReadRef : undefined}
+      style={isGalaxy ? undefined : { borderColor: "rgba(255,201,51,.55)" }}
+    >
+      <p id={promptId} className="refresh-game-prompt text-lg font-bold">{question.prompt}</p>
+      <GameAnswerList answers={question.options} eliminated={hintOut ?? undefined} />
+      {isGalaxy && hint && <div className="mt-2">{hint}</div>}
+    </div>
+  );
+
+  const intro = phase === "intro" && (
+    <div className={`fs-intro flex flex-col gap-3 ${isGalaxy ? "items-start" : "items-center justify-center bg-[var(--surface)] p-4 text-center"}`}>
+      {!isGalaxy && <span aria-hidden className="arena-emoji shrink-0">{emoji}</span>}
+      <section
+        className={isGalaxy ? "galaxy-instructions" : "game-instructions w-full max-w-prose text-start"}
+        tabIndex={isGalaxy ? 0 : undefined}
+        aria-labelledby={isGalaxy ? promptId : undefined}
+      >
+        <h2 id={isGalaxy ? promptId : undefined} className={isGalaxy ? "type-h4" : "mb-2"}>{ui.howTo}</h2>
+        <p className="text-sm">{t.intro}</p>
+        <p className="mt-2 text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
+        {isGalaxy && (
+          <>
+            <p className="mt-2 text-sm text-[var(--muted)]">↔ {t.touchControls}</p>
+            <p className="mt-2 text-sm text-[var(--muted)]">💡 {t.tipDodge}</p>
+          </>
+        )}
+      </section>
+      <button
+        type="button"
+        onClick={() => startRun()}
+        autoFocus={!isGalaxy}
+        className="arena-btn shrink-0"
+      >
+        ▶ {t.start}
+      </button>
+    </div>
+  );
+
+  const pause = paused && (
+    <div
+      className={`flex flex-col gap-3 ${isGalaxy ? "items-start" : "absolute inset-0 items-center justify-center-safe overflow-y-auto bg-[var(--background)]/95 p-3 text-center"}`}
+      ref={isGalaxy ? galaxyReadRef : undefined}
+      tabIndex={isGalaxy ? -1 : undefined}
+    >
+      <h2 className={isGalaxy ? "type-h4" : "text-2xl font-extrabold"} style={{ fontFamily: "var(--font-heading)" }}>
+        ⏸ {t.paused}
+      </h2>
+      {isGalaxy && <p className="max-w-prose">{t.intro}</p>}
+      <p className="max-w-prose text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
+      {isGalaxy && <p className="text-sm text-[var(--muted)]">↔ {t.touchControls}</p>}
+      <button
+        type="button"
+        onClick={resumeGame}
+        autoFocus={!isGalaxy}
+        className="arena-btn shrink-0"
+      >
+        ▶ {t.resume}
+      </button>
+      <button
+        type="button"
+        onClick={endRunEarly}
+        className="text-sm font-semibold text-white/80 underline hover:text-white"
+      >
+        {t.endRun}
+      </button>
+    </div>
+  );
+
+  const explanation = showExplanation && (
+    <div
+      className={`flex flex-col gap-3 ${isGalaxy ? "" : "arena-panel"}`}
+      ref={isGalaxy ? galaxyReadRef : undefined}
+      tabIndex={isGalaxy ? -1 : undefined}
+    >
+      {isGalaxy && <h2 className="refresh-game-prompt font-bold">{question.prompt}</h2>}
+      <p
+        className={`pill self-start px-3 py-1.5 text-sm font-semibold ${
+          resolved.kind === "correct"
+            ? "bg-[color-mix(in_srgb,var(--accent-green)_20%,var(--surface))] text-[var(--foreground)]"
+            : "bg-[color-mix(in_srgb,var(--danger)_18%,var(--surface))] text-[var(--foreground)]"
+        }`}
+      >
+        {resolved.kind === "correct"
+          ? `${t.correct} +${resolved.pts}`
+          : resolved.kind === "missed"
+            ? t.missed
+            : t.wrong}
+      </p>
+      <div className="rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
+        <p className="mb-1 font-semibold">
+          💡 {t.whyCorrect}: <span className="text-[#ffc933]">{question.options[question.correctIndex]}</span>
+        </p>
+        <p className="text-[var(--muted)]">{question.explanation}</p>
+      </div>
+      {autoContinuing && (
+        <div
+          className="h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(100 - (autoElapsed / autoDelay) * 100)}
+        >
+          <div
+            className="h-full bg-[var(--brand-fill)]"
+            style={{ width: `${Math.max(0, 100 - (autoElapsed / autoDelay) * 100)}%`, transition: "width 0.1s linear" }}
+          />
+        </div>
+      )}
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          onClick={nextStep}
+          className="arena-btn"
+        >
+          {lives <= 0 || lastQuestion ? t.finish : t.next}
+        </button>
+        {autoContinuing && (
+          <button
+            type="button"
+            onClick={paused ? resumeGame : pauseGame}
+            className="btn-bouncy bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold"
+          >
+            {paused ? `▶ ${t.resume}` : `⏸ ${t.pause}`}
+          </button>
+        )}
+      </div>
+      {!isGalaxy && (
+        <p className="text-xs text-[var(--faint)]">
+          ⎵ {t.pressSpace}
+          {autoContinuing ? ` · ${t.autoContinue}` : ""}
+        </p>
+      )}
+    </div>
+  );
+
+  const stage = (
+    <div
+      className={`fs-stage arena-screen refresh-game-screen relative overflow-hidden rounded-2xl ${isGalaxy ? "galaxy-screen" : ""}`}
+      data-intro={phase === "intro"}
+      hidden={phase === "result"}
+      style={{ "--arcade-aspect": `${GAME_WIDTH} / ${GAME_HEIGHT}` } as CSSProperties}
+    >
+      <canvas
+        ref={canvasRef}
+        width={GAME_WIDTH}
+        height={GAME_HEIGHT}
+        className="block h-auto w-full"
+        style={{ aspectRatio: "var(--arcade-aspect)", touchAction: "none" }}
+      />
+      {toast && !flash && (
+        <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
+          <span className="rounded-xl bg-[#7ee0b0] px-3 py-2 text-center text-xs font-semibold text-[#12293b] shadow-lg">
+            {toast}
+          </span>
+        </div>
+      )}
+      {flash && (
+        <div className="pointer-events-none absolute inset-s-2 inset-e-16 top-3 flex justify-center">
+          <span className="pill bg-[var(--danger-fill)] px-4 py-2 text-center text-sm text-white">{flash}</span>
+        </div>
+      )}
+      {phase === "playing" && !paused && (
+        <button
+          type="button"
+          onClick={pauseGame}
+          aria-label={t.pause}
+          title={`${t.pause} (P)`}
+          className="absolute right-2 top-2 flex size-11 items-center justify-center rounded-full border-2 border-white/50 bg-[#101e34] text-sm text-white hover:bg-[#243f60]"
+        >
+          ⏸
+        </button>
+      )}
+      {!isGalaxy && intro}
+      {!isGalaxy && pause}
+      {countdown > 0 && phase === "playing" && !paused && (
+        <div className="galaxy-countdown" role="status" aria-label={t.start}>
+          <span>{countdown}</span>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div
+      ref={arenaRef}
       className="fs-game arena-stage refresh-game-shell flex flex-col gap-4 p-4 sm:p-6"
       data-arena={GAME_ARENA_TONE[game]}
+      data-galaxy={isGalaxy || undefined}
       data-phase={phase}
       data-contain-game-scroll={containGameScroll || undefined}
     >
@@ -776,32 +1026,32 @@ export function SpaceQuizGame({
           >
             {muted ? "🔇" : "🔊"}
           </button>
-          {phase !== "intro" && (
+          {(phase !== "intro" || isGalaxy) && (
             <>
             <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
-              {t.question} {Math.min(qIndex + 1, run.length)}
-              {endless ? "" : `/${run.length}`}
+              {t.question} {Math.min(qIndex + 1, runTotal)}
+              {endless ? "" : `/${runTotal}`}
             </span>
             <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
-              {t.lives}: {"❤️".repeat(Math.max(lives, 0)) || "💀"}
+              {t.lives}: {isGalaxy ? `❤️ ${displayedLives}` : "❤️".repeat(displayedLives) || "💀"}
             </span>
             <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
               {t.score}: {score}
             </span>
-            {combo > 1 && (
+            {!isGalaxy && combo > 1 && (
               <span className="pill bg-[var(--accent-yellow)] px-3 py-1.5 text-black">
                 🔥 {t.combo} ×{combo}
               </span>
             )}
-            {phase === "playing" && (
+            {(phase === "playing" || (isGalaxy && phase !== "result")) && (
               <button
                 type="button"
                 onClick={useHint}
-                disabled={hintsLeft <= 0 || !!hintOut || paused}
+                disabled={phase !== "playing" || hintsLeft <= 0 || !!hintOut || paused}
                 title={t.hintUsed}
                 className="btn-bouncy rounded-full border-2 border-[var(--border-soft)] bg-[var(--surface)] px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {t.hint} · {hintsLeft}
+                {t.hint} · {phase === "intro" ? DIFFICULTIES[difficulty].hints : hintsLeft}
               </button>
             )}
             </>
@@ -809,107 +1059,28 @@ export function SpaceQuizGame({
         </div>
       </div>
 
-      {(phase === "playing" || phase === "explain") && question && (
-        <div key={qIndex} className="arcade-question arena-panel" role="region" aria-labelledby={promptId} tabIndex={0} style={{ borderColor: "rgba(255,201,51,.55)" }}>
-          <p id={promptId} className="refresh-game-prompt text-lg font-bold">{question.prompt}</p>
-          <GameAnswerList answers={question.options} eliminated={hintOut ?? undefined} />
+      {isGalaxy ? (
+        <div className="galaxy-layout" hidden={phase === "result"}>
+          <div className="galaxy-panel arena-panel" key={paused ? "paused" : `${phase}:${qIndex}`}>
+            {phase === "intro" ? intro : paused ? pause : showExplanation ? explanation : questionPanel}
+          </div>
+          {stage}
         </div>
+      ) : (
+        <>
+          {questionPanel}
+          {phase === "playing" && qIndex === 0 && !paused && (
+            <p className="fs-tip arena-panel game-instructions text-sm">⌨️ {t.controls}</p>
+          )}
+          {hint}
+          {stage}
+        </>
       )}
-
-      {phase === "playing" && qIndex === 0 && !paused && (
-        <p className="fs-tip arena-panel game-instructions text-sm">⌨️ {t.controls}</p>
-      )}
-
-      {phase === "playing" && hintOut && question && (
-        <p className="rounded-xl accent-fill px-4 py-2 text-sm font-semibold">
-          💡 {t.hintText.replace("{a}", `„${question.options[hintOut[0]]}“`).replace("{b}", `„${question.options[hintOut[1]]}“`)}
-        </p>
-      )}
-
-      <div
-        className="fs-stage arena-screen refresh-game-screen relative overflow-hidden rounded-2xl"
-        data-intro={phase === "intro"}
-        hidden={phase === "result"}
-        style={{ "--arcade-aspect": `${GAME_WIDTH} / ${GAME_HEIGHT}` } as CSSProperties}
-      >
-        <canvas
-          ref={canvasRef}
-          width={GAME_WIDTH}
-          height={GAME_HEIGHT}
-          className="block h-auto w-full"
-          style={{ aspectRatio: "var(--arcade-aspect)", touchAction: "none" }}
-        />
-        {toast && !flash && (
-          <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
-            <span className="rounded-xl bg-[#7ee0b0] px-3 py-2 text-center text-xs font-semibold text-[#12293b] shadow-lg">
-              {toast}
-            </span>
-          </div>
-        )}
-        {flash && (
-          <div className="pointer-events-none absolute inset-s-2 inset-e-16 top-3 flex justify-center">
-            <span className="pill bg-[var(--danger-fill)] px-4 py-2 text-center text-sm text-white">{flash}</span>
-          </div>
-        )}
-        {phase === "playing" && !paused && (
-          <button
-            type="button"
-            onClick={pauseGame}
-            aria-label={t.pause}
-            title={`${t.pause} (P)`}
-            className="absolute right-2 top-2 flex size-11 items-center justify-center rounded-full border-2 border-white/50 bg-[#101e34] text-sm text-white hover:bg-[#243f60]"
-          >
-            ⏸
-          </button>
-        )}
-        {phase === "intro" && (
-          <div className="fs-intro flex flex-col items-center justify-center gap-3 bg-[var(--surface)] p-4 text-center">
-            <span aria-hidden className="arena-emoji shrink-0">{emoji}</span>
-            <section className="game-instructions w-full max-w-prose text-start">
-              <h2 className="mb-2">{ui.howTo}</h2>
-              <p className="text-sm">{t.intro}</p>
-              <p className="mt-2 text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
-              {game === "space-invaders" && <p className="mt-2 text-sm text-[var(--muted)]">💡 {t.tipDodge}</p>}
-            </section>
-            <button
-              type="button"
-              onClick={() => startRun()}
-              autoFocus
-              className="arena-btn shrink-0"
-            >
-              ▶ {t.start}
-            </button>
-          </div>
-        )}
-        {paused && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center-safe gap-3 overflow-y-auto bg-[var(--background)]/95 p-3 text-center">
-            <p className="text-2xl font-extrabold text-white" style={{ fontFamily: "var(--font-heading)" }}>
-              ⏸ {t.paused}
-            </p>
-            <p className="max-w-prose text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
-            <button
-              type="button"
-              onClick={resumeGame}
-              autoFocus
-              className="arena-btn shrink-0"
-            >
-              ▶ {t.resume}
-            </button>
-            <button
-              type="button"
-              onClick={endRunEarly}
-              className="text-sm font-semibold text-white/80 underline hover:text-white"
-            >
-              {t.endRun}
-            </button>
-          </div>
-        )}
-      </div>
 
       {phase === "intro" && (
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
-            {!endless && (
+            {!endless && !isGalaxy && (
               <span className="pill bg-[var(--surface-muted)] px-3 py-1.5">
                 {ui.length}: {Math.min(runLength(level), source.length)} {ui.questions}
               </span>
@@ -980,8 +1151,8 @@ export function SpaceQuizGame({
         </div>
       )}
 
-      {phase === "playing" && !pad && (
-        <div className="fs-pad flex items-center justify-center gap-3">
+      {(phase === "playing" || (isGalaxy && phase === "explain")) && !pad && (
+        <div className="fs-pad flex items-center justify-center gap-3" inert={isGalaxy && (phase !== "playing" || paused || countdown > 0)}>
           <HoldButton
             onHold={(down) => setHeld("left", down)}
             label="←"
@@ -1005,64 +1176,7 @@ export function SpaceQuizGame({
         </div>
       )}
 
-      {showExplanation && (
-        <div className="arena-panel flex flex-col gap-3">
-          <p
-            className={`pill self-start px-3 py-1.5 text-sm font-semibold ${
-              resolved.kind === "correct"
-                ? "bg-[color-mix(in_srgb,var(--accent-green)_20%,var(--surface))] text-[var(--foreground)]"
-                : "bg-[color-mix(in_srgb,var(--danger)_18%,var(--surface))] text-[var(--foreground)]"
-            }`}
-          >
-            {resolved.kind === "correct"
-              ? `${t.correct} +${resolved.pts}`
-              : resolved.kind === "missed"
-                ? t.missed
-                : t.wrong}
-          </p>
-          <div className="rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
-            <p className="mb-1 font-semibold">
-              💡 {t.whyCorrect}: <span className="text-[#ffc933]">{question.options[question.correctIndex]}</span>
-            </p>
-            <p className="text-[var(--muted)]">{question.explanation}</p>
-          </div>
-          {autoContinuing && (
-            <div
-              className="h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(100 - (autoElapsed / autoDelay) * 100)}
-            >
-              <div
-                className="h-full bg-[var(--brand-fill)]"
-                style={{ width: `${Math.max(0, 100 - (autoElapsed / autoDelay) * 100)}%`, transition: "width 0.1s linear" }}
-              />
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={nextStep}
-              className="arena-btn"
-            >
-              {lives <= 0 || lastQuestion ? t.finish : t.next}
-            </button>
-            {autoContinuing && (
-              <button
-                type="button"
-                onClick={paused ? resumeGame : pauseGame}
-                className="btn-bouncy bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold"
-              >
-                {paused ? `▶ ${t.resume}` : `⏸ ${t.pause}`}
-              </button>
-            )}
-          </div>
-          <p className="text-xs text-[var(--faint)]">
-            ⎵ {t.pressSpace}
-            {autoContinuing ? ` · ${t.autoContinue}` : ""}
-          </p>
-        </div>
-      )}
+      {!isGalaxy && explanation}
 
       {phase === "result" && (
         <div className="flex flex-col gap-5">
