@@ -42,7 +42,8 @@ body:has(> main.world > .dash)::after {
 }
 @media print, (forced-colors: active) {
   body:has(> main.world > .dash)::before,
-  body:has(> main.world > .dash)::after { display: none; }
+  body:has(> main.world > .dash)::after,
+  .dash-space-sky { display: none; }
 }
 body:has(> main.world > .dash) > footer.site-footer.chrome-px {
   background: transparent !important;
@@ -227,6 +228,49 @@ body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky,
 }
 @media (min-width: 1280px) {
   .dash-main { padding-inline: clamp(32px, 3.2vw, 56px); }
+}
+
+.dash-space-sky {
+  position: relative;
+  block-size: clamp(4.5rem, 9vw, 7rem);
+  overflow: clip;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background:
+    url("/base/planets/earth.webp") 4% 50% / clamp(5.25rem, 10vw, 8rem) auto no-repeat,
+    url("/base/planets/moon.webp") 29% 15% / clamp(1.75rem, 4vw, 2.75rem) auto no-repeat,
+    url("/base/planets/asteroids.webp") 55% 100% / clamp(2.5rem, 6vw, 4.75rem) auto no-repeat,
+    url("/base/planets/saturn.webp") 100% 50% / clamp(8.75rem, 17vw, 13rem) auto no-repeat;
+}
+.dash-space-sky::before,
+.dash-space-sky::after {
+  content: "";
+  position: absolute;
+  top: 27%;
+  left: 36%;
+  width: clamp(2.75rem, 7vw, 5.5rem);
+  height: 10px;
+  rotate: -22deg;
+  opacity: .7;
+  background: linear-gradient(90deg, transparent, var(--d-sky) 82%, var(--d-cream) 82%);
+  clip-path: polygon(0 40%, 38% 40%, 38% 30%, 64% 30%, 64% 20%, 82% 20%, 82% 0, 100% 0,
+    100% 100%, 82% 100%, 82% 80%, 64% 80%, 64% 70%, 38% 70%, 38% 60%, 0 60%);
+}
+.dash-space-sky::after {
+  top: 53%;
+  left: 57%;
+  width: clamp(1.75rem, 4vw, 3.5rem);
+  height: 7px;
+  background: linear-gradient(90deg, transparent, var(--d-violet) 82%, var(--d-cream) 82%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .dash-space-sky::before { animation: dash-comet-glide 9s ease-in-out -2s infinite; }
+  :root:not([data-motion="off"]) .dash-space-sky::after { animation: dash-comet-glide 13s ease-in-out -7s infinite; }
+}
+@keyframes dash-comet-glide {
+  0%, 100% { opacity: 0; translate: -.65rem .3rem; }
+  24%, 58% { opacity: .85; }
+  82% { opacity: 0; translate: 1.25rem -.5rem; }
 }
 
 .dash-hero {

@@ -138,6 +138,7 @@ export function DashboardView({
       <ReturnNudgeSlot />
       <DashSidebar t={t} hrefs={hrefs} settingsHref={`${p}/nastaveni`} settingsLabel={settingsLabel} />
       <div className="dash-main">
+        <div className="dash-space-sky" aria-hidden="true" />
         <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
 
         <div className={`dash-layout${guest ? " dash-layout--guest" : ""}`}>
