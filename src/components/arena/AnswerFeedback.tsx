@@ -1,8 +1,9 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
+import { emitGameAnswer } from "./game-life-bus";
 import "./answer-feedback.css";
 
 export type AnswerFeedbackKind = "correct" | "wrong" | "missed" | "timeUp";
@@ -48,6 +49,11 @@ export function AnswerFeedback({
   const why = explanation?.trim();
   const showWhy = !!why && (!ok || showWhyOnCorrect) && !compact;
   const showWhyCompact = !!why && !ok && compact;
+
+  // Oživovací vrstva her (GameLife) reaguje na každou novou reakci.
+  useEffect(() => {
+    emitGameAnswer(kind === "correct");
+  }, [kind, key]);
 
   return (
     <div className={`afb ${ok ? "afb-ok" : "afb-miss"} ${compact ? "afb-compact" : ""}`} role="status" aria-live="polite">

@@ -107,6 +107,7 @@ export function voxelizeGeometry(source: THREE.BufferGeometry, unit: number, max
 
   const out: number[] = [];
   const nor: number[] = [];
+  const cells: number[] = [];
   const faces: number[] = [];
   const visible = new Uint8Array(filled.length);
   for (const axis of AXES) {
@@ -133,6 +134,12 @@ export function voxelizeGeometry(source: THREE.BufferGeometry, unit: number, max
           p[v] += t * step[v];
           if (sign > 0) p[axis] += step[axis];
           out.push(p[0], p[1], p[2]);
+          // Souřadnice v mřížce kostek (w = 0 znamená „je kostičková“); shader podle nich kreslí spáry.
+          const q = [g[0], g[1], g[2]];
+          q[u] += s;
+          q[v] += t;
+          if (sign > 0) q[axis] += 1;
+          cells.push(q[0], q[1], q[2], 0);
           nor.push(axis === 0 ? sign : 0, axis === 1 ? sign : 0, axis === 2 ? sign : 0);
         }
         faces.push(start, start + 1, start + 2, start, start + 2, start + 3);
@@ -149,9 +156,74 @@ export function voxelizeGeometry(source: THREE.BufferGeometry, unit: number, max
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(out, 3));
   geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  geo.setAttribute(VOXEL_GRID_ATTRIBUTE, new THREE.Float32BufferAttribute(cells, 4));
   geo.setIndex(faces);
   geo.computeBoundingSphere();
   return geo;
+}
+
+export const VOXEL_GRID_ATTRIBUTE = "voxelCell";
+
+// Avatar look: every cube shows a thin dark seam with a light bevel above it and a slightly different
+// tint, like the voxel avatar renders. The fragment shader reads the cube-grid coordinates stored with
+// the geometry (`voxelCell`, w = 0). Meshes without the attribute get WebGL's default (0, 0, 0, 1), and
+// w = 1 switches the effect off, so a patched material can stay shared with smooth meshes.
+// Seams fade out when a cube is only a few pixels on screen, so distant objects do not turn grey.
+export function applyVoxelLook(material: THREE.Material, strength = 1) {
+  if (material.userData.voxelLook) return;
+  material.userData.voxelLook = true;
+  const previous = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous?.call(material, shader, renderer);
+    shader.uniforms.voxelSeam = { value: strength };
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+attribute vec4 ${VOXEL_GRID_ATTRIBUTE};
+varying vec4 vVoxelCell;
+varying vec3 vVoxelAxis;`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+vVoxelCell = ${VOXEL_GRID_ATTRIBUTE};
+vVoxelAxis = abs(normal);`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform float voxelSeam;
+varying vec4 vVoxelCell;
+varying vec3 vVoxelAxis;
+float voxelHash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }`,
+      )
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+if (vVoxelCell.w < 0.5) {
+  vec2 uv = vVoxelAxis.x > 0.5 ? vVoxelCell.yz : (vVoxelAxis.y > 0.5 ? vVoxelCell.xz : vVoxelCell.xy);
+  vec2 f = fract(uv);
+  vec2 px = max(fwidth(uv), vec2(1e-4));
+  // How many pixels one cube covers: below ~5 px the seams fade away.
+  float visible = smoothstep(0.32, 0.16, max(px.x, px.y));
+  vec2 edgeLo = smoothstep(px * 0.6, px * 1.6, f);
+  vec2 edgeHi = smoothstep(px * 0.6, px * 1.6, 1.0 - f);
+  float seam = 1.0 - edgeLo.x * edgeLo.y * edgeHi.x * edgeHi.y;
+  vec2 bevel = smoothstep(px * 1.4, px * 3.2, 1.0 - f);
+  float light = (1.0 - bevel.y) * (1.0 - seam);
+  vec3 cellId = floor(vVoxelCell.xyz - vVoxelAxis * 0.5 + 1e-3);
+  float tint = 0.94 + 0.1 * voxelHash(cellId);
+  diffuseColor.rgb *= mix(1.0, tint, visible * voxelSeam);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.22 + 0.03, light * visible * voxelSeam * 0.7);
+  diffuseColor.rgb *= 1.0 - seam * 0.3 * visible * voxelSeam;
+}`,
+      );
+  };
+  const previousKey = material.customProgramCacheKey.bind(material);
+  material.customProgramCacheKey = () => `${previousKey()}|voxel-look`;
+  material.needsUpdate = true;
 }
 
 // Cache key: the geometry itself, or for built-in shapes their type and parameters, so copies
@@ -171,7 +243,8 @@ function cacheKey(geo: THREE.BufferGeometry, unit: number, minCells: number): un
 // Swaps every plain mesh in `root` for its voxel version. Geometries are cached per source
 // (shared kit geometry is voxelized once). Textured, sprite-like or flagged meshes stay smooth.
 // `minCells`: how many cubes small parts get across at least (more = finer faces, more triangles).
-export function voxelizeObject(root: THREE.Object3D, unit: number, cache: VoxelCache, minCells = 8) {
+// `look` adds the avatar-style seams and per-cube tint (see applyVoxelLook).
+export function voxelizeObject(root: THREE.Object3D, unit: number, cache: VoxelCache, minCells = 8, look = false) {
   // Parts later in the tree are usually details on earlier ones, so each gets a slightly larger lift.
   let order = 0;
   root.traverse((obj) => {
@@ -187,7 +260,10 @@ export function voxelizeObject(root: THREE.Object3D, unit: number, cache: VoxelC
       voxel = voxelizeGeometry(mesh.geometry, unit, 48, Math.min(order, 40) * unit * 0.012, minCells);
       cache.set(key, voxel);
     }
-    if (voxel) mesh.geometry = voxel;
+    if (voxel) {
+      mesh.geometry = voxel;
+      if (look) for (const m of mats) applyVoxelLook(m);
+    }
   });
 }
 

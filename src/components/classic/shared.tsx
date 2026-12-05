@@ -58,7 +58,11 @@ export function GameFrame({
         <div className="flex flex-wrap gap-2">
           {stats.map((s) => (
             <span key={s.label} className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
-              {s.label}: <span className="tabular-nums">{s.value}</span>
+              {s.label}: {/^\d+:\d\d$/.test(s.value) ? (
+                <span className="tabular-nums">{s.value}</span>
+              ) : (
+                <span key={s.value} className="glife-stat tabular-nums">{s.value}</span>
+              )}
             </span>
           ))}
         </div>
