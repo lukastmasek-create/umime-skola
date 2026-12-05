@@ -34,7 +34,7 @@ test("the existing Games fragment reaches the lobby without JavaScript", async (
   try {
     await page.goto("/en#hrat");
     const lobby = page.locator(".home-games");
-    const heading = lobby.getByRole("heading");
+    const heading = lobby.getByRole("heading", { level: 2, name: "What shall we play today?" });
     await expect(heading).toBeInViewport({ ratio: 1 });
     await expect(heading).toHaveAttribute("id", "hrat");
     await expect(lobby.getByRole("tabpanel").getByRole("link")).toHaveCount(4);
