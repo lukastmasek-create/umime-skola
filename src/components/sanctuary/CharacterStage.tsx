@@ -17,6 +17,7 @@ import type { FormState } from "@/components/Avatar3D";
 import { EVOLUTION_CHARACTER_IDS, isEvolutionCharacter, type EvolutionCharacterId } from "@/lib/voxel-evolution-characters";
 import { EVOLUTION_SHOWCASE, evolutionFormSpec, evolutionShowcaseForms } from "@/lib/voxel-evolution-forms";
 import { getProfileAvatarForms } from "@/lib/voxel-forms";
+import { branchVariantSpec, evolutionPreviewGraph } from "@/lib/voxel-evolution-branches";
 import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 
 const ZOOM_STEP = 0.15;
@@ -57,8 +58,10 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const cs = locale === "cs";
   const previewLabel = previewId ? EVOLUTION_SHOWCASE[previewId][cs ? "cs" : "name"] : avatarLabel;
   const availableForms = previewId ? evolutionShowcaseForms(previewId) : getProfileAvatarForms(appearance.avatar);
+  const graph=previewId?evolutionPreviewGraph(previewId,availableForms):null;
+  const node=graph?.find(n=>n.index===(formState.on?formState.index??0:-1));
   const activeForm = formState.on ? availableForms[formState.index ?? 0] : undefined;
-  const formSpec = activeForm ? themedVehicleSpec(activeForm) ?? evolutionFormSpec(activeForm.kind) : undefined;
+  const formSpec = activeForm ? branchVariantSpec(activeForm) ?? themedVehicleSpec(activeForm) ?? evolutionFormSpec(activeForm.kind) : undefined;
   const formLabel = activeForm ? (formSpec?.[cs ? "cs" : "name"] ?? activeForm.kind.replaceAll("-", " ")) : previewLabel;
   const [zoomUi, setZoomUi] = useState(1);
   const [environment, setEnvironment] = useState(true);
@@ -307,13 +310,13 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
             <label htmlFor={`${uid}form`}>{cs?"Podoba":"Form"}</label>
             <select id={`${uid}form`} value={formState.on?formState.index??0:-1} onChange={event=>viewRef.current?.selectForm?.(Number(event.target.value))}>
               <option value={-1}>{cs?"Postava":"Base character"}</option>
-              {availableForms.map((form,index)=>{const spec=themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={index} value={index}>{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}
+              {graph ? (["a","b","extras"] as const).map(branch=><optgroup key={branch} label={branch==="a"?(cs?"Větev A":"Evolution A"):branch==="b"?(cs?"Větev B":"Evolution B"):(cs?"Další podoby":"Other forms")}>{graph.filter(n=>n.branch===branch).map(n=>{const form=availableForms[n.index];if(!form)return null;const spec=branchVariantSpec(form)??themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={n.id} value={n.index}>{n.tier===2?"★ ":""}{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}</optgroup>) : availableForms.map((form,index)=>{const spec=themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={index} value={index}>{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}
             </select>
             <button type="button" className="sx-btn" data-variant="ghost" aria-pressed={environment} aria-label={cs?"Miniaturní svět":"Miniature world"} title={cs?"Miniaturní svět":"Miniature world"} onClick={()=>{const next=!environment;viewRef.current?.setEnvironmentVisible?.(next);setEnvironment(next);}}><Icon d="M3 19L10 6L14 12L17 8L22 19Z M5 19H20"/></button>
           </div>
-          <button type="button" className="sx-btn sx-stage-main-action" aria-label={formState.back ? transformLabels.back : transformLabels.to} onClick={() => advanceRef.current?.()}>
+          <button type="button" className="sx-btn sx-stage-main-action" aria-label={node?.tier===2||node?.branch==="extras"||!node&&formState.back ? transformLabels.back : transformLabels.to} onClick={() => {const next=node&&graph?.find(n=>n.id===node.next[node.next.length-1]);if(next&&node?.branch!=="base")viewRef.current?.selectForm?.(next.index);else advanceRef.current?.();}}>
             <Icon d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z" />
-            <span>{formState.back ? (cs ? "Zpět" : "Return") : (cs ? "Proměnit" : "Transform")}</span>
+            <span>{node?.tier===2||node?.branch==="extras"||!node&&formState.back ? (cs ? "Zpět" : "Return") : (cs ? "Proměnit" : "Transform")}</span>
           </button>
           <button type="button" className="sx-btn" data-variant="ghost" aria-label={cs ? "Přeskočit proměnu" : "Skip transformation"} title={cs ? "Přeskočit proměnu" : "Skip transformation"} onClick={() => viewRef.current?.skipTransformation?.()}>
             <Icon d="M5 5L15 12L5 19Z M18 5V19" />

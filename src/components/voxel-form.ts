@@ -6,6 +6,7 @@ import {
 } from "@/lib/voxel-forms";
 import { glowTexture, type VoxelMorphStyle, type VoxelPose } from "./voxel-morph";
 import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
+import { branchVariantSpec } from "@/lib/voxel-evolution-branches";
 import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 
 // Sestavení tvaru je rozdělené na dvě části, aby proměna nezadrhávala:
@@ -35,7 +36,7 @@ const FORM_MORPH_STYLE: Record<FormMotion, VoxelMorphStyle> = {
 };
 
 export function morphStyleForForm(form: AvatarForm): VoxelMorphStyle {
-  return themedVehicleSpec(form)?.style ?? evolutionFormSpec(form.kind)?.style ?? FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
+  return branchVariantSpec(form)?.style ?? themedVehicleSpec(form)?.style ?? evolutionFormSpec(form.kind)?.style ?? FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
 }
 
 export type VoxelFormObject = {
@@ -666,7 +667,8 @@ const figurePaint = (c: Paint) => hexColor(c.startsWith("#") ? c : "#b5c8e3");
  */
 export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D, opts: { lights?: boolean; detailed?: boolean } = {}): VoxelFormObject {
   const palette = characterPalette(character);
-  const vehicle = themedVehicleSpec(form);
+  const branch = branchVariantSpec(form);
+  const vehicle = branch ?? themedVehicleSpec(form);
   let floor = Infinity;
   for (const cell of character.cells) floor = Math.min(floor, cell.position.y);
   floor -= character.size / 68;
@@ -676,7 +678,7 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
     paletteKey: palette.key,
     position: new THREE.Vector3(character.center.x, floor + character.size * (vehicle?.lift ?? FORM_LIFT[form.kind] ?? 0), character.center.z),
     yaw: vehicle?.yaw ?? FORM_YAW[form.kind],
-    motion: FORM_MOTION[form.kind],
+    motion: branch?.motion ?? FORM_MOTION[form.kind],
     size: character.size,
     name: "Voxel form",
     lights: opts.lights ?? true,

@@ -15,6 +15,7 @@ import { playCompanionMorph } from "@/lib/game-fx";
 import type { StageView } from "./stage-view";
 import { createProfileStage, evolutionStageIdle } from "./profile-stage-3d";
 import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
+import { branchVariantSpec } from "@/lib/voxel-evolution-branches";
 import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 import { isEvolutionCharacter } from "@/lib/voxel-evolution-characters";
 
@@ -211,7 +212,7 @@ export default function VoxelAvatar3D({
         shape.group.visible = true;
         shapeTime = 0;
         if(presentation&&!still)playCompanionMorph(figureTraits.id??"voxel",list[index].kind,"start");
-        const choreography = themedVehicleSpec(list[index]) ?? evolutionFormSpec(list[index].kind) ?? evolution;
+        const choreography = branchVariantSpec(list[index]) ?? themedVehicleSpec(list[index]) ?? evolutionFormSpec(list[index].kind) ?? evolution;
         const duration = choreography?.duration ?? 1.55;
         presentation?.focus(shape.stageBounds, still ? undefined : {from:leaving?.stageBounds ?? figure.stageBounds,duration,accent:choreography?.accent});
         if(still) presentation?.setAccent(choreography?.accent);

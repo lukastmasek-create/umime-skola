@@ -1,4 +1,5 @@
 import type { EvolutionCharacterId } from './voxel-evolution-characters';
+import { branchShowcaseForms } from "./voxel-evolution-branches";
 import { themedVehicleForms } from './voxel-companion-vehicles';
 import type { Grid, Paint, Vec3, FormMotion, AvatarForm, FigureTraits } from './voxel-forms';
 import type { VoxelMorphStyle } from './avatar-transition';
@@ -48,7 +49,7 @@ export const EVOLUTION_SHOWCASE: Record<EvolutionCharacterId, { name: string; cs
 };
 // A non-persistent showcase; this does not add ownership, unlock rules or saved avatar IDs.
 export function evolutionPreviewTraits(id: EvolutionCharacterId): FigureTraits { const {bg,skin}=EVOLUTION_SHOWCASE[id]; return {id,bg,skin,head:'round',ears:'none',eyes:'big',mouth:'smile'}; }
-const SHOWCASE_FORMS = Object.fromEntries(EVOLUTION_FORM_IDS.map(kind => [kind.slice(8), [{kind}, {kind: EVOLUTION_FORM_SPECS[kind].secondary}, ...themedVehicleForms(kind.slice(8) as EvolutionCharacterId)]])) as Record<EvolutionCharacterId, AvatarForm[]>;
+const SHOWCASE_FORMS = Object.fromEntries(EVOLUTION_FORM_IDS.map(kind => [kind.slice(8), [{kind}, {kind: EVOLUTION_FORM_SPECS[kind].secondary}, ...themedVehicleForms(kind.slice(8) as EvolutionCharacterId), ...branchShowcaseForms(kind.slice(8) as EvolutionCharacterId)]])) as Record<EvolutionCharacterId, AvatarForm[]>;
 export function evolutionShowcaseForms(id: EvolutionCharacterId): AvatarForm[] { return SHOWCASE_FORMS[id]; }
 export function evolutionIdle(id: string | undefined) { const kind = `evolved-${id ?? ''}`; return evolutionFormSpec(kind)?.idle ?? 'ground'; }
 

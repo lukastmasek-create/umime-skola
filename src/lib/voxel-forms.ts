@@ -1,4 +1,5 @@
 import { buildEvolutionCharacter, isEvolutionCharacter, EVOLUTION_CHARACTER_IDS, type EvolutionCharacterId } from "./voxel-evolution-characters";
+import { addPrimaryApex, buildAlternateBranch, type BranchVariant } from "./voxel-evolution-branches";
 import { buildThemedVehicle, themedVehicleForms } from "./voxel-companion-vehicles";
 import { EVOLUTION_FORM_BUILDERS, EVOLUTION_FORM_IDS, EVOLUTION_FORM_SPECS, evolutionShowcaseForms, type EvolutionFormKind } from "./voxel-evolution-forms";
 // Proměny 3D postav: každý avatar se dá rozpadnout na kostičky a složit v předmět, vozidlo nebo stavbu.
@@ -86,7 +87,7 @@ export type FormKind =
   | "mushroom" | "carriage" | "anvil" | "train" | "helicopter" | "balloon" | "windmill" | "lighthouse" | "ferris"
   | "fountain" | "tractor" | "broom" | "carpet" | "motorbike" | "bus" | "sled" | "wagon" | "firetruck";
 
-type FormOptions = { ears?: boolean; tail?: boolean; haunted?: boolean; vehicleTheme?: EvolutionCharacterId };
+type FormOptions = { ears?: boolean; tail?: boolean; haunted?: boolean; vehicleTheme?: EvolutionCharacterId; branch?: BranchVariant };
 export type AvatarForm = { kind: FormKind; options?: FormOptions };
 
 const car = (o: FormOptions = {}): AvatarForm => ({ kind: "car", options: o });
@@ -185,7 +186,7 @@ export function getProfileAvatarForms(id: string): AvatarForm[] {
 /** Stabilní klíč tvaru včetně voleb (uši, ocas, strašidelná verze) pro mezipaměť sestavených modelů. */
 export function formKey(form: AvatarForm): string {
   const o = form.options ?? {};
-  return `${form.kind}:${o.ears ? "e" : ""}${o.tail ? "t" : ""}${o.haunted ? "h" : ""}${o.vehicleTheme ? `:${o.vehicleTheme}` : ""}`;
+  return `${form.kind}:${o.ears ? "e" : ""}${o.tail ? "t" : ""}${o.haunted ? "h" : ""}${o.vehicleTheme ? `:${o.vehicleTheme}` : ""}${o.branch ? `:${o.branch}` : ""}`;
 }
 
 /** Stabilní klíč postavičky z kostek podle vlastností SVG avatara. */
@@ -2505,7 +2506,8 @@ export function buildAvatarFigure(t: FigureTraits): FormModel {
 
 export function buildFormModel(form: AvatarForm, detailed = false): FormModel {
   const g = new Grid();
-  if (buildThemedVehicle(g, form)) return g.model(true);
+  if (buildThemedVehicle(g, form) || buildAlternateBranch(g,form)) return g.model(true);
   BUILDERS[form.kind](g, form.options ?? {}, detailed);
+  addPrimaryApex(g,form);
   return g.model(FORM_RESOLUTION[form.kind] !== undefined);
 }
