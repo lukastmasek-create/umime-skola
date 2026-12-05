@@ -1,7 +1,31 @@
 import { expect, test } from "@playwright/test";
+import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { randomUUID } from "node:crypto";
 
 // Run with NODE_OPTIONS="--require=${PWD}/tests/browser/fixtures/course-section-navigation.cjs".
-const path = "/kurzy/zakladni/fixture-disclosure";
+const synthetic = process.env.NODE_OPTIONS?.includes("course-section-navigation.cjs");
+const url = process.env.TEST_DATABASE_URL;
+test.skip(!synthetic && !url, "Requires a disposable course fixture.");
+if (url && !new URL(url).pathname.endsWith("_test")) throw new Error("Disposable TEST_DATABASE_URL ending in _test required");
+
+const db = !synthetic && url ? new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) }) : null;
+const slug = synthetic ? "fixture-disclosure" : `sample-solution-${randomUUID()}`;
+const path = `/kurzy/zakladni/${slug}`;
+test.beforeAll(async () => {
+  await db?.course.create({ data: {
+    slug, title: "Test course", category: "ZAKLADNI", subject: "MATEMATIKA", published: true,
+    questions: { create: {
+      prompt: "Fixture sample prompt", options: ["Alpha", "Beta", "Gamma", "Delta"], correctIndex: 2,
+      explanation: "Fixture solution detail", answers: [],
+    } },
+  } });
+});
+test.afterAll(async () => {
+  if (!db) return;
+  await db.course.deleteMany({ where: { slug } });
+  await db.$disconnect();
+});
 
 for (const [locale, width, sampleName, show, hide, touch] of [
   ["cs", 320, "Ukázková otázka", "Zobrazit řešení", "Skrýt řešení", true],
@@ -11,7 +35,6 @@ for (const [locale, width, sampleName, show, hide, touch] of [
     test.use({ hasTouch: touch, javaScriptEnabled: touch, reducedMotion: "reduce" });
 
     test("the sample solution reveals and hides independently", async ({ page }) => {
-      test.skip(!process.env.NODE_OPTIONS?.includes("course-section-navigation.cjs"), "Requires the synthetic course fixture.");
       await page.setViewportSize({ width, height: 900 });
       if (touch) await page.addInitScript(() => {
         localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
@@ -50,3 +73,40 @@ for (const [locale, width, sampleName, show, hide, touch] of [
     });
   });
 }
+
+test("sample answers open the explanation and distinguish a wrong pick from the right answer", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.goto(`/cs${path}`);
+  const sample = page.locator("details.sw-sample");
+  await sample.locator(":scope > summary").press("Enter");
+  const wrong = sample.getByRole("button", { name: "Alpha", exact: true });
+  const right = sample.getByRole("button", { name: "Gamma", exact: true });
+  const solution = sample.locator(".sw-sample-solution");
+
+  await wrong.click();
+  await expect(wrong).toHaveAttribute("aria-pressed", "true");
+  await expect(wrong).toHaveAttribute("data-result", "wrong");
+  await expect(right).toHaveAttribute("data-result", "correct");
+  await expect(wrong).toHaveCSS("animation-name", "sw-sample-shake");
+  expect(await wrong.locator(".sw-sample-ripple").evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe("sw-sample-ripple");
+  await expect(solution).toHaveJSProperty("open", true);
+  await expect(solution.locator(".sw-sample-feedback")).toHaveCSS("animation-name", "sw-sample-reveal");
+  await expect(solution.getByText("Správná odpověď: Gamma", { exact: true })).toBeVisible();
+  await expect(solution.getByText("Proč to tak je", { exact: true })).toBeVisible();
+  await expect(solution.getByText("Fixture solution detail", { exact: true })).toBeVisible();
+  await expect(sample.getByRole("status")).toContainText("Správná odpověď: Gamma");
+
+  await solution.locator("summary").press("Enter");
+  await expect(solution).toHaveJSProperty("open", false);
+  await right.press("Space");
+  await expect(right).toHaveAttribute("aria-pressed", "true");
+  await expect(right).toHaveAttribute("data-result", "correct");
+  await expect(wrong).toHaveAttribute("aria-pressed", "false");
+  await expect(wrong).not.toHaveAttribute("data-result", "wrong");
+  await expect(right).toHaveCSS("animation-name", "sw-sample-rebound");
+  await expect(solution).toHaveJSProperty("open", true);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(right).toHaveCSS("animation-name", "none");
+  await expect(solution.getByText("Fixture solution detail", { exact: true })).toBeVisible();
+});

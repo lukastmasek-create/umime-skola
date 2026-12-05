@@ -285,7 +285,7 @@ Each of the 15 subjects differs in palette, pattern, glyph set, motion (`rise`, 
 
 Layout follows the lobby: stepped two-layer frames (outer gradient edge, navy inner fill, hard drop-shadow on the wrapper so the clip-path does not cut it), Pixelify headings, Onest at 1rem minimum, difficulty stages with a 5-pip meter, hover lift with sheen, staggered `.sw-up` entrances. Game cards are accent-coded by kind (action = `--sw-a`, classic = `--sw-b`). Focus shows as an outline on the wrapper `li`. All motion sits under `prefers-reduced-motion: no-preference` and `:root:not([data-motion="off"])`; static glyphs remain visible otherwise. The custom-set picker (`hrat-spolecne/sady/<id>/`) has no subject and was not changed.
 
-Course navigation, level links, catalog actions and test controls share the homepage's raised buttons. Sample questions and solutions use the same disclosure styling as game reviews, with native keyboard behavior. Course test panels use navy and cream, letter badges on answer choices and visible focus rings.
+Course navigation, level links, catalog actions and test controls share the homepage's raised buttons. Sample question choices use the catalog's tilt, spotlight, sheen, press feedback and click ripple. A choice marks the correct answer green and a wrong pick red, then opens the solution disclosure with the correct answer and the authored explanation. The disclosure still opens and closes independently with native keyboard behavior. Both motion preferences keep the feedback immediate. Course test panels use navy and cream, letter badges on answer choices and visible focus rings.
 
 ### Kid-friendly answer feedback (2026-12-05)
 

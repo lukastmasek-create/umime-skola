@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
+import { CourseSampleQuestion } from "@/components/subject-world/CourseSampleQuestion";
 import { SubjectWorld } from "@/components/subject-world/SubjectWorld";
 import "@/components/subject-world/subject-world.css";
 import { getSubjectText } from "@/i18n/subjects";
@@ -170,7 +171,8 @@ export default async function CoursePage({
     </ol>
   );
 
-  const sample = course.questions.find(question => question.options.length === 4 && question.correctIndex >= 0 && question.correctIndex < 4);
+  const sampleQuestions = course.questions.filter(question => question.options.length === 4 && question.correctIndex >= 0 && question.correctIndex < 4);
+  const sample = sampleQuestions.find(question => question.explanation.trim()) ?? sampleQuestions[0];
   const subject = SUBJECTS.find((item) => item.value === course.subject);
   const seo = seoInput(locale as Locale, category.slug, course);
   const jsonLd = courseJsonLd(seo, courseMetaDescription(seo, dict.categories[category.slug].description));
@@ -208,19 +210,13 @@ export default async function CoursePage({
         {sample && (
           <details className="sw-sample sw-up course-disclosure" style={{ "--i": 1 } as CSSProperties}>
             <summary>{sampleLabel[locale]}</summary>
-            <div className="sw-sample-body">
-              <p><strong>{sample.prompt}</strong></p>
-              <ol>
-                {sample.options.map((option, index) => <li key={index}>{option}</li>)}
-              </ol>
-              <details className="sw-sample-solution course-disclosure mt-4">
-                <summary>
-                  <span className="sw-solution-show">{solutionLabel[locale]}</span>
-                  <span className="sw-solution-hide">{hideSolutionLabel[locale]}</span>
-                </summary>
-                <p className="mt-2"><strong>{sample.options[sample.correctIndex]}</strong>{sample.explanation && <> · {sample.explanation}</>}</p>
-              </details>
-            </div>
+            <CourseSampleQuestion
+              key={sample.id}
+              sample={sample}
+              locale={locale}
+              showSolution={solutionLabel[locale]}
+              hideSolution={hideSolutionLabel[locale]}
+            />
           </details>
         )}
 
