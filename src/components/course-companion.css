@@ -1,5 +1,5 @@
 .course-companion{position:relative;display:flex;align-items:center;gap:9px;min-width:0;width:fit-content;max-width:100%;padding:5px 9px 5px 4px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--companion-accent) 48%,transparent);border-radius:16px;background:color-mix(in srgb,var(--surface,#18213b) 90%,var(--companion-accent));color:var(--foreground,#f1f3ff);box-shadow:0 3px 0 color-mix(in srgb,var(--companion-accent) 24%,transparent);text-align:start}
-.course-companion-visual{position:relative;display:grid;place-items:center;flex:0 0 67px;width:67px;height:53px;isolation:isolate}
+.course-companion-visual{position:relative;display:grid;place-items:center;flex:0 0 74px;width:74px;height:65px;isolation:isolate}
 .course-companion-ground{position:absolute;inset:auto 7px 1px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--companion-accent) 44%,transparent);filter:blur(2px)}
 .course-companion-avatar{position:relative;display:grid;place-items:center;transform-origin:50% 100%;transition:opacity .10s linear}
 .course-companion-hands{position:absolute;inset:-1px -5px;pointer-events:none}
@@ -18,6 +18,6 @@
 .glife-companion-line .glife-combo{position:static}
 .home-companion-slot{display:flex;justify-content:center;margin-block:14px 0}
 .dashboard-companion-slot{margin-block:0 14px}
-@media(max-width:480px){.course-companion{gap:6px;padding-inline-end:6px}.course-companion-visual{flex-basis:57px;width:57px}.course-companion-copy{max-width:10rem}.course-companion-message{font-size:.67rem}}
+@media(max-width:480px){.course-companion{gap:6px;padding-inline-end:6px}.course-companion-visual{flex-basis:66px;width:66px}.course-companion-copy{max-width:10rem}.course-companion-message{font-size:.67rem}}
 @media(prefers-reduced-motion:reduce){.course-companion-avatar{animation:none!important;transition:none!important}}
 html[data-motion="off"] .course-companion-avatar{animation:none!important;transition:none!important}

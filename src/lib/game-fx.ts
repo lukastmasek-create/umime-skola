@@ -274,19 +274,53 @@ export function drawVoxelCube(ctx: CanvasRenderingContext2D, x: number, y: numbe
 // Barevné konfety po správné odpovědi (paleta herních stránek).
 export const CONFETTI_COLORS = ["#ffc933", "#7ee0b0", "#8fd0ff", "#ff8a6b", "#a98bff"];
 
-// Short phase-aligned motifs share the existing game mute preference. No ambient autoplay.
+// Material-specific, phase-aligned character motifs share the existing game mute preference.
+// All frequencies are in Hz and durations in seconds. No ambient playback.
+type CharacterSound="machine"|"nature"|"space"|"arcane"|"ocean"|"frost"|"fire";
+const SOUND_FAMILIES:Record<CharacterSound,readonly string[]>={
+  machine:["robot","ninja","founder","chemik","doctor","chef","firefighter","detective","inventor","archaeologist","dwarf","robot-dino","robopes","blacksmith","clockwork-explorer","arcane-automaton","neon-drone"],
+  nature:["cat","fox","panda","ranger","fairy","explorer","elf","skritek","veverka","forest-spirit","amber-druid","forest-guardian","mushroom-mage"],
+  space:["alien","owl","astronaut","pilot","cosmic","kosmonautka","star-wanderer","comet-rider","star-guardian","moon-spirit","comet-knight","dream-creature"],
+  arcane:["ghost","king","wizard","knight","princess","pumpkin","unicorn","vampire","mummy","princ","carodejnice","moon-witch","royal-guard"],
+  ocean:["pirate","captain","sea-wolf","mermaid","diver","octopus","frog","sailor","piratka","zralok","coral-guardian","pearl-diver","coral-knight","abyssal-spirit","pearl-guardian"],
+  frost:["winter","penguin","koala","llama","capybara","yeti","crystal-fox"],
+  fire:["dragon","phoenix","dragon-mage","phoenix-warrior","dragon-sage"],
+};
+const SOUND_BY_ID=new Map<string,CharacterSound>();
+for(const [kind,ids] of Object.entries(SOUND_FAMILIES))for(const id of ids)SOUND_BY_ID.set(id,kind as CharacterSound);
 let lastMorphSound=-Infinity;
+/** Short filtered texture, with explicit envelope and bounded buffer allocation. */
+function morphTexture(dur:number,volume:number,frequency:number,type:BiquadFilterType,at=0){
+  if(isMuted())return;const ac=audio();if(!ac)return;
+  const count=Math.max(1,Math.min(ac.sampleRate,Math.floor(ac.sampleRate*dur))),buf=ac.createBuffer(1,count,ac.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<count;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/count,1.5);
+  const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();
+  const start=ac.currentTime+at;src.buffer=buf;filter.type=type;filter.frequency.value=frequency;filter.Q.value=type==="bandpass"?1.5:.7;
+  gain.gain.setValueAtTime(Math.max(.0001,volume),start);gain.gain.exponentialRampToValueAtTime(.0001,start+dur);
+  src.connect(filter).connect(gain).connect(ac.destination);src.start(start);src.onended=()=>{src.disconnect();filter.disconnect();gain.disconnect();};
+}
 export function playCompanionMorph(id:string,kind:string,phase:"start"|"reveal"){
   if(typeof document==="undefined"||document.hidden||isMuted())return;
   const now=performance.now();if(now-lastMorphSound<95)return;lastMorphSound=now;
   let hash=0;for(const c of id)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
-  const freq=200+hash%140;
-  const vehicle=kind==="car"||kind==="ship"||kind==="plane";
+  const base=190+hash%115,school=SOUND_BY_ID.get(id)??"arcane",vehicle=kind==="car"||kind==="ship"||kind==="plane";
   if(phase==="start"){
-    const wave:OscillatorType=vehicle?"triangle":hash%3===0?"sine":"triangle";
-    play([{freq:vehicle?freq*.5:freq,to:freq*1.4,dur:.23,type:wave,vol:.042},{freq:freq*1.5,to:freq*2,dur:.14,at:.09,type:"sine",vol:.032}]);
-    if(vehicle)noise(.095,.018);
+    if(kind==="car")play([{freq:base*.45,to:base*.9,dur:.24,type:"sawtooth",vol:.031},{freq:base,to:base*1.5,at:.11,dur:.18,type:"triangle",vol:.027}]);
+    else if(kind==="ship"){morphTexture(.26,.04,720,"lowpass");play([{freq:base*.6,to:base*1.5,dur:.25,type:"sine",vol:.035}]);}
+    else if(kind==="plane"){morphTexture(.24,.045,1500,"bandpass");play([{freq:base*.7,to:base*2.7,dur:.31,type:"triangle",vol:.031}]);}
+    if(vehicle){play([{freq:base*2,dur:.10,at:.17,type:"sine",vol:.022}]);return;}
+    switch(school){
+      case "machine":morphTexture(.11,.055,2000,"highpass");play([{freq:base*.8,to:base*1.5,dur:.16,type:"square",vol:.027},{freq:base*1.7,to:base*.85,at:.12,dur:.12,type:"triangle",vol:.035},{freq:base*3,dur:.055,at:.20,type:"sine",vol:.025}]);break;
+      case "nature":morphTexture(.24,.046,1100,"bandpass");play([{freq:base*1.5,to:base*2,dur:.12,type:"sine",vol:.035},{freq:base*2.5,dur:.18,at:.11,type:"triangle",vol:.028}]);break;
+      case "space":play([{freq:base*.65,to:base*1.6,dur:.29,type:"sine",vol:.042},{freq:base*3,to:base*4.5,at:.08,dur:.24,type:"sine",vol:.021}]);break;
+      case "arcane":play([{freq:base,to:base*1.5,dur:.23,type:"triangle",vol:.039},{freq:base*2,to:base*2.7,dur:.25,at:.07,type:"sine",vol:.025},{freq:base*3.1,dur:.18,at:.13,type:"triangle",vol:.020}]);break;
+      case "ocean":morphTexture(.23,.042,680,"lowpass");for(let i=0;i<3;i++)play([{freq:base*(1+i*.7),to:base*(1.9+i*.8),at:i*.075,dur:.09,type:"sine",vol:.032}]);break;
+      case "frost":morphTexture(.18,.030,2800,"highpass");play([{freq:base*3,dur:.18,type:"sine",vol:.031},{freq:base*4.7,at:.045,dur:.26,type:"sine",vol:.025}]);break;
+      case "fire":morphTexture(.3,.052,900,"bandpass");play([{freq:base*.6,to:base*2,dur:.24,type:"sawtooth",vol:.026},{freq:base*2.3,to:base*3.1,at:.14,dur:.15,type:"triangle",vol:.033}]);break;
+    }
   }else{
-    play([{freq:freq*1.5,dur:.10,type:"triangle",vol:.038},{freq:freq*2,at:.07,dur:.18,type:"sine",vol:.040},{freq:freq*3,at:.13,dur:.17,type:"sine",vol:.025}]);
+    const intervals=school==="ocean"?[1,1.5,2.4]:school==="frost"?[2,3.01,4.7]:school==="machine"?[1,2,2.5]:school==="fire"?[1,1.25,2]:school==="space"?[1,1.618,2.618]:school==="nature"?[1,1.33,1.78]:[1,1.5,2.25];
+    play(intervals.map((ratio,i)=>({freq:base*1.5*ratio,at:i*.066,dur:.12+i*.045,type:school==="machine"&&i===0?"triangle":"sine",vol:i===2?.025:.038})));
+    if(school==="machine"||school==="fire")morphTexture(.075,.026,school==="machine"?1800:780,"bandpass");
   }
 }

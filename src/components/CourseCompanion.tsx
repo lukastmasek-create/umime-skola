@@ -3,7 +3,7 @@
 import {useCallback,useEffect,useRef,useState,type CSSProperties} from "react";
 import dynamic from "next/dynamic";
 import {useParams} from "next/navigation";
-import {Avatar} from "@/components/Avatar";
+import {NativeCharacterStill} from "@/components/NativeCharacterStill";
 import {getAvatar,DEFAULT_AVATAR} from "@/lib/avatars";
 import {isFrameId} from "@/lib/cosmetics";
 import {isLocale} from "@/i18n/config";
@@ -88,7 +88,7 @@ export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATA
     <div className="course-companion-visual" aria-hidden="true">
       <span className="course-companion-ground"/>
       <div key={active.sequence} className="course-companion-avatar" data-reaction={count>0?"clap":active.kind} style={{opacity:count>0&&sceneReady?0:1}}>
-        <Avatar id={avatar.id} icon={equipped?.icon} frame={frame} size={48}/>
+        <NativeCharacterStill id={avatar.id} icon={equipped?.icon} frame={frame} size={64}/>
       </div>
       {count>0&&<ClapScene key={active.sequence} avatarId={avatar.id} skin={avatar.skin} accent={avatar.bg} count={count} onReady={()=>setLoaded(active.sequence)} onFinished={()=>setLoaded(previous=>previous===active.sequence?-1:previous)}/>}
     </div>

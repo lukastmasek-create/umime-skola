@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState,type CSSProperties} from "react";
 import type {Locale} from "@/i18n/config";
-import {Avatar} from "@/components/Avatar";
+import {NativeCharacterStill} from "@/components/NativeCharacterStill";
 import {getAvatar} from "@/lib/avatars";
 import type {LiveView} from "@/lib/live/types";
 import {PEER_COOLDOWN_MS,PEER_GESTURES,type PeerGesture,type PeerGestureView} from "@/lib/live/companion-social";
@@ -15,7 +15,7 @@ function GestureScene({event,cs}:{event:PeerGestureView;cs:boolean}){
   const text=cs?`${event.from.name} → ${event.to.name}: ${LABELS[event.kind][1]}`:`${event.from.name} → ${event.to.name}: ${LABELS[event.kind][0]}`;
   return <div className="live-peer-event" role="status" aria-label={text}>
     <div key={event.id} className="live-peer-scene" data-gesture={event.kind} style={{"--peer-a":one.bg,"--peer-b":two.bg} as CSSProperties} aria-hidden="true">
-      <div className="live-peer-figure" data-side="a"><Avatar id={event.from.avatar} size={48}/></div>
+      <div className="live-peer-figure" data-side="a"><NativeCharacterStill id={event.from.avatar} size={64}/></div>
       <svg className="live-peer-contact" viewBox="0 0 76 48">
         {event.kind==="high-five"?<>
           <g className="live-peer-palm" data-side="a" fill={one.skin} stroke={one.bg} strokeWidth="1.5" strokeLinejoin="miter"><path d="M7 39V26h5V11h4V6h4v11h3V5h4v13h3V8h4v13h4v-9h4v17L27 40Z"/><path d="M7 35h18v7H7Z" fill={one.bg}/></g>
@@ -23,7 +23,7 @@ function GestureScene({event,cs}:{event:PeerGestureView;cs:boolean}){
         </>:<path className="live-peer-symbol" d={event.kind==="wave"?"M24 37V22h4V9h5v15h4V5h5v19h4V10h5v17h5l-7 11Z":"M38 5 44 20 61 22 48 32 51 46 38 38 25 46 28 32 15 22 32 20Z"} fill={event.kind==="wave"?one.skin:"#ffe6a4"} stroke={one.bg} strokeWidth="2"/>}
         {[0,1,2,3,4,5].map(i=><rect key={i} className="live-peer-spark" x={36} y={22} width="4" height="4" fill={i%2?two.bg:one.bg} style={{"--dx":Math.cos(i*Math.PI/3)*26+"px","--dy":Math.sin(i*Math.PI/3)*19+"px","--delay":i*.025+"s"} as CSSProperties}/>)}
       </svg>
-      <div className="live-peer-figure" data-side="b"><Avatar id={event.to.avatar} size={48}/></div>
+      <div className="live-peer-figure" data-side="b"><NativeCharacterStill id={event.to.avatar} size={64}/></div>
     </div>
     <p className="live-peer-caption">{text}</p>
   </div>;

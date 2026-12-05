@@ -9,7 +9,7 @@
 .live-peer-buttons button:disabled{opacity:.55;cursor:default}
 .live-peer-notice{min-height:1em;font-size:.70rem;color:var(--muted,currentColor);margin:0}
 .live-peer-event{border:1px solid var(--border-soft,#7181a955);border-radius:16px;background:var(--surface,#18213b);margin-bottom:8px;padding:7px;overflow:hidden}
-.live-peer-scene{position:relative;display:grid;grid-template-columns:48px 80px 48px;align-items:center;justify-content:center;gap:6px;min-height:60px}
+.live-peer-scene{position:relative;display:grid;grid-template-columns:64px 80px 64px;align-items:center;justify-content:center;gap:6px;min-height:60px}
 .live-peer-figure{position:relative;z-index:1;filter:drop-shadow(0 3px 4px #0005);transform-origin:center bottom}
 .live-peer-figure[data-side=a]{animation:peer-left 1.1s cubic-bezier(.15,.8,.2,1) both}
 .live-peer-figure[data-side=b]{animation:peer-right 1.1s cubic-bezier(.15,.8,.2,1) both}
