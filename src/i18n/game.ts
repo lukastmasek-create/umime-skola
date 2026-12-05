@@ -17,6 +17,7 @@ export type GameText = {
   intro: string;
   controls: string;
   touchControls: string;
+  continueKeys: string;
   start: string;
   again: string;
   next: string;
@@ -79,6 +80,7 @@ const cs: GameText = {
   intro: "Přečti si otázku a sestřel vetřelce s písmenem správné odpovědi.",
   controls: "Pohyb: ← → nebo A/D. Střelba: mezerník. Pauza: P nebo Esc.",
   touchControls: "Na dotykové obrazovce táhni po herní ploše. Loď se pohybuje a střílí, dokud držíš prst.",
+  continueKeys: "Po odpovědi pokračuj klávesou Enter nebo mezerníkem.",
   start: "Spustit hru",
   again: "Hrát znovu",
   next: "Další otázka →",
@@ -172,6 +174,7 @@ const en: GameText = {
   intro: "Read the question and shoot the alien marked with the letter of the correct answer.",
   controls: "Move with ← → or A/D. Fire with Space. Pause with P or Esc.",
   touchControls: "On a touchscreen, drag across the playfield. Your ship moves and fires while you hold.",
+  continueKeys: "After answering, press Enter or Space to continue.",
   start: "Start game",
   again: "Play again",
   next: "Next question →",
@@ -265,6 +268,7 @@ const de: GameText = {
   intro: "Lies die Frage und triff das Alien mit dem Buchstaben der richtigen Antwort.",
   controls: "Bewegen: ← → oder A/D. Schießen: Leertaste. Pause: P oder Esc.",
   touchControls: "Ziehe auf einem Touchscreen einen Finger über das Spielfeld. Solange du ihn auflegst, bewegt sich das Schiff und feuert.",
+  continueKeys: "Drücke nach der Antwort Enter oder die Leertaste, um weiterzuspielen.",
   start: "Spiel starten",
   again: "Nochmal spielen",
   next: "Nächste Frage →",
@@ -358,6 +362,7 @@ const ru: GameText = {
   intro: "Прочитай вопрос и сбей пришельца с буквой правильного ответа.",
   controls: "Движение: ← → или A/D. Стрельба: пробел. Пауза: P или Esc.",
   touchControls: "На сенсорном экране веди пальцем по полю. Корабль движется и стреляет, пока держишь палец на экране.",
+  continueKeys: "После ответа нажми Enter или пробел, чтобы продолжить.",
   start: "Начать игру",
   again: "Играть снова",
   next: "Следующий вопрос →",
@@ -451,6 +456,7 @@ const uk: GameText = {
   intro: "Прочитай запитання та збий прибульця з літерою правильної відповіді.",
   controls: "Рух: ← → або A/D. Стрільба: пробіл. Пауза: P або Esc.",
   touchControls: "На сенсорному екрані веди пальцем по полю. Корабель рухається й стріляє, поки тримаєш палець на екрані.",
+  continueKeys: "Після відповіді натисни Enter або пробіл, щоб продовжити.",
   start: "Почати гру",
   again: "Грати знову",
   next: "Наступне запитання →",
@@ -544,6 +550,7 @@ const ja: GameText = {
   intro: "問題を読み、正解の文字が付いたエイリアンを撃ち落とそう。",
   controls: "移動：← → または A/D。発射：スペースキー。一時停止：P または Esc。",
   touchControls: "タッチ画面ではプレイエリアを指でなぞると移動し、画面に触れている間は弾を発射します。",
+  continueKeys: "回答したら、Enter キーまたはスペースキーで次に進めます。",
   start: "ゲーム開始",
   again: "もう一度プレイ",
   next: "次の問題 →",
@@ -637,6 +644,7 @@ const es: GameText = {
   intro: "Lee la pregunta y dispara al alienígena que lleva la letra de la respuesta correcta.",
   controls: "Muévete con ← → o A/D. Dispara con Espacio. Pausa con P o Esc.",
   touchControls: "En una pantalla táctil, arrastra el dedo por el campo de juego. La nave se mueve y dispara mientras mantienes el contacto.",
+  continueKeys: "Después de responder, pulsa Intro o la barra espaciadora para continuar.",
   start: "Empezar partida",
   again: "Jugar otra vez",
   next: "Siguiente pregunta →",
@@ -730,6 +738,7 @@ const fr: GameText = {
   intro: "Lis la question et tire sur l’alien qui porte la lettre de la bonne réponse.",
   controls: "Déplace-toi avec ← → ou A/D. Tire avec Espace. Pause avec P ou Échap.",
   touchControls: "Sur écran tactile, fais glisser ton doigt sur l’aire de jeu. Le vaisseau se déplace et tire tant que tu gardes le doigt posé.",
+  continueKeys: "Après ta réponse, appuie sur Entrée ou Espace pour continuer.",
   start: "Lancer la partie",
   again: "Rejouer",
   next: "Question suivante →",

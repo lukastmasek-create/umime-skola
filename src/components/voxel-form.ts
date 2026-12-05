@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import {
-  buildAvatarFigure, buildFormModel, figureKey, formKey, FORM_MOTION, FORM_YAW,
+  buildAvatarFigure, buildFormModel, figureKey, formKey, FORM_LIFT, FORM_MOTION, FORM_RESOLUTION, FORM_YAW,
   type AvatarForm, type BeamSpec, type EmitterSpec, type FigureTraits, type FormModel, type FormMotion, type FormRole,
   type LightSpec, type Mat, type Paint, type PartSpec, type RingSpec,
 } from "@/lib/voxel-forms";
@@ -344,8 +344,9 @@ function buildTemplate(key: string, model: FormModel): Template {
   const masks = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     let mask = 0;
-    const at = cellAt[i];
+    const at = cellAt[i], interiorFaces = cells[i].interiorFaces ?? 0;
     for (let f = 0; f < 6; f++) {
+      if (interiorFaces & (1 << f)) continue;
       const a = f >> 1;
       const j = grid[at + (f & 1 ? -1 : 1) * stride[a]];
       if (j) {
@@ -613,10 +614,10 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
   for (const cell of character.cells) floor = Math.min(floor, cell.position.y);
   floor -= character.size / 68;
   return createVoxelObject(formTemplate(form), parent, {
-    cs: character.size / 23,
+    cs: character.size / (23 * (FORM_RESOLUTION[form.kind] ?? 1)),
     paint: formPaint(palette.colors),
     paletteKey: palette.key,
-    position: new THREE.Vector3(character.center.x, floor, character.center.z),
+    position: new THREE.Vector3(character.center.x, floor + character.size * (FORM_LIFT[form.kind] ?? 0), character.center.z),
     yaw: FORM_YAW[form.kind],
     motion: FORM_MOTION[form.kind],
     size: character.size,

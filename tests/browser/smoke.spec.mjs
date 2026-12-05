@@ -18,7 +18,7 @@ test.beforeAll(async () => {
   user = await db.user.create({ data: { email, password: await bcrypt.hash(password, 10), name: "Browser smoke" } });
   course = await db.course.create({ data: {
     slug: `browser-${id}`, title: "Browser smoke course", category: "ZAKLADNI", subject: "MATEMATIKA", published: true,
-    questions: { create: Array.from({ length: 10 }, (_, i) => ({ prompt: `Browser question ${i}`, options: ["Smoke correct", "Smoke wrong 1", "Smoke wrong 2", longAnswer], correctIndex: 0, explanation: "Smoke explanation", difficulty: 3, answers: [] })) },
+    questions: { create: Array.from({ length: 10 }, (_, i) => ({ prompt: `Browser question ${i}: This question is long enough to wrap on a phone. Which of the four answers best explains the example above?`, options: ["Smoke correct", "Smoke wrong 1", "Smoke wrong 2", longAnswer], correctIndex: 0, explanation: "Smoke explanation", difficulty: 3, answers: [] })) },
   } });
   set = await db.questionSet.create({ data: { ownerId: user.id, title: "Browser live smoke", questions: [{ prompt: "Live smoke question", options: ["Live correct", "Live wrong 1", "Live wrong 2", "Live wrong 3"], correctIndex: 0, explanation: "Live explanation" }] } });
 });
@@ -70,6 +70,7 @@ test("Galaxy Defence gives time to read and keeps the arena still through pause"
   const canvas = game.locator("canvas");
   const countdown = game.locator(".galaxy-countdown");
   await expect(game.locator(".galaxy-instructions")).toContainText("mezerník");
+  await expect(game.locator(".galaxy-instructions")).toContainText("Enter");
   await game.locator(".fs-intro .arena-btn").click();
   await expect(countdown).toBeVisible();
   expect(await page.evaluate(() => window.__quizEngine.config.fireCooldown)).toBe(0.65);
@@ -101,6 +102,24 @@ test("Galaxy Defence gives time to read and keeps the arena still through pause"
   await expect(countdown).toBeHidden();
   await expect.poll(() => page.evaluate(() => window.__quizEngine.running)).toBe(true);
   expect(await canvas.boundingBox()).toEqual(playfield);
+
+  const next = game.getByRole("button", { name: /Další otázka/ });
+  for (const [round, key] of [[1, "Space"], [2, "Enter"]]) {
+    await page.evaluate(() => {
+      const engine = window.__quizEngine;
+      engine.setRunning(false);
+      engine.cb.onHit(0, true);
+    });
+    await expect(next).toHaveAttribute("aria-keyshortcuts", "Enter Space");
+    await game.locator(".galaxy-panel").dispatchEvent("keydown", { code: key, repeat: true });
+    await expect(next).toBeVisible();
+    await expect(async () => {
+      if (await next.isVisible()) await page.keyboard.press(key);
+      await expect(countdown).toBeVisible({ timeout: 500 });
+    }).toPass({ timeout: 3000 });
+    expect(await page.evaluate(() => window.__quizEngine.config.round)).toBe(round);
+    await expect(countdown).toBeHidden();
+  }
 });
 
 test.describe("touch arcade controls", () => {
@@ -126,7 +145,11 @@ test.describe("touch arcade controls", () => {
     const answers = game.locator(".game-answer-list");
     await expect(answers.getByText(longAnswer, { exact: true })).toHaveCSS("overflow-wrap", "anywhere");
     await expect.poll(() => page.evaluate(() => window.arcadeLetters)).toEqual({ A: 2, B: 2, C: 2, D: 2 });
-    expect(await answers.evaluate((list) => list.scrollWidth <= list.clientWidth)).toBe(true);
+    expect(await answers.evaluate((list) => {
+      const rows = [...list.children].map((row) => row.getBoundingClientRect());
+      return list.scrollWidth <= list.clientWidth &&
+        rows.every((row, i) => i === 0 || (row.top > rows[i - 1].bottom && row.width === rows[0].width));
+    })).toBe(true);
   });
 });
 

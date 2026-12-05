@@ -47,7 +47,8 @@ type Resolved = { kind: "correct" | "wrong" | "missed"; pts?: number };
 // Jak dlouho zůstane vysvětlení na obrazovce, než hra sama pokračuje.
 const AUTO_CONTINUE_MS = { correct: 4500, other: 7000 };
 const BASE_FIRE_COOLDOWN = 0.35;
-const WAVE_COUNTDOWN_SECONDS = 3;
+const WAVE_COUNTDOWN_BEATS = 3;
+const WAVE_COUNTDOWN_BEAT_MS = 1250;
 
 // Obtížnost: snadná je výchozí. Zpomaluje hru, prodlužuje čas na otázku, přidává životy a nápovědy.
 type Difficulty = "easy" | "normal" | "hard";
@@ -469,7 +470,7 @@ export function SpaceQuizGame({
 
   function startWave() {
     engineRef.current?.setRunning(!isGalaxy);
-    if (isGalaxy) setCountdown(WAVE_COUNTDOWN_SECONDS);
+    if (isGalaxy) setCountdown(WAVE_COUNTDOWN_BEATS);
     setPaused(false);
     setPhase("playing");
   }
@@ -700,9 +701,16 @@ export function SpaceQuizGame({
   });
 
   useEffect(() => {
-    if (isGalaxy || phase !== "explain" || paused) return;
+    if (phase !== "explain" || paused) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.code !== "Space" && e.code !== "Enter") return;
+      if (isGalaxy) {
+        const target = e.target;
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (!(target instanceof Element) || !arenaRef.current?.contains(target)) return;
+        if (target.closest("button, a[href], input, select, textarea, summary, [contenteditable]")) return;
+        e.preventDefault();
+      }
       if (e.repeat) return;
       if (Date.now() - explainSinceRef.current < 500) return;
       e.preventDefault();
@@ -731,10 +739,11 @@ export function SpaceQuizGame({
 
   useEffect(() => {
     if (phase !== "playing" || paused || countdown <= 0) return;
+    sfx("tick");
     const id = window.setTimeout(() => {
       if (countdown === 1) engineRef.current?.setRunning(true);
       setCountdown(countdown - 1);
-    }, 1000);
+    }, WAVE_COUNTDOWN_BEAT_MS);
     return () => window.clearTimeout(id);
   }, [phase, paused, countdown]);
 
@@ -838,6 +847,7 @@ export function SpaceQuizGame({
         <p className="mt-2 text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
         {isGalaxy && (
           <>
+            <p className="mt-2 text-sm text-[var(--muted)]">{t.continueKeys}</p>
             <p className="mt-2 text-sm text-[var(--muted)]">↔ {t.touchControls}</p>
             <p className="mt-2 text-sm text-[var(--muted)]">💡 {t.tipDodge}</p>
           </>
@@ -865,6 +875,7 @@ export function SpaceQuizGame({
       </h2>
       {isGalaxy && <p className="max-w-prose">{t.intro}</p>}
       <p className="max-w-prose text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
+      {isGalaxy && <p className="text-sm text-[var(--muted)]">{t.continueKeys}</p>}
       {isGalaxy && <p className="text-sm text-[var(--muted)]">↔ {t.touchControls}</p>}
       <button
         type="button"
@@ -884,13 +895,32 @@ export function SpaceQuizGame({
     </div>
   );
 
+  const nextButton = (
+    <button
+      type="button"
+      onClick={nextStep}
+      className="arena-btn"
+      aria-keyshortcuts={isGalaxy ? "Enter Space" : undefined}
+    >
+      {lives <= 0 || lastQuestion ? t.finish : t.next}
+    </button>
+  );
+
   const explanation = showExplanation && (
     <div
       className={`flex flex-col gap-3 ${isGalaxy ? "" : "arena-panel"}`}
       ref={isGalaxy ? galaxyReadRef : undefined}
       tabIndex={isGalaxy ? -1 : undefined}
     >
-      {isGalaxy && <h2 className="refresh-game-prompt font-bold">{question.prompt}</h2>}
+      {isGalaxy && (
+        <>
+          <div className="flex flex-wrap items-center gap-2">
+            {nextButton}
+            <p className="text-sm text-[var(--muted)]">{t.continueKeys}</p>
+          </div>
+          <h2 className="refresh-game-prompt font-bold">{question.prompt}</h2>
+        </>
+      )}
       <AnswerFeedback
         kind={resolved.kind}
         answer={question.options[question.correctIndex]}
@@ -913,28 +943,25 @@ export function SpaceQuizGame({
           />
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          onClick={nextStep}
-          className="arena-btn"
-        >
-          {lives <= 0 || lastQuestion ? t.finish : t.next}
-        </button>
-        {autoContinuing && (
-          <button
-            type="button"
-            onClick={paused ? resumeGame : pauseGame}
-            className="btn-bouncy bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold"
-          >
-            {paused ? `▶ ${t.resume}` : `⏸ ${t.pause}`}
-          </button>
-        )}
-      </div>
       {!isGalaxy && (
-        <p className="text-xs text-[var(--faint)]">
-          ⎵ {t.pressSpace}
-          {autoContinuing ? ` · ${t.autoContinue}` : ""}
-        </p>
+        <>
+          <div className="flex flex-wrap items-center gap-3">
+            {nextButton}
+            {autoContinuing && (
+              <button
+                type="button"
+                onClick={paused ? resumeGame : pauseGame}
+                className="btn-bouncy bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold"
+              >
+                {paused ? `▶ ${t.resume}` : `⏸ ${t.pause}`}
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-[var(--faint)]">
+            ⎵ {t.pressSpace}
+            {autoContinuing ? ` · ${t.autoContinue}` : ""}
+          </p>
+        </>
       )}
     </div>
   );
@@ -980,7 +1007,7 @@ export function SpaceQuizGame({
       {!isGalaxy && pause}
       {countdown > 0 && phase === "playing" && !paused && (
         <div className="galaxy-countdown" role="status" aria-label={t.start}>
-          <span>{countdown}</span>
+          <span key={countdown}>{countdown}</span>
         </div>
       )}
     </div>
