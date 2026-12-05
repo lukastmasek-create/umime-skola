@@ -11,6 +11,7 @@ import { getProfileText } from "@/i18n/profile";
 import { getCustomText } from "@/i18n/avatar-custom";
 import { getShellText } from "@/i18n/sanctuary-shell";
 import { LevelBadge } from "@/components/LevelBadge";
+import {CompanionLoading} from "@/components/CompanionMoments";
 import { SubjectMedals } from "@/components/SubjectMedals";
 import { DailyChallenges } from "@/components/DailyChallenges";
 import { CraftPanel } from "@/components/CraftPanel";
@@ -95,7 +96,7 @@ function CardSlot({
   );
 }
 
-function StageSkeleton() {
+function StageSkeleton({locale}:{locale:Locale}) {
   return (
     <div className="sx-content" aria-busy="true" aria-live="polite">
       <div className="sx-topbar">
@@ -109,7 +110,7 @@ function StageSkeleton() {
           <div className="sx-skel sx-skel-card" />
           <div className="sx-skel sx-skel-card" />
         </div>
-        <div className="sx-stage-slot"><div className="sx-skel sx-skel-stage" /></div>
+        <div className="sx-stage-slot"><div className="sx-skel sx-skel-stage grid place-items-center"><CompanionLoading locale={locale}/></div></div>
         <div className="sx-zone" data-zone="right">
           <div className="sx-skel sx-skel-card" />
           <div className="sx-skel sx-skel-card" />
@@ -336,7 +337,7 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
       </div>
     );
   }
-  if (!profile) return <><ProfilePanorama quality="low"/><StageSkeleton /></>;
+  if (!profile) return <><ProfilePanorama quality="low"/><StageSkeleton locale={locale}/></>;
 
   if (!profile.loggedIn) {
     return (

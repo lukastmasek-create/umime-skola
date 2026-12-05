@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Gamepad2, Flame, Users } from "lucide-react";
 import { dailyQuizMsToReset } from "@/lib/daily-quiz";
+import {CompanionGuide} from "@/components/CompanionMoments";
+import {isLocale} from "@/i18n/config";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
 
 type TabKey = "play" | "challenge" | "together";
@@ -57,6 +59,8 @@ function DailyCountdown({ label }: { label: string }) {
 
 export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
+  const [destinationKey,setDestinationKey]=useState<string|null>(null);
+  useEffect(()=>setDestinationKey(null),[tab]);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const cardId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -123,6 +127,10 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           data-motion-card
           aria-labelledby={titleId}
           aria-describedby={descriptionId}
+          onPointerEnter={event=>{if(event.pointerType==="mouse")setDestinationKey(key);}}
+          onPointerLeave={()=>setDestinationKey(current=>current===key?null:current)}
+          onFocus={()=>setDestinationKey(key)}
+          onBlur={()=>setDestinationKey(current=>current===key?null:current)}
         >
           <span className="home-destination-art" aria-hidden="true">
             <Image
@@ -152,6 +160,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
         <Gamepad2 aria-hidden="true" size={28} />
         <h2 id="hrat" ref={headingRef} className="home-anchor" tabIndex={-1}>{t.title}</h2>
       </div>
+      <CompanionGuide locale={isLocale(locale)?locale:"en"} destination={destinationKey?t.games[destinationKey]?.name:undefined}/>
       <div role="tablist" aria-label={t.title} className="home-game-tabs" data-tab={tab}>
         {TAB_KEYS.map((key, index) => {
           const TabIcon = TAB_ICONS[key];

@@ -47,3 +47,12 @@ html[data-motion="off"] .course-companion-avatar{animation:none!important;transi
 @keyframes companion-card-glow{0%,100%{box-shadow:0 3px 0 color-mix(in srgb,var(--companion-accent) 24%,transparent)}45%{box-shadow:0 0 16px color-mix(in srgb,var(--companion-accent) 55%,transparent)}}
 @media(prefers-reduced-motion:reduce){.course-companion,.course-companion *{animation:none!important}}
 html[data-motion=off] .course-companion,html[data-motion=off] .course-companion *{animation:none!important}
+
+/* Large accomplishments retain the recognizable full figure, rather than replacing it with another WebGL scene. */
+.course-companion[data-motion=on] .course-companion-fx:is([data-effect=reward],[data-effect=achievement],[data-effect=milestone]) i{animation:companion-fx-burst 1.05s ease-out var(--fx-delay) both;}
+.course-companion[data-motion=on] .course-companion-fx:is([data-effect=reward],[data-effect=achievement],[data-effect=milestone]) .course-companion-aura{animation:companion-fx-ring .95s ease-out 2;}
+.course-companion[data-motion=on] .course-companion-avatar:is([data-reaction=correct],[data-reaction=streak],[data-reaction=complete],[data-reaction=reward],[data-reaction=achievement],[data-reaction=milestone]){animation:companion-achievement-hop 1.05s cubic-bezier(.15,.7,.25,1) both;}
+.course-companion[data-motion=on]:is([data-kind=reward],[data-kind=achievement],[data-kind=milestone]){animation:companion-card-glow 1.3s ease-out;}
+@keyframes companion-achievement-hop{0%,100%{transform:none}25%{transform:translateY(-8px) rotate(-5deg) scale(1.05)}48%{transform:translateY(0) scale(1.04,.94)}67%{transform:translateY(-4px) rotate(4deg)}}
+.companion-inline-slot{display:flex;align-items:center;justify-content:flex-start;max-width:100%;margin-block:5px;}
+.companion-inline-slot.center{justify-content:center;}

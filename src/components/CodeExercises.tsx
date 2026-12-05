@@ -1,6 +1,7 @@
 "use client";
 
 import { setAssistContext } from "@/lib/code-assist";
+import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
@@ -118,6 +119,7 @@ function FillEditor({
 }
 
 export function CodeExercises() {
+  const {cue,emit}=useCompanionController();
   const [activeId, setActiveId] = useState(EXERCISES[0].id);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [results, setResults] = useState<Record<string, Result>>({});
@@ -127,6 +129,7 @@ export function CodeExercises() {
 
   const ex = EXERCISES.find((e) => e.id === activeId) ?? EXERCISES[0];
   const starter = fillStarter(ex);
+  useEffect(()=>{emit("start","code:"+ex.id);},[ex.id,emit]);
   const blanks = starter.split("___").length - 1;
   const myAnswers = answers[ex.id] ?? [];
   const code = assemble(starter, myAnswers);
@@ -158,9 +161,11 @@ export function CodeExercises() {
       msg: c.msg,
       ok: c.re ? c.re.test(code) : c.fn ? c.fn(code) : false,
     }));
+    const passed=items.every(i=>i.ok);
+    emit(passed?"correct":"incorrect");
     setResults((r) => ({
       ...r,
-      [ex.id]: { passed: items.every((i) => i.ok), items, n: (r[ex.id]?.n ?? 0) + 1 },
+      [ex.id]: { passed, items, n: (r[ex.id]?.n ?? 0) + 1 },
     }));
     setPanel("problems");
     // Na mobilu je panel pod dlouhým kódem, tak ho přivedeme do záběru.
@@ -371,7 +376,7 @@ export function CodeExercises() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setPanel(p.key)}
+                    onClick={() => {setPanel(p.key);if(p.key==="hint"&&panel!=="hint")emit("hint");}}
                     className={`-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-bold uppercase tracking-widest transition-colors ${
                       active ? "border-[#ffc933] text-white" : "border-transparent text-[#9d96bf] hover:text-white"
                     }`}
@@ -386,6 +391,7 @@ export function CodeExercises() {
             </div>
 
             <div role="tabpanel" className="min-h-[150px] p-4 text-sm">
+              <div className="companion-inline-slot"><CourseCompanion cue={cue}/></div>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`${panel}-${ex.id}-${panel === "problems" ? result?.n ?? 0 : 0}`}

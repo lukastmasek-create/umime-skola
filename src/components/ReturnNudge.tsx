@@ -3,7 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode, type RefCallback } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowRight, Bell, Check, Flame, X } from "lucide-react";
+import { ArrowRight, Bell, Check, X } from "lucide-react";
+import {EquippedCompanionPortrait} from "@/components/CompanionMoments";
 import { fill } from "@/i18n/profile";
 import { getDailyText } from "@/i18n/daily";
 import type { Locale } from "@/i18n/config";
@@ -109,7 +110,7 @@ export function ReturnNudge({ locale, children }: { locale: Locale; children: Re
         <div className="streak-nudge-surface">
           <div className="streak-nudge-content">
             <div className="streak-nudge-message">
-              <span className="streak-nudge-badge" aria-hidden="true"><Flame size={25} /></span>
+              <span className="streak-nudge-badge" aria-hidden="true"><EquippedCompanionPortrait size={38}/></span>
               <div>
                 <p className="streak-nudge-title">{fill(t.nudgeStreak, streak)}</p>
                 <p className="streak-nudge-hint">{t.nudgeHint}</p>

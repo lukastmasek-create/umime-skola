@@ -348,11 +348,15 @@ export function playCinematicPhase(event:CinematicEvent){
 }
 
 /** Gentle non-scoring cues; correct answers keep the actual contact-synchronized clap. */
-export function playCompanionReaction(id:string,kind:"incorrect"|"start"|"hint"){
+export function playCompanionReaction(id:string,kind:"incorrect"|"start"|"hint"|"reward"|"achievement"|"milestone"){
   if(typeof document==="undefined"||document.hidden||isMuted())return;
   let hash=0;for(const c of id)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
   const root=280+hash%130;
   if(kind==="incorrect")play([{freq:root,dur:.13,type:"sine",vol:.018},{freq:root*1.25,at:.11,dur:.18,type:"sine",vol:.016}]);
   else if(kind==="hint")play([{freq:root*1.5,dur:.12,type:"triangle",vol:.017},{freq:root*2,at:.10,dur:.13,type:"sine",vol:.015}]);
+  else if(kind==="reward"||kind==="achievement"||kind==="milestone"){
+    const intervals=kind==="achievement"?[1,1.25,1.5,2]:kind==="milestone"?[1,1.5,2]:[1,1.5];
+    play(intervals.map((ratio,i)=>({freq:root*ratio,dur:.14+i*.035,at:i*.085,type:i===0?"triangle":"sine",vol:.021})));
+  }
   else play([{freq:root,dur:.12,type:"triangle",vol:.018},{freq:root*1.5,at:.10,dur:.15,type:"sine",vol:.018}]);
 }

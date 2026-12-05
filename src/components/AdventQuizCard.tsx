@@ -10,7 +10,7 @@ const KEYS = ["A", "B", "C"] as const;
 
 // Otázka o českých Vánocích v okně s dárkem. Odpovědět jde jednou za okénko; po odpovědi (správné i špatné) se ukáže
 // správná volba a vysvětlení. Odpověď se pamatuje na tomto zařízení, takže u otevřeného okénka zůstane vidět.
-export function AdventQuizCard({ locale, day, year }: { locale: Locale; day: number; year: number }) {
+export function AdventQuizCard({ locale, day, year,onAnswer }: { locale: Locale; day: number; year: number; onAnswer?:(correct:boolean)=>void }) {
   const t = getAdventText(locale);
   const quiz = adventQuiz(day);
   const [choice, setChoice] = useState<number | null>(() => readQuizAnswer(year, day));
@@ -23,6 +23,7 @@ export function AdventQuizCard({ locale, day, year }: { locale: Locale; day: num
     if (choice !== null) return;
     setChoice(index);
     saveQuizAnswer(year, day, index);
+    onAnswer?.(index===quiz?.answer);
   }
 
   return (

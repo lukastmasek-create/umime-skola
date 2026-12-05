@@ -4,6 +4,7 @@ import { useId, useState, useSyncExternalStore, type CSSProperties, type MouseEv
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
 import type { Locale } from "@/i18n/config";
 import { tiltLeave, tiltMove } from "@/components/cardTilt";
+import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 
 type Sample = { prompt: string; options: string[]; correctIndex: number; explanation: string };
 type Choice = { index: number; attempt: number; x: number; y: number };
@@ -20,6 +21,7 @@ export function CourseSampleQuestion({
 }) {
   const interactive = useSyncExternalStore(noop, () => true, () => false);
   const [choice, setChoice] = useState<Choice | null>(null);
+  const {cue,emit}=useCompanionController();
   const promptId = useId();
   const solutionId = useId();
   const t = getAnswerFeedbackText(locale);
@@ -37,10 +39,12 @@ export function CourseSampleQuestion({
       y = 100 * (event.clientY - top) / Math.max(height, 1);
     }
     setChoice((previous) => ({ index, attempt: (previous?.attempt ?? 0) + 1, x, y }));
+    emit(index===sample.correctIndex?"correct":"incorrect");
   }
 
   return (
     <div className="sw-sample-body">
+      <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
       <p id={promptId}><strong>{sample.prompt}</strong></p>
       <ol aria-labelledby={promptId}>
         {sample.options.map((option, index) => {

@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { fillAdvent, getAdventText } from "@/i18n/advent";
 import { Avatar } from "@/components/Avatar";
 import { AdventQuizCard } from "@/components/AdventQuizCard";
+import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import { adventPrize } from "@/lib/advent";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -40,6 +41,8 @@ export type PrizeView = { day: number; amount: number | null; fresh: boolean; du
 // i při klepnutí na už otevřené okénko.
 export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { locale: Locale; view: PrizeView; year: number; avatarId: string; onClose: () => void }) {
   const t = getAdventText(locale);
+  const {cue,emit}=useCompanionController();
+  useEffect(()=>{if(view.fresh)emit("reward",`advent:${year}:${view.day}`);},[view.fresh,year,view.day,emit]);
   const ref = useRef<HTMLDialogElement>(null);
   const wearLocked = useRef(new Set<string>());
   const [wear, setWear] = useState<Record<string, WearState>>({});
@@ -165,7 +168,8 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
           {view.duplicate && <p className="advent-note">{t.dupe}</p>}
           {failed && <p className="advent-note is-error" role="alert">{t.wearFailed}</p>}
 
-          <AdventQuizCard locale={locale} day={view.day} year={year} />
+          <div className="companion-inline-slot center"><CourseCompanion cue={cue} locale={locale} avatarOverride={avatarId}/></div>
+          <AdventQuizCard locale={locale} day={view.day} year={year} onAnswer={correct=>emit(correct?"correct":"incorrect",`advent-quiz:${year}:${view.day}`)} />
         </div>
 
         <div className="advent-dialog-actions">

@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { WeakSpots } from "@/components/WeakSpots";
+import {CourseCompanion} from "@/components/CourseCompanion";
 import { Icon } from "@/components/Icon";
 import { tr8, type Locale } from "@/i18n/config";
 import { gradeLabel } from "@/i18n/grades";
@@ -151,6 +152,7 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
         <Campfire locale={locale} data={data} />
       </div>
 
+      <div className="companion-inline-slot"><CourseCompanion locale={locale} welcome light settings={false} guestAvatar="owl"/></div>
       {data?.loggedIn && <WeakSpots locale={locale} />}
 
       {routes.length > 0 && (

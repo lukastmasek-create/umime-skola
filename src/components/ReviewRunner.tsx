@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback,useEffect,useRef,useState } from "react";
+import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
+import {CompanionLoading} from "@/components/CompanionMoments";
 import Link from "next/link";
 import { fill } from "@/i18n/profile";
 import { getReviewText } from "@/i18n/review";
@@ -33,6 +35,8 @@ function judge(q: Question, typed: string[], choice: number | null) {
 // Opakování otázek, které hráč dřív zkazil: po jedné, s okamžitou kontrolou.
 export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: string }) {
   const t = getReviewText(locale);
+  const {cue,emit}=useCompanionController();
+  const submitted=useRef<string|null>(null);
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState<string[]>([]);
@@ -60,6 +64,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   }, [round, courseId]);
 
   function restart() {
+    submitted.current=null;
     setLoad({ state: "loading" });
     setIndex(0);
     setTyped([]);
@@ -82,21 +87,31 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
     !finished &&
     (currentTyped ? currentQ.answers.every((_, i) => (typed[i] ?? "").trim() !== "") : choice !== null);
 
+  const ready=load.state==="ready"&&load.questions.length>0;
+  useEffect(()=>{if(ready)emit("start",`review-start:${courseId??"all"}:${round}`);},[ready,courseId,round,emit]);
+  const check=useCallback(()=>{
+    if(!canCheck||!currentQ)return;
+    const key=`review:${courseId??"all"}:${round}:${index}:${currentQ.id}`;
+    if(submitted.current===key)return;
+    submitted.current=key;
+    const ok=judge(currentQ,typed,choice);
+    setChecked(ok);
+    setResults(r=>[...r,{id:currentQ.id,correct:ok}]);
+    emit(ok?"correct":"incorrect",key);
+  },[canCheck,currentQ,courseId,round,index,typed,choice,emit]);
   useEffect(() => {
     if (!canCheck || !currentQ) return;
-    const q = currentQ;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Enter" || e.repeat) return;
-      e.preventDefault();
-      const ok = judge(q, typed, choice);
-      setChecked(ok);
-      setResults((r) => [...r, { id: q.id, correct: ok }]);
+      if (e.key !== "Enter" || e.repeat || e.defaultPrevented) return;
+      const target=e.target;
+      if(target instanceof HTMLElement&&target.closest("button,a,select,[role=button]"))return;
+      e.preventDefault();check();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [canCheck, currentQ, typed, choice]);
+  }, [canCheck, currentQ, check]);
 
-  if (load.state === "loading") return <div className="card h-48 animate-pulse bg-[var(--surface-muted)]" aria-hidden />;
+  if (load.state === "loading") return <div className="card h-48 grid place-items-center"><CompanionLoading locale={locale}/></div>;
   if (load.state === "error") return <p className="card p-6 text-[var(--muted)]">{t.loadError}</p>;
   if (load.state === "guest") {
     return (
@@ -129,6 +144,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
 
   async function finish(all: { id: string; correct: boolean }[]) {
     setFinished(true);
+    emit("complete",`review-complete:${courseId??"all"}:${round}`);
     const correct = all.filter((r) => r.correct).length;
     try {
       await fetch("/api/opakovani", {
@@ -160,6 +176,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
           </p>
           <p className="text-sm text-[var(--muted)]">{t.summaryHint}</p>
           <CompletionJourney locale={locale} xp={xp} levelComplete={correct === results.length} />
+          <div className="companion-inline-slot center"><CourseCompanion cue={cue} locale={locale}/></div>
         </div>
         <DailyRecap locale={locale} refreshKey={xp} />
         {due > questions.length && (
@@ -177,12 +194,6 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   const answered = checked !== null;
   const last = index + 1 >= questions.length;
 
-  function check() {
-    const ok = judge(q, typed, choice);
-    setChecked(ok);
-    setResults((r) => [...r, { id: q.id, correct: ok }]);
-  }
-
   function next() {
     if (last) {
       finish(results);
@@ -196,6 +207,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
 
   return (
     <div className="card flex flex-col gap-4 p-5 sm:p-6">
+      <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
       <div className="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-wide text-[var(--brand-600)]">
         <span>
           {t.question} {index + 1} / {questions.length}

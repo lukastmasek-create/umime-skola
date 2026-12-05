@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {NativeCharacterStill} from "@/components/NativeCharacterStill";
+import {CompanionEncounter,CompanionLoading} from "@/components/CompanionMoments";
 import type { Locale } from "@/i18n/config";
 import { getSocialText } from "@/i18n/sanctuary-social";
 import { HudFrame } from "@/components/sanctuary/HudFrame";
-import { Avatar } from "@/components/Avatar";
 import { bannerCss, isBannerId, isFrameId } from "@/lib/cosmetics";
 import { getTitle } from "@/lib/titles";
 import { getAvatar } from "@/lib/avatars";
@@ -37,6 +38,12 @@ export function PublicProfileView({ locale, slug }: { locale: Locale; slug: stri
   const [state, setState] = useState<State>({ kind: "loading" });
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [encounter,setEncounter]=useState<{kind:ReactionKind;id:number;slug:string}|null>(null);
+  const reactionSeq=useRef(0);
+  const requestLock=useRef(false);
+  const activeSlug=useRef(slug);activeSlug.current=slug;
+  useEffect(()=>{setEncounter(null);},[slug]);
+  useEffect(()=>{if(!encounter)return;const timeout=window.setTimeout(()=>setEncounter(current=>current?.id===encounter.id?null:current),2400);return()=>window.clearTimeout(timeout);},[encounter]);
   const base = `/api/verejny-profil/${encodeURIComponent(slug)}`;
 
   const load = useCallback(async () => {
@@ -55,7 +62,8 @@ export function PublicProfileView({ locale, slug }: { locale: Locale; slug: stri
     void load();
   }, [load]);
 
-  async function act(url: string, body: unknown) {
+  async function act(url: string, body: unknown,kind?:ReactionKind) {
+    if(requestLock.current)return;requestLock.current=true;
     setBusy(true);
     setNote(null);
     try {
@@ -63,18 +71,23 @@ export function PublicProfileView({ locale, slug }: { locale: Locale; slug: stri
       if (!res.ok) {
         const json = (await res.json().catch(() => ({}))) as { error?: string };
         setNote(json.error ?? t.actionError);
+      }else if(kind){
+        const reply=await res.json().catch(()=>null) as {active?:boolean}|null;
+        if(reply?.active===true&&activeSlug.current===slug)setEncounter({kind,id:++reactionSeq.current,slug});
+        else if(reply?.active===false&&activeSlug.current===slug)setEncounter(null);
       }
-      await load();
+      if(activeSlug.current===slug)await load();
     } catch {
       setNote(t.actionError);
     } finally {
+      requestLock.current=false;
       setBusy(false);
     }
   }
 
   let body: React.ReactNode;
   if (state.kind === "loading") {
-    body = <p className="sx-muted" role="status">{t.loading}</p>;
+    body = <CompanionLoading locale={locale} label={t.loading}/>;
   } else if (state.kind === "error") {
     body = (
       <HudFrame tone="coral">
@@ -100,7 +113,7 @@ export function PublicProfileView({ locale, slug }: { locale: Locale; slug: stri
         <HudFrame tone="gold" aria-label={name}>
           <div className="soc-banner" style={isBannerId(p.banner) ? { background: bannerCss(p.banner) } : undefined} aria-hidden="true" />
           <div className="soc-hero">
-            <Avatar id={p.avatar} size={96} frame={isFrameId(p.frame) ? p.frame : null} />
+            <NativeCharacterStill id={p.avatar} custom={p.custom} size={116} frame={isFrameId(p.frame) ? p.frame : null} />
             <h1>{name}</h1>
             {title && <span className="sx-chip">{title}</span>}
             {colors.length > 0 && (
@@ -145,13 +158,14 @@ export function PublicProfileView({ locale, slug }: { locale: Locale; slug: stri
                     className="sx-btn"
                     aria-pressed={v.myReactions.includes(k)}
                     disabled={busy || !v.canReact}
-                    onClick={() => act(`${base}/reakce`, { kind: k })}
+                    onClick={() => act(`${base}/reakce`, { kind: k },k)}
                   >
                     <span aria-hidden="true">{ICON[k]}</span> {t.reactionNames[k]} · {reactions[k]}
                   </button>
                 ))}
               </div>
             )}
+            {reactions&&encounter?.slug===slug&&<CompanionEncounter key={encounter.id} target={p.avatar} custom={p.custom} frame={p.frame} kind={encounter.kind} label={t.reactionNames[encounter.kind]}/>}
             {!v.signedIn && <p className="sx-muted">{t.signIn}</p>}
             {v.signedIn && !v.isOwner && p.allowFriendRequests && (
               <div className="soc-stack">

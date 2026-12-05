@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
+import {CompanionLoading} from "@/components/CompanionMoments";
 import { dailyQuizNewDayLabel, dailyQuizRetryLabel, getDailyQuizText } from "@/i18n/daily-quiz";
 import { getSubjectText } from "@/i18n/subjects";
 import { SUBJECTS } from "@/lib/taxonomy";
@@ -102,6 +104,7 @@ function QuizReset({ locale, resetAt }: { locale: Locale; resetAt: number }) {
 // za správné jsou XP a body, série bezchybných odpovědí dává bonus, na konci žebříček dne.
 export function DailyQuiz({ locale }: { locale: Locale }) {
   const t = getDailyQuizText(locale);
+  const {cue,emit}=useCompanionController();
   const labels = getSubjectText(locale).labels;
   const [data, setData] = useState<LoadedQuiz | "loading" | "error">("loading");
   const [index, setIndex] = useState(0);
@@ -154,6 +157,8 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
 
   const playing = typeof data === "object" && data.loggedIn && data.started && !data.finished && !result;
   const timedRun = typeof data === "object" && !!data.config?.timed;
+  const quizDate=typeof data==="object"?data.date??"today":null;
+  useEffect(()=>{if(playing&&quizDate)emit("start","daily-start:"+quizDate);},[playing,quizDate,emit]);
 
   useEffect(() => {
     if (!focusNextStep.current || !stepHeading.current) return;
@@ -180,6 +185,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         const res = await fetch("/api/denni-kviz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: q.id, choice }) });
         const d = await res.json();
         if (!res.ok) return setData("error");
+        if(typeof d.correct==="boolean")emit(d.correct?"correct":"incorrect",`daily:${data.date??"today"}:${q.id}`);
         setFb({ choice, correct: d.correct, timedOut: d.timedOut, correctIndex: d.correctIndex, explanation: d.explanation, gainedXp: d.gainedXp, gainedPoints: d.gainedPoints });
         setScore(d.score);
         setStreak(d.streak);
@@ -196,7 +202,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         setBusy(false);
       }
     },
-    [data, index, busy, fb],
+    [data, index, busy, fb,emit],
   );
 
   // Časový režim: po vypršení limitu se odešle prázdná odpověď.
@@ -223,7 +229,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
     );
   }
 
-  if (data === "loading") return <div className="card h-48 animate-pulse bg-[var(--surface-muted)]" aria-hidden />;
+  if (data === "loading") return <div className="card h-48 grid place-items-center"><CompanionLoading locale={locale}/></div>;
   if (data === "error") return loadError();
 
   const heading = { fontFamily: "var(--font-heading)" } as const;
@@ -328,6 +334,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         <li>{t.points.replace("{n}", String(r.points))}</li>
         {showGain && r.xp > 0 && <li>{t.gained.replace("{n}", String(r.xp))}</li>}
       </ul>
+      <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
       {board(r.top, r.rank)}
       {localPanel}
     </div>
@@ -441,6 +448,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   function showResult() {
     if (!pending) return;
     focusNextStep.current = true;
+    emit("complete","daily-complete:"+data.date);
     setResult(pending);
   }
 
@@ -449,6 +457,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   const shown = { id: q.id, prompt: q.prompt, options: q.options, correct: fb ? fb.correctIndex : -1, explanation: "" };
   return (
     <div className="flex flex-col gap-4">
+      <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
       <div className="refresh-game-hud flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
         <span>{t.question.replace("{a}", String(index + 1)).replace("{b}", String(total))}</span>
         <span className="flex flex-wrap items-center gap-2">

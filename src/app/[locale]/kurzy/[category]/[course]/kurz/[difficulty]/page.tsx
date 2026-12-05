@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
+import {CourseCompanion} from "@/components/CourseCompanion";
 import { SubjectWorld } from "@/components/subject-world/SubjectWorld";
 import { getSubjectText } from "@/i18n/subjects";
 import { notFound } from "next/navigation";
@@ -91,6 +92,7 @@ export default async function CourseGamesPage({
           </header>
         </div>
 
+        <div className="companion-inline-slot"><CourseCompanion locale={locale as Locale} welcome light settings={false}/></div>
         {sections.map((sec) => {
           const list = playable.filter((g) => g.kind === sec.kind);
           if (list.length === 0) return null;

@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type Ref } from "react";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
+import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
+import {CompanionLoading} from "@/components/CompanionMoments";
+import type {CompanionCue} from "@/lib/companion-reactions";
 import { AVATARS, DEFAULT_AVATAR, getAvatar } from "@/lib/avatars";
 import { useAccount } from "@/lib/use-account";
 import type { FinishEvent, GateEvent, HudState, RaceEngine, RacerConfig } from "./engine";
@@ -263,6 +266,7 @@ function FormIcon({ form }: { form: FormId }) {
 }
 
 function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void; onSettings: () => void }) {
+  const {cue,emit}=useCompanionController();
   const raceRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasHost = useRef<HTMLDivElement>(null);
@@ -299,12 +303,14 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
           {
             onHud: (next) => {
               if (!alive) return;
-              if (phaseRef.current === "countdown" && next.phase === "race") setGo(true);
+              if (phaseRef.current === "countdown" && next.phase === "race"){setGo(true);emit("start","race:"+run.key);}
               phaseRef.current = next.phase;
               setHud(next);
             },
-            onGate: (event) => setFeedback({ id: ++feedbackId.current, event }),
+            onGate: (event) => {if(!alive)return;const id=++feedbackId.current;setFeedback({id,event});emit(event.correct?"correct":"incorrect",`race:${run.key}:gate:${id}`);},
             onFinish: (event) => {
+              if(!alive)return;
+              emit("complete","race-finish:"+run.key);
               const key = bestKey(run.settings.subject, run.settings.tempo);
               const previous = readBest(run.settings.subject, run.settings.tempo);
               const isNew = previous === null || event.time < previous;
@@ -337,7 +343,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
       engineRef.current = null;
       engine?.dispose();
     };
-  }, [run]);
+  }, [run,emit]);
 
   useEffect(() => {
     if (!go) return;
@@ -464,14 +470,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
         <div ref={canvasHost} className="zp-canvas" />
 
         {status === "loading" && (
-          <div className="zp-overlay" role="status">
-            <div className="zp-loader" aria-hidden>
-              {[0, 1, 2, 3].map((i) => (
-                <span key={i} style={{ animationDelay: `${i * 0.12}s` }} />
-              ))}
-            </div>
-            <p>{T.loading}</p>
-          </div>
+          <div className="zp-overlay"><CompanionLoading label={T.loading} avatarOverride={run.settings.avatar}/></div>
         )}
         {status === "error" && (
           <div className="zp-overlay" role="alert">
@@ -541,6 +540,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
 
             {feedback && (
               <div className={`zp-feedback ${feedback.event.correct ? "is-right" : "is-wrong"}`} role="status" key={feedback.id}>
+                <CourseCompanion cue={cue} avatarOverride={run.settings.avatar} light settings={false}/>
                 <strong>{feedback.event.correct ? T.right : T.wrong}</strong>
                 {!feedback.event.correct && (
                   <>
@@ -609,15 +609,17 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
           </>
         )}
 
-        {result && <Results result={result} best={best} deckLength={run.deck.length} onAgain={onAgain} onSettings={onSettings} />}
+        {result && <Results result={result} best={best} deckLength={run.deck.length} onAgain={onAgain} onSettings={onSettings} avatarId={run.settings.avatar} cue={cue} />}
       </div>
     </section>
   );
 }
 
 function Results({
-  result, best, deckLength, onAgain, onSettings,
+  result, best, deckLength, onAgain, onSettings,avatarId,cue,
 }: {
+  avatarId:string;
+  cue:CompanionCue;
   result: FinishEvent;
   best: { time: number | null; isNew: boolean };
   deckLength: number;
@@ -652,6 +654,7 @@ function Results({
           <p className="zp-kicker">{T.finishTitle}</p>
           <h2 ref={titleRef} id="zp-result-title" tabIndex={-1} className={`zp-result-place ${medal}`}>{T.resultPlace(result.place)}</h2>
         </header>
+        <div className="companion-inline-slot center"><CourseCompanion cue={cue} avatarOverride={avatarId} light settings={false}/></div>
         <dl className="game-result-stats">
           <div>
             <dt>{T.resultTime}</dt>

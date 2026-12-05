@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
+import {CompanionLoading} from "@/components/CompanionMoments";
+import {progressActionCue} from "@/lib/companion-reactions";
 import { fill } from "@/i18n/profile";
 import { getDailyText } from "@/i18n/daily";
 import { getReviewText } from "@/i18n/review";
@@ -110,6 +113,7 @@ export function DailyChallenges({
   embedded?: boolean;
 }) {
   const t = getDailyText(locale);
+  const {cue,emit}=useCompanionController();
   const [state, setState] = useState<State>(initialSnapshot ?? "loading");
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -148,7 +152,9 @@ export function DailyChallenges({
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (res.ok) {
+      if (res.ok && !data.error) {
+        const reaction=progressActionCue(typeof state==="object"?state:null,data as Snapshot,payload.id,data.gained);
+        if(reaction)emit(reaction.event,reaction.id);
         setState(data);
         onSnapshot?.(data);
         notifyAccountChanged();
@@ -166,7 +172,7 @@ export function DailyChallenges({
     return null;
   }
 
-  if (state === "loading") return <div className="card h-40 animate-pulse bg-[var(--surface-muted)]" aria-hidden />;
+  if (state === "loading") return <div className="card h-40 grid place-items-center"><CompanionLoading locale={locale}/></div>;
   if (state === "guest") return <p className="card p-5 text-sm text-[var(--muted)]">{t.guest}</p>;
   if (state === "error") return <p className="card p-5 text-sm text-[var(--muted)]">{t.error}</p>;
 
@@ -218,6 +224,7 @@ export function DailyChallenges({
         </div>
       </div>
 
+      <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale} light settings={false}/></div>
       {tabsMode && (
         <div className="flex flex-wrap gap-2" role="tablist">
           {sections.map((s) => (

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/Avatar";
-import { CourseCompanion } from "@/components/CourseCompanion";
+import { CourseCompanion,useCompanionController } from "@/components/CourseCompanion";
+import {progressActionCue} from "@/lib/companion-reactions";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { useAccount } from "@/lib/use-account";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -97,6 +98,7 @@ export function DashboardView({
   auth: { login: string; register: string };
 }) {
   const t = getDashboardText(locale);
+  const {cue,emit}=useCompanionController();
   const [account] = useAccount();
   const loggedIn = !!account && account.loggedIn;
   const guest = !!account && !account.loggedIn;
@@ -123,6 +125,11 @@ export function DashboardView({
   const me = account && account.loggedIn && !account.degraded ? account : null;
   const displayName = account && account.loggedIn ? account.name : null;
   const achievementsDone = s ? s.achievements.filter((a) => a.done).length : null;
+  const onClaimSnapshot=useCallback((next:Snapshot,id:string,gained:unknown)=>{
+    const reaction=progressActionCue(typeof snap==="object"?snap:null,next,id,gained);
+    if(reaction)emit(reaction.event,reaction.id);
+    setSnap(next);
+  },[snap,setSnap,emit]);
 
   // Údaje na kartách destinací: jen skutečná data, jinak nic.
   const stats: Partial<Record<DashNavKey, string>> = {};
@@ -140,7 +147,7 @@ export function DashboardView({
       <div className="dash-main">
         <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
 
-        <div className="dashboard-companion-slot"><CourseCompanion welcome settings={false} /></div>
+        <div className="dashboard-companion-slot"><CourseCompanion cue={cue} welcome={cue.sequence===0} locale={locale} light settings={false} /></div>
         <div className={`dash-layout${guest ? " dash-layout--guest" : ""}`}>
           <div className="dash-primary">
             <h2 className="sr-only">{t.destinations}</h2>
@@ -175,8 +182,8 @@ export function DashboardView({
               <GuestPanel t={t} locale={locale} auth={auth} />
             ) : (
               <div className="dash-widgets">
-                <DailyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={(v) => setSnap(v)} href={hrefs.achievements} />
-                <WeeklyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={(v) => setSnap(v)} href={hrefs.achievements} />
+                <DailyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={onClaimSnapshot} href={hrefs.achievements} />
+                <WeeklyPanel t={t} daily={daily} snap={snap} locale={locale} onSnap={onClaimSnapshot} href={hrefs.achievements} />
               </div>
             )}
           </div>
@@ -405,7 +412,7 @@ function Bar({ value, max, tone, label, valueText }: { value: number; max: numbe
 }
 
 // Vyzvednutí odměny přes stávající /api/denni-vyzvy (stejně jako v profilu).
-function useClaim(onSnap: (s: Snapshot) => void, t: DashboardText) {
+function useClaim(onSnap: (s: Snapshot,id:string,gained:unknown) => void, t: DashboardText) {
   const [busy, setBusy] = useState<string | null>(null);
   const claimLocked = useRef(false);
   const [failed, setFailed] = useState(false);
@@ -420,7 +427,7 @@ function useClaim(onSnap: (s: Snapshot) => void, t: DashboardText) {
       const res = await fetch("/api/denni-vyzvy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
       const data = await res.json();
       if (!res.ok || data.error) throw new Error("claim");
-      onSnap(data as Snapshot);
+      onSnap(data as Snapshot,id,data.gained);
       setLive(fill(t.claimedLive, `+${data.gained ?? 0} XP`));
       notifyAccountChanged();
     } catch {
@@ -498,7 +505,7 @@ function TaskRow({
   );
 }
 
-function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot) => void; href: string }) {
+function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot,id:string,gained:unknown) => void; href: string }) {
   const { busy, failed, live, claim } = useClaim(onSnap, t);
   const s = typeof snap === "object" ? snap : null;
   return (
@@ -535,7 +542,7 @@ function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText
   );
 }
 
-function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot) => void; href: string }) {
+function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot,id:string,gained:unknown) => void; href: string }) {
   const { busy, failed, live, claim } = useClaim(onSnap, t);
   const s = typeof snap === "object" ? snap : null;
   return (
