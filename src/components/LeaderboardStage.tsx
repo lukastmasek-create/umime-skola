@@ -49,7 +49,7 @@ function LeaderboardScene({
           />
         </div>
       )}
-      {status !== "ready" && <div className="absolute inset-0 grid place-items-center px-4">{fallback}</div>}
+      {status !== "ready" && <div className="leaderboard-stage-fallback">{fallback}</div>}
     </div>
   );
 }

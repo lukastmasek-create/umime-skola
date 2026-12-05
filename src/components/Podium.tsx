@@ -16,7 +16,7 @@ function PodiumFigure({ avatar, first }: { avatar: string | null; first: boolean
       width={Math.round((figure.width / figure.height) * height)}
       height={height}
       unoptimized
-      className="block"
+      className="podium-figure block"
     />
   );
 }

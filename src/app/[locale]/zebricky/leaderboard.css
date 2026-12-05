@@ -27,6 +27,25 @@
   background: radial-gradient(120% 90% at 50% 0%, #6a4fd6 0%, #3a2b7d 55%, #221a52 100%);
 }
 
+.leaderboard-stage-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: 1rem;
+  container-type: size;
+}
+
+.leaderboard-stage-fallback > div {
+  max-inline-size: min(28rem, 100cqh);
+  margin-block: 1.75rem 0;
+}
+
+.leaderboard-stage-fallback .podium-figure {
+  max-block-size: 24cqh;
+  inline-size: auto;
+}
+
 .leaderboard-character {
   position: absolute;
   translate: -50% -50%;
