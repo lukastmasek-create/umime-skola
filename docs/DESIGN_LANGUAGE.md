@@ -275,3 +275,7 @@ Every quiz-style answer in course games, the daily quiz and the Runner boss ques
 Word and puzzle games use the same feedback: Hangman, Scramble, Fill, Bingo, Matching, Memory (a mistake is only announced for a pair the player has already seen), Ordering, Word search and Crossword (each newly completed word gets a cheer with its explanation). Tiles use the shared `fx-pop` and `fx-shake` classes. Runner gates and endless arcade toasts use the same rotating cheers.
 
 Canvas games draw particles as small shaded voxel cubes (`drawVoxelCube` in `src/lib/game-fx.ts`) and drop a rain of palette-coloured voxel confetti after a correct hit. Effects keep animating after the engine pauses for the explanation, so nothing freezes mid-air. Wrong-answer shake is slightly gentler.
+
+## Voxel page transition (test, 2026-12-05)
+
+`VoxelTransitionLink` (`src/components/VoxelTransitionLink.tsx`) runs `runVoxelPageTransition` (`src/lib/voxel-page-transition.ts`): the viewport is rasterized from the DOM into a color grid (`src/lib/voxel-page-snapshot.ts`, one cube per ~14 CSS px, about 12k cubes on desktop and 6k on touch), rebuilt as a wall of cubes that matches the page, lifted in a ripple from the click with cyan energy rims like the profile morph, and flipped over to land in the colors of the destination before the overlay fades. Stacked UI rises higher. Reduced motion navigates directly. Only on the unlisted, non-indexed test page `/[locale]/voxel-prechod`; no public button links to it yet.
