@@ -17,6 +17,7 @@ import type { FormState } from "@/components/Avatar3D";
 import { EVOLUTION_CHARACTER_IDS, isEvolutionCharacter, type EvolutionCharacterId } from "@/lib/voxel-evolution-characters";
 import { EVOLUTION_SHOWCASE, evolutionFormSpec, evolutionShowcaseForms } from "@/lib/voxel-evolution-forms";
 import { getProfileAvatarForms } from "@/lib/voxel-forms";
+import { legacyEvolutionSpec, legacyGraph, isLegacyCharacter } from "@/lib/voxel-legacy-characters";
 import { branchVariantSpec, evolutionPreviewGraph } from "@/lib/voxel-evolution-branches";
 import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 
@@ -58,16 +59,17 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const cs = locale === "cs";
   const previewLabel = previewId ? EVOLUTION_SHOWCASE[previewId][cs ? "cs" : "name"] : avatarLabel;
   const availableForms = previewId ? evolutionShowcaseForms(previewId) : getProfileAvatarForms(appearance.avatar);
-  const graph=previewId?evolutionPreviewGraph(previewId,availableForms):null;
+  const graph=previewId?evolutionPreviewGraph(previewId,availableForms):legacyGraph(appearance.avatar,availableForms);
   const node=graph?.find(n=>n.index===(formState.on?formState.index??0:-1));
   const activeForm = formState.on ? availableForms[formState.index ?? 0] : undefined;
-  const formSpec = activeForm ? branchVariantSpec(activeForm) ?? themedVehicleSpec(activeForm) ?? evolutionFormSpec(activeForm.kind) : undefined;
+  const formSpec = activeForm ? legacyEvolutionSpec(activeForm) ?? branchVariantSpec(activeForm) ?? themedVehicleSpec(activeForm) ?? evolutionFormSpec(activeForm.kind) : undefined;
   const formLabel = activeForm ? (formSpec?.[cs ? "cs" : "name"] ?? activeForm.kind.replaceAll("-", " ")) : previewLabel;
   const [zoomUi, setZoomUi] = useState(1);
   const [environment, setEnvironment] = useState(true);
   const [out, setOut] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [classicModel,setClassicModel]=useState(false);
   const flipFrom = useRef<DOMRect | null>(null);
   const anim = useRef<Animation | null>(null);
   const outRef = useRef(false);
@@ -91,6 +93,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   };
   useEffect(() => {
     setPreviewId(null);
+    setClassicModel(false);
     setEnvironment(true);
     setFormState({ on: false, back: false });
     setZoomUi(1);
@@ -103,6 +106,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
       setZoomUi(1);
     }
   }, [drawerOpen, previewId]);
+  useEffect(()=>{setFormState({on:false,back:false});setZoomUi(1);},[drawerOpen,classicModel]);
 
   // ---- Zoom a otáčení z tlačítek ----
   const zoomBy = useCallback((delta: number) => {
@@ -290,6 +294,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
               snapshotRef={previewId ? undefined : snapshotRef}
               previewId={previewId}
               showcaseStage
+              classicModel={drawerOpen||classicModel}
               advanceRef={advanceRef}
               onFormChange={setFormState}
               className="h-full w-full"
@@ -310,11 +315,12 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
             <label htmlFor={`${uid}form`}>{cs?"Podoba":"Form"}</label>
             <select id={`${uid}form`} value={formState.on?formState.index??0:-1} onChange={event=>viewRef.current?.selectForm?.(Number(event.target.value))}>
               <option value={-1}>{cs?"Postava":"Base character"}</option>
-              {graph ? (["a","b","extras"] as const).map(branch=><optgroup key={branch} label={branch==="a"?(cs?"Větev A":"Evolution A"):branch==="b"?(cs?"Větev B":"Evolution B"):(cs?"Další podoby":"Other forms")}>{graph.filter(n=>n.branch===branch).map(n=>{const form=availableForms[n.index];if(!form)return null;const spec=branchVariantSpec(form)??themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={n.id} value={n.index}>{n.tier===2?"★ ":""}{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}</optgroup>) : availableForms.map((form,index)=>{const spec=themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={index} value={index}>{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}
+              {graph ? (["a","b","extras"] as const).map(branch=><optgroup key={branch} label={branch==="a"?(cs?"Větev A":"Evolution A"):branch==="b"?(cs?"Větev B":"Evolution B"):(cs?"Další podoby":"Other forms")}>{graph.filter(n=>n.branch===branch).map(n=>{const form=availableForms[n.index];if(!form)return null;const spec=legacyEvolutionSpec(form)??branchVariantSpec(form)??themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={n.id} value={n.index}>{n.tier===2?"★ ":""}{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}</optgroup>) : availableForms.map((form,index)=>{const spec=themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={index} value={index}>{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}
             </select>
+            {!previewId&&isLegacyCharacter(appearance.avatar)&&!drawerOpen&&<button type="button" className="sx-btn" data-variant="ghost" aria-pressed={classicModel} title={cs?"Původní model":"Original model"} aria-label={cs?"Původní model":"Original model"} onClick={()=>setClassicModel(v=>!v)}><Icon d="M4 5L12 2L20 5V19L12 22L4 19Z M4 5L12 9L20 5 M12 9V22"/></button>}
             <button type="button" className="sx-btn" data-variant="ghost" aria-pressed={environment} aria-label={cs?"Miniaturní svět":"Miniature world"} title={cs?"Miniaturní svět":"Miniature world"} onClick={()=>{const next=!environment;viewRef.current?.setEnvironmentVisible?.(next);setEnvironment(next);}}><Icon d="M3 19L10 6L14 12L17 8L22 19Z M5 19H20"/></button>
           </div>
-          <button type="button" className="sx-btn sx-stage-main-action" aria-label={node?.tier===2||node?.branch==="extras"||!node&&formState.back ? transformLabels.back : transformLabels.to} onClick={() => {const next=node&&graph?.find(n=>n.id===node.next[node.next.length-1]);if(next&&node?.branch!=="base")viewRef.current?.selectForm?.(next.index);else advanceRef.current?.();}}>
+          <button type="button" className="sx-btn sx-stage-main-action" aria-label={node?.tier===2||node?.branch==="extras"||!node&&formState.back ? transformLabels.back : transformLabels.to} onClick={() => {const next=node&&graph?.find(n=>n.id===node.next[node.next.length-1]);if(node?.branch==="base"&&graph){const first=graph.find(n=>n.branch==="a"&&n.tier===1);if(first)viewRef.current?.selectForm?.(first.index);else advanceRef.current?.();}else if(next)viewRef.current?.selectForm?.(next.index);else advanceRef.current?.();}}>
             <Icon d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z" />
             <span>{node?.tier===2||node?.branch==="extras"||!node&&formState.back ? (cs ? "Zpět" : "Return") : (cs ? "Proměnit" : "Transform")}</span>
           </button>

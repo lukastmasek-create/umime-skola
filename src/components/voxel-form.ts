@@ -6,6 +6,7 @@ import {
 } from "@/lib/voxel-forms";
 import { glowTexture, type VoxelMorphStyle, type VoxelPose } from "./voxel-morph";
 import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
+import { legacyEvolutionSpec } from "@/lib/voxel-legacy-characters";
 import { branchVariantSpec } from "@/lib/voxel-evolution-branches";
 import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 
@@ -36,7 +37,7 @@ const FORM_MORPH_STYLE: Record<FormMotion, VoxelMorphStyle> = {
 };
 
 export function morphStyleForForm(form: AvatarForm): VoxelMorphStyle {
-  return branchVariantSpec(form)?.style ?? themedVehicleSpec(form)?.style ?? evolutionFormSpec(form.kind)?.style ?? FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
+  return legacyEvolutionSpec(form)?.style ?? branchVariantSpec(form)?.style ?? themedVehicleSpec(form)?.style ?? evolutionFormSpec(form.kind)?.style ?? FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
 }
 
 export type VoxelFormObject = {
@@ -667,7 +668,7 @@ const figurePaint = (c: Paint) => hexColor(c.startsWith("#") ? c : "#b5c8e3");
  */
 export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D, opts: { lights?: boolean; detailed?: boolean } = {}): VoxelFormObject {
   const palette = characterPalette(character);
-  const branch = branchVariantSpec(form);
+  const branch = legacyEvolutionSpec(form) ?? branchVariantSpec(form);
   const vehicle = branch ?? themedVehicleSpec(form);
   let floor = Infinity;
   for (const cell of character.cells) floor = Math.min(floor, cell.position.y);

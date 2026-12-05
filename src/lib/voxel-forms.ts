@@ -1,5 +1,8 @@
 import { buildEvolutionCharacter, isEvolutionCharacter, EVOLUTION_CHARACTER_IDS, type EvolutionCharacterId } from "./voxel-evolution-characters";
 import { addPrimaryApex, buildAlternateBranch, type BranchVariant } from "./voxel-evolution-branches";
+import { buildLegacyCharacter, buildLegacyGuardian, augmentLegacyArtifact, legacyEvolutionForms, type LegacyEvolution } from "./voxel-legacy-characters";
+import { addEvolvedCosmetics, type EvolvedCosmetics } from "./voxel-evolved-cosmetics";
+import type { AvatarCustom } from "./avatar-custom";
 import { buildThemedVehicle, themedVehicleForms } from "./voxel-companion-vehicles";
 import { EVOLUTION_FORM_BUILDERS, EVOLUTION_FORM_IDS, EVOLUTION_FORM_SPECS, evolutionShowcaseForms, type EvolutionFormKind } from "./voxel-evolution-forms";
 // Proměny 3D postav: každý avatar se dá rozpadnout na kostičky a složit v předmět, vozidlo nebo stavbu.
@@ -87,7 +90,7 @@ export type FormKind =
   | "mushroom" | "carriage" | "anvil" | "train" | "helicopter" | "balloon" | "windmill" | "lighthouse" | "ferris"
   | "fountain" | "tractor" | "broom" | "carpet" | "motorbike" | "bus" | "sled" | "wagon" | "firetruck";
 
-type FormOptions = { ears?: boolean; tail?: boolean; haunted?: boolean; vehicleTheme?: EvolutionCharacterId; branch?: BranchVariant };
+type FormOptions = { ears?: boolean; tail?: boolean; haunted?: boolean; vehicleTheme?: EvolutionCharacterId; branch?: BranchVariant; legacy?: LegacyEvolution; cosmetics?: EvolvedCosmetics };
 export type AvatarForm = { kind: FormKind; options?: FormOptions };
 
 const car = (o: FormOptions = {}): AvatarForm => ({ kind: "car", options: o });
@@ -174,24 +177,24 @@ export function getAvatarForms(id: string | null | undefined): AvatarForm[] | nu
 const PROFILE_VEHICLES = [f("plane"), f("ship"), f("car")];
 const PROFILE_FORMS = new Map(Object.entries(AVATAR_FORMS).map(([id, forms]) => {
   const vehicles = PROFILE_VEHICLES.map((vehicle) => forms.find((form) => form.kind === vehicle.kind) ?? vehicle);
-  return [id, [...vehicles, ...forms.filter((form) => !vehicles.includes(form))]];
+  return [id, [...vehicles, ...forms.filter((form) => !vehicles.includes(form)), ...legacyEvolutionForms(id)]];
 }));
 
 /** Fixed vehicle stops followed by the avatar's other themed forms. */
 export function getProfileAvatarForms(id: string): AvatarForm[] {
   if (isEvolutionCharacter(id)) return [...themedVehicleForms(id).reverse(), ...(AVATAR_FORMS[id] ?? [])];
-  return PROFILE_FORMS.get(id) ?? PROFILE_VEHICLES;
+  return PROFILE_FORMS.get(id) ?? [...PROFILE_VEHICLES,...legacyEvolutionForms(id)];
 }
 
 /** Stabilní klíč tvaru včetně voleb (uši, ocas, strašidelná verze) pro mezipaměť sestavených modelů. */
 export function formKey(form: AvatarForm): string {
   const o = form.options ?? {};
-  return `${form.kind}:${o.ears ? "e" : ""}${o.tail ? "t" : ""}${o.haunted ? "h" : ""}${o.vehicleTheme ? `:${o.vehicleTheme}` : ""}${o.branch ? `:${o.branch}` : ""}`;
+  return `${form.kind}:${o.ears ? "e" : ""}${o.tail ? "t" : ""}${o.haunted ? "h" : ""}${o.vehicleTheme ? `:${o.vehicleTheme}` : ""}${o.branch ? `:${o.branch}` : ""}${o.legacy ? `:legacy:${o.legacy.id}:${o.legacy.path}:${o.legacy.tier}` : ""}${o.cosmetics ? `:cosmetics:${JSON.stringify(o.cosmetics)}` : ""}`;
 }
 
 /** Stabilní klíč postavičky z kostek podle vlastností SVG avatara. */
 export function figureKey(t: FigureTraits): string {
-  return `figure:${t.id ?? ""}|${t.bg}|${t.skin}|${t.head}|${t.ears}|${t.eyes}|${t.mouth}`;
+  return `figure:${t.id ?? ""}|${t.bg}|${t.skin}|${t.head}|${t.ears}|${t.eyes}|${t.mouth}|${t.remodel?"remodel":""}|${t.custom?JSON.stringify(t.custom):""}`;
 }
 
 /** Natočení tvaru kolem svislé osy, aby byl vidět ze tří čtvrtin. */
@@ -2002,7 +2005,7 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions, detailed: boolean) =>
   },
 };
 
-export type FigureTraits = { id?: string; bg: string; skin: string; head: "round" | "box" | "ghost"; ears: string; eyes: string; mouth: string };
+export type FigureTraits = { id?: string; bg: string; skin: string; head: "round" | "box" | "ghost"; ears: string; eyes: string; mouth: string; remodel?: boolean; custom?: AvatarCustom };
 
 type FigureKit = { g: Grid; skin: Paint; cloth: Paint; clothDark: Paint; top: number; headY: number; box: boolean };
 // Postavy, které místo nohou mají ocas, sukni nebo chapadla.
@@ -2373,6 +2376,7 @@ const shade = (hex: string, k: number): Paint => {
 export function buildAvatarFigure(t: FigureTraits): FormModel {
   if (isEvolutionCharacter(t.id)) return buildEvolutionCharacter(t.id);
   const g = new Grid();
+  if(t.remodel&&buildLegacyCharacter(g,t)){addEvolvedCosmetics(g,t.custom?{custom:t.custom}:undefined,true);return g.model(true);}
   const skin = t.skin as Paint, cloth = t.bg as Paint, clothDark = shade(t.bg, .62), clothLight = shade(t.bg, 1.35), skinDark = shade(t.skin, .7);
   const EYE = "#16132b", MOUTH = "#6b1f2a", SHOE = "#2a2340";
   const headY = 15;
@@ -2506,8 +2510,10 @@ export function buildAvatarFigure(t: FigureTraits): FormModel {
 
 export function buildFormModel(form: AvatarForm, detailed = false): FormModel {
   const g = new Grid();
-  if (buildThemedVehicle(g, form) || buildAlternateBranch(g,form)) return g.model(true);
+  if (buildThemedVehicle(g, form) || buildAlternateBranch(g,form) || buildLegacyGuardian(g,form)){addEvolvedCosmetics(g,form.options?.cosmetics);return g.model(true);}
   BUILDERS[form.kind](g, form.options ?? {}, detailed);
   addPrimaryApex(g,form);
-  return g.model(FORM_RESOLUTION[form.kind] !== undefined);
+  augmentLegacyArtifact(g,form);
+  addEvolvedCosmetics(g,form.options?.cosmetics);
+  return g.model(Boolean(form.options?.legacy)||FORM_RESOLUTION[form.kind] !== undefined);
 }

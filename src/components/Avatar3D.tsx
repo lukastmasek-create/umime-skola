@@ -19,6 +19,7 @@ import {
   type AvatarParts,
   type Slot,
 } from "@/lib/avatar-custom";
+import { legacyEvolutionSpec } from "@/lib/voxel-legacy-characters";
 import { playCompanionMorph } from "@/lib/game-fx";
 import type { StageView } from "@/components/stage-view";
 import { createProfileStage, type ShowcaseBounds } from "./profile-stage-3d";
@@ -381,7 +382,8 @@ export default function Avatar3D({
         shape.group.visible = true;
         shapeTime = 0;
         if(presentation&&!still)playCompanionMorph(characterId??src,list[index].kind,"start");
-        presentation?.focus(stageBounds(shape.stageBounds),still?undefined:{from:leaving?stageBounds(leaving.stageBounds):avatarBounds,duration:1.55});
+        const choreography=legacyEvolutionSpec(list[index]);
+        presentation?.focus(stageBounds(shape.stageBounds),still?undefined:{from:leaving?stageBounds(leaving.stageBounds):avatarBounds,duration:choreography?.duration??1.55,accent:choreography?.accent});
         model.visible = false;
         if (leaving) {
           leaving.group.visible = false;
@@ -390,7 +392,9 @@ export default function Avatar3D({
         // Nepřipravený tvar se předkompiluje v druhém snímku proměny, během rozletu kostek.
         if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, {
           stage: ready?.warm ? null : stage,
-          style: style ?? morphStyleForForm(list[index]),
+          style: style ?? choreography?.style ?? morphStyleForForm(list[index]),
+          duration: choreography?.duration,
+          energyColor: choreography?.accent,
           dissolve: { source: inFlight ? null : leaving?.group ?? model },
         });
         else prepareNext();

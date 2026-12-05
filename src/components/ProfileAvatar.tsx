@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Avatar } from "@/components/Avatar";
 import { AvatarFrame } from "@/components/AvatarFrame";
 import { getAvatarModel } from "@/lib/avatars3d";
 import { getAvatar } from "@/lib/avatars";
 import type { FrameId } from "@/lib/cosmetics";
+import { isLegacyCharacter } from "@/lib/voxel-legacy-characters";
+import { withEvolvedCosmetics } from "@/lib/voxel-evolved-cosmetics";
 import { getProfileAvatarForms } from "@/lib/voxel-forms";
 import type { EvolutionCharacterId } from "@/lib/voxel-evolution-characters";
 import { evolutionPreviewTraits, evolutionShowcaseForms } from "@/lib/voxel-evolution-forms";
@@ -37,6 +39,7 @@ export function ProfileAvatar({
   maxPixelRatio,
   highlightSlot,
   showcaseStage = false,
+  classicModel = false,
   previewId,
   advanceRef,
   onFormChange,
@@ -58,16 +61,18 @@ export function ProfileAvatar({
   maxPixelRatio?: number;
   highlightSlot?: Slot | null;
   showcaseStage?: boolean;
+  classicModel?: boolean;
   previewId?: EvolutionCharacterId | null;
   advanceRef?: { current: (() => void) | null };
   onFormChange?: (state: FormState) => void;
 }) {
   const equipped = getAvatar(id);
-  const traits = previewId ? evolutionPreviewTraits(previewId) : equipped;
-  const glb = previewId ? null : getAvatarModel(transformLabels ? equipped.id : id);
-  const forms = transformLabels ? (previewId ? evolutionShowcaseForms(previewId) : getProfileAvatarForms(equipped.id)) : undefined;
+  const remodeled = showcaseStage && !classicModel && !previewId && isLegacyCharacter(equipped.id);
+  const traits = previewId ? evolutionPreviewTraits(previewId) : remodeled ? {...equipped,remodel:true,custom} : equipped;
+  const glb = previewId || remodeled ? null : getAvatarModel(transformLabels ? equipped.id : id);
+  const forms = useMemo(()=>transformLabels ? (previewId ? evolutionShowcaseForms(previewId) : withEvolvedCosmetics(getProfileAvatarForms(equipped.id),custom,frame)) : undefined,[Boolean(transformLabels),previewId,equipped.id,custom,frame]);
   // Co se v profilu kreslí ve 3D: model z Blenderu, nebo postavička z kostek (jen tam, kde jde proměnit).
-  const model = glb ?? (forms ? `voxel:${traits.id}` : null);
+  const model = glb ?? (forms ? `voxel:${traits.id}:${remodeled?"remodel":"classic"}` : null);
   const formRef = useRef<(() => FormState) | null>(null);
   const [transformed, setTransformed] = useState<{ model: string | null } & FormState>({ model, on: false, back: false });
   const current = transformed.model === model ? transformed : { on: false, back: false };
