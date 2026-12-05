@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Preview } from "@/components/ShopView";
 import { SHOP_BUNDLES, SHOP_ITEMS, bundlePrice, getShopItem, type ShopBundle, type ShopItem } from "@/lib/shop";
 import { getPlayerMarketText } from "@/i18n/player-market";
@@ -78,6 +78,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [onlyFav, setOnlyFav] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const filtersId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
   const draftRef = useRef<HTMLDivElement>(null);
 
@@ -185,7 +186,11 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   // Počty u kategorií podle toho, co se v záložce zrovna zobrazuje.
   const pool: string[] = tab === "offers" ? others.map((o) => o.itemId) : tab === "mine" ? mine.map((o) => o.itemId) : sellable.map((i) => i.id);
   const countIn = (k: Cat) => pool.filter((id) => k === "all" || tradable(id)?.kind === k).length;
-  const filtersActive = !!range || tag !== "all" || worlds.length !== CATALOG_WORLDS.length || own !== "all";
+  const activeFilterGroups =
+    Number(lo > minP || hi < maxP) +
+    Number(tag !== "all") +
+    Number(worlds.length !== CATALOG_WORLDS.length) +
+    Number(own !== "all");
   const resetFilters = () => {
     setRange(null);
     setTag("all");
@@ -330,13 +335,21 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
               <button
                 type="button"
                 aria-expanded={filtersOpen}
+                aria-controls={filtersId}
                 onClick={() => setFiltersOpen((v) => !v)}
-                className={`rounded-xl bg-[var(--surface)] px-3 py-2 text-sm font-bold lg:hidden ${ring}`}
+                className={`min-h-11 rounded-xl bg-[var(--surface)] px-3 py-2 text-sm font-bold lg:hidden ${ring}`}
               >
                 {c.filters}
-                {filtersActive ? " •" : ""}
+                {activeFilterGroups > 0 && (
+                  <>
+                    {" "}
+                    <span className="ml-1 inline-block rounded-full accent-fill px-1.5">
+                      ({new Intl.NumberFormat(locale).format(activeFilterGroups)})
+                    </span>
+                  </>
+                )}
               </button>
-              <div className={`${filtersOpen ? "flex" : "hidden"} flex-col gap-3 lg:flex`}>
+              <div id={filtersId} className={`${filtersOpen ? "flex" : "hidden"} flex-col gap-3 lg:flex`}>
                 {/* cenové rozpětí */}
                 {pointPrices.length > 0 && (
                   <section className={panel} aria-label={c.priceRange}>
@@ -516,7 +529,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 ) : shownOffers.length === 0 ? (
                   <div className="flex flex-col items-center gap-3">
                     {empty(others.length === 0 ? t.empty : c.noResults)}
-                    {others.length > 0 && (filtersActive || onlyFav || q) && (
+                    {others.length > 0 && (range || activeFilterGroups > 0 || onlyFav || q) && (
                       <button
                         type="button"
                         onClick={() => {
