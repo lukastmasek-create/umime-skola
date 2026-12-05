@@ -684,14 +684,18 @@ export function SpaceQuizGame({
   useEffect(() => {
     if (phase !== "explain" || paused) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat || (e.code !== "Space" && e.code !== "Enter")) return;
+      if (e.code !== "Space" && e.code !== "Enter") return;
+      if (game === "space-invaders" && e.code === "Space" && !(e.target instanceof HTMLButtonElement)) {
+        e.preventDefault();
+      }
+      if (e.repeat) return;
       if (Date.now() - explainSinceRef.current < 500) return;
       e.preventDefault();
       nextStepRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [phase, paused]);
+  }, [game, phase, paused]);
 
   // Akční hry jedou po sobě: po vysvětlení se sama načte další otázka,
   // dokud hráč hru nepozastaví. U posledního kola nebo po prohře se nepokračuje.
@@ -730,6 +734,7 @@ export function SpaceQuizGame({
   }, [phase]);
 
   const question = run[qIndex];
+  const containGameScroll = game === "space-invaders" && phase === "playing" && !paused;
   const showExplanation = phase === "explain" && question && resolved;
   const lastQuestion = qIndex + 1 >= run.length;
   const autoContinuing = lives > 0 && !lastQuestion;
@@ -740,7 +745,12 @@ export function SpaceQuizGame({
   }
 
   return (
-    <div className="fs-game arena-stage refresh-game-shell flex flex-col gap-4 p-4 sm:p-6" data-arena={GAME_ARENA_TONE[game]} data-phase={phase}>
+    <div
+      className="fs-game arena-stage refresh-game-shell flex flex-col gap-4 p-4 sm:p-6"
+      data-arena={GAME_ARENA_TONE[game]}
+      data-phase={phase}
+      data-contain-game-scroll={containGameScroll || undefined}
+    >
       <div className="refresh-game-hud flex flex-wrap items-center justify-between gap-2">
         <div className="fs-title">
           <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>

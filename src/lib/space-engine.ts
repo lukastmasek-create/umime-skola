@@ -209,11 +209,11 @@ export class SpaceEngine {
   };
 
   private onKeyDown = (e: KeyboardEvent) => {
-    if (!this.running) return;
+    if (!this.running || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.code === "ArrowLeft" || e.code === "KeyA") this.input.left = true;
     else if (e.code === "ArrowRight" || e.code === "KeyD") this.input.right = true;
     else if (e.code === "Space") this.input.fire = true;
-    else return;
+    else if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.code)) return;
     e.preventDefault();
   };
 

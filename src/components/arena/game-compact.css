@@ -41,6 +41,12 @@
   gap: .625rem;
 }
 
+/* Keep gestures on the active game from scrolling the surrounding page. */
+.fs-game[data-contain-game-scroll] {
+  overscroll-behavior: contain;
+  touch-action: pinch-zoom;
+}
+
 .game-page-scenery .game-page :is(.arena-panel, .game-instructions) {
   padding: .5rem .875rem;
 }

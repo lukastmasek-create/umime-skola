@@ -62,6 +62,37 @@ test.describe("desktop arcade scaling", () => {
   }
 });
 
+test("Galaxy Defence contains scroll gestures and paging keys during play", async ({ page }) => {
+  await page.goto(`/cs/kurzy/zakladni/${course.slug}/kurz/3/hra/space-invaders`);
+  const game = page.locator(".fs-game");
+  await game.locator(".fs-intro .arena-btn").click();
+  await expect(game).toHaveCSS("overscroll-behavior-y", "contain");
+
+  const isPagingPrevented = () => game.evaluate((arena) =>
+    ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].every((code) =>
+      !arena.dispatchEvent(new KeyboardEvent("keydown", { code, bubbles: true, cancelable: true })),
+    ),
+  );
+  expect(await isPagingPrevented()).toBe(true);
+
+  await page.keyboard.press("p");
+  await expect(game).not.toHaveAttribute("data-contain-game-scroll");
+  expect(await isPagingPrevented()).toBe(false);
+});
+
+test.describe("touch arcade controls", () => {
+  test.use({ viewport: { width: 390, height: 640 }, hasTouch: true, isMobile: true });
+
+  test("Galaxy Defence prevents touch panning across the game and its buttons", async ({ page }) => {
+    await page.goto(`/cs/kurzy/zakladni/${course.slug}/kurz/3/hra/space-invaders`);
+    const game = page.locator(".fs-game");
+    await game.locator(".fs-intro .arena-btn").tap();
+    await expect(game.locator(".fs-pad")).toBeVisible();
+    await expect(game).toHaveCSS("touch-action", "pinch-zoom");
+    await expect(game.locator("canvas")).toHaveCSS("touch-action", "none");
+  });
+});
+
 test("login, quiz completion and sandbox preview work through the real app", async ({ page }) => {
   await page.goto("/cs/prihlaseni");
   await page.locator("#login-email").fill(email);
