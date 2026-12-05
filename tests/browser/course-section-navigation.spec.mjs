@@ -23,6 +23,8 @@ for (const [locale, width, label, courseTitle, testTitle] of [
     const tests = nav.getByRole("link", { name: testTitle, exact: true });
     await expect(course).toHaveAttribute("href", "#kurzy-kurzu");
     await expect(tests).toHaveAttribute("href", "#testy-kurzu");
+    await expect(course).toHaveCSS("border-top-left-radius", "6px");
+    await expect(tests).toHaveCSS("border-top-left-radius", "6px");
     const box = await tests.boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(44);
     expect(box.x + box.width).toBeLessThanOrEqual(width);

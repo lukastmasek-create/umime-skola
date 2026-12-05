@@ -351,10 +351,12 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .45rem;
+  gap: .5rem;
+  box-sizing: border-box;
+  min-inline-size: 0;
   min-block-size: 44px;
   max-inline-size: 100%;
-  padding: .45rem .8rem;
+  padding: .45rem .85rem;
   border: 1px solid color-mix(in srgb, var(--action-accent) 48%, var(--sw-mid, var(--surface)));
   border-radius: 6px;
   corner-shape: notch;
@@ -367,6 +369,9 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.course-action > :is(span, svg)[aria-hidden="true"] { flex: none; }
+.course-action > span:not([aria-hidden="true"]) { min-inline-size: 0; }
 
 .course-action[data-primary] {
   background: var(--action-accent);

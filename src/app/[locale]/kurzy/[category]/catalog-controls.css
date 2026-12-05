@@ -67,6 +67,7 @@
 }
 
 .course-catalog #vyber-kurzu .course-paper {
+  --open-duration: 320ms;
   --course-face: linear-gradient(155deg, color-mix(in srgb, var(--catalog-accent) 15%, var(--surface)), var(--surface) 60%);
   position: relative;
   z-index: 0;
@@ -234,23 +235,24 @@
   :root:not([data-motion="off"]) .course-paper:is(:focus-visible, [data-tilting]:hover) .course-paper-icon { transform: translateY(-4px) scale(1.1) rotate(-5deg); }
 
   :root:not([data-motion="off"]) .course-paper-open {
-    transition: padding-inline-start var(--dur-base) var(--ease-out), padding-inline-end var(--dur-base) var(--ease-out);
+    transition: padding-inline-start var(--open-duration) var(--ease-out), padding-inline-end var(--open-duration) var(--ease-out);
   }
   :root:not([data-motion="off"]) .course-paper-open-arrow {
-    transition: inset-inline-start var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    transition: inset-inline-start var(--open-duration) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   }
   :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-open {
     padding-inline-start: .75rem;
     padding-inline-end: var(--open-marker-space);
     background: linear-gradient(105deg, var(--catalog-accent-glint), var(--catalog-accent));
+    animation: course-open-slide var(--open-duration) var(--ease-out) both;
   }
   :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-open-arrow {
     inset-inline-start: calc(100% - var(--open-marker-size) - var(--open-marker-inset));
   }
   :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-light::before {
-    background: radial-gradient(ellipse 105% 110% at left, color-mix(in srgb, var(--catalog-accent) 28%, transparent) 65%, transparent);
+    background: linear-gradient(105deg, color-mix(in srgb, var(--catalog-accent) 38%, transparent), color-mix(in srgb, var(--catalog-accent) 25%, transparent));
     transform-origin: left center;
-    animation: course-open-sweep var(--dur-base) var(--ease-out) both;
+    animation: course-open-sweep var(--open-duration) var(--ease-out) both;
   }
   :root:not([data-motion="off"]) .course-paper:not([data-opening]):focus-visible .course-paper-open-arrow { transform: translateX(2px); }
   @media (hover: hover) and (pointer: fine) {
@@ -281,6 +283,11 @@
 
     :root:not([data-motion="off"]) .course-paper:not([data-opening]):hover .course-paper-open-arrow { transform: translateX(2px); }
   }
+}
+
+@keyframes course-open-slide {
+  from { width: var(--open-start-width); translate: 0 0; }
+  to { width: var(--open-end-width); translate: var(--open-slide) 0; }
 }
 
 @keyframes course-open-sweep {

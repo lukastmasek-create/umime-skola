@@ -184,7 +184,6 @@
 /* Shortcuts from the course overview to its two level grids. */
 .sw-section-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
 .sw-section-nav > a:nth-child(2) { --k: var(--sw-b); }
-.sw-section-nav > a > [aria-hidden] { flex: none; }
 .sw-sec-head h2[id]:focus-visible { outline: 2px solid var(--sw-cream); outline-offset: 3px; }
 .sw-sec-head h2[id] { scroll-margin-block-start: 1rem; }
 
