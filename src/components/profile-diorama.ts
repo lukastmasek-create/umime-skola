@@ -104,10 +104,25 @@ export function createProfileDiorama(id?:string){
     group.add(mesh);return mesh;
   };
   const solids=meshFor(false),lights=meshFor(true);
+  const moteMaterial=new THREE.MeshBasicMaterial({color:theme.light,transparent:true,opacity:.72,depthWrite:false});
+  const moteCount=12,motes=new THREE.InstancedMesh(geometry,moteMaterial,moteCount);motes.frustumCulled=false;group.add(motes);
+  const watery=["reef","abyss","pearl","harbor"].includes(theme.motif);
+  const orbiting=["observatory","moon","clock","workshop","runes","circuit","dream","jade"].includes(theme.motif);
+  const icy=theme.motif==="snow"||theme.motif==="crystal";
   let time=0,enabled=true;
   return {group,theme,setVisible(value:boolean){enabled=value;group.visible=value;},update(dt:number,still:boolean,wide:boolean,arc:number){
     group.visible=enabled&&!wide;
     if(!still)time+=Math.max(0,Math.min(dt,.05));
     luminous.emissiveIntensity=.19+(still?0:.09*(1+Math.sin(time*1.7)))+.36*arc;
-  },dispose(){group.removeFromParent();solids.dispose();lights.dispose();geometry.dispose();matte.dispose();luminous.dispose();}};
+    motes.visible=!still&&enabled&&!wide;
+    if(motes.visible){
+      for(let i=0;i<moteCount;i++){
+        const t=time*(watery?.26:icy?.18:.34)+i/moteCount,life=t-Math.floor(t),a=i*2.399963+(orbiting?time*.46:Math.sin(time*.7+i)*.13),r=.95+(i%3)*.035;
+        const s=(.012+i%3*.006)*Math.sin(life*Math.PI)*(1+.5*arc);
+        tr.position.set(Math.cos(a)*r,icy?.65-life*.57:.04+life*(watery?.64:.43),Math.sin(a)*r);
+        tr.rotation.set(a*.35,time*.65+i,a);tr.scale.set(s*(theme.motif==="grove"?1.8:1),s*(icy?1.7:1),s);tr.updateMatrix();motes.setMatrixAt(i,tr.matrix);
+      }
+      motes.instanceMatrix.needsUpdate=true;
+    }
+  },dispose(){group.removeFromParent();solids.dispose();lights.dispose();motes.dispose();geometry.dispose();matte.dispose();luminous.dispose();moteMaterial.dispose();}};
 }

@@ -59,7 +59,7 @@ export function PlayerView({
   useEffect(()=>{
     const last=previousStatus.current;previousStatus.current=view.status;
     if(view.status==="QUESTION"&&(last==="LOBBY"||last===null))emit("start");
-    if(view.status==="REVEAL"&&quiz&&question&&me&&(me.correct!==null||me.lives!==0))emit(me.correct===true?"correct":"incorrect",`sync:${question.index}`);
+    if(view.status==="REVEAL"&&quiz&&question&&typeof me?.correct==="boolean")emit(me.correct?"correct":"incorrect",`sync:${question.index}`);
     if(view.status==="ENDED"&&last!=="ENDED")emit("complete","room-complete");
   },[view.status,quiz,question?.index,me?.id,me?.correct,me?.lives,emit]);
   const companionView=<CourseCompanion cue={companion.cue} avatarOverride={me?.avatar??null} guestAvatar="robot"/>;

@@ -21,3 +21,29 @@
 @media(max-width:480px){.course-companion{gap:6px;padding-inline-end:6px}.course-companion-visual{flex-basis:66px;width:66px}.course-companion-copy{max-width:10rem}.course-companion-message{font-size:.67rem}}
 @media(prefers-reduced-motion:reduce){.course-companion-avatar{animation:none!important;transition:none!important}}
 html[data-motion="off"] .course-companion-avatar{animation:none!important;transition:none!important}
+
+/* Feedback follows committed companion cues, with a different intensity and material per reaction. */
+.course-companion-fx{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.course-companion-aura{position:absolute;inset:8px 7px;border-radius:50%;border:1px solid color-mix(in srgb,var(--companion-accent) 70%,transparent);opacity:0;}
+.course-companion-fx i{position:absolute;left:50%;top:48%;width:4px;height:4px;background:var(--companion-accent);box-shadow:0 0 5px var(--companion-accent);opacity:0;}
+.course-companion[data-theme=nature] .course-companion-fx i{width:7px;border-radius:80% 0;}
+.course-companion[data-theme=water] .course-companion-fx i{border:1px solid var(--companion-accent);background:transparent;border-radius:50%;box-shadow:none;}
+.course-companion[data-theme=ice] .course-companion-fx i,.course-companion[data-theme=space] .course-companion-fx i{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.course-companion[data-motion=on] .course-companion-fx[data-effect=welcome] i,.course-companion[data-motion=on] .course-companion-fx[data-effect=start] i,.course-companion[data-motion=on] .course-companion-fx[data-effect=correct] i,.course-companion[data-motion=on] .course-companion-fx[data-effect=streak] i,.course-companion[data-motion=on] .course-companion-fx[data-effect=complete] i{animation:companion-fx-burst .85s ease-out var(--fx-delay) both;}
+.course-companion[data-motion=on] .course-companion-fx[data-effect=hint] i,.course-companion[data-motion=on] .course-companion-fx[data-effect=incorrect] i{animation:companion-fx-reassure 1.1s ease-in-out var(--fx-delay) both;}
+.course-companion[data-motion=on] .course-companion-fx[data-effect=streak] .course-companion-aura,.course-companion[data-motion=on] .course-companion-fx[data-effect=complete] .course-companion-aura{animation:companion-fx-ring .95s ease-out 2;}
+.course-companion[data-motion=on] .course-companion-avatar[data-reaction=idle]{animation:companion-idle-breathe 3.8s ease-in-out infinite;}
+.course-companion[data-motion=on][data-theme=space] .course-companion-avatar[data-reaction=idle],.course-companion[data-motion=on][data-theme=magic] .course-companion-avatar[data-reaction=idle],.course-companion[data-motion=on][data-theme=water] .course-companion-avatar[data-reaction=idle]{animation:companion-idle-float 4s ease-in-out infinite;}
+.course-companion[data-motion=on] .course-companion-avatar[data-reaction=welcome]{animation:companion-greet 1.1s cubic-bezier(.15,.7,.25,1) both;}
+.course-companion[data-motion=on] .course-companion-avatar[data-reaction=hint]{animation:companion-curious 1s ease-in-out both;}
+.course-companion[data-motion=on][data-kind=complete],.course-companion[data-motion=on][data-kind=streak]{animation:companion-card-glow 1.1s ease-out;}
+@keyframes companion-fx-burst{0%{opacity:0;transform:scale(.3)}24%{opacity:.9}100%{opacity:0;transform:translate(var(--fx-x),var(--fx-y)) rotate(75deg) scale(.25)}}
+@keyframes companion-fx-reassure{0%,100%{opacity:0;transform:translate(0,4px) scale(.6)}45%{opacity:.65;transform:translate(var(--fx-x),calc(var(--fx-y) - 5px)) scale(1)}}
+@keyframes companion-fx-ring{0%{opacity:.7;transform:scale(.5,.4)}100%{opacity:0;transform:scale(1.38,1.05)}}
+@keyframes companion-idle-breathe{0%,100%{transform:scale(1)}50%{transform:scale(.99,1.025)}}
+@keyframes companion-idle-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes companion-greet{0%,100%{transform:none}30%{transform:translateY(-6px) rotate(-6deg)}60%{transform:translateY(-2px) rotate(4deg)}}
+@keyframes companion-curious{0%,100%{transform:none}35%,65%{transform:rotate(-8deg) translateY(-2px)}}
+@keyframes companion-card-glow{0%,100%{box-shadow:0 3px 0 color-mix(in srgb,var(--companion-accent) 24%,transparent)}45%{box-shadow:0 0 16px color-mix(in srgb,var(--companion-accent) 55%,transparent)}}
+@media(prefers-reduced-motion:reduce){.course-companion,.course-companion *{animation:none!important}}
+html[data-motion=off] .course-companion,html[data-motion=off] .course-companion *{animation:none!important}

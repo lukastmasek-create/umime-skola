@@ -4,6 +4,7 @@ import {useEffect,useRef} from "react";
 import * as THREE from "three";
 import {playCompanionClap} from "@/lib/game-fx";
 import {prefersReducedMotion} from "@/lib/motion";
+import {cinematicTheme} from "@/lib/character-cinematic";
 
 type Props={avatarId:string;skin:string;accent:string;count:number;onReady:()=>void;onFinished:()=>void};
 const MAX_PARTICLES=14;
@@ -26,10 +27,12 @@ export default function CompanionHands({avatarId,skin,accent,count,onReady,onFin
     scene.add(new THREE.HemisphereLight(0xfff5e5,0x776ca0,2.1));
     const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-2,4,5);scene.add(key);
     const geo=new THREE.BoxGeometry(1,1,1);
+    const theme=cinematicTheme(avatarId);
     const skinColor=new THREE.Color(skin);
     const trimColor=new THREE.Color(accent);
-    const material=new THREE.MeshStandardMaterial({color:skinColor,roughness:.7,metalness:.05});
-    const edge=new THREE.MeshStandardMaterial({color:trimColor,roughness:.45,metalness:.28});
+    const magical=theme==="magic"||theme==="space"||theme==="fire";
+    const material=new THREE.MeshStandardMaterial({color:theme==="water"?skinColor.clone().lerp(trimColor,.35):skinColor,roughness:theme==="ice"||theme==="water"?.28:.65,metalness:theme==="metal"?.65:.05,emissive:trimColor,emissiveIntensity:magical?.18:0});
+    const edge=new THREE.MeshStandardMaterial({color:trimColor,roughness:.45,metalness:theme==="metal"?.7:.15,emissive:trimColor,emissiveIntensity:magical?.5:.05});
     const detail=new THREE.MeshStandardMaterial({color:skinColor.clone().lerp(new THREE.Color(0xffffff),.3),roughness:.65});
     const spark=new THREE.MeshBasicMaterial({color:trimColor.clone().lerp(new THREE.Color(0xffffff),.35)});
     function block(group:THREE.Group,x:number,y:number,z:number,sx:number,sy:number,sz:number,mat:THREE.Material){
@@ -41,13 +44,23 @@ export default function CompanionHands({avatarId,skin,accent,count,onReady,onFin
       block(group,0,0,0,.68,.67,.29,material);
       for(let i=0;i<4;i++){
         const x=(i-1.5)*.165, len=[.32,.48,.42,.29][i];
-        block(group,x,.30+len*.5,0,.145,len,.25,material);
+        if(theme==="metal"||theme==="ice"){
+          block(group,x,.30+len*.23,0,.145,len*.46,.25,material);
+          block(group,x,.30+len*.48,0,.10,len*.09,.16,edge);
+          block(group,x,.30+len*.74,0,.135,len*.45,.24,material);
+        }else block(group,x,.30+len*.5,0,.145,len,.25,material);
         block(group,x,.30+len-.045,.06,.12,.08,.18,detail);
       }
       block(group,side*.37,-.07,0,.22,.35,.28,material);
       block(group,side*.49,.04,0,.13,.21,.23,detail);
       block(group,0,-.43,0,.50,.23,.31,edge);
       block(group,0,-.55,0,.42,.07,.29,detail);
+      if(theme==="metal"){for(let j=0;j<3;j++)block(group,(j-1)*.19,-.08,.165,.13,.36,.065,edge);block(group,0,.08,.21,.16,.16,.09,detail);}
+      if(theme==="nature"){for(let j=0;j<4;j++){const x=(j%2?1:-1)*(.18+j*.025);block(group,x,-.32+j*.18,.18,.18,.09,.08,edge);}block(group,0,.02,.22,.07,.48,.06,detail);}
+      if(theme==="space"||theme==="magic"){for(let j=0;j<4;j++){const a=j*Math.PI/2;block(group,Math.cos(a)*.23,Math.sin(a)*.23,.19,.09,.09,.09,edge);}block(group,0,0,.23,.17,.17,.09,spark);}
+      if(theme==="ice"){for(let j=0;j<4;j++)block(group,(j-1.5)*.165,.3+[.32,.48,.42,.29][j],.05,.10,.14,.12,edge);block(group,0,.02,.19,.18,.28,.10,detail);}
+      if(theme==="water"){for(let j=0;j<3;j++)block(group,(j-1)*.20,.12-j*.11,.18,.17,.10,.06,edge);}
+      if(theme==="fire"){for(let j=0;j<3;j++)block(group,(j-1)*.19,-.22+j*.13,.20,.09,.24-j*.045,.075,edge);}
       scene.add(group);return group;
     }
     const left=hand(1),right=hand(-1);
@@ -79,9 +92,11 @@ export default function CompanionHands({avatarId,skin,accent,count,onReady,onFin
       const age=clapping&&beat>=.46?(beat-.46)*.30:1;
       for(let i=0;i<MAX_PARTICLES;i++){
         const a=i*Math.PI*2/MAX_PARTICLES;
-        scratch.position.set(Math.cos(a)*age*5,.25+Math.sin(a)*age*4,Math.sin(i*2.7)*age*1.9);
+        const lift=theme==="fire"||theme==="water"?age*2.5:0;
+        scratch.position.set(Math.cos(a)*age*5,.25+Math.sin(a)*age*4+lift,Math.sin(i*2.7)*age*1.9);
         scratch.rotation.set(age*9+i,age*5+i,age*7);
-        scratch.scale.setScalar(age<.16?.105*(1-age/.16):0);
+        const s=age<.16?.105*(1-age/.16):0;
+        scratch.scale.set(s*(theme==="nature"?1.5:1),s*(theme==="ice"?1.55:1),s);
         scratch.updateMatrix();particles.setMatrixAt(i,scratch.matrix);
       }
       particles.instanceMatrix.needsUpdate=true;

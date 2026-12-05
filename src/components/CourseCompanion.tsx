@@ -9,6 +9,8 @@ import {isFrameId} from "@/lib/cosmetics";
 import {isLocale} from "@/i18n/config";
 import {useAccount} from "@/lib/use-account";
 import {prefersReducedMotion} from "@/lib/motion";
+import {cinematicTheme,cinematicAccent} from "@/lib/character-cinematic";
+import {playCompanionReaction} from "@/lib/game-fx";
 import {COMPANION_DURATION,INITIAL_COMPANION,nextCompanionCue,clapsFor,type CompanionCue,type CompanionEvent,type CompanionKind} from "@/lib/companion-reactions";
 import "./course-companion.css";
 
@@ -57,11 +59,16 @@ export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATA
   const equipped=account?.loggedIn&&(avatarOverride===undefined||avatarOverride===account.avatar)?account:null;
   const avatar=getAvatar(avatarOverride===undefined?(equipped?.avatar??guestAvatar):avatarOverride??guestAvatar);
   const name=avatar.names[locale]??avatar.names.en;
+  const custom=equipped?.custom?.[avatar.id];
+  const theme=cinematicTheme(avatar.id);
+  const accent=custom?.colors.glow??cinematicAccent(avatar.id);
   const frame=equipped&&isFrameId(equipped.frame)?equipped.frame:null;
   const active=welcome?WELCOME:cue;
   const [enabled,setEnabled]=useState(false);
   const [reduced,setReduced]=useState(false);
   const [loaded,setLoaded]=useState(-1);
+  const [done,setDone]=useState(-1);
+  const lastSound=useRef(-1);
   useEffect(()=>{
     const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
     const update=()=>{
@@ -81,16 +88,22 @@ export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATA
     return ()=>window.clearTimeout(id);
   },[settings,enabled,reduced]);
   const animated=enabled&&!reduced;
-  const count=animated?clapsFor(active.kind):0;
+  const count=animated&&done!==active.sequence?clapsFor(active.kind):0;
+  useEffect(()=>{
+    if(!animated||active.sequence===0||lastSound.current===active.sequence||active.kind==="idle"||active.kind==="welcome")return;
+    lastSound.current=active.sequence;
+    if(active.kind==="incorrect"||active.kind==="start"||active.kind==="hint")playCompanionReaction(avatar.id,active.kind);
+  },[animated,avatar.id,active.sequence,active.kind]);
   const sceneReady=loaded===active.sequence;
   const message=TEXT[active.kind][cs?1:0];
-  return <aside className="course-companion" data-motion={animated?"on":"off"} data-kind={active.kind} style={{"--companion-accent":avatar.bg} as CSSProperties} aria-label={cs?"Studijní společník":"Learning companion"}>
+  return <aside className="course-companion" data-motion={animated?"on":"off"} data-kind={active.kind} data-theme={theme} style={{"--companion-accent":accent} as CSSProperties} aria-label={cs?"Studijní společník":"Learning companion"}>
     <div className="course-companion-visual" aria-hidden="true">
       <span className="course-companion-ground"/>
       <div key={active.sequence} className="course-companion-avatar" data-reaction={count>0?"clap":active.kind} style={{opacity:count>0&&sceneReady?0:1}}>
-        <NativeCharacterStill id={avatar.id} icon={equipped?.icon} frame={frame} size={64}/>
+        <NativeCharacterStill id={avatar.id} icon={equipped?.icon} custom={custom} frame={frame} size={64}/>
       </div>
-      {count>0&&<ClapScene key={active.sequence} avatarId={avatar.id} skin={avatar.skin} accent={avatar.bg} count={count} onReady={()=>setLoaded(active.sequence)} onFinished={()=>setLoaded(previous=>previous===active.sequence?-1:previous)}/>}
+      {animated&&active.kind!=="idle"&&<div key={"fx:"+active.sequence} className="course-companion-fx" data-effect={active.kind}><span className="course-companion-aura"/>{Array.from({length:active.kind==="complete"||active.kind==="streak"?10:5},(_,i)=><i key={i} style={{"--fx-x":Math.cos(i*2.399963)*(19+i%3*4)+"px","--fx-y":Math.sin(i*2.399963)*(20+i%3*4)-8+"px","--fx-delay":i*.045+"s"} as CSSProperties}/>)}</div>}
+      {count>0&&<ClapScene key={active.sequence} avatarId={avatar.id} skin={custom?.colors.arms??custom?.colors.head??avatar.skin} accent={accent} count={count} onReady={()=>setLoaded(active.sequence)} onFinished={()=>{setLoaded(previous=>previous===active.sequence?-1:previous);setDone(active.sequence);}}/>}
     </div>
     <div className="course-companion-copy"><span className="course-companion-name">{name}</span><span className="course-companion-message">{message}{active.kind==="streak"?" ×"+active.streak:""}</span></div>
     {settings&&<button type="button" className="course-companion-toggle" disabled={reduced} aria-pressed={animated} aria-label={cs?"Animace společníka":"Companion animations"} title={cs?"Animace společníka":"Companion animations"} onClick={()=>{

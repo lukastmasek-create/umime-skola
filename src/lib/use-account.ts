@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore, type Dispatch, type SetStateAction } from "react";
 import { ACCOUNT_CHANGED_EVENT } from "@/lib/account-events";
 import type { Favorites } from "@/lib/cosmetics";
+import type { AvatarCustom } from "@/lib/avatar-custom";
 
 export type Account =
   | {
@@ -12,6 +13,7 @@ export type Account =
       avatar: string;
       // Adresa vlastní ikonky (přebarvený avatar), jinak null.
       icon?: string | null;
+      custom?: Record<string,AvatarCustom>;
       frame?: string | null;
       banner?: string | null;
       favorites?: Favorites;

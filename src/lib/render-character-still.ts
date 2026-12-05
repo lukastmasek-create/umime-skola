@@ -1,6 +1,9 @@
 import {getAvatar} from "./avatars";
 import {buildAvatarFigure,type Paint} from "./voxel-forms";
 import {isLegacyCharacter} from "./voxel-legacy-characters";
+import {isEvolutionCharacter} from "./voxel-evolution-characters";
+import {evolutionPreviewTraits} from "./voxel-evolution-forms";
+import type {AvatarCustom} from "./avatar-custom";
 
 // An orthographic software still of the real native figure. No Three.js or WebGL context is created.
 // Native grid axes: X right, Y up, Z forward. The camera looks from +Z, +X and slightly above.
@@ -38,9 +41,10 @@ function triangle(a:Point,b:Point,c:Point,rgb:readonly [number,number,number],zb
     pixels[o]=rgb[0];pixels[o+1]=rgb[1];pixels[o+2]=rgb[2];pixels[o+3]=255;
   }
 }
-export function renderCharacterStill(id:string):string|null{
-  if(typeof document==="undefined"||!isLegacyCharacter(id))return null;
-  const traits=getAvatar(id),model=buildAvatarFigure({...traits,remodel:true});
+export function renderCharacterStill(id:string,custom?:AvatarCustom):string|null{
+  if(typeof document==="undefined"||!isLegacyCharacter(id)&&!isEvolutionCharacter(id))return null;
+  const traits=isEvolutionCharacter(id)?evolutionPreviewTraits(id):{...getAvatar(id),remodel:true,custom};
+  const model=buildAvatarFigure(traits);
   if(!model.cells.length||model.cells.length>180000)return null;
   let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
   for(const c of model.cells){
