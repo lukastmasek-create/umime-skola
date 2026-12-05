@@ -20,6 +20,7 @@ import {
   type Slot,
 } from "@/lib/avatar-custom";
 import type { StageView } from "@/components/stage-view";
+import { createProfileStage, type ShowcaseBounds } from "./profile-stage-3d";
 import {
   captureVoxelPose, disposeVoxelMorphPool, prepareVoxelSurface, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle, withFullVoxelSurface,
   type MorphStage, type VoxelMorph, type VoxelMorphStyle, type VoxelPose,
@@ -27,7 +28,7 @@ import {
 import { compileVoxelForms, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { AvatarForm } from "@/lib/voxel-forms";
 
-export type FormState = { on: boolean; back: boolean };
+export type FormState = { on: boolean; back: boolean; index?: number; total?: number };
 
 // Vzory se kreslí přímo do materiálu podle polohy na těle (modely nemají UV souřadnice).
 // Šedá kopie textury pro přebarvení: jas se natáhne tak, aby světlá místa byla skoro bílá
@@ -134,6 +135,7 @@ export default function Avatar3D({
   onTransform,
   viewRef,
   maxPixelRatio = 2,
+  showcaseStage = false,
   highlightSlot,
 }: {
   src: string;
@@ -159,6 +161,7 @@ export default function Avatar3D({
   viewRef?: { current: StageView | null };
   // Strop poměru pixelů vykreslování (výchozí 2, jako dřív).
   maxPixelRatio?: number;
+  showcaseStage?: boolean;
   // Část postavy, která jemně pulzuje svitem (materiály podle SLOT_MATERIAL); null = nic.
   highlightSlot?: Slot | null;
 }) {
@@ -236,7 +239,11 @@ export default function Avatar3D({
     ground.receiveShadow = true;
     scene.add(ground);
 
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+    const camera = new THREE.PerspectiveCamera(showcaseStage ? 34 : 30, 1, 0.1, 60);
+    const presentation = showcaseStage ? createProfileStage(scene,camera) : null;
+    if(presentation){ground.position.y=.008;const fill=new THREE.DirectionalLight('#c3b4ff',.65);fill.position.set(4,2,2);scene.add(fill);}
+    let avatarBounds:ShowcaseBounds = {radius:.8,bottom:0,top:1.9};
+    const stageBounds=(b:ShowcaseBounds):ShowcaseBounds=>({radius:b.radius,bottom:b.bottom+.9,top:b.top+.9});
     camera.position.set(0, 1.2, 5.1);
     camera.lookAt(0, 1.02, 0);
     let framing: { width: number; height: number; center: number } | null = null;
@@ -247,6 +254,7 @@ export default function Avatar3D({
     let zoomGoal = 1;
     let zoomShown = 1;
     const applyCamera = () => {
+      if(presentation){presentation.update(0,false,zoomShown,false,true);return;}
       camera.position.set(0, camBase.ty + (camBase.cy - camBase.ty) / zoomShown, camBase.dist / zoomShown);
       camera.lookAt(0, camBase.ty, 0);
     };
@@ -367,6 +375,7 @@ export default function Avatar3D({
         shape = ready?.shape ?? createVoxelForm(list[index], palettePose, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
+        presentation?.focus(stageBounds(shape.stageBounds),still?undefined:{from:leaving?stageBounds(leaving.stageBounds):avatarBounds,duration:1.55});
         model.visible = false;
         if (leaving) {
           leaving.group.visible = false;
@@ -379,7 +388,7 @@ export default function Avatar3D({
           dissolve: { source: inFlight ? null : leaving?.group ?? model },
         });
         else prepareNext();
-        return { on: true, back: shapeIndex >= list.length - 1 };
+        return { on: true, back: shapeIndex >= list.length - 1, index: shapeIndex, total: list.length };
       }
       const leaving = shape;
       const leavingPose = leaving.capture();
@@ -390,6 +399,7 @@ export default function Avatar3D({
       leaving.group.visible = false;
       retired.push(leaving);
       model.visible = true;
+      presentation?.focus(avatarBounds,still?undefined:{from:stageBounds(leaving.stageBounds),duration:1.55});
       const character = captureCharacter();
       if (character && !still) {
         model.visible = false;
@@ -399,7 +409,7 @@ export default function Avatar3D({
           dissolve: { source: inFlight ? null : leaving.group },
         });
       } else prepareNext();
-      return { on: false, back: false };
+      return { on: false, back: false, index: -1, total: list.length };
     };
     if (formRef) formRef.current = toggleForm;
     const motion: Motion = { y: 0, rotX: 0, rotY: 0, rotZ: 0, sx: 1, sy: 1 };
@@ -429,6 +439,7 @@ export default function Avatar3D({
           if (Number.isFinite(z)) zoomGoal = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
         },
         getZoom: () => zoomGoal,
+        skipTransformation: () => { if(morph){morph.finish();morph=null;prepareNext();} },
         rotateBy: (rad) => {
           const obj = activeYaw();
           if (!obj || !Number.isFinite(rad)) return;
@@ -460,6 +471,8 @@ export default function Avatar3D({
         pivot.add(model);
         const bounds = new THREE.Box3().setFromObject(model);
         const size = bounds.getSize(new THREE.Vector3());
+        avatarBounds={radius:Math.hypot(Math.max(Math.abs(bounds.min.x),Math.abs(bounds.max.x)),Math.max(Math.abs(bounds.min.z),Math.abs(bounds.max.z))),bottom:bounds.min.y,top:bounds.max.y};
+        presentation?.focus(avatarBounds);
         framing = { width: size.x, height: size.y, center: bounds.getCenter(new THREE.Vector3()).y };
         frameModel();
 
@@ -619,12 +632,14 @@ export default function Avatar3D({
             for (const child of hidden) child.visible = false;
             model.visible = true;
             ground.visible = false;
+            if(presentation) presentation.group.visible=false;
             renderer.setPixelRatio(1);
             renderer.setSize(SIZE, SIZE, false);
             withFullVoxelSurface(model, () => renderer.render(scene, cam));
             let url = renderer.domElement.toDataURL("image/webp", 0.86);
             if (!url.startsWith("data:image/webp")) url = renderer.domElement.toDataURL("image/png");
             ground.visible = true;
+            if(presentation) presentation.group.visible=true;
             model.visible = modelWasVisible;
             for (const child of hidden) child.visible = true;
             pivot.position.copy(saved.pos);
@@ -871,7 +886,7 @@ export default function Avatar3D({
       if (zoomShown !== zoomGoal) {
         const dz = zoomGoal - zoomShown;
         zoomShown = still || Math.abs(dz) < 0.0005 ? zoomGoal : zoomShown + dz * (1 - Math.exp(-dt * 10));
-        applyCamera();
+        if(!presentation) applyCamera();
       }
       applyHighlight(highlightRef.current, performance.now() / 1000, still);
       pivot.position.y = PIVOT_Y + shown.y;
@@ -883,6 +898,7 @@ export default function Avatar3D({
         morph = null;
         prepareNext();
       }
+      presentation?.update(dt,still,zoomShown,!!morph);
       renderer.render(scene, camera);
       // Opuštěné tvary se uvolní po jednom, až proměna doběhne a scéna je pár snímků v klidu.
       if (morph) calm = 0;
@@ -916,6 +932,7 @@ export default function Avatar3D({
       if (formRef) formRef.current = null;
       applyRef.current = () => {};
       if (snapshotRef) snapshotRef.current = null;
+      presentation?.dispose();
       scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
         if (!mesh.isMesh) return;
@@ -931,7 +948,7 @@ export default function Avatar3D({
       renderer.dispose();
       canvas.remove();
     };
-  }, [src, snapshotRef, formRef, viewRef]);
+  }, [src, snapshotRef, formRef, viewRef, showcaseStage]);
 
   return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
 }

@@ -12,6 +12,9 @@ import {
 import { compileVoxelForms, createVoxelFigure, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { FormState } from "./Avatar3D";
 import type { StageView } from "./stage-view";
+import { createProfileStage, evolutionStageIdle } from "./profile-stage-3d";
+import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
+import { isEvolutionCharacter } from "@/lib/voxel-evolution-characters";
 
 const HEIGHT = 1.9;
 
@@ -30,6 +33,7 @@ export default function VoxelAvatar3D({
   onError,
   viewRef,
   maxPixelRatio = 2,
+  showcaseStage = false,
 }: {
   traits: FigureTraits;
   label: string;
@@ -44,6 +48,7 @@ export default function VoxelAvatar3D({
   viewRef?: { current: StageView | null };
   // Strop poměru pixelů vykreslování (výchozí 2, jako dřív).
   maxPixelRatio?: number;
+  showcaseStage?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const ratioRef = useRef(maxPixelRatio);
@@ -79,6 +84,8 @@ export default function VoxelAvatar3D({
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+    const figureTraits = JSON.parse(traitsKey) as FigureTraits;
+    const evolution = isEvolutionCharacter(figureTraits.id) ? evolutionFormSpec(`evolved-${figureTraits.id}`) : undefined;
     const pmrem = new THREE.PMREMGenerator(renderer);
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = env;
@@ -98,7 +105,9 @@ export default function VoxelAvatar3D({
     ground.receiveShadow = true;
     scene.add(ground);
 
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+    const camera = new THREE.PerspectiveCamera(showcaseStage ? 34 : 30, 1, 0.1, 60);
+    const presentation = showcaseStage ? createProfileStage(scene,camera) : null;
+    if(presentation){ground.position.y=.008;const fill=new THREE.DirectionalLight('#c3b4ff',.65);fill.position.set(4,2,2);scene.add(fill);}
     // Zoom = přiblížení (1 = výchozí záběr): vzdálenost kamery od cíle se dělí zoomem.
     const ZOOM_MIN = 0.7;
     const ZOOM_MAX = 1.6;
@@ -106,6 +115,7 @@ export default function VoxelAvatar3D({
     let zoomGoal = 1;
     let zoomShown = 1;
     const applyCamera = () => {
+      if(presentation){presentation.update(0,false,zoomShown,false,true);return;}
       camera.position.set(0, HEIGHT / 2 + .18 / zoomShown, baseDistance / zoomShown);
       camera.lookAt(0, HEIGHT / 2, 0);
     };
@@ -129,7 +139,10 @@ export default function VoxelAvatar3D({
 
     const pivot = new THREE.Group();
     scene.add(pivot);
-    const figure = createVoxelFigure(JSON.parse(traitsKey) as FigureTraits, pivot, HEIGHT, { detailed: true });
+    const figure = createVoxelFigure(figureTraits, pivot, HEIGHT, { detailed: true });
+    presentation?.focus(figure.stageBounds);
+    presentation?.setAccent(evolution?.accent);
+    presentation?.update(0,true,zoomShown,false,true);
     const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionOff = () => prefersReducedMotion(systemMotion);
     let morph: VoxelMorph | null = null;
@@ -193,6 +206,10 @@ export default function VoxelAvatar3D({
         shape = ready?.shape ?? createVoxelForm(list[index], characterPose ?? start, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
+        const choreography = evolutionFormSpec(list[index].kind) ?? evolution;
+        const duration = choreography?.duration ?? 1.55;
+        presentation?.focus(shape.stageBounds, still ? undefined : {from:leaving?.stageBounds ?? figure.stageBounds,duration,accent:choreography?.accent});
+        if(still) presentation?.setAccent(choreography?.accent);
         figure.group.visible = false;
         if (leaving) {
           leaving.group.visible = false;
@@ -200,11 +217,13 @@ export default function VoxelAvatar3D({
         }
         if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, {
           stage: ready?.warm ? null : stage,
-          style: morphStyle ?? morphStyleForForm(list[index]),
+          style: morphStyle ?? choreography?.style ?? morphStyleForForm(list[index]),
+          duration,
+          energyColor: choreography?.accent,
           dissolve: { source: inFlight ? null : leaving?.group ?? figure.group },
         });
         else prepareNext();
-        return { on: true, back: shapeIndex >= list.length - 1 };
+        return { on: true, back: shapeIndex >= list.length - 1, index: shapeIndex, total: list.length };
       }
       const leaving = shape;
       const leavingPose = leaving.capture();
@@ -215,13 +234,17 @@ export default function VoxelAvatar3D({
       shape = null;
       shapeIndex = -1;
       figure.group.visible = true;
+      presentation?.focus(figure.stageBounds, still ? undefined : {from:leaving.stageBounds,duration:evolution?.duration ?? 1.55,accent:evolution?.accent});
+      if(still) presentation?.setAccent(evolution?.accent);
       if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, {
         stage,
-        style: morphStyle ?? "cascade",
+        style: morphStyle ?? evolution?.style ?? "cascade",
+        duration: evolution?.duration,
+        energyColor: evolution?.accent,
         dissolve: { source: inFlight ? null : leaving.group },
       });
       else prepareNext();
-      return { on: false, back: false };
+      return { on: false, back: false, index: -1, total: list.length };
     };
     // Otáčení z tlačítek a reset: plynule doběhne k cílovému úhlu (tažení myší ho přeruší).
     const TAU = Math.PI * 2;
@@ -238,6 +261,7 @@ export default function VoxelAvatar3D({
           if (Number.isFinite(z)) zoomGoal = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
         },
         getZoom: () => zoomGoal,
+        skipTransformation: () => { if(morph){morph.finish();morph=null;prepareNext();} },
         rotateBy: (rad) => {
           if (!Number.isFinite(rad)) return;
           const obj = activeYaw();
@@ -295,8 +319,17 @@ export default function VoxelAvatar3D({
         time += dt;
         hop = Math.max(0, hop - dt * 2.5);
         if (figure.group.visible) {
-          figure.group.position.y = Math.sin(hop * Math.PI) * .25;
-          figure.group.scale.set(1 - .012 * Math.sin(time * 2.1), 1 + .02 * Math.sin(time * 2.1), 1 - .012 * Math.sin(time * 2.1));
+          if(evolution && presentation){
+            const idle=evolutionStageIdle(figureTraits.id,time,hop);
+            const blend=1-Math.exp(-dt*12);
+            figure.group.position.y=THREE.MathUtils.lerp(figure.group.position.y,idle.y,blend);
+            figure.group.rotation.x=THREE.MathUtils.lerp(figure.group.rotation.x,idle.pitch,blend);
+            figure.group.rotation.z=THREE.MathUtils.lerp(figure.group.rotation.z,idle.lean,blend);
+            figure.group.scale.lerp(new THREE.Vector3(idle.sx,idle.sy,idle.sx),blend);
+          } else {
+            figure.group.position.y = Math.sin(hop * Math.PI) * .25;
+            figure.group.scale.set(1 - .012 * Math.sin(time * 2.1), 1 + .02 * Math.sin(time * 2.1), 1 - .012 * Math.sin(time * 2.1));
+          }
           figure.animate(time, dt);
         }
         if (shape?.group.visible) shape.animate((shapeTime += dt), dt);
@@ -311,13 +344,15 @@ export default function VoxelAvatar3D({
       if (zoomShown !== zoomGoal) {
         const dz = zoomGoal - zoomShown;
         zoomShown = still || Math.abs(dz) < 0.0005 ? zoomGoal : zoomShown + dz * (1 - Math.exp(-dt * 10));
-        applyCamera();
+        if(!presentation) applyCamera();
       }
       if (morph && (still || !morph.update(dt))) {
         morph.finish();
         morph = null;
         prepareNext();
       }
+      if(still && evolution && !morph && figure.group.visible){figure.group.position.y=0;figure.group.rotation.x=0;figure.group.rotation.z=0;figure.group.scale.set(1,1,1);}
+      presentation?.update(dt,still,zoomShown,!!morph);
       renderer.render(scene, camera);
       if (morph) calm = 0;
       else if (++calm > 8 && retired.length) retired.shift()!.dispose();
@@ -360,6 +395,7 @@ export default function VoxelAvatar3D({
       if (formRef) formRef.current = null;
       if (viewRef) viewRef.current = null;
       applyRatioRef.current = () => {};
+      presentation?.dispose();
       ground.geometry.dispose();
       (ground.material as THREE.Material).dispose();
       env.dispose();
@@ -367,7 +403,7 @@ export default function VoxelAvatar3D({
       renderer.dispose();
       canvas.remove();
     };
-  }, [traitsKey, formRef, viewRef]);
+  }, [traitsKey, formRef, viewRef, showcaseStage]);
 
   return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
 }
