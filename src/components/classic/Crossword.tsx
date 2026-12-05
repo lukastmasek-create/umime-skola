@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
@@ -54,6 +55,17 @@ export function Crossword({
     );
   }, [sel, entries]);
   const activeCells = useMemo(() => new Set(active ? cellsOf(active).map(([r, c]) => key(r, c)) : []), [active]);
+
+  // Nově doplněné správné slovo dostane pochvalu a vysvětlení.
+  const solvedRef = useRef<Set<string>>(new Set());
+  const [last, setLast] = useState<{ entry: CrossEntry; n: number } | null>(null);
+  useEffect(() => {
+    if (!puzzle) return;
+    const now = puzzle.entries.filter((e) => cellsOf(e).every(([r, c]) => same(typed[key(r, c)], puzzle.letters[r][c] as string)));
+    const fresh = now.find((e) => !solvedRef.current.has(`${e.num}${e.dir}`));
+    solvedRef.current = new Set(now.map((e) => `${e.num}${e.dir}`));
+    if (fresh && !gaveUp) setLast((l) => ({ entry: fresh, n: (l?.n ?? 0) + 1 })); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [typed, puzzle, gaveUp]);
 
   useEffect(() => {
     if (!puzzle || sel) return;
@@ -188,6 +200,8 @@ export function Crossword({
     setHints(HINTS[level]);
     setDone(false);
     setGaveUp(false);
+    setLast(null);
+    solvedRef.current = new Set();
     timer.reset();
   }
 
@@ -328,7 +342,18 @@ export function Crossword({
               {active.num}. {active.dir === "across" ? t.cross.across : t.cross.down}: {active.clue}
             </p>
           )}
-          {checked && !done && <p className="text-sm font-semibold">{allFilled() && allRight(typed) ? t.cross.allRight : t.cross.wrongCells}</p>}
+          {last && !done && (
+            <AnswerFeedback key={last.n} kind="correct" note={last.entry.word} explanation={last.entry.explanation} seed={`${last.n}-${last.entry.word}`} showWhyOnCorrect />
+          )}
+          {checked && !done && (
+            <AnswerFeedback
+              key={`check-${checks}`}
+              kind={allFilled() && allRight(typed) ? "correct" : "wrong"}
+              note={allFilled() && allRight(typed) ? t.cross.allRight : t.cross.wrongCells}
+              seed={`check-${checks}`}
+              compact
+            />
+          )}
           {!done && (
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={check} className="btn-bouncy btn-primary btn-lg">

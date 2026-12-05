@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toHangman } from "@/lib/classic-games";
@@ -160,11 +161,14 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
           </div>
 
           {roundDone ? (
-            <div className="flex flex-col items-start gap-3 rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
-              <p className="font-bold">
-                {won ? `✓ ${t.rightAnswer}` : `✗ ${t.gameOver}`} — {item.answer}
-              </p>
-              <p className="text-[var(--muted)]">{item.explanation}</p>
+            <div className="flex flex-col items-start gap-3">
+              <AnswerFeedback
+                kind={won ? "correct" : "wrong"}
+                answer={item.answer}
+                explanation={item.explanation}
+                seed={`${index}-${item.answer}`}
+                showWhyOnCorrect
+              />
               <button type="button" onClick={next} className="btn-bouncy btn-primary btn-lg">
                 {index + 1 >= items.length ? t.finish : t.nextRound}
               </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { buildWordSearch, formatTime, toWords } from "@/lib/classic-games";
@@ -40,6 +41,7 @@ export function WordSearch({
   const [anchor, setAnchor] = useState<Cell | null>(null);
   const [cur, setCur] = useState<Cell | null>(null);
   const [found, setFound] = useState<number[]>([]);
+  const [last, setLast] = useState<{ ok: boolean; i: number; n: number } | null>(null);
   const [tries, setTries] = useState(0);
   const dragging = useRef(false);
   const finished = !!puzzle && found.length === puzzle.placed.length;
@@ -66,8 +68,13 @@ export function WordSearch({
     const text = cells.map(([r, c]) => grid[r][c]).join("");
     const reversed = [...text].reverse().join("");
     const idx = placed.findIndex((p, i) => !found.includes(i) && (p.word === text || p.word === reversed));
-    if (idx >= 0 && cells.length > 1) setFound((f) => [...f, idx]);
-    else if (cells.length > 1) setTries((n) => n + 1);
+    if (idx >= 0 && cells.length > 1) {
+      setFound((f) => [...f, idx]);
+      setLast((l) => ({ ok: true, i: idx, n: (l?.n ?? 0) + 1 }));
+    } else if (cells.length > 2) {
+      setTries((n) => n + 1);
+      setLast((l) => ({ ok: false, i: -1, n: (l?.n ?? 0) + 1 }));
+    } else if (cells.length > 1) setTries((n) => n + 1);
     setAnchor(null);
     setCur(null);
   }
@@ -97,6 +104,7 @@ export function WordSearch({
   function restart() {
     setRound((n) => n + 1);
     setFound([]);
+    setLast(null);
     setAnchor(null);
     setCur(null);
     setTries(0);
@@ -157,12 +165,24 @@ export function WordSearch({
               }),
             )}
           </div>
+          <div className="flex flex-col gap-3">
+          {last && (
+            <AnswerFeedback
+              key={last.n}
+              kind={last.ok ? "correct" : "wrong"}
+              note={last.ok ? placed[last.i]?.word : undefined}
+              explanation={last.ok ? placed[last.i]?.explanation : undefined}
+              seed={`${last.n}-${last.ok ? placed[last.i]?.word : "x"}`}
+              showWhyOnCorrect
+              compact={!last.ok}
+            />
+          )}
           <ol className="flex flex-col gap-2 text-sm">
             {placed.map((p, i) => {
               const n = found.indexOf(i);
               const isFound = n >= 0;
               return (
-                <li key={p.word} className="card flex gap-2 p-3" style={isFound ? { borderColor: COLORS[n % COLORS.length] } : undefined}>
+                <li key={p.word} className={`card flex gap-2 p-3 ${last?.ok && last.i === i ? "fx-pop" : ""}`} style={isFound ? { borderColor: COLORS[n % COLORS.length] } : undefined}>
                   <span className="font-bold tabular-nums text-[var(--faint)]">{i + 1}.</span>
                   <span className="flex-1">
                     {p.clue} <span className="text-[var(--faint)]">({p.word.length} {t.letters})</span>
@@ -176,6 +196,7 @@ export function WordSearch({
               );
             })}
           </ol>
+          </div>
         </div>
       )}
     </GameFrame>

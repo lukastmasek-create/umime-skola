@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, normalizeAnswer, shuffle, toGaps, type Gap } from "@/lib/classic-games";
@@ -199,9 +200,7 @@ export function Fill({
                     </p>
                   )}
                   {r.done && (
-                    <p className="text-xs text-[var(--muted)]">
-                      {r.ok ? `✓ ${t.fill.correctIs}.` : `✗ ${t.fill.revealed}: ${g.answer}.`} {g.explanation}
-                    </p>
+                    <AnswerFeedback kind={r.ok ? "correct" : "wrong"} answer={g.answer} explanation={g.explanation} seed={g.id ?? g.answer} compact />
                   )}
                 </li>
               );

@@ -1,6 +1,7 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
+import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -975,6 +976,7 @@ export function RunnerGame({
   level: number;
 }) {
   const t = locale === "en" ? TXT.en : TXT.cs;
+  const fbText = getAnswerFeedbackText(locale);
   const rowCount = runLength(level);
   const [round, setRound] = useState(0);
   // round mění plán při „Hrát znovu“.
@@ -1611,8 +1613,8 @@ export function RunnerGame({
               puffAt(hp, 10, true);
               sim.stumble = 0.6;
             }
-            if (gate.correct) flash(`${t.gained.replace("{n}", String(sim.crew - before))}`, true);
-            else flash(t.lostN.replace("{n}", String(before - sim.crew)), false, `${t.wrongWas} ${row.correctLabel}`);
+            if (gate.correct) flash(`${pickPhrase(fbText.cheers, `${row.correctLabel}${sim.crew}`)} ${t.gained.replace("{n}", String(sim.crew - before))}`, true);
+            else flash(`${pickPhrase(fbText.almost, `${row.correctLabel}${sim.crew}`)} ${t.lostN.replace("{n}", String(before - sim.crew))}`, false, `${t.wrongWas} ${row.correctLabel}`);
             if (sim.crew <= 0) {
               finish(false);
               break;
@@ -2001,7 +2003,7 @@ export function RunnerGame({
                 key={feedback.id}
                 role="status"
                 aria-live="polite"
-                className={`max-w-full rounded-2xl px-4 py-2 text-lg font-extrabold shadow-lg ${
+                className={`fx-pop max-w-full rounded-2xl px-4 py-2 text-lg font-extrabold shadow-lg ${
                   feedback.good ? "bg-[#7ee0b0] text-[#12293b]" : "bg-[var(--danger-fill)] text-white"
                 }`}
               >

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useEffect, useMemo, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
@@ -98,7 +99,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
             {current.options.map((_, pos) => {
               const tile = tiles.find((x) => x.id === placed[pos]);
               return (
-                <li key={pos} className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-[var(--border)] px-3 py-2 text-sm font-semibold" style={tile ? { borderStyle: "solid", borderColor: "#2ea36b", background: "rgba(126, 224, 176, 0.3)" } : undefined}>
+                <li key={pos} className={`${tile ? "fx-pop " : ""}flex items-center gap-3 rounded-2xl border-2 border-dashed border-[var(--border)] px-3 py-2 text-sm font-semibold`} style={tile ? { borderStyle: "solid", borderColor: "#2ea36b", background: "rgba(126, 224, 176, 0.3)" } : undefined}>
                   <span className="pill shrink-0 bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-bold">{pos + 1}</span>
                   <span className="min-w-0 text-base leading-snug wrap-anywhere">{tile?.text}</span>
                 </li>
@@ -107,7 +108,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
           </ol>
           {roundDone ? (
             <div className="flex flex-col items-start gap-3">
-              <p className="font-bold text-[var(--success-text)]">{t.ordering.done}</p>
+              <AnswerFeedback kind="correct" seed={`${index}-${current.prompt}`} note={t.ordering.done} explanation={current.explanation} showWhyOnCorrect />
               <button type="button" onClick={nextRound} autoFocus className="btn-bouncy btn-primary px-5 py-2 font-bold">
                 {index + 1 < deck.length ? t.ordering.next : t.finish}
               </button>
@@ -121,7 +122,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
                     key={tile.id}
                     type="button"
                     onClick={() => pick(tile)}
-                    className="card min-h-12 min-w-0 px-4 py-3 text-left text-base font-semibold leading-snug wrap-anywhere transition hover:-translate-y-0.5"
+                    className={`card min-h-12 min-w-0 px-4 py-3 text-left text-base font-semibold leading-snug wrap-anywhere transition hover:-translate-y-0.5 ${wrong === tile.id ? "fx-shake" : ""}`}
                     style={wrong === tile.id ? { borderColor: "#ff5d73", background: "rgba(255, 93, 115, 0.18)" } : undefined}
                   >
                     <span className="mr-2 text-xs text-[var(--faint)]">{tiles.indexOf(tile) + 1}</span>
@@ -130,7 +131,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
                 ))}
             </div>
           )}
-          {wrong !== null && <p className="text-sm font-semibold text-[var(--danger)]">{t.ordering.wrong}</p>}
+          {wrong !== null && <AnswerFeedback key={mistakes} kind="wrong" seed={`${index}-${mistakes}`} note={t.ordering.wrong} compact />}
         </div>
       ) : null}
     </GameFrame>

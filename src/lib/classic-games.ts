@@ -49,7 +49,7 @@ export function toPairs(questions: GameQuestion[], count: number): Pair[] {
   }));
 }
 
-export type WordItem = { id?: string; word: string; clue: string };
+export type WordItem = { id?: string; word: string; clue: string; explanation?: string };
 
 // Slova pro osmisměrku: jednoslovné odpovědi z písmen (3 až 11), jedno slovo jen jednou.
 export function toWords(questions: GameQuestion[], count: number): WordItem[] {
@@ -61,7 +61,7 @@ export function toWords(questions: GameQuestion[], count: number): WordItem[] {
     const word = raw.toLocaleUpperCase("cs");
     if (seen.has(word)) continue;
     seen.add(word);
-    out.push({ id: q.id, word, clue: clip(q.prompt, 100) });
+    out.push({ id: q.id, word, clue: clip(q.prompt, 100), explanation: q.explanation });
     if (out.length >= count) break;
   }
   return out;
@@ -244,7 +244,7 @@ export function toScrambles(questions: GameQuestion[], count: number): Scramble[
   return out;
 }
 
-export type CrossEntry = { num: number; dir: "across" | "down"; row: number; col: number; word: string; clue: string; id?: string };
+export type CrossEntry = { num: number; dir: "across" | "down"; row: number; col: number; word: string; clue: string; id?: string; explanation?: string };
 export type Crossword = { rows: number; cols: number; letters: (string | null)[][]; nums: (number | null)[][]; entries: CrossEntry[] };
 
 // Křížovka ze slov: slova se kříží na stejném písmenu, nesmí se dotýkat bokem. Zkusí několik pořadí
@@ -334,7 +334,7 @@ export function buildCrossword(words: WordItem[], tries = 30): Crossword | null 
   const entries: CrossEntry[] = [];
   for (const p of starts) {
     if (nums[p.row][p.col] === null) nums[p.row][p.col] = ++n;
-    entries.push({ num: nums[p.row][p.col] as number, dir: p.dir, row: p.row, col: p.col, word: p.item.word, clue: p.item.clue, id: p.item.id });
+    entries.push({ num: nums[p.row][p.col] as number, dir: p.dir, row: p.row, col: p.col, word: p.item.word, clue: p.item.clue, id: p.item.id, explanation: p.item.explanation });
     const dr = p.dir === "down" ? 1 : 0;
     const dc = p.dir === "across" ? 1 : 0;
     for (let i = 0; i < p.item.word.length; i++) letters[p.row + dr * i][p.col + dc * i] = p.item.word[i];

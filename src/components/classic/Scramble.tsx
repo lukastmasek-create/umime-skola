@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toScrambles } from "@/lib/classic-games";
@@ -56,7 +57,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
         // Písmena s háčky a čárkami se při shodě základního znaku tolerují (na klávesnici se čárka špatně hádá).
         if (stripDiacritics(guess) === stripDiacritics(item.word)) {
           setState("right");
-          window.setTimeout(() => advance(true), 900);
+          window.setTimeout(() => advance(true), 1300);
         } else {
           setState("wrong");
           setWrongCount((n) => n + 1);
@@ -64,7 +65,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
           window.setTimeout(() => {
             setPlaced([]);
             setState("playing");
-          }, 700);
+          }, 1000);
         }
       }
     },
@@ -103,7 +104,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
     setPlaced(next);
     if (next.length === item.word.length) {
       setState("right");
-      window.setTimeout(() => advance(true), 900);
+      window.setTimeout(() => advance(true), 1300);
     }
   }
 
@@ -175,12 +176,11 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
               );
             })}
           </div>
+          {state === "right" && <AnswerFeedback kind="correct" seed={item.word} compact />}
+          {state === "wrong" && <AnswerFeedback kind="wrong" seed={`${item.word}-${wrongCount}`} compact />}
           {state === "revealed" ? (
-            <div className="flex flex-col items-center gap-3 text-center text-sm">
-              <p className="font-bold">
-                {t.scramble.revealed}: {item.word}
-              </p>
-              <p className="text-[var(--muted)]">{item.explanation}</p>
+            <div className="flex w-full flex-col items-center gap-3">
+              <AnswerFeedback kind="wrong" answer={item.word} explanation={item.explanation} seed={item.word} />
               <button type="button" onClick={() => advance(false)} className="btn-bouncy btn-primary px-5 py-2.5">
                 {index + 1 >= items.length ? t.finish : t.nextRound}
               </button>

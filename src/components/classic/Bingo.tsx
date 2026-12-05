@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
@@ -86,7 +87,7 @@ export function Bingo({
         setTurn((n) => n + 1);
         setBusy(false);
       },
-      ok ? 450 : 1800,
+      ok ? 800 : 2600,
     );
   }
 
@@ -145,11 +146,11 @@ export function Bingo({
           <p className="text-lg font-bold sm:text-xl" style={{ fontFamily: "var(--font-heading)" }}>
             {current.pair.prompt}
           </p>
+          {flash?.ok && <div className="mt-2"><AnswerFeedback kind="correct" seed={`${turn}-${current.pair.answer}`} compact /></div>}
           {reveal !== null && (
-            <p className="mt-1 text-sm font-semibold text-[#ff5d73]">
-              {t.bingo.wrong} ✓ {cells[reveal].pair.answer}
-              {cells[reveal].pair.explanation ? ` · ${cells[reveal].pair.explanation}` : ""}
-            </p>
+            <div className="mt-2">
+              <AnswerFeedback kind="wrong" answer={cells[reveal].pair.answer} explanation={cells[reveal].pair.explanation} seed={cells[reveal].pair.answer} compact />
+            </div>
           )}
         </div>
       )}

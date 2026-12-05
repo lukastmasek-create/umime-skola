@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, shuffle, toPairs } from "@/lib/classic-games";
@@ -45,6 +46,7 @@ export function Memory({
   const [moves, setMoves] = useState(0);
   const [seen, setSeen] = useState<Set<number>>(new Set());
   const [missed, setMissed] = useState<Set<number>>(new Set());
+  const [last, setLast] = useState<{ ok: boolean; pair: number; n: number } | null>(null);
   const locked = useRef(false);
   const total = cards.length / 2;
   const mistakes = missed.size;
@@ -65,6 +67,7 @@ export function Memory({
     if (cards[a].pair === cards[b].pair) {
       window.setTimeout(() => {
         setMatched((m) => new Set(m).add(cards[a].pair));
+        setLast((l) => ({ ok: true, pair: cards[a].pair, n: (l?.n ?? 0) + 1 }));
         setOpen([]);
         locked.current = false;
       }, 450);
@@ -78,6 +81,9 @@ export function Memory({
       if (nowSeen.has(p)) nowMissed.add(p);
       nowSeen.add(p);
     }
+    // Chyba se ohlásí jen u páru, který už hráč viděl (první odkrytí je normální hledání).
+    const repeat = next.find((idx) => nowMissed.has(cards[idx].pair) && !missed.has(cards[idx].pair));
+    if (repeat !== undefined) setLast((l) => ({ ok: false, pair: cards[repeat].pair, n: (l?.n ?? 0) + 1 }));
     setSeen(nowSeen);
     setMissed(nowMissed);
     window.setTimeout(() => {
@@ -93,6 +99,7 @@ export function Memory({
     setMoves(0);
     setSeen(new Set());
     setMissed(new Set());
+    setLast(null);
     locked.current = false;
     reset();
   }
@@ -127,6 +134,18 @@ export function Memory({
           backHref={backHref}
         />
       ) : (
+        <div className="flex flex-col gap-3">
+        {last && (
+          <AnswerFeedback
+            key={last.n}
+            kind={last.ok ? "correct" : "wrong"}
+            answer={last.ok ? undefined : `${pairs[last.pair]?.prompt} → ${pairs[last.pair]?.answer}`}
+            explanation={last.ok ? pairs[last.pair]?.explanation : undefined}
+            seed={`${last.n}-${pairs[last.pair]?.answer}`}
+            showWhyOnCorrect
+            compact={!last.ok}
+          />
+        )}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {cards.map((c, i) => {
             const faceUp = open.includes(i) || matched.has(c.pair);
@@ -137,7 +156,7 @@ export function Memory({
                 type="button"
                 onClick={() => flip(i)}
                 aria-label={faceUp ? c.text : "?"}
-                className={`relative flex min-h-24 min-w-0 items-center justify-center rounded-xl border-2 p-2 text-center text-base font-semibold leading-snug wrap-anywhere transition-transform duration-200 sm:min-h-28 ${
+                className={`${isMatched && last?.ok && last.pair === c.pair ? "fx-pop " : ""}relative flex min-h-24 min-w-0 items-center justify-center rounded-xl border-2 p-2 text-center text-base font-semibold leading-snug wrap-anywhere transition-transform duration-200 sm:min-h-28 ${
                   isMatched
                     ? "border-[#2ea36b] bg-[#7ee0b0]/25 text-[var(--foreground)]"
                     : faceUp
@@ -149,6 +168,7 @@ export function Memory({
               </button>
             );
           })}
+        </div>
         </div>
       )}
     </GameFrame>

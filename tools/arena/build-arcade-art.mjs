@@ -22,7 +22,7 @@ globalThis.FileReader ??= class {
 
 const light = new Vector3(-.48, .65, .68).normalize();
 // Atlas cells are drawn at RES × the stored cell size; `res` in the metadata tells the game.
-const RES = 2;
+const RES = 3;
 const INK = "#1b1830";
 
 // Cartoon ink outline around the sprite silhouette, so small voxel shapes read on any backdrop.

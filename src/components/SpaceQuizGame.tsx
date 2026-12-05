@@ -1,6 +1,7 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
+import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ANSWER_LETTERS, GameAnswerList } from "@/components/arena/GameAnswerList";
@@ -230,6 +231,7 @@ export function SpaceQuizGame({
   level?: number;
 }) {
   const base = getGameText(locale);
+  const fbText = getAnswerFeedbackText(locale);
   const ui = getGamesUiText(locale);
   const isGalaxy = game === "space-invaders";
   // Had je nekonečná hra: otázky se opakují, dokud hráč nepřijde o všechny životy.
@@ -628,7 +630,7 @@ export function SpaceQuizGame({
           setBestCombo((b) => Math.max(b, combo + 1));
           engineRef.current?.popText(combo > 0 ? `+${pts}  🔥×${combo + 1}` : `+${pts}`, "#7ee0b0");
           const q = run[qIndex];
-          setToast(`${t.correct} +${pts} · ${q.options[q.correctIndex]} – ${q.explanation}`);
+          setToast(`${pickPhrase(fbText.cheers, q.id ?? q.prompt)} +${pts} · ${q.options[q.correctIndex]} – ${q.explanation}`);
           window.setTimeout(() => setToast(null), 5000);
           window.setTimeout(() => nextStepRef.current(), 700);
           return;
@@ -668,7 +670,7 @@ export function SpaceQuizGame({
           setLives(lives - 1);
           setCombo(0);
           const q = run[qIndex];
-          setToast(`${t.missed} ${q.options[q.correctIndex]} – ${q.explanation}`);
+          setToast(`${pickPhrase(fbText.missed, q.id ?? q.prompt)} ${fbText.rightAnswer}: ${q.options[q.correctIndex]} – ${q.explanation}`);
           window.setTimeout(() => setToast(null), 5000);
           window.setTimeout(() => nextStepRef.current(), 400);
           return;
@@ -953,7 +955,7 @@ export function SpaceQuizGame({
       />
       {toast && !flash && (
         <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
-          <span className="rounded-xl bg-[#7ee0b0] px-3 py-2 text-center text-xs font-semibold text-[#12293b] shadow-lg">
+          <span className="fx-pop rounded-xl bg-[#7ee0b0] px-3 py-2 text-center text-xs font-semibold text-[#12293b] shadow-lg">
             {toast}
           </span>
         </div>
