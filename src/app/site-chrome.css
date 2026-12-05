@@ -45,6 +45,8 @@
   box-shadow: inset 0 2px #ffffff16, 0 4px var(--nudge-ink);
   opacity: 1;
   translate: 0 0;
+  scale: 1;
+  transform-origin: center top;
 }
 .streak-nudge-message {
   display: grid;
@@ -109,9 +111,20 @@
   cursor: default;
 }
 .streak-nudge-close { inline-size: 44px; padding: 0; background: #102940; }
-.streak-nudge :is(.streak-nudge-action:not([aria-disabled]), .streak-nudge-close):hover {
+.streak-nudge :is(.streak-nudge-action, .streak-nudge-close):not([aria-disabled]):focus-visible {
   border-color: var(--nudge-gold);
-  filter: brightness(1.12);
+  filter: brightness(1.1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .streak-nudge :is(.streak-nudge-action, .streak-nudge-close):not([aria-disabled]):hover {
+    border-color: var(--nudge-gold);
+    box-shadow: inset 0 2px #ffffff22, inset 0 -3px #00000030, 0 5px var(--nudge-ink);
+    filter: brightness(1.12);
+  }
+}
+.streak-nudge :is(.streak-nudge-action, .streak-nudge-close):not([aria-disabled]):active {
+  box-shadow: inset 0 2px #00000024, 0 1px var(--nudge-ink);
+  filter: brightness(.98);
 }
 .streak-nudge :is(a, button):focus-visible {
   outline: 3px solid var(--nudge-gold);
@@ -135,19 +148,44 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .streak-nudge {
-    --streak-duration: 240ms;
-    transition: grid-template-rows var(--streak-duration) var(--motion-ease, ease-out),
+    --streak-duration: var(--dur-slow);
+    --streak-ease: var(--ease-out);
+    transition: grid-template-rows var(--streak-duration) var(--streak-ease),
       visibility var(--streak-duration);
   }
   html:not([data-motion="off"]) .streak-nudge[data-dismissed] {
-    --streak-duration: var(--motion-fast, 180ms);
+    --streak-duration: var(--dur-fast);
+    --streak-ease: var(--ease-press);
   }
   html:not([data-motion="off"]) .streak-nudge-content {
-    transition: opacity var(--streak-duration) ease, translate var(--streak-duration) var(--motion-ease, ease-out);
+    transition: opacity var(--streak-duration) var(--streak-ease),
+      translate var(--streak-duration) var(--streak-ease),
+      scale var(--streak-duration) var(--streak-ease);
   }
   html:not([data-motion="off"]) .streak-nudge[data-dismissed] .streak-nudge-content {
     opacity: 0;
-    translate: 0 -6px;
+    translate: 0 -8px;
+    scale: .985;
+  }
+  html:not([data-motion="off"]) .streak-nudge :is(.streak-nudge-action, .streak-nudge-close):not([aria-disabled]) {
+    transition: translate var(--dur-base) var(--ease-spring),
+      box-shadow var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) ease,
+      filter var(--dur-fast) ease;
+  }
+  html:not([data-motion="off"]) .streak-nudge-primary svg {
+    transition: translate var(--dur-base) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html:not([data-motion="off"]) .streak-nudge :is(.streak-nudge-action, .streak-nudge-close):not([aria-disabled], :active):hover {
+      translate: 0 var(--lift-sm);
+    }
+    html:not([data-motion="off"]) .streak-nudge-primary:hover svg { translate: 3px 0; }
+  }
+  html:not([data-motion="off"]) .streak-nudge :is(.streak-nudge-action, .streak-nudge-close):not([aria-disabled]):active {
+    translate: 0 var(--press-y);
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-press);
   }
   @starting-style {
     html:not([data-motion="off"]) .streak-nudge:not([data-dismissed]) {
@@ -155,7 +193,8 @@
     }
     html:not([data-motion="off"]) .streak-nudge:not([data-dismissed]) .streak-nudge-content {
       opacity: 0;
-      translate: 0 -6px;
+      translate: 0 -10px;
+      scale: .985;
     }
   }
 }

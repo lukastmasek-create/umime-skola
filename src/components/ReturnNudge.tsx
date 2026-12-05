@@ -106,7 +106,7 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
               </div>
             </div>
             <div className="streak-nudge-actions">
-              <Link href={`/${locale}/kurzy/zakladni`} className="streak-nudge-action streak-nudge-primary btn-bouncy">
+              <Link href={`/${locale}/kurzy/zakladni`} className="streak-nudge-action streak-nudge-primary">
                 {t.nudgeOpen}
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>

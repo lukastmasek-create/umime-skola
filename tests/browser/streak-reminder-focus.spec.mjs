@@ -1,18 +1,25 @@
 import { expect, test } from "@playwright/test";
 
-for (const [locale, width, on, enabledText, close] of [
-  ["cs", 390, "Zapnout upozornění", "Upozornění zapnuté", "Zavřít"],
-  ["en", 1280, "Turn on reminders", "Reminders on", "Close"],
-  ["de", 320, "Erinnerungen einschalten", "Erinnerungen an", "Schließen"],
+for (const [locale, width, motion, on, enabledText, close] of [
+  ["cs", 390, "reduced", "Zapnout upozornění", "Upozornění zapnuté", "Zavřít"],
+  ["en", 1280, "off", "Turn on reminders", "Reminders on", "Close"],
+  ["en", 1280, "full", "Turn on reminders", "Reminders on", "Close"],
+  ["de", 320, "reduced", "Erinnerungen einschalten", "Erinnerungen an", "Schließen"],
 ]) {
-  test(`enabling streak reminders keeps focus at ${width}px`, async ({ page }) => {
+  test(`enabling streak reminders keeps focus at ${width}px with ${motion} motion`, async ({ page }) => {
     await page.setViewportSize({ width, height: 720 });
-    await page.emulateMedia({ reducedMotion: locale === "en" ? "no-preference" : "reduce" });
-    if (locale === "en") await page.addInitScript(() => localStorage.setItem("motion", "off"));
+    await page.emulateMedia({ reducedMotion: motion === "reduced" ? "reduce" : "no-preference" });
+    if (motion === "off") await page.addInitScript(() => localStorage.setItem("motion", "off"));
     if (locale === "de") await page.addInitScript(() => localStorage.setItem("fontSize", "large"));
     await page.clock.setFixedTime(new Date(2026, 11, 4, 20, 0));
     await page.addInitScript(() => {
       localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
+      window.streakTransitions = [];
+      document.addEventListener("transitionrun", (event) => {
+        if (event.propertyName === "grid-template-rows" && event.target.matches(".streak-nudge")) {
+          window.streakTransitions.push(event.target.hasAttribute("data-dismissed") ? "exit" : "entry");
+        }
+      });
       let permission = "default";
       window.reminderPermissionRequests = 0;
       window.Notification = class {
@@ -33,6 +40,14 @@ for (const [locale, width, on, enabledText, close] of [
     const dismiss = nudge.getByRole("button", { name: close, exact: true });
     const continueLink = nudge.getByRole("link");
     await expect(continueLink).toHaveAttribute("href", `/${locale}/kurzy/zakladni`);
+    if (motion === "full") {
+      await expect.poll(() => page.evaluate(() => window.streakTransitions)).toContain("entry");
+      await continueLink.hover();
+      await expect(continueLink).toHaveCSS("translate", "0px -2px");
+      await page.mouse.move(0, 0);
+    } else {
+      await expect(nudge).toHaveCSS("transition-property", "none");
+    }
     for (const control of [continueLink, enable, dismiss]) {
       const box = await control.boundingBox();
       expect(box.height).toBeGreaterThanOrEqual(44);
@@ -51,5 +66,6 @@ for (const [locale, width, on, enabledText, close] of [
     await expect(dismiss).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(nudge).toBeHidden();
+    expect(await page.evaluate(() => window.streakTransitions)).toEqual(motion === "full" ? ["entry", "exit"] : []);
   });
 }
