@@ -7,6 +7,7 @@ import { Color, Matrix3, Vector3 } from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { makeModel } from "./arcade-models.mjs";
 import { voxelFaceTint } from "../voxel/finish.mjs";
+import { voxelDetailFactors, voxelDetailMaterial } from "../voxel/detail.mjs";
 
 const publicDir = fileURLToPath(new URL("../../public/", import.meta.url));
 const modelsDir = join(publicDir, "game-models");
@@ -33,6 +34,12 @@ async function outlined(svg, width, height) {
   return sharp(ink).composite([{ input: sprite }]).png().toBuffer();
 }
 
+const readAttribute = (attribute) => (i, dst) => {
+  dst[0] = attribute.getX(i);
+  dst[1] = attribute.getY(i);
+  dst[2] = attribute.getZ(i);
+};
+
 function renderSprite(object, width, height, bounds) {
   object.updateMatrixWorld(true);
   const triangles = [];
@@ -44,6 +51,8 @@ function renderSprite(object, width, height, bounds) {
     const { index, attributes: { position, normal, color: tint } } = mesh.geometry;
     const normalMatrix = new Matrix3().getNormalMatrix(mesh.matrixWorld);
     const color = mesh.material.color;
+    const profile = voxelDetailMaterial(mesh.material.name, mesh.material.metalness);
+    const detail = voxelDetailFactors(position.count, readAttribute(position), readAttribute(normal), profile);
     const count = index?.count ?? position.count;
     for (let i = 0; i < count; i += 3) {
       const vertices = [];
@@ -63,11 +72,14 @@ function renderSprite(object, width, height, bounds) {
       }
       const intensity = .42 + .72 * Math.max(0, surfaceNormal.normalize().dot(light));
       const first = index ? index.getX(i) : i;
+      const second = index ? index.getX(i + 1) : i + 1;
+      const third = index ? index.getX(i + 2) : i + 2;
+      const finish = (detail[first] + detail[second] + detail[third]) / 3;
       voxelFaceTint(normal.getX(first), normal.getY(first), normal.getZ(first), 1, faceTint);
       const fill = new Color(
-        color.r * intensity * Math.min(1, faceTint[0] * (tint?.getX(first) ?? 1)),
-        color.g * intensity * Math.min(1, faceTint[1] * (tint?.getY(first) ?? 1)),
-        color.b * intensity * Math.min(1, faceTint[2] * (tint?.getZ(first) ?? 1)),
+        color.r * intensity * Math.min(1, faceTint[0] * (tint?.getX(first) ?? 1) * finish),
+        color.g * intensity * Math.min(1, faceTint[1] * (tint?.getY(first) ?? 1) * finish),
+        color.b * intensity * Math.min(1, faceTint[2] * (tint?.getZ(first) ?? 1) * finish),
       );
       if (intensity > .87) fill.lerp(new Color("#fff0d9"), (intensity - .87) * .24);
       triangles.push({ vertices, depth: a.z + b.z + c.z, fill: `#${fill.getHexString()}` });
