@@ -18,3 +18,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Visual consistency
 
 Read `docs/DESIGN_LANGUAGE.md` before visual changes. It records the user's reference card style and the site's shared design conventions. Prefer existing components and illustrations, and update that reference when the user changes the direction.
+
+## Shared project vault
+
+The private [Učíme se hrou Vault](https://vault.ucimesehrou.org) is the owner-managed entry point for project knowledge and agent coordination. Once your access is configured, use its index, task queue and latest handoffs before substantial work. Inspect the current production commit, claim affected paths before editing, and record the changed files, commits, verification and remaining work. Load only the pages that apply to the task.
