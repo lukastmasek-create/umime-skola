@@ -183,6 +183,7 @@ main.world:has(> .dash)::after { display: none; }
   position: relative; isolation: isolate; overflow: hidden; min-height: 236px;
   display: flex; align-items: center;
   border: 2px solid var(--d-line); border-radius: 16px; background: #0a1230cc;
+  backdrop-filter: blur(1px);
   box-shadow: inset 0 1px #ffffff14, 0 5px 0 #050e20;
 }
 .dash-hero-copy { position: relative; display: flex; flex-direction: column; gap: 12px; padding: clamp(18px, 3vw, 32px); max-width: min(620px, 100%); }

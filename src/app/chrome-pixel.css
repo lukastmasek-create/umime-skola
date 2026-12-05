@@ -443,7 +443,7 @@ body > footer.site-footer.chrome-px {
 
 /* Give the seasonal illustration its own space after the readable link panel.
    Keep the sky and foreground in the frame and reuse the existing portrait art. */
-:where(body:not(:has(> main.world > .profile-page))) .sf-scene--christmas {
+:where(body:not(:has(> main.world > :is(.profile-page, .dash)))) .sf-scene--christmas {
   display: block;
   position: relative;
   inset: auto;
@@ -456,7 +456,7 @@ body > footer.site-footer.chrome-px {
   mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent);
 }
 @media (max-width: 1023px) {
-  :where(body:not(:has(> main.world > .profile-page))) .sf-scene--christmas {
+  :where(body:not(:has(> main.world > :is(.profile-page, .dash)))) .sf-scene--christmas {
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 2 / 3;
@@ -465,7 +465,7 @@ body > footer.site-footer.chrome-px {
   }
 }
 /* The winter scene already includes its own ground. */
-:where(body:not(:has(> main.world > .profile-page))) .sf-scene--christmas + .sf-ground { display: none; }
+:where(body:not(:has(> main.world > :is(.profile-page, .dash)))) .sf-scene--christmas + .sf-ground { display: none; }
 
 body > footer.site-footer.chrome-px::before {
   content: ""; display: block; position: absolute; inset: 0 0 auto; top: 0; width: auto; height: 3px;
@@ -473,6 +473,7 @@ body > footer.site-footer.chrome-px::before {
 }
 .site-footer.chrome-px .hps-moon { top: 40px; right: 5%; }
 .sf-wrap { position: relative; z-index: 1; padding-top: 4.5rem; }
+body:has(> main.world > .dash) > .site-footer .sf-wrap { padding-top: 1.5rem; }
 
 .sf-panel {
   position: relative;

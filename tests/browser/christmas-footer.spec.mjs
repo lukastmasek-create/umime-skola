@@ -42,14 +42,16 @@ for (const { width, height, route, variant } of cases) {
   });
 }
 
-test("keeps the profile footer at its normal size during the holiday", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 840 });
-  await page.clock.setFixedTime(new Date(holiday));
-  await page.goto("/cs/profil");
-  const footer = page.locator("footer.site-footer");
-  await expect(footer.locator(".sf-scene--christmas")).toHaveCSS("position", "absolute");
-  await expect(footer.locator(".sf-ground")).toBeVisible();
-});
+for (const route of ["/cs/profil", "/cs/prehled"]) {
+  test(`keeps the footer compact during the holiday on ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 840 });
+    await page.clock.setFixedTime(new Date(holiday));
+    await page.goto(route);
+    const footer = page.locator("footer.site-footer");
+    await expect(footer.locator(".sf-scene--christmas")).toHaveCSS("position", "absolute");
+    await expect(footer.locator(".sf-ground")).toBeVisible();
+  });
+}
 
 test("keeps the normal footer background after the holiday", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
