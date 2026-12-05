@@ -7,7 +7,9 @@ import { disposeVoxelMorphPool, startVoxelMorph, type VoxelMorph, type VoxelPose
 import { createRaceWalker, loadRaceAvatar } from "@/features/zavod-promen/race-avatar";
 import { FORM_IDS, type FormId } from "@/features/zavod-promen/track";
 import { makeLandscape } from "./landscape";
-import type { Mode, Position } from "./game";
+import type { Mode } from "./game";
+import type { Flight, Impact } from "./flight";
+import { createTargets } from "./targets";
 
 export type Frame = {
   time: number;
@@ -18,7 +20,9 @@ export type Frame = {
   crouched: boolean;
   still: boolean;
   paused: boolean;
-  shot: { target: Position; progress: number } | null;
+  shot: { target: Flight; progress: number } | null;
+  flights: readonly Flight[];
+  impact: Impact | null;
 };
 
 const VEHICLES = { car: "car", boat: "ship", plane: "plane" } as const;
@@ -59,6 +63,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
 
   const box = new THREE.BoxGeometry(1, 1, 1);
   const matte = new THREE.MeshStandardMaterial({ roughness: 0.92 });
+  const targets = createTargets(world, camera, box, mode);
   const landscapes = new Map<FormId, ReturnType<typeof makeLandscape>>();
   const landscape = (form: FormId) => {
     const cached = landscapes.get(form);
@@ -141,9 +146,12 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
   let formTime = 0;
   let contextLost = false;
 
+  const viewport = { width: 1, height: 1 };
   const resize = () => {
     const width = Math.max(1, host.clientWidth);
     const height = Math.max(1, host.clientHeight);
+    viewport.width = width;
+    viewport.height = height;
     camera.aspect = width / height;
     camera.fov = camera.aspect < 0.85 ? 65 : 54;
     camera.position.set(mode === "archery" ? -0.7 : 0, 4.7, camera.aspect < 0.85 ? 10.1 : 8.3);
@@ -213,7 +221,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
       walker.setStride?.(form === "walk" ? Math.sin(formTime * 6) * 0.42 : 0);
     }
 
-    player.position.set(frame.lane * (camera.aspect < 0.85 ? 2.35 : 3.3) + (mode === "archery" ? 0.35 : 0), frame.lift + (form === "plane" ? 0.5 : 0), 0);
+    player.position.set(frame.lane * 3.3 + (mode === "archery" ? 0.35 : 0), frame.lift + (form === "plane" ? 0.5 : 0), 0);
     player.scale.y = frame.crouched ? 0.49 : 1;
     player.rotation.z = frame.still ? 0 : -frame.lane * 0.12;
     contact.position.x = player.position.x;
@@ -225,14 +233,16 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
     arrow.visible = !!frame.shot;
     if (frame.shot) {
       bow.getWorldPosition(origin);
-      const { x, y } = frame.shot.target;
-      direction.set(x / 50 - 1, 1 - y / 50, 0.6).unproject(camera).sub(camera.position).normalize();
-      target.copy(camera.position).addScaledVector(direction, (-13 - camera.position.z) / direction.z);
+      targets.position(frame.shot.target, target);
+      target.z += 0.54;
       arrow.position.lerpVectors(origin, target, frame.shot.progress);
       arrow.quaternion.setFromUnitVectors(FORWARD, direction.subVectors(target, origin).normalize());
     }
 
-    if (!contextLost) renderer.render(world, camera);
+    if (contextLost) return null;
+    const labels = targets.draw(frame.flights, frame.impact, frame.time, frame.still, viewport);
+    renderer.render(world, camera);
+    return labels;
   };
 
   return {
@@ -246,6 +256,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
       for (const field of landscapes.values()) field.dispose();
       disposeVoxelMorphPool(world);
       disposeObject(contact);
+      targets.dispose();
       box.dispose();
       matte.dispose();
       maple.dispose();

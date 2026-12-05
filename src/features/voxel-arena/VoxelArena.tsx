@@ -12,11 +12,13 @@ import { isSubjectId, makeDeck, SUBJECTS, type Question, type SubjectId } from "
 import { FORM_TEXT } from "@/features/zavod-promen/text";
 import { FORM_IDS } from "@/features/zavod-promen/track";
 import {
-  advance, ANSWER_INDEXES, ARCHERY_LIMIT, archeryPosition, ARENAS, ARROW_FLIGHT, createPlay,
-  dodgePosition, FORMS_EVERY, jump, jumpHeight, LETTERS, MODES, ROUNDS, targetProgress,
-  type AnswerIndex, type Mode, type Move, type Play, type Result,
+  advance, ANSWER_INDEXES, ARCHERY_LIMIT, ARENAS, ARROW_FLIGHT, createPlay,
+  FORMS_EVERY, jump, jumpHeight, LETTERS, MODES, ROUNDS, targetProgress,
+  type AnswerIndex, type Mode, type Move, type Play, type Result, type Target as DodgeTarget,
 } from "./game";
-import type { ArenaScene } from "./scene";
+import { archeryFlight, dodgeFallback, dodgeFlight, type Flight, type Impact } from "./flight";
+import type { ArenaScene, Frame } from "./scene";
+import type { TargetLabels } from "./targets";
 import styles from "./arena.module.css";
 
 type Run = { seed: number; index: number; deck: Question[]; results: Result[] };
@@ -35,6 +37,8 @@ const HEIGHT_NAMES = { low: "Nízký let", middle: "Střední let", high: "Vysok
 const FEEDBACK = { correct: "Správně!", wrong: "Tahle odpověď není správná", missed: "Správný terč uletěl" };
 const SCORE_CORRECT = 100;
 const HIT_PENALTY = 20;
+const REACTION_TIME = 0.4;
+const PREVIEW_DODGE: DodgeTarget = { answer: 1, height: "middle", entry: -1 };
 
 function shoot(play: Play | null, paused: boolean, answer: AnswerIndex) {
   if (play && !paused && !play.resolved && !play.shot) play.shot = { answer, at: play.elapsed };
@@ -159,6 +163,9 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
     let lastNotice = 0;
     let lastTarget = "";
     let lastPlay: Play | null = null;
+    let projected: TargetLabels | null = null;
+    let reaction: { flight: Flight; kind: Impact["kind"]; at: number } | null = null;
+    let pending: { result: Result; at: number } | null = null;
     const tick = (now: number) => {
       const delta = last ? Math.min((now - last) / 1000, 0.05) : 0;
       last = now;
@@ -169,70 +176,79 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
         lastPlay = current;
         lastTarget = "";
         lastNotice = 0;
+        reaction = null;
+        pending = null;
       }
+
       if (!frozen) {
         sceneryTime += delta;
         if (current && !current.resolved) {
+          const previousTarget = current.nextTarget;
           const event = advance(current, mode, delta, new Set(held.current.values()));
+          if (mode === "dodge" && current.nextTarget !== previousTarget) {
+            const target = current.wave[previousTarget];
+            const kind = event === "collision" ? "wrong" : event?.outcome === "correct" ? "correct" : "pass";
+            reaction = { kind, flight: dodgeFlight(target, 1, current.form, still), at: sceneryTime };
+          } else if (mode === "archery" && event && event !== "collision" && current.shot) {
+            const hit = current.shot.at + ARROW_FLIGHT;
+            const flight = archeryFlight(current.shot.answer, hit, current.form, still);
+            reaction = { kind: event.outcome === "correct" ? "correct" : "wrong", flight, at: sceneryTime };
+          }
           if (event === "collision") {
             lastNotice = current.elapsed + 1;
             setCurrentHits(current.collisions);
             setNotice(true);
           } else if (event) {
-            setRun((previous) => previous ? { ...previous, results: [...previous.results, event] } : null);
+            pending = { result: event, at: sceneryTime };
             setNotice(false);
             setIncoming("");
-            setCurrentHits(0);
             held.current.clear();
           }
         }
       }
 
-      let shot = null;
-      if (current && !current.resolved && mode === "archery") {
-        for (const option of ANSWER_INDEXES) {
-          const position = archeryPosition(option, current.elapsed, current.form, still);
-          const target = targets.current[option];
-          if (target) {
-            target.style.left = `${position.x}%`;
-            target.style.top = `${position.y}%`;
-          }
-        }
-        if (current.shot) {
-          const impact = current.shot.at + ARROW_FLIGHT;
-          shot = {
-            target: archeryPosition(current.shot.answer, impact, current.form, still),
-            progress: Math.max(0, Math.min(1, (current.elapsed - current.shot.at) / ARROW_FLIGHT)),
-          };
-        }
-        const remaining = Math.max(0, ARCHERY_LIMIT - current.elapsed);
-        const seconds = `${Math.ceil(remaining)} s`;
-        if (timer.current && timer.current.textContent !== seconds) timer.current.textContent = seconds;
-        if (track.current) track.current.style.transform = `scaleX(${remaining / ARCHERY_LIMIT})`;
+      if (pending && (still || !reaction || sceneryTime - pending.at >= REACTION_TIME)) {
+        const { result } = pending;
+        setRun((previous) => previous ? { ...previous, results: [...previous.results, result] } : null);
+        setCurrentHits(0);
+        pending = null;
       }
 
-      if (current && !current.resolved && mode === "dodge") {
-        const progress = targetProgress(current);
-        const target = current.wave[current.nextTarget];
-        const shown = progress >= 0 && progress < 1;
-        const label = shown ? `${HEIGHT_NAMES[target.height]}: ${current.question.options[target.answer]}` : "";
+      const form = current?.form ?? "walk";
+      const flights: Flight[] = [];
+      let shot: Frame["shot"] = null;
+      let incomingTarget: DodgeTarget | undefined;
+      let progress = 0;
+
+      if (mode === "archery") {
+        if (!current || !current.resolved) {
+          const time = current ? current.elapsed : sceneryTime;
+          for (const option of ANSWER_INDEXES) flights.push(archeryFlight(option, time, form, still));
+        }
+        if (current && !current.resolved) {
+          if (current.shot) {
+            const impactTime = current.shot.at + ARROW_FLIGHT;
+            shot = {
+              target: archeryFlight(current.shot.answer, impactTime, form, still),
+              progress: Math.max(0, Math.min(1, (current.elapsed - current.shot.at) / ARROW_FLIGHT)),
+            };
+          }
+          const remaining = Math.max(0, ARCHERY_LIMIT - current.elapsed);
+          const seconds = `${Math.ceil(remaining)} s`;
+          if (timer.current && timer.current.textContent !== seconds) timer.current.textContent = seconds;
+          if (track.current) track.current.style.transform = `scaleX(${remaining / ARCHERY_LIMIT})`;
+        }
+      } else if (!current) {
+        const drift = still ? 0 : Math.sin(sceneryTime * 1.6) * 0.07;
+        flights.push(dodgeFlight(PREVIEW_DODGE, 0.71 + drift, form, still));
+      } else if (!current.resolved) {
+        progress = targetProgress(current);
+        incomingTarget = progress >= 0 && progress < 1 ? current.wave[current.nextTarget] : undefined;
+        if (incomingTarget) flights.push(dodgeFlight(incomingTarget, progress, form, still));
+        const label = incomingTarget ? `${HEIGHT_NAMES[incomingTarget.height]}: ${current.question.options[incomingTarget.answer]}` : "";
         if (label !== lastTarget) {
           lastTarget = label;
           setIncoming(label);
-        }
-        for (const option of ANSWER_INDEXES) {
-          const element = targets.current[option];
-          if (!element) continue;
-          element.hidden = !shown || target.answer !== option;
-          if (!element.hidden) {
-            const position = dodgePosition(target.height, progress);
-            if (element.dataset.heightLabel !== HEIGHT_NAMES[target.height]) {
-              element.dataset.heightLabel = HEIGHT_NAMES[target.height];
-            }
-            element.style.left = `${position.x}%`;
-            element.style.top = `${position.y}%`;
-            element.style.setProperty("--target-scale", still ? "1" : String(0.78 + progress * 0.27));
-          }
         }
         if (timer.current) {
           const counter = `Terč ${current.nextTarget + 1} / 3`;
@@ -250,14 +266,44 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
         const lane = current?.lane ?? 0;
         fallbackPlayer.current.style.transform = `translate(calc(-50% + ${lane * 105}px), ${lift * -28}px) scaleY(${current?.crouched ? 0.55 : 1})`;
       }
+
       if (scene.current && now - lastDraw >= 1000 / 30) {
-        scene.current.draw({
+        let impact: Impact | null = null;
+        if (reaction) {
+          const age = sceneryTime - reaction.at;
+          if (age < REACTION_TIME) {
+            const { kind, flight } = reaction;
+            impact = { age, kind, flight: kind === "pass" ? { ...flight, z: flight.z + age * 22 } : flight };
+          }
+        }
+        projected = scene.current.draw({
           time: sceneryTime,
           delta: lastDraw ? Math.min((now - lastDraw) / 1000, 0.05) : 0,
-          form: current?.form ?? "walk",
-          lane: current?.lane ?? 0, lift, crouched: current?.crouched ?? false, still, paused: frozen, shot,
+          form,
+          lane: current?.lane ?? 0, lift, crouched: current?.crouched ?? false, still, paused: frozen, shot, flights, impact,
         });
         lastDraw = now;
+      } else if (!scene.current) {
+        projected = null;
+      }
+
+      for (const option of ANSWER_INDEXES) {
+        const element = targets.current[option];
+        if (!element) continue;
+        const flight = flights.find((target) => target.answer === option);
+        element.hidden = !flight;
+        if (!flight) continue;
+        const label = projected?.[option];
+        const fallback = incomingTarget ? dodgeFallback(incomingTarget, flight, still) : { x: flight.x, y: flight.y, scale: 1 };
+        element.style.left = `${label?.x ?? fallback.x}%`;
+        element.style.top = `${label?.y ?? fallback.y}%`;
+        element.style.setProperty("--target-span", `${label?.height ?? 0}px`);
+        element.style.setProperty("--target-width", `${label?.width ?? 0}px`);
+        element.style.setProperty("--target-scale", String(label ? 1 : fallback.scale));
+        if (incomingTarget) {
+          element.dataset.heightLabel = HEIGHT_NAMES[incomingTarget.height];
+          element.toggleAttribute("data-approaching", progress > 0.81);
+        }
       }
       animation = requestAnimationFrame(tick);
     };
@@ -319,7 +365,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   };
 
   const toggle = () => {
-    if (!active) return;
+    if (!active || play.current?.resolved) return;
     stop.current = !stop.current;
     held.current.clear();
     setPaused(stop.current);
@@ -447,17 +493,21 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
               <div className={styles.targets} key={index}>
                 {ANSWER_INDEXES.map((option) => {
                   const ref = (element: HTMLElement | null) => { targets.current[option] = element; };
-                  const badge = <span className={styles.badge} aria-hidden="true">{LETTERS[option]}</span>;
+                  const answer = <span className={styles.answer}>
+                    <span className={styles.badge} aria-hidden="true">{LETTERS[option]}</span>
+                    <span>{round.options[option]}</span>
+                  </span>;
                   if (isArchery) {
                     return <button type="button" className={styles.target} data-option={option} key={option} ref={ref}
                       aria-label={`${LETTERS[option]}: ${round.options[option]}`}
                       aria-keyshortcuts={String(option + 1)}
                       onClick={() => shoot(play.current, stop.current, option)}>
-                      {badge}<span>{round.options[option]}</span>
+                      <span className={styles.targetFace} aria-hidden="true" />
+                      {answer}
                     </button>;
                   }
                   return <div className={styles.target} data-option={option} key={option} hidden ref={ref}>
-                    {badge}<span>{round.options[option]}</span>
+                    {answer}
                   </div>;
                 })}
               </div>

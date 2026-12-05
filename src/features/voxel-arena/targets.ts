@@ -1,0 +1,183 @@
+import * as THREE from "three";
+import { ANSWER_INDEXES, type AnswerIndex, type Mode } from "./game";
+import type { Flight, Impact } from "./flight";
+
+const COLORS = [0xff8272, 0xffd24d, 0x66b8ff];
+const SIZE = { archery: { width: 2.32, height: 2.28 }, dodge: { width: 3.35, height: 1.58 } };
+
+export type TargetLabel = { x: number; y: number; height: number; width: number };
+export type TargetLabels = Partial<Record<AnswerIndex, TargetLabel>>;
+
+export function createTargets(
+  world: THREE.Scene,
+  camera: THREE.PerspectiveCamera,
+  box: THREE.BoxGeometry,
+  mode: Mode,
+) {
+  const { width, height } = SIZE[mode];
+  const materials: THREE.Material[] = [];
+  const keep = <T extends THREE.Material>(material: T) => {
+    materials.push(material);
+    return material;
+  };
+  const navy = keep(new THREE.MeshStandardMaterial({ color: 0x24203d, roughness: 0.76 }));
+  const cream = keep(new THREE.MeshStandardMaterial({ color: 0xffe6b4, roughness: 0.72 }));
+  const gear = keep(new THREE.MeshStandardMaterial({ color: 0x524663, roughness: 0.62, metalness: 0.14 }));
+
+  const part = (parent: THREE.Object3D, material: THREE.Material, x: number, y: number, z: number, w: number, h: number, d: number) => {
+    const mesh = new THREE.Mesh(box, material);
+    mesh.position.set(x, y, z);
+    mesh.scale.set(w, h, d);
+    parent.add(mesh);
+    return mesh;
+  };
+
+  const rigs = ANSWER_INDEXES.map((answer) => {
+    const color = COLORS[answer];
+    const paint = keep(new THREE.MeshStandardMaterial({ color, roughness: 0.75 }));
+    const glow = keep(new THREE.MeshBasicMaterial({ color, toneMapped: false }));
+    const group = new THREE.Group();
+    group.rotation.order = "YXZ";
+    group.visible = false;
+    world.add(group);
+
+    // Stack boxes in steps to give the face silhouette and the rear housing their own depth.
+    part(group, navy, 0, 0, -0.02, width + 0.15, height * 0.75, 0.68);
+    part(group, navy, 0, 0, -0.02, width * 0.79, height + 0.13, 0.68);
+    part(group, gear, 0, 0, -0.36, width * 0.69, height * 0.66, 0.36);
+    part(group, paint, 0, 0, 0.34, width, height * 0.73, 0.16);
+    part(group, paint, 0, 0, 0.34, width * 0.79, height, 0.16);
+    part(group, navy, 0, 0, 0.43, width - 0.27, height * 0.60, 0.09);
+    part(group, navy, 0, 0, 0.43, width * 0.66, height * 0.82, 0.09);
+
+    if (mode === "archery") {
+      part(group, cream, 0, 0, 0.49, 1.20, 1.04, 0.06);
+      part(group, cream, 0, 0, 0.49, 1.04, 1.20, 0.06);
+      part(group, paint, 0, 0, 0.54, 0.83, 0.83, 0.07);
+      part(group, navy, 0, 0, 0.59, 0.47, 0.47, 0.05);
+      part(group, glow, 0, 0, 0.63, 0.22, 0.22, 0.05);
+    } else {
+      part(group, cream, 0, 0, 0.49, width * 0.52, 0.06, 0.06);
+      part(group, cream, 0, 0, 0.49, 0.06, height * 0.55, 0.06);
+    }
+
+    for (const sign of [-1, 1]) {
+      part(group, gear, sign * (width * 0.46), -0.26, -0.22, 0.41, 0.45, 0.89);
+      part(group, paint, sign * (width * 0.47), -0.25, 0.22, 0.30, 0.30, 0.25);
+      part(group, cream, sign * (width * 0.47), -0.25, 0.37, 0.14, 0.12, 0.10);
+      part(group, glow, sign * (width * 0.33), height * 0.40, 0.46, 0.16, 0.088, 0.06);
+    }
+
+    const trail = Array.from({ length: 10 }, (_, i) => {
+      const spark = new THREE.Mesh(box, i % 3 === 0 ? cream : glow);
+      spark.visible = false;
+      world.add(spark);
+      return spark;
+    });
+    return { group, trail };
+  });
+
+  const sparks = new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({ toneMapped: false })), 26);
+  sparks.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  sparks.frustumCulled = false;
+  sparks.count = 0;
+  world.add(sparks);
+  const chip = new THREE.Object3D();
+  const color = new THREE.Color();
+  const destination = new THREE.Vector3();
+  const front = new THREE.Vector3();
+  const upper = new THREE.Vector3();
+  const edge = new THREE.Vector3();
+  const rear = new THREE.Vector3();
+
+  const position = (flight: Flight, out: THREE.Vector3) => {
+    if (flight.kind === "dodge") return out.set(flight.x, flight.y, flight.z);
+    out.set(flight.x / 50 - 1, 1 - flight.y / 50, 0.6).unproject(camera).sub(camera.position);
+    return out.multiplyScalar((flight.z - camera.position.z) / out.z).add(camera.position);
+  };
+
+  const drawRig = (flight: Flight, time: number, still: boolean, viewport: { width: number; height: number }): TargetLabel => {
+    const { group, trail } = rigs[flight.answer];
+    group.visible = true;
+    position(flight, group.position);
+    const dodge = flight.kind === "dodge";
+    // Keep the wingspans distinct on portrait screens while the target paths keep their full travel.
+    const scale = dodge ? 1 : Math.min(1.1, Math.max(0.78, camera.aspect * 0.78));
+    group.scale.set(scale, dodge ? flight.heightScale : scale, scale);
+    group.rotation.set(dodge ? 0.065 : -0.11, flight.yaw, flight.bank);
+    group.updateMatrixWorld();
+
+    trail.forEach((spark, i) => {
+      spark.visible = !still;
+      if (still) return;
+      const phase = (time * (dodge ? 3.8 : 2.2) + i * 0.19) % 1;
+      const side = i % 2 ? 1 : -1;
+      const separation = width * 0.45 + phase * (dodge ? 0.4 : 0.16);
+      rear.set(side * separation, -0.26 + Math.sin(time * 10 + i) * phase * 0.22, -0.73 - phase * (dodge ? 6.1 : 2.7));
+      group.localToWorld(rear);
+      spark.position.copy(rear);
+      spark.rotation.copy(group.rotation);
+      const size = (1 - phase * 0.82) * (dodge ? 0.17 : 0.12);
+      spark.scale.set(size, size, size * (dodge ? 5 : 2.2));
+    });
+
+    front.set(0, 0, 0.52);
+    upper.set(0, height / 2, 0.52);
+    edge.set(width / 2, 0, 0.52);
+    group.localToWorld(front).project(camera);
+    group.localToWorld(upper).project(camera);
+    group.localToWorld(edge).project(camera);
+    return {
+      x: (front.x + 1) * 50,
+      y: (1 - front.y) * 50,
+      height: Math.max(32, Math.abs(upper.y - front.y) * viewport.height),
+      width: Math.max(44, Math.abs(edge.x - front.x) * viewport.width),
+    };
+  };
+
+  return {
+    position,
+    draw(flights: readonly Flight[], impact: Impact | null, time: number, still: boolean, viewport: { width: number; height: number }) {
+      for (const { group, trail } of rigs) {
+        group.visible = false;
+        for (const spark of trail) spark.visible = false;
+      }
+
+      sparks.count = 0;
+      if (impact && !still) {
+        const { age, kind, flight } = impact;
+        if (kind === "pass") {
+          drawRig(flight, time, false, viewport);
+        } else if (age < 0.45) {
+          position(flight, destination);
+          sparks.count = 26;
+          for (let i = 0; i < sparks.count; i += 1) {
+            const angle = i * 2.39996;
+            const speed = 3.4 + (i % 7) * 0.55;
+            const radius = 0.27 + age * speed;
+            chip.position.set(
+              destination.x + Math.cos(angle) * radius,
+              destination.y + Math.sin(angle) * radius - age * age * 2.6,
+              destination.z + (i % 5 - 2) * (0.18 + age),
+            );
+            chip.rotation.set(i + age * 9, age * 13 - i, i * 0.4);
+            chip.scale.setScalar((0.105 + (i % 4) * 0.038) * (1 - age / 0.45));
+            chip.updateMatrix();
+            sparks.setMatrixAt(i, chip.matrix);
+            sparks.setColorAt(i, color.setHex(i % 4 === 0 ? 0xffefb5 : kind === "correct" ? 0x81ffc4 : 0xff9383));
+          }
+          sparks.instanceMatrix.needsUpdate = true;
+          if (sparks.instanceColor) sparks.instanceColor.needsUpdate = true;
+        }
+      }
+
+      const labels: TargetLabels = {};
+      for (const flight of flights) labels[flight.answer] = drawRig(flight, time, still, viewport);
+      return labels;
+    },
+    dispose() {
+      sparks.dispose();
+      materials.forEach((material) => material.dispose());
+    },
+  };
+}

@@ -34,7 +34,7 @@ export const ARENAS = {
   plane: { name: "Nebeské ostrovy", color: "#c5adff" },
 } satisfies Record<FormId, { name: string; color: string }>;
 
-export type Target = { answer: AnswerIndex; height: Height };
+export type Target = { answer: AnswerIndex; height: Height; entry: -1 | 1 };
 export type Play = {
   question: Question;
   index: number;
@@ -53,7 +53,6 @@ export type Play = {
 
 export type Result = { outcome: "correct" | "wrong" | "missed"; question: Question; hits: number };
 export type Move = "left" | "right" | "jump" | "crouch";
-export type Position = { x: number; y: number };
 
 export function createPlay(question: Question, index: number, seed: number): Play {
   const phase = Math.floor(index / FORMS_EVERY);
@@ -61,28 +60,13 @@ export function createPlay(question: Question, index: number, seed: number): Pla
   const heights = shuffle(HEIGHTS, rng);
   return {
     question, index, form: FORM_IDS[phase], elapsed: 0, lane: 0, jumpAt: -Infinity, crouched: false,
-    nextTarget: 0, wave: shuffle(ANSWER_INDEXES, rng).map((answer, i) => ({ answer, height: heights[i] })),
+    nextTarget: 0, wave: shuffle(ANSWER_INDEXES, rng).map((answer, i) => ({ answer, height: heights[i], entry: rng() < 0.5 ? -1 : 1 })),
     travel: 4.5 - phase * 0.35, shot: null, collisions: 0, resolved: false,
-  };
-}
-
-export function archeryPosition(answer: AnswerIndex, time: number, form: FormId, still: boolean): Position {
-  const phase = time * { walk: 1.15, car: 1.8, boat: 1.35, plane: 2.1 }[form] + answer * 2.1;
-  const vertical = [36, 24, 40][answer];
-  return {
-    x: 17 + 33 * answer + (still ? 0 : Math.sin(phase) * 2.8),
-    y: vertical + (still ? 0 : Math.cos(phase * 0.88) * (form === "boat" ? 9 : 6)),
   };
 }
 
 export function targetProgress(play: Play) {
   return (play.elapsed - TARGET_PAUSE - play.nextTarget * (play.travel + TARGET_PAUSE)) / play.travel;
-}
-
-const DODGE_Y = { low: 72, middle: 64, high: 53 } satisfies Record<Height, number>;
-
-export function dodgePosition(height: Height, progress: number): Position {
-  return { x: 50, y: 29 + progress ** 1.3 * (DODGE_Y[height] - 29) };
 }
 
 export function jumpHeight(play: Play) {
