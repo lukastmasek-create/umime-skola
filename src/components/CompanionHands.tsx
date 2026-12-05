@@ -13,7 +13,9 @@ export default function CompanionHands({avatarId,skin,accent,count,onReady,onFin
   const finished=useRef(onFinished);
   useEffect(()=>{ready.current=onReady;finished.current=onFinished;},[onReady,onFinished]);
   useEffect(()=>{
-    const el=host.current;if(!el||prefersReducedMotion())return;
+    const element=host.current;if(!element||prefersReducedMotion())return;
+    // Capture a non-null element before the animation callback closes over it.
+    const el:HTMLDivElement=element;
     let renderer:THREE.WebGLRenderer;
     try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:false,powerPreference:"low-power"});}catch{return;}
     el.style.visibility="visible";
