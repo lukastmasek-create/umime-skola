@@ -586,7 +586,7 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
         open={api.pendingNavigation !== null}
         locale={locale}
         busy={api.status === "saving"}
-        message={api.message}
+        message={api.status === "error" || api.status === "conflict" ? sh.saveFailed : null}
         onSave={() => void api.save().then((r) => r.ok && api.confirmNavigation())}
         onDiscard={() => {
           api.discard();

@@ -40,6 +40,7 @@ export type ShellText = {
   signInHint: string;
   levelWord: string;
   stageLabel: string;
+  saveFailed: string;
 };
 
 const cs: ShellText = {
@@ -80,6 +81,7 @@ const cs: ShellText = {
   signInHint: "Přihlas se a otevři svou svatyni.",
   levelWord: "Úroveň",
   stageLabel: "Scéna s tvou postavou",
+  saveFailed: "Vzhled se nepodařilo uložit. Zkus to znovu, nebo změny zahoď.",
 };
 
 const en: ShellText = {
@@ -120,6 +122,7 @@ const en: ShellText = {
   signInHint: "Sign in to enter your sanctuary.",
   levelWord: "Level",
   stageLabel: "Stage with your character",
+  saveFailed: "The look could not be saved. Try again or discard the changes.",
 };
 
 const T: Record<Locale, ShellText> = { cs, en, de: en, ru: en, uk: en, ja: en, es: en, fr: en };
