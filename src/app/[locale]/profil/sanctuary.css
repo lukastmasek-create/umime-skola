@@ -1,0 +1,237 @@
+/* Svatyně postavy: temný fialovo-zlatý vzhled profilu. Vše je pod .sx, takže se nic nemění jinde na webu.
+   Importuje se po profile.css, aby .profile-page.sx přebilo starší navy proměnné i pro znovu použité komponenty. */
+
+.profile-page.sx {
+  --sx-bg-0: #090713;
+  --sx-bg-1: #151026;
+  --sx-violet: #a78bfa;
+  --sx-violet-deep: #6d42c4;
+  --sx-gold: #f4c76b;
+  --sx-gold-hi: #ffe5a3;
+  --sx-text: #f5f0ff;
+  --sx-text-2: #b8adc9;
+  --sx-panel: rgba(14, 10, 30, 0.66);
+  --sx-panel-solid: #120d24;
+  --sx-edge-a: #6d42c4;
+  --sx-edge-b: #f4c76b;
+  --sx-glow: rgba(167, 139, 250, 0.45);
+  --sx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sx-dur-fast: 160ms;
+  --sx-dur-base: 280ms;
+  --sx-dur-slow: 520ms;
+  --sx-drawer-w: min(26rem, 100vw);
+
+  /* Znovu použité komponenty (CraftPanel, DailyChallenges, SubjectMedals…) čtou tyto proměnné. */
+  --profile-night: var(--sx-bg-0);
+  --profile-gold: var(--sx-gold);
+  --profile-violet: var(--sx-violet);
+  --foreground: var(--sx-text);
+  --muted: #d3c9e4;
+  --faint: #a99dbd;
+  --surface: #151026;
+  --surface-muted: #221a3b;
+  --border-soft: #3f3166;
+  --edge: #5a4894;
+  --shadow-ink: #05030c;
+  --brand-50: color-mix(in srgb, var(--sx-violet) 16%, var(--surface));
+  --brand-500: var(--sx-violet);
+  --brand-600: #c4b2ff;
+  --focus-ring: var(--sx-gold-hi);
+  --accent-yellow: var(--sx-gold);
+  --font-heading: var(--font-heading-sx, var(--font-display), var(--font-body), system-ui, sans-serif);
+
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(109, 66, 196, 0.32), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(244, 199, 107, 0.07), transparent 70%),
+    linear-gradient(180deg, var(--sx-bg-1), var(--sx-bg-0) 55%);
+  color: var(--sx-text);
+  min-height: 100svh;
+}
+
+/* Starý obrázkový podklad profilu už Svatyně nepoužívá. */
+.profile-page.sx .profile-backdrops,
+.profile-page.sx .profile-fireflies { display: none; }
+
+/* ---- Rozvržení: obsah + šuplík šatníku vedle sebe ---- */
+.sx-shell { display: flex; align-items: flex-start; width: 100%; }
+.sx-content {
+  flex: 1 1 0;
+  min-width: 0;
+  container: sx-content / inline-size;
+  padding: clamp(0.75rem, 2.4vw, 1.75rem) clamp(0.75rem, 2.4vw, 1.75rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+/* Šuplík na širokém displeji dělá místo (sloupec vedle obsahu), na užším se přes obsah přesune zprava. */
+.sx-drawer-slot { flex: 0 0 auto; width: 0; position: sticky; top: var(--sx-header-h, 4rem); align-self: flex-start; height: calc(100svh - var(--sx-header-h, 4rem)); overflow: hidden; transition: width var(--sx-dur-slow) var(--sx-ease); }
+.sx-drawer-slot[data-open="true"] { width: var(--sx-drawer-w); }
+.sx-drawer-slot > * { width: var(--sx-drawer-w); height: 100%; }
+@media (max-width: 1023.98px) {
+  .sx-drawer-slot { position: fixed; z-index: 70; top: 0; right: 0; bottom: 0; height: 100dvh; width: var(--sx-drawer-w); transform: translateX(102%); transition: transform var(--sx-dur-slow) var(--sx-ease); visibility: hidden; padding-right: env(safe-area-inset-right); }
+  .sx-drawer-slot[data-open="true"] { transform: none; visibility: visible; }
+  .sx-drawer-scrim { position: fixed; inset: 0; z-index: 65; background: rgba(5, 3, 12, 0.62); opacity: 0; pointer-events: none; transition: opacity var(--sx-dur-base) var(--sx-ease); }
+  .sx-drawer-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
+}
+@media (min-width: 1024px) { .sx-drawer-scrim { display: none; } }
+
+/* ---- Hlavička scény: jméno, titul, úroveň ---- */
+.sx-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.sx-identity { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.sx-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: var(--display-spacing, 0.03em);
+  color: var(--sx-gold-hi);
+  text-shadow: 0 2px 0 #05030c, 0 0 22px rgba(244, 199, 107, 0.35);
+  overflow-wrap: anywhere;
+}
+.sx-subline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; color: var(--sx-text-2); font-size: 1rem; }
+.sx-topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+/* ---- Tří­zónová kompozice podle šířky obsahu (kvůli šuplíku se řídí šířkou, ne okna) ---- */
+.sx-main { display: grid; gap: clamp(0.75rem, 1.6vw, 1.25rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.sx-zone { display: contents; }
+.sx-zone > * { min-width: 0; }
+.sx-main[data-empty="true"] .sx-zone { display: none; }
+@container sx-content (min-width: 42rem) {
+  .sx-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sx-main > .sx-stage-slot { grid-column: 1 / -1; }
+}
+@container sx-content (min-width: 66rem) {
+  .sx-main { grid-template-columns: minmax(15rem, 1fr) minmax(24rem, 1.35fr) minmax(15rem, 1fr); }
+  .sx-main > .sx-stage-slot { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--sx-header-h, 4rem) + 0.75rem); }
+  .sx-main[data-empty="true"] { grid-template-columns: minmax(0, 1fr); }
+  .sx-main[data-empty="true"] > .sx-stage-slot { grid-column: 1; max-width: 44rem; margin-inline: auto; width: 100%; }
+  .sx-zone { display: flex; flex-direction: column; gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+  .sx-zone[data-zone="left"] { grid-column: 1; grid-row: 1; }
+  .sx-zone[data-zone="right"] { grid-column: 3; grid-row: 1; }
+}
+/* Úzký obsah: karty zpátky do původního pořadí (data-order), scéna nahoře. */
+.sx-main > .sx-stage-slot { order: -1; }
+
+/* ---- Přepínač částí ---- */
+.sx-switcher { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
+.sx-switcher [role="tablist"] { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1 1 auto; }
+.sx-section { min-width: 0; outline: none; }
+.sx-section:focus-visible { outline: 3px solid var(--sx-gold-hi); outline-offset: 4px; }
+
+/* ---- Rámeček HUD: schodovité rohy, svítící obrys, průhledný vnitřek ---- */
+.sx-frame, .sx-btn, .sx-chip, .sx-meter {
+  --c: 8px;
+  --sx-poly: polygon(
+    0 var(--c), var(--c) var(--c), var(--c) 0, calc(100% - var(--c)) 0,
+    calc(100% - var(--c)) var(--c), 100% var(--c), 100% calc(100% - var(--c)),
+    calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c)) 100%,
+    var(--c) 100%, var(--c) calc(100% - var(--c)), 0 calc(100% - var(--c))
+  );
+}
+@property --sx-draw { syntax: "<number>"; inherits: false; initial-value: 1; }
+
+.sx-frame {
+  --b: 2px;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  filter: drop-shadow(0 0 0 transparent);
+  transition: filter var(--sx-dur-base) var(--sx-ease), transform var(--sx-dur-base) var(--sx-ease);
+  animation: sx-rise var(--sx-dur-slow) var(--sx-ease) var(--sx-delay, 0ms) both;
+}
+.sx-frame[data-tone="violet"] { --sx-edge-a: #6d42c4; --sx-edge-b: #a78bfa; }
+.sx-frame[data-tone="gold"] { --sx-edge-a: #b8862b; --sx-edge-b: #ffe5a3; }
+.sx-frame[data-tone="mint"] { --sx-edge-a: #1f8f5c; --sx-edge-b: #8ff0c0; }
+.sx-frame[data-tone="coral"] { --sx-edge-a: #b3263e; --sx-edge-b: #ff9a8a; }
+.sx-frame[data-tone="sky"] { --sx-edge-a: #1a6fa8; --sx-edge-b: #9fdcff; }
+.sx-frame::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; clip-path: var(--sx-poly);
+  background: linear-gradient(135deg, var(--sx-edge-b), var(--sx-edge-a) 38%, var(--sx-edge-a) 62%, var(--sx-edge-b));
+  opacity: 0.92;
+  -webkit-mask-image: conic-gradient(from 225deg at 50% 50%, #000 calc(var(--sx-draw) * 360deg), transparent 0);
+  mask-image: conic-gradient(from 225deg at 50% 50%, #000 calc(var(--sx-draw) * 360deg), transparent 0);
+  animation: sx-draw 1100ms var(--sx-ease) var(--sx-delay, 0ms) both;
+}
+.sx-frame::after {
+  content: ""; position: absolute; inset: var(--b); z-index: -1; clip-path: var(--sx-poly);
+  background: linear-gradient(180deg, rgba(34, 24, 62, 0.62), var(--sx-panel));
+}
+.sx-frame-body { position: relative; padding: clamp(0.85rem, 1.6vw, 1.25rem); min-width: 0; }
+.sx-frame:hover, .sx-frame:focus-within { filter: drop-shadow(0 0 10px var(--sx-glow)); }
+.sx-frame:hover::before, .sx-frame:focus-within::before { opacity: 1; filter: brightness(1.25); }
+
+/* Světelný přejezd po rámečku (jen transform a opacity). */
+.sx-frame-sweep { position: absolute; inset: 0; z-index: 0; overflow: hidden; clip-path: var(--sx-poly); pointer-events: none; }
+.sx-frame-sweep::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 229, 163, 0.22), transparent);
+  transform: translateX(-130%) skewX(-18deg); opacity: 0;
+}
+.sx-frame:hover .sx-frame-sweep::before { animation: sx-sweep 900ms var(--sx-ease) both; }
+
+@keyframes sx-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes sx-draw { from { --sx-draw: 0; } to { --sx-draw: 1; } }
+@keyframes sx-sweep { 0% { transform: translateX(-130%) skewX(-18deg); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateX(380%) skewX(-18deg); opacity: 0; } }
+
+/* Nadpis karty */
+.sx-title { margin: 0 0 0.6rem; display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-heading); font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem); line-height: 1.2; letter-spacing: var(--display-spacing, 0.03em); color: var(--sx-gold-hi); }
+.sx-title svg { flex: none; color: var(--sx-gold); }
+.sx-muted { color: var(--sx-text-2); }
+
+/* ---- Tlačítko: stupňovité hrany, vnější obrys zůstává obdélníkový pro viditelný focus ---- */
+.sx-btn {
+  --c: 5px;
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; min-width: 44px; padding: 0.55rem 1rem; border: 0; background: none; cursor: pointer;
+  font-family: var(--font-copy); font-size: 1rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; color: var(--sx-text);
+  transition: transform var(--sx-dur-fast) var(--sx-ease), filter var(--sx-dur-fast) var(--sx-ease);
+}
+.sx-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--sx-poly); background: linear-gradient(180deg, #2a2046, #1a1333); box-shadow: inset 0 0 0 2px var(--sx-edge-a); }
+.sx-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--sx-poly); border: 2px solid var(--sx-violet-deep); transition: border-color var(--sx-dur-fast); pointer-events: none; }
+.sx-btn:hover::after, .sx-btn:focus-visible::after { border-color: var(--sx-gold); }
+.sx-btn:hover { transform: translateY(-2px); filter: drop-shadow(0 0 8px var(--sx-glow)); }
+.sx-btn:active { transform: translateY(1px); }
+.sx-btn:focus-visible { outline: 3px solid var(--sx-gold-hi); outline-offset: 3px; }
+.sx-btn[aria-selected="true"], .sx-btn[aria-pressed="true"], .sx-btn[aria-current="page"] { color: #1a1030; }
+.sx-btn[aria-selected="true"]::before, .sx-btn[aria-pressed="true"]::before, .sx-btn[aria-current="page"]::before, .sx-btn[data-variant="primary"]::before { background: linear-gradient(180deg, var(--sx-gold-hi), var(--sx-gold)); box-shadow: inset 0 0 0 2px #b8862b; }
+.sx-btn[data-variant="primary"] { color: #1a1030; }
+.sx-btn[data-variant="ghost"]::before { background: rgba(21, 16, 38, 0.55); }
+.sx-btn:disabled, .sx-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; filter: none; }
+.sx-btn svg { flex: none; }
+
+.sx-chip { --c: 3px; position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.65rem; font-size: 1rem; font-weight: 700; color: var(--sx-gold-hi); }
+.sx-chip::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--sx-poly); background: rgba(109, 66, 196, 0.32); box-shadow: inset 0 0 0 1px var(--sx-violet); }
+
+/* ---- Ukazatel postupu (XP): transform místo šířky ---- */
+.sx-meter { --c: 4px; position: relative; height: 1.1rem; background: rgba(5, 3, 12, 0.75); clip-path: var(--sx-poly); box-shadow: inset 0 0 0 2px #3a2c66; overflow: hidden; }
+.sx-meter-fill { position: absolute; inset: 3px; transform-origin: left center; transform: scaleX(var(--v, 0)); background: linear-gradient(90deg, #b8862b, var(--sx-gold-hi)); transition: transform 900ms var(--sx-ease); }
+.sx-meter-fill::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(5, 3, 12, 0.35) 7px 9px); }
+
+/* ---- Kostra při načítání: stejné rozvržení jako výsledek ---- */
+.sx-skel { background: linear-gradient(100deg, rgba(34, 24, 62, 0.55) 30%, rgba(80, 60, 140, 0.4) 50%, rgba(34, 24, 62, 0.55) 70%); background-size: 220% 100%; animation: sx-skel 1.6s linear infinite; }
+@keyframes sx-skel { to { background-position: -220% 0; } }
+.sx-skel-card { min-height: 9rem; }
+.sx-skel-stage { min-height: min(78svh, 40rem); }
+
+/* Oznámení a chyby */
+.sx-notice { margin: 0; padding: 0.6rem 0.9rem; border-left: 4px solid var(--sx-gold); background: rgba(244, 199, 107, 0.1); color: var(--sx-text); font-size: 1rem; }
+.sx-notice[data-kind="error"] { border-color: #ff9a8a; background: rgba(255, 154, 138, 0.12); }
+
+/* ---- Kvalita: stupně nižší než „high“ ubírají dekoraci ---- */
+.sx[data-quality="low"] .sx-frame { animation-duration: 1ms; }
+.sx[data-quality="low"] .sx-frame::before { animation: none; -webkit-mask-image: none; mask-image: none; }
+.sx[data-quality="low"] .sx-frame-sweep { display: none; }
+
+/* ---- Pohyb: systémové i webové vypnutí ---- */
+@media (prefers-reduced-motion: reduce) {
+  .sx *, .sx *::before, .sx *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .sx .sx-deco, .sx .sx-deco::before, .sx .sx-deco::after, .sx .sx-skel { animation: none !important; }
+}
+html[data-motion="off"] .sx *, html[data-motion="off"] .sx *::before, html[data-motion="off"] .sx *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+html[data-motion="off"] .sx .sx-deco, html[data-motion="off"] .sx .sx-deco::before, html[data-motion="off"] .sx .sx-deco::after, html[data-motion="off"] .sx .sx-skel { animation: none !important; }
+
+@media (forced-colors: active) {
+  .sx-frame::before, .sx-btn::before, .sx-chip::before { background: Canvas; box-shadow: inset 0 0 0 2px CanvasText; }
+  .sx-frame::after { background: Canvas; }
+}
