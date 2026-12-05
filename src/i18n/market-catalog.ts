@@ -1,4 +1,15 @@
-import type { Locale } from "./config";
+import { tr8, type Locale } from "./config";
+
+export const bundleNoMatch = tr8(
+  "Žádné balíčky neodpovídají hledání.",
+  "No bundles match your search.",
+  "Keine Pakete passen zur Suche.",
+  "Нет наборов, подходящих под запрос.",
+  "Жоден набір не відповідає пошуку.",
+  "検索に一致するセットがありません。",
+  "Ningún paquete coincide con tu búsqueda.",
+  "Aucun lot ne correspond à ta recherche.",
+);
 
 // Texty katalogu trhu hráčů (filtry, štítky, balíčky). Ostatní texty jsou v player-market.ts.
 export type MarketCatalogText = {

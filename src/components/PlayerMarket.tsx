@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Preview } from "@/components/ShopView";
 import { SHOP_BUNDLES, SHOP_ITEMS, bundlePrice, getShopItem, type ShopBundle, type ShopItem } from "@/lib/shop";
 import { getPlayerMarketText } from "@/i18n/player-market";
-import { getMarketCatalogText } from "@/i18n/market-catalog";
+import { bundleNoMatch, getMarketCatalogText } from "@/i18n/market-catalog";
+import { siteSearch } from "@/i18n/site-search";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { CATALOG_WORLDS, averagePrice, itemWorld, priceHistogram, type CatalogWorld } from "@/lib/market-catalog";
 import { MARKET_FEE, MARKET_KINDS, MAX_LISTINGS, MIN_PRICE, maxPrice, sellerGets, tradable, type MarketOffer } from "@/lib/player-market";
@@ -77,6 +78,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [onlyFav, setOnlyFav] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
   const draftRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
@@ -248,6 +250,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
           <span className="sr-only">{c.search}</span>
           <Icon d={ICON.search} className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
           <input
+            ref={searchRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -455,9 +458,22 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
             {cat === "bundles" ? (
               <>
                 <p className="text-sm text-[var(--muted)]">{c.bundlesHint}</p>
-                {bundlesShown.length === 0 ? (
-                  empty(c.noResults)
-                ) : (
+                <div className={bundlesShown.length ? "sr-only" : "flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-[var(--edge)] px-4 py-6 text-center text-sm text-[var(--muted)]"}>
+                  <p role="status">{bundlesShown.length ? "" : q ? bundleNoMatch[locale] : c.noResults}</p>
+                  {!bundlesShown.length && q && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        searchRef.current?.focus();
+                      }}
+                      className={`${pillBtn} min-h-11`}
+                    >
+                      {siteSearch.clear[locale]}
+                    </button>
+                  )}
+                </div>
+                {bundlesShown.length > 0 && (
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     {bundlesShown.map((b) => {
                       const { price: p, full, missing } = bundlePrice(b, ownedIds);
