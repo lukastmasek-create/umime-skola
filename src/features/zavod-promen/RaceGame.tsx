@@ -647,10 +647,12 @@ function Results({
         onSettings();
       }}
     >
-      <div className="zp-result-card">
-        <p className="zp-kicker">{T.finishTitle}</p>
-        <h2 ref={titleRef} id="zp-result-title" tabIndex={-1} className={`zp-result-place ${medal}`}>{T.resultPlace(result.place)}</h2>
-        <dl className="zp-result-stats">
+      <div className="zp-result-card game-result">
+        <header className="game-result-hero" data-arena={result.place === 1 ? "race" : undefined}>
+          <p className="zp-kicker">{T.finishTitle}</p>
+          <h2 ref={titleRef} id="zp-result-title" tabIndex={-1} className={`zp-result-place ${medal}`}>{T.resultPlace(result.place)}</h2>
+        </header>
+        <dl className="game-result-stats">
           <div>
             <dt>{T.resultTime}</dt>
             <dd>{formatTime(result.time)}</dd>
@@ -669,40 +671,44 @@ function Results({
           </div>
         </dl>
 
-        <h3 className="zp-legend">{T.standings}</h3>
-        <ol className="zp-standings">
-          {result.standings.map((s) => (
-            <li key={s.id} className={s.player ? "is-player" : ""}>
-              <Avatar id={s.avatar} size={32} />
-              <span>{s.name}</span>
-              <span className="zp-standing-time">{s.finished ? formatTime(s.time) : `~${formatTime(s.time)}`}</span>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="zp-legend">{T.resultReview}</h3>
-        {missed.length === 0 ? (
-          <p className="zp-perfect">{T.resultPerfect}</p>
-        ) : (
-          <ul className="zp-review">
-            {missed.map((a) => (
-              <li key={a.gate}>
-                <p className="zp-review-q">{a.question.prompt}</p>
-                <p>
-                  <span className="zp-review-wrong">{a.question.options[a.chosen]}</span>
-                  <span aria-hidden> → </span>
-                  <span className="zp-review-right">{a.question.options[a.question.correct]}</span>
-                </p>
-                <p className="zp-review-explain">{a.question.explain}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="zp-result-actions">
-          <button type="button" className="zp-start" onClick={onAgain}>{T.again}</button>
+        <div className="game-result-actions">
+          <button type="button" className="zp-start game-result-primary" onClick={onAgain}>{T.again}</button>
           <button type="button" className="zp-btn" onClick={onSettings}>{T.settings}</button>
         </div>
+
+        <section>
+          <h3 className="zp-legend">{T.standings}</h3>
+          <ol className="zp-standings">
+            {result.standings.map((s) => (
+              <li key={s.id} className={s.player ? "is-player" : ""}>
+                <Avatar id={s.avatar} size={32} />
+                <span>{s.name}</span>
+                <span className="zp-standing-time">{s.finished ? formatTime(s.time) : `~${formatTime(s.time)}`}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h3 className="zp-legend">{T.resultReview}</h3>
+          {missed.length === 0 ? (
+            <p className="zp-perfect">{T.resultPerfect}</p>
+          ) : (
+            <ul className="zp-review">
+              {missed.map((a) => (
+                <li key={a.gate}>
+                  <p className="zp-review-q">{a.question.prompt}</p>
+                  <p>
+                    <span className="zp-review-wrong">{a.question.options[a.chosen]}</span>
+                    <span aria-hidden> → </span>
+                    <span className="zp-review-right">{a.question.options[a.question.correct]}</span>
+                  </p>
+                  <p className="zp-review-explain">{a.question.explain}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
     </dialog>
   );

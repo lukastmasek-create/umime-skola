@@ -1,6 +1,7 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
+import { Icon } from "@/components/Icon";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
@@ -139,27 +140,21 @@ function ResultStars({ stars }: { stars: number }) {
 
 function DifficultyPicker({ t, value, onChange }: { t: GameText; value: Difficulty; onChange: (d: Difficulty) => void }) {
   const labels: Record<Difficulty, string> = { easy: t.easy, normal: t.normal, hard: t.hard };
+  const group = useId();
+  const hint = useId();
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-sm font-semibold">{t.difficulty}</p>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.difficulty}>
+    <fieldset className="arena-panel arcade-difficulty" aria-describedby={hint}>
+      <legend>{t.difficulty}</legend>
+      <div className="arcade-difficulty-options">
         {(Object.keys(labels) as Difficulty[]).map((d) => (
-          <button
-            key={d}
-            type="button"
-            role="radio"
-            aria-checked={value === d}
-            onClick={() => onChange(d)}
-            className={`btn-bouncy rounded-full border-2 px-4 py-2 text-sm font-semibold ${
-              value === d ? "border-[var(--brand-500)] bg-[var(--brand-50)]" : "border-[var(--border-soft)] bg-[var(--surface)]"
-            }`}
-          >
-            {labels[d]}
-          </button>
+          <label key={d} data-difficulty={d}>
+            <input type="radio" name={group} value={d} checked={value === d} onChange={() => onChange(d)} />
+            <span>{labels[d]}</span>
+          </label>
         ))}
       </div>
-      <p className="text-xs text-[var(--muted)]">{t.difficultyHint[value]}</p>
-    </div>
+      <p id={hint} className="mt-2 text-sm text-[var(--muted)]">{t.difficultyHint[value]}</p>
+    </fieldset>
   );
 }
 
@@ -179,37 +174,46 @@ function UpgradeShop({
     life: t.upgradeLife,
     slow: t.upgradeSlow,
   };
+  const heading = useId();
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-sm font-semibold">
-        🛠️ {t.upgrades} · {t.courseCoins}: <span className="text-[#ffc933]">{coins}</span>
-      </p>
-      <div className="grid gap-2 sm:grid-cols-3">
+    <section className="arena-panel arcade-upgrade-shop" aria-labelledby={heading}>
+      <header className="arcade-upgrade-header">
+        <h2 id={heading}>{t.upgrades}</h2>
+        <p className="arcade-upgrade-balance">
+          <Icon name="hero-mince" size={28} />
+          {t.courseCoins} <strong>{coins}</strong>
+        </p>
+      </header>
+      <ul className="arcade-upgrade-list" role="list">
         {(Object.keys(names) as UpgradeKey[]).map((key) => {
           const level = upgrades[key];
           const maxed = level >= MAX_UPGRADE_LEVEL;
           const cost = COSTS[key][level];
           const canBuy = !maxed && coins >= cost;
           return (
-            <div key={key} className="rounded-xl border border-[var(--border-soft)] bg-[var(--surface-muted)] p-3 text-sm">
-              <p className="font-semibold">
-                {UPGRADE_ICONS[key]} {names[key]}
-              </p>
-              <p className="mb-2 text-xs text-[var(--muted)]">
-                {t.level} {level}/{MAX_UPGRADE_LEVEL}
-              </p>
+            <li key={key} className="arcade-upgrade" data-upgrade={key}>
+              <h3>
+                <span aria-hidden="true">{UPGRADE_ICONS[key]}</span> {names[key]}
+              </h3>
+              <div className="arcade-upgrade-rank">
+                <span>{t.level} {level}/{MAX_UPGRADE_LEVEL}</span>
+                <span className="arcade-upgrade-pips" aria-hidden="true">
+                  {Array.from({ length: MAX_UPGRADE_LEVEL }, (_, i) => <span key={i} data-filled={i < level || undefined} />)}
+                </span>
+              </div>
               <button
+                type="button"
                 onClick={() => onBuy(key)}
                 disabled={!canBuy}
-                className="btn-bouncy w-full rounded-full bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-bouncy arcade-upgrade-buy"
               >
                 {maxed ? t.maxed : `${t.buy} · ${cost}`}
               </button>
-            </div>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
 
@@ -1198,7 +1202,7 @@ export function SpaceQuizGame({
       {!isGalaxy && explanation}
 
       {phase === "result" && (
-        <div className="flex flex-col gap-5">
+        <div className="game-result">
           <header className="game-result-hero flex flex-col items-start gap-3" data-arena={completed ? undefined : "streak"}>
             <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
               {completed ? t.runComplete : `${t.gameOver} 💥`}
@@ -1209,7 +1213,6 @@ export function SpaceQuizGame({
             {asked > 0 && (
               <p className="text-sm font-semibold">
                 {t.summary.replace("{a}", String(Math.max(0, asked - mistakes.length))).replace("{b}", String(asked))}
-                {mistakes.length === 0 && ` · ${t.noMistakes}`}
               </p>
             )}
           </header>
@@ -1225,20 +1228,22 @@ export function SpaceQuizGame({
               </GameResultStat>
             )}
           </dl>
-          <div className="game-result-actions">
-            <button type="button" onClick={() => startRun()} className="arena-btn">
-              {t.again}
-            </button>
-            {mistakes.length > 0 && (
-              <button type="button" onClick={() => startRun(mistakes)} className="arena-btn arena-btn-ghost">
-                🔁 {t.practiceMistakes} ({mistakes.length})
+          <div className="game-result-next">
+            <div className="game-result-actions">
+              <button type="button" onClick={() => startRun()} className="arena-btn">
+                {t.again}
               </button>
-            )}
-            <Link href={backHref} className="btn-bouncy font-semibold">
-              {t.backToCourse}
-            </Link>
+              {mistakes.length > 0 && (
+                <button type="button" onClick={() => startRun(mistakes)} className="arena-btn arena-btn-ghost">
+                  🔁 {t.practiceMistakes} ({mistakes.length})
+                </button>
+              )}
+              <Link href={backHref} className="btn-bouncy font-semibold">
+                {t.backToCourse}
+              </Link>
+            </div>
+            <CompletionJourney locale={locale} xp={xpGained} levelComplete={completed && mistakes.length === 0} />
           </div>
-          <CompletionJourney locale={locale} xp={xpGained} levelComplete={completed && mistakes.length === 0} />
           <DailyRecap locale={locale} refreshKey={xpGained} />
           {mistakes.length > 0 && (
             <details className="game-result-review text-sm">
@@ -1256,7 +1261,6 @@ export function SpaceQuizGame({
           )}
           <DifficultyPicker t={t} value={difficulty} onChange={setDifficulty} />
           <UpgradeShop t={t} coins={coins} upgrades={upgrades} onBuy={buy} />
-          <p className="text-xs text-[var(--faint)]">🏆 {t.completionBonus}</p>
         </div>
       )}
     </div>

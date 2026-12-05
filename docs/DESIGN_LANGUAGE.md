@@ -240,7 +240,7 @@ The shared game frame uses the homepage and dashboard's solid navy and cream pal
 
 Course and custom-set games group the goal and controls before Start. Arcade controls are also visible from pause. Arcade targets and runner gates use letter markers that match the full, wrapping answers beside the playfield. Race gates use their lane letter alone when the text cannot fit at a readable size. Escape room controls sit above the scene. The daily quiz, live rooms and persistent games highlight their setup and contextual instructions where the player needs them. Use the selected heading font for titles and Onest for prompts, instructions and controls. Keep the fullscreen toolbar in flow and let translated copy wrap.
 
-Game endings use a result header, labelled score and reward tiles, and prominent replay or return actions. Keep the existing stars, records, rewards and scoreboards. Put lengthy answer reviews in expandable panels. Live answer tiles retain their colors and shapes with readable text in every state.
+Game endings group the result header, labelled score tiles and replay or return actions in a centered navy layout. On arcade results, the reward tile sits alongside the actions when there is room. It shows earned XP and recognizes perfect rounds. Difficulty uses native radio choices and the upgrade cards show the course point balance, price and three upgrade ranks. Keep the existing stars, records, rewards and scoreboards. Put lengthy answer reviews in expandable panels. Live answer tiles retain their colors and shapes with readable text in every state.
 
 ### Subject backdrops (2026-12-02)
 

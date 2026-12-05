@@ -122,6 +122,37 @@ test("Galaxy Defence gives time to read and keeps the arena still through pause"
   }
 });
 
+test("the arcade finish keeps replay, difficulty and purchases usable on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.addInitScript((slug) => {
+    localStorage.setItem(`game:${slug}`, JSON.stringify({ coins: 71 }));
+  }, course.slug);
+  await page.goto(`/cs/kurzy/zakladni/${course.slug}/kurz/3/hra/space-invaders`);
+  const game = page.locator(".fs-game");
+  await game.getByRole("button", { name: /Spustit hru/ }).click();
+  await page.keyboard.press("p");
+  await game.getByRole("button", { name: "Ukončit kolo" }).click();
+
+  const result = game.locator(".game-result");
+  await expect(result).toBeVisible();
+  await expect(result.locator(".completion-journey")).toHaveCount(0);
+  const difficulty = result.getByRole("radio", { name: /Snadná/ });
+  await expect(difficulty).toBeChecked();
+  await difficulty.press("ArrowRight");
+  await expect(result.getByRole("radio", { name: /Střední/ })).toBeChecked();
+
+  const fire = result.locator('[data-upgrade="fire"]');
+  await expect(result.getByRole("button", { name: "Koupit · 80" })).toBeDisabled();
+  await fire.getByRole("button", { name: "Koupit · 50" }).click();
+  await expect(fire.locator("[data-filled]")).toHaveCount(1);
+  await expect(result.locator(".arcade-upgrade-balance")).toContainText("21");
+  expect(await result.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+  await result.getByRole("button", { name: "Hrát znovu" }).click();
+  await expect(result).toBeHidden();
+  await expect(game).toHaveAttribute("data-phase", "playing");
+});
+
 test.describe("touch arcade controls", () => {
   test.use({ viewport: { width: 390, height: 640 }, hasTouch: true, isMobile: true });
 

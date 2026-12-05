@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent }
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CarFront, Crosshair, Footprints, Pause, Plane, Play as PlayIcon, Sailboat, Target } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
+import { GameResultStat } from "@/components/arena/GameResultStat";
 import { DEFAULT_AVATAR } from "@/lib/avatars";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useAccount } from "@/lib/use-account";
@@ -492,12 +493,17 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
 
             {summary && run && (
               <div className={styles.overlay}>
-                <div className={styles.dialog}>
-                  <h2 tabIndex={-1} ref={overlayTitle}>Dohráno!</h2>
-                  <p><strong>{correct} / {ROUNDS} správných odpovědí</strong> · {score} bodů</p>
-                  {!isArchery && <p>Zásahy od chybných terčů: {hits}</p>}
-                  <div className={styles.actions}>
-                    <button type="button" className={styles.primary} onClick={start}>Hrát znovu</button>
+                <div className={`${styles.dialog} game-result`}>
+                  <header className="game-result-hero">
+                    <h2 tabIndex={-1} ref={overlayTitle}>Dohráno!</h2>
+                  </header>
+                  <dl className="game-result-stats">
+                    <GameResultStat label="Správné odpovědi">{correct} / {ROUNDS}</GameResultStat>
+                    <GameResultStat label="Body">{score}</GameResultStat>
+                    {!isArchery && <GameResultStat label="Zásahy od chybných terčů">{hits}</GameResultStat>}
+                  </dl>
+                  <div className="game-result-actions">
+                    <button type="button" className={`${styles.primary} game-result-primary`} onClick={start}>Hrát znovu</button>
                     <button type="button" className={styles.secondary} onClick={reset}>Změnit téma</button>
                     <Link className={styles.secondary} href={`/cs/${alternate.path}`}>{alternate.title}</Link>
                   </div>

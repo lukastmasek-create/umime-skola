@@ -419,7 +419,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   if (phase === "won" || phase === "lost") {
     const won = phase === "won";
     return (
-      <div className="escape-voxel-game flex flex-col gap-5">
+      <div className="escape-voxel-game game-result">
         <header className="escape-voxel-panel game-result-hero flex flex-col items-start gap-3" data-arena={won ? "race" : "streak"}>
           {stepper}
           <h2 ref={won ? completionHeading : undefined} tabIndex={won ? -1 : undefined} className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>

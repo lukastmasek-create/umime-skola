@@ -155,7 +155,7 @@ export function PlayerView({
   if (view.status === "ENDED") {
     const top = view.leaderboard[0];
     return (
-      <div className="mx-auto flex max-w-xl flex-col gap-4">
+      <div className="game-result">
         <header className="game-result-hero flex flex-col items-center gap-3 text-center">
           <h1 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {t.end.title}

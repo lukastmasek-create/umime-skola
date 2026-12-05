@@ -806,48 +806,17 @@
 
 .zp-result-card {
   padding: clamp(.85rem, 3vw, 1.3rem);
-  background: var(--zp-panel);
-  border: 3px solid var(--zp-edge);
+  background: var(--background);
+  border: 2px solid var(--border-soft);
   border-radius: 14px;
   text-align: left;
-}
-
-.zp-result-place {
-  margin: 0 0 0.8rem;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(2rem, 6vw, 2.8rem);
-  line-height: 1.1;
 }
 
 .zp-result-place.is-gold { color: var(--zp-yellow); }
 .zp-result-place.is-silver { color: #d9e2ee; }
 .zp-result-place.is-bronze { color: #e8a36a; }
 
-.zp-result-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0 0 1rem;
-}
-
-.zp-result-stats div {
-  padding: 0.5rem;
-  background: var(--zp-panel-2);
-  border-radius: 10px;
-}
-
-.zp-result-stats dt {
-  color: var(--zp-muted);
-  font-size: 1rem;
-  line-height: 1.25;
-}
-
-.zp-result-stats dd {
-  margin: 0.2rem 0 0;
-  font-family: var(--font-arcade), var(--font-body), monospace;
-  font-size: 1.6rem;
-  color: var(--zp-cream);
-}
+.zp-result-card .game-result-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .zp-standings {
   display: grid;
@@ -929,12 +898,6 @@
   font-weight: 700;
 }
 
-.zp-result-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-}
-
 .zp-root .sr-only {
   position: absolute;
   width: 1px;
@@ -1007,9 +970,6 @@
   }
   .zp-warning {
     bottom: 5rem;
-  }
-  .zp-result-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .zp-tempo {
     grid-template-columns: minmax(0, 1fr);

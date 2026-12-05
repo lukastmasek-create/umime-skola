@@ -42,7 +42,6 @@ export type GameText = {
   gameOver: string;
   runComplete: string;
   earned: string;
-  completionBonus: string;
   backToCourse: string;
   games: string;
   soon: string;
@@ -66,7 +65,6 @@ export type GameText = {
   hintUsed: string;
   reviewTitle: string;
   practiceMistakes: string;
-  noMistakes: string;
   summary: string;
   repeatLater: string;
   damage: string;
@@ -105,7 +103,6 @@ const cs: GameText = {
   gameOver: "Konec hry",
   runComplete: "Level dokončen! 🏆",
   earned: "Získáno bodů",
-  completionBonus: "Za dokončení celého kurzu dostaneš globální body (brzy).",
   backToCourse: "← Zpět na kurz",
   games: "Vyber si hru",
   soon: "Brzy",
@@ -129,7 +126,6 @@ const cs: GameText = {
   hintUsed: "Za bod s nápovědou dostaneš jen půlku.",
   reviewTitle: "Co si zopakovat",
   practiceMistakes: "Procvičit chyby",
-  noMistakes: "Bez jediné chyby! 🌟",
   summary: "Správně {a} z {b} otázek",
   repeatLater: "Tuhle otázku dostaneš ještě jednou na konci.",
   damage: "Zásah! −1 život",
@@ -199,7 +195,6 @@ const en: GameText = {
   gameOver: "Game over",
   runComplete: "Level complete! 🏆",
   earned: "Points earned",
-  completionBonus: "Finishing the whole course earns you global points (coming soon).",
   backToCourse: "← Back to course",
   games: "Pick a game",
   soon: "Soon",
@@ -223,7 +218,6 @@ const en: GameText = {
   hintUsed: "A point earned with a hint is worth half.",
   reviewTitle: "Worth reviewing",
   practiceMistakes: "Practice mistakes",
-  noMistakes: "Not a single mistake! 🌟",
   summary: "{a} of {b} questions correct",
   repeatLater: "You will get this question once more at the end.",
   damage: "Hit! −1 life",
@@ -293,7 +287,6 @@ const de: GameText = {
   gameOver: "Spiel vorbei",
   runComplete: "Level geschafft! 🏆",
   earned: "Verdiente Punkte",
-  completionBonus: "Für den Abschluss des ganzen Kurses gibt es globale Punkte (bald).",
   backToCourse: "← Zurück zum Kurs",
   games: "Spiel wählen",
   soon: "Bald",
@@ -317,7 +310,6 @@ const de: GameText = {
   hintUsed: "Ein Punkt mit Tipp zählt nur halb.",
   reviewTitle: "Zum Wiederholen",
   practiceMistakes: "Fehler üben",
-  noMistakes: "Kein einziger Fehler! 🌟",
   summary: "{a} von {b} Fragen richtig",
   repeatLater: "Diese Frage kommt am Ende noch einmal.",
   damage: "Treffer! −1 Leben",
@@ -387,7 +379,6 @@ const ru: GameText = {
   gameOver: "Игра окончена",
   runComplete: "Уровень пройден! 🏆",
   earned: "Получено баллов",
-  completionBonus: "За прохождение всего курса ты получишь глобальные баллы (скоро).",
   backToCourse: "← Назад к курсу",
   games: "Выбери игру",
   soon: "Скоро",
@@ -411,7 +402,6 @@ const ru: GameText = {
   hintUsed: "Очко с подсказкой стоит вдвое меньше.",
   reviewTitle: "Стоит повторить",
   practiceMistakes: "Потренировать ошибки",
-  noMistakes: "Ни одной ошибки! 🌟",
   summary: "Верно {a} из {b} вопросов",
   repeatLater: "Этот вопрос ещё раз встретится в конце.",
   damage: "Попадание! −1 жизнь",
@@ -481,7 +471,6 @@ const uk: GameText = {
   gameOver: "Гру закінчено",
   runComplete: "Рівень пройдено! 🏆",
   earned: "Зароблено балів",
-  completionBonus: "Проходження всього курсу дає глобальні бали (незабаром).",
   backToCourse: "← Назад до курсу",
   games: "Обери гру",
   soon: "Незабаром",
@@ -505,7 +494,6 @@ const uk: GameText = {
   hintUsed: "Бал, отриманий із підказкою, важить удвічі менше.",
   reviewTitle: "Варто повторити",
   practiceMistakes: "Потренувати помилки",
-  noMistakes: "Жодної помилки! 🌟",
   summary: "Правильних відповідей: {a} із {b}",
   repeatLater: "Наприкінці це запитання з'явиться ще раз.",
   damage: "Влучання! −1 життя",
@@ -575,7 +563,6 @@ const ja: GameText = {
   gameOver: "ゲームオーバー",
   runComplete: "レベルクリア！ 🏆",
   earned: "獲得ポイント",
-  completionBonus: "コース全体をクリアすると、グローバルポイントがもらえます（近日公開）。",
   backToCourse: "← コースに戻る",
   games: "ゲームを選ぶ",
   soon: "近日公開",
@@ -599,7 +586,6 @@ const ja: GameText = {
   hintUsed: "ヒントを使って獲得したポイントは半分になります。",
   reviewTitle: "復習しましょう",
   practiceMistakes: "間違えた問題を練習",
-  noMistakes: "間違いはゼロです！ 🌟",
   summary: "{b} 問中 {a} 問正解",
   repeatLater: "最後にもう一度この問題が出ます。",
   damage: "命中！ −1 ライフ",
@@ -669,7 +655,6 @@ const es: GameText = {
   gameOver: "Fin del juego",
   runComplete: "¡Nivel completado! 🏆",
   earned: "Puntos ganados",
-  completionBonus: "Terminar todo el curso te da puntos globales (próximamente).",
   backToCourse: "← Volver al curso",
   games: "Elige un juego",
   soon: "Pronto",
@@ -693,7 +678,6 @@ const es: GameText = {
   hintUsed: "Un punto ganado con pista vale la mitad.",
   reviewTitle: "Vale la pena repasar",
   practiceMistakes: "Practicar errores",
-  noMistakes: "¡Ni un solo error! 🌟",
   summary: "{a} de {b} preguntas correctas",
   repeatLater: "Al final te saldrá esta pregunta una vez más.",
   damage: "¡Impacto! −1 vida",
@@ -763,7 +747,6 @@ const fr: GameText = {
   gameOver: "Partie terminée",
   runComplete: "Niveau terminé ! 🏆",
   earned: "Points gagnés",
-  completionBonus: "Terminer tout le cours te rapporte des points globaux (bientôt).",
   backToCourse: "← Retour au cours",
   games: "Choisis un jeu",
   soon: "Bientôt",
@@ -787,7 +770,6 @@ const fr: GameText = {
   hintUsed: "Un point gagné avec un indice vaut la moitié.",
   reviewTitle: "À revoir",
   practiceMistakes: "Revoir les erreurs",
-  noMistakes: "Pas une seule erreur ! 🌟",
   summary: "{a} questions sur {b} réussies",
   repeatLater: "Tu reverras cette question une fois de plus à la fin.",
   damage: "Touché ! −1 vie",

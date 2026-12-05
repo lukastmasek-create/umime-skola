@@ -2151,26 +2151,28 @@ export function RunnerGame({
 
           {(phase === "won" || phase === "lost") && (
             <div className="absolute inset-0 z-20 flex touch-pan-y select-text flex-col justify-center-safe gap-4 overflow-y-auto bg-[var(--background)] p-3 sm:p-6">
-              <header className="game-result-hero" data-arena={phase === "lost" ? "streak" : "race"}>
-                <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-                  {phase === "won" ? t.won : t.lost}
-                </h2>
-                <div role="img" aria-label={`${stars}/3 ★`} className="mt-3 text-3xl leading-none">
-                  {"⭐".repeat(stars)}
-                  <span className="opacity-30">{"⭐".repeat(3 - stars)}</span>
+              <div className="game-result shrink-0">
+                <header className="game-result-hero" data-arena={phase === "lost" ? "streak" : "race"}>
+                  <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+                    {phase === "won" ? t.won : t.lost}
+                  </h2>
+                  <div role="img" aria-label={`${stars}/3 ★`} className="mt-3 text-3xl leading-none">
+                    {"⭐".repeat(stars)}
+                    <span className="opacity-30">{"⭐".repeat(3 - stars)}</span>
+                  </div>
+                </header>
+                <dl className="game-result-stats">
+                  <GameResultStat label={t.correctN}>{right}/{results.length}</GameResultStat>
+                  <GameResultStat label={t.crewEnd}>{crew}</GameResultStat>
+                </dl>
+                <div className="game-result-actions">
+                  <button type="button" onClick={restart} className="arena-btn">
+                    {t.again}
+                  </button>
+                  <Link href={backHref} className="arena-btn arena-btn-ghost">
+                    {t.back}
+                  </Link>
                 </div>
-              </header>
-              <dl className="game-result-stats">
-                <GameResultStat label={t.correctN}>{right}/{results.length}</GameResultStat>
-                <GameResultStat label={t.crewEnd}>{crew}</GameResultStat>
-              </dl>
-              <div className="game-result-actions">
-                <button type="button" onClick={restart} className="arena-btn">
-                  {t.again}
-                </button>
-                <Link href={backHref} className="arena-btn arena-btn-ghost">
-                  {t.back}
-                </Link>
               </div>
             </div>
           )}

@@ -314,7 +314,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   );
 
   const finishedView = (r: Result, showGain: boolean) => (
-    <div className="flex flex-col gap-4">
+    <div className="game-result">
       <header className="game-result-hero flex flex-col items-start gap-3">
         <h2 ref={stepHeading} tabIndex={-1} className="scroll-mt-24 rounded-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))]" style={heading}>
           {t.score.replace("{n}", String(r.score))}

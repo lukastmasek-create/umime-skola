@@ -172,7 +172,7 @@ export function HostView({
   if (view.status === "ENDED") {
     const top = view.leaderboard.slice(0, 3);
     return (
-      <div className="flex flex-col gap-6">
+      <div className="game-result">
         {header}
         <header className="game-result-hero flex flex-col items-center gap-3 text-center">
           <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
