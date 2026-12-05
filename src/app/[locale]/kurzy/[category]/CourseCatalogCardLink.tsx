@@ -9,8 +9,8 @@ import { prefersReducedMotion } from "@/lib/motion";
 function resetOpening(card: HTMLAnchorElement) {
   delete card.dataset.opening;
   card.style.removeProperty("--open-start-width");
-  card.style.removeProperty("--open-end-width");
-  card.style.removeProperty("--open-slide");
+  card.style.removeProperty("--open-peak-width");
+  card.style.removeProperty("--open-travel");
 }
 
 export function CourseCatalogCardLink({ href, children }: { href: string; children: ReactNode }) {
@@ -24,7 +24,7 @@ export function CourseCatalogCardLink({ href, children }: { href: string; childr
   const openCourse: NonNullable<LinkProps["onNavigate"]> = async (event) => {
     const card = link.current;
     const action = card?.querySelector<HTMLElement>(".course-paper-open");
-    if (!card || !action || typeof action.getAnimations !== "function" || prefersReducedMotion()) return;
+    if (!card || !action || typeof card.getAnimations !== "function" || prefersReducedMotion()) return;
     const openingCard = card.closest(".course-catalog")?.querySelector<HTMLAnchorElement>(".course-paper[data-opening]");
     if (openingCard?.dataset.opening === "animating") {
       event.preventDefault();
@@ -35,15 +35,16 @@ export function CourseCatalogCardLink({ href, children }: { href: string; childr
     clearOpening.current?.();
 
     const width = action.offsetWidth;
-    const room = Math.max(0, card.clientWidth - 2 * action.offsetLeft - width);
-    const slide = Math.min(10, room / 4);
+    const travel = Math.max(0, card.clientWidth - 2 * action.offsetLeft - width);
     card.style.setProperty("--open-start-width", `${width}px`);
-    card.style.setProperty("--open-end-width", `${width + room - slide}px`);
-    card.style.setProperty("--open-slide", `${slide}px`);
+    card.style.setProperty("--open-peak-width", `${width + travel}px`);
+    card.style.setProperty("--open-travel", `${travel}px`);
     card.dataset.opening = "animating";
 
-    const animation = action.getAnimations().find((item) => "animationName" in item && item.animationName === "course-open-slide");
-    if (!animation) {
+    const animations = card.getAnimations({ subtree: true }).filter((item) =>
+      "animationName" in item && (item.animationName === "course-open-slide" || item.animationName === "course-open-sweep"),
+    );
+    if (!animations.length) {
       resetOpening(card);
       return;
     }
@@ -59,7 +60,7 @@ export function CourseCatalogCardLink({ href, children }: { href: string; childr
     window.addEventListener("pageshow", clearOpening.current, { signal: restore.signal });
 
     router.prefetch(href);
-    await animation.finished.catch(() => {});
+    await Promise.allSettled(animations.map((animation) => animation.finished));
     if (!restore.signal.aborted && card.isConnected && card.dataset.opening === "animating") {
       // Navigation can keep this catalog visible while the destination is still loading.
       card.dataset.opening = "settled";
