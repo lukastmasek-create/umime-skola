@@ -1,3 +1,22 @@
+/* The painted Teacher FAQ card should respond all the way to its padded edges. */
+.disclosure:global(.faq-item) {
+  padding: 0;
+}
+
+.disclosure:global(.faq-item) > summary {
+  min-block-size: 44px;
+  padding: 18px 20px;
+}
+
+.disclosure:global(.faq-item) > summary:focus-visible {
+  outline-offset: -6px;
+}
+
+.disclosure:global(.faq-item) > p {
+  margin-block-start: 0;
+  padding: 0 20px 18px;
+}
+
 /* Keep the expanded marker and color feedback; suppress only the movement. */
 @media (prefers-reduced-motion: reduce) {
   .disclosure,
