@@ -117,15 +117,19 @@
 }
 .course-paper-open {
   --open-bevel: inset 0 1px var(--catalog-accent-glint), inset 0 -2px color-mix(in srgb, var(--catalog-accent-edge) 44%, transparent);
+  --open-marker-size: 1.55rem;
+  --open-marker-inset: .35rem;
+  --open-marker-space: calc(var(--open-marker-size) + 2 * var(--open-marker-inset));
   position: relative;
   display: flex;
   align-self: flex-start;
   align-items: center;
-  gap: .5rem;
   margin-top: auto;
+  box-sizing: border-box;
   max-width: 100%;
   min-height: 2.5rem;
   padding: .35rem .75rem;
+  padding-inline-start: var(--open-marker-space);
   border: 1px solid var(--catalog-accent-edge);
   border-radius: 7px;
   background: linear-gradient(var(--catalog-accent-top), var(--catalog-accent));
@@ -135,7 +139,21 @@
   font-weight: 750;
   line-height: 1.25;
 }
-.course-paper-open > span { flex: none; }
+.course-paper-open-label { min-inline-size: 0; overflow-wrap: anywhere; }
+.course-paper-open-arrow {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-start: var(--open-marker-inset);
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  inline-size: var(--open-marker-size);
+  block-size: var(--open-marker-size);
+  border-radius: 50%;
+  background: var(--catalog-accent-glint);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--catalog-accent-edge) 50%, transparent);
+}
 .course-catalog #vyber-kurzu .course-paper:is(:hover, :focus-visible) { border-color: var(--catalog-accent); }
 .course-paper:focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
 .course-paper:is(:hover, :focus-visible) .course-paper-open {
@@ -215,10 +233,26 @@
   :root:not([data-motion="off"]) .course-paper-icon { transition: transform var(--dur-base) var(--ease-spring); }
   :root:not([data-motion="off"]) .course-paper:is(:focus-visible, [data-tilting]:hover) .course-paper-icon { transform: translateY(-4px) scale(1.1) rotate(-5deg); }
 
-  :root:not([data-motion="off"]) .course-paper-open > span {
-    transition: translate 160ms var(--motion-ease, ease-out);
+  :root:not([data-motion="off"]) .course-paper-open {
+    transition: padding-inline-start var(--dur-base) var(--ease-out), padding-inline-end var(--dur-base) var(--ease-out);
   }
-  :root:not([data-motion="off"]) .course-paper:focus-visible .course-paper-open > span { translate: 2px 0; }
+  :root:not([data-motion="off"]) .course-paper-open-arrow {
+    transition: inset-inline-start var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-open {
+    padding-inline-start: .75rem;
+    padding-inline-end: var(--open-marker-space);
+    background: linear-gradient(105deg, var(--catalog-accent-glint), var(--catalog-accent));
+  }
+  :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-open-arrow {
+    inset-inline-start: calc(100% - var(--open-marker-size) - var(--open-marker-inset));
+  }
+  :root:not([data-motion="off"]) .course-paper[data-opening] .course-paper-light::before {
+    background: radial-gradient(ellipse 105% 110% at left, color-mix(in srgb, var(--catalog-accent) 28%, transparent) 65%, transparent);
+    transform-origin: left center;
+    animation: course-open-sweep var(--dur-base) var(--ease-out) both;
+  }
+  :root:not([data-motion="off"]) .course-paper:not([data-opening]):focus-visible .course-paper-open-arrow { transform: translateX(2px); }
   @media (hover: hover) and (pointer: fine) {
     :root:not([data-motion="off"]) :is(.course-paper, .course-paper-open) { transform-style: preserve-3d; }
     :root:not([data-motion="off"]) .course-paper-open {
@@ -245,6 +279,12 @@
       background: color-mix(in srgb, var(--catalog-accent-edge) 72%, var(--catalog-accent));
     }
 
-    :root:not([data-motion="off"]) .course-paper:hover .course-paper-open > span { translate: 2px 0; }
+    :root:not([data-motion="off"]) .course-paper:not([data-opening]):hover .course-paper-open-arrow { transform: translateX(2px); }
   }
+}
+
+@keyframes course-open-sweep {
+  from { opacity: 0; transform: scaleX(0); }
+  30% { opacity: 1; }
+  to { opacity: 1; transform: scaleX(1); }
 }
