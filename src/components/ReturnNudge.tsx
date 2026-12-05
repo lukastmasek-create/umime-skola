@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, Bell, Check, Flame, X } from "lucide-react";
 import { fill } from "@/i18n/profile";
 import { getDailyText } from "@/i18n/daily";
 import type { Locale } from "@/i18n/config";
@@ -65,7 +66,7 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
           const on = supported && Notification.permission === "granted" && read(REMIND_KEY) === "1";
           setRemind(on);
           if (on && read("umime:notified") !== day) {
-            new Notification(fill(t.nudgeStreak, data.streak.current));
+            new Notification(fill(t.nudgeStreak, data.streak.current), { body: t.nudgeHint });
             write("umime:notified", day);
           }
         })
@@ -79,7 +80,7 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
       cancelled = true;
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [t.nudgeStreak]);
+  }, [t.nudgeStreak, t.nudgeHint]);
 
   async function enable() {
     if (remind || typeof Notification === "undefined") return;
@@ -92,17 +93,22 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
 
   if (streak <= 0) return null;
 
-  const actionClass = "inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
-
   return (
     <div className="streak-nudge" data-dismissed={dismissed || undefined} inert={dismissed}>
       <div className="streak-nudge-clip">
-        <div className="streak-nudge-surface px-3 pt-3 pb-2 min-[400px]:px-4 sm:px-6">
-          <div className="streak-nudge-content mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-start gap-2 text-sm xl:max-w-7xl">
-            <div className="flex flex-wrap items-center gap-x-4 font-semibold">
-              <p className="py-2 font-bold [overflow-wrap:anywhere]">{fill(t.nudgeStreak, streak)}</p>
-              <Link href={`/${locale}/kurzy/zakladni`} className={`${actionClass} text-[#ffd86b]`}>
+        <div className="streak-nudge-surface">
+          <div className="streak-nudge-content">
+            <div className="streak-nudge-message">
+              <span className="streak-nudge-badge" aria-hidden="true"><Flame size={25} /></span>
+              <div>
+                <p className="streak-nudge-title">{fill(t.nudgeStreak, streak)}</p>
+                <p className="streak-nudge-hint">{t.nudgeHint}</p>
+              </div>
+            </div>
+            <div className="streak-nudge-actions">
+              <Link href={`/${locale}/kurzy/zakladni`} className="streak-nudge-action streak-nudge-primary btn-bouncy">
                 {t.nudgeOpen}
+                <ArrowRight size={17} aria-hidden="true" />
               </Link>
               {canNotify && (
                 <button
@@ -110,9 +116,9 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
                   onClick={enable}
                   aria-disabled={remind || undefined}
                   tabIndex={remind ? -1 : undefined}
-                  className={`${actionClass}${remind ? " gap-1.5 cursor-default no-underline text-[#b3f4d0]" : ""}`}
+                  className="streak-nudge-action"
                 >
-                  {remind && <span aria-hidden="true">✓</span>}
+                  {remind ? <Check size={17} aria-hidden="true" /> : <Bell size={17} aria-hidden="true" />}
                   <span aria-live="polite">{remind ? t.remindOff : t.remindOn}</span>
                 </button>
               )}
@@ -123,10 +129,10 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
                 write(DISMISS_KEY, today());
                 setDismissed(true);
               }}
-              className="grid size-11 place-items-center rounded-md hover:bg-[#153449] focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="streak-nudge-close"
               aria-label={t.nudgeDismiss}
             >
-              ✕
+              <X size={20} aria-hidden="true" />
             </button>
           </div>
         </div>
