@@ -74,7 +74,7 @@ The site's existing category and shop cards keep their established stationery tr
 
 On the homepage only, `home-world/backdrop.css` integrates that same footer content into the final lake scene of the continuous journey. The locale layout's `.site-stage` wraps both `main.world` and the footer; the homepage mural resolves against this shared stage. The homepage hides the separate campfire art and colored top rule, and uses a dark translucent footer surface to retain readable links without introducing a hard landscape boundary. Preserve fullscreen town selectors for the nested footer.
 
-On `/prehled`, the footer link panel sits over the dashboard's starfield. The shared backdrop replaces the footer's forest scenery and top stripe on this route.
+On `/prehled`, the dashboard's starfield continues behind the footer link panel, with the original colored border across the top of the footer.
 
 ## Závod proměn (2026-12-04)
 

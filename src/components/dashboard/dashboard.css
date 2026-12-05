@@ -16,11 +16,9 @@ body:has(> main.world > .dash) {
 }
 body:has(> main.world > .dash) > footer.site-footer.chrome-px {
   background: transparent !important;
-  box-shadow: none;
 }
 main.world:has(> .dash)::before,
 main.world:has(> .dash)::after,
-body:has(> main.world > .dash) > footer.site-footer.chrome-px::before,
 body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky, .sf-scene, .sf-ground) {
   display: none;
 }
