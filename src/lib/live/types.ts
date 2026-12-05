@@ -1,3 +1,5 @@
+import type { PeerGestureView } from "./companion-social";
+
 export type LiveMode = "QUIZ" | "RACE" | "GOLD" | "STREAK" | "SURVIVAL" | "TEAMS";
 export type StoredStatus = "LOBBY" | "QUESTION" | "ENDED";
 // REVEAL se dopočítává z času (nebo když odpověděli všichni), do databáze se neukládá.
@@ -35,6 +37,7 @@ export type LiveSettings = {
   /** Poslední přeživší: kolik životů hráči na začátku mají. */
   lives: number;
   joinLocked?: boolean;
+  companionGesturesEnabled?: boolean;
 };
 
 export type ChestOutcome =
@@ -69,6 +72,9 @@ export type LiveView = {
   /** Učitel v klasickém kvízu: kolik hráčů zvolilo kterou možnost. */
   distribution?: number[];
   leaderboard: PlayerRow[];
+  /** Preset player gestures relevant to this authenticated participant only. */
+  companionGestures?: PeerGestureView[];
+  companionCooldownMs?: number;
   /** Týmový mód: součet bodů a počet hráčů obou týmů. */
   teams?: { score: number; players: number }[];
   /** Přihlášený hráč po konci hry: co mu hra připsala. */
@@ -76,6 +82,7 @@ export type LiveView = {
   me?: {
     id: string;
     name: string;
+    avatar?: string | null;
     rank: number;
     score: number;
     gold: number;

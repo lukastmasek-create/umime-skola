@@ -10,6 +10,7 @@ import { errorText } from "./LiveRoom";
 import { isSyncMode } from "@/lib/live/logic";
 import { Countdown, EndsIn, Leaderboard, OptionButton, TEAM_STYLES, TeamScores } from "./shared";
 import { ChestClosed, ChestOpen } from "./ChestArt";
+import { CourseCompanion,useCompanionController } from "@/components/CourseCompanion";
 
 type Feedback = { choice: number; correct: boolean; correctIndex: number; explanation?: string; chests: number; points: number; question: NonNullable<LiveView["question"]> };
 
@@ -34,6 +35,9 @@ export function PlayerView({
   serverNow: () => number;
 }) {
   const me = view.me;
+  const companion=useCompanionController();
+  const emit=companion.emit;
+  const previousStatus=useRef<LiveView["status"]|null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   // Závod/horečka: po odpovědi chvíli držíme starou otázku se zpětnou vazbou, než ukážeme další.
@@ -52,6 +56,13 @@ export function PlayerView({
   const unit = view.mode === "GOLD" ? t.end.gold : view.mode === "RACE" ? t.end.progress : view.mode === "SURVIVAL" ? t.end.lives : t.end.score;
   const question = view.question;
   const quiz = isSyncMode(view.mode);
+  useEffect(()=>{
+    const last=previousStatus.current;previousStatus.current=view.status;
+    if(view.status==="QUESTION"&&(last==="LOBBY"||last===null))emit("start");
+    if(view.status==="REVEAL"&&quiz&&question&&me?.correct!==null&&me?.correct!==undefined)emit(me.correct?"correct":"incorrect",`sync:${question.index}`);
+    if(view.status==="ENDED"&&last!=="ENDED")emit("complete","room-complete");
+  },[view.status,quiz,question?.index,me?.correct,emit]);
+  const companionView=<CourseCompanion cue={companion.cue} avatarOverride={me?.avatar??null} guestAvatar="robot"/>;
   const teamNames = t.play.teamNames;
   const eliminated = view.mode === "SURVIVAL" && me?.lives === 0;
   const boardProps = { mode: view.mode, rows: view.leaderboard, meId: me?.id, unit, raceTarget: view.settings.raceTarget, lives: view.settings.lives, teamNames };
@@ -64,6 +75,7 @@ export function PlayerView({
     setSending(false);
     if (!r.ok) return setError(r.error);
     if (quiz) return; // výsledek uvidí hráč při odhalení; stav přijde pollingem
+    if(typeof r.correct==="boolean")emit(r.correct?"correct":"incorrect",`async:${question.index}`);
     setFeedback({
       choice,
       correct: !!r.correct,
@@ -146,6 +158,7 @@ export function PlayerView({
             {t.lobby.youAre} <strong>{me.name}</strong> · {t.lobby.players}: {view.counts.players}
           </p>
         )}
+        {companionView}
         <span aria-hidden className="space-float text-5xl">⏳</span>
       </div>
     );
@@ -160,6 +173,7 @@ export function PlayerView({
           <h1 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {t.end.title}
           </h1>
+          {companionView}
           {top && (
             <p className="text-sm text-[var(--muted)]">
               {t.end.winner}: <strong className="text-[var(--foreground)]">{top.name}</strong>
@@ -206,6 +220,7 @@ export function PlayerView({
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
         {hud}
+        {companionView}
         {teamBanner}
         {eliminated && (
           <div role="status" className="card p-4 text-center">
@@ -268,6 +283,7 @@ export function PlayerView({
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       {hud}
+      {companionView}
       <div className="flex items-center justify-between">
         <span className="font-bold">{view.mode === "RACE" ? t.play.race : view.mode === "STREAK" ? t.play.streakMode : t.play.gold}</span>
         {view.endsAt && <EndsIn endsAt={view.endsAt} now={serverNow} label={t.play.timeLeft} />}

@@ -8,6 +8,7 @@ import { useAccount } from "@/lib/use-account";
 import { forget, liveApi, savePlayer, useLiveView, useStoredIdentity, type ApiResult } from "./api";
 import { HostView } from "./HostView";
 import { PlayerView } from "./PlayerView";
+import { LiveCompanionSocial } from "./LiveCompanionSocial";
 
 const joinErrors = {
   "room-locked": tr8("Pořadatel uzamkl připojování.", "The host has locked joining.", "Der Beitritt ist gesperrt.", "Вход закрыт организатором.", "Організатор закрив вхід.", "参加受付は終了しました。", "El anfitrión ha cerrado el acceso.", "L’hôte a fermé les inscriptions."),
@@ -101,7 +102,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
   // undefined = ještě nevíme (úložiště čteme až v prohlížeči), null = nikdo se nepřihlásil
   const identity = useStoredIdentity(pin);
 
-  const { view, error, serverNow } = useLiveView(pin, identity ?? null);
+  const { view, error, serverNow, refresh } = useLiveView(pin, identity ?? null);
 
   if (identity === undefined) return null;
   if (!identity)
@@ -137,7 +138,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
         {identity.kind === "host" ? (
           <HostView locale={locale} t={t} view={view} identity={identity} serverNow={serverNow} />
         ) : (
-          <PlayerView locale={locale} t={t} view={view} identity={identity} serverNow={serverNow} />
+          <><PlayerView key={pin} locale={locale} t={t} view={view} identity={identity} serverNow={serverNow} /><LiveCompanionSocial key={pin+"-gestures"} locale={locale} view={view} identity={identity} refresh={refresh}/></>
         )}
       </div>
     </div>

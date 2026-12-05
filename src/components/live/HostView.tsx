@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Podium } from "@/components/Podium";
+import { Avatar } from "@/components/Avatar";
 import { fmt, type LiveText } from "@/i18n/live";
 import { tr8, type Locale } from "@/i18n/config";
 import type { LiveView } from "@/lib/live/types";
@@ -48,7 +49,7 @@ export function HostView({
   const teams = view.teams && <TeamScores teams={view.teams} names={teamNames} />;
   const boardProps = { mode: view.mode, rows: view.leaderboard, unit, raceTarget: view.settings.raceTarget, lives: view.settings.lives, teamNames };
 
-  async function control(action: "next" | "end" | "lock" | "unlock") {
+  async function control(action: "next" | "end" | "lock" | "unlock" | "companion-on" | "companion-off") {
     if (action === "end" && !window.confirm(t.play.confirmEnd)) return;
     setBusy(true);
     const r = await liveApi(`/rooms/${view.pin}/control`, { body: { action }, identity });
@@ -71,6 +72,7 @@ export function HostView({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <span className="pill bg-[var(--surface)] px-3 py-1 font-mono text-sm">{view.pin}</span>
+        <button type="button" aria-pressed={view.settings.companionGesturesEnabled!==false} disabled={busy} onClick={()=>void control(view.settings.companionGesturesEnabled===false?"companion-on":"companion-off")} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">{view.settings.companionGesturesEnabled===false?(locale==="cs"?"Povolit gesta postav":"Enable character gestures"):(locale==="cs"?"Vypnout gesta postav":"Disable character gestures")}</button>
         {view.status !== "ENDED" && view.status !== "LOBBY" && (
           <button type="button" onClick={() => control("end")} disabled={busy} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
             {t.play.endGame}
@@ -147,14 +149,15 @@ export function HostView({
           ) : (
             <ul className="flex flex-wrap gap-2">
               {view.leaderboard.map((p) => (
-                <li key={p.id} className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm">
-                  {p.name}
+                <li key={p.id} className="pill flex items-center gap-2 bg-[var(--surface-muted)] px-3 py-1.5 text-sm">
+                  <Avatar id={p.avatar} size={30}/>{p.name}
                 </li>
               ))}
             </ul>
           )}
           <div className="mt-auto grid gap-3">
             {err}
+            <button type="button" aria-pressed={view.settings.companionGesturesEnabled!==false} disabled={busy} onClick={()=>void control(view.settings.companionGesturesEnabled===false?"companion-on":"companion-off")} className="btn-bouncy btn-secondary min-h-11 px-4 text-sm font-bold">{view.settings.companionGesturesEnabled===false?(locale==="cs"?"Povolit gesta postav":"Enable character gestures"):(locale==="cs"?"Vypnout gesta postav":"Disable character gestures")}</button>
             <button type="button" disabled={busy} onClick={() => control(locked ? "unlock" : "lock")} className="btn-bouncy btn-secondary min-h-11 px-4 text-sm font-bold">
               {locked ? unlockLabel[locale] : lockLabel[locale]}
             </button>

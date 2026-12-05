@@ -21,6 +21,7 @@ import {
   teamOf,
 } from "./logic";
 import type { AnswerResult, ChestOutcome, ChestResult, LiveMode, LiveQuestion, LiveSettings, LiveView, PlayerRow, StoredStatus } from "./types";
+import {appendPeerGesture,isPeerGesture,readPeerGestures,remainingPeerCooldown,visiblePeerGestures,type StoredPeerGesture} from "./companion-social";
 
 export class LiveError extends Error {
   constructor(
@@ -246,6 +247,11 @@ export async function getView(pin: string, creds: Creds, now = Date.now()): Prom
   }
 
   if (meRow) {
+    if(settings.companionGesturesEnabled!==false){
+      const gestures=readPeerGestures(room.settings,now);
+      view.companionGestures=visiblePeerGestures(gestures,players,meRow.id);
+      view.companionCooldownMs=remainingPeerCooldown(gestures,meRow.id,now);
+    }
     const mine = answers.find((a) => a.playerId === meRow.id);
     const rank = ranked.findIndex((p) => p.id === meRow.id) + 1;
     if (eff === "ENDED") {
@@ -257,6 +263,7 @@ export async function getView(pin: string, creds: Creds, now = Date.now()): Prom
     view.me = {
       id: meRow.id,
       name: meRow.name,
+      avatar: meRow.avatar,
       rank,
       score: meRow.score,
       gold: meRow.gold,
@@ -385,6 +392,41 @@ export async function openChest(pin: string, playerToken: string, index: unknown
   return { ok: true, outcome, gold: delta.me, victim: victim ? victim.name : null };
 }
 
+// --- Companion gestures ---
+
+export async function sendPeerGesture(pin:string,playerToken:string,target:unknown,kind:unknown){
+  if(typeof target!=="string"||target.length===0||target.length>128||!isPeerGesture(kind))throw new LiveError("bad-request");
+  // Verify membership before taking the room lock, then validate again inside the transaction.
+  const initial=await loadRoom(pin);
+  const sender=await prisma.livePlayer.findFirst({where:{roomId:initial.id,token:playerToken},select:{id:true}});
+  if(!sender)throw new LiveError("unauthorized",401);
+  if(sender.id===target)throw new LiveError("bad-request");
+  return prisma.$transaction(async tx=>{
+    await tx.$queryRaw`SELECT "id" FROM "LiveRoom" WHERE "pin" = ${pin} FOR UPDATE`;
+    const room=await loadRoom(pin,tx);
+    const settings=roomParts(room).settings;
+    if(settings.companionGesturesEnabled===false)throw new LiveError("companion-disabled",409);
+    const from=await tx.livePlayer.findFirst({where:{roomId:room.id,token:playerToken},select:{id:true}});
+    const to=await tx.livePlayer.findFirst({where:{roomId:room.id,id:target},select:{id:true}});
+    if(!from)throw new LiveError("unauthorized",401);
+    if(!to||from.id===to.id)throw new LiveError("bad-request");
+    const now=Date.now(),events=readPeerGestures(room.settings,now);
+    if(remainingPeerCooldown(events,from.id,now)>0)throw new LiveError("rate-limited",429);
+    const event:StoredPeerGesture={id:token(),fromId:from.id,toId:to.id,kind,at:now};
+    await tx.liveRoom.update({where:{id:room.id},data:{settings:{...settings,companionGestures:appendPeerGesture(events,event)} as unknown as Prisma.InputJsonValue}});
+    return {ok:true as const};
+  });
+}
+
+export async function setRoomCompanionGestures(pin:string,hostSecret:string,enabled:boolean){
+  await prisma.$transaction(async tx=>{
+    await tx.$queryRaw`SELECT "id" FROM "LiveRoom" WHERE "pin" = ${pin} FOR UPDATE`;
+    const room=await loadRoom(pin,tx);
+    if(!hostSecret||hostSecret!==room.hostSecret)throw new LiveError("unauthorized",401);
+    await tx.liveRoom.update({where:{id:room.id},data:{settings:{...roomParts(room).settings,companionGesturesEnabled:enabled,companionGestures:enabled?readPeerGestures(room.settings,Date.now()):[]} as unknown as Prisma.InputJsonValue}});
+  });
+}
+
 // --- Řízení hry učitelem ---
 
 export async function setRoomJoinLock(pin: string, hostSecret: string, locked: boolean) {
@@ -395,7 +437,7 @@ export async function setRoomJoinLock(pin: string, hostSecret: string, locked: b
     if (room.status === "ENDED") throw new LiveError("room-ended", 409);
     await tx.liveRoom.update({
       where: { id: room.id },
-      data: { settings: { ...roomParts(room).settings, joinLocked: locked } },
+      data: { settings: { ...roomParts(room).settings, joinLocked: locked, companionGestures: readPeerGestures(room.settings,Date.now()) } as unknown as Prisma.InputJsonValue },
     });
   });
 }

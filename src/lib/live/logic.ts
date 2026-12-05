@@ -33,6 +33,7 @@ export function cleanSettings(raw: unknown): LiveSettings {
     durationMin: clamp(num(r.durationMin, DEFAULT_SETTINGS.durationMin), LIMITS.durationMin),
     lives: clamp(num(r.lives, DEFAULT_SETTINGS.lives), LIMITS.lives),
     ...(r.joinLocked === true ? { joinLocked: true } : {}),
+    ...(r.companionGesturesEnabled === false ? { companionGesturesEnabled: false } : {}),
   };
 }
 

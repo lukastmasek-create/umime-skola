@@ -48,14 +48,14 @@ const TEXT:Record<CompanionKind,readonly [string,string]> = {
   hint:["A little clue helps!","Malá nápověda pomůže!"],
   complete:["Look what you've accomplished!","Podívej, co jsi dokázal/a!"],
 };
-export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATAR,welcome=false,settings=true}:{cue?:CompanionCue;guestAvatar?:string;welcome?:boolean;settings?:boolean}){
+export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATAR,avatarOverride,welcome=false,settings=true}:{cue?:CompanionCue;guestAvatar?:string;avatarOverride?:string|null;welcome?:boolean;settings?:boolean}){
   const [account]=useAccount();
   const params=useParams<{locale?:string}>();
   const routeLocale=params?.locale??"";
   const locale=isLocale(routeLocale)?routeLocale:"en";
   const cs=locale==="cs";
-  const equipped=account?.loggedIn?account:null;
-  const avatar=getAvatar(equipped?.avatar??guestAvatar);
+  const equipped=account?.loggedIn&&(avatarOverride===undefined||avatarOverride===account.avatar)?account:null;
+  const avatar=getAvatar(avatarOverride===undefined?(equipped?.avatar??guestAvatar):avatarOverride??guestAvatar);
   const name=avatar.names[locale]??avatar.names.en;
   const frame=equipped&&isFrameId(equipped.frame)?equipped.frame:null;
   const active=welcome?WELCOME:cue;
