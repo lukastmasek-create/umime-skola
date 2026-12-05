@@ -142,7 +142,6 @@
   font-weight: 750;
   line-height: 1.25;
 }
-.course-paper-open-effects { display: none; }
 .course-paper-open-label {
   position: relative;
   z-index: 2;
@@ -204,6 +203,8 @@
   box-shadow: inset 0 1px color-mix(in srgb, var(--catalog-accent) 28%, transparent);
 }
 
+.course-paper-effects { display: none; }
+
 .course-paper-light {
   position: absolute;
   inset: 0;
@@ -233,74 +234,60 @@
   :root:not([data-motion="off"]) .course-paper[data-tilting] { will-change: transform; }
   :root:not([data-motion="off"]) .course-paper:active { scale: .98; }
 
-  .course-paper-light::before, .course-paper-light::after {
-    content: "";
-    position: absolute;
-    opacity: 0;
-  }
-  .course-paper-light::before {
-    inset: 0;
-    background: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 35%), color-mix(in srgb, var(--catalog-accent) 24%, transparent), transparent 75%);
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
-  .course-paper-light::after {
-    inset: -20% auto -20% 0;
-    width: 40%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent);
-  }
-  :root:not([data-motion="off"]) .course-paper:not([data-opening]):is(:focus-visible, [data-tilting]:hover) .course-paper-light::before { opacity: 1; }
-  :root:not([data-motion="off"]) .course-paper:not([data-opening]):is(:focus-visible, [data-tilting]:hover) .course-paper-light::after { animation: sc-sheen var(--dur-sheen) var(--ease-out); }
   :root:not([data-motion="off"]) .course-paper-icon { transition: transform var(--dur-base) var(--ease-spring); }
   :root:not([data-motion="off"]) .course-paper:is(:focus-visible, [data-tilting]:hover) .course-paper-icon { transform: translateY(-4px) scale(1.1) rotate(-5deg); }
 
-  :root:not([data-motion="off"]) .course-paper:not([data-opening]) .course-paper-open-effects {
-    --ripple-x: var(--open-cursor-x, 50%);
-    --ripple-y: var(--open-cursor-y, 50%);
+  :root:not([data-motion="off"]) .course-paper:not([data-opening]) .course-paper-effects {
+    --ripple-x: var(--card-cursor-x, 50%);
+    --ripple-y: var(--card-cursor-y, 50%);
     display: block;
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
     border-radius: inherit;
   }
-  :root:not([data-motion="off"]) .course-paper:focus-visible .course-paper-open-effects {
+  :root:not([data-motion="off"]) .course-paper:focus-visible:not([data-ripple]:hover) .course-paper-effects {
     --ripple-x: 50%;
     --ripple-y: 50%;
   }
-  :root:not([data-motion="off"]) .course-paper:not([data-opening]):focus-visible .course-paper-open-effects,
-  :root:not([data-motion="off"]) .course-paper:not([data-opening]) .course-paper-open[data-ripple]:hover .course-paper-open-effects {
-    --open-veil: course-button-veil 300ms var(--ease-out) both;
-    --open-outline: course-button-outline 430ms var(--ease-out) both;
-    --open-ripple: course-button-ripple 470ms var(--ease-out) both;
-    --open-ring: course-button-ring 410ms var(--ease-out) both;
+  :root:not([data-motion="off"]) .course-paper:not([data-opening]):focus-visible .course-paper-effects,
+  :root:not([data-motion="off"]) .course-paper[data-ripple]:hover:not([data-opening]) .course-paper-effects {
+    --card-veil: course-card-veil 300ms var(--ease-out) both;
+    --card-outline: course-card-outline 430ms var(--ease-out) both;
+    --card-ripple: course-card-ripple 560ms var(--ease-out) both;
+    --card-ring: course-card-ring 470ms var(--ease-out) both;
   }
-  .course-paper-open-effects::before,
-  .course-paper-open-effects::after {
+  .course-paper-effects::before,
+  .course-paper-effects::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     border-radius: inherit;
   }
-  .course-paper-open-effects::before {
-    background: color-mix(in srgb, var(--catalog-accent-glint) 24%, transparent);
-    animation: var(--open-veil, none);
+  .course-paper-effects::before {
+    clip-path: var(--catalog-cut, none);
+    background: color-mix(in srgb, var(--catalog-accent-glint) 5%, transparent);
+    animation: var(--card-veil, none);
   }
-  .course-paper-open-effects::after {
+  .course-paper-effects::after {
     inset: -1px;
+    clip-path: var(--catalog-cut, none);
     border: 1px solid var(--catalog-accent-glint);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--catalog-accent) 70%, transparent);
+    box-shadow: inset 0 0 12px color-mix(in srgb, var(--catalog-accent) 30%, transparent);
     opacity: 0;
-    animation: var(--open-outline, none);
+    animation: var(--card-outline, none);
   }
-  .course-paper-open-ripple {
+  .course-paper-ripple {
     position: absolute;
     inset: 0;
     overflow: hidden;
     border-radius: inherit;
+    clip-path: var(--catalog-cut, none);
   }
-  .course-paper-open-ripple::before,
-  .course-paper-open-ripple::after {
+  .course-paper-ripple::before,
+  .course-paper-ripple::after {
     content: "";
     position: absolute;
     left: var(--ripple-x);
@@ -312,14 +299,17 @@
     scale: 0;
     opacity: 0;
   }
-  .course-paper-open-ripple::before {
-    background: radial-gradient(ellipse, var(--catalog-accent-glint), var(--catalog-accent-top) 56%, var(--catalog-accent-hover));
-    animation: var(--open-ripple, none);
+  .course-paper-ripple::before {
+    background: radial-gradient(ellipse,
+      color-mix(in srgb, var(--catalog-accent-glint) 23%, transparent),
+      color-mix(in srgb, var(--catalog-accent) 17%, transparent) 55%,
+      color-mix(in srgb, var(--catalog-accent) 9%, transparent));
+    animation: var(--card-ripple, none);
   }
-  .course-paper-open-ripple::after {
-    border: 1px solid var(--catalog-accent-glint);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--catalog-accent-glint) 78%, transparent);
-    animation: var(--open-ring, none);
+  .course-paper-ripple::after {
+    border: 1px solid color-mix(in srgb, var(--catalog-accent-glint) 72%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--catalog-accent-glint) 48%, transparent);
+    animation: var(--card-ring, none);
   }
 
   :root:not([data-motion="off"]) .course-paper-open-arrow { transition: transform var(--dur-fast) var(--ease-out); }
@@ -334,7 +324,9 @@
   }
   :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-light::before {
     /* The rounded, feathered edges extend past the clip when the card is full. */
-    inset-inline: -8%;
+    content: "";
+    position: absolute;
+    inset: 0 -8%;
     border-radius: 7% / 50%;
     mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     background: linear-gradient(110deg,
@@ -375,24 +367,24 @@
   }
 }
 
-@keyframes course-button-veil {
+@keyframes course-card-veil {
   from { opacity: 1; scale: 1; }
   to { opacity: 0; scale: .55; }
 }
 
-@keyframes course-button-outline {
-  from { opacity: 0; scale: 1.16; }
+@keyframes course-card-outline {
+  from { opacity: 0; scale: 1.06; }
   36% { opacity: .9; scale: 1; }
   to { opacity: 0; scale: 1; }
 }
 
-@keyframes course-button-ripple {
+@keyframes course-card-ripple {
   from { opacity: 0; scale: 0; }
   26% { opacity: .94; }
   to { opacity: .92; scale: 1; }
 }
 
-@keyframes course-button-ring {
+@keyframes course-card-ring {
   from { opacity: 0; scale: 0; }
   18% { opacity: .85; }
   to { opacity: 0; scale: .89; }

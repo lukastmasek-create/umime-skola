@@ -2,9 +2,26 @@
 
 import Link, { type LinkProps } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { tiltLeave, tiltMove } from "@/components/cardTilt";
 import { prefersReducedMotion } from "@/lib/motion";
+
+function startCardRipple(event: PointerEvent<HTMLAnchorElement>) {
+  if ((event.pointerType !== "mouse" && event.pointerType !== "pen") || prefersReducedMotion()) return;
+  const card = event.currentTarget;
+  const { left, top, width, height } = card.getBoundingClientRect();
+  if (!width || !height) return;
+  const x = Math.min(1, Math.max(0, (event.clientX - left) / width));
+  const y = Math.min(1, Math.max(0, (event.clientY - top) / height));
+  card.style.setProperty("--card-cursor-x", `${x * 100}%`);
+  card.style.setProperty("--card-cursor-y", `${y * 100}%`);
+  card.dataset.ripple = "";
+}
+
+function stopCardRipple(event: PointerEvent<HTMLAnchorElement>) {
+  delete event.currentTarget.dataset.ripple;
+  tiltLeave(event);
+}
 
 function resetOpening(card: HTMLAnchorElement) {
   delete card.dataset.opening;
@@ -75,11 +92,15 @@ export function CourseCatalogCardLink({ href, children }: { href: string; childr
       prefetch={false}
       className="card course-paper"
       onNavigate={openCourse}
+      onPointerEnter={startCardRipple}
       onPointerMove={tiltMove}
-      onPointerLeave={tiltLeave}
-      onPointerCancel={tiltLeave}
+      onPointerLeave={stopCardRipple}
+      onPointerCancel={stopCardRipple}
     >
       <span className="course-paper-frame" aria-hidden="true" />
+      <span className="course-paper-effects" aria-hidden="true">
+        <span className="course-paper-ripple" />
+      </span>
       {children}
       <span className="course-paper-light" aria-hidden="true" />
     </Link>
