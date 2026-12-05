@@ -10,7 +10,10 @@ for (const [locale, width, motion, on, enabledText, close] of [
     await page.setViewportSize({ width, height: 720 });
     await page.emulateMedia({ reducedMotion: motion === "reduced" ? "reduce" : "no-preference" });
     if (motion === "off") await page.addInitScript(() => localStorage.setItem("motion", "off"));
-    if (locale === "de") await page.addInitScript(() => localStorage.setItem("fontSize", "large"));
+    if (locale === "de") await page.addInitScript(() => {
+      localStorage.setItem("fontSize", "large");
+      localStorage.setItem("theme", "light");
+    });
     await page.clock.setFixedTime(new Date(2026, 11, 4, 20, 0));
     await page.addInitScript(() => {
       localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
@@ -39,7 +42,19 @@ for (const [locale, width, motion, on, enabledText, close] of [
     const enable = nudge.getByRole("button", { name: on });
     const dismiss = nudge.getByRole("button", { name: close, exact: true });
     const continueLink = nudge.getByRole("link");
+    const scene = page.locator(".hp-home-scene").first();
     await expect(continueLink).toHaveAttribute("href", `/${locale}/kurzy/zakladni`);
+    await expect(nudge).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(nudge.locator(".streak-nudge-content")).toHaveCSS("background-image", "none");
+    await expect(nudge.locator(".streak-nudge-title")).toHaveCSS("color", "rgb(255, 242, 212)");
+    await expect(scene).toHaveCSS("background-image", /url\(/);
+    expect(await scene.evaluate((el) => {
+      const bounds = el.getBoundingClientRect();
+      const nudge = el.closest("main")?.querySelector(".streak-nudge");
+      if (!nudge) return false;
+      const reminder = nudge.getBoundingClientRect();
+      return bounds.top <= reminder.top && bounds.bottom >= reminder.bottom;
+    })).toBe(true);
     if (motion === "full") {
       await expect.poll(() => page.evaluate(() => window.streakTransitions)).toContain("entry");
       await continueLink.hover();

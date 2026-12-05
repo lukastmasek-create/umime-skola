@@ -160,12 +160,14 @@ export default async function LocaleLayout({
             </div>
           </div>
         </header>
-        <ReturnNudge locale={locale as Locale} />
         <ParentalGuard locale={locale as Locale} />
         <SiteMotion />
         <OffscreenPause />
         <GlobalShortcuts locale={locale} groups={groups} t={menuText} />
-        <main id="obsah" tabIndex={-1} className="world flex-1 outline-none">{children}</main>
+        <main id="obsah" tabIndex={-1} className="world flex-1 outline-none">
+          <ReturnNudge locale={locale as Locale} />
+          {children}
+        </main>
         <footer className="site-footer chrome-px relative">
           <PixelSeam seed={47} className="sf-seam" />
           <PixelSky seed={47} moon="moon" className="chrome-sky" />
