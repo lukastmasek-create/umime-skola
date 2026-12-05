@@ -1,9 +1,41 @@
-/* Motion for the current forest homepage. The text remains readable throughout entry. */
-:is(.home-px, .auth-stage, .site-search) .home-hero-action {
+/* Share the hero button's sheen with the homepage's other raised actions. */
+:is(
+  :is(.home-px, .auth-stage, .site-search) .home-hero-action,
+  .home-px :is(.home-dashboard-entry-link, .btn-bouncy),
+  :where(body:has(main.world > .home-px)) .site-header .chrome-header-action:where([href$="/prihlaseni"], [href$="/registrace"])
+) {
   position: relative;
   isolation: isolate;
   overflow: clip;
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="off"]) & {
+      /* The dashboard link uses ::after for its arrow. */
+      &:not(.home-dashboard-entry-link)::after,
+      &.home-dashboard-entry-link::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(110deg, transparent 30%, #fff8df55 49%, transparent 68%);
+        translate: -100% 0;
+        animation: var(--home-action-sheen, none);
+      }
+
+      &:focus-visible {
+        --home-action-sheen: home-action-sheen 620ms var(--motion-ease);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:where(:not(:disabled)) {
+          --home-action-sheen: home-action-sheen 620ms var(--motion-ease);
+        }
+      }
+    }
+  }
 }
+
 :is(.home-px, .site-search) .home-hero-motes { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) :is(.home-px .home-hero-copy > .hero-in, .home-px .home-dashboard-entry.hero-in, .auth-stage .auth-card, .site-search .lobby-panel > h1, .site-search .site-search-form:not(:focus-within)) {
@@ -45,26 +77,15 @@
     box-shadow: 0 -3px currentColor, 0 3px currentColor, -3px 0 currentColor, 3px 0 currentColor, 0 0 13px currentColor;
   }
 
-  :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, #fff8df55 49%, transparent 68%);
-    translate: -100% 0;
-  }
-  :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action:focus-visible::after {
-    animation: home-action-sheen 620ms var(--motion-ease);
-  }
   :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action > span {
     transition: translate 260ms cubic-bezier(.2, .8, .25, 1.25);
   }
   :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action:active:where(:not(:disabled)) > span { translate: 0 3px; }
 
   @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action:hover:where(:not(:disabled))::after {
-      animation: home-action-sheen 620ms var(--motion-ease);
+    :root:not([data-motion="off"]) body:has(main.world > .home-px) .site-header .chrome-header-action:is([href$="/prihlaseni"], [href$="/registrace"]):hover:where(:not(:active)) {
+      --cp-ctl: var(--cp-frame), inset 0 2px #ffffff42, inset 0 -3px var(--cp-lo), 0 6px rgba(4, 6, 18, 0.55);
+      translate: 0 -3px;
     }
   }
 }
