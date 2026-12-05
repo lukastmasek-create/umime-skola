@@ -17,25 +17,18 @@ import { siteSearch } from "@/i18n/site-search";
 import { getSubjectText } from "@/i18n/subjects";
 import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
 import { isLocale, type Locale } from "@/i18n/config";
+import { COURSE_CARD_QUERY, INITIAL_COURSES_PER_SUBJECT, type CatalogCourse } from "@/lib/course-catalog-cards";
 import { COURSE_RESULTS_ANCHOR, courseCatalogQuery, readCourseCatalogState, type CourseCatalogParams } from "@/lib/course-catalog-state";
 import { courseQueryFilter } from "@/lib/course-search";
 import { CourseSearch } from "@/components/CourseSearch";
 import { SubjectCards } from "@/components/SubjectCards";
 import { GradeSlider } from "@/components/GradeSlider";
-import type { Prisma } from "@prisma/client";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { tr8 } from "@/i18n/config";
 import { PageBackdrop } from "@/components/PageBackdrop";
-import { CourseCatalogCardLink } from "./CourseCatalogCardLink";
+import { CourseCatalogGrid } from "./CourseCatalogGrid";
 
-// Přehled bez vybraného předmětu ukazuje z každého předmětu jen pár kurzů a odkaz na celý seznam,
-// jinak by stránka měla stovky karet (na mobilu přes 100 000 px).
-const PREVIEW_PER_SUBJECT = 2;
-const COURSE_CARD_QUERY = {
-  orderBy: [{ subject: "asc" }, { section: "asc" }, { title: "asc" }, { id: "asc" }],
-  select: { id: true, title: true, slug: true, description: true, subject: true, section: true, grade: true },
-} satisfies Prisma.CourseFindManyArgs;
 const ALL_SUBJECT_COURSES = tr8(
   "Všechny kurzy: {subject}",
   "All courses: {subject}",
@@ -50,8 +43,6 @@ const ALL_SUBJECT_COURSES = tr8(
 const CLEAR_FILTERS = tr8("Zrušit filtry", "Clear filters", "Filter zurücksetzen", "Сбросить фильтры", "Скинути фільтри", "絞り込みを解除", "Quitar filtros", "Effacer les filtres");
 
 export const revalidate = 0;
-
-type Course = Prisma.CourseGetPayload<typeof COURSE_CARD_QUERY>;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; category: string }> }): Promise<Metadata> {
   const { locale, category: slug } = await params;
@@ -88,7 +79,7 @@ export default async function CategoryPage({
 
   const previewSubjects = !selectedSubject && !query;
   const counts = new Map<SubjectValue | null, number>();
-  let courses: Course[] = [];
+  let courses: CatalogCourse[] = [];
   let loadFailed = false;
   try {
     const scope = {
@@ -113,7 +104,7 @@ export default async function CategoryPage({
           ...COURSE_CARD_QUERY,
           where: { ...scope, subject },
           // Courses without a subject have no dedicated full-list link.
-          take: subject === null ? undefined : PREVIEW_PER_SUBJECT,
+          take: subject === null ? undefined : INITIAL_COURSES_PER_SUBJECT,
         })));
         courses = previews.flat();
       }
@@ -135,17 +126,14 @@ export default async function CategoryPage({
   const canClearSearch = !loadFailed && query && hasSearchCandidates;
   const canClearFilters = !loadFailed && (selectedSubject || selectedGrade);
 
-  // Seskupení: předmět -> kategorie (obor) -> kurzy.
   const totals = previewSubjects ? counts : new Map<SubjectValue | null, number>();
-  const groups = new Map<SubjectValue | null, Map<string, Course[]>>();
+  const groups = new Map<SubjectValue | null, CatalogCourse[]>();
   for (const course of courses) {
     const subjectKey = course.subject;
     if (!previewSubjects) totals.set(subjectKey, (totals.get(subjectKey) ?? 0) + 1);
-    const sectionKey = course.section ?? "";
-    if (!groups.has(subjectKey)) groups.set(subjectKey, new Map());
-    const sections = groups.get(subjectKey)!;
-    if (!sections.has(sectionKey)) sections.set(sectionKey, []);
-    sections.get(sectionKey)!.push(course);
+    const items = groups.get(subjectKey);
+    if (items) items.push(course);
+    else groups.set(subjectKey, [course]);
   }
 
   return (
@@ -244,8 +232,16 @@ export default async function CategoryPage({
         </div>
       ) : (
         <div className="flex flex-col gap-12">
-          {[...groups.entries()].map(([subjectKey, sections]) => {
+          {[...groups].map(([subjectKey, items]) => {
             const subject = SUBJECTS.find((s) => s.value === subjectKey);
+            const total = totals.get(subjectKey) ?? 0;
+            let previewUrl: string | undefined;
+            if (previewSubjects && subject && total > INITIAL_COURSES_PER_SUBJECT && items.length === INITIAL_COURSES_PER_SUBJECT) {
+              const params = new URLSearchParams(courseCatalogQuery(subject.slug, selectedGrade));
+              params.set("category", category.slug);
+              for (const course of items) params.append("exclude", course.id);
+              previewUrl = `/api/course-previews?${params}`;
+            }
             return (
               <section key={subjectKey ?? "OTHER"}>
                 <h2
@@ -260,60 +256,32 @@ export default async function CategoryPage({
                   </span>
                   {subject ? subjectText.labels[subject.value] : subjectText.other}
                   <span className="pill bg-[var(--surface-muted)] px-2.5 py-1 text-xs text-[var(--muted)]">
-                    {totals.get(subjectKey) ?? 0}
+                    {total}
                   </span>
                 </h2>
-                <div className="flex flex-col gap-8">
-                  {[...sections.entries()].map(([sectionKey, items]) => (
-                    <div key={sectionKey}>
-                      {sectionKey && (
-                        <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[var(--brand-600)]">
-                          {sectionKey}
-                        </h3>
-                      )}
-                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        {items.map((course) => (
-                          <CourseCatalogCardLink
-                            key={course.id}
-                            href={`/${locale}/kurzy/${category.slug}/${course.slug}${courseReturnQuery}`}
-                            accent={subject?.color ?? "var(--edge)"}
-                          >
-                            <div className="course-paper-heading">
-                              <span className="course-paper-icon" aria-hidden><Icon name={subject?.slug ?? "literatura"} size={30} /></span>
-                              {course.grade && (
-                                <span className="course-paper-grade">
-                                  {gradeLabel(locale as Locale, category.slug, course.grade)}
-                                </span>
-                              )}
-                            </div>
-                            <h4 className="text-lg font-bold">{course.title}</h4>
-                            {course.description && (
-                              <p className="text-sm text-[var(--muted)]">
-                                {course.description}
-                              </p>
-                            )}
-                            <span className="course-paper-open">
-                              {dict.category.viewLevels}
-                              <span aria-hidden="true">→</span>
-                            </span>
-                          </CourseCatalogCardLink>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {previewSubjects && subject && (totals.get(subjectKey) ?? 0) > PREVIEW_PER_SUBJECT && (
-                  <Link
-                    prefetch={false}
-                    href={filterHref(subject.slug, selectedGrade)}
-                    className="catalog-more btn-bouncy mt-5 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-[var(--brand-fill)] px-5 py-2 text-sm font-semibold text-white"
-                  >
-                    <span className="min-w-0 [overflow-wrap:anywhere]">
-                      {ALL_SUBJECT_COURSES[locale].replace("{subject}", subjectText.labels[subject.value])} ({totals.get(subjectKey)})
-                    </span>
-                    <span aria-hidden="true" className="shrink-0">→</span>
-                  </Link>
-                )}
+                <CourseCatalogGrid
+                  courses={items}
+                  locale={locale}
+                  category={category.slug}
+                  icon={subject?.slug ?? "literatura"}
+                  accent={subject?.color ?? "var(--edge)"}
+                  returnQuery={courseReturnQuery}
+                  openLabel={dict.category.viewLevels}
+                  previewUrl={previewUrl}
+                  total={total}
+                  viewAll={previewSubjects && subject && total > items.length && (
+                    <Link
+                      prefetch={false}
+                      href={filterHref(subject.slug, selectedGrade)}
+                      className="catalog-more btn-bouncy mt-5 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-[var(--brand-fill)] px-5 py-2 text-sm font-semibold text-white"
+                    >
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
+                        {ALL_SUBJECT_COURSES[locale].replace("{subject}", subjectText.labels[subject.value])} ({total})
+                      </span>
+                      <span aria-hidden="true" className="shrink-0">→</span>
+                    </Link>
+                  )}
+                />
               </section>
             );
           })}

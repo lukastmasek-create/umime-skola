@@ -2,6 +2,7 @@
 .course-catalog[data-category="zakladni"] :is(.catalog-more, .catalog-map-reset):focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
 .course-catalog[data-category="zakladni"] :is(.catalog-more, .catalog-map-reset) { min-height: 48px; padding: 12px 20px; border: 2px solid #9c710b; border-radius: 10px !important; background: #ffc933; color: #20192d; font: 700 1rem/1.5 var(--font-body), system-ui, sans-serif; }
 .course-catalog[data-category="zakladni"] :is(.catalog-more, .catalog-map-reset):hover { background: #ffda70; }
+.catalog-preview-complete:not(:focus-within) { display: none; }
 
 /* Unfilled search container with a stepped yellow field border. */
 .course-catalog[data-category="zakladni"] .catalog-search {
