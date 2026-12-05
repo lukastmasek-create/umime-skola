@@ -77,3 +77,23 @@ test.describe("without JavaScript", () => {
     await expect(summary).toBeFocused();
   });
 });
+
+test.describe("touch", () => {
+  test.use({ viewport: { width: 320, height: 750 }, hasTouch: true, isMobile: true });
+  test("the Teacher card opens when its padding is tapped", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+    await page.goto("/en/ucitele");
+    const item = page.locator(".faq-item").first();
+    const summary = item.locator("summary");
+    await expect(item.locator("p")).toBeHidden();
+    await item.tap({ position: { x: 14, y: 12 } });
+    await expect(item).toHaveAttribute("open", "");
+    await expect(item.locator("p")).toBeVisible();
+    const rect = await summary.boundingBox();
+    expect(rect.height).toBeGreaterThanOrEqual(44);
+    expect(rect.x + rect.width).toBeLessThanOrEqual(320);
+    await item.tap({ position: { x: 14, y: 12 } });
+    await expect(item).not.toHaveAttribute("open", "");
+  });
+});
