@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { VoxelMorphStyle } from "@/lib/avatar-transition";
+import {cinematicPhaseAt,type CinematicPhase} from "@/lib/character-cinematic";
 
 export type { VoxelMorphStyle } from "@/lib/avatar-transition";
 
@@ -19,6 +20,8 @@ export type VoxelMorphOptions = {
   duration?: number;
   /** Optional authored energy tint, independent of the selected trajectory. */
   energyColor?: string;
+  /** Optional notification driven by the renderer clock rather than a second timer. */
+  onPhase?: (phase:CinematicPhase|"idle")=>void;
   /** Owned model surfaces can dissolve into and out of the cubes. */
   dissolve?: { source?: THREE.Object3D | null };
   castShadow?: boolean;
@@ -787,6 +790,8 @@ export function startVoxelMorph(
   let frames = 0;
   let active = true;
   let shocked = false;
+  let phase:CinematicPhase|undefined;
+  const notifyPhase=(progress:number)=>{const next=cinematicPhaseAt(progress);if(next!==phase){phase=next;options.onPhase?.(next);}};
 
   function paint(progress: number, dt: number) {
     const coverage = targetSurface ? smoother(clamp((progress - DISSOLVE_START) / (DISSOLVE_END - DISSOLVE_START))) : Number(progress >= REVEAL);
@@ -979,6 +984,7 @@ export function startVoxelMorph(
     targetSurface?.restore();
     model.visible = true;
     release(pool, rig);
+    options.onPhase?.("idle");
   }
 
   if (!nextCount) {
@@ -987,6 +993,7 @@ export function startVoxelMorph(
     return { mesh, finish, capture, update: () => false };
   }
 
+  notifyPhase(0);
   paint(0, 0);
   return {
     mesh,
@@ -999,7 +1006,7 @@ export function startVoxelMorph(
       const dt = Number.isFinite(delta) ? Math.min(Math.max(delta, 0), MAX_STEP) : 0;
       elapsed += dt;
       if (elapsed >= duration) finish();
-      else paint(elapsed / duration, dt);
+      else {notifyPhase(elapsed/duration);paint(elapsed / duration, dt);}
       return active;
     },
   };

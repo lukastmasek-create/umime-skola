@@ -16,6 +16,7 @@ import type { FormState } from "@/components/Avatar3D";
 import type { AvatarCustom, AvatarParts, Slot } from "@/lib/avatar-custom";
 import type { StageView } from "@/components/stage-view";
 import type { VoxelMorphStyle } from "@/lib/avatar-transition";
+import type {CinematicEvent} from "@/lib/character-cinematic";
 
 // three.js se stáhne jen tehdy, když má zvolený avatar 3D model.
 const Avatar3D = dynamic(() => import("@/components/Avatar3D"), { ssr: false });
@@ -43,6 +44,7 @@ export function ProfileAvatar({
   previewId,
   advanceRef,
   onFormChange,
+  onCinematic,
 }: {
   id: string | undefined;
   label: string;
@@ -65,6 +67,7 @@ export function ProfileAvatar({
   previewId?: EvolutionCharacterId | null;
   advanceRef?: { current: (() => void) | null };
   onFormChange?: (state: FormState) => void;
+  onCinematic?: (event:CinematicEvent)=>void;
 }) {
   const equipped = getAvatar(id);
   const remodeled = showcaseStage && !classicModel && !previewId && isLegacyCharacter(equipped.id);
@@ -145,6 +148,7 @@ export function ProfileAvatar({
           morphStyle={morphStyle}
           clickTransforms={Boolean(transformLabels)}
           onTransform={handleTransform}
+          onCinematic={onCinematic}
           onReady={() => setState({ model, status: "ready" })}
           onError={() => setState({ model, status: "failed" })}
           viewRef={viewRef}
@@ -164,6 +168,7 @@ export function ProfileAvatar({
               morphStyle={morphStyle}
               clickTransforms={Boolean(transformLabels)}
               onTransform={handleTransform}
+          onCinematic={onCinematic}
               onReady={() => setState({ model, status: "ready" })}
               onError={() => setState({ model, status: "failed" })}
               viewRef={viewRef}

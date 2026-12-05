@@ -1,0 +1,35 @@
+.sx-cinematic{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;--phase-duration:.3s;--cinematic-accent:#d8b8ff;}
+.sx-cinematic-field{position:absolute;inset:0;opacity:.3;background:radial-gradient(ellipse at 50% 52%,transparent 23%,color-mix(in srgb,var(--cinematic-accent) 25%,transparent) 44%,transparent 73%);}
+.sx-cinematic-ring{position:absolute;left:50%;top:54%;width:73%;aspect-ratio:1;border:1px solid var(--cinematic-accent);border-radius:50%;opacity:.6;transform:translate(-50%,-50%) rotateX(56deg);box-shadow:0 0 15px color-mix(in srgb,var(--cinematic-accent) 50%,transparent),inset 0 0 15px color-mix(in srgb,var(--cinematic-accent) 30%,transparent);}
+.sx-cinematic-ring[data-ring=inner]{width:49%;border-style:dashed;opacity:.55;}
+.sx-cinematic-scan{position:absolute;left:7%;right:7%;top:53%;height:2px;background:linear-gradient(90deg,transparent,var(--cinematic-accent),transparent);box-shadow:0 0 10px var(--cinematic-accent);opacity:0;}
+.sx-cinematic-pixels{position:absolute;inset:20% 14%;overflow:visible;}
+.sx-cinematic-pixels i{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;background:var(--cinematic-accent);box-shadow:0 0 8px var(--cinematic-accent);opacity:0;}
+.sx-cinematic-label{position:absolute;bottom:.6rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:.57rem;letter-spacing:.13em;text-transform:uppercase;color:#fff4d9;text-shadow:0 2px 3px #090713;max-width:90%;}
+.sx-cinematic-label strong{font-size:.77rem;letter-spacing:.06em;font-weight:700;color:var(--cinematic-accent);}
+.sx-cinematic[data-phase=anticipation] .sx-cinematic-field{animation:sx-cine-charge var(--phase-duration) ease-in both;}
+.sx-cinematic[data-phase=activation] .sx-cinematic-ring{animation:sx-cine-expand var(--phase-duration) ease-out both;}
+.sx-cinematic[data-phase=deconstruction] .sx-cinematic-scan{animation:sx-cine-scan var(--phase-duration) linear both;}
+.sx-cinematic[data-phase=deconstruction] .sx-cinematic-pixels i{animation:sx-cine-scatter var(--phase-duration) ease-out var(--delay) both;}
+.sx-cinematic[data-phase=reconstruction] .sx-cinematic-pixels i{animation:sx-cine-gather var(--phase-duration) ease-in var(--delay) both;}
+.sx-cinematic[data-phase=reconstruction] .sx-cinematic-ring{animation:sx-cine-contract var(--phase-duration) ease-in-out both;}
+.sx-cinematic[data-phase=reveal] .sx-cinematic-ring{animation:sx-cine-expand var(--phase-duration) cubic-bezier(.15,.7,.25,1) both;}
+.sx-cinematic[data-phase=reveal] .sx-cinematic-field{animation:sx-cine-bloom var(--phase-duration) ease-out both;}
+.sx-cinematic[data-phase=reveal] .sx-cinematic-pixels i{animation:sx-cine-scatter var(--phase-duration) ease-out var(--delay) both;}
+.sx-cinematic[data-phase=recovery]{animation:sx-cine-fade var(--phase-duration) ease-out both;}
+.sx-cinematic[data-theme=metal] .sx-cinematic-ring{border-radius:15%;border-style:double;}
+.sx-cinematic[data-theme=water] .sx-cinematic-ring{border-radius:50%;border-style:double;}
+.sx-cinematic[data-theme=water] .sx-cinematic-pixels i{border-radius:50%;background:transparent;border:1px solid var(--cinematic-accent);}
+.sx-cinematic[data-theme=nature] .sx-cinematic-pixels i{width:7px;border-radius:75% 0 75% 0;}
+.sx-cinematic[data-theme=space] .sx-cinematic-pixels i,.sx-cinematic[data-theme=ice] .sx-cinematic-pixels i{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.sx-cinematic[data-theme=fire] .sx-cinematic-field{background:radial-gradient(ellipse at 50% 90%,color-mix(in srgb,var(--cinematic-accent) 34%,transparent),transparent 70%);}
+@keyframes sx-cine-charge{from{opacity:.08;transform:scale(.88)}to{opacity:.75;transform:scale(1)}}
+@keyframes sx-cine-expand{from{transform:translate(-50%,-50%) rotateX(56deg) scale(.5);opacity:.85}to{transform:translate(-50%,-50%) rotateX(56deg) scale(1.45);opacity:0}}
+@keyframes sx-cine-contract{from{transform:translate(-50%,-50%) rotateX(56deg) scale(1.36);opacity:.28}to{transform:translate(-50%,-50%) rotateX(56deg) scale(.72);opacity:.72}}
+@keyframes sx-cine-scan{0%{top:85%;opacity:.1}35%{opacity:.85}100%{top:15%;opacity:0}}
+@keyframes sx-cine-scatter{0%{opacity:0;transform:translate(0,0) scale(.35)}26%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(90deg) scale(.2)}}
+@keyframes sx-cine-gather{0%{opacity:.05;transform:translate(var(--dx),var(--dy)) rotate(90deg)}30%{opacity:.8}100%{opacity:0;transform:translate(0,0) scale(.25)}}
+@keyframes sx-cine-bloom{0%{opacity:.68;transform:scale(.86)}100%{opacity:0;transform:scale(1.2)}}
+@keyframes sx-cine-fade{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sx-cinematic{display:none!important}}
+html[data-motion=off] .sx-cinematic,.sx-stage[data-floating=true] .sx-cinematic{display:none!important}

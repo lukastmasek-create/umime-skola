@@ -20,7 +20,8 @@ import {
   type Slot,
 } from "@/lib/avatar-custom";
 import { legacyEvolutionSpec } from "@/lib/voxel-legacy-characters";
-import { playCompanionMorph } from "@/lib/game-fx";
+import { playCinematicPhase } from "@/lib/game-fx";
+import {cinematicObserver,type CinematicEvent} from "@/lib/character-cinematic";
 import type { StageView } from "@/components/stage-view";
 import { createProfileStage, type ShowcaseBounds } from "./profile-stage-3d";
 import {
@@ -135,6 +136,7 @@ export default function Avatar3D({
   morphStyle,
   clickTransforms,
   onTransform,
+  onCinematic,
   viewRef,
   maxPixelRatio = 2,
   showcaseStage = false,
@@ -160,6 +162,7 @@ export default function Avatar3D({
   // Kliknutí na postavu ji promění (místo radosti), když má svůj tvar; onTransform hlásí nový stav.
   clickTransforms?: boolean;
   onTransform?: (state: FormState) => void;
+  onCinematic?: (event:CinematicEvent)=>void;
   // Volitelné ovládání pohledu zvenku (zoom, otočení, reset), viz stage-view.ts.
   viewRef?: { current: StageView | null };
   // Strop poměru pixelů vykreslování (výchozí 2, jako dřív).
@@ -185,9 +188,9 @@ export default function Avatar3D({
     moodRef.current = mood;
   }, [mood]);
   // Callbacky v refu, aby se scéna nestavěla znovu při každém renderu rodiče.
-  const handlers = useRef({ onReady, onError, onParts, onTransform, clickTransforms, morphStyle });
+  const handlers = useRef({ onReady, onError, onParts, onTransform, onCinematic, clickTransforms, morphStyle });
   useEffect(() => {
-    handlers.current = { onReady, onError, onParts, onTransform, clickTransforms, morphStyle };
+    handlers.current = { onReady, onError, onParts, onTransform, onCinematic, clickTransforms, morphStyle };
   });
   // Úpravy vzhledu se použijí bez nového sestavení scény.
   const formSpec = useRef(forms);
@@ -381,7 +384,6 @@ export default function Avatar3D({
         shape = ready?.shape ?? createVoxelForm(list[index], palettePose, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
-        if(presentation&&!still)playCompanionMorph(characterId??src,list[index].kind,"start");
         const choreography=legacyEvolutionSpec(list[index]);
         presentation?.focus(stageBounds(shape.stageBounds),still?undefined:{from:leaving?stageBounds(leaving.stageBounds):avatarBounds,duration:choreography?.duration??1.55,accent:choreography?.accent});
         model.visible = false;
@@ -395,6 +397,7 @@ export default function Avatar3D({
           style: style ?? choreography?.style ?? morphStyleForForm(list[index]),
           duration: choreography?.duration,
           energyColor: choreography?.accent,
+          onPhase:presentation?cinematicObserver(characterId??src,list[index].kind,choreography?.duration??1.55,choreography?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);playCinematicPhase(e);}}):undefined,
           dissolve: { source: inFlight ? null : leaving?.group ?? model },
         });
         else prepareNext();
@@ -405,7 +408,7 @@ export default function Avatar3D({
       const leavingPose = leaving.capture();
       shape = null;
       shapeIndex = -1;
-      if(presentation&&!still)playCompanionMorph(characterId??src,"base","start");      if (prepared) retired.push(prepared.shape);
+      if (prepared) retired.push(prepared.shape);
       prepared = null;
       leaving.group.visible = false;
       retired.push(leaving);
@@ -416,6 +419,7 @@ export default function Avatar3D({
         model.visible = false;
         morph = startVoxelMorph(pivot, model, character, inFlight ?? leavingPose, {
           stage,
+          onPhase:presentation?cinematicObserver(characterId??src,"base",1.55,undefined,e=>{if(!disposed){handlers.current.onCinematic?.(e);playCinematicPhase(e);}}):undefined,
           style: style ?? "cascade",
           dissolve: { source: inFlight ? null : leaving.group },
         });
@@ -907,7 +911,6 @@ export default function Avatar3D({
       pivot.scale.set(shown.sx, shown.sy, shown.sx);
       if (shape?.group.visible && !still && !morph) shape.animate((shapeTime += dt), dt);
       if (morph && (still || !morph.update(dt))) {
-        if(presentation&&!still)playCompanionMorph(characterId??src,shapeIndex<0?"base":formSpec.current?.[shapeIndex]?.kind??"base","reveal");
         morph.finish();
         morph = null;
         prepareNext();

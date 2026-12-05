@@ -1,3 +1,4 @@
+import type {CinematicEvent} from "./character-cinematic";
 // Zvuky her jsou syntetizované přes Web Audio, takže nepotřebují žádné soubory.
 // AudioContext vzniká až při první interakci (prohlížeče ho předtím blokují).
 
@@ -322,5 +323,26 @@ export function playCompanionMorph(id:string,kind:string,phase:"start"|"reveal")
     const intervals=school==="ocean"?[1,1.5,2.4]:school==="frost"?[2,3.01,4.7]:school==="machine"?[1,2,2.5]:school==="fire"?[1,1.25,2]:school==="space"?[1,1.618,2.618]:school==="nature"?[1,1.33,1.78]:[1,1.5,2.25];
     play(intervals.map((ratio,i)=>({freq:base*1.5*ratio,at:i*.066,dur:.12+i*.045,type:school==="machine"&&i===0?"triangle":"sine",vol:i===2?.025:.038})));
     if(school==="machine"||school==="fire")morphTexture(.075,.026,school==="machine"?1800:780,"bandpass");
+  }
+}
+
+/** Short phase cues follow actual morph frames, including slow frames and interruption. */
+export function playCinematicPhase(event:CinematicEvent){
+  if(typeof document==="undefined"||document.hidden||isMuted()||event.phase==="idle"||event.phase==="recovery")return;
+  const {id,kind,phase,theme,reverse}=event;
+  if(phase==="activation"){playCompanionMorph(id,kind,"start");return;}
+  if(phase==="reveal"){playCompanionMorph(id,kind,"reveal");return;}
+  let hash=0;for(const c of id)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
+  const f=170+hash%130;
+  if(phase==="anticipation"){
+    play([{freq:f*.7,to:f*(reverse?.48:1.04),dur:.13,type:"sine",vol:.018}]);return;
+  }
+  if(phase==="deconstruction"){
+    morphTexture(.10,.024,theme==="metal"?2500:theme==="water"?520:theme==="ice"?3200:1120,theme==="metal"||theme==="ice"?"highpass":"bandpass");
+    play([{freq:f*1.6,to:f*.8,dur:.13,type:theme==="metal"?"triangle":"sine",vol:.015}]);return;
+  }
+  if(phase==="reconstruction"){
+    const ratios=kind==="car"?[1,1.3,1.7]:kind==="plane"?[1,1.5,2.1]:kind==="ship"?[.7,1,1.4]:theme==="space"?[1,1.618,2.618]:[1,1.25,1.5];
+    play(ratios.map((ratio,i)=>({freq:f*ratio,at:i*.043,dur:.085,type:theme==="metal"?"triangle":"sine",vol:.018})));
   }
 }

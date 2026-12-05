@@ -11,7 +11,8 @@ import {
 } from "./voxel-morph";
 import { compileVoxelForms, createVoxelFigure, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { FormState } from "./Avatar3D";
-import { playCompanionMorph } from "@/lib/game-fx";
+import { playCinematicPhase } from "@/lib/game-fx";
+import {cinematicObserver,type CinematicEvent} from "@/lib/character-cinematic";
 import type { StageView } from "./stage-view";
 import { createProfileStage, evolutionStageIdle } from "./profile-stage-3d";
 import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
@@ -33,6 +34,7 @@ export default function VoxelAvatar3D({
   morphStyle,
   clickTransforms,
   onTransform,
+  onCinematic,
   onReady,
   onError,
   viewRef,
@@ -46,6 +48,7 @@ export default function VoxelAvatar3D({
   morphStyle?: VoxelMorphStyle;
   clickTransforms?: boolean;
   onTransform?: (state: FormState) => void;
+  onCinematic?: (event:CinematicEvent)=>void;
   onReady: () => void;
   onError: () => void;
   // Volitelné ovládání pohledu zvenku (zoom, otočení, reset), viz stage-view.ts.
@@ -61,9 +64,9 @@ export default function VoxelAvatar3D({
     ratioRef.current = maxPixelRatio;
     applyRatioRef.current();
   }, [maxPixelRatio]);
-  const handlers = useRef({ onReady, onError, onTransform, clickTransforms, forms, morphStyle });
+  const handlers = useRef({ onReady, onError, onTransform, onCinematic, clickTransforms, forms, morphStyle });
   useEffect(() => {
-    handlers.current = { onReady, onError, onTransform, clickTransforms, forms, morphStyle };
+    handlers.current = { onReady, onError, onTransform, onCinematic, clickTransforms, forms, morphStyle };
   });
   const traitsKey = JSON.stringify(traits);
 
@@ -212,7 +215,6 @@ export default function VoxelAvatar3D({
         shape = ready?.shape ?? createVoxelForm(list[index], characterPose ?? start, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
-        if(presentation&&!still)playCompanionMorph(figureTraits.id??"voxel",list[index].kind,"start");
         const choreography = legacyEvolutionSpec(list[index]) ?? branchVariantSpec(list[index]) ?? themedVehicleSpec(list[index]) ?? evolutionFormSpec(list[index].kind) ?? evolution;
         const duration = choreography?.duration ?? 1.55;
         presentation?.focus(shape.stageBounds, still ? undefined : {from:leaving?.stageBounds ?? figure.stageBounds,duration,accent:choreography?.accent});
@@ -227,6 +229,7 @@ export default function VoxelAvatar3D({
           style: morphStyle ?? choreography?.style ?? morphStyleForForm(list[index]),
           duration,
           energyColor: choreography?.accent,
+          onPhase:presentation?cinematicObserver(figureTraits.id??"voxel",list[index].kind,duration,choreography?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);playCinematicPhase(e);}}):undefined,
           dissolve: { source: inFlight ? null : leaving?.group ?? figure.group },
         });
         else prepareNext();
@@ -241,7 +244,7 @@ export default function VoxelAvatar3D({
       prepared = null;
       shape = null;
       shapeIndex = -1;
-      if(presentation&&!still)playCompanionMorph(figureTraits.id??"voxel","base","start");      figure.group.visible = true;
+      figure.group.visible = true;
       presentation?.focus(figure.stageBounds, still ? undefined : {from:leaving.stageBounds,duration:evolution?.duration ?? 1.55,accent:evolution?.accent});
       if(still) presentation?.setAccent(evolution?.accent);
       if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, {
@@ -249,6 +252,7 @@ export default function VoxelAvatar3D({
         style: morphStyle ?? evolution?.style ?? "cascade",
         duration: evolution?.duration,
         energyColor: evolution?.accent,
+        onPhase:presentation?cinematicObserver(figureTraits.id??"voxel","base",evolution?.duration??1.55,evolution?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);playCinematicPhase(e);}}):undefined,
         dissolve: { source: inFlight ? null : leaving.group },
       });
       else prepareNext();
@@ -357,7 +361,6 @@ export default function VoxelAvatar3D({
         if(!presentation) applyCamera();
       }
       if (morph && (still || !morph.update(dt))) {
-        if(presentation&&!still)playCompanionMorph(figureTraits.id??"voxel",shapeIndex<0?"base":handlers.current.forms[shapeIndex]?.kind??"base","reveal");
         morph.finish();
         morph = null;
         prepareNext();

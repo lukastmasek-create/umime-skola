@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import "./stage.css";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
+import { CinematicEffects } from "./CinematicEffects";
+import type {CinematicEvent} from "@/lib/character-cinematic";
 
 import type { StageView } from "@/components/stage-view";
 import { STAGE_ZOOM_MAX, STAGE_ZOOM_MIN } from "@/components/stage-view";
@@ -57,6 +59,8 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const advanceRef = useRef<(() => void) | null>(null);
   const [previewId, setPreviewId] = useState<EvolutionCharacterId | null>(null);
   const [formState, setFormState] = useState<FormState>({ on: false, back: false });
+  const [cinematic,setCinematic]=useState<CinematicEvent|null>(null);
+  const onCinematic=useCallback((event:CinematicEvent)=>setCinematic(event.phase==="idle"?null:event),[]);
   const cs = locale === "cs";
   const previewLabel = previewId ? EVOLUTION_SHOWCASE[previewId][cs ? "cs" : "name"] : avatarLabel;
   const availableForms = previewId ? evolutionShowcaseForms(previewId) : getProfileAvatarForms(appearance.avatar);
@@ -71,6 +75,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const [dismissed, setDismissed] = useState(false);
   const drawerOpen=wardrobeOpen;
   const [classicModel,setClassicModel]=useState(false);
+  useEffect(()=>setCinematic(null),[appearance.avatar,previewId,drawerOpen,classicModel]);
   const flipFrom = useRef<DOMRect | null>(null);
   const anim = useRef<Animation | null>(null);
   const outRef = useRef(false);
@@ -281,6 +286,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
               classicModel={drawerOpen||classicModel}
               advanceRef={advanceRef}
               onFormChange={setFormState}
+              onCinematic={onCinematic}
               className="h-full w-full"
               svgSize={140}
               transformLabels={transformLabels}
@@ -290,6 +296,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
               maxPixelRatio={q.pixelRatio}
             />
           </div>
+          <CinematicEffects event={cinematic} quality={quality} cs={cs}/>
           <div className="sx-stage-rim" aria-hidden="true" />
         </div>
 
