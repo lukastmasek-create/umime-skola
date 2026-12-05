@@ -249,7 +249,21 @@
 .sw-sample-body ol { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style-position: inside; }
 @media (min-width: 640px) { .sw-sample-body ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .sw-sample-body li { padding: 0.55rem 0.8rem; border-radius: 8px; background: rgba(255, 255, 255, 0.08); overflow-wrap: anywhere; }
-.sw-sample-body details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--sw-a); font-weight: 700; }
+.sw-sample-solution > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  cursor: pointer;
+  color: var(--sw-a);
+  font-weight: 700;
+}
+.sw-sample-solution > summary::-webkit-details-marker { display: none; }
+.sw-solution-marker { flex: none; }
+.sw-sample-solution[open] .sw-solution-marker { rotate: 90deg; }
+.sw-sample-solution:not([open]) .sw-solution-hide,
+.sw-sample-solution[open] .sw-solution-show { display: none; }
 
 /* ---------- Sekce ---------- */
 .sw-sec { margin-top: 2.5rem; }
