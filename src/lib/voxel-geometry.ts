@@ -230,11 +230,11 @@ if (vVoxelCell.w < 0.5) {
 // created separately (one cylinder per gate) are voxelized only once.
 export type VoxelCache = Map<unknown, THREE.BufferGeometry | null>;
 
-function cacheKey(geo: THREE.BufferGeometry, unit: number, minCells: number): unknown {
+function cacheKey(geo: THREE.BufferGeometry, unit: number, minCells: number, maxCells: number): unknown {
   const params = (geo as THREE.BufferGeometry & { parameters?: unknown }).parameters;
   if (!params || geo.type === "ExtrudeGeometry" || geo.type === "ShapeGeometry") return geo;
   try {
-    return `${geo.type}|${JSON.stringify(params)}|${unit}|${minCells}`;
+    return `${geo.type}|${JSON.stringify(params)}|${unit}|${minCells}|${maxCells}`;
   } catch {
     return geo;
   }
@@ -244,7 +244,8 @@ function cacheKey(geo: THREE.BufferGeometry, unit: number, minCells: number): un
 // (shared kit geometry is voxelized once). Textured, sprite-like or flagged meshes stay smooth.
 // `minCells`: how many cubes small parts get across at least (more = finer faces, more triangles).
 // `look` adds the avatar-style seams and per-cube tint (see applyVoxelLook).
-export function voxelizeObject(root: THREE.Object3D, unit: number, cache: VoxelCache, minCells = 8, look = false) {
+// `maxCells` caps cubes along the longest side of one part (more = finer large parts, more triangles).
+export function voxelizeObject(root: THREE.Object3D, unit: number, cache: VoxelCache, minCells = 8, look = false, maxCells = 48) {
   // Parts later in the tree are usually details on earlier ones, so each gets a slightly larger lift.
   let order = 0;
   root.traverse((obj) => {
@@ -253,11 +254,11 @@ export function voxelizeObject(root: THREE.Object3D, unit: number, cache: VoxelC
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     // Textured surfaces would lose their UVs; faint glass, beams and shadows read better smooth.
     if (mats.some((m) => (m as THREE.MeshBasicMaterial).map || (m.transparent && m.opacity < 0.5))) return;
-    const key = cacheKey(mesh.geometry, unit, minCells);
+    const key = cacheKey(mesh.geometry, unit, minCells, maxCells);
     let voxel = cache.get(key);
     order++;
     if (voxel === undefined) {
-      voxel = voxelizeGeometry(mesh.geometry, unit, 48, Math.min(order, 40) * unit * 0.012, minCells);
+      voxel = voxelizeGeometry(mesh.geometry, unit, maxCells, Math.min(order, 40) * unit * 0.012, minCells);
       cache.set(key, voxel);
     }
     if (voxel) {

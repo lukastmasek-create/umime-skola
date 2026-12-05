@@ -829,6 +829,15 @@ function buildBoss(): Boss {
 
 // ----- Vesmír
 
+function lowEndDevice(): boolean {
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  return (
+    window.matchMedia("(pointer: coarse)").matches ||
+    (nav.hardwareConcurrency ?? 8) <= 4 ||
+    (nav.deviceMemory ?? 8) <= 4
+  );
+}
+
 // Souřadnice v mřížce kostek pro shader se spárami (applyVoxelLook): poloha / velikost kostky.
 // `centered`: tvary z voxel-primitives mají hrany kostek na poloviční mřížce kolem středu.
 function gridCells(geo: THREE.BufferGeometry, cell: number, centered = false) {
@@ -1081,6 +1090,8 @@ export function RunnerGame({
     mount.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(FOG, 70, 240);
+    // Hustota kostek: telefony, tablety a slabší počítače dostanou hrubší kostky (1,5×), ať hra běží plynule.
+    const vox = lowEndDevice() ? 1.5 : 1;
     const tmpColor = new THREE.Color();
     const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 500);
     scene.add(new THREE.HemisphereLight(0xcdbfff, 0x2a1a7a, 1.15));
@@ -1162,21 +1173,21 @@ export function RunnerGame({
       applyVoxelLook(m);
       return m;
     };
-    const giant = new THREE.Mesh(voxelPlanet(42, ["#ffb347", "#ffd9a0", "#e8843a", "#fff0cf", "#c9622b"], 1, 15), planetMat());
+    const giant = new THREE.Mesh(voxelPlanet(42, ["#ffb347", "#ffd9a0", "#e8843a", "#fff0cf", "#c9622b"], 1, Math.round(24 / vox)), planetMat());
     giant.position.set(-120, 62, -390);
     scene.add(giant);
-    const ringGeo = voxelDisc(88, 88 / 30.5, 30, 58);
-    gridCells(ringGeo, 88 / 30.5, true);
+    const ringGeo = voxelDisc(88, 88 / 60.5, 60, 58);
+    gridCells(ringGeo, 88 / 60.5, true);
     const ringMat = new THREE.MeshBasicMaterial({ color: 0xf2c58a, transparent: true, opacity: 0.78, fog: false });
     applyVoxelLook(ringMat);
     const giantRing = new THREE.Mesh(ringGeo, ringMat);
     giantRing.position.copy(giant.position);
     giantRing.rotation.set(-0.25, 0, 0.35);
     scene.add(giantRing);
-    const blue = new THREE.Mesh(voxelPlanet(30, ["#2a6bff", "#3fd0ff", "#37c26a", "#1c46c9", "#a8ffe0"], 2, 12), planetMat());
+    const blue = new THREE.Mesh(voxelPlanet(30, ["#2a6bff", "#3fd0ff", "#37c26a", "#1c46c9", "#a8ffe0"], 2, Math.round(19 / vox)), planetMat());
     blue.position.set(120, 100, -410);
     scene.add(blue);
-    const moon = new THREE.Mesh(voxelPlanet(6, ["#dcd6ff", "#c4bdf0", "#e8e4ff"], 4, 4), planetMat());
+    const moon = new THREE.Mesh(voxelPlanet(6, ["#dcd6ff", "#c4bdf0", "#e8e4ff"], 4, Math.round(8 / vox)), planetMat());
     scene.add(moon);
     const satellite = new THREE.Group();
     const satBody = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 1.6), new THREE.MeshLambertMaterial({ color: 0xeeeeee, fog: false }));
@@ -1187,12 +1198,12 @@ export function RunnerGame({
       satellite.add(panel);
     }
     scene.add(satellite);
-    const mars = new THREE.Mesh(voxelPlanet(15, ["#ff5a3d", "#d9381e", "#ff9a6b", "#a62a14"], 3, 8), planetMat());
+    const mars = new THREE.Mesh(voxelPlanet(15, ["#ff5a3d", "#d9381e", "#ff9a6b", "#a62a14"], 3, Math.round(12 / vox)), planetMat());
     mars.position.set(35, 52, -300);
     scene.add(mars);
     const sunMat = new THREE.MeshBasicMaterial({ color: 0xfff6d0, fog: false });
     applyVoxelLook(sunMat, 0.6);
-    const star = new THREE.Mesh(voxelPlanet(16, ["#fff6d0"], 0, 7), sunMat);
+    const star = new THREE.Mesh(voxelPlanet(16, ["#fff6d0"], 0, Math.round(12 / vox)), sunMat);
     star.position.set(-30, 150, -430);
     scene.add(star);
     const starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(255,240,180,0.9)"), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
@@ -1486,18 +1497,20 @@ export function RunnerGame({
     const voxCache: VoxelCache = new Map();
     const crewCache: VoxelCache = new Map();
     // Kostky jsou hrubší a mají viditelné spáry a odstíny (applyVoxelLook), jako voxelové avatary v profilu.
-    voxelizeObject(hero.g, 0.045, voxCache, 5, true);
-    for (const m of members) voxelizeObject(m.h.g, 0.07, crewCache, 4, true);
-    voxelizeObject(boss.root, 0.14, voxCache, 5, true);
-    for (const u of ufos) voxelizeObject(u.g, 0.14, voxCache, 5, true);
-    for (const r of rockets) voxelizeObject(r.g, 0.14, voxCache, 5, true);
-    for (const b of blobs) voxelizeObject(b.g, 0.07, voxCache, 4, true);
-    for (const b of beacons) voxelizeObject(b.g, 0.09, voxCache, 4, true);
-    for (const o of gateObjs) voxelizeObject(o.g, 0.1, voxCache, 5, true);
-    for (const c of coinList) voxelizeObject(c.pivot, 0.07, voxCache, 5, true);
-    for (const r of rocks) voxelizeObject(r.m, 0.17, voxCache, 6, true);
-    for (const c of crystals) voxelizeObject(c.g, 0.1, voxCache, 4, true);
-    voxelizeObject(satellite, 0.4, voxCache, 4, true);
+    // Jemná mřížka (kolem 500 tisíc trojúhelníků ve scéně, na slabších zařízeních zhruba třetina): nejjemnější kostky má hrdina a parta před kamerou,
+    // velké díly (boss, talíře) smějí mít až 96 kostek na délku.
+    voxelizeObject(hero.g, 0.03 * vox, voxCache, 7, true, 96);
+    for (const m of members) voxelizeObject(m.h.g, 0.045 * vox, crewCache, 6, true, 96);
+    voxelizeObject(boss.root, 0.075 * vox, voxCache, 7, true, 96);
+    for (const u of ufos) voxelizeObject(u.g, 0.08 * vox, voxCache, 6, true, 96);
+    for (const r of rockets) voxelizeObject(r.g, 0.08 * vox, voxCache, 6, true, 96);
+    for (const b of blobs) voxelizeObject(b.g, 0.045 * vox, voxCache, 6, true, 96);
+    for (const b of beacons) voxelizeObject(b.g, 0.075 * vox, voxCache, 5, true, 96);
+    for (const o of gateObjs) voxelizeObject(o.g, 0.07 * vox, voxCache, 6, true, 96);
+    for (const c of coinList) voxelizeObject(c.pivot, 0.045 * vox, voxCache, 7, true, 96);
+    for (const r of rocks) voxelizeObject(r.m, 0.13 * vox, voxCache, 7, true, 96);
+    for (const c of crystals) voxelizeObject(c.g, 0.09 * vox, voxCache, 4, true, 96);
+    voxelizeObject(satellite, 0.2 * vox, voxCache, 6, true, 96);
 
     // ----- Velikost
     const resize = () => {
