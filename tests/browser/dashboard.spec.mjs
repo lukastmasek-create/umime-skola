@@ -67,8 +67,8 @@ test("overview artwork loads and ambient animation respects motion settings", as
   const scene = page.locator(".dash-hero-scene");
   const voxy = scene.locator(".dash-hero-voxy");
   const cat = scene.locator(".dash-hero-cat");
-  const skyAnimation = () => page.locator(".dash-night-sky").evaluate(el => getComputedStyle(el, "::before").animationName);
-  await expect.poll(skyAnimation).toBe("dash-sky-drift");
+  const skyAnimation = () => page.locator("body").evaluate(el => getComputedStyle(el, "::after").animationName);
+  await expect.poll(skyAnimation).toBe("dash-sky-twinkle");
   await expect(voxy).toHaveCSS("animation-name", "dash-hero-voxy-walk");
   await expect(cat).toHaveCSS("animation-name", "dash-hero-cat-walk");
 
