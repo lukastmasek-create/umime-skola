@@ -50,7 +50,7 @@ type Resolved = { kind: "correct" | "wrong" | "missed"; pts?: number };
 const AUTO_CONTINUE_MS = { correct: 4500, other: 7000 };
 const BASE_FIRE_COOLDOWN = 0.35;
 const WAVE_COUNTDOWN_BEATS = 3;
-const WAVE_COUNTDOWN_BEAT_MS = 1250;
+const WAVE_COUNTDOWN_BEAT_MS = 650;
 
 // Obtížnost: snadná je výchozí. Zpomaluje hru, prodlužuje čas na otázku, přidává životy a nápovědy.
 type Difficulty = "easy" | "normal" | "hard";
