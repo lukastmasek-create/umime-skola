@@ -27,6 +27,7 @@ const sectionNavLabel = tr8("Sekce kurzu", "Course sections", "Kursbereiche", "�
 
 const sampleLabel = tr8("Ukázková otázka", "Sample question", "Beispielfrage", "Пример вопроса", "Приклад запитання", "例題", "Pregunta de ejemplo", "Question d’exemple");
 const solutionLabel = tr8("Zobrazit řešení", "Show solution", "Lösung anzeigen", "Показать решение", "Показати розв’язок", "解答を見る", "Mostrar solución", "Afficher la solution");
+const hideSolutionLabel = tr8("Skrýt řešení", "Hide solution", "Lösung ausblenden", "Скрыть решение", "Приховати розв’язок", "解答を隠す", "Ocultar solución", "Masquer la solution");
 
 const DIFFICULTIES = [1, 2, 3, 4, 5];
 
@@ -208,8 +209,12 @@ export default async function CoursePage({
               <ol>
                 {sample.options.map((option, index) => <li key={index}>{option}</li>)}
               </ol>
-              <details className="mt-4">
-                <summary>{solutionLabel[locale]}</summary>
+              <details className="sw-sample-solution mt-4">
+                <summary>
+                  <span className="sw-solution-marker" aria-hidden="true">▸</span>
+                  <span className="sw-solution-show">{solutionLabel[locale]}</span>
+                  <span className="sw-solution-hide">{hideSolutionLabel[locale]}</span>
+                </summary>
                 <p className="mt-2"><strong>{sample.options[sample.correctIndex]}</strong>{sample.explanation && <> · {sample.explanation}</>}</p>
               </details>
             </div>
