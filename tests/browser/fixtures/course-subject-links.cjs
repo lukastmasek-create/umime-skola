@@ -9,7 +9,7 @@ const rows = [
 const match = (row, where) =>
   (!where.grade || row.grade === where.grade) && (!where.subject || row.subject === where.subject);
 globalThis.prisma = { course: {
-  findMany: async ({ where }) => rows.filter((row) => match(row, where)),
+  findMany: async ({ where, take }) => rows.filter((row) => match(row, where)).slice(0, take),
   groupBy: async ({ where }) => [...new Set(rows.map((row) => row.subject))].map((subject) => ({
     subject, _count: { _all: rows.filter((row) => row.subject === subject && match(row, where)).length },
   })),

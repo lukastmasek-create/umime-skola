@@ -22,14 +22,20 @@ import { courseQueryFilter } from "@/lib/course-search";
 import { CourseSearch } from "@/components/CourseSearch";
 import { SubjectCards } from "@/components/SubjectCards";
 import { GradeSlider } from "@/components/GradeSlider";
+import type { Prisma } from "@prisma/client";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { tr8 } from "@/i18n/config";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import { CourseCatalogCardLink } from "./CourseCatalogCardLink";
 
 // Přehled bez vybraného předmětu ukazuje z každého předmětu jen pár kurzů a odkaz na celý seznam,
 // jinak by stránka měla stovky karet (na mobilu přes 100 000 px).
-const PREVIEW_PER_SUBJECT = 6;
+const PREVIEW_PER_SUBJECT = 2;
+const COURSE_CARD_QUERY = {
+  orderBy: [{ subject: "asc" }, { section: "asc" }, { title: "asc" }, { id: "asc" }],
+  select: { id: true, title: true, slug: true, description: true, subject: true, section: true, grade: true },
+} satisfies Prisma.CourseFindManyArgs;
 const ALL_SUBJECT_COURSES = tr8(
   "Všechny kurzy: {subject}",
   "All courses: {subject}",
@@ -45,15 +51,7 @@ const CLEAR_FILTERS = tr8("Zrušit filtry", "Clear filters", "Filter zurücksetz
 
 export const revalidate = 0;
 
-type Course = {
-  id: string;
-  title: string;
-  slug: string;
-  description: string | null;
-  subject: SubjectValue | null;
-  section: string | null;
-  grade: number | null;
-};
+type Course = Prisma.CourseGetPayload<typeof COURSE_CARD_QUERY>;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; category: string }> }): Promise<Metadata> {
   const { locale, category: slug } = await params;
@@ -88,7 +86,8 @@ export default async function CategoryPage({
     return `/${locale}/kurzy/${category.slug}${suffix}${subjectSlug || clearSearch ? `#${COURSE_RESULTS_ANCHOR}` : ""}`;
   };
 
-  const counts = new Map<string, number>();
+  const previewSubjects = !selectedSubject && !query;
+  const counts = new Map<SubjectValue | null, number>();
   let courses: Course[] = [];
   let loadFailed = false;
   try {
@@ -98,23 +97,34 @@ export default async function CategoryPage({
       grade: selectedGrade,
     };
     const [rows, grouped] = await Promise.all([
-      prisma.course.findMany({
+      previewSubjects ? [] : prisma.course.findMany({
+        ...COURSE_CARD_QUERY,
         where: { ...scope, subject: selectedSubject?.value },
-        orderBy: [{ subject: "asc" }, { section: "asc" }, { title: "asc" }],
-        select: { id: true, title: true, slug: true, description: true, subject: true, section: true, grade: true },
       }),
-      selectedSubject ? prisma.course.groupBy({ by: ["subject"], where: scope, _count: { _all: true } }) : null,
+      previewSubjects || selectedSubject
+        ? prisma.course.groupBy({ by: ["subject"], where: scope, _count: { _all: true }, orderBy: { subject: "asc" } })
+        : null,
     ]);
     courses = rows;
     if (grouped) {
-      for (const row of grouped) if (row.subject) counts.set(row.subject, row._count._all);
+      for (const row of grouped) counts.set(row.subject, row._count._all);
+      if (previewSubjects) {
+        const previews = await Promise.all(grouped.map(({ subject }) => prisma.course.findMany({
+          ...COURSE_CARD_QUERY,
+          where: { ...scope, subject },
+          // Courses without a subject have no dedicated full-list link.
+          take: subject === null ? undefined : PREVIEW_PER_SUBJECT,
+        })));
+        courses = previews.flat();
+      }
     } else {
-      for (const { subject } of rows) if (subject) counts.set(subject, (counts.get(subject) ?? 0) + 1);
+      for (const { subject } of rows) counts.set(subject, (counts.get(subject) ?? 0) + 1);
     }
   } catch (error) {
     // Databáze není dostupná (chybí DATABASE_URL, síť, výpadek). Chybu zalogujeme
     // a stránka řekne, že se nepodařilo načíst, ne že kurzy neexistují.
     console.error("[kurzy] Načtení kurzů selhalo:", error);
+    counts.clear();
     courses = [];
     loadFailed = true;
   }
@@ -125,20 +135,12 @@ export default async function CategoryPage({
   const canClearSearch = !loadFailed && query && hasSearchCandidates;
   const canClearFilters = !loadFailed && (selectedSubject || selectedGrade);
 
-  // Seskupení: předmět -> kategorie (obor) -> kurzy. V přehledu (bez předmětu a hledání) jen ukázka.
-  const collapsed = !selectedSubject && !query;
-  const totals = new Map<string, number>();
-  for (const course of courses) totals.set(course.subject ?? "OTHER", (totals.get(course.subject ?? "OTHER") ?? 0) + 1);
-  const shown = new Map<string, number>();
-  const groups = new Map<string, Map<string, Course[]>>();
+  // Seskupení: předmět -> kategorie (obor) -> kurzy.
+  const totals = previewSubjects ? counts : new Map<SubjectValue | null, number>();
+  const groups = new Map<SubjectValue | null, Map<string, Course[]>>();
   for (const course of courses) {
-    if (collapsed) {
-      const key = course.subject ?? "OTHER";
-      const n = shown.get(key) ?? 0;
-      if (n >= PREVIEW_PER_SUBJECT) continue;
-      shown.set(key, n + 1);
-    }
-    const subjectKey = course.subject ?? "OTHER";
+    const subjectKey = course.subject;
+    if (!previewSubjects) totals.set(subjectKey, (totals.get(subjectKey) ?? 0) + 1);
     const sectionKey = course.section ?? "";
     if (!groups.has(subjectKey)) groups.set(subjectKey, new Map());
     const sections = groups.get(subjectKey)!;
@@ -245,7 +247,7 @@ export default async function CategoryPage({
           {[...groups.entries()].map(([subjectKey, sections]) => {
             const subject = SUBJECTS.find((s) => s.value === subjectKey);
             return (
-              <section key={subjectKey}>
+              <section key={subjectKey ?? "OTHER"}>
                 <h2
                   className="mb-5 flex items-center gap-3 text-2xl font-bold"
                 >
@@ -271,12 +273,10 @@ export default async function CategoryPage({
                       )}
                       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {items.map((course) => (
-                          <Link
+                          <CourseCatalogCardLink
                             key={course.id}
-                            prefetch={false}
                             href={`/${locale}/kurzy/${category.slug}/${course.slug}${courseReturnQuery}`}
-                            className="card course-paper"
-                            style={{ "--course-accent": subject?.color ?? "var(--edge)" } as React.CSSProperties}
+                            accent={subject?.color ?? "var(--edge)"}
                           >
                             <div className="course-paper-heading">
                               <span className="course-paper-icon" aria-hidden><Icon name={subject?.slug ?? "literatura"} size={30} /></span>
@@ -296,13 +296,13 @@ export default async function CategoryPage({
                               {dict.category.viewLevels}
                               <span aria-hidden="true">→</span>
                             </span>
-                          </Link>
+                          </CourseCatalogCardLink>
                         ))}
                       </div>
                     </div>
                   ))}
                 </div>
-                {collapsed && subject && (totals.get(subjectKey) ?? 0) > PREVIEW_PER_SUBJECT && (
+                {previewSubjects && subject && (totals.get(subjectKey) ?? 0) > PREVIEW_PER_SUBJECT && (
                   <Link
                     prefetch={false}
                     href={filterHref(subject.slug, selectedGrade)}

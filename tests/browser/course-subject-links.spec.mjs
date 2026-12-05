@@ -9,6 +9,7 @@ test.beforeEach(({ page }) => page.addInitScript(() => {
 
 test("Czech course previews name the subject and keep the selected grade", async ({ page }) => {
   await page.goto("/cs/kurzy/zakladni?trida=4");
+  await expect(page.locator(".course-paper")).toHaveCount(6);
   const links = page.locator(".catalog-more");
   await expect(links).toHaveCount(2);
   const math = page.getByRole("link", { name: "Všechny kurzy: Matematika (8)", exact: true });
