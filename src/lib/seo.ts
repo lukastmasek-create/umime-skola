@@ -81,7 +81,6 @@ const STATIC_PAGES = {
   "/obchod": (l) => ({ title: getDictionary(l).nav.shop }),
   "/parta": (l) => ({ title: getSocialText(l).league }),
   "/trziste": (l) => ({ title: getPlayerMarketText(l).title }),
-  "/uzivatelsky-obchod": (l) => ({ title: getCommunityText(l).navMarketplace }),
   "/pokoj": (l) => ({ title: getRoomText(l).nav }),
   "/ucitele": (l) => ({ title: getAudiencePagesText(l).teachers.nav, description: getTeacherIntro(l).subtitle }),
   "/scratch": (l) => ({ title: getScratchText(l).nav, description: getScratchText(l).subtitle }),

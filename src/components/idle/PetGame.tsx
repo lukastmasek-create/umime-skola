@@ -482,9 +482,6 @@ export function PetGame({ locale }: { locale: Locale }) {
             );
           })}
         </div>
-        <Link href={`/${locale}/uzivatelsky-obchod`} className="mt-3 inline-block text-sm font-semibold text-[var(--brand-600)] hover:underline">
-          {t.getMore} →
-        </Link>
       </section>
 
       <div className="mt-5">{speciesPicker(t.switchPet)}</div>

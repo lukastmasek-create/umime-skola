@@ -80,7 +80,6 @@ export function getNavigationGroups(locale: Locale, dict: Dictionary): Group[] {
       label: home.groups.extras,
       items: [
         { key: "pokoj", href: `/${locale}/pokoj`, label: getRoomText(locale).nav },
-        { key: "uzivatelsky-obchod", href: `/${locale}/uzivatelsky-obchod`, label: community.navMarketplace },
         { key: "trziste", href: `/${locale}/trziste`, label: getPlayerMarketText(locale).title },
         { key: "index", href: `/${locale}/pokoj?tab=cards`, label: home.index, noActive: true },
       ],

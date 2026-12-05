@@ -68,11 +68,11 @@ export const PLACES: Place[] = [
   { id: "obchod", kind: "place", icon: "🛍️", model: "obchod", x: -12, z: 6.6, ry: Math.PI, hw: 3.2, hd: 2.6, door: 3.4, href: "/obchod", label: 8 },
   { id: "pekarna", kind: "place", icon: "🥐", model: "pekarna", x: 12, z: 6.6, ry: Math.PI, hw: 3.2, hd: 2.6, door: 3.4, label: 8 },
   { id: "pokoj", kind: "place", icon: "🛏️", model: "pokoj", x: 22, z: 6.6, ry: Math.PI, hw: 3.2, hd: 2.6, door: 3.4, href: "/pokoj", label: 8 },
-  { id: "les", kind: "world", icon: "🧚", model: "strom", x: -50, z: -42, ry: 0.2, hw: 3, hd: 3, door: 3.2, href: "/uzivatelsky-obchod?svet=forest", label: 21 },
-  { id: "hrad", kind: "world", icon: "🏰", model: "hrad", x: 51, z: -44, ry: -0.2, hw: 8.2, hd: 5.4, door: 7, href: "/uzivatelsky-obchod?svet=castle", label: 22 },
-  { id: "pristav", kind: "world", icon: "⚓", model: "molo", x: -55, z: 41, ry: 0, hw: 2.5, hd: 6, door: 0, href: "/uzivatelsky-obchod?svet=pirate", label: 14 },
-  { id: "more", kind: "world", icon: "🐠", model: "podmorske", x: 0, z: 45, ry: 0, hw: 10, hd: 10, door: 0, href: "/uzivatelsky-obchod?svet=sea", label: 10 },
-  { id: "stanice", kind: "world", icon: "🚀", model: "stanice", x: 55, z: 42, ry: 0, hw: 8, hd: 8, door: 0, href: "/uzivatelsky-obchod?svet=space", label: 20 },
+  { id: "les", kind: "world", icon: "🧚", model: "strom", x: -50, z: -42, ry: 0.2, hw: 3, hd: 3, door: 3.2, label: 21 },
+  { id: "hrad", kind: "world", icon: "🏰", model: "hrad", x: 51, z: -44, ry: -0.2, hw: 8.2, hd: 5.4, door: 7, label: 22 },
+  { id: "pristav", kind: "world", icon: "⚓", model: "molo", x: -55, z: 41, ry: 0, hw: 2.5, hd: 6, door: 0, label: 14 },
+  { id: "more", kind: "world", icon: "🐠", model: "podmorske", x: 0, z: 45, ry: 0, hw: 10, hd: 10, door: 0, label: 10 },
+  { id: "stanice", kind: "world", icon: "🚀", model: "stanice", x: 55, z: 42, ry: 0, hw: 8, hd: 8, door: 0, label: 20 },
   // domky obyvatel (každý má svého obyvatele s úkolem)
   // dveře domků míří k nejbližší ulici (jinak by příjezd vedl přes dům)
   { id: "babicka", kind: "home", icon: "👵", model: "domek1", x: -14, z: -24.5, ry: 0, hw: 2.6, hd: 2.4, door: 2.8, label: 7 },
