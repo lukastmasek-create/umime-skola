@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { SubjectWorld } from "@/components/subject-world/SubjectWorld";
 import { getSubjectText } from "@/i18n/subjects";
 import { notFound } from "next/navigation";
@@ -66,6 +67,7 @@ export default async function CourseGamesPage({
   return (
     <div data-world={subject?.slug} className="sw-page">
       <SubjectWorld slug={subject?.slug} />
+      <ReturnNudgeSlot />
       <div className="sw-wrap">
         <LastCourseMark category={categorySlug} course={courseSlug} title={courseTitle} kind="kurz" difficulty={difficulty} />
         <Link href={courseHref} className="sw-back course-action btn-bouncy">

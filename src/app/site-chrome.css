@@ -13,6 +13,14 @@
 /* Gold ring on the always-navy chrome: clearly visible on every header and footer control. */
 .site-header :is(a, button):focus-visible, .site-footer :is(a, button):focus-visible { outline: 3px solid #ffd86b; outline-offset: 3px; }
 
+.streak-nudge-slot { display: contents; }
+.streak-nudge-slot > .streak-nudge {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  align-self: start;
+  inline-size: 100%;
+}
 .streak-nudge,
 .streak-nudge-content {
   transition-property: none;
@@ -97,7 +105,7 @@
   overflow-wrap: anywhere;
 }
 .streak-nudge-action svg { flex: none; }
-.streak-nudge-primary {
+.streak-nudge .streak-nudge-primary {
   border-color: var(--nudge-gold);
   background: var(--nudge-gold);
   color: var(--nudge-ink);

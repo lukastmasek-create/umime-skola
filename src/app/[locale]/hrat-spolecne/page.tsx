@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { GameLibraryNav } from "@/components/GameLibraryNav";
 import { LiveHome } from "@/components/live/LiveHome";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { isLocale } from "@/i18n/config";
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -12,6 +13,7 @@ export default async function PlayTogetherPage({ params }: { params: Promise<{ l
   if (!isLocale(locale)) notFound();
   return (
     <div className="game-library-together">
+      <ReturnNudgeSlot />
       <FullscreenFrame locale={locale} toolbar={<GameLibraryNav locale={locale} current="hrat-spolecne" />}>
         <LiveHome locale={locale} />
       </FullscreenFrame>

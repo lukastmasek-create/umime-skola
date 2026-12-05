@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { SubjectWorld } from "@/components/subject-world/SubjectWorld";
 import "@/components/subject-world/subject-world.css";
 import { getSubjectText } from "@/i18n/subjects";
@@ -177,6 +178,7 @@ export default async function CoursePage({
   return (
     <div data-world={subject?.slug} className="sw-page">
       <SubjectWorld slug={subject?.slug} />
+      <ReturnNudgeSlot />
       <div className="sw-wrap">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         <LastCourseMark category={category.slug} course={course.slug} title={course.title} kind="overview" />

@@ -7,6 +7,7 @@ import { CodeAssistant } from "@/components/CodeAssistant";
 import { CodeHeroShowcase } from "@/components/CodeHeroShowcase";
 import { SectionWave } from "@/components/SectionWave";
 import { HeroSky } from "@/components/HeroSky";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { HeroTitle } from "@/components/HeroTitle";
 import { SketchIcon } from "@/components/SketchIcons";
 import { isLocale } from "@/i18n/config";
@@ -34,6 +35,7 @@ export default async function CodePage({ params }: { params: Promise<{ locale: s
       <div className="zone zone-space">
         <span className="px-stars" aria-hidden />
         <HeroSky comet={false} ship={false} />
+        <ReturnNudgeSlot />
         <section className="gradient-hero relative">
           <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pb-10 pt-12 sm:px-6 sm:pt-16 lg:pb-14 lg:pt-20">
             <div className="flex max-w-3xl flex-col items-center gap-6 text-center">

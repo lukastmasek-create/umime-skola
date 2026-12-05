@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode, type RefCallback } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowRight, Bell, Check, Flame, X } from "lucide-react";
 import { fill } from "@/i18n/profile";
@@ -10,6 +11,11 @@ import type { Locale } from "@/i18n/config";
 const DISMISS_KEY = "umime:nudge-dismissed";
 const REMIND_KEY = "umime:remind";
 const EVENING_HOUR = 16;
+const NudgeSlot = createContext<RefCallback<HTMLDivElement> | null>(null);
+
+export function ReturnNudgeSlot() {
+  return <div ref={useContext(NudgeSlot)} className="streak-nudge-slot" />;
+}
 
 function today() {
   return new Date().toLocaleDateString("sv");
@@ -34,12 +40,18 @@ function write(key: string, value: string) {
 // Večerní upozornění, že série dnes končí. Ukáže se jako lišta nad stránkou a,
 // pokud si to hráč zapnul, i jako oznámení prohlížeče (funguje při otevřeném webu;
 // skutečné push upozornění by potřebovalo server s push službou).
-export function ReturnNudge({ locale }: { locale: Locale }) {
+export function ReturnNudge({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = getDailyText(locale);
   const [streak, setStreak] = useState(0);
   const [remind, setRemind] = useState(false);
   const [canNotify, setCanNotify] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
+  const registerSlot = useCallback((element: HTMLDivElement | null) => {
+    if (!element) return;
+    setSlot(element);
+    return () => setSlot((current) => current === element ? null : current);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,9 +103,7 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
     }
   }
 
-  if (streak <= 0) return null;
-
-  return (
+  const nudge = streak > 0 ? (
     <div className="streak-nudge" data-dismissed={dismissed || undefined} inert={dismissed}>
       <div className="streak-nudge-clip">
         <div className="streak-nudge-surface">
@@ -138,5 +148,12 @@ export function ReturnNudge({ locale }: { locale: Locale }) {
         </div>
       </div>
     </div>
+  ) : null;
+
+  return (
+    <NudgeSlot.Provider value={registerSlot}>
+      {slot ? createPortal(nudge, slot) : nudge}
+      {children}
+    </NudgeSlot.Provider>
   );
 }

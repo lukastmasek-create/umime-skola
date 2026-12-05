@@ -17,6 +17,7 @@ import { HomeContinue } from "@/components/HomeContinue";
 import { AdventCalendar } from "@/components/AdventCalendar";
 import { getTestText } from "@/i18n/test";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { HeroTitle } from "@/components/HeroTitle";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
 import { getHomeAudienceText } from "@/i18n/home-teachers";
@@ -94,6 +95,7 @@ export default async function Home({
   return (
     <div className="space-page home-px">
       <HomeForestBackdrop />
+      <ReturnNudgeSlot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

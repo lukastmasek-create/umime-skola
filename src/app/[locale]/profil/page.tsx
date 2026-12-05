@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { ProfileView } from "@/components/ProfileView";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import "./profile.css";
 import "./profile-motion.css";
 
@@ -42,6 +43,7 @@ export default async function ProfilePage({
         ))}
       </div>
       <div className="profile-fireflies" aria-hidden="true" />
+      <ReturnNudgeSlot />
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-9">
         <ProfileView locale={locale as Locale} />
       </div>

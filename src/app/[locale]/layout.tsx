@@ -165,8 +165,7 @@ export default async function LocaleLayout({
         <OffscreenPause />
         <GlobalShortcuts locale={locale} groups={groups} t={menuText} />
         <main id="obsah" tabIndex={-1} className="world flex-1 outline-none">
-          <ReturnNudge locale={locale as Locale} />
-          {children}
+          <ReturnNudge locale={locale as Locale}>{children}</ReturnNudge>
         </main>
         <footer className="site-footer chrome-px relative">
           <PixelSeam seed={47} className="sf-seam" />

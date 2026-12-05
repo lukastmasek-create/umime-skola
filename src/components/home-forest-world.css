@@ -8,19 +8,6 @@
   --hp-deep: #071b2e;
 }
 
-/* Let the forest fill the reminder and hero in the same main region. */
-.world:has(> .streak-nudge ~ .home-px > .hp-home-forest) {
-  --w-bg: none;
-  --w-pat: none;
-  overflow: clip;
-}
-.world > .streak-nudge ~ .space-page.home-px:has(> .hp-home-forest) {
-  position: static;
-  isolation: auto;
-  overflow: visible;
-  background: transparent;
-}
-
 .home-px .hp-home-forest {
   --forest-blend: clamp(72px, 16svh, 180px);
   position: absolute;

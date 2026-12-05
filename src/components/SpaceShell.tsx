@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SectionWave } from "@/components/SectionWave";
 import { Nebula } from "@/components/SpaceDecor";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 
 // Obal vnitřních stránek ve stylu úvodní stránky: tmavá vesmírná zóna s hvězdami a mlhovinou,
 // neonový nadpis a obsah v panelu `lobby-panel`. Sdílí ho Opakování, Moje mapa, Materiály
@@ -39,6 +40,7 @@ export function SpaceShell({
       <section className="zone zone-space">
         <span className="px-stars" aria-hidden />
         <Nebula className="absolute inset-0 -z-10" />
+        <ReturnNudgeSlot />
         <div className="lobby-panel relative z-10" style={panelStyle}>
           {back && (
             <Link

@@ -93,3 +93,38 @@ for (const [locale, width, motion, on, enabledText, close] of [
     expect(await page.evaluate(() => window.streakTransitions)).toEqual(motion === "full" ? ["entry", "exit"] : []);
   });
 }
+
+test("the streak reminder follows the page backdrop during navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 720 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.setFixedTime(new Date(2026, 11, 4, 20, 0));
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.route("**/api/denni-vyzvy", (route) => route.fulfill({
+    json: { loggedIn: true, streak: { current: 3, atRisk: true } },
+  }));
+
+  const nudge = page.locator(".streak-nudge");
+  async function expectBackdrop(selector) {
+    const backdrop = page.locator(selector);
+    await expect(nudge).toBeVisible();
+    await expect(backdrop).toBeAttached();
+    const art = await backdrop.boundingBox();
+    const reminder = await nudge.boundingBox();
+    expect(art.y).toBeLessThanOrEqual(reminder.y);
+    expect(art.y + art.height).toBeGreaterThanOrEqual(reminder.y + reminder.height);
+  }
+
+  await page.goto("/cs/denni-kviz");
+  await expect(page.locator(".game-page-scenery .streak-nudge")).toBeVisible();
+  await expectBackdrop(".game-page-backdrop");
+  await nudge.getByRole("link").click();
+  await expect(page.locator(".sb-page .streak-nudge")).toBeVisible();
+  await expectBackdrop(".sb-page .pbd");
+  await page.locator('footer a[href="/cs/kontakt"]').click();
+  await expect(page.locator("main > .streak-nudge")).toBeVisible();
+  await expectBackdrop(".pbd--meadow-dawn");
+
+  await page.goto("/cs/kurzy/zakladni?predmet=matematika");
+  await expect(page.locator(".sb-page .streak-nudge")).toBeVisible();
+  await expectBackdrop(".sb-bg");
+});

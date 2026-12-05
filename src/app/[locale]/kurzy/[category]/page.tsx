@@ -27,6 +27,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { tr8 } from "@/i18n/config";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { CourseCatalogGrid } from "./CourseCatalogGrid";
 
 const ALL_SUBJECT_COURSES = tr8(
@@ -145,6 +146,7 @@ export default async function CategoryPage({
           <img className="sb-selected" src={`/home/subjects/${selectedSubject.slug}-bg-v1.webp`} width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
         </div>
       )}
+      <ReturnNudgeSlot />
     <div data-category={category.slug} data-world={selectedSubject?.slug} className="course-catalog mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <h1 className="sb-title mb-1 text-3xl font-bold">
         {dict.categories[category.slug].label}

@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { KurzyHero } from "@/components/KurzyHero";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { getKurzyHeroText } from "@/i18n/kurzy-hero";
 import "./kurzy-cards.css";
 
@@ -39,6 +40,7 @@ export default async function KurzyPage({
           <img src="/home/kurzy/bg-v1.webp" width={1536} height={1024} alt="" decoding="async" fetchPriority="low" />
         </picture>
       </div>
+      <ReturnNudgeSlot />
       <div className="kc-wrap mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <KurzyHero
         eyebrow={hero.eyebrow}

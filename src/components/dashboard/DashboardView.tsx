@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/Avatar";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { useAccount } from "@/lib/use-account";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { isFrameId } from "@/lib/cosmetics";
@@ -140,6 +141,7 @@ export function DashboardView({
         <img src="/home/overview/night-village/landscape.webp?v=2" alt="" width={960} height={1440} decoding="async" />
       </picture>
       <div className="dash-night-sky" aria-hidden="true" />
+      <ReturnNudgeSlot />
       <DashSidebar t={t} hrefs={hrefs} settingsHref={`${p}/nastaveni`} settingsLabel={settingsLabel} />
       <div className="dash-main">
         <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />

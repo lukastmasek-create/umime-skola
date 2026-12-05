@@ -10,6 +10,7 @@ import "@/components/home-forest-world.css";
 import { HomeCountUp } from "@/components/HomeCountUp";
 import { FaqItem } from "@/components/FaqItem";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { PcardTape } from "@/components/PcardArt";
 import { HangIcon } from "@/components/HangDecor";
 import { ResultsPreview } from "@/components/ResultsPreview";
@@ -50,6 +51,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-page home-px">
       <HomeForestBackdrop />
+      <ReturnNudgeSlot />
       <HomeFx />
 
       {/* O nás */}

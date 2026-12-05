@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import type { GameSlug } from "@/lib/games";
 import "./game-page-scenery.css";
 import "./game-compact.css";
@@ -54,6 +55,7 @@ export function GamePageScenery({
       <div className="game-page-backdrop" aria-hidden="true">
         <span className="game-page-sparks" />
       </div>
+      <ReturnNudgeSlot />
       {children}
     </div>
   );

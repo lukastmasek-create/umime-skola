@@ -5,6 +5,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { staticPageMetadata } from "@/lib/seo";
 import StudentFeatureCard from "@/components/StudentFeatureCard";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 
 export const generateMetadata = staticPageMetadata("/zaci");
 
@@ -51,6 +52,7 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
   return (
     <div className="pbd-host relative isolate overflow-hidden">
       <PageBackdrop variant="meadow-dawn" />
+      <ReturnNudgeSlot />
       {/* Měkké barevné pozadí za stránkou */}
       <div
         aria-hidden="true"

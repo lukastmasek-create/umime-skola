@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
+import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 
 // Pixelová sada pro „arkádový“ vzhled: ikony z bitmap, scéna s hvězdami a trávou, nadpis stránky a karta.
 // Bez stavu, funguje na serveru i na klientovi. Styly jsou v globals.css pod `.px-skin`.
@@ -68,6 +69,7 @@ export function PxStage({ children, className = "" }: { children: ReactNode; cla
   return (
     <div className={`px-skin px-stage ${className}`}>
       <span aria-hidden className="px-sky" />
+      <ReturnNudgeSlot />
       <div className="px-stage-in">{children}</div>
       <span aria-hidden className="px-ground" />
     </div>
