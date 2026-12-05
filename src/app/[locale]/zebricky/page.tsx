@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getCommunityText } from "@/i18n/community";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale, tr8, type Locale } from "@/i18n/config";
 import { Avatar } from "@/components/Avatar";
 import { Podium } from "@/components/Podium";
 import { LeaderboardStage } from "@/components/LeaderboardStage";
@@ -49,6 +49,25 @@ function RankBadge({ position }: { position: number }) {
     >
       {position}
     </span>
+  );
+}
+
+const filterNames = {
+  room: tr8("Úniková místnost", "Escape room", "Escape-Raum", "Квест-комната", "Квест-кімната", "脱出ルーム", "Sala de escape", "Salle d’évasion"),
+  scope: tr8("Rozsah žebříčku", "Ranking scope", "Ranglistenbereich", "Группа в рейтинге", "Група в рейтингу", "ランキングの対象", "Ámbito de la clasificación", "Périmètre du classement"),
+  sort: tr8("Řazení škol", "School ranking order", "Schulrangliste sortieren", "Порядок школ", "Порядок шкіл", "学校ランキングの並び順", "Orden de las escuelas", "Ordre des écoles"),
+};
+
+function RankingFilter({ href, current, children }: { href: string; current?: "page" | "true"; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      aria-current={current}
+      className={`pill inline-flex items-center gap-2 px-4 py-2 text-sm ${current ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
+    >
+      {current && <span aria-hidden="true" className="shrink-0 font-bold">✓</span>}
+      <span className="min-w-0 wrap-anywhere">{children}</span>
+    </Link>
   );
 }
 
@@ -186,12 +205,6 @@ export default async function LeaderboardPage({
 
 
   const base = `/${locale}/zebricky`;
-  const chip = (active: boolean) =>
-    `pill px-4 py-2 text-sm ${
-      active
-        ? "bg-[var(--brand-fill)] text-white"
-        : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
-    }`;
 
   const playerList = (
     <>
@@ -354,55 +367,39 @@ export default async function LeaderboardPage({
       </header>
 
       <nav className="site-page-filters" aria-label={t.title}>
-        <Link href={base} className={chip(tab === "hraci")} aria-current={tab === "hraci" ? "page" : undefined}>
-          {t.tabPlayers}
-        </Link>
-        <Link href={`${base}?tab=skola`} className={chip(tab === "skola")} aria-current={tab === "skola" ? "page" : undefined}>
-          {t.tabMySchool}
-        </Link>
-        <Link href={`${base}?tab=skoly`} className={chip(tab === "skoly")} aria-current={tab === "skoly" ? "page" : undefined}>
-          {t.tabSchools}
-        </Link>
-        <Link href={`${base}?tab=unikovky`} className={chip(tab === "unikovky")} aria-current={tab === "unikovky" ? "page" : undefined}>
-          {t.tabEscape}
-        </Link>
-        <Link href={`${base}?tab=hry`} className={chip(tab === "hry")} aria-current={tab === "hry" ? "page" : undefined}>
-          {t.tabIdle}
-        </Link>
+        <RankingFilter href={base} current={tab === "hraci" ? "page" : undefined}>{t.tabPlayers}</RankingFilter>
+        <RankingFilter href={`${base}?tab=skola`} current={tab === "skola" ? "page" : undefined}>{t.tabMySchool}</RankingFilter>
+        <RankingFilter href={`${base}?tab=skoly`} current={tab === "skoly" ? "page" : undefined}>{t.tabSchools}</RankingFilter>
+        <RankingFilter href={`${base}?tab=unikovky`} current={tab === "unikovky" ? "page" : undefined}>{t.tabEscape}</RankingFilter>
+        <RankingFilter href={`${base}?tab=hry`} current={tab === "hry" ? "page" : undefined}>{t.tabIdle}</RankingFilter>
       </nav>
 
       {tab === "unikovky" && (
         <div className="site-page-filters">
-          {escapeText.list.rooms
-            .filter((r) => r.available)
-            .map((r) => (
-              <Link
+          <nav aria-label={filterNames.room[locale]} className="flex min-w-0 flex-wrap gap-[.45rem]">
+            {escapeText.list.rooms.filter((r) => r.available).map((r) => (
+              <RankingFilter
                 key={r.id}
                 href={`${base}?tab=unikovky&room=${r.id}${schoolScope ? "&rozsah=skola" : ""}`}
-                className={chip(roomId === r.id)}
+                current={roomId === r.id ? "true" : undefined}
               >
                 {r.name}
-              </Link>
+              </RankingFilter>
             ))}
-          <span aria-hidden className="mx-1 w-0.5 self-stretch rounded bg-[var(--border-soft)]" />
-          <Link href={`${base}?tab=unikovky&room=${roomId}`} className={chip(!schoolScope)}>
-            {t.scopeAll}
-          </Link>
-          <Link href={`${base}?tab=unikovky&room=${roomId}&rozsah=skola`} className={chip(schoolScope)}>
-            {t.scopeSchool}
-          </Link>
+          </nav>
+          <span aria-hidden className="mx-1 hidden w-0.5 self-stretch rounded bg-[var(--border-soft)] sm:block" />
+          <nav aria-label={filterNames.scope[locale]} className="flex min-w-0 basis-full flex-wrap gap-[.45rem] sm:basis-auto">
+            <RankingFilter href={`${base}?tab=unikovky&room=${roomId}`} current={!schoolScope ? "true" : undefined}>{t.scopeAll}</RankingFilter>
+            <RankingFilter href={`${base}?tab=unikovky&room=${roomId}&rozsah=skola`} current={schoolScope ? "true" : undefined}>{t.scopeSchool}</RankingFilter>
+          </nav>
         </div>
       )}
 
       {tab === "skoly" && (
-        <div className="site-page-filters">
-          <Link href={`${base}?tab=skoly`} className={chip(!sortByAverage)}>
-            {t.total}
-          </Link>
-          <Link href={`${base}?tab=skoly&razeni=prumer`} className={chip(sortByAverage)}>
-            {t.average}
-          </Link>
-        </div>
+        <nav className="site-page-filters" aria-label={filterNames.sort[locale]}>
+          <RankingFilter href={`${base}?tab=skoly`} current={!sortByAverage ? "true" : undefined}>{t.total}</RankingFilter>
+          <RankingFilter href={`${base}?tab=skoly&razeni=prumer`} current={sortByAverage ? "true" : undefined}>{t.average}</RankingFilter>
+        </nav>
       )}
 
       {tab === "hraci" &&
