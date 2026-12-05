@@ -127,7 +127,7 @@ export function Memory({
           backHref={backHref}
         />
       ) : (
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {cards.map((c, i) => {
             const faceUp = open.includes(i) || matched.has(c.pair);
             const isMatched = matched.has(c.pair);
@@ -137,7 +137,7 @@ export function Memory({
                 type="button"
                 onClick={() => flip(i)}
                 aria-label={faceUp ? c.text : "?"}
-                className={`relative flex min-h-24 items-center justify-center rounded-xl border-2 p-2 text-center text-xs font-semibold leading-snug transition-transform duration-200 sm:min-h-28 sm:text-sm ${
+                className={`relative flex min-h-24 min-w-0 items-center justify-center rounded-xl border-2 p-2 text-center text-base font-semibold leading-snug wrap-anywhere transition-transform duration-200 sm:min-h-28 ${
                   isMatched
                     ? "border-[#2ea36b] bg-[#7ee0b0]/25 text-[var(--foreground)]"
                     : faceUp

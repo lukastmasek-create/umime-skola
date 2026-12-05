@@ -552,6 +552,7 @@
   border-radius: 6px;
   font-family: var(--font-display), system-ui, sans-serif;
 }
+.zp-answer > span { min-inline-size: 0; overflow-wrap: anywhere; }
 
 .zp-answer-0 { background: var(--zp-coral); }
 .zp-answer-1 { background: var(--zp-yellow); }
@@ -971,6 +972,9 @@
   }
   .zp-question {
     top: 6.6rem;
+    max-height: calc(100% - 11.6rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .zp-answer {
     flex-direction: column;
@@ -1010,6 +1014,11 @@
   .zp-tempo {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@media (max-width: 480px) {
+  .zp-answers { grid-template-columns: minmax(0, 1fr); }
+  .zp-answer { flex-direction: row; text-align: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {

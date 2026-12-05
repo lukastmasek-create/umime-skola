@@ -47,6 +47,16 @@
   touch-action: pinch-zoom;
 }
 
+.arcade-question {
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  align-self: center;
+  max-block-size: clamp(7.5rem, 34dvh, 18rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+
 .game-page-scenery .game-page :is(.arena-panel, .game-instructions) {
   padding: .5rem .875rem;
 }
@@ -72,7 +82,7 @@
 /* Limit the playfield and its overlays together so a wide window does not increase their height. */
 @media (min-width: 900px) {
   .game-page-scenery .fs-frame:not(.is-fs) .fs-stage[data-intro="false"] {
-    inline-size: min(100%, max(22rem, calc((100svh - 17rem) * var(--arcade-aspect))));
+    inline-size: min(100%, max(22rem, calc((100svh - 22rem) * var(--arcade-aspect))));
     margin-inline: auto;
   }
 }

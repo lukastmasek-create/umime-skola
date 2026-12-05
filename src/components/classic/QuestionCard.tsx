@@ -23,15 +23,14 @@ export function QuestionCard({
   votes?: number[];
   promptRef?: Ref<HTMLHeadingElement>;
 }) {
-  const promptClass = "text-lg font-bold sm:text-xl";
-  const font = { fontFamily: "var(--font-heading)" };
+  const promptClass = "refresh-game-prompt text-lg font-bold wrap-anywhere sm:text-xl";
   return (
     <div className="flex flex-col gap-2">
       {promptRef ? (
-        <h2 ref={promptRef} tabIndex={-1} className={`${promptClass} scroll-mt-24 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))]`} style={font}>
+        <h2 ref={promptRef} tabIndex={-1} className={`${promptClass} scroll-mt-24 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))]`}>
           {q.prompt}
         </h2>
-      ) : <p className={promptClass} style={font}>{q.prompt}</p>}
+      ) : <p className={promptClass}>{q.prompt}</p>}
       {q.image && (
         // eslint-disable-next-line @next/next/no-img-element
         <img loading="lazy" decoding="async" src={q.image} alt="" className="max-h-40 w-auto max-w-full self-start rounded-xl border border-[var(--border)] object-contain" />
@@ -53,13 +52,13 @@ export function QuestionCard({
               type="button"
               disabled={disabled || revealed || gone}
               onClick={() => onPick(i)}
-              className={`card relative flex min-h-12 items-center gap-3 overflow-hidden px-3 py-2 text-left text-sm font-semibold transition hover:-translate-y-0.5 sm:text-base ${gone ? "invisible" : ""}`}
+              className={`card relative flex min-h-12 min-w-0 items-center gap-3 overflow-hidden px-3 py-2 text-left text-base font-semibold leading-snug transition hover:-translate-y-0.5 ${gone ? "invisible" : ""}`}
               style={style}
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] text-xs font-extrabold">
                 {LETTERS[i]}
               </span>
-              <span className="relative z-10">{opt}</span>
+              <span className="relative z-10 min-w-0 wrap-anywhere">{opt}</span>
               {votes && !revealed && (
                 <span
                   aria-hidden

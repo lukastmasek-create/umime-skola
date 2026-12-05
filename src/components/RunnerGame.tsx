@@ -18,6 +18,7 @@ import {
   type RunnerPlan,
 } from "@/lib/runner";
 import { GameResultStat } from "@/components/arena/GameResultStat";
+import { ANSWER_LETTERS, GameAnswerList } from "@/components/arena/GameAnswerList";
 import { GameFrame, type AnswerResult } from "./classic/shared";
 
 const TXT = {
@@ -107,23 +108,7 @@ function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
   ctx.closePath();
 }
 
-function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
-  const words = text.split(/\s+/).filter(Boolean);
-  const lines: string[] = [];
-  let line = "";
-  for (const w of words) {
-    const next = line ? `${line} ${w}` : w;
-    if (ctx.measureText(next).width <= maxW || !line) line = next;
-    else {
-      lines.push(line);
-      line = w;
-    }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-// Text na panelu (brána, tabule): vysoké rozlišení, písmo se zmenší, dokud se text nevejde.
+// Text na bráně odpovídá písmenu v seznamu odpovědí nad hrou.
 // Poměr stran textury musí odpovídat ploše, na kterou se lepí, jinak je písmo zdeformované.
 function labelTexture(text: string, bg: string, fg: string, w: number, h: number): THREE.CanvasTexture {
   const c = document.createElement("canvas");
@@ -141,16 +126,8 @@ function labelTexture(text: string, bg: string, fg: string, w: number, h: number
     ctx.fillStyle = fg;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    let size = 96 * k;
-    let lines: string[] = [text];
-    for (; size >= 28 * k; size -= 6 * k) {
-      ctx.font = `800 ${size}px system-ui, sans-serif`;
-      lines = wrapLines(ctx, text, w - 60 * k);
-      if (lines.length * size * 1.15 <= h - 36 * k) break;
-    }
-    const lh = size * 1.15;
-    const y0 = h / 2 - ((lines.length - 1) * lh) / 2;
-    lines.forEach((ln, i) => ctx.fillText(ln, w / 2, y0 + i * lh));
+    ctx.font = `800 ${160 * k}px system-ui, sans-serif`;
+    ctx.fillText(text, w / 2, h / 2);
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -1319,8 +1296,8 @@ export function RunnerGame({
     rows.forEach((row, i) => {
       const grp = new THREE.Group();
       grp.position.z = ROW_START - i * ROW_GAP;
-      row.gates.forEach((gate, lane) => {
-        const gobj = buildGate(gate.label, lane, ballMat);
+      row.gates.forEach((_, lane) => {
+        const gobj = buildGate(ANSWER_LETTERS[lane], lane, ballMat);
         gobj.position.x = RUNNER_LANES[lane];
         grp.add(gobj);
         gateObjs.push({ g: gobj, star: gobj.getObjectByName("star"), ph: i * 1.3 + lane });
@@ -2000,12 +1977,15 @@ export function RunnerGame({
         </div>
       )}
       {phase === "run" && rowsDone < plan.rows.length && (
-        <p className="arena-panel refresh-game-prompt text-lg font-bold">
-          <span className="me-2 inline-block rounded-full bg-[#ffc933] px-2.5 text-base text-[#2a1a6b]">
-            {rowsDone + 1}/{plan.rows.length}
-          </span>
-          {plan.rows[rowsDone].prompt}
-        </p>
+        <div className="arena-panel">
+          <p className="refresh-game-prompt text-lg font-bold">
+            <span className="me-2 inline-block rounded-full bg-[#ffc933] px-2.5 text-base text-[#2a1a6b]">
+              {rowsDone + 1}/{plan.rows.length}
+            </span>
+            {plan.rows[rowsDone].prompt}
+          </p>
+          <GameAnswerList answers={plan.rows[rowsDone].gates.map((gate) => gate.label)} />
+        </div>
       )}
       <div className="arena-panel" style={{ padding: 12 }}>
         <div

@@ -284,26 +284,26 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
     ctx.fillStyle = bg;
     roundRect(ctx, 10, 10, w - 20, h - 20, 18);
     ctx.fill();
+    ctx.font = `700 48px ${bodyFont}`;
+    const maxWidth = w - 174;
+    const lines = wrapLines(ctx, text, maxWidth);
+    const lineHeight = 58;
+    const fits = lines.length > 0 && lines.length * lineHeight <= h - 40 && lines.every((line) => ctx.measureText(line).width <= maxWidth);
+    const badgeX = fits ? 76 : w / 2;
+    const badgeSize = fits ? 100 : 150;
     ctx.fillStyle = "#16132b";
-    roundRect(ctx, 26, h / 2 - 50, 100, 100, 16);
+    roundRect(ctx, badgeX - badgeSize / 2, (h - badgeSize) / 2, badgeSize, badgeSize, 16);
     ctx.fill();
     ctx.fillStyle = "#f6f1e4";
-    ctx.font = `700 72px ${displayFont}`;
+    ctx.font = `700 ${fits ? 72 : 106}px ${displayFont}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(state === "right" ? "✓" : T.letters[letter], 76, h / 2 + 4);
-    const textColor = state === "dim" ? "#f6f1e4" : "#16132b";
-    ctx.fillStyle = textColor;
+    ctx.fillText(state === "right" ? "✓" : T.letters[letter], badgeX, h / 2 + 4);
+    // The full answer is already visible next to the lane letter in the HUD.
+    if (!fits) return;
+    ctx.fillStyle = state === "dim" ? "#f6f1e4" : "#16132b";
+    ctx.font = `700 48px ${bodyFont}`;
     ctx.textAlign = "left";
-    const maxWidth = w - 170;
-    let size = 70;
-    let lines: string[] = [];
-    for (; size >= 28; size -= 4) {
-      ctx.font = `700 ${size}px ${bodyFont}`;
-      lines = wrapLines(ctx, text, maxWidth);
-      if (lines.length * size * 1.12 <= h - 40 && lines.every((l) => ctx.measureText(l).width <= maxWidth)) break;
-    }
-    const lineHeight = size * 1.12;
     const top = h / 2 - ((lines.length - 1) * lineHeight) / 2;
     lines.forEach((line, i) => ctx.fillText(line, 148, top + i * lineHeight));
   };

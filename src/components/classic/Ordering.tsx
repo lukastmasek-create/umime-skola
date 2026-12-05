@@ -99,8 +99,8 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
               const tile = tiles.find((x) => x.id === placed[pos]);
               return (
                 <li key={pos} className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-[var(--border)] px-3 py-2 text-sm font-semibold" style={tile ? { borderStyle: "solid", borderColor: "#2ea36b", background: "rgba(126, 224, 176, 0.3)" } : undefined}>
-                  <span className="pill bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-bold">{pos + 1}</span>
-                  <span>{tile ? tile.text : ""}</span>
+                  <span className="pill shrink-0 bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-bold">{pos + 1}</span>
+                  <span className="min-w-0 text-base leading-snug wrap-anywhere">{tile?.text}</span>
                 </li>
               );
             })}
@@ -121,7 +121,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
                     key={tile.id}
                     type="button"
                     onClick={() => pick(tile)}
-                    className="card min-h-12 px-4 py-3 text-left text-sm font-semibold transition hover:-translate-y-0.5"
+                    className="card min-h-12 min-w-0 px-4 py-3 text-left text-base font-semibold leading-snug wrap-anywhere transition hover:-translate-y-0.5"
                     style={wrong === tile.id ? { borderColor: "#ff5d73", background: "rgba(255, 93, 115, 0.18)" } : undefined}
                   >
                     <span className="mr-2 text-xs text-[var(--faint)]">{tiles.indexOf(tile) + 1}</span>

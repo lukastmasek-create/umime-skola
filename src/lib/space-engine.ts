@@ -213,7 +213,10 @@ export class SpaceEngine {
     if (e.code === "ArrowLeft" || e.code === "KeyA") this.input.left = true;
     else if (e.code === "ArrowRight" || e.code === "KeyD") this.input.right = true;
     else if (e.code === "Space") this.input.fire = true;
-    else if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.code)) return;
+    else {
+      if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.code)) return;
+      if (e.target instanceof Element && e.target.closest(".arcade-question")) return;
+    }
     e.preventDefault();
   };
 
@@ -611,10 +614,10 @@ export class SpaceEngine {
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 15px system-ui, sans-serif";
+    ctx.font = "bold 19px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(a.label, cx, y + a.h - 13, a.w - 30);
+    ctx.fillText(a.label, cx, y + a.h - 13);
     ctx.restore();
   }
 

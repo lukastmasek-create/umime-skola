@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { ANSWER_LETTERS, GameAnswerList } from "@/components/arena/GameAnswerList";
 import { GameResultStat } from "@/components/arena/GameResultStat";
 import { SpaceEngine, GAME_HEIGHT, GAME_WIDTH, type EngineConfig } from "@/lib/space-engine";
 import { PacmanEngine } from "@/lib/pacman-engine";
@@ -345,7 +346,7 @@ export function SpaceQuizGame({
     engineRef.current = engine;
     // Testovací háček: automatické testy (umime-art/../tests) si přes něj vezmou engine.
     if ((window as unknown as { __QUIZ_TEST__?: boolean }).__QUIZ_TEST__) (window as unknown as { __quizEngine?: QuizEngine }).__quizEngine = engine;
-    engine.loadQuestion(["Ahoj", "Hello", "Hallo", "Привет"], 0, { fireCooldown: BASE_FIRE_COOLDOWN, alienSpeedFactor: 1 });
+    engine.loadQuestion([...ANSWER_LETTERS], 0, { fireCooldown: BASE_FIRE_COOLDOWN, alienSpeedFactor: 1 });
     return () => {
       engine.destroy();
       engineRef.current = null;
@@ -385,7 +386,7 @@ export function SpaceQuizGame({
     hintUsedRef.current = false;
     setHintOut(null);
     engineRef.current?.loadQuestion(
-      q.options,
+      [...ANSWER_LETTERS],
       q.correctIndex,
       {
         fireCooldown: BASE_FIRE_COOLDOWN * (1 - 0.2 * upgrades.fire),
@@ -734,6 +735,7 @@ export function SpaceQuizGame({
   }, [phase]);
 
   const question = run[qIndex];
+  const promptId = useId();
   const containGameScroll = game === "space-invaders" && phase === "playing" && !paused;
   const showExplanation = phase === "explain" && question && resolved;
   const lastQuestion = qIndex + 1 >= run.length;
@@ -808,9 +810,10 @@ export function SpaceQuizGame({
       </div>
 
       {(phase === "playing" || phase === "explain") && question && (
-        <p className="arena-panel refresh-game-prompt text-lg font-bold" style={{ borderColor: "rgba(255,201,51,.55)" }}>
-          {question.prompt}
-        </p>
+        <div key={qIndex} className="arcade-question arena-panel" role="region" aria-labelledby={promptId} tabIndex={0} style={{ borderColor: "rgba(255,201,51,.55)" }}>
+          <p id={promptId} className="refresh-game-prompt text-lg font-bold">{question.prompt}</p>
+          <GameAnswerList answers={question.options} eliminated={hintOut ?? undefined} />
+        </div>
       )}
 
       {phase === "playing" && qIndex === 0 && !paused && (

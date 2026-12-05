@@ -153,13 +153,13 @@ export function Bingo({
           )}
         </div>
       )}
-      <div className="relative self-center">
+      <div className="relative w-full self-center" style={{ maxWidth: size * px }}>
         {bingoPop > 0 && !done && (
           <span key={bingoPop} className="bingo-pop pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 text-center text-5xl font-black text-[#ffb020] drop-shadow-lg">
             {t.bingo.bingo}
           </span>
         )}
-        <div className="card grid gap-2 p-3" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, ${px}px))` }}>
+        <div className="card grid gap-1 p-1 sm:gap-2 sm:p-3" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>
           {cells.map((c, i) => {
             const inLine = doneLines.some((l) => l.includes(i));
             const f = flash?.idx === i ? flash : null;
@@ -169,7 +169,7 @@ export function Bingo({
                 type="button"
                 onClick={() => pick(i)}
                 disabled={done || c.state !== "open"}
-                className="flex aspect-square items-center justify-center rounded-2xl border-2 p-2 text-center text-sm font-bold leading-tight transition hover:-translate-y-0.5 sm:text-base"
+                className="flex min-h-16 min-w-0 items-center justify-center rounded-2xl border-2 p-1 text-center text-base font-bold leading-snug transition hover:-translate-y-0.5 sm:min-h-24 sm:p-2"
                 style={{
                   borderColor: f ? (f.ok ? "#2ea36b" : "#ff5d73") : reveal === i ? "#2ea36b" : inLine ? "#ffb020" : "var(--edge)",
                   background:
@@ -185,7 +185,7 @@ export function Bingo({
                   opacity: c.state === "missed" ? 0.55 : 1,
                 }}
               >
-                <span className="relative">
+                <span className="relative min-w-0 wrap-anywhere">
                   {c.pair.answer}
                   {c.state === "hit" && <span className="absolute -right-3 -top-3 text-lg">✅</span>}
                 </span>

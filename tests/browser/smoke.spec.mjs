@@ -10,6 +10,7 @@ const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) }
 const id = randomUUID();
 const email = `browser-${id}@example.test`;
 const password = "Browser-regression-123";
+const longAnswer = "Smoke wrong 3: This longer answer must stay readable and wrap without losing any of its words.";
 let course, user, set;
 const rooms = [];
 
@@ -17,7 +18,7 @@ test.beforeAll(async () => {
   user = await db.user.create({ data: { email, password: await bcrypt.hash(password, 10), name: "Browser smoke" } });
   course = await db.course.create({ data: {
     slug: `browser-${id}`, title: "Browser smoke course", category: "ZAKLADNI", subject: "MATEMATIKA", published: true,
-    questions: { create: Array.from({ length: 10 }, (_, i) => ({ prompt: `Browser question ${i}`, options: ["Smoke correct", "Smoke wrong 1", "Smoke wrong 2", "Smoke wrong 3"], correctIndex: 0, explanation: "Smoke explanation", difficulty: 3, answers: [] })) },
+    questions: { create: Array.from({ length: 10 }, (_, i) => ({ prompt: `Browser question ${i}`, options: ["Smoke correct", "Smoke wrong 1", "Smoke wrong 2", longAnswer], correctIndex: 0, explanation: "Smoke explanation", difficulty: 3, answers: [] })) },
   } });
   set = await db.questionSet.create({ data: { ownerId: user.id, title: "Browser live smoke", questions: [{ prompt: "Live smoke question", options: ["Live correct", "Live wrong 1", "Live wrong 2", "Live wrong 3"], correctIndex: 0, explanation: "Live explanation" }] } });
 });
@@ -84,12 +85,26 @@ test.describe("touch arcade controls", () => {
   test.use({ viewport: { width: 390, height: 640 }, hasTouch: true, isMobile: true });
 
   test("Galaxy Defence prevents touch panning across the game and its buttons", async ({ page }) => {
+    await page.addInitScript(() => {
+      const fillText = CanvasRenderingContext2D.prototype.fillText;
+      window.arcadeLetters = {};
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+        if (this.canvas.closest('.fs-stage[data-intro="false"]') && /^[A-D]$/.test(text)) {
+          window.arcadeLetters[text] = args.length;
+        }
+        return fillText.call(this, text, ...args);
+      };
+    });
     await page.goto(`/cs/kurzy/zakladni/${course.slug}/kurz/3/hra/space-invaders`);
     const game = page.locator(".fs-game");
     await game.locator(".fs-intro .arena-btn").tap();
     await expect(game.locator(".fs-pad")).toBeVisible();
     await expect(game).toHaveCSS("touch-action", "pinch-zoom");
     await expect(game.locator("canvas")).toHaveCSS("touch-action", "none");
+    const answers = game.locator(".game-answer-list");
+    await expect(answers.getByText(longAnswer, { exact: true })).toHaveCSS("overflow-wrap", "anywhere");
+    await expect.poll(() => page.evaluate(() => window.arcadeLetters)).toEqual({ A: 2, B: 2, C: 2, D: 2 });
+    expect(await answers.evaluate((list) => list.scrollWidth <= list.clientWidth)).toBe(true);
   });
 });
 

@@ -91,7 +91,7 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
                 type="button"
                 disabled={done.has(i)}
                 onClick={() => setPicked(picked === i ? null : i)}
-                className="card min-h-14 p-3 text-left text-sm font-semibold transition hover:-translate-y-0.5"
+                className="card min-h-14 min-w-0 p-3 text-left text-base font-semibold leading-snug wrap-anywhere transition hover:-translate-y-0.5"
                 style={tileStyle(done.has(i), picked === i, wrong?.l === i)}
               >
                 {pairs[i].prompt}
@@ -106,7 +106,7 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
                 type="button"
                 disabled={done.has(i) || picked === null}
                 onClick={() => pickRight(i)}
-                className="card min-h-14 p-3 text-left text-sm font-semibold transition hover:-translate-y-0.5"
+                className="card min-h-14 min-w-0 p-3 text-left text-base font-semibold leading-snug wrap-anywhere transition hover:-translate-y-0.5"
                 style={tileStyle(done.has(i), false, wrong?.r === i)}
               >
                 {pairs[i].answer}

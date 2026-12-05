@@ -53,7 +53,7 @@ export function drawLabel(
   opts: { textColor?: string; height?: number; alpha?: number; size?: number } = {},
 ) {
   const textColor = opts.textColor ?? "#ffffff";
-  let size = opts.size ?? 15;
+  let size = /^[A-D]$/.test(text) ? 20 : opts.size ?? 15;
   let lines = [text];
   const measure = (s: string, px: number) => {
     ctx.font = `700 ${px}px system-ui, sans-serif`;
@@ -408,6 +408,7 @@ export abstract class ArcadeEngine {
     if (!this.running) return;
     const key = KEY_MAP[e.code];
     if (!key) return;
+    if ((e.code === "ArrowUp" || e.code === "ArrowDown") && e.target instanceof Element && e.target.closest(".arcade-question")) return;
     if (!this.input[key]) this.press(key);
     this.input[key] = true;
     e.preventDefault();
