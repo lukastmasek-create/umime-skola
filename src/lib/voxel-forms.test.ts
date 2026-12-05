@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildAvatarFigure } from "./voxel-forms.ts";
+import { AVATARS } from "./avatars.ts";
+import { buildAvatarFigure, getAvatarForms, getProfileAvatarForms } from "./voxel-forms.ts";
+
+test("every profile avatar starts with a plane, boat and car and retains its themed forms", () => {
+  for (const id of new Set(AVATARS.map((avatar) => avatar.id))) {
+    const forms = getProfileAvatarForms(id);
+    assert.deepEqual(forms.slice(0, 3).map((form) => form.kind), ["plane", "ship", "car"], id);
+    for (const themed of getAvatarForms(id) ?? []) assert.ok(forms.includes(themed), `${id}: ${themed.kind}`);
+  }
+});
 
 for (const head of ["round", "box", "ghost"] as const) {
   test(`voxel avatar with a ${head} head places both eyes on its visible front`, () => {

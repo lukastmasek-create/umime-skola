@@ -116,6 +116,8 @@ The generated river, woodland bridge and lakeside illustrations in `public/home/
 
 `profil/profile-motion.css` gives the avatar a slow orbit and runs light sweeps over the XP fill and selected tab. A separate layer of fireflies drifts over the scenery and pauses offscreen. Profile controls use corner lights, icon movement and a passing sheen on pointer hover and keyboard focus. The sheen uses a clipped overlay animated with translation and opacity. Focus retains a visible outline, and both motion preferences apply.
 
+Click the live avatar or press Enter or Space to cycle through its plane, sailboat, car and themed forms. All three vehicles use the character's palette. The profile uses finer geometry for the full character and the forms. Their surfaces dissolve through the moving cubes while both sides hold the captured pose. The motion preferences switch forms immediately.
+
 ## Earlier homepage world layout (2026-11-30)
 
 The November 30 design used a continuous dusk river journey from a mountain castle and waterfall through a forest creek and old bridge to a lantern-lit lake. `src/components/home-world/*` contains the related hero, five course entry points, dashboard panel, subject carousel, discovery carousel and statistics components. The teachers, about and FAQ sections are on `/o-nas`.

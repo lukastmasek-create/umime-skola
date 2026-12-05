@@ -100,7 +100,7 @@ export default function VoxelAvatar3D({
 
     const pivot = new THREE.Group();
     scene.add(pivot);
-    const figure = createVoxelFigure(JSON.parse(traitsKey) as FigureTraits, pivot, HEIGHT);
+    const figure = createVoxelFigure(JSON.parse(traitsKey) as FigureTraits, pivot, HEIGHT, { detailed: true });
     const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionOff = () => prefersReducedMotion(systemMotion);
     let morph: VoxelMorph | null = null;
@@ -134,7 +134,7 @@ export default function VoxelAvatar3D({
         if (prepared) retired.push(prepared.shape);
         prepared = null;
         characterPose ??= figure.capture();
-        const built = createVoxelForm(list[index], characterPose, pivot);
+        const built = createVoxelForm(list[index], characterPose, pivot, { detailed: true });
         built.group.visible = false;
         prepared = { index, form: list[index], shape: built, warm: false };
         prepareNext();
@@ -161,7 +161,7 @@ export default function VoxelAvatar3D({
         if (prepared && !ready) retired.push(prepared.shape);
         prepared = null;
         shapeIndex = index;
-        shape = ready?.shape ?? createVoxelForm(list[index], characterPose ?? start, pivot);
+        shape = ready?.shape ?? createVoxelForm(list[index], characterPose ?? start, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
         figure.group.visible = false;
@@ -169,7 +169,11 @@ export default function VoxelAvatar3D({
           leaving.group.visible = false;
           retired.push(leaving);
         }
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, { stage: ready?.warm ? null : stage, style: morphStyleForForm(list[index]) });
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, {
+          stage: ready?.warm ? null : stage,
+          style: morphStyleForForm(list[index]),
+          dissolve: { source: inFlight ? null : leaving?.group ?? figure.group },
+        });
         else prepareNext();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
@@ -182,7 +186,9 @@ export default function VoxelAvatar3D({
       shape = null;
       shapeIndex = -1;
       figure.group.visible = true;
-      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, { stage, style: "cascade" });
+      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, {
+        stage, style: "cascade", dissolve: { source: inFlight ? null : leaving.group },
+      });
       else prepareNext();
       return { on: false, back: false };
     };
@@ -226,7 +232,7 @@ export default function VoxelAvatar3D({
     const tick = () => {
       const dt = Math.min(clock.getDelta(), 0.1);
       const still = motionOff();
-      if (!still) {
+      if (!still && !morph) {
         time += dt;
         hop = Math.max(0, hop - dt * 2.5);
         if (figure.group.visible) {
@@ -257,7 +263,7 @@ export default function VoxelAvatar3D({
       // Sdílené materiály tvarů (i ve stavu se světly tvaru) a geometrie tvarů se připraví dopředu.
       compileVoxelForms(renderer, scene, camera).catch(() => {});
       characterPose = figure.capture();
-      cancelFormWarmup = prewarmVoxelForms(handlers.current.forms, characterPose);
+      cancelFormWarmup = prewarmVoxelForms(handlers.current.forms.slice(1, 3), characterPose, true);
     }
     renderer.render(scene, camera);
     handlers.current.onReady();

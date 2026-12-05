@@ -20,6 +20,8 @@ const MAX_LIGHTS = 3;
 const MAX_HALO_POINTS = 48;
 const MAX_TEMPLATES = 40;
 const MAX_PALETTES = 4;
+const MAX_PROFILE_TEMPLATES = 9;
+const MAX_PROFILE_PALETTES = 2;
 const MAX_POOLED = 48;
 
 const FORM_MORPH_STYLE: Record<FormMotion, VoxelMorphStyle> = {
@@ -240,7 +242,7 @@ type PartTemplate = {
   dynamic: boolean;
 };
 type Template = {
-  key: string;
+  detailed: boolean;
   paints: Paint[];
   parts: PartTemplate[];
   emitters: EmitterSpec[];
@@ -249,7 +251,8 @@ type Template = {
   rings: RingSpec[];
   /** Horní okraj nejvyšší kostičky + půl kostky (výška postavičky). */
   top: number;
-  capture: { pos: Float32Array; paint: Uint16Array; shade: Float32Array };
+  capture: { pos: Float32Array; paint: Uint16Array; shade: Float32Array; part: Uint16Array };
+  stats: { surfaceVoxels: number; triangles: number; materials: number };
   palettes: Map<string, THREE.BufferGeometry[]>;
   slots: LayerTemplate[];
 };
@@ -273,7 +276,21 @@ function shadingOf(m: Mat | undefined, glow: boolean): Shading {
   return "solid";
 }
 
-function buildTemplate(key: string, model: FormModel): Template {
+function fineFaceTint(material: Mat | undefined, u: number, v: number) {
+  const hash = (Math.imul(u, 73856093) ^ Math.imul(v, 19349663)) >>> 24;
+  const grain = hash / 255 - .5;
+  switch (material) {
+    case "metal": return (v & 7) === 0 ? .9 : (v & 7) === 1 && (u & 7) === 3 ? 1.17 : 1 + grain * .06;
+    case "wood": return 1 + grain * .08 + ((v & 7) === 0 ? -.07 : .02);
+    case "stone": return (v & 7) === 0 || ((u + (v >> 3) * 4) & 15) === 0 ? .88 : 1 + grain * .1;
+    case "glass": return ((u + v * 2) & 15) === 1 ? 1.13 : 1 + grain * .03;
+    case "tire": return ((u + (v >> 1)) & 3) === 0 ? .87 : 1.035;
+    case "leaf": return 1 + grain * .15;
+    default: return 1 + grain * .065;
+  }
+}
+
+function buildTemplate(model: FormModel, detailed: boolean): Template {
   const cells = model.cells;
   const n = cells.length;
 
@@ -386,10 +403,13 @@ function buildTemplate(key: string, model: FormModel): Template {
     if (!build.faces) continue;
     const p = build.part, spec = specs[p];
     const [px, py, pz] = spec.pivot;
-    const verts = build.faces * 4;
+    // Subdivide exposed faces only. The articulated joints and coarse shell retain their dimensions.
+    const divisions = detailed && !waving[p] && build.shading !== "glow" && build.shading !== "clear" ? 2 : 1;
+    const quads = build.faces * divisions * divisions;
+    const verts = quads * 4;
     const positions = new Float32Array(verts * 3);
     const normals = new Int8Array(verts * 3);
-    const index = verts > 65535 ? new Uint32Array(build.faces * 6) : new Uint16Array(build.faces * 6);
+    const index = verts > 65535 ? new Uint32Array(quads * 6) : new Uint16Array(quads * 6);
     const vPaint = new Uint16Array(verts);
     const shade = new Float32Array(verts);
     const phases = dynamic[p] ? new Float32Array(verts) : null;
@@ -435,35 +455,42 @@ function buildTemplate(key: string, model: FormModel): Template {
             const rim = (filled(grid[at + su], g) || filled(grid[out + su], g) ? 0 : 1) + (filled(grid[at + sv], g) || filled(grid[out + sv], g) ? 0 : 1);
             light *= AO_LIGHT[ao] * (1 + RIM_LIGHT[f] * rim);
           }
-          bright[k] = light;
-          corner[a] = local[a] + s * HALF;
-          corner[u] = local[u] + du * HALF;
-          corner[w] = local[w] + dv * HALF;
-          const o = v * 3;
-          positions[o] = corner[0];
-          positions[o + 1] = corner[1];
-          positions[o + 2] = corner[2];
-          if (corner[0] < bx0) bx0 = corner[0];
-          if (corner[1] < by0) by0 = corner[1];
-          if (corner[2] < bz0) bz0 = corner[2];
-          if (corner[0] > bx1) bx1 = corner[0];
-          if (corner[1] > by1) by1 = corner[1];
-          if (corner[2] > bz1) bz1 = corner[2];
-          normals[o + a] = s * 127;
-          vPaint[v] = paintAt[i];
-          shade[v] = Math.min(1.4, light);
-          if (phases) phases[v] = phase;
-          if (alongIndex) alongIndex[v] = along;
-          v++;
+          bright[(du + 1) / 2 + dv + 1] = light;
         }
-        // Úhlopříčka čtyřúhelníku vede tmavšími rohy, aby zastínění nebylo nesouměrné.
-        const q = v - 4;
-        if (bright[0] + bright[2] > bright[1] + bright[3]) {
-          index[e++] = q; index[e++] = q + 1; index[e++] = q + 3;
-          index[e++] = q + 1; index[e++] = q + 2; index[e++] = q + 3;
-        } else {
-          index[e++] = q; index[e++] = q + 1; index[e++] = q + 2;
-          index[e++] = q; index[e++] = q + 2; index[e++] = q + 3;
+        const gridU = Math.round((local[u] - HALF) * 4);
+        const gridV = Math.round((local[w] - HALF) * 4);
+        for (let tileV = 0; tileV < divisions; tileV++) for (let tileU = 0; tileU < divisions; tileU++) {
+          const tint = divisions > 1 ? fineFaceTint(c.m, gridU + tileU, gridV + tileV) : 1;
+          for (const [du, dv] of corners) {
+            const fu = (tileU + (du + 1) / 2) / divisions;
+            const fv = (tileV + (dv + 1) / 2) / divisions;
+            const low = bright[0] * (1 - fu) + bright[1] * fu;
+            const high = bright[2] * (1 - fu) + bright[3] * fu;
+            corner[a] = local[a] + s * HALF;
+            corner[u] = local[u] + (fu * 2 - 1) * HALF;
+            corner[w] = local[w] + (fv * 2 - 1) * HALF;
+            const o = v * 3;
+            positions[o] = corner[0];
+            positions[o + 1] = corner[1];
+            positions[o + 2] = corner[2];
+            bx0 = Math.min(bx0, corner[0]); by0 = Math.min(by0, corner[1]); bz0 = Math.min(bz0, corner[2]);
+            bx1 = Math.max(bx1, corner[0]); by1 = Math.max(by1, corner[1]); bz1 = Math.max(bz1, corner[2]);
+            normals[o + a] = s * 127;
+            vPaint[v] = paintAt[i];
+            shade[v] = Math.min(1.4, (low * (1 - fv) + high * fv) * tint);
+            if (phases) phases[v] = phase;
+            if (alongIndex) alongIndex[v] = along;
+            v++;
+          }
+          const q = v - 4;
+          // Put the diagonal through the darker corners of the baked AO.
+          if (bright[0] + bright[3] > bright[1] + bright[2]) {
+            index[e++] = q; index[e++] = q + 1; index[e++] = q + 3;
+            index[e++] = q + 1; index[e++] = q + 2; index[e++] = q + 3;
+          } else {
+            index[e++] = q; index[e++] = q + 1; index[e++] = q + 2;
+            index[e++] = q; index[e++] = q + 2; index[e++] = q + 3;
+          }
         }
       }
     }
@@ -516,10 +543,11 @@ function buildTemplate(key: string, model: FormModel): Template {
   });
 
   // Cíl proměny: stejné kostky seřazené odspodu jako při rozpadu postavy.
-  const order = cells.map((_, i) => i).sort((a, b) => cells[a].y - cells[b].y || Math.atan2(cells[a].z, cells[a].x) - Math.atan2(cells[b].z, cells[b].x));
+  const order = Array.from(masks.keys()).filter((i) => masks[i] !== 0);
+  order.sort((a, b) => cells[a].y - cells[b].y || Math.atan2(cells[a].z, cells[a].x) - Math.atan2(cells[b].z, cells[b].x));
   const skip = Math.max(1, order.length / MAX_MORPH_CELLS);
   const count = Math.min(MAX_MORPH_CELLS, order.length);
-  const capture = { pos: new Float32Array(count * 3), paint: new Uint16Array(count), shade: new Float32Array(count) };
+  const capture = { pos: new Float32Array(count * 3), paint: new Uint16Array(count), shade: new Float32Array(count), part: new Uint16Array(count) };
   for (let k = 0; k < count; k++) {
     const i = order[Math.floor(k * skip)];
     capture.pos[k * 3] = cells[i].x;
@@ -527,34 +555,43 @@ function buildTemplate(key: string, model: FormModel): Template {
     capture.pos[k * 3 + 2] = cells[i].z;
     capture.paint[k] = paintAt[i];
     capture.shade[k] = tint[i];
+    capture.part[k] = part[i];
   }
+  const layers = partLayers.flat();
+  const stats = {
+    surfaceVoxels: order.length,
+    triangles: layers.reduce((sum, layer) => sum + layer.index.length / 3, 0),
+    materials: new Set(layers.map((layer) => layer.shading)).size,
+  };
 
   return {
-    key, paints, parts,
+    detailed, paints, parts, stats,
     emitters: model.emitters, lights: model.lights, beams: model.beams, rings: model.rings,
     top, capture, palettes: new Map(), slots,
   };
 }
 
-const templates = new Map<string, Template>();
-function remember(key: string, build: () => FormModel): Template {
+const standardTemplates = new Map<string, Template>();
+const profileTemplates = new Map<string, Template>();
+function remember(key: string, build: () => FormModel, detailed: boolean): Template {
+  const templates = detailed ? profileTemplates : standardTemplates;
   let template = templates.get(key);
   if (template) {
     templates.delete(key);
     templates.set(key, template);
     return template;
   }
-  template = buildTemplate(key, build());
+  template = buildTemplate(build(), detailed);
   templates.set(key, template);
-  while (templates.size > MAX_TEMPLATES) {
+  while (templates.size > (detailed ? MAX_PROFILE_TEMPLATES : MAX_TEMPLATES)) {
     const [oldKey, old] = templates.entries().next().value as [string, Template];
     templates.delete(oldKey);
     for (const list of old.palettes.values()) for (const geometry of list) geometry.dispose();
   }
   return template;
 }
-const formTemplate = (form: AvatarForm) => remember(`form:${formKey(form)}`, () => buildFormModel(form));
-const figureTemplate = (traits: FigureTraits) => remember(figureKey(traits), () => buildAvatarFigure(traits));
+const formTemplate = (form: AvatarForm, detailed = false) => remember(`form:${formKey(form)}`, () => buildFormModel(form, detailed), detailed);
+const figureTemplate = (traits: FigureTraits, detailed = false) => remember(figureKey(traits), () => buildAvatarFigure(traits), detailed);
 
 /** Barvy všech použitých barev šablony v lineárním prostoru. */
 function paintTable(template: Template, paint: (c: Paint) => THREE.Color) {
@@ -600,7 +637,7 @@ function paletteGeometries(template: Template, key: string, rgb: Float32Array) {
   }
   list = template.slots.map((layer) => layerGeometry(layer, vertexColors(layer, rgb)));
   template.palettes.set(key, list);
-  while (template.palettes.size > MAX_PALETTES) {
+  while (template.palettes.size > (template.detailed ? MAX_PROFILE_PALETTES : MAX_PALETTES)) {
     const [oldKey, old] = template.palettes.entries().next().value as [string, THREE.BufferGeometry[]];
     template.palettes.delete(oldKey);
     for (const geometry of old) geometry.dispose();
@@ -620,12 +657,12 @@ const figurePaint = (c: Paint) => hexColor(c.startsWith("#") ? c : "#b5c8e3");
  * (wheels, propellers, flags, a hammer), particles (exhaust, smoke, sparks, bubbles), real lights,
  * light cones and ripples play in `animate`. Repeated builds reuse the cached template and geometry.
  */
-export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D, opts: { lights?: boolean } = {}): VoxelFormObject {
+export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D, opts: { lights?: boolean; detailed?: boolean } = {}): VoxelFormObject {
   const palette = characterPalette(character);
   let floor = Infinity;
   for (const cell of character.cells) floor = Math.min(floor, cell.position.y);
   floor -= character.size / 68;
-  return createVoxelObject(formTemplate(form), parent, {
+  return createVoxelObject(formTemplate(form, opts.detailed), parent, {
     cs: character.size / (23 * (FORM_RESOLUTION[form.kind] ?? 1)),
     paint: formPaint(palette.colors),
     paletteKey: palette.key,
@@ -640,8 +677,8 @@ export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: 
 }
 
 /** Postavička z kostek pro avatary bez 3D modelu, vysoká `height`, stojí na y = 0 rodiče. */
-export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, height: number, opts: { lights?: boolean } = {}): VoxelFormObject {
-  const template = figureTemplate(traits);
+export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, height: number, opts: { lights?: boolean; detailed?: boolean } = {}): VoxelFormObject {
+  const template = figureTemplate(traits, opts.detailed);
   return createVoxelObject(template, parent, {
     cs: height / (template.top || 1),
     paint: figurePaint,
@@ -661,8 +698,8 @@ export function createVoxelFigure(traits: FigureTraits, parent: THREE.Object3D, 
  * geometrii pro jeho paletu. Další `createVoxelForm` se stejným tvarem a postavou už jen sestaví sítě.
  * Opakované volání je levné (vyhledání v mezipaměti).
  */
-export function prewarmVoxelForm(form: AvatarForm, character?: VoxelPose): void {
-  const template = formTemplate(form);
+export function prewarmVoxelForm(form: AvatarForm, character?: VoxelPose, detailed = false): void {
+  const template = formTemplate(form, detailed);
   if (!character) return;
   const palette = characterPalette(character);
   paletteGeometries(template, palette.key, paintTable(template, formPaint(palette.colors)));
@@ -678,7 +715,7 @@ export function prewarmVoxelFigure(traits: FigureTraits): void {
  * Připraví několik tvarů po jednom ve volných chvílích prohlížeče (requestIdleCallback, jinak setTimeout),
  * aby příprava sama nezadrhla snímek. Vrací funkci, která zbytek zruší.
  */
-export function prewarmVoxelForms(forms: readonly AvatarForm[], character?: VoxelPose): () => void {
+export function prewarmVoxelForms(forms: readonly AvatarForm[], character?: VoxelPose, detailed = false): () => void {
   let cancelled = false;
   let i = 0;
   let handle: number | ReturnType<typeof setTimeout> | null = null;
@@ -689,7 +726,7 @@ export function prewarmVoxelForms(forms: readonly AvatarForm[], character?: Voxe
   const step = () => {
     handle = null;
     if (cancelled || i >= forms.length) return;
-    prewarmVoxelForm(forms[i++], character);
+    prewarmVoxelForm(forms[i++], character, detailed);
     if (i < forms.length) schedule();
   };
   schedule();
@@ -746,8 +783,10 @@ export function compileVoxelForms(renderer: THREE.WebGLRenderer, scene: THREE.Sc
 
 /** Uvolní všechny uložené šablony a geometrie (např. při odchodu ze stránky s mnoha avatary). */
 export function clearVoxelFormCache(): void {
-  for (const template of templates.values()) for (const list of template.palettes.values()) for (const geometry of list) geometry.dispose();
-  templates.clear();
+  for (const cache of [standardTemplates, profileTemplates]) {
+    for (const template of cache.values()) for (const list of template.palettes.values()) for (const geometry of list) geometry.dispose();
+    cache.clear();
+  }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -798,6 +837,7 @@ function createVoxelObject(template: Template, parent: THREE.Object3D, options: 
   const r = resources();
   const group = new THREE.Group();
   group.name = options.name;
+  group.userData.voxelStats = template.stats;
   group.position.copy(options.position);
   group.rotation.y = options.yaw;
   parent.add(group);
@@ -808,6 +848,7 @@ function createVoxelObject(template: Template, parent: THREE.Object3D, options: 
   const rgb = paintTable(template, paint);
   const sharedGeometries = paletteGeometries(template, options.paletteKey, rgb);
   const owned: THREE.BufferGeometry[] = [];
+  const ownedMaterials = new Map<Shading, THREE.Material>();
   const pooled: (() => void)[] = [];
 
   // Každá část má vlastní skupinu s osou v pivotu, aby se mohla točit, kývat nebo kroužit.
@@ -839,7 +880,17 @@ function createVoxelObject(template: Template, parent: THREE.Object3D, options: 
           object.sways.push({ attr, base: layer.positions, along: layer.sway.along, values: layer.sway.values, offsets: new Float32Array(layer.sway.values.length) });
         }
       }
-      const mesh = new THREE.Mesh(geometry, r.materials[layer.shading]);
+      let material = r.materials[layer.shading];
+      if (template.detailed) {
+        // The profile dissolve adjusts opacity per model. Keep the cached geometry shared.
+        const existing = ownedMaterials.get(layer.shading);
+        material = existing ?? material.clone();
+        if (!existing) {
+          material.alphaHash = !material.transparent;
+          ownedMaterials.set(layer.shading, material);
+        }
+      }
+      const mesh = new THREE.Mesh(geometry, material);
       mesh.scale.setScalar(cs);
       mesh.castShadow = layer.shading !== "glow" && layer.shading !== "clear";
       if (layer.shading === "clear") mesh.renderOrder = 2;
@@ -978,7 +1029,13 @@ function createVoxelObject(template: Template, parent: THREE.Object3D, options: 
   const euler = new THREE.Euler();
   const scale = new THREE.Vector3();
 
+  let partTime = 0;
+  const waveOffset = (anim: Extract<NonNullable<PartSpec["anim"]>, { kind: "wave" }>, x: number) => {
+    const distance = Math.abs(x);
+    return Math.sin(partTime * anim.speed - distance * .9) * anim.amp * Math.min(1, distance / 2);
+  };
   function animateParts(t: number) {
+    partTime = t;
     for (const part of parts) {
       const { spec, holder: node, base } = part;
       const anim = spec.anim;
@@ -1016,8 +1073,7 @@ function createVoxelObject(template: Template, parent: THREE.Object3D, options: 
           for (const sway of part.sways) {
             const { values, offsets, along, base: from, attr } = sway;
             for (let k = 0; k < values.length; k++) {
-              const d = Math.abs(values[k]);
-              offsets[k] = Math.sin(t * anim.speed - d * .9) * anim.amp * Math.min(1, d / 2);
+              offsets[k] = waveOffset(anim, values[k]);
             }
             const to = attr.array as Float32Array;
             const axis = anim.axis === "y" ? 1 : 2;
@@ -1170,11 +1226,20 @@ function createVoxelObject(template: Template, parent: THREE.Object3D, options: 
   // Cíl proměny: stejné kostky v souřadnicích rodiče, seřazené odspodu jako při rozpadu postavy.
   const capture = (): VoxelPose => {
     group.updateMatrix();
-    const { pos, paint: paints, shade } = template.capture;
-    const cells = Array.from({ length: paints.length }, (_, i) => ({
-      position: P(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).applyMatrix4(group.matrix),
-      color: new THREE.Color().fromArray(rgb, paints[i] * 3).multiplyScalar(shade[i]),
-    }));
+    for (const { holder } of parts) holder.updateMatrix();
+    const { pos, paint: paints, shade, part: partAt } = template.capture;
+    const cells = Array.from({ length: paints.length }, (_, i) => {
+      const { spec, holder } = parts[partAt[i]];
+      const [x, y, z] = spec.pivot;
+      const position = new THREE.Vector3(pos[i * 3] - x, pos[i * 3 + 1] - y, pos[i * 3 + 2] - z);
+      if (spec.anim?.kind === "wave") {
+        const offset = waveOffset(spec.anim, position.x);
+        if (spec.anim.axis === "y") position.y += offset;
+        else position.z += offset;
+      }
+      position.multiplyScalar(cs).applyMatrix4(holder.matrix).applyMatrix4(group.matrix);
+      return { position, color: new THREE.Color().fromArray(rgb, paints[i] * 3).multiplyScalar(shade[i]) };
+    });
     const bounds = new THREE.Box3().setFromPoints(cells.map((c) => c.position));
     // Velikost kostek během proměny se řídí velikostí postavy, aby se kostky nezvětšily.
     return { cells, center: bounds.getCenter(new THREE.Vector3()), size: options.size };
@@ -1213,6 +1278,7 @@ function createVoxelObject(template: Template, parent: THREE.Object3D, options: 
       // Sdílené materiály a geometrie palety zůstávají v mezipaměti; uvolní se jen to, co patří této instanci.
       for (const emitter of emitters) emitter.mesh?.dispose();
       for (const geometry of owned) geometry.dispose();
+      for (const material of ownedMaterials.values()) material.dispose();
       for (const give of pooled) give();
       group.traverse((o) => {
         if ((o as THREE.PointLight).isPointLight) (o as THREE.PointLight).dispose();

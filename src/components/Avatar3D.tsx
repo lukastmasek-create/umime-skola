@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { DRACO_DECODER_PATH } from "@/lib/avatars3d";
+import { DRACO_DECODER_PATH, getAvatarAccessoryModel } from "@/lib/avatars3d";
 import { AVATAR_IDLE_GESTURES, GESTURES, bodySway, resetMotion, type Gesture, type Motion } from "@/components/motion-gestures";
 import {
   PATTERNS,
@@ -19,7 +19,7 @@ import {
   type AvatarParts,
 } from "@/lib/avatar-custom";
 import {
-  captureVoxelPose, disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle,
+  captureVoxelPose, disposeVoxelMorphPool, prepareVoxelSurface, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle, withFullVoxelSurface,
   type MorphStage, type VoxelMorph, type VoxelPose,
 } from "./voxel-morph";
 import { compileVoxelForms, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
@@ -263,6 +263,16 @@ export default function Avatar3D({
     // přepne viditelnost a proměna necukne. Změna vzhledu postavy (barvy, doplňky) připravený tvar zneplatní.
     let prepared: { index: number; form: AvatarForm; version: number; shape: VoxelFormObject; warm: boolean } | null = null;
     let lookVersion = 0;
+    let poseVersion = -1;
+    const captureCharacter = () => {
+      if (!model) return null;
+      const visible = model.visible;
+      model.visible = true;
+      characterPose = captureVoxelPose(model, pivot);
+      model.visible = visible;
+      poseVersion = lookVersion;
+      return characterPose;
+    };
     let cancelPrepare = () => {};
     let cancelFormWarmup = () => {};
     // Odložené uvolnění opuštěných tvarů: až po proměně a po pár klidných snímcích, ne uprostřed přechodu.
@@ -284,10 +294,9 @@ export default function Avatar3D({
         }
         if (prepared) retired.push(prepared.shape);
         prepared = null;
-        const pose = shape ? characterPose : captureVoxelPose(model, pivot);
+        const pose = shape && poseVersion === lookVersion ? characterPose : captureCharacter();
         if (!pose) return;
-        if (!shape) characterPose = pose;
-        const built = createVoxelForm(list[index], pose, pivot);
+        const built = createVoxelForm(list[index], pose, pivot, { detailed: true });
         built.group.visible = false;
         prepared = { index, form: list[index], version: lookVersion, shape: built, warm: false };
         // Kompilace až v další volné chvíli, ať stavba a překlad neběží v jednom snímku.
@@ -309,14 +318,14 @@ export default function Avatar3D({
       if (!shape || shapeIndex + 1 < list.length) {
         const index = shape ? shapeIndex + 1 : 0;
         const leaving = shape;
-        const start = leaving ? leaving.capture() : captureVoxelPose(model, pivot);
-        if (!leaving) characterPose = start;
-        if (!characterPose || !start) return idle;
+        const start = leaving ? leaving.capture() : captureCharacter();
+        const palettePose = poseVersion === lookVersion ? characterPose : captureCharacter();
+        if (!palettePose || !start) return idle;
         const ready = prepared && prepared.index === index && prepared.form === list[index] && prepared.version === lookVersion ? prepared : null;
         if (prepared && !ready) retired.push(prepared.shape);
         prepared = null;
         shapeIndex = index;
-        shape = ready?.shape ?? createVoxelForm(list[index], characterPose, pivot);
+        shape = ready?.shape ?? createVoxelForm(list[index], palettePose, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
         model.visible = false;
@@ -325,7 +334,11 @@ export default function Avatar3D({
           retired.push(leaving);
         }
         // Nepřipravený tvar se předkompiluje v druhém snímku proměny, během rozletu kostek.
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, { stage: ready?.warm ? null : stage, style: morphStyleForForm(list[index]) });
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, {
+          stage: ready?.warm ? null : stage,
+          style: morphStyleForForm(list[index]),
+          dissolve: { source: inFlight ? null : leaving?.group ?? model },
+        });
         else prepareNext();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
@@ -338,10 +351,12 @@ export default function Avatar3D({
       leaving.group.visible = false;
       retired.push(leaving);
       model.visible = true;
-      const character = captureVoxelPose(model, pivot);
+      const character = captureCharacter();
       if (character && !still) {
         model.visible = false;
-        morph = startVoxelMorph(pivot, model, character, inFlight ?? leavingPose, { stage, style: "cascade" });
+        morph = startVoxelMorph(pivot, model, character, inFlight ?? leavingPose, {
+          stage, style: "cascade", dissolve: { source: inFlight ? null : leaving.group },
+        });
       } else prepareNext();
       return { on: false, back: false };
     };
@@ -435,13 +450,14 @@ export default function Avatar3D({
             if (!def) continue;
             loadingAcc.add(id);
             loader.load(
-              `/avatars-3d/accessories/${id}.glb`,
+              getAvatarAccessoryModel(id),
               (acc) => {
                 loadingAcc.delete(id);
                 if (disposed || !wantedWorn.includes(id) || worn.has(id)) return;
                 acc.scene.traverse((o) => {
                   if ((o as THREE.Mesh).isMesh) o.castShadow = true;
                 });
+                if (formSpec.current?.length) prepareVoxelSurface(acc.scene);
                 const host = def.mount === "head" ? headNode : bodyNode;
                 if (!host) return;
                 if (def.mount === "head") acc.scene.position.y = -headNode!.position.y;
@@ -509,19 +525,18 @@ export default function Avatar3D({
             cam.position.set(0, lookY + height * 0.04, viewH / 2 / Math.tan((12 * Math.PI) / 180));
             cam.lookAt(0, lookY, 0);
             const modelWasVisible = model.visible;
+            const hidden = pivot.children.filter((child) => child !== model && child.visible);
+            for (const child of hidden) child.visible = false;
             model.visible = true;
-            if (morph) morph.mesh.visible = false;
-            if (shape) shape.group.visible = false;
             ground.visible = false;
             renderer.setPixelRatio(1);
             renderer.setSize(SIZE, SIZE, false);
-            renderer.render(scene, cam);
+            withFullVoxelSurface(model, () => renderer.render(scene, cam));
             let url = renderer.domElement.toDataURL("image/webp", 0.86);
             if (!url.startsWith("data:image/webp")) url = renderer.domElement.toDataURL("image/png");
             ground.visible = true;
             model.visible = modelWasVisible;
-            if (morph) morph.mesh.visible = true;
-            if (shape) shape.group.visible = true;
+            for (const child of hidden) child.visible = true;
             pivot.position.copy(saved.pos);
             pivot.rotation.copy(saved.rot);
             pivot.scale.copy(saved.scale);
@@ -623,17 +638,15 @@ export default function Avatar3D({
           }
         };
         // Shadery kostek proměny (i jejich stínu) se přeloží hned pod načítáním, ne při prvním kliknutí.
-        prewarmVoxelMorph(stage, pivot);
         const forms = formSpec.current;
+        if (forms?.length) prepareVoxelSurface(model);
+        prewarmVoxelMorph(stage, pivot);
         if (forms?.length) {
           // Sdílené materiály tvarů (i ve stavu se třemi světly tvaru) a geometrie všech tvarů této postavy
           // se připraví hned a ve volných chvílích, takže ani první proměna nic nestaví ani nepřekládá.
           compileVoxelForms(renderer, scene, camera).catch(() => {});
-          const pose = captureVoxelPose(model, pivot);
-          if (pose) {
-            characterPose = pose;
-            cancelFormWarmup = prewarmVoxelForms(forms, pose);
-          }
+          const pose = captureCharacter();
+          if (pose) cancelFormWarmup = prewarmVoxelForms(forms.slice(1, 3), pose, true);
         }
         renderer.render(scene, camera);
         handlers.current.onReady();
@@ -699,10 +712,9 @@ export default function Avatar3D({
       const dt = Math.min(clock.getDelta(), 0.1);
       const still = motionOff();
       resetMotion(motion);
-      if (!still) {
+      if (!still && !morph) {
         updateClip(dt);
-        const rebuildingAvatar = morph && !shape && !model?.visible;
-        if (!rebuildingAvatar) mixer?.update(dt);
+        mixer?.update(dt);
         if (gesture) {
           gesture.t += dt;
           gesture.g.run(Math.min(1, gesture.t / gesture.g.duration), motion);
@@ -749,7 +761,7 @@ export default function Avatar3D({
         nextBlink -= dt;
         const blink = nextBlink < 0 ? Math.max(0, 1 - Math.abs(nextBlink + 0.07) / 0.07) : 0;
         if (nextBlink < -0.14) nextBlink = 2.5 + Math.random() * 3.5;
-        if (!rebuildingAvatar) for (const e of eyes) e.o.scale.y = e.sy * (1 - 0.88 * blink);
+        for (const e of eyes) e.o.scale.y = e.sy * (1 - 0.88 * blink);
       }
       // vyhlazení: každý kanál doběhne za cílovou hodnotou (exponenciálně), gesta na sebe navazují
       const a = still ? 1 : 1 - Math.exp(-dt * 20);
@@ -762,7 +774,7 @@ export default function Avatar3D({
       pivot.position.y = PIVOT_Y + shown.y;
       pivot.rotation.set(shown.rotX, shown.rotY, shown.rotZ);
       pivot.scale.set(shown.sx, shown.sy, shown.sx);
-      if (shape?.group.visible && !still) shape.animate((shapeTime += dt), dt);
+      if (shape?.group.visible && !still && !morph) shape.animate((shapeTime += dt), dt);
       if (morph && (still || !morph.update(dt))) {
         morph.finish();
         morph = null;

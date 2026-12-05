@@ -37,7 +37,7 @@ function addAccessor(doc, buffer, type, values, normalized = false) {
   return doc.createAccessor().setType(type).setBuffer(buffer).setArray(values).setNormalized(normalized);
 }
 
-function rebuildPrimitive(doc, primitive, spacing, buffer) {
+function rebuildPrimitive(doc, primitive, spacing, buffer, maxCells) {
   const position = primitive.getAttribute("POSITION");
   if (!position || primitive.getMode() !== 4) throw new Error("Expected a triangle mesh");
   const material = primitive.getMaterial();
@@ -55,8 +55,8 @@ function rebuildPrimitive(doc, primitive, spacing, buffer) {
       targets.set(key, { target, name });
     }
   });
-  const voxel = voxelSurface(position.getArray(), primitive.getIndices()?.getArray(), spacing, attributes);
-  if (!voxel) return;
+  const voxel = voxelSurface(position.getArray(), primitive.getIndices()?.getArray(), spacing, attributes, maxCells);
+  if (!voxel) return 0;
   for (const name of primitive.listSemantics()) primitive.setAttribute(name, null);
   const sizeToType = [Accessor.Type.SCALAR, Accessor.Type.VEC2, Accessor.Type.VEC3, Accessor.Type.VEC4];
   for (const [name, values] of Object.entries(voxel.attributes)) {
@@ -73,11 +73,12 @@ function rebuildPrimitive(doc, primitive, spacing, buffer) {
   }
   const IndexArray = voxel.attributes.POSITION.length / 3 <= 65535 ? Uint16Array : Uint32Array;
   primitive.setIndices(addAccessor(doc, buffer, Accessor.Type.SCALAR, IndexArray.from(voxel.indices)));
+  return voxel.voxelCount;
 }
 
 async function rebuild(file, output) {
   const document = await io.read(file);
-  if (!compressOnly && !finishOnly) rebuildDocument(document, file);
+  const detail = !compressOnly && !finishOnly ? rebuildDocument(document, file) : null;
   const finished = finishVoxelDocument(document, Accessor);
   if (finishOnly && !finished && file === output) {
     console.log(`${relative(process.cwd(), file)}  finish already applied or no triangle normals`);
@@ -105,16 +106,17 @@ async function rebuild(file, output) {
     await io.write(temp, document);
   }
   await rename(temp, path);
-  console.log(`${relative(process.cwd(), path)}  ${Math.round((await stat(path)).size / 1024)} KiB`);
+  const counts = detail ? `  ${detail.voxels} voxels / ${detail.triangles} tris / ${detail.materials} materials` : "";
+  console.log(`${relative(process.cwd(), path)}  ${Math.round((await stat(path)).size / 1024)} KiB${counts}`);
 }
 
 function rebuildDocument(document, file) {
   const root = document.getRoot();
   const scene = root.getDefaultScene() ?? root.listScenes()[0];
   const { min, max } = getBounds(scene);
-  const isAvatar = /[\\/]avatars-3d[\\/](?!accessories)/.test(file);
+  const isProfileModel = /[\\/]avatars-3d[\\/]/.test(file);
   const isSettlement = /[\\/](mestecko3d|mesto3d)[\\/]/.test(file);
-  const grid = isAvatar || isSettlement || root.listSkins().length ? 72 : 54;
+  const grid = isProfileModel ? 112 : isSettlement || root.listSkins().length ? 72 : 54;
   const worldSpacing = Math.max(...max.map((v, axis) => v - min[axis])) / grid;
   const meshScales = new Map();
   for (const node of root.listNodes()) {
@@ -124,9 +126,18 @@ function rebuildDocument(document, file) {
     meshScales.set(mesh, Math.max(scale, meshScales.get(mesh) ?? 0));
   }
   const buffer = root.listBuffers()[0];
+  let voxels = 0;
+  let triangles = 0;
+  const materials = new Set();
   for (const mesh of root.listMeshes()) {
     const scale = meshScales.get(mesh) || 1;
-    for (const primitive of mesh.listPrimitives()) rebuildPrimitive(document, primitive, worldSpacing / scale, buffer);
+    for (const primitive of mesh.listPrimitives()) {
+      voxels += rebuildPrimitive(document, primitive, worldSpacing / scale, buffer, isProfileModel ? grid : 96);
+      if (isProfileModel) {
+        triangles += (primitive.getIndices()?.getCount() ?? primitive.getAttribute("POSITION").getCount()) / 3;
+        materials.add(primitive.getMaterial());
+      }
+    }
   }
 
   for (const material of root.listMaterials()) {
@@ -134,6 +145,11 @@ function rebuildDocument(document, file) {
     material.setRoughnessFactor(Math.max(.68, material.getRoughnessFactor()));
     material.getExtension("KHR_materials_clearcoat")?.setClearcoatFactor(.08);
   }
+
+  if (!isProfileModel) return null;
+  const detail = { grid, voxels, triangles, materials: materials.size };
+  root.setExtras({ ...root.getExtras(), ucimeProfileVoxelDetail: detail });
+  return detail;
 }
 
 const args = process.argv.slice(2);

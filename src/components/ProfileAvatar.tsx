@@ -7,7 +7,7 @@ import { AvatarFrame } from "@/components/AvatarFrame";
 import { getAvatarModel } from "@/lib/avatars3d";
 import { getAvatar } from "@/lib/avatars";
 import type { FrameId } from "@/lib/cosmetics";
-import { getAvatarForms } from "@/lib/voxel-forms";
+import { getProfileAvatarForms } from "@/lib/voxel-forms";
 import type { FormState } from "@/components/Avatar3D";
 import type { AvatarCustom, AvatarParts } from "@/lib/avatar-custom";
 
@@ -41,10 +41,11 @@ export function ProfileAvatar({
   // Popisky pro přístupné ovládání proměny přímo na avataru.
   transformLabels?: { to: string; back: string };
 }) {
-  const glb = getAvatarModel(id);
-  const forms = getAvatarForms(id);
+  const traits = getAvatar(id);
+  const glb = getAvatarModel(transformLabels ? traits.id : id);
+  const forms = transformLabels ? getProfileAvatarForms(traits.id) : undefined;
   // Co se v profilu kreslí ve 3D: model z Blenderu, nebo postavička z kostek (jen tam, kde jde proměnit).
-  const model = glb ?? (transformLabels && forms ? `voxel:${id}` : null);
+  const model = glb ?? (forms ? `voxel:${traits.id}` : null);
   const formRef = useRef<(() => FormState) | null>(null);
   const [transformed, setTransformed] = useState<{ model: string | null } & FormState>({ model, on: false, back: false });
   const current = transformed.model === model ? transformed : { on: false, back: false };
@@ -109,7 +110,7 @@ export function ProfileAvatar({
           forms && (
             <VoxelAvatar3D
               key={model}
-              traits={getAvatar(id)}
+              traits={traits}
               label={label}
               forms={forms}
               formRef={formRef}

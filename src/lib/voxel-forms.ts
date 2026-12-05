@@ -166,6 +166,17 @@ export function getAvatarForms(id: string | null | undefined): AvatarForm[] | nu
   return (id && AVATAR_FORMS[id]) || null;
 }
 
+const PROFILE_VEHICLES = [f("plane"), f("ship"), f("car")];
+const PROFILE_FORMS = new Map(Object.entries(AVATAR_FORMS).map(([id, forms]) => {
+  const vehicles = PROFILE_VEHICLES.map((vehicle) => forms.find((form) => form.kind === vehicle.kind) ?? vehicle);
+  return [id, [...vehicles, ...forms.filter((form) => !vehicles.includes(form))]];
+}));
+
+/** Fixed vehicle stops followed by the avatar's other themed forms. */
+export function getProfileAvatarForms(id: string): AvatarForm[] {
+  return PROFILE_FORMS.get(id) ?? PROFILE_VEHICLES;
+}
+
 /** Stabilní klíč tvaru včetně voleb (uši, ocas, strašidelná verze) pro mezipaměť sestavených modelů. */
 export function formKey(form: AvatarForm): string {
   const o = form.options ?? {};
@@ -575,9 +586,9 @@ function flier(g: Grid, name: string, r: number, y: number, speed: number, phase
   });
 }
 
-const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
+const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions, detailed: boolean) => void> = {
   ...HERO_FORM_BUILDERS,
-  car(g, o) {
+  car(g, o, detailed) {
     g.mat("paint", () => {
       g.box(-3, 15, 2, 4, 0, 6, "main");
       g.box(2, 8, 5, 6, 1, 5, "main");
@@ -614,6 +625,20 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
     });
     g.fine(7.25, 3.75, -.25, RIM);
     g.fine(7.25, 3.75, 6.25, RIM);
+    if (detailed) {
+      for (const z of [-.75, 6.75]) {
+        g.fine(7.75, 5.25, z, "dark");
+        g.fine(7.75, 5.75, z, GLASS);
+        g.fine(6.75, 3.75, z, "light");
+        g.fine(7.25, 3.75, z, RIM);
+      }
+      for (let z = .75; z <= 5.25; z += .5) {
+        g.fine(16.75, 1.75, z, RIM);
+        g.fine(16.75, 3.25, z, Math.round(z * 2 - .5) % 2 ? IRON : RIM);
+      }
+      g.fine(16.75, 3.75, 3.25, "accent");
+      for (const x of [10.25, 13.75]) for (const z of [1.25, 4.75]) g.fine(x, 4.75, z, RIM);
+    }
     g.surface((x, y, z, c) => {
       if (c !== "main") return;
       const side = z < 0 || z > 6;
@@ -655,7 +680,7 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
       g.box(-6, -5, 7, 8, 2, 4, "light");
     });
   },
-  plane(g) {
+  plane(g, _options, detailed) {
     g.mat("paint", () => {
       g.cylinderX(-7, 7, 4, 0, 2.1, "main");
       g.cylinderX(-11, -8, 5, 0, 1.2, "main");
@@ -685,6 +710,18 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
       g.box(-12, -9, 6, 10, 0, 0, "second");
       g.box(-12, -12, 7, 9, 0, 0, "accent");
     });
+    if (detailed) {
+      for (const side of [-1, 1]) {
+        g.part(`aileron${side}`, { pivot: [-2.5, 7, side * 6], anim: { kind: "swing", axis: "z", amp: .15, speed: 1.6, phase: side < 0 ? 0 : Math.PI } }, () => {
+          for (let z = 3.75; z <= 9.25; z += .5) {
+            g.fine(-2.75, 7.25, side * z, z >= 8.75 ? "accent" : "second");
+            g.fine(-2.75, 6.75, side * z, "dark");
+          }
+        });
+        for (const x of [4.25, 5.25, 6.25, 7.25]) g.fine(x, 5.25, side * 2.75, IRON);
+        g.fine(3.25, 7.75, side * 9.25, "light");
+      }
+    }
     g.surface((x, y, z, c) => {
       if (c !== "main") return;
       const top = y > 7 || (y > 2 && y < 2.6);
@@ -814,7 +851,7 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
     g.emit({ at: [0, 1, 0], area: [6, 0, 6], dir: [0, 3, 0], spread: .4, swirl: 2, rate: 16, life: 2, size: .3, grow: .3, colors: [GREEN_GLOW, WHITE, LAMP], glow: true });
     g.ring({ at: [0, .6, 0], color: GREEN_GLOW, from: 1, to: 5.5, period: 1.4, count: 3, opacity: .5 });
   },
-  ship(g, o) {
+  ship(g, o, detailed) {
     const sail: Paint = o.haunted ? "dark" : "light";
     const glowC: Paint = o.haunted ? GREEN_GLOW : WARM;
     // Trup z prken: dřevěný vzor kreslí spáry mezi řadami i v barvách postavy.
@@ -837,9 +874,21 @@ const BUILDERS: Record<FormKind, (g: Grid, o: FormOptions) => void> = {
     for (const x of [-3, 1, 5]) for (const s of [-1, 1]) {
       g.set(x, 4, s * 5, "dark");
       g.set(x, 4, s * 6, IRON);
+      if (detailed) {
+        const z = s * 6.75;
+        for (const dx of [-.25, .25]) for (const dy of [-.25, .25]) g.fine(x + dx, 4 + dy, z, glowC);
+        g.fine(x - .25, 4.75, z, BRASS);
+        g.fine(x + .25, 4.75, z, BRASS);
+        g.fine(x - .25, 3.25, z, BRASS);
+        g.fine(x + .25, 3.25, z, BRASS);
+      }
     }
     for (let x = -5; x <= 9; x += 2) for (const s of [-1, 1]) g.set(x, 6, s * 5, WOOD);
     for (const s of [-1, 1]) g.box(-5, 9, 7, 7, s * 5, s * 5, WOOD);
+    if (detailed) for (const side of [-1, 1]) for (const x of [-4, 3, 8]) {
+      g.fine(x - .25, 7.75, side * 5.25, BRASS);
+      g.fine(x + .25, 7.75, side * 5.25, BRASS);
+    }
     g.box(0, 0, 6, 20, 0, 0, WOOD);
     g.disc(0, 0, 1.6, 17, 17, WOOD);
     g.ringY(0, 0, 1.6, 18, WOOD);
@@ -2443,8 +2492,8 @@ export function buildAvatarFigure(t: FigureTraits): FormModel {
   return g.model();
 }
 
-export function buildFormModel(form: AvatarForm): FormModel {
+export function buildFormModel(form: AvatarForm, detailed = false): FormModel {
   const g = new Grid();
-  BUILDERS[form.kind](g, form.options ?? {});
+  BUILDERS[form.kind](g, form.options ?? {}, detailed);
   return g.model(FORM_RESOLUTION[form.kind] !== undefined);
 }

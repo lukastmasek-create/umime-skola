@@ -13,6 +13,8 @@ export type MorphStage = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; ca
 export type VoxelMorphStyle = "spiral" | "bloom" | "weave" | "cascade";
 export type VoxelMorphOptions = {
   style?: VoxelMorphStyle;
+  /** Model surfaces owned by a profile preview can dissolve into and out of the cubes. */
+  dissolve?: { source?: THREE.Object3D | null };
   /**
    * Když je zadané, proměna ve svém druhém snímku (během rozletu) předkompiluje shadery nového modelu
    * ve stavu, v jakém se objeví, takže dopad nového tvaru necukne. Bez něj se nic nekompiluje.
@@ -38,6 +40,92 @@ const SPARKS = 240;
 const POOL_KEEP = 6;
 // Kdy se objeví nový model (podíl délky proměny) a kdy kostky zmizí úplně.
 const REVEAL = .86;
+const DISSOLVE_START = .79;
+const DISSOLVE_END = .97;
+const SCATTER_BLEND = .19;
+
+type SurfaceDissolve = { coverage: number; set: (coverage: number) => void; restore: () => void };
+const dissolves = new WeakMap<THREE.Object3D, SurfaceDissolve>();
+
+function dissolveMaterials(model: THREE.Object3D) {
+  const materials = new Set<THREE.Material>();
+  model.traverse((object) => {
+    // The emitters share their materials across models. Only the surface and owned effects can fade.
+    if (object instanceof THREE.InstancedMesh) return;
+    if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
+      for (const material of [object.material].flat()) materials.add(material);
+    }
+  });
+  return materials;
+}
+
+function enableDither(material: THREE.Material) {
+  if (material.transparent || material.alphaHash || material instanceof THREE.ShaderMaterial) return;
+  material.alphaHash = true;
+  material.needsUpdate = true;
+}
+
+export function prepareVoxelSurface(model: THREE.Object3D) {
+  for (const material of dissolveMaterials(model)) enableDither(material);
+}
+
+function dissolveSurface(model: THREE.Object3D): SurfaceDissolve {
+  const apply: ((coverage: number) => void)[] = [];
+  for (const material of dissolveMaterials(model)) {
+    if (material instanceof THREE.ShaderMaterial) {
+      const uniform = material.uniforms.opacity;
+      if (typeof uniform?.value === "number") {
+        const opacity = uniform.value;
+        apply.push((coverage) => { uniform.value = opacity * coverage; });
+      }
+      continue;
+    }
+    enableDither(material);
+    const { opacity, alphaTest } = material;
+    apply.push((coverage) => {
+      material.opacity = opacity * coverage;
+      // Keep the original texture cutout while dithering the remaining surface.
+      if (alphaTest > 0) material.alphaTest = alphaTest * Math.max(coverage, 1e-4);
+    });
+  }
+  model.traverse((part) => {
+    if (part instanceof THREE.PointLight && part.intensity > 0) {
+      const intensity = part.intensity;
+      apply.push((coverage) => { part.intensity = intensity * coverage; });
+    }
+    if (part instanceof THREE.InstancedMesh) {
+      const visible = part.visible;
+      apply.push((coverage) => { part.visible = visible && coverage > .55; });
+    }
+  });
+  const dissolve: SurfaceDissolve = {
+    coverage: 1,
+    set(coverage) {
+      if (coverage === dissolve.coverage) return;
+      dissolve.coverage = coverage;
+      for (const paint of apply) paint(coverage);
+    },
+    restore() {
+      dissolve.set(1);
+      dissolves.delete(model);
+    },
+  };
+  dissolves.set(model, dissolve);
+  return dissolve;
+}
+
+/** A portrait snapshot should use the complete avatar surface even mid-morph. */
+export function withFullVoxelSurface<T>(model: THREE.Object3D, draw: () => T): T {
+  const dissolve = dissolves.get(model);
+  if (!dissolve) return draw();
+  const coverage = dissolve.coverage;
+  dissolve.set(1);
+  try {
+    return draw();
+  } finally {
+    dissolve.set(coverage);
+  }
+}
 
 let glowCache: THREE.CanvasTexture | null = null;
 /** Měkká kulatá skvrna světla pro záře a jiskry (sdílená, nikdy se neuvolňuje). */
@@ -551,7 +639,7 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => x * x * (3 - 2 * x);
 const smoother = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
 const easeOut = (x: number) => 1 - (1 - x) ** 3;
-const bump = (p: number, a: number, b: number) => (p > a && p < b ? Math.sin(Math.PI * (p - a) / (b - a)) : 0);
+const bump = (p: number, a: number, b: number) => (p > a && p < b ? Math.sin(Math.PI * (p - a) / (b - a)) ** 2 : 0);
 
 function showRing(ring: THREE.Mesh, material: THREE.MeshBasicMaterial, y: number, radius: number, opacity: number) {
   ring.visible = opacity > .01;
@@ -577,6 +665,9 @@ export function startVoxelMorph(
   const { mesh, data, glow, colors, sparkState, sparkGeometry, sparkMaterial, sparkPoints, rings, ringMaterials, flash, flashMaterial } = rig;
   const nextCount = next.cells.length;
   const prevCount = previous?.cells.length ?? 0;
+  const source = options.dissolve?.source;
+  const sourceSurface = source && source !== model && prevCount ? dissolveSurface(source) : null;
+  const targetSurface = options.dissolve ? dissolveSurface(model) : null;
   const amount = Math.min(MAX_CELLS, Math.max(nextCount, prevCount));
   mesh.count = Math.max(1, amount);
   parent.add(mesh);
@@ -688,10 +779,18 @@ export function startVoxelMorph(
   let shocked = false;
 
   function paint(progress: number, dt: number) {
-    model.visible = progress >= REVEAL;
+    const coverage = targetSurface ? smoother(clamp((progress - DISSOLVE_START) / (DISSOLVE_END - DISSOLVE_START))) : Number(progress >= REVEAL);
+    model.visible = coverage > 0;
+    targetSurface?.set(coverage);
+    const scatter = sourceSurface ? smoother(clamp(progress / SCATTER_BLEND)) : 1;
+    if (source && sourceSurface) {
+      source.visible = scatter < 1;
+      sourceSurface.set(1 - scatter);
+    }
     const scanH = smooth(clamp(progress / .24));
     const scanY = from.minY + (from.maxY - from.minY) * (topDown ? 1 - scanH : scanH);
-    const vanish = 1 - smooth(clamp((progress - REVEAL) / (1 - REVEAL)));
+    const vanish = targetSurface ? Math.sqrt(1 - coverage) : 1 - smooth(clamp((progress - REVEAL) / (1 - REVEAL)));
+    const emerge = Math.sqrt(scatter);
     const emitting = dt > 0;
     for (let i = 0; i < amount; i++) {
       const o = i * STRIDE;
@@ -699,15 +798,16 @@ export function startVoxelMorph(
       const hasOriginal = (flags & HAS_ORIGINAL) !== 0;
       const u = clamp((progress - ts) / (te - ts));
       const e = smoother(u);
-      const air = Math.sin(Math.PI * u);
+      const air = Math.sin(Math.PI * e);
+      const scanShine = hasOriginal ? clamp(1 - Math.abs(data[o + SY] - scanY) / (span * .07)) * .9 : 0;
       let px: number, py: number, pz: number, tumble = data[o + TUMBLE0] * (1 - e), shine: number;
       if (u <= 0) {
         px = data[o + SX]; py = data[o + SY]; pz = data[o + SZ];
         // Kostky těsně pod snímacím kruhem se rozsvítí, než je kruh uvolní.
-        shine = hasOriginal ? clamp(1 - Math.abs(py - scanY) / (span * .07)) * .9 : 0;
+        shine = scanShine;
       } else if (u >= 1) {
         px = data[o + TX]; py = data[o + TY]; pz = data[o + TZ];
-        shine = clamp(1 - (progress - te) / .1);
+        shine = .55 * (1 - smooth(clamp((progress - te) / .1)));
       } else {
         py = data[o + SY] + (data[o + TY] - data[o + SY]) * e + air * data[o + ARC];
         if (style === "weave" || topDown) {
@@ -717,7 +817,7 @@ export function startVoxelMorph(
             // Alternating ribbons pass on opposite sides of the profile.
             const side = i & 1 ? 1 : -1;
             px += side * span * (.25 + j * .14) * air;
-            pz += side * span * .22 * air * Math.cos(Math.PI * u);
+            pz += side * span * .22 * air * Math.cos(Math.PI * e);
           }
         } else {
           const angle = data[o + A0] + data[o + TURN] * e;
@@ -728,17 +828,17 @@ export function startVoxelMorph(
           pz = axisZ + Math.sin(angle) * r;
         }
         tumble += air * data[o + SPIN] * (topDown ? .55 : 1);
-        shine = .25 + .75 * air;
+        shine = scanShine * (1 - e) + .55 * e + .6 * air;
       }
       const born = hasOriginal && !(flags & SPLIT) ? 1 : smooth(clamp((progress - ts) / .08));
       const settle = flags & MERGE ? smooth(clamp((1 - u) / .28)) : 1;
       // Uvolnění: kostka krátce povyskočí; dopad: krátké pružení (přeskok a usazení).
-      const lift = hasOriginal && u > 0 && u < .18 ? 1 + .18 * Math.sin(Math.PI * u / .18) : 1;
+      const lift = hasOriginal ? 1 + .13 * bump(u, 0, .18) : 1;
       const k = (progress - te) / .1;
-      const pop = k > 0 && k < 1 ? 1 + .38 * Math.sin(Math.PI * k) * (1 - k) : 1;
+      const pop = 1 + .18 * bump(k, 0, 1);
       const initialScale = hasOriginal ? data[o + SCALE0] : cell * .93;
       const width = initialScale + (cell * .93 - initialScale) * e;
-      const scale = Math.max(cell * 1e-4, width * (1 - air * (.24 + j * .14)) * born * settle * lift * pop * vanish);
+      const scale = Math.max(cell * 1e-4, width * (1 - air * (.24 + j * .14)) * born * settle * lift * pop * emerge * vanish);
       data[o + TUMBLE] = tumble;
 
       const m = i * 16;
@@ -841,7 +941,8 @@ export function startVoxelMorph(
   // Snapshot the particles only while they are the visible model. A rapid
   // second transform can continue from their actual position, color and roll.
   function capture(): VoxelPose | null {
-    if (!active || model.visible) return null;
+    if (!active || (targetSurface ? targetSurface.coverage >= .6 : model.visible)) return null;
+    if (sourceSurface && sourceSurface.coverage > .6 && previous) return previous;
     const cells: Cell[] = [];
     const bounds = new THREE.Box3();
     for (let i = 0; i < amount; i++) {
@@ -861,6 +962,11 @@ export function startVoxelMorph(
   function finish() {
     if (!active) return;
     active = false;
+    if (source && sourceSurface) {
+      source.visible = false;
+      sourceSurface.restore();
+    }
+    targetSurface?.restore();
     model.visible = true;
     release(pool, rig);
   }
@@ -879,7 +985,7 @@ export function startVoxelMorph(
     update(delta) {
       if (!active) return false;
       // Druhý snímek (první už ukázal rozlet ze starých dat): předkompilovat nový model, než se objeví.
-      if (++frames === 2 && options.stage) compileStates(options.stage, model, []);
+      if (++frames === 2 && options.stage) compileStates(options.stage, model, [source]);
       const dt = Number.isFinite(delta) ? Math.min(Math.max(delta, 0), MAX_STEP) : 0;
       elapsed += dt;
       if (elapsed >= DURATION) finish();

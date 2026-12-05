@@ -43,7 +43,7 @@ function blendSkin(joints, weights, vertices, bary, outputs) {
   }
 }
 
-export function voxelSurface(positions, indices, spacing, attributes = {}) {
+export function voxelSurface(positions, indices, spacing, attributes = {}, maxCells = 96) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < positions.length; i += 3) {
     for (const axis of AXES) {
@@ -57,7 +57,7 @@ export function voxelSurface(positions, indices, spacing, attributes = {}) {
 
   // Refine small parts independently to keep eyes, buckles and trims readable.
   const unit = Math.min(spacing, largest / 7);
-  const size = span.map((length) => Math.max(1, Math.min(96, Math.round(length / unit))));
+  const size = span.map((length) => Math.max(1, Math.min(maxCells, Math.round(length / unit))));
   const step = span.map((length, axis) => Math.max(length, unit * .035) / size[axis]);
   const origin = low.map((value, axis) => value - (step[axis] * size[axis] - span[axis]) * .5);
   const dims = size.map((value) => value + 2);
@@ -198,5 +198,5 @@ export function voxelSurface(positions, indices, spacing, attributes = {}) {
       }
     }
   }
-  return { attributes: output, indices: faces };
+  return { attributes: output, indices: faces, voxelCount: occupied.length };
 }
