@@ -86,6 +86,31 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   clip-path: polygon(3px 0, 7px 0, 7px 3px, 10px 3px, 10px 7px, 7px 7px, 7px 10px, 3px 10px, 3px 7px, 0 7px, 0 3px, 3px 3px);
   content: "";
 }
+.site-search-section h2[tabindex] { scroll-margin-block-start: 6rem; }
+.site-search-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .7rem;
+  margin-top: .75rem;
+  color: var(--home-cream);
+  font-size: 1rem;
+}
+.site-search-pages > a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  max-width: 100%;
+  padding-inline: .5rem;
+  color: var(--search-accent, var(--home-cream));
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.site-search-pages > a:focus-visible {
+  outline: 2px solid var(--home-cream);
+  outline-offset: 2px;
+}
 .site-search-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
