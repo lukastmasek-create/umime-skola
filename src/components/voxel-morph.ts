@@ -17,6 +17,8 @@ export type VoxelMorphOptions = {
   style?: VoxelMorphStyle;
   /** Duration in seconds. Interactive races match the visual to their transformation penalty. */
   duration?: number;
+  /** Optional authored energy tint, independent of the selected trajectory. */
+  energyColor?: string;
   /** Owned model surfaces can dissolve into and out of the cubes. */
   dissolve?: { source?: THREE.Object3D | null };
   castShadow?: boolean;
@@ -664,7 +666,8 @@ export function startVoxelMorph(
 ): VoxelMorph {
   const style = options.style ?? "spiral";
   const duration = options.duration !== undefined && Number.isFinite(options.duration) && options.duration > 0 ? options.duration : DURATION;
-  const energy = MORPH_ENERGY[style];
+  const energy = options.energyColor && /^#[0-9a-f]{6}$/i.test(options.energyColor)
+    ? new THREE.Color(options.energyColor) : MORPH_ENERGY[style];
   const topDown = style === "cascade";
   const pool = poolFor(parent);
   const rig = acquire(pool);

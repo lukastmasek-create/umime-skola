@@ -7,6 +7,8 @@ export type StageView = {
   rotateBy(rad: number): void;
   /** Zoom zpět na 1 a výchozí natočení modelu či tvaru. */
   reset(): void;
+  /** Finish an active transformation immediately, retaining its destination. */
+  skipTransformation?(): void;
 };
 
 export const STAGE_ZOOM_MIN = 0.7;

@@ -1,128 +1,59 @@
-/* Scéna postavy ve Svatyni profilu. Vše pod .sx-stage; animuje se jen transform, opacity a filter.
-   Dekorace nesou třídu sx-deco, kterou sanctuary.css zastavuje při omezeném pohybu. */
-
+/* Profile showcase: the model and pedestal now share a single Three.js scene.
+   All layout and decorative motion stay local to the sanctuary. */
 .sx-stage-wrap {
-  position: relative;
-  width: 100%;
-  height: min(78svh, 40rem);
-  min-height: min(78svh, 40rem);
-  scroll-margin-top: calc(var(--sx-header-h, 4rem) + 0.75rem);
+  position: relative; width: 100%; height: clamp(24rem, 72svh, 40rem);
+  min-height: 0; scroll-margin-top: calc(var(--sx-header-h, 4rem) + .75rem);
 }
 @container sx-content (min-width: 66rem) {
-  .sx-stage-wrap { height: auto; aspect-ratio: 3 / 4; min-height: min(78svh, 40rem); }
+  .sx-stage-wrap { height: clamp(28rem, 74svh, 42rem); }
 }
-
 .sx-stage {
-  --c: 10px;
-  --sx-stage-poly: polygon(
-    0 var(--c), var(--c) var(--c), var(--c) 0, calc(100% - var(--c)) 0,
-    calc(100% - var(--c)) var(--c), 100% var(--c), 100% calc(100% - var(--c)),
-    calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c)) 100%,
-    var(--c) 100%, var(--c) calc(100% - var(--c)), 0 calc(100% - var(--c))
-  );
-  position: absolute;
-  inset: 0;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  padding: 3px;
-  color: var(--sx-text, #f5f0ff);
-  transform-origin: top left;
+  --c: 7px;
+  --sx-stage-poly: polygon(0 var(--c),var(--c) var(--c),var(--c) 0,calc(100% - var(--c)) 0,calc(100% - var(--c)) var(--c),100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,var(--c) calc(100% - var(--c)),0 calc(100% - var(--c)));
+  position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column;
+  padding: 2px; color: var(--sx-text,#f5f0ff); transform-origin: top left;
 }
-.sx-stage::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--sx-stage-poly);
-  background: linear-gradient(135deg, #ffe5a3, #6d42c4 30%, #3a2c66 60%, #f4c76b);
-}
-.sx-stage-scene {
-  position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; clip-path: var(--sx-stage-poly);
-  background: linear-gradient(180deg, #0d0820, #130b2b 55%, #0a0616);
-}
-.sx-stage-scene > * { position: absolute; pointer-events: none; }
-
-/* (a) Prostředí: oblouky, mlha, paprsky, jiskry */
-.sx-stage-env { inset: 0; width: 100%; height: 100%; }
-.sx-stage-fog { left: -25%; width: 150%; height: 30%; bottom: 6%; opacity: 0.55;
-  background: radial-gradient(ellipse 32% 50% at 20% 55%, rgba(167, 139, 250, 0.28), transparent 70%),
-    radial-gradient(ellipse 30% 45% at 62% 50%, rgba(200, 180, 255, 0.2), transparent 70%),
-    radial-gradient(ellipse 26% 40% at 92% 60%, rgba(167, 139, 250, 0.22), transparent 70%);
-  animation: sx-stage-drift 26s ease-in-out infinite alternate; }
-.sx-stage-fog[data-layer="front"] { bottom: -2%; height: 24%; opacity: 0.4; animation-duration: 34s; animation-direction: alternate-reverse; }
-@keyframes sx-stage-drift { from { transform: translate3d(-5%, 0, 0); } to { transform: translate3d(5%, 0, 0); } }
-
-.sx-stage-beam { top: 0; height: 78%; width: 16%; left: var(--x, 20%); opacity: 0.5;
-  background: linear-gradient(180deg, rgba(220, 205, 255, 0.34), rgba(167, 139, 250, 0.1) 55%, transparent);
-  transform: skewX(-14deg); transform-origin: top center; animation: sx-stage-beam 9s ease-in-out var(--d, 0s) infinite alternate; }
-@keyframes sx-stage-beam { from { opacity: 0.22; transform: skewX(-14deg) translateX(-3%); } to { opacity: 0.55; transform: skewX(-14deg) translateX(3%); } }
-
-.sx-stage-mote { bottom: var(--y, 10%); left: var(--x, 50%); width: var(--s, 3px); height: var(--s, 3px); opacity: 0; background: var(--sx-gold-hi, #ffe5a3);
-  box-shadow: 0 0 6px rgba(244, 199, 107, 0.8); animation: sx-stage-mote var(--t, 12s) linear var(--d, 0s) infinite; }
-@keyframes sx-stage-mote { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 15% { opacity: 0.8; } 85% { opacity: 0.5; } 100% { opacity: 0; transform: translate3d(var(--dx, 1rem), -16rem, 0); } }
-
-/* (b) Zarámované pozadí: kamenno-zlatý stupňovitý rám s oknem na prapor */
-.sx-stage-backdrop { --c: 12px; left: 50%; width: min(80%, 25rem); top: 4%; bottom: calc(var(--feet, 22%) + 3%); transform: translateX(-50%);
-  clip-path: polygon(0 var(--c), var(--c) var(--c), var(--c) 0, calc(100% - var(--c)) 0, calc(100% - var(--c)) var(--c), 100% var(--c), 100% 100%, 0 100%);
-  background: linear-gradient(135deg, #ffe5a3, #b8862b 35%, #f4c76b 60%, #8a621a); }
-.sx-stage-backdrop-stone { position: absolute; inset: 4px; clip-path: polygon(0 9px, 9px 9px, 9px 0, calc(100% - 9px) 0, calc(100% - 9px) 9px, 100% 9px, 100% 100%, 0 100%);
-  background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(0, 0, 0, 0.18) 14px 15px),
-    linear-gradient(180deg, #5b4f7d, #3b3159 60%, #2b2244); }
-.sx-stage-backdrop-gold { position: absolute; inset: 13px; background: #f4c76b; clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% 100%, 0 100%); }
-.sx-stage-window { position: absolute; inset: 15px; overflow: hidden; background: #1a1033;
-  clip-path: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% 100%, 0 100%); }
-.sx-stage-window .profile-cover { z-index: 0; clip-path: none; }
-.sx-stage-window-default { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 35%, #5a3aa8, #2a1a55 60%, #150c30); }
-.sx-stage-window::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: radial-gradient(ellipse 70% 70% at 50% 45%, transparent 40%, rgba(5, 3, 12, 0.6)), linear-gradient(180deg, rgba(10, 6, 24, 0.18), rgba(10, 6, 24, 0.5)); }
-.sx-stage-stud { position: absolute; z-index: 1; width: 8px; height: 8px; background: #ffe5a3; box-shadow: 0 0 0 2px #8a621a; }
-.sx-stage-stud[data-p="tl"] { top: 2px; left: 2px; } .sx-stage-stud[data-p="tr"] { top: 2px; right: 2px; }
-
-/* (c) Podstavec z kamenných kostek */
-.sx-ped-shadow { left: 50%; bottom: 0.5%; width: min(104%, 27rem); height: 9%; transform: translateX(-50%);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.7), transparent 72%); }
-.sx-ped { left: 50%; bottom: 2%; width: min(76%, 21rem); height: var(--ped-h, 24%); transform: translateX(-50%); }
-.sx-ped-svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.sx-ped-rune { opacity: 0.55; animation: sx-stage-rune 4.8s ease-in-out var(--d, 0s) infinite; }
-@keyframes sx-stage-rune { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
-.sx-ped-cast { left: 50%; top: var(--face, 17%); width: 46%; height: 16%; transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 72%); }
-.sx-ped-glow { left: 50%; top: var(--face, 17%); width: 70%; height: 24%; transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 229, 163, 0.22), transparent 70%); }
-
-/* (d) Světlo a postava */
-.sx-stage-spot { left: 50%; top: 0; width: 86%; height: 82%; transform: translateX(-50%); opacity: 0.8;
-  background: linear-gradient(180deg, rgba(255, 236, 190, 0.22), rgba(255, 236, 190, 0.04) 80%, transparent);
-  clip-path: polygon(34% 0, 66% 0, 96% 100%, 4% 100%); }
-.sx-stage-avatar { pointer-events: auto !important; left: 50%; transform: translateX(-50%); width: min(100%, 30rem); height: 74%; bottom: calc(var(--feet, 22%) - 6.3%); display: flex; align-items: flex-end; justify-content: center; touch-action: pan-y; }
-.sx-stage-avatar [role="button"]:focus-visible { outline: 3px solid var(--sx-gold-hi, #ffe5a3); outline-offset: -3px; }
-.sx-stage-rim { inset: 0; mix-blend-mode: screen; opacity: 0.2;
-  background: linear-gradient(90deg, rgba(167, 139, 250, 0.7), transparent 16%, transparent 84%, rgba(255, 229, 163, 0.5)); }
-
-/* Ovládání pohledu */
-.sx-stage-bar { flex: none; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.4rem; padding: 0.4rem; background: #0c0818; position: relative; }
-.sx-stage-bar .sx-btn { padding: 0.35rem; }
-.sx-stage-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* Kostra při načítání: stejný otisk jako scéna */
-.sx-stage[data-skeleton="true"] { background: none; }
-.sx-stage[data-skeleton="true"] .sx-stage-scene { background: none; }
-
-/* Plovoucí malý náhled: tentýž prvek, jen přepnutý na fixní roh (FLIP řeší CharacterStage) */
-.sx-stage[data-floating="true"] {
-  position: fixed; inset: auto; z-index: 40;
-  right: max(0.75rem, env(safe-area-inset-right)); bottom: max(0.75rem, env(safe-area-inset-bottom));
-  width: 7.5rem; aspect-ratio: 3 / 4; padding: 2px; transform-origin: top left;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
-}
-@media (min-width: 640px) { .sx-stage[data-floating="true"] { width: 10rem; } }
-.sx-stage[data-floating="true"] .sx-stage-bar, .sx-stage[data-floating="true"] .sx-stage-hint { display: none; }
-.sx-stage[data-hidden="true"] { visibility: hidden; opacity: 0; pointer-events: none; }
-.sx-stage-float-btn { position: absolute; z-index: 5; top: 0; }
-.sx-stage-float-btn[data-side="close"] { right: 0; }
-.sx-stage-float-btn[data-side="back"] { left: 0; }
-.sx-stage-float-btn { --c: 4px; min-width: 44px; min-height: 44px; padding: 0; }
-.sx-stage:not([data-floating="true"]) .sx-stage-float-btn { display: none; }
-.sx-stage[data-floating="true"] .sx-stage-avatar { height: 82%; }
-
-@media (forced-colors: active) {
-  .sx-stage::before { background: CanvasText; }
-  .sx-stage-scene { background: Canvas; }
-}
+.sx-stage::before { content:""; position:absolute; inset:0; z-index:-1; clip-path:var(--sx-stage-poly); background:linear-gradient(145deg,#b99a61,#584771 37%,#332a50 76%,#aa854f); }
+.sx-stage-scene { position:relative; flex:1 1 0; min-height:0; overflow:hidden; clip-path:var(--sx-stage-poly); background:radial-gradient(ellipse at 50% 40%,#3b2b62,#171228 60%,#0d0a17); }
+.sx-stage-scene > * { position:absolute; pointer-events:none; }
+.sx-stage-backdrop,.sx-stage-window,.sx-stage-window-default { position:absolute; inset:0; overflow:hidden; }
+.sx-stage-backdrop { z-index:0; }
+.sx-stage-window { background:#151023; }
+.sx-stage-window .profile-cover { position:absolute; inset:0; clip-path:none; opacity:.72; }
+.sx-stage-window-default { background:radial-gradient(ellipse 75% 65% at 50% 42%,#44336f,#241d3f 55%,#11101e); }
+.sx-stage-window::after { content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 24%,rgba(9,7,17,.60) 100%),linear-gradient(180deg,rgba(10,8,21,.35),transparent 25%,rgba(10,8,21,.28) 70%,rgba(10,8,21,.66)); }
+.sx-stage-env { inset:0;width:100%;height:100%;z-index:1;opacity:.24; }
+.sx-stage-fog { z-index:2;left:-25%;width:150%;height:27%;bottom:3%;opacity:.25;background:radial-gradient(ellipse at 50% 60%,#a78bfa40,transparent 65%);animation:sx-stage-drift 26s ease-in-out infinite alternate; }
+.sx-stage-fog[data-layer="front"] { bottom:0;opacity:.15;animation-duration:34s;animation-direction:alternate-reverse; }
+@keyframes sx-stage-drift { from {transform:translateX(-5%)} to {transform:translateX(5%)} }
+.sx-stage-beam {z-index:2;top:0;left:var(--x);height:78%;width:15%;opacity:.14;background:linear-gradient(180deg,#c7b5ff40,transparent);transform:skewX(-14deg);animation:sx-stage-beam 9s ease-in-out var(--d) infinite alternate; }
+@keyframes sx-stage-beam { from {opacity:.06} to {opacity:.2} }
+.sx-stage-mote {z-index:3;bottom:var(--y);left:var(--x);width:var(--s);height:var(--s);background:#ffe5a3;opacity:0;box-shadow:0 0 5px #f4c76b55;animation:sx-stage-mote var(--t) linear var(--d) infinite; }
+@keyframes sx-stage-mote {0%,100%{opacity:0}15%,85%{opacity:.5}100%{transform:translate3d(var(--dx),-10rem,0)}}
+.sx-stage-spot {z-index:2;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 38%,#e0c3ff15,transparent 85%);}
+.sx-stage-avatar {z-index:4;inset:4.15rem 0 0;pointer-events:auto!important;display:flex;align-items:center;justify-content:center;touch-action:pan-y;}
+.sx-stage-avatar [role="button"]:focus-visible {outline:2px solid #ffe5a3;outline-offset:-3px;}
+.sx-stage-rim {z-index:5;inset:0;box-shadow:inset 0 0 28px #100a2055;}
+.sx-stage-selector {z-index:6;top:.65rem;left:.7rem;right:.7rem;display:flex;align-items:center;justify-content:space-between;gap:.45rem;pointer-events:auto!important;padding:.5rem .55rem;background:#171226dd;border:1px solid #8a73b246;backdrop-filter:blur(8px);}
+.sx-stage-selector-copy {min-width:0;display:grid;gap:.14rem;}
+.sx-stage-selector-copy label {font-size:.64rem;letter-spacing:.045em;text-transform:uppercase;color:#b9a7d6;}
+.sx-stage-form-label {font-size:.8rem;line-height:1.15;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f5e8d0;}
+.sx-stage-selector select {font:inherit;font-size:.75rem;max-width:57%;min-width:0;color:#f3e7ff;color-scheme:dark;background:#211a35;border:1px solid #86709b80;padding:.43rem .25rem;border-radius:4px;}
+.sx-stage-selector select:focus-visible {outline:2px solid #e8c98c;outline-offset:2px;}
+.sx-stage-bar {flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25rem;padding:.45rem .25rem;background:#141022;border-top:1px solid #65547c80;position:relative;}
+.sx-stage-bar .sx-btn {padding:.32rem;}
+.sx-stage-bar .sx-stage-main-action {display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .65rem;background:linear-gradient(135deg,#5d427c,#392852);border:1px solid #d5b67c88;color:#fff0d3;font-size:.76rem;}
+.sx-stage-main-action svg {width:17px;height:17px;}
+.sx-stage-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.sx-stage[data-skeleton="true"],.sx-stage[data-skeleton="true"] .sx-stage-scene {background:none;}
+.sx-stage[data-floating="true"] {position:fixed;inset:auto;z-index:40;right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));width:7.5rem;aspect-ratio:3/4;padding:2px;transform-origin:top left;filter:drop-shadow(0 8px 18px #0009);}
+@media(min-width:640px){.sx-stage[data-floating="true"]{width:10rem}}
+.sx-stage[data-floating="true"] :is(.sx-stage-bar,.sx-stage-hint,.sx-stage-selector) {display:none;}
+.sx-stage[data-floating="true"] .sx-stage-avatar {inset:0;}
+.sx-stage[data-hidden="true"] {visibility:hidden;opacity:0;pointer-events:none;}
+.sx-stage-float-btn {position:absolute;z-index:7;top:0;--c:4px;min-width:44px;min-height:44px;padding:0;}
+.sx-stage-float-btn[data-side="close"]{right:0;}
+.sx-stage-float-btn[data-side="back"]{left:0;}
+.sx-stage:not([data-floating="true"]) .sx-stage-float-btn{display:none;}
+@media(prefers-reduced-motion:reduce){.sx-stage .sx-deco{animation:none!important;}}
+@media(forced-colors:active){.sx-stage::before{background:CanvasText}.sx-stage-scene,.sx-stage-selector{background:Canvas}.sx-stage-selector select{color:CanvasText;background:Canvas;border:1px solid CanvasText}}

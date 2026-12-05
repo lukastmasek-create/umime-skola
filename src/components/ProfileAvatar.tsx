@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Avatar } from "@/components/Avatar";
 import { AvatarFrame } from "@/components/AvatarFrame";
@@ -8,6 +8,8 @@ import { getAvatarModel } from "@/lib/avatars3d";
 import { getAvatar } from "@/lib/avatars";
 import type { FrameId } from "@/lib/cosmetics";
 import { getProfileAvatarForms } from "@/lib/voxel-forms";
+import type { EvolutionCharacterId } from "@/lib/voxel-evolution-characters";
+import { evolutionPreviewTraits, evolutionShowcaseForms } from "@/lib/voxel-evolution-forms";
 import type { FormState } from "@/components/Avatar3D";
 import type { AvatarCustom, AvatarParts, Slot } from "@/lib/avatar-custom";
 import type { StageView } from "@/components/stage-view";
@@ -34,6 +36,10 @@ export function ProfileAvatar({
   viewRef,
   maxPixelRatio,
   highlightSlot,
+  showcaseStage = false,
+  previewId,
+  advanceRef,
+  onFormChange,
 }: {
   id: string | undefined;
   label: string;
@@ -51,10 +57,15 @@ export function ProfileAvatar({
   viewRef?: { current: StageView | null };
   maxPixelRatio?: number;
   highlightSlot?: Slot | null;
+  showcaseStage?: boolean;
+  previewId?: EvolutionCharacterId | null;
+  advanceRef?: { current: (() => void) | null };
+  onFormChange?: (state: FormState) => void;
 }) {
-  const traits = getAvatar(id);
-  const glb = getAvatarModel(transformLabels ? traits.id : id);
-  const forms = transformLabels ? getProfileAvatarForms(traits.id) : undefined;
+  const equipped = getAvatar(id);
+  const traits = previewId ? evolutionPreviewTraits(previewId) : equipped;
+  const glb = previewId ? null : getAvatarModel(transformLabels ? equipped.id : id);
+  const forms = transformLabels ? (previewId ? evolutionShowcaseForms(previewId) : getProfileAvatarForms(equipped.id)) : undefined;
   // Co se v profilu kreslí ve 3D: model z Blenderu, nebo postavička z kostek (jen tam, kde jde proměnit).
   const model = glb ?? (forms ? `voxel:${traits.id}` : null);
   const formRef = useRef<(() => FormState) | null>(null);
@@ -67,9 +78,24 @@ export function ProfileAvatar({
   // Při změně avatara začíná načítání znovu.
   if (state.model !== model) setState({ model, status: "loading" });
 
-  if (!model || state.status === "failed") return <Avatar id={id} size={svgSize} frame={frame} />;
-  const ready = state.status === "ready";
+  const ready = state.model === model && state.status === "ready";
   const transformControl = ready && forms ? transformLabels : undefined;
+  const handleTransform = useCallback((next: FormState) => {
+    setTransformed({ model, ...next });
+    onFormChange?.(next);
+  }, [model, onFormChange]);
+  const advance = useCallback(() => {
+    const next = formRef.current?.();
+    if (next) handleTransform(next);
+  }, [handleTransform]);
+  useEffect(() => {
+    if (!advanceRef) return;
+    advanceRef.current = transformControl ? advance : null;
+    return () => { if (advanceRef.current === advance) advanceRef.current = null; };
+  }, [advanceRef, transformControl, advance]);
+  if (!model || (state.model === model && state.status === "failed")) {
+    return previewId ? <div className="self-center text-sm" role="status">{label} · 3D unavailable</div> : <Avatar id={id} size={svgSize} frame={frame} />;
+  }
   return (
     <div
       className={`relative shrink-0 self-center ${className}`}
@@ -82,14 +108,13 @@ export function ProfileAvatar({
         if (event.key !== "Enter" && event.key !== " ") return;
         event.preventDefault();
         if (event.repeat) return;
-        const next = formRef.current?.();
-        if (next) setTransformed({ model, ...next });
+        advance();
       } : undefined}
     >
       <div
         className={`absolute inset-0 flex items-end justify-center pb-6 transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}
       >
-        <Avatar id={id} size={svgSize} frame={frame} />
+        {previewId ? <span className="text-sm opacity-70" aria-busy={!ready}>{label}</span> : <Avatar id={id} size={svgSize} frame={frame} />}
       </div>
       {ready && frame && (
         <span
@@ -114,11 +139,12 @@ export function ProfileAvatar({
           formRef={formRef}
           morphStyle={morphStyle}
           clickTransforms={Boolean(transformLabels)}
-          onTransform={(next) => setTransformed({ model, ...next })}
+          onTransform={handleTransform}
           onReady={() => setState({ model, status: "ready" })}
           onError={() => setState({ model, status: "failed" })}
           viewRef={viewRef}
           maxPixelRatio={maxPixelRatio}
+          showcaseStage={showcaseStage}
           highlightSlot={highlightSlot}
         />
         ) : (
@@ -131,11 +157,12 @@ export function ProfileAvatar({
               formRef={formRef}
               morphStyle={morphStyle}
               clickTransforms={Boolean(transformLabels)}
-              onTransform={(next) => setTransformed({ model, ...next })}
+              onTransform={handleTransform}
               onReady={() => setState({ model, status: "ready" })}
               onError={() => setState({ model, status: "failed" })}
               viewRef={viewRef}
               maxPixelRatio={maxPixelRatio}
+          showcaseStage={showcaseStage}
             />
           )
         )}

@@ -5,6 +5,7 @@ import {
   type LightSpec, type Mat, type Paint, type PartSpec, type RingSpec,
 } from "@/lib/voxel-forms";
 import { glowTexture, type VoxelMorphStyle, type VoxelPose } from "./voxel-morph";
+import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
 
 // Sestavení tvaru je rozdělené na dvě části, aby proměna nezadrhávala:
 // 1. Šablona (jednou na tvar a volby): model z mřížky převedený na stěny kostiček. Skryté stěny mezi sousedními
@@ -33,11 +34,13 @@ const FORM_MORPH_STYLE: Record<FormMotion, VoxelMorphStyle> = {
 };
 
 export function morphStyleForForm(form: AvatarForm): VoxelMorphStyle {
-  return FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
+  return evolutionFormSpec(form.kind)?.style ?? FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
 }
 
 export type VoxelFormObject = {
   group: THREE.Group;
+  /** Rest-pose geometry envelope in parent coordinates, independent of particles and effects. */
+  stageBounds: { radius: number; bottom: number; top: number };
   /** Kostičky tvaru v souřadnicích rodiče, jak právě stojí (i po otočení tažením). */
   capture: () => VoxelPose;
   animate: (time: number, dt: number) => void;
@@ -251,6 +254,8 @@ type Template = {
   rings: RingSpec[];
   /** Horní okraj nejvyšší kostičky + půl kostky (výška postavičky). */
   top: number;
+  bottom: number;
+  radius: number;
   capture: { pos: Float32Array; paint: Uint16Array; shade: Float32Array; part: Uint16Array };
   stats: { surfaceVoxels: number; triangles: number; materials: number };
   palettes: Map<string, THREE.BufferGeometry[]>;
@@ -317,8 +322,9 @@ function buildTemplate(model: FormModel, detailed: boolean): Template {
   const dynamic = specs.map((s) => !!s.twinkle || s.anim?.kind === "blink" || s.anim?.kind === "flicker");
 
   // Mřížka obsazenosti v jemných kostičkách s okrajem jedné prázdné vrstvy.
-  let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity, top = 0;
+  let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity, top = 0, radius = 0;
   for (const c of cells) {
+    radius = Math.max(radius, Math.hypot(c.x, c.z));
     if (c.x < minX) minX = c.x;
     if (c.y < minY) minY = c.y;
     if (c.z < minZ) minZ = c.z;
@@ -567,7 +573,7 @@ function buildTemplate(model: FormModel, detailed: boolean): Template {
   return {
     detailed, paints, parts, stats,
     emitters: model.emitters, lights: model.lights, beams: model.beams, rings: model.rings,
-    top, capture, palettes: new Map(), slots,
+    top, bottom: minY + 1 - model.cell / 2, radius: radius + model.cell / Math.SQRT2, capture, palettes: new Map(), slots,
   };
 }
 
@@ -1251,6 +1257,11 @@ function createVoxelObject(template: Template, parent: THREE.Object3D, options: 
   let disposed = false;
   return {
     group,
+    stageBounds: {
+      radius: template.radius * cs + Math.hypot(options.position.x, options.position.z),
+      bottom: template.bottom * cs + options.position.y,
+      top: template.top * cs + options.position.y,
+    },
     capture,
     animate(time, dt) {
       if (motion === "drive") {

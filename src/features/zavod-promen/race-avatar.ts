@@ -58,6 +58,11 @@ export function createRaceWalker(avatar: AvatarDef, gltf: GLTF | null, parent: T
         const rotation = new THREE.Quaternion();
         return {
           group,
+          stageBounds: {
+            radius: Math.hypot(Math.max(Math.abs(bounds.min.x), Math.abs(bounds.max.x)), Math.max(Math.abs(bounds.min.z), Math.abs(bounds.max.z))) * scale,
+            bottom: 0,
+            top: height,
+          },
           restPose: pose,
           capture: () => captureVoxelPose(group, parent) ?? pose,
           animate(time, dt) {
