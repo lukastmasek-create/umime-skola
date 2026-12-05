@@ -42,7 +42,7 @@ Type sizes come from one fluid rem scale: the `--type-*` tiers on `html` in glob
 
 Shared motion tokens live in `smooth-motion.css`: `--dur-press` 90ms, `--dur-fast` 160ms, `--dur-base` 240ms, `--dur-slow` 380ms, `--dur-sheen` 620ms, plus `--ease-out`, `--ease-spring` (small overshoot for lifts) and `--ease-press`. The older `--motion-*` and `--ui-*` names follow them. `interaction-refresh.css` (imported last in the locale layout) sets the shared feel: cards and raised buttons lift a few pixels on fine-pointer hover with a small overshoot and deeper shadow, and sink into their ink shadow on press. Only transform, opacity, filter and shadows animate, and `will-change` applies only while hovered or tilted. Pointer tilt (`cardTilt`, `pcardTilt`, `Tilt`) runs in one smoothed animation-frame loop, only for a fine pointer, and settles back smoothly. Focus rings are 3px: gold on navy surfaces, header and footer; deep blue on the light theme. Inline text links underline and thicken on hover. Client route changes fade and rise for 300ms (skipped on game and fullscreen pages); full page loads cross-fade where cross-document view transitions exist. Scroll reveals never hide content without JS. Both motion preferences remove all of this movement.
 
-The shared pixel cursor switches from a white arrow to an outlined gold pointing hand over links and controls.
+The shared pixel cursor switches from a white arrow to an outlined gold pointing hand with a pronounced thumb over links and controls. While pressed, the hand turns coral and the index finger shortens. The click point stays at the fingertip in both states.
 
 ### Ambient effects
 
