@@ -139,6 +139,7 @@
   font-weight: 750;
   line-height: 1.25;
 }
+.course-paper-open-shine { display: none; }
 .course-paper-open-label {
   position: relative;
   z-index: 2;
@@ -311,6 +312,31 @@
     animation: course-card-ring 520ms var(--ripple-ease) both;
   }
 
+  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-open {
+    animation: course-card-open-rebound 460ms var(--ease-out) both;
+  }
+  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-open-arrow {
+    animation: course-card-arrow-turn 480ms var(--ease-out) both;
+  }
+  :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-open-shine {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .course-paper-open-shine::before {
+    content: "";
+    position: absolute;
+    inset-block: -60%;
+    inset-inline-start: 0;
+    inline-size: 42%;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--catalog-accent-glint) 62%, transparent), transparent);
+    animation: course-card-open-shine 500ms var(--ease-out) both;
+  }
+
   :root:not([data-motion="off"]) .course-paper-open-arrow { transition: transform var(--dur-fast) var(--ease-out); }
   :root:not([data-motion="off"]) .course-paper:not([data-opening]):focus-visible .course-paper-open-arrow { transform: translateX(2px); }
   @media (hover: hover) and (pointer: fine) {
@@ -366,4 +392,39 @@
   18% { opacity: .86; }
   60% { opacity: .55; }
   to { opacity: 0; scale: .94; }
+}
+
+@keyframes course-card-open-rebound {
+  from, to {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+  15% {
+    translate: 0 3px;
+    rotate: 0deg;
+    scale: 1.02 .91;
+  }
+  42% {
+    translate: 7px -6px;
+    rotate: -2deg;
+    scale: 1.02 1.04;
+  }
+  72% {
+    translate: 2px 1px;
+    rotate: .75deg;
+    scale: 1 .98;
+  }
+}
+
+@keyframes course-card-arrow-turn {
+  from { rotate: 0deg; scale: 1; }
+  15% { rotate: -34deg; scale: .8; }
+  65% { rotate: 374deg; scale: 1.12; }
+  to { rotate: 360deg; scale: 1; }
+}
+
+@keyframes course-card-open-shine {
+  from, 14% { transform: translateX(-190%) skewX(-20deg); }
+  to { transform: translateX(365%) skewX(-20deg); }
 }

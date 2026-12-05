@@ -86,6 +86,7 @@ export function CourseCatalogGrid({ courses, locale, category, icon, returnQuery
                   <h4 className="text-lg font-bold">{course.title}</h4>
                   {course.description && <p className="text-sm text-[var(--muted)]">{course.description}</p>}
                   <span className="course-paper-open">
+                    <span className="course-paper-open-shine" aria-hidden="true" />
                     <span className="course-paper-open-label">{openLabel}</span>
                     <span className="course-paper-open-arrow" aria-hidden="true">→</span>
                   </span>
