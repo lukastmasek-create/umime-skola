@@ -27,6 +27,7 @@ import {
 import type { Locale } from "@/i18n/config";
 import { HudFrame } from "./HudFrame";
 import { CharacterStage } from "./CharacterStage";
+import { ProfilePanorama } from "./ProfilePanorama";
 import { WardrobeDrawer, type WardrobeTab } from "./WardrobeDrawer";
 import { ConfirmUnsaved } from "./ConfirmUnsaved";
 import { useAppearanceDraft } from "./useAppearanceDraft";
@@ -272,6 +273,9 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
   const api = useAppearanceDraft({ persisted, snapshotRef, onSaved: reload });
   const effective = api.effective ?? persisted;
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scenic,setScenic]=useState(false);
+  useEffect(()=>{if(drawerOpen)setScenic(false);},[drawerOpen]);
+  useEffect(()=>{if(!scenic)return;const close=(e:globalThis.KeyboardEvent)=>{if(e.key==="Escape")setScenic(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[scenic]);
   const [drawerTab, setDrawerTab] = useState<WardrobeTab>("avatars");
   const [highlightSlot, setHighlightSlot] = useState<Slot | null>(null);
   const [parts, setParts] = useState<{ avatar: string; parts: AvatarParts } | null>(null);
@@ -332,11 +336,12 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
       </div>
     );
   }
-  if (!profile) return <StageSkeleton />;
+  if (!profile) return <><ProfilePanorama quality="low"/><StageSkeleton /></>;
 
   if (!profile.loggedIn) {
     return (
       <div className="sx-content">
+        <ProfilePanorama quality="low"/>
         <HudFrame tone="gold" className="sx-guest">
           <h1 className="sx-name">{t.title}</h1>
           <p className="sx-muted">{t.loginRequired}</p>
@@ -404,7 +409,8 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
   };
 
   return (
-    <div ref={shellRef} className="sx-shell" data-quality={quality} data-drawer={drawerOpen ? "open" : "closed"}>
+    <div ref={shellRef} className="sx-shell" data-quality={quality} data-drawer={drawerOpen ? "open" : "closed"} data-scenic={scenic?"true":undefined}>
+      <ProfilePanorama banner={look.banner} avatar={look.avatar} quality={quality} scenic={scenic}/>
       <div className="sx-content">
         <div className="sx-topbar">
           <div className="sx-identity">
@@ -420,6 +426,7 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="sx-topbar-actions">
+            <button type="button" className="sx-btn sx-panorama-toggle" aria-pressed={scenic} disabled={drawerOpen} onClick={()=>setScenic(v=>!v)}>{scenic?<EyeOff size={18} aria-hidden="true"/>:<Eye size={18} aria-hidden="true"/>}{locale==="cs"?(scenic?"Zobrazit profil":"Panorama"):(scenic?"Show profile":"Panorama")}</button>
             <button type="button" className="sx-btn" data-variant="primary" onClick={() => openWardrobe()} aria-expanded={drawerOpen}>
               <Shirt size={18} aria-hidden="true" /> {sh.editLook}
             </button>
@@ -500,7 +507,8 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
                   onParts={(p) => setParts({ avatar: look.avatar, parts: p })}
                   transformLabels={{ to: c.transform, back: c.transformBack }}
                   highlightSlot={drawerOpen ? highlightSlot : null}
-                  floatingEnabled={!drawerOpen}
+                  wardrobeOpen={drawerOpen}
+                  floatingEnabled={!drawerOpen&&!scenic}
                 />
               </div>
               <div className="sx-zone" data-zone="right">{zones.right.map(slot)}</div>

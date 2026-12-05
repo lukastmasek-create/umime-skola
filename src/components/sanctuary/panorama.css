@@ -1,0 +1,72 @@
+/* One viewport-wide scene behind the entire profile; never intercept navigation or input. */
+.profile-page.sx {isolation:isolate;}
+.sx-panorama{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;isolation:isolate;background:#110d21;--sx-pan-x:0px;--sx-pan-y:0px;}
+.sx-panorama-arrival,.sx-panorama-art,.sx-panorama-wash,.sx-panorama-vignette,.sx-panorama-horizon,.sx-panorama-particles,.sx-panorama-ray,.sx-panorama-light{position:absolute;inset:0;pointer-events:none;}
+.sx-panorama-arrival{overflow:hidden;}
+.sx-panorama-art{inset:-22px;transform:translate3d(var(--sx-pan-x),var(--sx-pan-y),0);transition:transform .65s cubic-bezier(.15,.7,.2,1);isolation:isolate;}
+.sx-panorama-art picture,.sx-panorama-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;}
+.sx-panorama .profile-cover{inset:0;clip-path:none;z-index:0;background-size:cover;background-position:center;}
+.sx-panorama .profile-cover-video{object-fit:cover;object-position:center;filter:none;}
+.sx-panorama-wash{background:linear-gradient(180deg,#0b081bb3 0%,#100c2562 22%,#100b223c 58%,#090713a6 100%),radial-gradient(ellipse at 50% 43%,transparent 15%,#0a07165e 100%);transition:opacity .5s ease;}
+.sx-panorama-horizon{background:linear-gradient(180deg,transparent 58%,#0d092248 82%,#090713ab);opacity:.65;}
+.sx-panorama-vignette{box-shadow:inset 0 0 11vw #08061673;background:radial-gradient(ellipse 75% 100% at 50% 48%,transparent 42%,#0a061b38 82%,#0907136b);}
+.sx-panorama-cloud{position:absolute;width:136%;height:36%;left:-18%;pointer-events:none;opacity:.24;background:radial-gradient(ellipse at 35% 50%,color-mix(in srgb,var(--sx-pan-light) 19%,transparent),transparent 54%),radial-gradient(ellipse at 74% 40%,#c4b7ed29,transparent 48%);}
+.sx-panorama-cloud[data-layer=far]{bottom:28%;}
+.sx-panorama-cloud[data-layer=near]{bottom:-5%;opacity:.4;filter:blur(8px);}
+.sx-panorama-ray{inset:-8% -10%;opacity:.24;background:conic-gradient(from 147deg at 60% -4%,transparent 0deg,color-mix(in srgb,var(--sx-pan-light) 18%,transparent) 9deg,transparent 19deg,transparent 27deg,#efe8ff16 33deg,transparent 42deg,transparent 360deg);}
+.sx-panorama-light{background:radial-gradient(ellipse 48% 46% at 50% 46%,color-mix(in srgb,var(--sx-pan-tint) 18%,transparent),transparent 75%);mix-blend-mode:screen;opacity:.64;}
+.sx-panorama-particles i{position:absolute;left:var(--px);top:var(--py);width:var(--size);height:var(--size);background:var(--color);box-shadow:0 0 5px var(--color);opacity:.55;}
+.sx-panorama[data-theme=ocean] .sx-panorama-particles i{border:1px solid var(--color);border-radius:50%;background:transparent;box-shadow:none;}
+.sx-panorama[data-theme=rain] .sx-panorama-particles i{width:1px;height:12px;box-shadow:none;transform:rotate(15deg);}
+.sx-panorama[data-theme=petals] .sx-panorama-particles i{width:calc(var(--size)*2);border-radius:50% 0 50% 0;}
+.sx-panorama[data-theme=stars] .sx-panorama-particles i{box-shadow:0 0 6px var(--color),0 0 14px var(--color);}
+.sx-panorama[data-theme=city] .sx-panorama-cloud{opacity:.16;}
+.sx-panorama[data-theme=snow] .sx-panorama-cloud{opacity:.13;}
+.sx-panorama[data-theme=ember] .sx-panorama-light{opacity:.8;}
+.sx-panorama[data-scenic=true] .sx-panorama-wash{opacity:.35;}
+.sx-panorama[data-scenic=true] .sx-panorama-vignette{opacity:.55;}
+.sx-panorama[data-motion=on] .sx-panorama-arrival{animation:sx-pan-arrive .85s ease-out both;}
+.sx-panorama[data-motion=on] .sx-panorama-cloud[data-layer=far]{animation:sx-pan-cloud 26s ease-in-out infinite alternate;}
+.sx-panorama[data-motion=on] .sx-panorama-cloud[data-layer=near]{animation:sx-pan-cloud 33s ease-in-out -14s infinite alternate-reverse;}
+.sx-panorama[data-motion=on] .sx-panorama-ray{animation:sx-pan-ray 20s ease-in-out infinite alternate;}
+.sx-panorama[data-motion=on] .sx-panorama-light{animation:sx-pan-light 7s ease-in-out infinite alternate;}
+.sx-panorama[data-motion=on] .sx-panorama-particles i{animation:sx-pan-rise var(--time) linear var(--delay) infinite;}
+.sx-panorama[data-motion=on][data-theme=snow] .sx-panorama-particles i,.sx-panorama[data-motion=on][data-theme=petals] .sx-panorama-particles i,.sx-panorama[data-motion=on][data-theme=rain] .sx-panorama-particles i{animation-name:sx-pan-fall;}
+.sx-panorama[data-motion=on][data-theme=stars] .sx-panorama-particles i,.sx-panorama[data-motion=on][data-theme=city] .sx-panorama-particles i{animation-name:sx-pan-twinkle;}
+@keyframes sx-pan-arrive{from{opacity:.2;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
+@keyframes sx-pan-cloud{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(4%,-6%,0)}}
+@keyframes sx-pan-ray{from{transform:rotate(-4deg);opacity:.12}to{transform:rotate(4deg);opacity:.35}}
+@keyframes sx-pan-light{from{opacity:.34;transform:scale(.94)}to{opacity:.8;transform:scale(1.1)}}
+@keyframes sx-pan-rise{0%{transform:translate3d(0,12vh,0);opacity:0}18%{opacity:.7}74%{opacity:.45}100%{transform:translate3d(var(--drift),-25vh,0);opacity:0}}
+@keyframes sx-pan-fall{0%{transform:translate3d(0,-18vh,0) rotate(0);opacity:0}16%{opacity:.7}85%{opacity:.4}100%{transform:translate3d(var(--drift),36vh,0) rotate(130deg);opacity:0}}
+@keyframes sx-pan-twinkle{0%,100%{opacity:.1;transform:scale(.65)}45%{opacity:.8;transform:scale(1.25)}}
+.sx-panorama[data-quality=low] .sx-panorama-art,.sx-panorama[data-motion=off] .sx-panorama-art{transform:none;transition:none;inset:0;}
+.sx-panorama[data-motion=off] .sx-panorama-particles{opacity:.25;}
+/* The stage is now an open window into the shared backdrop, rather than a second video box. */
+.profile-page.sx .sx-stage:not([data-floating=true]):not([data-skeleton=true])::before{background:linear-gradient(145deg,#d9ba765c,#8b75bd25 34%,#755da62b 72%,#c7a96969);}
+.profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-scene{background:radial-gradient(ellipse at 50% 45%,#1e193222 28%,#130e2455 70%,#100a1e86);}
+.profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-rim{box-shadow:inset 0 0 25px #100a2030;}
+.profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-bar{background:#141022b8;backdrop-filter:blur(10px);}
+.profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-selector{background:#171226bb;}
+.profile-page.sx .sx-stage[data-floating=true] .sx-stage-scene{background:radial-gradient(ellipse at 50% 40%,#49376e,#151025 72%);}
+.profile-page.sx .sx-topbar{position:relative;}
+.profile-page.sx .sx-content{position:relative;z-index:0;}
+.profile-page.sx .sx-frame{--sx-panel:rgba(14,10,30,.76);}
+.profile-page.sx .sx-name{text-shadow:0 2px 0 #05030c,0 0 22px #090713c9,0 0 34px #f4c76b55;}
+.sx-panorama-toggle{white-space:nowrap;}
+/* Scenic mode temporarily hides surrounding HUD, without changing user layout or appearance. */
+.sx-shell[data-scenic=true] .sx-main{display:block;}
+.sx-shell[data-scenic=true] .sx-main>.sx-zone,.sx-shell[data-scenic=true] .sx-switcher,.sx-shell[data-scenic=true] .sx-section,.sx-shell[data-scenic=true] .sx-layout-bar{display:none!important;}
+.sx-shell[data-scenic=true] .sx-stage-slot{position:relative;top:auto;width:min(100%,52rem);max-width:none;margin-inline:auto;}
+.sx-shell[data-scenic=true] .sx-stage-wrap{height:clamp(28rem,77svh,58rem);}
+.sx-shell[data-scenic=true] .sx-stage:not([data-floating=true])::before{background:transparent;}
+.sx-shell[data-scenic=true] .sx-stage:not([data-floating=true]) .sx-stage-scene{background:transparent;clip-path:none;}
+.sx-shell[data-scenic=true] .sx-stage-rim,.sx-shell[data-scenic=true] .sx-stage-env{opacity:0;}
+.sx-shell[data-scenic=true] .sx-stage-selector,.sx-shell[data-scenic=true] .sx-stage-bar{max-width:34rem;margin-inline:auto;width:calc(100% - 1rem);}
+.sx-shell[data-scenic=true] .sx-stage-selector{left:50%;right:auto;transform:translateX(-50%);}
+@media(max-width:640px){.sx-panorama-art{inset:0}.sx-panorama-art picture img,.sx-panorama .profile-cover-video{object-position:center 42%;}.sx-panorama-wash{background:linear-gradient(180deg,#0a081bd9,#100b223d 48%,#090713b0)}.sx-panorama-cloud[data-layer=near]{filter:none}.sx-shell[data-scenic=true] .sx-stage-wrap{height:clamp(26rem,70svh,42rem);}}
+@media(prefers-reduced-motion:reduce){.sx-panorama *{animation:none!important;transition:none!important;}.sx-panorama-art{transform:none!important;inset:0;}}
+html[data-motion=off] .sx-panorama *{animation:none!important;transition:none!important;}
+@media(forced-colors:active){.sx-panorama{display:none}.profile-page.sx .sx-stage .sx-stage-scene{background:Canvas!important}}
+
+.profile-page.sx>.sx-content>.sx-panorama{z-index:-1;}

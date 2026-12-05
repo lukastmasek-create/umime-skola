@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import "./stage.css";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
-import { ProfileBanner, profileBannerBackground } from "@/components/ProfileBanner";
+
 import type { StageView } from "@/components/stage-view";
 import { STAGE_ZOOM_MAX, STAGE_ZOOM_MIN } from "@/components/stage-view";
 import { EMPTY_CUSTOM, type AvatarParts, type Slot } from "@/lib/avatar-custom";
-import { BANNERS, isFrameId } from "@/lib/cosmetics";
+import { isFrameId } from "@/lib/cosmetics";
 import type { Appearance } from "@/lib/appearance-draft";
 import { QUALITY_SETTINGS, type Quality } from "@/lib/hud-prefs";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -44,9 +44,10 @@ type Props = {
   highlightSlot?: Slot | null;
   loading?: boolean;
   floatingEnabled?: boolean;
+  wardrobeOpen?: boolean;
 };
 
-export function CharacterStage({ locale, appearance, avatarLabel, quality, snapshotRef, onParts, transformLabels, highlightSlot, loading, floatingEnabled }: Props) {
+export function CharacterStage({ locale, appearance, avatarLabel, quality, snapshotRef, onParts, transformLabels, highlightSlot, loading, floatingEnabled, wardrobeOpen=false }: Props) {
   const t = getStageText(locale);
   const q = QUALITY_SETTINGS[quality];
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -68,7 +69,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const [environment, setEnvironment] = useState(true);
   const [out, setOut] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawerOpen=wardrobeOpen;
   const [classicModel,setClassicModel]=useState(false);
   const flipFrom = useRef<DOMRect | null>(null);
   const anim = useRef<Animation | null>(null);
@@ -82,7 +83,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const frame = isFrameId(appearance.frame) ? appearance.frame : null;
   const custom = appearance.custom[appearance.avatar] ?? EMPTY_CUSTOM;
   const morphStyle = appearance.transition === "auto" ? undefined : appearance.transition;
-  const bannerId = appearance.banner && BANNERS[appearance.banner] ? appearance.banner : null;
+
 
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const selectPreview = (value: string) => {
@@ -173,13 +174,6 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   }, [measure]);
 
   // Rozevřený šuplík šatníku malý náhled schová.
-  useEffect(() => {
-    const check = () => setDrawerOpen(document.querySelector('[data-sx-drawer-open="true"]') !== null);
-    check();
-    const mo = new MutationObserver(check);
-    mo.observe(document.body, { attributes: true, attributeFilter: ["data-sx-drawer-open"], subtree: true });
-    return () => mo.disconnect();
-  }, []);
 
   // FLIP: z posledního známého obdélníku do nového jen přes transform (při omezeném pohybu hned).
   useLayoutEffect(() => {
@@ -230,7 +224,6 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
     );
   }
 
-  const useLive = q.liveBackdrop;
   return (
     <div className="sx-stage-wrap" ref={wrapRef}>
       <section
@@ -258,15 +251,6 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
               <div className="sx-stage-beam sx-deco" style={{ "--x": "72%", "--d": "-6s" } as CSSProperties} />
             </>
           )}
-          <div className="sx-stage-backdrop" role="presentation" aria-hidden="true">
-            <div className="sx-stage-window">
-              {bannerId ? (
-                useLive ? <ProfileBanner id={bannerId} /> : <div className="profile-cover" aria-hidden="true" style={{ "--profile-banner": profileBannerBackground(bannerId) } as CSSProperties} />
-              ) : (
-                <div className="sx-stage-window-default" />
-              )}
-            </div>
-          </div>
           {q.fogLayers >= 2 && <div className="sx-stage-fog sx-deco" data-layer="front" aria-hidden="true" />}
           {motes.map((m, i) => (
             <span key={i} className="sx-stage-mote sx-deco" aria-hidden="true" style={{ "--x": `${m.x}%`, "--y": `${m.y}%`, "--s": `${m.s}px`, "--t": `${m.t}s`, "--d": `${m.d}s`, "--dx": `${m.dx}rem` } as CSSProperties} />
