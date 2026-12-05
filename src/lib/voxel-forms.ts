@@ -1,4 +1,5 @@
-import { buildEvolutionCharacter, isEvolutionCharacter, EVOLUTION_CHARACTER_IDS } from "./voxel-evolution-characters";
+import { buildEvolutionCharacter, isEvolutionCharacter, EVOLUTION_CHARACTER_IDS, type EvolutionCharacterId } from "./voxel-evolution-characters";
+import { buildThemedVehicle, themedVehicleForms } from "./voxel-companion-vehicles";
 import { EVOLUTION_FORM_BUILDERS, EVOLUTION_FORM_IDS, EVOLUTION_FORM_SPECS, evolutionShowcaseForms, type EvolutionFormKind } from "./voxel-evolution-forms";
 // Proměny 3D postav: každý avatar se dá rozpadnout na kostičky a složit v předmět, vozidlo nebo stavbu.
 // Tvary jsou čistá data v mřížce (x = dopředu, y = nahoru, z = do strany), barvy jsou role z palety postavy
@@ -85,7 +86,7 @@ export type FormKind =
   | "mushroom" | "carriage" | "anvil" | "train" | "helicopter" | "balloon" | "windmill" | "lighthouse" | "ferris"
   | "fountain" | "tractor" | "broom" | "carpet" | "motorbike" | "bus" | "sled" | "wagon" | "firetruck";
 
-type FormOptions = { ears?: boolean; tail?: boolean; haunted?: boolean };
+type FormOptions = { ears?: boolean; tail?: boolean; haunted?: boolean; vehicleTheme?: EvolutionCharacterId };
 export type AvatarForm = { kind: FormKind; options?: FormOptions };
 
 const car = (o: FormOptions = {}): AvatarForm => ({ kind: "car", options: o });
@@ -94,7 +95,7 @@ const f = (kind: FormKind, options?: FormOptions): AvatarForm => ({ kind, option
 // Postava → tvary, kterými se kliknutím postupně prochází (postava → první → druhý → … → zpět postava).
 // Každá postava má mezi tvary aspoň jedno vozidlo.
 const AVATAR_FORMS: Record<string, AvatarForm[]> = {
-  ...Object.fromEntries(EVOLUTION_CHARACTER_IDS.map(id => [id, evolutionShowcaseForms(id)])),
+  ...Object.fromEntries(EVOLUTION_CHARACTER_IDS.map(id => [id, evolutionShowcaseForms(id).slice(0, 2)])),
   fox: [car({ ears: true, tail: true }), f("tractor"), f("lantern-moth"), f("orbital-greenhouse")],
   cat: [car({ ears: true, tail: true }), f("balloon"), f("lantern-moth"), f("orbital-greenhouse")],
   robopes: [car({ ears: true }), f("tractor"), f("clockwork-beetle"), f("clockwork-airship")],
@@ -177,13 +178,14 @@ const PROFILE_FORMS = new Map(Object.entries(AVATAR_FORMS).map(([id, forms]) => 
 
 /** Fixed vehicle stops followed by the avatar's other themed forms. */
 export function getProfileAvatarForms(id: string): AvatarForm[] {
+  if (isEvolutionCharacter(id)) return [...themedVehicleForms(id).reverse(), ...(AVATAR_FORMS[id] ?? [])];
   return PROFILE_FORMS.get(id) ?? PROFILE_VEHICLES;
 }
 
 /** Stabilní klíč tvaru včetně voleb (uši, ocas, strašidelná verze) pro mezipaměť sestavených modelů. */
 export function formKey(form: AvatarForm): string {
   const o = form.options ?? {};
-  return `${form.kind}:${o.ears ? "e" : ""}${o.tail ? "t" : ""}${o.haunted ? "h" : ""}`;
+  return `${form.kind}:${o.ears ? "e" : ""}${o.tail ? "t" : ""}${o.haunted ? "h" : ""}${o.vehicleTheme ? `:${o.vehicleTheme}` : ""}`;
 }
 
 /** Stabilní klíč postavičky z kostek podle vlastností SVG avatara. */
@@ -2503,6 +2505,7 @@ export function buildAvatarFigure(t: FigureTraits): FormModel {
 
 export function buildFormModel(form: AvatarForm, detailed = false): FormModel {
   const g = new Grid();
+  if (buildThemedVehicle(g, form)) return g.model(true);
   BUILDERS[form.kind](g, form.options ?? {}, detailed);
   return g.model(FORM_RESOLUTION[form.kind] !== undefined);
 }

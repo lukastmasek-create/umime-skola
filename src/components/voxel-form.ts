@@ -6,6 +6,7 @@ import {
 } from "@/lib/voxel-forms";
 import { glowTexture, type VoxelMorphStyle, type VoxelPose } from "./voxel-morph";
 import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
+import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 
 // Sestavení tvaru je rozdělené na dvě části, aby proměna nezadrhávala:
 // 1. Šablona (jednou na tvar a volby): model z mřížky převedený na stěny kostiček. Skryté stěny mezi sousedními
@@ -34,7 +35,7 @@ const FORM_MORPH_STYLE: Record<FormMotion, VoxelMorphStyle> = {
 };
 
 export function morphStyleForForm(form: AvatarForm): VoxelMorphStyle {
-  return evolutionFormSpec(form.kind)?.style ?? FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
+  return themedVehicleSpec(form)?.style ?? evolutionFormSpec(form.kind)?.style ?? FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
 }
 
 export type VoxelFormObject = {
@@ -665,15 +666,16 @@ const figurePaint = (c: Paint) => hexColor(c.startsWith("#") ? c : "#b5c8e3");
  */
 export function createVoxelForm(form: AvatarForm, character: VoxelPose, parent: THREE.Object3D, opts: { lights?: boolean; detailed?: boolean } = {}): VoxelFormObject {
   const palette = characterPalette(character);
+  const vehicle = themedVehicleSpec(form);
   let floor = Infinity;
   for (const cell of character.cells) floor = Math.min(floor, cell.position.y);
   floor -= character.size / 68;
   return createVoxelObject(formTemplate(form, opts.detailed), parent, {
-    cs: character.size / (23 * (FORM_RESOLUTION[form.kind] ?? 1)),
+    cs: character.size / (23 * (vehicle?.resolution ?? FORM_RESOLUTION[form.kind] ?? 1)),
     paint: formPaint(palette.colors),
     paletteKey: palette.key,
-    position: new THREE.Vector3(character.center.x, floor + character.size * (FORM_LIFT[form.kind] ?? 0), character.center.z),
-    yaw: FORM_YAW[form.kind],
+    position: new THREE.Vector3(character.center.x, floor + character.size * (vehicle?.lift ?? FORM_LIFT[form.kind] ?? 0), character.center.z),
+    yaw: vehicle?.yaw ?? FORM_YAW[form.kind],
     motion: FORM_MOTION[form.kind],
     size: character.size,
     name: "Voxel form",

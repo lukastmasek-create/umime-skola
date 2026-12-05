@@ -15,7 +15,8 @@ import { getStageText } from "@/i18n/sanctuary-stage";
 import type { Locale } from "@/i18n/config";
 import type { FormState } from "@/components/Avatar3D";
 import { EVOLUTION_CHARACTER_IDS, isEvolutionCharacter, type EvolutionCharacterId } from "@/lib/voxel-evolution-characters";
-import { EVOLUTION_SHOWCASE, EVOLUTION_FORM_SPECS, evolutionFormKind } from "@/lib/voxel-evolution-forms";
+import { EVOLUTION_SHOWCASE, evolutionFormSpec, evolutionShowcaseForms } from "@/lib/voxel-evolution-forms";
+import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 
 const ZOOM_STEP = 0.15;
 const ROTATE_STEP = Math.PI / 8;
@@ -54,10 +55,9 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const [formState, setFormState] = useState<FormState>({ on: false, back: false });
   const cs = locale === "cs";
   const previewLabel = previewId ? EVOLUTION_SHOWCASE[previewId][cs ? "cs" : "name"] : avatarLabel;
-  const formSpec = previewId ? EVOLUTION_FORM_SPECS[evolutionFormKind(previewId)] : null;
-  const formLabel = formSpec && formState.on
-    ? (formState.index === 0 ? formSpec[cs ? "cs" : "name"] : formSpec.secondary.replaceAll("-", " "))
-    : previewLabel;
+  const activeForm = previewId && formState.on ? evolutionShowcaseForms(previewId)[formState.index ?? 0] : undefined;
+  const formSpec = activeForm ? themedVehicleSpec(activeForm) ?? evolutionFormSpec(activeForm.kind) : undefined;
+  const formLabel = activeForm ? (formSpec?.[cs ? "cs" : "name"] ?? activeForm.kind.replaceAll("-", " ")) : previewLabel;
   const [zoomUi, setZoomUi] = useState(1);
   const [out, setOut] = useState(false);
   const [dismissed, setDismissed] = useState(false);

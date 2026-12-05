@@ -14,6 +14,7 @@ import type { FormState } from "./Avatar3D";
 import type { StageView } from "./stage-view";
 import { createProfileStage, evolutionStageIdle } from "./profile-stage-3d";
 import { evolutionFormSpec } from "@/lib/voxel-evolution-forms";
+import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 import { isEvolutionCharacter } from "@/lib/voxel-evolution-characters";
 
 const HEIGHT = 1.9;
@@ -206,7 +207,7 @@ export default function VoxelAvatar3D({
         shape = ready?.shape ?? createVoxelForm(list[index], characterPose ?? start, pivot, { detailed: true });
         shape.group.visible = true;
         shapeTime = 0;
-        const choreography = evolutionFormSpec(list[index].kind) ?? evolution;
+        const choreography = themedVehicleSpec(list[index]) ?? evolutionFormSpec(list[index].kind) ?? evolution;
         const duration = choreography?.duration ?? 1.55;
         presentation?.focus(shape.stageBounds, still ? undefined : {from:leaving?.stageBounds ?? figure.stageBounds,duration,accent:choreography?.accent});
         if(still) presentation?.setAccent(choreography?.accent);

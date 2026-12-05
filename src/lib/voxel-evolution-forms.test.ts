@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { EVOLUTION_CHARACTER_IDS } from "./voxel-evolution-characters.ts";
 import { EVOLUTION_FORM_IDS, EVOLUTION_FORM_SPECS, evolutionFormKind, evolutionPreviewTraits, evolutionShowcaseForms } from "./voxel-evolution-forms.ts";
-import { buildAvatarFigure, buildFormModel, getProfileAvatarForms } from "./voxel-forms.ts";
+import { buildAvatarFigure, buildFormModel, getProfileAvatarForms, getAvatarForms, formKey } from "./voxel-forms.ts";
+import { themedVehicleSpec } from "./voxel-companion-vehicles.ts";
 
 test("evolution roster has one unique authored destination per character and keeps race vehicles", () => {
   assert.equal(EVOLUTION_FORM_IDS.length, 15);
@@ -10,7 +11,8 @@ test("evolution roster has one unique authored destination per character and kee
     const kind = evolutionFormKind(id);
     const forms = evolutionShowcaseForms(id);
     assert.equal(forms[0].kind, kind);
-    assert.equal(forms.length, 2);
+    assert.equal(forms.length, 5);
+    assert.equal(getAvatarForms(id)?.length, 2);
     assert.ok(EVOLUTION_FORM_SPECS[kind].duration > 0);
     assert.deepEqual(getProfileAvatarForms(id).slice(0,3).map(f => f.kind), ["plane", "ship", "car"]);
     for (const model of [buildAvatarFigure(evolutionPreviewTraits(id)), buildFormModel(forms[0], true)]) {
@@ -21,4 +23,27 @@ test("evolution roster has one unique authored destination per character and kee
       assert.ok(model.cells.every(c => /^#[0-9a-f]{6}$/i.test(c.c)), id);
     }
   }
+});
+
+test("each new character has three unique animated themed vehicles and stable cache keys", () => {
+  const keys = new Set<string>();
+  const signatures = new Set<string>();
+  for (const id of EVOLUTION_CHARACTER_IDS) {
+    const forms = evolutionShowcaseForms(id).slice(2);
+    assert.deepEqual(forms.map(f => f.kind), ["car","ship","plane"]);
+    for (const form of forms) {
+      assert.equal(form.options?.vehicleTheme,id);
+      assert.ok(themedVehicleSpec(form)?.name);
+      const key=formKey(form);
+      assert.ok(!keys.has(key));keys.add(key);
+      const model=buildFormModel(form,true);
+      assert.ok(model.cells.length>1000,key);
+      assert.ok(model.cells.every(c=>[c.x,c.y,c.z,c.t??1].every(Number.isFinite)),key);
+      assert.ok(Object.values(model.parts).some(p=>p.anim),key);
+      assert.ok(model.emitters.length>0,key);
+      const signature=model.cells.map(c=>[c.x,c.y,c.z,c.p].join(",")).sort().join(";");
+      assert.ok(!signatures.has(signature),key);signatures.add(signature);
+    }
+  }
+  assert.equal(keys.size,45);
 });
