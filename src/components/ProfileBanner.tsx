@@ -5,9 +5,14 @@ import { BANNERS } from "@/lib/cosmetics";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const CANOPY_RISE = "/cosmetics/banners/canopy-rise";
+const CANOPY_REVISION = 2;
+
+function bannerAsset(id: string, format: "webp" | "mp4"): string {
+  return `${CANOPY_RISE}/${id}.${format}?v=${CANOPY_REVISION}`;
+}
 
 export function profileBannerBackground(id: string): string {
-  return `url(${CANOPY_RISE}/${id}.webp) center / cover no-repeat, ${BANNERS[id]}`;
+  return `url(${bannerAsset(id, "webp")}) center / cover no-repeat, ${BANNERS[id]}`;
 }
 
 export function ProfileBanner({ id }: { id: string }) {
@@ -35,7 +40,7 @@ export function ProfileBanner({ id }: { id: string }) {
       } else if (!visible || document.hidden) {
         video.pause();
       } else {
-        if (!video.hasAttribute("src")) video.src = `${CANOPY_RISE}/${id}.mp4`;
+        if (!video.hasAttribute("src")) video.src = bannerAsset(id, "mp4");
         void video.play().catch(() => undefined);
       }
     };

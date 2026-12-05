@@ -66,7 +66,12 @@ LOBBY = {
 NIGHT_SKIES = {"aurora", "city", "deep", "dusk", "gold", "nebula", "pirate", "space", "storm", "village", "volcano"}
 
 
-def terrain(world, top, stone, water=False, snow=False, winter=False, field=False, shore=False, molten=False, extended=False):
+def stream_channel(x, y):
+    return abs(x + 2.8 * sin(y * .14)) < 4.2
+
+
+def terrain(world, top, stone, water=False, snow=False, winter=False, field=False, shore=False, molten=False,
+            extended=False, stream=False):
     height = {}
     xs = range(-84, 84, 2) if extended else range(-48, 48, 2)
     ys = range(-63, 64, 2) if extended else range(-29, 28, 2)
@@ -88,13 +93,18 @@ def terrain(world, top, stone, water=False, snow=False, winter=False, field=Fals
             if extended and not (water or molten or field):
                 shoulder = max(0., -j-22., abs(i)-38.)
                 z += round(min(15., shoulder*.29) * (.63+.37*sin(i*.095+j*.10)))
+            if stream and stream_channel(i, j):
+                z = -2
             height[i, j] = z
     water_color = shade(top, 1.08)
     for (i, j), z in height.items():
         noise = ((i * 43 ^ j * 79) % 13) / 140
         visible_x = max(z - height.get((i + 2, j), z - 1), 0)
         visible_y = max(z - height.get((i, j + 2), z - 1), 0)
-        if molten and z < 0:
+        running_water = stream and stream_channel(i, j)
+        if running_water:
+            color = shade("#3c7f83", .89 + noise)
+        elif molten and z < 0:
             color = shade("#e66b58", .88 + noise * 2)
         elif water and z < 0:
             color = shade(water_color, .91 + noise)
@@ -104,11 +114,12 @@ def terrain(world, top, stone, water=False, snow=False, winter=False, field=Fals
             color = shade(top, .95 + noise)
         world.box(i, j, z - .25, 2, 2, .25, color, (visible_x > 0, visible_y > 0, True))
         for layer in range(max(visible_x, visible_y)):
-            world.box(i, j, z - layer - 1.05, 2, 2, .92, shade(stone, .82 + noise + layer * .05),
+            wall_z, wall_height = (z - layer - 1.25, 1.) if extended else (z - layer - 1.05, .92)
+            world.box(i, j, wall_z, 2, 2, wall_height, shade(stone, .82 + noise + layer * .05),
                       (visible_x > layer, visible_y > layer, False))
         if (water and z < 0 or molten and z < 0) and (i * 7 + j * 5) % 19 < 4:
             world.box(i + .17, j + .17, z, .6 + noise * 10, .45, .05, shade(color, 1.19))
-        if not water and not molten and (i * 7 + j * 5) % 19 < 3:
+        if not water and not molten and not running_water and (i * 7 + j * 5) % 19 < 3:
             world.box(i + .2, j + .2, z, .55, .51, .38, shade(top, 1.24 if snow else 1.06))
     return lambda x, y: height.get((max(xs[0], min(xs[-1], int(x // 2 * 2))),
                                     max(ys[0], min(ys[-1], int((y - ys[0]) // 2 * 2 + ys[0])))), 0)
@@ -226,7 +237,7 @@ def light_color(palette):
     return blend(palette[-1], "#f0f3ff", .15)
 
 
-def city(world, floor, palette, rng, economy=False, phase=0):
+def city(world, floor, palette, rng, economy=False, phase=0, actor=None):
     _, _, top, _, stone, light = palette
     for i in range(-30, 30, 2):
         for j in (-3, -1, 1, 3):
@@ -241,16 +252,21 @@ def city(world, floor, palette, rng, economy=False, phase=0):
             color = blend(stone, ("#716b99", "#426e84", "#c18782")[i % 3], .44)
             tower(world, x, y, 0, 5 + i % 3, 5 + i % 2, h, color, shade(color, .75), light)
     for i, (x, y, color) in enumerate(((-21, 2, "#f7bf5e"), (-7, -1, "#ef8c81"), (5, 2, "#6aabdf"), (20, 0, "#83d0a8"))):
-        x += 2.2 * sin(phase * 2 * pi + i * .83)
-        world.box(x, y, .21, 2.4, 1.1, .68, color)
-        world.box(x + .54, y + .12, .89, 1.15, .84, .40, "#9cd3dd")
+        car = actor("car", (x, y, .21)) if actor else world
+        x += 0 if actor else 2.2 * sin(phase * 2 * pi + i * .83)
+        car.box(x, y, .21, 2.4, 1.1, .68, color)
+        car.box(x + .54, y + .12, .89, 1.15, .84, .40, "#9cd3dd")
         for a in (.4, 1.92):
-            world.box(x + a, y + 1.03, .17, .27, .16, .32, "#293247")
+            car.box(x + a, y + 1.03, .17, .27, .16, .32, "#293247")
+        if actor:
+            for offset in (.16, .72):
+                car.box(x + 2.39, y + offset, .46, .06, .20, .15, light)
+                car.box(x + .12, y + 1.09, .44, .23, .05, .13, "#f17575")
     if economy:
         bank(world, -9, 5, 0, palette, phase)
 
 
-def coast(world, floor, palette, rng, kind):
+def coast(world, floor, palette, rng, kind, actor=None):
     _, _, top, _, stone, light = palette
     for j in range(-21, 16, 2):
         for i in range(-20, -5, 2):
@@ -259,16 +275,17 @@ def coast(world, floor, palette, rng, kind):
     for x, y in ((-24, -10), (-18, 8), (-9, -19), (-2, -13)):
         foliage(world, x, y, floor(x, y), rng.uniform(1, 1.7), ("#487a59", "#58a279", "#84bd81", "#5b956d"))
     if kind in {"pirate", "harbor", "treasure"}:
+        ship = actor("ship", (13, -3, -1)) if actor else world
         for x in range(5, 22):
             rise = min(3, min(x - 5, 21 - x) * .55)
-            world.box(x, -6 + rise * .29, -2.0, 1, 6 - rise * .45, 1.2 + rise * .28, "#724b44")
-            world.box(x, -6 + rise * .29, -.79 + rise * .28, 1, 6 - rise * .45, .31, "#c69162")
+            ship.box(x, -6 + rise * .29, -2.0, 1, 6 - rise * .45, 1.2 + rise * .28, "#724b44")
+            ship.box(x, -6 + rise * .29, -.79 + rise * .28, 1, 6 - rise * .45, .31, "#c69162")
         for x, height in ((11, 9.7), (17, 7.5)):
-            world.box(x, -4, -.1, .44, .41, height, "#9e7654")
+            ship.box(x, -4, -.1, .44, .41, height, "#9e7654")
             for z in range(2, round(height)):
                 radius = min(3.2, 1.1 + (z - 1) * .72)
-                world.box(x - radius, -4.01 + sin(z) * .22, z, radius * 2, .38, 1, "#d4bd9b" if z % 2 else "#e1c9a8")
-            world.box(x, -4, height - .2, 1.7, .23, .87, "#cf7069")
+                ship.box(x - radius, -4.01 + sin(z) * .22, z, radius * 2, .38, 1, "#d4bd9b" if z % 2 else "#e1c9a8")
+            ship.box(x, -4, height - .2, 1.7, .23, .87, "#cf7069")
     else:
         z = max(floor(-19, -4), 0)
         tower(world, -20, -6, z, 5, 5, 9, stone, "#b76c66", light)
@@ -329,17 +346,27 @@ def farming(world, palette, rng, pets=False, phase=0):
         world.box(x, y, .32, .25, .26, .21, rng.choice(("#f4cd70", "#ef9bb0", "#82b881")))
 
 
-def space(world, palette, kind, phase=0):
+def space(world, palette, kind, phase=0, actor=None):
     _, _, top, stone, metal, light = palette
     if kind in {"orbit", "comet"}:
-        voxel_ball(world, -18, 4, 3, 7.5, "#858bd5" if kind == "orbit" else "#8bcfe2", .65)
-        voxel_ball(world, 22, -9, 4, 4.2, "#b17bc5", .55)
-        for i in range(46):
-            a = 2 * pi * i / 46
-            world.box(-18 + cos(a) * 12.6, 4 + sin(a) * 10.1, 3 + sin(a) * 1.9, .62, .60, .24, "#c9a3dd")
+        planet = actor("planet", (-18, 4, 3)) if actor else world
+        moon = actor("planet", (22, -9, 4)) if actor else world
+        voxel_ball(planet, -18, 4, 3, 7.5, "#858bd5" if kind == "orbit" else "#8bcfe2", .38 if actor else .65)
+        voxel_ball(moon, 22, -9, 4, 4.2, "#b17bc5", .31 if actor else .55)
+        ring = actor("ring", (-18, 4, 3)) if actor else world
+        count = 174 if actor else 46
+        for i in range(count):
+            a = 2 * pi * i / count
+            for row in range(4 if actor else 1):
+                if actor and row == 1 and i % 7 in (0, 1, 2):
+                    continue
+                width = .30 + row * .065 if actor else .62
+                ring.box(-18 + cos(a) * (12.6 + row * .54), 4 + sin(a) * (10.1 + row * .48),
+                         3 + sin(a) * (1.9 + row * .08), width, width, .16 if actor else .24,
+                         shade("#c9a3dd", .76 + (i % 7) * .035 + row * .04) if actor else "#c9a3dd")
         if kind == "comet":
             for i in range(27):
-                world.box(-17 - i * .65, 4 + i * .15, 3 + i * .20, .63, .51, .38, shade(light, 1 - i * .013))
+                ring.box(-17 - i * .65, 4 + i * .15, 3 + i * .20, .63, .51, .38, shade(light, 1 - i * .013))
     else:
         world.platform(-25, -13, -2.1, 48, 25, top, stone)
         for x, y, w, d in ((-18, -6, 9, 7), (-5, -6, 10, 8), (9, -5, 8, 6), (-4, 7, 8, 4)):
@@ -354,21 +381,23 @@ def space(world, palette, kind, phase=0):
                 for j in range(4):
                     world.box(x + i * .85, -12 + j * .72, 1.05 + j * .11, .77, .63, .18,
                               ("#386c9f", "#547cae", "#5c96bc")[(i + j) % 3])
-        lift = 4.2 * sin(phase * pi) ** 2
+        rocket = actor("rocket", (19, 5, 0)) if actor else world
+        lift = 1.8 if actor else 4.2 * sin(phase * pi) ** 2
         for z, w in ((-1, 2.8), (1, 2.7), (3, 2.5), (5, 2.1), (6.6, 1.4), (7.7, .6)):
-            world.box(19 - w / 2, 5 - w / 2, z + lift, w, w, 1.7 if z < 6 else 1.06,
+            rocket.box(19 - w / 2, 5 - w / 2, z + lift, w, w, 1.7 if z < 6 else 1.06,
                       "#de986e" if z in (1, 6.6) else "#d2ddeb")
-        for i in range(round(lift * 9)):
+        exhaust = actor("exhaust", (19, 5, 0)) if actor else world
+        for i in range(42 if actor else round(lift * 9)):
             angle = i * 2.4
             spread = .31 + (i % 5) * .17
             z = lift - 1.55 - i * .13
-            if z > -2.02:
-                world.box(19 + cos(angle) * spread, 5 + sin(angle) * spread, z, .37, .39, .41,
+            if actor or z > -2.02:
+                exhaust.box(19 + cos(angle) * spread, 5 + sin(angle) * spread, z, .37, .39, .41,
                           ("#fff2aa", "#f7a16d", "#8dd8dc", "#b2c5e1")[i % 4])
         voxel_ball(world, 21, -14, 7, 3.4, "#8b91c6", .58)
 
 
-def keep(world, palette, floor, kind):
+def keep(world, palette, floor, kind, actor=None):
     _, _, top, _, stone, light = palette
     z = max(floor(-8, -8), 0)
     world.platform(-15, -12, z, 28, 17, top, stone)
@@ -381,32 +410,42 @@ def keep(world, palette, floor, kind):
                 world.box(x - .18 + j * .52, y - .18 + j * .52, z + height + j * .61,
                           6.36 - j * 1.04, 6.36 - j * 1.04, .62, "#957188")
             world.box(x + 2.82, y + 2.82, z + height + 3, .31, .31, 2.1, "#9fa8bf")
-            world.box(x + 2.98, y + 2.83, z + height + 4.1, 2.2, .23, .95, "#de7b7b")
+            flag = actor("flag", (x + 2.98, y + 2.83, z + height + 4.1)) if actor else world
+            for strip in range(9 if actor else 1):
+                width = 2.2 / 9 if actor else 2.2
+                flag.box(x + 2.98 + strip * width, y + 2.83, z + height + 4.1,
+                         width, .17 if actor else .23, .95 - strip * .038, "#de7b7b")
     world.box(-4, 3.19, z, 6, .22, 4.5, "#3b3b53")
     for x in range(-4, 3):
         world.box(x, 3.3, z + .08, .24, .20, 3.9, "#ad886a")
     bridge(world, -10, 7, z + .1, 19, "#a68970")
 
 
-def underwater(world, floor, palette, rng, jelly=False):
+def underwater(world, floor, palette, rng, jelly=False, actor=None):
     for i in range(23):
         x, y = rng.randrange(-37, 39), rng.randrange(-19, 20)
         color = ("#e38bad", "#b487cf", "#96ccbc", "#efae86", "#88b4d7")[i % 5]
         coral(world, x, y, floor(x, y), rng.uniform(.38, 1.18), color, i)
     for i, (x, y, z) in enumerate(((-20, -9, 4), (7, -15, 5), (21, -1, 6), (-3, 5, 3))):
         color = ("#cf9dde", "#7ee4d7", "#f7bdce", "#c5d6ff")[i]
+        animal = actor("jelly" if jelly else "fish", (x, y, z)) if actor else world
         if jelly:
             for level in range(4):
                 size = 5 - level
-                world.box(x - size / 2, y - size / 2, z + level * .6, size, size, .6, shade(color, .87 + level * .08))
-            for j in range(7):
-                for part in range(5):
-                    world.box(x - 1.95 + j * .64 + sin(part + j) * .23, y + .85, z - part * .55,
+                animal.box(x - size / 2, y - size / 2, z + level * .6, size, size, .6, shade(color, .87 + level * .08))
+            for j in range(11 if actor else 7):
+                for part in range(7 if actor else 5):
+                    animal.box(x - 1.95 + j * (.39 if actor else .64) + sin(part + j) * .23,
+                               y + (.85 if j % 2 or not actor else -.65), z - part * .43 if actor else z - part * .55,
                               .25, .26, .60, shade(color, .9 - part * .04))
         else:
-            world.box(x, y, z, 2.1, .6, 1.35, color)
-            world.box(x - .72, y + .1, z + .40, .72, .43, .63, shade(color, .77))
-            world.box(x + 1.52, y + .60, z + .90, .28, .12, .23, "#385372")
+            animal.box(x, y, z, 2.1, .6, 1.35, color)
+            animal.box(x - .72, y + .1, z + .40, .72, .43, .63, shade(color, .77))
+            animal.box(x + 1.52, y + .60, z + .90, .28, .12, .23, "#385372")
+            if actor:
+                for j in range(6):
+                    animal.box(x - .26 - j * .145, y + .14, z + .43 - j * .074, .18, .28, .44 + j * .142, shade(color, .87))
+                    animal.box(x + .76 + j * .17, y + .61, z + .27 + (j % 2) * .26, .16, .045, .18, shade(color, 1.14))
 
 
 def special(world, floor, palette, rng, kind):
@@ -462,7 +501,7 @@ def special(world, floor, palette, rng, kind):
             world.box(x + 5.0 * s, y + .16 * s, z + 4.3 * s, s * 1.77, s * 1.35, s * .89, "#90b681")
 
 
-def build_world(theme, kind, seed, phase=0, extended=False):
+def build_world(theme, kind, seed, phase=0, extended=False, actor=None):
     palette = THEMES[theme]
     world = Diorama()
     rng = Random(seed)
@@ -475,20 +514,21 @@ def build_world(theme, kind, seed, phase=0, extended=False):
     floor = lambda x, y: 0
     if not orbit:
         floor = terrain(world, palette[2], palette[3], water=water, shore=water, snow=snow,
-                        winter=snow, field=field, molten=molten, extended=extended)
+                        winter=snow, field=field, molten=molten, extended=extended,
+                        stream=actor is not None and kind in {"forest", "glade"})
     if orbit:
-        space(world, palette, kind, phase)
+        space(world, palette, kind, phase, actor)
     elif water:
-        coast(world, floor, palette, rng, kind)
+        coast(world, floor, palette, rng, kind, actor)
     elif under:
-        underwater(world, floor, palette, rng, kind == "jelly")
+        underwater(world, floor, palette, rng, kind == "jelly", actor)
     elif kind in {"city", "economy"}:
-        city(world, floor, palette, rng, kind == "economy", phase)
+        city(world, floor, palette, rng, kind == "economy", phase, actor)
     elif kind in {"farm", "pets"}:
         farming(world, palette, rng, kind == "pets", phase)
     elif kind in {"castle", "keep", "ruins"}:
         trees(world, floor, rng, palette[2], False, 15)
-        keep(world, palette, floor, kind)
+        keep(world, palette, floor, kind, actor)
     elif kind in {"forest", "glade", "village", "winter", "snow", "haunt"}:
         trees(world, floor, rng, palette[2], snow, 37)
         if kind in {"village", "winter", "haunt"}:
