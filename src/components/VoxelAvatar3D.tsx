@@ -146,6 +146,7 @@ export default function VoxelAvatar3D({
       const list = handlers.current.forms;
       if (!list.length) return { on: false, back: false };
       const still = motionOff();
+      const inFlight = still ? null : morph?.capture();
       if (morph) {
         morph.finish();
         morph = null;
@@ -168,7 +169,7 @@ export default function VoxelAvatar3D({
           leaving.group.visible = false;
           retired.push(leaving);
         }
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), start, { stage: ready?.warm ? null : stage });
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, { stage: ready?.warm ? null : stage });
         else prepareNext();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
@@ -181,7 +182,7 @@ export default function VoxelAvatar3D({
       shape = null;
       shapeIndex = -1;
       figure.group.visible = true;
-      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), leavingPose, { stage });
+      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, { stage });
       else prepareNext();
       return { on: false, back: false };
     };
@@ -228,10 +229,12 @@ export default function VoxelAvatar3D({
       if (!still) {
         time += dt;
         hop = Math.max(0, hop - dt * 2.5);
-        figure.group.position.y = Math.sin(hop * Math.PI) * .25;
-        figure.group.scale.set(1 - .012 * Math.sin(time * 2.1), 1 + .02 * Math.sin(time * 2.1), 1 - .012 * Math.sin(time * 2.1));
-        figure.animate(time, dt);
-        if (shape) shape.animate((shapeTime += dt), dt);
+        if (figure.group.visible) {
+          figure.group.position.y = Math.sin(hop * Math.PI) * .25;
+          figure.group.scale.set(1 - .012 * Math.sin(time * 2.1), 1 + .02 * Math.sin(time * 2.1), 1 - .012 * Math.sin(time * 2.1));
+          figure.animate(time, dt);
+        }
+        if (shape?.group.visible) shape.animate((shapeTime += dt), dt);
       }
       if (morph && (still || !morph.update(dt))) {
         morph.finish();

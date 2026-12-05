@@ -244,10 +244,10 @@ type Template = {
 
 // Stěny: 0 +x, 1 −x, 2 +y, 3 −y, 4 +z, 5 −z. Světlo shora, tmavší boky (přední bok +z a čelo +x
 // jsou při pohledu ze tří čtvrtin vidět, mají proto rozdílný odstín), nejtmavší spodek.
-const FACE_LIGHT = [.86, .76, 1.13, .56, .95, .8];
+const FACE_LIGHT = [.89, .78, 1.16, .6, .97, .81];
 const FACE_SOFT = [.94, .9, 1, .86, .97, .9];
-const RIM_LIGHT = [.035, .035, .075, 0, .035, .035];
-const AO_LIGHT = [1, .8, .68, .58];
+const RIM_LIGHT = [.05, .035, .08, 0, .055, .035];
+const AO_LIGHT = [1, .84, .71, .61];
 const CORNERS_POS: readonly (readonly [number, number])[] = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 const CORNERS_NEG: readonly (readonly [number, number])[] = [[-1, -1], [-1, 1], [1, 1], [1, -1]];
 const HALF = .25;
@@ -559,9 +559,12 @@ function vertexColors(layer: LayerTemplate, rgb: Float32Array) {
   const out = new Float32Array(shade.length * 3);
   for (let v = 0, o = 0; v < shade.length; v++, o += 3) {
     const p = paints[v] * 3, k = shade[v];
-    out[o] = rgb[p] * k;
+    const warmth = layer.shading === "glow" || layer.shading === "clear"
+      ? 0
+      : (.018 * layer.normals[o + 1] + .007 * layer.normals[o + 2]) / 127;
+    out[o] = rgb[p] * k * (1 + warmth);
     out[o + 1] = rgb[p + 1] * k;
-    out[o + 2] = rgb[p + 2] * k;
+    out[o + 2] = rgb[p + 2] * k * (1 - warmth);
   }
   return out;
 }

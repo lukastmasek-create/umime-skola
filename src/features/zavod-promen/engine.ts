@@ -732,19 +732,24 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
   // ---------- Proměny ----------
   const transform = (r: Racer, form: FormId) => {
     if (r.form === form) return;
+    const animated = !reduceMotion && !prefersReducedMotion();
+    const inFlight = animated ? r.morph?.capture() : null;
     if (r.morph) {
       r.morph.finish();
       r.morph = null;
     }
     const leaving = r.shapes[r.form];
-    const before: VoxelPose = r.poses[r.form];
+    const before = inFlight ?? r.poses[r.form];
     leaving.group.visible = false;
     const next = r.shapes[form];
     next.group.visible = true;
     r.form = form;
     r.morphLeft = MORPH_PENALTY_TIME;
     r.transforms++;
-    if (!reduceMotion && !prefersReducedMotion()) r.morph = startVoxelMorph(r.pivot, next.group, r.poses[form], before);
+    if (animated) {
+      next.animate(0, 0);
+      r.morph = startVoxelMorph(r.pivot, next.group, r.poses[form], before);
+    }
   };
 
   // Zahřátí shaderů: všechny tvary a jedna proměna se zkompilují ještě pod načítací obrazovkou,
@@ -895,7 +900,7 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
       r.root.rotation.z = -lean * (r.form === "plane" ? 0.22 : r.form === "walk" ? 0.03 : 0.06);
       // Chůze: poskakování a kolébání postavičky.
       const figure = r.shapes.walk.group;
-      if (r.form === "walk" && !reduceMotion) {
+      if (r.form === "walk" && figure.visible && !reduceMotion) {
         const pace = clockTime * (6 + r.speed * 0.9);
         figure.position.y = Math.abs(Math.sin(pace)) * Math.min(0.16, r.speed * 0.02);
         figure.rotation.z = Math.sin(pace) * Math.min(0.08, r.speed * 0.01);
@@ -903,7 +908,8 @@ export async function createRaceEngine(config: EngineConfig, callbacks: EngineCa
         figure.position.y = 0;
         figure.rotation.z = 0;
       }
-      if (!reduceMotion) r.shapes[r.form].animate(clockTime, dt);
+      const currentShape = r.shapes[r.form];
+      if (!reduceMotion && currentShape.group.visible) currentShape.animate(clockTime, dt);
       if (r.morph && (prefersReducedMotion() || !r.morph.update(dt))) {
         r.morph.finish();
         r.morph = null;

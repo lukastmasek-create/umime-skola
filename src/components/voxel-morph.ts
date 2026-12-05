@@ -1,8 +1,13 @@
 import * as THREE from "three";
 
-type Cell = { position: THREE.Vector3; color: THREE.Color };
+type Cell = { position: THREE.Vector3; color: THREE.Color; scale?: number; tumble?: number };
 export type VoxelPose = { cells: Cell[]; center: THREE.Vector3; size: number };
-export type VoxelMorph = { update: (delta: number) => boolean; finish: () => void; mesh: THREE.InstancedMesh };
+export type VoxelMorph = {
+  update: (delta: number) => boolean;
+  finish: () => void;
+  capture: () => VoxelPose | null;
+  mesh: THREE.InstancedMesh;
+};
 /** Renderer, scéna a kamera, ve kterých se proměna kreslí (pro předkompilaci shaderů). */
 export type MorphStage = { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.Camera };
 export type VoxelMorphOptions = {
@@ -16,7 +21,7 @@ export type VoxelMorphOptions = {
 const MAX_CELLS = 1600;
 // Jemnost mřížky: postava se rozpadne na kostičky o velikosti 1/GRID své výšky.
 export const GRID = 34;
-const DURATION = 1.75;
+const DURATION = 1.55;
 // Nejdelší krok animace za snímek: zaseknutý snímek animaci zpomalí, ale nepřeskočí její kus.
 const MAX_STEP = 1 / 20;
 const ENERGY = new THREE.Color("#7fe3ff");
@@ -24,7 +29,7 @@ const SPARKS = 240;
 // Kolik volných sad (kostky + efekty) si jedna scéna drží pro další proměny.
 const POOL_KEEP = 6;
 // Kdy se objeví nový model (podíl délky proměny) a kdy kostky zmizí úplně.
-const REVEAL = .88;
+const REVEAL = .86;
 
 let glowCache: THREE.CanvasTexture | null = null;
 /** Měkká kulatá skvrna světla pro záře a jiskry (sdílená, nikdy se neuvolňuje). */
@@ -102,45 +107,62 @@ const sampleCache = new WeakMap<THREE.BufferGeometry, Map<string, Samples>>();
 const uvScratch = new THREE.Vector2();
 const tintScratch = new THREE.Color();
 
-function samplesOf(geometry: THREE.BufferGeometry, start: number, end: number, texture: THREE.Texture | null): Samples | null {
-  const positions = geometry.getAttribute("position") as THREE.BufferAttribute | undefined;
+function versionOf(attribute: THREE.BufferAttribute | THREE.InterleavedBufferAttribute | null) {
+  return attribute instanceof THREE.InterleavedBufferAttribute ? attribute.data.version : attribute?.version;
+}
+
+function samplesOf(geometry: THREE.BufferGeometry, start: number, end: number, material: THREE.MeshStandardMaterial): Samples | null {
+  const positions = geometry.getAttribute("position");
   if (!positions) return null;
+  const texture = material.map;
   const textureData = texture ? texturePixels(texture) : null;
-  const uvs = geometry.getAttribute("uv") as THREE.BufferAttribute | undefined;
-  const tinted = !!(texture && textureData && uvs);
-  const key = `${start}:${end}:${positions.version}:${tinted && texture ? `${texture.id}@${texture.version}` : "-"}`;
+  const uvs = textureData && texture ? geometry.getAttribute(texture.channel ? `uv${texture.channel}` : "uv") : null;
+  const colors = material.vertexColors ? geometry.getAttribute("color") : null;
+  const key = [
+    start, end, versionOf(positions), versionOf(geometry.index), versionOf(colors), versionOf(uvs),
+    texture && uvs ? `${texture.id}@${texture.version}` : "-",
+  ].join(":");
   let perGeometry = sampleCache.get(geometry);
   const cached = perGeometry?.get(key);
   if (cached) return cached;
 
   const indices = geometry.index;
-  const count = end - start;
-  const stride = Math.max(3, Math.floor(count / 9000) * 3);
-  const total = Math.max(0, Math.floor((count - 2 + stride - 1) / stride));
+  const triangles = Math.floor((end - start) / 3);
+  const total = Math.min(triangles, 3000);
   const points = new Float32Array(total * 3);
-  const tints = tinted ? new Float32Array(total * 3) : null;
-  let n = 0;
-  for (let i = start; i + 2 < end; i += stride) {
+  const tints = colors || uvs ? new Float32Array(total * 3) : null;
+  for (let n = 0; n < total; n++) {
+    const i = start + Math.floor(n * triangles / total) * 3;
     const a = indices ? indices.getX(i) : i;
     const b = indices ? indices.getX(i + 1) : i + 1;
     const c = indices ? indices.getX(i + 2) : i + 2;
     points[n * 3] = (positions.getX(a) + positions.getX(b) + positions.getX(c)) / 3;
     points[n * 3 + 1] = (positions.getY(a) + positions.getY(b) + positions.getY(c)) / 3;
     points[n * 3 + 2] = (positions.getZ(a) + positions.getZ(b) + positions.getZ(c)) / 3;
-    if (tints && texture && textureData && uvs) {
-      uvScratch.set(uvs.getX(a), uvs.getY(a));
-      texture.transformUv(uvScratch);
-      const u = Math.min(TEX - 1, Math.max(0, Math.floor(uvScratch.x * TEX)));
-      const v = Math.min(TEX - 1, Math.max(0, Math.floor(uvScratch.y * TEX)));
-      const p = (v * TEX + u) * 4;
-      tintScratch.setRGB(textureData[p] / 255, textureData[p + 1] / 255, textureData[p + 2] / 255, THREE.SRGBColorSpace);
+    if (tints) {
+      tintScratch.setRGB(1, 1, 1);
+      if (texture && textureData && uvs) {
+        uvScratch.set(
+          (uvs.getX(a) + uvs.getX(b) + uvs.getX(c)) / 3,
+          (uvs.getY(a) + uvs.getY(b) + uvs.getY(c)) / 3,
+        );
+        texture.transformUv(uvScratch);
+        const u = Math.min(TEX - 1, Math.max(0, Math.floor(uvScratch.x * TEX)));
+        const v = Math.min(TEX - 1, Math.max(0, Math.floor(uvScratch.y * TEX)));
+        const p = (v * TEX + u) * 4;
+        tintScratch.setRGB(textureData[p] / 255, textureData[p + 1] / 255, textureData[p + 2] / 255, texture.colorSpace);
+      }
+      if (colors) {
+        tintScratch.r *= (colors.getX(a) + colors.getX(b) + colors.getX(c)) / 3;
+        tintScratch.g *= (colors.getY(a) + colors.getY(b) + colors.getY(c)) / 3;
+        tintScratch.b *= (colors.getZ(a) + colors.getZ(b) + colors.getZ(c)) / 3;
+      }
       tints[n * 3] = tintScratch.r;
       tints[n * 3 + 1] = tintScratch.g;
       tints[n * 3 + 2] = tintScratch.b;
     }
-    n++;
   }
-  const samples: Samples = { points: n * 3 === points.length ? points : points.slice(0, n * 3), tints: tints && (n * 3 === tints.length ? tints : tints.slice(0, n * 3)) };
+  const samples: Samples = { points, tints };
   if (!perGeometry) sampleCache.set(geometry, (perGeometry = new Map()));
   perGeometry.set(key, samples);
   return samples;
@@ -155,6 +177,7 @@ const sizeScratch = new THREE.Vector3();
 const occupied = new Map<number, number>();
 const cellXYZ: number[] = [];
 const cellRGB: number[] = [];
+const cellSamples: number[] = [];
 
 /** Sample colored surface cells in the parent coordinate system. */
 export function captureVoxelPose(model: THREE.Object3D, parent: THREE.Object3D): VoxelPose | null {
@@ -174,52 +197,69 @@ export function captureVoxelPose(model: THREE.Object3D, parent: THREE.Object3D):
   });
   const dimensions = bounds.getSize(sizeScratch);
   const size = Math.max(dimensions.x, dimensions.y, dimensions.z);
-  if (!parts.length || !(size > 0)) return null;
+  if (!parts.length || !Number.isFinite(size) || size <= 0) return null;
 
+  const center = bounds.getCenter(new THREE.Vector3());
   const cellSize = size / GRID;
   const inv = 1 / cellSize;
+  const side = GRID + 1;
   occupied.clear();
   cellXYZ.length = 0;
   cellRGB.length = 0;
+  cellSamples.length = 0;
   for (const { mesh, matrix } of parts) {
     const geometry = mesh.geometry;
     const positions = geometry.getAttribute("position");
     if (!positions) continue;
     const count = geometry.index ? geometry.index.count : positions.count;
     const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    const groups = geometry.groups.length ? geometry.groups : [{ start: 0, count, materialIndex: 0 }];
+    const groups = Array.isArray(mesh.material) ? geometry.groups : [{ start: 0, count, materialIndex: 0 }];
+    const drawStart = geometry.drawRange.start;
+    const drawEnd = Math.min(count, drawStart + geometry.drawRange.count);
     const e = matrix.elements;
     for (const group of groups) {
       const material = materials[group.materialIndex ?? 0] as THREE.MeshStandardMaterial | undefined;
-      if (!material || material.opacity < .1) continue;
+      if (!material?.visible || material.opacity < .1) continue;
       const paint = material.color ?? FALLBACK_PAINT;
-      const samples = samplesOf(geometry, group.start, Math.min(count, group.start + group.count), material.map ?? null);
+      const start = Math.max(drawStart, group.start);
+      const end = Math.min(drawEnd, group.start + group.count);
+      if (end - start < 3) continue;
+      const samples = samplesOf(geometry, start, end, material);
       if (!samples) continue;
       const { points, tints } = samples;
       for (let s = 0; s < points.length; s += 3) {
         const x = points[s], y = points[s + 1], z = points[s + 2];
-        const qx = Math.round((e[0] * x + e[4] * y + e[8] * z + e[12]) * inv);
-        const qy = Math.round((e[1] * x + e[5] * y + e[9] * z + e[13]) * inv);
-        const qz = Math.round((e[2] * x + e[6] * y + e[10] * z + e[14]) * inv);
-        const key = ((qx + 2048) * 4096 + (qy + 2048)) * 4096 + (qz + 2048);
-        if (occupied.has(key)) continue;
-        occupied.set(key, cellXYZ.length);
-        cellXYZ.push(qx, qy, qz);
-        if (tints) cellRGB.push(paint.r * tints[s], paint.g * tints[s + 1], paint.b * tints[s + 2]);
-        else cellRGB.push(paint.r, paint.g, paint.b);
+        const qx = Math.round((e[0] * x + e[4] * y + e[8] * z + e[12] - center.x) * inv);
+        const qy = Math.round((e[1] * x + e[5] * y + e[9] * z + e[13] - center.y) * inv);
+        const qz = Math.round((e[2] * x + e[6] * y + e[10] * z + e[14] - center.z) * inv);
+        const key = (qx * side + qy) * side + qz;
+        const r = paint.r * (tints ? tints[s] : 1);
+        const g = paint.g * (tints ? tints[s + 1] : 1);
+        const b = paint.b * (tints ? tints[s + 2] : 1);
+        const offset = occupied.get(key);
+        if (offset === undefined) {
+          occupied.set(key, cellXYZ.length);
+          cellXYZ.push(qx, qy, qz);
+          cellRGB.push(r, g, b);
+          cellSamples.push(1);
+        } else {
+          cellRGB[offset] += r;
+          cellRGB[offset + 1] += g;
+          cellRGB[offset + 2] += b;
+          cellSamples[offset / 3]++;
+        }
       }
     }
   }
 
   const total = cellXYZ.length / 3;
   if (!total) return null;
-  const center = bounds.getCenter(new THREE.Vector3());
   // Pořadí odspodu nahoru a dokola kolem osy (snímací kruh tak uvolňuje kostky postupně).
   const rank = new Float64Array(total);
   const order = new Uint32Array(total);
   for (let i = 0; i < total; i++) {
     order[i] = i;
-    rank[i] = cellXYZ[i * 3 + 1] * 3 + Math.atan2(cellXYZ[i * 3 + 2] * cellSize - center.z, cellXYZ[i * 3] * cellSize - center.x);
+    rank[i] = cellXYZ[i * 3 + 1] * 7 + Math.atan2(cellXYZ[i * 3 + 2], cellXYZ[i * 3]);
   }
   order.sort((a, b) => rank[a] - rank[b]);
   const skip = Math.max(1, total / MAX_CELLS);
@@ -227,9 +267,11 @@ export function captureVoxelPose(model: THREE.Object3D, parent: THREE.Object3D):
   const cells: Cell[] = new Array(picked);
   for (let i = 0; i < picked; i++) {
     const k = order[Math.floor(i * skip)];
+    const j = k * 3;
+    const weight = 1 / cellSamples[k];
     cells[i] = {
-      position: new THREE.Vector3(cellXYZ[k * 3] * cellSize, cellXYZ[k * 3 + 1] * cellSize, cellXYZ[k * 3 + 2] * cellSize),
-      color: new THREE.Color(cellRGB[k * 3], cellRGB[k * 3 + 1], cellRGB[k * 3 + 2]),
+      position: new THREE.Vector3(center.x + cellXYZ[j] * cellSize, center.y + cellXYZ[j + 1] * cellSize, center.z + cellXYZ[j + 2] * cellSize),
+      color: new THREE.Color(cellRGB[j] * weight, cellRGB[j + 1] * weight, cellRGB[j + 2] * weight),
     };
   }
   return { cells, center, size };
@@ -270,8 +312,9 @@ function glowingMaterial() {
 // Údaje o každé kostce v jednom poli: start, cíl, barvy, časy a dráha letu.
 const SX = 0, SY = 1, SZ = 2, TX = 3, TY = 4, TZ = 5, R0 = 6, G0 = 7, B0 = 8, R1 = 9, G1 = 10, B1 = 11;
 const J = 12, TS = 13, TE = 14, A0 = 15, TURN = 16, RAD0 = 17, RAD1 = 18, RMAX = 19, ARC = 20, SPIN = 21, FLAGS = 22;
-const STRIDE = 23;
-const HAS_ORIGINAL = 1, SPARK_RELEASE = 2, SPARK_LAND = 4;
+const SCALE0 = 23, TUMBLE0 = 24, TUMBLE = 25;
+const STRIDE = 26;
+const HAS_ORIGINAL = 1, SPARK_RELEASE = 2, SPARK_LAND = 4, SPLIT = 8, MERGE = 16;
 // Jiskra: poloha, rychlost, barva, stáří, délka života.
 const PX = 0, PY = 1, PZ = 2, VX = 3, VY = 4, VZ = 5, CR = 6, CG = 7, CB = 8, AGE = 9, LIFE = 10;
 const SPARK_STRIDE = 11;
@@ -527,18 +570,23 @@ export function startVoxelMorph(
   mesh.count = Math.max(1, amount);
   parent.add(mesh);
 
-  const span = next.size;
+  const span = Math.max(next.size, previous?.size ?? 0);
   const axisX = next.center.x, axisZ = next.center.z;
   const axis = new THREE.Vector3(axisX, next.center.y, axisZ);
   const to = nextCount ? boundsOf(next, axis) : { minY: 0, maxY: 1, radius: span * .45 };
   const from = previous && prevCount ? boundsOf(previous, axis) : { minY: next.center.y - span * .3, maxY: next.center.y + span * .5, radius: span * .45 };
-  const cell = span / GRID;
+  const cell = next.size / GRID;
+  const sourceCell = (previous?.size ?? next.size) / GRID;
 
   // Výpočet dráhy každé kostky jednou na začátku (bez objektů na kostku).
   const flashColor = new THREE.Color(0, 0, 0);
   for (let i = 0; i < amount && nextCount; i++) {
-    const target = next.cells[Math.floor(i * nextCount / amount)];
-    const original = prevCount ? previous!.cells[Math.floor(i * prevCount / amount)] : undefined;
+    const targetIndex = Math.floor(i * nextCount / amount);
+    const sourceIndex = Math.floor(i * prevCount / amount);
+    const target = next.cells[targetIndex];
+    const original = previous?.cells[sourceIndex];
+    const split = !!original && i > 0 && sourceIndex === Math.floor((i - 1) * prevCount / amount);
+    const merge = i > 0 && targetIndex === Math.floor((i - 1) * nextCount / amount);
     const o = i * STRIDE;
     const j = hash(i, 1);
     let sx: number, sy: number, sz: number;
@@ -569,25 +617,31 @@ export function startVoxelMorph(
     data[o + TS] = .02 + h0 * .2 + j * .04 + outer * .02;
     data[o + TE] = .52 + h1 * .28 + j * .04;
     data[o + A0] = a0;
-    data[o + TURN] = ((a1 - a0) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) + Math.PI * 2 * (j > .55 ? 1 : 0) + Math.PI;
+    // One forward orbit plus the shortest angle to the actual landing cell.
+    const delta = a1 - a0;
+    data[o + TURN] = Math.PI * 2 + Math.atan2(Math.sin(delta), Math.cos(delta));
     data[o + RAD0] = r0;
     data[o + RAD1] = r1;
     data[o + RMAX] = span * (.38 + j * .22);
     data[o + ARC] = span * (.12 + j * .2);
     data[o + SPIN] = (2 + j * 3) * (i % 2 ? 1 : -1);
-    data[o + FLAGS] = (original ? HAS_ORIGINAL : 0) | (hash(i, 7) < .15 ? SPARK_RELEASE : 0) | (hash(i, 8) < .25 ? SPARK_LAND : 0);
+    data[o + SCALE0] = original?.scale ?? sourceCell * .93;
+    data[o + TUMBLE0] = original?.tumble ?? 0;
+    data[o + FLAGS] = (original ? HAS_ORIGINAL : 0) | (split ? SPLIT : 0) | (merge ? MERGE : 0)
+      | (!split && hash(i, 7) < .15 ? SPARK_RELEASE : 0) | (!merge && hash(i, 8) < .25 ? SPARK_LAND : 0);
     if (i % 25 === 0) flashColor.add(target.color);
   }
   // Záblesk má trochu barvy nového tvaru, aby jen nebělal.
-  const flashLuma = Math.max(1e-4, (flashColor.r + flashColor.g + flashColor.b) / 3);
-  flashColor.multiplyScalar(.75 / flashLuma);
+  const flashPeak = Math.max(1e-4, flashColor.r, flashColor.g, flashColor.b);
+  flashColor.multiplyScalar(1 / flashPeak);
   flashMaterial.color.copy(ENERGY).lerp(flashColor, .35);
   sparkMaterial.size = cell * 3.2;
   flash.position.copy(axis);
   for (const ring of rings) ring.position.set(axisX, 0, axisZ);
   const [scan, build, shock] = rings;
   const [scanMaterial, buildMaterial, shockMaterial] = ringMaterials;
-  shockMaterial.color.copy(ENERGY).lerp(flashColor, .25);
+  buildMaterial.color.copy(ENERGY).lerp(flashColor, .5);
+  shockMaterial.color.copy(ENERGY).lerp(flashColor, .35);
 
   const matrices = mesh.instanceMatrix.array as Float32Array;
   const colorArray = colors.array as Float32Array;
@@ -631,7 +685,7 @@ export function startVoxelMorph(
       const u = clamp((progress - ts) / (te - ts));
       const e = smoother(u);
       const air = Math.sin(Math.PI * u);
-      let px: number, py: number, pz: number, tumble = 0, shine: number;
+      let px: number, py: number, pz: number, tumble = data[o + TUMBLE0] * (1 - e), shine: number;
       if (u <= 0) {
         px = data[o + SX]; py = data[o + SY]; pz = data[o + SZ];
         // Kostky těsně pod snímacím kruhem se rozsvítí, než je kruh uvolní.
@@ -646,15 +700,19 @@ export function startVoxelMorph(
         px = axisX + Math.cos(angle) * r;
         py = data[o + SY] + (data[o + TY] - data[o + SY]) * e + air * data[o + ARC];
         pz = axisZ + Math.sin(angle) * r;
-        tumble = air * data[o + SPIN];
+        tumble += air * data[o + SPIN];
         shine = .25 + .75 * air;
       }
-      const born = hasOriginal ? 1 : smooth(clamp((progress - ts) / .08));
+      const born = hasOriginal && !(flags & SPLIT) ? 1 : smooth(clamp((progress - ts) / .08));
+      const settle = flags & MERGE ? smooth(clamp((1 - u) / .28)) : 1;
       // Uvolnění: kostka krátce povyskočí; dopad: krátké pružení (přeskok a usazení).
       const lift = hasOriginal && u > 0 && u < .18 ? 1 + .18 * Math.sin(Math.PI * u / .18) : 1;
       const k = (progress - te) / .1;
       const pop = k > 0 && k < 1 ? 1 + .38 * Math.sin(Math.PI * k) * (1 - k) : 1;
-      const scale = Math.max(1e-5, cell * (.62 + j * .3) * born * (1 - .32 * air) * lift * pop * vanish);
+      const initialScale = hasOriginal ? data[o + SCALE0] : cell * .93;
+      const width = initialScale + (cell * .93 - initialScale) * e;
+      const scale = Math.max(cell * 1e-4, width * (1 - air * (.24 + j * .14)) * born * settle * lift * pop * vanish);
+      data[o + TUMBLE] = tumble;
 
       const m = i * 16;
       if (tumble === 0) {
@@ -675,7 +733,7 @@ export function startVoxelMorph(
       matrices[m + 12] = px; matrices[m + 13] = py; matrices[m + 14] = pz; matrices[m + 15] = 1;
 
       // Barva: ze staré do nové, v letu zabarvená energií.
-      const tint = .45 * air;
+      const tint = .22 * air;
       let cr = data[o + R0] + (data[o + R1] - data[o + R0]) * e;
       let cg = data[o + G0] + (data[o + G1] - data[o + G0]) * e;
       let cb = data[o + B0] + (data[o + B1] - data[o + B0]) * e;
@@ -702,7 +760,7 @@ export function startVoxelMorph(
     showRing(shock, shockMaterial, to.minY - cell * .4, span * (.3 + easeOut(wave) * 1.05), progress > .86 ? (1 - wave) * (1 - wave) * .75 : 0);
     const f = bump(progress, .84, .98);
     flash.visible = f > .01;
-    flashMaterial.opacity = f * .55;
+    flashMaterial.opacity = f * .36;
     flash.scale.setScalar(span * (.4 + 1.2 * easeOut(clamp((progress - .84) / .14))));
     if (emitting && !shocked && progress >= .86) {
       shocked = true;
@@ -751,6 +809,26 @@ export function startVoxelMorph(
     last = progress;
   }
 
+  // Snapshot the particles only while they are the visible model. A rapid
+  // second transform can continue from their actual position, color and roll.
+  function capture(): VoxelPose | null {
+    if (!active || model.visible) return null;
+    const cells: Cell[] = [];
+    const bounds = new THREE.Box3();
+    for (let i = 0; i < amount; i++) {
+      const m = i * 16;
+      const scale = Math.hypot(matrices[m], matrices[m + 1], matrices[m + 2]);
+      if (scale < Math.min(cell, sourceCell) * .1) continue;
+      const position = new THREE.Vector3().fromArray(matrices, m + 12);
+      bounds.expandByPoint(position);
+      cells.push({
+        position, scale, tumble: data[i * STRIDE + TUMBLE],
+        color: new THREE.Color().fromArray(colorArray, i * 3),
+      });
+    }
+    return cells.length ? { cells, center: bounds.getCenter(new THREE.Vector3()), size: span } : null;
+  }
+
   function finish() {
     if (!active) return;
     active = false;
@@ -761,20 +839,22 @@ export function startVoxelMorph(
   if (!nextCount) {
     // Prázdný cíl: nic k proměně, model se ukáže hned.
     finish();
-    return { mesh, finish, update: () => false };
+    return { mesh, finish, capture, update: () => false };
   }
 
   paint(0, 0);
   return {
     mesh,
     finish,
+    capture,
     update(delta) {
       if (!active) return false;
       // Druhý snímek (první už ukázal rozlet ze starých dat): předkompilovat nový model, než se objeví.
       if (++frames === 2 && options.stage) compileStates(options.stage, model, []);
-      elapsed += Math.min(Math.max(delta, 0), MAX_STEP);
+      const dt = Number.isFinite(delta) ? Math.min(Math.max(delta, 0), MAX_STEP) : 0;
+      elapsed += dt;
       if (elapsed >= DURATION) finish();
-      else paint(elapsed / DURATION, Math.min(delta, .05));
+      else paint(elapsed / DURATION, dt);
       return active;
     },
   };

@@ -6,6 +6,7 @@ import sharp from "sharp";
 import { Color, Matrix3, Vector3 } from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { makeModel } from "./arcade-models.mjs";
+import { voxelFaceTint } from "../voxel/finish.mjs";
 
 const publicDir = fileURLToPath(new URL("../../public/", import.meta.url));
 const modelsDir = join(publicDir, "game-models");
@@ -24,6 +25,7 @@ const light = new Vector3(-.48, .65, .68).normalize();
 function renderSprite(object, width, height, bounds) {
   object.updateMatrixWorld(true);
   const triangles = [];
+  const faceTint = [];
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
 
   object.traverse((mesh) => {
@@ -49,7 +51,13 @@ function renderSprite(object, width, height, bounds) {
         minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
       }
       const intensity = .48 + .62 * Math.max(0, surfaceNormal.normalize().dot(light));
-      const fill = color.clone().multiplyScalar(intensity * (tint?.getX(index ? index.getX(i) : i) ?? 1));
+      const first = index ? index.getX(i) : i;
+      voxelFaceTint(normal.getX(first), normal.getY(first), normal.getZ(first), 1, faceTint);
+      const fill = new Color(
+        color.r * intensity * Math.min(1, faceTint[0] * (tint?.getX(first) ?? 1)),
+        color.g * intensity * Math.min(1, faceTint[1] * (tint?.getY(first) ?? 1)),
+        color.b * intensity * Math.min(1, faceTint[2] * (tint?.getZ(first) ?? 1)),
+      );
       if (intensity > .87) fill.lerp(new Color("#fff0d9"), (intensity - .87) * .24);
       triangles.push({ vertices, depth: a.z + b.z + c.z, fill: `#${fill.getHexString()}` });
     }
@@ -109,14 +117,16 @@ function spriteFor(game, group, frame) {
   return null;
 }
 
-const exporter = new GLTFExporter();
-for (const game of (await readdir(modelsDir)).sort()) {
-  const dir = join(modelsDir, game);
-  for (const filename of (await readdir(dir)).sort()) {
-    if (!filename.endsWith(".glb")) continue;
-    const name = filename.slice(0, -4);
-    const data = await exporter.parseAsync(makeModel(game, name), { binary: true });
-    await writeFile(join(dir, filename), Buffer.from(data));
+if (!process.argv.includes("--sprites-only")) {
+  const exporter = new GLTFExporter();
+  for (const game of (await readdir(modelsDir)).sort()) {
+    const dir = join(modelsDir, game);
+    for (const filename of (await readdir(dir)).sort()) {
+      if (!filename.endsWith(".glb")) continue;
+      const name = filename.slice(0, -4);
+      const data = await exporter.parseAsync(makeModel(game, name), { binary: true });
+      await writeFile(join(dir, filename), Buffer.from(data));
+    }
   }
 }
 

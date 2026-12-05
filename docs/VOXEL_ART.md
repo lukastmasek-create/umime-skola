@@ -13,11 +13,15 @@ The December 4 art direction uses small, hard-edged cubes with matte faces, step
 - Updated all five endless game card scenes and route backgrounds. City has regenerated day, night, rotation, transport and terrain sprites from its map renderer. Space Base has new modules, all corridor connections, ships and destination art.
 - Rebuilt the reward sprites, display cabinet, shop wheel, live leaderboard podium and pet toys. The wheel sectors follow `WHEEL_PRIZES`, and the cabinet keeps the existing shelf positions.
 
+## Surface finish
+
+The GLB finish adds warm upward faces and cooler side shadows through vertex color. It uses each model's authored normals, palette, materials and animation data. Glass and emissive parts receive a lighter pass. Procedural figures and transformation forms use the same warm-top lighting with their existing baked corner shadows. Arcade sprite sheets apply the finish to the colors from their shared model generator.
+
 ## Motion
 
-Live avatars scatter and regroup as colored cubes when the player switches or customizes them. Pets assemble on entry and change scale through the same transition when they grow. The motion samples the actual mesh surfaces and paints at most 720 cubes in one Three.js draw call. It hands back to the existing model, material and animation system at the end of the effect.
+Live avatars scatter and regroup as colored cubes when the player switches or customizes them. Pets assemble on entry and change scale through the same transition when they grow. The motion samples the actual mesh surfaces and paints at most 1,600 cubes in one Three.js draw call. It hands back to the existing model, material and animation system at the end of the effect.
 
-The transition runs in phases. A scan ring sweeps up the old shape and releases its cubes. The cubes glow, tumble and spiral around the figure's axis, then land from the bottom up behind a second ring. The new model appears in a flash with a shockwave across the ground and sparks. All effects are children of the transition mesh (`components/voxel-morph.ts`).
+A 1.55-second transition scans the old shape, carries its material, texture and vertex colors into the spiral, and lands directly in the new cells from the bottom up. Cubes change grid size as they travel. Extra cubes grow from their source or shrink into their destination when the number of cells changes. A second transformation can continue from the visible cube positions, colors and rotation. A short flash, ground ring and sparks mark the reveal. All effects are children of the transition mesh (`components/voxel-morph.ts`).
 
 Transformation forms and SVG-avatar figures (`lib/voxel-forms.ts`, rendered by `components/voxel-form.ts`) are authored on a coarse grid. Each cell is split into 2 × 2 × 2 sub-cells. `fine` and `surface` paint details at that finer scale, such as rivets, window frames, stripes and eye highlights. The model bakes ambient occlusion, top light, overhang shadows and material patterns into each sub-cell: planks, brick courses, leaf clumps, tire tread and glass glints. Materials map to paint, metal, glass, clear-dome and glow shading. Forms can carry up to three real point lights, additive light cones such as headlights, lighthouse beams and tractor beams, and ground or water ripples. They also support soft halos around glowing parts and twinkle and chase lights. Parts can orbit, as gulls, fish and Ferris wheel gondolas do, and bob. Particles can change color over their life (fire), slow down (smoke) and swirl (sparkles).
 
@@ -38,7 +42,8 @@ The morph keeps one pool of cubes, sparks, rings and flash per scene (`component
 Work from the repository root. Start the model conversion from the authored or pre-voxel GLBs, since the voxel pass is intended to run once on its source geometry. The preceding asset revision is `5b79c86160460018e83d426dca90492b7d118841`.
 
 - Model conversion uses `tools/voxel/rebuild-models.mjs`, GLTF-Transform 4.4 and Draco 1.5.7. Install `@gltf-transform/core`, `@gltf-transform/extensions`, `@gltf-transform/functions` and `draco3dgltf` in a tooling directory, set `VOXEL_TOOLS` to that directory, then pass the GLB paths to the script. `--output DIR` mirrors the paths under `public/` for an isolated render.
-- Arcade generation uses `node tools/arena/build-arcade-art.mjs`. Pack the already-voxelized GLBs using `node tools/voxel/rebuild-models.mjs --compress-only public/game-models/*/*.glb`.
+- For the surface finish on existing voxelized models, run `node tools/voxel/rebuild-models.mjs --finish-only <glb paths>`. The finish version is stored in each GLB so the same pass can be rerun safely.
+- Arcade generation uses `node tools/arena/build-arcade-art.mjs`. Pack the already-voxelized GLBs using `node tools/voxel/rebuild-models.mjs --compress-only public/game-models/*/*.glb`. Use `node tools/arena/build-arcade-art.mjs --sprites-only` to refresh just the sprite sheets with the shared colors.
 - Model thumbnails use `node tools/voxel/render-previews.mjs <glb paths>` with installed project dependencies and Chromium. Set `CHROMIUM` if needed.
 - Frames use `python tools/voxel/frames.py` with Pillow.
 - Farm uses `blender -b --python umime-art/scripts/farm.py -- <render-dir>` followed by `python umime-art/scripts/farm_publish.py <render-dir>`.
