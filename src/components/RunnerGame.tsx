@@ -2,6 +2,7 @@
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
+import { disposeVoxelCache, voxelizeObject, type VoxelCache } from "@/lib/voxel-geometry";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -1328,9 +1329,10 @@ export function RunnerGame({
 
     // Částice: konfety při správné odpovědi, obláčky prachu a kouře
     const confMats = [0xff5a8a, 0xffc933, 0x3248f0, 0x17a864, 0xffffff, 0xb46bff].map((c) => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
-    const confGeo = new THREE.PlaneGeometry(0.2, 0.13);
-    const sparkGeo = new THREE.OctahedronGeometry(0.11);
-    const puffGeo = new THREE.SphereGeometry(0.24, 8, 6);
+    // Částice jsou kostičky, ať sedí k voxelovému světu.
+    const confGeo = new THREE.BoxGeometry(0.15, 0.15, 0.15);
+    const sparkGeo = new THREE.BoxGeometry(0.12, 0.12, 0.12);
+    const puffGeo = new THREE.BoxGeometry(0.34, 0.34, 0.34);
     const dustMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 });
     const smokeMat = new THREE.MeshBasicMaterial({ color: 0x5d5778, transparent: true, opacity: 0.7 });
     const addPart = (m: THREE.Mesh, pos: THREE.Vector3, v: THREE.Vector3, max: number, kind: Particle["kind"]) => {
@@ -1430,8 +1432,23 @@ export function RunnerGame({
       countTex.needsUpdate = true;
     };
 
-    const projGeo = new THREE.SphereGeometry(0.22, 12, 10);
+    const projGeo = new THREE.BoxGeometry(0.34, 0.34, 0.34);
     const projMat = new THREE.MeshBasicMaterial({ color: 0xfff33b });
+
+    // Voxelový vzhled: hladké tvary se jednou převedou na kostičky (sdílená geometrie party jen jednou).
+    // Animace hýbou celými díly, takže kostičkové verze se hýbou úplně stejně.
+    // Hrdina je vepředu, takže má jemnější kostičky; parta (až 30 postav) hrubší, ať hra běží plynule i na mobilu.
+    const voxCache: VoxelCache = new Map();
+    const crewCache: VoxelCache = new Map();
+    voxelizeObject(hero.g, 0.03, voxCache);
+    for (const m of members) voxelizeObject(m.h.g, 0.055, crewCache, 5);
+    voxelizeObject(boss.root, 0.12, voxCache, 6);
+    for (const u of ufos) voxelizeObject(u.g, 0.12, voxCache, 5);
+    for (const r of rockets) voxelizeObject(r.g, 0.12, voxCache, 5);
+    for (const b of blobs) voxelizeObject(b.g, 0.05, voxCache, 5);
+    for (const b of beacons) voxelizeObject(b.g, 0.07, voxCache, 5);
+    for (const o of gateObjs) voxelizeObject(o.g, 0.1, voxCache, 5);
+    for (const c of coinList) voxelizeObject(c.pivot, 0.05, voxCache, 5);
 
     // ----- Velikost
     const resize = () => {
@@ -1893,6 +1910,8 @@ export function RunnerGame({
         }
       });
       Object.values(kit).forEach((g) => g.dispose());
+      disposeVoxelCache(voxCache);
+      disposeVoxelCache(crewCache);
       countTex.dispose();
       [sparkGeo, confGeo, puffGeo, dustMat, smokeMat, coinGeo, coinMat, ...confMats].forEach((r) => r.dispose());
       projGeo.dispose();

@@ -1,5 +1,6 @@
 import { ANSWER_COLORS, ArcadeEngine, H, W, drawLabel, shuffleInPlace } from "./arcade-base";
 import type { EngineCallbacks } from "./space-engine";
+import { drawVoxelCube } from "./game-fx";
 
 // Hledání min: hráč klepne na zakryté políčko, pak odpoví na otázku.
 // Správná odpověď políčko odkryje (ukáže počet min v okolí; nula odkryje sousedy).
@@ -173,16 +174,29 @@ export class MinesweeperEngine extends ArcadeEngine {
       ctx.beginPath();
       ctx.roundRect(r.x, r.y, r.w, r.h, 8);
       if (!cell.open) {
-        ctx.fillStyle = "#4b5a8a";
+        // Zavřené pole je vystouplá voxelová kostka: světlý vršek, tmavý bok a jemná zrnitost.
+        const lift = i === this.pending && !this.over ? 2 + Math.sin(this.time * 8) * 1.5 : 0;
+        ctx.fillStyle = "#2f3a63";
         ctx.fill();
+        ctx.fillStyle = "#4b5a8a";
+        ctx.fillRect(r.x, r.y - lift, r.w, r.h - 7);
         ctx.fillStyle = "#6f7fb3";
-        ctx.fillRect(r.x + 4, r.y + 4, r.w - 8, 5);
+        ctx.fillRect(r.x + 3, r.y + 3 - lift, r.w - 6, 5);
+        ctx.fillRect(r.x + 3, r.y + 3 - lift, 5, r.h - 15);
+        ctx.fillStyle = "#3e4b78";
+        for (let k = 0; k < 4; k++) {
+          const sx = (i * 37 + k * 23) % (r.w - 16);
+          const sy = (i * 19 + k * 29) % (r.h - 22);
+          ctx.fillRect(r.x + 9 + sx, r.y + 10 + sy - lift, 4, 4);
+        }
       } else if (cell.mine) {
         ctx.fillStyle = "#ff5d73";
         ctx.fill();
       } else {
         ctx.fillStyle = "#e9edf7";
         ctx.fill();
+        ctx.fillStyle = "#cfd6ea";
+        ctx.fillRect(r.x + 2, r.y + 2, r.w - 4, 4);
       }
 
       if (i === this.pending && !this.over) {
@@ -195,9 +209,7 @@ export class MinesweeperEngine extends ArcadeEngine {
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         if (cell.mine) {
-          ctx.font = "28px system-ui, sans-serif";
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText("💣", r.x + r.w / 2, r.y + r.h / 2 + 2);
+          drawVoxelBomb(ctx, r.x + r.w / 2, r.y + r.h / 2 + 2, Math.min(r.w, r.h) * 0.085, this.time);
         } else if (cell.n > 0) {
           ctx.font = "800 30px system-ui, sans-serif";
           ctx.fillStyle = NUMBER_COLORS[cell.n];
@@ -217,4 +229,31 @@ export class MinesweeperEngine extends ArcadeEngine {
       });
     }
   }
+}
+
+// Bomba z kostiček (9 × 9): tělo, lesk, zápalka a blikající jiskra.
+const BOMB = [
+  "......sf.",
+  ".....s...",
+  "...###...",
+  "..#####..",
+  ".##o####.",
+  ".#o#####.",
+  ".#######.",
+  "..#####..",
+  "...###...",
+];
+
+function drawVoxelBomb(ctx: CanvasRenderingContext2D, cx: number, cy: number, cell: number, time: number) {
+  const c = Math.max(2, Math.round(cell));
+  const x0 = cx - (BOMB[0].length * c) / 2;
+  const y0 = cy - (BOMB.length * c) / 2;
+  const spark = Math.sin(time * 14) > 0 ? "#ffe066" : "#ff9a3d";
+  const colors: Record<string, string> = { "#": "#1d1b33", o: "#8f9bd6", s: "#c9b18a", f: spark };
+  BOMB.forEach((row, y) => {
+    [...row].forEach((ch, x) => {
+      if (ch === ".") return;
+      drawVoxelCube(ctx, x0 + x * c + c / 2, y0 + y * c + c / 2, c, colors[ch]);
+    });
+  });
 }

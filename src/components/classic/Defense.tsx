@@ -19,7 +19,8 @@ const WAVES = [
 ] as const;
 const MAX_HEARTS = 5;
 const GATE = 0.07; // x, ve kterém nepřítel zasáhne hrad
-const FOES = ["👾", "👹", "🧟", "🐲", "👻", "🦖"];
+// Nepřátelé jsou voxeloví mimozemšťané z listu Obrany galaxie (řádek = druh: kyklop, krab, chobotnice, ufo).
+const FOES = [0, 1, 2, 3];
 const HEAL_COST = 30;
 const SLOW_COST = 25;
 
@@ -196,7 +197,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
             <div className="def-hearts">{Array.from({ length: MAX_HEARTS }, (_, i) => (i < g.hearts ? "❤️" : "🖤")).join("")}</div>
             {g.enemies.map((e) => (
               <div key={e.id} className={`def-foe ${e.dying ? "def-foe-dying" : ""} ${active?.id === e.id ? "def-foe-active" : ""}`} style={{ left: `${8 + e.x * 84}%` }}>
-                {e.dying ? "💥" : FOES[e.kind % FOES.length]}
+                {e.dying ? "💥" : <span className="def-foe-art" style={{ ["--row" as string]: FOES[e.kind % FOES.length], animationDelay: `${-(e.id % 4) * 0.13}s` }} />}
                 {active?.id === e.id && !e.dying && <span className="def-mark">▼</span>}
               </div>
             ))}
