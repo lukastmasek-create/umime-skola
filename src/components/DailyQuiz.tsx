@@ -122,6 +122,8 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   const t0 = useRef(0);
   const deadline = useRef(0);
   const timeoutFired = useRef(false);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const focusNextStep = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -151,6 +153,12 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
 
   const playing = typeof data === "object" && data.loggedIn && data.started && !data.finished && !result;
   const timedRun = typeof data === "object" && !!data.config?.timed;
+
+  useEffect(() => {
+    if (!focusNextStep.current || !stepHeading.current) return;
+    focusNextStep.current = false;
+    stepHeading.current.focus();
+  }, [playing, index, result]);
 
   useEffect(() => {
     if (!playing || pending) return;
@@ -239,6 +247,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
       setScore(0);
       setStreak(0);
       setPoints(0);
+      focusNextStep.current = true;
       setData((cur) => (typeof cur === "object" ? { ...cur, started: true, questions: d.questions, config: d.config, timedSeconds: d.timedSeconds, answers: [] } : cur));
     } catch {
       setSetupError(t.error);
@@ -306,7 +315,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   const finishedView = (r: Result, showGain: boolean) => (
     <div className="flex flex-col gap-4">
       <header className="game-result-hero flex flex-col items-start gap-3">
-        <h2 className="font-bold" style={heading}>
+        <h2 ref={stepHeading} tabIndex={-1} className="scroll-mt-24 rounded-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))]" style={heading}>
           {t.score.replace("{n}", String(r.score))}
         </h2>
         {r.flawless && <p className="text-sm font-bold text-[var(--game-gold)]">🌟 {t.flawless}</p>}
@@ -415,6 +424,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   if (!q) return loadError();
 
   function next() {
+    focusNextStep.current = true;
     setFb(null);
     setIndex((i) => i + 1);
     timeoutFired.current = false;
@@ -422,6 +432,12 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
       deadline.current = performance.now() + data.timedSeconds * 1000;
       setMsLeft(data.timedSeconds * 1000);
     }
+  }
+
+  function showResult() {
+    if (!pending) return;
+    focusNextStep.current = true;
+    setResult(pending);
   }
 
   const total = data.questions.length;
@@ -455,7 +471,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         </div>
       )}
       <div className="card refresh-game-question p-4">
-        <QuestionCard q={shown} picked={fb && fb.choice >= 0 ? fb.choice : fb ? 99 : null} onPick={answer} disabled={busy} />
+        <QuestionCard q={shown} picked={fb && fb.choice >= 0 ? fb.choice : fb ? 99 : null} onPick={answer} disabled={busy} promptRef={stepHeading} />
         {fb && (
           <div className="mt-3 flex flex-col gap-2">
             <p className="font-bold">
@@ -467,7 +483,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
               )}
             </p>
             {fb.explanation && <p className="text-sm text-[var(--muted)]">{fb.explanation}</p>}
-            <button type="button" onClick={pending ? () => setResult(pending) : next} className="btn-bouncy btn-primary self-start px-5 py-2 text-sm font-bold">
+            <button type="button" onClick={pending ? showResult : next} className="btn-bouncy btn-primary self-start px-5 py-2 text-sm font-bold">
               {pending ? t.finish : t.next}
             </button>
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import type { Ref } from "react";
 import type { Shuffled } from "@/lib/classic-games";
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -12,6 +13,7 @@ export function QuestionCard({
   onPick,
   disabled = false,
   votes,
+  promptRef,
 }: {
   q: Shuffled;
   picked: number | null;
@@ -19,12 +21,17 @@ export function QuestionCard({
   onPick: (i: number) => void;
   disabled?: boolean;
   votes?: number[];
+  promptRef?: Ref<HTMLHeadingElement>;
 }) {
+  const promptClass = "text-lg font-bold sm:text-xl";
+  const font = { fontFamily: "var(--font-heading)" };
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-lg font-bold sm:text-xl" style={{ fontFamily: "var(--font-heading)" }}>
-        {q.prompt}
-      </p>
+      {promptRef ? (
+        <h2 ref={promptRef} tabIndex={-1} className={`${promptClass} scroll-mt-24 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))]`} style={font}>
+          {q.prompt}
+        </h2>
+      ) : <p className={promptClass} style={font}>{q.prompt}</p>}
       {q.image && (
         // eslint-disable-next-line @next/next/no-img-element
         <img loading="lazy" decoding="async" src={q.image} alt="" className="max-h-40 w-auto max-w-full self-start rounded-xl border border-[var(--border)] object-contain" />
