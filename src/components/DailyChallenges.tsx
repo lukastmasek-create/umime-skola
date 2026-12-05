@@ -92,18 +92,31 @@ export function DailyChallenges({
   locale,
   showAchievements = false,
   variant = "stacked",
+  onClaimed,
+  initialSnapshot,
+  onSnapshot,
+  embedded = false,
 }: {
   locale: Locale;
   showAchievements?: boolean;
   variant?: "stacked" | "tabs";
+  /** Voláno jen po úspěšném vyzvednutí odměny (POST vrátil ok) s XP, které server připsal. */
+  onClaimed?: (result: { id: string; gained: number }) => void;
+  /** Už načtený snímek (např. z karty Denní úkoly); komponenta pak nenačítá znovu. */
+  initialSnapshot?: Snapshot;
+  /** Voláno s čerstvým snímkem z odpovědi serveru po každé úspěšné akci. */
+  onSnapshot?: (snapshot: Snapshot) => void;
+  /** Bez vlastního rámečku `card`, pro vložení do jiného panelu. */
+  embedded?: boolean;
 }) {
   const t = getDailyText(locale);
-  const [state, setState] = useState<State>("loading");
+  const [state, setState] = useState<State>(initialSnapshot ?? "loading");
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [section, setSection] = useState<Section>("daily");
 
   useEffect(() => {
+    if (initialSnapshot) return;
     let cancelled = false;
     fetch("/api/denni-vyzvy")
       .then((r) => r.json())
@@ -117,13 +130,16 @@ export function DailyChallenges({
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function claim(id: string) {
-    await post(id, { id });
+    const data = await post(id, { id });
+    // Oslava se spouští jen z potvrzené odpovědi serveru (res.ok) a skutečně připsaných XP.
+    if (data && typeof data.gained === "number" && data.gained > 0) onClaimed?.({ id, gained: data.gained });
   }
 
-  async function post(key: string, payload: Record<string, string>) {
+  async function post(key: string, payload: Record<string, string>): Promise<{ gained?: number } | null> {
     setBusy(key);
     try {
       const res = await fetch("/api/denni-vyzvy", {
@@ -134,17 +150,20 @@ export function DailyChallenges({
       const data = await res.json();
       if (res.ok) {
         setState(data);
+        onSnapshot?.(data);
         notifyAccountChanged();
         const card = CARDS.find((c) => c.id === data.card);
         const b = data.collectionBonus as { points: number } | null;
         const bonus = b ? t.cardBonus.replace("{pts}", String(b.points)) : null;
         if (card) setNotice([fill(t.cardGot, `${card.icon} ${card.names[locale]}`), bonus].filter(Boolean).join(" · "));
+        return data;
       }
     } catch {
       // zůstane tlačítko k opakování
     } finally {
       setBusy(null);
     }
+    return null;
   }
 
   if (state === "loading") return <div className="card h-40 animate-pulse bg-[var(--surface-muted)]" aria-hidden />;
@@ -184,7 +203,7 @@ export function DailyChallenges({
     );
 
   return (
-    <div className="card flex flex-col gap-5 p-5 sm:p-6">
+    <div className={`${embedded ? "" : "card p-5 sm:p-6 "}flex flex-col gap-5`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-extrabold" style={heading}>
           {t.title}

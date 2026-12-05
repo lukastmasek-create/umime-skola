@@ -17,7 +17,9 @@ import {
   ACCESSORIES,
   type AvatarCustom,
   type AvatarParts,
+  type Slot,
 } from "@/lib/avatar-custom";
+import type { StageView } from "@/components/stage-view";
 import {
   captureVoxelPose, disposeVoxelMorphPool, prepareVoxelSurface, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle, withFullVoxelSurface,
   type MorphStage, type VoxelMorph, type VoxelMorphStyle, type VoxelPose,
@@ -130,6 +132,9 @@ export default function Avatar3D({
   morphStyle,
   clickTransforms,
   onTransform,
+  viewRef,
+  maxPixelRatio = 2,
+  highlightSlot,
 }: {
   src: string;
   label: string;
@@ -150,8 +155,24 @@ export default function Avatar3D({
   // Kliknutí na postavu ji promění (místo radosti), když má svůj tvar; onTransform hlásí nový stav.
   clickTransforms?: boolean;
   onTransform?: (state: FormState) => void;
+  // Volitelné ovládání pohledu zvenku (zoom, otočení, reset), viz stage-view.ts.
+  viewRef?: { current: StageView | null };
+  // Strop poměru pixelů vykreslování (výchozí 2, jako dřív).
+  maxPixelRatio?: number;
+  // Část postavy, která jemně pulzuje svitem (materiály podle SLOT_MATERIAL); null = nic.
+  highlightSlot?: Slot | null;
 }) {
   const box = useRef<HTMLDivElement>(null);
+  const ratioRef = useRef(maxPixelRatio);
+  const applyRatioRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    ratioRef.current = maxPixelRatio;
+    applyRatioRef.current();
+  }, [maxPixelRatio]);
+  const highlightRef = useRef<Slot | null>(highlightSlot ?? null);
+  useEffect(() => {
+    highlightRef.current = highlightSlot ?? null;
+  }, [highlightSlot]);
   const moodRef = useRef(mood);
   useEffect(() => {
     moodRef.current = mood;
@@ -185,7 +206,7 @@ export default function Avatar3D({
       handlers.current.onError(); // bez WebGL zůstane SVG avatar
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, ratioRef.current));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping; // stejný vzhled jako rendery z Blenderu
     renderer.shadowMap.enabled = true;
@@ -219,13 +240,23 @@ export default function Avatar3D({
     camera.position.set(0, 1.2, 5.1);
     camera.lookAt(0, 1.02, 0);
     let framing: { width: number; height: number; center: number } | null = null;
+    // Zoom = přiblížení (1 = výchozí záběr): vzdálenost kamery od cíle se dělí zoomem.
+    const ZOOM_MIN = 0.7;
+    const ZOOM_MAX = 1.6;
+    let camBase = { cy: 1.2, dist: 5.1, ty: 1.02 };
+    let zoomGoal = 1;
+    let zoomShown = 1;
+    const applyCamera = () => {
+      camera.position.set(0, camBase.ty + (camBase.cy - camBase.ty) / zoomShown, camBase.dist / zoomShown);
+      camera.lookAt(0, camBase.ty, 0);
+    };
     const frameModel = () => {
       if (!framing) return;
       const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const distance = Math.max(5.1, framing.height / (1.72 * halfFov), framing.width / (1.75 * halfFov * Math.max(.25, camera.aspect)));
       const center = Math.max(1.02, framing.center);
-      camera.position.set(0, center + .18, distance);
-      camera.lookAt(0, center, 0);
+      camBase = { cy: center + .18, dist: distance, ty: center };
+      applyCamera();
     };
 
     const resize = () => {
@@ -238,6 +269,10 @@ export default function Avatar3D({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(el);
     resize();
+    applyRatioRef.current = () => {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, ratioRef.current));
+      resize();
+    };
 
     const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionOff = () => prefersReducedMotion(systemMotion);
@@ -307,6 +342,7 @@ export default function Avatar3D({
     };
     // Postava → první tvar → další tvar → … → zpět postava; mezi tvary se kostky přeskládají rovnou.
     const toggleForm = (): FormState => {
+      yawGoal = null;
       const list = formSpec.current;
       const idle = { on: shape !== null, back: shape !== null && list !== null && list !== undefined && shapeIndex >= list.length - 1 };
       if (!model || !list?.length) return idle;
@@ -380,6 +416,34 @@ export default function Avatar3D({
     let eyes: { o: THREE.Object3D; sy: number }[] = [];
     let time = 0;
     let nextBlink = 2 + Math.random() * 3;
+    // Otáčení z tlačítek a reset: plynule doběhne k cílovému úhlu (tažení myší ho přeruší).
+    const TAU = Math.PI * 2;
+    let yaw0 = 0;
+    let yawGoal: { obj: THREE.Object3D; target: number } | null = null;
+    const activeYaw = () => shape?.group ?? model;
+    // Svit zvýrazněné části: pulzuje jen emissiveIntensity (a emissive u materiálů, které samy nesvítí).
+    let applyHighlight: (slot: Slot | null, t: number, still: boolean) => void = () => {};
+    if (viewRef) {
+      viewRef.current = {
+        setZoom: (z) => {
+          if (Number.isFinite(z)) zoomGoal = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
+        },
+        getZoom: () => zoomGoal,
+        rotateBy: (rad) => {
+          const obj = activeYaw();
+          if (!obj || !Number.isFinite(rad)) return;
+          yawGoal = { obj, target: (yawGoal?.obj === obj ? yawGoal.target : obj.rotation.y) + rad };
+        },
+        reset: () => {
+          zoomGoal = 1;
+          if (!model) return;
+          const obj = activeYaw()!;
+          if (obj !== model) model.rotation.y = yaw0;
+          const def = obj === model ? yaw0 : 0;
+          yawGoal = { obj, target: def + Math.round((obj.rotation.y - def) / TAU) * TAU };
+        },
+      };
+    }
 
     const draco = new DRACOLoader().setDecoderPath(DRACO_DECODER_PATH).setDecoderConfig({ type: "wasm" });
     const loader = new GLTFLoader().setDRACOLoader(draco);
@@ -392,6 +456,7 @@ export default function Avatar3D({
           if ((o as THREE.Mesh).isMesh) o.castShadow = true;
         });
         model.position.y = -PIVOT_Y;
+        yaw0 = model.rotation.y;
         pivot.add(model);
         const bounds = new THREE.Box3().setFromObject(model);
         const size = bounds.getSize(new THREE.Vector3());
@@ -424,6 +489,26 @@ export default function Avatar3D({
         const parts: AvatarParts = {
           slots: SLOTS.filter((s) => slotMats[s]?.length),
           toggles: TOGGLES.filter((t) => toggleNodes[t]?.length),
+        };
+        const lit = new Map<THREE.MeshStandardMaterial, { intensity: number; glows: boolean }>();
+        applyHighlight = (slot, t, still) => {
+          const want = slot ? slotMats[slot] ?? [] : [];
+          for (const [mat, saved] of lit) {
+            if (want.includes(mat)) continue;
+            mat.emissiveIntensity = saved.intensity;
+            if (!saved.glows) mat.emissive.setHex(0x000000);
+            lit.delete(mat);
+          }
+          const k = still ? 0.4 : 0.28 + 0.24 * (0.5 + 0.5 * Math.sin(t * 4.5));
+          for (const mat of want) {
+            let saved = lit.get(mat);
+            if (!saved) {
+              saved = { intensity: mat.emissiveIntensity, glows: mat.emissive.getHex() !== 0 };
+              lit.set(mat, saved);
+              if (!saved.glows) mat.emissive.setHex(0xffc860);
+            }
+            mat.emissiveIntensity = saved.glows ? saved.intensity + k * 2 : k;
+          }
         };
         // Doplňky z craftování: modely jsou v souřadnicích avatara, na hlavu se připínají s posunem o výšku krku.
         const findNode = (re: RegExp) => {
@@ -670,6 +755,7 @@ export default function Avatar3D({
       dragX = e.clientX;
       dragging = true;
       moved = 0;
+      yawGoal = null;
     };
     const onMove = (e: PointerEvent) => {
       // Bez tlačítka postava jen pootočí hlavu směrem ke kurzoru.
@@ -707,7 +793,6 @@ export default function Avatar3D({
     window.addEventListener("pointercancel", onCancel);
 
     // Úhel se vyhlazuje po nejkratší cestě, takže otočka o 2π nezpůsobí zpětné otáčení.
-    const TAU = Math.PI * 2;
     const angleTo = (cur: number, target: number, a: number) => {
       const d = ((((target - cur) % TAU) + 3 * Math.PI) % TAU) - Math.PI;
       return cur + d * a;
@@ -776,6 +861,19 @@ export default function Avatar3D({
       shown.rotZ += (motion.rotZ - shown.rotZ) * a;
       shown.sx += (motion.sx - shown.sx) * a;
       shown.sy += (motion.sy - shown.sy) * a;
+      if (yawGoal) {
+        const diff = yawGoal.target - yawGoal.obj.rotation.y;
+        if (still || Math.abs(diff) < 0.002) {
+          yawGoal.obj.rotation.y = yawGoal.target;
+          yawGoal = null;
+        } else yawGoal.obj.rotation.y += diff * (1 - Math.exp(-dt * 9));
+      }
+      if (zoomShown !== zoomGoal) {
+        const dz = zoomGoal - zoomShown;
+        zoomShown = still || Math.abs(dz) < 0.0005 ? zoomGoal : zoomShown + dz * (1 - Math.exp(-dt * 10));
+        applyCamera();
+      }
+      applyHighlight(highlightRef.current, performance.now() / 1000, still);
       pivot.position.y = PIVOT_Y + shown.y;
       pivot.rotation.set(shown.rotX, shown.rotY, shown.rotZ);
       pivot.scale.set(shown.sx, shown.sy, shown.sx);
@@ -798,6 +896,8 @@ export default function Avatar3D({
 
     return () => {
       disposed = true;
+      if (viewRef) viewRef.current = null;
+      applyRatioRef.current = () => {};
       visibility.disconnect();
       resizeObserver.disconnect();
       renderer.setAnimationLoop(null);
@@ -831,7 +931,7 @@ export default function Avatar3D({
       renderer.dispose();
       canvas.remove();
     };
-  }, [src, snapshotRef, formRef]);
+  }, [src, snapshotRef, formRef, viewRef]);
 
   return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
 }

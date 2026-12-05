@@ -12,7 +12,9 @@ import type { Locale } from "@/i18n/config";
 // Vitrína odměn: skříň z Blenderu (umime-art/blender/profil.py) s devíti místy na policích. Získané věci
 // stojí na policích (po najetí se zvednou a rozsvítí), nezískané jsou ztlumené siluety s nápovědou.
 
-type Item = {
+type Item = ShowcaseItem;
+
+export type ShowcaseItem = {
   id: string;
   image: string;
   hover?: string; // animovaná varianta, načte se až při najetí
@@ -23,7 +25,7 @@ type Item = {
   href?: string;
 };
 
-const TEXT: Record<Locale, Record<string, string>> = {
+export const TEXT: Record<Locale, Record<string, string>> = {
   ...withFallbacks({
   cs:{ title: "Vitrína odměn", badge: "Odznak úrovně", trophy: "Pohár žebříčku", podium: "Stupně vítězů", rubin: "Avatary", safir: "Tituly", smaragd: "Vzhled", chest: "Denní truhla", coin: "Body", wheel: "Kolo štěstí", top3: "Buď v první trojce žebříčku", top10: "Dostaň se do první desítky", need: "Odemkni {n} pro tenhle drahokam", open: "Otevřít" },
   en: { title: "Trophy case", badge: "Level badge", trophy: "Leaderboard cup", podium: "Winners' podium", rubin: "Avatars", safir: "Titles", smaragd: "Looks", chest: "Daily chest", coin: "Points", wheel: "Wheel of fortune", top3: "Reach the top three of the leaderboard", top10: "Get into the top ten", need: "Unlock {n} for this gem", open: "Open" },
@@ -35,6 +37,28 @@ const TEXT: Record<Locale, Record<string, string>> = {
   es: { title: "Vitrina de premios", badge: "Insignia de nivel", trophy: "Copa de la clasificación", podium: "Podio de ganadores", rubin: "Avatares", safir: "Títulos", smaragd: "Estilos", chest: "Cofre diario", coin: "Puntos", wheel: "Rueda de la fortuna", top3: "Llega al top tres de la clasificación", top10: "Entra en el top diez", need: "Desbloquea {n} para esta gema", open: "Abrir" },
   fr: { title: "Vitrine des récompenses", badge: "Badge de niveau", trophy: "Coupe du classement", podium: "Podium des gagnants", rubin: "Avatars", safir: "Titres", smaragd: "Looks", chest: "Coffre quotidien", coin: "Points", wheel: "Roue de la fortune", top3: "Atteins le top 3 du classement", top10: "Entre dans le top 10", need: "Débloque {n} pour cette gemme", open: "Ouvrir" },
 };
+
+export type ShowcaseStats = { level: number; rank: number | null; points: number; avatars: number; titles: number; looks: number };
+
+// Inventář vitríny: stejné odměny a stav odemčení pro starou vitrínu i holografickou galerii.
+export function buildShowcaseItems(locale: Locale, stats: ShowcaseStats): Item[] {
+  const { level, rank, points, avatars, titles, looks } = stats;
+  const t = TEXT[locale];
+  const tier = getBadgeTier(level);
+  const cup = rank === 1 ? "pohar_zlato" : rank === 2 ? "pohar_stribro" : rank === 3 ? "pohar_bronz" : "pohar_zlato";
+  const need = (have: number, goal: number) => t.need.replace("{n}", String(Math.max(0, goal - have)));
+  return [
+    { id: "badge", image: `odznak_${tier.id}`, hover: `odznak_${tier.id}-lesk`, label: t.badge, value: `${level}`, unlocked: true },
+    { id: "trophy", image: cup, hover: `${cup}-lesk`, label: t.trophy, value: rank ? `#${rank}` : undefined, unlocked: rank != null && rank <= 3, hint: t.top3 },
+    { id: "podium", image: "podium", label: t.podium, unlocked: rank != null && rank <= 10, hint: t.top10, href: `/${locale}/zebricky` },
+    { id: "rubin", image: "rubin", hover: "rubin-trpyt", label: t.rubin, value: `${avatars}`, unlocked: avatars >= 5, hint: need(avatars, 5) },
+    { id: "safir", image: "safir", hover: "safir-trpyt", label: t.safir, value: `${titles}`, unlocked: titles >= 3, hint: need(titles, 3) },
+    { id: "smaragd", image: "smaragd", hover: "smaragd-trpyt", label: t.smaragd, value: `${looks}`, unlocked: looks >= 2, hint: need(looks, 2) },
+    { id: "chest", image: "truhla", hover: "truhla-otevreni", label: t.chest, unlocked: true, href: `/${locale}/obchod` },
+    { id: "coin", image: "mince", hover: "mince-otoceni", label: t.coin, value: `${points}`, unlocked: true },
+    { id: "wheel", image: "kolo", label: t.wheel, unlocked: true, href: `/${locale}/obchod` },
+  ];
+}
 
 export function ProfileShowcase({
   locale,
@@ -54,20 +78,7 @@ export function ProfileShowcase({
   looks: number;
 }) {
   const t = TEXT[locale];
-  const tier = getBadgeTier(level);
-  const cup = rank === 1 ? "pohar_zlato" : rank === 2 ? "pohar_stribro" : rank === 3 ? "pohar_bronz" : "pohar_zlato";
-  const need = (have: number, goal: number) => t.need.replace("{n}", String(Math.max(0, goal - have)));
-  const items: Item[] = [
-    { id: "badge", image: `odznak_${tier.id}`, hover: `odznak_${tier.id}-lesk`, label: t.badge, value: `${level}`, unlocked: true },
-    { id: "trophy", image: cup, hover: `${cup}-lesk`, label: t.trophy, value: rank ? `#${rank}` : undefined, unlocked: rank != null && rank <= 3, hint: t.top3 },
-    { id: "podium", image: "podium", label: t.podium, unlocked: rank != null && rank <= 10, hint: t.top10, href: `/${locale}/zebricky` },
-    { id: "rubin", image: "rubin", hover: "rubin-trpyt", label: t.rubin, value: `${avatars}`, unlocked: avatars >= 5, hint: need(avatars, 5) },
-    { id: "safir", image: "safir", hover: "safir-trpyt", label: t.safir, value: `${titles}`, unlocked: titles >= 3, hint: need(titles, 3) },
-    { id: "smaragd", image: "smaragd", hover: "smaragd-trpyt", label: t.smaragd, value: `${looks}`, unlocked: looks >= 2, hint: need(looks, 2) },
-    { id: "chest", image: "truhla", hover: "truhla-otevreni", label: t.chest, unlocked: true, href: `/${locale}/obchod` },
-    { id: "coin", image: "mince", hover: "mince-otoceni", label: t.coin, value: `${points}`, unlocked: true },
-    { id: "wheel", image: "kolo", label: t.wheel, unlocked: true, href: `/${locale}/obchod` },
-  ];
+  const items = buildShowcaseItems(locale, { level, rank, points, avatars, titles, looks });
   return (
     <section className="card overflow-hidden p-4 sm:p-6">
       <h2 className="mb-3 text-xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>

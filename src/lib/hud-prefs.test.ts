@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  DEFAULT_HUD_PREFS, HUD_CARDS, QUALITY_SETTINGS, defaultQuality, dropCard, moveCard, normalizeHudPrefs, samePrefs, setHidden, splitZones, visibleCards,
+  DEFAULT_HUD_PREFS, HUD_CARDS, QUALITY_SETTINGS, defaultQuality, dropCard, moveCard, normalizeHudPrefs, reorderVisible, samePrefs, setHidden, splitZones, visibleCards,
 } from "./hud-prefs.ts";
 
 test("normalizace zahodí neznámé a duplicitní karty a doplní chybějící", () => {
@@ -43,4 +43,13 @@ test("výchozí kvalita a nastavení jsou odstupňované", () => {
   assert.equal(defaultQuality(undefined, undefined, false), "high");
   assert.ok(QUALITY_SETTINGS.low.particles < QUALITY_SETTINGS.medium.particles);
   assert.ok(QUALITY_SETTINGS.medium.particles < QUALITY_SETTINGS.high.particles);
+});
+
+test("přetažení mezi viditelnými kartami drží skryté na místě", () => {
+  const p = setHidden(DEFAULT_HUD_PREFS, "progress", true); // practice, [progress], daily, recent, favorites
+  assert.deepEqual(reorderVisible(p, "practice", "recent").order, ["daily", "progress", "recent", "practice", "favorites"]);
+  assert.deepEqual(reorderVisible(p, "favorites", "practice").order, ["favorites", "progress", "practice", "daily", "recent"]);
+  assert.equal(reorderVisible(p, "daily", "daily"), p);
+  assert.equal(reorderVisible(p, "progress", "daily"), p);
+  assert.deepEqual(new Set(reorderVisible(p, "daily", "favorites").order), new Set(HUD_CARDS));
 });

@@ -51,6 +51,20 @@ export function dropCard(prefs: HudPrefs, id: HudCardId, before: HudCardId | nul
   return { ...prefs, order };
 }
 
+// Přetažení v seznamu viditelných karet: `id` skončí na místě karty `over` (jako arrayMove u dnd-kitu).
+// Skryté karty zůstávají na svých místech v pořadí, takže se po obnovení vrátí tam, kde byly.
+export function reorderVisible(prefs: HudPrefs, id: HudCardId, over: HudCardId): HudPrefs {
+  const shown = visibleCards(prefs);
+  const from = shown.indexOf(id);
+  const to = shown.indexOf(over);
+  if (from < 0 || to < 0 || from === to) return prefs;
+  const next = [...shown];
+  next.splice(to, 0, next.splice(from, 1)[0]);
+  let k = 0;
+  const order = prefs.order.map((card) => (prefs.hidden.includes(card) ? card : next[k++]));
+  return { ...prefs, order };
+}
+
 export function setHidden(prefs: HudPrefs, id: HudCardId, hide: boolean): HudPrefs {
   const hidden = prefs.hidden.filter((x) => x !== id);
   if (hide) hidden.push(id);

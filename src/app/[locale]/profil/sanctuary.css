@@ -19,7 +19,7 @@
   --sx-dur-fast: 160ms;
   --sx-dur-base: 280ms;
   --sx-dur-slow: 520ms;
-  --sx-drawer-w: min(26rem, 100vw);
+  --sx-drawer-w: min(26rem, 88vw);
 
   /* Znovu použité komponenty (CraftPanel, DailyChallenges, SubjectMedals…) čtou tyto proměnné. */
   --profile-night: var(--sx-bg-0);
@@ -219,9 +219,9 @@
 .sx-notice[data-kind="error"] { border-color: #ff9a8a; background: rgba(255, 154, 138, 0.12); }
 
 /* ---- Kvalita: stupně nižší než „high“ ubírají dekoraci ---- */
-.sx[data-quality="low"] .sx-frame { animation-duration: 1ms; }
-.sx[data-quality="low"] .sx-frame::before { animation: none; -webkit-mask-image: none; mask-image: none; }
-.sx[data-quality="low"] .sx-frame-sweep { display: none; }
+.sx-shell[data-quality="low"] .sx-frame { animation-duration: 1ms; }
+.sx-shell[data-quality="low"] .sx-frame::before { animation: none; -webkit-mask-image: none; mask-image: none; }
+.sx-shell[data-quality="low"] .sx-frame-sweep { display: none; }
 
 /* ---- Pohyb: systémové i webové vypnutí ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -235,3 +235,31 @@ html[data-motion="off"] .sx .sx-deco, html[data-motion="off"] .sx .sx-deco::befo
   .sx-frame::before, .sx-btn::before, .sx-chip::before { background: Canvas; box-shadow: inset 0 0 0 2px CanvasText; }
   .sx-frame::after { background: Canvas; }
 }
+
+/* ---- Obal: karty, úpravy rozložení, menu, přehled ---- */
+.sx-card-slot { position: relative; min-width: 0; }
+.sx-card-slot[data-editing] { outline: 2px dashed rgba(244, 199, 107, 0.55); outline-offset: 4px; }
+.sx-card-tools { position: absolute; z-index: 3; top: -0.25rem; right: 0.25rem; display: flex; gap: 0.25rem; padding: 0.25rem; background: rgba(9, 7, 19, 0.88); }
+.sx-card-tools .sx-btn { min-height: 44px; min-width: 44px; padding: 0.25rem; }
+.sx-layout-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.sx-layout-row .sx-title { margin: 0; }
+.sx-layout-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sx-hidden-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sx-stack { display: flex; flex-direction: column; gap: clamp(0.9rem, 2vw, 1.5rem); }
+.sx-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
+.sx-stat-value { margin: 0; font-family: var(--font-pixel); font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); color: var(--sx-gold-hi); font-variant-numeric: tabular-nums; }
+.sx-stat-link { display: block; color: inherit; text-decoration: none; }
+.sx-stat-link:focus-visible { outline: 3px solid var(--sx-gold-hi); outline-offset: 4px; }
+.sx-link { color: var(--sx-gold-hi); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sx-link:hover { color: #fff; }
+.sx-guest { max-width: 36rem; margin-inline: auto; }
+.sx-guest .sx-frame-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.sx-section[data-anim] { animation: sx-rise var(--sx-dur-slow) var(--sx-ease) both; }
+@media (max-width: 480px) { .sx-hide-narrow { display: none; } }
+
+.sx-menu { z-index: 80; min-width: 15rem; max-width: calc(100vw - 1.5rem); padding: 0.4rem; background: var(--sx-panel-solid); border: 2px solid var(--sx-violet-deep); box-shadow: 0 0 0 2px #05030c, 0 12px 32px rgba(0, 0, 0, 0.55); color: var(--sx-text); font-family: var(--font-copy); animation: sx-rise var(--sx-dur-base) var(--sx-ease) both; }
+.sx-menu-item { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.5rem 0.75rem; font-size: 1rem; font-weight: 600; color: var(--sx-text); text-decoration: none; cursor: pointer; outline: none; }
+.sx-menu-item[data-highlighted] { background: rgba(167, 139, 250, 0.2); color: var(--sx-gold-hi); box-shadow: inset 3px 0 0 var(--sx-gold); }
+.sx-menu-check { display: inline-flex; width: 18px; justify-content: center; color: var(--sx-gold); }
+.sx-menu-sep { height: 2px; margin: 0.35rem 0; background: #3a2c66; }
+.sx-menu-label { padding: 0.35rem 0.75rem; font-size: 1rem; color: var(--sx-text-2); }

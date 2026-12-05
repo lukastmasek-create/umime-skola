@@ -33,8 +33,8 @@ export type SanctuaryProfileData = {
   hud?: HudPrefs;
 };
 
-// Části stránky. Hash v adrese: prehled, sbirka, craftovani, ukoly, odmeny (staré #satnik vede do sbírky).
-export const SECTIONS = ["overview", "collection", "craft", "tasks", "rewards"] as const;
+// Části stránky. Hash v adrese: prehled, sbirka, craftovani, ukoly, odmeny, pratele (staré #satnik vede do sbírky).
+export const SECTIONS = ["overview", "collection", "craft", "tasks", "rewards", "social"] as const;
 export type SectionId = (typeof SECTIONS)[number];
 export const SECTION_HASH: Record<SectionId, string> = {
   overview: "prehled",
@@ -42,6 +42,7 @@ export const SECTION_HASH: Record<SectionId, string> = {
   craft: "craftovani",
   tasks: "ukoly",
   rewards: "odmeny",
+  social: "pratele",
 };
 export const LEGACY_SECTION_HASH: Record<string, SectionId> = { satnik: "collection" };
 

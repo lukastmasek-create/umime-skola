@@ -40,6 +40,11 @@ model User {
   avatar   String?
   title    String?
   dailyQuizResults DailyQuizResult[]
+  publicProfile    PublicProfile?
+  friendshipsSent     Friendship[]      @relation("FriendshipRequester")
+  friendshipsReceived Friendship[]      @relation("FriendshipAddressee")
+  reactionsSent       ProfileReaction[] @relation("ReactionFrom")
+  reactionsReceived   ProfileReaction[] @relation("ReactionTo")
   xpEvents XpEvent[]
   unlocks     Unlock[]
   limitedCopies LimitedCopy[]
@@ -806,4 +811,53 @@ model DailyQuizResult {
 
   @@unique([userId, date])
   @@index([date, points(sort: Desc), score(sort: Desc), seconds, userId])
+}
+
+// Volitelný veřejný profil hráče. Bez řádku nebo s enabled=false je profil soukromý.
+// slug je náhodný nepředvídatelný odkaz (src/lib/social/slug.ts), nikdy id, jméno ani e-mail.
+model PublicProfile {
+  userId              String   @id
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug                String   @unique
+  enabled             Boolean  @default(false)
+  showName            Boolean  @default(false)
+  showLevel           Boolean  @default(false)
+  showRank            Boolean  @default(false)
+  showAchievements    Boolean  @default(false)
+  allowFriendRequests Boolean  @default(false)
+  allowReactions      Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+// Přátelství: jeden řádek na dvojici (pairKey = seřazená id spojená dvojtečkou), takže se
+// nemůže vytvořit protisměrná duplicita. status: PENDING | ACCEPTED | DECLINED (odmítnutá žádost drží cooldown).
+model Friendship {
+  id          String   @id @default(cuid())
+  pairKey     String   @unique
+  requesterId String
+  requester   User     @relation("FriendshipRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  addresseeId String
+  addressee   User     @relation("FriendshipAddressee", fields: [addresseeId], references: [id], onDelete: Cascade)
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([requesterId, status])
+  @@index([addresseeId, status])
+}
+
+// Reakce z pevného seznamu (src/lib/social/reactions.ts), jedna každého druhu od jednoho hráče.
+// Veřejně se ukazují jen součty, nikdy kdo reagoval.
+model ProfileReaction {
+  id         String   @id @default(cuid())
+  fromUserId String
+  from       User     @relation("ReactionFrom", fields: [fromUserId], references: [id], onDelete: Cascade)
+  toUserId   String
+  to         User     @relation("ReactionTo", fields: [toUserId], references: [id], onDelete: Cascade)
+  kind       String
+  createdAt  DateTime @default(now())
+
+  @@unique([fromUserId, toUserId, kind])
+  @@index([toUserId, kind])
 }
