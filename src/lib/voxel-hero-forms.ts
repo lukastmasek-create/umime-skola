@@ -6,7 +6,10 @@ export type HeroFormKind =
   | "sky-citadel"
   | "clockwork-beetle"
   | "frost-mammoth"
-  | "lantern-moth";
+  | "lantern-moth"
+  | "aurora-drake"
+  | "orbital-greenhouse"
+  | "clockwork-airship";
 
 const BRASS = "#c89148", GOLD = "#ffd580", INK = "#242638", STONE = "#9c95ad";
 const ICE = "#b5dce9", IVORY = "#fff0ce", BLUE = "#65b9ec", TEAL = "#60ded3";
@@ -287,6 +290,151 @@ function lanternMoth(g: Grid) {
   g.emit({ at: [-13, 5, 0], dir: [-1.5, 1.2, 0], spread: .6, rate: 5, life: 1.7, size: .2, colors: [GOLD, CORAL], glow: true });
 }
 
+function auroraDrake(g: Grid) {
+  g.mat("paint", () => {
+    g.ellipsoid(-4, 10, 0, 13, 7, 7, (x, y) => y < -2 ? "light" : x % 4 === 0 && y > 3 ? TEAL : "main");
+    for (let x = 4; x <= 13; x++) {
+      const y = 11 + Math.floor((x - 3) * .67);
+      g.ellipsoid(x, y, 0, 2, 4, 4, (_, dy) => dy < -1 ? "light" : "main");
+    }
+    g.ellipsoid(15, 17, 0, 6, 5, 5, (_, y) => y > 1 ? "main" : "second");
+    g.box(16, 20, 14, 16, -3, 3, "light");
+    g.box(19, 20, 15, 15, -3, 3, INK);
+    for (const z of [-5, 5]) {
+      g.box(13, 15, 18, 19, z, z, INK);
+      g.fine(15.25, 19.25, z + Math.sign(z) * .5, GOLD);
+      g.line([11, 20, z - Math.sign(z)], [8, 24, z], IVORY);
+      g.box(3, 5, 4, 6, z - 1, z + 1, "second");
+      g.line([5, 4, z], [7, 3, z], IVORY);
+    }
+  });
+  for (let x = -13; x <= 7; x += 3) {
+    const y = x < -8 ? 15 : 17;
+    g.line([x, y, 0], [x - 1, y + 2, 0], BLUE);
+  }
+  g.part("tail", { pivot: [-15, 9, 0], anim: { kind: "swing", axis: "y", amp: .3, speed: 2.4 } }, () => {
+    for (let x = -24; x <= -14; x++) {
+      const y = 6 + Math.floor((x + 24) / 3);
+      const z = Math.floor(Math.sin((x + 24) * .45) * 2);
+      g.ellipsoid(x, y, z, 2, x < -20 ? 1 : 2, x < -20 ? 1 : 2, x % 3 === 0 ? TEAL : "main");
+    }
+    crystal(g, -24, 6, 0, 2, 4, BLUE);
+  });
+  for (const side of [-1, 1]) {
+    g.part(`wing-${side}`, {
+      pivot: [0, 15, side * 4], anim: { kind: "swing", axis: "x", amp: side * .18, speed: 3.8 },
+    }, () => {
+      for (let span = 4; span <= 24; span++) {
+        const z = side * span;
+        const y = 15 + Math.floor((span - 4) * .58);
+        const front = 6 - Math.floor((span - 4) * .52);
+        const scallop = span % 5 <= 1 ? 2 : 0;
+        const back = front - Math.max(2, 18 - Math.floor((span - 9) ** 2 / 13) - scallop);
+        for (let x = back; x <= front; x++) {
+          const edge = front - x;
+          const rib = edge === Math.round(span * .35) || edge === Math.round(span * .63);
+          const membrane = rib ? IVORY : edge % 5 <= 1 ? BLUE : edge % 4 === 0 ? TEAL : "second";
+          g.set(x, y, z, edge === 0 ? TEAL : x === back ? BLUE : membrane);
+          if (rib || edge <= 1) g.set(x, y - 1, z, rib ? TEAL : "main");
+        }
+      }
+    });
+  }
+}
+
+function orbitalGreenhouse(g: Grid) {
+  g.mat("metal", () => {
+    g.disc(0, 0, 14, 0, 2, "dark");
+    g.disc(0, 0, 18, 3, 5, "second");
+    g.disc(0, 0, 17, 6, 6, IVORY);
+    g.annulus(0, 0, 15, 17, 7, BRASS);
+    for (const side of [-1, 1]) {
+      g.box(side < 0 ? -23 : 15, side < 0 ? -15 : 23, 4, 5, -5, 5, INK);
+      g.box(side < 0 ? -23 : 18, side < 0 ? -18 : 23, 6, 6, -6, 6, BLUE);
+      for (const z of [-5, 0, 5]) {
+        g.line([side * 18, 7, z], [side * 23, 7, z], BRASS);
+      }
+    }
+  });
+  g.mat("stone", () => {
+    g.disc(0, 0, 13, 7, 7, "#667b69");
+    g.box(-5, 5, 7, 7, 7, 15, ICE);
+    g.box(-9, -5, 8, 8, -5, 6, "#958476");
+    g.box(5, 9, 8, 8, -5, 6, "#958476");
+  });
+  for (const [x, z, height] of [[-8, -3, 8], [7, -4, 10], [0, -7, 11], [-8, 6, 5], [8, 5, 6]]) {
+    g.line([x, 8, z], [x, 8 + height, z], "#8a604b");
+    g.mat("leaf", () => {
+      g.ellipsoid(x, 8 + height, z, 3, 3, 3, (dx, dy) => dy > 1 ? "#a8cc79" : dx < 0 ? "#577d59" : "#7ba85f");
+      g.ellipsoid(x - 2, 9 + height, z + 1, 2, 2, 2, "#82ab68");
+    });
+    g.fine(x + .25, 9 + height, z + 2.5, CORAL);
+  }
+  for (let y = 8; y <= 24; y++) {
+    const rise = (y - 8) / 17;
+    const r = Math.round(15 * Math.sqrt(1 - rise * rise));
+    for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) {
+      const radius = Math.hypot(x, z);
+      if (radius < r - .65 || radius > r + .42) continue;
+      const angle = Math.atan2(z, x);
+      const rib = Math.abs(Math.sin(angle * 4)) < .105 || y % 6 === 2;
+      if (z > 7 && Math.abs(x) < 7 && y < 18) continue;
+      if (rib) g.set(x, y, z, y % 6 === 2 ? BRASS : "light");
+      else if (z < -2 || y > 20 || Math.abs(x) > 12) {
+        g.mat("glass", () => g.set(x, y, z, (x + y + z) % 6 === 0 ? ICE : BLUE));
+      }
+    }
+  }
+  g.part("beacon", { pivot: [0, 25, 0], glow: true, halo: .65, twinkle: { speed: 1.1, low: .55 } }, () => {
+    g.ellipsoid(0, 25, 0, 2, 1, 2, TEAL);
+  });
+  g.ring({ at: [0, 2, 0], color: TEAL, from: 15, to: 20, period: 3.2, count: 1, opacity: .23 });
+}
+
+function clockworkAirship(g: Grid) {
+  g.mat("paint", () => {
+    g.ellipsoid(0, 19, 0, 20, 8, 9, (x, y, z) => {
+      if (Math.abs(x + 2) % 6 === 0) return BRASS;
+      if (y < -4) return "second";
+      if (y > 5 || Math.abs(z) > 5 && x > 3) return "light";
+      return "main";
+    });
+  });
+  g.mat("metal", () => {
+    g.cylinderX(-21, -19, 19, 0, 3, BRASS);
+    g.cylinderX(19, 21, 19, 0, 2, INK);
+    g.box(-9, 9, 1, 2, -4, 4, INK);
+    g.ellipsoid(0, 5, 0, 9, 4, 5, (x, y) => y > 1 ? BRASS : x > 4 ? "main" : "second");
+    for (const x of [-7, 6]) for (const z of [-5, 5]) {
+      g.line([x, 7, z], [x + 2, 14, z - Math.sign(z)], BRASS);
+      g.set(x, 7, z, IVORY);
+    }
+    for (const z of [-8, 8]) {
+      g.line([-17, 19, z], [-21, 21, z], INK);
+      g.box(-20, -16, 20, 21, z - 1, z + 1, "main");
+    }
+  });
+  g.mat("glass", () => {
+    for (const z of [-5, 5]) for (const x of [-5, -1, 3, 7]) {
+      g.box(x - 1, x + 1, 5, 6, z, z, BLUE);
+      g.fine(x - .25, 6.25, z + Math.sign(z) * .5, ICE);
+    }
+  });
+  for (const [z, speed] of [[-8, -8], [8, 8]]) {
+    g.part(`rotor-${z}`, { pivot: [-21, 20, z], anim: { kind: "spin", axis: "x", speed } }, () => {
+      g.cylinderX(-22, -21, 20, z, 1, GOLD);
+      for (const [dy, dz] of [[4, 0], [0, 4], [-4, 0], [0, -4]]) {
+        g.line([-22, 20, z], [-22, 20 + dy, z + dz], BRASS);
+        g.set(-22, 20 + dy, z + dz, GOLD);
+      }
+    });
+  }
+  g.part("bow-lamps", { pivot: [8, 4, 0], glow: true, halo: .75 }, () => {
+    g.set(9, 4, -2, GOLD);
+    g.set(9, 4, 2, GOLD);
+  });
+}
+
 export const HERO_FORM_BUILDERS: Record<HeroFormKind, (g: Grid) => void> = {
   observatory,
   "reef-gate": reefGate,
@@ -294,4 +442,7 @@ export const HERO_FORM_BUILDERS: Record<HeroFormKind, (g: Grid) => void> = {
   "clockwork-beetle": clockworkBeetle,
   "frost-mammoth": frostMammoth,
   "lantern-moth": lanternMoth,
+  "aurora-drake": auroraDrake,
+  "orbital-greenhouse": orbitalGreenhouse,
+  "clockwork-airship": clockworkAirship,
 };

@@ -92,74 +92,74 @@ const f = (kind: FormKind, options?: FormOptions): AvatarForm => ({ kind, option
 // Postava → tvary, kterými se kliknutím postupně prochází (postava → první → druhý → … → zpět postava).
 // Každá postava má mezi tvary aspoň jedno vozidlo.
 const AVATAR_FORMS: Record<string, AvatarForm[]> = {
-  fox: [car({ ears: true, tail: true }), f("tractor"), f("lantern-moth")],
-  cat: [car({ ears: true, tail: true }), f("balloon"), f("lantern-moth")],
-  robopes: [car({ ears: true }), f("tractor"), f("clockwork-beetle")],
-  owl: [f("plane"), f("windmill"), f("observatory")],
-  "comet-rider": [f("plane"), f("rocket"), f("observatory")],
-  robot: [f("rocket"), f("helicopter"), f("clockwork-beetle")],
-  astronaut: [f("rocket"), f("ufo"), f("observatory")],
-  "star-wanderer": [f("rocket"), f("lighthouse"), f("observatory")],
-  alien: [f("ufo"), f("rocket"), f("observatory")],
-  pirate: [f("ship"), f("lighthouse"), f("reef-gate")],
-  "coral-guardian": [f("ship"), f("fountain"), f("reef-gate")],
-  zralok: [f("submarine"), f("ship"), f("reef-gate")],
-  "pearl-diver": [f("submarine"), f("lighthouse"), f("reef-gate")],
-  wizard: [f("tower"), f("balloon"), f("sky-citadel")],
-  carodejnice: [f("tower"), f("broom"), f("mushroom"), f("sky-citadel")],
-  "moon-witch": [f("tower"), f("broom"), f("ferris"), f("sky-citadel")],
-  "dragon-mage": [f("tower"), f("carpet"), f("castle"), f("sky-citadel")],
+  fox: [car({ ears: true, tail: true }), f("tractor"), f("lantern-moth"), f("orbital-greenhouse")],
+  cat: [car({ ears: true, tail: true }), f("balloon"), f("lantern-moth"), f("orbital-greenhouse")],
+  robopes: [car({ ears: true }), f("tractor"), f("clockwork-beetle"), f("clockwork-airship")],
+  owl: [f("plane"), f("windmill"), f("observatory"), f("orbital-greenhouse")],
+  "comet-rider": [f("plane"), f("rocket"), f("observatory"), f("orbital-greenhouse")],
+  robot: [f("rocket"), f("helicopter"), f("clockwork-beetle"), f("clockwork-airship")],
+  astronaut: [f("rocket"), f("ufo"), f("observatory"), f("orbital-greenhouse")],
+  "star-wanderer": [f("rocket"), f("lighthouse"), f("observatory"), f("orbital-greenhouse")],
+  alien: [f("ufo"), f("rocket"), f("observatory"), f("orbital-greenhouse")],
+  pirate: [f("ship"), f("lighthouse"), f("reef-gate"), f("orbital-greenhouse")],
+  "coral-guardian": [f("ship"), f("fountain"), f("reef-gate"), f("orbital-greenhouse")],
+  zralok: [f("submarine"), f("ship"), f("reef-gate"), f("orbital-greenhouse")],
+  "pearl-diver": [f("submarine"), f("lighthouse"), f("reef-gate"), f("orbital-greenhouse")],
+  wizard: [f("tower"), f("balloon"), f("sky-citadel"), f("aurora-drake")],
+  carodejnice: [f("tower"), f("broom"), f("mushroom"), f("sky-citadel"), f("aurora-drake")],
+  "moon-witch": [f("tower"), f("broom"), f("ferris"), f("sky-citadel"), f("aurora-drake")],
+  "dragon-mage": [f("tower"), f("carpet"), f("castle"), f("sky-citadel"), f("aurora-drake")],
   // Avatary bez 3D modelu: postavička z kostek podle SVG (buildAvatarFigure) a její vozidlo.
-  ninja: [f("motorbike"), f("helicopter"), f("clockwork-beetle")],
-  king: [f("carriage"), f("castle"), f("sky-citadel")],
-  founder: [car(), f("house"), f("clockwork-beetle")],
-  chemik: [f("balloon"), f("fountain"), f("clockwork-beetle")],
-  captain: [f("ship"), f("lighthouse"), f("reef-gate")],
-  "sea-wolf": [f("ship"), f("submarine"), f("reef-gate")],
-  mermaid: [f("submarine"), f("fountain"), f("reef-gate")],
-  fairy: [f("carpet"), f("mushroom"), f("lantern-moth")],
-  ranger: [f("tractor"), f("treehouse"), f("lantern-moth")],
-  knight: [f("carriage"), f("castle"), f("sky-citadel")],
-  princess: [f("carriage"), f("castle"), f("sky-citadel")],
-  diver: [f("submarine"), f("lighthouse"), f("reef-gate")],
-  octopus: [f("submarine"), f("ship"), f("reef-gate")],
-  frog: [f("ship"), f("mushroom"), f("reef-gate")],
-  penguin: [f("sled"), f("igloo"), f("frost-mammoth")],
-  unicorn: [f("balloon"), f("castle"), f("sky-citadel")],
-  koala: [car({ ears: true }), f("treehouse"), f("frost-mammoth")],
-  llama: [f("wagon"), f("windmill"), f("frost-mammoth")],
-  capybara: [f("bus", { ears: true }), f("fountain"), f("frost-mammoth")],
-  yeti: [f("sled"), f("igloo"), f("frost-mammoth")],
-  doctor: [f("helicopter"), f("house"), f("clockwork-beetle")],
-  chef: [f("bus"), f("house"), f("clockwork-beetle")],
-  firefighter: [f("firetruck"), f("helicopter"), f("clockwork-beetle")],
-  detective: [car(), f("lighthouse"), f("clockwork-beetle")],
-  pilot: [f("plane"), f("helicopter"), f("observatory")],
-  inventor: [f("balloon"), f("windmill"), f("clockwork-beetle")],
-  archaeologist: [f("wagon"), f("tower"), f("clockwork-beetle")],
-  sailor: [f("ship"), f("lighthouse"), f("reef-gate")],
-  explorer: [f("balloon"), f("treehouse"), f("lantern-moth")],
-  elf: [f("wagon"), f("treehouse"), f("lantern-moth")],
-  dwarf: [f("train"), f("anvil"), f("clockwork-beetle")],
-  vampire: [f("broom"), f("castle"), f("sky-citadel")],
-  mummy: [f("carpet"), f("tower"), f("sky-citadel")],
-  "robot-dino": [f("rocket"), f("train"), f("clockwork-beetle")],
-  phoenix: [f("plane"), f("rocket"), f("sky-citadel")],
-  cosmic: [f("ufo"), f("rocket"), f("observatory")],
-  piratka: [f("ship"), f("lighthouse"), f("reef-gate")],
-  kosmonautka: [f("rocket"), f("ufo"), f("observatory")],
-  dragon: [f("castle"), f("train"), f("sky-citadel")],
-  princ: [f("castle"), f("carriage"), f("sky-citadel")],
-  "royal-guard": [f("castle"), f("train"), f("clockwork-beetle")],
-  panda: [f("house"), f("bus", { ears: true }), f("ferris"), f("frost-mammoth")],
-  ghost: [f("house", { haunted: true }), f("ship", { haunted: true }), f("ferris"), f("sky-citadel")],
-  winter: [f("igloo"), f("sled"), f("train"), f("frost-mammoth")],
-  "forest-spirit": [f("treehouse"), f("wagon"), f("windmill"), f("lantern-moth")],
-  veverka: [f("treehouse"), f("motorbike", { tail: true }), f("ferris"), f("lantern-moth")],
-  skritek: [f("mushroom"), f("wagon"), f("windmill"), f("lantern-moth")],
-  "amber-druid": [f("mushroom"), f("carpet"), f("fountain"), f("lantern-moth")],
-  pumpkin: [f("carriage"), f("house"), f("sky-citadel")],
-  blacksmith: [f("anvil"), f("train"), f("clockwork-beetle")],
+  ninja: [f("motorbike"), f("helicopter"), f("clockwork-beetle"), f("clockwork-airship")],
+  king: [f("carriage"), f("castle"), f("sky-citadel"), f("aurora-drake")],
+  founder: [car(), f("house"), f("clockwork-beetle"), f("clockwork-airship")],
+  chemik: [f("balloon"), f("fountain"), f("clockwork-beetle"), f("clockwork-airship")],
+  captain: [f("ship"), f("lighthouse"), f("reef-gate"), f("orbital-greenhouse")],
+  "sea-wolf": [f("ship"), f("submarine"), f("reef-gate"), f("orbital-greenhouse")],
+  mermaid: [f("submarine"), f("fountain"), f("reef-gate"), f("orbital-greenhouse")],
+  fairy: [f("carpet"), f("mushroom"), f("lantern-moth"), f("orbital-greenhouse")],
+  ranger: [f("tractor"), f("treehouse"), f("lantern-moth"), f("orbital-greenhouse")],
+  knight: [f("carriage"), f("castle"), f("sky-citadel"), f("aurora-drake")],
+  princess: [f("carriage"), f("castle"), f("sky-citadel"), f("aurora-drake")],
+  diver: [f("submarine"), f("lighthouse"), f("reef-gate"), f("orbital-greenhouse")],
+  octopus: [f("submarine"), f("ship"), f("reef-gate"), f("orbital-greenhouse")],
+  frog: [f("ship"), f("mushroom"), f("reef-gate"), f("orbital-greenhouse")],
+  penguin: [f("sled"), f("igloo"), f("frost-mammoth"), f("aurora-drake")],
+  unicorn: [f("balloon"), f("castle"), f("sky-citadel"), f("aurora-drake")],
+  koala: [car({ ears: true }), f("treehouse"), f("frost-mammoth"), f("aurora-drake")],
+  llama: [f("wagon"), f("windmill"), f("frost-mammoth"), f("aurora-drake")],
+  capybara: [f("bus", { ears: true }), f("fountain"), f("frost-mammoth"), f("aurora-drake")],
+  yeti: [f("sled"), f("igloo"), f("frost-mammoth"), f("aurora-drake")],
+  doctor: [f("helicopter"), f("house"), f("clockwork-beetle"), f("clockwork-airship")],
+  chef: [f("bus"), f("house"), f("clockwork-beetle"), f("clockwork-airship")],
+  firefighter: [f("firetruck"), f("helicopter"), f("clockwork-beetle"), f("clockwork-airship")],
+  detective: [car(), f("lighthouse"), f("clockwork-beetle"), f("clockwork-airship")],
+  pilot: [f("plane"), f("helicopter"), f("observatory"), f("orbital-greenhouse")],
+  inventor: [f("balloon"), f("windmill"), f("clockwork-beetle"), f("clockwork-airship")],
+  archaeologist: [f("wagon"), f("tower"), f("clockwork-beetle"), f("clockwork-airship")],
+  sailor: [f("ship"), f("lighthouse"), f("reef-gate"), f("orbital-greenhouse")],
+  explorer: [f("balloon"), f("treehouse"), f("lantern-moth"), f("orbital-greenhouse")],
+  elf: [f("wagon"), f("treehouse"), f("lantern-moth"), f("orbital-greenhouse")],
+  dwarf: [f("train"), f("anvil"), f("clockwork-beetle"), f("clockwork-airship")],
+  vampire: [f("broom"), f("castle"), f("sky-citadel"), f("aurora-drake")],
+  mummy: [f("carpet"), f("tower"), f("sky-citadel"), f("aurora-drake")],
+  "robot-dino": [f("rocket"), f("train"), f("clockwork-beetle"), f("clockwork-airship")],
+  phoenix: [f("plane"), f("rocket"), f("sky-citadel"), f("aurora-drake")],
+  cosmic: [f("ufo"), f("rocket"), f("observatory"), f("orbital-greenhouse")],
+  piratka: [f("ship"), f("lighthouse"), f("reef-gate"), f("orbital-greenhouse")],
+  kosmonautka: [f("rocket"), f("ufo"), f("observatory"), f("orbital-greenhouse")],
+  dragon: [f("castle"), f("train"), f("sky-citadel"), f("aurora-drake")],
+  princ: [f("castle"), f("carriage"), f("sky-citadel"), f("aurora-drake")],
+  "royal-guard": [f("castle"), f("train"), f("clockwork-beetle"), f("clockwork-airship")],
+  panda: [f("house"), f("bus", { ears: true }), f("ferris"), f("frost-mammoth"), f("aurora-drake")],
+  ghost: [f("house", { haunted: true }), f("ship", { haunted: true }), f("ferris"), f("sky-citadel"), f("aurora-drake")],
+  winter: [f("igloo"), f("sled"), f("train"), f("frost-mammoth"), f("aurora-drake")],
+  "forest-spirit": [f("treehouse"), f("wagon"), f("windmill"), f("lantern-moth"), f("orbital-greenhouse")],
+  veverka: [f("treehouse"), f("motorbike", { tail: true }), f("ferris"), f("lantern-moth"), f("orbital-greenhouse")],
+  skritek: [f("mushroom"), f("wagon"), f("windmill"), f("lantern-moth"), f("orbital-greenhouse")],
+  "amber-druid": [f("mushroom"), f("carpet"), f("fountain"), f("lantern-moth"), f("orbital-greenhouse")],
+  pumpkin: [f("carriage"), f("house"), f("sky-citadel"), f("aurora-drake")],
+  blacksmith: [f("anvil"), f("train"), f("clockwork-beetle"), f("clockwork-airship")],
 };
 
 export function getAvatarForms(id: string | null | undefined): AvatarForm[] | null {
@@ -185,6 +185,7 @@ export const FORM_YAW: Record<FormKind, number> = {
   motorbike: -0.55, bus: -0.55, sled: -0.55, wagon: -0.55, firetruck: -0.55,
   observatory: .32, "reef-gate": .32, "sky-citadel": .48, "clockwork-beetle": -.58,
   "frost-mammoth": -.65, "lantern-moth": -.66,
+  "aurora-drake": -.58, "orbital-greenhouse": .36, "clockwork-airship": -.62,
 };
 
 export const FORM_MOTION: Record<FormKind, FormMotion> = {
@@ -195,6 +196,7 @@ export const FORM_MOTION: Record<FormKind, FormMotion> = {
   wagon: "drive", firetruck: "drive",
   observatory: "still", "reef-gate": "still", "sky-citadel": "hover", "clockwork-beetle": "drive",
   "frost-mammoth": "drive", "lantern-moth": "hover",
+  "aurora-drake": "hover", "orbital-greenhouse": "hover", "clockwork-airship": "hover",
 };
 
 // Higher density within the existing profile camera. Wide forms use a finer
@@ -202,10 +204,12 @@ export const FORM_MOTION: Record<FormKind, FormMotion> = {
 export const FORM_RESOLUTION: Partial<Record<FormKind, number>> = {
   observatory: 2.2, "reef-gate": 2.16, "sky-citadel": 2.33, "clockwork-beetle": 2.5,
   "frost-mammoth": 2.5, "lantern-moth": 3.15,
+  "aurora-drake": 3.2, "orbital-greenhouse": 2.65, "clockwork-airship": 2.9,
 };
 
 export const FORM_LIFT: Partial<Record<FormKind, number>> = {
   observatory: .055, "reef-gate": .05, "clockwork-beetle": .05, "lantern-moth": .16,
+  "aurora-drake": .12, "orbital-greenhouse": .08, "clockwork-airship": .13,
 };
 
 const TIRE = "#1d1830", RIM = "#cfc8e4", GLASS = "#7fb8ff", DOME = "#a8dcff", LAMP = "#ffd24d", RED = "#ff5a5a";
@@ -239,26 +243,36 @@ const cellKey = (x: number, y: number, z: number): number | string =>
 const JITTER: Partial<Record<Mat, number>> = { paint: .035, glass: .03, clear: .02, metal: .05, tire: .04, water: .06 };
 
 /** Odstín pro jednu jemnou kostičku podle materiálu: spáry prken a cihel, listí, běhoun, odlesky. */
-function pattern(m: Mat | undefined, X: number, Y: number, Z: number, flat: boolean, cx: number, cy: number, cz: number): number {
+function pattern(m: Mat | undefined, X: number, Y: number, Z: number, flat: boolean): number {
   switch (m) {
-    case "wood":
-      if (flat ? (X & 3) === 0 : (Y & 3) === 0) return .82;
-      return hash3(cx, cy * 3, cz) > .7 ? .92 : 1.03;
+    case "wood": {
+      const row = flat ? X : Y;
+      const along = flat ? Z : X + Z;
+      if (mod(row, 5) === 0) return .79;
+      if (mod(along + Math.floor(row / 5) * 3, 10) === 0) return .88;
+      return .97 + hash3(Math.floor(along / 4), row, Math.floor(Z / 2)) * .14;
+    }
     case "stone": {
       const row = Math.floor(Y / 3);
       if (mod(Y, 3) === 0) return .8;
       const run = X + Z + row * 3;
       if (mod(run, 6) === 0) return .84;
-      return .9 + hash3(row, Math.floor(run / 6), 7) * .17;
+      const block = hash3(row, Math.floor(run / 6), 7);
+      const edge = mod(Y, 3) === 2 ? .045 : 0;
+      return .88 + block * .19 + edge;
     }
-    case "leaf": return .82 + hash3(Math.floor(X / 3), Math.floor(Y / 3), Math.floor(Z / 3)) * .32;
+    case "leaf": {
+      const cluster = hash3(Math.floor(X / 3), Math.floor(Y / 3), Math.floor(Z / 3));
+      return .84 + cluster * .27 + (flat && hash3(X, Y, Z) > .86 ? .11 : 0);
+    }
     case "snow": return hash3(X, Y, Z) > .93 ? 1.14 : 1.02;
     case "tire": return (X + Y) & 1 ? .76 : 1;
     case "metal":
       // Kartáčovaný kov s nýty na plochách: světlý bod na křížení spár, spára o odstín tmavší.
       if (flat && mod(X, 4) === 1 && mod(Z, 4) === 1) return 1.22;
       if (!flat && mod(Y, 4) === 0 && mod(X + Z, 4) === 2) return 1.2;
-      return Y & 1 ? .93 : 1.05;
+      if (mod(flat ? Z : Y, 6) === 0) return .85;
+      return mod(flat ? Z : Y, 2) ? .95 : 1.07;
     case "glass": {
       const d = mod(X + Y + Z, 7);
       return d === 0 ? 1.45 : d === 1 ? 1.2 : .9;
@@ -269,7 +283,10 @@ function pattern(m: Mat | undefined, X: number, Y: number, Z: number, flat: bool
       if (flat) return h > .9 ? 1.32 : .92 + h * .18;
       return .8 + h * .16;
     }
-    case "paint": return flat ? 1.04 : 1;
+    case "paint": {
+      const grain = hash3(Math.floor(X / 3), Math.floor(Y / 2), Math.floor(Z / 3));
+      return (flat ? 1.04 : 1) * (.97 + grain * .065);
+    }
     default: return 1;
   }
 }
@@ -476,7 +493,7 @@ export class Grid {
               break;
             }
           }
-          t *= pattern(v.m, X, Y, Z, oy, x, y, z);
+          t *= pattern(v.m, X, Y, Z, oy);
         }
         out.set(key(X, Y, Z), { ...v, x: x + sx * .25, y: y + sy * .25, z: z + sz * .25, t });
       }
