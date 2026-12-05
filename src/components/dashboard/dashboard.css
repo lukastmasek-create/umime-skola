@@ -1,58 +1,6 @@
-/* Pozadí na body spojuje přehled s patičkou. Barva na html drží vrstvy v rozměrech body. */
-html:has(> body > main.world > .dash) { background-color: #080b19; }
-body:has(> main.world > .dash) {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse 66rem 41rem at 89% 10rem, #502e8288, transparent),
-    radial-gradient(ellipse 42rem 36rem at 4% 37rem, #10467299, transparent),
-    radial-gradient(ellipse 74rem 43rem at 14% calc(100% - 15rem), #472b7499, transparent),
-    #080b19;
-}
-body:has(> main.world > .dash)::before,
-body:has(> main.world > .dash)::after {
-  content: "";
-  z-index: -1;
-  pointer-events: none;
-  image-rendering: pixelated;
-}
-body:has(> main.world > .dash)::before {
-  position: absolute;
-  inset: auto 0 0;
-  height: clamp(32rem, 67vw, 64rem);
-  opacity: .7;
-  background: url("/game-sprites/space/pozadi_mlhovina.webp") right bottom / cover no-repeat;
-  mask-image: linear-gradient(transparent, #000 55%);
-}
-body:has(> main.world > .dash)::after {
-  position: fixed;
-  inset: -4px 0;
-  opacity: .18;
-  background:
-    url("/game-sprites/space/pozadi_hvezdy_2.webp") 0 0 / 400px 262.5px,
-    url("/game-sprites/space/pozadi_hvezdy_3.webp") 64px 93px / 480px 315px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) body:has(> main.world > .dash)::after {
-    animation: dash-sky-twinkle 14s ease-in-out infinite alternate;
-  }
-}
-@keyframes dash-sky-twinkle {
-  to { opacity: .3; transform: translateY(4px); }
-}
-@media print, (forced-colors: active) {
-  body:has(> main.world > .dash)::before,
-  body:has(> main.world > .dash)::after,
-  .dash-space-sky { display: none; }
-}
-body:has(> main.world > .dash) > footer.site-footer.chrome-px {
-  background: transparent !important;
-}
+main.world:has(> .dash) { background-color: #050819; }
 main.world:has(> .dash)::before,
-main.world:has(> .dash)::after,
-body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky, .sf-scene, .sf-ground) {
-  display: none;
-}
+main.world:has(> .dash)::after { display: none; }
 
 .dash {
   --d-panel: #102940;
@@ -81,6 +29,20 @@ body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky,
   color: var(--d-text);
   font-family: var(--font-body), system-ui, sans-serif;
 }
+.dash::before {
+  content: "";
+  position: fixed;
+  inset: var(--dash-top, 72px) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/home/overview/space-background-v1.webp") center top / cover no-repeat;
+}
+@media (orientation: portrait) {
+  .dash::before { background-position: 84% center; }
+}
+@media print, (forced-colors: active) {
+  .dash::before { display: none; }
+}
 
 .dash [data-tone="gold"], .dash-card[data-tone="courses"], .dash-card[data-tone="boards"] { --tone: var(--d-gold); }
 .dash [data-tone="coral"], .dash-card[data-tone="inventory"] { --tone: var(--d-coral); }
@@ -96,7 +58,6 @@ body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky,
 
 /* ------------------------------------------------------------ sidebar */
 .dash-side-nav {
-  --dash-nav-art: url("/home/overview/planet-sidebar-pixel.webp");
   position: relative;
   z-index: 5;
   background: linear-gradient(180deg, #111a3b 0, #0e1634 120px, #0b1330 100%);
@@ -129,14 +90,6 @@ body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky,
 }
 .dash-customize { margin-top: 12px; justify-content: center; font-size: 1rem; }
 
-@media (max-width: 1023px) {
-  .dash-nav[data-open] {
-    background:
-      linear-gradient(180deg, #0e1634 0%, #0e16344d 100%),
-      var(--dash-nav-art) center bottom / cover no-repeat;
-  }
-}
-
 @media (min-width: 1024px) {
   .dash {
     --dash-sidebar-width: clamp(256px, 20vw, 288px);
@@ -146,11 +99,11 @@ body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky,
   }
   .dash:has(> .dash-side-nav[data-collapsed]) { grid-template-columns: 22px minmax(0, 1fr); }
   .dash-side-nav {
-    --dash-rail: #15132b;
+    --dash-rail: #11152b;
     position: sticky; top: var(--dash-top, 72px); align-self: start;
     height: calc(100vh - var(--dash-top, 72px));
     border-bottom: 0;
-    background: var(--dash-rail);
+    background: color-mix(in srgb, var(--dash-rail) 72%, transparent);
     box-shadow: 2px 0 var(--d-line-soft), 5px 0 #050a1a66;
   }
   .dash-sidebar-toggle {
@@ -198,10 +151,6 @@ body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky,
     scrollbar-width: thin;
     animation: none;
     padding: 18px 16px;
-    background:
-      linear-gradient(to left, var(--dash-rail) 16px, transparent 56px),
-      linear-gradient(180deg, #111a3b80 0%, #111a3b26 70%, transparent 100%),
-      var(--dash-nav-art) center bottom / cover no-repeat;
     transition: opacity .2s ease, translate var(--dash-sidebar-ease);
   }
   .dash-side-nav[data-collapsed] .dash-nav {
@@ -230,56 +179,12 @@ body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky,
   .dash-main { padding-inline: clamp(32px, 3.2vw, 56px); }
 }
 
-.dash-space-sky {
-  position: relative;
-  block-size: clamp(4.5rem, 9vw, 7rem);
-  overflow: clip;
-  pointer-events: none;
-  image-rendering: pixelated;
-  background:
-    url("/base/planets/earth.webp") 4% 50% / clamp(5.25rem, 10vw, 8rem) auto no-repeat,
-    url("/base/planets/moon.webp") 29% 15% / clamp(1.75rem, 4vw, 2.75rem) auto no-repeat,
-    url("/base/planets/asteroids.webp") 55% 100% / clamp(2.5rem, 6vw, 4.75rem) auto no-repeat,
-    url("/base/planets/saturn.webp") 100% 50% / clamp(8.75rem, 17vw, 13rem) auto no-repeat;
-}
-.dash-space-sky::before,
-.dash-space-sky::after {
-  content: "";
-  position: absolute;
-  top: 27%;
-  left: 36%;
-  width: clamp(2.75rem, 7vw, 5.5rem);
-  height: 10px;
-  rotate: -22deg;
-  opacity: .7;
-  background: linear-gradient(90deg, transparent, var(--d-sky) 82%, var(--d-cream) 82%);
-  clip-path: polygon(0 40%, 38% 40%, 38% 30%, 64% 30%, 64% 20%, 82% 20%, 82% 0, 100% 0,
-    100% 100%, 82% 100%, 82% 80%, 64% 80%, 64% 70%, 38% 70%, 38% 60%, 0 60%);
-}
-.dash-space-sky::after {
-  top: 53%;
-  left: 57%;
-  width: clamp(1.75rem, 4vw, 3.5rem);
-  height: 7px;
-  background: linear-gradient(90deg, transparent, var(--d-violet) 82%, var(--d-cream) 82%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .dash-space-sky::before { animation: dash-comet-glide 9s ease-in-out -2s infinite; }
-  :root:not([data-motion="off"]) .dash-space-sky::after { animation: dash-comet-glide 13s ease-in-out -7s infinite; }
-}
-@keyframes dash-comet-glide {
-  0%, 100% { opacity: 0; translate: -.65rem .3rem; }
-  24%, 58% { opacity: .85; }
-  82% { opacity: 0; translate: 1.25rem -.5rem; }
-}
-
 .dash-hero {
   position: relative; isolation: isolate; overflow: hidden; min-height: 236px;
   display: flex; align-items: center;
-  border: 2px solid var(--d-line); border-radius: 16px; background: #0a1230;
+  border: 2px solid var(--d-line); border-radius: 16px; background: #0a1230cc;
   box-shadow: inset 0 1px #ffffff14, 0 5px 0 #050e20;
 }
-.dash-hero .dash-hero-scene { position: absolute; inset: 0; z-index: -1; }
 .dash-hero-copy { position: relative; display: flex; flex-direction: column; gap: 12px; padding: clamp(18px, 3vw, 32px); max-width: min(620px, 100%); }
 .dash-hero-title {
   overflow-wrap: anywhere;
@@ -556,8 +461,8 @@ body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky,
 /* ------------------------------------------------------------ small screens */
 @media (max-width: 639px) {
   .dash-main { padding-top: 14px; gap: 14px; }
-  .dash-hero { min-height: 0; align-items: flex-end; }
-  .dash-hero-copy { padding: 136px 14px 16px; gap: 8px; }
+  .dash-hero { min-height: 0; }
+  .dash-hero-copy { padding: 18px 14px 16px; gap: 8px; }
   .dash-chips li { min-height: 32px; padding: 4px 9px 4px 6px; font-size: 1rem; }
   .dash-card-body { padding: var(--d-space); }
   .dash-card--small .dash-card-title { font-size: 1.05rem; }

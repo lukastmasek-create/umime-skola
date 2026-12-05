@@ -74,7 +74,7 @@ The site's existing category and shop cards keep their established stationery tr
 
 On the homepage only, `home-world/backdrop.css` integrates that same footer content into the final lake scene of the continuous journey. The locale layout's `.site-stage` wraps both `main.world` and the footer; the homepage mural resolves against this shared stage. The homepage hides the separate campfire art and colored top rule, and uses a dark translucent footer surface to retain readable links without introducing a hard landscape boundary. Preserve fullscreen town selectors for the nested footer.
 
-On `/prehled`, the dashboard's starfield continues behind the footer link panel, with the original colored border across the top of the footer.
+On `/prehled`, the shared footer uses its own navy surface, colored top rule, and seasonal artwork. The space illustration sits behind the dashboard content.
 
 On `/profil`, the seasonal artwork sits behind the standard footer and adds no height below the links.
 
@@ -110,11 +110,11 @@ Before changing design, inspect the current components and cascade; globals.css 
 
 `src/components/dashboard/` owns the signed-in overview, scoped under `.dash` in `dashboard.css`. It sits under the real site header (no second logo or header); the sidebar continues the header's navy bands and sticks below it using `--dash-top`, measured from `.site-header`. Below 1024px the sidebar becomes a collapsible menu button with `aria-expanded`.
 
-The desktop sidebar spans 256–288px when open. A chevron halfway down its outer edge sits in a rounded navy tab that joins the sidebar and stays reachable when it closes to a narrow strip. The main dashboard widens as the sidebar closes, and the width, link fade and chevron rotation follow both motion settings. The voxel landscape in `public/home/overview/night-village/sidebar.webp` sits behind solid navy links. On phones the artwork appears inside the expanded menu.
+The desktop sidebar spans 256–288px when open. A chevron halfway down its outer edge sits in a rounded navy tab that joins the sidebar and stays reachable when it closes to a narrow strip. The main dashboard widens as the sidebar closes, and the width, link fade and chevron rotation follow both motion settings. Solid navy links sit over a tinted sidebar on desktop and a solid menu on phones.
 
 - Scope: Přehled, Kurzy, Hry, Žebříčky, Mazlíčci, Inventář, Úspěchy, Přátelé, Obchod. Laboratoř, 3D encyklopedie, Mapa světa and Simulace are intentionally absent from the dashboard only.
-- The dashboard and footer share a dark backdrop on `body`. The space game's voxel planets fade in behind the footer and square stars drift and shimmer slowly on a viewport-sized layer. A compact sky strip above the welcome panel shows Earth, Saturn, the Moon, asteroids and two slowly gliding pixel comets. Both motion preferences keep the stars and comets still.
-- `DashHeroScene` draws the welcome artwork in one SVG with static gradient fog, broad aurora strips and CSS-driven accents. Voxy carries books across the welcome scene while a cat crosses the path. The scene pauses offscreen and follows both system and site motion settings. `DashSprites` supplies the small stickers, and the lantern-lit voxel village in `public/home/overview/night-village/` ties together the destination cards, pet panel and recommendations.
+- A static 3840 × 2160 pixel-art scene (`public/home/overview/space-background-v1.webp`) fills the viewport below the header. The planets, nebulae and comets frame a quiet midnight-blue center. The portrait crop favors the sunlit planet on the right, and the welcome panel uses a translucent navy fill to keep its copy readable.
+- `DashSprites` supplies the small stickers, and the lantern-lit voxel village in `public/home/overview/night-village/` ties together the destination cards, pet panel and recommendations.
 - Cards: Kurzy and Hry share the full width of the first row or stack at narrow widths, for guests and signed-in users alike. Their quick links are siblings of the card link. Six smaller destination cards fill 2/3/6 columns depending on container width so no grid cell stays empty.
 - Theme: the dashboard uses a fixed dark navy palette in both light and dark themes and honours font-size and motion settings.
 - Data: only real values from `/api/profil?summary=1`, `/api/denni-vyzvy` and `/api/prehled`. Missing data shows nothing or an honest empty state, never placeholder numbers.

@@ -14,7 +14,6 @@ import type { QuestId, WeeklyId } from "@/lib/gamify";
 import type { Snapshot } from "@/components/DailyChallenges";
 import { DashSidebar, NAV_ICONS, type DashNavKey } from "./DashSidebar";
 import { DashSprite, type DashSpriteKind } from "./DashSprites";
-import { DashHeroScene } from "./DashHeroScene";
 import "./dashboard.css";
 
 type SubLink = { key: string; href: string; label: string };
@@ -138,7 +137,6 @@ export function DashboardView({
       <ReturnNudgeSlot />
       <DashSidebar t={t} hrefs={hrefs} settingsHref={`${p}/nastaveni`} settingsLabel={settingsLabel} />
       <div className="dash-main">
-        <div className="dash-space-sky" aria-hidden="true" />
         <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
 
         <div className={`dash-layout${guest ? " dash-layout--guest" : ""}`}>
@@ -222,7 +220,6 @@ function Hero({
   const name = fullName?.trim().split(/\s+/)[0];
   return (
     <section className="dash-hero" aria-label={t.title}>
-      <DashHeroScene />
       <div className="dash-hero-copy">
         <h1 className="dash-hero-title">
           {!ready ? (

@@ -1,15 +1,18 @@
 import { test, expect } from "@playwright/test";
 
+const spaceArtworkPath = "/home/overview/space-background-v1.webp";
+
 for (const width of [320, 390, 1024, 1440]) {
   test(`overview cards and settings fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
     await page.goto("/cs/prehled");
     await page.getByRole("button", { name: "Odmítnout", exact: true }).click();
-    const landscape = page.locator(".dash-landscape img");
-    const landscapeFile = width < 640 ? "landscape-mobile.webp" : "landscape.webp";
-    await expect.poll(() => landscape.evaluate(img => img.naturalWidth)).toBe(width < 640 ? 480 : 960);
-    expect(await landscape.evaluate(img => img.currentSrc)).toContain(landscapeFile);
+    const backdrop = await page.locator(".dash").evaluate(el => {
+      const style = getComputedStyle(el, "::before");
+      return { image: style.backgroundImage, size: style.backgroundSize, horizontal: style.backgroundPositionX };
+    });
+    expect(backdrop).toEqual({ image: expect.stringContaining(spaceArtworkPath), size: "cover", horizontal: width < 900 ? "84%" : "50%" });
     await expect(page.locator(".dash-card")).toHaveCount(8);
     await expect(page.locator(".dash-card").first()).toHaveCSS("border-top-left-radius", "16px");
     await expect(page.locator(".dash-card-art").first()).toHaveCSS("border-top-left-radius", "13px");
@@ -57,20 +60,20 @@ for (const width of [320, 390, 1024, 1440]) {
   });
 }
 
-test("overview artwork loads and ambient animation respects motion settings", async ({ page }) => {
+test("overview artwork loads and the shared footer is visible", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.setFixedTime(new Date("2026-07-01T12:00:00Z"));
   await page.route("**/api/profil?summary=1", route => route.fulfill({ json: { loggedIn: false } }));
   await page.goto("/cs/prehled");
   await page.getByRole("button", { name: "Odmítnout", exact: true }).click();
 
-  const scene = page.locator(".dash-hero-scene");
-  const voxy = scene.locator(".dash-hero-voxy");
-  const cat = scene.locator(".dash-hero-cat");
-  const skyAnimation = () => page.locator("body").evaluate(el => getComputedStyle(el, "::after").animationName);
-  await expect.poll(skyAnimation).toBe("dash-sky-twinkle");
-  await expect(voxy).toHaveCSS("animation-name", "dash-hero-voxy-walk");
-  await expect(cat).toHaveCSS("animation-name", "dash-hero-cat-walk");
+  const dimensions = await page.evaluate(async path => {
+    const image = new Image();
+    image.src = path;
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  }, spaceArtworkPath);
+  expect(dimensions).toEqual([3840, 2160]);
 
   const cards = page.locator(".dash-card-art img");
   await expect(cards).toHaveCount(8);
@@ -81,20 +84,13 @@ test("overview artwork loads and ambient animation respects motion settings", as
     sources.add(await art.getAttribute("src"));
   }
   expect(sources.size).toBe(8);
-  await expect(voxy).toHaveCSS("animation-play-state", "paused");
 
-  await scene.scrollIntoViewIfNeeded();
-  await expect(voxy).toHaveCSS("animation-play-state", "running");
-  await page.locator(".dash-menu-btn").click();
-  await expect(page.locator(".dash-nav-art")).toHaveCount(0);
+  const footer = page.locator("footer.site-footer");
+  await expect(footer.locator(".sf-scene")).toBeVisible();
+  await expect(footer.locator(".sf-ground")).toBeVisible();
+  await expect(footer.getByRole("navigation")).toBeVisible();
+  expect(await footer.evaluate(el => getComputedStyle(el, "::before").backgroundImage)).toContain("linear-gradient");
 
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(voxy).toHaveCSS("animation-name", "none");
-  await expect(cat).toHaveCSS("animation-name", "none");
-  await expect.poll(skyAnimation).toBe("none");
-
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.evaluate(() => { document.documentElement.dataset.motion = "off"; });
-  await expect(voxy).toHaveCSS("animation-name", "none");
-  await expect.poll(skyAnimation).toBe("none");
+  await page.emulateMedia({ forcedColors: "active" });
+  expect(await page.locator(".dash").evaluate(el => getComputedStyle(el, "::before").display)).toBe("none");
 });
