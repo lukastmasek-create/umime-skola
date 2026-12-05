@@ -13,7 +13,7 @@ for (const [locale, width, reducedMotion] of [["cs", 320, "no-preference"], ["de
     await page.keyboard.press("Tab");
     await expect(skip).toBeFocused();
     await expect(skip).toHaveCSS("clip-path", "none");
-    await expect(skip).toHaveCSS("transition-duration", "0s");
+    await expect(skip).toHaveCSS("transition-property", "none");
     const rect = await skip.boundingBox();
     expect(rect).not.toBeNull();
     expect(rect.x).toBeGreaterThan(0);
