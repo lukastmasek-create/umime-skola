@@ -273,7 +273,8 @@ export default async function CategoryPage({
                     <Link
                       prefetch={false}
                       href={filterHref(subject.slug, selectedGrade)}
-                      className="catalog-more btn-bouncy mt-5 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-[var(--brand-fill)] px-5 py-2 text-sm font-semibold text-white"
+                      className="catalog-more course-action btn-bouncy mt-5"
+                      data-primary
                     >
                       <span className="min-w-0 [overflow-wrap:anywhere]">
                         {ALL_SUBJECT_COURSES[locale].replace("{subject}", subjectText.labels[subject.value])} ({total})

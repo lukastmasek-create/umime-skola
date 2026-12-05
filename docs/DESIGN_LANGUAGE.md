@@ -242,7 +242,7 @@ The shared game frame uses the homepage and dashboard's solid navy and cream pal
 
 Course and custom-set games group the goal and controls before Start. Arcade controls are also visible from pause. Arcade targets and runner gates use letter markers that match the full, wrapping answers beside the playfield. Race gates use their lane letter alone when the text cannot fit at a readable size. Escape room controls sit above the scene. The daily quiz, live rooms and persistent games highlight their setup and contextual instructions where the player needs them. Use the selected heading font for titles and Onest for prompts, instructions and controls. Keep the fullscreen toolbar in flow and let translated copy wrap.
 
-Game endings group the result header, labelled score tiles and replay or return actions in a centered navy layout. On arcade results, the reward tile sits alongside the actions when there is room. It shows earned XP and recognizes perfect rounds. Difficulty uses native radio choices and the upgrade cards show the course point balance, price and three upgrade ranks. Keep the existing stars, records, rewards and scoreboards. Put lengthy answer reviews in expandable panels. Live answer tiles retain their colors and shapes with readable text in every state.
+Game endings group the result header, labelled score tiles and replay or return actions in a centered navy layout. Arcade results put the difficulty radio choices and the replay, practice and return actions in the same panel. The reward tile sits alongside when there is room and shows earned XP and perfect rounds. Upgrade cards use the homepage's navy fills, raised accent buttons, illustrated icons and a three-segment rank meter. Keep existing stars, records, rewards and scoreboards. Use full-width native disclosure rows for answer reviews. Live answer tiles retain their colors and shapes with readable text in every state.
 
 ### Subject backdrops (2026-12-02)
 
@@ -275,6 +275,8 @@ Game routes (course and custom-set games, live play, daily quiz, escape rooms, p
 Each of the 15 subjects differs in palette, pattern, glyph set, motion (`rise`, `fall`, `drift`, `twinkle`), badge shape (`--sw-badge`, used on level numbers, game emoji and the hero icon) and one extra scene element (math scan line, dejepis sun, zemepis globe, prirodopis hills, fyzika orbits, chemie liquid, hudebka equalizer). Add a new subject by adding its slug to `SUBJECT_WORLDS` and a `.sw-page[data-world]` token block.
 
 Layout follows the lobby: stepped two-layer frames (outer gradient edge, navy inner fill, hard drop-shadow on the wrapper so the clip-path does not cut it), Pixelify headings, Onest at 1rem minimum, difficulty stages with a 5-pip meter, hover lift with sheen, staggered `.sw-up` entrances. Game cards are accent-coded by kind (action = `--sw-a`, classic = `--sw-b`). Focus shows as an outline on the wrapper `li`. All motion sits under `prefers-reduced-motion: no-preference` and `:root:not([data-motion="off"])`; static glyphs remain visible otherwise. The custom-set picker (`hrat-spolecne/sady/<id>/`) has no subject and was not changed.
+
+Course navigation, level links, catalog actions and test controls share the homepage's raised buttons. Sample questions and solutions use the same disclosure styling as game reviews, with native keyboard behavior. Course test panels use navy and cream, letter badges on answer choices and visible focus rings.
 
 ### Kid-friendly answer feedback (2026-12-05)
 

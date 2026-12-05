@@ -59,6 +59,7 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 }
 
 .game-page,
+.course-test,
 .game-result:not(.game-page *) {
   color-scheme: dark;
   --game-ink: #071226;
@@ -333,7 +334,7 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
 }
 
 .game-result-next { display: flex; flex-wrap: wrap; gap: .7rem; }
-.game-result-next > .game-result-actions { flex: 2 1 24rem; min-inline-size: 0; }
+.game-result-next > .arcade-round-controls { flex: 2 1 25rem; min-inline-size: 0; }
 .game-result-next > .completion-journey {
   flex: 1 1 15rem;
   min-inline-size: 0;
@@ -345,33 +346,99 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   :is(.game-page, .game-result) .game-result-actions > :is(a, button) { flex: 1 1 auto; }
 }
 
-:is(.game-page, .game-result) .game-result-review {
-  padding: .25rem 1rem;
-  border: 1px solid var(--border-soft);
-  border-radius: 8px;
-  corner-shape: notch;
-  background: var(--surface);
-}
-
-:is(.game-page, .game-result) .game-result-review[open] { padding-block-end: .85rem; }
-
-:is(.game-page, .game-result) .game-result-review > summary {
+.course-action {
+  --action-accent: var(--k, var(--sw-a, var(--game-gold, #ffc933)));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
   min-block-size: 44px;
-  padding-block: .4rem;
-  color: var(--game-sky);
-  cursor: pointer;
-  font-weight: 750;
+  max-inline-size: 100%;
+  padding: .45rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--action-accent) 48%, var(--sw-mid, var(--surface)));
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--sw-mid, var(--surface));
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px #00000030, 0 3px var(--sw-ink, var(--game-ink, #071226));
+  color: var(--sw-cream, var(--foreground));
+  font: 800 var(--type-ui)/1.3 var(--font-copy);
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 
-:is(.game-page, .game-result) .game-result-review > summary:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: .15em;
+.course-action[data-primary] {
+  background: var(--action-accent);
+  border-color: var(--action-accent);
+  color: #071226;
 }
 
-:is(.game-page, .game-result) .game-result-review > summary:focus-visible {
-  outline: 3px solid var(--game-gold);
-  outline-offset: 0;
+.course-action:not(:disabled):is(:hover, :focus-visible) { border-color: var(--action-accent); filter: brightness(1.09); }
+.course-action:focus-visible { outline: 3px solid var(--action-accent); outline-offset: 3px; }
+.course-action:disabled {
+  background: var(--sw-mid, var(--surface));
+  border-color: var(--border-soft);
+  box-shadow: none;
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+:is(.course-disclosure, .game-result-review) {
+  --disclosure-accent: var(--sw-a, var(--game-sky, #8fd0ff));
+  padding-inline: .85rem;
+  border: 1px solid color-mix(in srgb, var(--disclosure-accent) 44%, var(--sw-mid, var(--surface)));
+  border-inline-start: 4px solid var(--disclosure-accent);
+  border-radius: 8px;
+  corner-shape: notch;
+  background: var(--sw-mid, var(--surface));
+  box-shadow: inset 0 2px #ffffff12, 0 4px var(--sw-ink, var(--game-ink, #071226));
+}
+
+:is(.course-disclosure, .game-result-review)[open] { padding-block-end: .85rem; }
+
+:is(.course-disclosure, .game-result-review) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  min-block-size: 48px;
+  margin-inline: -.85rem;
+  padding: .5rem .85rem;
+  color: var(--sw-cream, var(--foreground));
+  list-style: none;
+  cursor: pointer;
+  font: 800 var(--type-ui)/1.35 var(--font-copy);
+  overflow-wrap: anywhere;
+}
+
+:is(.course-disclosure, .game-result-review) > summary::-webkit-details-marker { display: none; }
+:is(.course-disclosure, .game-result-review) > summary::after {
+  content: "";
+  flex: none;
+  inline-size: .52rem;
+  block-size: .52rem;
+  margin-inline-end: .25rem;
+  border-block-start: 2px solid var(--disclosure-accent);
+  border-inline-end: 2px solid var(--disclosure-accent);
+  transform: rotate(45deg);
+}
+:is(.course-disclosure, .game-result-review)[open] > summary {
+  border-block-end: 1px solid color-mix(in srgb, var(--disclosure-accent) 25%, transparent);
+  margin-block-end: .65rem;
+}
+:is(.course-disclosure, .game-result-review)[open] > summary::after { rotate: 90deg; }
+:is(.course-disclosure, .game-result-review) > summary:is(:hover, :focus-visible) { color: var(--disclosure-accent); }
+:is(.course-disclosure, .game-result-review) > summary:focus-visible { outline: 3px solid var(--disclosure-accent); outline-offset: -3px; }
+
+.game-result-review-entry {
+  display: grid;
+  gap: .3rem;
+  padding: .7rem .8rem;
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--surface-muted);
+  overflow-wrap: anywhere;
 }
 
 .game-page .fs-tip {

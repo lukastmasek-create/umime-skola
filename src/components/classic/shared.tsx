@@ -227,7 +227,7 @@ export function FinishCard({
           <p className="mt-3 text-sm text-[var(--muted)]">{t.reviewHint}</p>
           <ul className="mt-3 flex flex-col gap-2">
             {misses.slice(0, 6).map(({ q }) => (
-              <li key={q.id} className="rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3 text-sm">
+              <li key={q.id} className="game-result-review-entry">
                 <p className="font-bold">{q.prompt}</p>
                 <p className="mt-1">
                   <span className="font-semibold text-[var(--muted)]">{t.end.correct}:</span> <span className="font-bold">{q.options[q.correctIndex]}</span>

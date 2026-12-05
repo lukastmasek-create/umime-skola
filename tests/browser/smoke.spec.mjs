@@ -136,10 +136,12 @@ test("the arcade finish keeps replay, difficulty and purchases usable on a phone
   const result = game.locator(".game-result");
   await expect(result).toBeVisible();
   await expect(result.locator(".completion-journey")).toHaveCount(0);
-  const difficulty = result.getByRole("radio", { name: /Snadná/ });
+  const replay = result.locator(".arcade-round-controls");
+  await expect(replay.getByRole("link", { name: /Zpět na kurz/ })).toBeVisible();
+  const difficulty = replay.getByRole("radio", { name: /Snadná/ });
   await expect(difficulty).toBeChecked();
   await difficulty.press("ArrowRight");
-  await expect(result.getByRole("radio", { name: /Střední/ })).toBeChecked();
+  await expect(replay.getByRole("radio", { name: /Střední/ })).toBeChecked();
 
   const fire = result.locator('[data-upgrade="fire"]');
   await expect(result.getByRole("button", { name: "Koupit · 80" })).toBeDisabled();
@@ -148,9 +150,25 @@ test("the arcade finish keeps replay, difficulty and purchases usable on a phone
   await expect(result.locator(".arcade-upgrade-balance")).toContainText("21");
   expect(await result.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
 
-  await result.getByRole("button", { name: "Hrát znovu" }).click();
+  await replay.getByRole("button", { name: "Hrát znovu" }).click();
   await expect(result).toBeHidden();
   await expect(game).toHaveAttribute("data-phase", "playing");
+  await expect(game.getByText("Životy: ❤️ 4", { exact: true })).toBeVisible();
+});
+
+test("course test choices stay readable and grade the selected answer at phone width", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(`/cs/kurzy/zakladni/${course.slug}/test/3`);
+  const prompt = page.locator(".course-test-question").first();
+  const answer = prompt.getByRole("button", { name: "Smoke correct", exact: true });
+  await answer.click();
+  await expect(answer).toHaveAttribute("aria-pressed", "true");
+  expect(await prompt.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+  await page.getByRole("button", { name: "Vyhodnotit test" }).click();
+  await expect(prompt).toHaveAttribute("data-answer", "correct");
+  await expect(answer).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Nový test (jiné otázky)" })).toBeVisible();
 });
 
 test.describe("touch arcade controls", () => {

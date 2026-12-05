@@ -5,6 +5,7 @@ import { Icon } from "@/components/Icon";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { Hourglass, RotateCcw } from "lucide-react";
 import { ANSWER_LETTERS, GameAnswerList } from "@/components/arena/GameAnswerList";
 import { GameResultStat } from "@/components/arena/GameResultStat";
 import { SpaceEngine, GAME_HEIGHT, GAME_WIDTH, SPACE_FIRE_COOLDOWN, type EngineConfig } from "@/lib/space-engine";
@@ -65,7 +66,6 @@ const COSTS: Record<UpgradeKey, number[]> = {
   life: [80, 160, 320],
   slow: [60, 120, 240],
 };
-const UPGRADE_ICONS: Record<UpgradeKey, string> = { fire: "⚡", life: "❤️", slow: "🐌" };
 const EMPTY_UPGRADES: Upgrades = { fire: 0, life: 0, slow: 0 };
 
 // Ovládací tlačítka na telefonu u retro her: které klávesy hra používá a jak se jmenují.
@@ -143,17 +143,17 @@ function DifficultyPicker({ t, value, onChange }: { t: GameText; value: Difficul
   const group = useId();
   const hint = useId();
   return (
-    <fieldset className="arena-panel arcade-difficulty" aria-describedby={hint}>
+    <fieldset className="arcade-difficulty" aria-describedby={hint}>
       <legend>{t.difficulty}</legend>
       <div className="arcade-difficulty-options">
         {(Object.keys(labels) as Difficulty[]).map((d) => (
           <label key={d} data-difficulty={d}>
-            <input type="radio" name={group} value={d} checked={value === d} onChange={() => onChange(d)} />
+            <input className="sr-only" type="radio" name={group} value={d} checked={value === d} onChange={() => onChange(d)} />
             <span>{labels[d]}</span>
           </label>
         ))}
       </div>
-      <p id={hint} className="mt-2 text-sm text-[var(--muted)]">{t.difficultyHint[value]}</p>
+      <p id={hint} className="arcade-difficulty-hint">{t.difficultyHint[value]}</p>
     </fieldset>
   );
 }
@@ -176,7 +176,7 @@ function UpgradeShop({
   };
   const heading = useId();
   return (
-    <section className="arena-panel arcade-upgrade-shop" aria-labelledby={heading}>
+    <section className="arcade-upgrade-shop" aria-labelledby={heading}>
       <header className="arcade-upgrade-header">
         <h2 id={heading}>{t.upgrades}</h2>
         <p className="arcade-upgrade-balance">
@@ -192,9 +192,12 @@ function UpgradeShop({
           const canBuy = !maxed && coins >= cost;
           return (
             <li key={key} className="arcade-upgrade" data-upgrade={key}>
-              <h3>
-                <span aria-hidden="true">{UPGRADE_ICONS[key]}</span> {names[key]}
-              </h3>
+              <div className="arcade-upgrade-heading">
+                <span className="arcade-upgrade-icon" aria-hidden="true">
+                  {key === "slow" ? <Hourglass size={26} /> : <Icon name={key === "fire" ? "blesk" : "ocean-heart"} size={44} />}
+                </span>
+                <h3>{names[key]}</h3>
+              </div>
               <div className="arcade-upgrade-rank">
                 <span>{t.level} {level}/{MAX_UPGRADE_LEVEL}</span>
                 <span className="arcade-upgrade-pips" aria-hidden="true">
@@ -205,7 +208,8 @@ function UpgradeShop({
                 type="button"
                 onClick={() => onBuy(key)}
                 disabled={!canBuy}
-                className="btn-bouncy arcade-upgrade-buy"
+                className="course-action btn-bouncy arcade-upgrade-buy"
+                data-primary
               >
                 {maxed ? t.maxed : `${t.buy} · ${cost}`}
               </button>
@@ -1115,7 +1119,9 @@ export function SpaceQuizGame({
               </span>
             )}
           </div>
-          <DifficultyPicker t={t} value={difficulty} onChange={setDifficulty} />
+          <div className="arcade-round-controls">
+            <DifficultyPicker t={t} value={difficulty} onChange={setDifficulty} />
+          </div>
           <UpgradeShop t={t} coins={coins} upgrades={upgrades} onBuy={buy} />
           {!hasCourseQuestions && <p className="text-xs text-[var(--faint)]">{t.demoNote}</p>}
         </div>
@@ -1229,37 +1235,40 @@ export function SpaceQuizGame({
             )}
           </dl>
           <div className="game-result-next">
-            <div className="game-result-actions">
-              <button type="button" onClick={() => startRun()} className="arena-btn">
-                {t.again}
-              </button>
-              {mistakes.length > 0 && (
-                <button type="button" onClick={() => startRun(mistakes)} className="arena-btn arena-btn-ghost">
-                  🔁 {t.practiceMistakes} ({mistakes.length})
+            <div className="arcade-round-controls">
+              <DifficultyPicker t={t} value={difficulty} onChange={setDifficulty} />
+              <div className="game-result-actions">
+                <button type="button" onClick={() => startRun()} className="btn-bouncy game-result-primary font-bold">
+                  <RotateCcw size={18} aria-hidden="true" />
+                  {t.again}
                 </button>
-              )}
-              <Link href={backHref} className="btn-bouncy font-semibold">
-                {t.backToCourse}
-              </Link>
+                {mistakes.length > 0 && (
+                  <button type="button" onClick={() => startRun(mistakes)} className="btn-bouncy font-semibold">
+                    🔁 {t.practiceMistakes} ({mistakes.length})
+                  </button>
+                )}
+                <Link href={backHref} className="btn-bouncy font-semibold">
+                  {t.backToCourse}
+                </Link>
+              </div>
             </div>
             <CompletionJourney locale={locale} xp={xpGained} levelComplete={completed && mistakes.length === 0} />
           </div>
           <DailyRecap locale={locale} refreshKey={xpGained} />
           {mistakes.length > 0 && (
-            <details className="game-result-review text-sm">
-              <summary>📚 {t.reviewTitle} ({mistakes.length})</summary>
+            <details className="game-result-review">
+              <summary><span><span aria-hidden="true">📚 </span>{t.reviewTitle} ({mistakes.length})</span></summary>
               <ul className="mt-3 flex flex-col gap-2">
                 {mistakes.map((m) => (
-                  <li key={m.prompt} className="rounded-lg bg-[var(--surface-muted)] p-3">
+                  <li key={m.prompt} className="game-result-review-entry">
                     <p className="font-semibold">{m.prompt}</p>
                     <p className="text-[#ffc933]">✓ {m.options[m.correctIndex]}</p>
-                    <p className="text-xs text-[var(--muted)]">{m.explanation}</p>
+                    <p className="text-sm text-[var(--muted)]">{m.explanation}</p>
                   </li>
                 ))}
               </ul>
             </details>
           )}
-          <DifficultyPicker t={t} value={difficulty} onChange={setDifficulty} />
           <UpgradeShop t={t} coins={coins} upgrades={upgrades} onBuy={buy} />
         </div>
       )}

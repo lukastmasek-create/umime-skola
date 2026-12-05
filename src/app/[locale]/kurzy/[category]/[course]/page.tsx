@@ -119,7 +119,7 @@ export default async function CoursePage({
   const backToCategory = (
     <a
       href={`/${locale}/kurzy/${category.slug}${returnSuffix}${returnSuffix ? `#${COURSE_RESULTS_ANCHOR}` : ""}`}
-      className="sw-back"
+      className="sw-back course-action btn-bouncy"
     >
       <span aria-hidden="true">←</span>
       <span>{dict.course.backToCategory}</span>
@@ -151,7 +151,9 @@ export default async function CoursePage({
             <span className="sw-pips" aria-hidden="true">
               {DIFFICULTIES.map((p) => <i key={p} data-on={p <= n ? "" : undefined} />)}
             </span>
-            <span className="sw-go">{available ? `${kind === "kurz" ? t.openCourse : t.openTest} →` : t.locked}</span>
+            <span className={available ? "sw-go course-action" : "sw-go"} data-primary={available || undefined}>
+              {available ? `${kind === "kurz" ? t.openCourse : t.openTest} →` : t.locked}
+            </span>
           </div>
         );
         return (
@@ -197,21 +199,20 @@ export default async function CoursePage({
         </div>
 
         <nav className="sw-section-nav" aria-label={sectionNavLabel[locale]}>
-          <a href="#kurzy-kurzu"><span>{t.coursesTitle}</span><span aria-hidden="true">↓</span></a>
-          <a href="#testy-kurzu"><span>{t.testsTitle}</span><span aria-hidden="true">↓</span></a>
+          <a className="course-action btn-bouncy" href="#kurzy-kurzu"><span>{t.coursesTitle}</span><span aria-hidden="true">↓</span></a>
+          <a className="course-action btn-bouncy" href="#testy-kurzu"><span>{t.testsTitle}</span><span aria-hidden="true">↓</span></a>
         </nav>
 
         {sample && (
-          <details className="sw-sample sw-up" style={{ "--i": 1 } as CSSProperties}>
+          <details className="sw-sample sw-up course-disclosure" style={{ "--i": 1 } as CSSProperties}>
             <summary>{sampleLabel[locale]}</summary>
             <div className="sw-sample-body">
               <p><strong>{sample.prompt}</strong></p>
               <ol>
                 {sample.options.map((option, index) => <li key={index}>{option}</li>)}
               </ol>
-              <details className="sw-sample-solution mt-4">
+              <details className="sw-sample-solution course-disclosure mt-4">
                 <summary>
-                  <span className="sw-solution-marker" aria-hidden="true">▸</span>
                   <span className="sw-solution-show">{solutionLabel[locale]}</span>
                   <span className="sw-solution-hide">{hideSolutionLabel[locale]}</span>
                 </summary>

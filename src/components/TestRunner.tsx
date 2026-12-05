@@ -2,6 +2,7 @@
 
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
+import { ANSWER_LETTERS } from "@/components/arena/GameAnswerList";
 import type { Locale } from "@/i18n/config";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -156,11 +157,11 @@ export function TestRunner({
 
   if (!ready) {
     return (
-      <div className="flex flex-col gap-5" aria-busy="true">
-        <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <div className="course-test flex flex-col gap-5" aria-busy="true">
+        <h1 className="course-test-panel type-h1">
           {title}
         </h1>
-        <div className="card flex flex-col gap-3 p-5">
+        <div className="course-test-panel flex flex-col gap-3">
           <div className="h-4 w-24 animate-pulse rounded bg-[var(--surface-muted)]" />
           <div className="h-6 w-3/4 animate-pulse rounded bg-[var(--surface-muted)]" />
           <div className="grid gap-2 sm:grid-cols-2">
@@ -174,33 +175,35 @@ export function TestRunner({
 
   if (activeQuestions.length === 0) {
     return (
-      <div className="card p-10 text-center text-[var(--muted)]">
-        {t.empty}
-        <div className="mt-4">
-          <Link href={backHref} className="text-sm font-semibold text-[var(--brand-600)] hover:underline">
-            {t.backToCourse}
-          </Link>
+      <div className="course-test">
+        <div className="course-test-panel text-[var(--muted)]">
+          {t.empty}
+          <div className="mt-4">
+            <Link href={backHref} className="course-action btn-bouncy">
+              {t.backToCourse}
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+    <div className="course-test flex flex-col gap-5">
+      <header className="course-test-panel">
+        <h1 className="type-h1">
           {title}
         </h1>
-        <p className="mt-1 text-xs text-[var(--faint)]">{t.strictNote}</p>
-      </div>
+        <p className="mt-2 text-[var(--muted)]">{t.strictNote}</p>
+      </header>
 
       {submitted && (
-        <div className="card flex flex-col items-center gap-1 p-6 text-center">
+        <div className="course-test-panel" data-answer={percent === 100 ? "correct" : undefined}>
           <p className="text-sm text-[var(--muted)]">{t.result}</p>
-          <p className="text-4xl font-bold text-[var(--brand-600)]" style={{ fontFamily: "var(--font-heading)" }}>
+          <p className="type-h2 tabular-nums text-[var(--game-gold)]">
             {correctCount} / {activeQuestions.length}
           </p>
-          <p className="text-sm">
+          <p className="text-[var(--foreground)]">
             {t.grade}: <span className="font-bold">{gradeIndex + 1}</span> · {t.gradeNames[gradeIndex]} ({percent} %)
           </p>
           <CompletionJourney locale={locale} xp={xpGained} levelComplete={percent === 100} />
@@ -215,24 +218,15 @@ export function TestRunner({
         return (
           <div
             key={q.id}
-            className={`card flex flex-col gap-3 p-5 ${
-              submitted
-                ? ok
-                  ? "border-[var(--accent-green)]"
-                  : "border-[var(--danger)]"
-                : ""
-            }`}
+            className="course-test-panel course-test-question flex flex-col gap-3"
+            data-answer={submitted ? (ok ? "correct" : "wrong") : undefined}
           >
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--brand-600)]">
-                {t.question} {qi + 1}
-              </p>
-            </div>
+            <p className="course-test-question-label">{t.question} {qi + 1}</p>
 
             {typedQuestion ? (
               <p className="flex flex-wrap items-center gap-y-2 text-lg leading-10">
                 {parts.map((part, i) => (
-                  <span key={i} className="inline-flex items-center">
+                  <span key={i} className="inline-flex max-w-full flex-wrap items-center">
                     <span className="whitespace-pre-wrap">{part}</span>
                     {i < parts.length - 1 && (
                       <input
@@ -244,7 +238,7 @@ export function TestRunner({
                         autoComplete="off"
                         spellCheck={false}
                         style={{ width: `${Math.max(3, (q.answers[i]?.length ?? 1) + 2)}ch` }}
-                        className={`mx-1 rounded-lg border-2 bg-[var(--surface)] px-1 py-0.5 text-center font-bold outline-none focus:border-[var(--brand-500)] ${
+                        className={`course-test-gap mx-1 rounded-lg border-2 px-1 py-0.5 text-center font-bold ${
                           submitted
                             ? normalize(typed[q.id]?.[i] ?? "") === normalize(q.answers[i])
                               ? "border-[var(--accent-green)]"
@@ -263,15 +257,14 @@ export function TestRunner({
                   {q.options.map((option, oi) => (
                     <button
                       key={oi}
+                      type="button"
                       disabled={submitted}
+                      aria-pressed={choices[q.id] === oi}
                       onClick={() => setChoices((c) => ({ ...c, [q.id]: oi }))}
-                      className={`rounded-xl border px-4 py-2 text-left text-sm font-medium ${
-                        choices[q.id] === oi
-                          ? "border-[var(--brand-500)] bg-[var(--brand-50)]"
-                          : "border-[var(--border-soft)]"
-                      }`}
+                      className="course-test-option"
                     >
-                      {option}
+                      <span className="course-test-letter" aria-hidden="true">{ANSWER_LETTERS[oi]}</span>
+                      <span>{option}</span>
                     </button>
                   ))}
                 </div>
@@ -280,7 +273,7 @@ export function TestRunner({
 
 
             {submitted && (
-              <div className="rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
+              <div className="course-test-answer">
                 {!ok && (
                   <p className="mb-1">
                     <span className="font-semibold">{t.yourAnswer}:</span>{" "}
@@ -304,24 +297,17 @@ export function TestRunner({
         );
       })}
 
-      <div className="flex flex-wrap items-center gap-4">
-        {!submitted ? (
-          <button
-            onClick={submitTest}
-            className="btn-bouncy rounded-full bg-[var(--brand-fill)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-600)]"
-          >
-            {t.check}
-          </button>
-        ) : (
-          <button
-            onClick={() => window.location.reload()}
-            disabled={savingRotation}
-            className="btn-bouncy rounded-full bg-[var(--brand-fill)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-600)]"
-          >
-            {t.newTest}
-          </button>
-        )}
-        <Link href={backHref} className="text-sm font-semibold text-[var(--brand-600)] hover:underline">
+      <div className="course-test-panel flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={submitted ? () => window.location.reload() : submitTest}
+          disabled={savingRotation}
+          className="course-action btn-bouncy"
+          data-primary
+        >
+          {submitted ? t.newTest : t.check}
+        </button>
+        <Link href={backHref} className="course-action btn-bouncy">
           {t.backToCourse}
         </Link>
       </div>

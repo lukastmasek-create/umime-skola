@@ -68,7 +68,7 @@ export default async function CourseGamesPage({
       <SubjectWorld slug={subject?.slug} />
       <div className="sw-wrap">
         <LastCourseMark category={categorySlug} course={courseSlug} title={courseTitle} kind="kurz" difficulty={difficulty} />
-        <Link href={courseHref} className="sw-back">
+        <Link href={courseHref} className="sw-back course-action btn-bouncy">
           <span aria-hidden>←</span>
           <span>{courseTitle}</span>
         </Link>
@@ -121,7 +121,7 @@ export default async function CourseGamesPage({
                               <GameBestBadge game={game.slug} course={courseSlug} level={difficulty} label={ui.best} />
                             </span>
                           </span>
-                          <span className="sw-arrow" aria-hidden>→</span>
+                          <span className="sw-arrow course-action" data-primary aria-hidden>→</span>
                         </span>
                       </Link>
                     </li>

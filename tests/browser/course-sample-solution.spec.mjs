@@ -42,7 +42,7 @@ for (const [locale, width, sampleName, show, hide, touch] of [
       }
       await expect(solution).toContainText(hide, { useInnerText: true });
       await expect(answer).toBeVisible();
-      await expect(solution.locator("[aria-hidden='true']")).toHaveCSS("rotate", "90deg");
+      expect(await solution.evaluate((el) => getComputedStyle(el, "::after").rotate)).toBe("90deg");
       await solution.press("Enter");
       await expect(solution).toContainText(show, { useInnerText: true });
       await expect(answer).toBeHidden();

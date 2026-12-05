@@ -9,6 +9,7 @@ import { notPlaceholderQuestion } from "@/lib/placeholder-questions";
 import { loadRotation, optionalUserId, rotationKey } from "@/lib/game-progress";
 import { COURSE_TEST_BANK_SIZE, QUESTIONS_PER_TEST, rotationOrder, type SeenRounds } from "@/lib/game-rotation";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import "./course-test.css";
 
 export const revalidate = 0;
 
