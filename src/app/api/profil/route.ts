@@ -12,10 +12,13 @@ import { avatarIconVersions, isIconData, saveAvatarIcon } from "@/lib/avatar-ico
 import { avatarIconUrl } from "@/lib/avatar-icon-url";
 import { normalizeState as normalizePets, levelInfo } from "@/lib/idle/pets";
 import { computeCity, normalizeCity } from "@/lib/idle/city";
+import { normalizeHudPrefs } from "@/lib/hud-prefs";
 import type { Prisma } from "@prisma/client";
 
 // Samostatný záznam odděluje uložení efektu od změn ozdob profilu.
 const AVATAR_TRANSITION_GAME = "profile-avatar-transition";
+// Pořadí a skrytí karet v HUD profilu (jen ID karet, žádné souřadnice).
+const HUD_GAME = "profile-hud";
 
 export async function GET(request: Request) {
   const session = await auth();
@@ -62,7 +65,7 @@ export async function GET(request: Request) {
 
     // Doplňky profilu: pozice v žebříčku, mazlíčci a město. Když něco selže, prostě chybí.
     const now = Date.now();
-    const [ahead, total, petRow, cityRow, transitionRow] = await Promise.all([
+    const [ahead, total, petRow, cityRow, transitionRow, hudRow] = await Promise.all([
       prisma.user.count({ where: { points: { gt: user?.points ?? 0 } } }).catch(() => null),
       prisma.user.count().catch(() => null),
       prisma.idleState.findUnique({ where: { userId_game: { userId, game: "mazlicci" } } }).catch(() => null),
@@ -71,6 +74,7 @@ export async function GET(request: Request) {
         where: { userId_game: { userId, game: AVATAR_TRANSITION_GAME } },
         select: { data: true },
       }).catch(() => null),
+      prisma.idleState.findUnique({ where: { userId_game: { userId, game: HUD_GAME } }, select: { data: true } }).catch(() => null),
     ]);
     let pets: { owned: number; active: string | null; name: string; level: number } | null = null;
     try {
@@ -92,6 +96,7 @@ export async function GET(request: Request) {
     return NextResponse.json({
       ...profile,
       avatarTransition: isAvatarTransition(avatarTransition) ? avatarTransition : "auto",
+      hud: normalizeHudPrefs(hudRow?.data),
       rank: ahead === null ? null : ahead + 1,
       players: total,
       pets,
@@ -139,6 +144,18 @@ export async function POST(request: Request) {
         update: { data: avatarTransition },
       });
       return NextResponse.json({ avatarTransition });
+    }
+
+    if (body?.hud !== undefined) {
+      if (!body.hud || typeof body.hud !== "object") return NextResponse.json({ error: "Neplatný požadavek." }, { status: 400 });
+      const hud = normalizeHudPrefs(body.hud);
+      const data = hud as unknown as Prisma.InputJsonValue;
+      await prisma.idleState.upsert({
+        where: { userId_game: { userId, game: HUD_GAME } },
+        create: { userId, game: HUD_GAME, data },
+        update: { data },
+      });
+      return NextResponse.json({ hud });
     }
 
     const level = levelProgress(await getXp(userId)).level;

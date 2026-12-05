@@ -11,6 +11,7 @@ import {
 } from "./voxel-morph";
 import { compileVoxelForms, createVoxelFigure, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { FormState } from "./Avatar3D";
+import type { StageView } from "./stage-view";
 
 const HEIGHT = 1.9;
 
@@ -27,6 +28,8 @@ export default function VoxelAvatar3D({
   onTransform,
   onReady,
   onError,
+  viewRef,
+  maxPixelRatio = 2,
 }: {
   traits: FigureTraits;
   label: string;
@@ -37,8 +40,18 @@ export default function VoxelAvatar3D({
   onTransform?: (state: FormState) => void;
   onReady: () => void;
   onError: () => void;
+  // Volitelné ovládání pohledu zvenku (zoom, otočení, reset), viz stage-view.ts.
+  viewRef?: { current: StageView | null };
+  // Strop poměru pixelů vykreslování (výchozí 2, jako dřív).
+  maxPixelRatio?: number;
 }) {
   const box = useRef<HTMLDivElement>(null);
+  const ratioRef = useRef(maxPixelRatio);
+  const applyRatioRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    ratioRef.current = maxPixelRatio;
+    applyRatioRef.current();
+  }, [maxPixelRatio]);
   const handlers = useRef({ onReady, onError, onTransform, clickTransforms, forms, morphStyle });
   useEffect(() => {
     handlers.current = { onReady, onError, onTransform, clickTransforms, forms, morphStyle };
@@ -55,7 +68,7 @@ export default function VoxelAvatar3D({
       handlers.current.onError();
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, ratioRef.current));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.shadowMap.enabled = true;
@@ -86,19 +99,33 @@ export default function VoxelAvatar3D({
     scene.add(ground);
 
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+    // Zoom = přiblížení (1 = výchozí záběr): vzdálenost kamery od cíle se dělí zoomem.
+    const ZOOM_MIN = 0.7;
+    const ZOOM_MAX = 1.6;
+    let baseDistance = 5.1;
+    let zoomGoal = 1;
+    let zoomShown = 1;
+    const applyCamera = () => {
+      camera.position.set(0, HEIGHT / 2 + .18 / zoomShown, baseDistance / zoomShown);
+      camera.lookAt(0, HEIGHT / 2, 0);
+    };
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = el;
       renderer.setSize(w, h, false);
       camera.aspect = w / Math.max(h, 1);
       const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const distance = Math.max(5.1, HEIGHT / (1.72 * halfFov), 2.2 / (1.75 * halfFov * Math.max(.25, camera.aspect)));
-      camera.position.set(0, HEIGHT / 2 + .18, distance);
-      camera.lookAt(0, HEIGHT / 2, 0);
+      baseDistance = distance;
+      applyCamera();
       camera.updateProjectionMatrix();
     };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(el);
     resize();
+    applyRatioRef.current = () => {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, ratioRef.current));
+      resize();
+    };
 
     const pivot = new THREE.Group();
     scene.add(pivot);
@@ -196,7 +223,34 @@ export default function VoxelAvatar3D({
       else prepareNext();
       return { on: false, back: false };
     };
-    if (formRef) formRef.current = toggleForm;
+    // Otáčení z tlačítek a reset: plynule doběhne k cílovému úhlu (tažení myší ho přeruší).
+    const TAU = Math.PI * 2;
+    let yawGoal: { obj: THREE.Object3D; target: number } | null = null;
+    const activeYaw = () => shape?.group ?? figure.group;
+    const toggleWithYawReset = toggleForm;
+    if (formRef) formRef.current = () => {
+      yawGoal = null;
+      return toggleWithYawReset();
+    };
+    if (viewRef) {
+      viewRef.current = {
+        setZoom: (z) => {
+          if (Number.isFinite(z)) zoomGoal = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
+        },
+        getZoom: () => zoomGoal,
+        rotateBy: (rad) => {
+          if (!Number.isFinite(rad)) return;
+          const obj = activeYaw();
+          yawGoal = { obj, target: (yawGoal?.obj === obj ? yawGoal.target : obj.rotation.y) + rad };
+        },
+        reset: () => {
+          zoomGoal = 1;
+          const obj = activeYaw();
+          if (obj !== figure.group) figure.group.rotation.y = 0;
+          yawGoal = { obj, target: Math.round(obj.rotation.y / TAU) * TAU };
+        },
+      };
+    }
 
     let dragX: number | null = null;
     let moved = 0;
@@ -204,6 +258,7 @@ export default function VoxelAvatar3D({
     const onDown = (e: PointerEvent) => {
       dragX = e.clientX;
       moved = 0;
+      yawGoal = null;
     };
     const onMove = (e: PointerEvent) => {
       if (dragX === null) return;
@@ -218,7 +273,7 @@ export default function VoxelAvatar3D({
     };
     const onUp = () => {
       if (dragX !== null && moved < 6) {
-        if (handlers.current.clickTransforms) handlers.current.onTransform?.(toggleForm());
+        if (handlers.current.clickTransforms) handlers.current.onTransform?.(formRef?.current ? formRef.current() : toggleWithYawReset());
         else hop = 1;
       }
       dragX = null;
@@ -245,6 +300,18 @@ export default function VoxelAvatar3D({
           figure.animate(time, dt);
         }
         if (shape?.group.visible) shape.animate((shapeTime += dt), dt);
+      }
+      if (yawGoal) {
+        const diff = yawGoal.target - yawGoal.obj.rotation.y;
+        if (still || Math.abs(diff) < 0.002) {
+          yawGoal.obj.rotation.y = yawGoal.target;
+          yawGoal = null;
+        } else yawGoal.obj.rotation.y += diff * (1 - Math.exp(-dt * 9));
+      }
+      if (zoomShown !== zoomGoal) {
+        const dz = zoomGoal - zoomShown;
+        zoomShown = still || Math.abs(dz) < 0.0005 ? zoomGoal : zoomShown + dz * (1 - Math.exp(-dt * 10));
+        applyCamera();
       }
       if (morph && (still || !morph.update(dt))) {
         morph.finish();
@@ -291,6 +358,8 @@ export default function VoxelAvatar3D({
       disposeVoxelMorphPool(scene);
       figure.dispose();
       if (formRef) formRef.current = null;
+      if (viewRef) viewRef.current = null;
+      applyRatioRef.current = () => {};
       ground.geometry.dispose();
       (ground.material as THREE.Material).dispose();
       env.dispose();
@@ -298,7 +367,7 @@ export default function VoxelAvatar3D({
       renderer.dispose();
       canvas.remove();
     };
-  }, [traitsKey, formRef]);
+  }, [traitsKey, formRef, viewRef]);
 
   return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
 }

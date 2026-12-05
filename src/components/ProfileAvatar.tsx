@@ -9,7 +9,8 @@ import { getAvatar } from "@/lib/avatars";
 import type { FrameId } from "@/lib/cosmetics";
 import { getProfileAvatarForms } from "@/lib/voxel-forms";
 import type { FormState } from "@/components/Avatar3D";
-import type { AvatarCustom, AvatarParts } from "@/lib/avatar-custom";
+import type { AvatarCustom, AvatarParts, Slot } from "@/lib/avatar-custom";
+import type { StageView } from "@/components/stage-view";
 import type { VoxelMorphStyle } from "@/lib/avatar-transition";
 
 // three.js se stáhne jen tehdy, když má zvolený avatar 3D model.
@@ -30,6 +31,9 @@ export function ProfileAvatar({
   mood,
   transformLabels,
   morphStyle,
+  viewRef,
+  maxPixelRatio,
+  highlightSlot,
 }: {
   id: string | undefined;
   label: string;
@@ -43,6 +47,10 @@ export function ProfileAvatar({
   // Popisky pro přístupné ovládání proměny přímo na avataru.
   transformLabels?: { to: string; back: string };
   morphStyle?: VoxelMorphStyle;
+  // Volitelné: ovládání pohledu (zoom, otočení, reset), strop poměru pixelů a zvýrazněná část postavy (jen modely z Blenderu).
+  viewRef?: { current: StageView | null };
+  maxPixelRatio?: number;
+  highlightSlot?: Slot | null;
 }) {
   const traits = getAvatar(id);
   const glb = getAvatarModel(transformLabels ? traits.id : id);
@@ -109,6 +117,9 @@ export function ProfileAvatar({
           onTransform={(next) => setTransformed({ model, ...next })}
           onReady={() => setState({ model, status: "ready" })}
           onError={() => setState({ model, status: "failed" })}
+          viewRef={viewRef}
+          maxPixelRatio={maxPixelRatio}
+          highlightSlot={highlightSlot}
         />
         ) : (
           forms && (
@@ -123,6 +134,8 @@ export function ProfileAvatar({
               onTransform={(next) => setTransformed({ model, ...next })}
               onReady={() => setState({ model, status: "ready" })}
               onError={() => setState({ model, status: "failed" })}
+              viewRef={viewRef}
+              maxPixelRatio={maxPixelRatio}
             />
           )
         )}
