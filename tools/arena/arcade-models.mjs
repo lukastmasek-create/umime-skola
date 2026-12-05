@@ -443,7 +443,196 @@ function arcadeProp(game, name, frame = "") {
   return g;
 }
 
+// --- Raw voxel cubes: maze tiles, pellets, explosions and dirt clods ---
+// These are built directly from unit cubes (no re-voxelizing) so the grid stays chunky and exact.
+// `userData.raw` skips voxelSurface, `userData.frame` = [minX, maxX, minY, maxY] fixes the sprite
+// extent (maze tiles must meet their neighbours; explosion frames must keep one scale).
+const cubeGeo = new T.BoxGeometry(1, 1, 1);
+const cubeMats = new Map();
+function cube(g, color, x, y, z, s) {
+  let mat = cubeMats.get(color);
+  if (!mat) cubeMats.set(color, mat = new T.MeshStandardMaterial({ color, flatShading: true }));
+  const m = new T.Mesh(cubeGeo, mat);
+  m.position.set(x, y, z);
+  m.scale.setScalar(s);
+  g.add(m);
+  return m;
+}
+
+function rng(seed) {
+  let s = seed >>> 0 || 1;
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+
+function rawModel(name, frame) {
+  const g = model(name);
+  g.userData.raw = true;
+  return g;
+}
+
+// Maze wall tile, seen from straight above: a 10×10 grid, arms 4 cubes wide that run to the tile edge.
+// Base orientations match drawMazeSprites: roh = east+south, t = all but north, konec = arm to the east.
+function mazeTile(frame) {
+  const g = rawModel(`zed_${frame}`);
+  const N = 10, s = 1 / N, lo = 3, hi = 6;
+  const arms = { rovne: "ew", roh: "es", t: "esw", krizovatka: "nesw", konec: "e" }[frame];
+  const on = (i, j) => {
+    if (i < 0 || j < 0 || i >= N || j >= N) return null;
+    const midI = i >= lo && i <= hi, midJ = j >= lo && j <= hi;
+    if (midI && midJ) {
+      // Round the outer corners of bends and dead ends.
+      const ci = i === lo ? "w" : i === hi ? "e" : "", cj = j === lo ? "n" : j === hi ? "s" : "";
+      if (ci && cj && !arms.includes(ci) && !arms.includes(cj)) return false;
+      return true;
+    }
+    if (midJ && i > hi) return arms.includes("e");
+    if (midJ && i < lo) return arms.includes("w");
+    if (midI && j > hi) return arms.includes("s");
+    if (midI && j < lo) return arms.includes("n");
+    return false;
+  };
+  const r = rng(frame.length * 97 + 13);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    if (!on(i, j)) continue;
+    // Off-grid neighbours count as wall, so the rim never draws across a joint between tiles.
+    const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([di, dj]) => on(i + di, j + dj) === false);
+    const color = edge ? (r() < .25 ? "#a9b2ff" : "#8f9bff") : r() < .22 ? "#3f4fd2" : r() < .3 ? "#6371f4" : "#5262e9";
+    cube(g, color, (i + .5) * s - .5, .5 - (j + .5) * s, 0, s);
+  }
+  g.userData.frame = [-.5, .5, -.5, .5];
+  return g;
+}
+
+// Pellets in the same chunky style; bigger cubes read better at 12–17 px.
+function pellet(frame) {
+  const g = rawModel(`tecka_${frame}`);
+  const ball = (cx, cy, rad, s, colors, seed) => {
+    const r = rng(seed);
+    const n = Math.ceil(rad / s);
+    for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
+      const x = i * s, y = j * s;
+      if (x * x + y * y > rad * rad) continue;
+      const lit = x - y < -rad * .5;
+      const shade = x - y > rad * .7;
+      cube(g, lit ? colors[0] : shade ? colors[2] : r() < .2 ? colors[0] : colors[1], cx + x, cy + y, 0, s);
+    }
+  };
+  if (frame === "tecka") ball(0, 0, .16, .08, ["#fffbe6", "#ffe9a8", "#e8b85c"], 3);
+  else if (frame === "energie") {
+    ball(0, 0, .42, .1, ["#fffbe6", "#ffe07a", "#e89c2a"], 7);
+    cube(g, "#ffffff", -.18, .18, .05, .1);
+    cube(g, "#ffffff", -.08, .25, .05, .1);
+  } else {
+    for (const [x, y] of [[-.22, -.18], [.2, -.1]]) {
+      ball(x, y, .2, .07, ["#ff9aa0", "#e23d4f", "#9c1f33"], 11 + x * 100);
+      cube(g, "#ffffff", x - .08, y + .08, .05, .07);
+    }
+    for (let k = 0; k < 7; k++) {
+      cube(g, "#3e9b4f", -.2 + k * .045, .02 + k * .06, -.05, .06);
+      cube(g, "#3e9b4f", .18 - k * .015, .1 + k * .045, -.05, .06);
+    }
+    for (let k = 0; k < 4; k++) cube(g, k % 2 ? "#5cc463" : "#7ee07a", .1 + k * .07, .42 - k * .015, -.05, .08);
+  }
+  g.userData.frame = [-.5, .5, -.5, .5];
+  return g;
+}
+
+const fireRamp = ["#ffffff", "#fff4b8", "#ffd34d", "#ff9a3c", "#f05a3a", "#9b3a52", "#5a4466", "#3d3550"];
+// Cube explosion, 8 frames: hot core swells, breaks into chunks and fades to smoke, with debris flying out.
+// Tilted so every cube shows three faces.
+function explosion(frame) {
+  const k = Number(frame.split("_").at(-1)) - 1;
+  const t = k / 7;
+  const g = rawModel(`vybuch_${frame}`);
+  const body = new T.Group();
+  g.add(body);
+  const r = rng(4242 + k * 17);
+  const s = .17;
+  const R = .18 + .62 * Math.sin(Math.min(1, t * 1.7) * Math.PI / 2);
+  const n = Math.ceil(R / s);
+  const keep = 1 - Math.max(0, t - .35) * 1.15;
+  for (let a = -n; a <= n; a++) for (let b = -n; b <= n; b++) for (let c = -n; c <= n; c++) {
+    const d = Math.hypot(a, b, c) * s;
+    if (d > R + r() * s * .8 - s * .4) continue;
+    if (r() > keep) continue;
+    const heat = d / Math.max(R, 1e-3) * .55 + t * 5.2 + r() * .9;
+    const color = fireRamp[Math.min(fireRamp.length - 1, Math.floor(heat))];
+    const size = s * (t > .55 ? .7 + r() * .3 : 1);
+    body.add(cube(g, color, a * s, b * s, c * s, size));
+  }
+  // Debris cubes along fixed directions, so frames read as one motion.
+  const dr = rng(99);
+  for (let i = 0; i < 12; i++) {
+    const ang = i / 12 * Math.PI * 2 + dr() * .4;
+    const el = (dr() - .5) * 1.2;
+    const dist = .25 + 1.05 * Math.sin(t * Math.PI / 2) + dr() * .1;
+    if (k === 0 && i % 2) continue;
+    const color = fireRamp[Math.min(7, 1 + Math.floor(t * 5 + dr() * 1.5))];
+    body.add(cube(g, color, Math.cos(ang) * dist, Math.sin(ang) * dist, el * dist * .4, s * (.9 - t * .45)));
+  }
+  body.rotation.set(-.55, .65, 0);
+  g.userData.frame = [-1.35, 1.35, -1.35, 1.35];
+  return g;
+}
+
+// Hammer hit star made of cubes: yellow spikes, white core, orange rim. Spun at runtime.
+function hitStar() {
+  const g = rawModel("bum");
+  const body = new T.Group();
+  g.add(body);
+  const s = .085, n = 12;
+  for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
+    const x = i * s, y = j * s, d = Math.hypot(x, y), a = Math.atan2(y, x);
+    const spike = Math.pow(Math.abs(Math.cos(a * 6.5)), 3);
+    const outer = .5 + .5 * spike;
+    if (d > outer) continue;
+    const inner = .22 + .2 * Math.pow(Math.abs(Math.cos(a * 4)), 3);
+    const color = d < inner ? "#ffffff" : d < inner + .08 ? "#fff4b8" : d > outer - .09 ? "#ff9a3c" : "#ffc933";
+    const z = d < inner ? .08 : 0;
+    body.add(cube(g, color, x, y, z, s));
+    if (d < outer - .15) body.add(cube(g, "#e89c2a", x, y, -s, s));
+  }
+  body.rotation.set(-.32, .32, 0);
+  g.userData.frame = [-1.08, 1.08, -1.08, 1.08];
+  return g;
+}
+
+// Dirt clods: lumpy cube clusters in three earth tones, one with a grass tuft, one with a pebble.
+function clod(frame) {
+  const k = Number(frame.split("_").at(-1));
+  const g = rawModel(`hlina_${frame}`);
+  const body = new T.Group();
+  g.add(body);
+  const r = rng(k * 313);
+  const s = .16;
+  const earth = ["#c98a52", "#a86d3c", "#8a5530", "#e0a76a"];
+  const sx = [.62, .5, .7][k - 1], sy = [.5, .66, .48][k - 1];
+  for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) for (let c = -3; c <= 3; c++) {
+    const x = a * s, y = b * s, z = c * s;
+    const lump = 1 + (r() - .5) * .35;
+    if ((x / sx) ** 2 + (y / sy) ** 2 + (z / .4) ** 2 > lump) continue;
+    const top = y > sy * .45;
+    body.add(cube(g, top ? earth[3] : earth[Math.floor(r() * 3)], x, y, z, s));
+  }
+  if (k === 1) for (const [x, h] of [[-.1, 3], [0, 4], [.1, 2]]) for (let i = 0; i < h; i++) body.add(cube(g, i === h - 1 ? "#8fe07a" : "#4fb35a", x, sy + i * .1, .1, .1));
+  if (k === 3) body.add(cube(g, "#b8b2c4", .32, .05, .35, .2));
+  body.rotation.set(-.5, .55, .2 * k);
+  g.userData.frame = [-1, 1, -1, 1];
+  return g;
+}
+
+function rawShape(game, name, frame) {
+  if (name === "zed") return mazeTile(frame);
+  if (name === "tecka") return pellet(frame);
+  if (name === "vybuch") return explosion(frame);
+  if (name === "bum") return hitStar();
+  if (name === "hlina") return clod(frame);
+  return null;
+}
+
 function shapeModel(game, name, frame) {
+  const raw = rawShape(game, name, frame);
+  if (raw) return raw;
   if (game === "space") return space(name, frame);
   if (game === "pacman") return pacman(name, frame);
   if (game === "snake") return snake(name);
@@ -458,6 +647,7 @@ function shapeModel(game, name, frame) {
 export function makeModel(game, name, frame = "") {
   const shape = shapeModel(game, name, frame);
   shape.updateMatrixWorld(true);
+  if (shape.userData.raw) return shape;
   const extent = new T.Box3().setFromObject(shape).getSize(new T.Vector3());
   const spacing = Math.max(extent.x, extent.y, extent.z) / 88;
   const result = model(name);

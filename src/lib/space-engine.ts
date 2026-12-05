@@ -843,13 +843,15 @@ export class SpaceEngine {
       if (a.alive) this.drawAlien(a, i);
     });
 
+    // Rázová vlna výbuchu: kruh z kostiček, které se s rozpínáním zmenšují.
     for (const r of this.rings) {
       ctx.globalAlpha = Math.max(0, r.life);
-      ctx.strokeStyle = r.color;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-      ctx.stroke();
+      const n = Math.max(10, Math.min(28, Math.round(r.r / 2.2)));
+      const s = 2.5 + 3.5 * r.life;
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2 + r.r * 0.01;
+        drawVoxelCube(ctx, r.x + Math.cos(a) * r.r, r.y + Math.sin(a) * r.r, s, k % 3 ? r.color : "#ffffff");
+      }
     }
     ctx.globalAlpha = 1;
 

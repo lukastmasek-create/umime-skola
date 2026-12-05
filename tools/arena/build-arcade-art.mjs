@@ -75,6 +75,8 @@ function renderSprite(object, width, height, bounds) {
   });
   if (!triangles.length) throw new Error(`Empty sprite for ${object.name}`);
 
+  // A fixed frame keeps tiles edge to edge and animation frames at one scale.
+  if (object.userData.frame) [minX, maxX, minY, maxY] = object.userData.frame;
   const [left, top, right, bottom] = bounds;
   const scaleX = width * (right - left) / (100 * (maxX - minX));
   const scaleY = height * (bottom - top) / (100 * (maxY - minY));
@@ -91,6 +93,7 @@ function renderSprite(object, width, height, bounds) {
 // stay aligned with canvas movement, board cells and collision detection.
 function spriteFor(game, group, frame) {
   if (game === "space") {
+    if (group === "vybuch") return ["vybuch", frame, [0, 0, 100, 100]];
     if (group === "lod") return ["lod", frame, [15, 8, 85, 91]];
     if (group === "bonusy") return [`bonus_${frame}`, "", [5, 5, 95, 95]];
     if (group === "bossove" || group === "mimozemstane") {
@@ -102,6 +105,8 @@ function spriteFor(game, group, frame) {
       return [`mimozemstan_${type}`, frame, bounds];
     }
   } else if (game === "pacman") {
+    if (group === "bludiste") return ["zed", frame, [0, 0, 100, 100]];
+    if (group === "tecky") return ["tecka", frame, [0, 0, 100, 100]];
     if (group === "pac") return ["pac", frame, [5, 5, { zavrena: 95, pootevrena: 92, otevrena: 86 }[frame], 95]];
     if (group === "duchove") {
       const type = frame === "jen_oci" ? "vystraseny" : frame.split("_")[0];
@@ -117,6 +122,8 @@ function spriteFor(game, group, frame) {
   } else if (game === "tetris") {
     return [frame.startsWith("drahokam_") ? frame : `kostka_${frame}`, "", [3, 3, 97, 97]];
   } else if (game === "mole") {
+    if (group === "bum") return ["bum", "", [0, 0, 100, 100]];
+    if (group === "hlina") return ["hlina", frame, [0, 0, 100, 100]];
     if (group === "kladivo") return ["kladivo", "", [20, 13, 80, 84]];
     if (group === "krtek") return ["krtek", frame, [8, 39, 92, 100]];
   } else if (game === "ninja") {
