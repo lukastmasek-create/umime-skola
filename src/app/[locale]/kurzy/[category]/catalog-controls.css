@@ -142,6 +142,7 @@
   font-weight: 750;
   line-height: 1.25;
 }
+.course-paper-open-effects { display: none; }
 .course-paper-open-label {
   position: relative;
   z-index: 2;
@@ -165,7 +166,7 @@
 .course-catalog #vyber-kurzu .course-paper:is(:hover, :focus-visible) { border-color: var(--catalog-accent); }
 .course-paper:focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
 .course-paper:is(:hover, :focus-visible) .course-paper-open {
-  background: linear-gradient(var(--catalog-accent-glint), var(--catalog-accent-hover));
+  border-color: color-mix(in srgb, var(--catalog-accent-edge) 70%, var(--catalog-accent-glint));
 }
 
 /* Clip the face layers so the link can cast a stepped shadow and keep its focus outline. */
@@ -252,6 +253,75 @@
   :root:not([data-motion="off"]) .course-paper-icon { transition: transform var(--dur-base) var(--ease-spring); }
   :root:not([data-motion="off"]) .course-paper:is(:focus-visible, [data-tilting]:hover) .course-paper-icon { transform: translateY(-4px) scale(1.1) rotate(-5deg); }
 
+  :root:not([data-motion="off"]) .course-paper:not([data-opening]) .course-paper-open-effects {
+    --ripple-x: var(--open-cursor-x, 50%);
+    --ripple-y: var(--open-cursor-y, 50%);
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  :root:not([data-motion="off"]) .course-paper:focus-visible .course-paper-open-effects {
+    --ripple-x: 50%;
+    --ripple-y: 50%;
+  }
+  :root:not([data-motion="off"]) .course-paper:not([data-opening]):focus-visible .course-paper-open-effects,
+  :root:not([data-motion="off"]) .course-paper:not([data-opening]) .course-paper-open[data-ripple]:hover .course-paper-open-effects {
+    --open-veil: course-button-veil 300ms var(--ease-out) both;
+    --open-outline: course-button-outline 430ms var(--ease-out) both;
+    --open-ripple: course-button-ripple 470ms var(--ease-out) both;
+    --open-ring: course-button-ring 410ms var(--ease-out) both;
+  }
+  .course-paper-open-effects::before,
+  .course-paper-open-effects::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .course-paper-open-effects::before {
+    background: color-mix(in srgb, var(--catalog-accent-glint) 24%, transparent);
+    animation: var(--open-veil, none);
+  }
+  .course-paper-open-effects::after {
+    inset: -1px;
+    border: 1px solid var(--catalog-accent-glint);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--catalog-accent) 70%, transparent);
+    opacity: 0;
+    animation: var(--open-outline, none);
+  }
+  .course-paper-open-ripple {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .course-paper-open-ripple::before,
+  .course-paper-open-ripple::after {
+    content: "";
+    position: absolute;
+    left: var(--ripple-x);
+    top: var(--ripple-y);
+    inline-size: 300%;
+    block-size: 300%;
+    border-radius: 50%;
+    translate: -50% -50%;
+    scale: 0;
+    opacity: 0;
+  }
+  .course-paper-open-ripple::before {
+    background: radial-gradient(ellipse, var(--catalog-accent-glint), var(--catalog-accent-top) 56%, var(--catalog-accent-hover));
+    animation: var(--open-ripple, none);
+  }
+  .course-paper-open-ripple::after {
+    border: 1px solid var(--catalog-accent-glint);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--catalog-accent-glint) 78%, transparent);
+    animation: var(--open-ring, none);
+  }
+
   :root:not([data-motion="off"]) .course-paper-open-arrow { transition: transform var(--dur-fast) var(--ease-out); }
   :root:not([data-motion="off"]) .course-paper[data-opening="animating"] .course-paper-open {
     animation: course-open-slide var(--open-duration) both;
@@ -303,6 +373,29 @@
 
     :root:not([data-motion="off"]) .course-paper:not([data-opening]):hover .course-paper-open-arrow { transform: translateX(2px); }
   }
+}
+
+@keyframes course-button-veil {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: .55; }
+}
+
+@keyframes course-button-outline {
+  from { opacity: 0; scale: 1.16; }
+  36% { opacity: .9; scale: 1; }
+  to { opacity: 0; scale: 1; }
+}
+
+@keyframes course-button-ripple {
+  from { opacity: 0; scale: 0; }
+  26% { opacity: .94; }
+  to { opacity: .92; scale: 1; }
+}
+
+@keyframes course-button-ring {
+  from { opacity: 0; scale: 0; }
+  18% { opacity: .85; }
+  to { opacity: 0; scale: .89; }
 }
 
 @keyframes course-open-slide {
