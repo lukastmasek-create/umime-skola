@@ -3,8 +3,8 @@
 import { MODES, isChoice, isSyncMode } from "@/lib/live/logic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { fmt, getLiveText } from "@/i18n/live";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { fmt, getLiveText, liveCoursePicker } from "@/i18n/live";
 import type { Locale } from "@/i18n/config";
 import type { LiveMode, SetItem } from "@/lib/live/types";
 import { liveApi, saveHost } from "./api";
@@ -47,7 +47,9 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
   const router = useRouter();
   const [source, setSource] = useState<"course" | "set">("course");
   const sourceId = useId();
-  const [courses, setCourses] = useState<Course[] | null>(null);
+  const [courseResult, setCourseResult] = useState<Course[] | null | "error">(null);
+  const [courseAttempt, setCourseAttempt] = useState(0);
+  const courseSearch = useRef<HTMLInputElement>(null);
   const [sets, setSets] = useState<SetRow[] | null | "login">(null);
   const [query, setQuery] = useState("");
   const [slug, setSlug] = useState("");
@@ -63,23 +65,48 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    let alive = true;
+    const controller = new AbortController();
     void (async () => {
-      const [c, s] = await Promise.all([fetch("/api/live/courses").then((r) => r.json()).catch(() => []), liveApi<{ sets: SetRow[] }>("/sets")]);
+      try {
+        const response = await fetch("/api/live/courses", { signal: controller.signal });
+        if (!response.ok) throw new Error("Course list unavailable");
+        const rows: unknown = await response.json();
+        if (!Array.isArray(rows)) throw new Error("Unexpected course list");
+        if (!controller.signal.aborted) setCourseResult(rows as Course[]);
+      } catch {
+        if (!controller.signal.aborted) setCourseResult("error");
+      }
+    })();
+    return () => controller.abort();
+  }, [courseAttempt]);
+
+  useEffect(() => {
+    let alive = true;
+    void liveApi<{ sets: SetRow[] }>("/sets").then(s => {
       if (!alive) return;
-      setCourses(Array.isArray(c) ? (c as Course[]) : []);
       if (s.ok) setSets(s.sets);
       else setSets(s.status === 401 ? "login" : []);
-    })();
-    return () => {
-      alive = false;
-    };
+    });
+    return () => { alive = false; };
   }, []);
 
+  const courses = Array.isArray(courseResult) ? courseResult : null;
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return (courses ?? []).filter((c) => !q || c.title.toLowerCase().includes(q)).slice(0, 200);
   }, [courses, query]);
+
+  const courseStatus = courseResult === "error" ? liveCoursePicker.error[locale]
+    : courseResult === null ? t.create.loading
+    : courseResult.length === 0 ? liveCoursePicker.empty[locale]
+    : filtered.length === 0 ? liveCoursePicker.noMatches[locale]
+    : "";
+
+  function retryCourses() {
+    courseSearch.current?.focus();
+    setCourseResult(null);
+    setCourseAttempt(attempt => attempt + 1);
+  }
 
   const chosenCourse = courses?.find((c) => c.slug === slug);
   const chosenSet = Array.isArray(sets) ? sets.find((s) => s.id === setId) : undefined;
@@ -159,27 +186,42 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
         <div className="grid gap-4 sm:grid-cols-2">
           {source === "course" ? (
             <BentoTile accent="#8fd0ff" icon={<SearchGlyph size={34} />} title={t.create.course} span="sm:col-span-2" delay={0.12}>
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.create.search} className={fieldInner} />
-              <div role="listbox" aria-label={t.create.course} className="live-scroll max-h-72 overflow-y-auto rounded-xl bg-[#0b1030]/60 p-1.5" style={{ ["--ac" as string]: "#8fd0ff" } as CSSProperties}>
-                {courses === null && <p className="px-3 py-2 text-sm text-[var(--muted)]">{t.create.loading}</p>}
-                {filtered.map((c, i) => {
-                  const on = c.slug === slug;
-                  return (
-                    <button
-                      key={c.slug}
-                      type="button"
-                      role="option"
-                      aria-selected={on}
-                      onClick={() => setSlug(c.slug)}
-                      className="live-item flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--ac)_18%,transparent)]"
-                      style={{ animationDelay: `${Math.min(i, 14) * 0.03}s`, background: on ? "color-mix(in srgb, var(--ac) 35%, transparent)" : undefined }}
-                    >
-                      <span className="min-w-0 wrap-anywhere">{c.title}</span>
-                      {c.grade ? <span className="shrink-0 text-xs opacity-70">{c.grade}.</span> : null}
-                    </button>
-                  );
-                })}
-              </div>
+              <input
+                ref={courseSearch}
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.create.search}
+                aria-label={t.create.search}
+                className={fieldInner}
+              />
+              <p role="status" className={courseStatus ? "text-sm text-[var(--muted)]" : "sr-only"}>{courseStatus}</p>
+              {courseResult === "error" && (
+                <button type="button" onClick={retryCourses} className="btn-bouncy min-h-11 self-start bg-[var(--surface)] px-4 py-2 font-semibold text-[var(--foreground)]">
+                  {liveCoursePicker.retry[locale]}
+                </button>
+              )}
+              {filtered.length > 0 && (
+                <div role="listbox" aria-label={t.create.course} className="live-scroll max-h-72 overflow-y-auto rounded-xl bg-[#0b1030]/60 p-1.5" style={{ ["--ac" as string]: "#8fd0ff" } as CSSProperties}>
+                  {filtered.map((c, i) => {
+                    const on = c.slug === slug;
+                    return (
+                      <button
+                        key={c.slug}
+                        type="button"
+                        role="option"
+                        aria-selected={on}
+                        onClick={() => setSlug(c.slug)}
+                        className="live-item flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--ac)_18%,transparent)]"
+                        style={{ animationDelay: `${Math.min(i, 14) * 0.03}s`, background: on ? "color-mix(in srgb, var(--ac) 35%, transparent)" : undefined }}
+                      >
+                        <span className="min-w-0 wrap-anywhere">{c.title}</span>
+                        {c.grade ? <span className="shrink-0 text-xs opacity-70">{c.grade}.</span> : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </BentoTile>
           ) : sets === "login" ? (
             <p className="text-[var(--muted)] sm:col-span-2">
