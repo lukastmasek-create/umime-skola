@@ -14,6 +14,7 @@ export type ShopExtraText = {
   fav: string;
   unfav: string;
   noResults: string;
+  resetSearch: string;
   preview: string;
   previewHint: string;
   petPick: string;
@@ -55,6 +56,7 @@ const cs: ShopExtraText = {
   fav: "Přidat do oblíbených",
   unfav: "Odebrat z oblíbených",
   noResults: "Nic jsme nenašli. Zkus upravit hledání nebo filtry.",
+  resetSearch: "Vymazat hledání a filtry",
   preview: "Náhled",
   previewHint: "Takto to bude vypadat u tebe.",
   petPick: "Mazlíček",
@@ -101,6 +103,7 @@ const en: ShopExtraText = {
   fav: "Add to favorites",
   unfav: "Remove from favorites",
   noResults: "Nothing found. Try changing your search or filters.",
+  resetSearch: "Clear search and filters",
   preview: "Preview",
   previewHint: "This is how it will look for you.",
   petPick: "Pet",
@@ -147,6 +150,7 @@ const de: ShopExtraText = {
   fav: "Zu Favoriten hinzufügen",
   unfav: "Aus Favoriten entfernen",
   noResults: "Nichts gefunden. Ändere die Suche oder die Filter.",
+  resetSearch: "Suche und Filter zurücksetzen",
   preview: "Vorschau",
   previewHint: "So sieht es bei dir aus.",
   petPick: "Haustier",
@@ -193,6 +197,7 @@ const ru: ShopExtraText = {
   fav: "В избранное",
   unfav: "Убрать из избранного",
   noResults: "Ничего не найдено. Измени поиск или фильтры.",
+  resetSearch: "Очистить поиск и фильтры",
   preview: "Просмотр",
   previewHint: "Так это будет выглядеть у тебя.",
   petPick: "Питомец",
@@ -241,6 +246,7 @@ const TEXTS: Record<Locale, ShopExtraText> = {
     fav: "Додати в улюблені",
     unfav: "Прибрати з улюблених",
     noResults: "Нічого не знайдено. Спробуй змінити пошук або фільтри.",
+    resetSearch: "Очистити пошук і фільтри",
     preview: "Перегляд",
     previewHint: "Так це виглядатиме у тебе.",
     petPick: "Улюбленець",
@@ -286,6 +292,7 @@ const TEXTS: Record<Locale, ShopExtraText> = {
     fav: "お気に入りに追加",
     unfav: "お気に入りから削除",
     noResults: "見つかりませんでした。検索条件やフィルターを変えてみてください。",
+    resetSearch: "検索条件とフィルターをクリア",
     preview: "プレビュー",
     previewHint: "あなたにはこのように表示されます。",
     petPick: "ペット",
@@ -331,6 +338,7 @@ const TEXTS: Record<Locale, ShopExtraText> = {
     fav: "Añadir a favoritos",
     unfav: "Quitar de favoritos",
     noResults: "No hemos encontrado nada. Prueba a cambiar la búsqueda o los filtros.",
+    resetSearch: "Borrar búsqueda y filtros",
     preview: "Vista previa",
     previewHint: "Así se verá en tu perfil.",
     petPick: "Mascota",
@@ -376,6 +384,7 @@ const TEXTS: Record<Locale, ShopExtraText> = {
     fav: "Ajouter aux favoris",
     unfav: "Retirer des favoris",
     noResults: "Aucun résultat. Essaie de modifier ta recherche ou tes filtres.",
+    resetSearch: "Effacer la recherche et les filtres",
     preview: "Aperçu",
     previewHint: "Voici à quoi cela ressemblera chez toi.",
     petPick: "Animal",

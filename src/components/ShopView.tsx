@@ -139,6 +139,7 @@ export function ShopView({ locale }: { locale: Locale }) {
   const x = getShopExtraText(locale);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [query, setQuery] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
   const [sort, setSort] = useState<Sort>("default");
   const [onlyNew, setOnlyNew] = useState(false);
   const [onlyFav, setOnlyFav] = useState(false);
@@ -325,6 +326,15 @@ export function ShopView({ locale }: { locale: Locale }) {
   const dealIds = new Set(dailyDealIds(day));
   const priceOf = (item: ShopItem) => salePrice(item, day);
   const q = query.trim().toLowerCase();
+  const hasFilters = !!q || onlyNew || onlyFav || tab !== "all";
+
+  function resetSearch() {
+    setQuery("");
+    setTab("all");
+    setOnlyNew(false);
+    setOnlyFav(false);
+    searchInput.current?.focus();
+  }
   let items = SHOP_ITEMS.filter(
     (i) =>
       (tab === "all" || i.kind === tab) &&
@@ -586,6 +596,7 @@ export function ShopView({ locale }: { locale: Locale }) {
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <input
+          ref={searchInput}
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -631,9 +642,15 @@ export function ShopView({ locale }: { locale: Locale }) {
       </div>
       {tab !== "all" && <p className="mb-4 text-sm text-[var(--muted)]">{t.hints[tab]}</p>}
 
-      {items.length === 0 ? (
-        <p className="card p-6 text-center text-[var(--muted)]">{x.noResults}</p>
-      ) : (
+      <div className={items.length === 0 ? "card flex flex-col items-center gap-3 p-6 text-center" : "sr-only"}>
+        <p role="status" className="text-[var(--muted)]">{items.length === 0 ? x.noResults : ""}</p>
+        {items.length === 0 && hasFilters && (
+          <button type="button" onClick={resetSearch} className="btn-bouncy min-h-11 max-w-full bg-[var(--brand-fill)] px-4 py-2 font-bold text-white [overflow-wrap:anywhere]">
+            {x.resetSearch}
+          </button>
+        )}
+      </div>
+      {items.length > 0 && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{items.map((item) => renderCard(item))}</div>
       )}
 
