@@ -1,5 +1,12 @@
-import { withFallbacks } from "./config";
+import { tr8, withFallbacks } from "./config";
 import type { Locale } from "./config";
+
+export const liveCoursePicker = {
+  error: tr8("Kurzy se nepodařilo načíst.", "Courses couldn’t load.", "Kurse konnten nicht geladen werden.", "Не удалось загрузить курсы.", "Не вдалося завантажити курси.", "コースを読み込めませんでした。", "No se pudieron cargar los cursos.", "Impossible de charger les cours."),
+  retry: tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Повторить попытку", "Спробувати ще раз", "再試行", "Volver a intentar", "Réessayer"),
+  empty: tr8("Žádné kurzy s otázkami nejsou k dispozici.", "No courses with questions are available.", "Es sind keine Kurse mit Fragen verfügbar.", "Нет доступных курсов с вопросами.", "Немає доступних курсів із запитаннями.", "問題のあるコースはありません。", "No hay cursos con preguntas disponibles.", "Aucun cours avec des questions n’est disponible."),
+  noMatches: tr8("Žádný kurz neodpovídá hledání.", "No courses match your search.", "Keine Kurse entsprechen der Suche.", "По запросу не найдено ни одного курса.", "За пошуком не знайдено жодного курсу.", "検索条件に一致するコースはありません。", "Ningún curso coincide con tu búsqueda.", "Aucun cours ne correspond à ta recherche."),
+};
 
 type ModeText = { name: string; description: string };
 
