@@ -1,6 +1,31 @@
-/* Osobní přehled (/prehled) s tmavým pozadím a pevnou paletou pod .dash (viz docs/DESIGN_LANGUAGE.md). */
+/* Pozadí na body spojuje přehled s patičkou. Barva na html drží vrstvy v rozměrech body. */
+html:has(> body > main.world > .dash) { background-color: #080b19; }
+body:has(> main.world > .dash) {
+  --dash-planet-size: clamp(26rem, 49vw, 44rem);
+  background:
+    radial-gradient(circle closest-side, #090d20 76%, #182754 94%, #648bc6 97%, #5d8ddd33 99%, transparent)
+      right -7rem bottom -10rem / var(--dash-planet-size) var(--dash-planet-size) no-repeat,
+    radial-gradient(circle 1px at 22px 37px, #d6e5ffac 80%, transparent) 0 0 / 121px 143px,
+    radial-gradient(circle 1.5px at 82px 61px, #bdabff9e 75%, transparent) 0 0 / 199px 217px,
+    radial-gradient(circle 2px at 177px 94px, #9bd9ff91 50%, #8ccaff38 65%, transparent) 0 0 / 333px 281px,
+    radial-gradient(ellipse 66rem 41rem at 89% 10rem, #502e8288, transparent),
+    radial-gradient(ellipse 42rem 36rem at 4% 37rem, #10467299, transparent),
+    radial-gradient(ellipse 74rem 43rem at 14% calc(100% - 15rem), #472b7499, transparent),
+    radial-gradient(ellipse 57rem 38rem at 95% calc(100% - 12rem), #1b4a8388, transparent),
+    #080b19;
+}
+body:has(> main.world > .dash) > footer.site-footer.chrome-px {
+  background: transparent !important;
+  box-shadow: none;
+}
+main.world:has(> .dash)::before,
+main.world:has(> .dash)::after,
+body:has(> main.world > .dash) > footer.site-footer.chrome-px::before,
+body:has(> main.world > .dash) > footer.site-footer.chrome-px > :is(.chrome-sky, .sf-scene, .sf-ground) {
+  display: none;
+}
+
 .dash {
-  --d-bg: #070b16;
   --d-panel: #102940;
   --d-panel-2: #0c2036;
   --d-line: #536a8c;
@@ -26,12 +51,6 @@
   min-height: calc(100vh - var(--dash-top, 72px));
   color: var(--d-text);
   font-family: var(--font-body), system-ui, sans-serif;
-  background:
-    radial-gradient(circle 1px at 32px 47px, #c4d6ff55, transparent) 0 0 / 149px 163px,
-    radial-gradient(circle 1.5px at 97px 82px, #b9a7ff45, transparent) 0 0 / 239px 211px,
-    radial-gradient(ellipse 52rem 30rem at 88% 0, #39285c80, transparent),
-    radial-gradient(ellipse 44rem 36rem at 0 32rem, #1a3e5959, transparent),
-    var(--d-bg);
 }
 
 .dash [data-tone="gold"], .dash-card[data-tone="courses"], .dash-card[data-tone="boards"] { --tone: var(--d-gold); }
