@@ -76,7 +76,7 @@
 .sx-holo-stage[data-mode="orbit"] .sx-holo-core-cap { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(var(--side) * 0.4); }
 .sx-holo-orbit { position: absolute; inset: 0; margin: 0; padding: 0; animation: sx-holo-spin 90s linear infinite; will-change: transform; }
 .sx-holo-stage[data-mode="grid"] .sx-holo-orbit { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; animation: none; will-change: auto; }
-.sx-holo-slot { position: absolute; left: 50%; top: 50%; width: var(--card); height: var(--card); margin: calc(var(--card) / -2) 0 0 calc(var(--card) / -2); transform: translate(var(--x), var(--y)); }
+.sx-holo-slot { display: block; position: absolute; left: 50%; top: 50%; width: var(--card); height: var(--card); margin: calc(var(--card) / -2) 0 0 calc(var(--card) / -2); transform: translate(var(--x), var(--y)); }
 .sx-holo-stage[data-mode="grid"] .sx-holo-slot { position: static; width: auto; height: auto; margin: 0; transform: none; }
 .sx-holo-counter { display: block; width: 100%; height: 100%; animation: sx-holo-unspin 90s linear infinite; }
 .sx-holo-stage[data-mode="grid"] .sx-holo-counter { animation: none; }

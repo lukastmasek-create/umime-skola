@@ -44,7 +44,6 @@ function Thumb({ name, size = 256 }: { name: string; size?: number }) {
       </span>
     );
   }
-  // eslint-disable-next-line jsx-a11y/alt-text
   return <Image src={rewardSrc(name)} alt="" width={size} height={size} unoptimized onError={() => setFailed(true)} draggable={false} />;
 }
 
@@ -119,7 +118,6 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
   const coreImage = cup ?? `odznak_${getBadgeTier(level).id}`;
   const coreItem = items.find((i) => i.id === (cup ? "trophy" : "badge"));
   const unavailable = profile.degraded || profile.level == null;
-  const isStatic = reduced || paused;
   const titleId = "sx-holo-title";
   const detailId = "sx-holo-detail";
 
@@ -178,7 +176,6 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
                     }}
                     className="sx-holo-card"
                     data-locked={it.unlocked ? undefined : "true"}
-                    aria-describedby={detailId}
                     onClick={() => select(i)}
                   >
                     <span className="sx-holo-thumb">
@@ -207,7 +204,6 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
         </div>
       </div>
 
-      {/* Dole pod orbitou se vejde popisek trofeje (v orbitě je absolutně pod středem). */}
       <div className="sx-holo-controls">
         <button type="button" className="sx-btn" data-variant="ghost" onClick={() => select(sel - 1, true)} aria-label={t.prev}>
           <ChevronLeft size={22} aria-hidden="true" />
