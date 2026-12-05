@@ -26,6 +26,7 @@ import { Treasure } from "./classic/Treasure";
 import { TrueFalse } from "./classic/TrueFalse";
 import { WordSearch } from "./classic/WordSearch";
 import { ClassicSessionContext } from "./classic/shared";
+import { GameLife } from "./arena/GameLife";
 
 // Každá hra má vlastní akcent podle pořadí v seznamu.
 const ARENA_TONES: ArenaTone[] = ["quiz", "race", "gold", "streak", "survival", "teams"];
@@ -75,7 +76,7 @@ export function ClassicGameInner({
 
   if (!started) {
     return (
-      <div className="fs-classic arena-stage flex flex-col gap-4 p-5 sm:p-8" data-arena={arenaTone(game)}>
+      <GameLife tone={arenaTone(game)} emoji={emoji} className="fs-classic p-5 sm:p-8" contentClassName="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link href={backHref} className="text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]">
             {t.back}
@@ -110,15 +111,15 @@ export function ClassicGameInner({
         <button type="button" onClick={() => setStarted(true)} className="arena-btn self-start">
           ▶ {ui.start}
         </button>
-      </div>
+      </GameLife>
     );
   }
 
   return (
     <ClassicSessionContext.Provider value={{ game, course: courseSlug, level: difficulty, newBestLabel: ui.newBest, bestLabel: ui.bestSoFar }}>
-      <div className="arena-stage p-3 sm:p-6" data-arena={arenaTone(game)}>
+      <GameLife tone={arenaTone(game)} emoji={emoji} className="p-3 sm:p-6">
         <ClassicGameBody t={t} game={game} questions={questions} difficulty={difficulty} backHref={backHref} />
-      </div>
+      </GameLife>
     </ClassicSessionContext.Provider>
   );
 }

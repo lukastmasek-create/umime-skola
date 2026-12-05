@@ -2,7 +2,8 @@
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
-import { disposeVoxelCache, voxelizeObject, type VoxelCache } from "@/lib/voxel-geometry";
+import { VOXEL_GRID_ATTRIBUTE, applyVoxelLook, disposeVoxelCache, voxelizeObject, type VoxelCache } from "@/lib/voxel-geometry";
+import { voxelDisc, voxelEllipsoid } from "@/lib/voxel-primitives";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -92,6 +93,7 @@ const ROW_GAP = 34;
 const SPEED = 7; // pomalu, ať se otázka stihne přečíst
 const BOSS_STOP_Z = -14;
 const MAX_VISIBLE_CREW = 30;
+const ROAD_TILE = 1.5;
 const ROAD_W = 9;
 const GATE_HIT_Z = -0.6; // brána se vyhodnotí, když doběhne k hrdinovi
 const HERO_Z = -0.7;
@@ -827,32 +829,54 @@ function buildBoss(): Boss {
 
 // ----- Vesmír
 
-// Pruhovaná textura planety (plynný obr, země): vodorovné pásy se šumem.
-function planetTexture(stops: string[], seed: number): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 256;
-  const ctx = c.getContext("2d");
-  if (ctx) {
-    let y = 0;
-    let k = 0;
-    while (y < 256) {
-      const h = 10 + ((k * 37 + seed * 11) % 30);
-      ctx.fillStyle = stops[(k + seed) % stops.length];
-      ctx.fillRect(0, y, 512, h + 1);
-      for (let n = 0; n < 8; n++) {
-        ctx.fillStyle = "rgba(255,255,255,0.12)";
-        ctx.beginPath();
-        ctx.ellipse(((n * 97 + k * 53 + seed * 31) % 512), y + h / 2, 30 + ((n * 13) % 30), h / 3, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      y += h;
-      k++;
-    }
+// Souřadnice v mřížce kostek pro shader se spárami (applyVoxelLook): poloha / velikost kostky.
+// `centered`: tvary z voxel-primitives mají hrany kostek na poloviční mřížce kolem středu.
+function gridCells(geo: THREE.BufferGeometry, cell: number, centered = false) {
+  const pos = geo.getAttribute("position");
+  const cells = new Float32Array(pos.count * 4);
+  const off = centered ? 0.5 : 0;
+  for (let i = 0; i < pos.count; i++) {
+    cells[i * 4] = pos.getX(i) / cell + off;
+    cells[i * 4 + 1] = pos.getY(i) / cell + off;
+    cells[i * 4 + 2] = pos.getZ(i) / cell + off;
   }
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  geo.setAttribute(VOXEL_GRID_ATTRIBUTE, new THREE.BufferAttribute(cells, 4));
+}
+
+function hash01(n: number): number {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+// Planeta z kostek: koule z řad kostek, každá řada má barvu pásu (šířka pásů podle semínka)
+// a občas světlejší „mrak“. Barvy jsou ve vrcholech, spáry dokreslí shader.
+function voxelPlanet(radius: number, stops: string[], seed: number, divisions: number): THREE.BufferGeometry {
+  const geo = voxelEllipsoid(radius, radius, radius, divisions);
+  const d = radius / (divisions + 0.5);
+  gridCells(geo, d, true);
+  const pos = geo.getAttribute("position");
+  const colors = new Float32Array(pos.count * 3);
+  const c = new THREE.Color();
+  const palette = stops.map((s) => new THREE.Color(s));
+  // Každá řada je jeden kvádr (24 vrcholů) se stejnou výškou y a hloubkou z.
+  for (let b = 0; b + 24 <= pos.count; b += 24) {
+    let cy = 0;
+    let cz = 0;
+    for (let k = 0; k < 24; k++) {
+      cy += pos.getY(b + k);
+      cz += pos.getZ(b + k);
+    }
+    const row = Math.round(cy / 24 / d);
+    const depth = Math.round(cz / 24 / d);
+    const band = Math.floor((row + 64) / (1 + Math.floor(hash01(seed * 7 + Math.floor((row + 64) / 3)) * 2)));
+    c.copy(palette[(band + seed) % palette.length]);
+    const r = hash01(seed * 131 + row * 17 + depth * 3);
+    if (r > 0.86) c.lerp(new THREE.Color("#ffffff"), 0.22);
+    else if (r < 0.1) c.multiplyScalar(0.85);
+    for (let k = 0; k < 24; k++) colors.set([c.r, c.g, c.b], (b + k) * 3);
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  return geo;
 }
 
 // Měkká zář (mlhovina, hvězda): radiální přechod.
@@ -887,7 +911,10 @@ function jitterGeometry(seed: number): THREE.BufferGeometry {
     pos.setXYZ(i, pos.getX(i) * f, pos.getY(i) * f * 0.85, pos.getZ(i) * f);
   }
   g.computeVertexNormals();
-  return g;
+  // Bez `parameters`, aby si voxelizér každý kámen uložil zvlášť (jinak by měly všechny stejný tvar).
+  const out = g.toNonIndexed();
+  g.dispose();
+  return out;
 }
 
 function buildUfo(color: number): { g: THREE.Group; lights: THREE.Mesh[]; ring: THREE.Group } {
@@ -1065,7 +1092,12 @@ export function RunnerGame({
     scene.add(world);
 
     // ----- Vesmír: neonová dráha nad propastí, mřížka, hvězdy, planety, mlhoviny
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W, 560), new THREE.MeshLambertMaterial({ color: 0x2b1f7a, emissive: 0x150c48 }));
+    // Dráha z kostkových dlaždic (spáry a odstín každé dlaždice kreslí stejný shader jako u postav).
+    const roadGeo = new THREE.PlaneGeometry(ROAD_W, 560);
+    gridCells(roadGeo, ROAD_TILE);
+    const roadMat = new THREE.MeshLambertMaterial({ color: 0x3a2a96, emissive: 0x150c48 });
+    applyVoxelLook(roadMat, 1.4);
+    const road = new THREE.Mesh(roadGeo, roadMat);
     road.rotation.x = -Math.PI / 2;
     road.position.set(0, 0, -210);
     scene.add(road);
@@ -1076,11 +1108,16 @@ export function RunnerGame({
     const grid = new THREE.GridHelper(700, 70, 0xff4fd8, 0x4a35b8);
     grid.position.set(0, -0.03, -210);
     scene.add(grid);
-    const curbMats = [0, 1].map(() => new THREE.MeshBasicMaterial({ color: 0x38f0ff }));
+    const curbMats = [0x38f0ff, 0xff4fd8].map((color) => new THREE.MeshBasicMaterial({ color }));
+    const curbs: THREE.Mesh[] = [];
     [-1, 1].forEach((side, k) => {
-      const curb = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.14, 560), curbMats[k]);
-      curb.position.set(side * (ROAD_W / 2 + 0.2), 0.06, -210);
+      const curbGeo = new THREE.BoxGeometry(0.5, 0.5, 560);
+      gridCells(curbGeo, 0.5, true);
+      applyVoxelLook(curbMats[k], 0.9);
+      const curb = new THREE.Mesh(curbGeo, curbMats[k]);
+      curb.position.set(side * (ROAD_W / 2 + 0.25), 0.1, -210);
       scene.add(curb);
+      curbs.push(curb);
     });
 
     // Hvězdná obloha (mimo mlhu), pomalu se otáčí a třpytí
@@ -1119,21 +1156,27 @@ export function RunnerGame({
     }
 
     // Planety (mimo mlhu): prstencový obr, modrá planeta s měsícem a družicí, rudá planeta, hvězda
-    const planetMat = (stops: string[], seed: number) => new THREE.MeshLambertMaterial({ map: planetTexture(stops, seed), emissive: 0x201040, fog: false });
-    const giant = new THREE.Mesh(new THREE.SphereGeometry(42, 40, 28), planetMat(["#ffb347", "#ffd9a0", "#e8843a", "#fff0cf", "#c9622b"], 1));
+    // Planety jsou koule z kostek s pruhy po řadách (jako voxelové avatary), ne hladké textury.
+    const planetMat = () => {
+      const m = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x201040, fog: false });
+      applyVoxelLook(m);
+      return m;
+    };
+    const giant = new THREE.Mesh(voxelPlanet(42, ["#ffb347", "#ffd9a0", "#e8843a", "#fff0cf", "#c9622b"], 1, 15), planetMat());
     giant.position.set(-120, 62, -390);
     scene.add(giant);
-    const giantRing = new THREE.Mesh(
-      new THREE.RingGeometry(58, 88, 80),
-      new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.55, side: THREE.DoubleSide, fog: false, depthWrite: false }),
-    );
+    const ringGeo = voxelDisc(88, 88 / 30.5, 30, 58);
+    gridCells(ringGeo, 88 / 30.5, true);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xf2c58a, transparent: true, opacity: 0.78, fog: false });
+    applyVoxelLook(ringMat);
+    const giantRing = new THREE.Mesh(ringGeo, ringMat);
     giantRing.position.copy(giant.position);
-    giantRing.rotation.set(Math.PI / 2 - 0.25, 0, 0.35);
+    giantRing.rotation.set(-0.25, 0, 0.35);
     scene.add(giantRing);
-    const blue = new THREE.Mesh(new THREE.SphereGeometry(30, 36, 24), planetMat(["#2a6bff", "#3fd0ff", "#37c26a", "#1c46c9", "#a8ffe0"], 2));
+    const blue = new THREE.Mesh(voxelPlanet(30, ["#2a6bff", "#3fd0ff", "#37c26a", "#1c46c9", "#a8ffe0"], 2, 12), planetMat());
     blue.position.set(120, 100, -410);
     scene.add(blue);
-    const moon = new THREE.Mesh(new THREE.SphereGeometry(6, 16, 12), new THREE.MeshLambertMaterial({ color: 0xdcd6ff, emissive: 0x201040, fog: false }));
+    const moon = new THREE.Mesh(voxelPlanet(6, ["#dcd6ff", "#c4bdf0", "#e8e4ff"], 4, 4), planetMat());
     scene.add(moon);
     const satellite = new THREE.Group();
     const satBody = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 1.6), new THREE.MeshLambertMaterial({ color: 0xeeeeee, fog: false }));
@@ -1144,10 +1187,12 @@ export function RunnerGame({
       satellite.add(panel);
     }
     scene.add(satellite);
-    const mars = new THREE.Mesh(new THREE.SphereGeometry(15, 28, 20), planetMat(["#ff5a3d", "#d9381e", "#ff9a6b", "#a62a14"], 3));
+    const mars = new THREE.Mesh(voxelPlanet(15, ["#ff5a3d", "#d9381e", "#ff9a6b", "#a62a14"], 3, 8), planetMat());
     mars.position.set(35, 52, -300);
     scene.add(mars);
-    const star = new THREE.Mesh(new THREE.SphereGeometry(16, 24, 18), new THREE.MeshBasicMaterial({ color: 0xfff6d0, fog: false }));
+    const sunMat = new THREE.MeshBasicMaterial({ color: 0xfff6d0, fog: false });
+    applyVoxelLook(sunMat, 0.6);
+    const star = new THREE.Mesh(voxelPlanet(16, ["#fff6d0"], 0, 7), sunMat);
     star.position.set(-30, 150, -430);
     scene.add(star);
     const starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(255,240,180,0.9)"), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
@@ -1440,15 +1485,19 @@ export function RunnerGame({
     // Hrdina je vepředu, takže má jemnější kostičky; parta (až 30 postav) hrubší, ať hra běží plynule i na mobilu.
     const voxCache: VoxelCache = new Map();
     const crewCache: VoxelCache = new Map();
-    voxelizeObject(hero.g, 0.03, voxCache);
-    for (const m of members) voxelizeObject(m.h.g, 0.055, crewCache, 5);
-    voxelizeObject(boss.root, 0.12, voxCache, 6);
-    for (const u of ufos) voxelizeObject(u.g, 0.12, voxCache, 5);
-    for (const r of rockets) voxelizeObject(r.g, 0.12, voxCache, 5);
-    for (const b of blobs) voxelizeObject(b.g, 0.05, voxCache, 5);
-    for (const b of beacons) voxelizeObject(b.g, 0.07, voxCache, 5);
-    for (const o of gateObjs) voxelizeObject(o.g, 0.1, voxCache, 5);
-    for (const c of coinList) voxelizeObject(c.pivot, 0.05, voxCache, 5);
+    // Kostky jsou hrubší a mají viditelné spáry a odstíny (applyVoxelLook), jako voxelové avatary v profilu.
+    voxelizeObject(hero.g, 0.045, voxCache, 5, true);
+    for (const m of members) voxelizeObject(m.h.g, 0.07, crewCache, 4, true);
+    voxelizeObject(boss.root, 0.14, voxCache, 5, true);
+    for (const u of ufos) voxelizeObject(u.g, 0.14, voxCache, 5, true);
+    for (const r of rockets) voxelizeObject(r.g, 0.14, voxCache, 5, true);
+    for (const b of blobs) voxelizeObject(b.g, 0.07, voxCache, 4, true);
+    for (const b of beacons) voxelizeObject(b.g, 0.09, voxCache, 4, true);
+    for (const o of gateObjs) voxelizeObject(o.g, 0.1, voxCache, 5, true);
+    for (const c of coinList) voxelizeObject(c.pivot, 0.07, voxCache, 5, true);
+    for (const r of rocks) voxelizeObject(r.m, 0.17, voxCache, 6, true);
+    for (const c of crystals) voxelizeObject(c.g, 0.1, voxCache, 4, true);
+    voxelizeObject(satellite, 0.4, voxCache, 4, true);
 
     // ----- Velikost
     const resize = () => {
@@ -1749,7 +1798,9 @@ export function RunnerGame({
         c.g.visible = p < 1;
         c.g.position.set(130 - p * 260, c.y - p * 117, c.z);
       }
-      // Silnice: pruhy se posouvají
+      // Silnice: pruhy i kostkové dlaždice se posouvají
+      road.position.z = -210 + (sim.d % ROAD_TILE);
+      for (const c of curbs) c.position.z = -210 + (sim.d % 0.5);
       for (const dsh of dashes) {
         const z = -220 + ((dsh.i * 8 + sim.d) % 240);
         dsh.mesh.position.z = z;

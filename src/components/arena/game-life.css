@@ -1,0 +1,400 @@
+/* Oživení klasických her (GameLife). Pozadí je za obsahem (z-index -1 v izolované .arena-stage),
+   kamarád a kombo stojí na pixelové zemi dole, výbuchy kostiček letí nad obsahem a neberou kliknutí.
+   Animuje se jen transform a opacity; obě nastavení omezeného pohybu všechno zastaví. */
+
+.glife {
+  --gl-a: #ffc933;
+  --gl-b: #8fd0ff;
+  --gl-sky: #141a46;
+  --gl-hill-far: #1d2a63;
+  --gl-hill-near: #182253;
+  --gl-ground: #10183d;
+  --gl-grass: #3fbf7f;
+}
+.glife[data-arena="race"] { --gl-a: #ff8a6b; --gl-b: #ffc933; --gl-hill-far: #2b1f5e; --gl-hill-near: #241a52; --gl-grass: #ff8a6b; }
+.glife[data-arena="gold"] { --gl-a: #ffc933; --gl-b: #ff8a6b; --gl-hill-far: #2a2350; --gl-hill-near: #221c45; --gl-grass: #e8b23a; }
+.glife[data-arena="streak"] { --gl-a: #b49cff; --gl-b: #8fd0ff; --gl-hill-far: #23205f; --gl-hill-near: #1c1a52; --gl-grass: #b49cff; }
+.glife[data-arena="survival"] { --gl-a: #7ee0b0; --gl-b: #ffc933; --gl-hill-far: #173a4a; --gl-hill-near: #12303f; --gl-grass: #3fbf7f; }
+.glife[data-arena="teams"] { --gl-a: #8fd0ff; --gl-b: #b49cff; --gl-hill-far: #18305e; --gl-hill-near: #13284f; --gl-grass: #5ab8ff; }
+
+.glife-content {
+  position: relative;
+  z-index: 1;
+  padding-block-end: 4.75rem;
+}
+
+/* ----- Svět za hrou */
+
+.glife-world {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.glife-world > span { position: absolute; display: block; }
+
+.glife-glow {
+  inset: -20% -10% auto;
+  block-size: 80%;
+  background:
+    radial-gradient(ellipse at 18% 30%, color-mix(in srgb, var(--gl-a) 22%, transparent), transparent 55%),
+    radial-gradient(ellipse at 82% 20%, color-mix(in srgb, var(--gl-b) 20%, transparent), transparent 52%);
+  animation: glife-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes glife-breathe {
+  from { opacity: 0.65; transform: translate3d(-2%, 0, 0) scale(1); }
+  to { opacity: 1; transform: translate3d(2%, 2%, 0) scale(1.06); }
+}
+
+.glife-stars {
+  inset: 0 0 30%;
+  background:
+    linear-gradient(#fff2d4, #fff2d4) 6% 18% / 3px 3px no-repeat,
+    linear-gradient(var(--gl-a), var(--gl-a)) 14% 52% / 4px 4px no-repeat,
+    linear-gradient(#fff2d4, #fff2d4) 27% 9% / 3px 3px no-repeat,
+    linear-gradient(var(--gl-b), var(--gl-b)) 38% 34% / 3px 3px no-repeat,
+    linear-gradient(#fff2d4, #fff2d4) 49% 14% / 4px 4px no-repeat,
+    linear-gradient(var(--gl-a), var(--gl-a)) 63% 41% / 3px 3px no-repeat,
+    linear-gradient(#fff2d4, #fff2d4) 71% 8% / 3px 3px no-repeat,
+    linear-gradient(var(--gl-b), var(--gl-b)) 86% 29% / 4px 4px no-repeat,
+    linear-gradient(#fff2d4, #fff2d4) 94% 55% / 3px 3px no-repeat;
+  opacity: 0.55;
+  animation: glife-twinkle 3.6s steps(3) infinite alternate;
+}
+@keyframes glife-twinkle { to { opacity: 0.95; } }
+
+/* Kostičky, které pomalu stoupají a otáčejí se (každá má jinou dráhu podle --i). */
+.glife-drift { inset: 0; }
+.glife-drift i {
+  position: absolute;
+  inset-inline-start: var(--left);
+  inset-block-end: -30px;
+  inline-size: var(--size);
+  block-size: var(--size);
+  background: var(--c);
+  box-shadow:
+    inset -3px -3px 0 rgb(0 0 0 / 0.28),
+    inset 3px 3px 0 rgb(255 255 255 / 0.35);
+  opacity: 0;
+  animation: glife-rise var(--dur) linear infinite;
+  animation-delay: calc(var(--i) * -1.9s);
+}
+@keyframes glife-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  12% { opacity: 0.22; }
+  80% { opacity: 0.16; }
+  100% { opacity: 0; transform: translate3d(30px, -620px, 0) rotate(360deg); }
+}
+
+/* Pixelové kopce: dvě vrstvy se schodovitým obrysem, které pomalu ujíždějí (paralaxa). */
+.glife-hills {
+  inset-inline: 0 -50%;
+  inset-block-end: 26px;
+  background-repeat: repeat-x;
+  animation: glife-pan linear infinite;
+}
+.glife-hills-far {
+  block-size: 64px;
+  background-image: linear-gradient(var(--gl-hill-far), var(--gl-hill-far));
+  clip-path: polygon(0 100%, 0 60%, 4% 60%, 4% 40%, 9% 40%, 9% 20%, 14% 20%, 14% 45%, 20% 45%, 20% 65%, 26% 65%, 26% 35%, 31% 35%, 31% 15%, 36% 15%, 36% 40%, 43% 40%, 43% 70%, 50% 70%, 50% 60%, 54% 60%, 54% 40%, 59% 40%, 59% 20%, 64% 20%, 64% 45%, 70% 45%, 70% 65%, 76% 65%, 76% 35%, 81% 35%, 81% 15%, 86% 15%, 86% 40%, 93% 40%, 93% 70%, 100% 70%, 100% 100%);
+  animation-duration: 60s;
+}
+.glife-hills-near {
+  block-size: 40px;
+  background-image: linear-gradient(var(--gl-hill-near), var(--gl-hill-near));
+  clip-path: polygon(0 100%, 0 50%, 6% 50%, 6% 25%, 12% 25%, 12% 55%, 19% 55%, 19% 30%, 24% 30%, 24% 60%, 33% 60%, 33% 20%, 39% 20%, 39% 50%, 50% 50%, 50% 50%, 56% 50%, 56% 25%, 62% 25%, 62% 55%, 69% 55%, 69% 30%, 74% 30%, 74% 60%, 83% 60%, 83% 20%, 89% 20%, 89% 50%, 100% 50%, 100% 100%);
+  animation-duration: 34s;
+}
+@keyframes glife-pan { to { transform: translate3d(-33.333%, 0, 0); } }
+
+.glife-ground {
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 28px;
+  background:
+    linear-gradient(var(--gl-grass), var(--gl-grass)) 0 0 / 100% 5px no-repeat,
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 0 50%, transparent 50%) 0 5px / 24px 23px,
+    var(--gl-ground);
+}
+
+/* ----- Kamarád a kombo */
+
+.glife-buddy-row {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 18px;
+  inset-block-end: 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.glife-buddy {
+  position: relative;
+  display: block;
+  inline-size: 60px;
+  block-size: 60px;
+}
+.glife-buddy-body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 100%;
+  animation: glife-idle 2.4s ease-in-out infinite;
+}
+.glife-buddy-body img {
+  inline-size: 60px;
+  block-size: 60px;
+  object-fit: contain;
+  image-rendering: auto;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gl-a) 22%, #10183d);
+  box-shadow:
+    0 0 0 3px #0b1030,
+    0 0 0 5px color-mix(in srgb, var(--gl-a) 70%, transparent),
+    0 6px 0 3px #0b1030;
+}
+.glife-buddy-emoji {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  font-size: 2rem;
+  border-radius: 14px;
+  background: #1a2156;
+  box-shadow: 0 0 0 3px #0b1030, 0 6px 0 3px #0b1030;
+}
+.glife-buddy-shadow {
+  position: absolute;
+  inset-inline: 8px;
+  inset-block-end: -8px;
+  block-size: 6px;
+  background: rgb(0 0 0 / 0.35);
+  animation: glife-shadow 2.4s ease-in-out infinite;
+}
+@keyframes glife-idle {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(-5px) scale(0.98, 1.03); }
+  55% { transform: translateY(-5px) scale(0.98, 1.03); }
+  92% { transform: translateY(0) scale(1.04, 0.96); }
+}
+@keyframes glife-shadow { 50% { transform: scaleX(0.8); opacity: 0.6; } }
+
+.glife-buddy[data-mood="cheer"] .glife-buddy-body { animation: glife-cheer 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.glife-buddy[data-mood="oops"] .glife-buddy-body { animation: glife-oops 0.55s ease-in-out both; }
+@keyframes glife-cheer {
+  0% { transform: translateY(0) scale(1.1, 0.88); }
+  30% { transform: translateY(-34px) scale(0.92, 1.1) rotate(-8deg); }
+  55% { transform: translateY(-38px) rotate(10deg); }
+  80% { transform: translateY(0) scale(1.12, 0.88); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes glife-oops {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-6px) rotate(-7deg); }
+  40% { transform: translateX(6px) rotate(6deg); }
+  60% { transform: translateX(-4px) rotate(-4deg); }
+  80% { transform: translateX(3px) rotate(2deg); }
+}
+
+.glife-buddy-pops i {
+  position: absolute;
+  inset-inline-start: calc(10px + var(--i) * 16px);
+  inset-block-start: -6px;
+  font-style: normal;
+  font-size: 1.1rem;
+  opacity: 0;
+  animation: glife-pop-up 0.95s ease-out both;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+@keyframes glife-pop-up {
+  0% { opacity: 0; transform: translateY(6px) scale(0.4); }
+  25% { opacity: 1; transform: translateY(-14px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-46px) scale(0.9); }
+}
+.glife-buddy-sweat {
+  position: absolute;
+  inset-inline-end: -10px;
+  inset-block-start: -4px;
+  font-size: 1.05rem;
+  animation: glife-sweat 0.9s ease-in both;
+}
+@keyframes glife-sweat {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(8px, 18px); }
+}
+
+.glife-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-block-end: 6px;
+  padding: 4px 10px 4px 8px;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #16132b;
+  background: var(--gl-a);
+  box-shadow: 0 0 0 3px #0b1030, 0 5px 0 3px #0b1030;
+  animation: glife-combo-pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+.glife-combo[data-hot] { background: linear-gradient(135deg, #ffc933, #ff8a6b); }
+.glife-combo[data-hot] .glife-combo-fire { animation: glife-flicker 0.4s steps(2) infinite; }
+.glife-combo-n { font-variant-numeric: tabular-nums; }
+@keyframes glife-combo-pop {
+  0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+  70% { transform: scale(1.18) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes glife-flicker { 50% { transform: scale(1.18) translateY(-1px); } }
+
+/* ----- Reakce celé plochy */
+
+.glife.glife-kick[data-flash="ok"] > .glife-world .glife-glow { animation: glife-flash-ok 0.6s ease-out; }
+.glife.glife-kick[data-flash="miss"] > .glife-content { animation: glife-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+.glife.glife-kick[data-flash="miss"] > .glife-world .glife-glow { animation: glife-flash-miss 0.5s ease-out; }
+@keyframes glife-flash-ok {
+  0% { opacity: 1; transform: scale(1.25); filter: hue-rotate(60deg) brightness(1.6); }
+  100% { opacity: 0.8; transform: scale(1); }
+}
+@keyframes glife-flash-miss {
+  0% { opacity: 1; filter: hue-rotate(150deg) saturate(2); }
+  100% { opacity: 0.8; }
+}
+@keyframes glife-shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+  40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+
+/* ----- Výbuchy kostiček nad obsahem */
+
+.glife-fx {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.glife-cube {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  inline-size: var(--s);
+  block-size: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  background: var(--c);
+  box-shadow: inset -2px -2px 0 rgb(0 0 0 / 0.3), inset 2px 2px 0 rgb(255 255 255 / 0.45);
+  animation: glife-burst 0.9s cubic-bezier(0.15, 0.75, 0.35, 1) forwards;
+}
+@keyframes glife-burst {
+  0% { transform: translate(0, 0) rotate(0) scale(0.4); opacity: 1; }
+  45% { transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) * 0.6)) scale(1); opacity: 1; }
+  100% { transform: translate(calc(var(--dx) * 1.1), calc(var(--dy) + 70px)) rotate(var(--r)) scale(0.6); opacity: 0; }
+}
+.glife-cube-miss { animation: glife-crumble 0.7s ease-in forwards; }
+@keyframes glife-crumble {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(var(--r)); opacity: 0; }
+}
+.glife-ring {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  inline-size: 24px;
+  block-size: 24px;
+  margin: -12px 0 0 -12px;
+  border: 3px solid #fff2d4;
+  animation: glife-ring 0.5s ease-out forwards;
+}
+@keyframes glife-ring {
+  0% { transform: scale(0.3) rotate(0); opacity: 1; }
+  100% { transform: scale(3.2) rotate(45deg); opacity: 0; }
+}
+.glife-plus {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  translate: -50% -50%;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.5rem;
+  color: #ffc933;
+  -webkit-text-stroke: 4px #16132b;
+  paint-order: stroke fill;
+  animation: glife-plus 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards;
+}
+@keyframes glife-plus {
+  0% { transform: translateY(0) scale(0.4); opacity: 0; }
+  25% { transform: translateY(-24px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-64px) scale(1); opacity: 0; }
+}
+
+/* ----- Ovládání her: krátký náběh obsahu, živější tlačítka a statistiky */
+
+.glife-content > * { animation: glife-enter 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+.glife-content > :nth-child(2) { animation-delay: 0.05s; }
+.glife-content > :nth-child(3) { animation-delay: 0.1s; }
+.glife-content > :nth-child(n + 4) { animation-delay: 0.15s; }
+@keyframes glife-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.glife-content .fs-classic > * { animation: glife-enter 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+.glife-content .fs-classic > :nth-child(2) { animation-delay: 0.06s; }
+.glife-content .fs-classic > :nth-child(3) { animation-delay: 0.12s; }
+.glife-content .fs-classic > :nth-child(n + 4) { animation-delay: 0.18s; }
+
+/* `translate` se skládá s případným transform tlačítka (otáčení karet pexesa apod. zůstane). */
+.glife-content button:not(:disabled) {
+  transition: translate 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.4), filter 0.16s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glife-content button:not(:disabled):hover { translate: 0 -2px; filter: brightness(1.08); }
+}
+.glife-content button:not(:disabled):active { translate: 0 2px; filter: brightness(0.95); transition-duration: 0.06s; }
+
+.glife-stat { display: inline-block; animation: glife-stat 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.6); }
+@keyframes glife-stat {
+  0% { transform: scale(1.5); color: var(--gl-a); }
+  100% { transform: scale(1); }
+}
+
+/* Úvodní obrazovka: emoji hry poskakuje a třpytí se. */
+.glife .game-intro-emoji {
+  position: relative;
+  animation: glife-emoji 2.8s ease-in-out infinite;
+  box-shadow: 0 0 0 3px #0b1030, 0 6px 0 3px #0b1030, 0 0 28px -4px color-mix(in srgb, var(--gl-a) 60%, transparent);
+}
+@keyframes glife-emoji {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+@media (max-width: 640px) {
+  .glife-buddy, .glife-buddy-body img { inline-size: 48px; block-size: 48px; }
+  .glife-buddy-emoji { inline-size: 46px; block-size: 46px; font-size: 1.6rem; }
+  .glife-content { padding-block-end: 4rem; }
+  .glife-drift i:nth-child(n + 8) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glife *, .glife *::before, .glife *::after, .glife.glife-kick > * { animation: none !important; transition: none !important; }
+  .glife-drift { display: none !important; }
+}
+:root[data-motion="off"] .glife *,
+:root[data-motion="off"] .glife *::before,
+:root[data-motion="off"] .glife *::after,
+:root[data-motion="off"] .glife.glife-kick > * { animation: none !important; transition: none !important; }
+:root[data-motion="off"] .glife-drift { display: none !important; }
+
+@media print, (forced-colors: active) {
+  .glife-world, .glife-buddy-row, .glife-fx { display: none; }
+}
