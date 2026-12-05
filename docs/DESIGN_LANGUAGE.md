@@ -76,6 +76,8 @@ On the homepage only, `home-world/backdrop.css` integrates that same footer cont
 
 On `/prehled`, the dashboard's starfield continues behind the footer link panel, with the original colored border across the top of the footer.
 
+On `/profil`, the seasonal artwork sits behind the standard footer and adds no height below the links.
+
 ## Závod proměn (2026-12-04)
 
 `/cs/zavod-promen` is an unlisted Czech racing game with `noindex` metadata. Other locales redirect to the Czech route. Code lives in `src/features/zavod-promen/`, and three.js loads through a dynamic import in `RaceGame.tsx`. The four racers load the profile's Draco avatar models while the track is built. A detailed procedural voxel figure covers a missing or failed asset. Cars, sailboats and planes use the profile meshes and the avatar's palette and form options. The loading screen covers mesh uploads, and contact decals ground racers on the track. The shared cube dissolve samples the outgoing pose and lands on the prepared destination pose in the race's one-second transformation window. Both motion settings apply, with instant form changes when motion is reduced.
