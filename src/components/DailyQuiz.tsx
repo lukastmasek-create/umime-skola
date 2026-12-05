@@ -381,21 +381,24 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
           </fieldset>
 
           <fieldset>
-            <legend className="mb-2 text-sm font-bold">
-              {t.difficulty}: {t.levels[difficulty - 1]}
-            </legend>
+            <legend className="mb-2 text-sm font-bold">{t.difficulty}: {t.levels[difficulty - 1]}</legend>
             <div className="flex flex-wrap gap-2">
               {[1, 2, 3, 4, 5].map((n) => (
-                <button
+                <label
                   key={n}
-                  type="button"
-                  aria-pressed={difficulty === n}
-                  aria-label={`${n} – ${t.levels[n - 1]}`}
-                  onClick={() => setDifficulty(n)}
-                  className={`pill min-w-14 px-3 py-1.5 text-sm font-bold transition ${difficulty === n ? "accent-fill" : "bg-[var(--surface-muted)] hover:-translate-y-0.5"}`}
+                  className={`pill flex min-h-11 cursor-pointer items-center gap-2 px-3 py-1.5 text-sm font-bold ${difficulty === n ? "accent-fill" : "bg-[var(--surface-muted)]"}`}
                 >
-                  {n} ★
-                </button>
+                  <input
+                    type="radio"
+                    name="daily-quiz-difficulty"
+                    checked={difficulty === n}
+                    onChange={() => setDifficulty(n)}
+                    aria-label={`${n} – ${t.levels[n - 1]}`}
+                    className="h-4 w-4 shrink-0"
+                    style={{ accentColor: "var(--foreground)" }}
+                  />
+                  <span aria-hidden="true">{n} ★</span>
+                </label>
               ))}
             </div>
           </fieldset>
