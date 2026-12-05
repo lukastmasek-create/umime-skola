@@ -1,0 +1,97 @@
+.island-world {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #536a74;
+  border-radius: 14px;
+  background: #102b3c;
+  color: #fff0d4;
+  box-shadow: 0 8px 0 #071c2a, 0 24px 60px #06152152;
+  isolation: isolate;
+}
+
+.island-world-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #173346;
+  border-bottom: 1px solid #587071;
+}
+
+.island-world-weather { display: flex; align-items: center; gap: 9px; font-size: 1rem; color: #cbd9cf; }
+.island-world-weather > span:first-child { color: #ffe3a5; font-size: 1.35rem; }
+.island-world-weather-dot { width: 5px; height: 5px; border-radius: 50%; background: #9dc79d; }
+.island-world .island-world-map-toggle { min-height: 44px; padding: 7px 12px; border: 1px solid #5b7780; border-radius: 6px; background: #233f4e; color: #fff0d4; font: inherit; font-size: 1rem; cursor: pointer; }
+.island-world .island-world-map-toggle[aria-pressed="true"] { background: #ddd1a9; border-color: #f3dfa9; color: #1b3540; }
+.island-world-viewport { position: relative; aspect-ratio: 8 / 5; width: 100%; background: #142e47; overflow: hidden; }
+.island-world-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; image-rendering: pixelated; cursor: crosshair; }
+.island-world-canvas:focus-visible { outline: 3px solid #ffdc8c; outline-offset: -5px; }
+.island-world-compass { position: absolute; top: 16px; right: 18px; display: grid; justify-items: center; gap: 0; color: #d3cbac; pointer-events: none; text-shadow: 1px 2px #12283b; }
+.island-world-compass span { font-size: 1rem; line-height: 1; }
+.island-world-compass i { font-size: 2rem; font-style: normal; }
+.island-world-scene-label { position: absolute; left: 20px; top: 20px; display: grid; gap: 1px; color: #d6dac8; text-shadow: 1px 2px #0e273b; pointer-events: none; }
+.island-world-scene-label > span { font-size: 1rem; letter-spacing: .16em; }
+.island-world-scene-label strong { font-family: var(--font-heading), monospace; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1; font-weight: 500; color: #f6e1af; }
+.island-world-scene-label small { margin-top: 5px; font-size: 1rem; opacity: .8; }
+.island-world-unavailable { position: absolute; inset: 30%; padding: 16px; border: 1px solid #76909a; background: #193449; color: #fff0d4; }
+.island-world-command { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border-top: 1px solid #536b6e; border-bottom: 1px solid #37525f; background: #142e40; }
+.island-world-current { display: grid; gap: 3px; min-width: 0; }
+.island-world-current-label { color: #a4bdbf; font-size: 1rem; }
+.island-world-current strong { color: #fff0d4; font-size: 1.125rem; line-height: 1.35; }
+.island-world-current > span:last-child { color: #c3d0c7; font-size: 1rem; }
+.island-world .island-world-interact { display: flex; align-items: center; justify-content: center; gap: 12px; flex-shrink: 0; max-width: 50%; min-height: 48px; padding: 12px 16px; border: 1px solid #f4d18c; border-radius: 6px; background: #e6bb77; color: #25353a; box-shadow: 0 3px 0 #8e744d; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.island-world-interact kbd { display: grid; place-items: center; min-width: 24px; height: 25px; padding: 1px 4px; background: #fff1c8; border: 1px solid #987e58; border-radius: 3px; font-family: inherit; font-size: 1rem; }
+.island-world .island-world-interact:disabled { background: #374e56; border-color: #627476; box-shadow: 0 2px 0 #1c3440; color: #b6c1bd; cursor: default; }
+.island-world-instructions { margin: 0; padding: 14px 18px 8px; color: #c2cec5; font-size: 1rem; line-height: 1.6; }
+.island-world-instructions span { color: #a1b7bb; white-space: normal; }
+.island-world-destinations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px 18px 12px; }
+.island-world .island-world-destination { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; padding: 9px 10px; text-align: left; background: #1b3648; border: 1px solid #3c5965; border-radius: 6px; color: #e2e5d6; font: inherit; font-size: 1rem; line-height: 1.4; cursor: pointer; transition: background 160ms ease, border-color 160ms ease; }
+.island-world .island-world-destination:hover { background: #284354; border-color: var(--island-place); }
+.island-world .island-world-destination[data-nearby="true"], .island-world .island-world-destination[data-target="true"] { background: #29444f; border-color: var(--island-place); }
+.island-world-destination-number { display: grid; place-items: center; flex: 0 0 24px; min-height: 26px; border-radius: 3px; background: var(--island-place); color: #23363e; font-weight: 700; font-variant-numeric: tabular-nums; }
+.island-world-destination > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+.island-world-destination-visited { margin-left: auto; color: #a7d2aa; font-size: 1rem; }
+.island-world .island-world-destination:disabled { opacity: .65; cursor: default; }
+.island-world .island-world-status { margin: 0; min-height: 2.7rem; padding: 0 18px 12px; font-size: 1rem; line-height: 1.5; color: #aebfba; }
+.island-world-mobile-controls { display: none; }
+.island-world button:focus-visible { outline: 3px solid #ffe7a4; outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .island-world-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .island-world-toolbar { padding: 10px 12px; gap: 6px; }
+  .island-world-weather-dot { display: none; }
+  .island-world-viewport { aspect-ratio: 1; min-height: 290px; }
+  .island-world-scene-label { left: 13px; top: 15px; padding: 6px 8px; background: #142e47c9; border-radius: 4px; }
+  .island-world-scene-label small { display: none; }
+  .island-world-compass { right: 12px; top: 12px; }
+  .island-world-command { align-items: stretch; flex-direction: column; padding: 12px; gap: 12px; }
+  .island-world .island-world-interact { width: 100%; max-width: 100%; }
+  .island-world-interact kbd { display: none; }
+  .island-world-current { grid-template-columns: 1fr auto; column-gap: 8px; }
+  .island-world-current > span:last-child { grid-column: 1 / -1; }
+  .island-world-instructions { padding: 12px 12px 6px; }
+  .island-world-instructions span { display: none; }
+  .island-world-destinations { padding: 8px 12px 12px; gap: 7px; }
+  .island-world .island-world-destination { gap: 7px; padding: 9px 8px; }
+  .island-world .island-world-status { padding: 0 12px 12px; }
+  .island-world-mobile-controls { display: flex; justify-content: center; gap: 10px; padding: 14px 12px 2px; }
+  .island-world-mobile-controls button { width: 54px; height: 48px; border: 1px solid #6c8286; border-bottom-width: 4px; border-radius: 6px; background: #2a4554; color: #f9e8c5; font-size: 1.5rem; touch-action: none; user-select: none; }
+  .island-world-mobile-controls button:active { background: #4a636a; border-bottom-width: 2px; }
+}
+
+@media (max-width: 359px) {
+  .island-world-destinations { grid-template-columns: 1fr; }
+  .island-world-current { grid-template-columns: 1fr; }
+  .island-world .island-world-map-toggle { padding-inline: 8px; }
+  .island-world-toolbar { align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .island-world *, .island-world *::before, .island-world *::after { animation: none !important; transition: none !important; }
+}
+html[data-motion="off"] .island-world *, html[data-motion="off"] .island-world *::before, html[data-motion="off"] .island-world *::after { animation: none !important; transition: none !important; }
