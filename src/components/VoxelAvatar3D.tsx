@@ -9,7 +9,7 @@ import {
   disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle,
   type MorphStage, type VoxelMorph, type VoxelPose,
 } from "./voxel-morph";
-import { compileVoxelForms, createVoxelFigure, createVoxelForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
+import { compileVoxelForms, createVoxelFigure, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { FormState } from "./Avatar3D";
 
 const HEIGHT = 1.9;
@@ -169,7 +169,7 @@ export default function VoxelAvatar3D({
           leaving.group.visible = false;
           retired.push(leaving);
         }
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, { stage: ready?.warm ? null : stage });
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, { stage: ready?.warm ? null : stage, style: morphStyleForForm(list[index]) });
         else prepareNext();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
@@ -182,7 +182,7 @@ export default function VoxelAvatar3D({
       shape = null;
       shapeIndex = -1;
       figure.group.visible = true;
-      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, { stage });
+      if (!still) morph = startVoxelMorph(pivot, figure.group, figure.capture(), inFlight ?? leavingPose, { stage, style: "cascade" });
       else prepareNext();
       return { on: false, back: false };
     };

@@ -4,7 +4,7 @@ import {
   type AvatarForm, type BeamSpec, type EmitterSpec, type FigureTraits, type FormModel, type FormMotion, type FormRole,
   type LightSpec, type Mat, type Paint, type PartSpec, type RingSpec,
 } from "@/lib/voxel-forms";
-import { glowTexture, type VoxelPose } from "./voxel-morph";
+import { glowTexture, type VoxelMorphStyle, type VoxelPose } from "./voxel-morph";
 
 // Sestavení tvaru je rozdělené na dvě části, aby proměna nezadrhávala:
 // 1. Šablona (jednou na tvar a volby): model z mřížky převedený na stěny kostiček. Skryté stěny mezi sousedními
@@ -21,6 +21,18 @@ const MAX_HALO_POINTS = 48;
 const MAX_TEMPLATES = 40;
 const MAX_PALETTES = 4;
 const MAX_POOLED = 48;
+
+const FORM_MORPH_STYLE: Record<FormMotion, VoxelMorphStyle> = {
+  drive: "weave",
+  hover: "spiral",
+  spin: "bloom",
+  sail: "cascade",
+  still: "bloom",
+};
+
+export function morphStyleForForm(form: AvatarForm): VoxelMorphStyle {
+  return FORM_MORPH_STYLE[FORM_MOTION[form.kind]];
+}
 
 export type VoxelFormObject = {
   group: THREE.Group;

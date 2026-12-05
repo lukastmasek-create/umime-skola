@@ -22,7 +22,7 @@ import {
   captureVoxelPose, disposeVoxelMorphPool, prewarmVoxelMorph, startVoxelMorph, warmVoxelTarget, whenIdle,
   type MorphStage, type VoxelMorph, type VoxelPose,
 } from "./voxel-morph";
-import { compileVoxelForms, createVoxelForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
+import { compileVoxelForms, createVoxelForm, morphStyleForForm, prewarmVoxelForms, type VoxelFormObject } from "./voxel-form";
 import type { AvatarForm } from "@/lib/voxel-forms";
 
 export type FormState = { on: boolean; back: boolean };
@@ -325,7 +325,7 @@ export default function Avatar3D({
           retired.push(leaving);
         }
         // Nepřipravený tvar se předkompiluje v druhém snímku proměny, během rozletu kostek.
-        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, { stage: ready?.warm ? null : stage });
+        if (!still) morph = startVoxelMorph(pivot, shape.group, shape.capture(), inFlight ?? start, { stage: ready?.warm ? null : stage, style: morphStyleForForm(list[index]) });
         else prepareNext();
         return { on: true, back: shapeIndex >= list.length - 1 };
       }
@@ -341,7 +341,7 @@ export default function Avatar3D({
       const character = captureVoxelPose(model, pivot);
       if (character && !still) {
         model.visible = false;
-        morph = startVoxelMorph(pivot, model, character, inFlight ?? leavingPose, { stage });
+        morph = startVoxelMorph(pivot, model, character, inFlight ?? leavingPose, { stage, style: "cascade" });
       } else prepareNext();
       return { on: false, back: false };
     };
