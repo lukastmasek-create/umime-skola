@@ -9,6 +9,7 @@ import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { getAvatarModel } from "@/lib/avatars3d";
 import { useAccount } from "@/lib/use-account";
 import { GameResultStat } from "@/components/arena/GameResultStat";
+import { emitGameLifecycle } from "@/components/arena/game-life-bus";
 
 // Která hra, kurz a obtížnost se hraje: FinishCard podle toho ukládá osobní rekord.
 export type ClassicSession = { game: string; course: string; level: number; newBestLabel: string; bestLabel: string };
@@ -103,6 +104,7 @@ export function FinishCard({
   useEffect(() => {
     if (sent.current) return;
     sent.current = true;
+    emitGameLifecycle(outcome === "lost" ? "incorrect" : "complete");
     if (xp > 0) {
       fetch("/api/xp", {
         method: "POST",

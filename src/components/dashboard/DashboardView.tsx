@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/Avatar";
+import { CourseCompanion } from "@/components/CourseCompanion";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { useAccount } from "@/lib/use-account";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -139,6 +140,7 @@ export function DashboardView({
       <div className="dash-main">
         <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
 
+        <div className="dashboard-companion-slot"><CourseCompanion welcome settings={false} /></div>
         <div className={`dash-layout${guest ? " dash-layout--guest" : ""}`}>
           <div className="dash-primary">
             <h2 className="sr-only">{t.destinations}</h2>

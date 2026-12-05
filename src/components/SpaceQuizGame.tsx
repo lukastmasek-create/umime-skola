@@ -1,5 +1,6 @@
 "use client";
 
+import { CourseCompanion, useCompanionController } from "@/components/CourseCompanion";
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { Icon } from "@/components/Icon";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
@@ -239,6 +240,7 @@ export function SpaceQuizGame({
   // Obtížnost kurzu 1–5: určuje délku kola.
   level?: number;
 }) {
+  const companion = useCompanionController();
   const base = getGameText(locale);
   const fbText = getAnswerFeedbackText(locale);
   const ui = getGamesUiText(locale);
@@ -400,6 +402,7 @@ export function SpaceQuizGame({
     setHintsLeft((n) => n - 1);
     engineRef.current?.setHint?.(out);
     sfx("pickup");
+    companion.emit("hint");
   }
 
   function loadQuestion(q: GameQuestion, index: number, total: number) {
@@ -433,6 +436,7 @@ export function SpaceQuizGame({
   }
 
   function startRun(only?: GameQuestion[]) {
+    companion.emit("start");
     setToast(null);
     unlockAudio();
     const pool = only && only.length > 0 ? only : source;
@@ -500,6 +504,7 @@ export function SpaceQuizGame({
   }
 
   function recordAnswer(id: string | undefined, correct: boolean) {
+    companion.emit(correct ? "correct" : "incorrect");
     if (id) answersRef.current.push({ id, correct });
   }
 
@@ -515,6 +520,7 @@ export function SpaceQuizGame({
   }
 
   function finishRun(survived: boolean) {
+    companion.emit(survived ? "complete" : "incorrect");
     reportAnswers();
     engineRef.current?.loadQuestion([], 0, {
       fireCooldown: isGalaxy ? SPACE_FIRE_COOLDOWN : BASE_FIRE_COOLDOWN,
@@ -1037,6 +1043,7 @@ export function SpaceQuizGame({
           </h1>
           <p className="text-sm text-[var(--muted)]">{courseTitle}</p>
         </div>
+        <CourseCompanion cue={companion.cue} />
         <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
           <button
             type="button"

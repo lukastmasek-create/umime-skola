@@ -14,6 +14,7 @@ import "./home-advent.css";
 import "./home-hero-depth.css";
 import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
+import { CourseCompanion } from "@/components/CourseCompanion";
 import { AdventCalendar } from "@/components/AdventCalendar";
 import { getTestText } from "@/i18n/test";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
@@ -135,6 +136,7 @@ export default async function Home({
                   {a.accountLink}
                 </Link>
               </p>
+              <div className="home-companion-slot"><CourseCompanion welcome settings={false} guestAvatar="fox" /></div>
             </div>
             <div className="home-dashboard-entry-depth">
             <aside className="home-dashboard-entry home-main-frame hero-in" style={{ ["--d" as string]: "0.43s" }} aria-labelledby="home-dashboard-title">

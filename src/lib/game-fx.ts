@@ -186,6 +186,18 @@ export function sfx(name: Sfx) {
   SOUNDS[name]();
 }
 
+// Soft procedural clap, synchronized with actual hand contact in the companion scene.
+// A stable pitch and timbre per avatar keeps its identity without adding audio files.
+let lastCompanionClap = 0;
+export function playCompanionClap(avatarId: string) {
+  if (typeof document === "undefined" || document.hidden || isMuted()) return;
+  const now=performance.now();if(now-lastCompanionClap<100)return;lastCompanionClap=now;
+  let hash=0;for(let i=0;i<avatarId.length;i++)hash=(Math.imul(hash,31)+avatarId.charCodeAt(i))>>>0;
+  noise(.065,.035);
+  const freq=460+hash%230;
+  play([{freq,to:freq*.78,dur:.085,type:hash%3===0?"sine":"triangle",vol:.035}]);
+}
+
 // Vznášející se text (+15, ×2, názvy bonusů), který se vykreslí a rozplyne.
 export type FloatText = { x: number; y: number; text: string; color: string; life: number };
 

@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { getAvatarStills } from "@/lib/avatars3d";
+import { CourseCompanion, useCompanionController } from "@/components/CourseCompanion";
 import type { ArenaTone } from "@/lib/games";
 import { prefersReducedMotion } from "@/lib/motion";
-import { useAccount } from "@/lib/use-account";
-import { onGameAnswer } from "./game-life-bus";
+import { onGameAnswer, onGameLifecycle } from "./game-life-bus";
 import "./game-life.css";
 
 // Oživení klasických her (stejný pocit jako u akčních her typu Stínový bojovník nebo Matematický běh):
@@ -25,31 +24,26 @@ const GUEST_BUDDY: Record<ArenaTone, string> = {
 
 const CUBE_COLORS = ["#ffc933", "#7ee0b0", "#8fd0ff", "#ff8a6b", "#b49cff", "#fff2d4"];
 const DRIFT = Array.from({ length: 14 }, (_, i) => i);
-const CHEERS = ["⭐", "💖", "✨"];
-
-type Mood = "idle" | "cheer" | "oops";
 
 export function GameLife({
   tone,
-  emoji,
   className = "",
   contentClassName = "",
+  started = false,
   children,
 }: {
   tone: ArenaTone;
   emoji: string;
   className?: string;
   contentClassName?: string;
+  started?: boolean;
   children: ReactNode;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const fx = useRef<HTMLDivElement>(null);
   const lastPoint = useRef<{ x: number; y: number } | null>(null);
-  const [mood, setMood] = useState<{ kind: Mood; n: number }>({ kind: "idle", n: 0 });
+  const {cue,emit} = useCompanionController();
   const [combo, setCombo] = useState(0);
-  const [account] = useAccount();
-  const avatarId = account?.loggedIn ? account.avatar : null;
-  const portrait = getAvatarStills(avatarId)?.portrait ?? getAvatarStills(GUEST_BUDDY[tone])?.portrait ?? null;
 
   useEffect(() => {
     const el = stage.current;
@@ -75,13 +69,12 @@ export function GameLife({
     };
   }, []);
 
+  useEffect(() => { if(started)emit("start"); }, [started,emit]);
   useEffect(() => {
-    let moodTimer = 0;
+    const offLifecycle = onGameLifecycle(emit);
     const off = onGameAnswer(({ ok }) => {
       setCombo((c) => (ok ? c + 1 : 0));
-      setMood((m) => ({ kind: ok ? "cheer" : "oops", n: m.n + 1 }));
-      window.clearTimeout(moodTimer);
-      moodTimer = window.setTimeout(() => setMood((m) => ({ kind: "idle", n: m.n })), 1300);
+      emit(ok ? "correct" : "incorrect");
       if (prefersReducedMotion()) return;
       const host = stage.current;
       const layer = fx.current;
@@ -97,9 +90,9 @@ export function GameLife({
     });
     return () => {
       off();
-      window.clearTimeout(moodTimer);
+      offLifecycle();
     };
-  }, []);
+  }, [emit]);
 
   return (
     <div ref={stage} className={`arena-stage glife ${className}`} data-arena={tone}>
@@ -125,34 +118,12 @@ export function GameLife({
         <span className="glife-ground" />
       </div>
 
-      <div className={`glife-content ${contentClassName}`}>{children}</div>
-
-      <div className="glife-buddy-row" aria-hidden="true">
-        <span key={`${mood.kind}-${mood.n}`} className="glife-buddy" data-mood={mood.kind}>
-          <span className="glife-buddy-body">
-            {portrait ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={portrait} alt="" width={64} height={64} draggable={false} />
-            ) : (
-              <span className="glife-buddy-emoji">{emoji}</span>
-            )}
-          </span>
-          <span className="glife-buddy-shadow" />
-          {mood.kind === "cheer" && (
-            <span className="glife-buddy-pops">
-              {CHEERS.map((c, i) => (
-                <i key={i} style={{ "--i": i } as React.CSSProperties}>{c}</i>
-              ))}
-            </span>
-          )}
-          {mood.kind === "oops" && <span className="glife-buddy-sweat">💦</span>}
-        </span>
-        {combo >= 2 && (
-          <span key={combo} className="glife-combo" data-hot={combo >= 5 ? "1" : undefined}>
-            <span className="glife-combo-fire">🔥</span>
-            <span className="glife-combo-n">×{combo}</span>
-          </span>
-        )}
+      <div className={`glife-content ${contentClassName}`}>
+        <div className="glife-companion-line">
+          <CourseCompanion cue={cue} guestAvatar={GUEST_BUDDY[tone]} />
+          {combo >= 2 && <span key={combo} className="glife-combo" data-hot={combo >= 5 ? "1" : undefined}><span className="glife-combo-fire" aria-hidden>🔥</span><span className="glife-combo-n">×{combo}</span></span>}
+        </div>
+        {children}
       </div>
 
       <div ref={fx} className="glife-fx" aria-hidden="true" />

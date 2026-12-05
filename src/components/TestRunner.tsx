@@ -1,5 +1,6 @@
 "use client";
 
+import { CourseCompanion, useCompanionController } from "@/components/CourseCompanion";
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import { ANSWER_LETTERS } from "@/components/arena/GameAnswerList";
@@ -73,6 +74,7 @@ export function TestRunner({
   initialRounds?: SeenRounds;
   backHref: string;
 }) {
+  const companion = useCompanionController();
   const [typed, setTyped] = useState<Record<string, string[]>>({});
   const [choices, setChoices] = useState<Record<string, number | null>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -106,6 +108,7 @@ export function TestRunner({
     setSubmitted(true);
     const results = activeQuestions.map((q) => ({ id: q.id, correct: isCorrect(q, typed[q.id], choices[q.id]) }));
     const correct = results.filter((r) => r.correct).length;
+    companion.emit(correct === results.length ? "complete" : "incorrect", "test-submitted");
     // Rotace: zapamatujeme si, které otázky tohle kolo obsahovalo, aby se při
     // příštím testu neopakovaly. Host do prohlížeče, přihlášený na server.
     const ids = activeQuestions.map((q) => q.id).filter(Boolean);
@@ -195,6 +198,7 @@ export function TestRunner({
           {title}
         </h1>
         <p className="mt-2 text-[var(--muted)]">{t.strictNote}</p>
+        <div className="mt-3"><CourseCompanion cue={companion.cue} guestAvatar="owl" /></div>
       </header>
 
       {submitted && (

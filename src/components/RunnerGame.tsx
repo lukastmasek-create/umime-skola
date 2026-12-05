@@ -23,6 +23,7 @@ import {
 } from "@/lib/runner";
 import { GameResultStat } from "@/components/arena/GameResultStat";
 import { ANSWER_LETTERS, GameAnswerList } from "@/components/arena/GameAnswerList";
+import { CourseCompanion, useCompanionController } from "@/components/CourseCompanion";
 import { GameFrame, type AnswerResult } from "./classic/shared";
 
 const TXT = {
@@ -1012,6 +1013,7 @@ export function RunnerGame({
   questions: GameQuestion[];
   level: number;
 }) {
+  const companion = useCompanionController();
   const t = locale === "en" ? TXT.en : TXT.cs;
   const fbText = getAnswerFeedbackText(locale);
   const rowCount = runLength(level);
@@ -1535,10 +1537,12 @@ export function RunnerGame({
       sim.feedbackTimer = window.setTimeout(() => setFeedback(null), 1800);
     };
     const pushResult = (id: string | undefined, correct: boolean) => {
+      companion.emit(correct ? "correct" : "incorrect");
       if (!id) return;
       sim.results.push({ id, correct });
     };
     const finish = (ok: boolean) => {
+      companion.emit(ok ? "complete" : "incorrect");
       setP(ok ? "won" : "lost");
       setResults([...sim.results]);
       setCrew(sim.crew);
@@ -1555,6 +1559,7 @@ export function RunnerGame({
 
     const start = () => {
       if (sim.phase !== "ready") return;
+      companion.emit("start");
       setP("run");
     };
 
@@ -2051,6 +2056,7 @@ export function RunnerGame({
             ]
       }
     >
+      <CourseCompanion cue={companion.cue} guestAvatar="fox" />
       {phase === "ready" && (
         <div className="game-instructions flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-[1_1_16rem]">

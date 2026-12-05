@@ -117,7 +117,7 @@ export function ClassicGameInner({
 
   return (
     <ClassicSessionContext.Provider value={{ game, course: courseSlug, level: difficulty, newBestLabel: ui.newBest, bestLabel: ui.bestSoFar }}>
-      <GameLife tone={arenaTone(game)} emoji={emoji} className="p-3 sm:p-6">
+      <GameLife tone={arenaTone(game)} emoji={emoji} started className="p-3 sm:p-6">
         <ClassicGameBody t={t} game={game} questions={questions} difficulty={difficulty} backHref={backHref} />
       </GameLife>
     </ClassicSessionContext.Provider>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
 import { emitGameAnswer } from "./game-life-bus";
 import "./answer-feedback.css";
@@ -51,7 +51,11 @@ export function AnswerFeedback({
   const showWhyCompact = !!why && !ok && compact;
 
   // Oživovací vrstva her (GameLife) reaguje na každou novou reakci.
+  const delivered = useRef<string | null>(null);
   useEffect(() => {
+    const signal = JSON.stringify([kind,key]);
+    if(delivered.current===signal)return;
+    delivered.current=signal;
     emitGameAnswer(kind === "correct");
   }, [kind, key]);
 
