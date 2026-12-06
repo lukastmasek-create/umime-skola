@@ -514,11 +514,14 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
               <>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-semibold text-[var(--muted)]">{c.results.replace("{n}", String(shownOffers.length))}</span>
-                  <select aria-label="sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={`rounded-full border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1 text-sm font-semibold ${ring}`}>
-                    <option value="new">{t.more.sortNew}</option>
-                    <option value="low">{t.more.sortLow}</option>
-                    <option value="high">{t.more.sortHigh}</option>
-                  </select>
+                  <label className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+                    <span className="text-sm font-semibold text-[var(--muted)]">{t.more.sort}</span>
+                    <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={`min-h-11 max-w-full rounded-full border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1 text-sm font-semibold ${ring}`}>
+                      <option value="new">{t.more.sortNew}</option>
+                      <option value="low">{t.more.sortLow}</option>
+                      <option value="high">{t.more.sortHigh}</option>
+                    </select>
+                  </label>
                 </div>
                 {!loaded ? (
                   <div className={grid} aria-busy>

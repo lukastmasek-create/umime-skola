@@ -24,7 +24,7 @@ export type PlayerMarketText = {
   limit: string; // {n}
   hist: { empty: string; balance: string; bought: string; sold: string; swapped: string; fee: string }; // {n}, {name}, {got}, {gave}
   cats: { all: string; avatar: string; title: string; frame: string; banner: string };
-  more: { sortNew: string; sortLow: string; sortHigh: string; emptyCat: string; pick: string; seller: string };
+  more: { sort: string; sortNew: string; sortLow: string; sortHigh: string; emptyCat: string; pick: string; seller: string };
   swap: { sell: string; swap: string; want: string; wants: string; button: string; done: string; free: string }; // wants: {name}
 };
 
@@ -50,7 +50,7 @@ const cs: PlayerMarketText = {
   limit: "Najednou můžeš mít nejvýš {n} nabídek.",
   hist: { empty: "Zatím žádné obchody.", balance: "Máš {n}", bought: "Koupeno: {name}", sold: "Prodáno: {name}", swapped: "Výměna: {got} za {gave}", fee: "Poplatek z prodeje: {name}" },
   cats: { all: "Vše", avatar: "Avatary", title: "Tituly", frame: "Rámečky", banner: "Pozadí" },
-  more: { sortNew: "Nejnovější", sortLow: "Nejlevnější", sortHigh: "Nejdražší", emptyCat: "V této kategorii nic není.", pick: "Vyber věc, kterou chceš prodat nebo vyměnit.", seller: "Prodejce" },
+  more: { sort: "Seřadit podle", sortNew: "Nejnovější", sortLow: "Nejlevnější", sortHigh: "Nejdražší", emptyCat: "V této kategorii nic není.", pick: "Vyber věc, kterou chceš prodat nebo vyměnit.", seller: "Prodejce" },
   swap: { sell: "Za body", swap: "Výměna", want: "Chci výměnou za", wants: "Chce: {name}", button: "Vyměnit", done: "Vyměněno!", free: "Výměna je bez poplatku." },
 };
 const en: PlayerMarketText = {
@@ -75,7 +75,7 @@ const en: PlayerMarketText = {
   limit: "You can have at most {n} offers at once.",
   hist: { empty: "No trades yet.", balance: "You have {n}", bought: "Bought: {name}", sold: "Sold: {name}", swapped: "Swap: {got} for {gave}", fee: "Sale fee: {name}" },
   cats: { all: "All", avatar: "Avatars", title: "Titles", frame: "Frames", banner: "Banners" },
-  more: { sortNew: "Newest", sortLow: "Cheapest", sortHigh: "Most expensive", emptyCat: "Nothing in this category.", pick: "Pick an item to sell or swap.", seller: "Seller" },
+  more: { sort: "Sort by", sortNew: "Newest", sortLow: "Cheapest", sortHigh: "Most expensive", emptyCat: "Nothing in this category.", pick: "Pick an item to sell or swap.", seller: "Seller" },
   swap: { sell: "For points", swap: "Swap", want: "I want in return", wants: "Wants: {name}", button: "Swap", done: "Swapped!", free: "Swaps have no fee." },
 };
 const de: PlayerMarketText = {
@@ -100,7 +100,7 @@ const de: PlayerMarketText = {
   limit: "Du kannst höchstens {n} Angebote gleichzeitig haben.",
   hist: { empty: "Noch keine Geschäfte.", balance: "Du hast {n}", bought: "Gekauft: {name}", sold: "Verkauft: {name}", swapped: "Tausch: {got} gegen {gave}", fee: "Verkaufsgebühr: {name}" },
   cats: { all: "Alle", avatar: "Avatare", title: "Titel", frame: "Rahmen", banner: "Hintergründe" },
-  more: { sortNew: "Neueste", sortLow: "Günstigste", sortHigh: "Teuerste", emptyCat: "Nichts in dieser Kategorie.", pick: "Wähle einen Gegenstand zum Verkaufen oder Tauschen.", seller: "Verkäufer" },
+  more: { sort: "Sortieren nach", sortNew: "Neueste", sortLow: "Günstigste", sortHigh: "Teuerste", emptyCat: "Nichts in dieser Kategorie.", pick: "Wähle einen Gegenstand zum Verkaufen oder Tauschen.", seller: "Verkäufer" },
   swap: { sell: "Für Punkte", swap: "Tausch", want: "Ich möchte dafür", wants: "Möchte: {name}", button: "Tauschen", done: "Getauscht!", free: "Tauschen kostet keine Gebühr." },
 };
 const ru: PlayerMarketText = {
@@ -125,7 +125,7 @@ const ru: PlayerMarketText = {
   limit: "Одновременно можно иметь не больше {n} предложений.",
   hist: { empty: "Сделок пока нет.", balance: "У тебя {n}", bought: "Куплено: {name}", sold: "Продано: {name}", swapped: "Обмен: {got} на {gave}", fee: "Комиссия с продажи: {name}" },
   cats: { all: "Все", avatar: "Аватары", title: "Титулы", frame: "Рамки", banner: "Фоны" },
-  more: { sortNew: "Новые", sortLow: "Дешёвые", sortHigh: "Дорогие", emptyCat: "В этой категории пусто.", pick: "Выбери вещь, чтобы продать или обменять.", seller: "Продавец" },
+  more: { sort: "Сортировать по", sortNew: "Новые", sortLow: "Дешёвые", sortHigh: "Дорогие", emptyCat: "В этой категории пусто.", pick: "Выбери вещь, чтобы продать или обменять.", seller: "Продавец" },
   swap: { sell: "За баллы", swap: "Обмен", want: "Хочу взамен", wants: "Хочет: {name}", button: "Обменять", done: "Обменено!", free: "Обмен без комиссии." },
 };
 const texts: Record<Locale, PlayerMarketText> = {
@@ -152,7 +152,7 @@ const texts: Record<Locale, PlayerMarketText> = {
     limit: "Одночасно можна мати не більше {n} пропозицій.",
     hist: { empty: "Угод поки немає.", balance: "У тебе {n}", bought: "Куплено: {name}", sold: "Продано: {name}", swapped: "Обмін: {got} на {gave}", fee: "Комісія з продажу: {name}" },
     cats: { all: "Усе", avatar: "Аватари", title: "Звання", frame: "Рамки", banner: "Фони" },
-    more: { sortNew: "Найновіші", sortLow: "Найдешевші", sortHigh: "Найдорожчі", emptyCat: "У цій категорії порожньо.", pick: "Вибери річ, щоб продати або обміняти.", seller: "Продавець" },
+    more: { sort: "Сортувати за", sortNew: "Найновіші", sortLow: "Найдешевші", sortHigh: "Найдорожчі", emptyCat: "У цій категорії порожньо.", pick: "Вибери річ, щоб продати або обміняти.", seller: "Продавець" },
     swap: { sell: "За бали", swap: "Обмін", want: "Хочу натомість", wants: "Хоче: {name}", button: "Обміняти", done: "Обміняно!", free: "Обмін без комісії." },
   },
   ja: {
@@ -177,7 +177,7 @@ const texts: Record<Locale, PlayerMarketText> = {
     limit: "同時に出品できるのは最大{n}件までです。",
     hist: { empty: "まだ取引はありません。", balance: "{n} あります", bought: "購入：{name}", sold: "販売：{name}", swapped: "交換：{got}（{gave}と交換）", fee: "販売手数料：{name}" },
     cats: { all: "すべて", avatar: "アバター", title: "称号", frame: "フレーム", banner: "背景" },
-    more: { sortNew: "新着順", sortLow: "安い順", sortHigh: "高い順", emptyCat: "このカテゴリーには何もありません。", pick: "販売または交換するアイテムを選んでください。", seller: "出品者" },
+    more: { sort: "並べ替え", sortNew: "新着順", sortLow: "安い順", sortHigh: "高い順", emptyCat: "このカテゴリーには何もありません。", pick: "販売または交換するアイテムを選んでください。", seller: "出品者" },
     swap: { sell: "ポイントで", swap: "交換", want: "代わりに欲しいもの", wants: "欲しい：{name}", button: "交換する", done: "交換しました！", free: "交換は手数料無料です。" },
   },
   es: {
@@ -202,7 +202,7 @@ const texts: Record<Locale, PlayerMarketText> = {
     limit: "Puedes tener como máximo {n} ofertas a la vez.",
     hist: { empty: "Todavía no hay operaciones.", balance: "Tienes {n}", bought: "Comprado: {name}", sold: "Vendido: {name}", swapped: "Cambio: {got} por {gave}", fee: "Comisión de venta: {name}" },
     cats: { all: "Todo", avatar: "Avatares", title: "Títulos", frame: "Marcos", banner: "Fondos" },
-    more: { sortNew: "Más recientes", sortLow: "Más baratos", sortHigh: "Más caros", emptyCat: "No hay nada en esta categoría.", pick: "Elige un objeto para vender o cambiar.", seller: "Vendedor" },
+    more: { sort: "Ordenar por", sortNew: "Más recientes", sortLow: "Más baratos", sortHigh: "Más caros", emptyCat: "No hay nada en esta categoría.", pick: "Elige un objeto para vender o cambiar.", seller: "Vendedor" },
     swap: { sell: "Por puntos", swap: "Cambio", want: "Quiero a cambio", wants: "Quiere: {name}", button: "Cambiar", done: "¡Cambiado!", free: "Los cambios no tienen comisión." },
   },
   fr: {
@@ -227,7 +227,7 @@ const texts: Record<Locale, PlayerMarketText> = {
     limit: "Tu peux avoir au maximum {n} offres à la fois.",
     hist: { empty: "Aucune transaction pour l'instant.", balance: "Tu as {n}", bought: "Acheté : {name}", sold: "Vendu : {name}", swapped: "Échange : {got} contre {gave}", fee: "Frais de vente : {name}" },
     cats: { all: "Tout", avatar: "Avatars", title: "Titres", frame: "Cadres", banner: "Fonds" },
-    more: { sortNew: "Plus récents", sortLow: "Moins chers", sortHigh: "Plus chers", emptyCat: "Rien dans cette catégorie.", pick: "Choisis un objet à vendre ou à échanger.", seller: "Vendeur" },
+    more: { sort: "Trier par", sortNew: "Plus récents", sortLow: "Moins chers", sortHigh: "Plus chers", emptyCat: "Rien dans cette catégorie.", pick: "Choisis un objet à vendre ou à échanger.", seller: "Vendeur" },
     swap: { sell: "Contre des points", swap: "Échange", want: "Je veux en échange", wants: "Veut : {name}", button: "Échanger", done: "Échangé !", free: "Les échanges sont sans frais." },
   },
 };
