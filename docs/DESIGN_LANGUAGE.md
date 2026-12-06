@@ -209,7 +209,7 @@ User asked for more pixel-art, wider, deeper lobby cards. `home-unified.css` (en
 ### Header buttons and menu popup (2026-12-02)
 From `xl` (1280px) Přihlásit, Registrovat and Menu use consistent raised buttons that grow when labels wrap. Header controls and disclosure links have at least a 44px hit area. Menu groups use one, two or four columns as space allows, with the original tiled coding scene under the navy surface. Desktop and language dropdowns have rounded corners and a bounded scroll area. The keyboard shortcut overlay lays its reference beside the menu on wide screens and below it on smaller screens.
 
-The bounded profile dropdown uses notched navy panels, amber progress and profile controls, lilac wardrobe headings and a coral sign-out action. Keep the equipped banner legible under its navy shade. Profile and Dashboard sit above the wardrobe, and Settings and Sign out sit in the footer. The wardrobe groups quick cosmetics and expands unlocked avatars and titles in place with Show all and Show less. Collection opens the full profile collection.
+The profile dropdown keeps the avatar, name and level above Profile, Dashboard, Settings and Sign out. Use one navy surface with notched corners and layered shadows, an amber-accented profile shortcut and 44px targets. Progress, collection and appearance editing belong on the full profile.
 
 In `chrome-pixel.css`, opening a menu plays brief CSS entrances for its panel and group icons. Header height stays stable on scroll and logo sheen plays on hover. The motion follows both preferences.
 

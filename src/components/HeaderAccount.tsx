@@ -1,40 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { Avatar } from "@/components/Avatar";
-import { AVATARS, isAvatarUnlocked } from "@/lib/avatars";
-import { TITLES, getTitle, isTitleUnlocked } from "@/lib/titles";
-import { fill, getProfileText } from "@/i18n/profile";
+import { getProfileText } from "@/i18n/profile";
 import { getDashboardText } from "@/i18n/dashboard";
 import { getHomeText } from "@/i18n/home";
-import { HUB_TEXT } from "@/i18n/hub";
-import { getProfileTabsText } from "@/i18n/profile-tabs";
 import { useAccount } from "@/lib/use-account";
-import { bannerCss, bannerLiveAttrs, isBannerId, isFrameId } from "@/lib/cosmetics";
+import { isFrameId } from "@/lib/cosmetics";
 import type { Locale } from "@/i18n/config";
-import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
-import { PcardRing } from "@/components/PcardArt";
-import { SECTION_HASH } from "@/components/sanctuary/types";
-
-type Account = NonNullable<ReturnType<typeof useAccount>[0]>;
-type LoggedIn = Extract<Account, { loggedIn: true }>;
-type Texts = ReturnType<typeof getProfileText>;
-type SaveBody = { avatar: string } | { title: string } | { frame: string | null } | { banner: string | null };
-
-const QUICK_AVATARS = 4;
-const QUICK_TITLES = 3;
-
-// Ikona na světlém štítku: tmavý obrys ikony zůstane vidět i v tmavém režimu.
-function Ico({ kind, size = 18 }: { kind: SketchIconKind; size?: number }) {
-  return (
-    <span className="acct-chip" aria-hidden>
-      <SketchIcon kind={kind} size={size} />
-    </span>
-  );
-}
+import { SketchIcon } from "@/components/SketchIcons";
 
 export function HeaderAccount({
   locale,
@@ -47,12 +24,10 @@ export function HeaderAccount({
   registerLabel: string;
   linkClass: string;
 }) {
-  const [account, setAccount] = useAccount();
+  const [account] = useAccount();
   const pathname = usePathname();
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const open = openedPath !== null && openedPath === pathname;
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const t = getProfileText(locale);
@@ -83,23 +58,9 @@ export function HeaderAccount({
     };
   }, [open]);
 
-  async function save(body: SaveBody) {
-    if (busy) return;
-    setBusy(true);
-    setFailed(false);
-    try {
-      const res = await fetch("/api/profil", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      if (!res.ok) throw new Error("save failed");
-      setAccount((prev) => (prev && prev.loggedIn ? { ...prev, ...body } : prev));
-    } catch {
-      setFailed(true);
-    } finally {
-      setBusy(false);
-    }
+  function close() {
+    setOpenedPath(null);
+    triggerRef.current?.focus();
   }
 
   if (!account) {
@@ -124,6 +85,9 @@ export function HeaderAccount({
     );
   }
 
+  const frame = isFrameId(account.frame) ? account.frame : null;
+  const level = `${t.level} ${account.level}`;
+
   // Na mobilu se panel váže k hlavičce (sticky = vztažný prvek), takže ho lze roztáhnout přes šířku obrazovky.
   // Od sm výše se váže k tlačítku a je zarovnaný doprava.
   return (
@@ -135,337 +99,53 @@ export function HeaderAccount({
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-controls="header-account-panel"
-        aria-label={`${t.nav}, ${t.level} ${account.level}`}
+        aria-label={account.degraded ? t.nav : `${t.nav}, ${level}`}
         className="chrome-header-action flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-[5px] text-sm font-bold hover:bg-[var(--surface-muted)] md:py-0.5 md:pl-0.5 md:pr-3"
       >
-        <Avatar id={account.avatar} icon={account.icon} size={30} frame={isFrameId(account.frame) ? account.frame : null} />
+        <Avatar id={account.avatar} icon={account.icon} size={30} frame={frame} />
         {/* Na telefonech a menších tabletech zůstane jen avatar, úroveň čte čtečka z aria-label. */}
-        <span className="hidden md:inline" aria-hidden>
-          {t.level} {account.level}
-        </span>
+        {!account.degraded && <span className="hidden md:inline" aria-hidden>{level}</span>}
       </button>
 
       {open && (
-        <AccountPanel
-          account={account}
-          locale={locale}
-          t={t}
-          busy={busy}
-          failed={failed}
-          onSave={save}
-          onClose={() => {
-            setOpenedPath(null);
-            triggerRef.current?.focus();
-          }}
-        />
+        <div
+          id="header-account-panel"
+          role="dialog"
+          tabIndex={-1}
+          aria-label={t.nav}
+          className="acct-pop chrome-menu-enter absolute inset-x-4 top-full z-50 sm:inset-x-auto sm:left-auto sm:right-0 sm:w-[min(19rem,calc(100vw-2rem))]"
+        >
+          <div className="acct-identity">
+            <Avatar id={account.avatar} icon={account.icon} size={44} frame={frame} />
+            <div className="min-w-0">
+              <p className="acct-name">{account.name ?? t.anonymous}</p>
+              <p className="acct-level">{account.degraded ? t.degraded : level}</p>
+            </div>
+            <button type="button" className="acct-close" aria-label={getHomeText(locale).closeMenu} onClick={close}>
+              <SketchIcon kind="close" size={18} />
+            </button>
+          </div>
+          <nav className="acct-actions" aria-label={t.nav}>
+            <Link href={`/${locale}/profil`} className="acct-link" data-primary onClick={close}>
+              <SketchIcon kind="idcard" size={20} />
+              {t.fullProfile}
+              <span className="acct-arrow" aria-hidden>→</span>
+            </Link>
+            <Link href={`/${locale}/prehled`} className="acct-link" onClick={close}>
+              <SketchIcon kind="home" size={20} />
+              {getDashboardText(locale).menuLink}
+            </Link>
+            <Link href={`/${locale}/nastaveni`} className="acct-link" onClick={close}>
+              <SketchIcon kind="gear" size={20} />
+              {t.settings}
+            </Link>
+          </nav>
+          <button type="button" className="acct-link acct-logout" onClick={() => signOut({ callbackUrl: `/${locale}` })}>
+            <SketchIcon kind="logout" size={20} />
+            {t.logout}
+          </button>
+        </div>
       )}
     </div>
-  );
-}
-
-// Samotné okno účtu. Seznamy oblíbených a odemčených věcí se počítají až při otevření, a jen jednou.
-function AccountPanel({
-  account,
-  locale,
-  t,
-  busy,
-  failed,
-  onSave,
-  onClose,
-}: {
-  account: LoggedIn;
-  locale: Locale;
-  t: Texts;
-  busy: boolean;
-  failed: boolean;
-  onSave: (body: SaveBody) => void;
-  onClose: () => void;
-}) {
-  const [allAvatars, setAllAvatars] = useState(false);
-  const [allTitles, setAllTitles] = useState(false);
-  const lists = useMemo(() => {
-    const favorites = account.favorites ?? { avatar: [], title: [], frame: [], banner: [] };
-    const ownedAvatars = AVATARS.filter((a) => isAvatarUnlocked(a, account.level, account.unlocks));
-    const favAvatars = favorites.avatar.map((id) => ownedAvatars.find((a) => a.id === id)).filter((a): a is (typeof AVATARS)[number] => !!a);
-    const quickAvatars = (favAvatars.length > 0 ? favAvatars : ownedAvatars).slice(0, QUICK_AVATARS);
-    const currentAvatar = ownedAvatars.find((a) => a.id === account.avatar);
-    if (currentAvatar && !quickAvatars.some((a) => a.id === currentAvatar.id)) quickAvatars.splice(QUICK_AVATARS - 1, 1, currentAvatar);
-
-    const ownedTitles = TITLES.filter((x) => isTitleUnlocked(x, account.level, account.unlocks));
-    const favTitles = favorites.title.map((id) => ownedTitles.find((x) => x.id === id)).filter((x): x is (typeof TITLES)[number] => !!x);
-    const quickTitles = (favTitles.length > 0 ? favTitles : ownedTitles).slice(0, QUICK_TITLES);
-    const currentTitle = ownedTitles.find((x) => x.id === account.title);
-    if (currentTitle && !quickTitles.some((x) => x.id === currentTitle.id)) quickTitles.splice(QUICK_TITLES - 1, 1, currentTitle);
-
-    return {
-      ownedAvatars,
-      favAvatars,
-      quickAvatars,
-      ownedTitles,
-      favTitles,
-      quickTitles,
-      favFrames: favorites.frame.filter((f) => account.unlocks.includes(`frame:${f}`)),
-      favBanners: favorites.banner.filter((b) => account.unlocks.includes(`banner:${b}`)),
-    };
-  }, [account]);
-
-  const { ownedAvatars, favAvatars, quickAvatars, ownedTitles, favTitles, quickTitles, favFrames, favBanners } = lists;
-  const title = getTitle(account.title);
-  const banner = isBannerId(account.banner) ? account.banner : null;
-  const frame = isFrameId(account.frame) ? account.frame : null;
-  const toNext = account.neededForNext - account.intoLevel;
-  const tabs = getProfileTabsText(locale).tabs;
-  const profileHref = `/${locale}/profil`;
-
-  return (
-    <div
-      role="dialog"
-      id="header-account-panel"
-      tabIndex={-1}
-      aria-label={t.nav}
-      className="acct-pop chrome-menu-enter absolute inset-x-4 top-full z-50 sm:inset-x-auto sm:left-auto sm:right-0 sm:w-[min(24rem,calc(100vw-2rem))]"
-    >
-      <div
-        {...(banner ? { "data-banner": banner } : {})}
-        className={`acct-identity ${banner ? bannerLiveAttrs(banner).className : ""}`}
-        style={banner ? { background: bannerCss(banner) } : undefined}
-      >
-        <button type="button" className="acct-close" aria-label={getHomeText(locale).closeMenu} onClick={onClose}>
-          <SketchIcon kind="close" size={18} />
-        </button>
-        <span className="relative grid shrink-0 place-items-center">
-          <PcardRing />
-          <Avatar id={account.avatar} icon={account.icon} size={56} frame={frame} />
-        </span>
-        <div className="acct-identity-text">
-          <p className="acct-name">{account.name ?? t.anonymous}</p>
-          <p className="acct-identity-line font-bold text-[var(--cp-gold)]">
-            <SketchIcon kind="sparkle" size={16} className="shrink-0" />
-            <span>{title ? title.names[locale] : t.noTitle}</span>
-          </p>
-          <p className="acct-identity-line text-[var(--muted)]">
-            <SketchIcon kind="school" size={16} className="shrink-0" />
-            <span>
-              {account.school ? `${account.school.name}${account.school.city ? `, ${account.school.city}` : ""}` : t.noSchool}
-            </span>
-          </p>
-        </div>
-      </div>
-
-      {account.degraded && <p className="acct-sub">{t.degraded}</p>}
-
-      <section className="acct-section acct-progress" aria-label={t.stats}>
-        <div className="acct-section-heading">
-          <span className="acct-label"><Ico kind="level" size={16} /> {t.level} {account.level}</span>
-          <span className="acct-sub">{fill(t.toNext, toNext)}</span>
-        </div>
-        <div
-          className="acct-track"
-          role="progressbar"
-          aria-label={t.level}
-          aria-valuenow={account.percent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div className="acct-fill" style={{ width: `${account.percent}%` }} />
-        </div>
-        <dl className="acct-stats">
-          <Stat icon="star" label={t.points} value={account.points} />
-          <Stat icon="rocket" label={t.totalXp} value={account.xp} />
-          <Stat icon="user" label={t.avatars} value={`${ownedAvatars.length}/${AVATARS.length}`} />
-        </dl>
-      </section>
-
-      <nav className="acct-actions" aria-label={t.nav}>
-        <Link href={profileHref} onClick={onClose} className="acct-cta" data-primary>
-          <SketchIcon kind="idcard" size={18} />
-          {t.fullProfile}
-        </Link>
-        <Link href={`/${locale}/prehled`} onClick={onClose} className="acct-cta">
-          <Ico kind="home" size={16} />
-          {getDashboardText(locale).menuLink}
-        </Link>
-      </nav>
-
-      <section className="acct-section acct-wardrobe" aria-labelledby="header-account-wardrobe">
-        <div className="acct-section-heading">
-          <h2 id="header-account-wardrobe" className="acct-label">{tabs.wardrobe}</h2>
-          <a href={`${profileHref}#${SECTION_HASH.collection}`} onClick={onClose} className="acct-link">
-            {tabs.collection} <span aria-hidden>→</span>
-          </a>
-        </div>
-
-        <section className="acct-group" aria-labelledby="header-account-avatars-label">
-          <Section
-            id="header-account-avatars-label"
-            icon="user"
-            label={t.avatars}
-            action={ownedAvatars.length > quickAvatars.length && (
-              <MoreButton
-                locale={locale}
-                label={t.avatars}
-                controls="header-account-avatars"
-                expanded={allAvatars}
-                onToggle={() => setAllAvatars(!allAvatars)}
-              />
-            )}
-          />
-          <p className="acct-sub">
-            {!allAvatars && favAvatars.length > 0 ? t.quickFavorites : t.quickUnlocked} · {ownedAvatars.length}/{AVATARS.length}
-          </p>
-          <div id="header-account-avatars" className="acct-avatars">
-            {(allAvatars ? ownedAvatars : quickAvatars).map((a) => (
-              <button
-                key={a.id}
-                type="button"
-                disabled={busy}
-                onClick={() => onSave({ avatar: a.id })}
-                title={a.names[locale]}
-                aria-label={a.names[locale]}
-                aria-pressed={a.id === account.avatar}
-                className="acct-option"
-              >
-                <Avatar id={a.id} size={34} />
-              </button>
-            ))}
-          </div>
-          {favAvatars.length === 0 && !allAvatars && <p className="acct-sub">{t.quickHint}</p>}
-        </section>
-
-        <section className="acct-group" aria-labelledby="header-account-titles-label">
-          <Section
-            id="header-account-titles-label"
-            icon="sparkle"
-            label={t.titles}
-            action={ownedTitles.length > quickTitles.length && (
-              <MoreButton
-                locale={locale}
-                label={t.titles}
-                controls="header-account-titles"
-                expanded={allTitles}
-                onToggle={() => setAllTitles(!allTitles)}
-              />
-            )}
-          />
-          <p className="acct-sub">
-            {!allTitles && favTitles.length > 0 ? t.quickFavorites : t.quickUnlocked} · {ownedTitles.length}/{TITLES.length}
-          </p>
-          <div id="header-account-titles" className="acct-options">
-            {(allTitles ? ownedTitles : quickTitles).map((x) => (
-              <button
-                key={x.id}
-                type="button"
-                disabled={busy}
-                onClick={() => onSave({ title: x.id })}
-                aria-pressed={x.id === account.title}
-                className="acct-option"
-              >
-                {x.names[locale]}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {favFrames.length > 0 && (
-          <section className="acct-group" aria-labelledby="header-account-frames-label">
-            <Section id="header-account-frames-label" icon="shield" label={t.frames} />
-            <div className="acct-options">
-              <button type="button" disabled={busy} onClick={() => onSave({ frame: null })} aria-pressed={!account.frame} className="acct-option">
-                {t.none}
-              </button>
-              {favFrames.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  disabled={busy}
-                  onClick={() => onSave({ frame: f })}
-                  aria-pressed={account.frame === f}
-                  aria-label={f}
-                  title={f}
-                  className="acct-option"
-                >
-                  <Avatar id={account.avatar} icon={account.icon} size={30} frame={isFrameId(f) ? f : null} />
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {favBanners.length > 0 && (
-          <section className="acct-group" aria-labelledby="header-account-banners-label">
-            <Section id="header-account-banners-label" icon="palette" label={t.banners} />
-            <div className="acct-options">
-              <button type="button" disabled={busy} onClick={() => onSave({ banner: null })} aria-pressed={!account.banner} className="acct-option">
-                {t.none}
-              </button>
-              {favBanners.map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  disabled={busy}
-                  onClick={() => onSave({ banner: b })}
-                  aria-pressed={account.banner === b}
-                  aria-label={b}
-                  title={b}
-                  className="acct-option"
-                >
-                  <span className="acct-banner-swatch" aria-hidden style={{ background: bannerCss(b) }} />
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {failed && <p className="acct-error" role="status">{t.error}</p>}
-      </section>
-
-      <div className="acct-actions acct-settings" role="group" aria-label={t.settings}>
-        <Link href={`/${locale}/nastaveni`} onClick={onClose} className="acct-link">
-          <Ico kind="gear" size={16} />
-          {t.settings}
-        </Link>
-        <button
-          type="button"
-          onClick={() => signOut({ callbackUrl: `/${locale}` })}
-          className="acct-link acct-logout"
-        >
-          <Ico kind="logout" size={16} />
-          {t.logout}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function Stat({ icon, label, value }: { icon: SketchIconKind; label: string; value: ReactNode }) {
-  return (
-    <div className="acct-stat">
-      <dt><Ico kind={icon} size={14} /> {label}</dt>
-      <dd>{value}</dd>
-    </div>
-  );
-}
-
-function Section({ id, icon, label, action }: { id: string; icon: SketchIconKind; label: string; action?: ReactNode }) {
-  return (
-    <div className="acct-section-heading">
-      <h3 id={id} className="acct-label"><Ico kind={icon} size={16} /> {label}</h3>
-      {action}
-    </div>
-  );
-}
-
-function MoreButton({ locale, label, controls, expanded, onToggle }: {
-  locale: Locale;
-  label: string;
-  controls: string;
-  expanded: boolean;
-  onToggle: () => void;
-}) {
-  const text = (expanded ? HUB_TEXT.showLess : HUB_TEXT.showAll)[locale];
-  return (
-    <button type="button" className="acct-link" aria-label={`${text}: ${label}`} aria-expanded={expanded} aria-controls={controls} onClick={onToggle}>
-      {text} <SketchIcon kind={expanded ? "chevronUp" : "chevron"} size={16} />
-    </button>
   );
 }

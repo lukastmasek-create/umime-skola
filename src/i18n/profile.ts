@@ -54,9 +54,6 @@ export type ProfileText = {
   hintShop: string;
   hintShopGeneric: string;
   hintOther: string;
-  quickFavorites: string;
-  quickUnlocked: string;
-  quickHint: string;
 };
 
 const cs: ProfileText = {
@@ -112,9 +109,6 @@ const cs: ProfileText = {
   hintShop: "Koupíš v obchodě za {n} bodů",
   hintShopGeneric: "Koupíš v obchodě",
   hintOther: "Speciální událost",
-  quickFavorites: "Oblíbené",
-  quickUnlocked: "Odemčené",
-  quickHint: "Hvězdičkou v profilu si vybereš oblíbené.",
 };
 
 const en: ProfileText = {
@@ -170,9 +164,6 @@ const en: ProfileText = {
   hintShop: "Buy it in the shop for {n} points",
   hintShopGeneric: "Buy it in the shop",
   hintOther: "Special event",
-  quickFavorites: "Favorites",
-  quickUnlocked: "Unlocked",
-  quickHint: "Use the star in your profile to pick favorites.",
 };
 
 const de: ProfileText = {
@@ -228,9 +219,6 @@ const de: ProfileText = {
   hintShop: "Im Shop für {n} Punkte kaufen",
   hintShopGeneric: "Im Shop kaufen",
   hintOther: "Spezielles Event",
-  quickFavorites: "Favoriten",
-  quickUnlocked: "Freigeschaltet",
-  quickHint: "Mit dem Stern im Profil wählst du Favoriten.",
 };
 
 const ru: ProfileText = {
@@ -286,9 +274,6 @@ const ru: ProfileText = {
   hintShop: "Купи в магазине за {n} очков",
   hintShopGeneric: "Купи в магазине",
   hintOther: "Особое событие",
-  quickFavorites: "Избранное",
-  quickUnlocked: "Открытые",
-  quickHint: "Звёздочкой в профиле выбери избранное.",
 };
 
 const texts: Record<Locale, ProfileText> = {
@@ -346,9 +331,6 @@ const texts: Record<Locale, ProfileText> = {
     hintShop: "Купи в магазині за {n} балів",
     hintShopGeneric: "Купи в магазині",
     hintOther: "Особлива подія",
-    quickFavorites: "Улюблені",
-    quickUnlocked: "Відкриті",
-    quickHint: "Зіркою в профілі вибери улюблені.",
   },
   ja: {
     nav: "プロフィール",
@@ -403,9 +385,6 @@ const texts: Record<Locale, ProfileText> = {
     hintShop: "ショップで{n}ポイントで購入",
     hintShopGeneric: "ショップで購入",
     hintOther: "特別イベント",
-    quickFavorites: "お気に入り",
-    quickUnlocked: "解放済み",
-    quickHint: "プロフィールの星印でお気に入りを選べます。",
   },
   es: {
     nav: "Perfil",
@@ -460,9 +439,6 @@ const texts: Record<Locale, ProfileText> = {
     hintShop: "Cómpralo en la tienda por {n} puntos",
     hintShopGeneric: "Cómpralo en la tienda",
     hintOther: "Evento especial",
-    quickFavorites: "Favoritos",
-    quickUnlocked: "Desbloqueados",
-    quickHint: "Usa la estrella de tu perfil para elegir favoritos.",
   },
   fr: {
     nav: "Profil",
@@ -517,9 +493,6 @@ const texts: Record<Locale, ProfileText> = {
     hintShop: "Achète-le dans la boutique pour {n} points",
     hintShopGeneric: "Achète-le dans la boutique",
     hintOther: "Événement spécial",
-    quickFavorites: "Favoris",
-    quickUnlocked: "Débloqués",
-    quickHint: "Utilise l'étoile dans ton profil pour choisir tes favoris.",
   },
 };
 
