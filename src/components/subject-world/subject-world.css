@@ -114,7 +114,6 @@
 
 .sw-hero-icon,
 .sw-mark,
-.sw-num,
 .sw-game-emoji {
   --sw-badge-accent: var(--k, var(--sw-a));
   display: grid;
@@ -428,8 +427,16 @@
   overflow-wrap: anywhere;
 }
 .sw-num {
-  width: 3.4rem;
-  height: 3.4rem;
+  --sw-badge-accent: var(--k, var(--sw-a));
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 2rem;
+  margin-block: .7rem;
+  border: 1px solid color-mix(in srgb, var(--sw-badge-accent) 55%, var(--sw-ink));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sw-badge-accent) 16%, var(--sw-ink));
+  box-shadow: inset 0 1px #ffffff12, 0 2px var(--sw-ink);
   color: var(--sw-badge-accent);
   font: 800 1.55rem / 1 var(--font-heading), system-ui, sans-serif;
 }
