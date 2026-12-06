@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { seededShuffle, type PracticeCard, type PracticeQuestion } from "@/lib/materials/practice";
 
 // Interaktivní části výukových materiálů: mini kvíz v textu, otáčecí kartičky a procvičování na konci tématu.
@@ -78,21 +78,31 @@ export function CardsBlock({ items, labels }: { items: PracticeCard[]; labels: I
   );
 }
 
-export function TopicPractice({ cards, questions, labels }: { cards: PracticeCard[]; questions: PracticeQuestion[]; labels: InteractiveLabels }) {
-  const [i, setI] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [score, setScore] = useState(0);
-  const done = i >= questions.length;
+export function TopicPractice({ cards, questions, labels }: { cards: PracticeCard[]; questions: PracticeQuestion[]; labels: InteractiveLabels & { nextQuestion: string; showResult: string } }) {
+  const [{ i, picked, score }, setAttempt] = useState<{ i: number; picked: number | null; score: number }>({ i: 0, picked: null, score: 0 });
+  const focusTarget = useRef<HTMLParagraphElement>(null);
+  const moveFocus = useRef(false);
   const q = questions[i];
+
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    focusTarget.current?.focus();
+  }, [i]);
+
   if (!cards.length && !questions.length) return null;
+  const actionClass = "btn-bouncy min-h-11 bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-bold";
   return (
     <section className="card mt-10 flex flex-col gap-5 p-5">
       <h2 className="text-lg font-bold">{labels.practice}</h2>
       {questions.length > 0 &&
-        (done ? (
+        (!q ? (
           <div className="flex flex-wrap items-center gap-3">
-            <p className="font-bold">{labels.score.replace("{a}", String(score)).replace("{b}", String(questions.length))}</p>
-            <button type="button" onClick={() => (setI(0), setScore(0), setPicked(null))} className="btn-bouncy bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-bold">
+            <p ref={focusTarget} tabIndex={-1} className="font-bold">{labels.score.replace("{a}", String(score)).replace("{b}", String(questions.length))}</p>
+            <button type="button" onClick={() => {
+              moveFocus.current = true;
+              setAttempt({ i: 0, picked: null, score: 0 });
+            }} className={actionClass}>
               {labels.again}
             </button>
           </div>
@@ -101,7 +111,7 @@ export function TopicPractice({ cards, questions, labels }: { cards: PracticeCar
             <p className="mb-2 text-xs font-bold text-[var(--muted)]">
               {i + 1} / {questions.length} · {score}
             </p>
-            <p className="mb-3 font-semibold">{q.question}</p>
+            <p ref={focusTarget} tabIndex={-1} className="mb-3 font-semibold">{q.question}</p>
             <div className="grid gap-2 sm:grid-cols-2">
               {q.options.map((o, k) => {
                 const state = picked === null ? "" : k === q.answer ? "mini-opt-ok" : k === picked ? "mini-opt-bad" : "opacity-60";
@@ -109,15 +119,11 @@ export function TopicPractice({ cards, questions, labels }: { cards: PracticeCar
                   <button
                     key={k}
                     type="button"
-                    disabled={picked !== null}
-                    onClick={() => {
-                      setPicked(k);
-                      if (k === q.answer) setScore((s) => s + 1);
-                      window.setTimeout(() => {
-                        setPicked(null);
-                        setI((x) => x + 1);
-                      }, 1100);
-                    }}
+                    disabled={picked !== null && picked !== k}
+                    aria-disabled={picked === k || undefined}
+                    onClick={() => setAttempt((current) => current.i !== i || current.picked !== null ? current : {
+                      ...current, picked: k, score: current.score + Number(k === q.answer),
+                    })}
                     className={`mini-opt text-left text-sm ${state}`}
                   >
                     {o}
@@ -125,6 +131,23 @@ export function TopicPractice({ cards, questions, labels }: { cards: PracticeCar
                 );
               })}
             </div>
+            <div role="status">
+              {picked !== null && (
+                <p className="mt-3 text-sm font-semibold">
+                  {picked === q.answer ? labels.right : `${labels.wrong} ${q.options[q.answer]}`}
+                </p>
+              )}
+            </div>
+            {picked !== null && (
+              <button type="button" className={`${actionClass} mt-3`} onClick={() => {
+                moveFocus.current = true;
+                setAttempt((current) => current.i !== i || current.picked === null ? current : {
+                  ...current, i: i + 1, picked: null,
+                });
+              }}>
+                {i + 1 === questions.length ? labels.showResult : labels.nextQuestion}
+              </button>
+            )}
           </div>
         ))}
       {cards.length > 0 && <CardsBlock items={cards} labels={labels} />}
