@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { seededShuffle, type PracticeCard, type PracticeQuestion } from "@/lib/materials/practice";
 
 // Interaktivní části výukových materiálů: mini kvíz v textu, otáčecí kartičky a procvičování na konci tématu.
@@ -35,10 +35,17 @@ export function QuizBlock({ question, options, answer, why, labels }: { question
 }
 
 export function CardsBlock({ items, labels }: { items: PracticeCard[]; labels: InteractiveLabels }) {
+  const flipHintId = useId();
   const [open, setOpen] = useState<Set<number>>(new Set());
+  const [lastFlipped, setLastFlipped] = useState<number | null>(null);
+  const announced = lastFlipped === null ? null : items[lastFlipped]?.[open.has(lastFlipped) ? 1 : 0];
   return (
     <div>
       <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{labels.cards}</p>
+      <span id={flipHintId} className="sr-only">{labels.flip}</span>
+      <div className="sr-only" role="status">
+        {announced && <span key={`${lastFlipped}:${announced}`}>{announced}</span>}
+      </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {items.map(([front, back], i) => {
           const on = open.has(i);
@@ -46,8 +53,11 @@ export function CardsBlock({ items, labels }: { items: PracticeCard[]; labels: I
             <button
               key={i}
               type="button"
-              aria-label={labels.flip}
-              onClick={() => setOpen((s) => new Set(s.has(i) ? [...s].filter((x) => x !== i) : [...s, i]))}
+              aria-describedby={flipHintId}
+              onClick={() => {
+                setOpen((s) => new Set(s.has(i) ? [...s].filter((x) => x !== i) : [...s, i]));
+                setLastFlipped(i);
+              }}
               className={`min-h-[5.5rem] rounded-2xl border-2 border-[var(--edge)] p-3 text-sm font-bold shadow-[0_3px_0_var(--shadow-ink)] transition-colors ${on ? "accent-fill" : "bg-[var(--surface)]"}`}
             >
               {on ? back : front}
