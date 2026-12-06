@@ -17,7 +17,11 @@ import { ROOMS } from "@/lib/escape/rewards";
 import { staticPageMetadata } from "@/lib/seo";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { getCustomText } from "@/i18n/avatar-custom";
-import { getAvatar } from "@/lib/avatars";
+import { DEFAULT_AVATAR, getAvatar } from "@/lib/avatars";
+import { STYLE_GAME, normalizeStyle } from "@/lib/cosmetics";
+import { getSocialText } from "@/i18n/social";
+import { LeaderboardLeague } from "@/components/LeaderboardLeague";
+import { LeaderboardRefresh } from "@/components/LeaderboardRefresh";
 import "./leaderboard.css";
 
 export const revalidate = 0;
@@ -36,16 +40,37 @@ const mmss = (total: number) => `${Math.floor(total / 60)}:${String(total % 60).
 type Player = { id: string; name: string | null; points: number; avatar: string | null };
 type SchoolRow = { id: string; name: string; city: string; total: number; players: number; average: number };
 
-const RANKING_CHARACTERS = ["cat", "fox", "astronaut", "owl", "pirate", "dragon", "panda", "wizard", "penguin", "ninja", "robot"];
-
 function rankingPlayer<T extends Omit<Player, "points">>(player: T) {
   const alias = rankingAlias(player.id);
-  const character = RANKING_CHARACTERS[parseInt(alias.slice(1), 16) % RANKING_CHARACTERS.length];
-  return {
-    ...player,
-    name: player.name?.trim() || alias,
-    avatar: player.avatar ? getAvatar(player.avatar).id : character,
-  };
+  return { ...player, name: player.name?.trim() || alias, avatar: player.avatar ? getAvatar(player.avatar).id : DEFAULT_AVATAR };
+}
+
+/** Only an enabled public profile or the viewer themselves may add saved appearance metadata. */
+async function enrichArenaEntries(entries: StageEntry[], viewerId?: string): Promise<StageEntry[]> {
+  if (!entries.length) return entries;
+  try {
+    const profiles = await prisma.publicProfile.findMany({
+      where: { userId: { in: entries.map(e => e.id) }, enabled: true },
+      select: { userId: true, slug: true },
+    });
+    const slugs = new Map(profiles.map(p => [p.userId, p.slug]));
+    const allowed = entries.filter(e => e.id === viewerId || slugs.has(e.id));
+    if (!allowed.length) return entries;
+    const styles = await prisma.idleState.findMany({
+      where: { userId: { in: allowed.map(e => e.id) }, game: STYLE_GAME },
+      select: { userId: true, data: true },
+    });
+    const byId = new Map(styles.map(s => [s.userId, normalizeStyle(s.data)]));
+    return entries.map(e => {
+      const slug = slugs.get(e.id), style = byId.get(e.id);
+      if (!slug && e.id !== viewerId) return e;
+      return { ...e, profileSlug: slug, custom: style?.custom[e.avatar ?? DEFAULT_AVATAR], frame: style?.frame };
+    });
+  } catch (error) {
+    // Appearance metadata is optional. A profile outage must not suppress valid rankings.
+    console.error("[zebricky] Arena appearance unavailable", error);
+    return entries;
+  }
 }
 
 function RankBadge({ position }: { position: number }) {
@@ -104,7 +129,7 @@ export default async function LeaderboardPage({
   const idleText = getIdleText(locale as Locale);
 
   const tab =
-    tabParam === "skola" || tabParam === "skoly" || tabParam === "unikovky" || tabParam === "hry"
+    tabParam === "skola" || tabParam === "skoly" || tabParam === "unikovky" || tabParam === "hry" || tabParam === "liga"
       ? tabParam
       : "hraci";
   const sortByAverage = razeni === "prumer";
@@ -239,7 +264,9 @@ export default async function LeaderboardPage({
 
   let stageEntries: StageEntry[] = [];
   let content: React.ReactNode;
-  if (tab === "hry") {
+  if (tab === "liga") {
+    content = <LeaderboardLeague locale={locale}/>;
+  } else if (tab === "hry") {
     content = (
       <div className="grid gap-4 sm:grid-cols-2">
         {idleText.games.map((game, i) => (
@@ -260,7 +287,7 @@ export default async function LeaderboardPage({
   } else if ((tab === "skola" || (tab === "unikovky" && schoolScope)) && !userId) {
     content = <div className="card p-8 text-center login-prompt-text">{t.loginHint}</div>;
   } else if (tab === "unikovky" && !(schoolScope && !mySchool)) {
-    stageEntries = escapeRows.slice(0, 11).map((row) => ({
+    stageEntries = escapeRows.map((row) => ({
       id: row.id,
       name: row.name || t.anonymous,
       avatar: row.avatar,
@@ -349,7 +376,7 @@ export default async function LeaderboardPage({
       </div>
     );
   } else {
-    stageEntries = top.slice(0, 11).map((player) => ({
+    stageEntries = top.map((player) => ({
       id: player.id,
       name: player.name || t.anonymous,
       avatar: player.avatar,
@@ -358,7 +385,9 @@ export default async function LeaderboardPage({
     content = playerList;
   }
 
+  stageEntries = await enrichArenaEntries(stageEntries, userId);
   const hasStage = stageEntries.length > 0;
+  const scopeKey = JSON.stringify([tab, roomId, schoolScope, mySchool?.id ?? null]);
   return (
     <div className="leaderboard-page" data-no-reveal>
       <PageBackdrop variant="arcade" />
@@ -375,7 +404,7 @@ export default async function LeaderboardPage({
                     ? t.escapeSubtitle
                     : tab === "hry"
                       ? t.idleSubtitle
-                      : t.subtitle}
+                      : tab === "liga" ? getSocialText(locale).leagueHint : t.subtitle}
             </p>
           </header>
 
@@ -385,6 +414,7 @@ export default async function LeaderboardPage({
             <RankingFilter href={`${base}?tab=skoly`} current={tab === "skoly" ? "page" : undefined}>{t.tabSchools}</RankingFilter>
             <RankingFilter href={`${base}?tab=unikovky`} current={tab === "unikovky" ? "page" : undefined}>{t.tabEscape}</RankingFilter>
             <RankingFilter href={`${base}?tab=hry`} current={tab === "hry" ? "page" : undefined}>{t.tabIdle}</RankingFilter>
+            <RankingFilter href={`${base}?tab=liga`} current={tab === "liga" ? "page" : undefined}>{getSocialText(locale).league}</RankingFilter>
           </nav>
 
           {tab === "unikovky" && (
@@ -415,6 +445,8 @@ export default async function LeaderboardPage({
             </nav>
           )}
 
+          {tab !== "hry" && tab !== "liga" && <LeaderboardRefresh key={scopeKey} locale={locale}/>}
+
           {tab === "hraci" &&
             (!userId ? (
               <p className="mb-6 login-prompt-text">{t.loginHint}</p>
@@ -431,6 +463,8 @@ export default async function LeaderboardPage({
         </div>
         {hasStage && (
           <LeaderboardStage
+            key={scopeKey}
+            locale={locale}
             entries={stageEntries}
             highlightId={userId}
             label={t.title}

@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { createFantasyArena } from "@/components/leaderboard-arena-world";
+import { isLegacyCharacter } from "@/lib/voxel-legacy-characters";
+import { SLOT_MATERIAL, TOGGLE_NODE, type AvatarCustom } from "@/lib/avatar-custom";
+import type { FrameId } from "@/lib/cosmetics";
+import { withEvolvedCosmetics } from "@/lib/voxel-evolved-cosmetics";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { clone as cloneModel } from "three/addons/utils/SkeletonUtils.js";
@@ -11,9 +17,11 @@ import { createVoxelFigure, createVoxelForm, morphStyleForForm, type VoxelFormOb
 import { captureVoxelPose, disposeVoxelMorphPool, startVoxelMorph, type VoxelMorph, type VoxelPose } from "@/components/voxel-morph";
 import { prefersReducedMotion } from "@/lib/motion";
 import { voxelDisc, voxelGlyph } from "@/lib/voxel-primitives";
-import { disposeObject, loadGltfCached, markShared, roomEnvironment, viewerPixelRatio } from "@/lib/three-viewer";
+import { disposeObject, loadGltfCached, markShared, roomEnvironment, viewerPixelRatio, watchActivity } from "@/lib/three-viewer";
 
-export type StageEntry = { id: string; name: string; avatar: string | null; value: string };
+export type StageEntry = { id: string; name: string; avatar: string | null; value: string; profileSlug?: string; custom?: AvatarCustom; frame?: FrameId | null };
+export type ArenaActions = { rotate: (radians: number) => void; zoom: (factor: number) => void; reset: () => void; skip: () => void; advance: (id: string) => void };
+export type ArenaView = { direction: [number, number, number]; ratio: number };
 
 const PODIUM_X = [0, -1.22, 1.22];
 const PODIUM_H = [1.0, 0.72, 0.52];
@@ -375,6 +383,7 @@ export default function LeaderboardStage3D({
   transformLabel,
   onReady,
   onError,
+  compact, actionsRef, viewRef, introSeen, lastAnimated, orderKey, movements, onSelect, onRankAnimation,
 }: {
   entries: StageEntry[];
   highlightId?: string;
@@ -382,10 +391,19 @@ export default function LeaderboardStage3D({
   transformLabel: string;
   onReady: () => void;
   onError: () => void;
+  compact: boolean;
+  actionsRef: { current: ArenaActions | null };
+  viewRef: { current: ArenaView | null };
+  introSeen: { current: boolean };
+  lastAnimated: { current: string | null };
+  orderKey: string;
+  movements: Record<string, number>;
+  onSelect: (id: string) => void;
+  onRankAnimation: (rise: boolean) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const controls = useRef(new Map<string, HTMLButtonElement>());
-  const transformRef = useRef<((id: string) => void) | null>(null);
+  const hoveredId = useRef<string | null>(null);
   const handlers = useRef({ onReady, onError });
   useEffect(() => {
     handlers.current = { onReady, onError };
@@ -405,7 +423,7 @@ export default function LeaderboardStage3D({
       handlers.current.onError();
       return;
     }
-    renderer.setPixelRatio(viewerPixelRatio(1.5));
+    renderer.setPixelRatio(viewerPixelRatio(compact ? 1 : 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.shadowMap.enabled = true;
@@ -424,7 +442,7 @@ export default function LeaderboardStage3D({
     const key = new THREE.DirectionalLight(0xfff0d8, 2.4);
     key.position.set(-3, 6, 5);
     key.castShadow = true;
-    key.shadow.mapSize.set(1536, 1536);
+    key.shadow.mapSize.set(compact ? 768 : 1536, compact ? 768 : 1536);
     key.shadow.camera.left = -7;
     key.shadow.camera.right = 7;
     key.shadow.camera.top = 5;
@@ -443,11 +461,23 @@ export default function LeaderboardStage3D({
     const halfW = sideCount ? 2.2 + tableW + 1.15 : 2.2;
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
     const stageView = { renderer, scene, camera };
+    const orbit = new OrbitControls(camera, canvas);
+    orbit.enablePan = false;
+    orbit.enableDamping = false;
+    orbit.minAzimuthAngle = -Math.PI / 3;
+    orbit.maxAzimuthAngle = Math.PI / 3;
+    orbit.minPolarAngle = .8;
+    orbit.maxPolarAngle = 1.48;
+    orbit.rotateSpeed = .52;
+    orbit.zoomSpeed = .65;
+    let baseDistance = 1;
+    let cameraInitialized = false;
+    const target = new THREE.Vector3(0, sideCount ? 1.3 : 1.52, 0);
 
     // --- jeviště ---
     const stage = new THREE.Group();
     scene.add(stage);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(7.5, 64), new THREE.MeshPhysicalMaterial({ color: "#3a2b7d", roughness: 0.5, metalness: 0.08, clearcoat: 0.35, clearcoatRoughness: 0.5 }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(7.5, 64), new THREE.MeshPhysicalMaterial({ color: "#283747", roughness: 0.82, metalness: 0.08, clearcoat: 0.12, clearcoatRoughness: 0.5 }));
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     stage.add(floor);
@@ -456,9 +486,9 @@ export default function LeaderboardStage3D({
       new THREE.MeshStandardMaterial({
         map: canvasTexture(256, 256, (g) => {
           const grad = g.createRadialGradient(128, 128, 10, 128, 128, 128);
-          grad.addColorStop(0, "#ff6b8b");
-          grad.addColorStop(0.7, "#d63d6a");
-          grad.addColorStop(1, "#a62650");
+          grad.addColorStop(0, "#476286");
+          grad.addColorStop(0.7, "#343c65");
+          grad.addColorStop(1, "#1c2943");
           g.fillStyle = grad;
           g.fillRect(0, 0, 256, 256);
         }),
@@ -474,41 +504,8 @@ export default function LeaderboardStage3D({
     ring.position.y = 0.012;
     stage.add(ring);
 
-    // Girlanda vlaječek vzadu
-    const bunting = new THREE.Group();
-    bunting.position.set(0, 3.15, -1.6);
-    const flagColors = ["#ff5d73", "#ffc933", "#4cc9f0", "#7ee0b0", "#b388ff"];
-    for (let i = 0; i < 17; i++) {
-      const x = -5.6 + i * 0.7;
-      const sag = Math.sin((i / 16) * Math.PI) * -0.45;
-      const flag = new THREE.Mesh(
-        new THREE.ConeGeometry(0.17, 0.34, 3),
-        new THREE.MeshStandardMaterial({ color: flagColors[i % flagColors.length], roughness: 0.7, side: THREE.DoubleSide }),
-      );
-      flag.rotation.set(Math.PI, 0, 0);
-      flag.rotation.y = Math.PI / 6;
-      flag.position.set(x, sag - 0.1, 0);
-      bunting.add(flag);
-    }
-    const rope = new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 17 }, (_, i) => new THREE.Vector3(-5.6 + i * 0.7, Math.sin((i / 16) * Math.PI) * -0.45, 0))), 40, 0.012, 6),
-      std("#f3e9ff", 0.8),
-    );
-    bunting.add(rope);
-    stage.add(bunting);
-
-    // Závěsy po stranách a bodové světlo na vítěze: scéna působí jako skutečné pódium.
-    const curtainMat = new THREE.MeshStandardMaterial({ color: "#8f1f4a", roughness: 0.75, side: THREE.DoubleSide });
-    for (const side of [-1, 1]) {
-      const geo = new THREE.PlaneGeometry(2.4, 4.4, 48, 1);
-      const pos = geo.attributes.position;
-      for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * 5.2) * 0.12);
-      geo.computeVertexNormals();
-      const curtain = new THREE.Mesh(geo, curtainMat);
-      curtain.position.set(side * (halfW + 0.9), 2.2, -2.2);
-      curtain.receiveShadow = true;
-      stage.add(curtain);
-    }
+    const fantasy = createFantasyArena(stage, compact);
+    scene.fog = new THREE.FogExp2("#141c35", .027);
     const spot = new THREE.SpotLight(0xfff0d0, 38, 14, 0.5, 0.7, 1.4);
     spot.position.set(0, 6.5, 3.2);
     spot.target.position.set(0, 1, 0);
@@ -526,17 +523,21 @@ export default function LeaderboardStage3D({
     }
 
     // --- stupně ---
+    const podiumGroups: THREE.Group[] = [];
     for (let i = 0; i < Math.min(3, entries.length); i++) {
       const h = PODIUM_H[i];
-      const body = box(1.1, h, 1.0, new THREE.MeshPhysicalMaterial({ color: "#f4ecff", roughness: .77, clearcoat: .12, clearcoatRoughness: .55 }), 0);
+      const podium = new THREE.Group();
+      podiumGroups.push(podium);
+      stage.add(podium);
+      const body = box(1.1, h, 1.0, new THREE.MeshPhysicalMaterial({ color: ["#5b4b37", "#43536b", "#60483d"][i], roughness: .77, clearcoat: .12, clearcoatRoughness: .55 }), 0);
       body.position.set(PODIUM_X[i], h / 2, 0);
-      stage.add(body);
+      podium.add(body);
       const cap = box(1.14, 0.07, 1.04, std(PODIUM_COLOR[i], .67, .30), 0);
       cap.position.set(PODIUM_X[i], h + 0.01, 0);
-      stage.add(cap);
+      podium.add(cap);
       const num = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: rankNumeral(i + 1, PODIUM_COLOR[i]), transparent: true, toneMapped: false }));
       num.position.set(PODIUM_X[i], h * 0.58, 0.502);
-      stage.add(num);
+      podium.add(num);
     }
 
     // Odměny za místa stojí na stupních: zlatý pohár, stříbrná a bronzová medaile.
@@ -550,7 +551,7 @@ export default function LeaderboardStage3D({
       obj.traverse((o) => {
         if ((o as THREE.Mesh).isMesh) o.castShadow = true;
       });
-      stage.add(obj);
+      podiumGroups[i].add(obj);
     });
 
     const tables: THREE.Group[] = [];
@@ -582,7 +583,7 @@ export default function LeaderboardStage3D({
     // Pořadí: 1.–3. na stupních; 4., 6., 8. vlevo od středu ven, 5., 7., 9. vpravo.
     const slots: Slot[] = [];
     entries.slice(0, 3).forEach((entry, i) => {
-      slots.push({ rank: i + 1, parent: stage, x: PODIUM_X[i], y: PODIUM_H[i] + 0.045, z: 0, height: STAND_H, kind: "podium", entry });
+      slots.push({ rank: i + 1, parent: podiumGroups[i], x: PODIUM_X[i], y: PODIUM_H[i] + 0.045, z: 0, height: STAND_H, kind: "podium", entry });
     });
     entries.slice(3, 3 + sideCount * 2).forEach((entry, i) => {
       const side = i % 2; // 0 vlevo, 1 vpravo
@@ -600,13 +601,22 @@ export default function LeaderboardStage3D({
     let active: { morph: VoxelMorph; outgoing: VoxelFormObject | null } | null = null;
     let frame = 0;
     let last = 0;
+    const mixers = new Map<string, THREE.AnimationMixer>();
+    let ambientFrame = 0;
+    let lastAmbient = 0;
+    let elapsed = 0;
+    let sequenceAt = -10;
+    let playIntro = false;
+    let playChanges = false;
+    let loadedReady = false;
+    let skipSequence = false;
 
     function positionControls(width: number, height: number) {
       for (const [id, character] of characters) {
         const button = controls.current.get(id);
         if (!button) continue;
         bounds.setFromObject(character.form?.group ?? character.model);
-        if (bounds.isEmpty()) continue;
+        if (bounds.isEmpty()) { button.hidden = true; continue; }
         let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
         for (const x of [bounds.min.x, bounds.max.x]) {
           for (const y of [bounds.min.y, bounds.max.y]) {
@@ -635,22 +645,65 @@ export default function LeaderboardStage3D({
       renderer.render(scene, camera);
     }
 
+    function updateView() {
+      if (!cameraInitialized) return;
+      const delta = camera.position.clone().sub(orbit.target);
+      const ratio = delta.length() / baseDistance;
+      const direction = delta.normalize();
+      viewRef.current = { direction: [direction.x, direction.y, direction.z], ratio };
+      camera.updateMatrixWorld();
+      positionControls(el.clientWidth, el.clientHeight);
+      draw();
+    }
+    orbit.addEventListener("change", updateView);
+
     function fitStage() {
-      if (!el || disposed) return;
+      if (disposed) return;
       const { clientWidth: width, clientHeight: height } = el;
       if (!width || !height) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       const spread = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const distance = Math.max(halfW / (spread * camera.aspect), 2.15 / spread);
-      camera.position.set(0, 2.5 + distance * 0.05, distance);
-      camera.lookAt(0, sideCount ? 1.3 : 1.52, 0);
+      const defaultPosition = new THREE.Vector3(0, 2.5 + distance * .05, distance);
+      baseDistance = defaultPosition.distanceTo(target);
+      orbit.minDistance = baseDistance * .68;
+      orbit.maxDistance = baseDistance * 1.4;
+      orbit.target.copy(target);
+      const saved = viewRef.current;
+      if (saved) camera.position.copy(target).addScaledVector(new THREE.Vector3(...saved.direction), baseDistance * THREE.MathUtils.clamp(saved.ratio, .68, 1.4));
+      else camera.position.copy(defaultPosition);
+      camera.lookAt(target);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
+      cameraInitialized = true;
+      orbit.update();
       positionControls(width, height);
       draw(true);
     }
 
+    function resetCamera() { viewRef.current = null; fitStage(); }
+    function rotate(radians: number) {
+      const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(orbit.target));
+      spherical.theta = THREE.MathUtils.clamp(spherical.theta + radians, orbit.minAzimuthAngle, orbit.maxAzimuthAngle);
+      camera.position.copy(orbit.target).add(new THREE.Vector3().setFromSpherical(spherical));
+      orbit.update();
+    }
+    function zoom(factor: number) {
+      const offset = camera.position.clone().sub(orbit.target);
+      const length = THREE.MathUtils.clamp(offset.length() * factor, orbit.minDistance, orbit.maxDistance);
+      camera.position.copy(orbit.target).addScaledVector(offset.normalize(), length);
+      orbit.update();
+    }
+    function onArenaHover(event: PointerEvent) {
+      const r = canvas.getBoundingClientRect();
+      if (!r.width || !r.height || event.buttons) return;
+      fantasy.hover(camera, (event.clientX - r.left) / r.width * 2 - 1, 1 - (event.clientY - r.top) / r.height * 2);
+      if (prefersReducedMotion(motionPreference)) { fantasy.update(elapsed, false); draw(); }
+    }
+    function clearHover() { fantasy.clearHover(); if (prefersReducedMotion(motionPreference)) { fantasy.update(elapsed, false); draw(); } }
+    canvas.addEventListener("pointermove", onArenaHover);
+    canvas.addEventListener("pointerleave", clearHover);
     const resizeObserver = new ResizeObserver(fitStage);
     resizeObserver.observe(el);
 
@@ -702,7 +755,8 @@ export default function LeaderboardStage3D({
       const pose = character.pose;
       const outgoing = character.form;
       const from = outgoing?.group ?? model;
-      const forms = getProfileAvatarForms(character.avatar);
+      const entry = entries.find(e => e.id === id);
+      const forms = withEvolvedCosmetics(getProfileAvatarForms(character.avatar), entry?.custom, entry?.frame);
       const next = forms[character.formIndex + 1];
       const incoming = next ? createVoxelForm(next, pose, root, { detailed: true, lights: false }) : null;
       const to = incoming?.group ?? model;
@@ -732,9 +786,67 @@ export default function LeaderboardStage3D({
       frame = requestAnimationFrame(tick);
     }
 
+    function animateWorld(dt: number) {
+      if (!loadedReady || disposed) return;
+      const reduced = prefersReducedMotion(motionPreference);
+      const age = Math.max(0, elapsed - sequenceAt);
+      const moving = !reduced && !skipSequence;
+      const intro = moving && playIntro && age < 1.65;
+      const changed = moving && playChanges && age < 1.5;
+      for (let i = 0; i < podiumGroups.length; i++) {
+        const progress = THREE.MathUtils.clamp((age - i * .13) / 1.15, 0, 1);
+        const emerge = intro ? -PODIUM_H[i] * Math.pow(1 - progress, 3) : 0;
+        const delta = movements[entries[i]?.id] ?? 0;
+        const rankShift = changed && delta ? Math.sign(delta) * Math.sin(Math.PI * age / 1.5) * .2 : 0;
+        podiumGroups[i].position.y = emerge + rankShift;
+      }
+      for (const [id, c] of characters) {
+        const mixer = mixers.get(id);
+        if (!reduced && !active && c.model.visible) mixer?.update(dt);
+        if (!reduced && !active) c.form?.animate(elapsed, dt);
+        const delta = movements[id] ?? 0;
+        const bounce = changed && delta > 0 ? Math.sin(Math.PI * age / 1.5) * .07 : 0;
+        const hovered = hoveredId.current === id && !active;
+        if (!active) {
+          const scale = intro ? .65 + .35 * Math.min(1, age / .8) : 1;
+          c.root.scale.setScalar(scale * (hovered ? 1.035 : 1) * (1 + bounce));
+        }
+      }
+      fantasy.update(elapsed, !reduced);
+      positionControls(el.clientWidth, el.clientHeight);
+      draw(intro || changed);
+    }
+    function scheduleAmbient() {
+      if (ambientFrame || disposed || !loadedReady || !activity.active() || prefersReducedMotion(motionPreference)) return;
+      lastAmbient = 0;
+      ambientFrame = requestAnimationFrame(ambientTick);
+    }
+    function ambientTick(now: number) {
+      ambientFrame = 0;
+      if (disposed || !activity.active() || prefersReducedMotion(motionPreference)) return;
+      const dt = lastAmbient ? Math.min(.067, (now - lastAmbient) / 1000) : 0;
+      if (lastAmbient && now - lastAmbient < (compact ? 32 : 25)) { ambientFrame = requestAnimationFrame(ambientTick); return; }
+      lastAmbient = now;
+      elapsed += dt;
+      if (!active) animateWorld(dt);
+      ambientFrame = requestAnimationFrame(ambientTick);
+    }
+    const activity = watchActivity(el, running => {
+      if (!running) { cancelAnimationFrame(ambientFrame); ambientFrame = 0; finishTransform(); }
+      else scheduleAmbient();
+    });
+    function motionChanged() {
+      if (prefersReducedMotion(motionPreference)) {
+        cancelAnimationFrame(ambientFrame); ambientFrame = 0; finishTransform(); animateWorld(0);
+      } else scheduleAmbient();
+    }
+    motionPreference.addEventListener("change", motionChanged);
+    const motionObserver = new MutationObserver(motionChanged);
+    motionObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+
     void Promise.all(slots.map(async (slot) => {
       const avatar = getAvatar(slot.entry.avatar);
-      const file = getAvatarModel(avatar.id);
+      const file = isLegacyCharacter(avatar.id) ? null : getAvatarModel(avatar.id);
       const gltf = file ? await loadGltfCached(file).catch(() => null) : null;
       return { slot, avatar, gltf };
     })).then((loaded) => {
@@ -755,8 +867,25 @@ export default function LeaderboardStage3D({
             if (part instanceof THREE.Mesh) part.castShadow = true;
           });
           root.add(model);
+          // Existing avatar style is only supplied by the server for the viewer or an enabled public profile.
+          if (slot.entry.custom) {
+            const custom = slot.entry.custom;
+            model.traverse(part => {
+              if (custom.hidden.some(toggle => TOGGLE_NODE[toggle].test(part.name))) part.visible = false;
+              if (!(part instanceof THREE.Mesh)) return;
+              const tint = (mat: THREE.Material) => {
+                const slot = Object.keys(SLOT_MATERIAL).find(key => SLOT_MATERIAL[key as keyof typeof SLOT_MATERIAL].test(mat.name)) as keyof typeof SLOT_MATERIAL | undefined;
+                const hex = slot ? custom.colors[slot] : undefined;
+                if (!hex || !(mat instanceof THREE.MeshStandardMaterial)) return mat;
+                const copy = mat.clone(); copy.color.set(hex); ownedMaterials.add(copy); return copy;
+              };
+              part.material = Array.isArray(part.material) ? part.material.map(tint) : tint(part.material);
+            });
+          }
+          const idle = gltf.animations.find(a => a.name === "klid");
+          if (idle) { const mixer = new THREE.AnimationMixer(model); mixer.clipAction(idle).play(); mixers.set(slot.entry.id, mixer); }
         } else {
-          const figure = createVoxelFigure(avatar, root, slot.height, { detailed: true, lights: false });
+          const figure = createVoxelFigure({ ...avatar, remodel: isLegacyCharacter(avatar.id), custom: slot.entry.custom }, root, slot.height, { detailed: true, lights: false });
           figures.push(figure);
           model = figure.group;
         }
@@ -777,12 +906,26 @@ export default function LeaderboardStage3D({
         if (slot.rank === 1) {
           const winnerCrown = crown();
           winnerCrown.position.set(slot.x, slot.y + slot.height + 0.25, 0);
-          stage.add(winnerCrown);
+          slot.parent.add(winnerCrown);
         }
       }
-      transformRef.current = transform;
+      const reduced = prefersReducedMotion(motionPreference);
+      let sessionSeen = introSeen.current;
+      try { sessionSeen = sessionSeen || sessionStorage.getItem("ush:leaderboard-arena-entrance:v1") === "1"; } catch { /* private browsing */ }
+      playIntro = !sessionSeen && !reduced;
+      introSeen.current = true;
+      try { sessionStorage.setItem("ush:leaderboard-arena-entrance:v1", "1"); } catch { /* optional preference */ }
+      playChanges = !reduced && lastAnimated.current !== orderKey && Object.keys(movements).length > 0;
+      lastAnimated.current = orderKey;
+      sequenceAt = elapsed;
+      if (playChanges || playIntro) fantasy.pulse(elapsed);
+      if (playChanges) onRankAnimation(Object.values(movements).some(n => n > 0));
+      loadedReady = true;
+      actionsRef.current = { rotate, zoom, reset: resetCamera, advance: transform, skip: () => { skipSequence = true; finishTransform(); animateWorld(0); } };
       fitStage();
+      animateWorld(0);
       handlers.current.onReady();
+      scheduleAmbient();
     }).catch(() => {
       if (!disposed) handlers.current.onError();
     });
@@ -791,7 +934,16 @@ export default function LeaderboardStage3D({
     canvas.addEventListener("webglcontextlost", onContextLost);
     return () => {
       disposed = true;
-      transformRef.current = null;
+      actionsRef.current = null;
+      cancelAnimationFrame(ambientFrame);
+      activity.stop();
+      motionObserver.disconnect();
+      motionPreference.removeEventListener("change", motionChanged);
+      canvas.removeEventListener("pointermove", onArenaHover);
+      canvas.removeEventListener("pointerleave", clearHover);
+      orbit.removeEventListener("change", updateView);
+      orbit.dispose();
+      for (const mixer of mixers.values()) mixer.stopAllAction();
       canvas.removeEventListener("webglcontextlost", onContextLost);
       resizeObserver.disconnect();
       finishTransform();
@@ -805,7 +957,7 @@ export default function LeaderboardStage3D({
       renderer.forceContextLoss();
       canvas.remove();
     };
-  }, [entryKey, highlightId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [entryKey, highlightId, compact]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -820,8 +972,12 @@ export default function LeaderboardStage3D({
           type="button"
           className="leaderboard-character"
           hidden
-          aria-label={`${transformLabel} · ${entry.name}`}
-          onClick={() => transformRef.current?.(entry.id)}
+          aria-label={`${transformLabel} · ${entry.name} · ${entry.value}`}
+          onPointerEnter={() => { hoveredId.current = entry.id; }}
+          onPointerLeave={() => { hoveredId.current = null; }}
+          onFocus={() => { hoveredId.current = entry.id; }}
+          onBlur={() => { hoveredId.current = null; }}
+          onClick={() => onSelect(entry.id)}
         />
       ))}
     </>
