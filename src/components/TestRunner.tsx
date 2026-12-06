@@ -258,9 +258,7 @@ export function TestRunner({
                 <div className="grid gap-2 sm:grid-cols-2">
                   {q.options.map((option, oi) => {
                     const picked = choices[q.id] === oi;
-                    const result = !submitted ? undefined
-                      : oi === q.correctIndex ? "correct"
-                      : picked ? "wrong" : undefined;
+                    const result = submitted && picked ? (ok ? "correct" : "wrong") : undefined;
                     return (
                       <button
                         key={oi}

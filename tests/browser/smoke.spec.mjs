@@ -156,13 +156,13 @@ test("the arcade finish keeps replay, difficulty and purchases usable on a phone
   await expect(game.getByText("Životy: ❤️ 4", { exact: true })).toBeVisible();
 });
 
-test("course test cards fit at phone width and reveal the correct choices after grading", async ({ page }) => {
+test("course test cards fit at phone width and mark only the choices picked", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(`/cs/kurzy/zakladni/${course.slug}/test/3`);
   const questions = page.locator(".course-test-question");
   const answer = questions.first().getByRole("button", { name: "Smoke correct", exact: true });
-  const wrong = questions.nth(1).getByRole("button", { name: longAnswer, exact: true });
-  const revealed = questions.nth(1).getByRole("button", { name: "Smoke correct", exact: true });
+  const missed = questions.nth(1);
+  const wrong = missed.getByRole("button", { name: longAnswer, exact: true });
   await expect(page.locator("header.course-test-panel")).toHaveCSS("border-top-left-radius", "9px");
   await expect(questions.first()).toHaveCSS("border-top-left-radius", "9px");
   await answer.click();
@@ -174,9 +174,10 @@ test("course test cards fit at phone width and reveal the correct choices after 
   await expect(questions.first()).toHaveAttribute("data-answer", "correct");
   await expect(answer).toBeDisabled();
   await expect(answer).toHaveAttribute("data-result", "correct");
+  await expect(answer).toHaveCSS("border-top-color", "rgb(126, 224, 176)");
   await expect(wrong).toHaveAttribute("data-result", "wrong");
-  await expect(revealed).toHaveAttribute("aria-pressed", "false");
-  await expect(revealed).toHaveCSS("border-top-color", "rgb(126, 224, 176)");
+  await expect(page.locator('.course-test-option[data-result="correct"]')).toHaveCount(1);
+  await expect(missed.locator(".course-test-answer")).toContainText("Správně: Smoke correct");
   expect(await page.locator(".course-test-panel, .course-test-option").evaluateAll((cards) =>
     cards.every((card) => card.scrollWidth <= card.clientWidth),
   )).toBe(true);
