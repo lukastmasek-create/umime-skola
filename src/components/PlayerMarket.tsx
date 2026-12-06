@@ -230,7 +230,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
         aria-pressed={on}
         aria-label={`${on ? c.favRemove : c.favAdd}: ${item.names[locale]}`}
         onClick={() => toggleWish(item.id)}
-        className={`absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] shadow-sm transition-colors ${on ? "text-[var(--brand-500)]" : "text-[var(--muted)] hover:text-[var(--brand-500)]"} ${ring}`}
+        className={`absolute bottom-3 right-3 flex size-[44px] sm:bottom-auto sm:top-3 items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] shadow-sm transition-colors ${on ? "text-[var(--brand-500)]" : "text-[var(--muted)] hover:text-[var(--brand-500)]"} ${ring}`}
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
           <path d={ICON.heart} />
