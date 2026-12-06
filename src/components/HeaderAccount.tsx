@@ -10,19 +10,22 @@ import { TITLES, getTitle, isTitleUnlocked } from "@/lib/titles";
 import { fill, getProfileText } from "@/i18n/profile";
 import { getDashboardText } from "@/i18n/dashboard";
 import { getHomeText } from "@/i18n/home";
+import { HUB_TEXT } from "@/i18n/hub";
+import { getProfileTabsText } from "@/i18n/profile-tabs";
 import { useAccount } from "@/lib/use-account";
 import { bannerCss, bannerLiveAttrs, isBannerId, isFrameId } from "@/lib/cosmetics";
 import type { Locale } from "@/i18n/config";
 import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
 import { PcardRing } from "@/components/PcardArt";
+import { SECTION_HASH } from "@/components/sanctuary/types";
 
 type Account = NonNullable<ReturnType<typeof useAccount>[0]>;
 type LoggedIn = Extract<Account, { loggedIn: true }>;
 type Texts = ReturnType<typeof getProfileText>;
 type SaveBody = { avatar: string } | { title: string } | { frame: string | null } | { banner: string | null };
 
-const QUICK_AVATARS = 12;
-const QUICK_TITLES = 6;
+const QUICK_AVATARS = 4;
+const QUICK_TITLES = 3;
 
 // Ikona na světlém štítku: tmavý obrys ikony zůstane vidět i v tmavém režimu.
 function Ico({ kind, size = 18 }: { kind: SketchIconKind; size?: number }) {
@@ -178,6 +181,8 @@ function AccountPanel({
   onSave: (body: SaveBody) => void;
   onClose: () => void;
 }) {
+  const [allAvatars, setAllAvatars] = useState(false);
+  const [allTitles, setAllTitles] = useState(false);
   const lists = useMemo(() => {
     const favorites = account.favorites ?? { avatar: [], title: [], frame: [], banner: [] };
     const ownedAvatars = AVATARS.filter((a) => isAvatarUnlocked(a, account.level, account.unlocks));
@@ -190,7 +195,7 @@ function AccountPanel({
     const favTitles = favorites.title.map((id) => ownedTitles.find((x) => x.id === id)).filter((x): x is (typeof TITLES)[number] => !!x);
     const quickTitles = (favTitles.length > 0 ? favTitles : ownedTitles).slice(0, QUICK_TITLES);
     const currentTitle = ownedTitles.find((x) => x.id === account.title);
-    if (currentTitle && !quickTitles.some((x) => x.id === currentTitle.id)) quickTitles.push(currentTitle);
+    if (currentTitle && !quickTitles.some((x) => x.id === currentTitle.id)) quickTitles.splice(QUICK_TITLES - 1, 1, currentTitle);
 
     return {
       ownedAvatars,
@@ -209,7 +214,8 @@ function AccountPanel({
   const banner = isBannerId(account.banner) ? account.banner : null;
   const frame = isFrameId(account.frame) ? account.frame : null;
   const toNext = account.neededForNext - account.intoLevel;
-  const lockedAvatars = AVATARS.length - ownedAvatars.length;
+  const tabs = getProfileTabsText(locale).tabs;
+  const profileHref = `/${locale}/profil`;
 
   return (
     <div
@@ -217,204 +223,214 @@ function AccountPanel({
       id="header-account-panel"
       tabIndex={-1}
       aria-label={t.nav}
-      className="acct-pop chrome-menu-enter absolute inset-x-4 top-full z-50 p-4 sm:inset-x-auto sm:left-auto sm:right-0 sm:w-[min(24rem,calc(100vw-2rem))]"
+      className="acct-pop chrome-menu-enter absolute inset-x-4 top-full z-50 sm:inset-x-auto sm:left-auto sm:right-0 sm:w-[min(24rem,calc(100vw-2rem))]"
     >
-      <button type="button" className="acct-close" aria-label={getHomeText(locale).closeMenu} onClick={onClose}>
-        <SketchIcon kind="close" size={18} />
-      </button>
-
       <div
         {...(banner ? { "data-banner": banner } : {})}
-        className={`-mx-4 -mt-4 mb-1 flex items-center gap-3 pb-3 pe-14 ps-4 pt-4 ${
-          banner ? `${bannerLiveAttrs(banner).className} text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.65)]` : ""
-        }`}
+        className={`acct-identity ${banner ? bannerLiveAttrs(banner).className : ""}`}
         style={banner ? { background: bannerCss(banner) } : undefined}
       >
+        <button type="button" className="acct-close" aria-label={getHomeText(locale).closeMenu} onClick={onClose}>
+          <SketchIcon kind="close" size={18} />
+        </button>
         <span className="relative grid shrink-0 place-items-center">
           <PcardRing />
-          <Avatar id={account.avatar} icon={account.icon} size={64} frame={frame} />
+          <Avatar id={account.avatar} icon={account.icon} size={56} frame={frame} />
         </span>
-        <div className="min-w-0">
-          <p className="text-lg font-extrabold [overflow-wrap:anywhere]">
-            {account.name ?? t.anonymous}
+        <div className="acct-identity-text">
+          <p className="acct-name">{account.name ?? t.anonymous}</p>
+          <p className="acct-identity-line font-bold text-[var(--cp-gold)]">
+            <SketchIcon kind="sparkle" size={16} className="shrink-0" />
+            <span>{title ? title.names[locale] : t.noTitle}</span>
           </p>
-          <p className="flex items-start gap-1 text-sm font-bold text-[var(--notice-text)]">
-            <SketchIcon kind="sparkle" size={14} className="shrink-0" />
-            <span className="min-w-0 [overflow-wrap:anywhere]">{title ? title.names[locale] : t.noTitle}</span>
-          </p>
-          <p className={`flex items-start gap-1 text-xs ${banner ? "text-white/90" : "text-[var(--muted)]"}`}>
-            <SketchIcon kind="school" size={14} className="shrink-0" />
-            <span className="min-w-0 [overflow-wrap:anywhere]">
+          <p className="acct-identity-line text-[var(--muted)]">
+            <SketchIcon kind="school" size={16} className="shrink-0" />
+            <span>
               {account.school ? `${account.school.name}${account.school.city ? `, ${account.school.city}` : ""}` : t.noSchool}
             </span>
           </p>
         </div>
       </div>
 
-      {account.degraded && <p className="mt-3 text-xs text-[var(--muted)]">{t.degraded}</p>}
+      {account.degraded && <p className="acct-sub">{t.degraded}</p>}
 
-      <div className="mt-4">
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm font-bold">
-          <span className="flex items-center gap-2">
-            <Ico kind="level" />
-            {t.level} {account.level}
-          </span>
-          <span className="text-right text-xs font-semibold leading-snug text-[var(--muted)]">{fill(t.toNext, toNext)}</span>
+      <section className="acct-section acct-progress" aria-label={t.stats}>
+        <div className="acct-section-heading">
+          <span className="acct-label"><Ico kind="level" size={16} /> {t.level} {account.level}</span>
+          <span className="acct-sub">{fill(t.toNext, toNext)}</span>
         </div>
         <div
-          className="mt-2 h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]"
+          className="acct-track"
           role="progressbar"
           aria-label={t.level}
           aria-valuenow={account.percent}
           aria-valuemin={0}
           aria-valuemax={100}
         >
-          <div className="acct-fill h-full bg-[var(--accent-500)]" style={{ width: `${account.percent}%` }} />
+          <div className="acct-fill" style={{ width: `${account.percent}%` }} />
         </div>
-      </div>
+        <dl className="acct-stats">
+          <Stat icon="star" label={t.points} value={account.points} />
+          <Stat icon="rocket" label={t.totalXp} value={account.xp} />
+          <Stat icon="user" label={t.avatars} value={`${ownedAvatars.length}/${AVATARS.length}`} />
+        </dl>
+      </section>
 
-      <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
-        <Stat icon="star" label={t.points} value={account.points} />
-        <Stat icon="rocket" label={t.totalXp} value={account.xp} />
-        <Stat icon="user" label={t.avatars} value={`${ownedAvatars.length}/${AVATARS.length}`} />
-      </dl>
+      <nav className="acct-actions" aria-label={t.nav}>
+        <Link href={profileHref} onClick={onClose} className="acct-cta" data-primary>
+          <SketchIcon kind="idcard" size={18} />
+          {t.fullProfile}
+        </Link>
+        <Link href={`/${locale}/prehled`} onClick={onClose} className="acct-cta">
+          <Ico kind="home" size={16} />
+          {getDashboardText(locale).menuLink}
+        </Link>
+      </nav>
 
-      <Section icon="user" label={t.avatars} sub={[favAvatars.length > 0 ? t.quickFavorites : t.quickUnlocked, `${t.unlockedCount} ${ownedAvatars.length}/${AVATARS.length}`, lockedAvatars > 0 ? fill(t.lockedCount, lockedAvatars) : null].filter(Boolean).join(" · ")} />
-      <div className="grid grid-cols-6 gap-1.5">
-        {quickAvatars.map((a) => {
-          const selected = a.id === account.avatar;
-          return (
-            <button
-              key={a.id}
-              type="button"
-              disabled={busy}
-              onClick={() => onSave({ avatar: a.id })}
-              title={a.names[locale]}
-              aria-label={a.names[locale]}
-              aria-pressed={selected}
-              className={`flex items-center justify-center rounded-xl border-2 p-0.5 hover:bg-[var(--surface-muted)] ${
-                selected ? "border-[var(--accent-500)] bg-[var(--surface-muted)]" : "border-transparent"
-              }`}
-            >
-              <Avatar id={a.id} size={36} />
-            </button>
-          );
-        })}
-      </div>
-      {favAvatars.length === 0 && (
-        <p className="mt-1.5 flex items-center gap-1 text-xs text-[var(--muted)]">
-          <SketchIcon kind="heart" size={13} className="shrink-0" />
-          {t.quickHint}
-        </p>
-      )}
-      <Link href={`/${locale}/profil`} onClick={onClose} className="mt-1.5 inline-block text-xs font-bold text-[var(--brand-600)] hover:underline">
-        {fill(t.quickMore, AVATARS.length)} →
-      </Link>
+      <section className="acct-section acct-wardrobe" aria-labelledby="header-account-wardrobe">
+        <div className="acct-section-heading">
+          <h2 id="header-account-wardrobe" className="acct-label">{tabs.wardrobe}</h2>
+          <a href={`${profileHref}#${SECTION_HASH.collection}`} onClick={onClose} className="acct-link">
+            {tabs.collection} <span aria-hidden>→</span>
+          </a>
+        </div>
 
-      <Section icon="sparkle" label={t.titles} sub={[favTitles.length > 0 ? t.quickFavorites : t.quickUnlocked, `${t.unlockedCount} ${ownedTitles.length}/${TITLES.length}`].join(" · ")} />
-      <div className="flex flex-wrap gap-1.5">
-        {quickTitles.map((x) => {
-          const selected = x.id === account.title;
-          return (
-            <button
-              key={x.id}
-              type="button"
-              disabled={busy}
-              onClick={() => onSave({ title: x.id })}
-              aria-pressed={selected}
-              className={`pill border-2 border-[var(--edge)] px-2.5 py-0.5 text-xs font-bold ${
-                selected ? "bg-[var(--accent-500)] text-[#16132b]" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
-              }`}
-            >
-              {x.names[locale]}
-            </button>
-          );
-        })}
-      </div>
-
-      {favFrames.length > 0 && (
-        <>
-          <Section icon="shield" label={t.frames} />
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => onSave({ frame: null })}
-              aria-pressed={!account.frame}
-              title={t.none}
-              className={`rounded-xl border-2 px-2 py-1 text-xs font-bold ${!account.frame ? "border-[var(--accent-500)]" : "border-transparent"} hover:bg-[var(--surface-muted)]`}
-            >
-              {t.none}
-            </button>
-            {favFrames.map((f) => (
+        <section className="acct-group" aria-labelledby="header-account-avatars-label">
+          <Section
+            id="header-account-avatars-label"
+            icon="user"
+            label={t.avatars}
+            action={ownedAvatars.length > quickAvatars.length && (
+              <MoreButton
+                locale={locale}
+                label={t.avatars}
+                controls="header-account-avatars"
+                expanded={allAvatars}
+                onToggle={() => setAllAvatars(!allAvatars)}
+              />
+            )}
+          />
+          <p className="acct-sub">
+            {!allAvatars && favAvatars.length > 0 ? t.quickFavorites : t.quickUnlocked} · {ownedAvatars.length}/{AVATARS.length}
+          </p>
+          <div id="header-account-avatars" className="acct-avatars">
+            {(allAvatars ? ownedAvatars : quickAvatars).map((a) => (
               <button
-                key={f}
+                key={a.id}
                 type="button"
                 disabled={busy}
-                onClick={() => onSave({ frame: f })}
-                aria-pressed={account.frame === f}
-                aria-label={f}
-                className={`rounded-xl border-2 p-1.5 hover:bg-[var(--surface-muted)] ${account.frame === f ? "border-[var(--accent-500)]" : "border-transparent"}`}
+                onClick={() => onSave({ avatar: a.id })}
+                title={a.names[locale]}
+                aria-label={a.names[locale]}
+                aria-pressed={a.id === account.avatar}
+                className="acct-option"
               >
-                <Avatar id={account.avatar} icon={account.icon} size={32} frame={isFrameId(f) ? f : null} />
+                <Avatar id={a.id} size={34} />
               </button>
             ))}
           </div>
-        </>
-      )}
+          {favAvatars.length === 0 && !allAvatars && <p className="acct-sub">{t.quickHint}</p>}
+        </section>
 
-      {favBanners.length > 0 && (
-        <>
-          <Section icon="palette" label={t.banners} />
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => onSave({ banner: null })}
-              aria-pressed={!account.banner}
-              className={`rounded-xl border-2 px-2 py-1 text-xs font-bold ${!account.banner ? "border-[var(--accent-500)]" : "border-transparent"} hover:bg-[var(--surface-muted)]`}
-            >
-              {t.none}
-            </button>
-            {favBanners.map((b) => (
+        <section className="acct-group" aria-labelledby="header-account-titles-label">
+          <Section
+            id="header-account-titles-label"
+            icon="sparkle"
+            label={t.titles}
+            action={ownedTitles.length > quickTitles.length && (
+              <MoreButton
+                locale={locale}
+                label={t.titles}
+                controls="header-account-titles"
+                expanded={allTitles}
+                onToggle={() => setAllTitles(!allTitles)}
+              />
+            )}
+          />
+          <p className="acct-sub">
+            {!allTitles && favTitles.length > 0 ? t.quickFavorites : t.quickUnlocked} · {ownedTitles.length}/{TITLES.length}
+          </p>
+          <div id="header-account-titles" className="acct-options">
+            {(allTitles ? ownedTitles : quickTitles).map((x) => (
               <button
-                key={b}
+                key={x.id}
                 type="button"
                 disabled={busy}
-                onClick={() => onSave({ banner: b })}
-                aria-pressed={account.banner === b}
-                aria-label={b}
-                className={`h-9 w-16 rounded-lg border-2 ${account.banner === b ? "border-[var(--accent-500)]" : "border-[var(--edge)]"}`}
-                style={{ background: bannerCss(b) }}
-              />
+                onClick={() => onSave({ title: x.id })}
+                aria-pressed={x.id === account.title}
+                className="acct-option"
+              >
+                {x.names[locale]}
+              </button>
             ))}
           </div>
-        </>
-      )}
+        </section>
 
-      {failed && (
-        <p className="mt-2 flex items-center gap-1 text-xs text-[var(--danger)]">
-          <SketchIcon kind="info" size={14} className="shrink-0" />
-          {t.error}
-        </p>
-      )}
+        {favFrames.length > 0 && (
+          <section className="acct-group" aria-labelledby="header-account-frames-label">
+            <Section id="header-account-frames-label" icon="shield" label={t.frames} />
+            <div className="acct-options">
+              <button type="button" disabled={busy} onClick={() => onSave({ frame: null })} aria-pressed={!account.frame} className="acct-option">
+                {t.none}
+              </button>
+              {favFrames.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => onSave({ frame: f })}
+                  aria-pressed={account.frame === f}
+                  aria-label={f}
+                  title={f}
+                  className="acct-option"
+                >
+                  <Avatar id={account.avatar} icon={account.icon} size={30} frame={isFrameId(f) ? f : null} />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
-      <Link href={`/${locale}/profil`} onClick={onClose} className="btn-bouncy acct-cta mt-4 w-full bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white">
-        {t.fullProfile}
-      </Link>
-      <Link href={`/${locale}/prehled`} onClick={onClose} className="btn-bouncy acct-cta mt-2 w-full accent-fill px-3 py-2 text-sm font-bold">
-        {getDashboardText(locale).menuLink}
-      </Link>
-      <div className="mt-2 grid grid-cols-2 gap-2 border-t-2 border-dashed border-[var(--edge)] pt-2 text-xs font-bold sm:text-sm">
-        <Link href={`/${locale}/nastaveni`} onClick={onClose} className="acct-link min-w-0 justify-center rounded-xl px-2 py-1.5 hover:bg-[var(--surface-muted)]">
-          <span className="truncate">{t.settings}</span>
+        {favBanners.length > 0 && (
+          <section className="acct-group" aria-labelledby="header-account-banners-label">
+            <Section id="header-account-banners-label" icon="palette" label={t.banners} />
+            <div className="acct-options">
+              <button type="button" disabled={busy} onClick={() => onSave({ banner: null })} aria-pressed={!account.banner} className="acct-option">
+                {t.none}
+              </button>
+              {favBanners.map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => onSave({ banner: b })}
+                  aria-pressed={account.banner === b}
+                  aria-label={b}
+                  title={b}
+                  className="acct-option"
+                >
+                  <span className="acct-banner-swatch" aria-hidden style={{ background: bannerCss(b) }} />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {failed && <p className="acct-error" role="status">{t.error}</p>}
+      </section>
+
+      <div className="acct-actions acct-settings" role="group" aria-label={t.settings}>
+        <Link href={`/${locale}/nastaveni`} onClick={onClose} className="acct-link">
+          <Ico kind="gear" size={16} />
+          {t.settings}
         </Link>
         <button
           type="button"
           onClick={() => signOut({ callbackUrl: `/${locale}` })}
-          className="acct-link min-w-0 justify-center rounded-xl px-2 py-1.5 text-[var(--danger)] hover:bg-[var(--surface-muted)]"
+          className="acct-link acct-logout"
         >
-          <span className="truncate">{t.logout}</span>
+          <Ico kind="logout" size={16} />
+          {t.logout}
         </button>
       </div>
     </div>
@@ -424,19 +440,32 @@ function AccountPanel({
 function Stat({ icon, label, value }: { icon: SketchIconKind; label: string; value: ReactNode }) {
   return (
     <div className="acct-stat">
-      <Ico kind={icon} size={20} />
-      <dd className="text-base font-extrabold">{value}</dd>
-      <dt className="text-xs font-semibold text-[var(--muted)]">{label}</dt>
+      <dt><Ico kind={icon} size={14} /> {label}</dt>
+      <dd>{value}</dd>
     </div>
   );
 }
 
-function Section({ icon, label, sub }: { icon: SketchIconKind; label: string; sub?: string }) {
+function Section({ id, icon, label, action }: { id: string; icon: SketchIconKind; label: string; action?: ReactNode }) {
   return (
-    <p className="acct-label">
-      <Ico kind={icon} size={16} />
-      <span>{label}</span>
-      {sub && <span className="acct-sub">{sub}</span>}
-    </p>
+    <div className="acct-section-heading">
+      <h3 id={id} className="acct-label"><Ico kind={icon} size={16} /> {label}</h3>
+      {action}
+    </div>
+  );
+}
+
+function MoreButton({ locale, label, controls, expanded, onToggle }: {
+  locale: Locale;
+  label: string;
+  controls: string;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  const text = (expanded ? HUB_TEXT.showLess : HUB_TEXT.showAll)[locale];
+  return (
+    <button type="button" className="acct-link" aria-label={`${text}: ${label}`} aria-expanded={expanded} aria-controls={controls} onClick={onToggle}>
+      {text} <SketchIcon kind={expanded ? "chevronUp" : "chevron"} size={16} />
+    </button>
   );
 }

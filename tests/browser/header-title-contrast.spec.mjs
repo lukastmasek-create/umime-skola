@@ -17,14 +17,14 @@ async function expectReadable(button) {
   expect(ratio).toBeGreaterThanOrEqual(4.5);
 }
 
-test("selected title stays readable with pointer, keyboard, and selection changes", async ({ page }) => {
+test("quick titles stay readable and can be expanded from the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.route("**/api/profil?summary=1", (route) => route.fulfill({
     json: {
       loggedIn: true, name: "Test Student", avatar: "robot", title: "rookie",
-      points: 200, school: null, unlocks: [], level: 5, xp: 100,
+      points: 200, school: null, unlocks: ["title:scholar"], level: 12, xp: 500,
       percent: 30, neededForNext: 70, intoLevel: 30,
     },
   }));
@@ -53,4 +53,14 @@ test("selected title stays readable with pointer, keyboard, and selection change
   await expect(explorer).toHaveAttribute("aria-pressed", "true");
   await expect(rookie).toHaveAttribute("aria-pressed", "false");
   await expectReadable(explorer);
+
+  const scholar = dialog.getByRole("button", { name: "Učenec", exact: true });
+  const more = dialog.getByRole("button", { name: "Zobrazit všechny: Tituly", exact: true });
+  await expect(scholar).toHaveCount(0);
+  await more.press("Enter");
+  await expect(scholar).toBeVisible();
+  const less = dialog.getByRole("button", { name: "Zobrazit méně: Tituly", exact: true });
+  await expect(less).toBeFocused();
+  await less.press("Enter");
+  await expect(scholar).toHaveCount(0);
 });

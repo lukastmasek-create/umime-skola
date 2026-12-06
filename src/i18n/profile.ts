@@ -30,7 +30,6 @@ export type ProfileText = {
   settings: string;
   logout: string;
   totalXp: string;
-  unlockedCount: string;
   locked: string;
   frames: string;
   framesHint: string;
@@ -58,8 +57,6 @@ export type ProfileText = {
   quickFavorites: string;
   quickUnlocked: string;
   quickHint: string;
-  quickMore: string;
-  lockedCount: string;
 };
 
 const cs: ProfileText = {
@@ -91,7 +88,6 @@ const cs: ProfileText = {
   settings: "Nastavení",
   logout: "Odhlásit se",
   totalXp: "XP celkem",
-  unlockedCount: "Odemčeno",
   locked: "Zamčeno",
   frames: "Rámečky",
   framesHint: "Rámeček se ukáže kolem tvého avataru. Kupují se v obchodě.",
@@ -119,8 +115,6 @@ const cs: ProfileText = {
   quickFavorites: "Oblíbené",
   quickUnlocked: "Odemčené",
   quickHint: "Hvězdičkou v profilu si vybereš oblíbené.",
-  quickMore: "Všech {n} v profilu",
-  lockedCount: "Zamčeno: {n}",
 };
 
 const en: ProfileText = {
@@ -152,7 +146,6 @@ const en: ProfileText = {
   settings: "Settings",
   logout: "Log out",
   totalXp: "Total XP",
-  unlockedCount: "Unlocked",
   locked: "Locked",
   frames: "Frames",
   framesHint: "A frame shows around your avatar. Buy them in the shop.",
@@ -180,8 +173,6 @@ const en: ProfileText = {
   quickFavorites: "Favorites",
   quickUnlocked: "Unlocked",
   quickHint: "Use the star in your profile to pick favorites.",
-  quickMore: "All {n} in your profile",
-  lockedCount: "Locked: {n}",
 };
 
 const de: ProfileText = {
@@ -213,7 +204,6 @@ const de: ProfileText = {
   settings: "Einstellungen",
   logout: "Abmelden",
   totalXp: "XP gesamt",
-  unlockedCount: "Freigeschaltet",
   locked: "Gesperrt",
   frames: "Rahmen",
   framesHint: "Ein Rahmen erscheint um deinen Avatar. Im Shop erhältlich.",
@@ -241,8 +231,6 @@ const de: ProfileText = {
   quickFavorites: "Favoriten",
   quickUnlocked: "Freigeschaltet",
   quickHint: "Mit dem Stern im Profil wählst du Favoriten.",
-  quickMore: "Alle {n} im Profil",
-  lockedCount: "Gesperrt: {n}",
 };
 
 const ru: ProfileText = {
@@ -274,7 +262,6 @@ const ru: ProfileText = {
   settings: "Настройки",
   logout: "Выйти",
   totalXp: "Всего XP",
-  unlockedCount: "Открыто",
   locked: "Закрыто",
   frames: "Рамки",
   framesHint: "Рамка отображается вокруг аватара. Покупаются в магазине.",
@@ -302,8 +289,6 @@ const ru: ProfileText = {
   quickFavorites: "Избранное",
   quickUnlocked: "Открытые",
   quickHint: "Звёздочкой в профиле выбери избранное.",
-  quickMore: "Все {n} в профиле",
-  lockedCount: "Закрыто: {n}",
 };
 
 const texts: Record<Locale, ProfileText> = {
@@ -337,7 +322,6 @@ const texts: Record<Locale, ProfileText> = {
     settings: "Налаштування",
     logout: "Вийти",
     totalXp: "Усього XP",
-    unlockedCount: "Відкрито",
     locked: "Закрито",
     frames: "Рамки",
     framesHint: "Рамка показується навколо твого аватара. Купується в магазині.",
@@ -365,8 +349,6 @@ const texts: Record<Locale, ProfileText> = {
     quickFavorites: "Улюблені",
     quickUnlocked: "Відкриті",
     quickHint: "Зіркою в профілі вибери улюблені.",
-    quickMore: "Усі {n} у профілі",
-    lockedCount: "Закрито: {n}",
   },
   ja: {
     nav: "プロフィール",
@@ -397,7 +379,6 @@ const texts: Record<Locale, ProfileText> = {
     settings: "設定",
     logout: "ログアウト",
     totalXp: "XP合計",
-    unlockedCount: "解放済み",
     locked: "ロック中",
     frames: "フレーム",
     framesHint: "フレームはアバターの周りに表示されます。ショップで購入できます。",
@@ -425,8 +406,6 @@ const texts: Record<Locale, ProfileText> = {
     quickFavorites: "お気に入り",
     quickUnlocked: "解放済み",
     quickHint: "プロフィールの星印でお気に入りを選べます。",
-    quickMore: "プロフィールで全{n}件",
-    lockedCount: "ロック中：{n}",
   },
   es: {
     nav: "Perfil",
@@ -457,7 +436,6 @@ const texts: Record<Locale, ProfileText> = {
     settings: "Ajustes",
     logout: "Cerrar sesión",
     totalXp: "XP total",
-    unlockedCount: "Desbloqueados",
     locked: "Bloqueado",
     frames: "Marcos",
     framesHint: "El marco aparece alrededor de tu avatar. Se compran en la tienda.",
@@ -485,8 +463,6 @@ const texts: Record<Locale, ProfileText> = {
     quickFavorites: "Favoritos",
     quickUnlocked: "Desbloqueados",
     quickHint: "Usa la estrella de tu perfil para elegir favoritos.",
-    quickMore: "Los {n} en tu perfil",
-    lockedCount: "Bloqueados: {n}",
   },
   fr: {
     nav: "Profil",
@@ -517,7 +493,6 @@ const texts: Record<Locale, ProfileText> = {
     settings: "Paramètres",
     logout: "Se déconnecter",
     totalXp: "XP total",
-    unlockedCount: "Débloqués",
     locked: "Verrouillé",
     frames: "Cadres",
     framesHint: "Un cadre s'affiche autour de ton avatar. On les achète dans la boutique.",
@@ -545,8 +520,6 @@ const texts: Record<Locale, ProfileText> = {
     quickFavorites: "Favoris",
     quickUnlocked: "Débloqués",
     quickHint: "Utilise l'étoile dans ton profil pour choisir tes favoris.",
-    quickMore: "Les {n} dans ton profil",
-    lockedCount: "Verrouillés : {n}",
   },
 };
 
