@@ -18,18 +18,27 @@ export function QuizBlock({ question, options, answer, why, labels }: { question
         {order.map((i) => {
           const state = picked === null ? "" : i === answer ? "mini-opt-ok" : i === picked ? "mini-opt-bad" : "opacity-60";
           return (
-            <button key={i} type="button" disabled={picked !== null} onClick={() => setPicked(i)} className={`mini-opt text-left text-sm ${state}`}>
+            <button
+              key={i}
+              type="button"
+              disabled={picked !== null && picked !== i}
+              aria-disabled={picked === i || undefined}
+              onClick={() => setPicked((current) => current ?? i)}
+              className={`mini-opt text-left text-sm ${state}`}
+            >
               {options[i]}
             </button>
           );
         })}
       </div>
-      {picked !== null && (
-        <p className="mt-3 text-sm font-semibold">
-          {picked === answer ? `${labels.right}` : `${labels.wrong} ${options[answer]}`}
-          {why && <span className="block font-normal text-[var(--muted)]">{why}</span>}
-        </p>
-      )}
+      <div role="status">
+        {picked !== null && (
+          <p className="mt-3 text-sm font-semibold">
+            {picked === answer ? labels.right : `${labels.wrong} ${options[answer]}`}
+            {why && <span className="block font-normal text-[var(--muted)]">{why}</span>}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
