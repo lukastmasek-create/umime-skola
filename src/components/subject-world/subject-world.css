@@ -428,17 +428,32 @@
 }
 .sw-num {
   --sw-badge-accent: var(--k, var(--sw-a));
+  position: relative;
   display: grid;
   place-items: center;
-  width: 4rem;
-  height: 2rem;
-  margin-block: .7rem;
-  border: 1px solid color-mix(in srgb, var(--sw-badge-accent) 55%, var(--sw-ink));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--sw-badge-accent) 16%, var(--sw-ink));
-  box-shadow: inset 0 1px #ffffff12, 0 2px var(--sw-ink);
+  width: 3.4rem;
+  height: 3.4rem;
+  background: radial-gradient(ellipse 52% 40% at center, color-mix(in srgb, var(--sw-badge-accent) 16%, transparent), transparent);
   color: var(--sw-badge-accent);
   font: 800 1.55rem / 1 var(--font-heading), system-ui, sans-serif;
+  text-shadow: 0 2px var(--sw-ink);
+}
+.sw-num::before,
+.sw-num::after {
+  content: "";
+  position: absolute;
+  inset-block: 29%;
+  inline-size: .45rem;
+  border: 2px solid var(--sw-badge-accent);
+  opacity: .65;
+}
+.sw-num::before {
+  inset-inline-start: .4rem;
+  border-inline-end: 0;
+}
+.sw-num::after {
+  inset-inline-end: .4rem;
+  border-inline-start: 0;
 }
 .sw-name { margin: 0; color: var(--sw-cream); font: 800 1.125rem / 1.2 var(--font-heading), system-ui, sans-serif; }
 .sw-pips { display: flex; gap: 4px; }
