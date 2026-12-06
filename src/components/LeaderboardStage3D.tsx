@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { createFantasyArena } from "@/components/leaderboard-arena-world";
+import { createFantasyArena, type ArenaWeather } from "@/components/leaderboard-arena-world";
+import { arenaSceneKey } from "@/lib/leaderboard-snapshot";
 import { isLegacyCharacter } from "@/lib/voxel-legacy-characters";
 import { SLOT_MATERIAL, TOGGLE_NODE, type AvatarCustom } from "@/lib/avatar-custom";
 import type { FrameId } from "@/lib/cosmetics";
@@ -20,9 +21,9 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { voxelDisc, voxelGlyph } from "@/lib/voxel-primitives";
 import { disposeObject, loadGltfCached, markShared, roomEnvironment, viewerPixelRatio, watchActivity } from "@/lib/three-viewer";
 
-export type StageEntry = { id: string; name: string; avatar: string | null; value: string; profileSlug?: string; custom?: AvatarCustom; frame?: FrameId | null };
-export type ArenaActions = { rotate: (radians: number) => void; zoom: (factor: number) => void; reset: () => void; skip: () => void; advance: (id: string) => void; focus: (id: string) => void; cheer: (id: string, partner?: string) => void };
-export type ArenaView = { direction: [number, number, number]; ratio: number };
+export type StageEntry = { id: string; name: string; avatar: string | null; value: string; profileSlug?: string; custom?: AvatarCustom; frame?: FrameId | null; kind?: "emblem"; stars?: number; detail?: string };
+export type ArenaActions = { rotate: (radians: number) => void; zoom: (factor: number) => void; reset: () => void; skip: () => void; advance: (id: string) => void; focus: (id: string) => void; cheer: (id: string, partner?: string) => void; weather: (mode: ArenaWeather) => void };
+export type ArenaView = { direction: [number, number, number]; target: [number, number, number]; ratio: number };
 
 const PODIUM_X = [0, -1.22, 1.22];
 const PODIUM_H = [1.0, 0.72, 0.52];
@@ -118,6 +119,7 @@ function addPlate(parent: THREE.Object3D, tex: THREE.Texture, w: number, pos: TH
   mesh.position.set(pos.x, pos.y, pos.z);
   mesh.rotation.x = tilt;
   parent.add(mesh);
+  return mesh;
 }
 
 // --- rekvizity ---
@@ -350,10 +352,29 @@ type StageCharacter = {
   root: THREE.Group;
   model: THREE.Object3D;
   avatar: string;
+  emblem: boolean;
+  figure: VoxelFormObject | null;
   pose: VoxelPose | null;
   form: VoxelFormObject | null;
   formIndex: number;
 };
+
+/** Neutral 3D heraldic sculpture for aggregate ranks and opt-out competitors. */
+function protectedEmblem(height: number, rank: number) {
+  const g = new THREE.Group();
+  const metal = std(PODIUM_COLOR[rank - 1] ?? "#a9b9d0", .42, .65);
+  const stone = std("#405574", .82, .18);
+  const light = new THREE.MeshStandardMaterial({ color: "#b9daef", emissive: "#6dacc7", emissiveIntensity: .34, roughness: .48 });
+  const plinth = box(.57, .13, .43, stone, 0); plinth.position.y = .065; g.add(plinth);
+  const shield = new THREE.Mesh(voxelGlyph(["#######","#######","#######","#######",".#####.","..###..","...#..."], .7, .17), stone);
+  shield.position.y = .62; shield.castShadow = true; g.add(shield);
+  const rim = new THREE.Mesh(voxelGlyph(["#######","#.....#","#.....#","#.....#",".#...#.","..#.#..","...#..."], .72, .045), metal);
+  rim.position.set(0,.62,.102); g.add(rim);
+  const mark = new THREE.Mesh(voxelGlyph(["..#..",".###.","#####",".###.","..#.."], .27, .035), light);
+  mark.position.set(0,.65,.13); g.add(mark);
+  g.scale.setScalar(height / 1.0);
+  return g;
+}
 
 function crown() {
   const g = new THREE.Group();
@@ -384,7 +405,7 @@ export default function LeaderboardStage3D({
   transformLabel,
   onReady,
   onError,
-  compact, actionsRef, viewRef, introSeen, lastAnimated, orderKey, movements, onSelect, onRankAnimation,
+  compact, weather, actionsRef, viewRef, introSeen, lastAnimated, orderKey, movements, onSelect, onRankAnimation,
 }: {
   entries: StageEntry[];
   highlightId?: string;
@@ -393,6 +414,7 @@ export default function LeaderboardStage3D({
   onReady: () => void;
   onError: () => void;
   compact: boolean;
+  weather: ArenaWeather;
   actionsRef: { current: ArenaActions | null };
   viewRef: { current: ArenaView | null };
   introSeen: { current: boolean };
@@ -410,10 +432,16 @@ export default function LeaderboardStage3D({
     handlers.current = { onReady, onError };
   });
 
-  const entryKey = JSON.stringify(entries);
+  const latestEntries = useRef(entries);
+  const latestWeather = useRef(weather);
+  const updateEntries = useRef<((value: StageEntry[]) => void) | null>(null);
+  useEffect(() => { latestEntries.current = entries; updateEntries.current?.(entries); }, [entries]);
+  useEffect(() => { latestWeather.current = weather; actionsRef.current?.weather(weather); }, [weather, actionsRef]);
+  const entryKey = arenaSceneKey(entries);
   useEffect(() => {
-    const el = host.current;
-    if (!el) return;
+    const element = host.current;
+    if (!element) return;
+    const el: HTMLDivElement = element;
     let disposed = false;
 
     let renderer: THREE.WebGLRenderer;
@@ -506,6 +534,7 @@ export default function LeaderboardStage3D({
     stage.add(ring);
 
     const fantasy = createFantasyArena(stage, compact);
+    fantasy.setWeather(latestWeather.current);
     scene.fog = new THREE.FogExp2("#141c35", .027);
     const spot = new THREE.SpotLight(0xfff0d0, 38, 14, 0.5, 0.7, 1.4);
     spot.position.set(0, 6.5, 3.2);
@@ -525,6 +554,7 @@ export default function LeaderboardStage3D({
 
     // --- stupně ---
     const podiumGroups: THREE.Group[] = [];
+    const trophies: THREE.Group[] = [];
     for (let i = 0; i < Math.min(3, entries.length); i++) {
       const h = PODIUM_H[i];
       const podium = new THREE.Group();
@@ -553,6 +583,7 @@ export default function LeaderboardStage3D({
         if ((o as THREE.Mesh).isMesh) o.castShadow = true;
       });
       podiumGroups[i].add(obj);
+      trophies.push(obj);
     });
 
     const tables: THREE.Group[] = [];
@@ -596,6 +627,7 @@ export default function LeaderboardStage3D({
 
     const characters = new Map<string, StageCharacter>();
     const figures: VoxelFormObject[] = [];
+    const plates = new Map<string, { mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>; name: string; value: string }>();
     const ownedMaterials = new Set<THREE.Material>();
     const bounds = new THREE.Box3();
     const point = new THREE.Vector3();
@@ -611,6 +643,8 @@ export default function LeaderboardStage3D({
     let playChanges = false;
     let loadedReady = false;
     let skipSequence = false;
+    let lastProjected = -10;
+    let sequenceWasActive = false;
     let greeting: { a: string; b?: string; start: number } | null = null;
 
     function positionControls(width: number, height: number) {
@@ -619,6 +653,8 @@ export default function LeaderboardStage3D({
         if (!button) continue;
         bounds.setFromObject(character.form?.group ?? character.model);
         if (bounds.isEmpty()) { button.hidden = true; continue; }
+        const center = bounds.getCenter(point).project(camera);
+        if (center.z < -1 || center.z > 1 || Math.abs(center.x) > 1.25 || Math.abs(center.y) > 1.25) { button.hidden = true; continue; }
         let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
         for (const x of [bounds.min.x, bounds.max.x]) {
           for (const y of [bounds.min.y, bounds.max.y]) {
@@ -633,10 +669,11 @@ export default function LeaderboardStage3D({
             }
           }
         }
+        if (![left, right, top, bottom].every(Number.isFinite) || right < 0 || bottom < 0 || left > width || top > height) { button.hidden = true; continue; }
         button.style.left = `${(left + right) / 2}px`;
         button.style.top = `${(top + bottom) / 2}px`;
-        button.style.width = `${Math.max(44, right - left)}px`;
-        button.style.height = `${Math.max(44, bottom - top)}px`;
+        button.style.width = `${Math.min(width, Math.max(44, right - left))}px`;
+        button.style.height = `${Math.min(height, Math.max(44, bottom - top))}px`;
         button.hidden = false;
       }
     }
@@ -652,7 +689,7 @@ export default function LeaderboardStage3D({
       const delta = camera.position.clone().sub(orbit.target);
       const ratio = delta.length() / baseDistance;
       const direction = delta.normalize();
-      viewRef.current = { direction: [direction.x, direction.y, direction.z], ratio };
+      viewRef.current = { direction: [direction.x, direction.y, direction.z], target: [orbit.target.x, orbit.target.y, orbit.target.z], ratio };
       camera.updateMatrixWorld();
       positionControls(el.clientWidth, el.clientHeight);
       draw();
@@ -671,11 +708,11 @@ export default function LeaderboardStage3D({
       baseDistance = defaultPosition.distanceTo(target);
       orbit.minDistance = baseDistance * .68;
       orbit.maxDistance = baseDistance * 1.4;
-      orbit.target.copy(target);
       const saved = viewRef.current;
-      if (saved) camera.position.copy(target).addScaledVector(new THREE.Vector3(...saved.direction), baseDistance * THREE.MathUtils.clamp(saved.ratio, .68, 1.4));
+      orbit.target.copy(saved ? new THREE.Vector3(...saved.target) : target);
+      if (saved) camera.position.copy(orbit.target).addScaledVector(new THREE.Vector3(...saved.direction), baseDistance * THREE.MathUtils.clamp(saved.ratio, .68, 1.4));
       else camera.position.copy(defaultPosition);
-      camera.lookAt(target);
+      camera.lookAt(orbit.target);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       cameraInitialized = true;
@@ -697,7 +734,7 @@ export default function LeaderboardStage3D({
     }
     function cheer(id: string, partner?: string) {
       const first = characters.get(id), second = partner && partner !== id ? characters.get(partner) : undefined;
-      if (!first) return;
+      if (!first || first.emblem) return;
       greeting = { a: id, b: second ? partner : undefined, start: elapsed };
       const accent = new THREE.Color(cinematicAccent(first.avatar));
       if (second) accent.lerp(new THREE.Color(cinematicAccent(second.avatar)), .5);
@@ -750,7 +787,7 @@ export default function LeaderboardStage3D({
 
     function transform(id: string) {
       const character = characters.get(id);
-      if (!character || !el) return;
+      if (!character || character.emblem || disposed) return;
       finishTransform();
 
       const { model, root } = character;
@@ -776,7 +813,7 @@ export default function LeaderboardStage3D({
       const pose = character.pose;
       const outgoing = character.form;
       const from = outgoing?.group ?? model;
-      const entry = entries.find(e => e.id === id);
+      const entry = latestEntries.current.find(e => e.id === id);
       const forms = withEvolvedCosmetics(getProfileAvatarForms(character.avatar), entry?.custom, entry?.frame);
       const next = forms[character.formIndex + 1];
       const incoming = next ? createVoxelForm(next, pose, root, { detailed: true, lights: false }) : null;
@@ -796,6 +833,7 @@ export default function LeaderboardStage3D({
       active = {
         morph: startVoxelMorph(root, to, incoming?.capture() ?? pose, outgoing?.capture() ?? pose, {
           style: next ? morphStyleForForm(next) : "cascade",
+          energyColor: cinematicAccent(character.avatar),
           dissolve: { source: from },
           castShadow: false,
           stage: stageView,
@@ -819,12 +857,20 @@ export default function LeaderboardStage3D({
         const progress = THREE.MathUtils.clamp((age - i * .13) / 1.15, 0, 1);
         const emerge = intro ? -PODIUM_H[i] * Math.pow(1 - progress, 3) : 0;
         const delta = movements[entries[i].id] ?? 0;
-        const rankShift = changed && delta ? Math.sign(delta) * Math.sin(Math.PI * age / 1.5) * .2 : 0;
-        podiumGroups[i].position.y = emerge + rankShift;
+        const p = THREE.MathUtils.clamp(age / 1.5, 0, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const old = i + delta;
+        const movingBetweenPodiums = changed && delta !== 0 && old >= 0 && old < podiumGroups.length;
+        const rankShift = changed && delta ? Math.sign(delta) * Math.sin(Math.PI * p) * .2 : 0;
+        podiumGroups[i].position.x = movingBetweenPodiums ? (PODIUM_X[old] - PODIUM_X[i]) * (1 - ease) : 0;
+        podiumGroups[i].position.z = movingBetweenPodiums ? Math.sin(Math.PI * p) * (delta > 0 ? .55 : -.55) : 0;
+        podiumGroups[i].position.y = emerge + rankShift + (movingBetweenPodiums ? (PODIUM_H[old] - PODIUM_H[i]) * (1 - ease) : 0);
+        const trophy = trophies[i];
+        if (trophy) trophy.rotation.y = reduced ? 0 : elapsed * .38 + (hoveredId.current === entries[i].id ? Math.sin(elapsed * 3) * .32 : 0);
       }
       for (const [id, c] of characters) {
         const mixer = mixers.get(id);
-        if (!reduced && !active && c.model.visible) mixer?.update(dt);
+        if (!reduced && !active && c.model.visible) { mixer?.update(dt); c.figure?.animate(elapsed, dt); }
         if (!reduced && !active) c.form?.animate(elapsed, dt);
         const delta = movements[id] ?? 0;
         const bounce = changed && delta > 0 ? Math.sin(Math.PI * age / 1.5) * .07 : 0;
@@ -838,8 +884,10 @@ export default function LeaderboardStage3D({
         }
       }
       fantasy.update(elapsed, !reduced);
-      positionControls(el.clientWidth, el.clientHeight);
-      draw(intro || changed);
+      if (reduced || dt === 0 || elapsed - lastProjected > .12) { positionControls(el.clientWidth, el.clientHeight); lastProjected = elapsed; }
+      const sequenceActive = intro || changed;
+      draw(sequenceActive || sequenceWasActive);
+      sequenceWasActive = sequenceActive;
     }
     function scheduleAmbient() {
       if (ambientFrame || disposed || !loadedReady || !activity.active() || prefersReducedMotion(motionPreference)) return;
@@ -871,7 +919,7 @@ export default function LeaderboardStage3D({
 
     void Promise.all(slots.map(async (slot) => {
       const avatar = getAvatar(slot.entry.avatar);
-      const file = isLegacyCharacter(avatar.id) ? null : getAvatarModel(avatar.id);
+      const file = slot.entry.kind === "emblem" || isLegacyCharacter(avatar.id) ? null : getAvatarModel(avatar.id);
       const gltf = file ? await loadGltfCached(file).catch(() => null) : null;
       return { slot, avatar, gltf };
     })).then((loaded) => {
@@ -882,7 +930,10 @@ export default function LeaderboardStage3D({
         slot.parent.add(root);
 
         let model: THREE.Object3D;
-        if (gltf) {
+        let figure: VoxelFormObject | null = null;
+        if (slot.entry.kind === "emblem") {
+          model = protectedEmblem(slot.height, slot.rank); root.add(model);
+        } else if (gltf) {
           model = markShared(cloneModel(gltf.scene));
           bounds.setFromObject(model);
           model.scale.multiplyScalar(slot.height / Math.max(bounds.max.y - bounds.min.y, .01));
@@ -910,17 +961,19 @@ export default function LeaderboardStage3D({
           const idle = gltf.animations.find(a => a.name === "klid");
           if (idle) { const mixer = new THREE.AnimationMixer(model); mixer.clipAction(idle).play(); mixers.set(slot.entry.id, mixer); }
         } else {
-          const figure = createVoxelFigure({ ...avatar, remodel: isLegacyCharacter(avatar.id), custom: slot.entry.custom }, root, slot.height, { detailed: true, lights: false });
+          figure = createVoxelFigure({ ...avatar, remodel: isLegacyCharacter(avatar.id), custom: slot.entry.custom }, root, slot.height, { detailed: true, lights: false });
           figures.push(figure);
           model = figure.group;
         }
-        characters.set(slot.entry.id, { root, model, avatar: avatar.id, pose: null, form: null, formIndex: -1 });
+        characters.set(slot.entry.id, { root, model, avatar: avatar.id, emblem: slot.entry.kind === "emblem", figure, pose: null, form: null, formIndex: -1 });
 
-        const tex = namePlate(slot.entry.name, slot.entry.value, slot.entry.id === highlightId);
-        if (slot.kind === "podium") {
-          addPlate(stage, tex, 1.1, { x: slot.x, y: 0.2, z: 0.75 }, -0.95);
-        } else {
-          addPlate(slot.parent, tex, 0.84, { x: slot.x, y: 0.33, z: 0.965 });
+        const current = latestEntries.current.find(e => e.id === slot.entry.id) ?? slot.entry;
+        const tex = namePlate(current.name, current.value, current.id === highlightId);
+        const plate = slot.kind === "podium"
+          ? addPlate(slot.parent, tex, 1.1, { x: slot.x, y: 0.2, z: 0.75 }, -0.95)
+          : addPlate(slot.parent, tex, 0.84, { x: slot.x, y: 0.33, z: 0.965 });
+        plates.set(current.id, { mesh: plate, name: current.name, value: current.value });
+        if (slot.kind !== "podium") {
           const rosetteMesh = rosette(ROSETTE_COLORS[(slot.rank - 4) % ROSETTE_COLORS.length]);
           rosetteMesh.position.set(slot.x, 0.5, 0.975);
           rosetteMesh.scale.setScalar(0.8);
@@ -934,6 +987,19 @@ export default function LeaderboardStage3D({
           slot.parent.add(winnerCrown);
         }
       }
+      updateEntries.current = (nextEntries) => {
+        if (disposed || arenaSceneKey(nextEntries) !== entryKey) return;
+        let changed = false;
+        for (const entry of nextEntries) {
+          const plate = plates.get(entry.id);
+          if (!plate || (plate.name === entry.name && plate.value === entry.value)) continue;
+          const previous = plate.mesh.material.map;
+          plate.mesh.material.map = namePlate(entry.name, entry.value, entry.id === highlightId);
+          plate.mesh.material.needsUpdate = true;
+          previous?.dispose(); plate.name = entry.name; plate.value = entry.value; changed = true;
+        }
+        if (changed) draw();
+      };
       const reduced = prefersReducedMotion(motionPreference);
       let sessionSeen = introSeen.current;
       try { sessionSeen = sessionSeen || sessionStorage.getItem("ush:leaderboard-arena-entrance:v1") === "1"; } catch { /* private browsing */ }
@@ -946,7 +1012,7 @@ export default function LeaderboardStage3D({
       if (playChanges || playIntro) fantasy.pulse(elapsed);
       if (playChanges) onRankAnimation(Object.values(movements).some(n => n > 0));
       loadedReady = true;
-      actionsRef.current = { rotate, zoom, reset: resetCamera, advance: transform, focus, cheer, skip: () => { skipSequence = true; finishTransform(); animateWorld(0); } };
+      actionsRef.current = { rotate, zoom, reset: resetCamera, advance: transform, focus, cheer, weather: mode => { fantasy.setWeather(mode); fantasy.update(elapsed, !prefersReducedMotion(motionPreference)); draw(); }, skip: () => { skipSequence = true; finishTransform(); animateWorld(0); } };
       fitStage();
       animateWorld(0);
       handlers.current.onReady();
@@ -960,6 +1026,7 @@ export default function LeaderboardStage3D({
     return () => {
       disposed = true;
       actionsRef.current = null;
+      updateEntries.current = null;
       cancelAnimationFrame(ambientFrame);
       activity.stop();
       motionObserver.disconnect();

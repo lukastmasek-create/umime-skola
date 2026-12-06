@@ -1,5 +1,6 @@
 import * as THREE from "three";
 
+export type ArenaWeather = "magic" | "snow" | "embers" | "clear";
 const TAU = Math.PI * 2;
 const STONE = ["#34465b", "#43566c", "#56677a", "#303e54", "#65758a"];
 const METAL = ["#b89a56", "#d9c485", "#8d7950"];
@@ -148,11 +149,13 @@ export function createFantasyArena(stage: THREE.Group, compact: boolean) {
   let pulseStart = 0;
   const pulseColor = new THREE.Color("#ffdda0");
   const idleDust = new THREE.Color("#ffdda0");
+  let weather: ArenaWeather = "magic";
   const ray = new THREE.Raycaster();
   const cursor = new THREE.Vector2();
   const update = (time: number, moving: boolean) => {
     const t = moving ? time : 0;
     const celebration = moving && time < pulseUntil ? Math.sin(Math.PI * Math.min(1, (time - pulseStart) / Math.max(.01, pulseUntil - pulseStart))) : 0;
+    dust.visible = weather !== "clear" || celebration > 0;
     dust.material.color.copy(idleDust).lerp(pulseColor, celebration);
     banners.forEach((b, i) => { b.rotation.y = Math.sin(t * 1.3 + i * .72) * .16; b.rotation.x = Math.sin(t + i) * .06; });
     torches.forEach((f, i) => {
@@ -179,7 +182,8 @@ export function createFantasyArena(stage: THREE.Group, compact: boolean) {
       const a = sample(i + 100) * TAU + t * .055;
       const r = .8 + sample(i + 200) * 5.2;
       positions[i * 3] = Math.cos(a) * r;
-      positions[i * 3 + 1] = .15 + ((sample(i + 300) + t * .035) % 1) * 4.1;
+      const y = weather === "snow" ? 1 - ((sample(i + 300) + t * .12) % 1) : (sample(i + 300) + t * (weather === "embers" ? .19 : .035)) % 1;
+      positions[i * 3 + 1] = .15 + y * 4.1;
       positions[i * 3 + 2] = Math.sin(a) * r;
     }
     dustGeometry.attributes.position.needsUpdate = true;
@@ -187,6 +191,12 @@ export function createFantasyArena(stage: THREE.Group, compact: boolean) {
   update(0, false);
   return {
     update,
+    setWeather(mode: ArenaWeather) {
+      weather = mode;
+      idleDust.set(mode === "snow" ? "#d9efff" : mode === "embers" ? "#ff9b57" : "#ffdda0");
+      dust.material.opacity = mode === "snow" ? .73 : .62;
+      dust.material.size = mode === "snow" ? (compact ? .04 : .06) : (compact ? .033 : .045);
+    },
     pulse(time: number, accent?: THREE.Color) { pulseStart = time; pulseUntil = time + 2.4; pulseColor.copy(accent ?? idleDust); },
     hover(camera: THREE.Camera, x: number, y: number) {
       cursor.set(x, y); ray.setFromCamera(cursor, camera);

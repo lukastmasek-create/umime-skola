@@ -35,6 +35,7 @@ export default function VoxelAvatar3D({
   clickTransforms,
   onTransform,
   onCinematic,
+  cinematicAudio = true,
   onReady,
   onError,
   viewRef,
@@ -49,6 +50,7 @@ export default function VoxelAvatar3D({
   clickTransforms?: boolean;
   onTransform?: (state: FormState) => void;
   onCinematic?: (event:CinematicEvent)=>void;
+  cinematicAudio?: boolean;
   onReady: () => void;
   onError: () => void;
   // Volitelné ovládání pohledu zvenku (zoom, otočení, reset), viz stage-view.ts.
@@ -64,9 +66,9 @@ export default function VoxelAvatar3D({
     ratioRef.current = maxPixelRatio;
     applyRatioRef.current();
   }, [maxPixelRatio]);
-  const handlers = useRef({ onReady, onError, onTransform, onCinematic, clickTransforms, forms, morphStyle });
+  const handlers = useRef({ onReady, onError, onTransform, onCinematic, cinematicAudio, clickTransforms, forms, morphStyle });
   useEffect(() => {
-    handlers.current = { onReady, onError, onTransform, onCinematic, clickTransforms, forms, morphStyle };
+    handlers.current = { onReady, onError, onTransform, onCinematic, cinematicAudio, clickTransforms, forms, morphStyle };
   });
   const traitsKey = JSON.stringify(traits);
 
@@ -229,7 +231,7 @@ export default function VoxelAvatar3D({
           style: morphStyle ?? choreography?.style ?? morphStyleForForm(list[index]),
           duration,
           energyColor: choreography?.accent,
-          onPhase:presentation?cinematicObserver(figureTraits.id??"voxel",list[index].kind,duration,choreography?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);playCinematicPhase(e);}}):undefined,
+          onPhase:presentation?cinematicObserver(figureTraits.id??"voxel",list[index].kind,duration,choreography?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);if(handlers.current.cinematicAudio)playCinematicPhase(e);}}):undefined,
           dissolve: { source: inFlight ? null : leaving?.group ?? figure.group },
         });
         else prepareNext();
@@ -252,7 +254,7 @@ export default function VoxelAvatar3D({
         style: morphStyle ?? evolution?.style ?? "cascade",
         duration: evolution?.duration,
         energyColor: evolution?.accent,
-        onPhase:presentation?cinematicObserver(figureTraits.id??"voxel","base",evolution?.duration??1.55,evolution?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);playCinematicPhase(e);}}):undefined,
+        onPhase:presentation?cinematicObserver(figureTraits.id??"voxel","base",evolution?.duration??1.55,evolution?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);if(handlers.current.cinematicAudio)playCinematicPhase(e);}}):undefined,
         dissolve: { source: inFlight ? null : leaving.group },
       });
       else prepareNext();

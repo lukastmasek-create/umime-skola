@@ -5,7 +5,6 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getCommunityText } from "@/i18n/community";
 import { isLocale, tr8, type Locale } from "@/i18n/config";
-import { Avatar } from "@/components/Avatar";
 import { Podium } from "@/components/Podium";
 import { LeaderboardStage } from "@/components/LeaderboardStage";
 import type { StageEntry } from "@/components/LeaderboardStage3D";
@@ -18,7 +17,8 @@ import { staticPageMetadata } from "@/lib/seo";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { getCustomText } from "@/i18n/avatar-custom";
 import { DEFAULT_AVATAR, getAvatar } from "@/lib/avatars";
-import { STYLE_GAME, normalizeStyle } from "@/lib/cosmetics";
+import { arenaAppearances } from "@/lib/arena-appearance";
+import { ArenaEmblemFallback } from "@/components/LeaderboardRankList";
 import { getSocialText } from "@/i18n/social";
 import { LeaderboardLeague } from "@/components/LeaderboardLeague";
 import { LeaderboardRefresh } from "@/components/LeaderboardRefresh";
@@ -46,32 +46,12 @@ function rankingPlayer<T extends Omit<Player, "points">>(player: T) {
   return { ...player, name: player.name?.trim() || alias, avatar: player.avatar ? getAvatar(player.avatar).id : DEFAULT_AVATAR };
 }
 
-/** Only an enabled public profile or the viewer themselves may add saved appearance metadata. */
 async function enrichArenaEntries(entries: StageEntry[], viewerId?: string): Promise<StageEntry[]> {
-  if (!entries.length) return entries;
-  try {
-    const profiles = await prisma.publicProfile.findMany({
-      where: { userId: { in: entries.map(e => e.id) }, enabled: true, showName: true, showRank: true },
-      select: { userId: true, slug: true },
-    });
-    const slugs = new Map(profiles.map(p => [p.userId, p.slug]));
-    const allowed = entries.filter(e => e.id === viewerId || slugs.has(e.id));
-    if (!allowed.length) return entries;
-    const styles = await prisma.idleState.findMany({
-      where: { userId: { in: allowed.map(e => e.id) }, game: STYLE_GAME },
-      select: { userId: true, data: true },
-    });
-    const byId = new Map(styles.map(s => [s.userId, normalizeStyle(s.data)]));
-    return entries.map(e => {
-      const slug = slugs.get(e.id), style = byId.get(e.id);
-      if (!slug && e.id !== viewerId) return e;
-      return { ...e, profileSlug: slug, custom: style?.custom[e.avatar ?? DEFAULT_AVATAR], frame: style?.frame };
-    });
-  } catch (error) {
-    // Appearance metadata is optional. A profile outage must not suppress valid rankings.
-    console.error("[zebricky] Arena appearance unavailable", error);
-    return entries;
-  }
+  const appearances = await arenaAppearances(entries.filter(e => e.kind !== "emblem"), viewerId);
+  return entries.map(e => {
+    const appearance = appearances.get(e.id);
+    return appearance ? { ...e, ...appearance } : e;
+  });
 }
 
 function RankBadge({ position }: { position: number }) {
@@ -250,24 +230,6 @@ export default async function LeaderboardPage({
 
   const base = `/${locale}/zebricky`;
 
-  const playerList = (
-    <ol className="flex flex-col gap-3">
-      {top.map((player, i) => (
-        <li
-          key={player.id}
-          className={`card flex items-center gap-4 px-4 py-3 ${
-            player.id === userId ? "outline outline-2 outline-offset-2 outline-[var(--brand-500)]" : ""
-          }`}
-        >
-          <RankBadge position={i + 1} />
-          <Avatar id={player.avatar} size={36} />
-          <span className="flex-1 truncate font-semibold">{player.name || t.anonymous}</span>
-          <span className="font-bold tabular-nums">{player.points}</span>
-        </li>
-      ))}
-    </ol>
-  );
-
   let stageEntries: StageEntry[] = [];
   let content: React.ReactNode;
   if (tab === "sezony") {
@@ -300,35 +262,9 @@ export default async function LeaderboardPage({
       name: row.name || t.anonymous,
       avatar: row.avatar,
       value: mmss(row.seconds),
+      stars: row.stars,
     }));
-    content =
-      escapeRows.length === 0 ? (
-        <div className="card p-8 text-center text-[var(--muted)]">{t.noRuns}</div>
-      ) : (
-        <ol className="flex flex-col gap-3">
-          {escapeRows.map((row, i) => (
-            <li
-              key={row.id}
-              className={`card flex items-center gap-4 px-4 py-3 ${
-                row.id === userId ? "outline outline-2 outline-offset-2 outline-[var(--brand-500)]" : ""
-              }`}
-            >
-              <RankBadge position={i + 1} />
-              <Avatar id={row.avatar} size={36} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold">{row.name || t.anonymous}</span>
-                {row.school && (
-                  <span className="block truncate text-xs text-[var(--faint)]">{row.school}</span>
-                )}
-              </span>
-              <span className="text-lg tracking-widest text-[var(--warning-text)]" aria-label={`${row.stars}/3`}>
-                {"★".repeat(row.stars)}
-              </span>
-              <span className="w-16 text-right font-bold tabular-nums">{mmss(row.seconds)}</span>
-            </li>
-          ))}
-        </ol>
-      );
+    content = escapeRows.length === 0 ? <div className="card p-8 text-center text-[var(--muted)]">{t.noRuns}</div> : null;
   } else if ((tab === "skola" || tab === "unikovky") && !mySchool) {
     content = (
       <div className="card p-8 text-center">
@@ -342,6 +278,7 @@ export default async function LeaderboardPage({
       </div>
     );
   } else if (tab === "skoly") {
+    stageEntries = schools.map(school => ({ id: school.id, name: school.name, avatar: null, kind: "emblem", value: String(sortByAverage ? school.average : school.total), detail: [school.city, school.players + " " + t.players.toLowerCase(), sortByAverage ? t.average : t.total].filter(Boolean).join(" · ") }));
     content =
       schools.length === 0 ? (
         <div className="card p-8 text-center text-[var(--muted)]">{t.schoolsEmpty}</div>
@@ -390,12 +327,12 @@ export default async function LeaderboardPage({
       avatar: player.avatar,
       value: String(player.points),
     }));
-    content = playerList;
+    content = null;
   }
 
   stageEntries = await enrichArenaEntries(stageEntries, userId);
   const hasStage = stageEntries.length > 0;
-  const scopeKey = JSON.stringify([tab, roomId, schoolScope, mySchool?.id ?? null]);
+  const scopeKey = JSON.stringify([tab, roomId, schoolScope, sortByAverage, mySchool?.id ?? null]);
   return (
     <div className="leaderboard-page" data-no-reveal>
       <PageBackdrop variant="arcade" />
@@ -475,10 +412,11 @@ export default async function LeaderboardPage({
             key={scopeKey}
             locale={locale}
             entries={stageEntries}
-            highlightId={userId}
+            highlightId={tab === "skoly" ? mySchool?.id : userId}
             label={t.title}
             transformLabel={getCustomText(locale).transform}
-            fallback={<Podium players={stageEntries} anonymous={t.anonymous} highlightId={userId} />}
+            showRankList={tab === "hraci" || tab === "skola" || tab === "unikovky"}
+            fallback={tab === "skoly" ? <ArenaEmblemFallback entries={stageEntries}/> : <Podium players={stageEntries} anonymous={t.anonymous} highlightId={userId} />}
           />
         )}
       </div>

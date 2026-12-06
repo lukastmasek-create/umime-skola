@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { startOfUtcWeek } from "@/lib/gamify";
+import { arenaAppearances } from "@/lib/arena-appearance";
 import {
   LEAGUE_DEMOTE,
   LEAGUE_PROMOTE,
@@ -43,7 +44,7 @@ async function ensureEntry(userId: string, now: number) {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) return NextResponse.json({ loggedIn: false });
@@ -59,8 +60,9 @@ export async function GET() {
     const ranked = rankCohort(cohort, xp);
     const members = await prisma.user.findMany({
       where: { id: { in: cohort } },
-      select: { id: true, name: true },
+      select: { id: true, name: true, avatar: true },
     });
+    const arena = new URL(request.url).searchParams.get("arena") === "1" ? await arenaAppearances(members, userId) : null;
     const names = new Map(members.map(member => [member.id, member.name]));
     const rank = ranked.findIndex((r) => r.userId === userId);
     return NextResponse.json({
@@ -79,6 +81,7 @@ export async function GET() {
         name: names.get(r.userId)?.trim() || rankingAlias(r.userId),
         avatar: null,
         icon: null,
+        ...(arena ? { arenaAppearance: arena.get(r.userId) ?? null } : {}),
       })),
     });
   } catch {

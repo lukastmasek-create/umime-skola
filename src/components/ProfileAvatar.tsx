@@ -45,6 +45,7 @@ export function ProfileAvatar({
   advanceRef,
   onFormChange,
   onCinematic,
+  cinematicAudio = true,
 }: {
   id: string | undefined;
   label: string;
@@ -68,6 +69,7 @@ export function ProfileAvatar({
   advanceRef?: { current: (() => void) | null };
   onFormChange?: (state: FormState) => void;
   onCinematic?: (event:CinematicEvent)=>void;
+  cinematicAudio?: boolean;
 }) {
   const equipped = getAvatar(id);
   const remodeled = showcaseStage && !classicModel && !previewId && isLegacyCharacter(equipped.id);
@@ -149,6 +151,7 @@ export function ProfileAvatar({
           clickTransforms={Boolean(transformLabels)}
           onTransform={handleTransform}
           onCinematic={onCinematic}
+          cinematicAudio={cinematicAudio}
           onReady={() => setState({ model, status: "ready" })}
           onError={() => setState({ model, status: "failed" })}
           viewRef={viewRef}
@@ -169,6 +172,7 @@ export function ProfileAvatar({
               clickTransforms={Boolean(transformLabels)}
               onTransform={handleTransform}
           onCinematic={onCinematic}
+          cinematicAudio={cinematicAudio}
               onReady={() => setState({ model, status: "ready" })}
               onError={() => setState({ model, status: "failed" })}
               viewRef={viewRef}

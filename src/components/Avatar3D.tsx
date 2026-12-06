@@ -137,6 +137,7 @@ export default function Avatar3D({
   clickTransforms,
   onTransform,
   onCinematic,
+  cinematicAudio = true,
   viewRef,
   maxPixelRatio = 2,
   showcaseStage = false,
@@ -163,6 +164,7 @@ export default function Avatar3D({
   clickTransforms?: boolean;
   onTransform?: (state: FormState) => void;
   onCinematic?: (event:CinematicEvent)=>void;
+  cinematicAudio?: boolean;
   // Volitelné ovládání pohledu zvenku (zoom, otočení, reset), viz stage-view.ts.
   viewRef?: { current: StageView | null };
   // Strop poměru pixelů vykreslování (výchozí 2, jako dřív).
@@ -188,9 +190,9 @@ export default function Avatar3D({
     moodRef.current = mood;
   }, [mood]);
   // Callbacky v refu, aby se scéna nestavěla znovu při každém renderu rodiče.
-  const handlers = useRef({ onReady, onError, onParts, onTransform, onCinematic, clickTransforms, morphStyle });
+  const handlers = useRef({ onReady, onError, onParts, onTransform, onCinematic, cinematicAudio, clickTransforms, morphStyle });
   useEffect(() => {
-    handlers.current = { onReady, onError, onParts, onTransform, onCinematic, clickTransforms, morphStyle };
+    handlers.current = { onReady, onError, onParts, onTransform, onCinematic, cinematicAudio, clickTransforms, morphStyle };
   });
   // Úpravy vzhledu se použijí bez nového sestavení scény.
   const formSpec = useRef(forms);
@@ -397,7 +399,7 @@ export default function Avatar3D({
           style: style ?? choreography?.style ?? morphStyleForForm(list[index]),
           duration: choreography?.duration,
           energyColor: choreography?.accent,
-          onPhase:presentation?cinematicObserver(characterId??src,list[index].kind,choreography?.duration??1.55,choreography?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);playCinematicPhase(e);}}):undefined,
+          onPhase:presentation?cinematicObserver(characterId??src,list[index].kind,choreography?.duration??1.55,choreography?.accent,e=>{if(!disposed){handlers.current.onCinematic?.(e);if(handlers.current.cinematicAudio)playCinematicPhase(e);}}):undefined,
           dissolve: { source: inFlight ? null : leaving?.group ?? model },
         });
         else prepareNext();
@@ -419,7 +421,7 @@ export default function Avatar3D({
         model.visible = false;
         morph = startVoxelMorph(pivot, model, character, inFlight ?? leavingPose, {
           stage,
-          onPhase:presentation?cinematicObserver(characterId??src,"base",1.55,undefined,e=>{if(!disposed){handlers.current.onCinematic?.(e);playCinematicPhase(e);}}):undefined,
+          onPhase:presentation?cinematicObserver(characterId??src,"base",1.55,undefined,e=>{if(!disposed){handlers.current.onCinematic?.(e);if(handlers.current.cinematicAudio)playCinematicPhase(e);}}):undefined,
           style: style ?? "cascade",
           dissolve: { source: inFlight ? null : leaving.group },
         });

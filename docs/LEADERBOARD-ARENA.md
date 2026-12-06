@@ -17,3 +17,9 @@ The API is /api/zebricky/sezony. GET returns published seasons, selected standin
 ## Verification
 
 Run the repository's normal build/deployment flow after applying the migration. Exercise WebGL, mobile fallback, camera controls, appearance privacy, previews, polling, reduced motion, audio opt-in, registration capacity, timestamp boundaries, tie ordering and idempotent finalization on a staging database. The source change itself is not evidence that the production database has migrated or that the deployed site is working.
+
+## Additional arena integration
+
+Schools use non-character heraldic emblems with their actual aggregate scores. Weekly league arena appearance is opt-in via the existing `/api/liga?arena=1` projection: eligible public players and the signed-in viewer can show their equipped character; otherwise their position is a neutral emblem. Seasonal tournament identifiers remain anonymous, so no profile link or identifying avatar is attached. All of these categories use the same arena renderer. Player/escape rows retain their real rank, score and escape stars and open the inspector directly. Public-profile achievements and reactions are loaded lazily from the existing permission-checked endpoints; completed achievements are not fabricated. Social reaction acknowledgements do not claim remote presence.
+
+Score-only updates keep the existing scene and replace only changed label textures. Membership/order or appearance changes rebuild the bounded scene, preserving camera direction, target and zoom. Current top-three members moving between podium ranks get a short, stagger-free spatial transition; other movement remains an indicator rather than fabricated historical footage. Weather controls offer magic dust, snow, embers or no ambient particles. The arena master volume/mute also prevents the inspector from playing the profile viewer's separate cinematic audio. Profile viewers elsewhere retain their previous audio defaults.

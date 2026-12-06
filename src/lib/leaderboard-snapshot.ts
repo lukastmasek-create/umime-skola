@@ -8,3 +8,8 @@ export function rankChanges(previous: readonly string[], current: readonly strin
   });
   return result;
 }
+
+/** A score or name update is not a new 3D scene. Geometry-affecting data still invalidates it. */
+export function arenaSceneKey(entries: readonly { id: string; avatar: string | null; kind?: string; custom?: unknown; frame?: unknown }[]): string {
+  return JSON.stringify(entries.map(e => [e.id, e.avatar, e.kind ?? "player", e.custom ?? null, e.frame ?? null]));
+}

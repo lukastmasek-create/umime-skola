@@ -5,8 +5,12 @@ export function createArenaAudio() {
   let wind: AudioBufferSourceNode | null = null;
   let enabled = false;
   let disposed = false;
+  let volume = .6;
+  let generation = 0;
+  let lastCue = -Infinity;
   async function enable() {
     if (disposed) return false;
+    const token = ++generation;
     try {
       context ??= new AudioContext();
       if (!output) {
@@ -23,18 +27,21 @@ export function createArenaAudio() {
         const gain = context.createGain(); gain.gain.value = .055;
         wind.connect(low).connect(gain).connect(output); wind.start();
       }
-      await context.resume();
-      if (disposed || context.state !== "running") return false;
-      enabled = true; output.gain.setTargetAtTime(.32, context.currentTime, .08);
+      const currentContext = context, currentOutput = output;
+      await currentContext.resume();
+      if (disposed || token !== generation || document.hidden || currentContext.state !== "running") return false;
+      enabled = true; currentOutput.gain.setTargetAtTime(.32 * volume, currentContext.currentTime, .08);
       return true;
     } catch { return false; }
   }
   function mute() {
-    enabled = false;
+    enabled = false; generation++;
     if (context && output) output.gain.setTargetAtTime(0, context.currentTime, .04);
   }
   function cue(kind: "select" | "transform" | "rise" | "fall") {
     if (!enabled || !context || !output || context.state !== "running") return;
+    if (context.currentTime - lastCue < .12) return;
+    lastCue = context.currentTime;
     const notes = kind === "rise" ? [392, 523.25, 659.25, 783.99] : kind === "fall" ? [392, 329.63] : kind === "transform" ? [196, 293.66, 440] : [523.25, 659.25];
     notes.forEach((frequency, i) => {
       const osc = context!.createOscillator(), gain = context!.createGain();
@@ -45,7 +52,10 @@ export function createArenaAudio() {
       osc.onended = () => { osc.disconnect(); gain.disconnect(); };
     });
   }
-  return { enable, mute, cue, dispose() {
+  return { enable, mute, cue, setVolume(value: number) {
+    volume = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : .6;
+    if (context && output && enabled) output.gain.setTargetAtTime(.32 * volume, context.currentTime, .05);
+  }, dispose() {
     disposed = true; mute();
     try { wind?.stop(); } catch { /* already stopped */ }
     if (context) void context.close().catch(() => undefined);

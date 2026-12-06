@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import dynamic from "next/dynamic";
 import type { StageEntry, ArenaActions, ArenaView } from "@/components/LeaderboardStage3D";
 import type { Locale } from "@/i18n/config";
-import { rankChanges } from "@/lib/leaderboard-snapshot";
+import { rankChanges, arenaSceneKey } from "@/lib/leaderboard-snapshot";
+import type { ArenaWeather } from "@/components/leaderboard-arena-world";
+import { LeaderboardRankList } from "@/components/LeaderboardRankList";
 import { createArenaAudio } from "@/lib/leaderboard-audio";
 
 const Stage3D = dynamic(() => import("@/components/LeaderboardStage3D"), { ssr: false });
@@ -24,6 +26,7 @@ type Props = {
   transformLabel: string;
   fallback: ReactNode;
   locale: Locale;
+  showRankList?: boolean;
 };
 
 export function LeaderboardStage(props: Props) {
@@ -34,6 +37,9 @@ export function LeaderboardStage(props: Props) {
   const [partner, setPartner] = useState("");
   const [simple, setSimple] = useState(false);
   const [sound, setSound] = useState(false);
+  const [volume, setVolume] = useState(60);
+  const [weather, setWeather] = useState<ArenaWeather>("magic");
+  const inspectorHost = useRef<HTMLDivElement>(null);
   const audio = useRef<ReturnType<typeof createArenaAudio> | null>(null);
   const actions = useRef<ArenaActions | null>(null);
   const view = useRef<ArenaView | null>(null);
@@ -46,7 +52,7 @@ export function LeaderboardStage(props: Props) {
   if (snapshot.key !== orderKey) setSnapshot({ key: orderKey, ids, moves });
   const selected = props.entries.find(e => e.id === selection) ?? null;
   const visible = props.entries.slice(0, compact ? 3 : 11);
-  const visibleKey = JSON.stringify(visible);
+  const visibleKey = arenaSceneKey(visible);
   useEffect(() => {
     const instance = createArenaAudio();
     audio.current = instance;
@@ -55,9 +61,10 @@ export function LeaderboardStage(props: Props) {
     return () => { document.removeEventListener("visibilitychange", onVisibility); instance.dispose(); audio.current = null; };
   }, []);
   const inspect = (id: string) => { setSelection(id); setGallery(false); setPartner(""); audio.current?.cue("select"); };
+  useEffect(() => { if (selected || gallery) inspectorHost.current?.scrollIntoView({ block: "nearest", behavior: "auto" }); }, [selection, gallery, selected]);
   const toggleSound = async () => {
     if (sound) { audio.current?.mute(); setSound(false); }
-    else setSound(await audio.current?.enable() ?? false);
+    else { audio.current?.setVolume(volume / 100); setSound(await audio.current?.enable() ?? false); }
   };
   const moveCount = Object.keys(moves).length;
   return (
@@ -68,10 +75,11 @@ export function LeaderboardStage(props: Props) {
           <button type="button" className="arena-control" aria-pressed={simple} onClick={() => setSimple(v => !v)}>{simple ? (cs ? "3D aréna" : "3D arena") : (cs ? "Jednoduchý režim" : "Simple mode")}</button>
           <button type="button" className="arena-control" aria-pressed={sound} onClick={() => void toggleSound()}>{sound ? (cs ? "Zvuk zapnut" : "Sound on") : (cs ? "Zvuk vypnut" : "Sound off")}</button>
           <button type="button" className="arena-control" onClick={() => { setSelection(null); setGallery(true); audio.current?.cue("select"); }}>{cs ? "Galerie postav" : "Character gallery"}</button>
+          <label className="arena-volume">{cs ? "Hlasitost" : "Volume"} <input aria-label={cs ? "Hlasitost arény" : "Arena volume"} type="range" min={0} max={100} value={volume} onChange={e => { const n = Number(e.target.value); setVolume(n); audio.current?.setVolume(n / 100); }}/></label>
         </div>
       </div>
       {simple ? <div className="leaderboard-stage arena-static"><div className="leaderboard-stage-fallback">{props.fallback}</div></div> :
-        <LeaderboardScene key={visibleKey + ":" + (props.highlightId ?? "")} {...props} entries={visible} compact={compact}
+        <LeaderboardScene key={visibleKey + ":" + (props.highlightId ?? "")} {...props} entries={visible} compact={compact} weather={weather}
           actionsRef={actions} viewRef={view} introSeen={introSeen} lastAnimated={lastAnimated} orderKey={orderKey} movements={moves} onSelect={inspect}
           onRankAnimation={(rise) => audio.current?.cue(rise ? "rise" : "fall")}/>}
       <div className="arena-command-bar">
@@ -84,8 +92,10 @@ export function LeaderboardStage(props: Props) {
           <button type="button" className="arena-control" onClick={() => actions.current?.skip()}>{cs ? "Přeskočit animaci" : "Skip animation"}</button>
           {selected && visible.some(e => e.id === selected.id) && <>
             <button type="button" className="arena-control" onClick={() => actions.current?.focus(selected.id)}>{cs ? "Zaměřit postavu" : "Focus character"}</button>
-            <button type="button" className="arena-control" onClick={() => { actions.current?.advance(selected.id); audio.current?.cue("transform"); }}>{cs ? "Proměna na pódiu" : "Podium preview"}</button>
-            <button type="button" className="arena-control" onClick={() => { actions.current?.cheer(selected.id, partner || undefined); audio.current?.cue("rise"); }}>{cs ? "Místní pozdrav" : "Local greeting"}</button>
+            {selected.kind !== "emblem" && <>
+              <button type="button" className="arena-control" onClick={() => { actions.current?.advance(selected.id); audio.current?.cue("transform"); }}>{cs ? "Proměna na pódiu" : "Podium preview"}</button>
+              <button type="button" className="arena-control" onClick={() => { actions.current?.cheer(selected.id, partner || undefined); audio.current?.cue("rise"); }}>{cs ? "Místní pozdrav" : "Local greeting"}</button>
+            </>}
           </>}
         </div>}
         <label className="arena-field arena-player-picker">{cs ? "Prohlédnout hráče" : "Inspect a player"}
@@ -94,20 +104,25 @@ export function LeaderboardStage(props: Props) {
             {props.entries.map((entry, i) => <option key={entry.id} value={entry.id}>#{i + 1} · {entry.name} · {entry.value}</option>)}
           </select>
         </label>
-        {!simple && selected && visible.some(e => e.id === selected.id) && visible.length > 1 && <label className="arena-field arena-player-picker">{cs ? "Partner pro místní pozdrav" : "Partner for local greeting"}
-          <select value={partner} onChange={e => setPartner(e.target.value)}><option value="">{cs ? "Samostatně" : "Solo"}</option>{visible.filter(e => e.id !== selected.id).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select>
+        {!simple && <label className="arena-field arena-player-picker">{cs ? "Atmosféra" : "Atmosphere"}
+          <select value={weather} onChange={e => setWeather(e.target.value as ArenaWeather)}><option value="magic">{cs ? "Magický prach" : "Magic dust"}</option><option value="snow">{cs ? "Sněžení" : "Snow"}</option><option value="embers">{cs ? "Jiskry" : "Embers"}</option><option value="clear">{cs ? "Bez částic" : "No particles"}</option></select>
+        </label>}
+        {!simple && selected && selected.kind !== "emblem" && visible.some(e => e.id === selected.id) && visible.filter(e => e.kind !== "emblem").length > 1 && <label className="arena-field arena-player-picker">{cs ? "Partner pro místní pozdrav" : "Partner for local greeting"}
+          <select value={partner} onChange={e => setPartner(e.target.value)}><option value="">{cs ? "Samostatně" : "Solo"}</option>{visible.filter(e => e.id !== selected.id && e.kind !== "emblem").map(e => <option key={e.id} value={e.id}>{e.name}</option>)}</select>
         </label>}
         {moveCount > 0 && <div className="arena-rank-moves" aria-live="polite">
           {props.entries.filter(e => moves[e.id]).map(e => <span key={e.id} data-direction={moves[e.id] > 0 ? "up" : "down"}>{moves[e.id] > 0 ? "▲" : "▼"} {e.name} · {Math.abs(moves[e.id])}</span>)}
         </div>}
       </div>
-      {(selected || gallery) && <Inspector entry={gallery ? null : selected} locale={props.locale} compact={compact} onClose={() => { setSelection(null); setGallery(false); }} onCue={() => audio.current?.cue("transform")}/>}
+      {(selected || gallery) && <div ref={inspectorHost}><Inspector entry={gallery ? null : selected} locale={props.locale} compact={compact} onClose={() => { setSelection(null); setGallery(false); }} onCue={() => audio.current?.cue("transform")}/></div>}
+      {props.showRankList && <LeaderboardRankList entries={props.entries} moves={moves} locale={props.locale} highlightId={props.highlightId} onInspect={inspect}/> }
     </>
   );
 }
 
-function LeaderboardScene({ entries, highlightId, label, locale, fallback, compact, actionsRef, viewRef, introSeen, lastAnimated, orderKey, movements, onSelect, onRankAnimation }: Props & {
+function LeaderboardScene({ entries, highlightId, label, locale, fallback, compact, weather, actionsRef, viewRef, introSeen, lastAnimated, orderKey, movements, onSelect, onRankAnimation }: Props & {
   compact: boolean;
+  weather: ArenaWeather;
   actionsRef: { current: ArenaActions | null };
   viewRef: { current: ArenaView | null };
   introSeen: { current: boolean };
@@ -118,16 +133,18 @@ function LeaderboardScene({ entries, highlightId, label, locale, fallback, compa
   onRankAnimation: (rise: boolean) => void;
 }) {
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const [attempt, setAttempt] = useState(0);
   return (
     <div className="leaderboard-stage" data-voxel-loading={status === "loading" ? "" : undefined}>
       {status !== "failed" && (
         <div className={`absolute inset-0 ${status === "loading" ? "invisible" : ""}`}>
-          <Stage3D entries={entries} highlightId={highlightId} label={label} transformLabel={locale === "cs" ? "Prohlédnout hráče" : "Inspect player"}
-            compact={compact} actionsRef={actionsRef} viewRef={viewRef} introSeen={introSeen} lastAnimated={lastAnimated} orderKey={orderKey} movements={movements}
+          <Stage3D key={attempt} entries={entries} highlightId={highlightId} label={label} transformLabel={locale === "cs" ? "Prohlédnout hráče" : "Inspect player"}
+            compact={compact} weather={weather} actionsRef={actionsRef} viewRef={viewRef} introSeen={introSeen} lastAnimated={lastAnimated} orderKey={orderKey} movements={movements}
             onSelect={onSelect} onRankAnimation={onRankAnimation} onReady={() => setStatus("ready")} onError={() => setStatus("failed")}/>
         </div>
       )}
       {status !== "ready" && <div className="leaderboard-stage-fallback">{fallback}</div>}
+      {status === "failed" && <button className="arena-control arena-retry" type="button" onClick={() => { setAttempt(n => n + 1); setStatus("loading"); }}>{locale === "cs" ? "Zkusit obnovit 3D" : "Retry 3D view"}</button>}
     </div>
   );
 }

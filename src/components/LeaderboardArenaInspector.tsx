@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import { ArenaPublicProfile } from "@/components/ArenaPublicProfile";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { CinematicEffects } from "@/components/sanctuary/CinematicEffects";
 import type { CinematicEvent } from "@/lib/character-cinematic";
@@ -25,6 +25,10 @@ export function LeaderboardArenaInspector({ entry, locale, compact, onClose, onC
 }) {
   const [previewId, setPreviewId] = useState<EvolutionCharacterId>(EVOLUTION_CHARACTER_IDS[0]);
   const cs = locale === "cs";
+  if (entry?.kind === "emblem") return <section className="arena-inspector">
+    <div className="arena-inspector-heading"><div><p className="arena-kicker">{cs ? "Pořadí" : "Standing"}</p><h2>{entry.name}</h2><p className="arena-player-score">{entry.value}</p></div><button type="button" className="arena-control" onClick={onClose}>{cs ? "Zavřít" : "Close"}</button></div>
+    <p>{entry.detail ?? (cs ? "Tento znak zastupuje chráněnou identitu; nejde o nasazený avatar." : "This emblem represents a protected identity, not an equipped avatar.")}</p>
+  </section>;
   return (
     <section className="arena-inspector" aria-label={cs ? "Prohlídka postavy" : "Character inspection"}>
       <div className="arena-inspector-heading">
@@ -77,7 +81,7 @@ function InspectorView({ entry, previewId, locale, compact, onCue }: {
     <>
       <div className="arena-inspector-model" data-emote={mood ? emoteKey : undefined}>
         <ProfileAvatar id={entry?.avatar ?? undefined} label={title} custom={entry?.custom} frame={entry?.frame} previewId={previewId}
-          className="absolute inset-0 w-full h-full" maxPixelRatio={compact ? 1 : 1.5} showcaseStage mood={mood}
+          className="absolute inset-0 w-full h-full" maxPixelRatio={compact ? 1 : 1.5} showcaseStage cinematicAudio={false} mood={mood}
           transformLabels={{ to: cs ? "Proměnit" : "Transform", back: cs ? "Vrátit" : "Return" }}
           viewRef={viewRef} onFormChange={(state) => setFormIndex(state.on ? state.index ?? 0 : -1)}
           onCinematic={(event) => setCinematic(event.phase === "idle" ? null : event)}/>
@@ -102,7 +106,7 @@ function InspectorView({ entry, previewId, locale, compact, onCue }: {
         <button type="button" className="arena-control" onClick={() => viewRef.current?.skipTransformation?.()}>{cs ? "Přeskočit proměnu" : "Skip transformation"}</button>
         <button type="button" className="arena-control" onClick={() => { setMood(mood ? undefined : "happy"); setEmoteKey(k => k + 1); onCue(); }}>{cs ? "Místní oslava" : "Local cheer"}</button>
       </div>
-      {entry?.profileSlug && <Link className="arena-control arena-profile-link" href={`/${locale}/hrac/${encodeURIComponent(entry.profileSlug)}`}>{cs ? "Veřejný profil" : "Public profile"} ↗</Link>}
+      {entry?.profileSlug && <ArenaPublicProfile key={entry.profileSlug} slug={entry.profileSlug} locale={locale} onReaction={onCue}/> }
     </>
   );
 }

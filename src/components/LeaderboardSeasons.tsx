@@ -2,6 +2,9 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import type { Locale } from "@/i18n/config";
+import type { StageEntry } from "@/components/LeaderboardStage3D";
+import { LeaderboardStage } from "@/components/LeaderboardStage";
+import { ArenaEmblemFallback } from "@/components/LeaderboardRankList";
 
 type Phase = "draft" | "scheduled" | "registration" | "waiting" | "active" | "awaiting-finalization" | "archived";
 type Season = { slug: string; title: string; registrationOpensAt: string; registrationClosesAt: string; startsAt: string; endsAt: string; maxPlayers: number; phase: Phase; finalizedAt: string | null; canFinalize: boolean };
@@ -70,6 +73,7 @@ export function LeaderboardSeasons({ locale, admin }: { locale: Locale; admin: b
     } catch { setMessage(ERRORS["invalid-draft"][cs ? 0 : 1]); }
   };
   const detail = data?.detail ?? null;
+  const entries: StageEntry[] = (detail?.rows ?? []).map(row => ({ id: row.id, name: row.alias, value: row.xp + " XP", avatar: null, kind: "emblem", detail: cs ? "Turnaj používá anonymní přezdívky a ověřené XP." : "This tournament uses anonymous aliases and verified XP." }));
   return <section className="arena-league arena-season">
     <div className="arena-league-hero">
       <p className="arena-kicker">{cs ? "Sezónní turnaje" : "Seasonal tournaments"}</p>
@@ -111,6 +115,7 @@ export function LeaderboardSeasons({ locale, admin }: { locale: Locale; admin: b
       {detail.joined && <p className="arena-inspector-note">{cs ? "Jsi přihlášen/a do turnaje." : "You are enrolled in this tournament."}</p>}
       {detail.phase === "awaiting-finalization" && <p role="status">{cs ? "Výsledky jsou předběžné, dokud správce turnaj neuzavře." : "Results remain provisional until an administrator finalizes the tournament."}</p>}
       {detail.phase === "archived" && detail.finalizedAt && <p>{cs ? "Uzavřeno" : "Finalized"}: {format(detail.finalizedAt)}</p>}
+      {entries.length > 0 && <div className="arena-competition-stage"><LeaderboardStage key={detail.slug + ":" + (detail.phase === "archived" ? "archive" : "current")} entries={entries} locale={locale} highlightId={detail.rows.find(r => r.me)?.id} label={detail.title} transformLabel={cs ? "Prohlédnout" : "Inspect"} fallback={<ArenaEmblemFallback entries={entries}/>}/></div>}
       {detail.rows.length > 0 && <ol className="arena-league-list">
         {detail.rows.map(r => <li key={r.id} data-self={r.me || undefined} data-medal={r.rank <= 3 ? r.rank : undefined}><span className="arena-league-rank">#{r.rank}</span><span>{r.alias}</span><strong>{r.xp} XP</strong></li>)}
       </ol>}
