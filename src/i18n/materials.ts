@@ -15,7 +15,7 @@ type MaterialsText = {
   prev: string;
   next: string;
   allCourses: string;
-  interactive: { check: string; right: string; wrong: string; cards: string; flip: string; practice: string; again: string; score: string };
+  interactive: { check: string; right: string; wrong: string; cards: string; flip: string; practice: string; again: string; score: string; nextQuestion: string; showResult: string };
   back: string;
   allSubjects: string;
   examples: string;
@@ -43,7 +43,7 @@ const texts: Record<Locale, MaterialsText> = {
     prev: "Předchozí téma",
     next: "Další téma",
     allCourses: "Všechny kurzy předmětu",
-    interactive: { check: "Ověř si", right: "Správně!", wrong: "Vedle, správně je:", cards: "Kartičky – klikni a otoč", flip: "Otočit kartičku", practice: "Procvič si téma", again: "Znovu", score: "Hotovo! Správně {a} z {b}." },
+    interactive: { check: "Ověř si", right: "Správně!", wrong: "Vedle, správně je:", cards: "Kartičky – klikni a otoč", flip: "Otočit kartičku", practice: "Procvič si téma", again: "Znovu", score: "Hotovo! Správně {a} z {b}.", nextQuestion: "Další otázka", showResult: "Zobrazit výsledek" },
     back: "Zpět na přehled předmětu",
     allSubjects: "Všechny předměty",
     examples: "Příklady",
@@ -68,7 +68,7 @@ const texts: Record<Locale, MaterialsText> = {
     prev: "Previous topic",
     next: "Next topic",
     allCourses: "All courses in this subject",
-    interactive: { check: "Check yourself", right: "Correct!", wrong: "Not quite, the answer is:", cards: "Flashcards – click to flip", flip: "Flip the card", practice: "Practise this topic", again: "Again", score: "Done! {a} of {b} correct." },
+    interactive: { check: "Check yourself", right: "Correct!", wrong: "Not quite, the answer is:", cards: "Flashcards – click to flip", flip: "Flip the card", practice: "Practise this topic", again: "Again", score: "Done! {a} of {b} correct.", nextQuestion: "Next question", showResult: "Show result" },
     back: "Back to subject overview",
     allSubjects: "All subjects",
     examples: "Examples",
@@ -93,7 +93,7 @@ const texts: Record<Locale, MaterialsText> = {
     prev: "Vorheriges Thema",
     next: "Nächstes Thema",
     allCourses: "Alle Kurse des Fachs",
-    interactive: { check: "Teste dich", right: "Richtig!", wrong: "Leider nicht, richtig ist:", cards: "Karteikarten – klicken zum Umdrehen", flip: "Karte umdrehen", practice: "Thema üben", again: "Nochmal", score: "Fertig! {a} von {b} richtig." },
+    interactive: { check: "Teste dich", right: "Richtig!", wrong: "Leider nicht, richtig ist:", cards: "Karteikarten – klicken zum Umdrehen", flip: "Karte umdrehen", practice: "Thema üben", again: "Nochmal", score: "Fertig! {a} von {b} richtig.", nextQuestion: "Nächste Frage", showResult: "Ergebnis anzeigen" },
     back: "Zurück zur Fachübersicht",
     allSubjects: "Alle Fächer",
     examples: "Beispiele",
@@ -118,7 +118,7 @@ const texts: Record<Locale, MaterialsText> = {
     prev: "Предыдущая тема",
     next: "Следующая тема",
     allCourses: "Все курсы предмета",
-    interactive: { check: "Проверь себя", right: "Верно!", wrong: "Не совсем, правильно:", cards: "Карточки – нажми, чтобы перевернуть", flip: "Перевернуть карточку", practice: "Потренируйся", again: "Ещё раз", score: "Готово! Верно {a} из {b}." },
+    interactive: { check: "Проверь себя", right: "Верно!", wrong: "Не совсем, правильно:", cards: "Карточки – нажми, чтобы перевернуть", flip: "Перевернуть карточку", practice: "Потренируйся", again: "Ещё раз", score: "Готово! Верно {a} из {b}.", nextQuestion: "Следующий вопрос", showResult: "Показать результат" },
     back: "Назад к обзору предмета",
     allSubjects: "Все предметы",
     examples: "Примеры",
@@ -144,7 +144,7 @@ const texts: Record<Locale, MaterialsText> = {
     prev: "Попередня тема",
     next: "Наступна тема",
     allCourses: "Усі курси предмета",
-    interactive: { check: "Перевір себе", right: "Правильно!", wrong: "Не зовсім, правильно:", cards: "Картки: клацни, щоб перевернути", flip: "Перевернути картку", practice: "Потренуй тему", again: "Ще раз", score: "Готово! Правильно {a} з {b}." },
+    interactive: { check: "Перевір себе", right: "Правильно!", wrong: "Не зовсім, правильно:", cards: "Картки: клацни, щоб перевернути", flip: "Перевернути картку", practice: "Потренуй тему", again: "Ще раз", score: "Готово! Правильно {a} з {b}.", nextQuestion: "Наступне запитання", showResult: "Показати результат" },
     back: "Назад до огляду предмета",
     allSubjects: "Усі предмети",
     examples: "Приклади",
@@ -169,7 +169,7 @@ const texts: Record<Locale, MaterialsText> = {
     prev: "前のテーマ",
     next: "次のテーマ",
     allCourses: "この教科のすべてのコース",
-    interactive: { check: "確認しよう", right: "正解です！", wrong: "惜しい、正解は:", cards: "カード: クリックしてめくろう", flip: "カードをめくる", practice: "このテーマを練習", again: "もう一度", score: "できました！ {b} 問中 {a} 問正解です。" },
+    interactive: { check: "確認しよう", right: "正解です！", wrong: "惜しい、正解は:", cards: "カード: クリックしてめくろう", flip: "カードをめくる", practice: "このテーマを練習", again: "もう一度", score: "できました！ {b} 問中 {a} 問正解です。", nextQuestion: "次の問題", showResult: "結果を見る" },
     back: "教科の一覧に戻る",
     allSubjects: "すべての教科",
     examples: "例",
@@ -194,7 +194,7 @@ const texts: Record<Locale, MaterialsText> = {
     prev: "Tema anterior",
     next: "Tema siguiente",
     allCourses: "Todos los cursos de la asignatura",
-    interactive: { check: "Compruébalo", right: "¡Correcto!", wrong: "No del todo, la respuesta es:", cards: "Tarjetas: haz clic para girar", flip: "Girar la tarjeta", practice: "Practica este tema", again: "Otra vez", score: "¡Listo! {a} de {b} correctas." },
+    interactive: { check: "Compruébalo", right: "¡Correcto!", wrong: "No del todo, la respuesta es:", cards: "Tarjetas: haz clic para girar", flip: "Girar la tarjeta", practice: "Practica este tema", again: "Otra vez", score: "¡Listo! {a} de {b} correctas.", nextQuestion: "Siguiente pregunta", showResult: "Ver resultado" },
     back: "Volver al resumen de la asignatura",
     allSubjects: "Todas las asignaturas",
     examples: "Ejemplos",
@@ -219,7 +219,7 @@ const texts: Record<Locale, MaterialsText> = {
     prev: "Thème précédent",
     next: "Thème suivant",
     allCourses: "Tous les cours de la matière",
-    interactive: { check: "Vérifie-toi", right: "Correct !", wrong: "Pas tout à fait, la bonne réponse est :", cards: "Fiches : clique pour retourner", flip: "Retourner la fiche", practice: "S'entraîner sur ce thème", again: "Encore", score: "Terminé ! {a} réponse(s) juste(s) sur {b}." },
+    interactive: { check: "Vérifie-toi", right: "Correct !", wrong: "Pas tout à fait, la bonne réponse est :", cards: "Fiches : clique pour retourner", flip: "Retourner la fiche", practice: "S'entraîner sur ce thème", again: "Encore", score: "Terminé ! {a} réponse(s) juste(s) sur {b}.", nextQuestion: "Question suivante", showResult: "Voir le résultat" },
     back: "Retour à la vue d'ensemble de la matière",
     allSubjects: "Toutes les matières",
     examples: "Exemples",
