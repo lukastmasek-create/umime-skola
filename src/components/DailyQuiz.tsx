@@ -448,7 +448,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   function showResult() {
     if (!pending) return;
     focusNextStep.current = true;
-    emit("complete","daily-complete:"+data.date);
+    emit("complete","daily-complete:"+(quizDate??"today"));
     setResult(pending);
   }
 
