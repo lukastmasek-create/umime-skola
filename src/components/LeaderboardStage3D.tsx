@@ -7,6 +7,7 @@ import { isLegacyCharacter } from "@/lib/voxel-legacy-characters";
 import { SLOT_MATERIAL, TOGGLE_NODE, type AvatarCustom } from "@/lib/avatar-custom";
 import type { FrameId } from "@/lib/cosmetics";
 import { withEvolvedCosmetics } from "@/lib/voxel-evolved-cosmetics";
+import { cinematicAccent } from "@/lib/character-cinematic";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { clone as cloneModel } from "three/addons/utils/SkeletonUtils.js";
@@ -20,7 +21,7 @@ import { voxelDisc, voxelGlyph } from "@/lib/voxel-primitives";
 import { disposeObject, loadGltfCached, markShared, roomEnvironment, viewerPixelRatio, watchActivity } from "@/lib/three-viewer";
 
 export type StageEntry = { id: string; name: string; avatar: string | null; value: string; profileSlug?: string; custom?: AvatarCustom; frame?: FrameId | null };
-export type ArenaActions = { rotate: (radians: number) => void; zoom: (factor: number) => void; reset: () => void; skip: () => void; advance: (id: string) => void };
+export type ArenaActions = { rotate: (radians: number) => void; zoom: (factor: number) => void; reset: () => void; skip: () => void; advance: (id: string) => void; focus: (id: string) => void; cheer: (id: string, partner?: string) => void };
 export type ArenaView = { direction: [number, number, number]; ratio: number };
 
 const PODIUM_X = [0, -1.22, 1.22];
@@ -610,6 +611,7 @@ export default function LeaderboardStage3D({
     let playChanges = false;
     let loadedReady = false;
     let skipSequence = false;
+    let greeting: { a: string; b?: string; start: number } | null = null;
 
     function positionControls(width: number, height: number) {
       for (const [id, character] of characters) {
@@ -683,6 +685,25 @@ export default function LeaderboardStage3D({
     }
 
     function resetCamera() { viewRef.current = null; fitStage(); }
+    function focus(id: string) {
+      const character = characters.get(id);
+      if (!character) return;
+      const center = character.root.getWorldPosition(new THREE.Vector3());
+      center.y += .65;
+      const offset = camera.position.clone().sub(orbit.target).normalize().multiplyScalar(baseDistance * .68);
+      orbit.target.copy(center);
+      camera.position.copy(center).add(offset);
+      orbit.update();
+    }
+    function cheer(id: string, partner?: string) {
+      const first = characters.get(id), second = partner && partner !== id ? characters.get(partner) : undefined;
+      if (!first) return;
+      greeting = { a: id, b: second ? partner : undefined, start: elapsed };
+      const accent = new THREE.Color(cinematicAccent(first.avatar));
+      if (second) accent.lerp(new THREE.Color(cinematicAccent(second.avatar)), .5);
+      fantasy.pulse(elapsed, accent);
+      if (prefersReducedMotion(motionPreference)) { fantasy.update(elapsed, false); draw(); }
+    }
     function rotate(radians: number) {
       const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(orbit.target));
       spherical.theta = THREE.MathUtils.clamp(spherical.theta + radians, orbit.minAzimuthAngle, orbit.maxAzimuthAngle);
@@ -793,10 +814,11 @@ export default function LeaderboardStage3D({
       const moving = !reduced && !skipSequence;
       const intro = moving && playIntro && age < 1.65;
       const changed = moving && playChanges && age < 1.5;
+      if (greeting && (elapsed - greeting.start >= 1.8 || reduced)) greeting = null;
       for (let i = 0; i < podiumGroups.length; i++) {
         const progress = THREE.MathUtils.clamp((age - i * .13) / 1.15, 0, 1);
         const emerge = intro ? -PODIUM_H[i] * Math.pow(1 - progress, 3) : 0;
-        const delta = movements[entries[i]?.id] ?? 0;
+        const delta = movements[entries[i].id] ?? 0;
         const rankShift = changed && delta ? Math.sign(delta) * Math.sin(Math.PI * age / 1.5) * .2 : 0;
         podiumGroups[i].position.y = emerge + rankShift;
       }
@@ -809,7 +831,10 @@ export default function LeaderboardStage3D({
         const hovered = hoveredId.current === id && !active;
         if (!active) {
           const scale = intro ? .65 + .35 * Math.min(1, age / .8) : 1;
-          c.root.scale.setScalar(scale * (hovered ? 1.035 : 1) * (1 + bounce));
+          const greetAge = greeting && (greeting.a === id || greeting.b === id) ? elapsed - greeting.start : null;
+          const greetWave = greetAge === null ? 0 : Math.sin(greetAge / 1.8 * Math.PI);
+          c.root.rotation.y = greetWave * (greeting?.b === id ? -.28 : .28);
+          c.root.scale.setScalar(scale * (hovered ? 1.035 : 1) * (1 + bounce + greetWave * .12));
         }
       }
       fantasy.update(elapsed, !reduced);
@@ -921,7 +946,7 @@ export default function LeaderboardStage3D({
       if (playChanges || playIntro) fantasy.pulse(elapsed);
       if (playChanges) onRankAnimation(Object.values(movements).some(n => n > 0));
       loadedReady = true;
-      actionsRef.current = { rotate, zoom, reset: resetCamera, advance: transform, skip: () => { skipSequence = true; finishTransform(); animateWorld(0); } };
+      actionsRef.current = { rotate, zoom, reset: resetCamera, advance: transform, focus, cheer, skip: () => { skipSequence = true; finishTransform(); animateWorld(0); } };
       fitStage();
       animateWorld(0);
       handlers.current.onReady();

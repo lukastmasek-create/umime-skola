@@ -146,11 +146,14 @@ export function createFantasyArena(stage: THREE.Group, compact: boolean) {
   let hovered: THREE.Object3D | null = null;
   let pulseUntil = 0;
   let pulseStart = 0;
+  const pulseColor = new THREE.Color("#ffdda0");
+  const idleDust = new THREE.Color("#ffdda0");
   const ray = new THREE.Raycaster();
   const cursor = new THREE.Vector2();
   const update = (time: number, moving: boolean) => {
     const t = moving ? time : 0;
     const celebration = moving && time < pulseUntil ? Math.sin(Math.PI * Math.min(1, (time - pulseStart) / Math.max(.01, pulseUntil - pulseStart))) : 0;
+    dust.material.color.copy(idleDust).lerp(pulseColor, celebration);
     banners.forEach((b, i) => { b.rotation.y = Math.sin(t * 1.3 + i * .72) * .16; b.rotation.x = Math.sin(t + i) * .06; });
     torches.forEach((f, i) => {
       const isHovered = hovered && f.children.includes(hovered);
@@ -184,7 +187,7 @@ export function createFantasyArena(stage: THREE.Group, compact: boolean) {
   update(0, false);
   return {
     update,
-    pulse(time: number) { pulseStart = time; pulseUntil = time + 2.4; },
+    pulse(time: number, accent?: THREE.Color) { pulseStart = time; pulseUntil = time + 2.4; pulseColor.copy(accent ?? idleDust); },
     hover(camera: THREE.Camera, x: number, y: number) {
       cursor.set(x, y); ray.setFromCamera(cursor, camera);
       hovered = ray.intersectObjects(hoverTargets, false)[0]?.object ?? null;

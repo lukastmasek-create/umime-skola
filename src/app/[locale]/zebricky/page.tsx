@@ -22,6 +22,7 @@ import { STYLE_GAME, normalizeStyle } from "@/lib/cosmetics";
 import { getSocialText } from "@/i18n/social";
 import { LeaderboardLeague } from "@/components/LeaderboardLeague";
 import { LeaderboardRefresh } from "@/components/LeaderboardRefresh";
+import { LeaderboardSeasons } from "@/components/LeaderboardSeasons";
 import "./leaderboard.css";
 
 export const revalidate = 0;
@@ -50,7 +51,7 @@ async function enrichArenaEntries(entries: StageEntry[], viewerId?: string): Pro
   if (!entries.length) return entries;
   try {
     const profiles = await prisma.publicProfile.findMany({
-      where: { userId: { in: entries.map(e => e.id) }, enabled: true },
+      where: { userId: { in: entries.map(e => e.id) }, enabled: true, showName: true, showRank: true },
       select: { userId: true, slug: true },
     });
     const slugs = new Map(profiles.map(p => [p.userId, p.slug]));
@@ -93,6 +94,11 @@ function RankBadge({ position }: { position: number }) {
   );
 }
 
+const seasonText = {
+  title: tr8("Sezónní turnaje", "Seasonal tournaments", "Saisonturniere", "Сезонные турниры", "Сезонні турніри", "シーズントーナメント", "Torneos de temporada", "Tournois saisonniers"),
+  subtitle: tr8("Soutěž o ověřené XP v samostatných turnajích.", "Compete for verified XP in separate tournaments.", "Wetteifere um bestätigte XP in eigenen Turnieren.", "Соревнуйся за подтверждённые XP в отдельных турнирах.", "Змагайся за підтверджені XP в окремих турнірах.", "独立した大会で認証済みXPを競おう。", "Compite por XP verificada en torneos independientes.", "Affronte les autres pour des XP vérifiés dans des tournois distincts."),
+};
+
 const filterNames = {
   room: tr8("Úniková místnost", "Escape room", "Escape-Raum", "Квест-комната", "Квест-кімната", "脱出ルーム", "Sala de escape", "Salle d’évasion"),
   scope: tr8("Rozsah žebříčku", "Ranking scope", "Ranglistenbereich", "Группа в рейтинге", "Група в рейтингу", "ランキングの対象", "Ámbito de la clasificación", "Périmètre du classement"),
@@ -129,7 +135,7 @@ export default async function LeaderboardPage({
   const idleText = getIdleText(locale as Locale);
 
   const tab =
-    tabParam === "skola" || tabParam === "skoly" || tabParam === "unikovky" || tabParam === "hry" || tabParam === "liga"
+    tabParam === "skola" || tabParam === "skoly" || tabParam === "unikovky" || tabParam === "hry" || tabParam === "liga" || tabParam === "sezony"
       ? tabParam
       : "hraci";
   const sortByAverage = razeni === "prumer";
@@ -264,7 +270,9 @@ export default async function LeaderboardPage({
 
   let stageEntries: StageEntry[] = [];
   let content: React.ReactNode;
-  if (tab === "liga") {
+  if (tab === "sezony") {
+    content = <LeaderboardSeasons locale={locale} admin={(session?.user as { role?: string } | undefined)?.role === "ADMIN"}/>;
+  } else if (tab === "liga") {
     content = <LeaderboardLeague locale={locale}/>;
   } else if (tab === "hry") {
     content = (
@@ -404,7 +412,7 @@ export default async function LeaderboardPage({
                     ? t.escapeSubtitle
                     : tab === "hry"
                       ? t.idleSubtitle
-                      : tab === "liga" ? getSocialText(locale).leagueHint : t.subtitle}
+                      : tab === "liga" ? getSocialText(locale).leagueHint : tab === "sezony" ? seasonText.subtitle[locale] : t.subtitle}
             </p>
           </header>
 
@@ -415,6 +423,7 @@ export default async function LeaderboardPage({
             <RankingFilter href={`${base}?tab=unikovky`} current={tab === "unikovky" ? "page" : undefined}>{t.tabEscape}</RankingFilter>
             <RankingFilter href={`${base}?tab=hry`} current={tab === "hry" ? "page" : undefined}>{t.tabIdle}</RankingFilter>
             <RankingFilter href={`${base}?tab=liga`} current={tab === "liga" ? "page" : undefined}>{getSocialText(locale).league}</RankingFilter>
+            <RankingFilter href={`${base}?tab=sezony`} current={tab === "sezony" ? "page" : undefined}>{seasonText.title[locale]}</RankingFilter>
           </nav>
 
           {tab === "unikovky" && (
@@ -445,7 +454,7 @@ export default async function LeaderboardPage({
             </nav>
           )}
 
-          {tab !== "hry" && tab !== "liga" && <LeaderboardRefresh key={scopeKey} locale={locale}/>}
+          {tab !== "hry" && tab !== "liga" && tab !== "sezony" && <LeaderboardRefresh key={scopeKey} locale={locale}/>}
 
           {tab === "hraci" &&
             (!userId ? (

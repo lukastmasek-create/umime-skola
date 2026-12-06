@@ -56,6 +56,7 @@ model User {
   duelsStarted     Duel[]         @relation("DuelChallenger")
   duelsReceived    Duel[]         @relation("DuelOpponent")
   leagueEntries    LeagueEntry[]
+  arenaSeasonEntries ArenaSeasonEntry[]
   questionSets QuestionSet[]
   teacherGames TeacherGame[]
   hostedRooms  LiveRoom[]
@@ -860,4 +861,39 @@ model ProfileReaction {
 
   @@unique([fromUserId, toUserId, kind])
   @@index([toUserId, kind])
+}
+
+
+// Opt-in seasonal competitions. Original points and weekly league memberships remain independent.
+model ArenaSeason {
+  id                    String   @id @default(cuid())
+  slug                  String   @unique
+  title                 String
+  registrationOpensAt   DateTime
+  registrationClosesAt  DateTime
+  startsAt              DateTime
+  endsAt                DateTime
+  maxPlayers            Int
+  published             Boolean  @default(false)
+  finalizedAt           DateTime?
+  createdAt             DateTime @default(now())
+  entries               ArenaSeasonEntry[]
+
+  @@index([published, startsAt])
+}
+
+model ArenaSeasonEntry {
+  id        String      @id @default(cuid())
+  seasonId  String
+  season    ArenaSeason @relation(fields: [seasonId], references: [id], onDelete: Restrict)
+  userId    String?
+  user      User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  alias     String
+  joinedAt  DateTime    @default(now())
+  finalRank Int?
+  finalXp   Int?
+
+  @@unique([seasonId, userId])
+  @@unique([seasonId, finalRank])
+  @@index([userId])
 }
