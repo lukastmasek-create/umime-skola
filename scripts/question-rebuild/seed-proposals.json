@@ -1,0 +1,1773 @@
+{
+  "version": 1,
+  "sourceCommit": "c28921c6a6600f63824db6f53d487e6b8d5e385a",
+  "proposals": [
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „obálka“ k popisu „vydává knihy“?",
+        "Ne, patří k popisu „vnější strana knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „oddíl knihy“.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“."
+        ],
+        "obálka: vnější strana knihy."
+      ],
+      "after": [
+        1,
+        "Jakou funkci má obálka knihy?",
+        "Chrání knihu a často uvádí její název a autora.",
+        [
+          "Obsahuje úplný seznam všech kapitol.",
+          "Nahrazuje samotný text knihy.",
+          "Slouží výhradně k číslování stránek."
+        ],
+        "Obálka knihu chrání a pomáhá čtenáři poznat její název, autora a často i zaměření."
+      ],
+      "objective": "Funkce obálky",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Patří pojem „knihovna“ k popisu „napsal knihu“?",
+        "Ne, patří k popisu „půjčuje knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „druh literárního díla“.",
+          "Ne, patří k popisu „kniha v elektronické podobě“."
+        ],
+        "knihovna: půjčuje knihy."
+      ],
+      "after": [
+        2,
+        "Anna si chce přečíst knihu, ale nechce ji kupovat. Kam může jít, aby si ji vypůjčila?",
+        "Do knihovny.",
+        [
+          "Do tiskárny.",
+          "Do knihkupectví, kde se knihy prodávají.",
+          "Do nakladatelství."
+        ],
+        "Knihovny umožňují půjčovat si knihy podle výpůjčních pravidel."
+      ],
+      "objective": "Využití knihovny",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Vyber správný popis pojmu knihovna.",
+        "půjčuje knihy",
+        [
+          "vnější strana knihy",
+          "nakreslil obrázky v knize",
+          "svazek listů s textem"
+        ],
+        "knihovna: půjčuje knihy."
+      ],
+      "after": [
+        3,
+        "V knihovně hledáš příručku o ptácích. Co ti nejlépe pomůže zjistit, zda ji knihovna má?",
+        "Vyhledávání podle tématu nebo názvu v katalogu.",
+        [
+          "Seřazení knih podle barvy obálky.",
+          "Počítání stran v náhodné knize.",
+          "Hledání pouze podle výšky regálu."
+        ],
+        "Katalog obsahuje údaje o knihách a umožňuje vyhledat vhodné tituly."
+      ],
+      "objective": "Vyhledávání knih",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 3,
+      "before": [
+        4,
+        "Které slovo označuje: vydává knihy?",
+        "nakladatelství",
+        [
+          "e-kniha",
+          "čtenář",
+          "kniha"
+        ],
+        "Odpověď: nakladatelství."
+      ],
+      "after": [
+        4,
+        "Nakladatelství připravuje vydání knihy. Která činnost patří k jeho úkolům?",
+        "Zajištění redakční přípravy a vydání knihy.",
+        [
+          "Půjčování knih čtenářům jako hlavní služba.",
+          "Čtení knihy za každého čtenáře.",
+          "Psaní všech knih jménem jejich autorů."
+        ],
+        "Nakladatelství organizuje vydání knihy; autor vytváří její text a knihovna knihy zpřístupňuje."
+      ],
+      "objective": "Rozlišení rolí při vydání knihy",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 4,
+      "before": [
+        5,
+        "Patří pojem „e-kniha“ k popisu „oddíl knihy“?",
+        "Ne, patří k popisu „kniha v elektronické podobě“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „půjčuje knihy“.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“."
+        ],
+        "e-kniha: kniha v elektronické podobě."
+      ],
+      "after": [
+        5,
+        "Škola nabízí tištěnou knihu a e-knihu se stejným textem. Co z toho vyplývá?",
+        "Liší se způsobem zpřístupnění, ale příběh může být stejný.",
+        [
+          "E-kniha nemůže obsahovat kapitoly.",
+          "Tištěná kniha nemůže obsahovat obrázky.",
+          "E-kniha musí mít jiného autora."
+        ],
+        "E-kniha je elektronická podoba knihy; rozdílný formát sám o sobě nemění její obsah."
+      ],
+      "objective": "Porovnání formátů knih",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 5,
+      "before": [
+        1,
+        "Jaký pojem se skrývá za popisem „oddíl knihy“?",
+        "kapitola",
+        [
+          "e-kniha",
+          "kniha",
+          "knihovna"
+        ],
+        "Odpověď: kapitola."
+      ],
+      "after": [
+        1,
+        "Jak nazýváme část knihy, která má často vlastní název a odděluje další část příběhu?",
+        "Kapitola",
+        [
+          "Obálka",
+          "Autor",
+          "Nakladatelství"
+        ],
+        "Kapitoly člení delší text na menší celky."
+      ],
+      "objective": "Členění knihy",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 6,
+      "before": [
+        2,
+        "Co si představit pod pojmem kniha?",
+        "svazek listů s textem",
+        [
+          "půjčuje knihy",
+          "vnější strana knihy",
+          "kniha v elektronické podobě"
+        ],
+        "kniha: svazek listů s textem."
+      ],
+      "after": [
+        2,
+        "Která z následujících knih je určena především k získávání informací o zvířatech?",
+        "Encyklopedie zvířat.",
+        [
+          "Sbírka milostných básní.",
+          "Detektivní román.",
+          "Kniha lidových pohádek."
+        ],
+        "Encyklopedie shrnuje a vysvětluje fakta; jiné uvedené typy knih mají především odlišný účel."
+      ],
+      "objective": "Volba knihy podle účelu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 7,
+      "before": [
+        3,
+        "Co si představit pod pojmem kapitola?",
+        "oddíl knihy",
+        [
+          "vnější strana knihy",
+          "svazek listů s textem",
+          "nakreslil obrázky v knize"
+        ],
+        "kapitola: oddíl knihy."
+      ],
+      "after": [
+        3,
+        "Obsah knihy uvádí „Kapitola 3 — Ztracený klíč, s. 42“. Co ti tento údaj říká?",
+        "Na straně 42 začíná kapitola Ztracený klíč.",
+        [
+          "Na straně 42 musí být vytištěna obálka.",
+          "Kniha má přesně 42 stran.",
+          "Klíč najdeš na každé třetí straně."
+        ],
+        "Obsah uvádí názvy částí knihy a stránky, na nichž je lze najít."
+      ],
+      "objective": "Orientace v obsahu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 8,
+      "before": [
+        4,
+        "Patří pojem „literární žánr“ k popisu „svazek listů s textem“?",
+        "Ne, patří k popisu „druh literárního díla“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „vnější strana knihy“.",
+          "Ne, patří k popisu „čte knihy“."
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        4,
+        "Ukázka vypráví o vyšetřovateli, který podle stop odhaluje pachatele krádeže. Ke kterému žánru má nejblíže?",
+        "Detektivní příběh",
+        [
+          "Cestovní průvodce",
+          "Receptář",
+          "Slovník"
+        ],
+        "Detektivní příběh je založen na záhadě, vyšetřování a odhalování souvislostí."
+      ],
+      "objective": "Určování žánru podle znaků",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 9,
+      "before": [
+        5,
+        "Vyber správný popis pojmu kniha.",
+        "svazek listů s textem",
+        [
+          "čte knihy",
+          "nakreslil obrázky v knize",
+          "vydává knihy"
+        ],
+        "kniha: svazek listů s textem."
+      ],
+      "after": [
+        5,
+        "Text říká: „Marek našel na cestě cizí peněženku. Odnesl ji na úřad, aby se vrátila majiteli.“ Která věta nejlépe shrnuje hlavní myšlenku?",
+        "Marek se snažil vrátit nalezenou věc jejímu majiteli.",
+        [
+          "Marek si koupil novou peněženku.",
+          "Majitel peněženky Marka požádal o půjčku.",
+          "Úřad Markovi věnoval peněženku."
+        ],
+        "Shrnutí zachovává hlavní jednání postavy a jeho důvod, aniž přidává informace, které v textu nejsou."
+      ],
+      "objective": "Hlavní myšlenka a věrné shrnutí",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 10,
+      "before": [
+        1,
+        "K čemu se vztahuje pojem čtenář?",
+        "čte knihy",
+        [
+          "napsal knihu",
+          "vnější strana knihy",
+          "vydává knihy"
+        ],
+        "čtenář: čte knihy."
+      ],
+      "after": [
+        1,
+        "Který člověk je v situaci čtenářem knihy?",
+        "Pavel, který právě čte příběh.",
+        [
+          "Eva, která knihu tiskne.",
+          "Petr, který kreslí obrázky do knihy.",
+          "Jan, který knihu vydává."
+        ],
+        "Čtenář se seznamuje s obsahem knihy čtením."
+      ],
+      "objective": "Role čtenáře",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 11,
+      "before": [
+        2,
+        "Patří pojem „nakladatelství“ k popisu „svazek listů s textem“?",
+        "Ne, patří k popisu „vydává knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „oddíl knihy“.",
+          "Ne, patří k popisu „vnější strana knihy“."
+        ],
+        "nakladatelství: vydává knihy."
+      ],
+      "after": [
+        2,
+        "Kniha uvádí jméno spisovatelky, ilustrátora a nakladatelství. Který údaj označuje organizaci odpovědnou za vydání?",
+        "Název nakladatelství.",
+        [
+          "Jméno spisovatelky.",
+          "Jméno ilustrátora.",
+          "Číslo kapitoly."
+        ],
+        "Nakladatelství zajišťuje vydání knihy; spisovatel a ilustrátor se podílejí na jejím obsahu."
+      ],
+      "objective": "Bibliografické údaje",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/cestina-1-2/zz-topup-b-arena.cjs",
+      "slug": "cj-abeceda",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „odříkat“ k popisu „rytmická básnička pro děti“?",
+        "Ne, patří k popisu „vyslovovat zpaměti“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „hláska tvořená prouděním vzduchu s překážkou“.",
+          "Ne, patří k popisu „nejmenší jednotka psaného jazyka“."
+        ],
+        "odříkat: vyslovovat zpaměti."
+      ],
+      "after": [
+        1,
+        "Jana řadí kartičky s písmeny D, B a C podle abecedy. Které pořadí je správné?",
+        "B, C, D",
+        [
+          "C, B, D",
+          "D, C, B",
+          "B, D, C"
+        ],
+        "V české abecedě je B před C a C před D."
+      ],
+      "objective": "Abecední řazení",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "20032a1c33a17c6c01b420e16a0dbf72e30c77fc"
+    },
+    {
+      "source": "prisma/content-extra/cestina-1-2/zz-topup-b-arena.cjs",
+      "slug": "cj-abeceda",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Patří pojem „souhláska“ k popisu „hláska, kterou lze vyslovit samostatně“?",
+        "Ne, patří k popisu „hláska tvořená prouděním vzduchu s překážkou“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „zvuk mluvené řeči“.",
+          "Ne, patří k popisu „vyslovovat zpaměti“."
+        ],
+        "souhláska: hláska tvořená prouděním vzduchu s překážkou."
+      ],
+      "after": [
+        2,
+        "Které písmeno ze slova „vlak“ je v abecedě nejdříve?",
+        "A",
+        [
+          "K",
+          "L",
+          "V"
+        ],
+        "Písmeno A je před písmeny K, L i V."
+      ],
+      "objective": "Abecední pořadí písmen slova",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "20032a1c33a17c6c01b420e16a0dbf72e30c77fc"
+    },
+    {
+      "source": "prisma/content-extra/cestina-1-2/zz-topup-b-arena.cjs",
+      "slug": "cj-abeceda",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Patří pojem „hláska“ k popisu „soubor všech písmen daného jazyka“?",
+        "Ne, patří k popisu „zvuk mluvené řeči“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „hláska, kterou lze vyslovit samostatně“.",
+          "Ne, patří k popisu „vyslovovat zpaměti“."
+        ],
+        "hláska: zvuk mluvené řeči."
+      ],
+      "after": [
+        3,
+        "Která skupina je seřazena podle české abecedy?",
+        "H, Ch, I, J",
+        [
+          "Ch, H, I, J",
+          "H, I, Ch, J",
+          "J, I, Ch, H"
+        ],
+        "V české abecedě se Ch řadí za H a před I."
+      ],
+      "objective": "Postavení Ch v české abecedě",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "20032a1c33a17c6c01b420e16a0dbf72e30c77fc"
+    },
+    {
+      "source": "prisma/content-extra/literatura-1-6/zz-topup-b-arena.cjs",
+      "slug": "lit-1-lidove-pohadky",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „ježibaba“ k popisu „hrdina pohádek, který zachraňuje“?",
+        "Ne, patří k popisu „pohádková stařena v perníkové chaloupce“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „dcera krále v pohádce“.",
+          "Ne, patří k popisu „pohádková bytost s rohy“."
+        ],
+        "ježibaba: pohádková stařena v perníkové chaloupce."
+      ],
+      "after": [
+        1,
+        "Kdo v běžné verzi pohádky O perníkové chaloupce naláká Jeníčka a Mařenku do chaloupky?",
+        "Ježibaba",
+        [
+          "Červená Karkulka",
+          "Popelka",
+          "Vodník"
+        ],
+        "Jeníček a Mařenka potkají u perníkové chaloupky ježibabu."
+      ],
+      "objective": "Rozpoznání pohádkové postavy",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "11d8962caec8f81b260d32063e5d0d5450ac1f73"
+    },
+    {
+      "source": "prisma/content-extra/literatura-1-6/zz-topup-b-arena.cjs",
+      "slug": "lit-1-lidove-pohadky",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Patří pojem „šťastný konec“ k popisu „pomocník v pohádkách“?",
+        "Ne, patří k popisu „typický rys pohádek“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „typický motiv pohádek“.",
+          "Ne, patří k popisu „pohádková bytost s křídly a ohněm“."
+        ],
+        "šťastný konec: typický rys pohádek."
+      ],
+      "after": [
+        2,
+        "Pohádka končí tím, že se ztracené děti v pořádku vrátí domů. Jaký má konec?",
+        "Šťastný",
+        [
+          "Smutný",
+          "Otevřený, protože nevíme, co se stalo.",
+          "Příběh vůbec nekončí."
+        ],
+        "Děti jsou v bezpečí a hlavní problém je vyřešen, proto jde o šťastný konec."
+      ],
+      "objective": "Rozpoznání zakončení pohádky",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "11d8962caec8f81b260d32063e5d0d5450ac1f73"
+    },
+    {
+      "source": "prisma/content-extra/literatura-1-6/zz-topup-b-arena.cjs",
+      "slug": "lit-1-lidove-pohadky",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Jak se nazývá: typický motiv pohádek?",
+        "tři přání",
+        [
+          "vodník",
+          "princ",
+          "kouzelná babička"
+        ],
+        "Odpověď: tři přání."
+      ],
+      "after": [
+        3,
+        "„Za pomoc ti splním tři přání,“ řekla kouzelná babička. Co je v ukázce pohádkovým prvkem?",
+        "Kouzelná odměna v podobě tří přání.",
+        [
+          "Obyčejný nákup v obchodě.",
+          "Jízda autobusem do školy.",
+          "Vaření polévky podle receptu."
+        ],
+        "Kouzla a splněná přání jsou časté prvky pohádek."
+      ],
+      "objective": "Rozpoznání kouzelného motivu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "11d8962caec8f81b260d32063e5d0d5450ac1f73"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Kolik je 8 − 5?",
+        "3",
+        [
+          "4",
+          "2",
+          "13"
+        ],
+        "8 − 5 = 3."
+      ],
+      "after": [
+        1,
+        "Tereza snědla 2/9 pizzy a Adam 3/9 stejné pizzy. Jakou část pizzy snědli dohromady?",
+        "5/9",
+        [
+          "5/18",
+          "1/9",
+          "6/9"
+        ],
+        "Při sčítání zlomků se stejným jmenovatelem sečteme čitatele: (2 + 3)/9 = 5/9."
+      ],
+      "objective": "Sčítání zlomků v kontextu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 1,
+      "before": [
+        1,
+        "Kolik je 12 − 3?",
+        "9",
+        [
+          "10",
+          "8",
+          "19"
+        ],
+        "12 − 3 = 9."
+      ],
+      "after": [
+        1,
+        "V láhvi zbývalo 7/10 litru vody. Pavel vypil 3/10 litru. Kolik vody zbývá?",
+        "4/10 litru",
+        [
+          "10/10 litru",
+          "4/20 litru",
+          "3/10 litru"
+        ],
+        "Odečteme čitatele při stejném jmenovateli: 7/10 − 3/10 = 4/10 litru."
+      ],
+      "objective": "Odčítání zlomků v kontextu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 2,
+      "before": [
+        1,
+        "Kolik je 7 − 4?",
+        "3",
+        [
+          "4",
+          "2",
+          "13"
+        ],
+        "7 − 4 = 3."
+      ],
+      "after": [
+        1,
+        "Zahrada je rozdělena na osm stejně velkých dílů. Květiny zabírají tři díly, zelenina čtyři. Jaká část zahrady zůstává volná?",
+        "1/8",
+        [
+          "7/8",
+          "3/8",
+          "1/4"
+        ],
+        "Květiny a zelenina zabírají 7/8 zahrady, proto zbývá 1/8."
+      ],
+      "objective": "Doplnění zlomku do celku",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/anglictina-1-2/zz-topup-b-arena.cjs",
+      "slug": "aj-1-colours",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Vyber překlad, který sedí: „zlatá“",
+        "gold",
+        [
+          "yellow",
+          "grey",
+          "purple"
+        ],
+        "„zlatá“ se anglicky řekne gold."
+      ],
+      "after": [
+        1,
+        "Zlatou hvězdu chceš popsat anglicky. Které slovo označuje její barvu?",
+        "gold",
+        [
+          "silver",
+          "blue",
+          "green"
+        ],
+        "Gold znamená zlatá barva."
+      ],
+      "objective": "Základní anglické barvy",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "35859812ee6d9da4502ed1cf0eadc6a66e73be86"
+    },
+    {
+      "source": "prisma/content-extra/anglictina-1-2/zz-topup-b-arena.cjs",
+      "slug": "aj-1-colours",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Je překlad „hnědá“ → brown správný?",
+        "Ano, je správný.",
+        [
+          "Ne, správně je white.",
+          "Ne, správně je yellow.",
+          "Ne, správně je black."
+        ],
+        "„hnědá“ se anglicky řekne brown."
+      ],
+      "after": [
+        2,
+        "Na kartičce je napsáno „brown“. Jakou barvu pastelky máš vybrat?",
+        "hnědou",
+        [
+          "červenou",
+          "bílou",
+          "modrou"
+        ],
+        "Brown je anglický výraz pro hnědou barvu."
+      ],
+      "objective": "Porozumění anglickému označení barvy",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "35859812ee6d9da4502ed1cf0eadc6a66e73be86"
+    },
+    {
+      "source": "prisma/content-extra/anglictina-1-2/zz-topup-b-arena.cjs",
+      "slug": "aj-1-colours",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Je překlad „bílá“ → brown správný?",
+        "Ne, správně je white.",
+        [
+          "Ano, je správný.",
+          "Ne, správně je purple.",
+          "Ne, správně je red."
+        ],
+        "„bílá“ se anglicky řekne white."
+      ],
+      "after": [
+        3,
+        "Doplň anglický název barvy do spojení „… snow“ (bílý sníh).",
+        "white",
+        [
+          "black",
+          "purple",
+          "orange"
+        ],
+        "White znamená bílý nebo bílá; v angličtině se přídavné jméno před podstatným jménem nemění podle rodu."
+      ],
+      "objective": "Použití barvy ve slovním spojení",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "35859812ee6d9da4502ed1cf0eadc6a66e73be86"
+    },
+    {
+      "source": "prisma/content-extra/nemcina-7-9/zz-topup-b-arena.cjs",
+      "slug": "nj-7-perfekt",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Je odpověď „gespielt“ správná na otázku „Doplň slovo do věty: Sie _ Kaffee getrunken.“?",
+        "Ne, správná je „haben“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „gemacht“.",
+          "Ne, správná je „gegangen“."
+        ],
+        "Doplň slovo do věty: Sie _ Kaffee getrunken. → haben."
+      ],
+      "after": [
+        1,
+        "Doplň pomocné sloveso v perfektu: „Sie (oni) … Kaffee getrunken.“",
+        "haben",
+        [
+          "hat",
+          "hast",
+          "habe"
+        ],
+        "Podmět sie ve významu oni má v perfektu pomocné sloveso haben."
+      ],
+      "objective": "Pomocné sloveso v množném čísle",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "0c571e3e4d0a89ba09828d5357ebe82bab65927b"
+    },
+    {
+      "source": "prisma/content-extra/nemcina-7-9/zz-topup-b-arena.cjs",
+      "slug": "nj-7-perfekt",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Je odpověď „seid“ správná na otázku „Doplň slovo do věty: Ich habe nichts _. (essen)“?",
+        "Ne, správná je „gegessen“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „hat“.",
+          "Ne, správná je „geblieben“."
+        ],
+        "Doplň slovo do věty: Ich habe nichts _. (essen) → gegessen."
+      ],
+      "after": [
+        2,
+        "Doplň příčestí slovesa essen: „Ich habe nichts …“.",
+        "gegessen",
+        [
+          "gessen",
+          "geesst",
+          "essen"
+        ],
+        "Příčestí minulé nepravidelného slovesa essen je gegessen."
+      ],
+      "objective": "Nepravidelné příčestí",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "0c571e3e4d0a89ba09828d5357ebe82bab65927b"
+    },
+    {
+      "source": "prisma/content-extra/nemcina-7-9/zz-topup-b-arena.cjs",
+      "slug": "nj-7-perfekt",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Rozhodni a vyber: Doplň slovo do věty: Ihr _ nach Berlin gefahren.",
+        "seid",
+        [
+          "gegessen",
+          "gelesen",
+          "aufgestanden"
+        ],
+        "Doplň slovo do věty: Ihr _ nach Berlin gefahren. → seid."
+      ],
+      "after": [
+        3,
+        "Doplň pomocné sloveso v perfektu: „Ihr … nach Berlin gefahren.“",
+        "seid",
+        [
+          "habt",
+          "sind",
+          "ist"
+        ],
+        "U pohybu do cíle se fahren v této konstrukci pojí se sein; pro ihr má tvar seid."
+      ],
+      "objective": "Perfekt slovesa pohybu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "0c571e3e4d0a89ba09828d5357ebe82bab65927b"
+    },
+    {
+      "source": "prisma/content-extra/rustina-7-9/zz-topup-b-arena.cjs",
+      "slug": "rj-7-proshedshee",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Je odpověď „читала“ správná na otázku „Doplň slovo do věty: Вы _ книгу. (читать)“?",
+        "Ne, správná je „читали“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „жила“.",
+          "Ne, správná je „шёл“."
+        ],
+        "Doplň slovo do věty: Вы _ книгу. (читать) → читали."
+      ],
+      "after": [
+        1,
+        "Doplň minulý čas slovesa читать: „Вы вчера … книгу.“",
+        "читали",
+        [
+          "читал",
+          "читала",
+          "читаете"
+        ],
+        "Po Вы se v minulém čase používá tvar množného čísla читали, i při zdvořilém oslovení jedné osoby."
+      ],
+      "objective": "Minulý čas s Вы",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "dce64291e132d9911b982793e14c341da0631f1f"
+    },
+    {
+      "source": "prisma/content-extra/rustina-7-9/zz-topup-b-arena.cjs",
+      "slug": "rj-7-proshedshee",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Je odpověď „читал“ správná na otázku „Doplň slovo do věty: Ты _ в Москве. (жить – žena)“?",
+        "Ne, správná je „жила“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „смотрели“.",
+          "Ne, správná je „ел“."
+        ],
+        "Doplň slovo do věty: Ты _ в Москве. (жить – žena) → жила."
+      ],
+      "after": [
+        2,
+        "Doplň minulý čas slovesa жить, mluvíme-li k dívce: „Ты … в Москве.“",
+        "жила",
+        [
+          "жил",
+          "жили",
+          "живёшь"
+        ],
+        "V minulém čase má sloveso při ženském podmětu koncovku -а: жила."
+      ],
+      "objective": "Rod v minulém čase",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "dce64291e132d9911b982793e14c341da0631f1f"
+    },
+    {
+      "source": "prisma/content-extra/rustina-7-9/zz-topup-b-arena.cjs",
+      "slug": "rj-7-proshedshee",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Je odpověď „читал“ správná na otázku „Doplň slovo do věty: Я _ в школе. (быть – muž)“?",
+        "Ne, správná je „был“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „слушал“.",
+          "Ne, správná je „шли“."
+        ],
+        "Doplň slovo do věty: Я _ в школе. (быть – muž) → был."
+      ],
+      "after": [
+        3,
+        "Chlapec říká: „Včera jsem byl ve škole.“ Která ruská věta odpovídá?",
+        "Вчера я был в школе.",
+        [
+          "Вчера я была в школе.",
+          "Вчера я буду в школе.",
+          "Вчера мы были в школе."
+        ],
+        "Был je mužský tvar minulého času slovesa быть; была je ženský tvar a буду vyjadřuje budoucnost."
+      ],
+      "objective": "Překlad minulého času v kontextu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "dce64291e132d9911b982793e14c341da0631f1f"
+    },
+    {
+      "source": "prisma/content-extra/francouzstina-6-9/zz-topup-b-arena.cjs",
+      "slug": "fr-pozdravy-zaklady",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Je odpověď „onze“ správná na otázku „Jak francouzsky řekneme „dvacet“?“?",
+        "Ne, správná je „vingt“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „dix“.",
+          "Ne, správná je „quinze“."
+        ],
+        "Jak francouzsky řekneme „dvacet“? → vingt."
+      ],
+      "after": [
+        1,
+        "Které francouzské číslo doplní spojení „… euros“ (dvacet eur)?",
+        "vingt",
+        [
+          "dix",
+          "douze",
+          "quinze"
+        ],
+        "Vingt znamená dvacet."
+      ],
+      "objective": "Francouzské číslovky",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "16a8179701136619d23dd836e866a57160f32845"
+    },
+    {
+      "source": "prisma/content-extra/francouzstina-6-9/zz-topup-b-arena.cjs",
+      "slug": "fr-pozdravy-zaklady",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Je odpověď „huit“ správná na otázku „Jak francouzsky řekneme „tisíc“?“?",
+        "Ne, správná je „mille“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „dix“.",
+          "Ne, správná je „cent“."
+        ],
+        "Jak francouzsky řekneme „tisíc“? → mille."
+      ],
+      "after": [
+        2,
+        "Na cenovce čteš „mille euros“. Jaká cena je na ní uvedena?",
+        "1 000 eur",
+        [
+          "100 eur",
+          "10 eur",
+          "20 eur"
+        ],
+        "Mille znamená tisíc; cent znamená sto."
+      ],
+      "objective": "Porozumění ceně",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "16a8179701136619d23dd836e866a57160f32845"
+    },
+    {
+      "source": "prisma/content-extra/francouzstina-6-9/zz-topup-b-arena.cjs",
+      "slug": "fr-pozdravy-zaklady",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Je odpověď „quatre“ správná na otázku „Jak francouzsky řekneme „jedna“?“?",
+        "Ne, správná je „un“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „trois“.",
+          "Ne, správná je „deux“."
+        ],
+        "Jak francouzsky řekneme „jedna“? → un."
+      ],
+      "after": [
+        3,
+        "Jak doplníš spojení „… livre“ ve významu jedna kniha?",
+        "un",
+        [
+          "une",
+          "deux",
+          "trois"
+        ],
+        "Livre ve významu kniha je mužského rodu, proto un livre znamená jedna kniha."
+      ],
+      "objective": "Rod a základní číslovka",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "16a8179701136619d23dd836e866a57160f32845"
+    },
+    {
+      "source": "prisma/content-extra/spanelstina/zz-topup-b-arena.cjs",
+      "slug": "es-pozdravy-zaklady",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Je odpověď „buenas noches“ správná na otázku „Jak španělsky řekneme „ano“?“?",
+        "Ne, správná je „sí“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „nunca“.",
+          "Ne, správná je „quizás“."
+        ],
+        "Jak španělsky řekneme „ano“? → sí."
+      ],
+      "after": [
+        1,
+        "Doplň kladnou odpověď: „¿Tienes un lápiz?“ — „…, aquí está.“",
+        "Sí",
+        [
+          "No",
+          "Gracias",
+          "Adiós"
+        ],
+        "Sí znamená ano a hodí se jako kladná odpověď na otázku."
+      ],
+      "objective": "Kladná odpověď v dialogu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "d2ddd989b0a5ba2826f86bcb16e0927a5a8d5799"
+    },
+    {
+      "source": "prisma/content-extra/spanelstina/zz-topup-b-arena.cjs",
+      "slug": "es-pozdravy-zaklady",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Je odpověď „buenas noches“ správná na otázku „Jak španělsky řekneme „prosím“?“?",
+        "Ne, správná je „por favor“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „gracias“.",
+          "Ne, správná je „hola“."
+        ],
+        "Jak španělsky řekneme „prosím“? → por favor."
+      ],
+      "after": [
+        2,
+        "V kavárně chceš zdvořile požádat o vodu. Kterým výrazem zakončíš větu „Un vaso de agua, …“?",
+        "por favor",
+        [
+          "adiós",
+          "buenas noches",
+          "hasta luego"
+        ],
+        "Por favor znamená prosím a používá se při zdvořilé žádosti."
+      ],
+      "objective": "Zdvořilá žádost",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "d2ddd989b0a5ba2826f86bcb16e0927a5a8d5799"
+    },
+    {
+      "source": "prisma/content-extra/spanelstina/zz-topup-b-arena.cjs",
+      "slug": "es-pozdravy-zaklady",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Je odpověď „¿hablas español?“ správná na otázku „Jak španělsky řekneme „jmenuji se“?“?",
+        "Ne, správná je „me llamo“.",
+        [
+          "Ano, je správná.",
+          "Ne, správná je „soy“.",
+          "Ne, správná je „voy“."
+        ],
+        "Jak španělsky řekneme „jmenuji se“? → me llamo."
+      ],
+      "after": [
+        3,
+        "Anna se představuje: „Hola, … Ana.“ Který výraz doplní větu?",
+        "me llamo",
+        [
+          "te llamas",
+          "se llama",
+          "nos llamamos"
+        ],
+        "Me llamo je tvar první osoby jednotného čísla slovesa llamarse: jmenuji se."
+      ],
+      "objective": "Představení v první osobě",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "d2ddd989b0a5ba2826f86bcb16e0927a5a8d5799"
+    },
+    {
+      "source": "prisma/content-extra/dejepis-1-3/zz-topup-b-arena.cjs",
+      "slug": "dej-1-minulost-pritomnost",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „století“ k popisu „co teprve nastane“?",
+        "Ne, patří k popisu „sto let“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „místo uchování památek“.",
+          "Ne, patří k popisu „co se už stalo“."
+        ],
+        "století: sto let."
+      ],
+      "after": [
+        1,
+        "Která událost patří do minulosti?",
+        "Včera jsme četli pohádku.",
+        [
+          "Právě teď píšu úkol.",
+          "Zítra půjdeme na výlet.",
+          "Příští týden navštívíme babičku."
+        ],
+        "Minulost zahrnuje události, které se už staly."
+      ],
+      "objective": "Rozlišení minulosti a budoucnosti",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "d787a26bdf5471c6e54fc454800e120b8748c5e4"
+    },
+    {
+      "source": "prisma/content-extra/dejepis-1-3/zz-topup-b-arena.cjs",
+      "slug": "dej-1-minulost-pritomnost",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Patří pojem „muzeum“ k popisu „místo uchování památek“?",
+        "Ano, patří.",
+        [
+          "Ne, patří k popisu „počítání let“.",
+          "Ne, patří k popisu „věc připomínající minulost“.",
+          "Ne, patří k popisu „co teprve nastane“."
+        ],
+        "muzeum: místo uchování památek."
+      ],
+      "after": [
+        2,
+        "Kde se můžeme podívat na staré předměty, které lidé používali v minulosti?",
+        "V historickém muzeu.",
+        [
+          "V pekárně při pečení chleba.",
+          "Na zastávce autobusu.",
+          "V tělocvičně při cvičení."
+        ],
+        "Historická muzea uchovávají a vystavují předměty, které nám pomáhají poznat minulost."
+      ],
+      "objective": "Poznávání minulosti z předmětů",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "d787a26bdf5471c6e54fc454800e120b8748c5e4"
+    },
+    {
+      "source": "prisma/content-extra/dejepis-1-3/zz-topup-b-arena.cjs",
+      "slug": "dej-1-minulost-pritomnost",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Který výraz odpovídá popisu „sto let“?",
+        "století",
+        [
+          "pramen",
+          "kronika",
+          "budoucnost"
+        ],
+        "Odpověď: století."
+      ],
+      "after": [
+        3,
+        "Dnes je středa. Který den byl předevčírem?",
+        "Pondělí",
+        [
+          "Úterý",
+          "Čtvrtek",
+          "Pátek"
+        ],
+        "Včera bylo úterý a o den dříve, předevčírem, bylo pondělí."
+      ],
+      "objective": "Časová posloupnost",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "d787a26bdf5471c6e54fc454800e120b8748c5e4"
+    },
+    {
+      "source": "prisma/content-extra/zemepis-1-3/zz-topup-b-arena.cjs",
+      "slug": "zem-1-domov-okoli",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „pošta“ k popisu „hasí požáry“?",
+        "Ne, patří k popisu „posílá dopisy a balíky“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „údaj, kde bydlíme“.",
+          "Ne, patří k popisu „158“."
+        ],
+        "pošta: posílá dopisy a balíky."
+      ],
+      "after": [
+        1,
+        "Kde můžeš podat dopis, který chceš poslat babičce?",
+        "Na poště.",
+        [
+          "V lékárně.",
+          "V knihovně.",
+          "V kadeřnictví."
+        ],
+        "Pošta poskytuje služby spojené s odesíláním a doručováním zásilek."
+      ],
+      "objective": "Služby v obci",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "ce4c672d565de10ef8adf85c04197eaacc9c2e6c"
+    },
+    {
+      "source": "prisma/content-extra/zemepis-1-3/zz-topup-b-arena.cjs",
+      "slug": "zem-1-domov-okoli",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Patří pojem „číslo na hasiče“ k popisu „prodává léky“?",
+        "Ne, patří k popisu „150“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „stojí v čele obce“.",
+          "Ne, patří k popisu „sídlo s vlastním úřadem“."
+        ],
+        "číslo na hasiče: 150."
+      ],
+      "after": [
+        2,
+        "Kdo má za úkol zasahovat při požáru domu?",
+        "Hasiči",
+        [
+          "Poštovní doručovatelé",
+          "Knihovníci",
+          "Pekaři"
+        ],
+        "Hasiči zasahují při požárech a dalších mimořádných událostech."
+      ],
+      "objective": "Úloha hasičů",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "ce4c672d565de10ef8adf85c04197eaacc9c2e6c"
+    },
+    {
+      "source": "prisma/content-extra/zemepis-1-3/zz-topup-b-arena.cjs",
+      "slug": "zem-1-domov-okoli",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Který pojem odpovídá popisu „158“?",
+        "číslo na policii",
+        [
+          "pošta",
+          "tísňové číslo v EU",
+          "hasiči"
+        ],
+        "Odpověď: číslo na policii."
+      ],
+      "after": [
+        3,
+        "Která služba v Česku řeší oznámenou krádež jízdního kola?",
+        "Policie",
+        [
+          "Pošta",
+          "Lékárna",
+          "Knihovna"
+        ],
+        "Policie přijímá oznámení o trestných činech a zabývá se jejich vyšetřováním."
+      ],
+      "objective": "Úloha policie",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "ce4c672d565de10ef8adf85c04197eaacc9c2e6c"
+    },
+    {
+      "source": "prisma/content-extra/prirodopis-1-2/zz-topup-b-arena.cjs",
+      "slug": "prir-1-rocni-obdobi",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „12 měsíců“ k popisu „nejteplejší roční období“?",
+        "Ne, patří k popisu „počet měsíců v roce“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „jev léta“.",
+          "Ne, patří k popisu „střídání světla a tmy“."
+        ],
+        "12 měsíců: počet měsíců v roce."
+      ],
+      "after": [
+        1,
+        "Kalendář má jednu stránku pro každý měsíc. Kolik stránek potřebuje na celý rok?",
+        "12",
+        [
+          "4",
+          "7",
+          "24"
+        ],
+        "Jeden kalendářní rok má dvanáct měsíců."
+      ],
+      "objective": "Měsíce v roce",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "9890d795235dc2c5d920a18f19f8f557aac92479"
+    },
+    {
+      "source": "prisma/content-extra/prirodopis-1-2/zz-topup-b-arena.cjs",
+      "slug": "prir-1-rocni-obdobi",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Patří pojem „den a noc“ k popisu „typický jev zimy“?",
+        "Ne, patří k popisu „střídání světla a tmy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „počet měsíců v roce“.",
+          "Ne, patří k popisu „jev podzimu“."
+        ],
+        "den a noc: střídání světla a tmy."
+      ],
+      "after": [
+        2,
+        "Slunce večer zapadlo a venku je tma. Která část dne obvykle následuje?",
+        "Noc",
+        [
+          "Dopoledne",
+          "Poledne",
+          "Ráno"
+        ],
+        "Po večeru následuje noc; po noci přichází ráno."
+      ],
+      "objective": "Střídání částí dne",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "9890d795235dc2c5d920a18f19f8f557aac92479"
+    },
+    {
+      "source": "prisma/content-extra/prirodopis-1-2/zz-topup-b-arena.cjs",
+      "slug": "prir-1-rocni-obdobi",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Patří pojem „pramení“ k popisu „nejchladnější roční období“?",
+        "Ne, patří k popisu „jev jara“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „jev léta“.",
+          "Ne, patří k popisu „nejteplejší roční období“."
+        ],
+        "pramení: jev jara."
+      ],
+      "after": [
+        3,
+        "Kterou změnu v přírodě můžeme v Česku běžně pozorovat na jaře?",
+        "Na stromech se rozvíjejí pupeny.",
+        [
+          "Listnaté stromy shazují většinu listů.",
+          "Dny se postupně zkracují až do zimního slunovratu.",
+          "Začínají hlavní letní prázdniny."
+        ],
+        "Na jaře se otepluje a řada rostlin začíná růst a kvést."
+      ],
+      "objective": "Jarní změny přírody",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "9890d795235dc2c5d920a18f19f8f557aac92479"
+    },
+    {
+      "source": "prisma/content-extra/fyzika-6-9/zz-topup-b-arena.cjs",
+      "slug": "fyz-sila-pohyb",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „trajektorie“ k popisu „Dráha, kterou těleso opisuje“?",
+        "Ano, patří.",
+        [
+          "Ne, patří k popisu „bod, ve kterém působí tíhová síla“.",
+          "Ne, patří k popisu „Množství látky v tělese“.",
+          "Ne, patří k popisu „Síla brzdící pohyb tělesa po podložce“."
+        ],
+        "trajektorie: Dráha, kterou těleso opisuje."
+      ],
+      "after": [
+        1,
+        "Jak se ve fyzice nazývá čára, kterou při letu opisuje míč?",
+        "Trajektorie",
+        [
+          "Rychlost",
+          "Zrychlení",
+          "Hmotnost"
+        ],
+        "Trajektorie popisuje geometrický tvar pohybu tělesa; rychlost a zrychlení popisují jeho změnu v čase."
+      ],
+      "objective": "Rozpoznání trajektorie",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2ad3dc1041bd1468110548ca18841a246e314c74"
+    },
+    {
+      "source": "prisma/content-extra/fyzika-6-9/zz-topup-b-arena.cjs",
+      "slug": "fyz-sila-pohyb",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Které tvrzení platí pro těžiště?",
+        "bod, ve kterém působí tíhová síla",
+        [
+          "Těleso urazí za stejné časy stejné dráhy",
+          "Změna rychlosti za jednotku času",
+          "Dráha, kterou těleso opisuje"
+        ],
+        "těžiště: bod, ve kterém působí tíhová síla."
+      ],
+      "after": [
+        2,
+        "Kde leží těžiště rovného stejnorodého pravítka, které má po celé délce stejný průřez?",
+        "Přibližně uprostřed pravítka.",
+        [
+          "Na levém konci.",
+          "Na pravém konci.",
+          "Mimo pravítko pod jeho koncem."
+        ],
+        "U stejnorodého symetrického pravítka leží těžiště v jeho geometrickém středu."
+      ],
+      "objective": "Těžiště symetrického tělesa",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2ad3dc1041bd1468110548ca18841a246e314c74"
+    },
+    {
+      "source": "prisma/content-extra/fyzika-6-9/zz-topup-b-arena.cjs",
+      "slug": "fyz-sila-pohyb",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Patří pojem „rovnoměrný pohyb“ k popisu „Množství látky v tělese“?",
+        "Ne, patří k popisu „Těleso urazí za stejné časy stejné dráhy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „Dráha, kterou těleso opisuje“.",
+          "Ne, patří k popisu „Změna rychlosti za jednotku času“."
+        ],
+        "rovnoměrný pohyb: Těleso urazí za stejné časy stejné dráhy."
+      ],
+      "after": [
+        3,
+        "Cyklista jede stálou rychlostí 6 m/s. Jakou dráhu ujede za 5 sekund?",
+        "30 m",
+        [
+          "11 m",
+          "6 m",
+          "1,2 m"
+        ],
+        "Při rovnoměrném pohybu platí s = v · t, tedy 6 m/s · 5 s = 30 m."
+      ],
+      "objective": "Výpočet dráhy rovnoměrného pohybu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "2ad3dc1041bd1468110548ca18841a246e314c74"
+    },
+    {
+      "source": "prisma/content-extra/chemie-8-9/zz-topup-b-arena.cjs",
+      "slug": "chem-latky-smesi",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „krystalizace“ k popisu „Pevná látka rozptýlená v kapalině“?",
+        "Ne, patří k popisu „Vznik krystalů z roztoku při odpařování“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „přeměna pevné látky na kapalinu“.",
+          "Ne, patří k popisu „metoda dělení kapalin podle rozdílné teploty varu“."
+        ],
+        "krystalizace: Vznik krystalů z roztoku při odpařování."
+      ],
+      "after": [
+        1,
+        "Jak lze získat krystaly kuchyňské soli z vodného roztoku soli?",
+        "Nechat část vody pomalu odpařit.",
+        [
+          "Přecedit roztok běžným papírovým filtrem.",
+          "Přidat více čisté vody.",
+          "Pouze roztok krátce protřepat."
+        ],
+        "Odpařováním vody se roztok koncentruje; při dostatečné koncentraci mohou vzniknout krystaly soli."
+      ],
+      "objective": "Krystalizace z roztoku",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "c2261657d2e4a0ef92606511cf0ccf3b39826dd4"
+    },
+    {
+      "source": "prisma/content-extra/chemie-8-9/zz-topup-b-arena.cjs",
+      "slug": "chem-latky-smesi",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Patří pojem „Vypařování“ k popisu „směs, jejíž složky okem nerozeznáme“?",
+        "Ne, patří k popisu „přeměna kapaliny na plyn“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „směs, ve které jsou složky vidět pouhým okem“.",
+          "Ne, patří k popisu „Dělení směsi pomocí filtru“."
+        ],
+        "Vypařování: přeměna kapaliny na plyn."
+      ],
+      "after": [
+        2,
+        "Mokré prádlo venku postupně uschne, i když voda nevaří. Který děj to vysvětluje?",
+        "Odpařování",
+        [
+          "Tuhnutí",
+          "Kondenzace",
+          "Desublimace"
+        ],
+        "Voda se odpařuje z povrchu prádla do okolního vzduchu i při teplotách nižších než teplota varu."
+      ],
+      "objective": "Odpařování bez varu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "c2261657d2e4a0ef92606511cf0ccf3b39826dd4"
+    },
+    {
+      "source": "prisma/content-extra/chemie-8-9/zz-topup-b-arena.cjs",
+      "slug": "chem-latky-smesi",
+      "localIndex": 2,
+      "before": [
+        3,
+        "K čemu se vztahuje pojem rozpouštědlo v roztoku soli ve vodě?",
+        "Voda",
+        [
+          "Směs dvou nemísitelných kapalin",
+          "přeměna pevné látky na kapalinu",
+          "směs, jejíž složky okem nerozeznáme"
+        ],
+        "rozpouštědlo v roztoku soli ve vodě: Voda."
+      ],
+      "after": [
+        3,
+        "Rozpustíme cukr v čisté vodě. Která látka je v tomto roztoku rozpouštědlem?",
+        "Voda",
+        [
+          "Cukr",
+          "Krystaly cukru",
+          "Vzduch"
+        ],
+        "Rozpouštědlem je voda; cukr je rozpuštěná látka."
+      ],
+      "objective": "Složky roztoku",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "c2261657d2e4a0ef92606511cf0ccf3b39826dd4"
+    },
+    {
+      "source": "prisma/content-extra/obcanka-6-9/zz-topup-b-arena.cjs",
+      "slug": "obc-clovek-spolecnost",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Patří pojem „role ve společnosti“ k popisu „Vzájemná pomoc a podpora“?",
+        "Ne, patří k popisu „Očekávané chování v určité situaci“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „Soubor očekávaných způsobů chování“.",
+          "Ne, patří k popisu „Pravidla slušného chování“."
+        ],
+        "role ve společnosti: Očekávané chování v určité situaci."
+      ],
+      "after": [
+        1,
+        "Při vyučování se od učitele očekává, že pomáhá žákům učit se. Jak tento soubor očekávání označujeme?",
+        "Sociální role",
+        [
+          "Předsudek",
+          "Koníček",
+          "Sankce"
+        ],
+        "Sociální role zahrnuje očekávané chování související s určitým postavením člověka."
+      ],
+      "objective": "Sociální role v situaci",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "97f12740e48c7c5750345aa761957ce84865ac27"
+    },
+    {
+      "source": "prisma/content-extra/obcanka-6-9/zz-topup-b-arena.cjs",
+      "slug": "obc-clovek-spolecnost",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Patří pojem „kompromis“ k popisu „Názory většiny lidí na určitou věc“?",
+        "Ne, patří k popisu „Dohoda, kdy obě strany ustoupí“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „Vytvořený názor bez znalosti faktů“.",
+          "Ne, patří k popisu „Společnost lidí z různých kultur“."
+        ],
+        "kompromis: Dohoda, kdy obě strany ustoupí."
+      ],
+      "after": [
+        2,
+        "Dva spolužáci chtějí využít hřiště ve stejnou dobu. Domluví se, že každý bude hrát polovinu času. Co je příkladem jejich dohody?",
+        "Kompromis",
+        [
+          "Diskriminace",
+          "Pomluva",
+          "Jednostranný příkaz"
+        ],
+        "Kompromis znamená dohodu, při které strany upraví své původní požadavky."
+      ],
+      "objective": "Řešení konfliktu kompromisem",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "97f12740e48c7c5750345aa761957ce84865ac27"
+    },
+    {
+      "source": "prisma/content-extra/obcanka-6-9/zz-topup-b-arena.cjs",
+      "slug": "obc-clovek-spolecnost",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Patří pojem „generační rozdíl“ k popisu „Pravidla slušného chování“?",
+        "Ne, patří k popisu „Rozdíly v názorech mezi věkovými skupinami“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „Dohoda lidí o pravidlech soužití“.",
+          "Ne, patří k popisu „Střet rozdílných zájmů nebo názorů“."
+        ],
+        "generační rozdíl: Rozdíly v názorech mezi věkovými skupinami."
+      ],
+      "after": [
+        3,
+        "Prarodiče a vnoučata mají rozdílné zkušenosti s používáním mobilních telefonů. Co může tento rozdíl vystihovat?",
+        "Mezigenerační rozdíl ve zkušenostech.",
+        [
+          "Důkaz, že jedna generace je vždy méně schopná.",
+          "Důkaz, že všichni lidé stejného věku mají stejné názory.",
+          "Automatické porušení zákona."
+        ],
+        "Odlišné zkušenosti různých generací mohou ovlivnit názory, aniž by určovaly schopnosti jednotlivců."
+      ],
+      "objective": "Porozumění mezigeneračním rozdílům",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "97f12740e48c7c5750345aa761957ce84865ac27"
+    },
+    {
+      "source": "prisma/content-extra/hudebka-1-9/zz-topup-b-arena.cjs",
+      "slug": "hud-zvuk-rytmus",
+      "localIndex": 0,
+      "before": [
+        1,
+        "Jak bys popsal frekvence?",
+        "určuje výšku tónu",
+        [
+          "vlnění vnímané sluchem",
+          "závisí na frekvenci",
+          "jednotka hlasitosti"
+        ],
+        "frekvence: určuje výšku tónu."
+      ],
+      "after": [
+        1,
+        "Která fyzikální veličina souvisí s výškou čistého tónu?",
+        "Frekvence kmitání",
+        [
+          "Doba trvání tónu",
+          "Hlasitost tónu",
+          "Počet pomlk v melodii"
+        ],
+        "Vyšší frekvence čistého tónu odpovídá vyšší vnímané výšce tónu."
+      ],
+      "objective": "Vztah frekvence a výšky tónu",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "4b510605d00d469de16362b700e046f3225d7da6"
+    },
+    {
+      "source": "prisma/content-extra/hudebka-1-9/zz-topup-b-arena.cjs",
+      "slug": "hud-zvuk-rytmus",
+      "localIndex": 1,
+      "before": [
+        2,
+        "Jaký pojem se skrývá za popisem „závisí na frekvenci“?",
+        "výška tónu",
+        [
+          "frekvence",
+          "herz",
+          "rytmus"
+        ],
+        "Odpověď: výška tónu."
+      ],
+      "after": [
+        2,
+        "Dva čisté tóny mají frekvence 220 Hz a 440 Hz. Který z nich zní výše?",
+        "Tón s frekvencí 440 Hz.",
+        [
+          "Tón s frekvencí 220 Hz.",
+          "Oba mají stejnou výšku.",
+          "Výšku určuje pouze délka tónu."
+        ],
+        "Tón s frekvencí 440 Hz má dvojnásobnou frekvenci, a tedy je o oktávu vyšší."
+      ],
+      "objective": "Porovnání výšky tónů",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "4b510605d00d469de16362b700e046f3225d7da6"
+    },
+    {
+      "source": "prisma/content-extra/hudebka-1-9/zz-topup-b-arena.cjs",
+      "slug": "hud-zvuk-rytmus",
+      "localIndex": 2,
+      "before": [
+        3,
+        "Patří pojem „zvuk“ k popisu „vlnění vnímané sluchem“?",
+        "Ano, patří.",
+        [
+          "Ne, patří k popisu „nechtěný zvuk“.",
+          "Ne, patří k popisu „závisí na frekvenci“.",
+          "Ne, patří k popisu „jednotka hlasitosti“."
+        ],
+        "zvuk: vlnění vnímané sluchem."
+      ],
+      "after": [
+        3,
+        "Co umožňuje, abychom slyšeli zvonící zvonek?",
+        "Kmitání zvonku vyvolává zvukové vlny šířící se vzduchem.",
+        [
+          "Zvonek musí vyzařovat viditelné světlo.",
+          "Zvuk se šíří pouze uvnitř zvonku.",
+          "Zvonek vytváří melodii bez jakéhokoli kmitání."
+        ],
+        "Kmitající těleso vytváří změny tlaku ve vzduchu, které se šíří jako zvukové vlny."
+      ],
+      "objective": "Vznik a šíření zvuku",
+      "author": "initial editorial reconstruction",
+      "status": "draft",
+      "sourceBlob": "4b510605d00d469de16362b700e046f3225d7da6"
+    }
+  ]
+}

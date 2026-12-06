@@ -54,3 +54,6 @@ __pycache__/
 .dev.vars
 cloudflare-env.d.ts
 dist/
+
+# Local editorial checkpoints and production reconciliation (never commit)
+/.question-rebuild/

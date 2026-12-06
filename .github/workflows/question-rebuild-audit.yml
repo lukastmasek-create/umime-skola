@@ -1,0 +1,41 @@
+name: Question reconstruction audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/question-rebuild.cjs"
+      - "scripts/question-rebuild/**"
+      - "prisma/content/**"
+      - "prisma/content-extra/**"
+      - ".github/workflows/question-rebuild-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: question-rebuild-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run targeted question reconstruction regressions
+        run: node --test scripts/question-rebuild/core.test.cjs
+      - name: Inventory every canonical course question
+        run: node scripts/question-rebuild.cjs inventory
+      - name: Verify subject coverage and seed provenance
+        run: |
+          node -e 'const r=require("./.question-rebuild/report.json"); if(Object.keys(r.subjects).length!==15||r.seedConflicts.length||r.seedDrafts<57||r.totals.inventory===0) throw Error("Incomplete inventory or seed provenance conflict"); console.log(JSON.stringify({total:r.totals,subjects:r.subjects,seedDrafts:r.seedDrafts},null,2))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: question-rebuild-audit
+          path: .question-rebuild/report.json
+          retention-days: 7

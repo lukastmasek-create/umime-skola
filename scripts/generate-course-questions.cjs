@@ -2856,6 +2856,7 @@ function topUpCourse(course, baseRows) {
 function main() {
   const args = process.argv.slice(2);
   const write = args.includes("--write");
+  if (write) throw new Error("Legacy quota generation cannot safely preserve canonical question IDs or educational quality. Use scripts/question-rebuild.cjs with reviewed in-place replacements.");
   const only = (args.find((a) => a.startsWith("--only=")) || "").split("=")[1];
   const courses = loadCourses().filter((c) => !only || c.slug === only);
   const stats = { missing: [], covered: 0, rows: 0, vocab: 0, math: 0, short: [], full: 0 };
