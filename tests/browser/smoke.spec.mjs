@@ -156,18 +156,30 @@ test("the arcade finish keeps replay, difficulty and purchases usable on a phone
   await expect(game.getByText("Životy: ❤️ 4", { exact: true })).toBeVisible();
 });
 
-test("course test choices stay readable and grade the selected answer at phone width", async ({ page }) => {
+test("course test cards fit at phone width and reveal the correct choices after grading", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(`/cs/kurzy/zakladni/${course.slug}/test/3`);
-  const prompt = page.locator(".course-test-question").first();
-  const answer = prompt.getByRole("button", { name: "Smoke correct", exact: true });
+  const questions = page.locator(".course-test-question");
+  const answer = questions.first().getByRole("button", { name: "Smoke correct", exact: true });
+  const wrong = questions.nth(1).getByRole("button", { name: longAnswer, exact: true });
+  const revealed = questions.nth(1).getByRole("button", { name: "Smoke correct", exact: true });
+  await expect(page.locator("header.course-test-panel")).toHaveCSS("border-top-left-radius", "9px");
+  await expect(questions.first()).toHaveCSS("border-top-left-radius", "9px");
   await answer.click();
+  await wrong.click();
   await expect(answer).toHaveAttribute("aria-pressed", "true");
-  expect(await prompt.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await expect(page.locator(".course-test-option[data-result]")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Vyhodnotit test" }).click();
-  await expect(prompt).toHaveAttribute("data-answer", "correct");
+  await expect(questions.first()).toHaveAttribute("data-answer", "correct");
   await expect(answer).toBeDisabled();
+  await expect(answer).toHaveAttribute("data-result", "correct");
+  await expect(wrong).toHaveAttribute("data-result", "wrong");
+  await expect(revealed).toHaveAttribute("aria-pressed", "false");
+  await expect(revealed).toHaveCSS("border-top-color", "rgb(126, 224, 176)");
+  expect(await page.locator(".course-test-panel, .course-test-option").evaluateAll((cards) =>
+    cards.every((card) => card.scrollWidth <= card.clientWidth),
+  )).toBe(true);
   await expect(page.getByRole("button", { name: "Nový test (jiné otázky)" })).toBeVisible();
 });
 

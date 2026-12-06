@@ -398,7 +398,6 @@ textarea,
 .card {
   background: var(--surface);
   border: 2px solid var(--edge);
-  border-radius: var(--radius-card);
   box-shadow: 0 4px 0 var(--shadow-ink);
   transition: transform 180ms ease-out;
 }
@@ -7080,6 +7079,7 @@ button,
    ===================================================================== */
 :root {
   --radius-card: 28px;
+  --card-padding: clamp(1rem, 3vw, 1.5rem);
   --radius-btn: 20px;
   --radius-xs: 0.4rem;
   --radius-sm: 0.5rem;
@@ -7114,7 +7114,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .arena-panel,
 .arena-pin-cell,
 .arena-stage,
-.card,
 .code-shell,
 .code-shell [class*="rounded-lg"],
 .code-shell [class*="rounded-md"],
@@ -7123,7 +7122,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .cs-mini,
 .cs-mini-p,
 .def-scene,
-.edx .card,
 .edx-tile,
 .faq-item,
 .gammy,
@@ -7161,7 +7159,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .rp-paper,
 .rp-stat,
 .sets-tile,
-.shop-pcard .card,
 .shop-pcard .gammy-panel,
 .sk-ai > div,
 .subject-card,
@@ -7198,14 +7195,18 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .town3d-tab {
   border-radius: var(--radius-btn) !important;
 }
-/* Legacy rounded treatments yield to explicit component corners. */
-:where([class*="card"]:not([class*="rounded-full"], [class*="avatar"], .dash *, .uh-dash *),
-  [class*="panel"]:not([class*="rounded-full"], .dash *, .uh-dash *),
-  [class*="rounded-["]:not([class*="rounded-[50"], [class*="rounded-[999"])) {
-  border-radius: var(--radius-card) !important;
-}
-:where([class*="tile"]:not([class*="rounded-full"], .uh-dash *)) {
-  border-radius: min(var(--radius-card), 22px) !important;
+/* Card defaults yield to component styles and sizing utilities. */
+@layer base {
+  :where(.card, .level-card, .pro-plan, .pro-pick) { max-inline-size: 100%; }
+  :where(.card:not(ul, ol, .overflow-x-auto)) { padding: var(--card-padding); }
+  :where(.card,
+    [class*="card"]:not([class*="rounded-full"], [class*="avatar"], .dash *, .uh-dash *),
+    [class*="panel"]:not([class*="rounded-full"], .dash *, .uh-dash *)) {
+    border-radius: var(--radius-card);
+  }
+  :where([class*="tile"]:not([class*="rounded-full"], .uh-dash *)) {
+    border-radius: min(var(--radius-card), 22px);
+  }
 }
 .px-skin .sets-tile, .px-skin .sets-sticky, .px-skin .lobby-panel { border-radius: var(--radius-card) !important; }
 .px-skin .lobby-cta, .px-skin .lobby-chip, .px-skin .sets-icon-btn, .px-skin .sets-num, .px-skin .sets-field { border-radius: var(--radius-btn) !important; }

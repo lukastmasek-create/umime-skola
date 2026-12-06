@@ -5,7 +5,7 @@ import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import { ANSWER_LETTERS } from "@/components/arena/GameAnswerList";
 import type { Locale } from "@/i18n/config";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import type { TestText } from "@/i18n/test";
 import { QUESTIONS_PER_TEST, rotationOrder, type SeenRounds } from "@/lib/game-rotation";
@@ -219,6 +219,7 @@ export function TestRunner({
         const ok = submitted && isCorrect(q, typed[q.id], choices[q.id]);
         const parts = gapParts(q.prompt);
         const typedQuestion = q.answers.length > 0;
+        const answerId = `course-test-answer-${q.id}`;
         return (
           <div
             key={q.id}
@@ -228,10 +229,10 @@ export function TestRunner({
             <p className="course-test-question-label">{t.question} {qi + 1}</p>
 
             {typedQuestion ? (
-              <p className="flex flex-wrap items-center gap-y-2 text-lg leading-10">
+              <p className="whitespace-pre-wrap text-lg">
                 {parts.map((part, i) => (
-                  <span key={i} className="inline-flex max-w-full flex-wrap items-center">
-                    <span className="whitespace-pre-wrap">{part}</span>
+                  <Fragment key={i}>
+                    {part}
                     {i < parts.length - 1 && (
                       <input
                         value={typed[q.id]?.[i] ?? ""}
@@ -242,39 +243,44 @@ export function TestRunner({
                         autoComplete="off"
                         spellCheck={false}
                         style={{ width: `${Math.max(3, (q.answers[i]?.length ?? 1) + 2)}ch` }}
-                        className={`course-test-gap mx-1 rounded-lg border-2 px-1 py-0.5 text-center font-bold ${
-                          submitted
-                            ? normalize(typed[q.id]?.[i] ?? "") === normalize(q.answers[i])
-                              ? "border-[var(--accent-green)]"
-                              : "border-[var(--danger)]"
-                            : "border-[var(--border-soft)]"
-                        }`}
+                        className="course-test-gap"
+                        data-result={submitted
+                          ? (normalize(typed[q.id]?.[i] ?? "") === normalize(q.answers[i]) ? "correct" : "wrong")
+                          : undefined}
                       />
                     )}
-                  </span>
+                  </Fragment>
                 ))}
               </p>
             ) : (
               <>
                 <p className="text-lg">{q.prompt}</p>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {q.options.map((option, oi) => (
-                    <button
-                      key={oi}
-                      type="button"
-                      disabled={submitted}
-                      aria-pressed={choices[q.id] === oi}
-                      onClick={() => setChoices((c) => ({ ...c, [q.id]: oi }))}
-                      className="course-test-option"
-                    >
-                      <span className="course-test-letter" aria-hidden="true">{ANSWER_LETTERS[oi]}</span>
-                      <span>{option}</span>
-                    </button>
-                  ))}
+                  {q.options.map((option, oi) => {
+                    const picked = choices[q.id] === oi;
+                    const result = !submitted ? undefined
+                      : oi === q.correctIndex ? "correct"
+                      : picked ? "wrong" : undefined;
+                    return (
+                      <button
+                        key={oi}
+                        type="button"
+                        disabled={submitted}
+                        aria-pressed={picked}
+                        aria-describedby={result === "correct" ? answerId : undefined}
+                        data-result={result}
+                        onClick={() => setChoices((c) => ({ ...c, [q.id]: oi }))}
+                        className="course-test-option"
+                      >
+                        <span className="course-test-letter" aria-hidden="true">{ANSWER_LETTERS[oi]}</span>
+                        <span className="min-w-0 flex-1 wrap-anywhere">{option}</span>
+                        {result && <span className="course-test-mark" aria-hidden="true">{result === "correct" ? "✓" : "×"}</span>}
+                      </button>
+                    );
+                  })}
                 </div>
               </>
             )}
-
 
             {submitted && (
               <div className="course-test-answer">
@@ -288,8 +294,8 @@ export function TestRunner({
                         : "—"}
                   </p>
                 )}
-                <p className="mb-1">
-                  <span className="font-semibold">{t.correctAnswer}:</span>{" "}
+                <p id={answerId} className="mb-1 font-semibold text-[var(--game-mint)]">
+                  {t.correctAnswer}:{" "}
                   {typedQuestion ? filledPrompt(q) : q.options[q.correctIndex]}
                 </p>
                 <p className="text-[var(--muted)]">
