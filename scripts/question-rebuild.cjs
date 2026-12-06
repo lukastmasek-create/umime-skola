@@ -184,6 +184,72 @@ function materialize(data){
   }catch(e){for(const [file,{original}] of edits)fs.writeFileSync(file,original);throw e}
   console.log("Verified identical source ID/order/count after materialization. Backup: "+backup);
 }
+function materializeStatic(data){
+  const changes=approvedChanges(data);
+  assertNoDuplicatePrompts(data,changes);
+  const pending=changes.filter(x=>x.item.hash!==sha(x.review.after)),groups=new Map();
+  for(const x of pending){
+    const source=x.item.source,file=path.resolve(ROOT,source);
+    if(!/^prisma\/content(?:-extra)?\/.+\.cjs$/u.test(source)||!file.startsWith(path.join(ROOT,"prisma")+path.sep))
+      throw Error("Unexpected content source "+source);
+    const group=groups.get(file)||[];group.push(x);groups.set(file,group);
+  }
+  if(!groups.size){console.log("No approved source changes pending.");return}
+  // A static snapshot preserves evaluated exports, not the original generator
+  // implementation. Reject values that JSON cannot faithfully represent.
+  function plain(value,seen=new Set()){
+    if(value===null||typeof value==="string"||typeof value==="boolean"||typeof value==="number"&&Number.isFinite(value)&&!Object.is(value,-0))return;
+    if(typeof value!=="object"||seen.has(value))throw Error("Non-JSON or cyclic export");
+    seen.add(value);
+    if(Array.isArray(value)){
+      if(Object.keys(value).length!==value.length||Reflect.ownKeys(value).length!==value.length+1)throw Error("Sparse or decorated array export");
+      for(const v of value)plain(v,seen);
+    }else{
+      if(Object.getPrototypeOf(value)!==Object.prototype||Reflect.ownKeys(value).length!==Object.keys(value).length)throw Error("Non-plain export");
+      for(const k of Object.keys(value)){
+        const d=Object.getOwnPropertyDescriptor(value,k);
+        if(!d||!("value" in d)||k==="__proto__")throw Error("Unsupported export property");
+        plain(d.value,seen);
+      }
+    }
+    seen.delete(value);
+  }
+  const edits=new Map();
+  for(const [file,group] of groups){
+    const original=fs.readFileSync(file,"utf8"),value=require(file);
+    plain(value);
+    const snapshot=JSON.parse(JSON.stringify(value));
+    for(const {item,review} of group){
+      const rows=item.source.startsWith("prisma/content-extra/")?snapshot.extra?.[item.slug]:snapshot.courses?.find(c=>c.slug===item.slug)?.qs;
+      if(!Array.isArray(rows)||sha(rows[item.localIndex])!==review.originalHash)throw Error("Static snapshot source conflict: "+item.id);
+      rows[item.localIndex]=review.after;
+    }
+    const revised="// Canonical evaluated question data; reviewed in-place without changing positional IDs.\nmodule.exports = "+JSON.stringify(snapshot,null,2)+";\n";
+    edits.set(file,{original,revised,expected:sha(snapshot)});
+  }
+  console.log(JSON.stringify({sourceFiles:edits.size,changedQuestions:pending.length,write:has("write"),mode:"static evaluated source"},null,2));
+  if(!has("write"))return;
+  const backup=input("backup");
+  if(backup.startsWith(path.join(ROOT,"prisma")+path.sep))throw Error("Backup must be outside prisma");
+  fs.mkdirSync(backup,{recursive:false,mode:0o700});
+  for(const [file,{original}] of edits){
+    const dst=path.join(backup,path.relative(ROOT,file));
+    fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,original,{flag:"wx",mode:0o600});
+  }
+  const expected=new Map(pending.map(x=>[x.item.id,sha(x.review.after)]));
+  try{
+    for(const [file,{revised}] of edits)fs.writeFileSync(file,revised);
+    const after=inventory();
+    if(after.records.length!==data.records.length)throw Error("Question count changed");
+    for(let i=0;i<after.records.length;i++){
+      const before=data.records[i],now=after.records[i];
+      if(now.id!==before.id||now.slug!==before.slug||now.hash!==(expected.get(before.id)||before.hash))throw Error("Unexpected source identity/content change "+before.id);
+    }
+    for(const [file,e] of edits)if(sha(require(file))!==e.expected)throw Error("Unrelated evaluated exports changed: "+file);
+  }catch(error){for(const [file,{original}] of edits)fs.writeFileSync(file,original);throw error}
+  console.log("Verified identical source IDs/order/count and evaluated exports; backup: "+backup);
+}
+
 const columns='"id","prompt","options","correctIndex","explanation","difficulty","answers","hint","order","courseId","levelId"';
 async function connect(){
   const url=process.env.DATABASE_URL;if(!url)throw Error("DATABASE_URL is required");
@@ -289,14 +355,15 @@ async function main(){
     if(command==="gate"&&(!report.complete||report.seedConflicts.length))process.exitCode=1;return;
   }
   if(command==="apply-source")return materialize(data);
+  if(command==="apply-source-static")return materializeStatic(data);
   if(command==="db-plan")return dbPlan(data);
   if(command==="apply-db")return dbApply(data,false);
   if(command==="rollback-db")return dbApply(data,true);
-  throw Error("Commands: inventory | next | accept | report | gate | apply-source | db-plan | apply-db | rollback-db");
+  throw Error("Commands: inventory | next | accept | report | gate | apply-source | apply-source-static | db-plan | apply-db | rollback-db");
 }
 let lock;
 try{
-  if(["accept","apply-source","apply-db","rollback-db"].includes(command)){
+  if(["accept","apply-source","apply-source-static","apply-db","rollback-db"].includes(command)){
     fs.mkdirSync(work,{recursive:true});
     lock=path.join(work,"writer.lock");
     const fd=fs.openSync(lock,"wx",0o600);fs.writeFileSync(fd,String(process.pid));fs.closeSync(fd);

@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "c95d7bbbf56211f0faaaa8570585dd1396cf9109",
+  "scope": "All 77 committed prisma/sql/courses-*.sql files. Counts are SQL snapshot rows, not live database or current generator evaluation.",
+  "scannedFiles": 77,
+  "courseCount": 810,
+  "questionCount": 194600,
+  "subjectCounts": {
+    "MATEMATIKA": 31400,
+    "CESTINA": 26160,
+    "ANGLICTINA": 25200,
+    "PRIRODOPIS": 20400,
+    "DEJEPIS": 19680,
+    "ZEMEPIS": 19200,
+    "LITERATURA": 12000,
+    "RUSTINA": 11760,
+    "NEMCINA": 11520,
+    "CHEMIE": 2880,
+    "FYZIKA": 2880,
+    "OBCANKA": 2880,
+    "HUDEBKA": 2880,
+    "FRANCOUZSTINA": 2880,
+    "SPANELSTINA": 2880
+  },
+  "promptFamilyCounts": {
+    "artificialVerification": 61616,
+    "genericTemplateReview": 27152
+  },
+  "method": "Parsed course-to-subject mappings and q_ row prefixes from every committed course SQL file. Per-file parsed count matched independent row prefix count; zero parse mismatches. Generic template hits require semantic review; not every hit is inherently incorrect.",
+  "reviewedCount": 0,
+  "productionUpdates": 0
+}

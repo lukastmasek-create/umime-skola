@@ -1768,6 +1768,5121 @@
       "author": "initial editorial reconstruction",
       "status": "draft",
       "sourceBlob": "4b510605d00d469de16362b700e046f3225d7da6"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 12,
+      "before": [
+        3,
+        "Co si představit pod pojmem autor?",
+        "napsal knihu",
+        [
+          "půjčuje knihy",
+          "nakreslil obrázky v knize",
+          "čte knihy"
+        ],
+        "autor: napsal knihu."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Klára přinesla do školy knihu o ptácích a ukázala Filipovi obrázek ledňáčka. Filip si po vyučování půjčil v knihovně stejnou knihu, aby zjistil, čím se pták živí.“ Proč Filip knihu vyhledal?",
+        "Chtěl zjistit, co ledňáček jí.",
+        [
+          "Chtěl si prohlédnout všechny obálky.",
+          "Chtěl knihu Kláře vrátit.",
+          "Potřeboval se naučit název knihovny."
+        ],
+        "Účel vyjadřuje část věty začínající slovem „aby“."
+      ],
+      "objective": "Účel jednání",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 13,
+      "before": [
+        4,
+        "Co znamená pojem čtenář?",
+        "čte knihy",
+        [
+          "druh literárního díla",
+          "vydává knihy",
+          "oddíl knihy"
+        ],
+        "čtenář: čte knihy."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Klára přinesla do školy knihu o ptácích a ukázala Filipovi obrázek ledňáčka. Filip si po vyučování půjčil v knihovně stejnou knihu, aby zjistil, čím se pták živí.“ Co nejlépe dokládá Filipův zájem o ledňáčka?",
+        "Půjčil si knihu, aby si vyhledal další informace.",
+        [
+          "Bylo po vyučování.",
+          "Klára přinesla knihu do školy.",
+          "Kniha obsahovala obrázek."
+        ],
+        "Filipovo samostatné vyhledání informací je projevem zájmu."
+      ],
+      "objective": "Textový důkaz",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 14,
+      "before": [
+        5,
+        "Co označuje výraz literární žánr?",
+        "druh literárního díla",
+        [
+          "vnější strana knihy",
+          "napsal knihu",
+          "čte knihy"
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Klára přinesla do školy knihu o ptácích a ukázala Filipovi obrázek ledňáčka. Filip si po vyučování půjčil v knihovně stejnou knihu, aby zjistil, čím se pták živí.“ Které shrnutí zachovává příčinu i následek?",
+        "Obrázek ptáka Filipa zaujal, proto si o něm chtěl zjistit více.",
+        [
+          "Filip už vše věděl a poučil Kláru.",
+          "Klára pozorovala živého ledňáčka u řeky.",
+          "Filip si knihu půjčil, než obrázek uviděl."
+        ],
+        "Správné shrnutí zachycuje podnět i následnou činnost bez nových domněnek."
+      ],
+      "objective": "Shrnutí příčiny a následku",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 15,
+      "before": [
+        1,
+        "Co znamená pojem knihovna?",
+        "půjčuje knihy",
+        [
+          "druh literárního díla",
+          "čte knihy",
+          "napsal knihu"
+        ],
+        "knihovna: půjčuje knihy."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Matěj chtěl dojít na rozhlednu po žluté značce. U rozcestí zjistil, že cesta je po dešti uzavřená. Z mapy našel bezpečnou zelenou trasu. Dorazil později, než plánoval.“ Jakou značku chtěl Matěj původně sledovat?",
+        "Žlutou",
+        [
+          "Zelenou",
+          "Modrou",
+          "Červenou"
+        ],
+        "Úvodní věta jmenuje žlutou značku."
+      ],
+      "objective": "Přímá informace",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 16,
+      "before": [
+        2,
+        "Jak bys popsal kapitola?",
+        "oddíl knihy",
+        [
+          "vydává knihy",
+          "kniha v elektronické podobě",
+          "napsal knihu"
+        ],
+        "kapitola: oddíl knihy."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Matěj chtěl dojít na rozhlednu po žluté značce. U rozcestí zjistil, že cesta je po dešti uzavřená. Z mapy našel bezpečnou zelenou trasu. Dorazil později, než plánoval.“ Co použil k nalezení náhradní trasy?",
+        "Mapu",
+        [
+          "Dalekohled",
+          "Hodinky",
+          "Fotoaparát"
+        ],
+        "Text přímo uvádí, že zelenou trasu našel z mapy."
+      ],
+      "objective": "Identifikace prostředku",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 17,
+      "before": [
+        3,
+        "Patří pojem „nakladatelství“ k popisu „oddíl knihy“?",
+        "Ne, patří k popisu „vydává knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „vnější strana knihy“.",
+          "Ne, patří k popisu „čte knihy“."
+        ],
+        "nakladatelství: vydává knihy."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Matěj chtěl dojít na rozhlednu po žluté značce. U rozcestí zjistil, že cesta je po dešti uzavřená. Z mapy našel bezpečnou zelenou trasu. Dorazil později, než plánoval.“ Proč Matěj změnil trasu?",
+        "Původní cesta byla uzavřená.",
+        [
+          "Rozhledna byla přemístěna.",
+          "Zapomněl cíl výletu.",
+          "Zelená trasa byla zakázaná."
+        ],
+        "Uzavření cesty je důvodem jeho rozhodnutí."
+      ],
+      "objective": "Příčina jednání",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 18,
+      "before": [
+        4,
+        "Které tvrzení platí pro obálka?",
+        "vnější strana knihy",
+        [
+          "vydává knihy",
+          "druh literárního díla",
+          "napsal knihu"
+        ],
+        "obálka: vnější strana knihy."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Matěj chtěl dojít na rozhlednu po žluté značce. U rozcestí zjistil, že cesta je po dešti uzavřená. Z mapy našel bezpečnou zelenou trasu. Dorazil později, než plánoval.“ Co lze odvodit z Matějova rozhodnutí?",
+        "Dal přednost bezpečné cestě před původním časovým plánem.",
+        [
+          "Úmyslně vstoupil na uzavřenou cestu.",
+          "Přestal se zajímat o rozhlednu.",
+          "Věděl, že zelená cesta je kratší."
+        ],
+        "Vybral bezpečnou cestu i za cenu zpoždění."
+      ],
+      "objective": "Odvození postoje",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 19,
+      "before": [
+        5,
+        "Patří pojem „čtenář“ k popisu „půjčuje knihy“?",
+        "Ne, patří k popisu „čte knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „kniha v elektronické podobě“.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“."
+        ],
+        "čtenář: čte knihy."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Matěj chtěl dojít na rozhlednu po žluté značce. U rozcestí zjistil, že cesta je po dešti uzavřená. Z mapy našel bezpečnou zelenou trasu. Dorazil později, než plánoval.“ Který nadpis nejlépe vystihuje příběh?",
+        "Bezpečná cesta místo původního plánu",
+        [
+          "Jak postavit rozhlednu",
+          "Mapa, která se ztratila",
+          "Výlet, na který se Matěj nevydal"
+        ],
+        "Nadpis vystihuje změnu plánu i její důvod."
+      ],
+      "objective": "Tematický nadpis",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 20,
+      "before": [
+        1,
+        "Které slovo označuje: druh literárního díla?",
+        "literární žánr",
+        [
+          "autor",
+          "nakladatelství",
+          "e-kniha"
+        ],
+        "Odpověď: literární žánr."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Nela zasadila dvě semínka fazole do stejných květináčů. Jeden postavila na světlý parapet, druhý nechala ve skříni. Obě zalévala stejně. Po týdnu si zapsala rozdíly v růstu.“ Jakou rostlinu Nela pěstovala?",
+        "Fazoli",
+        [
+          "Rajče",
+          "Jabloň",
+          "Tulipán"
+        ],
+        "První věta jmenuje fazoli."
+      ],
+      "objective": "Přímá informace",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 21,
+      "before": [
+        2,
+        "Který výraz odpovídá popisu „nakreslil obrázky v knize“?",
+        "ilustrátor",
+        [
+          "obálka",
+          "kniha",
+          "nakladatelství"
+        ],
+        "Odpověď: ilustrátor."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Nela zasadila dvě semínka fazole do stejných květináčů. Jeden postavila na světlý parapet, druhý nechala ve skříni. Obě zalévala stejně. Po týdnu si zapsala rozdíly v růstu.“ Co dělala u obou květináčů stejně?",
+        "Zalévala je.",
+        [
+          "Nechala je na parapetu.",
+          "Schovala je ve skříni.",
+          "Přesazovala je denně."
+        ],
+        "Třetí věta popisuje stejné zalévání."
+      ],
+      "objective": "Porovnání údajů",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 22,
+      "before": [
+        3,
+        "Vyber správný popis pojmu nakladatelství.",
+        "vydává knihy",
+        [
+          "čte knihy",
+          "vnější strana knihy",
+          "kniha v elektronické podobě"
+        ],
+        "nakladatelství: vydává knihy."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Nela zasadila dvě semínka fazole do stejných květináčů. Jeden postavila na světlý parapet, druhý nechala ve skříni. Obě zalévala stejně. Po týdnu si zapsala rozdíly v růstu.“ Co se mezi květináči lišilo?",
+        "Umístění a množství dostupného světla.",
+        [
+          "Druh semínka.",
+          "Velikost květináčů.",
+          "Délka pozorování."
+        ],
+        "Parapet a skříň představují rozdílné světelné podmínky."
+      ],
+      "objective": "Rozlišení proměnné",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 23,
+      "before": [
+        4,
+        "Jak bys popsal kniha?",
+        "svazek listů s textem",
+        [
+          "druh literárního díla",
+          "kniha v elektronické podobě",
+          "půjčuje knihy"
+        ],
+        "kniha: svazek listů s textem."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Nela zasadila dvě semínka fazole do stejných květináčů. Jeden postavila na světlý parapet, druhý nechala ve skříni. Obě zalévala stejně. Po týdnu si zapsala rozdíly v růstu.“ Který další údaj je potřebný k porovnání růstu rostlin?",
+        "Konkrétní záznamy o růstu po týdnu.",
+        [
+          "Barva Nelina penálu.",
+          "Počet knih ve třídě.",
+          "Jméno spolužáka."
+        ],
+        "Ukázka konkrétní výsledky nesděluje."
+      ],
+      "objective": "Chybějící důkaz",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 24,
+      "before": [
+        5,
+        "Který pojem popisuje: oddíl knihy?",
+        "kapitola",
+        [
+          "čtenář",
+          "knihovna",
+          "autor"
+        ],
+        "Odpověď: kapitola."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Nela zasadila dvě semínka fazole do stejných květináčů. Jeden postavila na světlý parapet, druhý nechala ve skříni. Obě zalévala stejně. Po týdnu si zapsala rozdíly v růstu.“ Které tvrzení překračuje informace v ukázce?",
+        "Fazole ve skříni vyrostla přesně o tři centimetry méně.",
+        [
+          "Nela použila dva květináče.",
+          "Obě rostliny stejně zalévala.",
+          "Růst pozorovala týden."
+        ],
+        "Přesný rozdíl v centimetrech v textu není uveden."
+      ],
+      "objective": "Rozlišení doložených tvrzení",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 25,
+      "before": [
+        1,
+        "Jak se nazývá: oddíl knihy?",
+        "kapitola",
+        [
+          "knihovna",
+          "kniha",
+          "autor"
+        ],
+        "Odpověď: kapitola."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Ve školním časopise se objevil článek o výměně knih. Čtenáři mohou přinést přečtenou knihu a vybrat jinou. Akce proběhne ve čtvrtek v knihovně od třinácti hodin.“ Který den se výměna koná?",
+        "Ve čtvrtek",
+        [
+          "V pondělí",
+          "Ve středu",
+          "V pátek"
+        ],
+        "Závěrečná věta určuje čtvrtek."
+      ],
+      "objective": "Vyhledání termínu",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 26,
+      "before": [
+        2,
+        "K čemu se vztahuje pojem kniha?",
+        "svazek listů s textem",
+        [
+          "vydává knihy",
+          "vnější strana knihy",
+          "druh literárního díla"
+        ],
+        "kniha: svazek listů s textem."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Ve školním časopise se objevil článek o výměně knih. Čtenáři mohou přinést přečtenou knihu a vybrat jinou. Akce proběhne ve čtvrtek v knihovně od třinácti hodin.“ Kde se akce uskuteční?",
+        "V knihovně",
+        [
+          "V tělocvičně",
+          "V jídelně",
+          "Na hřišti"
+        ],
+        "Text uvádí knihovnu jako místo akce."
+      ],
+      "objective": "Vyhledání místa",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 27,
+      "before": [
+        3,
+        "Patří pojem „autor“ k popisu „druh literárního díla“?",
+        "Ne, patří k popisu „napsal knihu“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „čte knihy“.",
+          "Ne, patří k popisu „půjčuje knihy“."
+        ],
+        "autor: napsal knihu."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Ve školním časopise se objevil článek o výměně knih. Čtenáři mohou přinést přečtenou knihu a vybrat jinou. Akce proběhne ve čtvrtek v knihovně od třinácti hodin.“ Jak se čtenář může do výměny zapojit?",
+        "Přinést přečtenou knihu a vybrat jinou.",
+        [
+          "Koupit předem novou knihu.",
+          "Napsat vlastní knihu.",
+          "Půjčit všechny své knihy škole."
+        ],
+        "Text popisuje pravidlo výměny jedné knihy za jinou."
+      ],
+      "objective": "Porozumění podmínce",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 28,
+      "before": [
+        4,
+        "Patří pojem „obálka“ k popisu „půjčuje knihy“?",
+        "Ne, patří k popisu „vnější strana knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „vydává knihy“.",
+          "Ne, patří k popisu „čte knihy“."
+        ],
+        "obálka: vnější strana knihy."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Ve školním časopise se objevil článek o výměně knih. Čtenáři mohou přinést přečtenou knihu a vybrat jinou. Akce proběhne ve čtvrtek v knihovně od třinácti hodin.“ Jaký je hlavní účel článku?",
+        "Informovat o akci a způsobu zapojení.",
+        [
+          "Vyprávět smyšlený příběh.",
+          "Vysvětlit tisk knih.",
+          "Popsat vzhled knihovny."
+        ],
+        "Článek uvádí co, kdy, kde a jak se koná."
+      ],
+      "objective": "Komunikační účel",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 29,
+      "before": [
+        5,
+        "Patří pojem „knihovna“ k popisu „vydává knihy“?",
+        "Ne, patří k popisu „půjčuje knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „napsal knihu“.",
+          "Ne, patří k popisu „oddíl knihy“."
+        ],
+        "knihovna: půjčuje knihy."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Ve školním časopise se objevil článek o výměně knih. Čtenáři mohou přinést přečtenou knihu a vybrat jinou. Akce proběhne ve čtvrtek v knihovně od třinácti hodin.“ Co by bylo potřeba doplnit pro čtenáře s poškozenou knihou?",
+        "Pravidla o stavu přinesených knih.",
+        [
+          "Obrázek hodin bez popisku.",
+          "Seznam barev obálek.",
+          "Jméno autora románu."
+        ],
+        "Podmínka o stavu knih v článku chybí."
+      ],
+      "objective": "Potřebná informace",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 30,
+      "before": [
+        1,
+        "K čemu se vztahuje pojem knihovna?",
+        "půjčuje knihy",
+        [
+          "čte knihy",
+          "druh literárního díla",
+          "kniha v elektronické podobě"
+        ],
+        "knihovna: půjčuje knihy."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Babička vyprávěla Elišce, že dříve psala kamarádce dlouhé dopisy a několik dní čekala na odpověď. Eliška obvykle posílá krátké zprávy telefonem. Obě se shodly, že důležité je věnovat druhému pozornost.“ Komu babička psala dopisy?",
+        "Kamarádce",
+        [
+          "Učitelce",
+          "Lékařce",
+          "Prodavačce"
+        ],
+        "První věta jmenuje kamarádku."
+      ],
+      "objective": "Přímá informace",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 31,
+      "before": [
+        2,
+        "Jaký pojem se skrývá za popisem „druh literárního díla“?",
+        "literární žánr",
+        [
+          "knihovna",
+          "kniha",
+          "obálka"
+        ],
+        "Odpověď: literární žánr."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Babička vyprávěla Elišce, že dříve psala kamarádce dlouhé dopisy a několik dní čekala na odpověď. Eliška obvykle posílá krátké zprávy telefonem. Obě se shodly, že důležité je věnovat druhému pozornost.“ Jak Eliška obvykle komunikuje?",
+        "Krátkými zprávami telefonem.",
+        [
+          "Dlouhými dopisy.",
+          "Zprávami na školní nástěnce.",
+          "Pohlednicemi bez textu."
+        ],
+        "Druhá věta popisuje její způsob komunikace."
+      ],
+      "objective": "Porovnání",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 32,
+      "before": [
+        3,
+        "Který pojem popisuje: vnější strana knihy?",
+        "obálka",
+        [
+          "kniha",
+          "ilustrátor",
+          "nakladatelství"
+        ],
+        "Odpověď: obálka."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Babička vyprávěla Elišce, že dříve psala kamarádce dlouhé dopisy a několik dní čekala na odpověď. Eliška obvykle posílá krátké zprávy telefonem. Obě se shodly, že důležité je věnovat druhému pozornost.“ V čem se zkušenosti liší?",
+        "Ve způsobu a rychlosti předávání zpráv.",
+        [
+          "V tom, zda znají písmo.",
+          "V tom, zda mají kamarády.",
+          "V tom, zda umějí vyprávět."
+        ],
+        "Dopisy vyžadovaly čekání, telefon umožňuje jiný způsob předávání zpráv."
+      ],
+      "objective": "Porovnání zkušeností",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 33,
+      "before": [
+        4,
+        "Patří pojem „čtenář“ k popisu „vydává knihy“?",
+        "Ne, patří k popisu „čte knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „vnější strana knihy“.",
+          "Ne, patří k popisu „druh literárního díla“."
+        ],
+        "čtenář: čte knihy."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Babička vyprávěla Elišce, že dříve psala kamarádce dlouhé dopisy a několik dní čekala na odpověď. Eliška obvykle posílá krátké zprávy telefonem. Obě se shodly, že důležité je věnovat druhému pozornost.“ Na čem se postavy shodly?",
+        "Na významu pozornosti věnované druhému.",
+        [
+          "Na tom, že telefon je vždy lepší.",
+          "Na zákazu dopisů.",
+          "Na zbytečnosti zpráv."
+        ],
+        "Závěrečná věta přímo sděluje jejich společný názor."
+      ],
+      "objective": "Společná myšlenka",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 34,
+      "before": [
+        5,
+        "Vyber správný popis pojmu kapitola.",
+        "oddíl knihy",
+        [
+          "vydává knihy",
+          "půjčuje knihy",
+          "druh literárního díla"
+        ],
+        "kapitola: oddíl knihy."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Babička vyprávěla Elišce, že dříve psala kamarádce dlouhé dopisy a několik dní čekala na odpověď. Eliška obvykle posílá krátké zprávy telefonem. Obě se shodly, že důležité je věnovat druhému pozornost.“ Které shrnutí nejlépe vystihuje smysl textu?",
+        "Způsoby komunikace se mění, ale zájem o druhého zůstává důležitý.",
+        [
+          "Dopisy jsou jediný způsob přátelství.",
+          "Babička s lidmi přestala komunikovat.",
+          "Eliška nesouhlasila se vším."
+        ],
+        "Shrnutí propojuje kontrast zkušeností se společným závěrem."
+      ],
+      "objective": "Syntéza tématu",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 35,
+      "before": [
+        1,
+        "Jaký pojem se skrývá za popisem „čte knihy“?",
+        "čtenář",
+        [
+          "obálka",
+          "nakladatelství",
+          "literární žánr"
+        ],
+        "Odpověď: čtenář."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Na zahradě stála stará hrušeň. Někteří sousedé ji chtěli pokácet, aby vysadili nové stromky. Alena upozornila, že v jejích větvích hnízdí ptáci. Nakonec se dohodli, že nové stromky vysadí vedle ní.“ Jaký strom stál na zahradě?",
+        "Hrušeň",
+        [
+          "Jabloň",
+          "Dub",
+          "Smrk"
+        ],
+        "První věta jmenuje hrušeň."
+      ],
+      "objective": "Přímý údaj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 36,
+      "before": [
+        2,
+        "Vyber správný popis pojmu literární žánr.",
+        "druh literárního díla",
+        [
+          "čte knihy",
+          "oddíl knihy",
+          "nakreslil obrázky v knize"
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Na zahradě stála stará hrušeň. Někteří sousedé ji chtěli pokácet, aby vysadili nové stromky. Alena upozornila, že v jejích větvích hnízdí ptáci. Nakonec se dohodli, že nové stromky vysadí vedle ní.“ Co navrhovali někteří sousedé?",
+        "Pokácet hrušeň.",
+        [
+          "Přemístit hrušeň do školy.",
+          "Ozdobit strom svíčkami.",
+          "Zasadit strom do květináče."
+        ],
+        "Druhá věta popisuje původní návrh."
+      ],
+      "objective": "Rozpoznání návrhu",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 37,
+      "before": [
+        3,
+        "Které tvrzení platí pro ilustrátor?",
+        "nakreslil obrázky v knize",
+        [
+          "vnější strana knihy",
+          "vydává knihy",
+          "kniha v elektronické podobě"
+        ],
+        "ilustrátor: nakreslil obrázky v knize."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Na zahradě stála stará hrušeň. Někteří sousedé ji chtěli pokácet, aby vysadili nové stromky. Alena upozornila, že v jejích větvích hnízdí ptáci. Nakonec se dohodli, že nové stromky vysadí vedle ní.“ Proč Alena upozornila na ptáky?",
+        "Chtěla zohlednit hnízdění ve stromě.",
+        [
+          "Chtěla ptáky odnést domů.",
+          "Chtěla zakázat výsadbu všech stromů.",
+          "Chtěla prodávat hrušky."
+        ],
+        "Hnízda představují důvod k zachování stromu."
+      ],
+      "objective": "Motivace postavy",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 38,
+      "before": [
+        4,
+        "Patří pojem „e-kniha“ k popisu „druh literárního díla“?",
+        "Ne, patří k popisu „kniha v elektronické podobě“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „oddíl knihy“.",
+          "Ne, patří k popisu „svazek listů s textem“."
+        ],
+        "e-kniha: kniha v elektronické podobě."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Na zahradě stála stará hrušeň. Někteří sousedé ji chtěli pokácet, aby vysadili nové stromky. Alena upozornila, že v jejích větvích hnízdí ptáci. Nakonec se dohodli, že nové stromky vysadí vedle ní.“ Jak sousedé vyřešili rozpor?",
+        "Zachovali hrušeň a vysadili nové stromky vedle ní.",
+        [
+          "Všechny stromy pokáceli.",
+          "Přestali se scházet.",
+          "Přestěhovali hnízda do knihovny."
+        ],
+        "Závěr umožňuje výsadbu i zachování stromu."
+      ],
+      "objective": "Kompromis",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 39,
+      "before": [
+        5,
+        "Který pojem odpovídá popisu „oddíl knihy“?",
+        "kapitola",
+        [
+          "ilustrátor",
+          "e-kniha",
+          "čtenář"
+        ],
+        "Odpověď: kapitola."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Na zahradě stála stará hrušeň. Někteří sousedé ji chtěli pokácet, aby vysadili nové stromky. Alena upozornila, že v jejích větvích hnízdí ptáci. Nakonec se dohodli, že nové stromky vysadí vedle ní.“ Která hlavní myšlenka je nejlépe doložena?",
+        "Při změnách okolí lze hledat řešení, které respektuje přírodu.",
+        [
+          "Staré stromy nikdy nepotřebují péči.",
+          "Všechny zahrady musí vypadat stejně.",
+          "Rozhodovat má vždy jediný člověk."
+        ],
+        "Sousedé našli společné řešení po zvážení přírodních potřeb."
+      ],
+      "objective": "Hlavní myšlenka",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 40,
+      "before": [
+        1,
+        "Jak bys popsal literární žánr?",
+        "druh literárního díla",
+        [
+          "půjčuje knihy",
+          "oddíl knihy",
+          "vnější strana knihy"
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Ondra vrátil do knihovny vypůjčený atlas. Knihovnice si všimla uvolněné stránky a atlas odložila k opravě. Ondra si mezitím vybral jinou knihu o horách.“ Kterou knihu Ondra vrátil?",
+        "Atlas",
+        [
+          "Slovník",
+          "Receptář",
+          "Komiks"
+        ],
+        "Úvodní věta označuje vrácenou knihu jako atlas."
+      ],
+      "objective": "Přímá informace",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 41,
+      "before": [
+        2,
+        "Patří pojem „obálka“ k popisu „druh literárního díla“?",
+        "Ne, patří k popisu „vnější strana knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“.",
+          "Ne, patří k popisu „oddíl knihy“."
+        ],
+        "obálka: vnější strana knihy."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Ondra vrátil do knihovny vypůjčený atlas. Knihovnice si všimla uvolněné stránky a atlas odložila k opravě. Ondra si mezitím vybral jinou knihu o horách.“ Co knihovnice zjistila?",
+        "Atlas měl uvolněnou stránku.",
+        [
+          "Atlas byl úplně nový.",
+          "Ondra ho zapomněl doma.",
+          "Kniha byla o vaření."
+        ],
+        "Druhá věta popisuje stav stránky."
+      ],
+      "objective": "Detail textu",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 42,
+      "before": [
+        3,
+        "K čemu se vztahuje pojem kapitola?",
+        "oddíl knihy",
+        [
+          "svazek listů s textem",
+          "nakreslil obrázky v knize",
+          "kniha v elektronické podobě"
+        ],
+        "kapitola: oddíl knihy."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Ondra vrátil do knihovny vypůjčený atlas. Knihovnice si všimla uvolněné stránky a atlas odložila k opravě. Ondra si mezitím vybral jinou knihu o horách.“ Proč knihovnice atlas odložila?",
+        "Aby mohl být opraven.",
+        [
+          "Aby si ho Ondra koupil.",
+          "Aby zabránila čtení všech atlasů.",
+          "Aby zjistila počet hor."
+        ],
+        "Text uvádí odložení k opravě."
+      ],
+      "objective": "Účel",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 43,
+      "before": [
+        4,
+        "Patří pojem „e-kniha“ k popisu „nakreslil obrázky v knize“?",
+        "Ne, patří k popisu „kniha v elektronické podobě“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „čte knihy“.",
+          "Ne, patří k popisu „napsal knihu“."
+        ],
+        "e-kniha: kniha v elektronické podobě."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Ondra vrátil do knihovny vypůjčený atlas. Knihovnice si všimla uvolněné stránky a atlas odložila k opravě. Ondra si mezitím vybral jinou knihu o horách.“ Kterou informaci text neposkytuje?",
+        "Kdo stránku poškodil.",
+        [
+          "Kdo atlas vrátil.",
+          "Co knihovnice zjistila.",
+          "Jaké téma měla další kniha."
+        ],
+        "Text popisuje poškození, ale neurčuje jeho původce."
+      ],
+      "objective": "Neznámá příčina",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 44,
+      "before": [
+        5,
+        "Patří pojem „knihovna“ k popisu „vnější strana knihy“?",
+        "Ne, patří k popisu „půjčuje knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“.",
+          "Ne, patří k popisu „svazek listů s textem“."
+        ],
+        "knihovna: půjčuje knihy."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Ondra vrátil do knihovny vypůjčený atlas. Knihovnice si všimla uvolněné stránky a atlas odložila k opravě. Ondra si mezitím vybral jinou knihu o horách.“ Proč nelze tvrdit, že Ondra atlas úmyslně poškodil?",
+        "Text neobsahuje důkaz o původci ani úmyslu.",
+        [
+          "Knihovnice žádné poškození nenašla.",
+          "Ondra v knihovně nebyl.",
+          "Atlas nebyl skutečnou knihou."
+        ],
+        "Nalezení poškození samo o sobě neprokazuje vinu ani úmysl."
+      ],
+      "objective": "Posouzení závěru",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 45,
+      "before": [
+        1,
+        "Patří pojem „autor“ k popisu „oddíl knihy“?",
+        "Ne, patří k popisu „napsal knihu“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“.",
+          "Ne, patří k popisu „svazek listů s textem“."
+        ],
+        "autor: napsal knihu."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Při přípravě výstavy našel David starou fotografii náměstí. Místo dnešního obchodu byl na snímku dřevěný stánek. Na zadní straně stálo 1958. David požádal dědečka, aby mu pomohl zjistit více.“ Co David našel?",
+        "Fotografii náměstí",
+        [
+          "Mapu lesa",
+          "Plán školy",
+          "Dopis"
+        ],
+        "První věta popisuje fotografii."
+      ],
+      "objective": "Přímá informace",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 46,
+      "before": [
+        2,
+        "Patří pojem „kapitola“ k popisu „svazek listů s textem“?",
+        "Ne, patří k popisu „oddíl knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „čte knihy“.",
+          "Ne, patří k popisu „půjčuje knihy“."
+        ],
+        "kapitola: oddíl knihy."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Při přípravě výstavy našel David starou fotografii náměstí. Místo dnešního obchodu byl na snímku dřevěný stánek. Na zadní straně stálo 1958. David požádal dědečka, aby mu pomohl zjistit více.“ Jaký rok byl napsán na fotografii?",
+        "1958",
+        [
+          "1859",
+          "1985",
+          "2008"
+        ],
+        "Třetí věta uvádí nápis 1958."
+      ],
+      "objective": "Číselný údaj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 47,
+      "before": [
+        3,
+        "Který výraz odpovídá popisu „vnější strana knihy“?",
+        "obálka",
+        [
+          "autor",
+          "kapitola",
+          "čtenář"
+        ],
+        "Odpověď: obálka."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Při přípravě výstavy našel David starou fotografii náměstí. Místo dnešního obchodu byl na snímku dřevěný stánek. Na zadní straně stálo 1958. David požádal dědečka, aby mu pomohl zjistit více.“ Proč lze snímek využít na výstavě o minulosti města?",
+        "Zachycuje dřívější podobu náměstí.",
+        [
+          "Ukazuje podobu náměstí za sto let.",
+          "Obsahuje aktuální ceník.",
+          "Dokazuje, že obchod nikdy neexistoval."
+        ],
+        "Starý snímek umožňuje porovnat dřívější a současnou podobu místa."
+      ],
+      "objective": "Historický doklad",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 48,
+      "before": [
+        4,
+        "Které slovo označuje: čte knihy?",
+        "čtenář",
+        [
+          "obálka",
+          "literární žánr",
+          "e-kniha"
+        ],
+        "Odpověď: čtenář."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Při přípravě výstavy našel David starou fotografii náměstí. Místo dnešního obchodu byl na snímku dřevěný stánek. Na zadní straně stálo 1958. David požádal dědečka, aby mu pomohl zjistit více.“ Jaký další zdroj se David rozhodl využít?",
+        "Dědečkovy znalosti a vzpomínky.",
+        [
+          "Předpověď počasí.",
+          "Náhodný jízdní řád.",
+          "Výsledek utkání."
+        ],
+        "Závěr popisuje žádost o pomoc dědečka."
+      ],
+      "objective": "Další zdroj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 49,
+      "before": [
+        5,
+        "Jaký pojem se skrývá za popisem „kniha v elektronické podobě“?",
+        "e-kniha",
+        [
+          "kniha",
+          "ilustrátor",
+          "autor"
+        ],
+        "Odpověď: e-kniha."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Při přípravě výstavy našel David starou fotografii náměstí. Místo dnešního obchodu byl na snímku dřevěný stánek. Na zadní straně stálo 1958. David požádal dědečka, aby mu pomohl zjistit více.“ Které tvrzení je doložené přímo textem?",
+        "Na zadní straně snímku je napsáno 1958.",
+        [
+          "Stánek byl zbourán roku 1960.",
+          "Dědeček fotografii pořídil.",
+          "Dnešní obchod vznikl před pořízením snímku."
+        ],
+        "Nápis je v textu uveden, ostatní údaje nikoli."
+      ],
+      "objective": "Důkaz proti domněnce",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 50,
+      "before": [
+        1,
+        "Patří pojem „nakladatelství“ k popisu „čte knihy“?",
+        "Ne, patří k popisu „vydává knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „kniha v elektronické podobě“.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“."
+        ],
+        "nakladatelství: vydává knihy."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Při školním turnaji vedli Modří o dvě branky. Potom se jeden hráč zranil a tým pokračoval v menším počtu. Soupeři nakonec vyrovnali. Trenér ocenil, že se hráči navzájem podporovali.“ O kolik branek Modří původně vedli?",
+        "O dvě",
+        [
+          "O jednu",
+          "O tři",
+          "O čtyři"
+        ],
+        "První věta uvádí náskok dvou branek."
+      ],
+      "objective": "Přímý údaj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 51,
+      "before": [
+        2,
+        "Co si představit pod pojmem obálka?",
+        "vnější strana knihy",
+        [
+          "oddíl knihy",
+          "svazek listů s textem",
+          "napsal knihu"
+        ],
+        "obálka: vnější strana knihy."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Při školním turnaji vedli Modří o dvě branky. Potom se jeden hráč zranil a tým pokračoval v menším počtu. Soupeři nakonec vyrovnali. Trenér ocenil, že se hráči navzájem podporovali.“ Jak skončil popsaný vývoj skóre?",
+        "Soupeři vyrovnali.",
+        [
+          "Modří přidali pět branek.",
+          "Turnaj skončil před začátkem.",
+          "Soupeři nehráli."
+        ],
+        "Třetí věta uvádí vyrovnání."
+      ],
+      "objective": "Výsledek",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 52,
+      "before": [
+        3,
+        "Jak bys popsal obálka?",
+        "vnější strana knihy",
+        [
+          "napsal knihu",
+          "oddíl knihy",
+          "druh literárního díla"
+        ],
+        "obálka: vnější strana knihy."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Při školním turnaji vedli Modří o dvě branky. Potom se jeden hráč zranil a tým pokračoval v menším počtu. Soupeři nakonec vyrovnali. Trenér ocenil, že se hráči navzájem podporovali.“ Proč tým pokračoval v menším počtu?",
+        "Jeden hráč se zranil.",
+        [
+          "Trenér vyloučil všechny hráče.",
+          "Soupeři přestali hrát.",
+          "Turnaj byl bez pravidel."
+        ],
+        "Druhá věta spojuje zranění se změnou počtu hráčů."
+      ],
+      "objective": "Příčina",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 53,
+      "before": [
+        4,
+        "Který výraz odpovídá popisu „oddíl knihy“?",
+        "kapitola",
+        [
+          "ilustrátor",
+          "knihovna",
+          "kniha"
+        ],
+        "Odpověď: kapitola."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Při školním turnaji vedli Modří o dvě branky. Potom se jeden hráč zranil a tým pokračoval v menším počtu. Soupeři nakonec vyrovnali. Trenér ocenil, že se hráči navzájem podporovali.“ Co trenér ocenil i při změně skóre?",
+        "Vzájemnou podporu hráčů.",
+        [
+          "Vyšší počet branek Modrých.",
+          "Zrušení turnaje.",
+          "Ukončení spolupráce."
+        ],
+        "Závěr ukazuje, že ocenil spolupráci."
+      ],
+      "objective": "Hodnota v jednání",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 54,
+      "before": [
+        5,
+        "Které slovo označuje: půjčuje knihy?",
+        "knihovna",
+        [
+          "e-kniha",
+          "nakladatelství",
+          "čtenář"
+        ],
+        "Odpověď: knihovna."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Při školním turnaji vedli Modří o dvě branky. Potom se jeden hráč zranil a tým pokračoval v menším počtu. Soupeři nakonec vyrovnali. Trenér ocenil, že se hráči navzájem podporovali.“ Který závěr je nejlépe podložený?",
+        "Spolupráce může být důležitá i bez vítězství.",
+        [
+          "Trenér hodnotil pouze skóre.",
+          "Zranění vždy vede k porážce.",
+          "Modří získali první místo."
+        ],
+        "Trenér ocenil podporu po vyrovnání; konečné umístění text neuvádí."
+      ],
+      "objective": "Hlavní poselství",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 55,
+      "before": [
+        1,
+        "K čemu se vztahuje pojem nakladatelství?",
+        "vydává knihy",
+        [
+          "nakreslil obrázky v knize",
+          "čte knihy",
+          "kniha v elektronické podobě"
+        ],
+        "nakladatelství: vydává knihy."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Marie vybírala ze dvou průvodců po stejném městě. Jeden obsahoval hlavně mapy a praktické informace, druhý fotografie a příběhy o památkách. Chtěla naplánovat pěší trasu, proto zvolila první.“ Kolik průvodců Marie měla na výběr?",
+        "Dva",
+        [
+          "Jeden",
+          "Tři",
+          "Čtyři"
+        ],
+        "Úvodní věta uvádí dva průvodce."
+      ],
+      "objective": "Počet",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 56,
+      "before": [
+        2,
+        "Patří pojem „kapitola“ k popisu „vydává knihy“?",
+        "Ne, patří k popisu „oddíl knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „vnější strana knihy“.",
+          "Ne, patří k popisu „svazek listů s textem“."
+        ],
+        "kapitola: oddíl knihy."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Marie vybírala ze dvou průvodců po stejném městě. Jeden obsahoval hlavně mapy a praktické informace, druhý fotografie a příběhy o památkách. Chtěla naplánovat pěší trasu, proto zvolila první.“ Co obsahoval druhý průvodce?",
+        "Fotografie a příběhy o památkách.",
+        [
+          "Jen jízdní řád vlaků.",
+          "Recepty na jídla.",
+          "Seznam školních tříd."
+        ],
+        "Druhá věta popisuje obsah obou knih."
+      ],
+      "objective": "Rozlišení zdrojů",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 57,
+      "before": [
+        3,
+        "Které slovo označuje: kniha v elektronické podobě?",
+        "e-kniha",
+        [
+          "autor",
+          "kniha",
+          "kapitola"
+        ],
+        "Odpověď: e-kniha."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Marie vybírala ze dvou průvodců po stejném městě. Jeden obsahoval hlavně mapy a praktické informace, druhý fotografie a příběhy o památkách. Chtěla naplánovat pěší trasu, proto zvolila první.“ Proč Marie zvolila první?",
+        "Potřebovala mapy a údaje pro plánování trasy.",
+        [
+          "Chtěla poznat pouze pohádky.",
+          "Chtěla najít recept.",
+          "První kniha neobsahovala údaje o městě."
+        ],
+        "Obsah prvního průvodce odpovídá jejímu cíli."
+      ],
+      "objective": "Volba zdroje",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 58,
+      "before": [
+        4,
+        "Co označuje výraz obálka?",
+        "vnější strana knihy",
+        [
+          "nakreslil obrázky v knize",
+          "vydává knihy",
+          "půjčuje knihy"
+        ],
+        "obálka: vnější strana knihy."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Marie vybírala ze dvou průvodců po stejném městě. Jeden obsahoval hlavně mapy a praktické informace, druhý fotografie a příběhy o památkách. Chtěla naplánovat pěší trasu, proto zvolila první.“ Kdy by podle textu byl vhodnější druhý průvodce?",
+        "Při poznávání příběhů o památkách.",
+        [
+          "Při výpočtu ceny nákupu.",
+          "Při opravě kola.",
+          "Při zjišťování školního rozvrhu."
+        ],
+        "Druhá kniha obsahuje příběhy a fotografie památek."
+      ],
+      "objective": "Přenos strategie",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 59,
+      "before": [
+        5,
+        "Patří pojem „literární žánr“ k popisu „nakreslil obrázky v knize“?",
+        "Ne, patří k popisu „druh literárního díla“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „půjčuje knihy“.",
+          "Ne, patří k popisu „vnější strana knihy“."
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Marie vybírala ze dvou průvodců po stejném městě. Jeden obsahoval hlavně mapy a praktické informace, druhý fotografie a příběhy o památkách. Chtěla naplánovat pěší trasu, proto zvolila první.“ Jaké obecné pravidlo Mariina volba ilustruje?",
+        "Informační zdroj vybíráme podle účelu.",
+        [
+          "Nejlepší kniha má vždy nejvíce fotografií.",
+          "Všechny průvodce mají stejný obsah.",
+          "Knihy vybíráme jen podle velikosti."
+        ],
+        "Marie zohlednila vlastní cíl a obsah jednotlivých zdrojů."
+      ],
+      "objective": "Zobecnění",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 60,
+      "before": [
+        1,
+        "Co znamená pojem ilustrátor?",
+        "nakreslil obrázky v knize",
+        [
+          "napsal knihu",
+          "půjčuje knihy",
+          "druh literárního díla"
+        ],
+        "ilustrátor: nakreslil obrázky v knize."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Adam napsal do školního časopisu zprávu o besídce. Nejprve popsal pěvecký sbor, potom divadelní scénku a nakonec poděkování učitelům. Redaktorka ho požádala, aby doplnil datum a místo.“ O jaké události Adam psal?",
+        "O besídce",
+        [
+          "O výletu",
+          "O návštěvě lékaře",
+          "O výměně učebnic"
+        ],
+        "První věta určuje téma zprávy."
+      ],
+      "objective": "Téma",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 61,
+      "before": [
+        2,
+        "Patří pojem „autor“ k popisu „nakreslil obrázky v knize“?",
+        "Ne, patří k popisu „napsal knihu“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „svazek listů s textem“.",
+          "Ne, patří k popisu „oddíl knihy“."
+        ],
+        "autor: napsal knihu."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Adam napsal do školního časopisu zprávu o besídce. Nejprve popsal pěvecký sbor, potom divadelní scénku a nakonec poděkování učitelům. Redaktorka ho požádala, aby doplnil datum a místo.“ Co popsal jako první?",
+        "Pěvecký sbor",
+        [
+          "Divadelní scénku",
+          "Poděkování učitelům",
+          "Sportovní soutěž"
+        ],
+        "Slovo „nejprve“ uvádí první část programu."
+      ],
+      "objective": "Posloupnost",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 62,
+      "before": [
+        3,
+        "Který pojem odpovídá popisu „půjčuje knihy“?",
+        "knihovna",
+        [
+          "nakladatelství",
+          "čtenář",
+          "kniha"
+        ],
+        "Odpověď: knihovna."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Adam napsal do školního časopisu zprávu o besídce. Nejprve popsal pěvecký sbor, potom divadelní scénku a nakonec poděkování učitelům. Redaktorka ho požádala, aby doplnil datum a místo.“ Co ve zprávě podle redaktorky chybělo?",
+        "Datum a místo konání.",
+        [
+          "Jména všech rodičů.",
+          "Závěrečný vtip.",
+          "Návod na stavbu jeviště."
+        ],
+        "Poslední věta vymezuje požadované doplnění."
+      ],
+      "objective": "Chybějící údaj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 63,
+      "before": [
+        4,
+        "K čemu se vztahuje pojem ilustrátor?",
+        "nakreslil obrázky v knize",
+        [
+          "kniha v elektronické podobě",
+          "napsal knihu",
+          "vnější strana knihy"
+        ],
+        "ilustrátor: nakreslil obrázky v knize."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Adam napsal do školního časopisu zprávu o besídce. Nejprve popsal pěvecký sbor, potom divadelní scénku a nakonec poděkování učitelům. Redaktorka ho požádala, aby doplnil datum a místo.“ Proč jsou datum a místo pro zprávu užitečné?",
+        "Čtenář se dozví, kdy a kde se událost stala.",
+        [
+          "Datum nahradí popis programu.",
+          "Místo automaticky určí jména účinkujících.",
+          "Bez data nelze použít slovesa."
+        ],
+        "Čas a místo jsou základní okolnosti skutečné události."
+      ],
+      "objective": "Informační úplnost",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 64,
+      "before": [
+        5,
+        "Který pojem odpovídá popisu „čte knihy“?",
+        "čtenář",
+        [
+          "knihovna",
+          "kniha",
+          "ilustrátor"
+        ],
+        "Odpověď: čtenář."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Adam napsal do školního časopisu zprávu o besídce. Nejprve popsal pěvecký sbor, potom divadelní scénku a nakonec poděkování učitelům. Redaktorka ho požádala, aby doplnil datum a místo.“ Která úprava zprávu nejlépe doplní bez změny dosavadního významu?",
+        "Přidat větu se skutečným datem a místem.",
+        [
+          "Nahradit vystoupení smyšleným dějem.",
+          "Zaměnit besídku za fotbal.",
+          "Odstranit zmínky o programu."
+        ],
+        "Úprava doplňuje chybějící ověřené okolnosti."
+      ],
+      "objective": "Redakční úprava",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 65,
+      "before": [
+        1,
+        "Který výraz odpovídá popisu „svazek listů s textem“?",
+        "kniha",
+        [
+          "ilustrátor",
+          "nakladatelství",
+          "literární žánr"
+        ],
+        "Odpověď: kniha."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Sára našla návod: Nejprve si připrav papír a tužku. Potom narýsuj čtverec. Nakonec do každého rohu napiš jedno číslo. Sára se rozhodla postup vyzkoušet.“ Co si má připravit?",
+        "Papír a tužku.",
+        [
+          "Nůžky a lepidlo.",
+          "Knihu a míč.",
+          "Látku a nit."
+        ],
+        "První krok uvádí pomůcky."
+      ],
+      "objective": "Vyhledání pomůcek",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 66,
+      "before": [
+        2,
+        "Patří pojem „literární žánr“ k popisu „vydává knihy“?",
+        "Ne, patří k popisu „druh literárního díla“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „oddíl knihy“.",
+          "Ne, patří k popisu „půjčuje knihy“."
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Sára našla návod: Nejprve si připrav papír a tužku. Potom narýsuj čtverec. Nakonec do každého rohu napiš jedno číslo. Sára se rozhodla postup vyzkoušet.“ Který tvar má narýsovat?",
+        "Čtverec",
+        [
+          "Kruh",
+          "Trojúhelník",
+          "Pětiúhelník"
+        ],
+        "Druhý krok vyžaduje čtverec."
+      ],
+      "objective": "Instrukce",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 67,
+      "before": [
+        3,
+        "Co si představit pod pojmem literární žánr?",
+        "druh literárního díla",
+        [
+          "oddíl knihy",
+          "napsal knihu",
+          "vnější strana knihy"
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Sára našla návod: Nejprve si připrav papír a tužku. Potom narýsuj čtverec. Nakonec do každého rohu napiš jedno číslo. Sára se rozhodla postup vyzkoušet.“ Co má udělat po narýsování čtverce?",
+        "Napsat číslo do každého rohu.",
+        [
+          "Čtverec smazat.",
+          "Papír roztrhat.",
+          "Překreslit čtverec na kruh."
+        ],
+        "Závěrečný krok navazuje na nakreslený tvar."
+      ],
+      "objective": "Návaznost kroků",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 68,
+      "before": [
+        4,
+        "Vyber správný popis pojmu autor.",
+        "napsal knihu",
+        [
+          "vnější strana knihy",
+          "čte knihy",
+          "druh literárního díla"
+        ],
+        "autor: napsal knihu."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Sára našla návod: Nejprve si připrav papír a tužku. Potom narýsuj čtverec. Nakonec do každého rohu napiš jedno číslo. Sára se rozhodla postup vyzkoušet.“ Které slovo uvádí poslední krok?",
+        "Nakonec",
+        [
+          "Nejprve",
+          "Potom",
+          "Každého"
+        ],
+        "Slovo „nakonec“ signalizuje závěr posloupnosti."
+      ],
+      "objective": "Spojovací výraz",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 69,
+      "before": [
+        5,
+        "Patří pojem „čtenář“ k popisu „čte knihy“?",
+        "Ano, patří.",
+        [
+          "Ne, patří k popisu „nakreslil obrázky v knize“.",
+          "Ne, patří k popisu „vydává knihy“.",
+          "Ne, patří k popisu „kniha v elektronické podobě“."
+        ],
+        "čtenář: čte knihy."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Sára našla návod: Nejprve si připrav papír a tužku. Potom narýsuj čtverec. Nakonec do každého rohu napiš jedno číslo. Sára se rozhodla postup vyzkoušet.“ Proč záleží na pořadí postupu?",
+        "Nejprve musí vzniknout čtverec, aby bylo možné psát do jeho rohů.",
+        [
+          "Čísla se musejí psát ještě před přípravou papíru.",
+          "Všechny kroky jsou nezávislé.",
+          "Pořadí určuje abeceda."
+        ],
+        "Poslední instrukce odkazuje na rohy již vytvořeného tvaru."
+      ],
+      "objective": "Logická závislost",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 70,
+      "before": [
+        1,
+        "Jak se nazývá: nakreslil obrázky v knize?",
+        "ilustrátor",
+        [
+          "kapitola",
+          "obálka",
+          "čtenář"
+        ],
+        "Odpověď: ilustrátor."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Hana našla na nádraží malou tašku. Rozhlédla se, ale majitele neviděla. Odnesla tašku do informační kanceláře, kde ji zaměstnanec převzal. Hana nastoupila do vlaku.“ Kde Hana našla tašku?",
+        "Na nádraží",
+        [
+          "Ve škole",
+          "V lese",
+          "V obchodě"
+        ],
+        "Úvodní věta přímo uvádí nádraží."
+      ],
+      "objective": "Přímá informace",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 71,
+      "before": [
+        2,
+        "Co označuje výraz ilustrátor?",
+        "nakreslil obrázky v knize",
+        [
+          "vydává knihy",
+          "oddíl knihy",
+          "napsal knihu"
+        ],
+        "ilustrátor: nakreslil obrázky v knize."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Hana našla na nádraží malou tašku. Rozhlédla se, ale majitele neviděla. Odnesla tašku do informační kanceláře, kde ji zaměstnanec převzal. Hana nastoupila do vlaku.“ Kam Hana tašku odnesla?",
+        "Do informační kanceláře.",
+        [
+          "Do svého vlaku.",
+          "Do nemocnice.",
+          "Do restaurace."
+        ],
+        "Třetí věta popisuje předání zaměstnanci kanceláře."
+      ],
+      "objective": "Dějový údaj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 72,
+      "before": [
+        3,
+        "Který pojem popisuje: nakreslil obrázky v knize?",
+        "ilustrátor",
+        [
+          "knihovna",
+          "čtenář",
+          "nakladatelství"
+        ],
+        "Odpověď: ilustrátor."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Hana našla na nádraží malou tašku. Rozhlédla se, ale majitele neviděla. Odnesla tašku do informační kanceláře, kde ji zaměstnanec převzal. Hana nastoupila do vlaku.“ Proč se Hana nejprve rozhlédla?",
+        "Pokoušela se zjistit, zda je majitel poblíž.",
+        [
+          "Chtěla si vybrat sedadlo ve vlaku.",
+          "Chtěla najít restauraci.",
+          "Chtěla se schovat před zaměstnancem."
+        ],
+        "Rozhlédnutí následuje po nálezu a text ihned zmiňuje majitele."
+      ],
+      "objective": "Odvození záměru",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 73,
+      "before": [
+        4,
+        "Co označuje výraz kniha?",
+        "svazek listů s textem",
+        [
+          "napsal knihu",
+          "nakreslil obrázky v knize",
+          "druh literárního díla"
+        ],
+        "kniha: svazek listů s textem."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Hana našla na nádraží malou tašku. Rozhlédla se, ale majitele neviděla. Odnesla tašku do informační kanceláře, kde ji zaměstnanec převzal. Hana nastoupila do vlaku.“ Kterou vlastnost nejlépe dokládá její jednání?",
+        "Ohleduplnost k majiteli ztracené věci.",
+        [
+          "Nezájem o ostatní.",
+          "Touhu ponechat si cizí věc.",
+          "Strach nastoupit do vlaku."
+        ],
+        "Tašku si neponechala, ale předala ji odpovědnému pracovníkovi."
+      ],
+      "objective": "Charakteristika postavy",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 74,
+      "before": [
+        5,
+        "Patří pojem „čtenář“ k popisu „oddíl knihy“?",
+        "Ne, patří k popisu „čte knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“.",
+          "Ne, patří k popisu „kniha v elektronické podobě“."
+        ],
+        "čtenář: čte knihy."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Hana našla na nádraží malou tašku. Rozhlédla se, ale majitele neviděla. Odnesla tašku do informační kanceláře, kde ji zaměstnanec převzal. Hana nastoupila do vlaku.“ Co bychom potřebovali vědět, abychom zjistili, zda se taška vrátila majiteli?",
+        "Co se stalo po jejím předání zaměstnanci.",
+        [
+          "Barvu Hanina vlaku.",
+          "Počet schodů na nástupiště.",
+          "První slovo povídky."
+        ],
+        "Ukázka končí odjezdem Hany, další osud tašky neuvádí."
+      ],
+      "objective": "Nedokončená dějová linie",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 75,
+      "before": [
+        1,
+        "Patří pojem „e-kniha“ k popisu „napsal knihu“?",
+        "Ne, patří k popisu „kniha v elektronické podobě“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „vydává knihy“.",
+          "Ne, patří k popisu „druh literárního díla“."
+        ],
+        "e-kniha: kniha v elektronické podobě."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Na školní nástěnce viselo oznámení: V úterý se koná čtenářská dílna. Přines knihu podle vlastního výběru. Na začátku si budeme dvacet minut tiše číst, potom ve skupinách představíme své knihy.“ Kdy se koná dílna?",
+        "V úterý",
+        [
+          "Ve středu",
+          "Ve čtvrtek",
+          "V pátek"
+        ],
+        "Oznámení uvádí úterý."
+      ],
+      "objective": "Termín",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 76,
+      "before": [
+        2,
+        "Patří pojem „nakladatelství“ k popisu „druh literárního díla“?",
+        "Ne, patří k popisu „vydává knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „oddíl knihy“.",
+          "Ne, patří k popisu „napsal knihu“."
+        ],
+        "nakladatelství: vydává knihy."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Na školní nástěnce viselo oznámení: V úterý se koná čtenářská dílna. Přines knihu podle vlastního výběru. Na začátku si budeme dvacet minut tiše číst, potom ve skupinách představíme své knihy.“ Co má účastník přinést?",
+        "Knihu podle vlastního výběru.",
+        [
+          "Pouze matematickou učebnici.",
+          "Prázdnou krabici.",
+          "Nástroj na kreslení mapy."
+        ],
+        "Text umožňuje vlastní volbu knihy."
+      ],
+      "objective": "Instrukce",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 77,
+      "before": [
+        3,
+        "Co znamená pojem obálka?",
+        "vnější strana knihy",
+        [
+          "půjčuje knihy",
+          "nakreslil obrázky v knize",
+          "druh literárního díla"
+        ],
+        "obálka: vnější strana knihy."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Na školní nástěnce viselo oznámení: V úterý se koná čtenářská dílna. Přines knihu podle vlastního výběru. Na začátku si budeme dvacet minut tiše číst, potom ve skupinách představíme své knihy.“ Co bude následovat po tichém čtení?",
+        "Představení knih ve skupinách.",
+        [
+          "Odchod všech domů.",
+          "Písemka z dějepisu.",
+          "Půjčování sportovních pomůcek."
+        ],
+        "Poslední věta popisuje přechod ke skupinové činnosti."
+      ],
+      "objective": "Posloupnost",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 78,
+      "before": [
+        4,
+        "Patří pojem „čtenář“ k popisu „kniha v elektronické podobě“?",
+        "Ne, patří k popisu „čte knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „vnější strana knihy“.",
+          "Ne, patří k popisu „půjčuje knihy“."
+        ],
+        "čtenář: čte knihy."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Na školní nástěnce viselo oznámení: V úterý se koná čtenářská dílna. Přines knihu podle vlastního výběru. Na začátku si budeme dvacet minut tiše číst, potom ve skupinách představíme své knihy.“ Která příprava nejlépe odpovídá oznámení?",
+        "Vybrat knihu a promyslet, jak ji stručně představit.",
+        [
+          "Naučit se nazpaměť všechny knihy.",
+          "Přinést pouze seznam názvů bez knihy.",
+          "Připravit návod na sportovní hru."
+        ],
+        "Příprava odpovídá čtení i představení knihy."
+      ],
+      "objective": "Praktické využití textu",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 79,
+      "before": [
+        5,
+        "Jak bys popsal autor?",
+        "napsal knihu",
+        [
+          "svazek listů s textem",
+          "nakreslil obrázky v knize",
+          "vydává knihy"
+        ],
+        "autor: napsal knihu."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Na školní nástěnce viselo oznámení: V úterý se koná čtenářská dílna. Přines knihu podle vlastního výběru. Na začátku si budeme dvacet minut tiše číst, potom ve skupinách představíme své knihy.“ Kterou informaci by bylo užitečné doplnit pro žáka, který neví, kam přijít?",
+        "Místnost, kde se dílna koná.",
+        [
+          "Barvu knihy organizátora.",
+          "Počet slov oznámení.",
+          "Věk všech spisovatelů."
+        ],
+        "Oznámení uvádí den a program, ale ne místnost."
+      ],
+      "objective": "Informační mezera",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 80,
+      "before": [
+        1,
+        "Patří pojem „literární žánr“ k popisu „druh literárního díla“?",
+        "Ano, patří.",
+        [
+          "Ne, patří k popisu „napsal knihu“.",
+          "Ne, patří k popisu „oddíl knihy“.",
+          "Ne, patří k popisu „čte knihy“."
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Jakub považoval nový školní klub za nudný. Na první schůzce ale pomáhal sestavit model mostu a zjistil, že ho úkol baví. Domů odcházel s plánem přijít i příště.“ Co si Jakub myslel na začátku?",
+        "Že je klub nudný.",
+        [
+          "Že je drahý.",
+          "Že je určen jen dospělým.",
+          "Že je zrušený."
+        ],
+        "První věta popisuje jeho původní názor."
+      ],
+      "objective": "Výchozí postoj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 81,
+      "before": [
+        2,
+        "Patří pojem „kapitola“ k popisu „čte knihy“?",
+        "Ne, patří k popisu „oddíl knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „kniha v elektronické podobě“.",
+          "Ne, patří k popisu „druh literárního díla“."
+        ],
+        "kapitola: oddíl knihy."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Jakub považoval nový školní klub za nudný. Na první schůzce ale pomáhal sestavit model mostu a zjistil, že ho úkol baví. Domů odcházel s plánem přijít i příště.“ Co dělal na první schůzce?",
+        "Pomáhal sestavit model mostu.",
+        [
+          "Četl slovník.",
+          "Připravoval jídlo.",
+          "Maloval plot."
+        ],
+        "Druhá věta popisuje práci s modelem."
+      ],
+      "objective": "Dějový údaj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 82,
+      "before": [
+        3,
+        "Čeho se týká pojem nakladatelství?",
+        "vydává knihy",
+        [
+          "svazek listů s textem",
+          "kniha v elektronické podobě",
+          "půjčuje knihy"
+        ],
+        "nakladatelství: vydává knihy."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Jakub považoval nový školní klub za nudný. Na první schůzce ale pomáhal sestavit model mostu a zjistil, že ho úkol baví. Domů odcházel s plánem přijít i příště.“ Jak se jeho názor změnil?",
+        "Z původního nezájmu se stal zájem.",
+        [
+          "Ze zájmu se stal strach z mostů.",
+          "Celou dobu klub odmítal.",
+          "Přestal rozumět činnosti klubu."
+        ],
+        "Po zkušenosti s úkolem se jeho názor změnil."
+      ],
+      "objective": "Vývoj postavy",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 83,
+      "before": [
+        4,
+        "Který pojem odpovídá popisu „kniha v elektronické podobě“?",
+        "e-kniha",
+        [
+          "autor",
+          "čtenář",
+          "obálka"
+        ],
+        "Odpověď: e-kniha."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Jakub považoval nový školní klub za nudný. Na první schůzce ale pomáhal sestavit model mostu a zjistil, že ho úkol baví. Domů odcházel s plánem přijít i příště.“ Která událost je dějovým zlomem?",
+        "Jakub zjistil, že ho sestavování modelu baví.",
+        [
+          "Jakub si původně myslel, že je klub nudný.",
+          "Jakub odcházel domů.",
+          "Někdo klub pojmenoval."
+        ],
+        "Příjemná zkušenost s úkolem způsobila změnu názoru."
+      ],
+      "objective": "Dějový obrat",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 84,
+      "before": [
+        5,
+        "Patří pojem „čtenář“ k popisu „vnější strana knihy“?",
+        "Ne, patří k popisu „čte knihy“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „kniha v elektronické podobě“.",
+          "Ne, patří k popisu „nakreslil obrázky v knize“."
+        ],
+        "čtenář: čte knihy."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Jakub považoval nový školní klub za nudný. Na první schůzce ale pomáhal sestavit model mostu a zjistil, že ho úkol baví. Domů odcházel s plánem přijít i příště.“ Které poselství je nejlépe podpořené dějem?",
+        "Vlastní zkušenost může změnit předem vytvořený názor.",
+        [
+          "Každý klub musí stavět mosty.",
+          "První názor je vždy správný.",
+          "Nové činnosti se nemají zkoušet."
+        ],
+        "Jakub po vlastní zkušenosti změnil názor a chtěl přijít znovu."
+      ],
+      "objective": "Obecná myšlenka",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 85,
+      "before": [
+        1,
+        "Patří pojem „ilustrátor“ k popisu „vnější strana knihy“?",
+        "Ne, patří k popisu „nakreslil obrázky v knize“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „čte knihy“.",
+          "Ne, patří k popisu „vydává knihy“."
+        ],
+        "ilustrátor: nakreslil obrázky v knize."
+      ],
+      "after": [
+        1,
+        "Přečti si ukázku: „Článek o vodě doporučuje zavírat kohoutek při čištění zubů a opravit kapající kohoutek. Autorka nakonec vybízí čtenáře, aby si všimli vlastních návyků při používání vody.“ Při které činnosti se doporučuje zavřít kohoutek?",
+        "Při čištění zubů",
+        [
+          "Při čtení knihy",
+          "Při oblékání",
+          "Při psaní úkolů"
+        ],
+        "První věta uvádí konkrétní příklad."
+      ],
+      "objective": "Doporučení",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 86,
+      "before": [
+        2,
+        "Patří pojem „kniha“ k popisu „vnější strana knihy“?",
+        "Ne, patří k popisu „svazek listů s textem“.",
+        [
+          "Ano, patří.",
+          "Ne, patří k popisu „půjčuje knihy“.",
+          "Ne, patří k popisu „čte knihy“."
+        ],
+        "kniha: svazek listů s textem."
+      ],
+      "after": [
+        2,
+        "Přečti si ukázku: „Článek o vodě doporučuje zavírat kohoutek při čištění zubů a opravit kapající kohoutek. Autorka nakonec vybízí čtenáře, aby si všimli vlastních návyků při používání vody.“ Co je vhodné udělat s kapajícím kohoutkem?",
+        "Opravit ho.",
+        [
+          "Nechat ho kapat.",
+          "Přikrýt ho knihou.",
+          "Otevřít ho naplno na celý den."
+        ],
+        "Článek výslovně doporučuje opravu."
+      ],
+      "objective": "Instrukce",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 87,
+      "before": [
+        3,
+        "Patří pojem „nakladatelství“ k popisu „vydává knihy“?",
+        "Ano, patří.",
+        [
+          "Ne, patří k popisu „oddíl knihy“.",
+          "Ne, patří k popisu „druh literárního díla“.",
+          "Ne, patří k popisu „vnější strana knihy“."
+        ],
+        "nakladatelství: vydává knihy."
+      ],
+      "after": [
+        3,
+        "Přečti si ukázku: „Článek o vodě doporučuje zavírat kohoutek při čištění zubů a opravit kapající kohoutek. Autorka nakonec vybízí čtenáře, aby si všimli vlastních návyků při používání vody.“ K čemu autorka vybízí čtenáře?",
+        "Všímat si vlastních návyků při používání vody.",
+        [
+          "Přestat doma používat vodu.",
+          "Zapisovat si názvy řek.",
+          "Vyhodit všechny kohoutky."
+        ],
+        "Závěr obrací pozornost na každodenní chování čtenáře."
+      ],
+      "objective": "Výzva",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 88,
+      "before": [
+        4,
+        "Jaký pojem se skrývá za popisem „nakreslil obrázky v knize“?",
+        "ilustrátor",
+        [
+          "literární žánr",
+          "kniha",
+          "kapitola"
+        ],
+        "Odpověď: ilustrátor."
+      ],
+      "after": [
+        4,
+        "Přečti si ukázku: „Článek o vodě doporučuje zavírat kohoutek při čištění zubů a opravit kapající kohoutek. Autorka nakonec vybízí čtenáře, aby si všimli vlastních návyků při používání vody.“ Jaký je hlavní účel článku?",
+        "Poradit, jak omezit zbytečnou spotřebu vody.",
+        [
+          "Popsat smyšlenou výpravu po řece.",
+          "Naučit čtenáře počítat stránky.",
+          "Představit všechny světové oceány."
+        ],
+        "Konkrétní doporučení slouží praktickému cíli šetřit vodu."
+      ],
+      "objective": "Účel praktického textu",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/dalsi-predmety/zz-topup-b-arena.cjs",
+      "slug": "cj-c-tenari-a-knihy",
+      "localIndex": 89,
+      "before": [
+        5,
+        "Které tvrzení platí pro literární žánr?",
+        "druh literárního díla",
+        [
+          "oddíl knihy",
+          "čte knihy",
+          "vydává knihy"
+        ],
+        "literární žánr: druh literárního díla."
+      ],
+      "after": [
+        5,
+        "Přečti si ukázku: „Článek o vodě doporučuje zavírat kohoutek při čištění zubů a opravit kapající kohoutek. Autorka nakonec vybízí čtenáře, aby si všimli vlastních návyků při používání vody.“ Který doplněk by nejlépe podpořil doporučení opravit kohoutek?",
+        "Ověřený údaj o množství vody, která může kapáním uniknout.",
+        [
+          "Počet písmen slova kohoutek.",
+          "Náhodný výsledek fotbalu.",
+          "Jméno pohádkové postavy."
+        ],
+        "Ověřený údaj o úniku vody by vysvětlil význam opravy."
+      ],
+      "objective": "Relevantní podpůrný údaj",
+      "author": "editorial reading-comprehension reconstruction",
+      "status": "draft",
+      "sourceBlob": "2a3b9a577d90a9fca0480f210838ce879485d8e9"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 3,
+      "before": [
+        1,
+        "Kolik je 3/4 − 2/4?",
+        "1/4",
+        [
+          "1/8",
+          "5/4",
+          "1/2"
+        ],
+        "Jmenovatel zůstává, čitatele odečteme: 3 − 2 = 1, tedy 1/4."
+      ],
+      "after": [
+        1,
+        "Sečti zlomky se stejným jmenovatelem: 2/14 + 3/14.",
+        "5/14",
+        [
+          "2/14",
+          "3/14",
+          "5/28"
+        ],
+        "Sečti čitatele 2 a 3; jmenovatel 14 zůstává stejný. Výsledkem je 5/14."
+      ],
+      "objective": "Součet zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 4,
+      "before": [
+        1,
+        "Kolik je 10 · 3?",
+        "30",
+        [
+          "31",
+          "29",
+          "40"
+        ],
+        "10 · 3 = 30."
+      ],
+      "after": [
+        1,
+        "Papírový obdélník má 21 stejně velkých dílů. Vybarvených je 7 dílů. Barvu smažeme z 2 z nich. Jaká část obdélníku zůstane vybarvená?",
+        "5/21",
+        [
+          "7/21",
+          "2/21",
+          "9/21"
+        ],
+        "Z 7 vybarvených dílů odečteme 2. Z 21 všech dílů je tedy vybarveno 5, což je 5/21."
+      ],
+      "objective": "Odčítání na modelu celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 5,
+      "before": [
+        1,
+        "Kolik je 5 + 5?",
+        "10",
+        [
+          "11",
+          "9",
+          "20"
+        ],
+        "5 + 5 = 10."
+      ],
+      "after": [
+        1,
+        "Který z nabízených zlomků se jmenovatelem 11 má největší hodnotu?",
+        "5/11",
+        [
+          "4/11",
+          "3/11",
+          "2/11"
+        ],
+        "Při stejném jmenovateli je větší zlomek s větším čitatelem. Nejvyšší čitatel mezi nabídkami je 5."
+      ],
+      "objective": "Porovnání stejných jmenovatelů",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 6,
+      "before": [
+        1,
+        "Kolik je 9 · 3?",
+        "27",
+        [
+          "28",
+          "26",
+          "37"
+        ],
+        "9 · 3 = 27."
+      ],
+      "after": [
+        1,
+        "Sečti zlomky se stejným jmenovatelem: 1/18 + 3/18.",
+        "4/18",
+        [
+          "1/18",
+          "3/18",
+          "4/36"
+        ],
+        "Sečti čitatele 1 a 3; jmenovatel 18 zůstává stejný. Výsledkem je 4/18."
+      ],
+      "objective": "Součet zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 7,
+      "before": [
+        1,
+        "Kolik je 3/4 + 2/4?",
+        "5/4",
+        [
+          "5/8",
+          "1/4",
+          "3/2"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 3 + 2 = 5, tedy 5/4."
+      ],
+      "after": [
+        1,
+        "Papírový obdélník má 25 stejně velkých dílů. Vybarvených je 13 dílů. Barvu smažeme z 7 z nich. Jaká část obdélníku zůstane vybarvená?",
+        "6/25",
+        [
+          "13/25",
+          "7/25",
+          "20/25"
+        ],
+        "Z 13 vybarvených dílů odečteme 7. Z 25 všech dílů je tedy vybarveno 6, což je 6/25."
+      ],
+      "objective": "Odčítání na modelu celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 8,
+      "before": [
+        1,
+        "Kolik je 7 · 2?",
+        "14",
+        [
+          "15",
+          "13",
+          "24"
+        ],
+        "7 · 2 = 14."
+      ],
+      "after": [
+        1,
+        "Který z nabízených zlomků se jmenovatelem 15 má největší hodnotu?",
+        "7/15",
+        [
+          "6/15",
+          "5/15",
+          "4/15"
+        ],
+        "Při stejném jmenovateli je větší zlomek s větším čitatelem. Nejvyšší čitatel mezi nabídkami je 7."
+      ],
+      "objective": "Porovnání stejných jmenovatelů",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 9,
+      "before": [
+        1,
+        "Kolik je 7 − 2?",
+        "5",
+        [
+          "6",
+          "4",
+          "15"
+        ],
+        "7 − 2 = 5."
+      ],
+      "after": [
+        1,
+        "Sečti zlomky se stejným jmenovatelem: 6/22 + 5/22.",
+        "11/22",
+        [
+          "6/22",
+          "5/22",
+          "11/44"
+        ],
+        "Sečti čitatele 6 a 5; jmenovatel 22 zůstává stejný. Výsledkem je 11/22."
+      ],
+      "objective": "Součet zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 10,
+      "before": [
+        1,
+        "Kolik je 4 · 2?",
+        "8",
+        [
+          "9",
+          "7",
+          "18"
+        ],
+        "4 · 2 = 8."
+      ],
+      "after": [
+        1,
+        "Papírový obdélník má 12 stejně velkých dílů. Vybarvených je 4 dílů. Barvu smažeme z 2 z nich. Jaká část obdélníku zůstane vybarvená?",
+        "2/12",
+        [
+          "4/12",
+          "6/12",
+          "3/12"
+        ],
+        "Z 4 vybarvených dílů odečteme 2. Z 12 všech dílů je tedy vybarveno 2, což je 2/12."
+      ],
+      "objective": "Odčítání na modelu celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 11,
+      "before": [
+        1,
+        "Kolik je 9 · 4?",
+        "36",
+        [
+          "37",
+          "35",
+          "46"
+        ],
+        "9 · 4 = 36."
+      ],
+      "after": [
+        1,
+        "Který z nabízených zlomků se jmenovatelem 19 má největší hodnotu?",
+        "7/19",
+        [
+          "6/19",
+          "5/19",
+          "4/19"
+        ],
+        "Při stejném jmenovateli je větší zlomek s větším čitatelem. Nejvyšší čitatel mezi nabídkami je 7."
+      ],
+      "objective": "Porovnání stejných jmenovatelů",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 12,
+      "before": [
+        1,
+        "Kolik je 9 − 3?",
+        "6",
+        [
+          "7",
+          "5",
+          "16"
+        ],
+        "9 − 3 = 6."
+      ],
+      "after": [
+        1,
+        "Sečti zlomky se stejným jmenovatelem: 5/26 + 8/26.",
+        "13/26",
+        [
+          "5/26",
+          "8/26",
+          "13/52"
+        ],
+        "Sečti čitatele 5 a 8; jmenovatel 26 zůstává stejný. Výsledkem je 13/26."
+      ],
+      "objective": "Součet zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 13,
+      "before": [
+        1,
+        "Kolik je 2 · 4?",
+        "8",
+        [
+          "9",
+          "7",
+          "18"
+        ],
+        "2 · 4 = 8."
+      ],
+      "after": [
+        1,
+        "Papírový obdélník má 16 stejně velkých dílů. Vybarvených je 5 dílů. Barvu smažeme z 3 z nich. Jaká část obdélníku zůstane vybarvená?",
+        "2/16",
+        [
+          "5/16",
+          "3/16",
+          "8/16"
+        ],
+        "Z 5 vybarvených dílů odečteme 3. Z 16 všech dílů je tedy vybarveno 2, což je 2/16."
+      ],
+      "objective": "Odčítání na modelu celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 14,
+      "before": [
+        1,
+        "Kolik je 6 · 4?",
+        "24",
+        [
+          "25",
+          "23",
+          "34"
+        ],
+        "6 · 4 = 24."
+      ],
+      "after": [
+        1,
+        "Který z nabízených zlomků se jmenovatelem 23 má největší hodnotu?",
+        "10/23",
+        [
+          "9/23",
+          "8/23",
+          "7/23"
+        ],
+        "Při stejném jmenovateli je větší zlomek s větším čitatelem. Nejvyšší čitatel mezi nabídkami je 10."
+      ],
+      "objective": "Porovnání stejných jmenovatelů",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 15,
+      "before": [
+        1,
+        "Kolik je 2 · 5?",
+        "10",
+        [
+          "11",
+          "9",
+          "20"
+        ],
+        "2 · 5 = 10."
+      ],
+      "after": [
+        1,
+        "Sečti zlomky se stejným jmenovatelem: 2/13 + 3/13.",
+        "5/13",
+        [
+          "2/13",
+          "3/13",
+          "5/26"
+        ],
+        "Sečti čitatele 2 a 3; jmenovatel 13 zůstává stejný. Výsledkem je 5/13."
+      ],
+      "objective": "Součet zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 16,
+      "before": [
+        1,
+        "Kolik je 3 + 5?",
+        "8",
+        [
+          "9",
+          "7",
+          "18"
+        ],
+        "3 + 5 = 8."
+      ],
+      "after": [
+        1,
+        "Papírový obdélník má 20 stejně velkých dílů. Vybarvených je 7 dílů. Barvu smažeme z 2 z nich. Jaká část obdélníku zůstane vybarvená?",
+        "5/20",
+        [
+          "7/20",
+          "2/20",
+          "9/20"
+        ],
+        "Z 7 vybarvených dílů odečteme 2. Z 20 všech dílů je tedy vybarveno 5, což je 5/20."
+      ],
+      "objective": "Odčítání na modelu celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 17,
+      "before": [
+        1,
+        "Kolik je 2 + 2?",
+        "4",
+        [
+          "5",
+          "3",
+          "14"
+        ],
+        "2 + 2 = 4."
+      ],
+      "after": [
+        1,
+        "Který z nabízených zlomků se jmenovatelem 27 má největší hodnotu?",
+        "11/27",
+        [
+          "10/27",
+          "9/27",
+          "8/27"
+        ],
+        "Při stejném jmenovateli je větší zlomek s větším čitatelem. Nejvyšší čitatel mezi nabídkami je 11."
+      ],
+      "objective": "Porovnání stejných jmenovatelů",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 18,
+      "before": [
+        2,
+        "Kolik je 2/5 + 1/5?",
+        "3/5",
+        [
+          "3/10",
+          "1/5",
+          "4/5"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 2 + 1 = 3, tedy 3/5."
+      ],
+      "after": [
+        2,
+        "Koláč rozdělili na 17 stejných dílů. Dopoledne snědli 3 dílů a odpoledne 5 dílů. Jaká část celého koláče zbývá?",
+        "9/17",
+        [
+          "8/17",
+          "14/17",
+          "12/17"
+        ],
+        "Snědli 8 z 17 dílů. Zbývá 17 − 8 = 9 dílů, tedy 9/17."
+      ],
+      "objective": "Doplnění součtu do celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 19,
+      "before": [
+        2,
+        "Kolik je 25 − 9?",
+        "16",
+        [
+          "17",
+          "15",
+          "26"
+        ],
+        "25 − 9 = 16."
+      ],
+      "after": [
+        2,
+        "K jakému zlomku se jmenovatelem 24 musíme přičíst 6/24, abychom dostali 9/24?",
+        "3/24",
+        [
+          "6/24",
+          "9/24",
+          "3/48"
+        ],
+        "Od součtu 9/24 odečteme známý sčítanec 6/24. Hledaný zlomek je 3/24."
+      ],
+      "objective": "Neznámý sčítanec",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 20,
+      "before": [
+        2,
+        "Kolik je 1/3 z 18?",
+        "6",
+        [
+          "12",
+          "0",
+          "18"
+        ],
+        "18 : 3 = 6, 6 · 1 = 6."
+      ],
+      "after": [
+        2,
+        "Na stupnici rozdělené na 14 stejných dílků stojíš na hodnotě 1/14. Posuneš se doprava o 3/14. Na které hodnotě skončíš?",
+        "4/14",
+        [
+          "1/14",
+          "3/14",
+          "2/14"
+        ],
+        "Pohyb doprava znamená přičtení. Posuneme se z čitatele 1 o 3 dílků, tedy na 4/14."
+      ],
+      "objective": "Sčítání na číselné ose",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 21,
+      "before": [
+        2,
+        "Kolik je 18 · 2?",
+        "36",
+        [
+          "37",
+          "35",
+          "46"
+        ],
+        "18 · 2 = 36."
+      ],
+      "after": [
+        2,
+        "Koláč rozdělili na 21 stejných dílů. Dopoledne snědli 6 dílů a odpoledne 2 dílů. Jaká část celého koláče zbývá?",
+        "13/21",
+        [
+          "8/21",
+          "15/21",
+          "19/21"
+        ],
+        "Snědli 8 z 21 dílů. Zbývá 21 − 8 = 13 dílů, tedy 13/21."
+      ],
+      "objective": "Doplnění součtu do celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 22,
+      "before": [
+        2,
+        "Kolik je 4/5 − 1/5?",
+        "3/5",
+        [
+          "3/10",
+          "1",
+          "4/5"
+        ],
+        "Jmenovatel zůstává, čitatele odečteme: 4 − 1 = 3, tedy 3/5."
+      ],
+      "after": [
+        2,
+        "K jakému zlomku se jmenovatelem 11 musíme přičíst 3/11, abychom dostali 4/11?",
+        "1/11",
+        [
+          "3/11",
+          "4/11",
+          "1/22"
+        ],
+        "Od součtu 4/11 odečteme známý sčítanec 3/11. Hledaný zlomek je 1/11."
+      ],
+      "objective": "Neznámý sčítanec",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 23,
+      "before": [
+        2,
+        "Kolik je 5 · 6?",
+        "30",
+        [
+          "31",
+          "29",
+          "40"
+        ],
+        "5 · 6 = 30."
+      ],
+      "after": [
+        2,
+        "Na stupnici rozdělené na 18 stejných dílků stojíš na hodnotě 3/18. Posuneš se doprava o 5/18. Na které hodnotě skončíš?",
+        "8/18",
+        [
+          "3/18",
+          "5/18",
+          "2/18"
+        ],
+        "Pohyb doprava znamená přičtení. Posuneme se z čitatele 3 o 5 dílků, tedy na 8/18."
+      ],
+      "objective": "Sčítání na číselné ose",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 24,
+      "before": [
+        2,
+        "Kolik je 4/5 + 1/5?",
+        "1",
+        [
+          "1/2",
+          "3/5",
+          "6/5"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 4 + 1 = 5, tedy 1."
+      ],
+      "after": [
+        2,
+        "Koláč rozdělili na 25 stejných dílů. Dopoledne snědli 5 dílů a odpoledne 3 dílů. Jaká část celého koláče zbývá?",
+        "17/25",
+        [
+          "8/25",
+          "20/25",
+          "22/25"
+        ],
+        "Snědli 8 z 25 dílů. Zbývá 25 − 8 = 17 dílů, tedy 17/25."
+      ],
+      "objective": "Doplnění součtu do celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 25,
+      "before": [
+        2,
+        "Kolik je 9 − 4?",
+        "5",
+        [
+          "6",
+          "4",
+          "15"
+        ],
+        "9 − 4 = 5."
+      ],
+      "after": [
+        2,
+        "K jakému zlomku se jmenovatelem 15 musíme přičíst 4/15, abychom dostali 8/15?",
+        "4/15",
+        [
+          "8/15",
+          "4/30",
+          "5/15"
+        ],
+        "Od součtu 8/15 odečteme známý sčítanec 4/15. Hledaný zlomek je 4/15."
+      ],
+      "objective": "Neznámý sčítanec",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 26,
+      "before": [
+        2,
+        "Kolik je 2/3 z 15?",
+        "10",
+        [
+          "5",
+          "15",
+          "30"
+        ],
+        "15 : 3 = 5, 5 · 2 = 10."
+      ],
+      "after": [
+        2,
+        "Na stupnici rozdělené na 22 stejných dílků stojíš na hodnotě 6/22. Posuneš se doprava o 3/22. Na které hodnotě skončíš?",
+        "9/22",
+        [
+          "6/22",
+          "3/22",
+          "10/22"
+        ],
+        "Pohyb doprava znamená přičtení. Posuneme se z čitatele 6 o 3 dílků, tedy na 9/22."
+      ],
+      "objective": "Sčítání na číselné ose",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 27,
+      "before": [
+        2,
+        "Kolik je 4/5 + 2/5?",
+        "6/5",
+        [
+          "3/5",
+          "2/5",
+          "7/5"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 4 + 2 = 6, tedy 6/5."
+      ],
+      "after": [
+        2,
+        "Koláč rozdělili na 12 stejných dílů. Dopoledne snědli 3 dílů a odpoledne 2 dílů. Jaká část celého koláče zbývá?",
+        "7/12",
+        [
+          "5/12",
+          "9/12",
+          "10/12"
+        ],
+        "Snědli 5 z 12 dílů. Zbývá 12 − 5 = 7 dílů, tedy 7/12."
+      ],
+      "objective": "Doplnění součtu do celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 28,
+      "before": [
+        2,
+        "Kolik je 13 + 2?",
+        "15",
+        [
+          "16",
+          "14",
+          "25"
+        ],
+        "13 + 2 = 15."
+      ],
+      "after": [
+        2,
+        "K jakému zlomku se jmenovatelem 19 musíme přičíst 3/19, abychom dostali 4/19?",
+        "1/19",
+        [
+          "3/19",
+          "4/19",
+          "1/38"
+        ],
+        "Od součtu 4/19 odečteme známý sčítanec 3/19. Hledaný zlomek je 1/19."
+      ],
+      "objective": "Neznámý sčítanec",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 29,
+      "before": [
+        2,
+        "Kolik je 1/3 z 21?",
+        "7",
+        [
+          "14",
+          "0",
+          "21"
+        ],
+        "21 : 3 = 7, 7 · 1 = 7."
+      ],
+      "after": [
+        2,
+        "Na stupnici rozdělené na 26 stejných dílků stojíš na hodnotě 4/26. Posuneš se doprava o 4/26. Na které hodnotě skončíš?",
+        "8/26",
+        [
+          "4/26",
+          "0/26",
+          "9/26"
+        ],
+        "Pohyb doprava znamená přičtení. Posuneme se z čitatele 4 o 4 dílků, tedy na 8/26."
+      ],
+      "objective": "Sčítání na číselné ose",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 30,
+      "before": [
+        2,
+        "Kolik je 18 · 9?",
+        "162",
+        [
+          "163",
+          "161",
+          "172"
+        ],
+        "18 · 9 = 162."
+      ],
+      "after": [
+        2,
+        "Koláč rozdělili na 16 stejných dílů. Dopoledne snědli 4 dílů a odpoledne 5 dílů. Jaká část celého koláče zbývá?",
+        "7/16",
+        [
+          "9/16",
+          "12/16",
+          "11/16"
+        ],
+        "Snědli 9 z 16 dílů. Zbývá 16 − 9 = 7 dílů, tedy 7/16."
+      ],
+      "objective": "Doplnění součtu do celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 31,
+      "before": [
+        2,
+        "Kolik je 4/5 − 2/5?",
+        "2/5",
+        [
+          "1/5",
+          "6/5",
+          "3/5"
+        ],
+        "Jmenovatel zůstává, čitatele odečteme: 4 − 2 = 2, tedy 2/5."
+      ],
+      "after": [
+        2,
+        "K jakému zlomku se jmenovatelem 23 musíme přičíst 7/23, abychom dostali 14/23?",
+        "7/23",
+        [
+          "14/23",
+          "7/46",
+          "8/23"
+        ],
+        "Od součtu 14/23 odečteme známý sčítanec 7/23. Hledaný zlomek je 7/23."
+      ],
+      "objective": "Neznámý sčítanec",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 32,
+      "before": [
+        2,
+        "Kolik je 3/5 + 2/5?",
+        "1",
+        [
+          "1/2",
+          "1/5",
+          "6/5"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 3 + 2 = 5, tedy 1."
+      ],
+      "after": [
+        2,
+        "Na stupnici rozdělené na 13 stejných dílků stojíš na hodnotě 1/13. Posuneš se doprava o 3/13. Na které hodnotě skončíš?",
+        "4/13",
+        [
+          "1/13",
+          "3/13",
+          "2/13"
+        ],
+        "Pohyb doprava znamená přičtení. Posuneme se z čitatele 1 o 3 dílků, tedy na 4/13."
+      ],
+      "objective": "Sčítání na číselné ose",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 33,
+      "before": [
+        2,
+        "Kolik je 23 − 6?",
+        "17",
+        [
+          "18",
+          "16",
+          "27"
+        ],
+        "23 − 6 = 17."
+      ],
+      "after": [
+        2,
+        "Koláč rozdělili na 20 stejných dílů. Dopoledne snědli 6 dílů a odpoledne 2 dílů. Jaká část celého koláče zbývá?",
+        "12/20",
+        [
+          "8/20",
+          "14/20",
+          "18/20"
+        ],
+        "Snědli 8 z 20 dílů. Zbývá 20 − 8 = 12 dílů, tedy 12/20."
+      ],
+      "objective": "Doplnění součtu do celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 34,
+      "before": [
+        2,
+        "Kolik je 3 · 8?",
+        "24",
+        [
+          "25",
+          "23",
+          "34"
+        ],
+        "3 · 8 = 24."
+      ],
+      "after": [
+        2,
+        "K jakému zlomku se jmenovatelem 27 musíme přičíst 3/27, abychom dostali 8/27?",
+        "5/27",
+        [
+          "3/27",
+          "8/27",
+          "5/54"
+        ],
+        "Od součtu 8/27 odečteme známý sčítanec 3/27. Hledaný zlomek je 5/27."
+      ],
+      "objective": "Neznámý sčítanec",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 35,
+      "before": [
+        2,
+        "Kolik je 1/5 + 1/5?",
+        "2/5",
+        [
+          "1/5",
+          "0",
+          "3/5"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 1 + 1 = 2, tedy 2/5."
+      ],
+      "after": [
+        2,
+        "Na stupnici rozdělené na 17 stejných dílků stojíš na hodnotě 4/17. Posuneš se doprava o 5/17. Na které hodnotě skončíš?",
+        "9/17",
+        [
+          "4/17",
+          "5/17",
+          "1/17"
+        ],
+        "Pohyb doprava znamená přičtení. Posuneme se z čitatele 4 o 5 dílků, tedy na 9/17."
+      ],
+      "objective": "Sčítání na číselné ose",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 36,
+      "before": [
+        3,
+        "Kolik je 1/6 + 3/6?",
+        "2/3",
+        [
+          "1/3",
+          "−1/3",
+          "5/6"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 1 + 3 = 4, tedy 2/3."
+      ],
+      "after": [
+        3,
+        "Vypočítej součet tří zlomků: 4/20 + 1/20 + 4/20.",
+        "9/20",
+        [
+          "5/20",
+          "9/60",
+          "10/20"
+        ],
+        "Všechny jmenovatele jsou 20; sečteme čitatele 4 + 1 + 4 = 9."
+      ],
+      "objective": "Součet tří zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 37,
+      "before": [
+        3,
+        "Kolik je 34 + 16?",
+        "50",
+        [
+          "51",
+          "49",
+          "60"
+        ],
+        "34 + 16 = 50."
+      ],
+      "after": [
+        3,
+        "Zásoba tvoří 16/27 původního množství. Odebereme z ní 4/27 původního množství. Jaká část původního množství zůstane?",
+        "12/27",
+        [
+          "16/27",
+          "4/27",
+          "20/27"
+        ],
+        "Oba zlomky se vztahují ke stejnému původnímu celku. Odečteme čitatele 16 − 4 = 12."
+      ],
+      "objective": "Správný referenční celek",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 38,
+      "before": [
+        3,
+        "Kolik je 2/4 z 28?",
+        "14",
+        [
+          "7",
+          "21",
+          "56"
+        ],
+        "28 : 4 = 7, 7 · 2 = 14."
+      ],
+      "after": [
+        3,
+        "Doplň zlomek: 5/17 + ? = 1. Hledaný zlomek má jmenovatel 17.",
+        "12/17",
+        [
+          "5/17",
+          "16/17",
+          "11/17"
+        ],
+        "Jedna celá je 17/17. V čitateli chybí 17 − 5 = 12, proto 12/17."
+      ],
+      "objective": "Dopočítání do jedné",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 39,
+      "before": [
+        3,
+        "Kolik je 1/4 z 24?",
+        "6",
+        [
+          "12",
+          "0",
+          "24"
+        ],
+        "24 : 4 = 6, 6 · 1 = 6."
+      ],
+      "after": [
+        3,
+        "Vypočítej součet tří zlomků: 6/24 + 1/24 + 7/24.",
+        "14/24",
+        [
+          "7/24",
+          "8/24",
+          "14/72"
+        ],
+        "Všechny jmenovatele jsou 24; sečteme čitatele 6 + 1 + 7 = 14."
+      ],
+      "objective": "Součet tří zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 40,
+      "before": [
+        3,
+        "Kolik je 15 + 13?",
+        "28",
+        [
+          "29",
+          "27",
+          "38"
+        ],
+        "15 + 13 = 28."
+      ],
+      "after": [
+        3,
+        "Zásoba tvoří 11/14 původního množství. Odebereme z ní 3/14 původního množství. Jaká část původního množství zůstane?",
+        "8/14",
+        [
+          "11/14",
+          "3/14",
+          "14/14"
+        ],
+        "Oba zlomky se vztahují ke stejnému původnímu celku. Odečteme čitatele 11 − 3 = 8."
+      ],
+      "objective": "Správný referenční celek",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 41,
+      "before": [
+        3,
+        "Kolik je 1/6 + 2/6?",
+        "1/2",
+        [
+          "1/4",
+          "−1/6",
+          "2/3"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 1 + 2 = 3, tedy 1/2."
+      ],
+      "after": [
+        3,
+        "Doplň zlomek: 1/21 + ? = 1. Hledaný zlomek má jmenovatel 21.",
+        "20/21",
+        [
+          "1/21",
+          "19/21",
+          "21/21"
+        ],
+        "Jedna celá je 21/21. V čitateli chybí 21 − 1 = 20, proto 20/21."
+      ],
+      "objective": "Dopočítání do jedné",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 42,
+      "before": [
+        3,
+        "Kolik je 1/6 + 5/6?",
+        "1",
+        [
+          "1/2",
+          "−2/3",
+          "7/6"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 1 + 5 = 6, tedy 1."
+      ],
+      "after": [
+        3,
+        "Vypočítej součet tří zlomků: 1/11 + 1/11 + 1/11.",
+        "3/11",
+        [
+          "2/11",
+          "3/33",
+          "4/11"
+        ],
+        "Všechny jmenovatele jsou 11; sečteme čitatele 1 + 1 + 1 = 3."
+      ],
+      "objective": "Součet tří zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 43,
+      "before": [
+        3,
+        "Kolik je 33 · 22?",
+        "726",
+        [
+          "727",
+          "725",
+          "736"
+        ],
+        "33 · 22 = 726."
+      ],
+      "after": [
+        3,
+        "Zásoba tvoří 8/18 původního množství. Odebereme z ní 2/18 původního množství. Jaká část původního množství zůstane?",
+        "6/18",
+        [
+          "8/18",
+          "2/18",
+          "10/18"
+        ],
+        "Oba zlomky se vztahují ke stejnému původnímu celku. Odečteme čitatele 8 − 2 = 6."
+      ],
+      "objective": "Správný referenční celek",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 44,
+      "before": [
+        3,
+        "Kolik je 1/4 z 12?",
+        "3",
+        [
+          "6",
+          "0",
+          "12"
+        ],
+        "12 : 4 = 3, 3 · 1 = 3."
+      ],
+      "after": [
+        3,
+        "Doplň zlomek: 4/25 + ? = 1. Hledaný zlomek má jmenovatel 25.",
+        "21/25",
+        [
+          "4/25",
+          "24/25",
+          "20/25"
+        ],
+        "Jedna celá je 25/25. V čitateli chybí 25 − 4 = 21, proto 21/25."
+      ],
+      "objective": "Dopočítání do jedné",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 45,
+      "before": [
+        3,
+        "Kolik je 2/4 z 16?",
+        "8",
+        [
+          "4",
+          "12",
+          "32"
+        ],
+        "16 : 4 = 4, 4 · 2 = 8."
+      ],
+      "after": [
+        3,
+        "Vypočítej součet tří zlomků: 3/15 + 4/15 + 1/15.",
+        "8/15",
+        [
+          "7/15",
+          "5/15",
+          "8/45"
+        ],
+        "Všechny jmenovatele jsou 15; sečteme čitatele 3 + 4 + 1 = 8."
+      ],
+      "objective": "Součet tří zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 46,
+      "before": [
+        3,
+        "Kolik je 28 − 3?",
+        "25",
+        [
+          "26",
+          "24",
+          "35"
+        ],
+        "28 − 3 = 25."
+      ],
+      "after": [
+        3,
+        "Zásoba tvoří 14/22 původního množství. Odebereme z ní 1/22 původního množství. Jaká část původního množství zůstane?",
+        "13/22",
+        [
+          "14/22",
+          "1/22",
+          "15/22"
+        ],
+        "Oba zlomky se vztahují ke stejnému původnímu celku. Odečteme čitatele 14 − 1 = 13."
+      ],
+      "objective": "Správný referenční celek",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 47,
+      "before": [
+        3,
+        "Kolik je 2/6 + 2/6?",
+        "2/3",
+        [
+          "1/3",
+          "0",
+          "5/6"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 2 + 2 = 4, tedy 2/3."
+      ],
+      "after": [
+        3,
+        "Doplň zlomek: 1/12 + ? = 1. Hledaný zlomek má jmenovatel 12.",
+        "11/12",
+        [
+          "1/12",
+          "10/12",
+          "12/12"
+        ],
+        "Jedna celá je 12/12. V čitateli chybí 12 − 1 = 11, proto 11/12."
+      ],
+      "objective": "Dopočítání do jedné",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 48,
+      "before": [
+        3,
+        "Kolik je 2/6 + 3/6?",
+        "5/6",
+        [
+          "5/12",
+          "−1/6",
+          "1"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 2 + 3 = 5, tedy 5/6."
+      ],
+      "after": [
+        3,
+        "Vypočítej součet tří zlomků: 4/19 + 1/19 + 4/19.",
+        "9/19",
+        [
+          "5/19",
+          "9/57",
+          "10/19"
+        ],
+        "Všechny jmenovatele jsou 19; sečteme čitatele 4 + 1 + 4 = 9."
+      ],
+      "objective": "Součet tří zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 49,
+      "before": [
+        3,
+        "Kolik je 18 · 24?",
+        "432",
+        [
+          "433",
+          "431",
+          "442"
+        ],
+        "18 · 24 = 432."
+      ],
+      "after": [
+        3,
+        "Zásoba tvoří 12/26 původního množství. Odebereme z ní 8/26 původního množství. Jaká část původního množství zůstane?",
+        "4/26",
+        [
+          "12/26",
+          "8/26",
+          "20/26"
+        ],
+        "Oba zlomky se vztahují ke stejnému původnímu celku. Odečteme čitatele 12 − 8 = 4."
+      ],
+      "objective": "Správný referenční celek",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 50,
+      "before": [
+        3,
+        "Kolik je 2/4 z 12?",
+        "6",
+        [
+          "3",
+          "9",
+          "24"
+        ],
+        "12 : 4 = 3, 3 · 2 = 6."
+      ],
+      "after": [
+        3,
+        "Doplň zlomek: 1/16 + ? = 1. Hledaný zlomek má jmenovatel 16.",
+        "15/16",
+        [
+          "1/16",
+          "14/16",
+          "16/16"
+        ],
+        "Jedna celá je 16/16. V čitateli chybí 16 − 1 = 15, proto 15/16."
+      ],
+      "objective": "Dopočítání do jedné",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 51,
+      "before": [
+        3,
+        "Kolik je 1/6 + 4/6?",
+        "5/6",
+        [
+          "5/12",
+          "−1/2",
+          "1"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 1 + 4 = 5, tedy 5/6."
+      ],
+      "after": [
+        3,
+        "Vypočítej součet tří zlomků: 7/23 + 5/23 + 5/23.",
+        "17/23",
+        [
+          "12/23",
+          "10/23",
+          "17/69"
+        ],
+        "Všechny jmenovatele jsou 23; sečteme čitatele 7 + 5 + 5 = 17."
+      ],
+      "objective": "Součet tří zlomků",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 52,
+      "before": [
+        3,
+        "Kolik je 3/4 z 32?",
+        "24",
+        [
+          "8",
+          "32",
+          "16"
+        ],
+        "32 : 4 = 8, 8 · 3 = 24."
+      ],
+      "after": [
+        3,
+        "Zásoba tvoří 11/13 původního množství. Odebereme z ní 3/13 původního množství. Jaká část původního množství zůstane?",
+        "8/13",
+        [
+          "11/13",
+          "3/13",
+          "9/13"
+        ],
+        "Oba zlomky se vztahují ke stejnému původnímu celku. Odečteme čitatele 11 − 3 = 8."
+      ],
+      "objective": "Správný referenční celek",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 53,
+      "before": [
+        3,
+        "Kolik je 7 + 9?",
+        "16",
+        [
+          "17",
+          "15",
+          "26"
+        ],
+        "7 + 9 = 16."
+      ],
+      "after": [
+        3,
+        "Doplň zlomek: 1/20 + ? = 1. Hledaný zlomek má jmenovatel 20.",
+        "19/20",
+        [
+          "1/20",
+          "18/20",
+          "20/20"
+        ],
+        "Jedna celá je 20/20. V čitateli chybí 20 − 1 = 19, proto 19/20."
+      ],
+      "objective": "Dopočítání do jedné",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 54,
+      "before": [
+        4,
+        "Kolik je 6/8 + 2/8?",
+        "1",
+        [
+          "1/2",
+          "9/8",
+          "8/9"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 6 + 2 = 8, tedy 1."
+      ],
+      "after": [
+        4,
+        "Rozpočet je rozdělen na 23 stejných částí. Na knihy použili 5/23, na pomůcky 2/23 a na dopravu 5/23 původního rozpočtu. Jaká část rozpočtu zůstala?",
+        "11/23",
+        [
+          "16/23",
+          "12/23",
+          "13/23"
+        ],
+        "Výdaje jsou 12/23. Odečtením od celého rozpočtu 23/23 získáme 11/23."
+      ],
+      "objective": "Vícekrokový zbytek celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 55,
+      "before": [
+        4,
+        "Kolik je 1/5 z 35?",
+        "7",
+        [
+          "14",
+          "0",
+          "35"
+        ],
+        "35 : 5 = 7, 7 · 1 = 7."
+      ],
+      "after": [
+        4,
+        "Ema vypočítala 4/13 + 2/13 = 6/26. Který zlomek její chybu správně opraví?",
+        "6/13",
+        [
+          "6/26",
+          "8/13",
+          "2/13"
+        ],
+        "Ema nesprávně sečetla i jmenovatele. Při stejném jmenovateli se sčítají jen čitatele; výsledek je 6/13."
+      ],
+      "objective": "Analýza chyby při sčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 56,
+      "before": [
+        4,
+        "Kolik je 4/8 + 5/8?",
+        "9/8",
+        [
+          "9/16",
+          "−1/8",
+          "5/4"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 4 + 5 = 9, tedy 9/8."
+      ],
+      "after": [
+        4,
+        "Dvě skupiny mají dohromady 7/20 původního množství materiálu. První má 5/20. Jakou část původního množství má druhá skupina?",
+        "2/20",
+        [
+          "7/20",
+          "5/20",
+          "1/20"
+        ],
+        "Od společného množství 7/20 odečteme první část 5/20. Druhá část je 2/20."
+      ],
+      "objective": "Inverzní úloha",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 57,
+      "before": [
+        4,
+        "Kolik je 36 − 34?",
+        "2",
+        [
+          "3",
+          "1",
+          "12"
+        ],
+        "36 − 34 = 2."
+      ],
+      "after": [
+        4,
+        "Rozpočet je rozdělen na 27 stejných částí. Na knihy použili 6/27, na pomůcky 8/27 a na dopravu 8/27 původního rozpočtu. Jaká část rozpočtu zůstala?",
+        "5/27",
+        [
+          "13/27",
+          "22/27",
+          "6/27"
+        ],
+        "Výdaje jsou 22/27. Odečtením od celého rozpočtu 27/27 získáme 5/27."
+      ],
+      "objective": "Vícekrokový zbytek celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 58,
+      "before": [
+        4,
+        "Kolik je 2/5 z 25?",
+        "10",
+        [
+          "5",
+          "15",
+          "50"
+        ],
+        "25 : 5 = 5, 5 · 2 = 10."
+      ],
+      "after": [
+        4,
+        "Ema vypočítala 2/17 + 4/17 = 6/34. Který zlomek její chybu správně opraví?",
+        "6/17",
+        [
+          "6/34",
+          "8/17",
+          "2/17"
+        ],
+        "Ema nesprávně sečetla i jmenovatele. Při stejném jmenovateli se sčítají jen čitatele; výsledek je 6/17."
+      ],
+      "objective": "Analýza chyby při sčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 59,
+      "before": [
+        4,
+        "Kolik je 6/8 + 7/8?",
+        "13/8",
+        [
+          "13/16",
+          "−1/8",
+          "7/4"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 6 + 7 = 13, tedy 13/8."
+      ],
+      "after": [
+        4,
+        "Dvě skupiny mají dohromady 15/24 původního množství materiálu. První má 6/24. Jakou část původního množství má druhá skupina?",
+        "9/24",
+        [
+          "15/24",
+          "6/24",
+          "10/24"
+        ],
+        "Od společného množství 15/24 odečteme první část 6/24. Druhá část je 9/24."
+      ],
+      "objective": "Inverzní úloha",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 60,
+      "before": [
+        4,
+        "Kolik je 3/5 z 45?",
+        "27",
+        [
+          "9",
+          "36",
+          "18"
+        ],
+        "45 : 5 = 9, 9 · 3 = 27."
+      ],
+      "after": [
+        4,
+        "Rozpočet je rozdělen na 14 stejných částí. Na knihy použili 3/14, na pomůcky 3/14 a na dopravu 3/14 původního rozpočtu. Jaká část rozpočtu zůstala?",
+        "5/14",
+        [
+          "8/14",
+          "9/14",
+          "6/14"
+        ],
+        "Výdaje jsou 9/14. Odečtením od celého rozpočtu 14/14 získáme 5/14."
+      ],
+      "objective": "Vícekrokový zbytek celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 61,
+      "before": [
+        4,
+        "Kolik je 57 + 16?",
+        "73",
+        [
+          "74",
+          "72",
+          "83"
+        ],
+        "57 + 16 = 73."
+      ],
+      "after": [
+        4,
+        "Ema vypočítala 2/21 + 2/21 = 4/42. Který zlomek její chybu správně opraví?",
+        "4/21",
+        [
+          "4/42",
+          "0/21",
+          "5/21"
+        ],
+        "Ema nesprávně sečetla i jmenovatele. Při stejném jmenovateli se sčítají jen čitatele; výsledek je 4/21."
+      ],
+      "objective": "Analýza chyby při sčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 62,
+      "before": [
+        4,
+        "Kolik je 7/8 + 1/8?",
+        "1",
+        [
+          "1/2",
+          "3/4",
+          "9/8"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 7 + 1 = 8, tedy 1."
+      ],
+      "after": [
+        4,
+        "Dvě skupiny mají dohromady 4/11 původního množství materiálu. První má 2/11. Jakou část původního množství má druhá skupina?",
+        "2/11",
+        [
+          "4/11",
+          "1/11",
+          "3/11"
+        ],
+        "Od společného množství 4/11 odečteme první část 2/11. Druhá část je 2/11."
+      ],
+      "objective": "Inverzní úloha",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 63,
+      "before": [
+        4,
+        "Kolik je 4/5 z 35?",
+        "28",
+        [
+          "7",
+          "35",
+          "21"
+        ],
+        "35 : 5 = 7, 7 · 4 = 28."
+      ],
+      "after": [
+        4,
+        "Rozpočet je rozdělen na 18 stejných částí. Na knihy použili 2/18, na pomůcky 4/18 a na dopravu 4/18 původního rozpočtu. Jaká část rozpočtu zůstala?",
+        "8/18",
+        [
+          "12/18",
+          "10/18",
+          "9/18"
+        ],
+        "Výdaje jsou 10/18. Odečtením od celého rozpočtu 18/18 získáme 8/18."
+      ],
+      "objective": "Vícekrokový zbytek celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 64,
+      "before": [
+        4,
+        "Kolik je 4/8 + 7/8?",
+        "11/8",
+        [
+          "11/16",
+          "−3/8",
+          "3/2"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 4 + 7 = 11, tedy 11/8."
+      ],
+      "after": [
+        4,
+        "Ema vypočítala 3/25 + 3/25 = 6/50. Který zlomek její chybu správně opraví?",
+        "6/25",
+        [
+          "6/50",
+          "9/25",
+          "0/25"
+        ],
+        "Ema nesprávně sečetla i jmenovatele. Při stejném jmenovateli se sčítají jen čitatele; výsledek je 6/25."
+      ],
+      "objective": "Analýza chyby při sčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 65,
+      "before": [
+        4,
+        "Kolik je 78 + 23?",
+        "101",
+        [
+          "102",
+          "100",
+          "111"
+        ],
+        "78 + 23 = 101."
+      ],
+      "after": [
+        4,
+        "Dvě skupiny mají dohromady 10/15 původního množství materiálu. První má 2/15. Jakou část původního množství má druhá skupina?",
+        "8/15",
+        [
+          "10/15",
+          "2/15",
+          "4/15"
+        ],
+        "Od společného množství 10/15 odečteme první část 2/15. Druhá část je 8/15."
+      ],
+      "objective": "Inverzní úloha",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 66,
+      "before": [
+        4,
+        "Kolik je 2/8 + 2/8?",
+        "1/2",
+        [
+          "1/4",
+          "0",
+          "5/8"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 2 + 2 = 4, tedy 1/2."
+      ],
+      "after": [
+        4,
+        "Rozpočet je rozdělen na 22 stejných částí. Na knihy použili 6/22, na pomůcky 6/22 a na dopravu 3/22 původního rozpočtu. Jaká část rozpočtu zůstala?",
+        "7/22",
+        [
+          "10/22",
+          "15/22",
+          "13/22"
+        ],
+        "Výdaje jsou 15/22. Odečtením od celého rozpočtu 22/22 získáme 7/22."
+      ],
+      "objective": "Vícekrokový zbytek celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 67,
+      "before": [
+        4,
+        "Kolik je 3/5 z 40?",
+        "24",
+        [
+          "8",
+          "32",
+          "16"
+        ],
+        "40 : 5 = 8, 8 · 3 = 24."
+      ],
+      "after": [
+        4,
+        "Ema vypočítala 2/12 + 2/12 = 4/24. Který zlomek její chybu správně opraví?",
+        "4/12",
+        [
+          "4/24",
+          "0/12",
+          "5/12"
+        ],
+        "Ema nesprávně sečetla i jmenovatele. Při stejném jmenovateli se sčítají jen čitatele; výsledek je 4/12."
+      ],
+      "objective": "Analýza chyby při sčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 68,
+      "before": [
+        4,
+        "Kolik je 99 − 38?",
+        "61",
+        [
+          "62",
+          "60",
+          "71"
+        ],
+        "99 − 38 = 61."
+      ],
+      "after": [
+        4,
+        "Dvě skupiny mají dohromady 7/19 původního množství materiálu. První má 5/19. Jakou část původního množství má druhá skupina?",
+        "2/19",
+        [
+          "7/19",
+          "5/19",
+          "1/19"
+        ],
+        "Od společného množství 7/19 odečteme první část 5/19. Druhá část je 2/19."
+      ],
+      "objective": "Inverzní úloha",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 69,
+      "before": [
+        4,
+        "Kolik je 60 − 13?",
+        "47",
+        [
+          "48",
+          "46",
+          "57"
+        ],
+        "60 − 13 = 47."
+      ],
+      "after": [
+        4,
+        "Rozpočet je rozdělen na 26 stejných částí. Na knihy použili 2/26, na pomůcky 4/26 a na dopravu 4/26 původního rozpočtu. Jaká část rozpočtu zůstala?",
+        "16/26",
+        [
+          "20/26",
+          "10/26",
+          "17/26"
+        ],
+        "Výdaje jsou 10/26. Odečtením od celého rozpočtu 26/26 získáme 16/26."
+      ],
+      "objective": "Vícekrokový zbytek celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 70,
+      "before": [
+        4,
+        "Kolik je 2/5 z 40?",
+        "16",
+        [
+          "8",
+          "24",
+          "80"
+        ],
+        "40 : 5 = 8, 8 · 2 = 16."
+      ],
+      "after": [
+        4,
+        "Ema vypočítala 3/16 + 4/16 = 7/32. Který zlomek její chybu správně opraví?",
+        "7/16",
+        [
+          "7/32",
+          "12/16",
+          "1/16"
+        ],
+        "Ema nesprávně sečetla i jmenovatele. Při stejném jmenovateli se sčítají jen čitatele; výsledek je 7/16."
+      ],
+      "objective": "Analýza chyby při sčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 71,
+      "before": [
+        4,
+        "Kolik je 3/8 + 2/8?",
+        "5/8",
+        [
+          "5/16",
+          "1/8",
+          "3/4"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 3 + 2 = 5, tedy 5/8."
+      ],
+      "after": [
+        4,
+        "Dvě skupiny mají dohromady 11/23 původního množství materiálu. První má 7/23. Jakou část původního množství má druhá skupina?",
+        "4/23",
+        [
+          "11/23",
+          "7/23",
+          "3/23"
+        ],
+        "Od společného množství 11/23 odečteme první část 7/23. Druhá část je 4/23."
+      ],
+      "objective": "Inverzní úloha",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 72,
+      "before": [
+        5,
+        "Kolik je 3/10 + 7/10?",
+        "1",
+        [
+          "1/2",
+          "−2/5",
+          "11/10"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 3 + 7 = 10, tedy 1."
+      ],
+      "after": [
+        5,
+        "Zahrada má 26 shodných dílů. Z 9 využitých dílů patří 6 záhonům a ostatní chodníku. Jakou část celé zahrady tvoří nevyužitá plocha?",
+        "17/26",
+        [
+          "3/26",
+          "9/26",
+          "20/26"
+        ],
+        "Záhony i chodník společně zabírají 9 dílů; z celkem 26 dílů zbývá 17. Zlomek nevyužité plochy je 17/26."
+      ],
+      "objective": "Rozlišení části podmnožiny a celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 73,
+      "before": [
+        5,
+        "Kolik je 3/6 z 36?",
+        "18",
+        [
+          "6",
+          "24",
+          "12"
+        ],
+        "36 : 6 = 6, 6 · 3 = 18."
+      ],
+      "after": [
+        5,
+        "Po přidání 4/16 původního celku k neznámému množství získáme 7/16 celku. Pokud z neznámého množství místo přidání odebereme 2/16, jaká část celku zůstane?",
+        "1/16",
+        [
+          "3/16",
+          "7/16",
+          "2/16"
+        ],
+        "Neznámé množství je 7/16 − 4/16 = 3/16. Potom odečteme 2/16 a získáme 1/16."
+      ],
+      "objective": "Dva navazující inverzní kroky",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 74,
+      "before": [
+        5,
+        "Kolik je 9/10 − 3/10?",
+        "3/5",
+        [
+          "3/10",
+          "6/5",
+          "7/10"
+        ],
+        "Jmenovatel zůstává, čitatele odečteme: 9 − 3 = 6, tedy 3/5."
+      ],
+      "after": [
+        5,
+        "Petr odčítal 13/23 − 7/23 a omylem odečetl i jmenovatele. Jaký je správný rozdíl zapsaný se jmenovatelem 23?",
+        "6/23",
+        [
+          "13/23",
+          "7/23",
+          "20/23"
+        ],
+        "Stejný jmenovatel zachováme. Čitatele odečteme: 13 − 7 = 6. Výsledkem je 6/23."
+      ],
+      "objective": "Analýza chyby při odčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 75,
+      "before": [
+        5,
+        "Kolik je 811 + 65?",
+        "876",
+        [
+          "877",
+          "875",
+          "886"
+        ],
+        "811 + 65 = 876."
+      ],
+      "after": [
+        5,
+        "Zahrada má 13 shodných dílů. Z 5 využitých dílů patří 3 záhonům a ostatní chodníku. Jakou část celé zahrady tvoří nevyužitá plocha?",
+        "8/13",
+        [
+          "2/13",
+          "5/13",
+          "10/13"
+        ],
+        "Záhony i chodník společně zabírají 5 dílů; z celkem 13 dílů zbývá 8. Zlomek nevyužité plochy je 8/13."
+      ],
+      "objective": "Rozlišení části podmnožiny a celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 76,
+      "before": [
+        5,
+        "Kolik je 5/6 z 48?",
+        "40",
+        [
+          "8",
+          "48",
+          "32"
+        ],
+        "48 : 6 = 8, 8 · 5 = 40."
+      ],
+      "after": [
+        5,
+        "Po přidání 6/20 původního celku k neznámému množství získáme 11/20 celku. Pokud z neznámého množství místo přidání odebereme 4/20, jaká část celku zůstane?",
+        "1/20",
+        [
+          "5/20",
+          "11/20",
+          "4/20"
+        ],
+        "Neznámé množství je 11/20 − 6/20 = 5/20. Potom odečteme 4/20 a získáme 1/20."
+      ],
+      "objective": "Dva navazující inverzní kroky",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 77,
+      "before": [
+        5,
+        "Kolik je 9/10 + 1/10?",
+        "1",
+        [
+          "1/2",
+          "4/5",
+          "11/10"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 9 + 1 = 10, tedy 1."
+      ],
+      "after": [
+        5,
+        "Petr odčítal 12/27 − 4/27 a omylem odečetl i jmenovatele. Jaký je správný rozdíl zapsaný se jmenovatelem 27?",
+        "8/27",
+        [
+          "12/27",
+          "4/27",
+          "16/27"
+        ],
+        "Stejný jmenovatel zachováme. Čitatele odečteme: 12 − 4 = 8. Výsledkem je 8/27."
+      ],
+      "objective": "Analýza chyby při odčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 78,
+      "before": [
+        5,
+        "Kolik je 1/6 z 48?",
+        "8",
+        [
+          "16",
+          "0",
+          "48"
+        ],
+        "48 : 6 = 8, 8 · 1 = 8."
+      ],
+      "after": [
+        5,
+        "Zahrada má 17 shodných dílů. Z 5 využitých dílů patří 4 záhonům a ostatní chodníku. Jakou část celé zahrady tvoří nevyužitá plocha?",
+        "12/17",
+        [
+          "1/17",
+          "5/17",
+          "13/17"
+        ],
+        "Záhony i chodník společně zabírají 5 dílů; z celkem 17 dílů zbývá 12. Zlomek nevyužité plochy je 12/17."
+      ],
+      "objective": "Rozlišení části podmnožiny a celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 79,
+      "before": [
+        5,
+        "Kolik je 318 − 73?",
+        "245",
+        [
+          "246",
+          "244",
+          "255"
+        ],
+        "318 − 73 = 245."
+      ],
+      "after": [
+        5,
+        "Po přidání 6/24 původního celku k neznámému množství získáme 16/24 celku. Pokud z neznámého množství místo přidání odebereme 6/24, jaká část celku zůstane?",
+        "4/24",
+        [
+          "10/24",
+          "16/24",
+          "6/24"
+        ],
+        "Neznámé množství je 16/24 − 6/24 = 10/24. Potom odečteme 6/24 a získáme 4/24."
+      ],
+      "objective": "Dva navazující inverzní kroky",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 80,
+      "before": [
+        5,
+        "Kolik je 3/6 z 54?",
+        "27",
+        [
+          "9",
+          "36",
+          "18"
+        ],
+        "54 : 6 = 9, 9 · 3 = 27."
+      ],
+      "after": [
+        5,
+        "Petr odčítal 7/14 − 3/14 a omylem odečetl i jmenovatele. Jaký je správný rozdíl zapsaný se jmenovatelem 14?",
+        "4/14",
+        [
+          "7/14",
+          "3/14",
+          "10/14"
+        ],
+        "Stejný jmenovatel zachováme. Čitatele odečteme: 7 − 3 = 4. Výsledkem je 4/14."
+      ],
+      "objective": "Analýza chyby při odčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 81,
+      "before": [
+        5,
+        "Kolik je 524 + 323?",
+        "847",
+        [
+          "848",
+          "846",
+          "857"
+        ],
+        "524 + 323 = 847."
+      ],
+      "after": [
+        5,
+        "Zahrada má 21 shodných dílů. Z 5 využitých dílů patří 3 záhonům a ostatní chodníku. Jakou část celé zahrady tvoří nevyužitá plocha?",
+        "16/21",
+        [
+          "2/21",
+          "5/21",
+          "18/21"
+        ],
+        "Záhony i chodník společně zabírají 5 dílů; z celkem 21 dílů zbývá 16. Zlomek nevyužité plochy je 16/21."
+      ],
+      "objective": "Rozlišení části podmnožiny a celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 82,
+      "before": [
+        5,
+        "Kolik je 3/6 z 30?",
+        "15",
+        [
+          "5",
+          "20",
+          "10"
+        ],
+        "30 : 6 = 5, 5 · 3 = 15."
+      ],
+      "after": [
+        5,
+        "Po přidání 3/11 původního celku k neznámému množství získáme 5/11 celku. Pokud z neznámého množství místo přidání odebereme 1/11, jaká část celku zůstane?",
+        "1/11",
+        [
+          "2/11",
+          "5/11",
+          "0/11"
+        ],
+        "Neznámé množství je 5/11 − 3/11 = 2/11. Potom odečteme 1/11 a získáme 1/11."
+      ],
+      "objective": "Dva navazující inverzní kroky",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 83,
+      "before": [
+        5,
+        "Kolik je 8/10 − 5/10?",
+        "3/10",
+        [
+          "3/20",
+          "13/10",
+          "2/5"
+        ],
+        "Jmenovatel zůstává, čitatele odečteme: 8 − 5 = 3, tedy 3/10."
+      ],
+      "after": [
+        5,
+        "Petr odčítal 7/18 − 1/18 a omylem odečetl i jmenovatele. Jaký je správný rozdíl zapsaný se jmenovatelem 18?",
+        "6/18",
+        [
+          "7/18",
+          "1/18",
+          "8/18"
+        ],
+        "Stejný jmenovatel zachováme. Čitatele odečteme: 7 − 1 = 6. Výsledkem je 6/18."
+      ],
+      "objective": "Analýza chyby při odčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 84,
+      "before": [
+        5,
+        "Kolik je 4/6 z 60?",
+        "40",
+        [
+          "10",
+          "50",
+          "30"
+        ],
+        "60 : 6 = 10, 10 · 4 = 40."
+      ],
+      "after": [
+        5,
+        "Zahrada má 25 shodných dílů. Z 9 využitých dílů patří 2 záhonům a ostatní chodníku. Jakou část celé zahrady tvoří nevyužitá plocha?",
+        "16/25",
+        [
+          "7/25",
+          "9/25",
+          "23/25"
+        ],
+        "Záhony i chodník společně zabírají 9 dílů; z celkem 25 dílů zbývá 16. Zlomek nevyužité plochy je 16/25."
+      ],
+      "objective": "Rozlišení části podmnožiny a celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 85,
+      "before": [
+        5,
+        "Kolik je 1 225 − 435?",
+        "790",
+        [
+          "791",
+          "789",
+          "800"
+        ],
+        "1 225 − 435 = 790."
+      ],
+      "after": [
+        5,
+        "Po přidání 1/15 původního celku k neznámému množství získáme 8/15 celku. Pokud z neznámého množství místo přidání odebereme 3/15, jaká část celku zůstane?",
+        "4/15",
+        [
+          "7/15",
+          "8/15",
+          "3/15"
+        ],
+        "Neznámé množství je 8/15 − 1/15 = 7/15. Potom odečteme 3/15 a získáme 4/15."
+      ],
+      "objective": "Dva navazující inverzní kroky",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 86,
+      "before": [
+        5,
+        "Kolik je 7/10 − 5/10?",
+        "1/5",
+        [
+          "1/10",
+          "6/5",
+          "3/10"
+        ],
+        "Jmenovatel zůstává, čitatele odečteme: 7 − 5 = 2, tedy 1/5."
+      ],
+      "after": [
+        5,
+        "Petr odčítal 16/22 − 4/22 a omylem odečetl i jmenovatele. Jaký je správný rozdíl zapsaný se jmenovatelem 22?",
+        "12/22",
+        [
+          "16/22",
+          "4/22",
+          "20/22"
+        ],
+        "Stejný jmenovatel zachováme. Čitatele odečteme: 16 − 4 = 12. Výsledkem je 12/22."
+      ],
+      "objective": "Analýza chyby při odčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 87,
+      "before": [
+        5,
+        "Kolik je 1/10 + 5/10?",
+        "3/5",
+        [
+          "3/10",
+          "−2/5",
+          "7/10"
+        ],
+        "Jmenovatel zůstává, čitatele sečteme: 1 + 5 = 6, tedy 3/5."
+      ],
+      "after": [
+        5,
+        "Zahrada má 12 shodných dílů. Z 5 využitých dílů patří 3 záhonům a ostatní chodníku. Jakou část celé zahrady tvoří nevyužitá plocha?",
+        "7/12",
+        [
+          "2/12",
+          "5/12",
+          "9/12"
+        ],
+        "Záhony i chodník společně zabírají 5 dílů; z celkem 12 dílů zbývá 7. Zlomek nevyužité plochy je 7/12."
+      ],
+      "objective": "Rozlišení části podmnožiny a celku",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 88,
+      "before": [
+        5,
+        "Kolik je 609 + 457?",
+        "1 066",
+        [
+          "1 067",
+          "1 065",
+          "1 076"
+        ],
+        "609 + 457 = 1 066."
+      ],
+      "after": [
+        5,
+        "Po přidání 6/19 původního celku k neznámému množství získáme 11/19 celku. Pokud z neznámého množství místo přidání odebereme 4/19, jaká část celku zůstane?",
+        "1/19",
+        [
+          "5/19",
+          "11/19",
+          "4/19"
+        ],
+        "Neznámé množství je 11/19 − 6/19 = 5/19. Potom odečteme 4/19 a získáme 1/19."
+      ],
+      "objective": "Dva navazující inverzní kroky",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
+    },
+    {
+      "source": "prisma/content-extra/matematika-5-6/zz-topup-b-arena.cjs",
+      "slug": "mat-zlomky-pocitani",
+      "localIndex": 89,
+      "before": [
+        5,
+        "Kolik je 9/10 − 4/10?",
+        "1/2",
+        [
+          "1/4",
+          "13/10",
+          "3/5"
+        ],
+        "Jmenovatel zůstává, čitatele odečteme: 9 − 4 = 5, tedy 1/2."
+      ],
+      "after": [
+        5,
+        "Petr odčítal 16/26 − 8/26 a omylem odečetl i jmenovatele. Jaký je správný rozdíl zapsaný se jmenovatelem 26?",
+        "8/26",
+        [
+          "16/26",
+          "24/26",
+          "9/26"
+        ],
+        "Stejný jmenovatel zachováme. Čitatele odečteme: 16 − 8 = 8. Výsledkem je 8/26."
+      ],
+      "objective": "Analýza chyby při odčítání",
+      "author": "grade-specific fraction exercise reconstruction with exact rational distractor checks",
+      "status": "draft",
+      "sourceBlob": "f2b4a4d01c2d8b92f8f5c8702278f51b7ce87ab5"
     }
   ]
 }

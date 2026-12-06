@@ -138,3 +138,53 @@ supply actual decisions; the pipeline never fabricates them. The deterministic
 arithmetic checker intentionally covers a restricted binary arithmetic grammar,
 not all mathematics, science, or language. Grade validation beyond source
 mapping is editorial. The draft set is a starting point, not the finished bank.
+
+
+## Full-bank automated semantic processing
+
+The committed SQL snapshot at c95d7bb contains **194,600 questions across 810 courses and all 15 subjects**. See sql-snapshot-audit.json. That count is not an authoritative live database count. Use the actual source inventory and db-plan before migration.
+
+bulk.cjs processes every eligible canonical source record, including unflagged rows, using two distinct independently configured models. The author produces a complete educational replacement; the reviewer receives shuffled options but neither the author answer key nor its explanation. The final explanation and option truth values come from the separate reviewer response. Output IDs, source hashes, exact four-option semantics, deterministic arithmetic, duplicate prompts, and separate API response IDs are checked before accepting review events. AI review is not human certification.
+
+No network request is made by prepare. The OpenAI Batch API is used only after explicit --confirm-cost. Configure a project spending budget before submission. The scripts do not provide an API key, claim it is installed, or assume a model ID; choose two available models that support strict Structured Outputs on /v1/responses. Model submissions send canonical public question data, not users or production records.
+
+    export QUESTION_AUTHOR_MODEL=YOUR_AVAILABLE_AUTHOR_MODEL
+    export QUESTION_REVIEW_MODEL=YOUR_AVAILABLE_REVIEW_MODEL
+    # Configure OPENAI_API_KEY securely in your environment.
+    node scripts/question-rebuild/bulk.cjs prepare --limit=5000
+    node scripts/question-rebuild/bulk.cjs submit --confirm-cost
+    node scripts/question-rebuild/bulk.cjs collect
+    node scripts/question-rebuild/bulk.cjs review
+    node scripts/question-rebuild/bulk.cjs submit --confirm-cost
+    node scripts/question-rebuild/bulk.cjs collect
+    node scripts/question-rebuild/bulk.cjs finalize
+
+collect is non-blocking: if the remote batch is not terminal, it prints its current status and does not advance. Each successful phase is durably stored in .question-rebuild/bulk-active.json and the corresponding immutable wave directory. Partial/expired/failed requests stay unresolved; a fresh wave retries eligible failures, with a maximum of three recorded bulk attempts. Externally dependent or ambiguous material needs expert review. bulk-blocked.json lists exhausted or stale items rather than silently accepting them.
+
+For a persistent trusted VM, invoke advance periodically with the same workspace and explicitly approved cost settings. Each invocation performs at most one stage. It never schedules itself, creates background tasks on installation, or submits paid requests without --confirm-cost.
+
+    node scripts/question-rebuild/bulk.cjs status
+    node scripts/question-rebuild/bulk.cjs advance --limit=5000 --confirm-cost
+
+If network failure occurs during remote batch creation, the phase is *_creating. Check the provider's batch list, then use submit --confirm-cost --adopt-batch=<actual-id> to recover the matching input file and wave. Do not resubmit blindly. Keep the workspace persistent, backed up and private.
+
+Once all waves finish, use the existing report/gate and source/database application commands. Bulk completion does not deploy content. The old source arrays are never reordered. Current facts requiring external sources, subjective interpretations and unresolved multiple-choice alternatives require real evidence and manual review; the tool must not manufacture a passing status. Existing materialization can only uniquely locate static literal rows or q(...) calls; dynamic source records require a separately reviewed canonical overlay or source refactor. Production database apply remains explicit and transactional.
+
+Targeted tests:
+
+    node --test scripts/question-rebuild/core.test.cjs scripts/question-rebuild/bulk.test.cjs
+
+API contract: https://developers.openai.com/api/docs/guides/batch and https://developers.openai.com/api/docs/guides/structured-outputs
+
+## Complete queue execution and dynamic source records
+
+For an explicitly budget-approved persistent run, `run-all` advances through all eligible waves, including retries, without manual per-phase commands. Configure the API project's actual spend ceiling first. The command requires explicit maximum waves and runtime; it returns exit code 2 while any canonical record remains unapproved, and persists the current wave before exiting.
+
+    node scripts/question-rebuild/bulk.cjs run-all --limit=5000 --max-waves=100 --max-hours=720 --confirm-cost
+
+For dynamic CJS modules that cannot be uniquely edited by the literal AST materializer, use the alternative static materializer. It snapshots the evaluated plain JSON exports, replaces only approved tuples at their exact source-local indices, then reloads and compares every canonical ID, hash, and evaluated module export. This deliberately replaces the generator implementation and comments in touched content modules with static data; the original code is backed up. Do not use it on non-plain exports.
+
+    node scripts/question-rebuild.cjs apply-source-static
+    node scripts/question-rebuild.cjs apply-source-static --write --backup=../question-source-backup
+
+The seed proposals now contain 222 drafts: all 90 rows of the generated reading course set, all 90 rows of the generated fraction course set, and 42 other source-bound proposals. The fraction additions have exact rational distractor checks, not independent review approval. No production rows were changed by preparing these drafts.
