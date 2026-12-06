@@ -3982,7 +3982,7 @@ dialog.medal-celebrate {
 @media (prefers-reduced-motion: reduce) { .mini-float, .mini-bite, .mini-alert, .mini-catch, .mini-pop { animation: none; } }
 /* Naučné minihry: odpovědi, knihy na poličce, kartička s věcí k zařazení. */
 .mini-opt { min-height: 3.25rem; padding: 0.5rem 0.75rem; border-radius: 1rem; border: 2px solid var(--edge); background: var(--surface-muted); font-weight: 800; font-size: 1.05rem; box-shadow: 0 3px 0 var(--shadow-ink); transition: transform 0.12s, background 0.15s; }
-.mini-opt:not(:disabled):hover { transform: translateY(-2px); background: var(--surface); }
+.mini-opt:not(:disabled):not([aria-disabled="true"]):hover { transform: translateY(-2px); background: var(--surface); }
 .mini-opt-ok { background: #3fbf6a !important; color: #fff; border-color: #2a8a4a; }
 .mini-opt-bad { background: #e5484d !important; color: #fff; border-color: #a8262b; animation: mini-shake 0.35s; }
 @keyframes mini-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
