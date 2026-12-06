@@ -435,7 +435,7 @@
   height: 3.4rem;
   background: radial-gradient(ellipse 52% 40% at center, color-mix(in srgb, var(--sw-badge-accent) 16%, transparent), transparent);
   color: var(--sw-badge-accent);
-  font: 800 1.55rem / 1 var(--font-heading), system-ui, sans-serif;
+  font: 800 1.55rem / 1 var(--font-body), system-ui, sans-serif;
   text-shadow: 0 2px var(--sw-ink);
 }
 .sw-num::before,
