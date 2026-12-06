@@ -281,7 +281,9 @@ Game routes (course and custom-set games, live play, daily quiz, escape rooms, p
 
 `/kurzy/<category>/<course>` and `/kurzy/<category>/<course>/kurz/<n>` (the game chooser) share `src/components/subject-world/` (`SubjectWorld.tsx`, `subject-world.css`, motifs in `src/lib/subject-world.ts`). The page root is `.sw-page[data-world=<subject slug>]`; a sticky one-viewport `.sw-bg` holds a coded backdrop: a panning pattern layer, two drifting glow orbs, ten floating glyphs and per-subject extras on `::before`/`::after`.
 
-Each of the 15 subjects differs in palette, pattern, glyph set, motion (`rise`, `fall`, `drift`, `twinkle`), badge shape (`--sw-badge`, used on level numbers, game emoji and the hero icon) and one extra scene element (math scan line, dejepis sun, zemepis globe, prirodopis hills, fyzika orbits, chemie liquid, hudebka equalizer). Add a new subject by adding its slug to `SUBJECT_WORLDS` and a `.sw-page[data-world]` token block.
+Each of the 15 subjects differs in palette, pattern, glyph set, motion (`rise`, `fall`, `drift`, `twinkle`) and one extra scene element (math scan line, dejepis sun, zemepis globe, prirodopis hills, fyzika orbits, chemie liquid, hudebka equalizer). Add a new subject by adding its slug to `SUBJECT_WORLDS` and a `.sw-page[data-world]` token block.
+
+Hero icons, difficulty badges, game icons and section marks share dark tiles with notched corners. The subject or section accent colors the thin rim and the soft inner glow. Locked levels use a muted slate accent.
 
 Layout follows the lobby: stepped two-layer frames (outer gradient edge, navy inner fill, hard drop-shadow on the wrapper so the clip-path does not cut it), Pixelify headings, Onest at 1rem minimum, difficulty stages with a 5-pip meter, hover lift with sheen, staggered `.sw-up` entrances. Game cards are accent-coded by kind (action = `--sw-a`, classic = `--sw-b`). Focus shows as an outline on the wrapper `li`. All motion sits under `prefers-reduced-motion: no-preference` and `:root:not([data-motion="off"])`; static glyphs remain visible otherwise. The custom-set picker (`hrat-spolecne/sady/<id>/`) has no subject and was not changed.
 
