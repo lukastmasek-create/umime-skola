@@ -178,7 +178,7 @@ export default async function CoursePage({
   const jsonLd = courseJsonLd(seo, courseMetaDescription(seo, dict.categories[category.slug].description));
   const subjectLabel = subject ? getSubjectText(locale as Locale).labels[subject.value] : null;
   return (
-    <div data-world={subject?.slug} className="sw-page">
+    <div data-world={subject?.slug} className="sw-page sw-overview">
       <SubjectWorld slug={subject?.slug} />
       <ReturnNudgeSlot />
       <div className="sw-wrap">
@@ -189,9 +189,11 @@ export default async function CoursePage({
           <header className="sw-hero">
             <div className="sw-hero-in">
               {subject && <span className="sw-hero-icon" aria-hidden><Icon name={subject.slug} size={64} /></span>}
-              <div>
+              <div className="sw-overview-heading">
                 {subjectLabel && <p className="sw-eyebrow">{subjectLabel}</p>}
-                <h1 className="sw-title">{course.title}</h1>
+                <h1 className="type-h1 font-extrabold">{course.title}</h1>
+              </div>
+              <div className="sw-overview-details">
                 {course.description && <p className="sw-lead">{course.description}</p>}
                 <div className="sw-chips">
                   {course.grade && <p className="sw-chip">{gradeLabel(locale, category.slug, course.grade)}</p>}

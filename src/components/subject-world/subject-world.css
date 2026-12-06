@@ -194,6 +194,33 @@
 }
 .sw-chip strong { color: var(--sw-a); }
 
+.sw-overview { font-family: var(--font-copy); }
+.sw-overview .sw-hero-in {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon heading"
+    "icon details";
+  gap: .75rem 0;
+  place-items: start stretch;
+}
+.sw-overview .sw-hero-icon {
+  grid-area: icon;
+  margin-inline-end: clamp(.85rem, 3vw, 1.75rem);
+}
+.sw-overview-heading { grid-area: heading; align-self: center; }
+.sw-overview-heading .sw-eyebrow {
+  font-family: var(--font-copy);
+  letter-spacing: var(--caps-spacing);
+}
+.sw-overview-details { grid-area: details; display: grid; gap: .85rem; }
+.sw-overview-details .sw-lead {
+  max-inline-size: var(--measure-narrow);
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: var(--lh-body);
+}
+.sw-overview-details .sw-chips { margin: 0; }
+
 /* Shortcuts from the course overview to its two level grids. */
 .sw-section-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
 .sw-section-nav > a:nth-child(2) { --k: var(--sw-b); }
@@ -371,6 +398,15 @@
   font-size: 1rem;
   line-height: 1.5;
   text-shadow: 0 1px 0 var(--sw-ink), 0 0 8px rgba(5, 16, 28, 0.8);
+}
+
+.sw-overview .sw-sec-head h2 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.sw-overview .sw-sec-head p {
+  margin-inline-start: 1.75rem;
+  line-height: var(--lh-body);
 }
 
 /* ---------- Obtížnosti ---------- */
@@ -728,6 +764,11 @@ a.sw-stage-link:is(:hover, :focus-visible),
 
 @media (max-width: 479px) {
   .sw-hero-in { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .sw-overview .sw-hero-in {
+    grid-template-areas:
+      "icon heading"
+      "details details";
+  }
   .sw-hero-icon { width: 4.25rem; }
   .sw-glyphs i:nth-child(n + 7) { display: none; }
   .sw-path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
