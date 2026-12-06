@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { startOfUtcWeek } from "@/lib/gamify";
 import { arenaAppearances } from "@/lib/arena-appearance";
+import { arenaLeagueHistory } from "@/lib/arena-league-history";
 import {
   LEAGUE_DEMOTE,
   LEAGUE_PROMOTE,
@@ -50,6 +51,8 @@ export async function GET(request: Request) {
   if (!userId) return NextResponse.json({ loggedIn: false });
   try {
     const now = Date.now();
+    const query = new URL(request.url).searchParams;
+    if (query.get("history") === "1") return NextResponse.json({ loggedIn: true, history: await arenaLeagueHistory(userId, now) }, { headers: { "Cache-Control": "no-store" } });
     const { entry, movement } = await ensureEntry(userId, now);
     const peers = await prisma.leagueEntry.findMany({
       where: { weekKey: entry.weekKey, tier: entry.tier },
@@ -62,7 +65,7 @@ export async function GET(request: Request) {
       where: { id: { in: cohort } },
       select: { id: true, name: true, avatar: true },
     });
-    const arena = new URL(request.url).searchParams.get("arena") === "1" ? await arenaAppearances(members, userId) : null;
+    const arena = query.get("arena") === "1" ? await arenaAppearances(members, userId) : null;
     const names = new Map(members.map(member => [member.id, member.name]));
     const rank = ranked.findIndex((r) => r.userId === userId);
     return NextResponse.json({

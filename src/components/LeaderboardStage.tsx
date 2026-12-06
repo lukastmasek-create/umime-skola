@@ -61,7 +61,8 @@ export function LeaderboardStage(props: Props) {
     return () => { document.removeEventListener("visibilitychange", onVisibility); instance.dispose(); audio.current = null; };
   }, []);
   const inspect = (id: string) => { setSelection(id); setGallery(false); setPartner(""); audio.current?.cue("select"); };
-  useEffect(() => { if (selected || gallery) inspectorHost.current?.scrollIntoView({ block: "nearest", behavior: "auto" }); }, [selection, gallery, selected]);
+  const inspectorOpen = Boolean(selected || gallery);
+  useEffect(() => { if (inspectorOpen) inspectorHost.current?.scrollIntoView({ block: "nearest", behavior: "auto" }); }, [selection, gallery, inspectorOpen]);
   const toggleSound = async () => {
     if (sound) { audio.current?.mute(); setSound(false); }
     else { audio.current?.setVolume(volume / 100); setSound(await audio.current?.enable() ?? false); }
@@ -114,7 +115,7 @@ export function LeaderboardStage(props: Props) {
           {props.entries.filter(e => moves[e.id]).map(e => <span key={e.id} data-direction={moves[e.id] > 0 ? "up" : "down"}>{moves[e.id] > 0 ? "▲" : "▼"} {e.name} · {Math.abs(moves[e.id])}</span>)}
         </div>}
       </div>
-      {(selected || gallery) && <div ref={inspectorHost}><Inspector entry={gallery ? null : selected} locale={props.locale} compact={compact} onClose={() => { setSelection(null); setGallery(false); }} onCue={() => audio.current?.cue("transform")}/></div>}
+      {(selected || gallery) && <div ref={inspectorHost}><Inspector entry={gallery ? null : selected} self={!gallery && !!selected && selected.kind !== "emblem" && selected.id === props.highlightId} locale={props.locale} compact={compact} onClose={() => { setSelection(null); setGallery(false); }} onCue={() => audio.current?.cue("transform")}/></div>}
       {props.showRankList && <LeaderboardRankList entries={props.entries} moves={moves} locale={props.locale} highlightId={props.highlightId} onInspect={inspect}/> }
     </>
   );

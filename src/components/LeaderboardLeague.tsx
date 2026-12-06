@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { getSocialText } from "@/i18n/social";
 import { fill } from "@/i18n/profile";
 import { LeaderboardStage } from "@/components/LeaderboardStage";
+import { LeaderboardLeagueHistory } from "@/components/LeaderboardLeagueHistory";
 import { ArenaEmblemFallback } from "@/components/LeaderboardRankList";
 import type { StageEntry } from "@/components/LeaderboardStage3D";
 import type { ArenaAppearance } from "@/lib/arena-appearance";
@@ -47,6 +48,7 @@ export function LeaderboardLeague({ locale }: { locale: Locale }) {
       <button type="button" className="arena-control" onClick={() => setVersion(v => v + 1)}>{cs ? "Obnovit" : "Refresh"}</button>
     </div>
     {entries.length > 0 && <div className="arena-competition-stage"><LeaderboardStage key={cohortKey} entries={entries} locale={locale} highlightId={league.rows.find(r => r.me)?.id} label={t.league} transformLabel={cs ? "Proměnit" : "Transform"} fallback={<ArenaEmblemFallback entries={entries}/>}/></div>}
+    <LeaderboardLeagueHistory locale={locale}/>
     <ol className="arena-league-list">
       {league.rows.map((row, i) => <li key={row.id} data-self={row.me || undefined} data-zone={i < league.promote ? "promotion" : league.demote > 0 && i >= league.rows.length - league.demote ? "relegation" : undefined}>
         <span className="arena-league-rank">#{i + 1}</span><span>{row.name ?? row.id}</span><strong>{row.xp} XP</strong>

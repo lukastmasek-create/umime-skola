@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArenaPublicProfile } from "@/components/ArenaPublicProfile";
+import { ArenaPublicProfile, ArenaOwnAchievements } from "@/components/ArenaPublicProfile";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { CinematicEffects } from "@/components/sanctuary/CinematicEffects";
 import type { CinematicEvent } from "@/lib/character-cinematic";
@@ -16,12 +16,13 @@ import { legacyEvolutionSpec } from "@/lib/voxel-legacy-characters";
 import { branchVariantSpec } from "@/lib/voxel-evolution-branches";
 import { themedVehicleSpec } from "@/lib/voxel-companion-vehicles";
 
-export function LeaderboardArenaInspector({ entry, locale, compact, onClose, onCue }: {
+export function LeaderboardArenaInspector({ entry, locale, compact, onClose, onCue, self = false }: {
   entry: StageEntry | null;
   locale: Locale;
   compact: boolean;
   onClose: () => void;
   onCue: () => void;
+  self?: boolean;
 }) {
   const [previewId, setPreviewId] = useState<EvolutionCharacterId>(EVOLUTION_CHARACTER_IDS[0]);
   const cs = locale === "cs";
@@ -46,17 +47,18 @@ export function LeaderboardArenaInspector({ entry, locale, compact, onClose, onC
           </select>
         </label>
       )}
-      <InspectorView key={entry ? entry.id + ":" + entry.avatar : previewId} entry={entry} previewId={entry ? null : previewId} locale={locale} compact={compact} onCue={onCue}/>
+      <InspectorView key={entry ? entry.id + ":" + entry.avatar : previewId} entry={entry} previewId={entry ? null : previewId} locale={locale} compact={compact} onCue={onCue} self={self}/>
     </section>
   );
 }
 
-function InspectorView({ entry, previewId, locale, compact, onCue }: {
+function InspectorView({ entry, previewId, locale, compact, onCue, self }: {
   entry: StageEntry | null;
   previewId: EvolutionCharacterId | null;
   locale: Locale;
   compact: boolean;
   onCue: () => void;
+  self: boolean;
 }) {
   const cs = locale === "cs";
   const avatar = getAvatar(entry?.avatar);
@@ -106,7 +108,8 @@ function InspectorView({ entry, previewId, locale, compact, onCue }: {
         <button type="button" className="arena-control" onClick={() => viewRef.current?.skipTransformation?.()}>{cs ? "Přeskočit proměnu" : "Skip transformation"}</button>
         <button type="button" className="arena-control" onClick={() => { setMood(mood ? undefined : "happy"); setEmoteKey(k => k + 1); onCue(); }}>{cs ? "Místní oslava" : "Local cheer"}</button>
       </div>
-      {entry?.profileSlug && <ArenaPublicProfile key={entry.profileSlug} slug={entry.profileSlug} locale={locale} onReaction={onCue}/> }
+      {self && entry && <ArenaOwnAchievements locale={locale}/>}
+      {entry?.profileSlug && <ArenaPublicProfile key={entry.profileSlug} slug={entry.profileSlug} locale={locale} onReaction={onCue} hideAchievements={self}/> }
     </>
   );
 }

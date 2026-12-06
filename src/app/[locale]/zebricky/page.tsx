@@ -278,7 +278,7 @@ export default async function LeaderboardPage({
       </div>
     );
   } else if (tab === "skoly") {
-    stageEntries = schools.map(school => ({ id: school.id, name: school.name, avatar: null, kind: "emblem", value: String(sortByAverage ? school.average : school.total), detail: [school.city, school.players + " " + t.players.toLowerCase(), sortByAverage ? t.average : t.total].filter(Boolean).join(" · ") }));
+    stageEntries = schools.map(school => ({ id: school.id, name: school.name, avatar: null, kind: "emblem" as const, value: String(sortByAverage ? school.average : school.total), detail: [school.city, school.players + " " + t.players.toLowerCase(), sortByAverage ? t.average : t.total].filter(Boolean).join(" · ") }));
     content =
       schools.length === 0 ? (
         <div className="card p-8 text-center text-[var(--muted)]">{t.schoolsEmpty}</div>

@@ -202,3 +202,13 @@
 }
 @media(prefers-reduced-motion:reduce) { .arena-rank-avatar { animation: none !important; } }
 :root[data-motion="off"] .arena-rank-avatar { animation: none !important; }
+
+.arena-history-wrap { display: grid; gap: .75rem; margin: .75rem 1rem 1rem; }
+.arena-history-wrap > button { justify-self: start; }
+.arena-history { display: grid; gap: .6rem; }
+.arena-history-list { display: grid; gap: .45rem; }
+.arena-history-list li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .65rem; align-items: center; padding: .65rem; border: 1px solid #536a8a; border-radius: .6rem; background: #263650; }
+.arena-history-list li > div { display: grid; gap: .2rem; }
+.arena-history-list li small { color: #b7c8df; font-size: .72rem; }
+.arena-history-list li b { color: #ffe1a0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media(max-width:39.99rem) { .arena-history-list li { grid-template-columns: minmax(0,1fr) auto; } .arena-history-list li > b { grid-column: 2; } }

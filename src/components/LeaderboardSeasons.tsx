@@ -73,7 +73,7 @@ export function LeaderboardSeasons({ locale, admin }: { locale: Locale; admin: b
     } catch { setMessage(ERRORS["invalid-draft"][cs ? 0 : 1]); }
   };
   const detail = data?.detail ?? null;
-  const entries: StageEntry[] = (detail?.rows ?? []).map(row => ({ id: row.id, name: row.alias, value: row.xp + " XP", avatar: null, kind: "emblem", detail: cs ? "Turnaj používá anonymní přezdívky a ověřené XP." : "This tournament uses anonymous aliases and verified XP." }));
+  const entries: StageEntry[] = (detail?.rows ?? []).map(row => ({ id: row.id, name: row.alias, value: row.xp + " XP", avatar: null, kind: "emblem" as const, detail: cs ? "Turnaj používá anonymní přezdívky a ověřené XP." : "This tournament uses anonymous aliases and verified XP." }));
   return <section className="arena-league arena-season">
     <div className="arena-league-hero">
       <p className="arena-kicker">{cs ? "Sezónní turnaje" : "Seasonal tournaments"}</p>
