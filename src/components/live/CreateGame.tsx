@@ -3,7 +3,7 @@
 import { MODES, isChoice, isSyncMode } from "@/lib/live/logic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { fmt, getLiveText, liveCoursePicker } from "@/i18n/live";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
@@ -58,6 +58,7 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
   const [difficulty, setDifficulty] = useState(0);
   const [count, setCount] = useState(10);
   const [mode, setMode] = useState<LiveMode>(initialMode);
+  const pendingModeFocus = useRef<HTMLButtonElement>(null);
   const [seconds, setSeconds] = useState(20);
   const [raceTarget, setRaceTarget] = useState(10);
   const [durationMin, setDurationMin] = useState(5);
@@ -113,6 +114,25 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
   const chosenSet = Array.isArray(sets) ? sets.find((s) => s.id === setId) : undefined;
   const available = source === "course" ? chosenCourse?.questions : chosenSet?.questions.filter(isChoice).length;
   const ready = source === "course" ? !!slug : !!setId;
+
+  useLayoutEffect(() => {
+    pendingModeFocus.current?.focus();
+    pendingModeFocus.current = null;
+  }, [mode]);
+
+  function moveMode(e: KeyboardEvent<HTMLButtonElement>, currentMode: LiveMode) {
+    const direction = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1
+      : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1
+      : 0;
+    if (!direction || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const group = e.currentTarget.parentElement;
+    const index = (MODES.indexOf(currentMode) + direction + MODES.length) % MODES.length;
+    const next = group?.querySelectorAll<HTMLButtonElement>('button[role="radio"]')[index];
+    if (!next) return;
+    e.preventDefault();
+    pendingModeFocus.current = next;
+    setMode(MODES[index]);
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -275,7 +295,7 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
         </h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3" role="radiogroup" aria-label={t.create.mode}>
           {MODES.map((m) => (
-            <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className="arena-mode" style={{ ["--mode" as string]: MODE_ACCENT[m] }}>
+            <button key={m} type="button" role="radio" aria-checked={mode === m} tabIndex={mode === m ? 0 : -1} onKeyDown={(e) => moveMode(e, m)} onClick={() => setMode(m)} className="arena-mode" style={{ ["--mode" as string]: MODE_ACCENT[m] }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/arena/emblem-${m.toLowerCase()}.webp`} alt="" width={88} height={88} decoding="async" />
               <span className="flex items-center justify-between gap-2 font-black">
