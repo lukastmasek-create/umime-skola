@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getContactText } from "@/i18n/contact";
 import { getCommunityText } from "@/i18n/community";
@@ -17,7 +17,9 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
   const [current, setCurrent] = useState<School | null>(null);
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
-  const [suggestions, setSuggestions] = useState<School[]>([]);
+  const [lookupQuery, setLookupQuery] = useState("");
+  const [suggestions, setSuggestions] = useState<{ query: string; schools: School[] } | null>(null);
+  const cityInput = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
 
   useEffect(() => {
@@ -41,25 +43,25 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
   }, []);
 
   useEffect(() => {
-    const query = name.trim();
+    const query = lookupQuery;
     if (query.length < 2) return;
     let cancelled = false;
     const timer = window.setTimeout(async () => {
       try {
         const res = await fetch(`/api/skola?q=${encodeURIComponent(query)}`);
         const data = await res.json();
-        if (!cancelled) setSuggestions(data.schools ?? []);
+        if (!cancelled) setSuggestions({ query, schools: data.schools ?? [] });
       } catch {
-        if (!cancelled) setSuggestions([]);
+        if (!cancelled) setSuggestions(null);
       }
     }, 250);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [name]);
+  }, [lookupQuery]);
 
-  const shown = name.trim().length >= 2 ? suggestions : [];
+  const shown = suggestions?.query === lookupQuery ? suggestions.schools : [];
 
   async function save() {
     setStatus("saving");
@@ -74,6 +76,7 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
       setCurrent(data.school);
       setName("");
       setCity("");
+      setLookupQuery("");
       setStatus("saved");
       notifyAccountChanged();
     } catch {
@@ -141,6 +144,7 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
+                setLookupQuery(e.target.value.trim());
                 setStatus("idle");
               }}
               maxLength={80}
@@ -158,9 +162,13 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
                 {shown.map((s) => (
                   <button
                     key={s.id}
-                    onClick={() => {
+                    type="button"
+                    onClick={(event) => {
                       setName(s.name);
                       setCity(s.city);
+                      setLookupQuery("");
+                      setSuggestions(null);
+                      if (event.detail === 0) cityInput.current?.focus();
                     }}
                     className="rounded-lg border-2 border-[var(--border-soft)] px-3 py-1.5 text-left text-xs font-semibold hover:border-[var(--edge)]"
                   >
@@ -175,6 +183,7 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
           <label className="flex flex-col gap-1 text-sm font-medium">
             {t.cityLabel}
             <input
+              ref={cityInput}
               value={city}
               onChange={(e) => {
                 setCity(e.target.value);
