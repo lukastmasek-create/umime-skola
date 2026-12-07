@@ -54,6 +54,7 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
   const [sets, setSets] = useState<SetRow[] | null | "login">(null);
   const [query, setQuery] = useState("");
   const [slug, setSlug] = useState("");
+  const [focusedCourse, setFocusedCourse] = useState<string | null>(null);
   const [setId, setSetId] = useState("");
   const [difficulty, setDifficulty] = useState(0);
   const [count, setCount] = useState(10);
@@ -97,6 +98,21 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
     const q = query.trim().toLowerCase();
     return (courses ?? []).filter((c) => !q || c.title.toLowerCase().includes(q)).slice(0, 200);
   }, [courses, query]);
+
+  const courseTabStop = filtered.find(c => c.slug === (focusedCourse ?? slug))?.slug ?? filtered[0]?.slug;
+
+  function moveCourse(e: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const last = filtered.length - 1;
+    const next = e.key === "ArrowDown" ? Math.min(last, index + 1)
+      : e.key === "ArrowUp" ? Math.max(0, index - 1)
+      : e.key === "Home" ? 0
+      : e.key === "End" ? last
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button[role="option"]')[next]?.focus();
+  }
 
   const courseStatus = courseResult === "error" ? liveCoursePicker.error[locale]
     : courseResult === null ? t.create.loading
@@ -223,7 +239,9 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
                 </button>
               )}
               {filtered.length > 0 && (
-                <div role="listbox" aria-label={t.create.course} className="live-scroll max-h-72 overflow-y-auto rounded-xl bg-[#0b1030]/60 p-1.5" style={{ ["--ac" as string]: "#8fd0ff" } as CSSProperties}>
+                <div role="listbox" aria-label={t.create.course} onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) setFocusedCourse(null);
+                }} className="live-scroll max-h-72 overflow-y-auto rounded-xl bg-[#0b1030]/60 p-1.5" style={{ ["--ac" as string]: "#8fd0ff" } as CSSProperties}>
                   {filtered.map((c, i) => {
                     const on = c.slug === slug;
                     return (
@@ -232,8 +250,11 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
                         type="button"
                         role="option"
                         aria-selected={on}
+                        tabIndex={c.slug === courseTabStop ? 0 : -1}
+                        onFocus={() => setFocusedCourse(c.slug)}
+                        onKeyDown={(e) => moveCourse(e, i)}
                         onClick={() => setSlug(c.slug)}
-                        className="live-item flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--ac)_18%,transparent)]"
+                        className="live-item flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--ac)_18%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#ffd86b]"
                         style={{ animationDelay: `${Math.min(i, 14) * 0.03}s`, background: on ? "color-mix(in srgb, var(--ac) 35%, transparent)" : undefined }}
                       >
                         <span className="min-w-0 wrap-anywhere">{c.title}</span>
