@@ -1,8 +1,8 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { ACCENT, type Accent, C, FPS, H, W } from "../theme";
+import { ACCENT, type Accent, FPS, W } from "../theme";
 import { CamCtx } from "./ctx";
-import { clamp01, easeOut, rnd } from "./motion";
+import { clamp01, easeOut } from "./motion";
 
 // What the camera does, and why:
 //  - slow orbit around the card, so edges, highlights and the floor parallax keep reading as 3D
@@ -41,7 +41,7 @@ export function cameraAt(t: number, cuts: number[], kicks: number[]) {
 const Backdrop: React.FC<{ cuts: number[]; accents: Accent[] }> = ({ cuts, accents }) => {
   const t = useCurrentFrame() / FPS;
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 42%, #232d8c 0%, #131950 46%, #080b2a 100%)" }}>
+    <AbsoluteFill style={{ background: "radial-gradient(110% 75% at 50% 45%, #1f2a86 0%, #141b5a 55%, #0d1243 100%)" }}>
       {accents.map((a, i) => {
         const start = cuts[i];
         const nextStart = cuts[i + 1] ?? Infinity;
@@ -63,54 +63,12 @@ const Backdrop: React.FC<{ cuts: number[]; accents: Accent[] }> = ({ cuts, accen
   );
 };
 
-// Depth cue: dust on 3 depth planes. Near dust slides further than far dust when the camera orbits.
-const Dust: React.FC<{ ry: number; z: number }> = ({ ry, z }) => {
-  const t = useCurrentFrame() / FPS;
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {Array.from({ length: 54 }).map((_, i) => {
-        const depth = (i % 3) / 2; // 0 far .. 1 near
-        const size = 3 + depth * 7 + rnd(i + 4) * 3;
-        const x = rnd(i) * (W + 200) - 100 - ry * (10 + depth * 46) - z * (0.04 + depth * 0.18) * (rnd(i + 1) - 0.5) * 4;
-        const rise = (t * (8 + depth * 26) + rnd(i + 2) * H) % (H + 120);
-        const y = H + 60 - rise;
-        const tw = 0.45 + 0.4 * Math.sin(t * (0.8 + rnd(i + 7)) + i);
-        return <div key={i} style={{ position: "absolute", left: x, top: y, width: size, height: size, borderRadius: "50%", background: i % 5 === 0 ? C.yellow : C.cream, opacity: tw * (0.18 + depth * 0.4), filter: depth > 0.9 ? "blur(1.5px)" : undefined }} />;
-      })}
-    </AbsoluteFill>
-  );
-};
-
-// Floor grid, scrolls with the camera dolly: sells forward motion and anchors the card.
-const Floor: React.FC<{ z: number; accent: string }> = ({ z, accent }) => {
-  const t = useCurrentFrame() / FPS;
-  const off = (t * 40 + z * 0.8) % 110;
-  return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1420, height: 500, overflow: "hidden", WebkitMaskImage: "linear-gradient(180deg, transparent, #000 40%)", maskImage: "linear-gradient(180deg, transparent, #000 40%)" }}>
-      <div
-        style={{
-          position: "absolute", left: -2000, right: -2000, top: 0, height: 4000,
-          transform: "perspective(520px) rotateX(72deg)", transformOrigin: "50% 0%",
-          backgroundImage: `linear-gradient(${accent}55 3px, transparent 3px), linear-gradient(90deg, ${accent}44 3px, transparent 3px)`,
-          backgroundSize: "110px 110px", backgroundPosition: `0 ${off}px`,
-        }}
-      />
-    </div>
-  );
-};
-
 export const Stage: React.FC<{ cuts: number[]; accents: Accent[]; kicks: number[]; children: React.ReactNode }> = ({ cuts, accents, kicks, children }) => {
   const t = useCurrentFrame() / FPS;
   const cam = cameraAt(t, cuts, kicks);
-  let idx = 0;
-  cuts.forEach((c, i) => {
-    if (t >= c) idx = i;
-  });
   return (
     <AbsoluteFill>
       <Backdrop cuts={cuts} accents={accents} />
-      <Dust ry={cam.ry} z={cam.z} />
-      <Floor z={cam.z} accent={ACCENT[accents[idx]].face} />
       <AbsoluteFill style={{ perspective: 1700, perspectiveOrigin: "50% 52%" }}>
         <CamCtx.Provider value={{ rx: cam.rx, ry: cam.ry, z: cam.z }}>
           <AbsoluteFill style={{ transformStyle: "preserve-3d", transformOrigin: "540px 1050px", transform: `translateZ(${cam.z}px) rotateX(${cam.rx}deg) rotateY(${cam.ry}deg) rotateZ(${cam.roll}deg)` }}>
@@ -118,7 +76,7 @@ export const Stage: React.FC<{ cuts: number[]; accents: Accent[]; kicks: number[
           </AbsoluteFill>
         </CamCtx.Provider>
       </AbsoluteFill>
-      <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(4,6,24,.55) 100%)" }} />
+      <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(120% 90% at 50% 50%, transparent 62%, rgba(6,8,32,.35) 100%)" }} />
     </AbsoluteFill>
   );
 };

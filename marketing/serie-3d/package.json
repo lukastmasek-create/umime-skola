@@ -5,7 +5,8 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts",
-    "align": "node scripts/align.mjs"
+    "align": "node scripts/align.mjs",
+    "modely": "python3 blender/modely.py"
   },
   "dependencies": {
     "@fontsource/baloo-2": "5.3.1",
@@ -13,10 +14,14 @@
     "@remotion/cli": "4.0.250",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "remotion": "4.0.250"
+    "remotion": "4.0.250",
+    "@remotion/three": "4.0.250",
+    "three": "0.169.0",
+    "@react-three/fiber": "8.17.10"
   },
   "devDependencies": {
     "@types/react": "18.3.12",
-    "typescript": "5.6.3"
+    "typescript": "5.6.3",
+    "@types/three": "0.169.0"
   }
 }

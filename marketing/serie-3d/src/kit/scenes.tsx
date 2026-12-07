@@ -1,7 +1,7 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
 import { ACCENT, type Accent, C, DISPLAY, UI } from "../theme";
-import { Burst3D, Card3D, Chip3D, Lift, Ring3D } from "./Card3D";
+import { Card3D, Chip3D, Lift, Ring3D } from "./Card3D";
 import { useBeat } from "./ctx";
 import { easeInOut, easeOut, sp, useSp } from "./motion";
 
@@ -27,7 +27,6 @@ const Quiz: React.FC<Extract<Scene, { type: "quiz" }>> = ({ counter, question, a
   const wrong = picked !== undefined && picked !== correct;
   const shown = picked ?? correct;
   const remaining = timer ? Math.max(0, timer - t) : 0;
-  const a = ACCENT.mint;
   return (
     <>
       <Card3D w={900} h={1080} accent="blue">
@@ -70,8 +69,7 @@ const Quiz: React.FC<Extract<Scene, { type: "quiz" }>> = ({ counter, question, a
           </div>
         </div>
       </Card3D>
-      {rev && !wrong && <><Burst3D at={revealAt} color={a.face} style={{ transform: "translate3d(0,230px,160px)" }} /></>}
-      {rev && (points || verdict) && (
+            {rev && (points || verdict) && (
         <div style={{ position: "absolute", left: -300, width: 600, top: 440, display: "flex", justifyContent: "center", transformStyle: "preserve-3d" }}>
           <Lift z={190} delay={revealAt + 0.3} from={0}>
             <Chip3D label={wrong ? verdict ?? "Špatně" : points ?? "Správně"} bg={wrong ? C.coral : C.yellow} fg={wrong ? "#fff" : C.ink} size={58} under={wrong ? "#992312" : "#a86a00"} />
@@ -135,10 +133,9 @@ const Pips: React.FC<Extract<Scene, { type: "pips" }>> = ({ total, lit, label, c
       )}
       {banner && (
         <>
-          <Burst3D at={banner.at} color={C.yellow} n={20} spread={420} style={{ transform: "translate3d(0,-30px,200px)" }} />
-          <div style={{ position: "absolute", left: -450, width: 900, top: 400, display: "flex", justifyContent: "center", gap: 28, transformStyle: "preserve-3d" }}>
-            <Lift z={200} delay={banner.at} from={0}><Chip3D label={banner.a} bg={C.yellow} size={66} under="#a86a00" /></Lift>
-            <Lift z={230} delay={banner.at + 0.12} from={0}><Chip3D label={banner.b} bg={C.blue} size={66} under="#1f4f9e" /></Lift>
+          <div style={{ position: "absolute", left: -590, width: 900, top: 360, display: "flex", justifyContent: "center", gap: 22, transformStyle: "preserve-3d" }}>
+            <Lift z={200} delay={banner.at} from={0}><Chip3D label={banner.a} bg={C.yellow} size={56} under="#a86a00" /></Lift>
+            <Lift z={230} delay={banner.at + 0.12} from={0}><Chip3D label={banner.b} bg={C.blue} size={56} under="#1f4f9e" /></Lift>
           </div>
         </>
       )}
@@ -259,7 +256,6 @@ const Steps: React.FC<Extract<Scene, { type: "steps" }>> = ({ phase }) => {
       {phase === "done" && t > 1.15 && (
         <>
           <Ring3D at={1.15} color={a.face} size={640} />
-          <Burst3D at={1.15} color={a.face} n={22} spread={440} style={{ transform: `translate3d(${xs[4]}px,${topY(4) - 300}px,200px)` }} />
           <div style={{ position: "absolute", left: xs[4] - 120, top: topY(4) - 330, width: 240, transformStyle: "preserve-3d", display: "flex", justifyContent: "center" }}>
             <Lift z={160} delay={1.2} from={0}><Chip3D label="zvládnuto" bg={a.face} size={48} under={a.deep} /></Lift>
           </div>
