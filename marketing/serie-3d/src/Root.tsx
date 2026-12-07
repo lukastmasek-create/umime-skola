@@ -13,6 +13,7 @@ import "@fontsource/onest/latin-ext-800.css";
 import { FPS, H, W } from "./theme";
 import { Video, type VideoProps } from "./Video";
 import { VIDEOS, estimateStarts } from "./videos";
+import { ModelTest } from "./ModelTest";
 
 // Every Czech letter (with caps) so the font subsets that carry them are fetched before the first frame.
 const SAMPLE = "Aa Áá Čč Ďď Éé Ěě Íí Ňň Óó Řř Šš Ťť Úú Ůů Ýý Žž „“ – × ✓ 0123456789 Objev svět, kde učení baví";
@@ -53,6 +54,7 @@ export const Root: React.FC = () => {
   }, [handle]);
   return (
     <>
+      <Composition id="modely-test" component={ModelTest} durationInFrames={150} fps={FPS} width={1920} height={1080} defaultProps={{ mood: "cheer" as const, amp: -1 }} />
       {Object.values(VIDEOS).map((v) => {
         const est = estimateStarts(v);
         return (
