@@ -316,3 +316,7 @@ Matematický běh is drawn in the avatar voxel style. `voxelizeObject(..., look 
 ## Character Sanctuary profile (/profil, 2026-12-05, in review, not merged)
 
 The profile is being redesigned as a dark violet-and-gold "sanctuary" that always uses its own dark look, also in the light theme. Contract, feature inventory, persistence and privacy are in `docs/SANCTUARY.md` and `docs/SANCTUARY-SOCIAL.md`. The older description under "Personal profile" above applies until the branch `claude/loving-ramanujan-y8y8jq` is approved and merged. HUD panels use stepped pixel corners, luminous outlines, transparent interiors and `.sx-*` classes in `profil/sanctuary.css`; the character stage, wardrobe drawer, learning cards and holographic gallery live in `src/components/sanctuary/`.
+
+## Profile banner and polish (2026-12-07)
+
+On `/profil` the equipped banner is a framed window behind the voxel three.js character stage again (`.sx-stage-backdrop` in `CharacterStage.tsx`, live video at high quality, static cover otherwise). The viewport-wide panorama (`ProfilePanorama`) now uses only the static banner image, dimmed, so two videos never play at once; scenic mode fades the stage window out so the panorama shows through. Panels are frosted glass with a thinner edge, the name block is quieter, and the stage has a hairline gold frame (`panorama.css`, polish block at the end).

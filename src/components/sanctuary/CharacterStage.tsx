@@ -9,7 +9,7 @@ import type {CinematicEvent} from "@/lib/character-cinematic";
 import type { StageView } from "@/components/stage-view";
 import { STAGE_ZOOM_MAX, STAGE_ZOOM_MIN } from "@/components/stage-view";
 import { EMPTY_CUSTOM, type AvatarParts, type Slot } from "@/lib/avatar-custom";
-import { isFrameId } from "@/lib/cosmetics";
+import { BANNERS, isFrameId } from "@/lib/cosmetics";
 import type { Appearance } from "@/lib/appearance-draft";
 import { QUALITY_SETTINGS, type Quality } from "@/lib/hud-prefs";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -88,7 +88,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const frame = isFrameId(appearance.frame) ? appearance.frame : null;
   const custom = appearance.custom[appearance.avatar] ?? EMPTY_CUSTOM;
   const morphStyle = appearance.transition === "auto" ? undefined : appearance.transition;
-
+  const bannerId = appearance.banner && BANNERS[appearance.banner] ? appearance.banner : null;
 
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const selectPreview = (value: string) => {
@@ -229,6 +229,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
     );
   }
 
+  const useLive = q.liveBackdrop;
   return (
     <div className="sx-stage-wrap" ref={wrapRef}>
       <section
@@ -241,6 +242,15 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
         data-quality={quality}
       >
         <div className="sx-stage-scene">
+          <div className="sx-stage-backdrop" role="presentation" aria-hidden="true">
+            <div className="sx-stage-window">
+              {bannerId ? (
+                useLive ? <ProfileBanner id={bannerId} /> : <div className="profile-cover" aria-hidden="true" style={{ "--profile-banner": profileBannerBackground(bannerId) } as CSSProperties} />
+              ) : (
+                <div className="sx-stage-window-default" />
+              )}
+            </div>
+          </div>
           <svg className="sx-stage-env" viewBox="0 0 100 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
             <g fill="none" stroke="#bfa6fc" strokeWidth=".35">
               <path d="M12 140V44L50 5 88 44V140M18 140V47L50 14 82 47V140" />

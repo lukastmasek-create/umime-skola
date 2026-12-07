@@ -70,3 +70,27 @@ html[data-motion=off] .sx-panorama *{animation:none!important;transition:none!im
 @media(forced-colors:active){.sx-panorama{display:none}.profile-page.sx .sx-stage .sx-stage-scene{background:Canvas!important}}
 
 .profile-page.sx>.sx-content>.sx-panorama{z-index:-1;}
+
+/* ---- Polish: the banner lives in the stage again, the panorama is a calm static backdrop ---- */
+.sx-panorama .profile-cover{filter:saturate(.9) brightness(.82);}
+.sx-shell[data-scenic=true] .sx-stage-backdrop{opacity:0;transition:opacity .4s ease;}
+.sx-stage-backdrop{transition:opacity .4s ease;}
+
+/* Name block: quieter glow, a hairline under the top bar. */
+.profile-page.sx .sx-topbar{padding-bottom:clamp(.7rem,1.6vw,1rem);border-bottom:1px solid #f4c76b24;}
+.profile-page.sx .sx-name{text-shadow:0 2px 0 #05030c9e,0 0 18px #090713b3;font-size:clamp(1.6rem,1.2rem + 2vw,2.5rem);}
+.profile-page.sx .sx-subline{font-size:.95rem;}
+
+/* Panels: frosted glass, thinner edge, calmer idle state. */
+.profile-page.sx .sx-frame::before{opacity:.62;}
+.profile-page.sx .sx-frame::after{background:linear-gradient(180deg,#1e163a8f,var(--sx-panel));-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);}
+.profile-page.sx .sx-frame:hover::before,.profile-page.sx .sx-frame:focus-within::before{opacity:.95;filter:none;}
+.profile-page.sx .sx-frame:hover,.profile-page.sx .sx-frame:focus-within{filter:drop-shadow(0 6px 16px #05030c80);}
+.profile-page.sx .sx-title{padding-bottom:.45rem;border-bottom:1px solid #f4c76b1f;margin-bottom:.8rem;font-size:clamp(1.05rem,1rem + .4vw,1.25rem);}
+
+/* Stage: refined hairline frame instead of the heavy gold bevel. */
+.profile-page.sx .sx-stage:not([data-floating=true]):not([data-skeleton=true])::before{background:linear-gradient(160deg,#e3c98a8c,#8b75bd40 30%,#6d5aa036 70%,#e3c98a73);}
+.profile-page.sx .sx-stage-selector{border-color:#d9ba7638;background:#151022d1;}
+.profile-page.sx .sx-stage-bar{border-top-color:#d9ba7626;}
+
+@media(prefers-reduced-transparency:reduce){.profile-page.sx .sx-frame::after{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--sx-panel-solid);}}

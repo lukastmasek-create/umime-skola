@@ -1,10 +1,10 @@
 "use client";
 
 import {useEffect,useMemo,useRef,useState,type CSSProperties} from "react";
-import {ProfileBanner,profileBannerBackground} from "@/components/ProfileBanner";
+import {profileBannerBackground} from "@/components/ProfileBanner";
 import {isBannerId} from "@/lib/cosmetics";
 import {getAvatar} from "@/lib/avatars";
-import {QUALITY_SETTINGS,type Quality} from "@/lib/hud-prefs";
+import {type Quality} from "@/lib/hud-prefs";
 import {prefersReducedMotion} from "@/lib/motion";
 import "./panorama.css";
 
@@ -26,7 +26,6 @@ export function ProfilePanorama({banner,avatar,quality="medium",scenic=false}:{b
   const tint=avatar?getAvatar(avatar).bg:"#c3a9ff";
   const host=useRef<HTMLDivElement>(null);
   const [moving,setMoving]=useState(false);
-  const q=QUALITY_SETTINGS[quality];
   const particles=useMemo(()=>{
     const next=seeded(hash(valid??"lantern-river"));
     return Array.from({length:quality==="high"?40:quality==="medium"?20:0},(_,i)=>({
@@ -54,7 +53,7 @@ export function ProfilePanorama({banner,avatar,quality="medium",scenic=false}:{b
   return <div ref={host} className="sx-panorama" data-theme={theme} data-quality={quality} data-motion={moving?"on":"off"} data-scenic={scenic?"true":undefined} aria-hidden="true" style={{"--sx-pan-tint":tint,"--sx-pan-light":THEME_COLORS[theme][0]} as CSSProperties}>
     <div key={valid??"default"} className="sx-panorama-arrival">
       <div className="sx-panorama-art">
-        {valid?(q.liveBackdrop?<ProfileBanner id={valid}/>:<div className="profile-cover" style={{"--profile-banner":profileBannerBackground(valid)} as CSSProperties}/>):<picture>
+        {valid?<div className="profile-cover" style={{"--profile-banner":profileBannerBackground(valid)} as CSSProperties}/>:<picture>
           <source media="(max-width:640px)" srcSet="/home/profil/lantern-river-v1-small.webp"/>
           <img src="/home/profil/lantern-river-v1.webp" alt="" draggable={false} fetchPriority="high" decoding="async"/>
         </picture>}
