@@ -80,3 +80,43 @@ test("a response for yesterday cannot appear as today's result", async ({ page }
   await response;
   await expect(page.locator(".home-daily-card")).toHaveCount(0);
 });
+
+test("returning to the homepage retries a failed status read only once", async ({ page }) => {
+  await page.clock.setFixedTime(beforeReset);
+  await prepare(page);
+  let reads = 0;
+  let finishRetry;
+  const retryResponse = new Promise((resolve) => { finishRetry = resolve; });
+  await page.route("**/api/denni-kviz", async (route) => {
+    reads++;
+    if (reads === 1) return route.fulfill({ status: 503, json: {} });
+    await retryResponse;
+    return route.fulfill({ json: finished });
+  });
+  const firstFailure = page.waitForResponse((response) =>
+    response.url().endsWith("/api/denni-kviz") && response.status() === 503,
+  );
+  await page.goto("/cs");
+  await (await firstFailure).finished();
+  const card = page.locator(".home-daily-card");
+  await expect(card).toHaveCount(0);
+
+  const returnToPage = () => page.evaluate(() => {
+    window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    document.dispatchEvent(new Event("visibilitychange"));
+    window.dispatchEvent(new Event("online"));
+  });
+  try {
+    await expect.poll(async () => {
+      await returnToPage();
+      return reads;
+    }).toBe(2);
+    await returnToPage();
+    finishRetry();
+    await expect(card).toContainText("Dnes máš 8 / 10 a 12 bodů.");
+    await returnToPage();
+    expect(reads).toBe(2);
+  } finally {
+    finishRetry();
+  }
+});

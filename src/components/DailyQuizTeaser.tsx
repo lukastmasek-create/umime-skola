@@ -39,22 +39,36 @@ export function DailyQuizTeaser({ locale }: { locale: Locale }) {
       controller?.abort();
       const request = new AbortController();
       controller = request;
+      function allowRetry() {
+        // Keep this day deduplicated while loading, but let a later foreground
+        // or reconnect event recover a failed status read without a reload.
+        if (!request.signal.aborted) requestedDay = undefined;
+      }
+
       fetch("/api/denni-kviz", { signal: request.signal })
         .then((r) => r.ok ? r.json() : null)
         .then((d: Status | null) => {
-          if (!request.signal.aborted && d?.date === day && day === dayKey(new Date())) setS(d);
+          if (request.signal.aborted) return;
+          if (d?.date === day && day === dayKey(new Date())) setS(d);
+          else allowRetry();
         })
-        .catch(() => {});
+        .catch(allowRetry);
+    }
+
+    function syncVisibleDay() {
+      if (document.visibilityState === "visible") syncDay();
     }
 
     syncDay();
-    window.addEventListener("pageshow", syncDay);
-    document.addEventListener("visibilitychange", syncDay);
+    window.addEventListener("pageshow", syncVisibleDay);
+    window.addEventListener("online", syncVisibleDay);
+    document.addEventListener("visibilitychange", syncVisibleDay);
     return () => {
       clearTimeout(timer);
       controller?.abort();
-      window.removeEventListener("pageshow", syncDay);
-      document.removeEventListener("visibilitychange", syncDay);
+      window.removeEventListener("pageshow", syncVisibleDay);
+      window.removeEventListener("online", syncVisibleDay);
+      document.removeEventListener("visibilitychange", syncVisibleDay);
     };
   }, [loggedIn]);
 
