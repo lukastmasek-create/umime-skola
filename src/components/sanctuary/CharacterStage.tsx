@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import "./stage.css";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
+import { ProfileBanner, profileBannerBackground } from "@/components/ProfileBanner";
 import { CinematicEffects } from "./CinematicEffects";
 import type {CinematicEvent} from "@/lib/character-cinematic";
 
