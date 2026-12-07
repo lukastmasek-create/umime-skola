@@ -431,8 +431,10 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
         const base = names ? fillAdvent(t.wonItems, { d: day, n: data.amount, i: names }) : fillAdvent(t.won, { d: day, n: data.amount });
         setMessage({ text: dupe ? `${base} ${t.dupe}` : base, error: false });
         notifyAccountChanged();
-        // Dárek se ukáže, až se dvířka rozevřou.
-        later(() => setPrizeView({ day, amount: data.amount, fresh: true, duplicate: dupe }), 850);
+        const reward = { day, amount: data.amount, fresh: true, duplicate: dupe };
+        // Wait for the door only when the opening animation is enabled.
+        if (prefersReducedMotion()) setPrizeView(reward);
+        else later(() => setPrizeView(reward), 850);
       } else if (res.status === 409 && data?.error === "already-open") {
         await load();
       } else {
