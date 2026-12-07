@@ -203,10 +203,13 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
             >
               {status === "saving" ? t.saving : t.save}
             </button>
-            {status === "saved" && (
-              <span className="text-sm font-semibold text-[var(--success-text)]">{t.saved}</span>
-            )}
-            {status === "error" && <span className="text-sm text-[var(--danger)]">{t.error}</span>}
+            <span
+              role="status"
+              aria-atomic="true"
+              className={`text-sm ${status === "error" ? "text-[var(--danger)]" : "font-semibold text-[var(--success-text)]"}`}
+            >
+              {status === "saved" ? t.saved : status === "error" ? t.error : ""}
+            </span>
           </div>
         </div>
       )}
