@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type Variant = "cards" | "fullscreen" | "list";
@@ -18,11 +18,29 @@ export function QuizTemplateDemo({
 }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
+  const questionId = useId();
+  const explanationId = useId();
+  const firstOption = useRef<HTMLButtonElement>(null);
+  const verdict = useRef<HTMLParagraphElement>(null);
+  const needsFocus = useRef(false);
+
+  useLayoutEffect(() => {
+    if (!needsFocus.current) return;
+    needsFocus.current = false;
+    (checked ? verdict.current : firstOption.current)?.focus();
+  }, [checked]);
 
   const { question, options, correctIndex, explanationTitle, explanation } = dict.templates;
   const isCorrect = choice === correctIndex;
 
+  function checkAnswer() {
+    if (choice === null) return;
+    needsFocus.current = true;
+    setChecked(true);
+  }
+
   function reset() {
+    needsFocus.current = true;
     setChoice(null);
     setChecked(false);
   }
@@ -78,6 +96,7 @@ export function QuizTemplateDemo({
       </p>
 
       <h3
+        id={questionId}
         className={`font-bold ${variant === "fullscreen" ? "text-xl text-center" : "text-base"}`}
         style={{ fontFamily: "var(--font-heading)" }}
       >
@@ -85,6 +104,8 @@ export function QuizTemplateDemo({
       </h3>
 
       <div
+        role="group"
+        aria-labelledby={questionId}
         className={
           variant === "cards"
             ? "grid grid-cols-2 gap-3"
@@ -96,6 +117,10 @@ export function QuizTemplateDemo({
         {options.map((option, i) => (
           <button
             key={option}
+            ref={i === 0 ? firstOption : undefined}
+            aria-pressed={choice === i}
+            aria-disabled={checked || undefined}
+            tabIndex={checked ? -1 : undefined}
             onClick={() => !checked && setChoice(i)}
             className={optionClasses(i)}
           >
@@ -112,7 +137,7 @@ export function QuizTemplateDemo({
       <div className={variant === "fullscreen" ? "mx-auto w-full max-w-sm" : ""}>
         {!checked ? (
           <button
-            onClick={() => choice !== null && setChecked(true)}
+            onClick={checkAnswer}
             disabled={choice === null}
             className="btn-bouncy w-full rounded-full bg-[var(--brand-fill)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-600)] disabled:cursor-not-allowed disabled:opacity-40"
           >
@@ -121,7 +146,10 @@ export function QuizTemplateDemo({
         ) : (
           <div className="flex flex-col gap-3">
             <p
-              className={`pill px-3 py-1.5 text-sm font-semibold ${
+              ref={verdict}
+              tabIndex={-1}
+              aria-describedby={explanationId}
+              className={`pill px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 isCorrect
                   ? "bg-[color-mix(in_srgb,var(--accent-green)_16%,white)] text-[color-mix(in_srgb,var(--accent-green)_65%,black)]"
                   : "bg-[color-mix(in_srgb,var(--danger)_14%,white)] text-[var(--danger)]"
@@ -129,7 +157,7 @@ export function QuizTemplateDemo({
             >
               {isCorrect ? dict.templates.correct : dict.templates.incorrect}
             </p>
-            <div className="rounded-xl bg-[var(--surface-muted)] p-4 text-sm text-[var(--muted)]">
+            <div id={explanationId} className="rounded-xl bg-[var(--surface-muted)] p-4 text-sm text-[var(--muted)]">
               <p className="mb-1 font-semibold text-[var(--foreground)]">💡 {explanationTitle}</p>
               {explanation}
             </div>
