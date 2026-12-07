@@ -102,24 +102,11 @@ html[data-motion=off] .sx-panorama *{animation:none!important;transition:none!im
 .profile-page.sx .sx-topbar{padding:clamp(.75rem,1.8vw,1.1rem) clamp(.9rem,2vw,1.35rem);border:1px solid var(--sx-hairline);border-radius:var(--sx-radius);background:linear-gradient(180deg,#1a1230a6,#100b21b8);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);box-shadow:0 10px 30px #05030c59,inset 0 1px 0 #ffffff0f;}
 .profile-page.sx .sx-name{font-size:clamp(1.5rem,1.15rem + 1.6vw,2.2rem);letter-spacing:.02em;text-shadow:0 1px 0 #05030c80;}
 .profile-page.sx .sx-subline{gap:.5rem .65rem;font-family:var(--font-copy);}
-
-/* Chips: soft pills instead of stepped pixel tags. */
-.profile-page.sx .sx-chip{--c:0px;padding:.2rem .75rem;border-radius:999px;font-family:var(--font-copy);font-size:1rem;font-weight:650;color:#f3e7ff;background:#6d42c42e;box-shadow:inset 0 0 0 1px #a78bfa59;}
-.profile-page.sx .sx-chip::before{display:none;}
-.profile-page.sx .sx-chip[data-kind=level]{color:var(--sx-gold-hi);background:#f4c76b1c;box-shadow:inset 0 0 0 1px #f4c76b59;}
-
-/* Buttons: small radius, one hairline, restrained lift. */
-.profile-page.sx .sx-btn{--c:0px;border-radius:8px;font-family:var(--font-copy);font-weight:650;letter-spacing:.01em;}
-.profile-page.sx .sx-btn::before,.profile-page.sx .sx-btn::after{clip-path:none;border-radius:8px;}
-.profile-page.sx .sx-btn::before{background:linear-gradient(180deg,#2b2148,#1c1536);box-shadow:inset 0 0 0 1px #8a73b259,0 1px 0 #05030c;}
-.profile-page.sx .sx-btn::after{border:1px solid transparent;}
-.profile-page.sx .sx-btn:hover::after,.profile-page.sx .sx-btn:focus-visible::after{border-color:#f4c76b99;}
-.profile-page.sx .sx-btn:hover{transform:translateY(-1px);filter:none;}
-.profile-page.sx .sx-btn[aria-selected=true]::before,.profile-page.sx .sx-btn[aria-pressed=true]::before,.profile-page.sx .sx-btn[aria-current=page]::before,.profile-page.sx .sx-btn[data-variant=primary]::before{background:linear-gradient(180deg,#ffe7ac,#f2c262);box-shadow:inset 0 0 0 1px #b8862b,0 1px 0 #05030c;}
-.profile-page.sx .sx-btn[data-variant=ghost]::before{background:#150f2699;}
+.profile-page.sx .sx-chip{font-family:var(--font-copy);}
+.profile-page.sx .sx-btn{font-family:var(--font-copy);}
 
 /* Section switcher reads as one segmented control. */
-.profile-page.sx .sx-switcher [role=tablist]{gap:.25rem;padding:.3rem;border:1px solid var(--sx-hairline);border-radius:12px;background:#0f0a1fa6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.profile-page.sx .sx-switcher [role=tablist]{gap:.25rem;padding:.3rem;border:1px solid var(--sx-hairline);border-radius:0;background:#0f0a1fa6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
 .profile-page.sx .sx-switcher [role=tablist] .sx-btn::before{background:transparent;box-shadow:none;}
 .profile-page.sx .sx-switcher [role=tablist] .sx-btn[aria-selected=true]::before{background:linear-gradient(180deg,#ffe7ac,#f2c262);box-shadow:0 1px 0 #05030c;}
 
