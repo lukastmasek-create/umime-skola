@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getContactText } from "@/i18n/contact";
 import { TurnstileWidget, type TurnstileHandle } from "@/components/TurnstileWidget";
@@ -19,7 +19,7 @@ import {
 } from "@/lib/contact";
 
 const ICON: Record<ContactCategory, string> = { support: "", partner: "", school: "" };
-const input = "w-full rounded-xl border-2 bg-[var(--surface)] px-3 py-2 text-sm";
+const input = "w-full scroll-mt-24 rounded-xl border-2 bg-[var(--surface)] px-3 py-2 text-sm";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; email: string } | { kind: "error"; text: string; field?: string };
 
@@ -37,6 +37,7 @@ export function ContactForm({
   defaultEmail: string;
 }) {
   const t = getContactText(locale);
+  const formId = useId();
   const [category, setCategory] = useState<ContactCategory | null>(initialCategory);
   const [topic, setTopic] = useState<ContactTopic | null>(initialTopic);
   const [name, setName] = useState(defaultName);
@@ -121,6 +122,17 @@ export function ContactForm({
   }
 
   const invalid = (key: string) => status.kind === "error" && status.field === key;
+  const errorId = `${formId}-error`;
+  const fieldId = (key: string) => `${formId}-${key}`;
+  const fieldAttributes = (key: string) => ({
+    id: fieldId(key),
+    "aria-invalid": invalid(key),
+    "aria-describedby": invalid(key) ? errorId : undefined,
+  });
+  const errorField = status.kind === "error" && status.field &&
+    (["name", "email", "message-short"].includes(status.field) || def?.fields.some((f) => f.key === status.field))
+    ? status.field
+    : null;
   const fieldClass = (key: string) => `${input} ${invalid(key) ? "border-[var(--danger)]" : "border-[var(--edge)]"}`;
 
   return (
@@ -195,11 +207,11 @@ export function ContactForm({
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1 text-sm font-medium">
               {t.name}
-              <input className={fieldClass("name")} value={name} onChange={(e) => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="name" required aria-invalid={invalid("name")} />
+              <input className={fieldClass("name")} value={name} onChange={(e) => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="name" required {...fieldAttributes("name")} />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium">
               {t.email}
-              <input className={fieldClass("email")} type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={EMAIL_MAX} autoComplete="email" required aria-invalid={invalid("email")} />
+              <input className={fieldClass("email")} type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={EMAIL_MAX} autoComplete="email" required {...fieldAttributes("email")} />
             </label>
             {def.fields.map((f) => (
               <label key={f.key} className="flex flex-col gap-1 text-sm font-medium">
@@ -215,7 +227,7 @@ export function ContactForm({
                   onChange={(e) => setDetails((d) => ({ ...d, [f.key]: e.target.value }))}
                   maxLength={f.max}
                   required={f.required}
-                  aria-invalid={invalid(f.key)}
+                  {...fieldAttributes(f.key)}
                   placeholder={f.type === "url" ? "https://" : undefined}
                 />
               </label>
@@ -232,7 +244,7 @@ export function ContactForm({
               minLength={MESSAGE_MIN}
               required
               placeholder={t.topics[def.id].placeholder}
-              aria-invalid={invalid("message-short")}
+              {...fieldAttributes("message-short")}
             />
             <span className="self-end font-mono text-xs text-[var(--faint)]">
               {message.length} / {MESSAGE_MAX}
@@ -250,8 +262,21 @@ export function ContactForm({
           <TurnstileWidget ref={captchaRef} onToken={setCaptchaToken} locale={locale} />
 
           {status.kind === "error" && (
-            <p role="alert" className="text-sm font-semibold text-[var(--danger)]">
-              {status.text}
+            <p id={errorId} role="alert" className="text-sm font-semibold text-[var(--danger)]">
+              {errorField ? (
+                <a
+                  href={`#${fieldId(errorField)}`}
+                  className="underline underline-offset-2"
+                  onClick={(event) => {
+                    const field = document.getElementById(fieldId(errorField));
+                    if (!field) return;
+                    event.preventDefault();
+                    field.focus();
+                  }}
+                >
+                  {status.text}
+                </a>
+              ) : status.text}
             </p>
           )}
 
