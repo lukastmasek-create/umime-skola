@@ -303,11 +303,13 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
         )}
       </div>
 
-      {msg && (
-        <p role="status" className={`rounded-xl px-3 py-2 text-sm font-bold ${msg.ok ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}`}>
-          {msg.text}
-        </p>
-      )}
+      <div role="status" aria-atomic="true" className={msg ? undefined : "sr-only"}>
+        {msg && (
+          <p className={`rounded-xl px-3 py-2 text-sm font-bold ${msg.ok ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}`}>
+            {msg.text}
+          </p>
+        )}
+      </div>
       {!loggedIn && <p className="rounded-xl bg-[var(--surface)] px-3 py-2 font-semibold login-prompt-text">{t.login}</p>}
 
       {/* kategorie */}
