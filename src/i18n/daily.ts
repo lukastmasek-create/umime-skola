@@ -34,6 +34,7 @@ export type DailyText = {
   nudgeDismiss: string;
   remindOn: string;
   remindOff: string;
+  remindBlocked: string;
   claim: string;
   claimed: string;
   bonus: string; // {n}
@@ -54,6 +55,7 @@ const cs: DailyText = {
   nudgeDismiss: "Zavřít",
   remindOn: "Zapnout upozornění",
   remindOff: "Upozornění zapnuté",
+  remindBlocked: "Upozornění blokuje prohlížeč",
   freezes: 'Zmrazení série: {n}',
   buyFreeze: 'Koupit zmrazení ({n} b.)',
   freezeInfo: 'Zmrazení ochrání sérii, když jeden den vynecháš.',
@@ -113,6 +115,7 @@ const en: DailyText = {
   nudgeDismiss: "Close",
   remindOn: "Turn on reminders",
   remindOff: "Reminders on",
+  remindBlocked: "Browser blocked reminders",
   freezes: 'Streak freezes: {n}',
   buyFreeze: 'Buy a freeze ({n} pts)',
   freezeInfo: 'A freeze protects your streak if you miss a day.',
@@ -172,6 +175,7 @@ const de: DailyText = {
   nudgeDismiss: "Schließen",
   remindOn: "Erinnerungen einschalten",
   remindOff: "Erinnerungen an",
+  remindBlocked: "Browser blockiert Erinnerungen",
   freezes: 'Serien-Freezes: {n}',
   buyFreeze: 'Freeze kaufen ({n} P.)',
   freezeInfo: 'Ein Freeze schützt deine Serie, wenn du einen Tag verpasst.',
@@ -231,6 +235,7 @@ const ru: DailyText = {
   nudgeDismiss: "Закрыть",
   remindOn: "Включить напоминания",
   remindOff: "Напоминания включены",
+  remindBlocked: "Браузер блокирует напоминания",
   freezes: 'Заморозок серии: {n}',
   buyFreeze: 'Купить заморозку ({n} б.)',
   freezeInfo: 'Заморозка сохранит серию, если пропустишь день.',
@@ -290,6 +295,7 @@ const uk: DailyText = {
   nudgeDismiss: "Закрити",
   remindOn: "Увімкнути нагадування",
   remindOff: "Нагадування увімкнено",
+  remindBlocked: "Браузер блокує нагадування",
   freezes: 'Заморозки серії: {n}',
   buyFreeze: 'Купити заморозку ({n} б.)',
   freezeInfo: 'Заморозка збереже серію, якщо ти пропустиш день.',
@@ -349,6 +355,7 @@ const ja: DailyText = {
   nudgeDismiss: "閉じる",
   remindOn: "通知をオンにする",
   remindOff: "通知はオンです",
+  remindBlocked: "ブラウザーが通知をブロックしました",
   freezes: '連続記録の凍結: {n}',
   buyFreeze: '凍結を購入（{n} ポイント）',
   freezeInfo: '凍結を使うと、1日お休みしても連続記録を守れます。',
@@ -408,6 +415,7 @@ const es: DailyText = {
   nudgeDismiss: "Cerrar",
   remindOn: "Activar recordatorios",
   remindOff: "Recordatorios activados",
+  remindBlocked: "El navegador bloqueó los avisos",
   freezes: 'Congelaciones de racha: {n}',
   buyFreeze: 'Comprar congelación ({n} pts.)',
   freezeInfo: 'Una congelación protege tu racha si te saltas un día.',
@@ -467,6 +475,7 @@ const fr: DailyText = {
   nudgeDismiss: "Fermer",
   remindOn: "Activer les rappels",
   remindOff: "Rappels activés",
+  remindBlocked: "Le navigateur bloque les rappels",
   freezes: 'Gels de série : {n}',
   buyFreeze: 'Acheter un gel ({n} pts)',
   freezeInfo: "Un gel protège ta série si tu sautes un jour.",

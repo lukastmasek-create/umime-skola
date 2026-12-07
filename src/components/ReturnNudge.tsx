@@ -46,6 +46,7 @@ export function ReturnNudge({ locale, children }: { locale: Locale; children: Re
   const [streak, setStreak] = useState(0);
   const [remind, setRemind] = useState(false);
   const [canNotify, setCanNotify] = useState(false);
+  const [notifyBlocked, setNotifyBlocked] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const registerSlot = useCallback((element: HTMLDivElement | null) => {
@@ -96,8 +97,9 @@ export function ReturnNudge({ locale, children }: { locale: Locale; children: Re
   }, [t.nudgeStreak, t.nudgeHint]);
 
   async function enable() {
-    if (remind || typeof Notification === "undefined") return;
+    if (remind || notifyBlocked || typeof Notification === "undefined") return;
     const permission = await Notification.requestPermission();
+    if (permission === "denied") setNotifyBlocked(true);
     if (permission === "granted") {
       write(REMIND_KEY, "1");
       setRemind(true);
@@ -125,12 +127,12 @@ export function ReturnNudge({ locale, children }: { locale: Locale; children: Re
                 <button
                   type="button"
                   onClick={enable}
-                  aria-disabled={remind || undefined}
-                  tabIndex={remind ? -1 : undefined}
+                  aria-disabled={remind || notifyBlocked || undefined}
+                  tabIndex={remind || notifyBlocked ? -1 : undefined}
                   className="streak-nudge-action"
                 >
                   {remind ? <Check size={17} aria-hidden="true" /> : <Bell size={17} aria-hidden="true" />}
-                  <span aria-live="polite">{remind ? t.remindOff : t.remindOn}</span>
+                  <span aria-live="polite">{remind ? t.remindOff : notifyBlocked ? t.remindBlocked : t.remindOn}</span>
                 </button>
               )}
             </div>
