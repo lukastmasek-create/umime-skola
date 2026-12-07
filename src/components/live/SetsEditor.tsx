@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ClipboardList, Copy, ImagePlus, Pencil, Play, Plus, Trash2, X } from "lucide-react";
 import { PxIcon } from "@/components/pixel/PixelKit";
 import { Icon } from "@/components/Icon";
@@ -150,6 +150,7 @@ export function SetsEditor({ locale }: { locale: Locale }) {
   const [bulk, setBulk] = useState("");
   const focusUid = useRef<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const questionActionFocus = useRef<{ uid: number; control: "up" | "down" | "kind" } | null>(null);
 
   const setDraft = (d: Draft | null, markDirty = true) => {
     setDraftState(d);
@@ -184,6 +185,15 @@ export function SetsEditor({ locale }: { locale: Locale }) {
     focusUid.current = null;
     el?.focus();
     el?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [draft]);
+
+  useLayoutEffect(() => {
+    const target = questionActionFocus.current;
+    if (!target) return;
+    questionActionFocus.current = null;
+    root.current
+      ?.querySelector<HTMLElement>(`[data-sets-question="${target.uid}"] [data-sets-focus="${target.control}"]`)
+      ?.focus();
   }, [draft]);
 
   async function save() {
@@ -253,7 +263,15 @@ export function SetsEditor({ locale }: { locale: Locale }) {
       if (j < 0 || j >= draft.questions.length) return;
       const list = [...draft.questions];
       [list[i], list[j]] = [list[j], list[i]];
+      const canMoveAgain = j + dir >= 0 && j + dir < list.length;
+      questionActionFocus.current = { uid: list[j].uid, control: !canMoveAgain ? "kind" : dir < 0 ? "up" : "down" };
       update({ questions: list });
+    };
+    const removeQuestion = (i: number) => {
+      const remaining = draft.questions.filter((_, k) => k !== i);
+      const neighbor = remaining[Math.min(i, remaining.length - 1)];
+      if (neighbor) questionActionFocus.current = { uid: neighbor.uid, control: "kind" };
+      update({ questions: remaining });
     };
     const duplicate = (i: number) => {
       if (draft.questions.length >= MAX_QUESTIONS) return;
@@ -312,7 +330,7 @@ export function SetsEditor({ locale }: { locale: Locale }) {
           <span>{x.shortcuts}</span>
         </div>
         {draft.questions.map((q, i) => (
-          <fieldset key={q.uid} className="sets-tile flex flex-col gap-3">
+          <fieldset key={q.uid} data-sets-question={q.uid} className="sets-tile flex flex-col gap-3">
             <legend className="sr-only">
               {t.sets.prompt} {i + 1}
             </legend>
@@ -321,24 +339,24 @@ export function SetsEditor({ locale }: { locale: Locale }) {
                 {i + 1}
               </span>
               <span className="flex-1" />
-              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="sets-icon-btn" aria-label={x.moveUp} title={x.moveUp}>
+              <button type="button" data-sets-focus="up" onClick={() => move(i, -1)} disabled={i === 0} className="sets-icon-btn" aria-label={x.moveUp} title={x.moveUp}>
                 <ArrowUp aria-hidden className="h-4 w-4" />
               </button>
-              <button type="button" onClick={() => move(i, 1)} disabled={i === draft.questions.length - 1} className="sets-icon-btn" aria-label={x.moveDown} title={x.moveDown}>
+              <button type="button" data-sets-focus="down" onClick={() => move(i, 1)} disabled={i === draft.questions.length - 1} className="sets-icon-btn" aria-label={x.moveDown} title={x.moveDown}>
                 <ArrowDown aria-hidden className="h-4 w-4" />
               </button>
               <button type="button" onClick={() => duplicate(i)} disabled={draft.questions.length >= MAX_QUESTIONS} className="sets-icon-btn" aria-label={x.duplicate} title={x.duplicate}>
                 <Copy aria-hidden className="h-4 w-4" />
               </button>
               {draft.questions.length > 1 && (
-                <button type="button" onClick={() => update({ questions: draft.questions.filter((_, k) => k !== i) })} className="sets-icon-btn is-danger" aria-label={t.sets.removeQuestion} title={t.sets.removeQuestion}>
+                <button type="button" onClick={() => removeQuestion(i)} className="sets-icon-btn is-danger" aria-label={t.sets.removeQuestion} title={t.sets.removeQuestion}>
                   <X aria-hidden className="h-4 w-4" />
                 </button>
               )}
             </div>
             <label className="flex flex-col gap-1 text-sm font-semibold">
               {x.kindLabel}
-              <select value={q.kind} onChange={(e) => setQ(i, { kind: e.target.value as Kind })} className={field}>
+              <select data-sets-focus="kind" value={q.kind} onChange={(e) => setQ(i, { kind: e.target.value as Kind })} className={field}>
                 <option value="choice">{x.kindChoice}</option>
                 <option value="pairs">{x.kindPairs}</option>
                 <option value="word">{x.kindWord}</option>
