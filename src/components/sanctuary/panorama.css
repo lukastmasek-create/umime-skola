@@ -123,32 +123,16 @@ html[data-motion=off] .sx-panorama *{animation:none!important;transition:none!im
 .profile-page.sx .sx-switcher [role=tablist] .sx-btn::before{background:transparent;box-shadow:none;}
 .profile-page.sx .sx-switcher [role=tablist] .sx-btn[aria-selected=true]::before{background:linear-gradient(180deg,#ffe7ac,#f2c262);box-shadow:0 1px 0 #05030c;}
 
-/* Panels: rounded glass, a single hairline, a thin tone accent along the top. */
-.profile-page.sx .sx-frame{--c:0px;--b:1px;border-radius:12px;}
-.profile-page.sx .sx-frame::before,.profile-page.sx .sx-frame::after{clip-path:none;border-radius:12px;-webkit-mask-image:none;mask-image:none;}
-.profile-page.sx .sx-frame::before{opacity:1;background:linear-gradient(180deg,color-mix(in srgb,var(--sx-edge-b) 55%,transparent),#ffffff14 40%,#ffffff0d);animation:none;}
-.profile-page.sx .sx-frame::after{background:linear-gradient(180deg,#201740b3,#120d24c7);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--sx-edge-b) 70%,transparent);}
-.profile-page.sx .sx-frame-sweep{clip-path:none;border-radius:12px;}
-.profile-page.sx .sx-frame:hover::before,.profile-page.sx .sx-frame:focus-within::before{opacity:1;filter:none;}
-.profile-page.sx .sx-frame:hover,.profile-page.sx .sx-frame:focus-within{filter:drop-shadow(0 10px 22px #05030c8c);}
-
 /* Card titles: compact Onest headings with a hairline rule. */
 .profile-page.sx .sx-title{font-family:var(--font-copy);font-size:1.1rem;font-weight:750;letter-spacing:.01em;color:#fbf1d6;border-bottom:1px solid var(--sx-hairline);}
 .profile-page.sx .sx-title svg{color:var(--sx-gold);}
 
 /* Numbers and meters. */
 .profile-page.sx .sx-stat-value,.profile-page.sx .sx-hc-xp{font-variant-numeric:tabular-nums;text-shadow:none;}
-.profile-page.sx .sx-meter{--c:0px;clip-path:none;border-radius:999px;height:.9rem;box-shadow:inset 0 0 0 1px #5a489488;}
-.profile-page.sx .sx-meter-fill{inset:2px;border-radius:999px;}
-.profile-page.sx .sx-meter-fill::after{display:none;}
 
-/* Stage: rounded to match the panels. */
-.profile-page.sx .sx-stage{--c:0px;}
-.profile-page.sx .sx-stage::before,.profile-page.sx .sx-stage-scene{clip-path:none;border-radius:14px;}
+
+/* Stage keeps the stepped pixel corners; only its text uses Onest. */
 .profile-page.sx .sx-stage-selector,.profile-page.sx .sx-stage-bar{font-family:var(--font-copy);}
-.profile-page.sx .sx-stage-selector{border-radius:10px;}
-.profile-page.sx .sx-stage-selector select{border-radius:6px;}
-.profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-bar{border-radius:0 0 12px 12px;}
 
 /* Menu and notices. */
 .profile-page.sx .sx-menu,.sx-menu{border-radius:12px;border:1px solid #8a73b24d;box-shadow:0 18px 44px #05030ca6;}

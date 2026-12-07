@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronDown, Coins, Flame, Gift, Heart, History, Sparkles, Target, Trophy } from "lucide-react";
+import { BookOpen, ChevronDown, Coins, Flame, Heart, History, Sparkles, Target, Trophy } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { LevelBadge } from "@/components/LevelBadge";
 import { profileBannerBackground } from "@/components/ProfileBanner";
@@ -15,7 +15,6 @@ import { TITLES } from "@/lib/titles";
 import { SHOP_ITEMS } from "@/lib/shop";
 import { isBannerId, isFrameId, EMPTY_FAVORITES } from "@/lib/cosmetics";
 import { unlockLabel } from "@/lib/unlock-label";
-import { nextLevelUnlock } from "@/lib/next-unlock";
 import { fillHud, getHudText } from "@/i18n/sanctuary-hud";
 import type { Locale } from "@/i18n/config";
 import "./hud-cards.css";
@@ -45,12 +44,10 @@ export function PracticeCard({ locale, delay = 0, reviewDue }: CardProps & { rev
         <Link href={`/${locale}/kurzy`} className="sx-btn sx-hc-action" data-variant="primary">
           <BookOpen aria-hidden="true" />
           <span className="sx-hc-action-label">{t.practice}</span>
-          <span className="sx-hc-action-sub">{t.practiceHint}</span>
         </Link>
         <Link href={`/${locale}/opakovani`} className="sx-btn sx-hc-action" data-variant="primary">
           <Target aria-hidden="true" />
           <span className="sx-hc-action-label">{t.review}</span>
-          <span className="sx-hc-action-sub">{t.reviewHint}</span>
           {typeof reviewDue === "number" && reviewDue > 0 && <span className="sx-hc-due">{fillHud(t.reviewDue, { n: reviewDue })}</span>}
         </Link>
       </div>
@@ -71,7 +68,6 @@ export function ProgressCard({
   const { level, xp, intoLevel, neededForNext, percent, rank, players, points } = profile;
   const ready = level != null && xp != null && intoLevel != null && neededForNext != null && percent != null;
   const pct = ready ? Math.max(0, Math.min(100, percent)) : 0;
-  const upcoming = level != null ? nextLevelUnlock(level) : null;
 
   return (
     <HudFrame
@@ -121,9 +117,6 @@ export function ProgressCard({
                 {active ? fillHud(t.gainAnnounce, { n: active.xp }) : ""}
               </span>
             </div>
-            <p className="sx-hc-hint">
-              {fillHud(t.xpInLevel, { a: intoLevel, b: neededForNext })} · <strong>{fillHud(t.xpToNext, { n: Math.max(0, neededForNext - intoLevel) })}</strong>
-            </p>
           </>
         ) : profile.degraded ? null : (
           <div role="status" aria-label={t.loading} aria-busy="true" className="sx-hc-stack">
@@ -152,16 +145,6 @@ export function ProgressCard({
             </div>
           )}
         </dl>
-
-        {upcoming && level != null && (
-          <p className="sx-hc-upcoming">
-            <Gift size={20} aria-hidden="true" />
-            <span>
-              <span className="sx-muted">{t.upcoming}: </span>
-              <strong>{fillHud(t.upcomingAt, { name: upcoming.names[locale], n: upcoming.level })}</strong>
-            </span>
-          </p>
-        )}
       </div>
     </HudFrame>
   );
@@ -209,14 +192,6 @@ export function DailyCard({
 
   const snap = typeof state === "object" ? state : null;
   const ready = snap ? readyCount(snap) : 0;
-  const streakText = snap
-    ? snap.streak.doneToday
-      ? t.streakDone
-      : snap.streak.atRisk
-        ? t.streakRisk
-        : t.streakNone
-    : "";
-
   return (
     <HudFrame tone="coral" delay={delay} aria-labelledby="sx-daily-title">
       <Title id="sx-daily-title" icon={<Flame size={22} aria-hidden="true" />}>
@@ -255,12 +230,8 @@ export function DailyCard({
               <Flame size={18} className="sx-hc-flame" aria-hidden="true" />
               {fillHud(t.streakDays, { n: snap.streak.current })}
             </span>
-            <span className="sx-hc-hint" style={{ fontWeight: 700, color: snap.streak.atRisk ? "#ffb4a6" : undefined }}>
-              {streakText}
-            </span>
           </div>
           <div className="sx-hc-row" style={{ marginTop: "0.6rem" }}>
-            <span className="sx-hc-hint">{fillHud(t.todayXp, { n: snap.todayXp })}</span>
             <span className={`sx-chip${ready > 0 ? " sx-hc-ready" : ""}`}>{ready > 0 ? fillHud(t.ready, { n: ready }) : t.nothingReady}</span>
           </div>
           <div style={{ marginTop: "0.75rem" }}>
@@ -299,15 +270,12 @@ export function DailyCard({
 export function RecentCard({ locale, unlocks, delay = 0 }: CardProps & { unlocks: string[] }) {
   const t = getHudText(locale);
   // Server řadí od nejnovějšího; jen věci, které umíme pojmenovat.
-  const names = unlocks.map((k) => unlockLabel(k, locale)).filter((x): x is string => !!x).slice(0, 8);
+  const names = unlocks.map((k) => unlockLabel(k, locale)).filter((x): x is string => !!x).slice(0, 5);
   return (
     <HudFrame tone="mint" delay={delay} aria-labelledby="sx-recent-title">
       <Title id="sx-recent-title" icon={<History size={22} aria-hidden="true" />}>
         {t.recentTitle}
       </Title>
-      <p className="sx-hc-hint" style={{ marginBottom: "0.6rem" }}>
-        {t.recentHint}
-      </p>
       {names.length === 0 ? (
         <p className="sx-muted">{t.noRecent}</p>
       ) : (
@@ -356,9 +324,6 @@ export function FavoritesCard({ locale, profile, delay = 0 }: CardProps & { prof
       <Title id="sx-fav-title" icon={<Heart size={22} aria-hidden="true" />}>
         {t.favTitle}
       </Title>
-      <p className="sx-hc-hint" style={{ marginBottom: "0.6rem" }}>
-        {t.favHint}
-      </p>
       {rows.length === 0 ? (
         <p className="sx-muted">{t.noFavorites}</p>
       ) : (
