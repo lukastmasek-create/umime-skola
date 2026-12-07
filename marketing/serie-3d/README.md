@@ -15,14 +15,23 @@ Nový styl oproti `gamifikace` / `vanoce` / `ai-prostor`: čisté tmavě modré 
 
 ## Postavy (bpy + three.js)
 
-Modely vznikají skriptem `blender/modely.py` (modul `bpy` 5.3.0, Python 3.13) a exportují se jako GLB do `public/modely/`: `voxy` (kulatý robot), `kote` (kotě), `hvezda`, `kniha`, `trofej`. Všechny mají velké oči s odlesky, tváře a zaoblené tvary.
+Modely vznikají skriptem `blender/modely.py` (modul `bpy` 5.3.0, Python 3.13) a exportují se jako GLB do `public/modely/`: `voxy` (robot), `kote` (kotě), `hvezda`, `kniha` (s brýlemi), `trofej`. Každý je skeletálně rozdělený na kloubové uzly (`Head`, `ArmL/R`, `EarL/R`, `Antenna`, `Tail0..7`, `Bell`, `Ribbon`, `HandleL/R`, `WhiskerL/R`, `SparkleA/B`) s pivoty v kloubech a se stejným obličejovým rigem: oči s odlesky, víčka, obočí, ^ ^ oči, tři ústa (úsměv, smutek, otevřená s jazykem). Detaily: švy, šrouby a LED na robotovi, hlazená srst, vousy, obojek se zvonečkem a pruhovaný ocas u kotěte, lesklá vnitřní hvězda, rohy a hřbet knihy, jmenovka a vavřín u poháru.
 
 ```
 python3.13 -m venv .venv && .venv/bin/pip install bpy==5.3.0
 .venv/bin/python blender/modely.py
 ```
 
-Do videa je vkládá jediná průhledná vrstva WebGL (`@remotion/three`, `src/three/Pets.tsx`), jejíž kamera kopíruje CSS kameru (vzdálenost 1700 px, stejné kroužení, odjezd i náklon), takže se postavy hýbou s kartami. Za běhu se materiály převedou na toon a každému dílu se přidá tmavý obrys (invertovaný plášť). Oči `EyeL`/`EyeR` mrkají. U každého záběru je v `src/videos/<id>.ts` pole `pet: { model, side, mood }`, nálada je `idle`, `cheer` (skoky a hvězdy v časech `kicks`), `sad` nebo `think`.
+Do videa je vkládá jediná průhledná vrstva WebGL (`@remotion/three`, `src/three/Pets.tsx`), jejíž kamera kopíruje CSS kameru. Materiály se za běhu převedou na toon a každý díl dostane tmavý obrys (invertovaný plášť). Nesmí se obalovat do vlastního `Suspense`, jinak Remotion nepočká na načtení modelu.
+
+### Jak postavy reagují (vše je čistá funkce času, takže render je deterministický)
+
+- **Pohled:** hlava a oči sledují cíl. U kvízu se dívají na otázku, pak na odhalenou odpověď, pak do kamery (`src/three/behaviour.ts`, `sceneLook`).
+- **Ťuknutí:** při každém, co naskočí na kartu (odpověď, kuličky série, řádek, čip, bublina), se pet krátce ukloní a hupne (`sceneTaps`).
+- **Hlas:** když existuje `public/<id>.mp3`, otevírají se ústa podle hlasitosti hlasu (`@remotion/media-utils`, konstanta `VOICE_GAIN` v `src/Video.tsx` je odhad a je potřeba ji naladit na skutečný hlas Katty). Bez hlasu se ústa neotvírají.
+- **Nálady:** `cheer` (příprava dřepem, skok, otočka, dopad, ^ ^ oči, mávání, vrtění ocasem, jiskry), `sad` (svěšené uši, ocas a obočí, pokles hlavy, zatřesení), `think` (kývání hlavou, zvednuté obočí, pohled do strany), `idle` (dýchání, mrkání, cukání uší).
+- **Doznívání:** uši, ocas (vlna po článcích), anténa, zvonek, vousy a stuha zaostávají za pohybem těla, protože jsou řízené zpožděnými kopiemi stejného signálu.
+- **Galerie:** `npm run studio`, skladba `modely-test`, nálada a hlasitost se nastavují v props.
 
 Render s WebGL vyžaduje `--gl=angle`.
 
@@ -55,4 +64,4 @@ Otázky, jména a skóre na obrazovce jsou ukázkové. Čísla v textu (10 otáz
 
 ## Stav
 
-Nezkontrolováno typovou kontrolou. Ověřeno: stilly všech tří videí a krátké MP4 výřezy (s postavami) se vyrenderovaly v Chromiu v kontejneru, modely se vyexportovaly z `bpy` 5.3.0; `align.mjs` prošel testem na syntetickém zvuku. Neověřeno: reálný hlas Katty, zarovnání na něj, celý render, sluch a pocit z pohybu.
+Nezkontrolováno typovou kontrolou. Ověřeno: stilly všech tří videí a krátké MP4 výřezy (s postavami) se vyrenderovaly v Chromiu v kontejneru, modely se vyexportovaly z `bpy` 5.3.0; `align.mjs` prošel testem na syntetickém zvuku. Neověřeno: reálný hlas Katty (synchronizace úst byla zkoušená jen na syntetickém zvuku), zarovnání na něj, celý render, sluch a pocit z pohybu.

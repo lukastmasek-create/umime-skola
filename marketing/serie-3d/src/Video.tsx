@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { FPS, H, W } from "./theme";
@@ -7,7 +7,9 @@ import { Headline } from "./kit/Headline";
 import { clamp01, sp } from "./kit/motion";
 import { SceneView } from "./kit/scenes";
 import { Stage, cameraAt } from "./kit/Stage";
+import { useAudioData, visualizeAudio } from "@remotion/media-utils";
 import { Pet, StarBurst } from "./three/Pets";
+import { sceneLook, sceneTaps } from "./three/behaviour";
 import { VIDEOS } from "./videos";
 
 export type VideoProps = { id: string; starts: number[]; total: number; voice: boolean };
@@ -43,7 +45,7 @@ const DEG = Math.PI / 180;
 
 const SIZE: Record<string, number> = { trofej: 0.72, kniha: 0.92 };
 
-const ModelsLayer: React.FC<{ id: string; starts: number[]; total: number; kicks: number[] }> = ({ id, starts, total, kicks }) => {
+const ModelsLayer: React.FC<{ id: string; starts: number[]; total: number; kicks: number[]; amp: number }> = ({ id, starts, total, kicks, amp }) => {
   const beats = VIDEOS[id].beats;
   const t = useCurrentFrame() / FPS;
   const cam = cameraAt(t, starts, kicks);
@@ -63,17 +65,31 @@ const ModelsLayer: React.FC<{ id: string; starts: number[]; total: number; kicks
       <directionalLight position={[-500, 900, 900]} intensity={1.7} />
       <directionalLight position={[600, -200, 500]} intensity={0.55} color="#8fb4ff" />
       <group position={[0, -90, cam.z]} rotation={[-cam.rx * DEG, cam.ry * DEG, -cam.roll * DEG]}>
-        <Suspense fallback={null}>
           {pet && (
             <>
-              <Pet key={idx} model={pet.model} x={x} y={y} z={170} px={330 * (SIZE[pet.model] ?? 1)} t={local} dur={dur} mood={pet.mood} kicks={beat.kicks ?? []} />
+              <Pet key={idx} model={pet.model} side={pet.side} x={x} y={y} z={170} px={330 * (SIZE[pet.model] ?? 1)} t={local} dur={dur} mood={pet.mood} kicks={beat.kicks ?? []} taps={sceneTaps(beat.scene)} look={sceneLook(beat.scene, dur)} amp={amp} />
               {pet.mood === "cheer" && (beat.kicks ?? []).map((k) => <StarBurst key={k} x={x} y={y + 260} z={170} at={k} t={local} />)}
             </>
           )}
-        </Suspense>
       </group>
     </ThreeCanvas>
   );
+};
+
+// Mouth amplitude from the Katty track: mean of the low spectrum bins over the last 3 frames. The gain is a guess and
+// needs tuning against the real voice.
+const VOICE_GAIN = 4;
+const VoiceModels: React.FC<{ id: string; starts: number[]; total: number; kicks: number[] }> = (p) => {
+  const frame = useCurrentFrame();
+  const data = useAudioData(staticFile(`${p.id}.mp3`));
+  let amp = 0;
+  if (data) {
+    for (let k = 0; k < 3; k++) {
+      const bins = visualizeAudio({ audioData: data, frame: Math.max(0, frame - k), fps: FPS, numberOfSamples: 32 });
+      amp += bins.slice(0, 10).reduce((a, b) => a + b, 0) / 10 / 3;
+    }
+  }
+  return <ModelsLayer {...p} amp={Math.min(1, amp * VOICE_GAIN)} />;
 };
 
 export const Video: React.FC<VideoProps> = ({ id, starts, total, voice }) => {
@@ -93,7 +109,7 @@ export const Video: React.FC<VideoProps> = ({ id, starts, total, voice }) => {
           );
         })}
       </Stage>
-      <ModelsLayer id={id} starts={starts} total={total} kicks={kicks} />
+      {voice ? <VoiceModels id={id} starts={starts} total={total} kicks={kicks} /> : <ModelsLayer id={id} starts={starts} total={total} kicks={kicks} amp={-1} />}
       {voice && <Audio src={staticFile(`${id}.mp3`)} />}
     </AbsoluteFill>
   );
