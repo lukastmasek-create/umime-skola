@@ -1,0 +1,8 @@
+[excited] Každý den čeká na tebe nový kvíz!
+[short pause] [cheerful] Deset otázek. Vybereš si téma i obtížnost, od jedné do pěti.
+[short pause] [playful] Chceš výzvu? Zapni časový režim. Na každou otázku máš dvacet sekund, ale body dostaneš o polovinu víc!
+[short pause] [excited] Za každou správnou odpověď dostaneš body i zkušenosti. Čím těžší otázka, tím víc!
+[short pause] [curious] Odpovíš správně víckrát za sebou? Série ti přidává bonus, až čtyři body navíc!
+[short pause] [amazed] A když zvládneš všech deset bez jediné chyby? Dostaneš deset bodů a deset zkušeností navíc!
+[short pause] [warm] Výsledek se zapíše do žebříčku dne. Podívej se, kolikátý jsi!
+[short pause] [confident] Zítra čeká nový kvíz. [cheerful] Učíme se hrou. [warm] Objev svět, kde učení baví.

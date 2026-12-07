@@ -1,0 +1,7 @@
+[curious] Spletl ses u otázky? [playful] To je skvělá zpráva!
+[short pause] [reassuring] Špatně zodpovězenou otázku si hra zapamatuje a vrátí ti ji zítra.
+[short pause] [cheerful] Odpovíš správně? Otázka postoupí o krabičku dál a pauza se prodlouží.
+[short pause] [excited] Za jeden den, dva, čtyři, osm a nakonec za šestnáct dní!
+[short pause] [amazed] A po poslední krabičce? Otázka je zvládnutá a z opakování zmizí!
+[short pause] [warm] Opakuješ po dávkách. V každé je nejvýš deset otázek.
+[short pause] [confident] Chyba není konec, je to začátek opakování. [cheerful] Učíme se hrou. [warm] Objev svět, kde učení baví.

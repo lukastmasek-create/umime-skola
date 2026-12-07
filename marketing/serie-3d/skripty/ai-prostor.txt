@@ -1,0 +1,9 @@
+[curious] Zasekl ses na úkolu?
+[short pause] [cheerful] Stačí ho vyfotit.
+[short pause] [warm] AI tě provede krok za krokem.
+[short pause] [playful] Nebo se zeptej hlasem.
+[short pause] [excited] Doučování, zkoušení, výpisky, plán učení… osm režimů v jednom prostoru!
+[short pause] [curious] Zeptá se tě a spočítá skóre.
+[short pause] [cheerful] Přizpůsobí se tvému ročníku i předmětu.
+[short pause] [reassuring] A když si nejsi jistý, ověř si to v učebnici.
+[short pause] [confident] AI prostor. [cheerful] Učíme se hrou. [warm] Objev svět, kde učení baví.
