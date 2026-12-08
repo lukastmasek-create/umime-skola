@@ -373,6 +373,14 @@
   border-color: #ffe6a4;
   background: #ffd887;
   color: #211a30;
+  text-decoration: underline;
+  text-decoration-thickness: .14em;
+  text-underline-offset: .18em;
+}
+
+.game-library-filters .game-library-filter:focus-visible {
+  outline: 2px solid #fff3da;
+  outline-offset: 2px;
 }
 
 .game-library-note {
