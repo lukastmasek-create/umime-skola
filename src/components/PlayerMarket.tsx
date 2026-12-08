@@ -80,6 +80,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
+  const allCategoriesRef = useRef<HTMLButtonElement>(null);
   const draftRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
@@ -318,6 +319,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
           {([...CATS, ...(tab === "offers" ? (["bundles"] as const) : [])] as CatOrBundles[]).map((k) => (
             <button
               key={k}
+              ref={k === "all" ? allCategoriesRef : undefined}
               type="button"
               aria-pressed={cat === k}
               onClick={() => setCat(k)}
@@ -534,7 +536,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 ) : shownOffers.length === 0 ? (
                   <div className="flex flex-col items-center gap-3">
                     {empty(others.length === 0 ? t.empty : c.noResults)}
-                    {others.length > 0 && (range || activeFilterGroups > 0 || onlyFav || q) && (
+                    {others.length > 0 && (cat !== "all" || range || activeFilterGroups > 0 || onlyFav || q) && (
                       <button
                         type="button"
                         onClick={() => {
@@ -542,8 +544,9 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                           setOnlyFav(false);
                           setQuery("");
                           setCat("all");
+                          allCategoriesRef.current?.focus();
                         }}
-                        className={`${pillBtn}`}
+                        className={`${pillBtn} min-h-11`}
                       >
                         {c.reset}
                       </button>
