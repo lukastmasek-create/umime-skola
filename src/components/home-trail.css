@@ -15,6 +15,11 @@
   clip-path: var(--pixel-corner-cut);
   border-radius: 0;
 }
+.home-trail .home-game-tabs button[aria-selected="true"] > span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .24em;
+}
 .home-trail .home-game-tabs button:focus-visible {
   outline: 3px solid #fff3cc;
   outline-offset: -6px;
