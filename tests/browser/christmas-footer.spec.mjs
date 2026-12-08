@@ -4,6 +4,7 @@ const holiday = "2026-12-03T12:00:00Z";
 const cases = [
   { width: 390, height: 840, route: "/cs", variant: "-mobile" },
   { width: 820, height: 900, route: "/de/o-nas", variant: "-mobile" },
+  { width: 900, height: 600, route: "/en/o-nas", variant: "" },
   { width: 1280, height: 900, route: "/en", variant: "" },
 ];
 
@@ -24,12 +25,15 @@ for (const { width, height, route, variant } of cases) {
     const scene = footer.locator(".sf-scene--christmas");
     await expect(scene).toHaveAttribute("aria-hidden", "true");
     await asset;
+    await expect(scene).toHaveCSS("background-size", "contain");
+    await expect(scene).toHaveCSS("background-repeat", "no-repeat");
     await expect(footer.locator(".sf-ground")).toBeHidden();
     const [picture, links] = await Promise.all([scene.boundingBox(), panel.boundingBox()]);
     expect(picture.y).toBeGreaterThanOrEqual(links.y + links.height);
     expect(picture.x).toBeGreaterThanOrEqual(0);
     expect(picture.x + picture.width).toBeLessThanOrEqual(width + 1);
     expect(picture.height).toBeGreaterThan(300);
+    expect(picture.height).toBeLessThanOrEqual(height * (variant === "-mobile" ? 0.75 : 0.6) + 1);
     expect(links.x + links.width).toBeLessThanOrEqual(width + 1);
     const first = panel.getByRole("link").first();
     await first.focus();

@@ -475,29 +475,33 @@ body > footer.site-footer.chrome-px {
 .sf-scene {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background-image: var(--scene);
-  background-size: cover; background-position: center bottom; opacity: .9;
+  background-size: cover; background-position: center bottom; background-repeat: no-repeat; opacity: .9;
   -webkit-mask-image: linear-gradient(transparent, #000 30%);
   mask-image: linear-gradient(transparent, #000 30%);
 }
-@media (max-width: 1023px) { .sf-scene { background-image: var(--scene-m, var(--scene)); } }
 
-/* Give the seasonal illustration its own space after the readable link panel.
-   Keep the sky and foreground in the frame and reuse the existing portrait art. */
+/* Fit the standalone artwork below the links within the available width and screen height. */
 :where(body:not(:has(> main.world > :is(.profile-page, .dash)))) .sf-scene--christmas {
   display: block;
   position: relative;
   inset: auto;
   z-index: 0;
-  inline-size: min(100%, 78rem);
+  inline-size: min(100%, 78rem, 90svh);
   aspect-ratio: 3 / 2;
   margin: 1rem auto 0;
+  background-size: contain;
   background-position: center;
   opacity: 1;
-  mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent);
+  mask-image:
+    linear-gradient(transparent, #000 7%, #000 90%, transparent),
+    linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023px) and (orientation: portrait) {
+  .sf-scene { background-image: var(--scene-m, var(--scene)); }
+
   :where(body:not(:has(> main.world > :is(.profile-page, .dash)))) .sf-scene--christmas {
-    inline-size: min(100%, calc(44rem * 2 / 3));
+    inline-size: min(100%, calc(44rem * 2 / 3), 50svh);
     aspect-ratio: 2 / 3;
   }
 }
