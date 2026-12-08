@@ -28,6 +28,16 @@ export function ExamRunner({ locale }: { locale: Locale }) {
   const [review, setReview] = useState<Review[]>([]);
   const [history, setHistory] = useState<History[]>([]);
   const submitted = useRef(false);
+  const questionHeading = useRef<HTMLParagraphElement>(null);
+  const questionIndex = phase === "running" || phase === "submitting" ? index : null;
+
+  useEffect(() => {
+    if (questionIndex === null) return;
+    const prompt = questionHeading.current;
+    if (!prompt) return;
+    prompt.focus({ preventScroll: true });
+    prompt.scrollIntoView({ block: "nearest" });
+  }, [questionIndex]);
 
   useEffect(() => {
     void proFetch<{ history: History[] }>("/api/pro/zkouska?history=1").then((r) => r.ok && setHistory(r.data.history));
@@ -213,7 +223,15 @@ export function ExamRunner({ locale }: { locale: Locale }) {
       </div>
       <div className="card p-5">
         <p className="mb-1 text-xs text-[var(--faint)]">{q.courseTitle}</p>
-        <p className="mb-4 text-lg font-semibold">{q.prompt}</p>
+        <p
+          role="heading"
+          aria-level={2}
+          ref={questionHeading}
+          tabIndex={-1}
+          className="mb-4 text-lg font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          {q.prompt}
+        </p>
         <div className="grid gap-2">
           {q.options.map((o, i) => (
             <button
