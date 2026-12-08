@@ -4,20 +4,24 @@ import { tr8, type Locale } from "@/i18n/config";
 const TEXT = {
   title: tr8("Adventní kalendář", "Advent calendar", "Adventskalender", "Адвент-календарь", "Адвент-календар", "アドベントカレンダー", "Calendario de adviento", "Calendrier de l'Avent"),
   lead: tr8(
-    "Každý den nové okénko: body, avatary, rámečky, tituly i pozadí profilu. Zmeškané otevřeš později.",
-    "A new door every day: points, avatars, frames, titles and profile backgrounds. Missed one? Open it later.",
-    "Jeden Tag, ein neues Türchen: Punkte, Avatare, Rahmen, Titel und Profilhintergründe. Verpasst? Öffne es später.",
-    "Каждый день новое окошко: баллы, аватары, рамки, титулы и фоны профиля. Пропустил? Открой позже.",
-    "Щодня нове віконце: бали, аватари, рамки, титули та фони профілю. Пропустив? Відкрий пізніше.",
-    "毎日あたらしい扉：ポイント、アバター、フレーム、称号、プロフィール背景。開けそびれても後から開けられます。",
-    "Cada día, una ventana nueva: puntos, avatares, marcos, títulos y fondos de perfil. ¿Te perdiste una? Ábrela después.",
-    "Chaque jour, une nouvelle case : points, avatars, cadres, titres et fonds de profil. Raté une case ? Ouvre-la plus tard.",
+    "Každý den nové okénko: body, avatary, rámečky, tituly i pozadí profilu. Každé okénko otevřeš jen v jeho den.",
+    "A new door every day: points, avatars, frames, titles and profile backgrounds. Each door can only be opened on its day.",
+    "Jeden Tag ein neues Türchen: Punkte, Avatare, Rahmen, Titel und Profilhintergründe. Jedes Türchen lässt sich nur an seinem Tag öffnen.",
+    "Каждый день новое окошко: баллы, аватары, рамки, титулы и фоны профиля. Каждое окошко можно открыть только в свой день.",
+    "Щодня нове віконце: бали, аватари, рамки, титули та фони профілю. Кожне віконце можна відкрити лише у відповідний день.",
+    "毎日あたらしい扉：ポイント、アバター、フレーム、称号、プロフィール背景。それぞれの扉は当日だけ開けられます。",
+    "Cada día, una ventana nueva: puntos, avatares, marcos, títulos y fondos de perfil. Cada ventana solo se puede abrir en su día.",
+    "Chaque jour, une nouvelle case : points, avatars, cadres, titres et fonds de profil. Chaque case s’ouvre uniquement le jour prévu.",
   ),
   progress: tr8("{n} z 24 otevřeno", "{n} of 24 opened", "{n} von 24 geöffnet", "Открыто {n} из 24", "Відкрито {n} з 24", "24 個中 {n} 個を開封", "{n} de 24 abiertas", "{n} cases sur 24 ouvertes"),
   door: tr8("Okénko {d}", "Door {d}", "Türchen {d}", "Окошко {d}", "Віконце {d}", "{d}日目の扉", "Ventana {d}", "Case {d}"),
   locked: tr8(
     "Otevře se {d}. prosince", "Opens on December {d}", "Öffnet sich am {d}. Dezember", "Откроется {d} декабря",
     "Відкриється {d} грудня", "12月{d}日に開きます", "Se abre el {d} de diciembre", "S'ouvre le {d} décembre",
+  ),
+  missed: tr8(
+    "Zmeškané okénko", "Missed door", "Verpasstes Türchen", "Пропущенное окошко",
+    "Пропущене віконце", "開けそびれた扉", "Ventana perdida", "Case manquée",
   ),
   ready: tr8("Klepni a otevři", "Tap to open", "Zum Öffnen tippen", "Нажми, чтобы открыть", "Натисни, щоб відкрити", "タップして開ける", "Toca para abrir", "Touche pour ouvrir"),
   opened: tr8("Otevřeno: {n} bodů", "Opened: {n} points", "Geöffnet: {n} Punkte", "Открыто: {n} баллов", "Відкрито: {n} балів", "開封済み：{n}ポイント", "Abierta: {n} puntos", "Ouverte : {n} points"),
@@ -78,10 +82,10 @@ const TEXT = {
     "Сьогоднішнє віконце відкрито. Наступне — завтра.", "今日の扉は開けました。次は明日です。",
     "La ventana de hoy ya está abierta. La siguiente, mañana.", "La case du jour est ouverte. La suivante demain.",
   ),
-  merry: tr8(
-    "Veselé Vánoce! Všechna okénka jsou otevřená.", "Merry Christmas! Every door is open.", "Frohe Weihnachten! Alle Türchen sind offen.",
-    "С Рождеством! Все окошки открыты.", "З Різдвом! Усі віконця відкрито.", "メリークリスマス！すべての扉を開けました。",
-    "¡Feliz Navidad! Todas las ventanas están abiertas.", "Joyeux Noël ! Toutes les cases sont ouvertes.",
+  finished: tr8(
+    "Veselé Vánoce! Adventní kalendář je u konce.", "Merry Christmas! The Advent calendar has ended.", "Frohe Weihnachten! Der Adventskalender ist zu Ende.",
+    "С Рождеством! Адвент-календарь завершён.", "З Різдвом! Адвент-календар завершився.", "メリークリスマス！アドベントカレンダーは終了しました。",
+    "¡Feliz Navidad! El calendario de adviento ha terminado.", "Joyeux Noël ! Le calendrier de l’Avent est terminé.",
   ),
   error: tr8(
     "Okénko se nepodařilo otevřít. Zkus to prosím znovu.", "That door would not open. Please try again.", "Das Türchen ging nicht auf. Bitte versuche es noch einmal.",

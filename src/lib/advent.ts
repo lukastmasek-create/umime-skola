@@ -1,5 +1,5 @@
 // Adventní kalendář: čistá logika bez databáze, ať se dá ověřit bez serveru.
-// Okénka 1–24 se odemykají podle kalendářního dne v Praze; zmeškané okénko jde otevřít později.
+// Každé okénko jde otevřít jen v odpovídající prosincový den podle pražského času.
 
 export const ADVENT_DOORS = 24;
 // Kalendář se na úvodní stránce ukazuje od 1. do 26. prosince.
@@ -66,11 +66,25 @@ export function adventClock(now: Date): AdventClock {
 
 export type AdventWindow = { active: false } | { active: true; year: number; today: number };
 
-// `today` je nejvyšší odemčené okénko (po Štědrém dnu zůstává 24).
+// `today` je prosincové datum i ve dnech 25–26, kdy se už žádné okénko neotevírá.
 export function adventWindow(now: Date): AdventWindow {
   const { year, month, day } = adventClock(now);
   if (!Number.isFinite(year) || month !== 12 || day < 1 || day > ADVENT_LAST_VISIBLE_DAY) return { active: false };
-  return { active: true, year, today: Math.min(day, ADVENT_DOORS) };
+  return { active: true, year, today: day };
+}
+
+const adventTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: ADVENT_TIME_ZONE,
+  hourCycle: "h23",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+});
+
+// Během adventu se v Praze čas nemění, takže stačí zbývající čas do konce dne.
+export function adventMsToMidnight(now: Date): number {
+  const [hour, minute, second] = adventTime.format(now).split(":").map(Number);
+  return ((24 - hour) * 3600 - minute * 60 - second) * 1000 - now.getUTCMilliseconds();
 }
 
 // Z řádků XpEvent vybere čísla otevřených okének pro daný rok; cizí a poškozené zdroje ignoruje.
@@ -88,5 +102,5 @@ export function openedDays(sources: readonly string[], year: number): number[] {
 }
 
 export function canOpenDoor(day: unknown, today: number): day is number {
-  return typeof day === "number" && Number.isInteger(day) && day >= 1 && day <= ADVENT_DOORS && day <= today;
+  return typeof day === "number" && Number.isInteger(day) && day >= 1 && day <= ADVENT_DOORS && day === today;
 }

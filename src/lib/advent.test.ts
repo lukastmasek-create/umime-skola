@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ADVENT_PRIZES, adventClock, adventPrize, adventReward, adventWindow, canOpenDoor, duplicateBonus, openedDays } from "./advent.ts";
+import { ADVENT_PRIZES, adventClock, adventMsToMidnight, adventPrize, adventReward, adventWindow, canOpenDoor, duplicateBonus, openedDays } from "./advent.ts";
 import { getShopItem } from "./shop.ts";
 import { AVATARS } from "./avatars.ts";
 import { BANNERS, FRAME_IDS } from "./cosmetics.ts";
@@ -54,10 +54,11 @@ test("den se počítá v pražském čase, ne v UTC", () => {
   assert.deepEqual(adventClock(new Date("2026-12-24T23:00:00Z")), { year: 2026, month: 12, day: 25 });
 });
 
-test("kalendář je aktivní jen 1.–26. prosince a po Štědrém dnu zůstává odemčeno 24", () => {
+test("kalendář je viditelný jen 1.–26. prosince a uvádí skutečné prosincové datum", () => {
   assert.deepEqual(adventWindow(new Date("2026-11-30T12:00:00Z")), { active: false });
   assert.deepEqual(adventWindow(new Date("2026-12-03T12:00:00Z")), { active: true, year: 2026, today: 3 });
-  assert.deepEqual(adventWindow(new Date("2026-12-26T12:00:00Z")), { active: true, year: 2026, today: 24 });
+  assert.deepEqual(adventWindow(new Date("2026-12-24T23:00:00Z")), { active: true, year: 2026, today: 25 });
+  assert.deepEqual(adventWindow(new Date("2026-12-26T12:00:00Z")), { active: true, year: 2026, today: 26 });
   assert.deepEqual(adventWindow(new Date("2026-12-27T12:00:00Z")), { active: false });
 });
 
@@ -66,11 +67,21 @@ test("otevřená okénka se čtou jen z platných zdrojů daného roku", () => {
   assert.deepEqual(openedDays(sources, 2026), [1, 3]);
 });
 
-test("otevřít jde jen odemčené celé číslo okénka", () => {
+test("otevřít jde jen okénko odpovídající dnešnímu datu", () => {
+  assert.equal(canOpenDoor(1, 1), true);
   assert.equal(canOpenDoor(3, 3), true);
+  assert.equal(canOpenDoor(2, 3), false);
   assert.equal(canOpenDoor(4, 3), false);
   assert.equal(canOpenDoor(0, 3), false);
   assert.equal(canOpenDoor("3", 3), false);
   assert.equal(canOpenDoor(2.5, 3), false);
-  assert.equal(canOpenDoor(25, 24), false);
+  assert.equal(canOpenDoor(24, adventClock(new Date("2026-12-24T22:59:59.999Z")).day), true);
+  assert.equal(canOpenDoor(24, adventClock(new Date("2026-12-24T23:00:00Z")).day), false);
+  assert.equal(canOpenDoor(24, 26), false);
+  assert.equal(canOpenDoor(25, 25), false);
+});
+
+test("obnovení kalendáře je načasované na půlnoc v Praze", () => {
+  assert.equal(adventMsToMidnight(new Date("2026-12-08T22:59:59.999Z")), 1);
+  assert.equal(adventMsToMidnight(new Date("2026-12-08T23:00:00Z")), 86_400_000);
 });
