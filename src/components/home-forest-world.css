@@ -8,65 +8,100 @@
   --hp-deep: #071b2e;
 }
 
+/* Each scene uses its own crop. The static arrangement also paints before hydration. */
 .home-px .hp-home-forest {
-  --forest-blend: clamp(72px, 16svh, 180px);
   position: absolute;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
+  overflow: clip;
   pointer-events: none;
   user-select: none;
-  display: flex;
-  flex-direction: column;
-  background: #081b30;
-  /* Large static decoration: keep its layout and paint isolated from the page. */
-  contain: strict;
+  background: #0b1c2a;
 }
-/* Fireflies and motes (ForestFireflies): pixel canvas over the hero part of the scenery, above the vignette.
-   The canvas is sized in whole 3px cells by script; pixelated scaling keeps every mote a crisp square. */
+.hp-landscape-planes {
+  --forest-blend: clamp(5rem, 19svh, 13rem);
+  display: grid;
+  grid-template-rows: 1fr var(--forest-blend) 1fr var(--forest-blend) 1fr;
+  height: 100%;
+}
+.hp-home-scene {
+  grid-column: 1;
+  background: var(--forest-art) center / cover no-repeat;
+  image-rendering: pixelated;
+}
+.hp-scene-glade {
+  grid-row: 1 / 3;
+  --forest-art: url("/home/ucime/bg-glade-full.webp");
+}
+.hp-scene-meadow {
+  grid-row: 2 / 5;
+  --forest-art: url("/home/ucime/bg-meadow-full.webp");
+}
+.hp-scene-lake {
+  grid-row: 4 / 6;
+  --forest-art: url("/home/ucime/bg-lake-full.webp");
+}
+.hp-home-scene + .hp-home-scene {
+  mask-image: linear-gradient(transparent, black var(--forest-blend));
+}
+@media (max-width: 760px) {
+  .hp-scene-glade { --forest-art: url("/home/ucime/bg-glade-960.webp"); }
+  .hp-scene-meadow { --forest-art: url("/home/ucime/bg-meadow-960.webp"); }
+  .hp-scene-lake { --forest-art: url("/home/ucime/bg-lake-960.webp"); }
+}
+/* In motion mode the landscape holds its horizon while the trail moves past it. */
+.hp-home-forest[data-cinematic] .hp-landscape-planes {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.hp-home-forest[data-cinematic] .hp-home-scene {
+  position: absolute;
+  inset: 0;
+  mask-image: none;
+}
+.hp-home-forest[data-cinematic] .hp-scene-meadow { opacity: var(--meadow-opacity, 0); }
+.hp-home-forest[data-cinematic] .hp-scene-lake { opacity: var(--lake-opacity, 0); }
+.hp-home-forest[data-cinematic] .hp-scene-glade::after {
+  content: "";
+  position: absolute;
+  inset: -2px auto auto -2px;
+  width: clamp(7rem, 21vw, 22rem);
+  aspect-ratio: 560 / 520;
+  background: url("/home/journey/canopy.webp") left top / contain no-repeat;
+  transform: translateY(var(--canopy-drift, 0px));
+}
+.home-px .hp-home-forest::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #09172d42, transparent 20% 80%, #09172d4d),
+    linear-gradient(0deg, #101e2d 0, transparent 10rem);
+}
 .hp-forest-fx {
   position: absolute;
   inset: 0 0 auto;
-  z-index: 3;
-  height: min(100%, 140svh);
+  height: min(100%, 110svh);
   overflow: hidden;
   pointer-events: none;
   contain: strict;
 }
 .hp-forest-fx canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
   display: block;
   image-rendering: pixelated;
 }
-.home-px .hp-home-scene {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 0;
-  background-image: var(--scene);
-  background-size: cover;
-  background-position: center;
+/* Fade the lower bank into the footer behind its existing links. */
+body:has(.home-landscape) > footer.site-footer.chrome-px {
+  --footer-lake: url("/home/ucime/bg-lake-full.webp");
+  background: linear-gradient(#101e2d, #101e2d50 55%, #101e2da6),
+    var(--footer-lake) center bottom / cover no-repeat !important;
+  background-size: cover !important;
 }
-@media (max-width: 1023px) {
-  .home-px .hp-home-scene { background-image: var(--scene-m, var(--scene)); }
-}
-/* Fade the upper picture across the exact overlap with the opaque lower picture. */
-.home-px .hp-home-scene:has(+ .hp-home-scene) {
-  z-index: 1;
-  margin-bottom: calc(-1 * var(--forest-blend));
-  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--forest-blend)), transparent);
-  mask-image: linear-gradient(#000 calc(100% - var(--forest-blend)), transparent);
-}
-/* Soft edges: dark vignette on the sides, top and bottom so the picture settles into the page. */
-.home-px .hp-home-forest::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background:
-    linear-gradient(90deg, #061228d9, #06122800 14%, #06122800 86%, #061228d9),
-    linear-gradient(#061228cc, #06122820 8%, #06122838 50%, #06122828 92%, #061228f2);
+body:has(.home-landscape) > footer.site-footer.chrome-px :is(.sf-scene, .chrome-sky, .sf-ground) { display: none; }
+@media (max-width: 760px) {
+  body:has(.home-landscape) > footer.site-footer.chrome-px { --footer-lake: url("/home/ucime/bg-lake-960.webp"); }
 }
 .space-page.home-px :is(.zone, .gradient-hero) {
   background: transparent !important;

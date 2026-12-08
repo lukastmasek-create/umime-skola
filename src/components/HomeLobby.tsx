@@ -8,6 +8,7 @@ import { dailyQuizMsToReset } from "@/lib/daily-quiz";
 import {CompanionGuide} from "@/components/CompanionMoments";
 import {isLocale} from "@/i18n/config";
 import type { HomeLobbyText } from "@/i18n/home-lobby";
+import "./home-trail.css";
 
 type TabKey = "play" | "challenge" | "together";
 type Destination = { key: string; path: string; tone: string };
@@ -30,6 +31,17 @@ const TAB_ITEMS: Record<TabKey, string[]> = {
   together: ["together", "boards", "shop", "escape"],
 };
 const TAB_ICONS = { play: Gamepad2, challenge: Flame, together: Users };
+
+// Adjacent segments meet at their horizontal midpoint even when a translated card grows.
+function TrailSegment() {
+  const curve = "M 50 0 C 57 16 65 28 65 50 S 57 84 50 100";
+  return (
+    <svg className="home-trail-segment" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+      <path d={curve} vectorEffect="non-scaling-stroke" stroke="#122c35" strokeWidth="10" />
+      <path d={curve} vectorEffect="non-scaling-stroke" stroke="#fdd78c" strokeWidth="3" strokeDasharray="4 8" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 // Only this clock rerenders each second, and only while its card is mounted.
 function DailyCountdown({ label }: { label: string }) {
@@ -120,6 +132,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
     const descriptionId = `${id}-description`;
     return (
       <li key={key}>
+        {!compact && <TrailSegment />}
         <Link
           href={`/${locale}${item.path}`}
           className={`home-destination home-main-frame${compact ? " home-destination--compact" : ""}`}
@@ -138,7 +151,9 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
               alt=""
               width={640}
               height={360}
-              sizes="auto, (max-width: 575px) 90vw, (max-width: 1279px) 44vw, 560px"
+              sizes={compact
+                ? "auto, (max-width: 40rem) 30vw, (max-width: 76rem) 15vw, 11rem"
+                : "auto, (max-width: 40rem) calc(100vw - 3.85rem), (max-width: 56rem) 46vw, (max-width: 76rem) 29vw, 22rem"}
               loading="lazy"
             />
             <span className="motion-card-corners" aria-hidden="true" />
@@ -155,7 +170,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   }
 
   return (
-    <section className="home-games" aria-labelledby="hrat">
+    <section className="home-games home-trail" aria-labelledby="hrat">
       <div className="home-games-heading" data-motion-reveal>
         <Gamepad2 aria-hidden="true" size={28} />
         <h2 id="hrat" ref={headingRef} className="home-anchor" tabIndex={-1}>{t.title}</h2>
@@ -174,7 +189,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
       </div>
       {TAB_KEYS.map((key) => (
         <div key={key} id={`home-panel-${key}`} role="tabpanel" aria-labelledby={`home-tab-${key}`} hidden={tab !== key} tabIndex={0}>
-          {tab === key && <ul className="home-game-grid">{TAB_ITEMS[key].map((item) => destination(item))}</ul>}
+          {tab === key && <ul className="home-game-grid home-trail-stops">{TAB_ITEMS[key].map((item) => destination(item))}</ul>}
         </div>
       ))}
       <div className="home-game-shortcut-group">

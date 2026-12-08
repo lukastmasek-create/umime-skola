@@ -24,7 +24,7 @@ The site combines a dark navy arcade/forest world with warm illustrated statione
 - Typography: use Pangolin for the homepage headline, Pixelify Sans for prominent navigation and display headings, Jersey 10 for arcade accents, and Onest for body copy and supporting controls. Give labels room to wrap and use clear text colors on opaque controls. The locale layout owns font loading and language coverage.
 - Navigation: site-chrome.css, chrome-pixel.css and the shared header/footer components establish compact raised controls, dark ink shadows, and clear focus states. Use Onest for the header bar and menu links, and Pixelify Sans for menu group headings. Follow the existing locale fallbacks and classic font setting.
 - Header widths: the right-hand action group must fit from 360px without horizontal scroll (note `html { overflow-x: clip }` hides overflow from `scrollWidth`; measure element `right` edges). Below `md` the shop, account level and language flag/chevron collapse to icons with aria-labels; the full logo appears from `lg`, the Menu text from `xl`, the login text from 480px. Header controls keep 44×44px hit areas (global `button { min-width: 0 }` overrides Tailwind `min-w-*`, so chrome-pixel.css sets it).
-- Homepage uses `.home-px` and `HomeForestBackdrop` with the seasonal pool in `src/lib/home-scenes.ts`. `home-hero-depth.css` handles the overlap between the hero and lower page art. Keep these styles scoped to the homepage.
+- Homepage scenery and layout follow the Homepage landscape section below. Keep these treatments scoped to the homepage.
 - The cookie notice uses a stepped navy frame, subdued background artwork and a deep base. Give both choices stepped faces with gold for the main action and purple for Odmítnout. Keep the coral × on a square tile and the cookie details link on a subdued blue surface. The entrance, hover and press motion follows the shared reduced-motion settings.
 - Courses: taxonomy and localized dictionaries drive subject colors and Icon illustrations. Preserve readable controls and search rather than copying decorative promo layouts into learning exercises.
 - Shop: category-style cards already reuse yellow, coral and blue accents, illustrations and slight tilts. Reuse the existing visual family.
@@ -73,7 +73,7 @@ The site's existing category and shop cards keep their established stationery tr
 
 `src/app/chrome-pixel.css` styles the shared footer. Its seasonal illustration fills the full footer behind the translucent navy link panel and copyright line. The artwork scales proportionally to cover the footer, and the links and copyright determine its height. Only list real social accounts (Instagram, e-mail).
 
-On the homepage only, `home-world/backdrop.css` integrates that same footer content into the final lake scene of the continuous journey. The locale layout's `.site-stage` wraps both `main.world` and the footer; the homepage mural resolves against this shared stage. The homepage hides the separate campfire art and colored top rule, and uses a dark translucent footer surface to retain readable links without introducing a hard landscape boundary. Preserve fullscreen town selectors for the nested footer.
+On the homepage the footer marks the lakeshore at the end of the journey. Keep its links readable over the artwork.
 
 On `/prehled`, the shared footer uses tighter top padding and shows seasonal artwork behind the links. The navy surface and colored top rule frame the footer.
 
@@ -326,4 +326,6 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-The opening pairs the existing welcome and course actions with an illustrated dashboard card. Personal progress and the daily quiz share the next stretch of scenery. In the lobby each existing tab opens a gallery with a large leading scene and three smaller destinations; shortcuts use compact illustrated rows. All descriptions and links remain available on touchscreens and when motion is disabled.
+The opening is a full-width forest panorama. Keep the existing headline, course and group-play actions at its lower edge, with the subtitle and registration link in the same caption area. Let the caption grow on small screens and for longer translations. The companion, dashboard and personal learning panels follow the opening.
+
+The visitor moves from a glade through a meadow to a lake. Use the existing illustrated landscapes as overlapping planes, with a static version when motion is reduced or disabled. Each lobby tab lays out its existing destinations along a connected trail. Alternate the cards on wide screens and keep a single column with a rail near the edge on phones. Use stepped frames and solid surfaces behind text. Keep the shortcuts compact and preserve direct links, keyboard tab navigation, and the same content for touch and pointer users.

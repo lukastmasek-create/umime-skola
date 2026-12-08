@@ -1,0 +1,134 @@
+/* Each tab is one stretch of the same route. Transparent space around the stops
+   lets the landscape behind the page show through. */
+.home-px .home-games.home-trail {
+  max-width: 76rem;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+.home-trail .home-games-heading {
+  clip-path: var(--lobby-cut);
+  padding: .8rem 1.5rem;
+  background: #102b3c;
+  border-radius: 0;
+}
+.home-trail .home-game-tabs button,
+.home-trail .home-destination-action {
+  clip-path: var(--pixel-corner-cut);
+  border-radius: 0;
+}
+.home-trail .home-game-tabs button:focus-visible {
+  outline: 3px solid #fff3cc;
+  outline-offset: -6px;
+}
+.home-px .home-trail .home-trail-stops {
+  --stop-gap: clamp(.85rem, 2vw, 1.7rem);
+  --stop-width: 62%;
+  display: block;
+}
+.home-trail .home-trail-stops > li {
+  isolation: isolate;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding-block: var(--stop-gap);
+}
+.home-trail .home-trail-stops > li:nth-child(even) { justify-content: flex-end; }
+
+.home-trail-segment {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+.home-trail-stops > li:nth-child(even) .home-trail-segment { transform: scaleX(-1); }
+.home-trail .home-trail-stops > li::before {
+  /* Stationary, stepped plinth behind the raised card. */
+  inset: calc(var(--stop-gap) + 5px) auto calc(var(--stop-gap) - 6px) 0;
+  width: var(--stop-width);
+  z-index: -1;
+  background: #071629;
+}
+.home-trail .home-trail-stops > li:nth-child(even)::before { left: auto; right: 0; }
+.home-trail-stops > li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 65%;
+  width: .875rem;
+  height: .875rem;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 2px solid #ffe4a4;
+  background: #ffb84e;
+  box-shadow: 0 0 0 3px #253c40, 0 0 14px #fbbd6180;
+}
+.home-trail-stops > li:nth-child(even)::after { left: 35%; }
+.space-page.home-px .home-trail-stops .home-destination.home-main-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: var(--stop-width);
+  --frame-fill: linear-gradient(130deg, #173953, #0c2537 72%);
+}
+.home-trail-stops .home-destination-art,
+.home-trail .home-game-shortcuts .home-destination-art {
+  aspect-ratio: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.home-trail-stops .home-destination-art { min-height: 12rem; }
+.home-trail .home-trail-stops .home-destination-copy { justify-content: center; padding: clamp(1rem, 2vw, 1.8rem); }
+.home-trail .home-trail-stops .home-destination-action { align-self: flex-start; margin-top: .3rem; padding-inline: 1.3rem; }
+.home-trail .home-trail-stops > li:has(> .home-destination:focus-visible) { outline: none; }
+.space-page.home-px .home-trail-stops .home-destination.home-main-frame:focus-visible {
+  --frame-edge: #fff3cc;
+  outline: 3px solid #fff3cc;
+  outline-offset: -5px;
+}
+@media (min-width: 56rem) {
+  .home-trail-stops > li:nth-child(even) .home-destination-art { order: 1; }
+}
+.home-trail .home-game-shortcut-group {
+  margin-top: clamp(2rem, 6vw, 5rem);
+  padding-top: 0;
+  border-top: 0;
+}
+.home-trail .home-game-shortcut-heading {
+  width: fit-content;
+  max-width: 100%;
+  padding: .55rem 1.15rem;
+  background: #102b3c;
+  clip-path: var(--pixel-corner-cut);
+}
+.home-px .home-trail .home-game-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.space-page.home-px .home-trail .home-destination--compact {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+}
+.home-trail .home-destination--compact .home-destination-action { align-self: flex-start; }
+@media (max-width: 55.99rem) {
+  .home-px .home-trail .home-trail-stops { --stop-width: calc(100% - 1.85rem); }
+  .home-trail .home-trail-stops > li { justify-content: flex-end; }
+  .home-trail .home-trail-stops > li::before { left: auto; right: 0; }
+  .home-trail .home-trail-stops > li::after { left: .5rem; }
+  .home-trail-stops .home-trail-segment { display: none; }
+  .home-trail-stops {
+    background: repeating-linear-gradient(to bottom, #f8d48d 0 5px, #132d37 5px 12px) .4rem center / .2rem 100% no-repeat;
+  }
+}
+@media (max-width: 40rem) {
+  .space-page.home-px .home-trail-stops .home-destination.home-main-frame,
+  .home-px .home-trail .home-game-shortcuts { grid-template-columns: minmax(0, 1fr); }
+  .home-trail .home-trail-stops .home-destination-art { aspect-ratio: 2.4; min-height: 0; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .home-trail .home-trail-stops .home-destination {
+    transition: translate var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .home-trail-stops .home-destination:is(:hover, :focus-visible) {
+    transform: perspective(65rem) rotateX(1.5deg) rotateY(-2deg);
+  }
+  :root:not([data-motion="off"]) .home-trail-stops li:nth-child(even) .home-destination:is(:hover, :focus-visible) {
+    transform: perspective(65rem) rotateX(1.5deg) rotateY(2deg);
+  }
+}
