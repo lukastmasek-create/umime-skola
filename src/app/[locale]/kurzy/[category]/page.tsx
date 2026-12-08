@@ -44,6 +44,17 @@ const ALL_SUBJECT_COURSES = tr8(
 
 const CLEAR_FILTERS = tr8("Zrušit filtry", "Clear filters", "Filter zurücksetzen", "Сбросить фильтры", "Скинути фільтри", "絞り込みを解除", "Quitar filtros", "Effacer les filtres");
 
+// Use a count label rather than a noun that needs separate plural forms.
+const COURSE_SEARCH_COUNT = tr8(
+  "Výsledky pro „{query}“: {count}",
+  "Results for “{query}”: {count}",
+  "Ergebnisse für „{query}“: {count}",
+  "Результаты для «{query}»: {count}",
+  "Результати для «{query}»: {count}",
+  "「{query}」の検索結果：{count}件",
+  "Resultados para «{query}»: {count}",
+  "Résultats pour « {query} » : {count}",
+);
 const subjectBackground = (slug: string) => `/home/subjects/${slug}-bg-v1.webp`;
 
 export const revalidate = 0;
@@ -204,6 +215,10 @@ export default async function CategoryPage({
         <CourseSearch
           initialQuery={query}
           label={dict.category.searchLabel}
+          resultSummary={query
+            ? COURSE_SEARCH_COUNT[locale].replace(/\{(query|count)\}/g, (_, key) =>
+                key === "query" ? query : new Intl.NumberFormat(locale).format(courses.length))
+            : ""}
           subjectSlug={selectedSubject?.slug}
           grade={selectedGrade}
         />

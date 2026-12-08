@@ -9,10 +9,11 @@ const LIST_HASH = "vyber-kurzu";
 // Hledání se spouští samo při psaní: po krátké pauze se dotaz zapíše do URL (?q=)
 // a server vrátí přefiltrovaný seznam. Ostatní filtry v URL (předmět, třída) zůstávají.
 export function CourseSearch({
-  initialQuery, label, subjectSlug, grade,
+  initialQuery, label, resultSummary, subjectSlug, grade,
 }: {
   initialQuery: string;
   label: string;
+  resultSummary: string;
   subjectSlug?: string;
   grade?: number;
 }) {
@@ -98,6 +99,9 @@ export function CourseSearch({
           />
         </span>
       </label>
+      <p className="catalog-search-status" role="status" aria-atomic="true">
+        {resultSummary}
+      </p>
     </form>
   );
 }

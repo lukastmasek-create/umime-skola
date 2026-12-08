@@ -34,6 +34,9 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+/* An empty live region stays mounted without adding space before the first search. */
+.course-catalog .catalog-search-status { margin: 0; overflow-wrap: anywhere; font-weight: 400; }
+.course-catalog .catalog-search-status:not(:empty) { margin-top: .5rem; }
 .course-catalog .catalog-search-field {
   display: block;
   min-width: 0;
