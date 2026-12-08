@@ -9,7 +9,7 @@ const cases = [
 ];
 
 for (const { width, height, route, variant } of cases) {
-  test(`puts the holiday art below the footer links at ${width}px`, async ({ page }, testInfo) => {
+  test(`fills the footer background with holiday art at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height });
     await page.clock.setFixedTime(new Date(holiday));
     await page.addInitScript(() => {
@@ -25,15 +25,20 @@ for (const { width, height, route, variant } of cases) {
     const scene = footer.locator(".sf-scene--christmas");
     await expect(scene).toHaveAttribute("aria-hidden", "true");
     await asset;
-    await expect(scene).toHaveCSS("background-size", "contain");
+    await expect(scene).toHaveCSS("position", "absolute");
+    await expect(scene).toHaveCSS("background-size", "cover");
     await expect(scene).toHaveCSS("background-repeat", "no-repeat");
     await expect(footer.locator(".sf-ground")).toBeHidden();
-    const [picture, links] = await Promise.all([scene.boundingBox(), panel.boundingBox()]);
-    expect(picture.y).toBeGreaterThanOrEqual(links.y + links.height);
-    expect(picture.x).toBeGreaterThanOrEqual(0);
-    expect(picture.x + picture.width).toBeLessThanOrEqual(width + 1);
-    expect(picture.height).toBeGreaterThan(300);
-    expect(picture.height).toBeLessThanOrEqual(height * (variant === "-mobile" ? 0.75 : 0.6) + 1);
+    const [picture, bounds, links, copyright] = await Promise.all([
+      scene.boundingBox(),
+      footer.boundingBox(),
+      panel.boundingBox(),
+      footer.locator(".sf-copy").boundingBox(),
+    ]);
+    for (const edge of ["x", "y", "width", "height"]) {
+      expect(picture[edge]).toBeCloseTo(bounds[edge], 0);
+    }
+    expect(copyright.y - (links.y + links.height)).toBeLessThan(32);
     expect(links.x + links.width).toBeLessThanOrEqual(width + 1);
     const first = panel.getByRole("link").first();
     await first.focus();

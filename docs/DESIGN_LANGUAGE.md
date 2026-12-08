@@ -71,7 +71,7 @@ The site's existing category and shop cards keep their established stationery tr
 
 ## Site footer
 
-`src/app/site-footer.css` owns the global footer (`.site-footer.uh-footer` in the locale layout). Dark navy band with a thin violet-to-amber top line; brand column (logo + tagline), divider, then link columns (O nás, Podmínky, Sociální sítě) in Pixelify headings and Onest links, cream/muted text with gold hover. The campfire scene `public/home/ucime/footer-*.webp` sits behind the right side on wide screens (faded into navy toward the links) and full-width below the links on smaller screens. Only list real social accounts (Instagram, e-mail).
+`src/app/chrome-pixel.css` styles the shared footer. Its seasonal illustration fills the full footer behind the translucent navy link panel and copyright line. The artwork scales proportionally to cover the footer, and the links and copyright determine its height. Only list real social accounts (Instagram, e-mail).
 
 On the homepage only, `home-world/backdrop.css` integrates that same footer content into the final lake scene of the continuous journey. The locale layout's `.site-stage` wraps both `main.world` and the footer; the homepage mural resolves against this shared stage. The homepage hides the separate campfire art and colored top rule, and uses a dark translucent footer surface to retain readable links without introducing a hard landscape boundary. Preserve fullscreen town selectors for the nested footer.
 
@@ -274,7 +274,7 @@ At the user's request the homepage shows one "Pokračuj v učení" card above th
 
 ### Christmas backgrounds (2026-12-03)
 
-From 1 to 26 December in the visitor's time zone, `pickScenes` in `src/lib/home-scenes.ts` selects the Christmas hero, lower homepage and footer scenes. `public/home/christmas/<hero|page|footer>-v1.webp` holds the 1400 × 920 renders and `-mobile.webp` holds the 720 × 1040 renders. The homepage switches to portrait artwork below 1024px. The footer uses portrait artwork below 1024px in portrait orientation. `tools/voxel/environments.py home` renders the scenes, including the small Santa sleigh and reindeer in the page and footer. The standalone footer artwork sits below the links as a single centered image with faded edges. Landscape art fits within 60% of the viewport height and portrait art within 75%.
+From 1 to 26 December in the visitor's time zone, `pickScenes` in `src/lib/home-scenes.ts` selects the Christmas hero, lower homepage and footer scenes. `public/home/christmas/<hero|page|footer>-v1.webp` holds the 1400 × 920 renders and `-mobile.webp` holds the 720 × 1040 renders. The homepage switches to portrait artwork below 1024px. The footer uses portrait artwork below 1024px in portrait orientation. `tools/voxel/environments.py home` renders the scenes, including the small Santa sleigh and reindeer in the page and footer. The seasonal image covers the existing footer and blends into the upper edge.
 
 ### Wide, compact game interfaces (2026-12-03)
 
