@@ -1,14 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { call, errorCode, fmtDate } from "./api";
 import { teamsAllError, type TeamsAll } from "@/i18n/teams-more";
 import { tfill } from "@/i18n/teams";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import { Badge, StatCard } from "./ui";
 import { dangerBtn, field, linkBtn, primaryBtn, type Team } from "./types";
 
 type Post = (body: object) => Promise<boolean>;
+
+const manualInviteCopy = tr8(
+  "Odkaz se nepodařilo zkopírovat. Zkopírujte ho ručně z pole níže.",
+  "Couldn’t copy the invitation link. Copy it manually from the field below.",
+  "Der Einladungslink konnte nicht kopiert werden. Kopiere ihn aus dem Feld unten.",
+  "Не удалось скопировать ссылку-приглашение. Скопируйте её вручную из поля ниже.",
+  "Не вдалося скопіювати посилання-запрошення. Скопіюйте його вручну з поля нижче.",
+  "招待リンクをコピーできませんでした。下の欄から手動でコピーしてください。",
+  "No se pudo copiar el enlace de invitación. Cópialo del campo de abajo.",
+  "Impossible de copier le lien d’invitation. Copiez-le depuis le champ ci-dessous.",
+);
 
 /** Záložka Lidé: žádosti o připojení, kód a režim připojení, hromadné přidání, role a odebrání. */
 export function TeamPeople({ t, locale, team, post, reload, teamId, onLeave }: { t: TeamsAll; locale: Locale; team: Team; post: Post; reload: () => void; teamId: string; onLeave: () => void }) {
@@ -124,7 +135,30 @@ export function TeamPeople({ t, locale, team, post, reload, teamId, onLeave }: {
 }
 
 function JoinSettings({ t, locale, team, post }: { t: TeamsAll; locale: Locale; team: Team; post: Post }) {
-  const [copied, setCopied] = useState(false);
+  const [copy, setCopy] = useState<{ code: string; locale: Locale; url: string; copied: boolean } | null>(null);
+  const request = useRef(0);
+  const outcome = copy && copy.code === team.code && copy.locale === locale ? copy : null;
+  const manualUrl = outcome && !outcome.copied ? outcome.url : null;
+
+  useEffect(() => {
+    if (!outcome?.copied) return;
+    const timeout = window.setTimeout(() => setCopy((current) => current === outcome ? null : current), 2500);
+    return () => window.clearTimeout(timeout);
+  }, [outcome]);
+
+  async function copyInvite() {
+    const code = team.code;
+    if (!code) return;
+    const id = ++request.current;
+    const url = `${window.location.origin}/${locale}/tymy?kod=${code}`;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    } catch { /* Show the same URL for manual copying. */ }
+    if (request.current === id) setCopy({ code, locale, url, copied });
+  }
+
   const modes = [["OPEN", `${t.joinOpen}`], ["APPROVAL", `${t.joinApproval}`], ["CLOSED", `${t.joinClosed}`]] as const;
   return (
     <section className="flex flex-col gap-3">
@@ -132,17 +166,20 @@ function JoinSettings({ t, locale, team, post }: { t: TeamsAll; locale: Locale; 
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-sm">{t.codeForStudents}: <b className="tracking-widest">{team.code}</b></span>
         <button onClick={() => confirm(t.confirmRegen) && post({ action: "regenCode" })} className={linkBtn}>{t.regenCode}</button>
-        <button
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(`${window.location.origin}/${locale}/tymy?kod=${team.code}`);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 2500);
-            } catch { /* schránka nedostupná */ }
-          }}
-          className={linkBtn}
-        >{copied ? t.inviteCopied : t.inviteLink}</button>
+        {team.code && (
+          <button type="button" onClick={() => void copyInvite()} className={`${linkBtn} min-h-11 max-w-full text-left`}>
+            {t.inviteLink}
+          </button>
+        )}
       </div>
+      <p role="status" className="text-sm font-bold empty:sr-only">
+        {outcome?.copied ? t.inviteCopied : manualUrl ? manualInviteCopy[locale] : ""}
+      </p>
+      {manualUrl && (
+        <input type="text" readOnly spellCheck={false} aria-label={t.inviteLink} value={manualUrl}
+          onFocus={(event) => event.currentTarget.select()}
+          className={`${field} min-h-11 w-full min-w-0 max-w-full font-mono`} />
+      )}
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.joinSettings}>
         {modes.map(([k, label]) => (
           <button key={k} role="radio" aria-checked={team.joinMode === k} onClick={() => team.joinMode !== k && post({ action: "setJoinMode", joinMode: k })} className={`rounded-full border-2 px-3 py-1 text-sm font-bold ${team.joinMode === k ? "border-[var(--edge)] bg-[var(--brand-50)]" : "border-[var(--border-soft)]"}`}>{label}</button>
