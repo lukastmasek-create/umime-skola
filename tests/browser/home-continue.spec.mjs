@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const fixtures = [
-  ["cs", "Pokračuj v učení", "Pokračovat", "Zlomky se stejným jmenovatelem", "kurz", 3],
+  ["cs", "Pokračuj v učení", "Hrát", "Zlomky se stejným jmenovatelem", "kurz", 3],
+  ["ja", "学習をつづける", "テストを受ける", "分数の足し算", "test", 2],
   ["fr", "Continuer à apprendre", "Continuer", "Les fractions équivalentes", "overview", null],
 ];
 
@@ -52,7 +53,8 @@ test("the homepage refreshes the saved course changed by another tab", async ({ 
       localStorage.setItem(key, JSON.stringify({ ...later, at: Date.now() }));
     }, { key, later });
     await expect(link).toHaveAttribute("href", "/cs/kurzy/zakladni/rovnice/test/4");
-    await expect(link).toHaveAccessibleName(/Pokračovat Rovnice/);
+    await expect(link).toHaveText("Napsat test");
+    await expect(link).toHaveAccessibleName(/Napsat test Rovnice/);
     await page.bringToFront();
     await link.focus();
     await expect(link).toBeFocused();

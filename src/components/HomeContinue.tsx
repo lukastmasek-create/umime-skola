@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { tr8, type Locale } from "@/i18n/config";
+import { getTestText } from "@/i18n/test";
 import { LAST_COURSE_KEY, lastCoursePath, loadLastCourse, type LastCourse } from "@/lib/last-course";
 
 const HEADING = tr8("Pokračuj v učení", "Keep learning", "Weiterlernen", "Продолжить обучение", "Продовжити навчання", "学習をつづける", "Sigue aprendiendo", "Continuer à apprendre");
@@ -30,6 +31,8 @@ export function HomeContinue({ locale, difficulties }: { locale: Locale; difficu
   }, []);
   if (!last) return null;
 
+  const { openCourse, openTest } = getTestText(locale);
+  const action = last.kind === "test" ? openTest : last.kind === "kurz" ? openCourse : ACTION[locale];
   const level = last.difficulty ? difficulties[last.difficulty - 1] : null;
   return (
     <section className="home-continue mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="home-continue-title">
@@ -49,7 +52,7 @@ export function HomeContinue({ locale, difficulties }: { locale: Locale; difficu
             className="home-dashboard-entry-link"
             aria-labelledby="home-continue-action home-continue-course"
           >
-            <span id="home-continue-action">{ACTION[locale]}</span>
+            <span id="home-continue-action">{action}</span>
           </Link>
         </div>
       </div>
