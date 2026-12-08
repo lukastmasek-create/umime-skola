@@ -488,20 +488,17 @@ body > footer.site-footer.chrome-px {
   position: relative;
   inset: auto;
   z-index: 0;
-  inline-size: 100%;
-  block-size: min(66.67vw, 52rem);
-  margin: 1rem 0 0;
-  background-position: center 20%;
+  inline-size: min(100%, 78rem);
+  aspect-ratio: 3 / 2;
+  margin: 1rem auto 0;
+  background-position: center;
   opacity: 1;
   mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent);
 }
 @media (max-width: 1023px) {
   :where(body:not(:has(> main.world > :is(.profile-page, .dash)))) .sf-scene--christmas {
-    inline-size: 100%;
-    block-size: auto;
+    inline-size: min(100%, calc(44rem * 2 / 3));
     aspect-ratio: 2 / 3;
-    max-block-size: 44rem;
-    background-position: center;
   }
 }
 /* The winter scene already includes its own ground. */

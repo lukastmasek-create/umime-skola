@@ -22,7 +22,7 @@
 }
 
 .dialog::backdrop {
-  background: radial-gradient(ellipse at center, #101b358a, #070a1cd6);
+  background: radial-gradient(ellipse at center, #101b356e, #070a1cb8);
   backdrop-filter: blur(4px);
 }
 
@@ -46,9 +46,9 @@
   inset: 2px;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 50% 2rem, #637bb65e, transparent 62%),
-    linear-gradient(#0d143138, #151f3e 11rem, #0b152d),
-    url("/brand/header-bg-v1.webp") top center / 100% 11rem no-repeat #0b152d;
+    radial-gradient(ellipse at 50% 2rem, #63708f26, transparent 62%),
+    linear-gradient(#151c30c2, #172033 11rem, #10182a),
+    url("/brand/header-bg-v1.webp") top center / 100% 11rem no-repeat #10182a;
   box-shadow:
     inset 0 2px 0 #e6efff4d,
     inset 2px 0 0 #b0c1ff26,
@@ -195,14 +195,17 @@
 }
 
 .details {
-  --face: linear-gradient(#29445c, #172c42);
-  --bevel: inset 0 2px 0 #d2e6ff38, inset 0 -2px 0 #040d1d62, inset 0 0 0 1px #6688a1;
+  --depth: 2px;
+  --face: linear-gradient(#1b2b40, #142236);
+  --bevel: inset 0 1px 0 #bacce423, inset 0 -2px 0 #040d1d62, inset 0 0 0 1px #36506a;
   grid-column: 1 / -1;
   justify-self: center;
   max-width: 100%;
   padding-inline: 1rem;
-  color: #d7ecff;
+  color: #b7c5d6;
 }
+
+.details > svg { opacity: .7; }
 
 .title:focus-visible { outline: 1px solid #a6b9e48c; outline-offset: 5px; }
 .dialog :is(button, a):focus-visible { outline: 3px solid #ffd782; outline-offset: 3px; }
