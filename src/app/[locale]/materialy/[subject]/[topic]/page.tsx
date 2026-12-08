@@ -5,13 +5,18 @@ import type { CSSProperties } from "react";
 import { getMaterialSubject, getTopic, materialSubjectLabel } from "@/lib/materials";
 import type { Block } from "@/lib/materials/types";
 import { getMaterialsText } from "@/i18n/materials";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale, tr8, type Locale } from "@/i18n/config";
 import { CardsBlock, QuizBlock, TopicPractice, type InteractiveLabels } from "@/components/MaterialInteractive";
 import { topicPractice } from "@/lib/materials/practice";
 import { relatedCourses } from "@/lib/materials/courses";
 import "../../materials.css";
 
 type Params = { locale: string; subject: string; topic: string };
+
+const backToContents = tr8(
+  "Zpět na obsah", "Back to contents", "Zurück zum Inhalt", "К содержанию",
+  "До змісту", "目次に戻る", "Volver al índice", "Retour au sommaire",
+);
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { subject: slug, topic: topicSlug } = await params;
@@ -128,7 +133,7 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
       </header>
 
       <nav aria-label={t.contents} className="materials-contents mb-8 p-4">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{t.contents}</p>
+        <h2 id="obsah-tematu" tabIndex={-1} className="mb-2 rounded-sm text-xs font-bold uppercase tracking-wide text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">{t.contents}</h2>
         <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
           {topic.sections.map((section, i) => (
             <li key={section.heading}>
@@ -203,6 +208,12 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
           </Link>
         )}
       </div>
+
+      {topic.sections.length > 1 && (
+        <a href="#obsah-tematu" className="materials-back mt-5">
+          <span aria-hidden="true">↑</span> {backToContents[locale]}
+        </a>
+      )}
     </article>
   );
 }
