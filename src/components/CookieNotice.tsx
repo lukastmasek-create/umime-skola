@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { tr8, type Locale } from "@/i18n/config";
 import { getFooterLinks } from "@/i18n/legal";
+import { SketchIcon } from "./SketchIcons";
 import styles from "./CookieNotice.module.css";
 
 const STORAGE_KEY = "ush:cookie-notice:v1";
@@ -37,7 +38,7 @@ function openNotice(dialog: HTMLDialogElement | null) {
   dialog.showModal();
   // Start at the privacy explanation instead of scrolling straight to its actions.
   dialog.querySelector<HTMLElement>("#cookie-notice-title")?.focus({ preventScroll: true });
-  dialog.scrollTop = 0;
+  dialog.querySelector(`.${styles.panel}`)?.scrollTo(0, 0);
 }
 
 // Both actions keep only essential cookies; there are no optional cookies to enable.
@@ -103,7 +104,10 @@ export function CookieNotice({ locale }: { locale: Locale }) {
           <div className={styles.actions}>
             <button type="button" className={`${styles.control} ${styles.primary}`} onClick={dismiss}>{TEXT.continue[locale]} <span aria-hidden="true">→</span></button>
             <button type="button" className={styles.control} onClick={dismiss} title={TEXT.essential[locale]}>{TEXT.reject[locale]}</button>
-            <Link href={`/${locale}/zasady-cookies`} className={styles.details} onClick={() => dialog.current?.close()}>{getFooterLinks(locale).cookies}</Link>
+            <Link href={`/${locale}/zasady-cookies`} className={`${styles.control} ${styles.details}`} onClick={() => dialog.current?.close()}>
+              <SketchIcon kind="info" size={18} />
+              {getFooterLinks(locale).cookies}
+            </Link>
           </div>
         </div>
       </dialog>
