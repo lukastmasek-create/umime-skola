@@ -1,0 +1,95 @@
+/* One landscape, from the forest opening through the personal panels to the gallery. */
+.home-landscape.home-px .home-hero-layout {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  max-width: 80rem;
+  padding: clamp(2rem, 7vw, 7rem) clamp(1rem, 4vw, 4rem);
+}
+.home-landscape.home-px .home-hero-copy {
+  align-items: flex-start;
+  text-align: start;
+  gap: 1.1rem;
+  padding: clamp(1rem, 3vw, 3rem);
+  min-width: 0;
+}
+.home-landscape.home-px .home-hero-copy::before {
+  inset: -1rem;
+  background: radial-gradient(ellipse at 34% 50%, #081c30ed 20%, #071728a8 55%, transparent 76%);
+}
+.space-page.home-landscape.home-px .gradient-hero .home-hero-title {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  text-align: start;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.home-landscape.home-px .home-hero-actions { justify-content: flex-start; }
+.home-landscape.home-px .home-dashboard-entry-depth { width: 100%; margin: 0; justify-self: center; }
+.home-landscape.home-px .home-dashboard-entry-depth > .home-dashboard-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-content: end;
+  min-height: clamp(16rem, 32vw, 27rem);
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  --frame-edge: linear-gradient(140deg, #ffe19a, #a5bba3 44%, #355674 90%);
+  --frame-fill: linear-gradient(0deg,#0b2138 8%,#0b2138ee 32%,#0b213833 76%), url('/home/ucime/hero-960.webp') center / cover;
+}
+.home-landscape .home-dashboard-entry-depth .home-dashboard-entry-link { grid-column: 1 / -1; justify-self: start; }
+.home-landscape.home-px #home-lobby-intro {
+  position: relative;
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem) clamp(2rem, 5vw, 5rem);
+}
+.home-landscape #home-lobby-intro > section { width: 100%; max-width: none; margin: 0; padding-inline: 0; }
+.home-landscape.home-px .home-daily-card {
+  --frame-fill: linear-gradient(90deg,#102840fc 35%,#102840ce 75%), url('/home/lobby/daily-scene-v1.webp') right center / cover;
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+.home-landscape.home-px .home-games {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(180deg, #0c2032e8, #10293cec 74%, #10293c90);
+  clip-path: var(--pixel-corner-cut);
+}
+.home-landscape.home-px .home-games-heading {
+  justify-content: start; margin-inline: 0; border: 0; box-shadow: none; background: none; padding-inline: 0;
+}
+.home-landscape.home-px .home-game-tabs { margin-inline: 0; }
+.home-landscape.home-px .home-game-grid { gap: clamp(.85rem, 1.8vw, 1.6rem); }
+.home-landscape .home-destination-art { border-radius: 0; margin: 0; }
+.home-landscape.home-px .home-game-shortcuts .home-destination {
+  display: grid;
+  grid-template-columns: minmax(4rem, 32%) minmax(0, 1fr);
+}
+.home-landscape .home-game-shortcuts .home-destination-art { height: 100%; aspect-ratio: auto; }
+.home-landscape .home-game-shortcuts .home-destination-copy { padding: .9rem; }
+@media (min-width: 56rem) {
+  .home-landscape.home-px .home-hero-layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .home-landscape.home-px .home-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-landscape [role="tabpanel"] .home-game-grid > li:first-child { grid-row: span 3; }
+  .home-landscape [role="tabpanel"] li:first-child .home-destination-art { flex: 1; min-height: 14rem; }
+  .home-landscape [role="tabpanel"] li:first-child .home-destination-copy { flex: none; }
+  .home-landscape [role="tabpanel"] li:first-child .home-destination-title { font-size: var(--type-h2); }
+  .home-landscape.home-px [role="tabpanel"] li:not(:first-child) .home-destination {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  }
+  .home-landscape [role="tabpanel"] li:not(:first-child) .home-destination-art { aspect-ratio: auto; }
+  .home-landscape [role="tabpanel"] li:not(:first-child) .home-destination-copy { padding: 1rem; }
+}
+@media (max-width: 36rem) {
+  .home-landscape.home-px .home-game-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-landscape.home-px .home-hero-layout { gap: .75rem; }
+  .home-landscape.home-px .home-games { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :root:not([data-motion="off"]) .home-landscape .home-destination-art img { transition: scale 420ms ease; }
+  :root:not([data-motion="off"]) .home-landscape .home-destination:is(:hover, :focus-visible) img { scale: 1.055; }
+  :root:not([data-motion="off"]) .home-landscape .home-dashboard-entry-depth { transition: transform 280ms ease; }
+  :root:not([data-motion="off"]) .home-landscape .home-dashboard-entry-depth:is(:hover, :focus-within) { transform: perspective(70rem) translateY(-5px) rotateY(-2deg); }
+}

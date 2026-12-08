@@ -324,6 +324,6 @@ On `/profil` the equipped banner is a framed window behind the voxel three.js ch
 
 Banners restored (2026-12-07): the profile banners are the original Blender renders from PR #200 again (`public/cosmetics/banners/*.webp` and `anim/*.webp`, shown through `bannerCss` and `.banner-live`). The voxel versions remain in git history (commit `2ccc76f8`) and the unused `canopy-rise` folder; `ProfileBanner` no longer plays video.
 
-## Homepage expedition
+## Homepage landscape
 
-The forest homepage leads into three illustrated chapters linking the daily quiz, escape rooms and group play. Scene captions expand with a click, tap or keyboard activation. Keep chapter text outside the art and allow direct entry into any chapter. Shared cards and raised controls use notched corners where supported; the expedition frames retain their stepped silhouette with CSS polygons.
+The opening pairs the existing welcome and course actions with an illustrated dashboard card. Personal progress and the daily quiz share the next stretch of scenery. In the lobby each existing tab opens a gallery with a large leading scene and three smaller destinations; shortcuts use compact illustrated rows. All descriptions and links remain available on touchscreens and when motion is disabled.

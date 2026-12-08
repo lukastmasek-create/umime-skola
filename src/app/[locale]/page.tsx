@@ -12,7 +12,7 @@ import "./home-depth.css";
 import "./home-continue.css";
 import "./home-advent.css";
 import "./home-hero-depth.css";
-import { HomeExpedition } from "@/components/HomeExpedition";
+import "./home-landscape.css";
 import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
 import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
@@ -96,7 +96,7 @@ export default async function Home({
   };
 
   return (
-    <div className="space-page home-px">
+    <div className="space-page home-px home-landscape">
       <HomeForestBackdrop />
       <ReturnNudgeSlot />
       <script
@@ -162,8 +162,6 @@ export default async function Home({
             <DailyQuizTeaser locale={locale} />
           </section>
         </div>
-
-        <HomeExpedition locale={locale} />
 
         {/* 1b) Lobby: co dnes zahrajeme */}
         <HomeLobby locale={locale} t={getHomeLobbyText(locale)} />
