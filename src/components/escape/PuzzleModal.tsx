@@ -66,6 +66,7 @@ export function PuzzleModal({
   const [leftPick, setLeftPick] = useState<number | null>(null);
   const [assigned, setAssigned] = useState<Record<number, number>>({});
   const [flash, setFlash] = useState(false);
+  const [wrongAttempts, setWrongAttempts] = useState(0);
 
   useEffect(() => {
     const opener = document.activeElement;
@@ -84,6 +85,7 @@ export function PuzzleModal({
       onSolved();
       return;
     }
+    setWrongAttempts((attempts) => attempts + 1);
     setFlash(true);
     if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
     flashTimer.current = window.setTimeout(() => setFlash(false), 900);
@@ -392,7 +394,10 @@ export function PuzzleModal({
           >
             {hintsShown === 0 ? ui.hint : hintsShown >= 3 ? ui.noMoreHints : ui.hintNext}
           </button>
-          {flash && <span className="text-sm font-semibold text-[var(--danger)]">{ui.wrong}</span>}
+        </div>
+        <div role="status" aria-atomic="true" className="text-sm font-semibold text-[var(--danger)]">
+          {/* Update the live region on repeat misses without expiring the readable feedback. */}
+          {wrongAttempts > 0 && <p key={wrongAttempts} className="mt-2">{ui.wrong}</p>}
         </div>
       </div>
     </dialog>

@@ -12,6 +12,7 @@ const locales = {
     start: /Bez časomíry/, check: "Zkontrolovat", key: "Klíč od truhly",
     rope: "Lano", hook: "Hák", tool: "Lano s hákem", compass: "Kompas",
     meanings: ["meč", "papoušek", "poklad", "ostrov"],
+    wrong: "To není správně. Nebezpečí roste!",
     previous: "Předchozí kanál", next: "Další kanál", channel: "Kanál",
   },
   en: {
@@ -21,6 +22,7 @@ const locales = {
       "a weapon with a long blade", "a colourful bird that can copy words",
       "gold and jewels that someone hides", "land with water all around it",
     ],
+    wrong: "That's not right. The danger is rising!",
     previous: "Previous channel", next: "Next channel", channel: "Channel",
   },
 };
@@ -76,6 +78,14 @@ for (const [locale, text] of Object.entries(locales)) {
     const next = modal.getByRole("button", { name: text.next, exact: true });
     await expect(output).toHaveAttribute("aria-live", "polite");
     await expect(output).toContainText(`${text.channel} 01`);
+    const status = modal.locator('[role="status"]');
+    const checkTuner = modal.getByRole("button", { name: text.check, exact: true });
+    await expect(status).toBeEmpty();
+    await checkTuner.press("Enter");
+    await expect(checkTuner).toBeFocused();
+    await expect(status).toHaveText(text.wrong);
+    await expect(modal.locator(".escape-voxel-panel")).not.toHaveClass(/outline-4/);
+    await expect(status).toHaveText(text.wrong);
     await previous.press("Enter");
     await expect(previous).toBeFocused();
     await expect(output).toContainText(`${text.channel} 04`);
