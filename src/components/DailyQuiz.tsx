@@ -417,9 +417,9 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
             </span>
           </label>
 
-          {setupError && <p className="text-sm font-bold text-[#ff5d73]">{setupError}</p>}
+          <p role="status" className={setupError ? "text-sm font-bold text-[#ff5d73]" : "sr-only"}>{setupError}</p>
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" className="btn-bouncy btn-primary btn-lg" onClick={start} disabled={starting}>
+            <button type="button" className="btn-bouncy btn-primary btn-lg" onClick={start} aria-disabled={starting}>
               {starting ? t.starting : t.start}
             </button>
             <QuizReset locale={locale} resetAt={data.resetAt} />
