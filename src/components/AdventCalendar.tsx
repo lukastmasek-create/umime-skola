@@ -18,7 +18,7 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 // --- Pixel art: každý znak v řádku je jeden pixel, barvy podle palety. ---
 type PixelSprite = { rows: readonly string[]; palette: Record<string, string> };
 
-const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bow" | "moon", PixelSprite> = {
+const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bow", PixelSprite> = {
   star: {
     palette: { y: "#ffc933", h: "#fff0a8", o: "#b8741a" },
     rows: [
@@ -87,20 +87,6 @@ const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bo
       ".yyhyyyy.",
       ".yyyyyyy.",
       "..yyyyy..",
-    ],
-  },
-  moon: {
-    palette: { y: "#fff3c4", h: "#ffffff" },
-    rows: [
-      "...yyyy..",
-      "..yyhh...",
-      ".yyh.....",
-      ".yyh.....",
-      ".yyh.....",
-      ".yyyh....",
-      "..yyyyy..",
-      "...yyyy..",
-      ".........",
     ],
   },
   bow: {
@@ -489,7 +475,6 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                 <i key={i} style={{ "--x": `${star.x}%`, "--y": `${star.y}%`, "--z": `${star.size}px`, "--d": `${star.delay}s` } as Vars} />
               ))}
             </div>
-            <PixelArt sprite={SPRITES.moon} className="advent-moon" />
             <div className="advent-trees is-far" />
             <div className="advent-trees is-mid" />
             <div className="advent-trees is-near" />

@@ -597,15 +597,6 @@
 /* ---------- hloubka scény: obloha, tři řady lesa, sníh před dvířky ---------- */
 .home-px .home-advent-depth { perspective: 1500px; }
 .home-px .advent-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.home-px .advent-moon {
-  position: absolute;
-  top: 54px;
-  right: clamp(16px, 6vw, 72px);
-  width: 46px;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 0 16px #fff3c4b0);
-  translate: calc(var(--hx, 0) * -5px) calc(var(--hy, 0) * -3px);
-}
 .home-px .advent-stars i {
   position: absolute;
   left: var(--x);
@@ -641,7 +632,7 @@
     transform: rotateX(calc(var(--hy, 0) * -1.8deg)) rotateY(calc(var(--hx, 0) * 2.6deg));
     transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  :root:not([data-motion="off"]) .home-px :is(.advent-moon, .advent-trees, .advent-snow.is-near, .advent-garland, .advent-drift) {
+  :root:not([data-motion="off"]) .home-px :is(.advent-trees, .advent-snow.is-near, .advent-garland, .advent-drift) {
     transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
