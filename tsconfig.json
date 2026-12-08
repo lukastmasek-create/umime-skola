@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "**/*.test.ts", "src/archive", ".open-next", ".wrangler", "test-results", "playwright-report", "marketing/**/video/**"]
+  "exclude": ["node_modules", "**/*.test.ts", "src/archive", ".open-next", ".wrangler", "test-results", "playwright-report", "marketing/**/video/**", "marketing/serie-3d"]
 }

@@ -68,6 +68,7 @@ export default function PrihlaseniPage({
   const role = entryRole ?? "student";
   const switchEntry = { role: entryRole, next: entry.next };
   const f = FORM_TEXT[locale as Locale];
+  const unconfirmedMessage = SIGN_IN_UNCONFIRMED[locale];
   const emailBad = emailTouched && email.length > 0 && !EMAIL_RE.test(email);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -88,7 +89,7 @@ export default function PrihlaseniPage({
       return;
     }
     if (!result?.ok) {
-      setError(SIGN_IN_UNCONFIRMED[locale]);
+      setError(unconfirmedMessage);
       return;
     }
     setDone(true);

@@ -22,6 +22,7 @@ const eslintConfig = defineConfig([
     "umime-art/**",
     // Samostatné Remotion projekty mají vlastní balíčky a nejsou součástí webu.
     "marketing/**/video/**",
+    "marketing/serie-3d/**",
     // Převzatý dekodér Draco (minifikovaný kód třetí strany).
     "public/draco/**",
     // Výstup buildů OpenNext / Wrangler.
