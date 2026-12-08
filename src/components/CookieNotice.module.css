@@ -2,11 +2,22 @@
   position: fixed;
   inset: 0;
   width: min(34rem, calc(100% - 24px));
+  max-width: none;
   max-height: calc(100dvh - 24px);
   margin: auto;
-  padding: 0 0 6px;
-  border: 0;
-  background: transparent;
+  padding: 0;
+  border: 1px solid #788dbf;
+  border-radius: clamp(22px, 5vw, 34px);
+  background:
+    radial-gradient(ellipse at 50% 3rem, #51649c37, transparent 62%),
+    linear-gradient(#0d143138, #151f3e 11rem, #0b152d),
+    url("/brand/header-bg-v1.webp") top center / 100% 11rem no-repeat #0b152d;
+  box-shadow:
+    inset 0 1px 0 #edf3ff66,
+    inset 0 0 0 1px #b0c1ff26,
+    inset 0 -12px 24px #05091c66,
+    0 8px 0 -2px var(--cp-edge),
+    0 24px 56px #030614b3;
   overflow: auto;
   overscroll-behavior: contain;
   scroll-padding-block: .75rem;
@@ -19,51 +30,27 @@
 }
 
 .dialog::backdrop {
-  background: #070a1cbd;
+  background: radial-gradient(ellipse at center, #101b358a, #070a1cd6);
   backdrop-filter: blur(4px);
 }
 
 .panel {
   position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: clamp(.6rem, 2vw, .9rem);
   padding: clamp(1rem, 4vw, 1.65rem);
-  filter: drop-shadow(0 6px var(--cp-edge));
-}
-
-/* Clip the painted layers so focus rings and the scroll area stay visible. */
-.panel::before, .panel::after, .control::before, .control::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: var(--pixel-corner-cut);
-  pointer-events: none;
-}
-
-.panel::before {
-  z-index: -2;
-  background: linear-gradient(155deg, #7184bb, var(--border) 72%);
-}
-
-.panel::after {
-  inset: 2px;
-  z-index: -1;
-  background:
-    var(--cp-stripe) top / 100% 3px no-repeat,
-    linear-gradient(#0d143138, #151f3e 11rem, #0b152d),
-    url("/brand/header-bg-v1.webp") top center / 100% 11rem no-repeat #0b152d;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  max-width: calc(100% - 88px);
+  max-width: calc(100% - 100px);
   padding: .3rem .6rem;
   border: 1px solid #4b6094;
+  border-radius: 9px;
   background: #101a35;
   font-weight: 700;
   line-height: var(--lh-snug);
@@ -72,13 +59,13 @@
 .badge > span { width: 6px; height: 6px; flex: none; background: var(--cp-gold); }
 .art { filter: drop-shadow(0 0 16px #ffc93345); }
 .art svg { width: clamp(3.75rem, 16vw, 5rem); height: auto; }
-.title { margin: 0; font-size: clamp(var(--type-h2), 8vw, var(--type-display)); }
+.title { margin: 0; border-radius: 8px; font-size: clamp(var(--type-h2), 7.5vw, 2.65rem); }
 .title > span { display: block; color: var(--cp-gold); }
 .description, .analytics { max-width: var(--measure-narrow); margin: 0; }
 .description { color: var(--muted); }
 .analytics { color: #b4c0d6; }
 .features { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
-.features > span { padding: .25rem .55rem; background: #112a38; border: 1px solid #375a6c; font-weight: 600; }
+.features > span { padding: .25rem .55rem; background: #112a38; border: 1px solid #375a6c; border-radius: 9px; font-weight: 600; }
 .features b { color: var(--success-text); }
 
 .actions {
@@ -87,6 +74,8 @@
   gap: .6rem .8rem;
   width: 100%;
   margin-top: .2rem;
+  padding-top: .9rem;
+  border-top: 1px solid #7d93c75c;
 }
 
 .control {
@@ -101,12 +90,21 @@
   min-height: 44px;
   padding: .65rem .75rem;
   border: 0;
+  border-radius: 12px;
   background: transparent;
   color: inherit;
   font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
   text-wrap: balance;
   cursor: pointer;
   transition: none;
+}
+
+.control::before, .control::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .control::before { z-index: -2; background: var(--cp-edge); translate: 0 var(--depth); }
@@ -117,8 +115,8 @@
 
 .close {
   position: absolute;
-  inset-block-start: .75rem;
-  inset-inline-end: .75rem;
+  inset-block-start: .9rem;
+  inset-inline-end: .9rem;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -139,7 +137,8 @@
 }
 
 .details:is(:hover, :focus-visible) { color: var(--foreground); text-decoration-thickness: .14em; }
-.dialog :is(button, a, .title):focus-visible { outline: 3px solid #ffd782; outline-offset: 3px; }
+.title:focus-visible { outline: 1px solid #a6b9e48c; outline-offset: 5px; }
+.dialog :is(button, a):focus-visible { outline: 3px solid #ffd782; outline-offset: 3px; }
 .control:focus-visible::after { filter: brightness(1.16); }
 
 @media (hover: hover) and (pointer: fine) {
@@ -173,6 +172,7 @@
 @keyframes cookieIn { from { transform: translateY(5px) scale(.84); } }
 
 @media (forced-colors: active) {
-  .panel, .control { border: 1px solid CanvasText; }
+  .dialog, .control { border: 1px solid CanvasText; }
+  .dialog { background: Canvas; }
   .dialog :is(button, a, .title):focus-visible { outline-color: Highlight; }
 }
