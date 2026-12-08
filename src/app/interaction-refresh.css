@@ -293,3 +293,11 @@ a.gcard-live:is(:hover, :focus-visible), .gcard-live.gcard-hover:hover { border-
 }
 :root[data-motion="off"] .gcard-live > .gcard-glow { animation: none !important; opacity: 0; }
 :root[data-motion="off"] :is(.card.card-hover, .btn-bouncy):is(:hover, :active) { transform: none; }
+
+/* Notched silhouettes preserve the native border, shadow and focus outline. */
+@supports (corner-shape: notch) {
+  :is(.card, .gcard, .xc, .fantasy-card, .btn-primary, .btn-bouncy, .home-hero-action) {
+    border-radius: 6px;
+    corner-shape: notch;
+  }
+}

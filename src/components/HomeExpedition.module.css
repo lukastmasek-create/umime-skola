@@ -1,0 +1,22 @@
+.expedition { max-width: 72rem; margin: auto; padding: clamp(2rem,5vw,5rem) 1.25rem; position: relative; }
+.expedition h2 { color: #fff3d4; font-size: var(--type-h1); text-shadow: 0 3px 0 #11172c; margin-bottom: 1.5rem; }
+.expedition ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.15rem; align-items: start; }
+.expedition li { --accent: #ffce66; filter: drop-shadow(0 6px 0 #15192d) drop-shadow(0 12px 10px #080e2080); }
+.expedition li:nth-child(2) { --accent: #9ad9ef; }
+.expedition li:nth-child(3) { --accent: #a9e3b2; }
+.expedition details { background: #19263b; color: #fff4d8; border-bottom: 4px solid var(--accent); clip-path: polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px)); }
+.expedition summary { cursor: pointer; list-style: none; }
+.expedition summary::-webkit-details-marker { display:none; }
+.expedition summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -6px; }
+.scene { display: block; aspect-ratio: 2.6; background-size: cover; background-position: center; }
+.caption { display: flex; padding: 1rem; align-items: center; gap: .75rem; font-size: var(--type-h5); font-weight: 750; line-height: 1.2; }
+.caption b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.caption i { margin-inline-start: auto; width: .55rem; height: .55rem; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); flex-shrink: 0; }
+.expedition details[open] i { transform: rotate(225deg); }
+.preview { padding: 0 1rem 1.25rem; }
+.preview a { display: inline-block; padding: .6rem .9rem; margin-top: .8rem; color: #172237; background: var(--accent); font-weight: 750; box-shadow: 0 3px #070d18; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :global(html:not([data-motion="off"])) .expedition li { transition: transform 240ms ease; }
+  :global(html:not([data-motion="off"])) .expedition li:hover { transform: perspective(900px) translateY(-5px) rotateX(2deg); }
+}
+@media (max-width: 48rem) { .expedition ol { grid-template-columns: 1fr; } .scene { aspect-ratio: 3.4; } }

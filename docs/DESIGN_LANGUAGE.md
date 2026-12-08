@@ -323,3 +323,7 @@ The profile is being redesigned as a dark violet-and-gold "sanctuary" that alway
 On `/profil` the equipped banner is a framed window behind the voxel three.js character stage again (`.sx-stage-backdrop` in `CharacterStage.tsx`, live video at high quality, static cover otherwise). The viewport-wide panorama (`ProfilePanorama`) now uses only the static banner image, dimmed, so two videos never play at once; scenic mode fades the stage window out so the panorama shows through. Panels are frosted glass with a thinner edge, the name block is quieter, and the stage has a hairline gold frame (`panorama.css`, polish block at the end).
 
 Banners restored (2026-12-07): the profile banners are the original Blender renders from PR #200 again (`public/cosmetics/banners/*.webp` and `anim/*.webp`, shown through `bannerCss` and `.banner-live`). The voxel versions remain in git history (commit `2ccc76f8`) and the unused `canopy-rise` folder; `ProfileBanner` no longer plays video.
+
+## Homepage expedition
+
+The forest homepage leads into three illustrated chapters linking the daily quiz, escape rooms and group play. Scene captions expand with a click, tap or keyboard activation. Keep chapter text outside the art and allow direct entry into any chapter. Shared cards and raised controls use notched corners where supported; the expedition frames retain their stepped silhouette with CSS polygons.

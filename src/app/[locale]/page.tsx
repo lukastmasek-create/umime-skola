@@ -12,6 +12,7 @@ import "./home-depth.css";
 import "./home-continue.css";
 import "./home-advent.css";
 import "./home-hero-depth.css";
+import { HomeExpedition } from "@/components/HomeExpedition";
 import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
 import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
@@ -161,6 +162,8 @@ export default async function Home({
             <DailyQuizTeaser locale={locale} />
           </section>
         </div>
+
+        <HomeExpedition locale={locale} />
 
         {/* 1b) Lobby: co dnes zahrajeme */}
         <HomeLobby locale={locale} t={getHomeLobbyText(locale)} />
