@@ -138,7 +138,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
               alt=""
               width={640}
               height={360}
-              sizes="(max-width: 359px) 90vw, (max-width: 1023px) 44vw, (max-width: 1920px) 22vw, 430px"
+              sizes="auto, (max-width: 575px) 90vw, (max-width: 1279px) 44vw, 560px"
               loading="lazy"
             />
             <span className="motion-card-corners" aria-hidden="true" />
