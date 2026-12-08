@@ -24,6 +24,7 @@ const PROGRESS_GRADIENT = "linear-gradient(90deg, var(--brand-500), var(--accent
 
 
 import { useAccount } from "@/lib/use-account";
+import { authEntryHref } from "@/lib/auth-next";
 
 export function TeamsHome({ locale }: { locale: Locale }) {
   const t = getTeamsAll(locale);
@@ -95,13 +96,16 @@ export function TeamsHome({ locale }: { locale: Locale }) {
   const nextDue = urgent[0];
   const teachingTeams = (teams ?? []).filter((tm) => tm.role === "TEACHER").map((tm) => ({ id: tm.id, name: tm.name }));
 
-  if (!auth)
+  if (!auth) {
+    // Carry only the class code, not the incoming URL, through sign-in.
+    const next = /^[A-Z0-9]{6,12}$/.test(code) ? `/${locale}/tymy?kod=${code}` : null;
     return (
       <div className="card flex flex-col items-start gap-3 p-6">
         <p className="login-prompt-text">{t.loginNeeded}</p>
-        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">{t.login}</Link>
+        <Link href={authEntryHref(locale, "prihlaseni", { next })} prefetch={next ? false : undefined} className="login-prompt-action">{t.login}</Link>
       </div>
     );
+  }
 
   const dashboard = teams && (
     <>
