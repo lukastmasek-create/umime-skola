@@ -1465,7 +1465,10 @@ body:has(.home-landscape) > footer.site-footer.chrome-px {
       min-height: 58px;
       padding-block: 5px;
     }
-    .site-header-in > .site-logo { min-inline-size: 40px; }
+    .site-header-in > .site-logo {
+      min-inline-size: 44px;
+      justify-content: center;
+    }
     .chrome-header-action:is([aria-controls="language-menu"], [aria-controls="mobile-menu"]),
     .site-header-in > div:last-child > .header-shop { padding-inline: 6px; }
   }
