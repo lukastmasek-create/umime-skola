@@ -20,6 +20,7 @@ export function CourseSearch({
   const [value, setValue] = useState(initialQuery);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastApplied = useRef(initialQuery);
+  const composing = useRef(false);
 
   const apply = (next: string) => {
     const url = new URL(window.location.href);
@@ -58,12 +59,14 @@ export function CourseSearch({
   const onChange = (next: string) => {
     setValue(next);
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => apply(next), DEBOUNCE_MS);
+    // Text from an IME is provisional until the learner commits it.
+    if (!composing.current) timer.current = setTimeout(() => apply(next), DEBOUNCE_MS);
   };
 
   // Enter (a formulář bez JS) použije hledání hned, bez čekání na pauzu.
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (composing.current) return;
     if (timer.current) clearTimeout(timer.current);
     apply(value);
   };
@@ -80,6 +83,14 @@ export function CourseSearch({
             name="q"
             value={value}
             onChange={(e) => onChange(e.target.value)}
+            onCompositionStart={() => {
+              composing.current = true;
+              if (timer.current) clearTimeout(timer.current);
+            }}
+            onCompositionEnd={(e) => {
+              composing.current = false;
+              onChange(e.currentTarget.value);
+            }}
             placeholder={label}
             maxLength={100}
             autoComplete="off"
