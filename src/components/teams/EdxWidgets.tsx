@@ -97,23 +97,29 @@ export function EdxProgress({ locale, teams, nextDue }: { locale: Locale; teams:
   return (
     <section className="card flex flex-col gap-4 p-5" aria-label={a.progressTitle}>
       <div className="flex items-center justify-between"><h2 className="text-xl font-extrabold">{a.progressTitle}</h2></div>
-      <div className="flex items-center gap-4">
-        <p className="text-6xl font-extrabold leading-none" style={{ fontFamily: "var(--font-heading)" }}>{pct}%</p>
-        <p className="text-sm text-[var(--muted)]">{t.progSub}</p>
-      </div>
-      <div>
-        <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]" role="progressbar" aria-valuemin={0} aria-valuemax={all} aria-valuenow={done}>
-          <span style={{ width: w(running), background: "var(--brand-600)" }} />
-          <span style={{ width: w(upcoming), background: "var(--accent-yellow)" }} />
-          <span style={{ width: w(done), background: "var(--accent-green)" }} />
-        </div>
-        <div className="mt-2 flex justify-between text-xs font-semibold text-[var(--brand-600)]"><span>{t.progInProgress}</span><span>{t.progUpcoming}</span><span>{t.progDone}</span></div>
-      </div>
-      <div className="edx-tile grid grid-cols-3 divide-x divide-[var(--border-soft)] px-1 text-center">
-        {tile(running, t.progInProgress, <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>)}
-        {tile(upcoming, t.progUpcoming, <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16" /></>)}
-        {tile(done, t.progDone, <path d="m8 12.5 3 3 5-6" />, true)}
-      </div>
+      {all > 0 ? (
+        <>
+          <div className="flex items-center gap-4">
+            <p className="text-6xl font-extrabold leading-none" style={{ fontFamily: "var(--font-heading)" }}>{pct}%</p>
+            <p className="text-sm text-[var(--muted)]">{t.progSub}</p>
+          </div>
+          <div>
+            <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]" role="progressbar" aria-label={t.progSub} aria-valuemin={0} aria-valuemax={all} aria-valuenow={done}>
+              <span style={{ width: w(running), background: "var(--brand-600)" }} />
+              <span style={{ width: w(upcoming), background: "var(--accent-yellow)" }} />
+              <span style={{ width: w(done), background: "var(--accent-green)" }} />
+            </div>
+            <div className="mt-2 flex justify-between text-xs font-semibold text-[var(--brand-600)]"><span>{t.progInProgress}</span><span>{t.progUpcoming}</span><span>{t.progDone}</span></div>
+          </div>
+          <div className="edx-tile grid grid-cols-3 divide-x divide-[var(--border-soft)] px-1 text-center">
+            {tile(running, t.progInProgress, <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>)}
+            {tile(upcoming, t.progUpcoming, <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16" /></>)}
+            {tile(done, t.progDone, <path d="m8 12.5 3 3 5-6" />, true)}
+          </div>
+        </>
+      ) : (
+        <p className="edx-tile p-4 text-sm text-[var(--muted)]">{t.prodEmpty}</p>
+      )}
       {nextDue && (
         <Link href={`/${locale}/tymy/${nextDue.teamId}/zadani/${nextDue.assignmentId}`} className="flex items-center justify-between gap-3 text-sm hover:underline">
           <span className="text-[var(--muted)]">{a.summaryNext}</span>
