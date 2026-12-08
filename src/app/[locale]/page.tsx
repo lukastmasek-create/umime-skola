@@ -14,6 +14,7 @@ import "./home-advent.css";
 import "./home-hero-depth.css";
 import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
+import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
 import { CourseCompanion } from "@/components/CourseCompanion";
 import { AdventCalendar } from "@/components/AdventCalendar";
 import { getTestText } from "@/i18n/test";
@@ -130,12 +131,7 @@ export default async function Home({
                   <span>{getLiveText(locale).join.title}</span>
                 </Link>
               </div>
-              <p className="hero-in home-hero-note" style={{ ["--d" as string]: "0.37s" }}>
-                {a.teacherHint}{" "}
-                <Link href={`/${locale}/registrace`} className="home-hero-register">
-                  {a.accountLink}
-                </Link>
-              </p>
+              <HomeRegistrationNote locale={locale} hint={a.teacherHint} linkLabel={a.accountLink} />
               <div className="home-companion-slot"><CourseCompanion welcome settings={false} guestAvatar="fox" /></div>
             </div>
             <div className="home-dashboard-entry-depth">

@@ -1,5 +1,24 @@
 import { test, expect } from "@playwright/test";
 
+test("the homepage registration note is only shown to signed-out visitors", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  let account = { loggedIn: false };
+  await page.route("**/api/profil?summary=1", route => route.fulfill({ json: account }));
+  await page.goto("/cs");
+  const note = page.locator(".home-hero-note");
+  await expect(note).toBeVisible();
+  await expect(note.getByRole("link", { name: "Vytvořit účet" })).toHaveAttribute("href", "/cs/registrace");
+
+  account = {
+    loggedIn: true, name: "Browser test", avatar: "robot", title: null,
+    points: 20, school: null, unlocks: [], level: 1, xp: 20, percent: 10,
+    neededForNext: 200, intoLevel: 20,
+  };
+  await page.reload();
+  await expect(page.locator('button[aria-controls="header-account-panel"]')).toBeVisible();
+  await expect(note).toHaveCount(0);
+});
+
 for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 1280], ["de", 390]]) {
   test(`homepage actions, art and tabs fit ${locale} at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
