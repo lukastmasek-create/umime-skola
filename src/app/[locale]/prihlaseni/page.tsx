@@ -6,7 +6,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { getDictionary } from "@/i18n/dictionaries";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale, tr8, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import { AuthRolePicker } from "@/components/AuthRolePicker";
 import { AuthShell } from "@/components/AuthShell";
@@ -30,6 +30,16 @@ const FORM_TEXT: Record<Locale, LoginCopy> = {
   es: { badEmail: "Introduce un correo electrónico válido", done: "Sesión iniciada", who: "Quién inicia sesión", roles: ["Estudiante", "Profesor", "Padre o madre"] },
   fr: { badEmail: "Saisis une adresse e-mail valide", done: "Connexion réussie", who: "Qui se connecte", roles: ["Élève", "Enseignant", "Parent"] },
 };
+const SIGN_IN_UNCONFIRMED = tr8(
+  "Přihlášení se nepodařilo potvrdit. Zkontroluj připojení a zkus to znovu.",
+  "We couldn’t confirm sign-in. Check your connection and try again.",
+  "Die Anmeldung konnte nicht bestätigt werden. Prüfe deine Verbindung und versuche es erneut.",
+  "Не удалось подтвердить вход. Проверь подключение и попробуй снова.",
+  "Не вдалося підтвердити вхід. Перевір з’єднання та спробуй ще раз.",
+  "ログインを確認できませんでした。接続を確認して、もう一度お試しください。",
+  "No se pudo confirmar el inicio de sesión. Comprueba tu conexión e inténtalo de nuevo.",
+  "Impossible de confirmer la connexion. Vérifie ta connexion Internet et réessaie.",
+);
 // Kam se po přihlášení jde, když nepřišel odkaz s cílem: podle zvolené role.
 const ROLE_HOME = { student: "kurzy", teacher: "tymy", parent: "nastaveni" } as const;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -69,12 +79,16 @@ export default function PrihlaseniPage({
       email,
       password,
       redirect: false,
-    });
+    }).catch(() => null);
 
     setLoading(false);
 
     if (result?.error) {
       setError(dict.auth.login.error);
+      return;
+    }
+    if (!result?.ok) {
+      setError(SIGN_IN_UNCONFIRMED[locale]);
       return;
     }
     setDone(true);
