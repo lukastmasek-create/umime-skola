@@ -99,3 +99,27 @@ test.describe("empty course search", () => {
     await expect(clear).toBeVisible();
   });
 });
+
+test("Japanese input searches the catalog only after composition commits", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Driving an input method through CDP requires Chromium.");
+  test.skip(!process.env.TEST_DATABASE_URL, "Course search requires a disposable browser-test database.");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.goto("/ja/kurzy/zakladni?predmet=matematika&trida=3&q=zlomky");
+  const field = page.getByRole("searchbox");
+  await expect(field).toHaveValue("zlomky");
+  await field.focus();
+  await field.press("ControlOrMeta+a");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.imeSetComposition", { text: "すう", selectionStart: 2, selectionEnd: 2 });
+  await expect(field).toHaveValue("すう");
+  // Allow the ordinary catalog debounce to elapse while the IME is open.
+  await page.waitForTimeout(500);
+  expect(new URL(page.url()).searchParams.get("q")).toBe("zlomky");
+  await cdp.send("Input.insertText", { text: "数学" });
+  await expect.poll(() => Object.fromEntries(new URL(page.url()).searchParams)).toEqual({
+    predmet: "matematika", trida: "3", q: "数学",
+  });
+  await expect(page).toHaveURL(/#vyber-kurzu$/);
+  await expect(field).toBeFocused();
+});
