@@ -1,0 +1,22 @@
+.target {
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  padding-block: .65rem;
+}
+
+.student {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.target:focus-visible,
+.student:has(input:focus-visible) {
+  /* Draw focus on the visible chip, inside the scrollable student list. */
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
