@@ -37,6 +37,8 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   const t = getReviewText(locale);
   const {cue,emit}=useCompanionController();
   const submitted=useRef<string|null>(null);
+  const reviewStep = useRef<HTMLHeadingElement>(null);
+  const moveReviewFocus = useRef(false);
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState<string[]>([]);
@@ -46,6 +48,12 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   const [finished, setFinished] = useState(false);
   const [xp, setXp] = useState(0);
   const [round, setRound] = useState(0);
+
+  useEffect(() => {
+    if (!moveReviewFocus.current || !reviewStep.current) return;
+    moveReviewFocus.current = false;
+    reviewStep.current.focus();
+  }, [checked, index, finished]);
 
   useEffect(() => {
     let cancelled = false;
@@ -95,6 +103,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
     if(submitted.current===key)return;
     submitted.current=key;
     const ok=judge(currentQ,typed,choice);
+    moveReviewFocus.current = true;
     setChecked(ok);
     setResults(r=>[...r,{id:currentQ.id,correct:ok}]);
     emit(ok?"correct":"incorrect",key);
@@ -171,9 +180,9 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
     return (
       <div className="flex flex-col gap-4">
         <div className="card flex flex-col items-center gap-1 p-6 text-center">
-          <p className="text-4xl font-bold text-[var(--brand-600)]" style={heading}>
+          <h2 ref={reviewStep} tabIndex={-1} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))] scroll-mt-24 text-4xl font-bold text-[var(--brand-600)]" style={heading}>
             {fill(t.summary, `${correct} / ${results.length}`)}
-          </p>
+          </h2>
           <p className="text-sm text-[var(--muted)]">{t.summaryHint}</p>
           <CompletionJourney locale={locale} xp={xp} levelComplete={correct === results.length} />
           <div className="companion-inline-slot center"><CourseCompanion cue={cue} locale={locale}/></div>
@@ -195,6 +204,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   const last = index + 1 >= questions.length;
 
   function next() {
+    moveReviewFocus.current = true;
     if (last) {
       finish(results);
       return;
@@ -209,9 +219,9 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
     <div className="card flex flex-col gap-4 p-5 sm:p-6">
       <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
       <div className="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-wide text-[var(--brand-600)]">
-        <span>
+        <h2 ref={answered ? undefined : reviewStep} tabIndex={-1} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))] scroll-mt-24">
           {t.question} {index + 1} / {questions.length}
-        </span>
+        </h2>
         <span className="text-[var(--muted)] normal-case">{fill(t.dueCount, due)}</span>
       </div>
       <p className="text-xs text-[var(--muted)]">{q.courseTitle}</p>
@@ -269,7 +279,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
 
       {answered && (
         <div className="rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
-          <p className="mb-1 font-bold">{checked ? `${t.correct}` : `${t.wrong}`}</p>
+          <h2 ref={reviewStep} tabIndex={-1} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))] scroll-mt-24 mb-1 font-bold">{checked ? t.correct : t.wrong}</h2>
           <p className="mb-1">
             <span className="font-semibold">{t.correctAnswer}:</span>{" "}
             {isTyped ? gaps.reduce((text, part, i) => text + part + (q.answers[i] ?? ""), "") : q.options[q.correctIndex]}
