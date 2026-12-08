@@ -87,6 +87,21 @@ function DailyGoal({ t, xp }: { t: ReturnType<typeof getDailyText>; xp: number }
   );
 }
 
+// Keep the numbers readable even when the decorative fill cannot be seen.
+function ChallengeProgress({ name, progress, target }: { name: string; progress: number; target: number }) {
+  const width = target > 0 ? Math.max(0, Math.min(100, (progress / target) * 100)) : 0;
+  return (
+    <div className="min-w-0 flex-[1_1_100%] sm:flex-[1_1_0%]">
+      <p className="break-words text-sm font-semibold">
+        {name} <span className="inline-block whitespace-nowrap text-xs font-bold tabular-nums text-[var(--muted)]">{progress} / {target}</span>
+      </p>
+      <div aria-hidden="true" className="mt-1 h-2.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
+        <div className="h-full bg-[var(--brand-fill)]" style={{ width: `${width}%` }} />
+      </div>
+    </div>
+  );
+}
+
 type Section = "daily" | "weekly" | "more";
 
 // Denní série, výzvy s odměnou a úspěchy. Ukazuje se na úvodní stránce a v profilu.
@@ -307,13 +322,8 @@ export function DailyChallenges({
         <h3 className="mb-2 text-sm font-bold text-[var(--muted)]">{t.quests}</h3>
         <ul className="flex flex-col gap-2">
           {quests.map((q) => (
-            <li key={q.id} className="flex items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold">{t.questNames[q.id]}</p>
-                <div className="mt-1 h-2.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-                  <div className="h-full bg-[var(--brand-fill)]" style={{ width: `${(q.progress / q.target) * 100}%` }} />
-                </div>
-              </div>
+            <li key={q.id} className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+              <ChallengeProgress name={t.questNames[q.id]} progress={q.progress} target={q.target} />
               <span className="w-14 shrink-0 text-right text-xs font-bold text-[var(--notice-text)]">{fill(t.bonus, q.bonusXp)}</span>
               {claimButton(`quest:${q.id}`, q.done, q.claimed)}
             </li>
@@ -327,13 +337,8 @@ export function DailyChallenges({
         <h3 className="mb-2 text-sm font-bold text-[var(--muted)]">{t.weekly}</h3>
         <ul className="flex flex-col gap-2">
           {weekly.map((w) => (
-            <li key={w.id} className="flex items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold">{t.weeklyNames[w.id]}</p>
-                <div className="mt-1 h-2.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-                  <div className="h-full bg-[var(--brand-fill)]" style={{ width: `${(w.progress / w.target) * 100}%` }} />
-                </div>
-              </div>
+            <li key={w.id} className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+              <ChallengeProgress name={t.weeklyNames[w.id]} progress={w.progress} target={w.target} />
               <span className="w-14 shrink-0 text-right text-xs font-bold text-[var(--notice-text)]">{fill(t.bonus, w.bonusXp)}</span>
               {claimButton(`weekly:${w.id}:${weekKey}`, w.done, w.claimed)}
             </li>
