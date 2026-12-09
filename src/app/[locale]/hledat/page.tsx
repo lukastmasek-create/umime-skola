@@ -152,6 +152,11 @@ export default async function SiteSearchPage({ params, searchParams }: {
             tabIndex={section.total > 1 ? -1 : undefined}
             aria-describedby={section.total > 1 ? `search-page-${section.kind}` : undefined}
           >{section.label}</h2>
+          {section.total > 1 && (
+            <p className="site-search-page-position" id={`search-page-${section.kind}`}>
+              {t.pageOf[locale].replace("{page}", String(section.page)).replace("{total}", String(section.total))}
+            </p>
+          )}
           <ul className="site-search-grid">
             {section.items.map(item => (
               <li key={item.href}>
@@ -167,9 +172,6 @@ export default async function SiteSearchPage({ params, searchParams }: {
           </ul>
           {section.total > 1 && (
             <nav className="site-search-pages" aria-label={`${section.label}: ${t.pages[locale]}`}>
-              <span id={`search-page-${section.kind}`}>
-                {t.pageOf[locale].replace("{page}", String(section.page)).replace("{total}", String(section.total))}
-              </span>
               {section.page > 1 && (
                 <a href={pageHref(section.kind, section.page - 1)}>
                   <span aria-hidden="true">←</span> {t.previous[locale]}
