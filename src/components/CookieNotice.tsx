@@ -80,8 +80,12 @@ export function CookieNotice({ locale }: { locale: Locale }) {
         onCancel={(event) => { event.preventDefault(); dismiss(); }}
       >
         <div className={styles.panel}>
-          <button type="button" className={`${styles.control} ${styles.close}`} aria-label={TEXT.close[locale]} onClick={dismiss}>×</button>
-          <span className={styles.badge}><span aria-hidden="true" />{TEXT.badge[locale]}</span>
+          <button type="button" className={`${styles.control} ${styles.close}`} aria-label={TEXT.close[locale]} onClick={dismiss}>
+            <svg viewBox="0 0 14 14" width="18" height="18" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+              <path fill="currentColor" d="M1 1h3v2H1zM10 1h3v2h-3zM3 3h3v2H3zM8 3h3v2H8zM5 5h4v4H5zM3 9h3v2H3zM8 9h3v2H8zM1 11h3v2H1zM10 11h3v2h-3z" />
+            </svg>
+          </button>
+          <span className={styles.badge}>{TEXT.badge[locale]}</span>
           <div className={styles.art} aria-hidden="true">
             <svg viewBox="0 0 32 32" width="88" height="88" shapeRendering="crispEdges">
               <path fill="#090f2e" d="M10 2h12v4h4v4h4v12h-4v4h-4v4H10v-4H6v-4H2V10h4V6h4z" />
@@ -102,8 +106,14 @@ export function CookieNotice({ locale }: { locale: Locale }) {
           </div>
           <p className={styles.analytics}>{TEXT.analytics[locale]}</p>
           <div className={styles.actions}>
-            <button type="button" className={`${styles.control} ${styles.choice} ${styles.primary}`} onClick={dismiss}>{TEXT.continue[locale]} <span aria-hidden="true">→</span></button>
-            <button type="button" className={`${styles.control} ${styles.choice}`} onClick={dismiss} title={TEXT.essential[locale]}>{TEXT.reject[locale]}</button>
+            <button type="button" className={`${styles.control} ${styles.choice} ${styles.primary}`} onClick={dismiss}>
+              <span className={styles.sheen} aria-hidden="true" />
+              {TEXT.continue[locale]} <span className={styles.arrow} aria-hidden="true">→</span>
+            </button>
+            <button type="button" className={`${styles.control} ${styles.choice}`} onClick={dismiss} title={TEXT.essential[locale]}>
+              <span className={styles.sheen} aria-hidden="true" />
+              {TEXT.reject[locale]}
+            </button>
             <Link href={`/${locale}/zasady-cookies`} className={`${styles.control} ${styles.details}`} onClick={() => dialog.current?.close()}>
               <SketchIcon kind="info" size={18} />
               {getFooterLinks(locale).cookies}
