@@ -101,18 +101,20 @@
   display: block;
   image-rendering: pixelated;
 }
-/* The footer content determines its height. Keep the scrim on the link panel only. */
+/* Blend the full-width lakeshore into the navy at the end of the journey. */
 body:has(> main.world > .home-landscape) {
   --journey-lake: url("/home/ucime/bg-lake-full.webp");
   --footer-lake: var(--journey-lake);
 }
 body:has(> main.world > .home-landscape) > footer.site-footer.chrome-px {
-  background: var(--footer-lake) center / cover no-repeat #101e2d !important;
+  background:
+    linear-gradient(#101e2d, #101e2d00 clamp(1.75rem, 5vw, 4rem)),
+    var(--footer-lake) center 62% / cover no-repeat #101e2d !important;
 }
 body:has(.home-landscape) > .site-footer .sf-wrap {
   max-width: var(--journey-width);
   padding-inline: var(--journey-gutter);
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(2rem, 4.5vw, 5.25rem);
 }
 body:has(.home-landscape) > footer.site-footer.chrome-px :is(.sf-scene, .chrome-sky, .sf-ground) { display: none; }
 @media (max-width: 760px) {

@@ -73,7 +73,7 @@ The site's existing category and shop cards keep their established stationery tr
 
 `src/app/chrome-pixel.css` styles the shared footer. Its seasonal illustration fills the full footer behind the translucent navy link panel and copyright line. The artwork scales proportionally to cover the footer, and the links and copyright determine its height. Only list real social accounts (Instagram, e-mail).
 
-The homepage footer uses a lakeshore background behind the navy link panel, with wide artwork for desktop and square artwork for phones. The links and copyright determine the footer height.
+The homepage footer uses the lakeshore as a full-width background behind the navy link panel and copyright. Wide artwork on desktop and square artwork on phones fill the footer with proportional crops. A navy fade joins the top edge to the preceding section. The links and copyright determine the footer height.
 
 On `/prehled`, the shared footer uses tighter top padding and shows seasonal artwork behind the links. The navy surface and colored top rule frame the footer.
 
@@ -326,7 +326,7 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-The opening forest panorama fills the viewport below the header using the glade illustration. Center the headline, subtitle, and actions together over a soft navy shade. Give the gold course action the most visual weight and keep the violet group-play action next to it on wider screens. Stack the actions on narrow screens and let translated labels wrap. Keep the registration link with the hero copy for guests.
+The opening forest panorama fills the viewport below the header using the glade illustration. Center the headline and subtitle over a soft navy shade, with a larger gold second line. The course and group-play buttons use the shared amber and violet gradients and sit on a single, equal-width row on wider screens. Stack them below 640px and let translated labels wrap. Group the guide and guest registration link directly below the buttons.
 
 The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 

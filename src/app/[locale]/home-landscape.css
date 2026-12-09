@@ -26,12 +26,16 @@ body:has(> main.world > .home-landscape) {
 }
 .home-landscape.home-px .home-hero-layout {
   width: min(100%, var(--journey-width));
-  padding: clamp(2rem, 5svh, 4rem) var(--journey-gutter);
+  padding-inline: var(--journey-gutter);
+  padding-block: clamp(1.75rem, 4svh, 3.5rem) clamp(2.5rem, 8svh, 5rem);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
+  gap: clamp(1rem, 2.8svh, 1.75rem);
+  text-align: center;
 }
 .home-landscape.home-px .home-hero-copy {
-  gap: clamp(.85rem, 2svh, 1.25rem);
+  gap: clamp(.75rem, 1.8svh, 1.15rem);
   width: min(100%, 53rem);
   min-width: 0;
   padding: 0;
@@ -39,35 +43,46 @@ body:has(> main.world > .home-landscape) {
 .home-landscape .home-hero-copy::before { content: none; }
 .space-page.home-landscape .home-panorama .home-hero-title {
   color: #fff3d4;
-  font-size: clamp(2.15rem, 1.65rem + 3vw, 4.25rem);
+  font-size: var(--type-display);
   line-height: var(--lh-display);
   text-align: center;
 }
+.home-landscape .home-panorama .home-hero-title .neon-hl {
+  font-size: clamp(2.25rem, 1.65rem + 3vw, 4.25rem);
+}
+.home-landscape .home-hero-copy .home-hero-lead {
+  max-inline-size: 57ch;
+  line-height: var(--lh-body);
+  text-wrap: balance;
+}
 .home-landscape.home-px .home-hero-actions {
-  width: min(100%, 34rem);
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: .75rem;
+  width: min(100%, 37rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.3vw, 1rem);
 }
 .home-landscape.home-px .home-hero-action {
   clip-path: var(--pixel-corner-cut);
   border-radius: 0;
+  min-block-size: 3.75rem;
   padding: .8rem 1rem;
-}
-.home-landscape .home-hero-action--gold {
   gap: .65rem;
-  min-block-size: 3.9rem;
-  font-size: var(--type-body);
 }
-.home-landscape .home-hero-action--violet {
-  --action-top: #39285a;
-  --action-base: #241e40;
-  --action-edge: #a894e8;
-  min-block-size: 3.25rem;
-}
+.home-landscape .home-hero-action > [aria-hidden] { flex: none; }
 .home-landscape .home-hero-action:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -6px;
+}
+.home-landscape .home-hero-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem 1.15rem;
+  width: min(100%, 48rem);
+}
+.home-landscape .home-hero-support .home-hero-note {
+  max-inline-size: min(100%, 34rem);
+  text-shadow: 0 1px 3px #071426, 0 2px 8px #071426;
 }
 
 .home-guide-trigger,
@@ -169,14 +184,12 @@ body:has(> main.world > .home-landscape) {
   --frame-fill: linear-gradient(90deg, #102840fc 28%, #102840c9),
     url('/home/lobby/daily-scene-v1.webp') right center / auto 100% no-repeat #102840;
 }
-@media (width < 36rem) {
+@media (width < 40rem) {
+  .home-landscape.home-px .home-hero-layout { padding-block: clamp(1.75rem, 5svh, 3rem); }
   .home-landscape.home-px .home-hero-actions {
     width: min(100%, 24rem);
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-@media (width < 40rem) {
   .space-page.home-landscape { --home-header-height: 62px; }
   body:has(main.world > .home-landscape) .site-header.chrome-px .site-header-in > .site-logo {
     display: inline-flex;

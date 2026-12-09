@@ -113,15 +113,17 @@ export default async function Home({
               <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
             </h1>
             <p className="home-hero-lead">{dict.home.subtitle}</p>
-            <div className="home-hero-actions">
-              <Link href={`/${locale}/kurzy`} className="home-hero-action home-hero-action--gold">
-                <span aria-hidden="true">▶</span>
-                <span>{a.playCta}</span>
-              </Link>
-              <Link href={`/${locale}/hrat-spolecne`} className="home-hero-action home-hero-action--violet">
-                <span>{getLiveText(locale).join.title}</span>
-              </Link>
-            </div>
+          </div>
+          <div className="home-hero-actions">
+            <Link href={`/${locale}/kurzy`} className="home-hero-action home-hero-action--gold">
+              <span aria-hidden="true">▶</span>
+              <span>{a.playCta}</span>
+            </Link>
+            <Link href={`/${locale}/hrat-spolecne`} className="home-hero-action home-hero-action--violet">
+              <span>{getLiveText(locale).join.title}</span>
+            </Link>
+          </div>
+          <div className="home-hero-support">
             <HomeGuide locale={locale} daily={lobby.games.daily} together={lobby.games.together} />
             <HomeRegistrationNote locale={locale} hint={a.teacherHint} linkLabel={a.accountLink} />
           </div>
