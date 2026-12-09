@@ -23,6 +23,18 @@
   padding-inline: clamp(.375rem, 1.5vw, .875rem);
 }
 
+@media (forced-colors: active) {
+  /* Gradient tiles disappear in high contrast; keep their shape and a separate focus ring. */
+  .game-library-menu .game-library-action > span {
+    outline: 1px solid LinkText;
+    outline-offset: -3px;
+  }
+
+  .game-library-menu .game-library-action[aria-current="page"] > span {
+    outline-width: 2px;
+  }
+}
+
 .game-library-menu .game-library-menu-icon {
   display: none;
   width: 1.125rem;
