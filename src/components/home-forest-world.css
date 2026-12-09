@@ -51,7 +51,7 @@
 .hp-scene-lake {
   grid-row: 4 / 6;
   --forest-art: var(--journey-lake);
-  --forest-focus: 63% center;
+  --forest-focus: 74% center;
 }
 .hp-home-scene + .hp-home-scene {
   mask-image: linear-gradient(transparent, black var(--forest-blend));
@@ -103,13 +103,12 @@
 }
 /* Blend the full-width lakeshore into the navy at the end of the journey. */
 body:has(> main.world > .home-landscape) {
-  --journey-lake: url("/home/ucime/bg-lake-full.webp");
-  --footer-lake: var(--journey-lake);
+  --journey-lake: url("/home/profil/lantern-lake-v1.webp");
 }
 body:has(> main.world > .home-landscape) > footer.site-footer.chrome-px {
   background:
     linear-gradient(#101e2d, #101e2d00 clamp(1.75rem, 5vw, 4rem)),
-    var(--footer-lake) center 62% / cover no-repeat #101e2d !important;
+    var(--journey-lake) 74% 42% / cover no-repeat #101e2d !important;
 }
 body:has(.home-landscape) > .site-footer .sf-wrap {
   max-width: var(--journey-width);
@@ -118,13 +117,7 @@ body:has(.home-landscape) > .site-footer .sf-wrap {
 }
 body:has(.home-landscape) > footer.site-footer.chrome-px :is(.sf-scene, .chrome-sky, .sf-ground) { display: none; }
 @media (max-width: 760px) {
-  body:has(> main.world > .home-landscape) { --journey-lake: url("/home/ucime/bg-lake-960.webp"); }
-}
-@media (width >= 64rem) {
-  body:has(> main.world > .home-landscape) { --footer-lake: url("/home/ucime/banner-full.webp"); }
-}
-@media (width < 40rem) {
-  body:has(> main.world > .home-landscape) { --footer-lake: url("/home/journey/footer-lake.webp"); }
+  body:has(> main.world > .home-landscape) { --journey-lake: url("/home/profil/lantern-lake-v1-small.webp"); }
 }
 .space-page.home-px :is(.zone, .gradient-hero) {
   background: transparent !important;
