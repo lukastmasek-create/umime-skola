@@ -85,6 +85,8 @@ export default async function SiteSearchPage({ params, searchParams }: {
     return { ...section, page, total, items: matches.slice((page - 1) * pageSize, page * pageSize) };
   });
 
+  const hasResults = sections.some(section => section.items.length > 0);
+
   function pageHref(kind: SearchKind, page: number) {
     const params = new URLSearchParams({ q: query });
     for (const section of sections) {
@@ -117,7 +119,11 @@ export default async function SiteSearchPage({ params, searchParams }: {
           {t.clear[locale]}
         </Link>
       )}
-      {!needle && (
+      {foundCourses === null && <p className="site-search-notice home-main-frame" role="status">{t.unavailable[locale]}</p>}
+      {needle && !hasResults && foundCourses !== null && (
+        <p className="site-search-notice home-main-frame">{t.empty[locale]}</p>
+      )}
+      {!hasResults && (
         <nav className="site-search-section" aria-labelledby="search-browse-title">
           <h2 id="search-browse-title">{t.browseCategories[locale]}</h2>
           <ul className="site-search-grid site-search-shortcuts">
@@ -136,15 +142,6 @@ export default async function SiteSearchPage({ params, searchParams }: {
             ))}
           </ul>
         </nav>
-      )}
-      {foundCourses === null && <p className="site-search-notice home-main-frame" role="status">{t.unavailable[locale]}</p>}
-      {needle && sections.every(section => section.items.length === 0) && (
-        <div className="site-search-notice home-main-frame">
-          {foundCourses !== null && <p>{t.empty[locale]}</p>}
-          <Link href={`${prefix}/kurzy`} className="home-hero-action home-hero-action--violet">
-            <span>{t.browseCourses[locale]}</span> <span aria-hidden="true">→</span>
-          </Link>
-        </div>
       )}
       {sections.filter(section => section.items.length).map(section => (
         <section key={section.kind} className="site-search-section" data-search-kind={section.kind}>
