@@ -9,6 +9,7 @@ import { dailyQuizNewDayLabel, dailyQuizRetryLabel, getDailyQuizText } from "@/i
 import { getSubjectText } from "@/i18n/subjects";
 import { SUBJECTS } from "@/lib/taxonomy";
 import { notifyAccountChanged } from "@/lib/account-events";
+import { authEntryHref } from "@/lib/auth-next";
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { QuestionCard } from "@/components/classic/QuestionCard";
 import { formatTime } from "@/lib/classic-games";
@@ -350,7 +351,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
       <div className="flex flex-col gap-4">
         <div className="card flex flex-col items-start gap-3 p-6">
           <p className="login-prompt-text">{t.guest}</p>
-          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
+          <Link href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/denni-kviz` })} className="login-prompt-action">
             {t.login}
           </Link>
         </div>
