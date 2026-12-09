@@ -556,6 +556,7 @@
   transition: translate 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 .home-px .advent-quiz-option > span { min-width: 0; overflow-wrap: anywhere; }
+.home-px .advent-quiz-mark { display: block; margin-top: 0.2em; font-weight: 700; }
 .home-px .advent-quiz-key {
   flex: none;
   display: grid;

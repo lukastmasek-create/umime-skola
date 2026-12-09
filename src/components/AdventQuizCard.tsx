@@ -51,7 +51,7 @@ export function AdventQuizCard({ locale, day, year,onAnswer }: { locale: Locale;
               </b>
               <span>
                 {option[locale]}
-                {mark && <span className="sr-only"> ({mark})</span>}
+                {mark && <span className="advent-quiz-mark"> ({mark})</span>}
               </span>
             </button>
           );
