@@ -60,8 +60,10 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
     if (!dialog) return;
     if (!dialog.open) {
       dialog.showModal();
-      // A scrollable body can otherwise become the browser’s initial focus target.
-      dialog.querySelector<HTMLButtonElement>(".advent-wear, .advent-quiz-option, .advent-close")?.focus();
+      // On a recap without a gift, start at the stored answer rather than an unavailable option.
+      dialog.querySelector<HTMLElement>(
+        '.advent-wear, .advent-quiz-option:not([aria-disabled="true"]), .advent-quiz-verdict, .advent-close',
+      )?.focus();
     }
     return () => {
       if (dialog.open) dialog.close();
