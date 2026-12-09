@@ -21,25 +21,37 @@
 .hp-landscape-planes {
   --forest-blend: clamp(5rem, 19svh, 13rem);
   display: grid;
-  grid-template-rows: 1fr var(--forest-blend) 1fr var(--forest-blend) 1fr;
+  grid-template-rows: minmax(0, 1fr) var(--forest-blend) minmax(0, 1fr) var(--forest-blend) minmax(0, 1fr);
   height: 100%;
 }
 .hp-home-scene {
   grid-column: 1;
-  background: var(--forest-art) center / cover no-repeat;
+  background-color: #0b1c2a;
+}
+/* Keep the image crop tied to the viewport even when a section grows. */
+.hp-home-scene::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  display: block;
+  height: min(100%, 100svh);
+  background: var(--forest-art) var(--forest-focus) / cover no-repeat;
   image-rendering: pixelated;
 }
 .hp-scene-glade {
   grid-row: 1 / 3;
   --forest-art: url("/home/ucime/bg-glade-full.webp");
+  --forest-focus: 62% center;
 }
 .hp-scene-meadow {
   grid-row: 2 / 5;
   --forest-art: url("/home/ucime/bg-meadow-full.webp");
+  --forest-focus: 56% center;
 }
 .hp-scene-lake {
   grid-row: 4 / 6;
-  --forest-art: url("/home/ucime/bg-lake-full.webp");
+  --forest-art: var(--journey-lake);
+  --forest-focus: 63% center;
 }
 .hp-home-scene + .hp-home-scene {
   mask-image: linear-gradient(transparent, black var(--forest-blend));
@@ -47,7 +59,13 @@
 @media (max-width: 760px) {
   .hp-scene-glade { --forest-art: url("/home/ucime/bg-glade-960.webp"); }
   .hp-scene-meadow { --forest-art: url("/home/ucime/bg-meadow-960.webp"); }
-  .hp-scene-lake { --forest-art: url("/home/ucime/bg-lake-960.webp"); }
+}
+@media (max-aspect-ratio: 1/1) {
+  /* The 3:1 glade and meadow would lose most of the picture in a tall crop. */
+  .hp-home-scene::before {
+    height: min(100%, clamp(13rem, 65vw, 100svh));
+    mask-image: linear-gradient(black 58%, transparent);
+  }
 }
 /* In motion mode the landscape holds its horizon while the trail moves past it. */
 .hp-home-forest[data-cinematic] .hp-landscape-planes {
@@ -61,13 +79,14 @@
   inset: 0;
   mask-image: none;
 }
+.hp-home-forest[data-cinematic] .hp-home-scene::before { position: relative; }
 .hp-home-forest[data-cinematic] .hp-scene-meadow { opacity: var(--meadow-opacity, 0); }
 .hp-home-forest[data-cinematic] .hp-scene-lake { opacity: var(--lake-opacity, 0); }
 .hp-home-forest[data-cinematic] .hp-scene-glade::after {
   content: "";
   position: absolute;
   inset: -2px auto auto -2px;
-  width: clamp(7rem, 21vw, 22rem);
+  width: clamp(5rem, 16vw, 18rem);
   aspect-ratio: 560 / 520;
   background: url("/home/journey/canopy.webp") left top / contain no-repeat;
   transform: translateY(var(--canopy-drift, 0px));
@@ -93,15 +112,20 @@
   image-rendering: pixelated;
 }
 /* Fade the lower bank into the footer behind its existing links. */
+body:has(> main.world > .home-landscape) { --journey-lake: url("/home/ucime/bg-lake-full.webp"); }
 body:has(.home-landscape) > footer.site-footer.chrome-px {
-  --footer-lake: url("/home/ucime/bg-lake-full.webp");
-  background: linear-gradient(#101e2d, #101e2d50 55%, #101e2da6),
-    var(--footer-lake) center bottom / cover no-repeat !important;
-  background-size: cover !important;
+  background: linear-gradient(#101e2d, #101e2dc9 12%, #101e2d50 55%, #101e2da6),
+    var(--journey-lake) 63% 75% / cover no-repeat #101e2d !important;
+  background-size: auto, cover !important;
+}
+body:has(.home-landscape) > .site-footer .sf-wrap {
+  max-width: var(--journey-width);
+  padding-inline: var(--journey-gutter);
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
 }
 body:has(.home-landscape) > footer.site-footer.chrome-px :is(.sf-scene, .chrome-sky, .sf-ground) { display: none; }
 @media (max-width: 760px) {
-  body:has(.home-landscape) > footer.site-footer.chrome-px { --footer-lake: url("/home/ucime/bg-lake-960.webp"); }
+  body:has(> main.world > .home-landscape) { --journey-lake: url("/home/ucime/bg-lake-960.webp"); }
 }
 .space-page.home-px :is(.zone, .gradient-hero) {
   background: transparent !important;

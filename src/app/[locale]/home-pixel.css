@@ -426,7 +426,7 @@
 /* ---------- kompaktnější rozestupy ---------- */
 .space-page.home-px .lobby-panel { margin-top: 0.75rem !important; margin-bottom: 0.75rem !important; padding: clamp(14px, 2.2vw, 22px) !important; }
 .home-px .zone { padding-bottom: 0; }
-.home-px .hp-z1 > section { padding-top: 1rem !important; padding-bottom: 0.5rem !important; }
+.home-px:where(:not(.home-landscape)) .hp-z1 > section { padding-top: 1rem !important; padding-bottom: 0.5rem !important; }
 
 
 /* ---------- herní přechody mezi sekcemi (HomeTrans.tsx) ---------- */

@@ -149,8 +149,8 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
             <Image
               src={`/home/lobby/${key}-scene-v1.webp`}
               alt=""
-              width={640}
-              height={360}
+              width={384}
+              height={256}
               sizes={compact
                 ? "auto, (max-width: 40rem) 30vw, (max-width: 76rem) 15vw, 11rem"
                 : "auto, (max-width: 40rem) calc(100vw - 3.85rem), (max-width: 56rem) 46vw, (max-width: 76rem) 29vw, 22rem"}

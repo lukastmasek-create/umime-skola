@@ -1,28 +1,37 @@
 /* The first screen is an open view of the clearing. Its caption sits at the
    foot of the illustration and grows naturally for translations and zoom. */
-.space-page.home-landscape {
-  padding-block-start: 0;
-  --journey-gutter: clamp(1rem, 5vw, 4rem);
+body:has(> main.world > .home-landscape) {
+  --journey-width: 76rem;
+  --journey-gutter: clamp(1rem, 4vw, 3rem);
 }
+.space-page.home-landscape { padding-block-start: 0; }
 .home-landscape .home-panorama {
+  --panorama-fade: clamp(2.5rem, 9vw, 7rem);
   display: grid;
   align-content: end;
   min-height: min(52rem, 85svh);
-  padding-block-start: clamp(9rem, 30svh, 22rem);
+  padding-block-start: clamp(8rem, 26svh, 20rem);
 }
 .home-landscape .home-panorama::before {
   content: "";
   position: absolute;
   pointer-events: none;
   z-index: -1;
-  inset: 0;
-  background: linear-gradient(0deg, #081827f5 0%, #091d2be8 18%, #0c202a99 42%, transparent 76%);
+  inset: 0 0 calc(-1 * var(--panorama-fade));
+  background: linear-gradient(
+    to bottom,
+    transparent 18%,
+    #0c202a99 48%,
+    #081827f5 calc(100% - var(--panorama-fade)),
+    transparent
+  );
 }
 .home-landscape.home-px .home-hero-layout {
-  width: min(100%, 85rem);
+  width: min(100%, var(--journey-width));
   margin-inline: auto;
   padding: clamp(1.5rem, 3.5vw, 3.5rem) var(--journey-gutter);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   gap: clamp(1rem, 3vw, 3rem);
 }
@@ -41,7 +50,7 @@
 }
 .space-page.home-landscape .home-panorama .home-hero-title {
   color: #fff3d4;
-  font-size: clamp(2.6rem, 5.2vw, 5.5rem);
+  font-size: clamp(2.4rem, 5.2vw, 4.25rem);
   line-height: 1.07;
   text-align: start;
 }
@@ -66,31 +75,42 @@
 }
 .home-landscape #home-lobby-intro {
   position: relative;
-  width: min(100%, 80rem);
+  width: min(100%, var(--journey-width));
   margin-inline: auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1rem, 2vw, 2rem);
-  padding: clamp(2rem, 7vw, 6rem) var(--journey-gutter);
+  padding: clamp(2rem, 5vw, 4rem) var(--journey-gutter);
 }
 .home-landscape .home-waypoint {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  flex-wrap: wrap;
   align-items: center;
 }
-.home-landscape .home-waypoint .home-dashboard-entry-depth { flex: 1 1 35rem; max-width: none; margin: 0; }
-.home-landscape .home-waypoint .home-companion-slot { margin: 0; justify-content: start; }
-.home-landscape #home-lobby-intro > section { width: 100%; max-width: none; margin: 0; padding: 0; }
+.home-landscape .home-waypoint .home-dashboard-entry-depth { max-width: none; margin: 0; }
+.home-landscape .home-waypoint .home-companion-slot { min-width: 0; margin: 0; }
+.home-landscape #home-lobby-intro > section { width: 100%; min-width: 0; max-width: none; margin: 0; padding: 0; }
 .home-landscape .home-daily-status:empty { display: none; }
 .home-landscape .home-continue-depth { max-width: none; }
+.home-landscape .home-advent-depth { max-width: none; }
 .home-landscape.home-px .home-daily-card {
-  --frame-fill: linear-gradient(90deg, #102840fc 28%, #102840c9), url('/home/lobby/daily-scene-v1.webp') right center / cover;
+  --frame-fill: linear-gradient(90deg, #102840fc 28%, #102840c9),
+    url('/home/lobby/daily-scene-v1.webp') right center / auto 100% no-repeat #102840;
 }
 @media (min-width: 58rem) {
   .home-landscape.home-px .home-hero-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .home-landscape .home-waypoint { grid-template-columns: fit-content(17rem) minmax(0, 1fr); }
+  .home-landscape .home-waypoint .home-companion-slot { justify-content: start; }
 }
-@media (max-width: 38rem) {
-  .home-landscape .home-panorama { min-height: 80svh; padding-block-start: clamp(8rem, 25svh, 14rem); }
+@media (width < 58rem) {
+  .home-landscape.home-px .home-hero-copy { align-items: center; text-align: center; }
+  .space-page.home-landscape .home-panorama .home-hero-title { text-align: center; }
+  .home-landscape .home-panorama-controls { justify-items: center; text-align: center; }
+  .home-landscape.home-px .home-hero-actions { width: min(100%, 38rem); }
+}
+@media (width <= 40rem) {
+  .home-landscape .home-panorama { min-height: 0; padding-block-start: clamp(8rem, 44vw, 17rem); }
   .home-landscape.home-px .home-hero-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
   .home-landscape .home-hero-action { padding: .8rem 1rem; min-height: 3rem; }
 }
