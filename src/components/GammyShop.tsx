@@ -297,28 +297,19 @@ export function GammyShop({
     const equippable = ["avatar", "title", "frame", "banner"].includes(item.kind);
     const on = snap?.equipped[item.kind as keyof Snapshot["equipped"]] === item.ref;
     return (
-      <article key={item.id} className="gammy-panel shop-item flex min-w-0 flex-col gap-3 p-3">
-        <div className="relative">
-          <Preview item={item} locale={locale} avatar={snap?.equipped.avatar ?? null} />
-          <button
-            type="button"
-            onClick={() => toggleWish(item.id)}
-            aria-pressed={wishlist.includes(item.id)}
-            aria-label={wishlist.includes(item.id) ? x.unfav : x.fav}
-            className="shop-favorite flex items-center justify-center rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] text-base leading-none"
-          >
-            <Heart aria-hidden className="h-4 w-4" fill={wishlist.includes(item.id) ? "currentColor" : "none"} style={{ color: "var(--g-accent)" }} />
-          </button>
-          {(sale || item.tag) && (
-            <span className="shop-item-tag rounded-full accent-fill [--control-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
-              {sale ? `-${Math.round(DEAL_DISCOUNT * 100)} %` : item.tag === "new" ? t.tagNew : t.tagPopular}
-            </span>
-          )}
+      <article key={item.id} className="gammy-panel shop-item flex min-w-0 flex-col gap-2 p-2.5 sm:p-3">
+        <div className="shop-item-preview">
+          <Preview item={item} locale={locale} avatar={snap?.equipped.avatar ?? null} heightClass="min-h-24 py-1" />
         </div>
         <div>
           <h3 className="text-sm font-bold leading-tight">{item.names[locale]}</h3>
           <p className="text-xs text-[var(--muted)]">{t.tabs[item.kind]}</p>
         </div>
+        {(sale || item.tag) && (
+          <span className="shop-item-tag rounded-full accent-fill px-2 py-0.5 text-xs font-bold">
+            {sale ? `-${Math.round(DEAL_DISCOUNT * 100)} %` : item.tag === "new" ? t.tagNew : t.tagPopular}
+          </span>
+        )}
         <div className="mt-auto flex flex-col gap-2">
           {have ? (
             equippable ? (
@@ -338,16 +329,25 @@ export function GammyShop({
               type="button"
               disabled={!snap || busy !== null || missing > 0}
               onClick={() => post({ action: "buy", id: item.id }, t.bought.replace("{name}", item.names[locale]), item.id)}
-              className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
+              className="rounded-full accent-fill px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
             >
               {snap && missing > 0 ? t.needPoints.replace("{n}", String(missing)) : <>{sale && <s className="opacity-60">{item.price}</s>} {price} · {t.buy}</>}
             </button>
           ) : (
-            <Link href={loginHref} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-2 text-center text-sm font-bold">
+            <Link href={loginHref} className="rounded-full accent-fill px-3 py-2 text-center text-sm font-bold">
               {price} · {t.buy}
             </Link>
           )}
-          <div className="shop-item-actions flex flex-wrap justify-center gap-x-3 text-xs font-semibold text-[var(--muted)]">
+          <div className="shop-item-actions flex flex-wrap items-center justify-between gap-x-1 text-xs font-semibold text-[var(--muted)]">
+            <button
+              type="button"
+              onClick={() => toggleWish(item.id)}
+              aria-pressed={wishlist.includes(item.id)}
+              aria-label={wishlist.includes(item.id) ? x.unfav : x.fav}
+              className="shop-favorite flex items-center justify-center rounded-lg border border-[var(--g-line)] bg-[var(--g-bg)] text-[var(--g-accent)]"
+            >
+              <Heart aria-hidden className="h-4 w-4" fill={wishlist.includes(item.id) ? "currentColor" : "none"} />
+            </button>
             <button type="button" onClick={() => setPreviewId(item.id)} className="hover:text-[var(--g-accent)]">
               <Eye aria-hidden className="mr-1 inline h-3.5 w-3.5" />{x.preview}
             </button>
@@ -377,7 +377,7 @@ export function GammyShop({
     const price = salePrice(item, day);
     if (!loggedIn) {
       return (
-        <Link href={loginHref} className="block rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-2 text-center text-sm font-bold">
+        <Link href={loginHref} className="block accent-fill px-2.5 py-2 text-center text-xs font-bold">
           {price} · {t.buy}
         </Link>
       );
@@ -389,7 +389,7 @@ export function GammyShop({
         type="button"
         disabled={!snap || busy !== null || missing > 0}
         onClick={() => post({ action: "buy", id: item.id }, t.bought.replace("{name}", item.names[locale]), item.id)}
-        className="w-full rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
+        className="w-full accent-fill px-2.5 py-2 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-45"
       >
         {snap && missing > 0 ? t.needPoints.replace("{n}", String(missing)) : <>{sale && <s className="opacity-60">{item.price}</s>} {price} · {t.buy}</>}
       </button>
@@ -397,12 +397,12 @@ export function GammyShop({
   };
 
   const dealCard = (item: ShopItem) => (
-    <article key={item.id} className="gammy-panel shop-item relative flex min-w-0 flex-col gap-3 p-4">
-      <span className="absolute left-3 top-3 z-10 rounded-full accent-fill [--control-accent:var(--g-accent)] px-2 py-0.5 text-xs font-bold">
+    <article key={item.id} className="gammy-panel shop-item flex min-w-0 flex-col gap-2 p-3">
+      <span className="self-start rounded-full accent-fill px-2 py-0.5 text-xs font-bold">
         -{Math.round(DEAL_DISCOUNT * 100)} %
       </span>
-      <div className="flex h-24 items-center justify-center">
-        <ShopModel id={KIND_MODEL[item.kind]} size={88} />
+      <div className="flex min-h-16 items-center justify-center">
+        <ShopModel id={KIND_MODEL[item.kind]} size={64} />
       </div>
       <div>
         <p className="text-xs text-[var(--muted)]">Tip dne · {t.tabs[item.kind]}</p>
@@ -425,8 +425,8 @@ export function GammyShop({
   return (
     <div className="gammy overflow-hidden">
       {/* Hlavní rozložení: velká karta vlevo, slevy, dlaždice a kategorie vpravo */}
-      <section className="px-5 pb-8 pt-6 sm:px-10 md:pt-10">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <section>
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--g-line)] px-3 py-1 text-xs text-[var(--muted)]">
               <span className="h-2 w-2 rounded-full bg-[var(--g-accent)]" /> Uč se. Sbírej body. Užívej si.
@@ -460,19 +460,19 @@ export function GammyShop({
           </div>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-4">
-          <div className="min-w-0 lg:col-span-1">{featured}</div>
+        <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(14rem,1fr)_minmax(0,2.7fr)]">
+          <div className="min-w-0">{featured}</div>
 
-          <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
+          <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
             <div className="shop-deal-grid">{dealItems.map(dealCard)}</div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
               {tiles.map((tile) => (
                 <button
                   key={tile.label}
                   type="button"
                   onClick={tile.onPick}
-                  className="shop-quick-link flex flex-col items-start gap-2 p-3 text-left sm:p-4"
+                  className="shop-quick-link flex flex-col items-start gap-1.5 p-2.5 text-left sm:p-3"
                   style={{ ["--shop-tile-accent" as string]: tile.accent }}
                 >
                   <tile.icon aria-hidden className="h-7 w-7" />
@@ -497,7 +497,7 @@ export function GammyShop({
             </div>
           </div>
 
-          <article className="gammy-panel flex min-w-0 flex-col gap-3 p-4 lg:col-span-1">
+          <article className="gammy-panel flex min-w-0 flex-col gap-3 p-3 sm:p-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-lg font-bold" style={headingFont}>Hit týdne</h3>
               <button
@@ -522,12 +522,12 @@ export function GammyShop({
             )}
           </article>
 
-          <section aria-labelledby="dobit-body" className="gammy-panel flex min-w-0 flex-col gap-4 p-5 lg:col-span-3">
+          <section aria-labelledby="dobit-body" className="gammy-panel flex min-w-0 flex-col gap-3 p-3 sm:p-4">
             <div>
               <h3 id="dobit-body" className="text-lg font-bold" style={headingFont}>{PAYMENTS_ENABLED ? "Dobít body" : "Promo kód"}</h3>
               <p className="text-sm text-[var(--muted)]">{PAYMENTS_ENABLED ? "Vyber balíček a případně zadej promo kód." : "Body získáš učením. Máš promo kód? Zadej ho tady."}</p>
             </div>
-            <div className="grid gap-3 md:grid-cols-[auto_1fr_auto_auto] md:items-center">
+            <div className="flex flex-wrap items-center gap-2">
               {PAYMENTS_ENABLED && (
               <div className="flex flex-wrap gap-2">
                 {TOPUP_AMOUNTS.map((n) => (
@@ -538,7 +538,7 @@ export function GammyShop({
                     onClick={() => setAmount(n)}
                     className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
                       amount === n
-                        ? "accent-fill [--control-accent:var(--g-accent)]"
+                        ? "accent-fill"
                         : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--foreground)]"
                     }`}
                   >
@@ -553,7 +553,7 @@ export function GammyShop({
                 placeholder="Promo kód"
                 maxLength={32}
                 aria-label="Promo kód"
-                className="min-w-0 rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm uppercase outline-none focus:border-[var(--g-accent)]"
+                className="min-h-11 min-w-0 flex-[1_1_10rem] rounded-lg border border-[var(--g-line)] bg-[var(--g-bg)] px-3 py-2 text-sm uppercase outline-none focus:border-[var(--g-accent)]"
               />
               <button
                 type="button"
@@ -562,7 +562,7 @@ export function GammyShop({
                   if (!loggedIn) return toast("Nejdřív se přihlas.");
                   void redeem();
                 }}
-                className="rounded-full border border-[var(--g-accent)] px-5 py-2 text-sm font-bold text-[var(--g-accent)] disabled:opacity-50"
+                className="min-h-11 rounded-lg border border-[var(--g-accent)] px-4 py-2 text-sm font-bold text-[var(--g-accent)] disabled:opacity-50"
               >
                 Uplatnit
               </button>
@@ -570,7 +570,7 @@ export function GammyShop({
                 <button
                   type="button"
                   onClick={() => toast("Platby zatím nejsou spuštěné, brzy.")}
-                  className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-6 py-2 text-sm font-bold"
+                  className="rounded-full accent-fill px-6 py-2 text-sm font-bold"
                 >
                   Zaplatit
                 </button>
@@ -587,10 +587,10 @@ export function GammyShop({
       </div>
 
       {/* Oblíbené kategorie */}
-      <section className="px-5 py-10 sm:px-10">
+      <section>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className={heading} style={headingFont}>Oblíbené kategorie</h2>
-          <button type="button" onClick={() => { setKind("all"); scrollTo("zbozi"); }} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-4 py-1.5 text-xs font-bold">
+          <button type="button" onClick={() => { setKind("all"); scrollTo("zbozi"); }} className="rounded-full accent-fill px-4 py-1.5 text-xs font-bold">
             Zobrazit vše
           </button>
         </div>
@@ -631,11 +631,11 @@ export function GammyShop({
       </section>
 
       {/* Dobíjení bodů a vouchery */}
-      <section id="body" className="scroll-mt-4 px-5 pb-10 sm:px-10">
+      <section id="body">
         <h2 className={`${heading} mb-1`} style={headingFont}>{PAYMENTS_ENABLED ? "Dobij si body" : "Jak získat body"}</h2>
         <p className="mb-5 text-sm text-[var(--muted)]">{PAYMENTS_ENABLED ? "Balíčky bodů a vouchery. Body získáš i učením, zdarma." : "Body se získávají učením, kolem štěstí a vouchery. Za skutečné peníze se body koupit nedají."}</p>
         {topUp}
-        <div className="gammy-panel mt-6 grid grid-cols-1 gap-5 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="gammy-panel grid grid-cols-1 gap-4 p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
             <h3 className="text-lg font-bold" style={headingFont}>Máš voucher?</h3>
             <p className="mt-1 text-sm text-[var(--muted)]">Zadej kód a body se ti hned připíšou. Každý kód jde použít jednou.</p>
@@ -655,7 +655,7 @@ export function GammyShop({
                 aria-label="Kód voucheru"
                 className="min-w-0 basis-full rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm uppercase outline-none focus:border-[var(--g-accent)] sm:flex-1"
               />
-              <button type="submit" disabled={busy !== null} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-5 py-2 text-sm font-bold disabled:opacity-50">
+              <button type="submit" disabled={busy !== null} className="rounded-full accent-fill px-5 py-2 text-sm font-bold disabled:opacity-50">
                 Uplatnit
               </button>
             </form>
@@ -671,10 +671,10 @@ export function GammyShop({
       </section>
 
       {/* Proč u nás */}
-      <section id="proc" className="scroll-mt-4 px-5 pb-10 sm:px-10">
-        <div className="gammy-panel grid items-center gap-6 p-6 md:grid-cols-[auto_1fr]">
-          <div className="hidden h-44 w-44 items-center justify-center rounded-3xl bg-[var(--g-accent)] md:flex">
-            <ShopModel id="shop-bag" size={150} />
+      <section id="proc">
+        <div className="gammy-panel grid items-center gap-4 p-4 md:grid-cols-[auto_minmax(0,1fr)]">
+          <div className="hidden size-28 items-center justify-center rounded-xl bg-[var(--g-panel-2)] md:flex">
+            <ShopModel id="shop-bag" size={100} />
           </div>
           <div>
             <h2 className={heading} style={headingFont}>Proč nakupovat v Umíme?</h2>
@@ -687,15 +687,43 @@ export function GammyShop({
               ))}
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href={`/${locale}/kurzy`} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-5 py-2 text-xs font-bold">Vydělat body <ArrowUpRight aria-hidden className="inline h-3.5 w-3.5" /></Link>
+              <Link href={`/${locale}/kurzy`} className="rounded-full accent-fill px-5 py-2 text-xs font-bold">Vydělat body <ArrowUpRight aria-hidden className="inline h-3.5 w-3.5" /></Link>
               <Link href={`/${locale}/trziste`} className="rounded-full border border-[var(--g-accent)] px-5 py-2 text-xs font-bold text-[var(--g-accent)]">Tržiště hráčů</Link>
             </div>
           </div>
         </div>
       </section>
 
+      {(hit || dealItems.length > 0) && (
+        <section aria-label="Tipy na zboží" className="shop-spotlights grid gap-3">
+          {hit && (
+            <div className="gammy-panel flex flex-col gap-2 p-3">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-[var(--g-accent)]"><Flame aria-hidden className="mr-1 inline h-4 w-4" />Hit týdne</p>
+              <Preview item={hit} locale={locale} avatar={snap?.equipped.avatar ?? null} />
+              <p className="text-sm font-bold">{hit.names[locale]}</p>
+              <button type="button" onClick={() => setPreviewId(hit.id)} className="rounded-full accent-fill px-3 py-1.5 text-xs font-bold">
+                {salePrice(hit, day)} · {x.preview}
+              </button>
+            </div>
+          )}
+          {dealItems.length > 0 && (
+            <div className="gammy-panel p-3">
+              <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-[var(--g-accent)]"><Zap aria-hidden className="mr-1 inline h-4 w-4" />Tipy dne −{Math.round(DEAL_DISCOUNT * 100)} %</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {dealItems.map((i) => (
+                  <button key={i.id} type="button" onClick={() => setPreviewId(i.id)} className="rounded-xl border border-[var(--g-line)] p-2 text-left text-xs hover:border-[var(--g-accent)]">
+                    <span className="block font-bold leading-tight">{i.names[locale]}</span>
+                    <span className="text-[var(--muted)]"><s>{i.price}</s> <b className="text-[var(--g-accent)]">{salePrice(i, day)}</b></span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Zboží */}
-      <section id="zbozi" className="scroll-mt-4 px-5 pb-10 sm:px-10">
+      <section id="zbozi">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 id="shop-product-title" className={heading} style={headingFont}>Zboží</h2>
           <input
@@ -703,42 +731,15 @@ export function GammyShop({
             onChange={(e) => { setQuery(e.target.value); setShown(15); }}
             placeholder="Hledat…"
             aria-label="Hledat zboží"
-            className="w-44 rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-1.5 text-sm outline-none focus:border-[var(--g-accent)]"
+            className="min-h-11 w-full rounded-lg border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm outline-none focus:border-[var(--g-accent)] sm:w-56"
           />
         </div>
-        {(hit || dealItems.length > 0) && (
-          <div className="mb-6 grid gap-3 md:grid-cols-[1fr_2fr]">
-            {hit && (
-              <div className="gammy-panel flex flex-col gap-2 p-3">
-                <p className="text-xs font-extrabold uppercase tracking-wide text-[var(--g-accent)]"><Flame aria-hidden className="mr-1 inline h-4 w-4" />Hit týdne</p>
-                <Preview item={hit} locale={locale} avatar={snap?.equipped.avatar ?? null} />
-                <p className="text-sm font-bold">{hit.names[locale]}</p>
-                <button type="button" onClick={() => setPreviewId(hit.id)} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-1.5 text-xs font-bold">
-                  {salePrice(hit, day)} · {x.preview}
-                </button>
-              </div>
-            )}
-            {dealItems.length > 0 && (
-              <div className="gammy-panel p-3">
-                <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-[var(--g-accent)]"><Zap aria-hidden className="mr-1 inline h-4 w-4" />Tipy dne −{Math.round(DEAL_DISCOUNT * 100)} %</p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {dealItems.map((i) => (
-                    <button key={i.id} type="button" onClick={() => setPreviewId(i.id)} className="rounded-xl border border-[var(--g-line)] p-2 text-left text-xs hover:border-[var(--g-accent)]">
-                      <span className="block font-bold leading-tight">{i.names[locale]}</span>
-                      <span className="text-[var(--muted)]"><s>{i.price}</s> <b className="text-[var(--g-accent)]">{salePrice(i, day)}</b></span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
         <div role="group" aria-labelledby="shop-product-title" className="shop-filter-bar mb-5">
           <button
             type="button"
             aria-pressed={onlyFav}
             onClick={() => { setOnlyFav((v) => !v); setShown(15); }}
-            className={`rounded-full px-4 py-1.5 text-xs font-bold ${onlyFav ? "accent-fill [--control-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)]"}`}
+            className={`rounded-full px-4 py-1.5 text-xs font-bold ${onlyFav ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)]"}`}
           >
             <Heart aria-hidden className="mr-1 inline h-3.5 w-3.5" fill="currentColor" />Oblíbené ({wishlist.length})
           </button>
@@ -753,20 +754,20 @@ export function GammyShop({
               type="button"
               aria-pressed={kind === k}
               onClick={() => { setKind(k); setShown(15); }}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold ${kind === k ? "accent-fill [--control-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
+              className={`rounded-full px-4 py-1.5 text-xs font-bold ${kind === k ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
             >
               {k === "all" ? "Vše" : t.tabs[k]}
             </button>
           ))}
         </div>
         {items.length === 0 ? (
-          <p className="gammy-panel p-6 text-sm text-[var(--muted)]">Nic jsme nenašli.</p>
+          <p role="status" className="gammy-panel p-4 text-sm text-[var(--muted)]">Nic jsme nenašli.</p>
         ) : (
           <>
             <div className="shop-product-grid">{items.slice(0, shown).map(card)}</div>
             {items.length > shown && (
               <div className="mt-6 text-center">
-                <button type="button" onClick={() => setShown((n) => n + 15)} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-6 py-2 text-sm font-bold">
+                <button type="button" onClick={() => setShown((n) => n + 15)} className="rounded-full accent-fill px-6 py-2 text-sm font-bold">
                   Zobrazit další ({items.length - shown})
                 </button>
               </div>
@@ -776,7 +777,7 @@ export function GammyShop({
       </section>
 
       {/* Další: materiály, limitky, kolo, PRO */}
-      <section id="dalsi" className="scroll-mt-4 px-5 pb-12 sm:px-10">
+      <section id="dalsi">
         <h2 id="shop-more-title" className={`${heading} mb-4`} style={headingFont}>Další nabídka</h2>
         <div role="group" aria-labelledby="shop-more-title" className="shop-filter-bar mb-5">
           {MORE_TABS.map((m) => (
@@ -785,7 +786,7 @@ export function GammyShop({
               type="button"
               aria-pressed={more === m.id}
               onClick={() => setMore(m.id)}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold ${more === m.id ? "accent-fill [--control-accent:var(--g-accent)]" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
+              className={`rounded-full px-4 py-1.5 text-xs font-bold ${more === m.id ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
             >
               {m.label}
             </button>
@@ -798,7 +799,7 @@ export function GammyShop({
         {more === "pro" && <ProCard />}
       </section>
 
-      <section id="hodnoceni" className="scroll-mt-4 px-5 pb-12 sm:px-10">
+      <section id="hodnoceni">
         <h2 className={`${heading} mb-4`} style={headingFont}>Hodnocení obchodu</h2>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="gammy-panel p-5">
@@ -818,9 +819,9 @@ export function GammyShop({
                 }}
               >
                 <p className="text-sm font-semibold">{review?.mine ? "Tvoje hodnocení (můžeš ho změnit)" : "Ohodnoť obchod"}</p>
-                <div role="radiogroup" aria-label="Počet hvězdiček" className="flex gap-1">
+                <div role="radiogroup" aria-label="Počet hvězdiček" className="flex flex-wrap gap-1">
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <button key={n} type="button" role="radio" aria-checked={myStars === n} aria-label={`${n} z 5`} onClick={() => setMyStars(n)} className="text-[var(--g-accent)] transition-transform hover:scale-110">
+                    <button key={n} type="button" role="radio" aria-checked={myStars === n} aria-label={`${n} z 5`} onClick={() => setMyStars(n)} className="grid size-11 place-items-center rounded-lg border border-transparent text-[var(--g-accent)] hover:border-[var(--g-line)]">
                       <Star aria-hidden className="h-8 w-8" fill={n <= myStars ? "currentColor" : "none"} />
                     </button>
                   ))}
@@ -834,7 +835,7 @@ export function GammyShop({
                   aria-label="Text hodnocení"
                   className="rounded-2xl border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm outline-none focus:border-[var(--g-accent)]"
                 />
-                <button type="submit" className="self-start rounded-full accent-fill [--control-accent:var(--g-accent)] px-6 py-2 text-sm font-bold">Odeslat hodnocení</button>
+                <button type="submit" className="self-start rounded-full accent-fill px-6 py-2 text-sm font-bold">Odeslat hodnocení</button>
               </form>
             ) : (
               <p className="mt-4 text-sm text-[var(--muted)]">
@@ -861,14 +862,14 @@ export function GammyShop({
       </section>
 
       {msg && (
-        <div role="status" className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full px-5 py-2 text-sm font-bold shadow-lg ${msg.ok ? "accent-fill [--control-accent:var(--g-accent)]" : "bg-[#3a1212] text-[#ffb4b4]"}`}>
+        <div role="status" className={`fixed inset-x-3 bottom-5 z-50 mx-auto w-fit rounded-xl px-4 py-2 text-center text-sm font-bold shadow-lg ${msg.ok ? "accent-fill" : "bg-[#3a1212] text-[#ffb4b4]"}`}>
           {msg.text}
         </div>
       )}
 
       {previewItem && (
         <Modal title={previewItem.names[locale]} onClose={() => setPreviewId(null)} closeLabel="×">
-          <div className="scale-110 py-4">
+          <div className="shop-item-preview py-2">
             <Preview item={previewItem} locale={locale} avatar={snap?.equipped.avatar ?? null} />
           </div>
           <p className="mt-3 text-xs text-[var(--muted)]">{t.tabs[previewItem.kind]} · {salePrice(previewItem, day)} bodů</p>
@@ -885,9 +886,9 @@ export function GammyShop({
           ) : (
             <ul className="flex flex-col gap-2 text-sm">
               {history.map((r) => (
-                <li key={r.id} className="flex justify-between gap-3 border-b border-[var(--g-line)] pb-2">
+                <li key={r.id} className="flex justify-between gap-2 border-b border-[var(--g-line)] pb-2">
                   <span>{historyLine(r)}</span>
-                  <span className={r.amount > 0 ? "font-bold text-[var(--g-accent)]" : "text-[var(--muted)]"}>{r.amount > 0 ? "+" : ""}{r.amount}</span>
+                  <span className={r.amount > 0 ? "shrink-0 font-bold text-[var(--g-accent)]" : "shrink-0 text-[var(--muted)]"}>{r.amount > 0 ? "+" : ""}{r.amount}</span>
                 </li>
               ))}
             </ul>
@@ -913,7 +914,7 @@ export function GammyShop({
               placeholder="E-mail kamaráda"
               className="rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm outline-none focus:border-[var(--g-accent)]"
             />
-            <button type="submit" disabled={busy !== null} className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-4 py-2 text-sm font-bold disabled:opacity-50">
+            <button type="submit" disabled={busy !== null} className="rounded-full accent-fill px-4 py-2 text-sm font-bold disabled:opacity-50">
               {salePrice(giftItem, day)} · {x.gift}
             </button>
           </form>

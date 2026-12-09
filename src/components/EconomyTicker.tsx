@@ -47,13 +47,13 @@ export function EconomyTicker({ locale, inGame = false }: { locale: Locale; inGa
     <div
       role="region"
       aria-label={t.label}
-      className="border-b-2 border-[var(--edge)] accent-fill"
+      className="econ-ticker-wrap border-b-2 border-[var(--edge)] accent-fill"
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-1.5 text-sm font-semibold sm:px-6">
-        <span className="shrink-0 rounded-md border-2 border-[var(--edge)] bg-[#16132b] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[var(--warning-text)]">
+        <span className="econ-ticker-label shrink-0 rounded-md border-2 border-[var(--edge)] bg-[#16132b] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[var(--warning-text)]">
           {t.label}
         </span>
-        <div className="econ-ticker min-w-0 flex-1">
+        <div className="econ-ticker min-w-0 flex-1" tabIndex={0} role="group" aria-label={t.label}>
           <div className="econ-ticker-track" style={{ animationDuration: `${duration}s` }}>
             <div className="econ-ticker-group">
               {t.items.map((item) => (

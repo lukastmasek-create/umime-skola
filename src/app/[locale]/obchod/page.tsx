@@ -68,20 +68,20 @@ export default async function ShopPage({
   }
 
   return (
-    <div className="shop-pcard mx-auto max-w-[96rem] px-4 py-6 sm:px-6 sm:py-10 lg:px-10">
+    <div className="shop-pcard mx-auto max-w-[96rem] px-3 py-4 sm:px-5 sm:py-6 lg:px-7">
       <PageBackdrop variant="arcade" />
       <GammyShop
         locale={locale as Locale}
         loggedIn={!!userId}
         players={players}
         featured={
-          <article className="gammy-panel flex h-full flex-col gap-4 p-5">
+          <article className="gammy-panel flex h-full flex-col gap-3 p-3 sm:p-4">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-3 py-1 text-xs font-bold">Poklad</span>
+              <span className="rounded-full accent-fill px-3 py-1 text-xs font-bold">Poklad</span>
               <span className="rounded-full border border-[var(--g-line)] px-3 py-1 text-xs font-bold text-[var(--muted)]">{FEATURED_PACKAGE.points} bodů</span>
             </div>
-            <div className="flex flex-1 items-center justify-center rounded-2xl bg-[var(--g-bg)] p-4">
-              <Icon name={`balicek-${FEATURED_PACKAGE.image}`} size={180} />
+            <div className="shop-feature-art">
+              <Icon name={`balicek-${FEATURED_PACKAGE.image}`} fluid />
             </div>
             <div>
               <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
@@ -92,14 +92,14 @@ export default async function ShopPage({
               </p>
             </div>
             {PAYMENTS_ENABLED ? (
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-2xl font-bold">{FEATURED_PACKAGE.price}</p>
-                <a href="#body" className="rounded-full accent-fill [--control-accent:var(--g-accent)] px-5 py-2 text-sm font-bold">
+                <a href="#body" className="rounded-full accent-fill px-5 py-2 text-sm font-bold">
                   Vybrat
                 </a>
               </div>
             ) : (
-              <a href={`/${locale}/kurzy`} className="self-start rounded-full accent-fill [--control-accent:var(--g-accent)] px-5 py-2 text-sm font-bold">
+              <a href={`/${locale}/kurzy`} className="self-start rounded-full accent-fill px-5 py-2 text-sm font-bold">
                 Získat body učením
               </a>
             )}
@@ -107,7 +107,7 @@ export default async function ShopPage({
         }
         topUp={
           PAYMENTS_ENABLED ? (
-            <div className="pcard-shelf grid gap-8 sm:grid-cols-3">
+            <div className="pcard-shelf mb-4 grid gap-6 sm:grid-cols-3">
               {POINT_PACKAGES.map((pkg, i) => (
                 <BuyPointsCard key={pkg.points} pkg={pkg} dict={dict} accent={PACKAGE_ACCENTS[i]} tilt={PACKAGE_TILTS[i]} num={String(i + 1).padStart(2, "0")} />
               ))}
@@ -127,14 +127,14 @@ export default async function ShopPage({
 
       <a
         href={`/${locale}/trziste`}
-        className="shop-market card card-hover mt-12 p-5 sm:p-6"
+        className="shop-market mt-4 p-3 sm:mt-6 sm:p-4"
       >
         <span aria-hidden="true" className="shop-market-art"><ShopModel id="shop-bag" size={48} /></span>
         <span>
           <span className="block text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>{pm.title}</span>
           <span className="block text-sm text-[var(--muted)]">{pm.intro}</span>
         </span>
-        <span className="shop-market-action btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-semibold text-white">{pm.open}</span>
+        <span className="shop-market-action accent-fill px-4 py-2 text-sm font-semibold">{pm.open}</span>
       </a>
     </div>
   );

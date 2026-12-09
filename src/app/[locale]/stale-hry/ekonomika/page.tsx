@@ -1,4 +1,5 @@
 import { GamePageScenery } from "@/components/arena/GamePageScenery";
+import "@/components/idle/persistent-games.css";
 import { notFound } from "next/navigation";
 import { EconomyGame } from "@/components/idle/EconomyGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
@@ -10,10 +11,10 @@ export default async function EconomyPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
 
   return (
-    <GamePageScenery variant="city">
-      {/* Tržní zprávy patří ke hře, ne do hlavičky celého webu. */}
-      <EconomyTicker locale={locale as Locale} inGame />
+    <GamePageScenery variant="city" className="persistent-game">
       <div className="game-shell">
+        {/* Tržní zprávy patří ke hře, ne do hlavičky celého webu. */}
+        <EconomyTicker locale={locale as Locale} inGame />
         <FullscreenFrame locale={locale as Locale}>
           <EconomyGame locale={locale as Locale} />
         </FullscreenFrame>

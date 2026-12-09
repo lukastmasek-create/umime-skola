@@ -28,12 +28,12 @@ test("Czech mobile setup updates the reset time without losing a selection", asy
   });
   await page.goto("/cs/denni-kviz");
   await expect(page.getByText("Nový kvíz bude za 0 h 2 min.")).toBeVisible();
-  const difficulty = page.getByRole("button", { name: "2 – Lehčí" });
-  await difficulty.press("Enter");
+  const difficulty = page.getByRole("radio", { name: "2 – Lehčí" });
+  await difficulty.press("Space");
   await page.clock.runFor(60_000);
   await expect(page.getByText("Nový kvíz bude za 0 h 1 min.")).toBeVisible({ timeout: 1_500 });
   await expect(difficulty).toBeFocused();
-  await expect(difficulty).toHaveAttribute("aria-pressed", "true");
+  await expect(difficulty).toBeChecked();
   expect([reads, writes]).toEqual([1, 0]);
 });
 

@@ -64,7 +64,7 @@ export function HeaderAccount({
   }
 
   if (!account) {
-    return <span className="inline-block h-9 w-16 sm:w-40" aria-hidden />;
+    return <span className="inline-block h-9 w-[50px] sm:w-40" aria-hidden />;
   }
 
   if (!account.loggedIn) {

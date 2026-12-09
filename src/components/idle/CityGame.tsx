@@ -23,6 +23,7 @@ import {
   type Placed,
 } from "@/lib/idle/city";
 import { notifyAccountChanged } from "@/lib/account-events";
+import { prefersReducedMotion } from "@/lib/motion";
 import { SpriteStore, TH, TW, drawCity, screenToGrid, type Camera, type Ghost } from "@/components/idle/city-render";
 import { createTraffic, updateTraffic } from "@/components/idle/city-traffic";
 import { EventPill, type EventInfo } from "@/components/idle/EventPill";
@@ -93,7 +94,7 @@ function ToolButton({ label, icon, active = false, onClick }: { label: string; i
       aria-pressed={active}
       title={label}
       aria-label={label}
-      className={`flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[var(--edge)] text-lg shadow-[0_3px_0_var(--shadow-ink)] ${
+      className={`flex size-11 items-center justify-center rounded-xl border-2 border-[var(--edge)] text-lg shadow-[0_3px_0_var(--shadow-ink)] ${
         active ? "accent-fill" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
       }`}
     >
@@ -381,14 +382,16 @@ export function CityGame({ locale }: { locale: Locale }) {
     let raf = 0;
     const placementVoxels = createPlacementVoxels();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const animatePlacement = () => !reducedMotion.matches && document.documentElement.dataset.motion !== "off";
+    const animatePlacement = () => !prefersReducedMotion(reducedMotion);
     let last = performance.now();
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const d = latest.current;
       if (d.city) {
-        updateTraffic(trafficRef.current, d.city.items, dt);
+        const motion = animatePlacement();
+        const time = motion ? now / 1000 : 0;
+        updateTraffic(trafficRef.current, d.city.items, motion ? dt : 0);
         const { w, h, dpr } = sizeRef.current;
         const mv = d.moving;
         drawCity(ctx, w, h, dpr, cameraRef.current, {
@@ -398,11 +401,11 @@ export function CityGame({ locale }: { locale: Locale }) {
           hover: hoverRef.current,
           selected: d.selected,
           hidden: mv ? d.city.items.findIndex(([, x, y]) => x === mv.x && y === mv.y) : null,
-          night: nightAt(now / 1000),
-          time: now / 1000,
+          night: nightAt(time),
+          time,
           traffic: trafficRef.current,
           sprites: spritesRef.current,
-          voxelMotion: placementVoxels(d.city.items, now / 1000, animatePlacement()),
+          voxelMotion: placementVoxels(d.city.items, time, motion),
         });
       }
       raf = requestAnimationFrame(frame);
@@ -651,22 +654,22 @@ export function CityGame({ locale }: { locale: Locale }) {
   // --- vykreslení rozhraní ---
 
   const header = (
-    <>
-      <Link href={`/${locale}/stale-hry`} className="mb-4 inline-block text-sm font-semibold text-[var(--faint)] hover:text-[var(--foreground)]">
+    <header className="idle-game-heading">
+      <Link href={`/${locale}/stale-hry`} className="idle-game-back">
         {t.back}
       </Link>
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         <Ico e="🏙" /> {t.title}
       </h1>
-      <p className="game-instructions mb-6 max-w-3xl">{t.subtitle}</p>
-    </>
+      <p>{t.subtitle}</p>
+    </header>
   );
 
   if (load === "loading") {
     return (
       <div>
         {header}
-        <div className="card h-96 animate-pulse bg-[var(--surface-muted)]" aria-label={t.loading} />
+        <p className="card idle-game-status text-[var(--muted)]" role="status">{t.loading}</p>
       </div>
     );
   }
@@ -674,7 +677,7 @@ export function CityGame({ locale }: { locale: Locale }) {
     return (
       <div>
         {header}
-        <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
           <p className="login-prompt-text">{t.loginRequired}</p>
           <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
             {t.login}
@@ -687,7 +690,7 @@ export function CityGame({ locale }: { locale: Locale }) {
     return (
       <div>
         {header}
-        <div className="card p-6 text-[var(--muted)]">{t.unavailable}</div>
+        <div className="card idle-game-status text-[var(--muted)]">{t.unavailable}</div>
       </div>
     );
   }
@@ -727,7 +730,7 @@ export function CityGame({ locale }: { locale: Locale }) {
         </div>
       )}
 
-      <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="mb-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2">
         {statBox(t.coins, `🪙 ${liveCoins.toLocaleString(locale)}`, fillTokens(t.income, { n: Math.round(stats.incomePerHour).toLocaleString(locale) }))}
         {statBox(t.points, `⭐ ${points.toLocaleString(locale)}`, `${t.level} ${level}`)}
         {statBox(t.population, `${stats.population.toLocaleString(locale)} / ${stats.capacity.toLocaleString(locale)}`)}
@@ -736,7 +739,7 @@ export function CityGame({ locale }: { locale: Locale }) {
         {statBox(t.buildings, String(stats.buildings), bonusPercent > 0 ? fillTokens(t.learningBonus, { n: bonusPercent }) : undefined)}
       </div>
 
-      <div ref={wrapRef} className="relative h-[62vh] min-h-[380px] overflow-hidden rounded-2xl border-2 border-[var(--edge)] bg-[#0f1d2e] shadow-[0_4px_0_var(--shadow-ink)]">
+      <div ref={wrapRef} className="idle-game-art idle-city-map relative bg-[#0f1d2e]">
         <canvas
           ref={canvasRef}
           className="block h-full w-full"
@@ -846,7 +849,7 @@ export function CityGame({ locale }: { locale: Locale }) {
             </button>
           ))}
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2">
           {items.map((def) => {
             const needsShop = !!def.shop && !owned.includes(def.id);
             const locked = def.level > level || needsShop;

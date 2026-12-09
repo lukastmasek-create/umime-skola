@@ -9,7 +9,7 @@ type Weak = { courseId: string; title: string; href: string; count: number; due:
 type State = "loading" | "hidden" | { weak: Weak[] };
 
 // Slabá místa: kurzy, ve kterých hráč nejvíc chybuje; tlačítko spustí opakování jen z jeho chybných otázek.
-export function WeakSpots({ locale }: { locale: Locale }) {
+export function WeakSpots({ locale, className = "mb-8" }: { locale: Locale; className?: string }) {
   const t = getReviewText(locale);
   const [state, setState] = useState<State>("loading");
 
@@ -32,7 +32,7 @@ export function WeakSpots({ locale }: { locale: Locale }) {
   const max = Math.max(1, ...state.weak.map((w) => w.count));
 
   return (
-    <section className="mb-8">
+    <section className={className}>
       <h2 className="text-xl font-bold" style={heading}>
         {t.weak.title}
       </h2>

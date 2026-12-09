@@ -220,22 +220,22 @@ export function FarmGame({ locale }: { locale: Locale }) {
   }
 
   const header = (
-    <>
-      <Link href={`/${locale}/stale-hry`} className="mb-3 inline-block text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]">
+    <header className="idle-game-heading">
+      <Link href={`/${locale}/stale-hry`} className="idle-game-back">
         ← {t.back}
       </Link>
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         <Ico e="🌾" /> {t.title}
       </h1>
-      <p className="game-instructions mb-6 max-w-2xl">{t.subtitle}</p>
-    </>
+      <p>{t.subtitle}</p>
+    </header>
   );
 
   if (load === "loading") {
     return (
       <div>
         {header}
-        <div className="card h-64 animate-pulse bg-[var(--surface-muted)]" aria-label={t.loading} />
+        <p className="card idle-game-status text-[var(--muted)]" role="status">{t.loading}</p>
       </div>
     );
   }
@@ -243,7 +243,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
     return (
       <div>
         {header}
-        <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
           <p className="login-prompt-text">{t.loginRequired}</p>
           <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
             {t.login}
@@ -256,7 +256,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
     return (
       <div>
         {header}
-        <div className="card p-6 text-[var(--muted)]">{t.unavailable}</div>
+        <div className="card idle-game-status text-[var(--muted)]">{t.unavailable}</div>
       </div>
     );
   }
@@ -275,7 +275,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
   const stockValue = stockEntries.reduce((s, [id, q]) => s + itemPrice(id) * q, 0);
 
   const badge = (n: number) =>
-    n > 0 ? <span className="ml-1.5 rounded-full bg-[var(--accent-500)] px-1.5 py-0.5 text-xs font-bold text-white">{n}</span> : null;
+    n > 0 ? <span className="ml-1.5 rounded-full bg-[var(--accent-500)] px-1.5 py-0.5 text-xs font-bold text-[#28182d]">{n}</span> : null;
 
   const tabs: { id: Tab; label: string; n: number }[] = [
     { id: "field", label: t.tabs.field, n: ripeCount },
@@ -288,19 +288,19 @@ export function FarmGame({ locale }: { locale: Locale }) {
     <div>
       {header}
 
-      <div className="relative mb-5 overflow-hidden rounded-2xl border-2 border-[var(--edge)] bg-[#9bd7ff]">
-        <Sprite src="/farm/hero.webp" name="wheat" className="h-auto min-h-28 w-full" />
+      <div className="idle-game-art idle-farm-banner mb-3 bg-[#9bd7ff]">
+        <Sprite src="/farm/hero.webp" name="wheat" />
       </div>
 
-      <div className="card mb-5 flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
+      <div className="card mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 p-3 sm:p-4">
         <p className="text-lg font-extrabold">
           <Ico e="🪙" /> {state.coins.toLocaleString(locale)} <span className="text-sm font-semibold text-[var(--muted)]">{t.coins}</span>
         </p>
         <p className="text-lg font-extrabold">
           <Ico e="⭐" /> {points.toLocaleString(locale)} <span className="text-sm font-semibold text-[var(--muted)]">{t.points}</span>
         </p>
-        <div className="min-w-48 flex-1">
-          <div className="mb-1 flex justify-between text-xs font-semibold text-[var(--muted)]">
+        <div className="min-w-0 flex-[1_1_12rem]">
+          <div className="mb-1 flex flex-wrap justify-between gap-x-2 text-xs font-semibold text-[var(--muted)]">
             <span>{fill(t.level, { n: level })}</span>
             <span>{info.maxed ? t.maxLevel : fill(t.toNext, { n: info.needed - info.intoLevel })}</span>
           </div>
@@ -311,7 +311,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             aria-valuemin={0}
             aria-valuemax={100}
           >
-            <div className="h-full bg-[var(--accent-green)] transition-all" style={{ width: `${info.percent}%` }} />
+            <div className="idle-game-meter h-full bg-[var(--accent-green)]" style={{ width: `${info.percent}%` }} />
           </div>
         </div>
         <EventPill event={view.data.event} locale={locale} />
@@ -358,7 +358,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             {t.seedsTitle}
           </h2>
           <p className="mb-3 text-sm text-[var(--muted)]">{t.seedHint}</p>
-          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          <div className="mb-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2">
             {CROPS.map((c) => {
               const locked = level < c.level;
               const active = seed === c.id;
@@ -369,12 +369,12 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   disabled={locked}
                   aria-pressed={active}
                   onClick={() => setSeed(c.id)}
-                  className={`flex items-center gap-2 rounded-xl border-2 p-2 text-left text-xs ${
+                  className={`idle-game-control flex min-w-0 items-center gap-2 rounded-xl border-2 p-2 text-left text-xs ${
                     active ? "border-[var(--edge)] accent-fill" : "border-[var(--edge)]/40 bg-[var(--surface)]"
                   } ${locked ? "opacity-45" : "hover:border-[var(--edge)]"}`}
                 >
                   <Sprite src={`/farm/icons/${c.id}.webp`} name={c.id} className="h-10 w-10 shrink-0" />
-                  <span>
+                  <span className="min-w-0">
                     <span className="block font-bold">{c.names[locale]}</span>
                     <span className="block">
                       <EmojiText text={locked ? `🔒 ${fill(t.levelNeeded, { n: c.level })}` : `🪙 ${c.seed} · ${c.minutes >= 60 ? fill(t.hours, { n: +(c.minutes / 60).toFixed(1) }) : fill(t.minutes, { n: c.minutes })}`} />
@@ -403,7 +403,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6">
             {state.plots.map((plot, i) => {
               const progress = plotProgress(plot, clock, learningBonus);
               const stage = stageOf(progress);
@@ -425,7 +425,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                     }}
                     className={`farm-plot group relative block aspect-square w-full overflow-hidden rounded-xl border-2 bg-[#cfe9b0] ${
                       ripe ? "border-[var(--accent-green)] shadow-[0_0_18px_rgba(120,220,150,0.7)]" : "border-[var(--edge)]/50"
-                    } transition-transform hover:scale-[1.03]`}
+                    }`}
                   >
                     {plot && (
                       <span key={`${plot.crop}-${plot.plantedAt}-${stage}`} className="farm-voxel-grow absolute inset-0 block">
@@ -456,7 +456,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       title={`${t.fertilize.replace("{n}", String(FERTILIZE_POINTS_COST))}. ${t.fertilizeHint}`}
                       aria-label={t.fertilize.replace("{n}", String(FERTILIZE_POINTS_COST))}
                       onClick={() => act({ action: "fertilize", plot: i }, undefined, () => t.toast.fertilized)}
-                      className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--edge)] bg-[var(--accent-yellow)] text-sm leading-none hover:scale-110"
+                      className="absolute right-1 top-1 flex size-9 items-center justify-center rounded-full border-2 border-[var(--edge)] bg-[var(--accent-yellow)] text-sm leading-none hover:brightness-110 pointer-coarse:size-11"
                     >
                       <Ico e="⚡" />
                     </button>
@@ -523,7 +523,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   {owned > 0 && (
                     <div>
                       <div className="h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-                        <div className="h-full bg-[var(--accent-yellow)] transition-all" style={{ width: `${Math.round(frac * 100)}%` }} />
+                        <div className="idle-game-meter h-full bg-[var(--accent-yellow)]" style={{ width: `${Math.round(frac * 100)}%` }} />
                       </div>
                       <p className="mt-1 text-xs text-[var(--muted)]">{ready > 0 ? `${ready}×` : t.nothingYet} · {full ? "" : fill(t.nextIn, { t: formatLeft((1 - frac) * interval, t) })}</p>
                     </div>
@@ -562,7 +562,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
               <span className="text-[var(--muted)]">{state.siloUpgrades} / {MAX_SILO_UPGRADES}</span>
             </div>
             <div className="h-3.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-              <div className={`h-full transition-all ${used >= capacity ? "bg-[var(--danger-fill)]" : "bg-[var(--accent-green)]"}`} style={{ width: `${Math.min(100, (used / capacity) * 100)}%` }} />
+              <div className={`idle-game-meter h-full ${used >= capacity ? "bg-[var(--danger-fill)]" : "bg-[var(--accent-green)]"}`} style={{ width: `${Math.min(100, (used / capacity) * 100)}%` }} />
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
@@ -588,7 +588,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {stockEntries.map(([id, qty]) => (
-                <div key={id} className="card flex items-center gap-3 p-3">
+                <div key={id} className="card flex flex-wrap items-center gap-3 p-3">
                   <Sprite src={`/farm/icons/${id}.webp`} name={id} className="h-14 w-14 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="font-bold leading-tight">
@@ -628,7 +628,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       return (
                         <li key={i.item} className="flex items-center gap-2">
                           <Sprite src={`/farm/icons/${i.item}.webp`} name={i.item} className="h-10 w-10 shrink-0" />
-                          <span className="flex-1 font-semibold">{itemName(i.item)}</span>
+                          <span className="min-w-0 flex-1 font-semibold">{itemName(i.item)}</span>
                           <span className={`pill px-2 py-0.5 text-xs ${have >= i.qty ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--surface-muted)]"}`}>
                             {have}/{i.qty}
                           </span>

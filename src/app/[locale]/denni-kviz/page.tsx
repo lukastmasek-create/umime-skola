@@ -1,4 +1,4 @@
-import { GamePageScenery } from "@/components/arena/GamePageScenery";
+import { PracticeShell } from "@/components/PracticeShell";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDailyQuizText } from "@/i18n/daily-quiz";
@@ -12,16 +12,8 @@ export default async function DailyQuizPage({ params }: { params: Promise<{ loca
   if (!isLocale(locale)) notFound();
   const t = getDailyQuizText(locale as Locale);
   return (
-    <GamePageScenery variant="calendar">
-      <div className="game-shell">
-        <div className="game-page game-page-panel">
-          <h1 className="mb-2 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-            📅 {t.title}
-          </h1>
-          <p className="mb-6 max-w-2xl text-[var(--muted)]">{t.subtitle}</p>
-          <DailyQuiz locale={locale as Locale} />
-        </div>
-      </div>
-    </GamePageScenery>
+    <PracticeShell activity="daily" title={t.title} subtitle={t.subtitle}>
+      <DailyQuiz locale={locale as Locale} />
+    </PracticeShell>
   );
 }

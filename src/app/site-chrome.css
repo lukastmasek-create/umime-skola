@@ -234,3 +234,9 @@ body > .site-footer::before { content: ""; display: block; position: absolute; t
   box-shadow: none;
   clip-path: none;
 }
+
+@media (width < 360px) {
+  .site-header-in { padding-inline: 8px; }
+  .site-header-in > div:last-child { gap: 3px; }
+  .site-header a.header-shop { padding-inline: 8px; }
+}

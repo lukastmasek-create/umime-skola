@@ -27,9 +27,11 @@ export function LeaderboardRankList({ entries, moves, highlightId, locale, onIns
           <span>{entry.name}</span>
           <small>{cs ? "Prohlédnout postavu" : "Inspect character"}</small>
         </button>
-        {entry.stars !== undefined && <span className="arena-row-stars" aria-label={entry.stars + "/3"}>{"★".repeat(Math.max(0, Math.min(3, entry.stars)))}</span>}
-        {moves[entry.id] !== undefined && <span className="arena-row-movement" data-up={moves[entry.id] > 0} aria-label={(moves[entry.id] > 0 ? (cs ? "Postup " : "Up ") : (cs ? "Sestup " : "Down ")) + Math.abs(moves[entry.id])}>{moves[entry.id] > 0 ? "▲" : "▼"}{Math.abs(moves[entry.id])}</span>}
-        <strong className="arena-rank-value">{entry.value}</strong>
+        <div className="arena-rank-meta">
+          {entry.stars !== undefined && <span className="arena-row-stars" aria-label={entry.stars + "/3"}>{"★".repeat(Math.max(0, Math.min(3, entry.stars)))}</span>}
+          {moves[entry.id] !== undefined && <span className="arena-row-movement" data-up={moves[entry.id] > 0} aria-label={(moves[entry.id] > 0 ? (cs ? "Postup " : "Up ") : (cs ? "Sestup " : "Down ")) + Math.abs(moves[entry.id])}>{moves[entry.id] > 0 ? "▲" : "▼"}{Math.abs(moves[entry.id])}</span>}
+          <strong className="arena-rank-value">{entry.value}</strong>
+        </div>
       </li>)}
     </ol>
   </section>;

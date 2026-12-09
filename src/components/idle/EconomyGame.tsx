@@ -318,18 +318,32 @@ export function EconomyGame({ locale }: { locale: Locale }) {
     }
   }
 
-  if (load === "loading") return <p className="text-[var(--muted)]">{t.loading}</p>;
-  if (load === "unavailable") return <p className="card p-6 text-center">{t.unavailable}</p>;
+  const heading = (
+    <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <Ico e="💰" /> {t.title}
+    </h1>
+  );
+
+  if (load === "loading" || load === "unavailable") {
+    return (
+      <div>
+        <header className="idle-game-heading">{heading}</header>
+        <p className="card idle-game-status text-[var(--muted)]" role="status">
+          {load === "loading" ? t.loading : t.unavailable}
+        </p>
+      </div>
+    );
+  }
   if (load === "login" || !view) {
     return (
-      <div className="card flex flex-col items-center gap-3 p-8 text-center">
-        <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          <Ico e="💰" /> {t.title}
-        </h1>
-        <p className="max-w-md login-prompt-text">{t.loginHint}</p>
-        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
-          {t.login}
-        </Link>
+      <div>
+        <header className="idle-game-heading">{heading}</header>
+        <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
+          <p className="login-prompt-text">{t.loginHint}</p>
+          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
+            {t.login}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -346,11 +360,11 @@ export function EconomyGame({ locale }: { locale: Locale }) {
     const startCash = Math.round(FAMILY_DEF[form.family].start * ERA_DEF[form.era].start);
     return (
       <div>
-        <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          <Ico e="💰" /> {t.title}
-        </h1>
-        <p className="game-instructions mb-5 mt-2 max-w-2xl">{t.intro}</p>
-        <section className="card flex max-w-2xl flex-col gap-4 p-5">
+        <header className="idle-game-heading">
+          {heading}
+          <p>{t.intro}</p>
+        </header>
+        <section className="card flex max-w-3xl flex-col gap-3 p-3 sm:p-4">
           <h2 className="text-lg font-bold">{t.create.title}</h2>
           <p className="text-sm text-[var(--muted)]">{t.create.hint}</p>
           <label className="flex flex-col gap-1 text-sm font-bold">
@@ -509,18 +523,13 @@ export function EconomyGame({ locale }: { locale: Locale }) {
   const tabs: Tab[] = ["overview", "work", "needs", "companies", "invest", "bank", "hustle", "board"];
 
   return (
-    <div className="bg-[var(--background)] p-3 sm:p-6">
-      <div className="relative">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-            <Ico e="💰" /> {t.title}
-          </h1>
-          <p className="text-sm text-[var(--muted)]">
-            {ch.name} · {t.countries[ch.country]}, {t.cities[ch.city]} · {t.eras[ch.era]} · {t.families[ch.family]}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
+    <div className="relative">
+      <header className="idle-game-heading">
+        {heading}
+        <p className="text-sm">
+          {ch.name} · {t.countries[ch.country]}, {t.cities[ch.city]} · {t.eras[ch.era]} · {t.families[ch.family]}
+        </p>
+        <div className="mt-1 flex flex-wrap gap-2">
           <span className="pill relative accent-fill px-3 py-1.5 text-sm font-extrabold">
             <Ico e="💵" /> {m(liveCash)}
             {bankPulse > 0 && <VoxelBurst key={bankPulse} kind="coin" className="left-3 top-1/2" />}
@@ -529,7 +538,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             <Ico e="🏆" /> {t.netWorth}: {m(worth)}
           </span>
         </div>
-      </div>
+      </header>
       <p className="mb-3 text-sm font-semibold text-[var(--muted)]">
         {fill(t.perHour, { n: `${r.net >= 0 ? "+" : ""}${m(r.net)}` })} · <Ico e="⭐" /> {data.points}
       </p>
@@ -1249,13 +1258,13 @@ export function EconomyGame({ locale }: { locale: Locale }) {
           ) : (
             <ol className="card divide-y divide-[var(--edge)]/20 overflow-hidden">
               {board.top.map((row) => (
-                <li key={row.rank} className={`flex items-center gap-3 px-4 py-2.5 ${row.me ? "bg-[var(--accent-yellow)]/25 font-bold" : ""}`}>
-                  <span className="w-8 text-right text-[var(--muted)]">{row.rank}.</span>
-                  <span className="min-w-0 flex-1 truncate">
+                <li key={row.rank} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-2 gap-y-1 px-3 py-2 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] ${row.me ? "bg-[var(--accent-yellow)]/25 font-bold" : ""}`}>
+                  <span className="min-w-6 text-right text-[var(--muted)]">{row.rank}.</span>
+                  <span>
                     {row.name} {row.me && `(${t.you})`}
                   </span>
                   <span className="text-xs text-[var(--muted)]">{row.runs + 1}×</span>
-                  <span className="font-semibold">{money(row.best, row.country && row.country in COUNTRY_DEF ? COUNTRY_DEF[row.country as CountryId].currency : "", locale)}</span>
+                  <span className="col-start-2 text-sm font-semibold sm:col-start-auto">{money(row.best, row.country && row.country in COUNTRY_DEF ? COUNTRY_DEF[row.country as CountryId].currency : "", locale)}</span>
                 </li>
               ))}
             </ol>
@@ -1264,7 +1273,6 @@ export function EconomyGame({ locale }: { locale: Locale }) {
       )}
 
       {toast && <Toast toast={toast} />}
-      </div>
     </div>
   );
 }

@@ -636,13 +636,13 @@ body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
   .site-header.chrome-px .site-menu .header-primary-group { display: none; }
 }
 .site-header.chrome-px .header-primary-nav { align-items: center; flex-direction: row; flex-wrap: nowrap; }
-.site-header.chrome-px .header-primary-nav > div { min-width: 44px; }
+.site-header.chrome-px .header-primary-nav > div { min-inline-size: min-content; }
 .site-header.chrome-px .header-primary-nav > div > button {
   min-width: 44px;
   min-height: 44px;
   padding-inline: 0.625rem;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
 /* Fit the desktop nav and account controls without hiding labels or shrinking hit areas. */

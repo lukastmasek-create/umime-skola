@@ -90,7 +90,7 @@ function RankingFilter({ href, current, children }: { href: string; current?: "p
     <Link
       href={href}
       aria-current={current}
-      className={`pill inline-flex items-center gap-2 px-4 py-2 text-sm ${current ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
+      className="leaderboard-filter"
     >
       {current && <span aria-hidden="true" className="shrink-0 font-bold">✓</span>}
       <span className="min-w-0 wrap-anywhere">{children}</span>
@@ -240,8 +240,8 @@ export default async function LeaderboardPage({
     content = (
       <div className="grid gap-4 sm:grid-cols-2">
         {idleText.games.map((game, i) => (
-          <div key={game.name} className="card flex flex-col gap-2 p-5 opacity-80">
-            <div className="flex items-center justify-between gap-2">
+          <div key={game.name} className="card flex flex-col gap-2 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-bold">{game.name}</h2>
               <span className="pill bg-[var(--surface-muted)] px-2.5 py-1">{t.idleSoon}</span>
             </div>
@@ -295,14 +295,14 @@ export default async function LeaderboardPage({
             >
               <RankBadge position={i + 1} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold">{school.name}</span>
-                <span className="block truncate text-xs text-[var(--faint)]">
+                <span className="block font-semibold">{school.name}</span>
+                <span className="block text-xs text-[var(--faint)]">
                   {school.city ? `${school.city} · ` : ""}
                   {school.players} {t.players.toLowerCase()}
                   {school.id === mySchool?.id ? ` · ${t.yourSchool}` : ""}
                 </span>
               </span>
-              <span className="text-right">
+              <span className="max-w-[35%] text-end">
                 <span className="block font-bold tabular-nums">
                   {sortByAverage ? school.average : school.total}
                 </span>
@@ -353,7 +353,7 @@ export default async function LeaderboardPage({
             </p>
           </header>
 
-          <nav className="site-page-filters" aria-label={t.title}>
+          <nav className="site-page-filters leaderboard-main-filters" aria-label={t.title}>
             <RankingFilter href={base} current={tab === "hraci" ? "page" : undefined}>{t.tabPlayers}</RankingFilter>
             <RankingFilter href={`${base}?tab=skola`} current={tab === "skola" ? "page" : undefined}>{t.tabMySchool}</RankingFilter>
             <RankingFilter href={`${base}?tab=skoly`} current={tab === "skoly" ? "page" : undefined}>{t.tabSchools}</RankingFilter>
@@ -364,8 +364,8 @@ export default async function LeaderboardPage({
           </nav>
 
           {tab === "unikovky" && (
-            <div className="site-page-filters">
-              <nav aria-label={filterNames.room[locale]} className="flex min-w-0 flex-wrap gap-[.45rem]">
+            <div className="site-page-filters leaderboard-escape-filters">
+              <nav aria-label={filterNames.room[locale]}>
                 {escapeText.list.rooms.filter((r) => r.available).map((r) => (
                   <RankingFilter
                     key={r.id}
@@ -376,8 +376,7 @@ export default async function LeaderboardPage({
                   </RankingFilter>
                 ))}
               </nav>
-              <span aria-hidden className="mx-1 hidden w-0.5 self-stretch rounded bg-[var(--border-soft)] sm:block" />
-              <nav aria-label={filterNames.scope[locale]} className="flex min-w-0 basis-full flex-wrap gap-[.45rem] sm:basis-auto">
+              <nav aria-label={filterNames.scope[locale]}>
                 <RankingFilter href={`${base}?tab=unikovky&room=${roomId}`} current={!schoolScope ? "true" : undefined}>{t.scopeAll}</RankingFilter>
                 <RankingFilter href={`${base}?tab=unikovky&room=${roomId}&rozsah=skola`} current={schoolScope ? "true" : undefined}>{t.scopeSchool}</RankingFilter>
               </nav>
@@ -395,10 +394,10 @@ export default async function LeaderboardPage({
 
           {tab === "hraci" &&
             (!userId ? (
-              <p className="mb-6 login-prompt-text">{t.loginHint}</p>
+              <p className="login-prompt-text">{t.loginHint}</p>
             ) : (
               myRank && (
-                <div className="card mb-6 flex flex-wrap items-center justify-between gap-3 p-4">
+                <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
                   <span className="text-sm font-semibold text-[var(--muted)]">{t.yourRank}</span>
                   <span className="text-lg font-bold">
                     #{myRank.rank} · {myRank.points} {t.points.toLowerCase()}
@@ -420,7 +419,7 @@ export default async function LeaderboardPage({
           />
         )}
       </div>
-      <div className="leaderboard-results">{content}</div>
+      {content && <div className="leaderboard-results">{content}</div>}
     </div>
   );
 }

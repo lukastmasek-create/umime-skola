@@ -31,27 +31,26 @@ export function PetView({
   const [state, setState] = useState<{ species: SpeciesId; status: "loading" | "ready" | "failed" }>({ species, status: "loading" });
   // Při změně druhu začíná načítání znovu.
   if (state.species !== species) setState({ species, status: "loading" });
-  if (!has3d || state.status === "failed") {
-    return <PetArt species={species} stage={stage} mood={mood} maxed={maxed} size={230} accessory={accessory} />;
-  }
   const ready = state.status === "ready";
   return (
-    <div className="relative h-[250px] w-[250px]">
-      <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}>
+    <div className="relative aspect-square w-full max-w-[250px]">
+      <div className={`idle-pet-view-layer absolute inset-0 grid place-items-center [&>svg]:size-[92%] ${ready ? "opacity-0" : "opacity-100"}`}>
         <PetArt species={species} stage={stage} mood={mood} maxed={maxed} size={230} accessory={accessory} />
       </div>
-      <div className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>
-        <Pet3D
-          species={species}
-          stage={stage}
-          mood={mood}
-          accessory={accessory}
-          action={action}
-          label={label}
-          onReady={() => setState({ species, status: "ready" })}
-          onError={() => setState({ species, status: "failed" })}
-        />
-      </div>
+      {has3d && state.status !== "failed" && (
+        <div className={`idle-pet-view-layer absolute inset-0 ${ready ? "opacity-100" : "opacity-0"}`}>
+          <Pet3D
+            species={species}
+            stage={stage}
+            mood={mood}
+            accessory={accessory}
+            action={action}
+            label={label}
+            onReady={() => setState({ species, status: "ready" })}
+            onError={() => setState({ species, status: "failed" })}
+          />
+        </div>
+      )}
     </div>
   );
 }

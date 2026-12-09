@@ -1,0 +1,168 @@
+.persistent-game {
+  --idle-ticker-ink: var(--foreground);
+}
+
+.persistent-game .game-page {
+  --idle-frame: #0c2036;
+  --idle-accent: var(--game-sky);
+  --radius-btn: 8px;
+  overflow-wrap: anywhere;
+}
+
+.persistent-game[data-game-scenery="grove"] .game-page {
+  --idle-accent: var(--game-mint);
+}
+
+:root[data-theme="light"] .persistent-game .game-page {
+  color-scheme: light;
+  --idle-frame: #f3f6ff;
+  --idle-accent: #3279b6;
+  --background: #eaf0fb;
+  --foreground: #172541;
+  --muted: #334769;
+  --faint: #4a6084;
+  --surface: #fff;
+  --surface-muted: #e8effa;
+  --border-soft: #a9bdd9;
+  --edge: #8199ba;
+  --game-ink: #bdcce6;
+  --brand-500: #384cae;
+  --brand-600: #2e409c;
+  --brand-700: #233580;
+  --danger: #a71f23;
+  --success-text: #126539;
+  --warning-text: #764e00;
+  --info-text: #174e8a;
+  --notice-text: #a42e1d;
+  --display-outline: 0 transparent;
+}
+
+:root[data-theme="light"] .persistent-game[data-game-scenery="grove"] .game-page {
+  --idle-accent: #3a8064;
+}
+
+.persistent-game .game-page.fs-frame:not(.is-fs) > .fs-inner {
+  padding: clamp(.625rem, 1.55vw, 1.25rem);
+  border-block-start-color: var(--idle-accent);
+  background: var(--idle-frame);
+}
+
+.persistent-game .game-page .card {
+  min-inline-size: 0;
+  border-width: 1px;
+  background-image: none;
+  box-shadow: inset 0 1px #ffffff18, 0 3px var(--game-ink);
+}
+
+.persistent-game .game-page .idle-game-heading {
+  display: grid;
+  justify-items: start;
+  gap: .3rem;
+  margin-block-end: 1rem;
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid var(--idle-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--idle-accent) 9%, var(--surface));
+}
+
+.idle-game-heading p {
+  max-inline-size: var(--measure);
+  color: var(--muted);
+}
+
+.idle-game-back {
+  color: var(--muted);
+  font-size: var(--type-ui);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.idle-game-status {
+  padding: clamp(.75rem, 2vw, 1.25rem);
+}
+
+.persistent-game .game-page :is([role="tab"], .idle-game-control) {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.persistent-game .game-page .pill {
+  max-inline-size: 100%;
+  white-space: normal;
+  flex-wrap: wrap;
+}
+
+.persistent-game .game-page .pill[role="status"] {
+  max-inline-size: min(36rem, calc(100% - 1.5rem));
+}
+
+.persistent-game .game-page .btn-bouncy:focus-visible {
+  outline-color: var(--focus-ring);
+}
+
+.idle-game-art {
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  corner-shape: notch;
+  box-shadow: 0 3px var(--game-ink);
+}
+
+.idle-farm-banner > * {
+  inline-size: 100%;
+  block-size: clamp(5rem, 16vw, 13rem);
+  object-fit: cover;
+}
+
+.idle-city-map {
+  block-size: clamp(19rem, 54svh, 36rem);
+}
+
+.persistent-game .econ-ticker-wrap {
+  margin-block-end: .625rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--idle-ticker-ink);
+  box-shadow: 0 3px var(--shadow-ink);
+}
+
+.persistent-game .econ-ticker-label {
+  border: 0;
+  background: var(--accent-yellow);
+  color: #28182d;
+}
+
+.persistent-game .econ-ticker:focus-visible { overflow-x: auto; }
+.persistent-game .econ-ticker:focus-visible .econ-ticker-track { animation: none; }
+.persistent-game .econ-ticker:focus-visible .econ-ticker-group[aria-hidden] { display: none; }
+
+@media (max-width: 639px) {
+  .persistent-game .econ-ticker-wrap > div { flex-wrap: wrap; gap: .15rem .5rem; }
+  .persistent-game .econ-ticker { order: 1; flex-basis: 100%; }
+  .persistent-game .econ-ticker-wrap button { margin-inline-start: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .persistent-game .idle-game-heading {
+    animation: refresh-rise var(--dur-base) var(--ease-out) both;
+  }
+  :root:not([data-motion="off"]) .persistent-game .idle-game-meter {
+    transition: width var(--dur-base) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .persistent-game .idle-pet-view-layer {
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .persistent-game .farm-ripe {
+    animation-iteration-count: 2;
+  }
+  :root:not([data-motion="off"]) .persistent-game .farm-plot {
+    transition: transform var(--dur-base) var(--ease-spring);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .persistent-game .farm-plot:hover { transform: translateY(-2px); }
+  }
+  :root:not([data-motion="off"]) .persistent-game .farm-plot:active { transform: translateY(1px); }
+}

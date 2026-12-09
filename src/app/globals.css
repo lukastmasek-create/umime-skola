@@ -4709,43 +4709,6 @@ button.town3d-chip[aria-pressed="true"] { background: #ffd24d; color: #1b1840; }
 .edx-tile { background: var(--surface-muted); border-radius: 20px; }
 .edx-pill-nav { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: var(--surface-muted); }
 
-/* Obchod ve stylu Gammy: tmavý povrch v barvách webu (indigo + modrý akcent). Přepisuje proměnné jen uvnitř .gammy,
-   takže se vloženým částem (materiály, limitky, kolo štěstí) změní barvy samy. */
-.gammy {
-  --g-bg: #16237f;
-  --g-panel: #18266f;
-  --g-panel-2: #223087;
-  --foreground: #fff7e8;
-  --g-line: #4a63d6;
-  --g-accent: #ffc933;
-  --g-accent-ink: #14132a;
-  --success-text: #92f0bf;
-  --warning-text: #ffe091;
-  --info-text: #a5dcff;
-  --notice-text: #ffb5a8;
-  --background: var(--g-bg);
-  --surface: var(--g-panel);
-  --surface-muted: var(--g-panel-2);
-  --brand-50: #272a63;
-  --brand-100: #353b86;
-  --brand-500: #5a6cff;
-  --brand-600: #8d99ff;
-  --brand-700: #b8c1ff;
-  --edge: #6a63ad;
-  --shadow-ink: #05040f;
-  --border-soft: var(--g-line);
-  --muted: #cfc8e4;
-  --faint: #e0def4;
-  background: radial-gradient(1200px 600px at 20% -10%, #3248f0 0%, transparent 60%), var(--g-bg);
-  color: #f6f1e4;
-  border: 1px solid var(--g-line);
-  border-radius: 28px;
-}
-.gammy-panel {
-  background: linear-gradient(180deg, var(--g-panel-2), var(--g-panel));
-  border: 1px solid var(--g-line);
-  border-radius: 20px;
-}
 .gammy-marquee {
   overflow: hidden;
   background: var(--g-accent);
@@ -5396,44 +5359,6 @@ a.gcard:hover .gcard-chip { transform: rotate(-45deg) scale(1.08); background: v
 }
 :root[data-motion="off"] :is(.pcard-shop-img, .pcard-buy, .pcard-sticker) { transition: none; }
 :root[data-motion="off"] .pcard:hover .pcard-sticker { transform: none; }
-
-/* ===== Celý obchod: panely, karty a nadpisy ve stylu ručně lepených karet ===== */
-.shop-pcard .gammy-panel,
-.shop-pcard .card {
-  position: relative; border-radius: 22px; border: 2px solid rgba(244, 239, 227, 0.88);
-  box-shadow: 7px 9px 0 rgba(8, 8, 24, 0.55); rotate: var(--tilt, 0deg);
-  transition: rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-}
-.shop-pcard .gammy-panel:nth-child(odd), .shop-pcard .card:nth-child(odd) { --tilt: -0.8deg; }
-.shop-pcard .gammy-panel:nth-child(even), .shop-pcard .card:nth-child(even) { --tilt: 0.8deg; }
-/* lepicí páska nahoře na každém panelu */
-.shop-pcard .gammy-panel::before,
-.shop-pcard .card::before {
-  content: ""; position: absolute; left: 50%; top: -11px; width: 84px; height: 22px; margin-left: -42px; z-index: 4;
-  background: var(--ac, #ffc933); opacity: 0.82; rotate: calc(var(--tilt, 0deg) * -2 + 3deg); pointer-events: none;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 4% 50%);
-  filter: drop-shadow(2px 3px 0 rgba(8, 8, 24, 0.35));
-}
-.shop-pcard .gammy-panel:nth-child(3n)::before, .shop-pcard .card:nth-child(3n)::before { --ac: #8fd0ff; }
-.shop-pcard .gammy-panel:nth-child(3n+1)::before, .shop-pcard .card:nth-child(3n+1)::before { --ac: #ff8a6b; }
-.shop-pcard .gammy-panel:hover, .shop-pcard .card-hover:hover {
-  rotate: 0deg; translate: 0 -6px; box-shadow: 11px 14px 0 rgba(8, 8, 24, 0.55);
-}
-/* produktové karty v mřížce: menší páska, výraznější náklon */
-.shop-pcard article.gammy-panel { border-color: rgba(244, 239, 227, 0.6); }
-.shop-pcard article.gammy-panel::before { width: 56px; height: 16px; margin-left: -28px; top: -9px; }
-.shop-pcard article.gammy-panel:nth-child(odd) { --tilt: -1.6deg; }
-.shop-pcard article.gammy-panel:nth-child(even) { --tilt: 1.4deg; }
-.shop-pcard article.gammy-panel:hover { rotate: -2deg; }
-/* nadpisy sekcí jako nalepené štítky */
-.shop-pcard h2 {
-  display: inline-block; padding: 4px 16px 6px; border-radius: 12px; color: #14132a; background: #ffc933;
-  border: 2px solid #14132a; box-shadow: 4px 5px 0 rgba(8, 8, 24, 0.5); rotate: -1.2deg; line-height: 1.2;
-}
-.shop-pcard h2:nth-of-type(even) { background: #8fd0ff; rotate: 1deg; }
-@media (prefers-reduced-motion: reduce) {
-  .shop-pcard .gammy-panel, .shop-pcard .card { transition: none; }
-}
 
 /* ===== Karty pro žáky: vjezd, rostoucí sloupečky, světlo za kurzorem ===== */
 .gcard-live {
@@ -7108,8 +7033,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .def-scene,
 .edx-tile,
 .faq-item,
-.gammy,
-.gammy-panel,
 .gcard,
 .gcard-live,
 .gcard-live .gcard-cover,
@@ -7143,7 +7066,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .rp-paper,
 .rp-stat,
 .sets-tile,
-.shop-pcard .gammy-panel,
 .sk-ai > div,
 .subject-card,
 .tech-card,

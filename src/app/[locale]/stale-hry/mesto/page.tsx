@@ -1,4 +1,5 @@
 import { GamePageScenery } from "@/components/arena/GamePageScenery";
+import "@/components/idle/persistent-games.css";
 import { notFound } from "next/navigation";
 import { CityGame } from "@/components/idle/CityGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
@@ -9,7 +10,7 @@ export default async function CityPage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
 
   return (
-    <GamePageScenery variant="city">
+    <GamePageScenery variant="city" className="persistent-game">
       <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <CityGame locale={locale as Locale} />

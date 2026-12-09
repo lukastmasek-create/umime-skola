@@ -1,4 +1,5 @@
 import { GamePageScenery } from "@/components/arena/GamePageScenery";
+import "@/components/idle/persistent-games.css";
 import { notFound } from "next/navigation";
 import { PetGame } from "@/components/idle/PetGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
@@ -9,7 +10,7 @@ export default async function PetsPage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
 
   return (
-    <GamePageScenery variant="grove">
+    <GamePageScenery variant="grove" className="persistent-game">
       <div className="game-shell">
         <FullscreenFrame locale={locale as Locale}>
           <PetGame locale={locale as Locale} />

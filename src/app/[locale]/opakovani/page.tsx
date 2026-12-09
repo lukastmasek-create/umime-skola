@@ -3,7 +3,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getReviewText } from "@/i18n/review";
 import { ReviewRunner } from "@/components/ReviewRunner";
 import { WeakSpots } from "@/components/WeakSpots";
-import { SpaceShell } from "@/components/SpaceShell";
+import { PracticeShell } from "@/components/PracticeShell";
 import { staticPageMetadata } from "@/lib/seo";
 
 export const generateMetadata = staticPageMetadata("/opakovani");
@@ -15,9 +15,9 @@ export default async function ReviewPage({ params, searchParams }: { params: Pro
   const t = getReviewText(locale as Locale);
 
   return (
-    <SpaceShell title={t.reviewTitle} subtitle={t.reviewSubtitle}>
-      {!kurz && <WeakSpots locale={locale as Locale} />}
+    <PracticeShell activity="review" title={t.reviewTitle} subtitle={t.reviewSubtitle}>
+      {!kurz && <WeakSpots locale={locale as Locale} className="practice-weak-spots" />}
       <ReviewRunner locale={locale as Locale} courseId={kurz} />
-    </SpaceShell>
+    </PracticeShell>
   );
 }

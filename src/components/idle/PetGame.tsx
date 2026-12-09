@@ -70,7 +70,7 @@ function Bar({ value, color, label }: { value: number; color: string; label: str
         aria-valuemax={100}
         aria-label={label}
       >
-        <div className="h-full" style={{ width: `${value}%`, background: color, transition: "width 0.4s ease" }} />
+        <div className="idle-game-meter h-full" style={{ width: `${value}%`, background: color }} />
       </div>
     </div>
   );
@@ -160,22 +160,22 @@ export function PetGame({ locale }: { locale: Locale }) {
   }
 
   const header = (
-    <>
-      <Link href={`/${locale}/stale-hry`} className="mb-4 inline-block text-sm font-semibold text-[var(--faint)] hover:text-[var(--foreground)]">
+    <header className="idle-game-heading">
+      <Link href={`/${locale}/stale-hry`} className="idle-game-back">
         {t.back}
       </Link>
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+      <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         <Ico e="🐾" /> {t.title}
       </h1>
-      <p className="game-instructions mb-6 max-w-2xl">{t.subtitle}</p>
-    </>
+      <p>{t.subtitle}</p>
+    </header>
   );
 
   if (load === "loading") {
     return (
       <div>
         {header}
-        <div className="card h-64 animate-pulse bg-[var(--surface-muted)]" aria-label={t.loading} />
+        <p className="card idle-game-status text-[var(--muted)]" role="status">{t.loading}</p>
       </div>
     );
   }
@@ -184,7 +184,7 @@ export function PetGame({ locale }: { locale: Locale }) {
     return (
       <div>
         {header}
-        <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
           <p className="login-prompt-text">{t.loginRequired}</p>
           <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
             {t.login}
@@ -198,7 +198,7 @@ export function PetGame({ locale }: { locale: Locale }) {
     return (
       <div>
         {header}
-        <div className="card p-6 text-[var(--muted)]">{t.unavailable}</div>
+        <div className="card idle-game-status text-[var(--muted)]">{t.unavailable}</div>
       </div>
     );
   }
@@ -218,7 +218,7 @@ export function PetGame({ locale }: { locale: Locale }) {
         {title}
       </h2>
       {hint && <p className="mb-4 mt-1 text-sm text-[var(--muted)]">{hint}</p>}
-      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2">
         {SPECIES.map((s) => {
           const owned = !!state.pets[s.id];
           const affordable = data.points >= s.pointsCost;
@@ -227,7 +227,7 @@ export function PetGame({ locale }: { locale: Locale }) {
           return (
             <div
               key={s.id}
-              className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-3 text-center ${
+              className={`flex min-w-0 flex-col items-center gap-1 rounded-xl border p-3 text-center ${
                 isActive ? "border-[var(--accent-500)] bg-[var(--surface-muted)]" : "border-[var(--border-soft)]"
               }`}
             >
@@ -240,7 +240,7 @@ export function PetGame({ locale }: { locale: Locale }) {
                 type="button"
                 disabled={disabled}
                 onClick={() => act({ action: "adopt", species: s.id })}
-                className="btn-bouncy mt-1 w-full bg-[var(--brand-fill)] px-2 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-bouncy idle-game-control mt-auto w-full bg-[var(--brand-fill)] px-2 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isActive ? "●" : !owned && !affordable ? fillN(t.needPoints, s.pointsCost - data.points) : owned ? t.switchPet : t.adopt}
               </button>
@@ -275,8 +275,8 @@ export function PetGame({ locale }: { locale: Locale }) {
   return (
     <div>
       {header}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <section className="card flex flex-col items-center gap-3 p-5 text-center">
+      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <section className="card flex flex-col items-center gap-3 p-3 text-center sm:p-4">
           <PetView
             species={state.active}
             stage={stageFromLevel(level.level)}
@@ -291,7 +291,7 @@ export function PetGame({ locale }: { locale: Locale }) {
           </p>
           <p className="pill bg-[var(--surface-muted)] px-3 py-1 text-sm">{t.mood[mood]}</p>
           <form
-            className="mt-1 flex w-full max-w-xs gap-2"
+            className="mt-1 flex w-full max-w-xs flex-wrap gap-2"
             onSubmit={(e) => {
               e.preventDefault();
               if (nameDraft.trim()) void act({ action: "rename", name: nameDraft });
@@ -303,7 +303,7 @@ export function PetGame({ locale }: { locale: Locale }) {
               maxLength={16}
               placeholder={t.namePlaceholder}
               aria-label={t.rename}
-              className="min-w-0 flex-1 rounded-lg border-2 border-[var(--border-soft)] px-3 py-1.5 text-sm outline-none focus:border-[var(--brand-500)]"
+              className="min-w-0 flex-[1_1_8rem] rounded-lg border-2 border-[var(--border-soft)] px-3 py-1.5 text-sm outline-none focus:border-[var(--brand-500)]"
             />
             <button
               type="submit"
@@ -315,7 +315,7 @@ export function PetGame({ locale }: { locale: Locale }) {
           </form>
         </section>
 
-        <section className="card flex flex-col gap-4 p-5">
+        <section className="card flex flex-col gap-3 p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="pill accent-fill px-3 py-1.5 text-sm">
               <Ico e="🪙" /> {coins.toLocaleString(locale)} {t.coins}
@@ -326,7 +326,7 @@ export function PetGame({ locale }: { locale: Locale }) {
           </div>
 
           <div>
-            <div className="flex items-baseline justify-between text-sm font-bold">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-bold">
               <span>
                 {t.level} {level.level}
               </span>
@@ -341,7 +341,7 @@ export function PetGame({ locale }: { locale: Locale }) {
               aria-valuemin={0}
               aria-valuemax={100}
             >
-              <div className="h-full bg-[var(--brand-fill)]" style={{ width: `${level.percent}%`, transition: "width 0.4s ease" }} />
+              <div className="idle-game-meter h-full bg-[var(--brand-fill)]" style={{ width: `${level.percent}%` }} />
             </div>
           </div>
 
@@ -391,7 +391,7 @@ export function PetGame({ locale }: { locale: Locale }) {
         </section>
       </div>
 
-      <section className="card mt-5 p-5">
+      <section className="card mt-3 p-3 sm:p-4">
         <h2 className="mb-1 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           <Ico e="🌾" /> {t.farmFeedTitle}
         </h2>
@@ -409,11 +409,11 @@ export function PetGame({ locale }: { locale: Locale }) {
                       type="button"
                       disabled={busy || !state.active}
                       onClick={() => act({ action: "feedFarm", item: id })}
-                      className="btn-bouncy flex w-full items-center gap-3 bg-[var(--surface)] px-3 py-2 text-left text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+                      className="btn-bouncy flex w-full flex-wrap items-center gap-2 bg-[var(--surface)] px-3 py-2 text-left text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img loading="lazy" decoding="async" src={`/farm/icons/${id}.webp`} alt="" aria-hidden className="h-8 w-8 shrink-0 object-contain" onError={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = "hidden")} />
-                      <span className="min-w-0 flex-1 truncate">{name}</span>
+                      <span className="min-w-0 flex-1">{name}</span>
                       <span className="font-mono text-xs text-[var(--muted)]">×{qty}</span>
                       <span className="pill accent-fill [--control-accent:var(--accent-green)] px-2 py-0.5">{fillN(t.farmFeedGain, farmFeedGrowth(itemPrice(id)))}</span>
                     </button>
@@ -425,7 +425,7 @@ export function PetGame({ locale }: { locale: Locale }) {
         })()}
       </section>
 
-      <section className="card mt-5 p-5">
+      <section className="card mt-3 p-3 sm:p-4">
         <h2 className="mb-3 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.upgradesTitle}
         </h2>
@@ -457,7 +457,7 @@ export function PetGame({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="card mt-5 p-5">
+      <section className="card mt-3 p-3 sm:p-4">
         <h2 className="mb-3 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.accessoriesTitle}
         </h2>

@@ -91,7 +91,7 @@ function QuizReset({ locale, resetAt }: { locale: Locale; resetAt: number }) {
   if (minutesLeft === 0) {
     // Keep the previous result visible until the learner chooses to load the new day.
     return (
-      <a href={`/${locale}/denni-kviz`} className="btn-secondary inline-flex min-h-11 max-w-full items-center px-5 py-2 text-sm font-bold">
+      <a href={`/${locale}/denni-kviz`} className="course-action">
         {dailyQuizNewDayLabel[locale]}
       </a>
     );
@@ -217,12 +217,13 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
 
   function loadError() {
     return (
-      <div className="card flex flex-col items-start gap-3 p-6">
+      <div className="practice-card flex flex-col items-start gap-3">
         <p role="alert" className="text-[var(--muted)]">{t.error}</p>
         {/* Reload the saved quiz state instead of repeating an answer submission. */}
         <a
           href={`/${locale}/denni-kviz`}
-          className="btn-primary inline-flex min-h-11 max-w-full items-center px-5 py-2 text-sm font-bold"
+          className="course-action"
+          data-primary
         >
           {dailyQuizRetryLabel[locale]}
         </a>
@@ -230,10 +231,9 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
     );
   }
 
-  if (data === "loading") return <div className="card h-48 grid place-items-center"><CompanionLoading locale={locale}/></div>;
+  if (data === "loading") return <div className="practice-card practice-loading"><CompanionLoading locale={locale}/></div>;
   if (data === "error") return loadError();
 
-  const heading = { fontFamily: "var(--font-heading)" } as const;
   const subjectName = (value: string | null) => (value ? labels[value as keyof typeof labels] : t.allTopics);
 
   async function start() {
@@ -267,29 +267,27 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   const stars = (n: number) => "★".repeat(n) + "☆".repeat(5 - n);
 
   const board = (rows: Row[], rank: number | null) => (
-    <div className="card p-5">
-      <h2 className="mb-3 text-lg font-bold" style={heading}>
+    <div className="practice-card">
+      <h2 className="practice-panel-title type-h4">
         🏆 {t.top}
       </h2>
       {rows.length === 0 ? (
         <p className="text-sm text-[var(--muted)]">{t.empty}</p>
       ) : (
-        <ol className="flex flex-col gap-1.5">
+        <ol className="practice-board">
           {rows.map((r, i) => (
-            <li key={`${r.name}-${i}`} className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold ${r.you ? "accent-fill" : "bg-[var(--surface-muted)]"}`}>
-              <span className="w-6 text-center font-extrabold">{i + 1}</span>
-              <span className="min-w-0 flex-1 truncate">
+            <li key={`${r.name}-${i}`} className="practice-score-row type-ui" data-you={r.you || undefined}>
+              <span className="font-bold">{i + 1}</span>
+              <span className="font-bold">
                 {r.name}
                 {r.you ? ` (${t.you})` : ""}
               </span>
-              <span className="hidden text-xs tracking-tighter opacity-70 sm:inline" title={t.difficulty}>
-                {stars(r.difficulty)}
-              </span>
-              <span className="tabular-nums">{r.score}/10</span>
-              <span className="w-16 text-right font-extrabold tabular-nums">
-                {r.points} <span className="text-xs font-semibold opacity-70">{t.pointsShort}</span>
-              </span>
-              <span className="w-14 text-right tabular-nums text-xs opacity-70">{formatTime(r.seconds)}</span>
+              <div className="practice-score-details">
+                <span title={t.difficulty}>{stars(r.difficulty)}</span>
+                <span>{r.score}/10</span>
+                <span>{r.points} {t.pointsShort}</span>
+                <span>{formatTime(r.seconds)}</span>
+              </div>
             </li>
           ))}
         </ol>
@@ -299,8 +297,8 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   );
 
   const localPanel = (
-    <div className="card p-5">
-      <h2 className="mb-3 text-lg font-bold" style={heading}>
+    <div className="practice-card">
+      <h2 className="practice-panel-title type-h4">
         📊 {t.localTitle}
       </h2>
       {local.length === 0 ? (
@@ -321,23 +319,25 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   );
 
   const finishedView = (r: Result, showGain: boolean) => (
-    <div className="game-result">
-      <header className="game-result-hero flex flex-col items-start gap-3">
-        <h2 ref={stepHeading} tabIndex={-1} className="scroll-mt-24 rounded-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))]" style={heading}>
+    <div className="practice-stack">
+      <header className="practice-card flex flex-col items-start gap-2">
+        <h2 ref={stepHeading} tabIndex={-1} className="type-h2 scroll-mt-24 rounded-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))]">
           {t.score.replace("{n}", String(r.score))}
         </h2>
         {r.flawless && <p className="text-sm font-bold text-[var(--game-gold)]">🌟 {t.flawless}</p>}
         <QuizReset locale={locale} resetAt={data.resetAt} />
       </header>
-      <ul className="game-result-stats">
+      <ul className="practice-stats">
         <li>{t.time} <strong className="text-xl tabular-nums text-[var(--foreground)]">{formatTime(r.seconds)}</strong></li>
         <li>{t.bestStreak.replace("{n}", String(r.bestStreak))}</li>
         <li>{t.points.replace("{n}", String(r.points))}</li>
         {showGain && r.xp > 0 && <li>{t.gained.replace("{n}", String(r.xp))}</li>}
       </ul>
       <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
-      {board(r.top, r.rank)}
-      {localPanel}
+      <div className="practice-grid">
+        {board(r.top, r.rank)}
+        {localPanel}
+      </div>
     </div>
   );
 
@@ -348,8 +348,8 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
 
   if (!data.loggedIn) {
     return (
-      <div className="flex flex-col gap-4">
-        <div className="card flex flex-col items-start gap-3 p-6">
+      <div className="practice-grid">
+        <div className="practice-card flex flex-col items-start gap-3">
           <p className="login-prompt-text">{t.guest}</p>
           <Link href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/denni-kviz` })} className="login-prompt-action">
             {t.login}
@@ -362,13 +362,13 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
 
   if (!data.started) {
     return (
-      <div className="flex flex-col gap-4">
-        <div className="card flex flex-col gap-5 p-6">
-          <h2 className="text-xl font-bold" style={heading}>
+      <div className="practice-grid">
+        <div className="practice-card practice-stack">
+          <h2 className="type-h3">
             {t.setupTitle}
           </h2>
 
-          <fieldset>
+          <fieldset className="min-w-0">
             <legend className="mb-2 text-sm font-bold">{t.topic}</legend>
             <div className="flex flex-wrap gap-2">
               {[{ value: null as string | null, slug: "daily" }, ...SUBJECTS].map((s) => {
@@ -379,22 +379,23 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSubject(s.value)}
-                    className={`pill px-3 py-1.5 text-sm font-semibold transition ${active ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] hover:-translate-y-0.5"}`}
+                    className="practice-choice"
                   >
-                    <Icon name={s.slug} size={22} className="mr-1.5 align-middle" />{subjectName(s.value)}
+                    <Icon name={s.slug} size={22} />
+                    <span className="min-w-0">{subjectName(s.value)}</span>
                   </button>
                 );
               })}
             </div>
           </fieldset>
 
-          <fieldset>
+          <fieldset className="min-w-0">
             <legend className="mb-2 text-sm font-bold">{t.difficulty}: {t.levels[difficulty - 1]}</legend>
             <div className="flex flex-wrap gap-2">
               {[1, 2, 3, 4, 5].map((n) => (
                 <label
                   key={n}
-                  className={`pill flex min-h-11 cursor-pointer items-center gap-2 px-3 py-1.5 text-sm font-bold ${difficulty === n ? "accent-fill" : "bg-[var(--surface-muted)]"}`}
+                  className="practice-choice"
                 >
                   <input
                     type="radio"
@@ -411,23 +412,25 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
             </div>
           </fieldset>
 
-          <label className="game-instructions flex cursor-pointer items-center gap-3 text-sm font-semibold">
+          <label className="practice-flag">
             <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} className="h-5 w-5 shrink-0" />
             <span>
               ⏱ {t.timedLabel} <span className="font-normal text-[var(--muted)]">({t.timedHint.replace("{s}", String(data.timedSeconds))})</span>
             </span>
           </label>
 
-          <p role="status" className={setupError ? "text-sm font-bold text-[#ff5d73]" : "sr-only"}>{setupError}</p>
+          <p role="status" className={setupError ? "text-sm font-bold text-[var(--danger)]" : "sr-only"}>{setupError}</p>
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" className="btn-bouncy btn-primary btn-lg" onClick={start} aria-disabled={starting}>
+            <button type="button" className="course-action" data-primary onClick={start} aria-disabled={starting}>
               {starting ? t.starting : t.start}
             </button>
             <QuizReset locale={locale} resetAt={data.resetAt} />
           </div>
         </div>
-        {board(data.top, data.rank)}
-        {localPanel}
+        <div className="practice-stack">
+          {board(data.top, data.rank)}
+          {localPanel}
+        </div>
       </div>
     );
   }
@@ -457,9 +460,9 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   const limitMs = data.timedSeconds * 1000;
   const shown = { id: q.id, prompt: q.prompt, options: q.options, correct: fb ? fb.correctIndex : -1, explanation: "" };
   return (
-    <div className="flex flex-col gap-4">
+    <div className="practice-stack">
       <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
-      <div className="refresh-game-hud flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
+      <div className="practice-card refresh-game-hud flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
         <span>{t.question.replace("{a}", String(index + 1)).replace("{b}", String(total))}</span>
         <span className="flex flex-wrap items-center gap-2">
           <span className="pill bg-[var(--surface-muted)] px-2.5 py-1 tabular-nums">✅ {t.scoreNow.replace("{n}", String(score))}</span>
@@ -470,21 +473,20 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
           <span className="tabular-nums text-[var(--muted)]">⏱ {formatTime(elapsed)}</span>
         </span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]" aria-hidden>
-        <div className="h-full rounded-full bg-[var(--brand-fill)] transition-[width]" style={{ width: `${((index + (fb ? 1 : 0)) / total) * 100}%` }} />
+      <div className="practice-progress" aria-hidden>
+        <span style={{ transform: `scaleX(${(index + (fb ? 1 : 0)) / total})` }} />
       </div>
       {timedRun && (
-        <div className="flex items-center gap-2" aria-label={t.timedLabel}>
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]" aria-hidden>
-            <div
-              className="h-full rounded-full transition-[width] duration-200"
-              style={{ width: `${fb ? 0 : Math.min(100, ((msLeft ?? limitMs) / limitMs) * 100)}%`, background: (msLeft ?? limitMs) < 5000 ? "#ff5d73" : "var(--accent-500)" }}
+        <div className="practice-timer" aria-label={t.timedLabel}>
+          <div className="practice-progress" aria-hidden>
+            <span
+              style={{ transform: `scaleX(${fb ? 0 : Math.min(1, (msLeft ?? limitMs) / limitMs)})`, background: (msLeft ?? limitMs) < 5000 ? "var(--game-coral)" : "var(--practice-sky)" }}
             />
           </div>
-          <span className="w-8 text-right text-sm font-bold tabular-nums">{fb ? "" : Math.ceil((msLeft ?? limitMs) / 1000)}</span>
+          <span className="text-right text-sm font-bold tabular-nums">{fb ? "" : Math.ceil((msLeft ?? limitMs) / 1000)}</span>
         </div>
       )}
-      <div className="card refresh-game-question p-4">
+      <div className="practice-card refresh-game-question">
         <QuestionCard q={shown} picked={fb && fb.choice >= 0 ? fb.choice : fb ? 99 : null} onPick={answer} disabled={busy} promptRef={stepHeading} feedback={false} />
         {fb && (
           <div className="mt-3 flex flex-col gap-2">
@@ -496,7 +498,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
               showWhyOnCorrect
               note={fb.gainedPoints > 0 || fb.gainedXp > 0 ? `${t.points.replace("{n}", String(fb.gainedPoints))} · ${t.gained.replace("{n}", String(fb.gainedXp))}` : undefined}
             />
-            <button type="button" onClick={pending ? showResult : next} className="btn-bouncy btn-primary self-start px-5 py-2 text-sm font-bold">
+            <button type="button" onClick={pending ? showResult : next} className="course-action self-start" data-primary>
               {pending ? t.finish : t.next}
             </button>
           </div>
