@@ -250,6 +250,14 @@
   scrollbar-color: #64cbd8 #0b172c;
 }
 .ps-comparison .ps-comparison-scroll:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px #ffdb70; }
+@media (forced-colors: active) {
+  /* System colors remove the inset shadow; keep the outline inside the clipped frame. */
+  .ps-comparison > summary:focus-visible,
+  .ps-comparison .ps-comparison-scroll:focus-visible {
+    outline: 3px solid CanvasText;
+    outline-offset: -6px;
+  }
+}
 .ps-comparison table {
   width: 100%;
   min-width: 680px;
