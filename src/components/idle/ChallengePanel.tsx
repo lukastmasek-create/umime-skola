@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { fillTokens, getChallengeText } from "@/i18n/challenge";
@@ -71,6 +71,8 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
   const t = getChallengeText(locale);
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [tab, setTab] = useState<Tab>("quiz");
+  const [focusedTab, setFocusedTab] = useState<Tab | null>(null);
+  const tabsId = useId();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -295,14 +297,37 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
       </h2>
       <p className="mb-3 text-sm text-[var(--muted)]">{t.subtitle}</p>
 
-      <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
-        {tabs.map((x) => (
+      <div
+        className="mb-4 flex flex-wrap gap-1.5"
+        role="tablist"
+        aria-label={t.title}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocusedTab(null);
+        }}
+      >
+        {tabs.map((x, index) => (
           <button
             key={x.id}
             type="button"
+            id={`${tabsId}-tab-${x.id}`}
             role="tab"
             aria-selected={tab === x.id}
+            aria-controls={`${tabsId}-panel-${x.id}`}
+            tabIndex={(focusedTab ?? tab) === x.id ? 0 : -1}
+            onFocus={() => setFocusedTab(x.id)}
             onClick={() => setTab(x.id)}
+            onKeyDown={(event) => {
+              const last = tabs.length - 1;
+              const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
+                : event.key === "ArrowLeft" ? (index + last) % tabs.length
+                : event.key === "Home" ? 0
+                : event.key === "End" ? last
+                : null;
+              if (next === null) return;
+              event.preventDefault();
+              // Competition fetches standings only when explicitly selected.
+              event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+            }}
             className={`rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${tab === x.id ? "border-[var(--edge)] accent-fill" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"}`}
           >
             {x.label}
@@ -321,8 +346,14 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
         </p>
       )}
 
-      {tab === "quiz" && (
-        <div>
+      <div
+        id={`${tabsId}-panel-quiz`}
+        role="tabpanel"
+        aria-labelledby={`${tabsId}-tab-quiz`}
+        hidden={tab !== "quiz"}
+        tabIndex={0}
+      >
+        {tab === "quiz" && <>
           <div className="mb-3 flex flex-wrap gap-2">
             {stat(`🔥 ${fillTokens(t.streak, { n: g.meta.streak })} (${fillTokens(t.best, { n: g.meta.best })})`)}
             {stat(`✖️ ${fillTokens(t.multiplier, { n: comboMultiplier(g.meta.streak).toFixed(1) })}`)}
@@ -348,11 +379,17 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
               <p className="mt-3 text-xs text-[var(--faint)]">{t.adaptive}</p>
             </div>
           )}
-        </div>
-      )}
+        </>}
+      </div>
 
-      {tab === "boss" && (
-        <div>
+      <div
+        id={`${tabsId}-panel-boss`}
+        role="tabpanel"
+        aria-labelledby={`${tabsId}-tab-boss`}
+        hidden={tab !== "boss"}
+        tabIndex={0}
+      >
+        {tab === "boss" && <>
           <h3 className="mb-2 font-bold">{t.bossTitle}</h3>
           <ol className="mb-4 grid gap-2">
             {chapters.map((c, i) => {
@@ -386,11 +423,18 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           </ol>
           {g.meta.chapter >= CHAPTERS && <p className="mb-3 font-bold">{t.allDone}</p>}
           {result && result.game === game && result.boss ? resultCard(result) : mine?.boss ? questionCard(mine) : null}
-        </div>
-      )}
+        </>}
+      </div>
 
-      {tab === "compete" && (
-        <div className="grid gap-5">
+      <div
+        id={`${tabsId}-panel-compete`}
+        role="tabpanel"
+        aria-labelledby={`${tabsId}-tab-compete`}
+        hidden={tab !== "compete"}
+        className={tab === "compete" ? "grid gap-5" : undefined}
+        tabIndex={0}
+      >
+        {tab === "compete" && <>
           <div>
             <h3 className="mb-2 font-bold"><Ico e="🏆" /> {t.boardTitle}</h3>
             {!board ? (
@@ -451,7 +495,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                   >
                     {data.lastWeek.claimed ? t.claimed : `${t.claim} (${fillTokens(t.tierReward, { points: data.lastWeek.reward.points, xp: data.lastWeek.reward.xp })})`}
                   </button>
-                ) : null}
+              ) : null}
               </div>
             )}
           </div>
@@ -570,8 +614,8 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
               )}
             </div>
           )}
-        </div>
-      )}
+        </>}
+      </div>
     </section>
   );
 }
