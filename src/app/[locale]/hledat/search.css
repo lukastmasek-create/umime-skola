@@ -86,7 +86,18 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   clip-path: polygon(3px 0, 7px 0, 7px 3px, 10px 3px, 10px 7px, 7px 7px, 7px 10px, 3px 10px, 3px 7px, 0 7px, 0 3px, 3px 3px);
   content: "";
 }
-.site-search-section h2[tabindex] { scroll-margin-block-start: 6rem; }
+.site-search-section h2[tabindex] {
+  margin-bottom: .2rem;
+  scroll-margin-block-start: 6rem;
+}
+.site-search-page-position {
+  margin: 0 0 .75rem;
+  color: var(--home-cream);
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
 .site-search-pages {
   display: flex;
   flex-wrap: wrap;
