@@ -119,7 +119,7 @@ const GLYPH_CYCLE = ["star", "gift", "bell", "tree"] as const;
 function PixelArt({ sprite, className }: { sprite: PixelSprite; className?: string }) {
   const height = sprite.rows.length;
   const width = sprite.rows[0].length;
-  const runs: { x: number; y: number; w: number; fill: string }[] = [];
+  const paths: Record<string, string> = {};
   sprite.rows.forEach((row, y) => {
     let x = 0;
     while (x < row.length) {
@@ -131,14 +131,14 @@ function PixelArt({ sprite, className }: { sprite: PixelSprite; className?: stri
       }
       let end = x + 1;
       while (end < row.length && row[end] === key) end++;
-      runs.push({ x, y, w: end - x, fill });
+      paths[fill] = `${paths[fill] ?? ""}M${x} ${y}h${end - x}v1H${x}Z`;
       x = end;
     }
   });
   return (
     <svg className={className} viewBox={`0 0 ${width} ${height}`} shapeRendering="crispEdges" aria-hidden="true" focusable="false">
-      {runs.map((run) => (
-        <rect key={`${run.y}-${run.x}`} x={run.x} y={run.y} width={run.w} height={1} fill={run.fill} />
+      {Object.entries(paths).map(([fill, path]) => (
+        <path key={fill} d={path} fill={fill} />
       ))}
     </svg>
   );
@@ -192,7 +192,7 @@ const FINALE_COLOR = { face: "#ffd24d", shade: "#c98a1a", ink: "#8a1424", ring: 
 
 const BULB_COLORS = ["#ff5a4d", "#ffc933", "#3ddc97", "#5ab8ff"] as const;
 const BULBS = 8;
-const FLAKES = Array.from({ length: 18 }, (_, i) => ({
+const FLAKES = Array.from({ length: 12 }, (_, i) => ({
   left: (i * 37 + 11) % 100,
   size: 3 + (i % 3),
   duration: 9 + ((i * 5) % 8),
@@ -200,7 +200,7 @@ const FLAKES = Array.from({ length: 18 }, (_, i) => ({
   drift: ((i % 5) - 2) * 10,
 }));
 // Velké ostré vločky před dvířky (blíž k divákovi) a hvězdy na obloze za nimi.
-const NEAR_FLAKES = Array.from({ length: 9 }, (_, i) => ({
+const NEAR_FLAKES = Array.from({ length: 6 }, (_, i) => ({
   left: (i * 41 + 17) % 100,
   size: 7 + (i % 3) * 2,
   duration: 6 + ((i * 3) % 5),
@@ -209,12 +209,11 @@ const NEAR_FLAKES = Array.from({ length: 9 }, (_, i) => ({
 }));
 const STARS = Array.from({ length: 22 }, (_, i) => ({
   x: (i * 43 + 9) % 100,
-  y: (i * 17 + 5) % 38,
+  y: Math.round(((i * 17 + 5) % 38) * 100 / 38),
   size: i % 4 === 0 ? 4 : 3,
-  delay: -((i * 7) % 11) / 3,
 }));
 // Přidá se při „zatřesení“ sněhem: víc a rychlejších vloček.
-const EXTRA_FLAKES = Array.from({ length: 34 }, (_, i) => ({
+const EXTRA_FLAKES = Array.from({ length: 12 }, (_, i) => ({
   left: (i * 23 + 5) % 100,
   size: 3 + (i % 4),
   duration: 2.6 + ((i * 3) % 6) / 2,
@@ -229,11 +228,16 @@ const BURST = Array.from({ length: 14 }, (_, i) => {
   return { dx: Math.round(Math.cos(angle) * reach), dy: Math.round(Math.sin(angle) * reach), color: BULB_COLORS[i % 4] };
 });
 
+function pointerOffset(position: number, start: number, size: number) {
+  return Math.max(-1, Math.min(1, ((position - start) / Math.max(1, size)) * 2 - 1)).toFixed(2);
+}
+
 export function AdventCalendar({ locale }: { locale: Locale }) {
   const t = getAdventText(locale);
   const [account] = useAccount();
   const loggedIn = account?.loggedIn === true;
   const [state, setState] = useState<CalendarState | null>(null);
+  const calendarShown = loggedIn && state !== null;
   const [busy, setBusy] = useState<number | null>(null);
   const [fresh, setFresh] = useState<number | null>(null);
   const [message, setMessage] = useState<{ today: number; text: string; error: boolean } | null>(null);
@@ -244,7 +248,10 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   const suppressClick = useRef(false);
   const timers = useRef<number[]>([]);
   const depthRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const depthPointer = useRef<{ x: number; y: number; target: Element | null } | null>(null);
   const depthFrame = useRef(0);
+  const dragFrame = useRef(0);
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
   };
@@ -252,7 +259,31 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
     const list = timers.current;
     return () => list.forEach((id) => window.clearTimeout(id));
   }, []);
-  useEffect(() => () => cancelAnimationFrame(depthFrame.current), []);
+  useEffect(() => {
+    const panel = depthRef.current;
+    if (!calendarShown || !panel) return;
+    const canObserve = typeof IntersectionObserver !== "undefined";
+    let inView = !canObserve;
+    const sync = () => panel.toggleAttribute("data-advent-active", inView && !document.hidden);
+    const observer = canObserve ? new IntersectionObserver(([entry]) => {
+      inView = Boolean(entry?.isIntersecting);
+      sync();
+    }) : null;
+    observer?.observe(panel);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      panel.removeAttribute("data-advent-active");
+      cancelAnimationFrame(depthFrame.current);
+      cancelAnimationFrame(dragFrame.current);
+      depthFrame.current = 0;
+      dragFrame.current = 0;
+      depthPointer.current = null;
+      drag.current = null;
+    };
+  }, [calendarShown]);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -309,43 +340,45 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
 
   const avatarId = account?.loggedIn ? account.avatar : "robot";
 
-  // Hloubka scény: ukazatel myši publikuje --hx/--hy (−1…1) na obalu, vrstvy se podle nich posouvají a panel se nakloní.
-  // Jen myš a jen když pohyb není omezený; jeden zápis na snímek.
+  // Read geometry before updating the scenery and the active door once per frame.
   function depthMove(event: ReactPointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || prefersReducedMotion() || depthFrame.current) return;
-    const { clientX, clientY } = event;
+    if (event.pointerType !== "mouse" || drag.current?.active) return;
+    const target = event.target instanceof Element ? event.target : null;
+    depthPointer.current = { x: event.clientX, y: event.clientY, target };
+    if (depthFrame.current) return;
     depthFrame.current = requestAnimationFrame(() => {
       depthFrame.current = 0;
-      const el = depthRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const clamp = (n: number) => Math.max(-1, Math.min(1, n));
-      el.style.setProperty("--hx", clamp(((clientX - rect.left) / rect.width - 0.5) * 2).toFixed(3));
-      el.style.setProperty("--hy", clamp(((clientY - rect.top) / rect.height - 0.5) * 2).toFixed(3));
+      const panel = depthRef.current;
+      const scene = sceneRef.current;
+      const point = depthPointer.current;
+      if (!panel || !scene || !point || prefersReducedMotion()) return;
+      const door = point.target?.closest<HTMLButtonElement>(".advent-door:not(.is-locked)");
+      const rect = panel.getBoundingClientRect();
+      const doorRect = door?.getBoundingClientRect();
+      scene.style.setProperty("--hx", pointerOffset(point.x, rect.left, rect.width));
+      scene.style.setProperty("--hy", pointerOffset(point.y, rect.top, rect.height));
+      if (door && doorRect) tiltDoor(door, doorRect, point.x, point.y);
     });
   }
 
   function depthReset() {
     cancelAnimationFrame(depthFrame.current);
     depthFrame.current = 0;
-    depthRef.current?.style.removeProperty("--hx");
-    depthRef.current?.style.removeProperty("--hy");
+    depthPointer.current = null;
+    sceneRef.current?.style.removeProperty("--hx");
+    sceneRef.current?.style.removeProperty("--hy");
   }
 
-  // Náklon jednoho okénka k ukazateli.
-  function tiltDoor(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (event.pointerType !== "mouse" || prefersReducedMotion() || drag.current?.active) return;
-    const el = event.currentTarget;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    el.style.setProperty("--tx", Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2)).toFixed(3));
-    el.style.setProperty("--ty", Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2)).toFixed(3));
+  function tiltDoor(door: HTMLButtonElement, rect: DOMRect, x: number, y: number) {
+    door.style.setProperty("--tx", pointerOffset(x, rect.left, rect.width));
+    door.style.setProperty("--ty", pointerOffset(y, rect.top, rect.height));
   }
 
-  function untiltDoor(event: ReactPointerEvent<HTMLButtonElement>) {
-    event.currentTarget.style.removeProperty("--tx");
-    event.currentTarget.style.removeProperty("--ty");
+  function untiltDoor(door: HTMLButtonElement) {
+    const point = depthPointer.current;
+    if (point?.target && door.contains(point.target)) point.target = null;
+    door.style.removeProperty("--tx");
+    door.style.removeProperty("--ty");
   }
 
   function recall(day: number) {
@@ -380,14 +413,21 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
     if (!d || d.day !== day || d.id !== event.pointerId) return;
     const dx = event.clientX - d.x0;
     const dy = event.clientY - d.y0;
+    const door = event.currentTarget;
     if (!d.active) {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
       d.active = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-      event.currentTarget.classList.add("is-dragging");
+      depthReset();
+      untiltDoor(door);
+      door.setPointerCapture(event.pointerId);
+      door.classList.add("is-dragging");
     }
     d.angle = Math.max(OPEN_ANGLE, Math.min(0, (dx / (d.width * 0.85)) * -OPEN_ANGLE));
-    event.currentTarget.style.setProperty("--drag", `${d.angle}deg`);
+    if (dragFrame.current) return;
+    dragFrame.current = requestAnimationFrame(() => {
+      dragFrame.current = 0;
+      if (drag.current === d) door.style.setProperty("--drag", `${d.angle}deg`);
+    });
   }
 
   function endDrag(event: ReactPointerEvent<HTMLButtonElement>, day: number, cancelled: boolean) {
@@ -395,6 +435,8 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
     if (!d || d.day !== day || d.id !== event.pointerId) return;
     drag.current = null;
     if (!d.active) return;
+    cancelAnimationFrame(dragFrame.current);
+    dragFrame.current = 0;
     const el = event.currentTarget;
     // Po tahu přijde ještě klik; ten se musí zahodit, ať dvířka neotevře podruhé.
     suppressClick.current = true;
@@ -470,10 +512,10 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
               <i key={i} style={{ "--i": i, "--bulb": BULB_COLORS[i % BULB_COLORS.length] } as Vars} />
             ))}
           </button>
-          <div className="advent-scene" aria-hidden="true">
+          <div ref={sceneRef} className="advent-scene" aria-hidden="true">
             <div className="advent-stars">
               {STARS.map((star, i) => (
-                <i key={i} style={{ "--x": `${star.x}%`, "--y": `${star.y}%`, "--z": `${star.size}px`, "--d": `${star.delay}s` } as Vars} />
+                <i key={i} style={{ "--x": `${star.x}%`, "--y": `${star.y}%`, "--z": `${star.size}px` } as Vars} />
               ))}
             </div>
             <div className="advent-trees is-far" />
@@ -590,34 +632,35 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                       else void openDoor(day);
                     }}
                     onPointerDown={isOpen || locked ? undefined : (event) => onPointerDown(event, day)}
-                    onPointerMove={(event) => {
-                      tiltDoor(event);
-                      if (!isOpen && !locked) onPointerMove(event, day);
-                    }}
-                    onPointerLeave={untiltDoor}
+                    onPointerMove={isOpen || locked ? undefined : (event) => onPointerMove(event, day)}
+                    onPointerLeave={(event) => untiltDoor(event.currentTarget)}
                     onPointerUp={isOpen || locked ? undefined : (event) => endDrag(event, day, false)}
                     onPointerCancel={isOpen || locked ? undefined : (event) => endDrag(event, day, true)}
                     style={{ "--face": color.face, "--shade": color.shade, "--ink": color.ink, "--ring": color.ring, "--i": index } as Vars}
                   >
                     <i className="advent-cast" aria-hidden="true" />
                     <span className="advent-box" aria-hidden="true">
-                      <span className="advent-wall advent-wall-l" />
-                      <span className="advent-wall advent-wall-r" />
-                      <span className="advent-wall advent-wall-t" />
-                      <span className="advent-wall advent-wall-b" />
-                      <span className="advent-room" style={shown.banner && isOpen ? ({ background: shown.banner } as CSSProperties) : undefined}>
-                        {isOpen && (
-                          <>
-                            <PrizeArt shown={shown} avatarId={avatarId} fallback={glyph} />
-                            <b className="advent-amount">+{amount}</b>
-                          </>
-                        )}
-                      </span>
-                      <span className="advent-leaf-back" />
+                      {!locked && (
+                        <>
+                          <span className="advent-wall advent-wall-l" />
+                          <span className="advent-wall advent-wall-r" />
+                          <span className="advent-wall advent-wall-t" />
+                          <span className="advent-wall advent-wall-b" />
+                          <span className="advent-room" style={shown.banner && isOpen ? ({ background: shown.banner } as CSSProperties) : undefined}>
+                            {isOpen && (
+                              <>
+                                <PrizeArt shown={shown} avatarId={avatarId} fallback={glyph} />
+                                <b className="advent-amount">+{amount}</b>
+                              </>
+                            )}
+                          </span>
+                          <span className="advent-leaf-back" />
+                        </>
+                      )}
                       <span className="advent-leaf">
                         <span className="advent-num">{day}</span>
                         {locked ? <PixelArt sprite={SPRITES.lock} className="advent-lock" /> : <i className="advent-knob" />}
-                        <i className="advent-leaf-edge" />
+                        {!locked && <i className="advent-leaf-edge" />}
                       </span>
                       {hasGift && !isOpen && <PixelArt sprite={SPRITES.bow} className="advent-bow" />}
                     </span>

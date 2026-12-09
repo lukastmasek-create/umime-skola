@@ -116,7 +116,11 @@
 .home-px .home-trail .home-game-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .space-page.home-px .home-trail .home-destination--compact {
   display: grid;
-  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+}
+.home-px .home-trail .home-destination--compact .home-destination-art {
+  align-self: stretch;
+  aspect-ratio: auto;
 }
 .home-trail .home-destination--compact .home-destination-action { align-self: flex-start; }
 @media (width < 56rem) {

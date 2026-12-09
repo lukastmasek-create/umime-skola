@@ -15,6 +15,8 @@ export function HomeForestBackdrop() {
     const backdrop = forest.current;
     const home = backdrop?.parentElement;
     if (!backdrop || !home) return;
+    const meadow = backdrop.querySelector<HTMLElement>(".hp-scene-meadow");
+    const lake = backdrop.querySelector<HTMLElement>(".hp-scene-lake");
     const header = document.querySelector(".site-header");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let headerHeight = 0;
@@ -26,8 +28,15 @@ export function HomeForestBackdrop() {
       const { top, height } = backdrop.getBoundingClientRect();
       const travel = Math.max(1, height - (window.innerHeight - headerHeight));
       const progress = Math.max(0, Math.min(1, (headerHeight - top) / travel));
-      backdrop.style.setProperty("--meadow-opacity", dissolve(progress, .06, .36).toFixed(3));
-      backdrop.style.setProperty("--lake-opacity", dissolve(progress, .52, .9).toFixed(3));
+      const meadowOpacity = dissolve(progress, .06, .36).toFixed(3);
+      const lakeOpacity = dissolve(progress, .52, .9).toFixed(3);
+      // Only the two crossfading layers need a style update, and each is still outside its fade range.
+      if (meadow && meadow.style.getPropertyValue("--scene-opacity") !== meadowOpacity) {
+        meadow.style.setProperty("--scene-opacity", meadowOpacity);
+      }
+      if (lake && lake.style.getPropertyValue("--scene-opacity") !== lakeOpacity) {
+        lake.style.setProperty("--scene-opacity", lakeOpacity);
+      }
     }
 
     function queuePaint() {

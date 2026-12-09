@@ -2,10 +2,25 @@
    Stepped frame, depth wrapper and palette come from home-unified.css and home-continue.css. */
 .home-px .home-advent { padding-block: 0 28px; }
 .home-px .home-advent-depth {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 64rem;
   margin-inline: auto;
-  filter: drop-shadow(0 6px 0 #050d1c) drop-shadow(0 16px 12px #050d1cb3);
+  --advent-ambient: paused;
+}
+.home-px .home-advent-depth::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0 -6px;
+  z-index: -1;
+  background: #050d1c;
+  clip-path: var(--home-cut);
+  pointer-events: none;
+}
+.home-px .home-advent-depth[data-advent-active] { --advent-ambient: running; }
+.home-px .home-advent:has(.advent-dialog[open]) .home-advent-depth {
+  --advent-ambient: paused;
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .home-px .home-advent-depth { animation: home-hero-arrive 570ms var(--motion-ease) backwards; }
@@ -57,7 +72,7 @@
   position: absolute;
   inset: 0;
   box-shadow: 0 0 14px 4px var(--bulb);
-  animation: advent-twinkle 2.6s ease-in-out calc(var(--i) * -0.41s) infinite;
+  animation: advent-twinkle 2.6s ease-in-out calc(var(--i) * -0.41s) infinite var(--advent-ambient);
 }
 @keyframes advent-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
 
@@ -70,7 +85,7 @@
   height: var(--s);
   background: #fff;
   opacity: 0.8;
-  animation: advent-fall var(--t) linear var(--w) infinite;
+  animation: advent-fall var(--t) linear var(--w) infinite var(--advent-ambient);
 }
 @keyframes advent-fall { to { transform: translate(var(--drift), calc(100cqh + 20px)); } }
 
@@ -100,10 +115,8 @@
   color: var(--home-cream);
   text-shadow:
     2px 0 var(--advent-ink), -2px 0 var(--advent-ink), 0 -2px var(--advent-ink),
-    calc(var(--hx, 0) * -1px) 3px 0 #1d3752,
-    calc(var(--hx, 0) * -2px) 5px 0 #152a42,
-    calc(var(--hx, 0) * -3px) 7px 0 #0e1d31,
-    calc(var(--hx, 0) * -4px) 9px 0 var(--advent-ink),
+    0 3px 0 #1d3752, 0 5px 0 #152a42,
+    0 7px 0 #0e1d31, 0 9px 0 var(--advent-ink),
     0 18px 14px #00000080;
 }
 .home-px .advent-lead { margin: 6px 0 0; font-size: 1rem; line-height: 1.45; color: var(--home-muted); text-wrap: pretty; }
@@ -169,7 +182,7 @@
 }
 .home-px .advent-door:disabled { opacity: 1; }
 .home-px .advent-door:focus-visible { outline: 3px solid var(--home-gold); outline-offset: 5px; }
-.home-px .advent-door.is-locked { cursor: not-allowed; }
+.home-px .advent-door.is-locked { cursor: not-allowed; perspective: none; }
 .home-px .advent-door.is-open { cursor: default; }
 .home-px .advent-door.is-open.has-gift { cursor: pointer; }
 .home-px .advent-door.is-busy { cursor: progress; }
@@ -230,9 +243,8 @@
 .home-px .advent-cast {
   position: absolute;
   inset: 12% 3% -5%;
-  background: #02050d;
+  background: radial-gradient(ellipse, #02050d 22%, transparent 72%);
   opacity: 0.55;
-  filter: blur(7px);
   translate: calc(var(--tx, 0) * -8px) calc(var(--ty, 0) * -5px + 8px);
   transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
   pointer-events: none;
@@ -313,6 +325,10 @@
 }
 
 /* ---------- stavy ---------- */
+.home-px .advent-door.is-locked :is(.advent-box, .advent-leaf) {
+  transform: none;
+  transform-style: flat;
+}
 .home-px .advent-door.is-locked .advent-leaf { box-shadow: inset 0 -7px 0 var(--shade), inset 0 0 0 3px #ffffff30, inset 0 0 0 999px #0b1a33ad; }
 .home-px .advent-door.is-locked .advent-num { opacity: 0.8; }
 .home-px .advent-door.is-open { --a: -78deg; --wall: #6b2a10; }
@@ -340,9 +356,9 @@
   z-index: 2;
   border: 3px solid #ffd24d;
   pointer-events: none;
-  animation: advent-ring 1.7s ease-in-out infinite;
+  animation: advent-ring 1.7s ease-in-out infinite var(--advent-ambient);
 }
-.home-px .advent-door.is-today { animation: advent-wobble 3.4s ease-in-out infinite; }
+.home-px .advent-door.is-today { animation: advent-wobble 3.4s ease-in-out infinite var(--advent-ambient); }
 .home-px .advent-door.is-today .advent-leaf { box-shadow: inset 0 -7px 0 var(--shade), inset 0 0 0 3px #ffffff30, 0 0 22px 2px #ffc933a6; }
 @keyframes advent-ring { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.35; scale: 1.05; } }
 @keyframes advent-wobble { 0%, 78%, 100% { rotate: 0deg; } 82% { rotate: -2.2deg; } 88% { rotate: 2.2deg; } 94% { rotate: -1.2deg; } }
@@ -379,8 +395,8 @@
 
 /* ---------- interakce ---------- */
 /* Světelná show po klepnutí na girlandu: žárovky běží dokola ve čtyřech barvách. */
-.home-px .advent.is-lights .advent-garland i { animation: advent-chase 0.64s steps(1, end) calc(var(--i) * -0.16s) infinite; }
-.home-px .advent.is-lights .advent-garland i::after { opacity: 1; animation: advent-chase-glow 0.64s steps(1, end) calc(var(--i) * -0.16s) infinite; }
+.home-px .advent.is-lights .advent-garland i { animation: advent-chase 0.64s steps(1, end) calc(var(--i) * -0.16s) infinite var(--advent-ambient); }
+.home-px .advent.is-lights .advent-garland i::after { opacity: 1; animation: advent-chase-glow 0.64s steps(1, end) calc(var(--i) * -0.16s) infinite var(--advent-ambient); }
 @keyframes advent-chase { 0% { background: #ff5a4d; } 25% { background: #ffc933; } 50% { background: #3ddc97; } 75% { background: #5ab8ff; } }
 @keyframes advent-chase-glow {
   0% { box-shadow: 0 0 20px 7px #ff5a4d; }
@@ -415,7 +431,7 @@
   color: var(--home-text);
   overflow: visible;
 }
-.home-px .advent-dialog::backdrop { background: #040a18b8; backdrop-filter: blur(3px); }
+.home-px .advent-dialog::backdrop { background: #040a18b8; }
 .home-px .advent-dialog[open] { animation: advent-dialog-in 0.38s cubic-bezier(0.34, 1.45, 0.5, 1); }
 @keyframes advent-dialog-in { from { opacity: 0; scale: 0.82; translate: 0 26px; } }
 .home-px .advent-dialog-card {
@@ -596,8 +612,13 @@
 @keyframes advent-confetti { to { transform: translate(var(--dr), calc(100cqh + 24px)) rotate(540deg); } }
 
 /* ---------- hloubka scény: obloha, tři řady lesa, sníh před dvířky ---------- */
-.home-px .home-advent-depth { perspective: 1500px; }
-.home-px .advent-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.home-px .advent-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; contain: paint; pointer-events: none; }
+.home-px .advent-stars {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 38%;
+  animation: advent-star 3.2s ease-in-out infinite var(--advent-ambient);
+}
 .home-px .advent-stars i {
   position: absolute;
   left: var(--x);
@@ -606,34 +627,32 @@
   height: var(--z);
   background: #fff;
   opacity: 0.75;
-  translate: calc(var(--hx, 0) * -3px) calc(var(--hy, 0) * -2px);
-  animation: advent-star 3.2s ease-in-out var(--d) infinite;
 }
 @keyframes advent-star { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
 .home-px .advent-trees { position: absolute; left: -36px; right: -36px; bottom: 0; background-repeat: repeat-x; background-position: left bottom; image-rendering: pixelated; }
-.home-px .advent-trees.is-far { bottom: 44px; opacity: 0.55; translate: calc(var(--hx, 0) * -4px) 0; }
-.home-px .advent-trees.is-mid { bottom: 24px; opacity: 0.8; translate: calc(var(--hx, 0) * -8px) 0; }
-.home-px .advent-trees.is-near { bottom: 8px; translate: calc(var(--hx, 0) * -13px) 0; }
+.home-px .advent-trees.is-far { bottom: 44px; opacity: 0.55; --tree-shift: -4px; }
+.home-px .advent-trees.is-mid { bottom: 24px; opacity: 0.8; --tree-shift: -8px; }
+.home-px .advent-trees.is-near { bottom: 8px; --tree-shift: -13px; }
 .home-px .advent-trees.is-far { height: 48px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='48' viewBox='0 0 210 48' shape-rendering='crispEdges'%3E%3Crect x='22.2' y='4.8' width='3.6' height='3.6' fill='%232f6a8c'/%3E%3Crect x='18.6' y='8.4' width='10.8' height='3.6' fill='%232f6a8c'/%3E%3Crect x='18.6' y='12' width='10.8' height='3.6' fill='%232f6a8c'/%3E%3Crect x='15' y='15.6' width='18' height='3.6' fill='%232f6a8c'/%3E%3Crect x='15' y='19.2' width='18' height='3.6' fill='%232f6a8c'/%3E%3Crect x='11.4' y='22.8' width='25.2' height='3.6' fill='%232f6a8c'/%3E%3Crect x='11.4' y='26.4' width='25.2' height='3.6' fill='%232f6a8c'/%3E%3Crect x='7.8' y='30' width='32.4' height='3.6' fill='%232f6a8c'/%3E%3Crect x='7.8' y='33.6' width='32.4' height='3.6' fill='%232f6a8c'/%3E%3Crect x='4.2' y='37.2' width='39.6' height='3.6' fill='%232f6a8c'/%3E%3Crect x='18.6' y='40.8' width='10.8' height='7.2' fill='%232f6a8c'/%3E%3Crect x='22.2' y='4.8' width='3.6' height='1.8' fill='%23cfe6f7'/%3E%3Crect x='18.6' y='12' width='10.8' height='1.8' fill='%23cfe6f7'/%3E%3Crect x='15' y='19.2' width='18' height='1.8' fill='%23cfe6f7'/%3E%3Crect x='73.8' y='-4.8' width='4.4' height='4.4' fill='%232f6a8c'/%3E%3Crect x='69.4' y='-0.4' width='13.2' height='4.4' fill='%232f6a8c'/%3E%3Crect x='69.4' y='4' width='13.2' height='4.4' fill='%232f6a8c'/%3E%3Crect x='65' y='8.4' width='22' height='4.4' fill='%232f6a8c'/%3E%3Crect x='65' y='12.8' width='22' height='4.4' fill='%232f6a8c'/%3E%3Crect x='60.6' y='17.2' width='30.8' height='4.4' fill='%232f6a8c'/%3E%3Crect x='60.6' y='21.6' width='30.8' height='4.4' fill='%232f6a8c'/%3E%3Crect x='56.2' y='26' width='39.6' height='4.4' fill='%232f6a8c'/%3E%3Crect x='56.2' y='30.4' width='39.6' height='4.4' fill='%232f6a8c'/%3E%3Crect x='51.8' y='34.8' width='48.4' height='4.4' fill='%232f6a8c'/%3E%3Crect x='69.4' y='39.2' width='13.2' height='8.8' fill='%232f6a8c'/%3E%3Crect x='73.8' y='-4.8' width='4.4' height='2.2' fill='%23cfe6f7'/%3E%3Crect x='69.4' y='4' width='13.2' height='2.2' fill='%23cfe6f7'/%3E%3Crect x='65' y='12.8' width='22' height='2.2' fill='%23cfe6f7'/%3E%3Crect x='128.4' y='9.6' width='3.2' height='3.2' fill='%232f6a8c'/%3E%3Crect x='125.2' y='12.8' width='9.6' height='3.2' fill='%232f6a8c'/%3E%3Crect x='125.2' y='16' width='9.6' height='3.2' fill='%232f6a8c'/%3E%3Crect x='122' y='19.2' width='16' height='3.2' fill='%232f6a8c'/%3E%3Crect x='122' y='22.4' width='16' height='3.2' fill='%232f6a8c'/%3E%3Crect x='118.8' y='25.6' width='22.4' height='3.2' fill='%232f6a8c'/%3E%3Crect x='118.8' y='28.8' width='22.4' height='3.2' fill='%232f6a8c'/%3E%3Crect x='115.6' y='32' width='28.8' height='3.2' fill='%232f6a8c'/%3E%3Crect x='115.6' y='35.2' width='28.8' height='3.2' fill='%232f6a8c'/%3E%3Crect x='112.4' y='38.4' width='35.2' height='3.2' fill='%232f6a8c'/%3E%3Crect x='125.2' y='41.6' width='9.6' height='6.4' fill='%232f6a8c'/%3E%3Crect x='128.4' y='9.6' width='3.2' height='1.6' fill='%23cfe6f7'/%3E%3Crect x='125.2' y='16' width='9.6' height='1.6' fill='%23cfe6f7'/%3E%3Crect x='122' y='22.4' width='16' height='1.6' fill='%23cfe6f7'/%3E%3Crect x='178' y='0' width='4' height='4' fill='%232f6a8c'/%3E%3Crect x='174' y='4' width='12' height='4' fill='%232f6a8c'/%3E%3Crect x='174' y='8' width='12' height='4' fill='%232f6a8c'/%3E%3Crect x='170' y='12' width='20' height='4' fill='%232f6a8c'/%3E%3Crect x='170' y='16' width='20' height='4' fill='%232f6a8c'/%3E%3Crect x='166' y='20' width='28' height='4' fill='%232f6a8c'/%3E%3Crect x='166' y='24' width='28' height='4' fill='%232f6a8c'/%3E%3Crect x='162' y='28' width='36' height='4' fill='%232f6a8c'/%3E%3Crect x='162' y='32' width='36' height='4' fill='%232f6a8c'/%3E%3Crect x='158' y='36' width='44' height='4' fill='%232f6a8c'/%3E%3Crect x='174' y='40' width='12' height='8' fill='%232f6a8c'/%3E%3Crect x='178' y='0' width='4' height='2' fill='%23cfe6f7'/%3E%3Crect x='174' y='8' width='12' height='2' fill='%23cfe6f7'/%3E%3Crect x='170' y='16' width='20' height='2' fill='%23cfe6f7'/%3E%3C/svg%3E"); }
 .home-px .advent-trees.is-mid { height: 60px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='290' height='60' viewBox='0 0 290 60' shape-rendering='crispEdges'%3E%3Crect x='31.5' y='0' width='5' height='5' fill='%2314563f'/%3E%3Crect x='26.5' y='5' width='15' height='5' fill='%2314563f'/%3E%3Crect x='26.5' y='10' width='15' height='5' fill='%2314563f'/%3E%3Crect x='21.5' y='15' width='25' height='5' fill='%2314563f'/%3E%3Crect x='21.5' y='20' width='25' height='5' fill='%2314563f'/%3E%3Crect x='16.5' y='25' width='35' height='5' fill='%2314563f'/%3E%3Crect x='16.5' y='30' width='35' height='5' fill='%2314563f'/%3E%3Crect x='11.5' y='35' width='45' height='5' fill='%2314563f'/%3E%3Crect x='11.5' y='40' width='45' height='5' fill='%2314563f'/%3E%3Crect x='6.5' y='45' width='55' height='5' fill='%2314563f'/%3E%3Crect x='26.5' y='50' width='15' height='10' fill='%2314563f'/%3E%3Crect x='31.5' y='0' width='5' height='2.5' fill='%23e4f1fb'/%3E%3Crect x='26.5' y='10' width='15' height='2.5' fill='%23e4f1fb'/%3E%3Crect x='21.5' y='20' width='25' height='2.5' fill='%23e4f1fb'/%3E%3Crect x='101' y='-12' width='6' height='6' fill='%2314563f'/%3E%3Crect x='95' y='-6' width='18' height='6' fill='%2314563f'/%3E%3Crect x='95' y='0' width='18' height='6' fill='%2314563f'/%3E%3Crect x='89' y='6' width='30' height='6' fill='%2314563f'/%3E%3Crect x='89' y='12' width='30' height='6' fill='%2314563f'/%3E%3Crect x='83' y='18' width='42' height='6' fill='%2314563f'/%3E%3Crect x='83' y='24' width='42' height='6' fill='%2314563f'/%3E%3Crect x='77' y='30' width='54' height='6' fill='%2314563f'/%3E%3Crect x='77' y='36' width='54' height='6' fill='%2314563f'/%3E%3Crect x='71' y='42' width='66' height='6' fill='%2314563f'/%3E%3Crect x='95' y='48' width='18' height='12' fill='%2314563f'/%3E%3Crect x='101' y='-12' width='6' height='3' fill='%23e4f1fb'/%3E%3Crect x='95' y='0' width='18' height='3' fill='%23e4f1fb'/%3E%3Crect x='89' y='12' width='30' height='3' fill='%23e4f1fb'/%3E%3Crect x='173.875' y='9' width='4.25' height='4.25' fill='%2314563f'/%3E%3Crect x='169.625' y='13.25' width='12.75' height='4.25' fill='%2314563f'/%3E%3Crect x='169.625' y='17.5' width='12.75' height='4.25' fill='%2314563f'/%3E%3Crect x='165.375' y='21.75' width='21.25' height='4.25' fill='%2314563f'/%3E%3Crect x='165.375' y='26' width='21.25' height='4.25' fill='%2314563f'/%3E%3Crect x='161.125' y='30.25' width='29.75' height='4.25' fill='%2314563f'/%3E%3Crect x='161.125' y='34.5' width='29.75' height='4.25' fill='%2314563f'/%3E%3Crect x='156.875' y='38.75' width='38.25' height='4.25' fill='%2314563f'/%3E%3Crect x='156.875' y='43' width='38.25' height='4.25' fill='%2314563f'/%3E%3Crect x='152.625' y='47.25' width='46.75' height='4.25' fill='%2314563f'/%3E%3Crect x='169.625' y='51.5' width='12.75' height='8.5' fill='%2314563f'/%3E%3Crect x='173.875' y='9' width='4.25' height='2.125' fill='%23e4f1fb'/%3E%3Crect x='169.625' y='17.5' width='12.75' height='2.125' fill='%23e4f1fb'/%3E%3Crect x='165.375' y='26' width='21.25' height='2.125' fill='%23e4f1fb'/%3E%3Crect x='243.25' y='-6' width='5.5' height='5.5' fill='%2314563f'/%3E%3Crect x='237.75' y='-0.5' width='16.5' height='5.5' fill='%2314563f'/%3E%3Crect x='237.75' y='5' width='16.5' height='5.5' fill='%2314563f'/%3E%3Crect x='232.25' y='10.5' width='27.5' height='5.5' fill='%2314563f'/%3E%3Crect x='232.25' y='16' width='27.5' height='5.5' fill='%2314563f'/%3E%3Crect x='226.75' y='21.5' width='38.5' height='5.5' fill='%2314563f'/%3E%3Crect x='226.75' y='27' width='38.5' height='5.5' fill='%2314563f'/%3E%3Crect x='221.25' y='32.5' width='49.5' height='5.5' fill='%2314563f'/%3E%3Crect x='221.25' y='38' width='49.5' height='5.5' fill='%2314563f'/%3E%3Crect x='215.75' y='43.5' width='60.5' height='5.5' fill='%2314563f'/%3E%3Crect x='237.75' y='49' width='16.5' height='11' fill='%2314563f'/%3E%3Crect x='243.25' y='-6' width='5.5' height='2.75' fill='%23e4f1fb'/%3E%3Crect x='237.75' y='5' width='16.5' height='2.75' fill='%23e4f1fb'/%3E%3Crect x='232.25' y='16' width='27.5' height='2.75' fill='%23e4f1fb'/%3E%3C/svg%3E"); }
 .home-px .advent-trees.is-near { height: 72px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='410' height='72' viewBox='0 0 410 72' shape-rendering='crispEdges'%3E%3Crect x='42.7' y='-7.2' width='6.6' height='6.6' fill='%230b3526'/%3E%3Crect x='36.1' y='-0.6' width='19.8' height='6.6' fill='%230b3526'/%3E%3Crect x='36.1' y='6' width='19.8' height='6.6' fill='%230b3526'/%3E%3Crect x='29.5' y='12.6' width='33' height='6.6' fill='%230b3526'/%3E%3Crect x='29.5' y='19.2' width='33' height='6.6' fill='%230b3526'/%3E%3Crect x='22.9' y='25.8' width='46.2' height='6.6' fill='%230b3526'/%3E%3Crect x='22.9' y='32.4' width='46.2' height='6.6' fill='%230b3526'/%3E%3Crect x='16.3' y='39' width='59.4' height='6.6' fill='%230b3526'/%3E%3Crect x='16.3' y='45.6' width='59.4' height='6.6' fill='%230b3526'/%3E%3Crect x='9.7' y='52.2' width='72.6' height='6.6' fill='%230b3526'/%3E%3Crect x='36.1' y='58.8' width='19.8' height='13.2' fill='%230b3526'/%3E%3Crect x='42.7' y='-7.2' width='6.6' height='3.3' fill='%23f1f8ff'/%3E%3Crect x='36.1' y='6' width='19.8' height='3.3' fill='%23f1f8ff'/%3E%3Crect x='29.5' y='19.2' width='33' height='3.3' fill='%23f1f8ff'/%3E%3Crect x='147.3' y='7.2' width='5.4' height='5.4' fill='%230b3526'/%3E%3Crect x='141.9' y='12.6' width='16.2' height='5.4' fill='%230b3526'/%3E%3Crect x='141.9' y='18' width='16.2' height='5.4' fill='%230b3526'/%3E%3Crect x='136.5' y='23.4' width='27' height='5.4' fill='%230b3526'/%3E%3Crect x='136.5' y='28.8' width='27' height='5.4' fill='%230b3526'/%3E%3Crect x='131.1' y='34.2' width='37.8' height='5.4' fill='%230b3526'/%3E%3Crect x='131.1' y='39.6' width='37.8' height='5.4' fill='%230b3526'/%3E%3Crect x='125.7' y='45' width='48.6' height='5.4' fill='%230b3526'/%3E%3Crect x='125.7' y='50.4' width='48.6' height='5.4' fill='%230b3526'/%3E%3Crect x='120.3' y='55.8' width='59.4' height='5.4' fill='%230b3526'/%3E%3Crect x='141.9' y='61.2' width='16.2' height='10.8' fill='%230b3526'/%3E%3Crect x='147.3' y='7.2' width='5.4' height='2.7' fill='%23f1f8ff'/%3E%3Crect x='141.9' y='18' width='16.2' height='2.7' fill='%23f1f8ff'/%3E%3Crect x='136.5' y='28.8' width='27' height='2.7' fill='%23f1f8ff'/%3E%3Crect x='256.25' y='-18' width='7.5' height='7.5' fill='%230b3526'/%3E%3Crect x='248.75' y='-10.5' width='22.5' height='7.5' fill='%230b3526'/%3E%3Crect x='248.75' y='-3' width='22.5' height='7.5' fill='%230b3526'/%3E%3Crect x='241.25' y='4.5' width='37.5' height='7.5' fill='%230b3526'/%3E%3Crect x='241.25' y='12' width='37.5' height='7.5' fill='%230b3526'/%3E%3Crect x='233.75' y='19.5' width='52.5' height='7.5' fill='%230b3526'/%3E%3Crect x='233.75' y='27' width='52.5' height='7.5' fill='%230b3526'/%3E%3Crect x='226.25' y='34.5' width='67.5' height='7.5' fill='%230b3526'/%3E%3Crect x='226.25' y='42' width='67.5' height='7.5' fill='%230b3526'/%3E%3Crect x='218.75' y='49.5' width='82.5' height='7.5' fill='%230b3526'/%3E%3Crect x='248.75' y='57' width='22.5' height='15' fill='%230b3526'/%3E%3Crect x='256.25' y='-18' width='7.5' height='3.75' fill='%23f1f8ff'/%3E%3Crect x='248.75' y='-3' width='22.5' height='3.75' fill='%23f1f8ff'/%3E%3Crect x='241.25' y='12' width='37.5' height='3.75' fill='%23f1f8ff'/%3E%3Crect x='349' y='0' width='6' height='6' fill='%230b3526'/%3E%3Crect x='343' y='6' width='18' height='6' fill='%230b3526'/%3E%3Crect x='343' y='12' width='18' height='6' fill='%230b3526'/%3E%3Crect x='337' y='18' width='30' height='6' fill='%230b3526'/%3E%3Crect x='337' y='24' width='30' height='6' fill='%230b3526'/%3E%3Crect x='331' y='30' width='42' height='6' fill='%230b3526'/%3E%3Crect x='331' y='36' width='42' height='6' fill='%230b3526'/%3E%3Crect x='325' y='42' width='54' height='6' fill='%230b3526'/%3E%3Crect x='325' y='48' width='54' height='6' fill='%230b3526'/%3E%3Crect x='319' y='54' width='66' height='6' fill='%230b3526'/%3E%3Crect x='343' y='60' width='18' height='12' fill='%230b3526'/%3E%3Crect x='349' y='0' width='6' height='3' fill='%23f1f8ff'/%3E%3Crect x='343' y='12' width='18' height='3' fill='%23f1f8ff'/%3E%3Crect x='337' y='24' width='30' height='3' fill='%23f1f8ff'/%3E%3C/svg%3E"); }
 
-/* Sníh ve dvou hloubkách: malé rozmazané vločky za dvířky, velké ostré před nimi. */
+/* Sníh ve dvou hloubkách: malé vločky za dvířky, velké ostré před nimi. */
 /* Výkon: vločky nemají filtr ani rozmazaný stín (každá letící vločka by se jinak překreslovala).
    Hloubku dělá průhlednost a u blízkých ostrý průsvitný lem o 1 px. */
 .home-px .advent-snow.is-far i { opacity: 0.55; }
-.home-px .advent-snow.is-near { z-index: 4; translate: calc(var(--hx, 0) * 12px) calc(var(--hy, 0) * 6px); }
+.home-px .advent-snow.is-near { z-index: 4; }
 .home-px .advent-snow.is-near i { opacity: 0.92; box-shadow: 0 0 0 1px #ffffff40; }
 .home-px .advent-snow { contain: strict; }
-.home-px .advent-garland { translate: calc(var(--hx, 0) * 5px) calc(var(--hy, 0) * 2px); }
-.home-px .advent-drift { translate: calc(var(--hx, 0) * 9px) 0; }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .home-px .advent {
-    transform: rotateX(calc(var(--hy, 0) * -1.8deg)) rotateY(calc(var(--hx, 0) * 2.6deg));
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .home-px .advent-trees {
+    translate: calc(var(--hx, 0) * var(--tree-shift)) 0;
   }
-  :root:not([data-motion="off"]) .home-px :is(.advent-trees, .advent-snow.is-near, .advent-garland, .advent-drift) {
+  :root:not([data-motion="off"]) .home-px .advent-stars {
+    translate: calc(var(--hx, 0) * -3px) calc(var(--hy, 0) * -2px);
+  }
+  :root:not([data-motion="off"]) .home-px :is(.advent-trees, .advent-stars) {
     transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
