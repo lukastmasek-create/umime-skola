@@ -60,7 +60,7 @@ export function AdventQuizCard({ locale, day, year,onAnswer }: { locale: Locale;
       <div className="advent-quiz-result" aria-live="polite">
         {answered && (
           <>
-            <p className={`advent-quiz-verdict ${correct ? "is-right" : "is-wrong"}`}>
+            <p tabIndex={-1} className={`advent-quiz-verdict ${correct ? "is-right" : "is-wrong"}`}>
               {correct ? t.quizRight : `${t.quizWrong} ${fillAdvent(t.quizAnswerWas, { i: quiz.options[quiz.answer][locale] })}`}
             </p>
             <p className="advent-quiz-why">{quiz.why[locale]}</p>
