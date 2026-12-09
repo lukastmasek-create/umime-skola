@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Check, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -219,6 +219,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
   const [langOpen, setLangOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const languageTriggerRef = useRef<HTMLButtonElement>(null);
   const visibleGroups = useVisibleNavigation(groups);
 
   useEffect(() => {
@@ -241,6 +242,14 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
       document.removeEventListener("focusin", onFocusIn);
     };
   }, [open]);
+
+  function closeLanguageLinks(event: ReactKeyboardEvent<HTMLElement>) {
+    if (event.key !== "Escape" || !langOpen) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setLangOpen(false);
+    languageTriggerRef.current?.focus();
+  }
 
   function toggleMenu() {
     setOpen(!open);
@@ -312,16 +321,18 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                         <>
                           <button
                             type="button"
+                            ref={languageTriggerRef}
                             aria-expanded={langOpen}
                             aria-controls="menu-languages"
                             onClick={() => setLangOpen(!langOpen)}
+                            onKeyDown={closeLanguageLinks}
                             className="chrome-menu-link"
                           >
                             {t.languages}
                             <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={16} /></span>
                           </button>
                           {langOpen && (
-                            <div id="menu-languages" className="menu-languages chrome-menu-enter">
+                            <div id="menu-languages" className="menu-languages chrome-menu-enter" onKeyDown={closeLanguageLinks}>
                               <LanguageLinks locale={locale} onPick={() => setOpen(false)} />
                             </div>
                           )}
