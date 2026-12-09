@@ -33,12 +33,23 @@ export function FaqItem({
     );
   };
 
-  const finish = (d: HTMLDetailsElement, open: boolean) => {
-    if (!open) d.open = false;
-    d.removeAttribute("data-closing");
-    d.style.height = d.style.overflow = "";
+  const clearAnimation = () => {
+    const active = anim.current;
+    anim.current = null;
+    // A canceled animation must not clear the state of its replacement.
+    if (active) {
+      active.onfinish = null;
+      active.cancel();
+    }
     fade.current?.cancel();
-    anim.current = fade.current = null;
+    fade.current = null;
+  };
+
+  const finish = (d: HTMLDetailsElement, open: boolean) => {
+    d.open = open;
+    d.removeAttribute("data-closing");
+    clearAnimation();
+    d.style.height = d.style.overflow = "";
   };
 
   const run = (d: HTMLDetailsElement, from: number, to: number, open: boolean) => {
@@ -66,20 +77,26 @@ export function FaqItem({
         { duration: open ? 320 : 200, delay: open ? 60 : 0, easing: "ease-out", fill: "both" },
       ) ?? null;
     anim.current.onfinish = () => finish(d, open);
-    anim.current.oncancel = () => {
-      anim.current = null;
-    };
   };
 
   const onClick = (e: MouseEvent<HTMLElement>) => {
     const d = el.current;
-    if (!d || prefersReducedMotion()) return;
+    if (!d) return;
+    const open = !d.open || d.hasAttribute("data-closing");
+    if (prefersReducedMotion() || typeof d.animate !== "function") {
+      // Let the browser toggle normally unless an animation kept the old state open.
+      if (anim.current) {
+        e.preventDefault();
+        finish(d, open);
+      }
+      return;
+    }
+
     e.preventDefault();
     const summary = e.currentTarget;
     const from = d.offsetHeight;
-    anim.current?.cancel();
-    fade.current?.cancel();
-    if (!d.open || d.hasAttribute("data-closing")) {
+    clearAnimation();
+    if (open) {
       d.removeAttribute("data-closing");
       d.open = true;
       const to = d.scrollHeight + parseFloat(getComputedStyle(d).borderTopWidth) * 2;
