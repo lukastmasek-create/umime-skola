@@ -46,6 +46,9 @@ export function CookieNotice({ locale }: { locale: Locale }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+
     let acknowledged = false;
     try {
       const saved = Number(localStorage.getItem(STORAGE_KEY));
@@ -53,9 +56,17 @@ export function CookieNotice({ locale }: { locale: Locale }) {
     } catch {
       // The notice remains usable when browser storage is blocked.
     }
-    const element = dialog.current;
+    const root = document.documentElement;
+    const syncBackdropMotion = () => root.toggleAttribute("data-cookie-notice-open", element.open);
+    const observer = new MutationObserver(syncBackdropMotion);
+    observer.observe(element, { attributes: true, attributeFilter: ["open"] });
     if (!acknowledged) openNotice(element);
-    return () => element?.close();
+    syncBackdropMotion();
+    return () => {
+      observer.disconnect();
+      element.close();
+      root.removeAttribute("data-cookie-notice-open");
+    };
   }, []);
 
   function dismiss() {
@@ -74,6 +85,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
       </button>
       <dialog
         ref={dialog}
+        id="cookie-notice"
         className={styles.dialog}
         aria-labelledby="cookie-notice-title"
         aria-describedby="cookie-notice-description"

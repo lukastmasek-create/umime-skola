@@ -39,15 +39,18 @@ export type CanvasLoopOptions = {
 export function runCanvasLoop(o: CanvasLoopOptions): () => void {
   const { canvas } = o;
   const host = o.host ?? canvas.parentElement ?? canvas;
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
   let raf = 0;
   let last = 0;
   let clock = 0;
   let onScreen = true;
-  let still = prefersReducedMotion();
+  let still = prefersReducedMotion(media);
+  let backdropPaused = root.hasAttribute("data-cookie-notice-open");
   let disposed = false;
   let measured = false;
 
-  const running = () => !disposed && onScreen && !still && !document.hidden && measured;
+  const running = () => !disposed && onScreen && !still && !backdropPaused && !document.hidden && measured;
 
   const frame = (now: number) => {
     raf = 0;
@@ -83,7 +86,7 @@ export function runCanvasLoop(o: CanvasLoopOptions): () => void {
     if (canvas.height !== bh) canvas.height = bh;
     measured = true;
     o.resize({ w, h, dpr });
-    if (still || !onScreen) drawStill();
+    if (still || backdropPaused || !onScreen) drawStill();
     else {
       // po změně bitmapy je canvas prázdný: hned dokreslit, ať nebliká
       o.draw(0, clock, false);
@@ -115,20 +118,18 @@ export function runCanvasLoop(o: CanvasLoopOptions): () => void {
   };
   document.addEventListener("visibilitychange", onVisibility);
 
-  // Přepnutí „Animace“ v Nastavení nebo systémové preference za běhu.
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
   const onMotion = () => {
-    const next = prefersReducedMotion();
-    if (next === still) return;
+    const next = prefersReducedMotion(media);
+    const reducedMotionEnabled = next && !still;
     still = next;
-    if (still) {
-      stop();
-      drawStill();
-    } else start();
+    backdropPaused = root.hasAttribute("data-cookie-notice-open");
+    if (still || backdropPaused) stop();
+    else start();
+    if (reducedMotionEnabled) drawStill();
   };
   media.addEventListener("change", onMotion);
   const mo = new MutationObserver(onMotion);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+  mo.observe(root, { attributes: true, attributeFilter: ["data-motion", "data-cookie-notice-open"] });
 
   return () => {
     disposed = true;

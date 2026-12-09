@@ -27,6 +27,13 @@ body:has(dialog:modal) { overflow: hidden; }
 :is(dialog, [role="dialog"], .site-menu, .acct-pop) { overscroll-behavior: contain; }
 main.world:has(.fs-frame.is-fs-fallback) { z-index: 50; }
 
+/* A still page lets the cookie notice blur a stable backdrop. */
+:root[data-cookie-notice-open] body :not(:where(#cookie-notice, #cookie-notice *)),
+:root[data-cookie-notice-open] body :not(:where(#cookie-notice, #cookie-notice *))::before,
+:root[data-cookie-notice-open] body :not(:where(#cookie-notice, #cookie-notice *))::after {
+  animation-play-state: paused !important;
+}
+
 .site-page-content {
   width: 100%;
   padding: clamp(1.75rem, 5vw, 4rem) clamp(.875rem, 3vw, 1.5rem) clamp(2.5rem, 6vw, 4.5rem);
