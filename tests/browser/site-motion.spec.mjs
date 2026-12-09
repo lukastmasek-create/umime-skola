@@ -59,16 +59,18 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
   }
 });
 
-test("shared scroll progress and card feedback respect both motion preferences", async ({ page }) => {
+test("native scrolling and card feedback respect both motion preferences", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 650 });
   await page.goto("/cs/kurzy");
-  const progress = page.locator(".site-scroll-progress");
+  const header = page.locator("header.site-header");
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect.poll(() => progress.evaluate(el => Number(el.style.getPropertyValue("--site-scroll-progress")))).toBeCloseTo(1, 2);
+  await expect(header).toHaveAttribute("data-scrolled", "");
+  await expect(header.locator(".site-scroll-progress")).toHaveCount(0);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(progress).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(header).not.toHaveAttribute("data-scrolled");
   const course = page.locator(".kc-card").nth(1);
   await course.focus();
   await expect(page.locator(".kc-rot [data-active]")).toHaveText(await course.getByRole("heading").innerText());
@@ -87,5 +89,4 @@ test("shared scroll progress and card feedback respect both motion preferences",
   await expect(challenge).toHaveAttribute("aria-selected", "true");
   await expect(challenge.locator("svg")).toHaveCSS("animation-name", "none");
   await expect(page.getByRole("tabpanel").getByRole("listitem").first()).toHaveCSS("animation-name", "none");
-  await expect(progress).toBeHidden();
 });

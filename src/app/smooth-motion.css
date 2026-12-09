@@ -134,34 +134,6 @@ main.world:has(.fs-frame.is-fs-fallback) { z-index: 50; }
   }
 }
 
-.site-scroll-progress {
-  position: absolute;
-  inset: auto 0 -7px;
-  height: 3px;
-  background: linear-gradient(90deg, #ffc933, #fff2d4);
-  box-shadow: 0 1px #071226;
-  transform-origin: left center;
-  scale: var(--site-scroll-progress, 0) 1;
-  pointer-events: none;
-}
-/* Where scroll-driven animations exist the compositor draws the progress line; HeaderScroll then
-   skips its per-frame writes. Elsewhere the custom property from HeaderScroll is used. */
-@supports (animation-timeline: scroll()) {
-  .site-scroll-progress {
-    animation: site-scroll-progress linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-@keyframes site-scroll-progress {
-  from { scale: 0 1; }
-  to { scale: 1 1; }
-}
-
-@media (prefers-reduced-motion: reduce), print {
-  .site-scroll-progress { display: none; }
-}
-:root[data-motion="off"] .site-scroll-progress { display: none; }
-
 /* These brackets stay inside the illustration and leave the link's focus ring intact. */
 .motion-card-corners {
   position: absolute;
