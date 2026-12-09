@@ -186,6 +186,7 @@ export default function RegistracePage({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     setLoading(true);
 
@@ -199,9 +200,9 @@ export default function RegistracePage({
     } catch {
       // The response can be lost even if the request reached the server.
       setError(unconfirmedMessage);
+      setLoading(false);
       return;
     } finally {
-      setLoading(false);
       // Token platí jen jednou, po každém pokusu se widget resetuje.
       captchaRef.current?.reset();
     }
@@ -209,9 +210,11 @@ export default function RegistracePage({
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
       setError(data.error ?? dict.auth.register.genericError);
+      setLoading(false);
       return;
     }
 
+    // Keep the pending label through automatic sign-in and the handoff.
     const next = readNext(locale);
     // Rovnou přihlásit stejnými údaji; když se to nepovede, uživatel dokončí přes přihlašovací formulář.
     const login = await signIn("credentials", { email, password, redirect: false }).catch(() => null);
