@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getContactText } from "@/i18n/contact";
 import { TurnstileWidget, type TurnstileHandle } from "@/components/TurnstileWidget";
@@ -48,6 +48,18 @@ export function ContactForm({
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const captchaRef = useRef<TurnstileHandle>(null);
+  const successHeading = useRef<HTMLHeadingElement>(null);
+  const categoryHeading = useRef<HTMLHeadingElement>(null);
+  const returnToCategory = useRef(false);
+
+  useEffect(() => {
+    if (status.kind === "sent") {
+      successHeading.current?.focus();
+    } else if (returnToCategory.current) {
+      returnToCategory.current = false;
+      categoryHeading.current?.focus();
+    }
+  }, [status.kind]);
 
   const def = topic ? topicDef(topic) : undefined;
 
@@ -97,6 +109,7 @@ export function ContactForm({
   }
 
   function reset() {
+    returnToCategory.current = true;
     setMessage("");
     setDetails({});
     setTopic(null);
@@ -106,11 +119,11 @@ export function ContactForm({
 
   if (status.kind === "sent") {
     return (
-      <section className="card flex flex-col items-start gap-3 p-6" role="status">
+      <section className="card flex flex-col items-start gap-3 p-6" aria-labelledby={`${formId}-success`}>
         <p className="text-4xl" aria-hidden>
           
         </p>
-        <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 id={`${formId}-success`} ref={successHeading} tabIndex={-1} className="scroll-mt-24 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.successTitle}
         </h2>
         <p className="text-[var(--muted)]">{t.successText.replace("{email}", status.email)}</p>
@@ -138,7 +151,7 @@ export function ContactForm({
   return (
     <div className="flex flex-col gap-8">
       <section aria-labelledby="contact-step-1" className="flex flex-col gap-3">
-        <h2 id="contact-step-1" className="text-lg font-bold">
+        <h2 id="contact-step-1" ref={categoryHeading} tabIndex={-1} className="scroll-mt-24 text-lg font-bold">
           {t.step.category}
         </h2>
         <div className="grid gap-3 sm:grid-cols-3">
