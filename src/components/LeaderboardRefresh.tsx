@@ -18,7 +18,7 @@ export function LeaderboardRefresh({ locale }: { locale: Locale }) {
   }, [auto, router]);
   return <div className="arena-refresh">
     <span aria-live="polite">{pending ? (cs ? "Obnovuji…" : "Refreshing…") : auto ? (cs ? "Automatická obnova každých 75 s" : "Refreshes every 75 seconds while visible") : (cs ? "Automatická obnova vypnuta" : "Automatic refresh paused")}</span>
-    <button type="button" className="arena-control" disabled={pending} onClick={() => startTransition(() => router.refresh())}>{cs ? "Obnovit" : "Refresh"}</button>
+    <button type="button" className="arena-control" aria-disabled={pending} onClick={() => { if (!pending) startTransition(() => router.refresh()); }}>{cs ? "Obnovit" : "Refresh"}</button>
     <button type="button" className="arena-control" aria-pressed={auto} onClick={() => setAuto(v => !v)}>{auto ? (cs ? "Pozastavit" : "Pause") : (cs ? "Pokračovat" : "Resume")}</button>
   </div>;
 }
