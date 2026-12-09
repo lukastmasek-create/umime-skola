@@ -14,17 +14,17 @@ const TEXT = {
   badge: tr8("Tvoje soukromí je v bezpečí", "Your privacy is safe", "Deine Privatsphäre ist sicher", "Твоя приватность защищена", "Твою приватність захищено", "プライバシーを守ります", "Tu privacidad está a salvo", "Ta vie privée est protégée"),
   title: tr8("Malé cookies.", "Small cookies.", "Kleine Cookies.", "Маленькие cookie.", "Маленькі cookie.", "小さなクッキー。", "Pequeñas cookies.", "De petits cookies."),
   highlight: tr8("Velká dobrodružství.", "Big adventures.", "Große Abenteuer.", "Большие приключения.", "Великі пригоди.", "大きな冒険。", "Grandes aventuras.", "De grandes aventures."),
-  description: tr8(
-    "Používáme jen nezbytné cookies pro přihlášení, jazyk a ochranu proti botům. Nastavení a herní postup ukládáme do tvého prohlížeče.",
-    "We only use essential cookies for sign-in, language and bot protection. Settings and game progress are saved in your browser.",
-    "Wir verwenden nur notwendige Cookies für Anmeldung, Sprache und Bot-Schutz. Einstellungen und Spielfortschritt speichern wir in deinem Browser.",
-    "Мы используем только необходимые cookie для входа, языка и защиты от ботов. Настройки и игровой прогресс сохраняются в твоём браузере.",
-    "Ми використовуємо лише необхідні cookie для входу, мови та захисту від ботів. Налаштування й ігровий прогрес зберігаються у твоєму браузері.",
-    "ログイン、言語設定、ボット対策に必要なクッキーのみを使います。設定やゲームの進行状況はブラウザーに保存します。",
-    "Solo usamos cookies necesarias para iniciar sesión, el idioma y la protección contra bots. Los ajustes y el progreso se guardan en tu navegador.",
-    "Nous utilisons uniquement les cookies nécessaires à la connexion, à la langue et à la protection contre les robots. Les réglages et la progression sont enregistrés dans ton navigateur.",
-  ),
   essential: tr8("Jen nezbytné cookies", "Essential cookies only", "Nur notwendige Cookies", "Только необходимые cookie", "Лише необхідні cookie", "必要なクッキーのみ", "Solo cookies necesarias", "Cookies nécessaires uniquement"),
+  essentialDetails: tr8(
+    "Pro přihlášení, jazyk a ochranu proti botům. Nastavení a herní postup ukládáme do tvého prohlížeče.",
+    "For sign-in, language, and bot protection. Settings and game progress are saved in your browser.",
+    "Für Anmeldung, Sprache und Bot-Schutz. Einstellungen und Spielfortschritt speichern wir in deinem Browser.",
+    "Для входа, языка и защиты от ботов. Настройки и игровой прогресс сохраняются в твоём браузере.",
+    "Для входу, мови та захисту від ботів. Налаштування й ігровий прогрес зберігаються у твоєму браузері.",
+    "ログイン、言語設定、ボット対策に使います。設定やゲームの進行状況はブラウザーに保存します。",
+    "Para iniciar sesión, recordar el idioma y proteger contra bots. Los ajustes y el progreso se guardan en tu navegador.",
+    "Pour la connexion, la langue et la protection contre les robots. Les réglages et la progression sont enregistrés dans ton navigateur.",
+  ),
   noAds: tr8("Bez reklamních cookies", "No advertising cookies", "Keine Werbe-Cookies", "Без рекламных cookie", "Без рекламних cookie", "広告クッキーなし", "Sin cookies publicitarias", "Sans cookies publicitaires"),
   analytics: tr8("Návštěvnost měříme souhrnně přes Cloudflare, bez cookies a sledování napříč weby.", "Cloudflare measures aggregate traffic without cookies or cross-site tracking.", "Cloudflare misst Besuche zusammengefasst, ohne Cookies oder websiteübergreifendes Tracking.", "Cloudflare измеряет общую посещаемость без cookie и отслеживания между сайтами.", "Cloudflare вимірює загальну відвідуваність без cookie та відстеження між сайтами.", "Cloudflareでクッキーやサイト間追跡を使わず、アクセス数を集計します。", "Cloudflare mide visitas agregadas sin cookies ni seguimiento entre sitios.", "Cloudflare mesure les visites agrégées sans cookies ni suivi entre sites."),
   continue: tr8("Rozumím, jdeme hrát", "Got it, let's play", "Verstanden, los geht’s", "Понятно, начнём играть", "Зрозуміло, нумо грати", "わかった、遊ぼう", "Entendido, a jugar", "Compris, on joue"),
@@ -99,12 +99,22 @@ export function CookieNotice({ locale }: { locale: Locale }) {
           <h2 id="cookie-notice-title" className={`${styles.title} type-display`} tabIndex={-1}>
             {TEXT.title[locale]}<span>{TEXT.highlight[locale]}</span>
           </h2>
-          <p id="cookie-notice-description" className={styles.description}>{TEXT.description[locale]}</p>
-          <div className={styles.features}>
-            <span><b aria-hidden="true">✓</b> {TEXT.essential[locale]}</span>
-            <span><b aria-hidden="true">✓</b> {TEXT.noAds[locale]}</span>
-          </div>
-          <p className={styles.analytics}>{TEXT.analytics[locale]}</p>
+          <ul id="cookie-notice-description" className={styles.summary} role="list">
+            <li>
+              <span className={styles.summaryIcon}><SketchIcon kind="shield" size={20} /></span>
+              <div>
+                <strong>{TEXT.essential[locale]}</strong>
+                <p>{TEXT.essentialDetails[locale]}</p>
+              </div>
+            </li>
+            <li>
+              <span className={styles.summaryIcon}><SketchIcon kind="lock" size={20} /></span>
+              <div>
+                <strong>{TEXT.noAds[locale]}</strong>
+                <p>{TEXT.analytics[locale]}</p>
+              </div>
+            </li>
+          </ul>
           <div className={styles.actions}>
             <button type="button" className={`${styles.control} ${styles.choice} ${styles.primary}`} onClick={dismiss}>
               <span className={styles.sheen} aria-hidden="true" />
