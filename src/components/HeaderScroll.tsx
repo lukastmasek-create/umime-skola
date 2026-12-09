@@ -4,16 +4,16 @@ import { useEffect, useRef } from "react";
 import { useMotionPreference } from "./useMotionPreference";
 
 export function HeaderScroll() {
-  const markerRef = useRef<HTMLSpanElement>(null);
+  const shadeRef = useRef<HTMLSpanElement>(null);
   const reduced = useMotionPreference();
 
   useEffect(() => {
-    const marker = markerRef.current;
-    const header = marker?.closest("header");
+    const shade = shadeRef.current;
+    const header = shade?.closest("header");
     const scroller = document.scrollingElement;
-    if (!marker || !header || !scroller) return;
+    if (!shade || !header || !scroller) return;
 
-    // CSS moves the marker when scroll timelines are available.
+    // CSS reveals the stripe when scroll timelines are available.
     const trackPosition = !reduced && !CSS.supports("animation-timeline: scroll()");
 
     let frame = 0;
@@ -32,13 +32,10 @@ export function HeaderScroll() {
       }
 
       if (!trackPosition) return;
-      if (range < 0 || !resize) {
-        range = scroller.scrollHeight - scroller.clientHeight;
-        marker.toggleAttribute("data-scrollable", range > 0);
-      }
-      const position = range > 0 ? Math.max(0, Math.min(1, top / range)) : 0;
+      if (range < 0 || !resize) range = scroller.scrollHeight - scroller.clientHeight;
+      const position = range > 0 ? Math.max(0, Math.min(1, top / range)) : 1;
       if (position !== lastPosition) {
-        marker.style.setProperty("--site-scroll-position", String(position));
+        shade.style.setProperty("--site-scroll-position", String(position));
         lastPosition = position;
       }
     };
@@ -62,14 +59,13 @@ export function HeaderScroll() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", invalidateRange);
       window.removeEventListener("pageshow", invalidateRange);
-      marker.removeAttribute("data-scrollable");
-      marker.style.removeProperty("--site-scroll-position");
+      shade.style.removeProperty("--site-scroll-position");
     };
   }, [reduced]);
 
   return (
-    <span className="site-scroll-track" aria-hidden="true">
-      <span ref={markerRef} className="site-scroll-marker" />
+    <span className="site-header-underline" aria-hidden="true">
+      <span ref={shadeRef} className="site-header-underline-shade" />
     </span>
   );
 }

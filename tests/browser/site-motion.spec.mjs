@@ -59,20 +59,25 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
   }
 });
 
-test("the header scroll marker and card feedback respect both motion preferences", async ({ page }) => {
+test("the header underline and card feedback respect both motion preferences", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 650 });
   await page.goto("/cs/kurzy");
   const header = page.locator("header.site-header");
-  const marker = header.locator(".site-scroll-marker");
+  const underline = header.locator(".site-header-underline");
+  const shade = underline.locator(".site-header-underline-shade");
+  const revealedFraction = () => shade.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return (box.left - el.parentElement.getBoundingClientRect().left) / box.width;
+  });
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
-  await expect(marker).toHaveCSS("opacity", "1");
-  const initialLeft = await marker.evaluate(el => el.getBoundingClientRect().left);
+  await expect.poll(revealedFraction).toBeCloseTo(0, 2);
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(header).toHaveAttribute("data-scrolled", "");
-  await expect.poll(() => marker.evaluate(el => el.getBoundingClientRect().left)).toBeGreaterThan(initialLeft);
+  await expect.poll(revealedFraction).toBeCloseTo(1, 2);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(marker).toBeHidden();
+  await expect(shade).toBeHidden();
+  await expect(underline).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(header).not.toHaveAttribute("data-scrolled");
   const course = page.locator(".kc-card").nth(1);
@@ -93,5 +98,6 @@ test("the header scroll marker and card feedback respect both motion preferences
   await expect(challenge).toHaveAttribute("aria-selected", "true");
   await expect(challenge.locator("svg")).toHaveCSS("animation-name", "none");
   await expect(page.getByRole("tabpanel").getByRole("listitem").first()).toHaveCSS("animation-name", "none");
-  await expect(marker).toBeHidden();
+  await expect(shade).toBeHidden();
+  await expect(underline).toBeVisible();
 });
