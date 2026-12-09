@@ -13,7 +13,6 @@ import "./home-continue.css";
 import "./home-advent.css";
 import "./home-hero-depth.css";
 import "./home-landscape.css";
-import "./home-design-refresh.css";
 import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
 import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
