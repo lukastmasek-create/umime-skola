@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { call, errorCode } from "./api";
 import { teamsAllError, type TeamsAll } from "@/i18n/teams-more";
@@ -30,6 +30,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
   const [pill, setPill] = useState<"all" | "ok" | "mid" | "out">("all");
   const [q, setQ] = useState("");
   const e = getTeamsEdx(locale);
+  const matrixHeadingId = useId();
 
   useEffect(() => {
     let live = true;
@@ -262,8 +263,8 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
         </ul>
       </section>
 
-      <h3 className="text-lg font-extrabold">{e.rMatrix}</h3>
-      <div className="card overflow-x-auto">
+      <h3 id={matrixHeadingId} className="text-lg font-extrabold">{e.rMatrix}</h3>
+      <div className="card overflow-x-auto" role="region" aria-labelledby={matrixHeadingId} tabIndex={0}>
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead>
             <tr className="border-b-2 border-[var(--border-soft)]">
