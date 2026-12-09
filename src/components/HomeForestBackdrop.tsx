@@ -13,24 +13,36 @@ export function HomeForestBackdrop() {
 
   useEffect(() => {
     const backdrop = forest.current;
-    if (!backdrop) return;
+    const home = backdrop?.parentElement;
+    if (!backdrop || !home) return;
+    const header = document.querySelector(".site-header");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let headerHeight = 0;
     let frame = 0;
 
     function paint() {
       frame = 0;
       if (!backdrop) return;
       const { top, height } = backdrop.getBoundingClientRect();
-      const travel = Math.max(1, height - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, -top / travel));
+      const travel = Math.max(1, height - (window.innerHeight - headerHeight));
+      const progress = Math.max(0, Math.min(1, (headerHeight - top) / travel));
       backdrop.style.setProperty("--meadow-opacity", dissolve(progress, .06, .36).toFixed(3));
       backdrop.style.setProperty("--lake-opacity", dissolve(progress, .52, .9).toFixed(3));
-      backdrop.style.setProperty("--canopy-drift", `${(-56 * dissolve(progress, 0, .35)).toFixed(1)}px`);
     }
 
     function queuePaint() {
       if (!frame) frame = requestAnimationFrame(paint);
     }
+
+    const syncHeaderHeight = () => {
+      if (!header) return;
+      headerHeight = header.getBoundingClientRect().height;
+      home.style.setProperty("--home-header-height", `${headerHeight}px`);
+      if (backdrop.hasAttribute("data-cinematic")) queuePaint();
+    };
+    const headerSize = new ResizeObserver(syncHeaderHeight);
+    if (header) headerSize.observe(header, { box: "border-box" });
+    syncHeaderHeight();
 
     const size = new ResizeObserver(queuePaint);
     function syncMotion() {
@@ -56,6 +68,8 @@ export function HomeForestBackdrop() {
     reduced.addEventListener("change", syncMotion);
     syncMotion();
     return () => {
+      headerSize.disconnect();
+      home.style.removeProperty("--home-header-height");
       size.disconnect();
       setting.disconnect();
       reduced.removeEventListener("change", syncMotion);

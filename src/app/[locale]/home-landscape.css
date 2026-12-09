@@ -4,13 +4,17 @@ body:has(> main.world > .home-landscape) {
   --journey-width: 76rem;
   --journey-gutter: clamp(1rem, 4vw, 3rem);
 }
-.space-page.home-landscape { padding-block-start: 0; }
+.space-page.home-landscape {
+  --home-header-height: 72px;
+  --home-viewport: max(0px, 100dvh - var(--home-header-height));
+  padding-block-start: 0;
+}
 .home-landscape .home-panorama {
   --panorama-fade: clamp(2.5rem, 9vw, 7rem);
   display: grid;
   align-content: end;
-  min-height: min(52rem, 85svh);
-  padding-block-start: clamp(8rem, 26svh, 20rem);
+  min-block-size: var(--home-viewport);
+  padding-block-start: min(26svh, 20rem);
 }
 .home-landscape .home-panorama::before {
   content: "";
@@ -110,12 +114,13 @@ body:has(> main.world > .home-landscape) {
   .home-landscape.home-px .home-hero-actions { width: min(100%, 38rem); }
 }
 @media (width <= 40rem) {
-  .home-landscape .home-panorama { min-height: 0; padding-block-start: clamp(8rem, 44vw, 17rem); }
+  .home-landscape .home-panorama { padding-block-start: min(22svh, 44vw, 17rem); }
   .home-landscape.home-px .home-hero-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
   .home-landscape .home-hero-action { padding: .8rem 1rem; min-height: 3rem; }
 }
 
 @media (width < 40rem) {
+  .space-page.home-landscape { --home-header-height: 62px; }
   body:has(main.world > .home-landscape) .site-header.chrome-px .site-header-in > .site-logo {
     display: inline-flex;
     align-items: center;

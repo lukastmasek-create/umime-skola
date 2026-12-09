@@ -326,6 +326,6 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-The opening is a full-width forest panorama. Keep the existing headline, course and group-play actions at its lower edge, with the subtitle and registration link in the same caption area. Let the caption grow on small screens and for longer translations. The companion, dashboard and personal learning panels follow the opening.
+The opening forest panorama fills the viewport below the header using the glade illustration. Keep the existing headline, course and group-play actions at its lower edge, with the subtitle and registration link in the same caption area. Let the caption grow on small screens and for longer translations. The companion, dashboard and personal learning panels follow the opening.
 
 The visitor moves from a glade through a meadow to a lake. Use the existing illustrated landscapes as overlapping planes, with a static version when motion is reduced or disabled. Each lobby tab lays out its existing destinations along a connected trail. Alternate the cards on wide screens and keep a single column with a rail near the edge on phones. Use stepped frames and solid surfaces behind text. Keep the shortcuts compact and preserve direct links, keyboard tab navigation, and the same content for touch and pointer users.
