@@ -1,14 +1,25 @@
 "use client";
 
 import { Glyph } from "./Glyph";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { DndContext, DragOverlay, KeyboardSensor, PointerSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent, type DragStartEvent } from "@dnd-kit/core";
 import { tfill } from "@/i18n/teams";
 import type { TeamsAll } from "@/i18n/teams-more";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import { getTeamsEdx } from "@/i18n/teams-edx";
 import { AvatarStack, Badge } from "./ui";
 import { field, type Member, type Team } from "./types";
+
+const noGroupMatches = tr8(
+  "Hledání neodpovídá žádná skupina.", "No groups match your search.",
+  "Keine Gruppe entspricht deiner Suche.", "По вашему запросу группы не найдены.",
+  "За вашим запитом груп не знайдено.", "検索条件に一致するグループがありません。",
+  "Ningún grupo coincide con tu búsqueda.", "Aucun groupe ne correspond à ta recherche.",
+);
+const clearGroupSearch = tr8(
+  "Vymazat hledání", "Clear search", "Suche leeren", "Очистить поиск",
+  "Очистити пошук", "検索をクリア", "Borrar búsqueda", "Effacer la recherche",
+);
 
 type Post = (body: object) => Promise<boolean>;
 
@@ -42,6 +53,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
   const [adding, setAdding] = useState(false);
   const [count, setCount] = useState(3);
   const [q, setQ] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const [dragging, setDragging] = useState<Member | null>(null);
   // Okamžité přesunutí při puštění; zruší se, až server odpoví a tým se znovu načte.
@@ -68,6 +80,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
   const onStart = (ev: DragStartEvent) => setDragging(students.find((x) => x.id === ev.active.id) ?? null);
 
   const groups = team.groups.filter((g) => !q.trim() || g.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const noMatches = q.trim() !== "" && team.groups.length > 0 && groups.length === 0;
   const ungrouped = students.filter((s) => !groupOf(s));
 
   return (
@@ -75,7 +88,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-2xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>{t.tabGroups}</h2>
         <span className="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-xs font-bold text-[var(--muted)]">{students.length} {e.gStudents}</span>
-        <input value={q} onChange={(ev) => setQ(ev.target.value)} placeholder={e.gSearch} aria-label={e.gSearch} className={`${field} w-56 !rounded-full`} />
+        <input ref={searchRef} value={q} onChange={(ev) => setQ(ev.target.value)} placeholder={e.gSearch} aria-label={e.gSearch} className={`${field} w-56 !rounded-full`} />
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <form
             className="flex items-center gap-1.5 rounded-full bg-[var(--surface)] p-1 pl-3"
@@ -115,6 +128,17 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
         )}
 
         {team.groups.length === 0 && <p className="card p-6 text-center text-[var(--muted)]">{t.noGroups}</p>}
+        <div className={noMatches ? "card flex flex-wrap items-center gap-3 p-4" : "sr-only"}>
+          <p role="status" aria-atomic="true" className="text-sm text-[var(--muted)]">
+            {noMatches ? noGroupMatches[locale] : ""}
+          </p>
+          {noMatches && (
+            <button type="button" className="min-h-11 rounded-full bg-[var(--surface-muted)] px-4 py-2 text-sm font-bold"
+              onClick={() => { setQ(""); searchRef.current?.focus(); }}>
+              {clearGroupSearch[locale]}
+            </button>
+          )}
+        </div>
         <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {groups.map((g) => {
             const members = students.filter((s) => groupOf(s) === g.id);
