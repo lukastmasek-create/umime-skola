@@ -118,6 +118,14 @@ body:has(> main.world > .home-landscape) {
   overscroll-behavior: contain;
 }
 .home-guide-dialog::backdrop { background: #050d1cbd; }
+
+@media (forced-colors: active) {
+  /* The gradient frame and translucent backdrop do not give a visible edge here. */
+  .home-guide-dialog {
+    background-color: Canvas;
+    border: 2px solid CanvasText;
+  }
+}
 .home-guide-card {
   --frame-edge: linear-gradient(135deg, #ffdb86, var(--home-line) 60%);
   --frame-fill: linear-gradient(145deg, var(--home-panel), var(--home-panel-deep));
