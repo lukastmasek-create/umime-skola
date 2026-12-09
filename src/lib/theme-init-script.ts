@@ -10,8 +10,6 @@ export const THEME_INIT_SCRIPT = `(function(){
     if (font === 'classic') root.setAttribute('data-font', font);
     var fontSize = localStorage.getItem('fontSize');
     if (fontSize === 'small' || fontSize === 'large') root.setAttribute('data-font-size', fontSize);
-    var accent = localStorage.getItem('accent');
-    if (accent && /^#[0-9a-f]{6}$/.test(accent)) root.style.setProperty('--user-accent', accent);
     if (localStorage.getItem('contrast') === 'high') root.setAttribute('data-contrast', 'high');
     if (localStorage.getItem('links') === 'underline') root.setAttribute('data-links', 'underline');
     if (localStorage.getItem('spacing') === 'wide') root.setAttribute('data-spacing', 'wide');

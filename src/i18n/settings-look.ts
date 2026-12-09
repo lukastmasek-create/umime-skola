@@ -4,9 +4,6 @@ import type { Locale } from "./config";
 export type SettingsLookText = {
   themes: string;
   themesHint: string;
-  accent: string;
-  accentHint: string;
-  customColor: string;
   fontStyleHint: string;
   fontSizeHint: string;
   group: string;
@@ -51,10 +48,7 @@ export type SettingsLookText = {
 const texts: Record<Locale, SettingsLookText> = {
   cs: {
     themes: "Motiv",
-    themesHint: "Vyber si styl nebo si uprav vlastní motiv.",
-    accent: "Akcentní barva",
-    accentHint: "Použij systémovou nebo vlastní akcentní barvu.",
-    customColor: "Vlastní barva",
+    themesHint: "Vyber si styl.",
     fontStyleHint: "Hravé písmo pro nadpisy, nebo klasické.",
     fontSizeHint: "Zvětší nebo zmenší text na celé stránce.",
     group: "Obecné",
@@ -81,7 +75,7 @@ const texts: Record<Locale, SettingsLookText> = {
     privacyPolicy: "Zásady ochrany soukromí",
     terms: "Podmínky použití",
     resetTitle: "Místní nastavení",
-    resetHint: "Vzhled, akcentní barva, přístupnost a animace se ukládají jen v tomto prohlížeči. Tady je smažeš.",
+    resetHint: "Vzhled, přístupnost a animace se ukládají jen v tomto prohlížeči. Tady je smažeš.",
     resetBtn: "Obnovit výchozí nastavení",
     notify: "Oznámení",
     notifyHint: "E-mailové připomínky. Ve výchozím stavu jsou vypnuté.",
@@ -92,10 +86,7 @@ const texts: Record<Locale, SettingsLookText> = {
   },
   en: {
     themes: "Themes",
-    themesHint: "Choose your style or customize your theme.",
-    accent: "Accent Colors",
-    accentHint: "Use system or custom accent colors.",
-    customColor: "Custom Color",
+    themesHint: "Choose your style.",
     fontStyleHint: "Playful headings or a classic look.",
     fontSizeHint: "Makes text on the whole site bigger or smaller.",
     group: "General",
@@ -122,7 +113,7 @@ const texts: Record<Locale, SettingsLookText> = {
     privacyPolicy: "Privacy policy",
     terms: "Terms of use",
     resetTitle: "Local settings",
-    resetHint: "Appearance, accent color, accessibility and animations are stored only in this browser. Clear them here.",
+    resetHint: "Appearance, accessibility and animations are stored only in this browser. Clear them here.",
     resetBtn: "Restore default settings",
     notify: "Notifications",
     notifyHint: "Email reminders. They are off by default.",
@@ -133,10 +124,7 @@ const texts: Record<Locale, SettingsLookText> = {
   },
   de: {
     themes: "Designs",
-    themesHint: "Wähle deinen Stil oder passe dein Design an.",
-    accent: "Akzentfarben",
-    accentHint: "System- oder eigene Akzentfarbe verwenden.",
-    customColor: "Eigene Farbe",
+    themesHint: "Wähle deinen Stil.",
     fontStyleHint: "Verspielte Überschriften oder klassisch.",
     fontSizeHint: "Macht den Text auf der ganzen Seite größer oder kleiner.",
     group: "Allgemein",
@@ -163,7 +151,7 @@ const texts: Record<Locale, SettingsLookText> = {
     privacyPolicy: "Datenschutzerklärung",
     terms: "Nutzungsbedingungen",
     resetTitle: "Lokale Einstellungen",
-    resetHint: "Aussehen, Akzentfarbe, Barrierefreiheit und Animationen werden nur in diesem Browser gespeichert. Hier löschst du sie.",
+    resetHint: "Aussehen, Barrierefreiheit und Animationen werden nur in diesem Browser gespeichert. Hier löschst du sie.",
     resetBtn: "Standardeinstellungen wiederherstellen",
     notify: "Benachrichtigungen",
     notifyHint: "E-Mail-Erinnerungen. Standardmäßig ausgeschaltet.",
@@ -174,10 +162,7 @@ const texts: Record<Locale, SettingsLookText> = {
   },
   ru: {
     themes: "Темы",
-    themesHint: "Выбери стиль или настрой тему.",
-    accent: "Акцентные цвета",
-    accentHint: "Системный или свой акцентный цвет.",
-    customColor: "Свой цвет",
+    themesHint: "Выбери стиль.",
     fontStyleHint: "Игривые заголовки или классика.",
     fontSizeHint: "Увеличивает или уменьшает текст на всём сайте.",
     group: "Общие",
@@ -204,7 +189,7 @@ const texts: Record<Locale, SettingsLookText> = {
     privacyPolicy: "Политика конфиденциальности",
     terms: "Условия использования",
     resetTitle: "Локальные настройки",
-    resetHint: "Внешний вид, акцентный цвет, доступность и анимации хранятся только в этом браузере. Здесь их можно стереть.",
+    resetHint: "Внешний вид, доступность и анимации хранятся только в этом браузере. Здесь их можно стереть.",
     resetBtn: "Сбросить настройки",
     notify: "Уведомления",
     notifyHint: "Напоминания по e-mail. По умолчанию выключены.",
@@ -215,10 +200,7 @@ const texts: Record<Locale, SettingsLookText> = {
   },
   uk: {
     themes: "Тема",
-    themesHint: "Обери стиль або налаштуй власну тему.",
-    accent: "Акцентний колір",
-    accentHint: "Використовуй системний або власний акцентний колір.",
-    customColor: "Власний колір",
+    themesHint: "Обери стиль.",
     fontStyleHint: "Грайливий шрифт для заголовків або класичний.",
     fontSizeHint: "Збільшує або зменшує текст на всій сторінці.",
     group: "Загальне",
@@ -245,7 +227,7 @@ const texts: Record<Locale, SettingsLookText> = {
     privacyPolicy: "Політика конфіденційності",
     terms: "Умови використання",
     resetTitle: "Локальні налаштування",
-    resetHint: "Вигляд, акцентний колір, доступність і анімації зберігаються лише в цьому браузері. Очисти їх тут.",
+    resetHint: "Вигляд, доступність і анімації зберігаються лише в цьому браузері. Очисти їх тут.",
     resetBtn: "Відновити типові налаштування",
     notify: "Сповіщення",
     notifyHint: "Нагадування на e-mail. За замовчуванням вимкнені.",
@@ -256,10 +238,7 @@ const texts: Record<Locale, SettingsLookText> = {
   },
   ja: {
     themes: "テーマ",
-    themesHint: "スタイルを選ぶか、テーマを自分で調整できます。",
-    accent: "アクセントカラー",
-    accentHint: "システムのアクセントカラーか、自分で選んだ色を使えます。",
-    customColor: "カスタムカラー",
+    themesHint: "スタイルを選べます。",
     fontStyleHint: "見出しを遊び心のある書体にするか、クラシックな書体にします。",
     fontSizeHint: "サイト全体の文字を大きくまたは小さくします。",
     group: "一般",
@@ -286,7 +265,7 @@ const texts: Record<Locale, SettingsLookText> = {
     privacyPolicy: "プライバシーポリシー",
     terms: "利用規約",
     resetTitle: "ローカル設定",
-    resetHint: "外観、アクセントカラー、アクセシビリティ、アニメーションは、このブラウザにのみ保存されます。ここで消去できます。",
+    resetHint: "外観、アクセシビリティ、アニメーションは、このブラウザにのみ保存されます。ここで消去できます。",
     resetBtn: "初期設定に戻す",
     notify: "通知",
     notifyHint: "メールでのお知らせです。初期設定ではオフになっています。",
@@ -297,10 +276,7 @@ const texts: Record<Locale, SettingsLookText> = {
   },
   es: {
     themes: "Temas",
-    themesHint: "Elige tu estilo o personaliza tu tema.",
-    accent: "Colores de acento",
-    accentHint: "Usa el color de acento del sistema o uno personalizado.",
-    customColor: "Color personalizado",
+    themesHint: "Elige tu estilo.",
     fontStyleHint: "Títulos juguetones o un estilo clásico.",
     fontSizeHint: "Hace el texto de toda la web más grande o más pequeño.",
     group: "General",
@@ -327,7 +303,7 @@ const texts: Record<Locale, SettingsLookText> = {
     privacyPolicy: "Política de privacidad",
     terms: "Condiciones de uso",
     resetTitle: "Ajustes locales",
-    resetHint: "El aspecto, el color de acento, la accesibilidad y las animaciones solo se guardan en este navegador. Bórralos aquí.",
+    resetHint: "El aspecto, la accesibilidad y las animaciones solo se guardan en este navegador. Bórralos aquí.",
     resetBtn: "Restaurar los ajustes predeterminados",
     notify: "Notificaciones",
     notifyHint: "Recordatorios por correo. Están desactivados por defecto.",
@@ -338,10 +314,7 @@ const texts: Record<Locale, SettingsLookText> = {
   },
   fr: {
     themes: "Thèmes",
-    themesHint: "Choisis ton style ou personnalise ton thème.",
-    accent: "Couleurs d'accent",
-    accentHint: "Utilise la couleur d'accent du système ou une couleur personnalisée.",
-    customColor: "Couleur personnalisée",
+    themesHint: "Choisis ton style.",
     fontStyleHint: "Titres ludiques ou style classique.",
     fontSizeHint: "Agrandit ou réduit le texte de tout le site.",
     group: "Général",
@@ -368,7 +341,7 @@ const texts: Record<Locale, SettingsLookText> = {
     privacyPolicy: "Politique de confidentialité",
     terms: "Conditions d'utilisation",
     resetTitle: "Paramètres locaux",
-    resetHint: "L'apparence, la couleur d'accent, l'accessibilité et les animations ne sont enregistrées que dans ce navigateur. Efface-les ici.",
+    resetHint: "L'apparence, l'accessibilité et les animations ne sont enregistrées que dans ce navigateur. Efface-les ici.",
     resetBtn: "Rétablir les paramètres par défaut",
     notify: "Notifications",
     notifyHint: "Rappels par e-mail. Désactivés par défaut.",

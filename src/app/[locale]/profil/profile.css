@@ -21,9 +21,9 @@
   --border-soft: #485f82;
   --edge: #6a86a9;
   --shadow-ink: #071226;
-  --brand-50: color-mix(in srgb, var(--user-accent, var(--profile-violet)) 18%, var(--surface));
-  --brand-500: color-mix(in srgb, var(--user-accent, var(--profile-violet)) 45%, white);
-  --brand-600: color-mix(in srgb, var(--user-accent, var(--profile-violet)) 30%, white);
+  --brand-50: color-mix(in srgb, var(--profile-violet) 18%, var(--surface));
+  --brand-500: color-mix(in srgb, var(--profile-violet) 45%, white);
+  --brand-600: color-mix(in srgb, var(--profile-violet) 30%, white);
   --accent-yellow: var(--profile-gold);
   --accent-green: #217656;
   --success-text: var(--profile-mint);

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("strong text contrast survives a different theme, size, and custom accent", async ({ page }) => {
+test("light theme stays readable with a larger font and ignores a saved accent", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
     localStorage.setItem("theme", "light");
@@ -9,6 +9,7 @@ test("strong text contrast survives a different theme, size, and custom accent",
   });
   await page.setViewportSize({ width: 360, height: 900 });
   await page.goto("/fr/prihlaseni");
+  await expect(page.locator("html")).toHaveCSS("--user-accent", "");
 
   const selected = page.getByRole("radio", { checked: true });
   await expect(selected).toBeVisible();

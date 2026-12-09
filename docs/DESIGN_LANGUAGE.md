@@ -4,7 +4,7 @@
 
 Use Onest for body copy, form labels, and dense controls. Use the playful display fonts for headings and prominent navigation, with more room between letters and a thin black outline behind light lettering on dark surfaces. The classic setting uses Onest throughout. The smallest UI tier is 1rem (17px at the default setting and 16px with the smaller preset). Use the shared type tiers so the larger preset also scales labels, inputs, and help text. Let translated labels wrap and avoid fixed heights on controls that can span two lines.
 
-Use light text over dark panels and dark text on sufficiently bright fills. Actions retain their original solid colors or gradients, with labels chosen for contrast. Use separate tokens for colored text and solid fills, including custom user accents, so legibility does not depend on the selected hue. Place essential chart and diagram information in readable HTML when the graphic scales down.
+Use light text over dark panels and dark text on sufficiently bright fills. Actions retain their original solid colors or gradients, with labels chosen for contrast. Use separate tokens for colored text and solid fills, so legibility does not depend on the selected hue. Place essential chart and diagram information in readable HTML when the graphic scales down.
 
 ## PRO tariff comparison (2026-12-01)
 

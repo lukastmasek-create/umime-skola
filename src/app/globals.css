@@ -160,22 +160,6 @@ html[data-font="classic"] {
   --cat-5: #9085e9;
 }
 
-/* The selected accent supplies the hue. Text and filled controls need different shades. */
-:root[style*="--user-accent"] {
-  --brand-fill: color-mix(in srgb, var(--user-accent) 42%, #090b18);
-  --brand-500: color-mix(in srgb, var(--user-accent) 41%, #111322);
-  --brand-600: color-mix(in srgb, var(--user-accent) 36%, #111322);
-  --brand-700: color-mix(in srgb, var(--user-accent) 30%, #111322);
-  --brand-50: color-mix(in srgb, var(--user-accent) 9%, var(--surface));
-  --brand-100: color-mix(in srgb, var(--user-accent) 14%, var(--surface));
-}
-
-:root:not([data-theme="light"])[style*="--user-accent"] {
-  --brand-500: color-mix(in srgb, var(--user-accent) 28%, white);
-  --brand-600: color-mix(in srgb, var(--user-accent) 23%, white);
-  --brand-700: color-mix(in srgb, var(--user-accent) 17%, white);
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

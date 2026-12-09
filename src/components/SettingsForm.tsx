@@ -17,7 +17,6 @@ import { PrivacySection } from "@/components/settings/PrivacySection";
 import { ParentalSection } from "@/components/settings/ParentalSection";
 import { PreviewCard, SegmentedPills, SettingRow, ThemeMini } from "@/components/settings/ui-kit";
 import { getSettingsLookText } from "@/i18n/settings-look";
-import { ACCENT_PRESETS, DEFAULT_ACCENT, applyAccent, normalizeHex } from "@/lib/accent";
 import "./account-surfaces.css";
 
 type Theme = "light" | "dark" | "system";
@@ -58,8 +57,6 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
   const [theme, setTheme] = useState<Theme>("system");
   const [font, setFont] = useState<FontStyle>("playful");
   const [fontSize, setFontSize] = useState<FontSize>("medium");
-  const [accent, setAccent] = useState<string | null>(null);
-  const [accentInput, setAccentInput] = useState(DEFAULT_ACCENT.slice(1));
   const [saved, setSaved] = useState(false);
   const [section, setSection] = useState<Section>("graphics");
   const look = getSettingsLookText(locale);
@@ -76,11 +73,6 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
       if (storedFont === "classic") setFont("classic");
       const storedSize = localStorage.getItem("fontSize");
       if (storedSize === "small" || storedSize === "large") setFontSize(storedSize);
-      const storedAccent = localStorage.getItem("accent");
-      if (storedAccent && /^#[0-9a-f]{6}$/.test(storedAccent)) {
-        setAccent(storedAccent);
-        setAccentInput(storedAccent.slice(1));
-      }
     } catch {
       // localStorage may be unavailable (private mode) — defaults stay.
     }
@@ -140,19 +132,6 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
     flashSaved();
   }
 
-  function applyAccentColor(hex: string | null) {
-    setAccent(hex);
-    if (hex) setAccentInput(hex.slice(1));
-    try {
-      if (hex) localStorage.setItem("accent", hex);
-      else localStorage.removeItem("accent");
-    } catch {
-      // ignore
-    }
-    applyAccent(hex);
-    flashSaved();
-  }
-
   function switchLanguage(next: Locale) {
     setLocaleCookie(next);
     const rest = pathname?.replace(/^\/(cs|en|de|ru|uk|ja|es|fr)/, "") || "";
@@ -189,57 +168,6 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
               <PreviewCard active={theme === "system"} name="settings-theme" value="system" onChange={() => applyTheme("system")} label={dict.settings.themeSystem}>
                 <ThemeMini mode="split" />
               </PreviewCard>
-            </div>
-          </SettingRow>
-
-          <SettingRow
-            title={look.accent}
-            hint={look.accentHint}
-            control={
-              <div className="flex flex-wrap items-center gap-2.5">
-                {ACCENT_PRESETS.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-label={c}
-                    aria-pressed={accent === c}
-                    onClick={() => applyAccentColor(c)}
-                    className={`h-6 w-6 rounded-full transition-transform hover:scale-110 ${accent === c ? "ring-2 ring-[var(--foreground)] ring-offset-2 ring-offset-[var(--surface)]" : ""}`}
-                    style={{ background: c }}
-                  />
-                ))}
-              </div>
-            }
-          >
-            <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
-              <span className="text-xs text-[var(--faint)]">{look.customColor}</span>
-              <label className="flex items-center gap-1 rounded-lg border border-[var(--field-border)] bg-[var(--surface)] px-2.5 py-1.5 text-sm font-medium">
-                #
-                <input
-                  value={accentInput}
-                  maxLength={6}
-                  inputMode="text"
-                  aria-label={look.customColor}
-                  onChange={(e) => {
-                    setAccentInput(e.target.value.replace(/[^0-9a-fA-F]/g, ""));
-                    const hex = normalizeHex(e.target.value);
-                    if (hex && e.target.value.replace(/^#/, "").length === 6) applyAccentColor(hex);
-                  }}
-                  className="w-16 bg-transparent uppercase outline-none"
-                />
-              </label>
-              <button
-                type="button"
-                aria-label={look.customColor}
-                onClick={() => applyAccentColor(normalizeHex(accentInput) ?? DEFAULT_ACCENT)}
-                className="h-6 w-6 rounded-full ring-2 ring-[var(--foreground)] ring-offset-2 ring-offset-[var(--surface)]"
-                style={{ background: normalizeHex(accentInput) ?? DEFAULT_ACCENT }}
-              />
-              {accent && (
-                <button type="button" onClick={() => applyAccentColor(null)} className="text-xs font-medium text-[var(--brand-600)] underline">
-                  ✕
-                </button>
-              )}
             </div>
           </SettingRow>
 
