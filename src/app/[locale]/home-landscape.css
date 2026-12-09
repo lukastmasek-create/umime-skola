@@ -185,6 +185,17 @@ body:has(> main.world > .home-landscape) {
 }
 .home-landscape #home-lobby-intro > .home-dashboard-entry-depth { max-width: none; margin: 0; }
 .home-landscape #home-lobby-intro > section { width: 100%; min-width: 0; max-width: none; margin: 0; padding: 0; }
+/* Keep the dashboard and resume cards grouped when forced colors remove gradient frames. */
+@media (forced-colors: active) {
+  .home-landscape.home-px #home-lobby-intro .home-dashboard-entry.home-main-frame {
+    clip-path: none;
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+  .home-landscape.home-px #home-lobby-intro .home-dashboard-entry.home-main-frame::before {
+    display: none;
+  }
+}
 .home-landscape .home-daily-status:empty { display: none; }
 .home-landscape .home-continue-depth { max-width: none; }
 .home-landscape .home-advent-depth { max-width: none; }
