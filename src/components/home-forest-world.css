@@ -102,17 +102,25 @@
   display: block;
   image-rendering: pixelated;
 }
-/* Fade the lower bank into the footer behind its existing links. */
+/* Give the lakeshore its own space so the links never obscure the artwork. */
 body:has(> main.world > .home-landscape) { --journey-lake: url("/home/ucime/bg-lake-full.webp"); }
-body:has(.home-landscape) > footer.site-footer.chrome-px {
-  background: linear-gradient(#101e2d, #101e2dc9 12%, #101e2d50 55%, #101e2da6),
-    var(--journey-lake) 63% 75% / cover no-repeat #101e2d !important;
-  background-size: auto, cover !important;
+body:has(> main.world > .home-landscape) > footer.site-footer.chrome-px {
+  background: #101e2d !important;
+}
+body:has(> main.world > .home-landscape) > footer.site-footer.chrome-px::before {
+  content: "";
+  display: block;
+  position: static;
+  width: min(100%, 56rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  background: var(--journey-lake) center / contain no-repeat;
 }
 body:has(.home-landscape) > .site-footer .sf-wrap {
   max-width: var(--journey-width);
   padding-inline: var(--journey-gutter);
-  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
 }
 body:has(.home-landscape) > footer.site-footer.chrome-px :is(.sf-scene, .chrome-sky, .sf-ground) { display: none; }
 @media (max-width: 760px) {
