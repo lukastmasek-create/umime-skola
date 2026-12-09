@@ -24,6 +24,10 @@ const TEXT = {
     "Пропущене віконце", "開けそびれた扉", "Ventana perdida", "Case manquée",
   ),
   ready: tr8("Klepni a otevři", "Tap to open", "Zum Öffnen tippen", "Нажми, чтобы открыть", "Натисни, щоб відкрити", "タップして開ける", "Toca para abrir", "Touche pour ouvrir"),
+  opening: tr8(
+    "Otevírám okénko {d}…", "Opening door {d}…", "Türchen {d} wird geöffnet…", "Открываем окошко {d}…",
+    "Відкриваємо віконце {d}…", "{d}日目の扉を開けています…", "Abriendo la ventana {d}…", "Ouverture de la case {d}…",
+  ),
   opened: tr8("Otevřeno: {n} bodů", "Opened: {n} points", "Geöffnet: {n} Punkte", "Открыто: {n} баллов", "Відкрито: {n} балів", "開封済み：{n}ポイント", "Abierta: {n} puntos", "Ouverte : {n} points"),
   unit: tr8("bodů", "points", "Punkte", "баллов", "балів", "ポイント", "puntos", "points"),
   won: tr8(

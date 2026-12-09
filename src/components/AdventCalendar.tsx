@@ -297,8 +297,9 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   const opened = new Set(state.opened);
   const todayOpen = opened.has(state.today);
   const finished = state.today > ADVENT_DOORS || (state.today === ADVENT_DOORS && todayOpen);
-  const status =
-    message?.today === state.today
+  const status = busy !== null
+    ? { text: fillAdvent(t.opening, { d: busy }), error: false }
+    : message?.today === state.today
       ? message
       : finished
         ? { text: t.finished, error: false }
@@ -548,6 +549,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
               const isOpen = opened.has(day);
               const isToday = !isOpen && canOpenDoor(day, state.today);
               const locked = !isOpen && !isToday;
+              const opening = busy === day && !isOpen;
               const lockText = day < state.today ? t.missed : fillAdvent(t.locked, { d: day });
               const prize = adventPrize(day);
               const amount = prize?.points ?? 0;
@@ -579,9 +581,9 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     className={classes}
-                    aria-disabled={locked || undefined}
+                    aria-disabled={locked || opening || undefined}
                     aria-label={label}
-                    title={locked ? `${lockText}${hasGift ? ` · ${t.special}` : ""}` : isOpen ? giftNames || undefined : t.ready}
+                    title={locked ? `${lockText}${hasGift ? ` · ${t.special}` : ""}` : isOpen ? giftNames || undefined : opening ? fillAdvent(t.opening, { d: day }) : t.ready}
                     onClick={() => {
                       if (suppressClick.current) return;
                       if (locked) nudge(day, state.today, lockText);
