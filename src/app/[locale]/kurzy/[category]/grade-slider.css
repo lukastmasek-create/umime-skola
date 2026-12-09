@@ -54,6 +54,15 @@
 /* Without JavaScript there is no thumb, so the selected option carries the highlight itself. */
 .gs-track:not([data-js]) .gs-opt[aria-current="page"] { background: linear-gradient(180deg, var(--catalog-accent-top), var(--catalog-accent)); box-shadow: inset 0 2px var(--catalog-accent-glint), 0 2px 0 var(--catalog-accent-edge); }
 
+@media (forced-colors: active) {
+  /* Keep the committed grade visible when the accent thumb loses its fill. */
+  .gs-opt[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .gs-track[data-ready] .gs-thumb { transition: transform 0.4s cubic-bezier(0.3, 1.35, 0.5, 1), width 0.4s cubic-bezier(0.3, 1.35, 0.5, 1); }
   :root:not([data-motion="off"]) .gs-opt { transition: color 0.25s ease, background-color 0.2s ease; }
