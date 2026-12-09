@@ -6,6 +6,7 @@ import { SpaceShell } from "@/components/SpaceShell";
 import { SketchIcon } from "@/components/SketchIcons";
 import { isLocale, type Locale } from "@/i18n/config";
 import { siteSearch as t } from "@/i18n/site-search";
+import { getDailyQuizText } from "@/i18n/daily-quiz";
 import { getEscapeText } from "@/i18n/escape";
 import { getIdleText } from "@/i18n/idle";
 import { getLiveText } from "@/i18n/live";
@@ -34,6 +35,7 @@ type SearchResult = { title: string; description: string | null; href: string };
 function getSearchGames(locale: Locale, prefix: string): SearchResult[] {
   const live = getLiveText(locale);
   return [
+    { title: getDailyQuizText(locale).title, description: null, href: `${prefix}/denni-kviz` },
     ...getIdleText(locale).games.flatMap((game, i) => gameSlugs[i] ? [{ title: game.name, description: game.description, href: `${prefix}/stale-hry/${gameSlugs[i]}` }] : []),
     ...getEscapeText(locale).list.rooms.filter(room => room.available).map(room => ({ title: room.name, description: room.description, href: `${prefix}/unikovky/${room.id}` })),
     ...MODES.map(mode => ({ title: live.create.modes[mode].name, description: live.create.modes[mode].description, href: `${prefix}/hrat-spolecne/nova?mode=${mode}` })),
