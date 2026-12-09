@@ -121,6 +121,18 @@
   background: #fff;
 }
 
+@media (forced-colors: active) {
+  /* The thumb must stay visible when the browser replaces both backgrounds. */
+  .settings-switch > span {
+    box-sizing: border-box;
+    border: 2px solid ButtonText;
+  }
+
+  .settings-switch[aria-disabled="true"] > span {
+    border-color: GrayText;
+  }
+}
+
 @media (min-width: 58rem) {
   .settings-grid { grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr); }
   .settings-nav { grid-template-columns: minmax(0, 1fr); }
