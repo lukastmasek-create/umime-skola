@@ -1941,11 +1941,6 @@ a:hover .eco-ico,
 }
 
 /* Farma: zralá plodina jemně poskakuje */
-.farm-plot {
-  background-image: url(/farm/soil.webp);
-  background-position: center;
-  background-size: cover;
-}
 .farm-voxel-grow {
   animation: farm-voxel-grow .56s steps(6, end) both;
 }

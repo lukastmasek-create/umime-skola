@@ -110,12 +110,6 @@
   box-shadow: 0 3px var(--game-ink);
 }
 
-.idle-farm-banner > * {
-  inline-size: 100%;
-  block-size: clamp(5rem, 16vw, 13rem);
-  object-fit: cover;
-}
-
 .idle-city-map {
   block-size: clamp(19rem, 54svh, 36rem);
 }

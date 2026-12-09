@@ -1,0 +1,384 @@
+:root:not([data-theme="light"]) .farm-page {
+  --scenery-sky: #142033;
+  --scenery-ground: #0a1321;
+  --scenery-secondary: #4a7569;
+}
+
+.farm-page .game-shell { max-inline-size: 80rem; }
+
+.farm-page .game-page {
+  --farm-gap: clamp(.6rem, 1.4vw, 1rem);
+  --farm-padding: clamp(.65rem, 1.6vw, 1.15rem);
+  --farm-selected: color-mix(in srgb, var(--game-gold) 15%, var(--surface));
+}
+
+.farm-page .game-page :is(.game-page-toolbar, .fs-bar) {
+  justify-content: space-between;
+  gap: .55rem;
+  margin-block-end: var(--farm-gap);
+}
+
+.farm-page .game-page :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px !important;
+  background: var(--surface);
+  color: var(--foreground);
+  font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.farm-page .game-page :is(.game-page-toolbar, .fs-bar) > :is(a, button):is(:hover, :focus-visible) {
+  border-color: var(--focus-ring);
+}
+
+.farm-page .game-page :is(.game-page-toolbar, .fs-bar) > button { margin-inline-start: auto; }
+
+.farm-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: .45rem;
+  margin-block-end: var(--farm-gap);
+  padding: clamp(.85rem, 2.4vw, 2rem);
+  border: 1px solid var(--border-soft);
+  border-block-start: 3px solid var(--idle-accent);
+  border-radius: 10px;
+  corner-shape: notch;
+  background: var(--surface);
+  box-shadow: inset 0 1px #ffffff18, 0 4px var(--game-ink);
+}
+
+.farm-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 49%;
+  background:
+    linear-gradient(90deg, var(--surface), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--surface) 17%, transparent), color-mix(in srgb, var(--surface) 25%, transparent)),
+    url("/farm/hero.webp") center 48% / cover;
+}
+
+.farm-hero > * { grid-column: 1; }
+
+.farm-page .farm-hero h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  font-size: var(--type-display);
+}
+
+.farm-hero-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.6rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--idle-accent);
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--surface-muted);
+}
+
+.farm-hero p {
+  max-inline-size: var(--measure-narrow);
+  color: var(--muted);
+  line-height: var(--lh-snug);
+}
+
+@media (width < 640px) {
+  .farm-hero { grid-template-columns: minmax(0, 1fr); }
+  .farm-hero::before {
+    inset: 0;
+    background:
+      linear-gradient(100deg, var(--surface) 36%, color-mix(in srgb, var(--surface) 80%, transparent)),
+      url("/farm/hero.webp") center / cover;
+  }
+}
+
+.farm-page .game-page :is(.farm-hud, .farm-seed-panel, .farm-plot-panel) { padding: var(--farm-padding); }
+
+.farm-hud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--farm-gap);
+  margin-block-end: var(--farm-gap);
+}
+
+.farm-wallet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.farm-wallet > div,
+.farm-level {
+  min-inline-size: 0;
+  padding: .5rem .65rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  background: var(--surface-muted);
+}
+
+.farm-wallet dt {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  color: var(--muted);
+  font-size: var(--type-ui);
+}
+.farm-wallet dt svg { inline-size: 1.1em; block-size: 1.1em; }
+.farm-wallet dd { font-size: var(--type-h4); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.farm-level { align-content: center; }
+
+.farm-level-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .15rem 1rem;
+  margin-block-end: .4rem;
+  line-height: var(--lh-snug);
+}
+
+.farm-level-label span { color: var(--muted); }
+
+.farm-level-meter {
+  block-size: .55rem;
+  overflow: clip;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  background: var(--idle-frame);
+}
+
+.farm-bonuses {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .5rem;
+}
+
+.farm-bonuses:empty { display: none; }
+
+.farm-page .farm-bonuses > .pill,
+.farm-speed {
+  min-inline-size: 0;
+  padding: .55rem .7rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  line-height: var(--lh-snug);
+}
+
+.farm-page .farm-bonuses > .pill {
+  display: block;
+  border-radius: 6px !important;
+  background: color-mix(in srgb, var(--game-coral) 12%, var(--surface));
+  color: var(--notice-text);
+}
+
+.farm-speed {
+  display: flex;
+  flex: 1 1 19rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .8rem;
+  background: var(--farm-selected);
+}
+
+.farm-speed strong { color: var(--warning-text); }
+.farm-speed ul { display: flex; flex-wrap: wrap; gap: .25rem .75rem; color: var(--muted); }
+.farm-speed li { min-inline-size: 0; }
+
+@media (min-width: 760px) {
+  .farm-hud { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}
+
+.farm-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .4rem;
+  margin-block-end: var(--farm-gap);
+}
+
+.farm-tabs > button {
+  padding: .45rem .6rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.farm-tabs > button[aria-selected="true"] {
+  border-color: var(--game-gold);
+  background: var(--farm-selected);
+  box-shadow: inset 0 -3px var(--game-gold);
+  color: var(--foreground);
+}
+
+.farm-field { display: grid; align-items: start; gap: var(--farm-gap); }
+
+@media (min-width: 64rem) {
+  .farm-field { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+}
+
+.farm-crop-grid,
+.farm-plot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .55rem;
+}
+
+@media (width < 500px) {
+  .farm-tabs,
+  .farm-crop-grid,
+  .farm-plot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.farm-seed {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .3rem .45rem;
+  min-block-size: 44px;
+  padding: .45rem .5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 7px;
+  corner-shape: notch;
+  background: var(--surface-muted);
+  color: var(--foreground);
+  font-size: var(--type-ui);
+  text-align: start;
+  text-wrap: wrap;
+  box-shadow: inset 0 1px #ffffff18, 0 3px var(--game-ink);
+}
+
+.farm-seed-art {
+  display: grid;
+  place-items: center;
+  inline-size: 2.45rem;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--idle-accent) 15%, var(--surface));
+}
+
+.farm-seed-name { overflow-wrap: anywhere; }
+
+.farm-seed-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-snug);
+}
+
+.farm-seed-meta svg { inline-size: 1.05em; block-size: 1.05em; vertical-align: -.2em; }
+.farm-seed-picked { margin-inline-start: auto; color: var(--warning-text); font-weight: 800; }
+
+.farm-seed:disabled {
+  border-style: dashed;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.farm-seed:disabled .farm-seed-art { filter: saturate(.55); }
+
+.farm-seed[aria-pressed="true"] {
+  border-color: var(--game-gold);
+  background: var(--farm-selected);
+  box-shadow: inset 0 -3px var(--game-gold), 0 3px var(--game-ink);
+}
+
+@media (width < 500px) {
+  .farm-seed {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding-inline: .45rem;
+  }
+  .farm-seed-art { inline-size: 1.95rem; }
+}
+
+@media (width < 360px) {
+  .farm-page .game-page .farm-seed-panel { padding-inline: .5rem; }
+  .farm-crop-grid { gap: .45rem; }
+  .farm-seed:disabled .farm-seed-meta svg { display: none; }
+}
+
+.farm-page :is(.farm-tabs > button, .farm-seed, .farm-plot, .farm-plot-buy):enabled:hover {
+  border-color: var(--focus-ring);
+}
+
+.farm-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-end: .8rem; }
+.farm-actions > button { flex: 1 1 9rem; min-block-size: 44px; }
+
+.farm-page .farm-plot,
+.farm-plot-buy {
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  corner-shape: notch;
+  overflow: clip;
+  box-shadow: 0 3px var(--game-ink);
+}
+
+.farm-plot { grid-template-rows: minmax(0, 1fr) auto; }
+.farm-page .farm-plot[data-ripe] { border-color: var(--idle-accent); }
+
+.farm-plot-bed {
+  position: relative;
+  min-block-size: 3.75rem;
+  aspect-ratio: 1.5;
+  inline-size: 100%;
+  background:
+    url("/farm/soil.webp") center / contain no-repeat,
+    radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--idle-accent) 25%, var(--surface-muted)), var(--surface-muted));
+}
+
+.farm-plot-label {
+  padding: .35rem .5rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-snug);
+}
+
+.farm-plot[data-ripe] .farm-plot-label { color: var(--success-text); }
+
+.farm-plot-buy {
+  place-content: center;
+  gap: .25rem;
+  min-block-size: 6rem;
+  padding: .55rem;
+  border-style: dashed;
+  background: var(--surface-muted);
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.farm-plot-buy:disabled { color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .farm-seed:enabled {
+    transition: translate var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .farm-seed:enabled:hover { translate: 0 var(--lift-sm); }
+  }
+  :root:not([data-motion="off"]) .farm-seed:enabled:active { translate: 0 var(--press-y); }
+}
