@@ -73,7 +73,7 @@ The site's existing category and shop cards keep their established stationery tr
 
 `src/app/chrome-pixel.css` styles the shared footer. Its seasonal illustration fills the full footer behind the translucent navy link panel and copyright line. The artwork scales proportionally to cover the footer, and the links and copyright determine its height. Only list real social accounts (Instagram, e-mail).
 
-The homepage footer shares the final landscape's blue-hour lakeshore and amber dock lantern. Use the existing `lantern-lake-v1` illustration with its smaller file on phones. A full-width crop keeps the dock in view, and a navy fade joins the top edge to the preceding section. The links and copyright determine the footer height.
+The final homepage landscape uses the blue-hour `lantern-lake-v1` illustration, with its smaller file on phones. The footer extends the lakeshore with a navy gradient, blue water reflections, and small reed and rock illustrations at the lower corners. The links and copyright determine the footer height.
 
 On `/prehled`, the shared footer uses tighter top padding and shows seasonal artwork behind the links. The navy surface and colored top rule frame the footer.
 
