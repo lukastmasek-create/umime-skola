@@ -20,3 +20,11 @@
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
+
+.target[aria-pressed="true"],
+.student:has(input:checked) {
+  /* Selection must still be visible when the browser replaces chip colors. */
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
