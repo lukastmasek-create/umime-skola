@@ -73,7 +73,7 @@ The site's existing category and shop cards keep their established stationery tr
 
 `src/app/chrome-pixel.css` styles the shared footer. Its seasonal illustration fills the full footer behind the translucent navy link panel and copyright line. The artwork scales proportionally to cover the footer, and the links and copyright determine its height. Only list real social accounts (Instagram, e-mail).
 
-The homepage footer uses the lakeshore as a proportional background behind the navy link panel. The links and copyright determine the footer height.
+The homepage footer uses a lakeshore background behind the navy link panel, with wide artwork for desktop and square artwork for phones. The links and copyright determine the footer height.
 
 On `/prehled`, the shared footer uses tighter top padding and shows seasonal artwork behind the links. The navy surface and colored top rule frame the footer.
 

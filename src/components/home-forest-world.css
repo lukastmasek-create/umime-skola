@@ -102,9 +102,12 @@
   image-rendering: pixelated;
 }
 /* The footer content determines its height. Keep the scrim on the link panel only. */
-body:has(> main.world > .home-landscape) { --journey-lake: url("/home/ucime/bg-lake-full.webp"); }
+body:has(> main.world > .home-landscape) {
+  --journey-lake: url("/home/ucime/bg-lake-full.webp");
+  --footer-lake: var(--journey-lake);
+}
 body:has(> main.world > .home-landscape) > footer.site-footer.chrome-px {
-  background: var(--journey-lake) center top / contain no-repeat #101e2d !important;
+  background: var(--footer-lake) center / cover no-repeat #101e2d !important;
 }
 body:has(.home-landscape) > .site-footer .sf-wrap {
   max-width: var(--journey-width);
@@ -114,6 +117,12 @@ body:has(.home-landscape) > .site-footer .sf-wrap {
 body:has(.home-landscape) > footer.site-footer.chrome-px :is(.sf-scene, .chrome-sky, .sf-ground) { display: none; }
 @media (max-width: 760px) {
   body:has(> main.world > .home-landscape) { --journey-lake: url("/home/ucime/bg-lake-960.webp"); }
+}
+@media (width >= 64rem) {
+  body:has(> main.world > .home-landscape) { --footer-lake: url("/home/ucime/banner-full.webp"); }
+}
+@media (width < 40rem) {
+  body:has(> main.world > .home-landscape) { --footer-lake: url("/home/journey/footer-lake.webp"); }
 }
 .space-page.home-px :is(.zone, .gradient-hero) {
   background: transparent !important;
