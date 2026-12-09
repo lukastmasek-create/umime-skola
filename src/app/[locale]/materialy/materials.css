@@ -46,6 +46,12 @@
   overflow-wrap: anywhere;
 }
 
+/* The green and coral answer fills need dark ink, even in the dark theme. */
+.materials-reading .mini-opt-ok,
+.materials-reading .mini-opt-bad {
+  color: #100e18;
+}
+
 .materials-back {
   display: inline-flex;
   align-items: center;
