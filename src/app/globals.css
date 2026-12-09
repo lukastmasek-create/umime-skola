@@ -6729,21 +6729,17 @@ h2, h3 {
 /* Výběr textu a fokus */
 ::selection { background: #ffd24d; color: #16132b; }
 
-/* Nativní posuvník stránky ve světlém i tmavém motivu. */
-html { scrollbar-color: #7189ad var(--surface); }
-html[data-theme="light"] { scrollbar-color: #576e93 var(--brand-50); }
-
-/* Blokový posuvník ve vnořených panelech. */
-body { scrollbar-color: #8d99ff #1c1936; }
-:where(body, body *)::-webkit-scrollbar { width: 16px; height: 16px; }
-:where(body, body *)::-webkit-scrollbar-track { background: #1c1936; box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.5); }
-:where(body, body *)::-webkit-scrollbar-thumb {
+/* Blokový posuvník */
+html { scrollbar-color: #8d99ff #1c1936; }
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track { background: #1c1936; box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.5); }
+::-webkit-scrollbar-thumb {
   background: #8d99ff;
   border: 3px solid #05040f;
   box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.38), inset -3px -3px 0 rgba(0, 0, 0, 0.32);
 }
-:where(body, body *)::-webkit-scrollbar-thumb:hover { background: #a9b3ff; }
-:where(body, body *)::-webkit-scrollbar-corner { background: #1c1936; }
+::-webkit-scrollbar-thumb:hover { background: #a9b3ff; }
+::-webkit-scrollbar-corner { background: #1c1936; }
 
 /* Bílá šipka, zlatá ruka nad ovládacími prvky a kratší ukazováček při stisku. */
 @media (hover: hover) and (pointer: fine) {
