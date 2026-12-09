@@ -3,15 +3,6 @@
 .companion-loading-orbit i{position:absolute;width:5px;height:5px;left:calc(50% - 2.5px);top:calc(50% - 2.5px);background:var(--companion-moment);box-shadow:0 0 6px var(--companion-moment);animation:companion-loading-orbit 2.2s linear infinite;}
 .companion-loading-orbit i:nth-of-type(2){animation-delay:-.73s}.companion-loading-orbit i:nth-of-type(3){animation-delay:-1.46s}
 @keyframes companion-loading-orbit{from{transform:rotate(0) translateX(32px)}to{transform:rotate(360deg) translateX(32px)}}
-.companion-guide{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;min-height:64px;margin:6px 0 12px;padding:4px 13px 4px 5px;border:1px solid color-mix(in srgb,var(--companion-moment) 45%,transparent);border-radius:15px;background:color-mix(in srgb,var(--surface,#18213b) 91%,var(--companion-moment));color:var(--foreground,#fff);}
-.companion-guide>div{display:grid;min-width:0;gap:2px}.companion-guide strong{font-size:.77rem}.companion-guide>div span{font-size:.72rem;overflow-wrap:anywhere;line-height:1.2}
-.companion-guide-figure{position:relative;display:grid;place-items:center;transform-origin:50% 100%}
-.companion-guide[data-curious=true] .companion-guide-figure{animation:companion-guide-hop .72s cubic-bezier(.15,.75,.2,1) both;}
-.companion-guide-figure i{display:none;position:absolute;top:15px;right:6px;width:4px;height:4px;background:var(--companion-moment);box-shadow:0 0 6px var(--companion-moment);}
-.companion-guide[data-curious=true] .companion-guide-figure i{display:block;animation:companion-guide-spark .7s ease-out both;}
-.companion-guide-figure i:nth-of-type(2){right:16px;animation-delay:.06s}.companion-guide-figure i:nth-of-type(3){right:25px;animation-delay:.12s}
-@keyframes companion-guide-hop{0%,100%{transform:none}32%{transform:translateY(-7px) rotate(-8deg)}68%{transform:translateY(-2px) rotate(5deg)}}
-@keyframes companion-guide-spark{from{opacity:.9;transform:translateY(8px) scale(.5)}to{opacity:0;transform:translateY(-16px) rotate(45deg)}}
 .companion-encounter{display:grid;grid-template-columns:66px 54px 66px;align-items:center;justify-content:center;gap:3px;margin:10px auto 0;padding:8px;border:1px solid color-mix(in srgb,var(--companion-moment) 40%,transparent);border-radius:15px;background:#14102488;width:fit-content;max-width:100%;}
 .companion-encounter-figure{display:grid;place-items:center;transform-origin:center bottom}
 .companion-encounter-figure[data-side=a]{animation:companion-encounter-left 1.15s ease-in-out both;}
@@ -27,5 +18,5 @@
 @keyframes companion-encounter-right{0%,100%{transform:none}40%{transform:translate(-8px,-5px) rotate(-8deg)}}
 @keyframes companion-encounter-mark{0%,100%{transform:scale(.7)}40%{transform:scale(1.2) rotate(10deg)}}
 @keyframes companion-encounter-pixel{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
-@media(prefers-reduced-motion:reduce){.companion-loading *, .companion-guide *, .companion-encounter *{animation:none!important;transition:none!important;}}
-html[data-motion=off] .companion-loading *,html[data-motion=off] .companion-guide *,html[data-motion=off] .companion-encounter *{animation:none!important;transition:none!important;}
+@media(prefers-reduced-motion:reduce){.companion-loading *, .companion-encounter *{animation:none!important;transition:none!important;}}
+html[data-motion=off] .companion-loading *,html[data-motion=off] .companion-encounter *{animation:none!important;transition:none!important;}

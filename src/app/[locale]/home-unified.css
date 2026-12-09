@@ -159,15 +159,6 @@
   gap: 22px;
   padding: clamp(24px, 4vw, 48px);
 }
-.home-px .home-hero-badge {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #ffe8a8;
-  font-size: 1rem;
-  letter-spacing: .06em;
-}
 .space-page.home-px .gradient-hero .home-hero-title { color: var(--home-cream); font-size: clamp(2rem, 4.3vw, 3.5rem); }
 .space-page.home-px .gradient-hero .home-hero-title .neon-hl { color: #ffd86b; }
 .home-px .home-hero-lead { color: var(--home-text); max-width: 38rem; }
@@ -525,7 +516,7 @@ html[data-motion="off"] .space-page.home-px .home-dashboard-entry-icon { transfo
   .home-px .home-game-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.home-px .home-hero-copy :is(.home-hero-badge, .home-hero-lead, .home-hero-note) {
+.home-px .home-hero-copy :is(.home-hero-lead, .home-hero-note) {
   text-shadow: 0 1px 0 #071426, 0 2px 2px #071426, 0 4px 10px #071426cc;
 }
 :is(.home-px, .auth-stage, .site-search) .home-hero-action {

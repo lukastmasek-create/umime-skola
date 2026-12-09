@@ -15,8 +15,8 @@ import "./home-hero-depth.css";
 import "./home-landscape.css";
 import { HomeLobby } from "@/components/HomeLobby";
 import { HomeContinue } from "@/components/HomeContinue";
+import { HomeGuide } from "@/components/HomeGuide";
 import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
-import { CourseCompanion } from "@/components/CourseCompanion";
 import { AdventCalendar } from "@/components/AdventCalendar";
 import { getTestText } from "@/i18n/test";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
@@ -50,9 +50,9 @@ export default async function Home({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
-  const badge = dict.home.badge.replace(/^[^\p{L}\p{N}]+/u, "");
   const a = getHomeAudienceText(locale as Locale);
   const dashboard = getDashboardText(locale);
+  const lobby = getHomeLobbyText(locale);
 
   // Strukturovaná data (schema.org): vyhledávače i AI modely z nich poznají, co web je a pro koho.
   // Znak „<“ se escapuje, aby JSON nemohl předčasně ukončit <script>.
@@ -109,21 +109,20 @@ export default async function Home({
         </div>
         <div className="home-hero-layout">
           <div className="home-hero-copy">
-            <span className="hero-in home-hero-badge">{badge}</span>
             <h1 id="home-title" className="home-hero-title hero-in neon-h1">
               <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
             </h1>
-          </div>
-          <div className="home-panorama-controls">
             <p className="home-hero-lead">{dict.home.subtitle}</p>
             <div className="home-hero-actions">
               <Link href={`/${locale}/kurzy`} className="home-hero-action home-hero-action--gold">
+                <span aria-hidden="true">▶</span>
                 <span>{a.playCta}</span>
               </Link>
               <Link href={`/${locale}/hrat-spolecne`} className="home-hero-action home-hero-action--violet">
                 <span>{getLiveText(locale).join.title}</span>
               </Link>
             </div>
+            <HomeGuide locale={locale} daily={lobby.games.daily} together={lobby.games.together} />
             <HomeRegistrationNote locale={locale} hint={a.teacherHint} linkLabel={a.accountLink} />
           </div>
         </div>
@@ -131,24 +130,21 @@ export default async function Home({
 
       <div className="zone hp-z1 home-lobby-zone">
         <div id="home-lobby-intro">
-          <div className="home-waypoint">
-            <div className="home-companion-slot"><CourseCompanion welcome settings={false} guestAvatar="fox" /></div>
-            <div className="home-dashboard-entry-depth">
-              <aside className="home-dashboard-entry home-main-frame" aria-labelledby="home-dashboard-title">
-                <span className="home-dashboard-entry-icon" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M3 3h7v7H3zM14 3h7v11h-7zM3 14h7v7H3zM14 18h7v3h-7z" />
-                  </svg>
-                </span>
-                <div className="home-dashboard-entry-copy">
-                  <h2 id="home-dashboard-title">{dashboard.menuLink}</h2>
-                  <p>{dashboard.description}</p>
-                </div>
-                <Link href={`/${locale}/prehled`} className="home-dashboard-entry-link">
-                  <span>{OPEN_DASHBOARD[locale]}</span>
-                </Link>
-              </aside>
-            </div>
+          <div className="home-dashboard-entry-depth">
+            <aside className="home-dashboard-entry home-main-frame" aria-labelledby="home-dashboard-title">
+              <span className="home-dashboard-entry-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M3 3h7v7H3zM14 3h7v11h-7zM3 14h7v7H3zM14 18h7v3h-7z" />
+                </svg>
+              </span>
+              <div className="home-dashboard-entry-copy">
+                <h2 id="home-dashboard-title">{dashboard.menuLink}</h2>
+                <p>{dashboard.description}</p>
+              </div>
+              <Link href={`/${locale}/prehled`} className="home-dashboard-entry-link">
+                <span>{OPEN_DASHBOARD[locale]}</span>
+              </Link>
+            </aside>
           </div>
           <HomeContinue locale={locale as Locale} difficulties={getTestText(locale as Locale).difficulties} />
           <AdventCalendar locale={locale as Locale} />
@@ -158,7 +154,7 @@ export default async function Home({
         </div>
 
         {/* 1b) Lobby: co dnes zahrajeme */}
-        <HomeLobby locale={locale} t={getHomeLobbyText(locale)} />
+        <HomeLobby locale={locale} t={lobby} />
       </div>
     </div>
   );

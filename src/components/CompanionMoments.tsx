@@ -14,11 +14,10 @@ import {isLocale,tr8,type Locale} from "@/i18n/config";
 import "./companion-moments.css";
 
 const LOADING=tr8("Načítání…","Loading…","Wird geladen…","Загрузка…","Завантаження…","読み込み中…","Cargando…","Chargement…");
-const EXPLORE=tr8("Kam vyrazíme?","Where shall we go?","Wohin geht's?","Куда отправимся?","Куди вирушимо?","どこへ行こう？","¿Adónde vamos?","Où allons-nous ?");
-function useLook(override?:string|null,guest=DEFAULT_AVATAR){
+function useLook(override?:string|null){
   const [account]=useAccount();
   const me=account?.loggedIn&&(override===undefined||override===account.avatar)?account:null;
-  const avatar=getAvatar(override===undefined?(me?.avatar??guest):override??guest);
+  const avatar=getAvatar(override===undefined?(me?.avatar??DEFAULT_AVATAR):override??DEFAULT_AVATAR);
   return {avatar,custom:me?.custom?.[avatar.id],icon:me?.icon,frame:me&&isFrameId(me.frame)?me.frame:null};
 }
 /** In loading states use the existing portrait, not a geometry import or an extra renderer. */
@@ -35,14 +34,6 @@ export function CompanionLoading({locale:localeOverride,label,avatarOverride}:{l
 export function EquippedCompanionPortrait({size=38}:{size?:number}){
   const {avatar,custom,icon,frame}=useLook();
   return <NativeCharacterStill id={avatar.id} custom={custom} icon={icon} frame={frame} size={size}/>;
-}
-/** One ambient guide for the entire lobby, not one costly 3D scene per card. */
-export function CompanionGuide({locale,destination}:{locale:Locale;destination?:string}){
-  const {avatar,custom,icon,frame}=useLook(undefined,"fox");
-  return <div className="companion-guide" data-curious={destination?"true":undefined} aria-hidden="true" style={{"--companion-moment":cinematicAccent(avatar.id)} as CSSProperties}>
-    <span className="companion-guide-figure" key={destination??"idle"}><NativeCharacterStill id={avatar.id} custom={custom} icon={icon} frame={frame} size={58}/><i/><i/><i/></span>
-    <div><strong>{avatar.names[locale]}</strong><span>{destination??EXPLORE[locale]}</span></div>
-  </div>;
 }
 /** A local acknowledgement of a successful public-profile reaction, not remote presence. */
 export function CompanionEncounter({target,custom,frame,kind,label}:{target:string;custom:AvatarCustom;frame:string|null;kind:ReactionKind;label:string}){

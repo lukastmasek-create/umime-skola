@@ -270,7 +270,7 @@ At the user's request the homepage shows one "Pokračuj v učení" card above th
 
 ### Homepage hero depth (2026-12-03)
 
-`home-hero-depth.css` uses static ink and gold shadows for the title and a brief entrance for the badge gem and headline words. The primary actions use short hover, focus and press feedback. The seasonal hero and lower page artwork blend across one overlapping strip. Motion follows both preferences.
+`home-hero-depth.css` uses static ink and gold shadows for the title and a brief entrance for the headline words. The primary actions use short hover, focus and press feedback. The seasonal hero and lower page artwork blend across one overlapping strip. Motion follows both preferences.
 
 ### Christmas backgrounds (2026-12-03)
 
@@ -326,6 +326,8 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-The opening forest panorama fills the viewport below the header using the glade illustration. Keep the existing headline, course and group-play actions at its lower edge, with the subtitle and registration link in the same caption area. Let the caption grow on small screens and for longer translations. The companion, dashboard and personal learning panels follow the opening.
+The opening forest panorama fills the viewport below the header using the glade illustration. Center the headline, subtitle, and actions together over a soft navy shade. Give the gold course action the most visual weight and keep the violet group-play action next to it on wider screens. Stack the actions on narrow screens and let translated labels wrap. Keep the registration link with the hero copy for guests.
+
+The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 
 The visitor moves from a glade through a meadow to a lake. Use the existing illustrated landscapes as overlapping planes, with a static version when motion is reduced or disabled. Each lobby tab lays out its existing destinations along a connected trail. Alternate the cards on wide screens and keep a single column with a rail near the edge on phones. Use stepped frames and solid surfaces behind text. Keep the shortcuts compact with illustrations filling the height of their image columns. Preserve direct links, keyboard tab navigation, and the same content for touch and pointer users.

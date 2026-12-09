@@ -5,34 +5,13 @@
 .space-page.home-px .gradient-hero .home-hero-title .neon-hl {
   text-shadow: 0 2px #7a4d10, 0 4px #5a380c, 0 6px #071426, 0 11px 15px #071426b3;
 }
-.home-px .home-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.home-px .home-hero-badge::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  background: #ffc933;
-  box-shadow: 1px 1px #7a4d10, 0 0 8px #ffc933;
-  rotate: 45deg;
-}
 .home-px .home-hero-lead { text-shadow: 0 1px #071426, 0 5px 12px #071426cc; }
 .home-px .home-hero-register { text-decoration-thickness: 2px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .home-px .home-hero-badge::before {
-    animation: home-hero-gem-settle 440ms var(--motion-ease) 160ms backwards;
-  }
   :root:not([data-motion="off"]) .space-page.home-px .home-hero-title .neon-hl .hero-w {
     animation: home-hero-word-settle 420ms var(--motion-ease) calc(220ms + var(--i, 0) * 40ms) backwards;
   }
-}
-@keyframes home-hero-gem-settle {
-  from { scale: .6; opacity: .7; }
-  to { scale: 1; opacity: 1; }
 }
 @keyframes home-hero-word-settle {
   from { translate: 0 .11em; }

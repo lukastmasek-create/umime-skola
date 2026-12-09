@@ -13,7 +13,6 @@
   /* Reach full transparency at the edges so the shade blends into the scenery. */
   background: radial-gradient(ellipse 50% 50% at center, #071426bf 0%, #071426a6 38%, #07142648 70%, #07142600 100%);
 }
-.home-px .home-hero-badge { max-width: 100%; padding: 8px 14px; border: 1px solid #8a9ab1; border-radius: 6px; background: #10233be8; color: #e3ebf5; font: 700 1rem/1.5 var(--font-body), sans-serif; letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
 .space-page.home-px .gradient-hero .home-hero-title {
   margin: 0; max-width: 100%;
   font-family: var(--font-hero);
@@ -32,7 +31,7 @@
 .space-page.home-px .home-hero-title .hero-w { max-width: 100%; animation: none; }
 .home-px .home-hero-lead { margin: 0; max-width: 38rem; color: #edf2f8; font: 400 1.125rem/1.75 var(--font-body), system-ui, sans-serif; text-wrap: pretty; }
 .home-px .home-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(100%, 38rem); padding-block: 4px; }
-.home-px .home-hero-copy :is(.home-hero-badge, .home-hero-lead, .home-hero-note) {
+.home-px .home-hero-copy :is(.home-hero-lead, .home-hero-note) {
   text-shadow: 0 1px 3px #071426, 0 2px 8px #071426;
 }
 :is(.home-px, .auth-stage, .site-search) .home-hero-action {
