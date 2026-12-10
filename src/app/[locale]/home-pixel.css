@@ -366,6 +366,18 @@
 .home-faq-mark::before { width: 12px; height: 4px; }
 .home-faq-mark::after { width: 4px; height: 12px; transition: scale 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 .home-faq-item[open] .home-faq-mark::after { scale: 1 0; }
+
+@media (forced-colors: active) {
+  /* Preserve the plus/minus using the reader's system colors. */
+  .home-faq-mark {
+    forced-color-adjust: none;
+    background: ButtonFace;
+    border: 1px solid ButtonText;
+  }
+
+  .home-faq-mark::before,
+  .home-faq-mark::after { background: ButtonText; }
+}
 .home-faq-item p { padding: 0 14px 14px; font-size: 1rem; line-height: 1.6; color: var(--muted); }
 
 
