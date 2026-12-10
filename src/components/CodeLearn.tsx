@@ -148,7 +148,7 @@ export function CodeLearn() {
                         aria-hidden
                       />
                     )}
-                    <span className="relative">{tokenize(l.code)}</span>
+                    <span className={active ? "relative underline decoration-2 underline-offset-4" : "relative"}>{tokenize(l.code)}</span>
                     {clickable && (
                       <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[#ffc933]" aria-hidden>
                         <SketchIcon kind="sparkle" size={12} />
@@ -164,7 +164,7 @@ export function CodeLearn() {
         {/* Vysvětlení */}
         <aside className="border-t border-[#35305f] bg-[#16132b] p-4 lg:w-80 lg:border-l lg:border-t-0" aria-live="polite">
           <AnimatePresence mode="wait">
-            {current ? (
+            {current && line !== null ? (
               <motion.div
                 key={`${fileIdx}-${line}`}
                 initial={{ opacity: 0, y: 14, rotate: -1.2 }}
@@ -172,6 +172,7 @@ export function CodeLearn() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28 }}
               >
+                <p className="mb-2 text-sm text-[#cfc8e4]">{file.name} · řádek {line + 1}</p>
                 <div className="mb-3 flex items-center gap-2">
                   <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#ffc933] bg-[#221e44]">
                     <SketchIcon kind={file.icon} size={20} />
