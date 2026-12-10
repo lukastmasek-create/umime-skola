@@ -71,14 +71,14 @@ export function HeaderAccount({
     return (
       <>
         <Link href={`/${locale}/prihlaseni`} aria-label={loginLabel} className={`chrome-header-action inline-flex min-h-11 items-center justify-center whitespace-nowrap ${linkClass}`}>
-          <SketchIcon kind="user" size={20} className="shrink-0 min-[480px]:hidden" />
+          <SketchIcon kind="user" size={18} className="shrink-0 min-[480px]:hidden" />
           <span className="hidden min-[480px]:inline">{loginLabel}</span>
         </Link>
         <Link
           href={`/${locale}/registrace`}
           className="chrome-header-action header-register hidden sm:inline-flex whitespace-nowrap bg-[var(--brand-fill)] px-2.5 py-1.5 text-xs font-bold text-white sm:px-4 sm:text-sm"
         >
-          <SketchIcon kind="rocket" size={20} className="mr-1.5 hidden shrink-0 sm:inline-block" />
+          <SketchIcon kind="rocket" size={18} className="hidden shrink-0 sm:inline-block" />
           {registerLabel}
         </Link>
       </>
@@ -102,7 +102,7 @@ export function HeaderAccount({
         aria-label={account.degraded ? t.nav : `${t.nav}, ${level}`}
         className="chrome-header-action flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] p-[5px] text-sm font-bold hover:bg-[var(--surface-muted)] md:py-0.5 md:pl-0.5 md:pr-3"
       >
-        <Avatar id={account.avatar} icon={account.icon} size={30} frame={frame} />
+        <Avatar id={account.avatar} icon={account.icon} size={26} frame={frame} />
         {/* Na telefonech a menších tabletech zůstane jen avatar, úroveň čte čtečka z aria-label. */}
         {!account.degraded && <span className="hidden md:inline" aria-hidden>{level}</span>}
       </button>

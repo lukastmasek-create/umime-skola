@@ -84,7 +84,7 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
       >
         <span className="text-base leading-none" aria-hidden>{localeFlags[current]}</span>
         <span>{current.toUpperCase()}</span>
-        <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={14} /></span>
+        <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={12} /></span>
       </button>
       {open && (
         <div id="language-menu" className="chrome-dropdown chrome-language-dropdown absolute right-0 top-full z-50"

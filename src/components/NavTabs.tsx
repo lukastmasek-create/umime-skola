@@ -172,9 +172,9 @@ export function NavTabs({ groups }: { groups: Group[] }) {
               }}
               className="chrome-header-action nav-group flex items-center gap-1 px-2 py-1.5"
             >
-              <GroupIcon id={group.key} size={20} />
+              <GroupIcon id={group.key} size={18} />
               {group.label}
-              <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={14} /></span>
+              <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={12} /></span>
             </button>
             {open && (
               <div id={`nav-panel-${group.key}`} role="group" aria-labelledby={`nav-trigger-${group.key}`} className="chrome-dropdown chrome-nav-dropdown absolute left-0 top-full z-50"
@@ -280,7 +280,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
         aria-label={open ? t.closeMenu : t.menu}
         className="chrome-header-action flex min-h-11 items-center justify-center gap-1.5 bg-[var(--surface)] px-2.5 py-1.5 text-sm font-bold sm:gap-2 sm:px-3"
       >
-        <span aria-hidden><SketchIcon kind={open ? "close" : "menu"} size={20} /></span>
+        <span aria-hidden><SketchIcon kind={open ? "close" : "menu"} size={18} /></span>
         <span className="hidden xl:inline">{open ? t.closeMenu : t.menu}</span>
       </button>
 
@@ -351,7 +351,7 @@ export function HeaderShop({ locale, label }: { locale: Locale; label: string })
   const href = `/${locale}/pro`;
   return (
     <Link href={href} aria-label={label} aria-current={pathname === href ? "page" : undefined} className="chrome-header-action header-shop inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 px-2 sm:px-3">
-      <GroupIcon id="shop" size={20} />
+      <GroupIcon id="shop" size={18} />
       <span className="hidden md:inline">{label}</span>
     </Link>
   );

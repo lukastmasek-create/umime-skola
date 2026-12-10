@@ -152,7 +152,7 @@ export default async function LocaleLayout({
             </div>
             <div className="header-actions">
               <Link href={`/${locale}/hledat`} aria-label={siteSearch.submit[locale]} title={siteSearch.title[locale]} className="chrome-header-action site-search-link">
-                <svg className="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+                <svg className="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
                   <circle cx="10" cy="10" r="6.5" /><path d="m15 15 5 5" />
                 </svg>
               </Link>
