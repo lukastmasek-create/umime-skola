@@ -36,6 +36,7 @@ export function HomeGuide({ locale, daily, together }: {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const choicesList = useRef<HTMLUListElement>(null);
   const [last, setLast] = useState<LastCourse | null>(null);
   const [account] = useAccount();
   const equipped = account?.loggedIn ? account : null;
@@ -54,6 +55,7 @@ export function HomeGuide({ locale, daily, together }: {
   function openGuide() {
     setLast(loadLastCourse());
     dialog.current?.showModal();
+    if (choicesList.current) choicesList.current.scrollTop = 0;
   }
 
   function closeGuide() {
@@ -84,7 +86,7 @@ export function HomeGuide({ locale, daily, together }: {
               <X size={20} aria-hidden="true" />
             </button>
           </header>
-          <ul className="home-guide-choices">
+          <ul ref={choicesList} className="home-guide-choices">
             {choices.map(({ path, name, description, Icon }) => (
               <li key={path}>
                 <Link href={`/${locale}${path}`} className="home-guide-choice" onNavigate={closeGuide}>
