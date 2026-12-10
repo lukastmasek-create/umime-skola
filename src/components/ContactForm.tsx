@@ -142,10 +142,12 @@ export function ContactForm({
   const invalid = (key: string) => status.kind === "error" && status.field === key;
   const errorId = `${formId}-error`;
   const fieldId = (key: string) => `${formId}-${key}`;
+  const messageCountId = fieldId("message-count");
   const fieldAttributes = (key: string) => ({
     id: fieldId(key),
     "aria-invalid": invalid(key),
-    "aria-describedby": invalid(key) ? errorId : undefined,
+    "aria-describedby": [invalid(key) ? errorId : null, key === "message-short" ? messageCountId : null]
+      .filter(Boolean).join(" ") || undefined,
   });
   const errorField = status.kind === "error" && status.field &&
     (["name", "email", "message-short"].includes(status.field) || def?.fields.some((f) => f.key === status.field))
@@ -252,8 +254,8 @@ export function ContactForm({
             ))}
           </div>
 
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            {t.message}
+          <div className="flex flex-col gap-1 text-sm font-medium">
+            <label htmlFor={fieldId("message-short")}>{t.message}</label>
             <textarea
               className={`${fieldClass("message-short")} min-h-36 resize-y`}
               value={message}
@@ -264,10 +266,10 @@ export function ContactForm({
               placeholder={t.topics[def.id].placeholder}
               {...fieldAttributes("message-short")}
             />
-            <span className="self-end font-mono text-xs text-[var(--faint)]">
+            <span id={messageCountId} className="self-end font-mono text-xs text-[var(--faint)]">
               {message.length} / {MESSAGE_MAX}
             </span>
-          </label>
+          </div>
 
           {/* Past na roboty: lidé pole nevidí. */}
           <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
