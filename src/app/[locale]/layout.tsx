@@ -142,10 +142,10 @@ export default async function LocaleLayout({
           <PixelSky seed={61} clouds={false} className="chrome-sky" />
           <HeaderScroll />
           <div className="site-header-in">
+            <Link href={`/${locale}`} className="site-logo">
+              <SiteLogo />
+            </Link>
             <div className="header-navigation">
-              <Link href={`/${locale}`} className="site-logo">
-                <SiteLogo />
-              </Link>
               <NavTabs groups={groups} />
               <HeaderShop locale={locale as Locale} label={dict.nav.shop} />
               <MobileMenu locale={locale} groups={groups} t={menuText} />

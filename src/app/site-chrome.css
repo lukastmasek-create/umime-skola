@@ -7,6 +7,9 @@
 }
 .site-header > .sketch-edge { display: none; }
 :root { --site-header-height: 60px; }
+@media (min-width: 64rem) {
+  :root { --site-header-height: 85px; }
+}
 .site-header :is(button, a) { transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-base) var(--ease-out); }
 /* Gold ring on the always-navy chrome: clearly visible on every header and footer control. */
 .site-header :is(a, button):focus-visible, .site-footer :is(a, button):focus-visible { outline: 3px solid #ffd86b; outline-offset: 3px; }
