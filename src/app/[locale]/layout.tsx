@@ -142,11 +142,12 @@ export default async function LocaleLayout({
               <SiteLogo />
             </Link>
             <NavTabs groups={groups} />
-            <div className="flex shrink-0 items-center justify-end gap-1 text-sm sm:gap-1.5">
-              <Link href={`/${locale}/hledat`} aria-label={siteSearch.title[locale]} title={siteSearch.title[locale]} className="chrome-header-action site-search-link">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+            <div className="header-actions flex shrink-0 items-center justify-end gap-1 text-sm sm:gap-1.5">
+              <Link href={`/${locale}/hledat`} aria-label={siteSearch.submit[locale]} title={siteSearch.title[locale]} className="chrome-header-action site-search-link">
+                <svg className="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
                   <circle cx="10" cy="10" r="6.5" /><path d="m15 15 5 5" />
                 </svg>
+                <span className="hidden xl:inline">{siteSearch.submit[locale]}</span>
               </Link>
               <HeaderShop locale={locale as Locale} label={dict.nav.shop} />
               <LanguageSwitcher current={locale as Locale} />

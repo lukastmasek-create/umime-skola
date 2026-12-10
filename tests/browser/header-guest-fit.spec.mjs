@@ -10,7 +10,6 @@ for (const locale of ["cs", "fr", "es", "ru", "uk"]) {
     const header = page.locator(".site-header");
     const nav = header.locator(".header-primary-nav");
     const menu = header.locator('button[aria-controls="mobile-menu"]');
-    const login = header.locator('a[href$="/prihlaseni"]');
     const register = header.locator('a[href$="/registrace"]');
     await expect(register).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -28,9 +27,18 @@ for (const locale of ["cs", "fr", "es", "ru", "uk"]) {
         expect(right, `${width}px: ${name || href}`).toBeLessThanOrEqual(width + 0.5);
       }
       if (width >= 1280) {
-        const guestBounds = await Promise.all([login, register, menu].map(control => control.boundingBox()));
-        expect(guestBounds.every(box => box.height >= 44)).toBe(true);
-        expect(new Set(guestBounds.map(box => Math.round(box.width))).size).toBe(1);
+        const menuBox = await menu.boundingBox();
+        expect(menuBox.height).toBeGreaterThanOrEqual(44);
+        const sizes = await header.locator(".chrome-header-action:visible").evaluateAll(controls =>
+          controls.map(control => {
+            const { width, height } = control.getBoundingClientRect();
+            return { width, height };
+          })
+        );
+        for (const size of sizes) {
+          expect(Math.abs(size.width - menuBox.width)).toBeLessThan(1);
+          expect(Math.abs(size.height - menuBox.height)).toBeLessThan(1);
+        }
       }
     }
 

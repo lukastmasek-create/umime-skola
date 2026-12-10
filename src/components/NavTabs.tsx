@@ -172,7 +172,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
               }}
               className="chrome-header-action nav-group flex items-center gap-1 px-2 py-1.5"
             >
-              <GroupIcon id={group.key} size={18} />
+              <GroupIcon id={group.key} size={20} />
               {group.label}
               <span aria-hidden className="chrome-menu-caret"><SketchIcon kind="chevron" size={14} /></span>
             </button>

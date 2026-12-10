@@ -64,21 +64,21 @@ export function HeaderAccount({
   }
 
   if (!account) {
-    return <span className="inline-block h-9 w-[50px] sm:w-40" aria-hidden />;
+    return <span className="inline-block h-9 w-[50px] max-w-full sm:w-40" aria-hidden />;
   }
 
   if (!account.loggedIn) {
     return (
       <>
         <Link href={`/${locale}/prihlaseni`} aria-label={loginLabel} className={`chrome-header-action inline-flex min-h-11 items-center justify-center whitespace-nowrap ${linkClass}`}>
-          <SketchIcon kind="user" size={18} className="shrink-0 min-[480px]:hidden" />
+          <SketchIcon kind="user" size={20} className="shrink-0 min-[480px]:hidden" />
           <span className="hidden min-[480px]:inline">{loginLabel}</span>
         </Link>
         <Link
           href={`/${locale}/registrace`}
-          className="chrome-header-action hidden sm:inline-flex whitespace-nowrap bg-[var(--brand-fill)] px-2.5 py-1.5 text-xs font-bold text-white sm:px-4 sm:text-sm"
+          className="chrome-header-action header-register hidden sm:inline-flex whitespace-nowrap bg-[var(--brand-fill)] px-2.5 py-1.5 text-xs font-bold text-white sm:px-4 sm:text-sm"
         >
-          <SketchIcon kind="rocket" size={18} className="mr-1.5 hidden shrink-0 sm:inline-block" />
+          <SketchIcon kind="rocket" size={20} className="mr-1.5 hidden shrink-0 sm:inline-block" />
           {registerLabel}
         </Link>
       </>

@@ -225,13 +225,7 @@ body > .site-footer::before { content: ""; display: block; position: absolute; t
   .site-header button[aria-controls="language-menu"] > :last-child { display: none; }
 }
 
-/* Keep the purchase link integrated with the header, with a generous hit area. */
-.site-header a.header-shop {
-  padding-inline: 1rem;
-}
-
 @media (width < 360px) {
   .site-header-in { padding-inline: 8px; }
   .site-header-in > div:last-child { gap: 3px; }
-  .site-header a.header-shop { padding-inline: 8px; }
 }
