@@ -149,6 +149,14 @@
 .pro-tabs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
 .pro-tabs [aria-current="page"] { border-color: var(--brand-500); }
 
+@media (forced-colors: active) {
+  /* Keep the current plan distinct from both other links and keyboard focus. */
+  .pro-tabs .btn-bouncy[aria-current="page"] {
+    text-decoration: underline solid currentColor 3px;
+    text-underline-offset: .22em;
+  }
+}
+
 .shop-pcard {
   --radius-card: 16px;
   --radius-btn: 10px;
