@@ -214,6 +214,19 @@ body:has(> main.world > .home-landscape) {
     display: none;
   }
 }
+/* Give learning-card copy room on small tablets before placing the action beside it. */
+@media (640px <= width < 760px) {
+  .home-landscape.home-px #home-lobby-intro .home-dashboard-entry {
+    grid-template-columns: 56px minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  .home-landscape.home-px #home-lobby-intro .home-dashboard-entry-link {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 100%;
+  }
+}
 .home-landscape .home-daily-status:empty { display: none; }
 .home-landscape .home-continue-depth { max-width: none; }
 .home-landscape .home-advent-depth { max-width: none; }
