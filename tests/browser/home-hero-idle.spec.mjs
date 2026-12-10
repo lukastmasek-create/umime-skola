@@ -9,7 +9,10 @@ test("homepage hero decoration uses a single entrance and respects motion prefer
   const effects = [
     [hero.locator('.home-hero-features [data-feature="daily"]'), null, "home-hero-arrive"],
     [hero.locator('.home-hero-features [data-feature="escape"]'), null, "home-hero-arrive"],
-    [hero.locator(".neon-hl .hero-w").first(), null, "home-hero-word-settle"],
+    [hero.locator(".home-hero-title > .hero-w").first(), null, "home-hero-word-rise"],
+    [hero.locator(".home-hero-title-accent .hero-w").first(), null, "home-hero-word-settle"],
+    [hero.locator(".home-hero-title-accent"), "::before", "home-hero-glow-bloom"],
+    [hero.locator(".home-hero-lead"), null, "home-hero-lead-reveal"],
     [hero.locator(".home-hero-motes i").first(), null, "home-hero-mote"],
   ];
   const read = ([locator, pseudo]) => locator.evaluate((el, part) => {

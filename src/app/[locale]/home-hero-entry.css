@@ -13,22 +13,6 @@
   /* Reach full transparency at the edges so the shade blends into the scenery. */
   background: radial-gradient(ellipse 50% 50% at center, #071426bf 0%, #071426a6 38%, #07142648 70%, #07142600 100%);
 }
-.space-page.home-px .gradient-hero .home-hero-title {
-  margin: 0; max-width: 100%;
-  font-family: var(--font-hero);
-  font-weight: 400;
-  font-size: clamp(2.125rem, 4.5vw, 3.5rem);
-  line-height: 1.25; letter-spacing: var(--display-spacing);
-  -webkit-text-stroke: var(--display-outline); paint-order: stroke fill;
-  color: #fff6e2; text-shadow: 0 2px 2px #071426, 0 4px 14px #071426aa;
-  text-wrap: balance; overflow-wrap: anywhere;
-  -webkit-font-smoothing: antialiased;
-}
-.space-page.home-px .gradient-hero .home-hero-title .neon-hl {
-  display: block; margin-top: 8px; color: #ffda83;
-  text-shadow: 0 2px 2px #071426, 0 4px 14px #071426aa; animation: none;
-}
-.space-page.home-px .home-hero-title .hero-w { max-width: 100%; animation: none; }
 .home-px .home-hero-lead { margin: 0; max-width: 38rem; color: #edf2f8; font: 400 1.125rem/1.75 var(--font-body), system-ui, sans-serif; text-wrap: pretty; }
 .home-px .home-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(100%, 38rem); padding-block: 4px; }
 .home-px .home-hero-copy :is(.home-hero-lead, .home-hero-note) {

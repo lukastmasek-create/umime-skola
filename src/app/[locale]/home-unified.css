@@ -159,8 +159,6 @@
   gap: 22px;
   padding: clamp(24px, 4vw, 48px);
 }
-.space-page.home-px .gradient-hero .home-hero-title { color: var(--home-cream); font-size: clamp(2rem, 4.3vw, 3.5rem); }
-.space-page.home-px .gradient-hero .home-hero-title .neon-hl { color: #ffd86b; }
 .home-px .home-hero-lead { color: var(--home-text); max-width: 38rem; }
 .home-px .home-hero-actions { width: min(100%, 40rem); gap: 16px; }
 :is(.home-px, .auth-stage, .site-search) .home-hero-action { border-radius: 8px; min-height: 60px; }

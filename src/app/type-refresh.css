@@ -148,11 +148,6 @@ html[data-font="classic"] {
   letter-spacing: var(--display-spacing);
 }
 
-/* Pangolin hero headline: handwriting needs little extra spacing. */
-:root .space-page.home-px .gradient-hero .home-hero-title {
-  letter-spacing: var(--hero-spacing);
-}
-
 /* Jersey 10 is condensed: give its labels and numbers the arcade spacing. */
 :root :is(.px-select, .px-hotbar .px-hot-n, .px-card-num, .px-inv-title, .px-skin .sets-num, .px-skin .lobby-chip),
 :root .home-px :is(.pcard-num, .about-role, .hp-trans-stat-n, .home-tpoint-num, .lobby-tab, .home-faq-item summary),

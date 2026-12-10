@@ -37,11 +37,8 @@
 
 :is(.home-px, .site-search) .home-hero-motes { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) :is(.home-px .home-hero-copy > .hero-in, .home-px .home-dashboard-entry.hero-in, .auth-stage .auth-card, .site-search .lobby-panel > h1, .site-search .site-search-form:not(:focus-within)) {
+  :root:not([data-motion="off"]) :is(.home-px .home-dashboard-entry.hero-in, .auth-stage .auth-card, .site-search .lobby-panel > h1, .site-search .site-search-form:not(:focus-within)) {
     animation: home-hero-arrive 570ms var(--motion-ease) var(--d, 0s) backwards;
-  }
-  :root:not([data-motion="off"]) .home-px .home-hero-title .neon-hl {
-    animation: home-hero-accent 490ms var(--motion-ease) 180ms both;
   }
   :root:not([data-motion="off"]) :is(.home-px, .site-search) .home-hero-motes {
     position: absolute;
@@ -86,10 +83,6 @@
   0% { opacity: .72; translate: 0 18px; }
   66% { opacity: 1; translate: 0 -3px; }
   100% { opacity: 1; translate: none; }
-}
-@keyframes home-hero-accent {
-  from { opacity: .76; translate: 0 9px; }
-  to { opacity: 1; translate: none; }
 }
 @keyframes home-hero-mote {
   0% { opacity: 0; transform: translateY(28px) rotate(0deg) scale(.3); }

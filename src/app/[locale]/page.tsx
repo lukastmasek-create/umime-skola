@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Rubik } from "next/font/google";
 import { ChevronRight, Flame, KeyRound, Users } from "lucide-react";
 import { getLiveText } from "@/i18n/live";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
@@ -33,6 +34,14 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/i18n/legal";
+
+const heroDisplay = Rubik({
+  weight: "900",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
+  preload: false,
+  variable: "--font-home-hero",
+});
 
 const OPEN_DASHBOARD = tr8("Otevřít přehled", "Open dashboard", "Übersicht öffnen", "Открыть обзор", "Відкрити огляд", "ダッシュボードを開く", "Abrir mi panel", "Ouvrir mon tableau de bord");
 const HERO_FEATURES = [
@@ -116,7 +125,7 @@ export default async function Home({
         <div className="home-hero-layout">
           <div className="home-hero-intro">
             <div className="home-hero-copy">
-              <h1 id="home-title" className="home-hero-title hero-in neon-h1">
+              <h1 id="home-title" className={`home-hero-title ${heroDisplay.variable}`}>
                 <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
               </h1>
               <p className="home-hero-lead">{dict.home.subtitle}</p>

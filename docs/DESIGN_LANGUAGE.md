@@ -21,7 +21,7 @@ Use a dense cube grid for original 3D art. Keep small face details, visible step
 The site combines a dark navy arcade/forest world with warm illustrated stationery. Pixel details belong in navigation, scenery, HUDs and small accents; promotional cards can use rounded, hand-cut paper shapes. Avoid treating every surface as a neon game cartridge.
 
 - Shared theme: globals.css supplies dark/light tokens, cream foreground, violet brand, yellow/coral/blue/mint accents. Respect theme and font settings.
-- Typography: use Pangolin for the homepage headline, Pixelify Sans for prominent navigation and display headings, Jersey 10 for arcade accents, and Onest for body copy and supporting controls. Give labels room to wrap and use clear text colors on opaque controls. The locale layout owns font loading and language coverage.
+- Typography uses Rubik Black for the homepage headline, Pixelify Sans for prominent navigation and display headings, Jersey 10 for arcade accents, and Onest for body copy and supporting controls. Give labels room to wrap and use clear text colors on opaque controls. The locale layout loads shared fonts, and the homepage loads its headline face.
 - Navigation: site-chrome.css, chrome-pixel.css and the shared header/footer components establish compact raised controls, dark ink shadows, and clear focus states. Use Onest for the header bar and menu links, and Pixelify Sans for menu group headings. Follow the existing locale fallbacks and classic font setting.
 - Header widths: from 1024px, float the brand, navigation and utilities in three separate navy panels over the mountain panorama. Below 1024px, keep one compact row with search, language and account aligned right. The full wordmark appears from 640px. From 832px the primary groups appear beside it. At smaller widths Menu contains those groups. Keep the row within 360px and give every control at least a 44px target.
 - Homepage scenery and layout follow the Homepage landscape section below. Keep these treatments scoped to the homepage.
@@ -182,11 +182,11 @@ The user supplied a compact three-panel pixel-art reference and requested implem
 
 The active homepage currently mounts the `.home-px` forest composition in `app/[locale]/page.tsx`. At the user’s request, it no longer mounts `HeroShowcase` (floating progress, safety, subjects, class and connected game icons), the small promotional badges, `HomeProgress`, or `HomeMarquee`. Keep the hero text/actions, full-page scenery, daily quiz and game lobby. Remove those sections from the page composition rather than hiding their cards or leaving reserved empty wrappers.
 
-Homepage headline and dashboard entry (2026-12-01): `home-hero-entry.css` uses the already loaded Pangolin hero font for the main headline, with balanced responsive wrapping and smooth glyph rendering. Beneath the primary actions, one compact navy card with stepped gold edging introduces the dashboard and links directly to the localized `/prehled` route. Use Onest copy and a raised yellow button, stack the button full-width on phones, and keep the card available to guests and signed-in users without invented progress statistics. The removed showcase and scrolling subject chips stay removed.
+The dashboard entry (2026-12-01) sits beneath the primary actions. One compact navy card with stepped gold edging introduces the dashboard and links directly to the localized `/prehled` route. Use Onest copy and a raised yellow button, stack the button full-width on phones, and keep the card available to guests and signed-in users without invented progress statistics. The removed showcase and scrolling subject chips stay removed.
 
 ### Active forest hero readability (2026-12-01)
 
-The active `.home-px` hero uses Pangolin with cream and gold lettering, open spacing, and a thin black outline. Keep the scenic background, adding a quiet navy shade behind the copy for contrast. `home-hero-entry.css` owns the centered responsive measure, 16–18px supporting copy, and equal-width yellow/violet primary actions with 17px wrapping labels; stack actions below 640px. Retain the dashboard entry below the actions. These scoped controls use their own classes so legacy pixel button rules and magnetic cursor movement cannot distort the labels or hit targets.
+The active `.home-px` hero uses cream and gold lettering with space for translated copy to wrap. A quiet navy shade behind the copy gives it contrast against the scenic background. `home-hero-entry.css` provides the equal-width yellow and violet primary actions with wrapping labels. Stack actions below 640px and keep the dashboard entry below the actions.
 
 ### Unified forest homepage (2026-12-01)
 
@@ -268,9 +268,9 @@ Game endings group the result header, labelled score tiles and replay or return 
 
 At the user's request the homepage shows one "Pokračuj v učení" card above the daily status and lobby, reusing the dashboard-entry frame (`HomeContinue`, `home-continue.css`) with the same stepped depth wrapper and arrival motion. It renders nothing, and reserves no space, unless this device remembers a course. The server stores no last course (XP events carry no course id and lesson progress is never written), so `LastCourseMark` on the course overview, course (`kurz`) and test pages saves a validated record to localStorage (`umime:last-course`, `src/lib/last-course.ts`, 90-day expiry, slug and difficulty checks). Opening a course overview keeps a more specific saved level for the same course. It works for guests and signed-in users alike and never shows invented progress.
 
-### Homepage hero depth (2026-12-03)
+### Homepage hero depth (2026-12-10)
 
-`home-hero-depth.css` uses static ink and gold shadows for the title and a brief entrance for the headline words. The primary actions use short hover, focus and press feedback. The seasonal hero and lower page artwork blend across one overlapping strip. Motion follows both preferences.
+`home-hero-depth.css` gives the Rubik Black headline a stepped extrusion, a cool cream glow on the opening words, and a warm amber glow on the larger second line. Japanese keeps the shared display fallback and the classic setting uses Onest with plain lettering. The opening words rise in sequence, the gold words drop and settle, and a single bloom lights the second line while the subtitle comes in. The shortcut titles use a softer glow in their panel accent. Both motion preferences keep the text still from the first paint. The primary actions retain short hover, focus and press feedback.
 
 ### Christmas backgrounds (2026-12-03)
 
@@ -328,7 +328,7 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-The opening forest panorama fills the viewport below the header using the glade illustration. From 1024px, set the Pangolin headline, larger gold second line, and introduction on the left over a soft navy shade. Place two staggered shortcuts on the right, with a dotted trail behind them. The daily quiz and escape room panels reuse the lobby scenes, localized titles and descriptions, and gold and sky accents. Their raised icon tiles sit across the illustration and solid navy caption edges. Each panel is one link. On smaller screens, center the introduction and put the shortcuts below it. On narrow phones, stack the panels and place the illustration beside the caption. Card entrances and lift honor both motion preferences.
+The opening forest panorama fills the viewport below the header using the glade illustration. From 1024px, set the headline and introduction on the left over a soft navy shade. Place two staggered shortcuts on the right, with a dotted trail behind them. The daily quiz and escape room panels reuse the lobby scenes, localized titles and descriptions, and gold and sky accents. Their raised icon tiles sit across the illustration and solid navy caption edges. Each panel is one link. On smaller screens, center the introduction and put the shortcuts below it. On narrow phones, stack the panels and place the illustration beside the caption. Card entrances and lift honor both motion preferences.
 
 The course and group-play buttons use the shared amber and violet gradients and sit on a single, equal-width row on wider screens. Stack them below 640px and let translated labels wrap. Group the guide and guest registration link directly below the buttons.
 

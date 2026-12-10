@@ -1,19 +1,108 @@
-/* Keep the hero's lettering raised with static hard shadows. */
-.space-page.home-px .gradient-hero .home-hero-title {
-  text-shadow: 0 2px #0b1830, 0 4px #071426, 0 6px #071426, 0 11px 15px #071426b3;
+/* Hard shadow steps give the type a raised edge. The diffuse glow sits behind it. */
+.home-landscape .home-panorama .home-hero-title {
+  --hero-rim: #bfb0a3;
+  --hero-side: #384663;
+  --hero-glow: #94d9ff63;
+  margin: 0;
+  max-inline-size: 100%;
+  color: #fff3da;
+  font: 900 var(--type-display)/var(--lh-display) var(--font-home-hero), var(--font-heading);
+  letter-spacing: .012em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-wrap: balance;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-stroke: 0;
 }
-.space-page.home-px .gradient-hero .home-hero-title .neon-hl {
-  text-shadow: 0 2px #7a4d10, 0 4px #5a380c, 0 6px #071426, 0 11px 15px #071426b3;
+.home-landscape .home-hero-title .hero-w {
+  display: inline-block;
+  max-inline-size: 100%;
+  paint-order: stroke fill;
+  -webkit-text-stroke: clamp(1px, .035em, 2px) #0b1628;
+  text-shadow:
+    0 .022em var(--hero-rim),
+    .012em .04em var(--hero-side),
+    .022em .06em var(--hero-side),
+    .034em .08em var(--hero-side),
+    .046em .1em #10172a,
+    .055em .12em #10172a,
+    .055em .16em .18em #060d1bdb,
+    0 .02em .38em var(--hero-glow);
 }
-.home-px .home-hero-lead { text-shadow: 0 1px #071426, 0 5px 12px #071426cc; }
+.home-landscape .home-hero-title-accent {
+  --hero-rim: #cc8f30;
+  --hero-side: #7d461e;
+  --hero-glow: #ffba546e;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  margin-block-start: .13em;
+  color: #ffda7e;
+  font-size: clamp(2.25rem, 1.52rem + 2.9vw, 3.75rem);
+}
+.home-landscape .home-hero-copy .home-hero-lead {
+  font-weight: 500;
+  text-shadow: 0 1px #071426, 0 4px 12px #071426e6;
+}
+.home-landscape .home-hero-feature-name {
+  text-shadow: 0 2px #081626, 0 0 .54em color-mix(in srgb, var(--feature-accent) 32%, transparent);
+}
 .home-px .home-hero-register { text-decoration-thickness: 2px; }
 
+:lang(ja) .home-landscape .home-hero-title { font-family: var(--font-heading); }
+html[data-font="classic"] .home-landscape .home-panorama .home-hero-title {
+  font-family: var(--font-copy);
+  font-weight: 800;
+  letter-spacing: normal;
+}
+html[data-font="classic"] .home-landscape :is(.home-hero-title .hero-w, .home-hero-feature-name) {
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+@media (forced-colors: active) {
+  .home-landscape .home-hero-title .hero-w { -webkit-text-stroke: 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .space-page.home-px .home-hero-title .neon-hl .hero-w {
-    animation: home-hero-word-settle 420ms var(--motion-ease) calc(220ms + var(--i, 0) * 40ms) backwards;
+  :root:not([data-motion="off"]) .home-landscape .home-hero-title > .hero-w {
+    animation: home-hero-word-rise 520ms var(--ease-out) calc(var(--i, 0) * 38ms) backwards;
+  }
+  :root:not([data-motion="off"]) .home-landscape .home-hero-title-accent .hero-w {
+    transform-origin: 50% 90%;
+    animation: home-hero-word-settle 560ms var(--ease-out) calc(100ms + var(--i, 0) * 38ms) backwards;
+  }
+  :root:not([data-motion="off"]) .home-landscape .home-hero-lead {
+    animation: home-hero-lead-reveal 500ms var(--ease-out) 250ms backwards;
+  }
+  :root:not([data-motion="off"], [data-font="classic"]) .home-landscape .home-hero-title-accent::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -.2em 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse, #ffaa465c, transparent 70%);
+    opacity: 0;
+    animation: home-hero-glow-bloom 850ms var(--ease-out) 190ms backwards;
   }
 }
+@keyframes home-hero-word-rise {
+  0% { opacity: .48; translate: 0 .34em; }
+  72% { opacity: 1; translate: 0 -.03em; }
+  100% { opacity: 1; translate: none; }
+}
 @keyframes home-hero-word-settle {
-  from { translate: 0 .11em; }
-  to { translate: none; }
+  0% { opacity: .5; translate: 0 -.34em; scale: 1 1.06; }
+  52% { opacity: 1; translate: 0 .055em; scale: 1 .94; }
+  76% { translate: 0 -.035em; scale: 1 1.02; }
+  100% { opacity: 1; translate: none; scale: none; }
+}
+@keyframes home-hero-lead-reveal {
+  from { opacity: .65; translate: 0 .45rem; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes home-hero-glow-bloom {
+  0% { opacity: 0; scale: .8; }
+  43% { opacity: .8; }
+  100% { opacity: 0; scale: 1; }
 }

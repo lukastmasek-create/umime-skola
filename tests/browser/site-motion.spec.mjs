@@ -7,7 +7,7 @@ test.beforeEach(async ({ context }) => {
 test("homepage motion follows keyboard and touch selection", async ({ browser, page }) => {
   await page.goto("/cs");
   const hero = page.getByRole("heading", { level: 1 });
-  await expect(hero).toHaveCSS("animation-name", "home-hero-arrive");
+  await expect(hero.locator(":scope > .hero-w").first()).toHaveCSS("animation-name", "home-hero-word-rise");
   const action = page.locator(".home-hero-action--gold");
   await action.hover();
   await expect.poll(() => action.evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("home-action-sheen");
@@ -90,7 +90,7 @@ test("the header underline and card feedback respect both motion preferences", a
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.evaluate(() => localStorage.setItem("motion", "off"));
   await page.goto("/cs");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".home-hero-title .hero-w").first()).toHaveCSS("animation-name", "none");
   await expect(page.locator(".home-hero-motes")).toBeHidden();
   await page.locator("#hrat").scrollIntoViewIfNeeded();
   const challenge = page.locator(".home-game-tabs").getByRole("tab").nth(1);

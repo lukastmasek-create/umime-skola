@@ -47,17 +47,9 @@ body:has(> main.world > .home-landscape) {
   width: min(100%, 53rem);
   min-width: 0;
   padding: 0;
+  text-align: inherit;
 }
 .home-landscape .home-hero-copy::before { content: none; }
-.space-page.home-landscape .home-panorama .home-hero-title {
-  color: #fff3d4;
-  font-size: var(--type-display);
-  line-height: var(--lh-display);
-  text-align: center;
-}
-.home-landscape .home-panorama .home-hero-title .neon-hl {
-  font-size: clamp(2.25rem, 1.65rem + 3vw, 4.25rem);
-}
 .home-landscape .home-hero-copy .home-hero-lead {
   max-inline-size: 57ch;
   font-size: var(--type-body);
@@ -185,8 +177,6 @@ body:has(> main.world > .home-landscape) {
     text-align: start;
   }
   .home-landscape.home-px .home-hero-copy { align-items: start; }
-  .space-page.home-landscape .home-panorama .home-hero-title { text-align: start; }
-  .home-landscape .home-panorama .home-hero-title .neon-hl { font-size: var(--type-hero); }
   .home-landscape .home-hero-copy .home-hero-lead {
     max-inline-size: 46ch;
     padding-inline-start: .8rem;
