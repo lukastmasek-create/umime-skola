@@ -118,6 +118,16 @@
   overflow-wrap: anywhere;
 }
 .sc-card[aria-current="page"] .sc-name { color: var(--sc); }
+
+/* Preserve a current-filter cue when the browser replaces the accent palette. */
+@media (forced-colors: active) {
+  .sc-all[aria-current="page"],
+  .sc-card[aria-current="page"] .sc-name {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+  }
+}
 .sc-bar { display: block; height: 5px; margin: -2px 12px 14px; border-radius: 3px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
 .sc-bar > span:last-child { display: block; height: 100%; border-radius: 3px; background: var(--sc); }
 
