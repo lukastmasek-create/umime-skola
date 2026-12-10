@@ -251,11 +251,11 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
     setOpen(!open);
     let currentGroup: string | null = null;
     let longestMatch = 0;
-    // At 1200px and up the primary groups already live in the header.
     if (!open) {
-      const desktop = window.matchMedia("(min-width: 1200px)").matches;
+      const primaryNav = menuRef.current?.closest("header")?.querySelector(".header-primary-nav");
+      const primaryNavVisible = Boolean(primaryNav?.getClientRects().length);
       for (const group of visibleGroups) {
-        if (desktop && PRIMARY_GROUPS.has(group.key)) continue;
+        if (primaryNavVisible && PRIMARY_GROUPS.has(group.key)) continue;
         for (const tab of group.items) {
           const length = tab.href.split(/[?#]/)[0].length;
           if (length > longestMatch && isActiveTab(pathname, tab)) {

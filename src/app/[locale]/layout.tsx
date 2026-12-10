@@ -137,19 +137,21 @@ export default async function LocaleLayout({
         <header className="site-header chrome-px sticky top-0 z-40">
           <PixelSky seed={61} clouds={false} className="chrome-sky" />
           <HeaderScroll />
-          <div className="site-header-in mx-auto flex max-w-6xl items-center justify-between gap-1.5 px-3 py-1.5 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6 xl:max-w-7xl">
-            <Link href={`/${locale}`} className="site-logo shrink-0">
-              <SiteLogo />
-            </Link>
-            <NavTabs groups={groups} />
-            <div className="header-actions flex shrink-0 items-center justify-end gap-1 text-sm sm:gap-1.5">
+          <div className="site-header-in">
+            <div className="header-navigation">
+              <Link href={`/${locale}`} className="site-logo">
+                <SiteLogo />
+              </Link>
+              <NavTabs groups={groups} />
+              <HeaderShop locale={locale as Locale} label={dict.nav.shop} />
+              <MobileMenu locale={locale} groups={groups} t={menuText} />
+            </div>
+            <div className="header-actions">
               <Link href={`/${locale}/hledat`} aria-label={siteSearch.submit[locale]} title={siteSearch.title[locale]} className="chrome-header-action site-search-link">
                 <svg className="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
                   <circle cx="10" cy="10" r="6.5" /><path d="m15 15 5 5" />
                 </svg>
-                <span className="hidden xl:inline">{siteSearch.submit[locale]}</span>
               </Link>
-              <HeaderShop locale={locale as Locale} label={dict.nav.shop} />
               <LanguageSwitcher current={locale as Locale} />
               <HeaderAccount
                 locale={locale as Locale}
@@ -157,7 +159,6 @@ export default async function LocaleLayout({
                 registerLabel={dict.nav.register}
                 linkClass={navLink}
               />
-              <MobileMenu locale={locale} groups={groups} t={menuText} />
             </div>
           </div>
         </header>

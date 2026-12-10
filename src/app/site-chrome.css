@@ -6,7 +6,7 @@
   box-shadow: 0 4px 0 var(--shadow-ink);
 }
 .site-header > .sketch-edge { display: none; }
-.site-header-in { min-height: 72px; gap: 12px; }
+:root { --site-header-height: 60px; }
 .site-header :is(button, a) { transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-base) var(--ease-out); }
 /* Gold ring on the always-navy chrome: clearly visible on every header and footer control. */
 .site-header :is(a, button):focus-visible, .site-footer :is(a, button):focus-visible { outline: 3px solid #ffd86b; outline-offset: 3px; }
@@ -218,7 +218,6 @@ body > .site-footer::before { content: ""; display: block; position: absolute; t
 .footer-shop { display: inline-flex; gap: 24px; align-items: center; border-bottom: 2px solid var(--accent-500); min-height: 44px; font-weight: 700; color: var(--foreground); }
 .footer-brand .site-logo { max-width: 100%; }
 @media (max-width: 639px) {
-  .site-header-in { min-height: 62px; gap: 6px; }
   .site-header-in .site-logo img { max-height: 28px; }
   .site-header button[aria-controls="language-menu"] { padding-inline: 8px; gap: 0; }
   .site-header button[aria-controls="language-menu"] > :first-child,
@@ -227,5 +226,5 @@ body > .site-footer::before { content: ""; display: block; position: absolute; t
 
 @media (width < 360px) {
   .site-header-in { padding-inline: 8px; }
-  .site-header-in > div:last-child { gap: 3px; }
+  .site-header-in :is(.header-navigation, .header-actions) { gap: 3px; }
 }

@@ -200,18 +200,6 @@
 @media (prefers-reduced-motion:reduce) { .pro-storefront * { transition:none!important; }.ps-tier.is-selected,.ps-button:hover:not(:disabled),.ps-button:active:not(:disabled) { transform:none; } }
 :root[data-motion="off"] .pro-storefront * { transition:none!important; }
 :root[data-motion="off"] .ps-tier.is-selected { transform:none; }
-/* Keep the existing brand and account controls within tablet widths on the storefront. */
-@media (min-width:640px) and (max-width:999px) {
-  body:has(.pro-storefront) .site-header .site-logo img { height:22px; width:auto; }
-  body:has(.pro-storefront) .site-header a[href$="/registrace"] { display:none; }
-}
-@media (min-width:460px) and (max-width:639px) {
-  body:has(.pro-storefront) .site-header .site-logo img { height:16px; width:auto; }
-}
-@media (max-width:639px) {
-  body:has(.pro-storefront) .site-header button[aria-controls="mobile-menu"] > span:last-child { display:none; }
-}
-
 .ps-feature .pro-pixel-icon { width: 36px; height: 36px; margin-bottom: 6px; }
 
 /* Fixed night palette in both themes; stepped cyan edging stays outside the copy. */
