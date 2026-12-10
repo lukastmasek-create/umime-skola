@@ -50,6 +50,20 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   outline: 2px solid var(--home-cream);
   outline-offset: 3px;
 }
+@media (forced-colors: active) {
+  /* The stepped frame's fills collapse to the same system color. */
+  .site-search .site-search-field,
+  .site-search .site-search-submit .home-hero-action {
+    outline: 1px solid CanvasText;
+    outline-offset: -3px;
+  }
+  .site-search .site-search-field:focus-within {
+    outline: 2px solid Highlight;
+  }
+  .site-search-submit:has(:focus-visible) {
+    outline-color: Highlight;
+  }
+}
 .site-search .site-search-form .home-hero-motes { z-index: 0; }
 .site-search .site-search-reset {
   display: inline-flex;
