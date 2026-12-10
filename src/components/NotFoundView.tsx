@@ -66,10 +66,10 @@ export function NotFoundView() {
   const t = TEXT[locale];
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center sm:py-28">
+    <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-12 text-center sm:py-28">
       <PageBackdrop variant="starfield" />
       <p
-        className="text-7xl font-extrabold text-[var(--brand-500)] sm:text-8xl"
+        className="text-6xl font-extrabold text-[var(--brand-500)] sm:text-8xl"
         style={{ fontFamily: "var(--font-heading)" }}
         aria-hidden
       >
@@ -79,11 +79,11 @@ export function NotFoundView() {
         {t.title}
       </h1>
       <p className="mt-3 text-[var(--muted)]">{t.body}</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href={`/${locale}`} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 font-bold text-white">
+      <div className="mt-8 flex w-full max-w-xs flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap">
+        <Link href={`/${locale}`} className="btn-bouncy inline-flex min-h-11 items-center justify-center bg-[var(--brand-fill)] px-5 py-2.5 font-bold text-white">
           {t.home}
         </Link>
-        <Link href={`/${locale}/kurzy`} className="btn-bouncy bg-[var(--surface)] px-5 py-2.5 font-bold">
+        <Link href={`/${locale}/kurzy`} className="btn-bouncy inline-flex min-h-11 items-center justify-center bg-[var(--surface)] px-5 py-2.5 font-bold">
           {t.courses}
         </Link>
       </div>
