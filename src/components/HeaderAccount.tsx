@@ -76,7 +76,7 @@ export function HeaderAccount({
         </Link>
         <Link
           href={`/${locale}/registrace`}
-          className="chrome-header-action btn-bouncy hidden sm:inline-flex whitespace-nowrap bg-[var(--brand-fill)] px-2.5 py-1.5 text-xs font-bold text-white sm:px-4 sm:text-sm"
+          className="chrome-header-action hidden sm:inline-flex whitespace-nowrap bg-[var(--brand-fill)] px-2.5 py-1.5 text-xs font-bold text-white sm:px-4 sm:text-sm"
         >
           <SketchIcon kind="rocket" size={18} className="mr-1.5 hidden shrink-0 sm:inline-block" />
           {registerLabel}

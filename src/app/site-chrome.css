@@ -8,8 +8,6 @@
 .site-header > .sketch-edge { display: none; }
 .site-header-in { min-height: 72px; gap: 12px; }
 .site-header :is(button, a) { transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-base) var(--ease-out); }
-.site-header a.header-shop { border: 2px solid transparent; background: transparent; color: var(--muted); box-shadow: none; }
-.site-header a.header-shop:hover, .site-header a.header-shop[aria-current] { background: transparent; color: var(--foreground); }
 /* Gold ring on the always-navy chrome: clearly visible on every header and footer control. */
 .site-header :is(a, button):focus-visible, .site-footer :is(a, button):focus-visible { outline: 3px solid #ffd86b; outline-offset: 3px; }
 
@@ -229,10 +227,7 @@ body > .site-footer::before { content: ""; display: block; position: absolute; t
 
 /* Keep the purchase link integrated with the header, with a generous hit area. */
 .site-header a.header-shop {
-  border-radius: 9999px !important;
   padding-inline: 1rem;
-  box-shadow: none;
-  clip-path: none;
 }
 
 @media (width < 360px) {

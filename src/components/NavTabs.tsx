@@ -170,11 +170,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
                   setOpenKey(group.key);
                 }
               }}
-              className={`nav-group flex items-center gap-1 whitespace-nowrap rounded-lg border-2 px-2 py-1.5 text-sm font-semibold ${
-                active || open
-                  ? "border-[var(--edge)] accent-fill"
-                  : "border-transparent text-[var(--muted)] hover:border-[var(--edge)] hover:text-[var(--foreground)]"
-              }`}
+              className="chrome-header-action nav-group flex items-center gap-1 px-2 py-1.5"
             >
               <GroupIcon id={group.key} size={18} />
               {group.label}
@@ -282,7 +278,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.closeMenu : t.menu}
-        className="chrome-header-action btn-bouncy flex min-h-11 items-center justify-center gap-1.5 bg-[var(--surface)] px-2.5 py-1.5 text-sm font-bold sm:gap-2 sm:px-3"
+        className="chrome-header-action flex min-h-11 items-center justify-center gap-1.5 bg-[var(--surface)] px-2.5 py-1.5 text-sm font-bold sm:gap-2 sm:px-3"
       >
         <span aria-hidden><SketchIcon kind={open ? "close" : "menu"} size={20} /></span>
         <span className="hidden xl:inline">{open ? t.closeMenu : t.menu}</span>

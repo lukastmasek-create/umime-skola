@@ -1,8 +1,7 @@
 /* Share the hero button's sheen with the homepage's other raised actions. */
 :is(
   :is(.home-px, .auth-stage, .site-search) .home-hero-action,
-  .home-px :is(.home-dashboard-entry-link, .btn-bouncy),
-  :where(body:has(main.world > .home-px)) .site-header .chrome-header-action:where([href$="/prihlaseni"], [href$="/registrace"])
+  .home-px :is(.home-dashboard-entry-link, .btn-bouncy)
 ) {
   position: relative;
   isolation: isolate;
@@ -81,13 +80,6 @@
     transition: translate 260ms cubic-bezier(.2, .8, .25, 1.25);
   }
   :root:not([data-motion="off"]) :is(.home-px, .auth-stage, .site-search) .home-hero-action:active:where(:not(:disabled)) > span { translate: 0 3px; }
-
-  @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) body:has(main.world > .home-px) .site-header .chrome-header-action:is([href$="/prihlaseni"], [href$="/registrace"]):hover:where(:not(:active)) {
-      --cp-ctl: var(--cp-frame), inset 0 2px #ffffff42, inset 0 -3px var(--cp-lo), 0 6px rgba(4, 6, 18, 0.55);
-      translate: 0 -3px;
-    }
-  }
 }
 
 @keyframes home-hero-arrive {

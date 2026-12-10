@@ -50,7 +50,7 @@
 
 /* ---------------------------------------------------------------- hlavička */
 .site-header.chrome-px {
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-copy);
   /* Match the four face colors in public/brand/ikona.svg. */
   --cp-stripe: linear-gradient(90deg, #3248f0 0 25%, #ff5a3c 25% 50%, #ffc933 50% 75%, #17a864 75%);
   /* follow the shared motion tokens in smooth-motion.css */
@@ -62,12 +62,13 @@
   --chrome-menu-hover: #23375d;
   --chrome-menu-height: calc(100dvh - 7rem);
   --chrome-group-color: #b6baff;
-  background-color: #0d1431 !important;
-  background-image: url("/brand/header-bg-v1.webp") !important;
+  --header-shade: rgb(10 18 42 / 54%);
+  background-color: #101932 !important;
+  background-image: linear-gradient(var(--header-shade), var(--header-shade)), url("/brand/header-bg-v1.webp") !important;
   background-size: cover !important;
   background-position: center !important;
   border-bottom: 0 !important;
-  box-shadow: 0 3px 0 0 var(--cp-edge), 0 8px 0 0 rgba(4, 6, 18, 0.35) !important;
+  box-shadow: 0 3px 0 var(--cp-edge), 0 6px 12px #04091438 !important;
   transition: none;
 }
 .site-header-underline {
@@ -104,63 +105,69 @@
 :root[data-motion="off"] .site-header-underline-shade { display: none; }
 
 .site-header.chrome-px[data-scrolled] {
-  background-color: #0b122d !important;
+  --header-shade: rgb(10 18 42 / 72%);
   box-shadow: 0 3px 0 0 var(--cp-edge), 0 7px 12px rgba(3, 5, 16, 0.52) !important;
 }
-.site-header.chrome-px .chrome-sky .hps-stars { opacity: 0.7; }
-.site-header.chrome-px .chrome-sky .hps-star { animation: none; }
-
-.site-header.chrome-px :is(.nav-group, .header-shop, .chrome-header-action) {
-  font: 700 1rem/1.25 var(--font-body), system-ui, sans-serif;
-}
-
-.site-header.chrome-px :is(.chrome-header-action, .site-search-link, .nav-group) {
-  min-inline-size: 44px;
-  min-block-size: 44px;
-  border-radius: 10px !important;
-  transition: none;
-  translate: none;
-}
-
+.site-header.chrome-px .chrome-sky { opacity: 0.35; }
+.site-header.chrome-px .chrome-sky .hps-tw { animation: none; will-change: auto; }
 .site-header.chrome-px .site-logo::after { animation: none; }
 
-.site-header.chrome-px :is(.nav-group, .header-shop) {
-  border: 0 !important;
+.site-header.chrome-px .chrome-header-action {
+  --header-face: #253452;
+  --header-rim: #586986;
+  --header-base: #080f24;
+  --header-depth: 2px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--header-rim);
+  border-radius: 10px;
+  background: linear-gradient(#ffffff0d, transparent 70%), var(--header-face);
+  box-shadow: inset 0 1px #ffffff20, 0 var(--header-depth) var(--header-base);
   color: var(--foreground);
-  background: transparent;
+  font: 650 var(--type-ui)/1.25 var(--font-copy);
+  text-decoration: none;
+  transition: none;
 }
 
-.site-header.chrome-px :is(.nav-group, .header-shop, .site-search-link):is(:hover, :focus-visible, [aria-expanded="true"], [aria-current]) {
-  color: #fff;
-  background: var(--cp-panel-2);
+.site-header.chrome-px :is(.nav-group, .site-search-link, .header-shop) {
+  --header-face: #162442;
+  --header-rim: #425572;
+}
+.site-header.chrome-px .site-search-link {
+  display: grid;
+  place-items: center;
+  flex: none;
 }
 .site-header.chrome-px .header-shop { color: var(--cp-gold); }
-
-.site-header.chrome-px .nav-group[data-active] {
-  background: var(--cp-gold);
-  color: #16132b;
-  box-shadow: var(--cp-frame), inset 0 2px #ffffff60, inset 0 -3px #00000036;
-}
-
-.site-header.chrome-px .chrome-header-action:is([aria-controls], [href$="/prihlaseni"], [href$="/registrace"]) {
-  border: 0 !important;
-  background: var(--header-control-fill, var(--cp-panel-2));
-  color: #fff;
-  box-shadow: var(--cp-ctl) !important;
-  margin: 3px;
-  transform: none;
-  filter: none;
-  clip-path: none;
-}
-
 .site-header.chrome-px .chrome-header-action[href$="/registrace"] {
-  --header-control-fill: var(--cp-blue);
+  --header-face: #3d4cbd;
+  --header-rim: #8492f2;
+  color: white;
+  font-weight: 750;
 }
-.site-header.chrome-px .chrome-header-action:is([aria-controls], [href$="/prihlaseni"], [href$="/registrace"]):active {
-  box-shadow: var(--cp-ctl-down) !important;
+.site-header.chrome-px .chrome-header-action[aria-expanded="true"] {
+  --header-face: #33486a;
+  --header-rim: #a4bae1;
+}
+.site-header.chrome-px :is(.nav-group[data-active], .header-shop[aria-current]) {
+  --header-face: var(--cp-gold);
+  --header-rim: #ffe5a0;
+  color: #201b31;
 }
 
-.site-header.chrome-px :is(.chrome-header-action, .site-search-link, .site-logo, .nav-group):focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .site-header.chrome-px .chrome-header-action:hover {
+    --header-depth: 3px;
+    background-color: color-mix(in srgb, var(--header-face), white 9%);
+    border-color: color-mix(in srgb, var(--header-rim), white 24%);
+  }
+}
+.site-header.chrome-px .chrome-header-action:active {
+  background-color: color-mix(in srgb, var(--header-face), black 8%);
+  box-shadow: inset 0 2px 3px #00000038, 0 1px var(--header-base);
+}
+
+.site-header.chrome-px :is(.chrome-header-action, .site-logo):focus-visible {
   outline: 3px solid #ffd782;
   outline-offset: 3px;
 }
@@ -197,7 +204,7 @@
   background: color-mix(in srgb, var(--chrome-group-color) 12%, #182649);
   color: var(--chrome-group-color);
   font-family: var(--font-heading), system-ui, sans-serif;
-  font-size: 1.125rem;
+  font-size: var(--type-h6);
   overflow-wrap: anywhere;
 }
 
@@ -212,7 +219,7 @@
   border: 1px solid transparent;
   border-radius: calc(var(--chrome-menu-radius) - 7px);
   color: var(--foreground);
-  font: 600 1rem/1.35 var(--font-body), system-ui, sans-serif;
+  font: 600 var(--type-ui)/var(--lh-snug) var(--font-copy);
   text-align: start;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -352,9 +359,6 @@
   display: grid;
   gap: .55rem;
   padding: .65rem;
-  border: 0;
-  border-radius: 9px !important;
-  corner-shape: notch;
   background: linear-gradient(160deg, #212c50, #111a31 70%);
   box-shadow: inset 0 1px #ffffff18, 0 5px #070d22, 0 18px 36px #0508199c;
   color: var(--foreground);
@@ -375,8 +379,7 @@
 .acct-pop .acct-link {
   min-block-size: 44px;
   border: 0;
-  border-radius: 5px;
-  corner-shape: notch;
+  border-radius: 8px;
   background: transparent;
   color: var(--foreground);
 }
@@ -428,14 +431,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .site-search-link, .nav-group, .menu-card-trigger) {
-    transition: translate var(--dur-base, 240ms) var(--ease-spring, var(--chrome-ease)),
+  html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger) {
+    transition: translate var(--chrome-speed) var(--chrome-ease),
       background-color var(--chrome-speed) ease, border-color var(--chrome-speed) ease, color var(--chrome-speed) ease,
       box-shadow var(--dur-base, 240ms) var(--chrome-ease);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .site-search-link, .nav-group, .menu-card-trigger):hover {
+    html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):hover {
       translate: 0 -1px;
     }
 
@@ -444,7 +447,7 @@
     }
   }
 
-  html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .site-search-link, .nav-group, .menu-card-trigger):active {
+  html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):active {
     translate: 0 1px;
     transition-duration: var(--dur-press, 90ms);
     transition-timing-function: var(--ease-press, ease-out);
@@ -615,10 +618,6 @@ body:has(> main.world > .dash) > .site-footer .sf-wrap { padding-top: 1.5rem; }
     transition-timing-function: var(--ease-press, ease-out);
   }
 }
-
-/* Keep the top-row controls consistent without resizing the links in their menus. */
-.site-header-in > div:last-child > :is(a, button),
-.site-header-in > div:last-child > div > button { font-size: 1rem; line-height: 1.25; }
 
 /* na úvodní stránce navazuje patička na hlínu poslední sekce */
 .sf-seam { display: none; position: absolute !important; inset: 0 0 auto; margin: 0 !important; z-index: 2 !important; }
