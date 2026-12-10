@@ -446,6 +446,14 @@ html:has(.refresh-dashboard-dialog[open]) { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 
+@media (forced-colors: active) {
+  /* The muted fills are flattened to the same canvas in this mode. */
+  .game-result-review-entry {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
 .game-page .fs-tip {
   padding: .5rem 1rem;
   color: var(--muted);
