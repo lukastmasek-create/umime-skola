@@ -39,6 +39,8 @@ import { tr8 } from "@/i18n/config";
 const SKIP_LINK = tr8("Přeskočit na obsah", "Skip to content", "Zum Inhalt springen", "Перейти к содержимому", "Перейти до вмісту", "本文へスキップ", "Saltar al contenido", "Aller au contenu");
 const SITE_INFO_LINKS = tr8("Informace o webu", "Site information", "Informationen zur Website", "Информация о сайте", "Інформація про сайт", "サイト情報", "Información del sitio", "Informations sur le site");
 
+const BACK_TO_TOP = tr8("Zpět nahoru", "Back to top", "Nach oben", "Наверх", "Нагору", "ページ上部へ", "Volver arriba", "Retour en haut");
+
 const CONTACT_EMAIL_BREAK = CONTACT_EMAIL.lastIndexOf("@") + 1;
 
 // Font loading. Every face swaps in over a metric-matched local fallback (adjustFontFallback,
@@ -128,6 +130,8 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body
+        id="page-top"
+        tabIndex={-1}
         className="min-h-full flex flex-col text-[var(--foreground)]"
         style={{ fontFamily: "var(--font-copy)" }}
       >
@@ -209,6 +213,10 @@ export default async function LocaleLayout({
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
                   <SketchIcon kind="camera" size={16} className="sketch-chip-ico" />
                   Instagram @{INSTAGRAM_HANDLE}
+                </a>
+                <a href="#page-top" className="footer-link">
+                  <span className="sketch-chip-ico" aria-hidden>↑</span>
+                  {BACK_TO_TOP[locale]}
                 </a>
               </div>
             </div>
