@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ChevronRight, Flame, KeyRound, Users } from "lucide-react";
 import { getLiveText } from "@/i18n/live";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
 import "./home-pixel.css";
@@ -33,6 +35,10 @@ import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/i18n/legal";
 
 const OPEN_DASHBOARD = tr8("Otevřít přehled", "Open dashboard", "Übersicht öffnen", "Открыть обзор", "Відкрити огляд", "ダッシュボードを開く", "Abrir mi panel", "Ouvrir mon tableau de bord");
+const HERO_FEATURES = [
+  { key: "daily", path: "/denni-kviz", Icon: Flame },
+  { key: "escape", path: "/unikovky", Icon: KeyRound },
+] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -108,25 +114,56 @@ export default async function Home({
           {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
         </div>
         <div className="home-hero-layout">
-          <div className="home-hero-copy">
-            <h1 id="home-title" className="home-hero-title hero-in neon-h1">
-              <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
-            </h1>
-            <p className="home-hero-lead">{dict.home.subtitle}</p>
+          <div className="home-hero-intro">
+            <div className="home-hero-copy">
+              <h1 id="home-title" className="home-hero-title hero-in neon-h1">
+                <HeroTitle line1={dict.home.titleLine1} line2={dict.home.titleLine2} />
+              </h1>
+              <p className="home-hero-lead">{dict.home.subtitle}</p>
+            </div>
+            <div className="home-hero-actions">
+              <Link href={`/${locale}/kurzy`} className="home-hero-action home-hero-action--gold">
+                <span aria-hidden="true">▶</span>
+                <span>{a.playCta}</span>
+              </Link>
+              <Link href={`/${locale}/hrat-spolecne`} className="home-hero-action home-hero-action--violet">
+                <span aria-hidden="true"><Users size={20} /></span>
+                <span>{getLiveText(locale).join.title}</span>
+              </Link>
+            </div>
+            <div className="home-hero-support">
+              <HomeGuide locale={locale} daily={lobby.games.daily} together={lobby.games.together} />
+              <HomeRegistrationNote locale={locale} hint={a.teacherHint} linkLabel={a.accountLink} />
+            </div>
           </div>
-          <div className="home-hero-actions">
-            <Link href={`/${locale}/kurzy`} className="home-hero-action home-hero-action--gold">
-              <span aria-hidden="true">▶</span>
-              <span>{a.playCta}</span>
-            </Link>
-            <Link href={`/${locale}/hrat-spolecne`} className="home-hero-action home-hero-action--violet">
-              <span>{getLiveText(locale).join.title}</span>
-            </Link>
-          </div>
-          <div className="home-hero-support">
-            <HomeGuide locale={locale} daily={lobby.games.daily} together={lobby.games.together} />
-            <HomeRegistrationNote locale={locale} hint={a.teacherHint} linkLabel={a.accountLink} />
-          </div>
+          <ul className="home-hero-features" role="list">
+            {HERO_FEATURES.map(({ key, path, Icon }) => {
+              const { name, tag } = lobby.games[key];
+              const id = `home-feature-${key}`;
+              return (
+                <li key={key} data-feature={key}>
+                  <Link href={`/${locale}${path}`} className="home-hero-feature" aria-labelledby={id} aria-describedby={`${id}-hint`}>
+                    <span className="home-hero-feature-art" aria-hidden="true">
+                      <Image
+                        src={`/home/lobby/${key}-scene-v1.webp`}
+                        alt=""
+                        fill
+                        sizes="auto, (min-width: 76rem) 15rem, (min-width: 64rem) 22vw, (min-width: 34rem) 17rem, 27vw"
+                      />
+                      <span className="home-hero-feature-icon"><Icon size={20} /></span>
+                    </span>
+                    <span className="home-hero-feature-body">
+                      <span className="home-hero-feature-copy">
+                        <span className="home-hero-feature-name" id={id}>{name}</span>
+                        <span id={`${id}-hint`}>{tag}</span>
+                      </span>
+                      <ChevronRight className="home-hero-feature-arrow" size={18} aria-hidden="true" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 

@@ -328,7 +328,9 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-The opening forest panorama fills the viewport below the header using the glade illustration. Center the headline and subtitle over a soft navy shade, with a larger gold second line. The course and group-play buttons use the shared amber and violet gradients and sit on a single, equal-width row on wider screens. Stack them below 640px and let translated labels wrap. Group the guide and guest registration link directly below the buttons.
+The opening forest panorama fills the viewport below the header using the glade illustration. From 1024px, set the Pangolin headline, larger gold second line, and introduction on the left over a soft navy shade. Place two staggered shortcuts on the right, with a dotted trail behind them. The daily quiz and escape room panels reuse the lobby scenes, localized titles and descriptions, and gold and sky accents. Their raised icon tiles sit across the illustration and solid navy caption edges. Each panel is one link. On smaller screens, center the introduction and put the shortcuts below it. On narrow phones, stack the panels and place the illustration beside the caption. Card entrances and lift honor both motion preferences.
+
+The course and group-play buttons use the shared amber and violet gradients and sit on a single, equal-width row on wider screens. Stack them below 640px and let translated labels wrap. Group the guide and guest registration link directly below the buttons.
 
 The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 

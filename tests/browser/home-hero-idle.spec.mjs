@@ -7,7 +7,8 @@ test("homepage hero decoration uses a single entrance and respects motion prefer
   await page.goto("/cs");
   const hero = page.locator(".gradient-hero");
   const effects = [
-    [hero.locator(".home-hero-badge"), "::before", "home-hero-gem-settle"],
+    [hero.locator('.home-hero-features [data-feature="daily"]'), null, "home-hero-arrive"],
+    [hero.locator('.home-hero-features [data-feature="escape"]'), null, "home-hero-arrive"],
     [hero.locator(".neon-hl .hero-w").first(), null, "home-hero-word-settle"],
     [hero.locator(".home-hero-motes i").first(), null, "home-hero-mote"],
   ];
@@ -18,7 +19,7 @@ test("homepage hero decoration uses a single entrance and respects motion prefer
   for (const effect of effects) await expect.poll(() => read(effect)).toEqual([effect[2], "1", "running"]);
 
   for (const selector of [".home-hero-action--gold", ".home-hero-action--violet", ".home-dashboard-entry-link"]) {
-    await expect.poll(async () => (await read([hero.locator(selector), "::after"]))[0]).toBe("none");
+    await expect.poll(async () => (await read([page.locator(selector), "::after"]))[0]).toBe("none");
   }
 
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

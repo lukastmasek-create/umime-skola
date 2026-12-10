@@ -28,6 +28,10 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     await page.goto(`/${locale}`);
     await expect(page.locator(".home-hero-action--gold")).toHaveAttribute("href", `/${locale}/kurzy`);
     await expect(page.locator(".home-hero-action--violet")).toHaveAttribute("href", `/${locale}/hrat-spolecne`);
+    const features = page.locator(".home-hero-features").getByRole("link");
+    await expect(features).toHaveCount(2);
+    await expect(features.first()).toHaveAttribute("href", `/${locale}/denni-kviz`);
+    await expect(features.last()).toHaveAttribute("href", `/${locale}/unikovky`);
     await expect(page.locator(".home-dashboard-entry-link")).toHaveAttribute("href", `/${locale}/prehled`);
     await page.locator("#hrat").scrollIntoViewIfNeeded();
     await page.locator(".home-games").scrollIntoViewIfNeeded();
