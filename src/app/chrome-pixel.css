@@ -112,7 +112,7 @@
 }
 .site-header.chrome-px .chrome-sky { opacity: 0.35; }
 .site-header.chrome-px .chrome-sky .hps-tw { animation: none; will-change: auto; }
-.site-header.chrome-px .site-logo::after { animation: none; }
+.site-header.chrome-px .site-logo::after { content: none; }
 
 /* The header and its menu share the dashboard's navy keys and the hero's bevel. */
 .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger) {
@@ -446,10 +446,6 @@
   45% { transform: translateY(-3px) rotate(var(--chrome-icon-turn, -7deg)); }
 }
 
-@keyframes chrome-logo-sheen {
-  to { transform: translateX(120%); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .site-header.chrome-px .chrome-header-action::before {
     transition: border-color var(--chrome-speed) var(--chrome-ease), box-shadow var(--chrome-speed) var(--chrome-ease);
@@ -469,10 +465,6 @@
     html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):hover:where(:not([aria-expanded="true"])) {
       --header-depth: var(--header-hover-depth, 6px);
       translate: 0 -2px;
-    }
-
-    html:not([data-motion="off"]) .site-header.chrome-px .site-logo:hover::after {
-      animation: chrome-logo-sheen 460ms ease-out;
     }
   }
 
@@ -639,8 +631,8 @@ body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
 .sf-copy { text-shadow: 0 2px 4px #000c; position: relative; z-index: 1; }
 
 
-/* Keep one compact row on narrow screens. The three groups have their own
-   raised bases once there is room for the panorama between them. */
+/* Keep one compact row on narrow screens. Navigation and utilities have
+   raised bases on the wide panorama; the logo sits directly on the artwork. */
 .site-header-in {
   display: flex;
   align-items: center;
@@ -711,7 +703,7 @@ body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
     gap: clamp(10px, 1.6vw, 26px);
     padding-block: 12px 17px;
   }
-  .site-header-in > :is(.site-logo, .header-navigation, .header-actions) {
+  .site-header-in > :is(.header-navigation, .header-actions) {
     min-block-size: 56px;
     padding: 4px clamp(6px, 0.9vw, 14px);
     border: 1px solid #6784af;
@@ -729,14 +721,4 @@ body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
   .header-navigation,
   .header-actions,
   .header-primary-nav { gap: clamp(5px, 0.65vw, 10px); }
-}
-
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  html:not([data-motion="off"]) .site-header-in > .site-logo {
-    transition: translate var(--chrome-speed) var(--chrome-ease), box-shadow var(--chrome-speed) var(--chrome-ease);
-  }
-  html:not([data-motion="off"]) .site-header-in > .site-logo:hover {
-    translate: 0 -2px;
-    box-shadow: inset 0 2px #c5dcff36, 0 6px #0e1a31, 0 8px #050c1f, 0 12px 18px #03081690;
-  }
 }
