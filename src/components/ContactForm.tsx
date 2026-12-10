@@ -21,7 +21,7 @@ import {
 const ICON: Record<ContactCategory, string> = { support: "", partner: "", school: "" };
 const input = "w-full scroll-mt-24 rounded-xl border-2 bg-[var(--surface)] px-3 py-2 text-sm";
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; email: string } | { kind: "error"; text: string; field?: string };
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; email: string } | { kind: "error"; text: string; field?: string; focusSummary?: boolean };
 
 export function ContactForm({
   locale,
@@ -48,6 +48,7 @@ export function ContactForm({
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const captchaRef = useRef<TurnstileHandle>(null);
+  const errorSummary = useRef<HTMLParagraphElement>(null);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const categoryHeading = useRef<HTMLHeadingElement>(null);
   const returnToCategory = useRef(false);
@@ -60,6 +61,10 @@ export function ContactForm({
       categoryHeading.current?.focus();
     }
   }, [status.kind]);
+
+  useEffect(() => {
+    if (status.kind === "error" && status.focusSummary) errorSummary.current?.focus();
+  }, [status]);
 
   const def = topic ? topicDef(topic) : undefined;
 
@@ -86,7 +91,7 @@ export function ContactForm({
     // a bez spotřebování ověření Turnstile.
     const check = validateContact({ topic: def.id, name, email, message, details });
     if (!check.ok) {
-      setStatus({ kind: "error", ...errorText(check.error) });
+      setStatus({ kind: "error", ...errorText(check.error), focusSummary: true });
       return;
     }
     setStatus({ kind: "sending" });
@@ -275,7 +280,13 @@ export function ContactForm({
           <TurnstileWidget ref={captchaRef} onToken={setCaptchaToken} locale={locale} />
 
           {status.kind === "error" && (
-            <p id={errorId} role="alert" className="text-sm font-semibold text-[var(--danger)]">
+            <p
+              id={errorId}
+              ref={errorSummary}
+              role={status.focusSummary ? undefined : "alert"}
+              tabIndex={status.focusSummary ? -1 : undefined}
+              className="scroll-mt-24 rounded-sm text-sm font-semibold text-[var(--danger)] focus:outline-2 focus:outline-offset-4 focus:outline-current"
+            >
               {errorField ? (
                 <a
                   href={`#${fieldId(errorField)}`}
