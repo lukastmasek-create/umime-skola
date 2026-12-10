@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Podium } from "@/components/Podium";
 import { Avatar } from "@/components/Avatar";
@@ -42,8 +42,15 @@ export function HostView({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const locked = view.settings.joinLocked === true;
-  const [copied, setCopied] = useState(false);
-  const [showCopyFallback, setShowCopyFallback] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
+  const latestCopy = useRef(0);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    latestCopy.current++;
+    if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+  }, []);
+  const copied = copyState === "copied";
+  const showCopyFallback = copyState === "manual";
   const unit = view.mode === "GOLD" ? t.end.gold : view.mode === "RACE" ? t.end.progress : view.mode === "SURVIVAL" ? t.end.lives : t.end.score;
   const teamNames = t.play.teamNames;
   const teams = view.teams && <TeamScores teams={view.teams} names={teamNames} />;
@@ -58,6 +65,25 @@ export function HostView({
   }
 
   const joinUrl = typeof window !== "undefined" ? `${window.location.origin}/${locale}/hrat-spolecne/${view.pin}` : "";
+  async function copyJoinLink() {
+    const attempt = ++latestCopy.current;
+    try {
+      await navigator.clipboard.writeText(joinUrl);
+      if (attempt !== latestCopy.current) return;
+      if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+      setCopyState("copied");
+      copyTimer.current = setTimeout(() => {
+        copyTimer.current = null;
+        setCopyState("idle");
+      }, 1500);
+    } catch {
+      if (attempt !== latestCopy.current) return;
+      if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+      setCopyState("manual");
+    }
+  }
+
   const modeName = t.create.modes[view.mode].name;
 
   const header = (
@@ -107,16 +133,7 @@ export function HostView({
           <button
             type="button"
             className="btn-bouncy btn-secondary min-h-11 px-4 text-sm font-bold"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(joinUrl);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1500);
-              } catch {
-                setCopied(false);
-                setShowCopyFallback(true);
-              }
-            }}
+            onClick={copyJoinLink}
           >
             {copied ? t.lobby.copied : t.lobby.copyLink}
           </button>
