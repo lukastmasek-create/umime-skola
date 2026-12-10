@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { getDailyQuizText } from "@/i18n/daily-quiz";
@@ -14,6 +14,7 @@ type Status = { loggedIn: boolean; date: string; started: boolean; finished: boo
 // Karta na úvodní stránce: stav dnešního denního kvízu a odkaz na hru.
 export function DailyQuizTeaser({ locale }: { locale: Locale }) {
   const t = getDailyQuizText(locale);
+  const id = useId();
   const [account] = useAccount();
   const loggedIn = account?.loggedIn === true;
   const [s, setS] = useState<Status | null>(null);
@@ -85,13 +86,18 @@ export function DailyQuizTeaser({ locale }: { locale: Locale }) {
         <Icon name="daily" size={26} />
       </span>
       <div className="min-w-0 flex-1">
-        <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 id={`${id}-title`} className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.title}
         </h2>
-        <p className="text-sm text-[var(--muted)]">{text}</p>
+        <p id={`${id}-status`} className="text-sm text-[var(--muted)]">{text}</p>
       </div>
-      <Link href={`/${locale}/denni-kviz`} className="btn-bouncy btn-primary px-5 py-2.5 text-sm font-bold">
-        {done ? t.teaserOpen : t.teaserPlay}
+      <Link
+        href={`/${locale}/denni-kviz`}
+        className="btn-bouncy btn-primary px-5 py-2.5 text-sm font-bold"
+        aria-labelledby={`${id}-action ${id}-title`}
+        aria-describedby={`${id}-status`}
+      >
+        <span id={`${id}-action`}>{done ? t.teaserOpen : t.teaserPlay}</span>
       </Link>
     </div>
   );
