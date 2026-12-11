@@ -42,6 +42,17 @@ const ALL_SUBJECT_COURSES = tr8(
   "Tous les cours : {subject}",
 );
 
+const RETRY_COURSES = tr8(
+  "Zkusit načíst kurzy znovu",
+  "Try loading courses again",
+  "Kurse erneut laden",
+  "Попробовать загрузить курсы снова",
+  "Спробувати завантажити курси ще раз",
+  "コースをもう一度読み込む",
+  "Volver a cargar los cursos",
+  "Réessayer de charger les cours",
+);
+
 const CLEAR_FILTERS = tr8("Zrušit filtry", "Clear filters", "Filter zurücksetzen", "Сбросить фильтры", "Скинути фільтри", "絞り込みを解除", "Quitar filtros", "Effacer les filtres");
 
 // Use a count label rather than a noun that needs separate plural forms.
@@ -224,8 +235,8 @@ export default async function CategoryPage({
         />
       )}
       {courses.length === 0 ? (
-        <div className="card p-10 text-center text-[var(--muted)]" role={loadFailed ? "alert" : undefined}>
-          <p>
+        <div className="card p-10 text-center text-[var(--muted)]">
+          <p role={loadFailed ? "alert" : undefined}>
             {loadFailed
               ? dict.category.loadFailed
               : query
@@ -234,6 +245,14 @@ export default async function CategoryPage({
                   ? dict.category.noCoursesFiltered
                   : dict.category.noCourses}
           </p>
+          {loadFailed && (
+            <form method="get" action={`/${locale}/kurzy/${category.slug}`}>
+              {selectedSubject && <input type="hidden" name="predmet" value={selectedSubject.slug} />}
+              {selectedGrade && <input type="hidden" name="trida" value={selectedGrade} />}
+              {query && <input type="hidden" name="q" value={query} />}
+              <button type="submit" className="catalog-retry">{RETRY_COURSES[locale]}</button>
+            </form>
+          )}
           {(canClearSearch || canClearFilters) && (
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {canClearSearch && (
