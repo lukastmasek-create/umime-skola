@@ -450,3 +450,24 @@
   from, 14% { transform: translateX(-190%) skewX(-20deg); }
   to { transform: translateX(365%) skewX(-20deg); }
 }
+
+.catalog-retry {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin-block-start: 1rem;
+  padding: .5rem .85rem;
+  border: 2px solid currentColor;
+  border-radius: .75rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.catalog-retry:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
