@@ -417,7 +417,7 @@ function useClaim(onSnap: (s: Snapshot,id:string,gained:unknown) => void, t: Das
   const claimLocked = useRef(false);
   const [failed, setFailed] = useState(false);
   const [live, setLive] = useState("");
-  async function claim(id: string) {
+  async function claim(id: string, taskName: string) {
     // Keep the focused button available to the keyboard, but accept only one request per panel.
     if (claimLocked.current) return;
     claimLocked.current = true;
@@ -428,7 +428,7 @@ function useClaim(onSnap: (s: Snapshot,id:string,gained:unknown) => void, t: Das
       const data = await res.json();
       if (!res.ok || data.error) throw new Error("claim");
       onSnap(data as Snapshot,id,data.gained);
-      setLive(fill(t.claimedLive, `+${data.gained ?? 0} XP`));
+      setLive(`${taskName}: ${fill(t.claimedLive, `+${data.gained ?? 0} XP`)}`);
       notifyAccountChanged();
     } catch {
       setFailed(true);
@@ -465,7 +465,7 @@ function TaskRow({
   claimLabel: string;
   claimedLabel: string;
   busy: string | null;
-  onClaim: (id: string) => void;
+  onClaim: (id: string, taskName: string) => void;
   showBar?: boolean;
   locale: Locale;
 }) {
@@ -492,7 +492,7 @@ function TaskRow({
         )}
       </span>
       {done && !claimed ? (
-        <button type="button" className="dash-claim" aria-label={`${claimLabel} ${bonus}: ${name}`} aria-disabled={busy !== null || undefined} aria-busy={busy === claimId} onClick={() => onClaim(claimId)}>
+        <button type="button" className="dash-claim" aria-label={`${claimLabel} ${bonus}: ${name}`} aria-disabled={busy !== null || undefined} aria-busy={busy === claimId} onClick={() => onClaim(claimId, name)}>
           {claimLabel} <span>{bonus}</span>
         </button>
       ) : (
