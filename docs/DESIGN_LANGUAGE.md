@@ -270,7 +270,7 @@ At the user's request the homepage shows one "Pokračuj v učení" card above th
 
 ### Homepage hero depth (2026-12-10)
 
-`home-hero-depth.css` gives the Rubik Black headline a stepped extrusion, a cool cream glow on the opening words, and a warm amber glow on the larger second line. Japanese keeps the shared display fallback and the classic setting uses Onest with plain lettering. The opening words rise in sequence, the gold words drop and settle, and a single bloom lights the second line while the subtitle comes in. The shortcut titles use a softer glow in their panel accent. Both motion preferences keep the text still from the first paint. The primary actions retain short hover, focus and press feedback.
+`home-hero-depth.css` gives the Rubik Black headline a stepped extrusion, a cool cream glow on the opening words, and a warm amber glow on the larger second line. Japanese keeps the shared display fallback and the classic setting uses Onest with plain lettering. The opening words rise in sequence, the gold words drop and settle, and a single bloom lights the second line while the subtitle comes in. Both motion preferences keep the text still from the first paint. The primary actions retain short hover, focus and press feedback.
 
 ### Christmas backgrounds (2026-12-03)
 
@@ -328,9 +328,9 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 ## Homepage landscape
 
-The opening forest panorama fills the viewport below the header using the glade illustration. From 1024px, set the headline and introduction on the left over a soft navy shade. Place two staggered shortcuts on the right, with a dotted trail behind them. The daily quiz and escape room panels reuse the lobby scenes, localized titles and descriptions, and gold and sky accents. Their raised icon tiles sit across the illustration and solid navy caption edges. Each panel is one link. On smaller screens, center the introduction and put the shortcuts below it. On narrow phones, stack the panels and place the illustration beside the caption. Card entrances and lift honor both motion preferences.
+The opening forest panorama fills the viewport below the header using the glade illustration. Center the headline and subtitle at every width. Keep the edges of the glade visible around the feathered navy shade, with blue haze at the left and warm shafts of light from the upper right. Use deeper ink shadows behind the cream and gold headline. The rays fade in once and stay visible with either motion preference disabled.
 
-The course and group-play buttons use the shared amber and violet gradients and sit on a single, equal-width row on wider screens. Stack them below 640px and let translated labels wrap. Group the guide and guest registration link directly below the buttons.
+Use two equal-width, raised pixel actions under the copy. The gold book links to courses and the sky-blue key links to escape rooms. Stack them below 40rem and let translated labels wrap. Place group play, the guide and guest registration beneath the primary actions. The daily quiz remains available through the guide and game lobby.
 
 The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 

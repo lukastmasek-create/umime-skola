@@ -27,26 +27,24 @@
     .034em .08em var(--hero-side),
     .046em .1em #10172a,
     .055em .12em #10172a,
-    .055em .16em .18em #060d1bdb,
-    0 .02em .38em var(--hero-glow);
+    .055em .17em .2em #060d1bf0,
+    .055em .23em .42em #060d1bb3,
+    0 .02em .42em var(--hero-glow);
 }
 .home-landscape .home-hero-title-accent {
   --hero-rim: #cc8f30;
   --hero-side: #7d461e;
-  --hero-glow: #ffba546e;
+  --hero-glow: #ffba5480;
   position: relative;
   isolation: isolate;
   display: block;
   margin-block-start: .13em;
-  color: #ffda7e;
-  font-size: clamp(2.25rem, 1.52rem + 2.9vw, 3.75rem);
+  color: #ffe08b;
+  font-size: clamp(2.25rem, 1.55rem + 4vw, 4.65rem);
 }
 .home-landscape .home-hero-copy .home-hero-lead {
   font-weight: 500;
   text-shadow: 0 1px #071426, 0 4px 12px #071426e6;
-}
-.home-landscape .home-hero-feature-name {
-  text-shadow: 0 2px #081626, 0 0 .54em color-mix(in srgb, var(--feature-accent) 32%, transparent);
 }
 .home-px .home-hero-register { text-decoration-thickness: 2px; }
 
@@ -56,7 +54,7 @@ html[data-font="classic"] .home-landscape .home-panorama .home-hero-title {
   font-weight: 800;
   letter-spacing: normal;
 }
-html[data-font="classic"] .home-landscape :is(.home-hero-title .hero-w, .home-hero-feature-name) {
+html[data-font="classic"] .home-landscape .home-hero-title .hero-w {
   text-shadow: none;
   -webkit-text-stroke: 0;
 }
