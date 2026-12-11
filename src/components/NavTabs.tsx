@@ -53,7 +53,7 @@ export function isActiveTab(pathname: string | null, tab: Tab) {
 }
 
 // Odkazy na jazyky: přepnou jazyk a zůstanou na stejné stránce.
-function LanguageLinks({ locale, onPick }: { locale: Locale; onPick: () => void }) {
+function LanguageLinks({ locale, onPick, onKeepLanguage }: { locale: Locale; onPick: () => void; onKeepLanguage: () => void }) {
   const pathname = usePathname();
   const rest = pathname?.replace(/^\/(cs|en|de|ru|uk|ja|es|fr)(?=\/|$)/, "") || "";
   // This component mounts only inside an opened menu. Include the current filters
@@ -69,6 +69,10 @@ function LanguageLinks({ locale, onPick }: { locale: Locale; onPick: () => void 
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}
+          onNavigate={l === locale ? (event) => {
+            event.preventDefault();
+            onKeepLanguage();
+          } : undefined}
           onClick={() => {
             setLocaleCookie(l);
             onPick();
@@ -331,7 +335,7 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
                           </button>
                           {langOpen && (
                             <div id="menu-languages" className="menu-languages chrome-menu-enter" onKeyDown={closeLanguageLinks}>
-                              <LanguageLinks locale={locale} onPick={() => setOpen(false)} />
+                              <LanguageLinks locale={locale} onPick={() => setOpen(false)} onKeepLanguage={() => triggerRef.current?.focus({ preventScroll: true })} />
                             </div>
                           )}
                         </>
