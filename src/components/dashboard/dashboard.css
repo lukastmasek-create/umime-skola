@@ -52,7 +52,7 @@ main.world:has(> .dash)::after { display: none; }
 .dash [data-tone="pink"], .dash-card[data-tone="shop"] { --tone: var(--d-pink); }
 
 .dash a { color: inherit; text-decoration: none; }
-.dash :is(a, button):focus-visible { outline: 3px solid var(--d-focus); outline-offset: 3px; }
+.dash :is(a, button):focus-visible, .dash .dash-task:focus-visible { outline: 3px solid var(--d-focus); outline-offset: 3px; }
 .dash svg { flex: none; }
 .dash *, .dash *::before, .dash *::after { box-sizing: border-box; }
 

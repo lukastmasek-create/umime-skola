@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Avatar } from "@/components/Avatar";
 import { CourseCompanion,useCompanionController } from "@/components/CourseCompanion";
 import {progressActionCue} from "@/lib/companion-reactions";
@@ -417,7 +417,8 @@ function useClaim(onSnap: (s: Snapshot,id:string,gained:unknown) => void, t: Das
   const claimLocked = useRef(false);
   const [failed, setFailed] = useState(false);
   const [live, setLive] = useState("");
-  async function claim(id: string, taskName: string) {
+  const focusAfterClaim = useRef<string | null>(null);
+  async function claim(id: string, taskName: string, source: HTMLButtonElement) {
     // Keep the focused button available to the keyboard, but accept only one request per panel.
     if (claimLocked.current) return;
     claimLocked.current = true;
@@ -427,6 +428,7 @@ function useClaim(onSnap: (s: Snapshot,id:string,gained:unknown) => void, t: Das
       const res = await fetch("/api/denni-vyzvy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
       const data = await res.json();
       if (!res.ok || data.error) throw new Error("claim");
+      focusAfterClaim.current = document.activeElement === source ? id : null;
       onSnap(data as Snapshot,id,data.gained);
       setLive(`${taskName}: ${fill(t.claimedLive, `+${data.gained ?? 0} XP`)}`);
       notifyAccountChanged();
@@ -437,7 +439,7 @@ function useClaim(onSnap: (s: Snapshot,id:string,gained:unknown) => void, t: Das
       setBusy(null);
     }
   }
-  return { busy, failed, live, claim };
+  return { busy, failed, live, claim, focusAfterClaim };
 }
 
 function TaskRow({
@@ -452,6 +454,7 @@ function TaskRow({
   claimedLabel,
   busy,
   onClaim,
+  focusAfterClaim,
   showBar,
   locale,
 }: {
@@ -465,12 +468,21 @@ function TaskRow({
   claimLabel: string;
   claimedLabel: string;
   busy: string | null;
-  onClaim: (id: string, taskName: string) => void;
+  onClaim: (id: string, taskName: string, source: HTMLButtonElement) => void;
+  focusAfterClaim: RefObject<string | null>;
   showBar?: boolean;
   locale: Locale;
 }) {
+  const row = useRef<HTMLLIElement>(null);
+  useLayoutEffect(() => {
+    if (!claimed || focusAfterClaim.current !== claimId) return;
+    focusAfterClaim.current = null;
+    // Keep the learner's place when the focused button becomes a claimed badge.
+    if (document.activeElement === document.body) row.current?.focus({ preventScroll: true });
+  }, [claimed, claimId, focusAfterClaim]);
+
   return (
-    <li className="dash-task" data-done={done || undefined}>
+    <li ref={row} tabIndex={claimed ? -1 : undefined} aria-label={claimed ? name : undefined} className="dash-task" data-done={done || undefined}>
       <span className="dash-task-check" aria-hidden>
         {done && <DashSprite kind="check" size={22} />}
       </span>
@@ -492,7 +504,7 @@ function TaskRow({
         )}
       </span>
       {done && !claimed ? (
-        <button type="button" className="dash-claim" aria-label={`${claimLabel} ${bonus}: ${name}`} aria-disabled={busy !== null || undefined} aria-busy={busy === claimId} onClick={() => onClaim(claimId, name)}>
+        <button type="button" className="dash-claim" aria-label={`${claimLabel} ${bonus}: ${name}`} aria-disabled={busy !== null || undefined} aria-busy={busy === claimId} onClick={(e) => onClaim(claimId, name, e.currentTarget)}>
           {claimLabel} <span>{bonus}</span>
         </button>
       ) : (
@@ -506,7 +518,7 @@ function TaskRow({
 }
 
 function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot,id:string,gained:unknown) => void; href: string }) {
-  const { busy, failed, live, claim } = useClaim(onSnap, t);
+  const { busy, failed, live, claim, focusAfterClaim } = useClaim(onSnap, t);
   const s = typeof snap === "object" ? snap : null;
   return (
     <Panel icon="scroll" title={t.dailyTasks} tone="gold" doneLabel={t.done} extra={s ? `${s.quests.filter((q) => q.done).length}/${s.quests.length}` : undefined}>
@@ -526,6 +538,7 @@ function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText
               claimedLabel={daily.claimed}
               busy={busy}
               onClaim={claim}
+              focusAfterClaim={focusAfterClaim}
               locale={locale}
             />
           ))}
@@ -543,7 +556,7 @@ function DailyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText
 }
 
 function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardText; daily: DailyLabels; snap: Load<Snapshot>; locale: Locale; onSnap: (s: Snapshot,id:string,gained:unknown) => void; href: string }) {
-  const { busy, failed, live, claim } = useClaim(onSnap, t);
+  const { busy, failed, live, claim, focusAfterClaim } = useClaim(onSnap, t);
   const s = typeof snap === "object" ? snap : null;
   return (
     <Panel icon="target" title={t.weeklyGoals} tone="coral" doneLabel={t.done} extra={s ? `${s.weekly.filter((q) => q.done).length}/${s.weekly.length}` : undefined}>
@@ -563,6 +576,7 @@ function WeeklyPanel({ t, daily, snap, locale, onSnap, href }: { t: DashboardTex
               claimedLabel={daily.claimed}
               busy={busy}
               onClaim={claim}
+              focusAfterClaim={focusAfterClaim}
               showBar
               locale={locale}
             />
