@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { locales, localeNames, localeFlags, type Locale } from "@/i18n/config";
@@ -58,6 +58,7 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
   const [font, setFont] = useState<FontStyle>("playful");
   const [fontSize, setFontSize] = useState<FontSize>("medium");
   const [saved, setSaved] = useState(false);
+  const savedTimer = useRef<number | null>(null);
   const [section, setSection] = useState<Section>("graphics");
   const look = getSettingsLookText(locale);
   const sectionLabels = { ...getSettingsExtraText(locale).sections, a11y: look.a11y, shortcuts: look.shortcuts, notify: look.notify, plan: look.plan, privacy: look.privacy };
@@ -79,9 +80,17 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
+  useEffect(() => () => {
+    if (savedTimer.current !== null) window.clearTimeout(savedTimer.current);
+  }, []);
+
   function flashSaved() {
+    if (savedTimer.current !== null) window.clearTimeout(savedTimer.current);
     setSaved(true);
-    window.setTimeout(() => setSaved(false), 1500);
+    savedTimer.current = window.setTimeout(() => {
+      savedTimer.current = null;
+      setSaved(false);
+    }, 1500);
   }
 
   function applyTheme(next: Theme) {
@@ -140,6 +149,7 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
 
   return (
     <div className="settings-grid">
+      <p className="sr-only" role="status">{saved ? dict.settings.saved : ""}</p>
       <nav className="settings-nav" aria-label={dict.settings.title}>
         {SECTIONS.map((s) => (
           <button
@@ -236,7 +246,7 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
       {section === "parental" && <ParentalSection locale={locale} />}
 
       <p
-        role="status"
+        aria-hidden="true"
         className={`text-sm font-medium text-[var(--brand-600)] transition-opacity ${
           saved ? "opacity-100" : "opacity-0"
         }`}
