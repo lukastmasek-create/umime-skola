@@ -30,8 +30,12 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     const actions = hero.locator(".home-hero-actions").getByRole("link");
     await expect(actions).toHaveCount(2);
     await expect(actions.first()).toHaveAttribute("href", `/${locale}/kurzy`);
-    await expect(actions.last()).toHaveAttribute("href", `/${locale}/unikovky`);
-    await expect(hero.locator(".home-hero-join")).toHaveAttribute("href", `/${locale}/hrat-spolecne`);
+    await expect(actions.last()).toHaveAttribute("href", `/${locale}/hrat-spolecne`);
+    if (locale === "cs") {
+      await expect(actions.first()).toHaveAccessibleName("Začít hrát");
+      await expect(actions.last()).toHaveAccessibleName("Připojit se ke hře");
+    }
+    await expect(hero.locator(".home-hero-escape")).toHaveAttribute("href", `/${locale}/unikovky`);
     await expect(hero.getByRole("heading", { level: 1 })).toHaveCSS("text-align", "center");
     await expect(page.locator(".home-dashboard-entry-link")).toHaveAttribute("href", `/${locale}/prehled`);
     await page.locator("#hrat").scrollIntoViewIfNeeded();

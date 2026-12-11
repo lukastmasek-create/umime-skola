@@ -128,7 +128,7 @@ body:has(> main.world > .home-landscape) {
   .home-landscape .home-hero-action:focus-visible { outline-color: Highlight; }
 }
 
-.home-hero-join,
+.home-hero-escape,
 .home-guide-trigger,
 .home-guide-close {
   display: inline-flex;
@@ -142,20 +142,20 @@ body:has(> main.world > .home-landscape) {
   color: var(--home-cream);
   cursor: pointer;
 }
-.home-hero-join,
+.home-hero-escape,
 .home-guide-trigger {
   max-inline-size: 100%;
   font: 700 var(--type-ui)/var(--lh-snug) var(--font-body), sans-serif;
   overflow-wrap: anywhere;
 }
 .home-guide-trigger { padding: .35rem .7rem .35rem .4rem; }
-.home-hero-join {
+.home-hero-escape {
   padding: .35rem .7rem;
-  border-color: #9e8ddb82;
+  border-color: #9cddff82;
   text-decoration: none;
 }
-.home-hero-join > svg { color: #d5c6ff; }
-:is(.home-hero-join, .home-guide-trigger) > svg { flex-shrink: 0; }
+.home-hero-escape > svg { color: #9cddff; }
+:is(.home-hero-escape, .home-guide-trigger) > svg { flex-shrink: 0; }
 .home-guide-dialog {
   width: min(calc(100% - 2rem), 32rem);
   max-block-size: calc(100dvh - 2rem);
@@ -237,8 +237,8 @@ body:has(> main.world > .home-landscape) {
 }
 .home-guide-choice > svg { color: #ffdb86; }
 .home-guide-description { display: block; color: var(--home-text); }
-.home-landscape :is(.home-hero-join, .home-guide-trigger, .home-guide-close, .home-guide-choice):hover { border-color: #ffdb86; }
-.home-landscape :is(.home-hero-join, .home-guide-trigger, .home-guide-close, .home-guide-choice):focus-visible {
+.home-landscape :is(.home-hero-escape, .home-guide-trigger, .home-guide-close, .home-guide-choice):hover { border-color: #ffdb86; }
+.home-landscape :is(.home-hero-escape, .home-guide-trigger, .home-guide-close, .home-guide-choice):focus-visible {
   outline: 3px solid #ffdb86;
   outline-offset: 2px;
 }

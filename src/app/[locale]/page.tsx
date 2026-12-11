@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Rubik } from "next/font/google";
-import { BookOpen, KeyRound, Users } from "lucide-react";
+import { KeyRound, Play, Users } from "lucide-react";
 import { getLiveText } from "@/i18n/live";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
 import "./home-pixel.css";
@@ -127,21 +127,21 @@ export default async function Home({
           <div className="home-hero-actions">
             <div className="home-hero-action-depth">
               <Link href={`/${locale}/kurzy`} className="home-hero-action home-hero-action--gold">
-                <BookOpen size={22} aria-hidden="true" />
-                <span>{dict.home.browseCourses}</span>
+                <Play size={22} aria-hidden="true" />
+                <span>{a.playCta}</span>
               </Link>
             </div>
             <div className="home-hero-action-depth">
-              <Link href={`/${locale}/unikovky`} className="home-hero-action home-hero-action--sky">
-                <KeyRound size={22} aria-hidden="true" />
-                <span>{lobby.games.escape.name}</span>
+              <Link href={`/${locale}/hrat-spolecne`} className="home-hero-action home-hero-action--sky">
+                <Users size={22} aria-hidden="true" />
+                <span>{getLiveText(locale).join.title}</span>
               </Link>
             </div>
           </div>
           <div className="home-hero-support">
-            <Link href={`/${locale}/hrat-spolecne`} className="home-hero-join">
-              <Users size={18} aria-hidden="true" />
-              <span>{getLiveText(locale).join.title}</span>
+            <Link href={`/${locale}/unikovky`} className="home-hero-escape">
+              <KeyRound size={18} aria-hidden="true" />
+              <span>{lobby.games.escape.name}</span>
             </Link>
             <HomeGuide locale={locale} daily={lobby.games.daily} together={lobby.games.together} />
             <HomeRegistrationNote locale={locale} hint={a.teacherHint} linkLabel={a.accountLink} />

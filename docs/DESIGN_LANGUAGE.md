@@ -330,7 +330,7 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 The opening forest panorama fills the viewport below the header using the glade illustration. Center the headline and subtitle at every width. Keep the edges of the glade visible around the feathered navy shade, with blue haze at the left and warm shafts of light from the upper right. Use deeper ink shadows behind the cream and gold headline. The rays fade in once and stay visible with either motion preference disabled.
 
-Use two equal-width, raised pixel actions under the copy. The gold book links to courses and the sky-blue key links to escape rooms. Stack them below 40rem and let translated labels wrap. Place group play, the guide and guest registration beneath the primary actions. The daily quiz remains available through the guide and game lobby.
+Use two equal-width, raised pixel actions under the copy. The gold “Začít hrát” button links to courses and the sky-blue “Připojit se ke hře” button links to group play. Stack them below 40rem and let translated labels wrap. Place the escape rooms link, guide and guest registration beneath the primary actions. The daily quiz remains available through the guide and game lobby.
 
 The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 
