@@ -130,6 +130,15 @@
   transition: width 0.7s steps(12, end);
 }
 
+@media (forced-colors: active) {
+  .home-px .advent-bar { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .home-px .advent-bar i {
+    /* Preserve the fill when the browser removes the decorative gradient. */
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 .home-px .advent-status {
   position: relative;
   z-index: 1;
