@@ -122,6 +122,12 @@
 }
 
 @media (forced-colors: active) {
+  /* Mark the current section separately from the keyboard focus ring. */
+  .settings-nav-button[aria-current="page"] {
+    text-decoration: underline solid ButtonText 3px;
+    text-underline-offset: .22em;
+  }
+
   /* The thumb must stay visible when the browser replaces both backgrounds. */
   .settings-switch > span {
     box-sizing: border-box;
