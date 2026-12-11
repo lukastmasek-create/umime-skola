@@ -53,7 +53,13 @@ export default async function KurzyPage({
       <div className="kc-stairs">
         {CATEGORIES.map((cat, i) => (
           <div key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": cat.accent } as CSSProperties}>
-            <Link href={`/${locale}/kurzy/${cat.slug}`} className="kc-card" data-motion-card>
+            <Link
+              href={`/${locale}/kurzy/${cat.slug}`}
+              className="kc-card"
+              data-motion-card
+              aria-labelledby={`kc-title-${cat.slug}`}
+              aria-describedby={`kc-description-${cat.slug}`}
+            >
               <div className="kc-in">
               <span className="kc-art">
                 <span className="kc-glow" aria-hidden />
@@ -64,8 +70,8 @@ export default async function KurzyPage({
                 <img className="kc-icon" src={`/home/kurzy/${cat.slug}.webp`} width={512} height={512} alt="" aria-hidden loading="lazy" decoding="async" />
               </span>
               <div className="kc-body">
-                <h2 className="kc-title">{dict.categories[cat.slug].label}</h2>
-                <p className="kc-text">{dict.categories[cat.slug].description}</p>
+                <h2 id={`kc-title-${cat.slug}`} className="kc-title">{dict.categories[cat.slug].label}</h2>
+                <p id={`kc-description-${cat.slug}`} className="kc-text">{dict.categories[cat.slug].description}</p>
                 <span className="kc-go" aria-hidden>→</span>
               </div>
               </div>
