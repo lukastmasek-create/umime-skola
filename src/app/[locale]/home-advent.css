@@ -191,7 +191,7 @@
 }
 .home-px .advent-door:disabled { opacity: 1; }
 .home-px .advent-door:focus-visible { outline: 3px solid var(--home-gold); outline-offset: 5px; }
-.home-px .advent-door.is-locked { cursor: not-allowed; perspective: none; }
+.home-px .advent-door.is-locked { perspective: none; }
 .home-px .advent-door.is-open { cursor: default; }
 .home-px .advent-door.is-open.has-gift { cursor: pointer; }
 .home-px .advent-door.is-busy { cursor: progress; }
