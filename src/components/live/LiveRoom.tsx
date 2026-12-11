@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { fmt, getLiveText, type LiveText } from "@/i18n/live";
 import { tr8, type Locale } from "@/i18n/config";
 import { useAccount } from "@/lib/use-account";
@@ -23,9 +23,17 @@ export function errorText(t: LiveText, code: string | null | undefined): string 
 
 function RoomError({ locale, error }: { locale: Locale; error: string }) {
   const t = getLiveText(locale);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    heading.current?.focus();
+  }, []);
+
   return (
     <div className="card mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
-      <p role="alert" className="text-lg font-semibold">{errorText(t, error)}</p>
+      <h1 ref={heading} tabIndex={-1} className="scroll-mt-24 rounded-sm text-lg font-semibold focus:outline-2 focus:outline-offset-4 focus:outline-current">
+        {errorText(t, error)}
+      </h1>
       <Link href={`/${locale}/hrat-spolecne`} className="btn-bouncy btn-primary btn-lg">
         {t.title}
       </Link>
