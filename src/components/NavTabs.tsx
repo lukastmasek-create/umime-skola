@@ -125,8 +125,10 @@ export function NavTabs({ groups }: { groups: Group[] }) {
         rootRef.current?.querySelector<HTMLButtonElement>(`#nav-trigger-${openKey}`)?.focus();
       }
     }
+    const openGroup = rootRef.current?.querySelector(`[data-nav-group="${openKey}"]`);
     function onFocusIn(e: FocusEvent) {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpened(null);
+      // Tabbing to a different group closes this one without moving focus back.
+      if (openGroup && !openGroup.contains(e.target as Node)) setOpened(null);
     }
     if (pendingFocus.current) {
       const links = rootRef.current?.querySelectorAll<HTMLAnchorElement>(`#nav-panel-${openKey} a`);
