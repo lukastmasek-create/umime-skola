@@ -623,7 +623,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     className={classes}
-                    aria-disabled={locked || opening || undefined}
+                    aria-disabled={opening || undefined}
                     aria-label={label}
                     title={locked ? `${lockText}${hasGift ? ` · ${t.special}` : ""}` : isOpen ? giftNames || undefined : opening ? fillAdvent(t.opening, { d: day }) : t.ready}
                     onClick={() => {
