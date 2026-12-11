@@ -106,6 +106,10 @@ export function LanguageSwitcher({ current }: { current: Locale }) {
               hrefLang={locale}
               lang={locale}
               aria-current={locale === current ? "true" : undefined}
+              onNavigate={locale === current ? (event) => {
+                event.preventDefault();
+                triggerRef.current?.focus({ preventScroll: true });
+              } : undefined}
               onClick={() => {
                 setOpenedPath(null);
                 setLocaleCookie(locale);
