@@ -492,7 +492,7 @@ function TaskRow({
         )}
       </span>
       {done && !claimed ? (
-        <button type="button" className="dash-claim" aria-disabled={busy !== null || undefined} aria-busy={busy === claimId} onClick={() => onClaim(claimId)}>
+        <button type="button" className="dash-claim" aria-label={`${claimLabel} ${bonus}: ${name}`} aria-disabled={busy !== null || undefined} aria-busy={busy === claimId} onClick={() => onClaim(claimId)}>
           {claimLabel} <span>{bonus}</span>
         </button>
       ) : (
