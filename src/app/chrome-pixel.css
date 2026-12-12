@@ -546,7 +546,11 @@ body:has(> main.world > .dash) > .site-footer .sf-wrap { padding-top: 1.5rem; }
 .sf-panel > * { position: relative; z-index: 1; }
 
 .sf-brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
-.sf-logo { filter: drop-shadow(3px 3px 0 #000); }
+.sf-logo {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-inline-size: 44px; min-block-size: 44px;
+  filter: drop-shadow(3px 3px 0 #000);
+}
 .sf-shop {
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px;
   border-radius: 10px; background: var(--cp-blue); color: #fff;
