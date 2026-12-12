@@ -334,6 +334,13 @@
 .shop-filter-bar button,
 .shop-item-actions button { min-height: 44px; overflow-wrap: anywhere; }
 
+/* Keep the active choice recognizable even when the accent fill is flattened. */
+.shop-filter-bar button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: .14em;
+  text-underline-offset: .22em;
+}
+
 .shop-ribbon {
   display: flex;
   flex-wrap: wrap;
