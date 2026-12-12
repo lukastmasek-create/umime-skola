@@ -1,0 +1,32 @@
+.qt-catalog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin-block-end: 1rem;
+  padding: .35rem .75rem;
+  border: 1px solid var(--edge);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: none;
+}
+.qt-catalog-link > span:first-child { flex: none; }
+.qt-catalog-link > span:last-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.qt-catalog-link:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+@media (forced-colors: active) {
+  .qt-catalog-link { border-color: LinkText; }
+  .qt-catalog-link:focus-visible { outline-color: Highlight; }
+}
