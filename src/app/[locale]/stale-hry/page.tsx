@@ -72,6 +72,9 @@ export default async function IdleGamesPage({
               {t.games.map((game, i) => {
                 const path = PATHS[i];
                 const href = path ? `/${locale}/stale-hry/${path}` : null;
+                const titleId = `game-world-${i}-title`;
+                const descriptionId = `game-world-${i}-description`;
+                const modeId = `game-world-${i}-mode`;
                 const body = (
                   <>
                     <div className="game-library-art">
@@ -83,11 +86,11 @@ export default async function IdleGamesPage({
                         </span>
                       )}
                       <span className="motion-card-corners" aria-hidden />
-                      <span className="game-library-chip">{href ? solo[locale] : t.soon}</span>
+                      <span id={modeId} className="game-library-chip">{href ? solo[locale] : t.soon}</span>
                     </div>
                     <div className="game-library-card-copy">
-                      <h3 className="game-library-card-title">{game.name}</h3>
-                      <p className="text-sm leading-relaxed text-[var(--px-dim)]">{game.description}</p>
+                      <h3 id={titleId} className="game-library-card-title">{game.name}</h3>
+                      <p id={descriptionId} className="text-sm leading-relaxed text-[var(--px-dim)]">{game.description}</p>
                       <span className="game-library-card-action" aria-hidden>
                         {href ? t.play : t.soon} {href && <span>→</span>}
                       </span>
@@ -96,7 +99,16 @@ export default async function IdleGamesPage({
                 );
                 const style = { "--world-accent": COLORS[i % COLORS.length] } as CSSProperties;
                 return href ? (
-                  <Link key={game.name} href={href} className="game-library-card" style={style} data-motion-card data-motion-reveal>
+                  <Link
+                    key={game.name}
+                    href={href}
+                    aria-labelledby={titleId}
+                    aria-describedby={`${descriptionId} ${modeId}`}
+                    className="game-library-card"
+                    style={style}
+                    data-motion-card
+                    data-motion-reveal
+                  >
                     {body}
                   </Link>
                 ) : (
