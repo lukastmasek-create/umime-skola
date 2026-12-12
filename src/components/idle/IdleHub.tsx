@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { ACHIEVEMENT_TEXT, DAILY_TEXT, GAME_ICON, GAME_LABEL, HUB_TEXT, WEEKLY_TEXT, fill, tr } from "@/i18n/hub";
 import { EVENT_TEXT, eventLabel } from "@/i18n/events";
@@ -22,9 +22,9 @@ type Payload = {
 const GAMES: GameKey[] = ["farm", "city", "base", "pets", "learn"];
 const fmtNum = (n: number) => n.toLocaleString("cs-CZ").replace(/ /g, " ");
 
-function Bar({ value, max, done }: { value: number; max: number; done: boolean }) {
+function Bar({ value, max, done, labelId }: { value: number; max: number; done: boolean; labelId: string }) {
   return (
-    <div className="h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]" role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
+    <div className="h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]" role="progressbar" aria-labelledby={labelId} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
       <div className="h-full rounded-full" style={{ width: `${max ? Math.min(100, (value / max) * 100) : 0}%`, background: done ? "var(--accent-green)" : "var(--brand-500)", transition: "width 0.4s ease" }} />
     </div>
   );
@@ -51,6 +51,7 @@ function Row({
   onClaim: () => void;
   locale: Locale;
 }) {
+  const labelId = useId();
   return (
     <li
       className={`flex flex-col gap-2.5 rounded-xl border-2 p-4 transition-colors ${
@@ -60,10 +61,10 @@ function Row({
       } ${claimed ? "opacity-70" : ""}`}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className={`text-sm font-semibold leading-snug ${claimed ? "text-[var(--muted)] line-through" : ""}`}>{text}</p>
+        <p id={labelId} className={`text-sm font-semibold leading-snug ${claimed ? "text-[var(--muted)] line-through" : ""}`}>{text}</p>
         <span className="pill shrink-0 accent-fill px-2 py-0.5">+{reward} {tr(HUB_TEXT.points, locale)}</span>
       </div>
-      <Bar value={value} max={target} done={done} />
+      <Bar value={value} max={target} done={done} labelId={labelId} />
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-xs text-[var(--muted)]">
           {fmtNum(value)} / {fmtNum(target)}
