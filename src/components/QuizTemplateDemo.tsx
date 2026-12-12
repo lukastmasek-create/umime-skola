@@ -18,6 +18,7 @@ export function QuizTemplateDemo({
 }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
+  const templateId = useId();
   const questionId = useId();
   const explanationId = useId();
   const firstOption = useRef<HTMLButtonElement>(null);
@@ -31,6 +32,7 @@ export function QuizTemplateDemo({
   }, [checked]);
 
   const { question, options, correctIndex, explanationTitle, explanation } = dict.templates;
+  const template = dict.templates[variant === "cards" ? "templateA" : variant === "fullscreen" ? "templateB" : "templateC"];
   const isCorrect = choice === correctIndex;
 
   function checkAnswer() {
@@ -76,10 +78,12 @@ export function QuizTemplateDemo({
       }`}
     >
       <div className="flex items-center justify-between">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--brand-600)]">
-          {dict.templates[variant === "cards" ? "templateA" : variant === "fullscreen" ? "templateB" : "templateC"].name}
+        <p id={templateId} className="text-xs font-semibold uppercase tracking-wide text-[var(--brand-600)]">
+          {template.name}
         </p>
         <button
+          id={`${templateId}-pick`}
+          aria-labelledby={`${templateId}-pick ${templateId}`}
           onClick={onPick}
           className={`btn-bouncy pill px-3 py-1.5 text-xs font-semibold ${
             isSelectedTemplate
@@ -92,7 +96,7 @@ export function QuizTemplateDemo({
       </div>
 
       <p className="text-xs text-[var(--faint)]">
-        {dict.templates[variant === "cards" ? "templateA" : variant === "fullscreen" ? "templateB" : "templateC"].tagline}
+        {template.tagline}
       </p>
 
       <h3
