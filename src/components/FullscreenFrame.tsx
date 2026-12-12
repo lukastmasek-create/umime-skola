@@ -89,12 +89,12 @@ export function FullscreenFrame({ locale, children, backHref, backLabel, toolbar
           <button
             type="button"
             onClick={toggle}
-            aria-pressed={active}
             className={`btn-bouncy rounded-full border-2 px-3 py-1.5 text-xs font-semibold ${
               active ? "border-white/40 bg-black/70 text-white shadow-lg" : "border-[var(--border-soft)] bg-[var(--surface)]"
             }`}
           >
-            {active ? `✕ ${t.exit}` : `⛶ ${t.enter}`}
+            <span aria-hidden="true">{active ? "✕ " : "⛶ "}</span>
+            {active ? t.exit : t.enter}
           </button>
         </div>
         {children}
