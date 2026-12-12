@@ -17,6 +17,39 @@
 .course-catalog .catalog-map-reset:hover { background: var(--catalog-accent-hover); }
 .catalog-preview-complete:not(:focus-within) { display: none; }
 
+.course-catalog .catalog-index-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin-block-end: 1rem;
+  padding: .35rem .75rem;
+  border: 1px solid var(--edge);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: none;
+}
+.course-catalog .catalog-index-link > span:first-child { flex: none; }
+.course-catalog .catalog-index-link > span:last-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.course-catalog .catalog-index-link:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+@media (forced-colors: active) {
+  .course-catalog .catalog-index-link { border-color: LinkText; }
+  .course-catalog .catalog-index-link:focus-visible { outline-color: Highlight; }
+}
+
 /* Unfilled search container with a stepped accent border. */
 .course-catalog .catalog-search {
   --search-cut: polygon(0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px));
