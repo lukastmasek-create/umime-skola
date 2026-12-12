@@ -588,6 +588,13 @@ body:has(> main.world > .dash) > .site-footer .sf-wrap { padding-top: 1.5rem; }
 .site-footer.chrome-px .sf-contact .footer-link { font-family: var(--font-body), sans-serif; font-size: 1rem; font-weight: 600; }
 .site-footer.chrome-px .sketch-chip-ico { flex: none; color: var(--cp-gold); }
 
+/* Forced colors remove the shadows that define the footer's raised controls. */
+@media (forced-colors: active) {
+  .site-footer.chrome-px :is(.footer-link, .sketch-chip, .sf-shop) {
+    border: 1px solid currentColor !important;
+  }
+}
+
 .sf-ground { margin-top: 12px !important; }
 .sf-copy {
   position: relative; z-index: 1; margin: 0; padding: 12px 16px 16px; text-align: center;
