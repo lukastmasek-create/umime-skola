@@ -145,7 +145,7 @@ const cs: LiveText = {
   subtitle: "Zahraj si s třídou: jeden založí hru, ostatní se připojí kódem a soutěží v otázkách.",
   join: {
     title: "Připojit se ke hře",
-    hint: "Zadej kód, který ukazuje učitel.",
+    hint: "Zadej šestimístný kód, který ukazuje učitel.",
     pin: "Kód hry",
     name: "Přezdívka",
     namePlaceholder: "Jak ti máme říkat?",
@@ -303,7 +303,7 @@ const en: LiveText = {
   subtitle: "Play with your class: one person creates a game, everyone else joins with a code and competes on questions.",
   join: {
     title: "Join a game",
-    hint: "Enter the code your teacher is showing.",
+    hint: "Enter the six-digit code your teacher is showing.",
     pin: "Game code",
     name: "Nickname",
     namePlaceholder: "What should we call you?",
@@ -461,7 +461,7 @@ const de: LiveText = {
   subtitle: "Spiele mit deiner Klasse: Eine Person erstellt ein Spiel, alle anderen treten mit einem Code bei und treten bei Fragen gegeneinander an.",
   join: {
     title: "Einem Spiel beitreten",
-    hint: "Gib den Code ein, den deine Lehrkraft zeigt.",
+    hint: "Gib den sechsstelligen Code ein, den deine Lehrkraft zeigt.",
     pin: "Spielcode",
     name: "Spitzname",
     namePlaceholder: "Wie sollen wir dich nennen?",
@@ -619,7 +619,7 @@ const ru: LiveText = {
   subtitle: "Играйте всем классом: один создаёт игру, остальные заходят по коду и соревнуются в вопросах.",
   join: {
     title: "Присоединиться к игре",
-    hint: "Введи код, который показывает учитель.",
+    hint: "Введи шестизначный код, который показывает учитель.",
     pin: "Код игры",
     name: "Никнейм",
     namePlaceholder: "Как тебя называть?",
@@ -779,7 +779,7 @@ const texts: Record<Locale, LiveText> = {
     subtitle: "Грай із класом: одна людина створює гру, решта приєднується за кодом і змагається у відповідях на питання.",
     join: {
       title: "Приєднатися до гри",
-      hint: "Введи код, який показує вчитель.",
+      hint: "Введи шестизначний код, який показує вчитель.",
       pin: "Код гри",
       name: "Нікнейм",
       namePlaceholder: "Як тебе називати?",
@@ -932,7 +932,7 @@ const texts: Record<Locale, LiveText> = {
     subtitle: "クラスで遊ぼう。ひとりがゲームを作り、ほかの人はコードで参加して問題で競い合います。",
     join: {
       title: "ゲームに参加",
-      hint: "先生が表示しているコードを入力してください。",
+      hint: "先生が表示している6桁のコードを入力してください。",
       pin: "ゲームコード",
       name: "ニックネーム",
       namePlaceholder: "何と呼べばいいですか？",
@@ -1085,7 +1085,7 @@ const texts: Record<Locale, LiveText> = {
     subtitle: "Juega con tu clase: una persona crea una partida y los demás se unen con un código y compiten respondiendo preguntas.",
     join: {
       title: "Unirse a una partida",
-      hint: "Escribe el código que muestra tu profesor.",
+      hint: "Escribe el código de seis cifras que muestra tu profesor.",
       pin: "Código de partida",
       name: "Apodo",
       namePlaceholder: "¿Cómo te llamamos?",
@@ -1238,7 +1238,7 @@ const texts: Record<Locale, LiveText> = {
     subtitle: "Joue avec ta classe : une personne crée une partie, les autres la rejoignent avec un code et s'affrontent sur des questions.",
     join: {
       title: "Rejoindre une partie",
-      hint: "Saisis le code affiché par ton enseignant.",
+      hint: "Saisis le code à six chiffres affiché par ton enseignant.",
       pin: "Code de la partie",
       name: "Pseudo",
       namePlaceholder: "Comment t'appeler ?",
