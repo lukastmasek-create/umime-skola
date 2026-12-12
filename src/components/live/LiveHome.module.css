@@ -414,6 +414,9 @@
   }
 }
 @media (width < 44rem) {
+  /* Keep the decorative heading glow within the narrowest inner gutter. */
+  .header::before { inset-inline: -.875rem; }
+
   .hero {
     min-height: 0;
     padding-block-start: clamp(4rem, 13vw, 5rem);
