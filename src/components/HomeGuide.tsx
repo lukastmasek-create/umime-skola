@@ -87,18 +87,28 @@ export function HomeGuide({ locale, daily, together }: {
             </button>
           </header>
           <ul ref={choicesList} className="home-guide-choices">
-            {choices.map(({ path, name, description, Icon }) => (
-              <li key={path}>
-                <Link href={`/${locale}${path}`} className="home-guide-choice" onNavigate={closeGuide}>
-                  <Icon size={22} aria-hidden="true" />
-                  <span>
-                    <strong>{name}</strong>
-                    <span className="home-guide-description">{description}</span>
-                  </span>
-                  <ChevronRight size={18} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
+            {choices.map(({ path, name, description, Icon }, index) => {
+              const nameId = `${id}-choice-${index}-name`;
+              const descriptionId = `${id}-choice-${index}-description`;
+              return (
+                <li key={path}>
+                  <Link
+                    href={`/${locale}${path}`}
+                    className="home-guide-choice"
+                    aria-labelledby={nameId}
+                    aria-describedby={descriptionId}
+                    onNavigate={closeGuide}
+                  >
+                    <Icon size={22} aria-hidden="true" />
+                    <span>
+                      <strong id={nameId}>{name}</strong>
+                      <span id={descriptionId} className="home-guide-description">{description}</span>
+                    </span>
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </dialog>
