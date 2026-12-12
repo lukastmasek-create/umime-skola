@@ -247,6 +247,11 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
     ) : null;
 
   const tabNames: Tab[] = ["offers", "mine", "sell", "history"];
+  const viewId = useId();
+  function selectView(view: Tab) {
+    setTab(view);
+    setMsg(null);
+  }
 
   return (
     <div className="flex flex-col gap-3 rounded-3xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3 shadow-[0_4px_0_var(--shadow-ink)] sm:p-4">
@@ -264,23 +269,38 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
             className={`w-full rounded-full bg-[var(--surface-muted)] py-2 pl-9 pr-3 text-sm ${ring}`}
           />
         </label>
-        <div role="tablist" className="flex flex-1 flex-wrap gap-1 lg:justify-end">
+        <div className="flex flex-1 flex-wrap gap-1 lg:justify-end">
+          <div role="tablist" aria-label={t.title} className="flex min-w-0 flex-wrap gap-1">
           {tabNames.map((k) => (
             <button
               key={k}
               type="button"
               role="tab"
+              id={`${viewId}-tab-${k}`}
+              aria-controls={`${viewId}-panel-${k}`}
               aria-selected={tab === k}
-              onClick={() => {
-                setTab(k);
-                setMsg(null);
+              tabIndex={tab === k ? 0 : -1}
+              onClick={() => selectView(k)}
+              onKeyDown={(event) => {
+                if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                const index = tabNames.indexOf(k);
+                const next =
+                  event.key === "ArrowRight" ? tabNames[(index + 1) % tabNames.length] :
+                  event.key === "ArrowLeft" ? tabNames[(index - 1 + tabNames.length) % tabNames.length] :
+                  event.key === "Home" ? tabNames[0] :
+                  event.key === "End" ? tabNames[tabNames.length - 1] : undefined;
+                if (!next) return;
+                event.preventDefault();
+                selectView(next);
+                document.getElementById(`${viewId}-tab-${next}`)?.focus();
               }}
-              className={`rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${tab === k ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
+              className={`min-h-11 rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${tab === k ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
             >
               {t.tabs[k]}
               {k === "mine" && mine.length > 0 && <span className="ml-1.5 rounded-full accent-fill px-1.5 py-0.5 text-xs">{mine.length}</span>}
             </button>
           ))}
+          </div>
           <button
             type="button"
             aria-pressed={onlyFav}
@@ -288,7 +308,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
               setOnlyFav((v) => !v);
               setTab("offers");
             }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${onlyFav ? "bg-[var(--brand-100)] text-[var(--brand-700)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${onlyFav ? "bg-[var(--brand-100)] text-[var(--brand-700)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill={onlyFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
               <path d={ICON.heart} />
@@ -313,6 +333,18 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
       </div>
       {!loggedIn && <p className="rounded-xl bg-[var(--surface)] px-3 py-2 font-semibold login-prompt-text">{t.login}</p>}
 
+      {tabNames.map((view) => (
+        <div
+          key={view}
+          id={`${viewId}-panel-${view}`}
+          role="tabpanel"
+          aria-labelledby={`${viewId}-tab-${view}`}
+          hidden={view !== tab}
+          tabIndex={view === tab ? 0 : undefined}
+          className={view === tab ? `flex flex-col gap-3 rounded-xl ${ring}` : undefined}
+        >
+          {view === tab && (
+            <>
       {/* kategorie */}
       {tab !== "history" && (
         <div className="flex flex-wrap gap-2" role="group">
@@ -764,6 +796,11 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
 
         </>
       )}
+            </>
+          )}
+        </div>
+      ))}
+
     </div>
   );
 }
