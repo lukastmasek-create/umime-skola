@@ -31,6 +31,17 @@ import { PageBackdrop } from "@/components/PageBackdrop";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { CourseCatalogGrid } from "./CourseCatalogGrid";
 
+const ALL_COURSE_SECTIONS = tr8(
+  "Všechny sekce kurzů",
+  "All course sections",
+  "Alle Kursbereiche",
+  "Все разделы курсов",
+  "Усі розділи курсів",
+  "すべてのコース分野",
+  "Todas las secciones de cursos",
+  "Toutes les sections de cours",
+);
+
 const ALL_SUBJECT_COURSES = tr8(
   "Všechny kurzy: {subject}",
   "All courses: {subject}",
@@ -186,6 +197,10 @@ export default async function CategoryPage({
       </div>
       <ReturnNudgeSlot />
     <div data-category={category.slug} data-world={selectedSubject?.slug} style={{ "--catalog-accent": category.accent } as CSSProperties} className="course-catalog mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <Link href={`/${locale}/kurzy`} className="catalog-index-link">
+        <span aria-hidden="true">←</span>
+        <span>{ALL_COURSE_SECTIONS[locale]}</span>
+      </Link>
       <h1 className="sb-title mb-1 text-3xl font-bold">
         {dict.categories[category.slug].label}
       </h1>
