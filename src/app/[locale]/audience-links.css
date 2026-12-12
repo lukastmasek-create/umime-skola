@@ -1,0 +1,24 @@
+/* Secondary links on the student and teacher landing pages. */
+.audience-help-link {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding-block: .2em;
+  overflow-wrap: anywhere;
+  color: var(--success-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.audience-help-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: .2rem;
+}
+
+@media (forced-colors: active) {
+  .audience-help-link:focus-visible { outline-color: Highlight; }
+}

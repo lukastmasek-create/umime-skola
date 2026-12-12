@@ -11,6 +11,8 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { staticPageMetadata } from "@/lib/seo";
 import { PageBackdrop } from "@/components/PageBackdrop";
 
+import "../audience-links.css";
+
 export const generateMetadata = staticPageMetadata("/ucitele");
 
 const ACCENTS = ["#ffd24d", "#ff8a6b", "#7cc4ff", "#6ee7b7", "#c4b5fd"];
@@ -149,7 +151,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         <section className="mb-12">
           <h2 className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.operatorTitle}</h2>
           <p className="mb-3 text-[var(--muted)]">{intro.operator}</p>
-          <Link href={`/${locale}/kontakt`} className="font-semibold text-[var(--success-text)] hover:underline">{intro.contact}</Link>
+          <Link href={`/${locale}/kontakt`} className="audience-help-link">{intro.contact}</Link>
         </section>
 
         {/* Závěrečný CTA pás */}
@@ -161,7 +163,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         </section>
 
         <div className="mt-10">
-          <Link href={`/${locale}/zaci`} className="font-semibold text-[var(--success-text)] hover:underline">
+          <Link href={`/${locale}/zaci`} className="audience-help-link">
             {t.studentsLink}
           </Link>
         </div>

@@ -7,6 +7,8 @@ import StudentFeatureCard from "@/components/StudentFeatureCard";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 
+import "../audience-links.css";
+
 export const generateMetadata = staticPageMetadata("/zaci");
 
 // Kam každá karta vede (cesta bez jazyka).
@@ -108,7 +110,7 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
         </div>
 
         <div className="mt-10">
-          <Link href={`/${locale}/ucitele`} className="font-semibold text-[var(--success-text)] hover:underline">
+          <Link href={`/${locale}/ucitele`} className="audience-help-link">
             {t.teachersLink}
           </Link>
         </div>
