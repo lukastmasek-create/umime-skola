@@ -9,7 +9,10 @@ import { getReviewText } from "@/i18n/review";
 import { siteSearch } from "@/i18n/site-search";
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
+
+const RETRY = tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Попробовать снова", "Спробувати ще раз", "もう一度試す", "Volver a intentar", "Réessayer");
+const RETRYING = tr8("Načítám opakování…", "Loading review…", "Wiederholung wird geladen…", "Загружаем повторение…", "Завантажуємо повторення…", "復習を読み込んでいます…", "Cargando repaso…", "Chargement de la révision…");
 
 type Question = {
   id: string;
@@ -39,6 +42,10 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   const submitted=useRef<string|null>(null);
   const reviewStep = useRef<HTMLHeadingElement>(null);
   const moveReviewFocus = useRef(false);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const guestPrompt = useRef<HTMLParagraphElement>(null);
+  const restoreRetryFocus = useRef(false);
+  const [retrying, setRetrying] = useState(false);
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState<string[]>([]);
@@ -56,16 +63,29 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   }, [checked, index, finished]);
 
   useEffect(() => {
+    if (!restoreRetryFocus.current) return;
+    restoreRetryFocus.current = false;
+    (load.state === "guest" ? guestPrompt.current : reviewStep.current)?.focus();
+  }, [load.state]);
+
+  useEffect(() => {
     let cancelled = false;
+    const settle = (next: Load) => {
+      if (cancelled) return;
+      if (next.state !== "error" && retryButton.current && document.activeElement === retryButton.current) {
+        restoreRetryFocus.current = true;
+      }
+      setRetrying(false);
+      setLoad(next);
+    };
     fetch(courseId ? `/api/opakovani?course=${encodeURIComponent(courseId)}` : "/api/opakovani")
       .then((r) => r.json())
       .then((d) => {
-        if (cancelled) return;
-        if (d.loggedIn === false) setLoad({ state: "guest" });
-        else if (d.error) setLoad({ state: "error" });
-        else setLoad({ state: "ready", due: d.due, questions: d.questions });
+        if (d.loggedIn === false) settle({ state: "guest" });
+        else if (d.error) settle({ state: "error" });
+        else settle({ state: "ready", due: d.due, questions: d.questions });
       })
-      .catch(() => !cancelled && setLoad({ state: "error" }));
+      .catch(() => settle({ state: "error" }));
     return () => {
       cancelled = true;
     };
@@ -119,11 +139,32 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   }, [canCheck, currentQ, check]);
 
   if (load.state === "loading") return <div className="practice-card practice-loading"><CompanionLoading locale={locale}/></div>;
-  if (load.state === "error") return <p role="alert" className="practice-card text-[var(--muted)]">{t.loadError}</p>;
+  if (load.state === "error") {
+    return (
+      <div className="practice-card flex flex-col items-start gap-3">
+        <p role="alert" className="text-[var(--muted)]" hidden={retrying}>{t.loadError}</p>
+        <p role="status" className="text-[var(--muted)]" hidden={!retrying}>{RETRYING[locale]}</p>
+        <button
+          ref={retryButton}
+          type="button"
+          className="course-action"
+          data-primary
+          aria-disabled={retrying || undefined}
+          onClick={() => {
+            if (retrying) return;
+            setRetrying(true);
+            setRound((r) => r + 1);
+          }}
+        >
+          {RETRY[locale]}
+        </button>
+      </div>
+    );
+  }
   if (load.state === "guest") {
     return (
       <div className="practice-card flex flex-col items-start gap-3">
-        <p className="login-prompt-text">{t.loginNeeded}</p>
+        <p ref={guestPrompt} tabIndex={-1} className="login-prompt-text scroll-mt-24">{t.loginNeeded}</p>
         <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
           {t.login}
         </Link>
@@ -135,7 +176,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   if (questions.length === 0) {
     return (
       <div className="practice-card flex flex-col items-start gap-2">
-        <h2 className="type-h3">
+        <h2 ref={reviewStep} tabIndex={-1} className="type-h3 scroll-mt-24">
           {t.nothingDue}
         </h2>
         <p className="practice-panel-description">{t.nothingDueHint}</p>
