@@ -30,6 +30,8 @@ export function AuthPasswordField({ id, label, locale, value, onChange, autoComp
           name="password"
           type={visible ? "text" : "password"}
           autoComplete={autoComplete}
+          autoCapitalize="none"
+          spellCheck={false}
           required
           minLength={minLength}
           value={value}
@@ -40,6 +42,7 @@ export function AuthPasswordField({ id, label, locale, value, onChange, autoComp
           type="button"
           onClick={() => setVisible((current) => !current)}
           aria-label={(visible ? HIDE_PASSWORD : SHOW_PASSWORD)[locale]}
+          aria-controls={id}
           className="auth-password-toggle"
         >
           <VisibilityIcon size={20} aria-hidden="true" />
