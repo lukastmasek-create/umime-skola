@@ -158,17 +158,26 @@ export default async function SiteSearchPage({ params, searchParams }: {
             </p>
           )}
           <ul className="site-search-grid">
-            {section.items.map(item => (
-              <li key={item.href}>
-                <Link href={item.href} className="site-search-card home-main-frame" prefetch={false}>
-                  <span>
-                    <strong>{item.title}</strong>
-                    {item.description && <span className="site-search-description">{item.description}</span>}
-                  </span>
-                  <span className="site-search-arrow" aria-hidden="true">→</span>
-                </Link>
-              </li>
-            ))}
+            {section.items.map((item, index) => {
+              const cardId = `search-card-${section.kind}-${index}`;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="site-search-card home-main-frame"
+                    prefetch={false}
+                    aria-labelledby={`${cardId}-title`}
+                    aria-describedby={item.description ? `${cardId}-summary` : undefined}
+                  >
+                    <span>
+                      <strong id={`${cardId}-title`}>{item.title}</strong>
+                      {item.description && <span id={`${cardId}-summary`} className="site-search-description">{item.description}</span>}
+                    </span>
+                    <span className="site-search-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           {section.total > 1 && (
             <nav className="site-search-pages" aria-label={`${section.label}: ${t.pages[locale]}`}>
