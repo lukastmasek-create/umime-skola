@@ -175,7 +175,7 @@ export function ContactForm({
                 <span className="text-3xl" aria-hidden>
                   {ICON[c]}
                 </span>
-                <span className="font-bold">{t.categories[c].title}</span>
+                <span className={`font-bold${active ? " underline decoration-2 underline-offset-4" : ""}`}>{t.categories[c].title}</span>
                 <span className="text-xs text-[var(--muted)]">{t.categories[c].hint}</span>
               </button>
             );
@@ -202,7 +202,7 @@ export function ContactForm({
                   }}
                   className={`flex flex-col items-start gap-1 rounded-xl border-2 bg-[var(--surface)] p-3 text-left transition-colors ${active ? "border-[var(--brand-500)] bg-[var(--surface-muted)]" : "border-[var(--border-soft)] hover:border-[var(--edge)]"}`}
                 >
-                  <span className="text-sm font-bold">{t.topics[x.id].title}</span>
+                  <span className={`text-sm font-bold${active ? " underline decoration-2 underline-offset-4" : ""}`}>{t.topics[x.id].title}</span>
                   <span className="text-xs text-[var(--muted)]">{t.topics[x.id].hint}</span>
                 </button>
               );
