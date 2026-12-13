@@ -128,6 +128,12 @@
     text-underline-offset: .22em;
   }
 
+  /* In high contrast, the selected font option must not rely on its fill. */
+  .settings-content .settings-choice:has(> input[type="radio"]:checked) > span {
+    text-decoration: underline solid currentColor 3px;
+    text-underline-offset: .22em;
+  }
+
   /* The thumb must stay visible when the browser replaces both backgrounds. */
   .settings-switch > span {
     box-sizing: border-box;
