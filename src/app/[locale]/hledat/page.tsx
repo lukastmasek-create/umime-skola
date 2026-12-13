@@ -89,6 +89,10 @@ export default async function SiteSearchPage({ params, searchParams }: {
 
   const hasResults = sections.some(section => section.items.length > 0);
 
+  function pagePosition(page: number, total: number) {
+    return t.pageOf[locale].replace("{page}", String(page)).replace("{total}", String(total));
+  }
+
   function pageHref(kind: SearchKind, page: number) {
     const params = new URLSearchParams({ q: query });
     for (const section of sections) {
@@ -154,7 +158,7 @@ export default async function SiteSearchPage({ params, searchParams }: {
           >{section.label}</h2>
           {section.total > 1 && (
             <p className="site-search-page-position" id={`search-page-${section.kind}`}>
-              {t.pageOf[locale].replace("{page}", String(section.page)).replace("{total}", String(section.total))}
+              {pagePosition(section.page, section.total)}
             </p>
           )}
           <ul className="site-search-grid">
@@ -184,11 +188,13 @@ export default async function SiteSearchPage({ params, searchParams }: {
               {section.page > 1 && (
                 <a href={pageHref(section.kind, section.page - 1)}>
                   <span aria-hidden="true">←</span> {t.previous[locale]}
+                  <span className="sr-only"> {section.label}, {pagePosition(section.page - 1, section.total)}</span>
                 </a>
               )}
               {section.page < section.total && (
                 <a href={pageHref(section.kind, section.page + 1)}>
                   {t.next[locale]} <span aria-hidden="true">→</span>
+                  <span className="sr-only"> {section.label}, {pagePosition(section.page + 1, section.total)}</span>
                 </a>
               )}
             </nav>
