@@ -47,6 +47,7 @@ export function ReturnNudge({ locale, children }: { locale: Locale; children: Re
   const [remind, setRemind] = useState(false);
   const [canNotify, setCanNotify] = useState(false);
   const [notifyBlocked, setNotifyBlocked] = useState(false);
+  const [reminderFeedback, setReminderFeedback] = useState<"denied" | "granted" | null>(null);
   const [dismissed, setDismissed] = useState(false);
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const registerSlot = useCallback((element: HTMLDivElement | null) => {
@@ -99,10 +100,14 @@ export function ReturnNudge({ locale, children }: { locale: Locale; children: Re
   async function enable() {
     if (remind || notifyBlocked || typeof Notification === "undefined") return;
     const permission = await Notification.requestPermission();
-    if (permission === "denied") setNotifyBlocked(true);
+    if (permission === "denied") {
+      setNotifyBlocked(true);
+      setReminderFeedback("denied");
+    }
     if (permission === "granted") {
       write(REMIND_KEY, "1");
       setRemind(true);
+      setReminderFeedback("granted");
     }
   }
 
@@ -132,10 +137,14 @@ export function ReturnNudge({ locale, children }: { locale: Locale; children: Re
                   className="streak-nudge-action"
                 >
                   {remind ? <Check size={17} aria-hidden="true" /> : <Bell size={17} aria-hidden="true" />}
-                  <span aria-live="polite">{remind ? t.remindOff : notifyBlocked ? t.remindBlocked : t.remindOn}</span>
+                  <span>{remind ? t.remindOff : notifyBlocked ? t.remindBlocked : t.remindOn}</span>
                 </button>
               )}
             </div>
+            {/* Keep feedback in its own live region, outside the button's name. */}
+            <span className="sr-only" role="status">
+              {reminderFeedback === "granted" ? t.remindOff : reminderFeedback === "denied" ? t.remindBlocked : ""}
+            </span>
             <button
               type="button"
               onClick={(event) => {
