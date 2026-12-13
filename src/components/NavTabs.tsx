@@ -94,7 +94,7 @@ function MenuLink({ tab, pathname, onPick }: { tab: Tab; pathname: string | null
     <Link
       href={tab.href}
       prefetch={false}
-      onClick={onPick}
+      onNavigate={onPick}
       aria-current={isActiveTab(pathname, tab) ? "page" : undefined}
       className="chrome-menu-link"
     >
