@@ -138,8 +138,12 @@ export function ReturnNudge({ locale, children }: { locale: Locale; children: Re
             </div>
             <button
               type="button"
-              onClick={() => {
+              onClick={(event) => {
                 write(DISMISS_KEY, today());
+                if (document.activeElement === event.currentTarget) {
+                  // Keep the next Tab in page content when this banner becomes inert.
+                  event.currentTarget.closest("main")?.focus({ preventScroll: true });
+                }
                 setDismissed(true);
               }}
               className="streak-nudge-close"
