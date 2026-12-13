@@ -274,6 +274,15 @@
   box-shadow: inset 3px 0 #ffc96a;
 }
 
+/* Forced colors removes the active row's background and inset marker. */
+@media (forced-colors: active) {
+  .site-header.chrome-px .chrome-menu-link[aria-current="page"] > span:first-child {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
+  }
+}
+
 .site-header.chrome-px :is(.chrome-dropdown, .site-menu, .acct-pop) :is(a, button):focus-visible {
   outline: 2px solid #ffd782;
   outline-offset: -2px;
