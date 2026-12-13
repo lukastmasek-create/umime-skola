@@ -1,3 +1,4 @@
+import { modelPart } from "./model-parts";
 import * as THREE from "three";
 import { ANSWER_INDEXES, type AnswerIndex, type Mode } from "./game";
 import type { Flight, Impact } from "./flight";
@@ -26,11 +27,14 @@ export function createTargets(
 
   const batches: THREE.InstancedMesh[] = [];
   const exhaust = keep(new THREE.MeshBasicMaterial({ toneMapped: false }));
+  const duct = mode === "dodge" ? modelPart("duct") : null;
+  const turbine = mode === "dodge" ? modelPart("turbine") : null;
   const rigs = ANSWER_INDEXES.map((answer) => {
     const color = COLORS[answer];
     const paint = keep(new THREE.MeshStandardMaterial({ color, roughness: 0.75 }));
     const glow = keep(new THREE.MeshBasicMaterial({ color, toneMapped: false }));
     const group = new THREE.Group();
+    const rotors: THREE.Mesh[] = [];
     group.rotation.order = "YXZ";
     group.visible = false;
     world.add(group);
@@ -71,10 +75,17 @@ export function createTargets(
           part(gear, x, 0.12 + i * 0.12, -0.24 - i * 0.18, 0.28, 0.24, 1.04 - i * 0.16);
           part(paint, x, 0.26 + i * 0.12, -0.24 - i * 0.18, 0.27, 0.08, 1.02 - i * 0.16);
         }
-        part(navy, side * 2.34, 0.47, -0.61, 0.38, 0.52, 1.02);
-        part(paint, side * 2.34, 0.48, -0.08, 0.31, 0.39, 0.16);
-        part(glow, side * 2.34, 0.48, 0.02, 0.21, 0.25, 0.08);
-        part(cream, side * 2.34, 0.49, 0.08, 0.12, 0.12, 0.05);
+        if (duct && turbine) {
+          const shell = new THREE.Mesh(duct, paint);
+          shell.position.set(side * 2.34, 0.34, -0.46);
+          shell.scale.set(0.94, 0.94, 3.8);
+          const rotor = new THREE.Mesh(turbine, glow);
+          rotor.position.set(side * 2.34, 0.34, 0.11);
+          rotors.push(rotor);
+          group.add(shell, rotor);
+          part(navy, side * 2.34, 0.34, -0.82, 0.75, 0.75, 0.15);
+          part(cream, side * 2.34, 0.34, -0.27, 0.15, 0.15, 1.03);
+        }
         part(glow, side * 2.34, 0.47, -1.19, 0.26, 0.3, 0.19);
       }
     }
@@ -100,7 +111,7 @@ export function createTargets(
     for (let i = 0; i < trail.count; i++) trail.setColorAt(i, i % 3 ? glow.color : cream.color);
     group.add(trail);
     batches.push(trail);
-    return { group, trail };
+    return { group, trail, rotors };
   });
 
   const sparks = new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({ toneMapped: false })), 26);
@@ -123,14 +134,15 @@ export function createTargets(
   };
 
   const drawRig = (flight: Flight, time: number, still: boolean, viewport: { width: number; height: number }): TargetLabel => {
-    const { group, trail } = rigs[flight.answer];
+    const { group, trail, rotors } = rigs[flight.answer];
+    for (const rotor of rotors) rotor.rotation.z = still ? 0 : Math.sign(rotor.position.x) * time * 4;
     group.visible = true;
     position(flight, group.position);
     const dodge = flight.kind === "dodge";
     // Keep the wingspans distinct on portrait screens while the target paths keep their full travel.
-    const scale = dodge ? 1 : Math.min(1.1, Math.max(0.78, camera.aspect * 0.78));
+    const scale = dodge ? 0.55 : Math.min(1.1, Math.max(0.78, camera.aspect * 0.78));
     group.scale.set(scale, dodge ? flight.heightScale : scale, scale);
-    group.rotation.set(dodge ? 0.065 : -0.11, flight.yaw, flight.bank);
+    group.rotation.set(dodge ? 0 : -0.11, flight.yaw, flight.bank);
     group.updateMatrixWorld();
 
     trail.visible = !still;
@@ -201,6 +213,8 @@ export function createTargets(
       return labels;
     },
     dispose() {
+      duct?.dispose();
+      turbine?.dispose();
       sparks.dispose();
       batches.forEach((batch) => batch.dispose());
       materials.forEach((material) => material.dispose());

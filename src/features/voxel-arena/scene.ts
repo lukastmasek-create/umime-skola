@@ -7,7 +7,8 @@ import { disposeVoxelMorphPool, startVoxelMorph, type VoxelMorph, type VoxelPose
 import { createRaceWalker, loadRaceAvatar } from "@/features/zavod-promen/race-avatar";
 import { FORM_IDS, type FormId } from "@/features/zavod-promen/track";
 import { makeLandscape } from "./landscape";
-import type { Mode } from "./game";
+import { modelPart } from "./model-parts";
+import { LANE_WIDTH, LANES_PER_SECOND, type Mode } from "./game";
 import type { Flight, Impact } from "./flight";
 import { createTargets } from "./targets";
 
@@ -17,7 +18,7 @@ export type Frame = {
   form: FormId;
   lane: number;
   lift: number;
-  crouched: boolean;
+  duck: number;
   still: boolean;
   paused: boolean;
   shot: { target: Flight; progress: number } | null;
@@ -96,6 +97,18 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
     poses.set(form, shape.capture());
   }
 
+  // Profile GLBs have a rigid lower body. Give each foot an independent gait.
+  const shoes = mode === "dodge" ? new THREE.InstancedMesh(modelPart("shoe"),
+    new THREE.MeshStandardMaterial({ color: 0x33284e, roughness: 0.78 }), 2) : null;
+  if (shoes) {
+    shoes.frustumCulled = false;
+    shoes.visible = false;
+    player.add(shoes);
+  }
+  const foot = new THREE.Object3D();
+  let stride = 0;
+  let previousLane = 0;
+  let lean = 0;
   const contact = contactShadow(1.48, 0.43);
   contact.position.y = -0.032;
   world.add(contact);
@@ -154,7 +167,9 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
     viewport.height = height;
     camera.aspect = width / height;
     camera.fov = camera.aspect < 0.85 ? 65 : 54;
-    camera.position.set(mode === "archery" ? -0.7 : 0, 4.7, camera.aspect < 0.85 ? 10.1 : 8.3);
+    const depth = camera.aspect < 0.85 ? 10.1 : 8.3;
+    const laneDepth = 5.2 / (camera.aspect * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    camera.position.set(mode === "archery" ? -0.7 : 0, 4.7, mode === "dodge" ? Math.max(depth, laneDepth) : depth);
     camera.lookAt(0, 2.3, -9);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
@@ -218,18 +233,46 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
     }
     if (!morph && !frame.still && delta > 0) {
       shape.animate(formTime, delta);
-      walker.setStride?.(form === "walk" ? Math.sin(formTime * 6) * 0.42 : 0);
+      if (mode === "archery") walker.setStride?.(form === "walk" ? Math.sin(formTime * 6) * 0.42 : 0);
     }
 
-    player.position.set(frame.lane * 3.3 + (mode === "archery" ? 0.35 : 0), frame.lift + (form === "plane" ? 0.5 : 0), 0);
-    player.scale.y = frame.crouched ? 0.49 : 1;
-    player.rotation.z = frame.still ? 0 : -frame.lane * 0.12;
+    player.position.set(frame.lane * LANE_WIDTH + (mode === "archery" ? 0.35 : 0), frame.lift + (form === "plane" ? 0.5 : 0), 0);
+    if (shoes) {
+      const turn = delta > 0 ? THREE.MathUtils.clamp((frame.lane - previousLane) / (delta * LANES_PER_SECOND), -1, 1) : 0;
+      previousLane = frame.lane;
+      lean = frame.still ? 0 : THREE.MathUtils.damp(lean, turn, 14, delta);
+      const air = frame.lift / 1.42;
+      const run = frame.still ? 0 : (1 - air) * (1 - frame.duck * 0.85);
+      stride += delta * (11 + 6 * Math.abs(lean)) * run;
+      const swing = Math.sin(stride) * run;
+      const walking = form === "walk";
+      shoes.visible = walking;
+      if (walking) {
+        for (let i = 0; i < 2; i++) {
+          const side = i ? 1 : -1;
+          const kick = Math.max(0, side * Math.cos(stride)) * run;
+          foot.position.set(side * (0.28 + frame.duck * 0.1), 0.14 + kick * 0.29 + air * 0.21, side * (0.36 * swing + air * 0.23));
+          foot.rotation.x = kick * 0.55;
+          foot.updateMatrix();
+          shoes.setMatrixAt(i, foot.matrix);
+        }
+        shoes.instanceMatrix.needsUpdate = true;
+        if (!morph) walker.setStride?.(1.28 * swing + lean * 0.5);
+      }
+      pivot.position.y = walking ? 0.18 + Math.abs(swing) * 0.09 : 0;
+      pivot.scale.y = walking ? 0.91 : 1;
+      player.scale.y = 1 - frame.duck * 0.52;
+      player.rotation.set(frame.still ? 0 : -0.16 * frame.duck + air * 0.1,
+        -lean * 0.24, -lean * (form === "plane" ? 0.42 : 0.19));
+      contact.scale.setScalar(1 - air * 0.33);
+    }
     contact.position.x = player.position.x;
     contact.visible = form !== "plane";
     bow.position.set(form === "walk" ? 1.29 : 1.65, form === "walk" ? 1.22 : 1.82, 0.68);
     bow.rotation.y = frame.shot ? -0.23 * Math.sin(frame.shot.progress * Math.PI) : 0.2;
 
-    if (!frame.still) landscape(form).animate(frame.time);
+    const flight = frame.flights[0];
+    if (!frame.still || mode === "dodge") landscape(form).animate(frame.still ? 0 : frame.time, flight?.kind === "dodge" ? flight : undefined);
     arrow.visible = !!frame.shot;
     if (frame.shot) {
       bow.getWorldPosition(origin);
@@ -260,6 +303,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
       for (const shape of shapes.values()) shape.dispose();
       for (const field of landscapes.values()) field.dispose();
       disposeVoxelMorphPool(world);
+      if (shoes) disposeObject(shoes);
       disposeObject(contact);
       targets.dispose();
       box.dispose();

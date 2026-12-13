@@ -759,3 +759,35 @@ button.target:is(:hover, :focus-visible) {
   font-size: clamp(1.2rem, 3vw, 1.7rem);
   line-height: 1.25;
 }
+
+.targets .target[hidden] { display: none; }
+
+.root[data-mode="dodge"] .targets div.target {
+  max-width: min(66%, 18rem);
+  min-width: min(9rem, 64%);
+}
+
+.root[data-mode="dodge"] .answer {
+  position: relative;
+  padding-bottom: 0.48rem;
+}
+
+.arrival {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--target-color);
+  transform-origin: left center;
+  transform: scaleX(var(--arrival, 0));
+}
+
+.root[data-mode="dodge"] .target[data-approaching]::before {
+  background: #ffe487;
+  color: #201733;
+  box-shadow: 0 3px #8f5e29;
+}
+
+.root[data-mode="dodge"] .target[data-height-label]::before {
+  max-width: 100%;
+  width: max-content;
+}

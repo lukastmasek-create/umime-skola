@@ -172,9 +172,9 @@ export function factQuestion(rng: Rng, fact: Fact): Question {
 }
 
 /** Balíček otázek pro jeden závod: `count` otázek bez opakování znalostních otázek. */
-export function makeDeck(subject: SubjectId, count: number, seed: number): Question[] {
+export function makeDeck(subject: SubjectId, count: number, seed: number, extraFacts: readonly Fact[] = []): Question[] {
   const rng = makeRng(seed);
-  const facts = shuffle(FACTS, rng);
+  const facts = shuffle([...FACTS, ...extraFacts], rng);
   let nextFact = 0;
   const fact = () => factQuestion(rng, facts[nextFact++ % facts.length]);
   const makers: Record<Exclude<SubjectId, "mix">, () => Question> = {

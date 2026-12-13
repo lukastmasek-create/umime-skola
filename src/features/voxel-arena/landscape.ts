@@ -1,3 +1,6 @@
+import { LANE_WIDTH } from "./game";
+import type { Flight } from "./flight";
+import { modelPart } from "./model-parts";
 import * as THREE from "three";
 import { makeRng, type FormId } from "@/features/zavod-promen/track";
 
@@ -33,7 +36,7 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
         block(sign * wall, rise + 0.05, z, 0.48, 0.25, 2.44, palette.border);
       }
 
-      if (path) {
+      if (path && !dodge) {
         const color = form === "car" ? (row % 2 ? 0xf6e6b1 : palette.floor) : palette.tile;
         const xMark = form === "boat" ? sign * (1.3 + rng() * 4.1) : sign * 1.48;
         block(xMark, -0.046, z, form === "car" ? 0.095 : 0.5 + rng() * 1.3, 0.016, form === "walk" ? 0.45 : 1.05, color);
@@ -148,27 +151,69 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
   mesh.computeBoundingSphere();
   parent.add(mesh);
 
+  // The illuminated strip marks where the incoming hull crosses the player.
+  const floorY = form === "plane" ? 0.43 : -0.015;
+  const guide = dodge ? new THREE.Mesh(geometry,
+    new THREE.MeshBasicMaterial({ color: 0xffe6a1, transparent: true, opacity: 0.3, depthWrite: false })) : null;
+  const posts = dodge ? new THREE.InstancedMesh(modelPart("beacon"), material, 32) : null;
+  if (posts && guide) {
+    guide.visible = false;
+    posts.frustumCulled = false;
+    posts.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    for (let i = 0; i < posts.count; i++) {
+      posts.setColorAt(i, color.setHex(i % 2 ? 0xffe89e : 0x383859));
+    }
+    parent.add(guide, posts);
+  }
+
   // Pool the small foreground streaks separately so the terrain stays a single static batch.
-  const trail = new THREE.InstancedMesh(geometry, material, 30);
+  const trail = new THREE.InstancedMesh(geometry, material, dodge ? 64 : 30);
   const trailX = form === "plane" ? 6.6 : form === "boat" ? 5.3 : 4.6;
-  for (let i = 0; i < trail.count; i += 1) trail.setColorAt(i, color.setHex(form === "car" ? 0xfde4a9 : palette.border));
+  for (let i = 0; i < trail.count; i += 1) trail.setColorAt(i, color.setHex(dodge ? (i % 4 < 2 ? 0xffedb0 : 0x93f6ec) : form === "car" ? 0xfde4a9 : palette.border));
   trail.frustumCulled = false;
   parent.add(trail);
 
   return {
     parent,
     mist: new THREE.Color(palette.mist),
-    animate(time: number) {
+    animate(time: number, flight?: Extract<Flight, { kind: "dodge" }>) {
+      const travel = time * (form === "car" ? 13 : 7);
+      if (guide && posts) {
+        guide.visible = !!flight;
+        if (flight) {
+          const length = Math.max(0.35, -flight.z);
+          guide.position.set(Math.round(flight.x / LANE_WIDTH) * LANE_WIDTH, floorY + 0.014, -length / 2);
+          guide.scale.set(2.94, 0.012, length);
+          guide.material.opacity = 0.17 + 0.42 * flight.progress ** 3;
+        }
+        for (let i = 0; i < posts.count; i++) {
+          const cap = i % 2;
+          const z = 6 - ((Math.floor(i / 4) * 7 - travel + 560000) % 56);
+          transform.position.set(i % 4 < 2 ? -5.42 : 5.42, floorY + (cap ? 0.92 : 0.34), z);
+          transform.scale.set(0.57, cap ? 0.42 : 1.15, 0.57);
+          transform.updateMatrix();
+          posts.setMatrixAt(i, transform.matrix);
+        }
+        posts.instanceMatrix.needsUpdate = true;
+      }
       for (let i = 0; i < trail.count; i += 1) {
         const z = -((i * 3.13 - time * (form === "car" ? 13 : 7) + 360000) % 46) + 7;
         transform.position.set(Math.sin(i * 42.1) * trailX, form === "plane" ? -2.7 : -0.026, z);
         transform.scale.set(0.055, 0.028, form === "car" ? 1.25 : 0.61);
+        if (dodge) {
+          const boundary = (i % 4 - 1.5) * LANE_WIDTH;
+          transform.position.set(boundary, floorY, 6 - ((Math.floor(i / 4) * 3 - travel + 480000) % 48));
+          transform.scale.set(0.085, 0.025, 1.65);
+        }
         transform.updateMatrix();
         trail.setMatrixAt(i, transform.matrix);
       }
       trail.instanceMatrix.needsUpdate = true;
     },
     dispose() {
+      guide?.material.dispose();
+      posts?.geometry.dispose();
+      posts?.dispose();
       mesh.dispose();
       trail.dispose();
       parent.removeFromParent();

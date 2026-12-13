@@ -2,8 +2,14 @@ import type { Question } from "@/features/zavod-promen/questions";
 import { FORM_IDS, makeRng, shuffle, type FormId } from "@/features/zavod-promen/track";
 
 export type Mode = "archery" | "dodge";
-export const ROUNDS = 8;
-export const FORMS_EVERY = 2;
+export const QUESTIONS_PER_FORM = { archery: 2, dodge: 4 };
+export const LANE_WIDTH = 3.3;
+export const LANES_PER_SECOND = 4.6;
+const LANES = [-1, 0, 1] as const;
+export type Lane = typeof LANES[number];
+export const LANE_NAMES = ["Vlevo", "Uprostřed", "Vpravo"] as const;
+// Center above the running surface and vertical scale of each hull.
+export const BANDS = { low: [0.61, 0.41], middle: [1.22, 0.56], high: [1.93, 0.56] } as const;
 export const LETTERS = ["A", "B", "C"] as const;
 export type AnswerIndex = 0 | 1 | 2;
 export const ANSWER_INDEXES: readonly AnswerIndex[] = [0, 1, 2];
@@ -24,7 +30,7 @@ export const MODES = {
   dodge: {
     path: "uhni",
     title: "Uhni!",
-    description: "Vyhni se terčům s chybnými odpověďmi. Správný terč nech, ať tě trefí.",
+    description: "Přeběhni do pruhu se správnou odpovědí a chyť terč. Chybným terčům uhni.",
   },
 } satisfies Record<Mode, { path: string; title: string; description: string }>;
 
@@ -35,15 +41,16 @@ export const ARENAS = {
   plane: { name: "Nebeské ostrovy", color: "#c5adff" },
 } satisfies Record<FormId, { name: string; color: string }>;
 
-export type Target = { answer: AnswerIndex; height: Height; entry: -1 | 1 };
+export type Target = { answer: AnswerIndex; height: Height; lane: Lane };
 export type Play = {
   question: Question;
   index: number;
   form: FormId;
   elapsed: number;
   lane: number;
+  destination: number;
+  duck: number;
   jumpAt: number;
-  crouched: boolean;
   nextTarget: number;
   wave: Target[];
   travel: number;
@@ -55,14 +62,15 @@ export type Play = {
 export type Result = { outcome: "correct" | "wrong" | "missed"; question: Question; hits: number };
 export type Move = "left" | "right" | "jump" | "crouch";
 
-export function createPlay(question: Question, index: number, seed: number): Play {
-  const phase = Math.floor(index / FORMS_EVERY);
+export function createPlay(question: Question, index: number, seed: number, mode: Mode, lane = 0): Play {
+  const phase = Math.floor(index / QUESTIONS_PER_FORM[mode]);
   const rng = makeRng(seed + index);
+  const lanes = shuffle(LANES, rng);
   const heights = shuffle(HEIGHTS, rng);
   return {
-    question, index, form: FORM_IDS[phase], elapsed: 0, lane: 0, jumpAt: -Infinity, crouched: false,
-    nextTarget: 0, wave: shuffle(ANSWER_INDEXES, rng).map((answer, i) => ({ answer, height: heights[i], entry: rng() < 0.5 ? -1 : 1 })),
-    travel: 4.5 - phase * 0.35, shot: null, collisions: 0, resolved: false,
+    question, index, form: FORM_IDS[phase], elapsed: 0, lane, destination: lane, duck: 0, jumpAt: -Infinity,
+    nextTarget: 0, wave: shuffle(ANSWER_INDEXES, rng).map((answer, i) => ({ answer, height: heights[i], lane: lanes[i] })),
+    travel: 3.8 - phase * 0.3, shot: null, collisions: 0, resolved: false,
   };
 }
 
@@ -72,7 +80,11 @@ export function targetProgress(play: Play) {
 
 export function jumpHeight(play: Play) {
   const progress = (play.elapsed - play.jumpAt) / JUMP_DURATION;
-  return progress >= 0 && progress < 1 ? Math.sin(Math.PI * progress) * 1.35 : 0;
+  return progress >= 0 && progress < 1 ? 4 * progress * (1 - progress) * 1.42 : 0;
+}
+
+export function stepLane(play: Play, move: "left" | "right") {
+  play.destination = Math.max(-1, Math.min(1, play.destination + (move === "left" ? -1 : 1)));
 }
 
 export function jump(play: Play) {
@@ -96,15 +108,18 @@ export function advance(play: Play, mode: Mode, delta: number, moves: ReadonlySe
     return play.elapsed >= ARCHERY_LIMIT ? finish(play, "missed") : null;
   }
 
-  const direction = Number(moves.has("right")) - Number(moves.has("left"));
-  play.lane += (direction - play.lane) * (1 - Math.exp(-delta * 15));
+  const distance = play.destination - play.lane;
+  play.lane += Math.sign(distance) * Math.min(Math.abs(distance), delta * LANES_PER_SECOND);
   const lift = jumpHeight(play);
-  play.crouched = moves.has("crouch") && lift < 0.12;
+  const crouched = moves.has("crouch") && lift < 0.12;
+  play.duck = Math.max(0, Math.min(1, play.duck + (crouched ? 1 : -1) * delta * 9));
   if (targetProgress(play) < 1) return null;
 
   const target = play.wave[play.nextTarget++];
-  const hit = Math.abs(play.lane) < 0.58 && !(target.height === "high" && play.crouched)
-    && !(target.height === "low" && lift >= 0.62);
+  const [center, scale] = BANDS[target.height];
+  const halfHeight = 0.86 * scale;
+  const hit = Math.abs(play.lane - target.lane) < 0.5
+    && lift < center + halfHeight && lift + 2.1 - play.duck * 1.09 > center - halfHeight;
   if (target.answer === play.question.correct) return finish(play, hit ? "correct" : "missed");
   if (!hit) return null;
 
