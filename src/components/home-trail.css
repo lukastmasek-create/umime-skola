@@ -24,9 +24,13 @@
   text-decoration-thickness: 2px;
   text-underline-offset: .24em;
 }
-.home-trail .home-game-tabs button:focus-visible {
+.home-px .home-trail .home-game-tabs button:focus-visible {
   outline: 3px solid #fff3cc;
   outline-offset: -6px;
+}
+.home-px .home-trail .home-game-tabs button[aria-selected="true"]:focus-visible {
+  /* The inset ring sits on gold, not on the dark panel around the tabs. */
+  outline-color: #211b2c;
 }
 .home-px .home-trail .home-trail-stops {
   --stop-gap: clamp(.85rem, 2vw, 1.7rem);
