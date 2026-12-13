@@ -72,7 +72,7 @@ function ShortcutCard({ sections, onPick, text, menuLabel, destinations }: {
       </ul>
 
       {sections && (
-        <div className="mt-3 border-t-2 border-dashed border-[var(--border-soft)] pt-3">
+        <div data-sections className="mt-3 border-t-2 border-dashed border-[var(--border-soft)] pt-3">
           <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{text.sections}</p>
           {sections.length === 0 ? (
             <p className="text-sm text-[var(--muted)]">{text.noSections}</p>
@@ -131,6 +131,14 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
     setExpanded(null);
   }, []);
 
+  const collapseSections = useCallback(() => {
+    const panel = panelRef.current;
+    if (panel?.querySelector("[data-sections]")?.contains(document.activeElement)) {
+      panel.querySelector<HTMLButtonElement>("[data-tiles] button")?.focus();
+    }
+    setSections(null);
+  }, []);
+
   // Vybere sekci (záložku) a nabídku zavře.
   const pick = useCallback((el: HTMLElement) => {
     el.focus({ preventScroll: true });
@@ -155,7 +163,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
       if (!open && el?.closest('dialog[open], [role="dialog"]')) return;
       if (e.key === "Escape") {
         // Esc zavře nejdřív podmenu sekcí, pak rozbalenou skupinu, až potom celou nabídku.
-        if (open && sections) setSections(null);
+        if (open && sections) collapseSections();
         else if (open && expanded) collapseGroup();
         else close();
         return;
@@ -177,7 +185,8 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
         if (onPage) {
           // Už jsme na této stránce: stisk otevře (nebo zavře) její sekce, bez přechodu.
           collapseGroup();
-          setSections(sections ? null : readSections());
+          if (sections) collapseSections();
+          else setSections(readSections());
           return;
         }
         setOpenPath(null);
@@ -218,7 +227,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
       window.removeEventListener("keydown", onKey);
       unsubscribe();
     };
-  }, [locale, router, open, expanded, sections, groups, pathname, show, close, collapseGroup, pick]);
+  }, [locale, router, open, expanded, sections, groups, pathname, show, close, collapseGroup, collapseSections, pick]);
 
   // Focus the first tile on open, not every time a group closes.
   useEffect(() => {
