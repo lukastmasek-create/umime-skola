@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { BookOpen, ChevronRight, Flame, History, Users, X } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type MouseEvent } from "react";
 import { Avatar } from "@/components/Avatar";
 import { tr8, type Locale } from "@/i18n/config";
 import { isFrameId } from "@/lib/cosmetics";
@@ -28,6 +28,12 @@ const TEXT = {
 
 type DestinationCopy = { name: string; tag: string };
 
+function isBackdrop(event: MouseEvent<HTMLDialogElement>) {
+  if (event.target !== event.currentTarget) return false;
+  const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+  return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+}
+
 export function HomeGuide({ locale, daily, together }: {
   locale: Locale;
   daily: DestinationCopy;
@@ -37,6 +43,7 @@ export function HomeGuide({ locale, daily, together }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const choicesList = useRef<HTMLUListElement>(null);
+  const pressedBackdrop = useRef(false);
   const [last, setLast] = useState<LastCourse | null>(null);
   const [account] = useAccount();
   const equipped = account?.loggedIn ? account : null;
@@ -53,6 +60,7 @@ export function HomeGuide({ locale, daily, together }: {
   }
 
   function openGuide() {
+    pressedBackdrop.current = false;
     setLast(loadLastCourse());
     dialog.current?.showModal();
     if (choicesList.current) choicesList.current.scrollTop = 0;
@@ -75,8 +83,17 @@ export function HomeGuide({ locale, daily, together }: {
         className="home-guide-dialog"
         aria-labelledby={`${id}-title`}
         onClose={() => trigger.current?.focus({ preventScroll: true })}
+        onPointerDown={(event) => {
+          if (event.isPrimary) pressedBackdrop.current = event.button === 0 && isBackdrop(event);
+        }}
+        onPointerCancel={(event) => {
+          if (event.isPrimary) pressedBackdrop.current = false;
+        }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) closeGuide();
+          // A drag from a choice to the backdrop can also produce a click on the dialog.
+          const dismiss = pressedBackdrop.current && event.detail > 0 && isBackdrop(event);
+          pressedBackdrop.current = false;
+          if (dismiss) closeGuide();
         }}
       >
         <div className="home-guide-card home-main-frame">
