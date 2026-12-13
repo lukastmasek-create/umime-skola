@@ -45,12 +45,16 @@ export function HomeContinue({ locale, difficulties }: { locale: Locale; difficu
           </span>
           <div className="home-dashboard-entry-copy">
             <h2 id="home-continue-title">{HEADING[locale]}</h2>
-            <p id="home-continue-course">{level ? `${last.title} · ${level}` : last.title}</p>
+            <p>
+              <span id="home-continue-course">{last.title}</span>
+              {level && <><span aria-hidden="true"> · </span><span id="home-continue-level">{level}</span></>}
+            </p>
           </div>
           <Link
             href={`/${locale}${lastCoursePath(last)}`}
             className="home-dashboard-entry-link"
             aria-labelledby="home-continue-action home-continue-course"
+            aria-describedby={level ? "home-continue-level" : undefined}
           >
             <span id="home-continue-action">{action}</span>
           </Link>
