@@ -253,6 +253,16 @@ body:has(> main.world > .home-landscape) {
   outline-offset: 2px;
 }
 
+@media (forced-colors: active) {
+  /* Separate the control edges from the user's keyboard-focus highlight. */
+  .home-landscape.home-px :is(.home-hero-escape, .home-guide-trigger, .home-guide-close, .home-guide-choice) {
+    border-color: CanvasText;
+  }
+  .home-landscape :is(.home-hero-escape, .home-guide-trigger, .home-guide-close, .home-guide-choice):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
 .home-landscape #home-lobby-intro {
   position: relative;
   width: min(100%, var(--journey-width));
