@@ -89,8 +89,9 @@ export default async function SiteSearchPage({ params, searchParams }: {
 
   const hasResults = sections.some(section => section.items.length > 0);
 
+  const pageTemplate = t.pageOf[locale];
   function pagePosition(page: number, total: number) {
-    return t.pageOf[locale].replace("{page}", String(page)).replace("{total}", String(total));
+    return pageTemplate.replace("{page}", String(page)).replace("{total}", String(total));
   }
 
   function pageHref(kind: SearchKind, page: number) {
