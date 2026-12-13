@@ -165,6 +165,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
               aria-controls={`nav-panel-${group.key}`}
               onClick={() => setOpenKey(open ? null : group.key)}
               onKeyDown={(event) => {
+                if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
                 if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
                 event.preventDefault();
                 const position = event.key === "ArrowUp" ? "last" : "first";
@@ -185,6 +186,7 @@ export function NavTabs({ groups }: { groups: Group[] }) {
             {open && (
               <div id={`nav-panel-${group.key}`} role="group" aria-labelledby={`nav-trigger-${group.key}`} className="chrome-dropdown chrome-nav-dropdown absolute left-0 top-full z-50"
                 onKeyDown={(event) => {
+                  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
                   if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
                   const links = Array.from(event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"));
                   const current = links.indexOf(document.activeElement as HTMLAnchorElement);
