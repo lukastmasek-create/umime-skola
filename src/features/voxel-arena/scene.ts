@@ -68,7 +68,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
   const landscape = (form: FormId) => {
     const cached = landscapes.get(form);
     if (cached) return cached;
-    const next = makeLandscape(form, box, matte);
+    const next = makeLandscape(form, box, matte, mode === "dodge");
     world.add(next.parent);
     landscapes.set(form, next);
     return next;
@@ -240,6 +240,11 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
     }
 
     if (contextLost) return null;
+    if (mode === "dodge") {
+      // Follow a fraction of the sidestep without rotating the horizon.
+      camera.position.x = frame.still ? 0 : frame.lane * 0.48;
+      camera.updateMatrixWorld();
+    }
     const labels = targets.draw(frame.flights, frame.impact, frame.time, frame.still, viewport);
     renderer.render(world, camera);
     return labels;

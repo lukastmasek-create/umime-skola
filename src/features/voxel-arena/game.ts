@@ -10,6 +10,7 @@ export const ANSWER_INDEXES: readonly AnswerIndex[] = [0, 1, 2];
 export const ARCHERY_LIMIT = 20;
 export const ARROW_FLIGHT = 0.27;
 const JUMP_DURATION = 0.86;
+export const QUESTION_TIME = 3;
 const TARGET_PAUSE = 0.36;
 const HEIGHTS = ["low", "middle", "high"] as const;
 type Height = (typeof HEIGHTS)[number];
@@ -66,7 +67,7 @@ export function createPlay(question: Question, index: number, seed: number): Pla
 }
 
 export function targetProgress(play: Play) {
-  return (play.elapsed - TARGET_PAUSE - play.nextTarget * (play.travel + TARGET_PAUSE)) / play.travel;
+  return (play.elapsed - QUESTION_TIME - play.nextTarget * (play.travel + TARGET_PAUSE)) / play.travel;
 }
 
 export function jumpHeight(play: Play) {

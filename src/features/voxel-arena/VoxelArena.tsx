@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CarFront, Crosshair, Footprints, Pause, Plane, Play as PlayIcon, Sailboat, Target } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
@@ -13,7 +13,7 @@ import { FORM_TEXT } from "@/features/zavod-promen/text";
 import { FORM_IDS } from "@/features/zavod-promen/track";
 import {
   advance, ANSWER_INDEXES, ARCHERY_LIMIT, ARENAS, ARROW_FLIGHT, createPlay,
-  FORMS_EVERY, jump, jumpHeight, LETTERS, MODES, ROUNDS, targetProgress,
+  FORMS_EVERY, jump, jumpHeight, LETTERS, MODES, QUESTION_TIME, ROUNDS, targetProgress,
   type AnswerIndex, type Mode, type Move, type Play, type Result, type Target as DodgeTarget,
 } from "./game";
 import { archeryFlight, dodgeFallback, dodgeFlight, type Flight, type Impact } from "./flight";
@@ -57,6 +57,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const [paused, setPaused] = useState(false);
   const [currentHits, setCurrentHits] = useState(0);
   const [incoming, setIncoming] = useState("");
+  const [reading, setReading] = useState(false);
   const [notice, setNotice] = useState(false);
   const world = useRef<HTMLDivElement>(null);
   const scene = useRef<ArenaScene | null>(null);
@@ -84,6 +85,31 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const correct = run?.results.filter((result) => result.outcome === "correct").length ?? 0;
   const hits = (run?.results.reduce((sum, result) => sum + result.hits, 0) ?? 0) + currentHits;
   const score = Math.max(0, correct * SCORE_CORRECT - hits * HIT_PENALTY);
+
+  const prepare = (question: Question, index: number, seed: number) => {
+    play.current = createPlay(question, index, seed);
+    stop.current = false;
+    held.current.clear();
+    setReading(mode === "dodge");
+    setPaused(false);
+    setIncoming("");
+    setNotice(false);
+    setCurrentHits(0);
+  };
+
+  const acceptDodgeHit = useEffectEvent((result: Result) => {
+    if (!run) return;
+    const results = [...run.results, result];
+    const nextIndex = run.index + 1;
+    if (nextIndex === run.deck.length) {
+      setCurrentHits(0);
+      setRun({ ...run, results });
+      setSummary(true);
+      return;
+    }
+    prepare(run.deck[nextIndex], nextIndex, run.seed);
+    setRun({ ...run, results, index: nextIndex });
+  });
 
   useEffect(() => {
     const host = world.current;
@@ -156,6 +182,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
       if (document.hidden && play.current && !play.current.resolved) togglePause(true);
     };
 
+    const moves = new Set<Move>();
     let animation = 0;
     let last = 0;
     let lastDraw = 0;
@@ -184,7 +211,11 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
         sceneryTime += delta;
         if (current && !current.resolved) {
           const previousTarget = current.nextTarget;
-          const event = advance(current, mode, delta, new Set(held.current.values()));
+          moves.clear();
+          for (const move of held.current.values()) moves.add(move);
+          const wasReading = mode === "dodge" && current.elapsed < QUESTION_TIME;
+          const event = advance(current, mode, delta, moves);
+          if (wasReading && current.elapsed >= QUESTION_TIME) setReading(false);
           if (mode === "dodge" && current.nextTarget !== previousTarget) {
             const target = current.wave[previousTarget];
             const kind = event === "collision" ? "wrong" : event?.outcome === "correct" ? "correct" : "pass";
@@ -199,7 +230,15 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
             setCurrentHits(current.collisions);
             setNotice(true);
           } else if (event) {
-            pending = { result: event, at: sceneryTime };
+            if (mode === "dodge" && event.outcome === "correct") {
+              acceptDodgeHit(event);
+              // Keep the burst alive across the handoff, but forget the previous flight.
+              lastPlay = play.current;
+              lastTarget = "";
+              lastNotice = 0;
+            } else {
+              pending = { result: event, at: sceneryTime };
+            }
             setNotice(false);
             setIncoming("");
             held.current.clear();
@@ -251,10 +290,15 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           setIncoming(label);
         }
         if (timer.current) {
-          const counter = `Terč ${current.nextTarget + 1} / 3`;
+          const counter = current.elapsed < QUESTION_TIME
+            ? `Start za ${Math.ceil(QUESTION_TIME - current.elapsed)} s`
+            : `Terč ${current.nextTarget + 1} / 3`;
           if (timer.current.textContent !== counter) timer.current.textContent = counter;
         }
-        if (track.current) track.current.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+        if (track.current) {
+          const fraction = current.elapsed < QUESTION_TIME ? 1 - current.elapsed / QUESTION_TIME : Math.max(0, progress);
+          track.current.style.transform = `scaleX(${fraction})`;
+        }
         if (lastNotice && current.elapsed >= lastNotice) {
           lastNotice = 0;
           setNotice(false);
@@ -322,16 +366,6 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
     };
   }, [mode]);
 
-  const prepare = (question: Question, index: number, seed: number) => {
-    play.current = createPlay(question, index, seed);
-    stop.current = false;
-    held.current.clear();
-    setPaused(false);
-    setIncoming("");
-    setNotice(false);
-    setCurrentHits(0);
-  };
-
   const start = () => {
     const seed = randomSeed();
     const deck = makeDeck(subject, ROUNDS, seed);
@@ -353,6 +387,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
 
   const reset = () => {
     play.current = null;
+    setReading(false);
     stop.current = false;
     held.current.clear();
     setRun(null);
@@ -461,9 +496,12 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
 
           {active && round && (
             <div className={styles.question}>
-              <h2 ref={questionTitle} tabIndex={-1}>{round.prompt}</h2>
-              <span className={styles.counter} ref={timer} key={index}>{isArchery ? `${ARCHERY_LIMIT} s` : "Terč 1 / 3"}</span>
-              <span className={styles.track} aria-hidden="true"><span ref={track} /></span>
+              <h2 ref={questionTitle} tabIndex={-1}>
+                {reading && <span className="sr-only">{round.prompt}</span>}
+                {reading ? <span aria-hidden="true">Přečti si otázku</span> : round.prompt}
+              </h2>
+              <span className={styles.counter} ref={timer} key={index}>{isArchery ? `${ARCHERY_LIMIT} s` : `Start za ${QUESTION_TIME} s`}</span>
+              <span className={styles.track} key={`track-${index}`} aria-hidden="true"><span ref={track} /></span>
             </div>
           )}
 
@@ -487,6 +525,13 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                   <button type="button" className={styles.primary} onClick={start} ref={startButton}><PlayIcon aria-hidden="true" /> Spustit hru</button>
                 </div>
               </>
+            )}
+
+            {active && reading && round && !paused && (
+              <div className={styles.briefing} aria-hidden="true">
+                <span>{run?.results[index - 1]?.outcome === "correct" ? `✓ Správně! +${SCORE_CORRECT}` : `Otázka ${index + 1} / ${ROUNDS}`}</span>
+                <strong>{round.prompt}</strong>
+              </div>
             )}
 
             {active && round && !paused && (

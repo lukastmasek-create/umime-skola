@@ -730,3 +730,32 @@ button.target:is(:hover, :focus-visible) {
     padding-inline: 0.25rem;
   }
 }
+
+.briefing {
+  position: absolute;
+  z-index: 3;
+  inset: 9% 5% auto;
+  margin-inline: auto;
+  max-width: 34rem;
+  max-height: 78%;
+  overflow: auto;
+  padding: clamp(0.8rem, 3vw, 1.5rem);
+  background: linear-gradient(160deg, #302a55, #17142ef7);
+  border: 3px solid var(--va-accent);
+  border-radius: 0.6rem;
+  box-shadow: 0 6px #16132f, 0 13px 28px #100e2973;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.briefing span {
+  color: var(--va-accent);
+  font-weight: 800;
+}
+
+.briefing strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  line-height: 1.25;
+}

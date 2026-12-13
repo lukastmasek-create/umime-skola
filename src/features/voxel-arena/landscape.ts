@@ -10,7 +10,7 @@ const PALETTES = {
   plane: { floor: 0x616d9c, tile: 0xa2a9ce, border: 0xd6c6ff, land: 0x8c87b4, stone: 0x777399, canopy: 0x9b86c8, mist: 0xd2c7ee },
 } satisfies Record<FormId, Record<string, number>>;
 
-export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, material: THREE.MeshStandardMaterial) {
+export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, material: THREE.MeshStandardMaterial, dodge: boolean) {
   const palette = PALETTES[form];
   const parent = new THREE.Group();
   const rng = makeRng(14670);
@@ -65,6 +65,51 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
       if (row % 6 === 0 && form !== "walk") {
         block(sign * (wall + 0.5), rise + 0.93, z, 0.19, 1.9, 0.19, 0x4b425d);
         block(sign * (wall + 0.5), rise + 1.99, z, 0.44, 0.38, 0.44, 0xffe6a3);
+      }
+    }
+  }
+
+  // Keep the central flight corridor clear. Landmarks share the terrain batch.
+  if (dodge) {
+    for (const side of [-1, 1]) {
+      const x = side * 8.6;
+      const z = side < 0 ? -13 : -23;
+      if (form === "walk") {
+        // Timber lookout with a shingled roof and warm lanterns.
+        for (const dx of [-1.25, 1.25]) {
+          for (const dz of [-1, 1]) block(x + dx, 2, z + dz, 0.32, 5.8, 0.32, 0x633e40);
+          block(x + dx, 4.25, z + 1.26, 0.36, 0.52, 0.36, 0xffce68);
+        }
+        block(x, 2.85, z, 3.8, 0.35, 3.25, 0xad6944);
+        block(x, 3.47, z + 1.16, 3.4, 0.17, 0.2, 0x84454a);
+        for (let i = 0; i < 5; i++) {
+          const w = 4.4 - i * 0.78;
+          block(x, 5 + i * 0.4, z, w, 0.42, w, i % 2 ? 0x287270 : 0x398882);
+        }
+      } else if (form === "car") {
+        // Striped sandstone spires with overhanging caps.
+        for (let i = 0; i < 7; i++) {
+          const w = i === 6 ? 4.3 : 3.9 - i * 0.29;
+          block(x + side * i * 0.18, i * 1.25, z, w, 1.26, w * 1.22,
+            [0xba5941, 0xe58954, 0xffbb70, 0xcf6a45][i % 4]);
+        }
+      } else if (form === "boat") {
+        for (let i = 0; i < 6; i++) {
+          const w = 2.8 - i * 0.2;
+          block(x, i, z, w, 1.01, w, i % 2 ? 0xffebcc : 0xd95350);
+        }
+        block(x, 5.62, z, 2.7, 0.28, 2.7, 0x314565);
+        block(x, 6.32, z, 1.35, 1.14, 1.35, 0xffda70);
+        block(x, 7, z, 2.2, 0.32, 2.2, 0xaa3e46);
+        block(x, 7.38, z, 1.27, 0.45, 1.27, 0xe95643);
+      } else {
+        // Suspended baskets under striped, stepped balloon envelopes.
+        const y = side < 0 ? 6 : 8;
+        block(x, y - 3.8, z, 1.34, 0.94, 1.34, 0xa06045);
+        for (const dx of [-0.56, 0.56]) block(x + dx, y - 2.85, z, 0.08, 1.15, 0.08, 0x58405f);
+        [1.5, 2.7, 3.7, 4.25, 4.25, 3.7, 2.65].forEach((w, i) => {
+          block(x, y - 2 + i * 0.72, z, w, 0.73, w * 0.78, i % 3 === 1 ? 0xffebad : side < 0 ? 0xf67470 : 0x58c9da);
+        });
       }
     }
   }
