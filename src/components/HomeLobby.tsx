@@ -106,6 +106,8 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
 
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    // Leave browser and assistive-technology shortcuts to their usual handlers.
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     let next: number;
     switch (event.key) {
       case "ArrowRight": next = (index + 1) % TAB_KEYS.length; break;
