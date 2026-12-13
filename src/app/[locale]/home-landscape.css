@@ -114,6 +114,11 @@ body:has(> main.world > .home-landscape) {
   :root:not([data-motion="off"]) .home-hero-action-depth + .home-hero-action-depth {
     animation-delay: 280ms;
   }
+  /* Keep the two actions aligned while keyboard focus is inside the group. */
+  .home-landscape .home-hero-actions:has(.home-hero-action:focus-visible) > .home-hero-action-depth {
+    opacity: 1 !important;
+    translate: none !important;
+  }
 }
 @keyframes home-hero-rays-in {
   from { opacity: 0; }
