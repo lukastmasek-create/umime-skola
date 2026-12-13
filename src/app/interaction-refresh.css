@@ -39,6 +39,8 @@
 /* Keyboard bypass is a navigation aid, not a decorative transition. */
 .skip-link { transition: none; }
 .skip-link:focus { outline: 3px solid #16132b; outline-offset: 2px; }
+/* Native skips land below the sticky header, including its shadow at larger text sizes. */
+#obsah:target { scroll-margin-block-start: calc(var(--site-header-height) + 1.5rem); }
 
 /* ------------------------------------------------- default control feel */
 /* Lowest priority (cascade layer `base`): Tailwind utilities and every component rule win.
