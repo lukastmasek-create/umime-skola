@@ -126,16 +126,16 @@ export function HeaderAccount({
             </button>
           </div>
           <nav className="acct-actions" aria-label={t.nav}>
-            <Link href={`/${locale}/profil`} className="acct-link" data-primary onClick={close}>
+            <Link href={`/${locale}/profil`} className="acct-link" data-primary onNavigate={close}>
               <SketchIcon kind="idcard" size={20} />
               {t.fullProfile}
               <span className="acct-arrow" aria-hidden>→</span>
             </Link>
-            <Link href={`/${locale}/prehled`} className="acct-link" onClick={close}>
+            <Link href={`/${locale}/prehled`} className="acct-link" onNavigate={close}>
               <SketchIcon kind="home" size={20} />
               {getDashboardText(locale).menuLink}
             </Link>
-            <Link href={`/${locale}/nastaveni`} className="acct-link" onClick={close}>
+            <Link href={`/${locale}/nastaveni`} className="acct-link" onNavigate={close}>
               <SketchIcon kind="gear" size={20} />
               {t.settings}
             </Link>
