@@ -90,25 +90,32 @@ export function GradeSlider({ ariaLabel, options }: Props) {
     if (event.pointerType === "touch" || event.button !== 0) return;
     press.current = { x: event.clientX, id: event.pointerId };
   };
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const start = press.current;
-    if (!start || start.id !== event.pointerId) return;
-    if (scrubRef.current === null) {
-      if (Math.abs(event.clientX - start.x) < DRAG_THRESHOLD) return;
-      // Zachytit ukazatel až při skutečném tažení, ať obyčejné kliknutí na odkaz funguje beze změny.
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-    setScrub(nearest(event.clientX));
-  };
   const finish = (event: ReactPointerEvent<HTMLDivElement>, commit: boolean) => {
     const start = press.current;
     if (!start || start.id !== event.pointerId) return;
     press.current = null;
     const chosen = scrubRef.current;
     if (chosen === null) return;
-    const target = commit ? chosen : null;
     setScrub(null);
-    if (target !== null && target !== activeIndex) navigate(target);
+    if (!commit || chosen === activeIndex) return;
+    // Capture also delivers releases outside the track, where dropping cancels.
+    const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+    if (event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom) navigate(chosen);
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const start = press.current;
+    if (!start || start.id !== event.pointerId) return;
+    if (!(event.buttons & 1)) {
+      finish(event, false);
+      return;
+    }
+    if (scrubRef.current === null) {
+      if (Math.abs(event.clientX - start.x) < DRAG_THRESHOLD) return;
+      // Zachytit ukazatel až při skutečném tažení, ať obyčejné kliknutí na odkaz funguje beze změny.
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    setScrub(nearest(event.clientX));
   };
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -132,6 +139,10 @@ export function GradeSlider({ ariaLabel, options }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={(event) => finish(event, true)}
         onPointerCancel={(event) => finish(event, false)}
+        onPointerLeave={(event) => {
+          if (scrubRef.current === null) finish(event, false);
+        }}
+        onLostPointerCapture={(event) => finish(event, false)}
         onKeyDown={onKeyDown}
       >
         <span
