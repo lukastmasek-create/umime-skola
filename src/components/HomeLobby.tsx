@@ -180,8 +180,9 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           );
         })}
       </div>
+      {/* Each panel starts with a destination link, so Tab can reach it directly. */}
       {TAB_KEYS.map((key) => (
-        <div key={key} id={`home-panel-${key}`} role="tabpanel" aria-labelledby={`home-tab-${key}`} hidden={tab !== key} tabIndex={0}>
+        <div key={key} id={`home-panel-${key}`} role="tabpanel" aria-labelledby={`home-tab-${key}`} hidden={tab !== key}>
           {tab === key && <ul className="home-game-grid home-trail-stops">{TAB_ITEMS[key].map((item) => destination(item))}</ul>}
         </div>
       ))}
