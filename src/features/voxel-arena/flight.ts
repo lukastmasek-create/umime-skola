@@ -10,7 +10,7 @@ export type Flight = {
   bank: number;
 } & ({ kind: "archery" } | { kind: "dodge"; progress: number; heightScale: number });
 
-export type Impact = { flight: Flight; kind: "pass" | "correct" | "wrong"; age: number };
+export type Impact = { golden?: boolean; flight: Flight; kind: "pass" | "correct" | "wrong"; age: number };
 
 const TEMPO: Record<FormId, number> = { walk: 1, car: 1.24, boat: 1.12, plane: 1.43 };
 const FALLBACK_HEIGHT = { low: 76, middle: 68, high: 55 };

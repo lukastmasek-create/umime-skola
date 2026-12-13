@@ -13,6 +13,7 @@ import { DODGE_FACTS } from "./questions";
 import { FORM_TEXT } from "@/features/zavod-promen/text";
 import { FORM_IDS } from "@/features/zavod-promen/track";
 import {
+  archeryRewards, GOLD_BONUS, GOLD_PERIOD, GOLD_START, isGolden,
   advance, ANSWER_INDEXES, ARCHERY_LIMIT, ARENAS, ARROW_FLIGHT, DRAW_TIME, createPlay,
   QUESTIONS_PER_FORM, jump, jumpHeight, LANE_NAMES, LETTERS, MODES, QUESTION_TIME, stepLane, targetProgress,
   type AnswerIndex, type Mode, type Move, type Play, type Result, type Target as DodgeTarget,
@@ -46,7 +47,7 @@ function shoot(play: Play | null, paused: boolean, answer: AnswerIndex) {
   const start = play.draw?.answer === answer ? play.draw.start : play.elapsed;
   play.draw = undefined;
   // A tap completes the same animation as a hold. Commit the answer immediately.
-  play.shot = { answer, start, at: Math.max(play.elapsed, start + DRAW_TIME) };
+  play.shot = { golden: isGolden(play.elapsed), answer, start, at: Math.max(play.elapsed, start + DRAW_TIME) };
 }
 
 function randomSeed() {
@@ -74,6 +75,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const overlayTitle = useRef<HTMLHeadingElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
   const targets = useRef<(HTMLElement | null)[]>([]);
+  const goldMeter = useRef<HTMLDivElement>(null);
   const timer = useRef<HTMLSpanElement>(null);
   const track = useRef<HTMLSpanElement>(null);
   const fallbackPlayer = useRef<HTMLDivElement>(null);
@@ -91,7 +93,8 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const FormIcon = FORM_ICONS[formIndex];
   const correct = run?.results.filter((result) => result.outcome === "correct").length ?? 0;
   const hits = (run?.results.reduce((sum, result) => sum + result.hits, 0) ?? 0) + currentHits;
-  const score = Math.max(0, correct * SCORE_CORRECT - hits * HIT_PENALTY);
+  const rewards = archeryRewards(isArchery && run ? run.results : []);
+  const score = Math.max(0, rewards.bonus + correct * SCORE_CORRECT - hits * HIT_PENALTY);
 
   const prepare = (question: Question, index: number, seed: number) => {
     aim.current = null;
@@ -207,7 +210,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
     let lastTarget = "";
     let lastPlay: Play | null = null;
     let projected: TargetLabels | null = null;
-    let reaction: { flight: Flight; kind: Impact["kind"]; at: number } | null = null;
+    let reaction: { golden?: boolean; flight: Flight; kind: Impact["kind"]; at: number } | null = null;
     let pending: { result: Result; at: number } | null = null;
     const tick = (now: number) => {
       const delta = last ? Math.min((now - last) / 1000, 0.05) : 0;
@@ -239,7 +242,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           } else if (mode === "archery" && event && event !== "collision" && current.shot) {
             const hit = current.shot.at + ARROW_FLIGHT;
             const flight = archeryFlight(current.shot.answer, hit, current.form, still);
-            reaction = { kind: event.outcome === "correct" ? "correct" : "wrong", flight, at: sceneryTime };
+            reaction = { golden: event.golden, kind: event.outcome === "correct" ? "correct" : "wrong", flight, at: sceneryTime };
           }
           if (event === "collision") {
             lastNotice = current.elapsed + 1;
@@ -282,6 +285,16 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           for (const option of ANSWER_INDEXES) flights.push(archeryFlight(option, time, form, still));
         }
         if (current && !current.resolved) {
+          const meter = goldMeter.current;
+          if (meter && current.shot) {
+            meter.toggleAttribute("data-gold", current.shot.golden);
+          } else if (meter) {
+            const phase = current.elapsed % GOLD_PERIOD;
+            const golden = isGolden(current.elapsed);
+            meter.toggleAttribute("data-gold", golden);
+            const fill = golden ? (GOLD_PERIOD - phase) / (GOLD_PERIOD - GOLD_START) : phase / GOLD_START;
+            meter.style.setProperty("--charge", String(still ? Number(golden) : fill));
+          }
           const selection = current.shot ?? current.draw;
           const option = selection?.answer ?? aim.current;
           if (option !== null) {
@@ -293,6 +306,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           if (current.shot) {
             const impactTime = current.shot.at + ARROW_FLIGHT;
             shot = {
+              golden: current.shot.golden,
               target: archeryFlight(current.shot.answer, impactTime, form, still),
               progress: Math.min(1, (current.elapsed - current.shot.at) / ARROW_FLIGHT),
             };
@@ -343,7 +357,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           const age = sceneryTime - reaction.at;
           if (age < REACTION_TIME) {
             const { kind, flight } = reaction;
-            impact = { age, kind, flight: kind === "pass" ? { ...flight, z: flight.z + age * 22 } : flight };
+            impact = { age, kind, golden: reaction.golden, flight: kind === "pass" ? { ...flight, z: flight.z + age * 22 } : flight };
           }
         }
         projected = scene.current.draw({
@@ -430,7 +444,9 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   };
 
   const toggle = () => {
-    if (!active || play.current?.resolved) return;
+    if (!active || !play.current || play.current.resolved) return;
+    play.current.draw = undefined;
+    aim.current = null;
     stop.current = !stop.current;
     held.current.clear();
     setPaused(stop.current);
@@ -486,6 +502,8 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
               <ul className={styles.instructions}>
                 <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> nebo klikni na terč a vystřel.</li>
                 <li>Na každou otázku máš {ARCHERY_LIMIT} sekund.</li>
+                <li>Vystřel, když hvězda zezlatne. Za správnou odpověď získáš dalších {GOLD_BONUS} bodů.</li>
+                <li>Za každou další správnou odpověď v řadě roste bonus o 10 bodů až na +30.</li>
               </ul>
             ) : (
               <ul className={styles.instructions}>
@@ -545,6 +563,13 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                 </div>
               </div>
             </div>
+            {isArchery && active && !paused && (
+              <div className={styles.goldMeter} key={index} ref={goldMeter}>
+                <span>★ +{GOLD_BONUS}</span>
+                <i aria-hidden="true" />
+                <strong>Série {rewards.streak}</strong>
+              </div>
+            )}
             <span className={styles.sun} aria-hidden="true" />
 
             {!run && (
@@ -629,6 +654,12 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
               <div className={styles.overlay}>
                 <div className={styles.dialog} data-outcome={feedback.outcome}>
                   <h2 tabIndex={-1} ref={overlayTitle}>{FEEDBACK[feedback.outcome]}</h2>
+                  {isArchery && feedback.outcome === "correct" && (
+                    <p className={styles.reward}>
+                      {feedback.golden ? "★ Zlatý zásah" : "Zásah"} · +{SCORE_CORRECT + rewards.last} bodů
+                      {rewards.streak > 1 && ` · Série ${rewards.streak}`}
+                    </p>
+                  )}
                   <p><strong>{feedback.question.options[feedback.question.correct]}</strong></p>
                   <p>{feedback.question.explain}</p>
                   <button type="button" className={styles.primary} onClick={next}>
@@ -647,6 +678,8 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                   <dl className="game-result-stats">
                     <GameResultStat label="Správné odpovědi">{correct} / {rounds}</GameResultStat>
                     <GameResultStat label="Body">{score}</GameResultStat>
+                    {isArchery && <GameResultStat label="Zlaté zásahy">{rewards.stars}</GameResultStat>}
+                    {isArchery && <GameResultStat label="Nejdelší série">{rewards.best}</GameResultStat>}
                     {!isArchery && <GameResultStat label="Zásahy od chybných terčů">{hits}</GameResultStat>}
                   </dl>
                   <div className="game-result-actions">
@@ -660,7 +693,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           </div>
 
           {isArchery ? (
-            <div className={styles.footer}><Crosshair aria-hidden="true" /> Podrž terč a pusť pro výstřel nebo použij 1–3.</div>
+            <div className={styles.footer}><Crosshair aria-hidden="true" /> Klikni na terč nebo použij 1–3. Zlatá hvězda přidá {GOLD_BONUS} bodů!</div>
           ) : (
             <div className={styles.pad} aria-label="Pohyb postavy" role="group">
               {CONTROLS.map(({ move, name, icon: Icon }) => (

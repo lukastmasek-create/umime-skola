@@ -14,6 +14,26 @@ export const LETTERS = ["A", "B", "C"] as const;
 export type AnswerIndex = 0 | 1 | 2;
 export const ANSWER_INDEXES: readonly AnswerIndex[] = [0, 1, 2];
 export const ARCHERY_LIMIT = 20;
+// Score the input instant, independent of automatic draw and flight time.
+export const GOLD_BONUS = 50;
+export const GOLD_PERIOD = 4;
+export const GOLD_START = 2.5;
+export function isGolden(elapsed: number) {
+  return elapsed % GOLD_PERIOD >= GOLD_START;
+}
+
+export function archeryRewards(results: readonly Result[]) {
+  let streak = 0, best = 0, bonus = 0, last = 0, stars = 0;
+  for (const result of results) {
+    streak = result.outcome === "correct" ? streak + 1 : 0;
+    best = Math.max(best, streak);
+    if (result.golden) stars++;
+    last = Math.max(0, Math.min(3, streak - 1)) * 10 + (result.golden ? GOLD_BONUS : 0);
+    bonus += last;
+  }
+  return { streak, best, bonus, last, stars };
+}
+
 export const DRAW_TIME = 0.32;
 export const ARROW_FLIGHT = 0.34;
 const JUMP_DURATION = 0.86;
@@ -56,12 +76,12 @@ export type Play = {
   wave: Target[];
   travel: number;
   draw?: { answer: AnswerIndex; start: number; pointer: number };
-  shot: { start: number; answer: AnswerIndex; at: number } | null;
+  shot: { golden: boolean; start: number; answer: AnswerIndex; at: number } | null;
   collisions: number;
   resolved: boolean;
 };
 
-export type Result = { outcome: "correct" | "wrong" | "missed"; question: Question; hits: number };
+export type Result = { golden?: boolean; outcome: "correct" | "wrong" | "missed"; question: Question; hits: number };
 export type Move = "left" | "right" | "jump" | "crouch";
 
 export function createPlay(question: Question, index: number, seed: number, mode: Mode, lane = 0): Play {
@@ -95,7 +115,8 @@ export function jump(play: Play) {
 
 export function finish(play: Play, outcome: Result["outcome"]): Result {
   play.resolved = true;
-  return { outcome, question: play.question, hits: play.collisions };
+  const result = { outcome, question: play.question, hits: play.collisions };
+  return outcome === "correct" && play.shot?.golden ? { ...result, golden: true } : result;
 }
 
 export function advance(play: Play, mode: Mode, delta: number, moves: ReadonlySet<Move>): Result | "collision" | null {

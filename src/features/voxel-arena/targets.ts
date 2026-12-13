@@ -211,16 +211,16 @@ export function createTargets(
           if (ring && age < 0.29) {
             ring.visible = true;
             const fade = 1 - age / 0.29;
-            const radius = 0.52 + 1.65 * (1 - fade * fade);
+            const radius = 0.52 + (impact.golden ? 2.45 : 1.65) * (1 - fade * fade);
             for (let i = 0; i < ring.count; i++) {
-              const angle = i * Math.PI * 2 / ring.count;
+              const angle = i * Math.PI * 2 / ring.count + (impact.golden ? age * 3 : 0);
               chip.position.set(destination.x + Math.cos(angle) * radius,
                 destination.y + Math.sin(angle) * radius, destination.z + 0.64);
               chip.rotation.set(0, 0, angle);
-              chip.scale.set(0.13 * fade, 0.32 * radius, 0.08);
+              chip.scale.set(impact.golden && i % 2 ? 0.84 * fade : 0.13 * fade, 0.32 * radius, 0.08);
               chip.updateMatrix();
               ring.setMatrixAt(i, chip.matrix);
-              ring.setColorAt(i, color.setHex(i % 2 ? 0xffefb5 : kind === "correct" ? 0x81ffc4 : 0xff9383));
+              ring.setColorAt(i, color.setHex(i % 2 ? 0xffefb5 : impact.golden ? 0xffba24 : kind === "correct" ? 0x81ffc4 : 0xff9383));
             }
             ring.instanceMatrix.needsUpdate = true;
             if (ring.instanceColor) ring.instanceColor.needsUpdate = true;
@@ -239,7 +239,7 @@ export function createTargets(
             chip.scale.setScalar((0.105 + (i % 4) * 0.038) * (1 - age / 0.45));
             chip.updateMatrix();
             sparks.setMatrixAt(i, chip.matrix);
-            sparks.setColorAt(i, color.setHex(i % 4 === 0 ? 0xffefb5 : kind === "correct" ? 0x81ffc4 : 0xff9383));
+            sparks.setColorAt(i, color.setHex(i % 4 === 0 ? 0xffefb5 : impact.golden ? 0xffba24 : kind === "correct" ? 0x81ffc4 : 0xff9383));
           }
           sparks.instanceMatrix.needsUpdate = true;
           if (sparks.instanceColor) sparks.instanceColor.needsUpdate = true;

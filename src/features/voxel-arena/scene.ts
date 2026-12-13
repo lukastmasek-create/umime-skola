@@ -23,7 +23,7 @@ export type Frame = {
   still: boolean;
   paused: boolean;
   focus: { target: Flight; tension: number } | null;
-  shot: { target: Flight; progress: number } | null;
+  shot: { golden: boolean; target: Flight; progress: number } | null;
   flights: readonly Flight[];
   impact: Impact | null;
 };
@@ -247,7 +247,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
     }
 
     const flight = frame.flights[0];
-    if (!frame.still || mode === "dodge") landscape(form).animate(frame.still ? 0 : frame.time, flight?.kind === "dodge" ? flight : undefined);
+    if (!frame.still || mode === "dodge") landscape(form).animate(frame.still ? 0 : archer ? formTime : frame.time, flight?.kind === "dodge" ? flight : undefined);
     if (contextLost) return null;
     if (mode === "dodge") {
       // Follow a fraction of the sidestep without rotating the horizon.

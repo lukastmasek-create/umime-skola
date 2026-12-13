@@ -1,3 +1,4 @@
+import { makeLandmark } from "./landmarks";
 import { LANE_WIDTH } from "./game";
 import type { Flight } from "./flight";
 import { buildRange } from "./range";
@@ -139,6 +140,8 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
     block(x - w * 0.14, y + 0.45, z, w * 0.49, 0.5, w * 0.36, 0xfff9ed);
   }
 
+  const landmark = dodge ? null : makeLandmark(form, block, geometry, material);
+  if (landmark) parent.add(landmark.mesh);
   const lamps = dodge ? [] : buildRange(form, block);
   const lanterns = lamps.length ? new THREE.InstancedMesh(modelPart("lantern"),
     new THREE.MeshBasicMaterial({ color: 0xffe499 }), lamps.length) : null;
@@ -187,6 +190,7 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
     parent,
     mist: new THREE.Color(palette.mist),
     animate(time: number, flight?: Extract<Flight, { kind: "dodge" }>) {
+      landmark?.move(time);
       const travel = time * (form === "car" ? 13 : 7);
       if (guide && posts) {
         guide.visible = !!flight;
@@ -221,6 +225,7 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
       trail.instanceMatrix.needsUpdate = true;
     },
     dispose() {
+      landmark?.mesh.dispose();
       lanterns?.geometry.dispose();
       lanterns?.material.dispose();
       lanterns?.dispose();

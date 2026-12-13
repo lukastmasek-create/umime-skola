@@ -76,6 +76,8 @@ export function createArcher(world: THREE.Scene, position: (flight: Flight, out:
   function update(frame: Frame, player: THREE.Vector3) {
     for (const mesh of batches) mesh.count = 0;
     const { focus, shot, impact, still } = frame;
+    const accent = shot?.golden ? gold : mint;
+    gem.material.color.setHex(accent);
     const progress = shot?.progress ?? -1;
     const released = progress >= 0 || !!impact;
     const recovery = impact ? smooth(impact.age / 0.4) : 0;
@@ -163,7 +165,7 @@ export function createArcher(world: THREE.Scene, position: (flight: Flight, out:
         const t = Math.max(0, progress - i * 0.018);
         path(t, tip);
         const size = 0.075 * (1 - i / 13);
-        link(previous, tip, size, size, i < 5 ? ivory : mint, wake);
+        link(previous, tip, size, size, i < 5 ? ivory : accent, wake);
         previous.copy(tip);
         if (!t) break;
       }
@@ -180,7 +182,7 @@ export function createArcher(world: THREE.Scene, position: (flight: Flight, out:
       for (let i = 0; i < 12; i++) {
         const r = 0.14 + t * 0.71;
         const w = 0.085 * (1 - t);
-        block(Math.cos(i * 0.524) * r, Math.sin(i * 0.524) * r, -0.9 - t, w, w, w * 3, i % 2 ? gold : mint, light);
+        block(Math.cos(i * 0.524) * r, Math.sin(i * 0.524) * r, -0.9 - t, w, w, w * 3, i % 2 ? ivory : accent, light);
       }
     }
     for (const mesh of batches) {

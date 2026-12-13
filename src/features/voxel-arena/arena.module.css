@@ -804,3 +804,45 @@ button.target:is(:hover, :focus-visible) {
   border-radius: 35%;
   box-shadow: 0 0 18px #ffcf5366;
 }
+
+.goldMeter {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  z-index: 3;
+  pointer-events: none;
+  background: #17142ef2;
+  color: var(--va-text);
+  border: 2px solid #625889;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.goldMeter i {
+  width: clamp(2.5rem, 9vw, 6rem);
+  height: 0.5rem;
+  background: #494266;
+}
+
+.goldMeter i::after {
+  content: "";
+  display: block;
+  background: currentColor;
+  height: 100%;
+  transform: scaleX(var(--charge, 0));
+  transform-origin: left;
+}
+
+.goldMeter[data-gold] {
+  border-color: var(--va-gold);
+  color: var(--va-gold);
+  box-shadow: 0 0 15px #ffd24d73;
+}
+
+.goldMeter strong { color: var(--va-text); }
+.dialog .reward { color: var(--va-gold); font-weight: 800; }
