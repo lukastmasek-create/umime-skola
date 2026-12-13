@@ -1,7 +1,7 @@
 "use client";
 import { parseAuthRole, readNext, type AuthEntryQuery, type AuthRole } from "@/lib/auth-next";
 
-import { useState, use } from "react";
+import { useRef, useState, use } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -61,6 +61,7 @@ export default function PrihlaseniPage({
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const submitLocked = useRef(false);
   const [emailTouched, setEmailTouched] = useState(false);
   const [done, setDone] = useState(false);
   const [pickedRole, setPickedRole] = useState<AuthRole | null>(null);
@@ -73,6 +74,9 @@ export default function PrihlaseniPage({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    // Keep the submit button focusable without allowing a second request.
+    if (submitLocked.current) return;
+    submitLocked.current = true;
     setError(null);
     setLoading(true);
 
@@ -85,10 +89,12 @@ export default function PrihlaseniPage({
     setLoading(false);
 
     if (result?.error) {
+      submitLocked.current = false;
       setError(dict.auth.login.error);
       return;
     }
     if (!result?.ok) {
+      submitLocked.current = false;
       setError(unconfirmedMessage);
       return;
     }
@@ -139,8 +145,11 @@ export default function PrihlaseniPage({
         </div>
         <button
           type="submit"
-          disabled={loading || done}
-          className="home-hero-action home-hero-action--gold"
+          aria-disabled={loading || done}
+          onClick={(event) => {
+            if (submitLocked.current) event.preventDefault();
+          }}
+          className="home-hero-action home-hero-action--gold aria-disabled:cursor-default aria-disabled:opacity-70"
           data-done={done || undefined}
         >
           <span>{done ? `✓ ${f.done}` : loading ? dict.auth.login.submitting : dict.auth.login.submit}</span>
