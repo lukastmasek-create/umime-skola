@@ -60,6 +60,14 @@ html[data-motion="off"] .site-search .lobby-panel > h1 { animation: none; }
   .site-search .site-search-field:focus-within {
     outline: 2px solid Highlight;
   }
+  /* Keep the linked cards distinct when their decorative fills disappear. */
+  .site-search :is(.site-search-card, .site-search-shortcut) {
+    outline: 1px solid CanvasText;
+    outline-offset: -7px;
+  }
+  .site-search .site-search-grid > li:has(:is(.site-search-card, .site-search-shortcut):focus-visible) {
+    outline-color: Highlight;
+  }
   .site-search-submit:has(:focus-visible) {
     outline-color: Highlight;
   }
