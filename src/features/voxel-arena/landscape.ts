@@ -1,5 +1,6 @@
 import { LANE_WIDTH } from "./game";
 import type { Flight } from "./flight";
+import { buildRange } from "./range";
 import { modelPart } from "./model-parts";
 import * as THREE from "three";
 import { makeRng, type FormId } from "@/features/zavod-promen/track";
@@ -43,7 +44,7 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
       }
 
       if (row % 3 !== 0) continue;
-      const treeX = sign * (7.5 + rng() * 7.3);
+      const treeX = sign * (7.5 + rng() * 7.3 + (!dodge && z > -19 ? 9 : 0));
       const treeZ = z - rng() * 2;
       if (form === "car") {
         const tall = 2.1 + rng() * 2.75;
@@ -138,6 +139,15 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
     block(x - w * 0.14, y + 0.45, z, w * 0.49, 0.5, w * 0.36, 0xfff9ed);
   }
 
+  const lamps = dodge ? [] : buildRange(form, block);
+  const lanterns = lamps.length ? new THREE.InstancedMesh(modelPart("lantern"),
+    new THREE.MeshBasicMaterial({ color: 0xffe499 }), lamps.length) : null;
+  if (lanterns) {
+    const matrix = new THREE.Matrix4();
+    lamps.forEach(([x, y, z], i) => lanterns.setMatrixAt(i, matrix.makeTranslation(x, y, z)));
+    parent.add(lanterns);
+  }
+
   const mesh = new THREE.InstancedMesh(geometry, material, blocks.length);
   const transform = new THREE.Object3D();
   const color = new THREE.Color();
@@ -211,6 +221,9 @@ export function makeLandscape(form: FormId, geometry: THREE.BoxGeometry, materia
       trail.instanceMatrix.needsUpdate = true;
     },
     dispose() {
+      lanterns?.geometry.dispose();
+      lanterns?.material.dispose();
+      lanterns?.dispose();
       guide?.material.dispose();
       posts?.geometry.dispose();
       posts?.dispose();

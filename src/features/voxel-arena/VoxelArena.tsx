@@ -13,7 +13,7 @@ import { DODGE_FACTS } from "./questions";
 import { FORM_TEXT } from "@/features/zavod-promen/text";
 import { FORM_IDS } from "@/features/zavod-promen/track";
 import {
-  advance, ANSWER_INDEXES, ARCHERY_LIMIT, ARENAS, ARROW_FLIGHT, createPlay,
+  advance, ANSWER_INDEXES, ARCHERY_LIMIT, ARENAS, ARROW_FLIGHT, DRAW_TIME, createPlay,
   QUESTIONS_PER_FORM, jump, jumpHeight, LANE_NAMES, LETTERS, MODES, QUESTION_TIME, stepLane, targetProgress,
   type AnswerIndex, type Mode, type Move, type Play, type Result, type Target as DodgeTarget,
 } from "./game";
@@ -42,7 +42,11 @@ const REACTION_TIME = 0.4;
 const PREVIEW_DODGE: DodgeTarget = { answer: 1, height: "middle", lane: 0 };
 
 function shoot(play: Play | null, paused: boolean, answer: AnswerIndex) {
-  if (play && !paused && !play.resolved && !play.shot) play.shot = { answer, at: play.elapsed };
+  if (!play || paused || play.resolved || play.shot) return;
+  const start = play.draw?.answer === answer ? play.draw.start : play.elapsed;
+  play.draw = undefined;
+  // A tap completes the same animation as a hold. Commit the answer immediately.
+  play.shot = { answer, start, at: Math.max(play.elapsed, start + DRAW_TIME) };
 }
 
 function randomSeed() {
@@ -63,6 +67,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const world = useRef<HTMLDivElement>(null);
   const scene = useRef<ArenaScene | null>(null);
   const play = useRef<Play | null>(null);
+  const aim = useRef<AnswerIndex | null>(null);
   const held = useRef(new Map<string, Move>());
   const stop = useRef(false);
   const questionTitle = useRef<HTMLHeadingElement>(null);
@@ -89,6 +94,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const score = Math.max(0, correct * SCORE_CORRECT - hits * HIT_PENALTY);
 
   const prepare = (question: Question, index: number, seed: number) => {
+    aim.current = null;
     play.current = createPlay(question, index, seed, mode, index ? play.current?.destination : 0);
     stop.current = false;
     held.current.clear();
@@ -139,7 +145,12 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
 
   useEffect(() => {
     const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const clearAim = () => {
+      aim.current = null;
+      if (play.current) play.current.draw = undefined;
+    };
     const togglePause = (value: boolean) => {
+      clearAim();
       stop.current = value;
       held.current.clear();
       setPaused(value);
@@ -180,6 +191,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
       held.current.delete(event.key.toLowerCase());
     };
     const onBlur = () => {
+      clearAim();
       held.current.clear();
     };
     const onVisibility = () => {
@@ -260,6 +272,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
       const form = current?.form ?? "walk";
       const flights: Flight[] = [];
       let shot: Frame["shot"] = null;
+      let focus: Frame["focus"] = null;
       let incomingTarget: DodgeTarget | undefined;
       let progress = 0;
 
@@ -269,11 +282,19 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           for (const option of ANSWER_INDEXES) flights.push(archeryFlight(option, time, form, still));
         }
         if (current && !current.resolved) {
+          const selection = current.shot ?? current.draw;
+          const option = selection?.answer ?? aim.current;
+          if (option !== null) {
+            focus = {
+              target: flights[option],
+              tension: selection ? Math.min(1, (current.elapsed - selection.start) / DRAW_TIME) : 0,
+            };
+          }
           if (current.shot) {
             const impactTime = current.shot.at + ARROW_FLIGHT;
             shot = {
               target: archeryFlight(current.shot.answer, impactTime, form, still),
-              progress: Math.max(0, Math.min(1, (current.elapsed - current.shot.at) / ARROW_FLIGHT)),
+              progress: Math.min(1, (current.elapsed - current.shot.at) / ARROW_FLIGHT),
             };
           }
           const remaining = Math.max(0, ARCHERY_LIMIT - current.elapsed);
@@ -329,7 +350,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           time: sceneryTime,
           delta: lastDraw ? Math.min((now - lastDraw) / 1000, 0.05) : 0,
           form,
-          lane: current?.lane ?? 0, lift, duck: current?.duck ?? 0, still, paused: frozen, shot, flights, impact,
+          lane: current?.lane ?? 0, lift, duck: current?.duck ?? 0, still, paused: frozen, focus, shot, flights, impact,
         });
         lastDraw = now;
       } else if (!scene.current) {
@@ -557,7 +578,27 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                     return <button type="button" className={styles.target} data-option={option} key={option} ref={ref}
                       aria-label={`${LETTERS[option]}: ${round.options[option]}`}
                       aria-keyshortcuts={String(option + 1)}
-                      onClick={() => shoot(play.current, stop.current, option)}>
+                      onPointerEnter={() => { aim.current = option; }}
+                      onPointerLeave={() => { if (aim.current === option) aim.current = null; }}
+                      onFocus={() => { aim.current = option; }}
+                      onBlur={() => { if (aim.current === option) aim.current = null; }}
+                      onPointerDown={(event) => {
+                        const current = play.current;
+                        if (!event.isPrimary || event.button !== 0 || !current || current.resolved ||
+                            current.shot || current.draw || stop.current) return;
+                        event.currentTarget.setPointerCapture(event.pointerId);
+                        current.draw = { answer: option, start: current.elapsed, pointer: event.pointerId };
+                      }}
+                      onPointerUp={(event) => {
+                        if (play.current?.draw?.pointer === event.pointerId) shoot(play.current, stop.current, option);
+                      }}
+                      onLostPointerCapture={(event) => {
+                        const current = play.current;
+                        if (current?.draw?.pointer === event.pointerId) current.draw = undefined;
+                      }}
+                      onClick={(event) => {
+                        if (event.detail === 0) shoot(play.current, stop.current, option);
+                      }}>
                       <span className={styles.targetFace} aria-hidden="true" />
                       {answer}
                     </button>;
@@ -619,7 +660,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           </div>
 
           {isArchery ? (
-            <div className={styles.footer}><Crosshair aria-hidden="true" /> Klikni na terč nebo vystřel klávesami 1–3.</div>
+            <div className={styles.footer}><Crosshair aria-hidden="true" /> Podrž terč a pusť pro výstřel nebo použij 1–3.</div>
           ) : (
             <div className={styles.pad} aria-label="Pohyb postavy" role="group">
               {CONTROLS.map(({ move, name, icon: Icon }) => (

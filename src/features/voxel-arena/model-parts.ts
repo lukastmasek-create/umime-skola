@@ -1,5 +1,8 @@
 import * as THREE from "three";
-import meshes from "./sculta-meshes.json";
+import range from "./archery-meshes.json";
+import dodge from "./sculta-meshes.json";
+
+const meshes = { ...dodge, ...range };
 
 export function modelPart(name: keyof typeof meshes) {
   const { positions, indices } = meshes[name];

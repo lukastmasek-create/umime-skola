@@ -61,6 +61,18 @@ export function createTargets(
       part(paint, 0, 0, 0.54, 0.83, 0.83, 0.07);
       part(navy, 0, 0, 0.59, 0.47, 0.47, 0.05);
       part(glow, 0, 0, 0.63, 0.22, 0.22, 0.05);
+      // Enamel corner studs and stepped feather vanes use existing finish batches.
+      for (const side of [-1, 1]) {
+        for (const sign of [-1, 1]) {
+          part(cream, side * 0.82, sign * 0.76, 0.46, 0.13, 0.13, 0.08);
+          part(glow, side * 0.73, sign * 0.63, 0.49, 0.09, 0.09, 0.08);
+        }
+        for (let i = 0; i < 3; i++) {
+          const x = side * (1.23 + i * 0.15);
+          part(navy, x, 0.3 + i * 0.16, -0.12, 0.21, 0.62 - i * 0.12, 0.26);
+          part(i === 1 ? cream : paint, x, 0.34 + i * 0.16, 0.04, 0.16, 0.47 - i * 0.12, 0.09);
+        }
+      }
     } else {
       // A stepped lens and swept stabilizers leave the answer label clear above the hull.
       part(gear, 0, 0, 0.50, 0.98, 0.68, 0.12);
@@ -119,6 +131,14 @@ export function createTargets(
   sparks.frustumCulled = false;
   sparks.count = 0;
   world.add(sparks);
+  const ring = mode === "archery" ? new THREE.InstancedMesh(box, exhaust, 16) : null;
+  if (ring) {
+    ring.visible = false;
+    ring.frustumCulled = false;
+    ring.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    world.add(ring);
+    batches.push(ring);
+  }
   const chip = new THREE.Object3D();
   const color = new THREE.Color();
   const destination = new THREE.Vector3();
@@ -181,12 +201,30 @@ export function createTargets(
       for (const { group } of rigs) group.visible = false;
 
       sparks.count = 0;
+      if (ring) ring.visible = false;
       if (impact && !still) {
         const { age, kind, flight } = impact;
         if (kind === "pass") {
           drawRig(flight, time, false, viewport);
         } else if (age < 0.45) {
           position(flight, destination);
+          if (ring && age < 0.29) {
+            ring.visible = true;
+            const fade = 1 - age / 0.29;
+            const radius = 0.52 + 1.65 * (1 - fade * fade);
+            for (let i = 0; i < ring.count; i++) {
+              const angle = i * Math.PI * 2 / ring.count;
+              chip.position.set(destination.x + Math.cos(angle) * radius,
+                destination.y + Math.sin(angle) * radius, destination.z + 0.64);
+              chip.rotation.set(0, 0, angle);
+              chip.scale.set(0.13 * fade, 0.32 * radius, 0.08);
+              chip.updateMatrix();
+              ring.setMatrixAt(i, chip.matrix);
+              ring.setColorAt(i, color.setHex(i % 2 ? 0xffefb5 : kind === "correct" ? 0x81ffc4 : 0xff9383));
+            }
+            ring.instanceMatrix.needsUpdate = true;
+            if (ring.instanceColor) ring.instanceColor.needsUpdate = true;
+          }
           sparks.count = 26;
           for (let i = 0; i < sparks.count; i += 1) {
             const angle = i * 2.39996;

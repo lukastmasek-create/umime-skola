@@ -6,6 +6,7 @@ import { createVoxelForm, morphStyleForForm, type VoxelFormObject } from "@/comp
 import { disposeVoxelMorphPool, startVoxelMorph, type VoxelMorph, type VoxelPose } from "@/components/voxel-morph";
 import { createRaceWalker, loadRaceAvatar } from "@/features/zavod-promen/race-avatar";
 import { FORM_IDS, type FormId } from "@/features/zavod-promen/track";
+import { createArcher } from "./archer";
 import { makeLandscape } from "./landscape";
 import { modelPart } from "./model-parts";
 import { LANE_WIDTH, LANES_PER_SECOND, type Mode } from "./game";
@@ -21,6 +22,7 @@ export type Frame = {
   duck: number;
   still: boolean;
   paused: boolean;
+  focus: { target: Flight; tension: number } | null;
   shot: { target: Flight; progress: number } | null;
   flights: readonly Flight[];
   impact: Impact | null;
@@ -28,7 +30,7 @@ export type Frame = {
 
 const VEHICLES = { car: "car", boat: "ship", plane: "plane" } as const;
 const HEIGHT = 2.1;
-const FORWARD = new THREE.Vector3(0, 0, 1);
+
 
 export async function createScene(host: HTMLDivElement, avatarId: string, mode: Mode, signal: AbortSignal) {
   const model = await loadRaceAvatar(avatarId, signal);
@@ -113,44 +115,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
   contact.position.y = -0.032;
   world.add(contact);
 
-  const bow = new THREE.Group();
-  const arrow = new THREE.Group();
-  const maple = new THREE.MeshStandardMaterial({ color: 0xb36a31, roughness: 0.67 });
-  const brass = new THREE.MeshStandardMaterial({ color: 0xffc35d, roughness: 0.52, metalness: 0.17 });
-  const light = new THREE.MeshBasicMaterial({ color: 0xffeaa8 });
-  const notch = new THREE.MeshStandardMaterial({ color: 0x6a3440 });
-
-  const part = (parent: THREE.Object3D, material: THREE.Material, x: number, y: number, z: number, w: number, h: number, d: number) => {
-    const mesh = new THREE.Mesh(box, material);
-    mesh.position.set(x, y, z);
-    mesh.scale.set(w, h, d);
-    parent.add(mesh);
-    return mesh;
-  };
-
-  if (mode === "archery") {
-    for (const sign of [-1, 1]) {
-      for (let segment = 0; segment < 6; segment += 1) {
-        const x = -0.032 * segment ** 1.63;
-        const y = sign * (segment + 0.42) * 0.16;
-        const limb = part(bow, segment === 5 ? brass : maple, x, y, 0, 0.2, 0.205, 0.15);
-        limb.rotation.z = sign * (0.14 + segment * 0.12);
-      }
-    }
-    part(bow, notch, 0, 0, 0, 0.22, 0.42, 0.22);
-    part(bow, brass, 0, 0.22, 0, 0.24, 0.095, 0.24);
-    part(bow, brass, 0, -0.22, 0, 0.24, 0.095, 0.24);
-    part(bow, light, -0.44, 0, -0.015, 0.023, 1.72, 0.023);
-    bow.rotation.z = -0.19;
-    player.add(bow);
-
-    part(arrow, light, 0, 0, -0.51, 0.045, 0.045, 1.02);
-    part(arrow, brass, 0, 0, 0, 0.105, 0.105, 0.17);
-    part(arrow, notch, 0, 0, -1.02, 0.19, 0.035, 0.2);
-    part(arrow, light, 0, 0, -1.63, 0.021, 0.021, 0.93);
-    arrow.visible = false;
-    world.add(arrow);
-  }
+  const archer = mode === "archery" ? createArcher(world, targets.position) : null;
 
   let form: FormId = "walk";
   const start = landscape(form);
@@ -160,17 +125,19 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
   let contextLost = false;
 
   const viewport = { width: 1, height: 1 };
+  let baseFov = 54;
   const resize = () => {
     const width = Math.max(1, host.clientWidth);
     const height = Math.max(1, host.clientHeight);
     viewport.width = width;
     viewport.height = height;
     camera.aspect = width / height;
-    camera.fov = camera.aspect < 0.85 ? 65 : 54;
+    baseFov = camera.aspect < 0.85 ? 65 : 54;
+    camera.fov = baseFov;
     const depth = camera.aspect < 0.85 ? 10.1 : 8.3;
     const laneDepth = 5.2 / (camera.aspect * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-    camera.position.set(mode === "archery" ? -0.7 : 0, 4.7, mode === "dodge" ? Math.max(depth, laneDepth) : depth);
-    camera.lookAt(0, 2.3, -9);
+    camera.position.set(mode === "archery" ? -1.45 : 0, mode === "archery" ? 3.95 : 4.7, mode === "dodge" ? Math.max(depth, laneDepth) : depth);
+    camera.lookAt(0, mode === "archery" ? 2.65 : 2.3, -9);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     renderer.setSize(width, height, false);
@@ -196,9 +163,6 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
   canvas.addEventListener("webglcontextlost", lost);
   canvas.addEventListener("webglcontextrestored", restored);
 
-  const origin = new THREE.Vector3();
-  const target = new THREE.Vector3();
-  const direction = new THREE.Vector3();
   const draw = (frame: Frame) => {
     if (frame.form !== form) {
       morph?.finish();
@@ -233,7 +197,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
     }
     if (!morph && !frame.still && delta > 0) {
       shape.animate(formTime, delta);
-      if (mode === "archery") walker.setStride?.(form === "walk" ? Math.sin(formTime * 6) * 0.42 : 0);
+      if (archer) walker.setStride?.(form === "walk" ? 0.24 + (frame.focus?.tension ?? 0) * 0.55 : 0);
     }
 
     player.position.set(frame.lane * LANE_WIDTH + (mode === "archery" ? 0.35 : 0), frame.lift + (form === "plane" ? 0.5 : 0), 0);
@@ -268,20 +232,22 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
     }
     contact.position.x = player.position.x;
     contact.visible = form !== "plane";
-    bow.position.set(form === "walk" ? 1.29 : 1.65, form === "walk" ? 1.22 : 1.82, 0.68);
-    bow.rotation.y = frame.shot ? -0.23 * Math.sin(frame.shot.progress * Math.PI) : 0.2;
+    if (archer) {
+      const tension = frame.shot && frame.shot.progress >= 0 ? 0 : frame.focus?.tension ?? 0;
+      // Target paths live in screen space. Unproject after adjusting the lens.
+      const desired = baseFov - 3.5 * tension;
+      const fov = frame.still ? baseFov : THREE.MathUtils.damp(camera.fov, desired, 11, delta);
+      if (Math.abs(camera.fov - fov) > 0.001) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
+      archer.update(frame, player.position);
+      pivot.rotation.y = Math.PI + 0.28 + tension * 0.24;
+      player.rotation.z = frame.still ? 0 : tension * 0.045;
+    }
 
     const flight = frame.flights[0];
     if (!frame.still || mode === "dodge") landscape(form).animate(frame.still ? 0 : frame.time, flight?.kind === "dodge" ? flight : undefined);
-    arrow.visible = !!frame.shot;
-    if (frame.shot) {
-      bow.getWorldPosition(origin);
-      targets.position(frame.shot.target, target);
-      target.z += 0.54;
-      arrow.position.lerpVectors(origin, target, frame.shot.progress);
-      arrow.quaternion.setFromUnitVectors(FORWARD, direction.subVectors(target, origin).normalize());
-    }
-
     if (contextLost) return null;
     if (mode === "dodge") {
       // Follow a fraction of the sidestep without rotating the horizon.
@@ -308,10 +274,7 @@ export async function createScene(host: HTMLDivElement, avatarId: string, mode: 
       targets.dispose();
       box.dispose();
       matte.dispose();
-      maple.dispose();
-      brass.dispose();
-      light.dispose();
-      notch.dispose();
+      archer?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();

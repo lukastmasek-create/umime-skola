@@ -16,7 +16,7 @@ const TEMPO: Record<FormId, number> = { walk: 1, car: 1.24, boat: 1.12, plane: 1
 const FALLBACK_HEIGHT = { low: 76, middle: 68, high: 55 };
 
 export function archeryFlight(answer: AnswerIndex, time: number, form: FormId, still: boolean): Flight {
-  const phase = time * TEMPO[form];
+  const phase = time * TEMPO[form] * 0.68;
   const sweep = Math.sin(phase * 1.27) * 3.4;
   const drift = Math.sin(phase * (1.7 + answer * 0.22) + answer * 2.3);
   const rise = [
@@ -26,11 +26,11 @@ export function archeryFlight(answer: AnswerIndex, time: number, form: FormId, s
   ][answer];
   return {
     kind: "archery", answer,
-    x: [17.5, 50, 82.5][answer] + (still ? 0 : sweep + drift * 3.25),
-    y: [39, 28, 41][answer] + (still ? 0 : rise),
-    z: -13 + (still ? 0 : Math.cos(phase * 1.9 + answer * 2) * 3.4),
-    yaw: still ? 0 : drift * 0.40,
-    bank: still ? 0 : Math.cos(phase * 2.3 + answer * 1.6) * 0.27,
+    x: [17.5, 50, 82.5][answer] + (still ? 0 : (sweep + drift * 3.25) * 0.48),
+    y: [39, 28, 41][answer] + (still ? 0 : rise * 0.45),
+    z: -13 + (still ? 0 : Math.cos(phase * 1.9 + answer * 2) * 1.5),
+    yaw: still ? 0 : drift * 0.18,
+    bank: still ? 0 : Math.cos(phase * 2.3 + answer * 1.6) * 0.11,
   };
 }
 
