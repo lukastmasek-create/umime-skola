@@ -114,6 +114,11 @@ body:has(> main.world > .home-landscape) {
   :root:not([data-motion="off"]) .home-hero-action-depth + .home-hero-action-depth {
     animation-delay: 280ms;
   }
+  /* An already focused signup link must not wait for the guest note to appear. */
+  .home-landscape .home-hero-note:has(.home-hero-register:focus-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   /* Keep the two actions aligned while keyboard focus is inside the group. */
   .home-landscape .home-hero-actions:has(.home-hero-action:focus-visible) > .home-hero-action-depth {
     opacity: 1 !important;
