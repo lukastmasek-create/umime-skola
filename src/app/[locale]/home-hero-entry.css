@@ -88,6 +88,15 @@
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .home-px .home-hero-register:active { translate: 0 2px; transition-duration: 60ms; }
 }
+/* Keep the inline signup link easy to tap without changing the desktop hero. */
+@media (any-pointer: coarse) {
+  .home-px .home-hero-register {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
 @media (max-width: 639px) {
   .home-px .home-hero-layout { padding: 40px 20px; }
   .home-px .home-hero-copy { gap: 22px; }
