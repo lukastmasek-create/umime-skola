@@ -123,6 +123,14 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
     returnFocus.current?.focus?.();
   }, [open]);
 
+  const collapseGroup = useCallback(() => {
+    const panel = panelRef.current;
+    if (panel?.querySelector("[data-sub]")?.contains(document.activeElement)) {
+      panel.querySelector<HTMLButtonElement>("[data-tiles] button[aria-expanded='true']")?.focus();
+    }
+    setExpanded(null);
+  }, []);
+
   // Vybere sekci (záložku) a nabídku zavře.
   const pick = useCallback((el: HTMLElement) => {
     el.focus({ preventScroll: true });
@@ -148,7 +156,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
       if (e.key === "Escape") {
         // Esc zavře nejdřív podmenu sekcí, pak rozbalenou skupinu, až potom celou nabídku.
         if (open && sections) setSections(null);
-        else if (open && expanded) setExpanded(null);
+        else if (open && expanded) collapseGroup();
         else close();
         return;
       }
@@ -168,7 +176,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
         const onPage = target.path === "" ? pathname === `/${locale}` : pathname === base || !!pathname?.startsWith(`${base}/`);
         if (onPage) {
           // Už jsme na této stránce: stisk otevře (nebo zavře) její sekce, bez přechodu.
-          setExpanded(null);
+          collapseGroup();
           setSections(sections ? null : readSections());
           return;
         }
@@ -210,13 +218,15 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
       window.removeEventListener("keydown", onKey);
       unsubscribe();
     };
-  }, [locale, router, open, expanded, sections, groups, pathname, show, close, pick]);
+  }, [locale, router, open, expanded, sections, groups, pathname, show, close, collapseGroup, pick]);
 
-  // Fokus se přesune do nabídky (na dlaždice, nebo na podsekce po rozbalení skupiny).
+  // Focus the first tile on open, not every time a group closes.
   useEffect(() => {
-    if (!open) return;
-    const target = expanded ? "[data-sub] a" : "[data-tiles] button";
-    panelRef.current?.querySelector<HTMLElement>(target)?.focus();
+    if (open) panelRef.current?.querySelector<HTMLElement>("[data-tiles] button")?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (open && expanded) panelRef.current?.querySelector<HTMLElement>("[data-sub] a")?.focus();
   }, [open, expanded]);
 
   useEffect(() => {
@@ -297,7 +307,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
                   key={group.key}
                   type="button"
                   aria-expanded={isOpen}
-                  onClick={() => setExpanded(isOpen ? null : group.key)}
+                  onClick={isOpen ? collapseGroup : () => setExpanded(group.key)}
                   className={`shortcut-tile relative flex min-w-0 flex-col items-center gap-2 rounded-xl border-2 px-2 py-3 text-center ${
                     isOpen || active
                       ? "border-[var(--edge)] accent-fill"
