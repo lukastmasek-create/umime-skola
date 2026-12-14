@@ -35,7 +35,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
     <>
       <PageBackdrop variant="blueprint" />
       {/* Hlavní blok stránky */}
-      <section className="zone zone-tech">
+      <section className="zone zone-tech text-[#f6f1e4] [--muted:#e0e0ef] [--success-text:#92f0bf]">
         <div className="mx-auto max-w-4xl px-4 pb-20 pt-14 text-center sm:px-6 sm:pt-20">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{t.nav}</p>
           <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl" style={heading}>
@@ -51,6 +51,10 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
             </TeacherCta>
             <p className="text-sm text-[var(--muted)]">{t.ctaHint}</p>
           </div>
+          <nav aria-label={t.nav} className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <a href="#ceny" className="audience-help-link">{intro.costsTitle}</a>
+            <a href="#faq" className="audience-help-link">{t.faqTitle}</a>
+          </nav>
         </div>
       </section>
 
@@ -115,7 +119,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         </section>
 
         <section className="mb-12">
-          <h2 className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.costsTitle}</h2>
+          <h2 id="ceny" tabIndex={-1} className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.costsTitle}</h2>
           <p className="mb-2 text-[var(--muted)]">{intro.free}</p>
           <p className="text-[var(--muted)]">{intro.paid}</p>
         </section>
@@ -138,7 +142,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         </section>
 
         <section className="mb-12">
-          <h2 className="mb-5 text-xl font-bold sm:text-2xl" style={heading}>
+          <h2 id="faq" tabIndex={-1} className="mb-5 text-xl font-bold sm:text-2xl" style={heading}>
             {t.faqTitle}
           </h2>
           <div className="grid gap-3">
