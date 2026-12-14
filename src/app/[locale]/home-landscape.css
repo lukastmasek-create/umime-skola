@@ -166,6 +166,11 @@ body:has(> main.world > .home-landscape) {
 }
 .home-hero-escape > svg { color: #9cddff; }
 :is(.home-hero-escape, .home-guide-trigger) > svg { flex-shrink: 0; }
+/* A modal guide scrolls its own choices, not the home page behind it. */
+html:has(.home-landscape .home-guide-dialog:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
 .home-guide-dialog {
   width: min(calc(100% - 2rem), 32rem);
   max-block-size: calc(100dvh - 2rem);
