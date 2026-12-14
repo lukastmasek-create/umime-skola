@@ -7,6 +7,7 @@ import "./profile-motion.css";
 import "./sanctuary.css";
 import "./profile-depth.css";
 import "./tasks.css";
+import "./profile-corners.css";
 
 export default async function ProfilePage({
   params,

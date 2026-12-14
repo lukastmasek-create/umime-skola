@@ -77,6 +77,10 @@
   color: var(--sx-text);
   cursor: pointer;
 }
+.wd-picker-shell { display: contents; }
+@media (width < 768px) and (forced-colors: none) {
+  .wd-picker-shell { display: block; flex: none; }
+}
 .wd-picker {
   display: block;
   flex: none;
@@ -98,7 +102,7 @@
   .wd-head-actions .wd-reset { max-width: 54%; }
   @media (min-height: 38rem) {
     .wd-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
-    .wd-picker { display: none; }
+    .wd-picker, .wd-picker-shell { display: none; }
   }
 }
 @media (max-height: 26rem) {
@@ -284,4 +288,68 @@ html[data-motion="off"] .wd-spin { animation: none; }
 @media (forced-colors: active) {
   .wd-tile[data-current], .wd-chip[data-on], .wd-tab[aria-selected="true"] { border: 3px solid Highlight; }
   .wd-fav[aria-pressed="true"] { color: Highlight; }
+}
+
+/* Only the two painted layers are clipped. The select, buttons and links
+   keep their full hit areas, keyboard outlines and original border space. */
+@media (width < 768px) and (forced-colors: none) {
+  .profile-page.sx :is(.wd, .wd-collection) :is(.wd-tab, .wd-chip, .wd-fav, .wd-picker-shell, .wd-tile, .wd-now-row, .wd-intro, .wd-kindbox .sx-title, .wd-filterbar, .wd-empty, .wd-stat),
+  .profile-page.sx .wd .wd-picker {
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .sx :is(.wd-tab, .wd-chip, .wd-fav, .wd-picker-shell, .wd-tile, .wd-now-row, .wd-intro, .wd-kindbox .sx-title, .wd-filterbar, .wd-empty, .wd-stat)::before,
+  .sx :is(.wd-tab, .wd-chip, .wd-fav, .wd-picker-shell, .wd-tile, .wd-now-row, .wd-intro, .wd-kindbox .sx-title, .wd-filterbar, .wd-empty, .wd-stat)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    clip-path: var(--wd-step-cut, var(--sx-mobile-control-cut));
+    z-index: -1;
+  }
+  .sx :is(.wd-tab, .wd-chip, .wd-fav, .wd-picker-shell, .wd-tile, .wd-now-row, .wd-intro, .wd-kindbox .sx-title, .wd-filterbar, .wd-empty, .wd-stat)::before {
+    inset: var(--wd-step-outer, -1px);
+    inset-inline-start: var(--wd-step-start, var(--wd-step-outer, -1px));
+    inset-block-end: calc(var(--wd-step-outer, -1px) - 2px);
+    background: var(--wd-step-edge, var(--sx-layer-edge));
+    box-shadow: inset 0 -2px #090f27;
+  }
+  .sx :is(.wd-tab, .wd-chip, .wd-fav, .wd-picker-shell, .wd-tile, .wd-now-row, .wd-intro, .wd-kindbox .sx-title, .wd-filterbar, .wd-empty, .wd-stat)::after {
+    inset: var(--wd-step-inner, 0);
+    background: var(--wd-step-face, var(--sx-layer-face));
+    box-shadow: inset 0 1px #e1dcff29, inset 0 -2px #080f2438;
+  }
+  .wd :is(.wd-picker-shell, .wd-tab, .wd-chip) {
+    --wd-step-edge: var(--sx-edge-a);
+    --wd-step-face: var(--sx-bg-1);
+  }
+  .wd .wd-picker-shell {
+    --wd-step-outer: 0px;
+    --wd-step-inner: 1px;
+    --wd-step-edge: var(--sx-gold);
+  }
+  .wd :is(.wd-tab[aria-selected="true"], .wd-chip[data-on]) {
+    --wd-step-edge: #ffeaab;
+    --wd-step-face: linear-gradient(var(--sx-gold-hi), var(--sx-gold));
+  }
+  .wd-tile { --wd-step-cut: var(--sx-mobile-cut); }
+  .wd .wd-tile {
+    --wd-step-edge: color-mix(in srgb, var(--tile-accent) 60%, var(--sx-bg-0));
+    --wd-step-face: linear-gradient(140deg, color-mix(in srgb, var(--tile-accent) 9%, var(--sx-bg-1)), var(--sx-panel-solid));
+  }
+  .sx .wd-tile[data-current] { --wd-step-edge: var(--tile-accent); }
+  .wd-tile .wd-fav {
+    --wd-step-cut: var(--sx-mobile-control-cut);
+    --wd-step-edge: color-mix(in srgb, var(--tile-accent) 45%, var(--sx-bg-0));
+    --wd-step-face: var(--sx-bg-0);
+  }
+  .wd-tile .wd-fav[aria-pressed="true"] { --wd-step-edge: var(--sx-gold); }
+  @media (hover: hover) and (pointer: fine) {
+    .sx .wd-tile:has(:is(button, a):hover) { --wd-step-edge: var(--tile-accent); }
+    .sx :is(.wd-tab, .wd-chip, .wd-fav):hover { --wd-step-edge: var(--sx-gold); }
+    .sx .wd-stat:hover { --wd-step-edge: var(--sx-edge-b); }
+  }
 }

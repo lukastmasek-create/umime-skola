@@ -74,7 +74,7 @@
 }
 .soc .sx-title {
   color: var(--sx-edge-b);
-  background: linear-gradient(110deg, color-mix(in srgb, var(--sx-edge-a) 30%, var(--sx-panel)), var(--sx-panel));
+  --sx-layer-face: linear-gradient(110deg, color-mix(in srgb, var(--sx-edge-a) 30%, var(--sx-panel)), var(--sx-panel));
 }
 .soc .soc-h3 {
   margin-bottom: .6rem;
@@ -89,7 +89,8 @@
 .soc .soc-fieldset .soc-toggle { padding-block: .35rem; }
 .soc .soc-fieldset .soc-toggle + .soc-toggle { border-top: 1px solid var(--sx-layer-edge); }
 .soc .soc-row > .soc-fine { flex: 1 1 11rem; min-inline-size: 0; }
-.soc .soc-row > :is(.soc-input, .sx-btn), .soc .soc-actions .sx-btn { max-inline-size: 100%; }
+.soc .soc-input-shell { display: contents; }
+.soc :is(.soc-input, .soc-row > .sx-btn, .soc-actions .sx-btn) { max-inline-size: 100%; }
 .soc .soc-input { border-color: #6a75a1; border-radius: 6px; background: #10152b; }
 .soc .soc-actions { min-inline-size: 0; }
 .soc .soc-friend-name { display: flex; align-items: center; min-height: 44px; }
@@ -117,6 +118,53 @@
   .soc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
   .soc:has(> .soc-live:not([hidden])) { grid-template-rows: auto auto 1fr; }
   .soc-privacy-panel { grid-row: span 2; }
+}
+/* Only cut the paint layers. Keep the existing border widths, padding and
+   external focus outlines on the real controls, including the link input. */
+@media (width < 768px) and (forced-colors: none) {
+  .soc .soc-stack > p:not(.sx-notice), .soc p.soc-state,
+  .soc :is(.sx-title, .soc-h3, .soc-visibility, .soc-privacy-notes, .soc-fieldset, .soc-link, .soc-friend, .soc-reaction, .soc-input-shell) {
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 3px #090f27);
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      clip-path: var(--soc-cut, var(--sx-mobile-cut));
+    }
+    &::before {
+      z-index: -2;
+      inset: var(--soc-rim-inset, -1px);
+      background: var(--soc-rim, var(--sx-layer-edge));
+    }
+    &::after {
+      z-index: -1;
+      inset: var(--soc-face-inset, 0);
+      background: var(--sx-layer-face);
+      box-shadow: var(--sx-layer-depth);
+    }
+  }
+  .soc :is(.sx-title, .soc-h3, .soc-friend) {
+    --soc-rim-inset: -1px -1px -1px -3px;
+    --soc-rim: linear-gradient(90deg, var(--sx-edge-b) 3px, var(--sx-layer-edge) 3px);
+  }
+  .soc :is(.soc-reaction, .soc-h3, .soc-input-shell) { --soc-cut: var(--sx-mobile-control-cut); }
+  .soc .soc-input-shell {
+    display: flex;
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+    --soc-rim-inset: 0;
+    --soc-face-inset: 2px;
+    --soc-rim: #6a75a1;
+    --sx-layer-face: #10152b;
+  }
+  .soc .soc-input { border-color: transparent; background: transparent; }
 }
 @media (forced-colors: active) {
   .soc { --sx-layer-face: Canvas; --sx-layer-edge: CanvasText; --sx-layer-depth: none; }

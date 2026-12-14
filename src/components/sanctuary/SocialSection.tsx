@@ -141,7 +141,9 @@ export function SocialSection({ locale }: { locale: Locale }) {
               <div className="soc-link">
                 <label htmlFor={`${uid}-url`} className="soc-label">{t.shareLink}</label>
                 <div className="soc-row">
-                  <input id={`${uid}-url`} className="soc-input" readOnly value={url ?? ""} onFocus={(e) => e.currentTarget.select()} />
+                  <span className="soc-input-shell">
+                    <input id={`${uid}-url`} className="soc-input" readOnly value={url ?? ""} onFocus={(e) => e.currentTarget.select()} />
+                  </span>
                   <button type="button" className="sx-btn" data-variant="primary" onClick={copy} disabled={!url}>{t.copy}</button>
                 </div>
                 <span className={copied ? "soc-fine" : "sr-only"} role="status">{copied ? t.copied : ""}</span>

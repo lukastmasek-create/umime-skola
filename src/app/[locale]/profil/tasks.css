@@ -121,3 +121,44 @@
     --sx-layer-depth: none;
   }
 }
+
+/* Paint both steps behind the content. Keep the original border space and
+   leave the card itself unclipped for keyboard rings and companion effects. */
+@media (width < 768px) and (forced-colors: none) {
+  .profile-page.sx :is(.sx-task-state, .sx-tasks :is(.sx-task-header, .sx-task-goal, .sx-task-freeze, .course-companion, h3, li)) {
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 3px #090f27);
+  }
+  .sx-task-state::before, .sx-task-state::after,
+  .sx-tasks :is(.sx-task-header, .sx-task-goal, .sx-task-freeze, .course-companion, h3, li)::before,
+  .sx-tasks :is(.sx-task-header, .sx-task-goal, .sx-task-freeze, .course-companion, h3, li)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -2;
+    pointer-events: none;
+    background: var(--sx-task-rim, var(--sx-layer-edge));
+    clip-path: var(--sx-mobile-cut);
+  }
+  .sx-task-state::after,
+  .sx-tasks :is(.sx-task-header, .sx-task-goal, .sx-task-freeze, .course-companion, h3, li)::after {
+    inset: 0;
+    z-index: -1;
+    background: var(--sx-layer-face);
+    box-shadow: var(--sx-layer-depth);
+  }
+  .sx-task-state[role="alert"] { --sx-task-rim: var(--profile-coral); }
+  .sx-tasks h3 { --sx-task-rim: var(--sx-violet); }
+  .sx-tasks li:has(.sx-task-claim button:enabled) { --sx-task-rim: var(--sx-gold); }
+
+  /* Only non-interactive insets use a direct cut. */
+  .sx-tasks :is(.sx-task-header > div, .sx-task-ready, .sx-task-bonus, .sx-task-claim > span) {
+    border-radius: 0;
+    clip-path: var(--sx-mobile-control-cut);
+  }
+}

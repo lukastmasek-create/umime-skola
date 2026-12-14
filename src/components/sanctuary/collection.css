@@ -79,3 +79,13 @@
   .wd-collection :is(.wd-now-row, .wd-intro, .wd-kindbox .sx-title, .wd-filterbar, .wd-empty, .wd-stat, .wd-tile) { border-color: CanvasText; }
   .wd-collection .wd-tile[data-current] { border: 3px solid Highlight; }
 }
+
+@media (width < 768px) and (forced-colors: none) {
+  /* Keep the same four-pixel accent inside the shared stepped rim. */
+  .wd-collection :is(.wd-now-row, .wd-intro, .wd-kindbox .sx-title, .wd-empty) {
+    --wd-step-start: -4px;
+    --wd-step-edge: linear-gradient(to right, var(--sx-edge-b) 4px, var(--sx-layer-edge) 4px);
+    --wd-step-cut: var(--sx-mobile-cut);
+  }
+  .wd-collection .wd-filterbar { --wd-step-cut: var(--sx-mobile-cut); }
+}

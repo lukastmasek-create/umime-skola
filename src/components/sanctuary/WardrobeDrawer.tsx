@@ -475,15 +475,17 @@ export function WardrobeDrawer({
         </header>
 
         <div className="wd-body">
-          <select
-            className="wd-picker"
-            value={tab}
-            aria-label={w.tabsLabel}
-            aria-controls="wd-panel"
-            onChange={(e) => setTab(e.target.value as WardrobeTab)}
-          >
-            {TABS.map(id => <option key={id} value={id}>{tabLabel[id]}</option>)}
-          </select>
+          <div className="wd-picker-shell">
+            <select
+              className="wd-picker"
+              value={tab}
+              aria-label={w.tabsLabel}
+              aria-controls="wd-panel"
+              onChange={(e) => setTab(e.target.value as WardrobeTab)}
+            >
+              {TABS.map(id => <option key={id} value={id}>{tabLabel[id]}</option>)}
+            </select>
+          </div>
           <div className="wd-rail" role="tablist" aria-label={w.tabsLabel} onKeyDown={onTabKeyDown}>
             {TABS.map((id) => (
               <button

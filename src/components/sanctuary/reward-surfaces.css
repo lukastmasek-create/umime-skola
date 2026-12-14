@@ -160,3 +160,86 @@
     .sx-holo-state, .sx-holo-core-cap, .medal-card) { box-shadow: none; background: Canvas; border-color: CanvasText; }
   .profile-page.sx .sx-holo .sx-holo-card[aria-checked="true"] { outline: 2px solid Highlight; }
 }
+
+/* Paint the rim and the face separately; never clip focus rings, badges or the
+   medal's pop animation. Keep the existing border widths for identical flow. */
+@media (width < 768px) and (forced-colors: none) {
+  .profile-page.sx :is(.sx-reward-head, .sx-holo-detail, .sx-holo-card, .sx-medals .medal-card,
+    .sx-medal-prize, .sx-medal-prize > :is(h3, p), .sx-holo-core-cap, .sx-medal-summary,
+    .sx-holo-val, .sx-holo-lock, .sx-holo-state, .sx-medal-caption, .sx-holo-stage[data-mode="grid"] .sx-holo-label) {
+    --reward-cut: var(--sx-mobile-cut);
+    --reward-rim: var(--sx-layer-edge);
+    --reward-face: var(--sx-layer-face);
+    --reward-shadow: 3px;
+    position: relative;
+    isolation: isolate;
+    border-radius: 0;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border: 0;
+      border-radius: 0;
+      clip-path: var(--reward-cut);
+    }
+    &::before {
+      z-index: -2;
+      inset: -1px;
+      bottom: calc(-1px - var(--reward-shadow));
+      background: linear-gradient(to top, #090f27 var(--reward-shadow), var(--reward-rim) var(--reward-shadow));
+      opacity: 1;
+      transform: none;
+    }
+    &::after {
+      z-index: -1;
+      inset: 0;
+      background: var(--reward-face);
+      box-shadow: inset 0 1px #e1dcff29, inset 0 -2px #080f24a0;
+    }
+
+    &:is(.sx-holo-core-cap, .sx-medal-summary, .sx-holo-state, .sx-medal-caption,
+      .sx-holo-stage[data-mode="grid"] .sx-holo-label, .sx-medal-prize > :is(h3, p)) {
+      --reward-cut: var(--sx-mobile-control-cut);
+      --reward-rim: #485d82;
+      --reward-face: #0c162e;
+      --reward-shadow: 0px;
+      &::after { box-shadow: inset 0 2px #030a1bc9; }
+    }
+    &:is(.sx-reward-head, .sx-holo-detail) {
+      --reward-face: linear-gradient(90deg, var(--reward-accent, var(--sx-edge-b)) 3px, transparent 3px), var(--sx-layer-face);
+    }
+    &.sx-holo-detail { --reward-accent: var(--sx-gold); }
+    &:is(.sx-holo-val, .sx-holo-lock) {
+      position: absolute;
+      --reward-cut: var(--sx-mobile-control-cut);
+      --reward-face: var(--sx-bg-0);
+      --reward-rim: var(--sx-violet);
+      --reward-shadow: 1px;
+    }
+    &.sx-holo-val { --reward-rim: var(--sx-gold); }
+    &.sx-medal-prize { --reward-rim: var(--sx-gold); }
+    &.medal-card:is(:hover, :focus-visible) {
+      --reward-rim: var(--sx-gold-hi);
+      border-color: transparent;
+    }
+    &.sx-holo-card {
+      --reward-face: repeating-linear-gradient(0deg, transparent 0 3px, #a78bfa14 3px 4px), var(--sx-layer-face);
+    }
+    &.sx-holo-card[aria-checked="true"]::before {
+      inset: -3px;
+      background: var(--sx-gold);
+    }
+  }
+  /* A complete four-character rank fits even at the 64px orbit minimum. */
+  .profile-page.sx .sx-holo-stage[data-mode="orbit"] .sx-holo-val {
+    left: 50%;
+    translate: -50% 0;
+    max-inline-size: none;
+    padding-inline: 1px;
+    white-space: nowrap;
+  }
+}

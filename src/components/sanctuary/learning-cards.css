@@ -200,3 +200,91 @@
 @media (forced-colors: active) {
   .sx-learning .sx-hc-action:not([data-variant])::after { border-color: ButtonText; }
 }
+
+/* Paint both pixel layers behind the Overview content on phones. Retain the
+   physical borders for spacing; don't clip the tap area or keyboard outline. */
+@media (width < 768px) and (forced-colors: none) {
+  .profile-page .sx-learning :where(
+    .sx-title, .sx-learning-progress, .sx-hc-stats > div, .sx-learning-daily,
+    .sx-learning-item, .sx-hc-fav, .sx-learning-more > summary, .sx-muted
+  ),
+  .sx-learning .sx-hc-daily-body > div > :is(div:has(> h2), ul, .border-2),
+  .sx-learning .sx-hc-daily-body :is(section > h3, section > ul > li, .btn-bouncy, .pill),
+  [aria-labelledby="sx-overview-title"] :is(.sx-title, .sx-frame-body) {
+    --sx-plate-cut: var(--sx-mobile-control-cut);
+    --sx-plate-rim: var(--sx-layer-edge);
+    --sx-plate-face: var(--sx-layer-face);
+    --sx-plate-inset: -1px;
+    --sx-plate-start: var(--sx-plate-inset);
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .profile-page .sx-learning :where(
+    .sx-title, .sx-learning-progress, .sx-hc-stats > div, .sx-learning-daily,
+    .sx-learning-item, .sx-hc-fav, .sx-learning-more > summary, .sx-muted
+  )::before,
+  .sx-learning .sx-hc-daily-body > div > :is(div:has(> h2), ul, .border-2)::before,
+  .sx-learning .sx-hc-daily-body :is(section > h3, section > ul > li, .btn-bouncy, .pill)::before,
+  [aria-labelledby="sx-overview-title"] :is(.sx-title, .sx-frame-body)::before {
+    content: "";
+    position: absolute;
+    inset: var(--sx-plate-inset);
+    inset-inline-start: var(--sx-plate-start);
+    bottom: calc(var(--sx-plate-inset) - 2px);
+    z-index: -2;
+    pointer-events: none;
+    clip-path: var(--sx-plate-cut);
+    background: linear-gradient(to top, #090f27 2px, var(--sx-plate-rim) 2px);
+  }
+  .profile-page .sx-learning :where(
+    .sx-title, .sx-learning-progress, .sx-hc-stats > div, .sx-learning-daily,
+    .sx-learning-item, .sx-hc-fav, .sx-learning-more > summary, .sx-muted
+  )::after,
+  .sx-learning .sx-hc-daily-body > div > :is(div:has(> h2), ul, .border-2)::after,
+  .sx-learning .sx-hc-daily-body :is(section > h3, section > ul > li, .btn-bouncy, .pill)::after,
+  [aria-labelledby="sx-overview-title"] :is(.sx-title, .sx-frame-body)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: var(--sx-plate-cut);
+    background: var(--sx-plate-face);
+    box-shadow: var(--sx-layer-depth);
+  }
+
+  .sx-learning :is(.sx-learning-progress, .sx-learning-daily),
+  .sx-learning .sx-hc-daily-body > div > .border-2 {
+    --sx-plate-cut: var(--sx-mobile-cut);
+  }
+  .sx-learning .sx-title,
+  [aria-labelledby="sx-overview-title"] .sx-title {
+    --sx-plate-rim: var(--sx-edge-b);
+    --sx-plate-start: -4px;
+  }
+  .sx-learning .sx-learning-item {
+    --sx-plate-rim: var(--sx-edge-b);
+    --sx-plate-start: -3px;
+  }
+
+  /* Embedded challenges use the shared 3px buttons and 2px goal pills,
+     not .sx-btn. Keep their pressed/selected palette and 44px targets. */
+  .sx-learning .sx-hc-daily-body :is(.btn-bouncy, .pill) {
+    --sx-plate-inset: -3px;
+    --sx-plate-rim: var(--sx-edge);
+    --sx-plate-face: var(--surface-muted);
+    border-radius: 0 !important;
+    background: none !important;
+  }
+  .sx-learning .sx-hc-daily-body .pill { --sx-plate-inset: -2px; }
+  .sx-learning .sx-hc-daily-body li button.btn-bouncy { --sx-plate-face: var(--sx-edge-b); }
+  .sx-learning .sx-hc-daily-body :is([aria-pressed="true"], [aria-selected="true"], .btn-bouncy.accent-fill) {
+    --sx-plate-face: var(--sx-gold-hi);
+    --sx-plate-rim: #fff0be;
+  }
+  .sx-learning .sx-hc-skel { clip-path: var(--sx-mobile-control-cut); }
+}

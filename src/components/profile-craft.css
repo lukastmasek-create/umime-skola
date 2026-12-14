@@ -125,3 +125,84 @@
 .profile-page.sx .craft-world .truncate { white-space: normal; overflow: visible; text-overflow: clip; }
 .profile-page.sx .craft-world li > :last-child { gap: .55rem; margin-top: auto; }
 .profile-page.sx .craft-world button { flex: 1 1 auto; }
+
+/* Paint only the two stepped layers: keep the original layout, hit area and focus ring.
+   A transparent border image hides the square rim without losing inline rarity colors. */
+@media (width < 768px) and (forced-colors: none) {
+  /* Suppress the site-wide dark card gloss behind the stepped profile face. */
+  .profile-page.sx .craft-surface.card { background: none; box-shadow: none; }
+  .profile-page.sx :is(.craft-surface:not(.card), .craft-surface > .login-prompt-action,
+    .craft-panel :is(.craft-recipe, .craft-world, .craft-boosts, .craft-gains, .craft-cost > li,
+      .craft-world li, .craft-result > .rounded-xl, .pill, button, a, .craft-tabs button[aria-selected])) {
+    position: relative;
+    isolation: isolate;
+    border-image: linear-gradient(transparent, transparent) 1;
+    border-radius: 0 !important;
+    background: none;
+    box-shadow: none;
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      clip-path: var(--craft-cut);
+    }
+    &::before {
+      inset: var(--craft-outset);
+      border: 10px solid;
+      border-color: inherit;
+    }
+    &::after {
+      background: var(--craft-face);
+      box-shadow: var(--craft-inset);
+    }
+  }
+
+  .profile-page.sx .craft-surface:not(.card),
+  .profile-page.sx .craft-panel :is(.craft-recipe, .craft-world, .craft-boosts, .craft-gains) {
+    --craft-outset: -1px;
+    --craft-cut: var(--sx-mobile-cut);
+    --craft-face: var(--sx-layer-face);
+    --craft-inset: var(--sx-layer-depth);
+  }
+  .profile-page.sx .craft-panel :is(.craft-recipe, .craft-world) {
+    --craft-outset: -2px;
+    --craft-face: linear-gradient(155deg, #203859, #12203a 70%);
+    --craft-inset: var(--craft-ridge);
+  }
+  .profile-page.sx .craft-panel :is(.craft-boosts, .craft-gains) {
+    --craft-face: #0c1931;
+    --craft-inset: inset 0 3px #060e21;
+  }
+  .profile-page.sx .craft-panel :is(.craft-cost > li, .craft-world li, .craft-result > .rounded-xl, .pill) {
+    --craft-outset: -2px;
+    --craft-cut: var(--sx-mobile-control-cut);
+    --craft-face: var(--surface-muted);
+    --craft-inset: none;
+  }
+  /* Banner thumbnails keep their inline image. Round character portraits stay round. */
+  .profile-page.sx .craft-result > .rounded-lg { border-radius: 0; clip-path: var(--sx-mobile-control-cut); }
+  .profile-page.sx .craft-panel .craft-world li { --craft-face: #0e1a31; --craft-inset: inset 0 3px #070d24; }
+  .profile-page.sx .craft-panel .pill[class~="bg-[var(--accent-green)]"] { --craft-face: var(--accent-green); }
+  .profile-page.sx .craft-panel .pill[class~="bg-[var(--danger-fill)]"] { --craft-face: var(--danger-fill); }
+
+  .profile-page.sx .craft-surface > .login-prompt-action,
+  .profile-page.sx .craft-panel :is(button, a) {
+    --craft-outset: -1px;
+    --craft-cut: var(--sx-mobile-control-cut);
+    --craft-face: linear-gradient(#334d75, #213556);
+    --craft-inset: var(--craft-ridge, inset 0 -3px #8f500d45);
+  }
+  .profile-page.sx .craft-surface > .login-prompt-action,
+  .profile-page.sx .craft-panel :is([aria-selected="true"], [aria-pressed="true"], .btn-primary, .accent-fill) {
+    --craft-face: linear-gradient(#ffe49a, #ffc446);
+  }
+  .profile-page.sx .craft-panel .craft-actions button:not(.accent-fill) { --craft-face: linear-gradient(#6951a5, #493482); }
+  .profile-page.sx .craft-panel :is(.craft-recipe, .craft-world, a, button:enabled),
+  .profile-page.sx .craft-surface:not(.card) { filter: drop-shadow(0 3px #070d24); }
+  @media (hover: hover) {
+    .profile-page.sx .craft-panel :is(a, button:enabled):hover { filter: brightness(1.13) drop-shadow(0 3px #070d24); }
+  }
+}

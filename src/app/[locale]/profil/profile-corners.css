@@ -1,0 +1,138 @@
+/* A smaller cut with more distinct steps, only on mobile profile surfaces.
+   Painting the rim and face leaves hit targets and focus outlines intact. */
+@media (width < 768px) and (forced-colors: none) {
+ .profile-page.sx, .sx-menu, .wd-confirm {
+  --sx-mobile-cut: polygon(
+    0 8px, 2px 8px, 2px 6px, 4px 6px, 4px 4px, 6px 4px, 6px 2px, 8px 2px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 2px, calc(100% - 6px) 2px, calc(100% - 6px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 6px, calc(100% - 2px) 6px, calc(100% - 2px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 2px) calc(100% - 8px), calc(100% - 2px) calc(100% - 6px), calc(100% - 4px) calc(100% - 6px), calc(100% - 4px) calc(100% - 4px), calc(100% - 6px) calc(100% - 4px), calc(100% - 6px) calc(100% - 2px), calc(100% - 8px) calc(100% - 2px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 2px), 6px calc(100% - 2px), 6px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 6px), 2px calc(100% - 6px), 2px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+  --sx-mobile-control-cut: polygon(
+    0 5px, 1px 5px, 1px 4px, 2px 4px, 2px 3px, 3px 3px, 3px 2px, 4px 2px, 4px 1px, 5px 1px, 5px 0,
+    calc(100% - 5px) 0, calc(100% - 5px) 1px, calc(100% - 4px) 1px, calc(100% - 4px) 2px, calc(100% - 3px) 2px, calc(100% - 3px) 3px, calc(100% - 2px) 3px, calc(100% - 2px) 4px, calc(100% - 1px) 4px, calc(100% - 1px) 5px, 100% 5px,
+    100% calc(100% - 5px), calc(100% - 1px) calc(100% - 5px), calc(100% - 1px) calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) calc(100% - 1px), calc(100% - 5px) calc(100% - 1px), calc(100% - 5px) 100%,
+    5px 100%, 5px calc(100% - 1px), 4px calc(100% - 1px), 4px calc(100% - 2px), 3px calc(100% - 2px), 3px calc(100% - 3px), 2px calc(100% - 3px), 2px calc(100% - 4px), 1px calc(100% - 4px), 1px calc(100% - 5px), 0 calc(100% - 5px)
+  );
+  --pixel-corner-cut: var(--sx-mobile-cut);
+  --profile-small-cut: var(--sx-mobile-control-cut);
+ }
+ .profile-page.sx .sx-stage {
+  --sx-stage-poly: var(--sx-mobile-cut);
+  --sx-mobile-stage-top: polygon(
+    0 6px, 1px 6px, 1px 4px, 3px 4px, 3px 3px, 4px 3px, 4px 1px, 6px 1px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 1px, calc(100% - 4px) 1px, calc(100% - 4px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 4px, calc(100% - 1px) 4px, calc(100% - 1px) 6px, 100% 6px,
+    100% 100%,
+    0 100%
+  );
+  --sx-mobile-stage-bottom: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 6px), calc(100% - 1px) calc(100% - 6px), calc(100% - 1px) calc(100% - 4px), calc(100% - 3px) calc(100% - 4px), calc(100% - 3px) calc(100% - 3px), calc(100% - 4px) calc(100% - 3px), calc(100% - 4px) calc(100% - 1px), calc(100% - 6px) calc(100% - 1px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 1px), 4px calc(100% - 1px), 4px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 4px), 1px calc(100% - 4px), 1px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+ }
+
+ .profile-page.sx .sx-stage-selector { clip-path: var(--sx-mobile-stage-top); }
+ .profile-page.sx .sx-stage-bar { clip-path: var(--sx-mobile-stage-bottom); }
+ .profile-page.sx .sx-shell[data-scenic="true"] :is(.sx-stage-selector, .sx-stage-bar) {
+  clip-path: var(--sx-mobile-cut);
+ }
+
+ /* Layered text plates and tab rails used across the page, including the guest
+    and wardrobe prompts. The actual content and controls stay outside the clip. */
+ .profile-page.sx :is(.sx-identity, .sx-school-plate, .sx-guest-copy, .sx-layout-caption,
+   .sx-stage-hint, .sx-stage-status, .wd-hint, .sx-card-tools, .sx-notice,
+   .sx-switcher [role="tablist"]),
+ .sx-menu :is(.sx-menu-label, .sx-menu-item),
+ .wd-confirm :is(.wd-confirm-copy, .sx-notice) {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+ }
+ .profile-page.sx :is(.sx-identity, .sx-school-plate, .sx-guest-copy, .sx-layout-caption,
+   .sx-stage-hint, .sx-stage-status, .wd-hint, .sx-card-tools, .sx-notice,
+   .sx-switcher [role="tablist"])::before,
+ .sx-menu :is(.sx-menu-label, .sx-menu-item)::before,
+ .wd-confirm :is(.wd-confirm-copy, .sx-notice)::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: -2;
+  clip-path: var(--sx-plate-cut, var(--sx-mobile-cut));
+  background: var(--sx-plate-rim, var(--sx-layer-edge));
+ }
+ .profile-page.sx :is(.sx-identity, .sx-school-plate, .sx-guest-copy, .sx-layout-caption,
+   .sx-stage-hint, .sx-stage-status, .wd-hint, .sx-card-tools, .sx-notice,
+   .sx-switcher [role="tablist"])::after,
+ .sx-menu :is(.sx-menu-label, .sx-menu-item)::after,
+ .wd-confirm :is(.wd-confirm-copy, .sx-notice)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  clip-path: var(--sx-plate-cut, var(--sx-mobile-cut));
+  background: var(--sx-plate-face, var(--sx-layer-face));
+  box-shadow: var(--sx-layer-depth);
+ }
+ .profile-page.sx .sx-switcher [role="tablist"] {
+  --sx-plate-rim: var(--sx-edge);
+  --sx-plate-face: linear-gradient(165deg, #25395aeb, #101c34f5 76%);
+ }
+ .profile-page.sx .sx-school-plate {
+  --sx-plate-cut: var(--sx-mobile-control-cut);
+  --sx-plate-face: #101a33;
+ }
+ .profile-page.sx .sx-notice, .wd-confirm .sx-notice {
+  --sx-plate-rim: var(--sx-gold);
+  --sx-plate-face: linear-gradient(90deg, var(--sx-gold) 3px, #241e39 3px);
+ }
+ .profile-page.sx .sx-notice[data-kind="error"], .wd-confirm .sx-notice[data-kind="error"] {
+  --sx-plate-rim: #ff9a8a;
+  --sx-plate-face: linear-gradient(90deg, #ff9a8a 3px, #421e37 3px);
+ }
+ .sx-menu {
+  clip-path: var(--sx-mobile-cut);
+  border-radius: 0;
+ }
+ .sx-menu :is(.sx-menu-label, .sx-menu-item) { --sx-plate-cut: var(--sx-mobile-control-cut); }
+ .sx-menu .sx-menu-item[data-highlighted] {
+  --sx-plate-rim: var(--sx-gold);
+  --sx-plate-face: #34446c;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+ }
+ .profile-page.sx .sx-stage-field {
+  --sx-stage-field-rim: #596690;
+  isolation: isolate;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+ }
+ .profile-page.sx .sx-stage-field::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: var(--sx-mobile-control-cut);
+  background: #0c152d;
+  box-shadow: inset 0 0 0 1px var(--sx-stage-field-rim), inset 0 2px 3px #01081796;
+ }
+ @media (hover: hover) and (pointer: fine) {
+  .profile-page.sx .sx-stage-field:has(select:enabled):hover {
+   --sx-stage-field-rim: var(--sx-gold-hi);
+   border-color: transparent;
+  }
+ }
+ @media (min-height: 26.01rem) {
+  .profile-page.sx .wd-status:not(:empty) { clip-path: var(--sx-mobile-control-cut); border-radius: 0; }
+ }
+}
