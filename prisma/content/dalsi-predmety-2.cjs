@@ -5,11 +5,11 @@ module.exports = {
   subject: "CESTINA",
   courses: [
     course("cj-vyjmenovana-slova", "Vyjmenovaná slova v praxi", "Procvičení i/y po obojetných souhláskách.", "CESTINA", "Pravopis", 5, [
-      q(1,"Doplň slovo: b__t (existovat).","být",["bít","biýt","byť"],"Sloveso existovat píšeme být."),
-      q(1,"Které slovo patří mezi vyjmenovaná po B?","být",["bytost","bílý","bunda"],"Být je vyjmenované slovo po B."),
-      q(2,"Doplň: s__tý oběd.","sytý",["sitý","sítý","sytí"],"Přídavné jméno sytý píšeme s y."),
-      q(3,"Které slovo má správný pravopis?","myš",["miš","míš","myšš"],"Myš patří mezi vyjmenovaná slova po M."),
-      q(4,"Proč píšeme y ve slově vysoký?","po vyjmenovaném slově vysoko",["protože je na začátku věty","protože jde o jméno","bez pravidla"],"Vysoký souvisí s vyjmenovaným slovem vysoký/vysoko."),
+      q(1, "Co patří do věty „Chtěl bych … učitelem“?", "být", ["bít","byt","bit"], "Být označuje stav nebo existenci. Bít znamená například udeřit."),
+      q(1, "Které sloveso ze skupiny vyjmenovaných slov po b znamená existovat?", "být", ["bít","běžet","bavit"], "Být s ý znamená existovat. Bít s í vyjadřuje třeba úder."),
+      q(2, "Vyber tvar pro větu „Po obědě byl Petr už úplně …“:", "sytý", ["sitý","sytí","sítý"], "Slovo sytý má v kořeni y po s. Pro jednoho chlapce použijeme koncovku -ý."),
+      q(3, "Které slovo patří do věty „V trávě se schovala malá …“?", "myš", ["miš","mýš","míš"], "Myš je vyjmenované slovo po m. Píšeme krátké y, dlouhé ý se do slova nehodí."),
+      q(4, "Které vysvětlení správně zdůvodňuje obě y ve slově „vysoký“ ve spojení „vysoký strom“?", "Vysoký je vyjmenované slovo po v a koncovka odpovídá vzoru mladý.", ["Na začátku je předpona vy- a koncovka odpovídá vzoru jarní.","Obě y jsou v kořeni vyjmenovaného slova.","Obě y patří ke koncovce přídavného jména."], "Vysoký má y v kořeni jako vyjmenované slovo. Dlouhé ý je v koncovce podle vzoru mladý."),
     ]),
     course("lit-roman-a-povidka", "Román a povídka", "Rozdíly mezi základními prozaickými žánry.", "LITERATURA", "Próza", 7, [
       q(1,"Co je próza?","text psaný ve větách a odstavcích",["pouze báseň","hudební skladba","divadelní kulisa"],"Próza není vázaná verši."),

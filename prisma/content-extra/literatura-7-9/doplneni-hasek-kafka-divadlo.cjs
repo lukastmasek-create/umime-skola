@@ -45,7 +45,7 @@ module.exports = { extra: {
     [2, "Co je Orwellův newspeak?", "záměrně omezený jazyk, který omezuje myšlení", ["novinářský styl", "slang mládeže", "odborná terminologie"], "Čím méně slov, tím méně myšlenek."],
     [2, "Kdo napsal knihu o zvířecí farmě, kde se zvířata vzbouří?", "George Orwell", ["Aldous Huxley", "Ray Bradbury", "Stanisław Lem"], "Farma zvířat (1945)."],
 
-    [3, "Jak se jmenuje robotka v Čapkově hře R.U.R.?", "Helena", ["Ema", "Alena", "Světla"], "Helena Glorová, dcera prezidenta Rossuma."],
+    [3,"Které jméno má v seznamu osob hry R.U.R. jak lidská postava s příjmením Gloryová, tak jedna z robotek?","Helena",["Ema","Alena","Světla"],"V seznamu osob jsou dvě různé postavy: Helena Gloryová a robotka Helena. Další robotka se jmenuje Sulla."],
     [3, "Ve kterém Huxleyho románu je společnost rozdělena na kasty alfa až epsilon?", "Krásný nový svět", ["1984", "451 stupňů Fahrenheita", "My"], "Brave New World (1932)."],
     [3, "Co je cenzura?", "omezování a kontrola informací", ["oprava pravopisu", "překlad do cizího jazyka", "veřejná přednáška"], "Cenzura potlačuje nepohodlné texty."],
     [3, "Jak se jmenuje hlavní hrdina 451 stupňů Fahrenheita?", "Guy Montag", ["Winston Smith", "Bernard Marx", "Gulliver"], "Hasič Montag pálí knihy, dokud nezačne pochybovat."],

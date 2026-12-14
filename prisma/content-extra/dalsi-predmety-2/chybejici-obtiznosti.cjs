@@ -1,17 +1,7 @@
 // Obsahové otázky pro původně prázdné obtížnosti.
 module.exports = { extra: {
   "cj-vyjmenovana-slova": [
-    [
-      5,
-      "Vyber správný tvar: Po v__tězství byli všichni s__tí.",
-      "vítězství, sytí",
-      [
-        "výtězství, sytí",
-        "vítězství, sití",
-        "výtězství, sití"
-      ],
-      "Vítězství souvisí se slovem vítěz (měkké i); sytý je vyjmenované slovo po S."
-    ]
+    [5,"Doplň obě slova: „Po v_tězství dostali hráči večeři a brzy byli s_tí.“","vítězství, sytí",["výtězství, sytí","vítězství, sití","výtězství, sití"],"Vítězství souvisí se slovem vítěz. Sytí je tvar slova sytý pro více hráčů, proto zůstává y v kořeni a na konci je í."]
   ],
   "lit-roman-a-povidka": [
     [

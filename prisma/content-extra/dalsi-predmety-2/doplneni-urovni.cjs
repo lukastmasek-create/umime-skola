@@ -2,15 +2,15 @@
 // Cíl: aspoň 4 otázky na každou úroveň 1-5.
 module.exports = { extra: {
   "cj-vyjmenovana-slova": [
-    [2,"Doplň y/i: Na poli rostl v__honek.","ý",["í","i","y"],"Výhonek patří k vyjmenovaným slovům po V."],
-    [3,"Doplň i/y: Kdybychom se neb__li, stihli bychom to.","á",["i","y","í"],"Nebáli – od bát se, tvrdé y po B."],
-    [3,"Doplň i/y: Včera jsme sb__rali jahody.","í",["i","y","ý"],"Sbírat – po B se píše i, protože nejde o vyjmenované slovo."],
-    [3,"Doplň i/y: Na obloze se objev__l měsíc.","i",["y","í","ý"],"Objevil – po V následuje i."],
-    [4,"Doplň i/y: Rozb__l nám okno.","i",["y","í","ý"],"Rozbil – po B v kořeni slova se píše i."],
-    [4,"Doplň i/y: Hmyz b__l na květině.","y",["i","í","ý"],"Být je vyjmenované slovo po B."],
-    [4,"Doplň i/y: Zb__tek jídla jsme dali psovi.","y",["i","í","ý"],"Zbytek patří k vyjmenovaným slovům po B."],
-    [5,"Doplň i/y: Na jaře jsme sb__rali léčivé byliny.","í",["i","y","ý"],"Sbírat – po B se píše i."],
-    [5,"Doplň i/y: Neb__lo to poprvé.","y",["i","í","ý"],"Být – vyjmenované slovo po B."],
+    [2,"Které písmeno chybí ve větě „Z větve vyrostl nový v_honek“?","ý",["í","i","y"],"Ve slově výhonek je dlouhá předpona vý-, podobně jako ve slově výběh."],
+    [3,"Dva kamarádi se přestali prát. Doplň i, í, y nebo ý: „Slíbili jsme si, že se už nebudeme b_t.“","í",["i","y","ý"],"Ve významu prát se píšeme bít se s dlouhým í. Slovo být s ý znamená existovat."],
+    [3,"Doplň chybějící písmeno: Včera jsme sb_rali jahody.","í",["i","y","ý"],"V základu slovesa sbírat se píše dlouhé í, stejně jako ve slovech vybírat a přebírat."],
+    [3,"Které písmeno chybí ve větě „Na obloze se objev_l měsíc“?","i",["y","í","ý"],"Objevil je tvar slovesa objevit. Po v tu není předpona vy-, píšeme krátké i."],
+    [4,"Které vysvětlení doplnění „Míč rozb_l okno“ je správné?","Píše se i, protože rozbil patří ke slovesu rozbít.",["Píše se y, protože rozbyl je tvar slovesa být.","Píše se í, protože je dlouhé i v infinitivu rozbít.","Píše se ý, protože jde o příbuzné slovo ke slovu bývat."],"Rozbít znamená poškodit nárazem. V minulém čase se í krátí: rozbil, podobně jako bít a bil."],
+    [4,"Věta říká, že se na květině nacházel hmyz. Který zápis obou slov je správný?","Hmyz byl na květině.",["Hmyz bil na květině.","Hmiz byl na květině.","Hmiz bil na květině."],"Hmyz má y po m. Byl je minulý čas slovesa být, kdežto bil znamená tloukl."],
+    [4,"Které slovo pomůže zdůvodnit y ve slově „zbytek“ ve větě „Zbytek jídla jsme dali psovi“?","zbývat",["sbírat","zbít","bít"],"Zbytek je to, co zbývá. Ve dvojici zbývat a zbytek se mění délka, ale y zůstává tvrdé."],
+    [5,"Které pořadí písmen doplní větu „Na jaře jsme sb_rali léčivé b_liny na m_tině“?","í, y, ý",["ý, y, í","í, i, ý","ý, i, ý"],"Sbírali píšeme s í. Bylina patří do řady po b a mýtina souvisí s vyjmenovaným slovem mýtit."],
+    [5,"Vyber slova pro obě mezery: „Ne… to poprvé, co začalo srdce rychle …“","bylo, bít",["bilo, bít","bylo, být","bilo, být"],"Nebylo je tvar slovesa být. Srdce ale tluče, a proto může bít s měkkým í."],
   ],
   "lit-roman-a-povidka": [
     [2,"Čím začíná děj příběhu obvykle?","úvodem, kde se seznámíme s postavami",["rozuzlením","pointou","závěrečným shrnutím"],"Úvod uvádí postavy a prostředí."],

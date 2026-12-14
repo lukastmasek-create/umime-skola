@@ -101,7 +101,7 @@ module.exports = {
       [4, "Doplň: He is ... honest man. (poctivý, h se čte)", "an", ["a", "the", "some"], "Honest začíná samohláskou (h je němé), an."],
       [4, "Doplň: We travel by ... train. (bez členu, vlakem)", "train", ["a train", "the train", "some train"], "Jet dopravním prostředkem: by + bez členu."],
       [4, "Doplň: ... moon goes around the Earth. (Měsíc, jediný)", "The", ["A", "An", "Some"], "Jedinečné věci mají the."],
-      [4, "Doplň: I like ... music very much. (hudba obecně, bez členu)", "music", ["the music", "a music", "an music"], "Hudba obecně bez členu."],
+      [4,"Mluvíš o hudbě obecně. Doplň: „I like … very much.“","music",["the music","a music","an music"],"Hudba obecně je nepočitatelné podstatné jméno bez členu: „I like music very much.“"],
       [4, "Doplň: ... Czech Republic is in Europe. (Česká republika)", "The", ["A", "An", "Some"], "Někdy se používá the u názvů s republic."],
       [5, "Vyber správnou větu: Ona je učitelka.", "She is a teacher.", ["She is the teacher.", "She is teacher.", "She is an teacher."], "Povolání s neurčitým členem a/an."],
       [5, "Doplň: Paris is ... capital of France. (hlavní město)", "the", ["a", "an", "some"], "Capital (ve smyslu jediné) = the."],

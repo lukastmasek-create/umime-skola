@@ -281,7 +281,7 @@ module.exports = {
         [2,"Kdo napsal Romeo, Julie a tma?","Jan Otčenášek",["Arnošt Lustig","Ota Pavel","Karel Čapek"],"Otčenášek."],
         [3,"O čem je Romeo, Julie a tma?","o lásce českého chlapce a židovské dívky",["o válce husitů","o pirátech","o prezidentovi"],"Romeo, Julie a tma."],
         [3,"Kdo napsal Dita Saxová?","Arnošt Lustig",["Ota Pavel","Jan Otčenášek","Julius Fučík"],"Lustig."],
-        [3,"Který terezínský autor napsal Modlitbu pro Kateřinu Horowitzovou?","Arnošt Lustig",["Jan Otčenášek","Ota Pavel","Vladimír Neff"],"Lustig."],
+        [3,"Který z uvedených spisovatelů napsal novelu Modlitba pro Kateřinu Horovitzovou?","Arnošt Lustig",["Jan Otčenášek","Ota Pavel","Vladimír Neff"],"Autorem novely je Arnošt Lustig. V názvu je jméno mladé dívky, jejíž osud sledujeme."],
         [4,"Který lékař napsal Člověk hledá smysl?","Viktor Frankl",["Sigmund Freud","Carl Jung","Erich Fromm"],"Viktor Frankl."],
         [4,"Kde zemřela Anne Franková?","v koncentračním táboře Bergen-Belsen",["v Terezíně","v Dachau","v Mauthausenu"],"Bergen-Belsen."],
         [4,"Jak se nazývá literatura o holocaustu?","šoa (holocaustová literatura)",["romantická literatura","baroko","klasicismus"],"Šoa."],

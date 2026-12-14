@@ -356,17 +356,7 @@ module.exports = {
         ],
         "Memoár – vzpomínky."
       ],
-      [
-        2,
-        "Kdo napsal knihu Sbohem, Sidonie?",
-        "Arnošt Lustig",
-        [
-          "Ladislav Fuks",
-          "Ota Pavel",
-          "Jan Otčenášek"
-        ],
-        "Lustig – Sidonie."
-      ],
+      [2,"Kdo napsal knihu Loučení se Sidonií, v originále Abschied von Sidonie?","Erich Hackl",["Arnošt Lustig","Ota Pavel","Jan Otčenášek"],"Autorem je rakouský spisovatel Erich Hackl. Kniha vypráví o romské dívce Sidonii za nacismu."],
       [
         2,
         "Kdo napsal knihu Kočár do Vídně?",
