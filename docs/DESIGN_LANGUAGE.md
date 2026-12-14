@@ -294,7 +294,7 @@ Layout follows the lobby: stepped two-layer frames (outer gradient edge, navy in
 
 Course navigation, level links, catalog actions and test controls share the homepage's raised buttons. Sample question choices use the catalog's tilt, spotlight, sheen, press feedback and click ripple. After a choice, mark the correct answer green and a wrong pick red, then show the open solution disclosure with the authored explanation. Learners can close and reopen the solution using its native keyboard controls. Both motion preferences keep the feedback immediate.
 
-Course test panels use navy and cream, letter badges on answer choices and visible focus rings. After grading, a selected correct choice gets a mint check and a selected wrong choice gets a coral cross. The feedback below each question shows the correct answer and explanation.
+Course test panels use navy and cream, letter badges on answer choices and visible focus rings. Their surrounding library backdrop also stays dark, including when the site theme is Light; retain its shelves and ruled detail. After grading, a selected correct choice gets a mint check and a selected wrong choice gets a coral cross. The feedback below each question shows the correct answer and explanation.
 
 Do not show standalone, noninteractive companion greetings. Feedback-only companions appear during a real reaction with no reserved slot at rest. Keep interactive guides, settings, and lesson instructions.
 
@@ -313,6 +313,8 @@ The leaderboard stage fills the available viewport below the ranking controls an
 `SiteMotion` uses `runVoxelPageTransition` for links into or out of the leaderboard and for its filters. The unlisted `/[locale]/voxel-prechod` page opts in on its test links. `src/lib/voxel-page-snapshot.ts` draws a viewport capture from the DOM and canvases. The old page breaks into cubes from details down to the backdrop, and the destination rebuilds in reverse order. The capture waits for the destination URL, including its filters, and briefly for a visible 3D stage. Both motion preferences let navigation and character form changes apply immediately.
 
 ## Living classic games and the voxel Math Run (2026-12-05)
+
+Match patterned scenery to its content. A dark game frame keeps the dark sky, horizon and detailing even in the site's Light theme. Only games and tools that supply their own complete light palette keep light scenery. The digital notebook uses dark ruled paper in Dark and Auto; explicitly selected Light, printing, and the original drawing/export surfaces are unchanged.
 
 `GameLife` (`src/components/arena/GameLife.tsx`, `game-life.css`) is the scene on the intro screen and during play. Give related games deliberate arena palettes: coral word grids, gold reward games, mint timed play, violet defense and rose matching/placement. Ice, player marks, category colors, found words, and correct/incorrect feedback can keep distinct semantic colors. Use the same stepped family for panels, controls, and small badges (10/6/4px corners); distinguish labels from larger values with inset cells or dividers, not a row of unrelated font sizes.
 

@@ -2141,8 +2141,8 @@ export function RunnerGame({
           </div>
 
           {phase === "boss" && (
-            <div className="paper-ink absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col gap-3 overflow-y-auto rounded-t-3xl p-4 shadow-xl sm:p-5">
-              <p className="text-xs font-bold uppercase tracking-wide text-[#2336d1]">{t.bossFight}</p>
+            <div className="runner-boss-panel absolute inset-x-0 bottom-0 z-10 flex max-h-full flex-col gap-3 overflow-y-auto p-4 shadow-xl sm:p-5">
+              <p className="font-bold uppercase tracking-wide text-[var(--game-gold)]">{t.bossFight}</p>
               <p className="text-base font-bold sm:text-lg">{bossQ.prompt}</p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {bossQ.options.map((opt, i) => {
@@ -2154,23 +2154,20 @@ export function RunnerGame({
                       type="button"
                       disabled={!!revealed}
                       onClick={() => api.current?.answer(i)}
-                      className={`rounded-xl border-2 px-4 py-3 text-left font-semibold transition-colors ${
-                        isRight
-                          ? "border-[var(--accent-green)] bg-[var(--accent-green)]/15"
-                          : isWrong
-                            ? "border-[var(--danger)] bg-[var(--danger-fill)]/10"
-                            : "border-[#e0dccf] bg-white text-[#16132b] hover:border-[#3248f0]"
-                      }`}
+                      className="runner-boss-answer transition-colors"
+                      data-result={isRight ? "correct" : isWrong ? "miss" : undefined}
+                      data-picked={revealed?.picked === i}
                     >
-                      <span className="mr-2 text-[#5f5978]">{i + 1}.</span>
-                      {opt}
+                      <b>{i + 1}.</b>
+                      <span>{opt}</span>
+                      {(isRight || isWrong) && <b aria-hidden="true">{isRight ? "✓" : "×"}</b>}
                     </button>
                   );
                 })}
               </div>
               {revealed ? (
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                  <div className="afb-light min-w-0 flex-1">
+                  <div className="min-w-0 flex-1">
                     <AnswerFeedback
                       kind={revealed.ok ? "correct" : "wrong"}
                       answer={bossQ.options[bossQ.correctIndex]}
@@ -2188,7 +2185,7 @@ export function RunnerGame({
                   </button>
                 </div>
               ) : (
-                <p className="text-xs text-[#5f5978]">{t.bossHint}</p>
+                <p className="text-[var(--muted)]">{t.bossHint}</p>
               )}
             </div>
           )}

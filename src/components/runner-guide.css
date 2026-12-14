@@ -60,6 +60,43 @@
 .rg-lanes button[data-result=correct] { --rg-color: #7ee0b0; border-color: #7ee0b0; }
 .rg-control { min-height: 2.85rem; display: flex; align-items: center; color: #d3ddf2; font-weight: 650; }
 .rg-control button { width: 100%; }
+.runner-boss-panel {
+  border: 2px solid var(--game-gold);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  corner-shape: notch;
+  background: var(--surface);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+  touch-action: pan-y pinch-zoom;
+}
+.runner-boss-answer {
+  --answer-color: var(--game-sky);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: center;
+  min-height: 48px;
+  padding: .6rem .75rem;
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--game-ink);
+  color: var(--foreground);
+  font: 650 1rem/1.35 var(--font-copy);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.runner-boss-answer b { color: var(--answer-color); }
+.runner-boss-answer:disabled { opacity: 1; cursor: default; }
+.runner-boss-answer[data-result=correct] { --answer-color: var(--game-mint); }
+.runner-boss-answer[data-result=miss] { --answer-color: var(--game-coral); }
+.runner-boss-answer:is(:enabled:hover, :focus-visible, [data-result]) {
+  border-color: var(--answer-color);
+  background: color-mix(in srgb, var(--answer-color) 16%, var(--game-ink));
+}
+.runner-boss-answer[data-picked=true] { box-shadow: inset 0 0 0 2px var(--answer-color); }
 .rg-track button:focus-visible, .rg-toggle input:focus-visible { outline: 3px solid #fff3da; outline-offset: 3px; }
 @media (min-width: 900px) {
   .rg-track[data-phase=run]:has(.rg-note) { grid-template-columns: minmax(18rem, .52fr) minmax(0, 1fr); align-items: start; }

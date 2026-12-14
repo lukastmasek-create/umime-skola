@@ -888,6 +888,49 @@
 .sketchToolbar>button,.smallUpload { display:inline-flex; align-items:center; gap:.3rem; padding:.35rem .5rem; border:1px solid rgba(240,223,192,.16); border-radius:5px; color:#dce2d7; background:rgba(12,25,32,.45); cursor:pointer; font-size:1rem; }
 .smallUpload input { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; }
 
+/* Retain the notebook ruling in dark mode, without changing printed paper
+   or the light drawing surface baked into saved sketches. */
+@media screen {
+  :global(html:not([data-theme="light"])) .notePaper {
+    --notebook-paper: #172a33;
+    --notebook-ink: #f0dfc0;
+    --notebook-muted: #b6c4be;
+    color: var(--notebook-ink);
+    color-scheme: dark;
+    border: 1px solid var(--line);
+    background: linear-gradient(155deg, #203641, var(--notebook-paper) 62%, #152731);
+  }
+  :global(html:not([data-theme="light"])) .notePaper :is(input, textarea) {
+    color: var(--notebook-ink) !important;
+  }
+  :global(html:not([data-theme="light"])) .notePaper .noteBody {
+    --notebook-rule: max(33px, 1.65rem);
+    padding-inline: .55rem;
+    border-radius: 6px !important;
+    line-height: var(--notebook-rule) !important;
+    background: repeating-linear-gradient(to bottom, var(--notebook-paper) 0 calc(var(--notebook-rule) - 1px), #32464e calc(var(--notebook-rule) - 1px) var(--notebook-rule)) !important;
+    background-origin: content-box !important;
+  }
+  :global(html:not([data-theme="light"])) .notePaper :is(input, textarea)::placeholder {
+    color: var(--notebook-muted);
+    opacity: 1;
+  }
+  :global(html:not([data-theme="light"])) .notePaper :is(.noteTitleInput, .checklistSection, .noteReferences) {
+    border-color: var(--line) !important;
+  }
+  :global(html:not([data-theme="light"])) .notePaper :is(.noteTitleInput, .noteBody):focus-visible {
+    outline: 2px solid var(--amber) !important;
+    outline-offset: 3px !important;
+  }
+  :global(html:not([data-theme="light"])) .notePaper .noteMetadata { color: var(--notebook-muted); }
+  :global(html:not([data-theme="light"])) .notePaper .noteTag {
+    border-color: var(--line);
+    color: var(--notebook-ink);
+    background: #294147;
+  }
+  :global(html:not([data-theme="light"])) .notePaper .noteReferenceLink { color: var(--blue); }
+}
+
 .bookmarkSearch { width:min(100%,520px); }
 .bookmarkToolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin:.65rem 0; }
 .bookmarkToolbar .pillGroup { margin:0; }
