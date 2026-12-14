@@ -13,17 +13,7 @@ module.exports = {
         ],
         "Orwell 1949."
       ],
-      [
-        1,
-        "Kdo napsal knihu Proces?",
-        "Franz Kafka",
-        [
-          "Ernest Hemingway",
-          "George Orwell",
-          "James Joyce"
-        ],
-        "Kafka – Proces."
-      ],
+      [1,"Kdo napsal román Proces, v němž před soudem stojí Josef K.?","Franz Kafka",["Ernest Hemingway","George Orwell","James Joyce"],"Proces je nedokončený román Franze Kafky vydaný po autorově smrti."],
       [
         1,
         "Kdo napsal knihu Ulysses?",
@@ -35,50 +25,10 @@ module.exports = {
         ],
         "Joyce 1922."
       ],
-      [
-        1,
-        "Kdo napsal knihu Hledání ztraceného času?",
-        "Marcel Proust",
-        [
-          "James Joyce",
-          "Virginia Woolfová",
-          "André Gide"
-        ],
-        "Proust."
-      ],
-      [
-        1,
-        "Kdo napsal knihu Slečna Julie?",
-        "August Strindberg",
-        [
-          "Henrik Ibsen",
-          "Anton Pavlovič Čechov",
-          "Bertolt Brecht"
-        ],
-        "Strindberg."
-      ],
-      [
-        2,
-        "Kdo napsal knihu Bílý tesák?",
-        "Jack London",
-        [
-          "Ernest Hemingway",
-          "John Steinbeck",
-          "Mark Twain"
-        ],
-        "London."
-      ],
-      [
-        2,
-        "Kdo napsal knihu Pro koho zvony zvoní?",
-        "Ernest Hemingway",
-        [
-          "Erich Maria Remarque",
-          "John Steinbeck",
-          "F. Scott Fitzgerald"
-        ],
-        "Hemingway 1940."
-      ],
+      [1,"Kdo napsal románový cyklus Hledání ztraceného času?","Marcel Proust",["James Joyce","Virginia Woolfová","André Gide"],"Marcel Proust se v tomto cyklu zabývá mimo jiné vzpomínkami a plynutím času."],
+      [1,"Který švédský autor napsal již v 19. století drama Slečna Julie?","August Strindberg",["Henrik Ibsen","Anton Pavlovič Čechov","Bertolt Brecht"],"August Strindberg napsal Slečnu Julii roku 1888. Je to drama, nikoli próza 20. století."],
+      [2,"Kdo napsal knihu Bílý tesák?","Jack London",["Ernest Hemingway","John Steinbeck","Mark Twain"],"Jack London v Bílém tesákovi vypráví o zvířeti s vlčími i psími předky."],
+      [2,"Kdo napsal román Komu zvoní hrana?","Ernest Hemingway",["Erich Maria Remarque","John Steinbeck","F. Scott Fitzgerald"],"Hemingway zasadil román Komu zvoní hrana do období španělské občanské války."],
       [
         2,
         "Kdo napsal knihu Sbohem, armádo?",
@@ -90,61 +40,11 @@ module.exports = {
         ],
         "Hemingway 1929."
       ],
-      [
-        2,
-        "Kdo napsal knihu Tři kamarádi?",
-        "Erich Maria Remarque",
-        [
-          "Ernest Hemingway",
-          "John Steinbeck",
-          "George Orwell"
-        ],
-        "Remarque 1936."
-      ],
-      [
-        2,
-        "Kdo napsal knihu Americana?",
-        "Don DeLillo",
-        [
-          "Cormac McCarthy",
-          "Kurt Vonnegut",
-          "Joseph Heller"
-        ],
-        "DeLillo 1971."
-      ],
-      [
-        3,
-        "Co je to ztracená generace?",
-        "autoři poznamenaní 1. světovou válkou (Hemingway, Fitzgerald, Remarque)",
-        [
-          "autoři po roce 1989",
-          "autoři sci-fi",
-          "autoři detektivek"
-        ],
-        "Lost generation."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Na Východ od ráje?",
-        "John Steinbeck",
-        [
-          "Hemingway",
-          "Fitzgerald",
-          "Orwell"
-        ],
-        "Steinbeck 1952."
-      ],
-      [
-        3,
-        "Co je to proud vědomí?",
-        "technika zachycení myšlenek postavy",
-        [
-          "popis krajiny",
-          "dialog postav",
-          "veršovaná forma"
-        ],
-        "Joyce, Woolfová."
-      ],
+      [2,"Kdo napsal knihu Tři kamarádi?","Erich Maria Remarque",["Ernest Hemingway","John Steinbeck","George Orwell"],"Autorem Tří kamarádů je Erich Maria Remarque, který napsal také román Na západní frontě klid."],
+      [2,"Kdo debutoval v druhé polovině 20. století románem Americana?","Don DeLillo",["Cormac McCarthy","Kurt Vonnegut","Joseph Heller"],"Prvním románem Dona DeLilla byla Americana z roku 1971."],
+      [3,"Která dvojice amerických autorů se obvykle řadí ke ztracené generaci?","Ernest Hemingway a F. Scott Fitzgerald",["Mark Twain a Edgar Allan Poe","Charles Dickens a Walter Scott","Jules Verne a Victor Hugo"],"Hemingway a Fitzgerald patří k americkým autorům, jejichž generaci formovala první světová válka a poválečné rozčarování."],
+      [3,"Kdo vydal roku 1952 román Na východ od ráje?","John Steinbeck",["Hemingway","Fitzgerald","Orwell"],"John Steinbeck vydal tento román již ve druhé polovině 20. století."],
+      [3,"Co je to proud vědomí?","způsob zachycení plynutí myšlenek a pocitů postavy",["popis krajiny","dialog postav","veršovaná forma"],"Proud vědomí zachycuje i volné asociace a rychlé přechody mezi vjemy. Užívali jej například James Joyce a Virginia Woolfová."],
       [
         3,
         "Kdo napsal knihu K majáku?",
@@ -178,28 +78,8 @@ module.exports = {
         ],
         "Kombinace prózy a ilustrací."
       ],
-      [
-        4,
-        "Co je to existencialismus v literatuře?",
-        "směr o smyslu existence a svobodě",
-        [
-          "směr o válce",
-          "směr o přírodě",
-          "směr o lásce"
-        ],
-        "Sartre, Camus."
-      ],
-      [
-        4,
-        "Kdo napsal knihu Cizinec?",
-        "Albert Camus",
-        [
-          "Jean-Paul Sartre",
-          "Franz Kafka",
-          "George Orwell"
-        ],
-        "Camus 1942."
-      ],
+      [4,"Co v literatuře zajímá především autory spojované s existencialismem?","svoboda rozhodování, odpovědnost a smysl existence",["pouze technický popis staveb","výhradně pravidla rýmu","obnova rytířských turnajů"],"Existencialismus se zabývá lidskou existencí a odpovědností za vlastní rozhodnutí."],
+      [4,"Kdo napsal román Cizinec, jehož hlavní postavou je Meursault?","Albert Camus",["Jean-Paul Sartre","Franz Kafka","George Orwell"],"Albert Camus vydal Cizince v roce 1942."],
       [
         4,
         "Kdo napsal knihu Nevolnost?",
@@ -211,72 +91,12 @@ module.exports = {
         ],
         "Sartre 1938."
       ],
-      [
-        4,
-        "Co je to antiutopie?",
-        "varovný obraz budoucnosti",
-        [
-          "idylický obraz",
-          "román o přírodě",
-          "romantická poezie"
-        ],
-        "1984, Krásný nový svět."
-      ],
-      [
-        5,
-        "Kdo napsal Pána much?",
-        "William Golding",
-        [
-          "George Orwell",
-          "Aldous Huxley",
-          "John Steinbeck"
-        ],
-        "Golding 1954."
-      ],
-      [
-        5,
-        "Co je to magický realismus?",
-        "spojení fantazie a reálného světa",
-        [
-          "ryzí realismus",
-          "pohádka",
-          "sci-fi"
-        ],
-        "García Márquez."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Sto roků samoty?",
-        "Gabriel García Márquez",
-        [
-          "Jorge Luis Borges",
-          "Julio Cortázar",
-          "Pablo Neruda"
-        ],
-        "Márquez 1967."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Svět podle Garpa?",
-        "John Irving",
-        [
-          "Kurt Vonnegut",
-          "Joseph Heller",
-          "Cormac McCarthy"
-        ],
-        "Irving 1978."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Hlava XXII?",
-        "Joseph Heller",
-        [
-          "Kurt Vonnegut",
-          "John Irving",
-          "Cormac McCarthy"
-        ],
-        "Heller 1961 – absurdita války."
-      ]
+      [4,"Co je typické pro literární antiutopii?","varovný obraz společnosti, která člověka utlačuje",["idealizovaný svět bez nesnází","výhradně popis přírody","oslavná báseň o vítězi"],"Například v Orwellově románu 1984 slouží obraz nesvobodné společnosti jako varování."],
+      [5,"Který pozdější nositel Nobelovy ceny vydal roku 1954 román Pán much?","William Golding",["George Orwell","Aldous Huxley","John Steinbeck"],"William Golding vydal Pána much roku 1954 a Nobelovu cenu za literaturu obdržel roku 1983."],
+      [5,"Jak se v magickém realismu obvykle vypráví o neobvyklých jevech?","jako o přirozené součásti každodenního života",["výhradně jako o vědeckém výpočtu","jen jako o divadelním triku","vždy jako o autorově omylu"],"Magický realismus přirozeně propojuje neobyčejné události s běžným životem. Příkladem je román Sto roků samoty."],
+      [5,"Kdo napsal román Sto roků samoty, který patří už do druhé poloviny 20. století?","Gabriel García Márquez",["Jorge Luis Borges","Julio Cortázar","Pablo Neruda"],"Kolumbijský autor Gabriel García Márquez vydal Sto roků samoty roku 1967."],
+      [5,"Který americký autor vydal ve druhé polovině 20. století román Svět podle Garpa?","John Irving",["Kurt Vonnegut","Joseph Heller","Cormac McCarthy"],"Svět podle Garpa je román Johna Irvinga z roku 1978."],
+      [5,"Kdo ve druhé polovině 20. století vydal satirický román Hlava XXII?","Joseph Heller",["Kurt Vonnegut","John Irving","Cormac McCarthy"],"Joseph Heller vydal roku 1961 román o absurditě válečné byrokracie."]
     ],
     "lit-9-valka-a-holocaust-v-literature": [
       [1,"Kdo je autorem románu Jméno růže, který na rozdíl od děl o druhé světové válce sleduje pátrání ve středověkém klášteře?","Umberto Eco",["Arnošt Lustig","Jan Otčenášek","Ota Pavel"],"Umberto Eco zasadil Jméno růže do roku 1327. Román tak můžeme odlišit od próz o nacistické okupaci."],

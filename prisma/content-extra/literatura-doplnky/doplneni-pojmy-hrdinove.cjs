@@ -114,127 +114,17 @@ module.exports = {
       [5,"Co je expresionismus?","směr zdůrazňující silný citový výraz",["realistický popis","návrat k antice","naučný text"],"Expresionismus může pro vystižení silných vnitřních prožitků záměrně deformovat obraz skutečnosti."]
     ],
     "lit-p-hrdinove-a-autori": [
-      [
-        1,
-        "Ve které knize vystupuje medvídek Pú?",
-        "Medvídek Pú",
-        [
-          "Petr Pan",
-          "Pinocchio",
-          "Bambi"
-        ],
-        "A. A. Milne."
-      ],
-      [
-        1,
-        "Která postava žije v sudu s medem?",
-        "medvídek Pú",
-        [
-          "Petr Pan",
-          "Pinocchio",
-          "Bambi"
-        ],
-        "Pú."
-      ],
-      [
-        1,
-        "Kdo napsal knihu o medvídkovi Pú?",
-        "A. A. Milne",
-        [
-          "Carlo Collodi",
-          "Josef Lada",
-          "Astrid Lindgrenová"
-        ],
-        "Milne."
-      ],
-      [
-        1,
-        "Kterou postavu stvořil Walt Disney jako srnce?",
-        "Bambi",
-        [
-          "Pú",
-          "Simba",
-          "Dumbo"
-        ],
-        "Bambi."
-      ],
-      [
-        1,
-        "Kdo vytvořil postavu Mickey Mouse?",
-        "Walt Disney",
-        [
-          "A. A. Milne",
-          "Roald Dahl",
-          "Lewis Carroll"
-        ],
-        "Disney 1928."
-      ],
-      [
-        1,
-        "Jak se jmenuje loutka, které narostl nos?",
-        "Pinocchio",
-        [
-          "Mauglí",
-          "Petr Pan",
-          "Ferda"
-        ],
-        "Pinocchio."
-      ],
-      [
-        1,
-        "Kdo je Ferda?",
-        "mravenec",
-        [
-          "včela",
-          "brouk",
-          "pavouk"
-        ],
-        "Ferda Mravenec."
-      ],
-      [
-        1,
-        "Kdo je Brouk Pytlík?",
-        "Ferdův kamarád",
-        [
-          "mravenec",
-          "včela",
-          "pavouk"
-        ],
-        "Pytlík."
-      ],
-      [
-        1,
-        "Kdo napsal knihu o včelce Máje?",
-        "Waldemar Bonsels",
-        [
-          "Ondřej Sekora",
-          "Josef Lada",
-          "Karel Čapek"
-        ],
-        "Mája."
-      ],
-      [
-        1,
-        "Kdo je Mikeš?",
-        "mluvící kocour",
-        [
-          "pes",
-          "myš",
-          "kozel"
-        ],
-        "Mikeš."
-      ],
-      [
-        1,
-        "Kdo je Krakonoš?",
-        "vládce hor",
-        [
-          "rytíř",
-          "král",
-          "kouzelník"
-        ],
-        "Krakonoš."
-      ],
+      [1,"Ve které knize A. A. Milneho vystupují Prasátko a oslík Ijáček?","Medvídek Pú",["Petr Pan","Pinocchio","Bambi"],"Prasátko i oslík Ijáček patří mezi přátele medvídka Pú."],
+      [1,"Která postava z knih A. A. Milneho má mimořádně ráda med?","medvídek Pú",["Petr Pan","Pinocchio","Bambi"],"Medvídek Pú má med rád. Nežije ale v sudu s medem."],
+      [1,"Kdo napsal knihu o medvídkovi Pú?","A. A. Milne",["Carlo Collodi","Josef Lada","Astrid Lindgrenová"],"Alan Alexander Milne napsal příběhy o medvídku Pú a jeho přátelích."],
+      [1,"Jak se jmenuje srneček z knihy Felixe Saltena, která se dočkala slavného animovaného zpracování?","Bambi",["Pú","Simba","Dumbo"],"Srnečka Bambiho vytvořil spisovatel Felix Salten. Film je pozdější adaptací."],
+      [1,"Kdo spolu s Ubem Iwerksem vytvořil postavu myšáka Mickeyho?","Walt Disney",["A. A. Milne","Roald Dahl","Lewis Carroll"],"Na vzniku Mickeyho spolupracovali Walt Disney a kreslíř Ub Iwerks."],
+      [1,"Jak se jmenuje Collodiho loutka, které při lhaní roste nos?","Pinocchio",["Mauglí","Petr Pan","Ferda"],"Dřevěná loutka Pinocchio zažije i nepříjemnost s prodlužujícím se nosem."],
+      [1,"Který hmyz představuje Sekorův Ferda s puntíkovaným šátkem?","mravenec",["včela","brouk","pavouk"],"Ferda Mravenec je hrdinou knih Ondřeje Sekory."],
+      [1,"Která postava z knížek Ondřeje Sekory patří mezi přátele Ferdy Mravence?","Brouk Pytlík",["kocour Mikeš","pejsek Punťa","medvídek Pú"],"Brouk Pytlík i Ferda Mravenec vystupují v příbězích Ondřeje Sekory."],
+      [1,"Kdo napsal knihu o včelce Máje?","Waldemar Bonsels",["Ondřej Sekora","Josef Lada","Karel Čapek"],"Waldemar Bonsels je autorem literární předlohy příběhů o včelce Máje."],
+      [1,"Kdo je Mikeš v příbězích Josefa Lady?","mluvící kocour",["pes","myš","kozel"],"Mikeš je kocour, který se naučí lidskou řeč."],
+      [1,"Jakou roli má v pověstech o Krkonoších Krakonoš?","vládne horám",["slouží jako královský písař","hlídá královskou pokladnici","řídí mořské proudy"],"Krakonoš je bájný vládce Krkonoš."],
       [
         1,
         "Kdo je Rumcajs?",
@@ -246,94 +136,14 @@ module.exports = {
         ],
         "Čtvrtek – Rumcajs."
       ],
-      [
-        2,
-        "Ve které knize vystupuje kapitán Hook?",
-        "Petr Pan",
-        [
-          "Pinocchio",
-          "Robinson Crusoe",
-          "Ostrov pokladů"
-        ],
-        "J. M. Barrie."
-      ],
-      [
-        2,
-        "Ve které knize vystupuje Long John Silver?",
-        "Ostrov pokladů",
-        [
-          "Robinson Crusoe",
-          "Petr Pan",
-          "Tom Sawyer"
-        ],
-        "Stevenson."
-      ],
-      [
-        2,
-        "Ve které knize vystupuje Robinson Crusoe?",
-        "Robinson Crusoe",
-        [
-          "Ostrov pokladů",
-          "Tom Sawyer",
-          "Petr Pan"
-        ],
-        "Defoe."
-      ],
-      [
-        2,
-        "Ve které knize vystupuje Robin Hood?",
-        "Robin Hood",
-        [
-          "Ostrov pokladů",
-          "Petr Pan",
-          "Robinson Crusoe"
-        ],
-        "Anglická pověst."
-      ],
-      [
-        2,
-        "Kdo napsal knihu o Mauglím?",
-        "Rudyard Kipling",
-        [
-          "Lewis Carroll",
-          "J. M. Barrie",
-          "Astrid Lindgrenová"
-        ],
-        "Kipling – Kniha džunglí."
-      ],
-      [
-        2,
-        "Kdo napsal knihu o Pipi Dlouhé punčoše?",
-        "Astrid Lindgrenová",
-        [
-          "Tove Janssonová",
-          "J. K. Rowlingová",
-          "Lewis Carroll"
-        ],
-        "Lindgrenová."
-      ],
-      [
-        2,
-        "Kdo napsal knihu o mumincích?",
-        "Tove Janssonová",
-        [
-          "Astrid Lindgrenová",
-          "J. K. Rowlingová",
-          "A. A. Milne"
-        ],
-        "Janssonová."
-      ],
-      [
-        2,
-        "Ve které knize vystupují muminci?",
-        "Muminci",
-        [
-          "Petr Pan",
-          "Pinocchio",
-          "Bambi"
-        ],
-        "Janssonová."
-      ],
+      [2,"Ve které knize vystupuje kapitán Hook?","Petr Pan",["Pinocchio","Robinson Crusoe","Ostrov pokladů"],"Kapitán Hook neboli Hák je protivníkem Petra Pana v příběhu J. M. Barrieho."],
+      [2,"Ve které knize vystupuje Long John Silver?","Ostrov pokladů",["Robinson Crusoe","Petr Pan","Tom Sawyer"],"Long John Silver je pirát ze Stevensonova Ostrova pokladů."],
+      [2,"Ve kterém románu Daniela Defoea potká hlavní hrdina na ostrově Pátka?","Robinson Crusoe",["Ostrov pokladů","Tom Sawyer","Petr Pan"],"Pátek se stane společníkem ztroskotance Robinsona Crusoea."],
+      [2,"Jak se jmenuje legendární anglický lučištník spojený se Sherwoodským lesem?","Robin Hood",["Long John Silver","Petr Pan","Robinson Crusoe"],"Robin Hood vystupuje v řadě anglických příběhů a balad."],
+      [2,"Kdo v Knize džunglí vytvořil kromě Mauglího i postavy medvěda Balúa a pantera Bagíry?","Rudyard Kipling",["Lewis Carroll","J. M. Barrie","Astrid Lindgrenová"],"Rudyard Kipling vypráví o Mauglím, medvědu Balúovi a panteru Bagírovi."],
+      [2,"Kdo napsal příběhy o Pipi a jejích kamarádech Tommym a Annice?","Astrid Lindgrenová",["Tove Janssonová","J. K. Rowlingová","Lewis Carroll"],"Astrid Lindgrenová vytvořila celou trojici přátel."],
+      [2,"Kdo napsal knihu o mumincích?","Tove Janssonová",["Astrid Lindgrenová","J. K. Rowlingová","A. A. Milne"],"Tove Janssonová je autorkou příběhů o rodině muminů."],
+      [2,"Které postavy patří do příběhů Tove Janssonové?","muminci",["trpaslíci z Hobita","děti z Bullerbynu","kamarádi medvídka Pú"],"Muminci jsou postavy z příběhů Tove Janssonové."],
       [
         2,
         "Kdo je Bilbo Pytlík?",
@@ -345,72 +155,12 @@ module.exports = {
         ],
         "Tolkien – Hobit."
       ],
-      [
-        2,
-        "Kdo je Gandalf?",
-        "čaroděj",
-        [
-          "hobit",
-          "trpaslík",
-          "elf"
-        ],
-        "Tolkien."
-      ],
-      [
-        2,
-        "Kdo napsal knihu o Karlíkovi a továrně na čokoládu?",
-        "Roald Dahl",
-        [
-          "A. A. Milne",
-          "Lewis Carroll",
-          "J. M. Barrie"
-        ],
-        "Dahl."
-      ],
-      [
-        2,
-        "Kdo napsal knihu Matilda?",
-        "Roald Dahl",
-        [
-          "Astrid Lindgrenová",
-          "Tove Janssonová",
-          "J. K. Rowlingová"
-        ],
-        "Dahl."
-      ],
-      [
-        3,
-        "Kdo napsal knihu o Anně ze Zeleného domu?",
-        "Lucy Maud Montgomeryová",
-        [
-          "Astrid Lindgrenová",
-          "Tove Janssonová",
-          "Roald Dahl"
-        ],
-        "Montgomeryová."
-      ],
-      [
-        3,
-        "Kdo napsal knihu o dětech z Bullerbynu?",
-        "Astrid Lindgrenová",
-        [
-          "Tove Janssonová",
-          "Lucy Maud Montgomeryová",
-          "Roald Dahl"
-        ],
-        "Lindgrenová."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Kája Mařík?",
-        "Felix Háj",
-        [
-          "Václav Čtvrtek",
-          "Ondřej Sekora",
-          "Josef Lada"
-        ],
-        "Felix Háj."
-      ],
+      [2,"Kdo je Gandalf?","čaroděj",["hobit","trpaslík","elf"],"V Tolkienově Středozemi je Gandalf jedním z čarodějů."],
+      [2,"Kdo napsal knihu o Karlíkovi a továrně na čokoládu?","Roald Dahl",["A. A. Milne","Lewis Carroll","J. M. Barrie"],"V knize Roalda Dahla navštíví Karlík továrnu Willyho Wonky."],
+      [2,"Kdo napsal knihu Matilda?","Roald Dahl",["Astrid Lindgrenová","Tove Janssonová","J. K. Rowlingová"],"Roald Dahl vytvořil Matildu, nadanou dívku, která miluje čtení."],
+      [3,"Kdo napsal knihu o Anně ze Zeleného domu?","Lucy Maud Montgomeryová",["Astrid Lindgrenová","Tove Janssonová","Roald Dahl"],"Lucy Maud Montgomeryová vypráví o Anně Shirleyové, která najde nový domov na ostrově Prince Edwarda."],
+      [3,"Kdo napsal knihu o dětech z Bullerbynu?","Astrid Lindgrenová",["Tove Janssonová","Lucy Maud Montgomeryová","Roald Dahl"],"Děti z Bullerbynu jsou dílem švédské spisovatelky Astrid Lindgrenové."],
+      [3,"Pod kterým pseudonymem vycházely knihy o školáku Kájovi Maříkovi?","Felix Háj",["Václav Čtvrtek","Ondřej Sekora","Josef Lada"],"Jméno Felix Háj je uvedeno u knih Školák Kája Mařík."],
       [
         3,
         "Kdo napsal knihu Bylo nás pět?",
@@ -422,39 +172,9 @@ module.exports = {
         ],
         "Poláček 1946."
       ],
-      [
-        3,
-        "Kdo napsal knihu Dášeňka čili život štěněte?",
-        "Karel Čapek",
-        [
-          "Josef Lada",
-          "Ondřej Sekora",
-          "Václav Čtvrtek"
-        ],
-        "Čapek 1932."
-      ],
-      [
-        3,
-        "Kdo napsal knihu o kačeru Donaldovi?",
-        "Walt Disney",
-        [
-          "A. A. Milne",
-          "Roald Dahl",
-          "Ondřej Sekora"
-        ],
-        "Disney – Donald."
-      ],
-      [
-        3,
-        "Kdo je Švejk?",
-        "voják a filozofující vypravěč",
-        [
-          "rytíř",
-          "loupežník",
-          "čaroděj"
-        ],
-        "Hašek."
-      ],
+      [3,"Kdo napsal a ilustroval knihu Dášeňka čili Život štěněte?","Karel Čapek",["Josef Lada","Ondřej Sekora","Václav Čtvrtek"],"Karel Čapek příběh Dášeňky doplnil vlastními kresbami a fotografiemi."],
+      [3,"Který kreslíř proslul komiksovými příběhy o kačeru Donaldovi a vytvořil strýčka Skrblíka?","Carl Barks",["Josef Lada","Ondřej Sekora","Zdeněk Miler"],"Carl Barks napsal a nakreslil mnoho Donaldových dobrodružství a k jeho postavám patří i strýček Skrblík."],
+      [3,"Kdo je Josef Švejk v románu Jaroslava Haška?","voják vyprávějící množství historek",["rytíř","loupežník","čaroděj"],"Josef Švejk komentuje události vyprávěním nejrůznějších příhod."],
       [
         3,
         "Kdo napsal knihu o Alence v říši divů?",
@@ -466,17 +186,7 @@ module.exports = {
         ],
         "Carroll 1865."
       ],
-      [
-        3,
-        "Kdo je Alenka?",
-        "dívka, která se propadne do říše divů",
-        [
-          "dívka z Kansasu",
-          "dívka z Narnie",
-          "dívka z Petra Pana"
-        ],
-        "Carroll."
-      ],
+      [3,"Kdo je Alenka z příběhu Lewise Carrolla?","dívka, která spadne králičí norou do říše divů",["dívka z Kansasu","dívka z Narnie","dívka z Petra Pana"],"Alenka se vydá za Bílým králíkem a ocitne se v podivuhodném světě."],
       [
         3,
         "Kdo napsal knihu o dětech z Narnie?",
@@ -499,281 +209,31 @@ module.exports = {
         ],
         "Lewis."
       ],
-      [
-        3,
-        "Kdo napsal knihu o Harrym Potterovi?",
-        "J. K. Rowlingová",
-        [
-          "C. S. Lewis",
-          "J. R. R. Tolkien",
-          "Roald Dahl"
-        ],
-        "Rowlingová 1997."
-      ],
-      [
-        4,
-        "Kdo napsal knihu Myšák jménem Despereaux?",
-        "Kate DiCamillo",
-        [
-          "Roald Dahl",
-          "C. S. Lewis",
-          "A. A. Milne"
-        ],
-        "DiCamillo 2003."
-      ],
-      [
-        4,
-        "Kdo vytvořil postavu Pippi?",
-        "Astrid Lindgrenová",
-        [
-          "Tove Janssonová",
-          "Lucy Maud Montgomeryová",
-          "Roald Dahl"
-        ],
-        "Lindgrenová."
-      ],
-      [
-        4,
-        "Ve které knize vystupuje Willy Wonka?",
-        "Karlík a továrna na čokoládu",
-        [
-          "Matilda",
-          "Petr Pan",
-          "Narnie"
-        ],
-        "Dahl."
-      ],
-      [
-        4,
-        "Ve které knize vystupuje Pan Tumnus?",
-        "Lev, čarodějnice a skříň",
-        [
-          "Hobit",
-          "Petr Pan",
-          "Karlík a továrna na čokoládu"
-        ],
-        "Lewis."
-      ],
-      [
-        4,
-        "Ve které knize vystupuje Sméagol?",
-        "Pán prstenů",
-        [
-          "Hobit",
-          "Narnie",
-          "Harry Potter"
-        ],
-        "Tolkien."
-      ],
-      [
-        4,
-        "Kdo napsal knihu o zaklínači Geraltovi?",
-        "Andrzej Sapkowski",
-        [
-          "J. R. R. Tolkien",
-          "C. S. Lewis",
-          "Terry Pratchett"
-        ],
-        "Sapkowski."
-      ],
-      [
-        4,
-        "Kdo napsal knihu o Zemiplochu?",
-        "Terry Pratchett",
-        [
-          "Andrzej Sapkowski",
-          "C. S. Lewis",
-          "Roald Dahl"
-        ],
-        "Pratchett."
-      ],
-      [
-        4,
-        "Kdo napsal knihu o Šípkové Růžence?",
-        "Božena Němcová (česká verze)",
-        [
-          "Karel Jaromír Erben",
-          "Jan Neruda",
-          "Karel Čapek"
-        ],
-        "Němcová."
-      ],
-      [
-        4,
-        "Kdo napsal knihu o Palečkovi?",
-        "Karel Jaromír Erben (česká verze)",
-        [
-          "Božena Němcová",
-          "Jan Neruda",
-          "Josef Lada"
-        ],
-        "Erben."
-      ],
-      [
-        4,
-        "Kdo napsal knihu o Křemílkovi a Vochomůrkovi?",
-        "Václav Čtvrtek",
-        [
-          "Ondřej Sekora",
-          "Josef Lada",
-          "Karel Čapek"
-        ],
-        "Čtvrtek."
-      ],
-      [
-        4,
-        "Kdo napsal knihu o víle Amálce?",
-        "Václav Čtvrtek",
-        [
-          "Ondřej Sekora",
-          "Josef Lada",
-          "Karel Čapek"
-        ],
-        "Čtvrtek."
-      ],
-      [
-        4,
-        "Kdo napsal knihu o Makové panence?",
-        "Václav Čtvrtek",
-        [
-          "Ondřej Sekora",
-          "Josef Lada",
-          "Karel Poláček"
-        ],
-        "Čtvrtek."
-      ],
-      [
-        5,
-        "Kdo napsal knihu o Plačkovi?",
-        "Václav Čtvrtek",
-        [
-          "Pavel Šrut",
-          "Jiří Žáček",
-          "Ondřej Sekora"
-        ],
-        "Čtvrtek."
-      ],
-      [
-        5,
-        "Kdo napsal knihu O škebličce?",
-        "Pavel Šrut",
-        [
-          "Václav Čtvrtek",
-          "Jiří Žáček",
-          "Josef Lada"
-        ],
-        "Šrut."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Lichožrouti?",
-        "Pavel Šrut",
-        [
-          "Václav Čtvrtek",
-          "Jiří Žáček",
-          "Ondřej Sekora"
-        ],
-        "Šrut."
-      ],
-      [
-        5,
-        "Kdo napsal knihu o Ferdovi a jeho přátelích?",
-        "Ondřej Sekora",
-        [
-          "Václav Čtvrtek",
-          "Josef Lada",
-          "Karel Čapek"
-        ],
-        "Sekora."
-      ],
-      [
-        5,
-        "Kdo napsal knihu o Kocouru Modroočkovi?",
-        "Josef Kolář",
-        [
-          "Josef Lada",
-          "Ondřej Sekora",
-          "Václav Čtvrtek"
-        ],
-        "Kolář."
-      ],
-      [
-        5,
-        "Kdo napsal knihu O zvířatech a lidech?",
-        "Josef Kolář",
-        [
-          "Josef Lada",
-          "Karel Čapek",
-          "Ondřej Sekora"
-        ],
-        "Kolář."
-      ],
-      [
-        5,
-        "Kdo napsal knihu o Puňťovi?",
-        "Josef Kolář",
-        [
-          "Josef Lada",
-          "Ondřej Sekora",
-          "Václav Čtvrtek"
-        ],
-        "Kolář."
-      ],
-      [
-        5,
-        "Kdo napsal knihu o myšákovi Mickeym?",
-        "Walt Disney",
-        [
-          "A. A. Milne",
-          "Roald Dahl",
-          "Lewis Carroll"
-        ],
-        "Disney."
-      ],
-      [
-        5,
-        "Kdo vytvořil postavu kačera Donalda?",
-        "Walt Disney",
-        [
-          "A. A. Milne",
-          "Roald Dahl",
-          "Ondřej Sekora"
-        ],
-        "Disney."
-      ],
-      [
-        5,
-        "Kdo napsal knihu o brouku Pytlíkovi?",
-        "Ondřej Sekora",
-        [
-          "VáclavČtvrtek",
-          "Josef Lada",
-          "Karel Čapek"
-        ],
-        "Sekora."
-      ],
-      [
-        5,
-        "Kdo napsal knihu o Krakonošovi?",
-        "Václav Čtvrtek",
-        [
-          "Božena Němcová",
-          "Karel Jaromír Erben",
-          "Josef Lada"
-        ],
-        "Čtvrtek."
-      ],
-      [
-        5,
-        "Kdo napsal knihu o vodníkovi Čepečkovi?",
-        "Václav Čtvrtek",
-        [
-          "Božena Němcová",
-          "Karel Jaromír Erben",
-          "Josef Lada"
-        ],
-        "Čtvrtek."
-      ]
+      [3,"Kdo napsal knihu Harry Potter a Kámen mudrců, první díl kouzelnické série?","J. K. Rowlingová",["C. S. Lewis","J. R. R. Tolkien","Roald Dahl"],"První kniha J. K. Rowlingové o Harrym Potterovi vyšla anglicky roku 1997."],
+      [4,"Kdo napsal příběh o myšákovi s anglickým názvem The Tale of Despereaux?","Kate DiCamillo",["Roald Dahl","C. S. Lewis","A. A. Milne"],"Americká autorka Kate DiCamillo vydala příběh myšáka Despereauxe roku 2003."],
+      [4,"Která švédská autorka dala Pipi Dlouhé punčoše v originále jméno Pippi Långstrump?","Astrid Lindgrenová",["Tove Janssonová","Lucy Maud Montgomeryová","Roald Dahl"],"Jméno Pippi Långstrump patří hrdince Astrid Lindgrenové."],
+      [4,"Ve které knize vystupuje Willy Wonka?","Karlík a továrna na čokoládu",["Matilda","Petr Pan","Narnie"],"Willy Wonka je majitel továrny v Dahlově knize Karlík a továrna na čokoládu."],
+      [4,"Ve které knize vystupuje pan Tumnus, faun, kterého potká Lucinka?","Lev, čarodějnice a skříň",["Hobit","Petr Pan","Karlík a továrna na čokoládu"],"S panem Tumnusem se Lucinka seznámí při své první návštěvě Narnie."],
+      [4,"Ve kterém Tolkienově díle se Frodo dozví o Glumově dřívějším životě pod jménem Sméagol?","Pán prstenů",["Hobit","Narnie","Harry Potter"],"Glum vystupuje už v Hobitovi. O původu Sméagola se Frodo dozví v Pánu prstenů."],
+      [4,"Kdo napsal knihu o zaklínači Geraltovi?","Andrzej Sapkowski",["J. R. R. Tolkien","C. S. Lewis","Terry Pratchett"],"Andrzej Sapkowski vypráví o zaklínači Geraltovi z Rivie."],
+      [4,"Kdo napsal fantasy sérii Zeměplocha?","Terry Pratchett",["Andrzej Sapkowski","C. S. Lewis","Roald Dahl"],"Terry Pratchett v Zeměploše propojuje fantastická dobrodružství s humorem a satirou."],
+      [4,"Která autorská dvojice zařadila do své německé sbírky pohádek příběh o Šípkové Růžence nazvaný Dornröschen?","Jacob a Wilhelm Grimmové",["Alois a Vilém Mrštíkové","Karel a Josef Čapkové","Jiří Voskovec a Jan Werich"],"Bratři Grimmové zaznamenali německou verzi pohádky. Existují i jiná zpracování."],
+      [4,"Podle čí knihy připravil Jaroslav Kodeš pro Český rozhlas sedm příběhů O Palečkovi?","Boženy Rélinkové",["Boženy Němcové","Karla Jaromíra Erbena","Josefa Lady"],"Tato konkrétní rozhlasová verze vychází z knihy Boženy Rélinkové."],
+      [4,"Kdo napsal knihu o Křemílkovi a Vochomůrkovi?","Václav Čtvrtek",["Ondřej Sekora","Josef Lada","Karel Čapek"],"Václav Čtvrtek vypráví o Křemílkovi a Vochomůrkovi v Pohádkách z mechu a kapradí."],
+      [4,"Kdo napsal knihu o víle Amálce?","Václav Čtvrtek",["Ondřej Sekora","Josef Lada","Karel Čapek"],"Václav Čtvrtek je autorem příběhů lesní víly Amálky."],
+      [4,"Kdo napsal knihu o Makové panence?","Václav Čtvrtek",["Ondřej Sekora","Josef Lada","Karel Poláček"],"Václav Čtvrtek vypráví o Makové panence a motýlu Emanuelovi."],
+      [5,"Který spisovatel vytvořil Cipíska, syna Rumcajse a Manky?","Václav Čtvrtek",["Pavel Šrut","Jiří Žáček","Ondřej Sekora"],"Václav Čtvrtek napsal příběhy celé loupežnické rodiny. Ilustroval je Radek Pilař."],
+      [5,"Kdo napsal knihu Šišatý švec a myšut?","Pavel Šrut",["Václav Čtvrtek","Jiří Žáček","Josef Lada"],"Pavel Šrut je autorem této knihy pro děti."],
+      [5,"Kdo napsal knihu Lichožrouti?","Pavel Šrut",["Václav Čtvrtek","Jiří Žáček","Ondřej Sekora"],"Pavel Šrut v Lichožroutech vypráví o bytostech, které berou vždy jednu ponožku z páru."],
+      [5,"Který spisovatel spojil v jedné knižní sérii Ferdu Mravence a Brouka Pytlíka?","Ondřej Sekora",["Václav Čtvrtek","Josef Lada","Karel Čapek"],"Oba hmyzí hrdiny vytvořil Ondřej Sekora."],
+      [5,"Kdo napsal knihu Z deníku kocoura Modroočka?","Josef Kolář",["Josef Lada","Ondřej Sekora","Václav Čtvrtek"],"Josef Kolář zachytil svět očima malého kocoura."],
+      [5,"Která zvířecí postava Josefa Koláře označuje v deníku svého lidského společníka jako „dvounožce“?","kocour Modroočko",["kocour Mikeš","pes Fík","Ferda Mravenec"],"Josef Kolář vypráví o soužití zvířete a člověka z pohledu kocoura Modroočka."],
+      [5,"Které zvíře je hlavní postavou českého obrázkového seriálu Punťa, podle něhož se jmenoval i dětský časopis?","pes",["kocour","medvěd","králík"],"Punťa je psí hrdina stejnojmenného předválečného komiksu."],
+      [5,"Který kreslíř po dlouhá léta pracoval na novinovém komiksu o myšáku Mickeym?","Floyd Gottfredson",["Carl Barks","Ondřej Sekora","Josef Lada"],"Floyd Gottfredson začal kreslit novinový seriál s Mickeym v roce 1930."],
+      [5,"Ve kterém studiu vznikla postava kačera Donalda, známá i z komiksů?","ve studiu Walta Disneyho",["ve studiu Jiřího Trnky","ve studiu Aardman","ve studiu Ghibli"],"Kačer Donald se objevil v roce 1934 ve filmu studia Walta Disneyho. Později se stal také hrdinou komiksů."],
+      [5,"Kdo napsal a ilustroval příběhy o Brouku Pytlíkovi?","Ondřej Sekora",["Václav Čtvrtek","Josef Lada","Karel Čapek"],"Ondřej Sekora je autorem textů i obrázků o Brouku Pytlíkovi."],
+      [5,"Kdo napsal scénáře k večerníčkovým Krkonošským pohádkám o Krakonošovi a Trautenberkovi?","Božena Šimková",["Božena Němcová","Karel Jaromír Erben","Josef Lada"],"Scénáře známé televizní série vytvořila Božena Šimková. O Krakonošovi psalo více autorů."],
+      [5,"Kdo napsal knihu Vodník Čepeček o vodníkovi, který hraje rusalkám na housle?","Hana Doskočilová",["Václav Čtvrtek","Josef Lada","Karel Jaromír Erben"],"Autorkou Vodníka Čepečka je Hana Doskočilová. Václav Čtvrtek je spojen s jiným vodníkem, Česílkem."]
     ]
   }
 };
