@@ -5,12 +5,12 @@
 module.exports = { extra: {
   // ---------------- Jak se žilo dříve ----------------
   "dej-1-stare-veci": [
-    [1, "K čemu sloužila pec v chalupě?", "k pečení chleba a k topení", ["k praní prádla", "k psaní", "ke spaní"], "Pec byla srdcem chalupy."],
-    [2, "Čím se dříve jezdilo po sněhu?", "saněmi", ["autem", "kolem", "vlakem"], "Saně táhl kůň nebo lidé."],
+    [1,"Jak se v chalupě využívalo teplo chlebové pece při přípravě jídla a vytápění?","k pečení chleba a k topení",["k praní prádla","k psaní","k chlazení mléka"],"V peci se pekl chléb a její teplo vyhřívalo světnici. Někdy se na peci také spalo."],
+    [2,"Čím se dříve lidé vozili po sněhu na sanicích místo kol?","saněmi",["autem","kolem","vlakem"],"Saně mají místo kol hladké sanice. Mohli je táhnout lidé nebo koně."],
     [3, "Co je másnice?", "nádoba, ve které se tlučením dělalo máslo", ["nádoba na vodu", "nástroj na mlácení obilí", "stroj na praní"], "Dřevěná nádoba s pístem."],
     [4, "Co je lucerna?", "přenosná lampa, se kterou se svítilo venku", ["nádoba na mléko", "nástroj na sekání", "druh pece"], "Svítilo se v ní olejem nebo petrolejem."],
-    [5, "Kdy začaly být elektrické spotřebiče v domácnostech běžné?", "ve 20. století", ["ve středověku", "v pravěku", "ve 21. století"], "Nejdřív jen v bohatých domácnostech."],
-    [5, "Který vynález umožnil posílat zprávy na dálku bez drátů?", "rádio", ["telegraf", "gramofon", "psací stroj"], "Rádio vysílá přes vlny."],
+    [5,"Ve kterém století se v českých domácnostech běžně rozšířily elektrické spotřebiče, jako je lednička?","ve 20. století",["ve středověku","v pravěku","ve 21. století"],"Ve 20. století se s rozvojem elektrické sítě rozšířily v domácnostech i elektrické spotřebiče."],
+    [5,"Který přístroj umožnil doma poslouchat bezdrátově vysílané zprávy a hudbu?","rádio",["drátový telegraf","gramofon","psací stroj"],"Rádio přijímá vysílaný zvuk pomocí rádiových vln. Gramofon přehrává nahrávku z desky."],
   ],
 
   // ---------------- Kalendář a rok ----------------
@@ -32,8 +32,8 @@ module.exports = { extra: {
     [1, "Co je přestávka?", "pauza mezi vyučovacími hodinami", ["konec školy", "začátek školy", "domácí úkol"], "Děti si odpočinou."],
     [1, "Co je známka ve škole?", "hodnocení, jak žák zvládl učivo", ["cena za učení", "razítko do žákovské", "počet dětí ve třídě"], "Od jedničky do pětky."],
     [2, "Kdy bývají vánoční prázdniny?", "na konci prosince", ["v červenci", "v září", "v květnu"], "Kolem Vánoc a Nového roku."],
-    [3, "Co je rozvrh hodin?", "plán, kdy se která hodina učí", ["seznam žáků", "seznam učebnic", "pravidla chování"], "Visí ve třídě."],
-    [5, "Co znamená Komenského myšlenka „škola hrou“?", "děti se mají učit hravou formou", ["ve škole se jen hraje a neučí", "škola má být zavřená", "děti se učí jen doma"], "Učení má bavit."],
-    [5, "Co je Orbis pictus?", "Komenského učebnice Svět v obrazech", ["kniha o astronomii", "kronika českých dějin", "slovník latiny"], "První obrázková učebnice."],
+    [3,"Co je rozvrh hodin?","plán, kdy se která hodina učí",["seznam žáků","seznam učebnic","pravidla chování"],"V rozvrhu najdeš například to, který den a kterou hodinu máš matematiku."],
+    [5,"Co dnes obvykle myslíme výrazem „škola hrou“, spojovaným s Komenským?","děti se mají učit hravou formou",["ve škole se jen hraje a neučí","škola má být zavřená","děti se učí jen doma"],"Při hře se můžeme i učit, například předvádět různé role. Komenský ve škole využíval i divadlo."],
+    [5,"Co je Komenského dílo Orbis pictus?","obrázková učebnice Svět v obrazech",["sbírka básní o astronomii","kronika českých dějin","čistě textový seznam slov bez obrázků"],"Komenský představil různé části světa pomocí obrázků a popisků. Tak spojoval slova s věcmi, které označují."],
   ],
 } };

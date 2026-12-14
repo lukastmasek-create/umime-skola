@@ -116,39 +116,9 @@ module.exports = {
       ]
     ],
     "dej-6-narodni-obrozeni": [
-      [
-        1,
-        "Kdy probíhalo národní obrození?",
-        "konec 18. a první polovina 19. století",
-        [
-          "15. století",
-          "17. století",
-          "20. století"
-        ],
-        "Obrození."
-      ],
-      [
-        1,
-        "Kdo byl Karel Havlíček Borovský?",
-        "novinář a básník",
-        [
-          "historik",
-          "malíř",
-          "hudební skladatel"
-        ],
-        "Havlíček."
-      ],
-      [
-        1,
-        "Kde se hrála hra Fidlovačka?",
-        "v Praze (Stavovské divadlo)",
-        [
-          "v Brně",
-          "v Plzni",
-          "v Ostravě"
-        ],
-        "Praha 1834."
-      ],
+      [1,"Do které doby spadá hlavní období českého národního obrození?","na konec 18. a do první poloviny 19. století",["do 15. století","do 17. století","do druhé poloviny 20. století"],"Koncem 18. století a v první polovině 19. století vznikaly české časopisy, slovníky i divadelní hry. Hnutí se rozvíjelo postupně."],
+      [1,"Kdo byl Karel Havlíček Borovský?","novinář a básník",["historik","malíř","hudební skladatel"],"Karel Havlíček Borovský psal novinové články i satirické básně. Byl například redaktorem Národních novin."],
+      [1,"Kde měla v roce 1834 premiéru Tylova Fidlovačka?","v Praze ve Stavovském divadle",["v Brně","v Plzni","v Ostravě"],"Ve Stavovském divadle tehdy poprvé zazněla i píseň Kde domov můj. Později se hra uváděla také jinde."],
       [
         2,
         "Co znamená národní obrození?",
@@ -160,241 +130,31 @@ module.exports = {
         ],
         "Obrození."
       ],
-      [
-        2,
-        "Kdo byl Josef Jungmann?",
-        "jazykovědec a překladatel",
-        [
-          "historik",
-          "malíř",
-          "skladatel"
-        ],
-        "Jungmann."
-      ],
-      [
-        3,
-        "Kdo napsal báseň Křest svatého Vladimíra?",
-        "Karel Havlíček Borovský",
-        [
-          "Karel Hynek Mácha",
-          "Karel Jaromír Erben",
-          "Josef Kajetán Tyl"
-        ],
-        "Havlíček."
-      ],
-      [
-        3,
-        "Kdo složil operu Libuše?",
-        "Bedřich Smetana",
-        [
-          "Antonín Dvořák",
-          "Leoš Janáček",
-          "František Škroup"
-        ],
-        "Smetana 1872."
-      ],
-      [
-        4,
-        "Kdo byl Václav Hanka?",
-        "filolog spojený s rukopisy",
-        [
-          "malíř",
-          "skladatel",
-          "politik"
-        ],
-        "Hanka."
-      ],
-      [
-        4,
-        "Kdo byl Jan Evangelista Purkyně?",
-        "fyziolog a vědec",
-        [
-          "básník",
-          "malíř",
-          "politik"
-        ],
-        "Purkyně."
-      ],
-      [
-        4,
-        "Co byla Matice česká?",
-        "spolek pro vydávání českých knih",
-        [
-          "škola",
-          "divadlo",
-          "politická strana"
-        ],
-        "Matice česká 1831."
-      ],
-      [
-        5,
-        "Kdo byl Karel Slavoj Amerling?",
-        "pedagog a zakladatel školy",
-        [
-          "básník",
-          "malíř",
-          "lékař"
-        ],
-        "Amerling."
-      ],
-      [
-        5,
-        "Co znamená myšlenka slovanské vzájemnosti?",
-        "sbližování slovanských národů",
-        [
-          "spojenectví s Německem",
-          "kolonizace",
-          "církevní unie"
-        ],
-        "Slovanská vzájemnost."
-      ],
-      [
-        5,
-        "Kdy bylo Národní divadlo otevřeno po požáru?",
-        "v roce 1883",
-        [
-          "v roce 1881",
-          "v roce 1890",
-          "v roce 1848"
-        ],
-        "1883."
-      ],
-      [
-        5,
-        "Kdo byl Josef Mánes?",
-        "malíř",
-        [
-          "básník",
-          "skladatel",
-          "historik"
-        ],
-        "Mánes."
-      ]
+      [2,"V jakých rolích se Josef Jungmann podílel na rozvoji české slovní zásoby?","jako jazykovědec a překladatel",["jako malíř a sochař","jako hudebník a skladatel","jako architekt a stavitel divadel"],"Jungmann vytvářel překlady i rozsáhlý česko-německý slovník. Podílel se tak na rozvoji české slovní zásoby."],
+      [3,"Kdo napsal báseň Křest svatého Vladimíra?","Karel Havlíček Borovský",["Karel Hynek Mácha","Karel Jaromír Erben","Josef Kajetán Tyl"],"Křest svatého Vladimíra patří k satirickým básním Karla Havlíčka Borovského. Autor v něm zesměšňuje způsoby vlády."],
+      [3,"Kdo složil operu Libuše?","Bedřich Smetana",["Antonín Dvořák","Leoš Janáček","František Škroup"],"Bedřich Smetana složil slavnostní operu Libuše. Zazněla při prvním otevření Národního divadla roku 1881."],
+      [4,"Které označení vystihuje práci Václava Hanky se starými českými texty?","filolog spojovaný s Rukopisem královédvorským",["malíř divadelních kulis","hudební skladatel","sochař pomníků"],"Václav Hanka se věnoval jazyku i starším textům. Oznámil nález Rukopisu královédvorského."],
+      [4,"Ve kterém vědním oboru se Jan Evangelista Purkyně proslavil výzkumem činnosti lidského těla?","ve fyziologii",["v geologii","v astronomii","v dějepise"],"Purkyně byl lékař a fyziolog. Studoval například stavbu nervové soustavy a lidské vidění."],
+      [4,"Co byla Matice česká?","spolek pro vydávání českých knih",["škola","divadlo","politická strana"],"Matice česká vznikla roku 1831 při tehdejším muzeu. Podporovala vydávání odborných a dalších knih v češtině."],
+      [5,"Jakou činností se Karel Slavoj Amerling zapsal do dějin školství?","založením vzdělávacího ústavu Budeč",["stavbou Národního divadla","složením státní hymny","napsáním Kytice"],"Amerling byl lékař i pedagog. V Praze založil vzdělávací ústav Budeč."],
+      [5,"Co v době obrození vyjadřovala myšlenka slovanské vzájemnosti?","sbližování slovanských národů",["spojenectví s Německem","kolonizace","církevní unie"],"Slovanská vzájemnost znamenala podporu kontaktů a spolupráce mezi slovanskými národy, například v literatuře."],
+      [5,"Ve kterém roce se po požáru znovu otevřelo pražské Národní divadlo?","v roce 1883",["v roce 1881","v roce 1890","v roce 1848"],"Poprvé bylo divadlo otevřeno v roce 1881. Po požáru a opravách se slavnostně otevřelo znovu roku 1883."],
+      [5,"Kdo byl Josef Mánes?","malíř",["básník","skladatel","historik"],"Josef Mánes byl malíř. Pro pražský orloj vytvořil kalendářní desku s výjevy ze života lidí během roku."]
     ],
     "dej-6-prumyslova-revoluce": [
-      [
-        1,
-        "Co je to továrna?",
-        "budova s velkovýrobou",
-        [
-          "dílna jednoho mistra",
-          "sklad",
-          "tržnice"
-        ],
-        "Továrna."
-      ],
-      [
-        1,
-        "Kdo pracoval v dolech?",
-        "horníci",
-        [
-          "rolníci",
-          "rytíři",
-          "kupci"
-        ],
-        "Horníci."
-      ],
+      [1,"Který popis vystihuje továrnu z doby průmyslové revoluce?","výrobní podnik s dělbou práce a využitím strojů",["dílna jednoho mistra","sklad","tržnice"],"Výroba byla soustředěna na jednom místě a dělníci při ní často obsluhovali stroje. Sklad slouží především k uchovávání zboží."],
+      [1,"Jak se souhrnně nazývají lidé, jejichž povoláním je dobývání uhlí v dolech?","horníci",["rolníci","rytíři","kupci"],"Horníci získávají z ložisek například uhlí. Pracují při těžbě nerostných surovin."],
       [2,"S kým je spojen elektrický telegraf předvedený roku 1844 na lince mezi Washingtonem a Baltimorem?","se Samuelem Morsem",["s Thomasem Edisonem","s Georgem Stephensonem","s Jamesem Wattem"],"Samuel Morse se svými spolupracovníky vyvinul telegrafní systém vznikající v USA. Existovala i další řešení telegrafie."],
-      [
-        2,
-        "Co je to železnice?",
-        "dráha pro vlaky",
-        [
-          "silnice",
-          "vodní kanál",
-          "přístav"
-        ],
-        "Železnice."
-      ],
+      [2,"Co je to železnice?","dráha pro vlaky",["silnice","vodní kanál","přístav"],"Železnici tvoří například koleje a nádraží. Vlaky po ní přepravují osoby i náklady."],
       [3,"Který vynálezce získal v roce 1876 americký patent spojený s telefonem?","Alexander Graham Bell",["Samuel Morse","James Watt","George Stephenson"],"Alexander Graham Bell získal v USA roku 1876 významný patent na telefon. Vývoj telefonie měl více průkopníků."],
-      [
-        3,
-        "Kdo zdokonalil žárovku?",
-        "Thomas Edison",
-        [
-          "Nikola Tesla",
-          "Alexander Bell",
-          "George Stephenson"
-        ],
-        "Edison."
-      ],
-      [
-        3,
-        "Co je to parník?",
-        "loď poháněná parním strojem",
-        [
-          "plachetnice",
-          "ponorka",
-          "vory"
-        ],
-        "Parník."
-      ],
-      [
-        4,
-        "Co je to manufaktura?",
-        "dílna s ruční výrobou a dělbou práce",
-        [
-          "továrna se stroji",
-          "obchod",
-          "sklad"
-        ],
-        "Manufaktura."
-      ],
-      [
-        4,
-        "Co jsou odbory?",
-        "organizace hájící práva dělníků",
-        [
-          "politická strana",
-          "armáda",
-          "cech"
-        ],
-        "Odbory."
-      ],
-      [
-        4,
-        "Proč pracovaly v továrnách i děti?",
-        "byla to levná pracovní síla",
-        [
-          "byla to zábava",
-          "byly povinné školy",
-          "byl to zákon"
-        ],
-        "Dětská práce."
-      ],
-      [
-        5,
-        "Co je to kapitalismus?",
-        "hospodářství se soukromým vlastnictvím",
-        [
-          "státní plánování",
-          "cechovní výroba",
-          "naturalní hospodářství"
-        ],
-        "Kapitalismus."
-      ],
-      [
-        5,
-        "Kdo kritizoval kapitalismus a napsal Kapitál?",
-        "Karel Marx",
-        [
-          "Adam Smith",
-          "James Watt",
-          "Robert Owen"
-        ],
-        "Marx."
-      ],
-      [
-        5,
-        "Co je to elektrifikace?",
-        "zavádění elektřiny do praxe",
-        [
-          "zavádění páry",
-          "stavba kanálů",
-          "rozvoj železnic"
-        ],
-        "Elektrifikace."
-      ]
+      [3,"Který americký vynálezce se svým týmem přispěl k rozšíření prakticky použitelné žárovky s uhlíkovým vláknem v roce 1879?","Thomas Edison",["Nikola Tesla","Alexander Bell","George Stephenson"],"Thomas Edison a jeho spolupracovníci navázali na starší pokusy různých vynálezců. Žárovku dále zdokonalili."],
+      [3,"Co rozlišovalo parník od lodi poháněné pouze větrem v plachtách?","využíval parní pohon",["nemohl mít trup","plul pouze po souši","vyžadoval výhradně lidské veslování"],"Na parníku se energie páry využívala k pohonu lodi. Nebyl proto odkázán jen na vítr."],
+      [4,"Který popis odpovídá manufaktuře?","dílna s ruční výrobou a dělbou práce",["továrna se stroji","obchod","sklad"],"Manufaktura soustřeďovala více lidí, kteří se dělili o jednotlivé úkony. Převažovala v ní ruční práce."],
+      [4,"Co jsou odbory v pracovním prostředí?","organizace hájící práva a zájmy zaměstnanců",["politická strana","armáda","cech"],"Zaměstnanci se sdružují v odborech, aby mohli společně jednat například o mzdách a pracovních podmínkách."],
+      [4,"Proč podnikatelé v počátcích průmyslové revoluce často zaměstnávali i děti?","mohli jim platit nižší mzdu než dospělým",["dětskou práci nařizoval všem továrnám zákon","děti měly zaručený vyšší plat než dospělí","všechny děti měly vlastní továrnu"],"Děti často dostávaly nižší mzdu než dospělí. Náročná práce jim mohla bránit ve vzdělávání."],
+      [5,"Která možnost nejlépe vystihuje kapitalismus v době průmyslové revoluce?","hospodářství založené na soukromém vlastnictví výroby a podnikání za účelem zisku",["státní plánování","cechovní výroba","naturální hospodářství"],"Podnikatelé například investovali peníze do soukromých továren. Prodejem výrobků se snažili dosáhnout zisku."],
+      [5,"Kdo je autorem prvního svazku díla Kapitál, v němž rozebíral a kritizoval kapitalistické hospodářství?","Karel Marx",["Adam Smith","James Watt","Robert Owen"],"Karel Marx zkoumal například vztahy mezi námezdní prací a kapitálem. První svazek Kapitálu vyšel roku 1867."],
+      [5,"Co je to elektrifikace?","zavádění elektřiny do praxe",["zavádění páry","stavba kanálů","rozvoj železnic"],"Elektrifikace znamená rozšiřování využití elektřiny. Příkladem je zavedení elektrického osvětlení nebo pohonu tramvají."]
     ],
     "dej-6-prvni-svetova-valka": [
       [
@@ -419,17 +179,7 @@ module.exports = {
         ],
         "Zákopová válka."
       ],
-      [
-        2,
-        "Který stát patřil k Dohodě?",
-        "Francie",
-        [
-          "Německo",
-          "Rakousko-Uhersko",
-          "Osmanská říše"
-        ],
-        "Dohoda."
-      ],
+      [2,"Který z uvedených států patřil k předválečné Trojdohodě?","Francie",["Německo","Rakousko-Uhersko","Itálie"],"Francie spolu s Ruskem a Velkou Británií tvořila Trojdohodu. Itálie patřila před válkou k Trojspolku."],
       [
         2,
         "Co byla Brusilovova ofenzíva?",
@@ -452,17 +202,7 @@ module.exports = {
         ],
         "1917."
       ],
-      [
-        3,
-        "Co byl Brestlitevský mír?",
-        "mír Ruska s Německem",
-        [
-          "mír s Rakouskem",
-          "příměří na západě",
-          "dohoda o koloniích"
-        ],
-        "1918."
-      ],
+      [3,"S kým uzavřelo sovětské Rusko v březnu 1918 brestlitevský mír?","s Německem, Rakouskem-Uherskem, Bulharskem a Osmanskou říší",["pouze s Německem","s Francií a Velkou Británií","s Itálií a Švýcarskem"],"Na jedné straně bylo Rusko, na druhé všechny čtyři ústřední mocnosti. Nešlo jen o dvoustrannou smlouvu s Německem."],
       [
         4,
         "Kdo byl Tomáš Garrigue Masaryk?",
@@ -474,17 +214,7 @@ module.exports = {
         ],
         "Masaryk."
       ],
-      [
-        4,
-        "Co byla Clevelandská dohoda?",
-        "dohoda o uspořádání ČSR z roku 1915",
-        [
-          "mírová smlouva",
-          "vojenská dohoda",
-          "obchodní smlouva"
-        ],
-        "Cleveland 1915."
-      ],
+      [4,"Co dohodly české a slovenské krajanské organizace v Clevelandu roku 1915?","plán společného státu Čechů a Slováků",["vznik samostatné České republiky bez Slovenska","vstup do Evropské unie","rozdělení Československa na dva státy"],"Clevelandská dohoda byla plánem na společný stát. Československo tehdy ještě neexistovalo."],
       [
         5,
         "Kolik vojáků přibližně zemřelo v první světové válce?",
@@ -553,17 +283,7 @@ module.exports = {
         ],
         "Polsko."
       ],
-      [
-        2,
-        "Co je to protektorát?",
-        "okupované území s vlastní správou",
-        [
-          "nezávislý stát",
-          "kolonie",
-          "vojenský okres"
-        ],
-        "Protektorát."
-      ],
+      [2,"Jaké postavení měl Protektorát Čechy a Morava ve vztahu k nacistickému Německu?","měl vlastní orgány, ale rozhodující moc mělo Německo",["byl zcela nezávislým státem","byl členským státem Evropské unie","byl rovnoprávným členem svazku dvou republik"],"Protektorátní orgány měly omezené pravomoci. Rozhodující slovo měly německé úřady."],
       [
         2,
         "Kdo provedl atentát na Heydricha?",
@@ -608,17 +328,7 @@ module.exports = {
         ],
         "Gottwald."
       ],
-      [
-        4,
-        "Co je to normalizace?",
-        "období po roce 1968",
-        [
-          "období pražského jara",
-          "poválečná obnova",
-          "reformy 60. let"
-        ],
-        "Normalizace."
-      ],
+      [4,"Co označuje normalizace v československých dějinách po roce 1968?","obnovování přísné kontroly KSČ a potlačování předchozích reforem",["návrat k demokratické soutěži politických stran","vznik první republiky","vstup do Evropské unie"],"Režim při normalizaci rušil řadu změn pražského jara. Pro tuto dobu byla typická přísná kontrola veřejného života."],
       [
         4,
         "Co byla Charta 77?",
@@ -665,116 +375,16 @@ module.exports = {
       ]
     ],
     "dej-6-sametova-revoluce": [
-      [
-        1,
-        "Kdo byl Alexandr Dubček?",
-        "politik pražského jara",
-        [
-          "první prezident",
-          "disident",
-          "generál"
-        ],
-        "Dubček."
-      ],
-      [
-        1,
-        "Co je to demonstrace?",
-        "veřejný protest",
-        [
-          "slavnost",
-          "volba",
-          "soud"
-        ],
-        "Demonstrace."
-      ],
-      [
-        1,
-        "Kdy vznikla Charta 77?",
-        "v roce 1977",
-        [
-          "v roce 1968",
-          "v roce 1989",
-          "v roce 1993"
-        ],
-        "1977."
-      ],
-      [
-        3,
-        "Kdy se konaly první svobodné volby po revoluci?",
-        "v roce 1990",
-        [
-          "v roce 1989",
-          "v roce 1992",
-          "v roce 1993"
-        ],
-        "1990."
-      ],
-      [
-        3,
-        "Co je to federace?",
-        "státní uspořádání Čechů a Slováků",
-        [
-          "unie s Polskem",
-          "konfederace",
-          "kolonie"
-        ],
-        "Federace."
-      ],
-      [
-        4,
-        "Kdo byl prezidentem ČR po Havlovi?",
-        "Václav Klaus",
-        [
-          "Miloš Zeman",
-          "Petr Pithart",
-          "Alexandr Dubček"
-        ],
-        "Klaus."
-      ],
-      [
-        4,
-        "Co je to lustrace?",
-        "prověrka spolupráce s StB",
-        [
-          "volba prezidenta",
-          "soudní proces",
-          "ekonomická reforma"
-        ],
-        "Lustrace."
-      ],
-      [
-        4,
-        "Co byla kupónová privatizace?",
-        "převod státního majetku na občany",
-        [
-          "znárodnění",
-          "zavedení daní",
-          "měnová reforma"
-        ],
-        "Kupónová privatizace."
-      ],
-      [
-        5,
-        "Kdo byl prvním předsedou vlády ČR?",
-        "Václav Klaus",
-        [
-          "Petr Pithart",
-          "Miloš Zeman",
-          "Václav Havel"
-        ],
-        "Klaus 1993."
-      ],
-      [
-        5,
-        "Co je Ústava ČR?",
-        "základní zákon státu z roku 1992",
-        [
-          "vládní nařízení",
-          "mezinárodní smlouva",
-          "zákon o volbách"
-        ],
-        "Ústava 1992."
-      ],
+      [1,"Které reformní období je spojené s působením Alexandra Dubčeka v čele KSČ v roce 1968?","pražské jaro",["národní obrození","první republika","období vlády Marie Terezie"],"Alexander Dubček byl jednou z hlavních postav pražského jara. Tehdy se část společnosti snažila prosadit reformy."],
+      [1,"Co v politickém životě znamená demonstrace?","veřejné shromáždění lidí vyjadřujících názor nebo požadavek",["slavnost","volba","soud"],"Demonstrace může například vyjadřovat nesouhlas s rozhodnutím vlády. Lidé tak ale mohou vyslovit také podporu."],
+      [1,"Ve kterém roce bylo zveřejněno první prohlášení Charty 77?","v roce 1977",["v roce 1968","v roce 1989","v roce 1993"],"Prohlášení bylo zveřejněno v lednu 1977. Upozorňovalo na nedodržování lidských práv."],
+      [3,"Ve kterém roce se po sametové revoluci konaly první svobodné volby do Federálního shromáždění?","v roce 1990",["v roce 1989","v roce 1992","v roce 1993"],"V červnu 1990 mohli voliči vybírat z více soupeřících politických stran. Od listopadu 1989 uplynulo několik měsíců."],
+      [3,"Co znamenalo, že Československo bylo v letech 1969 až 1992 federací?","česká a slovenská republika tvořily společný stát se společnými i vlastními orgány",["bylo součástí Polska","tvořila je jediná obec","bylo zámořskou kolonií"],"Ve federaci si část pravomocí ponechávají jednotlivé republiky a část patří společným orgánům. Československá federace měla dvě republiky."],
+      [4,"Kdo roku 2003 vystřídal Václava Havla ve funkci prezidenta České republiky?","Václav Klaus",["Miloš Zeman","Petr Pithart","Alexandr Dubček"],"Václav Klaus se stal českým prezidentem v roce 2003. Předtím působil také jako premiér."],
+      [4,"Co znamená pojem lustrace v souvislosti s některými veřejnými funkcemi po roce 1989?","prověřování zákonných podmínek týkajících se působení za minulého režimu",["volba prezidenta","soudní proces","ekonomická reforma"],"Lustrační osvědčení se týká mimo jiné některých vazeb na bývalou Státní bezpečnost. Nejde o volby ani o soudní rozsudek."],
+      [4,"Podle čeho poznáš kuponovou privatizaci v 90. letech?","za investiční body bylo možné získat akcie podniků",["stát přebíral soukromé podniky","zaváděla se nová daň","měnila se měnová jednotka"],"Lidé mohli získat podíl v privatizovaných podnicích. Využívali k tomu body z kuponových knížek."],
+      [5,"Kdo vedl českou vládu na přelomu let 1992 a 1993 při rozdělení Československa?","Václav Klaus",["Petr Pithart","Miloš Zeman","Václav Havel"],"Kabinet Václava Klause začal působit už v roce 1992. Po vzniku samostatné České republiky pokračoval ve své činnosti."],
+      [5,"Která možnost vystihuje Ústavu České republiky přijatou koncem roku 1992?","základní zákon upravující uspořádání státu",["vládní nařízení","mezinárodní smlouva","zákon o volbách"],"Ústava byla přijata v prosinci 1992 a nabyla účinnosti 1. ledna 1993. Vymezuje mimo jiné působnost státních orgánů."],
       [
         5,
         "Co je Evropská unie?",

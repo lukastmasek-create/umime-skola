@@ -20,16 +20,16 @@ module.exports = {
       [5,"Oxidační číslo prvku se snížilo z +III na +II. Jak nazýváme tuto změnu?","redukce",["oxidace","neutralizace","hydrolýza"],"Pokles oxidačního čísla odpovídá redukci. Zvýšení by odpovídalo oxidaci."],
     ],
     "chem-kyseliny-zasady": [
-      [2, "Jaké pH má kyselý roztok?", "menší než 7", ["větší než 7", "přesně 14", "nelze určit"], "Kyseliny mají pH nižší než 7."],
-      [3, "Jak se nazývá reakce kyseliny se zásadou?", "neutralizace", ["oxidace", "hydratace", "krystalizace"], "Při neutralizaci vzniká sůl a voda."],
+      [2,"Jaké pH má kyselý vodný roztok při 25 °C?","menší než 7",["větší než 7","přesně 14","nelze určit"],"Při 25 °C je neutrální pH přibližně 7. Nižší hodnota odpovídá kyselému roztoku."],
+      [3,"Jak označujeme reakci, při které kyselina reaguje s hydroxidem za vzniku soli a vody?","neutralizace",["oxidace","hydratace","krystalizace"],"Tento příklad acidobazické reakce se nazývá neutralizace. Voda vzniká reakcí kyselých a hydroxidových iontů."],
       [4, "Jaký vzorec má kyselina chlorovodíková?", "HCl", ["NaCl", "H₂SO₄", "NaOH"], "Kyselina chlorovodíková je HCl."],
       [5, "Jaký vzorec má hydroxid sodný?", "NaOH", ["NaCl", "Na₂O", "HNO₃"], "Hydroxid sodný je NaOH."],
     ],
     "chem-uhlovodiky-organika": [
       [2, "Který alkan má jeden atom uhlíku?", "methan", ["ethan", "propan", "butan"], "Methan je nejjednodušší alkan."],
-      [3, "Jaký je vzorec methanu?", "CH₄", ["C₂H₆", "C₂H₄", "CO₂"], "Methan je CH₄."],
-      [4, "Jak se nazývá nenasycený uhlovodík s jednou dvojnou vazbou?", "alken", ["alkan", "alkohol", "karboxylová kyselina"], "Alkeny mají dvojnou vazbu C=C."],
-      [5, "Který alkohol je obsažen v alkoholických nápojích?", "ethanol", ["methanol", "propanol", "glycerol"], "Ethanol je alkohol v pivu a víně."],
+      [3,"Uhlík v metanu vytváří čtyři jednoduché vazby s atomy vodíku. Který zápis tomu odpovídá?","CH₄",["C₂H₆","C₂H₄","CO₂"],"Jeden atom uhlíku má značku C a čtyři vodíky vyjádříme jako H₄. Sumární vzorec je CH₄."],
+      [4,"Jak se nazývá uhlovodík s otevřeným řetězcem, jednou dvojnou vazbou mezi uhlíky a jinak pouze jednoduchými vazbami?","alken",["alkan","alkohol","karboxylová kyselina"],"Alken obsahuje vazbu C=C. U alkanů jsou naopak všechny vazby jednoduché."],
+      [5,"Který jednosytný alkohol se dvěma atomy uhlíku je hlavní alkoholovou složkou běžných alkoholických nápojů?","ethanol",["methanol","propanol","glycerol"],"Etanol neboli ethanol má vzorec C₂H₅OH. Základní předpona et- označuje dva atomy uhlíku."],
     ],
   },
 };

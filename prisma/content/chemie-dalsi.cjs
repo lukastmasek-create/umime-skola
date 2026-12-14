@@ -105,21 +105,21 @@ module.exports = {
       section: "Organická chemie",
       grade: 9,
       qs: [
-        [1,"Která živina je hlavním zdrojem energie?","Sacharidy",["Vitamíny","Voda","Minerály"],"Sacharidy jsou hlavní zdroj energie."],
+        [1,"Která z uvedených složek běžné stravy může člověku přímo dodávat využitelnou energii?","Sacharidy",["Vitamíny","Voda","Minerály"],"Při zpracování sacharidů tělo získává energii. Voda, vitaminy ani minerální látky samy o sobě energii nedodávají."],
         [1,"Z čeho jsou tvořeny bílkoviny?","Z aminokyselin",["Z cukrů","Z tuků","Z vody"],"Bílkoviny jsou polypeptidy."],
-        [1,"Který sacharid je cukr hroznový (glukóza)?","C6H12O6",["C12H22O11","(C6H10O5)n","C2H5OH"],"Glukóza má sumární vzorec C6H12O6."],
-        [2,"Jaký sacharid je polysacharid zásobní látky v rostlinách?","Škrob",["Glukóza","Sacharóza","Fruktóza"],"Škrob je zásobní polysacharid."],
-        [2,"Jaký je hlavní stavební prvek tuků?","Glycerol a mastné kyseliny",["Aminokyseliny","Glukóza a voda","Dusík a fosfor"],"Tuky jsou estery glycerolu."],
-        [2,"Z čeho jsou tvořeny sacharidy hlavně?","Uhlík, vodík a kyslík",["Dusík a síra","Sodík a chlor","Železo a měď"],"Sacharidy mají vzorec Cn(H2O)m."],
+        [1,"Jaký je sumární vzorec glukózy neboli hroznového cukru?","C₆H₁₂O₆",["C₁₂H₂₂O₁₁","(C₆H₁₀O₅)ₙ","C₂H₅OH"],"V molekule glukózy je šest atomů uhlíku, dvanáct atomů vodíku a šest atomů kyslíku."],
+        [2,"Který z uvedených sacharidů je typickým zásobním polysacharidem rostlin?","Škrob",["Glukóza","Sacharóza","Fruktóza"],"Rostliny ukládají zásobní látky například ve formě škrobu. Jeho dlouhé řetězce jsou sestavené z glukózových jednotek."],
+        [2,"Které složky tvoří základ molekuly běžného tuku, tedy triacylglycerolu?","Glycerol a mastné kyseliny",["Aminokyseliny","Glukóza a voda","Dusík a fosfor"],"Triacylglycerol je ester glycerolu a tří mastných kyselin. Nejde o jediný chemický prvek."],
+        [2,"Které tři chemické prvky jsou zastoupeny v glukóze, sacharóze i škrobu?","Uhlík, vodík a kyslík",["Uhlík, dusík a síra","Sodík, vodík a chlor","Železo, kyslík a měď"],"Všechny tři uvedené sacharidy obsahují uhlík, vodík a kyslík. Obecný poměr vodíku a kyslíku 2 : 1 však nelze předpokládat pro všechny sacharidy a jejich deriváty."],
         [3,"Který sacharid je disacharid?","Sacharóza",["Glukóza","Škrob","Celulóza"],"Sacharóza se skládá ze dvou monosacharidů."],
         [3,"Co je celulóza?","Polysacharid tvořící buněčné stěny rostlin",["Tuk v mléce","Bílkovina krve","Vitamin"],"Celulóza je stavební látka rostlinných buněk."],
-        [3,"Co vzniká hydrolýzou bílkovin?","Aminokyseliny",["Glukóza","Mastné kyseliny","Glycerol"],"Hydrolýza rozkládá bílkoviny na aminokyseliny."],
-        [3,"Jak se nazývá vazba mezi aminokyselinami v bílkovině?","Peptidová",["Iontová","Kovová","Vodíková"],"Peptidová vazba spojuje aminokyseliny."],
-        [4,"Které tuky jsou nasycené?","Tuky bez dvojných vazeb v řetězci",["Tuky s dvojnými vazbami","Oleje rostlinné","Tuky z ryb"],"Nasycené mastné kyseliny mají jen jednoduché vazby."],
+        [3,"Které stavební jednotky získáme úplným rozštěpením všech peptidových vazeb v bílkovině?","Aminokyseliny",["Glukóza","Mastné kyseliny","Glycerol"],"Bílkovinný řetězec je složen z aminokyselin. Při částečném rozštěpení mohou zůstat kratší řetězce, při úplném jsou jednotlivé aminokyseliny oddělené."],
+        [3,"Která vazba spojuje sousední aminokyseliny v hlavním řetězci bílkoviny?","Peptidová",["Iontová","Kovová","Vodíková"],"Peptidová vazba spojuje aminokyseliny do řetězce. Jiné vazby a přitažlivé síly, například vodíkové vazby, se podílejí na jeho prostorovém uspořádání."],
+        [4,"Co znamená, že je mastná kyselina nasycená?","Mezi atomy uhlíku v jejím řetězci jsou jen jednoduché vazby",["V řetězci je právě jedna vazba C=C","V řetězci je několik vazeb C=C","Řetězec neobsahuje žádný uhlík"],"Rozhodují vazby mezi atomy uhlíku. Dvojná vazba mezi uhlíkem a kyslíkem v karboxylové skupině se zde nepočítá."],
         [4,"Jak se nazývá reakce tuku s hydroxidem sodným?","Zmýdelnění",["Esterifikace","Hydrogenace","Polymerace"],"Zmýdelněním vzniká mýdlo a glycerol."],
-        [4,"Který prvek je v bílkovinách navíc oproti sacharidům?","Dusík",["Uhlík","Kyslík","Vodík"],"Bílkoviny obsahují dusík."],
-        [5,"Jaký je sumární vzorec škrobu (monomer glukóza)?","(C6H10O5)n",["C6H12O6","C12H22O11","C2H6O"],"Škrob je polymer glukózy."],
-        [5,"Co je podstatou enzymů z hlediska chemické povahy?","Bílkoviny",["Tuky","Sacharidy","Minerály"],"Enzymy jsou bílkovinné katalyzátory."]
+        [4,"Který prvek najdeme ve všech běžných bílkovinách, ale ne v glukóze, sacharóze ani škrobu?","Dusík",["Uhlík","Kyslík","Vodík"],"Aminokyseliny v bílkovinách obsahují dusík. Ve třech zmíněných sacharidech jsou jen uhlík, vodík a kyslík."],
+        [5,"Který zápis se běžně používá pro polymerní řetězec škrobu s n opakujícími se jednotkami?","(C₆H₁₀O₅)ₙ",["C₆H₁₂O₆","C₁₂H₂₂O₁₁","C₂H₆O"],"Škrob obsahuje opakující se jednotky odvozené od glukózy. Zápis v závorce představuje jednotku řetězce, nikoli volnou molekulu glukózy."],
+        [5,"Do které skupiny látek patří většina enzymů?","Bílkoviny",["Tuky","Sacharidy","Minerály"],"Většina enzymů jsou bílkoviny, které urychlují chemické reakce. Existují i výjimky, například některé molekuly RNA s katalytickou funkcí."]
       ]
     }
   ]

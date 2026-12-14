@@ -44,226 +44,26 @@ module.exports = {
       [4,"„12. května. Dnes jsem poprvé plaval bez kruhu. Měl jsem radost.“ K čemu by takový osobní zápis s datem patřil?","k osobnímu deníku",["k obsahu knihy","k rejstříku","k tiráži"],"Do osobního deníku si lidé zapisují události a své pocity."]
     ],
     "lit-2-ceske-pohadky-autori": [
-      [
-        1,
-        "Kdo napsal pohádku O Smolíčkovi?",
-        "Božena Němcová",
-        [
-          "Karel Čapek",
-          "Josef Lada",
-          "Karel Jaromír Erben"
-        ],
-        "Němcová sbírala lidové pohádky."
-      ],
-      [
-        1,
-        "Kdo napsal pohádku O hloupém Honzovi?",
-        "Božena Němcová",
-        [
-          "Josef Lada",
-          "Ondřej Sekora",
-          "Zdeněk Miler"
-        ],
-        "Honza jako hlupák, který uspěje."
-      ],
-      [
-        2,
-        "Který autor je známý pohádkou Tři zlaté vlasy děda Vševěda?",
-        "Karel Jaromír Erben",
-        [
-          "Božena Němcová",
-          "Karel Čapek",
-          "Josef Lada"
-        ],
-        "Erben sbíral slovanské pohádky."
-      ],
-      [
-        2,
-        "Kdo napsal knihu Pohádky z pařezové chaloupky?",
-        "Václav Čtvrtek",
-        [
-          "Josef Lada",
-          "Rudolf Čechura",
-          "Ondřej Sekora"
-        ],
-        "Křemílek a Vochomůrka."
-      ],
-      [
-        3,
-        "Kdo ilustroval Babičku a další knihy Němcové?",
-        "Adolf Kašpar (a další)",
-        [
-          "Josef Lada",
-          "Zdeněk Miler",
-          "Jiří Trnka"
-        ],
-        "Ilustrátoři Němcové se liší podle vydání."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Broučci?",
-        "Jan Karafiát",
-        [
-          "Božena Němcová",
-          "Karel Čapek",
-          "Josef Lada"
-        ],
-        "Karafiát 1876."
-      ],
-      [
-        4,
-        "Kdo napsal Pohádku máje?",
-        "Josef Kožíšek",
-        [
-          "Karel Čapek",
-          "Božena Němcová",
-          "Jiří Trnka"
-        ],
-        "Kožíšek – básník pro děti."
-      ],
-      [
-        4,
-        "Kdo napsal O chytré kmotře lišce?",
-        "Josef Lada",
-        [
-          "Rudolf Čechura",
-          "Karel Čapek",
-          "Václav Čtvrtek"
-        ],
-        "Lada psal i ilustroval."
-      ],
-      [
-        5,
-        "Co je to adaptace pohádky?",
-        "úprava staršího textu pro děti nebo divadlo",
-        [
-          "překlad do ciziny",
-          "nové vydání",
-          "zkrácení knihy"
-        ],
-        "Adaptace může měnit jazyk."
-      ],
-      [
-        5,
-        "Kdo napsal Chytré pohádky pro děti?",
-        "Jiří Žáček",
-        [
-          "Miloš Kratochvíl",
-          "Pavel Šrut",
-          "Jan Vodňanský"
-        ],
-        "Žáček píše poezii pro děti."
-      ],
-      [
-        5,
-        "Kdo je autorem Pipi Dlouhé punčochy?",
-        "Astrid Lindgrenová",
-        [
-          "Božena Němcová",
-          "Karel Čapek",
-          "Zdeněk Miler"
-        ],
-        "Švédská autorka."
-      ],
-      [
-        1,
-        "Kdo napsal pohádku O Palečkovi?",
-        "Božena Němcová",
-        [
-          "Karel Čapek",
-          "Josef Lada",
-          "Václav Čtvrtek"
-        ],
-        "Němcová sbírala lidové pohádky."
-      ],
-      [
-        2,
-        "Kdo napsal knihu Mikeš?",
-        "Josef Lada",
-        [
-          "Karel Čapek",
-          "Ondřej Sekora",
-          "Zdeněk Miler"
-        ],
-        "Kocour Mikeš."
-      ],
-      [
-        3,
-        "Který autor napsal knihu Dášeňka?",
-        "Karel Čapek",
-        [
-          "Josef Lada",
-          "Rudolf Čechura",
-          "Ondřej Sekora"
-        ],
-        "Dášeňka, život štěněte."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Káťa a Škubánek?",
-        "Josef Lada",
-        [
-          "Václav Čtvrtek",
-          "Zdeněk Miler",
-          "Ondřej Sekora"
-        ],
-        "Lada ilustroval a psal."
-      ],
-      [
-        4,
-        "Kdo napsal Honzíkovu cestu?",
-        "Bohumil Říha",
-        [
-          "Karel Čapek",
-          "Božena Němcová",
-          "Josef Lada"
-        ],
-        "Říha – moderní dětská próza."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Mach a Šebestová?",
-        "Miloš Macourek",
-        [
-          "Zdeněk Svěrák",
-          "Václav Čtvrtek",
-          "Rudolf Čechura"
-        ],
-        "Macourek – filmový scénárista."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Povídání o pejskovi a kočičce?",
-        "Josef Čapek",
-        [
-          "Karel Čapek",
-          "Josef Lada",
-          "Ondřej Sekora"
-        ],
-        "Josef Čapek – malíř a spisovatel."
-      ],
-      [
-        4,
-        "Kdo napsal knihu O letadélku Káněti?",
-        "Bohumil Říha",
-        [
-          "Josef Lada",
-          "Karel Čapek",
-          "Ondřej Sekora"
-        ],
-        "Říha – dětská próza."
-      ],
-      [
-        4,
-        "Kdo napsal příběhy o Křemílkovi a Vochomůrkovi?",
-        "Václav Čtvrtek",
-        [
-          "Josef Lada",
-          "Rudolf Čechura",
-          "Zdeněk Miler"
-        ],
-        "Pohádky z pařezové chaloupky."
-      ]
+      [1,"Kdo převyprávěl pohádku O Smolíčkovi ve sbírce Národní báchorky a pověsti?","Božena Němcová",["Karel Čapek","Josef Lada","Karel Jaromír Erben"],"Znění pohádky v této sbírce pochází od Boženy Němcové. Lidovou pohádku mohou převyprávět různí lidé."],
+      [1,"Kdo zařadil příběh O hloupém Honzovi do své sbírky Národní báchorky a pověsti?","Božena Němcová",["Josef Lada","Ondřej Sekora","Zdeněk Miler"],"Božena Němcová v této sbírce vypráví i o hloupém Honzovi. Jméno Honza se objevuje také v jiných pohádkách."],
+      [2,"Který autor ve výboru s obrázky Josefa Lady vypráví pohádku Tři zlaté vlasy děda Vševěda?","Karel Jaromír Erben",["Božena Němcová","Karel Čapek","Josef Lada"],"Pohádku o Plaváčkovi v tomto výboru zpracoval Karel Jaromír Erben. Josef Lada vytvořil obrázky."],
+      [2,"Kdo napsal Pohádky z pařezové chaloupky o dvou lesních skřítcích?","Václav Čtvrtek",["Josef Lada","Rudolf Čechura","Ondřej Sekora"],"Václav Čtvrtek vypráví v této knize o skřítcích Křemílkovi a Vochomůrkovi."],
+      [3,"Kdo vytvořil známé ilustrace k Babičce, které poprvé vyšly v roce 1903?","Adolf Kašpar",["Josef Lada","Zdeněk Miler","Jiří Trnka"],"Autorem obrázků v tomto vydání je Adolf Kašpar. K jiným vydáním Babičky kreslili obrázky i další výtvarníci."],
+      [3,"Kdo napsal knihu Broučci, která vypráví o malé broučí rodině?","Jan Karafiát",["Božena Němcová","Karel Čapek","Josef Lada"],"Autorem Broučků je Jan Karafiát. Malé světlušky v příběhu žijí v rodině a mají mnoho lidských vlastností."],
+      [4,"Slovo pohádka najdeme i v názvu románu Pohádka máje. Kdo tento román napsal?","Vilém Mrštík",["Josef Kožíšek","Karel Čapek","Josef Lada"],"Pohádku máje napsal Vilém Mrštík. Přestože má v názvu slovo pohádka, jde o román, ne o dětskou pohádku."],
+      [4,"Kdo v knize O chytré kmotře lišce spojil vlastní vyprávění s vlastními obrázky?","Josef Lada",["Rudolf Čechura","Karel Čapek","Václav Čtvrtek"],"Josef Lada byl autorem textu i obrázků. Chytrá liška tak patří stejně jako Mikeš k jeho zvířecím hrdinům."],
+      [5,"Třída převyprávěla známou pohádku pro loutkové divadlo. Jak se nazývá taková úprava příběhu pro jinou podobu?","adaptace",["dotisk stejné knihy","opis původního textu","abecední seznam postav"],"Při adaptaci se původní příběh upraví například pro jeviště nebo film. Pouhé vytištění dalších stejných knih je dotisk."],
+      [5,"Který český spisovatel je autorem Čarodějných pohádek i Pravěkých večerníčků?","Jiří Žáček",["Miloš Kratochvíl","Pavel Šrut","Jan Vodňanský"],"Oba názvy najdeš mezi díly Jiřího Žáčka. Vedle básniček pro děti psal také pohádkové příběhy."],
+      [5,"Kdo vymyslel Pipi Dlouhou punčochu, hrdinku stejnojmenné knihy přeložené do češtiny?","Astrid Lindgrenová",["Božena Němcová","Marie Majerová","Iva Procházková"],"Příběhy o Pipi napsala švédská spisovatelka Astrid Lindgrenová. Kniha se k českým dětem dostala v překladu."],
+      [1,"Kdo napsal Pohádku o Palečkovi, v níž drobný chlapec nese tatínkovi oběd na pole a kterou najdeme v souboru Básně a jiné práce?","Božena Němcová",["Karel Čapek","Josef Lada","Václav Čtvrtek"],"Tuto podobu příběhu o maličkém chlapci najdeme u Boženy Němcové. Příběhy o Palečkovi vyprávějí i jiní autoři."],
+      [2,"Na obálce knihy Mikeš máš doplnit jméno autora. Které tam patří?","Josef Lada",["Karel Čapek","Ondřej Sekora","Zdeněk Miler"],"Na obálce patří ke jménu kocoura Mikeše jméno Josef Lada. V knize o něm Lada nejen vypráví, ale také ho kreslí."],
+      [3,"Který autor napsal Dášeňku čili Život štěněte a také devět pohádek do Devatera pohádek?","Karel Čapek",["Josef Čapek","Josef Lada","Ondřej Sekora"],"Dášeňku napsal Karel Čapek. Josef připojil k bratrovu Devateru pohádek další příběh, ale autorem Dášeňky není."],
+      [3,"Hana Lamková a Josef Lamka jsou uvedeni u knihy Káťa a Škubánek z nakladatelství Albatros. Kdo je u ní uveden společně s nimi?","Libuše Koutná",["Božena Němcová","Astrid Lindgrenová","Marie Majerová"],"Albatros u této knihy uvádí trojici Hana Lamková, Josef Lamka a Libuše Koutná. Příběhy o Kátě a jejím pejskovi nenapsal Josef Lada."],
+      [4,"Který autor napsal Honzíkovu cestu a také příběh O letadélku Káněti?","Bohumil Říha",["Karel Čapek","Božena Němcová","Josef Lada"],"Obě knihy napsal Bohumil Říha. Jedna vypráví o cestě malého Honzíka, ve druhé vystupují děti a malé letadlo."],
+      [5,"Mach a Šebestová mají kouzelné sluchátko. Kdo je autorem knihy Mach a Šebestová na cestách, kterou ilustroval Adolf Born?","Miloš Macourek",["Zdeněk Svěrák","Václav Čtvrtek","Rudolf Čechura"],"Text napsal Miloš Macourek. Adolf Born vytvořil obrázky, není proto autorem samotného vyprávění."],
+      [5,"Kdo vyprávěl a nakreslil příběhy v knize Povídání o pejskovi a kočičce?","Josef Čapek",["Karel Čapek","Josef Lada","Ondřej Sekora"],"Příběhy pejska a kočičky napsal a nakreslil Josef Čapek. Jeho bratr Karel psal zase o štěněti Dášeňce."],
+      [4,"Kdo vypráví o dětech a jejich psovi v knize O letadélku Káněti?","Bohumil Říha",["Josef Lada","Karel Čapek","Ondřej Sekora"],"Bohumil Říha vypráví o dětech, jejich psovi a malém letadle. Káně je jméno letadélka."],
+      [4,"Který spisovatel vyprávěl jak o Křemílkovi s Vochomůrkou, tak o loupežníku Rumcajsovi?","Václav Čtvrtek",["Josef Lada","Rudolf Čechura","Zdeněk Miler"],"Václav Čtvrtek je autorem příběhů z pařezové chaloupky i vyprávění o Rumcajsovi a jeho rodině."]
     ],
     "lit-2-ctenari-ilustrace": [
       [

@@ -26,237 +26,27 @@ module.exports = {
       [1,"Co nejlépe vyjadřuje slovo „verš“?","jeden řádek básně",["výslovné srovnání, třeba pomocí slova jako","podobný zvuk na konci veršů","věc se chová jako člověk"],"Jeden řádek běžně zapsané básně nazýváme verš."]
     ],
     "lit-5-detektivky-holmes": [
-      [
-        1,
-        "Jak se jmenuje Holmesův největší nepřítel?",
-        "profesor Moriarty",
-        [
-          "doktor Watson",
-          "inspektor Lestrade",
-          "Mycroft Holmes"
-        ],
-        "Moriarty – Napoleon zločinu."
-      ],
-      [
-        1,
-        "Kdo je Mycroft Holmes?",
-        "Holmesův starší bratr",
-        [
-          "Holmesův syn",
-          "Holmesův učitel",
-          "Holmesův soused"
-        ],
-        "Mycroft – vládní úředník."
-      ],
-      [
-        1,
-        "Kdo napsal příběhy o Herculeu Poirotovi?",
-        "Agatha Christie",
-        [
-          "Arthur Conan Doyle",
-          "Edgar Allan Poe",
-          "Karel Čapek"
-        ],
-        "Christie – Poirot."
-      ],
-      [
-        2,
-        "Jak se jmenuje stará dáma – detektivka Agathy Christie?",
-        "Miss Marplová",
-        [
-          "Hercule Poirot",
-          "Miss Havisham",
-          "Lady Macbeth"
-        ],
-        "Miss Marplová."
-      ],
-      [
-        2,
-        "Co je to záhada v detektivce?",
-        "neobjasněná událost, kterou je třeba vyřešit",
-        [
-          "veselá příhoda",
-          "přírodní popis",
-          "milostný dopis"
-        ],
-        "Záhada – hlavní motiv."
-      ],
-      [
-        2,
-        "Kdo napsal detektivní povídky o otci Brownovi?",
-        "Gilbert Keith Chesterton",
-        [
-          "Agatha Christie",
-          "Conan Doyle",
-          "Karel Čapek"
-        ],
-        "Chesterton – otec Brown."
-      ],
-      [
-        3,
-        "Co je to krimi žánr?",
-        "příběh o zločinu a jeho vyšetřování",
-        [
-          "pohádka o zvířatech",
-          "milostný román",
-          "naučný text"
-        ],
-        "Krimi – zločin."
-      ],
-      [
-        3,
-        "Co je to vodítko (indicie)?",
-        "nepřímý důkaz vedoucí k pachateli",
-        [
-          "přímé přiznání",
-          "alibi",
-          "rozsudek"
-        ],
-        "Indicie – stopa."
-      ],
-      [
-        3,
-        "Jak se jmenuje policista, se kterým Holmes spolupracuje?",
-        "inspektor Lestrade",
-        [
-          "doktor Watson",
-          "Mycroft",
-          "Moriarty"
-        ],
-        "Lestrade – Scotland Yard."
-      ],
-      [
-        3,
-        "Co je Scotland Yard?",
-        "londýnská policie",
-        [
-          "soud",
-          "vězení",
-          "noviny"
-        ],
-        "Scotland Yard."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Deset malých černoušků?",
-        "Agatha Christie",
-        [
-          "Conan Doyle",
-          "Chesterton",
-          "Poe"
-        ],
-        "Christie 1939."
-      ],
-      [
-        4,
-        "Čím se proslavil Edgar Allan Poe v detektivním žánru?",
-        "napsal první moderní detektivku (Vraždy v ulici Morgue)",
-        [
-          "vynalezl Sherlocka Holmese",
-          "založil Scotland Yard",
-          "psal o Poirotovi"
-        ],
-        "Poe – zakladatel detektivky."
-      ],
-      [
-        4,
-        "Kdo je Auguste Dupin?",
-        "Poeův detektiv",
-        [
-          "Conan Doyleův detektiv",
-          "Christieové detektiv",
-          "Čapkův detektiv"
-        ],
-        "Dupin – Vraždy v ulici Morgue."
-      ],
-      [
-        4,
-        "Co znamená pojem whodunit?",
-        "detektivka, kde se hledá pachatel",
-        [
-          "detektivka bez zločinu",
-          "detektivka pro děti",
-          "detektivka historická"
-        ],
-        "Who done it – kdo to udělal."
-      ],
-      [
-        4,
-        "Co je to série detektivek?",
-        "více knih se stejnou hlavní postavou",
-        [
-          "jedna dlouhá kniha",
-          "sbírka básní",
-          "divadelní hra"
-        ],
-        "Série – opakující se hrdina."
-      ],
-      [
-        4,
-        "Kdo napsal knihu Pes baskervillský?",
-        "Arthur Conan Doyle",
-        [
-          "Agatha Christie",
-          "Edgar Allan Poe",
-          "Karel Čapek"
-        ],
-        "Doyle – Pes baskervillský."
-      ],
-      [
-        5,
-        "Co je to dedukce v Holmesově metodě?",
-        "odvozování závěrů z pozorovaných faktů",
-        [
-          "hádání bez důkazů",
-          "náhodné řešení",
-          "svědecká výpověď"
-        ],
-        "Dedukce – logika."
-      ],
-      [
-        5,
-        "Co je to falešná stopa (red herring)?",
-        "klamné vodítko odvádějící pozornost",
-        [
-          "hlavní důkaz",
-          "přiznání pachatele",
-          "alibi"
-        ],
-        "Red herring."
-      ],
-      [
-        5,
-        "Co je to uzavřená detektivka?",
-        "zločin se odehraje v uzavřeném prostoru s omezeným počtem podezřelých",
-        [
-          "detektivka bez vraždy",
-          "detektivka v zahraničí",
-          "detektivní seriál"
-        ],
-        "Agatha Christie – Orient expres."
-      ],
-      [
-        5,
-        "Co je to noir literatura?",
-        "drsná detektivka s temnou atmosférou",
-        [
-          "veselá detektivka",
-          "detektivka pro děti",
-          "historická detektivka"
-        ],
-        "Noir – temnota."
-      ],
-      [
-        5,
-        "Kdo je Raymond Chandler?",
-        "autor drsných detektivek s Philippem Marlowem",
-        [
-          "autor Sherlocka Holmese",
-          "autor Poirota",
-          "autor otce Browna"
-        ],
-        "Chandler – Marlowe."
-      ]
+      [1,"Kdo je v Doylových příbězích známý jako mimořádně nebezpečný protivník Sherlocka Holmese?","profesor Moriarty",["doktor Watson","inspektor Lestrade","Mycroft Holmes"],"V povídce Poslední případ proti Holmesovi stojí profesor Moriarty. Doktor Watson je naopak Holmesův přítel."],
+      [1,"Kdo je Mycroft Holmes ve vztahu k Sherlockovi?","Holmesův starší bratr",["Holmesův syn","Holmesův učitel","Holmesův soused"],"V povídce Řecký tlumočník Sherlock vysvětlí Watsonovi, že Mycroft je jeho starší bratr."],
+      [1,"Kdo vytvořil postavu detektiva Hercula Poirota?","Agatha Christie",["Arthur Conan Doyle","Edgar Allan Poe","Karel Čapek"],"Hercule Poirot se poprvé objevil v románu Agathy Christie Záhada na zámku Styles. Později řešil mimo jiné případ v Orient-expresu."],
+      [2,"Jak se jmenuje žena z vesnice St Mary Mead, která v knihách Agathy Christie jako amatérka řeší záhady?","slečna Marplová",["paní Hudsonová","slečna Havishamová","lady Macbeth"],"Slečna Jane Marplová pozorně sleduje jednání lidí. Zkušenosti ze své vesnice dokáže využít i při řešení složitých případů."],
+      [2,"Co v detektivce představuje záhadu?","nevysvětlená událost, kterou mají postavy objasnit",["seznam vydavatelů knihy","ilustrace na obálce","abecední seznam kapitol"],"Záhadou může být třeba nevysvětlené zmizení cennosti. Detektiv pomocí stop postupně hledá vysvětlení."],
+      [2,"Kdo napsal detektivní povídky o otci Brownovi?","Gilbert Keith Chesterton",["Agatha Christie","Arthur Conan Doyle","Karel Čapek"],"Gilbert Keith Chesterton zvolil za svého neobvyklého vyšetřovatele kněze, otce Browna."],
+      [3,"Který námět je typický pro žánr krimi?","vyprávění soustředěné na zločin, jeho okolnosti či vyšetřování",["přehled pravidel českého pravopisu","popis růstu borovice v učebnici","sbírka říkanek k rozpočítávání"],"Základem krimi je zločin. Vyprávění jej může sledovat z pohledu vyšetřovatele, oběti nebo jiných zúčastněných."],
+      [3,"Ztracený batoh se našel u nádraží. Detektiv proto začne ověřovat, zda jeho majitel odjel vlakem. Co pro něj místo nálezu představuje?","vodítko neboli indicii",["důkaz, že majitel určitě nastoupil do vlaku","přiznání k činu","ukončení vyšetřování"],"Indicie naznačuje, kudy by se pátrání mohlo ubírat. Batoh u nádraží ještě nedokazuje, že jeho majitel opravdu cestoval vlakem."],
+      [3,"Který policista ze Scotland Yardu spolupracuje s Holmesem v románu Pes baskervillský?","inspektor Lestrade",["doktor Watson","Mycroft Holmes","profesor Moriarty"],"Inspektor Lestrade pomáhá Holmesovi s vyšetřováním. Doktor Watson je jeho přítel a lékař, ne policista."],
+      [3,"Na kterou instituci odkazuje v detektivkách označení Scotland Yard?","na londýnskou metropolitní policii",["na londýnský soud","na britskou knihovnu","na edinburskou univerzitu"],"Název sídla londýnské metropolitní policie se přeneseně používá i pro policii samotnou. Nejde o skotskou instituci."],
+      [3,"Kdo napsal detektivní román A pak nezbyl žádný, v němž deset lidí přijme pozvání na ostrov?","Agatha Christie",["Arthur Conan Doyle","G. K. Chesterton","Edgar Allan Poe"],"Autorkou románu A pak nezbyl žádný je Agatha Christie. Ostrov odřízne postavy od okolí a omezí počet možných podezřelých."],
+      [4,"Proč se Poeova povídka Vraždy v ulici Morgue často uvádí jako jeden z počátků moderní detektivky?","Dupin v ní řeší zdánlivě nevysvětlitelný případ pomocí rozboru stop.",["Vystupuje v ní poprvé Sherlock Holmes.","Vypráví o založení Scotland Yardu.","Poprvé v ní vystupuje Hercule Poirot."],"Poe postavil do středu příběhu Dupinovo uvažování o případu. Tento způsob stavby vyprávění ovlivnil další detektivní literaturu."],
+      [4,"Ke kterému spisovateli správně patří vyšetřovatel C. Auguste Dupin a jeho případ z ulice Morgue?","Edgar Allan Poe",["Arthur Conan Doyle","Agatha Christie","Gilbert Keith Chesterton"],"Poe vytvořil Dupina, zatímco Doyle je spojen s Holmesem, Christie s Poirotem a Chesterton s otcem Brownem."],
+      [4,"Která otázka je hlavním lákadlem detektivky označované anglickým slovem whodunit?","Kdo čin spáchal?",["V jakém roce vyšla další kniha?","Kdo přeložil první vydání?","Kolik stránek má poslední kapitola?"],"Výraz whodunit vychází z anglické otázky po tom, kdo to udělal. Čtenář spolu s vyšetřovatelem hledá totožnost pachatele."],
+      [4,"Co nejlépe vystihuje detektivní sérii?","několik propojených příběhů, často se stejným vyšetřovatelem",["jediná kniha rozdělená na náhodné odstavce","jediná divadelní scéna","slovník cizích slov"],"Příběhy v sérii spojuje opakující se prvek, například stejný vyšetřovatel. Každý díl přitom může vyprávět o jiném případu."],
+      [4,"Která dvojice správně spojuje knihu Pes baskervillský s jejím autorem a vyšetřovatelem?","Arthur Conan Doyle → Sherlock Holmes",["Arthur Conan Doyle → Hercule Poirot","Agatha Christie → Sherlock Holmes","Agatha Christie → Hercule Poirot"],"Román napsal Arthur Conan Doyle a případ řeší Sherlock Holmes s pomocí Watsona. Poirot je hrdinou knih Agathy Christie."],
+      [5,"Každý návštěvník knihovny včera dostal modrý lístek. Holmes ví, že pan Novák tam včera byl jako návštěvník. Co z obou údajů nutně vyplývá?","Pan Novák včera dostal modrý lístek.",["Pan Novák měl modrý kabát.","Knihovna včera vydala jen jeden lístek.","Pan Novák lístek dodnes má."],"Při dedukci použijeme obecné pravidlo na konkrétní případ. Jisté je jen převzetí lístku, nikoli jeho dnešní vlastnictví."],
+      [5,"Autor upozorní na nápadný klíč, který čtenáře zavede k nevinné postavě. Nakonec se ukáže, že klíč s případem nesouvisí. Jak takové vodítko nazýváme?","falešná stopa",["konečné rozuzlení","přiznání pachatele","přímé svědectví"],"Falešná stopa odvádí pozornost od správného řešení. V tomto příběhu se klíč zdál významný, ale s případem nesouvisel."],
+      [5,"Co spojuje případy odehrávající se na odříznutém ostrově nebo ve vlaku, z něhož nikdo nemohl vystoupit ani do něj nastoupit, pokud je pachatel stále na místě?","Okruh možných pachatelů se omezuje na přítomné osoby.",["Pachatelem musí být vyšetřovatel.","Případ nelze vyšetřit bez znalosti cizího jazyka.","Zápletka se musí odehrávat v minulém století."],"Při uzavřeném okruhu podezřelých se hledá mezi známou skupinou osob. Neznamená to nutně, že se událost stala v zamčené místnosti."],
+      [5,"Který popis nejlépe odpovídá atmosféře kriminálního příběhu označovaného jako noir?","temné prostředí, nedůvěra a postavy řešící těžká morální rozhodnutí",["bezstarostná oslava dokonalého světa","veselé říkanky bez děje","neutrální návod k přípravě jídla"],"Pro noir je příznačná temná, často pesimistická atmosféra. Neznamená to jen prostředí, kde se děj odehrává v noci."],
+      [5,"Kterého amerického autora a jeho soukromého detektiva správně přiřadíme k drsné škole detektivky?","Raymond Chandler → Philip Marlowe",["Raymond Chandler → Sherlock Holmes","Arthur Conan Doyle → Philip Marlowe","Arthur Conan Doyle → Sherlock Holmes"],"Americký autor Raymond Chandler vytvořil soukromého detektiva Philipa Marlowa. Holmes je sice také detektiv, ale jeho tvůrcem byl britský spisovatel Doyle."]
     ],
     "lit-5-fantasy-tolkien-rowlingova": [
       [

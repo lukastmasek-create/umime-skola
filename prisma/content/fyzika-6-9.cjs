@@ -135,7 +135,7 @@ module.exports = {
         [1,"Jak se nazývá změna pevné látky na kapalinu?","tání",["tuhnutí","kondenzace","var"],"Led taje, mění se na vodu."],
         [1,"Která trojice pojmenovává tři běžná skupenství vody na Zemi?","pevné, kapalné a plynné",["pevné, měkké a tekuté","studené, teplé a horké","tvrdé, mokré a suché"],"Led, kapalná voda a vodní pára představují tři běžná skupenství téže látky. Nejde o výčet všech stavů hmoty."],
         [2,"Jak se nazývá změna plynu na kapalinu?","kondenzace",["vypařování","sublimace","tuhnutí"],"Pára se na studeném povrchu srazí na kapky."],
-        [2,"Jak se nazývá změna kapaliny na plyn?","vypařování",["kondenzace","tání","tuhnutí"],"Kapalina se vypařuje, při varu rychle."],
+        [2,"Voda v mělké misce postupně ubývá, přestože se nevaří a nikdo ji nevylévá. Při kterém ději přechází z hladiny do vzduchu jako vodní pára?","vypařování",["kondenzace","tání","tuhnutí"],"Voda se z hladiny může vypařovat i při pokojové teplotě. Při varu navíc vznikají bubliny páry uvnitř kapaliny."],
         [2,"Jak se nazývá přímá změna pevné látky na plyn?","sublimace",["kondenzace","tání","tuhnutí"],"Například suchý led přechází rovnou na plyn."],
         [2,"V jaké jednotce se měří teplo (a energie)?","joule",["newton","pascal","watt"],"Teplo se měří v joulech (J)."],
         [2,"Která jednotka je v SI základní jednotkou termodynamické teploty?","kelvin",["stupeň Celsia","stupeň Fahrenheita","joule"],"Základní jednotkou je kelvin se značkou K. Stupeň Celsia má stejnou velikost, stupnice však má jiný počátek."],

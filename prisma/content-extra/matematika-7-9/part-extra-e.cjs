@@ -5,7 +5,7 @@ module.exports = {
       [      1, "Kolik je sin 90° − cos 0°?", "0", ["1","2","−1"], "1 − 1 = 0."],
     ],
     "mat-9-teleso-jehlan-kuzel-koule": [
-      [      2, "Kolik stěn má trojboký hranol?", "5", ["6","3","4"], "2 trojúhelníkové podstavy + 3 boční stěny."],
+      [2,"O kolik stěn má trojboký hranol více než trojboký jehlan, počítáme-li i podstavy?","1",["2","3","4"],"Hranol má dvě podstavy a tři boční stěny, tedy pět stěn. Jehlan má jednu podstavu a tři boční stěny, tedy čtyři. Rozdíl je jedna stěna."],
     ],
     "mat-9-financni-matematika": [
       [      2, "Kolik Kč je 5 % z 600 Kč?", "30 Kč", ["3 Kč","300 Kč","60 Kč"], "600 · 0,05 = 30."],
@@ -17,8 +17,8 @@ module.exports = {
       [      2, "Sešit stojí 35 Kč, pero 12 Kč. Kolik stojí 3 sešity a 2 pera?", "129 Kč", ["82 Kč","47 Kč","105 Kč"], "3 · 35 + 2 · 12 = 105 + 24 = 129."],
       [      3, "Ve třídě je 24 žáků, 3/8 jich hraje fotbal. Kolik jich hraje?", "9", ["8","12","3"], "24 : 8 · 3 = 9."],
       [4,"Auto ujelo 180 km za 2 hodiny a hned poté dalších 120 km za 1,5 hodiny. Jaká byla průměrná rychlost celé cesty? Zaokrouhli na desetiny km/h.","85,7 km/h",["80 km/h","60 km/h","90 km/h"],"Celková vzdálenost je 180 + 120 = 300 km, čas činí 2 + 1,5 = 3,5 h. Průměrná rychlost tedy činí 300 : 3,5 ≈ 85,7 km/h."],
-      [      5, "Dva pracovníci udělají práci za 6 dní, první sám za 10 dní. Kolik dní by práci dělal druhý sám?", "15 dní", ["12 dní","20 dní","16 dní"], "1/6 − 1/10 = 1/15."],
-      [      5, "Směs 40 % kyseliny o hmotnosti 500 g. Kolik gramů kyseliny?", "200 g", ["400 g","20 g","250 g"], "500 · 0,4 = 200."],
+      [5,"Dva pracovníci udělají práci za 6 dní, první sám za 10 dní. Kolik dní by práci dělal druhý sám?","15 dní",["12 dní","20 dní","16 dní"],"Za den zvládnou oba dohromady 1/6 práce, první sám 1/10 práce. Druhý zvládne 1/6 − 1/10 = 5/30 − 3/30 = 1/15 práce denně. Sám ji dokončí za 15 dní."],
+      [5,"Směs váží 500 g a obsahuje 40 % ovocné složky. Přidáme 300 g směsi s podílem ovoce 20 %. Kolik gramů ovoce obsahuje výsledná směs?","260 g",["200 g","240 g","320 g"],"První část obsahuje 500 · 0,4 = 200 g ovoce, druhá 300 · 0,2 = 60 g. Celkem jde o 200 + 60 = 260 g."],
     ],
   },
 };

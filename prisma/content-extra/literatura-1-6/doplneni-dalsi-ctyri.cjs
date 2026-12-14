@@ -2,248 +2,28 @@
 module.exports = {
   "extra": {
     "lit-3-dobrodruzstvi-foglar-twain": [
-      [
-        1,
-        "Kdo napsal knihu Ostrov pokladů?",
-        "Robert Louis Stevenson",
-        [
-          "Mark Twain",
-          "Jules Verne",
-          "Daniel Defoe"
-        ],
-        "Stevenson 1883."
-      ],
-      [
-        1,
-        "Jak se jmenuje chlapec, který se plaví s piráty za pokladem?",
-        "Jim Hawkins",
-        [
-          "Tom Sawyer",
-          "Huckleberry Finn",
-          "Robinson"
-        ],
-        "Jim v Ostrově pokladů."
-      ],
-      [
-        2,
-        "Kdo je hlavní záporná postava Ostrova pokladů?",
-        "Long John Silver",
-        [
-          "kapitán Nemo",
-          "Pátek",
-          "Mirek Dušín"
-        ],
-        "Jednonohý pirát."
-      ],
-      [
-        2,
-        "Kde se odehrává Robinson Crusoe?",
-        "na pustém ostrově",
-        [
-          "v Praze",
-          "v Londýně",
-          "na Nautilu"
-        ],
-        "Defoe 1719."
-      ],
-      [
-        3,
-        "Kolik let strávil Robinson na ostrově?",
-        "28 let",
-        [
-          "7 let",
-          "10 let",
-          "50 let"
-        ],
-        "Defoe 1719 – 28 let."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Poklad na Stříbrném jezeře?",
-        "Karel May",
-        [
-          "Jaroslav Foglar",
-          "Jules Verne",
-          "Mark Twain"
-        ],
-        "May – Vinnetou, Old Shatterhand."
-      ],
-      [
-        4,
-        "Jak se nazývá žánr knih o cestách a dobrodružství?",
-        "cestopisný dobrodružný román",
-        [
-          "lyrická báseň",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Dobrodružný román."
-      ],
-      [
-        4,
-        "Kdo napsal knihu Dva divoši?",
-        "Ernest Thompson Seton",
-        [
-          "Jaroslav Foglar",
-          "Karel May",
-          "Rudyard Kipling"
-        ],
-        "Seton – zakladatel woodcraftu."
-      ],
-      [
-        4,
-        "Co je to woodcraft?",
-        "hnutí života v přírodě podle Setona",
-        [
-          "sportovní soutěž",
-          "čtenářský klub",
-          "skautská hymna"
-        ],
-        "Ovlivnilo Foglara."
-      ],
-      [
-        5,
-        "Kdo byl zakladatelem skautingu ve světě?",
-        "Robert Baden-Powell",
-        [
-          "Jaroslav Foglar",
-          "Ernest Seton",
-          "Antonín Benjamin Svojsík"
-        ],
-        "Baden-Powell 1907."
-      ],
-      [
-        5,
-        "Kdo založil český skauting?",
-        "Antonín Benjamin Svojsík",
-        [
-          "Jaroslav Foglar",
-          "Robert Baden-Powell",
-          "Mirek Dušín"
-        ],
-        "Svojsík 1912."
-      ],
-      [
-        5,
-        "Co je to foglarovka?",
-        "kniha Jaroslava Foglara",
-        [
-          "kniha Marka Twaina",
-          "dobrodružný film",
-          "skautská píseň"
-        ],
-        "Typický žánr pro mládež."
-      ],
-      [
-        1,
-        "Kdo napsal knihu Dobrodružství Huckleberryho Finna?",
-        "Mark Twain",
-        [
-          "Jaroslav Foglar",
-          "Jules Verne",
-          "Robert Louis Stevenson"
-        ],
-        "Twain – pokračování."
-      ],
-      [
-        2,
-        "Jak se jmenuje loď, na které plul Robinson?",
-        "ztroskotala loď, jejíž jméno neznáme",
-        [
-          "Nautilus",
-          "Hispaniola",
-          "Beagle"
-        ],
-        "Robinson ztroskotal."
-      ],
-      [
-        3,
-        "Kdo je kapitán Nemo?",
-        "velitel ponorky Nautilus",
-        [
-          "pirát s papouškem",
-          "rybář",
-          "námořník na voru"
-        ],
-        "Verne – Dvacet tisíc mil."
-      ],
-      [
-        4,
-        "Co je typické pro Foglarovy knihy?",
-        "chlapci, příroda a morální hodnoty",
-        [
-          "kouzla a čarodějové",
-          "detektivní zápletky",
-          "historické bitvy"
-        ],
-        "Foglar – výchovný rozměr."
-      ],
-      [
-        4,
-        "Kdo napsal knihu Hoši od Bobří řeky?",
-        "Jaroslav Foglar",
-        [
-          "Mark Twain",
-          "Jules Verne",
-          "Karel May"
-        ],
-        "Foglar 1937."
-      ],
-      [
-        5,
-        "Co je Bobříkův zákon ve Foglarových knihách?",
-        "soubor dovedností k získání bobříka",
-        [
-          "školní řád",
-          "zákon státu",
-          "vojenská přísaha"
-        ],
-        "Bobříci – dovednosti."
-      ],
-      [
-        5,
-        "Kdo byl hlavním hrdinou Foglarovy Stínadla?",
-        "Mirek Dušín",
-        [
-          "Tom Sawyer",
-          "Jim Hawkins",
-          "Robinson"
-        ],
-        "Rychlé šípy."
-      ],
-      [
-        2,
-        "Kdo je Huckleberry Finn?",
-        "Tomův kamarád bez domova",
-        [
-          "Tomův bratr",
-          "učitel",
-          "pirát"
-        ],
-        "Huck – kamarád."
-      ],
-      [
-        3,
-        "Jaké je hlavní téma Toma Sawyera?",
-        "dětství a dobrodružství na řece Mississippi",
-        [
-          "válka",
-          "detektivní pátrání",
-          "cestování do Afriky"
-        ],
-        "Twain – Mississippi."
-      ],
-      [
-        1,
-        "Kde se odehrává Tom Sawyer?",
-        "v americkém městečku u Mississippi",
-        [
-          "v Praze",
-          "v Londýně",
-          "v Paříži"
-        ],
-        "Twain – Mississippi."
-      ]
+      [1,"Kterou knihu napsal Robert Louis Stevenson?","Ostrov pokladů",["Robinson Crusoe","Dobrodružství Toma Sawyera","Dvacet tisíc mil pod mořem"],"Stevensonův Ostrov pokladů je známý příběh o pirátech, mapě a hledání pokladu."],
+      [1,"Jak se jmenuje chlapec, který se v Ostrově pokladů vydá na plavbu lodí Hispaniola?","Jim Hawkins",["Tom Sawyer","Huckleberry Finn","Robinson"],"Na loď se dostane Jim Hawkins. Jimův příběh začíná v hostinci jeho rodičů."],
+      [2,"Která postava v Ostrově pokladů pracuje na lodi jako kuchař a chystá vzpouru?","Long John Silver",["kapitán Nemo","Pátek","Mirek Dušín"],"Long John Silver vystupuje jako kuchař Hispanioly. Ve skutečnosti má mezi posádkou pirátské spojence."],
+      [2,"Kde se odehrává nejdelší část Defoeova příběhu po ztroskotání Robinsonovy lodi?","na pustém ostrově",["v Praze","v Londýně","na Nautilu"],"Robinson žije na ostrově řadu let. Další místa navštíví před ztroskotáním nebo po návratu."],
+      [3,"Kolik celých let prožije Robinson na ostrově v původním románu Daniela Defoea?","28 let",["7 let","10 let","50 let"],"Robinson ztroskotá v září roku 1659 a ostrov opouští v prosinci 1687. Uplynulo tedy 28 celých let a několik měsíců."],
+      [3,"Kdo napsal román Poklad na Stříbrném jezeře, podle kterého vznikl i známý film?","Karl May",["Jaroslav Foglar","Jules Verne","Mark Twain"],"Román o hledání pokladu je dílem německého autora Karla Maye, jehož jméno se česky píše i Karel May."],
+      [4,"V knize se smyšlená výprava prodírá džunglí a uniká nebezpečí. Který žánr odpovídá tomuto napínavému ději?","dobrodružný román",["jízdní řád","slovník cizích slov","atlas světa"],"Rozhodující je vymyšlený příběh s překážkami. Samotný popis místa nebo seznam zemí by dobrodružným románem nebyl."],
+      [4,"Kdo napsal knihu Dva divoši o chlapcích, kteří se učí žít v přírodě?","Ernest Thompson Seton",["Jaroslav Foglar","Karel May","Rudyard Kipling"],"Dva divoši jsou dílem Ernesta Thompsona Setona. Zájem o přírodu je důležitý také v jeho hnutí lesní moudrosti."],
+      [4,"Jakou činnost označuje v souvislosti se Setonem slovo woodcraft?","poznávání přírody a učení se životu v ní",["závod v běhu po stadionu","výuku účetnictví","sbírání poštovních známek"],"Česky se používá název lesní moudrost. Seton spojoval pobyt v přírodě s učením dovedností a rozvojem charakteru."],
+      [5,"Kdo je zakladatelem světového skautingu, jehož první pokusný tábor se konal v Anglii roku 1907?","Robert Baden-Powell",["Jaroslav Foglar","Ernest Seton","Antonín Benjamin Svojsík"],"Robert Baden-Powell uspořádal tábor na ostrově Brownsea. Svojsík později přenesl myšlenky skautingu do českého prostředí."],
+      [5,"Který pedagog u nás začal roku 1911 rozvíjet český skauting po vzoru britských skautů?","Antonín Benjamín Svojsík",["Jaroslav Foglar","Robert Baden-Powell","Mirek Dušín"],"Za zakladatele českého skautingu je považován Antonín Benjamín Svojsík. Robert Baden-Powell stál u počátků skautingu ve světě."],
+      [5,"Když čtenář řekne, že si půjčil foglarovku, jakého autora knihy má nejspíš na mysli?","Jaroslava Foglara",["Marka Twaina","Daniela Defoea","Julese Verna"],"Výraz foglarovka vznikl z autorova příjmení. Označuje se tak například Foglarova kniha Hoši od Bobří řeky."],
+      [1,"Kdo napsal knihu Dobrodružství Huckleberryho Finna?","Mark Twain",["Jaroslav Foglar","Jules Verne","Robert Louis Stevenson"],"Dobrodružství Huckleberryho Finna napsal Mark Twain. Čtenář sleduje Huckovu cestu s Jimem po Mississippi."],
+      [2,"Co se v Defoeově příběhu stane s lodí, než Robinson zůstane na ostrově?","Loď ztroskotá.",["Loď se změní v ponorku.","Posádka se beze ztrát vrátí domů.","Loď odpluje i s Robinsonem do Londýna."],"Robinson ztroskotá. Z vraku si později odnáší zásoby a potřebné vybavení."],
+      [3,"Kterou úlohu má Nemo v románu Dvacet tisíc mil pod mořem?","velitel ponorky Nautilus",["pirát s papouškem","rybář","námořník na voru"],"Nemo je kapitán a velitel ponorky Nautilus. Profesor Aronnax je na její palubě v jiné roli."],
+      [4,"Které hodnoty rozvíjejí Rikitanovy výpravy a úkoly v knize Hoši od Bobří řeky?","čestnost a přátelství",["lhostejnost k druhým","podvádění při hře","posmívání se slabším"],"Rikitan vede chlapce ke spolupráci a k čestnému plnění úkolů. Přátelství a práce na sobě jsou důležitými motivy knihy."],
+      [4,"Kterou z těchto knih napsal autor Záhady hlavolamu a vystupuje v ní Rikitan?","Hoši od Bobří řeky",["Dva divoši","Ostrov pokladů","Cesta kolem světa za osmdesát dní"],"Záhadu hlavolamu i Hochy od Bobří řeky napsal Jaroslav Foglar. S Rikitanem se setkáme ve druhé z nich."],
+      [5,"Co dělá chlapec, který v knize Hoši od Bobří řeky „loví bobříka“?","Plní určitou zkoušku dovedností nebo vlastností.",["Hledá v řece živé mládě bobra.","Prodává kožešiny na trhu.","Opisuje pravidla školního řádu."],"Lov bobříků je ve Foglarově knize plnění zkoušek. Chlapci při nich procvičují například odvahu nebo obratnost."],
+      [5,"Kdo z této čtveřice patří k Rychlým šípům pátrajícím ve Stínadlech po ježkovi v kleci?","Mirek Dušín",["Tom Sawyer","Jim Hawkins","Robinson"],"Mirek Dušín je členem a vedoucím Rychlých šípů. Stínadla jsou dějištěm jejich pátrání v Záhadě hlavolamu."],
+      [2,"Jaký vztah má Huckleberry Finn k Tomu Sawyerovi?","Je jeho kamarádem.",["Je jeho učitelem.","Je jeho nevlastním bratrem.","Je jeho strýcem."],"Tom a Huck jsou kamarádi. Huck se také stává vypravěčem vlastní knihy."],
+      [3,"Který popis nejlépe vystihuje příhody Toma Sawyera u tety Polly, s Huckem a s Becky?","dětská dobrodružství v městečku u Mississippi",["první cesta lidí na Měsíc","cesta osamělého trosečníka domů","stavba ponorky pro kapitána"],"Tomovo dětství zpestřují hry i nebezpečné výpravy s kamarády. Dějištěm je kraj u řeky Mississippi."],
+      [1,"V jakém prostředí vyrůstá Tom Sawyer v knize Marka Twaina?","v americkém městečku u Mississippi",["v Praze","v Londýně","v Paříži"],"Tom žije s tetou Polly v americkém městečku u řeky Mississippi."]
     ],
     "lit-3-zvirata-kipling-capek": [
       [

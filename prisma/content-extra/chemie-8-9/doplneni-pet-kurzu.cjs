@@ -2,19 +2,19 @@
 module.exports = { extra: {
   // ---------------- Kyseliny, zásady a soli ----------------
   "chem-kyseliny-zasady": [
-    [1, "Co je lučavka královská?", "směs kyselin, která rozpouští zlato", ["zásada", "sůl", "oxid"], "Lučavka královská, HNO₃ + HCl."],
-    [1, "Jak chutná zásada?", "mýdlově (louhovitě)", ["kysele", "slaně", "sladce"], "Zásady chutnají mýdlově."],
+    [1,"Jak se z hlediska složení zařazuje kapalina označovaná historickým názvem lučavka královská?","směs kyselin",["čistá zásada","jediná sůl","jediný oxid"],"Jde o nebezpečnou směs, nikoli o jednu čistou látku. Historický název sám o sobě neudává bezpečnost látky."],
+    [1,"Jaké pH má při 25 °C vodný roztok, který je zásaditý?","vyšší než 7",["nižší než 7","přesně 7","vždy přesně 0"],"Při 25 °C je zásadité prostředí nad neutrální hodnotou pH 7. Laboratorní látky se nikdy neochutnávají."],
     [5, "Který oxid je kyselinotvorný?", "CO₂", ["CaO", "Na₂O", "MgO"], "CO₂ s vodou tvoří slabou kyselinu."],
     [5, "Kolik gramů H₂SO₄ (M = 98 g/mol) je v 0,5 molu?", "49 g", ["98 g", "24,5 g", "196 g"], "0,5 × 98 = 49 g."],
   ],
 
   // ---------------- Uhlovodíky a organické látky ----------------
   "chem-uhlovodiky-organika": [
-    [1, "Která látka je alkohol?", "etanol", ["benzen", "methan", "kyselina octová"], "Etanol, -OH skupina."],
-    [1, "Co je základem přírodního plynu?", "metan", ["etanol", "benzen", "glukóza"], "Zemní plyn, metan."],
-    [5, "Který vzorec má ethan?", "C₂H₆", ["C₂H₄", "CH₄", "C₃H₈"], "Ethan, dva uhlíky, šest vodíků."],
-    [5, "Kolik atomů uhlíku má molekula glukózy?", "šest", ["tři", "dvanáct", "dva"], "Glukóza C₆H₁₂O₆."],
-    [5, "Co je esterifikace?", "reakce alkoholu s kyselinou za vzniku esteru", ["spalování", "neutralizace", "kvašení"], "Vznik esterů, vůně."],
+    [1,"Která látka je alkohol?","etanol",["benzen","methan","kyselina octová"],"Etanol C₂H₅OH má hydroxylovou skupinu navázanou na nasycený atom uhlíku. Kyselina octová patří mezi karboxylové kyseliny."],
+    [1,"Který uhlovodík se vzorcem CH₄ převažuje v zemním plynu?","metan",["etanol","benzen","glukóza"],"Metan je nejjednodušší uhlovodík. Zemní plyn je směs, v níž tato látka převládá."],
+    [5,"Pro alkany s otevřeným řetězcem platí CₙH₂ₙ₊₂. Který sumární vzorec odpovídá etanu, jehož molekula má dva uhlíky?","C₂H₆",["C₂H₄","CH₄","C₃H₈"],"Dosadíme n = 2 a pro vodík dostaneme 2 × 2 + 2 = 6. Výsledný vzorec etanu je C₂H₆."],
+    [5,"Molekula glukózy obsahuje 24 atomů, z toho 12 atomů vodíku a šest atomů kyslíku. Zbytek je uhlík. Kolik atomů uhlíku tedy obsahuje?","šest",["tři","dvanáct","dva"],"Od celkového počtu odečteme vodíky a kyslíky: 24 − 12 − 6 = 6. To odpovídá vzorci C₆H₁₂O₆."],
+    [5,"Který popis vystihuje běžný příklad esterifikace?","reakce alkoholu s kyselinou za vzniku esteru",["reakce látky s kyslíkem při hoření","reakce kyseliny se zásadou za vzniku soli a vody","přeměna cukru na alkohol a oxid uhličitý"],"Při esterifikaci vzniká ester. Při reakci alkoholu s karboxylovou kyselinou vzniká jako další produkt voda."],
   ],
 
   // ---------------- Látky a směsi ----------------

@@ -12,7 +12,7 @@ module.exports = { extra: {
     [2,"Jak se francouzsky řekne „vejce“ v množném čísle s určitým členem?","les œufs",["les pommes","les légumes","les frites"],"Jedno vejce je „un œuf“. Množné číslo s určitým členem je „les œufs“."],
     [2, "Co znamená „le poisson“?", "ryba", ["maso", "drůbež", "mořské plody"], "poisson – ryba."],
     [2, "Jak se francouzsky řekne „maso“?", "la viande", ["le poisson", "le pain", "le riz"], "viande – maso."],
-    [2, "Co znamená „le gâteau“?", "dort, koláč", ["chléb", "sušenka", "zmrzlina"], "gâteau – dort."],
+    [2,"Co znamená „le gâteau“?","dort, koláč",["chléb","sýr","zmrzlina"],"Le gâteau označuje například dort nebo koláč. Le fromage znamená sýr."],
 
     [3, "Jak se francouzsky řekne „Moje sestra jí jablko“?", "Ma sœur mange une pomme.", ["Ma sœur mange un pomme.", "Mon sœur mange une pomme.", "Ma sœur mange des pomme."], "manger – jíst."],
     [3, "Co znamená „Nous mangeons ensemble“?", "Jíme spolu.", ["Vaříme spolu.", "Nakupujeme spolu.", "Jíme v restauraci."], "ensemble – spolu."],

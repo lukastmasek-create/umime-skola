@@ -69,10 +69,10 @@ module.exports = {
     ]),
     course("obc-lidska-prava", "Lidská práva", "Základní práva, svobody, rovnost a odpovědnost.", "OBCANKA", "Člověk a společnost", 8, [
       q(1,"Co jsou lidská práva?","základní práva každého člověka",["výhody jen pro vládu","pravidla sportu","druhy daní"],"Lidská práva náleží všem lidem bez rozdílu."),
-      q(1,"Co znamená rovnost před zákonem?","zákon platí pro všechny stejně",["zákon platí jen pro dospělé","nikdo nemusí dodržovat zákon","každý má jiný zákon"],"Rovnost chrání před diskriminací."),
-      q(2,"Která svoboda chrání možnost vyjádřit názor?","svoboda projevu",["svoboda pohybu pouze","právo na vlastnictví vždy","volební období"],"Svoboda projevu umožňuje vyjadřovat názory v mezích zákona."),
-      q(3,"Co je diskriminace?","nerovné zacházení bez oprávněného důvodu",["pomoc slabším","dodržování pravidel","svobodná volba"],"Diskriminace znevýhodňuje člověka kvůli jeho vlastnosti nebo původu."),
-      q(4,"Proč mají práva i povinnosti?","svoboda jednoho nesmí poškozovat druhé",["povinnosti neexistují","práva platí jen ve škole","povinnosti ruší zákony"],"Odpovědnost udržuje soužití lidí."),
+      q(1, "Co vystihuje rovnost lidí v právech?", "Ve srovnatelných případech nesmí úřad nikoho svévolně zvýhodnit.", ["Zákony platí jen pro dospělé.","Všichni smějí ignorovat zákon.","Úřad musí vždy rozhodnout stejně i při zcela jiných okolnostech."], "Rovnost chrání před svévolným rozdílným zacházením. Neznamená třeba, že děti a dospělí musejí mít stejné povinnosti."),
+      q(2, "Která svoboda chrání možnost vyjádřit názor?", "svoboda projevu", ["svoboda pohybu","právo vlastnit majetek","právo na vzdělání"], "Vyjádřit názor slovem nebo písmem je součástí svobody projevu podle čl. 17 Listiny."),
+      q(3, "Dva zájemci splnili stejné podmínky pro přijetí na místo účetního. Jednoho odmítli pouze kvůli etnickému původu. Jak tento důvod posoudíme?", "jde o diskriminaci", ["jde o prověření odbornosti","jde o výběr podle dosažené kvalifikace","jde o kontrolu předchozí praxe"], "Původ nesouvisí s výkonem uvedené práce. Odmítnutí právě z tohoto důvodu je příkladem přímé diskriminace."),
+      q(4, "Proč při výkonu vlastních svobod musíme respektovat také práva druhých?", "I ostatní lidé mají práva, která zákon chrání.", ["Práva platí jen ve škole.","Všechny svobody lze kdykoli bez důvodu zrušit.","Povinnosti se vztahují pouze na úřady."], "Například vlastní svoboda projevu neznamená neomezené právo zasahovat do soukromí jiných lidí."),
     ]),
     course("hudba-noty-a-rytmus", "Noty a rytmus", "Základní notová osnova, délky not a rytmické hodnoty.", "HUDEBKA", "Hudební nauka", 4, [
       q(1,"Kolik linek má notová osnova?","pět",["čtyři","šest","deset"],"Notová osnova má pět linek."),

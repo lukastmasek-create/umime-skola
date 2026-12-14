@@ -27,8 +27,8 @@ module.exports = {
       [1,"Kolik je všech pořadí tří různých předmětů?","6",["3","9","12"],"3! = 6."],
       [2,"Kolik uspořádaných dvojic různých lidí lze sestavit ze čtyř osob?","12",["6","8","16"],"Prvního člověka vyber ze čtyř, druhého ze tří zbývajících. Záleží na pořadí, tedy 4 · 3 = 12 dvojic."],
       [2,"Kolik různých pěticiferných čísel sestavíš z číslic 2, 3, 5, 7 a 9, když každou použiješ právě jednou?","120",["25","5","60"],"Žádná z číslic není nula, na první místo proto můžeš dát kteroukoli z pěti. Celkem je to 5 · 4 · 3 · 2 · 1 = 120 čísel."],
-      [3,"Kolika způsoby lze vybrat 2 osoby z 5, pořadí nerozhoduje?","10",["20","5","25"],"C(5,2) = 10."],
-      [3,"Kolik trojic lze vybrat z 4 osob (pořadí nerozhoduje)?","4",["6","12","24"],"C(4,3) = 4."]
+      [3,"Kolika způsoby lze vybrat 2 osoby z 5, pořadí nerozhoduje?","10",["20","5","25"],"Na výběr máme nejprve 5 možností a pak 4. Každá dvojice vznikne ve dvou pořadích. Proto počítáme 5 · 4 : 2 = 10."],
+      [3,"Kolik různých trojic lze vybrat ze čtyř osob, nezáleží-li na pořadí?","4",["6","12","24"],"Ze čtyř osob vynecháme jednu. Na výběr máme čtyři možnosti, takže vzniknou čtyři trojice."]
     ],
     "mat-p-desetinna-cisla": [
       [1,"Kolik je 0,5 + 0,25?","0,75",["0,3","0,55","0,8"],"Počítej v setinách. Počet setin v čísle 0,50 je 50, v čísle 0,25 je to 25. Sečti je: 50 + 25 = 75. Po převodu zpět dostaneš 0,75."],
@@ -39,12 +39,12 @@ module.exports = {
       [3,"Kolik je 1,2² ?","1,44",["2,4","1,2","0,144"],"1,2 · 1,2 = 1,44."]
     ],
     "mat-p-kruh-valec": [
-      [1,"Vzorec pro obvod kruhu je:","o = 2πr",["o = πr²","o = 4r","o = r²"],"Obvod = 2πr."],
-      [1,"Vzorec pro obsah kruhu je:","S = πr²",["S = 2πr","S = 4r²","S = r²/2"],"Obsah = πr²."],
-      [2,"Kolik je obsah kruhu s poloměrem 2 cm (π ≈ 3,14)?","12,56 cm²",["6,28 cm²","4 cm²","3,14 cm²"],"π · 4 = 12,56."],
+      [1,"Vzorec pro obvod kruhu je:","o = 2πr",["o = πr²","o = 4r","o = r²"],"Obvod spočítáme jako součin čísla π a průměru d. Protože d = 2r, můžeme psát o = πd = 2πr."],
+      [1,"Vzorec pro obsah kruhu je:","S = πr²",["S = 2πr","S = 4r²","S = r²/2"],"Pro obsah násobíme číslem π druhou mocninu poloměru: S = πr². Výraz 2πr určuje obvod, nikoli obsah."],
+      [2,"Kruh má poloměr 2 cm. Jaký je jeho obsah při použití π ≈ 3,14?","12,56 cm²",["6,28 cm²","4 cm²","3,14 cm²"],"Poloměr umocníme na druhou a násobíme přibližnou hodnotou π. Vyjde 3,14 · 2² = 12,56 cm²."],
       [2,"Objem válce s r = 1 m a v = 2 m (π ≈ 3,14) je:","6,28 m³",["3,14 m³","12,56 m³","2 m³"],"V = πr²v = 3,14 · 2 = 6,28."],
-      [3,"Povrch válce s r = 1 a v = 1 (π ≈ 3,14) je:","12,56",["6,28","3,14","9,42"],"S = 2πr² + 2πrv = 2π + 2π = 4π ≈ 12,56."],
-      [3,"Co je kružnice?","množina bodů stejně vzdálených od středu",["útvar se třemi rohy","přímka","mnohoúhelník se 4 stranami"],"Kružnice je množina bodů se stejnou vzdáleností od středu."]
+      [3,"Válec má poloměr podstavy 1 m a výšku 1 m. Jaký je jeho celkový povrch? Použij π ≈ 3,14.","12,56 m²",["6,28 m²","3,14 m²","9,42 m²"],"Dvě podstavy mají dohromady obsah 2π m² a plášť rovněž 2π m². Povrch je 4π m², tedy přibližně 12,56 m²."],
+      [3,"Který popis přesně vymezuje kružnici se středem S a kladným poloměrem r?","všechny body roviny ve vzdálenosti r od S",["všechny body roviny ve vzdálenosti nejvýše r od S","všechny body roviny ve vzdálenosti menší než r od S","všechny body roviny ve vzdálenosti větší než r od S"],"Na kružnici leží všechny body roviny ve vzdálenosti přesně r od středu S. Přidáme-li vnitřní body, dostaneme kruh."]
     ]
   }
 };

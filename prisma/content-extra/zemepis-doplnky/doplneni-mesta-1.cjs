@@ -98,3 +98,37 @@ module.exports = { extra: {
     stat(5, "Valletta", "Malta", ["Kypr", "Andorra", "San Marino"]),
   ],
 } };
+
+// Reviewed question tuples by exact exported course and position.
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][0] = [1,"Které město je hlavním městem Rumunska?","Bukurešť",["Kluž","Temešvár","Jasy"],"Hlavním městem Rumunska je Bukurešť."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][1] = [1,"Jaký název má hlavní město Estonska?","Tallinn",["Tartu","Narva","Pärnu"],"Hlavním městem Estonska je Tallinn."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][2] = [1,"Jaký název má hlavní město Bulharska?","Sofie",["Plovdiv","Varna","Burgas"],"Hlavním městem Bulharska je Sofie."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][3] = [1,"Jaký název má hlavní město Chorvatska?","Záhřeb",["Split","Rijeka","Osijek"],"Hlavním městem Chorvatska je Záhřeb."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][4] = [1,"Které z uvedených měst je hlavním městem Slovinska?","Lublaň",["Maribor","Celje","Kranj"],"Hlavním městem Slovinska je Lublaň."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][6] = [1,"Které město je hlavním městem Belgie?","Brusel",["Antverpy","Gent","Bruggy"],"Hlavním městem Belgie je Brusel."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][7] = [1,"Jaký název má hlavní město Rakouska?","Vídeň",["Štýrský Hradec","Linec","Salcburk"],"Hlavním městem Rakouska je Vídeň."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][8] = [1,"Kde sídlí švýcarská vláda, tedy Spolková rada?","Bern",["Basilej","Ženeva","Curych"],"Bern je sídlem švýcarské vlády. Ve Švýcarsku mu úředně říkají spolkové město."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][12] = [2,"Ve kterém státě je hlavním městem Bukurešť?","Rumunsko",["Francie","Belgie","Malta"],"Hlavním městem Rumunska je Bukurešť. Hlavním městem Francie je Paříž."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][13] = [2,"Jakou zemi hledáš, když její hlavní město nese název Sarajevo?","Bosna a Hercegovina",["Malta","Andorra","Itálie"],"Hlavním městem Bosny a Hercegoviny je Sarajevo. Hlavním městem Malty je Valletta."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][14] = [2,"Ve kterém státě je hlavním městem Kodaň?","Dánsko",["Norsko","Finsko","Itálie"],"Hlavním městem Dánska je Kodaň. Hlavním městem Norska je Oslo."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][15] = [2,"Jakou zemi hledáš, když její hlavní město nese název Sofie?","Bulharsko",["Island","Rumunsko","Estonsko"],"Hlavním městem Bulharska je Sofie. Hlavním městem Islandu je Reykjavík."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][16] = [2,"Jaký název má hlavní město Srbska?","Bělehrad",["Novi Sad","Niš","Kragujevac"],"Hlavním městem Srbska je Bělehrad."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][17] = [2,"Jaký název má hlavní město Ukrajiny?","Kyjev",["Charkov","Oděsa","Lvov"],"Hlavním městem Ukrajiny je Kyjev."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][18] = [2,"Které z uvedených měst je hlavním městem Slovenska?","Bratislava",["Košice","Prešov","Žilina"],"Hlavním městem Slovenska je Bratislava."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][19] = [2,"Které z uvedených měst je hlavním městem Česka?","Praha",["Brno","Ostrava","Plzeň"],"Hlavním městem Česka je Praha."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][20] = [2,"Které z uvedených měst je hlavním městem Bosny a Hercegoviny?","Sarajevo",["Banja Luka","Tuzla","Mostar"],"Hlavním městem Bosny a Hercegoviny je Sarajevo."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][21] = [2,"Které město je hlavním městem Maďarska?","Budapešť",["Debrecín","Segedín","Miskolc"],"Hlavním městem Maďarska je Budapešť."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][24] = [3,"K názvu hlavního města „Lublaň“ doplň odpovídající stát.","Slovinsko",["Bulharsko","Lotyšsko","Rumunsko"],"Hlavním městem Slovinska je Lublaň. Hlavním městem Bulharska je Sofie."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][25] = [3,"Jakou zemi hledáš, když její hlavní město nese název Stockholm?","Švédsko",["Bosna a Hercegovina","Litva","Malta"],"Hlavním městem Švédska je Stockholm. Hlavním městem Bosny a Hercegoviny je Sarajevo."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][26] = [3,"K názvu hlavního města „Bělehrad“ doplň odpovídající stát.","Srbsko",["Irsko","Kypr","Chorvatsko"],"Hlavním městem Srbska je Bělehrad. Hlavním městem Irska je Dublin."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][27] = [3,"Ve kterém státě je hlavním městem Brusel?","Belgie",["Polsko","Kypr","Lotyšsko"],"Hlavním městem Belgie je Brusel. Hlavním městem Polska je Varšava."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][28] = [3,"Amsterdam je nizozemským hlavním městem. Ve kterém jiném městě sídlí vláda Nizozemska?","Haag",["Rotterdam","Utrecht","Eindhoven"],"Hlavním městem Nizozemska je Amsterdam, ale jeho vláda sídlí v Haagu."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][29] = [3,"Které z uvedených měst je hlavním městem Lotyšska?","Riga",["Daugavpils","Liepāja","Jūrmala"],"Hlavním městem Lotyšska je Riga."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][30] = [3,"Jaký název má hlavní město Černé Hory?","Podgorica",["Nikšić","Budva","Kotor"],"Hlavním městem Černé Hory je Podgorica."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][31] = [3,"Které město je hlavním městem Litvy?","Vilnius",["Kaunas","Klaipėda","Šiauliai"],"Hlavním městem Litvy je Vilnius."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][36] = [4,"Ve kterém státě je hlavním městem Reykjavík?","Island",["Slovinsko","Estonsko","Švédsko"],"Hlavním městem Islandu je Reykjavík. Hlavním městem Slovinska je Lublaň."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][37] = [4,"Ve kterém státě je hlavním městem Amsterdam?","Nizozemsko",["Litva","Lucembursko","Belgie"],"Hlavním městem Nizozemska je Amsterdam, ale jeho vláda sídlí v Haagu. Hlavním městem Litvy je Vilnius."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][38] = [4,"Které státy patří k těmto hlavním městům ve stejném pořadí: Vídeň → Tallinn?","Rakousko → Estonsko",["Estonsko → Rakousko","Rakousko → Belgie","Andorra → Estonsko"],"Hlavním městem Rakouska je Vídeň. Hlavním městem Estonska je Tallinn."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][39] = [4,"Ve kterém státě je hlavním městem Kyjev?","Ukrajina",["Nizozemsko","Andorra","Lotyšsko"],"Hlavním městem Ukrajiny je Kyjev. Hlavním městem Nizozemska je Amsterdam, ale jeho vláda sídlí v Haagu."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][58] = [5,"Ve kterém státě je hlavním městem Andorra la Vella?","Andorra",["Malta","Lotyšsko","Bosna a Hercegovina"],"Hlavním městem Andorry je Andorra la Vella. Hlavním městem Malty je Valletta."];
+module.exports.extra["zem-p-hlavni-mesta-evropy-1"][59] = [5,"Které státy patří k těmto hlavním městům ve stejném pořadí: Valletta → Dublin?","Malta → Irsko",["Irsko → Malta","Malta → Černá Hora","Island → Irsko"],"Hlavním městem Malty je Valletta. Hlavním městem Irska je Dublin."];

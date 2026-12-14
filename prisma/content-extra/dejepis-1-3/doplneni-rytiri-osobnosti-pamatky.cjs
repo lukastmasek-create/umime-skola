@@ -20,29 +20,29 @@ module.exports = { extra: {
   // ---------------- Slavné osobnosti českých dějin ----------------
   "dej-2-osobnosti": [
     [1, "Čím je známý sv. Václav?", "byl český kníže a patron země", ["byl prvním králem", "založil univerzitu", "napsal Babičku"], "Zavražděn 929 nebo 935."],
-    [1, "Kdo byla Libuše?", "pověstná kněžna a věštkyně", ["první česká královna", "manželka Karla IV.", "spisovatelka"], "Podle pověsti založila Prahu."],
-    [2, "Čím je známý Josef Kajetán Tyl?", "napsal slova české hymny", ["složil Novosvětskou", "založil univerzitu", "byl prezidentem"], "Kde domov můj."],
+    [1,"Kdo byla Libuše v české pověsti?","kněžna a věštkyně",["královna a malířka","učitelka a básnířka","zpěvačka a herečka"],"Podle pověsti Libuše vládla a předpověděla slávu Prahy."],
+    [2,"Jak se Josef Kajetán Tyl podílel na vzniku písně Kde domov můj?","napsal její slova",["složil její hudbu","poprvé ji zpíval","přeložil ji do češtiny"],"Slova napsal Josef Kajetán Tyl a hudbu složil František Škroup. První sloka se stala českou hymnou."],
     [3, "Kdo napsal knihu Babička?", "Božena Němcová", ["Karel Čapek", "Jan Neruda", "Alois Jirásek"], "Babička vyšla 1855."],
-    [3, "Kdo byl František Palacký?", "historik a politik, „otec národa“", ["první prezident", "husitský král", "malíř"], "Dějiny národu českého."],
-    [4, "Kdo byl prvním československým prezidentem?", "Tomáš Garrigue Masaryk", ["Edvard Beneš", "Václav Havel", "Klement Gottwald"], "Prezident 1918–1935."],
-    [4, "Kdo byl druhým československým prezidentem?", "Edvard Beneš", ["T. G. Masaryk", "Václav Havel", "Antonín Novotný"], "Prezident 1935–1948."],
-    [5, "Kdo byl Antonín Dvořák?", "skladatel symfonie Novosvět v Americe", ["malíř", "spisovatel", "vědec"], "Působil v New Yorku."],
-    [5, "Kdo byl Jan Evangelista Purkyně?", "český fyziolog 19. století", ["skladatel", "malíř", "král"], "Zkoumal buňky a srdce."],
-    [5, "Kdo byl Emil Zátopek?", "atlet, trojnásobný olympijský vítěz 1952", ["hokejista", "fotbalista", "gymnasta"], "Přezdívka Česká lokomotiva."],
-    [5, "Kdo byl Jaroslav Heyrovský?", "chemik, nositel Nobelovy ceny", ["spisovatel", "malíř", "král"], "Polarografie, Nobelova cena 1959."],
+    [3,"Čím se zabýval František Palacký, zvaný otec národa?","byl historikem a politikem",["byl prezidentem","byl hudebním skladatelem","byl malířem"],"František Palacký psal o českých dějinách a věnoval se politice."],
+    [4,"Kdo byl československým prezidentem před první volbou Edvarda Beneše v roce 1935?","Tomáš Garrigue Masaryk",["Edvard Beneš","Václav Havel","Klement Gottwald"],"Prvním prezidentem byl Tomáš Garrigue Masaryk. V roce 1935 po něm nastoupil Edvard Beneš."],
+    [4,"Kdo byl druhým československým prezidentem?","Edvard Beneš",["T. G. Masaryk","Václav Havel","Antonín Novotný"],"V roce 1935 byl Edvard Beneš zvolen prezidentem po T. G. Masarykovi. V roce 1938 se funkce vzdal."],
+    [5,"Kdo byl Antonín Dvořák?","hudební skladatel",["malíř","sochař","tanečník"],"Antonín Dvořák složil mimo jiné symfonii Z Nového světa, když žil v Americe."],
+    [5,"Co zkoumal vědec Jan Evangelista Purkyně?","jak funguje tělo",["jak vznikají sopky","jak se pohybují planety","jak se mění počasí"],"Purkyně se zabýval tím, jak funguje tělo a jeho části. Tomuto oboru říkáme fyziologie."],
+    [5,"V jakém sportu vynikl Emil Zátopek?","v běhu na dlouhé tratě",["v hokeji","ve fotbale","v gymnastice"],"Emil Zátopek byl vytrvalostní běžec. Vyhrál například olympijský maraton."],
+    [5,"Za jaký vědní obor získal Jaroslav Heyrovský Nobelovu cenu?","za chemii",["za fyziku","za lékařství","za ekonomii"],"Jaroslav Heyrovský dostal Nobelovu cenu za chemii v roce 1959. Objevil metodu zvanou polarografie."],
   ],
 
   // ---------------- Památky a hrady v okolí ----------------
   "dej-1-pamatky-v-okoli": [
-    [1, "Jak vypadá zámek?", "má věže, okna a často park", ["opevněná pevnost", "kostel", "radnice"], "Zámky nahradily hrady."],
+    [1,"Jak může vypadat šlechtický zámek s parkem?","má mnoho oken a kolem něj bývá upravená zahrada",["je to jen prázdné pole","je to jen jeden kamenný most","je to pouze městská ulice"],"Zámek mohl vzniknout přestavbou hradu, ale také jako úplně nová stavba."],
     [1, "Co je věž?", "vysoká štíhlá stavba, často s hodinami", ["nízký dům", "kostel", "zahrada"], "Věže mají hrady i kostely."],
-    [1, "Co je kostel?", "budova pro bohoslužby", ["sídlo šlechty", "obchod", "škola"], "Kostely mají věž a oltář."],
+    [1,"Co je kostel?","budova pro bohoslužby",["sídlo šlechty","obchod","škola"],"V kostele se scházejí věřící. Mnoho kostelů má také věž, ale není to podmínkou."],
     [2, "Co je tvrz?", "menší opevněné sídlo šlechtice", ["velký královský hrad", "kostel", "radnice"], "Tvrz byla menší než hrad."],
     [2, "Co je rozhledna?", "věž pro výhled do krajiny", ["obranná věž", "kostelní věž", "věž s hodinami"], "Turisté na ni chodí za výhledem."],
-    [3, "Co je hradní věž?", "vysoká stavba sloužící k hlídání a obraně", ["zámek z 19. století", "kostel", "radnice"], "Například Libice nebo Velehrad."],
+    [3,"Která část hradu je vysoká stavba často vystupující nad okolní budovy?","věž",["nádvoří","příkop","sklep"],"Věž poznáš podle výšky. Může mít různý tvar a někdy je z ní možné rozhlédnout se po okolí."],
     [4, "Co je roubenka?", "dům postavený z trámů", ["dům z cihel", "kamenný hrad", "dřevěná věž"], "Typická lidová stavba."],
-    [5, "Co znamená památková zóna?", "území s chráněnými historickými budovami", ["místo, kde se staví nové domy", "park", "průmyslová čtvrť"], "Například historická centra měst."],
-    [5, "Kteří šlechtici vlastnili Rožmberk a Jindřichův Hradec?", "Rožmberkové", ["Přemyslovci", "Lucemburkové", "Habsburkové"], "Rod s růží v erbu."],
+    [5,"Co je městská památková zóna?","území chráněné kvůli historické podobě a hodnotným místům",["místo, kde se staví nové domy","park","průmyslová čtvrť"],"V památkové zóně se chrání i vzhled celého místa, třeba jeho ulic a náměstí."],
+    [5,"Který šlechtický rod měl červenou růži v erbu a vlastnil hrad Rožmberk?","Rožmberkové",["Přemyslovci","Lucemburkové","Habsburkové"],"Rožmberkové měli ve znaku červenou růži. V Jindřichově Hradci naopak působili páni z Hradce, příbuzná větev Vítkovců."],
   ],
   // doplnění obtížnosti 1 u památek
 } };

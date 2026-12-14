@@ -84,3 +84,16 @@ module.exports = { extra: {
     [5,"Která oblast světa zahrnuje stát Papua-Nová Guinea?","Austrálie a Oceánie",["Asie","Afrika","Jižní Amerika"],"Papua-Nová Guinea zabírá východní část ostrova Nová Guinea a další ostrovy v Oceánii."],
   ],
 } };
+
+// Reviewed question tuples by exact exported course and position.
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][0] = [1,"Do které oblasti světa patří Německo?","do Evropy",["do Asie","do Afriky","do Severní Ameriky"],"Německo leží ve střední Evropě a sousedí i s Českem."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][1] = [1,"Ve které oblasti světa leží Paříž, hlavní město Francie?","v Evropě",["v Asii","v Africe","v Severní Americe"],"Paříž je v evropské části Francie. Francouzská zámořská území leží i jinde ve světě."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][2] = [1,"Ve které oblasti světa leží Moskva, hlavní město Ruska?","v Evropě",["v Asii","v Africe","v Severní Americe"],"Moskva je v evropské části Ruska, západně od Uralu. Velká část státu leží také v Asii."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][12] = [2,"Do které oblasti světa patří Belgie?","do Evropy",["do Asie","do Afriky","do Severní Ameriky"],"Belgie leží v západní Evropě mezi Francií a Nizozemskem u Severního moře."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][13] = [2,"Ve které oblasti světa leží pevninská část Řecka?","v Evropě",["v Asii","v Africe","v Severní Americe"],"Pevninská část Řecka leží v jihovýchodní Evropě na jihu Balkánského poloostrova."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][24] = [3,"Do které oblasti světa patří Kolumbie?","do Jižní Ameriky",["do Evropy","do Asie","do Afriky"],"Kolumbie leží na severozápadě Jižní Ameriky u hranice s Panamou."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][25] = [3,"Ve které oblasti světa leží indonéské ostrovy Jáva a Sumatra?","v Asii",["v Evropě","v Africe","v Severní Americe"],"Jáva a Sumatra leží v jihovýchodní Asii. Indonésii přiřazuje do této oblasti i statistické členění OSN."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][36] = [4,"Ve které části světa leží Guatemala, jestliže Ameriku dělíme na Severní a Jižní?","v Severní Americe",["v Evropě","v Asii","v Africe"],"Guatemala leží ve Střední Americe, která je při dělení Ameriky na dvě části součástí Severní Ameriky."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][37] = [4,"Ve které oblasti světa leží větší část území Kazachstánu?","v Asii",["v Evropě","v Africe","v Severní Americe"],"Větší část Kazachstánu leží v Asii. Při vedení hranice po řece Uralu je menší část i v Evropě."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][48] = [5,"Do které oblasti světa patří Surinam?","do Jižní Ameriky",["do Evropy","do Asie","do Afriky"],"Surinam leží při severním pobřeží Jižní Ameriky mezi Guyanou a Francouzskou Guyanou."];
+module.exports.extra["zem-p-vlajky-a-statni-symboly"][49] = [5,"Do které oblasti světa řadí Ázerbájdžán statistické členění OSN?","do Asie",["do Evropy","do Afriky","do Severní Ameriky"],"V členění OSN patří Ázerbájdžán do západní Asie. Hranice mezi Evropou a Asií se na Kavkaze vymezuje různě."];

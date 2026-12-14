@@ -2,12 +2,12 @@
 module.exports = {
   extra: {
     "lit-1-lidove-pohadky": [
-      [1,"Jak začíná většina lidových pohádek?","Bylo, nebylo…",["Jednou v zimě…","Včera ráno…","Ve škole…"],"Úvodní formule pohádky."],
-      [1,"Jak pohádky většinou končí?","a žili šťastně až do smrti",["a šli spát","a přišel déšť","a nikdo se nedozvěděl"],"Typický konec pohádky."],
-      [2,"Který hrdina bývá v pohádkách nejmladším synem?","Honza",["Král","Čaroděj","Kupec"],"Honza je typický pohádkový hrdina."],
-      [2,"Jak se jmenuje pohádková bytost, která žije v lese a pomáhá hrdinům?","lesní žínka",["čarodějnice","drak","vodník"],"Lesní žínka je pohádková bytost."],
-      [3,"Jak se nazývá vyprávění, které se předává ústně z generace na generaci?","lidová slovesnost",["spisovatelská próza","poezie","drama"],"Lidová slovesnost je ústní tvorba."],
-      [3,"Co je pro pohádku typické?","trojice pokusů nebo úkolů",["dlouhé popisy krajiny","politická témata","vědecké vysvětlení"],"Pohádky mívají tři úkoly."]
+      [1,"Doplň známý začátek pohádky: „Bylo, …“","nebylo",["zvonilo","pršelo","včera"],"„Bylo, nebylo“ je ustálený začátek pohádky. Neříká, kdy přesně se děj odehrává."],
+      [1,"Která věta se hodí jako tradiční pohádkový závěr?","A žili šťastně až do smrti.",["Byl jednou jeden král.","Za sedmero horami leželo království.","Kdysi dávno žil jeden švec."],"Věta o šťastném životě vyprávění uzavírá. Ostatní možnosti teprve uvádějí místo nebo postavu."],
+      [2,"Jak se jmenuje hrdina pohádky Boženy Němcové, kterému se v názvu říká „hloupý“?","Honza",["Matěj","Petr","Jiřík"],"Pohádka se jmenuje O hloupém Honzovi. Příběh se točí kolem Honzy a jeho příhod."],
+      [2,"Hrdinovi pomůže víla, která bydlí v lese. Jak jí také můžeme říkat?","lesní žínka",["čarodějnice","drak","vodník"],"Žínka je pohádková víla. Podle místa, kde žije, ji nazveme lesní žínkou."],
+      [3,"Babička zná pohádku od své maminky a vypráví ji vnoučatům. Kam řadíme taková tradiční ústně předávaná vyprávění?","k lidové slovesnosti",["k jízdním řádům","k návodům k použití","k seznamům jmen"],"Lidová slovesnost zahrnuje příběhy, písně a další útvary předávané mezi lidmi, často ústně."],
+      [3,"Princ zkusí otevřít bránu dvakrát bez úspěchu. Podaří se mu to až potřetí. Který pohádkový prvek tu poznáš?","trojí pokus",["sedm pomocníků","dvanáct měsíců","proměnu v ptáka"],"Princ to zkusí celkem třikrát. Právě trojí opakování bývá v pohádkách časté."]
     ],
     "lit-1-rymy-a-basnicky": [
       [1,"Jak běžně říkáme krátkému rytmickému textu, který děti odříkávají při tleskání?","říkanka",["dopis","mapa","jízdní řád"],"Říkanka má rytmus, a tak se při ní dobře tleská."],
@@ -26,12 +26,12 @@ module.exports = {
       [3,"Který zápis se nejlépe hodí do čtenářského deníku?","Přečetla jsem Krtka. Bavilo mě, jak získal kalhotky.",["Koupit chléb a mléko.","Odjezd vlaku v pět.","V úterý jdu k zubaři."],"Do čtenářského deníku patří údaje o přečtené knize a vlastní dojmy."]
     ],
     "lit-2-ceske-pohadky-autori": [
-      [1,"Který autor vydal sbírku Devatero pohádek a jedna?","Karel Jaromír Erben",["Božena Němcová","Josef Lada","Jan Neruda"],"Erben sbíral a upravoval pohádky a pověsti."],
-      [1,"Která autorka napsala Babičku?","Božena Němcová",["Karolína Světlá","Karel Čapek","Jan Drda"],"Babička je Němcové dílo z roku 1855."],
-      [2,"Který autor napsal pohádkovou sbírku Fimfárum?","Jan Werich",["Karel Čapek","Josef Lada","Jan Drda"],"Fimfárum je Werichova sbírka pohádek."],
-      [2,"Který český autor napsal Krakonošovu zahradu?","Karel Čapek",["Jan Neruda","Jan Drda","Josef Lada"],"Krakonošova zahrada je Čapkova kniha pohádek."],
-      [3,"Který český ilustrátor ilustroval Haškova Dobrého vojáka Švejka?","Josef Lada",["Mikoláš Aleš","Alfons Mucha","Adolf Born"],"Ilustrace Josefa Lady jsou ke Švejkovi známé."],
-      [3,"Který autor napsal román Čapí hnízdo?","Jan Drda",["Karel Čapek","Jan Werich","Jiří Voskovec"],"Čapí hnízdo je dílo Jana Drdy."]
+      [1,"Kdo přidal ke knize Devatero pohádek od Karla Čapka desátou pohádku?","Josef Čapek",["Karel Čapek","Josef Lada","Karel Jaromír Erben"],"Devět pohádek v knize je od Karla Čapka. Desátou připojil jeho bratr Josef, jak napovídá celý název."],
+      [1,"Která autorka vyprávěla o Barunce, Adélce a dalších dětech ze Starého bělidla?","Božena Němcová",["Karolina Světlá","Marie Majerová","Eliška Krásnohorská"],"Barunka a Adélka patří do rodiny Proškových z knihy Babička. Tu napsala Božena Němcová."],
+      [2,"Kdo napsal Fimfárum, knihu pohádek plnou humoru?","Jan Werich",["Karel Čapek","Josef Lada","Jan Drda"],"Knihu Fimfárum napsal Jan Werich. Známé pohádkové motivy zpracoval vlastním vtipným způsobem."],
+      [2,"Kdo společně napsal knihu Krakonošova zahrada?","bratři Karel a Josef Čapkovi",["jen Karel Čapek","jen Josef Čapek","Jan Werich a Jiří Voskovec"],"Krakonošova zahrada je společným dílem obou bratří Čapků. Uvést jen jednoho z nich by nestačilo."],
+      [3,"Který malíř, tvůrce kocoura Mikeše, dal kreslenou podobu také Švejkovi z knihy Jaroslava Haška?","Josef Lada",["Mikoláš Aleš","Alfons Mucha","Adolf Born"],"Josef Lada dal Švejkovi jeho známou kreslenou podobu. Jaroslav Hašek je autorem textu."],
+      [3,"Kdo napsal pohádkovou hru Hrátky s čertem, ve které vystupuje Martin Kabát?","Jan Drda",["Karel Čapek","Jan Werich","Jiří Voskovec"],"Hru Hrátky s čertem napsal Jan Drda. Jejím hrdinou je statečný Martin Kabát, který se nezalekne ani čertů."]
     ],
     "lit-2-ctenari-ilustrace": [
       [1,"Co je ilustrace v knize?","obrázek doplňující text",["seznam autorů","obsah knihy","tiráž"],"Ilustrace doplňuje text obrázkem."],
@@ -42,17 +42,17 @@ module.exports = {
       [3,"Kdo tvoří obrázky ke knihám?","ilustrátor",["korektor","redaktor","knihař"],"Ilustrátor tvoří obrázky."]
     ],
     "lit-3-erben-kytice": [
-      [1,"Jak se nazývá básnická skladba, která vypráví dramatický příběh s tragickým koncem?","balada",["sonet","óda","elegie"],"Balada vypráví dramatický příběh."],
-      [2,"Která balada z Kytice vypráví o matce, která zabila své dítě?","Polednice",["Svatební košile","Zlatý kolovrat","Štědrý den"],"Polednice je balada z Kytice."],
-      [2,"Ve které baladě se objevuje Vodník?","Vodník",["Kytice","Zlatý kolovrat","Štědrý den"],"Vodník je jedna z balad Kytice."],
-      [3,"Kdo je autorem Zlatého kolovratu?","Karel Jaromír Erben",["Josef Kajetán Tyl","Jan Neruda","Karel Havlíček"],"Zlatý kolovrat je Erbenova balada."],
-      [3,"Která balada je o svatební košili?","Svatební košile",["Vodník","Polednice","Štědrý den"],"Svatební košile je z Kytice."]
+      [1,"Jak říkáme básni s dramatickým příběhem a tragickým koncem, jako je Polednice?","balada",["sonet","óda","elegie"],"Polednice je příkladem balady. Vážný příběh v ní sledujeme ve verších."],
+      [2,"Ve které básni se otec vrací z práce domů právě ve chvíli, kdy odbíjí poledne?","Polednice",["Svatební košile","Zlatý kolovrat","Štědrý den"],"V závěru Polednice se otec vrátí domů právě v poledne. Čas příchodu připomíná název básně."],
+      [2,"Ve které baladě smí žena navštívit svou maminku, ale musí se pak vrátit do vodní říše?","Vodník",["Kytice","Zlatý kolovrat","Štědrý den"],"Ve Vodníkovi žije žena pod hladinou jezera. K mamince může odejít jen na krátkou návštěvu."],
+      [3,"Kdo zařadil do své sbírky Kytice básně Zlatý kolovrat a Vodník?","Karel Jaromír Erben",["Josef Kajetán Tyl","Jan Neruda","Karel Havlíček Borovský"],"Autorem Kytice je Karel Jaromír Erben. Do své knihy zařadil i Zlatý kolovrat a Vodníka. Náměty hledal v lidovém vyprávění."],
+      [3,"Ve které Erbenově baladě se dívka vydá v noci za svým milým a dojde až ke hřbitovu?","Svatební košile",["Vodník","Polednice","Zlatý kolovrat"],"Ve Svatebních košilích se dívka vydá na cestu s milým, který se vrátil ze záhrobí. Na konci cesty ji čeká hřbitov."]
     ],
     "lit-3-dobrodruzstvi-foglar-twain": [
-      [1,"Kdo napsal Hořící Oko?","Jaroslav Foglar",["Karel Čapek","Jan Neruda","Josef Lada"],"Jaroslav Foglar je autor dobrodružných knih."],
-      [2,"Kdo napsal Cestu do středu Země?","Jules Verne",["Mark Twain","Jack London","Karel Čapek"],"Verne je autor Cesty do středu Země."],
-      [3,"Kde se odehrává Dobrodružství Toma Sawyera?","v Missouri, na řece Mississippi",["v Paříži","v Londýně","v Praze"],"Tom žije v městečku na Mississippi."],
-      [3,"Co dělá Robinson Crusoe?","ztroskotá na pustém ostrově",["řídí vlak","vyšetřuje zločin","vede vojsko"],"Robinson žije na pustém ostrově."]
+      [1,"Kdo napsal příběh Chata v Jezerní kotlině?","Jaroslav Foglar",["Karel Čapek","Jan Neruda","Josef Lada"],"Chata v Jezerní kotlině patří k dobrodružným knihám Jaroslava Foglara. Poprvé knižně vyšla roku 1939."],
+      [2,"Kdo napsal Cestu do středu Země?","Jules Verne",["Mark Twain","Jack London","Karel Čapek"],"Cestu do středu Země napsal Jules Verne. Profesor a jeho synovec se vydají do nitra Země z Islandu."],
+      [3,"U které řeky leží městečko spojené s dobrodružstvími Toma Sawyera?","u Mississippi",["u Vltavy","u Temže","u Seiny"],"Tom a jeho přátelé prožívají své příhody u Mississippi. Také jejich autor Mark Twain znal tuto řeku z vlastní zkušenosti."],
+      [3,"Co musí Robinson Crusoe po ztroskotání zvládnout, než na ostrově potká Pátka?","Obstarat si potravu a postavit si přístřeší.",["Přesvědčit kamarády, aby vybílili plot.","Vrátit se do londýnského klubu, aby vyhrál sázku.","Odvézt cestující ponorkou pod led."],"Robinson po ztroskotání zpočátku žije na ostrově sám. Musí se proto postarat o jídlo i bezpečné místo ke spaní."]
     ],
     "lit-3-zvirata-kipling-capek": [
       [2,"Kdo napsal Bílého tesáka?","Jack London",["Rudyard Kipling","Mark Twain","Karel Čapek"],"Bílý Tesák je London."],
@@ -83,12 +83,12 @@ module.exports = {
       [3,"Přiřaď pojmy v uvedeném pořadí: „podobný zvuk na konci veršů“ / „napodobení zvuku slovy“","rým → zvukomalba",["epiteton → refrén","epiteton → zvukomalba","rým → refrén"],"Rým uslyšíš, když konce veršů znějí stejně nebo podobně. Zvukomalba napodobuje zvuk pomocí slov nebo hlásek."]
     ],
     "lit-5-detektivky-holmes": [
-      [1,"Kdo je slavný detektiv od Arthura Conana Doyla?","Sherlock Holmes",["Hercule Poirot","Miss Marplová","Maigret"],"Holmes je Doylův detektiv."],
-      [1,"Kdo je Holmesův přítel a vypravěč?","doktor Watson",["inspektor Lestrade","profesor Moriarty","Mycroft"],"Watson vypráví příběhy."],
-      [2,"Kdo je Holmesův největší zločinecký protivník?","profesor Moriarty",["doktor Watson","Hercule Poirot","inspektor Japp"],"Moriarty je Holmesův nepřítel."],
-      [2,"Kde bydlí Sherlock Holmes?","na Baker Street",["na Downing Street","na Fleet Street","na Oxford Street"],"Adresa 221B Baker Street."],
-      [3,"Kdo je autor detektiva Hercula Poirota?","Agatha Christie",["Arthur Conan Doyle","Edgar Allan Poe","Dan Brown"],"Poirot je Christieové detektiv."],
-      [3,"V jaké zemi působí Sherlock Holmes?","ve Velké Británii",["ve Francii","v Itálii","v Německu"],"Holmes působí v Londýně."]
+      [1,"Kterého detektiva vytvořil Arthur Conan Doyle?","Sherlock Holmes",["Hercule Poirot","slečna Marplová","komisař Maigret"],"Doylovým detektivem je Sherlock Holmes. Jeho přítelem v mnoha příbězích je doktor Watson."],
+      [1,"Kdo vypráví mnoho Holmesových příběhů jako jeho přítel a očitý účastník děje?","doktor Watson",["inspektor Lestrade","profesor Moriarty","Mycroft Holmes"],"Doktor Watson v mnoha povídkách mluví o tom, co sám s Holmesem zažil. Vypravěč Watson a autor Doyle tedy nejsou táž osoba."],
+      [2,"Který protivník se se Sherlockem Holmesem střetne v povídce Poslední případ?","profesor Moriarty",["doktor Watson","Hercule Poirot","inspektor Japp"],"Proti Holmesovi stojí profesor Moriarty. Watson vypráví, co se stalo, a snaží se příteli pomoci."],
+      [2,"Které číslo s písmenem patří v původních příbězích k Holmesově adrese v Baker Street?","221B",["212B","221A","212A"],"V prvním společném příběhu si Holmes a Watson prohlédnou byt na adrese 221B Baker Street a nastěhují se tam."],
+      [3,"Kdo vytvořil Hercula Poirota a ze které země tento detektiv pochází?","Agatha Christie → Belgie",["Arthur Conan Doyle → Belgie","Agatha Christie → Anglie","Arthur Conan Doyle → Anglie"],"Poirot je fiktivní belgický detektiv, kterého vytvořila britská spisovatelka Agatha Christie. Původ postavy nemusí být shodný s původem autora."],
+      [3,"Ve kterém městě a ve které zemi leží Baker Street, kde Sherlock Holmes s Watsonem bydlí?","v Londýně v Anglii",["v Paříži ve Francii","v Bruselu v Belgii","v Římě v Itálii"],"Baker Street leží v Londýně. Londýn je hlavním městem Anglie i celého Spojeného království."]
     ],
     "lit-5-fantasy-tolkien-rowlingova": [
       [1,"Jak se jmenuje hlavní hrdina Harryho Pottera?","Harry Potter",["Frodo","Ron","Aslan"],"Harry Potter je kouzelnický chlapec."],
@@ -105,12 +105,12 @@ module.exports = {
       [3,"Jak se jmenuje krátká epická skladba s poučením na konci?","bajka",["óda","sonet","elegie"],"Bajka končí ponaučením."]
     ],
     "lit-6-nemcova-babicka": [
-      [1,"Kdo je hlavní vypravěčkou knihy Babička?","Viktorka",["Barunka","Pepík","Mařenka"],"Vypravěčkou je Viktorka."],
-      [1,"Kdo je hlavní postavou knihy Babička?","babička",["Viktorka","Pepík","Barunka"],"Babička je titulní postava."],
-      [2,"Ve které zemi se odehrává Babička?","v Čechách",["na Moravě","na Slovensku","v Krkonoších"],"Děj je v českém venkovském prostředí."],
-      [2,"Kdo napsal Babičku?","Božena Němcová",["Karolína Světlá","Karel Čapek","Jan Neruda"],"Babička je Němcové dílo."],
-      [3,"Kdo napsal Pohádky a pověsti?","Božena Němcová",["Karel Jaromír Erben","Jan Neruda","Karel Čapek"],"Němcová sbírala pohádky."],
-      [3,"Jak se jmenuje Viktorčin bratr v knize Babička?","Pepík",["Vašek","Matěj","Jan"],"Pepík je Viktorčin bratr."]
+      [1,"Jak vypravěč v první kapitole Babičky popisuje příjezd babičky k rodině Proškových?","ve třetí osobě, vypráví o babičce",["v první osobě jako Viktorka","v první osobě jako pan Prošek","v první osobě jako Kristla"],"V hlavním vyprávění se o babičce mluví ve třetí osobě. Viktorka je postavou příběhu, ne jeho hlavní vypravěčkou."],
+      [1,"Po které postavě Božena Němcová pojmenovala knihu o životě rodiny Proškových?","po babičce",["po Barunce","po Kristle","po Viktorce"],"Titulní postavou je babička. Barunka je její vnučka a také v příběhu často vystupuje."],
+      [2,"Kde se nacházejí Ratibořice známé z knihy Babička?","v Čechách",["na Moravě","ve Slezsku","na Slovensku"],"Ratibořice u České Skalice leží ve východních Čechách. Děj Babičky je spojen s tamním venkovem."],
+      [2,"Kdo je autorkou Babičky i povídky Divá Bára?","Božena Němcová",["Karolina Světlá","Eliška Krásnohorská","Tereza Nováková"],"Obě díla napsala Božena Němcová. Babička vyšla roku 1855 a Divá Bára o rok později."],
+      [3,"Která spisovatelka zpracovala pohádky, například příběh o kohoutkovi a slepičce, do sbírky Národní báchorky a pověsti?","Božena Němcová",["Karolina Světlá","Tereza Nováková","Magdalena Dobromila Rettigová"],"Sbírku Národní báchorky a pověsti připravila Božena Němcová. Vycházela z vyprávění, která se šířila mezi lidmi."],
+      [3,"Které sourozence Viktorky zmiňuje myslivec na začátku svého vyprávění v šesté kapitole Babičky?","bratra a sestru",["dva bratry","dvě sestry","jen jednu sestru"],"Myslivec představuje Viktorku jako dceru sedláka ze Žernova. Zmiňuje jejího bratra i sestru, jejich křestní jména v této větě neuvádí."]
     ],
     "lit-6-jirasek-stare-povesti": [
       [1,"Kdo napsal Staré pověsti české?","Alois Jirásek",["Božena Němcová","Karel Čapek","Jan Neruda"],"Jirásek psal o starých pověstech."],

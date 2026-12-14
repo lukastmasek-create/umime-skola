@@ -13,28 +13,8 @@ module.exports = {
       ],
       "Jindřich Mořeplavec podporoval portugalské objevitele."
     ],
-    [
-      3,
-      "Kdo objevil cestu k jižnímu cípu Afriky roku 1488?",
-      "Bartolomeu Dias",
-      [
-        "Vasco da Gama",
-        "Kryštof Kolumbus",
-        "Jacques Cartier"
-      ],
-      "Dias obeplul jižní cíp Afriky."
-    ],
-    [
-      4,
-      "Který Angličan obeplul svět v letech 1577–1580?",
-      "Francis Drake",
-      [
-        "James Cook",
-        "Walter Raleigh",
-        "Henry Hudson"
-      ],
-      "Drake byl druhý kapitán, který obeplul svět."
-    ],
+    [3,"Který portugalský mořeplavec roku 1488 obeplul jižní cíp Afriky?","Bartolomeu Dias",["Vasco da Gama","Kryštof Kolumbus","Jacques Cartier"],"Bartolomeu Dias ukázal evropským mořeplavcům, že z Atlantiku lze jižně od Afriky pokračovat do Indického oceánu."],
+    [4,"Který Angličan obeplul svět v letech 1577–1580?","Francis Drake",["James Cook","Walter Raleigh","Henry Hudson"],"Angličan Francis Drake dokončil plavbu kolem světa roku 1580 na lodi Golden Hind."],
     [
       1,
       "Která země financovala cesty Vasca da Gamy?",
@@ -46,28 +26,8 @@ module.exports = {
       ],
       "Gamu financovala portugalská koruna."
     ],
-    [
-      2,
-      "Jaká byla hlavní loď Kolumbovy výpravy?",
-      "Santa María",
-      [
-        "Victoria",
-        "Nina",
-        "Mayflower"
-      ],
-      "Santa María byla největší z lodí výpravy."
-    ],
-    [
-      3,
-      "Který portugalský objevitel dosáhl Brazílie roku 1500?",
-      "Pedro Álvares Cabral",
-      [
-        "Vasco da Gama",
-        "Bartolomeu Dias",
-        "Fernão Magellan"
-      ],
-      "Cabral objevil Brazílii roku 1500."
-    ],
+    [2,"Jak se jmenovala hlavní loď Kolumbovy výpravy z roku 1492?","Santa María",["Victoria","Niña","Mayflower"],"Kolumbovou hlavní lodí byla Santa María. Doprovázely ji Niña a Pinta."],
+    [3,"Který portugalský mořeplavec dorazil roku 1500 k pobřeží dnešní Brazílie?","Pedro Álvares Cabral",["Vasco da Gama","Bartolomeu Dias","Fernão de Magalhães"],"Výprava Pedra Álvarese Cabrala doplula k již obydlenému pobřeží dnešní Brazílie při cestě do Indie."],
     [
       4,
       "Jak se jmenovalo hlavní město Aztécké říše?",
@@ -101,28 +61,8 @@ module.exports = {
       ],
       "Las Casas psal proti zacházení s domorodci."
     ],
-    [
-      5,
-      "Po kom je pojmenován americký kontinent?",
-      "Amerigo Vespucci",
-      [
-        "Kryštof Kolumbus",
-        "Vasco da Gama",
-        "Marco Polo"
-      ],
-      "Název se odvodil od Vespucciho jména."
-    ],
-    [
-      1,
-      "Který oceán leží mezi Evropou a Amerikou?",
-      "Atlantský",
-      [
-        "Tichý",
-        "Indický",
-        "Severní ledový"
-      ],
-      "Atlantský oceán odděluje Evropu a Ameriku."
-    ],
+    [5,"Podle kterého mořeplavce dostala Amerika své jméno?","podle Ameriga Vespucciho",["podle Kryštofa Kolumba","podle Vasca da Gamy","podle Marka Pola"],"Označení Amerika vychází z latinské podoby Vespucciho křestního jména Amerigo."],
+    [1,"Který oceán překonává loď při přímé plavbě z Portugalska do Karibiku?","Atlantský",["Tichý","Indický","Severní ledový"],"Přímá cesta z jihozápadní Evropy do Karibiku vede přes Atlantský oceán."],
     [
       2,
       "Co je karavela?",
@@ -213,28 +153,8 @@ module.exports = {
       ],
       "Bramante zahájil přestavbu baziliky."
     ],
-    [
-      5,
-      "Který renesanční autor napsal Dějiny Florencie?",
-      "Niccolò Machiavelli",
-      [
-        "Dante Alighieri",
-        "Erasmus Rotterdamský",
-        "Petrarca"
-      ],
-      "Machiavelli psal historii Florencie."
-    ],
-    [
-      5,
-      "Který architekt napsal Čtyři knihy o architektuře?",
-      "Andrea Palladio",
-      [
-        "Donato Bramante",
-        "Filippo Brunelleschi",
-        "Giorgio Vasari"
-      ],
-      "Palladio vydal knihu o architektuře."
-    ],
+    [5,"Který renesanční autor napsal Dějiny Florencie?","Niccolò Machiavelli",["Dante Alighieri","Erasmus Rotterdamský","Petrarca"],"Vedle spisu Vladař napsal Niccolò Machiavelli také historické dílo o dějinách své rodné Florencie."],
+    [5,"Který architekt napsal Čtyři knihy o architektuře?","Andrea Palladio",["Donato Bramante","Filippo Brunelleschi","Giorgio Vasari"],"Andrea Palladio vydal roku 1570 dílo Čtyři knihy o architektuře. Představil v něm stavby i pravidla jejich navrhování."],
     [
       2,
       "Co je perspektiva v malbě?",
@@ -246,30 +166,10 @@ module.exports = {
       ],
       "Perspektiva vytváří dojem hloubky."
     ],
-    [
-      3,
-      "Kdo je spojován s technikou sfumato?",
-      "Leonardo da Vinci",
-      [
-        "Michelangelo",
-        "Raffael",
-        "Donatello"
-      ],
-      "Sfumato je jemné stínování."
-    ]
+    [3,"Kdo použil na portrétu Mony Lisy malířskou techniku sfumato?","Leonardo da Vinci",["Michelangelo","Raffael","Donatello"],"Leonardo da Vinci vytvářel jemné přechody mezi světlem a stínem bez ostrých obrysů. Tento postup se nazývá sfumato."]
   ],
   "dej-7-reformace": [
-    [
-      2,
-      "Který reformátor působil v Curychu?",
-      "Huldrych Zwingli",
-      [
-        "Jan Hus",
-        "Jan Kalvín",
-        "Martin Bucer"
-      ],
-      "Zwingli reformoval církev v Curychu."
-    ],
+    [2,"Který švýcarský reformátor vedl od roku 1519 reformní hnutí v Curychu?","Huldrych Zwingli",["Jan Hus","Jan Kalvín","Martin Bucer"],"Huldrych Zwingli působil jako kazatel v Curychu. Jeho činnost se stala základem tamní reformace."],
     [
       4,
       "Co je kalvinismus?",
@@ -283,30 +183,10 @@ module.exports = {
     ],
     [1,"Kým byl Filip Melanchthon, hlavní autor augsburského vyznání?","luterským teologem a spolupracovníkem Martina Luthera",["papežem v Římě","anglickým králem","švédským králem"],"Filip Melanchthon spolupracoval s Lutherem a měl hlavní podíl na textu augsburského vyznání z roku 1530."],
     [2,"Se kterým městem spojuje tradice příběh o přibití Lutherových 95 tezí na dveře zámeckého kostela?","s Wittenbergem",["s Římem","s Erfurtem","s Mohučí"],"Vyprávění se váže k Wittenbergu. Zda Luther teze na dveře skutečně přibil, není jisté."],
-    [
-      2,
-      "Která církev vydala Bibli kralickou?",
-      "Jednota bratrská",
-      [
-        "jezuité",
-        "luteráni",
-        "kalvíni"
-      ],
-      "Bibli kralickou vydala Jednota bratrská."
-    ],
+    [2,"Která církevní obec vydala Bibli kralickou v tiskárně v Kralicích nad Oslavou?","Jednota bratrská",["jezuité","luteráni","kalvíni"],"Jednota bratrská pořídila český překlad Bible z původních jazyků a vydala jej v Kralicích."],
     [3,"Kterého anglického panovníka prohlásil parlament v roce 1534 za nejvyšší hlavu církve v Anglii?","Jindřicha VIII.",["Karla I.","Jakuba I.","Jindřicha VII."],"Zákon o svrchovanosti z roku 1534 přiznal tuto pozici Jindřichu VIII. místo papeže."],
     [4,"Jak se nazývá společné vyznání víry předložené českými nekatolickými stavy roku 1575?","Česká konfese",["Obnovené zřízení zemské","Rudolfův majestát","Basilejská kompaktáta"],"Česká konfese z roku 1575 byla vyznáním víry, nikoli osobní zpovědí."],
-    [
-      4,
-      "Jak se jmenuje reformovaná církev v Anglii?",
-      "anglikánská",
-      [
-        "luteránská",
-        "kalvínská",
-        "husitská"
-      ],
-      "Anglikánská církev vznikla za Jindřicha VIII."
-    ],
+    [4,"Jak se nazývá anglická státní církev, která se za Jindřicha VIII. oddělila od Říma?","anglikánská",["luteránská","kalvínská","husitská"],"Anglikánská církev se osamostatnila od papeže. Její učení se dále vyvíjelo i za Jindřichových nástupců."],
     [
       5,
       "Který papež svolal Tridentský koncil?",
@@ -320,28 +200,8 @@ module.exports = {
     ]
   ],
   "dej-7-tricetileta-valka-dopady": [
-    [
-      3,
-      "Kde byla v roce 1648 podepsána mírová jednání, která ukončila třicetiletou válku?",
-      "v Osnabrücku a Münsteru",
-      [
-        "v Paříži",
-        "ve Vídni",
-        "v Praze"
-      ],
-      "Vestfálský mír byl uzavřen v Osnabrücku a Münsteru."
-    ],
-    [
-      4,
-      "Jaký byl hlavní důsledek války pro Německo?",
-      "rozdrobení na desítky států",
-      [
-        "sjednocení v jeden stát",
-        "zrod Švédské říše",
-        "vznik Ruska"
-      ],
-      "Německo zůstalo politicky rozdrobené."
-    ],
+    [3,"Ve kterých dvou městech byly roku 1648 uzavřeny mírové smlouvy známé jako vestfálský mír?","v Münsteru a Osnabrücku",["v Praze a Vídni","v Paříži a Londýně","v Římě a Madridu"],"Mírová jednání vyústila v uzavření smluv v Münsteru a Osnabrücku. Podle kraje se míru říká vestfálský."],
+    [4,"Co po vestfálském míru platilo pro německé země ve Svaté říši římské?","politická roztříštěnost přetrvala a země měly rozsáhlá vlastní práva",["vznikl jednotný národní stát řízený z Berlína","všechny země připadly Francii","zrušena byla všechna místní knížectví"],"Německé země byly rozdrobené už před válkou. Vestfálský mír potvrdil rozsáhlá práva jednotlivých říšských stavů."],
     [
       2,
       "Kdo velel katolické lize v roce 1620?",
@@ -364,17 +224,7 @@ module.exports = {
       ],
       "Gustav II. Adolf padl u Lützenu roku 1632."
     ],
-    [
-      4,
-      "Kdo byl Ferdinand III.?",
-      "císař, který podepsal vestfálský mír",
-      [
-        "Ferdinand I.",
-        "Ferdinand II.",
-        "Matyáš"
-      ],
-      "Ferdinand III. uzavřel mír roku 1648."
-    ],
+    [4,"Kdo stál roku 1648 v čele Svaté říše římské, když císařští zástupci uzavírali vestfálský mír?","Ferdinand III.",["Ferdinand II.","Matyáš","Rudolf II."],"Císařem v době uzavření míru byl Ferdinand III. Při vyjednávání jej zastupovali pověření vyslanci."],
     [
       4,
       "Které město dobyli Švédové roku 1648 na Malé Straně?",
@@ -432,39 +282,9 @@ module.exports = {
       ],
       "Karel I. byl popraven při anglické revoluci."
     ],
-    [
-      1,
-      "Kdo byl otcem Ludvíka XIV.?",
-      "Ludvík XIII.",
-      [
-        "Jindřich IV.",
-        "František I.",
-        "Karel IX."
-      ],
-      "Ludvík XIII. byl francouzským králem."
-    ],
-    [
-      2,
-      "Kdo byl hlavním ministrem financí Ludvíka XIV.?",
-      "Jean-Baptiste Colbert",
-      [
-        "Richelieu",
-        "Mazarin",
-        "Talleyrand"
-      ],
-      "Colbert prosazoval merkantilismus."
-    ],
-    [
-      3,
-      "Se kterou válkou byl spojen Ludvík XIV.?",
-      "válka o španělské dědictví",
-      [
-        "válka o rakouské dědictví",
-        "třicetiletá válka",
-        "krymská válka"
-      ],
-      "Válka o španělské dědictví trvala 1701–1714."
-    ],
+    [1,"Kdo byl otcem Ludvíka XIV.?","Ludvík XIII.",["Jindřich IV.","František I.","Karel IX."],"Po otci Ludvíku XIII. nastoupil Ludvík XIV. na francouzský trůn v roce 1643."],
+    [2,"Kdo převzal roku 1665 za Ludvíka XIV. úřad generálního kontrolora financí?","Jean-Baptiste Colbert",["Richelieu","Mazarin","Talleyrand"],"Jean-Baptiste Colbert spravoval finance a podporoval domácí výrobu a vývoz v duchu merkantilismu."],
+    [3,"Která válka souvisela s nástupem vnuka Ludvíka XIV. na španělský trůn?","válka o španělské dědictví",["válka o rakouské dědictví","třicetiletá válka","krymská válka"],"Po nástupu Filipa V. vznikl spor o nástupnictví ve Španělsku. Válka o španělské dědictví probíhala v letech 1701–1714."],
     [
       5,
       "Který anglický král byl svržen ve slavné revoluci 1688?",
@@ -476,28 +296,8 @@ module.exports = {
       ],
       "Slavná revoluce přinesla parlamentní monarchii."
     ],
-    [
-      2,
-      "Který stát byl ve střední Evropě absolutní monarchií?",
-      "Habsburská monarchie",
-      [
-        "Švédsko",
-        "Polsko",
-        "Nizozemí"
-      ],
-      "Habsburkové vládli absolutně."
-    ],
-    [
-      3,
-      "Co je parlamentní monarchie?",
-      "panovník vládne, ale moc je omezena zákonem a parlamentem",
-      [
-        "neomezená moc krále",
-        "vláda lidu bez voleb",
-        "diktatura armády"
-      ],
-      "V parlamentní monarchii vládne zákon."
-    ]
+    [2,"Ve které středoevropské monarchii prosazoval osvícenský absolutismus Josef II.?","v habsburské monarchii",["ve Švédsku","v Polsku","v Nizozemí"],"Josef II. vládl habsburským zemím, mezi které patřily i české země. Zaváděl reformy z rozhodnutí panovníka."],
+    [3,"Co charakterizuje parlamentní monarchii?","panovník je hlavou státu a vláda odpovídá parlamentu",["panovník vládne bez parlamentu","parlament nesmí přijímat zákony","hlavu státu tvoří rada ministrů"],"Pravomoci panovníka omezuje ústava. Vláda potřebuje důvěru parlamentu."]
   ],
   "dej-7-osvicenstvi-americka-revoluce": [
     [2,"Kdo napsal satirický příběh Candide?","Voltaire",["Denis Diderot","Montesquieu","Jean-Jacques Rousseau"],"Autorem díla Candide je Voltaire. V tomto příběhu kritizuje představu, že žijeme v nejlepším z možných světů."],
@@ -525,28 +325,8 @@ module.exports = {
       ],
       "Smith je zakladatelem klasické ekonomie."
     ],
-    [
-      3,
-      "Který český osvícenec se zabýval slovanskými dějinami a jazykem?",
-      "Josef Dobrovský",
-      [
-        "František Palacký",
-        "Josef Jungmann",
-        "Karel Havlíček"
-      ],
-      "Dobrovský byl významný slavista."
-    ],
-    [
-      4,
-      "Který anglický filozof formuloval teorii přirozených práv?",
-      "John Locke",
-      [
-        "Thomas Hobbes",
-        "Adam Smith",
-        "Baruch Spinoza"
-      ],
-      "Locke ovlivnil americkou ústavu."
-    ]
+    [3,"Který český osvícenec napsal německy Dějiny české řeči a literatury?","Josef Dobrovský",["František Palacký","Josef Jungmann","Karel Havlíček"],"Josef Dobrovský se zabýval dějinami češtiny a patřil k zakladatelům slavistiky."],
+    [4,"Který myslitel ve Dvou pojednáních o vládě zdůraznil ochranu života, svobody a majetku?","John Locke",["Thomas Hobbes","Adam Smith","Baruch Spinoza"],"John Locke spojoval oprávněnost vlády s ochranou přirozených práv jednotlivce. Přirozeným právem se zabýval i Thomas Hobbes."]
   ],
   "dej-8-revoluce-1848": [
     [
@@ -560,28 +340,8 @@ module.exports = {
       ],
       "Palacký byl hlavní osobností sjezdu."
     ],
-    [
-      4,
-      "Jak se jmenovala ústava z roku 1849, kterou vydal císař?",
-      "březnová ústava",
-      [
-        "únorová ústava",
-        "srpnová ústava",
-        "listopadová ústava"
-      ],
-      "Březnová ústava nebyla nikdy uvedena v život."
-    ],
-    [
-      1,
-      "Které město bylo centrem revoluce v Uhrách?",
-      "Pešť",
-      [
-        "Vídeň",
-        "Praha",
-        "Lvov"
-      ],
-      "Revoluce v Uhrách se odehrála v Pešti."
-    ],
+    [4,"Jak se podle měsíce vydání nazývá ústava, kterou vyhlásil František Josef I. v roce 1849 bez souhlasu říšského sněmu?","březnová ústava",["únorová ústava","srpnová ústava","listopadová ústava"],"Březnová neboli oktrojovaná ústava z roku 1849 byla vyhlášena z rozhodnutí panovníka. Do praxe se plně neprosadila."],
+    [1,"Které z uvedených měst bylo v březnu 1848 hlavním centrem revoluce v Uhrách?","Pešť",["Vídeň","Praha","Lvov"],"Pešť byla jedním z hlavních center revoluce. S Budínem a Starým Budínem se spojila v Budapešť až roku 1873."],
     [4,"Jak se podle ministra, který se podílel na její přípravě, nazývá rakouská ústava vyhlášená v dubnu 1848?","Pillersdorfova ústava",["prosincová ústava","únorový patent","říjnový diplom"],"Dubnová ústava z roku 1848 nese jméno ministra Franze von Pillersdorfa. Vyhlásil ji panovník."]
   ],
   "dej-8-rakousko-uhersko": [
@@ -598,41 +358,11 @@ module.exports = {
     ],
     [4,"Který novinář byl při zahájení vydávání Národních listů v roce 1861 jejich redaktorem a brzy nato majitelem?","Julius Grégr",["Eduard Grégr","Karel Havlíček Borovský","Jan Neruda"],"Redaktorem nově vycházejících Národních listů se stal Julius Grégr, který je brzy získal i do vlastnictví."],
     [4,"Ve kterém městě sídlila na konci 19. století uherská vláda?","v Budapešti",["ve Vídni","v Praze","v Brně"],"Budapešť vznikla roku 1873 spojením Budína, Pešti a Starého Budína. Byla metropolí uherské části monarchie."],
-    [
-      4,
-      "Kdo vyjednal vyrovnání s Uhrami roku 1867?",
-      "Ferenc Deák",
-      [
-        "Lajos Kossuth",
-        "István Széchenyi",
-        "Klemens Metternich"
-      ],
-      "Deák byl hlavním architektem vyrovnání."
-    ]
+    [4,"Který z uvedených uherských politiků patřil k hlavním tvůrcům rakousko-uherského vyrovnání roku 1867?","Ferenc Deák",["Lajos Kossuth","István Széchenyi","Klemens Metternich"],"Ferenc Deák prosazoval dohodu mezi Uhrami a vídeňskou vládou. Z této dohody vzniklo dualistické uspořádání."]
   ],
   "dej-8-sjednoceni-nemecka-italie": [
-    [
-      3,
-      "Jak se jmenovala politika Bismarcka založená na reálném prosazování zájmů?",
-      "Realpolitik",
-      [
-        "Dolce vita",
-        "Laissez-faire",
-        "Biedermeier"
-      ],
-      "Realpolitik je pragmatická politika moci."
-    ],
-    [
-      5,
-      "Který papež ztratil roku 1870 Římský stát?",
-      "Pius IX.",
-      [
-        "Lev XIII.",
-        "Pius X.",
-        "Jan XXIII."
-      ],
-      "Papežský stát zanikl při sjednocování Itálie."
-    ],
+    [3,"Jaký pojem se používá pro pragmatickou politiku spojovanou s Bismarckem, která vychází z mocenských poměrů a praktických možností?","Realpolitik",["Dolce vita","Laissez-faire","Biedermeier"],"Realpolitik se řídí konkrétní situací a zájmy státu spíše než předem daným ideálem."],
+    [5,"Za kterého papeže zanikl roku 1870 při sjednocování Itálie Papežský stát?","za Pia IX.",["za Lva XIII.","za Pia X.","za Jana XXIII."],"Řím byl začleněn do Itálie roku 1870 během pontifikátu Pia IX. Papežský úřad nezanikl, skončila vláda nad Papežským státem."],
     [
       1,
       "Kdo byl Giuseppe Mazzini?",
@@ -669,45 +399,15 @@ module.exports = {
     ]
   ],
   "dej-8-kolonialismus-imperialismus": [
-    [
-      4,
-      "Jak se jmenovala britská kolonie na jihu Afriky?",
-      "Kapsko",
-      [
-        "Kongo",
-        "Alžírsko",
-        "Egypt"
-      ],
-      "Kapská kolonie byla britská."
-    ],
+    [4,"Které z uvedených území bylo britskou kolonií u mysu Dobré naděje?","Kapsko",["Kongo","Alžírsko","Egypt"],"Kapská kolonie se rozkládala v jižní Africe. Jedním z jejích hlavních center bylo Kapské Město."],
     [5,"Ve kterém městě se v letech 1884 až 1885 konala konference o pravidlech obchodu a plavby v oblasti Konga?","v Berlíně",["v Lisabonu","v Bruselu","v Římě"],"Jednání probíhala v Berlíně. Závěrečný akt obsahoval i ustanovení týkající se říční plavby v Africe."],
     [2,"Jaký vztah k Francii mělo podle smlouvy z roku 1912 Maroko, kde zůstal místní sultán, ale samostatnost země se výrazně omezila?","francouzský protektorát",["plně rovnoprávný svaz dvou republik","nezávislost na všech evropských státech","úplné splynutí s Francií v jediný stát"],"Ve většině Maroka zřídila Francie protektorát, tedy formu nepřímé nadvlády. Sultán zůstal hlavou státu."],
     [3,"Která evropská mocnost spravovala v Indočíně koloniální celek zahrnující Vietnam, Laos a Kambodžu?","Francie",["Portugalsko","Belgie","Nizozemsko"],"Francouzská Indočína zahrnovala území dnešního Vietnamu, Laosu a Kambodže. Nebyla totožná s celým poloostrovem Zadní Indie."],
-    [
-      3,
-      "Jak se nazývala britská obchodní společnost, která vládla v Indii?",
-      "East India Company",
-      [
-        "West India Company",
-        "Hudson's Bay Company",
-        "Royal Africa Company"
-      ],
-      "Východoindická společnost ovládala velkou část Indie."
-    ],
+    [3,"Která britská obchodní společnost spravovala do roku 1858 rozsáhlá území Indie?","East India Company",["Hudson’s Bay Company","Royal African Company","South Sea Company"],"Britská Východoindická společnost získala vedle obchodního vlivu také politickou moc. Roku 1858 převzala správu britská koruna."],
     [5,"Jak se nazývá období přímé vlády britské koruny v Indii od roku 1858 do roku 1947?","britský rádž",["apartheid","risorgimento","direktorium"],"Britský rádž začal převzetím správy od Východoindické společnosti roku 1858. Skončil v roce 1947."]
   ],
   "dej-8-obcanska-valka-usa": [
-    [
-      2,
-      "Kdo byl prezidentem Konfederace?",
-      "Jefferson Davis",
-      [
-        "Abraham Lincoln",
-        "Ulysses Grant",
-        "Andrew Johnson"
-      ],
-      "Davis vedl státy jihu."
-    ],
+    [2,"Kdo stál jako prezident v čele odtržených států, zatímco Abraham Lincoln byl prezidentem USA?","Jefferson Davis",["George Washington","Thomas Jefferson","Theodore Roosevelt"],"Jefferson Davis byl prezidentem Konfederace, nikoli prezidentem celé Unie."],
     [
       3,
       "Kdo velel severním armádám v závěru války?",
@@ -754,28 +454,8 @@ module.exports = {
     ]
   ],
   "dej-8-vynalezy-19-stoleti": [
-    [
-      3,
-      "Kdo vynalezl gramofon?",
-      "Emil Berliner",
-      [
-        "Thomas Edison",
-        "Nikola Tesla",
-        "Guglielmo Marconi"
-      ],
-      "Berliner zdokonalil záznam zvuku."
-    ],
-    [
-      4,
-      "Kdo je považován za průkopníka bezdrátového přenosu zpráv?",
-      "Guglielmo Marconi",
-      [
-        "Thomas Edison",
-        "Alexander Bell",
-        "Louis Pasteur"
-      ],
-      "Marconi předvedl bezdrátový telegraf."
-    ],
+    [3,"Kdo roku 1887 získal americký patent na gramofon s plochou deskou?","Emil Berliner",["Thomas Edison","Nikola Tesla","Guglielmo Marconi"],"Emil Berliner použil k záznamu zvuku plochý disk. Edisonův dřívější fonograf pracoval s válcem."],
+    [4,"Který italský průkopník bezdrátové telegrafie je spojován s přenosem signálu přes Atlantik roku 1901?","Guglielmo Marconi",["Thomas Edison","Alexander Bell","Louis Pasteur"],"Guglielmo Marconi roku 1901 oznámil příjem bezdrátového signálu přes Atlantik. Na vývoji této techniky se podílela řada vynálezců."],
     [
       1,
       "Kdo vynalezl fonograf?",
@@ -833,29 +513,9 @@ module.exports = {
     ]
   ],
   "dej-9-vznik-csr": [
-    [
-      3,
-      "Kde byla podepsána Pittsburská dohoda?",
-      "v Pittsburghu",
-      [
-        "v Praze",
-        "v Paříži",
-        "v New Yorku"
-      ],
-      "Dohodu podepsali zástupci Čechů a Slováků v USA."
-    ],
+    [3,"Ve kterém americkém městě se roku 1918 čeští a slovenští krajané dohodli na podpoře společného státu se samosprávou Slovenska?","v Pittsburghu",["v Chicagu","v Bostonu","v New Yorku"],"Dokument vešel ve známost jako Pittsburská dohoda. Podepsali jej zástupci krajanských organizací a T. G. Masaryk."],
     [5,"Kdo stál v čele první domácí československé vlády ustavené v listopadu 1918, než ho roku 1919 vystřídal Vlastimil Tusar?","Karel Kramář",["Alois Rašín","Edvard Beneš","Antonín Švehla"],"Prvním předsedou domácí vlády byl Karel Kramář. Roku 1919 nastoupila vláda Vlastimila Tusara."],
-    [
-      2,
-      "Jak se jmenuje Masarykovo hlavní filozofické dílo z roku 1901?",
-      "Ideály humanitní",
-      [
-        "Národ a stát",
-        "Dějiny českého národa",
-        "Lidové noviny"
-      ],
-      "Ideály humanitní vyšly roku 1901."
-    ],
+    [2,"Které z uvedených děl vydal Tomáš Garrigue Masaryk v roce 1901?","Ideály humanitní",["Česká otázka","Světová revoluce","Rusko a Evropa"],"Ideály humanitní vyšly roku 1901. Ostatní uvedené knihy jsou také Masarykovy, ale vyšly v jiných letech."],
     [
       5,
       "Kdo byl předsedou vlády ČSR v roce 1919 po Kramářovi?",
@@ -869,17 +529,7 @@ module.exports = {
     ]
   ],
   "dej-9-mezivalecne-csr": [
-    [
-      2,
-      "Kdo byl předsedou Republikánské strany zemědělského a malorolnického lidu?",
-      "Antonín Švehla",
-      [
-        "Alois Rašín",
-        "Karel Kramář",
-        "Milan Hodža"
-      ],
-      "Švehla byl dlouholetý politik agrární strany."
-    ],
+    [2,"Který československý předseda vlády byl zároveň ve dvacátých letech předsedou agrární strany?","Antonín Švehla",["Alois Rašín","Karel Kramář","Milan Hodža"],"Antonín Švehla vedl agrární stranu a ve dvacátých letech byl předsedou vlády. Milan Hodža se stal premiérem až v následujícím desetiletí."],
     [
       3,
       "Který spisovatel napsal Osudy dobrého vojáka Švejka?",
@@ -891,28 +541,8 @@ module.exports = {
       ],
       "Hašek napsal Švejka za první republiky."
     ],
-    [
-      3,
-      "Který skladatel složil operu Jenůfa?",
-      "Leoš Janáček",
-      [
-        "Bedřich Smetana",
-        "Antonín Dvořák",
-        "Josef Suk"
-      ],
-      "Jenůfa je Janáčkova opera."
-    ],
-    [
-      2,
-      "Jak se jmenovala česká komunistická strana založená roku 1921?",
-      "KSČ",
-      [
-        "ČSNS",
-        "ČSL",
-        "ČSSD"
-      ],
-      "KSČ vznikla roku 1921."
-    ],
+    [3,"Kdo složil operu Její pastorkyňa, v zahraničí známou také pod názvem Jenůfa?","Leoš Janáček",["Bedřich Smetana","Antonín Dvořák","Josef Suk"],"Leoš Janáček vytvořil operu podle dramatu Gabriely Preissové. Jenůfa je jméno hlavní postavy."],
+    [2,"Kterou zkratku používala československá politická strana založená komunisty v roce 1921?","KSČ",["ČSNS","ČSL","ČSSD"],"KSČ znamená Komunistická strana Československa. Byla založena roku 1921."],
     [3,"Kteří dva architekti spolupracovali na vzniku Müllerovy vily v Praze?","Adolf Loos a Karel Lhota",["Josef Gočár a Jan Kotěra","Jan Kotěra a Jože Plečnik","Josef Gočár a Pavel Janák"],"Na projektu Müllerovy vily společně pracovali Adolf Loos a Karel Lhota. Zvláště známá je Loosova práce s vnitřním prostorem."],
     [
       5,
@@ -938,17 +568,7 @@ module.exports = {
     ]
   ],
   "dej-9-druha-svetova-valka": [
-    [
-      2,
-      "Kdo vedl exilovou vládu Československa za války?",
-      "Edvard Beneš",
-      [
-        "Emil Hácha",
-        "Jan Syrový",
-        "Ludvík Svoboda"
-      ],
-      "Beneš stál v čele exilu."
-    ],
+    [2,"Kdo byl předsedou československé exilové vlády v Londýně jmenované v roce 1940?","Jan Šrámek",["Edvard Beneš","Jan Masaryk","Emil Hácha"],"Předsedou vlády byl Jan Šrámek. Edvard Beneš působil jako prezident, nikoli jako předseda londýnské vlády."],
     [
       4,
       "Co byla operace Anthropoid?",
@@ -1015,17 +635,7 @@ module.exports = {
       ],
       "Lend-Lease zásoboval spojence."
     ],
-    [
-      5,
-      "Kde se konal Norimberský proces?",
-      "v Norimberku",
-      [
-        "v Berlíně",
-        "v Londýně",
-        "v Paříži"
-      ],
-      "Proces se konal v Norimberku."
-    ]
+    [5,"Která dvojice správně spojuje město hlavního poválečného procesu s představiteli nacistického Německa a druh soudu?","Norimberk – mezinárodní tribunál",["Norimberk – obecní soud pro občanské spory","Ženeva – obecní soud pro občanské spory","Paříž – Evropský soud pro lidská práva"],"Hlavní proces s představiteli nacistického Německa vedl mezinárodní tribunál v Norimberku."]
   ],
   "dej-9-holocaust": [
     [
@@ -1085,28 +695,8 @@ module.exports = {
     ]
   ],
   "dej-9-studena-valka": [
-    [
-      3,
-      "Která žena byla první ženou ve vesmíru?",
-      "Valentina Těreškovová",
-      [
-        "Svetlana Savická",
-        "Sally Ride",
-        "Mae Jemison"
-      ],
-      "Těreškovová letěla v roce 1963."
-    ],
-    [
-      4,
-      "Jak se jmenovala americká politika zadržování komunismu?",
-      "containment (zadržování)",
-      [
-        "izolacionismus",
-        "kolektivizace",
-        "neutralita"
-      ],
-      "Politika zadržování byla pilířem studené války."
-    ],
+    [3,"Která kosmonautka se roku 1963 jako první žena vydala do vesmíru?","Valentina Těreškovová",["Sally Rideová","Světlana Savická","Mae Jemisonová"],"První ženou ve vesmíru byla v roce 1963 Valentina Těreškovová. Do té doby letěli do vesmíru jen muži."],
+    [4,"Jaký anglický výraz označoval americkou politiku zadržování sovětského vlivu po druhé světové válce?","containment",["glasnost","perestroika","détente"],"Anglické slovo containment znamená v tomto kontextu zadržování. Politika se spojovala mimo jiné se jménem George Kennana."],
     [
       5,
       "Který americký prezident podepsal s SSSR smlouvu INF roku 1987?",
@@ -1176,28 +766,8 @@ module.exports = {
       "Svoboda byl vojenský velitel a prezident."
     ],
     [5,"Jak se v československých dějinách označuje období rušení reforem pražského jara a obnovení přísné politické kontroly za Gustáva Husáka?","normalizace",["národní obrození","sametová revoluce","první republika"],"Normalizace přinesla rušení reforem, politické prověrky a omezení svobodného vyjadřování."],
-    [
-      1,
-      "Kdo byl Antonín Zápotocký?",
-      "prezident a předseda vlády v 50. letech",
-      [
-        "spisovatel",
-        "malíř",
-        "sportovec"
-      ],
-      "Zápotocký byl komunistický politik."
-    ],
-    [
-      2,
-      "Kdo byl Gustáv Husák?",
-      "vůdce normalizace a prezident",
-      [
-        "spisovatel",
-        "malíř",
-        "fotbalista"
-      ],
-      "Husák vedl normalizaci."
-    ]
+    [1,"Která dvojice správně uvádí po sobě jdoucí funkce Antonína Zápotockého?","předseda vlády a prezident",["prezident a předseda Senátu","předseda vlády a ombudsman","starosta Prahy a prezident"],"Antonín Zápotocký byl od roku 1948 předsedou vlády. V roce 1953 se stal prezidentem. Psal také knihy."],
+    [2,"Jakou roli měl v československé politice od roku 1969 Gustáv Husák?","stál v čele KSČ za normalizace a později byl i prezidentem",["založil opoziční hnutí Občanské fórum","stal se prvním nekomunistickým prezidentem po roce 1989","vedl vládu v exilu za druhé světové války"],"Gustáv Husák převzal vedení KSČ v roce 1969. Prezidentem byl v letech 1975–1989."]
   ],
   "dej-9-sametova-revoluce-a-dnes": [
     [
@@ -1212,39 +782,9 @@ module.exports = {
       "Zeman vedl vládu ČSSD v letech 1998–2002."
     ],
     [4,"Kdy Federální shromáždění Československa schválilo Listinu základních práv a svobod?","v roce 1991",["v roce 1989","v roce 1993","v roce 2004"],"Listina byla schválena za federace v roce 1991. Do českého ústavního pořádku byla následně převzata."],
-    [
-      1,
-      "Kdo byl hlavní osobností Občanského fóra?",
-      "Václav Havel",
-      [
-        "Václav Klaus",
-        "Petr Pithart",
-        "Jan Kavan"
-      ],
-      "Havel stál v čele Občanského fóra."
-    ],
-    [
-      2,
-      "Který český prezident byl poprvé zvolen parlamentem roku 2003?",
-      "Václav Klaus",
-      [
-        "Václav Havel",
-        "Miloš Zeman",
-        "Petr Pavel"
-      ],
-      "Klaus byl zvolen prezidentem roku 2003."
-    ],
-    [
-      5,
-      "Který soud rozhoduje o souladu zákonů s ústavou?",
-      "Ústavní soud",
-      [
-        "Nejvyšší soud",
-        "Krajský soud",
-        "Okresní soud"
-      ],
-      "Ústavní soud chrání ústavnost."
-    ]
+    [1,"Kdo patřil k zakladatelům Občanského fóra a v prosinci 1989 byl zvolen prezidentem Československa?","Václav Havel",["Václav Klaus","Petr Pithart","Jan Kavan"],"Václav Havel patřil k nejvýraznějším osobnostem Občanského fóra. Prezidentská volba roku 1989 jej odlišuje od dalších politiků v nabídce."],
+    [2,"Který český prezident byl poprvé zvolen parlamentem roku 2003?","Václav Klaus",["Václav Havel","Miloš Zeman","Petr Pavel"],"Václav Klaus nastoupil do úřadu po Václavu Havlovi. Tehdy prezidenta volil Parlament, nikoli přímo občané."],
+    [5,"Který český soud může zrušit zákon pro rozpor s ústavním pořádkem?","Ústavní soud",["Nejvyšší soud","Krajský soud","Okresní soud"],"Ústavní soud přezkoumává soulad zákonů s ústavním pořádkem. Zrušení zákona z tohoto důvodu přísluší právě jemu."]
   ]
 }
 };

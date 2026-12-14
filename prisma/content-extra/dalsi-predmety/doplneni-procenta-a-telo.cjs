@@ -22,23 +22,23 @@ module.exports = { extra: {
   ],
 
   "prir-lidske-telo": [
-    [1, "Který orgán tráví potravu pomocí žaludečních šťáv?", "žaludek", ["játra", "plíce", "ledviny"], "žaludek – trávení."],
-    [1, "Kolik kostí má dospělý člověk?", "206", ["106", "306", "150"], "dospělý – 206 kostí."],
+    [1,"Který orgán promíchává sousto s kyselou trávicí šťávou, než postoupí do tenkého střeva?","žaludek",["játra","plíce","ledviny"],"Žaludek promíchává potravu se žaludeční šťávou. Z něj pokračuje obsah do tenkého střeva."],
+    [1,"Kolik kostí se obvykle uvádí u dospělého člověka?","206",["106","306","150"],"U dospělého člověka se obvykle počítá 206 kostí. Skutečný počet se může mírně lišit."],
 
     [2, "Která soustava rozvádí krev po těle?", "oběhová", ["dýchací", "trávicí", "nervová"], "oběhová – srdce a cévy."],
-    [2, "Jaký orgán tvoří největší plochu povrchu těla?", "kůže", ["játra", "plice", "svaly"], "kůže – ochranný obal."],
-    [2, "Která soustava umožňuje pohyb těla?", "svalová", ["vylučovací", "trávicí", "nervová"], "svaly + kosti."],
+    [2,"Který orgán pokrývá zvenku povrch lidského těla?","kůže",["játra","plíce","svaly"],"Kůže je vnější ochranný obal těla. Pomáhá také při vnímání dotyku a regulaci teploty."],
+    [2,"Která soustava pohybuje kostmi tím, že se její součásti stahují a uvolňují?","svalová",["vylučovací","trávicí","nervová"],"Svalová soustava vytváří pohyb prostřednictvím svalových stahů. Nervová soustava tuto činnost řídí."],
 
     [3, "Jak se nazývá nejdelší kost v lidském těle?", "stehenní kost", ["pažní kost", "lýtková kost", "obratel"], "femur – stehenní kost."],
     [3, "Který orgán produkuje inzulin?", "slinivka břišní", ["játra", "ledviny", "žaludek"], "slinivka – inzulin."],
-    [3, "Kolik komor má lidské srdce?", "čtyři", ["dvě", "tři", "šest"], "2 síně a 2 komory."],
+    [3,"Kolik komor má lidské srdce?","dvě",["čtyři","tři","šest"],"Srdce má čtyři oddíly, ale jen dvě komory: pravou a levou. Další dva oddíly jsou síně."],
 
     [4, "Proč je důležité jíst vlákninu?", "podporuje trávení a pohyb střev", ["dodává tělu bílkoviny", "zvyšuje obsah cukru v krvi", "nahrazuje vitamín C"], "vláknina – peristaltika."],
     [4, "Jak se nazývá pohyblivé spojení dvou kostí?", "kloub", ["chrupavka", "šlacha", "vaz"], "kloub – např. koleno."],
-    [4, "Proč se při infekci zvyšuje tělesná teplota?", "je to obranná reakce imunity", ["tělo ztrácí vodu", "kosti rostou", "srdce bije pomaleji"], "horečka – obrana."],
+    [4,"Proč může při infekci stoupnout tělesná teplota?","je to součást obranné reakce těla",["tělo ztrácí vodu","kosti rostou","srdce bije pomaleji"],"Horečka bývá součástí obranné reakce na infekci. Ne každá infekce je provázena horečkou."],
 
     [5, "Jak se nazývá výměna plynů mezi krví a tkáněmi?", "vnitřní dýchání", ["vnější dýchání", "okysličení plic", "vdechování nosem"], "vnitřní dýchání ve tkáních."],
-    [5, "Co je homeostáza?", "stálé vnitřní prostředí organismu", ["zvýšená teplota", "růst kostí", "přenos nervových vzruchů"], "homeostáza – rovnováha."],
-    [5, "Proč je mozek citlivý na nedostatek kyslíku?", "spotřebovává hodně kyslíku a nemá zásobu", ["neobsahuje žádné cévy", "je chráněn lebkou", "pracuje jen ve spánku"], "mozek – vysoká spotřeba O₂."],
+    [5,"Co je homeostáza?","udržování poměrně stálého vnitřního prostředí organismu",["zvýšená teplota","růst kostí","přenos nervových vzruchů"],"Homeostáza je schopnost těla udržovat vnitřní podmínky, například teplotu, v potřebném rozmezí."],
+    [5,"Proč je mozek citlivý na nedostatek kyslíku?","spotřebovává mnoho kyslíku a nemá jeho významné zásoby",["neobsahuje žádné cévy","je chráněn lebkou","pracuje jen ve spánku"],"Mozek potřebuje stálý přísun kyslíku z krve k zajištění činnosti nervových buněk."],
   ],
 } };

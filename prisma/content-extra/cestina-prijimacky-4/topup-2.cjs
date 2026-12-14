@@ -13,15 +13,15 @@ module.exports = {
       [5,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Kdo chce, ať přijde.“ „Řekl, že přijde zítra.“ „Dům, který stojí na kopci, je starý.“","podmětná → předmětná → přívlastková",["předmětná → přívlastková → podmínková","předmětná → předmětná → podmínková","podmětná → přívlastková → přívlastková"],"1. Vedlejší věta má úlohu podmětu: kdo nebo co? Věta je podmětná. 2. Vedlejší věta doplňuje sloveso ve funkci předmětu. Věta je předmětná. 3. Vedlejší věta rozvíjí podstatné jméno: který, jaký? Věta je přívlastková."]
     ],
     "cjp-frazeologie": [
-      [4,"Co znamená rčení 'mít srdce na dlani'?","být upřímný a otevřený",["mít bolavé srdce","být zamilovaný","být zlý"],"Upřímnost."],
-      [4,"Co znamená rčení 'dát si na čas'?","nespěchat",["spěchat","odejít","přestat"],"Nespěchat."],
-      [5,"Co znamená rčení 'mít v hlavě ptačí mozek'?","být hloupý, nepozorný",["mít rád ptáky","být chytrý","zpívat"],"Hloupost."]
+      [4,"„Měla srdce na dlani a bez přetvářky nám řekla, co cítí.“ Jaká vlastnost se zde zdůrazňuje?","upřímnost a otevřenost",["záměrná neupřímnost","odtažitost a mlčenlivost","snaha něco předstírat"],"Srdce na dlani je zde obraz upřímnosti a otevřenosti. Výklad podporují slova „bez přetvářky“."],
+      [4,"„S odpovědí si dal opravdu na čas, dorazila až za měsíc.“ Co je předmětem výtky?","s odpovědí dlouho otálel",["odpověděl okamžitě","neodpověděl nikdy","odmítl zprávu přijmout"],"Dát si na čas znamená nespěchat, zde až nepříjemně dlouho. Odpověď nakonec skutečně přišla."],
+      [5,"Ve vyprávění se objeví výrok „Má slepičí mozek“. Jaký význam a jaké zabarvení má tento výraz?","znevažující hodnocení něčího úsudku",["neutrální označení části lidského těla","pochvala mimořádné paměti","odborný popis lidského mozku"],"Jde o hanlivé obrazné označení domnělé omezenosti, nikoli o věcnou diagnózu ani o přírodopisné tvrzení."]
     ],
     "cjp-velka-pismena": [
-      [1,"Které slovo se píše správně?","Brno",["brno","BRNO-město","Brno město"],"Vlastní jméno."],
-      [2,"Který zápis názvu knihy je správný?","Babička",["babička","Babička Němcové","BABIČKA"],"Název díla velkým."],
-      [3,"Který zápis je správný (zeměpisný název)?","Vysoké Tatry",["vysoké Tatry","Vysoké tatry","vysoké tatry"],"Vlastní jméno pohoří."],
-      [5,"Který zápis je správný u dopisu?","S pozdravem",["s pozdravem","S Pozdravem","s Pozdravem"],"Závěrečná formule malá."]
+      [1,"Kterým jménem celého města bez dalšího označení doplníš větu „Podíváme se na …“?","Brno",["brno","Brno-město","brNo"],"Samotné jméno města je Brno. Brno-město je jiné pojmenování, například název okresu."],
+      [2,"Jak zní přesný jednoslovný název knihy Boženy Němcové v běžném zápisu bez zvýraznění?","Babička",["babička","Babička Němcové","BABIČKA"],"Babička má jako název díla velké B. Příjmení spisovatelky není součástí titulu."],
+      [3,"Který zápis správně rozlišuje přídavné jméno začínající název a vlastní jméno pohoří?","Vysoké Tatry",["vysoké Tatry","Vysoké tatry","vysoké tatry"],"Vysoké Tatry mají dvě velká počáteční písmena. Slovo Tatry je už samo vlastní jméno, ne obecné slovo hory."],
+      [5,"Který nevětný závěrečný pozdrav patří na samostatný řádek úředního dopisu před podpis?","S pozdravem",["s pozdravem","S Pozdravem","s Pozdravem"],"Píšeme „S pozdravem“ s velkým S. Za tímto nevětným pozdravem se nepíše tečka ani čárka."]
     ],
     "cjp-cizi-slova": [
       [4,"Co znamená slovo 'hypotéza'?","předpoklad, který je třeba ověřit",["jistý závěr","omyl","výsledek testu"],"Hypotéza."],

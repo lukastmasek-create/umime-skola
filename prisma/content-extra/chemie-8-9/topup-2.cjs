@@ -32,26 +32,26 @@ module.exports = {
       [5,"Který popis vystihuje neutralizaci kyseliny hydroxidem ve vodném roztoku?","reakce kyseliny se zásadou za vzniku soli a vody",["reakce kovu s vodou","reakce vodíku s kyslíkem","hoření uhlí"],"Při této acidobazické reakci vzniká sůl a voda. Jde o konkrétní příklad neutralizace, ne o popis všech acidobazických reakcí."]
     ],
     "chem-kyseliny-zasady": [
-      [1,"Jakou barvu má lakmus v kyselém prostředí?","červenou",["modrou","zelenou","žlutou"],"Kyselina zbarví lakmus červeně."],
-      [1,"Jakou barvu má fenolftalein v zásaditém prostředí?","růžovou",["žlutou","zelenou","bezbarvou"],"Zásada zbarví fenolftalein růžově."],
-      [2,"Jaké pH má neutrální roztok?","7",["1","14","0"],"Neutrální pH = 7."],
-      [2,"Jaké pH má silná kyselina?","pod 3",["nad 10","kolem 7","přesně 14"],"Kyseliny mají pH < 7."],
-      [3,"Vzorec kyseliny chlorovodíkové je:","HCl",["NaCl","H2SO4","NaOH"],"Kyselina chlorovodíková."],
-      [3,"Vzorec hydroxidu sodného je:","NaOH",["NaCl","HCl","H2O"],"Hydroxid sodný."],
-      [4,"Co vzniká reakcí kyseliny a zásady?","sůl a voda",["kyslík a vodík","oxid a kov","plyn a voda"],"Neutralizace."],
-      [4,"Co je kuchyňská sůl chemicky?","chlorid sodný",["hydroxid sodný","uhličitan sodný","oxid sodný"],"NaCl."],
-      [5,"Jaký plyn vzniká při reakci kyseliny se zinkem?","vodík",["kyslík","dusík","oxid uhličitý"],"Zn + 2HCl → ZnCl2 + H2."]
+      [1,"Ve školním přehledu má lakmus při pH 2 jinou barvu než při pH 11. Kterou barvu má při pH 2?","červenou",["modrou","zelenou","žlutou"],"Při pH 2 je prostředí výrazně kyselé a lakmus červený. V zásaditém prostředí při pH 11 má naopak modrou barvu."],
+      [1,"Jakou barvu má fenolftalein ve vodném roztoku při pH přibližně 10?","růžovou",["žlutou","zelenou","bezbarvou"],"Kolem pH 10 má fenolftalein růžovou barvu. Neplatí však, že musí být růžový při každém pH vyšším než 7."],
+      [2,"Hodnoty pH čtyř vodných roztoků při 25 °C jsou uvedeny v nabídce. Která odpovídá neutralitě?","7",["1","14","0"],"Neutrálnímu vodnému roztoku při této teplotě odpovídá pH přibližně 7. Hodnoty 0 a 1 jsou kyselé, 14 je zásaditá."],
+      [2,"Stačí k určení přesného pH vodného roztoku vědět, že obsahuje silnou kyselinu?","ne, záleží také na koncentraci",["ano, pH bude vždy 0","ano, pH bude vždy přesně 3","ano, pH bude vždy přesně 7"],"Síla kyseliny popisuje, do jaké míry se ve vodě štěpí na ionty. Neudává množství kyseliny v roztoku. I silná kyselina může být velmi zředěná."],
+      [3,"Který zápis běžně označuje kyselinu tvořenou roztokem chlorovodíku ve vodě?","HCl",["NaCl","H₂SO₄","NaOH"],"Chlorovodík má vzorec HCl. Jeho vodný roztok je kyselina chlorovodíková, často se značí HCl(aq)."],
+      [3,"Který vzorec obsahuje značku sodíku i zápis hydroxidové skupiny?","NaOH",["NaCl","HCl","H₂O"],"Sodík označujeme Na. V hydroxidu sodném NaOH je vedle sodného iontu přítomen hydroxidový ion OH⁻."],
+      [4,"Jaká dvojice produktů vzniká při úplné neutralizaci kyseliny chlorovodíkové hydroxidem sodným?","sůl a voda",["kyslík a vodík","oxid a kov","plyn a voda"],"Při této neutralizaci vznikne chlorid sodný, který je solí, a voda. Uvedené produkty se týkají této konkrétní dvojice látek."],
+      [4,"Která sloučenina tvoří hlavní složku kuchyňské soli?","chlorid sodný",["hydroxid sodný","uhličitan sodný","oxid sodný"],"Chlorid sodný má vzorec NaCl. Kuchyňská sůl může obsahovat i malá množství dalších látek."],
+      [5,"Který prvek ve školní řadě reaktivity slouží jako hranice, před níž najdeme například zinek?","vodík",["kyslík","dusík","uhlík"],"Řada reaktivity srovnává kovy mimo jiné s vodíkem. Zinek je umístěn před ním. Z toho neplyne, že každá kyselina reaguje se zinkem stejně."]
     ],
     "chem-uhlovodiky-organika": [
-      [1,"Nejjednodušší uhlovodík je:","metan",["etan","propan","benzen"],"CH4."],
-      [1,"Vzorec metanu je:","CH4",["C2H6","C3H8","C6H6"],"CH4."],
-      [2,"Vzorec etenu je:","C2H4",["C2H6","C2H2","CH4"],"Eten C2H4."],
-      [2,"Co je to uhlovodík?","sloučenina uhlíku a vodíku",["sloučenina kyslíku a vodíku","kov","sůl"],"Uhlovodík."],
-      [3,"Vzorec benzenu je:","C6H6",["C6H12","C2H4","C6H14"],"Benzen C6H6."],
-      [3,"Co je to alkohol?","organická sloučenina s hydroxylovou skupinou -OH",["sůl","kov","oxid"],"Alkohol."],
-      [4,"Vzorec ethanolu (lihu) je:","C2H5OH",["CH4","C2H6","C6H6"],"Ethanol C2H5OH."],
-      [4,"Co je to karboxylová kyselina?","organická kyselina s skupinou -COOH",["alkohol","uhlovodík","sůl"],"Karboxylová kyselina."],
-      [5,"Co je to polymer?","dlouhý řetězec opakujících se jednotek (monomerů)",["jednoduchá molekula","kov","kapalina"],"Polymer."]
+      [1,"Který z uvedených uhlovodíků má v jedné molekule nejméně atomů uhlíku?","metan",["etan","propan","benzen"],"Metan obsahuje jediný atom uhlíku, zatímco etan má dva, propan tři a benzen šest."],
+      [1,"Který ze vzorců označuje nejjednodušší alkan, metan?","CH₄",["C₂H₆","C₃H₈","C₆H₆"],"Molekula metanu je tvořena jedním atomem uhlíku a čtyřmi atomy vodíku. Základní jednotkou uhlíkového řetězce je tu jediný atom C."],
+      [2,"Jaký je sumární vzorec etenu?","C₂H₄",["C₂H₆","C₂H₂","CH₄"],"Dva uhlíky v etenu spojuje dvojná vazba. Na každém z nich jsou dva vodíky, dohromady čtyři."],
+      [2,"Jaké složení má každý uhlovodík?","obsahuje pouze atomy uhlíku a vodíku",["obsahuje jen kyslík a vodík","je tvořen výhradně atomy kovu","musí obsahovat také kyslík"],"Uhlovodík obsahuje pouze dva druhy atomů, C a H. Například etanol obsahuje i kyslík, a proto není uhlovodíkem."],
+      [3,"Jaký sumární vzorec má benzen?","C₆H₆",["C₆H₁₂","C₂H₄","C₆H₁₄"],"V molekule benzenu tvoří šest atomů uhlíku kruh. Každý z nich nese jeden vodík, proto je vzorec C₆H₆."],
+      [3,"Co je typické pro hydroxylovou skupinu –OH v alkoholech?","je vázána na nasycený atom uhlíku",["je vždy vázána přímo na kov","vyskytuje se pouze v anorganických solích","v molekule alkoholu vůbec není"],"U alkoholů je –OH navázána na nasycený uhlík. Samotná přítomnost –OH v jiné funkční skupině, třeba v –COOH, k zařazení mezi alkoholy nestačí."],
+      [4,"Který zápis zachycuje strukturu ethanolu včetně jeho hydroxylové skupiny?","C₂H₅OH",["CH₄","C₂H₆","C₆H₆"],"Zápis C₂H₅OH ukazuje dvouuhlíkatou část a skupinu –OH charakteristickou pro alkohol."],
+      [4,"Který popis vystihuje karboxylovou kyselinu?","organická kyselina s karboxylovou skupinou –COOH",["uhlovodík obsahující pouze C a H","čistý kov","anorganická sůl"],"Karboxylová skupina –COOH charakterizuje například kyselinu octovou CH₃COOH."],
+      [5,"Co v chemii označujeme pojmem polymer?","látku tvořenou velkými molekulami s mnoha opakujícími se jednotkami",["jediný atom","malou molekulu bez opakujících se článků","výhradně čistý kov"],"Polymer je látka tvořená makromolekulami. Monomery jsou výchozí částice, z nichž se opakující se jednotky odvozují."]
     ]
   }
 };

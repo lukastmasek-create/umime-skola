@@ -165,7 +165,7 @@ module.exports = {
     ],
     "mat-cas-kalendar": [
       [1, "Kolik dní má týden?", "7", ["5", "6", "8"], "Týden má sedm dní."],
-      [1, "Který měsíc je před červnem?", "květen", ["duben", "červenec", "září"], "Před červnem je květen."],
+      [1,"Který měsíc je hned před červnem?","květen",["duben","červenec","září"],"Měsíce jdou za sebou takto: duben, květen, červen. Hned před červnem je květen."],
       [1, "Kolik hodin má den?", "24", ["12", "60", "20"], "Den má 24 hodin."],
       [1, "Kolik měsíců má půl roku?", "6", ["3", "4", "12"], "Půl roku je 6 měsíců."],
       [1, "Který měsíc je první v roce?", "leden", ["prosinec", "únor", "březen"], "Rok začíná lednem."],

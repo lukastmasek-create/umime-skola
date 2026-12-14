@@ -5,9 +5,9 @@ module.exports = { extra: {
     [1, "Co řekneš kamarádovi na rozloučenou?", "Tschüss", ["Guten Tag", "Danke schön", "Bitte schön"], "Tschüss – neformální rozloučení."],
     [1, "Jak se německy představíš („Jmenuji se Anna“)?", "Ich heiße Anna.", ["Ich bin Anna heiße.", "Mein Name ist Anna heißen.", "Ich heiße bin Anna."], "ich heiße."],
     [1,"Jak se německy řekne „Promiňte!“ při zdvořilém oslovení číšníka?","Entschuldigung",["Bitte schön","Guten Appetit","Vielen Dank"],"Entschuldigung! může znamenat Promiňte! Oslovení pomůže zdvořile upoutat pozornost."],
-    [1, "Jak se německy řekne „ne“?", "nein", ["nicht", "kein", "nichts"], "nein – ne."],
+    [1,"Jak se německy řekne „ne“ jako samostatná záporná odpověď na otázku ano/ne?","nein",["nicht","kein","nichts"],"Na takovou otázku můžeme odpovědět ja (ano) nebo nein (ne). Nicht je zápor ve větě."],
     [1, "Co odpovíš na „Danke“?", "Bitte", ["Tschüss", "Hallo", "Nein"], "Bitte – prosím (není zač)."],
-    [1, "Jak se německy zeptáš na čas („Kolik je hodin?“)?", "Wie viel Uhr ist es?", ["Was ist die Zeit?", "Wie spät ist die Stunde?", "Wann ist der Uhr?"], "Wie viel Uhr ist es?"],
+    [1,"Jak se německy zeptáš na čas („Kolik je hodin?“)?","Wie viel Uhr ist es?",["Was ist die Zeit?","Wie spät ist die Stunde?","Wann ist der Uhr?"],"Když se ptáme, kolik je hodin, používáme ustálené spojení „wie viel Uhr“. Celá otázka zní „Wie viel Uhr ist es?“"],
 
     [2, "Jak se zeptáš, odkud někdo je?", "Woher kommst du?", ["Wohin gehst du?", "Wo wohnst du?", "Wo bist du?"], "woher – odkud."],
     [2, "Jak se zeptáš zdvořile, jak se někomu daří (vykání)?", "Wie geht es Ihnen?", ["Wie geht es dir?", "Wie geht es du?", "Wie bist du geht?"], "Ihnen – vykání."],

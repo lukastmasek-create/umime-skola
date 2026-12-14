@@ -2,39 +2,9 @@
 module.exports = {
   extra: {
   "dej-4-karel-iv-praha": [
-    [
-      1,
-      "Jaký král byl Karel IV. před tím, než se stal císařem?",
-      "český král",
-      [
-        "polský král",
-        "francouzský král",
-        "uherský král"
-      ],
-      "Karel IV. byl nejprve českým králem."
-    ],
-    [
-      2,
-      "Jak se jmenuje věž na Karlově mostě?",
-      "Staroměstská mostecká věž",
-      [
-        "Petřínská rozhledna",
-        "Žižkovská věž",
-        "Prašná brána"
-      ],
-      "Věž stojí na Karlově mostě na Starém Městě."
-    ],
-    [
-      3,
-      "Jak se jmenuje kaple na Karlštejně, kde byly uchovávány korunovační klenoty?",
-      "kaple sv. Kříže",
-      [
-        "kaple Betlémská",
-        "Vladislavský sál",
-        "Loreta"
-      ],
-      "Kaple sv. Kříže je nejcennější místo hradu."
-    ],
+    [1,"Kterou z uvedených královských korun získal Karel IV. před svou císařskou korunovací?","českou",["polskou","francouzskou","uherskou"],"Českou korunovaci podstoupil roku 1347 v Praze. Císařem byl korunován až roku 1355 v Římě."],
+    [2,"Která věž stojí u Karlova mostu na břehu Starého Města?","Staroměstská mostecká věž",["Petřínská rozhledna","Žižkovská věž","Prašná brána"],"Staroměstská mostecká věž stojí na staroměstské straně. Na protějším břehu jsou Malostranské mostecké věže."],
+    [3,"Jak se jmenuje kaple na Karlštejně, kde byly uchovávány korunovační klenoty?","kaple sv. Kříže",["kaple Betlémská","Vladislavský sál","Loreta"],"Kaple svatého Kříže se nachází ve Velké věži hradu Karlštejna. Byly v ní uloženy říšské korunovační klenoty."],
     [
       4,
       "Kdo byl Petr Parléř?",
@@ -46,17 +16,7 @@ module.exports = {
       ],
       "Parléř stavěl katedrálu sv. Víta."
     ],
-    [
-      1,
-      "Jaká dynastie vládla v Čechách před Lucemburky?",
-      "Přemyslovci",
-      [
-        "Jagellonci",
-        "Habsburkové",
-        "Piastovci"
-      ],
-      "Přemyslovci vymřeli roku 1306."
-    ],
+    [1,"Z které dynastie pocházel český král Václav III., jehož smrtí roku 1306 skončila vláda jeho rodu v Čechách?","z rodu Přemyslovců",["z rodu Jagellonců","z rodu Habsburků","z rodu Piastovců"],"Václavem III. vymřeli královští Přemyslovci v přímé mužské linii. Lucemburkové nastoupili na český trůn až roku 1310."],
     [
       2,
       "Která řeka protéká Prahou?",
@@ -68,17 +28,7 @@ module.exports = {
       ],
       "Vltava protéká Prahou a je přes ni Karlův most."
     ],
-    [
-      2,
-      "Jak se jmenoval Karel IV. před svým zvolením za krále?",
-      "Václav",
-      [
-        "Jan",
-        "Přemysl",
-        "Lev"
-      ],
-      "Karel IV. se narodil jako Václav."
-    ],
+    [2,"Jaké jméno dostal budoucí Karel IV. při křtu?","Václav",["Jan","Přemysl","Lev"],"Pokřtěn byl jako Václav. Jméno Karel přijal až při biřmování ve Francii, ještě před nástupem na trůn."],
     [
       2,
       "V kterém roce se narodil Karel IV.?",
@@ -90,17 +40,7 @@ module.exports = {
       ],
       "Karel IV. se narodil roku 1316."
     ],
-    [
-      3,
-      "Jak se jmenovalo Karlovo autobiografické dílo?",
-      "Vita Caroli",
-      [
-        "Kronika Čechů",
-        "Zlatá bula",
-        "Dekameron"
-      ],
-      "Vita Caroli je Karlův životopis."
-    ],
+    [3,"Jak zní latinský název díla, ve kterém Karel IV. vypráví o svém mládí?","Vita Caroli",["Kronika Čechů","Zlatá bula","Dekameron"],"Vita Caroli znamená Karlův život. Jde o životopisné dílo, nikoli o zákoník."],
     [
       3,
       "Který syn Karla IV. vládl Čechám po jeho smrti?",
@@ -112,28 +52,8 @@ module.exports = {
       ],
       "Václav IV. byl Karlovým synem."
     ],
-    [
-      4,
-      "Co je Karolinum?",
-      "sídlo Univerzity Karlovy",
-      [
-        "hrad",
-        "kostel",
-        "továrna"
-      ],
-      "Karolinum je budova univerzity."
-    ],
-    [
-      4,
-      "Na které řece leží Karlštejn?",
-      "Berounka",
-      [
-        "Vltava",
-        "Labe",
-        "Ohře"
-      ],
-      "Karlštejn stojí nad řekou Berounkou."
-    ],
+    [4,"Co je Karolinum?","sídlo Univerzity Karlovy",["hrad","kostel","továrna"],"Karolinum je historické sídlo pražské univerzity. Univerzitě budova slouží od 14. století."],
+    [4,"Nad kterou řekou stojí hrad Karlštejn?","nad Berounkou",["nad Vltavou","nad Labem","nad Ohří"],"Karlštejn stojí nad údolím Berounky ve středních Čechách."],
     [
       5,
       "V jakém jazyce psal Karel IV. Vitu Caroli?",
@@ -145,28 +65,8 @@ module.exports = {
       ],
       "Latina byla jazykem vzdělanců."
     ],
-    [
-      5,
-      "Jak dlouho vládl Karel IV. v Čechách?",
-      "1346–1378",
-      [
-        "1310–1347",
-        "1378–1419",
-        "1437–1457"
-      ],
-      "Karel IV. vládl v Čechách 32 let."
-    ],
-    [
-      5,
-      "Jak se jmenovala zlatá mince, kterou nechal Karel IV. razit?",
-      "pražský groš",
-      [
-        "tolar",
-        "rubl",
-        "marka"
-      ],
-      "Pražský groš byl významnou stříbrnou mincí."
-    ]
+    [5,"Jak dlouho přibližně vládl Karel IV. v Čechách od roku 1346 do roku 1378?","32 let",["16 let","22 let","42 let"],"Od roku 1378 odečteme rok 1346. Rozdíl činí 32 let."],
+    [5,"Která stříbrná mince se používala v českých zemích za Karla IV.?","pražský groš",["tolar","rubl","marka"],"Pražský groš byl stříbrný, nikoli zlatý. Jeho ražbu zavedl už Václav II. kolem roku 1300."]
   ],
   "dej-4-jan-hus": [
     [
@@ -327,61 +227,11 @@ module.exports = {
       ],
       "Utrakvisté přijímali pod obojí způsobou, tedy chléb i víno."
     ],
-    [
-      1,
-      "Kde se nacházelo rodové sídlo Poděbradů?",
-      "na zámku Poděbrady",
-      [
-        "na Karlštejně",
-        "na Konopišti",
-        "v Lipnici"
-      ],
-      "Poděbradové vládli z Poděbrad."
-    ],
-    [
-      2,
-      "Jak se jmenovala manželka Jiřího z Poděbrad?",
-      "Johana z Rožmberka",
-      [
-        "Anna Jagellonská",
-        "Marie Burgundská",
-        "Eleonora Portugalská"
-      ],
-      "Johana z Rožmberka byla Jiřího manželkou."
-    ],
-    [
-      3,
-      "Jaké náboženské vyznání měl Jiří z Poděbrad?",
-      "utrakvismus",
-      [
-        "katolicismus",
-        "luteránství",
-        "pravoslaví"
-      ],
-      "Jiří byl utrakvista."
-    ],
-    [
-      3,
-      "Kdo byl Vladislav Jagellonský?",
-      "český král z rodu Jagellonců",
-      [
-        "uherský palatin",
-        "polský král z rodu Piastovců",
-        "císař Svaté říše"
-      ],
-      "Vladislav II. byl českým králem."
-    ],
-    [
-      5,
-      "Kdo byl otcem Vladislava II.?",
-      "Kazimír IV. Jagellonský",
-      [
-        "Jindřich Jagellonský",
-        "Vladislav I.",
-        "Albrecht Habsburský"
-      ],
-      "Kazimír IV. byl polským králem."
-    ],
+    [1,"Kde měla sídlo větev rodu pánů z Kunštátu, podle níž získal král Jiří své přízvisko?","v Poděbradech",["na Karlštejně","na Konopišti","v Lipnici"],"Poděbradská větev pánů z Kunštátu sídlila na hradě v Poděbradech. Ten byl později přestavěn na zámek."],
+    [2,"Jak se jmenovala druhá manželka Jiřího z Poděbrad?","Johana z Rožmitálu",["Anna Jagellonská","Marie Burgundská","Eleonora Portugalská"],"Po smrti první manželky Kunhuty ze Šternberka se Jiří oženil s Johanou z Rožmitálu. Stala se českou královnou."],
+    [3,"Jaké náboženské vyznání měl Jiří z Poděbrad?","utrakvismus",["katolicismus","luteránství","pravoslaví"],"Jiří byl utrakvista neboli kališník. Hlásil se k přijímání pod obojí."],
+    [3,"Kdo byl Vladislav II. Jagellonský, který začal v Praze vládnout roku 1471?","český král z rodu Jagellonců",["uherský palatin","polský král z rodu Piastovců","císař Svaté říše"],"Vladislav II. patřil k Jagelloncům a byl českým i uherským králem."],
+    [5,"Kdo byl otcem českého krále Vladislava II. z rodu Jagellonců?","Kazimír IV. Jagellonský",["Jindřich Jagellonský","Vladislav I.","Albrecht Habsburský"],"Kazimír IV. vládl v Polsku. Jeho syn Vladislav nastoupil roku 1471 na český trůn."],
     [
       1,
       "Kdy zemřel Jiří z Poděbrad?",
@@ -393,17 +243,7 @@ module.exports = {
       ],
       "Jiří zemřel roku 1471."
     ],
-    [
-      3,
-      "V jakém roce zemřel Vladislav Jagellonský?",
-      "1516",
-      [
-        "1526",
-        "1490",
-        "1502"
-      ],
-      "Vladislav zemřel roku 1516."
-    ]
+    [3,"V kterém roce po smrti Vladislava II. nastoupil na český trůn jeho syn Ludvík?","1516",["1526","1490","1502"],"Ludvík převzal vládu po Vladislavovi roku 1516. Zůstal posledním českým králem z rodu Jagellonců."]
   ],
   "dej-4-rudolf-ii": [
     [
@@ -428,17 +268,7 @@ module.exports = {
       ],
       "Rudolf II. byl synem Maxmiliána II."
     ],
-    [
-      4,
-      "Jak se jmenovala ulička na Pražském hradě, kde žili alchymisté?",
-      "Zlatá ulička",
-      [
-        "Karlova ulice",
-        "Nerudova",
-        "Celetná"
-      ],
-      "Zlatá ulička se spojuje s alchymisty."
-    ],
+    [4,"Kterou uličku na Pražském hradě spojuje pověst s alchymisty?","Zlatá ulička",["Karlova ulice","Nerudova","Celetná"],"Zlatá ulička je skutečná, vyprávění o tamních alchymistech je však legendou. Bydleli tu i drobní řemeslníci."],
     [
       3,
       "Jak se říkalo pražské sbírce vzácností Rudolfa II.?",
@@ -474,28 +304,8 @@ module.exports = {
       ],
       "Thurn byl jedním z vůdců povstání."
     ],
-    [
-      4,
-      "Jak se jmenovala listina, kterou vydal Ferdinand II. po Bílé hoře?",
-      "Obnovené zřízení zemské",
-      [
-        "Rudolfův majestát",
-        "Zlatá bula",
-        "Basilejské kompaktáty"
-      ],
-      "Obnovené zřízení upravilo poměry v zemích."
-    ],
-    [
-      5,
-      "Kdy bylo vydáno Obnovené zřízení zemské?",
-      "1627",
-      [
-        "1620",
-        "1648",
-        "1618"
-      ],
-      "Vydáno bylo roku 1627."
-    ],
+    [4,"Kterým dokumentem Ferdinand II. v roce 1627 potvrdil Habsburkům dědičný český trůn?","Obnoveným zřízením zemským",["tolerančním patentem","Zlatou bulou sicilskou","Rudolfovým majestátem"],"Obnovené zřízení zemské pro Čechy potvrdilo dědičnou vládu Habsburků. Výběr českého krále už nezávisel jako dřív na volbě stavů."],
+    [5,"Pravidla zvaná Obnovené zřízení zemské dostala Morava roku 1628. V Čechách je měli o rok dřív. Kdy vyšla pro Čechy?","1627",["1629","1628","1618"],"Jeden rok před rokem 1628 je rok 1627. V Čechách bylo Obnovené zřízení zemské vydáno právě tehdy."],
     [
       5,
       "Který řád měl hlavní roli v rekatolizaci Čech?",
@@ -509,63 +319,13 @@ module.exports = {
     ]
   ],
   "dej-4-komensky": [
-    [
-      3,
-      "Jak se jmenuje Komenského jazykové dílo Janua linguarum?",
-      "Brána jazyků otevřená",
-      [
-        "Labyrint světa",
-        "Svět v obrazech",
-        "Didaktika velká"
-      ],
-      "Janua linguarum je učebnice jazyků."
-    ],
-    [
-      4,
-      "Kde vyšel Komenského Orbis pictus?",
-      "v Norimberku",
-      [
-        "v Praze",
-        "v Lipsku",
-        "v Londýně"
-      ],
-      "Orbis pictus vyšel v Norimberku roku 1658."
-    ],
-    [
-      2,
-      "Kdo byl Komenského duchovní společenství?",
-      "Jednota bratrská",
-      [
-        "jezuitský řád",
-        "františkáni",
-        "husitští taboriti"
-      ],
-      "Komenský byl členem Jednoty bratrské."
-    ],
-    [
-      3,
-      "Jaký pojem označuje Komenského učení o všeobecném vzdělání?",
-      "pansofie",
-      [
-        "barokní kultura",
-        "fakultativní vzdělání",
-        "scholastika"
-      ],
-      "Pansofie usilovala o všeobecné vědění."
-    ]
+    [3,"Jak se česky jmenuje Komenského dílo Janua linguarum reserata?","Brána jazyků otevřená",["Labyrint světa","Svět v obrazech","Didaktika velká"],"Český název je Brána jazyků otevřená. Jde o Komenského jazykovou učebnici."],
+    [4,"Ve kterém městě vyšel Orbis pictus poprvé?","v Norimberku",["v Praze","v Lipsku","v Londýně"],"První vydání vyšlo v Norimberku v roce 1658. Učebnice vycházela i jinde."],
+    [2,"Jak se jmenovalo společenství českých bratří, ke kterému se Komenský hlásil i v exilu?","Jednota bratrská",["jezuitský řád","františkánský řád","řád benediktinů"],"Ani po odchodu do ciziny Komenský neopustil Jednotu bratrskou."],
+    [3,"Jak Komenský nazýval snahu uspořádat a propojit veškeré lidské vědění?","pansofie",["barokní kultura","fakultativní vzdělání","scholastika"],"Pansofie neboli vševěda se snaží poznat souvislosti napříč obory. Nejde pouze o zpřístupnění školy všem."]
   ],
   "dej-4-marie-terezie-josef-ii": [
-    [
-      3,
-      "Kdo byl Kaunitz?",
-      "státní kancléř Marie Terezie",
-      [
-        "biskup",
-        "malíř",
-        "stavitel"
-      ],
-      "Kaunitz byl významný státník."
-    ],
+    [3,"Jaký úřad zastával diplomat Václav Antonín Kounic za vlády Marie Terezie?","úřad státního kancléře",["úřad papeže","úřad pražského primátora","úřad římského císaře"],"Kounic, německy Kaunitz, byl státním kancléřem. Podílel se na zahraniční politice monarchie."],
     [
       4,
       "Jaká bitva se odehrála roku 1757 u Kolína?",
@@ -577,28 +337,8 @@ module.exports = {
       ],
       "Bitva u Kolína patřila k válkám o Slezsko."
     ],
-    [
-      2,
-      "Kdo byl Josef II. z hlediska nástupnictví?",
-      "nejstarší syn Marie Terezie",
-      [
-        "bratr Marie Terezie",
-        "švagr Ludvíka XVI.",
-        "nevlastní syn Karla VI."
-      ],
-      "Josef II. byl nejstarším synem."
-    ],
-    [
-      5,
-      "Jaké náboženské vyznání podporoval tolerancí Josef II.?",
-      "protestantské a pravoslavné",
-      [
-        "židovské a muslimské",
-        "jen katolické",
-        "jen luteránské"
-      ],
-      "Tolerační patent se týkal nekatolíků."
-    ]
+    [2,"Které místo mezi syny Marie Terezie zaujímal Josef II. podle věku?","byl nejstarší",["byl druhý nejstarší","byl třetí nejstarší","byl nejmladší"],"Josef byl prvním synem Marie Terezie a Františka Štěpána. Před ním se narodily tři dcery."],
+    [5,"Které tři křesťanské skupiny zahrnoval toleranční patent Josefa II. z roku 1781?","luterány, reformované a pravoslavné",["luterány, katolíky a anglikány","reformované, katolíky a baptisty","pravoslavné, anglikány a baptisty"],"Patent dovolil vybraným křesťanům za určitých podmínek vyznávat víru. Katolická církev si ponechala výsadní postavení."]
   ],
   "dej-5-egypt-faraoni": [
     [
@@ -623,39 +363,9 @@ module.exports = {
       ],
       "Sarkofág byl schránka na mumii."
     ],
-    [
-      5,
-      "Které zvíře Egypťané uctívali a mumifikovali?",
-      "kočky",
-      [
-        "krokodýli",
-        "kozy",
-        "krávy"
-      ],
-      "Kočky byly v Egyptě posvátné."
-    ],
-    [
-      4,
-      "Který faraon proslul jako vládce, který prosadil uctívání boha Atona?",
-      "Achnaton",
-      [
-        "Ramses II.",
-        "Tutanchamon",
-        "Cheops"
-      ],
-      "Achnaton zavedl monoteismus."
-    ],
-    [
-      2,
-      "Jak se nazývaly papírové svitky z rostliny papyrus?",
-      "papyry",
-      [
-        "pergameny",
-        "svitky z lipového dřeva",
-        "tabulky z hlíny"
-      ],
-      "Papyr byl materiál pro psaní."
-    ],
+    [5,"Která zvířata uctívaná a mumifikovaná v Egyptě souvisela s bohyní Bastet?","kočky",["krokodýli","ibisi","býci"],"Bohyně Bastet bývala zobrazována jako kočka. Egypťané však mumifikovali i další druhy zvířat."],
+    [4,"Který faraon ve své náboženské reformě zdůraznil uctívání slunečního kotouče Atona?","Achnaton",["Ramses II.","Tutanchamon","Cheops"],"Achnaton se původně jmenoval Amenhotep IV. Prosazoval výjimečné postavení Atona."],
+    [2,"Jak se nazývaly egyptské svitky ze stonků šáchoru papírodárného?","papyry",["pergameny","svitky z lipového dřeva","tabulky z hlíny"],"Papyrus byl rostlinný materiál na psaní. Spojováním listů vznikaly delší svitky, nešlo však o dnešní papír."],
     [
       5,
       "Které město založil Alexandr Veliký v Egyptě?",
@@ -680,17 +390,7 @@ module.exports = {
       ],
       "Athéna byla bohyně moudrosti."
     ],
-    [
-      3,
-      "Jak se nazývá divadelní žánr, který v Řecku vznikl?",
-      "tragédie",
-      [
-        "opera",
-        "balet",
-        "pantomima"
-      ],
-      "Tragédie a komedie vznikly v antickém Řecku."
-    ],
+    [3,"Jak se nazývá vážný divadelní žánr s často nešťastným koncem, který se rozvíjel ve starověkých Athénách?","tragédie",["opera","balet","pantomima"],"V tragédii se postava často dostává do těžkého střetu. Vedle tragédií se v Athénách hrály i komedie."],
     [
       4,
       "Jak se jmenuje bitva roku 480 př. n. l., kde Řekové porazili Peršany u ostrova?",
@@ -713,28 +413,8 @@ module.exports = {
       ],
       "Sókratés byl odsouzen k smrti."
     ],
-    [
-      3,
-      "Jak se jmenoval řecký historik, který psal o perských válkách?",
-      "Hérodotos",
-      [
-        "Thúkýdidés",
-        "Xenofón",
-        "Plútarchos"
-      ],
-      "Hérodotos je označován za otce dějepisu."
-    ],
-    [
-      5,
-      "Jak se jmenuje řecký matematik, který přišel na zákon páky?",
-      "Archimédes",
-      [
-        "Eukleidés",
-        "Pythagoras",
-        "Thalés"
-      ],
-      "Archimédes formuloval zákon páky."
-    ]
+    [3,"Kterému řeckému autorovi Dějin, v nichž líčil i řecko-perské války, se říká otec dějepisu?","Hérodotovi",["Thúkýdidovi","Xenofóntovi","Plútarchovi"],"Hérodotos ve svých Dějinách popisoval i zvyky různých národů. Tradičně bývá nazýván otcem dějepisu."],
+    [5,"Se kterým řeckým učencem se spojuje matematické vysvětlení zákona páky?","s Archimédem",["s Eukleidem","s Pythagorem","s Thalétem"],"Archimédés zkoumal rovnováhu páky. Nešlo o vynález samotné páky, která se používala už dříve."]
   ],
   "dej-5-rim-republika-imperium": [
     [
@@ -748,28 +428,8 @@ module.exports = {
       ],
       "Caesarův přechod Rubikonu vyvolal válku."
     ],
-    [
-      3,
-      "Jak se jmenuje slavná římská silnice z Říma na jih?",
-      "Via Appia",
-      [
-        "Via Lucia",
-        "Via Roma",
-        "Via Milano"
-      ],
-      "Via Appia byla jedna z nejdůležitějších silnic."
-    ],
-    [
-      4,
-      "Který bůh byl v římské mytologii bohem války?",
-      "Mars",
-      [
-        "Venuše",
-        "Minerva",
-        "Jupiter"
-      ],
-      "Mars byl bohem války."
-    ],
+    [3,"Jak se jmenovala římská silnice vedoucí původně z Říma do Capuy a později dál na jihovýchod Itálie?","Via Appia",["Via Lucia","Via Roma","Via Milano"],"Via Appia propojila Řím s jižní Itálií. Později dosáhla až k přístavu Brundisium."],
+    [4,"Který římský bůh měl v řeckých bájích protějšek jménem Arés?","Mars",["Venuše","Minerva","Jupiter"],"Římskému bohu Martovi odpovídal řecký Arés. Minerva byla podobně jako řecká Athéna spojována například s moudrostí."],
     [
       5,
       "Co bylo římské fórum?",
@@ -781,28 +441,8 @@ module.exports = {
       ],
       "Fórum bylo srdcem města."
     ],
-    [
-      1,
-      "Jaká zvířata byla symbolem Říma?",
-      "vlčice",
-      [
-        "lvi",
-        "orli",
-        "medvědi"
-      ],
-      "Vlčice kojící Romula a Rema je symbolem Říma."
-    ],
-    [
-      3,
-      "Který římský politik zavedl kalendář upravený podle Slunce?",
-      "Julius Caesar",
-      [
-        "Augustus",
-        "Cicero",
-        "Nero"
-      ],
-      "Juliánský kalendář zavedl Caesar."
-    ],
+    [1,"Které zvíře podle pověsti kojilo Romula a Rema a stalo se symbolem Říma?","vlčice",["lvice","orlice","medvědice"],"Pověst vypráví o vlčici, která se ujala obou chlapců. Jejich společné vyobrazení připomíná počátky Říma."],
+    [3,"Který římský politik prosadil reformu, při níž vznikl juliánský kalendář?","Julius Caesar",["Augustus","Cicero","Nero"],"Juliánský kalendář byl pojmenován po Juliu Caesarovi. Délku roku přizpůsobil pohybu Země kolem Slunce."],
     [
       5,
       "Jak se jmenovala římská bitva, kde Hannibal zvítězil u Cannae?",
@@ -827,17 +467,7 @@ module.exports = {
       ],
       "Genesis je první kniha Bible."
     ],
-    [
-      4,
-      "Jak se jmenuje první evangelium v Novém zákoně?",
-      "Matouš",
-      [
-        "Lukáš",
-        "Marek",
-        "Jan"
-      ],
-      "Matouš je prvním evangeliem."
-    ],
+    [4,"Které evangelium je v obvyklém pořadí knih Nového zákona zařazeno jako první?","Matouš",["Lukáš","Marek","Jan"],"První je evangelium podle Matouše. Pořadí knih v Bibli není totéž jako pořadí jejich vzniku."],
     [
       5,
       "Co znamená slovo evangelium?",
@@ -849,39 +479,9 @@ module.exports = {
       ],
       "Evangelium znamená dobrou zprávu."
     ],
-    [
-      3,
-      "Jak se jmenovalo hlavní město Judsku, kde žil Ježíš?",
-      "Jeruzalém",
-      [
-        "Betlém",
-        "Nazaret",
-        "Damašek"
-      ],
-      "Jeruzalém byl centrem Judska."
-    ],
-    [
-      4,
-      "Který apoštol byl původně celník?",
-      "Matouš",
-      [
-        "Petr",
-        "Jan",
-        "Jakub"
-      ],
-      "Matouš byl celník, než se stal apoštolem."
-    ],
-    [
-      2,
-      "Jak se nazývá hlavní místo křesťanské bohoslužby?",
-      "kostel",
-      [
-        "hrad",
-        "tržnice",
-        "knihovna"
-      ],
-      "Kostel je místo bohoslužby."
-    ]
+    [3,"Ve kterém městě v Judsku stál podle evangelií chrám, který Ježíš navštěvoval?","v Jeruzalémě",["v Betlémě","v Nazaretu","v Damašku"],"Chrám stál v Jeruzalémě. Lukášovo evangelium popisuje například Ježíšovu návštěvu chrámu v dětství."],
+    [4,"Kterého budoucího apoštola podle Matoušova evangelia zastihl Ježíš při výběru cla?","Matouše",["Petra","Jana","Jakuba"],"V deváté kapitole Matoušova evangelia se vypráví, že Ježíš povolal celníka jménem Matouš."],
+    [2,"Která z uvedených staveb je běžně určena ke křesťanským bohoslužbám?","kostel",["hrad","tržnice","knihovna"],"Kostel je místem setkání věřících. Bohoslužby ale mohou probíhat i jinde."]
   ],
   "dej-5-starovek-cina-indie": [
     [3,"Který čínský mudrc je podle tradice autorem knihy Tao te ťing a je spojen s počátky taoismu?","Lao-c’",["Konfucius","Buddha","Ašóka"],"Tao te ťing se tradičně připisuje Lao-c’ovi. O životě této postavy a vzniku knihy však není úplná jistota."],
@@ -896,42 +496,12 @@ module.exports = {
       ],
       "Mahábhárata je indický epos."
     ],
-    [
-      5,
-      "Jak se nazývají posvátné texty starověké Indie?",
-      "Védy",
-      [
-        "Korán",
-        "Tóra",
-        "Talmud"
-      ],
-      "Védy jsou nejstarší indické texty."
-    ],
+    [5,"Jak souhrnně nazýváme staroindické posvátné texty, mezi něž patří i Rgvéda?","Védy",["Korán","Tóra","Talmud"],"Védy patří k nejstarším náboženským textům Indie a jsou významné v hinduistické tradici."],
     [4,"Ke kterému velkému indickému eposu patří Bhagavadgíta?","k Mahábháratě",["k Rámájaně","k Iliadě","k Odysseji"],"Bhagavadgíta je součástí Mahábháraty. Rámájana je jiný významný indický epos."],
     [1,"Která řeka bývá označována za mateřskou řeku čínské civilizace a má v českém názvu barvu?","Žlutá řeka",["Ganga","Indus","Nil"],"Žlutá řeka, čínsky Chuang-che, je spojována s počátky čínské civilizace. Název neznamená, že je nejdelší řekou Číny."],
-    [
-      2,
-      "Jaký materiál se používal pro výrobu čínského porcelánu?",
-      "kaolin",
-      [
-        "železná ruda",
-        "mramor",
-        "zlato"
-      ],
-      "Porcelán se vyrábí z kaolinu."
-    ],
+    [2,"Která světlá jílová surovina se používá při výrobě čínského porcelánu?","kaolin",["železná ruda","mramor","zlato"],"Kaolin je jílová surovina bohatá na kaolinit. Patří k důležitým složkám porcelánové hmoty."],
     [3,"Který panovník z dynastie Maurjů je známý podporou buddhismu ve 3. století př. n. l.?","Ašóka",["Konfucius","Augustus","Čchin Š’-chuang-ti"],"Ašóka patřil k dynastii Maurjů a podporoval buddhismus. Rozsáhlá maurjovská říše existovala již před ním."],
-    [
-      5,
-      "Jak se jmenuje čínská stavba, která chránila hranice proti Hunům?",
-      "Velká čínská zeď",
-      [
-        "Vídeňská zeď",
-        "Hadriánův val",
-        "Berlínská zeď"
-      ],
-      "Zeď chránila sever Číny."
-    ],
+    [5,"Jak se nazývá rozsáhlá čínská památka, jejíž mnohé dochované úseky pocházejí z doby dynastie Ming?","Velká čínská zeď",["Vídeňská zeď","Hadriánův val","Berlínská zeď"],"Velká čínská zeď vznikala po staletí. Není to stavba pouze jediného panovníka ani jediného období."],
     [4,"Co v tradičním indickém kastovním uspořádání zpravidla určovalo, do které skupiny člověk patřil?","rodinný původ",["výsledek každoročních voleb","náhodné losování ve škole","pořadí narození v rodině"],"Příslušnost ke kastě se zpravidla dědila. Nešlo o skupinu sestavenou losováním nebo volbou."]
   ],
   "dej-5-divy-sveta": [
@@ -948,17 +518,7 @@ module.exports = {
     ]
   ],
   "dej-5-vznik-pisma": [
-    [
-      2,
-      "Jaké písmo se používalo v starověké Mezopotámii?",
-      "klínové písmo",
-      [
-        "hieroglyfy",
-        "hlaholice",
-        "runy"
-      ],
-      "Klínové písmo bylo vytvořeno v Mezopotámii."
-    ],
+    [2,"Které písmo vzniklo ve starověké Mezopotámii a používá znaky ve tvaru klínků?","klínové písmo",["hieroglyfy","hlaholice","runy"],"Klínové písmo dostalo jméno podle tvaru otisků pisátka, kterým se psalo do hlíny."],
     [
       3,
       "Co je papyrus?",
@@ -970,17 +530,7 @@ module.exports = {
       ],
       "Papyrus se používal k výrobě psacího materiálu."
     ],
-    [
-      5,
-      "Jak se jmenuje dochovaný starověký zákoník z Mezopotámie?",
-      "Chammurapiho zákoník",
-      [
-        "Justiniánův kodex",
-        "Hammurabiho zákon z Ur",
-        "Solónovy zákony"
-      ],
-      "Chammurapiho zákoník je jedním z nejstarších."
-    ]
+    [5,"Jak se nazývá soubor zákonů babylonského krále zachovaný na známé kamenné stéle v Louvru?","Chammurapiho zákoník",["Justiniánův kodex","Zákon dvanácti desek","Solónovy zákony"],"Chammurapi vládl v Babylonu v Mezopotámii. Jeho zákoník se dochoval jako klínový nápis na kameni."]
   ],
   "dej-6-francouzska-revoluce": [
     [
@@ -1077,28 +627,8 @@ module.exports = {
     ]
   ],
   "dej-6-narodni-obrozeni": [
-    [
-      2,
-      "Který literát byl spojen s Rukopisy královédvorským a zelenohorským?",
-      "Václav Hanka",
-      [
-        "Josef Dobrovský",
-        "Josef Jungmann",
-        "Karel Havlíček Borovský"
-      ],
-      "Hanka je spojen s rukopisy, jejichž pravost je sporná."
-    ],
-    [
-      4,
-      "Kdo byl sochař Josef Václav Myslbek?",
-      "autor sochy sv. Václava na Václavském náměstí",
-      [
-        "básník",
-        "malíř",
-        "hudební skladatel"
-      ],
-      "Myslbek vytvořil sochu sv. Václava."
-    ],
+    [2,"Který český filolog roku 1817 oznámil nález Rukopisu královédvorského?","Václav Hanka",["Josef Dobrovský","Josef Jungmann","Karel Havlíček Borovský"],"Václav Hanka oznámil nález ve Dvoře Králové nad Labem. Rukopis se dnes považuje za novodobý padělek, nikoli za středověké dílo."],
+    [4,"Která práce proslavila sochaře Josefa Václava Myslbeka v centru Prahy?","jezdecká socha svatého Václava na Václavském náměstí",["kalendářní deska staroměstského orloje","opona Národního divadla","hudba k opeře Libuše"],"Myslbek vytvořil jezdeckou sochu knížete Václava. Stojí v horní části Václavského náměstí."],
     [
       5,
       "Kdo složil Slovanské tance?",
@@ -1110,64 +640,14 @@ module.exports = {
       ],
       "Slovanské tance složil Antonín Dvořák."
     ],
-    [
-      3,
-      "Který časopis založil Josef Jungmann?",
-      "Krok",
-      [
-        "Lidové noviny",
-        "Právo lidu",
-        "Vlasteneckou revue"
-      ],
-      "Krok byl významný časopis národního obrození."
-    ],
-    [
-      4,
-      "Jak se jmenuje dílo Boženy Němcové o vesnickém životě, které vyšlo 1855?",
-      "Babička",
-      [
-        "Dědeček",
-        "Bohunka",
-        "Karel"
-      ],
-      "Babička je nejznámější její dílo."
-    ]
+    [3,"Jak se jmenoval naučný časopis redigovaný Janem Svatoplukem Preslem, do něhož přispíval i Josef Jungmann?","Krok",["Lidové noviny","Právo lidu","Národní noviny"],"Krok vycházel od roku 1821. Redigoval jej Jan Svatopluk Presl a jeho názvu se věnoval Josef Jungmann v úvodní básni."],
+    [4,"Jak se jmenuje dílo Boženy Němcové o životě Barunky na Starém bělidle?","Babička",["Dědeček","Bohunka","Karel"],"V Babičce se Barunka a další děti setkávají s různými lidmi z okolí. Kniha vyšla roku 1855."]
   ],
   "dej-6-prumyslova-revoluce": [
-    [
-      2,
-      "Který vynálezce je spojen s telegrafem v USA?",
-      "Samuel Morse",
-      [
-        "Thomas Edison",
-        "Alexander Bell",
-        "Nikola Tesla"
-      ],
-      "Morse vyvinul telegraf a morseovku."
-    ],
-    [
-      4,
-      "Jak se jmenovalo hnutí, které v Anglii ničilo stroje?",
-      "luddité",
-      [
-        "kubisté",
-        "romantici",
-        "impresionisté"
-      ],
-      "Luddité protestovali proti strojům."
-    ],
+    [2,"Který vynálezce předvedl v roce 1844 elektrické telegrafní spojení mezi Washingtonem a Baltimorem?","Samuel Morse",["Thomas Edison","Alexander Bell","Nikola Tesla"],"Samuel Morse spolupracoval mimo jiné s Alfredem Vailem. S jejich prací je spojeno i kódování znaků pomocí teček a čárek."],
+    [4,"Jak se nazývali angličtí pracovníci protestující počátkem 19. století proti změnám ve výrobě, které ohrožovaly jejich obživu?","luddité",["kubisté","romantici","impresionisté"],"Luddité protestovali proti způsobům zavádění strojů a zhoršování pracovních podmínek. Nešlo jen o odmítání techniky jako takové."],
     [3,"Jak se označuje práce nedospělých, kteří místo školy museli například trávit dlouhé směny v továrnách v 19. století?","dětská práce",["domácí vyučování","práce v odborech","večerní studium"],"Dětská práce v továrnách bránila mnoha dětem v docházce do školy. Práce dospělých žen pod tento pojem nepatří."],
-    [
-      5,
-      "Co je manufaktura?",
-      "výroba ruční prací ve větším rozsahu",
-      [
-        "výroba stroji",
-        "obchod s oblečením",
-        "služba v hotelu"
-      ],
-      "Manufaktura předcházela továrnám."
-    ],
+    [5,"Co v manufaktuře převažovalo před rozšířením strojových továren?","ruční výroba s úkoly rozdělenými mezi pracovníky",["výroba stroji","obchod s oblečením","služba v hotelu"],"V manufaktuře se různí lidé věnovali jednotlivým částem práce. Teprve tovární výroba začala ve velkém využívat stroje."],
     [1,"Které pevné fosilní palivo běžně dodávalo teplo pro výrobu páry v továrnách 19. století?","uhlí",["dřevo","zemní plyn","ropa"],"Spalování uhlí dodávalo teplo potřebné k výrobě páry. Ta poháněla parní stroj."]
   ],
   "dej-6-prvni-svetova-valka": [
@@ -1193,17 +673,7 @@ module.exports = {
       ],
       "Wilson formuloval podmínky míru."
     ],
-    [
-      5,
-      "Který stát vznikl v roce 1918 spojením Srbska, Chorvatska a Slovinska?",
-      "Království SHS (Jugoslávie)",
-      [
-        "Rakousko-Uhersko",
-        "Polsko",
-        "Rumunsko"
-      ],
-      "Království SHS vzniklo po rozpadu monarchie."
-    ],
+    [5,"Jaký název dostal v roce 1918 jihoslovanský stát vzniklý spojením Srbska se Státem Slovinců, Chorvatů a Srbů?","Království Srbů, Chorvatů a Slovinců",["Království Jugoslávie","Československá republika","Rakousko-Uhersko"],"Stát vznikl pod názvem Království Srbů, Chorvatů a Slovinců. Název Království Jugoslávie dostal až roku 1929."],
     [
       2,
       "Jak se jmenovala válka, která byla vyvolána atentátem v Sarajevu?",
@@ -1239,74 +709,14 @@ module.exports = {
       ],
       "Jan Masaryk byl ministrem zahraničí."
     ],
-    [
-      5,
-      "Kdo byl komunistický prezident Československa v roce 1948?",
-      "Klement Gottwald",
-      [
-        "Edvard Beneš",
-        "Emil Hácha",
-        "Ludvík Svoboda"
-      ],
-      "Gottwald se stal prezidentem po únoru 1948."
-    ],
-    [
-      2,
-      "Jak se jmenovala okupační správa nacistů v Čechách a na Moravě?",
-      "protektorát Čechy a Morava",
-      [
-        "Sudety",
-        "Generální gouvernement",
-        "Říšská župa"
-      ],
-      "Protektorát vznikl roku 1939."
-    ]
+    [5,"Který politik byl zvolen československým prezidentem v červnu 1948 po odstoupení Edvarda Beneše?","Klement Gottwald",["Antonín Novotný","Gustáv Husák","Alexander Dubček"],"Klement Gottwald byl v červnu 1948 zvolen prezidentem po Edvardu Benešovi. V první části roku byl ještě předsedou vlády."],
+    [2,"Jak se nazýval útvar na části českého území s vlastní podřízenou správou pod nadvládou Německa v letech 1939 až 1945?","Protektorát Čechy a Morava",["Československá federace","Moravské markrabství","Rakouské císařství"],"Protektorát Čechy a Morava existoval v letech 1939 až 1945. Jeho orgány byly podřízeny německé moci."]
   ],
   "dej-6-sametova-revoluce": [
-    [
-      4,
-      "Kdo byl prvním premiérem samostatné ČR?",
-      "Václav Klaus",
-      [
-        "Miloš Zeman",
-        "Petr Pithart",
-        "Jiří Paroubek"
-      ],
-      "Klaus byl premiérem od roku 1993."
-    ],
-    [
-      5,
-      "Kdy byla vydána Charta 77?",
-      "roku 1977",
-      [
-        "roku 1968",
-        "roku 1989",
-        "roku 1948"
-      ],
-      "Charta 77 vznikla v lednu 1977."
-    ],
-    [
-      2,
-      "Jak se jmenovala organizace, která vedla Sametovou revoluci?",
-      "Občanské fórum",
-      [
-        "Charta 77",
-        "Pražské jaro",
-        "Národní fronta"
-      ],
-      "Občanské fórum vedlo revoluci."
-    ],
-    [
-      3,
-      "Kde se konala velká demonstrace 25. listopadu 1989?",
-      "na Letenské pláni",
-      [
-        "na Václavském náměstí",
-        "na Staroměstském náměstí",
-        "na Hradčanském náměstí"
-      ],
-      "Na Letné proběhla demonstrace s desítkami tisíc lidí."
-    ]
+    [4,"Kdo byl prvním premiérem samostatné ČR?","Václav Klaus",["Miloš Zeman","Petr Pithart","Jiří Paroubek"],"Václav Klaus už předsedal české vládě za federace od roku 1992. Roku 1993 se stal prvním premiérem samostatné České republiky."],
+    [5,"Ve kterém roce zveřejnili první signatáři Charty 77 výzvu k dodržování lidských práv?","roku 1977",["roku 1968","roku 1989","roku 1948"],"Výzva byla zveřejněna na začátku roku 1977. Autoři připomínali závazky, které samo Československo přijalo."],
+    [2,"Které hnutí zastupovalo v listopadu 1989 při politických jednáních velkou část české opozice?","Občanské fórum",["Charta 77","Pražské jaro","Národní fronta"],"Občanské fórum vzniklo v Praze v listopadu 1989. Vedle něj působily i jiné občanské iniciativy."],
+    [3,"Kde v Praze se uskutečnilo velké veřejné shromáždění 25. listopadu 1989?","na Letenské pláni",["na Václavském náměstí","na Staroměstském náměstí","na Hradčanském náměstí"],"Na Letenské pláni se o tomto víkendu sešla rozsáhlá veřejná shromáždění. Letná leží nad levým břehem Vltavy."]
   ]
 }
 };

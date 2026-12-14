@@ -34,9 +34,9 @@ module.exports = {
       [5,"Který z uvedených kovů se běžně používá pro vodivé cesty na deskách plošných spojů v telefonech?","měď",["rtuť","olovo","sodík"],"Měď se dobře zpracovává a má vysokou elektrickou vodivost. Používá se proto i na tenké vodivé cesty v elektronice."]
     ],
     "chem-sacharidy-tuky-bilkoviny": [
-      [4,"Cukr sacharóza je:","disacharid",["monosacharid","polysacharid","tuk"],"Sacharóza = disacharid."],
-      [4,"Jaký vitamín vzniká ze slunečního záření v kůži?","vitamín D",["vitamín C","vitamín A","vitamín K"],"Vitamín D."],
-      [5,"Jaký prvek je v bílkovinách, ale ne v sacharidech?","dusík",["kyslík","uhlík","vodík"],"Bílkoviny obsahují N."]
+      [4,"Sacharóza obsahuje jednu glukózovou a jednu fruktózovou jednotku. Jak ji podle počtu jednotek zařadíme?","jako disacharid",["jako monosacharid","jako polysacharid","jako tuk"],"Molekula obsahuje dvě propojené cukerné jednotky. Předpona di- tedy odpovídá právě dvěma."],
+      [4,"Který vitamin si lidské tělo dokáže vytvářet v kůži působením UVB záření na látku přítomnou v kůži?","vitamín D",["vitamín C","vitamín A","vitamín K"],"Záření UVB umožňuje vznik vitaminu D₃ z látky v kůži. Vitamin tedy nevzniká přímo ze slunečního záření."],
+      [5,"Porovnej složení glukózy C₆H₁₂O₆ a aminokyseliny glycinu C₂H₅NO₂. Který prvek obsahuje glycin, ale ne glukóza?","dusík",["kyslík","uhlík","vodík"],"Ve vzorci glycinu je navíc značka N, která označuje dusík. Uhlík, vodík a kyslík jsou v obou vzorcích."]
     ]
   }
 };

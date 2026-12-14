@@ -33,11 +33,11 @@ module.exports = {
       [3,"Nejrozšířenější kov v zemské kůře je:","hliník",["železo","měď","zlato"],"Hliník je nejčastější kov v zemské kůře."]
     ],
     "chem-sacharidy-tuky-bilkoviny": [
-      [1,"Hlavním zdrojem energie v těle jsou:","sacharidy",["vitamíny","minerály","voda"],"Sacharidy poskytují rychlou energii."],
-      [1,"Stavební látky těla tvoří hlavně:","bílkoviny",["sacharidy","vitamíny","voda"],"Bílkoviny jsou stavební látky."],
+      [1,"Do které skupiny živin patří glukóza, kterou buňky využívají jako zdroj energie?","sacharidy",["vitamíny","minerály","voda"],"Glukóza je jednoduchý cukr, tedy sacharid. Energii může organismus získávat i z jiných živin."],
+      [1,"Do které skupiny živin patří stavební látky jako kolagen a keratin?","bílkoviny",["sacharidy","vitamíny","voda"],"Kolagen i keratin jsou bílkoviny. Kolagen najdeme v pojivových tkáních a keratin například ve vlasech a nehtech."],
       [2,"Škrob patří mezi:","sacharidy",["tuky","bílkoviny","vitamíny"],"Škrob je polysacharid."],
-      [2,"Tuky jsou ve vodě:","nerozpustné",["dobře rozpustné","rozpustné jen v kyselinách","rozpustné za studena"],"Tuky jsou hydrofobní."],
-      [3,"Základní stavební jednotkou bílkovin jsou:","aminokyseliny",["monosacharidy","mastné kyseliny","nukleotidy"],"Bílkoviny tvoří aminokyseliny."],
+      [2,"Jak se běžné tuky chovají v čisté vodě při pokojové teplotě?","jsou prakticky nerozpustné",["dobře rozpustné","rozpustné jen v kyselinách","rozpustné za studena"],"Molekuly tuků jsou převážně nepolární. Mohou být ve vodě rozptýlené v kapkách, aniž by vytvořily pravý roztok."],
+      [3,"Které stavební jednotky tvoří řetězce bílkovin?","aminokyseliny",["monosacharidy","mastné kyseliny","nukleotidy"],"Bílkoviny vznikají propojením aminokyselin do řetězců pomocí peptidových vazeb."],
       [3,"Jednoduchý cukr glukóza patří mezi:","monosacharidy",["disacharidy","polysacharidy","lipidy"],"Glukóza je monosacharid."]
     ]
   }

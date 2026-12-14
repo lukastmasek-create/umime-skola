@@ -17,14 +17,14 @@ module.exports = {
       [5, "Kdo byl vazal?", "člověk, který sloužil pánovi a získal od něj léno", ["kupec", "kovář", "kněz"], "Vazal sloužil výměnou za léno."],
     ],
     "dej-2-osobnosti": [
-      [2, "Kdo byl Josef Mánes?", "malíř", ["spisovatel", "hudebník", "architekt"], "Josef Mánes byl český malíř."],
-      [3, "Kdo byl Alfons Mucha?", "malíř a grafik, autor secesních plakátů", ["sochař", "architekt", "hudební skladatel"], "Mucha proslul secesními plakáty."],
-      [5, "Kdo napsal román Osudy dobrého vojáka Švejka?", "Jaroslav Hašek", ["Karel Čapek", "Jan Neruda", "Franz Kafka"], "Hašek napsal Švejka."],
+      [2,"Kterému umění se věnoval Josef Mánes?","malířství",["hudbě","tanci","divadlu"],"Josef Mánes byl malíř. Namaloval například kalendářní desku pro pražský orloj."],
+      [3,"Kdo byl Alfons Mucha, známý svými secesními plakáty?","malíř a grafik",["hudební skladatel","režisér","spisovatel"],"Alfons Mucha byl malíř a grafik. Jeho plakáty se zdobnými tvary patří k secesi."],
+      [5,"Kdo napsal román Osudy dobrého vojáka Švejka?","Jaroslav Hašek",["Karel Čapek","Jan Neruda","Franz Kafka"],"Hlavní postavou Haškova románu je Josef Švejk. Známé ilustrace k němu vytvořil Josef Lada."],
     ],
     "dej-3-pravek-nase-zeme": [
-      [3, "Jaký kov se používal ještě před bronzem?", "měď", ["zlato", "železo", "stříbro"], "Měď se používala před dobou bronzovou."],
-      [4, "Jak se nazývá pravěká kultura se zvonovitými poháry?", "kultura zvoncovitých pohárů", ["kultura gotická", "kultura římská", "kultura barokní"], "Zvonovité poháry patří ke kultuře z eneolitu."],
-      [5, "Co je žárový hrob?", "hrob, kde byl zemřelý spálen", ["hrob bez truhly", "hrob v kostele", "hrob pod vodou"], "Žárové hroby vznikly spálením těla."],
+      [3,"Který z těchto kovů se používal už v pozdní době kamenné a později tvořil s cínem bronz?","měď",["zlato","železo","stříbro"],"Měď se používala už v pozdní době kamenné. Lidé tehdy znali také jiné kovy, třeba zlato."],
+      [4,"Jak se nazývá kultura z konce doby kamenné známá nádobami ve tvaru obráceného zvonu?","kultura se zvoncovitými poháry",["kultura gotická","kultura římská","kultura barokní"],"Lidé této kultury používali nádoby připomínající obrácený zvon. Patří do pozdní doby kamenné, eneolitu."],
+      [5,"Co je žárový hrob?","hrob s uloženými zpopelněnými ostatky",["hrob bez truhly","hrob v kostele","hrob pod vodou"],"U žárového pohřbu se do hrobu ukládaly zpopelněné ostatky. Zpopelnění nemuselo proběhnout na tomtéž místě."],
     ],
     "dej-3-keltove-germani": [
       [4, "Co je limes?", "hraniční val římské říše", ["cesta pro vozy", "obchodní řád", "druh zbraně"], "Limes chránil hranice Římské říše."],
@@ -33,11 +33,11 @@ module.exports = {
     ],
     "dej-3-slovane": [
       [2, "Kdo byl Svatopluk?", "panovník Velké Moravy", ["Bořivoj", "Ludmila", "Boleslav"], "Svatopluk vládl Velké Moravě."],
-      [4, "Který papež schválil slovanskou liturgii v roce 880?", "Hadrián II.", ["Řehoř VII.", "Pius IX.", "Jan Pavel II."], "Papež Hadrián II. schválil slovanskou liturgii."],
+      [4,"Který papež v listu Industriae tuae roku 880 povolil používání slovanského jazyka při bohoslužbách?","Jan VIII.",["Hadrián II.","Pius IX.","Jan Pavel II."],"Roku 880 vydal tento list Jan VIII. Hadrián II. podpořil slovanské bohoslužebné knihy již dříve."],
     ],
     "dej-3-prvni-premyslovci": [
       [1, "Kdo byl otcem svatého Václava?", "Vratislav I.", ["Boleslav II.", "Bořivoj", "Spytihněv"], "Vratislav I. byl otec sv. Václava."],
-      [5, "Kdy zemřel svatý Václav?", "roku 935", ["roku 995", "roku 1085", "roku 1212"], "Sv. Václav zemřel roku 935."],
+      [5,"Kdy podle často uváděného datování zemřel svatý Václav?","roku 935",["roku 995","roku 1085","roku 1212"],"Obvykle se uvádí rok 935. V literatuře najdeme také rok 929, takže přesný rok není nesporný."],
     ],
     "dej-3-hrady-mesta-stredoveku": [
       [3, "Jak se jmenoval řemeslník, který vyráběl zlaté a stříbrné předměty?", "zlatník", ["mlynář", "kominík", "kadeřník"], "Zlatník zpracovával drahé kovy."],
@@ -47,7 +47,7 @@ module.exports = {
       [1, "Kdo vyrábí svíčky?", "svíčkař", ["krejčí", "mlynář", "kominík"], "Svíčkař vyrábí svíčky."],
       [2, "Kdo vyrábí sklo?", "sklář", ["švec", "kovář", "řezník"], "Sklář zpracovává sklo."],
       [3, "Kdo řeže a prodává maso?", "řezník", ["pekař", "tesař", "krejčí"], "Řezník zpracovává maso."],
-      [4, "Kdo vyrábí koše z proutí?", "košíkář", ["truhlář", "hrnčíř", "kovář"], "Košíkář pleté koše z proutí."],
+      [4,"Kdo vyrábí koše z proutí?","košíkář",["truhlář","hrnčíř","kovář"],"Košíkář plete koše například z vrbových proutků."],
       [5, "Co znamená řemeslo?", "povolání vyžadující ruční zručnost", ["druh sportu", "druh zbraně", "druh tance"], "Řemeslo je zručnostní povolání."],
     ],
   },

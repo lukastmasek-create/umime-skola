@@ -18,7 +18,7 @@ module.exports = {
     ],
     "mat-objem-kvadr-krychle": [
       [      1, "Kolik hran vychází z jednoho vrcholu krychle?", "3", ["2","4","6"], "Z každého vrcholu krychle vychází 3 hrany."],
-      [      1, "Krychle má hranu 1 cm. Jaký je její objem?", "1 cm³", ["3 cm³","6 cm³","1 cm²"], "1 · 1 · 1 = 1."],
+      [1,"Krychle má hranu 1 cm. Jaký je její objem?","1 cm³",["3 cm³","6 cm³","12 cm³"],"Objem vypočítej jako součin tří délek: 1 · 1 · 1 = 1 cm³."],
     ],
     "mat-nasobeni-deleni-desetinnych": [
       [1,"Kolik je 0,3 · 10?","3",["30","0,3","2"],"Při násobení číslem 10 posuň desetinnou čárku o jedno místo doprava. Kde chybějí číslice, doplň nuly: 0,3 · 10 = 3."],

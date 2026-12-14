@@ -26,7 +26,7 @@ module.exports = { extra: {
     [4,"Jak představíš sestru francouzskou větou začínající výrazem „C’est“? Vyjádři „To je moje sestra“.","C’est ma sœur.",["C’est mon sœur.","C’est ma frère.","Elle est ma sœur."],"Po C’est potřebujeme ma sœur. Slovo sœur je ženského rodu, proto použijeme ma."],
 
     [5,"Lucie a Paul se představují. Kdo z nich by při písemném pozdravu použil tvar „Enchantée !“ a co znamená?","Lucie: Těší mě!",["Paul: Těší mě!","Lucie: Na shledanou!","Paul: Dobrý den!"],"Při seznamování znamená „Enchanté !“ i „Enchantée !“ česky „Těší mě!“. V ženském rodě píšeme navíc koncové e: „Enchantée !“."],
-    [5, "Jak se francouzsky řekne „Nerozumím“?", "Je ne comprends pas.", ["Je ne parle pas.", "Je ne sais pas.", "Je n’entends pas."], "comprendre – rozumět."],
+    [5,"Jak se francouzsky řekne „Nerozumím“?","Je ne comprends pas.",["Je ne parle pas.","Je ne sais pas.","Je ne mange pas."],"Comprendre znamená rozumět. V první osobě s negací říkáme Je ne comprends pas."],
     [5, "Co znamená „Comment dit-on ... en français ?“?", "Jak se řekne ... francouzsky?", ["Jak se to píše francouzsky?", "Jak se to vyslovuje francouzsky?", "Co to znamená francouzsky?"], "dit-on – říká se."],
     [5, "Co znamená „À tout à l’heure“?", "Uvidíme se za chvíli.", ["Uvidíme se zítra.", "Uvidíme se příští týden.", "Na shledanou navždy."], "tout à l’heure – za chvíli."],
     [5, "Jak se francouzsky řekne „Jmenuji se Novák a jsem z Prahy“?", "Je m’appelle Novák et je viens de Prague.", ["Je m’appelle Novák et je vais à Prague.", "Je m’appelle Novák et je suis Prague.", "Il s’appelle Novák et il vient de Prague."], "je viens de – jsem z."],

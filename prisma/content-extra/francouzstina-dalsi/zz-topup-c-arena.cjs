@@ -79,3 +79,6 @@ const restaurant = translations([
 ], "francouzsky");
 
 module.exports = { extra: { "fr-jidlo-restaurace": restaurant } };
+
+// Reviewed question tuples by exact exported course and position.
+module.exports.extra["fr-jidlo-restaurace"][63] = [5,"Přelož zdvořilou otázku do francouzštiny: „Mohli byste mi doporučit dezert bez vlašských ořechů?“","Pourriez-vous me conseiller un dessert sans noix ?",["Combien de temps faut-il attendre pour une table ?","Pourriez-vous remplacer les frites par de la salade ?","Nous avons réservé au nom de Martin."],"Une noix může označovat vlašský ořech. Spojení sans noix tu překládáme „bez vlašských ořechů“, nikoli jako ujištění o nepřítomnosti všech alergenů."];

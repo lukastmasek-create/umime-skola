@@ -2,292 +2,32 @@
 module.exports = {
   "extra": {
     "lit-7-havlicek-borovsky": [
-      [
-        1,
-        "Kde se Karel Havlíček Borovský narodil?",
-        "v Borové u Přibyslavi",
-        [
-          "v Praze",
-          "v Brně",
-          "v Brixenu"
-        ],
-        "Odtud přídomek Borovský."
-      ],
-      [
-        1,
-        "Jak se jmenoval Havlíčkův časopis, který založil v Kutné Hoře?",
-        "Slovan",
-        [
-          "Národní noviny",
-          "Česká včela",
-          "Květy"
-        ],
-        "Slovan 1850."
-      ],
-      [
-        1,
-        "Jak se jmenuje báseň o králi s oslíma ušima?",
-        "Král Lávra",
-        [
-          "Tyrolské elegie",
-          "Křest svatého Vladimíra",
-          "Epigramy"
-        ],
-        "Král Lávra 1854."
-      ],
-      [
-        1,
-        "Čím byl Havlíček kromě básníka?",
-        "novinář a politik",
-        [
-          "lékař",
-          "učitel",
-          "knihovník"
-        ],
-        "Novinář a politik."
-      ],
-      [
-        1,
-        "Kdo napsal Tyrolské elegie?",
-        "Karel Havlíček Borovský",
-        [
-          "Jan Neruda",
-          "Vítězslav Hálek",
-          "Karel Hynek Mácha"
-        ],
-        "Havlíček – Tyrolské elegie."
-      ],
-      [
-        1,
-        "Jak se jmenuje jediná sbírka epigramů, kterou Havlíček vydal?",
-        "Epigramy",
-        [
-          "Král Lávra",
-          "Tyrolské elegie",
-          "Křest svatého Vladimíra"
-        ],
-        "Epigramy 1845."
-      ],
-      [
-        2,
-        "Kdy byl Havlíček deportován do Brixenu?",
-        "roku 1851",
-        [
-          "roku 1848",
-          "roku 1856",
-          "roku 1821"
-        ],
-        "Deportace 1851."
-      ],
-      [
-        2,
-        "Jak se jmenuje kníže v Křtu svatého Vladimíra, kterého baví křest?",
-        "Vladimír",
-        [
-          "Lávra",
-          "Bach",
-          "Metoděj"
-        ],
-        "Křest svatého Vladimíra."
-      ],
-      [
-        2,
-        "Co je terčem satiry v Křtu svatého Vladimíra?",
-        "církev a státní moc",
-        [
-          "armáda",
-          "šlechta",
-          "školství"
-        ],
-        "Satira na církev a byrokracii."
-      ],
-      [
-        2,
-        "Jak se jmenuje Bachův systém vlády v Čechách?",
-        "Bachův absolutismus",
-        [
-          "ústavní monarchie",
-          "dualistická monarchie",
-          "republika"
-        ],
-        "Bachovský absolutismus."
-      ],
-      [
-        2,
-        "Kdo Havlíčka v Brixenu hlídal?",
-        "četníci (policie)",
-        [
-          "vojáci",
-          "soudci",
-          "kněží"
-        ],
-        "Policejní dohled."
-      ],
-      [
-        3,
-        "Co je to epigram?",
-        "krátká satirická báseň s pointou",
-        [
-          "dlouhá balada",
-          "divadelní hra",
-          "povídka"
-        ],
-        "Epigram – krátký úderný text."
-      ],
-      [
-        3,
-        "Kdo je v Králi Lávrovi lazebník, který zná královo tajemství?",
-        "lazebník Červíček",
-        [
-          "král Lávra",
-          "Sancho Panza",
-          "Bach"
-        ],
-        "Lazebník – vrba, do níž tajemství zašeptá."
-      ],
-      [
-        3,
-        "Jak se tajemství v Králi Lávrovi nakonec prozradí?",
-        "z vrby se vyrobí kolovrátek a ten hraje píseň",
-        [
-          "lazebník ho řekne králi",
-          "král ho vyjeví sám",
-          "nikdo ho neprozradí"
-        ],
-        "Vrba prozradí tajemství."
-      ],
-      [
-        3,
-        "Jak se jmenuje vrchní úředník, který nahradil Bacha?",
-        "Anton von Schmerling",
-        [
-          "Alexander Bach",
-          "Klemens Metternich",
-          "Eduard Taaffe"
-        ],
-        "Schmerlingova éra."
-      ],
-      [
-        3,
-        "Jaká pravopisná zvláštnost je v Havlíčkově jménu?",
-        "Borovský podle rodné vsi",
-        [
-          "Borovský podle brixenské věznice",
-          "Borovský jako šlechtický titul",
-          "Borovský je pseudonym"
-        ],
-        "Přídomek podle rodiště."
-      ],
-      [
-        4,
-        "Proč Hus nebyl Havlíčkovi vzorem?",
-        "Hus byl v jeho díle symbolem odporu, ale Havlíček nebyl věřící",
-        [
-          "Hus byl katolík",
-          "Hus byl Němec",
-          "Hus žil později"
-        ],
-        "Havlíček uznával Husa jako mravní autoritu."
-      ],
-      [
-        4,
-        "Proč je Král Lávra považován za satiru na absolutismus?",
-        "král vládne bez omezení a bojí se pravdy",
-        [
-          "král je spravedlivý",
-          "král je slabý",
-          "král je hloupý"
-        ],
-        "Ironie na moc."
-      ],
-      [
-        4,
-        "Co znamená pojem byrokracie?",
-        "vláda úředníků",
-        [
-          "vláda lidu",
-          "vláda šlechty",
-          "vláda církve"
-        ],
-        "Byrokracie – úřední moc."
-      ],
-      [
-        4,
-        "Kdy Havlíček zemřel?",
-        "roku 1856",
-        [
-          "roku 1851",
-          "roku 1848",
-          "roku 1821"
-        ],
-        "Zemřel v Praze 1856."
-      ],
-      [
-        4,
-        "Jaký vztah měl Havlíček k Rusku?",
-        "byl zklamán z ruského carství",
-        [
-          "obdivoval carské Rusko",
-          "nezajímal se o ně",
-          "plánoval emigraci do Ruska"
-        ],
-        "Kritika carství."
-      ],
-      [
-        5,
-        "Co je to politická satira?",
-        "výsměch politické moci a jejím chybám",
-        [
-          "chvála panovníka",
-          "popis přírody",
-          "milostný příběh"
-        ],
-        "Satira – kritika smíchem."
-      ],
-      [
-        5,
-        "Co je to epická báseň?",
-        "delší báseň s dějem",
-        [
-          "krátká báseň bez děje",
-          "divadelní hra",
-          "povídka"
-        ],
-        "Epická báseň – děj."
-      ],
-      [
-        5,
-        "Jak se nazývá útvar, v němž Havlíček pronášel kritiku v novinách?",
-        "úvodník a fejeton",
-        [
-          "sonet",
-          "balada",
-          "óda"
-        ],
-        "Novinářské útvary."
-      ],
-      [
-        5,
-        "Co znamená pojem cenzura?",
-        "kontrola a omezování tisku",
-        [
-          "volnost tisku",
-          "překlad textu",
-          "tisk knih"
-        ],
-        "Cenzura v Rakousku."
-      ],
-      [
-        5,
-        "Která Havlíčkova báseň vyšla až po jeho smrti?",
-        "Křest svatého Vladimíra",
-        [
-          "Král Lávra",
-          "Tyrolské elegie",
-          "Epigramy"
-        ],
-        "Vyšla 1876 posmrtně."
-      ]
+      [1,"Ve které obci se Karel Havlíček Borovský narodil?","v Borové na Vysočině",["v Praze","v Brně","v Brixenu"],"Básníkovým rodištěm byla Borová na Vysočině. Dnes se obec jmenuje Havlíčkova Borová."],
+      [1,"Jak se jmenoval Havlíčkův politický časopis vydávaný v Kutné Hoře?","Slovan",["Národní noviny","Česká včela","Květy"],"V Kutné Hoře vydával Havlíček Slovana. Do města se přesunul po zákazu Národních novin."],
+      [1,"Jak se jmenuje Havlíčkova báseň, ve které holič Kukulín svěří tajemství vrbě?","Král Lávra",["Tyrolské elegie","Křest svatého Vladimíra","Epigramy"],"Kukulín je jednou z postav Krále Lávry. Do vrby zašeptá, co panovník před světem skrývá."],
+      [1,"Kterým dvěma veřejným činnostem se Havlíček vedle psaní básní věnoval?","novinářské a politické",["lékařské a lékárnické","architektonické a stavitelské","dirigentské a operní"],"Havlíček pracoval jako redaktor novin a byl zvolen poslancem říšského sněmu. Působil tedy v žurnalistice i politice."],
+      [1,"Kdo je autorem satirické skladby Tyrolské elegie?","Karel Havlíček Borovský",["Jan Neruda","Vítězslav Hálek","Karel Hynek Mácha"],"V Tyrolských elegiích se Karel Havlíček Borovský vrací k vlastní cestě do vyhnanství."],
+      [1,"Jak se nazývá soubor Havlíčkových krátkých satirických básní s pointou?","Epigramy",["Král Lávra","Tyrolské elegie","Křest svatého Vladimíra"],"Soubor se označuje Epigramy. Stejné slovo v jednotném čísle pojmenovává i jednotlivou krátkou báseň tohoto typu."],
+      [2,"V kterém roce musel Havlíček odjet do vyhnanství v Brixenu?","roku 1851",["roku 1848","roku 1856","roku 1821"],"Do Brixenu byl Havlíček nucen odejít v roce 1851. Rok 1848 naopak souvisí se založením Národních novin."],
+      [2,"Jak se jmenuje panovník, který v Havlíčkově satiře žádá boha Peruna, aby mu zahřměl na počest?","Vladimír",["Lávra","Bach","Metoděj"],"Vladimír očekává, že mu Perun vyhoví. Spor těchto postav začíná už v prvním zpěvu Křtu svatého Vladimíra."],
+      [2,"Které propojení dvou druhů moci Havlíček satiricky zobrazuje v příběhu o Vladimírovi a Perunovi?","světské a náboženské moci",["školní a sportovní správy","lékařů a lékárníků","knihoven a knihkupectví"],"Panovník očekává od boha služby. Vztah vládce k náboženství je prostředkem ke kritice toho, jak si mocní chtějí víru podřídit."],
+      [2,"Jak se podle tehdejšího ministra vnitra označuje období neoabsolutismu v habsburské monarchii v 50. letech 19. století?","Bachův absolutismus",["ústavní monarchie","dualistická monarchie","republika"],"Označení Bachův absolutismus připomíná ministra vnitra Alexandra Bacha. K tomuto období patří i Havlíčkův pobyt v Brixenu."],
+      [2,"Jaký dohled musel Havlíček snášet při nedobrovolném pobytu v Brixenu?","policejní dohled",["dohled divadelního ředitele","dohled univerzitního děkana","dohled vedoucího pošty"],"Havlíček mohl v Brixenu žít mimo věznici, byl však pod dohledem policie. Nešlo o dobrovolnou cestu."],
+      [3,"Čím se epigram typicky liší od rozsáhlého vyprávění ve verších?","V několika verších míří k výrazné pointě.",["Musí mít mnoho samostatných kapitol.","Vždy jde o několikařádkový text bez pointy.","Musí obsahovat rozsáhlý popis života hlavní postavy."],"Havlíčkův satirický epigram vystihne určitou chybu nebo rozpor stručně a soustředí účinek do zakončení."],
+      [3,"Který holič v Králi Lávrovi zná panovníkovo tajemství a svěří je duté vrbě?","Kukulín",["Červíček","Lávra","Vladimír"],"Kukulín je holič. Červíček je naopak hudebník a v příběhu má důležitou úlohu jeho basa."],
+      [3,"Jak se v Králi Lávrovi dostane tajemství od vrby k lidem?","Basa s kolíčkem z vrbové větve je při hraní vyzradí.",["Z vrby vznikne kolovrátek, který při předení zpívá.","Holič předá všem poddaným psaný dopis.","Král své tajemství sám ohlásí na náměstí."],"Kukulín svěří tajemství vrbě. Z její větve pak vznikne kolíček do Červíčkovy basy, která tajemství prozradí při hraní. Zpívající kolovrat patří do jiné básně."],
+      [3,"Kdo se roku 1859 stal bezprostředním nástupcem Alexandra Bacha v úřadě rakouského ministra vnitra?","Agenor Gołuchowski",["Anton von Schmerling","Klemens von Metternich","Eduard Taaffe"],"Roku 1859 nastoupil po Bachovi Agenor Gołuchowski. Schmerling stanul v čele vnitřních záležitostí až v prosinci 1860 jako státní ministr."],
+      [3,"Ke kterému místu odkazuje jméno Borovský, jež užíval Karel Havlíček?","k rodné Borové",["k Brixenu v Tyrolsku","k vídeňské čtvrti","k redakci v Kutné Hoře"],"Borovský je přízvisko podle rodné vsi Borová, dnes Havlíčkovy Borové. Nejde o pravopisnou výjimku ani šlechtický titul."],
+      [4,"Havlíček v textu o Husovi odmítá obraz pouhého kacíře a oceňuje Husovo jednání. Který závěr lze z takového vyjádření podložit?","Havlíček se Husa zastává proti jeho zjednodušenému odsuzování.",["Havlíček tvrdí, že Hus žil až po něm.","Havlíček odmítá Husa jen kvůli jeho českému původu.","Havlíček pokládá Husa za postavu svého pohádkového příběhu."],"Havlíček Husa v tomto dobovém vyjádření hájí. Z jednoho výroku ale nelze odvodit všechny podrobnosti autorova vlastního náboženského přesvědčení."],
+      [4,"Která dvojice správně spojuje děj Krále Lávry s jeho politickým významem?","Král vynucuje mlčení o svém vzhledu, což ukazuje zneužití neomezené moci.",["Král zve všechny k veřejné diskusi, což ukazuje jeho strach z pravdy.","Holič je vybrán v parlamentních volbách, což dokládá vládu lidu.","Král sám oznámí své tajemství, čímž báseň hájí svobodu tisku."],"Lávra chce tajemství chránit za každou cenu. Využívá k tomu svou moc nad poddanými, takže osobní rozmar má závažné následky pro druhé."],
+      [4,"Ve výkladu o správě monarchie se mluví o byrokracii. Co toto slovo v daném kontextu označuje?","soustavu úřadů a úředníků řídících správu podle pravidel",["přímé hlasování všech občanů o každé věci","výhradní správu země dědičnou šlechtou","sdružení vydavatelů novin"],"Byrokracie je způsob správy založený na úřadech, stanovených pravomocích a pravidlech. V běžné řeči slovo někdy označuje i přemíru úředních postupů."],
+      [4,"Havlíček se vrátil z Brixenu na jaře roku 1855 a zemřel následujícího roku. Která dvojice letopočtů vyjadřuje odchod do vyhnanství a úmrtí?","1851 → 1856",["1848 → 1855","1851 → 1855","1855 → 1856"],"Do Brixenu musel odejít roku 1851. Vrátil se roku 1855 a roku 1856 zemřel."],
+      [4,"Které tvrzení nejlépe vysvětluje, jak osobní pobyt v Rusku ovlivnil Havlíčkův pohled na carskou politiku?","Z původního zájmu o slovanskou vzájemnost dospěl ke kritice carských mocenských zájmů.",["Zůstal bezvýhradným obdivovatelem carské moci.","Nikdy se o poměry v Rusku nezajímal.","V Rusku nikdy nebyl a žádnou zkušenost nezískal."],"Havlíček v Rusku poznal rozpor mezi myšlenkou slovanské vzájemnosti a mocenskými zájmy cara. Jeho pohled se stal kritičtějším."],
+      [5,"Jak bys odůvodnil, že Král Lávra může být pohádkovým příběhem i politickou satirou současně?","Neobvyklé královo tajemství je pohádkový motiv, zacházení s poddanými kritizuje svévoli mocných.",["Pohádkový motiv vždy vylučuje kritiku společnosti.","Každý veršovaný příběh musí být zprávou o skutečném politikovi.","Zmínka o králi je sama o sobě důkazem, že báseň panovníka chválí."],"Oslí uši patří k pohádkovému námětu. Nepřiměřené jednání panovníka však dovoluje číst text i jako zesměšnění politické moci."],
+      [5,"Kukulín nejprve svěří tajemství vrbě, později je prozradí basa. Co z tohoto sledu činí epickou složku Havlíčkovy básně?","Ve verších sledujeme postavy a navazující události.",["Báseň nemá postavy ani časový sled.","O epice rozhoduje pouze počet vytištěných řádků.","Každý text o králi je epický i bez příběhu."],"Epika vypráví děj. V Králi Lávrovi na sebe události navazují a mění osud postav. Samotná délka básně epiku neurčuje."],
+      [5,"Havlíček v Národních novinách hodnotil kroky vlády a uváděl, v čem s nimi nesouhlasí. Která dvojice odpovídá druhu textu a jeho cíli?","publicistický článek – rozebrat veřejné rozhodnutí a vyjádřit stanovisko",["sonet – uvést úplný seznam vládních předpisů","úřední vyhláška – sdělit vlastní názor novináře","inzerát – zhodnotit správnost politického rozhodnutí"],"Havlíčkův článek První kroky nové vlády je příkladem politické publicistiky. Autor vládní rozhodování nejen popisuje, ale také posuzuje."],
+      [5,"Úřady zakážou tisknout list kvůli jeho politickým názorům. Který pojem situaci vystihuje a v čem se liší od jazykové opravy v redakci?","cenzura – omezuje zveřejnění názorů, nikoli jen chyby v pravopisu",["korektura – opravuje pouze překlepy","distribuce – zajišťuje doručení novin","překlad – převádí zprávy mezi jazyky"],"Cenzura zasahuje do toho, které informace a názory se smějí zveřejnit. Oprava tiskové chyby má jiný účel a sama o sobě cenzurou není."],
+      [5,"Která Havlíčkova skladba byla vydána knižně až po jeho smrti a vypráví satirický příběh o sporu panovníka s bohem Perunem?","Křest svatého Vladimíra",["Král Lávra","Tyrolské elegie","Epigramy"],"Poznávacím znakem Křtu svatého Vladimíra je střet s Perunem. Pouhé posmrtné knižní vydání nestačí: i Král Lávra a Tyrolské elegie vyšly knižně až po Havlíčkově smrti."]
     ],
     "lit-7-renesance-literatura": [
       [

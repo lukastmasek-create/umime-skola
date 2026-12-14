@@ -2,146 +2,26 @@
 module.exports = {
   "extra": {
     "dej-9-vznik-csr": [
-      [
-        1,
-        "Kde bylo 28. října 1918 vyhlášeno Československo?",
-        "v Praze",
-        [
-          "v Brně",
-          "v Bratislavě",
-          "v Košicích"
-        ],
-        "Praha."
-      ],
-      [
-        1,
-        "Co byl Národní výbor?",
-        "orgán, který v roce 1918 převzal moc",
-        [
-          "vláda Vídně",
-          "parlament",
-          "soud"
-        ],
-        "Národní výbor."
-      ],
-      [
-        1,
-        "Kdo byl předsedou Národního výboru?",
-        "Karel Kramář",
-        [
-          "Edvard Beneš",
-          "Alois Rašín",
-          "Milan Rastislav Štefánik"
-        ],
-        "Kramář."
-      ],
+      [1,"Ve kterém městě vyhlásil Národní výbor 28. října 1918 samostatný československý stát?","v Praze",["v Brně","v Bratislavě","v Košicích"],"Národní výbor převzal moc v Praze. Zpráva o vyhlášení samostatnosti se odtud šířila do dalších měst."],
+      [1,"Jakou úlohu měl Národní výbor československý v Praze 28. října 1918?","převzal moc a vydal první zákon nového státu",["řídil vládu ve Vídni","zastupoval rakouského císaře","rozhodoval jako nejvyšší soud"],"Národní výbor jako představitel nového státu převzal výkon státní moci a přijal první československý zákon."],
+      [1,"Kdo stál roku 1918 v čele Národního výboru československého v Praze?","Karel Kramář",["Edvard Beneš","Alois Rašín","Milan Rastislav Štefánik"],"Předsedou Národního výboru byl Karel Kramář. Právě on se později stal prvním československým předsedou vlády."],
       [1,"Která skupina zemí postupně uznávala roku 1918 v Paříži působící Československou národní radu?","Francie, Velká Británie a Itálie",["Německo, Rakousko-Uhersko a Osmanská říše","Španělsko, Švýcarsko a Švédsko","Portugalsko, Dánsko a Norsko"],"Francie, Velká Británie a Itálie postupně uznávaly Československou národní radu. To pomohlo její přeměně v prozatímní vládu."],
-      [
-        1,
-        "Kdo byl prvním předsedou vlády ČSR?",
-        "Karel Kramář",
-        [
-          "Edvard Beneš",
-          "Alois Rašín",
-          "Antonín Švehla"
-        ],
-        "Kramář."
-      ],
+      [1,"Kdo byl prvním předsedou vlády ČSR?","Karel Kramář",["Edvard Beneš","Alois Rašín","Antonín Švehla"],"První československou vládu vedl od listopadu 1918 Karel Kramář. Po něm nastoupil Vlastimil Tusar."],
       [4,"Co vyjadřovala Martinská deklarace z 30. října 1918?","vůli slovenských představitelů ke společnému státu s Čechy",["odmítnutí společného státu s Čechy","vyhlášení samostatného Uherska","obnovení habsburské monarchie"],"Slovenská národní rada se v Martině přihlásila ke společnému státu s Čechy. Nešlo o vyhlášení samostatného Slovenska."],
-      [
-        4,
-        "Kdo byl Vavro Šrobár?",
-        "slovenský politik a ministr",
-        [
-          "český vojevůdce",
-          "maďarský hrabě",
-          "rakouský úředník"
-        ],
-        "Šrobár."
-      ],
-      [
-        4,
-        "Co byla pozemková reforma?",
-        "rozdělení velkostatků drobným vlastníkům",
-        [
-          "zestátnění továren",
-          "zrušení daní",
-          "zrušení šlechty"
-        ],
-        "Pozemková reforma 1919."
-      ],
+      [4,"Kdo byl Vavro Šrobár?","slovenský politik a ministr",["český vojevůdce","maďarský hrabě","rakouský úředník"],"Vavro Šrobár byl slovenský politik, jeden z mužů 28. října. V první československé vládě působil jako ministr."],
+      [4,"K čemu směřovala pozemková reforma zahájená v Československu roku 1919?","k záboru části velkých pozemkových majetků a přerozdělení půdy",["k zestátnění všech továren","ke zrušení daní","ke zrušení šlechtických titulů"],"Zákon o záboru velkého majetku pozemkového z roku 1919 umožnil státu převzít část půdy a přidělovat ji dalším zájemcům."],
       [5,"Co je znakem parlamentní demokracie, jak ji upravovala československá ústava z roku 1920?","Vláda se odpovídá volené Poslanecké sněmovně.",["Prezidentský úřad se dědí.","Ministři jsou ve funkci doživotně.","Poslanci jsou jmenováni panovníkem."],"Vláda prováděla výkonnou politiku a odpovídala se Poslanecké sněmovně. Parlament tedy nebyl totéž co vláda."],
       [5,"Kdy přijalo Národní shromáždění definitivní ústavní listinu první Československé republiky?","29. února 1920",["28. října 1918","13. listopadu 1918","30. října 1918"],"Ústavní listinu přijalo Národní shromáždění 29. února 1920. Před ní platila od roku 1918 prozatímní ústava."],
       [5,"Co znamená, že určitá národnostní skupina tvoří ve státě menšinu?","V daném státě je početně menší než většinová populace a má vlastní národnostní identitu.",["Je vždy nejmenším národem na světě.","Její příslušníci nikdy nemohou mít občanství daného státu.","Musí jít výhradně o návštěvníky ze zahraničí."],"Menšinové postavení se posuzuje ve vztahu k obyvatelům daného státu. Nerozhoduje celkový počet lidí této národnosti ve světě."]
     ],
     "dej-9-mezivalecne-csr": [
-      [
-        1,
-        "Kdo byl prezidentem ČSR v roce 1930?",
-        "Tomáš Garrigue Masaryk",
-        [
-          "Edvard Beneš",
-          "Emil Hácha",
-          "Klement Gottwald"
-        ],
-        "Masaryk."
-      ],
-      [
-        1,
-        "S kterým městem je spojena firma Baťa?",
-        "se Zlínem",
-        [
-          "s Brnem",
-          "s Plzní",
-          "s Ostravou"
-        ],
-        "Zlín."
-      ],
+      [1,"Kdo byl prezidentem ČSR v roce 1930?","Tomáš Garrigue Masaryk",["Edvard Beneš","Emil Hácha","Klement Gottwald"],"Tomáš Garrigue Masaryk byl prezidentem od roku 1918 do roku 1935. Rok 1930 tedy spadá do jeho funkčního období."],
+      [1,"Ve kterém městě založili sourozenci Baťovi roku 1894 svou obuvnickou firmu?","ve Zlíně",["v Brně","v Plzni","v Ostravě"],"Sourozenci Anna, Antonín a Tomáš Baťovi založili obuvnickou firmu ve Zlíně. Město pak rostlo společně s podnikem."],
       [1,"Která strana získala při volbách roku 1935 nejvíce mandátů v československé Poslanecké sněmovně?","agrární strana",["Sudetoněmecká strana","Komunistická strana Československa","Československá strana lidová"],"Agrární strana získala 45 poslaneckých mandátů. Sudetoněmecká strana měla více hlasů, ale jen 44 mandátů."],
-      [
-        2,
-        "Kdo byl Antonín Švehla?",
-        "agrární politik a premiér",
-        [
-          "prezident",
-          "generál",
-          "spisovatel"
-        ],
-        "Švehla."
-      ],
-      [
-        2,
-        "Co je to rozhlas?",
-        "vysílání zvuku na dálku",
-        [
-          "přenos obrazu",
-          "přenos pošty",
-          "telegrafní zprávy"
-        ],
-        "Rozhlas."
-      ],
-      [
-        3,
-        "Kdo byl Tomáš Baťa?",
-        "obuvnický podnikatel ze Zlína",
-        [
-          "prezident",
-          "architekt",
-          "generál"
-        ],
-        "Baťa."
-      ],
-      [
-        4,
-        "Co je to autonomie?",
-        "samospráva části státu",
-        [
-          "nezávislost",
-          "okupace",
-          "kolonizace"
-        ],
-        "Autonomie."
-      ],
+      [2,"Kdo byl Antonín Švehla?","agrární politik a premiér",["prezident","generál","spisovatel"],"Antonín Švehla byl představitel agrární strany. Ve dvacátých letech stál v čele několika československých vlád."],
+      [2,"Co je rozhlas, jehož pravidelné vysílání začalo v Československu roku 1923?","vysílání zvuku na dálku",["přenos obrazu","přenos pošty","telegrafní zprávy"],"Rozhlas přenáší mluvené slovo, hudbu a další zvuky k posluchačům. Pravidelné československé vysílání začalo v Praze roku 1923."],
+      [3,"Kdo byl Tomáš Baťa?","obuvnický podnikatel ze Zlína",["prezident","architekt","generál"],"Tomáš Baťa byl obuvnický podnikatel. Společně se sourozenci založil ve Zlíně firmu, která později působila i v zahraničí."],
+      [4,"Co znamená autonomie určitého území v rámci státu?","samospráva části státu",["nezávislost","okupace","kolonizace"],"Autonomní území si některé záležitosti spravuje samo. Na rozdíl od nezávislého státu zůstává součástí jiného státu."],
       [
         5,
         "Co byl tzv. hrad?",
@@ -165,17 +45,7 @@ module.exports = {
         ],
         "Župa."
       ],
-      [
-        4,
-        "Co je to konfiskace?",
-        "zabavení majetku státem",
-        [
-          "prodej majetku",
-          "darování",
-          "zdanění"
-        ],
-        "Konfiskace."
-      ]
+      [4,"Co je to konfiskace?","zabavení majetku státem",["prodej majetku","darování","zdanění"],"Při konfiskaci stát odejme vlastníkovi majetek bez náhrady. Nejde o dobrovolný prodej ani dar."]
     ],
     "dej-9-druha-svetova-valka": [
       [
@@ -200,17 +70,7 @@ module.exports = {
         ],
         "Roosevelt."
       ],
-      [
-        1,
-        "Kdo byli Spojenci?",
-        "koalice států proti Německu",
-        [
-          "státy Osy",
-          "neutralní státy",
-          "kolonie"
-        ],
-        "Spojenci."
-      ],
+      [1,"Které tři státy patřily za druhé světové války ke spojenecké koalici proti nacistickému Německu?","Velká Británie, USA a Sovětský svaz",["Velká Británie, USA a nacistické Německo","USA, Japonsko a nacistické Německo","Sovětský svaz, Japonsko a nacistické Německo"],"Mezi Spojence patřily mimo jiné Velká Británie, USA a Sovětský svaz. Nebyla to ovšem jediná trojice zemí ve spojenecké koalici."],
       [
         2,
         "Kdo byl Josif Stalin?",
@@ -222,28 +82,8 @@ module.exports = {
         ],
         "Stalin."
       ],
-      [
-        2,
-        "Co je nacismus?",
-        "ideologie nacistického Německa",
-        [
-          "italský fašismus",
-          "komunismus",
-          "liberalismus"
-        ],
-        "Nacismus."
-      ],
-      [
-        3,
-        "Co je to ghetto?",
-        "uzavřená čtvrť pro Židy",
-        [
-          "koncentrační tábor",
-          "vojenský tábor",
-          "pracovní tábor"
-        ],
-        "Ghetto."
-      ],
+      [2,"Které spojení popisuje podstatné rysy nacismu?","diktatura, rasismus a antisemitismus",["rovné občanství a svobodná soutěž stran","náboženská tolerance a svobodné volby","ochrana menšin a dělba moci v demokracii"],"Nacismus odmítal demokracii a prosazoval rasistické a antisemitské představy. V Německu nacisté nastolili diktaturu."],
+      [3,"Co v souvislosti s nacistickým pronásledováním Židů označuje slovo ghetto?","část města, v níž byli Židé nuceni žít v izolaci",["dobrovolně založený kulturní spolek","vládu působící v exilu","místo mezinárodní mírové konference"],"Za nacismu byli Židé v ghettech nuceně oddělováni od ostatního obyvatelstva. Ghetto nebylo běžnou obytnou čtvrtí."],
       [
         3,
         "Kdy byl osvobozen tábor v Osvětimi?",
@@ -277,17 +117,7 @@ module.exports = {
         ],
         "Kursk 1943."
       ],
-      [
-        5,
-        "Kdy vznikla OSN?",
-        "v roce 1945",
-        [
-          "v roce 1919",
-          "v roce 1939",
-          "v roce 1950"
-        ],
-        "OSN 1945."
-      ]
+      [5,"Které spojení správně rozlišuje podpis Charty OSN a její vstup v platnost, kterým OSN vznikla?","podpis v červnu 1945, vstup v platnost v říjnu 1945",["podpis v říjnu 1945, vstup v platnost v červnu 1946","podpis v červnu 1944, vstup v platnost v říjnu 1944","podpis v říjnu 1944, vstup v platnost v červnu 1945"],"Charta byla podepsána 26. června 1945 v San Francisku. V platnost vstoupila 24. října 1945 a tento den je datem vzniku OSN."]
     ],
     "dej-9-studena-valka": [
       [
@@ -400,17 +230,7 @@ module.exports = {
         ],
         "Chruščov."
       ],
-      [
-        3,
-        "Co byl Sputnik?",
-        "první umělá družice Země (1957)",
-        [
-          "první kosmonaut",
-          "první raketa",
-          "první stanice"
-        ],
-        "Sputnik 1957."
-      ],
+      [3,"Co byl Sputnik 1, který se roku 1957 dostal na oběžnou dráhu Země?","první umělá družice Země",["první člověk na Měsíci","první vesmírná stanice","družice s první lidskou posádkou"],"Sputnik 1 byl první umělou družicí Země. Později následovaly i další družice se jménem Sputnik."],
       [
         4,
         "Co byla berlínská blokáda?",
@@ -422,17 +242,7 @@ module.exports = {
         ],
         "Berlínská blokáda."
       ],
-      [
-        4,
-        "Kdy vznikly NSR a NDR?",
-        "v roce 1949",
-        [
-          "v roce 1945",
-          "v roce 1955",
-          "v roce 1961"
-        ],
-        "1949."
-      ],
+      [4,"Ve kterém roce vznikly Spolková republika Německo a Německá demokratická republika?","1949",["1945","1961","1990"],"V roce 1949 vznikly dva německé státy. Spolková republika Německo ležela na západě, Německá demokratická republika na východě."],
       [
         4,
         "Co byla NDR?",
@@ -490,50 +300,10 @@ module.exports = {
       ]
     ],
     "dej-9-komunismus-v-csr": [
-      [
-        1,
-        "Co je KSČ?",
-        "komunistická strana Československa",
-        [
-          "sociální demokracie",
-          "agrární strana",
-          "odbory"
-        ],
-        "KSČ."
-      ],
-      [
-        1,
-        "Kdo byl Antonín Novotný?",
-        "prezident do roku 1968",
-        [
-          "první komunistický prezident",
-          "generál",
-          "disident"
-        ],
-        "Novotný."
-      ],
-      [
-        1,
-        "Co je totalita?",
-        "nedemokratický režim ovládající život lidí",
-        [
-          "parlamentní demokracie",
-          "monarchie",
-          "federace"
-        ],
-        "Totalita."
-      ],
-      [
-        1,
-        "Co je cenzura?",
-        "dohled nad tiskem a informacemi",
-        [
-          "volba poslanců",
-          "soudní proces",
-          "daň z tisku"
-        ],
-        "Cenzura."
-      ],
+      [1,"Co označovala zkratka KSČ v československých dějinách?","Komunistickou stranu Československa",["národní výbor","státní soud","odborovou organizaci"],"KSČ vznikla v roce 1921 a po únoru 1948 získala v Československu rozhodující moc."],
+      [1,"Které tvrzení o Antonínu Novotném je správné?","byl československým prezidentem do března 1968",["byl prvním komunistickým prezidentem","byl prezidentem za první republiky","patřil k prvním mluvčím Charty 77"],"Novotný opustil vedení KSČ v lednu 1968. Z funkce prezidenta odešel v březnu téhož roku."],
+      [1,"Co charakterizuje totalitní režim?","snaha ovládat politiku, společnost i soukromý život",["svobodná soutěž politických stran","nezávislost soudů na vládnoucí straně","svobodné působení opozice"],"Totalitní režim usiluje o kontrolu celé společnosti a zásadně omezuje občanské svobody."],
+      [1,"Co znamenala cenzura tisku v komunistickém Československu?","kontrolu zveřejňovaného obsahu a potlačování nepovolených názorů",["volbu redaktorů čtenáři","výběr předplatného","prodej státních novin"],"Cenzura umožňovala státu omezovat zveřejnění textů, které byly v rozporu s požadavky režimu."],
       [
         2,
         "Co je JZD?",
@@ -545,108 +315,18 @@ module.exports = {
         ],
         "JZD."
       ],
-      [
-        2,
-        "Co je socialistický realismus?",
-        "oficiální umělecký směr režimu",
-        [
-          "moderní malířství",
-          "baroko",
-          "romantismus"
-        ],
-        "Socialistický realismus."
-      ],
-      [
-        3,
-        "Co bylo Pražské jaro?",
-        "reformní hnutí roku 1968",
-        [
-          "studentská demonstrace 1989",
-          "převrat 1948",
-          "okupace 1939"
-        ],
-        "Pražské jaro."
-      ],
+      [2,"Co označoval socialistický realismus v československé kultuře padesátých let?","oficiálně prosazovaný umělecký směr",["raně novověký stavební sloh","středověkou hudební formu","antický divadelní žánr"],"Režim žádal, aby umění v duchu socialistického realismu představovalo budování socialismu jako žádoucí a úspěšné."],
+      [3,"Co bylo Pražské jaro?","reformní hnutí roku 1968",["studentská demonstrace 1989","převrat 1948","okupace 1939"],"Pražské jaro bylo období reforem roku 1968, jejichž součástí bylo například uvolnění cenzury."],
       [3,"Kdo v lednu 1968 vystřídal Antonína Novotného ve funkci prvního tajemníka ÚV KSČ?","Alexander Dubček",["Gustáv Husák","Ludvík Svoboda","Klement Gottwald"],"V lednu 1968 byl zvolen Alexander Dubček. Antonín Novotný zůstal ještě do března prezidentem."],
       [3,"Čím bylo prohlášení Dva tisíce slov, které v roce 1968 napsal Ludvík Vaculík?","manifestem vyzývajícím občany k podpoře reforem",["zákonem o zřízení Státní bezpečnosti","programem KSČ z doby únorového převratu","textem ústavy samostatné České republiky"],"Spisovatel Ludvík Vaculík napsal manifest Dva tisíce slov, který vybízel občany k většímu zapojení do reforem."],
-      [
-        4,
-        "Co je disent?",
-        "opozice proti režimu",
-        [
-          "státní správa",
-          "armáda",
-          "odbory"
-        ],
-        "Disent."
-      ],
-      [
-        4,
-        "Kdo se stal prezidentem v roce 1975?",
-        "Gustáv Husák",
-        [
-          "Ludvík Svoboda",
-          "Václav Havel",
-          "Antonín Zápotocký"
-        ],
-        "Husák 1975."
-      ],
+      [4,"Co označuje pojem disent v československých dějinách sedmdesátých a osmdesátých let?","opozice proti režimu",["státní správa","armáda","odbory"],"Disent tvořili lidé vyjadřující nesouhlas s praktikami režimu. Příkladem jejich veřejného působení byla Charta 77."],
+      [4,"Kdo se stal v roce 1975 československým prezidentem po Ludvíku Svobodovi?","Gustáv Husák",["Ludvík Svoboda","Václav Havel","Antonín Zápotocký"],"Gustáv Husák vykonával prezidentskou funkci od roku 1975 až do prosince 1989."],
       [4,"Co bylo cílem politických prověrek v KSČ na počátku normalizace?","posoudit politické postoje členů a rozhodovat o jejich dalším členství",["vybrat vítěze svobodných parlamentních voleb","připravit rozdělení Československa na dva státy","vybrat uchazeče o členství v Evropské unii"],"Posuzovaly se politické postoje členů strany. Vyloučení ze strany či ztráta zaměstnání byly možnými následky, nikoli definicí prověrky."],
-      [
-        4,
-        "Co je samizdat?",
-        "texty vydávané mimo oficiální tisk",
-        [
-          "státní noviny",
-          "rozhlasové vysílání",
-          "úřední dokument"
-        ],
-        "Samizdat."
-      ],
-      [
-        5,
-        "Co byla měnová reforma 1953?",
-        "znehodnocení úspor obyvatel",
-        [
-          "zavedení eura",
-          "zrušení koruny",
-          "snížení daní"
-        ],
-        "Měnová reforma."
-      ],
-      [
-        5,
-        "Co byl Socialistický svaz mládeže?",
-        "oficiální mládežnická organizace",
-        [
-          "odborová organizace",
-          "studentský klub",
-          "církevní spolek"
-        ],
-        "SSM."
-      ],
-      [
-        5,
-        "Kdo byl pionýr?",
-        "člen oficiální dětské organizace",
-        [
-          "skaut",
-          "disident",
-          "voják"
-        ],
-        "Pionýr."
-      ],
-      [
-        5,
-        "Co byl ÚV KSČ?",
-        "ústřední výbor komunistické strany",
-        [
-          "parlament",
-          "soud",
-          "odbory"
-        ],
-        "ÚV KSČ."
-      ]
+      [4,"Co je samizdat?","texty vydávané mimo oficiální tisk",["státní noviny","rozhlasové vysílání","úřední dokument"],"Samizdat označuje neoficiálně vydávané a šířené texty, které nemohly vyjít v běžných nakladatelstvích například kvůli cenzuře."],
+      [5,"Jaký dopad měla měnová reforma roku 1953 na řadu obyvatel Československa?","znehodnocení jejich úspor",["zavedení eura","zrušení koruny","snížení daní"],"Vklady a hotovost se přepočítávaly v různých, často velmi nevýhodných poměrech. Mnozí lidé tím přišli o velkou část úspor."],
+      [5,"Co byl Socialistický svaz mládeže?","oficiální mládežnická organizace",["odborová organizace","studentský klub","církevní spolek"],"Socialistický svaz mládeže, zkráceně SSM, byl za normalizace oficiální mládežnickou organizací pod vlivem KSČ."],
+      [5,"Koho označovalo slovo pionýr v souvislosti s mládežnickými organizacemi za normalizace?","člena oficiální dětské organizace",["člena parlamentu","redaktora státního rozhlasu","vysokoškolského učitele"],"Pionýr byl členem dětské organizace, která byla v době normalizace spojena se Socialistickým svazem mládeže."],
+      [5,"Co v názvu ÚV KSČ označovala písmena ÚV?","ústřední výbor",["ústavní vládu","úřední volbu","územní vedení"],"ÚV KSČ byla zkratka ústředního výboru Komunistické strany Československa. Nebyl to orgán státní správy."]
     ]
   }
 };

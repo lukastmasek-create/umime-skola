@@ -83,17 +83,7 @@ module.exports = { extra: {
     ]
   ],
   "obc-financni-gramotnost": [
-    [
-      5,
-      "Vklad 1 000 Kč se úročí 10 % ročně složeným úročením. Kolik bude na účtu po dvou letech bez poplatků a daní?",
-      "1 210 Kč",
-      [
-        "1 100 Kč",
-        "1 200 Kč",
-        "1 020 Kč"
-      ],
-      "Po prvním roce 1 100 Kč, po druhém 1 100 × 1,10 = 1 210 Kč."
-    ]
+    [5,"Na účet vložíš 1 000 Kč. Na konci každého roku se k aktuální částce připíše 10 % úroku. Kolik tam bude po dvou letech bez dalších vkladů, výběrů, poplatků a daní?","1 210 Kč",["1 100 Kč","1 200 Kč","1 020 Kč"],"První úrok je 100 Kč, takže druhý rok začíná částkou 1 100 Kč. Druhý úrok je 110 Kč. Celkem bude na účtu 1 210 Kč."]
   ],
   "hudba-nastroje-a-zvuk": [
     [
