@@ -1,9 +1,67 @@
-/* One pixel glint along the result card’s top edge. Keep the light inside
-   the rim and its padding, away from the title, focus ring and controls. */
+/* Classic games: a pair of velvet wings followed by a glint on the scorecard. */
 .classic-guide-stage .game-result-hero { position: relative; }
-.classic-guide-stage .classic-result-accent { display: none; }
+.classic-guide-stage :is(.classic-curtain, .classic-result-accent) { display: none; }
 
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Paint only during the one-shot handoff, never during play or replay. */
+  :root:not([data-motion="off"]) .classic-guide-stage .classic-curtain[data-drawn] {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    overflow: hidden;
+    contain: strict;
+  }
+
+  .classic-guide-stage .classic-curtain > span {
+    position: absolute;
+    inset-block: 0;
+    /* Opaque overlap keeps the seam closed even at fractional zoom. */
+    width: calc(50% + 1px);
+    transform: translateX(var(--wing));
+    background: #160e30;
+  }
+
+  .classic-guide-stage .classic-curtain-left { left: 0; --wing: -100%; }
+  .classic-guide-stage .classic-curtain-right { right: 0; --wing: 100%; }
+
+  /* Mirror the same stepped velvet pleats, woven trim and raised hem.
+     The artwork stays static; only the panel transforms animate. */
+  .classic-guide-stage .classic-curtain > span::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    --braid: color-mix(in srgb, var(--game-accent) 60%, #553658);
+    --thread: color-mix(in srgb, var(--classic-accent) 72%, #ffdfa0);
+    background:
+      linear-gradient(to left, #0d0920 3px, var(--braid) 3px 6px, var(--thread) 6px 8px,
+        #291636 8px 14px, var(--braid) 14px 16px, #100c2b 16px 19px, transparent 19px),
+      linear-gradient(to top, #0f0925 5px, var(--braid) 5px 8px, #241237 8px 13px,
+        var(--thread) 13px 15px, var(--braid) 15px 19px, transparent 19px),
+      linear-gradient(#09082388, transparent 18%, #12092733 70%, #0c0a2299),
+      linear-gradient(to left, #160e30 0 7%, #351639 7% 18%, #642853 25%, #87345f 34% 41%,
+        #682454 41% 52%, #491d49 66% 76%, #2d1438 76% 88%, #160e30) right / clamp(38px, 18%, 88px) 100%;
+  }
+
+  .classic-guide-stage .classic-curtain-right::before { transform: scaleX(-1); }
+
+  .classic-guide-stage [data-finish-phase="leaving"] .classic-curtain > span {
+    /* Meet a frame before the board swaps. */
+    animation: classic-curtain-close calc(var(--classic-leave) - 20ms) cubic-bezier(.36, 0, .45, 1) both;
+  }
+
+  /* Begin closed even if a busy browser dropped the last frame of the draw. */
+  .classic-guide-stage [data-finish-phase="results"] .classic-curtain[data-drawn] > span {
+    animation: classic-curtain-open var(--classic-open) cubic-bezier(.25, .1, .2, 1) both;
+  }
+
+  /* Never obscure immediate keyboard navigation to an action. */
+  .classic-guide-stage .fs-classic:has(:is(a, button, summary, input):not(:disabled):focus-visible) .classic-curtain {
+    visibility: hidden;
+  }
+
+  /* Keep the glint inside the rim and clear of the title focus ring. */
   :root:not([data-motion="off"]) .classic-guide-stage .classic-result-accent {
     position: absolute;
     inset-block-start: -4px;
@@ -31,8 +89,18 @@
       var(--trail) calc(50% - 48px) 7px / 4px 4px;
     background-repeat: no-repeat;
     opacity: 0;
-    animation: classic-rim-spark 440ms cubic-bezier(.28, .12, .38, .95);
+    animation: classic-rim-spark 440ms cubic-bezier(.28, .12, .38, .95) var(--classic-open, 0ms);
   }
+}
+
+@keyframes classic-curtain-close {
+  from { transform: translateX(var(--wing)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes classic-curtain-open {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--wing)); }
 }
 
 @keyframes classic-rim-spark {

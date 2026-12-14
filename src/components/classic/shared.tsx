@@ -57,10 +57,14 @@ export function useTimer(running: boolean) {
 }
 
 // The game has already stopped its clock and input. Only the presentation
-// waits: let the last answer land, then move the board out before the result.
+// waits: let the last answer land, then close the curtains over the board.
 export const CLASSIC_LAST_ANSWER_MS = 650;
 const CLASSIC_BOARD_LEAVE_MS = 160;
 type ClassicFinishPhase = "play" | "feedback" | "leaving" | "results";
+
+function skipCurtain() {
+  return prefersReducedMotion() || window.matchMedia("(forced-colors: active)").matches || document.hidden;
+}
 
 export function useClassicFinish(complete: boolean, celebrate: boolean): { phase: ClassicFinishPhase; showResults: boolean } {
   const [step, setStep] = useState<ClassicFinishPhase>("play");
@@ -72,10 +76,7 @@ export function useClassicFinish(complete: boolean, celebrate: boolean): { phase
       return;
     }
     if (phase === "results") return;
-    const leave = () => {
-      const skip = prefersReducedMotion() || window.matchMedia("(forced-colors: active)").matches || document.hidden;
-      setStep(skip ? "results" : "leaving");
-    };
+    const leave = () => setStep(skipCurtain() ? "results" : "leaving");
     if (phase === "play") {
       leave();
       return;
@@ -160,11 +161,30 @@ export function GameFrame({
   children: ReactNode;
 }) {
   const session = useContext(ClassicSessionContext);
+  const curtain = useRef<HTMLSpanElement>(null);
+  // Only a board that actually closed can open. Retire this one-shot
+  // marker after the reveal so changing motion settings won't replay it.
+  useLayoutEffect(() => {
+    const layer = curtain.current;
+    if (!layer) return;
+    if (finishPhase === "leaving") layer.dataset.drawn = "";
+    else if (finishPhase !== "results" || skipCurtain()) delete layer.dataset.drawn;
+    if (finishPhase !== "results" || !layer.hasAttribute("data-drawn")) return;
+    const clear = (event: AnimationEvent) => {
+      if (event.animationName === "classic-curtain-open") delete layer.dataset.drawn;
+    };
+    layer.addEventListener("animationend", clear);
+    layer.addEventListener("animationcancel", clear);
+    return () => {
+      layer.removeEventListener("animationend", clear);
+      layer.removeEventListener("animationcancel", clear);
+    };
+  }, [finishPhase]);
   return (
     <div
       className="fs-classic flex flex-col gap-3"
       data-finish-phase={finishPhase}
-      style={finishPhase === "leaving" ? { "--classic-leave": `${CLASSIC_BOARD_LEAVE_MS}ms` } as CSSProperties : undefined}
+      style={session && finishPhase ? { "--classic-leave": `${CLASSIC_BOARD_LEAVE_MS}ms` } as CSSProperties : undefined}
     >
       {session ? (
         <ClassicGuideHeader title={title} intro={intro} session={session} />
@@ -202,6 +222,12 @@ export function GameFrame({
         </div>
       )}
       {children}
+      {session && finishPhase && (
+        <span className="classic-curtain" aria-hidden="true" ref={curtain}>
+          <span className="classic-curtain-left" />
+          <span className="classic-curtain-right" />
+        </span>
+      )}
     </div>
   );
 }
@@ -347,7 +373,7 @@ export function FinishCard({
                     key={i}
                     className="finish-star"
                     data-earned={stampStars && i < level ? true : undefined}
-                    style={{ animationDelay: `${i * (classicResult ? 0.04 : 0.18)}s`, opacity: i < level ? 1 : 0.2, filter: i < level ? undefined : "grayscale(1)" }}
+                    style={{ animationDelay: `${classicResult ? 140 + i * 40 : i * 180}ms`, opacity: i < level ? 1 : 0.2, filter: i < level ? undefined : "grayscale(1)" }}
                   >
                     ⭐
                   </span>
