@@ -69,11 +69,11 @@ module.exports = { extra: {
     [1,"Před který církevní sněm byl předvolán Jan Hus?","před kostnický koncil",["před basilejský koncil","před lateránský koncil","před tridentský koncil"],"Hus odjel na koncil v Kostnici. Sněm se konal v letech 1414 až 1418."],
     [1,"Kdo byl českým králem v době, kdy se Jan Hus dostal do sporu s církevními představiteli kvůli odpustkům roku 1412?","Václav IV.",["Zikmund Lucemburský","Jiří z Poděbrad","Ladislav Pohrobek"],"V českém království vládl Václav IV. Klatba byla církevním trestem, nikoli rozsudkem českého krále."],
     [1, "Co je to kalich?", "symbol husitů – přijímání pod obojí", ["korunovační pohár", "zbraň", "nádoba na vodu"], "Kališníci – umírnění husité."],
-    [1, "Který vojevůdce vedl husity a byl slepý?", "Jan Žižka", ["Jan Roháč", "Prokop Holý", "Jiří z Poděbrad"], "Žižka přišel o oko při obraně."],
+    [1,"Který husitský představitel pocházel z Trocnova a později zcela oslepl?","Jan Žižka",["Jan Roháč","Prokop Holý","Jiří z Poděbrad"],"Jan Žižka pocházel z Trocnova. I poté, co ztratil zrak, patřil k předním představitelům husitů."],
 
-    [2, "Kde byl Jan Hus vysvěcen na kněze?", "v Praze", ["v Kostnici", "v Římě", "v Lipsku"], "Hus byl vysvěcen roku 1400."],
-    [2, "Co byly Čtyři artikuly pražské?", "program husitů z roku 1420", ["mírová smlouva", "zákoník", "církevní řád"], "Přijímání pod obojí a další požadavky."],
-    [2, "Kdo byl Prokop Holý?", "husitský duchovní a vojevůdce", ["král", "biskup z Kostnice", "rytíř"], "Vedl husity v poli."],
+    [2,"Ve kterém městě Jan Hus studoval na univerzitě a kázal v Betlémské kapli?","v Praze",["v Kostnici","v Římě","v Lipsku"],"Jan Hus byl mistrem pražské univerzity a v Praze působil jako kazatel v Betlémské kapli."],
+    [2,"Co byly Čtyři artikuly pražské?","program husitů z roku 1420",["mírová smlouva","zákoník","církevní řád"],"Čtyři artikuly pražské shrnuly požadavky husitů. Patřilo k nim svobodné kázání a přijímání pod obojí."],
+    [2,"Kdo byl Prokop Holý?","husitský duchovní a vojevůdce",["král","biskup z Kostnice","rytíř"],"Prokop Holý byl kněz a významný představitel husitů. Účastnil se také jednání na koncilu v Basileji."],
     [2, "Napadli husité v roce 1420 Pražský hrad?", "ano, bránili ho na Vítkově", ["ne, táhli na Vídeň", "ano, obsadili ho bez boje", "ne, bojovali na Moravě"], "Bitva na Vítkově 1420."],
     [2, "Kde byl Jan Hus vězněn před smrtí?", "v Kostnici", ["v Praze", "v Římě", "v Norimberku"], "Tamní vězení."],
 

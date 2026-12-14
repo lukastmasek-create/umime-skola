@@ -109,17 +109,7 @@ module.exports = {
         "Útoky v New Yorku."
       ],
       [2,"Kdy se otevřely přechody přes Berlínskou zeď mezi východní a západní částí města?","roku 1989",["roku 1991","roku 1968","roku 1945"],"Otevření hranice 9. listopadu 1989 je označováno jako pád Berlínské zdi. Úplné odstranění stavby trvalo déle."],
-      [
-        3,
-        "Kdy začala Velká francouzská revoluce?",
-        "roku 1789",
-        [
-          "roku 1848",
-          "roku 1776",
-          "roku 1815"
-        ],
-        "Dobytí Bastily."
-      ],
+      [3,"Kdy začala Velká francouzská revoluce?","roku 1789",["roku 1848","roku 1776","roku 1815"],"Velká francouzská revoluce začala roku 1789. K významným událostem tohoto roku patřil vznik Národního shromáždění ve Francii."],
       [3,"Kdy bylo ve Versailles vyhlášeno Německé císařství s Vilémem I. v čele?","roku 1871",["roku 1848","roku 1918","roku 1866"],"Německé císařství vzniklo v roce 1871 po sjednocení většiny německých států pod vedením Pruska."],
       [3,"Kdy byla podepsána mírová smlouva s Německem ve Versailles po první světové válce?","roku 1919",["roku 1918","roku 1920","roku 1939"],"Příměří bylo uzavřeno roku 1918. Versailleská mírová smlouva byla podepsána v roce 1919 a účinnosti nabyla v roce 1920."],
       [3,"Do kterého období se obvykle kladou počátky studené války mezi USA a SSSR?","do druhé poloviny 40. let 20. století",["do první poloviny 20. let 20. století","do druhé poloviny 70. let 20. století","do první poloviny 90. let 20. století"],"Vztahy mezi USA a Sovětským svazem se zhoršily po konci druhé světové války. Začátek studené války nelze přesně spojit s jediným dnem."],

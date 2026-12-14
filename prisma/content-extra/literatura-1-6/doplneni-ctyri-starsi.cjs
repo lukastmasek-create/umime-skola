@@ -155,237 +155,27 @@ module.exports = {
       ]
     ],
     "lit-5-literarni-druhy-zanry": [
-      [
-        1,
-        "Co je to lyrika?",
-        "literatura vyjadřující pocity a nálady",
-        [
-          "literatura s dějem",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Lyrika – pocity."
-      ],
-      [
-        1,
-        "Co je to epika?",
-        "literatura s dějem a postavami",
-        [
-          "literatura s pocity",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Epika – děj."
-      ],
-      [
-        1,
-        "Co je to drama?",
-        "literatura určená pro divadlo",
-        [
-          "báseň",
-          "román",
-          "povídka"
-        ],
-        "Drama – divadlo."
-      ],
-      [
-        2,
-        "Co je to óda?",
-        "oslavná báseň",
-        [
-          "žalozpěv",
-          "veršovaná pohádka",
-          "satira"
-        ],
-        "Óda chválí."
-      ],
-      [
-        2,
-        "Co je to balada?",
-        "lyrickoepická báseň s tragickým dějem",
-        [
-          "veselá píseň",
-          "naučná báseň",
-          "divadelní hra"
-        ],
-        "Balada – tragédie."
-      ],
-      [
-        2,
-        "Co je to pověst?",
-        "vyprávění o místech a událostech minulosti",
-        [
-          "vymyšlená pohádka",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Pověst – minulost."
-      ],
-      [
-        3,
-        "Co je to novela?",
-        "kratší epický útvar s výraznou pointou",
-        [
-          "rozsáhlý román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Novela – pointa."
-      ],
-      [
-        3,
-        "Co je to epilog?",
-        "závěrečná část díla",
-        [
-          "úvodní část",
-          "název kapitoly",
-          "seznam postav"
-        ],
-        "Epilog – doslov."
-      ],
-      [
-        3,
-        "Co je to monolog?",
-        "promluva jedné postavy",
-        [
-          "rozhovor dvou postav",
-          "popis místa",
-          "název hry"
-        ],
-        "Monolog."
-      ],
-      [
-        3,
-        "Co je to dialog?",
-        "rozhovor postav",
-        [
-          "promluva jedné postavy",
-          "popis místa",
-          "název hry"
-        ],
-        "Dialog – rozhovor."
-      ],
-      [
-        3,
-        "Co je to scénické poznámky?",
-        "pokyny autora pro režii a herce",
-        [
-          "repliky postav",
-          "název hry",
-          "obsah"
-        ],
-        "Scénické poznámky."
-      ],
-      [
-        4,
-        "Co je to žánr?",
-        "druh literárního díla s typickými znaky",
-        [
-          "jméno autora",
-          "název knihy",
-          "počet stran"
-        ],
-        "Žánr – typ díla."
-      ],
-      [
-        4,
-        "Co je to epos?",
-        "rozsáhlá veršovaná skladba o hrdinech",
-        [
-          "krátká báseň",
-          "povídka",
-          "divadelní hra"
-        ],
-        "Epos – hrdinové."
-      ],
-      [
-        4,
-        "Co je to legenda?",
-        "příběh o světcích nebo významných osobách",
-        [
-          "vymyšlená pohádka",
-          "báseň",
-          "naučný text"
-        ],
-        "Legenda – světci."
-      ],
-      [
-        4,
-        "Co je to povídka?",
-        "kratší prozaický útvar s jedním příběhem",
-        [
-          "rozsáhlý román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Povídka."
-      ],
-      [
-        4,
-        "Co je to romaneto?",
-        "prozaický útvar s fantastickým motivem",
-        [
-          "veršovaný román",
-          "divadelní hra",
-          "báseň"
-        ],
-        "Romaneto – Arbes."
-      ],
-      [
-        5,
-        "Co je to tragikomedie?",
-        "žánr na pomezí tragédie a komedie",
-        [
-          "čistá tragédie",
-          "čistá komedie",
-          "báseň"
-        ],
-        "Tragikomedie."
-      ],
-      [
-        5,
-        "Co je to drama absurdity?",
-        "divadlo s nelogickými dialogy a situacemi",
-        [
-          "historická hra",
-          "opera",
-          "balet"
-        ],
-        "Absurdní drama."
-      ],
-      [
-        5,
-        "Co je to sci-fi?",
-        "žánr o vědě a budoucnosti",
-        [
-          "pohádka",
-          "historický román",
-          "detektivka"
-        ],
-        "Sci-fi."
-      ],
-      [
-        5,
-        "Co je to dystopie?",
-        "varovný obraz špatné budoucnosti",
-        [
-          "idylický obraz",
-          "historický román",
-          "báseň"
-        ],
-        "Dystopie."
-      ],
-      [
-        5,
-        "Co je to dokumentární literatura?",
-        "texty založené na skutečných faktech",
-        [
-          "pohádky",
-          "fantasy",
-          "básně"
-        ],
-        "Literatura faktu."
-      ]
+      [1,"Co bývá v lyrice nejdůležitější?","vyjádření pocitů a nálad",["vysvětlení pravidel hry","rozvíjení složitého děje","popis pracovního postupu"],"V lyrice je v popředí prožitek, ne sled příhod."],
+      [1,"Co je pro epiku určující?","vyprávění děje s postavami",["zápis divadelních pokynů","samotná nálada bez událostí","výpočet příkladu"],"Do epiky patří třeba povídka, protože vypráví příběh."],
+      [1,"Jak nejlépe vymezíme drama jako literární druh?","literatura určená pro divadlo",["báseň","román","povídka"],"Drama nejčastěji představuje děj pomocí jednání a promluv postav."],
+      [2,"Co je to óda?","oslavná báseň",["žalozpěv","veršovaná pohádka","satira"],"Óda oslavuje určitou osobu, předmět nebo myšlenku."],
+      [2,"Jakou podobu má tradiční česká balada, například Erbenova Polednice?","lyrickoepická báseň s tragickým dějem",["veselá píseň","naučná báseň","divadelní hra"],"Balada bývá napínavá a má výraznou náladu i děj. Ten často vyústí v neštěstí."],
+      [2,"Co často spojuje pověst s určitou obcí nebo hradem?","vyprávění o jejich minulosti",["přesný jízdní řád","návod k vaření","seznam slovních druhů"],"V pověsti se mohou vzpomínky na minulost místa mísit s fantazií."],
+      [3,"Co je to novela?","kratší epický útvar se soustředěným dějem a často výraznou pointou",["rozsáhlý román","báseň","divadelní hra"],"Novela se obvykle soustředí na jednu hlavní událost s výrazným zvratem."],
+      [3,"Co je to epilog?","závěrečná část díla",["úvodní část","název kapitoly","seznam postav"],"Epilog uzavírá dílo. Může například ukázat osudy postav po skončení hlavního děje."],
+      [3,"Co je to monolog?","promluva jedné postavy",["rozhovor dvou postav","popis místa","název hry"],"Při monologu má slovo jediná postava. Může třeba nahlas přemýšlet."],
+      [3,"Co je to dialog?","rozhovor postav",["promluva jedné postavy","popis místa","název hry"],"V dialogu se střídají mluvčí, například když se jedna postava ptá a druhá odpovídá."],
+      [3,"Co jsou scénické poznámky?","pokyny autora pro režii a herce",["repliky postav","název hry","obsah"],"Scénické poznámky mohou určovat, kam herec půjde nebo jakou náladu má scéna mít."],
+      [4,"Co je to žánr?","typ literárního díla s charakteristickými znaky",["jméno autora","název knihy","počet stran"],"Žánr je užší skupina uvnitř literárního druhu. Třeba román je žánr epiky."],
+      [4,"Co je obvyklé pro starověký hrdinský epos, jako je Ílias?","rozsáhlá veršovaná skladba o hrdinech",["krátká báseň","povídka","divadelní hra"],"Epos rozvíjí příběh hrdinů v mnoha verších. Ílias líčí události u Tróje."],
+      [4,"O čem vypráví tradiční středověká legenda?","o životě a skutcích světce",["o přípravě pokrmu","o počasí v příštím týdnu","o pravidlech pravopisu"],"V legendách se objevují i zázraky připisované světcům."],
+      [4,"Co je to povídka?","kratší prozaický útvar s jedním příběhem",["rozsáhlý román","báseň","divadelní hra"],"Povídka je krátká próza s menším počtem postav. Často se soustředí na jednu příhodu."],
+      [4,"Co je to romaneto?","próza se zdánlivě záhadným dějem a rozumovým vysvětlením",["veršovaný román","divadelní hra","báseň"],"V romanetu udiví čtenáře zdánlivě nadpřirozený jev, pro který se zpravidla najde rozumné vysvětlení. Romaneta psal Jakub Arbes."],
+      [5,"Co je to tragikomedie?","žánr na pomezí tragédie a komedie",["čistá tragédie","čistá komedie","báseň"],"V tragikomedii se může smutek a vážnost mísit s humorem."],
+      [5,"Co je příznačné pro absurdní drama?","nelogické rozhovory a situace, v nichž se lidé nedokážou domluvit",["vysvětlení historických dat","soupis cizích slov","popis pracovního postupu"],"V absurdním dramatu mohou postavy vést rozhovor, a přesto si vůbec nerozumět."],
+      [5,"Jak se česky říká žánru sci-fi?","vědecká fantastika",["pohádka","historický román","detektivka"],"Sci-fi si třeba klade otázku, jak by vypadal život s technikou, která ještě neexistuje."],
+      [5,"Co je to dystopie?","obraz smyšlené společnosti, v níž se žije špatně",["idylický obraz","historický román","báseň"],"Dystopie často varuje před tím, jak by se společnost mohla vyvíjet. Nemusí se vždy odehrávat v budoucnosti."],
+      [5,"Co je to dokumentární literatura?","texty vycházející z doložených událostí a pramenů",["pohádky","fantasy","básně"],"Autoři dokumentární literatury pracují například s dopisy, deníky a dalšími svědectvími."]
     ]
   }
 };

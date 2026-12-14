@@ -12,7 +12,7 @@ module.exports = {
     "dej-p-letopocty-svet": [
       [1,"Ve kterém roce vyrazil Kryštof Kolumbus ze Španělska na svou první plavbu přes Atlantský oceán?","1492",["1453","1517","1648"],"První plavba začala v roce 1492. Do Evropy se výprava vrátila až následující rok."],
       [1,"Kterým letopočtem obvykle vymezujeme konec Byzantské říše?","1453",["1492","1517","1789"],"Zánik byzantské vlády v Konstantinopoli se datuje do roku 1453."],
-      [2,"Francouzská revoluce začala v roce:","1789",["1815","1848","1871"],"Dobytí Bastily 1789."],
+      [2,"Ve kterém roce začala francouzská revoluce a byla vyhlášena Deklarace práv člověka a občana?","1789",["1815","1848","1871"],"Rok 1789 je počátkem Velké francouzské revoluce i rokem přijetí Deklarace práv člověka a občana."],
       [2,"Do kterého roku se datuje 95 tezí Martina Luthera o odpustcích?","1517",["1492","1648","1789"],"Luther své námitky proti odpustkům sepsal v roce 1517. Jejich šíření se stalo důležitým mezníkem reformace."],
       [3,"Ve kterém roce byly uzavřeny vestfálské mírové smlouvy, jimiž skončila třicetiletá válka?","1648",["1618","1620","1715"],"K mírovým smlouvám z roku 1648 patří dohody uzavřené v Münsteru a Osnabrücku."],
       [3,"Ve kterém roce se v Rusku odehrála únorová i říjnová revoluce?","1917",["1905","1914","1939"],"V roce 1917 nejprve padla monarchie a později převzali moc bolševici. Rok 1905 se vztahuje k jiné ruské revoluci."]

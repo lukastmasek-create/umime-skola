@@ -4,7 +4,7 @@ module.exports = {
     "dej-4-bila-hora": [
       [1,"Bitva na Bílé hoře se odehrála v roce:","1620",["1618","1648","1526"],"8. 11. 1620."],
       [1,"Bitva na Bílé hoře byla poražena:","stavovská armáda",["císařská armáda","švédská armáda","turecká armáda"],"Porážka stavů."],
-      [2,"Kdo byl hlavním vůdcem stavovského povstání?","Jindřich Matyáš Thurn",["Albrecht z Valdštejna","Karel Žerotín","Václav Budovec"],"Thurn."],
+      [2,"Kdo patřil k hlavním organizátorům povstání českých stavů roku 1618?","Jindřich Matyáš Thurn",["Karel IV.","Jiří z Poděbrad","Jan Lucemburský"],"Jako jeden z hlavních organizátorů vystupoval hrabě Jindřich Matyáš Thurn. K významným představitelům patřil také Václav Budovec."],
       [2,"Který král zvolený českými stavy roku 1619 po Bílé hoře odešel z Čech?","Fridrich Falcký",["Ferdinand II.","Rudolf II.","Karel IV."],"Fridrich Falcký po krátké vládě opustil Čechy. Jeho přezdívka byla zimní král."],
       [3,"Proč se Fridrichu Falckému říkalo zimní král?","během jeho vlády v Čechách uplynula jen jedna zima",["vládl každý rok pouze v zimě","nechal postavit palác z ledu","nebyl nikdy českým králem"],"Krátká vláda Fridricha Falckého v Čechách zahrnovala jedinou zimu mezi roky 1619 a 1620."],
       [3,"Po Bílé hoře byla v Praze popravena skupina:","českých pánů (27 stavů)",["kněží","studentů","řemeslníků"],"Staroměstská exekuce 1621."],
@@ -15,7 +15,7 @@ module.exports = {
     "dej-6-francouzska-revoluce": [
       [1,"Ve kterém roce se ve Francii sešly generální stavy a začala Velká francouzská revoluce?","1789",["1815","1848","1871"],"Svolání generálních stavů v roce 1789 vyústilo v hlubokou politickou změnu a vznik Národního shromáždění."],
       [1,"Co znamená francouzské republikánské heslo Liberté, Égalité, Fraternité?","svoboda, rovnost, bratrství",["mír, práce, svoboda","rovnost, spravedlnost, víra","jednota, kázeň, práce"],"Francouzské výrazy znamenají po řadě svobodu, rovnost a bratrství. Jde o heslo dnešní Francouzské republiky."],
-      [2,"Který symbol revoluce byl dobyt 14. července 1789?","Bastila",["Louvre","Versailles","Notre-Dame"],"Dobytí Bastily."],
+      [2,"Která stavba dala jméno pařížskému náměstí, které dnes připomíná počátky francouzské revoluce?","Bastila",["Louvre","Versailles","Notre-Dame"],"Place de la Bastille nese jméno státního vězení, které se stalo symbolem starého režimu."],
       [2,"Který král byl popraven v rámci revoluce?","Ludvík XVI.",["Ludvík XIV.","Karel X.","Napoleon III."],"Popraven 1793."],
       [3,"Které shromáždění ve Francii se v létě 1789 ujalo přípravy ústavy?","Ústavodárné národní shromáždění",["direktorium","vídeňský kongres","císařský senát"],"Národní shromáždění se v červenci 1789 prohlásilo za ústavodárné. Mělo dát Francii ústavu."],
       [3,"Který dokument přijatý ve Francii v srpnu 1789 vyjmenoval mezi základními právy svobodu, vlastnictví a bezpečnost?","Deklarace práv člověka a občana",["ústava konzulátu","Code civil","americká ústava"],"Ve druhém článku Deklarace práv člověka a občana najdeme vedle těchto práv také právo na odpor vůči útlaku."],
@@ -25,7 +25,7 @@ module.exports = {
     ],
     "dej-6-napoleon": [
       [2,"Napoleonské vítězství u Slavkova (Austerlitz) je z roku:","1805",["1789","1815","1848"],"1805."],
-      [4,"Kde Napoleon poprvé vládl jako vyhnanec?","ostrov Elba",["Svatá Helena","Korsika","Malta"],"Elba."],
+      [4,"Kterému ostrovu u Toskánska Napoleon vládl během prvního vyhnanství?","Elbě",["Svaté Heleně","Korsice","Maltě"],"Po první abdikaci Napoleon získal vládu nad Elbou u italského pobřeží."],
       [4,"Jak se říkalo Napoleonovu vojsku v Rusku, které zahynulo v zimě?","Velká armáda",["Černá garda","Zlatá legie","Modrá rota"],"Velká armáda 1812."],
     ],
     "dej-6-narodni-obrozeni": [
@@ -46,7 +46,7 @@ module.exports = {
       [5,"Jakým souhrnným názvem označujeme společenskou skupinu, jejíž příslušníci se při industrializaci živili převážně manuální prací za mzdu v továrnách?","dělnictvo",["šlechta","duchovenstvo","továrníci"],"Dělnictvo označuje lidi pracující za mzdu, nikoli druh nebo technologii práce. Továrníci naopak podniky vlastnili."]
     ],
     "dej-6-prvni-svetova-valka": [
-      [1,"První světová válka začala v roce:","1914",["1939","1918","1945"],"1914."],
+      [1,"Který letopočet patří k počátku světového konfliktu, na jehož konci vzniklo Československo?","1914",["1939","1918","1945"],"První světová válka začala v roce 1914. Československo vzniklo roku 1918, v posledním roce konfliktu."],
       [1,"Záminkou k válce byl atentát v:","Sarajevu",["Vídni","Paříži","Berlíně"],"Sarajevo 28. 6. 1914."],
       [2,"Který následník trůnu byl zavražděn?","František Ferdinand d'Este",["Karel I.","Rudolf","Otakar"],"František Ferdinand."],
       [2,"Ve kterém roce bylo s Německem uzavřeno příměří na konci první světové války?","1918",["1914","1919","1920"],"Příměří s Německem bylo uzavřeno v listopadu 1918. Mírová smlouva následovala roku 1919."],

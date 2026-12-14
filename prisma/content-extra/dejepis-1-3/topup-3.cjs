@@ -20,8 +20,8 @@ module.exports = {
       [3,"Táta má sestru Janu. Kým je pro mě Jana?","teta",["babička","bratranec","sestra"],"Jana je sestra mého rodiče, tedy moje teta, ne moje sestra."],
       [3,"Co je rodinná tradice?","zvyk předávaný z generace na generaci",["jednorázová událost","sportovní soutěž","školní předmět"],"Když se stejný zvyk předává třeba od prarodičů přes rodiče až k dětem, je to rodinná tradice."],
       [4,"Jak se říká synovi tvého bratra?","synovec",["bratranec","strýc","švagr"],"Syn mého sourozence je můj synovec. Dcera sourozence by byla moje neteř."],
-      [4,"Jak se říká dceři tvé sestry?","neteř",["sestřenice","teta","babička"],"Neteř."],
-      [5,"Jak se říká dětem tvého strýce?","bratranci a sestřenice",["synovci","švagři","rodiče"],"Bratranci a sestřenice."]
+      [4,"Jak se říká dceři tvé sestry?","neteř",["sestřenice","teta","babička"],"Dcera tvé sestry je tvoje neteř. Její bratr by byl tvůj synovec."],
+      [5,"Jak se běžně říká synům a dcerám bratra tvé maminky?","bratranci a sestřenice",["synovci a neteře","švagři a švagrové","rodiče a prarodiče"],"Maminčin bratr je tvůj strýc. Jeho syn je tvůj bratranec a dcera tvoje sestřenice."]
     ],
     "dej-1-svatky-tradice": [
       [1,"Který z uvedených dnů patří k českým vánočním svátkům?","Štědrý den",["Velikonoce","Silvestr","Nový rok"],"Štědrý den připadá na 24. prosince a patří ke svátkům Vánoc."],
@@ -133,9 +133,9 @@ module.exports = {
       [2,"Kdo podle pověsti předpověděl slávu města Prahy?","Libuše",["Krok","Čech","Lech"],"Předpověď o velké slávě budoucího města se v pověsti připisuje kněžně Libuši."],
       [2,"Kdo byl otec Karla IV.?","Jan Lucemburský",["Václav II.","Rudolf I.","Přemysl Otakar II."],"Jan Lucemburský byl otec Karla IV. Jeho matkou byla Eliška Přemyslovna."],
       [3,"Kdo založil Karlovu univerzitu?","Karel IV.",["Jan Hus","Josef II.","Rudolf II."],"Karel IV. založil v Praze univerzitu roku 1348. Dnes nese jeho jméno."],
-      [4,"Kdo napsal Kroniku českou?","Kosmas",["Dalimil","Václav Hájek","Hus"],"Kosmas."],
-      [4,"Kdo byl Přemysl Otakar II.?","král zvaný Zlatý král",["kníže Moravy","císař","papež"],"Zlatý král."],
-      [5,"Kdo je patronem české země?","svatý Václav",["svatý Vít","svatý Jan Nepomucký","svatý Cyril"],"Václav."]
+      [4,"Který středověký děkan pražské kapituly napsal latinsky Kroniku Čechů?","Kosmas",["Dalimil","Václav Hájek","Hus"],"Kosmas popsal české dějiny latinsky. Václav Hájek z Libočan napsal mnohem později česky jinou kroniku podobného jména."],
+      [4,"Která přezdívka patří českému králi Přemyslu Otakarovi II.?","král železný a zlatý",["král zimní","král Slunce","král Dobrotivý"],"Přemysl Otakar II. byl českým králem z rodu Přemyslovců. Jeho známá přezdívka zní král železný a zlatý."],
+      [5,"Který český kníže z rodu Přemyslovců je hlavním patronem českých zemí?","svatý Václav",["svatý Vít","svatý Jan Nepomucký","svatý Cyril"],"Svatý Václav byl český kníže a vnuk svaté Ludmily. Je uctíván jako hlavní český zemský patron."]
     ],
     "dej-3-remesla-zivot": [
       [1,"Jak se říkalo lidem s měšťanským právem, mezi něž patřili i někteří městští řemeslníci?","měšťané",["šlechta","rolníci","kněží"],"Měšťané měli měšťanské právo. Mohli se živit řemeslem nebo obchodem, ale ne každý řemeslník byl měšťanem."],

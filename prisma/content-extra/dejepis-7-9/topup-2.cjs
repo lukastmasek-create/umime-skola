@@ -33,10 +33,10 @@ module.exports = {
       [5,"Která dohoda z roku 1555 upravila v říši soužití katolíků a luteránů?","augsburský mír",["vestfálský mír","pražský mír","kutnohorský náboženský mír"],"Augsburský mír upravil poměry mezi katolíky a luterány, ale neukončil všechny pozdější spory o náboženství."]
     ],
     "dej-7-tricetileta-valka-dopady": [
-      [1,"Třicetiletá válka začala v roce:","1618",["1648","1620","1526"],"1618."],
-      [1,"Třicetiletá válka skončila mírem:","Vestfálským",["Augsburským","Pražským","Lipským"],"Vestfálský mír 1648."],
+      [1,"Do kterého roku klademe počátek třicetileté války?","1618",["1648","1620","1526"],"Za počátek se pokládá rok 1618, kdy v Praze začalo stavovské povstání."],
+      [1,"Kterým mírem sjednaným v Münsteru a Osnabrücku získalo Švédsko část Pomořanska?","vestfálským",["augsburským","pražským","lipským"],"Vestfálský mír z roku 1648 uzavřel celý konflikt. Pražský mír z roku 1635 ho ještě neukončil."],
       [2,"Jak se nazývala stavovská revolta v Praze v roce 1618?","Pražská defenestrace",["Bílá hora","Staroměstská exekuce","Boží bojovníci"],"Defenestrace."],
-      [2,"Kdo byl vůdcem Švédů v Třicetileté válce?","Gustav II. Adolf",["Karel X.","Ludvík XIV.","Fridrich Velký"],"Gustav Adolf."],
+      [2,"Který švédský král se zapojil do třicetileté války a byl otcem královny Kristiny?","Gustav II. Adolf",["Karel X.","Ludvík XIV.","Fridrich Velký"],"Švédský král Gustav II. Adolf byl otcem Kristiny. Po něm nastoupila jako královna ona."],
       [4,"Která dvojice odpovídá titulu a sídelnímu městu Albrechta z Valdštejna?","frýdlantský vévoda a Jičín",["frýdlantský vévoda a Paříž","český král a Jičín","moravský markrabě a Londýn"],"Albrecht z Valdštejna měl titul frýdlantského vévody a budoval v Jičíně své sídlo."],
       [4,"Jak se jmenovala válka, v níž se bojovalo o dědictví španělského krále?","válka o španělské dědictví",["Třicetiletá válka","válka růží","stoletá válka"],"1701–1714."],
       [5,"Na kterém svatém místě v Praze se bojovalo 1648 s Švédy?","Karlův most",["Hrad Karlštejn","Vyšehrad","Strahov"],"Karlův most."]

@@ -24,7 +24,7 @@ module.exports = {
       [5,"Co znamená koloniální nadvláda?","cizí mocnost rozhoduje o podřízeném území a jeho obyvatelích",["všechny místní obce získají plnou nezávislost","místní obyvatelé volí evropského panovníka","dvě města si vymění názvy"],"Koloniální nadvláda omezuje možnost místních obyvatel rozhodovat o vlastní zemi. Rozhodují o nich například úředníci vyslaní koloniální mocností."]
     ],
     "dej-8-obcanska-valka-usa": [
-      [1,"Občanská válka v USA probíhala v letech:","1861–1865",["1776–1783","1914–1918","1939–1945"],"Severní a Jižní státy."],
+      [1,"Do kterého období spadá konflikt mezi Unií a Konfederací za prezidenta Lincolna?","1861–1865",["1776–1783","1914–1918","1939–1945"],"Americká občanská válka mezi Unií a Konfederací začala roku 1861 a skončila roku 1865."],
       [1,"Který americký prezident, spojený s Unií, pronesl v roce 1863 proslulý projev v Gettysburgu?","Abraham Lincoln",["Thomas Jefferson","George Washington","James Madison"],"V gettysburském projevu se Abraham Lincoln odvolával na svobodu a rovnost."],
       [2,"Který z názvů patří k jižnímu celku, v jehož čele stál Jefferson Davis?","Konfederované státy americké",["Spojené státy mexické","Spojené státy americké","Spojené království"],"Jižní státy, které se odtrhly od USA, vytvořily Konfederované státy americké. Zkráceně se mluví o Konfederaci."],
       [2,"Jaký dosah měla Lincolnova Emancipační proklamace z roku 1863?","vyhlásila svobodu zotročených lidí ve vymezených oblastech odboje proti Unii",["zrušila otroctví bez výjimky v celých USA","všem občanům dala bez omezení volební právo","osvobodila pouze zotročené lidi v místech věrných Unii"],"Proklamace vymezila oblasti, na něž se vztahovala. Zrušení otroctví v celých USA zakotvil až 13. dodatek ústavy v roce 1865."],
@@ -63,12 +63,12 @@ module.exports = {
     "dej-9-druha-svetova-valka": [
       [1,"Druhá světová válka začala v roce:","1939",["1914","1945","1918"],"1. 9. 1939."],
       [1,"Kdo napadl Polsko 1. září 1939?","Německo",["Sovětský svaz","Itálie","Francie"],"Invaze do Polska."],
-      [2,"Jak se nazývala okupace ČSR od roku 1939?","Protektorát Čechy a Morava",["Hitlerův stát","Říše","Sudety"],"Protektorát."],
+      [2,"Jak se nazýval útvar zřízený nacistickým Německem v části českých zemí v roce 1939?","Protektorát Čechy a Morava",["Slovenský stát","Německé císařství","Rakousko-Uhersko"],"Protektorát Čechy a Morava byl podřízen nacistickému Německu. Nezahrnoval celé území bývalého Československa."],
       [2,"Kterou funkci v Protektorátu Čechy a Morava zastával Reinhard Heydrich od roku 1941?","zastupující říšský protektor",["státní prezident","předseda československé exilové vlády","britský premiér"],"Reinhard Heydrich byl jmenován zastupujícím říšským protektorem. Důležité je přesné označení zástupné funkce."],
       [3,"Jak se jmenovala atentátní operace na Heydricha?","Operace Anthropoid",["Operace Dunaj","Operace Bouře","Operace Jaro"],"Anthropoid 1942."],
       [3,"Kde se odehrál vrcholný boj Rudé armády v roce 1943?","Stalingrad",["Moskva","Kyjev","Leningrad"],"Stalingrad."],
       [4,"Ve kterém pořadí zastávali tito britští politici funkci premiéra mezi lety 1939 a 1945?","Neville Chamberlain → Winston Churchill → Clement Attlee",["Winston Churchill → Neville Chamberlain → Clement Attlee","Clement Attlee → Winston Churchill → Neville Chamberlain","Neville Chamberlain → Clement Attlee → Winston Churchill"],"Chamberlaina vystřídal v roce 1940 Churchill. Po volbách v roce 1945 nastoupil Attlee."],
-      [5,"Kdy vyhlásily Spojené státy vstup do války?","1941",["1939","1943","1945"],"Pearl Harbor 1941."]
+      [5,"Ve kterém roce vstoupily Spojené státy do druhé světové války?","1941",["1939","1943","1945"],"Spojené státy se přímo účastnily války od roku 1941. Materiální pomoc spojencům poskytovaly už před svým vstupem."]
     ]
   }
 };

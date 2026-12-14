@@ -3,50 +3,10 @@ module.exports = {
   "extra": {
     "dej-6-napoleon": [
       [1,"Jak se označuje syn Napoleona I. a Marie Luisy, kterému se říkalo Orlík?","Napoleon II.",["Napoleon III.","Ludvík XVI.","Josef Bonaparte"],"Syn Marie Luisy a Napoleona I. nesl titul římského krále. V dějinách se označuje jako Napoleon II."],
-      [
-        1,
-        "Kam byl Napoleon vyhnán poprvé?",
-        "na Elbu",
-        [
-          "na Svatou Helenu",
-          "na Korsiku",
-          "na Maltu"
-        ],
-        "Elba 1814."
-      ],
-      [
-        2,
-        "Který mír uzavřel Napoleon s Ruskem v roce 1807?",
-        "mír v Tylži",
-        [
-          "mír v Campo Formio",
-          "mír v Lunéville",
-          "mír v Schönbrunnu"
-        ],
-        "Tylž 1807."
-      ],
-      [
-        3,
-        "Co byla kontinentální blokáda?",
-        "zákaz obchodu s Británií",
-        [
-          "zákaz obchodu s Ruskem",
-          "uzavření přístavů v Americe",
-          "zábor španělských kolonií"
-        ],
-        "Kontinentální blokáda."
-      ],
-      [
-        3,
-        "Kdo byl maršál Ney?",
-        "jeden z Napoleonových maršálů",
-        [
-          "admirál",
-          "diplomat",
-          "král"
-        ],
-        "Maršál Ney."
-      ],
+      [1,"Kam byl Napoleon vyhnán poprvé?","na Elbu",["na Svatou Helenu","na Korsiku","na Maltu"],"Napoleonovo první vyhnanství začalo roku 1814 na Elbě. Na Svatou Helenu byl poslán až později."],
+      [2,"Který mír uzavřel Napoleon s Ruskem v roce 1807?","mír v Tylži",["mír v Campo Formio","mír v Lunéville","mír v Schönbrunnu"],"Napoleon uzavřel s carem Alexandrem I. mír v Tylži. Tato dohoda pochází z roku 1807."],
+      [3,"Co bylo hlavním hospodářským cílem kontinentální blokády?","omezit evropský obchod s Británií",["omezit evropský obchod s Ruskem","uzavřít všechny přístavy v Americe","převzít španělské kolonie"],"Napoleon chtěl oslabit britské hospodářství a snažil se zabránit dovozu britského zboží na evropský kontinent."],
+      [3,"Které označení odpovídá hodnosti Michela Neye za Napoleona?","maršál",["admirál","diplomat","král"],"Michel Ney patřil mezi Napoleonovy maršály. Tato hodnost se lišila od námořní hodnosti admirála."],
       [
         3,
         "Co je to plebiscit?",
@@ -58,62 +18,12 @@ module.exports = {
         ],
         "Plebiscit."
       ],
-      [
-        4,
-        "Která země byla hlavním Napoleonovým soupeřem na moři?",
-        "Británie",
-        [
-          "Rusko",
-          "Španělsko",
-          "Prusko"
-        ],
-        "Británie."
-      ],
+      [4,"Která země byla Napoleonovým hlavním námořním soupeřem a cílem kontinentální blokády?","Británie",["Rusko","Španělsko","Prusko"],"Británie měla silné námořnictvo. Napoleon se snažil oslabit ji také omezením obchodu."],
       [4,"Jaký režim vystřídal ve Francii direktorium po převratu v listopadu 1799?","konzulát",["království Bourbonů","druhé císařství","první císařství"],"Po pádu direktoria nastoupil konzulát. Podle ústavy z prosince 1799 byl Napoleon Bonaparte prvním konzulem."],
-      [
-        5,
-        "Kdo byl Klemens von Metternich?",
-        "rakouský kancléř a diplomat",
-        [
-          "pruský král",
-          "ruský car",
-          "francouzský maršál"
-        ],
-        "Metternich."
-      ],
-      [
-        5,
-        "Co byl Vídeňský kongres?",
-        "uspořádání Evropy po Napoleonovi",
-        [
-          "mírová smlouva s Británií",
-          "církevní koncil",
-          "sjezd revolucionářů"
-        ],
-        "1814–1815."
-      ],
-      [
-        5,
-        "Co byla Svatá aliance?",
-        "spojenectví Ruska, Rakouska a Pruska",
-        [
-          "spojenectví Francie a Británie",
-          "papežská bulа",
-          "obchodní unie"
-        ],
-        "Svatá aliance."
-      ],
-      [
-        5,
-        "Kdo napsal román Vojna a mír?",
-        "Lev Tolstoj",
-        [
-          "Victor Hugo",
-          "Stendhal",
-          "Alexandre Dumas"
-        ],
-        "Tolstoj."
-      ]
+      [5,"Kdo byl Klemens von Metternich?","rakouský kancléř a diplomat",["pruský král","ruský car","francouzský maršál"],"Metternich byl rakouský diplomat, ministr zahraničí a později státní kancléř. Významně se podílel na vídeňském kongresu."],
+      [5,"Co byl vídeňský kongres?","jednání mocností o uspořádání Evropy",["založení britského parlamentu","jednání církevního koncilu","sjezd francouzských revolucionářů"],"Ve Vídni jednali v letech 1814 a 1815 zástupci evropských států o uspořádání kontinentu po napoleonských válkách."],
+      [5,"Co byla Svatá aliance při svém vzniku?","spojenectví panovníků Ruska, Rakouska a Pruska",["smlouva mezi Francií a Británií","papežská bula","obchodní unie přímořských států"],"Svatou alianci založili panovníci Ruska, Rakouska a Pruska jako společenství založené na křesťanských zásadách."],
+      [5,"Který spisovatel zachytil dobu napoleonských válek v románu Vojna a mír?","Lev Tolstoj",["Victor Hugo","Stendhal","Alexandre Dumas"],"Román Vojna a mír napsal ruský spisovatel Lev Nikolajevič Tolstoj."]
     ],
     "dej-6-narodni-obrozeni": [
       [1,"Do které doby spadá hlavní období českého národního obrození?","na konec 18. a do první poloviny 19. století",["do 15. století","do 17. století","do druhé poloviny 20. století"],"Koncem 18. století a v první polovině 19. století vznikaly české časopisy, slovníky i divadelní hry. Hnutí se rozvíjelo postupně."],
@@ -157,17 +67,7 @@ module.exports = {
       [5,"Co je to elektrifikace?","zavádění elektřiny do praxe",["zavádění páry","stavba kanálů","rozvoj železnic"],"Elektrifikace znamená rozšiřování využití elektřiny. Příkladem je zavedení elektrického osvětlení nebo pohonu tramvají."]
     ],
     "dej-6-prvni-svetova-valka": [
-      [
-        1,
-        "Která země vyhlásila válku Srbsku?",
-        "Rakousko-Uhersko",
-        [
-          "Německo",
-          "Rusko",
-          "Francie"
-        ],
-        "Rakousko-Uhersko."
-      ],
+      [1,"Která země vyhlásila při vypuknutí první světové války v roce 1914 válku Srbsku?","Rakousko-Uhersko",["Německo","Rusko","Francie"],"Vztahy se Srbskem vyústily ve vyhlášení války ze strany Rakouska-Uherska. Krize poté přerostla v první světovou válku."],
       [
         1,
         "Jak se nazývala válka v zákopech?",
@@ -191,29 +91,9 @@ module.exports = {
         ],
         "Brusilovova ofenzíva."
       ],
-      [
-        3,
-        "Kdy vstoupily USA do první světové války?",
-        "v roce 1917",
-        [
-          "v roce 1914",
-          "v roce 1916",
-          "v roce 1918"
-        ],
-        "1917."
-      ],
+      [3,"Kdy vstoupily USA do první světové války?","v roce 1917",["v roce 1914","v roce 1916","v roce 1918"],"USA se do první světové války zapojily roku 1917 za prezidenta Woodrowa Wilsona."],
       [3,"S kým uzavřelo sovětské Rusko v březnu 1918 brestlitevský mír?","s Německem, Rakouskem-Uherskem, Bulharskem a Osmanskou říší",["pouze s Německem","s Francií a Velkou Británií","s Itálií a Švýcarskem"],"Na jedné straně bylo Rusko, na druhé všechny čtyři ústřední mocnosti. Nešlo jen o dvoustrannou smlouvu s Německem."],
-      [
-        4,
-        "Kdo byl Tomáš Garrigue Masaryk?",
-        "první prezident ČSR",
-        [
-          "vojevůdce",
-          "ministr",
-          "novinář"
-        ],
-        "Masaryk."
-      ],
+      [4,"Která funkce připadla Tomáši Garrigu Masarykovi při vzniku Československa?","první prezident ČSR",["předseda první vlády ČSR","ministr zahraničí ČSR","ministr financí ČSR"],"Tomáš Garrigue Masaryk byl v listopadu 1918 zvolen prvním československým prezidentem."],
       [4,"Co dohodly české a slovenské krajanské organizace v Clevelandu roku 1915?","plán společného státu Čechů a Slováků",["vznik samostatné České republiky bez Slovenska","vstup do Evropské unie","rozdělení Československa na dva státy"],"Clevelandská dohoda byla plánem na společný stát. Československo tehdy ještě neexistovalo."],
       [
         5,
@@ -226,28 +106,8 @@ module.exports = {
         ],
         "Asi 10 milionů."
       ],
-      [
-        5,
-        "Kdo byl Woodrow Wilson?",
-        "americký prezident",
-        [
-          "britský král",
-          "francouzský premiér",
-          "ruský car"
-        ],
-        "Wilson."
-      ],
-      [
-        5,
-        "Co byla Saintgermainská smlouva?",
-        "mírová smlouva s Rakouskem 1919",
-        [
-          "míra s Německem",
-          "míra s Maďarskem",
-          "míra s Bulharskem"
-        ],
-        "1919."
-      ]
+      [5,"Kdo byl Woodrow Wilson?","americký prezident",["britský král","francouzský premiér","ruský car"],"Woodrow Wilson byl prezidentem USA v době první světové války. Představil návrh mírového uspořádání známý jako Čtrnáct bodů."],
+      [5,"Kterou smlouvu z poválečných jednání označujeme jako saintgermainskou?","mírovou smlouvu s Rakouskem",["mírovou smlouvu s Německem","mírovou smlouvu s Maďarskem","mírovou smlouvu s Bulharskem"],"Smlouva s Rakouskem byla podepsána roku 1919 v Saint-Germain-en-Laye. S Německem se mír uzavíral ve Versailles."]
     ],
     "dej-6-20-stoleti": [
       [1,"Kdo byl Adolf Hitler?","nacistický vůdce Německa",["italský diktátor","sovětský vůdce","český prezident"],"Adolf Hitler stál v čele nacistického režimu v Německu. Roku 1933 se stal říšským kancléřem a poté odstranil demokratické svobody."],

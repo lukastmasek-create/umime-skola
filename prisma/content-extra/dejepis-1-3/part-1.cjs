@@ -115,7 +115,7 @@ module.exports = {
     ],
     "dej-2-vynalezy": [
       [1,"Jak se jmenoval Edisonův přístroj pro záznam a přehrávání zvuku?","fonograf",["kinematograf","teploměr","telegraf"],"Edisonův fonograf uměl zvuk zaznamenat a potom jej znovu přehrát."],
-      [2, "Který vynález umožnil rychlé cestování po železnici?", "lokomotiva", ["kolo", "vozík", "pluh"], "Lokomotiva táhla vlaky."],
+      [2,"Který vynález táhl po železnici vozy s cestujícími na dlouhé vzdálenosti?","lokomotiva",["jízdní kolo","trakař","pluh"],"Lokomotiva táhla po kolejích vlakové vozy. Cestování po železnici tak bylo rychlejší."],
       [2, "Kdo vynalezl dynamit?", "Alfred Nobel", ["Isaac Newton", "Galileo Galilei", "Marie Curie"], "Dynamit vynalezl Alfred Nobel."],
       [3,"S čím je spojena daguerrotypie, kterou představil Louis Daguerre?","s pořizováním fotografií",["s natáčením zvuku","s tiskem novin","s telefonováním"],"Daguerrotypie byla jedním z prvních způsobů pořizování fotografií. Na vzniku fotografie se podílelo více lidí."],
       [4, "Jaký vynález zlevnil výrobu oděvů?", "šicí stroj", ["pračka", "lednice", "mikrofon"], "Šicí stroj zrychlil šití."],

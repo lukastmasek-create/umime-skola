@@ -42,8 +42,8 @@ module.exports = {
       [3,"Kde pracovali středověcí mniši v dílnách zvaných skriptoria?","v klášterech",["v dětských školách","v tiskárnách","na tržištích"],"Klášterní skriptoria byla určena k opisování knih. Tato práce se prováděla ručně."]
     ],
     "dej-6-napoleon": [
-      [1,"Napoleon Bonaparte byl původem:","Francouz z Korsiky",["Němec","Rus","Angličan"],"Napoleon pocházel z Korsiky."],
-      [1,"Napoleon se stal císařem v roce:","1804",["1789","1815","1848"],"Napoleon se korunoval roku 1804."],
+      [1,"Která možnost správně spojuje Napoleonův rodný ostrov a stát, kde získal císařský titul?","Korsika a Francie",["Malta a Británie","Sicílie a Itálie","Mallorca a Španělsko"],"Napoleon se narodil na Korsice krátce poté, co ostrov připadl Francii. Později se stal císařem Francouzů."],
+      [1,"Ve kterém roce se v pařížské katedrále Notre-Dame konala Napoleonova císařská korunovace?","1804",["1789","1815","1848"],"Napoleon přijímal císařskou korunu v Paříži roku 1804. Téhož roku byl také vyhlášen francouzský občanský zákoník."],
       [2,"Bitva, kterou Napoleon prohrál a byl poté vyhoštěn, se odehrála u:","Waterloo",["Austerlitz","Slavkova","Lipska"],"Waterloo 1815."],
       [2,"Napoleonské vítězství u Slavkova se odehrálo v roce:","1805",["1789","1815","1848"],"Bitva tří císařů 1805."],
       [3,"Jak zní francouzský název občanského zákoníku z Napoleonovy doby?","Code civil",["Code pénal","Code de commerce","Déclaration des droits de l’homme et du citoyen"],"Francouzský název občanského zákoníku je Code civil. Název Code pénal naproti tomu označuje trestní zákoník."],

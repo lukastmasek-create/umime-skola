@@ -66,116 +66,16 @@ module.exports = {
       [4,"Který spisovatel vyprávěl jak o Křemílkovi s Vochomůrkou, tak o loupežníku Rumcajsovi?","Václav Čtvrtek",["Josef Lada","Rudolf Čechura","Zdeněk Miler"],"Václav Čtvrtek je autorem příběhů z pařezové chaloupky i vyprávění o Rumcajsovi a jeho rodině."]
     ],
     "lit-2-ctenari-ilustrace": [
-      [
-        1,
-        "Co je to ilustrace?",
-        "obrázek doplňující text",
-        [
-          "popisek pod čarou",
-          "název kapitoly",
-          "název knihy"
-        ],
-        "Ilustrace doprovází text."
-      ],
-      [
-        1,
-        "Kdo je to vypravěč?",
-        "ten, kdo text vypráví",
-        [
-          "hlavní hrdina",
-          "autor knihy",
-          "čtenář"
-        ],
-        "Vypravěč může být i mimo příběh."
-      ],
-      [
-        2,
-        "Jak se nazývá příběh, ve kterém jsou zvířata s lidskými vlastnostmi a ponaučení?",
-        "bajka",
-        [
-          "pohádka",
-          "pověst",
-          "román"
-        ],
-        "Bajka končí morálkou."
-      ],
-      [
-        2,
-        "Co je to pověst?",
-        "příběh vázaný k místu a době",
-        [
-          "vymyšlená pohádka",
-          "naučný text",
-          "báseň"
-        ],
-        "Pověsti o hradech a místech."
-      ],
-      [
-        3,
-        "Co je to komiksový strip?",
-        "krátký komiks v novinách",
-        [
-          "román v obrázcích",
-          "divadelní hra",
-          "báseň"
-        ],
-        "Strip – několik panelů."
-      ],
-      [
-        3,
-        "Co je to přímá řeč?",
-        "slova postavy v uvozovkách",
-        [
-          "vypravěčův popis",
-          "název kapitoly",
-          "poznámka pod čarou"
-        ],
-        "„Pojď sem!“ řekl."
-      ],
-      [
-        4,
-        "Jak se nazývá text, kde autor mluví sám za sebe?",
-        "ich-forma (první osoba)",
-        [
-          "er-forma",
-          "dialog",
-          "monolog"
-        ],
-        "Vypravěč je součástí příběhu."
-      ],
-      [
-        4,
-        "Co je to er-forma?",
-        "vyprávění ve třetí osobě",
-        [
-          "vyprávění v první osobě",
-          "rozhovor postav",
-          "báseň"
-        ],
-        "Vypravěč stojí mimo příběh."
-      ],
-      [
-        5,
-        "Co je to literární postava?",
-        "fiktivní osoba v příběhu",
-        [
-          "skutečný autor",
-          "čtenář",
-          "ilustrátor"
-        ],
-        "Postavy mají vlastnosti a cíle."
-      ],
-      [
-        5,
-        "Co je to zápletka?",
-        "konflikt, který pohání příběh",
-        [
-          "konec příběhu",
-          "popis místa",
-          "název knihy"
-        ],
-        "Zápletka vyvolává napětí."
-      ],
+      [1,"Co slouží jako ilustrace k vyprávění o chlapci v červené čepici?","obrázek doplňující text",["popisek pod čarou","název kapitoly","název knihy"],"Na obrázku vidíme třeba barvu čepice a obličej hrdiny."],
+      [1,"Kdo nám v příběhu říká, co se právě stalo?","vypravěč",["knihař","tiskař","kupec knihy"],"Vypravěč zná příběh. Může být i jednou z postav."],
+      [2,"Jak říkáme krátkému příběhu podobnému tomu o lišce a čápovi, v němž zvířata ukazují lidské chyby a my si vezmeme ponaučení?","bajka",["pohádka","pověst","román"],"Bajka nás může naučit třeba to, že se nemáme druhým posmívat."],
+      [2,"Co je typické pro pověst o starém hradě?","příběh spojený se skutečným místem a minulostí",["vymyšlená pohádka","naučný text","báseň"],"Pověst se může vázat k opravdovému hradu, i když některé věci v ní jsou vymyšlené."],
+      [3,"Co je to komiksový strip?","krátký komiks v řadě několika obrázků",["román v obrázcích","divadelní hra","báseň"],"Strip je krátký obrázkový příběh. Můžeš ho vidět třeba v novinách."],
+      [3,"„Pojď sem!“ řekl Tom. Která část je přímá řeč?","Pojď sem!",["řekl Tom","Tom","řekl"],"Tom vyslovil slova v uvozovkách. Zbytek nám říká, kdo mluvil."],
+      [4,"Vypravěč říká: „Já jsem přeběhl most.“ Kterou osobu používá?","první osobu (já)",["druhou osobu (ty)","třetí osobu (on)","třetí osobu množného čísla (oni)"],"Když vypravěč mluví o sobě jako „já“, říkáme tomu vyprávění v první osobě."],
+      [4,"Vypravěč říká: „On přeběhl most.“ Jak se takovému vyprávění říká?","vyprávění ve třetí osobě",["vyprávění v první osobě","rozhovor postav","báseň"],"Slovo „on“ ukazuje na třetí osobu. Vypravěč nám líčí, co udělal někdo jiný."],
+      [5,"Co je to literární postava?","někdo, kdo v příběhu vystupuje",["skutečný autor","čtenář","ilustrátor"],"Postavou může být třeba holčička, čaroděj i mluvící kocour."],
+      [5,"Co je to zápletka?","potíž nebo spor, který zamotá děj",["konec příběhu","popis místa","název knihy"],"Když princezna zmizí a všichni ji hledají, vznikne zápletka."],
       [
         5,
         "Co je to rozuzlení?",
@@ -187,28 +87,8 @@ module.exports = {
         ],
         "Rozuzlení uzavírá příběh."
       ],
-      [
-        1,
-        "Co je to obrázek v knize?",
-        "ilustrace",
-        [
-          "tiráž",
-          "obsah",
-          "rejstřík"
-        ],
-        "Ilustrace doprovází text."
-      ],
-      [
-        1,
-        "Co dělá ilustrátor?",
-        "kreslí obrázky do knih",
-        [
-          "píše text",
-          "tiskne knihy",
-          "prodává knihy"
-        ],
-        "Ilustrátor – výtvarník."
-      ],
+      [1,"Jak se jmenuje obrázek, který v knize doplňuje pohádku?","ilustrace",["tiráž","obsah","rejstřík"],"Takový obrázek se jmenuje ilustrace. Ukáže nám třeba pohádkovou bytost."],
+      [1,"Co dělá ilustrátor?","kreslí obrázky do knih",["píše text","tiskne knihy","prodává knihy"],"Ilustrátor tvoří obrázky. Jeden člověk může knihu i sám napsat."],
       [
         2,
         "Co je to nadpis?",
@@ -231,61 +111,11 @@ module.exports = {
         ],
         "Monolog – sama postava mluví."
       ],
-      [
-        4,
-        "Co je to kompozice textu?",
-        "uspořádání částí textu",
-        [
-          "počet slov",
-          "jméno autora",
-          "název knihy"
-        ],
-        "Kompozice – stavba textu."
-      ],
-      [
-        5,
-        "Co je to literární žánr?",
-        "druh literárního díla",
-        [
-          "jméno autora",
-          "název knihy",
-          "počet stran"
-        ],
-        "Pohádka, román, báseň."
-      ],
-      [
-        5,
-        "Co je to pointa?",
-        "nečekané vyvrcholení na konci",
-        [
-          "začátek příběhu",
-          "popis postav",
-          "název kapitoly"
-        ],
-        "Pointa překvapí čtenáře."
-      ],
-      [
-        4,
-        "Co je to literární hrdina?",
-        "hlavní postava příběhu",
-        [
-          "autor knihy",
-          "ilustrátor",
-          "čtenář"
-        ],
-        "Hrdina prochází příběhem."
-      ],
-      [
-        4,
-        "Co je to prostředí příběhu?",
-        "místo a čas, kde se děj odehrává",
-        [
-          "jméno autora",
-          "název knihy",
-          "počet kapitol"
-        ],
-        "Prostředí dokresluje atmosféru."
-      ]
+      [4,"Co je to kompozice textu?","uspořádání částí textu",["počet slov","jméno autora","název knihy"],"Kompozice říká, jak jsou části textu poskládané. Příběh mívá začátek, prostřední část a konec."],
+      [5,"Co je to literární žánr?","skupina podobných příběhů nebo textů",["jméno autora","název knihy","počet stran"],"Jedním žánrem jsou třeba pohádky, jiným jsou bajky."],
+      [5,"Čemu u vtipu říkáme pointa?","nečekané vyvrcholení na konci",["začátek příběhu","popis postav","název kapitoly"],"Pointa může přijít v poslední větě. Díky ní pochopíme, proč je vtip směšný."],
+      [4,"Kdo je hlavní hrdina příběhu?","hlavní postava příběhu",["autor knihy","ilustrátor","čtenář"],"Hlavní postava prožívá to nejdůležitější, co se v příběhu stane."],
+      [4,"Co nám řekne, v jakém prostředí příběh probíhá?","místo a doba příběhu",["jméno autora","název knihy","počet kapitol"],"Pohádka se může odehrávat třeba v zimě na zámku."]
     ]
   }
 };

@@ -29,17 +29,7 @@ module.exports = {
       ],
       [4,"Co znamená označení stavovská monarchie?","panovník se o vládu dělí se stavy",["vláda jediného muže","republika","teokracie"],"Ve stavovské monarchii se na rozhodování prostřednictvím sněmu podílela také šlechta a podle okolností i města."],
       [4,"Čím byl Vladislavský sál na přelomu 15. a 16. století?","velkým slavnostním prostorem na Pražském hradě",["královskou hrobkou","soukromou kaplí","městskou radnicí"],"Vladislavský sál ve Starém královském paláci sloužil ke slavnostním shromážděním a dalším událostem."],
-      [
-        4,
-        "Co je to utrakvismus?",
-        "přijímání podobojí (kalich pro laiky)",
-        [
-          "uctívání obrazů",
-          "klášterní řád",
-          "církevní daň"
-        ],
-        "Utrakvismus."
-      ],
+      [4,"Co označujeme v českých dějinách jako utrakvismus?","směr prosazující přijímání chleba i vína také pro laiky",["uctívání obrazů","klášterní řád","církevní daň"],"Utrakvisté neboli kališníci chtěli, aby i věřící mimo řady kněží přijímali chléb a víno."],
       [5,"Kdo byl dvorním architektem Vladislava Jagellonského?","Benedikt Ried",["Petr Parléř","Jan Blažej Santini","Matyáš z Arrasu"],"Benedikt Ried navrhl rozsáhlý Vladislavský sál. Jeho stavba spojuje pozdně gotické a renesanční prvky."],
       [5,"Který postoj hájil Jiří z Poděbrad i ve sporu s papežem o kompaktáta?","přijímání pod obojí",["přijetí luterství","zákaz kalicha pro laiky","zavedení anglikánské církve"],"Jiří hájil právo přijímat chléb i víno. Když papež odmítl uznat platnost kompaktát, spor se vyostřil."],
       [5,"Co navrhoval Jiří z Poděbrad ve svém plánu na zachování míru v Evropě?","spolek panovníků k pokojnému řešení vzájemných sporů",["společný stát s Polskem","církevní unii","celní unii"],"Jiří chtěl, aby se evropští panovníci dohodli na společném postupu při řešení sporů."]

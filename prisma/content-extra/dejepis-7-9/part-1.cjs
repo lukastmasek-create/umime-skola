@@ -236,17 +236,7 @@ module.exports = {
       ],
       "Švédové dobyli Malou Stranu v roce 1648."
     ],
-    [
-      1,
-      "Jaké hlavní náboženské rozdělení bylo ve třicetileté válce?",
-      "katolíci a protestanti",
-      [
-        "muslimové a křesťané",
-        "židé a křesťané",
-        "pravoslavní a katolíci"
-      ],
-      "Válka vznikla mezi katolíky a protestanty."
-    ],
+    [1,"Které dvě skupiny křesťanů stály v centru náboženských sporů při počátcích třicetileté války?","katolíci a protestanti",["muslimové a křesťané","židé a křesťané","pravoslavní a katolíci"],"Spor katolíků a protestantů patřil k příčinám konfliktu. Politické spojenectví ale nemuselo odpovídat náboženství jednotlivých zemí."],
     [
       5,
       "Jak se jmenuje mír z roku 1635 mezi císařem a Saskem?",
@@ -419,17 +409,7 @@ module.exports = {
       ],
       "Grant vedl vítěznou armádu Severu."
     ],
-    [
-      5,
-      "Který stát jako první odstoupil od Unie v roce 1860?",
-      "Jižní Karolína",
-      [
-        "Texas",
-        "New York",
-        "Kalifornie"
-      ],
-      "Jižní Karolína byla první."
-    ],
+    [5,"Který stát jako první vyhlásil vystoupení z Unie v prosinci 1860?","Jižní Karolína",["Texas","New York","Kalifornie"],"Jižní Karolína vystoupila jako první. Další jižní státy ji následovaly v roce 1861."],
     [
       3,
       "Který americký stát byl dějištěm bitvy u Gettysburgu?",
@@ -624,17 +604,7 @@ module.exports = {
       ],
       "Drážďany byly bombardovány v únoru 1945."
     ],
-    [
-      5,
-      "Co byl Lend-Lease?",
-      "americký program pomoci spojencům",
-      [
-        "atomový projekt",
-        "španělská občanská válka",
-        "norimberský proces"
-      ],
-      "Lend-Lease zásoboval spojence."
-    ],
+    [5,"Jaký byl účel amerického programu Lend-Lease za druhé světové války?","materiální pomoc spojencům",["obnova evropských měst po roce 1945","sjednání mírové smlouvy","organizace poválečného soudu"],"Program půjčky a pronájmu umožňoval Spojeným státům poskytovat spojencům materiální pomoc."],
     [5,"Která dvojice správně spojuje město hlavního poválečného procesu s představiteli nacistického Německa a druh soudu?","Norimberk – mezinárodní tribunál",["Norimberk – obecní soud pro občanské spory","Ženeva – obecní soud pro občanské spory","Paříž – Evropský soud pro lidská práva"],"Hlavní proces s představiteli nacistického Německa vedl mezinárodní tribunál v Norimberku."]
   ],
   "dej-9-holocaust": [
@@ -649,17 +619,7 @@ module.exports = {
       ],
       "Eichmann organizoval transporty do vyhlazovacích táborů."
     ],
-    [
-      4,
-      "Kdo byl Heinrich Himmler?",
-      "vůdce SS",
-      [
-        "ministr propagandy",
-        "říšský maršál letectva",
-        "ministr zahraničí"
-      ],
-      "Himmler stál v čele SS."
-    ],
+    [4,"Kdo byl Heinrich Himmler?","vůdce SS",["ministr propagandy","říšský maršál letectva","ministr zahraničí"],"Heinrich Himmler byl v nacistickém Německu v čele SS. Nešlo o funkci ministra propagandy."],
     [
       3,
       "Kde se nacházel vyhlazovací tábor Treblinka?",
@@ -682,17 +642,7 @@ module.exports = {
       ],
       "Vyvražďování probíhalo v plynových komorách."
     ],
-    [
-      5,
-      "Co je Yad Vashem?",
-      "památník holocaustu v Jeruzalémě",
-      [
-        "muzeum v Římě",
-        "hrob krále",
-        "univerzita v Paříži"
-      ],
-      "Yad Vashem připomíná oběti holocaustu."
-    ]
+    [5,"Kde sídlí památník holokaustu známý pod názvem Yad Vashem?","v Jeruzalémě",["v Římě","v Paříži","v Berlíně"],"Památník Jad vašem sídlí v Jeruzalémě. V mezinárodních textech se uvádí také jako Yad Vashem."]
   ],
   "dej-9-studena-valka": [
     [3,"Která kosmonautka se roku 1963 jako první žena vydala do vesmíru?","Valentina Těreškovová",["Sally Rideová","Světlana Savická","Mae Jemisonová"],"První ženou ve vesmíru byla v roce 1963 Valentina Těreškovová. Do té doby letěli do vesmíru jen muži."],

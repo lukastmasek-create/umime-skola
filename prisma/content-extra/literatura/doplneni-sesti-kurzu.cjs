@@ -301,644 +301,64 @@ module.exports = {
       [4,"Kdo napsal román Dva roky prázdnin o chlapcích, kteří se po ztroskotání musí postarat sami o sebe?","Jules Verne",["Mark Twain","Stevenson","Defoe"],"Román Dva roky prázdnin napsal Jules Verne. Na rozdíl od Robinsona Crusoea zde sledujeme celou skupinu chlapců."]
     ],
     "lit-literarni-druhy": [
-      [
-        1,
-        "Co je to komiks?",
-        "vyprávění v obrázcích s textem",
-        [
-          "román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Komiks."
-      ],
-      [
-        1,
-        "Co je to pohádka?",
-        "vymyšlený příběh s kouzly",
-        [
-          "pověst",
-          "báseň",
-          "naučný text"
-        ],
-        "Pohádka."
-      ],
-      [
-        1,
-        "Co je to bajka?",
-        "příběh se zvířaty a ponaučením",
-        [
-          "pohádka",
-          "román",
-          "báseň"
-        ],
-        "Bajka."
-      ],
-      [
-        1,
-        "Co je to hádanka?",
-        "text, ve kterém je třeba uhodnout odpověď",
-        [
-          "návod",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Hádanka."
-      ],
-      [
-        1,
-        "Co je to říkadlo?",
-        "krátký rýmovaný text k předříkávání",
-        [
-          "román",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Říkadlo."
-      ],
-      [
-        1,
-        "Co je to pranostika?",
-        "rčení o počasí a přírodě",
-        [
-          "hádanka",
-          "báseň",
-          "pohádka"
-        ],
-        "Pranostika."
-      ],
-      [
-        1,
-        "Co je to pověst?",
-        "vyprávění spojené s místem a minulostí",
-        [
-          "pohádka",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Pověst."
-      ],
-      [
-        1,
-        "Co je to báseň?",
-        "text psaný ve verších",
-        [
-          "próza",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Báseň."
-      ],
-      [
-        1,
-        "Co je to písňový text?",
-        "slova určená ke zpívání",
-        [
-          "naučný text",
-          "divadelní hra",
-          "román"
-        ],
-        "Píseň."
-      ],
-      [
-        1,
-        "Co je to divadelní hra?",
-        "text pro herce a jeviště",
-        [
-          "báseň",
-          "román",
-          "pověst"
-        ],
-        "Drama."
-      ],
-      [
-        1,
-        "Co je to deník?",
-        "záznamy událostí po dnech",
-        [
-          "báseň",
-          "pohádka",
-          "divadelní hra"
-        ],
-        "Deník."
-      ],
-      [
-        1,
-        "Co je to dopis?",
-        "písemná zpráva jednomu adresátovi",
-        [
-          "román",
-          "báseň",
-          "pověst"
-        ],
-        "Dopis."
-      ],
-      [
-        2,
-        "Co je to óda?",
-        "oslavná báseň",
-        [
-          "žalozpěv",
-          "satira",
-          "hádanka"
-        ],
-        "Óda."
-      ],
-      [
-        2,
-        "Co je to balada?",
-        "lyrickoepická báseň s tragickým dějem",
-        [
-          "veselá píseň",
-          "oslavná báseň",
-          "divadelní hra"
-        ],
-        "Balada."
-      ],
-      [
-        2,
-        "Co je to epos?",
-        "rozsáhlá veršovaná skladba o hrdinech",
-        [
-          "povídka",
-          "román",
-          "divadelní hra"
-        ],
-        "Epos."
-      ],
-      [
-        2,
-        "Co je to legenda?",
-        "příběh o životě světce",
-        [
-          "pohádka",
-          "báseň",
-          "román"
-        ],
-        "Legenda."
-      ],
-      [
-        2,
-        "Co je to povídka?",
-        "kratší prozaický útvar s jedním příběhem",
-        [
-          "rozsáhlý román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Povídka."
-      ],
-      [
-        2,
-        "Co je to novela?",
-        "kratší epický útvar s pointou",
-        [
-          "román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Novela."
-      ],
-      [
-        2,
-        "Co je to tragédie?",
-        "divadelní hra s nešťastným koncem",
-        [
-          "komedie",
-          "báseň",
-          "povídka"
-        ],
-        "Tragédie."
-      ],
-      [
-        2,
-        "Co je to komedie?",
-        "veselá divadelní hra",
-        [
-          "tragédie",
-          "báseň",
-          "román"
-        ],
-        "Komedie."
-      ],
-      [
-        2,
-        "Co je to sci-fi?",
-        "žánr o vědě a budoucnosti",
-        [
-          "pohádka",
-          "historický román",
-          "detektivka"
-        ],
-        "Sci-fi."
-      ],
-      [
-        2,
-        "Co je to detektivka?",
-        "příběh o vyšetřování zločinu",
-        [
-          "pohádka",
-          "báseň",
-          "cestopis"
-        ],
-        "Detektivka."
-      ],
-      [
-        2,
-        "Co je to fantasy?",
-        "příběh s magií a vymyšleným světem",
-        [
-          "historický román",
-          "cestopis",
-          "báseň"
-        ],
-        "Fantasy."
-      ],
-      [
-        2,
-        "Co je to pověstná báje?",
-        "vyprávění o bozích a hrdinech",
-        [
-          "pohádka",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Báje (mýtus)."
-      ],
-      [
-        3,
-        "Co je to romaneto?",
-        "prozaický útvar s fantastickým motivem",
-        [
-          "veršovaný román",
-          "divadelní hra",
-          "báseň"
-        ],
-        "Romaneto."
-      ],
-      [
-        3,
-        "Co je to commedia dell arte?",
-        "italská improvizovaná komedie s maskami",
-        [
-          "tragédie",
-          "báseň",
-          "román"
-        ],
-        "Commedia dell arte."
-      ],
-      [
-        3,
-        "Co je to tragikomedie?",
-        "žánr na pomezí tragédie a komedie",
-        [
-          "čistá tragédie",
-          "čistá komedie",
-          "báseň"
-        ],
-        "Tragikomedie."
-      ],
-      [
-        3,
-        "Co je to absurdní drama?",
-        "divadlo s nelogickými dialogy",
-        [
-          "historická hra",
-          "opera",
-          "balet"
-        ],
-        "Absurdní drama."
-      ],
-      [
-        3,
-        "Co je to dystopie?",
-        "varovný obraz špatné budoucnosti",
-        [
-          "idylický obraz",
-          "historický román",
-          "báseň"
-        ],
-        "Dystopie."
-      ],
-      [
-        3,
-        "Co je to horor?",
-        "žánr vyvolávající strach",
-        [
-          "komedie",
-          "cestopis",
-          "báseň"
-        ],
-        "Horor."
-      ],
-      [
-        3,
-        "Co je to thriller?",
-        "napínavý žánr s napětím a zvraty",
-        [
-          "pohádka",
-          "cestopis",
-          "báseň"
-        ],
-        "Thriller."
-      ],
-      [
-        3,
-        "Co je to western?",
-        "žánr z prostředí Divokého západu",
-        [
-          "pohádka",
-          "sci-fi",
-          "báseň"
-        ],
-        "Western."
-      ],
-      [
-        3,
-        "Co je to cestopis?",
-        "vyprávění o cestování",
-        [
-          "detektivka",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Cestopis."
-      ],
-      [
-        3,
-        "Co je to memoár?",
-        "vzpomínková kniha autora",
-        [
-          "román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Memoár."
-      ],
-      [
-        3,
-        "Co je to biografie?",
-        "životopis napsaný jiným autorem",
-        [
-          "vzpomínky autora",
-          "báseň",
-          "pohádka"
-        ],
-        "Biografie."
-      ],
-      [
-        3,
-        "Co je to autobiografie?",
-        "vlastní životopis",
-        [
-          "životopis od jiného",
-          "báseň",
-          "román"
-        ],
-        "Autobiografie."
-      ],
-      [
-        4,
-        "Co je to dokumentární literatura?",
-        "texty založené na skutečných faktech",
-        [
-          "pohádky",
-          "fantasy",
-          "básně"
-        ],
-        "Literatura faktu."
-      ],
-      [
-        4,
-        "Co je to fejeton?",
-        "publicistický text s humorem a nadsázkou",
-        [
-          "naučná stať",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Fejeton."
-      ],
-      [
-        4,
-        "Co je to sloupek?",
-        "krátký novinový útvar s pointou",
-        [
-          "román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Sloupek."
-      ],
-      [
-        4,
-        "Co je to reportáž?",
-        "novinový text z místa události",
-        [
-          "báseň",
-          "pohádka",
-          "román"
-        ],
-        "Reportáž."
-      ],
-      [
-        4,
-        "Co je to recenze?",
-        "hodnocení uměleckého díla",
-        [
-          "životopis",
-          "báseň",
-          "pohádka"
-        ],
-        "Recenze."
-      ],
-      [
-        4,
-        "Co je to esej?",
-        "úvahový text o problému",
-        [
-          "pohádka",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Esej."
-      ],
-      [
-        4,
-        "Co je to literární kritika?",
-        "odborné hodnocení literatury",
-        [
-          "pohádka",
-          "báseň",
-          "román"
-        ],
-        "Kritika."
-      ],
-      [
-        4,
-        "Co je to parodie?",
-        "komické napodobení vážného díla",
-        [
-          "oslavná báseň",
-          "životopis",
-          "reportáž"
-        ],
-        "Parodie."
-      ],
-      [
-        4,
-        "Co je to satira?",
-        "výsměch společenským jevům",
-        [
-          "oslavná báseň",
-          "reportáž",
-          "pohádka"
-        ],
-        "Satira."
-      ],
-      [
-        4,
-        "Co je to epigram?",
-        "krátká satirická báseň s pointou",
-        [
-          "rozsáhlý epos",
-          "román",
-          "divadelní hra"
-        ],
-        "Epigram."
-      ],
-      [
-        4,
-        "Co je to sonet?",
-        "báseň o čtrnácti verších",
-        [
-          "báseň o třech verších",
-          "báseň o deseti verších",
-          "báseň bez rýmu"
-        ],
-        "Sonet."
-      ],
-      [
-        4,
-        "Co je to haiku?",
-        "tříveršová báseň 5-7-5 slabik",
-        [
-          "čtrnáctiverší",
-          "báseň bez rýmu",
-          "divadelní hra"
-        ],
-        "Haiku."
-      ],
-      [
-        5,
-        "Co je to pásmo?",
-        "básnická skladba spojující volné motivy",
-        [
-          "divadelní hra",
-          "román",
-          "pohádka"
-        ],
-        "Pásmo – poetismus."
-      ],
-      [
-        5,
-        "Co je to román-řeka?",
-        "rozsáhlý román s mnoha postavami a generacemi",
-        [
-          "povídka",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Román-řeka."
-      ],
-      [
-        5,
-        "Co je to antiromán?",
-        "román vědomě porušující žánrová pravidla",
-        [
-          "klasický román",
-          "báseň",
-          "pohádka"
-        ],
-        "Antiromán."
-      ],
-      [
-        5,
-        "Co je to nový román?",
-        "francouzský směr bez klasické postavy a děje",
-        [
-          "klasický román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Nouveau roman."
-      ],
-      [
-        5,
-        "Co je to postmoderna?",
-        "směr s ironií, citacemi a hrou",
-        [
-          "realismus",
-          "romantismus",
-          "klasicismus"
-        ],
-        "Postmoderna."
-      ],
-      [
-        5,
-        "Co je to intertextualita?",
-        "odkazování textu na jiné texty",
-        [
-          "překlad",
-          "recenze",
-          "životopis"
-        ],
-        "Intertextualita."
-      ],
-      [
-        5,
-        "Co je to ich-forma?",
-        "vyprávění v první osobě",
-        [
-          "vyprávění ve třetí osobě",
-          "divadelní replika",
-          "báseň"
-        ],
-        "Ich-forma."
-      ],
-      [
-        5,
-        "Co je to er-forma?",
-        "vyprávění ve třetí osobě",
-        [
-          "vyprávění v první osobě",
-          "divadelní replika",
-          "báseň"
-        ],
-        "Er-forma."
-      ],
-      [
-        5,
-        "Co je to retrospektiva?",
-        "vyprávění se návraty do minulosti",
-        [
-          "chronologické vyprávění",
-          "popis přírody",
-          "dialog"
-        ],
-        "Retrospektiva."
-      ],
-      [
-        5,
-        "Co je to pointa?",
-        "nečekané rozuzlení na konci",
-        [
-          "úvod textu",
-          "název díla",
-          "popis postavy"
-        ],
-        "Pointa."
-      ],
+      [1,"Co je to komiks?","vyprávění pomocí sledu obrázků, často doplněných slovy",["román","báseň","divadelní hra"],"V komiksu sledujeme obrázková políčka. Některé příběhy se obejdou i beze slov."],
+      [1,"Co je typické pro kouzelnou pohádku?","vymyšlený příběh s kouzly",["pověst","báseň","naučný text"],"Nadpřirozené bytosti nebo kouzelné předměty v ní mohou pomáhat hrdinovi překonat překážky."],
+      [1,"Co je typické pro bajku o zvířatech?","příběh se zvířaty a ponaučením",["pohádka","román","báseň"],"Zvířata často zastupují lidské vlastnosti. Z jejich chování si má čtenář vzít poučení."],
+      [1,"Co je to hádanka?","text, ve kterém je třeba uhodnout odpověď",["návod","báseň","divadelní hra"],"Hádanka skrývá řešení v popisu či nápovědě. Čtenář je má sám odhalit."],
+      [1,"Co je to říkadlo?","krátký rýmovaný text k předříkávání",["román","divadelní hra","naučný text"],"Pro říkadlo bývá důležitý zvuk a rytmus, díky nimž se dobře pamatuje a přednáší."],
+      [1,"Co je to pranostika?","rčení o počasí a přírodě",["hádanka","báseň","pohádka"],"Pranostika shrnuje lidovou zkušenost související třeba s počasím v určité části roku."],
+      [1,"Co je to pověst?","vyprávění spojené s místem a minulostí",["pohádka","báseň","divadelní hra"],"Pověst může podle lidového podání vysvětlovat například původ jména skutečného místa."],
+      [1,"Jak je obvykle členěná tradiční veršovaná báseň?","do jednotlivých veršů",["do slovníkových hesel","do rejstříkových záznamů","do technických tabulek"],"Verš se obvykle píše na samostatný řádek. Několik veršů může tvořit sloku."],
+      [1,"Co je to písňový text?","slova určená ke zpívání",["naučný text","divadelní hra","román"],"Písňový text tvoří slova, která se zpívají na melodii."],
+      [1,"Co je to divadelní hra?","text pro herce a jeviště",["báseň","román","pověst"],"Hra určená pro jeviště obsahuje zpravidla promluvy postav a scénické poznámky."],
+      [1,"Co je to osobní deník?","průběžné záznamy událostí a dojmů, často s daty",["báseň","pohádka","divadelní hra"],"Záznamy v deníku obvykle sledují časový pořádek."],
+      [1,"Co je to dopis?","písemné sdělení určené adresátovi nebo skupině adresátů",["román","báseň","pověst"],"Dopis může být osobní i úřední. Často začíná oslovením a končí podpisem."],
+      [2,"Co je to óda?","oslavná báseň",["žalozpěv","satira","hádanka"],"Óda slavnostně oslavuje člověka, věc nebo myšlenku."],
+      [2,"Co je typické pro tradiční českou baladu, třeba Erbenovu Polednici?","lyrickoepická báseň s tragickým dějem",["veselá píseň","oslavná báseň","divadelní hra"],"Balada propojuje vyprávění příběhu s výraznou náladou. Děj mívá tragický konec."],
+      [2,"Co je to epos?","rozsáhlá veršovaná skladba o hrdinech",["povídka","román","divadelní hra"],"Epos je rozsáhlé vyprávění ve verších. Příkladem hrdinského eposu je Odysseia."],
+      [2,"Co je to středověká legenda o světci?","příběh o životě světce",["pohádka","báseň","román"],"Legenda líčí život svatého člověka i zázraky, které mu bývají připisovány."],
+      [2,"Co je to povídka?","kratší prozaický útvar s jedním příběhem",["rozsáhlý román","báseň","divadelní hra"],"Povídka se většinou soustředí na jednu příhodu a má méně postav než román."],
+      [2,"Co je to novela?","kratší epický útvar se soustředěným dějem a často výraznou pointou",["román","báseň","divadelní hra"],"Novela rozvíjí jednu dějovou linii, která často směřuje k výraznému zvratu."],
+      [2,"Co je to tragédie?","divadelní hra s nešťastným koncem",["komedie","báseň","povídka"],"Tragédie představuje vážný konflikt, který může skončit i smrtí hrdiny."],
+      [2,"Co je to komedie?","veselá divadelní hra",["tragédie","báseň","román"],"Komedie využívá například komická nedorozumění. Česky jí říkáme také veselohra."],
+      [2,"Co je to sci-fi?","vědecká fantastika pracující například s možným vývojem techniky",["pohádka","historický román","detektivka"],"Děj sci-fi se může odehrávat i v přítomnosti. Důležitý je prvek vědecké fantastiky."],
+      [2,"Co je to detektivka?","příběh o vyšetřování zločinu",["pohádka","báseň","cestopis"],"V detektivce bývá podstatné pátrání po pachateli a skládání stop do souvislého vysvětlení."],
+      [2,"Co je to fantasy?","fantastický žánr, v němž často hraje roli magie",["historický román","cestopis","báseň"],"Fantasy pracuje s nadpřirozenými silami. Příběh může zasadit i do světa, který se tomu našemu podobá."],
+      [2,"Co je to báje neboli mýtus?","vyprávění o bozích a hrdinech",["pohádka","báseň","divadelní hra"],"Báje mohou pomocí příběhů o bozích vysvětlovat třeba vznik světa nebo přírodní jevy."],
+      [3,"Co je to romaneto?","próza se zdánlivě fantastickým jevem a jeho rozumovým vysvětlením",["veršovaný román","divadelní hra","báseň"],"Záhadu v romanetu obvykle nakonec objasní rozum. V české literatuře romaneta psal Jakub Arbes."],
+      [3,"Co označuje italský název commedia dell’arte?","italská improvizovaná komedie s maskami",["tragédie","báseň","román"],"Herci hráli ustálené typy postav a na základě stručné osnovy improvizovali. Mnohé postavy nosily masky."],
+      [3,"Co je to tragikomedie?","žánr na pomezí tragédie a komedie",["čistá tragédie","čistá komedie","báseň"],"Tragikomedie spojuje závažné, třeba i smutné události s prvky komiky."],
+      [3,"Co je to absurdní drama?","divadlo zdůrazňující nesmyslnost situací a selhávání dorozumění",["historická hra","opera","balet"],"Dialogy v absurdním dramatu mohou ukazovat, že mluvčí používají slova, ale navzájem si nerozumějí."],
+      [3,"Co je to dystopie?","obraz smyšlené společnosti s tíživými podmínkami pro život",["idylický obraz","historický román","báseň"],"Dystopie často varuje před společenským vývojem. Nemusí být nutně zasazena do budoucnosti."],
+      [3,"Co je to horor?","žánr vyvolávající strach",["komedie","cestopis","báseň"],"Horor se snaží vyvolat u čtenáře hrůzu či úzkost, někdy pomocí nadpřirozených jevů."],
+      [3,"Co je to thriller?","žánr stavějící na silném napětí a dějových zvratech",["pohádka","cestopis","báseň"],"Napětí v thrilleru často vyvolává nejistota, zda se postavám podaří překonat nebezpečí."],
+      [3,"Co je to western?","žánr z prostředí Divokého západu",["pohádka","sci-fi","báseň"],"Western se obvykle odehrává v prostředí amerického Západu v době osidlování."],
+      [3,"Co je to cestopis?","vyprávění o cestování",["detektivka","báseň","divadelní hra"],"Cestopis zachycuje skutečná či literárně zpracovaná putování a může popisovat navštívená místa."],
+      [3,"Co jsou memoáry?","vzpomínkové texty autora",["román","báseň","divadelní hra"],"Memoáry zachycují události, které si autor pamatuje z vlastního života."],
+      [3,"Co označuje biografie na rozdíl od autobiografie?","životopis napsaný jiným autorem",["vzpomínky autora","báseň","pohádka"],"V tomto rozlišení u biografie někdo popisuje život jiné osoby, zatímco v autobiografii vypráví o sobě."],
+      [3,"Co je to autobiografie?","vlastní životopis",["životopis od jiného","báseň","román"],"Autor autobiografie píše o svém vlastním životě. Je zároveň jeho hlavní postavou."],
+      [4,"Co je to dokumentární literatura?","texty vycházející z doložených událostí a pramenů",["pohádky","fantasy","básně"],"Dokumentární literatura může využít deníky, korespondenci, svědectví nebo archivní záznamy."],
+      [4,"Co je to fejeton?","publicistický text s humorem a nadsázkou",["naučná stať","báseň","divadelní hra"],"Fejeton bývá krátké osobní zamyšlení nad všedním tématem, často s vtipným vyústěním."],
+      [4,"Co je v novinách autorský sloupek?","krátký osobně laděný publicistický útvar",["román","báseň","divadelní hra"],"Sloupek nabízí stručný pohled autora na aktuální podnět a může končit pointou."],
+      [4,"Co je to reportáž?","novinářské zpracování události s přímými postřehy z místa",["báseň","pohádka","román"],"Reportáž propojuje fakta se zachycením atmosféry. Může být psaná, televizní i rozhlasová."],
+      [4,"Co je to recenze?","hodnocení uměleckého díla",["životopis","báseň","pohádka"],"V recenzi autor posoudí přednosti i nedostatky díla a své hodnocení odůvodní."],
+      [4,"Co je to esej?","úvahový text o problému",["pohádka","báseň","divadelní hra"],"Esej propojuje osobní úvahu nad tématem s důrazem na nápadité vyjádření."],
+      [4,"Co je to literární kritika?","odborné hodnocení literatury",["pohádka","báseň","román"],"Literární kritik rozebírá a hodnotí díla s ohledem na jejich obsah, stavbu či jazyk."],
+      [4,"Co je to parodie?","komické napodobení díla, žánru nebo stylu",["oslavná báseň","životopis","reportáž"],"Parodie využívá rozpoznatelné rysy předlohy a záměrně je přetváří pro komický účinek."],
+      [4,"Co je to satira?","kritika lidských nebo společenských nedostatků výsměchem",["oslavná báseň","reportáž","pohádka"],"Satira může užívat ironii a nadsázku, aby odhalila směšnost určitého chování."],
+      [4,"Co označuje epigram v satirické tvorbě Karla Havlíčka Borovského?","krátká satirická báseň s pointou",["rozsáhlý epos","román","divadelní hra"],"Epigram v několika verších vystihuje kritizovaný jev a uzavírá jej ostrou pointou."],
+      [4,"Jaký rozsah má klasický sonet?","báseň o čtrnácti verších",["báseň o třech verších","báseň o deseti verších","báseň o dvaceti verších"],"Klasický sonet neboli znělka má čtrnáct veršů, často rozdělených do čtyř slok."],
+      [4,"Jaké rozvržení slabik do tří veršů bývá v češtině školním vzorem pro napodobení japonského haiku?","5–7–5",["7–5–7","5–5–7","7–7–5"],"Český školní vzor počítá slabiky. Tradiční japonština pracuje s jinými zvukovými jednotkami, takzvanými morami."],
+      [5,"Co je to pásmo?","básnická skladba spojující volné motivy",["divadelní hra","román","pohádka"],"V básnickém pásmu na sebe obrazy a motivy navazují podle asociací, ne nutně podle času."],
+      [5,"Co je to román-řeka?","rozsáhlý román s mnoha postavami a generacemi",["povídka","báseň","divadelní hra"],"Román-řeka je rozsáhlý románový celek s mnoha propojenými osudy, někdy rozvržený do několika svazků."],
+      [5,"V knize chybí obvyklý začátek i závěr a vypravěč záměrně plete pořadí kapitol. V čem může být takový text antirománem?","schválně porušuje běžná pravidla románu",["má přehledný děj krok za krokem","vypráví jen pomocí obrázků","obsahuje pouze seznam postav"],"Antiromán si pohrává s tím, co čtenář od románu čeká. Nemusí mít třeba jasný začátek ani souvislý příběh."],
+      [5,"V ukázce francouzského nového románu se přesně popisuje pokoj. O lidech a jejich příběhu se dozvíme jen málo. Co je tu nezvyklé?","hlavní postavy a děj ustupují do pozadí",["kniha je složena jen z rozhovorů","příběh je vyprávěn jako pohádka o drakovi","podrobně sledujeme každý čin hrdiny"],"Francouzský nový román se také nazývá nouveau roman. Někdy dává přednost popisu věcí před souvislým vyprávěním o hrdinovi."],
+      [5,"V postmoderní pohádce čte princ detektivku a pozná, že je v ní podezřelým. S čím si autor pohrává?","mísí dva různé žánry",["řadí jména podle abecedy","píše návod ke stavbě hradu","popisuje skutečné dějiny českých králů"],"V ukázce se prolíná pohádka a detektivka. Podobná hra s různými žánry bývá pro postmoderní literaturu typická."],
+      [5,"V novém příběhu někdo řekne: „Zase mám pocit, že čekám na prince jako Šípková Růženka.“ V čem tu vidíme intertextualitu?","příběh odkazuje na jiný známý příběh",["vypravěč vysvětluje pravopis","příběh překládá slova do cizího jazyka","vypravěč vyjmenovává barvy"],"Intertextualita je vztah mezi texty. Zmínka o Šípkové Růžence čtenáři připomene známou pohádku."],
+      [5,"Co je to ich-forma?","vyprávění v první osobě",["vyprávění ve třetí osobě","divadelní replika","báseň"],"V ich-formě používá vypravěč první osobu, například „vyběhl jsem po schodech“."],
+      [5,"Co je to er-forma?","vyprávění ve třetí osobě",["vyprávění v první osobě","divadelní replika","báseň"],"V er-formě je příběh vyprávěn ve třetí osobě, například „vyběhl po schodech“."],
+      [5,"Co je to retrospektiva?","vyprávění s návraty do minulosti",["chronologické vyprávění","popis přírody","dialog"],"Retrospektiva se vrací k událostem, které předcházely právě vyprávěnému ději."],
+      [5,"Co je to pointa?","nečekané rozuzlení na konci",["úvod textu","název díla","popis postavy"],"Pointa je výrazné, často překvapivé zakončení, které osvětlí smysl příběhu či vtipu."],
       [
         5,
         "Co je to oxymóron?",
@@ -950,17 +370,7 @@ module.exports = {
         ],
         "„Živá smrt“."
       ],
-      [
-        5,
-        "Co je to inverze?",
-        "neobvyklý slovosled",
-        [
-          "rým",
-          "opakování",
-          "přirovnání"
-        ],
-        "Inverze."
-      ]
+      [5,"Co je to inverze?","neobvyklý slovosled",["rým","opakování","přirovnání"],"Inverze mění obvyklé pořadí slov, například kvůli rytmu nebo zdůraznění výrazu."]
     ],
     "lit-ceska-literatura-19-stoleti": [
       [1,"Ve kterém roce poprvé vyšla Máchova skladba Máj?","1836",["1816","1856","1876"],"Máj vyšel v roce 1836, v posledním roce Máchova života."],

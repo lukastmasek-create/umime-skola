@@ -34,12 +34,12 @@ module.exports = {
       [3,"Kdo napsal pohádkovou hru Hrátky s čertem, ve které vystupuje Martin Kabát?","Jan Drda",["Karel Čapek","Jan Werich","Jiří Voskovec"],"Hru Hrátky s čertem napsal Jan Drda. Jejím hrdinou je statečný Martin Kabát, který se nezalekne ani čertů."]
     ],
     "lit-2-ctenari-ilustrace": [
-      [1,"Co je ilustrace v knize?","obrázek doplňující text",["seznam autorů","obsah knihy","tiráž"],"Ilustrace doplňuje text obrázkem."],
-      [1,"Jak se jmenuje strana, na které je uveden název knihy?","titulní strana",["obálka","doslov","předmluva"],"Titulní strana obsahuje název."],
-      [2,"Co je doslov?","závěrečný text knihy",["úvod na začátku","seznam postav","jméno vydavatele"],"Doslov je na konci knihy."],
+      [1,"Která část knihy ukáže podobu pohádkové víly beze slov?","ilustrace víly",["seznam autorů","obsah knihy","jméno tiskárny"],"Ilustrace je obrázek k textu. Tady ukazuje vílu z pohádky."],
+      [1,"Jak se jmenuje vnitřní strana na začátku knihy s jejím názvem a jménem autora?","titulní strana",["obálka","doslov","předmluva"],"Titulní stranu najdeš uvnitř knihy. Obálka je zvenku."],
+      [2,"Co je doslov?","text o knize za hlavním příběhem",["úvod na začátku","seznam postav","jméno vydavatele"],"Doslov najdeme za příběhem. Může třeba říkat, jak knížka vznikla."],
       [2,"Co je předmluva?","úvodní text knihy",["závěrečné shrnutí","seznam obrázků","rejstřík"],"Předmluva je na začátku."],
       [3,"Jak se říká obrázkové knize pro nejmenší děti, kterou lze rozkládat?","leporelo",["kronika","sborník","antologie"],"Leporelo je skládací obrázková kniha."],
-      [3,"Kdo tvoří obrázky ke knihám?","ilustrátor",["korektor","redaktor","knihař"],"Ilustrátor tvoří obrázky."]
+      [3,"V knize stojí „obrázky nakreslil Josef“. Jakou práci tu Josef dělal?","ilustrátora",["korektora","redaktora","knihaře"],"Josef ke knížce nakreslil obrázky. To je práce ilustrátora."]
     ],
     "lit-3-erben-kytice": [
       [1,"Jak říkáme básni s dramatickým příběhem a tragickým koncem, jako je Polednice?","balada",["sonet","óda","elegie"],"Polednice je příkladem balady. Vážný příběh v ní sledujeme ve verších."],
@@ -98,11 +98,11 @@ module.exports = {
     ],
     "lit-5-literarni-druhy-zanry": [
       [1,"Které tři základní literární druhy existují?","epika, lyrika, drama",["próza, verš, román","báseň, povídka, pohádka","komedie, tragédie, satira"],"Tři literární druhy: epika, lyrika, drama."],
-      [1,"Co patří k epice?","román, povídka, pověst",["báseň, óda","hra, komedie","sonet"],"Epika vypráví příběh."],
-      [2,"Co patří k lyrice?","báseň, óda, elegie",["román","drama","komedie"],"Lyrika vyjadřuje pocity."],
-      [2,"Co patří k dramatu?","tragédie, komedie",["román, povídka","óda, elegie","pověst"],"Drama je určeno k inscenaci."],
+      [1,"Ve které trojici patří všechny žánry k epice?","román, povídka, pověst",["óda, elegie, komedie","komedie, tragédie, bajka","tragédie, pověst, óda"],"Román, povídka i pověst vyprávějí příběh. V dalších trojicích se objevují lyrické nebo dramatické žánry."],
+      [2,"Která dvojice patří k lyrice?","óda a elegie",["román a povídka","tragédie a komedie","epos a pověst"],"Óda vyjadřuje obdiv, elegie zpravidla smutek. V obou je hlavní prožitek."],
+      [2,"Která dvojice patří k dramatu?","tragédie, komedie",["román, povídka","óda, elegie","pověst, bajka"],"Tragédie a komedie jsou žánry určené k divadelnímu provedení."],
       [3,"Jak se nazývá vyprávění o vlastních vzpomínkách autora?","memoáry",["pohádka","bajka","báseň"],"Memoáry jsou vzpomínky."],
-      [3,"Jak se jmenuje krátká epická skladba s poučením na konci?","bajka",["óda","sonet","elegie"],"Bajka končí ponaučením."]
+      [3,"Jak se nazývá krátké vyprávění, které poučí čtenáře třeba pomocí zvířat s lidskými rysy?","bajka",["óda","sonet","elegie"],"Poučení v bajce může být vysloveno přímo nebo může vyplynout z příběhu."]
     ],
     "lit-6-nemcova-babicka": [
       [1,"Jak vypravěč v první kapitole Babičky popisuje příjezd babičky k rodině Proškových?","ve třetí osobě, vypráví o babičce",["v první osobě jako Viktorka","v první osobě jako pan Prošek","v první osobě jako Kristla"],"V hlavním vyprávění se o babičce mluví ve třetí osobě. Viktorka je postavou příběhu, ne jeho hlavní vypravěčkou."],

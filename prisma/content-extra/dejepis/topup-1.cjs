@@ -66,9 +66,9 @@ module.exports = {
       [3,"Který syn Karla IV. vládl v českých zemích v době působení Jana Husa?","Václav IV.",["Zikmund","Jan Lucemburský","Ludvík"],"Václav IV. nastoupil po Karlu IV. a vládl až do roku 1419. V této době působil v Praze Jan Hus."]
     ],
     "dej-jan-hus-husite": [
-      [1,"Jan Hus byl upálen v roce:","1415",["1419","1420","1434"],"Hus upálen 6. 7. 1415."],
-      [1,"Kde byl Jan Hus upálen?","v Kostnici",["v Římě","v Basileji","v Praze"],"Kostnický koncil."],
-      [2,"Jak se jmenoval hlavní vojevůdce husitů, který oslepl?","Jan Žižka",["Prokop Holý","Jan Čapek","Zdeněk Lev"],"Žižka byl slepý vojevůdce."],
+      [1,"Ve kterém roce byl Jan Hus odsouzen na koncilu v Kostnici?","1415",["1419","1420","1434"],"Koncil Husa odsoudil roku 1415. Jeho smrt si v Česku připomínáme 6. července."],
+      [1,"Kde byl Jan Hus upálen?","v Kostnici",["v Římě","v Basileji","v Praze"],"Jan Hus odjel na koncil v Kostnici. Zde byl roku 1415 odsouzen a upálen."],
+      [2,"Který husitský představitel je známý přídomkem z Trocnova?","Jan Žižka",["Prokop Holý","Jan Čapek","Zdeněk Lev"],"Jan Žižka je označován podle místa, odkud pocházel, tedy jako Jan Žižka z Trocnova."],
       [2,"Jaký požadavek na přijímání ve mši obsahovaly čtyři pražské artikuly?","přijímání pod obojí způsobou pro laiky",["přijímání pouze vína pro laiky","zákaz přijímání laikům","přijímání pouze chleba pro všechny"],"Jedním z požadavků bylo, aby nejen kněží, ale i ostatní věřící mohli přijímat chléb i víno."],
       [3,"Jak se nazývali příslušníci husitského proudu, jehož střediskem byl Tábor?","táborité",["sirotci","orebité","pražané"],"Táborité získali jméno podle Tábora v jižních Čechách."],
       [3,"Jak se jmenovala bitva z roku 1434, která skončila porážkou Taborů?","bitva u Lipan",["bitva na Bílé hoře","bitva u Kolína","bitva u Slavkova"],"Bitva u Lipan 1434."]

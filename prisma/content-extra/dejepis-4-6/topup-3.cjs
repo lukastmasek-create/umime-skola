@@ -8,9 +8,9 @@ module.exports = {
       [2,"Jak husité nazývali přijímání chleba i vína při mši?","přijímání pod obojí způsobou",["přijímání pouze chleba","přijímání pouze vína","přijímání bez chleba i vína"],"Pod obojí znamená chléb i víno. V Praze k tomu za Husova života vybízel například Jakoubek ze Stříbra."],
       [3,"Jak označujeme souhrnně různé skupiny, které v českých zemích pokračovaly v reformním hnutí Jana Husa?","husité",["benediktini","jezuité","františkáni"],"Souhrnným názvem jsou husité. Některé jejich skupiny bývají nazývány také kališníci podle přijímání z kalicha."],
       [3,"Kdo z tehdejších uchazečů o papežský úřad svolal po dohodě se Zikmundem koncil do Kostnice?","Jan XXIII.",["Pius II.","Lev X.","Jan Pavel II."],"Šlo o Jana XXIII. z doby církevního rozkolu, dnes označovaného za vzdoropapeže. Nešlo o stejnojmenného papeže z 20. století."],
-      [4,"Co znamenalo 'pod obojí'?","přijímání těla i krve",["modlitba na kolenou","půst","poutě"],"Kalich."],
+      [4,"Co pro věřící znamenalo přijímat „pod obojí“?","přijímat chléb i víno",["při modlitbě klečet","držet každý týden půst","podnikat poutě k poutním kostelům"],"Při přijímání pod obojí dostávali i věřící, kteří nebyli kněžími, nejen chléb, ale také víno."],
       [4,"Který z těchto kazatelů volal v Praze po nápravě církve už před Janem Husem?","Matěj z Janova",["Jan Želivský","Jan Rokycana","Jan Amos Komenský"],"Matěj z Janova patřil k předchůdcům Jana Husa. V Praze kázal už ve 14. století."],
-      [5,"Jak se nazývaly husitské války?","husitské války",["válka růží","napoleonské války","třicetiletá válka"],"Husitské války 1419–1434."]
+      [5,"Jak říkáme konfliktům, v nichž stoupenci kalicha prosazovali své náboženské požadavky?","husitské války",["válka růží","napoleonské války","třicetiletá válka"],"Stoupenci kalicha se hlásili k odkazu Jana Husa. Od jejich jména se odvozuje název husitské války."]
     ],
     "dej-4-jiri-jagellonci": [
       [1,"Jak bývá Jiří z Poděbrad označován v souvislosti se svou vírou?","husitský král",["katolický císař","pravoslavný kníže","papež"],"Jiří byl českým králem v letech 1458–1471. Jeho přízvisko připomíná, že se hlásil ke kališníkům."],

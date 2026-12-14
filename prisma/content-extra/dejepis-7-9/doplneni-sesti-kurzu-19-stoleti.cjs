@@ -66,17 +66,7 @@ module.exports = {
       [3,"Kdo byl Helmuth von Moltke starší v době sjednocování Německa?","pruský náčelník generálního štábu",["italský král","francouzský císař","rakouský ministr"],"Moltke starší stál v čele pruského generálního štábu. V politice sjednocování měl zásadní význam Otto von Bismarck."],
       [4,"Jaké uspořádání prosazoval Otto von Bismarck při sjednocování německých států v 19. století?","sjednocení Německa pod Pruskem",["sjednocení s Rakouskem","kolonizace Itálie","spojenectví s Francií"],"Bismarck prosazoval sjednocení pod vedením Pruska bez začlenění Rakouska. Tato varianta se označuje jako maloněmecká."],
       [4,"Ve kterém roce bylo vyhlášeno sjednocené Italské království s Viktorem Emanuelem II. v čele?","1861",["1848","1870","1871"],"Italské království bylo vyhlášeno v březnu 1861. Některá území včetně Říma se připojila až později."],
-      [
-        4,
-        "Co byl Bismarckův kulturkampf?",
-        "boj proti vlivu katolické církve",
-        [
-          "boj proti Francii",
-          "reforma armády",
-          "školská reforma"
-        ],
-        "Kulturkampf."
-      ],
+      [4,"Co bylo hlavním cílem Bismarckovy politiky označované jako kulturkampf?","omezit vliv katolické církve",["založit francouzsko-německou unii","rozšířit kolonie ve východní Asii","obnovit absolutní moc papeže"],"Kulturkampf byl střet mezi německým státem a katolickou církví. Bismarck chtěl omezit její vliv zejména na veřejný život a školství."],
       [
         5,
         "Co byla emžská depeše?",
@@ -115,64 +105,14 @@ module.exports = {
       [5,"Kdy získala Indie nezávislost na britské koloniální vládě?","v roce 1947",["v roce 1918","v roce 1939","v roce 1960"],"V srpnu 1947 skončila britská vláda nad Indií. Současně došlo k rozdělení území na Indii a Pákistán."]
     ],
     "dej-8-obcanska-valka-usa": [
-      [
-        1,
-        "Kdo byl Ulysses S. Grant?",
-        "generál Unie",
-        [
-          "prezident Konfederace",
-          "jižní generál",
-          "britský důstojník"
-        ],
-        "Grant."
-      ],
+      [1,"Kdo byl Ulysses S. Grant před svým zvolením prezidentem USA?","generál Unie",["prezident Konfederace","jižní generál","britský důstojník"],"Grant byl generál na straně Unie. Po občanské válce se stal americkým prezidentem."],
       [1,"Co je plantáž?","rozsáhlé hospodářství pěstující plodiny na prodej",["druh ústavy","budova soudu","obchodní přístav"],"Na plantážích se pěstuje například bavlna. Na americkém Jihu na nich často pracovali zotročení lidé, ale to není součást definice plantáže."],
-      [
-        1,
-        "Kdo byl Jefferson Davis?",
-        "prezident Konfederace",
-        [
-          "prezident USA",
-          "generál Unie",
-          "guvernér New Yorku"
-        ],
-        "Davis."
-      ],
-      [
-        2,
-        "Co je to emancipace otroků?",
-        "jejich osvobození",
-        [
-          "jejich prodej",
-          "jejich návrat do Afriky",
-          "jejich zaměstnání v továrnách"
-        ],
-        "Emancipace."
-      ],
-      [
-        2,
-        "Co byla hlavní plodina Jihu?",
-        "bavlna",
-        [
-          "pšenice",
-          "kukuřice",
-          "cukrová řepa"
-        ],
-        "Bavlna."
-      ],
+      [1,"Kdo byl Jefferson Davis?","prezident Konfederace",["prezident USA","generál Unie","guvernér New Yorku"],"Jefferson Davis byl prezidentem Konfederace. V čele Spojených států stál na začátku občanské války Abraham Lincoln."],
+      [2,"Co je to emancipace otroků?","jejich osvobození",["jejich prodej","jejich návrat do Afriky","jejich zaměstnání v továrnách"],"Emancipace zotročených lidí znamená jejich osvobození, tedy ukončení nesvobodného postavení."],
+      [2,"Která plodina byla před americkou občanskou válkou klíčovým vývozním zbožím jižních plantáží?","bavlna",["pšenice","kukuřice","cukrová řepa"],"Bavlna se z plantáží na americkém Jihu ve velkém vyvážela do evropských textilek."],
       [3,"Co vyžaduje 14. dodatek ústavy USA od jednotlivých států vůči osobám pod jejich pravomocí?","stejnou ochranu podle zákona",["stejný majetek pro všechny","omezení práv jen na vlastníky půdy","zrušení všech soudů"],"Čtrnáctý dodatek mimo jiné zakazuje státům odpírat lidem pod jejich pravomocí stejnou ochranu zákona."],
       [4,"Co podle 15. dodatku ústavy USA nesmělo být důvodem k odepření volebního práva občanovi?","rasa, barva pleti nebo dřívější nesvobodné postavení",["nesplnění věkové hranice","nesplnění podmínky pobytu","nezapsání do požadovaného seznamu voličů"],"Patnáctý dodatek zakázal odepírat či omezovat hlasovací právo kvůli rase, barvě pleti nebo dřívější nesvobodě. Nezaručil automaticky hlas všem dospělým."],
-      [
-        4,
-        "Co byla rekonstrukce Jihu?",
-        "poválečné uspořádání poměrů na Jihu",
-        [
-          "obnova plantáží",
-          "nová válka",
-          "přesun hlavního města"
-        ],
-        "Rekonstrukce."
-      ],
+      [4,"Co se v dějinách USA označuje jako rekonstrukce Jihu?","poválečné uspořádání poměrů na Jihu",["obnova plantáží","nová válka","přesun hlavního města"],"Po občanské válce se řešil návrat jižních států do Unie i právní postavení osvobozených lidí."],
       [
         5,
         "Co byl Ku-klux-klan?",
@@ -195,17 +135,7 @@ module.exports = {
         ],
         "Douglass."
       ],
-      [
-        5,
-        "Co je abolicionismus?",
-        "hnutí za zrušení otroctví",
-        [
-          "hnutí za nezávislost",
-          "hnutí za volební právo žen",
-          "hnutí za mír"
-        ],
-        "Abolicionismus."
-      ]
+      [5,"Co je abolicionismus?","hnutí za zrušení otroctví",["hnutí za nezávislost","hnutí za volební právo žen","hnutí za mír"],"Abolicionisté prosazovali zrušení otroctví. Patřili mezi ně také lidé, kteří sami zažili zotročení."]
     ],
     "dej-8-vynalezy-19-stoleti": [
       [1,"Co označoval výraz elektrický telegraf v 19. století?","přístroj k přenosu kódovaných zpráv pomocí elektrických signálů",["přístroj k přímému hovoru na dálku","přístroj k záznamu hudby","přístroj k promítání snímků"],"Telegraf byl přístroj. Zpráva odeslaná telegrafem se nazývala telegram."],

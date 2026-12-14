@@ -22,39 +22,9 @@ module.exports = {
       [5,"Co je augsburské vyznání z roku 1530?","základní vyznání luterské víry",["katolická mše","kalvínský katechismus","anglikánský zákon"],"Tento dokument shrnuje zásady luterské víry. Byl předložen na říšském sněmu v Augsburgu."]
     ],
     "dej-7-tricetileta-valka-dopady": [
-      [
-        1,
-        "Kde se odehrála defenestrace v roce 1618?",
-        "na Pražském hradě",
-        [
-          "na Staroměstském náměstí",
-          "na Karlštejně",
-          "v Rudolfínu"
-        ],
-        "Pražský hrad."
-      ],
-      [
-        1,
-        "Kdo byl císařem na začátku třicetileté války?",
-        "Matyáš",
-        [
-          "Rudolf II.",
-          "Ferdinand II.",
-          "Leopold I."
-        ],
-        "Matyáš."
-      ],
-      [
-        2,
-        "Co bylo stavovské povstání?",
-        "vzpoura českých stavů proti císaři",
-        [
-          "povstání sedláků proti šlechtě",
-          "válka s Polskem",
-          "církevní spor"
-        ],
-        "Stavovské povstání."
-      ],
+      [1,"Kde se odehrála defenestrace v roce 1618?","na Pražském hradě",["na Staroměstském náměstí","na Karlštejně","v Rudolfínu"],"Pražská defenestrace z roku 1618 se odehrála na Pražském hradě. Souvisela se začátkem povstání českých stavů."],
+      [1,"Kdo byl císařem Svaté říše římské v době začátku českého stavovského povstání roku 1618?","Matyáš",["Rudolf II.","Ferdinand II.","Leopold I."],"Císařem byl tehdy Matyáš. Ferdinand II. se stal císařem až v dalším roce."],
+      [2,"Co označuje pojem české stavovské povstání v letech 1618 až 1620?","odpor části českých stavů proti vládě Habsburků",["povstání sedláků proti šlechtě","válka s Polskem","církevní spor"],"Část stavů se postavila proti habsburské vládě. Povstání se netýkalo pouze víry, ale i politických práv stavů."],
       [2,"Který popis nejlépe vystihuje rozsah třicetileté války?","postupně zasáhla mnoho evropských zemí",["týkala se jen Čech a Moravy","probíhala jen mezi Anglií a Skotskem","týkala se jen států na Pyrenejském poloostrově"],"Třicetiletá válka přerostla hranice českých zemí. Účastnily se jí například i Francie a Švédsko."],
       [
         3,
@@ -78,29 +48,9 @@ module.exports = {
         ],
         "Lützen 1632."
       ],
-      [
-        3,
-        "Co je to žoldnéř?",
-        "voják sloužící za plat",
-        [
-          "rytíř bez koně",
-          "úředník",
-          "měšťan"
-        ],
-        "Žoldnéř."
-      ],
+      [3,"Co označuje slovo žoldnéř?","vojáka najatého za odměnu",["rytíře bez koně","obecního úředníka","obchodníka s obilím"],"Žoldnéř byl najatý voják. Jeho peněžní odměna se nazývala žold."],
       [5,"Která dvojice správně vystihuje změnu počtu obyvatel českých zemí za třicetileté války a jeden z faktorů této změny?","úbytek obyvatel a vystěhovalectví",["růst počtu obyvatel a vystěhovalectví","úbytek obyvatel a růst porodnosti jako jeho příčina","stálý počet obyvatel a úplné zastavení stěhování"],"Počet obyvatel českých zemí klesl. K poklesu přispívaly vedle jiných příčin také odchody obyvatel do ciziny."],
-      [
-        5,
-        "Co je exulantská literatura?",
-        "tvorba autorů v emigraci",
-        [
-          "literatura o válce",
-          "církevní texty",
-          "dvorská poezie"
-        ],
-        "Exulantská literatura."
-      ],
+      [5,"Co se v souvislosti s pobělohorskou dobou označuje jako exulantská literatura?","tvorba autorů nucených odejít z vlasti",["literatura o válce","církevní texty","dvorská poezie"],"Rozhodující je působení autorů v nuceném odloučení od vlasti, nikoli pouze náboženské téma jejich textů."],
       [5,"Která dvojice správně spojuje exulanta Pavla Stránského ze Zápské Stránky s jeho činností a dílem?","spisovatel a historik – O státě českém",["básník – Máj","hudební skladatel – Má vlast","dramatik – R.U.R."],"Pavel Stránský ze Zápské Stránky působil v exilu a sepsal latinské dílo známé česky jako O státě českém."]
     ],
     "dej-7-absolutismus": [

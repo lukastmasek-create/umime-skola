@@ -78,17 +78,7 @@ module.exports = {
     [2,"Koho ve středověku označovala církev za kacíře?","člověka, jehož přesvědčení pokládala za odporující své nauce",["každého, kdo se učil číst","každého obyvatele venkova","každého člena kláštera"],"Kacíř bylo označení pro člověka, o němž církev soudila, že se odchyluje od jejího učení. Nešlo o povolání."],
     [3,"Jak zní latinský název Husova spisu O církvi?","De ecclesia",["Chronica Boemorum","Historia Bohemica","Vita Caroli"],"Husův spis O církvi má latinský název De ecclesia."],
     [4,"Jakou úlohu měl Jan Želivský v husitské Praze?","byl kazatelem a představitelem radikálních husitů",["byl císařem","byl římským papežem","byl dvorním malířem"],"Jan Želivský působil v Praze jako kazatel a měl velký vliv hlavně mezi pražskými husity."],
-    [
-      4,
-      "Jak se jmenovalo mírnější husitské hnutí?",
-      "kališníci (utrakvisté)",
-      [
-        "jezuité",
-        "dominikáni",
-        "bratři Jednoty"
-      ],
-      "Kališníci usilovali o přijímání pod obojí."
-    ],
+    [4,"Jak se říkalo stoupencům přijímání pod obojí podle jejich symbolu?","kališníci",["jezuité","dominikáni","bratři Jednoty"],"Název kališníci připomíná kalich s vínem. Samotné označení neznamená, že všichni jeho nositelé byli umírnění."],
     [
       5,
       "Co se stalo 30. července 1419 v Praze?",
@@ -100,17 +90,7 @@ module.exports = {
       ],
       "Defenestrace zahájila husitské války."
     ],
-    [
-      5,
-      "Který papež vyhlásil křížovou výpravu proti husitům?",
-      "Martin V.",
-      [
-        "Lev X.",
-        "Pius II.",
-        "Sixtus IV."
-      ],
-      "Martin V. vyhlásil křížové výpravy."
-    ],
+    [5,"Který papež vyhlásil první křížovou výpravu proti husitům?","Martin V.",["Lev X.","Pius II.","Sixtus IV."],"Papež Martin V. patřil k odpůrcům husitského hnutí a vyhlásil proti němu první křížovou výpravu."],
     [5,"Který proud husitství dostal jméno podle jihočeského města nad Lužnicí založeného v roce 1420?","táborité",["pražané","sirotci","orebité"],"Městem nad Lužnicí je Tábor. Podle něj se nazývali táborité."],
     [2,"Ve které části Česka leží Husinec u Prachatic, tradiční rodiště Jana Husa?","v jižních Čechách",["na severní Moravě","ve Slezsku","na Vysočině"],"Husinec u Prachatic leží na jihu Čech. Jméno Husinec nese i obec u Prahy."]
   ],
@@ -126,17 +106,7 @@ module.exports = {
       ],
       "Vladislav II. zemřel roku 1516."
     ],
-    [
-      2,
-      "Kdo byl utrakvista?",
-      "husita přijímající pod obojí způsobou",
-      [
-        "katolík bez kalicha",
-        "luterán v Německu",
-        "pravoslavný kněz"
-      ],
-      "Utrakvisté přijímali pod obojí způsobou, tedy chléb i víno."
-    ],
+    [2,"Koho v českých zemích za Jiřího z Poděbrad nazývali utrakvistou?","stoupence přijímání pod obojí",["odpůrce kalicha pro laiky","mnicha z řádu jezuitů","starověkého římského kněze"],"Utrakvisté přijímali pod obojí způsobou, tedy chléb i víno."],
     [1,"Kde měla sídlo větev rodu pánů z Kunštátu, podle níž získal král Jiří své přízvisko?","v Poděbradech",["na Karlštejně","na Konopišti","v Lipnici"],"Poděbradská větev pánů z Kunštátu sídlila na hradě v Poděbradech. Ten byl později přestavěn na zámek."],
     [2,"Jak se jmenovala druhá manželka Jiřího z Poděbrad?","Johana z Rožmitálu",["Anna Jagellonská","Marie Burgundská","Eleonora Portugalská"],"Po smrti první manželky Kunhuty ze Šternberka se Jiří oženil s Johanou z Rožmitálu. Stala se českou královnou."],
     [3,"Jaké náboženské vyznání měl Jiří z Poděbrad?","utrakvismus",["katolicismus","luteránství","pravoslaví"],"Jiří byl utrakvista neboli kališník. Hlásil se k přijímání pod obojí."],
@@ -452,17 +422,7 @@ module.exports = {
       ],
       "Bitva u Wagramu se odehrála roku 1809."
     ],
-    [
-      5,
-      "Kdo byl bratr Napoleona a král Španělska?",
-      "Josef Bonaparte",
-      [
-        "Ludvík XVIII.",
-        "Karel X.",
-        "Jan Bernadotte"
-      ],
-      "Josef Bonaparte byl králem Španělska."
-    ],
+    [5,"Který Napoleonův bratr se stal španělským králem?","Josef Bonaparte",["Ludvík Bonaparte","Jérôme Bonaparte","Lucien Bonaparte"],"Josef Bonaparte byl Napoleonův starší bratr. Po působení v Neapoli se stal králem Španělska."],
     [
       2,
       "Kde Napoleon prohrál svou poslední bitvu?",
@@ -474,17 +434,7 @@ module.exports = {
       ],
       "Porážka u Waterloo ukončila jeho vládu."
     ],
-    [
-      1,
-      "Jaký byl Napoleonův původ?",
-      "korsický",
-      [
-        "bretaňský",
-        "normanský",
-        "provensálský"
-      ],
-      "Napoleon pocházel z Korsiky."
-    ]
+    [1,"Jaký původ připomíná Napoleonovo rodné město Ajaccio?","korsický",["bretaňský","normanský","provensálský"],"Ajaccio leží na Korsice, proto mluvíme o Napoleonově korsickém původu."]
   ],
   "dej-6-narodni-obrozeni": [
     [2,"Který český filolog roku 1817 oznámil nález Rukopisu královédvorského?","Václav Hanka",["Josef Dobrovský","Josef Jungmann","Karel Havlíček Borovský"],"Václav Hanka oznámil nález ve Dvoře Králové nad Labem. Rukopis se dnes považuje za novodobý padělek, nikoli za středověké dílo."],
@@ -511,28 +461,8 @@ module.exports = {
     [1,"Které pevné fosilní palivo běžně dodávalo teplo pro výrobu páry v továrnách 19. století?","uhlí",["dřevo","zemní plyn","ropa"],"Spalování uhlí dodávalo teplo potřebné k výrobě páry. Ta poháněla parní stroj."]
   ],
   "dej-6-prvni-svetova-valka": [
-    [
-      3,
-      "Kde se po první světové válce konala mírová konference?",
-      "v Paříži",
-      [
-        "ve Vídni",
-        "v Berlíně",
-        "v Moskvě"
-      ],
-      "Mírová konference proběhla v Paříži."
-    ],
-    [
-      4,
-      "Který americký prezident vyhlásil Čtrnáct bodů?",
-      "Woodrow Wilson",
-      [
-        "Franklin Roosevelt",
-        "Abraham Lincoln",
-        "Theodore Roosevelt"
-      ],
-      "Wilson formuloval podmínky míru."
-    ],
+    [3,"Ve kterém městě se roku 1919 sešli zástupci vítězných mocností na poválečné mírové konferenci?","v Paříži",["ve Vídni","v Berlíně","v Moskvě"],"Poválečná mírová konference probíhala v Paříži. Její výsledek představovalo několik smluv podepsaných v různých městech poblíž Paříže."],
+    [4,"Který americký prezident vyhlásil Čtrnáct bodů?","Woodrow Wilson",["Franklin Roosevelt","Abraham Lincoln","Theodore Roosevelt"],"Čtrnáct bodů představil americký prezident Wilson. Jedním z jeho cílů bylo vytvoření mezinárodní organizace, která by pomáhala chránit mír."],
     [5,"Jaký název dostal v roce 1918 jihoslovanský stát vzniklý spojením Srbska se Státem Slovinců, Chorvatů a Srbů?","Království Srbů, Chorvatů a Slovinců",["Království Jugoslávie","Československá republika","Rakousko-Uhersko"],"Stát vznikl pod názvem Království Srbů, Chorvatů a Slovinců. Název Království Jugoslávie dostal až roku 1929."],
     [
       2,

@@ -44,7 +44,7 @@ module.exports = {
       [1,"Kam podle druhu vyprávění patří příběhy o pánu Krkonoš, které se vážou k místním horám?","mezi české horské pověsti",["mezi jízdní řády","mezi zákony","mezi zprávy o počasí"],"Příběhy o Krakonošovi se vážou ke konkrétním horám. Nejde o výlučný název jediné knihy."],
       [1,"Kterou dvojici spojuje pověst s počátky vlády Přemyslovců v Čechách?","Libuši a Přemysla",["Kazi a Čecha","Šárku a Kroka","Vlastu a Horymíra"],"Podle pověsti se Libuše provdala za Přemysla. Od této dvojice má rod svůj počátek."],
       [2,"Které město má být podle pověsti spojeno s Libušinou věštbou o veliké slávě?","Praha",["Brno","Kladno","Olomouc"],"Podle příběhu měla Libuše předpovědět slávu obce jménem Praha."],
-      [2,"Kdo je hlavní postavou pověsti o Blaníku?","rytíři",["mnichové","kupci","zbojníci"],"Blaník ukrývá spící rytíře."],
+      [2,"Kdo podle pověsti spí uvnitř hory Blaník?","rytíři",["mnichové","kupci","zbojníci"],"Blaničtí rytíři v pověsti čekají uvnitř hory. V největší nouzi mají přijít zemi na pomoc."],
       [3,"Jak se jmenuje pověst o skupině dívek vedených Vlastou?","Dívčí válka",["Bílá paní","O praotci Čechovi","O Horymírovi"],"Příběh o Vlastě a dalších dívkách se nazývá Dívčí válka. Šárka je jednou z jeho postav."],
       [3,"Pověst o Rübezahlovi je příběh z:","Krkonoš",["Šumavy","Beskyd","Jizerských hor"],"Krakonoš je pán Krkonoš."]
     ],

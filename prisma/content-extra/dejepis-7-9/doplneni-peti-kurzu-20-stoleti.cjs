@@ -59,29 +59,9 @@ module.exports = {
         ],
         "1. 9. 1939."
       ],
-      [
-        1,
-        "Kdo byl Franklin D. Roosevelt?",
-        "americký prezident",
-        [
-          "britský premiér",
-          "sovětský vůdce",
-          "francouzský generál"
-        ],
-        "Roosevelt."
-      ],
+      [1,"Která funkce patřila Franklinu D. Rooseveltovi během druhé světové války?","americký prezident",["britský premiér","sovětský vůdce","francouzský generál"],"Franklin Delano Roosevelt vedl Spojené státy jako prezident až do roku 1945. Poté jej vystřídal Harry Truman."],
       [1,"Které tři státy patřily za druhé světové války ke spojenecké koalici proti nacistickému Německu?","Velká Británie, USA a Sovětský svaz",["Velká Británie, USA a nacistické Německo","USA, Japonsko a nacistické Německo","Sovětský svaz, Japonsko a nacistické Německo"],"Mezi Spojence patřily mimo jiné Velká Británie, USA a Sovětský svaz. Nebyla to ovšem jediná trojice zemí ve spojenecké koalici."],
-      [
-        2,
-        "Kdo byl Josif Stalin?",
-        "sovětský diktátor",
-        [
-          "německý vůdce",
-          "italský diktátor",
-          "britský premiér"
-        ],
-        "Stalin."
-      ],
+      [2,"Kdo byl Josif Stalin?","sovětský diktátor",["německý vůdce","italský diktátor","britský premiér"],"Josif Stalin byl sovětský diktátor. V průběhu druhé světové války zastupoval Sovětský svaz také na spojeneckých konferencích."],
       [2,"Které spojení popisuje podstatné rysy nacismu?","diktatura, rasismus a antisemitismus",["rovné občanství a svobodná soutěž stran","náboženská tolerance a svobodné volby","ochrana menšin a dělba moci v demokracii"],"Nacismus odmítal demokracii a prosazoval rasistické a antisemitské představy. V Německu nacisté nastolili diktaturu."],
       [3,"Co v souvislosti s nacistickým pronásledováním Židů označuje slovo ghetto?","část města, v níž byli Židé nuceni žít v izolaci",["dobrovolně založený kulturní spolek","vládu působící v exilu","místo mezinárodní mírové konference"],"Za nacismu byli Židé v ghettech nuceně oddělováni od ostatního obyvatelstva. Ghetto nebylo běžnou obytnou čtvrtí."],
       [
@@ -95,17 +75,7 @@ module.exports = {
         ],
         "27. 1. 1945."
       ],
-      [
-        4,
-        "Kdo byl Charles de Gaulle?",
-        "vůdce Svobodné Francie",
-        [
-          "britský premiér",
-          "americký prezident",
-          "sovětský maršál"
-        ],
-        "De Gaulle."
-      ],
+      [4,"Která role patřila Charlesi de Gaullovi během druhé světové války?","vůdce Svobodné Francie",["britský premiér","americký prezident","sovětský maršál"],"Charles de Gaulle působil v čele hnutí Svobodná Francie. Později se stal francouzským prezidentem."],
       [
         4,
         "Co byla bitva u Kursku?",
