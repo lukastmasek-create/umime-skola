@@ -301,8 +301,14 @@ export function FinishCard({
   const level: 0 | 1 | 2 | 3 = pct === 100 ? 3 : pct >= 75 ? 2 : pct >= 40 ? 1 : 0;
   // Nálada avatara hráče: prohra = smutek, výhra (nebo všechno správně) = radost; remíza a průměr bez reakce.
   const mood: "sad" | "happy" | undefined = outcome ? (outcome === "lost" ? "sad" : "happy") : total > 0 ? (level === 0 ? "sad" : level === 3 ? "happy" : undefined) : undefined;
-  const myAvatar = account?.loggedIn ? account.avatar : null;
-  const showAvatar = !!myAvatar && !!getAvatarModel(myAvatar) && !!mood;
+  // The account summary may arrive after the scorecard. Never insert a new
+  // row above focused controls while the player is choosing their next step.
+  const equippedAvatar = account?.loggedIn ? account.avatar : null;
+  const [entryAvatar] = useState(equippedAvatar);
+  const myAvatar = classicResult ? entryAvatar : equippedAvatar;
+  const portrait = myAvatar && getAvatarModel(myAvatar) && mood ? (
+    <ProfileAvatar id={myAvatar} label={t.doneTitle} mood={mood} className={classicResult ? "h-full w-full" : "h-[170px] w-[130px]"} svgSize={72} />
+  ) : null;
   const byId = new Map((questions ?? []).filter((q) => q.id).map((q) => [q.id as string, q]));
   const misses: { q: ReviewQuestion; yours?: string }[] = [];
   const seen = new Set<string>();
@@ -351,7 +357,7 @@ export function FinishCard({
             </div>
           )}
         </div>
-        {showAvatar && <ProfileAvatar id={myAvatar ?? undefined} label={t.doneTitle} mood={mood} className="h-[170px] w-[130px]" svgSize={72} />}
+        {classicResult && portrait ? <div className="classic-result-avatar">{portrait}</div> : portrait}
       </header>
       <dl className="game-result-stats">
         <GameResultStat label={t.time}>{formatTime(seconds)}</GameResultStat>

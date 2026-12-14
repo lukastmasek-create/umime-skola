@@ -331,6 +331,20 @@
   scroll-margin-block: .75rem;
 }
 
+/* The model and its compact portrait fallback share a single footprint. */
+.classic-guide-stage .classic-result-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: clamp(80px, 12vw, 104px);
+  aspect-ratio: 13 / 17;
+}
+
+@media (forced-colors: active) {
+  .classic-guide-stage .game-result .classic-practice-launch .classic-book-spark { animation: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   /* The title and HUD stay put. Keep the final board legible until the
      result replaces it; neither phase starts or ends on a blank frame. */
