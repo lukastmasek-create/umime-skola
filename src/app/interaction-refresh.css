@@ -302,4 +302,14 @@ a.gcard-live:is(:hover, :focus-visible), .gcard-live.gcard-hover:hover { border-
     border-radius: 6px;
     corner-shape: notch;
   }
+
+  /* Match the specificity of the legacy !important button radius. A 24px
+     notch can remove the entire face of a short control. Keep component
+     overrides stronger and let explicit pills retain their round edges. */
+  .btn-bouncy:where(:not(.course-action, .rounded-full)) {
+    border-radius: min(6px, var(--radius-btn)) !important;
+  }
+  .btn-bouncy:where(.rounded-full) {
+    corner-shape: round;
+  }
 }
