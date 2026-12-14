@@ -22,11 +22,13 @@ import {
   type CityState,
   type Placed,
 } from "@/lib/idle/city";
+import { planSchoolBus } from "@/lib/idle/city-bus";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
 import { SpriteStore, TH, TW, drawCity, screenToGrid, type Camera, type Ghost } from "@/components/idle/city-render";
 import { createTraffic, updateTraffic } from "@/components/idle/city-traffic";
 import { EventPill, type EventInfo } from "@/components/idle/EventPill";
+import { CitySchoolBus } from "@/components/idle/CitySchoolBus";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
@@ -34,6 +36,7 @@ import { createPlacementVoxels } from "./placement-voxels";
 
 type Payload = {
   state: CityState;
+  revision?: number;
   points: number;
   owned: string[];
   level: number;
@@ -112,6 +115,7 @@ export function CityGame({ locale }: { locale: Locale }) {
   const [level, setLevel] = useState(1);
   const [bonus, setBonus] = useState(0);
   const [event, setEvent] = useState<EventInfo | null>(null);
+  const [showSchoolBusRoute, setShowSchoolBusRoute] = useState(true);
   const [offset, setOffset] = useState(0);
   const [nowMs, setNowMs] = useState(0);
   const [tool, setTool] = useState<Tool>("pan");
@@ -135,8 +139,21 @@ export function CityGame({ locale }: { locale: Locale }) {
   const pendingRef = useRef(0);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
 
-  const stats = useMemo(() => (city ? computeCity(city, bonus) : null), [city, bonus]);
-  const occ = useMemo(() => (city ? occupancy(city.items) : new Map<number, number>()), [city]);
+  const confirmedRef = useRef<Payload | null>(null);
+  const readGenerationRef = useRef(0);
+  const refreshAfterWritesRef = useRef(false);
+
+  const placed = city?.items;
+  const schoolBusPlan = useMemo(() => (placed ? planSchoolBus(placed) : null), [placed]);
+  const schoolBus = level >= 2 && showSchoolBusRoute ? schoolBusPlan : null;
+  const eventBonus = event?.total ?? 0;
+  const serverNow = nowMs + offset;
+  const liveCoins = useMemo(
+    () => (city ? settleCity(city, serverNow, bonus, eventBonus).coins : 0),
+    [city, serverNow, bonus, eventBonus],
+  );
+  const stats = useMemo(() => (city ? computeCity(city, bonus, eventBonus) : null), [city, bonus, eventBonus]);
+  const occ = useMemo(() => (placed ? occupancy(placed) : new Map<number, number>()), [placed]);
   const notWorking = useMemo(() => {
     const set = new Set<number>();
     stats?.working.forEach((ok, i) => {
@@ -146,10 +163,18 @@ export function CityGame({ locale }: { locale: Locale }) {
   }, [stats]);
 
   // Poslední hodnoty pro kreslicí smyčku a pointer události (bez nového vykreslování).
-  const latest = useRef({ city, level, points, owned, tool, rot, selected, moving, notWorking, occ, offset });
+  const latest = useRef({ city, level, points, owned, tool, rot, selected, moving, notWorking, occ, offset, liveCoins, schoolBus });
   useEffect(() => {
-    latest.current = { city, level, points, owned, tool, rot, selected, moving, notWorking, occ, offset };
+    latest.current = { city, level, points, owned, tool, rot, selected, moving, notWorking, occ, offset, liveCoins, schoolBus };
   });
+
+  // Potvrzení z průběhu fronty si zapamatujeme i tehdy, když ještě nemá přepsat náhled.
+  const remember = useCallback((data: Payload) => {
+    const revision = confirmedRef.current?.revision;
+    if (revision !== undefined && (data.revision === undefined || data.revision < revision)) return false;
+    confirmedRef.current = data;
+    return true;
+  }, []);
 
   const apply = useCallback((data: Payload) => {
     setCity(data.state);
@@ -164,27 +189,36 @@ export function CityGame({ locale }: { locale: Locale }) {
   }, []);
 
   const sync = useCallback(async () => {
-    if (pendingRef.current > 0) return;
+    if (pendingRef.current > 0) {
+      refreshAfterWritesRef.current = true;
+      return;
+    }
+    // GET nesmí zdržovat zápis. Novější čtení i první lokální úprava ruší jeho platnost.
+    const generation = ++readGenerationRef.current;
+    const stale = () => generation !== readGenerationRef.current || pendingRef.current > 0;
     try {
-      const res = await fetch("/api/stale-hry/mesto");
+      const res = await fetch("/api/stale-hry/mesto", { cache: "no-store" });
+      if (stale()) return;
       if (res.status === 401) {
+        confirmedRef.current = null;
+        setCity(null);
         setLoad("login");
         return;
       }
-      if (!res.ok) {
-        setLoad((current) => (current === "ready" ? current : "unavailable"));
-        return;
-      }
-      apply(await res.json());
+      if (!res.ok) throw new Error("sync");
+      const data: Payload = await res.json();
+      if (!data?.state || !Array.isArray(data.state.items)) throw new Error("payload");
+      if (!stale() && remember(data)) apply(data);
     } catch {
-      setLoad((current) => (current === "ready" ? current : "unavailable"));
+      if (!stale()) setLoad((current) => (current === "ready" ? current : "unavailable"));
     }
-  }, [apply]);
+  }, [apply, remember]);
 
   useEffect(() => {
     const first = window.setTimeout(sync, 0);
     const id = window.setInterval(sync, SYNC_EVERY_MS);
     return () => {
+      readGenerationRef.current++;
       window.clearTimeout(first);
       window.clearInterval(id);
     };
@@ -207,6 +241,7 @@ export function CityGame({ locale }: { locale: Locale }) {
 
   const enqueue = useCallback(
     (body: Record<string, unknown>) => {
+      readGenerationRef.current++;
       pendingRef.current++;
       queueRef.current = queueRef.current.then(async () => {
         try {
@@ -215,23 +250,37 @@ export function CityGame({ locale }: { locale: Locale }) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
           });
-          const json = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            toast(errorText(json.error) + (json.detail ? ` (${json.detail})` : ""));
-            pendingRef.current--;
-            await sync();
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !Array.isArray(json?.state?.items)) {
+            toast(errorText(json?.error));
+            refreshAfterWritesRef.current = true;
             return;
           }
-          // Přijmeme stav ze serveru až po poslední čekající akci, ať město neposkakuje.
-          if (pendingRef.current === 1) apply(json);
+          const previousPoints = confirmedRef.current?.points;
+          if (!remember(json)) {
+            toast(errorText("conflict"));
+            refreshAfterWritesRef.current = true;
+            return;
+          }
+          if (previousPoints !== json.points) notifyAccountChanged();
         } catch {
           toast(t.errors.generic);
+          refreshAfterWritesRef.current = true;
         } finally {
-          if (pendingRef.current > 0) pendingRef.current--;
+          // Jediný odpočet pro každou akci. Po chybě vrať i body a navazuj jen čtením:
+          // po výpadku sítě nevíme, zda už server započítal stavbu nebo demolici.
+          pendingRef.current--;
+          if (pendingRef.current === 0) {
+            if (confirmedRef.current) apply(confirmedRef.current);
+            if (refreshAfterWritesRef.current) {
+              refreshAfterWritesRef.current = false;
+              void sync();
+            }
+          }
         }
       });
     },
-    [apply, errorText, sync, t.errors.generic, toast],
+    [apply, errorText, remember, sync, t.errors.generic, toast],
   );
 
   // --- stavění a bourání (okamžitě u sebe, na server se pošle po frontě) ---
@@ -240,7 +289,7 @@ export function CityGame({ locale }: { locale: Locale }) {
     (requests: { id: string; x: number; y: number; rot: 0 | 1 }[]) => {
       const d = latest.current;
       if (!d.city || requests.length === 0) return;
-      const settled = settleCity(d.city, Date.now() + d.offset, bonus);
+      const settled = settleCity(d.city, Date.now() + d.offset, bonus, eventBonus);
       const res = buildMany(settled, requests, { level: d.level, points: d.points, owned: d.owned });
       if (!res.ok) {
         toast(errorText(res.error));
@@ -248,25 +297,24 @@ export function CityGame({ locale }: { locale: Locale }) {
       }
       setCity(res.state);
       setPoints((p) => p - res.pointsSpent);
-      if (res.pointsSpent > 0) notifyAccountChanged();
       if (res.failed > 0 && res.firstError) toast(errorText(res.firstError));
       enqueue({ action: "build", items: requests });
     },
-    [bonus, enqueue, errorText, toast],
+    [bonus, eventBonus, enqueue, errorText, toast],
   );
 
   const commitDemolish = useCallback(
     (tiles: { x: number; y: number }[]) => {
       const d = latest.current;
       if (!d.city || tiles.length === 0) return;
-      const settled = settleCity(d.city, Date.now() + d.offset, bonus);
+      const settled = settleCity(d.city, Date.now() + d.offset, bonus, eventBonus);
       const res = demolishAt(settled, tiles);
       if (!res.ok) return;
       setCity(res.state);
       setSelected(null);
       enqueue({ action: "demolish", tiles });
     },
-    [bonus, enqueue],
+    [bonus, eventBonus, enqueue],
   );
 
   // --- přesun (zdarma, bez mincí a bodů; stav na serveru se mění až po potvrzení) ---
@@ -292,7 +340,7 @@ export function CityGame({ locale }: { locale: Locale }) {
     const d = latest.current;
     const t = moveTarget(gx, gy);
     if (!d.city || !d.moving || !t) return;
-    const settled = settleCity(d.city, Date.now() + d.offset, bonus);
+    const settled = settleCity(d.city, Date.now() + d.offset, bonus, eventBonus);
     const res = moveItem(settled, d.moving, { x: t.x, y: t.y, rot: t.rot });
     if (!res.ok) {
       // Zůstaneme v režimu přesunu, ať hráč vybere jiné místo.
@@ -406,6 +454,8 @@ export function CityGame({ locale }: { locale: Locale }) {
           traffic: trafficRef.current,
           sprites: spritesRef.current,
           voxelMotion: placementVoxels(d.city.items, time, motion),
+          schoolBus: d.schoolBus,
+          reducedMotion: !motion,
         });
       }
       raf = requestAnimationFrame(frame);
@@ -461,10 +511,10 @@ export function CityGame({ locale }: { locale: Locale }) {
     if (w * h > 1) {
       const x = Math.floor(g.anchor.gx - w / 2 + 0.5);
       const y = Math.floor(g.anchor.gy - h / 2 + 0.5);
-      ghostsRef.current = [ghostFor(def.id, x, y, d.rot, d.city.coins)];
+      ghostsRef.current = [ghostFor(def.id, x, y, d.rot, d.liveCoins)];
       return;
     }
-    let coins = d.city.coins;
+    let coins = d.liveCoins;
     ghostsRef.current = [...g.tiles.values()].map((tile) => {
       const ghost = ghostFor(def.id, tile.x, tile.y, d.rot, coins);
       if (ghost.valid) coins -= def.cost;
@@ -574,7 +624,7 @@ export function CityGame({ locale }: { locale: Locale }) {
       const rotation = latest.current.rot;
       const [w, h] = footprint(def, rotation);
       ghostsRef.current = [
-        ghostFor(def.id, Math.floor(grid.gx - w / 2 + 0.5), Math.floor(grid.gy - h / 2 + 0.5), rotation, latest.current.city.coins),
+        ghostFor(def.id, Math.floor(grid.gx - w / 2 + 0.5), Math.floor(grid.gy - h / 2 + 0.5), rotation, latest.current.liveCoins),
       ];
     }
   };
@@ -686,7 +736,7 @@ export function CityGame({ locale }: { locale: Locale }) {
       </div>
     );
   }
-  if (load === "unavailable" || !city || !stats) {
+  if (load === "unavailable" || !city || !stats || !schoolBusPlan) {
     return (
       <div>
         {header}
@@ -695,11 +745,6 @@ export function CityGame({ locale }: { locale: Locale }) {
     );
   }
 
-  const serverNow = nowMs + offset;
-  const accrued = Math.floor(
-    stats.incomePerHour * Math.min(OFFLINE_CAP_HOURS, Math.max(0, (serverNow - city.lastSeen) / 3_600_000)),
-  );
-  const liveCoins = city.coins + accrued;
   const mood = stats.happiness < 30 ? "😟" : stats.happiness < 55 ? "😐" : stats.happiness < 80 ? "🙂" : "😄";
   const moodText = stats.happiness < 30 ? t.mood.sad : stats.happiness < 55 ? t.mood.ok : stats.happiness < 80 ? t.mood.good : t.mood.great;
   const bonusPercent = Math.round(bonus * 100);
@@ -832,6 +877,14 @@ export function CityGame({ locale }: { locale: Locale }) {
 
       <p className="mt-2 text-sm text-[var(--muted)]">{hint}</p>
 
+      <CitySchoolBus
+        locale={locale}
+        level={level}
+        plan={schoolBusPlan}
+        showRoute={showSchoolBusRoute}
+        onShowRouteChange={setShowSchoolBusRoute}
+      />
+
       <section className="card mt-4 p-4">
         <div className="mb-3 flex flex-wrap gap-1.5" role="tablist">
           {CITY_CATS.map((c) => (
@@ -854,7 +907,7 @@ export function CityGame({ locale }: { locale: Locale }) {
             const needsShop = !!def.shop && !owned.includes(def.id);
             const locked = def.level > level || needsShop;
             const active = tool === def.id;
-            const poor = !locked && (city.coins + accrued < def.cost || (def.pointsCost ?? 0) > points);
+            const poor = !locked && (liveCoins < def.cost || (def.pointsCost ?? 0) > points);
             return (
               <button
                 key={def.id}

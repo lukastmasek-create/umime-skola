@@ -8,6 +8,8 @@
 // car_<barva>_<x|y> a train_<lead|wagon>_<x|y> (vystředěné na bod na zemi).
 
 import { CITY_SIZE, footprint, getItem, type Placed } from "@/lib/idle/city";
+import type { SchoolBusPlan } from "@/lib/idle/city-bus";
+import { drawSchoolBus } from "./city-bus-render";
 import { createTraffic, vehicleParts, type Traffic } from "./city-traffic";
 import { drawBirds, drawLiveEffects } from "./city-effects";
 import { drawPlacementFragments, paintVoxelPlacement, type PlacementVoxel } from "./placement-voxels";
@@ -32,6 +34,8 @@ export type Scene = {
   traffic: Traffic;
   sprites: SpriteStore | null;
   voxelMotion?: PlacementVoxel[];
+  schoolBus?: SchoolBusPlan | null;
+  reducedMotion?: boolean;
 };
 
 type Pt = readonly [number, number];
@@ -1910,6 +1914,18 @@ export function drawCity(ctx: CanvasRenderingContext2D, width: number, height: n
       ctx.fillStyle = grad;
       ctx.fillRect(p[0] - radius + 7, p[1] - radius, radius * 2, radius * 2);
     }
+    ctx.restore();
+  }
+
+  // Navigační vrstva zůstane čitelná i v noci a za vysokými budovami.
+  if (scene.schoolBus) {
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.translate(width / 2, height / 2);
+    ctx.scale(camera.zoom, camera.zoom);
+    ctx.translate(-camera.x, -camera.y);
+    if (scene.ghosts.length || scene.hidden != null) ctx.globalAlpha = .45;
+    drawSchoolBus(ctx, scene.schoolBus, P, camera.zoom, scene.time, scene.reducedMotion);
     ctx.restore();
   }
 }

@@ -23,6 +23,7 @@ import {
 
 const GAME = "mesto";
 const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_SYNC_ATTEMPTS = 3;
 
 function errorCode(error: unknown): string {
   if (error instanceof Prisma.PrismaClientKnownRequestError) return error.code;
@@ -32,6 +33,19 @@ function errorCode(error: unknown): string {
 
 class Conflict extends Error {}
 class NotEnoughPoints extends Error {}
+
+// Revize není čas vyúčtování. I dva zápisy v téže milisekundě musejí být odlišitelné.
+function nextRevision(previous: Date | undefined, now: number): number {
+  return Math.max(now, (previous?.getTime() ?? 0) + 1);
+}
+
+function readSave(data: Prisma.JsonValue, now: number) {
+  // Starší server při postupném nasazení nesmí normalizací přepsat novější formát.
+  if (data && typeof data === "object" && !Array.isArray(data) && typeof data.v === "number" && data.v > 1) {
+    throw new Error("unsupported-city-version");
+  }
+  return normalizeCity(data, now);
+}
 
 async function learning(userId: string, now: number) {
   const [sum, xp, boost, crafted] = await Promise.all([
@@ -48,10 +62,11 @@ async function learning(userId: string, now: number) {
   return { bonus: learningBonusFromXp(sum._sum.amount ?? 0), event: { ...event, total: event.total + boost + crafted }, level: levelFromXp(xp) };
 }
 
-function payload(state: CityState, points: number, level: number, bonus: number, event: EventBonus, now: number, owned: string[]) {
+function payload(state: CityState, points: number, level: number, bonus: number, event: EventBonus, now: number, owned: string[], revision: number) {
   const stats = computeCity(state, bonus, event.total);
   return {
     state,
+    revision,
     points,
     owned,
     level,
@@ -82,21 +97,29 @@ export async function GET() {
   if (!userId) return NextResponse.json({ error: "login-required" }, { status: 401 });
 
   try {
-    const now = Date.now();
-    const [row, user, learn, unlocks] = await Promise.all([
-      prisma.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } }),
-      prisma.user.findUnique({ where: { id: userId }, select: { points: true } }),
-      learning(userId, now),
-      prisma.unlock.findMany({ where: { userId, key: { startsWith: "city:" } }, select: { key: true } }),
-    ]);
-    const settled = settleCity(row ? normalizeCity(row.data, now) : startState(now), now, learn.bonus, learn.event.total);
-    if (row) {
-      await prisma.idleState.update({
-        where: { id: row.id },
-        data: { data: settled as unknown as Prisma.InputJsonValue },
-      });
+    const bonuses = learning(userId, Date.now());
+    for (let attempt = 0; attempt < MAX_SYNC_ATTEMPTS; attempt++) {
+      const [row, user, learn, unlocks] = await Promise.all([
+        prisma.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } }),
+        prisma.user.findUnique({ where: { id: userId }, select: { points: true } }),
+        bonuses,
+        prisma.unlock.findMany({ where: { userId, key: { startsWith: "city:" } }, select: { key: true } }),
+      ]);
+      const now = Date.now();
+      const settled = settleCity(row ? readSave(row.data, now) : startState(now), now, learn.bonus, learn.event.total);
+      const revision = row ? nextRevision(row.updatedAt, now) : 0;
+      if (row) {
+        // Výdělek je hned vidět v přehledu. Při souběžné stavbě či odměně
+        // načteme aktuální město, nikdy neuložíme zastaralou kopii.
+        const saved = await prisma.idleState.updateMany({
+          where: { id: row.id, updatedAt: row.updatedAt },
+          data: { data: settled as unknown as Prisma.InputJsonValue, updatedAt: new Date(revision) },
+        });
+        if (saved.count === 0) continue;
+      }
+      return NextResponse.json(payload(settled, user?.points ?? 0, learn.level, learn.bonus, learn.event, now, unlocks.map((u) => u.key.slice(5)), revision));
     }
-    return NextResponse.json(payload(settled, user?.points ?? 0, learn.level, learn.bonus, learn.event, now, unlocks.map((u) => u.key.slice(5))));
+    return NextResponse.json({ error: "conflict" }, { status: 409 });
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
@@ -133,15 +156,15 @@ export async function POST(request: Request) {
   }
 
   try {
-    const now = Date.now();
-    const learn = await learning(userId, now);
+    const learn = await learning(userId, Date.now());
 
     const result = await prisma.$transaction(async (tx) => {
       const row = await tx.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } });
       const user = await tx.user.findUnique({ where: { id: userId }, select: { points: true } });
       const points = user?.points ?? 0;
       const owned = (await tx.unlock.findMany({ where: { userId, key: { startsWith: "city:" } }, select: { key: true } })).map((u) => u.key.slice(5));
-      const settled = settleCity(row ? normalizeCity(row.data, now) : startState(now), now, learn.bonus, learn.event.total);
+      const now = Date.now();
+      const settled = settleCity(row ? readSave(row.data, now) : startState(now), now, learn.bonus, learn.event.total);
 
       let nextState: CityState;
       let spent = 0;
@@ -177,18 +200,20 @@ export async function POST(request: Request) {
       }
 
       const data = nextState as unknown as Prisma.InputJsonValue;
+      const revision = nextRevision(row?.updatedAt, now);
+      const updatedAt = new Date(revision);
       if (row) {
         // Optimistic lock: když mezitím město změnila jiná záložka, akci zahodíme.
-        const updated = await tx.idleState.updateMany({ where: { id: row.id, updatedAt: row.updatedAt }, data: { data } });
+        const updated = await tx.idleState.updateMany({ where: { id: row.id, updatedAt: row.updatedAt }, data: { data, updatedAt } });
         if (updated.count === 0) throw new Conflict();
       } else {
-        await tx.idleState.create({ data: { userId, game: GAME, data } });
+        await tx.idleState.create({ data: { userId, game: GAME, data, updatedAt } });
       }
-      return { state: nextState, points: points - spent, info, owned };
+      return { state: nextState, points: points - spent, info, owned, now, revision };
     }, { maxWait: 10_000, timeout: 20_000 });
 
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: 400 });
-    return NextResponse.json({ ...payload(result.state, result.points, learn.level, learn.bonus, learn.event, now, result.owned), info: result.info });
+    return NextResponse.json({ ...payload(result.state, result.points, learn.level, learn.bonus, learn.event, result.now, result.owned, result.revision), info: result.info });
   } catch (error) {
     if (error instanceof NotEnoughPoints) return NextResponse.json({ error: "not-enough-points" }, { status: 400 });
     if (error instanceof Conflict || (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
