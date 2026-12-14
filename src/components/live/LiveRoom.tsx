@@ -121,7 +121,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
     );
 
   if (error === "room-not-found") return <RoomError locale={locale} error={error} />;
-  if (error === "unauthorized" && !view) {
+  if (error === "unauthorized") {
     return (
       <div className="card mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
         <p className="font-semibold">{errorText(t, error)}</p>

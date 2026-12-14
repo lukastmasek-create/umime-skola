@@ -97,12 +97,16 @@ export async function liveApi<T = Record<string, unknown>>(
 
 /** Čte stav hry každou sekundu (po skončení pomaleji). Vrací i čas serveru podle hodin klienta. */
 export function useLiveView(pin: string, identity: Identity | null) {
-  const [view, setView] = useState<LiveView | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  // Stejný PIN i role mohou po přihlášení v jiné kartě patřit jinému hráči.
+  // Odpověď svážeme s konkrétním přihlášením, ne s tokenem v klíči komponenty.
+  const session = useMemo(() => ({ pin, identity, id: Symbol() }), [pin, identity]);
+  const [result, setResult] = useState<{ owner: symbol; view: LiveView | null; error: string | null } | null>(null);
+  const current = result?.owner === session.id ? result : null;
   const [tick, setTick] = useState(0);
   const offset = useRef(0);
 
   useEffect(() => {
+    const { pin, identity, id: owner } = session;
     if (!identity) return;
     let stop = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -113,11 +117,15 @@ export function useLiveView(pin: string, identity: Identity | null) {
       if (r.ok) {
         const v = r as unknown as LiveView;
         offset.current = v.serverNow - Date.now();
-        setView(v);
-        setError(null);
+        setResult({ owner, view: v, error: null });
         if (v.status === "ENDED") next = 4000;
       } else {
-        setError(r.error);
+        const denied = r.status === 401 || r.status === 403 || r.error === "unauthorized";
+        setResult((previous) => ({
+          owner,
+          view: !denied && r.status !== 404 && previous?.owner === owner ? previous.view : null,
+          error: denied ? "unauthorized" : r.error,
+        }));
         next = r.status === 404 || r.status === 401 ? 5000 : 2000;
       }
       timer = setTimeout(run, next);
@@ -127,10 +135,10 @@ export function useLiveView(pin: string, identity: Identity | null) {
       stop = true;
       if (timer) clearTimeout(timer);
     };
-  }, [pin, identity, tick]);
+  }, [session, tick]);
 
   const refresh = useCallback(() => setTick((t) => t + 1), []);
   /** Aktuální čas serveru podle hodin klienta. */
   const serverNow = useCallback(() => Date.now() + offset.current, []);
-  return { view, error, refresh, serverNow };
+  return { view: current?.view ?? null, error: current?.error ?? null, refresh, serverNow };
 }
