@@ -45,11 +45,15 @@ export function HomeGuide({ locale }: { locale: Locale }) {
   return <Guide locale={locale} />;
 }
 
-// The hero already carries the guide on the homepage. Elsewhere it lives in
-// the footer, clear of game controls, forms and the compact header.
+function isCoursePath(pathname: string, locale: Locale) {
+  const courses = `/${locale}/kurzy`;
+  return pathname === courses || pathname.startsWith(`${courses}/`);
+}
+
+// The homepage has its own guide. Courses use only their local instructions and hints.
 export function PageGuide({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  if (!pathname || pathname === `/${locale}` || pathname === `/${locale}/`) return null;
+  if (!pathname || pathname === `/${locale}` || pathname === `/${locale}/` || isCoursePath(pathname, locale)) return null;
   return <Guide locale={locale} pathname={pathname} />;
 }
 
