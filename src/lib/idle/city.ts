@@ -175,6 +175,8 @@ export type CityState = {
   items: Placed[];
   coins: number;
   totalEarned: number;
+  // Nevyplacená část mince. Uložené hry v1 bez tohoto pole začínají na nule.
+  incomeRemainder?: number;
   // Stav je dopočítaný do tohoto okamžiku (ms od roku 1970).
   lastSeen: number;
 };
@@ -197,7 +199,11 @@ export function startState(now: number): CityState {
   const mid = Math.floor(CITY_SIZE / 2);
   const items: Placed[] = [];
   for (let x = 0; x < CITY_SIZE; x++) items.push(["road", x, mid, 0]);
-  return { v: 1, size: CITY_SIZE, items, coins: START_COINS, totalEarned: 0, lastSeen: now };
+  return { v: 1, size: CITY_SIZE, items, coins: START_COINS, totalEarned: 0, incomeRemainder: 0, lastSeen: now };
+}
+
+function validRemainder(value: unknown): number {
+  return typeof value === "number" && value >= 0 && value < 1 ? value : 0;
 }
 
 // Přijme i poškozené nebo staré uložení a vždy vrátí platné město.
@@ -234,7 +240,9 @@ export function normalizeCity(raw: unknown, now: number): CityState {
     items,
     coins: num(r.coins, START_COINS),
     totalEarned: num(r.totalEarned, 0),
-    lastSeen: num(r.lastSeen, now, 0, now),
+    incomeRemainder: validRemainder(r.incomeRemainder),
+    // Starší požadavek nesmí vrátit čas zpět a znovu zaplatit stejný interval.
+    lastSeen: num(r.lastSeen, now),
   };
 }
 
@@ -571,8 +579,16 @@ export function learningBonusFromXp(xpLast24h: number): number {
 
 // Dopočítá výdělek od posledního uložení, nejvýš OFFLINE_CAP_HOURS zpětně.
 export function settleCity(state: CityState, now: number, learningBonus: number, eventBonus = 0): CityState {
-  const hours = Math.min(OFFLINE_CAP_HOURS, Math.max(0, (now - state.lastSeen) / 3_600_000));
-  if (hours <= 0) return { ...state, lastSeen: now };
-  const earned = Math.floor(computeCity(state, learningBonus, eventBonus).incomePerHour * hours);
-  return { ...state, coins: state.coins + earned, totalEarned: state.totalEarned + earned, lastSeen: now };
+  if (!Number.isFinite(now) || now <= state.lastSeen) return state;
+  const hours = Math.min(OFFLINE_CAP_HOURS, (now - state.lastSeen) / 3_600_000);
+  const income = computeCity(state, learningBonus, eventBonus).incomePerHour * hours + validRemainder(state.incomeRemainder);
+  // Při časté synchronizaci neztrácet zlomky. Vyrovnat chybu sčítání těsně pod celou mincí.
+  const earned = Math.floor(income + 1e-10);
+  return {
+    ...state,
+    coins: state.coins + earned,
+    totalEarned: state.totalEarned + earned,
+    incomeRemainder: Math.max(0, income - earned),
+    lastSeen: now,
+  };
 }
