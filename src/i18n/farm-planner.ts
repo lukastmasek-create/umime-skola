@@ -1,0 +1,46 @@
+import { tr8 } from "./config";
+
+export const farmPlanner = {
+  title: tr8("Porovnat plodiny", "Compare crops", "Pflanzen vergleichen", "Сравнить культуры", "Порівняти культури", "作物を比較", "Comparar cultivos", "Comparer les cultures"),
+  one: tr8("Jedna sklizeň", "One harvest", "Eine Ernte", "Один урожай", "Один урожай", "収穫1回", "Una cosecha", "Une récolte"),
+  same: tr8("Stejný čas", "Same time", "Gleiche Zeit", "За одно время", "За однаковий час", "同じ時間", "Mismo tiempo", "Même durée"),
+  crop: tr8("Plodina", "Crop", "Pflanze", "Культура", "Культура", "作物", "Cultivo", "Culture"),
+  cycles: tr8("Počet sklizní", "Harvests", "Ernten", "Сборов урожая", "Кількість зборів", "収穫回数", "Cosechas", "Récoltes"),
+  rule: tr8(
+    "Prodej − cena semínek = zisk",
+    "Sales − seed cost = profit",
+    "Verkaufserlös − Saatkosten = Gewinn",
+    "Выручка − стоимость семян = прибыль",
+    "Виторг − вартість насіння = прибуток",
+    "売上 − 種代 ＝ 利益",
+    "Ventas − coste de semillas = beneficio",
+    "Ventes − coût des graines = bénéfice",
+  ),
+  hint: tr8(
+    "Zkus, co vydělá víc na jednom záhonu. Náhled nic neutratí. Počítá s nákupem semínek, místem v sýpce, prodejem po každé sklizni a stálým bonusem.",
+    "Which earns more on one plot? This preview spends nothing. It assumes seed money, silo space, a sale after each harvest and a constant bonus.",
+    "Was bringt auf einem Beet mehr? Die Vorschau kostet nichts und nimmt Platz im Silo, sofortigen Verkauf und einen gleichbleibenden Bonus an.",
+    "Что выгоднее на одной грядке? Расчёт бесплатный. Считаем, что в амбаре есть место, урожай сразу продаётся, а бонус не меняется.",
+    "Що вигідніше на одній грядці? Розрахунок безкоштовний. Припустімо, що в коморі є місце, врожай одразу продається, а бонус не змінюється.",
+    "畑1区画でどちらがお得かな？試算にコインは使いません。倉庫に空きがあり、収穫後すぐに売り、ボーナスが一定の場合です。",
+    "¿Qué da más beneficio en una parcela? La vista previa no gasta monedas. Supone espacio en el silo, venta inmediata y una bonificación constante.",
+    "Quelle culture rapporte le plus sur une parcelle ? Cet aperçu ne coûte rien. Il suppose de la place dans le silo, une vente immédiate et un bonus constant.",
+  ),
+  repeat: tr8(
+    "Kolikrát stihneš sklidit rychlejší plodinu, než dozraje ta druhá? Po prodeji hned znovu zasej.",
+    "How many harvests fit while the slower crop grows? Replant right after each sale.",
+    "Wie viele Ernten schaffst du, bis die langsamere Pflanze reif ist? Säe nach jedem Verkauf sofort neu.",
+    "Сколько урожаев можно собрать, пока созреет вторая культура? Сей снова сразу после продажи.",
+    "Скільки врожаїв можна зібрати, поки дозріє друга культура? Сій знову одразу після продажу.",
+    "遅い作物が育つ間に何回収穫できるかな？売ったらすぐに次の種をまいてみよう。",
+    "¿Cuántas cosechas caben mientras crece el cultivo más lento? Vuelve a sembrar tras cada venta.",
+    "Combien de récoltes avant que la culture la plus lente soit mûre ? Ressème dès la vente.",
+  ),
+  use: tr8("Vybrat semínko", "Select seed", "Saat auswählen", "Выбрать семена", "Вибрати насіння", "種を選ぶ", "Elegir semilla", "Choisir la graine"),
+  selected: tr8("Vybráno", "Selected", "Ausgewählt", "Выбрано", "Вибрано", "選択中", "Seleccionado", "Sélectionnée"),
+  shortfall: tr8(
+    "Nejdřív potřebuješ další mince", "Extra coins needed to start", "Fehlende Münzen für den Start",
+    "Для начала не хватает монет", "Для початку бракує монет", "最初に足りないコイン", "Monedas que faltan para empezar", "Pièces manquantes pour commencer",
+  ),
+  free: tr8("První semínko zdarma", "First seed free", "Erstes Korn gratis", "Первое семя бесплатно", "Перша насінина безкоштовно", "最初の種は無料", "Primera semilla gratis", "Première graine offerte"),
+};
