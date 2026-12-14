@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -9,12 +10,15 @@ import { PAYMENTS_ENABLED } from "@/lib/payments";
 import { Icon } from "@/components/Icon";
 import { GammyShop } from "@/components/GammyShop";
 import { getPlayerMarketText } from "@/i18n/player-market";
+import { getProfileTabsText } from "@/i18n/profile-tabs";
+import { profileShopLinks, profileShopText } from "@/i18n/profile-shop";
 import { staticPageMetadata } from "@/lib/seo";
 import { ShopModel } from "@/components/ShopModel";
 import "@/components/account-surfaces.css";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { PROFILE_SHOP_MODE } from "@/lib/shop-profile";
 import "./profile-shop.css";
+import "./shop-structure.css";
 
 export const revalidate = 0;
 
@@ -32,6 +36,28 @@ const FEATURED_PACKAGE = POINT_PACKAGES.find((p) => p.popular) ?? POINT_PACKAGES
 
 export const generateMetadata = staticPageMetadata("/obchod");
 
+const SHOP_PAGE_CLASS = "shop-pcard mx-auto max-w-[96rem] px-3 py-4 sm:px-5 sm:py-6 lg:px-7";
+
+// Two-colour waymarks stay crisp at small sizes, without six more requests.
+const WAYMARKS = {
+  collection: ["#ffd883", "M3 2h10v1h1v1h1v4H1V4h1V3h1zm-2 7h14v5H1z", "M3 4h10v2H3zm3 3h4v4H6z"],
+  points: ["#83d6ff", "M1 3h5v1h1v1h2V4h1V3h5v10H9v1H7v-1H1z", "M2 2h4v1h1v8H6v-1H2zm8 0h4v8h-4v1H9V3h1z"],
+  voucher: ["#88eac3", "M1 3h14v4h-2v2h2v4H1V9h2V7H1z", "M5 5h4v1H5zm0 3h3v1H5zm5-5h1v2h-1zm0 4h1v2h-1zm0 4h1v2h-1z"],
+  offers: ["#ff987a", "M4 2h8v1h1v2h1v1h1v2H1V6h1V5h1V3h1zM2 9h2v3h8V9h2v5H2z", "M5 2h2v6H4V5h1zm4 0h2v3h1v3H9z"],
+  market: ["#c5aaff", "M5 1h1v2h7v3H6v2H5V7H4V6H3V5H2V4h1V3h1V2h1z", "M11 15h-1v-2H3v-3h7V8h1v1h1v1h1v1h1v1h-1v1h-1v1h-1z"],
+  reviews: ["#ffc85e", "M7 1h2v2h1v2h5v2h-1v1h-1v1h-1v3h1v2h-2v-1H9v-1H7v1H5v1H3v-2h1V9H3V8H2V7H1V5h5V3h1z", "M7 3h1v3H7v2H6V7H4V6h2V5h1z"],
+} as const;
+
+function ShopWaymark({ kind }: { kind: keyof typeof WAYMARKS }) {
+  const [color, shape, highlight] = WAYMARKS[kind];
+  return (
+    <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 16 16" shapeRendering="crispEdges">
+      <path fill={color} d={shape} />
+      <path fill="#fff5ce" d={highlight} />
+    </svg>
+  );
+}
+
 export default async function ShopPage({
   params,
   searchParams,
@@ -41,13 +67,60 @@ export default async function ShopPage({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const dict = getDictionary(locale as Locale);
   const profileFirst = (await searchParams).sekce === PROFILE_SHOP_MODE;
 
   const pm = getPlayerMarketText(locale as Locale);
   const session = await auth();
   const userId = session?.user?.id;
 
+  // The profile catalogue reads its balance and owned items together from
+  // /api/shop. Do not fetch spin state, count players or serialize the full
+  // dictionary and wheel into this view just to reach the other departments.
+  if (profileFirst) {
+    return (
+      <div className={SHOP_PAGE_CLASS} data-profile-store="">
+        <PageBackdrop variant="arcade" />
+        <GammyShop
+          key="profile"
+          profileFirst
+          locale={locale}
+          loggedIn={!!userId}
+          players={null}
+          featured={null}
+          topUp={null}
+          wheel={null}
+        />
+        <nav className="profile-shop-links" aria-label={profileShopText.shop[locale]}>
+          <Link prefetch={false} href={`/${locale}/profil#sbirka`}>
+            <ShopWaymark kind="collection" />
+            <span>{getProfileTabsText(locale).collectionTitle}</span>
+          </Link>
+          <Link prefetch={false} href={`/${locale}/kurzy`}>
+            <ShopWaymark kind="points" />
+            <span>{profileShopLinks.points[locale]}</span>
+          </Link>
+          <Link prefetch={false} href={`/${locale}/obchod#body`}>
+            <ShopWaymark kind="voucher" />
+            <span>{profileShopLinks.vouchers[locale]}</span>
+          </Link>
+          <Link prefetch={false} href={`/${locale}/obchod#dalsi`}>
+            <ShopWaymark kind="offers" />
+            <span>{profileShopLinks.offers[locale]}</span>
+          </Link>
+          <Link prefetch={false} href={`/${locale}/trziste`}>
+            <ShopWaymark kind="market" />
+            <span>{pm.title}</span>
+          </Link>
+          <Link prefetch={false} href={`/${locale}/obchod#hodnoceni`}>
+            <ShopWaymark kind="reviews" />
+            <span>{profileShopLinks.reviews[locale]}</span>
+          </Link>
+        </nav>
+      </div>
+    );
+  }
+
+  const dict = getDictionary(locale);
   let points = 0;
   let nextSpinAt: string | null = null;
   if (userId) {
@@ -73,11 +146,10 @@ export default async function ShopPage({
   }
 
   return (
-    <div className="shop-pcard mx-auto max-w-[96rem] px-3 py-4 sm:px-5 sm:py-6 lg:px-7">
+    <div className={SHOP_PAGE_CLASS}>
       <PageBackdrop variant="arcade" />
       <GammyShop
-        key={profileFirst ? "profile" : "all"}
-        profileFirst={profileFirst}
+        key="all"
         locale={locale as Locale}
         loggedIn={!!userId}
         players={players}

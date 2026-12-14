@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Asterisk, Check, CircleDot, Coins, Eye, Flame, Heart, Package, Receipt, Shapes, Star, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Asterisk, Check, CircleDot, Coins, Eye, Flame, Heart, Package, Receipt, Shapes, Star, Zap } from "lucide-react";
 import { ShopModel } from "@/components/ShopModel";
 import { PcardRing, PcardTape } from "@/components/PcardArt";
 import { prefersReducedMotion } from "@/lib/motion";
-import { Modal, Preview, type Snapshot } from "@/components/ShopView";
+import { Modal, Preview as ShopPreview, type Snapshot } from "@/components/ShopView";
 import { MaterialShop, LimitedShop, ProCard } from "@/components/ShopSections";
 import { PAYMENTS_ENABLED } from "@/lib/payments";
 import { SchoolShopCards } from "@/components/pro/SchoolShopCards";
@@ -25,6 +25,7 @@ import { SHOP_BUNDLES } from "@/lib/shop";
 import { VOUCHERS } from "@/lib/vouchers";
 import { getShopText } from "@/i18n/shop";
 import { profileShopText } from "@/i18n/profile-shop";
+import { shopBrowseText } from "@/i18n/shop-browse";
 import { PROFILE_SHOP_KINDS, profileShopPath } from "@/lib/shop-profile";
 import { authEntryHref } from "@/lib/auth-next";
 import { getShopExtraText } from "@/i18n/shop-extra";
@@ -32,9 +33,19 @@ import { notifyAccountChanged } from "@/lib/account-events";
 import type { Locale } from "@/i18n/config";
 
 type CatalogFilter = ShopKind | "all" | "profile";
+type ShopDialogTarget = { type: "preview" | "gift"; id: string } | { type: "history" };
+type ShopDialog = ShopDialogTarget & { generation: number; opener: HTMLButtonElement };
+const Preview = memo(ShopPreview);
 const CATALOG_FILTERS: CatalogFilter[] = ["all", "profile", ...SHOP_KINDS];
 const PROFILE_KINDS = new Set<ShopKind>(PROFILE_SHOP_KINDS);
-const PROFILE_ACCENTS = ["#ffd883", "#83d6ff", "#c5aaff", "#88eac3"];
+const PROFILE_ITEMS = SHOP_ITEMS.filter((item) => PROFILE_KINDS.has(item.kind));
+const PROFILE_FILTERS: CatalogFilter[] = ["profile", ...PROFILE_SHOP_KINDS];
+const PROFILE_ACCENTS = { avatar: "#ffd883", frame: "#83d6ff", banner: "#c5aaff", title: "#88eac3" };
+
+function profileAccent(kind: CatalogFilter) {
+  const accent = kind in PROFILE_ACCENTS ? PROFILE_ACCENTS[kind as keyof typeof PROFILE_ACCENTS] : "#ffe5ae";
+  return { ["--profile-shop-accent" as string]: accent };
+}
 
 type More = "materialy" | "modely" | "kolo" | "skola" | "pro";
 const MORE_TABS: { id: More; label: string }[] = [
@@ -111,19 +122,20 @@ export function GammyShop({
   const pt = profileShopText;
   const firstKind: CatalogFilter = profileFirst ? "profile" : "all";
   const [snap, setSnap] = useState<Snapshot | null>(null);
+  const [shopUnavailable, setShopUnavailable] = useState(false);
   const [kind, setKind] = useState<CatalogFilter>(firstKind);
+  const [sort, setSort] = useState<"featured" | "lowest" | "highest">("featured");
   const [query, setQuery] = useState("");
   const [more, setMore] = useState<More>("materialy");
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
-  const [giftId, setGiftId] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<ShopDialog | null>(null);
+  const historyOpen = dialog?.type === "history";
   const [giftEmail, setGiftEmail] = useState("");
   const [code, setCode] = useState("");
   const [shown, setShown] = useState(15);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [onlyFav, setOnlyFav] = useState(false);
-  const [previewId, setPreviewId] = useState<string | null>(null);
-  const [historyOpen, setHistoryOpen] = useState(false);
   const [history, setHistory] = useState<HistoryRow[] | null>(null);
   const [review, setReview] = useState<Review | null>(null);
   const [myStars, setMyStars] = useState(0);
@@ -135,14 +147,15 @@ export function GammyShop({
     const id = window.setTimeout(() => {
       try {
         const raw = JSON.parse(window.localStorage.getItem(WISHLIST_KEY) ?? "[]");
-        if (Array.isArray(raw)) setWishlist(raw.filter((v): v is string => typeof v === "string"));
+        if (Array.isArray(raw) && raw.length) setWishlist(raw.filter((v): v is string => typeof v === "string"));
       } catch {}
-      setHit(weeklyHit());
+      if (!profileFirst) setHit(weeklyHit());
     }, 0);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [profileFirst]);
 
   function toggleWish(id: string) {
+    const index = profileFirst && onlyFav ? items.findIndex((item) => item.id === id) : -1;
     setWishlist((list) => {
       const next = list.includes(id) ? list.filter((v) => v !== id) : [...list, id];
       try {
@@ -150,13 +163,23 @@ export function GammyShop({
       } catch {}
       return next;
     });
+    if (index >= 0) {
+      // Removing a filtered card also removes its focused heart.
+      requestAnimationFrame(() => {
+        if (document.activeElement !== document.body) return;
+        const remaining = document.querySelectorAll<HTMLButtonElement>("#zbozi .shop-favorite");
+        const target = remaining[index] ?? remaining[index - 1] ?? document.querySelector<HTMLButtonElement>("#zbozi .shop-toggle-favorites");
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({ block: "nearest" });
+      });
+    }
   }
 
   const loadReview = useCallback(async () => {
     try {
       const res = await fetch("/api/shop/hodnoceni");
       const json = await res.json().catch(() => null);
-      if (res.ok && json) {
+      if (res.ok && Array.isArray(json?.latest)) {
         setReview(json);
         if (json.mine) {
           setMyStars(json.mine.stars);
@@ -167,9 +190,10 @@ export function GammyShop({
   }, []);
 
   useEffect(() => {
+    if (profileFirst) return;
     const id = window.setTimeout(loadReview, 0);
     return () => window.clearTimeout(id);
-  }, [loadReview]);
+  }, [loadReview, profileFirst]);
 
   async function sendReview() {
     if (!myStars) return toast("Vyber počet hvězdiček.");
@@ -217,17 +241,25 @@ export function GammyShop({
 
   const load = useCallback(async () => {
     if (!loggedIn) return;
+    setShopUnavailable(false);
     try {
       const res = await fetch("/api/shop");
       const json = await res.json().catch(() => null);
-      if (res.ok && json?.loggedIn) setSnap(json);
-    } catch {}
+      if (res.ok && json?.loggedIn && Array.isArray(json.owned) && json.equipped && Number.isFinite(json.points)) {
+        setSnap(json);
+      } else {
+        setShopUnavailable(true);
+      }
+    } catch {
+      setShopUnavailable(true);
+    }
   }, [loggedIn]);
 
   useEffect(() => {
+    if (!loggedIn) return;
     const id = window.setTimeout(load, 0);
     return () => window.clearTimeout(id);
-  }, [load]);
+  }, [load, loggedIn]);
 
   const errorText = (c: string | undefined) =>
     (x.errors as Record<string, string>)[c ?? "generic"] ?? (t.errors as Record<string, string>)[c ?? "generic"] ?? t.errors.generic;
@@ -291,49 +323,142 @@ export function GammyShop({
   }
 
   const day = snap?.day ?? dayKey();
-  const owned = new Set(snap?.owned ?? []);
+  const owned = useMemo(() => new Set(snap?.owned ?? []), [snap?.owned]);
   const points = snap?.points ?? 0;
-  const deals = new Set(dailyDealIds(day));
+  // Only three prices change daily. Reuse the canonical discounts across
+  // every sort comparison, card and modal instead of redrawing deals per item.
+  const { deals, dealItems, itemPrice } = useMemo(() => {
+    const deals = new Set(dailyDealIds(day));
+    const dealItems = [...deals].map((id) => getShopItem(id)).filter((i): i is ShopItem => !!i);
+    const discounts = new Map(dealItems.map((item) => [item.id, salePrice(item, day)]));
+    return { deals, dealItems, itemPrice: (item: ShopItem) => discounts.get(item.id) ?? item.price };
+  }, [day]);
+  const favorites = useMemo(() => new Set(wishlist), [wishlist]);
+  const favoriteCount = useMemo(() => profileFirst
+    ? PROFILE_ITEMS.filter((item) => favorites.has(item.id)).length
+    : wishlist.length, [profileFirst, favorites, wishlist.length]);
+  const favoriteFilter = onlyFav ? favorites : null;
   const q = query.trim().toLowerCase();
-  const items = SHOP_ITEMS.filter((i) => (kind === "all" || (kind === "profile" ? PROFILE_KINDS.has(i.kind) : i.kind === kind)) && (!onlyFav || wishlist.includes(i.id)) && (!q || i.names[locale].toLowerCase().includes(q)));
-  const previewItem = previewId ? getShopItem(previewId) : undefined;
-  const dealItems = [...deals].map((id) => getShopItem(id)).filter((i): i is ShopItem => !!i);
-  const giftItem = giftId ? getShopItem(giftId) : undefined;
+  const browsing = profileFirst && kind === "profile" && !q && !onlyFav && sort === "featured";
+  const shelves = useMemo(() => {
+    if (!profileFirst) return [];
+    const rank = (item: ShopItem) => deals.has(item.id) ? 0 : item.tag === "popular" ? 1 : 2;
+    return PROFILE_SHOP_KINDS.map((kind) => ({
+      kind,
+      items: PROFILE_ITEMS.filter((item) => item.kind === kind).sort((a, b) => rank(a) - rank(b)),
+    }));
+  }, [profileFirst, deals]);
+  const items = useMemo(() => {
+    // “See all” keeps the same first items as the shelf it expands.
+    const catalog = profileFirst ? shelves.flatMap((shelf) => shelf.items) : kind === "profile" ? PROFILE_ITEMS : SHOP_ITEMS;
+    const result = catalog.filter((item) =>
+      (kind === "all" || kind === "profile" || item.kind === kind) &&
+      (!favoriteFilter || favoriteFilter.has(item.id)) &&
+      (!q || item.names[locale].toLowerCase().includes(q))
+    );
+    if (sort === "lowest") result.sort((a, b) => itemPrice(a) - itemPrice(b));
+    if (sort === "highest") result.sort((a, b) => itemPrice(b) - itemPrice(a));
+    return result;
+  }, [profileFirst, shelves, kind, favoriteFilter, q, locale, sort, itemPrice]);
+  const previewItem = dialog?.type === "preview" ? getShopItem(dialog.id) : undefined;
+  const giftItem = dialog?.type === "gift" ? getShopItem(dialog.id) : undefined;
+  function showDialog(target: ShopDialogTarget, opener: HTMLButtonElement) {
+    // A native dialog can finish its exit transition after another open.
+    // Key each opening so that the previous teardown cannot close the next one.
+    setDialog((current) => ({ ...target, opener, generation: (current?.generation ?? 0) + 1 }));
+  }
+  function closeDialog() {
+    setDialog((current) => current === dialog ? null : current);
+    if (!dialog) return;
+    const { opener } = dialog;
+    // During a gift submit the opener was disabled, so native close can leave
+    // focus on the body. Wait for the settled buttons without stealing focus.
+    requestAnimationFrame(() => {
+      if (document.activeElement !== document.body || document.querySelector("dialog:modal") || !opener.isConnected) return;
+      if (!opener.disabled) opener.focus({ preventScroll: true });
+      else if (profileFirst) opener.closest("article")?.focus({ preventScroll: true });
+    });
+  }
   const loginHref = profileFirst
     ? authEntryHref(locale, "prihlaseni", { next: profileShopPath(locale) })
     : `/${locale}/prihlaseni`;
 
   const card = (item: ShopItem) => {
     const have = owned.has(item.id);
-    const price = salePrice(item, day);
+    const price = itemPrice(item);
     const sale = deals.has(item.id);
     const missing = price - points;
-    const equippable = ["avatar", "title", "frame", "banner"].includes(item.kind);
+    const equippable = PROFILE_KINDS.has(item.kind);
     const on = snap?.equipped[item.kind as keyof Snapshot["equipped"]] === item.ref;
+    const removable = item.kind === "frame" || item.kind === "banner";
+    const favorite = favorites.has(item.id);
+    const name = item.names[locale];
+    const priceText = shopBrowseText.points[locale].replace("{n}", String(price));
+    const Heading = browsing ? "h4" : "h3";
+    const tag = (sale || item.tag) && (
+      <span className="shop-item-tag rounded-full accent-fill px-2 py-0.5 text-xs font-bold">
+        {sale ? `-${Math.round(DEAL_DISCOUNT * 100)} %` : item.tag === "new" ? t.tagNew : t.tagPopular}
+      </span>
+    );
+    const favoriteButton = (
+      <button
+        type="button"
+        onClick={() => toggleWish(item.id)}
+        aria-pressed={favorite}
+        aria-label={`${favorite ? x.unfav : x.fav}: ${name}`}
+        className="shop-favorite flex items-center justify-center rounded-lg border border-[var(--g-line)] bg-[var(--g-bg)] text-[var(--g-accent)]"
+      >
+        <Heart aria-hidden className="h-4 w-4" fill={favorite ? "currentColor" : "none"} />
+      </button>
+    );
     return (
-      <article key={item.id} data-item-kind={item.kind} className="gammy-panel shop-item flex min-w-0 flex-col gap-2 p-2.5 sm:p-3">
+      <article
+        key={item.id}
+        data-item-kind={item.kind}
+        aria-labelledby={`shop-name-${item.id}`}
+        tabIndex={profileFirst ? -1 : undefined}
+        style={profileFirst ? profileAccent(item.kind) : undefined}
+        className="gammy-panel shop-item flex min-w-0 flex-col gap-2 p-2.5 sm:p-3"
+      >
         <div className="shop-item-preview">
-          <Preview item={item} locale={locale} avatar={snap?.equipped.avatar ?? null} heightClass="min-h-24 py-1" />
+          <Preview item={item} locale={locale} avatar={item.kind === "frame" ? snap?.equipped.avatar ?? null : null} heightClass="min-h-24 py-1" />
         </div>
-        <div>
-          <h3 className="text-sm font-bold leading-tight">{item.names[locale]}</h3>
-          <p className="text-xs text-[var(--muted)]">{t.tabs[item.kind]}</p>
-        </div>
-        {(sale || item.tag) && (
-          <span className="shop-item-tag rounded-full accent-fill px-2 py-0.5 text-xs font-bold">
-            {sale ? `-${Math.round(DEAL_DISCOUNT * 100)} %` : item.tag === "new" ? t.tagNew : t.tagPopular}
-          </span>
+        {profileFirst ? (
+          <>
+            <div className="shop-item-meta">
+              <div>
+                <Heading id={`shop-name-${item.id}`} className="shop-item-name">{name}</Heading>
+                {!browsing && kind === "profile" && <span className="shop-item-kind">{t.tabs[item.kind]}</span>}
+              </div>
+              {favoriteButton}
+            </div>
+            <div className="shop-item-info">
+              <span className="shop-item-price">
+                {!have && sale && <s>{item.price}</s>} {have ? t.owned : priceText}
+              </span>
+              {!have && tag}
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <h3 id={`shop-name-${item.id}`} className="text-sm font-bold leading-tight">{name}</h3>
+              <p className="text-xs text-[var(--muted)]">{t.tabs[item.kind]}</p>
+            </div>
+            {tag}
+          </>
         )}
-        <div className="mt-auto flex flex-col gap-2">
+        <div className="shop-item-footer mt-auto flex flex-col gap-2">
           {have ? (
             equippable ? (
               <button
                 type="button"
-                disabled={busy !== null}
-                onClick={() => equip(item, on && (item.kind === "frame" || item.kind === "banner"))}
-                className="rounded-full border border-[var(--g-accent)] px-3 py-2 text-sm font-bold text-[var(--g-accent)] disabled:opacity-50"
+                disabled={busy !== null || (profileFirst && on && !removable)}
+                onClick={() => equip(item, on && removable)}
+                aria-describedby={`shop-name-${item.id}`}
+                className="shop-item-equip rounded-full border border-[var(--g-accent)] px-3 py-2 text-sm font-bold text-[var(--g-accent)] disabled:opacity-50"
               >
-                {on ? (item.kind === "frame" || item.kind === "banner" ? t.unequip : <><Check aria-hidden className="inline h-4 w-4" /> {t.equipped}</>) : t.equip}
+                {on ? (removable ? t.unequip : <><Check aria-hidden className="inline h-4 w-4" /> {t.equipped}</>) : t.equip}
               </button>
             ) : (
               <p className="text-center text-sm font-semibold text-[var(--g-accent)]"><Check aria-hidden className="inline h-4 w-4" /> {t.owned}</p>
@@ -342,37 +467,33 @@ export function GammyShop({
             <button
               type="button"
               disabled={!snap || busy !== null || missing > 0}
-              onClick={() => post({ action: "buy", id: item.id }, t.bought.replace("{name}", item.names[locale]), item.id)}
-              className="rounded-full accent-fill px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
+              onClick={() => post({ action: "buy", id: item.id }, t.bought.replace("{name}", name), item.id)}
+              aria-label={snap && missing > 0 ? undefined : `${t.buy}: ${name}, ${priceText}`}
+              className="shop-item-buy rounded-full accent-fill px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
             >
-              {snap && missing > 0 ? t.needPoints.replace("{n}", String(missing)) : <>{sale && <s className="opacity-60">{item.price}</s>} {price} · {t.buy}</>}
+              {snap && missing > 0 ? t.needPoints.replace("{n}", String(missing)) : profileFirst ? t.buy : <>{sale && <s className="opacity-60">{item.price}</s>} {price} · {t.buy}</>}
             </button>
           ) : (
-            <Link href={loginHref} className="rounded-full accent-fill px-3 py-2 text-center text-sm font-bold">
-              {price} · {t.buy}
+            <Link href={loginHref} prefetch={false} aria-label={`${t.buy}: ${name}, ${priceText}, ${t.login}`} className="shop-item-buy rounded-full accent-fill px-3 py-2 text-center text-sm font-bold">
+              {profileFirst ? t.buy : `${price} · ${t.buy}`}
             </Link>
           )}
           <div className="shop-item-actions flex flex-wrap items-center justify-between gap-x-1 text-xs font-semibold text-[var(--muted)]">
-            <button
-              type="button"
-              onClick={() => toggleWish(item.id)}
-              aria-pressed={wishlist.includes(item.id)}
-              aria-label={wishlist.includes(item.id) ? x.unfav : x.fav}
-              className="shop-favorite flex items-center justify-center rounded-lg border border-[var(--g-line)] bg-[var(--g-bg)] text-[var(--g-accent)]"
-            >
-              <Heart aria-hidden className="h-4 w-4" fill={wishlist.includes(item.id) ? "currentColor" : "none"} />
-            </button>
-            <button type="button" onClick={() => setPreviewId(item.id)} className="hover:text-[var(--g-accent)]">
-              <Eye aria-hidden className="mr-1 inline h-3.5 w-3.5" />{x.preview}
+            {!profileFirst && favoriteButton}
+            <button type="button" onClick={(event) => showDialog({ type: "preview", id: item.id }, event.currentTarget)} aria-label={`${x.preview}: ${name}`} className="shop-preview-label hover:text-[var(--g-accent)]">
+              {!profileFirst && <Eye aria-hidden className="mr-1 inline h-3.5 w-3.5" />}{x.preview}
             </button>
             {loggedIn && !have && (
               <button
                 type="button"
-                onClick={() => {
+                disabled={profileFirst && (!snap || busy !== null || missing > 0)}
+                onClick={(event) => {
+                  setMsg(null);
                   setGiftEmail("");
-                  setGiftId(item.id);
+                  showDialog({ type: "gift", id: item.id }, event.currentTarget);
                 }}
-                className="hover:text-[var(--g-accent)]"
+                aria-label={`${x.gift}: ${name}`}
+                className="shop-gift hover:text-[var(--g-accent)]"
               >
                 {x.gift}
               </button>
@@ -388,7 +509,7 @@ export function GammyShop({
     if (owned.has(item.id)) {
       return <p className="text-center text-sm font-semibold text-[var(--g-accent)]"><Check aria-hidden className="inline h-4 w-4" /> {t.owned}</p>;
     }
-    const price = salePrice(item, day);
+    const price = itemPrice(item);
     if (!loggedIn) {
       return (
         <Link href={loginHref} className="block accent-fill px-2.5 py-2 text-center text-xs font-bold">
@@ -441,6 +562,59 @@ export function GammyShop({
     setShown(15);
   }
 
+  function openShelf(next: CatalogFilter) {
+    pickKind(next);
+    document.querySelector<HTMLButtonElement>(`#zbozi [data-shop-filter="${next}"]`)?.focus({ preventScroll: true });
+    scrollTo("zbozi");
+  }
+
+  function clearFilters() {
+    setQuery("");
+    setOnlyFav(false);
+    setSort("featured");
+    openShelf(firstKind);
+  }
+
+  function showMore() {
+    setShown((n) => n + 15);
+    if (!profileFirst) return;
+    // Keep keyboard navigation at the newly revealed products, not past them.
+    requestAnimationFrame(() => {
+      const firstNew = document.querySelectorAll<HTMLElement>("#zbozi .shop-product-grid article")[shown];
+      firstNew?.focus({ preventScroll: true });
+      firstNew?.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  const favoritesLabel = `${pt.favorites[locale]} (${favoriteCount})`;
+  const accountFilters = (
+    <>
+      <button
+        type="button"
+        aria-pressed={onlyFav}
+        aria-label={favoritesLabel}
+        title={profileFirst ? favoritesLabel : undefined}
+        onClick={() => { setOnlyFav((v) => !v); setShown(15); }}
+        className={`shop-toggle-favorites rounded-full px-4 py-1.5 text-sm font-bold ${onlyFav ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)]"}`}
+      >
+        <Heart aria-hidden size={20} className={profileFirst ? undefined : "mr-1 inline h-3.5 w-3.5"} fill={onlyFav || !profileFirst ? "currentColor" : "none"} />
+        <span className="shop-tool-name">{favoritesLabel}</span>
+      </button>
+      {loggedIn && (
+        <button
+          type="button"
+          aria-label={pt.history[locale]}
+          title={profileFirst ? pt.history[locale] : undefined}
+          onClick={(event) => showDialog({ type: "history" }, event.currentTarget)}
+          className="shop-history rounded-full border border-[var(--g-line)] px-4 py-1.5 text-sm font-bold text-[var(--muted)] hover:text-[var(--g-accent)]"
+        >
+          <Receipt aria-hidden size={20} className={profileFirst ? undefined : "mr-1 inline h-3.5 w-3.5"} />
+          <span className="shop-tool-name">{pt.history[locale]}</span>
+        </button>
+      )}
+    </>
+  );
+
   const catalog = (
     <section id="zbozi" tabIndex={-1} aria-labelledby="shop-product-title" className={profileFirst ? "shop-profile-catalog" : undefined}>
       <div className="shop-catalog-head mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -453,47 +627,72 @@ export function GammyShop({
           aria-label={pt.search[locale]}
           className="min-h-11 w-full rounded-lg border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm sm:w-56"
         />
+        {profileFirst && (
+          <>
+            <select
+              value={sort}
+              aria-label={shopBrowseText.sort[locale]}
+              onChange={(event) => {
+                setSort(event.target.value as typeof sort);
+                setShown(15);
+              }}
+            >
+              <option value="featured">{shopBrowseText.featured[locale]}</option>
+              <option value="lowest" aria-label={shopBrowseText.lowest[locale]}>{shopBrowseText.price[locale]} ↑</option>
+              <option value="highest" aria-label={shopBrowseText.highest[locale]}>{shopBrowseText.price[locale]} ↓</option>
+            </select>
+            <span className="shop-tool-group">{accountFilters}</span>
+          </>
+        )}
       </div>
-      <div role="group" aria-labelledby="shop-product-title" className="shop-filter-bar mb-5">
-        {CATALOG_FILTERS.map((k) => (
+      <div role="group" aria-labelledby="shop-product-title" className={`shop-filter-bar mb-5${profileFirst ? " profile-shop-categories" : ""}`}>
+        {(profileFirst ? PROFILE_FILTERS : CATALOG_FILTERS).map((k) => (
           <button
             key={k}
             type="button"
             data-shop-filter={k}
             aria-pressed={kind === k}
             onClick={() => pickKind(k)}
-            className={`rounded-full px-4 py-1.5 text-sm font-bold ${kind === k ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
+            style={profileFirst ? profileAccent(k) : undefined}
+            className={profileFirst ? "profile-shop-category" : `rounded-full px-4 py-1.5 text-sm font-bold ${kind === k ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
           >
-            {k === "all" ? t.tabAll : k === "profile" ? pt.title[locale] : t.tabs[k]}
+            {k === "all" ? t.tabAll : k === "profile" ? (profileFirst ? t.tabAll : pt.title[locale]) : t.tabs[k]}
           </button>
         ))}
-        <button
-          type="button"
-          aria-pressed={onlyFav}
-          onClick={() => { setOnlyFav((v) => !v); setShown(15); }}
-          className={`rounded-full px-4 py-1.5 text-sm font-bold ${onlyFav ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)]"}`}
-        >
-          <Heart aria-hidden className="mr-1 inline h-3.5 w-3.5" fill="currentColor" />{pt.favorites[locale]} ({wishlist.length})
-        </button>
-        {loggedIn && (
-          <button type="button" onClick={() => setHistoryOpen(true)} className="rounded-full border border-[var(--g-line)] px-4 py-1.5 text-sm font-bold text-[var(--muted)] hover:text-[var(--g-accent)]">
-            <Receipt aria-hidden className="mr-1 inline h-3.5 w-3.5" />{pt.history[locale]}
-          </button>
-        )}
+        {!profileFirst && accountFilters}
       </div>
-      {items.length === 0 ? (
-        <div className="gammy-panel flex flex-wrap items-center justify-between gap-3 p-4 text-[var(--muted)]">
-          <p role="status">{pt.empty[locale]}</p>
-          <button type="button" onClick={() => { setQuery(""); setOnlyFav(false); pickKind(firstKind); document.getElementById("zbozi")?.focus({ preventScroll: true }); }} className="min-h-11 rounded-full border border-[var(--g-line)] px-4 py-2 font-semibold">
-            {pt.reset[locale]}
-          </button>
-        </div>
+      {browsing ? (
+        shelves.map((shelf) => (
+          <section key={shelf.kind} data-shop-shelf={shelf.kind} aria-labelledby={`shelf-${shelf.kind}`} className="shop-shelf" style={profileAccent(shelf.kind)}>
+            <header className="shop-shelf-head">
+              <h3 id={`shelf-${shelf.kind}`}>{t.tabs[shelf.kind]}</h3>
+              <button
+                type="button"
+                className="shop-shelf-all"
+                onClick={() => openShelf(shelf.kind)}
+                aria-describedby={`shelf-${shelf.kind}`}
+              >
+                <span>{shopBrowseText.seeAll[locale]} ({shelf.items.length})</span>
+                <ArrowRight aria-hidden size={18} />
+              </button>
+            </header>
+            <div className="shop-product-grid">{shelf.items.slice(0, 4).map(card)}</div>
+          </section>
+        ))
       ) : (
         <>
-          <div className="shop-product-grid">{items.slice(0, shown).map(card)}</div>
+          {(profileFirst || items.length === 0) && (
+            <div className="shop-results gammy-panel flex flex-wrap items-center justify-between gap-3 p-4 text-[var(--muted)]">
+              <span role="status">{items.length ? `${shopBrowseText.results[locale]}: ${Math.min(items.length, shown)} / ${items.length}` : pt.empty[locale]}</span>
+              <button type="button" onClick={clearFilters} className="shop-reset min-h-11 rounded-full border border-[var(--g-line)] px-4 py-2 font-semibold">
+                {pt.reset[locale]}
+              </button>
+            </div>
+          )}
+          {items.length > 0 && <div className="shop-product-grid">{items.slice(0, shown).map(card)}</div>}
           {items.length > shown && (
             <div className="mt-6 text-center">
-              <button type="button" onClick={() => setShown((n) => n + 15)} className="min-h-11 rounded-full accent-fill px-6 py-2 text-sm font-bold">
+              <button type="button" onClick={showMore} className="shop-show-more min-h-11 rounded-full accent-fill px-6 py-2 text-sm font-bold">
                 {pt.more[locale]} ({items.length - shown})
               </button>
             </div>
@@ -503,48 +702,37 @@ export function GammyShop({
     </section>
   );
 
-  return (
-    <div className="gammy overflow-hidden">
-      {profileFirst && (
-        <>
-          <section aria-labelledby="profile-shop-title" className="profile-shop-intro">
-            <header className="profile-shop-sign">
-              <div>
-                <h1 id="profile-shop-title" className="type-h2">{pt.title[locale]}</h1>
-                <p>{pt.intro[locale]}</p>
-              </div>
-              {loggedIn ? (
-                snap && <span className="profile-shop-balance">{t.yourPoints}: {new Intl.NumberFormat(locale).format(snap.points)}</span>
-              ) : (
-                <Link href={loginHref} prefetch={false} className="profile-shop-sign-in">{t.login}</Link>
-              )}
-            </header>
-            <div className="profile-shop-categories" role="group" aria-label={pt.title[locale]}>
-              {PROFILE_SHOP_KINDS.map((k, index) => (
-                <button
-                  key={k}
-                  type="button"
-                  className="profile-shop-category"
-                  aria-pressed={kind === k}
-                  style={{ ["--profile-shop-accent" as string]: PROFILE_ACCENTS[index] }}
-                  onClick={() => {
-                    setQuery("");
-                    setOnlyFav(false);
-                    pickKind(k);
-                    const shelf = document.getElementById("zbozi");
-                    shelf?.focus({ preventScroll: true });
-                    scrollTo("zbozi");
-                  }}
-                >
-                  <span>{t.tabs[k]}</span>
-                  <span>{t.hints[k]}</span>
-                </button>
-              ))}
-            </div>
-          </section>
-          {catalog}
-        </>
-      )}
+  const profileShop = profileFirst && (
+    <>
+      <section aria-labelledby="profile-shop-title" className="profile-shop-intro">
+        <header className="profile-shop-sign">
+          <div>
+            <h1 id="profile-shop-title" className="type-h2">{pt.shop[locale]}</h1>
+            <p>{pt.intro[locale]}</p>
+          </div>
+          <div className="profile-shop-tools">
+            {loggedIn ? (
+              <>
+                <span className="profile-shop-balance" role="status">
+                  {snap ? `${t.yourPoints}: ${new Intl.NumberFormat(locale).format(snap.points)}` : shopUnavailable ? t.unavailable : t.loading}
+                </span>
+                {!snap && shopUnavailable && (
+                  <button type="button" className="profile-shop-sign-in" onClick={() => void load()}>{shopBrowseText.retry[locale]}</button>
+                )}
+              </>
+            ) : (
+              <Link href={loginHref} prefetch={false} className="profile-shop-sign-in">{t.login}</Link>
+            )}
+            <Link href={`/${locale}/obchod`} prefetch={false} className="profile-shop-all">{pt.rest[locale]}</Link>
+          </div>
+        </header>
+      </section>
+      {catalog}
+    </>
+  );
+
+  const fullShop = !profileFirst && (
+    <>
       {/* Hlavní rozložení: velká karta vlevo, slevy, dlaždice a kategorie vpravo */}
       <section>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -552,13 +740,9 @@ export function GammyShop({
             <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--g-line)] px-3 py-1 text-xs text-[var(--muted)]">
               <span className="h-2 w-2 rounded-full bg-[var(--g-accent)]" /> Uč se. Sbírej body. Užívej si.
             </p>
-            {profileFirst ? (
-              <h2 className={heading} style={headingFont}>{pt.rest[locale]}</h2>
-            ) : (
-              <h1 className="text-3xl font-bold leading-tight sm:text-4xl" style={headingFont}>
-                Obchod s <span className="text-[var(--g-accent)]">body</span>
-              </h1>
-            )}
+            <h1 className="text-3xl font-bold leading-tight sm:text-4xl" style={headingFont}>
+              Obchod s <span className="text-[var(--g-accent)]">body</span>
+            </h1>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-sm">
             {/* Hodnocení a počet hráčů se ukazují, až mají vypovídající hodnotu. */}
@@ -826,8 +1010,8 @@ export function GammyShop({
               <p className="text-xs font-extrabold uppercase tracking-wide text-[var(--g-accent)]"><Flame aria-hidden className="mr-1 inline h-4 w-4" />Hit týdne</p>
               <Preview item={hit} locale={locale} avatar={snap?.equipped.avatar ?? null} />
               <p className="text-sm font-bold">{hit.names[locale]}</p>
-              <button type="button" onClick={() => setPreviewId(hit.id)} className="rounded-full accent-fill px-3 py-1.5 text-xs font-bold">
-                {salePrice(hit, day)} · {x.preview}
+              <button type="button" onClick={(event) => showDialog({ type: "preview", id: hit.id }, event.currentTarget)} className="rounded-full accent-fill px-3 py-1.5 text-xs font-bold">
+                {itemPrice(hit)} · {x.preview}
               </button>
             </div>
           )}
@@ -836,9 +1020,9 @@ export function GammyShop({
               <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-[var(--g-accent)]"><Zap aria-hidden className="mr-1 inline h-4 w-4" />Tipy dne −{Math.round(DEAL_DISCOUNT * 100)} %</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {dealItems.map((i) => (
-                  <button key={i.id} type="button" onClick={() => setPreviewId(i.id)} className="rounded-xl border border-[var(--g-line)] p-2 text-left text-xs hover:border-[var(--g-accent)]">
+                  <button key={i.id} type="button" onClick={(event) => showDialog({ type: "preview", id: i.id }, event.currentTarget)} className="rounded-xl border border-[var(--g-line)] p-2 text-left text-xs hover:border-[var(--g-accent)]">
                     <span className="block font-bold leading-tight">{i.names[locale]}</span>
-                    <span className="text-[var(--muted)]"><s>{i.price}</s> <b className="text-[var(--g-accent)]">{salePrice(i, day)}</b></span>
+                    <span className="text-[var(--muted)]"><s>{i.price}</s> <b className="text-[var(--g-accent)]">{itemPrice(i)}</b></span>
                   </button>
                 ))}
               </div>
@@ -847,7 +1031,7 @@ export function GammyShop({
         </section>
       )}
 
-      {!profileFirst && catalog}
+      {catalog}
 
       {/* Další: materiály, limitky, kolo, PRO */}
       <section id="dalsi">
@@ -933,34 +1117,40 @@ export function GammyShop({
           </div>
         </div>
       </section>
+    </>
+  );
 
-      {msg && (
+  return (
+    <div className="gammy overflow-hidden">
+      {profileShop}
+      {fullShop}
+      {msg && !giftItem && (
         <div role="status" className={`fixed inset-x-3 bottom-5 z-50 mx-auto w-fit rounded-xl px-4 py-2 text-center text-sm font-bold shadow-lg ${msg.ok ? "accent-fill" : "bg-[#3a1212] text-[#ffb4b4]"}`}>
           {msg.text}
         </div>
       )}
 
       {previewItem && (
-        <Modal title={previewItem.names[locale]} onClose={() => setPreviewId(null)} closeLabel="×">
+        <Modal key={dialog?.generation} title={previewItem.names[locale]} onClose={closeDialog} closeLabel={x.close}>
           <div className="shop-item-preview py-2">
             <Preview item={previewItem} locale={locale} avatar={snap?.equipped.avatar ?? null} />
           </div>
-          <p className="mt-3 text-xs text-[var(--muted)]">{t.tabs[previewItem.kind]} · {salePrice(previewItem, day)} bodů</p>
+          <p className="mt-3 text-xs text-[var(--muted)]">{t.tabs[previewItem.kind]} · {shopBrowseText.points[locale].replace("{n}", String(itemPrice(previewItem)))}</p>
           {x.previewHint && <p className="mt-1 text-xs text-[var(--faint)]">{x.previewHint}</p>}
         </Modal>
       )}
 
       {historyOpen && (
-        <Modal title="Historie nákupů" onClose={() => setHistoryOpen(false)} closeLabel="×">
+        <Modal key={dialog?.generation} title={pt.history[locale]} onClose={closeDialog} closeLabel={x.close}>
           {history === null ? (
-            <p className="text-sm text-[var(--muted)]">Načítám…</p>
+            <p className="text-sm text-[var(--muted)]">{t.loading}</p>
           ) : history.length === 0 ? (
-            <p className="text-sm text-[var(--muted)]">Zatím nic. První nákup tě čeká.</p>
+            <p className="text-sm text-[var(--muted)]">{x.historyEmpty}</p>
           ) : (
             <ul className="flex flex-col gap-2 text-sm">
               {history.map((r) => (
                 <li key={r.id} className="flex justify-between gap-2 border-b border-[var(--g-line)] pb-2">
-                  <span>{historyLine(r)}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{historyLine(r)}</span>
                   <span className={r.amount > 0 ? "shrink-0 font-bold text-[var(--g-accent)]" : "shrink-0 text-[var(--muted)]"}>{r.amount > 0 ? "+" : ""}{r.amount}</span>
                 </li>
               ))}
@@ -970,25 +1160,30 @@ export function GammyShop({
       )}
 
       {giftItem && (
-        <Modal title={`${x.gift}: ${giftItem.names[locale]}`} onClose={() => setGiftId(null)} closeLabel="×">
+        <Modal key={dialog?.generation} title={x.giftTitle.replace("{name}", giftItem.names[locale])} onClose={() => { closeDialog(); setMsg((current) => current?.ok ? current : null); }} closeLabel={x.close}>
           <form
             className="flex flex-col gap-3"
             onSubmit={async (e) => {
               e.preventDefault();
+              const opened = e.currentTarget.closest("dialog");
               const ok = await post({ action: "gift", id: giftItem.id, email: giftEmail }, x.giftSent.replace("{name}", giftItem.names[locale]), `gift-${giftItem.id}`);
-              if (ok) setGiftId(null);
+              if (ok && opened?.open) opened.close();
             }}
           >
+            <p className="text-sm text-[var(--muted)]">{x.giftHint}</p>
             <input
               type="email"
               required
               value={giftEmail}
               onChange={(e) => setGiftEmail(e.target.value)}
-              placeholder="E-mail kamaráda"
-              className="rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm outline-none focus:border-[var(--g-accent)]"
+              placeholder={x.giftEmail}
+              aria-label={x.giftEmail}
+              autoComplete="off"
+              className="min-h-11 w-full min-w-0 rounded-full border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm outline-none focus:border-[var(--g-accent)]"
             />
-            <button type="submit" disabled={busy !== null} className="rounded-full accent-fill px-4 py-2 text-sm font-bold disabled:opacity-50">
-              {salePrice(giftItem, day)} · {x.gift}
+            {msg && !msg.ok && <p role="alert" className="rounded-lg bg-[#3a1212] px-3 py-2 text-sm text-[#ffb4b4]">{msg.text}</p>}
+            <button type="submit" disabled={busy !== null} className="min-h-11 rounded-full accent-fill px-4 py-2 text-sm font-bold disabled:opacity-50">
+              {x.giftSend.replace("{n}", String(itemPrice(giftItem)))}
             </button>
           </form>
         </Modal>

@@ -25,11 +25,12 @@ import { OffscreenPause } from "@/components/OffscreenPause";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { notFound } from "next/navigation";
-import { getNavigationGroups } from "@/lib/navigation";
+import { getNavigationGroups, getShortcutGroups } from "@/lib/navigation";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-init-script";
 import { ParentalGuard } from "@/components/ParentalGuard";
 import { getContactText } from "@/i18n/contact";
 import { getHomeText } from "@/i18n/home";
+import { getProText } from "@/i18n/pro";
 import { PixelSky } from "@/components/HomePixelScene";
 import { FooterScene } from "@/components/FooterScene";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, getFooterLinks } from "@/i18n/legal";
@@ -149,7 +150,7 @@ export default async function LocaleLayout({
             </Link>
             <div className="header-navigation">
               <NavTabs groups={groups} />
-              <HeaderShop locale={locale as Locale} label={dict.nav.shop} />
+              <HeaderShop locale={locale} label={getProText(locale).nav} />
               <MobileMenu locale={locale} groups={groups} t={menuText} />
             </div>
             <div className="header-actions">
@@ -171,7 +172,7 @@ export default async function LocaleLayout({
         <ParentalGuard locale={locale as Locale} />
         <SiteMotion />
         <OffscreenPause />
-        <GlobalShortcuts locale={locale} groups={groups} t={menuText} />
+        <GlobalShortcuts locale={locale} groups={getShortcutGroups(locale, groups)} t={menuText} />
         <main id="obsah" tabIndex={-1} className="world flex-1 outline-none">
           <ReturnNudge locale={locale as Locale}>{children}</ReturnNudge>
         </main>

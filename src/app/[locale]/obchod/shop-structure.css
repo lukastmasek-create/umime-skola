@@ -1,0 +1,221 @@
+/* Only the profile storefront uses this tighter counter and directory. */
+.shop-pcard[data-profile-store] {
+  --shop-inset: clamp(8px, 1.3vw, 1.15rem);
+  --shop-section-space: clamp(.65rem, 1.5vw, 1.15rem);
+  padding: clamp(.65rem, 1.6vw, 1.4rem) clamp(6px, 1.5vw, 1.5rem);
+}
+.shop-pcard[data-profile-store] > .gammy {
+  border-radius: 9px;
+  corner-shape: notch;
+  box-shadow: inset 0 2px #c9daff20, 0 4px var(--g-shadow);
+}
+
+/* Leave the arcade scenery still behind the shelves. Motion belongs to the
+   merchandise and controls, not a viewport-sized moving floor. */
+:root .shop-pcard[data-profile-store] .pbd :is(.pbd-floor-grid, .pbd-stars, .pbd-pixel) {
+  animation: none;
+}
+
+.profile-shop-sign {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .6rem 1rem;
+  padding: clamp(.65rem, 1.5vw, 1.15rem);
+  color: #fff3da;
+}
+.profile-shop-sign::before, .profile-shop-sign::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  clip-path: var(--shop-cut, var(--pixel-corner-cut));
+  z-index: -2;
+  background: linear-gradient(125deg, #ffd883, #ef8768 40%, #a494cf 75%, #83d6ff);
+}
+.profile-shop-sign::after {
+  inset: 2px 2px 4px;
+  z-index: -1;
+  background: linear-gradient(112deg, #422c42, #1d2c4d 47%, #13223f);
+  box-shadow: inset 0 2px #e1dcff25, inset 0 -3px #0a132c9e;
+}
+
+.profile-shop-sign > div:first-child {
+  display: grid;
+  grid-template-columns: clamp(4rem, 14vw, 8.5rem) minmax(0, 1fr);
+  align-items: center;
+  align-content: center;
+  gap: .25rem clamp(.6rem, 1.5vw, 1.1rem);
+}
+.profile-shop-sign > div:first-child::before {
+  content: "";
+  grid-row: 1 / 3;
+  min-block-size: 4rem;
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid #ffc981;
+  border-radius: 6px;
+  corner-shape: notch;
+  background: #192645 url("/home/overview/night-village/shop.webp?v=2") center / cover no-repeat;
+  image-rendering: pixelated;
+  box-shadow: 0 3px #0a132c;
+}
+.profile-shop-sign h1 { margin: 0; align-self: end; color: #ffdf97; font-weight: 720; }
+.profile-shop-sign p {
+  margin: 0;
+  align-self: start;
+  color: #e5ecfb;
+  font: 550 var(--type-ui)/var(--lh-snug) var(--font-copy);
+}
+
+.profile-shop-tools, .profile-shop-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  overflow-wrap: anywhere;
+}
+.profile-shop-links {
+  margin-block-start: var(--shop-section-space);
+  padding: var(--shop-inset);
+  border: 1px solid #667fa8;
+  border-radius: 9px;
+  corner-shape: notch;
+  background: #11253f;
+  box-shadow: inset 0 1px #b1c8f73b, 0 4px var(--g-shadow);
+}
+.profile-shop-tools > *, .profile-shop-links > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: .38rem .6rem;
+  border: 1px solid #7899c4;
+  border-radius: 6px;
+  corner-shape: notch;
+  color: #f5f6ff;
+  background: linear-gradient(#2d4c73, #203756);
+  box-shadow: inset 0 1px #dce8ff36, 0 3px #071226;
+  text-align: center;
+  text-decoration: none;
+  font: 750 var(--type-ui)/var(--lh-snug) var(--font-copy);
+}
+/* Shortcuts read as a row of destinations, not a row of text links. */
+.profile-shop-links > a {
+  flex: 1 1 10rem;
+  gap: .55rem;
+  justify-content: flex-start;
+  text-align: start;
+}
+.profile-shop-links > a > svg {
+  flex: none;
+  padding: 3px;
+  inline-size: 2rem;
+  block-size: 2rem;
+  background: #101f39;
+  box-shadow: inset 0 2px #071226, 0 1px #8eafd580;
+  border-radius: 4px;
+  corner-shape: notch;
+}
+.shop-pcard[data-profile-store] :is(.profile-shop-tools, .profile-shop-links) :is(a, button) {
+  text-decoration: none;
+}
+
+.profile-shop-tools > * { flex: 1 1 6rem; }
+.profile-shop-tools:has(button) .profile-shop-balance { flex-basis: 100%; }
+.profile-shop-tools .profile-shop-balance {
+  color: #ffe4a9;
+  background: #101f39;
+  box-shadow: inset 0 2px #071226;
+  font-variant-numeric: tabular-nums;
+}
+.profile-shop-tools .profile-shop-sign-in {
+  border-color: #fff0be;
+  background: linear-gradient(#ffe49a, #ffc446);
+  color: #211b2c;
+  box-shadow: inset 0 1px #fff3ce, 0 3px #855514;
+}
+.shop-pcard .gammy .profile-shop-tools :is(a, button):focus-visible,
+.profile-shop-links > a:focus-visible {
+  outline: 3px solid #ffd86b;
+  outline-offset: 3px;
+}
+
+@media (width < 27rem) {
+  .profile-shop-tools > * { padding-inline: .35rem; }
+  .profile-shop-sign > div:first-child::before { grid-row: 1; aspect-ratio: 1; }
+  .profile-shop-sign h1 { align-self: center; font-size: var(--type-h3); }
+  .profile-shop-sign p { grid-column: 1 / -1; margin-block-start: .2rem; }
+}
+@media (min-width: 46rem) {
+  .profile-shop-sign { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .profile-shop-tools { justify-content: end; }
+  .profile-shop-tools > * { flex: 0 1 auto; }
+}
+/* On wider screens, the same shop illustration fills the end of the
+   counter. The sign and its controls occupy their own opaque columns. */
+@media (min-width: 52rem) and (forced-colors: none) {
+  .profile-shop-sign {
+    --stall-width: min(31vw, 28rem);
+    padding-inline-start: var(--stall-width);
+    padding-block-start: max(1.25rem, 24px);
+    min-block-size: clamp(6.5rem, 11vw, 8.5rem);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .profile-shop-sign > div:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-shop-sign > div:first-child::before {
+    position: absolute;
+    grid-row: auto;
+    inset: 2px auto 4px 2px;
+    inline-size: var(--stall-width);
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background-position: center 32%;
+    clip-path: var(--shop-cut);
+    mask-image: linear-gradient(90deg, black 68%, transparent);
+    pointer-events: none;
+  }
+  /* A short stepped valance continues the awning over the counter. */
+  .profile-shop-sign > div:first-child::after {
+    content: "";
+    position: absolute;
+    inset: 2px 10px auto calc(var(--stall-width) - 1rem);
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23c55549' d='M0 0h24v8h-3v3h-4v2H7v-2H3V8H0z'/%3E%3Cpath fill='%23ffcb82' d='M24 0h24v8h-3v3h-4v2H31v-2h-4V8h-3z'/%3E%3Cpath fill='%23fff7e2' opacity='.28' d='M0 0h48v3H0z'/%3E%3C/svg%3E") repeat-x;
+    pointer-events: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.profile-shop-tools, .profile-shop-links) :is(a, button):hover {
+    border-color: #ffdc96;
+    box-shadow: inset 0 1px #dce8ff36, 0 4px #071226;
+    text-decoration: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .profile-shop-sign > div:first-child::before {
+    animation: shop-counter-arrive var(--dur-slow) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) :is(.profile-shop-tools, .profile-shop-links) :is(a, button) {
+    transition: translate var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover { translate: 0 -2px; }
+    }
+    &:active { translate: 0 2px; transition-duration: var(--dur-press); }
+  }
+}
+@keyframes shop-counter-arrive {
+  from { opacity: .6; translate: -4px 0; }
+}
+@media (forced-colors: active) {
+  .profile-shop-sign { background: Canvas; border: 1px solid CanvasText; }
+  .profile-shop-sign > div:first-child { grid-template-columns: minmax(0, 1fr); }
+  .profile-shop-sign::before, .profile-shop-sign::after, .profile-shop-sign > div:first-child::before { display: none; }
+}

@@ -277,7 +277,11 @@
 
 /* Forced colors removes the active row's background and inset marker. */
 @media (forced-colors: active) {
-  .site-header.chrome-px .chrome-menu-link[aria-current="page"] > span:first-child {
+  .site-header.chrome-px [data-nav-group="shop"] .chrome-menu-link[aria-current="page"] {
+    border-inline-start: 4px solid Highlight;
+    padding-inline-start: calc(.65rem - 3px);
+  }
+  .site-header.chrome-px .chrome-menu-link[aria-current="page"]:not([data-nav-group="shop"] *) > span:first-child {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: .2em;
@@ -819,9 +823,16 @@ body > footer.site-footer.chrome-px::before {
   .site-header.chrome-px .nav-group { white-space: normal; overflow-wrap: anywhere; }
 }
 
-@media (52rem <= width < 75rem) {
+/* Give the guest links their natural width before growing the wordmark.
+   If a label still needs to wrap, keep search clear of PRO and Menu. */
+@media (40rem <= width < 52rem) {
+  .site-header-in > .site-logo { flex: 1 1 7rem; max-inline-size: var(--header-wordmark-width); }
+  .site-header-in > .header-navigation { flex-shrink: 0; }
+  .site-header-in > .header-actions { flex-shrink: 1; }
+}
+
+@media (40rem <= width < 75rem) {
   .header-primary-nav .nav-ico,
-  .site-header.chrome-px .header-shop > span:last-child,
   .site-header.chrome-px button[aria-controls="language-menu"] > [aria-hidden],
   .site-header.chrome-px .header-register > [aria-hidden] { display: none; }
 }

@@ -13,6 +13,8 @@ import { getLiveText } from "@/i18n/live";
 import { getDailyQuizText } from "@/i18n/daily-quiz";
 import { getContactText } from "@/i18n/contact";
 import { getProText } from "@/i18n/pro";
+import { profileShopText } from "@/i18n/profile-shop";
+import { profileShopPath } from "@/lib/shop-profile";
 import { getProToolsText } from "@/i18n/pro-tools";
 import { getProTabsText } from "@/i18n/pro-tabs";
 import { getPlayerMarketText } from "@/i18n/player-market";
@@ -56,9 +58,9 @@ export function getNavigationGroups(locale: Locale, dict: Dictionary): Group[] {
     },
     {
       key: "shop",
-      label: getProText(locale).nav,
+      label: dict.nav.shop,
       items: [
-        { key: "pro", href: `/${locale}/pro`, label: getProText(locale).nav },
+        { key: "profile-shop", href: profileShopPath(locale), label: profileShopText.shop[locale], exact: true },
         { key: "rodina", href: `/${locale}/rodina`, label: getProTabsText(locale).tabs.rodina },
         { key: "skola", href: `/${locale}/skola`, label: getProTabsText(locale).tabs.skola },
       ],
@@ -98,4 +100,17 @@ export function getNavigationGroups(locale: Locale, dict: Dictionary): Group[] {
     { key: "settings", label: home.groups.settings, items: settings },
   ];
   return groups;
+}
+
+// The header now has a dedicated PRO button. Keep G → 3 → 1 pointing
+// to PRO and reuse all the other links, including the family and school plans.
+export function getShortcutGroups(locale: Locale, groups: Group[]): Group[] {
+  const label = getProText(locale).nav;
+  return groups.map((group) => group.key !== "shop" ? group : {
+    ...group,
+    label,
+    items: group.items.map((tab) => tab.key === "profile-shop"
+      ? { key: "pro", href: `/${locale}/pro`, label }
+      : tab),
+  });
 }
