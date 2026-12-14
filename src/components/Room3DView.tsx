@@ -1,147 +1,136 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { closeRoomDetail, getRoom3dText } from "@/i18n/room3d";
+import { Minus, Plus, RotateCcw, RotateCw, Scan } from "lucide-react";
+import { getRoom3dText, roomCamera } from "@/i18n/room3d";
 import { getAvatarModel } from "@/lib/avatars3d";
 import { getHeroLook } from "@/lib/hero";
-import { FURNITURE, ROOM_PERKS, roomEndlessBonus, roomXpBonus, type RoomState } from "@/lib/room";
+import { ALL_FURNITURE, roomPlaced, type RoomState } from "@/lib/room";
 import { useAccount } from "@/lib/use-account";
-import type { RoomHandle } from "@/lib/town3d/room3d";
+import type { CameraAction, RoomHandle } from "@/lib/town3d/room3d";
 import type { Locale } from "@/i18n/config";
+import "./room-camera.css";
 
-// Živý 3D pokoj: nábytek na svých místech, avatar chodí po pokoji; karta vybraného nábytku ukáže bonus a akci.
+const controls = [
+  ["left", RotateCcw, "ArrowLeft"],
+  ["right", RotateCw, "ArrowRight"],
+  ["reset", Scan, "Home"],
+  ["out", Minus, "-"],
+  ["in", Plus, "+"],
+] as const;
+
+// 3D i 2D používají stejný výběr a stejný panel nábytku. Kamera na výběru nezávisí.
 export function Room3DView({
   locale,
   room,
-  day,
-  busy,
-  onUse,
+  selectedId,
+  onPick,
   onFail,
 }: {
   locale: Locale;
   room: RoomState;
-  day: string;
-  busy: boolean;
-  onUse: (id: string) => Promise<number | null>;
+  selectedId: string | null;
+  onPick: (id: string) => void;
   onFail: () => void;
 }) {
-  const t = getRoom3dText(locale);
   const [account] = useAccount();
-  const avatar = account && account.loggedIn ? getAvatarModel(account.avatar) : null;
+  const avatar = account?.loggedIn ? getAvatarModel(account.avatar) : null;
+  const waiting = account === null;
   const box = useRef<HTMLDivElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const handle = useRef<RoomHandle | null>(null);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [gained, setGained] = useState<string | null>(null);
-  const placedKey = room.placed.filter(Boolean).join(",");
-  const failRef = useRef(onFail);
+  const [ready, setReady] = useState(false);
+  const placedKey = roomPlaced(room).join(",");
+  const selected = room.placed.includes(selectedId) ? selectedId : null;
+  const crafted = ALL_FURNITURE.some((f) => f.id === selected && f.craft);
+  // Import scény může doběhnout až po dalších úpravách pokoje.
+  const current = useRef({ onPick, onFail, placedKey, selected });
   useEffect(() => {
-    failRef.current = onFail;
+    current.current = { onPick, onFail, placedKey, selected };
   });
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el || account === null) return;
-    let alive = true;
-    let h: RoomHandle | null = null;
-    void import("@/lib/town3d/room3d").then(({ createRoom3D }) => {
-      if (!alive) return;
-      h = createRoom3D(el, { avatar, look: getHeroLook(), onPick: (id) => setPicked(id), onArrive: () => {} });
-      if (!h) return failRef.current();
-      handle.current = h;
-      h.setPlaced(placedKey.split(",").filter(Boolean));
-      h.labels((items) => {
-        const lbl = tip.current;
-        if (!lbl) return;
-        const on = items.find((i) => i.visible);
-        lbl.style.display = on ? "" : "none";
-        if (on) {
-          lbl.textContent = FURNITURE.find((f) => f.id === on.id)?.names[locale] ?? on.id;
-          lbl.style.transform = `translate(clamp(6px, ${on.x}px - 50%, 100cqw - 100% - 6px), clamp(6px, ${on.y}px - 100%, 100cqh - 100% - 6px))`;
-        }
-      });
-    });
-    return () => {
-      alive = false;
-      h?.dispose();
-      handle.current = null;
-    };
-    // stav nábytku se posílá zvlášť (setPlaced), scéna se kvůli němu nestaví znovu
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [avatar, account === null, locale]);
   useEffect(() => {
     handle.current?.setPlaced(placedKey.split(",").filter(Boolean));
   }, [placedKey]);
+  useEffect(() => {
+    handle.current?.select(selected);
+  }, [selected]);
 
-  const def = picked ? FURNITURE.find((f) => f.id === picked) : null;
-  const perk = picked ? ROOM_PERKS[picked] : undefined;
-  const isPlaced = picked ? room.placed.includes(picked) : false;
-  const usedToday = picked ? room.used[picked] === day : false;
-  const xpTest = roomXpBonus(room, "test");
-  const xpGame = roomXpBonus(room, "game");
-  const endless = Math.round(roomEndlessBonus(room) * 100);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || waiting) return;
+    let alive = true;
+    const fail = () => {
+      if (alive) current.current.onFail();
+    };
+    void import("@/lib/town3d/room3d").then(({ createRoom3D }) => {
+      if (!alive) return;
+      setReady(false);
+      const h = createRoom3D(el, {
+        avatar,
+        look: getHeroLook(),
+        onPick: (id) => current.current.onPick(id),
+        onReady: () => { if (alive) setReady(true); },
+        onFail: fail,
+        onLabel: (label) => {
+          const lbl = tip.current;
+          if (!lbl || !alive) return;
+          lbl.hidden = !label;
+          if (!label) return;
+          const name = ALL_FURNITURE.find((f) => f.id === label.id)?.names[locale] ?? label.id;
+          if (lbl.textContent !== name) lbl.textContent = name;
+          lbl.style.transform = `translate(clamp(6px, ${label.x}px - 50%, 100cqw - 100% - 6px), clamp(6px, ${label.y}px - 100%, 100cqh - 100% - 6px))`;
+        },
+      });
+      if (!h) return fail();
+      handle.current = h;
+      h.setPlaced(current.current.placedKey.split(",").filter(Boolean));
+      h.select(current.current.selected);
+    }).catch(fail);
+    return () => {
+      alive = false;
+      handle.current?.dispose();
+      handle.current = null;
+      if (tip.current) tip.current.hidden = true;
+    };
+  }, [avatar, waiting, locale]);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="room-viewport relative overflow-hidden">
-        <div ref={box} className="absolute inset-0 bg-[#2a2340]" />
-        <div ref={tip} className="pointer-events-none absolute left-0 top-0 max-w-[90%] rounded-lg border-2 border-[#16132b] bg-[#3a2a1a] px-2 py-0.5 text-xs font-extrabold text-[#ffe8b8]" style={{ display: "none" }} />
+    <div className="room-scene-3d">
+      <div className="room-viewport relative overflow-hidden" aria-busy={!ready}>
+        <div ref={box} aria-hidden="true" className="absolute inset-0" />
+        {!ready && <p className="room-3d-loading" role="status">{roomCamera.loading[locale]}</p>}
+        <div ref={tip} className="room-3d-label" aria-hidden="true" hidden />
       </div>
-      {def && (
-        <div className="card p-4">
-          <div className="flex items-center justify-between gap-3">
-            <p className="font-extrabold">
-              {def.names[locale]}
-            </p>
-            <button type="button" onClick={() => setPicked(null)} className="btn-bouncy room-action shrink-0" aria-label={closeRoomDetail[locale]}>
-              ✕
-            </button>
-          </div>
-          <ul className="mt-2 text-sm text-[var(--muted)]">
-            {perk?.xpTest ? <li>{t.perkXpTest.replace("{n}", String(perk.xpTest))}</li> : null}
-            {perk?.xpGame ? <li>{t.perkXpGame.replace("{n}", String(perk.xpGame))}</li> : null}
-            {perk?.endless ? <li>{t.perkEndless.replace("{n}", String(Math.round(perk.endless * 100)))}</li> : null}
-            {perk?.daily ? <li>{t.perkDaily.replace("{n}", String(perk.daily))}</li> : null}
-          </ul>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            {!isPlaced && <span className="text-xs font-semibold">{t.notPlaced}</span>}
-            {isPlaced && perk?.daily && (
-              <button
-                type="button"
-                disabled={busy || usedToday}
-                onClick={async () => {
-                  const n = await onUse(def.id);
-                  if (n) {
-                    setGained(t.gained.replace("{n}", String(n)));
-                    window.setTimeout(() => setGained(null), 2200);
-                  }
-                }}
-                className="btn-bouncy room-action room-buy"
-              >
-                {usedToday ? t.usedToday : t.use[def.id]}
-              </button>
-            )}
-            {perk?.link && t.go[def.id] && (
-              <Link href={`/${locale}${perk.link}`} className="btn-bouncy room-action room-buy">
-                {t.go[def.id]}
-              </Link>
-            )}
-            {gained && <span role="status" className="text-sm font-extrabold text-[var(--success-text)]">{gained}</span>}
-          </div>
-        </div>
-      )}
-      <div className="card grid gap-3 p-4">
-        <p className="text-[var(--muted)]">{t.hint}</p>
-        {(xpTest > 0 || xpGame > 0 || endless > 0) && (
-          <p className="flex flex-wrap items-center gap-3 text-sm font-bold">
-            <span>{t.bonuses}:</span>
-            {xpTest > 0 && <span className="room-points">{t.perkXpTest.replace("{n}", String(xpTest))}</span>}
-            {xpGame > 0 && <span className="room-points">{t.perkXpGame.replace("{n}", String(xpGame))}</span>}
-            {endless > 0 && <span className="room-points">{t.perkEndless.replace("{n}", String(endless))}</span>}
-          </p>
-        )}
+      <div
+        className="room-camera"
+        role="group"
+        aria-label={roomCamera.camera[locale]}
+        onKeyDown={(e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const action: CameraAction | undefined = controls.find(([, , key]) => key === e.key)?.[0];
+          if (!action) return;
+          e.preventDefault();
+          handle.current?.camera(action);
+        }}
+      >
+        {controls.map(([action, Icon, key]) => (
+          <button
+            key={action}
+            type="button"
+            className="btn-bouncy room-action"
+            data-camera={action}
+            disabled={!ready}
+            aria-label={roomCamera[action][locale]}
+            title={`${roomCamera[action][locale]} (${key})`}
+            aria-keyshortcuts={key === "+" ? "Plus" : key}
+            onClick={() => handle.current?.camera(action)}
+          >
+            <Icon size={21} strokeWidth={2.5} aria-hidden="true" />
+            {action === "reset" && <span>{roomCamera.reset[locale]}</span>}
+          </button>
+        ))}
       </div>
+      <p className="room-camera-hint">{crafted ? roomCamera.only2d[locale] : getRoom3dText(locale).hint}</p>
     </div>
   );
 }

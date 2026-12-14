@@ -19,22 +19,22 @@ export type Room3dText = {
 };
 
 const cs: Room3dText = {
-  hint: "Klikni na nábytek a avatar k němu dojde. Tažením otočíš pokoj, kolečkem přiblížíš.",
+  hint: "Vyber nábytek nebo místo na podlaze. Tažením do stran otočíš pokoj.",
   perkXpTest: "+{n} % XP v testech",
   perkXpGame: "+{n} % XP ve hrách",
   perkEndless: "nekonečné hry o {n} % rychlejší",
-  perkDaily: "+{n} bodů denně",
+  perkDaily: "+{n} b. denně",
   use: { aquarium: "Nakrmit rybičky", plant: "Zalít květinu", rocketbed: "Vyspat se", guitar: "Zahrát na kytaru", piano: "Zahrát na piano", telescope: "Pozorovat hvězdy", sofa: "Odpočinout si" },
   usedToday: "Dnes už hotovo, zítra zase.",
   go: { desk: "Učit se v kurzech", bookshelf: "Číst materiály", trophy: "Podívat se na žebříčky", arcade: "Hrát nekonečné hry", globe: "Otevřít mapu" },
   notPlaced: "Postav ho do pokoje a bude ti pomáhat.",
   bonuses: "Bonusy z pokoje",
-  gained: "+{n} bodů!",
+  gained: "+{n} b.",
   view2d: "2D",
   view3d: "3D",
 };
 const en: Room3dText = {
-  hint: "Click furniture and your avatar walks over. Drag to turn the room, scroll to zoom.",
+  hint: "Pick a piece of furniture or a spot on the floor. Drag sideways to turn the room.",
   perkXpTest: "+{n}% XP in tests",
   perkXpGame: "+{n}% XP in games",
   perkEndless: "endless games {n}% faster",
@@ -49,7 +49,7 @@ const en: Room3dText = {
   view3d: "3D",
 };
 const de: Room3dText = {
-  hint: "Klicke auf ein Möbelstück, dann geht dein Avatar hin. Ziehen dreht den Raum, Mausrad zoomt.",
+  hint: "Wähle ein Möbelstück oder eine Stelle auf dem Boden. Ziehe seitwärts, um das Zimmer zu drehen.",
   perkXpTest: "+{n} % XP in Tests",
   perkXpGame: "+{n} % XP in Spielen",
   perkEndless: "Endlosspiele {n} % schneller",
@@ -64,7 +64,7 @@ const de: Room3dText = {
   view3d: "3D",
 };
 const ru: Room3dText = {
-  hint: "Нажми на мебель, и аватар подойдёт к ней. Перетаскивай, чтобы повернуть комнату, колесом приближай.",
+  hint: "Выбери мебель или место на полу. Проведи вбок, чтобы повернуть комнату.",
   perkXpTest: "+{n} % XP в тестах",
   perkXpGame: "+{n} % XP в играх",
   perkEndless: "бесконечные игры на {n} % быстрее",
@@ -81,7 +81,7 @@ const ru: Room3dText = {
 const texts: Record<Locale, Room3dText> = {
   ...withFallbacks({ cs, en, de, ru }),
   uk: {
-    hint: "Клацни на меблі, і твій аватар підійде до неї. Тягни, щоб повернути кімнату, колесом наближай.",
+    hint: "Вибери меблі або місце на підлозі. Проведи вбік, щоб повернути кімнату.",
     perkXpTest: "+{n} % XP у тестах",
     perkXpGame: "+{n} % XP в іграх",
     perkEndless: "нескінченні ігри на {n} % швидші",
@@ -96,7 +96,7 @@ const texts: Record<Locale, Room3dText> = {
     view3d: "3D",
   },
   ja: {
-    hint: "家具をクリックすると、アバターがそこまで歩いていきます。ドラッグで部屋を回転、ホイールでズームできます。",
+    hint: "家具か床を選んでね。横にドラッグすると部屋が回るよ。",
     perkXpTest: "テストのXP +{n}%",
     perkXpGame: "ゲームのXP +{n}%",
     perkEndless: "エンドレスゲームが{n}%速くなる",
@@ -111,7 +111,7 @@ const texts: Record<Locale, Room3dText> = {
     view3d: "3D",
   },
   es: {
-    hint: "Haz clic en un mueble y tu avatar irá hasta él. Arrastra para girar la habitación y usa la rueda para acercar.",
+    hint: "Elige un mueble o un punto del suelo. Arrastra hacia un lado para girar la habitación.",
     perkXpTest: "+{n} % de XP en exámenes",
     perkXpGame: "+{n} % de XP en juegos",
     perkEndless: "juegos sin fin un {n} % más rápidos",
@@ -126,7 +126,7 @@ const texts: Record<Locale, Room3dText> = {
     view3d: "3D",
   },
   fr: {
-    hint: "Clique sur un meuble et ton avatar s'y rend. Fais glisser pour tourner la pièce, la molette pour zoomer.",
+    hint: "Choisis un meuble ou un endroit au sol. Glisse sur le côté pour faire pivoter la pièce.",
     perkXpTest: "+{n} % d'XP aux tests",
     perkXpGame: "+{n} % d'XP aux jeux",
     perkEndless: "jeux sans fin {n} % plus rapides",
@@ -143,3 +143,23 @@ const texts: Record<Locale, Room3dText> = {
 };
 export const closeRoomDetail = tr8("Zavřít", "Close", "Schließen", "Закрыть", "Закрити", "閉じる", "Cerrar", "Fermer");
 export const getRoom3dText = (locale: Locale) => texts[locale];
+
+export const roomCamera = {
+  camera: tr8("Ovládání kamery", "Camera controls", "Kamerasteuerung", "Управление камерой", "Керування камерою", "カメラ操作", "Controles de cámara", "Commandes de la caméra"),
+  left: tr8("Otočit doleva", "Turn left", "Nach links drehen", "Повернуть влево", "Повернути ліворуч", "左に回す", "Girar a la izquierda", "Tourner à gauche"),
+  right: tr8("Otočit doprava", "Turn right", "Nach rechts drehen", "Повернуть вправо", "Повернути праворуч", "右に回す", "Girar a la derecha", "Tourner à droite"),
+  reset: tr8("Celý pokoj", "Full room", "Ganzes Zimmer", "Вся комната", "Уся кімната", "部屋全体", "Vista completa", "Vue d’ensemble"),
+  out: tr8("Oddálit", "Zoom out", "Verkleinern", "Отдалить", "Віддалити", "縮小", "Alejar", "Dézoomer"),
+  in: tr8("Přiblížit", "Zoom in", "Vergrößern", "Приблизить", "Наблизити", "拡大", "Acercar", "Zoomer"),
+  loading: tr8("Načítám pokoj…", "Loading room…", "Zimmer lädt…", "Загрузка комнаты…", "Завантаження кімнати…", "部屋を読み込み中…", "Cargando habitación…", "Chargement de la chambre…"),
+  only2d: tr8(
+    "Tenhle kousek uvidíš ve 2D pohledu.",
+    "Switch to 2D to see this piece.",
+    "Diesen Gegenstand siehst du in der 2D-Ansicht.",
+    "Этот предмет виден в режиме 2D.",
+    "Цей предмет можна побачити в режимі 2D.",
+    "この家具は2Dで見られるよ。",
+    "Pasa a la vista 2D para ver este mueble.",
+    "Passe en 2D pour voir ce meuble.",
+  ),
+};

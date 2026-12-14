@@ -7,7 +7,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 // Živý 3D pokoj: místnost a nábytek z Blenderu (umime-art/blender/pokoj3d.py → public/room/3d), každý kus má své
 // přirozené místo jako ve skutečném pokoji. Po pokoji chodí hráčův avatar (poskakuje), klik na nábytek ho pošle
-// k němu a otevře akci (onPick), klik na podlahu ho tam pošle. Popisek nad nábytkem kreslí React (labels).
+// k němu a otevře akci (onPick), klik na podlahu ho tam pošle. Popisek nad nábytkem kreslí React (onLabel).
 
 export type RoomSpot = { x: number; z: number; ry: number };
 // x ∈ (-3,5; 3,5), z ∈ (-3; 3); zadní stěna s oknem je z = -3, levá stěna s dveřmi x = -3,5 (dveře kolem z = 1,8).
@@ -29,11 +29,12 @@ export const ROOM_SPOTS: Record<string, RoomSpot> = {
 const USE_DIST: Record<string, number> = { rocketbed: 1.0, desk: 1.35, sofa: 1.0, piano: 1.2, aquarium: 0.75, arcade: 0.9 };
 const FREE = { x0: -2.2, x1: 2.3, z0: -1.75, z1: 2.6 };
 
-export type RoomLabel = { id: string; x: number; y: number; visible: boolean };
+export type CameraAction = "left" | "right" | "reset" | "out" | "in";
+export type RoomLabel = { id: string; x: number; y: number };
 export type RoomHandle = {
   setPlaced: (ids: string[]) => void;
-  walkTo: (id: string) => void;
-  labels: (cb: (items: RoomLabel[]) => void) => void;
+  select: (id: string | null) => void;
+  camera: (action: CameraAction) => void;
   dispose: () => void;
 };
 
@@ -42,7 +43,14 @@ const clampFree = (x: number, z: number) => [THREE.MathUtils.clamp(x, FREE.x0, F
 
 export function createRoom3D(
   container: HTMLElement,
-  opts: { avatar: string | null; look: number; onPick: (id: string) => void; onArrive: (id: string) => void },
+  opts: {
+    avatar: string | null;
+    look: number;
+    onPick: (id: string) => void;
+    onLabel: (label: RoomLabel | null) => void;
+    onReady: () => void;
+    onFail: () => void;
+  },
 ): RoomHandle | null {
   const stage = createStage(container);
   if (!stage) return null;
@@ -52,17 +60,26 @@ export function createRoom3D(
   scene.environmentIntensity = 0.45;
   scene.background = new THREE.Color("#2a2340");
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
-  const cam = { theta: 0.62, phi: 0.62, dist: 11.5, target: new THREE.Vector3(0, 0.9, 0) };
+  const home = { theta: 0.62, phi: 0.62, dist: 11.5 };
+  const cam = { ...home, target: new THREE.Vector3(0, 0.9, 0) };
   // kamera plynule dohání tažení a kolečko (místo skoků po pixelech); při omezeném pohybu hned
   const view = { theta: cam.theta, phi: cam.phi, dist: cam.dist };
   const reduced = prefersReducedMotion();
+  if (reduced) stage.el.style.transition = "none";
+  let revealed = false;
+  let disposed = false;
+  let redraw = true;
+  const fail = () => {
+    if (!disposed) opts.onFail();
+  };
 
   // ---- světlo: denní z okna, teplá lampa
   scene.add(new THREE.HemisphereLight("#fff4e0", "#5a4030", 0.85));
   const sun = new THREE.DirectionalLight("#ffe8c8", 2.0);
   sun.position.set(2.5, 6, -6);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  const shadowSize = container.clientWidth < 640 ? 1024 : 2048;
+  sun.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 20 });
   sun.shadow.bias = -0.0006;
   scene.add(sun, sun.target);
@@ -88,11 +105,12 @@ export function createRoom3D(
     loads.push(
       loadGltf(MODEL(name))
         .then((g) => {
+          if (disposed) return;
           const r = prep(g.scene.clone(true), cast);
           r.position.set(x, 0, z);
           scene.add(r);
         })
-        .catch(() => {}),
+        .catch(() => { if (name === "mistnost") fail(); }),
     );
   add("mistnost", 0, 0, false);
   add("koberec", 0.3, 0.6, false);
@@ -112,7 +130,7 @@ export function createRoom3D(
     furn.set(id, g);
     loads.push(
       loadGltf(MODEL(id))
-        .then((gl) => g.add(prep(gl.scene.clone(true))))
+        .then((gl) => { if (!disposed) g.add(prep(gl.scene.clone(true))); })
         .catch(() => {}),
     );
   }
@@ -128,6 +146,7 @@ export function createRoom3D(
     loads.push(
       loadGltf(opts.avatar)
         .then((g) => {
+          if (disposed) return;
           const r = prep(cloneSkinned(g.scene));
           const size = new THREE.Box3().setFromObject(r).getSize(new THREE.Vector3());
           r.scale.multiplyScalar(1.15 / Math.max(0.01, size.y));
@@ -142,6 +161,7 @@ export function createRoom3D(
     loads.push(
       hero(opts.look)
         .then((f) => {
+          if (disposed) return;
           f.root.scale.multiplyScalar(1.2 / 1.6);
           f.root.rotation.y = -Math.PI / 2; // postava z městečka hledí k +x, ve skupině má hledět k +z
           heroRoot.add(f.root);
@@ -155,6 +175,7 @@ export function createRoom3D(
   // ---- chůze: přímo k cíli (volná plocha uprostřed), u nábytku se otočí k němu
   let target: THREE.Vector3 | null = null;
   let arriveId: string | null = null;
+  let selected: string | null = null;
   let idleT = 3;
   const standSpot = (id: string) => {
     const s = ROOM_SPOTS[id];
@@ -163,13 +184,16 @@ export function createRoom3D(
     return new THREE.Vector3(x, 0, z);
   };
   function walkTo(id: string) {
+    if (!furn.get(id)?.visible) return;
+    redraw = true;
     target = standSpot(id);
     arriveId = id;
   }
 
   // ---- ovládání
   const el = renderer.domElement;
-  el.style.touchAction = "none";
+  // Svislé gesto i přiblížení dvěma prsty patří stránce.
+  el.style.touchAction = "pan-y pinch-zoom";
   el.style.cursor = "grab";
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
@@ -189,57 +213,95 @@ export function createRoom3D(
     }
     return null;
   };
-  let drag: { x: number; y: number; moved: number } | null = null;
+  const turn = (step: number) => {
+    cam.theta = THREE.MathUtils.clamp(cam.theta + step, 0.05, 1.45);
+    redraw = true;
+  };
+  const zoom = (step: number) => {
+    cam.dist = THREE.MathUtils.clamp(cam.dist + step, 7, 16);
+    redraw = true;
+  };
+  let drag: { id: number; x: number; y: number; moved: number } | null = null;
+  const clearHover = () => {
+    hovered = null;
+    redraw = true;
+    el.style.cursor = "grab";
+  };
+  const cancel = (e: PointerEvent) => {
+    if (drag?.id !== e.pointerId) return;
+    drag = null;
+    clearHover();
+  };
   const onDown = (e: PointerEvent) => {
-    drag = { x: e.clientX, y: e.clientY, moved: 0 };
+    if (!e.isPrimary || e.button !== 0 || drag) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
+    hovered = null;
+    redraw = true;
+    el.style.cursor = "grabbing";
     el.setPointerCapture(e.pointerId);
   };
   const onMove = (e: PointerEvent) => {
     if (drag) {
+      if (e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.x;
       const dy = e.clientY - drag.y;
       drag.moved += Math.abs(dx) + Math.abs(dy);
       drag.x = e.clientX;
       drag.y = e.clientY;
-      cam.theta = THREE.MathUtils.clamp(cam.theta - dx * 0.005, 0.05, 1.45);
-      cam.phi = THREE.MathUtils.clamp(cam.phi + dy * 0.003, 0.3, 1.1);
+      if (drag.moved < 6) return;
+      turn(-dx * 0.005);
+      if (e.pointerType !== "touch") cam.phi = THREE.MathUtils.clamp(cam.phi + dy * 0.003, 0.3, 1.1);
       return;
     }
-    hovered = pickFurn(e);
+    if (e.pointerType === "touch") return;
+    const id = pickFurn(e);
+    if (hovered !== id) redraw = true;
+    hovered = id;
     el.style.cursor = hovered ? "pointer" : "grab";
   };
   const onUp = (e: PointerEvent) => {
-    const click = drag && drag.moved < 6;
-    drag = null;
-    if (!click) return;
+    if (!drag || drag.id !== e.pointerId) return;
+    const click = drag.moved < 6;
+    cancel(e);
+    const r = el.getBoundingClientRect();
+    if (!click || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
     const id = pickFurn(e);
     if (id) {
-      walkTo(id);
+      // Nový výběr se vrátí přes select() stejně jako volba na polici.
+      if (id === selected) walkTo(id);
       opts.onPick(id);
       return;
     }
-    toNdc(e);
     const p = ray.ray.intersectPlane(floorPlane, new THREE.Vector3());
-    if (p) {
+    if (p && Math.abs(p.x) <= 3.5 && Math.abs(p.z) <= 3) {
       const [x, z] = clampFree(p.x, p.z);
       target = new THREE.Vector3(x, 0, z);
       arriveId = null;
     }
   };
   const onWheel = (e: WheelEvent) => {
+    if (!e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
-    cam.dist = THREE.MathUtils.clamp(cam.dist * (1 + Math.sign(e.deltaY) * 0.08), 7, 16);
+    zoom(Math.sign(e.deltaY || e.deltaX) * 0.8);
   };
   el.addEventListener("pointerdown", onDown);
   el.addEventListener("pointermove", onMove);
   el.addEventListener("pointerup", onUp);
+  el.addEventListener("pointercancel", cancel);
+  el.addEventListener("lostpointercapture", cancel);
+  el.addEventListener("pointerleave", clearHover);
   el.addEventListener("wheel", onWheel, { passive: false });
+  el.addEventListener("webglcontextlost", fail);
 
+  let size = stage.size();
   const resize = () => {
-    const { w, h } = stage.size();
+    size = stage.size();
+    redraw = true;
+    const { w, h } = size;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w / h < 1 ? 56 : 38;
+    // Celá podlaha i zadní stěna se musí vejít také do téměř čtvercového výřezu.
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(0.45, 0.51 / camera.aspect)));
     camera.updateProjectionMatrix();
   };
   resize();
@@ -247,7 +309,7 @@ export function createRoom3D(
   ro.observe(container);
 
   // ---- smyčka
-  let labelCb: ((items: RoomLabel[]) => void) | null = null;
+  let lastLabel: RoomLabel | null = null;
   const v = new THREE.Vector3();
   let raf = 0;
   let last = performance.now();
@@ -257,10 +319,12 @@ export function createRoom3D(
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     // mimo obrazovku nebo na skryté záložce se nic nepočítá ani nekreslí
-    if (!stage.active()) return;
+    // Bez pohybu stačí přerenderovat po změně kamery, výběru nebo modelu.
+    if (!revealed || (reduced && !redraw) || !stage.active()) return;
+    redraw = false;
     time += dt;
     // samo se občas projde po pokoji
-    if (!target && (idleT -= dt) <= 0) {
+    if (!reduced && !selected && !target && (idleT -= dt) <= 0) {
       const [x, z] = clampFree(THREE.MathUtils.randFloat(FREE.x0, FREE.x1), THREE.MathUtils.randFloat(FREE.z0, FREE.z1));
       target = new THREE.Vector3(x, 0, z);
       idleT = 5 + Math.random() * 6;
@@ -270,7 +334,7 @@ export function createRoom3D(
       const d = v.copy(target).sub(heroRoot.position);
       d.y = 0;
       const len = d.length();
-      const step = 1.6 * dt;
+      const step = reduced ? len : 1.6 * dt;
       if (len <= step) {
         heroRoot.position.x = target.x;
         heroRoot.position.z = target.z;
@@ -278,7 +342,7 @@ export function createRoom3D(
         if (arriveId) {
           const s = ROOM_SPOTS[arriveId];
           heroRoot.rotation.y = Math.atan2(s.x - heroRoot.position.x, s.z - heroRoot.position.z);
-          opts.onArrive(arriveId);
+          idleT = 5;
           arriveId = null;
         }
       } else {
@@ -291,11 +355,13 @@ export function createRoom3D(
     heroRoot.position.y = walking && !figurePose ? Math.abs(Math.sin(time * 9)) * 0.08 : 0;
     heroRoot.rotation.z = walking && !figurePose ? Math.sin(time * 9) * 0.06 : 0;
     figurePose?.(walking ? "chuze" : "stoji");
-    figureUpdate?.(dt);
-    (mixer as THREE.AnimationMixer | null)?.update(dt);
+    if (!reduced) {
+      figureUpdate?.(dt);
+      (mixer as THREE.AnimationMixer | null)?.update(dt);
+    }
     for (const [id, g] of furn) {
       if (!g.visible) continue;
-      const hs = damp(hoverScale.get(id) ?? 1, id === hovered ? 1.03 : 1, 10, dt);
+      const hs = reduced ? 1 : damp(hoverScale.get(id) ?? 1, id === (hovered ?? selected) ? 1.04 : 1, 10, dt);
       hoverScale.set(id, hs);
       let a = appear.get(id) ?? 1;
       if (a < 1) {
@@ -304,26 +370,37 @@ export function createRoom3D(
       }
       g.scale.setScalar(hs * (a < 1 ? Math.max(0.001, easeOutBack(Math.max(0, a))) : 1));
     }
-    const lam = reduced ? 1000 : 9;
-    view.theta = damp(view.theta, cam.theta, lam, dt);
-    view.phi = damp(view.phi, cam.phi, lam, dt);
-    view.dist = damp(view.dist, cam.dist, lam, dt);
+    view.theta = reduced ? cam.theta : damp(view.theta, cam.theta, 9, dt);
+    view.phi = reduced ? cam.phi : damp(view.phi, cam.phi, 9, dt);
+    view.dist = reduced ? cam.dist : damp(view.dist, cam.dist, 9, dt);
     camera.position.set(cam.target.x + Math.sin(view.theta) * Math.cos(view.phi) * view.dist, cam.target.y + Math.sin(view.phi) * view.dist, cam.target.z + Math.cos(view.theta) * Math.cos(view.phi) * view.dist);
     camera.lookAt(cam.target);
     renderer.render(scene, camera);
-    if (labelCb) {
-      const r = el.getBoundingClientRect();
-      labelCb(
-        [...furn].map(([id, g]) => {
-          v.set(g.position.x, 2.1, g.position.z).project(camera);
-          return { id, x: ((v.x + 1) / 2) * r.width, y: ((1 - v.y) / 2) * r.height, visible: g.visible && id === hovered && v.z < 1 };
-        }),
-      );
+    // Promítat jen jeden popisek; žádné čtení layoutu ani zápis do DOM v klidu.
+    const id = hovered ?? selected;
+    if (id && furn.get(id)?.visible) {
+      const s = ROOM_SPOTS[id];
+      v.set(s.x, 2.1, s.z).project(camera);
+      if (Math.abs(v.x) <= 1 && v.z < 1 && v.y >= -1) {
+        const x = Math.round(((v.x + 1) / 2) * size.w);
+        const y = Math.round(((1 - v.y) / 2) * size.h);
+        if (!lastLabel || id !== lastLabel.id || x !== lastLabel.x || y !== lastLabel.y) {
+          lastLabel = { id, x, y };
+          opts.onLabel(lastLabel);
+        }
+        return;
+      }
+    }
+    if (lastLabel) {
+      lastLabel = null;
+      opts.onLabel(null);
     }
   };
   // shadery a textury se připraví předem, ať první snímek po odkrytí nezadrhne
-  let revealed = false;
-  void Promise.race([Promise.all(loads), new Promise((r) => window.setTimeout(r, 4000))])
+  let timer: number;
+  const deadline = new Promise<void>((resolve) => { timer = window.setTimeout(resolve, 4000); });
+  const models = Promise.all(loads.map((load) => load.then(() => { redraw = true; })));
+  void Promise.race([models, deadline])
     .then(() => {
       if (disposed) return;
       resize();
@@ -332,12 +409,14 @@ export function createRoom3D(
       precompile(renderer, scene, camera);
       revealed = true;
       stage.el.style.opacity = "1";
-    });
+      window.clearTimeout(timer);
+      opts.onReady();
+    }).catch(fail);
   raf = requestAnimationFrame(frame);
-  let disposed = false;
 
   return {
     setPlaced(ids) {
+      redraw = true;
       for (const [id, g] of furn) {
         const on = ids.includes(id);
         // až po odkrytí scény: nově postavený kus naskočí s pružinou, při prvním načtení už stojí
@@ -349,18 +428,34 @@ export function createRoom3D(
         g.visible = on;
       }
     },
-    walkTo,
-    labels(cb) {
-      labelCb = cb;
+    select(id) {
+      redraw = true;
+      selected = id && furn.get(id)?.visible ? id : null;
+      if (selected) walkTo(selected);
+      else if (arriveId) {
+        target = null;
+        arriveId = null;
+      }
+    },
+    camera(action) {
+      clearHover();
+      if (action === "reset") Object.assign(cam, home);
+      else if (action === "left" || action === "right") turn(action === "left" ? 0.23 : -0.23);
+      else zoom(action === "in" ? -1.25 : 1.25);
     },
     dispose() {
       disposed = true;
+      window.clearTimeout(timer);
       cancelAnimationFrame(raf);
       ro.disconnect();
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", cancel);
+      el.removeEventListener("lostpointercapture", cancel);
+      el.removeEventListener("pointerleave", clearHover);
       el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("webglcontextlost", fail);
       stage.dispose([scene]);
     },
   };

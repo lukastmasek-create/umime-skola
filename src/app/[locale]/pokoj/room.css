@@ -8,44 +8,130 @@
   --edge: #4a6297;
   --border-soft: #5777a3;
   --shadow-ink: #050c20;
-  --success-text: #91efc9;
+  --room-gold: #ffda7c;
+  --room-mint: #91efc9;
+  --room-sky: #98d7ff;
+  --success-text: var(--room-mint);
   --danger: #ffb4a1;
   --focus-ring: #ffe083;
   --radius-card: 9px;
   --radius-btn: 6px;
   color: var(--foreground);
   overflow-wrap: anywhere;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: min(100%, 74rem);
+  margin-inline: auto;
+  padding: clamp(.85rem, 2vw, 1.6rem) clamp(.65rem, 2vw, 1.5rem) 2.5rem;
 }
 
 .room-page .card {
-  background: linear-gradient(155deg, #1d2e54, var(--surface) 80%);
+  /* The global dark card gradient is translucent; keep the forest behind a solid base. */
+  background: linear-gradient(155deg, #1d2e54, transparent 80%) var(--surface);
   box-shadow: inset 0 2px #ffffff12, 0 4px var(--shadow-ink);
 }
+
+/* One compact ledge: the room, not a second explanation, is the main event. */
+.room-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  padding: clamp(.75rem, 1.6vw, 1.15rem);
+  border: 2px solid #5579aa;
+  border-top-color: var(--room-sky);
+  border-radius: var(--radius-card);
+  corner-shape: notch;
+  background: linear-gradient(130deg, #1d3d5b, #142646 60%, #121e3a);
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px #07122c80, 0 4px var(--shadow-ink);
+}
+
+.room-nameplate {
+  display: flex;
+  flex: 1 1 26rem;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+}
+
+.room-heading h1 {
+  margin: 0;
+  flex: 1 1 9rem;
+  font: 700 var(--type-h3)/var(--lh-heading) var(--font-heading);
+  text-wrap: balance;
+}
+
+.room-heading p {
+  margin: 0;
+  flex-basis: 100%;
+  max-width: var(--measure);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+.room-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 18rem;
+  gap: .6rem;
+  min-width: 0;
+}
+
+.room-page .room-tabs .room-action {
+  flex: 1 1 auto;
+  padding: .5rem .75rem;
+}
+
+.room-heading.room-welcome {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(23rem, 100%), 1fr));
+  gap: 1.5rem;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background: radial-gradient(ellipse at 82% 50%, #524050, transparent 50%), linear-gradient(130deg, #1d3d5b, #121e3a);
+}
+.room-invite {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.room-invite h1 { font-size: var(--type-h2); }
+.room-preview {
+  position: relative;
+  width: min(100%, 32rem);
+  justify-self: center;
+  background: url("/room/iso.webp?v=2") center / contain no-repeat;
+}
+.room-preview img { position: absolute; }
 
 .room-page .room-action {
   min-height: 44px;
   min-width: 44px;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: .65rem 1rem;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font: 700 var(--type-ui)/1.35 var(--font-copy);
+  text-align: center;
   text-decoration: none;
+  white-space: normal;
   color: var(--foreground);
   background: #273f6e;
-  border-color: #7495d5;
-  box-shadow: inset 0 2px #ffffff21, 0 3px #070e24;
+  border: 2px solid #7495d5;
+  border-radius: var(--radius-btn);
+  box-shadow: inset 0 2px #ffffff21, inset 0 -2px #06122842, 0 3px var(--shadow-ink);
 }
 
 .room-page .room-buy {
-  background: #374ac6;
-  border-color: #94a8ff;
+  color: #0c3028;
+  background: linear-gradient(#acffe1, var(--room-mint));
+  border-color: #ceffed;
 }
 
 .room-page .room-action[aria-pressed="true"] {
-  background: linear-gradient(#ffe69e, #ffc855);
+  background: linear-gradient(#ffe69e, var(--room-gold));
   border-color: #fff1bd;
   color: #201835;
 }
@@ -54,15 +140,22 @@
   color: #bdd0eb;
   background: #243457;
   border-color: #526785;
+  filter: none;
 }
 
 .room-page .room-action:not(:disabled):hover {
   border-color: #fff3cc;
-  outline: none;
 }
+.room-page .room-action:hover:not(:focus-visible) { outline: none; }
 .room-page .room-action:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
+}
+.room-page .room-action:not(:disabled):active {
+  box-shadow: inset 0 3px #07122650, 0 1px var(--shadow-ink);
+}
+@media (forced-colors: active) {
+  .room-page .room-action[aria-pressed="true"] { border: 3px double Highlight; }
 }
 
 .room-points,
@@ -73,8 +166,58 @@
   border-radius: 6px;
   corner-shape: notch;
 }
-.room-points { color: #ffdf90; }
+.room-points { color: var(--room-gold); font-variant-numeric: tabular-nums; }
+.room-nameplate .room-points {
+  max-width: 100%;
+  padding: .4rem .65rem;
+  border-color: #a5834b;
+  box-shadow: inset 0 3px #050c2080;
+  font: 700 var(--type-ui)/1.35 var(--font-copy);
+  font-variant-numeric: tabular-nums;
+}
 .room-hint { color: var(--muted); }
+
+.room-inspector .room-feedback {
+  padding: .65rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  corner-shape: notch;
+  font-weight: 700;
+  color: var(--room-mint);
+  background: #0c3535;
+}
+.room-inspector .room-feedback[role="alert"] {
+  color: var(--danger);
+  background: #411f30;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .room-feedback[role="status"] {
+    animation: room-receive .32s ease-out;
+  }
+  :root:not([data-motion="off"]) .room-stage[data-celebrate="true"]::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 101;
+    border: 2px solid var(--room-mint);
+    box-shadow: inset 0 0 1.4rem #91efc985;
+    background:
+      radial-gradient(circle at 5% 12%, #ffffcf 2px, transparent 3px),
+      radial-gradient(circle at 7% 7%, var(--room-mint) 1px, transparent 2px),
+      radial-gradient(circle at 95% 84%, #ffffcf 2px, transparent 3px);
+    opacity: 0;
+    animation: room-glint .85s ease-out;
+  }
+}
+@keyframes room-receive {
+  from { opacity: .4; transform: translateY(4px); }
+}
+@keyframes room-glint {
+  0%, 100% { opacity: 0; }
+  24% { opacity: 1; }
+}
 
 .room-viewport {
   container-type: size;
@@ -83,10 +226,4 @@
   border: 2px solid var(--edge);
   border-radius: var(--radius-card);
   box-shadow: 0 4px var(--shadow-ink);
-}
-
-@media (width < 44rem) {
-  .room-toolbar > div { flex: 1 1 100%; }
-  .room-toolbar .room-action { flex: 1 0 auto; max-width: 100%; }
-  .room-toolbar .room-points { flex: auto; text-align: center; }
 }

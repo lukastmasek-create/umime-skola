@@ -1,0 +1,177 @@
+.room-album {
+  --album-gold: #ffda7c;
+  --album-blue: #152949;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  container: room-album / inline-size;
+}
+.room-album [data-rarity="common"] { --foil: #8fe6ca; }
+.room-album [data-rarity="rare"] { --foil: #8dccff; }
+.room-album [data-rarity="epic"] { --foil: var(--album-gold); }
+
+.room-album-overview {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  corner-shape: notch;
+  padding: clamp(1rem, 3vw, 1.55rem);
+  background: linear-gradient(135deg, #20395c, var(--surface) 72%);
+  box-shadow: inset 0 3px #ffffff18, 0 4px var(--shadow-ink);
+}
+.room-album-progress { display: grid; flex: 1; min-width: 0; gap: .75rem; }
+.room-album-progress h2, .room-album-shelf h3 {
+  font: 800 1.4rem/1.25 var(--font-heading), var(--font-copy);
+  color: var(--foreground);
+}
+.room-album-track {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 5px;
+  background: #07162f;
+}
+.room-album-track i { flex: 1; height: .7rem; background: #385079; border-radius: 2px; }
+.room-album-track i[data-earned] { background: linear-gradient(#a6ffe4, #49bf9b); }
+.room-album-track i[data-earned][data-milestone] { background: var(--album-gold); }
+.room-album-stats, .room-album-filters, .room-album-shelf h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+.room-album-stats > *, .room-album-shelf h3 span, .room-album-filters button span {
+  padding: .2rem .55rem;
+  border-radius: 5px;
+  background: #091932;
+  color: var(--muted);
+  font: 700 1rem/1.35 var(--font-copy);
+}
+.room-album-stats strong { color: var(--album-gold); }
+.room-album-progress p { line-height: 1.5; }
+.room-album-progress summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: .5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.room-album-progress details p { font-size: 1rem; color: var(--muted); }
+.room-album button, .room-album .room-album-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .55rem .85rem;
+  border: 1px solid #7996c7;
+  border-radius: 6px;
+  corner-shape: notch;
+  background: #263f66;
+  color: var(--foreground);
+  box-shadow: inset 0 2px #ffffff1e, 0 3px var(--shadow-ink);
+  text-align: center;
+  text-decoration: none;
+  font: 750 1rem/1.35 var(--font-copy);
+  cursor: pointer;
+}
+.room-album .room-album-link {
+  justify-self: start;
+  border-color: #ffedba;
+  background: linear-gradient(#ffdf87, #ffc446);
+  color: #201835;
+}
+.room-album button:disabled { background: var(--surface); color: var(--muted); cursor: default; }
+.room-album button[aria-pressed="true"] { border-color: var(--album-gold); color: var(--album-gold); background: #3a3251; }
+.room-album :is(button:enabled, .room-album-link):hover { border-color: var(--foreground); }
+.room-album :is(button, a, summary):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
+.room-album-display { display: grid; gap: .9rem; flex: 0 0 11rem; }
+.room-album-showpiece, .room-album-shelf li {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .8rem .45rem;
+  border: 2px solid color-mix(in srgb, var(--foil) 72%, var(--album-blue));
+  border-radius: 9px;
+  corner-shape: notch;
+  background:
+    linear-gradient(120deg, transparent 10%, #ffffff12 26%, transparent 36%),
+    radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--foil) 26%, var(--album-blue)), var(--album-blue) 70%);
+  box-shadow: inset 0 0 0 3px #0e1c36, inset 0 0 0 4px #ffffff20, 0 4px var(--shadow-ink);
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.room-album-showpiece { padding: 1.15rem .75rem; color: var(--foil); }
+.room-album-showpiece strong { font-size: 1.2rem; color: var(--foreground); }
+.room-album-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  font-size: 2.45rem;
+  line-height: 1.2;
+  color: var(--foil);
+  filter: drop-shadow(0 3px 0 #07132788);
+}
+.room-album-showpiece .room-album-icon { font-size: 3.75rem; }
+.room-album-filters { gap: .65rem; }
+.room-album-filters button span { padding-inline: .4rem; }
+.room-album-shelf h3 { margin-bottom: .85rem; color: var(--foil); }
+.room-album-shelf ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.3rem), 1fr));
+  gap: 1rem .8rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.room-album-shelf li:not([data-owned]) {
+  color: #bdcce6;
+  border-color: color-mix(in srgb, var(--foil) 35%, #294368);
+  background: repeating-linear-gradient(45deg, #101e39 0 7px, #132340 7px 14px);
+}
+.room-album-shelf li:not([data-owned]) .room-album-icon { font-family: var(--font-heading), var(--font-copy); }
+.room-album-shelf li { justify-content: flex-start; }
+.room-album-index {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .15rem;
+  padding-inline: .2rem;
+  color: var(--foil);
+  font-weight: 750;
+}
+.room-album-copies { padding-inline: .25rem; border-radius: 4px; background: #0a162b; }
+
+@container room-album (width < 31rem) {
+  .room-album-overview { flex-direction: column; align-items: stretch; }
+  .room-album-progress h2 { font-size: 1.25rem; }
+  .room-album-display { flex: auto; }
+  .room-album-showpiece { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; gap: .25rem .7rem; text-align: start; }
+  .room-album-showpiece .room-album-icon { grid-row: span 2; font-size: 2.5rem; }
+  .room-album .room-album-link { justify-self: stretch; }
+  .room-album-filters button { flex: 1 1 auto; padding-inline: .6rem; }
+}
+@container room-album (width < 17.4rem) {
+  .room-album-shelf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .55rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .room-album-showpiece .room-album-icon { animation: album-show 240ms ease-out; }
+  :root:not([data-motion="off"]) .room-album :is(button, .room-album-link) { transition: translate 140ms ease-out; }
+  :root:not([data-motion="off"]) .room-album :is(button:enabled, .room-album-link):active { translate: 0 2px; }
+}
+@keyframes album-show { from { transform: translateY(3px) scale(.9); } }

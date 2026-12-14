@@ -29,6 +29,14 @@ The site combines a dark navy arcade/forest world with warm illustrated statione
 - Courses: taxonomy and localized dictionaries drive subject colors and Icon illustrations. Preserve readable controls and search rather than copying decorative promo layouts into learning exercises.
 - Shop: UčímePRO takes the direct header shortcut; the existing profile cosmetics shop is linked in the header Menu. Use the existing points catalogue at `/obchod?sekce=profil` as a focused storefront, with illustrated shelf signs and merchandise previews, visible point prices, and searchable avatar, frame, background and title categories. Put wider shop services behind clear onward links instead of mounting those sections on the profile route. Keep balances, product actions and sign-in return intact. Use stepped navy surfaces with shelf-specific accents, readable wrapping and short compositor-friendly motion that respects both motion settings. Show selected buttons with an inset fill, rim or check rather than underlining the label. The unfiltered shop and separate player market keep their existing purpose and purchase rules.
 
+## Přídavky: room and collections (2026-12-14)
+
+Pokoj puts the illustrated scene first, with a compact balance and room/collection navigation. Keep the forest dark and use raised, lightly notched controls with cream labels, gold for the current tool and mint for a confirmed success. Browsing and decorating have different states. Selecting a furnishing inspects it; choosing a spot in the 2D editor previews a placement before a separate confirmation. Keep moving and storing explicit, with no silent replacement or loss of ownership. Show the real price and balance before purchase. The 2D and 3D views share furniture actions and daily interactions; avoid making any action depend on dragging or WebGL. Use labeled camera buttons, a reset, and a 2D fallback. Acknowledge actual server-confirmed changes, not clicks, and honor both motion preferences.
+
+Sbírka karet keeps its direct `/pokoj?tab=cards` link. Present owned designs as a collection, separate unique finds from duplicates, and show existing XP bonuses and the next real milestone. Keep missing cards discoverable without inventing rewards or changing how cards are earned.
+
+Trh hráčů gives browsing and new offers different views. Keep points and prices legible, group the filters with the catalog, and show both sides of a swap before any confirmation. Preserve the existing offer caps, permissions and trading rules. Do not mix the player market with the profile cosmetics shop.
+
 ## Site-wide refresh (2026-12-04)
 
 ### Coded page backdrops
