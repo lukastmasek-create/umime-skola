@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import { getContactText } from "@/i18n/contact";
 import { TurnstileWidget, type TurnstileHandle } from "@/components/TurnstileWidget";
 import {
@@ -20,6 +20,17 @@ import {
 
 const ICON: Record<ContactCategory, string> = { support: "", partner: "", school: "" };
 const input = "w-full scroll-mt-24 rounded-xl border-2 bg-[var(--surface)] px-3 py-2 text-sm";
+
+const messageMinimum = tr8(
+  `Alespoň ${MESSAGE_MIN} znaků`,
+  `At least ${MESSAGE_MIN} characters`,
+  `Mindestens ${MESSAGE_MIN} Zeichen`,
+  `Не менее ${MESSAGE_MIN} символов`,
+  `Щонайменше ${MESSAGE_MIN} символів`,
+  `${MESSAGE_MIN}文字以上`,
+  `Al menos ${MESSAGE_MIN} caracteres`,
+  `Au moins ${MESSAGE_MIN} caractères`,
+);
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; email: string } | { kind: "error"; text: string; field?: string; focusSummary?: boolean };
 
@@ -266,9 +277,10 @@ export function ContactForm({
               placeholder={t.topics[def.id].placeholder}
               {...fieldAttributes("message-short")}
             />
-            <span id={messageCountId} className="self-end font-mono text-xs text-[var(--faint)]">
-              {message.length} / {MESSAGE_MAX}
-            </span>
+            <div id={messageCountId} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
+              <span>{messageMinimum[locale]}</span>
+              <span className="ml-auto font-mono">{message.length} / {MESSAGE_MAX}</span>
+            </div>
           </div>
 
           {/* Past na roboty: lidé pole nevidí. */}
