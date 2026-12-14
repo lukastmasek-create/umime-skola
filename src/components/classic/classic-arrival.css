@@ -119,6 +119,35 @@
   to { transform: translateX(-100%); }
 }
 
+/* Separate travel from the turn so the sideways easing never restarts.
+   Keep the level slide above on browsers without container trigonometry. */
+@supports (translate: 100%) and (transform: rotate(atan2(1cqw, 1cqh))) {
+  .classic-guide-stage .classic-wipe { container-type: size; }
+
+  .classic-guide-stage .classic-wipe-sheet {
+    /* Limit the lean at both extremes: long mobile boards and wide reviews.
+       Zoom uniformly just enough to keep the top and bottom edges covered. */
+    --wipe-tilt: min(3.5deg, atan2(32cqw, 100cqh), atan2(12cqh, 100cqw));
+    --wipe-aspect: tan(atan2(100cqw, 100cqh));
+    --wipe-overscan: calc(1.001 / (cos(var(--wipe-tilt)) - var(--wipe-aspect) * sin(var(--wipe-tilt))));
+    /* Keep rotate/scale separate from translate through CSS minification. */
+    --wipe-level: rotate(0deg) scale(1);
+    --wipe-turn: rotate(calc(-1 * var(--wipe-tilt))) scale(var(--wipe-overscan));
+  }
+
+  @keyframes classic-wipe-cover {
+    from { translate: 100%; transform: var(--wipe-level); }
+    50% { transform: var(--wipe-turn); }
+    to { translate: 0; transform: var(--wipe-level); }
+  }
+
+  @keyframes classic-wipe-reveal {
+    from, 5% { translate: 0; transform: var(--wipe-level); }
+    52.5% { transform: var(--wipe-turn); }
+    to { translate: -100%; transform: var(--wipe-level); }
+  }
+}
+
 @keyframes classic-rim-spark {
   from { transform: translateX(-56%); opacity: 0; }
   18%, 72% { opacity: 1; }
