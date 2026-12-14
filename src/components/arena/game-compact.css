@@ -24,6 +24,21 @@
   gap: .375rem .5rem;
 }
 
+/* A pill-sized notch cuts the hover outline through the course toolbar labels.
+   Persistent games draw their own stepped controls. */
+.game-page-scenery:not(.persistent-game) .game-page :is(.game-page-toolbar, .fs-bar):has(> a) > :is(a, button) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border-radius: 6px !important;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.game-page-scenery:not(.persistent-game) .game-page :is(.game-page-toolbar, .fs-bar):has(> a) > :focus-visible {
+  outline: 3px solid var(--game-gold);
+  outline-offset: 3px;
+}
+
 @media (pointer: fine) {
   .game-page-scenery .game-page :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
     min-height: 2.25rem;
