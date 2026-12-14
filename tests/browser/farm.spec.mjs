@@ -100,14 +100,63 @@ test("Farma retries an outage and rolls back a rejected plant even if resync fai
   await expect(plot).toBeEnabled();
 });
 
-test("Farma tabs support the keyboard and field controls fit narrow and wide layouts", async ({ page }) => {
+test.describe("Farma on touch screens", () => {
+  test.use({ hasTouch: true, viewport: { width: 360, height: 800 } });
+
+  test("harvest takes priority, then planting and a shortcut to the silo", async ({ page }) => {
+    const posts = [];
+    await page.route(api, route => {
+      if (route.request().method() === "POST") posts.push(route.request().postDataJSON());
+      const json = posts.length
+        ? snapshot({ stock: { wheat: 1 }, xp: 1 })
+        : snapshot({ plot: { crop: "wheat", plantedAt: Date.now() - 3 * 60_000 } });
+      return route.fulfill({ json });
+    });
+    await page.goto(farm);
+    const actions = page.locator(".farm-actions");
+    // A repeat tap on Harvest must not plant seeds in the newly emptied field.
+    const plant = actions.getByRole("button").nth(0);
+    const harvest = actions.getByRole("button").nth(1);
+    await expect(plant).toHaveAccessibleName(/^Zasadit/);
+    await expect(plant).toBeEnabled();
+    await expect(harvest).toHaveAccessibleName(/^Sklidit/);
+    await expect(harvest).toHaveClass(/\bfarm-primary\b/);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(harvest).toBeInViewport({ ratio: 0.95 });
+    const finish = button => button.evaluate(el => [null, "::before", "::after"].map(layer => {
+      const style = getComputedStyle(el, layer);
+      return [style.backgroundColor, style.backgroundImage, style.boxShadow];
+    }));
+    expect(await finish(harvest)).not.toEqual(await finish(plant));
+
+    await harvest.tap();
+    await expect.poll(() => posts).toEqual([{ action: "harvestAll" }]);
+    await expect(harvest).toHaveAccessibleName(/^Sklidit/);
+    await expect(harvest).toBeDisabled();
+    await expect(plant).toHaveClass(/\bfarm-primary\b/);
+    await expect(plant).toBeEnabled();
+    await actions.locator(".farm-jump").tap();
+    const silo = page.getByRole("tab", { name: /^Sýpka/ });
+    await expect(silo).toBeFocused();
+    await expect(silo).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("button", { name: /Prodat vše/ })).toBeEnabled();
+  });
+});
+
+test("Farma tabs support the keyboard and light theme controls fit narrow and wide layouts", async ({ page }) => {
   await page.route(api, route => route.fulfill({ json: snapshot() }));
+  await page.addInitScript(() => localStorage.setItem("theme", "light"));
   await page.goto("/fr/stale-hry/farma");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   const tabs = page.locator(".farm-tabs").getByRole("tab");
   await expect(tabs).toHaveCount(4);
   await tabs.first().press("End");
   await expect(tabs.last()).toBeFocused();
   await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.first()).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(tabs.last()).toBeFocused();
   await tabs.last().press("Home");
   await expect(tabs.first()).toBeFocused();
   await page.locator(".farm-locked summary").click();
@@ -123,8 +172,10 @@ test("Farma tabs support the keyboard and field controls fit narrow and wide lay
         || el.scrollWidth > el.clientWidth + 1;
     }).map(el => el.textContent));
     expect(clipped, "Controls at " + width + "px").toEqual([]);
+    const actions = await page.locator(".farm-actions").boundingBox();
     const seeds = await page.locator(".farm-seed-panel").boundingBox();
     const plots = await page.locator(".farm-plot-panel").boundingBox();
+    expect(actions.y + actions.height).toBeLessThanOrEqual(Math.min(seeds.y, plots.y) + 1);
     if (width < 400) expect(seeds.y + seeds.height <= plots.y || plots.y + plots.height <= seeds.y).toBe(true);
     else expect(seeds.x + seeds.width <= plots.x || plots.x + plots.width <= seeds.x).toBe(true);
   }

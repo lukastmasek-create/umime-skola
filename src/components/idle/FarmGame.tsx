@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { eventLabel } from "@/i18n/events";
 import { getFarmText } from "@/i18n/farm";
 import { authEntryHref } from "@/lib/auth-next";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -47,9 +48,9 @@ import {
   type ItemId,
   type Order,
 } from "@/lib/idle/farm";
-import { EventPill, type EventInfo } from "@/components/idle/EventPill";
+import type { EventInfo } from "@/components/idle/EventPill";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
-import { tr8, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
 import { VoxelBurst } from "./VoxelBurst";
 
@@ -71,9 +72,6 @@ type Mutation = {
   body: Record<string, unknown>;
   okText?: (gained: NonNullable<Payload["gained"]>) => string | null;
 };
-
-const RETRY = tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Повторить", "Спробувати ще раз", "再試行", "Reintentar", "Réessayer");
-const LOCKED_SEEDS = tr8("Zamčená semínka", "Locked seeds", "Gesperrtes Saatgut", "Закрытые семена", "Заблоковане насіння", "未解放の種", "Semillas bloqueadas", "Graines verrouillées");
 
 const EMOJI: Record<string, string> = {
   wheat: "🌾", corn: "🌽", carrot: "🥕", tomato: "🍅", strawberry: "🍓", pumpkin: "🎃", potato: "🥔", sunflower: "🌻", apple: "🍎", grapes: "🍇",
@@ -282,11 +280,8 @@ export function FarmGame({ locale }: { locale: Locale }) {
 
   const header = (
     <header className="farm-hero">
-      <h1 className="type-display">
-        <span className="farm-hero-mark"><Ico e="🌾" size="1.5rem" /></span>
-        {t.title}
-      </h1>
-      <p>{t.subtitle}</p>
+      <h1 className="type-display">{t.title}</h1>
+      {load !== "ready" && <p>{t.subtitle}</p>}
     </header>
   );
 
@@ -318,17 +313,18 @@ export function FarmGame({ locale }: { locale: Locale }) {
         <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
           <p role="status">{t.unavailable}</p>
           <button type="button" className="login-prompt-action" onClick={() => { setLoad("loading"); void refresh(); }}>
-            {RETRY[locale]}
+            {t.retry}
           </button>
         </div>
       </div>
     );
   }
 
-  const { state, points, learningBonus, bonuses } = view.data;
+  const { state, points, learningBonus, bonuses, event } = view.data;
   const info = levelInfo(state.xp);
   const { level } = info;
   const seed = cropDef(picked).level <= level ? picked : "wheat";
+  const selectedCrop = cropDef(seed).names[locale];
   const price = seedPrice(state, seed);
   const emptyPlots = state.plots.filter((plot) => !plot).length;
   const plantCount = Math.min(emptyPlots, price === 0 ? 1 : Math.floor(state.coins / price));
@@ -337,6 +333,12 @@ export function FarmGame({ locale }: { locale: Locale }) {
   const capacity = siloCapacity(state);
   const used = stockTotal(state);
   const ripeCount = state.plots.filter((p) => isRipe(p, clock, learningBonus)).length;
+  const harvestable = Math.min(ripeCount, Math.max(0, capacity - used));
+  const siloBlocked = ripeCount > 0 && !harvestable;
+  const priority = harvestable ? "harvest" : plantCount && !siloBlocked ? "plant" : "stock";
+  const nextRipe = state.plots.reduce((ms, plot) => plot
+    ? Math.min(ms, plot.plantedAt + growMs(plot.crop, learningBonus) - clock)
+    : ms, Infinity);
   const readyAnimals = ANIMALS.reduce((s, a) => s + animalReady(a.id, state.animals[a.id], clock, learningBonus), 0);
   const itemName = (id: ItemId) => (isCrop(id) ? cropDef(id).names[locale] : PRODUCTS.find((p) => p.id === id)!.names[locale]);
   const canDeliver = (o: Order) => o.items.every((i) => (state.stock[i.item] ?? 0) >= i.qty);
@@ -344,13 +346,15 @@ export function FarmGame({ locale }: { locale: Locale }) {
   const stockEntries = (Object.entries(state.stock) as [ItemId, number][]).filter(([, q]) => q > 0);
   const stockValue = stockEntries.reduce((s, [id, q]) => s + itemPrice(id) * q, 0);
   const levelLabel = fill(t.level, { n: level });
-  const speedSources = bonuses ? [
-    bonuses.learning > 0 && `📚 ${fill(t.bonusLearning, { n: Math.round(bonuses.learning * 100) })}`,
-    bonuses.pet > 0 && `🐾 ${fill(t.bonusPet, { n: Math.round(bonuses.pet * 100) })}`,
-    bonuses.city > 0 && `🏙️ ${fill(t.bonusCity, { n: Math.round(bonuses.city * 100) })}`,
-    (bonuses.event ?? 0) > 0 && `🎉 ${Math.round((bonuses.event ?? 0) * 100)} %`,
-    (bonuses.boost ?? 0) > 0 && `🎮 ${Math.round((bonuses.boost ?? 0) * 100)} %`,
-  ].filter((source) => typeof source === "string") : [];
+  const eventName = event?.events ? eventLabel(event.events, event.focus, locale) : "";
+  const eventBonus = bonuses?.event ?? event?.total ?? 0;
+  const speedSources = [
+    bonuses && bonuses.learning > 0 && fill(t.bonusLearning, { n: Math.round(bonuses.learning * 100) }),
+    bonuses && bonuses.pet > 0 && fill(t.bonusPet, { n: Math.round(bonuses.pet * 100) }),
+    bonuses && bonuses.city > 0 && fill(t.bonusCity, { n: Math.round(bonuses.city * 100) }),
+    eventBonus > 0 && [fill(t.bonusEvent, { n: Math.round(eventBonus * 100) }), eventName].filter(Boolean).join(" · "),
+    bonuses?.boost && fill(t.bonusBoost, { n: Math.round(bonuses.boost * 100) }),
+  ].filter((source) => typeof source === "string");
 
   const badge = (n: number) =>
     n > 0 ? <span className="ml-1.5 rounded-full bg-[var(--accent-500)] px-1.5 py-0.5 text-xs font-bold text-[#28182d]">{n}</span> : null;
@@ -361,6 +365,11 @@ export function FarmGame({ locale }: { locale: Locale }) {
     { id: "silo", label: t.tabs.silo, n: 0 },
     { id: "orders", label: t.tabs.orders, n: deliverable },
   ];
+
+  function focusTab(id: Tab) {
+    setTab(id);
+    document.getElementById(`${tabsId}-tab-${id}`)?.focus();
+  }
 
   const panelProps = (id: Tab) => ({
     id: `${tabsId}-panel-${id}`,
@@ -389,7 +398,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
         <strong className="farm-seed-name">{c.names[locale]}</strong>
         <span className="farm-seed-meta">
           {isLocked ? (
-            <span><Ico e="🔒" /> {fill(t.levelNeeded, { n: c.level })}</span>
+            <span>{fill(t.levelNeeded, { n: c.level })}</span>
           ) : (
             <>
               <span><Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{seedPrice(state, c.id)}</span>
@@ -404,45 +413,47 @@ export function FarmGame({ locale }: { locale: Locale }) {
 
   return (
     <div>
-      {header}
+      <div className="farm-overview">
+        {header}
 
-      <div className="card farm-hud">
-        <dl className="farm-wallet">
-          <div>
-            <dt><Ico e="🪙" /> {t.coins}</dt>
-            <dd>{state.coins.toLocaleString(locale)}</dd>
+        <div className="card farm-hud">
+          <dl className="farm-wallet">
+            <div>
+              <dt>{t.coins}</dt>
+              <dd>{state.coins.toLocaleString(locale)}</dd>
+            </div>
+            <div>
+              <dt>{t.points}</dt>
+              <dd>{points.toLocaleString(locale)}</dd>
+            </div>
+          </dl>
+          <div className="farm-level">
+            <div className="farm-level-label">
+              <strong>{levelLabel}</strong>
+              <span>{info.maxed ? t.maxLevel : fill(t.toNext, { n: info.needed - info.intoLevel })}</span>
+            </div>
+            <div
+              className="farm-level-meter"
+              role="progressbar"
+              aria-label={levelLabel}
+              aria-valuenow={info.percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div className="idle-game-meter h-full bg-[var(--accent-green)]" style={{ width: `${info.percent}%` }} />
+            </div>
           </div>
-          <div>
-            <dt><Ico e="⭐" /> {t.points}</dt>
-            <dd>{points.toLocaleString(locale)}</dd>
-          </div>
-        </dl>
-        <div className="farm-level">
-          <div className="farm-level-label">
-            <strong>{levelLabel}</strong>
-            <span>{info.maxed ? t.maxLevel : fill(t.toNext, { n: info.needed - info.intoLevel })}</span>
-          </div>
-          <div
-            className="farm-level-meter"
-            role="progressbar"
-            aria-label={levelLabel}
-            aria-valuenow={info.percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <div className="idle-game-meter h-full bg-[var(--accent-green)]" style={{ width: `${info.percent}%` }} />
-          </div>
-        </div>
-        <div className="farm-bonuses">
-          <EventPill event={view.data.event} locale={locale} />
           {learningBonus > 0 && (
-            <div className="farm-speed" title={t.speedHint}>
-              <strong><Ico e="⚡" /> {fill(t.speedBonus, { n: Math.round(learningBonus * 100) })}</strong>
-              {speedSources.length > 0 && (
-                <ul>
-                  {speedSources.map((source) => <li key={source}><EmojiText text={source} /></li>)}
-                </ul>
-              )}
+            <div className="farm-bonuses">
+              <details className="farm-speed">
+                <summary>{fill(t.speedBonus, { n: Math.round(learningBonus * 100) })}</summary>
+                {speedSources.length > 0 && (
+                  <ul>
+                    {speedSources.map((source) => <li key={source}>{source}</li>)}
+                  </ul>
+                )}
+                <p>{t.speedHint}</p>
+              </details>
             </div>
           )}
         </div>
@@ -468,8 +479,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                 : null;
               if (next === null) return;
               event.preventDefault();
-              setTab(tabs[next].id);
-              event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+              focusTab(tabs[next].id);
             }}
           >
             {x.label}
@@ -480,40 +490,67 @@ export function FarmGame({ locale }: { locale: Locale }) {
 
       <div {...panelProps("field")}>
         {tab === "field" && <div className="farm-field">
-          <section className="card farm-seed-panel">
-            <h2 className="type-h3">{t.seedsTitle}</h2>
-            <p className="mb-3 text-sm text-[var(--muted)]">{t.seedHint}</p>
+          <div className="farm-actions" role="group" aria-label={t.tabs.field}>
+            <button
+              type="button"
+              disabled={busy || plantCount === 0}
+              onClick={() => act({ action: "plantAll", crop: seed }, (s, n) => plantAll(s, seed, n), () => t.toast.planted)}
+              className={`btn-bouncy farm-plant ${priority === "plant" ? "farm-primary" : "farm-secondary"}`}
+            >
+              {t.plantAll}
+              <span>
+                {plantCount > 0 && `${plantCount}× `}{selectedCrop}
+                {plantCount > 0 && <> · <Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{plantCount * price}</>}
+              </span>
+            </button>
+            <button
+              type="button"
+              disabled={busy || !harvestable}
+              onClick={() => act({ action: "harvestAll" }, harvestAll, (g) => fill(t.toast.harvested, { n: g.items ?? 0 }))}
+              className={`btn-bouncy farm-harvest ${priority === "harvest" ? "farm-primary" : "farm-secondary"}`}
+            >
+              {t.harvestAll} {harvestable > 0 && `(${harvestable})`}
+              {nextRipe > 0 && Number.isFinite(nextRipe) && (
+                <span className="farm-next">{fill(t.growing, { t: formatLeft(nextRipe, t) })}</span>
+              )}
+            </button>
+            {used > 0 && (
+              <button
+                type="button"
+                onClick={() => focusTab(deliverable ? "orders" : "silo")}
+                className={`btn-bouncy farm-jump ${priority === "stock" ? "farm-primary" : "farm-secondary"}`}
+              >
+                {deliverable ? `${t.tabs.orders} (${deliverable})` : fill(t.siloUsed, { a: used, b: capacity })}
+              </button>
+            )}
+            {siloBlocked ? (
+              <p className="farm-note" role="status">{t.errors["silo-full"]}</p>
+            ) : emptyPlots > 0 && !plantCount && (
+              <p className="farm-note" role="status">{t.errors["not-enough-coins"]}</p>
+            )}
+          </div>
+
+          <section className="card farm-seed-panel" aria-labelledby={`${tabsId}-seeds`}>
+            <div className="farm-section-head">
+              <h2 id={`${tabsId}-seeds`} className="type-h3">{t.seedsTitle}</h2>
+              <details className="farm-help">
+                <summary>{t.howToPlay}</summary>
+                <p>{t.subtitle} {t.seedHint}</p>
+              </details>
+            </div>
             <div className="farm-crop-grid">{unlocked.map(renderSeed)}</div>
             {locked.length > 0 && (
               <details className="farm-locked">
-                <summary><Ico e="🔒" /> {LOCKED_SEEDS[locale]} ({locked.length})</summary>
+                <summary>{t.lockedSeeds} ({locked.length})</summary>
                 <div className="farm-crop-grid">{locked.map(renderSeed)}</div>
               </details>
             )}
           </section>
 
-          <section className="card farm-plot-panel" aria-label={t.tabs.field}>
-            <div className="farm-actions">
-              <button
-                type="button"
-                disabled={busy || ripeCount === 0}
-                onClick={() => act({ action: "harvestAll" }, (s, n, b) => harvestAll(s, n, b), (g) => fill(t.toast.harvested, { n: g.items ?? 0 }))}
-                className="btn-bouncy accent-fill px-4 py-2 font-bold [--control-accent:var(--game-mint)] disabled:opacity-50"
-              >
-                <Ico e="🧺" /> {t.harvestAll} {ripeCount > 0 && `(${ripeCount})`}
-              </button>
-              <button
-                type="button"
-                disabled={busy || plantCount === 0}
-                onClick={() => act({ action: "plantAll", crop: seed }, (s, n) => plantAll(s, seed, n), () => t.toast.planted)}
-                className="btn-bouncy accent-fill px-4 py-2 font-bold [--control-accent:var(--game-gold)]"
-              >
-                <Ico e="🌱" /> {t.plantAll}
-                {plantCount > 0 && <span>{plantCount}× {cropDef(seed).names[locale]} · <Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{plantCount * price}</span>}
-              </button>
+          <section className="card farm-plot-panel" aria-labelledby={`${tabsId}-plots`}>
+            <div className="farm-section-head">
+              <h2 id={`${tabsId}-plots`} className="type-h3">{t.plotsTitle}</h2>
             </div>
-
-            {emptyPlots > 0 && !plantCount && <p className="mb-2" role="status">{t.errors["not-enough-coins"]}</p>}
             <div className="farm-plot-grid">
               {state.plots.map((plot, i) => {
                 const progress = plotProgress(plot, clock, learningBonus);
@@ -523,8 +560,8 @@ export function FarmGame({ locale }: { locale: Locale }) {
                 const left = plot ? formatLeft((1 - progress) * growMs(plot.crop, learningBonus), t) : "";
                 const cropName = cropDef(plot?.crop ?? seed).names[locale];
                 const label = plot
-                  ? `${cropName}: ${ripe ? t.ripe : fill(t.growing, { t: left })} · ${i + 1}`
-                  : `${t.emptyPlot} ${i + 1} · ${cropName} · ${t.coins}: ${price}`;
+                  ? `${cropName}: ${ripe ? t.harvest : fill(t.growing, { t: left })} · ${i + 1}`
+                  : `${t.plant} · ${cropName} · ${t.emptyPlot} ${i + 1} · ${t.coins}: ${price}`;
                 return (
                   <div key={i} className="relative">
                     <button
@@ -565,19 +602,19 @@ export function FarmGame({ locale }: { locale: Locale }) {
                         )}
                       </span>
                       <span className="farm-plot-label">
-                        {plot ? <>{cropName}<br />{ripe ? `✓ ${t.ripe}` : left}</> : t.emptyPlot}
+                        {plot ? <>{cropName}<br />{ripe ? t.harvest : left}</> : t.plant}
                       </span>
                     </button>
                     {plot && !ripe && points >= FERTILIZE_POINTS_COST && (
                       <button
                         type="button"
-                        title={`${t.fertilize.replace("{n}", String(FERTILIZE_POINTS_COST))}. ${t.fertilizeHint}`}
+                        title={t.fertilizeHint}
                         aria-label={`${fill(t.fertilize, { n: FERTILIZE_POINTS_COST })} · ${cropName} · ${i + 1}`}
                         disabled={busy}
                         onClick={() => act({ action: "fertilize", plot: i }, undefined, () => t.toast.fertilized)}
                         className="farm-fertilize flex items-center justify-center border-2 border-[var(--edge)] bg-[var(--accent-yellow)] text-sm leading-none hover:brightness-110"
                       >
-                        <Ico e="⚡" /> {FERTILIZE_POINTS_COST} <Ico e="⭐" />
+                        {fill(t.fertilize, { n: FERTILIZE_POINTS_COST })}
                       </button>
                     )}
                   </div>
@@ -590,8 +627,8 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   disabled={busy || level < plotLevel(state.plots.length) || state.coins < plotCost(state.plots.length)}
                   className="farm-plot-buy"
                 >
-                  <span className="text-2xl"><Ico e="➕" /></span>
-                  <span><EmojiText text={level < plotLevel(state.plots.length) ? `🔒 ${fill(t.levelNeeded, { n: plotLevel(state.plots.length) })}` : fill(t.buyPlot, { n: `🪙 ${plotCost(state.plots.length)}` })} /></span>
+                  <span><EmojiText text={fill(t.buyPlot, { n: `🪙 ${plotCost(state.plots.length)}` })} /></span>
+                  {level < plotLevel(state.plots.length) && <span>{fill(t.levelNeeded, { n: plotLevel(state.plots.length) })}</span>}
                 </button>
               )}
             </div>
@@ -612,9 +649,9 @@ export function FarmGame({ locale }: { locale: Locale }) {
               type="button"
               disabled={busy || readyAnimals === 0}
               onClick={() => act({ action: "collectAll" }, (s, n, b) => collectAll(s, n, b), (g) => fill(t.toast.collected, { n: g.items ?? 0 }))}
-              className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+              className="btn-bouncy farm-primary px-4 py-2 font-bold"
             >
-              <Ico e="🧺" /> {t.collectAll}
+              {t.collectAll}
             </button>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -634,8 +671,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                     <div className="min-w-0">
                       <h3 className="font-bold leading-tight">{a.names[locale]}</h3>
                       <p className="text-xs text-[var(--muted)]">{fill(t.owned, { n: owned, max: MAX_ANIMALS_PER_KIND })}</p>
-                      <p className="mt-1 flex items-center gap-1 text-xs text-[var(--muted)]">
-                        <Sprite src={itemSprite(a.product)} name={a.product} className="h-5 w-5" />
+                      <p className="mt-1 text-xs text-[var(--muted)]">
                         {fill(t.makes, { name: PRODUCTS.find((p) => p.id === a.product)!.names[locale], t: formatLeft(interval, t) })}
                       </p>
                     </div>
@@ -654,7 +690,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                         type="button"
                         disabled={busy}
                         onClick={() => act({ action: "collect", animal: a.id }, (s, n, b) => collect(s, a.id, n, b), (g) => fill(t.toast.collected, { n: g.items ?? 0 }))}
-                        className="btn-bouncy flex-1 accent-fill px-3 py-2 text-sm font-bold"
+                        className="btn-bouncy farm-secondary flex-1 px-3 py-2 font-bold"
                       >
                         {fill(t.collect, { n: ready })}
                       </button>
@@ -663,9 +699,9 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       type="button"
                       disabled={busy || locked || owned >= MAX_ANIMALS_PER_KIND || state.coins < price}
                       onClick={() => act({ action: "buyAnimal", animal: a.id }, undefined, () => t.toast.bought)}
-                      className="btn-bouncy flex-1 bg-[var(--surface)] px-3 py-2 text-sm font-bold disabled:opacity-45"
+                      className="btn-bouncy farm-secondary flex-1 px-3 py-2 font-bold"
                     >
-                      <EmojiText text={locked ? `🔒 ${fill(t.levelNeeded, { n: a.level })}` : owned >= MAX_ANIMALS_PER_KIND ? t.maxAnimals : fill(t.buyAnimal, { n: `🪙 ${price}` })} />
+                      <EmojiText text={locked ? fill(t.levelNeeded, { n: a.level }) : owned >= MAX_ANIMALS_PER_KIND ? t.maxAnimals : fill(t.buyAnimal, { n: `🪙 ${price}` })} />
                     </button>
                   </div>
                 </article>
@@ -690,17 +726,17 @@ export function FarmGame({ locale }: { locale: Locale }) {
                 type="button"
                 disabled={busy || stockEntries.length === 0}
                 onClick={() => act({ action: "sell", item: "all" }, (s) => sell(s, "all"), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
-                className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+                className="btn-bouncy farm-primary px-4 py-2 font-bold"
               >
-                <Ico e="💰" /> {fill(t.sellAll, { n: stockValue })}
+                <EmojiText text={fill(t.sellAll, { n: `🪙 ${stockValue}` })} />
               </button>
               <button
                 type="button"
                 disabled={busy || state.siloUpgrades >= MAX_SILO_UPGRADES || state.coins < siloUpgradeCost(state.siloUpgrades)}
                 onClick={() => act({ action: "upgradeSilo" }, undefined, () => t.toast.upgraded)}
-                className="btn-bouncy bg-[var(--surface)] px-4 py-2 text-sm font-bold disabled:opacity-45"
+                className="btn-bouncy farm-secondary px-4 py-2 font-bold"
               >
-                <EmojiText text={state.siloUpgrades >= MAX_SILO_UPGRADES ? t.maxSilo : `🏗️ ${fill(t.upgradeSilo, { n: `🪙 ${siloUpgradeCost(state.siloUpgrades)}`, cap: SILO_STEP })}`} />
+                <EmojiText text={state.siloUpgrades >= MAX_SILO_UPGRADES ? t.maxSilo : fill(t.upgradeSilo, { n: `🪙 ${siloUpgradeCost(state.siloUpgrades)}`, cap: SILO_STEP })} />
               </button>
             </div>
           </div>
@@ -721,7 +757,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                     type="button"
                     disabled={busy}
                     onClick={() => act({ action: "sell", item: id }, (s) => sell(s, id), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
-                    className="btn-bouncy shrink-0 accent-fill px-3 py-1.5 text-xs font-bold"
+                    className="btn-bouncy farm-secondary shrink-0 px-3 py-1.5 font-bold"
                   >
                     <EmojiText text={fill(t.sell, { n: `🪙 ${itemPrice(id) * qty}` })} />
                   </button>
@@ -759,15 +795,15 @@ export function FarmGame({ locale }: { locale: Locale }) {
                     })}
                   </ul>
                   <p className="text-sm font-semibold">
-                    {t.reward}: <Ico e="🪙" /> {o.coins} · <Ico e="✨" /> {o.xp}
+                    {t.reward}: <Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{o.coins} · {o.xp} XP
                   </p>
                   <button
                     type="button"
                     disabled={busy || !ok}
                     onClick={() => act({ action: "deliver", order: o.id }, undefined, (g) => fill(t.toast.delivered, { n: g.coins ?? o.coins }))}
-                    className="btn-bouncy mt-auto bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+                    className="btn-bouncy farm-primary mt-auto px-4 py-2 font-bold"
                   >
-                    <Ico e="📦" /> {t.deliver}
+                    {t.deliver}
                   </button>
                 </article>
               );
