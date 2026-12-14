@@ -11,6 +11,7 @@ import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
 type Cell = [number, number];
+const sameCell = (a: Cell, b: Cell) => a[0] === b[0] && a[1] === b[1];
 
 // A crossing belongs to every solved word, not just the most recent one.
 function foundFill(colors: string[]) {
@@ -50,14 +51,14 @@ export function WordSearch({
 
   const [anchor, setAnchor] = useState<Cell | null>(null);
   const [cur, setCur] = useState<Cell | null>(null);
-  const [found, setFound] = useState<number[]>([]);
+  const [found, setFound] = useState<Map<number, Cell[]>>(() => new Map());
   const [last, setLast] = useState<{ ok: boolean; i: number; n: number } | null>(null);
   const [tries, setTries] = useState(0);
   const board = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; start: Cell; end: Cell; pending: Cell | null } | null>(null);
   const [cursor, setCursor] = useState<Cell>([0, 0]);
   const [clue, setClue] = useState(0);
-  const finished = !!puzzle && found.length === puzzle.placed.length;
+  const finished = !!puzzle && found.size === puzzle.placed.length;
   const { seconds, reset } = useTimer(!!puzzle && !finished);
   const { phase: finishPhase, showResults } = useClassicFinish(finished, last?.ok === true);
 
@@ -66,9 +67,9 @@ export function WordSearch({
   const size = grid.length;
 
   const foundCells = new Map<string, string[]>();
-  found.forEach((wi) => {
+  found.forEach((path, wi) => {
     const color = questionColor(wi + 1);
-    placed[wi].cells.forEach(([r, c]) => {
+    path.forEach(([r, c]) => {
       const key = `${r},${c}`;
       foundCells.set(key, [...(foundCells.get(key) ?? []), color]);
     });
@@ -87,13 +88,29 @@ export function WordSearch({
     drag.current = null;
     if (finished) return;
     const cells = lineCells(a, b);
-    const text = cells.map(([r, c]) => grid[r][c]).join("");
-    const reversed = [...text].reverse().join("");
-    const idx = placed.findIndex((p, i) => !found.includes(i) && (p.word === text || p.word === reversed));
-    if (idx >= 0 && cells.length > 1) {
-      setFound((f) => [...f, idx]);
+    // Resolve the actual line before spelling: KOS and SOK can both be clues.
+    // Also accept incidental matches (LES inside PRALES) and paint that path.
+    const onPath = (from: Cell, to: Cell) => placed.findIndex(({ cells: path }) =>
+      sameCell(path[0], from) && sameCell(path[path.length - 1], to),
+    );
+    const direct = onPath(a, b);
+    const reverse = onPath(b, a);
+    let idx: number;
+    if (direct >= 0 || reverse >= 0) {
+      // Opposite answers may share the whole line. Prefer the selected clue,
+      // but never use a solved line to award a different word elsewhere.
+      const order = reverse === clue ? [reverse, direct] : [direct, reverse];
+      idx = order.find((i) => i >= 0 && !found.has(i)) ?? -1;
+    } else {
+      const match = (word: string) => placed.findIndex((p, i) => !found.has(i) && p.word === word);
+      const text = cells.map(([r, c]) => grid[r][c]).join("");
+      idx = match(text);
+      if (idx < 0) idx = match([...text].reverse().join(""));
+    }
+    if (idx >= 0) {
+      setFound((f) => f.has(idx) ? f : new Map(f).set(idx, cells));
       if (idx === clue) {
-        const next = placed.findIndex((_, i) => i !== idx && !found.includes(i));
+        const next = placed.findIndex((_, i) => i !== idx && !found.has(i));
         if (next >= 0) setClue(next);
       }
       setLast((l) => ({ ok: true, i: idx, n: (l?.n ?? 0) + 1 }));
@@ -152,7 +169,7 @@ export function WordSearch({
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const cell = cellAt(e.clientX, e.clientY);
-    if (cell && (cell[0] !== d.end[0] || cell[1] !== d.end[1])) {
+    if (cell && !sameCell(cell, d.end)) {
       d.end = cell;
       setCur(cell);
     }
@@ -167,14 +184,14 @@ export function WordSearch({
       setCur(null);
     } else {
       const end = cellAt(e.clientX, e.clientY) ?? d.end;
-      if (d.start[0] !== end[0] || d.start[1] !== end[1]) commit(d.start, end);
+      if (!sameCell(d.start, end)) commit(d.start, end);
       else if (d.pending) commit(d.pending, d.start);
     }
   }
 
   function restart() {
     setRound((n) => n + 1);
-    setFound([]);
+    setFound(new Map());
     setLast(null);
     setAnchor(null);
     setCur(null);
@@ -195,7 +212,7 @@ export function WordSearch({
       backLabel={t.back}
       stats={[
         { label: t.time, value: formatTime(seconds) },
-        { label: t.found, value: `${found.length}/${placed.length}` },
+        { label: t.found, value: `${found.size}/${placed.length}` },
       ]}
     >
       {showResults ? (
@@ -273,7 +290,7 @@ export function WordSearch({
             <ol className="cw-list">
               {placed.map((p, i) => {
                 const color = questionColor(i + 1);
-                const isFound = found.includes(i);
+                const isFound = found.has(i);
                 return (
                   <li key={p.word}>
                     <button

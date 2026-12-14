@@ -47,7 +47,8 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
 
   function pick(tile: Tile, keyboard: boolean) {
     if (!current || roundDone || placed.includes(tile.id)) return;
-    if (tile.id === placed.length) {
+    // Stejně popsané dlaždice jsou zaměnitelné, ale spotřebujeme jen tu vybranou.
+    if (tile.text === current.options[placed.length]) {
       moveFocus.current = keyboard;
       setWrong(null);
       setPlaced((p) => [...p, tile.id]);
