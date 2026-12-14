@@ -5,8 +5,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { buildCrossword, stripDiacritics, toWords, type CrossEntry } from "@/lib/classic-games";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import { questionColor } from "./question-color";
+import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
 const WORDS = [5, 6, 7, 8, 10];
@@ -45,6 +46,7 @@ export function Crossword({
   const [done, setDone] = useState(false);
   const [gaveUp, setGaveUp] = useState(false);
   const timer = useTimer(!done);
+  const showResults = useClassicFinish(done, !gaveUp);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const entries = useMemo(() => puzzle?.entries ?? [], [puzzle]);
@@ -169,10 +171,12 @@ export function Crossword({
   }
 
   function check() {
-    setLast(null);
+    if (done) return;
     setChecks((n) => n + 1);
     setChecked(true);
+    // Keep the solved word's feedback mounted: checking it isn't a second answer.
     if (allFilled() && allRight(typed)) setDone(true);
+    else setLast(null);
   }
 
   function reveal() {
@@ -213,7 +217,7 @@ export function Crossword({
 
   const entryRight = (e: CrossEntry) => !gaveUp && cellsOf(e).every(([r, c]) => same(typed[key(r, c)], grid.letters[r][c] as string));
   const results: AnswerResult[] = entries.filter((e) => e.id).map((e) => ({ id: e.id as string, correct: entryRight(e) }));
-  const solvedCount = entries.filter((e) => cellsOf(e).every(([r, c]) => same(typed[key(r, c)], grid.letters[r][c] as string))).length;
+  const solvedCount = entries.filter(entryRight).length;
   const meta = t.games.krizovka;
   const clueLabel = (e: CrossEntry) => `${e.num}. ${e.dir === "across" ? t.cross.across : t.cross.down}: ${e.clue}`;
   const position = active && sel ? cellsOf(active).findIndex(([r, c]) => sel.r === r && sel.c === c) + 1 : 0;
@@ -256,14 +260,15 @@ export function Crossword({
         { label: t.cross.hintsLeft, value: String(hints) },
       ]}
     >
-      {done && (
+      {showResults && (
         <FinishCard
           t={t}
+          outcome={gaveUp ? "lost" : undefined}
           xp={gaveUp ? 5 : xpFor(10 + entries.length * 3, usedHints + Math.max(0, checks - 1), entries.length)}
           seconds={timer.seconds}
           stats={[
-            { label: t.solved, value: `${results.filter((r) => r.correct).length}/${entries.length}` },
-            { label: t.cross.hintsLeft, value: String(usedHints) },
+            { label: t.solved, value: `${solvedCount}/${entries.length}` },
+            { label: t.cross.hintsLeft, value: String(hints) },
           ]}
           results={results}
           questions={questions}
@@ -273,7 +278,7 @@ export function Crossword({
       )}
       <div className="cw-layout">
         <div className="cw-play">
-          {active && !done && (
+          {active && !showResults && (
             <div className="cw-prompt cw-clue" aria-live="polite">
               <div className="cw-caption">
                 <b className="cw-index" style={{ color: questionColor(active.num) }}>{active.num}</b>
@@ -335,28 +340,28 @@ export function Crossword({
             )}
           </div>
         </div>
-        <div className="cw-side">
-          {last && !done && (
-            <AnswerFeedback key={last.n} kind="correct" note={last.entry.word} explanation={last.entry.explanation} seed={`${last.n}-${last.entry.word}`} showWhyOnCorrect />
+        <div className="cw-side" ref={done && !showResults && last ? revealWordFinish : undefined}>
+          {last && !showResults && (
+            <AnswerFeedback key={last.n} kind="correct" note={done ? t.cross.allRight : last.entry.word} explanation={last.entry.explanation} seed={`${last.n}-${last.entry.word}`} showWhyOnCorrect />
           )}
           {checked && !done && (
             <AnswerFeedback
               key={`check-${checks}`}
-              kind={allFilled() && allRight(typed) ? "correct" : "wrong"}
-              note={allFilled() && allRight(typed) ? t.cross.allRight : t.cross.wrongCells}
+              kind="wrong"
+              note={t.cross.wrongCells}
               seed={`check-${checks}`}
               compact
             />
           )}
-          {!done && (
+          {!showResults && (
             <div className="cw-actions">
-              <button type="button" onClick={check} className="btn-bouncy btn-primary btn-lg">
+              <button type="button" onClick={check} disabled={done} className="btn-bouncy btn-primary btn-lg">
                 {t.cross.check}
               </button>
-              <button type="button" onClick={reveal} disabled={hints <= 0 || !sel || revealed.has(key(sel.r, sel.c))} className="btn-bouncy btn-secondary btn-lg disabled:opacity-40">
+              <button type="button" onClick={reveal} disabled={done || hints <= 0 || !sel || revealed.has(key(sel.r, sel.c))} className="btn-bouncy btn-secondary btn-lg disabled:opacity-40">
                 {t.cross.reveal} ({hints})
               </button>
-              <button type="button" onClick={giveUp} className="btn-bouncy btn-secondary btn-lg">
+              <button type="button" onClick={giveUp} disabled={done} className="btn-bouncy btn-secondary btn-lg">
                 {t.cross.giveUp}
               </button>
             </div>

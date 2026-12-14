@@ -6,7 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, shuffle, toPairs } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { pairHints } from "@/i18n/classic-pairs";
-import { ClassicSessionContext, FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { ClassicSessionContext, FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import "./classic-pairs.css";
 
 const PAIRS = 6;
@@ -25,12 +25,21 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
   const [missed, setMissed] = useState<Set<number>>(new Set());
   const [last, setLast] = useState<{ ok: boolean; i: number; n: number } | null>(null);
   const finished = pairs.length > 0 && done.size === pairs.length;
+  const showResults = useClassicFinish(finished, last?.ok === true);
   const { seconds, reset } = useTimer(!finished && pairs.length > 0);
 
   // Keyboard activation moves between the two piles, not through all remaining questions.
   const board = useRef<HTMLDivElement>(null);
   const moveFocus = useRef(false);
   useLayoutEffect(() => {
+    if (finished) {
+      moveFocus.current = false;
+      const cheer = board.current?.querySelector(".afb-head");
+      if (cheer && cheer.getBoundingClientRect().bottom > window.innerHeight) {
+        cheer.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+      return;
+    }
     if (!moveFocus.current) {
       if (picked !== null) board.current?.querySelector(".cp-match-question[aria-pressed=true]")?.scrollIntoView({ block: "nearest" });
       return;
@@ -38,12 +47,12 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
     moveFocus.current = false;
     const target = picked === null ? ".cp-match-question:enabled" : ".cp-match-answer:enabled";
     board.current?.querySelector<HTMLButtonElement>(target)?.focus();
-  }, [picked]);
+  }, [picked, finished]);
 
   if (pairs.length < 4) return <p className="card p-6">{t.noData}</p>;
 
   function pickRight(r: number) {
-    if (picked === null || done.has(r)) return;
+    if (finished || picked === null || done.has(r)) return;
     if (picked === r) {
       setDone((d) => new Set(d).add(r));
       setPicked(null);
@@ -83,7 +92,7 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
         { label: t.mistakes, value: String(mistakes) },
       ]}
     >
-      {finished ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(25, mistakes, pairs.length)}
@@ -95,10 +104,10 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
           backHref={backHref}
         />
       ) : (
-        <div className="flex flex-col gap-3">
-          <div className="cp-match" data-picked={picked !== null} ref={board}>
+        <div className="flex flex-col gap-3" ref={board}>
+          <div className="cp-match" data-picked={picked !== null}>
             <div role="group" aria-label={t.matching.questions}>
-              <p className="cp-step" aria-current={picked === null ? "step" : undefined}>
+              <p className="cp-step" aria-current={!finished && picked === null ? "step" : undefined}>
                 <span>1</span> {t.matching.questions}
               </p>
               {left.map((i) => (

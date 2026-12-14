@@ -44,6 +44,22 @@ export function useTimer(running: boolean) {
   return { seconds, reset: () => setSeconds(0) };
 }
 
+// A committed finish stops gameplay immediately. This only controls when its
+// result is shown, so the final correct feedback gets a short beat in place.
+export const CLASSIC_LAST_ANSWER_MS = 650;
+export function useClassicFinish(complete: boolean, celebrate: boolean): boolean {
+  const [present, setPresent] = useState(false);
+  useEffect(() => {
+    if (!complete || !celebrate) {
+      setPresent(false); // eslint-disable-line react-hooks/set-state-in-effect
+      return;
+    }
+    const timer = window.setTimeout(() => setPresent(true), CLASSIC_LAST_ANSWER_MS);
+    return () => window.clearTimeout(timer);
+  }, [complete, celebrate]);
+  return complete && (!celebrate || present);
+}
+
 // Highlight the opening goal without losing any of the translated rules, including Japanese punctuation.
 export function ClassicGoal({ locale, intro }: { locale: Locale; intro: string }) {
   const lead = useMemo(() => {
@@ -216,6 +232,16 @@ export function FinishCard({
   const right = results.filter((r) => r.correct).length;
   const pct = total ? Math.round((right / total) * 100) : 0;
   const session = useContext(ClassicSessionContext);
+  const classicResult = session !== null;
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!classicResult) return;
+    const heading = resultHeading.current;
+    const active = document.activeElement;
+    if (!heading || (active !== document.body && !heading.closest(".classic-guide-stage")?.contains(active))) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [classicResult]);
   const [record, setRecord] = useState<{ best: Best | null; isNew: boolean }>({ best: null, isNew: false });
   const savedRef = useRef(false);
   useEffect(() => {
@@ -264,12 +290,12 @@ export function FinishCard({
     <div className="game-result">
       <header className="game-result-hero flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>{t.doneTitle}</h2>
+          <h2 ref={resultHeading} tabIndex={classicResult ? -1 : undefined} className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>{t.doneTitle}</h2>
           {total > 0 && (
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <div className="flex gap-1 text-3xl leading-none" aria-hidden>
                 {[0, 1, 2].map((i) => (
-                  <span key={i} className="finish-star" style={{ animationDelay: `${i * 0.18}s`, opacity: i < level ? 1 : 0.2, filter: i < level ? undefined : "grayscale(1)" }}>
+                  <span key={i} className="finish-star" style={{ animationDelay: `${i * (classicResult ? 0.04 : 0.18)}s`, opacity: i < level ? 1 : 0.2, filter: i < level ? undefined : "grayscale(1)" }}>
                     ⭐
                   </span>
                 ))}

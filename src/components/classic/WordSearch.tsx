@@ -5,8 +5,9 @@ import { useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { buildWordSearch, formatTime, toWords } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor } from "./shared";
 import { questionColor } from "./question-color";
+import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
 type Cell = [number, number];
@@ -50,6 +51,7 @@ export function WordSearch({
   const [clue, setClue] = useState(0);
   const finished = !!puzzle && found.length === puzzle.placed.length;
   const { seconds, reset } = useTimer(!!puzzle && !finished);
+  const showResults = useClassicFinish(finished, last?.ok === true);
 
   if (!puzzle || puzzle.placed.length < 4) return <p className="card p-6">{t.noData}</p>;
   const { grid, placed } = puzzle;
@@ -71,6 +73,8 @@ export function WordSearch({
   }
 
   function commit(a: Cell, b: Cell) {
+    drag.current = null;
+    if (finished) return;
     const cells = lineCells(a, b);
     const text = cells.map(([r, c]) => grid[r][c]).join("");
     const reversed = [...text].reverse().join("");
@@ -122,7 +126,7 @@ export function WordSearch({
   }
 
   function down(e: React.PointerEvent<HTMLDivElement>) {
-    if (!e.isPrimary || e.button !== 0 || drag.current) return;
+    if (finished || !e.isPrimary || e.button !== 0 || drag.current) return;
     const cell = cellAt(e.clientX, e.clientY);
     if (!cell) return;
     if (!anchor) {
@@ -180,7 +184,7 @@ export function WordSearch({
         { label: t.found, value: `${found.length}/${placed.length}` },
       ]}
     >
-      {finished ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(25, Math.floor(tries / 2), placed.length)}
@@ -223,6 +227,7 @@ export function WordSearch({
                       type="button"
                       data-cell={key}
                       className="cw-cell"
+                      disabled={finished}
                       tabIndex={cursor[0] === r && cursor[1] === c ? 0 : -1}
                       aria-label={`${letter}, ${r + 1}:${c + 1}`}
                       aria-pressed={isSel}
@@ -238,7 +243,7 @@ export function WordSearch({
               )}
             </div>
           </div>
-          <div className="cw-side">
+          <div className="cw-side" ref={finished ? revealWordFinish : undefined}>
             {last && (
               <AnswerFeedback
                 key={last.n}

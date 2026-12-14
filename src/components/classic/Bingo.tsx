@@ -1,12 +1,12 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { shuffle, toPairs, type Pair } from "@/lib/classic-games";
 import { Board, useBoardStep } from "./Board";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 
 const SIZES = [3, 3, 4, 4, 5];
 const LIVES = 3;
@@ -58,9 +58,13 @@ export function Bingo({
   // switch between readable answers and their real positions at any time.
   const [answerView, setAnswerView] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 36rem)").matches);
   const [busy, setBusy] = useState(false);
+  const settleTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(settleTimer.current), []);
 
   const all = lines(size);
   const done = lives <= 0 || turn >= order.length;
+  const lastHit = turn === order.length && cells[order[turn - 1]]?.state === "hit";
+  const showResults = useClassicFinish(done, lastHit);
   const cue = useBoardStep(done ? null : turn);
   const timer = useTimer(!done);
   const doneLines = all.filter((l) => l.every((i) => cells[i]?.state === "hit"));
@@ -83,7 +87,7 @@ export function Bingo({
     const before = all.filter((l) => l.every((i) => cells[i].state === "hit")).length;
     const next = cells.map((c, i) => (i === target ? { ...c, state: ok ? ("hit" as const) : ("missed" as const) } : c));
     const after = all.filter((l) => l.every((i) => next[i].state === "hit")).length;
-    window.setTimeout(
+    settleTimer.current = window.setTimeout(
       () => {
         setCells(next);
         if (after > before) setBingoPop((n) => n + 1);
@@ -97,6 +101,8 @@ export function Bingo({
   }
 
   function restart() {
+    // A third miss opens results before the regular reveal timeout would settle.
+    window.clearTimeout(settleTimer.current);
     const nextCells = buildCard(questions, difficulty);
     setCells(nextCells);
     setOrder(shuffle(nextCells.map((_, i) => i)));
@@ -130,7 +136,7 @@ export function Bingo({
         { label: t.quiz.correctN, value: `${hits}/${cells.length}` },
       ]}
     >
-      {done && (
+      {showResults && (
         <FinishCard
           t={t}
           xp={xpFor(8 + hits * 2 + doneLines.length * 5, wrong, cells.length)}
@@ -148,6 +154,9 @@ export function Bingo({
         </FinishCard>
       )}
       <div className="cb-play cb-bingo">
+        {done && !showResults && (
+          <p className="cb-cue" role="status">{full ? t.bingo.full : `${t.quiz.correctN}: ${hits}/${cells.length}`}</p>
+        )}
         {!done && current && (
           <>
             <h2 className="cb-cue" ref={cue} tabIndex={-1}>
@@ -168,7 +177,7 @@ export function Bingo({
           </>
         )}
         <div className="cb-map" data-list={list || undefined}>
-          {bingoPop > 0 && !done && (
+          {bingoPop > 0 && !showResults && (
             <span key={bingoPop} aria-hidden className="bingo-pop">{t.bingo.bingo}</span>
           )}
           <Board columns={list ? (longest > 10 ? 1 : 2) : size} label={list ? t.matching.answers : t.bingo.card}>

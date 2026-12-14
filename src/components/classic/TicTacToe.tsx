@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { shuffle, shuffleQuestion, type Shuffled } from "@/lib/classic-games";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import { Board, useBoardStep } from "./Board";
 import { QuestionCard } from "./QuestionCard";
 
@@ -112,6 +112,7 @@ export function TicTacToe({
   const [results, setResults] = useState<AnswerResult[]>([]);
   const [score, setScore] = useState({ you: 0, bot: 0 });
   const timer = useTimer(phase !== "over");
+  const showResults = useClassicFinish(phase === "over", winner === "X");
   const cue = useBoardStep(phase === "pick" || phase === "question" ? phase : null);
   const boardRef = useRef(board);
   useEffect(() => {
@@ -213,7 +214,7 @@ export function TicTacToe({
         { label: goal, value: `${size}×${size}` },
       ]}
     >
-      {phase === "over" && (
+      {showResults && (
         <FinishCard
           t={t}
           xp={xpFor(won ? 20 + size * 2 : winner === "draw" ? 12 : 6, wrongCount, Math.max(1, results.length))}
@@ -229,6 +230,7 @@ export function TicTacToe({
         </FinishCard>
       )}
       <div className="cb-play cb-match" data-phase={phase}>
+        {won && !showResults && <p className="cb-cue" role="status">{t.ttt.win}</p>}
         {phase !== "over" && (
           <h2 className="cb-cue" ref={cue} tabIndex={-1}>
             <span className="cb-badge cb-mark" aria-hidden>{phase === "bot" ? "O" : "X"}</span>

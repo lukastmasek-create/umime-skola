@@ -6,7 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { formatTime, shuffle } from "@/lib/classic-games";
 import { pairHints } from "@/i18n/classic-pairs";
-import { ClassicSessionContext, FinishCard, GameFrame, useTimer, xpFor } from "./shared";
+import { ClassicSessionContext, FinishCard, GameFrame, useClassicFinish, useTimer, xpFor } from "./shared";
 import "./classic-pairs.css";
 
 const ROUNDS = 5;
@@ -31,10 +31,11 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
   const [mistakes, setMistakes] = useState(0);
   const [wrong, setWrong] = useState<number | null>(null);
 
-  const finished = deck.length > 0 && index >= deck.length;
   const current = deck[index];
   const tiles = useMemo(() => (current ? mixTiles(current.options) : []), [current]);
   const roundDone = !!current && placed.length === current.options.length;
+  const finished = roundDone && index === deck.length - 1;
+  const showResults = useClassicFinish(finished, finished);
   const { seconds, reset } = useTimer(!finished && deck.length > 0);
 
   const choices = useRef<HTMLDivElement>(null);
@@ -58,6 +59,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
   }
 
   function nextRound(keyboard: boolean) {
+    if (!roundDone || finished) return;
     moveFocus.current = keyboard;
     setIndex((i) => i + 1);
     setPlaced([]);
@@ -103,7 +105,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
 
   return (
     <GameFrame title={meta.title} intro={meta.intro} backHref={backHref} backLabel={t.back} stats={stats}>
-      {finished ? (
+      {showResults ? (
         <FinishCard t={t} xp={xpFor(20, mistakes, deck.length)} seconds={seconds} stats={[{ label: t.mistakes, value: String(mistakes) }]} results={[]} onAgain={restart} backHref={backHref} />
       ) : current ? (
         <div className="cp-order">
@@ -124,9 +126,11 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
           {roundDone ? (
             <div className="cp-ordered">
               <AnswerFeedback kind="correct" seed={`${index}-${current.prompt}`} note={t.ordering.done} explanation={current.explanation} showWhyOnCorrect />
-              <button type="button" onClick={(event) => nextRound(event.detail === 0)} autoFocus className="arena-btn">
-                {index + 1 < deck.length ? t.ordering.next : t.finish}
-              </button>
+              {!finished && (
+                <button type="button" onClick={(event) => nextRound(event.detail === 0)} autoFocus className="arena-btn">
+                  {t.ordering.next}
+                </button>
+              )}
             </div>
           ) : (
             <>

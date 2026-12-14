@@ -6,7 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, shuffle, toPairs } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { pairHints } from "@/i18n/classic-pairs";
-import { ClassicSessionContext, FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { ClassicSessionContext, FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import "./classic-pairs.css";
 
 type Card = { key: string; pair: number; kind: "q" | "a"; text: string };
@@ -54,19 +54,30 @@ export function Memory({
   const total = cards.length / 2;
   const mistakes = missed.size;
   const finished = total > 0 && matched.size === total;
-  const { seconds, reset } = useTimer(!finished && total > 0);
+  // Stop counting on the final flip, before the pair settles and the cheer plays.
+  const finalFlip = matched.size === total - 1 && open.length === 2 && cards[open[0]].pair === cards[open[1]].pair;
+  const { seconds, reset } = useTimer(!finished && !finalFlip && total > 0);
+  const showResults = useClassicFinish(finished, last?.ok === true);
 
   // On phones, a tap on the last row can otherwise leave the revealed text off-screen.
-  const readout = useRef<HTMLDivElement>(null);
+  const board = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    if (readout.current?.offsetWidth) readout.current.scrollIntoView({ block: "nearest" });
-  }, [open]);
+    if (finished) {
+      const cheer = board.current?.querySelector(".afb-head");
+      if (cheer && cheer.getBoundingClientRect().bottom > window.innerHeight) {
+        cheer.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+      return;
+    }
+    const readout = board.current?.querySelector<HTMLElement>(".cp-reveal");
+    if (readout?.offsetWidth) readout.scrollIntoView({ block: "nearest" });
+  }, [open, finished]);
 
   if (total < 4) return <p className="card p-6">{t.noData}</p>;
 
   function flip(i: number) {
     const current = openRef.current;
-    if (locked.current || current.includes(i) || matched.has(cards[i].pair) || current.length >= 2) return;
+    if (finished || locked.current || current.includes(i) || matched.has(cards[i].pair) || current.length >= 2) return;
     const next = [...current, i];
     setOpen(next);
     if (next.length < 2) return;
@@ -130,7 +141,7 @@ export function Memory({
         { label: t.moves, value: String(moves) },
       ]}
     >
-      {finished ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(25, mistakes, total)}
@@ -145,8 +156,8 @@ export function Memory({
           backHref={backHref}
         />
       ) : (
-        <div className="flex flex-col gap-3">
-          <p className="cp-cue" role="status">{hint[locale]}</p>
+        <div className="flex flex-col gap-3" ref={board}>
+          <p className="cp-cue" role="status">{finished ? `${t.found}: ${total}/${total}` : hint[locale]}</p>
           <div className="cp-memory">
             {cards.map((c, i) => {
               const isMatched = matched.has(c.pair);
@@ -160,6 +171,7 @@ export function Memory({
                   onClick={() => flip(i)}
                   aria-label={faceUp ? `${name}, ${kind}: ${c.text}${isMatched ? ", " + t.found : ""}` : name}
                   aria-pressed={faceUp}
+                  disabled={finished}
                   aria-disabled={faceUp || open.length === 2}
                   tabIndex={isMatched ? -1 : undefined}
                   className={`cp-tile cp-memory-card ${isMatched && last?.ok && last.pair === c.pair ? "fx-pop" : ""}`}
@@ -176,7 +188,7 @@ export function Memory({
             })}
           </div>
           {open.length > 0 && (
-            <div ref={readout} className="cp-reveal" aria-hidden>
+            <div className="cp-reveal" aria-hidden>
               {open.map((i) => (
                 <p key={i} data-kind={cards[i].kind}>
                   <strong>{i + 1} · {cards[i].kind === "q" ? t.tf.question : t.tf.claim}</strong>

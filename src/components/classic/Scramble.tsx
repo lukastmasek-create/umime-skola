@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toScrambles } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
 const ROUNDS = 6;
@@ -32,7 +33,8 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
 
   const item = items[index];
   const finished = items.length > 0 && index >= items.length;
-  const { seconds, reset } = useTimer(items.length > 0 && !finished);
+  const finalAnswer = index === items.length - 1 && (state === "right" || state === "revealed");
+  const { seconds, reset } = useTimer(items.length > 0 && !finished && !finalAnswer);
 
   const advance = useCallback(
     (ok: boolean) => {
@@ -47,6 +49,19 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
     [item, wrongCount, hints, setPlaced],
   );
 
+  // Both a typed solution and a last-letter hint already have a feedback beat.
+  useEffect(() => {
+    if (state !== "right" && state !== "wrong") return;
+    const timer = window.setTimeout(() => {
+      if (state === "right") advance(true);
+      else {
+        setPlaced([]);
+        setState("playing");
+      }
+    }, state === "right" ? 1300 : 1000);
+    return () => window.clearTimeout(timer);
+  }, [state, advance, setPlaced]);
+
   const place = useCallback(
     (tile: number) => {
       const current = placedRef.current;
@@ -58,19 +73,14 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
         // Písmena s háčky a čárkami se při shodě základního znaku tolerují (na klávesnici se čárka špatně hádá).
         if (stripDiacritics(guess) === stripDiacritics(item.word)) {
           setState("right");
-          window.setTimeout(() => advance(true), 1300);
         } else {
           setState("wrong");
           setWrongCount((n) => n + 1);
           setMistakes((n) => n + 1);
-          window.setTimeout(() => {
-            setPlaced([]);
-            setState("playing");
-          }, 1000);
         }
       }
     },
-    [item, state, advance, setPlaced],
+    [item, state, setPlaced],
   );
 
   // Psaní na klávesnici: vezme první volné písmeno stejného znaku (diakritiku nerozlišuje); Backspace vrací.
@@ -104,10 +114,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
     setHints((n) => n + 1);
     const next = [...keep, tile];
     setPlaced(next);
-    if (next.length === item.word.length) {
-      setState("right");
-      window.setTimeout(() => advance(true), 1300);
-    }
+    if (next.length === item.word.length) setState("right");
   }
 
   function giveUp() {
@@ -157,7 +164,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
           backHref={backHref}
         />
       ) : (
-        <div className="card cw-round">
+        <div className="card cw-round" ref={finalAnswer && state === "right" ? revealWordFinish : undefined}>
           <p className="cw-prompt">{item.clue}</p>
           <div className="cw-meter">
             <strong>{t.scramble.placeholder}</strong>

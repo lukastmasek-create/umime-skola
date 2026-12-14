@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toHangman } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
 const ROUNDS = 5;
@@ -49,7 +50,8 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
   const lost = wrong >= MAX_WRONG;
   const roundDone = won || lost;
   const finished = over;
-  const { seconds, reset } = useTimer(items.length > 0 && !finished);
+  const finalAnswer = roundDone && index === items.length - 1;
+  const { seconds, reset } = useTimer(items.length > 0 && !finished && !finalAnswer);
 
   const guess = useCallback(
     (letter: string) => {
@@ -161,7 +163,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
           </div>
 
           {roundDone ? (
-            <div className="flex flex-col items-start gap-3">
+            <div className="flex flex-col items-start gap-3" ref={finalAnswer && won ? revealWordFinish : undefined}>
               <AnswerFeedback
                 kind={won ? "correct" : "wrong"}
                 answer={item.answer}

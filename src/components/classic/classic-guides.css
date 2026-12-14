@@ -330,6 +330,37 @@
   font-size: var(--type-ui);
 }
 
+/* Replace the board's delayed fade. The result and its keyboard focus are
+   visible immediately, including when motion is turned off. */
+.classic-guide-stage .glife-content .fs-classic > .game-result,
+.classic-guide-stage .game-result .finish-star {
+  animation: none;
+}
+
+.classic-guide-stage .game-result-hero h2 {
+  scroll-margin-block: .75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not([data-motion="off"]) .classic-guide-stage .fs-classic > .game-result {
+    animation: classic-result-settle .24s cubic-bezier(.2, .85, .3, 1.2);
+  }
+  :root:not([data-motion="off"]) .classic-guide-stage .game-result .finish-star {
+    animation: classic-result-star .2s ease-out backwards;
+  }
+}
+
+@keyframes classic-result-settle {
+  from { transform: translateY(.4rem); }
+  to { transform: none; }
+}
+
+@keyframes classic-result-star {
+  from { transform: scale(.8) rotate(-8deg); }
+  65% { transform: scale(1.09) rotate(3deg); }
+  to { transform: none; }
+}
+
 /* Centre the label/value pair as a unit: a longer neighbouring label must
    never push the value down to the far edge of the card. */
 .classic-guide-stage .game-result .game-result-stats {
@@ -386,7 +417,7 @@
   }
 }
 
-.game-page .classic-guide-stage :is(.classic-guide-toggle, .classic-guide-start, .classic-guide-live h1):focus-visible,
+.game-page .classic-guide-stage :is(.classic-guide-toggle, .classic-guide-start, .classic-guide-live h1, .game-result-hero h2):focus-visible,
 .game-page .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) > :focus-visible {
   outline: 3px solid var(--game-gold);
   outline-offset: 3px;

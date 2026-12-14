@@ -5,8 +5,9 @@ import { useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, normalizeAnswer, shuffle, toGaps, type Gap } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import { questionColor } from "./question-color";
+import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
 const ROWS = 6;
@@ -35,11 +36,13 @@ export function Fill({
   const { gaps, bank } = data;
 
   const [rows, setRows] = useState<RowState[]>(() => gaps.map(fresh));
+  const [lastSolved, setLastSolved] = useState<number | null>(null);
   const [rowsFor, setRowsFor] = useState(gaps);
   if (rowsFor !== gaps) {
     // nová hra: stav se přepočítá hned při vykreslení, ne v efektu
     setRowsFor(gaps);
     setRows(gaps.map(fresh));
+    setLastSolved(null);
   }
   const [chip, setChip] = useState<number | null>(null);
   const [usedChips, setUsedChips] = useState<Set<number>>(new Set());
@@ -49,11 +52,14 @@ export function Fill({
 
   const finished = gaps.length > 0 && rows.length === gaps.length && rows.every((r) => r.done);
   const { seconds, reset } = useTimer(gaps.length > 0 && !finished);
+  const showResults = useClassicFinish(finished, lastSolved !== null);
   const mistakes = rows.reduce((n, r) => n + r.wrong, 0);
 
   if (gaps.length < 4) return <p className="card p-6">{t.noData}</p>;
 
   function mark(i: number, patch: Partial<RowState>) {
+    // Gaps can be solved in any order; a final automatic reveal isn't a win.
+    if (patch.done) setLastSolved(patch.ok ? i : null);
     setRows((rs) => rs.map((r, k) => (k === i ? { ...r, ...patch } : r)));
   }
 
@@ -107,7 +113,7 @@ export function Fill({
         { label: t.mistakes, value: String(mistakes) },
       ]}
     >
-      {finished ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(25, mistakes, gaps.length)}
@@ -129,7 +135,7 @@ export function Fill({
                   <button
                     key={`${word}-${k}`}
                     type="button"
-                    disabled={usedChips.has(k)}
+                    disabled={finished || usedChips.has(k)}
                     aria-pressed={chip === k}
                     onClick={() => {
                       setChip(chip === k ? null : k);
@@ -151,7 +157,7 @@ export function Fill({
               const label = `${i + 1}. ${g.before} ${t.fill.placeholder} ${g.after}`;
               const state = r.done ? (r.ok ? "right" : "wrong") : bad ? "wrong" : undefined;
               return (
-                <li key={g.id ?? i} className="card cw-row" data-state={state}>
+                <li key={g.id ?? i} className="card cw-row" data-state={state} ref={finished && lastSolved === i ? revealWordFinish : undefined}>
                   <div className="cw-sentence">
                     <strong className="cw-index" style={{ color: questionColor(i + 1) }}>{i + 1}</strong>{" "}
                     {g.before && <span>{g.before}</span>}

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, toStatements, type Statement } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import "./classic-pairs.css";
 
 const SWIPE = 90;
@@ -37,7 +37,9 @@ export function Sorting({
   const busy = useRef(false);
 
   const finished = items.length > 0 && index >= items.length;
-  const { seconds, reset } = useTimer(items.length > 0 && !finished);
+  const finalSwipe = index === items.length - 1 && fly !== 0;
+  const { seconds, reset } = useTimer(items.length > 0 && !finished && !finalSwipe);
+  const showResults = useClassicFinish(finished, last?.ok === true);
   const item = items[index];
   const mistakes = verdicts.filter((v) => !v.ok);
 
@@ -121,7 +123,7 @@ export function Sorting({
         { label: t.mistakes, value: String(mistakes.length) },
       ]}
     >
-      {finished ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(25, mistakes.length, items.length)}
@@ -149,40 +151,44 @@ export function Sorting({
         </FinishCard>
       ) : (
         <div className="cp-sort" data-direction={direction}>
-          <div className="cp-stack">
-            {items[index + 1] && <div className="cp-under" aria-hidden />}
-            <div
-              role="group"
-              aria-live="polite"
-              aria-atomic="true"
-              aria-label={`${t.sort.card} ${index + 1}/${items.length}`}
-              onPointerDown={onDown}
-              onPointerMove={onMove}
-              onPointerUp={onUp}
-              onPointerCancel={onUp}
-              className="cp-swipe"
-              style={{
-                transform: `translateX(${offset}px) rotate(${offset / 18}deg)`,
-                transition: dragging ? "none" : "transform 0.22s ease",
-                opacity: fly !== 0 ? 0 : 1,
-              }}
-            >
-              <p><strong>{t.tf.question}</strong>{item.question}</p>
-              <p><strong>{t.tf.claim}</strong>{item.shown}</p>
-            </div>
-          </div>
-          <div className="cp-sort-actions">
-            <button type="button" onClick={() => decide(false)} aria-keyshortcuts="ArrowLeft" className="cp-tile cp-sort-choice">
-              <kbd aria-hidden>←</kbd> {t.sort.wrong}
-            </button>
-            <button type="button" onClick={() => decide(true)} aria-keyshortcuts="ArrowRight" className="cp-tile cp-sort-choice">
-              {t.sort.right} <kbd aria-hidden>→</kbd>
-            </button>
-          </div>
+          {item && (
+            <>
+              <div className="cp-stack">
+                {items[index + 1] && <div className="cp-under" aria-hidden />}
+                <div
+                  role="group"
+                  aria-live="polite"
+                  aria-atomic="true"
+                  aria-label={`${t.sort.card} ${index + 1}/${items.length}`}
+                  onPointerDown={onDown}
+                  onPointerMove={onMove}
+                  onPointerUp={onUp}
+                  onPointerCancel={onUp}
+                  className="cp-swipe"
+                  style={{
+                    transform: `translateX(${offset}px) rotate(${offset / 18}deg)`,
+                    transition: dragging ? "none" : "transform 0.22s ease",
+                    opacity: fly !== 0 ? 0 : 1,
+                  }}
+                >
+                  <p><strong>{t.tf.question}</strong>{item.question}</p>
+                  <p><strong>{t.tf.claim}</strong>{item.shown}</p>
+                </div>
+              </div>
+              <div className="cp-sort-actions">
+                <button type="button" onClick={() => decide(false)} aria-keyshortcuts="ArrowLeft" className="cp-tile cp-sort-choice">
+                  <kbd aria-hidden>←</kbd> {t.sort.wrong}
+                </button>
+                <button type="button" onClick={() => decide(true)} aria-keyshortcuts="ArrowRight" className="cp-tile cp-sort-choice">
+                  {t.sort.right} <kbd aria-hidden>→</kbd>
+                </button>
+              </div>
+            </>
+          )}
           {last && (
             <div>
               <AnswerFeedback
-                key={`${last.item.id ?? last.item.correct}-${last.ok}`}
+                key={index}
                 kind={last.ok ? "correct" : "wrong"}
                 answer={last.item.correct}
                 explanation={last.item.explanation}

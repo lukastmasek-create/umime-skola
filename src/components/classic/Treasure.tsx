@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, shuffle, shuffleQuestion } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import { Board, useBoardStep } from "./Board";
 import { QuestionCard } from "./QuestionCard";
 
@@ -43,7 +43,7 @@ export function Treasure({
 
   const [turn, setTurn] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
-  const [phase, setPhase] = useState<"question" | "dig">("question");
+  const [phase, setPhase] = useState<"question" | "dig" | "found">("question");
   const [opened, setOpened] = useState<Set<number>>(new Set());
   const [lives, setLives] = useState(LIVES);
   const [gold, setGold] = useState(0);
@@ -53,6 +53,7 @@ export function Treasure({
 
   const q = deck[turn];
   const over = lives <= 0 || turn >= deck.length;
+  const showResults = useClassicFinish(over, phase === "found");
   const cue = useBoardStep(over ? null : `${turn}-${phase}`);
   const { seconds, reset } = useTimer(deck.length >= 6 && !over);
 
@@ -88,7 +89,8 @@ export function Treasure({
       setGold((g) => g + tile.value);
       setMsg(`${t.treasure[tile.kind]} · +${tile.value}`);
     }
-    setPhase("question");
+    // Only the final gold find gets a hold. A skull or wrong answer ends normally.
+    setPhase(turn + 1 === deck.length && tile.kind !== "skull" ? "found" : "question");
     setTurn((n) => n + 1);
   }
 
@@ -122,7 +124,7 @@ export function Treasure({
         { label: t.treasure.question, value: `${Math.min(turn + 1, deck.length)}/${deck.length}` },
       ]}
     >
-      {over ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(Math.min(35, 8 + Math.round(gold / 6)), wrongs, deck.length)}
@@ -138,14 +140,16 @@ export function Treasure({
         />
       ) : (
         <div className="cb-play cb-treasure" data-phase={phase}>
-          <h2 className="cb-cue cb-steps" ref={cue} tabIndex={-1}>
-            <span aria-current={phase === "question" ? "step" : undefined}>
-              <span className="cb-badge">1{phase === "dig" && " ✓"}</span>{t.treasure.question}
-            </span>
-            <span aria-current={phase === "dig" ? "step" : undefined}>
-              <span className="cb-badge">2</span>{t.quiz.pickTile}
-            </span>
-          </h2>
+          {!over && (
+            <h2 className="cb-cue cb-steps" ref={cue} tabIndex={-1}>
+              <span aria-current={phase === "question" ? "step" : undefined}>
+                <span className="cb-badge">1{phase === "dig" && " ✓"}</span>{t.treasure.question}
+              </span>
+              <span aria-current={phase === "dig" ? "step" : undefined}>
+                <span className="cb-badge">2</span>{t.quiz.pickTile}
+              </span>
+            </h2>
+          )}
           {msg && <p className="cb-result" role="status">{msg}</p>}
           <div className="cb-layout">
             {phase === "question" && q && (

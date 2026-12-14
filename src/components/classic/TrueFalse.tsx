@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { toStatements, type Statement } from "@/lib/classic-games";
-import { FinishCard, GameFrame, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, xpFor, type AnswerResult } from "./shared";
 import { isQuizKey, QuizClock, useQuizAdvance } from "./QuizPlay";
 
 const PENALTY = 3;
@@ -57,11 +57,12 @@ export function TrueFalse({
   }, [done, round, total]);
 
   const s = deck[index];
+  const showResults = useClassicFinish(done, !!feedback?.ok);
   const advanceAfterFeedback = useQuizAdvance(!done);
 
   const answerRef = useRef<(v: boolean) => void>(() => {});
   function answer(says: boolean) {
-    if (done || !s || lock.current) return;
+    if (done || !s || lock.current || Date.now() >= deadline.current) return;
     lock.current = true;
     const ok = says === s.truth;
     if (s.id) setResults((r) => [...r, { id: s.id as string, correct: ok }]);
@@ -82,6 +83,8 @@ export function TrueFalse({
     }
     advanceAfterFeedback(
       () => {
+        // The deadline can pass between clock ticks. Keep the final reveal in place.
+        if (Date.now() >= deadline.current) return;
         setIndex((n) => (n + 1) % deck.length);
         setFeedback(null);
         lock.current = false;
@@ -137,7 +140,7 @@ export function TrueFalse({
         { label: t.tf.combo, value: bonus ? `${streak} (+${BONUS} s)` : String(streak), streak },
       ]}
     >
-      {done ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(Math.min(32, 4 + right * 2), wrong, Math.max(1, right + wrong))}

@@ -7,7 +7,7 @@ import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
 import { QuestionCard } from "./QuestionCard";
 import { questionColor } from "./question-color";
-import { useQuizPrompt } from "./QuizPlay";
+import { useQuizAdvance, useQuizPrompt } from "./QuizPlay";
 
 const LADDER = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000];
 const SAFE = [3, 6]; // jistý bod po 3. a 6. správně zodpovězené otázce
@@ -58,7 +58,9 @@ export function Millionaire({
 
   const q = deck[level + offset];
   const { prompt, rememberFocus } = useQuizPrompt(level, used);
-  const { seconds, reset } = useTimer(deck.length > steps && !end);
+  const advanceAfterFeedback = useQuizAdvance(!end);
+  const winningPick = level + 1 === steps && picked !== null && picked === q?.correct;
+  const { seconds, reset } = useTimer(deck.length > steps && !end && !winningPick);
 
   if (deck.length < steps + 1) return <p className="card p-6">{t.noData}</p>;
 
@@ -76,7 +78,7 @@ export function Millionaire({
     setPicked(i);
     const ok = i === q.correct;
     record(ok);
-    window.setTimeout(() => {
+    advanceAfterFeedback(() => {
       if (!ok) {
         setEnd({ kind: "lost", points: safePoints });
         return;

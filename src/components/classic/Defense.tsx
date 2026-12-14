@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { shuffle, shuffleQuestion, type Shuffled } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, xpFor, type AnswerResult } from "./shared";
 import { useBoardStep } from "./Board";
 import { QuestionCard } from "./QuestionCard";
 
@@ -145,11 +145,13 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const finished = g.phase === "won" || g.phase === "lost";
+  const showResults = useClassicFinish(finished, g.phase === "won");
+
   if (deck.length < 12) return <p className="card p-6">{t.noData}</p>;
 
   const d = t.defense;
   const meta = t.games.obrana;
-  const finished = g.phase === "won" || g.phase === "lost";
   const waveNo = Math.min(g.wave + 1, WAVES.length);
   const seconds = Math.round(g.time / 1000);
 
@@ -177,7 +179,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
         { label: t.quiz.streak, value: String(g.streak), streak: g.streak },
       ]}
     >
-      {finished ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(Math.min(40, 6 + g.kills * 2 + (g.phase === "won" ? 8 : 0)), g.missed.length, Math.max(1, g.results.length))}
@@ -213,6 +215,9 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
             {g.shot && <div key={g.shot.id} className="def-shot" style={{ ["--tx" as string]: `${8 + g.shot.x * 84}%` }}>☄️</div>}
           </div>
 
+          {g.phase === "won" && (
+            <p className="cb-cue" role="status">{d.waveClear.replace("{n}", String(waveNo))}</p>
+          )}
           {g.phase === "ready" && (
             <button type="button" onClick={start} className="arena-btn">
               {t.quiz.start} <span className="cb-badge">{d.wave} 1</span>

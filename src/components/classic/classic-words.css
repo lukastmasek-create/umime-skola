@@ -16,6 +16,7 @@
   min-inline-size: 0;
 }
 .cw-play { scroll-margin-block: 4.5rem 1rem; }
+:is(.cw-side, .cw-round, .cw-row) .afb-head { scroll-margin-block: 1rem; }
 .cw-play, .cw-round, .cw-fill { width: min(100%, 48rem); margin-inline: auto; }
 .cw-play { max-width: 32rem; }
 .cw-actions, .cw-keys, .cw-answer, .cw-word, .cw-chips, .cw-caption, .cw-meter, .cw-lives {

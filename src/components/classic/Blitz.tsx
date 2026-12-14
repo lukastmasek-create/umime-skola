@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { shuffle, shuffleQuestion, type Shuffled } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, xpFor, type AnswerResult } from "./shared";
 import { QuestionCard } from "./QuestionCard";
 import { isQuizKey, QuizClock, useQuizAdvance, useQuizPrompt } from "./QuizPlay";
 
@@ -39,6 +39,8 @@ export function Blitz({
   const [missed, setMissed] = useState<Shuffled[]>([]);
   const [left, setLeft] = useState(total);
   const [pen, setPen] = useState(0);
+  const [clearedIn, setClearedIn] = useState<number | null>(null);
+  const started = useRef(0);
   const deadline = useRef(0);
   const lock = useRef(false);
 
@@ -55,18 +57,20 @@ export function Blitz({
   // Úvodní obrazovku (jak hrát, start) obstará ClassicGameInner, takže čas běží hned.
   useEffect(() => {
     if (phase !== "ready") return;
-    deadline.current = Date.now() + total * 1000;
+    started.current = Date.now();
+    deadline.current = started.current + total * 1000;
     setLeft(total); // eslint-disable-line react-hooks/set-state-in-effect
     setPhase("play");
   }, [phase, total]);
 
   const q = deck[index];
+  const showResults = useClassicFinish(phase === "done", picked !== null && picked === q?.correct);
   const advanceAfterFeedback = useQuizAdvance(phase === "play");
   const { prompt, rememberFocus } = useQuizPrompt(index);
 
   const pickRef = useRef<(i: number) => void>(() => {});
   function pick(i: number) {
-    if (phase !== "play" || !q || i >= q.options.length || lock.current) return;
+    if (phase !== "play" || !q || i >= q.options.length || lock.current || Date.now() >= deadline.current) return;
     rememberFocus();
     lock.current = true;
     setPicked(i);
@@ -86,7 +90,17 @@ export function Blitz({
       setPen((n) => n + 1);
       setLeft((l) => Math.max(0, l - PENALTY));
     }
+    // A small question set may run out before the clock. Never show an empty card.
+    const elapsed = Math.floor((Date.now() - started.current) / 1000);
+    function finishDeck() {
+      setClearedIn(elapsed);
+      setPhase("done");
+    }
+    if (ok && index + 1 === deck.length) return finishDeck();
     advanceAfterFeedback(() => {
+      // The deadline can pass between clock ticks. Keep the final reveal in place.
+      if (Date.now() >= deadline.current) return;
+      if (index + 1 === deck.length) return finishDeck();
       setIndex((n) => n + 1);
       setPicked(null);
       lock.current = false;
@@ -119,6 +133,7 @@ export function Blitz({
     setResults([]);
     setMissed([]);
     setPen(0);
+    setClearedIn(null);
     setLeft(total);
     lock.current = false;
   }
@@ -140,11 +155,11 @@ export function Blitz({
             ]
       }
     >
-      {phase === "done" ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(Math.min(30, 4 + correct * 2), pen, Math.max(1, correct + pen))}
-          seconds={total}
+          seconds={clearedIn ?? total}
           stats={[
             { label: t.quiz.correctN, value: String(correct) },
             { label: t.quiz.best, value: String(best) },
@@ -155,7 +170,7 @@ export function Blitz({
           onAgain={restart}
           backHref={backHref}
         >
-          <p className="text-sm font-semibold">{t.quiz.timeUp}</p>
+          {clearedIn === null && <p className="text-sm font-semibold">{t.quiz.timeUp}</p>}
           {missed.length > 0 && (
             <ul className="flex w-full flex-col gap-2 rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
               {missed.slice(0, 6).map((m) => (
