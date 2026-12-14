@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { getClassicText } from "@/i18n/classic";
+import type { Locale } from "@/i18n/config";
 import { CourseCompanion, useCompanionController } from "@/components/CourseCompanion";
 import type { ArenaTone } from "@/lib/games";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -24,6 +26,45 @@ const GUEST_BUDDY: Record<ArenaTone, string> = {
 
 const CUBE_COLORS = ["#ffc933", "#7ee0b0", "#8fd0ff", "#ff8a6b", "#b49cff", "#fff2d4"];
 const DRIFT = Array.from({ length: 14 }, (_, i) => i);
+
+const StreakContext = createContext(0);
+
+// Show one streak, never a score multiplier. Timed games supply their own
+// count and formatted value (including the time bonus); other games use feedback.
+export function GameStreak({ locale, label, count, value }: {
+  locale: Locale;
+  label?: string;
+  count?: number;
+  value?: string;
+}) {
+  const feedbackCount = useContext(StreakContext);
+  const streak = count ?? feedbackCount;
+  const milestone = streak === 3 || (streak > 0 && streak % 5 === 0);
+  return (
+    <span
+      className="glife-combo"
+      data-source={count === undefined ? "feedback" : "game"}
+      data-tier={streak >= 5 ? "hot" : streak >= 3 ? "warm" : streak ? "lit" : "rest"}
+      data-milestone={milestone || undefined}
+    >
+      <svg className="glife-combo-fire" aria-hidden="true" viewBox="0 0 16 18" shapeRendering="crispEdges">
+        <path fill="currentColor" d="M6 0h3v2h2v3h2v3h2v6h-2v2h-2v2H5v-2H3v-2H1V8h2V5h2v3h2V4H6Z" />
+        <path fill="var(--flame-core)" d="M8 7h1v3h2v2h1v3h-2v2H6v-2H4v-3h2v-2h2Z" />
+      </svg>
+      <span>{label ?? getClassicText(locale).quiz.streak}</span>
+      <strong key={streak} className="glife-combo-n">
+        {/* On phones the bonus is already shown by AnswerFeedback. Keep the
+            full value accessible without moving the next question down. */}
+        {value && value !== String(streak) ? (
+          <>
+            <span className="sr-only sm:not-sr-only">{value}</span>
+            <span className="sm:hidden" aria-hidden="true">{streak}</span>
+          </>
+        ) : streak}
+      </strong>
+    </span>
+  );
+}
 
 export function GameLife({
   tone,
@@ -71,7 +112,10 @@ export function GameLife({
 
   useEffect(() => { if(started)emit("start"); }, [started,emit]);
   useEffect(() => {
-    const offLifecycle = onGameLifecycle(emit);
+    const offLifecycle = onGameLifecycle((event) => {
+      if (event === "start") setCombo(0);
+      emit(event);
+    });
     const off = onGameAnswer(({ ok }) => {
       setCombo((c) => (ok ? c + 1 : 0));
       emit(ok ? "correct" : "incorrect");
@@ -119,11 +163,12 @@ export function GameLife({
       </div>
 
       <div className={`glife-content ${contentClassName}`}>
-        <div className="glife-companion-line">
-          <CourseCompanion cue={cue} guestAvatar={GUEST_BUDDY[tone]} />
-          {combo >= 2 && <span key={combo} className="glife-combo" data-hot={combo >= 5 ? "1" : undefined}><span className="glife-combo-fire" aria-hidden>🔥</span><span className="glife-combo-n">×{combo}</span></span>}
-        </div>
-        {children}
+        <StreakContext.Provider value={combo}>{children}</StreakContext.Provider>
+        {started && cue.kind !== "idle" && cue.kind !== "start" && (
+          <div className="glife-reaction">
+            <CourseCompanion cue={cue} guestAvatar={GUEST_BUDDY[tone]} settings={false} light />
+          </div>
+        )}
       </div>
 
       <div ref={fx} className="glife-fx" aria-hidden="true" />

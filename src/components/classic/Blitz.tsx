@@ -136,7 +136,7 @@ export function Blitz({
           ? undefined
           : [
               { label: t.quiz.correctN, value: String(correct) },
-              { label: t.quiz.streak, value: String(streak) },
+              { label: t.quiz.streak, value: String(streak), streak },
             ]
       }
     >

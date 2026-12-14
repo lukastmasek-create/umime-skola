@@ -12,6 +12,8 @@ import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { getAvatarModel } from "@/lib/avatars3d";
 import { useAccount } from "@/lib/use-account";
 import { GameResultStat } from "@/components/arena/GameResultStat";
+import { GameStreak } from "@/components/arena/GameLife";
+import { CompanionMotionControl } from "@/components/CourseCompanion";
 import { emitGameLifecycle } from "@/components/arena/game-life-bus";
 
 // Která hra, kurz a obtížnost se hraje: FinishCard podle toho ukládá osobní rekord.
@@ -54,15 +56,22 @@ export function ClassicGoal({ locale, intro }: { locale: Locale; intro: string }
   return <><strong>{lead}</strong>{rest && <span className="classic-guide-tail">{rest}</span>}</>;
 }
 
-export function ClassicControls({ label, controls }: { label: string; controls: string }) {
+export function ClassicControls({ label, controls, children }: { label: string; controls: string; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const controlsId = useId();
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (open) panel.current?.scrollIntoView({ block: "nearest" });
+  }, [open]);
   return (
     <>
       <button type="button" className="classic-guide-toggle" aria-expanded={open} aria-controls={controlsId} onClick={() => setOpen(!open)}>
         {label}
       </button>
-      <div id={controlsId} className="classic-guide-controls" hidden={!open}>{controls}</div>
+      <div id={controlsId} ref={panel} className="classic-guide-controls" hidden={!open}>
+        {controls}
+        {open && children && <div className="classic-guide-preference">{children}</div>}
+      </div>
     </>
   );
 }
@@ -86,7 +95,9 @@ function ClassicGuideHeader({ title, intro, session }: { title: string; intro: s
     <header className="game-instructions classic-guide-live">
       <h1 ref={heading} tabIndex={-1} aria-describedby={goalId}>{title}</h1>
       <p id={goalId}><ClassicGoal locale={session.locale} intro={intro} /></p>
-      <ClassicControls label={session.controlsLabel} controls={session.controls} />
+      <ClassicControls label={session.controlsLabel} controls={session.controls}>
+        <CompanionMotionControl locale={session.locale} />
+      </ClassicControls>
     </header>
   );
 }
@@ -103,7 +114,7 @@ export function GameFrame({
   intro: string;
   backHref: string;
   backLabel: string;
-  stats?: { label: string; value: string }[];
+  stats?: { label: string; value: string; streak?: number }[];
   children: ReactNode;
 }) {
   const session = useContext(ClassicSessionContext);
@@ -124,15 +135,24 @@ export function GameFrame({
       )}
       {stats && (
         <div className={session ? "classic-guide-stats" : "flex flex-wrap gap-2"}>
-          {stats.map((s) => (
-            <span key={s.label} className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
-              {s.label}: {/^\d+:\d\d$/.test(s.value) ? (
-                <span className="tabular-nums">{s.value}</span>
-              ) : (
-                <span key={s.value} className="glife-stat tabular-nums">{s.value}</span>
-              )}
-            </span>
-          ))}
+          {stats.map((s) => {
+            if (session && s.streak !== undefined) {
+              return <GameStreak key={s.label} locale={session.locale} label={s.label} count={s.streak} value={s.value} />;
+            }
+            const value = /^\d+:\d\d$/.test(s.value)
+              ? <span className="tabular-nums">{s.value}</span>
+              : <span key={s.value} className="glife-stat tabular-nums">{s.value}</span>;
+            return session ? (
+              <span key={s.label} className="classic-guide-stat">
+                <span>{s.label}</span> <strong>{value}</strong>
+              </span>
+            ) : (
+              <span key={s.label} className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
+                {s.label}: {value}
+              </span>
+            );
+          })}
+          {session && !stats.some((s) => s.streak !== undefined) && <GameStreak locale={session.locale} />}
         </div>
       )}
       {children}
@@ -283,7 +303,10 @@ export function FinishCard({
           type="button"
           className="btn-bouncy game-result-primary font-bold"
           onClick={() => {
-            if (session) focusGuide(session.guideHeading.current);
+            if (session) {
+              emitGameLifecycle("start");
+              focusGuide(session.guideHeading.current);
+            }
             onAgain();
           }}
         >

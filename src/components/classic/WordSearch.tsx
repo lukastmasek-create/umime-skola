@@ -191,8 +191,11 @@ export function WordSearch({
         <div className="cw-layout">
           <div className="cw-play">
             <div className="cw-prompt cw-clue" aria-live="polite">
-              <strong>{clue + 1}. {placed[clue].clue}</strong>
-              <span>{placed[clue].word.length} {t.letters}</span>
+              <div className="cw-caption">
+                <b className="cw-index">{clue + 1}</b>
+                <span className="cw-count">{placed[clue].word.length} {t.letters}</span>
+              </div>
+              <strong>{placed[clue].clue}</strong>
             </div>
             <div
               ref={board}
@@ -262,8 +265,11 @@ export function WordSearch({
                       }}
                       style={isFound ? { borderColor: COLORS[n % COLORS.length] } : undefined}
                     >
-                      <strong>{i + 1}.</strong> {p.clue} <span>({p.word.length})</span>
-                      {isFound && <b className="cw-found" style={{ background: COLORS[n % COLORS.length] }}>✓ {p.word}</b>}
+                      <strong className="cw-index">{i + 1}</strong>
+                      <span>
+                        {p.clue} <span className="cw-length">({p.word.length})</span>
+                        {isFound && <b className="cw-found" style={{ background: COLORS[n % COLORS.length] }}>✓ {p.word}</b>}
+                      </span>
                     </button>
                   </li>
                 );

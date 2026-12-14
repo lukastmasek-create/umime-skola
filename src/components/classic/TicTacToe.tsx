@@ -231,8 +231,8 @@ export function TicTacToe({
       <div className="cb-play cb-match" data-phase={phase}>
         {phase !== "over" && (
           <h2 className="cb-cue" ref={cue} tabIndex={-1}>
-            <span className="cb-mark" aria-hidden>{phase === "bot" ? "O" : "X"}</span>
-            {phase === "pick" ? t.ttt.pick : phase === "question" ? t.ttt.answer : t.ttt.botTurn}
+            <span className="cb-badge cb-mark" aria-hidden>{phase === "bot" ? "O" : "X"}</span>
+            <span>{phase === "pick" ? t.ttt.pick : phase === "question" ? t.ttt.answer : t.ttt.botTurn}</span>
           </h2>
         )}
         <div className="cb-layout">
@@ -258,7 +258,7 @@ export function TicTacToe({
                     data-mark={mark}
                     data-winning={winLine.includes(i) || undefined}
                   >
-                    {mark}
+                    {mark && <span key={mark}>{mark}</span>}
                   </button>
                 );
               })}

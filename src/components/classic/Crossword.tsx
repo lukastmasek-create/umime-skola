@@ -231,9 +231,12 @@ export function Crossword({
               className="cw-item"
               aria-current={!done && active === e}
             >
-              <strong>{e.num}.</strong> {e.clue} <span>({e.word.length})</span>
-              {entryRight(e) && <b className="cw-found">✓</b>}
-              {done && !entryRight(e) && <b className="cw-found">{e.word}</b>}
+              <strong className="cw-index">{e.num}</strong>
+              <span>
+                {e.clue} <span className="cw-length">({e.word.length})</span>
+                {entryRight(e) && <b className="cw-found fx-pop">✓</b>}
+                {done && !entryRight(e) && <b className="cw-found">{e.word}</b>}
+              </span>
             </button>
           </li>
         ))}
@@ -271,8 +274,12 @@ export function Crossword({
         <div className="cw-play">
           {active && !done && (
             <div className="cw-prompt cw-clue" aria-live="polite">
-              <strong>{clueLabel(active)}</strong>
-              <span>{active.word.length} {t.letters}</span>
+              <div className="cw-caption">
+                <b className="cw-index">{active.num}</b>
+                <span>{active.dir === "across" ? t.cross.across : t.cross.down}</span>
+                <span className="cw-count">{active.word.length} {t.letters}</span>
+              </div>
+              <strong>{active.clue}</strong>
             </div>
           )}
           <div
@@ -320,7 +327,7 @@ export function Crossword({
                     style={{ gridRow: r + 1, gridColumn: c + 1 }}
                   >
                     {n !== null && <small>{n}</small>}
-                    <span>{shown}</span>
+                    <span className={shown && !done ? "fx-pop" : undefined}>{shown}</span>
                   </button>
                 );
               }),

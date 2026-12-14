@@ -19,11 +19,14 @@ for (const options of [
     const course = `/${locale}/kurzy/zakladni/zlomky`;
     await page.goto(`${course}/kurz/1/hra/${game}`);
     const start = page.locator(".fs-classic button.arena-btn.self-start");
+    await expect(start).toBeVisible();
+    await expect(page.locator(".glife .course-companion")).toHaveCount(0);
     await start.press("Enter");
     const header = page.locator("header.game-instructions");
     const heading = header.getByRole("heading", { name: title });
     await expect(heading).toBeVisible();
     await expect(heading).toBeFocused();
+    await expect(page.locator(".glife .course-companion")).toHaveCount(0);
     await expect(page.locator("html")).toHaveCSS("font-size", "20px");
     const back = page.locator(".fs-inner > :is(.game-page-toolbar, .fs-bar) a");
     await expect(back).toHaveCount(1);
@@ -60,6 +63,7 @@ for (const options of [
     await expect(help).toHaveAttribute("aria-expanded", "true");
     await expect(controls).toBeVisible();
     await expect(help).toBeFocused();
+    await expect(controls.locator(".classic-companion-motion")).toBeDisabled();
     await help.press("Enter");
     await expect(controls).toBeHidden();
     await back.focus();
@@ -76,3 +80,27 @@ for (const options of [
     }
   });
 }
+
+test("Word search keeps the companion animation preference without the idle card", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
+    localStorage.setItem("motion", "on");
+    localStorage.setItem("umime:companion-animation", "on");
+  });
+  await page.goto("/cs/kurzy/zakladni/zlomky/kurz/1/hra/osmismerka");
+  const stage = page.locator(".glife");
+  const controls = stage.locator(".classic-guide-toggle");
+  await controls.press("Enter");
+  const animations = stage.getByRole("button", { name: "Animace společníka" });
+  await expect(animations).toHaveAttribute("aria-pressed", "true");
+  await animations.press("Enter");
+  await expect(animations).toBeFocused();
+  await expect(animations).toHaveAttribute("aria-pressed", "false");
+  await stage.locator(".classic-guide-start").press("Enter");
+  await expect(stage.locator(".cw-search")).toBeVisible();
+  await expect(stage.locator(".course-companion")).toHaveCount(0);
+  await controls.press("Enter");
+  await expect(animations).toHaveAttribute("aria-pressed", "false");
+});

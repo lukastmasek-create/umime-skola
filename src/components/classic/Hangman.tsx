@@ -135,8 +135,9 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
           <div className="cw-hangman">
             <Gallows wrong={wrong} />
             <p className="cw-lives" aria-live="polite">
-              {t.triesLeft}: <strong>{MAX_WRONG - wrong}</strong>
-              {wrongLetters.length > 0 && <span>× {wrongLetters.join(" ")}</span>}
+              <span>{t.triesLeft}</span>
+              <strong className="cw-count" data-low={MAX_WRONG - wrong <= 2}>{MAX_WRONG - wrong}</strong>
+              {wrongLetters.length > 0 && <span className="cw-misses">× {wrongLetters.join(" ")}</span>}
             </p>
             <div className="cw-answer" aria-live="polite" aria-label={roundDone ? item.answer : undefined}>
               {item.answer.split(" ").map((word, wi) => (
@@ -147,7 +148,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
                     return (
                       <span
                         key={ci}
-                        className="cw-letter"
+                        className={shown && !missedLetter && isLetter(ch) ? "cw-letter fx-pop" : "cw-letter"}
                         data-state={missedLetter ? "wrong" : shown ? "right" : undefined}
                       >
                         {shown ? ch.toLocaleUpperCase("cs") : ""}
@@ -183,7 +184,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
                     type="button"
                     disabled={used}
                     onClick={() => guess(l)}
-                    className="cw-tile"
+                    className={used && !hit ? "cw-tile fx-shake" : "cw-tile"}
                     data-state={used ? (hit ? "right" : "wrong") : undefined}
                   >
                     {l}

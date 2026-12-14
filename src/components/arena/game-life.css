@@ -1,5 +1,5 @@
 /* Oživení klasických her (GameLife). Pozadí je za obsahem (z-index -1 v izolované .arena-stage),
-   kamarád a kombo stojí na pixelové zemi dole, výbuchy kostiček letí nad obsahem a neberou kliknutí.
+   série je součástí herních údajů, výbuchy kostiček letí nad obsahem a neberou kliknutí.
    Animuje se jen transform a opacity; obě nastavení omezeného pohybu všechno zastaví. */
 
 .glife {
@@ -229,30 +229,87 @@
   100% { opacity: 0; transform: translate(8px, 18px); }
 }
 
+/* Keep the counter stable when a single-digit streak becomes a double-digit one. */
 .glife-combo {
+  --run: var(--classic-accent, var(--game-accent));
+  --flame: var(--game-gold);
+  --flame-core: #fff2d4;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-block-end: 6px;
-  padding: 4px 10px 4px 8px;
-  font-family: var(--font-heading, inherit);
-  font-size: 1.15rem;
-  font-weight: 800;
-  line-height: 1;
-  color: #16132b;
-  background: var(--gl-a);
-  box-shadow: 0 0 0 3px #0b1030, 0 5px 0 3px #0b1030;
-  animation: glife-combo-pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .3rem;
+  max-inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding: .18rem .25rem .18rem .45rem;
+  border: 2px solid color-mix(in srgb, var(--run) 70%, var(--game-ink));
+  border-radius: var(--classic-chip-cut, 4px);
+  corner-shape: notch;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--run) 13%, var(--game-ink)), var(--game-ink));
+  color: var(--foreground);
+  box-shadow: inset 0 2px #ffffff18, 0 3px var(--game-ink);
+  font: 720 var(--type-ui)/1.2 var(--font-sans);
+  overflow-wrap: anywhere;
 }
-.glife-combo[data-hot] { background: linear-gradient(135deg, #ffc933, #ff8a6b); }
-.glife-combo[data-hot] .glife-combo-fire { animation: glife-flicker 0.4s steps(2) infinite; }
-.glife-combo-n { font-variant-numeric: tabular-nums; }
-@keyframes glife-combo-pop {
-  0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
-  70% { transform: scale(1.18) rotate(4deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0); }
+/* Finishing can replace the last feedback card. Results use the game's
+   recorded totals, not a possibly incomplete run of visual feedback. */
+.fs-classic:has(.game-result) .glife-combo[data-source="feedback"] { display: none; }
+.glife-combo[data-tier="rest"] {
+  --run: #aac3dd;
+  --flame: #829dbb;
+  --flame-core: #dce3f1;
 }
-@keyframes glife-flicker { 50% { transform: scale(1.18) translateY(-1px); } }
+.glife-combo[data-tier="warm"] { --run: var(--game-gold); --flame: var(--game-coral); }
+.glife-combo[data-tier="hot"] {
+  --run: var(--game-gold);
+  --flame: #ff7149;
+  --flame-core: #ffdd50;
+  border-color: var(--game-coral);
+  background: linear-gradient(110deg, #55263a, #231d37);
+}
+.glife-combo-fire {
+  inline-size: 1rem;
+  block-size: 1.15rem;
+  flex: none;
+  color: var(--flame);
+}
+.glife-combo-n {
+  position: relative;
+  min-inline-size: 2.1rem;
+  max-inline-size: 100%;
+  padding: .12rem .25rem;
+  background: var(--run);
+  color: var(--game-ink);
+  box-shadow: inset 0 2px #ffffff68, inset 0 -2px #07122640;
+  font: 850 1.125rem/1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-shadow: none;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not([data-motion="off"]) .glife-combo:not([data-tier="rest"]) .glife-combo-n {
+    animation: glife-count .32s ease-out;
+  }
+  :root:not([data-motion="off"]) .glife-combo[data-milestone] .glife-combo-n::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    border: 2px solid var(--game-gold);
+    box-shadow: 0 0 0 2px #ff8a6b80;
+    animation: glife-level-up .52s ease-out both;
+  }
+}
+@keyframes glife-count {
+  0% { transform: scale(.9); }
+  45% { transform: translateY(-2px) scale(1.09); }
+  100% { transform: none; }
+}
+@keyframes glife-level-up {
+  from { opacity: 1; transform: scale(.88); }
+  to { opacity: 0; transform: scale(1.12, 1.32); }
+}
 
 /* ----- Reakce celé plochy */
 

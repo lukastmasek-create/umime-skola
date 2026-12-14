@@ -26,13 +26,17 @@ import { TrueFalse } from "./classic/TrueFalse";
 import { WordSearch } from "./classic/WordSearch";
 import { ClassicControls, ClassicGoal, ClassicSessionContext } from "./classic/shared";
 import { GameLife } from "./arena/GameLife";
+import { CompanionMotionControl } from "./CourseCompanion";
 import "./classic/classic-guides.css";
 
-// Každá hra má vlastní akcent podle pořadí v seznamu.
-const ARENA_TONES: ArenaTone[] = ["quiz", "race", "gold", "streak", "survival", "teams"];
-function arenaTone(game: ClassicSlug): ArenaTone {
-  return ARENA_TONES[Math.max(0, GAMES.findIndex((g) => g.slug === game)) % ARENA_TONES.length];
-}
+// Give related games a deliberate palette, independent of catalog ordering.
+const CLASSIC_TONES: Record<ClassicSlug, ArenaTone> = {
+  osmismerka: "streak", krizovka: "streak",
+  sibenice: "quiz", doplnovani: "quiz", presmycky: "quiz", pravda: "quiz",
+  spojovani: "teams", pexeso: "teams", trideni: "teams", razeni: "teams", piskvorky: "teams",
+  milionar: "gold", poklad: "gold", bingo: "gold",
+  blesk: "race", obrana: "survival", oblekani: "teams",
+};
 
 // Klasické hry nad otázkami kurzu. Nejdřív jednotná úvodní obrazovka (jak hrát, rekord, start),
 // pak samotná hra. Míchání je náhodné, proto se vykresluje jen v prohlížeči.
@@ -80,7 +84,7 @@ export function ClassicGameInner({
 
   if (!started) {
     return (
-      <GameLife tone={arenaTone(game)} emoji={emoji} className="fs-classic classic-guide-stage" contentClassName="classic-guide-setup">
+      <GameLife tone={CLASSIC_TONES[game]} emoji={emoji} className="fs-classic classic-guide-stage" contentClassName="classic-guide-setup">
         <div className="classic-guide-title">
           <h1>{meta.title}</h1>
           {best && (
@@ -98,7 +102,9 @@ export function ClassicGameInner({
             {ui.start}
             <kbd aria-hidden="true">Enter</kbd>
           </button>
-          <ClassicControls label={t.controlsLabel} controls={t.controls[game]} />
+          <ClassicControls label={t.controlsLabel} controls={t.controls[game]}>
+            <CompanionMotionControl locale={locale} />
+          </ClassicControls>
         </div>
       </GameLife>
     );
@@ -110,7 +116,7 @@ export function ClassicGameInner({
       newBestLabel: ui.newBest, bestLabel: ui.bestSoFar,
       controlsLabel: t.controlsLabel, controls: t.controls[game], guideHeading,
     }}>
-      <GameLife tone={arenaTone(game)} emoji={emoji} started className="classic-guide-stage">
+      <GameLife tone={CLASSIC_TONES[game]} emoji={emoji} started className="classic-guide-stage">
         <ClassicGameBody t={backLabel ? { ...t, back: `← ${backLabel}` } : t} game={game} questions={questions} difficulty={difficulty} backHref={backHref} />
       </GameLife>
     </ClassicSessionContext.Provider>

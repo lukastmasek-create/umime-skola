@@ -134,7 +134,7 @@ export function TrueFalse({
       backLabel={t.back}
       stats={[
         { label: t.quiz.correctN, value: String(right) },
-        { label: t.tf.combo, value: bonus ? `${streak} (+${BONUS} s)` : String(streak) },
+        { label: t.tf.combo, value: bonus ? `${streak} (+${BONUS} s)` : String(streak), streak },
       ]}
     >
       {done ? (
@@ -182,10 +182,12 @@ export function TrueFalse({
             </dl>
           )}
           <div className="quiz-decide">
-            <button type="button" onClick={() => answer(false)} aria-keyshortcuts="ArrowLeft L" aria-disabled={!!feedback}>
+            <button type="button" onClick={() => answer(false)} aria-keyshortcuts="ArrowLeft L" aria-disabled={!!feedback}
+              data-correct={feedback ? !feedback.s.truth : undefined}>
               <kbd aria-hidden="true">←</kbd> {t.tf.lie}
             </button>
-            <button type="button" onClick={() => answer(true)} aria-keyshortcuts="ArrowRight P" aria-disabled={!!feedback}>
+            <button type="button" onClick={() => answer(true)} aria-keyshortcuts="ArrowRight P" aria-disabled={!!feedback}
+              data-correct={feedback?.s.truth}>
               {t.tf.truth} <kbd aria-hidden="true">→</kbd>
             </button>
           </div>

@@ -60,6 +60,37 @@ const TEXT:Record<CompanionKind,Record<Locale,string>> = {
 };
 const LABEL=tr8("Studijní společník","Learning companion","Lernbegleiter","Спутник в обучении","Навчальний супутник","学習パートナー","Compañero de aprendizaje","Compagnon d’apprentissage");
 const MOTION_LABEL=tr8("Animace společníka","Companion animations","Begleiteranimationen","Анимации спутника","Анімації супутника","パートナーのアニメーション","Animaciones del compañero","Animations du compagnon");
+function useCompanionMotion(){
+  const [enabled,setEnabled]=useState(false);
+  const [reduced,setReduced]=useState(false);
+  useEffect(()=>{
+    const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update=()=>{
+      setReduced(prefersReducedMotion(mq));
+      try{setEnabled(localStorage.getItem(PREF_KEY)!=="off");}catch{setEnabled(true);}
+    };
+    update();
+    mq.addEventListener("change",update);
+    const observer=new MutationObserver(update);observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-motion"]});
+    window.addEventListener(PREF_EVENT,update);window.addEventListener("storage",update);
+    return ()=>{mq.removeEventListener("change",update);observer.disconnect();window.removeEventListener(PREF_EVENT,update);window.removeEventListener("storage",update);};
+  },[]);
+  function toggle(){
+    const next=!enabled;
+    setEnabled(next);
+    try{localStorage.setItem(PREF_KEY,next?"on":"off");}catch{}
+    window.dispatchEvent(new Event(PREF_EVENT));
+  }
+  return {enabled,reduced,toggle};
+}
+
+export function CompanionMotionControl({locale}:{locale:Locale}){
+  const {enabled,reduced,toggle}=useCompanionMotion();
+  return <button type="button" className="classic-companion-motion" disabled={reduced} aria-pressed={enabled&&!reduced} onClick={toggle}>
+    {MOTION_LABEL[locale]}
+  </button>;
+}
+
 export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATAR,avatarOverride,welcome=false,settings=true,light=false,locale:localeOverride}:{cue?:CompanionCue;guestAvatar?:string;avatarOverride?:string|null;welcome?:boolean;settings?:boolean;light?:boolean;locale?:Locale}){
   const [account]=useAccount();
   const params=useParams<{locale?:string}>();
@@ -75,23 +106,10 @@ export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATA
   const active=welcome?WELCOME:cue;
   const host=useRef<HTMLElement>(null);
   const [visible,setVisible]=useState(false);
-  const [enabled,setEnabled]=useState(false);
-  const [reduced,setReduced]=useState(false);
+  const {enabled,reduced,toggle}=useCompanionMotion();
   const [loaded,setLoaded]=useState(-1);
   const [done,setDone]=useState(-1);
   const lastSound=useRef(-1);
-  useEffect(()=>{
-    const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update=()=>{
-      setReduced(prefersReducedMotion(mq));
-      try{setEnabled(localStorage.getItem(PREF_KEY)!=="off");}catch{setEnabled(true);}
-    };
-    update();
-    mq.addEventListener("change",update);
-    const observer=new MutationObserver(update);observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-motion"]});
-    window.addEventListener(PREF_EVENT,update);window.addEventListener("storage",update);
-    return ()=>{mq.removeEventListener("change",update);observer.disconnect();window.removeEventListener(PREF_EVENT,update);window.removeEventListener("storage",update);};
-  },[]);
   useEffect(()=>{
     const el=host.current;if(!el)return;
     let inView=typeof IntersectionObserver==="undefined";
@@ -128,8 +146,6 @@ export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATA
       {count>0&&<ClapScene key={active.sequence} avatarId={avatar.id} skin={custom?.colors.arms??custom?.colors.head??avatar.skin} accent={accent} count={count} onReady={()=>setLoaded(active.sequence)} onFinished={()=>{setLoaded(previous=>previous===active.sequence?-1:previous);setDone(active.sequence);}}/>}
     </div>
     <div className="course-companion-copy"><span className="course-companion-name">{name}</span><span className="course-companion-message">{message}{active.kind==="streak"?" ×"+active.streak:""}</span></div>
-    {settings&&<button type="button" className="course-companion-toggle" disabled={reduced} aria-pressed={enabled&&!reduced} aria-label={MOTION_LABEL[locale]} title={MOTION_LABEL[locale]} onClick={()=>{
-      const next=!enabled;setEnabled(next);try{localStorage.setItem(PREF_KEY,next?"on":"off");}catch{}window.dispatchEvent(new Event(PREF_EVENT));
-    }}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="17" height="17">{animated?<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>:<path d="M4 4l16 16M12 2l2.5 7.5L22 12l-4 1.3M12 22l-2.5-7.5L2 12l4-1.3"/>}</svg></button>}
+    {settings&&<button type="button" className="course-companion-toggle" disabled={reduced} aria-pressed={enabled&&!reduced} aria-label={MOTION_LABEL[locale]} title={MOTION_LABEL[locale]} onClick={toggle}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="17" height="17">{animated?<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>:<path d="M4 4l16 16M12 2l2.5 7.5L22 12l-4 1.3M12 22l-2.5-7.5L2 12l4-1.3"/>}</svg></button>}
   </aside>;
 }

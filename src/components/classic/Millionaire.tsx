@@ -204,10 +204,10 @@ export function Millionaire({
                   aria-current={isNow ? "step" : undefined}
                   data-cleared={i < level}
                 >
-                  <span>{i + 1}.</span>
+                  <span className="quiz-step">{i + 1}</span>
                   <span>
                     {amount}
-                    {isSafe && <span role="img" aria-label={t.mil.safe} title={t.mil.safe}> 🔒</span>}
+                    {isSafe && <span className="quiz-lock" role="img" aria-label={t.mil.safe} title={t.mil.safe} />}
                   </span>
                 </li>
               );

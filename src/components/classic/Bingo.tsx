@@ -151,8 +151,9 @@ export function Bingo({
         {!done && current && (
           <>
             <h2 className="cb-cue" ref={cue} tabIndex={-1}>
-              {t.bingo.find}
-              <span className="cb-prompt">{current.pair.prompt}</span>
+              <span className="cb-badge">{turn + 1}/{order.length}</span>
+              <span>{t.bingo.find}</span>
+              <span className="cb-prompt" key={turn}>{current.pair.prompt}</span>
             </h2>
             {flash?.ok && <AnswerFeedback kind="correct" seed={`${turn}-${current.pair.answer}`} compact />}
             {reveal !== null && (
@@ -186,8 +187,8 @@ export function Bingo({
                   data-answer={inLine ? "line" : hit || reveal === i ? "hit" : miss ? "miss" : undefined}
                 >
                   {c.pair.answer}
-                  {hit && " ✓"}
-                  {miss && " ×"}
+                  {hit && <strong> ✓</strong>}
+                  {miss && <strong> ×</strong>}
                 </button>
               );
             })}

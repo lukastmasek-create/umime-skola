@@ -138,10 +138,15 @@ export function Treasure({
         />
       ) : (
         <div className="cb-play cb-treasure" data-phase={phase}>
-          <h2 className="cb-cue" ref={cue} tabIndex={-1}>
-            {phase === "dig" ? t.quiz.pickTile : t.treasure.question}
-            {msg && <span className="cb-result">{msg}</span>}
+          <h2 className="cb-cue cb-steps" ref={cue} tabIndex={-1}>
+            <span aria-current={phase === "question" ? "step" : undefined}>
+              <span className="cb-badge">1</span>{t.treasure.question}
+            </span>
+            <span aria-current={phase === "dig" ? "step" : undefined}>
+              <span className="cb-badge">2</span>{t.quiz.pickTile}
+            </span>
           </h2>
+          {msg && <p className="cb-result" role="status">{msg}</p>}
           <div className="cb-layout">
             {phase === "question" && q && (
               <div className="cb-panel">
@@ -167,8 +172,8 @@ export function Treasure({
                 })}
               </Board>
               <p className="cb-counts">
-                <span>{t.treasure.openedTiles}: {opened.size}/{board.length}</span>
-                <span>{t.treasure.chest}: {chestsFound}/3</span>
+                <span>{t.treasure.openedTiles} <strong>{opened.size}/{board.length}</strong></span>
+                <span>{t.treasure.chest} <strong>{chestsFound}/3</strong></span>
               </p>
             </div>
           </div>

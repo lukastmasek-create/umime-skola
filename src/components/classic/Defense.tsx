@@ -174,7 +174,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
         { label: d.wave, value: `${waveNo}/${WAVES.length}` },
         { label: d.hearts, value: `${Math.max(0, g.hearts)}/${MAX_HEARTS}` },
         { label: d.gold, value: String(g.gold) },
-        { label: t.quiz.streak, value: String(g.streak) },
+        { label: t.quiz.streak, value: String(g.streak), streak: g.streak },
       ]}
     >
       {finished ? (
@@ -196,7 +196,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
           <p className="text-lg font-bold">{g.phase === "won" ? d.win : d.lose}</p>
         </FinishCard>
       ) : (
-        <div className="cb-play cb-defense">
+        <div className="cb-play cb-defense" data-phase={g.phase}>
           <div className="def-scene" aria-hidden>
             <div className="def-hills" />
             <div className="def-ground" />
@@ -215,7 +215,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
 
           {g.phase === "ready" && (
             <button type="button" onClick={start} className="arena-btn">
-              {t.quiz.start} · {d.wave} 1
+              {t.quiz.start} <span className="cb-badge">{d.wave} 1</span>
             </button>
           )}
           {g.phase === "between" && (
@@ -224,7 +224,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
                 {d.waveClear.replace("{n}", String(g.wave + 1))}
               </h2>
               <div className="cb-panel">
-                <p className="cb-shop">{d.shop} <strong>{d.gold}: {g.gold}</strong></p>
+                <p className="cb-shop">{d.shop} <strong className="cb-badge">{d.gold}: {g.gold}</strong></p>
                 <div className="cb-upgrades">
                   <button
                     type="button"
@@ -232,7 +232,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
                     onClick={() => setG((s) => ({ ...s, gold: s.gold - HEAL_COST, hearts: Math.min(MAX_HEARTS, s.hearts + 1) }))}
                   >
                     {d.heal}
-                    <strong>{d.gold}: {HEAL_COST}</strong>
+                    <strong className="cb-badge">{d.gold}: {HEAL_COST}</strong>
                   </button>
                   <button
                     type="button"
@@ -240,18 +240,18 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
                     onClick={() => setG((s) => ({ ...s, gold: s.gold - SLOW_COST, slow: true }))}
                   >
                     {d.slow}
-                    <strong>{g.slow ? "✓" : `${d.gold}: ${SLOW_COST}`}</strong>
+                    <strong className="cb-badge">{g.slow ? "✓" : `${d.gold}: ${SLOW_COST}`}</strong>
                   </button>
                 </div>
               </div>
               <button type="button" onClick={nextWave} className="arena-btn">
-                {d.next} · {waveNo + 1}/{WAVES.length}
+                {d.next} <span className="cb-badge">{waveNo + 1}/{WAVES.length}</span>
               </button>
             </>
           )}
           {g.phase === "play" && (
             <>
-              <h2 className="cb-cue" ref={cue} tabIndex={-1}>
+              <h2 className="cb-cue" data-waiting={!shown || undefined} ref={cue} tabIndex={-1}>
                 {shown ? t.controls.obrana : d.waiting}
               </h2>
               {shown && (

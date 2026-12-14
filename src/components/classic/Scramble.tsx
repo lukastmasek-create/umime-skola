@@ -161,7 +161,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
           <p className="cw-prompt">{item.clue}</p>
           <div className="cw-meter">
             <strong>{t.scramble.placeholder}</strong>
-            <span>{state === "revealed" ? item.word.length : placed.length}/{item.word.length}</span>
+            <span className="cw-count">{state === "revealed" ? item.word.length : placed.length}/{item.word.length}</span>
           </div>
           <div className={`cw-keys ${state === "wrong" ? "fx-shake" : state === "right" ? "fx-pop" : ""}`} role="group" aria-label={t.scramble.placeholder}>
             {[...item.word].map((_, k) => {
@@ -173,7 +173,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
                   type="button"
                   onClick={() => state === "playing" && tile !== undefined && setPlaced((p) => p.filter((_, i) => i !== k))}
                   disabled={state !== "playing" || tile === undefined}
-                  className="cw-tile cw-slot"
+                  className={shown && state === "playing" ? "cw-tile cw-slot fx-pop" : "cw-tile cw-slot"}
                   data-state={state === "playing" && placed.length === k ? "next" : state}
                   aria-label={shown ? `${t.scramble.clear}: ${shown}, ${k + 1}` : `${t.fill.placeholder} ${k + 1}`}
                 >

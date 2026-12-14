@@ -152,12 +152,12 @@ export function Fill({
               return (
                 <li key={g.id ?? i} className="card cw-row" data-state={state}>
                   <div className="cw-sentence">
-                    <strong>{i + 1}.</strong>
+                    <strong className="cw-index">{i + 1}</strong>{" "}
                     {g.before && <span>{g.before}</span>}
                     {r.done ? (
-                      <b className="cw-solution">{r.ok ? "✓" : "↺"} {r.revealed ? g.answer : r.value}</b>
+                      <b className="cw-solution fx-pop">{r.ok ? "✓" : "↺"} {r.revealed ? g.answer : r.value}</b>
                     ) : typing ? (
-                      <span className="cw-typing">
+                      <span className={bad ? "cw-typing fx-shake" : "cw-typing"}>
                         <input
                           value={r.value}
                           onChange={(e) => mark(i, { value: e.target.value })}
@@ -184,7 +184,7 @@ export function Fill({
                             bankRef.current?.querySelector<HTMLButtonElement>("button:enabled")?.focus();
                           }
                         }}
-                        className="cw-gap"
+                        className={bad ? "cw-gap fx-shake" : "cw-gap"}
                         aria-label={chip === null ? `${label} · ${t.fill.pickWord}` : `${label} · ${bank[chip]}`}
                         data-ready={chip !== null}
                       >
