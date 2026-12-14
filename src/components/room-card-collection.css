@@ -89,12 +89,12 @@
   color: #201835;
 }
 .room-album button:disabled { background: var(--surface); color: var(--muted); cursor: default; }
-.room-album button[aria-pressed="true"] { border-color: var(--album-gold); color: var(--album-gold); background: #3a3251; }
+.room-album-filters button[aria-pressed="true"] { border-color: var(--album-gold); color: var(--album-gold); background: #3a3251; }
 .room-album :is(button:enabled, .room-album-link):hover { border-color: var(--foreground); }
 .room-album :is(button, a, summary):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 
 .room-album-display { display: grid; gap: .9rem; flex: 0 0 11rem; }
-.room-album-showpiece, .room-album-shelf li {
+.room-album-showpiece, .room-album-shelf li:not([data-owned]), .room-album .room-album-tile {
   position: relative;
   min-width: 0;
   display: flex;
@@ -114,9 +114,12 @@
   font-size: 1rem;
   line-height: 1.35;
 }
-.room-album-showpiece { padding: 1.15rem .75rem; color: var(--foil); }
+/* Reserve a second line for longer localized names so choosing a card
+   does not push the tile or Next button out from under the pointer. */
+.room-album-showpiece { min-height: 12.75rem; padding: 1.15rem .75rem; color: var(--foil); }
 .room-album-showpiece strong { font-size: 1.2rem; color: var(--foreground); }
 .room-album-icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
@@ -127,6 +130,7 @@
 }
 .room-album-showpiece .room-album-icon { font-size: 3.75rem; }
 .room-album-filters { gap: .65rem; }
+.room-album-filters p { color: var(--muted); font-size: 1rem; line-height: 1.4; }
 .room-album-filters button span { padding-inline: .4rem; }
 .room-album-shelf h3 { margin-bottom: .85rem; color: var(--foil); }
 .room-album-shelf ul {
@@ -143,7 +147,25 @@
   background: repeating-linear-gradient(45deg, #101e39 0 7px, #132340 7px 14px);
 }
 .room-album-shelf li:not([data-owned]) .room-album-icon { font-family: var(--font-heading), var(--font-copy); }
-.room-album-shelf li { justify-content: flex-start; }
+.room-album-shelf li { min-width: 0; }
+.room-album-shelf li:not([data-owned]), .room-album .room-album-tile { justify-content: flex-start; }
+.room-album .room-album-tile { width: 100%; height: 100%; overflow-wrap: anywhere; }
+.room-album .room-album-tile[aria-pressed="true"] {
+  border-color: var(--album-gold);
+  box-shadow: inset 0 0 0 2px #0e1c36, inset 0 0 0 4px var(--album-gold), 0 4px var(--shadow-ink);
+}
+.room-album-tile[aria-pressed="true"] .room-album-icon::after {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--album-gold);
+  color: #191833;
+  border: 2px solid #0e1c36;
+  border-radius: 5px;
+  padding: .08rem .23rem;
+  font: 800 1rem/1.1 var(--font-copy);
+}
 .room-album-index {
   display: flex;
   align-self: stretch;
@@ -161,7 +183,7 @@
   .room-album-overview { flex-direction: column; align-items: stretch; }
   .room-album-progress h2 { font-size: 1.25rem; }
   .room-album-display { flex: auto; }
-  .room-album-showpiece { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; gap: .25rem .7rem; text-align: start; }
+  .room-album-showpiece { display: grid; align-content: center; min-height: 7.5rem; grid-template-columns: auto minmax(0, 1fr); justify-items: start; gap: .25rem .7rem; text-align: start; }
   .room-album-showpiece .room-album-icon { grid-row: span 2; font-size: 2.5rem; }
   .room-album .room-album-link { justify-self: stretch; }
   .room-album-filters button { flex: 1 1 auto; padding-inline: .6rem; }

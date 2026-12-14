@@ -21,6 +21,17 @@ const shelves = {
   epic: tr8("Epické", "Epic", "Episch", "Эпические", "Епічні", "エピック", "Épicas", "Épiques"),
 };
 const duplicates = tr8("Duplikáty", "Duplicates", "Doppelte", "Дубликаты", "Дублікати", "重複", "Repetidas", "Doubles");
+const displayHint = tr8(
+  "Vyber kartu, kterou chceš vystavit.",
+  "Pick a card to put on display.",
+  "Wähle eine Karte zum Ausstellen.",
+  "Выбери карту для витрины.",
+  "Вибери картку для вітрини.",
+  "飾りたいカードを選ぼう。",
+  "Elige la carta que quieras exhibir.",
+  "Choisis une carte à exposer.",
+);
+const onDisplay = tr8("Vystavená karta", "On display", "Ausgestellt", "На витрине", "На вітрині", "展示中", "En exposición", "Carte exposée");
 const nextCard = tr8("Další karta", "Next card", "Nächste Karte", "Следующая карта", "Наступна картка", "次のカード", "Siguiente carta", "Carte suivante");
 const complete = tr8("Sbírka je kompletní!", "Collection complete!", "Sammlung komplett!", "Коллекция собрана!", "Колекцію зібрано!", "全種類コンプリート！", "¡Colección completa!", "Collection complète !");
 const how = tr8("Jak získat karty?", "How do I get cards?", "Wie bekomme ich Karten?", "Как получить карты?", "Як отримати картки?", "カードの集め方", "¿Cómo consigo cartas?", "Comment obtenir des cartes ?");
@@ -39,17 +50,18 @@ const nextReward = tr8(
 export function RoomCardCollection({ locale, cards }: { locale: Locale; cards: Record<string, number> }) {
   const t = getRoomText(locale);
   const [filter, setFilter] = useState<Filter>("all");
-  const [spotlight, setSpotlight] = useState(0);
+  const [spotlight, setSpotlight] = useState<string | null>(null);
   const album = CARDS.map((card, index) => ({ ...card, number: index + 1, copies: cards[card.id] ?? 0 }));
-  const owned = album.filter((card) => card.copies > 0);
+  const owned = album.filter((card) => card.copies > 0).reverse();
   const extras = owned.reduce((sum, card) => sum + card.copies - 1, 0);
   const counts = { all: album.length, owned: owned.length, missing: album.length - owned.length };
   const current = counts[filter] ? filter : "all";
   const next = COLLECTION_BONUSES.find((bonus) => bonus.uniqueAt > owned.length);
   const progress = fill(t.cardsProgress, `${owned.length}/${album.length}`);
   const xp = collectionXpPercent(cards);
-  // A local preview, never a saved preference or a random reward.
-  const featured = owned.length ? owned[owned.length - 1 - (spotlight % owned.length)] : null;
+  // The display follows the chosen ID, not the current shelf or filter.
+  const index = Math.max(0, owned.findIndex((card) => card.id === spotlight));
+  const featured = owned[index];
 
   return (
     <section className="room-album" aria-label={t.cardsTab}>
@@ -80,10 +92,10 @@ export function RoomCardCollection({ locale, cards }: { locale: Locale; cards: R
           <div className="room-album-display" data-rarity={featured.rarity}>
             <div className="room-album-showpiece" aria-live="polite" aria-atomic="true">
               <span className="room-album-icon" aria-hidden="true" key={featured.id}>{featured.icon}</span>
-              <strong>{featured.names[locale]}</strong>
+              <strong><span className="sr-only">{onDisplay[locale]}: </span>{featured.names[locale]}</strong>
               <span>{t.rarity[featured.rarity]} · ×{featured.copies}</span>
             </div>
-            {owned.length > 1 && <button type="button" onClick={() => setSpotlight((i) => (i + 1) % owned.length)}>{nextCard[locale]}</button>}
+            {owned.length > 1 && <button type="button" onClick={() => setSpotlight(owned[(index + 1) % owned.length].id)}>{nextCard[locale]}</button>}
           </div>
         )}
       </div>
@@ -93,6 +105,7 @@ export function RoomCardCollection({ locale, cards }: { locale: Locale; cards: R
             {filters[key][locale]} <span>{counts[key]}</span>
           </button>
         ))}
+        {owned.length > 1 && current !== "missing" && <p>{displayHint[locale]}</p>}
       </div>
       {(Object.keys(shelves) as Rarity[]).map((rarity) => {
         const set = album.filter((card) => card.rarity === rarity);
@@ -104,12 +117,23 @@ export function RoomCardCollection({ locale, cards }: { locale: Locale; cards: R
             <ul>
               {shown.map((card) => (
                 <li key={card.id} data-owned={card.copies > 0 || undefined}>
-                  <span className="room-album-index">
-                    #{String(card.number).padStart(2, "0")}
-                    {card.copies > 1 && <span className="room-album-copies">×{card.copies}</span>}
-                  </span>
-                  <span className="room-album-icon" aria-hidden="true">{card.copies ? card.icon : "?"}</span>
-                  <strong>{card.copies ? card.names[locale] : filters.missing[locale]}</strong>
+                  {card.copies > 0 ? (
+                    <button type="button" className="room-album-tile"
+                      aria-pressed={featured?.id === card.id} onClick={() => setSpotlight(card.id)}>
+                      <span className="room-album-index">
+                        #{String(card.number).padStart(2, "0")}
+                        {card.copies > 1 && <span className="room-album-copies">×{card.copies}</span>}
+                      </span>
+                      <span className="room-album-icon" aria-hidden="true">{card.icon}</span>
+                      <strong>{card.names[locale]}</strong>
+                    </button>
+                  ) : (
+                    <>
+                      <span className="room-album-index">#{String(card.number).padStart(2, "0")}</span>
+                      <span className="room-album-icon" aria-hidden="true">?</span>
+                      <strong>{filters.missing[locale]}</strong>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>

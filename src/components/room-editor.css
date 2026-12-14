@@ -51,13 +51,18 @@
   pointer-events: none;
   outline: none;
 }
+/* Let the painted centre take taps, not the transparent corners of a neighbour. */
 .room-piece::before {
   content: "";
   position: absolute;
-  inset: 20% 27%;
+  inset: 22% 26%;
+  border-radius: 50%;
   pointer-events: auto;
+  cursor: pointer;
 }
-.room-piece[data-ready="true"]::after {
+.room-piece[data-ready="true"]:enabled::after {
+  pointer-events: auto;
+  cursor: pointer;
   content: "";
   position: absolute;
   left: 50%;
@@ -73,26 +78,41 @@
 .room-piece:not(:disabled):hover img {
   filter: drop-shadow(0 0 5px #ffe793) drop-shadow(0 0 2px #fff3bd);
 }
+.room-piece[aria-pressed="true"]::before {
+  outline: 2px solid #ffe286;
+  box-shadow: 0 0 0 4px #422b36;
+}
 .room-piece:focus-visible::before { outline: 3px solid #17395c; box-shadow: inset 0 0 0 3px #ffe793; }
 .room-piece[disabled]::before { pointer-events: none; }
 .room-piece:disabled { opacity: .63; }
+.room-piece[aria-pressed="true"]:disabled { opacity: .24; }
+.room-stage[data-editing="false"] .room-target {
+  z-index: 1;
+  color: #fff7da;
+  background: #19365b;
+  border-color: var(--room-mint);
+}
 .room-target {
-  width: clamp(23px, 9.5%, 46px);
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 9.5%, 46px);
   z-index: 100;
   transform: translate(-50%, -50%);
   border: 2px solid #ffe18f;
-  border-radius: 30%;
+  border-radius: 50%;
   background: #183259;
   color: #fff3c9;
   font: 800 1rem/1 var(--font-copy);
   box-shadow: 0 2px #090f24;
 }
-.room-target:hover, .room-target[aria-pressed="true"] {
+.room-stage .room-target:not(:disabled):hover, .room-target[aria-pressed="true"] {
   background: var(--room-gold);
   color: #101d35;
   border-color: #132d53;
 }
 .room-ghost {
+  left: 0;
+  top: 0;
   pointer-events: none;
   opacity: .88;
   z-index: 90;
@@ -131,6 +151,7 @@
   align-items: center;
   gap: .75rem;
 }
+.room-object[data-editing="true"] .room-thumb { width: 2.7rem; height: 2.7rem; }
 .room-object > div, .room-suggestion > span {
   display: grid;
   flex: 1 1 8rem;
@@ -229,7 +250,40 @@
   .room-tile-label { grid-column: 1 / -1; text-align: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .room-ghost { transition: transform .18s cubic-bezier(.2, .8, .25, 1); }
+  :root:not([data-motion="off"]) .room-piece img { transition: translate .15s ease-out; }
+  :root:not([data-motion="off"]) .room-piece[aria-pressed="true"]:enabled img { translate: 0 -4%; }
   :root:not([data-motion="off"]) .room-tile-choice { transition: transform .16s ease, border-color .16s; }
   :root:not([data-motion="off"]) .room-tile-choice:not(:disabled):hover { transform: translateY(-2px); }
   :root:not([data-motion="off"]) .room-tile-choice:not(:disabled):active { transform: translateY(2px); }
+}
+
+/* Only Move makes occupied slots interactive swap targets. The two ghost
+   pieces show the final arrangement; the original art stays in the hit area. */
+.room-piece[data-swap="true"]::before {
+  box-shadow: 0 3px var(--room-sky);
+}
+.room-stage[data-swapping="true"] .room-piece[aria-pressed="true"] img { opacity: 0; }
+.room-piece[data-swap="true"]:is(:hover, :focus-visible, [aria-pressed="true"])::before {
+  outline: 2px solid var(--room-gold);
+  box-shadow: 0 0 0 4px #422b36;
+}
+.room-page .room-slot-keys [data-swap="true"]:not([aria-pressed="true"]) {
+  border-color: var(--room-sky);
+  color: #bde8ff;
+}
+.room-swap-preview strong + strong { color: var(--room-sky); }
+/* History stays separate from the selected piece and its purchase controls. */
+.room-page .room-inspector [data-action="undo"] {
+  flex-wrap: wrap;
+  gap: .25rem .65rem;
+  scroll-margin-block: 6rem 1rem;
+  color: var(--room-mint);
+  border-color: var(--room-mint);
+  background: #103341;
+}
+.room-inspector [data-action="undo"] span {
+  min-inline-size: 0;
+  color: var(--foreground);
+  font-weight: 550;
 }
