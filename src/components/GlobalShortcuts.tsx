@@ -159,7 +159,8 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
         el,
       }));
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+      // A held shortcut must not toggle twice, advance a submenu, or cascade Escape.
+      if (e.repeat || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
       if (!open && el?.closest('dialog[open], [role="dialog"]')) return;
