@@ -53,6 +53,8 @@ import type { EventInfo } from "@/components/idle/EventPill";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
 import { Ico } from "./eco-icons";
+import { FarmCropArt, type CropStage } from "./FarmCropArt";
+import { FarmCropPlanner } from "./FarmCropPlanner";
 import { VoxelBurst } from "./VoxelBurst";
 
 type Payload = {
@@ -103,6 +105,13 @@ function Sprite({ src, name, className = "" }: { src?: string; name: string; cla
     // eslint-disable-next-line @next/next/no-img-element
     <img loading="lazy" decoding="async" src={src} alt="" aria-hidden draggable={false} onError={() => setFailed(src)} className={`pointer-events-none select-none object-contain ${className}`} />
   );
+}
+
+function renderCrop(id: CropId, stage: CropStage, ripe = false) {
+  const className = `h-full w-full ${ripe ? "farm-ripe" : ""}`;
+  return CROP_SPRITES.has(id)
+    ? <Sprite src={`/farm/crops/${id}_${stage}.webp`} name={id} className={className} />
+    : <FarmCropArt id={id} stage={stage} className={className} />;
 }
 
 const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
@@ -534,6 +543,16 @@ export function FarmGame({ locale }: { locale: Locale }) {
             )}
           </div>
 
+          <FarmCropPlanner
+            locale={locale}
+            state={state}
+            seed={seed}
+            bonus={learningBonus}
+            onSelect={setSeed}
+            renderCrop={renderCrop}
+            formatTime={formatLeft}
+          />
+
           <section className="card farm-seed-panel" aria-labelledby={`${tabsId}-seeds`}>
             <div className="farm-section-head">
               <h2 id={`${tabsId}-seeds`} className="type-h3">{t.seedsTitle}</h2>
@@ -586,11 +605,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       <span className="farm-plot-bed" aria-hidden="true">
                         {plot && (
                           <span key={`${plot.crop}-${plot.plantedAt}-${stage}`} className="farm-voxel-grow absolute inset-0 block">
-                            <Sprite
-                              src={CROP_SPRITES.has(plot.crop) ? `/farm/crops/${plot.crop}_${stage}.webp` : undefined}
-                              name={plot.crop}
-                              className={`h-full w-full ${ripe ? "farm-ripe" : ""}`}
-                            />
+                            {renderCrop(plot.crop, stage, ripe)}
                           </span>
                         )}
                         {plot && !ripe && <span className="farm-plot-progress" aria-hidden style={{ width: `${progress * 100}%` }} />}

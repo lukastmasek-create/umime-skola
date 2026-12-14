@@ -1,0 +1,126 @@
+.farm-plan {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  background: var(--idle-frame);
+  border: 1px solid var(--border-soft);
+  color: var(--foreground);
+  font: 500 var(--type-ui)/var(--lh-snug) var(--font-copy);
+  overflow-wrap: anywhere;
+}
+
+.farm-plan > summary {
+  min-block-size: 44px;
+  padding: .55rem var(--farm-padding);
+  align-content: center;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.farm-plan > summary::marker { color: var(--idle-accent); }
+.farm-plan > summary:hover { background: var(--surface-muted); }
+
+.farm-plan-body,
+.farm-plan-numbers {
+  display: grid;
+  gap: var(--farm-gap);
+  min-inline-size: 0;
+}
+
+.farm-plan-body {
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--border-soft);
+  padding: var(--farm-padding);
+}
+
+.farm-plan-body p { margin: 0; color: var(--muted); }
+.farm-plan-numbers { gap: .35rem; font-variant-numeric: tabular-nums; }
+.farm-plan-numbers strong { font-size: var(--type-h3); }
+.farm-plan-numbers strong b { color: var(--success-text); }
+
+.farm-plan-pair,
+.farm-plan-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--farm-gap);
+}
+
+.farm-plan-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.farm-plan-rule { text-align: center; }
+.farm-plan-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: .55rem;
+  padding: .6rem;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  text-align: center;
+}
+
+.farm-page .farm-plan :is(select, button) {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .45rem;
+  border: 2px solid var(--edge);
+  background: var(--surface-muted);
+  font: 750 var(--type-ui)/var(--lh-snug) var(--font-copy);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.farm-plan-shortfall { color: var(--warning-text); font-weight: 700; }
+.farm-page .farm-plan button:disabled { cursor: not-allowed; }
+.farm-page .farm-plan button:enabled:hover { --farm-rim: var(--idle-accent); }
+.farm-page [role="tabpanel"] .farm-plan button[aria-pressed="true"] {
+  --farm-rim: var(--idle-accent);
+  --farm-face: var(--game-mint);
+  color: #0c3034;
+}
+
+.farm-page .farm-plan :is(summary, select, button):focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.farm-page .farm-plan-card > button { margin-block-start: auto; }
+.farm-plan-bar { block-size: .55rem; background: var(--surface-muted); }
+.farm-plan-bar > span { display: block; block-size: 100%; background: var(--idle-accent); }
+
+.farm-plan-stages {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: linear-gradient(transparent 62%, #6bad5933 62%), var(--surface-muted);
+  clip-path: var(--farm-cut);
+}
+
+.farm-plan-stages > span {
+  display: block;
+  inline-size: min(33%, 8rem);
+  aspect-ratio: 1;
+  background: url("/farm/soil.webp") center / contain no-repeat;
+}
+
+.farm-plan-stages > span > :is(img, svg) { display: block; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .farm-plan-stages > span {
+    animation: farm-plan-sprout .25s ease-out backwards;
+    transform-origin: 50% 70%;
+  }
+  :root:not([data-motion="off"]) .farm-plan-stages > span:nth-child(2) { animation-delay: .08s; }
+  :root:not([data-motion="off"]) .farm-plan-stages > span:nth-child(3) { animation-delay: .16s; }
+  :root:not([data-motion="off"]) .farm-plan-bar > span { transition: width .25s ease-out; }
+}
+
+@keyframes farm-plan-sprout {
+  from { transform: translateY(3px) scale(.92); opacity: .35; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (forced-colors: active) {
+  .farm-page [role="tabpanel"] .farm-plan button[aria-pressed="true"] { border: 3px double Highlight; }
+  .farm-page .farm-plan :is(summary, select, button):focus-visible { outline-color: Highlight; }
+  .farm-plan-bar > span { background: Highlight; forced-color-adjust: none; }
+}
