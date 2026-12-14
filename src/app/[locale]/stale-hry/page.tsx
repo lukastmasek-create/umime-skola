@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { PxHeader, PxStage } from "@/components/pixel/PixelKit";
 import { PxScene } from "@/components/pixel/PixelScene";
 import { IdleHub } from "@/components/idle/IdleHub";
+import { HUB_TEXT } from "@/i18n/hub";
 import { getIdleText } from "@/i18n/idle";
 import { isLocale, tr8 } from "@/i18n/config";
 import { staticPageMetadata } from "@/lib/seo";
 import "./world-atlas.css";
+import "./idle-catalog.css";
 
 // Match the localized tuple in getIdleText. A world's route is also its PxScene ID.
 const WORLDS = [
@@ -76,7 +78,7 @@ export default async function IdleGamesPage({
   const t = getIdleText(locale);
 
   return (
-    <>
+    <div className="idle-catalog">
       <GameLibraryNav locale={locale} current="stale-hry" />
       <PxStage className="game-library-browse world-atlas">
         <div className="game-library-content">
@@ -87,11 +89,11 @@ export default async function IdleGamesPage({
               <h2 id="game-worlds" className="game-library-section-title">{worlds[locale]}</h2>
               <span className="atlas-route" aria-hidden />
               <span className="atlas-mode" aria-hidden>
-                <svg width="20" height="20" viewBox="0 0 10 10" fill="currentColor">
-                  <path d="M3 0h4v1h1v3H7v1H3V4H2V1h1zM2 6h6v1h1v1h1v2H0V8h1V7h1z" />
-                </svg>
                 {solo[locale]}
               </span>
+              <a href="#quests" className="game-library-action idle-jump">
+                <span>{HUB_TEXT.title[locale]}</span>
+              </a>
             </div>
             <div className="game-library-grid">
               {WORLDS.map(({ path, accent }, i) => {
@@ -121,9 +123,6 @@ export default async function IdleGamesPage({
                         <p id={descriptionId}>{game.description}</p>
                         <span id={modeId} className="sr-only">{solo[locale]}</span>
                         <span className="game-library-card-action" aria-hidden>
-                          <svg width="16" height="16" viewBox="0 0 8 8" fill="currentColor">
-                            <path d="M0 0h2v1h2v1h2v1h2v2H6v1H4v1H2v1H0z" />
-                          </svg>
                           {t.play}
                         </span>
                       </div>
@@ -137,11 +136,11 @@ export default async function IdleGamesPage({
 
           <p className="game-library-note">{t.note}</p>
 
-          <div className="px-paper game-library-community">
+          <div className="game-library-community" id="quests" tabIndex={-1}>
             <IdleHub locale={locale} />
           </div>
         </div>
       </PxStage>
-    </>
+    </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { IdleGate, useIdleDeck } from "./IdleDeck";
+import { tr8 } from "@/i18n/config";
 import { getEconomyText } from "@/i18n/economy";
 import { getEconomyWork } from "@/i18n/economy-work";
 import { getEconomyNeeds } from "@/i18n/economy-needs";
@@ -75,6 +76,8 @@ type Load = "loading" | "login" | "unavailable" | "ready";
 // Ikony potřeb v záložce Potřeby.
 const NEED_EMOJI: Record<NeedId, string> = { food: "🍎", drink: "🥤", clothing: "👕", housing: "🏠", transport: "🚌", health: "🩺", leisure: "🎬" };
 
+const findJob = tr8("Vybrat práci", "Choose a job", "Beruf wählen", "Выбрать работу", "Вибрати роботу", "仕事を選ぶ", "Elegir trabajo", "Choisir un métier");
+
 type Tab = "overview" | "work" | "needs" | "companies" | "invest" | "bank" | "hustle" | "board";
 type OvTab = "summary" | "earnings" | "assets" | "education" | "materials";
 type Board = { top: { rank: number; name: string; country: string | null; best: number; runs: number; me: boolean }[]; me: { rank: number; best: number } | null };
@@ -114,8 +117,8 @@ function Donut({ parts, centerLabel, centerValue, shareLabel }: { parts: DonutPa
     return { p, len, offset: -before };
   });
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <svg viewBox="0 0 100 100" className="h-36 w-36 shrink-0" role="img" aria-label={centerLabel + ": " + centerValue}>
+    <div className="eco-chart">
+      <svg viewBox="0 0 100 100" className="eco-ring" aria-hidden="true">
         <circle cx="50" cy="50" r={R} fill="none" stroke="var(--surface-muted)" strokeWidth="16" />
         {segments.map(({ p, len, offset }) => (
           <circle
@@ -131,14 +134,12 @@ function Donut({ parts, centerLabel, centerValue, shareLabel }: { parts: DonutPa
             transform="rotate(-90 50 50)"
           />
         ))}
-        <text x="50" y="46" textAnchor="middle" fill="var(--muted)" fontSize="7">
-          {centerLabel}
-        </text>
-        <text x="50" y="58" textAnchor="middle" fill="var(--foreground)" fontSize="8" fontWeight="700">
-          {centerValue}
-        </text>
       </svg>
-      <ul aria-label={shareLabel} className="flex min-w-0 flex-1 flex-col gap-1.5 text-sm">
+      <div className="eco-ring-caption">
+        {centerLabel}
+        <b>{centerValue}</b>
+      </div>
+      <ul aria-label={shareLabel} className="flex min-w-0 flex-col gap-1.5 text-sm">
         {parts.map((p) => (
           <li key={p.label} className="flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-2">
@@ -159,8 +160,10 @@ export function EconomyGame({ locale }: { locale: Locale }) {
   const bt = getEconomyBankText(locale);
   const [load, setLoad] = useState<Load>("loading");
   const [view, setView] = useState<View | null>(null);
-  const [tab, setTab] = useState<Tab>("overview");
-  const [ov, setOv] = useState<OvTab>("summary");
+  const deck = useIdleDeck<Tab>("overview");
+  const overview = useIdleDeck<OvTab>("summary");
+  const { active: tab, jump: setTab } = deck;
+  const ov = overview.active;
   const [nowMs, setNowMs] = useState(0);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<{ text: string; ok: boolean } | null>(null);
@@ -177,6 +180,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
     family: "middle",
   });
   const busyRef = useRef(false);
+  const shiftRef = useRef<HTMLDivElement>(null);
   // Banka: poslední známý stav hotovosti (z něj se pozná změna po akci), historie transakcí a počet „oslav“.
   const lastCashRef = useRef<{ cash: number; rate: number; now: number } | null>(null);
   const [bankLog, setBankLog] = useState<{ id: string; name: string; at: number; amount: number }[]>([]);
@@ -267,6 +271,10 @@ export function EconomyGame({ locale }: { locale: Locale }) {
         lastCashRef.current = { cash: data.state.cash, rate: data.rates.net, now: data.now };
         setView({ data, receivedAt: Date.now() });
         setNowMs(Date.now());
+        if (body.action === "takeJob") requestAnimationFrame(() => {
+          shiftRef.current?.focus({ preventScroll: true });
+          shiftRef.current?.scrollIntoView({ block: "nearest" });
+        });
         if (okText) say(okText(data), true);
         if (body.action === "investEdu" || body.action === "exchange") notifyAccountChanged();
       } catch {
@@ -318,33 +326,19 @@ export function EconomyGame({ locale }: { locale: Locale }) {
     }
   }
 
-  const heading = (
-    <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-      <Ico e="💰" /> {t.title}
-    </h1>
-  );
+  const heading = <h1>{t.title}</h1>;
 
-  if (load === "loading" || load === "unavailable") {
+  if (load !== "ready" || !view) {
     return (
-      <div>
-        <header className="idle-game-heading">{heading}</header>
-        <p className="card idle-game-status text-[var(--muted)]" role="status">
-          {load === "loading" ? t.loading : t.unavailable}
-        </p>
-      </div>
-    );
-  }
-  if (load === "login" || !view) {
-    return (
-      <div>
-        <header className="idle-game-heading">{heading}</header>
-        <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
-          <p className="login-prompt-text">{t.loginHint}</p>
-          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
-            {t.login}
-          </Link>
-        </div>
-      </div>
+      <IdleGate
+        locale={locale}
+        slug="ekonomika"
+        text={t}
+        intro={t.intro}
+        prompt={t.loginHint}
+        load={load}
+        retry={() => { setLoad("loading"); void refresh(); }}
+      />
     );
   }
 
@@ -359,12 +353,12 @@ export function EconomyGame({ locale }: { locale: Locale }) {
     const cur = COUNTRY_DEF[form.country].currency;
     const startCash = Math.round(FAMILY_DEF[form.family].start * ERA_DEF[form.era].start);
     return (
-      <div>
-        <header className="idle-game-heading">
-          {heading}
-          <p>{t.intro}</p>
+      <div className="oc-game economy-game">
+        <header className="oc-card eco-intro">
+          <div className="oc-stack">{heading}<p>{t.intro}</p></div>
+          <div aria-hidden className="oc-economy" />
         </header>
-        <section className="card flex max-w-3xl flex-col gap-3 p-3 sm:p-4">
+        <section className="oc-card eco-create">
           <h2 className="text-lg font-bold">{t.create.title}</h2>
           <p className="text-sm text-[var(--muted)]">{t.create.hint}</p>
           <label className="flex flex-col gap-1 text-sm font-bold">
@@ -385,7 +379,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             type="button"
             disabled={busy || !form.name.trim()}
             onClick={() => void act({ action: "create", ...form }, () => t.toast.created)}
-            className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 font-bold text-white disabled:opacity-45"
+            className="oc-btn oc-main eco-start"
           >
             {t.create.start} · {fill(t.create.startMoney, { n: money(startCash, cur, locale) })}
           </button>
@@ -409,10 +403,10 @@ export function EconomyGame({ locale }: { locale: Locale }) {
   const readyHustles = HUSTLES.filter((h) => hustleDue(state.hustle[h.id], h.id, clock)).length;
   // Přehled: příjmy za hodinu (hrubé části + náklady) a majetek.
   const incomeParts = [
-    { icon: "💼", label: t.salary, value: r.salary * r.multiplier, cost: false },
-    { icon: "🏭", label: t.businessIncome, value: r.companies * r.multiplier, cost: false },
-    { icon: "🏠", label: t.passiveIncome, value: r.passive * r.multiplier, cost: false },
-    { icon: "🧾", label: t.detail.costs, value: r.companyCosts, cost: true },
+    { label: t.salary, value: r.salary * r.multiplier, cost: false },
+    { label: t.businessIncome, value: r.companies * r.multiplier, cost: false },
+    { label: t.passiveIncome, value: r.passive * r.multiplier, cost: false },
+    { label: t.detail.costs, value: r.companyCosts, cost: true },
   ];
   const incomeScale = Math.max(1, ...incomeParts.map((p) => p.value));
   const atPeak = worth >= state.peak;
@@ -520,87 +514,137 @@ export function EconomyGame({ locale }: { locale: Locale }) {
     celebrate: bankPulse,
   };
 
+  // With no job, put the offers before the advanced career controls.
+  const offers = tab === "work" && (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {JOBS.map((j) => {
+        const current = job?.id === j.id;
+        const locked = state.edu < j.edu;
+        return (
+          <article key={j.id} className={`card flex flex-col gap-2 p-4 ${current ? "border-[var(--accent-green)]" : ""} ${locked ? "opacity-70" : ""}`}>
+            <h3 className="font-bold">
+              <Ico e={EMOJI[j.id]} /> {t.jobs[j.id]}
+            </h3>
+            <p className="text-sm text-[var(--muted)]">
+              {m(j.salary * INCOME_SPEED * COUNTRY_DEF[ch.country].salary)} {t.perHourShort} · {j.fee > 0 ? fill(t.fee, { n: m(j.fee) }) : t.free}
+            </p>
+            {!locked && <p className="text-xs text-[var(--muted)]">{fill(w.eduReq, { n: j.edu })}</p>}
+            {current ? (
+              <button type="button" disabled={busy || !!state.shift} onClick={() => void act({ action: "quitJob" })} className="btn-bouncy mt-auto bg-[var(--surface)] px-3 py-2 text-sm font-bold">
+                {t.quit}
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={busy || !!state.shift || locked}
+                onClick={() => void act({ action: "takeJob", id: j.id }, () => t.toast.job)}
+                className={`oc-btn mt-auto ${!job && !locked ? "oc-main" : ""}`}
+              >
+                {locked ? <><Ico e="🔒" /> {fill(w.eduReq, { n: j.edu })}</> : t.take}
+              </button>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  );
+
   const tabs: Tab[] = ["overview", "work", "needs", "companies", "invest", "bank", "hustle", "board"];
 
+  const overviewTabs: { key: OvTab; label: string }[] = [
+    { key: "summary", label: t.ovSummary }, { key: "earnings", label: t.ovEarnings },
+    { key: "assets", label: t.ovAssets }, { key: "education", label: t.ovEducation },
+    { key: "materials", label: t.ovMaterials },
+  ];
+
   return (
-    <div className="relative">
-      <header className="idle-game-heading">
-        {heading}
-        <p className="text-sm">
-          {ch.name} · {t.countries[ch.country]}, {t.cities[ch.city]} · {t.eras[ch.era]} · {t.families[ch.family]}
-        </p>
-        <div className="mt-1 flex flex-wrap gap-2">
-          <span className="pill relative accent-fill px-3 py-1.5 text-sm font-extrabold">
-            <Ico e="💵" /> {m(liveCash)}
-            {bankPulse > 0 && <VoxelBurst key={bankPulse} kind="coin" className="left-3 top-1/2" />}
-          </span>
-          <span className="pill bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
-            <Ico e="🏆" /> {t.netWorth}: {m(worth)}
-          </span>
+    <div className="oc-game economy-game">
+      <header className="oc-card eco-hud">
+        <div className="eco-person">
+          {heading}
+          <p>{ch.name}</p>
         </div>
-      </header>
-      <p className="mb-3 text-sm font-semibold text-[var(--muted)]">
-        {fill(t.perHour, { n: `${r.net >= 0 ? "+" : ""}${m(r.net)}` })} · <Ico e="⭐" /> {data.points}
-      </p>
-
-      <div className="mb-4 flex flex-wrap items-center gap-2" aria-label={t.timeSpeed}>
-        <span className="text-sm font-bold"><Ico e="⏩" /> {t.timeSpeed}</span>
-        {SPEEDS.map((sp) => (
-          <button
-            key={sp}
-            type="button"
-            aria-pressed={state.speed === sp}
-            disabled={busy}
-            onClick={() => void act({ action: "setSpeed", value: sp })}
-            className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${state.speed === sp ? "accent-fill" : "bg-[var(--surface)]"}`}
-          >
-            {sp}×
-          </button>
-        ))}
-        <span className="text-xs text-[var(--muted)]">{t.timeSpeedHint}</span>
-      </div>
-
-      <div role="tablist" className="mb-5 flex flex-wrap gap-2">
-        {tabs.map((id) => (
-          <button
-            key={id}
-            role="tab"
-            aria-selected={tab === id}
-            type="button"
-            onClick={() => setTab(id)}
-            className={`btn-bouncy px-4 py-2 text-sm font-bold ${tab === id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
-          >
-            {id === "bank" ? <EmojiText text={bt.tab} /> : t.tabs[id]}
-            {id === "hustle" && readyHustles > 0 ? ` (${readyHustles})` : ""}
-          </button>
-        ))}
-      </div>
-
-      {tab === "overview" && (
-        <section>
-          <div role="tablist" className="mb-4 flex flex-wrap gap-2">
-            {(["summary", "earnings", "assets", "education", "materials"] as OvTab[]).map((id) => (
+        <div className="eco-wallet">
+          <div className="relative">
+            <span>{t.cash}</span>
+            <strong>{m(liveCash)}</strong>
+            {bankPulse > 0 && <VoxelBurst key={bankPulse} kind="coin" className="left-3 top-1/2" />}
+          </div>
+          <div>
+            <span>{t.netWorth}</span>
+            <strong>{m(worth)}</strong>
+          </div>
+        </div>
+        <div className="eco-flow">
+          <b className={r.net >= 0 ? "oc-good" : "text-[var(--danger)]"}>
+            {fill(t.perHour, { n: `${r.net >= 0 ? "+" : ""}${m(r.net)}` })}
+          </b>
+          <span>{t.exchange.amount}: <b>{data.points.toLocaleString(t.numberLocale)}</b></span>
+        </div>
+        <details className="eco-speed">
+          <summary>{t.timeSpeed} · {state.speed}×</summary>
+          <div role="group" aria-label={t.timeSpeed}>
+            {SPEEDS.map((sp) => (
               <button
-                key={id}
-                role="tab"
-                aria-selected={ov === id}
+                key={sp}
                 type="button"
-                onClick={() => setOv(id)}
-                className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${ov === id ? "accent-fill" : "bg-[var(--surface)]"}`}
+                aria-pressed={state.speed === sp}
+                disabled={busy}
+                onClick={() => void act({ action: "setSpeed", value: sp })}
+                className="oc-btn"
               >
-                {id === "summary" ? t.ovSummary : id === "earnings" ? t.ovEarnings : id === "assets" ? t.ovAssets : id === "education" ? t.ovEducation : t.ovMaterials}
+                {sp}×
               </button>
             ))}
           </div>
+          <p className="oc-muted">{t.timeSpeedHint}</p>
+        </details>
+      </header>
 
+      {tab === "overview" && ov === "summary" && !job && (
+        <div className="oc-card eco-next">
+          <strong>{t.noJob}</strong>
+          <button type="button" className="oc-btn oc-main" onClick={() => {
+            setTab("work");
+            requestAnimationFrame(() => document.getElementById(deck.panel("work").id)?.scrollIntoView({ block: "start" }));
+          }}>
+            {findJob[locale]}
+          </button>
+        </div>
+      )}
+      <div className="eco-tabs">
+        {deck.navigation(t.title, tabs.map((key) => ({
+          key,
+          label: key === "bank" ? bt.tab.replace("🏦", "").trim() : t.tabs[key],
+          ready: key === "hustle" ? readyHustles : key === "needs" ? emptyNeedCount : undefined,
+        })))}
+      </div>
+
+      {/* Keep tab target IDs stable without mounting inactive charts or fetching data for hidden sections. */}
+      {tabs.map((key) => key !== tab && <div key={key} {...deck.panel(key)} />)}
+      <div className="eco-panel" key={tab} {...deck.panel(tab)}>
+      {tab === "overview" && (
+        <section className="eco-overview">
+          <div className="eco-subtabs">{overview.navigation(t.tabs.overview, overviewTabs)}</div>
+          <label className="eco-picker">
+            {t.tabs.overview}
+            <select
+              value={ov}
+              onChange={(e) => overview.jump(e.currentTarget.value as OvTab)}
+            >
+              {overviewTabs.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
+            </select>
+          </label>
+          {overviewTabs.map(({ key }) => key !== ov && <div key={key} {...overview.panel(key)} />)}
+          <div {...overview.panel(ov)}>
           {ov === "summary" && (
             <div className="grid gap-4 md:grid-cols-2">
               {/* Hrdina: jmění, vývoj vůči vrcholu hry a hlavní statistiky */}
               <div className="card flex flex-col gap-4 p-5 md:col-span-2">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]"><Ico e="🏆" /> {t.netWorth}</p>
-                    <p className="text-4xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{t.netWorth}</p>
+                    <p className="eco-balance">
                       {m(worth)}
                     </p>
                   </div>
@@ -608,16 +652,16 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                     {atPeak ? <EmojiText text={t.atPeak} /> : `${m(worth - state.peak)} ${t.vsPeak}`}
                   </span>
                 </div>
-                <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <dl className="eco-totals">
                   {[
-                    { icon: "💵", label: t.cash, value: m(liveCash) },
-                    { icon: "💰", label: t.totalEarned, value: m(state.totalEarned) },
-                    { icon: "⏱️", label: t.timePlayed, value: playedText },
-                    { icon: "⭐", label: t.best, value: m(state.best) },
+                    { label: t.cash, value: m(liveCash) },
+                    { label: t.totalEarned, value: m(state.totalEarned) },
+                    { label: t.timePlayed, value: playedText },
+                    { label: t.best, value: m(state.best) },
                   ].map((s) => (
                     <div key={s.label} className="rounded-xl bg-[var(--surface-muted)] p-3">
                       <dt className="text-xs text-[var(--muted)]">
-                        <Ico e={s.icon} /> {s.label}
+                        {s.label}
                       </dt>
                       <dd className="font-bold">{s.value}</dd>
                     </div>
@@ -628,16 +672,17 @@ export function EconomyGame({ locale }: { locale: Locale }) {
               {/* Nové statistiky */}
               <div className="card flex flex-col gap-3 p-5 md:col-span-2">
                 <h2 className="font-bold">{t.ovSummary}</h2>
-                <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <p className="oc-muted">{t.countries[ch.country]}, {t.cities[ch.city]} · {t.eras[ch.era]} · {t.families[ch.family]}</p>
+                <dl className="eco-totals">
                   {[
-                    { icon: "🏠", label: t.passiveShare, value: `${Math.round(passiveShare * 100)} %` },
-                    { icon: "🏭", label: t.bestCompany, value: bestCo ? `${t.companies[bestCo.id]} · ${m(bestCo.perHour)} ${t.perHourShort}` : t.noCompany },
-                    { icon: "📅", label: t.avgDay, value: `${r.net >= 0 ? "+" : ""}${m(r.net * 24)}` },
-                    { icon: "🍞", label: t.yearlyCost, value: `−${m(r.living * 24 * 365)}` },
+                    { label: t.passiveShare, value: `${Math.round(passiveShare * 100)} %` },
+                    { label: t.bestCompany, value: bestCo ? `${t.companies[bestCo.id]} · ${m(bestCo.perHour)} ${t.perHourShort}` : t.noCompany },
+                    { label: t.avgDay, value: `${r.net >= 0 ? "+" : ""}${m(r.net * 24)}` },
+                    { label: t.yearlyCost, value: `−${m(r.living * 24 * 365)}` },
                   ].map((s) => (
                     <div key={s.label} className="rounded-xl bg-[var(--surface-muted)] p-3">
                       <dt className="text-xs text-[var(--muted)]">
-                        <Ico e={s.icon} /> {s.label}
+                        {s.label}
                       </dt>
                       <dd className="font-bold">{s.value}</dd>
                     </div>
@@ -658,7 +703,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                   }}
                   className="btn-bouncy w-fit bg-[var(--surface)] px-4 py-2 text-sm font-bold"
                 >
-                  <Ico e="🔄" /> {t.restart}
+                  {t.restart}
                 </button>
               </div>
             </div>
@@ -688,7 +733,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                   <div key={p.label} className="flex flex-col gap-1">
                     <div className="flex justify-between text-sm">
                       <span>
-                        <Ico e={p.icon} /> {p.label}
+                        {p.label}
                       </span>
                       <b className={p.cost ? "text-[var(--danger)]" : ""}>
                         {p.cost ? "−" : "+"}
@@ -705,11 +750,11 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                 ))}
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t-2 border-dashed border-[var(--edge)] pt-3 text-sm">
                   <span>
-                    <Ico e="✖" /> {t.multiplier}: <b>×{r.multiplier.toFixed(2)}</b>
+                    {t.multiplier}: <b>×{r.multiplier.toFixed(2)}</b>
                     {data.learning > 0 && (
                       <>
                         {" "}
-                        · <Ico e="📚" /> {t.learning}: <b>+{Math.round(data.learning * 100)} %</b>
+                        · {t.learning}: <b>+{Math.round(data.learning * 100)} %</b>
                       </>
                     )}
                   </span>
@@ -721,16 +766,16 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                 <p className="text-xs text-[var(--muted)]">{t.overviewHint}</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 md:col-span-2 lg:grid-cols-4">
+              <div className="eco-totals md:col-span-2">
                 {[
-                  { icon: "🏠", label: t.passiveShare, value: `${Math.round(passiveShare * 100)} %` },
-                  { icon: "📅", label: t.avgDay, value: `${r.net >= 0 ? "+" : ""}${m(r.net * 24)}` },
-                  { icon: "🍞", label: t.yearlyCost, value: `−${m(r.living * 24 * 365)}` },
-                  { icon: "🏭", label: t.bestCompany, value: bestCo ? `${t.companies[bestCo.id]} · ${m(bestCo.perHour)} ${t.perHourShort}` : t.noCompany },
+                  { label: t.passiveShare, value: `${Math.round(passiveShare * 100)} %` },
+                  { label: t.avgDay, value: `${r.net >= 0 ? "+" : ""}${m(r.net * 24)}` },
+                  { label: t.yearlyCost, value: `−${m(r.living * 24 * 365)}` },
+                  { label: t.bestCompany, value: bestCo ? `${t.companies[bestCo.id]} · ${m(bestCo.perHour)} ${t.perHourShort}` : t.noCompany },
                 ].map((s) => (
                   <div key={s.label} className="card p-4">
                     <p className="text-xs text-[var(--muted)]">
-                      <Ico e={s.icon} /> {s.label}
+                      {s.label}
                     </p>
                     <p className="font-bold">{s.value}</p>
                   </div>
@@ -743,7 +788,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             <div className="grid gap-4 md:grid-cols-2">
               {/* Koláč majetku */}
               <div className="card flex flex-col gap-3 p-5">
-                <h2 className="font-bold"><Ico e="🧺" /> {t.assetsTitle}</h2>
+                <h2 className="font-bold">{t.assetsTitle}</h2>
                 <Donut
                   parts={assetParts}
                   centerLabel={t.centerAssets}
@@ -754,7 +799,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
 
               {/* Sloupcový graf firem: výnos za hodinu */}
               <div className="card flex flex-col gap-3 p-5">
-                <h2 className="font-bold"><Ico e="🏭" /> {t.companiesPerHour}</h2>
+                <h2 className="font-bold">{t.companiesPerHour}</h2>
                 {companyRows.length === 0 ? (
                   <p className="text-sm text-[var(--muted)]">{t.noCompany}</p>
                 ) : (
@@ -777,11 +822,11 @@ export function EconomyGame({ locale }: { locale: Locale }) {
               <div className="card flex flex-col gap-3 p-5 md:col-span-2">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-xl bg-[var(--surface-muted)] p-3">
-                    <p className="text-xs text-[var(--muted)]"><Ico e="🏭" /> {t.companiesOwned}</p>
+                    <p className="text-xs text-[var(--muted)]">{t.companiesOwned}</p>
                     <p className="font-bold">{companiesOwned}</p>
                   </div>
                   <div className="rounded-xl bg-[var(--surface-muted)] p-3">
-                    <p className="text-xs text-[var(--muted)]"><Ico e="🎯" /> {t.hustlesRunning}</p>
+                    <p className="text-xs text-[var(--muted)]">{t.hustlesRunning}</p>
                     <p className="font-bold">{runningHustles}</p>
                   </div>
                 </div>
@@ -808,7 +853,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
           {ov === "education" && (
             <div className="card flex flex-col gap-3 p-5">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-bold"><Ico e="🎓" /> {t.education}</h2>
+                <h2 className="font-bold">{t.education}</h2>
                 <span className="text-sm font-bold">
                   {state.edu} / {MAX_EDU}
                 </span>
@@ -828,8 +873,8 @@ export function EconomyGame({ locale }: { locale: Locale }) {
 
               <div className="mt-2 flex flex-col gap-3 border-t-2 border-[var(--border-soft)] pt-4">
                 <h3 className="flex flex-wrap items-center gap-2 font-bold">
-                  <Ico e="💱" /> {t.exchange.title}
-                  <span className="text-sm font-bold text-[var(--muted)]"><Ico e="⭐" /> {data.points}</span>
+                  {t.exchange.title}
+                  <span className="text-sm font-bold text-[var(--muted)]">{t.exchange.amount}: {data.points.toLocaleString(t.numberLocale)}</span>
                 </h3>
                 <p className="text-sm text-[var(--muted)]">{t.exchange.hint}</p>
                 <label className="flex items-center gap-2 text-sm font-bold">
@@ -877,7 +922,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
           {ov === "materials" && (
             <div className="card flex flex-col gap-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-bold"><Ico e="🧱" /> {t.materials.title}</h2>
+                <h2 className="font-bold">{t.materials.title}</h2>
                 {craft?.buyLeft !== undefined && <span className="text-sm font-bold">{fill(ct.buyLeft, { n: craft.buyLeft })}</span>}
               </div>
               <p className="text-sm text-[var(--muted)]">{t.materials.hint}</p>
@@ -897,7 +942,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
                         {list.map((x) => {
                           const price = CASH_PRICE[x.rarity] ?? 0;
                           return (
-                            <li key={x.id} className="flex items-center gap-2 rounded-md border-2 border-[var(--border-soft)] p-2">
+                            <li key={x.id} className="eco-material flex items-center gap-2 rounded-md border-2 border-[var(--border-soft)] p-2">
                               <span className="text-xl" aria-hidden>
                                 <Ico e={x.icon} />
                               </span>
@@ -925,6 +970,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
               )}
             </div>
           )}
+          </div>
         </section>
       )}
 
@@ -1063,7 +1109,9 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             )}
           </div>
 
-          <div className="card flex flex-col gap-3 p-4">
+          {!job && offers}
+
+          <div ref={shiftRef} tabIndex={-1} className="card flex flex-col gap-3 p-4">
             <h2 className="font-bold">{w.shiftTitle}</h2>
             <p className="text-sm text-[var(--muted)]">{w.shiftIntro}</p>
             <div>
@@ -1104,22 +1152,12 @@ export function EconomyGame({ locale }: { locale: Locale }) {
               <div className="flex flex-col gap-2">
                 <button
                   type="button"
-                  disabled={busy || !job || sick || onVacation || shiftWait > 0 || noTransport || state.energy < needEnergy}
-                  onClick={() => void act({ action: "startShift" }, eventText)}
-                  className="btn-bouncy w-fit bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
+                  disabled={busy || !job || sick || onVacation || shiftWait > 0 || state.energy < (noTransport ? walkEnergy : needEnergy)}
+                  onClick={() => void act(noTransport ? { action: "startShift", walk: true } : { action: "startShift" }, eventText)}
+                  className="oc-btn oc-main w-fit"
                 >
-                  {w.shiftStart}
+                  {noTransport ? w.shiftWalk : w.shiftStart}
                 </button>
-                {noTransport && (
-                  <button
-                    type="button"
-                    disabled={busy || !job || sick || onVacation || shiftWait > 0 || state.energy < walkEnergy}
-                    onClick={() => void act({ action: "startShift", walk: true }, eventText)}
-                    className="btn-bouncy w-fit border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-bold disabled:opacity-45"
-                  >
-                    {w.shiftWalk}
-                  </button>
-                )}
                 {shiftWait > 0 && <p className="text-sm text-[var(--muted)]">{fill(w.shiftNext, { t: formatLeft(shiftWait, t) })}</p>}
                 {noTransport && <p className="text-sm text-[var(--muted)]">{fill(w.walkNote, { n: walkEnergy })}</p>}
                 {!noTransport && state.energy < needEnergy && <p className="text-sm text-[var(--muted)]">{fill(w.energyNeed, { n: needEnergy })}</p>}
@@ -1178,37 +1216,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
             {state.dayPay > 0 && <p className="text-sm text-[var(--muted)]">{fill(w.bonus, { n: m(state.dayPay * BONUS_SHARE) })}</p>}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {JOBS.map((j) => {
-              const current = job?.id === j.id;
-              const locked = state.edu < j.edu;
-              return (
-                <article key={j.id} className={`card flex flex-col gap-2 p-4 ${current ? "border-[var(--accent-green)]" : ""} ${locked ? "opacity-70" : ""}`}>
-                  <h3 className="font-bold">
-                    <Ico e={EMOJI[j.id]} /> {t.jobs[j.id]}
-                  </h3>
-                  <p className="text-sm text-[var(--muted)]">
-                    {m(j.salary * INCOME_SPEED * COUNTRY_DEF[ch.country].salary)} {t.perHourShort} · {j.fee > 0 ? fill(t.fee, { n: m(j.fee) }) : t.free}
-                  </p>
-                  <p className="text-xs text-[var(--muted)]">{fill(w.eduReq, { n: j.edu })}</p>
-                  {current ? (
-                    <button type="button" disabled={busy || !!state.shift} onClick={() => void act({ action: "quitJob" })} className="btn-bouncy mt-auto bg-[var(--surface)] px-3 py-2 text-sm font-bold">
-                      {t.quit}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={busy || !!state.shift || locked}
-                      onClick={() => void act({ action: "takeJob", id: j.id }, () => t.toast.job)}
-                      className="btn-bouncy mt-auto bg-[var(--brand-fill)] px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
-                    >
-                      {locked ? <><Ico e="🔒" /> {fill(w.eduReq, { n: j.edu })}</> : t.take}
-                    </button>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+          {job && offers}
         </section>
       )}
 
@@ -1227,7 +1235,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
         />
       )}
 
-      {tab === "bank" && <BankTab data={bankData} />}
+      {tab === "bank" && <div className="eco-bank"><BankTab data={bankData} /></div>}
 
       {tab === "invest" && (
         <InvestPanel
@@ -1283,6 +1291,7 @@ export function EconomyGame({ locale }: { locale: Locale }) {
         </section>
       )}
 
+      </div>
       {toast && <Toast toast={toast} />}
     </div>
   );
@@ -1290,16 +1299,16 @@ export function EconomyGame({ locale }: { locale: Locale }) {
 
 function Group<K extends string>({ label, values, value, names, onPick }: { label: string; values: readonly K[]; value: K; names: Record<K, string>; onPick: (v: K) => void }) {
   return (
-  <fieldset>
+  <fieldset className="eco-choices">
     <legend className="mb-1 text-sm font-bold">{label}</legend>
-    <div className="flex flex-wrap gap-2">
+    <div className="eco-options">
       {values.map((v) => (
         <button
           key={v}
           type="button"
           aria-pressed={value === v}
           onClick={() => onPick(v)}
-          className={`btn-bouncy px-3 py-1.5 text-sm font-semibold ${value === v ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
+          className="oc-btn"
         >
           {names[v]}
         </button>

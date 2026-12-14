@@ -1,0 +1,193 @@
+.city-page .oc-city {
+  min-block-size: clamp(7rem, 19vw, 13rem);
+  background:
+    url("/city/sprites/cottage.png") left 12% bottom 10% / 39% auto no-repeat,
+    url("/city/sprites/park.png") right 7% bottom 6% / 43% auto no-repeat,
+    url("/city/sprites/apartments.png") center 35% / auto 88% no-repeat;
+  filter: drop-shadow(0 5px 0 #08162446);
+}
+
+.city-game {
+  container: city / inline-size;
+  font-variant-numeric: tabular-nums;
+}
+
+.city-game :is(.city-overview, .city-stage, .city-workspace, .city-palette) {
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: .65rem;
+}
+
+.city-game .city-overview { gap: .35rem; }
+.city-title,
+.city-active,
+.city-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.city-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem;
+  font-size: var(--type-ui);
+  line-height: 1.25;
+}
+
+.city-stats > div {
+  padding: .35rem .45rem;
+  border-radius: 6px;
+  background: var(--idle-frame);
+  box-shadow: inset 0 2px var(--game-ink), 0 1px #ffffff18;
+}
+
+.city-stats :is(dt, dd + dd), .city-help p { color: var(--muted); }
+.city-stats dt + dd { font-weight: 850; }
+.city-stats > div:first-child dt + dd, .city-title b { color: var(--warning-text); }
+.city-stats > div:nth-child(2) dt + dd { color: var(--info-text); }
+.city-stats > div:nth-child(-n+2) dt + dd { font-size: var(--type-h5); }
+.city-help summary {
+  width: fit-content;
+  min-block-size: 44px;
+  padding: .65rem .25rem;
+  cursor: pointer;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.city-help summary::marker { color: var(--idle-accent); }
+.city-help p { margin-block-end: .45rem; }
+.city-game .city-tools .oc-btn { flex: 1 1 auto; }
+.city-game .city-demolish, .city-game .city-hint[data-danger="true"] { color: var(--danger); }
+.city-game .city-demolish[aria-pressed="true"] { color: white; --oc-paint: var(--danger-fill); --oc-rim: var(--danger); }
+.city-active { font-size: var(--type-ui); color: var(--warning-text); }
+.city-game .idle-city-map {
+  block-size: clamp(15rem, 44svh, 29rem);
+  background: #0f1d2e;
+  border: 2px solid var(--idle-accent);
+  box-shadow: 0 4px var(--game-ink), 0 5px 10px #0001;
+}
+.city-game .idle-city-map:focus-visible,
+.city-help summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.city-camera {
+  position: absolute;
+  inset: auto .55rem .65rem auto;
+  display: flex;
+  gap: .35rem;
+}
+.city-game .city-camera .oc-btn {
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.city-hint {
+  padding: .25rem .4rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.city-game :is(.city-school-bus, .city-park-lab) { margin: 0; }
+.city-game .city-park-lab {
+  font-size: var(--type-ui);
+  border-radius: var(--radius-btn);
+  box-shadow: inset 0 2px #ffffff15, 0 3px var(--game-ink);
+}
+.city-game .city-park-lab__head .city-park-lab__toggle {
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  justify-content: center;
+  font-size: var(--type-ui);
+}
+.city-game .city-park-lab__results small { font-size: var(--type-ui); }
+.city-game .city-park-lab button:is(:hover, :focus-visible) { outline-color: var(--idle-accent); }
+.city-game .city-school-bus :is(.city-school-bus__next,.city-school-bus__toggle) { font-size: var(--type-ui); }
+.city-game :is(.city-challenges, .city-palette, .idle-city-map) {
+  scroll-margin-block: 4.5rem 1rem;
+}
+.city-game .city-palette { align-self: start; }
+.city-game .city-palette .oc-tabs,
+.city-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  margin: 0;
+}
+.city-game .city-palette .oc-tabs .oc-btn {
+  padding-inline: .35rem;
+  font: 700 var(--type-ui)/1.22 var(--font-sans);
+}
+
+.city-game .city-building.oc-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: start;
+  gap: .3rem;
+  padding: .5rem;
+  text-align: start;
+  font: 750 var(--type-ui)/1.28 var(--font-sans);
+}
+.city-game .city-building:disabled {
+  opacity: 1;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.city-building:disabled .city-preview { opacity: .65; filter: saturate(.35); }
+.city-figure {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .1rem;
+  font-weight: 550;
+}
+.city-preview {
+  inline-size: 3rem;
+  block-size: 2.8rem;
+  max-inline-size: 100%;
+  object-fit: contain;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 3px 1px #08162440);
+}
+.city-cost { margin-block-start: auto; font-weight: 650; }
+.city-building:not(:disabled)[aria-pressed="false"] .city-cost { color: var(--warning-text); }
+.city-building:not(:disabled)[aria-pressed="false"] .city-cost[data-poor="true"] { color: var(--danger); }
+
+@container city (min-width: 32rem) {
+  .city-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .city-game .city-palette .oc-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .city-list { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+}
+
+@container city (min-width: 53rem) {
+  .city-game .city-overview { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .city-overview .city-title { justify-content: start; gap: .9rem; }
+  .city-game .city-help { grid-area: 1 / 2; }
+  .city-game .city-help[open] { grid-area: 2 / 1 / auto / -1; }
+  .city-overview > :not(.city-help, .city-title) { grid-column: 1 / -1; }
+  .city-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .city-game .city-workspace { grid-template-columns: minmax(0, 1fr) min(39%, 28rem); gap: .9rem; }
+  .city-game .idle-city-map { block-size: clamp(19rem, 55svh, 38rem); }
+  .city-game .city-palette .oc-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .city-list {
+    max-block-size: clamp(15rem, 44svh, 34rem);
+    padding: .35rem;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .city-game .city-palette { scroll-margin-block-start: 4.5rem; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .city-building:enabled .city-preview { transition: transform var(--dur-base) var(--ease-spring); }
+  :root:not([data-motion="off"]) .city-building:enabled:is(:hover, :focus-visible) .city-preview { transform: translateY(-2px) scale(1.07); }
+}

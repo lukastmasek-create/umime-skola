@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { getGamesUiText } from "@/i18n/games-meta";
+import { getChallengeText } from "@/i18n/challenge";
+import { IdleGate, useIdleDeck } from "./IdleDeck";
+import cityAtlas from "../../../public/city/sprites/manifest.json";
 import { fillTokens, getCityText } from "@/i18n/city";
 import {
   CITY_CATS,
@@ -25,13 +28,14 @@ import {
 import { planSchoolBus } from "@/lib/idle/city-bus";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
-import { SpriteStore, TH, TW, drawCity, screenToGrid, type Camera, type Ghost } from "@/components/idle/city-render";
+import { SpriteStore, TH, TW, drawCity, drawCitySprite, screenToGrid, type Camera, type Ghost } from "@/components/idle/city-render";
 import { createTraffic, updateTraffic } from "@/components/idle/city-traffic";
 import { EventPill, type EventInfo } from "@/components/idle/EventPill";
 import { CitySchoolBus } from "@/components/idle/CitySchoolBus";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
-import { EmojiText, Ico } from "./eco-icons";
+import { LocateFixed } from "lucide-react";
+import { parkText } from "@/i18n/city-park";
 import { CityParkLab } from "./CityParkLab";
 import { parkCenter, previewPark, startParkTrial, type ParkPoint } from "@/lib/idle/city-park";
 import { createPlacementVoxels } from "./placement-voxels";
@@ -52,23 +56,24 @@ type Tool = "pan" | "demolish" | string;
 // Budova, kterou hráč přesouvá: origin (levý horní roh) a id. Otočení sdílí tlačítko Otočit.
 type Moving = { x: number; y: number; id: string };
 
-const EMOJI: Record<string, string> = {
-  road: "🛣️", rail: "🛤️", crossing: "🚦", bus_stop: "🚏", tram_stop: "🚊", train_station: "🚉",
-  cottage: "🏠", house: "🏡", townhouse: "🏘️", apartments: "🏢", tower: "🏙️",
-  stall: "🧺", shop: "🏪", bakery: "🥐", cafe: "☕", market: "🥕", supermarket: "🛒", workshop: "🔧",
-  factory: "🏭", office: "🏬", hotel: "🏨", mall: "🛍️", skyscraper: "🌆",
-  school: "🏫", library: "📚", fire_station: "🚒", police: "🚓", town_hall: "🏛️", hospital: "🏥", museum: "🖼️", university: "🎓",
-  christmas_tree: "🎄", windmill: "🌬️", ferris_wheel: "🎡", carousel: "🎠", lighthouse: "🗼", rocket_pad: "🚀",
-  gas_station: "⛽", parking: "🅿️", bus_station: "🚌", metro: "🚇", port: "⚓", airport: "✈️",
-  restaurant: "🍽️", bank: "🏦", cinema: "🎬", theatre: "🎭", recycling: "♻️", solar_farm: "☀️", power_plant: "⚡",
-  kindergarten: "🧸", post_office: "📬", church: "⛪", water_tower: "🚰", pool: "🏊", zoo: "🦁", observatory: "🔭",
-  stadium: "🏟️", aquarium: "🐠", cathedral: "🕍", castle: "🏰",
-  allotments: "🥕", forest: "🌲", lake: "🌊", mountain: "⛰️",
-  pumpkin_patch: "🎃", christmas_market: "🎅", ice_rink: "⛸️", astronomical_clock: "🕰️",
-  tree: "🌳", bush: "🌿", flowerbed: "🌷", park: "🏞️", playground: "🛝", pond: "🦆", fountain: "⛲",
-  villa: "🏘️", bookshop: "📖", farmers_market: "🧺", art_gallery: "🎨", sports_hall: "🏀", botanical_garden: "🪴", science_center: "🧪",
-  lamp: "💡", bench: "🪑", bin: "🗑️", fence: "🚧", mailbox: "📮", flag: "🚩", statue: "🗿", clock_tower: "🕰️", memorial: "🕊️", monument: "🗽",
-};
+// Show the same silhouette as on the map, including the hand-drawn buildings
+// that do not have a pre-rendered sprite in the atlas.
+const tileSprite: Record<string, string> = { road: "road_3", rail: "rail_x", crossing: "crossing_x" };
+
+function CityPreview({ id }: { id: string }) {
+  const sprite = tileSprite[id] ?? id;
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const node = canvas.current;
+    const ctx = node?.getContext("2d");
+    if (node && ctx) drawCitySprite(ctx, id, node.width, node.height);
+  }, [id]);
+  if (cityAtlas.sprites.includes(sprite)) {
+    return <span aria-hidden className="city-preview" style={{ backgroundImage: `url("/city/sprites/${sprite}.png")` }} />;
+  }
+  const [w, h] = getItem(id)!.size;
+  return <canvas aria-hidden className="city-preview" ref={canvas} width={(w + h) * TW} height={(w + h) * TH + 100} />;
+}
 
 const SYNC_EVERY_MS = 60_000;
 const MIN_ZOOM = 0.35;
@@ -91,23 +96,6 @@ type Gesture =
   | { kind: "paint"; tiles: Map<number, { x: number; y: number }>; last: { x: number; y: number } | null; anchor: { gx: number; gy: number } }
   | { kind: "pinch"; dist: number; zoom: number };
 
-function ToolButton({ label, icon, active = false, onClick }: { label: string; icon: string; active?: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      title={label}
-      aria-label={label}
-      className={`flex size-11 items-center justify-center rounded-xl border-2 border-[var(--edge)] text-lg shadow-[0_3px_0_var(--shadow-ink)] ${
-        active ? "accent-fill" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"
-      }`}
-    >
-      <Ico e={icon} />
-    </button>
-  );
-}
-
 export function CityGame({ locale }: { locale: Locale }) {
   const t = getCityText(locale);
   const [load, setLoad] = useState<Load>("loading");
@@ -122,7 +110,10 @@ export function CityGame({ locale }: { locale: Locale }) {
   const [nowMs, setNowMs] = useState(0);
   const [tool, setTool] = useState<Tool>("pan");
   const [rot, setRot] = useState<0 | 1>(0);
-  const [cat, setCat] = useState<CityCat>("housing");
+  const palette = useIdleDeck<CityCat>("housing");
+  const paletteRef = useRef<HTMLElement>(null);
+  const challengeRef = useRef<HTMLDivElement>(null);
+  const gameRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [parkAt, setParkAt] = useState<ParkPoint | null>(null);
   const [moving, setMoving] = useState<Moving | null>(null);
@@ -418,7 +409,7 @@ export function CityGame({ locale }: { locale: Locale }) {
     void spriteStore.init();
 
     const resize = () => {
-      const rect = wrap.getBoundingClientRect();
+      const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       sizeRef.current = { w: rect.width, h: rect.height, dpr };
       canvas.width = Math.round(rect.width * dpr);
@@ -581,8 +572,9 @@ export function CityGame({ locale }: { locale: Locale }) {
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const prev = pointersRef.current.get(e.pointerId);
-    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    // A hovering mouse must not be mistaken for another finger on the map.
+    const dragging = pointersRef.current.has(e.pointerId);
+    if (dragging) pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const g = gestureRef.current;
     const cam = cameraRef.current;
 
@@ -621,13 +613,13 @@ export function CityGame({ locale }: { locale: Locale }) {
     }
 
     if (latest.current.moving) {
-      if (prev === undefined && e.pointerType === "mouse") ghostsRef.current = moveGhostAt(grid.gx, grid.gy);
+      if (!dragging && e.pointerType === "mouse") ghostsRef.current = moveGhostAt(grid.gx, grid.gy);
       return;
     }
 
     // jen pohyb myši: ukaž náhled
     const def = buildTool();
-    if (def && prev === undefined && e.pointerType === "mouse" && latest.current.city) {
+    if (def && !dragging && e.pointerType === "mouse" && latest.current.city) {
       const rotation = latest.current.rot;
       const [w, h] = footprint(def, rotation);
       ghostsRef.current = [
@@ -694,9 +686,13 @@ export function CityGame({ locale }: { locale: Locale }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      if (el?.isContentEditable || el?.closest("input, textarea, select")) return;
+      if (el && el !== document.body && !gameRef.current?.contains(el)) return;
       if (e.key === "r" || e.key === "R") setRot((r) => (r === 0 ? 1 : 0));
-      if (e.key === "Escape") {
+      const { tool, selected, moving, parkTrial } = latest.current;
+      if (e.key === "Escape" && (tool !== "pan" || selected !== null || moving || parkTrial)) {
+        e.preventDefault();
         setParkAt(null);
         setTool("pan");
         setSelected(null);
@@ -704,8 +700,8 @@ export function CityGame({ locale }: { locale: Locale }) {
         ghostsRef.current = [];
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
   const chooseTool = (next: Tool) => {
@@ -727,53 +723,25 @@ export function CityGame({ locale }: { locale: Locale }) {
 
   // --- vykreslení rozhraní ---
 
-  const header = (
-    <header className="idle-game-heading">
-      <Link href={`/${locale}/stale-hry`} className="idle-game-back">
-        {t.back}
-      </Link>
-      <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        <Ico e="🏙" /> {t.title}
-      </h1>
-      <p>{t.subtitle}</p>
-    </header>
-  );
-
-  if (load === "loading") {
+  if (load !== "ready" || !city || !stats || !schoolBusPlan) {
     return (
-      <div>
-        {header}
-        <p className="card idle-game-status text-[var(--muted)]" role="status">{t.loading}</p>
-      </div>
-    );
-  }
-  if (load === "login") {
-    return (
-      <div>
-        {header}
-        <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
-          <p className="login-prompt-text">{t.loginRequired}</p>
-          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
-            {t.login}
-          </Link>
-        </div>
-      </div>
-    );
-  }
-  if (load === "unavailable" || !city || !stats || !schoolBusPlan) {
-    return (
-      <div>
-        {header}
-        <div className="card idle-game-status text-[var(--muted)]">{t.unavailable}</div>
-      </div>
+      <IdleGate
+        locale={locale}
+        slug="mesto"
+        text={t}
+        intro={t.subtitle}
+        prompt={t.loginRequired}
+        load={load}
+        retry={() => { setLoad("loading"); void sync(); }}
+      />
     );
   }
 
-  const mood = stats.happiness < 30 ? "😟" : stats.happiness < 55 ? "😐" : stats.happiness < 80 ? "🙂" : "😄";
+  const challenge = getChallengeText(locale);
   const moodText = stats.happiness < 30 ? t.mood.sad : stats.happiness < 55 ? t.mood.ok : stats.happiness < 80 ? t.mood.good : t.mood.great;
   const bonusPercent = Math.round(bonus * 100);
   const activeItem = tool !== "pan" && tool !== "demolish" ? getItem(tool) : undefined;
-  const items = CITY_ITEMS.filter((i) => i.cat === cat);
+  const items = CITY_ITEMS.filter((i) => i.cat === palette.active);
   const movingDef = moving ? getItem(moving.id) : undefined;
   const rotatable = activeItem ?? movingDef;
   const hint = moving ? t.hintMove : city.items.length <= CITY_SIZE + 2 && !activeItem && tool !== "demolish" ? t.hintStart : tool === "demolish" ? t.hintDemolish : activeItem ? t.hintBuild : t.hintPan;
@@ -782,204 +750,214 @@ export function CityGame({ locale }: { locale: Locale }) {
   const selectedDef = selectedEntry ? getItem(selectedEntry[0]) : undefined;
 
   const statBox = (label: string, value: string, sub?: string) => (
-    <div className="rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{label}</p>
-      <p className="text-lg font-extrabold leading-tight"><EmojiText text={value} /></p>
-      {sub && <p className="text-xs text-[var(--muted)]">{sub}</p>}
+    <div>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+      {sub && <dd>{sub}</dd>}
     </div>
   );
 
+  const showMap = () => {
+    wrapRef.current?.focus({ preventScroll: true });
+    wrapRef.current?.scrollIntoView({ block: "nearest" });
+  };
   return (
-    <div>
-      {header}
-
-      {event && event.total > 0 && (
-        <div className="mb-3">
-          <EventPill event={event} locale={locale} />
+    <div className="oc-game city-game" ref={gameRef}>
+      <header className="oc-card city-overview">
+        <div className="city-title">
+          <h1>{t.title}</h1>
+          <button type="button" className="oc-btn" onClick={() => {
+            challengeRef.current?.focus({ preventScroll: true });
+            challengeRef.current?.scrollIntoView({ block: "start" });
+          }}>{challenge.title}</button>
         </div>
-      )}
+        <dl className="city-stats">
+          {statBox(t.coins, liveCoins.toLocaleString(locale), fillTokens(t.income, { n: Math.round(stats.incomePerHour).toLocaleString(locale) }))}
+          {statBox(t.points, points.toLocaleString(locale), `${t.level} ${level}`)}
+          {statBox(t.population, `${stats.population.toLocaleString(locale)} / ${stats.capacity.toLocaleString(locale)}`)}
+          {statBox(t.jobs, `${stats.employed.toLocaleString(locale)} / ${stats.jobs.toLocaleString(locale)}`, stats.unemployed > 0 ? `−${stats.unemployed}` : undefined)}
+          {statBox(t.happiness, `${Math.round(stats.happiness)} %`, moodText)}
+          {statBox(t.buildings, String(stats.buildings), bonusPercent > 0 ? fillTokens(t.learningBonus, { n: bonusPercent }) : undefined)}
+        </dl>
+        <details className="city-help">
+          <summary>{getGamesUiText(locale).howTo}</summary>
+          <p>{t.subtitle}</p>
+          <p>{t.hintPan} {t.hintBuild}</p>
+          <p>{fillTokens(t.offlineNote, { n: OFFLINE_CAP_HOURS })} {t.learningHint}</p>
+        </details>
+        {event && event.total > 0 && <EventPill event={event} locale={locale} />}
+      </header>
 
-      <div className="mb-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2">
-        {statBox(t.coins, `🪙 ${liveCoins.toLocaleString(locale)}`, fillTokens(t.income, { n: Math.round(stats.incomePerHour).toLocaleString(locale) }))}
-        {statBox(t.points, `⭐ ${points.toLocaleString(locale)}`, `${t.level} ${level}`)}
-        {statBox(t.population, `${stats.population.toLocaleString(locale)} / ${stats.capacity.toLocaleString(locale)}`)}
-        {statBox(t.jobs, `${stats.employed.toLocaleString(locale)} / ${stats.jobs.toLocaleString(locale)}`, stats.unemployed > 0 ? `−${stats.unemployed}` : undefined)}
-        {statBox(t.happiness, `${mood} ${Math.round(stats.happiness)} %`, moodText)}
-        {statBox(t.buildings, String(stats.buildings), bonusPercent > 0 ? fillTokens(t.learningBonus, { n: bonusPercent }) : undefined)}
-      </div>
-
-      <div ref={wrapRef} className="idle-game-art idle-city-map relative bg-[#0f1d2e]">
-        <canvas
-          ref={canvasRef}
-          className="block h-full w-full"
-          style={{ touchAction: "none", cursor: tool === "pan" && !moving ? "grab" : "crosshair" }}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={(e) => finishPointer(e, false)}
-          onPointerCancel={(e) => finishPointer(e, true)}
-          onPointerLeave={() => {
-            hoverRef.current = null;
-            if (gestureRef.current.kind === "none") ghostsRef.current = [];
-          }}
-          onContextMenu={(e) => e.preventDefault()}
-        />
-
-        <div className="absolute left-2 top-2 flex flex-col gap-2">
-          <ToolButton label={t.modePan} icon="✋" active={tool === "pan"} onClick={() => chooseTool("pan")} />
-          <ToolButton label={t.modeDemolish} icon="🧹" active={tool === "demolish"} onClick={() => chooseTool("demolish")} />
-          {moving && <ToolButton label={t.moveCancel} icon="✖" onClick={cancelMove} />}
-          {rotatable && rotatable.size[0] !== rotatable.size[1] && (
-            <ToolButton label={`${t.rotate} (R)`} icon="🔄" onClick={() => setRot((r) => (r === 0 ? 1 : 0))} />
-          )}
-        </div>
-        <div className="absolute right-2 top-2 flex flex-col gap-2">
-          <ToolButton label={t.zoomIn} icon="➕" onClick={() => zoomBy(1.25)} />
-          <ToolButton label={t.zoomOut} icon="➖" onClick={() => zoomBy(1 / 1.25)} />
-          <ToolButton label={t.recenter} icon="🎯" onClick={recenter} />
-        </div>
-
-        {selectedDef && selectedEntry && selected !== null && (
-          <div className="absolute bottom-2 left-2 right-2 z-10 max-w-sm rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 shadow-[0_4px_0_var(--shadow-ink)] sm:left-auto sm:right-2">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{t.selected}</p>
-                <p className="text-lg font-extrabold">
-                  <Ico e={EMOJI[selectedDef.id]} /> {selectedDef.names[locale]}
-                </p>
-              </div>
-              <button type="button" onClick={() => setSelected(null)} aria-label={t.close} className="rounded-lg px-2 py-1 text-sm font-bold hover:bg-[var(--surface-muted)]">
-                <Ico e="✕" />
-              </button>
+      <div className="city-workspace">
+        <section className="city-stage" aria-label={t.title}>
+          <div className="city-tools">
+            <button type="button" className="oc-btn oc-main" onClick={() => {
+              palette.jump(palette.active);
+              paletteRef.current?.scrollIntoView({ block: "start" });
+            }}>{t.modeBuild}</button>
+            <button type="button" className="oc-btn" aria-pressed={tool === "pan" && !moving && !parkAt} onClick={() => chooseTool("pan")}>{t.modePan}</button>
+            <button type="button" className="oc-btn city-demolish" aria-pressed={tool === "demolish"} onClick={() => chooseTool("demolish")}>{t.modeDemolish}</button>
+          </div>
+          {rotatable && (
+            <div className="city-active">
+              <strong>{moving ? t.move : t.modeBuild}: {rotatable.names[locale]} · {footprint(rotatable, rot).join(" × ")}</strong>
+              {rotatable.size[0] !== rotatable.size[1] && (
+                <button type="button" className="oc-btn" onClick={() => setRot((r) => (r === 0 ? 1 : 0))}>{t.rotate} (R)</button>
+              )}
+              {moving && <button type="button" className="oc-btn" onClick={cancelMove}>{t.moveCancel}</button>}
             </div>
-            <ul className="mt-1 space-y-0.5 text-sm text-[var(--muted)]">
-              <li>
-                {t.size}: {footprint(selectedDef, selectedEntry[3]).join(" × ")}
-              </li>
-              {selectedDef.housing ? (
-                <li>
-                  {t.residents}: {selectedDef.housing}
-                  {stats.houseHappiness[selected] !== undefined ? ` · ${t.happiness}: ${Math.round(stats.houseHappiness[selected]!)} %` : ""}
-                </li>
-              ) : null}
-              {selectedDef.jobs ? (
-                <li>
-                  {t.jobsHere}: {selectedDef.jobs}
-                </li>
-              ) : null}
-              {selectedDef.edu ? (
-                <li>
-                  {t.education}: +{selectedDef.edu}
-                </li>
-              ) : null}
-              {selectedDef.happy ? (
-                <li>
-                  {fillTokens(selectedDef.happy > 0 ? t.effect : t.effectNegative, {
-                    n: selectedDef.happy > 0 ? `+${selectedDef.happy * 3}` : `${selectedDef.happy * 3}`,
-                    r: selectedDef.radius ?? 0,
-                  }).replace("++", "+")}
-                </li>
-              ) : null}
-              <li className={notWorking.has(selected) ? "font-semibold text-[var(--danger)]" : "font-semibold text-[var(--success-text)]"}>
-                {notWorking.has(selected) ? (selectedDef.needsRail ? `${t.notConnected} ${t.needsRail}` : t.notConnected) : <><Ico e="✓" /> {t.working}</>}
-              </li>
-            </ul>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => startMove(selectedEntry)} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
-                <Ico e="🚚" /> {t.move}
-              </button>
-              <button
-                type="button"
-                onClick={() => commitDemolish([{ x: selectedEntry[1], y: selectedEntry[2] }])}
-                className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold text-[var(--danger)]"
-              >
-                <Ico e="🧹" /> {fillTokens(t.demolish, { n: Math.floor(selectedDef.cost * 0.5) })}
-              </button>
+          )}
+
+          <div ref={wrapRef} className="idle-game-art idle-city-map relative" tabIndex={-1} role="group" aria-label={t.title}>
+            <canvas
+              ref={canvasRef}
+              aria-label={parkAt ? parkText.move[locale] : hint}
+              className="block h-full w-full"
+              style={{ touchAction: "none", cursor: tool === "pan" && !moving && !parkAt ? "grab" : "crosshair" }}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={(e) => finishPointer(e, false)}
+              onPointerCancel={(e) => finishPointer(e, true)}
+              onPointerLeave={() => {
+                hoverRef.current = null;
+                if (gestureRef.current.kind === "none") ghostsRef.current = [];
+              }}
+              onContextMenu={(e) => e.preventDefault()}
+            />
+
+            <div className="city-camera">
+              <button type="button" className="oc-btn" title={t.zoomIn} aria-label={t.zoomIn} onClick={() => zoomBy(1.25)}>+</button>
+              <button type="button" className="oc-btn" title={t.zoomOut} aria-label={t.zoomOut} onClick={() => zoomBy(1 / 1.25)}>−</button>
+              <button type="button" className="oc-btn" title={t.recenter} aria-label={t.recenter} onClick={recenter}><LocateFixed aria-hidden size={21} /></button>
             </div>
           </div>
-        )}
+
+          {selectedDef && selectedEntry && selected !== null && (
+            <div className="oc-card city-selection">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{t.selected}</p>
+                  <p className="text-lg font-extrabold">
+                    {selectedDef.names[locale]}
+                  </p>
+                </div>
+                <button type="button" onClick={() => setSelected(null)} aria-label={t.close} className="oc-btn">
+                  ×
+                </button>
+              </div>
+              <ul className="mt-1 space-y-0.5 text-sm text-[var(--muted)]">
+                <li>
+                  {t.size}: {footprint(selectedDef, selectedEntry[3]).join(" × ")}
+                </li>
+                {selectedDef.housing ? (
+                  <li>
+                    {t.residents}: {selectedDef.housing}
+                    {stats.houseHappiness[selected] !== undefined ? ` · ${t.happiness}: ${Math.round(stats.houseHappiness[selected]!)} %` : ""}
+                  </li>
+                ) : null}
+                {selectedDef.jobs ? (
+                  <li>
+                    {t.jobsHere}: {selectedDef.jobs}
+                  </li>
+                ) : null}
+                {selectedDef.edu ? (
+                  <li>
+                    {t.education}: +{selectedDef.edu}
+                  </li>
+                ) : null}
+                {selectedDef.happy ? (
+                  <li>
+                    {fillTokens(selectedDef.happy > 0 ? t.effect : t.effectNegative, {
+                      n: selectedDef.happy > 0 ? `+${selectedDef.happy * 3}` : `${selectedDef.happy * 3}`,
+                      r: selectedDef.radius ?? 0,
+                    }).replace("++", "+")}
+                  </li>
+                ) : null}
+                <li className={notWorking.has(selected) ? "font-semibold text-[var(--danger)]" : "font-semibold text-[var(--success-text)]"}>
+                  {notWorking.has(selected) ? (selectedDef.needsRail ? `${t.notConnected} ${t.needsRail}` : t.notConnected) : t.working}
+                </li>
+              </ul>
+              <div className="city-tools mt-2">
+                <button type="button" onClick={() => { startMove(selectedEntry); showMap(); }} className="oc-btn oc-main">
+                  {t.move}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => commitDemolish([{ x: selectedEntry[1], y: selectedEntry[2] }])}
+                  className="oc-btn city-demolish"
+                >
+                  {fillTokens(t.demolish, { n: Math.floor(selectedDef.cost * 0.5) })}
+                </button>
+              </div>
+            </div>
+          )}
+          {!parkAt && <p className="city-hint" data-danger={tool === "demolish"}>{hint}</p>}
+          <CityParkLab
+            locale={locale}
+            trial={parkTrial}
+            population={stats.population}
+            toggle={() => {
+              chooseTool("pan");
+              if (!parkAt) focusPark(startParkTrial(city, stats));
+            }}
+            nudge={(dx, dy) => {
+              if (parkAt) focusPark(parkCenter(parkAt.x + dx, parkAt.y + dy));
+            }}
+          />
+          <CitySchoolBus
+            locale={locale}
+            level={level}
+            plan={schoolBusPlan}
+            showRoute={showSchoolBusRoute}
+            onShowRouteChange={setShowSchoolBusRoute}
+          />
+        </section>
+
+        <section ref={paletteRef} className="oc-card city-palette" aria-label={t.modeBuild}>
+          <div className="city-title">
+            <h2>{t.modeBuild}</h2>
+            <span>{t.coins}: <b>{liveCoins.toLocaleString(locale)}</b></span>
+          </div>
+          {palette.navigation(t.modeBuild, CITY_CATS.map((key) => ({ key, label: t.cats[key] })))}
+          {/* Keep every tab target in the document without drawing all 93 previews. */}
+          {CITY_CATS.map((key) => key !== palette.active && <div key={key} {...palette.panel(key)} />)}
+          <div className="city-list" key={palette.active} {...palette.panel(palette.active)}>
+            {items.map((def) => {
+              const needsShop = !!def.shop && !owned.includes(def.id);
+              const locked = def.level > level || needsShop;
+              const active = tool === def.id;
+              const poor = !locked && (liveCoins < def.cost || (def.pointsCost ?? 0) > points);
+              const price = [
+                def.cost > 0 ? `${def.cost.toLocaleString(locale)} ${challenge.currency.city}` : "",
+                def.pointsCost ? fillTokens(t.pointsCost, { n: def.pointsCost }) : "",
+              ].filter(Boolean).join(" · ");
+              return (
+                <button
+                  key={def.id}
+                  type="button"
+                  disabled={locked}
+                  onClick={() => { chooseTool(def.id); if (!active) requestAnimationFrame(showMap); }}
+                  aria-pressed={active}
+                  className="oc-btn city-building"
+                >
+                  <span className="city-figure">
+                    <CityPreview id={def.id} />
+                    <span>{def.size.join("×")}</span>
+                  </span>
+                  <span>{def.names[locale]}</span>
+                  <span className="city-cost" data-poor={poor}>
+                    {locked ? (needsShop ? t.lockedShop : fillTokens(t.lockedLevel, { n: def.level })) : price}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
       </div>
 
-      {!parkAt && <p className="mt-2 text-sm text-[var(--muted)]">{hint}</p>}
-      <CityParkLab
-        locale={locale}
-        trial={parkTrial}
-        population={stats.population}
-        toggle={() => {
-          chooseTool("pan");
-          if (!parkAt) focusPark(startParkTrial(city, stats));
-        }}
-        nudge={(dx, dy) => {
-          if (parkAt) focusPark(parkCenter(parkAt.x + dx, parkAt.y + dy));
-        }}
-      />
-
-      <CitySchoolBus
-        locale={locale}
-        level={level}
-        plan={schoolBusPlan}
-        showRoute={showSchoolBusRoute}
-        onShowRouteChange={setShowSchoolBusRoute}
-      />
-
-      <section className="card mt-4 p-4">
-        <div className="mb-3 flex flex-wrap gap-1.5" role="tablist">
-          {CITY_CATS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              role="tab"
-              aria-selected={cat === c}
-              onClick={() => setCat(c)}
-              className={`rounded-lg border-2 px-3 py-1.5 text-sm font-semibold ${
-                cat === c ? "border-[var(--edge)] accent-fill" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"
-              }`}
-            >
-              {t.cats[c]}
-            </button>
-          ))}
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2">
-          {items.map((def) => {
-            const needsShop = !!def.shop && !owned.includes(def.id);
-            const locked = def.level > level || needsShop;
-            const active = tool === def.id;
-            const poor = !locked && (liveCoins < def.cost || (def.pointsCost ?? 0) > points);
-            return (
-              <button
-                key={def.id}
-                type="button"
-                disabled={locked}
-                onClick={() => chooseTool(def.id)}
-                aria-pressed={active}
-                className={`flex flex-col items-start gap-0.5 rounded-xl border-2 p-2.5 text-left ${
-                  active ? "border-[var(--accent-500)] bg-[var(--surface-muted)]" : "border-[var(--border-soft)] hover:border-[var(--edge)]"
-                } ${locked ? "cursor-not-allowed opacity-45" : ""}`}
-              >
-                <span className="flex w-full items-center justify-between">
-                  <span className="text-2xl" aria-hidden>
-                    <Ico e={EMOJI[def.id]} />
-                  </span>
-                  <span className="text-xs font-semibold text-[var(--muted)]">
-                    {def.size[0]}×{def.size[1]}
-                  </span>
-                </span>
-                <span className="text-sm font-bold leading-tight">{def.names[locale]}</span>
-                <span className={`text-xs font-semibold ${poor ? "text-[var(--danger)]" : "text-[var(--muted)]"}`}>
-                  <EmojiText text={locked
-                    ? `🔒 ${needsShop ? t.lockedShop : fillTokens(t.lockedLevel, { n: def.level })}`
-                    : [def.cost > 0 ? `🪙 ${def.cost.toLocaleString(locale)}` : "", def.pointsCost ? `⭐ ${fillTokens(t.pointsCost, { n: def.pointsCost })}` : ""].filter(Boolean).join(" · ")} />
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <p className="mt-3 text-xs text-[var(--faint)]">
-        {fillTokens(t.offlineNote, { n: OFFLINE_CAP_HOURS })} {t.learningHint}
-      </p>
-
-      <ChallengePanel game="city" locale={locale} onChange={() => void sync()} />
+      <div ref={challengeRef} tabIndex={-1} className="city-challenges">
+        <ChallengePanel game="city" locale={locale} onChange={() => void sync()} />
+      </div>
 
       {message && (
         <div role="status" className="pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit bg-[var(--danger-fill)] px-4 py-2 text-sm text-white shadow-lg">

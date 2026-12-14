@@ -71,7 +71,6 @@
 
 .farm-plan-shortfall { color: var(--warning-text); font-weight: 700; }
 .farm-page .farm-plan button:disabled { cursor: not-allowed; }
-.farm-page .farm-plan button:enabled:hover { --farm-rim: var(--idle-accent); }
 .farm-page [role="tabpanel"] .farm-plan button[aria-pressed="true"] {
   --farm-rim: var(--idle-accent);
   --farm-face: var(--game-mint);

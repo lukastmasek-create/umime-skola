@@ -1,0 +1,176 @@
+/* Keep the other two library routes untouched, including after client navigation. */
+.idle-catalog {
+  --catalog-ink: #080f21;
+  --catalog-copy: #d3e2f5;
+  --catalog-gap: clamp(.7rem, 1.6vw, 1.2rem);
+  --catalog-pad: clamp(.65rem, 1.2vw, 1rem);
+  overflow-wrap: anywhere;
+}
+
+.idle-catalog .game-library-menu-icon { display: none; }
+/* Let each label reserve its longest word instead of leaving single letters
+   on a new line in French and Spanish at the larger text setting. */
+@media (max-width: 39.99rem) {
+  .idle-catalog .game-library-nav { display: flex; flex-wrap: wrap; }
+  .idle-catalog .game-library-nav .game-library-action { flex: 1 1 min-content; }
+  .idle-catalog .game-library-nav .game-library-action > span { overflow-wrap: break-word; text-wrap: balance; }
+}
+
+.idle-catalog .game-library-browse { padding-block-start: clamp(1rem, 2.8vw, 2.25rem); }
+.idle-catalog .game-library-content {
+  width: min(100%, 83rem);
+  padding-inline: max(clamp(.75rem, 2.5vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  container: idle-lobby / inline-size;
+  color: #fff3da;
+}
+
+.idle-catalog .game-library-content > header .px-title {
+  font-size: var(--type-display);
+  line-height: var(--lh-heading);
+}
+
+.idle-catalog .game-library-content > header { margin-block-end: .75rem; }
+.idle-catalog .game-library-content > header .px-sub { line-height: var(--lh-snug); }
+.idle-catalog .atlas-key { margin-block-end: var(--catalog-gap); }
+.idle-catalog .idle-jump { max-width: 100%; }
+.idle-catalog .atlas-face { box-shadow: inset 0 2px #ffffff18, inset 0 -3px #080f2159; }
+.idle-catalog .game-library-card-copy { padding: var(--catalog-pad); }
+.idle-catalog .game-library-card-copy p { line-height: var(--lh-snug); }
+.idle-catalog .game-library-card-title { min-width: 0; overflow-wrap: break-word; }
+
+/* The atlas's stepped rim keeps its world color as it thickens inward.
+   The outer link isn't clipped, so the focus ring stays visible. */
+.idle-catalog .world-atlas .game-library-card::after { background: var(--world-accent); }
+.idle-catalog .game-library-card:is(:focus-visible, :active) .atlas-face { box-shadow: inset 0 0 0 2px var(--world-accent); }
+@media (hover: hover) and (pointer: fine) {
+  .idle-catalog .game-library-card:hover .atlas-face { box-shadow: inset 0 0 0 2px var(--world-accent); }
+}
+
+@container idle-lobby (max-width: 33rem) {
+  .idle-catalog .idle-jump { flex: 1 1 100%; }
+  .idle-catalog .game-library-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .idle-catalog [data-world="zakladna"] .game-library-art { height: clamp(7rem, 37vw, 11rem); }
+  .idle-catalog [data-world="zakladna"] .game-library-card-title { font-size: var(--type-h2); }
+
+  /* Keep the featured orbit wide. Smaller dioramas share a row with
+     the title and Play, leaving the full width for translated copy. */
+  .idle-catalog .game-library-card:not([data-world="zakladna"]) .atlas-face {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(min-content, 1.5fr);
+    grid-template-areas: "art name" "art play" "copy copy";
+    gap: .45rem var(--catalog-pad);
+    padding: var(--catalog-pad);
+  }
+  .idle-catalog .game-library-card:not([data-world="zakladna"]) .game-library-card-copy { display: contents; }
+  .idle-catalog .game-library-card:not([data-world="zakladna"]) .game-library-art {
+    grid-area: art;
+    height: auto;
+    min-height: 5rem;
+    clip-path: var(--pixel-corner-cut);
+  }
+  .idle-catalog .game-library-card:not([data-world="zakladna"]) .game-library-card-title { grid-area: name; text-align: center; }
+  .idle-catalog .game-library-card:not([data-world="zakladna"]) .game-library-card-action { grid-area: play; margin-top: 0; }
+  .idle-catalog .game-library-card-copy p { grid-area: copy; margin: 0; }
+}
+
+.idle-quest-guest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--catalog-gap);
+}
+.idle-quest-guest > div { flex: 1 1 28rem; min-width: 0; }
+.idle-quest-guest > .game-library-action { flex: 1 1 auto; max-width: 100%; }
+@container idle-lobby (min-width: 48rem) {
+  .idle-quest-guest > .game-library-action { flex-grow: 0; max-width: 19rem; }
+}
+
+.idle-catalog .game-library-content :is(a, button, [tabindex]):focus-visible {
+  outline: 3px solid #ffdc7f;
+  outline-offset: 3px;
+}
+
+.idle-catalog .game-library-community {
+  scroll-margin-block-start: calc(var(--site-header-height, 5rem) + 1rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(.75rem, 2vw, 1.35rem);
+  background: linear-gradient(145deg, #1d3454, #101c35 65%);
+  border: 2px solid #536e94;
+  border-radius: .65rem;
+  box-shadow: 0 5px var(--catalog-ink), inset 0 2px #ffffff1f;
+  line-height: var(--lh-snug);
+  font-size: var(--type-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.idle-catalog .game-library-community :is(h2,h3) { font-weight: 750; }
+.idle-quest-board, .idle-achievements, .idle-events {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+}
+
+.idle-quest-switch { display: flex; flex-wrap: wrap; gap: .5rem; }
+.idle-quest-switch button { flex: 1 1 9rem; }
+.idle-quest-switch [aria-pressed="true"] {
+  --library-ink: #132234;
+  --library-fill: linear-gradient(#a0e9ce, #7ee0b0);
+  --library-edge: #d2ffe3;
+}
+.idle-quest-switch [aria-pressed="false"] strong { color: #ffda7c; }
+.idle-quest-more { justify-self: end; max-width: 100%; }
+.idle-quest-board :is([role="status"], .idle-claimed) { color: #9af4c5; font-weight: 750; }
+.idle-quest-board > p, .idle-events p, .idle-quest-guest p { color: var(--catalog-copy); }
+.idle-quest-board [role="alert"] { color: #ffb5a8; }
+
+.idle-quest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem;
+}
+
+.idle-quest, .idle-event {
+  display: flex;
+  gap: .6rem;
+  padding: var(--catalog-pad);
+  border: 2px solid #48668e;
+  border-radius: .5rem;
+  background: #101c33;
+  box-shadow: inset 0 2px #ffffff14, 0 3px var(--catalog-ink);
+}
+
+.idle-quest { flex-direction: column; }
+.idle-quest p { font-weight: 650; }
+.idle-quest-total, .idle-event {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem .6rem;
+  color: var(--catalog-copy);
+}
+
+.idle-quest-total { margin-top: auto; }
+.idle-quest-total strong, .idle-event > strong { color: #ffda7c; }
+.idle-quest-bar { background: #070e20; border: 1px solid #526687; padding: 2px; }
+.idle-quest-bar span { display: block; height: .45rem; transform-origin: left; background: #8fd0ff; }
+.idle-quest[data-state="ready"] { border-color: #7ee0b0; background: #112e37; }
+.idle-quest:not([data-state="active"]) .idle-quest-bar span { background: #7ee0b0; }
+.idle-claimed { text-align: center; padding-block: .5rem; }
+.idle-events { padding-top: .75rem; border-top: 1px solid #4f6789; }
+.idle-event { height: 100%; }
+.idle-event > span { min-width: 0; }
+.idle-event > span strong { display: block; color: #fff3da; }
+.idle-event:is(:hover, :focus-visible) { background: #1b2b4a; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .idle-quest-bar span { transition: transform var(--dur-slow) var(--ease-out); }
+}
+
+@media (forced-colors: active) {
+  .idle-catalog .game-library-action > span { outline: 1px solid LinkText; outline-offset: -2px; }
+  .idle-catalog .idle-quest-switch button[aria-pressed="true"] > span { outline: 3px double Highlight; }
+  .idle-catalog .idle-quest-bar span { background: Highlight; }
+  .idle-catalog .world-atlas .game-library-card::after { background: LinkText; }
+}

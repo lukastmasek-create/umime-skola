@@ -38,6 +38,8 @@ test("Farma sends guests back to their farm after sign-in", async ({ page }) => 
   const login = page.locator(".farm-page").getByRole("link", { name: /Přihlásit se/ });
   await expect(login).toBeVisible();
   await expect(login).toHaveAttribute("href", "/cs/prihlaseni?next=" + encodeURIComponent(farm));
+  const register = page.locator(".farm-page").getByRole("link", { name: "Vytvořit účet" });
+  await expect(register).toHaveAttribute("href", "/cs/registrace?next=" + encodeURIComponent(farm));
   await expect(page.locator(".farm-plot")).toHaveCount(0);
 });
 
@@ -82,6 +84,17 @@ test("Farma plants, grows across a reload, harvests and sells from the silo", as
   await expect.poll(() => actions[2]).toEqual({ action: "sell", item: "all" });
   await expect(coins).toHaveText("69");
   await expect(sell).toBeDisabled();
+});
+
+test("Farma takes players from an empty silo back to the field", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.route(api, route => route.fulfill({ json: snapshot() }));
+  await page.goto(farm);
+  await page.getByRole("tab", { name: "Sýpka" }).click();
+  await expect(page.getByRole("progressbar", { name: "Sýpka" })).toHaveAttribute("aria-valuenow", "0");
+  await page.locator(".farm-stage-empty").getByRole("button", { name: "Pole" }).click();
+  await expect(page.getByRole("tab", { name: "Pole" })).toBeFocused();
+  await expect(page.locator(".farm-plant")).toBeEnabled();
 });
 
 test("Farma retries an outage and rolls back a rejected plant even if resync fails", async ({ page }) => {
@@ -229,9 +242,12 @@ test("Farma keeps a Výzvy question across tab changes and applies the reward", 
     reward: { coins: 12, xp: 2, points: 1 }, gained: { shield: false, hint: false },
   };
   await page.route(api, route => route.fulfill({ json: snapshot({ coins: posts.length === 2 ? 72 : 60 }) }));
+  let boardRequests = 0;
   await page.route("**/api/stale-hry/vyzvy*", route => {
     const req = route.request();
-    if (req.url().endsWith("?board=farm")) return route.fulfill({ json: { rows: [] } });
+    if (req.url().endsWith("?board=farm")) {
+      return ++boardRequests === 1 ? route.fulfill({ status: 503, json: {} }) : route.fulfill({ json: { rows: [] } });
+    }
     if (req.method() === "POST") posts.push(req.postDataJSON());
     return route.fulfill({ json: {
       loggedIn: true, now, games: { farm: game }, accuracy: 0.75,
@@ -251,7 +267,9 @@ test("Farma keeps a Výzvy question across tab changes and applies the reward", 
   await page.keyboard.press("Enter");
   await expect(challenges.getByText(/Hladová vrána/)).toBeVisible();
   await challenges.getByRole("tab", { name: "Soutěž" }).click();
+  await challenges.getByRole("button", { name: "Zkusit znovu" }).click();
   await expect(challenges.getByText("Zatím tu nikdo není.")).toBeVisible();
+  expect(boardRequests).toBe(2);
 
   await quiz.click();
   await challenges.getByRole("button", { name: /Dej mi otázku/ }).click();

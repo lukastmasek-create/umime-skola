@@ -248,6 +248,12 @@ A short gold-to-violet divider leads from the plaza into the game mode grid. The
 
 In-page sign-in prompts use the shared body text tier and clearly labelled gold actions. Short prompts in running text use bold, underlined links. At either motion preference, keep the focus ring and visible hover feedback.
 
+### Permanent worlds (2026-12-14)
+
+The Stálé hry catalog and its five worlds share layered ink shadows, readable stepped panels and a distinct accent per world: sky for Základna, coral for Mazlíčci, mint for Farma, gold for Město and violet for Ekonomika. Use accents for navigation, depth and state instead of optional icons; leave gameplay art and meaningful status indicators intact. Raise the action that moves play forward, put it next to the relevant scene or resource state, and leave explanations, logs and secondary information in clearly labeled sections. Compact groups should reflow rather than shrink below the shared type tiers.
+
+Keep one localized return to the catalog and a fullscreen control at the top of each world. The exit toolbar stays accessible while the game scrolls below it, including in browser fullscreen fallback. A guest's sign-in should return them to the same world. Základna, Mazlíčci, Farma and Město share the same layered Výzvy controls; the prompt and answers come before supporting statistics. Keep the focused control distinct from hover and honor both motion preferences.
+
 ### Playable game pages (2026-12-03)
 
 The shared game frame uses the homepage and dashboard's solid navy and cream palette in both themes, with gold actions and sky, mint, coral and violet accents. Arena frames and result headers reuse the homepage's stepped corner shape. Inset bevels and hard offset shadows define panel depth. Arena and live setup panels are flat navy. `GamePageScenery` supplies full-width coded artwork behind the game interface. Pac-Man uses indigo lanes and gold pixels. The other motifs include orbits, treetops and circuitry. Course and custom-set games share the same game-slug mapping. The daily quiz, live and persistent games, escape rooms and simulations select their own scene. A single spark entrance honors both motion preferences.

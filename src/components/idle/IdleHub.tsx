@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
-import type { Locale } from "@/i18n/config";
-import { ACHIEVEMENT_TEXT, DAILY_TEXT, GAME_ICON, GAME_LABEL, HUB_TEXT, WEEKLY_TEXT, fill, tr } from "@/i18n/hub";
+import { tr8, type Locale } from "@/i18n/config";
+import { ACHIEVEMENT_TEXT, DAILY_TEXT, GAME_LABEL, HUB_TEXT, WEEKLY_TEXT, fill, tr } from "@/i18n/hub";
 import { EVENT_TEXT, eventLabel } from "@/i18n/events";
 import { notifyAccountChanged } from "@/lib/account-events";
+import { authEntryHref } from "@/lib/auth-next";
 import type { AchievementView, DailyView, GameKey } from "@/lib/idle/hub";
-import { Ico } from "./eco-icons";
 
 type EventBonus = { total: number; events: string[]; focus: boolean };
 type Payload = {
@@ -19,69 +19,49 @@ type Payload = {
   reward?: number;
 };
 
+type Kind = "daily" | "weekly" | "achievement";
 const GAMES: GameKey[] = ["farm", "city", "base", "pets", "learn"];
-const fmtNum = (n: number) => n.toLocaleString("cs-CZ").replace(/ /g, " ");
-
-function Bar({ value, max, done, labelId }: { value: number; max: number; done: boolean; labelId: string }) {
-  return (
-    <div className="h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]" role="progressbar" aria-labelledby={labelId} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
-      <div className="h-full rounded-full" style={{ width: `${max ? Math.min(100, (value / max) * 100) : 0}%`, background: done ? "var(--accent-green)" : "var(--brand-500)", transition: "width 0.4s ease" }} />
-    </div>
-  );
-}
+const ROUTES: Record<GameKey, string> = {
+  base: "stale-hry/zakladna", pets: "stale-hry/mazlicci",
+  city: "stale-hry/mesto", farm: "stale-hry/farma", learn: "kurzy",
+};
+const RETRY = tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Повторить", "Спробувати ще", "再試行", "Volver a intentar", "Réessayer");
+const fmtNum = (n: number, locale: Locale) => n.toLocaleString(locale);
+const ready = (task: DailyView) => task.done && !task.claimed;
 
 function Row({
-  text,
-  value,
-  target,
-  reward,
-  done,
-  claimed,
-  busy,
-  onClaim,
-  locale,
+  text, task, busy, onClaim, locale,
 }: {
   text: string;
-  value: number;
-  target: number;
-  reward: number;
-  done: boolean;
-  claimed: boolean;
+  task: DailyView | AchievementView;
   busy: boolean;
   onClaim: () => void;
   locale: Locale;
 }) {
   const labelId = useId();
+  const game = "game" in task ? task.game : GAMES.find((key) => task.metric?.startsWith(key));
+  const { progress, target, reward, done, claimed } = task;
   return (
-    <li
-      className={`flex flex-col gap-2.5 rounded-xl border-2 p-4 transition-colors ${
-        done && !claimed
-          ? "border-[var(--accent-green)] bg-[color-mix(in_srgb,var(--accent-green)_12%,var(--surface))]"
-          : "border-[var(--border-soft)] bg-[var(--surface)]"
-      } ${claimed ? "opacity-70" : ""}`}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <p id={labelId} className={`text-sm font-semibold leading-snug ${claimed ? "text-[var(--muted)] line-through" : ""}`}>{text}</p>
-        <span className="pill shrink-0 accent-fill px-2 py-0.5">+{reward} {tr(HUB_TEXT.points, locale)}</span>
+    <li className="idle-quest" data-state={claimed ? "claimed" : done ? "ready" : "active"}>
+      <p id={labelId}>{text}</p>
+      <div className="idle-quest-total">
+        <span>{fmtNum(progress, locale)} / {fmtNum(target, locale)}</span>
+        <strong>+{reward} {tr(HUB_TEXT.points, locale)}</strong>
       </div>
-      <Bar value={value} max={target} done={done} labelId={labelId} />
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-xs text-[var(--muted)]">
-          {fmtNum(value)} / {fmtNum(target)}
-        </span>
-        {claimed ? (
-          <span className="text-xs font-bold text-[var(--success-text)]"><Ico e="✓" /> {tr(HUB_TEXT.claimed, locale)}</span>
-        ) : (
-          <button
-            type="button"
-            onClick={onClaim}
-            disabled={!done || busy}
-            className={`btn-bouncy px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40 ${done ? "bg-[var(--accent-green)]" : "bg-[var(--brand-fill)]"}`}
-          >
-            {tr(HUB_TEXT.claim, locale)}
-          </button>
-        )}
+      <div className="idle-quest-bar" role="progressbar" aria-labelledby={labelId} aria-valuemin={0} aria-valuemax={target} aria-valuenow={progress}>
+        <span style={{ transform: `scaleX(${target ? Math.min(1, progress / target) : 0})` }} />
       </div>
+      {claimed ? (
+        <strong className="idle-claimed">{tr(HUB_TEXT.claimed, locale)}</strong>
+      ) : done ? (
+        <button type="button" onClick={onClaim} disabled={busy} aria-describedby={labelId} className="game-library-action game-library-action-gold">
+          <span>{tr(HUB_TEXT.claim, locale)}</span>
+        </button>
+      ) : game && (
+        <Link href={`/${locale}/${ROUTES[game]}`} aria-describedby={labelId} className="game-library-action">
+          <span>{tr(GAME_LABEL[game], locale)}</span>
+        </Link>
+      )}
     </li>
   );
 }
@@ -91,15 +71,19 @@ export function IdleHub({ locale }: { locale: Locale }) {
   const [login, setLogin] = useState(false);
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; error?: boolean } | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [kind, setKind] = useState<Kind>("daily");
 
   const load = useCallback(async () => {
+    setError(false);
     try {
       const res = await fetch("/api/stale-hry/prehled", { cache: "no-store" });
       if (res.status === 401) return setLogin(true);
       if (!res.ok) return setError(true);
-      setData((await res.json()) as Payload);
+      const body = await res.json() as Payload;
+      if (!Array.isArray(body?.daily) || !Array.isArray(body?.achievements)) return setError(true);
+      setData(body);
     } catch {
       setError(true);
     }
@@ -111,133 +95,151 @@ export function IdleHub({ locale }: { locale: Locale }) {
     void load();
   }, [load]);
 
-  async function claim(kind: "daily" | "weekly" | "achievement", id: string) {
+  async function claim(id: string) {
     setBusy(true);
+    setToast(null);
     try {
       const res = await fetch("/api/stale-hry/prehled", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "claim", kind, id }) });
-      const body = (await res.json().catch(() => ({}))) as Payload & { error?: string };
-      if (res.ok) {
+      const body = await res.json() as Payload;
+      if (res.ok && Array.isArray(body?.daily) && Array.isArray(body?.achievements)) {
         setData(body);
-        setToast(fill(tr(HUB_TEXT.got, locale), { n: body.reward ?? 0 }));
-        setTimeout(() => setToast(null), 2500);
+        setToast({ message: fill(tr(HUB_TEXT.got, locale), { n: body.reward ?? 0 }) });
         notifyAccountChanged();
       } else {
         await load();
+        setToast({ message: tr(HUB_TEXT.error, locale), error: true });
       }
+    } catch {
+      setToast({ message: tr(HUB_TEXT.error, locale), error: true });
     } finally {
       setBusy(false);
     }
   }
 
+  useEffect(() => {
+    if (!toast || toast.error) return;
+    const timeout = setTimeout(() => setToast(null), 3000);
+    return () => clearTimeout(timeout);
+  }, [toast]);
+
+  const title = <h2 className="type-h2" id="hub-title">{tr(HUB_TEXT.title, locale)}</h2>;
   if (login) {
     return (
-      <section className="card mt-10 flex flex-col items-start gap-3 p-5">
-        <h2 className="text-xl font-bold">{tr(HUB_TEXT.title, locale)}</h2>
-        <p className="login-prompt-text">{tr(HUB_TEXT.loginHint, locale)}</p>
-        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
-          {tr(HUB_TEXT.login, locale)}
+      <section className="idle-quest-guest" aria-labelledby="hub-title">
+        <div>
+          {title}
+          <p className="login-prompt-text">{tr(HUB_TEXT.loginHint, locale)}</p>
+        </div>
+        <Link href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/stale-hry#quests` })} className="game-library-action game-library-action-gold">
+          <span>{tr(HUB_TEXT.login, locale)}</span>
         </Link>
       </section>
     );
   }
-  if (error) return <p className="mt-10 text-sm text-[var(--danger)]">{tr(HUB_TEXT.error, locale)}</p>;
-  if (!data) return null;
+  if (error) return (
+    <div className="idle-quest-guest">
+      <p role="alert">{tr(HUB_TEXT.error, locale)}</p>
+      <button type="button" onClick={load} className="game-library-action"><span>{RETRY[locale]}</span></button>
+    </div>
+  );
+  if (!data) return <div aria-busy>{title}</div>;
 
-  const open = data.achievements.filter((a) => !a.claimed);
-  const ready = data.achievements.filter((a) => a.done && !a.claimed).length;
-  // Pro každý žebříček ukážeme nejbližší nesplněný (nebo čekající na vybrání), ostatní po rozbalení.
   const nextPerMetric = new Map<string, AchievementView>();
-  for (const a of open) if (!nextPerMetric.has(a.metric)) nextPerMetric.set(a.metric, a);
+  for (const a of data.achievements) {
+    if (!a.claimed && !nextPerMetric.has(a.metric)) nextPerMetric.set(a.metric, a);
+  }
   const visible = expanded ? data.achievements : [...nextPerMetric.values()];
+  const groups = [
+    { id: "daily", title: HUB_TEXT.daily, rows: data.daily },
+    { id: "weekly", title: HUB_TEXT.weekly, rows: data.weekly ?? [] },
+    { id: "achievement", title: HUB_TEXT.achievements, rows: data.achievements },
+  ] as const;
+  const events = (["farm", "city", "base", "pets"] as const).filter((g) => (data.events?.[g]?.total ?? 0) > 0);
+
+  function renderRow(task: DailyView, template: Record<Locale, string>) {
+    return (
+      <Row
+        key={task.id}
+        task={task}
+        locale={locale}
+        text={fill(tr(template, locale), { n: fmtNum(task.target, locale) })}
+        busy={busy}
+        onClaim={() => claim(task.id)}
+      />
+    );
+  }
 
   return (
-    <section className="mt-10 flex flex-col gap-8" aria-labelledby="hub-title">
-      <div>
-        <h2 id="hub-title" className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          {tr(HUB_TEXT.title, locale)}
-        </h2>
-        {toast && (
-          <p role="status" className="pill mt-2 bg-[var(--accent-green)] px-3 py-1 text-white">
-            {toast}
-          </p>
-        )}
-      </div>
-
-      {data.events && (
-        <div className="flex flex-col gap-2">
-          <h3 className="text-lg font-bold"><Ico e="🎉" /> {tr(EVENT_TEXT.title, locale)}</h3>
-          {(["farm", "city", "base", "pets"] as const).filter((g) => data.events![g].total > 0).length === 0 ? (
-            <p className="text-sm text-[var(--muted)]">{tr(EVENT_TEXT.none, locale)}</p>
-          ) : (
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {(["farm", "city", "base", "pets"] as const)
-                .filter((g) => data.events![g].total > 0)
-                .map((g) => {
-                  const e = data.events![g];
-                  return (
-                    <li key={g} className="flex items-center justify-between gap-3 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface)] px-3 py-2 text-sm">
-                      <span className="min-w-0">
-                        <span className="font-bold">{tr(EVENT_TEXT.games[g], locale)}</span>
-                        <span className="block truncate text-xs text-[var(--muted)]">{eventLabel(e.events, e.focus, locale)}</span>
-                      </span>
-                      <span className="pill shrink-0 bg-[var(--accent-500)] px-2 py-0.5 text-white">+{Math.round(e.total * 100)} %</span>
-                    </li>
-                  );
-                })}
-            </ul>
-          )}
-          <p className="text-xs text-[var(--faint)]">{tr(EVENT_TEXT.hint, locale)}</p>
-        </div>
-      )}
-
-      <div className="flex flex-col gap-3">
-        <h3 className="text-lg font-bold">{tr(HUB_TEXT.daily, locale)}</h3>
-        <p className="text-sm text-[var(--muted)]">{tr(HUB_TEXT.dailyHint, locale)}</p>
-        <ul className="grid gap-3 md:grid-cols-3">
-          {data.daily.map((d) => (
-            <Row key={d.id} locale={locale} text={fill(tr(DAILY_TEXT[d.id] ?? HUB_TEXT.daily, locale), { n: fmtNum(d.target) })} value={d.progress} target={d.target} reward={d.reward} done={d.done} claimed={d.claimed} busy={busy} onClaim={() => claim("daily", d.id)} />
-          ))}
-        </ul>
-      </div>
-
-      {data.weekly && data.weekly.length > 0 && (
-        <div className="flex flex-col gap-3">
-          <h3 className="text-lg font-bold">{tr(HUB_TEXT.weekly, locale)}</h3>
-          <p className="text-sm text-[var(--muted)]">{tr(HUB_TEXT.weeklyHint, locale)}</p>
-          <ul className="grid gap-3 md:grid-cols-3">
-            {data.weekly.map((d) => (
-              <Row key={d.id} locale={locale} text={fill(tr(WEEKLY_TEXT[d.id] ?? HUB_TEXT.weekly, locale), { n: fmtNum(d.target) })} value={d.progress} target={d.target} reward={d.reward} done={d.done} claimed={d.claimed} busy={busy} onClaim={() => claim("weekly", d.id)} />
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-lg font-bold">
-            {tr(HUB_TEXT.achievements, locale)} {ready > 0 && <span className="pill ml-2 bg-[var(--accent-green)] px-2 py-0.5 text-white">{ready}</span>}
-          </h3>
-          <button type="button" onClick={() => setExpanded((v) => !v)} className="text-sm font-bold text-[var(--brand-600)] hover:underline">
-            {expanded ? tr(HUB_TEXT.showLess, locale) : tr(HUB_TEXT.showAll, locale)}
-          </button>
-        </div>
-        {GAMES.map((g) => {
-          const list = visible.filter((a) => a.game === g);
-          if (list.length === 0) return null;
+    <section className="idle-quest-board" aria-labelledby="hub-title">
+      {title}
+      <div className="idle-quest-switch" role="group" aria-labelledby="hub-title">
+        {groups.map((group) => {
+          if (group.id === "weekly" && !group.rows.length) return null;
+          const count = group.rows.filter(ready).length;
           return (
-            <div key={g} className="flex flex-col gap-2">
-              <h4 className="text-sm font-bold text-[var(--muted)]">
-                <span aria-hidden><Ico e={GAME_ICON[g]} /></span> {tr(GAME_LABEL[g], locale)}
-              </h4>
-              <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {list.map((a) => (
-                  <Row key={a.id} locale={locale} text={fill(tr(ACHIEVEMENT_TEXT[a.metric], locale), { n: fmtNum(a.target) })} value={a.progress} target={a.target} reward={a.reward} done={a.done} claimed={a.claimed} busy={busy} onClaim={() => claim("achievement", a.id)} />
-                ))}
-              </ul>
-            </div>
+            <button key={group.id} type="button" className="game-library-action" aria-pressed={kind === group.id}
+              onClick={() => { setKind(group.id); setToast(null); }}>
+              <span>{tr(group.title, locale)}{count > 0 && <strong> · {tr(HUB_TEXT.claim, locale)}: {count}</strong>}</span>
+            </button>
           );
         })}
       </div>
+
+      {toast && <p role={toast.error ? "alert" : "status"}>{toast.message}</p>}
+      {kind === "achievement" ? (
+        <>
+          <button type="button" className="game-library-action idle-quest-more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+            <span>{tr(expanded ? HUB_TEXT.showLess : HUB_TEXT.showAll, locale)}</span>
+          </button>
+          {GAMES.map((g) => {
+            const list = visible.filter((a) => a.game === g);
+            return list.length ? (
+              <div key={g} className="idle-achievements">
+                <h3 className="type-h4">{tr(GAME_LABEL[g], locale)}</h3>
+                <ul className="idle-quest-grid">
+                  {list.map((a) => renderRow(a, ACHIEVEMENT_TEXT[a.metric]))}
+                </ul>
+              </div>
+            ) : null;
+          })}
+        </>
+      ) : (
+        <>
+          <p>{tr(kind === "daily" ? HUB_TEXT.dailyHint : HUB_TEXT.weeklyHint, locale)}</p>
+          <ul className="idle-quest-grid">
+            {(kind === "daily" ? data.daily : data.weekly ?? []).map((d) =>
+              renderRow(d, kind === "daily" ? DAILY_TEXT[d.id] ?? HUB_TEXT.daily : WEEKLY_TEXT[d.id] ?? HUB_TEXT.weekly),
+            )}
+          </ul>
+        </>
+      )}
+
+      {data.events && (
+        <div className="idle-events">
+          <h3 className="type-h3">{tr(EVENT_TEXT.title, locale)}</h3>
+          {!events.length ? (
+            <p>{tr(EVENT_TEXT.none, locale)}</p>
+          ) : (
+            <ul className="idle-quest-grid">
+              {events.map((g) => {
+                const e = data.events![g];
+                return (
+                  <li key={g}>
+                    <Link href={`/${locale}/${ROUTES[g]}`} className="idle-event">
+                      <span>
+                        <strong>{tr(EVENT_TEXT.games[g], locale)}</strong>
+                        <span>{eventLabel(e.events, e.focus, locale)}</span>
+                      </span>
+                      <strong>+{Math.round(e.total * 100)} %</strong>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <p>{tr(EVENT_TEXT.hint, locale)}</p>
+        </div>
+      )}
     </section>
   );
 }

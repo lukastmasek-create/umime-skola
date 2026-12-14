@@ -1,0 +1,476 @@
+/* Permanent-game interiors. Recessed balances, raised stepped controls and
+   the guest scene share the page's palette and exactly one corner shape. */
+.oc-game {
+  --oc-gap: clamp(.55rem, 1vw, .9rem);
+  --oc-pad: clamp(.625rem, 1.25vw, 1rem);
+  font-size: var(--type-ui);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+.oc-game, .oc-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--oc-gap);
+  align-content: start;
+}
+.oc-row, .oc-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.oc-options > * { flex: 1 1 auto; }
+:is(.oc-row, .oc-stack, .oc-options, .oc-split, .oc-tiles, .oc-game) > * { min-inline-size: 0; }
+.oc-game > [role="tabpanel"][hidden] { display: none; }
+.oc-muted { color: var(--muted); }
+.oc-price { color: var(--warning-text); font-weight: 700; }
+.oc-good { color: var(--success-text); font-weight: 700; }
+.oc-warn { color: var(--danger); font-weight: 700; }
+.oc-game :is(.oc-card, .oc-stack) :is(h2,h3), .oc-game .oc-stack > h2 {
+  font: 750 var(--type-h3)/var(--lh-heading) var(--font-heading);
+}
+
+.oc-game :is(.oc-card, .oc-btn, .sys-lab, .base-flight-plan) {
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  --oc-stroke: 2px;
+  --oc-base: var(--game-ink);
+  --oc-edge: linear-gradient(var(--idle-accent), var(--border-soft) 85%);
+  --oc-paint: linear-gradient(140deg, color-mix(in srgb, var(--idle-accent) 10%, var(--surface)), var(--surface) 62%);
+}
+.oc-game .oc-card { border-radius: 0; padding: var(--oc-pad) var(--oc-pad) calc(var(--oc-pad) + 4px); }
+.oc-game :is(.oc-card, .oc-btn, .sys-lab, .base-flight-plan)::before,
+.oc-game :is(.oc-card, .oc-btn, .sys-lab, .base-flight-plan)::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--oc-edge) 0 0 / 100% calc(100% - 4px) no-repeat, var(--oc-base);
+  clip-path: var(--idle-cut);
+  pointer-events: none;
+}
+.oc-game :is(.oc-card, .oc-btn, .sys-lab, .base-flight-plan)::after {
+  inset: var(--oc-stroke) var(--oc-stroke) calc(var(--oc-stroke) + 4px);
+  z-index: -1;
+  background: var(--oc-paint);
+  box-shadow: inset 0 2px #ffffff25, inset 0 -3px #00000020;
+}
+.oc-game .oc-btn {
+  --oc-rim: var(--edge);
+  --oc-edge: linear-gradient(var(--oc-rim), var(--oc-rim));
+  --oc-paint: var(--surface-muted);
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: .5rem .65rem calc(.5rem + 4px);
+  gap: .2rem .4rem;
+  color: var(--foreground);
+  font: 750 var(--type-ui)/var(--lh-snug) var(--font-sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.oc-game .oc-btn > * { min-inline-size: 0; }
+:root:not([data-links="underline"]) .oc-game a.oc-btn:is(:hover, :focus) { text-decoration: none; }
+.oc-game .oc-btn:is([aria-selected="true"], [aria-pressed="true"]) {
+  --oc-rim: var(--idle-accent);
+  --oc-paint: color-mix(in srgb, var(--idle-accent) 17%, var(--surface));
+}
+.oc-game .oc-btn[aria-selected="true"]::after { box-shadow: inset 0 -3px var(--oc-rim); }
+.oc-game .oc-main:not(:disabled) {
+  --oc-paint: linear-gradient(#ffe69d, var(--game-gold) 58%, #ffbd32);
+  --oc-rim: #ffe198;
+  --oc-base: #995414;
+  color: #28182d;
+  font-weight: 800;
+}
+.oc-game .oc-btn:disabled {
+  --oc-paint: var(--idle-frame);
+  --oc-rim: var(--border-soft);
+  cursor: not-allowed;
+  color: var(--muted);
+  opacity: 1;
+}
+.oc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.oc-game .oc-tabs > .oc-btn {
+  flex: 1 1 auto;
+  min-inline-size: min(100%, 5rem);
+  font-family: var(--font-heading);
+  font-size: var(--type-h5);
+  padding-inline: .5rem;
+}
+.oc-ready {
+  inline-size: .55rem;
+  block-size: .55rem;
+  background: var(--idle-accent);
+  box-shadow: 0 2px var(--game-ink);
+}
+.oc-game .oc-gate {
+  display: grid;
+  gap: var(--oc-pad);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(.8rem, 3vw, 2rem);
+}
+.oc-gate .oc-stack { justify-items: start; max-inline-size: 39rem; }
+.oc-gate .oc-btn { min-inline-size: min(12rem, 100%); }
+.oc-gate > [aria-hidden] {
+  align-self: stretch;
+  min-block-size: clamp(9rem, 17vw, 15rem);
+  clip-path: var(--idle-cut);
+}
+.oc-orbit {
+  background:
+    url("/base/ships/explorer.webp") 70% 40% / 44% auto no-repeat,
+    url("/base/planets/earth.webp") -5% 75% / 47% auto no-repeat,
+    radial-gradient(#8fd0ff 1px, transparent 1.5px) 0 0 / 51px 43px,
+    radial-gradient(#e9f4ff 1px, transparent 1.5px) 8px 8px / 89px 81px,
+    linear-gradient(125deg, #123667, #26235c 60%, #090820);
+}
+.oc-habitat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  clip-path: var(--idle-cut);
+  background:
+    radial-gradient(ellipse at 50% 85%, #1c1e49a1 0 17%, transparent 18%),
+    linear-gradient(to top, #214552 0 15%, #427269 15% 23%, #70ae86 23% 26%, transparent 26%),
+    radial-gradient(ellipse at 50% 78%, #ffc48f 0, #9f6176 45%, #503565 84%);
+}
+.oc-gate .oc-habitat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    url("/pets/cat-happy.webp") center / auto 98% no-repeat,
+    url("/pets/bunny-happy.webp") 8% 60% / auto 73% no-repeat,
+    url("/pets/dog-happy.webp") 92% 60% / auto 73% no-repeat;
+}
+@media (width < 44rem) {
+  .oc-game .oc-gate { grid-template-columns: minmax(0, 1fr); }
+  .oc-gate > [aria-hidden] { grid-row: 1; min-block-size: clamp(5rem, 27vw, 8rem); }
+  .oc-gate .oc-btn { inline-size: 100%; }
+}
+
+.oc-head, .oc-balances, .oc-balances > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem var(--oc-pad);
+  justify-content: space-between;
+}
+.oc-balances {
+  flex: 1 1 21rem;
+  max-inline-size: 45rem;
+  min-inline-size: 0;
+  gap: .35rem;
+}
+.oc-balances > div {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  border-radius: 6px;
+  background: var(--idle-frame);
+  box-shadow: inset 0 2px var(--game-ink);
+  padding: .3rem .6rem;
+  gap: .1rem .5rem;
+}
+.oc-balances dt { color: var(--muted); }
+.oc-balances dd { font-weight: 800; font-size: var(--type-h5); color: var(--info-text); }
+.oc-balances > div:first-child dd { color: var(--warning-text); }
+.oc-game .oc-details {
+  border-radius: .35rem;
+  background: var(--idle-frame);
+  box-shadow: inset 0 2px var(--game-ink);
+  padding-inline: .65rem;
+}
+.oc-details > summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  align-content: center;
+  color: var(--idle-accent);
+  font-weight: 750;
+  padding-block: .4rem;
+}
+.oc-details > :not(summary) { padding-block-end: .65rem; }
+.oc-game :is(.oc-card, .oc-stack) :is(input, select) {
+  flex: 1 1 9rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  border: 2px solid var(--edge);
+  border-radius: .4rem;
+  background: var(--idle-frame);
+  color: var(--foreground);
+  padding: .3rem .45rem;
+  font-size: var(--type-ui);
+}
+.oc-toast {
+  position: fixed;
+  inset: auto 0 max(1.25rem, env(safe-area-inset-bottom)) 0;
+  z-index: 20;
+  pointer-events: none;
+  inline-size: fit-content;
+  max-inline-size: min(36rem, calc(100% - 1rem));
+  margin-inline: auto;
+  padding: .65rem 1rem;
+  color: var(--notice-text);
+  background: var(--surface);
+  border: 2px solid currentColor;
+  box-shadow: 0 4px var(--game-ink);
+  text-align: center;
+}
+.oc-toast[data-ok="true"] { color: var(--success-text); }
+.oc-meter {
+  block-size: .8rem;
+  margin-block-start: .25rem;
+  border: 1px solid var(--edge);
+  background: #0c2036;
+  overflow: clip;
+  border-radius: .25rem;
+}
+.oc-meter > div { block-size: 100%; box-shadow: inset 0 2px #ffffff40, inset 0 -2px #09152833; }
+.oc-level > div { background: var(--game-gold); }
+.oc-tiles, .oc-care, .oc-split, .oc-instruments, .oc-species, .oc-modules {
+  display: grid;
+  gap: var(--oc-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.oc-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+
+/* The station grid uses its actual content width for rendering and hit tests. */
+.oc-split { align-items: start; }
+.oc-telemetry { border: 1px solid var(--border-soft); }
+.oc-instruments { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.oc-game .oc-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+  max-inline-size: 640px;
+  justify-self: center;
+}
+.oc-board canvas {
+  display: block;
+  max-inline-size: 100%;
+  box-shadow: 0 0 0 2px var(--edge), 0 4px var(--game-ink);
+  border-radius: 4px;
+}
+.oc-board p { display: none; }
+.oc-board canvas:focus-visible + p { display: block; color: var(--muted); margin-block-start: .5rem; }
+.oc-tool-picker { scroll-margin-block-start: 5rem; }
+.oc-modules { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.oc-game .oc-module {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .35rem;
+}
+.oc-game .oc-module.oc-main:enabled .oc-price { color: inherit; }
+.oc-game .oc-module[aria-pressed="true"] { --oc-rim: var(--game-gold); }
+.oc-game .oc-module:disabled img { filter: grayscale(.85); opacity: .7; }
+.oc-game .oc-module:disabled .oc-price { color: var(--muted); }
+.oc-game .oc-demolish { color: var(--notice-text); }
+.oc-game .oc-demolish[aria-pressed="true"] {
+  --oc-rim: var(--game-coral);
+  --oc-paint: color-mix(in srgb, var(--game-coral) 18%, var(--surface));
+}
+.oc-art-title {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 750;
+}
+.oc-mystery {
+  padding: .7rem;
+  border: 1px dashed var(--border-soft);
+  color: var(--faint);
+  align-self: start;
+}
+.oc-base .flight-chart { clip-path: var(--idle-cut); }
+.oc-base .flight-chart .flight-caption { max-inline-size: 100%; }
+.oc-base .flight-footer { padding: .55rem 0 0; }
+.oc-base .flight-deck .flight-picker { display: block; margin-block-end: .45rem; }
+.oc-base .flight-action.oc-btn:not(:disabled):hover { background: transparent; }
+.oc-base .base-flight-plan { margin-block-end: .7rem; }
+.oc-game.oc-base :is(.sys-lab, .base-flight-plan) {
+  --oc-paint: linear-gradient(110deg, #10243d, #112d47);
+  border-radius: 0;
+}
+.oc-base .sys-lab { padding-block-end: 4px; }
+.oc-base .sys-lab .sys-lab__readout { margin: 3px; border-radius: 0; clip-path: var(--idle-cut); }
+.oc-base .flight-log { min-inline-size: 0; }
+.oc-base .flight-log :is(button, li), .oc-base .flight-deck > * { min-inline-size: 0; }
+.oc-base :is(.flight-deck p, .flight-fact, .flight-log button, .flight-log strong, .flight-open, .flight-detail, .base-flight-plan li, .base-flight-plan p, .sys-lab, .sys-lab p) {
+  font-size: var(--type-ui);
+}
+.oc-game .oc-debrief {
+  width: min(32rem, calc(100% - 1rem));
+  max-block-size: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  color: var(--foreground);
+  background: transparent;
+}
+.oc-debrief::backdrop { background: #060c22bd; }
+.oc-game .oc-correct:disabled {
+  --oc-rim: #7ee0b0;
+  --oc-paint: #7ee0b0;
+  color: #12363a;
+}
+@media (width >= 58rem) {
+  .oc-split { grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 1fr); }
+  .oc-game .oc-show-modules { display: none; }
+  .oc-split:has(.oc-board) { grid-template-columns: minmax(0, min(58%, clamp(23rem, 55svh, 680px))) minmax(0, 1fr); }
+}
+@media (width < 42rem) {
+  .oc-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oc-modules > .oc-btn { padding-inline: .3rem; }
+  .oc-modules > .oc-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Pet care stays first. The familiar companion remains visible next to the
+   care controls, instead of being buried below wallet and explanatory copy. */
+.oc-species { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.oc-game .oc-choice, .oc-upgrade, .oc-pet-stage {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+.oc-choice { align-items: center; text-align: center; }
+.oc-choice[data-active="true"] { --oc-edge: linear-gradient(var(--game-gold), var(--game-gold)); }
+.oc-choice .oc-btn, .oc-upgrade .oc-btn { margin-block-start: auto; inline-size: 100%; }
+.oc-choice .oc-portrait {
+  inline-size: 100%;
+  display: grid;
+  justify-items: center;
+  clip-path: var(--idle-cut);
+  background: radial-gradient(ellipse at center bottom, color-mix(in srgb, var(--idle-accent) 36%, var(--idle-frame)), var(--idle-frame) 85%);
+}
+.oc-portrait :is(img, svg) {
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
+}
+.oc-rank { display: flex; gap: .25rem; }
+.oc-rank span { flex: 1; block-size: .6rem; border-radius: 2px; background: var(--border-soft); }
+.oc-rank span[data-on="true"] { background: var(--success-text); }
+.oc-game .oc-pet-stage {
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+.oc-pet-stage .pet-habitat__scene { border-radius: 0; border: 0; clip-path: var(--idle-cut); }
+.oc-pet-stage .pet-habitat__scene > div { max-inline-size: clamp(8rem, 20vh, 12rem); }
+.oc-pet-stage :is(.pet-habitat__status, .pet-habitat__title, .pet-habitat__lesson, .pet-habitat__times button) { font-size: var(--type-ui); }
+.oc-pet-stage .pet-habitat__times button:not([aria-pressed="true"]):hover {
+  border-color: var(--border-soft);
+  box-shadow: inset 0 0 0 2px var(--border-soft);
+}
+.oc-pet-stage .pet-habitat__times button[aria-pressed="true"] {
+  border-color: var(--idle-accent);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--idle-accent) 17%, var(--surface));
+  box-shadow: inset 0 -3px var(--idle-accent);
+}
+.oc-needs, .oc-actions, .oc-custom { display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.oc-actions > .oc-btn { padding-inline: .4rem; }
+.oc-actions > :last-child { grid-column: 1 / -1; }
+.oc-custom { align-content: start; }
+.oc-stock { inline-size: 100%; }
+.oc-gain { display: none; }
+@media (width >= 48rem) {
+  .oc-care { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; }
+  .oc-pet-stage .pet-habitat__scene > div { max-inline-size: 250px; }
+  .oc-care > :nth-child(2) { grid-row: span 2; }
+  .oc-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oc-actions > :last-child { grid-column: auto; }
+}
+@media (width < 64rem) {
+  .oc-custom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (width < 31rem) {
+  .oc-species { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .oc-game .oc-choice { padding-inline: .45rem; }
+  .oc-game .oc-choice .oc-btn { padding-inline: .25rem; }
+  .oc-game .oc-tabs > .oc-btn { font-size: var(--type-ui); }
+  :is(.oc-base, .oc-pets) .oc-balances {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  :is(.oc-base, .oc-pets) .oc-balances > div:not(:only-child) { align-content: space-between; }
+  .oc-pets .oc-balances > div, .oc-base .oc-balances > div:not(:last-child) {
+    display: grid;
+    justify-content: start;
+    line-height: var(--lh-snug);
+  }
+  .oc-pets .oc-tabs { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .oc-pets .oc-tabs > .oc-btn { padding-inline: .35rem; hyphens: auto; }
+  .oc-pets .oc-balances { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .oc-pets .oc-balances > div { padding-inline: .4rem; hyphens: auto; }
+  .oc-pets .oc-balances > div:only-child { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+  .oc-pet-stage .pet-habitat:has(button:first-child[aria-pressed="true"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    align-items: center;
+    column-gap: .4rem;
+  }
+  .oc-pet-stage .pet-habitat__scene { grid-area: 1 / 1 / 3 / 2; }
+  .oc-pet-stage .pet-habitat__name { margin: 0; grid-area: 1 / 2; }
+  .oc-pet-stage .pet-habitat [aria-live] { grid-area: 2 / 2; }
+  .oc-pet-stage :is(.pet-habitat__title, .pet-habitat__times) { grid-column: 1 / -1; }
+  .oc-pet-stage .pet-habitat__title { margin-block-start: .25rem; }
+  .oc-pet-stage .pet-habitat__times { margin: .25rem 0 0; }
+  .oc-pet-stage .pet-habitat:has(button:first-child[aria-pressed="true"]) .pet-habitat__badge { display: none; }
+  .oc-base .oc-balances > div:last-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .oc-game .oc-btn { transition: translate var(--dur-fast) var(--ease-spring); }
+  :root:not([data-motion="off"]) .oc-game .oc-btn:enabled:active { translate: 0 2px; }
+  :root:not([data-motion="off"]) .oc-gain {
+    display: block;
+    position: absolute;
+    inset-block-start: 35%;
+    pointer-events: none;
+    opacity: 0;
+    color: #132339;
+    font-weight: 800;
+    padding: .35rem .7rem;
+    background: var(--game-mint);
+    clip-path: var(--idle-cut);
+    animation: oc-gain-rise 1.4s var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .oc-game > [role="tabpanel"]:not([hidden]) { animation: oc-open var(--dur-base) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .oc-game .oc-btn:not(:disabled):hover:not(:active) { translate: 0 -2px; }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .oc-game .oc-btn:not(:disabled):hover { --oc-stroke: 3px; }
+}
+@keyframes oc-open { from { opacity: .55; transform: translateY(3px); } }
+@keyframes oc-gain-rise {
+  0% { opacity: 0; transform: translateY(20px) scale(.8); }
+  20%, 72% { opacity: 1; transform: translateY(-12px); }
+  100% { opacity: 0; transform: translateY(-45px); }
+}
+@media (forced-colors: active) {
+  .oc-game :is(.oc-card,.oc-btn) { border: 1px solid CanvasText; }
+  .oc-game .oc-btn:is([aria-selected="true"],[aria-pressed="true"]) { border: 3px solid Highlight; }
+  .oc-game :is(.oc-card,.oc-btn)::before, .oc-game :is(.oc-card,.oc-btn)::after { display: none; }
+}

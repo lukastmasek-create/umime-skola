@@ -1,20 +1,16 @@
-import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import { notFound } from "next/navigation";
+import { PersistentGameShell } from "@/components/idle/PersistentGameShell";
 import { BaseGame } from "@/components/idle/BaseGame";
-import { FullscreenFrame } from "@/components/FullscreenFrame";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
+import "@/components/idle/orbit-companions.css";
 
 export default async function BasePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
   return (
-    <GamePageScenery variant="orbit">
-      <div className="game-shell">
-        <FullscreenFrame locale={locale as Locale}>
-          <BaseGame locale={locale as Locale} />
-        </FullscreenFrame>
-      </div>
-    </GamePageScenery>
+    <PersistentGameShell locale={locale} world="base">
+      <BaseGame locale={locale} />
+    </PersistentGameShell>
   );
 }

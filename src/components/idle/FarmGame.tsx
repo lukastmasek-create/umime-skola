@@ -51,7 +51,7 @@ import {
 } from "@/lib/idle/farm";
 import type { EventInfo } from "@/components/idle/EventPill";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import { Ico } from "./eco-icons";
 import { FarmCropArt, type CropStage } from "./FarmCropArt";
 import { FarmCropPlanner } from "./FarmCropPlanner";
@@ -70,6 +70,8 @@ type View = { data: Payload; receivedAt: number };
 type Load = "loading" | "login" | "unavailable" | "ready";
 type Tab = "field" | "animals" | "silo" | "orders" | "challenges";
 type Local = (state: FarmState, now: number, bonus: number) => ActionResult;
+
+const REGISTER = tr8("Vytvořit účet", "Create an account", "Konto erstellen", "Создать аккаунт", "Створити обліковий запис", "アカウントを作成", "Crear una cuenta", "Créer un compte");
 
 type Mutation = {
   body: Record<string, unknown>;
@@ -309,9 +311,14 @@ export function FarmGame({ locale }: { locale: Locale }) {
         {header}
         <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
           <p className="login-prompt-text">{t.loginRequired}</p>
-          <Link href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/stale-hry/farma` })} className="login-prompt-action">
-            {t.login}
-          </Link>
+          <div className="farm-entry-actions">
+            <Link href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/stale-hry/farma` })} className="login-prompt-action">
+              {t.login}
+            </Link>
+            <Link href={authEntryHref(locale, "registrace", { next: `/${locale}/stale-hry/farma` })} className="farm-entry-secondary">
+              {REGISTER[locale]}
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -656,8 +663,8 @@ export function FarmGame({ locale }: { locale: Locale }) {
       </div>
 
       <div {...panelProps("animals")}>
-        {tab === "animals" && <section>
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+        {tab === "animals" && <section className="farm-stage">
+          <div className="card farm-stage-head">
             <div>
               <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                 {t.animalsTitle}
@@ -731,13 +738,16 @@ export function FarmGame({ locale }: { locale: Locale }) {
       </div>
 
       <div {...panelProps("silo")}>
-        {tab === "silo" && <section>
-          <div className="card mb-4 p-4">
+        {tab === "silo" && <section className="farm-stage">
+          <div className="card farm-stage-silo">
+            <h2 className="type-h3">{t.siloTitle}</h2>
             <div className="mb-1 flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm font-semibold tabular-nums">
               <span>{fill(t.siloUsed, { a: used, b: capacity })}</span>
               <span className="text-[var(--muted)]">{state.siloUpgrades} / {MAX_SILO_UPGRADES}</span>
             </div>
-            <div className="h-3.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
+            <div className="h-3.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]"
+              role="progressbar" aria-label={t.siloTitle} aria-valuenow={Math.min(used, capacity)} aria-valuemax={capacity}
+              aria-valuetext={fill(t.siloUsed, { a: used, b: capacity })}>
               <div className={`idle-game-meter h-full ${used >= capacity ? "bg-[var(--danger-fill)]" : "bg-[var(--accent-green)]"}`} style={{ width: `${Math.min(100, (used / capacity) * 100)}%` }} />
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -760,7 +770,10 @@ export function FarmGame({ locale }: { locale: Locale }) {
             </div>
           </div>
           {stockEntries.length === 0 ? (
-            <p className="card p-6 text-center text-[var(--muted)]">{t.siloEmpty}</p>
+            <div className="card farm-stage-empty">
+              <p>{t.siloEmpty}</p>
+              <button type="button" className="btn-bouncy farm-secondary" onClick={() => focusTab("field")}>{t.tabs.field}</button>
+            </div>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {stockEntries.map(([id, qty]) => (
@@ -788,17 +801,19 @@ export function FarmGame({ locale }: { locale: Locale }) {
       </div>
 
       <div {...panelProps("orders")}>
-        {tab === "orders" && <section>
-          <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-            {t.ordersTitle}
-          </h2>
-          <p className="mb-1 text-sm text-[var(--muted)]">{t.ordersHint}</p>
-          <p className="mb-4 text-xs font-semibold text-[var(--muted)]">{fill(t.ordersDone, { n: state.ordersDone })}</p>
-          <div className="grid gap-4 md:grid-cols-3">
+        {tab === "orders" && <section className="farm-stage">
+          <div className="card farm-stage-head">
+            <div>
+              <h2 className="type-h3">{t.ordersTitle}</h2>
+              <p>{t.ordersHint}</p>
+            </div>
+            <span className="farm-orders-done">{fill(t.ordersDone, { n: state.ordersDone })}</span>
+          </div>
+          <div className="farm-order-grid">
             {state.orders.map((o) => {
               const ok = canDeliver(o);
               return (
-                <article key={o.id} className={`card flex flex-col gap-3 p-4 ${ok ? "border-[var(--accent-green)]" : ""}`}>
+                <article key={o.id} className="card farm-order-card flex flex-col gap-3" data-ready={ok || undefined}>
                   <ul className="flex flex-col gap-2">
                     {o.items.map((i) => {
                       const have = state.stock[i.item] ?? 0;

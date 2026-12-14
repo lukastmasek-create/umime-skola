@@ -41,7 +41,8 @@ export function FullscreenFrame({ locale, children, backHref, backLabel, toolbar
   useEffect(() => {
     if (!fallback) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setFallback(false);
+      // The game may consume Escape first, e.g. to cancel a building placement.
+      if (e.key === "Escape" && !e.defaultPrevented) setFallback(false);
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";

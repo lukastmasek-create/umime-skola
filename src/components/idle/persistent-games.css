@@ -1,22 +1,31 @@
 .persistent-game {
-  --idle-ticker-ink: var(--foreground);
+  --idle-cut: polygon(
+    8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px),
+    0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px
+  );
+  --idle-color: #8fd0ff;
+  --idle-color-light: #2265a0;
 }
+
+.persistent-game.pet-page { --idle-color: #ff9a83; --idle-color-light: #a63c2b; }
+.persistent-game.farm-page { --idle-color: #7ee0b0; --idle-color-light: #307554; }
+.persistent-game.city-page { --idle-color: #ffd36a; --idle-color-light: #865406; }
+.persistent-game.economy-page { --idle-color: #c9a7ff; --idle-color-light: #6241a4; }
 
 .persistent-game .game-page {
   --idle-frame: #0c2036;
-  --idle-accent: var(--game-sky);
+  --idle-accent: var(--idle-color);
   --radius-btn: 8px;
   overflow-wrap: anywhere;
-}
-
-.persistent-game[data-game-scenery="grove"] .game-page {
-  --idle-accent: var(--game-mint);
 }
 
 :root[data-theme="light"] .persistent-game .game-page {
   color-scheme: light;
   --idle-frame: #f3f6ff;
-  --idle-accent: #3279b6;
+  --idle-accent: var(--idle-color-light);
   --background: #eaf0fb;
   --foreground: #172541;
   --muted: #334769;
@@ -37,16 +46,6 @@
   --display-outline: 0 transparent;
 }
 
-:root[data-theme="light"] .persistent-game[data-game-scenery="grove"] .game-page {
-  --idle-accent: #3a8064;
-}
-
-.persistent-game .game-page.fs-frame:not(.is-fs) > .fs-inner {
-  padding: clamp(.625rem, 1.55vw, 1.25rem);
-  border-block-start-color: var(--idle-accent);
-  background: var(--idle-frame);
-}
-
 .persistent-game .game-page .card {
   min-inline-size: 0;
   border-width: 1px;
@@ -54,35 +53,11 @@
   box-shadow: inset 0 1px #ffffff18, 0 3px var(--game-ink);
 }
 
-.persistent-game .game-page .idle-game-heading {
-  display: grid;
-  justify-items: start;
-  gap: .3rem;
-  margin-block-end: 1rem;
-  padding: .65rem .85rem;
-  border-inline-start: 3px solid var(--idle-accent);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--idle-accent) 9%, var(--surface));
-}
-
-.idle-game-heading p {
-  max-inline-size: var(--measure);
-  color: var(--muted);
-}
-
-.idle-game-back {
-  color: var(--muted);
-  font-size: var(--type-ui);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
 .idle-game-status {
   padding: clamp(.75rem, 2vw, 1.25rem);
 }
 
-.persistent-game .game-page :is([role="tab"], .idle-game-control) {
+.persistent-game .game-page [role="tab"] {
   min-block-size: 44px;
   max-inline-size: 100%;
   white-space: normal;
@@ -98,8 +73,38 @@
   max-inline-size: min(36rem, calc(100% - 1.5rem));
 }
 
-.persistent-game .game-page .btn-bouncy:focus-visible {
-  outline-color: var(--focus-ring);
+.persistent-game .game-page :where(button, a, input, select, summary, [role="tab"], [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.persistent-game .game-page :is(button, summary, [role="tab"]):hover,
+:root:not([data-links="underline"]) .persistent-game a:is(.btn-bouncy, .login-prompt-action):hover {
+  text-decoration: none;
+}
+
+/* Retain each local action's own fill, text contrast and edge color. */
+.persistent-game .economy-game .btn-bouncy {
+  min-block-size: 44px;
+  min-inline-size: 0;
+  white-space: normal;
+  border-width: 2px;
+  box-shadow: inset 0 2px #ffffff26, inset 0 -2px #0002, 0 3px var(--game-ink);
+}
+
+.persistent-game .btn-bouncy:hover:not(:focus-visible) {
+  outline: none;
+  filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .persistent-game .economy-game .btn-bouncy:not(:disabled):hover {
+    box-shadow: inset 0 2px #ffffff40, inset 0 -2px #0002, 0 4px var(--game-ink);
+  }
+}
+
+.persistent-game .economy-game .btn-bouncy:not(:disabled):active {
+  box-shadow: inset 0 2px #0003, 0 1px var(--game-ink);
 }
 
 .idle-game-art {
@@ -119,11 +124,13 @@
   border: 1px solid var(--border-soft);
   border-radius: 10px;
   background: var(--surface);
-  color: var(--idle-ticker-ink);
+  color: var(--foreground);
   box-shadow: 0 3px var(--shadow-ink);
 }
 
 .persistent-game .econ-ticker-label {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   border: 0;
   background: var(--accent-yellow);
   color: #28182d;
@@ -133,16 +140,16 @@
 .persistent-game .econ-ticker:focus-visible .econ-ticker-track { animation: none; }
 .persistent-game .econ-ticker:focus-visible .econ-ticker-group[aria-hidden] { display: none; }
 
-@media (max-width: 639px) {
-  .persistent-game .econ-ticker-wrap > div { flex-wrap: wrap; gap: .15rem .5rem; }
+.persistent-game .econ-ticker-wrap > div { flex-wrap: wrap; }
+.persistent-game .econ-ticker-wrap button { margin-block: 0; }
+
+@media (width < 40rem) {
+  .persistent-game .econ-ticker-wrap > div { padding: .2rem .4rem; gap: .15rem .5rem; }
   .persistent-game .econ-ticker { order: 1; flex-basis: 100%; }
   .persistent-game .econ-ticker-wrap button { margin-inline-start: auto; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .persistent-game .idle-game-heading {
-    animation: refresh-rise var(--dur-base) var(--ease-out) both;
-  }
   :root:not([data-motion="off"]) .persistent-game .idle-game-meter {
     transition: width var(--dur-base) var(--ease-out);
   }

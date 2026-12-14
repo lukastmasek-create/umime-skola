@@ -157,7 +157,7 @@ export function HustleTab({ state, clock, liveCash, busy, t, m, fill, left, x, a
               <Trajectory log={slot.log} />
 
               {/* Časová osa fází */}
-              <ol className="grid grid-cols-3 gap-2">
+              <ol className="eco-step grid grid-cols-3 gap-2">
                 {t.phases.map((name, i) => {
                   const done = i < slot.round;
                   const current = i === slot.round;

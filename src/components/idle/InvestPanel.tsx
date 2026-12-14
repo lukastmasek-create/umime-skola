@@ -36,10 +36,6 @@ type Props = {
   act: Act;
 };
 
-const CAT_EMOJI: Record<AssetCategoryId, string> = {
-  crypto: "🪙", realestate: "🏠", stocks: "📈", metals: "🥇", bonds: "📜", funds: "🧺", startups: "🚀",
-};
-
 // Štítek rizika podle výkyvu ceny (ASSETS.vol): nízké do 5 %, střední do 20 %, jinak vysoké.
 const riskKey = (vol: number): "riskLow" | "riskMid" | "riskHigh" => (vol <= 0.05 ? "riskLow" : vol <= 0.2 ? "riskMid" : "riskHigh");
 
@@ -125,7 +121,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
 
       {assetEvent && (
         <p className="card flex flex-wrap items-center justify-between gap-2 p-3 text-sm font-semibold">
-          <span><Ico e="📰" /> {fill(ti.eventNow, { name: ti.events[assetEvent.id] ?? assetEvent.id })}</span>
+          <span>{fill(ti.eventNow, { name: ti.events[assetEvent.id] ?? assetEvent.id })}</span>
           <span className="text-[var(--muted)]">{fill(ti.eventEnds, { t: formatLeft(Math.max(0, assetEvent.endsAt - clock), t) })}</span>
         </p>
       )}
@@ -152,7 +148,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
       </div>
 
       <article className="card p-4">
-        <h3 className="mb-2 font-bold"><Ico e="📈" /> {ti.chart}</h3>
+        <h3 className="mb-2 font-bold">{ti.chart}</h3>
         {chart.length < 2 ? (
           <p className="text-sm text-[var(--muted)]">{ti.chartEmpty}</p>
         ) : (
@@ -170,7 +166,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
         )}
       </article>
 
-      <div role="group" aria-label={ti.all} className="flex flex-wrap gap-2">
+      <div role="group" aria-label={ti.all} className="eco-filters flex flex-wrap gap-2">
         {(["all", ...ASSET_CATEGORIES] as const).map((id) => (
           <button
             key={id}
@@ -179,7 +175,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
             onClick={() => setCat(id)}
             className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${cat === id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
           >
-            {id === "all" ? ti.all : <><Ico e={CAT_EMOJI[id]} /> {t.assetCategories[id]}</>}
+            {id === "all" ? ti.all : t.assetCategories[id]}
           </button>
         ))}
       </div>
@@ -314,7 +310,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
                       ) : (
                         <div className="flex flex-col gap-1">
                           <span className="font-bold">{ti.orderShare}</span>
-                          <div className="flex gap-1.5">
+                          <div className="flex flex-wrap gap-1.5">
                             {[
                               [1, ti.orderShareAll],
                               [0.5, ti.orderShareHalf],
@@ -351,7 +347,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
 
       <div className="grid gap-4 lg:grid-cols-2">
         <article className="card flex flex-col gap-3 p-4">
-          <h3 className="font-bold"><Ico e="🎯" /> {ti.orders}</h3>
+          <h3 className="font-bold">{ti.orders}</h3>
           <p className="text-xs text-[var(--muted)]">{ti.ordersHint}</p>
           {state.orders.length === 0 ? (
             <p className="text-sm text-[var(--muted)]">{ti.ordersEmpty}</p>
@@ -382,7 +378,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
         </article>
 
         <article className="card flex flex-col gap-3 p-4">
-          <h3 className="font-bold"><Ico e="🗞" /> {ti.news}</h3>
+          <h3 className="font-bold">{ti.news}</h3>
           {state.news.length === 0 ? (
             <p className="text-sm text-[var(--muted)]">{ti.newsEmpty}</p>
           ) : (
@@ -400,7 +396,7 @@ export function InvestPanel({ state, clock, liveCash, netWorth, rates, arbitrage
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <article className="card flex flex-col gap-2 p-4">
-          <h3 className="font-bold"><Ico e="⚖" /> {t.arbitrage}</h3>
+          <h3 className="font-bold">{t.arbitrage}</h3>
           <p className="text-xs text-[var(--muted)]">{t.arbitrageHint}</p>
           <p className="text-sm font-semibold">
             {fill(t.spread, { n: (arbitrage.spread * 100).toFixed(2) })} <span className="text-[var(--muted)]">(−{(ARB_FEE * 100).toFixed(1)} %)</span>

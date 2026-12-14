@@ -1,0 +1,165 @@
+/* One frame for the permanent games. Paint it behind the controls instead of
+   clipping the container: a clipped ancestor would also clip menus and focus. */
+.persistent-game .game-shell {
+  max-inline-size: 80rem;
+  padding-inline: clamp(.4rem, 1.5vw, 1.25rem);
+}
+
+.persistent-game .game-page.fs-frame:not(.is-fs) > .fs-inner {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(.625rem, 1.5vw, 1.25rem);
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.persistent-game .game-page:not(.is-fs) > .fs-inner::before,
+.persistent-game .game-page:not(.is-fs) > .fs-inner::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 -5px;
+  pointer-events: none;
+  clip-path: var(--idle-cut);
+  background: linear-gradient(var(--idle-accent), var(--border-soft) 7rem, var(--border-soft) calc(100% - 5px), var(--game-ink) 0);
+}
+
+.persistent-game .game-page:not(.is-fs) > .fs-inner::after {
+  z-index: -1;
+  inset: 2px;
+  background: var(--idle-frame);
+  box-shadow: inset 0 2px #ffffff1a;
+}
+
+.persistent-game .game-page :is(.game-page-toolbar, .fs-bar) {
+  align-items: stretch;
+  justify-content: space-between;
+  gap: .45rem;
+  margin-block-end: clamp(.55rem, 1vw, .8rem);
+}
+
+/* Keep both controls in place and thicken their own stepped rim on hover. */
+.persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
+  --toolbar-rim: var(--edge);
+  --toolbar-line: 1px;
+  position: relative;
+  isolation: isolate;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: .35rem .7rem .5rem;
+  border: 0;
+  color: var(--foreground);
+  background: transparent;
+  box-shadow: none;
+  font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button)::before,
+.persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button)::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  clip-path: var(--idle-cut);
+  background: linear-gradient(var(--toolbar-rim) calc(100% - 3px), var(--game-ink) 0);
+}
+
+.persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button)::after {
+  z-index: -1;
+  inset: var(--toolbar-line) var(--toolbar-line) calc(3px + var(--toolbar-line));
+  background: color-mix(in srgb, var(--toolbar-rim) 9%, var(--surface));
+  box-shadow: inset 0 2px #ffffff25, inset 0 -2px #00000020;
+}
+
+.persistent-game .game-page.fs-frame .fs-bar > button {
+  --toolbar-rim: var(--idle-accent);
+}
+
+.persistent-game :is(.game-page-toolbar, .fs-bar) > button > span[aria-hidden] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button):hover {
+    --toolbar-line: 2px;
+  }
+}
+
+/* Keep tab navigation out of the page chrome obscured by the game. Do not
+   remove it from layout: exiting fallback mode must preserve scroll position. */
+body:has(.persistent-game .fs-frame.is-fs) > :is(.skip-link, .site-header, .site-footer),
+.persistent-game:has(.fs-frame.is-fs) .streak-nudge-slot {
+  visibility: hidden;
+}
+
+/* Native and fallback fullscreen share a fixed toolbar row. Only the game
+   scrolls, so both controls stay reachable even with large translated labels. */
+.persistent-game .fs-frame.is-fs {
+  --idle-screen-gutter: clamp(.55rem, 1.3vw, 1.2rem);
+  --idle-screen-gap: clamp(.5rem, 1dvh, .75rem);
+  block-size: 100vh;
+  block-size: 100dvh;
+  overflow: hidden;
+  background: var(--idle-frame);
+}
+
+.persistent-game .fs-frame.is-fs > .fs-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100%;
+  max-inline-size: 90rem;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+.persistent-game .fs-frame.is-fs .fs-bar {
+  position: static;
+  z-index: auto;
+  margin: 0;
+  padding: .45rem var(--idle-screen-gutter);
+  border-block-end: 1px solid var(--border-soft);
+}
+
+@media (width < 40rem) {
+  .persistent-game .game-page :is(.game-page-toolbar, .fs-bar) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
+    padding-inline: .25rem;
+  }
+  .persistent-game .fs-frame.is-fs .fs-bar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.persistent-game .fs-frame.is-fs .idle-game-body {
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--idle-screen-gap) var(--idle-screen-gutter) max(1rem, env(safe-area-inset-bottom));
+  scroll-padding-block: var(--idle-screen-gap) max(1rem, env(safe-area-inset-bottom));
+}
+
+.persistent-game .fs-frame.is-fs :is(button, a, summary, [role="tabpanel"]) {
+  scroll-margin-block-start: 0;
+}
+
+.persistent-game .fs-frame.is-fs .pill[role="status"].fixed {
+  bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + .5rem));
+}
+
+@media (forced-colors: active) {
+  .persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
+    border: 1px solid ButtonText;
+  }
+  .persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button)::before,
+  .persistent-game .game-page.fs-frame :is(.game-page-toolbar, .fs-bar) > :is(a, button)::after {
+    display: none;
+  }
+}

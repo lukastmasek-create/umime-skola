@@ -1,10 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { tr8 } from "@/i18n/config";
 import { CHART, SUN, EARTH, WORLDS, positionInChart, orbitOf, flightPath, missionProgress, flightClock } from "./base-flight-geometry";
 import "./base-flight-map.css";
+import { BaseSystemsLab } from "./BaseSystemsLab";
+import { missionText } from "@/i18n/base-milestones";
+import { lab } from "@/i18n/base-lab";
+import { BaseMissionPlan } from "./BaseMissionPlan";
+import { planBaseBerths } from "@/lib/idle/base-berths";
+import { prefersReducedMotion } from "@/lib/motion";
+import { Ico } from "./eco-icons";
+import { getChallengeText } from "@/i18n/challenge";
+import { IdleGate, useIdleDeck } from "./IdleDeck";
 import { formatDuration, getBaseText, type BaseText } from "@/i18n/base";
 import {
   BASE_CATS,
@@ -28,17 +35,11 @@ import {
   type ModuleDef,
   type Ship,
 } from "@/lib/idle/base";
-import { BaseSystemsLab } from "./BaseSystemsLab";
-import { lab } from "@/i18n/base-lab";
-import { BaseMissionPlan } from "./BaseMissionPlan";
 import { EventPill, type EventInfo } from "@/components/idle/EventPill";
-import { cellAt, drawBase, moduleIcon, planetImage, shipIcon, CAT_COLORS } from "@/components/idle/base-render";
-import { planBaseBerths } from "@/lib/idle/base-berths";
-import { prefersReducedMotion } from "@/lib/motion";
+import { cellAt, drawBase, moduleIcon, planetImage, shipIcon } from "@/components/idle/base-render";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
-import type { Locale } from "@/i18n/config";
-import { EmojiText, Ico } from "./eco-icons";
+import { tr8, type Locale } from "@/i18n/config";
 import { createPlacementVoxels } from "./placement-voxels";
 
 type Stats = {
@@ -81,7 +82,9 @@ function validPayload(value: unknown): value is Payload {
 }
 
 type Load = "loading" | "login" | "unavailable" | "ready";
-type Tab = "build" | "fleet" | "map" | "codex" | "systems";
+type Tab = "build" | "fleet" | "map" | "codex" | "systems" | "challenges";
+
+const GRID_KEYS = tr8("Šipky: pohyb · Enter: výběr", "Arrows: move · Enter: select", "Pfeile: bewegen · Enter: wählen", "Стрелки: движение · Enter: выбор", "Стрілки: рух · Enter: вибір", "矢印キー：移動 · Enter：選択", "Flechas: mover · Enter: elegir", "Flèches : se déplacer · Entrée : choisir");
 // Přesun: from je levý horní roh modulu, který se právě přesouvá.
 type Tool = { kind: "none" } | { kind: "module"; id: string } | { kind: "demolish" } | { kind: "move"; from: { x: number; y: number } };
 
@@ -102,18 +105,17 @@ function Art({ src, size }: { src: string; size: number }) {
   return <img loading="lazy" decoding="async" src={src} alt="" width={size} height={size} className="shrink-0" style={{ width: size, height: size }} onError={() => setFailed(true)} />;
 }
 
-const fmt = (n: number) => Math.round(n).toLocaleString("cs-CZ");
 const pct = (n: number) => `${Math.round(n * 100)} %`;
 
 function Meter({ label, value, note, ok }: { label: string; value: number; note: string; ok: boolean }) {
   return (
-    <div className="min-w-[8.5rem] flex-1">
-      <div className="flex items-baseline justify-between text-xs font-bold">
-        <span><EmojiText text={label} /></span>
-        <span className="font-semibold text-[var(--muted)]">{note}</span>
+    <div>
+      <div className="oc-row">
+        <span>{label}</span>
+        <strong className={ok ? "oc-good" : "oc-warn"}>{note}</strong>
       </div>
-      <div className="mt-1 h-2.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-        <div className="h-full" style={{ width: `${Math.round(Math.min(1, value) * 100)}%`, background: ok ? "var(--accent-green, #3ddc97)" : "var(--danger)" }} />
+      <div className="oc-meter">
+        <div className="idle-game-meter" style={{ width: `${Math.round(value * 100)}%`, background: ok ? "var(--game-mint)" : "var(--game-coral)" }} />
       </div>
     </div>
   );
@@ -124,25 +126,23 @@ function LessonCard({ t, locale, id }: { t: BaseText; locale: Locale; id: string
   const def = getModule(id);
   if (!lesson || !def) return null;
   const bits: string[] = [];
-  if (def.energy) bits.push(`${def.energy > 0 ? "+" : ""}${def.energy} ⚡`);
-  if (def.housing) bits.push(`+${def.housing} 🛏️`);
-  if (def.crew) bits.push(`${def.crew} 👩‍🚀`);
-  if (def.life) bits.push(`+${def.life} 🫁`);
-  if (def.credits) bits.push(`${def.credits} 💰/${t.units.hours}`);
-  if (def.science) bits.push(`${def.science} 🔬/${t.units.hours}`);
-  if (def.slots) bits.push(`${def.slots} 🚀`);
+  if (def.energy) bits.push(`${t.stats.energy} ${def.energy > 0 ? "+" : ""}${def.energy}`);
+  if (def.housing) bits.push(`${t.stats.crew} +${def.housing}`);
+  if (def.crew) bits.push(`${t.stats.crew} −${def.crew}`);
+  if (def.life) bits.push(`${t.stats.life} +${def.life}`);
+  if (def.credits) bits.push(`${t.stats.credits} +${def.credits}/${t.units.hours}`);
+  if (def.science) bits.push(`${t.stats.science} +${def.science}/${t.units.hours}`);
+  if (def.slots) bits.push(`${t.fleet.slots} +${def.slots}`);
   return (
-    <div className="card p-4 text-sm">
-      <p className="flex items-center gap-2 text-base font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
+    <aside className="oc-card oc-stack">
+      <h3 className="oc-art-title">
         <Art src={moduleIcon(id)} size={40} />
         {def.names[locale]}
-      </p>
-      {bits.length > 0 && <p className="mt-1 text-xs font-semibold text-[var(--muted)]"><EmojiText text={bits.join("  ·  ")} /></p>}
-      <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[var(--notice-text)]">{t.build.howTitle}</p>
-      <p className="mt-1">{lesson.how}</p>
-      <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[var(--notice-text)]">{t.build.factTitle}</p>
-      <p className="mt-1 text-[var(--muted)]">{lesson.fact}</p>
-    </div>
+      </h3>
+      {bits.length > 0 && <p className="oc-price">{bits.join(" · ")}</p>}
+      <p><strong className="oc-good">{t.build.howTitle}</strong><br />{lesson.how}</p>
+      <p className="oc-muted"><strong>{t.build.factTitle}</strong><br />{lesson.fact}</p>
+    </aside>
   );
 }
 
@@ -152,8 +152,13 @@ export function BaseGame({ locale }: { locale: Locale }) {
   const [data, setData] = useState<Payload | null>(null);
   const [offset, setOffset] = useState(0);
   const [nowMs, setNowMs] = useState(0);
-  const [tab, setTab] = useState<Tab>("build");
   const [tool, setTool] = useState<Tool>({ kind: "none" });
+  const deck = useIdleDeck<Tab>("build", (next) => {
+    if (next === "systems") setTool({ kind: "none" });
+  });
+  const tab = deck.active;
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [answering, setAnswering] = useState(false);
   const [rot, setRot] = useState<0 | 1>(0);
   const [cat, setCat] = useState<BaseCat>("energy");
   const [lessonId, setLessonId] = useState<string>("core");
@@ -165,7 +170,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const paletteRef = useRef<HTMLSelectElement>(null);
   const sizeRef = useRef({ px: 520, dpr: 1 });
   const hoverRef = useRef<{ x: number; y: number } | null>(null);
   const pendingRef = useRef(0);
@@ -246,7 +251,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
     window.setTimeout(() => setMessage((m) => (m === text ? null : m)), 4000);
   }, []);
 
-  const navigatePlan = useCallback((target: Tab, options: { moduleId?: string; destId?: string }) => {
+  function navigatePlan(target: Tab, options: { moduleId?: string; destId?: string }) {
     setTool({ kind: "none" });
     setSelected(null);
     if (options.moduleId) {
@@ -257,12 +262,14 @@ export function BaseGame({ locale }: { locale: Locale }) {
       }
     }
     if (options.destId) setDestPick(options.destId);
-    setTab(target);
+    deck.jump(target);
     requestAnimationFrame(() => {
-      panelRef.current?.focus({ preventScroll: true });
-      panelRef.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      const panel = panelRef.current?.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])');
+      const control = options.moduleId ? paletteRef.current : panel;
+      control?.focus({ preventScroll: true });
+      control?.scrollIntoView({ block: "start", behavior: "instant" });
     });
-  }, []);
+  }
 
   const errorText = useCallback((code: string | undefined) => t.errors[(code as keyof typeof t.errors) ?? "unavailable"] ?? t.errors.unavailable, [t]);
 
@@ -299,6 +306,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
           // Po výpadku není jisté, zda byl zápis potvrzen. Obnovit čtením, nikdy automaticky neopakovat.
           refreshAfterWrites.current = true;
         } finally {
+          if (body.action === "answer") setAnswering(false);
           pendingRef.current--;
           if (pendingRef.current === 0 && refreshAfterWrites.current) {
             refreshAfterWrites.current = false;
@@ -388,7 +396,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
     };
   }, [load, tab]);
 
-  const pointerCell = (e: React.PointerEvent<HTMLCanvasElement>) => {
+  const pointerCell = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     return cellAt(rect.width, e.clientX - rect.left, e.clientY - rect.top);
   };
@@ -401,8 +409,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
     hoverRef.current = null;
   };
 
-  const onCanvasClick = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const cell = pointerCell(e);
+  const activateCell = (cell: { x: number; y: number } | null) => {
     hoverRef.current = cell;
     if (!cell || !state) return;
     if (tool.kind === "module") {
@@ -412,11 +419,10 @@ export function BaseGame({ locale }: { locale: Locale }) {
       const x = Math.max(0, Math.min(BASE_SIZE - w, cell.x - Math.floor(w / 2)));
       const y = Math.max(0, Math.min(BASE_SIZE - h, cell.y - Math.floor(h / 2)));
       act({ action: "build", items: [{ id: def.id, x, y, rot }] }, (p) => {
-        if (!p.state.codex.includes(def.id)) return;
-        setLessonId(def.id);
+        if (p.idle.includes(p.state.items.length - 1)) toast(t.build.disconnected);
       });
     } else if (tool.kind === "demolish") {
-      act({ action: "demolish", tiles: [cell] });
+      act({ action: "demolish", tiles: [cell] }, () => setSelected(null));
     } else if (tool.kind === "move") {
       const from = tool.from;
       const entry = state.items.find(([, x, y]) => x === from.x && y === from.y);
@@ -442,54 +448,66 @@ export function BaseGame({ locale }: { locale: Locale }) {
     setSelected(null);
   };
 
-  // klávesa R otáčí vybraný modul
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
-      if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.closest("input,textarea,select"))) return;
-      const activeTool = latest.current.tool.kind;
-      if (e.key.toLowerCase() === "r" && (activeTool === "module" || activeTool === "move")) setRot((r) => (r === 0 ? 1 : 0));
-      if (e.key === "Escape" && activeTool !== "none") setTool({ kind: "none" });
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  // A click is committed only at release. Scrolling over the board must never
+  // buy (or remove) a module. Keyboard and pointer use the same cell math.
+  const onGridKey = (event: React.KeyboardEvent<HTMLCanvasElement>) => {
+    const cell = hoverRef.current ?? { x: 8, y: 6 };
+    const clampCell = (n: number) => Math.min(BASE_SIZE - 1, Math.max(0, n));
+    switch (event.key) {
+      case "ArrowLeft": hoverRef.current = { ...cell, x: clampCell(cell.x - 1) }; break;
+      case "ArrowRight": hoverRef.current = { ...cell, x: clampCell(cell.x + 1) }; break;
+      case "ArrowUp": hoverRef.current = { ...cell, y: clampCell(cell.y - 1) }; break;
+      case "ArrowDown": hoverRef.current = { ...cell, y: clampCell(cell.y + 1) }; break;
+      case "Enter":
+      case " ":
+        if (!event.repeat) activateCell(cell);
+        break;
+      default: return;
+    }
+    event.preventDefault();
+  };
 
-  if (load === "loading") return <p className="text-[var(--muted)]">{t.loading}</p>;
-  if (load === "login") {
-    return (
-      <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
-        <p className="login-prompt-text">{t.loginPrompt}</p>
-        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
-          {t.login}
-        </Link>
-      </div>
-    );
+  useEffect(() => {
+    if (tab !== "build" || tool.kind === "none") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
+      if (e.target instanceof Element && e.target.closest("dialog, input, select, textarea, [contenteditable]")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setTool({ kind: "none" });
+      }
+      if (e.key.toLowerCase() === "r" && tool.kind !== "demolish") setRot((r) => (r === 0 ? 1 : 0));
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [tab, tool.kind]);
+
+  if (load !== "ready" || !data || !state) {
+    return <IdleGate locale={locale} slug="zakladna" text={t} intro={t.intro} prompt={t.loginPrompt} load={load}
+      retry={() => { setLoad("loading"); void sync(); }} />;
   }
-  if (load === "unavailable" || !data || !state) return <div className="card p-6 text-center text-[var(--muted)]">{t.unavailable}</div>;
 
   const { stats, bonus } = data;
-  const debrief = state.debriefs[0] ?? null;
+  const debrief = quiz ?? state.debriefs[0] ?? null;
+  const knownModules = MODULES.filter((m) => state.codex.includes(m.id));
+  const knownWorlds = DESTINATIONS.filter((d) => state.codex.includes(d.id));
   const arrived = state.ships.filter((s) => s.mission && s.mission.endsAt <= now).length;
   const docked = state.ships.filter((s) => !s.mission);
   const moduleName = (def: ModuleDef) => def.names[locale];
 
-  const tabBtn = (id: Tab, label: string, badge?: number) => (
-    <button
-      key={id}
-      type="button"
-      onClick={() => {
-        if (id === "systems") setTool({ kind: "none" });
-        setTab(id);
-      }}
-      aria-pressed={tab === id}
-      className={`pill px-4 py-2 text-sm font-bold ${tab === id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
-    >
-      {label}
-      {badge ? <span className="ml-1.5 rounded-full accent-fill px-1.5 text-xs">{badge}</span> : null}
-    </button>
-  );
-
+  const challenge = getChallengeText(locale);
+  const fmt = (n: number) => Math.round(n).toLocaleString(locale);
+  const cost = (credits: number, points?: number) =>
+    `${fmt(credits)} ${challenge.currency.base}${points ? ` · ${t.stats.points}: ${fmt(points)}` : ""}`;
+  const selectedModule = selected !== null && state.items[selected] ? getModule(state.items[selected][0]) : null;
+  const moving = tool.kind === "move" ? state.items.find(([, x, y]) => x === tool.from.x && y === tool.from.y) : null;
+  const placing = tool.kind === "module" ? getModule(tool.id) : moving ? getModule(moving[0]) : null;
+  const category = (next: BaseCat) => {
+    setCat(next);
+    setTool({ kind: "none" });
+    setSelected(null);
+  };
+  const needShips = stats.shipyards < 1 || state.ships.length >= stats.slots;
   const paletteModules = MODULES.filter((m) => m.cat === cat && m.id !== "core");
 
   const sendShip = (ship: Ship, destId: string) => act({ action: "launch", ship: ship.id, dest: destId });
@@ -500,149 +518,153 @@ export function BaseGame({ locale }: { locale: Locale }) {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          {t.title}
-        </h1>
-        <p className="game-instructions mt-2 max-w-2xl">{t.intro}</p>
+    <div ref={panelRef} className="oc-game oc-base">
+      <header className="oc-card oc-head">
+        <h1>{t.title}</h1>
+        <dl className="oc-balances">
+          <div><dt>{t.stats.credits}</dt><dd>{fmt(state.credits)}</dd></div>
+          <div><dt>{t.stats.science}</dt><dd>{fmt(state.science)}</dd></div>
+          <div><dt>{t.stats.points}</dt><dd>{fmt(data.points)}</dd></div>
+        </dl>
+      </header>
+
+      {deck.navigation(t.title, [
+        { key: "build", label: t.tabs.build },
+        { key: "fleet", label: t.tabs.fleet, ready: arrived },
+        { key: "map", label: t.tabs.map },
+        { key: "codex", label: t.tabs.codex },
+        { key: "systems", label: lab.title[locale] },
+        { key: "challenges", label: challenge.title },
+      ])}
+
+      <details className="oc-details oc-telemetry">
+        <summary>{missionText.plan[locale]}</summary>
+        <BaseMissionPlan locale={locale} state={state} stats={stats} level={data.level} points={data.points} idle={data.idle} now={now} onNavigate={navigatePlan} />
+      </details>
+
+      {message && !debrief && <div role="status" className="oc-toast">{message}</div>}
+
+      <div {...deck.panel("systems")}>
+        {tab === "systems" && <BaseSystemsLab locale={locale} state={state} bonus={bonus} initialId={lessonId} level={data.level} />}
       </div>
 
-      {/* zdroje */}
-      <div className="card flex flex-col gap-3 p-4">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold">
-          <span><Ico e="💰" /> {fmt(state.credits)} <span className="text-xs font-semibold text-[var(--muted)]">{t.stats.credits} (+{fmt(stats.creditsPerHour)} {t.stats.perHour})</span></span>
-          <span><Ico e="🔬" /> {fmt(state.science)} <span className="text-xs font-semibold text-[var(--muted)]">{t.stats.science} (+{stats.sciencePerHour.toFixed(1)} {t.stats.perHour})</span></span>
-          <span><Ico e="⭐" /> {fmt(data.points)} <span className="text-xs font-semibold text-[var(--muted)]">{t.stats.points}</span></span>
-          <span className="text-xs font-semibold text-[var(--muted)]">
-            {t.stats.bonuses}: {t.stats.learning} {pct(bonus.learning)} · {t.stats.pet} {pct(bonus.pet)} · {t.stats.city} {pct(bonus.city)}
-          </span>
-          <EventPill event={data.event} locale={locale} />
-        </div>
-        <div className="flex flex-wrap gap-4">
-          <Meter label={`⚡ ${t.stats.energy}`} value={stats.powerFactor} note={`${stats.energyProduced} / ${stats.energyUsed}`} ok={stats.powerFactor >= 1} />
-          <Meter label={`👩‍🚀 ${t.stats.crew}`} value={stats.crewFactor} note={`${stats.housing} / ${stats.crewNeeded}`} ok={stats.crewFactor >= 1} />
-          <Meter label={`🫁 ${t.stats.life}`} value={stats.lifeFactor} note={`${stats.lifeCapacity}`} ok={stats.lifeFactor >= 1} />
-          <Meter label={t.stats.efficiency} value={stats.efficiency} note={pct(stats.efficiency)} ok={stats.efficiency >= 0.99} />
-        </div>
-        {stats.powerFactor < 1 && <p className="text-xs font-semibold text-[var(--danger)]">{t.build.lowPower}</p>}
-        {stats.crewFactor < 1 && <p className="text-xs font-semibold text-[var(--danger)]">{t.build.lowCrew}</p>}
-        {stats.lifeFactor < 1 && <p className="text-xs font-semibold text-[var(--danger)]">{t.build.lowLife}</p>}
-      </div>
-
-      <BaseMissionPlan locale={locale} state={state} stats={stats} level={data.level} points={data.points} idle={data.idle} now={now} onNavigate={navigatePlan} />
-
-      <div className="flex flex-wrap gap-2">
-        {tabBtn("build", t.tabs.build)}
-        {tabBtn("fleet", t.tabs.fleet, arrived)}
-        {tabBtn("map", t.tabs.map)}
-        {tabBtn("codex", t.tabs.codex)}
-        {tabBtn("systems", lab.title[locale])}
-      </div>
-
-      {message && (
-        <div role="status" className="rounded-xl border-2 border-[var(--edge)] accent-fill px-4 py-2 text-sm font-bold">
-          {message}
-        </div>
-      )}
-
-      <div ref={panelRef} tabIndex={-1} role="region" aria-label={tab === "systems" ? lab.title[locale] : t.tabs[tab]} className="min-w-0">
-      {tab === "systems" && (
-        <BaseSystemsLab locale={locale} state={state} bonus={bonus} initialId={lessonId} level={data.level} />
-      )}
-      {tab === "build" && (
-        <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-          <div ref={wrapRef} className="flex flex-col items-center gap-3">
-            <canvas
-              ref={canvasRef}
-              onPointerMove={onCanvasMove}
-              onPointerLeave={onCanvasLeave}
-              onPointerDown={onCanvasClick}
-              className="touch-manipulation rounded-2xl border-2 border-[var(--edge)] shadow-[0_4px_0_var(--shadow-ink)]"
-              style={{ cursor: tool.kind === "demolish" ? "not-allowed" : tool.kind === "module" ? "copy" : tool.kind === "move" ? "move" : "pointer" }}
-              aria-label={t.title}
-            />
-            <p className="max-w-xl text-center text-xs text-[var(--muted)]">{t.build.hint}</p>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap gap-1.5">
-              {BASE_CATS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setCat(c)}
-                  aria-pressed={cat === c}
-                  className={`pill px-3 py-1.5 text-xs font-bold ${cat === c ? "text-[#16132b]" : "bg-[var(--surface-muted)] text-[var(--muted)]"}`}
-                  style={cat === c ? { background: CAT_COLORS[c] } : undefined}
-                >
-                  {t.cats[c]}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              {paletteModules.map((m) => {
-                const locked = m.level > data.level;
-                const active = tool.kind === "module" && tool.id === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => {
-                      setTool({ kind: "module", id: m.id });
-                      setLessonId(m.id);
-                    }}
-                    aria-pressed={active}
-                    className={`flex flex-col gap-0.5 rounded-xl border-2 border-[var(--edge)] p-2 text-left text-xs shadow-[0_3px_0_var(--shadow-ink)] ${active ? "accent-fill" : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"} ${locked ? "opacity-55" : ""}`}
-                  >
-                    <Art src={moduleIcon(m.id)} size={40} />
-                    <span className="font-bold">{moduleName(m)}</span>
-                    <span className="text-xs opacity-80">
-                      {locked ? `${t.build.needLevel} ${m.level}` : `💰 ${fmt(m.cost)}${m.pointsCost ? ` · <Ico e="⭐" /> ${m.pointsCost}` : ""}`}
-                    </span>
+      <div {...deck.panel("build")}>
+        {tab === "build" && (
+          <div className="oc-stack">
+            <details className="oc-details oc-telemetry">
+              <summary>{t.stats.efficiency}: {pct(stats.efficiency)} · {t.stats.bonuses}</summary>
+              <div className="oc-instruments">
+                <Meter label={t.stats.energy} value={stats.powerFactor} note={`${stats.energyProduced} / ${stats.energyUsed}`} ok={stats.powerFactor >= 1} />
+                <Meter label={t.stats.crew} value={stats.crewFactor} note={`${stats.housing} / ${stats.crewNeeded}`} ok={stats.crewFactor >= 1} />
+                <Meter label={t.stats.life} value={stats.lifeFactor} note={`${stats.lifeCapacity} / ${Math.min(stats.housing, stats.crewNeeded)}`} ok={stats.lifeFactor >= 1} />
+                <Meter label={t.stats.efficiency} value={stats.efficiency} note={pct(stats.efficiency)} ok={stats.efficiency >= 0.99} />
+              </div>
+              <p>{t.stats.credits}: +{fmt(stats.creditsPerHour)} {t.stats.perHour} · {t.stats.science}: +{stats.sciencePerHour.toLocaleString(locale, { maximumFractionDigits: 1 })} {t.stats.perHour}</p>
+              <p>{t.stats.learning} {pct(bonus.learning)} · {t.stats.pet} {pct(bonus.pet)} · {t.stats.city} {pct(bonus.city)}</p>
+              <EventPill event={data.event} locale={locale} />
+              <p>{t.intro}</p>
+            </details>
+            {stats.powerFactor < 1 && <p className="oc-warn">{t.build.lowPower}</p>}
+            {stats.crewFactor < 1 && <p className="oc-warn">{t.build.lowCrew}</p>}
+            {stats.lifeFactor < 1 && <p className="oc-warn">{t.build.lowLife}</p>}
+            <div className="oc-split">
+              <section className="oc-card oc-stack">
+                {tool.kind === "none" && (
+                  <button className="oc-btn oc-main oc-show-modules" type="button" onClick={() => {
+                    paletteRef.current?.focus({ preventScroll: true });
+                    paletteRef.current?.scrollIntoView({ block: "start" });
+                  }}>
+                    {t.build.palette}
                   </button>
-                );
-              })}
-            </div>
+                )}
+                <p className="oc-muted">{tool.kind === "move" ? t.build.moveHint : t.build.hint}</p>
+                <div ref={wrapRef} className="oc-board">
+                  <canvas
+                    ref={canvasRef}
+                    onPointerMove={onCanvasMove}
+                    onPointerLeave={onCanvasLeave}
+                    onClick={(event) => activateCell(pointerCell(event))}
+                    onKeyDown={onGridKey}
+                    onFocus={() => { hoverRef.current ??= { x: 8, y: 6 }; }}
+                    onBlur={onCanvasLeave}
+                    tabIndex={0}
+                    className="touch-manipulation"
+                    style={{ cursor: tool.kind === "demolish" ? "not-allowed" : tool.kind === "module" ? "copy" : tool.kind === "move" ? "move" : "pointer" }}
+                    aria-label={`${t.title}. ${GRID_KEYS[locale]}`}
+                  />
+                  <p>{GRID_KEYS[locale]}</p>
+                </div>
+                {placing && <strong className="oc-price">{moduleName(placing)} · {footprint(placing, rot).join(" × ")}</strong>}
+                {selected !== null && idleSet.has(selected) && <p className="oc-warn">{t.build.disconnected}</p>}
+                <div className="oc-options">
+                  {placing && <button type="button" onClick={() => setRot((r) => (r === 0 ? 1 : 0))} className="oc-btn">{t.build.rotate} (R)</button>}
+                  {tool.kind === "none" && selected !== null && selectedModule && selectedModule.id !== "core" && (
+                    <button type="button" onClick={() => startMove(selected)} className="oc-btn oc-main">{t.build.move} · {moduleName(selectedModule)}</button>
+                  )}
+                  {tool.kind === "none" || tool.kind === "demolish" ? (
+                    <button type="button" onClick={() => {
+                      setTool({ kind: tool.kind === "demolish" ? "none" : "demolish" });
+                      setSelected(null);
+                    }} aria-pressed={tool.kind === "demolish"} className="oc-btn oc-demolish">
+                      {t.build.demolish}
+                    </button>
+                  ) : null}
+                  {tool.kind !== "none" && <button type="button" onClick={() => setTool({ kind: "none" })} className="oc-btn">{t.build.cancel}</button>}
+                </div>
+              </section>
 
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => setTool({ kind: "demolish" })} aria-pressed={tool.kind === "demolish"} className={`btn-bouncy px-3 py-1.5 text-xs font-bold ${tool.kind === "demolish" ? "bg-[var(--danger-fill)] text-white" : "bg-[var(--surface)]"}`}>
-                <Ico e="🗑" /> {t.build.demolish}
-              </button>
-              <button type="button" onClick={() => setRot((r) => (r === 0 ? 1 : 0))} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-xs font-bold">
-                ⟳ {t.build.rotate} (R)
-              </button>
-              <button
-                type="button"
-                onClick={() => selected !== null && startMove(selected)}
-                disabled={selected === null || state.items[selected]?.[0] === "core"}
-                aria-pressed={tool.kind === "move"}
-                className={`btn-bouncy px-3 py-1.5 text-xs font-bold disabled:opacity-50 ${tool.kind === "move" ? "accent-fill" : "bg-[var(--surface)]"}`}
-              >
-                <Ico e="🚚" /> {t.build.move}
-              </button>
-              {tool.kind !== "none" && (
-                <button type="button" onClick={() => setTool({ kind: "none" })} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-xs font-bold">
-                  <Ico e="✕" /> {t.build.cancel}
-                </button>
-              )}
+              <section className="oc-stack">
+                <div className="oc-card oc-stack">
+                  <div className="oc-row">
+                    <h2>{t.build.palette}</h2>
+                    <select className="oc-tool-picker" ref={paletteRef} aria-label={t.build.palette} value={cat} onChange={(event) => category(event.target.value as BaseCat)}>
+                      {BASE_CATS.map((c) => <option key={c} value={c}>{t.cats[c]}</option>)}
+                    </select>
+                  </div>
+                  <div className="oc-modules">
+                    {paletteModules.map((m) => {
+                      const locked = m.level > data.level;
+                      const active = tool.kind === "module" && tool.id === m.id;
+                      return (
+                        <button key={m.id} type="button" disabled={locked}
+                          onClick={() => {
+                            setTool(active ? { kind: "none" } : { kind: "module", id: m.id });
+                            setSelected(null);
+                            setLessonId(m.id);
+                            setRot(0);
+                            if (!active) canvasRef.current?.focus();
+                          }}
+                          aria-pressed={active}
+                          className={`oc-btn oc-module${!locked && tool.kind === "none" && m === paletteModules[0] ? " oc-main" : ""}`}
+                        >
+                          <Art src={moduleIcon(m.id)} size={58} />
+                          <span>{moduleName(m)}</span>
+                          <span className="oc-price">
+                            {locked ? `${t.build.needLevel} ${m.level}` : cost(m.cost, m.pointsCost)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <LessonCard t={t} locale={locale} id={lessonId} />
+              </section>
             </div>
-
-            {tool.kind === "move" && <p className="text-xs font-semibold text-[var(--muted)]">{t.build.moveHint}</p>}
-            <LessonCard t={t} locale={locale} id={lessonId} />
-            {selected !== null && idleSet.has(selected) && <p className="text-xs font-semibold text-[var(--danger)]">{t.build.disconnected}</p>}
           </div>
-        </div>
-      )}
-
-      {tab === "fleet" && (
-        <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+        )}
+      </div>
+      <div {...deck.panel("fleet")}>
+        <div className="oc-split">
           <div className="flex flex-col gap-3">
             <h2 className="text-lg font-bold">
               {t.fleet.title} <span className="text-sm font-semibold text-[var(--muted)]">· {t.fleet.slots}: {state.ships.length}/{stats.slots}</span>
             </h2>
-            {state.ships.length === 0 && <div className="card p-5 text-sm text-[var(--muted)]">{t.fleet.empty}</div>}
+            {state.ships.length === 0 && <div className="oc-card oc-muted">{t.fleet.empty}</div>}
+            {arrived > 0 && (
+              <button type="button" onClick={() => act({ action: "collect" })} className="oc-btn oc-main">
+                {t.fleet.collect} ({arrived})
+              </button>
+            )}
             {state.ships.map((ship) => {
               const def = getShip(ship.type)!;
               const building = ship.readyAt > now;
@@ -654,20 +676,20 @@ export function BaseGame({ locale }: { locale: Locale }) {
               const choices = destChoices(ship);
               const picked = shipPick[ship.id] && choices.some((c) => c.id === shipPick[ship.id]) ? shipPick[ship.id] : choices[choices.length - 1]?.id;
               return (
-                <div key={ship.id} className="card flex flex-col gap-2 p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="flex items-center gap-2 font-bold">
+                <div key={ship.id} className="oc-card oc-stack">
+                  <div className="oc-row">
+                    <p className="oc-art-title">
                       <Art src={shipIcon(ship.type)} size={44} />
                       {def.names[locale]}
                     </p>
-                    <span className="pill bg-[var(--surface-muted)] px-2.5 py-1 text-xs font-bold">
+                    <span className={done ? "oc-good" : "oc-muted"}>
                       {building ? `${t.fleet.building} · ${formatDuration(ship.readyAt - now, t.units)}` : done ? t.fleet.arrived : mission ? t.fleet.onMission : t.fleet.docked}
                     </span>
                   </div>
                   {mission && dest && (
                     <>
                       <p className="text-sm text-[var(--muted)]">→ {dest.names[locale]}{!done && ` · ${t.fleet.returnsIn} ${formatDuration(mission.endsAt - now, t.units)}`}</p>
-                      <div className="h-2.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
+                      <div className="oc-meter">
                         <div className="h-full bg-[var(--accent-500)]" style={{ width: `${Math.round(progress * 100)}%` }} />
                       </div>
                     </>
@@ -678,13 +700,12 @@ export function BaseGame({ locale }: { locale: Locale }) {
                         aria-label={t.fleet.chooseDest}
                         value={picked}
                         onChange={(e) => setShipPick((p) => ({ ...p, [ship.id]: e.target.value }))}
-                        className="rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold"
                       >
                         {choices.map((d) => (
                           <option key={d.id} value={d.id}>{d.names[locale]} · {formatDuration(missionDurationMs(d, def), t.units)}</option>
                         ))}
                       </select>
-                      <button type="button" onClick={() => picked && sendShip(ship, picked)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-1.5 text-sm font-bold text-white">
+                      <button type="button" onClick={() => picked && sendShip(ship, picked)} className="oc-btn oc-main">
                         {t.fleet.send}
                       </button>
                     </div>
@@ -692,35 +713,37 @@ export function BaseGame({ locale }: { locale: Locale }) {
                 </div>
               );
             })}
-            {arrived > 0 && (
-              <button type="button" onClick={() => act({ action: "collect" })} className="btn-bouncy self-start accent-fill px-5 py-2 font-bold">
-                <Ico e="🎁" /> {t.fleet.collect} ({arrived})
-              </button>
-            )}
           </div>
 
           <div className="flex flex-col gap-3">
             <h2 className="text-lg font-bold">{t.fleet.buildShip}</h2>
-            {stats.shipyards < 1 && <p className="text-xs font-semibold text-[var(--danger)]">{t.fleet.needShipyard}</p>}
+            {needShips && (
+              <div className="oc-stack">
+                <p className="oc-warn">{stats.shipyards < 1 ? t.fleet.needShipyard : t.errors["no-hangar-slot"]}</p>
+                <button type="button" className="oc-btn oc-main" onClick={() => { category("ships"); deck.jump("build"); }}>
+                  {t.tabs.build} · {t.cats.ships}
+                </button>
+              </div>
+            )}
             {SHIPS.map((s) => {
               const locked = s.level > data.level;
               return (
-                <div key={s.id} className={`card flex flex-col gap-1 p-3 text-sm ${locked ? "opacity-55" : ""}`}>
-                  <p className="flex items-center gap-2 font-bold">
+                <div key={s.id} className="oc-card oc-stack">
+                  <p className="oc-art-title">
                     <Art src={shipIcon(s.id)} size={36} />
                     {s.names[locale]}
-                    <span className="text-xs font-semibold text-[var(--muted)]">{t.fleet.tier} {s.tier} · {t.fleet.speed} ×{s.speed}</span>
                   </p>
+                  <span className="oc-good">{t.fleet.tier} {s.tier} · {t.fleet.speed} ×{s.speed}</span>
                   <p className="text-xs text-[var(--muted)]">{t.ships[s.id].desc}</p>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="oc-row">
                     <span className="text-xs font-semibold">
-                      <Ico e="💰" /> {fmt(s.cost)}{s.pointsCost ? ` · ⭐ ${s.pointsCost}` : ""} · {t.fleet.buildTime} {s.buildMinutes} {t.units.minutes}
+                      {cost(s.cost, s.pointsCost)} · {t.fleet.buildTime} {s.buildMinutes} {t.units.minutes}
                     </span>
                     <button
                       type="button"
-                      disabled={locked || stats.shipyards < 1}
+                      disabled={locked || needShips}
                       onClick={() => act({ action: "buildShip", type: s.id })}
-                      className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+                      className="oc-btn oc-main"
                     >
                       {locked ? `${t.build.needLevel} ${s.level}` : t.fleet.buildShip}
                     </button>
@@ -730,9 +753,9 @@ export function BaseGame({ locale }: { locale: Locale }) {
             })}
           </div>
         </div>
-      )}
+      </div>
 
-      {tab === "map" && (
+      <div {...deck.panel("map")}>
         <SpaceMap
           t={t}
           locale={locale}
@@ -744,67 +767,58 @@ export function BaseGame({ locale }: { locale: Locale }) {
           onResearch={(id) => act({ action: "research", dest: id })}
           onSend={(shipId, destId) => act({ action: "launch", ship: shipId, dest: destId })}
         />
-      )}
-
-      {tab === "codex" && (
-        <div className="flex flex-col gap-4">
-          <p className="max-w-2xl text-sm text-[var(--muted)]">{t.codex.intro}</p>
-          <h2 className="text-lg font-bold">{t.codex.modules}</h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {MODULES.map((m) => {
-              const known = state.codex.includes(m.id);
-              return (
-                <div key={m.id} className={`card p-3 text-sm ${known ? "" : "opacity-50"}`}>
-                  <p className="flex items-center gap-2 font-bold">{known ? <><Art src={moduleIcon(m.id)} size={32} /> {moduleName(m)}</> : `? ${t.codex.unknown}`}</p>
-                  {known && (
-                    <>
-                      <p className="mt-1">{t.modules[m.id].how}</p>
-                      <p className="mt-2 text-xs text-[var(--muted)]"><Ico e="💡" /> {t.modules[m.id].fact}</p>
-                    </>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <h2 className="text-lg font-bold">{t.codex.worlds}</h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {DESTINATIONS.map((d) => {
-              const known = state.codex.includes(d.id);
-              return (
-                <div key={d.id} className={`card p-3 text-sm ${known ? "" : "opacity-50"}`}>
-                  <p className="flex items-center gap-2 font-bold">
-                    <span className="inline-block h-4 w-4 rounded-full" style={{ background: known ? d.color : "#555" }} aria-hidden />
-                    {known ? d.names[locale] : `? ${t.codex.unknown}`}
-                  </p>
-                  {known && (
-                    <>
-                      <p className="mt-1">{t.dests[d.id].blurb}</p>
-                      <p className="mt-2 text-xs text-[var(--muted)]"><Ico e="💡" /> {t.dests[d.id].fact}</p>
-                    </>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
       </div>
 
-      <ChallengePanel game="base" locale={locale} onChange={() => void sync()} />
+      <div {...deck.panel("codex")}>
+        <div className="oc-stack">
+          <p className="max-w-2xl text-sm text-[var(--muted)]">{t.codex.intro}</p>
+          <h2>{t.codex.modules} · {knownModules.length}/{MODULES.length}</h2>
+          <div className="oc-tiles">
+            {knownModules.map((m) => (
+              <article key={m.id} className="oc-card">
+                <h3 className="oc-art-title"><Art src={moduleIcon(m.id)} size={40} /> {moduleName(m)}</h3>
+                <p className="mt-1">{t.modules[m.id].how}</p>
+                <p className="mt-2 oc-muted">{t.modules[m.id].fact}</p>
+              </article>
+            ))}
+            {knownModules.length < MODULES.length && <p className="oc-mystery">{t.codex.unknown}: {MODULES.length - knownModules.length}</p>}
+          </div>
+          <h2>{t.codex.worlds} · {knownWorlds.length}/{DESTINATIONS.length}</h2>
+          <div className="oc-tiles">
+            {knownWorlds.map((d) => (
+              <article key={d.id} className="oc-card">
+                <h3 className="oc-art-title"><Art src={planetImage(d.id)} size={40} /> {d.names[locale]}</h3>
+                <p className="mt-1">{t.dests[d.id].blurb}</p>
+                <p className="mt-2 oc-muted">{t.dests[d.id].fact}</p>
+              </article>
+            ))}
+            {knownWorlds.length < DESTINATIONS.length && <p className="oc-mystery">{t.codex.unknown}: {DESTINATIONS.length - knownWorlds.length}</p>}
+          </div>
+        </div>
+      </div>
+
+      <div {...deck.panel("challenges")}><ChallengePanel game="base" locale={locale} onChange={() => void sync()} /></div>
 
       {debrief && (
         <DebriefModal
+          key={quiz ? "result" : "question"}
           t={t}
           destId={debrief.dest}
-          result={quiz && quiz.dest === debrief.dest ? quiz : null}
+          result={quiz}
           bonus={debrief.science}
-          onAnswer={(i) => act({ action: "answer", choice: i }, (p) => setQuiz({ dest: String(p.info?.dest), correct: !!p.info?.correct, correctIndex: Number(p.info?.correctIndex ?? 0), science: Number(p.info?.science ?? 0) }))}
+          busy={answering}
+          error={message}
+          onAnswer={(choice) => {
+            if (answering) return;
+            setAnswering(true);
+            setMessage(null);
+            act({ action: "answer", choice }, (p) => setQuiz({
+              dest: String(p.info?.dest), correct: !!p.info?.correct, correctIndex: Number(p.info?.correctIndex ?? 0),
+              science: Number(p.info?.science ?? 0),
+            }));
+          }}
           onClose={() => setQuiz(null)}
         />
-      )}
-      {!debrief && quiz && (
-        <DebriefModal t={t} destId={quiz.dest} result={quiz} bonus={quiz.science} onAnswer={() => {}} onClose={() => setQuiz(null)} />
       )}
     </div>
   );
@@ -815,6 +829,8 @@ function DebriefModal({
   destId,
   result,
   bonus,
+  busy,
+  error,
   onAnswer,
   onClose,
 }: {
@@ -822,14 +838,25 @@ function DebriefModal({
   destId: string;
   result: { correct: boolean; correctIndex: number; science: number } | null;
   bonus: number;
+  busy: boolean;
+  error: string | null;
   onAnswer: (index: number) => void;
   onClose: () => void;
 }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const node = dialog.current;
+    node?.showModal();
+    return () => node?.close();
+  }, []);
   const text = t.dests[destId];
   if (!text) return null;
   return (
-    <div role="dialog" aria-modal="true" aria-label={t.debrief.title} className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="card max-h-[90vh] w-full max-w-lg overflow-y-auto p-5">
+    <dialog ref={dialog} aria-label={t.debrief.title} className="oc-debrief" onCancel={(event) => {
+      event.preventDefault();
+      if (result) onClose();
+    }}>
+      <div className="oc-card">
         <p className="text-xs font-bold uppercase tracking-wide text-[var(--notice-text)]">{t.debrief.title}</p>
         <p className="mt-1 text-lg font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>{text.question}</p>
         <div className="mt-4 flex flex-col gap-2">
@@ -839,22 +866,23 @@ function DebriefModal({
               <button
                 key={option}
                 type="button"
-                disabled={!!result}
+                disabled={busy || !!result}
                 onClick={() => onAnswer(i)}
-                className={`rounded-xl border-2 border-[var(--edge)] px-3 py-2 text-left text-sm font-semibold ${result ? (isCorrect ? "bg-[#3ddc97] text-[#16132b]" : "bg-[var(--surface-muted)] opacity-70") : "bg-[var(--surface)] hover:bg-[var(--surface-muted)]"}`}
+                className={isCorrect ? "oc-btn oc-correct" : "oc-btn"}
               >
                 {option}
               </button>
             );
           })}
         </div>
+        {error && <p role="alert" className="oc-warn">{error}</p>}
         {result ? (
           <div className="mt-4 text-sm">
             <p className="font-bold">
               {result.correct ? `${t.debrief.correct} +${result.science} ${t.debrief.science}` : t.debrief.wrong}
             </p>
             <p className="mt-1 text-[var(--muted)]">{text.explanation}</p>
-            <button type="button" onClick={onClose} className="btn-bouncy mt-4 bg-[var(--brand-fill)] px-4 py-2 font-bold text-white">
+            <button type="button" onClick={onClose} className="oc-btn oc-main mt-4">
               {t.debrief.next}
             </button>
           </div>
@@ -862,7 +890,7 @@ function DebriefModal({
           <p className="mt-3 text-xs text-[var(--muted)]">{t.debrief.bonus}: +{bonus} {t.debrief.science}</p>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -911,7 +939,7 @@ function SpaceMap({
 
   return (
     <div className="flight-deck">
-      <section className="flight-atlas card" aria-label={t.map.title}>
+      <section className="flight-atlas oc-card" aria-label={t.map.title}>
         <div className="flight-chart" role="group" aria-label={t.fleet.chooseDest}>
           <svg className="flight-layer" viewBox={`0 0 ${CHART.width} ${CHART.height}`} aria-hidden="true">
             {Array.from({ length: 136 }, (_, i) => (
@@ -964,27 +992,27 @@ function SpaceMap({
         </div>
       </section>
 
-      <section className="flight-detail card" aria-label={dest.names[locale]}>
+      <section className="flight-detail oc-card" aria-label={dest.names[locale]}>
         <h3 aria-live="polite" aria-atomic="true">
           <Art key={dest.id} src={planetImage(dest.id)} size={44} />
           {dest.names[locale]}
         </h3>
         <p>{text.blurb}</p>
-        <p className="flight-fact"><Ico e="💡" /> {text.fact}</p>
+        <p className="flight-fact">{text.fact}</p>
         <dl>
-          <div><dt>{baseReward}</dt><dd><Ico e="💰" /> {fmt(dest.credits)} · <Ico e="🔬" /> {dest.science}</dd></div>
+          <div><dt>{baseReward}</dt><dd>{t.stats.credits}: {dest.credits.toLocaleString(locale)} · {t.stats.science}: {dest.science}</dd></div>
           <div><dt>{t.fleet.tier}</dt><dd>{dest.tier}+</dd></div>
           <div><dt>{t.map.travel}{!craft && " · 1×"}</dt>
             <dd>{flightClock(craft ? missionDurationMs(dest, craft) : dest.baseMinutes * 60_000)}</dd></div>
         </dl>
         {!unlocked ? (
-          <button type="button" className="flight-action" disabled={state.science < dest.researchCost} onClick={() => onResearch(dest.id)}>
-            <Ico e="🔬" /> {t.map.research} ({dest.researchCost})
+          <button type="button" className="flight-action oc-btn oc-main" disabled={state.science < dest.researchCost} onClick={() => onResearch(dest.id)}>
+            {t.map.research} ({t.stats.science}: {dest.researchCost})
             {state.science < dest.researchCost ? ` · ${t.map.needScience}` : ""}
           </button>
         ) : (
           <>
-            <strong className="flight-open">✓ {t.map.researched}</strong>
+            <strong className="flight-open">{t.map.researched}</strong>
             {chosen ? (
               <>
                 <select aria-label={t.map.chooseShip} value={chosen.id} onChange={(e) => setShipId(e.target.value)}>
@@ -993,7 +1021,7 @@ function SpaceMap({
                     return <option key={s.id} value={s.id}>{i + 1}. {def.names[locale]} · {def.speed}×</option>;
                   })}
                 </select>
-                <button type="button" className="flight-action" onClick={() => onSend(chosen.id, dest.id)}>
+                <button type="button" className="flight-action oc-btn oc-main" onClick={() => onSend(chosen.id, dest.id)}>
                   {t.fleet.send}
                 </button>
               </>

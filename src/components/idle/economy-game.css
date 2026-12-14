@@ -1,0 +1,221 @@
+.economy-page .oc-economy {
+  background:
+    url("/city/sprites/bank.png") 29% 92% / auto 58% no-repeat,
+    url("/city/sprites/skyscraper_noc.png") 56% 25% / auto 96% no-repeat,
+    url("/city/sprites/office.png") 77% 85% / auto 64% no-repeat,
+    linear-gradient(145deg, #342f64, #78558d 58%, #b56e7c);
+}
+
+.economy-game {
+  container: economy / inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.economy-game :is(.eco-intro, .eco-hud, .eco-create, .eco-overview, .eco-chart) {
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--oc-gap);
+}
+
+.economy-game .eco-intro {
+  grid-template-columns: minmax(0, 1fr) min(30%, 18rem);
+  align-items: center;
+}
+.eco-intro .oc-economy {
+  align-self: stretch;
+  min-block-size: 6rem;
+  clip-path: var(--idle-cut);
+}
+.eco-create { line-height: 1.4; }
+.eco-create > :is(h2, p, label, .eco-start) { grid-column: 1 / -1; }
+.economy-game :is(.eco-choices, .eco-panel .grid > *, .eco-panel .flex > *) { min-inline-size: 0; }
+.economy-game :is(input, select, button) { max-inline-size: 100%; }
+.economy-game :is(input:not([type="range"], [type="checkbox"], [type="radio"]), button, select) { min-block-size: 44px; }
+.eco-create input {
+  inline-size: 100%;
+  color: var(--foreground);
+  background: var(--idle-frame);
+  box-shadow: inset 0 3px var(--game-ink);
+}
+.eco-options, .eco-speed > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.eco-options .oc-btn { flex: 1 1 auto; }
+.eco-choices legend { color: var(--idle-accent); font-weight: 750; }
+.eco-start { justify-self: stretch; }
+.eco-intro p,
+.eco-person p,
+.eco-wallet span { color: var(--muted); line-height: 1.35; }
+
+.economy-game .eco-hud { gap: .4rem var(--oc-gap); align-items: center; }
+.eco-wallet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem;
+}
+.eco-wallet > div,
+.eco-flow,
+.eco-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem .55rem;
+}
+.eco-wallet > div {
+  background: var(--idle-frame);
+  padding: .4rem .6rem;
+  border-radius: 6px;
+  box-shadow: inset 0 2px var(--game-ink), 0 1px #ffffff18;
+}
+.eco-wallet strong {
+  font-size: var(--type-h5);
+  line-height: 1.25;
+  color: var(--idle-accent);
+}
+.eco-wallet > div:first-child strong { color: var(--warning-text); }
+.eco-speed summary {
+  min-block-size: 44px;
+  inline-size: fit-content;
+  cursor: pointer;
+  font-weight: 750;
+  padding: .55rem .1rem;
+}
+.eco-speed summary::marker { color: var(--idle-accent); }
+.eco-speed > div { margin-block-end: .6rem; }
+.eco-speed .oc-btn { min-inline-size: 44px; flex: 1 1 auto; }
+.eco-speed[open] { grid-column: 1 / -1; }
+
+.economy-game :is(.eco-tabs, .eco-subtabs) .oc-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+}
+.economy-game .oc-tabs .oc-btn {
+  min-inline-size: 0;
+  padding-inline: .35rem;
+  line-height: 1.2;
+}
+.economy-game .eco-subtabs .oc-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.economy-game .eco-subtabs .oc-btn {
+  font-family: var(--font-sans);
+  font-size: var(--type-ui);
+  --oc-paint: var(--idle-frame);
+}
+.eco-subtabs { display: none; }
+.eco-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 750;
+}
+.eco-picker select {
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  border: 2px solid var(--idle-accent);
+  color: var(--foreground);
+  background: var(--surface);
+  padding: .3rem;
+  border-radius: var(--radius-btn);
+}
+.eco-panel { scroll-margin-block-start: 4.5rem; }
+.eco-next .oc-btn { flex: 1 1 auto; max-inline-size: min(100%, 20rem); }
+
+.economy-page .game-page .eco-panel .card {
+  padding: clamp(.65rem, 1.4vw, 1.15rem);
+  border-radius: var(--radius-btn);
+  border-block-start: 2px solid color-mix(in srgb, var(--idle-accent) 60%, var(--edge));
+  background: linear-gradient(146deg, color-mix(in srgb, var(--idle-accent) 7%, var(--surface)), var(--surface) 53%);
+  box-shadow: inset 0 2px #ffffff15, inset 0 -3px #0001, 0 4px var(--game-ink);
+}
+.economy-game .eco-panel .card :is(h2, h3) { font-family: var(--font-heading); font-size: var(--type-h4); }
+.eco-panel .eco-balance {
+  font: 800 var(--type-h2)/var(--lh-heading) var(--font-heading);
+  color: var(--idle-accent);
+}
+.eco-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .55rem;
+}
+.eco-totals > div { padding: .65rem; }
+.eco-totals dd { margin-block-start: .2rem; }
+.eco-chart { align-items: center; }
+.eco-ring { justify-self: center; width: min(100%, 8rem); }
+.eco-ring-caption { display: grid; justify-items: center; text-align: center; }
+.eco-ring-caption b { color: var(--idle-accent); font-size: var(--type-h4); }
+.eco-panel .btn-bouncy.flex-1 { flex-basis: 8rem; }
+.eco-panel .eco-material { flex-wrap: wrap; }
+.eco-material .btn-bouncy { flex: 1 1 auto; }
+.eco-material > span:nth-child(2) { flex: 2 1 8rem; }
+.eco-panel .eco-filters .btn-bouncy { flex: 1 1 auto; }
+.eco-panel .eco-filters { gap: .55rem; }
+.economy-game .eco-plan button[aria-pressed="true"] { text-decoration: none; }
+.economy-game .eco-plan fieldset { flex-wrap: wrap; }
+.economy-game .eco-plan fieldset button { flex-basis: 3rem; min-inline-size: 44px; }
+.economy-game .eco-plan .ep-inputs label { min-inline-size: 0; }
+
+/* The bank's stand-alone header duplicates this game's tab bar. Keep
+   balances, quick actions and history in the same game-sized panel. */
+.eco-bank {
+  container: bank / inline-size;
+  overflow-wrap: anywhere;
+}
+.eco-bank header { display: none; }
+.eco-bank > div { border-radius: 0; clip-path: var(--idle-cut); }
+.eco-bank :is(.whitespace-nowrap, .truncate) { white-space: normal; }
+.eco-bank .flex:not(.flex-col, .bk-spark) { flex-wrap: wrap; }
+.eco-bank .bk-in > div:has(.bk-spark) { align-items: start; }
+.eco-bank .bk-spark { max-width: 100%; }
+.eco-bank .bk-in:is(li), .eco-bank [role="tablist"] { border-radius: 8px; }
+.eco-bank [role="tab"] { flex: 1 1 auto; }
+.eco-bank button { block-size: auto; line-height: 1.25; padding-block: .4rem; }
+.eco-bank :is(.text-4xl, .text-3xl) { font-size: var(--type-h3); }
+.eco-bank :is(.text-xl, .text-2xl) { font-size: var(--type-h5); }
+.eco-bank .bk-in .tabular-nums { max-inline-size: 100%; }
+
+@container bank (max-width: 69rem) {
+  .eco-bank > div > .relative > .grid { grid-template-columns: minmax(0, 1fr); margin: 0; }
+}
+@container bank (max-width: 33rem) {
+  .eco-bank .grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+  .eco-bank :is(.p-5,.p-4) { padding: .65rem; }
+  .eco-bank .bk-in .tabular-nums { font-size: var(--type-body); }
+}
+
+@container economy (max-width: 34rem) {
+  .economy-game .eco-intro { grid-template-columns: minmax(0, 1fr); }
+  .eco-intro .oc-economy { display: none; }
+  .eco-panel :is(.sm\:grid-cols-2, .sm\:grid-cols-3, .lg\:grid-cols-3) { grid-template-columns: minmax(0, 1fr); }
+  .eco-panel .card.grid-cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+  .eco-panel .flex.justify-between { flex-wrap: wrap; }
+  .eco-panel .eco-step { grid-template-columns: minmax(0, 1fr); }
+  .eco-panel .eco-step > li { flex-direction: row; text-align: start; }
+  .eco-next .oc-btn { max-inline-size: 100%; }
+  .eco-wallet > div { align-content: start; padding-inline: .4rem; }
+  .eco-wallet strong { font-size: var(--type-body); }
+}
+@container economy (min-width: 34rem) {
+  .economy-game .eco-tabs .oc-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .economy-game .eco-create { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eco-create > :is(h2, p, label, .eco-start) { grid-column: 1 / -1; }
+  .eco-start { justify-self: center; min-inline-size: min(22rem, 100%); }
+  .eco-chart { grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); }
+  .eco-chart > ul { grid-column: 2; grid-row: 1 / 3; }
+}
+@container economy (min-width: 42rem) {
+  .economy-game .eco-hud { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .eco-hud .eco-speed:not([open]) { justify-self: end; }
+  .eco-subtabs { display: block; }
+  .eco-picker { display: none; }
+}
+@container economy (min-width: 66rem) {
+  .economy-game .eco-tabs .oc-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .economy-game .eco-panel { animation: refresh-rise var(--dur-base) var(--ease-out); }
+}

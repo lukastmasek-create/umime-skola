@@ -4,53 +4,12 @@
   --scenery-secondary: #4a7569;
 }
 
-.farm-page .game-shell { max-inline-size: 80rem; }
-
 .farm-page .game-page {
-  --farm-cut: polygon(
-    8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px,
-    calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px),
-    calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
-    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px),
-    0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px
-  );
+  --farm-cut: var(--idle-cut);
   --farm-gap: clamp(.5rem, 1vw, .8rem);
   --farm-padding: clamp(.65rem, 1.2vw, 1rem);
   --farm-quiet-text: var(--muted);
   --farm-selected: color-mix(in srgb, var(--game-gold) 15%, var(--surface));
-}
-
-.farm-page .game-page :is(.game-page-toolbar, .fs-bar) {
-  justify-content: space-between;
-  gap: .45rem;
-  margin-block-end: var(--farm-gap);
-}
-
-.farm-page .game-page :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
-  max-inline-size: 100%;
-  min-block-size: 44px;
-  padding: .35rem .7rem;
-  gap: .2rem;
-  --farm-rim: var(--border-soft);
-  --farm-face: var(--idle-frame);
-  --farm-ledge: 2px;
-  color: var(--muted);
-  font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
-  overflow-wrap: anywhere;
-  text-align: center;
-}
-
-.farm-page .game-page .fs-bar > button { --farm-rim: var(--idle-accent); }
-
-.farm-page .game-page :is(.game-page-toolbar, .fs-bar) > button { margin-inline-start: auto; }
-
-@media (width < 640px) {
-  .farm-page .game-page :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
-    flex: 1 1 0;
-    min-inline-size: 44px;
-    padding-inline: .25rem;
-  }
-  .farm-page .game-page :is(.game-page-toolbar, .fs-bar) > button > span[aria-hidden="true"] { display: none; }
 }
 
 /* The lower four pixels of each stepped frame form its dark base.
@@ -734,4 +693,89 @@
     border: 3px double Highlight;
   }
   .farm-plot-progress { background: Highlight; }
+}
+
+/* The quieter work spaces use the same inset panels as the field.
+   These grids wrap by available room, including Large Text and translations. */
+.farm-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  min-inline-size: 0;
+}
+.farm-entry-actions > a {
+  flex: 1 1 max-content;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  overflow-wrap: anywhere;
+}
+.farm-entry-secondary {
+  display: grid;
+  place-items: center;
+  padding: .5rem .85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 7px;
+  background: var(--surface-muted);
+  color: var(--foreground);
+  box-shadow: inset 0 1px #ffffff20, 0 3px var(--game-ink);
+  text-align: center;
+  font-weight: 700;
+}
+:root:not([data-links="underline"]) .farm-page .farm-entry-secondary:hover { text-decoration: none; }
+@media (width < 640px) { .farm-entry-actions { inline-size: 100%; } }
+
+.farm-stage { display: grid; min-inline-size: 0; gap: var(--farm-gap); }
+.farm-page .game-page :is(.farm-stage-head, .farm-stage-silo, .farm-stage-empty, .farm-order-card) {
+  --farm-stage-rim: var(--idle-accent);
+  position: relative;
+  isolation: isolate;
+  padding: var(--farm-padding);
+  padding-block-end: calc(var(--farm-padding) + 4px);
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.farm-page .game-page :is(.farm-stage-head, .farm-stage-silo, .farm-stage-empty, .farm-order-card)::before,
+.farm-page .game-page :is(.farm-stage-head, .farm-stage-silo, .farm-stage-empty, .farm-order-card)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -2;
+  clip-path: var(--farm-cut);
+  background: linear-gradient(var(--farm-stage-rim), var(--border-soft) 64%, var(--border-soft) calc(100% - 4px), var(--game-ink) 0);
+}
+.farm-page .game-page :is(.farm-stage-head, .farm-stage-silo, .farm-stage-empty, .farm-order-card)::after {
+  inset: 2px 2px 6px;
+  z-index: -1;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--farm-stage-rim) 8%, var(--surface)), var(--surface) 60%);
+  box-shadow: inset 0 2px #ffffff20;
+}
+.farm-page .game-page .farm-order-card:not([data-ready]) { --farm-stage-rim: var(--border-soft); }
+.farm-page .game-page .farm-order-card[data-ready] { --farm-stage-rim: var(--game-gold); }
+.farm-stage-head, .farm-stage-empty {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+.farm-stage-head > div { flex: 1 1 15rem; min-inline-size: 0; }
+.farm-stage-head p, .farm-stage-empty p { color: var(--muted); font-size: var(--type-ui); }
+.farm-stage-silo h2 { margin-block-end: .45rem; }
+.farm-orders-done {
+  padding: .35rem .65rem;
+  background: var(--idle-frame);
+  border-radius: 4px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.farm-order-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--farm-gap);
+}
+@media (forced-colors: active) {
+  .farm-entry-secondary { border-color: ButtonText; }
+  .farm-page .game-page .farm-order-card[data-ready] { border: 2px solid Highlight; }
 }

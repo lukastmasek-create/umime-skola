@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { getBaseText } from "../../i18n/base.ts";
+import { drawCitySprite } from "../../components/idle/city-render.ts";
 import { DESTINATIONS, MODULES, SHIPS } from "./base.ts";
 import { CITY_ITEMS } from "./city.ts";
 
@@ -52,12 +53,25 @@ test("Město: jedinečná id, jazyky a každá budova je vidět (obrázek nebo p
   }
 });
 
-test("Město: každá budova má ikonu v nabídce", () => {
-  const src = readFileSync("src/components/idle/CityGame.tsx", "utf8");
-  const block = src.slice(src.indexOf("const EMOJI"), src.indexOf("};", src.indexOf("const EMOJI")));
-  const icons = new Set([...block.matchAll(/\b([a-z_]+): "/g)].map((m) => m[1]));
-  const missing = CITY_ITEMS.filter((i) => !icons.has(i.id)).map((i) => i.id);
-  assert.deepEqual(missing, []);
+test("Město: každá budova má v nabídce použitelný náhled", () => {
+  const { sprites } = JSON.parse(readFileSync("public/city/sprites/manifest.json", "utf8")) as { sprites: string[] };
+  const tiles: Record<string, string> = { road: "road_3", rail: "rail_x", crossing: "crossing_x" };
+  let draws = 0;
+  const canvas = new Proxy({}, {
+    get(_ctx, key) {
+      if (key === "createLinearGradient" || key === "createRadialGradient") return () => ({ addColorStop() {} });
+      return () => { if (key === "fill" || key === "fillRect" || key === "stroke") draws++; };
+    },
+  }) as CanvasRenderingContext2D;
+  for (const { id } of CITY_ITEMS) {
+    const sprite = tiles[id] ?? id;
+    if (sprites.includes(sprite)) assert.ok(existsSync(`public/city/sprites/${sprite}.png`), sprite);
+    else {
+      draws = 0;
+      drawCitySprite(canvas, sprite, 640, 480);
+      assert.ok(draws > 0, sprite);
+    }
+  }
 });
 
 test("Základna: každý modul, loď a cíl má obrázek v public/", async () => {
