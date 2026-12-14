@@ -94,7 +94,7 @@ module.exports = {
       [1, "Kolik čtvrtin je v celku?", "4", ["2", "3", "8"], "Celek má 4 čtvrtiny."],
       [1, "Kolik polovin je v celku?", "2", ["1", "3", "4"], "Celek má 2 poloviny."],
       [1, "Co je dvě čtvrtiny?", "polovina", ["čtvrtina", "celek", "třetina"], "2/4 = 1/2."],
-      [1, "Který zlomek značí polovinu?", "1/2", ["1/4", "2/4", "1/3"], "1/2 je polovina."],
+      [1,"Který zlomek značí polovinu?","1/2",["1/4","3/4","1/3"],"Polovinu získáš rozdělením celku na dvě stejné části. Jedna z nich je 1/2."],
       [2, "Co je 3 čtvrtiny z celku?", "tři čtvrtiny", ["jedna čtvrtina", "polovina", "celek"], "3/4 je tři čtvrtiny."],
       [2, "Kolik je 1/4 + 1/4?", "2/4", ["1/2 + 1", "1/8", "2/8"], "1/4 + 1/4 = 2/4 = 1/2."],
       [2, "Kolik je 1/2 + 1/2?", "celek", ["polovina", "čtvrtina", "dvě poloviny"], "1/2 + 1/2 = celek."],

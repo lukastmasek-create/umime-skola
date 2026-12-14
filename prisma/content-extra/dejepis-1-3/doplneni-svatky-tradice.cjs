@@ -84,7 +84,7 @@ module.exports = { extra: {
   // ---------------- Minulost, přítomnost, budoucnost ----------------
   "dej-1-minulost-pritomnost": [
     // obtížnost 1 (potřeba 1)
-    [1, "Co se stane příští týden?", "budoucnost", ["minulost", "přítomnost", "včera"], "Co teprve přijde, je budoucnost."],
+    [1,"Která věta říká, co se teprve stane?","Příští týden pojedu na výlet.",["Včera jsem byl na výletě.","Právě teď jsem na výletě.","Minulý týden jsem jel na výlet."],"Příští týden je teprve před námi. Včera a minulý týden už byly."],
 
     // obtížnost 2 (potřeba 1)
     [2, "Kolik dní má jeden týden?", "sedm", ["pět", "deset", "dvanáct"], "Týden má sedm dní."],

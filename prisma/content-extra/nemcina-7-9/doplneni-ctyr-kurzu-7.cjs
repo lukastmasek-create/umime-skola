@@ -57,7 +57,7 @@ module.exports = { extra: {
 
   "nj-7-trennbare-verben": [
     [1, "Co znamená einschlafen?", "usnout", ["probudit se", "vstát", "spát"], "ein- + schlafen."],
-    [1, "Co znamená mitkommen?", "jít s sebou", ["odejít", "přijít", "přijet"], "mit- + kommen."],
+    [1,"Kamarád se chystá do kina a ptá se tě: „Willst du mitkommen?“ Co tím myslí?","Chceš jít se mnou?",["Chceš už odejít?","Půjdeš tam místo mě?","Počkáš na mě doma?"],"„Mitkommen“ znamená jít s někým. „Willst du mitkommen?“ je pozvání, aby ses přidal."],
     [1, "Co znamená aufmachen?", "otevřít", ["zavřít", "uklidit", "zamknout"], "auf- + machen."],
 
     [2, "Co znamená zumachen?", "zavřít", ["otevřít", "zamknout", "rozbít"], "zu- + machen."],

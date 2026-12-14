@@ -36,7 +36,7 @@ module.exports = {
       [4, "Co znamená značka Dej přednost v jízdě?", "musíme počkat na vozidla s přednostním právem", ["můžeme jet bez zastavení", "můžeme jet rychleji", "můžeme předjíždět"], "Značka ukládá povinnost dát přednost."],
       [4, "Jak se jmenuje místo, kde se stýká více silnic?", "křižovatka", ["náměstí", "lávka", "park"], "Křižovatka je místo spojení silnic."],
       [5, "Proč se nemá přecházet silnici mezi zaparkovanými auty?", "řidič tě nemusí vidět a může vyjet vozidlo", ["auta tam nesmějí stát", "je tam nejlepší výhled", "není to zakázáno"], "Mezi auty tě nemusí řidič vidět."],
-      [5, "Co dělat, když řidič na přechodu zastaví a mává?", "počkat, až projede, a pak přejít", ["běžet přes silnici", "křičet na řidiče", "nastoupit do jeho auta"], "Vždy se ujistíme, že je bezpečno."],
+      [5,"U přechodu zastaví jedno auto. Řidič na tebe mává. Co uděláš ještě před prvním krokem do silnice?","Rozhlédnu se a ověřím, že je bezpečno.",["Rozběhnu se rovnou před auto.","Dívám se jen na mávajícího řidiče.","Sleduji jen svoje boty."],"Řidič může zastavit, ale v jiném pruhu může jet další auto. Než vstoupíme na přechod, zkontrolujeme provoz z obou stran."],
       [5, "Co znamená značka se zkříženými koleji?", "železniční přejezd", ["zákaz vjezdu", "konec obce", "objízdná trasa"], "Značka upozorňuje na přejezd přes koleje."],
       [5, "Co je bezpečná vzdálenost v dopravě?", "dostatečný odstup od vozidla vpředu", ["co nejblíž k autu", "uprostřed kolony", "v místě zastávky"], "Odstup umožní včas zastavit."],
     ],

@@ -348,10 +348,10 @@ module.exports = {
       grade: 2,
       qs: [
         [1, "Jak se anglicky řekne slunečno?", "sunny", ["rainy", "windy", "snowy"], "Sunny je slunečno."],
-        [1, "Jak se anglicky řekne prší?", "rainy", ["sunny", "cloudy", "windy"], "Rainy je deštivo."],
+        [1,"Jaké slovo doplníš do „a … day“, aby to znamenalo „deštivý den“?","rainy",["sunny","cloudy","windy"],"„Rainy“ znamená deštivý. Když chceš říct, že právě prší, řekneš „It’s raining.“"],
         [1, "Jak se anglicky řekne zataženo?", "cloudy", ["sunny", "snowy", "windy"], "Cloudy je zataženo."],
         [2, "Jak se anglicky řekne větrno?", "windy", ["cloudy", "rainy", "snowy"], "Windy je větrno."],
-        [2, "Jak se anglicky řekne sněží?", "snowy", ["windy", "sunny", "foggy"], "Snowy je sněžení."],
+        [2,"Jak se anglicky řekne „zasněžený“ ve spojení „zasněžený kopec“?","snowy",["windy","sunny","foggy"],"„A snowy hill“ je zasněžený kopec. „It’s snowing“ znamená, že právě sněží."],
         [2, "Jak se anglicky řekne horko?", "hot", ["warm", "cold", "cool"], "Hot je horko."],
         [3, "Jak se anglicky řekne zima (chladno)?", "cold", ["hot", "warm", "sunny"], "Cold je zima."],
         [3, "Jak se anglicky řekne mlha?", "fog", ["wind", "rain", "cloud"], "Fog je mlha."],

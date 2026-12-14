@@ -8,7 +8,7 @@ module.exports = { extra: {
     [1, "Kde čekáme na autobus?", "na zastávce", ["na přechodu", "v obchodě", "na mostě"], "Vozidlo zastaví na zastávce."],
     [2, "Co znamená značka s bílým klíčem na modrém podkladu?", "dálnice", ["parkoviště", "zákaz vjezdu", "pěší zóna"], "Dálnice je pro rychlá vozidla."],
     [2, "Čím jezdí tramvaj?", "po kolejích", ["po vodě", "vzduchem", "po dálnici"], "Tramvaj je kolejové vozidlo."],
-    [3, "Co znamená žlutá přerušovaná čára na silnici?", "přechod pro chodce", ["hranice obce", "okraj vozovky", "dálnice"], "Zebra na přechodu."],
+    [3,"Co znamená přerušovaná žlutá čára podél okraje vozovky v Česku?","zákaz stání",["přechod pro chodce","vyhrazené parkoviště","přejezd pro cyklisty"],"Žlutá přerušovaná čára u okraje vozovky zakazuje stání. Přechod pro chodce poznáš podle širokých pruhů přes vozovku."],
     [4, "Které vozidlo má přednost při jízdě se sirénou?", "sanitka, hasiči a policie", ["autobus", "osobní auto", "kolo"], "Vozidla s právem přednostní jízdy."],
     [5, "Proč nesmíme telefonovat při řízení?", "rozptyluje to pozornost řidiče", ["ničí to motor", "je to drahé", "ruší to rádio"], "Pozornost patří silnici."],
     [5, "Co je to dálniční známka?", "poplatek za jízdu po dálnici", ["vstupenka do muzea", "nálepka na auto", "doklad o pojištění"], "V ČR od 2021 elektronická."],

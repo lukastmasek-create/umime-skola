@@ -125,7 +125,7 @@ module.exports = {
     "mat-9-pravdepodobnost-kombinatorika": [
       [      1, "Kolik je možných výsledků při hodu mincí?", "2", ["1","3","4"], "Panna, orel."],
       [      2, "Kolik různých pořadí má 3 osoby?", "6", ["3","9","12"], "3! = 6."],
-      [      3, "Pravděpodobnost, že z balíčku 52 karet vytáhneš eso, je?", "1/13", ["1/4","4/52","1/52"], "4 esa z 52 = 1/13."],
+      [3,"V balíčku 52 karet jsou 4 esa. Jaká je pravděpodobnost, že při náhodném vytažení jedné karty získáš eso?","1/13",["1/4","1/26","1/52"],"Ze 52 stejně pravděpodobných výsledků jsou 4 příznivé. Zlomek 4/52 zkrátíme čtyřmi na 1/13."],
       [      3, "Kolik různých dvojic lze vybrat ze 4 osob?", "6", ["8","4","12"], "C(4,2) = 6."],
       [      4, "Kolik je 5! ?", "120", ["60","24","720"], "5 · 4 · 3 · 2 · 1 = 120."],
       [      4, "Pravděpodobnost, že padne dvojka nebo šestka na kostce, je?", "1/3", ["1/6","1/2","2/3"], "2 příznivé z 6."],

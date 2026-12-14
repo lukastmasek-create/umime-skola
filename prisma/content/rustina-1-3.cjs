@@ -136,7 +136,7 @@ module.exports = {
         [2,"Jak se rusky řekne: rajče?","помидор",["картошка","вишня","груша"],"rajče = помидор."],
         [2,"Jak se rusky řekne: jahoda?","клубника",["яблоко","вишня","морковь"],"jahoda = клубника."],
         [3,"Jak se rusky řekne: hruška?","груша",["банан","морковь","яблоко"],"hruška = груша."],
-        [3,"Jak se rusky řekne: třešeň?","вишня",["картошка","клубника","яблоко"],"třešeň = вишня."],
+        [3,"Jak se rusky řekne „višeň“?","вишня",["картошка","клубника","яблоко"],"Višeň je rusky „вишня“. Sladké třešni se říká „черешня“."],
         [3,"Jak se rusky řekne: mrkev?","морковь",["помидор","банан","лук"],"mrkev = морковь."],
         [4,"Jak se rusky řekne: brambory?","картошка",["вишня","лук","груша"],"brambory = картошка."],
         [4,"Co znamená лук?","cibule",["třešeň","banán","mrkev"],"лук = cibule."],

@@ -158,17 +158,7 @@ module.exports = {
         ],
         "снять – svléknout."
       ],
-      [
-        5,
-        "Co znamená слово одежда?",
-        "oblečení",
-        [
-          "obuv",
-          "pokrývka hlavy",
-          "šperk"
-        ],
-        "одежда – oblečení."
-      ]
+      [5,"Co znamená ruské slovo „одежда“?","oblečení",["obuv","pokrývka hlavy","šperk"],"„Одежда“ je souhrnné označení pro oblečení, například bundu, košili nebo kalhoty."]
     ],
     "rj-mestoimeniya": [
       [
