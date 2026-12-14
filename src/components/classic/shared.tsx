@@ -60,13 +60,43 @@ export function useTimer(running: boolean) {
 // waits: let the last answer land, then sweep across the board before swapping.
 export const CLASSIC_LAST_ANSWER_MS = 650;
 const CLASSIC_BOARD_LEAVE_MS = 190;
+const CLASSIC_COVER_LIMIT_MS = 500;
 type ClassicFinishPhase = "play" | "feedback" | "leaving" | "results";
 
 function skipWipe() {
   return prefersReducedMotion() || window.matchMedia("(forced-colors: active)").matches || document.hidden;
 }
 
+// On a busy device the first painted frame can come well after the timer
+// starts. Wait for this board's sheet to cover it, but never stall on lost CSS.
+function afterWipeCover(sheet: HTMLElement, show: () => void) {
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
+  const readyAt = performance.now() + CLASSIC_BOARD_LEAVE_MS;
+  let timer = window.setTimeout(finish, CLASSIC_COVER_LIMIT_MS);
+  function cleanup() {
+    controller.abort();
+    window.clearTimeout(timer);
+  }
+  function finish() {
+    cleanup();
+    show();
+  }
+  function covered(event: AnimationEvent) {
+    if (event.animationName !== "classic-wipe-cover") return;
+    const remaining = readyAt - performance.now();
+    if (event.type === "animationcancel" || skipWipe() || remaining <= 0) return finish();
+    window.clearTimeout(timer);
+    timer = window.setTimeout(finish, remaining);
+  }
+  sheet.addEventListener("animationend", covered, options);
+  sheet.addEventListener("animationcancel", covered, options);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) finish(); }, options);
+  return cleanup;
+}
+
 export function useClassicFinish(complete: boolean, celebrate: boolean): { phase: ClassicFinishPhase; showResults: boolean } {
+  const guideHeading = useContext(ClassicSessionContext)?.guideHeading;
   const [step, setStep] = useState<ClassicFinishPhase>("play");
   const phase = !complete ? "play" : step === "play" && celebrate ? "feedback" : step;
 
@@ -81,11 +111,15 @@ export function useClassicFinish(complete: boolean, celebrate: boolean): { phase
       leave();
       return;
     }
-    const timer = phase === "feedback"
-      ? window.setTimeout(leave, CLASSIC_LAST_ANSWER_MS)
-      : window.setTimeout(() => setStep("results"), CLASSIC_BOARD_LEAVE_MS);
-    return () => window.clearTimeout(timer);
-  }, [complete, phase]);
+    if (phase === "feedback") {
+      const timer = window.setTimeout(leave, CLASSIC_LAST_ANSWER_MS);
+      return () => window.clearTimeout(timer);
+    }
+    const sheet = guideHeading?.current?.closest(".fs-classic")?.querySelector<HTMLElement>(".classic-wipe-sheet");
+    const show = () => setStep("results");
+    if (!sheet || skipWipe()) return show();
+    return afterWipeCover(sheet, show);
+  }, [complete, phase, guideHeading]);
   return { phase, showResults: phase === "results" };
 }
 
