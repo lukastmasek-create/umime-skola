@@ -22,68 +22,13 @@ import {
   type RunnerPlan,
 } from "@/lib/runner";
 import { GameResultStat } from "@/components/arena/GameResultStat";
-import { ANSWER_LETTERS, GameAnswerList } from "@/components/arena/GameAnswerList";
+import { ANSWER_LETTERS } from "@/components/arena/GameAnswerList";
 import { CourseCompanion, useCompanionController } from "@/components/CourseCompanion";
 import { GameFrame, type AnswerResult } from "./classic/shared";
-
-const TXT = {
-  cs: {
-    title: "Matematický běh",
-    intro: "Běž správnou bránou s odpovědí na otázku. Správná brána přidá do party, špatná ubere. Na konci tě čeká boss, kterého porazíš správnými odpověďmi.",
-    back: "Zpět na kurz",
-    crew: "Parta",
-    coins: "Mince",
-    gates: "Brány",
-    boss: "Boss",
-    start: "Spustit",
-    controls: "Ovládání: táhni prstem nebo myší doleva a doprava, nebo klikni na levou či pravou část. Na klávesnici šipky ← →.",
-    bossHint: "Odpověz na otázku, ať boss padne. Špatná odpověď ubere z party.",
-    next: "Pokračovat",
-    right: "Správně",
-    wrongWas: "Správná odpověď:",
-    gained: "+{n} do party",
-    lostN: "−{n} z party",
-    bossHit: "Boss dostal zásah!",
-    bossWrongN: "Boss tě zasáhl: −{n}",
-    won: "Boss padl! Vyhrál jsi.",
-    lost: "Parta je pryč. Zkus to znovu.",
-    again: "Hrát znovu",
-    best: "Nejlepší",
-    xpLabel: "XP",
-    correctN: "Správné odpovědi",
-    crewEnd: "Parta na konci",
-    bossFight: "Souboj s bossem",
-    noData: "Kurz zatím nemá dost otázek pro tuto hru.",
-  },
-  en: {
-    title: "Math Run",
-    intro: "Run through the gate with the right answer. The right gate grows your crew, the wrong one shrinks it. At the end a boss waits — beat it with right answers.",
-    back: "Back to course",
-    crew: "Crew",
-    coins: "Coins",
-    gates: "Gates",
-    boss: "Boss",
-    start: "Start",
-    controls: "Controls: swipe or drag left and right, or tap the left or right side. Keyboard: ← →.",
-    bossHint: "Answer the question to make the boss fall. A wrong answer costs crew.",
-    next: "Continue",
-    right: "Correct",
-    wrongWas: "Correct answer:",
-    gained: "+{n} crew",
-    lostN: "−{n} crew",
-    bossHit: "Boss hit!",
-    bossWrongN: "The boss hit you: −{n}",
-    won: "The boss is down! You won.",
-    lost: "Your crew is gone. Try again.",
-    again: "Play again",
-    best: "Best",
-    xpLabel: "XP",
-    correctN: "Correct answers",
-    crewEnd: "Crew at the end",
-    bossFight: "Boss fight",
-    noData: "This course does not have enough questions for this game.",
-  },
-} as const;
+import { getRunnerText } from "@/i18n/runner";
+import { canSteer, travelGate, type GateStep } from "@/lib/runner-guide";
+import { createRunnerGuide } from "./RunnerGuide";
+import "./runner-guide.css";
 
 type Phase = "ready" | "run" | "boss" | "won" | "lost";
 type Feedback = { id: number; text: string; good: boolean; sub?: string } | null;
@@ -1014,7 +959,7 @@ export function RunnerGame({
   level: number;
 }) {
   const companion = useCompanionController();
-  const t = locale === "en" ? TXT.en : TXT.cs;
+  const t = useMemo(() => getRunnerText(locale), [locale]);
   const fbText = getAnswerFeedbackText(locale);
   const rowCount = runLength(level);
   const [round, setRound] = useState(0);
@@ -1033,10 +978,15 @@ export function RunnerGame({
   const [best, setBest] = useState<Best | null>(null);
   const [coins, setCoins] = useState(0);
 
+  const [lane, setLane] = useState(1);
+  const [step, setStep] = useState<GateStep>("auto");
+  const [guided, setGuided] = useState(false);
+  const [lastMiss, setLastMiss] = useState<number | null>(null);
+  const guideToggle = useRef<HTMLInputElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
   // Ovládání z tlačítek a klávesnice: vyplní je efekt níže (scéna a smyčka).
-  const api = useRef<{ start: () => void; move: (dir: -1 | 1) => void; answer: (i: number) => void; next: () => void } | null>(null);
+  const api = useRef<{ start: () => void; select: (index: number) => void; proceed: () => void; answer: (i: number) => void; next: () => void } | null>(null);
 
   useEffect(() => {
     setBest(readBest("runner", courseSlug, level)); // eslint-disable-line react-hooks/set-state-in-effect
@@ -1055,7 +1005,8 @@ export function RunnerGame({
     const sim = {
       phase: "ready" as Phase,
       d: 0,
-      x: RUNNER_LANES[1],
+      step: "auto" as GateStep,
+      x: RUNNER_LANES[1] as number,
       lane: 1 as 0 | 1 | 2,
       crew: RUNNER_START_CREW,
       nextRow: 0,
@@ -1101,6 +1052,10 @@ export function RunnerGame({
     sun.position.set(-8, 14, 6);
     scene.add(sun);
 
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduced = () => motion.matches || document.documentElement.dataset.motion === "off";
+    const guide = createRunnerGuide();
+    scene.add(guide.root);
     const world = new THREE.Group();
     scene.add(world);
 
@@ -1399,6 +1354,7 @@ export function RunnerGame({
       sim.parts.push({ m, v, life: max, max, kind });
     };
     const burstAt = (pos: THREE.Vector3, n: number) => {
+      if (reduced()) return;
       for (let k = 0; k < n; k++) {
         const a = Math.random() * Math.PI * 2;
         const sp = 1.5 + Math.random() * 3.5;
@@ -1421,6 +1377,7 @@ export function RunnerGame({
       );
     };
     const puffAt = (pos: THREE.Vector3, n: number, smoke: boolean) => {
+      if (reduced()) return;
       for (let k = 0; k < n; k++) {
         addPart(
           new THREE.Mesh(puffGeo, smoke ? smokeMat : dustMat),
@@ -1548,17 +1505,28 @@ export function RunnerGame({
       setCrew(sim.crew);
     };
 
-    const move = (dir: -1 | 1) => {
-      if (sim.phase !== "run") return;
-      const next = Math.min(2, Math.max(0, sim.lane + dir)) as 0 | 1 | 2;
-      if (next === sim.lane) return;
-      sim.lane = next;
-      sim.hopT = 1; // skok do strany
-      sim.hopDir = dir;
+    const changeStep = (value: GateStep) => {
+      if (value === sim.step) return;
+      sim.step = value;
+      setStep(value);
     };
-
+    const select = (index: number) => {
+      if (sim.phase !== "run" || !canSteer(sim.step)) return;
+      if ((index !== 0 && index !== 1 && index !== 2) || index === sim.lane) return;
+      sim.hopDir = Math.sign(index - sim.lane);
+      sim.lane = index;
+      sim.hopT = 1;
+      setLane(index);
+    };
+    const move = (dir: -1 | 1) => select(sim.lane + dir);
+    const proceed = () => {
+      if (sim.phase !== "run") return;
+      if (sim.step === "choose") changeStep("cross");
+      else if (sim.step === "review") changeStep(sim.nextRow < rows.length ? "approach" : "auto");
+    };
     const start = () => {
       if (sim.phase !== "ready") return;
+      changeStep(guideToggle.current?.checked ? "approach" : "auto");
       companion.emit("start");
       setP("run");
     };
@@ -1566,6 +1534,7 @@ export function RunnerGame({
     // Výstřely party do bosse (vizuálně)
     const crowdShots = (c: number) => Math.max(1, Math.ceil(c / 8));
     const shoot = (k: number) => {
+      if (reduced()) return;
       const mesh = new THREE.Mesh(projGeo, projMat);
       const from = new THREE.Vector3(sim.x + (k - 1.5) * 0.4, 1.5, 0.3);
       const to = new THREE.Vector3(0, 3.0, boss.root.position.z + world.position.z + 1.6);
@@ -1609,7 +1578,7 @@ export function RunnerGame({
       setBossIdx(sim.bossIdx);
     };
 
-    api.current = { start, move, answer, next };
+    api.current = { start, select, proceed, answer, next };
 
     // ----- Vstup: tažení/švih a klik na půlky, klávesy
     let drag: { x: number; y: number; target: EventTarget | null } | null = null;
@@ -1638,13 +1607,21 @@ export function RunnerGame({
     };
     const onCancel = () => (drag = null);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") move(-1);
-      else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") move(1);
-      else if (e.key === "Enter" && sim.phase === "ready") start();
+      if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input,textarea,select,[contenteditable=true]")) return;
+      if (sim.phase === "run" && ["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(e.key)) {
+        move(e.key === "ArrowLeft" || e.key.toLowerCase() === "a" ? -1 : 1);
+      } else if (e.repeat) return;
+      else if (sim.phase === "run" && ["1", "2", "3"].includes(e.key)) select(Number(e.key) - 1);
       else if (sim.phase === "boss" && !sim.busy && ["1", "2", "3", "4"].includes(e.key)) answer(Number(e.key) - 1);
-      else if (sim.phase === "boss" && sim.busy && e.key === "Enter") next();
-      else return;
-      if (e.key.startsWith("Arrow")) e.preventDefault();
+      else if (e.key === "Enter" && !target?.closest("button, a, summary")) {
+        if (sim.phase === "ready") start();
+        else if (sim.phase === "run") proceed();
+        else if (sim.phase === "boss" && sim.busy) next();
+        else return;
+      } else return;
+      e.preventDefault();
     };
     host?.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
@@ -1661,11 +1638,12 @@ export function RunnerGame({
       raf = requestAnimationFrame(frame);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      clock += dt;
+      const still = reduced();
+      if (!still) clock += dt;
 
       // Pohyb do stran
       const targetX = RUNNER_LANES[sim.lane];
-      sim.x += (targetX - sim.x) * Math.min(1, dt * 11);
+      sim.x = still ? targetX : sim.x + (targetX - sim.x) * Math.min(1, dt * 11);
       sim.hopT = Math.max(0, sim.hopT - dt / 0.4);
       sim.cheer = Math.max(0, sim.cheer - dt / 0.7);
       sim.stumble = Math.max(0, sim.stumble - dt);
@@ -1673,7 +1651,10 @@ export function RunnerGame({
 
       // Běh
       if (sim.phase === "run") {
-        sim.d += SPEED * dt;
+        const remaining = GATE_HIT_Z - (ROW_START - sim.nextRow * ROW_GAP + sim.d);
+        const travel = travelGate(sim.step, remaining, SPEED * dt);
+        changeStep(travel.step);
+        sim.d += travel.distance;
         // Průchod bránami: řada se vyhodnotí, až doběhne k hrdinovi (její z se blíží k 0 zepředu)
         while (sim.nextRow < rows.length) {
           const rz = ROW_START - sim.nextRow * ROW_GAP + sim.d;
@@ -1697,7 +1678,12 @@ export function RunnerGame({
               puffAt(hp, 10, true);
               sim.stumble = 0.6;
             }
-            if (gate.correct) flash(`${pickPhrase(fbText.cheers, `${row.correctLabel}${sim.crew}`)} ${t.gained.replace("{n}", String(sim.crew - before))}`, true);
+            // Guided stops add no scoring route: the usual collision above is
+            // still the only place where the crew and answer log change.
+            if (sim.step === "cross") {
+              if (sim.crew <= 0) setLastMiss(sim.nextRow - 1);
+              else changeStep("review");
+            } else if (gate.correct) flash(`${pickPhrase(fbText.cheers, `${row.correctLabel}${sim.crew}`)} ${t.gained.replace("{n}", String(sim.crew - before))}`, true);
             else flash(`${pickPhrase(fbText.almost, `${row.correctLabel}${sim.crew}`)} ${t.lostN.replace("{n}", String(before - sim.crew))}`, false, `${t.wrongWas} ${row.correctLabel}`);
             if (sim.crew <= 0) {
               finish(false);
@@ -1714,6 +1700,15 @@ export function RunnerGame({
         }
       }
 
+      const stopped = sim.step === "choose" || sim.step === "review";
+      const running = sim.phase === "run" && !stopped;
+      guide.root.visible = sim.phase === "ready" || (sim.phase === "run" && sim.nextRow < rows.length && sim.step !== "review");
+      guide.update(sim.x, clock, stopped, still);
+      if (still) {
+        sim.hopT = sim.cheer = sim.stumble = sim.shake = sim.pulse = sim.bossShake = sim.bossLunge = 0;
+        sim.face = sim.phase === "ready" || sim.phase === "won" ? 1 : 0;
+        if (sim.bossHp <= 0) sim.bossDown = 1;
+      }
       world.position.z = sim.d;
 
       // Brány se houpou a točí se na nich hvězda; mince se točí a sbírají
@@ -1733,7 +1728,7 @@ export function RunnerGame({
         if (wz > 2.5) {
           c.got = true;
           c.pivot.visible = false;
-        } else if (sim.phase === "run" && wz >= HERO_Z - 0.5 && Math.abs(c.x - sim.x) < 1.1) {
+        } else if (running && wz >= HERO_Z - 0.5 && Math.abs(c.x - sim.x) < 1.1) {
           c.got = true;
           c.pivot.visible = false;
           sim.coins += 1;
@@ -1742,7 +1737,7 @@ export function RunnerGame({
         }
       }
       // Prach za nohama při běhu
-      if (sim.phase === "run") {
+      if (running && !still) {
         sim.dust -= dt;
         if (sim.dust <= 0) {
           sim.dust = 0.06;
@@ -1862,7 +1857,7 @@ export function RunnerGame({
       spGeo.attributes.position.needsUpdate = true;
       sparkles.material.opacity = 0.65 + Math.sin(clock * 5) * 0.25;
       // Rychlost animace běhu dobíhá plynule; mimo běh postavy stojí.
-      sim.runAmt += ((sim.phase === "run" ? 1 : 0) - sim.runAmt) * Math.min(1, dt * 8);
+      sim.runAmt = still ? 0 : sim.runAmt + ((running ? 1 : 0) - sim.runAmt) * Math.min(1, dt * 8);
 
       // Hrdina a parta
       const shakeX = sim.shake > 0 ? Math.sin(clock * 60) * 0.12 * sim.shake : 0;
@@ -1885,7 +1880,7 @@ export function RunnerGame({
       for (let i = 0; i < members.length; i++) {
         const mem = members[i];
         const target = i < want ? 1 : 0;
-        mem.s += (target - mem.s) * Math.min(1, dt * 10);
+        mem.s = still ? target : mem.s + (target - mem.s) * Math.min(1, dt * 10);
         const vis = mem.s > 0.03;
         mem.h.g.visible = vis;
         if (!vis) continue;
@@ -1952,8 +1947,9 @@ export function RunnerGame({
       }
 
       // Kamera sleduje hráče (výš a blíž, ať jsou vidět brány i text)
-      camera.position.set(sim.x * 0.35, 4.9, 8.2);
-      camera.lookAt(sim.x * 0.25, 1.7, -12);
+      const trackX = still ? 0 : sim.x;
+      camera.position.set(trackX * 0.35, 4.9, 8.2);
+      camera.lookAt(trackX * 0.25, 1.7, -12);
       camera.rotation.z += (targetX - sim.x) * 0.02;
 
       renderer.render(scene, camera);
@@ -1969,6 +1965,7 @@ export function RunnerGame({
       window.removeEventListener("pointercancel", onCancel);
       window.removeEventListener("keydown", onKey);
       api.current = null;
+      guide.dispose();
       scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
         if (mesh.geometry) mesh.geometry.dispose();
@@ -2032,8 +2029,14 @@ export function RunnerGame({
     setFeedback(null);
     setResults([]);
     setCoins(0);
+    setLane(1);
+    setStep("auto");
+    setLastMiss(null);
   }
 
+  const rowIndex = step === "review" ? rowsDone - 1 : rowsDone;
+  const row = plan.rows[rowIndex];
+  const gate = row?.gates[lane];
   const bossQ = plan.boss[bossIdx % plan.boss.length];
   const right = results.filter((r) => r.correct).length;
   const stars = runnerStars(right, results.length);
@@ -2061,6 +2064,10 @@ export function RunnerGame({
         <div className="game-instructions flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-[1_1_16rem]">
             <p className="text-sm">⌨️ {t.controls}</p>
+            <label className="rg-toggle">
+              <input ref={guideToggle} type="checkbox" checked={guided} onChange={(e) => setGuided(e.currentTarget.checked)} />
+              <span><strong>{t.guide}</strong> {t.guideHint}</span>
+            </label>
             {best && <p className="mt-2 text-sm text-[var(--faint)]">{t.best}: {"⭐".repeat(best.stars)} · {best.score}</p>}
           </div>
           <button type="button" onClick={() => api.current?.start()} className="arena-btn">
@@ -2068,24 +2075,55 @@ export function RunnerGame({
           </button>
         </div>
       )}
-      {phase === "run" && rowsDone < plan.rows.length && (
-        <div className="arena-panel">
-          <p className="refresh-game-prompt text-lg font-bold">
-            <span className="me-2 inline-block rounded-full bg-[#ffc933] px-2.5 text-base text-[#2a1a6b]">
-              {rowsDone + 1}/{plan.rows.length}
-            </span>
-            {plan.rows[rowsDone].prompt}
-          </p>
-          <GameAnswerList answers={plan.rows[rowsDone].gates.map((gate) => gate.label)} />
-        </div>
+      <div className="rg-track" data-phase={phase} data-step={step}>
+      {phase === "run" && row && (
+        <section className="arena-panel rg-note">
+          <h2 className="refresh-game-prompt" aria-live="polite" aria-atomic="true">
+            <span>{rowIndex + 1}/{plan.rows.length}</span> {row.prompt}
+          </h2>
+          <div className="game-answer-list rg-lanes" role="group" aria-label={t.gates}>
+            {row.gates.map((item, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-pressed={lane === index}
+                disabled={!canSteer(step)}
+                onClick={() => api.current?.select(index)}
+                data-result={step === "review" ? item.correct ? "correct" : index === lane ? "miss" : undefined : undefined}
+              >
+                <b>{ANSWER_LETTERS[index]}</b>
+                <span>{item.label}</span>
+                <span aria-hidden="true">{step === "review" && item.correct ? "✓" : index === lane ? (step === "review" ? "×" : "←") : ""}</span>
+              </button>
+            ))}
+          </div>
+          {step === "review" && (
+            <AnswerFeedback
+              kind={gate.correct ? "correct" : "wrong"}
+              answer={row.correctLabel}
+              explanation={row.explanation}
+              seed={row.prompt}
+              showWhyOnCorrect
+            />
+          )}
+          <div className="rg-control" aria-live="polite">
+            {step === "choose" || step === "review" ? (
+              <button type="button" className="arena-btn" onClick={() => api.current?.proceed()}>
+                {step === "choose" ? t.through + " " + ANSWER_LETTERS[lane] : t.next}
+              </button>
+            ) : (
+              <span>{step === "approach" ? t.approaching + " · " : ""}{t.chosen}: {ANSWER_LETTERS[lane]}</span>
+            )}
+          </div>
+        </section>
       )}
       <div className="arena-panel" style={{ padding: 12 }}>
         <div
           ref={hostRef}
-          className="relative h-[min(calc(100svh_-_16rem),720px)] min-h-[420px] w-full touch-none select-none overflow-hidden rounded-2xl"
+          className="rg-scene relative h-[min(calc(100svh_-_16rem),720px)] min-h-[420px] w-full touch-none select-none overflow-hidden rounded-2xl"
           style={{ background: SKY_CSS }}
         >
-          <div ref={mountRef} className="absolute inset-0" />
+          <div ref={mountRef} aria-hidden="true" className="absolute inset-0" />
           <div className="pointer-events-none absolute inset-x-3 top-3 z-10 mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
             {feedback && (
               <p
@@ -2171,6 +2209,12 @@ export function RunnerGame({
                   <GameResultStat label={t.correctN}>{right}/{results.length}</GameResultStat>
                   <GameResultStat label={t.crewEnd}>{crew}</GameResultStat>
                 </dl>
+                {lastMiss !== null && (
+                  <AnswerFeedback
+                    kind="wrong" answer={plan.rows[lastMiss].correctLabel}
+                    explanation={plan.rows[lastMiss].explanation} seed={plan.rows[lastMiss].prompt}
+                  />
+                )}
                 <div className="game-result-actions">
                   <button type="button" onClick={restart} className="arena-btn">
                     {t.again}
@@ -2184,6 +2228,7 @@ export function RunnerGame({
           )}
         </div>
         {phase === "run" && <p className="mt-3 text-center text-sm text-[var(--muted)]">{t.controls}</p>}
+      </div>
       </div>
     </GameFrame>
     </div>
