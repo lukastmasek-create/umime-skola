@@ -13,9 +13,9 @@ module.exports = {
       [5, "Která řeka tvoří část hranice Slezska s Polskem?", "Odra", ["Morava", "Bečva", "Dyje"], "Odra tvoří část hranice s Polskem."],
     ],
     "zem-4-unesco-cr": [
-      [3, "Jak se jmenuje vesnice s lidovou architekturou na jihu Čech, zapsaná na seznamu UNESCO?", "Holašovice", ["Hluboká", "Lidice", "Vlkov"], "Holašovice jsou vesnická památková rezervace na seznamu UNESCO."],
-      [4, "Jak se jmenuje zámek nad historickým centrem Českého Krumlova, který stojí nad řekou Vltavou?", "Krumlovský zámek", ["Konopiště", "Orlík", "Kost"], "Krumlovský zámek stojí nad historickým centrem a zapsán je na seznamu UNESCO."],
-      [5, "Jak se jmenuje kostel na Zelené hoře u Žďáru nad Sázavou?", "poutní kostel sv. Jana Nepomuckého", ["kostel sv. Víta", "kostel sv. Mikuláše", "kostel Panny Marie Sněžné"], "Kostel na Zelené hoře je zapsán na seznamu UNESCO."],
+      [3,"Ve které jihočeské vesnici zapsané roku 1998 na seznam UNESCO najdeme kolem návsi zdobené statky?","v Holašovicích",["v Hluboké nad Vltavou","v Lidicích","ve Vlkově"],"Tradiční uspořádání návsi se statky a štíty ve stylu selského baroka se dochovalo v Holašovicích."],
+      [4,"Který jihočeský hrad a zámek stojí nad meandrem Vltavy a je součástí historického centra zapsaného na seznamu UNESCO?","hrad a zámek Český Krumlov",["zámek Konopiště","zámek Orlík","hrad Kost"],"V Českém Krumlově se chrání zámecký areál spolu s historickým městem. Nejde o dva samostatné zápisy."],
+      [5,"Kterému světci je zasvěcený poutní kostel na Zelené hoře u Žďáru nad Sázavou?","svatému Janu Nepomuckému",["svatému Vítovi","svatému Mikuláši","svatému Václavovi"],"Kostel věnovaný Janu Nepomuckému navrhl Santini. Na seznamu UNESCO je od roku 1994."],
     ],
     "zem-4-sousedni-staty": [
       [3, "Jakým jazykem se mluví na Slovensku?", "slovenština", ["polština", "němčina", "maďarština"], "Na Slovensku se mluví slovensky."],

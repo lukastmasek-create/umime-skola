@@ -4,10 +4,10 @@ module.exports = { extra: {
   "fyz-elektrina": [
     [1, "Jak se nazývá přístroj na měření elektrického odporu?", "ohmetr", ["voltmetr", "ampérmetr", "teploměr"], "Odpor měří ohmetr."],
     [4, "Rezistory 2 Ω a 2 Ω jsou zapojeny paralelně. Jaký je celkový odpor?", "1 Ω", ["4 Ω", "2 Ω", "0,5 Ω"], "Dva stejné paralelně = polovina."],
-    [5, "Proč se v domácnosti nepoužívá sériové zapojení spotřebičů?", "vypnutí jednoho by přerušilo proud všem a odpor by byl velký", ["bylo by příliš levné", "nešlo by měřit napětí", "spotřebiče by měly nulový odpor"], "Paralelně má každý plné napětí sítě."],
+    [5,"Dvě lampy mají fungovat nezávisle a každá má dostávat plné napětí zdroje. Proč by se pro ně nehodila jedna společná sériová větev?","při rozpojení jedné lampy zhasnou obě a při svícení se napětí dělí",["obě dostávají plné napětí, ale proud teče jen jednou","obě by vždy svítily i po rozpojení větve","lampy by byly na sobě nezávislé, ale proud by byl nulový"],"V jediné větvi přeruší rozpojení jednoho spínače proud oběma lampami. Navíc se napětí mezi svítící lampy rozdělí."],
     [5, "Žárovka má příkon 60 W a je zapnutá 5 hodin denně. Kolik kWh spotřebuje za 30 dní?", "9 kWh", ["18 kWh", "3 kWh", "30 kWh"], "0,06 kW × 5 h × 30 = 9 kWh."],
     [5, "Jaký proud teče rezistorem 20 Ω připojeným na 10 V?", "0,5 A", ["2 A", "200 A", "0,05 A"], "I = U : R = 10 : 20."],
-    [5, "Proč má pojistka nižší mezní proud než vodiče v obvodu?", "aby se přerušila dřív, než se vodiče přehřejí", ["aby se zvětšil odpor obvodu", "aby zvýšila napětí", "aby se proud nezahříval"], "Pojistka je slabší článek obvodu."],
+    [5,"Proč musí ochrana před nadproudem zohledňovat nejen velikost proudu, ale i dobu jeho průchodu vodičem?","při stejném proudu se za delší čas uvolní více tepla",["proud sám vždy klesne v okamžiku přetížení","odpor každého kovu je po jedné sekundě nulový","uvolněné teplo na době průchodu proudu nezávisí"],"Tepelná energie uvolněná ve vodiči o stálém odporu je při stálém proudu I² · R · t. Dlouhý nadproud proto může vodič přehřát."],
   ],
 
   // ---------------- Teplo a skupenství látek ----------------

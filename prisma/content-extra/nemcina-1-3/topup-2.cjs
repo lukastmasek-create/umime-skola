@@ -4,9 +4,9 @@ module.exports = {
     "nj-1-gruesse": [
       [1,"Jak se řekne německy 'Ahoj'?","Hallo",["Tschüss","Danke","Bitte"],"Hallo = ahoj."],
       [1,"Jak se řekne německy 'Děkuji'?","Danke",["Bitte","Hallo","Tschüss"],"Danke = děkuji."],
-      [2,"Jak se řekne německy 'Na shledanou'?","Auf Wiedersehen",["Guten Morgen","Gute Nacht","Entschuldigung"],"Auf Wiedersehen."],
-      [2,"Jak se řekne německy 'Dobré ráno'?","Guten Morgen",["Guten Abend","Gute Nacht","Hallo"],"Guten Morgen."],
-      [3,"Jak se řekne německy 'Promiňte'?","Entschuldigung",["Danke","Bitte","Tschüss"],"Entschuldigung."]
+      [2,"Jak se řekne německy 'Na shledanou'?","Auf Wiedersehen",["Guten Morgen","Gute Nacht","Entschuldigung"],"Při loučení používáme Auf Wiedersehen. Slovo Wiedersehen znamená opětovné setkání."],
+      [2,"Jak se řekne německy 'Dobré ráno'?","Guten Morgen",["Guten Abend","Gute Nacht","Hallo"],"Morgen s velkým M znamená ráno. Pozdrav Guten Morgen proto patří na začátek dne."],
+      [3,"Omylem někomu šlápneš na nohu. Jak se německy omluvíš slovem „Promiňte“?","Entschuldigung",["Danke","Bitte","Tschüss"],"Entschuldigung vyjadřuje omluvu. Můžeš jej použít i ke zdvořilému oslovení neznámého člověka."]
     ],
     "nj-1-zahlen-1-10": [
       [1,"Jak se řekne německy 'jedna'?","eins",["zwei","drei","vier"],"Eins = jedna."],

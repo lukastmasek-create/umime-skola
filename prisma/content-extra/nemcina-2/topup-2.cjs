@@ -18,11 +18,11 @@ module.exports = {
       [5,"Jak se řekne německy 'šála'?","der Schal",["der Hut","der Mantel","der Pullover"],"Der Schal = šála."]
     ],
     "nj-sein-haben": [
-      [3,"Jak se řekne 'on je' německy?","er ist",["er hat","er sind","er bin"],"Er ist."],
-      [3,"Jak se řekne 'vy jste' (formálně) německy?","Sie sind",["Sie haben","Sie habt","Sie bin"],"Sie sind."],
-      [4,"Jak se řekne 'ona má' německy?","sie hat",["sie haben","sie ist","sie habt"],"Sie hat."],
-      [4,"Jak se řekne 'vy máte' (neformálně, více osob) německy?","ihr habt",["ihr seid","ihr hat","ihr haben"],"Ihr habt."],
-      [5,"Jak se řekne 'jsme mladí' německy?","wir sind jung",["wir haben jung","wir jung sind","wir sein jung"],"Wir sind jung."]
+      [3,"Jak se řekne 'on je' německy?","er ist",["er hat","er sind","er bin"],"Er znamená „on“. Tvar ist patří ke slovesu sein (být), hat ke slovesu haben (mít)."],
+      [3,"Jak se řekne 'vy jste' (formálně) německy?","Sie sind",["Sie haben","Sie habt","Sie bin"],"Při vykání piš Sie s velkým S. Přítomný tvar od sein je v tomto spojení sind."],
+      [4,"Jak se řekne 'ona má' německy?","sie hat",["sie haben","sie ist","sie habt"],"Ke třetí osobě jednotného čísla sie se u slovesa haben pojí tvar hat."],
+      [4,"Jak se řekne 'vy máte' (neformálně, více osob) německy?","ihr habt",["ihr seid","ihr hat","ihr haben"],"Více lidem, kterým tykáš, říkáš ihr. K tomuto zájmenu patří u haben tvar habt."],
+      [5,"Jak se řekne 'jsme mladí' německy?","wir sind jung",["wir haben jung","wir jung sind","wir sein jung"],"Wir znamená „my“. Za ním stojí tvar sind slovesa být, poté vlastnost jung (mladí)."]
     ],
     "nj-monate-jahreszeiten": [
       [3,"Jak se řekne německy 'květen'?","Mai",["März","Juni","Juli"],"Mai = květen."],

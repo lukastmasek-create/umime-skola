@@ -125,17 +125,7 @@ module.exports = {
         ],
         "10 − 4 = 6."
       ],
-      [
-        4,
-        "Jak se rusky řekne „nula“?",
-        "ноль",
-        [
-          "один",
-          "два",
-          "десять"
-        ],
-        "Ноль – 0."
-      ],
+      [4,"Přiřaď číselné zápisy ve stejném pořadí: „девять“, „десять“.","9 → 10",["10 → 9","9 → 2","2 → 10"],"Číslo 9 se rusky čte „девять“. Číslo 10 se rusky čte „десять“."],
       [
         4,
         "Co znamená „один, два, три“?",
@@ -863,17 +853,7 @@ module.exports = {
         ],
         "15."
       ],
-      [
-        3,
-        "Co znamená „семнадцать“?",
-        "17",
-        [
-          "7",
-          "27",
-          "70"
-        ],
-        "17."
-      ],
+      [3,"Co znamená „семнадцать“?","17",["7","27","70"],"V číslovce семнадцать poznáš základ od семь (sedm). Celé slovo označuje deset plus sedm."],
       [
         4,
         "Jak se rusky řekne číslo 20?",
@@ -929,39 +909,9 @@ module.exports = {
         ],
         "11."
       ],
-      [
-        3,
-        "Co znamená „четырнадцать“?",
-        "14",
-        [
-          "4",
-          "40",
-          "13"
-        ],
-        "14."
-      ],
-      [
-        3,
-        "Co znamená „восемнадцать“?",
-        "18",
-        [
-          "8",
-          "80",
-          "19"
-        ],
-        "18."
-      ],
-      [
-        1,
-        "Co znamená „тринадцать“?",
-        "13",
-        [
-          "3",
-          "30",
-          "17"
-        ],
-        "13."
-      ],
+      [3,"Co znamená „четырнадцать“?","14",["4","40","13"],"Четырнадцать je deset plus čtyři. Čtyřicet se naopak řekne сорок."],
+      [3,"Co znamená „восемнадцать“?","18",["8","80","19"],"Восемнадцать je deset plus osm. Osm desítek by bylo восемьдесят."],
+      [1,"Co znamená „тринадцать“?","13",["3","30","17"],"Тринадцать znamená deset plus tři. Tři desítky se řeknou тридцать."],
       [
         5,
         "Jak se rusky řekne číslo 16?",

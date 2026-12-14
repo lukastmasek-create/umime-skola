@@ -180,28 +180,8 @@ module.exports = {
       ],
       "Dreizehn je třináct."
     ],
-    [
-      5,
-      "Jak se německy řekne sto?",
-      "hundert",
-      [
-        "zehn",
-        "tausend",
-        "zwanzig"
-      ],
-      "Hundert je sto."
-    ],
-    [
-      5,
-      "Jak se německy řekne třicet?",
-      "dreißig",
-      [
-        "dreizehn",
-        "dreißiger",
-        "vierzig"
-      ],
-      "Dreißig je třicet."
-    ]
+    [5,"Přiřaď číselné zápisy ve stejném pořadí: „dreizehn“, „sechzehn“.","13 → 16",["16 → 13","13 → 18","18 → 16"],"Číslo 13 se německy čte „dreizehn“. Číslo 16 se německy čte „sechzehn“."],
+    [5,"Přečti německy čísla ve stejném pořadí: 17, 1.","siebzehn → eins",["eins → siebzehn","siebzehn → drei","drei → eins"],"Číslo 17 se německy čte „siebzehn“. Číslo 1 se německy čte „eins“."]
   ],
   "nj-familie": [
     [

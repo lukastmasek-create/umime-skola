@@ -12,11 +12,11 @@ module.exports = {
     ],
     "fyz-magnetismus": [
       [1,"Magnet přitahuje:","železo",["dřevo","plast","vodu"],"Feromagnetické kovy."],
-      [1,"Na každém magnetu jsou:","dva póly",["jeden pól","tři póly","žádné póly"],"Sever a jih."],
+      [1,"Které dva póly rozlišujeme u jednoduchého tyčového magnetu?","severní a jižní",["kladný a záporný","východní a západní","horní a dolní"],"Tyčový magnet se dvěma póly má jeden severní a jeden jižní konec."],
       [2,"Stejnojmenné póly magnetů se:","odpuzují",["přitahují","neovlivňují","spojují"],"Stejné póly se odpuzují."],
       [2,"Magnetické pole kolem vodiče vzniká:","když vodičem prochází elektrický proud",["když je vodič studený","když je vodič z hliníku","když je vodič připojen k zemi"],"Proud vytváří magnetické pole."],
       [3,"Kompas se otáčí podle:","magnetického pole Země",["gravitace","větru","slunečního záření"],"Střelka se orientuje podle pole Země."],
-      [3,"Elektromagnet lze zesílit:","zvýšením počtu závitů nebo proudu",["snížením napětí","zvětšením odporu","ochlazením"],"Více závitů a větší proud = silnější magnet."],
+      [3,"Jak se v ideálním modelu změní pole uvnitř dlouhé cívky bez jádra, když proud vzroste na trojnásobek a cívka se jinak nezmění?","vzroste na trojnásobek",["klesne na třetinu","vzroste na devítinásobek","nezmění se"],"Při stejném počtu závitů a stejné délce je velikost pole v cívce přímo úměrná proudu."],
       [4,"Směr magnetických indukčních čar vně magnetu je od:","severního pólu k jižnímu",["jižního k severnímu","středu k okraji","okraje ke středu"],"Čáry vycházejí ze severního pólu."]
     ],
     "fyz-prace-vykon": [

@@ -2,61 +2,11 @@
 module.exports = {
   "extra": {
     "nj-4-schulfaecher": [
-      [
-        1,
-        "Jak se německy řekne „školní předmět“?",
-        "das Fach",
-        [
-          "die Fächer",
-          "der Unterricht",
-          "die Klasse"
-        ],
-        "das Fach."
-      ],
-      [
-        1,
-        "Jak se německy řekne „francouzština“ (školní předmět)?",
-        "Französisch",
-        [
-          "Frankreich",
-          "Franzose",
-          "Französin"
-        ],
-        "Französisch."
-      ],
-      [
-        1,
-        "Jak se německy řekne „fyzika“?",
-        "Physik",
-        [
-          "Chemie",
-          "Mathematik",
-          "Biologie"
-        ],
-        "Physik."
-      ],
-      [
-        2,
-        "Jak se německy řekne „chemie“?",
-        "Chemie",
-        [
-          "Physik",
-          "Biologie",
-          "Geschichte"
-        ],
-        "Chemie."
-      ],
-      [
-        3,
-        "Jak se německy řekne „výtvarná výchova“?",
-        "Kunst",
-        [
-          "Musik",
-          "Sport",
-          "Werken"
-        ],
-        "Kunst."
-      ],
+      [1,"Jak se německy řekne „školní předmět“?","das Fach",["die Fächer","der Unterricht","die Klasse"],"„das Fach“ znamená „školní předmět“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Fächer“."],
+      [1,"Jak se německy řekne „francouzština“ (školní předmět)?","Französisch",["Frankreich","Franzose","Französin"],"Francouzština je Französisch. Frankreich označuje zemi, Franzose a Französin označují lidi."],
+      [1,"Jak se německy řekne „fyzika“?","Physik",["Chemie","Mathematik","Biologie"],"Název předmětu se píše s velkým P a s y: „Wir haben Physik.“ znamená „Máme fyziku.“"],
+      [2,"Jak se německy řekne „chemie“?","Chemie",["Physik","Biologie","Geschichte"],"Název předmětu se píše s velkým C: „Heute haben wir Chemie.“ znamená „Dnes máme chemii.“"],
+      [3,"Jak se německy řekne „výtvarná výchova“?","Kunst",["Musik","Sport","Werken"],"Kunst znamená umění. Ve školním rozvrhu tímto názvem označujeme výtvarnou výchovu."],
       [
         3,
         "Co znamená der Stundenplan?",
@@ -101,17 +51,7 @@ module.exports = {
         ],
         "Note 1 = jednička."
       ],
-      [
-        5,
-        "Jak se německy řekne „učit se nazpaměť“?",
-        "auswendig lernen",
-        [
-          "auswendig lesen",
-          "wiederholen",
-          "aufschreiben"
-        ],
-        "auswendig lernen."
-      ],
+      [5,"Jak se německy řekne „učit se nazpaměť“?","auswendig lernen",["auswendig lesen","wiederholen","aufschreiben"],"Lernen je učit se. Příslovce auswendig upřesňuje, že si máš něco zapamatovat doslova."],
       [
         5,
         "Co znamená die Hausaufgabe?",
@@ -147,17 +87,7 @@ module.exports = {
       ]
     ],
     "nj-4-freizeit": [
-      [
-        1,
-        "Jak se německy řekne „sportovat“?",
-        "Sport machen",
-        [
-          "Sport spielen",
-          "Sport treiben lassen",
-          "Sport gehen"
-        ],
-        "Sport machen."
-      ],
+      [1,"Jak německy vyjádříš „sportovat“ v běžném významu věnovat se sportu?","Sport machen",["Sport spielen","Sport treiben lassen","Sport gehen"],"Ve spojení Sport machen se machen časuje, například „Ich mache Sport.“ znamená „Sportuji.“"],
       [
         1,
         "Jak se německy řekne „hrát fotbal“?",
@@ -292,61 +222,11 @@ module.exports = {
       ]
     ],
     "nj-5-stadt": [
-      [
-        1,
-        "Jak se německy řekne „radnice“?",
-        "das Rathaus",
-        [
-          "das Krankenhaus",
-          "das Kaufhaus",
-          "das Rathaus nicht"
-        ],
-        "das Rathaus."
-      ],
-      [
-        1,
-        "Jak se německy řekne „kostel“?",
-        "die Kirche",
-        [
-          "der Turm",
-          "das Kloster",
-          "die Kapelle"
-        ],
-        "die Kirche."
-      ],
-      [
-        1,
-        "Jak se německy řekne „náměstí“?",
-        "der Platz",
-        [
-          "die Straße",
-          "der Markt",
-          "die Gasse"
-        ],
-        "der Platz."
-      ],
-      [
-        2,
-        "Jak se německy řekne „most“?",
-        "die Brücke",
-        [
-          "der Weg",
-          "die Kreuzung",
-          "der Tunnel"
-        ],
-        "die Brücke."
-      ],
-      [
-        2,
-        "Jak se německy řekne „muzeum“?",
-        "das Museum",
-        [
-          "die Galerie",
-          "die Bibliothek",
-          "das Theater"
-        ],
-        "das Museum."
-      ],
+      [1,"Jak se německy řekne „radnice“?","das Rathaus",["das Krankenhaus","das Kaufhaus","das Museum"],"„das Rathaus“ znamená „radnice“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Rathäuser“."],
+      [1,"Jak se německy řekne „kostel“?","die Kirche",["der Turm","das Kloster","die Kapelle"],"„die Kirche“ znamená „kostel“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Kirchen“."],
+      [1,"Které německé slovo obecně znamená „náměstí“, ne konkrétně tržiště?","der Platz",["die Straße","der Markt","die Gasse"],"„der Platz“ znamená „náměstí“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Plätze“."],
+      [2,"Jak se německy řekne „most“?","die Brücke",["der Weg","die Kreuzung","der Tunnel"],"„die Brücke“ znamená „most“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Brücken“."],
+      [2,"Jak se německy řekne „muzeum“?","das Museum",["die Galerie","die Bibliothek","das Theater"],"„das Museum“ znamená „muzeum“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Museen“."],
       [
         3,
         "Co znamená die Straße?",
@@ -459,39 +339,9 @@ module.exports = {
         ],
         "Verkäuferin."
       ],
-      [
-        1,
-        "Jak se německy řekne „inženýr“?",
-        "der Ingenieur",
-        [
-          "der Techniker",
-          "der Architekt",
-          "der Mechaniker"
-        ],
-        "der Ingenieur."
-      ],
-      [
-        2,
-        "Jak se německy řekne „programátor“?",
-        "der Programmierer",
-        [
-          "der Informatiker",
-          "der Techniker",
-          "der Designer"
-        ],
-        "der Programmierer."
-      ],
-      [
-        2,
-        "Jak se německy řekne „herec“?",
-        "der Schauspieler",
-        [
-          "der Sänger",
-          "der Maler",
-          "der Tänzer"
-        ],
-        "der Schauspieler."
-      ],
+      [1,"Jak se německy řekne „inženýr“?","der Ingenieur",["der Techniker","der Architekt","der Mechaniker"],"„der Ingenieur“ znamená „inženýr“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Ingenieure“."],
+      [2,"Jak se německy řekne „programátor“?","der Programmierer",["der Informatiker","der Techniker","der Designer"],"„der Programmierer“ znamená „programátor“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Programmierer“."],
+      [2,"Jak se německy řekne „herec“?","der Schauspieler",["der Sänger","der Maler","der Tänzer"],"„der Schauspieler“ znamená „herec“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Schauspieler“."],
       [
         3,
         "Kde pracuje ein Koch?",
@@ -582,61 +432,11 @@ module.exports = {
       ]
     ],
     "nj-6-gesundheit": [
-      [
-        1,
-        "Jak se německy řekne „nachlazení“?",
-        "die Erkältung",
-        [
-          "das Fieber",
-          "der Husten",
-          "die Grippe"
-        ],
-        "die Erkältung."
-      ],
-      [
-        1,
-        "Jak se německy řekne „horečka“ (teplota)?",
-        "das Fieber",
-        [
-          "die Erkältung",
-          "der Schnupfen",
-          "der Schmerz"
-        ],
-        "das Fieber."
-      ],
-      [
-        1,
-        "Jak se německy řekne „zdravý“?",
-        "gesund",
-        [
-          "krank",
-          "müde",
-          "fit"
-        ],
-        "gesund."
-      ],
-      [
-        2,
-        "Jak se německy řekne „kašel“?",
-        "der Husten",
-        [
-          "der Schnupfen",
-          "das Fieber",
-          "der Kopfschmerz"
-        ],
-        "der Husten."
-      ],
-      [
-        2,
-        "Jak se německy řekne „rýma“?",
-        "der Schnupfen",
-        [
-          "der Husten",
-          "die Grippe",
-          "der Hals"
-        ],
-        "der Schnupfen."
-      ],
+      [1,"Jak se německy řekne „nachlazení“?","die Erkältung",["das Fieber","der Husten","die Grippe"],"„die Erkältung“ znamená „nachlazení“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Erkältungen“."],
+      [1,"Jak se německy řekne „horečka“ (teplota)?","das Fieber",["die Erkältung","der Schnupfen","der Schmerz"],"Fieber je středního rodu. Chceš-li říct, že máš horečku, použij spojení „Ich habe Fieber.“"],
+      [1,"Jak se německy řekne „zdravý“ jako přímý protiklad slova krank?","gesund",["krank","müde","traurig"],"Gesund popisuje někoho, kdo není nemocný. Jeho protikladem je krank."],
+      [2,"Jak se německy řekne „kašel“?","der Husten",["der Schnupfen","das Fieber","der Kopfschmerz"],"Husten označuje kašel. Když ho máš, řekneš „Ich habe Husten.“"],
+      [2,"Jak se německy řekne „rýma“?","der Schnupfen",["der Husten","die Grippe","der Hals"],"Schnupfen je rýma. Při popisu příznaků můžeš říct „Ich habe Schnupfen.“"],
       [
         3,
         "Co znamená Ich fühle mich schlecht?",
@@ -727,61 +527,11 @@ module.exports = {
       ]
     ],
     "nj-6-natur": [
-      [
-        1,
-        "Jak se německy řekne „strom“?",
-        "der Baum",
-        [
-          "der Strauch",
-          "die Blume",
-          "das Gras"
-        ],
-        "der Baum."
-      ],
-      [
-        1,
-        "Jak se německy řekne „květina“?",
-        "die Blume",
-        [
-          "der Baum",
-          "das Blatt",
-          "die Wiese"
-        ],
-        "die Blume."
-      ],
-      [
-        1,
-        "Jak se německy řekne „les“?",
-        "der Wald",
-        [
-          "die Wiese",
-          "das Feld",
-          "der Garten"
-        ],
-        "der Wald."
-      ],
-      [
-        2,
-        "Jak se německy řekne „louka“?",
-        "die Wiese",
-        [
-          "das Feld",
-          "der Wald",
-          "der Berg"
-        ],
-        "die Wiese."
-      ],
-      [
-        2,
-        "Jak se německy řekne „pole“?",
-        "das Feld",
-        [
-          "die Wiese",
-          "der Garten",
-          "der Weg"
-        ],
-        "das Feld."
-      ],
+      [1,"Jak se německy řekne „strom“?","der Baum",["der Strauch","die Blume","das Gras"],"„der Baum“ znamená „strom“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Bäume“."],
+      [1,"Jak se německy řekne „květina“?","die Blume",["der Baum","das Blatt","die Wiese"],"„die Blume“ znamená „květina“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Blumen“."],
+      [1,"Jak se německy řekne „les“?","der Wald",["die Wiese","das Feld","der Garten"],"„der Wald“ znamená „les“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Wälder“."],
+      [2,"Jak se německy řekne „louka“?","die Wiese",["das Feld","der Wald","der Berg"],"„die Wiese“ znamená „louka“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Wiesen“."],
+      [2,"Jak se německy řekne „pole“?","das Feld",["die Wiese","der Garten","der Weg"],"„das Feld“ znamená „pole“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Felder“."],
       [
         3,
         "Co znamená der Hügel?",
@@ -848,17 +598,7 @@ module.exports = {
         ],
         "der Müll."
       ],
-      [
-        5,
-        "Jak se německy řekne „třídit odpad“?",
-        "Müll trennen",
-        [
-          "Müll sammeln",
-          "Müll werfen",
-          "Müll kaufen"
-        ],
-        "Müll trennen."
-      ],
+      [5,"Jak se německy řekne „třídit odpad“?","Müll trennen",["Müll sammeln","Müll werfen","Müll kaufen"],"Trennen znamená oddělovat. Ve spojení Müll trennen jde o oddělování odpadu podle druhu."],
       [
         5,
         "Co znamená die Luftverschmutzung?",

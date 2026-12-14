@@ -14,7 +14,7 @@ module.exports = {
       [1,"Jak se řekne francouzsky 'voda'?","l'eau",["le lait","le café","le thé"],"L'eau = voda."],
       [2,"Co znamená 'l'addition' v restauraci?","účet",["jídelní lístek","stůl","sklenice"],"L'addition = účet."],
       [2,"Co znamená 'la carte' v restauraci?","jídelní lístek",["účet","talíř","přání"],"La carte = jídelní lístek."],
-      [3,"Jak se řekne 'Dám si kávu, prosím' francouzsky?","Un café, s'il vous plaît.",["Un thé, merci.","Une bière, s'il vous plaît.","Deux cafés, bonjour."],"Un café, s'il vous plaît."],
+      [3,"Jak se řekne 'Dám si kávu, prosím' francouzsky?","Un café, s'il vous plaît.",["Un thé, merci.","Une bière, s'il vous plaît.","Deux cafés, bonjour."],"Un café je jedna káva. Obrat s’il vous plaît dodá objednávce zdvořilý význam „prosím“."],
       [3,"Co znamená 'l'entrée'?","předkrm",["hlavní jídlo","dezert","nápoj"],"L'entrée = předkrm."]
     ],
     "fr-pridavna-jmena": [

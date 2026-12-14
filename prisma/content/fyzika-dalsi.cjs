@@ -33,19 +33,19 @@ module.exports = {
       grade: 9,
       qs: [
         [1,"Který materiál se přitahuje k magnetu?","Železo",["Dřevo","Plast","Sklo"],"Feromagnetické materiály se magnetem přitahují."],
-        [1,"Kolik pólů má magnet?","Dva (severní a jižní)",["Jeden","Tři","Čtyři"],"Každý magnet má dva póly."],
+        [1,"Kolik magnetických pólů má jednoduchý tyčový magnet?","Dva (severní a jižní)",["Jeden","Tři","Čtyři"],"Na jednom konci tyčového magnetu je severní pól a na druhém jižní."],
         [2,"Co se stane, když přiblížíme dva severní póly k sobě?","Odpudí se",["Přitáhnou se","Nic se nestane","Zničí se"],"Stejné póly se odpuzují."],
         [2,"Co se stane, když přiblížíme severní a jižní pól?","Přitáhnou se",["Odpudí se","Nic se nestane","Vzniknou dva severní póly"],"Různé póly se přitahují."],
         [2,"Jak se nazývá oblast kolem magnetu, kde působí magnetická síla?","Magnetické pole",["Elektrické pole","Gravitační pole","Tepelné pole"],"Magnetické pole je prostor působení magnetu."],
         [3,"Jak se nazývají čáry, které znázorňují magnetické pole?","Indukční čáry (siločáry)",["Vodorovné čáry","Izotermy","Rychlostní čáry"],"Siločáry ukazují směr pole."],
-        [3,"Kam směřuje severní pól střelky kompasu?","K severnímu zemskému pólu",["K jižnímu zemskému pólu","K východu","K západu"],"Severní pól střelky ukazuje k severu."],
-        [3,"Proč kompas ukazuje na sever?","Země je velký magnet",["Kompas je poháněn větrem","Sever je nejteplejší","Působí na něj Měsíc"],"Zemské magnetické pole působí na střelku."],
+        [3,"Kam v Česku přibližně směřuje severní konec vodorovné střelky kompasu daleko od rušivých vlivů?","k magnetickému severu",["vždy přesně k zeměpisnému jihu","k východu","k západu"],"Střelka se orientuje podle místního magnetického pole Země. Od zeměpisného severu se může o malý úhel lišit."],
+        [3,"Proč se volná střelka kompasu v Česku mimo rušivé vlivy natočí přibližně severojižně?","působí na ni magnetické pole Země",["polohu střelky určuje převládající směr větru","střelka směřuje vždy ke Slunci","střelka se natáčí za nejbližším zdrojem tepla"],"Střelka je malý magnet. Natáčí se podle vodorovné složky magnetického pole Země."],
         [3,"Jak se nazývá magnet, který si ponechá magnetismus i po odstranění vnějšího pole?","Trvalý magnet",["Dočasný magnet","Elektromagnet","Neutron"],"Trvalé magnety se nazývají permanentní."],
-        [4,"Jak lze zvýšit sílu elektromagnetu?","Zvětšit počet závitů nebo proud",["Snížit proud","Odstranit jádro","Ochladit cívku na 0 K"],"Počet závitů a proud určují sílu."],
-        [4,"Co je to elektromagnet?","Cívka s proudem a železným jádrem",["Magnet z plastu","Baterie","Rezistor"],"Elektromagnet funguje díky proudu."],
+        [4,"Jak se v ideálním modelu změní velikost pole uvnitř dlouhé cívky bez jádra, když při stejném proudu a délce cívky zdvojnásobíme počet závitů?","zdvojnásobí se",["klesne na polovinu","nezmění se","vzroste na čtyřnásobek"],"V dlouhé cívce je při stejném proudu pole úměrné počtu závitů na jednotku délky. Ten se zdvojnásobí."],
+        [4,"Které tvrzení o elektromagnetu tvořeném cívkou je správné?","pole vzniká proudem v cívce i bez železného jádra",["pole se objeví jedině s železným jádrem","cívka musí být z trvalého magnetu","magnetické pole vytváří výhradně izolace drátu"],"Proud v cívce vytváří magnetické pole. Jádro z měkkého železa ho může zesílit, ale není nezbytné."],
         [4,"Kam směřují siločáry uvnitř tyčového magnetu?","Od jižního k severnímu pólu",["Od severního k jižnímu","Nikam","Kolmo k magnetu"],"Uvnitř magnetu jdou siločáry od S k N."],
-        [5,"Který jev vzniká, když vodič s proudem přiblížíme k magnetce?","Magnetka se vychýlí",["Magnetka se zahřeje","Magnetka se rozpadne","Nic se nestane"],"Vodič s proudem vytváří magnetické pole."],
-        [5,"Co je to elektromagnetická indukce?","Vznik napětí změnou magnetického pole",["Vznik světla","Ohřev vody","Pohyb plynu"],"Změna magnetického toku vyvolá napětí."]
+        [5,"Na vodorovnou střelku kompasu začne kromě zemského pole působit vodorovné pole vodiče stejně silné jako vodorovná složka zemského pole a kolmé k původnímu směru střelky. Jak se po ustálení natočí?","o 45° ze svého původního směru",["o 90° ze svého původního směru","o 180° ze svého původního směru","zůstane v původním směru"],"Dvě stejně velká navzájem kolmá vodorovná pole mají výsledný směr uprostřed mezi oběma směry. Střelka se natočí podle výsledného pole."],
+        [5,"Magnetický tok závity cívky se mění, ale obvod není uzavřený. Který projev elektromagnetické indukce lze očekávat?","vznikne napětí, rozpojeným obvodem ale trvalý proud neteče",["bez uzavřeného obvodu nemůže vzniknout napětí","vznikne proud bez napětí a bez vodivé cesty","vznikne trvalý stejnosměrný proud nezávislý na změně toku"],"Změna magnetického toku vyvolá indukované napětí. Bez uzavřené vodivé cesty nebude obvodem trvale protékat proud."]
       ]
     },
     {

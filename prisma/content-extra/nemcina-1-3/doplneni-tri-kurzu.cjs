@@ -92,28 +92,8 @@ module.exports = {
       ]
     ],
     "nj-1-zahlen-1-10": [
-      [
-        3,
-        "Jaké číslo je elf?",
-        "11",
-        [
-          "12",
-          "10",
-          "7"
-        ],
-        "elf = 11."
-      ],
-      [
-        3,
-        "Jaké číslo je zwölf?",
-        "12",
-        [
-          "11",
-          "20",
-          "2"
-        ],
-        "zwölf = 12."
-      ],
+      [3,"Přiřaď číselné zápisy ve stejném pořadí: „sechs“, „sieben“.","6 → 7",["7 → 6","6 → 9","9 → 7"],"Číslo 6 se německy čte „sechs“. Číslo 7 se německy čte „sieben“."],
+      [3,"Přečti německy čísla ve stejném pořadí: 10, 2.","zehn → zwei",["zwei → zehn","zehn → vier","vier → zwei"],"Číslo 10 se německy čte „zehn“. Číslo 2 se německy čte „zwei“."],
       [
         4,
         "Kolik je drei plus vier?",
@@ -136,28 +116,8 @@ module.exports = {
         ],
         "7 − 4 = 3."
       ],
-      [
-        4,
-        "Jaké číslo je achtzehn?",
-        "18",
-        [
-          "8",
-          "80",
-          "28"
-        ],
-        "achtzehn = 18."
-      ],
-      [
-        5,
-        "Jak se řekne „dvacet jedna“?",
-        "einundzwanzig",
-        [
-          "zwanzigeins",
-          "zwanzigundeins",
-          "einzwanzig"
-        ],
-        "jednotky před desítkami."
-      ],
+      [4,"Přiřaď číselné zápisy ve stejném pořadí: „sechs“, „neun“.","6 → 9",["9 → 6","6 → 1","1 → 9"],"Číslo 6 se německy čte „sechs“. Číslo 9 se německy čte „neun“."],
+      [5,"Přečti německy čísla ve stejném pořadí: 10, 4.","zehn → vier",["vier → zehn","zehn → sechs","sechs → vier"],"Číslo 10 se německy čte „zehn“. Číslo 4 se německy čte „vier“."],
       [
         5,
         "Kolik je zehn geteilt durch zwei?",
@@ -169,17 +129,7 @@ module.exports = {
         ],
         "10 : 2 = 5."
       ],
-      [
-        5,
-        "Jaké číslo je hundert?",
-        "100",
-        [
-          "1000",
-          "10",
-          "110"
-        ],
-        "hundert = 100."
-      ]
+      [5,"Přiřaď číselné zápisy ve stejném pořadí: „fünf“, „zehn“.","5 → 10",["10 → 5","5 → 2","2 → 10"],"Číslo 5 se německy čte „fünf“. Číslo 10 se německy čte „zehn“."]
     ],
     "nj-1-farben": [
       [
@@ -193,28 +143,8 @@ module.exports = {
         ],
         "tráva je zelená."
       ],
-      [
-        3,
-        "Jak se německy řekne „fialová“?",
-        "violett",
-        [
-          "rosa",
-          "grau",
-          "braun"
-        ],
-        "violett."
-      ],
-      [
-        3,
-        "Jak se německy řekne „zlatá“?",
-        "golden",
-        [
-          "silbern",
-          "grau",
-          "weiß"
-        ],
-        "golden."
-      ],
+      [3,"Jak se německy řekne „fialová“?","violett",["rosa","grau","braun"],"Ve větě „Die Blume ist violett“ má květina fialovou barvu. Rosa by znamenalo růžovou."],
+      [3,"Jak se německy řekne „zlatá“?","golden",["silbern","grau","weiß"],"Gold je zlato. Ve větě „Der Ring ist golden“ popisuješ zlatou barvu prstenu."],
       [
         4,
         "Jaká barva vznikne smícháním blau a gelb?",

@@ -138,39 +138,9 @@ module.exports = {
     ]
   ],
   "zem-4-unesco-cr": [
-    [
-      2,
-      "Jak se jmenuje židovská čtvrť v Praze, která je součástí památek UNESCO?",
-      "Josefov",
-      [
-        "Malá Strana",
-        "Vinohrady",
-        "Žižkov"
-      ],
-      "Josefov je pražská židovská čtvrť."
-    ],
-    [
-      3,
-      "Které moravské město s renesančním náměstím je na seznamu UNESCO?",
-      "Telč",
-      [
-        "Hodonín",
-        "Uherské Hradiště",
-        "Opava"
-      ],
-      "Telč je zapsána na seznamu UNESCO."
-    ],
-    [
-      5,
-      "Jak se jmenuje gotický chrám v Kutné Hoře, který je na seznamu UNESCO?",
-      "chrám sv. Barbory",
-      [
-        "katedrála sv. Víta",
-        "kostel Panny Marie",
-        "Týnský chrám"
-      ],
-      "Chrám sv. Barbory je v Kutné Hoře."
-    ]
+    [2,"Jak se nazývá někdejší židovská čtvrť v historickém centru Prahy zapsaném na seznamu UNESCO?","Josefov",["Malá Strana","Vinohrady","Žižkov"],"Josefov je součástí historického centra. K jeho známým památkám patří Starý židovský hřbitov a synagogy."],
+    [3,"Historické centrum kterého města na Vysočině je proslulé barevnými štíty domů a podloubím kolem náměstí?","Telče",["Hodonína","Uherského Hradiště","Opavy"],"V Telči vytvářejí domy s podloubím a zámecký areál celek zapsaný na seznam světového dědictví."],
+    [5,"Který gotický chrám v Kutné Hoře zasvěcený patronce horníků je přímo v názvu zápisu UNESCO?","chrám sv. Barbory",["katedrála sv. Víta","kostel Panny Marie","Týnský chrám"],"Chrám svaté Barbory připomíná význam dolování stříbra. Společně s ním je v zápisu i katedrála v Sedlci."]
   ],
   "zem-4-sousedni-staty": [
     [

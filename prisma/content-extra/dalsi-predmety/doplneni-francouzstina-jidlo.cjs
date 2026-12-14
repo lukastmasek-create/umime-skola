@@ -9,7 +9,7 @@ module.exports = { extra: {
     [1, "Co znamená „le déjeuner“?", "oběd", ["snídaně", "večeře", "svačina"], "déjeuner – oběd."],
 
     [2, "Co znamená „le petit déjeuner“?", "snídaně", ["oběd", "večeře", "dezert"], "petit déjeuner – snídaně."],
-    [2, "Jak se francouzsky řekne „vejce“?", "les œufs", ["les pommes", "les légumes", "les frites"], "œuf – vejce."],
+    [2,"Jak se francouzsky řekne „vejce“ v množném čísle s určitým členem?","les œufs",["les pommes","les légumes","les frites"],"Jedno vejce je „un œuf“. Množné číslo s určitým členem je „les œufs“."],
     [2, "Co znamená „le poisson“?", "ryba", ["maso", "drůbež", "mořské plody"], "poisson – ryba."],
     [2, "Jak se francouzsky řekne „maso“?", "la viande", ["le poisson", "le pain", "le riz"], "viande – maso."],
     [2, "Co znamená „le gâteau“?", "dort, koláč", ["chléb", "sušenka", "zmrzlina"], "gâteau – dort."],

@@ -70,7 +70,7 @@ module.exports = { extra: {
     [1, "Co znamená „Time flies.“?", "Čas letí.", ["Čas se zastavil.", "Mouchy létají.", "Je pozdě."], "Time flies = čas rychle plyne."],
     [1, "Co znamená „It costs an arm and a leg.“?", "Stojí to majlant.", ["Stojí to pár korun.", "Bolí mě ruka.", "Je to zdarma."], "Velmi drahé."],
     [2, "Co znamená „I'm all ears.“?", "Poslouchám, povídej.", ["Mám velké uši.", "Neslyším.", "Jsem unavený."], "Dávám pozor."],
-    [2, "Co znamená „Better late than never.“?", "Lepší pozdě než nikdy.", ["Raději brzy než pozdě.", "Nikdy není pozdě.", "Pozdě je špatně."], "Lepší pozdě než nikdy."],
+    [2,"Co znamená „Better late than never.“?","Lepší pozdě než nikdy.",["Raději brzy než pozdě.","Nikdy není pozdě.","Pozdě je špatně."],"Better znamená „lepší“, late „pozdě“ a than never „než nikdy“. Rčení oceňuje, když se něco nakonec podaří."],
   ],
 
   "aj-9-phrasal-verbs-2": [

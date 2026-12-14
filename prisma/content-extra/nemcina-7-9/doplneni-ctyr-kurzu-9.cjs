@@ -415,72 +415,12 @@ module.exports = {
       ]
     ],
     "nj-9-umwelt": [
-      [
-        1,
-        "Jak se německy řekne „voda“?",
-        "das Wasser",
-        [
-          "die Luft",
-          "der Boden",
-          "das Meer"
-        ],
-        "das Wasser."
-      ],
-      [
-        1,
-        "Jak se německy řekne „slunce“?",
-        "die Sonne",
-        [
-          "der Mond",
-          "der Stern",
-          "die Wolke"
-        ],
-        "die Sonne."
-      ],
-      [
-        1,
-        "Jak se německy řekne „půda“?",
-        "der Boden",
-        [
-          "die Erde",
-          "der Sand",
-          "der Stein"
-        ],
-        "der Boden."
-      ],
-      [
-        2,
-        "Jak se německy řekne „elektřina“?",
-        "der Strom",
-        [
-          "die Energie",
-          "die Leitung",
-          "der Akku"
-        ],
-        "der Strom."
-      ],
-      [
-        2,
-        "Jak se německy řekne „skleníkový plyn“?",
-        "das Treibhausgas",
-        [
-          "der Smog",
-          "der Staub",
-          "die Abgase"
-        ],
-        "das Treibhausgas."
-      ],
-      [
-        2,
-        "Jak se německy řekne „les“ jinak než der Wald (např. v názvu)?",
-        "der Forst",
-        [
-          "die Heide",
-          "der Hain",
-          "die Flur"
-        ],
-        "der Forst."
-      ],
+      [1,"Jak se německy řekne „voda“?","das Wasser",["die Luft","der Boden","das Meer"],"Wasser je středního rodu. Například „ein Glas Wasser“ znamená „sklenice vody“."],
+      [1,"Jak se německy řekne „slunce“?","die Sonne",["der Mond","der Stern","die Wolke"],"„die Sonne“ znamená „slunce“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Sonnen“."],
+      [1,"Který německý výraz znamená „půda“ jako povrch země, na kterém stojíš?","der Boden",["der Himmel","der Sand","der Stein"],"„der Boden“ znamená „půda“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Böden“."],
+      [2,"Jak se německy řekne „elektřina“?","der Strom",["die Energie","die Leitung","der Akku"],"Der Strom může znamenat elektrický proud. Ve spojení Strom sparen jde o šetření elektřinou."],
+      [2,"Jak se německy řekne „skleníkový plyn“?","das Treibhausgas",["der Smog","der Staub","die Abgase"],"„das Treibhausgas“ znamená „skleníkový plyn“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Treibhausgase“."],
+      [2,"Které německé slovo kromě der Wald označuje hospodářsky využívaný les?","der Forst",["die Heide","der Hain","die Flur"],"„der Forst“ znamená „les jinak než der wald“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Forste“."],
       [
         3,
         "Co znamená der Klimawandel?",

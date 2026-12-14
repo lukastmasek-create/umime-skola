@@ -110,7 +110,7 @@ module.exports = {
       [5, "Co znamená \"She must be tired after the long trip\"?", "Musí být unavená po dlouhé cestě (určitě)", ["Musí jít spát po cestě", "Nemusí být unavená", "Bude unavená zítra"], "Must be = jistota (usuzování)."],
     ],
     "aj-7-future-will-going-to": [
-      [1, "Jak tvoříme budoucí čas s \"will\"?", "will + základní tvar", ["will + -ing", "to + základní tvar", "will + 3. tvar"], "Will + základní tvar."],
+      [1,"Jaký tvar následuje po will v prostém budoucím čase?","will + základní tvar",["will + -ing","to + základní tvar","will + 3. tvar"],"Za will následuje základní tvar slovesa bez to. Například „I will go“ znamená „půjdu“."],
       [1, "Jak tvoříme \"going to\"?", "am/is/are + going to + základní tvar", ["going to + -ing", "will + going to", "to + going"], "Be going to + základní tvar."],
       [1, "Jaká je zkrácená forma \"will not\"?", "won't", ["willn't", "wont'", "will't"], "Will not = won't."],
       [1, "Doplň: I … help you with the homework. (pomůžu – spontánně)", "will", ["am going to", "going to", "am"], "Spontánní rozhodnutí = will."],

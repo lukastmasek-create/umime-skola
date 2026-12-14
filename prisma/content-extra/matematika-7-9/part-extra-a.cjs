@@ -28,7 +28,7 @@ module.exports = {
     "mat-7-pomer-umernost": [
       [      1, "Kolik je 3 : 4 jako desetinné číslo?", "0,75", ["0,34","1,33","0,43"], "3 : 4 = 0,75."],
       [      1, "Kolik je 2 : 5 jako procenta?", "40 %", ["25 %","2,5 %","5 %"], "2 : 5 = 0,4 = 40 %."],
-      [      2, "Poměr 4 : 6 zkrať na nejjednodušší tvar.", "2 : 3", ["4 : 6","1 : 2","3 : 2"], "Dělíme dvěma."],
+      [2,"Zapiš poměr 4 : 6 v základním tvaru s nesoudělnými kladnými celými členy.","2 : 3",["3 : 2","1 : 2","1 : 1"],"Největší společný dělitel čísel 4 a 6 je 2. Vyděl oba členy tímto číslem: (4 : 2) : (6 : 2) = 2 : 3."],
       [      2, "Pokud 4 kg stojí 120 Kč, kolik stojí 1 kg?", "30 Kč", ["40 Kč","480 Kč","3 Kč"], "120 : 4 = 30."],
       [      3, "Pokud 5 pracovníků udělá práci za 8 dní, za kolik dní udělá práci 4 pracovníci?", "10 dní", ["6,4 dne","8 dní","12 dní"], "5 · 8 = 40, 40 : 4 = 10."],
       [      3, "Auto ujede 240 km za 3 hodiny. Kolik km ujede za 5 hodin?", "400 km", ["360 km","80 km","720 km"], "240 : 3 = 80, 80 · 5 = 400."],
@@ -118,7 +118,7 @@ module.exports = {
     ],
     "mat-8-mnohoclenny-vzorce": [
       [      1, "Kolik je (a + b)² rozepsáno?", "a² + 2ab + b²", ["a² + b²","a² − 2ab + b²","a + b"], "Vzorec pro druhou mocninu součtu."],
-      [      1, "Kolik je (a − b)(a + b)?", "a² − b²", ["a² + b²","a² − 2ab + b²","(a − b)²"], "Rozdíl čtverců."],
+      [1,"Který výraz vznikne roznásobením součinu (a − b)(a + b) a sloučením stejných členů?","a² − b²",["a² + b²","a² − 2ab + b²","a² + 2ab + b²"],"Roznásobením dostaneš a² + ab − ab − b². Prostřední členy se vyruší a zůstane a² − b²."],
       [      2, "Roznásob (x + 2)(x + 3).", "x² + 5x + 6", ["x² + 6","x² + 5x + 5","x + 5x + 6"], "x² + 3x + 2x + 6."],
       [      2, "Roznásob (x − 1)².", "x² − 2x + 1", ["x² + 1","x² − 1","x² − 2x − 1"], "Vzorec (a − b)²."],
       [      3, "Zjednoduš (2x + 1)(2x − 1).", "4x² − 1", ["4x² + 1","2x² − 1","4x − 1"], "Rozdíl čtverců."],
@@ -129,8 +129,8 @@ module.exports = {
       [      5, "Pro x = 3 vypočítej (x − 1)(x + 1) − x².", "−1", ["1","0","−8"], "8 − 9 = −1."],
     ],
     "mat-8-soumernost-posunuti": [
-      [      1, "Kolik os souměrnosti má úsečka?", "2", ["1","0","4"], "Osa kolmá na úsečku procházející středem a osa samotné úsečky."],
-      [      1, "Co se zobrazí při posunutí?", "všechny body se posunou o stejný vektor", ["bod se otočí","obraz se zrcadlí","nic se nezmění"], "Posunutí má vektor."],
+      [1,"Kolik os souměrnosti má úsečka se dvěma různými krajními body?","2",["1","0","4"],"Úsečka má dvě osy souměrnosti: přímku, na které sama leží, a kolmici vedenou jejím středem."],
+      [1,"Co platí pro každý bod roviny při posunutí o nenulový vektor?","Každý bod se posune o stejný vektor.",["Všechny body zůstanou na místě.","Každý bod se posune o jinou délku.","Všechny body přejdou do jediného bodu."],"Všechny body se pohybují stejným směrem o stejnou vzdálenost. Proto přičítáme ke všem bodům tentýž vektor."],
       [      2, "Bod A (1; 2) posuneme o vektor (3; 1). Nový bod?", "(4; 3)", ["(3; 2)","(4; 1)","(2; 3)"], "(1 + 3; 2 + 1)."],
       [      2, "Bod (−2; 5) zrcadlíme podle osy x. Nový bod?", "(−2; −5)", ["(2; 5)","(5; −2)","(−2; 5)"], "Y se mění na opačnou."],
       [      3, "Bod (3; −1) zrcadlíme podle osy y. Nový bod?", "(−3; −1)", ["(3; 1)","(−1; 3)","(1; −3)"], "X se mění na opačnou."],
@@ -166,11 +166,11 @@ module.exports = {
     ],
     "mat-9-podobnost-goniometrie": [
       [      2, "Podobné trojúhelníky mají poměr stran 1 : 2. Obsah menšího je 5 cm². Obsah většího je?", "20 cm²", ["10 cm²","25 cm²","15 cm²"], "Poměr obsahů 1 : 4."],
-      [      2, "Podobnost: strana 4 cm odpovídá straně 6 cm. Poměr podobnosti?", "2 : 3", ["3 : 2","4 : 6","1 : 2"], "4 : 6 = 2 : 3."],
+      [2,"V prvním obrazci měří strana 4 cm a odpovídající strana ve druhém obrazci 6 cm. Jaký je poměr první délky ke druhé v základním tvaru?","2 : 3",["3 : 2","1 : 2","1 : 1"],"Zachovej pořadí délek, tedy 4 : 6. Největší společný dělitel čísel 4 a 6 je 2. Vyděl oba členy tímto číslem: (4 : 2) : (6 : 2) = 2 : 3."],
       [      3, "Tangens úhlu 45° je?", "1", ["0","√3","1/2"], "tg 45° = sin/cos = 1."],
       [      3, "Sinus úhlu 30° je?", "1/2", ["√3/2","1","0"], "sin 30° = 0,5."],
       [      4, "Pravoúhlý trojúhelník: přepona 10, úhel α, sin α = 0,6. Odvěsna proti α je?", "6", ["8","5","4"], "sin α = protilehlá / přepona, 10 · 0,6 = 6."],
-      [      4, "Stín tyče 2 m je 3 m dlouhý, když tyč je 4 m. Kolik je výška budovy se stínem 12 m?", "8 m", ["6 m","16 m","18 m"], "Poměr tyč : stín je 2 : 3, budova: 12 m stín, výška 2 : 3 = h : 12, h = 8."],
+      [4,"Na vodorovné zemi vrhá svislá tyč vysoká 2 m stín dlouhý 3 m. Ve stejnou chvíli má budova na téže ploše stín dlouhý 12 m. Jak vysoká je budova?","8 m",["6 m","16 m","18 m"],"Stíny porovnej ve stejném pořadí jako výšky: 12 : 3 = 4. Poměr výšek je díky podobnosti stejný. Hledaná výška je 2 · 4 = 8 m."],
       [      5, "Pravoúhlý trojúhelník: α = 30°, přepona 8. Odvěsna přilehlá k α je?", "4√3", ["4","8√3","2√3"], "cos 30° = a / 8, a = 8 · √3/2 = 4√3."],
       [      5, "Jaký je cos α, je-li sin α = 3/5 a α ostrý?", "4/5", ["3/4","5/3","3/5"], "√(1 − 9/25) = 4/5."],
     ],

@@ -49,7 +49,7 @@ module.exports = {
       [4, "Kolik je tg 60°?", "√3", ["√3/3", "1/2", "√2"], "tg 60° = (√3/2) : (1/2) = √3."],
       [4, "Jaká je hodnota cos 150°?", "−√3/2", ["√3/2", "−1/2", "1/2"], "cos 150° = −cos 30° = −√3/2."],
       [4, "Který vztah platí pro kotangens?", "cotg α = cos α / sin α", ["cotg α = sin α / cos α", "cotg α = 1 / sin α", "cotg α = sin α · cos α"], "Kotangens je převrácená hodnota tangens."],
-      [5, "Žebřík dlouhý 10 m se opírá o zeď pod úhlem 60° k zemi. Jak vysoko sahá?", "5√3 m", ["5 m", "10 m", "5√2 m"], "h = 10 · sin 60° = 5√3 m."],
+      [5,"Žebřík o délce 10 m se opírá o svislou zeď. S vodorovnou zemí svírá úhel 60°. Jak vysoko nad zemí je jeho horní konec?","5√3 m",["5 m","10 m","5√2 m"],"Výška je odvěsna proti úhlu 60°. Platí 10 · sin 60° = 10 · √3/2 = 5√3 m."],
       [5, "V pravoúhlém trojúhelníku je přepona 8 cm a úhel α = 60°. Jak dlouhá je přilehlá odvěsna?", "4 cm", ["4√3 cm", "8 cm", "2 cm"], "b = 8 · cos 60° = 4 cm."],
       [5, "Kolik je sin 210°?", "−1/2", ["1/2", "−√3/2", "√3/2"], "sin 210° = −sin 30° = −1/2."],
       [5, "Kolik je cos 300°?", "1/2", ["−1/2", "√3/2", "−√3/2"], "cos 300° = cos 60° = 1/2."],

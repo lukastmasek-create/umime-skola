@@ -14,7 +14,7 @@ module.exports = { extra: {
     [2, "Co znamená „Ça va bien“?", "Mám se dobře.", ["Mám se špatně.", "Jdu dobře.", "Je to dobré."], "bien – dobře."],
     [2, "Jak se francouzsky řekne „na shledanou brzy“?", "à bientôt", ["à demain", "au revoir", "bonne nuit"], "bientôt – brzy."],
 
-    [3, "Co znamená „Je suis tchèque“?", "Jsem Čech.", ["Jsem Francouz.", "Mluvím česky.", "Bydlím v Česku."], "tchèque – český."],
+    [3,"Petr se představí větou „Je suis tchèque.“ Co tím říká?","Jsem Čech.",["Jsem Francouz.","Mluvím česky.","Bydlím v Česku."],"Petr uvádí svou národnost. „Je suis tchèque“ může v jiném kontextu říct i žena ve významu „Jsem Češka“."],
     [3, "Jak se francouzsky řekne „Odkud jsi?“?", "Tu viens d’où ?", ["Où vas-tu ?", "Tu es d’où ?", "Tu viens quand ?"], "venir de – pocházet."],
     [3, "Co znamená „Je viens de Brno“?", "Pocházím z Brna.", ["Jedu do Brna.", "Bydlím v Brně.", "Vracím se z Brna."], "venir de – být z."],
     [3, "Co znamená „Voici mon ami“?", "Tohle je můj kamarád.", ["Tohle je můj bratr.", "Tady bydlí můj kamarád.", "Znáš mého kamaráda?"], "voici – tady je."],
@@ -25,7 +25,7 @@ module.exports = { extra: {
     [4, "Co znamená „Moi aussi“?", "Já také.", ["Já ne.", "Já už ne.", "Já sám."], "aussi – také."],
     [4, "Jak se francouzsky řekne „To je moje sestra“?", "C’est ma sœur.", ["C’est mon sœur.", "C’est ma frère.", "Elle est ma sœur."], "sœur je ženského rodu."],
 
-    [5, "Co znamená „Enchantée“ (se dvěma e)?", "těší mě – říká žena", ["těší mě – říká muž", "na shledanou – říká žena", "dobrý den – říká žena"], "shoda rodu mluvčího."],
+    [5,"Lucie a Paul se představují. Kdo z nich by při písemném pozdravu použil tvar „Enchantée !“ a co znamená?","Lucie: Těší mě!",["Paul: Těší mě!","Lucie: Na shledanou!","Paul: Dobrý den!"],"Při seznamování znamená „Enchanté !“ i „Enchantée !“ česky „Těší mě!“. V ženském rodě píšeme navíc koncové e: „Enchantée !“."],
     [5, "Jak se francouzsky řekne „Nerozumím“?", "Je ne comprends pas.", ["Je ne parle pas.", "Je ne sais pas.", "Je n’entends pas."], "comprendre – rozumět."],
     [5, "Co znamená „Comment dit-on ... en français ?“?", "Jak se řekne ... francouzsky?", ["Jak se to píše francouzsky?", "Jak se to vyslovuje francouzsky?", "Co to znamená francouzsky?"], "dit-on – říká se."],
     [5, "Co znamená „À tout à l’heure“?", "Uvidíme se za chvíli.", ["Uvidíme se zítra.", "Uvidíme se příští týden.", "Na shledanou navždy."], "tout à l’heure – za chvíli."],

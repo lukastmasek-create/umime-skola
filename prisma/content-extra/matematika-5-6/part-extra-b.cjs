@@ -3,7 +3,7 @@ module.exports = {
   extra: {
     "mat-zlomky-pocitani": [
       [      1, "Jaký je součet zlomků 2/7 a 3/7?", "5/7", ["5/14","1/7","6/7"], "2 + 3 = 5, jmenovatel 7."],
-      [      2, "Kolik je 3/4 − 1/2?", "1/4", ["2/4","1/2","3/8"], "3/4 − 2/4 = 1/4."],
+      [2,"Kolik je 3/4 − 1/2?","1/4",["2/4","3/8","3/4"],"Převeď zlomky na společného jmenovatele 4. Počítej s čitateli: 3/4 − 2/4 = 1/4."],
     ],
     "mat-procenta-uvod": [
       [      1, "Kolik procent tvoří dvě poloviny celku?", "100 %", ["50 %","200 %","25 %"], "2 · 50 % = 100 %."],
@@ -26,7 +26,7 @@ module.exports = {
       [      1, "Kolik je 5 · 0,2?", "1", ["0,1","10","2"], "5 · 0,2 = 1."],
     ],
     "mat-trojuhelniky": [
-      [      1, "Který trojúhelník má dvě stejně dlouhé strany?", "rovnoramenný", ["rovnostranný","pravoúhlý","tupoúhlý"], "Rovnoramenný má dvě ramena stejná."],
+      [1,"Jak podle délek stran nazýváme trojúhelník, který má právě dvě strany stejně dlouhé a třetí jinak dlouhou?","rovnoramenný",["rovnostranný","různostranný","nelze určit"],"Dvě stejně dlouhé strany jsou ramena. Třetí má jinou délku, takže trojúhelník je rovnoramenný, nikoli rovnostranný."],
       [      1, "Kolik úhlů má trojúhelník?", "3", ["2","4","6"], "Trojúhelník má tři vnitřní úhly."],
     ],
     "mat-poradi-operaci": [

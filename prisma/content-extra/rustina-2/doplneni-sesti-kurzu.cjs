@@ -79,17 +79,7 @@ module.exports = {
         ],
         "рост – vzrůst."
       ],
-      [
-        5,
-        "Jaké je zdrobnělé slovo od голова?",
-        "головка",
-        [
-          "головушка",
-          "головица",
-          "головочка"
-        ],
-        "головка."
-      ]
+      [5,"Které zdrobnělé slovo od голова znamená „hlavička“ a končí na -ка?","головка",["головушка","головной","голова"],"Od slova голова odstraň koncové -а a připoj -ка. Vznikne головка, česky „hlavička“."]
     ],
     "rj-odezhda": [
       [
@@ -295,17 +285,7 @@ module.exports = {
         ],
         "светить – svítit."
       ],
-      [
-        4,
-        "Jak se řekne rusky „Je mi zima“?",
-        "Мне холодно.",
-        [
-          "Я холодный.",
-          "Мне жарко.",
-          "У меня холод."
-        ],
-        "мне холодно."
-      ],
+      [4,"Jak se řekne rusky „Je mi zima“?","Мне холодно.",["Я холодный.","Мне жарко.","У меня холод."],"Pocit zimy vyjádříš pomocí мне (mně) a холодно (chladno). Nepopisuješ tu vlastnost člověka."],
       [
         4,
         "Jak se řekne rusky „Venku je teplo“?",
@@ -352,17 +332,7 @@ module.exports = {
       ]
     ],
     "rj-professii": [
-      [
-        1,
-        "Jak se řekne rusky učitelka (žena)?",
-        "учительница",
-        [
-          "учитель",
-          "ученица",
-          "учительский"
-        ],
-        "учительница."
-      ],
+      [1,"Které ruské podstatné jméno ženského rodu označuje učitelku?","учительница",["учитель","ученица","учительский"],"K mužskému názvu учитель existuje ženská podoba учительница. Ученица by byla žákyně."],
       [
         3,
         "Co znamená Он работает в больнице?",

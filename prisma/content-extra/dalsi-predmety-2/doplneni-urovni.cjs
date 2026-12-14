@@ -121,7 +121,7 @@ module.exports = { extra: {
     [3,"Je ... de Prague.","viens",["suis","ai","vais"],"venir de = pocházet z."],
     [3,"Co znamená Enchanté?","těší mě",["na shledanou","děkuji","promiňte"],"Enchanté = těší mě."],
     [5,"Jak se francouzsky řekne mluvím trochu francouzsky?","Je parle un peu français.",["Je parle bien français.","Je parle français.","Je ne parle pas français."],"un peu = trochu."],
-    [5,"Co znamená Au revoir et à demain?","na shledanou a zítra",["ahoj a dnes","dobrou noc","děkuji a prosím"],"à demain = zítra."],
+    [5,"Spolužačka se loučí slovy „Au revoir et à demain !“. Jak přeložíš celé rozloučení?","Na shledanou, uvidíme se zítra!",["Na shledanou, uvidíme se dnes!","Dobrou noc, uvidíme se za týden!","Děkuji, dobře se vyspi!"],"„Au revoir“ znamená „na shledanou“ a „à demain“ při loučení slibuje další setkání zítra."],
     [4,"Co znamená Je m'appelle Lucie?","jmenuji se Lucie",["jsem Lucie","mám Lucie","znám Lucii"],"s'appeler = jmenovat se."],
     [4,"Jak se francouzsky zeptáš kolik je ti let?","Quel âge as-tu ?",["Ça va ?","Où es-tu ?","Qui es-tu ?"],"Quel âge as-tu?"],
   ],

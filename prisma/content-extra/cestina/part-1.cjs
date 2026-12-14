@@ -44,7 +44,7 @@ module.exports = {
       [3,"Kolikrát tleskneš, když vyslovíš slovo „kamarád“ po slabikách?","3",["2","4","1"],"Vytleskej slovo: ka-ma-rád. Počet slabik: 3."],
       [3,"Kolikrát tleskneš, když vyslovíš slovo „mravenec“ po slabikách?","3",["2","4","1"],"Vytleskej slovo: mra-ve-nec. Počet slabik: 3."],
       [3,"Kolikrát tleskneš, když vyslovíš slovo „jablíčko“ po slabikách?","3",["2","4","5"],"Ve slově „jablíčko“ slyšíme samohlásky „a“, „í“, „o“. Na každou připadá jedna slabika, celkem 3."],
-      [4, "Kolik slabik má slovo kaktus?", "2", ["1", "3", "4"], "kak-tus."],
+      [4,"Spočítej slabiky v každém slově zvlášť. Dodrž pořadí: „kaktus“, „ruka“.","2; 2",["1; 2","2; 3","3; 3"],"kak-tus (2 slabiky). ru-ka (2 slabiky)."],
       [4,"Spočítej slabiky v každém slově zvlášť. Dodrž pořadí: „vlaštovka“, „vlk“.","3 / 1",["2 / 1","3 / 2","1 / 3"],"vlaš-tov-ka (3 slabiky). Slovo „vlk“ má jedinou slabiku se slabikotvorným l."],
       [4,"Spočítej slabiky v každém slově zvlášť. Dodrž pořadí: „jahoda“, „pero“.","3 / 2",["4 / 2","3 / 1","2 / 3"],"ja-ho-da (3 slabiky). pe-ro (2 slabiky)."],
       [4,"Spočítej slabiky v každém slově zvlášť. Dodrž pořadí: „svačina“, „pes“.","3 / 1",["2 / 1","3 / 2","1 / 3"],"sva-či-na (3 slabiky). „pes“ vyslovíme jako jednu slabiku."],

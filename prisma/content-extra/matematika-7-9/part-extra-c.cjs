@@ -38,7 +38,7 @@ module.exports = {
       [      1, "Zjednoduš: 6m + m.", "7m", ["6m²","5m","m"], "Sečteme koeficienty."],
       [      2, "Roznásob: 3(x − 4).", "3x − 12", ["3x − 4","x − 12","3x + 12"], "3 · x − 3 · 4."],
       [      3, "Zjednoduš: 2(a + 3) − (a − 1).", "a + 7", ["a + 5","3a + 7","a − 7"], "2a + 6 − a + 1 = a + 7."],
-      [      4, "Rozlož na součin: 10x + 15y.", "5(2x + 3y)", ["5(2x + 15y)","10(x + 1,5y)","x(10 + 15y)"], "Vytkneme 5."],
+      [4,"Rozlož 10x + 15y vytknutím největšího společného kladného celočíselného dělitele koeficientů.","5(2x + 3y)",["5(2x + 15y)","5(3x + 2y)","5(2x − 3y)"],"Koeficienty 10 a 15 mají největšího společného dělitele 5. Proto 10x + 15y = 5(2x + 3y)."],
       [      5, "Pro x = −1, y = 2 vypočítej x² + xy − y².", "−5", ["3","−1","1"], "1 − 2 − 4 = −5."],
     ],
     "mat-7-statistika-data": [
@@ -113,12 +113,12 @@ module.exports = {
       [      5, "Splátka 1500 Kč měsíčně po 1 roce. Kolik zaplatíš celkem?", "18 000 Kč", ["15 000 Kč","1 500 Kč","12 000 Kč"], "1500 · 12 = 18 000."],
     ],
     "mat-9-pravdepodobnost-kombinatorika": [
-      [      1, "Kolik možných výsledků má hod jednou kostkou?", "6", ["5","7","12"], "Čísla 1 až 6."],
+      [1,"Hodíš jednou kostkou s čísly od 1 do 6. Kolik různých hodnot může ukázat horní stěna?","6",["5","7","12"],"Každé z čísel 1, 2, 3, 4, 5 a 6 může padnout. Možných hodnot je šest."],
       [      2, "Kolik různých trojic lze sestavit z 5 osob (pořadí nerozhoduje)?", "10", ["15","20","60"], "C(5,3) = 10."],
-      [      3, "Pravděpodobnost, že padne sudé číslo na kostce, je?", "1/2", ["1/3","2/3","1/6"], "3 ze 6."],
+      [3,"Hodíme jednou spravedlivou kostkou s čísly 1 až 6. Jaká je pravděpodobnost, že padne číslo dělitelné dvěma?","1/2",["1/6","1/3","2/3"],"Příznivé výsledky: 2, 4, 6. Ze šesti stejně možných výsledků vyhovuje tento počet: 3. Pravděpodobnost je 1/2."],
       [3,"Na polici vedle sebe postavíš 4 různé knihy. Kolik různých pořadí může vzniknout?","24",["6","16","96"],"Po obsazení každého místa je na výběr vždy o jednu možnost méně. Počty možností vynásobíme: 4 · 3 · 2 · 1 = 24."],
       [      4, "Kolik různých slov (i nesmyslných) lze vytvořit z písmen slova MAMA?", "6", ["4","12","24"], "4!/(2!·2!) = 6."],
-      [      5, "Pravděpodobnost, že dvě kostky ukážou stejné číslo, je?", "1/6", ["1/36","1/3","1/2"], "6 příznivých z 36."],
+      [5,"Hodíš dvěma spravedlivými kostkami s čísly 1 až 6. Hody jsou nezávislé. Jaká je pravděpodobnost, že obě ukážou stejné číslo?","1/6",["1/36","1/3","1/2"],"Možných dvojic je 6 · 6 = 36. Vyhovují (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6). Pravděpodobnost je 6/36 = 1/6."],
     ],
     "mat-9-nerovnice": [
       [1,"Vyřeš nerovnici x + 4 < 9.","x < 5",["x > 5","x < 13","x > 13"],"Na obou stranách odečti 4: x < 9 − 4 = 5."],

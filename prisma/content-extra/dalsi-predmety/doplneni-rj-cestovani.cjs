@@ -2,17 +2,7 @@
 module.exports = {
   "extra": {
     "rj-cestovani": [
-      [
-        1,
-        "Co znamená ruské слово такси?",
-        "taxi",
-        [
-          "autobus",
-          "vlak",
-          "loď"
-        ],
-        "такси – taxi."
-      ],
+      [1,"Jaký dopravní prostředek si objednáš, když řekneš „такси“?","taxi",["autobus","vlak","loď"],"„Такси“ je taxi. „Вызвать такси“ znamená zavolat si taxi."],
       [
         1,
         "Jak se rusky řekne „auto“?",
@@ -24,17 +14,7 @@ module.exports = {
         ],
         "машина – auto."
       ],
-      [
-        1,
-        "Co znamená ruské слово метро?",
-        "metro",
-        [
-          "nádraží",
-          "letiště",
-          "přístav"
-        ],
-        "метро – metro."
-      ],
+      [1,"Co označuje v městské dopravě ruské slovo „метро“?","metro",["nádraží","letiště","přístav"],"„Метро“ znamená metro. Spojení „станция метро“ je stanice metra."],
       [
         1,
         "Jak se rusky řekne „mapa“?",
@@ -46,17 +26,7 @@ module.exports = {
         ],
         "карта – mapa."
       ],
-      [
-        1,
-        "Co znamená ruské слово улица?",
-        "ulice",
-        [
-          "náměstí",
-          "most",
-          "park"
-        ],
-        "улица – ulice."
-      ],
+      [1,"Co znamená ruský nápis „улица“ před názvem na mapě města?","ulice",["náměstí","most","park"],"„Улица“ je ulice, zatímco náměstí se rusky řekne „площадь“."],
       [
         1,
         "Jak se rusky řekne „prosím“?",
@@ -68,17 +38,7 @@ module.exports = {
         ],
         "пожалуйста – prosím."
       ],
-      [
-        2,
-        "Co znamená ruské слово ключ?",
-        "klíč",
-        [
-          "kufr",
-          "peněženka",
-          "mapa"
-        ],
-        "ключ – klíč."
-      ],
+      [2,"V hotelu uslyšíš „Вот ваш ключ“. Co dostaneš?","klíč",["kufr","peněženku","mapu"],"„Вот ваш ключ“ znamená „Tady je váš klíč“. V hotelu jde nejspíš o klíč od pokoje."],
       [
         2,
         "Jak se rusky řekne „peníze“?",
@@ -266,17 +226,7 @@ module.exports = {
         ],
         "до – do."
       ],
-      [
-        2,
-        "Co znamená ruské слово багаж?",
-        "zavazadla",
-        [
-          "jízdenka",
-          "pokoj",
-          "průvodce"
-        ],
-        "багаж – zavazadla."
-      ]
+      [2,"Co cestující označuje slovem „багаж“?","zavazadla",["jízdenku","pokoj","průvodce"],"„Багаж“ znamená zavazadla jako celek. Může jít třeba o několik kufrů."]
     ]
   }
 };

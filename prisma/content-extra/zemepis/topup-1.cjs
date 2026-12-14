@@ -10,7 +10,7 @@ module.exports = {
       [2,"Nejvyšší pohoří Moravy je:","Jeseníky",["Beskydy","Chřiby","Javorníky"],"Praděd v Jeseníkách."]
     ],
     "zem-cr-pamatky-mesta": [
-      [1,"Které město je nazýváno městem stovek věží?","Praha",["Brno","Kutná Hora","Telč"],"Praha je město stovek věží."],
+      [1,"Kterému českému městu se tradičně přezdívá stověžatá metropole?","Praze",["Brnu","Kutné Hoře","Telči"],"Přezdívka stověžatá Praha upozorňuje na množství kostelních, městských a dalších věží. Nejde o přesný počet."],
     ],
     "zem-evropa-staty": [
       [1,"Hlavní město Itálie je:","Řím",["Milán","Neapol","Benátky"],"Itálie → Řím."],

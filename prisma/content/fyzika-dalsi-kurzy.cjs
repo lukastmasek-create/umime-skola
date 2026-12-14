@@ -4,13 +4,13 @@ module.exports = {
     { slug: "fyz-elektricky-obvod", title: "Elektrický obvod", desc: "Napětí, proud, odpor a jednoduché elektrické obvody.", section: "Elektřina", grade: 8, qs: [
       [1,"Jaká je jednotka elektrického proudu?","ampér",["volt","ohm","watt"],"Elektrický proud měříme v ampérech."],
       [1,"Jaká je jednotka napětí?","volt",["ampér","ohm","joule"],"Napětí měříme ve voltech."],
-      [2,"Co potřebuje jednoduchý obvod, aby jím procházel proud?","uzavřený obvod",["otevřený obvod","jen vodič","jen žárovku"],"Proud prochází pouze uzavřenou cestou."],
+      [2,"Za jakých podmínek bude žárovkou v jednoduchém obvodu s baterií procházet ustálený proud?","baterie má nenulové napětí a obvod je uzavřený",["stačí rozpojený obvod s nabitou baterií","stačí samotná žárovka bez zdroje","stačí uzavřený obvod s úplně vybitou baterií o nulovém napětí"],"Baterie musí udržovat napětí a přes žárovku musí vést uzavřená vodivá cesta mezi oběma póly."],
       [2,"Který materiál je dobrý vodič?","měď",["guma","sklo","plast"],"Měď vede elektrický proud velmi dobře."],
       [3,"Jaká je jednotka odporu?","ohm",["volt","ampér","watt"],"Elektrický odpor měříme v ohmech."],
-      [3,"Co se stane s proudem při zvětšení odporu a stejném napětí?","zmenší se",["zvětší se","nezmění se vždy na nulu","změní směr"],"Podle Ohmova zákona I = U/R."],
-      [4,"Jak zapojíme ampérmetr?","sériově",["paralelně vždy","mimo obvod","ke zdroji bez vodičů"],"Ampérmetr měří proud procházející větví."],
-      [4,"Jak zapojíme voltmetr?","paralelně",["sériově","do vypínače místo vodiče","mimo obvod"],"Voltmetr měří napětí mezi dvěma body."],
-      [5,"Jaký výkon má spotřebič při napětí 12 V a proudu 2 A?","24 W",["6 W","14 W","120 W"],"Výkon P = U · I = 12 · 2 = 24 W."],
+      [3,"Co se stane s proudem v rezistoru, když při stejném nenulovém napětí vzroste jeho odpor?","zmenší se",["zvětší se","nezmění se","změní směr"],"I = U / R. Při stejném napětí se s rostoucím odporem proud zmenšuje."],
+      [4,"Jak je ve schématu zapojen ampérmetr, který měří proud procházející žárovkou?","sériově se žárovkou",["paralelně k žárovce","do jiné samostatné větve","mimo obvod"],"Oběma prvky má procházet stejný proud, proto jsou ve schématu za sebou v jediné větvi."],
+      [4,"Kde ve schématu najdeš voltmetr, kterým se měří napětí na žárovce?","paralelně k žárovce",["v sérii se žárovkou","v jiné rozpojené větvi","mimo obvod"],"Voltmetr porovnává potenciály na obou koncích žárovky. Proto je připojen paralelně k ní."],
+      [5,"Při stálém stejnosměrném napětí 12 V a proudu 2 A odebírá spotřebič energii po dobu 10 s. Jaký má příkon a kolik energie odebere?","24 W a 240 J",["24 W a 24 J","6 W a 60 J","14 W a 140 J"],"P = U · I = 12 · 2 = 24 W. Za 10 s odebere E = P · t = 24 · 10 = 240 J."],
       [5,"Proč se používá pojistka?","chrání obvod před velkým proudem",["zvyšuje napětí","vyrábí energii","mění proud na světlo"],"Pojistka obvod při nadproudu přeruší."],
     ] },
     { slug: "fyz-teplo-a-teplota", title: "Teplo a teplota", desc: "Teplota, přenos tepla, skupenské změny a tepelná roztažnost.", section: "Energie", grade: 7, qs: [

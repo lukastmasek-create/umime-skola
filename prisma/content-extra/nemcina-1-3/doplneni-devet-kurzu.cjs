@@ -58,13 +58,13 @@ module.exports = { extra: {
   // ---------------- Čísla 11–20 ----------------
   "nj-2-zahlen-11-20": [
     [1, "Jak se německy řekne číslo 11?", "elf", ["zwölf", "zehn", "eins"], "11 = elf."],
-    [2, "Kolik je „vier plus sechs“?", "zehn", ["elf", "neun", "zwölf"], "4 + 6 = 10."],
+    [2,"Který výsledek má příklad „acht plus sechs“?","vierzehn",["elf","zwölf","dreizehn"],"„acht plus sechs“ = 14. Výsledek se německy čte „vierzehn“."],
     [3, "Kolik je „fünf plus sieben“?", "zwölf", ["elf", "zehn", "dreizehn"], "5 + 7 = 12."],
-    [4, "Kolik je „zwölf minus fünf“?", "sieben", ["sechs", "acht", "neun"], "12 − 5 = 7."],
+    [4,"Který výsledek má příklad „achtzehn minus fünf“?","dreizehn",["vierzehn","fünfzehn","sechzehn"],"„achtzehn minus fünf“ = 13. Výsledek se německy čte „dreizehn“."],
     [4, "Jak se německy řekne číslo 16?", "sechzehn", ["sechszehn", "sechzig", "sechs"], "16 = sechzehn (bez s)."],
     [5, "Jaké číslo následuje po „neunzehn“?", "zwanzig", ["achtzehn", "einundzwanzig", "neunzig"], "19 → 20."],
-    [5, "Kolik je „elf plus elf“?", "zweiundzwanzig", ["zwanzig", "zwölf", "einundzwanzig"], "11 + 11 = 22."],
-    [5, "Jak se německy řekne číslo 70?", "siebzig", ["siebenzig", "siebzehn", "siebzigste"], "70 = siebzig."],
+    [5,"Který výsledek má příklad „elf plus acht“?","neunzehn",["dreizehn","vierzehn","fünfzehn"],"„elf plus acht“ = 19. Výsledek se německy čte „neunzehn“."],
+    [5,"Přečti německy čísla ve stejném pořadí: 12, 16.","zwölf → sechzehn",["sechzehn → zwölf","zwölf → achtzehn","achtzehn → sechzehn"],"Číslo 12 se německy čte „zwölf“. Číslo 16 se německy čte „sechzehn“."],
     [5, "Co znamená „die Zahl“?", "číslo", ["číslice", "počet", "součet"], "Die Zahl = číslo."],
   ],
 
@@ -74,7 +74,7 @@ module.exports = { extra: {
     [2, "Který den následuje po „Montag“?", "Dienstag", ["Mittwoch", "Sonntag", "Freitag"], "Po pondělí úterý."],
     [3, "Který den následuje po „Freitag“?", "Samstag", ["Sonntag", "Donnerstag", "Mittwoch"], "Po pátku sobota."],
     [4, "Který den je uprostřed pracovního týdne?", "Mittwoch", ["Dienstag", "Donnerstag", "Montag"], "Mittwoch = středa."],
-    [4, "Jak se německy řekne „o víkendu“?", "am Wochenende", ["im Wochenende", "an Wochenende", "auf Wochenende"], "Am Wochenende."],
+    [4,"Jak se německy řekne „o víkendu“?","am Wochenende",["im Wochenende","an Wochenende","auf Wochenende"],"Am je spojení předložky an a členu dem. O víkendu tedy řekneš am Wochenende."],
     [5, "Jak se německy řekne „V pondělí mám školu.“?", "Am Montag habe ich Schule.", ["Im Montag habe ich Schule.", "An Montag habe ich Schule.", "Auf Montag habe ich Schule."], "U dnů am."],
     [5, "Co znamená „der Werktag“?", "pracovní den", ["svátek", "víkend", "prázdniny"], "Werktag = pracovní den."],
     [5, "Jak se německy řekne „Který den je dnes?“?", "Welcher Tag ist heute?", ["Was Tag ist heute?", "Wie Tag ist heute?", "Welchen Tag ist heute?"], "Welcher Tag = který den."],

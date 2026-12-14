@@ -120,7 +120,7 @@ module.exports = { extra: {
   // ---------------- Have got ----------------
   "aj-have-got": [
     [1, "Co znamená „I have got a dog.“?", "Mám psa.", ["Mám kočku.", "Chci psa.", "Vidím psa."], "Have got = mít."],
-    [2, "Jaký je krátký tvar od „I have got“?", "I've got", ["I'm got", "I have", "I'd got"], "I've got."],
+    [2,"Jaký je krátký tvar od „I have got“?","I've got",["I'm got","I have","I'd got"],"I have se zkrátí na I’ve. Slovo got zůstane beze změny."],
     [3, "Doplň: My brother ... got a new bike.", "has", ["have", "is", "haves"], "My brother has got."],
     [4, "Doplň: They ... got two children.", "have", ["has", "are", "is"], "They have got."],
     [4, "Doplň zápor: He ... got a bike.", "hasn't", ["haven't", "isn't", "don't"], "He hasn't got."],

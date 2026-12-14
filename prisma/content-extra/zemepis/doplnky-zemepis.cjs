@@ -13,8 +13,8 @@ module.exports = {
       [5, "Jak se jmenuje největší řeka, která z Čech teče do Německa?", "Labe", ["Vltava", "Ohře", "Odra"], "Labe vytéká z Krkonoš a teče do Německa."],
     ],
     "zem-cr-pamatky-mesta": [
-      [3, "Kde stojí Lednický zámek?", "na jižní Moravě", ["na Vysočině", "v Krkonoších", "na Šumavě"], "Lednický zámek je na jižní Moravě, ve Valticko-lednickém areálu."],
-      [4, "Které město je proslulé Ústavem Gregora Mendela?", "Brno", ["Olomouc", "Opava", "Ostrava"], "Mendel působil v klášteře v Brně."],
+      [3,"Kde stojí Lednický zámek?","na jižní Moravě",["na Vysočině","v Krkonoších","na Šumavě"],"Zámek v Lednici stojí na jižní Moravě v Lednicko-valtickém areálu. Ten zahrnuje i rozsáhlou upravenou krajinu."],
+      [4,"Ve kterém městě prováděl Gregor Johann Mendel v klášterní zahradě pokusy s hrachem?","v Brně",["v Olomouci","v Opavě","v Ostravě"],"Mendel zkoumal dědičnost znaků hrachu v zahradě augustiniánského opatství na Starém Brně."],
       [5, "Které město leží u soutoku Labe a Orlice?", "Hradec Králové", ["Pardubice", "Litomyšl", "Chrudim"], "Hradec Králové leží u soutoku Labe a Orlice."],
     ],
     "zem-evropa-staty": [

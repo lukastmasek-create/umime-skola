@@ -106,9 +106,9 @@ module.exports = { extra: {
     [1, "Co znamená „Piece of cake“?", "Hračka, snadná věc.", ["Kus dortu k jídlu.", "Něco drahého.", "Velký problém."], "Idiom pro snadnou věc."],
     [4, "Co znamená „I'm feeling under the weather.“?", "Cítím se špatně, je mi mdlo.", ["Je mi zima.", "Prší nade mnou.", "Mám dobrý den."], "Under the weather = necítit se dobře."],
     [4, "Co znamená „Break a leg!“?", "Hodně štěstí!", ["Zlom nohu!", "Ublížil jsem si.", "Běž pryč!"], "Divadelní přání štěstí."],
-    [5, "Co znamená „Once in a blue moon“?", "Velmi zřídka.", ["Každý měsíc.", "Velmi často.", "Jednou za rok v zimě."], "Velmi zřídka."],
-    [5, "Co znamená „Let the cat out of the bag“?", "Prozradit tajemství.", ["Pustit kočku ven.", "Něco ztratit.", "Kupovat zvíře."], "Prozradit tajemství."],
-    [5, "Co znamená „Hit the books“?", "Začít se učit.", ["Uhodit knihu.", "Koupit knihu.", "Zavřít knihu."], "Začít se učit."],
+    [5,"Co znamená „Once in a blue moon“?","Velmi zřídka.",["Každý měsíc.","Velmi často.","Jednou za rok v zimě."],"Obrat once in a blue moon říká, že se něco přihodí jen výjimečně. Neurčuje přesný počet opakování."],
+    [5,"Co znamená anglický idiom „let the cat out of the bag“ v přeneseném smyslu?","Prozradit tajemství.",["Pustit kočku ven.","Něco ztratit.","Kupovat zvíře."],"Kočka uniklá z pytle je obraz pro prozrazené tajemství. Tento obrat se nepřekládá doslova."],
+    [5,"Co znamená „Hit the books“?","Začít se učit.",["Uhodit knihu.","Koupit knihu.","Zavřít knihu."],"Obrat hit the books se používá, když se člověk pustí do učení, třeba před zkouškou."],
   ],
 
   // ---------------- Frázová slovesa ----------------

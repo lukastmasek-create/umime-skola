@@ -103,17 +103,7 @@ module.exports = {
     ]
   ],
   "nj-1-zahlen-1-10": [
-    [
-      1,
-      "Jak se německy řekne: nula?",
-      "null",
-      [
-        "eins",
-        "zehn",
-        "acht"
-      ],
-      "Null je nula."
-    ],
+    [1,"Jak přečteš německy číslo 9?","neun",["sechs","sieben","acht"],"Číslo 9 se německy čte „neun“."],
     [
       1,
       "Jak se německy řekne: první?",
@@ -169,17 +159,7 @@ module.exports = {
       ],
       "Zehn je deset."
     ],
-    [
-      4,
-      "Co znamená null?",
-      "nula",
-      [
-        "jedna",
-        "deset",
-        "dvě"
-      ],
-      "Null je nula."
-    ],
+    [4,"Přiřaď číselné zápisy ve stejném pořadí: „acht“, „fünf“.","8 → 5",["5 → 8","8 → 7","7 → 5"],"Číslo 8 se německy čte „acht“. Číslo 5 se německy čte „fünf“."],
     [
       5,
       "Co znamená drei?",
@@ -742,17 +722,7 @@ module.exports = {
     ]
   ],
   "nj-2-zahlen-11-20": [
-    [
-      1,
-      "Jak se německy řekne: sto?",
-      "hundert",
-      [
-        "zehn",
-        "zwanzig",
-        "tausend"
-      ],
-      "Hundert je sto."
-    ],
+    [1,"Které číslo označuje německé slovo „siebzehn“?","17",["15","16","18"],"Číslo 17 se německy čte „siebzehn“."],
     [
       1,
       "Co znamená siebzehn?",
@@ -775,83 +745,13 @@ module.exports = {
       ],
       "11 + 9 = 20."
     ],
-    [
-      2,
-      "Kolik je zwanzig minus zehn?",
-      "zehn",
-      [
-        "fünf",
-        "zwölf",
-        "zwei"
-      ],
-      "20 − 10 = 10."
-    ],
-    [
-      3,
-      "Jak se německy řekne: třicet?",
-      "dreißig",
-      [
-        "dreizehn",
-        "vierzig",
-        "zwanzig"
-      ],
-      "Dreißig je třicet."
-    ],
-    [
-      3,
-      "Jak se německy řekne: čtyřicet?",
-      "vierzig",
-      [
-        "dreißig",
-        "vierzehn",
-        "fünfzig"
-      ],
-      "Vierzig je čtyřicet."
-    ],
-    [
-      4,
-      "Co znamená dreißig?",
-      "třicet",
-      [
-        "třináct",
-        "třicet dva",
-        "dvacet"
-      ],
-      "Dreißig je třicet."
-    ],
-    [
-      4,
-      "Co znamená vierzig?",
-      "čtyřicet",
-      [
-        "čtrnáct",
-        "čtyři",
-        "padesát"
-      ],
-      "Vierzig je čtyřicet."
-    ],
-    [
-      5,
-      "Co znamená hundert?",
-      "sto",
-      [
-        "deset",
-        "tisíc",
-        "dvacet"
-      ],
-      "Hundert je sto."
-    ],
-    [
-      5,
-      "Co znamená fünfzig?",
-      "padesát",
-      [
-        "patnáct",
-        "pět",
-        "šedesát"
-      ],
-      "Fünfzig je padesát."
-    ]
+    [2,"Který výsledek má příklad „zwanzig minus drei“?","siebzehn",["sechzehn","achtzehn","neunzehn"],"„zwanzig minus drei“ = 17. Výsledek se německy čte „siebzehn“."],
+    [3,"Přiřaď číselné zápisy ve stejném pořadí: „siebzehn“, „vierzehn“.","17 → 14",["14 → 17","17 → 16","16 → 14"],"Číslo 17 se německy čte „siebzehn“. Číslo 14 se německy čte „vierzehn“."],
+    [3,"Přečti německy čísla ve stejném pořadí: 11, 19.","elf → neunzehn",["neunzehn → elf","elf → zwölf","zwölf → neunzehn"],"Číslo 11 se německy čte „elf“. Číslo 19 se německy čte „neunzehn“."],
+    [4,"Přiřaď číselné zápisy ve stejném pořadí: „fünfzehn“, „vierzehn“.","15 → 14",["14 → 15","15 → 17","17 → 14"],"Číslo 15 se německy čte „fünfzehn“. Číslo 14 se německy čte „vierzehn“."],
+    [4,"Přečti německy čísla ve stejném pořadí: 19, 20.","neunzehn → zwanzig",["zwanzig → neunzehn","neunzehn → zwölf","zwölf → zwanzig"],"Číslo 19 se německy čte „neunzehn“. Číslo 20 se německy čte „zwanzig“."],
+    [5,"Přiřaď číselné zápisy ve stejném pořadí: „dreizehn“, „fünfzehn“.","13 → 15",["15 → 13","13 → 17","17 → 15"],"Číslo 13 se německy čte „dreizehn“. Číslo 15 se německy čte „fünfzehn“."],
+    [5,"Přečti německy čísla ve stejném pořadí: 17, 20.","siebzehn → zwanzig",["zwanzig → siebzehn","siebzehn → zwölf","zwölf → zwanzig"],"Číslo 17 se německy čte „siebzehn“. Číslo 20 se německy čte „zwanzig“."]
   ],
   "nj-3-wochentage": [
     [

@@ -2,7 +2,7 @@
 module.exports = {
   extra: {
     "mat-scitani-do-20": [
-      [      2, "Kolik je 15 − 8 + 4?", "11", ["3","19","7"], "15 − 8 = 7, 7 + 4 = 11."],
+      [2,"Kolik je 15 − 8 + 4?","11",["3","19","7"],"Počítej postupně zleva: 15 − 8 = 7, 7 + 4 = 11."],
     ],
     "mat-geometrie-tvary": [
       [      2, "Kolik rohů má šestiúhelník?", "6", ["5","8","12"], "Šestiúhelník má šest rohů."],

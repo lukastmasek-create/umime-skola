@@ -2,13 +2,13 @@
 module.exports = {
   extra: {
     "mat-cisla-do-10": [
-      [      2, "Kolik je 9 − 4 + 1?", "6", ["4","8","14"], "9 − 4 = 5, 5 + 1 = 6."],
+      [2,"Kolik je 9 − 4 + 1?","6",["4","8","7"],"Počítej postupně zleva: 9 − 4 = 5, 5 + 1 = 6."],
     ],
     "mat-scitani-do-20": [
-      [      1, "Kolik je 19 − 9?", "10", ["9","11","28"], "19 − 9 = 10."],
-      [      1, "Kolik je 6 + 13?", "19", ["18","20","7"], "6 + 13 = 19."],
-      [      2, "Kolik je 14 + 3?", "17", ["16","18","11"], "14 + 3 = 17."],
-      [      2, "Kolik je 18 − 7?", "11", ["10","12","25"], "18 − 7 = 11."],
+      [1,"Kolik je 19 − 9?","10",["9","11","13"],"Počítej na číselné ose od 19 o 9 míst doleva. Výsledek je 10. Kontrola: 10 + 9 = 19."],
+      [1,"Kolik je 6 + 13?","19",["18","20","7"],"Využij desítku. Nejdřív 6 + 4 = 10, pak 10 + 9 = 19."],
+      [2,"Kolik je 14 + 3?","17",["16","18","11"],"Začni na 14 a posuň se o 3 místa doprava: 15, 16, 17."],
+      [2,"Kolik je 18 − 7?","11",["10","12","9"],"Začni na 18 a posuň se o 7 míst doleva: 17, 16, 15, 14, 13, 12, 11."],
     ],
     "mat-geometrie-tvary": [
       [      1, "Který tvar má tři rohy?", "trojúhelník", ["čtverec","kruh","obdélník"], "Trojúhelník má tři rohy."],

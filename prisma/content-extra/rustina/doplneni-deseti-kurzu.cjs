@@ -81,17 +81,7 @@ module.exports = {
       ]
     ],
     "rj-privet-poznakomimsja": [
-      [
-        1,
-        "Jak se rusky řekne „dobrý večer“?",
-        "Добрый вечер",
-        [
-          "Доброе утро",
-          "Добрый день",
-          "Спокойной ночи"
-        ],
-        "Добрый вечер."
-      ],
+      [1,"Jak se rusky řekne „dobrý večer“?","Добрый вечер",["Доброе утро","Добрый день","Спокойной ночи"],"Вечер znamená večer. Ráno se při pozdravu používá místo něj утро."],
       [
         3,
         "Co znamená Как вас зовут?",
@@ -114,17 +104,7 @@ module.exports = {
         ],
         "neformální pozdrav."
       ],
-      [
-        4,
-        "Jak se rusky řekne „Promiňte“?",
-        "Извините",
-        [
-          "Спасибо",
-          "Пожалуйста",
-          "Здравствуйте"
-        ],
-        "Извините."
-      ],
+      [4,"Jak se rusky řekne „Promiňte“?","Извините",["Спасибо","Пожалуйста","Здравствуйте"],"Извините vyjadřuje omluvu při vykání nebo při oslovení více osob. Jednomu kamarádovi můžeš říct извини."],
       [
         4,
         "Co znamená Ничего страшного?",
@@ -193,39 +173,9 @@ module.exports = {
         ],
         "восемь → девять."
       ],
-      [
-        3,
-        "Která barva vznikne smícháním červené a zelené?",
-        "коричневый",
-        [
-          "серый",
-          "жёлтый",
-          "розовый"
-        ],
-        "коричневый."
-      ],
-      [
-        4,
-        "Jak se rusky řekne růžová?",
-        "розовый",
-        [
-          "красный",
-          "серый",
-          "синий"
-        ],
-        "розовый."
-      ],
-      [
-        4,
-        "Která barva je směsí bílé a černé?",
-        "серый",
-        [
-          "белый",
-          "чёрный",
-          "синий"
-        ],
-        "серый."
-      ],
+      [3,"Jak se rusky řekne „hnědý“, například ve spojení „hnědá tužka“ (карандаш)?","коричневый",["серый","жёлтый","розовый"],"Hnědá se rusky řekne коричневый. U spojení „hnědá tužka“ se řídíme mužským rodem slova карандаш."],
+      [4,"Které ruské slovo označuje růžovou barvu v mužském rodě, například u slova шар?","розовый",["красный","серый","синий"],"Розовый označuje růžovou barvu. Například розовый шар je růžový míč nebo balónek."],
+      [4,"Které ruské slovo znamená „šedý“, tedy barvu mezi bílou a černou?","серый",["белый","чёрный","синий"],"Šedá se rusky řekne серый. Například серый кот je šedý kocour."],
       [
         5,
         "Kolik je семь плюс пять?",
@@ -237,41 +187,11 @@ module.exports = {
         ],
         "7 + 5 = 12."
       ],
-      [
-        5,
-        "Jak se rusky řekne třicet?",
-        "тридцать",
-        [
-          "тринадцать",
-          "триста",
-          "три"
-        ],
-        "тридцать."
-      ]
+      [5,"Přiřaď číselné zápisy ve stejném pořadí: „два“, „три“.","2 → 3",["3 → 2","2 → 5","5 → 3"],"Číslo 2 se rusky čte „два“. Číslo 3 se rusky čte „три“."]
     ],
     "rj-semja": [
-      [
-        1,
-        "Jak se rusky řekne hoch (chlapec)?",
-        "мальчик",
-        [
-          "девочка",
-          "сын",
-          "внук"
-        ],
-        "мальчик."
-      ],
-      [
-        3,
-        "Jak se rusky řekne děvče (dívka)?",
-        "девочка",
-        [
-          "мальчик",
-          "дочь",
-          "внучка"
-        ],
-        "девочка."
-      ],
+      [1,"Jak se rusky řekne hoch (chlapec)?","мальчик",["девочка","сын","внук"],"Мальчик je chlapec. Slovo сын označuje syna, tedy příbuzenský vztah."],
+      [3,"Jak se rusky řekne děvče (dívka)?","девочка",["мальчик","дочь","внучка"],"Девочка označuje dívku. Дочь naproti tomu znamená dcera."],
       [
         4,
         "Doplň správný tvar: Это ... брат. (můj)",
@@ -329,39 +249,9 @@ module.exports = {
       ]
     ],
     "rj-zhivotnye": [
-      [
-        1,
-        "Jak se rusky řekne kur domácí (slepice)?",
-        "курица",
-        [
-          "петух",
-          "утка",
-          "гусь"
-        ],
-        "курица."
-      ],
-      [
-        1,
-        "Jak se rusky řekne kohout?",
-        "петух",
-        [
-          "курица",
-          "утка",
-          "гусь"
-        ],
-        "петух."
-      ],
-      [
-        3,
-        "Jak se rusky řekne kůzle?",
-        "козлёнок",
-        [
-          "ягнёнок",
-          "телёнок",
-          "поросёнок"
-        ],
-        "козлёнок."
-      ],
+      [1,"Jak se rusky řekne „slepice“, tedy samice kura domácího?","курица",["петух","утка","гусь"],"Курица označuje slepici. Kohout se řekne петух."],
+      [1,"Jak se rusky řekne kohout?","петух",["курица","утка","гусь"],"Петух označuje kohouta. Курица znamená slepice a утка kachna."],
+      [3,"Jak se rusky řekne kůzle?","козлёнок",["ягнёнок","телёнок","поросёнок"],"Козлёнок je mládě kozy (коза). Ягнёнок je naopak jehně."],
       [
         4,
         "Jakého rodu je slovo лошадь?",
@@ -373,28 +263,8 @@ module.exports = {
         ],
         "лошадь – ženský rod."
       ],
-      [
-        4,
-        "Jak se rusky řekne kotě?",
-        "котёнок",
-        [
-          "щенок",
-          "телёнок",
-          "цыплёнок"
-        ],
-        "котёнок."
-      ],
-      [
-        5,
-        "Jak se rusky řekne štěně?",
-        "щенок",
-        [
-          "котёнок",
-          "поросёнок",
-          "ягнёнок"
-        ],
-        "щенок."
-      ],
+      [4,"Jak se rusky řekne kotě?","котёнок",["щенок","телёнок","цыплёнок"],"Котёнок je kočičí mládě. Odlišuj щенок, což je štěně."],
+      [5,"Jak se rusky řekne štěně?","щенок",["котёнок","поросёнок","ягнёнок"],"Щенок označuje psí mládě, na rozdíl od котёнок pro kotě."],
       [
         5,
         "Jak se řekne „Mám kočku a psa“?",
@@ -419,50 +289,10 @@ module.exports = {
       ]
     ],
     "rj-shkola": [
-      [
-        1,
-        "Jak se rusky řekne aktovka?",
-        "портфель",
-        [
-          "тетрадь",
-          "линейка",
-          "доска"
-        ],
-        "портфель."
-      ],
-      [
-        1,
-        "Jak se rusky řekne studentka?",
-        "студентка",
-        [
-          "ученица",
-          "учительница",
-          "школьница"
-        ],
-        "студентка."
-      ],
-      [
-        2,
-        "Jak se rusky řekne učebnice?",
-        "учебник",
-        [
-          "тетрадь",
-          "книга",
-          "словарь"
-        ],
-        "учебник."
-      ],
-      [
-        3,
-        "Jak se rusky řekne rozvrh?",
-        "расписание",
-        [
-          "урок",
-          "перемена",
-          "звонок"
-        ],
-        "расписание."
-      ],
+      [1,"Jak se rusky řekne aktovka?","портфель",["тетрадь","линейка","доска"],"Школьный портфель je školní aktovka. Тетрадь je sešit, který do ní můžeš dát."],
+      [1,"Jak se rusky řekne „studentka vysoké školy“?","студентка",["ученица","учительница","школьница"],"Studentka vysoké školy je студентка. Школьница označuje dívku, která ještě chodí do školy."],
+      [2,"Jak se rusky řekne učebnice?","учебник",["тетрадь","книга","словарь"],"Учебник je kniha určená k učení. Тетрадь je naopak sešit na poznámky."],
+      [3,"Jak se rusky řekne rozvrh?","расписание",["урок","перемена","звонок"],"Расписание уроков je rozvrh hodin. Samotné урок znamená jednu vyučovací hodinu."],
       [
         4,
         "Jak se řekne „Mám hodinu matematiky“?",
@@ -485,28 +315,8 @@ module.exports = {
         ],
         "домашнее задание."
       ],
-      [
-        5,
-        "Jak se rusky řekne fyzika?",
-        "физика",
-        [
-          "химия",
-          "биология",
-          "математика"
-        ],
-        "физика."
-      ],
-      [
-        5,
-        "Jak se rusky řekne biologie?",
-        "биология",
-        [
-          "география",
-          "история",
-          "физика"
-        ],
-        "биология."
-      ],
+      [5,"Jak se rusky řekne fyzika?","физика",["химия","биология","математика"],"Физика je název školního předmětu. Урок физики znamená hodina fyziky."],
+      [5,"Jak se rusky řekne biologie?","биология",["география","история","физика"],"Биология označuje přírodovědný předmět. Урок биологии je hodina biologie."],
       [
         5,
         "Co znamená звонок?",
@@ -520,39 +330,9 @@ module.exports = {
       ]
     ],
     "rj-eda-napitki": [
-      [
-        1,
-        "Jak se rusky řekne cukr?",
-        "сахар",
-        [
-          "соль",
-          "мука",
-          "мёд"
-        ],
-        "сахар."
-      ],
-      [
-        1,
-        "Jak se rusky řekne sůl?",
-        "соль",
-        [
-          "сахар",
-          "перец",
-          "мука"
-        ],
-        "соль."
-      ],
-      [
-        3,
-        "Jak se rusky řekne polévka?",
-        "суп",
-        [
-          "каша",
-          "салат",
-          "борщ"
-        ],
-        "суп."
-      ],
+      [1,"Jak se rusky řekne cukr?","сахар",["соль","мука","мёд"],"Сахар je cukr. Například чай с сахаром znamená čaj s cukrem."],
+      [1,"Jak se rusky řekne sůl?","соль",["сахар","перец","мука"],"Соль je sůl. I když na konci slyšíš měkké l, v ruštině ho napíšeš jako ль."],
+      [3,"Které ruské slovo je obecné pojmenování pro polévku, nikoli pro její konkrétní druh?","суп",["каша","салат","борщ"],"Суп je obecné pojmenování polévky. Борщ je jen jeden konkrétní druh polévky."],
       [
         4,
         "Doplň správný tvar: Мы ... чай. (pijeme)",
@@ -643,28 +423,8 @@ module.exports = {
         ],
         "вы изучаете."
       ],
-      [
-        5,
-        "Jaký je infinitiv slovesa живёшь?",
-        "жить",
-        [
-          "живать",
-          "житься",
-          "жил"
-        ],
-        "жить."
-      ],
-      [
-        5,
-        "Jaký je infinitiv slovesa говорим?",
-        "говорить",
-        [
-          "говорил",
-          "говор",
-          "говориться"
-        ],
-        "говорить."
-      ],
+      [5,"Jaký je infinitiv slovesa живёшь?","жить",["живать","житься","жил"],"Живёшь znamená „žiješ“. V infinitivu жить se na rozdíl od přítomného tvaru nepíše в."],
+      [5,"Jaký je infinitiv slovesa говорим?","говорить",["говорил","говор","говориться"],"Od tvaru говорим (mluvíme) odeber -им a přidej -ить. Dostaneš infinitiv говорить."],
       [
         5,
         "Co znamená Я не говорю по-русски?",
@@ -722,17 +482,7 @@ module.exports = {
         ],
         "январь → февраль."
       ],
-      [
-        3,
-        "Jak se rusky řekne květen?",
-        "май",
-        [
-          "апрель",
-          "июнь",
-          "март"
-        ],
-        "май."
-      ],
+      [3,"Jak se rusky řekne květen?","май",["апрель","июнь","март"],"Май je pátý měsíc a následuje po апрель. Spojení в мае znamená „v květnu“."],
       [
         4,
         "Jak se řekne „v pondělí“?",
@@ -790,28 +540,8 @@ module.exports = {
       ]
     ],
     "rj-gorod-transport": [
-      [
-        1,
-        "Jak se rusky řekne most?",
-        "мост",
-        [
-          "улица",
-          "площадь",
-          "дом"
-        ],
-        "мост."
-      ],
-      [
-        3,
-        "Jak se rusky řekne náměstí?",
-        "площадь",
-        [
-          "улица",
-          "мост",
-          "парк"
-        ],
-        "площадь."
-      ],
+      [1,"Jak se rusky řekne most?","мост",["улица","площадь","дом"],"Мост znamená most. Například через мост označuje cestu přes most."],
+      [3,"Jak se rusky řekne náměstí?","площадь",["улица","мост","парк"],"Площадь v popisu města znamená náměstí. Красная площадь je Rudé náměstí."],
       [
         4,
         "Co znamená здесь?",

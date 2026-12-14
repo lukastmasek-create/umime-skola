@@ -8,7 +8,7 @@ module.exports = {
     ],
     "fyz-magnetismus": [
       [4,"Jednotka magnetické indukce je:","tesla",["volt","ohm","newton"],"Tesla."],
-      [5,"Který materiál je pro magnetismus nejdůležitější?","železo, nikl, kobalt",["měď, zlato","dřevo, plast","sklo, papír"],"Feromagnetika."]
+      [5,"Která trojice čistých kovů je za pokojové teploty celá feromagnetická?","železo, nikl, kobalt",["měď, železo, nikl","hliník, nikl, kobalt","železo, zlato, kobalt"],"Železo, nikl i kobalt jsou za pokojové teploty feromagnetické. Hliník, měď ani zlato mezi tyto kovy nepatří."]
     ],
     "fyz-prace-vykon": [
       [3,"Člověk zvedne 10 kg do výšky 2 m (g = 10). Práce je:","200 J",["20 J","2 J","1000 J"],"m·g·h."],

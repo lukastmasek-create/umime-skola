@@ -10,17 +10,17 @@ module.exports = {
     ],
     "rj-privet-poznakomimsja": [
       [1,"Jak se rusky řekne 'Dobrý den' (formálně)?","Здравствуйте",["Пока","Спасибо","Извините"],"Здравствуйте = dobrý den."],
-      [1,"Jak se rusky řekne 'Dobré ráno'?","Доброе утро",["Добрый вечер","Спокойной ночи","Привет"],"Доброе утро."],
-      [2,"Jak se rusky řekne 'Dobrý večer'?","Добрый вечер",["Доброе утро","Доброй ночи","Здравствуй"],"Добрый вечер."],
-      [2,"Jak se rusky řekne 'Dobrou noc'?","Спокойной ночи",["Доброе утро","Добрый день","Пока"],"Спокойной ночи."],
+      [1,"Jak se rusky řekne 'Dobré ráno'?","Доброе утро",["Добрый вечер","Спокойной ночи","Привет"],"Утро je středního rodu, proto má přídavné jméno podobu доброе."],
+      [2,"Jak se rusky řekne 'Dobrý večer'?","Добрый вечер",["Доброе утро","Доброй ночи","Здравствуй"],"Večerní pozdrav obsahuje slovo вечер. Před spaním se naopak přeje Спокойной ночи."],
+      [2,"Jak se rusky řekne 'Dobrou noc'?","Спокойной ночи",["Доброе утро","Добрый день","Пока"],"Před spaním se v ruštině přeje doslova „klidnou noc“. Používá se tvar ночи od slova ночь."],
       [3,"Jak se rusky řekne 'Promiňte'?","Извините",["Спасибо","Пожалуйста","Здравствуйте"],"Извините = promiňte."]
     ],
     "rj-chisla-cveta": [
       [1,"Jak se rusky řekne 'bílý'?","белый",["чёрный","серый","красный"],"Белый = bílý."],
       [1,"Jak se rusky řekne 'černý'?","чёрный",["белый","синий","коричневый"],"Чёрный = černý."],
       [2,"Jak se rusky řekne 'hnědý'?","коричневый",["жёлтый","оранжевый","розовый"],"Коричневый = hnědý."],
-      [2,"Jak se rusky řekne 'šedesát'?","шестьдесят",["шестнадцать","шесть","семьдесят"],"Шестьдесят = šedesát."],
-      [3,"Jak se rusky řekne 'sto'?","сто",["десять","тысяча","двадцать"],"Сто = sto."]
+      [2,"Které číslo označuje ruské slovo „пять“?","5",["3","4","6"],"Číslo 5 se rusky čte „пять“."],
+      [3,"Přečti rusky čísla ve stejném pořadí: 9, 13.","девять → тринадцать",["тринадцать → девять","девять → пятнадцать","пятнадцать → тринадцать"],"Číslo 9 se rusky čte „девять“. Číslo 13 se rusky čte „тринадцать“."]
     ],
     "rj-semja": [
       [1,"Jak se rusky řekne 'syn'?","сын",["дочь","брат","отец"],"Сын = syn."],
@@ -51,10 +51,10 @@ module.exports = {
       [3,"Jak se rusky řekne 'vajíčko'?","яйцо",["масло","хлеб","молоко"],"Яйцо = vejce."]
     ],
     "rj-glagoly-nastoyashchee": [
-      [1,"Přítomný čas 'já čtu' je:","я читаю",["я читает","я читаем","я читают"],"Я читаю."],
-      [1,"Přítomný čas 'on píše' je:","он пишет",["он пишу","он пишем","он пишут"],"Он пишет."],
-      [2,"Přítomný čas 'my jdeme' (идти) je:","мы идём",["мы идут","мы идёт","мы иду"],"Мы идём."],
-      [2,"Přítomný čas 'oni mluví' (говорить) je:","они говорят",["они говорит","они говорю","они говорим"],"Они говорят."],
+      [1,"Přítomný čas 'já čtu' je:","я читаю",["я читает","я читаем","я читают"],"Zájmeno я znamená „já“. Ke slovesnému základu чита- přidáš v první osobě -ю."],
+      [1,"Přítomný čas 'on píše' je:","он пишет",["он пишу","он пишем","он пишут"],"U писать se v přítomném čase střídá с a ш. K zájmenu он patří tvar пишет."],
+      [2,"Přítomný čas 'my jdeme' (идти) je:","мы идём",["мы идут","мы идёт","мы иду"],"Pro první osobu množného čísla má идти tvar идём. Zájmeno мы znamená „my“."],
+      [2,"Přítomný čas 'oni mluví' (говорить) je:","они говорят",["они говорит","они говорю","они говорим"],"K zájmenu они patří ve třetí osobě množného čísla koncovka -ят: они говорят."],
       [3,"Doplň přítomný čas slovesa „делать“: „Ты … задание.“","делаешь",["делаю","делает","делаем"],"„Ты делаешь задание.“ Ke slovu „ты“ patří v přítomném čase slovesa „делать“ tvar „делаешь“."]
     ],
     "rj-dni-mesyacy-vremya": [

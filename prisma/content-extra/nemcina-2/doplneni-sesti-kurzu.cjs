@@ -46,17 +46,7 @@ module.exports = {
         ],
         "weh tun + dativ."
       ],
-      [
-        3,
-        "Jak se německy řekne „noha (celá končetina)“?",
-        "das Bein",
-        [
-          "der Fuß",
-          "die Hand",
-          "der Arm"
-        ],
-        "das Bein."
-      ],
+      [3,"Jak se německy řekne „noha (celá končetina)“?","das Bein",["der Fuß","die Hand","der Arm"],"Bein označuje celou dolní končetinu, zatímco Fuß je její část od kotníku dolů."],
       [
         4,
         "Jaký člen má slovo Hand?",
@@ -136,17 +126,7 @@ module.exports = {
         ],
         "die Jacke."
       ],
-      [
-        1,
-        "Jak se německy řekne „tričko“?",
-        "das T-Shirt",
-        [
-          "der T-Shirt",
-          "die T-Shirt",
-          "das Hemd"
-        ],
-        "das T-Shirt."
-      ],
+      [1,"Jak se německy řekne „tričko“?","das T-Shirt",["der T-Shirt","die T-Shirt","das Hemd"],"T-Shirt je středního rodu. Člen das odlišuje německý název trička od názvů mužského nebo ženského rodu."],
       [
         1,
         "Jaký člen má slovo Schuh?",
@@ -158,17 +138,7 @@ module.exports = {
         ],
         "der Schuh."
       ],
-      [
-        2,
-        "Jak se německy řekne „ponožky“?",
-        "die Socken",
-        [
-          "die Strümpfen",
-          "der Socken",
-          "das Socken"
-        ],
-        "die Socken."
-      ],
+      [2,"Jak se německy řekne „ponožky“?","die Socken",["die Strümpfen","der Socken","das Socken"],"Jedna ponožka je die Socke. Přidáním -n vznikne množné číslo die Socken."],
       [
         2,
         "Jak se německy řekne „rukavice“?",
@@ -415,61 +385,11 @@ module.exports = {
       ]
     ],
     "nj-monate-jahreszeiten": [
-      [
-        1,
-        "Jak se německy řekne „březen“?",
-        "der März",
-        [
-          "der Mai",
-          "der April",
-          "der Juni"
-        ],
-        "der März."
-      ],
-      [
-        1,
-        "Jak se německy řekne „červen“?",
-        "der Juni",
-        [
-          "der Juli",
-          "der Januar",
-          "der Mai"
-        ],
-        "der Juni."
-      ],
-      [
-        1,
-        "Jak se německy řekne „září“?",
-        "der September",
-        [
-          "der Oktober",
-          "der November",
-          "der August"
-        ],
-        "der September."
-      ],
-      [
-        2,
-        "Jak se německy řekne „říjen“?",
-        "der Oktober",
-        [
-          "der September",
-          "der Dezember",
-          "der August"
-        ],
-        "der Oktober."
-      ],
-      [
-        2,
-        "Jak se německy řekne „prosinec“?",
-        "der Dezember",
-        [
-          "der November",
-          "der Januar",
-          "der Februar"
-        ],
-        "der Dezember."
-      ],
+      [1,"Jak se německy řekne „březen“?","der März",["der Mai","der April","der Juni"],"März je třetí měsíc v roce. Nezapomeň na přehlásku nad a a na velké počáteční M."],
+      [1,"Jak se německy řekne „červen“?","der Juni",["der Juli","der Januar","der Mai"],"Juni je šestý měsíc. Srovnej poslední písmeno se slovem Juli pro sedmý měsíc, červenec."],
+      [1,"Jak se německy řekne „září“?","der September",["der Oktober","der November","der August"],"September je devátý měsíc a následuje po August. Spojení im September znamená „v září“."],
+      [2,"Jak se německy řekne „říjen“?","der Oktober",["der September","der Dezember","der August"],"Oktober je desátý měsíc. V němčině se uprostřed píše k, nikoli c."],
+      [2,"Jak se německy řekne „prosinec“?","der Dezember",["der November","der Januar","der Februar"],"Dezember je poslední měsíc roku. V němčině se píše se z a s velkým počátečním D."],
       [
         3,
         "Kolik měsíců má rok?",

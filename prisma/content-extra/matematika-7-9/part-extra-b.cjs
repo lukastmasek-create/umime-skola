@@ -17,7 +17,7 @@ module.exports = {
     "mat-7-pomer-umernost": [
       [      1, "Kolik je 1 : 4 jako desetinné číslo?", "0,25", ["0,14","4","1,4"], "1 : 4 = 0,25."],
       [      2, "Pokud 3 l mléka stojí 45 Kč, kolik stojí 2 l?", "30 Kč", ["25 Kč","22,50 Kč","90 Kč"], "45 : 3 = 15, 15 · 2 = 30."],
-      [      3, "Poměr 6 : 9 zkrať na nejjednodušší tvar.", "2 : 3", ["3 : 2","6 : 9","1 : 2"], "Dělíme třemi."],
+      [3,"Zapiš poměr 6 : 9 v základním tvaru s nesoudělnými kladnými celými členy.","2 : 3",["3 : 2","1 : 2","1 : 1"],"Největší společný dělitel čísel 6 a 9 je 3. Vyděl oba členy tímto číslem: (6 : 3) : (9 : 3) = 2 : 3."],
       [      4, "Měřítko 1 : 2000. Vzdálenost na plánu 4 cm. Skutečná v m?", "80 m", ["8 m","800 m","20 m"], "4 · 2000 = 8000 cm = 80 m."],
       [      5, "Přímá úměrnost: y = 3x. Pro y = 21 je x?", "7", ["63","3","24"], "21 : 3 = 7."],
     ],
@@ -39,7 +39,7 @@ module.exports = {
       [      1, "Zjednoduš: 7y − 2y.", "5y", ["9y","5y²","y"], "7 − 2 = 5."],
       [      2, "Roznásob: 4(a + 1).", "4a + 4", ["4a + 1","a + 4","4a + 5"], "4 · a + 4 · 1."],
       [      3, "Zjednoduš: 5(b − 1) + 2b.", "7b − 5", ["7b + 5","3b − 5","7b − 1"], "5b − 5 + 2b = 7b − 5."],
-      [      4, "Rozlož na součin: 4a − 8.", "4(a − 2)", ["2(2a − 4)","4(a − 8)","(4a − 8)"], "Vytkneme 4."],
+      [4,"Z výrazu 4a − 8 vytkni největšího společného kladného celočíselného dělitele koeficientů. Který součin dostaneš?","4(a − 2)",["4(a − 8)","4(a + 2)","4(2a − 2)"],"Největší společný dělitel 4 a 8 je 4. Protože 4a = 4 · a a 8 = 4 · 2, dostaneš 4(a − 2)."],
       [      5, "Pro a = −2 vypočítej a² − 3a + 1.", "11", ["−3","−1","3"], "4 + 6 + 1 = 11."],
     ],
     "mat-7-statistika-data": [
@@ -52,7 +52,7 @@ module.exports = {
     "mat-8-pythagorova-veta": [
       [      1, "Jak se nazývá strana naproti pravému úhlu?", "přepona", ["odvěsna","výška","těžnice"], "Přepona je naproti pravému úhlu."],
       [      2, "Odvěsny 5 a 12. Přepona je?", "13", ["17","7","60"], "√(25 + 144) = 13."],
-      [      3, "Přepona 10, odvěsna 6. Druhá odvěsna je?", "8", ["4","16","√64"], "√(100 − 36) = 8."],
+      [3,"Přepona pravoúhlého trojúhelníku měří 10 cm a jedna odvěsna 6 cm. Kolik centimetrů měří druhá odvěsna?","8 cm",["4 cm","16 cm","6 cm"],"Od druhé mocniny délky přepony odečti druhou mocninu odvěsny: 10² − 6² = 100 − 36 = 64. Druhá odvěsna měří √64 = 8 cm."],
       [      4, "Obdélník má strany 8 cm a 6 cm. Jak dlouhá je úhlopříčka?", "10 cm", ["14 cm","2 cm","48 cm"], "√(64 + 36) = 10."],
       [      5, "Rovnostranný trojúhelník má stranu 6 cm. Výška je?", "3√3 cm", ["3 cm","6√3 cm","√6 cm"], "v = a√3/2 = 3√3."],
     ],
@@ -99,9 +99,9 @@ module.exports = {
       [      5, "Přímka y = 2x − 4 prochází bodem (a; 0). Kolik je a?", "2", ["−4","4","−2"], "2a − 4 = 0."],
     ],
     "mat-9-podobnost-goniometrie": [
-      [      2, "Trojúhelníky jsou podobné s koeficientem 3. Odvěsna menšího je 4 cm. Odvěsna většího?", "12 cm", ["7 cm","1,33 cm","16 cm"], "4 · 3 = 12."],
+      [2,"Dva pravoúhlé trojúhelníky jsou podobné. Délky stran většího jsou trojnásobkem odpovídajících délek menšího. Odvěsna menšího měří 4 cm. Jak dlouhá je odpovídající odvěsna většího?","12 cm",["7 cm","1,33 cm","16 cm"],"Zvětšení se týká odpovídajících si stran, proto je délka 3 · 4 = 12 cm."],
       [      4, "Kolik je tg α, když sin α = 0,6 a cos α = 0,8?", "3/4", ["4/3","0,48","1,4"], "0,6 / 0,8 = 0,75."],
-      [      5, "Tyč 1 m má stín 0,6 m. Jak vysoký je strom, který má stín 9 m?", "15 m", ["5,4 m","9,6 m","12 m"], "9 : 0,6 = 15."],
+      [5,"Na vodorovné zemi vrhá svislá tyč vysoká 1 m stín dlouhý 0,6 m. Ve stejnou chvíli má strom na téže ploše stín dlouhý 9 m. Jak vysoký je strom?","15 m",["5,4 m","9,6 m","12 m"],"Stíny porovnej ve stejném pořadí jako výšky: 9 : 0,6 = 15. Poměr výšek je díky podobnosti stejný. Hledaná výška je 1 · 15 = 15 m."],
     ],
     "mat-9-teleso-jehlan-kuzel-koule": [
       [      1, "Kolik vrcholů má jehlan se čtvercovou podstavou?", "5", ["4","6","8"], "4 vrcholy na podstavě + 1 vrchol."],
@@ -113,7 +113,7 @@ module.exports = {
       [      4, "Jehlan s podstavou 6 × 6 cm a výškou 4 cm: objem?", "48 cm³", ["24 cm³","144 cm³","72 cm³"], "1/3 · 36 · 4 = 48."],
       [      4, "Kužel má objem 36 cm³ a výšku 9 cm (π ≈ 3). Poloměr je?", "2 cm", ["3 cm","4 cm","6 cm"], "1/3 · 3 · r² · 9 = 36, 9r² = 36, r = 2."],
       [      5, "Koule má objem 36π cm³. Jaký je poloměr?", "3 cm", ["6 cm","2 cm","4 cm"], "4/3 π r³ = 36π, r³ = 27, r = 3."],
-      [      5, "Kužel má výšku 4 cm a poloměr 3 cm. Délka strany (přímka) je?", "5 cm", ["7 cm","1 cm","12 cm"], "√(9 + 16) = 5."],
+      [5,"Rotační kužel má výšku 4 cm a poloměr podstavy 3 cm. Jak dlouhá je úsečka od vrcholu k bodu na kružnici podstavy?","5 cm",["7 cm","1 cm","12 cm"],"Výška a poloměr jsou odvěsny pravoúhlého trojúhelníku. Délka strany kužele je √(4² + 3²) = √25 = 5 cm."],
     ],
     "mat-9-financni-matematika": [
       [      1, "Kolik je 10 % z 200 Kč?", "20 Kč", ["10 Kč","200 Kč","2 Kč"], "200 · 0,1 = 20."],
@@ -128,9 +128,9 @@ module.exports = {
       [3,"V balíčku 52 karet jsou 4 esa. Jaká je pravděpodobnost, že při náhodném vytažení jedné karty získáš eso?","1/13",["1/4","1/26","1/52"],"Ze 52 stejně pravděpodobných výsledků jsou 4 příznivé. Zlomek 4/52 zkrátíme čtyřmi na 1/13."],
       [      3, "Kolik různých dvojic lze vybrat ze 4 osob?", "6", ["8","4","12"], "C(4,2) = 6."],
       [      4, "Kolik je 5! ?", "120", ["60","24","720"], "5 · 4 · 3 · 2 · 1 = 120."],
-      [      4, "Pravděpodobnost, že padne dvojka nebo šestka na kostce, je?", "1/3", ["1/6","1/2","2/3"], "2 příznivé z 6."],
-      [      5, "Kolik různých čtyřčíselných PIN s různými číslicemi (0–9) existuje?", "5040", ["10000","3024","4096"], "10 · 9 · 8 · 7 = 5040."],
-      [      5, "Pravděpodobnost, že při dvou hodech kostkou padne součet 7, je?", "1/6", ["1/36","1/12","7/36"], "6 příznivých z 36."],
+      [4,"Hodíme jednou spravedlivou kostkou s čísly 1 až 6. Jaká je pravděpodobnost, že padne dvojka nebo šestka?","1/3",["1/6","1/2","2/3"],"Příznivé výsledky: 2, 6. Ze šesti stejně možných výsledků vyhovuje tento počet: 2. Pravděpodobnost je 1/3."],
+      [5,"Kód má 4 místa. Na každé patří jedna číslice od 0 do 9. Kód smí začínat nulou a číslice se nesmějí opakovat. Kolik kódů lze sestavit?","5040",["10000","3024","4096"],"Na prvním místě je 10 možností, pak vždy o jednu méně. Celkem 10 · 9 · 8 · 7 = 5 040 kódů."],
+      [5,"Hodíš dvakrát nezávisle spravedlivou kostkou s čísly 1 až 6. Jaká je pravděpodobnost, že součet obou výsledků bude 7?","1/6",["1/36","1/12","7/36"],"Možných dvojic je 6 · 6 = 36. Vyhovují (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1). Pravděpodobnost je 6/36 = 1/6."],
     ],
     "mat-9-nerovnice": [
       [1,"Vyřeš nerovnici x + 2 > 5.","x > 3",["x > 7","x < 3","x < 7"],"Na obou stranách odečti 2: x > 5 − 2 = 3."],
@@ -142,7 +142,7 @@ module.exports = {
       [      4, "Kolik celých čísel splňuje 2 < x ≤ 5?", "3", ["2","4","5"], "3, 4, 5."],
       [      4, "Řeš: (x − 1)/2 > 3.", "x > 7", ["x > 5","x < 7","x > 1,5"], "x − 1 > 6, x > 7."],
       [      5, "Řeš: 2(x + 3) ≤ 4x − 2.", "x ≥ 4", ["x ≤ 4","x ≥ 2","x ≤ 2"], "2x + 6 ≤ 4x − 2, 8 ≤ 2x, x ≥ 4."],
-      [      5, "Řeš soustavu: x > 1 a x < 4. Které celé číslo vyhovuje?", "2", ["1","4","5"], "Mezi 1 a 4 je 2 a 3, celé číslo 2 je jedno z nich."],
+      [5,"Které nejmenší celé číslo splňuje současně nerovnice x > 1 a x < 4?","2",["1","3","4"],"Mezi 1 a 4 leží celá čísla 2 a 3. Obě splňují nerovnice, menší z nich je 2."],
     ],
     "mat-9-slovni-ulohy": [
       [      1, "Auto jede 60 km/h, za 2 hodiny ujede?", "120 km", ["30 km","62 km","600 km"], "60 · 2 = 120."],

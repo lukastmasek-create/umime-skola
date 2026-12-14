@@ -4,7 +4,7 @@ module.exports = {
     "aj-hello-greetings": [
       [1,"Jak se řekne anglicky 'Dobré ráno'?","Good morning",["Good night","Goodbye","Good evening"],"Good morning = dobré ráno."],
       [1,"Jak se řekne anglicky 'Jak se máš?'","How are you?",["What is your name?","Where are you?","Who are you?"],"How are you = jak se máš."],
-      [2,"Jak se řekne anglicky 'Těší mě'?","Nice to meet you.",["Good bye.","See you.","Thank you."],"Nice to meet you."],
+      [2,"Jak se řekne anglicky 'Těší mě'?","Nice to meet you.",["Good bye.","See you.","Thank you."],"Meet znamená „setkat se“. Při představování dáš slovy Nice to meet you najevo, že tě setkání těší."],
       [2,"Jak se řekne anglicky 'Na shledanou'?","Goodbye",["Hello","Sorry","Please"],"Goodbye = na shledanou."],
       [3,"Jak se řekne anglicky 'Jmenuji se Petr'?","My name is Petr.",["I am Petr name.","I name Petr.","Petr is my name is."],"My name is…"]
     ],
@@ -46,7 +46,7 @@ module.exports = {
     "aj-body-clothes": [
       [1,"Jak se řekne anglicky 'ruka'?","hand",["foot","head","leg"],"Hand = ruka."],
       [1,"Jak se řekne anglicky 'noha'?","leg",["arm","hand","ear"],"Leg = noha."],
-      [2,"Jak se řekne anglicky 'tričko'?","T-shirt",["jacket","coat","skirt"],"T-shirt."],
+      [2,"Jak se řekne anglicky 'tričko'?","T-shirt",["jacket","coat","skirt"],"Tričko má při rozložení tvar písmene T. V názvu T-shirt následuje za T spojovník."],
       [2,"Jak se řekne anglicky 'čepice'?","cap",["glove","scarf","sock"],"Cap = čepice."],
       [3,"Jak se řekne anglicky 'bunda'?","jacket",["jumper","dress","shorts"],"Jacket = bunda."]
     ],

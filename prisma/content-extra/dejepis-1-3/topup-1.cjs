@@ -10,11 +10,11 @@ module.exports = {
       [4,"Který kníže vydal v roce 1212 Zlatou bulu sicilskou?","Přemysl Otakar I.",["Václav II.","Ottokar II.","Karel IV."],"Zlatá bula sicilská byla vydána roku 1212."]
     ],
     "dej-2-statni-svatky": [
-      [1,"Který den slavíme jako Den vzniku samostatného československého státu?","28. říjen",["17. listopad","5. červenec","1. květen"],"28. října 1918 vznikl Československo."],
-      [1,"Který den připomínáme jako Den boje za svobodu a demokracii?","17. listopad",["28. říjen","9. květen","6. červenec"],"17. listopadu 1989 začala sametová revoluce."],
-      [2,"Den upálení Jana Husa připadá na:","6. července",["28. října","8. května","1. září"],"Jan Hus byl upálen 6. července 1415."],
-      [3,"Kdy se slaví Den vítězství nad fašismem?","8. května",["9. května","1. května","17. listopadu"],"8. května 1945 skončila válka v Evropě."],
-      [3,"Který den je Mezinárodní den dětí u nás?","1. června",["1. května","1. září","1. ledna"],"1. června slavíme Den dětí."]
+      [1,"Které datum připomíná vznik Československa v roce 1918?","28. října",["28. září","5. července","17. listopadu"],"Československo vzniklo 28. října 1918. Tento den se slaví jako státní svátek."],
+      [1,"Kdy si v Česku připomínáme boj za svobodu a demokracii i Mezinárodní den studentstva?","17. listopadu",["28. října","8. května","6. července"],"Obě připomínky patří ke stejnému datu: 17. listopadu. V roce 1939 byly zavřeny české vysoké školy, v roce 1989 začala sametová revoluce."],
+      [2,"Cyrila a Metoděje si připomínáme 5. července. Kdy je následující svátek mistra Jana Husa?","6. července",["4. července","7. července","6. června"],"Den po 5. červenci je 6. července. Právě tehdy si připomínáme mistra Jana Husa."],
+      [3,"Svátek práce je 1. května. O týden později slavíme Den vítězství. Které je to datum?","8. května",["9. května","1. května","17. listopadu"],"Týden má sedm dní. Sedm dní po 1. květnu je 8. května, Den vítězství."],
+      [3,"V Česku slavíme Den dětí první den šestého měsíce v roce. Jaké je to datum?","1. června",["1. července","1. května","1. září"],"Šestý měsíc je červen, ne červenec. Den dětí se u nás slaví 1. června."]
     ],
     "dej-3-pravek-nase-zeme": [
       [1,"Jak se nazývá nejstarší doba lidských dějin?","pravěk",["středověk","novověk","starověk"],"Pravěk je doba před vznikem písma."],

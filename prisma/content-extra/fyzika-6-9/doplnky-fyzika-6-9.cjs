@@ -12,9 +12,9 @@ module.exports = {
     "fyz-elektrina": [
       [1, "Jak se značí elektrický náboj?", "Q", ["E", "I", "R"], "Elektrický náboj se značí Q."],
       [2, "V jaké jednotce se měří elektrický výkon?", "watt", ["volt", "ampér", "ohm"], "Výkon se měří ve wattech."],
-      [3, "Dvě žárovky jsou zapojené paralelně. Jaké napětí je na každé z nich?", "stejné jako na zdroji", ["součet napětí obou", "nulové", "závisí jen na odporu"], "Při paralelním zapojení je napětí na všech větvích stejné."],
-      [4, "Obvodem prochází proud 3 A při napětí 9 V. Jaký je výkon?", "27 W", ["3 W", "12 W", "0,33 W"], "P = U · I = 9 · 3 = 27 W."],
-      [5, "Spotřebič odebere za hodinu energii 3,6 MJ. Jaký je jeho průměrný výkon?", "1 kW", ["10 kW", "100 W", "3,6 kW"], "3,6 · 10⁶ J : 3 600 s = 1 000 W."],
+      [3,"Dvě žárovky jsou paralelně připojené přímo ke svorkám ideálního zdroje. Jaké je napětí na každé z nich?","stejné jako na zdroji",["polovina napětí zdroje","dvojnásobek napětí zdroje","vždy nulové"],"Obě žárovky jsou připojené ke stejné dvojici svorek, takže je na každé plné napětí zdroje."],
+      [4,"Při stálém stejnosměrném napětí 9 V prochází rezistorem proud 3 A. Jaký je jeho elektrický příkon?","27 W",["3 W","12 W","0,33 W"],"P = U · I = 9 · 3 = 27 W."],
+      [5,"Spotřebič odebere za hodinu elektrickou energii 3,6 MJ. Jaký je jeho průměrný příkon?","1 kW",["10 kW","100 W","3,6 kW"],"Příkon je odebraná energie za jednotku času: 3 600 000 J / 3 600 s = 1 000 W = 1 kW."],
     ],
     "fyz-svetlo-zvuk": [
       [1, "Je obraz v rovinném zrcadle skutečný, nebo zdánlivý?", "zdánlivý", ["skutečný", "převrácený a skutečný", "promítnutý na stínítko"], "Obraz v rovinném zrcadle je zdánlivý (virtuální)."],

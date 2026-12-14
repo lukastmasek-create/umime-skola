@@ -16,7 +16,7 @@ module.exports = {
       [2,"Jak se řekne německy 'chci' (wollen)?","ich will",["ich soll","ich darf","ich muss"],"Wollen = chtít."],
       [2,"Jak se řekne německy 'mám' (sollen – mám to udělat)?","ich soll",["ich will","ich darf","ich muss"],"Sollen = mít povinnost."],
       [3,"Jak se řekne německy 'my umíme' (können)?","wir können",["wir müssen","wir dürfen","wir wollen"],"Können = umět/moci."],
-      [3,"Jak se řekne německy 'oni musí' (müssen)?","sie müssen",["sie muss","sie müsst","sie musst"],"Sie müssen."],
+      [3,"Jak se řekne německy 'oni musí' (müssen)?","sie müssen",["sie muss","sie müsst","sie musst"],"O několika lidech řekneš sie müssen. V jednotném čísle by „ona musí“ bylo sie muss."],
       [4,"Jak se řekne německy 'nesmíme' (dürfen)?","wir dürfen nicht",["wir dürfen nichts","wir nicht dürfen","wir müssen nicht"],"Dürfen nicht."],
       [5,"Doplň: Ich … Deutsch lernen. (müssen, já musím)","muss",["musst","müssen","darf"],"Ich muss."]
     ],
@@ -48,9 +48,9 @@ module.exports = {
       [5,"Präteritum slovesa 'schreiben' (ty):","du schriebst",["du schreibtest","du geschrieben","du schreibst"],"Schriebst."]
     ],
     "nj-8-nebensaetze": [
-      [2,"Jak se řekne 'když' (časově) ve vedlejší větě?","wenn",["weil","dass","obwohl"],"Wenn."],
-      [3,"Jak se řekne 'ačkoli' ve vedlejší větě?","obwohl",["weil","damit","falls"],"Obwohl."],
-      [3,"Jak se řekne 'aby' (účel)?","damit",["weil","obwohl","ob"],"Damit."],
+      [2,"Která německá spojka odpovídá českému „když“ v opakované situaci „Když prší, beru si deštník“?","wenn",["weil","dass","obwohl"],"Wenn se hodí pro opakovaný děj. Například „wenn es regnet“ znamená „když prší“."],
+      [3,"Jak se řekne 'ačkoli' ve vedlejší větě?","obwohl",["weil","damit","falls"],"Obwohl vyjadřuje, že něco platí navzdory jiné skutečnosti. Weil by místo toho udávalo důvod."],
+      [3,"Jak se řekne 'aby' (účel)?","damit",["weil","obwohl","ob"],"Damit může uvádět účel: „Ich helfe dir, damit du Zeit hast.“ znamená „Pomáhám ti, abys měl čas.“"],
       [4,"Jak se řekne 'zda' (ob)?","ob",["dass","weil","wenn"],"Ob = zda."],
       [4,"Ve vedlejší větě je časované sloveso:","na konci",["na začátku","na druhém místě","vynecháno"],"Vedlejší věta: sloveso na konci."],
       [5,"Jak se řekne 'pokud' (falls/wenn)?","falls",["weil","dass","obwohl"],"Falls = pokud."]
@@ -66,8 +66,8 @@ module.exports = {
     ],
     "nj-8-reise": [
       [2,"Jak se řekne německy 'nádraží'?","der Bahnhof",["der Flughafen","der Hafen","die Haltestelle"],"Der Bahnhof = nádraží."],
-      [3,"Jak se řekne německy 'letiště'?","der Flughafen",["der Bahnhof","der Hafen","die Haltestelle"],"Der Flughafen."],
-      [3,"Jak se řekne německy 'hotel'?","das Hotel",["der Campingplatz","die Jugendherberge","das Hostel"],"Das Hotel."],
+      [3,"Jak se řekne německy 'letiště'?","der Flughafen",["der Bahnhof","der Hafen","die Haltestelle"],"„der Flughafen“ znamená „letiště“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Flughäfen“."],
+      [3,"Jak se řekne německy 'hotel'?","das Hotel",["der Campingplatz","die Jugendherberge","das Hostel"],"„das Hotel“ znamená „hotel“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Hotels“."],
       [4,"Jak se řekne německy 'kufr'?","der Koffer",["der Rucksack","die Tasche","der Schrank"],"Der Koffer = kufr."],
       [5,"Jak se řekne německy 'mapa'?","die Karte",["das Bild","der Plan","die Liste"],"Die Karte = mapa."]
     ],
@@ -78,14 +78,14 @@ module.exports = {
       [2,"Rád bych šel: 'Ich … gern gehen.' (möchte)","würde",["werde","wird","wurde"],"Würde + infinitiv."],
       [3,"Konjunktiv II slovesa 'können' (já):","ich könnte",["ich kann","ich konnte","ich kannte"],"Könnte."],
       [3,"Konjunktiv II slovesa 'werden' (ty):","du würdest",["du wirst","du wurdest","du werdest"],"Würdest."],
-      [4,"Kdybych byl bohatý: 'Wenn ich reich …'","wäre",["bin","war","sei"],"Wäre."],
-      [5,"Kdybych mohl letět: 'Wenn ich fliegen …'","könnte",["kann","konnte","kannte"],"Könnte."]
+      [4,"Kdybych byl bohatý: 'Wenn ich reich …'","wäre",["bin","war","sei"],"Neskutečnou podmínku „kdybych byl“ vyjádříš pomocí wäre. Tvar war označuje skutečnou minulost."],
+      [5,"Kdybych mohl letět: 'Wenn ich fliegen …'","könnte",["kann","konnte","kannte"],"V podmínce „kdybych mohl“ použij könnte s přehláskou. Konnte znamená „mohl jsem“ v minulosti."]
     ],
     "nj-9-passiv": [
-      [1,"Passiv s werden ve 3. osobě sg.:","wird",["werden","worden","würde"],"Wird."],
+      [1,"Jaký tvar má pomocné werden ve 3. osobě jednotného čísla přítomného času v trpném rodě?","wird",["werden","worden","würde"],"Pomocné werden má po er, sie nebo es v přítomném čase tvar wird: Es wird gebaut."],
       [2,"Passiv: 'Der Brief … geschrieben.' (ist/wird) – doplň:","wird",["ist","sind","wurde"],"Přítomný passiv: wird."],
       [2,"Passiv: 'Die Tür … geöffnet.' (je otevřeno)","wird",["ist","hat","sind"],"Wird + Partizip II."],
-      [3,"Partizip II slovesa 'schreiben' je:","geschrieben",["geschreibt","geschrieben haben","schrieben"],"Geschrieben."],
+      [3,"Partizip II slovesa 'schreiben' je:","geschrieben",["geschreibt","geschrieben haben","schrieben"],"Nepravidelné příčestí má změněnou samohlásku a koncovku -en: schreiben → geschrieben."],
       [3,"Passiv v minulosti: 'Das Haus wurde gebaut.' – sloveso:","wurde",["wird","ist","hat"],"Wurde = präteritum passivu."],
       [4,"Passiv s 'von': 'Das Buch wird … Autor geschrieben.'","vom",["von","dem","vom ihm"],"Vom = von dem."],
       [5,"Passiv: 'Hier … Deutsch gesprochen.' (mluví se)","wird",["ist","werden","sind"],"Passiv osobní bez podmětu."]
@@ -101,11 +101,11 @@ module.exports = {
       [5,"Věta: 'Der Mann, … dort steht, ist mein Vater.' (der)","der",["den","die","dem"],"Der = nominativ, muž."]
     ],
     "nj-9-umwelt": [
-      [2,"Jak se řekne německy 'recyklace'?","das Recycling",["die Verschmutzung","der Müll","die Umwelt"],"Das Recycling."],
-      [3,"Jak se řekne německy 'obnovitelná energie'?","erneuerbare Energie",["fossile Energie","atomare Energie","verbrannte Energie"],"Erneuerbare Energie."],
-      [3,"Jak se řekne německy 'globální oteplování'?","die Erderwärmung",["die Eiszeit","der Regen","die Dürre"],"Die Erderwärmung."],
-      [4,"Jak se řekne německy 'ochrana přírody'?","der Naturschutz",["der Verkehr","der Lärm","die Industrie"],"Der Naturschutz."],
-      [5,"Jak se řekne německy 'hluk'?","der Lärm",["die Luft","der Müll","das Wasser"],"Der Lärm."]
+      [2,"Jak se řekne německy 'recyklace'?","das Recycling",["die Verschmutzung","der Müll","die Umwelt"],"Recycling je středního rodu. Jde o opětovné zpracování materiálu, ne o odpad (der Müll) samotný."],
+      [3,"Jak se řekne německy 'obnovitelná energie'?","erneuerbare Energie",["fossile Energie","atomare Energie","verbrannte Energie"],"Energie je ženského rodu. Přídavné jméno bez členu má v 1. pádě jednotného čísla tvar erneuerbare."],
+      [3,"Jak se řekne německy 'globální oteplování'?","die Erderwärmung",["die Eiszeit","der Regen","die Dürre"],"Ve slově Erderwärmung najdeš Erde (Země) i Erwärmung (oteplování)."],
+      [4,"Jak se řekne německy 'ochrana přírody'?","der Naturschutz",["der Verkehr","der Lärm","die Industrie"],"Příroda je Natur a ochrana Schutz. Ve složenině určuje rod poslední část, proto der Naturschutz."],
+      [5,"Jak se řekne německy 'hluk'?","der Lärm",["die Luft","der Müll","das Wasser"],"Lärm je hlasitý rušivý zvuk. Spojení „viel Lärm“ například znamená „hodně hluku“."]
     ]
   }
 };

@@ -5,9 +5,9 @@
 module.exports = { extra: {
   // ---------------- Čísla a barvy ----------------
   "nj-zahlen-farben": [
-    [1, "Jak se německy řekne nula?", "null", ["eins", "zwei", "nichts"], "Null = nula."],
+    [1,"Které číslo označuje německé slovo „sechzehn“?","16",["1","2","3"],"Číslo 16 se německy čte „sechzehn“."],
     [1, "Jaká barva vznikne smícháním modré a žluté?", "grün", ["rot", "braun", "grau"], "Blau + gelb = grün."],
-    [5, "Jak se německy řekne číslo 21?", "einundzwanzig", ["zwanzigein", "zweiundzwanzig", "zwanzig"], "Jednotky před desítkami."],
+    [5,"Přečti německy čísla ve stejném pořadí: 1, 3.","eins → drei",["drei → eins","eins → fünf","fünf → drei"],"Číslo 1 se německy čte „eins“. Číslo 3 se německy čte „drei“."],
   ],
 
   // ---------------- Rodina ----------------

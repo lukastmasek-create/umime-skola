@@ -3,7 +3,7 @@ module.exports = {
   extra: {
     "mat-zlomky-pocitani": [
       [1, "Kolik je 3/7 + 2/7?", "5/7", ["4/7", "6/7", "5/14"], "Čitatele se sečtou, jmenovatel zůstane."],
-      [1, "Kolik je 6/11 − 2/11?", "4/11", ["8/11", "4/22", "2/11"], "Čitatele se odečtou."],
+      [1,"Kolik je 6/11 − 2/11?","4/11",["8/11","4/22","3/11"],"Oba zlomky už mají jmenovatel 11. Počítej s čitateli: 6/11 − 2/11 = 4/11."],
       [1, "Který zlomek je větší: 4/9, nebo 2/9?", "4/9", ["2/9", "stejně", "nelze"], "Při stejném jmenovateli je větší větší čitatel."],
       [1, "Kolik je 7/8 − 3/8?", "4/8", ["10/8", "3/8", "1/8"], "7 − 3 = 4, tedy 4/8."],
       [1, "Kolik je 5/12 + 4/12?", "9/12", ["1/12", "9/24", "6/12"], "5 + 4 = 9."],
@@ -25,7 +25,7 @@ module.exports = {
       [5, "Lukáš snědl 1/5 dortu, Eva 2/5. Kolik dortu zbylo?", "2/5", ["3/5", "1/5", "3/10"], "1 − 3/5 = 2/5."],
       [5, "Kolik je 3/4 + 5/8?", "11/8", ["8/12", "2/8", "1"], "6/8 + 5/8 = 11/8."],
       [5, "Ráno uběhl 3/5 km, večer 4/10 km. Kolik km uběhl celkem?", "1 km", ["7/15 km", "7/10 km", "2 km"], "6/10 + 4/10 = 1."],
-      [5, "Kolik je 5/6 − 1/4?", "7/12", ["4/2", "4/12", "1/3"], "10/12 − 3/12 = 7/12."],
+      [5,"Kolik je 5/6 − 1/4?","7/12",["4/2","4/12","6/12"],"Převeď zlomky na společného jmenovatele 12. Počítej s čitateli: 10/12 − 3/12 = 7/12."],
       [5, "Kolik je 2/3 + 1/6 − 1/2?", "1/3", ["0", "2/3", "1/2"], "4/6 + 1/6 − 3/6 = 2/6 = 1/3."],
     ],
     "mat-procenta-uvod": [

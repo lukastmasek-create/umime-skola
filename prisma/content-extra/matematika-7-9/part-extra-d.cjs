@@ -6,7 +6,7 @@ module.exports = {
       [      1, "Kolik je 30 % ze 50?", "15", ["30","5","20"], "50 · 0,3 = 15."],
     ],
     "mat-7-pomer-umernost": [
-      [      1, "Kolik je poměr 5 : 10 zkrácený na nejjednodušší tvar?", "1 : 2", ["2 : 1","5 : 10","1 : 5"], "Dělíme pěti."],
+      [1,"Zapiš poměr 5 : 10 v základním tvaru s nesoudělnými kladnými celými členy.","1 : 2",["2 : 1","1 : 3","1 : 1"],"Největší společný dělitel čísel 5 a 10 je 5. Vyděl oba členy tímto číslem: (5 : 5) : (10 : 5) = 1 : 2."],
     ],
     "mat-7-trojuhelniky-konstrukce": [
       [      1, "Kolik stupňů má součet vnitřních úhlů trojúhelníku?", "180°", ["90°","270°","360°"], "Trojúhelník má 180°."],
@@ -48,14 +48,14 @@ module.exports = {
       [      2, "Kolik je pravděpodobnost jevu nemožného?", "0", ["1","1/2","−1"], "Nemožný jev má p = 0."],
       [2,"Kolika různými způsoby lze seřadit 5 různých osob do jedné řady?","120",["24","25","600"],"Po obsazení každého místa je na výběr vždy o jednu možnost méně. Počty možností vynásobíme: 5 · 4 · 3 · 2 · 1 = 120."],
       [      4, "Kolik je C(6, 2)?", "15", ["12","30","6"], "6 · 5 / 2 = 15."],
-      [      5, "Kolik různých kombinací lze z 5 bodů vybrat trojice?", "10", ["15","20","60"], "C(5, 3) = 10."],
+      [5,"Kolik různých trojic bodů lze vybrat z pěti různých bodů, když na pořadí nezáleží?","10",["15","20","60"],"Z pěti bodů vyber tři po řadě: 5 · 4 · 3 = 60. Každou trojici započítáš v šesti pořadích, tedy 60 : 6 = 10 trojic."],
     ],
     "mat-9-nerovnice": [
       [      1, "Řeš: x − 6 > 0.", "x > 6", ["x < 6","x > −6","x < −6"], "Přičteme 6."],
       [      2, "Řeš: −2x ≤ 10.", "x ≥ −5", ["x ≤ −5","x ≥ 5","x ≤ 5"], "Při dělení záporným číslem se obrátí znaménko."],
       [      3, "Řeš: x/2 + 1 ≥ 4.", "x ≥ 6", ["x ≤ 6","x ≥ 3","x ≥ 10"], "x/2 ≥ 3, x ≥ 6."],
       [      4, "Řeš: 3(x + 2) < 2x + 9.", "x < 3", ["x > 3","x < 1","x > 1"], "3x + 6 < 2x + 9, x < 3."],
-      [      5, "Řeš: x² < 9 (pro x > 0).", "0 < x < 3", ["x < 3","x > 3","x < 9"], "Pro kladná x je x < 3."],
+      [5,"Který zápis přesně vyjadřuje všechna reálná čísla, která současně splňují x > 0 a x² < 9?","0 < x < 3",["−3 < x < 3","0 ≤ x < 3","0 < x ≤ 3"],"Podmínka x² < 9 připouští čísla mezi −3 a 3 bez obou mezí. Z nich ponech jen kladná čísla. Platí tedy 0 < x < 3."],
     ],
     "mat-9-slovni-ulohy": [
       [      1, "Sešit stojí 25 Kč. Kolik stojí 4 sešity?", "100 Kč", ["125 Kč","50 Kč","29 Kč"], "4 · 25 = 100."],

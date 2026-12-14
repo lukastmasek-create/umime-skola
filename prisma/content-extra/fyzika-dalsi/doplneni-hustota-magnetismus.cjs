@@ -24,26 +24,26 @@ module.exports = { extra: {
   ],
 
   "fyz-magnetismus": [
-    [1, "Který kov magnet nepřitahuje?", "hliník", ["železo", "nikl", "kobalt"], "hliník není feromagnetický."],
-    [1, "Co se stane s kancelářskou sponkou v blízkosti magnetu?", "přitáhne se", ["odpudí se", "zůstane v klidu", "roztaví se"], "železná sponka – přitažení."],
+    [1,"Který z uvedených kovů běžný magnet za pokojové teploty přitahuje jen velmi slabě?","hliník",["železo","nikl","kobalt"],"Hliník je paramagnetický a běžný magnet ho přitahuje jen velmi slabě. Ostatní tři kovy jsou feromagnetické."],
+    [1,"Jakou silou působí blízký magnet na obyčejnou železnou kancelářskou sponku?","přitažlivou",["odpudivou","žádnou magnetickou silou","jen elektrickou silou"],"Železo je feromagnetické, takže ho magnet znatelně přitahuje."],
     [1, "Který pól magnetu se označuje písmenem S?", "jižní", ["severní", "střední", "spodní"], "S = Süd – jih."],
-    [1, "Kde se v domácnosti setkáš s magnetem?", "v reproduktoru a na dvířkách lednice", ["v žárovce", "v zrcadle", "ve sklenici"], "magnety v běžných věcech."],
+    [1,"Ve které dvojici předmětů se běžně využívají trvalé magnety?","v dynamickém reproduktoru a v těsnění dveří lednice",["v dřevěné vařečce a ve sklenici","v papírovém ubrousku a v porcelánovém talíři","v bavlněném ručníku a v plastové lžíci"],"Běžný dynamický reproduktor má trvalý magnet. V těsnění dveří lednice pomáhá magnetický pásek držet dveře zavřené."],
 
-    [2, "Co se stane, když magnet rozpůlíme?", "vzniknou dva magnety, každý se dvěma póly", ["vznikne magnet jen s jedním pólem", "magnetismus zmizí", "póly se obrátí"], "monopol neexistuje."],
+    [2,"Tyčový magnet se uprostřed napříč rozlomí a oba díly zůstanou zmagnetované. Co tím vznikne?","vzniknou dva magnety, každý se dvěma póly",["vznikne magnet jen s jedním pólem","magnetismus zmizí","póly se obrátí"],"Na nových koncích se objeví opačné póly. Oba menší magnety proto mají severní i jižní pól."],
     [2, "Proč působí magnet i přes list papíru?", "magnetické pole prochází i nemagnetickým materiálem", ["papír zesiluje magnetismus", "papír je feromagnetický", "magnet papír přitahuje"], "pole působí skrz."],
     [2, "Která látka je feromagnetická?", "kobalt", ["měď", "hliník", "zlato"], "Fe, Ni, Co."],
 
-    [3, "Které zařízení vyrábí elektřinu pomocí magnetismu?", "generátor", ["rezistor", "pojistka", "žárovka"], "elektromagnetická indukce."],
-    [3, "Proč střelka kompasu neukazuje přesně k zeměpisnému severu?", "magnetický pól Země není totožný se zeměpisným", ["kompas je vždy rozbitý", "Země nemá magnetické pole", "střelka je ze železa"], "magnetická deklinace."],
+    [3,"Které zařízení mění pohybovou energii na elektrickou pomocí elektromagnetické indukce?","generátor",["rezistor","pojistka","žárovka"],"V generátoru se pohybem mění magnetický tok procházející závity cívky. Tím vzniká napětí."],
+    [3,"Proč se v určitém místě může magnetický sever lišit od zeměpisného severu i bez rušení kompasu?","vodorovná složka zemského magnetického pole nemusí mířit k zeměpisnému pólu",["směr k zeměpisnému severu je určen teplotou vzduchu","kompas vždy míří k rovníku","magnetická střelka ukazuje přímo ke Slunci"],"Zeměpisný sever určuje osa otáčení Země, zatímco kompas reaguje na místní magnetické pole. Úhel mezi oběma směry se nazývá magnetická deklinace."],
 
-    [4, "Na čem závisí magnetické pole cívky?", "na velikosti proudu a počtu závitů", ["na barvě drátu", "na délce přívodu", "na tloušťce izolace"], "více závitů a proudu = silnější pole."],
-    [4, "Co je jádro elektromagnetu v jeřábu?", "železné jádro, které zesiluje pole cívky", ["plastová trubka", "skleněná tyč", "měděný plech"], "jádro zesiluje magnetismus."],
-    [4, "Proč elektromagnet po přerušení proudu přestane držet břemeno?", "magnetické pole zanikne", ["jádro se roztaví", "cívka se odmagnetuje teplem", "proud teče dál"], "bez proudu není pole."],
+    [4,"Na kterých dvou veličinách v ideálním modelu závisí velikost magnetického pole uvnitř dlouhé cívky bez jádra při její stálé délce?","na velikosti proudu a počtu závitů",["na barvě izolace a směru pohledu","na barvě drátu a okolním osvětlení","jen na teplotě a průměru baterie"],"Za daných podmínek je pole úměrné součinu proudu a počtu závitů."],
+    [4,"Proč se do cívky zvedacího elektromagnetu používá jádro z měkkého železa?","zmagnetuje se a zesílí pole cívky",["funguje jako zdroj proudu bez napájení","přeruší proud ve vinutí","zabrání vzniku magnetického pole"],"V poli cívky se měkké železo snadno zmagnetuje. Zesílí tak výsledné magnetické pole."],
+    [4,"Proč může zvedací elektromagnet s jádrem z měkkého železa po přerušení proudu uvolnit břemeno?","pole vinutí zanikne a zbytkové zmagnetování může být příliš slabé",["jádro se vždy roztaví","po přerušení proudu se hmotnost břemene zdvojnásobí","pole vinutí se automaticky obrátí a začne odpuzovat železo"],"Po zániku proudu zmizí pole vinutí. V měkkém železe může zbýt slabé zmagnetování, ale jeho síla už nemusí stačit k udržení nákladu."],
 
-    [5, "Proč magnetosféra Země chrání život?", "odklání sluneční vítr a nabité částice", ["zahřívá atmosféru", "vyrábí kyslík", "přitahuje vodu"], "magnetické pole – štít."],
-    [5, "Co je Curieova teplota?", "teplota, nad níž látka ztratí magnetické vlastnosti", ["teplota tání železa", "teplota varu vody", "teplota, při níž magnet vzniká"], "nad Curieovou teplotou mizí feromagnetismus."],
-    [5, "Proč je nutné kalibrovat kompas v letadle?", "ovlivňují ho kovové části a elektrické přístroje", ["v letadle nefunguje magnetismus", "kompas zamrzá", "Země se v letu otáčí"], "rušivá pole v trupu."],
-    [5, "Co je diamagnetická látka?", "látka, kterou magnet slabě odpuzuje", ["látka, kterou magnet silně přitahuje", "látka, která magnetismus vytváří", "látka bez elektronů"], "např. měď, voda."],
-    [5, "Proč se magnety skladují s přiloženým párem pólů (např. v páru)?", "aby neztratily magnetismus", ["aby se zvětšily", "aby se nezahřály", "aby nevodily proud"], "uzavřený magnetický obvod."],
+    [5,"Jak zemská magnetosféra omezuje působení slunečního větru na Zemi?","odklání mnoho elektricky nabitých částic",["odráží všechno viditelné světlo","mění všechny částice slunečního větru na kyslík","přitahuje všechen sluneční vítr k rovníku"],"Magnetické síly zakřivují dráhy pohybujících se nabitých částic. Magnetosféra proto odklání značnou část slunečního větru, ale není neprostupná."],
+    [5,"Co se stane s feromagnetickou látkou po zahřátí nad její Curieovu teplotu?","přejde do paramagnetického stavu",["musí se začít tavit","zcela přestane reagovat na jakékoli magnetické pole","vytvoří jediný izolovaný magnetický pól"],"Tepelný pohyb naruší uspořádání magnetických momentů. Látka ztratí feromagnetické uspořádání, nikoli veškerou schopnost reagovat na magnetické pole."],
+    [5,"Proč se může směr magnetického kompasu v letadle lišit od směru, který by ukázal mimo letadlo na témže místě?","místní pole ovlivňují některé kovové části a elektrické přístroje letadla",["ve výšce magnetická pole vůbec nepůsobí","střelka se ve vzduchu nemůže otáčet","zeměpisný sever závisí na rychlosti letadla"],"Některé kovové části a proudy v elektrických rozvodech letadla ovlivňují místní magnetické pole. Této odchylce se říká deviace."],
+    [5,"Který popis nejlépe vystihuje reakci diamagnetické látky na vnější magnetické pole?","magnetizuje se slabě proti vnějšímu poli",["magnetizuje se slabě ve směru vnějšího pole","trvale si zachovává silné zmagnetování","nemůže na pole nijak reagovat"],"Diamagnetická látka se slabě magnetizuje proti směru vnějšího pole. V nehomogenním poli je proto vytlačována do oblasti slabšího pole."],
+    [5,"Proč se u některých starších ocelových magnetů při skladování propojují opačné póly kouskem měkkého železa?","aby se omezila ztráta zmagnetování",["aby se ocel změnila na izolant","aby oba póly získaly stejnou polaritu","aby vznikl trvalý elektrický proud bez zdroje"],"Měkké železo pomáhá uzavřít magnetický obvod a omezit zeslabení magnetu jeho vlastním odmagnetovacím polem."],
   ],
 } };

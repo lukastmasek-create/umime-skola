@@ -6,7 +6,7 @@ module.exports = { extra: {
     [1, "Jak se španělsky řekne „kostel“?", "la iglesia", ["la catedral", "el convento", "la capilla"], "iglesia – kostel."],
     [1, "Jak se španělsky řekne „park“?", "el parque", ["el jardín", "la plaza", "el bosque"], "parque – park."],
     [1, "Co znamená „la farmacia“?", "lékárna", ["nemocnice", "ordinace", "drogerie"], "farmacia – lékárna."],
-    [1, "Co znamená „el banco“?", "banka", ["lavička", "pošta", "banka i lavička"], "banco – banka, lavička."],
+    [1,"Potřebuješ si vybrat peníze z účtu a hledáš „el banco“. Který význam slova se sem hodí?","banka",["lavička","pošta","lékárna"],"„Banco“ může znamenat banku i lavičku. Výběr peněz z účtu ukazuje na banku."],
 
     [2, "Jak se španělsky řekne „radnice“?", "el ayuntamiento", ["el mercado", "el edificio", "la oficina"], "ayuntamiento – radnice."],
     [2, "Co znamená „el mercado“?", "trh", ["obchodní dům", "sklad", "nádraží"], "mercado – trh."],
@@ -20,7 +20,7 @@ module.exports = { extra: {
     [3, "Co znamená „la parada de autobús“?", "autobusová zastávka", ["autobusové nádraží", "jízdní řád", "autobusová jízdenka"], "parada – zastávka."],
 
     [4, "Co znamená „Todo recto y luego a la izquierda“?", "Stále rovně a potom doleva.", ["Doleva a potom rovně.", "Doprava a potom doleva.", "Stále rovně a potom doprava."], "luego – potom."],
-    [4, "Jak se řekne „Odbočte vpravo na náměstí“?", "Gire a la derecha en la plaza.", ["Gire a la izquierda en la plaza.", "Siga recto en la plaza.", "Gire a la derecha en la calle."], "girar – odbočit."],
+    [4,"Jak přeložíš pokyn „Až budete na náměstí, odbočte doprava“?","Gire a la derecha en la plaza.",["Gire a la izquierda en la plaza.","Siga recto en la plaza.","Gire a la derecha en el puente."],"„A la derecha“ znamená doprava a „en la plaza“ na náměstí. Pokyn určuje místo i směr odbočení."],
     [4, "Co znamená „el semáforo“?", "semafor", ["přechod", "křižovatka", "značka"], "semáforo – semafor."],
     [4, "Co znamená „el edificio“?", "budova", ["vchod", "výtah", "byt"], "edificio – budova."],
     [4, "Jak se řekne „Je to tady blízko?“?", "¿Está cerca de aquí?", ["¿Está lejos de aquí?", "¿Está dentro de aquí?", "¿Es cerca de aquí?"], "de aquí – odsud."],

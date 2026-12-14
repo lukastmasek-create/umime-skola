@@ -23,10 +23,10 @@ module.exports = {
       [3,"Řeš rovnici 2x − 5 = 7","x = 6",["x = 1","x = 12","x = −1"],"2x = 12, x = 6."]
     ],
     "mat-p-kombinatorika": [
-      [1,"Kolik je dvojic z čísel 1, 2, 3, pokud pořadí nezáleží?","3",["6","2","9"],"12, 13, 23."],
+      [1,"Kolik dvojic různých čísel lze vybrat z čísel 1, 2 a 3, když na pořadí nezáleží?","3",["6","2","9"],"Lze vybrat dvojice (1, 2), (1, 3) a (2, 3). V obráceném pořadí by šlo o tytéž dvojice, takže jsou celkem tři."],
       [1,"Kolik je všech pořadí tří různých předmětů?","6",["3","9","12"],"3! = 6."],
-      [2,"Kolik různých dvojic (pořadí rozhodující) lze vytvořit z 4 osob?","12",["6","8","16"],"4 · 3 = 12."],
-      [2,"Kolik různých pětimístných čísel lze vytvořit z 5 různých číslic?","120",["25","5","60"],"5! = 120."],
+      [2,"Kolik uspořádaných dvojic různých lidí lze sestavit ze čtyř osob?","12",["6","8","16"],"Prvního člověka vyber ze čtyř, druhého ze tří zbývajících. Záleží na pořadí, tedy 4 · 3 = 12 dvojic."],
+      [2,"Kolik různých pěticiferných čísel sestavíš z číslic 2, 3, 5, 7 a 9, když každou použiješ právě jednou?","120",["25","5","60"],"Žádná z číslic není nula, na první místo proto můžeš dát kteroukoli z pěti. Celkem je to 5 · 4 · 3 · 2 · 1 = 120 čísel."],
       [3,"Kolika způsoby lze vybrat 2 osoby z 5, pořadí nerozhoduje?","10",["20","5","25"],"C(5,2) = 10."],
       [3,"Kolik trojic lze vybrat z 4 osob (pořadí nerozhoduje)?","4",["6","12","24"],"C(4,3) = 4."]
     ],

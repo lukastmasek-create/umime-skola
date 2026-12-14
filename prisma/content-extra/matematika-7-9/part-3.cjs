@@ -21,7 +21,7 @@ module.exports = {
       [4, "Jaká je úhlopříčka obdélníku 9 × 12 cm?", "15 cm", ["21 cm", "3 cm", "108 cm"], "√(81 + 144) = √225 = 15."],
       [4, "Zjednoduš √18.", "3√2", ["9√2", "2√3", "6"], "√18 = √(9 · 2) = 3√2."],
       [4, "Lze sestrojit pravoúhlý trojúhelník s odvěsnami 1 cm a 1 cm a přeponou 2 cm?", "ne", ["ano", "jen rovnoramenný", "nelze zjistit"], "√2 ≈ 1,41, ne 2."],
-      [4, "Zjednoduš √72.", "6√2", ["8√9", "36√2", "2√18"], "√72 = √(36 · 2) = 6√2."],
+      [4,"Zjednoduš √72 tak, aby pod odmocninou nezůstal žádný čtvercový dělitel větší než 1.","6√2",["3√2","6√3","2√3"],"Rozlož 72 = 36 · 2. Číslo 36 je druhou mocninou 6, takže √72 = 6√2."],
       [5, "Výška rovnostranného trojúhelníku o straně 4 cm je…", "2√3 cm", ["2 cm", "4√3 cm", "8 cm"], "v = a√3/2 = 2√3."],
       [5, "Žebřík dlouhý 10 m opírá o zeď. Spodek je 6 m od zdi. Jak vysoko sahá?", "8 m", ["4 m", "16 m", "64 m"], "√(100 − 36) = 8."],
       [5, "Je trojúhelník se stranami 7, 24, 25 pravoúhlý?", "ano", ["ne", "jen tupoúhlý", "nelze zjistit"], "49 + 576 = 625 = 25²."],

@@ -24,17 +24,7 @@ module.exports = {
         ],
         "my → -ли."
       ],
-      [
-        1,
-        "Jaké zakončení má minulý čas v množném čísle?",
-        "-ли",
-        [
-          "-л",
-          "-ла",
-          "-ло"
-        ],
-        "-ли."
-      ],
+      [1,"Jaké zakončení má v ruštině minulý čas nezvratných sloves v množném čísle?","-ли",["-л","-ла","-ло"],"V množném čísle používáme bez ohledu na rod zakončení -ли. Například они читали znamená „četli“."],
       [
         2,
         "Jaký je minulý čas slovesa говорить (ona)?",
@@ -483,52 +473,12 @@ module.exports = {
         ],
         "3. pád – подруге."
       ],
-      [
-        4,
-        "Jaký je instrumentál množného čísla slova друг?",
-        "друзьями",
-        [
-          "другами",
-          "друзьям",
-          "друзей"
-        ],
-        "друзьями."
-      ],
-      [
-        5,
-        "Jaký je genitiv množného čísla slova сестра?",
-        "сестёр",
-        [
-          "сестр",
-          "сестры",
-          "сестрам"
-        ],
-        "сестёр."
-      ],
-      [
-        5,
-        "Jaký je dativ slova брат?",
-        "брату",
-        [
-          "брата",
-          "братом",
-          "брате"
-        ],
-        "брату."
-      ]
+      [4,"Jaký je instrumentál množného čísla slova друг?","друзьями",["другами","друзьям","друзей"],"V množném čísle se základ změní: друг → друзья. Po с ve významu „s kým“ použij друзьями."],
+      [5,"Jaký je genitiv množného čísla slova сестра?","сестёр",["сестр","сестры","сестрам"],"Ve spojení „bez sester“ řekneš без сестёр. V množném čísle se tu mezi т a р objeví ё."],
+      [5,"Jaký je 3. pád jednotného čísla slova брат?","брату",["брата","братом","брате"],"Na otázku кому? (komu?) použij v jednotném čísle tvar s -у: дать брату znamená „dát bratrovi“."]
     ],
     "rj-8-prilagatelnye": [
-      [
-        1,
-        "Jaký je ženský rod přídavného jména „krásný“?",
-        "красивая",
-        [
-          "красивый",
-          "красивое",
-          "красивые"
-        ],
-        "красивая."
-      ],
+      [1,"Jaký tvar má ruské přídavné jméno красивый v ženském rodě v 1. pádě jednotného čísla?","красивая",["красивый","красивое","красивые"],"Zakončení -ый se v ženském rodě změní na -ая. Například красивая книга je krásná kniha."],
       [
         2,
         "Která fráze je správně (modré nebe)?",
@@ -551,28 +501,8 @@ module.exports = {
         ],
         "množné číslo."
       ],
-      [
-        4,
-        "Jaký je genitiv mužského rodu (новый)?",
-        "нового",
-        [
-          "новому",
-          "новым",
-          "новом"
-        ],
-        "нового."
-      ],
-      [
-        4,
-        "Jaký je dativ ženského rodu (новая)?",
-        "новой",
-        [
-          "новую",
-          "новой же",
-          "новым"
-        ],
-        "новой."
-      ],
+      [4,"Jaký je 2. pád mužského rodu jednotného čísla od новый?","нового",["новому","новым","новом"],"V mužském rodě se nové zakončení -ого pojí s 2. pádem: без нового телефона znamená „bez nového telefonu“."],
+      [4,"Jaký je 3. pád ženského rodu jednotného čísla od новая?","новой",["новую","новая","новым"],"Ve 3. pádě ženského rodu nahradíš -ая zakončením -ой: к новой школе znamená „k nové škole“."],
       [
         4,
         "Jak se řekne „s novým přítelem“?",
@@ -584,17 +514,7 @@ module.exports = {
         ],
         "с + instrumentál."
       ],
-      [
-        5,
-        "Jaký je instrumentál mužského rodu (новый)?",
-        "новым",
-        [
-          "нового",
-          "новому",
-          "новом"
-        ],
-        "новым."
-      ],
+      [5,"Jak zní instrumentál (7. pád podle českého číslování) od новый v mužském rodě jednotného čísla?","новым",["нового","новому","новом"],"V instrumentálu mužského rodu použij koncovku -ым: с новым другом znamená „s novým kamarádem“."],
       [
         5,
         "Jak se tvoří 3. stupeň přídavných jmen?",
@@ -619,61 +539,11 @@ module.exports = {
       ]
     ],
     "rj-8-vid-glagola": [
-      [
-        1,
-        "Který je dokonavý vid slovesa смотреть?",
-        "посмотреть",
-        [
-          "смотреть",
-          "смотрел",
-          "просмотр"
-        ],
-        "посмотреть."
-      ],
-      [
-        2,
-        "Který je nedokonavý vid slovesa прочитать?",
-        "читать",
-        [
-          "прочитать",
-          "прочитал",
-          "прочту"
-        ],
-        "читать."
-      ],
-      [
-        3,
-        "Který je dokonavý vid slovesa видеть?",
-        "увидеть",
-        [
-          "видеть",
-          "видел",
-          "вид"
-        ],
-        "увидеть."
-      ],
-      [
-        3,
-        "Který je dokonavý vid slovesa брать?",
-        "взять",
-        [
-          "брать",
-          "брал",
-          "взятие"
-        ],
-        "взять."
-      ],
-      [
-        4,
-        "Který je nedokonavý vid slovesa открыть?",
-        "открывать",
-        [
-          "открыть",
-          "открыл",
-          "открытие"
-        ],
-        "открывать."
-      ],
+      [1,"Který je dokonavý vid slovesa смотреть?","посмотреть",["смотреть","смотрел","просмотр"],"Смотреть označuje sledování. Podoba посмотреть vyjádří například jednorázové zhlédnutí filmu."],
+      [2,"Který je nedokonavý vid slovesa прочитать?","читать",["прочитать","прочитал","прочту"],"K dokonavému прочитать (přečíst) patří nedokonavé читать (číst). Tvary прочитал a прочту nejsou infinitivy."],
+      [3,"Který je dokonavý vid slovesa видеть?","увидеть",["видеть","видел","вид"],"Видеть znamená „vidět“. Předpona у- tvoří dokonavé увидеть ve významu „uvidět“."],
+      [3,"Který je dokonavý vid slovesa брать?","взять",["брать","брал","взятие"],"Dvojice брать a взять má různé základy, podobně jako české „brát“ a „vzít“."],
+      [4,"Který je nedokonavý vid slovesa открыть?","открывать",["открыть","открыл","открытие"],"Открыть vyjadřuje výsledek „otevřít“. Pro průběh nebo opakování používáme открывать, tedy „otevírat“."],
       [
         4,
         "Jaký vid má sloveso брать?",
@@ -788,28 +658,8 @@ module.exports = {
       ]
     ],
     "rj-8-puteshestvie": [
-      [
-        1,
-        "Jak se rusky řekne: průvodce (kniha)?",
-        "путеводитель",
-        [
-          "билет",
-          "карта",
-          "паспорт"
-        ],
-        "путеводитель."
-      ],
-      [
-        3,
-        "Jak se rusky řekne: plavba lodí?",
-        "круиз",
-        [
-          "полёт",
-          "поездка",
-          "поход"
-        ],
-        "круиз."
-      ],
+      [1,"Jak se rusky řekne: průvodce (kniha)?","путеводитель",["билет","карта","паспорт"],"Путеводитель je knižní nebo elektronický průvodce po určitém místě. Карта je mapa."],
+      [3,"Jak se rusky řekne „okružní turistická plavba lodí“?","круиз",["полёт","поездка","поход"],"Круиз označuje turistickou plavbu, často se zastávkami v přístavech. Полёт je let."],
       [
         4,
         "Jak se řekne „Koupil jsem jízdenku“?",
@@ -865,17 +715,7 @@ module.exports = {
         ],
         "забронировать + akuzativ."
       ],
-      [
-        5,
-        "Jak se rusky řekne: celnice?",
-        "таможня",
-        [
-          "вокзал",
-          "аэропорт",
-          "паспорт"
-        ],
-        "таможня."
-      ]
+      [5,"Jak se rusky řekne: celnice?","таможня",["вокзал","аэропорт","паспорт"],"Таможня je místo nebo úřad pro celní kontrolu. Паспорт označuje cestovní doklad."]
     ],
     "rj-9-slozhnye-predlozheniya": [
       [
@@ -1237,50 +1077,10 @@ module.exports = {
       ]
     ],
     "rj-9-ekologiya": [
-      [
-        1,
-        "Jak se rusky řekne: řeka?",
-        "река",
-        [
-          "гора",
-          "лес",
-          "поле"
-        ],
-        "река."
-      ],
-      [
-        1,
-        "Jak se rusky řekne: hora?",
-        "гора",
-        [
-          "река",
-          "море",
-          "озеро"
-        ],
-        "гора."
-      ],
-      [
-        2,
-        "Jak se rusky řekne: voda?",
-        "вода",
-        [
-          "земля",
-          "огонь",
-          "воздух"
-        ],
-        "вода."
-      ],
-      [
-        3,
-        "Jak se rusky řekne: příroda?",
-        "природа",
-        [
-          "погода",
-          "экология",
-          "климат"
-        ],
-        "природа."
-      ],
+      [1,"Jak se rusky řekne: řeka?","река",["гора","лес","поле"],"Река označuje proudící vodní tok. Slovní spojení большая река znamená velká řeka."],
+      [1,"Jak se rusky řekne: hora?","гора",["река","море","озеро"],"Гора znamená hora. Ve spojení высокая гора jde o vysokou horu."],
+      [2,"Jak se rusky řekne: voda?","вода",["земля","огонь","воздух"],"Вода se píše na konci s -а. Například холодная вода je studená voda."],
+      [3,"Jak se rusky řekne: příroda?","природа",["погода","экология","климат"],"Природа znamená příroda. Погода naopak označuje počasí, i když obě slova začínají na п."],
       [
         4,
         "Jak se řekne „Musíme chránit přírodu“?",
@@ -1314,17 +1114,7 @@ module.exports = {
         ],
         "сортировать + akuzativ."
       ],
-      [
-        5,
-        "Co znamená глобальное потепление?",
-        "globální oteplování",
-        [
-          "globální ochlazování",
-          "znečištění vzduchu",
-          "tání ledovců"
-        ],
-        "globální oteplování."
-      ]
+      [5,"Co znamená глобальное потепление?","globální oteplování",["globální ochlazování","znečištění vzduchu","tání ledovců"],"Глобальное znamená globální a потепление oteplování. Jde o zvyšování teploty, ne o ochlazování."]
     ]
   }
 };

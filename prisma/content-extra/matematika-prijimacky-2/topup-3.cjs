@@ -27,20 +27,20 @@ module.exports = {
       [2,"Zjednoduš: 2(x + 3) − x","x + 6",["x + 3","3x + 6","2x + 3"],"2x + 6 − x = x + 6."],
       [2,"Roznásob: (a + 2)(a − 2)","a² − 4",["a² + 4","a² − 2","a² + 2a − 4"],"Rozdíl čtverců."],
       [3,"Řeš: 3x + 4 = 19","x = 5",["x = 6","x = 7","x = 4"],"3x = 15, x = 5."],
-      [3,"Řeš: x/2 = 7","x = 14",["x = 3,5","x = 9","x = 7/2"],"x = 2·7."],
+      [3,"Vyřeš rovnici x/2 = 7.","x = 14",["x = 3,5","x = 9","x = 5"],"Vynásob obě strany dvěma: x = 2 · 7 = 14. Kontrola: 14 : 2 = 7."],
       [4,"Zjednoduš: (x + 1)² − x²","2x + 1",["2x² + 1","x + 1","1"],"x² + 2x + 1 − x²."],
       [4,"Rozlož: x² + 5x","x(x + 5)",["x(x − 5)","(x + 5)²","x² (5 + x)"],"Vytknutí x."],
       [5,"Rozlož: x² − 4x + 4","(x − 2)²",["(x + 2)²","(x − 4)²","(x − 2)(x + 2)"],"Druhá mocnina rozdílu."]
     ],
     "mat-p-kombinatorika": [
-      [1,"Kolik způsobů lze uspořádat 4 různé knihy na polici?","24",["4","12","16"],"4! = 24."],
+      [1,"Kolika způsoby lze vedle sebe na polici seřadit čtyři různé knihy?","24",["4","12","16"],"Na první místo máš čtyři knihy, dál vždy o jednu méně. Počet pořadí je 4 · 3 · 2 · 1 = 24."],
       [1,"Skupina má šest členů. Kolika způsoby z nich lze vybrat jednoho zástupce?","6",["1","12","36"],"Za zástupce můžeš vybrat kteréhokoli ze šesti členů. Každý člen představuje právě jednu možnost, celkem jich tedy je šest."],
       [2,"Kolik je kombinací 2 ze 4 (pořadí nerozhoduje)?","6",["8","12","4"],"C(4,2) = 6."],
       [2,"Kolik různých dvojciferných čísel lze sestavit z číslic 1, 2, 3 bez opakování?","6",["9","3","12"],"3·2 = 6."],
       [3,"Kolik různých trojic lze vytvořit z 5 osob (pořadí nerozhoduje)?","10",["15","20","60"],"C(5,3) = 10."],
       [3,"Kolika různými způsoby lze seřadit 3 různé barvy do jedné řady?","6",["2","9","18"],"Po obsazení každého místa je na výběr vždy o jednu možnost méně. Počty možností vynásobíme: 3 · 2 · 1 = 6."],
-      [4,"Kolik různých SPZ z 2 písmen a 2 číslic (bez opakování písmen) lze vytvořit z 4 písmen a 4 číslic?","144",["36","24","72"],"4·3·4·3 = 144."],
-      [5,"Kolik různých slov (bez ohledu na smysl) lze z písmen 'AB' vytvořit?","2",["1","4","3"],"AB, BA."]
+      [4,"Značka má nejprve dvě různá písmena a pak dvě různé číslice. Vybíráš z písmen A, B, C, D a z číslic 1, 2, 3, 4. Kolik různých značek vytvoříš?","144",["192","256","36"],"Pro písmena je 4 · 3 = 12 pořadí. Pro číslice také 4 · 3 = 12. Každé pořadí písmen lze spojit s každým pořadím číslic: 12 · 12 = 144."],
+      [5,"Kolik různých dvoupísmenných řetězců sestavíš z písmen A a B, když každé použiješ právě jednou?","2",["1","4","3"],"Existují jen dvě pořadí: AB a BA."]
     ],
     "mat-p-desetinna-cisla": [
       [1,"Kolik je 1,5 + 2,3?","3,8",["3,5","4,8","2,8"],"Sečti celé části 1 + 2 = 3 a desetiny 5 + 3 = 8. Dohromady jsou to tři celé a osm desetin, tedy 3,8."],
@@ -61,7 +61,7 @@ module.exports = {
       [3,"Objem válce s r = 2 cm a v = 5 cm (π ≈ 3,14) je:","62,8 cm³",["31,4 cm³","125,6 cm³","10 cm³"],"π · 4 · 5."],
       [3,"Plášť válce s r = 1 m a v = 3 m (π ≈ 3,14) je:","18,84 m²",["9,42 m²","6,28 m²","3,14 m²"],"2πr·v = 2·3,14·3."],
       [4,"Co je tětiva kružnice?","úsečka spojující dva body kružnice",["přímka procházející středem","tečna","oblouk"],"Tětiva."],
-      [4,"Co je tečna kružnice?","přímka, která kružnici dotýká v jednom bodě",["přímka procházející středem","tětiva","průměr"],"Tečna."],
+      [4,"Která přímka je tečnou dané kružnice?","přímka s právě jedním společným bodem s kružnicí",["přímka procházející středem","přímka se dvěma společnými body s kružnicí","přímka bez společného bodu s kružnicí"],"Tečna se kružnice dotýká v jediném bodě. Přímka se dvěma průsečíky je sečna."],
       [5,"Povrch koule o poloměru 1 (π ≈ 3,14) je:","12,56",["6,28","3,14","4,19"],"4πr²."]
     ]
   }

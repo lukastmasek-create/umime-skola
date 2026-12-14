@@ -213,17 +213,7 @@ module.exports = {
         ],
         "während – souběžně."
       ],
-      [
-        2,
-        "Která spojka znamená „než“?",
-        "bevor",
-        [
-          "nachdem",
-          "damit",
-          "obwohl"
-        ],
-        "bevor."
-      ],
+      [2,"Která spojka odpovídá časovému „než“ ve větě „Než odejdu, najím se“?","bevor",["nachdem","damit","obwohl"],"Bevor uvádí děj, který nastane později: „Bevor ich gehe, esse ich.“ znamená „Než odejdu, najím se.“"],
       [
         2,
         "Která spojka vyjadřuje účel („aby“)?",
@@ -470,50 +460,10 @@ module.exports = {
         ],
         "Reise + Büro."
       ],
-      [
-        1,
-        "Jak se německy řekne „mapa“?",
-        "die Landkarte",
-        [
-          "der Stadtplan",
-          "der Atlas",
-          "das Plakat"
-        ],
-        "die Landkarte."
-      ],
-      [
-        1,
-        "Jak se německy řekne „pláž“?",
-        "der Strand",
-        [
-          "der See",
-          "die Wiese",
-          "der Park"
-        ],
-        "der Strand."
-      ],
-      [
-        2,
-        "Jak se německy řekne „cestovní pas“?",
-        "der Reisepass",
-        [
-          "die Fahrkarte",
-          "der Ausweis",
-          "das Visum"
-        ],
-        "der Reisepass."
-      ],
-      [
-        2,
-        "Jak se německy řekne „stan“?",
-        "das Zelt",
-        [
-          "die Hütte",
-          "das Schloss",
-          "der Schlafsack"
-        ],
-        "das Zelt."
-      ],
+      [1,"Jak se německy řekne „zeměpisná mapa krajiny“ (nikoli plán města)?","die Landkarte",["der Stadtplan","der Atlas","das Plakat"],"„die Landkarte“ znamená „mapa“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Landkarten“."],
+      [1,"Jak se německy řekne „pláž“?","der Strand",["der See","die Wiese","der Park"],"„der Strand“ znamená „pláž“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Strände“."],
+      [2,"Jak se německy řekne „cestovní pas“?","der Reisepass",["die Fahrkarte","der Ausweis","das Visum"],"„der Reisepass“ znamená „cestovní pas“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Reisepässe“."],
+      [2,"Jak se německy řekne „stan“?","das Zelt",["die Hütte","das Schloss","der Schlafsack"],"„das Zelt“ znamená „stan“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Zelte“."],
       [
         3,
         "Co znamená umsteigen?",

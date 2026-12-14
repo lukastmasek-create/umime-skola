@@ -11,7 +11,7 @@ module.exports = {
       [      4, "Kolik různých trojic lze vybrat z 6 osob?", "20", ["15","30","40"], "6 · 5 · 4 : 6 = 20."],
       [      4, "Kolik je 5!/2!?", "60", ["30","120","20"], "120 : 2 = 60."],
       [      4, "Kolik je 4! · 2!?", "48", ["24","36","64"], "24 · 2 = 48."],
-      [      5, "Kolik různých pořadí mají 7 osob?", "5040", ["720","4320","5400"], "7! = 5040."],
+      [5,"Kolika způsoby se může sedm různých lidí seřadit za sebou do jedné řady?","5040",["720","4320","5400"],"Na první místo je sedm možností, pak postupně o jednu méně. Pořadí je 7 · 6 · 5 · 4 · 3 · 2 · 1 = 5 040."],
       [      5, "Kolik různých dvojic lze vybrat z 10 osob?", "45", ["40","50","90"], "10 · 9 : 2 = 45."],
       [      5, "Kolik různých trojic lze vybrat z 8 osob?", "56", ["48","64","112"], "8 · 7 · 6 : 6 = 56."],
       [      5, "Kolik různých čtveřic lze vybrat z 6 osob?", "15", ["10","20","24"], "C(6,4) = C(6,2) = 15."],

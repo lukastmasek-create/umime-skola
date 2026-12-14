@@ -20,15 +20,15 @@ module.exports = { extra: {
   // ---------------- Doprava a práce lidí ----------------
   "zem-3-doprava-prace": [
     [1, "Kdo řídí autobus?", "řidič", ["pilot", "strojvedoucí", "kapitán"], "Autobus vede řidič."],
-    [1, "Na co slouží letiště?", "k přistávání a odletu letadel", ["k nakládání lodí", "k opravě aut", "k prodeji jízdenek"], "Letadla startují a přistávají."],
-    [1, "Kde se kupují jízdenky na vlak?", "na nádraží nebo v aplikaci", ["v knihovně", "v lékárně", "na poště"], "Jízdenka opravňuje k jízdě."],
+    [1,"K čemu slouží dráha na letišti?","ke vzletům a přistáním letadel",["k nakládání lodí","k opravě aut","k prodeji jízdenek"],"Na dráze letadlo při startu nabere rychlost a po dosednutí na ní zpomalí."],
+    [1,"Kde si cestující může běžně koupit jízdenku na vlak ještě před cestou?","u pokladny na nádraží nebo v aplikaci dopravce",["v knihovním katalogu","v jídelním lístku","v telefonním seznamu"],"Například v aplikaci Můj vlak zvolíš spoj a jízdenka se dá po zakoupení zobrazit v telefonu."],
     [2, "Co je tramvaj?", "kolejové vozidlo městské dopravy", ["autobus na silnici", "vlak mezi městy", "loď"], "Tramvaje jezdí po kolejích v ulicích."],
-    [2, "Co je kyvadlová doprava?", "pravidelné spojení tam a zpět", ["doprava zdarma", "noční doprava", "doprava po vodě"], "Autobus jezdí tam a zpět."],
-    [3, "Co dělá celník?", "kontroluje zboží na hranicích", ["řídí vlak", "prodává jízdenky", "opravuje silnice"], "Clo a hraniční kontrola."],
-    [3, "Co je nádraží?", "místo, kde zastavují vlaky", ["místo pro letadla", "přístav pro lodě", "zastávka tramvají"], "Vlaky odjíždějí z nádraží."],
-    [4, "Co znamená nákladní doprava?", "přeprava zboží", ["přeprava lidí", "přeprava hudebních nástrojů", "přeprava zvířat do zoo"], "Náklad = zboží."],
+    [2,"Jak funguje kyvadlová doprava mezi nádražím a výstavištěm?","pravidelné spojení tam a zpět",["doprava zdarma","noční doprava","doprava po vodě"],"Autobus se opakovaně vrací mezi dvěma místy. Název neříká, kolik stojí jízdenka."],
+    [3,"Kterou činnost může vykonávat celník například na mezinárodním letišti?","kontrolovat dovážené zboží",["řídit elektrický vlak","prodávat jízdenky na tramvaj","opravovat vozovku"],"Celník kontroluje, zda přepravované zboží splňuje celní pravidla. Není potřeba, aby pracoval přímo na hranici."],
+    [3,"Co je železniční nádraží?","místo s kolejemi a nástupišti pro příjezd a odjezd vlaků",["místo pro letadla","přístav pro lodě","zastávka tramvají"],"Na železničním nádraží cestující vyhledají svůj vlak a příslušné nástupiště."],
+    [4,"Která situace je příkladem nákladní dopravy?","vlak převáží dřevo na pilu",["autobus veze žáky do školy","tramvaj veze lidi do práce","metro veze diváky na zápas"],"Nákladní doprava přepravuje věci nebo materiál. Ve třech dalších situacích je účelem přeprava lidí."],
     [5, "Co je železniční přejezd se závorami?", "místo, kde silnici křižuje trať, chráněné závorami", ["zastávka autobusu", "nádraží", "tunel"], "Závory chrání před vlakem."],
-    [5, "Proč je výhodná kombinovaná doprava (kamion + vlak)?", "šetří silnice i emise na dlouhých trasách", ["je vždy nejrychlejší", "je vždy zdarma", "neopotřebovává pneumatiky"], "Zboží jde po železnici."],
+    [5,"Jakou výhodu může mít přeprava kontejneru vlakem na dlouhém úseku a autem jen na začátku a konci cesty?","méně kilometrů ujetých kamiony po silnicích",["zaručené doručení do hodiny","přeprava vždy zdarma","úplné odstranění všech nákladů"],"Když se většina trasy uskuteční po kolejích, nákladní auta mohou obsloužit jen kratší cestu k nádraží a od něj."],
   ],
 
   // ---------------- Naše obec a region ----------------

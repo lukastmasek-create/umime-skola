@@ -20,7 +20,7 @@ module.exports = {
       [3,"Bitva, v níž zahynul Ludvík Jagellonský, byla:","u Moháče",["u Lipan","na Bílé hoře","u Kolína"],"1526."],
       [3,"Jiří z Poděbrad se snažil o:","mír mezi katolíky a husity",["válku s Polskem","zrušení koruny","zákaz tisku"],"Mírová politika."],
       [4,"Za vlády Vladislava II. vznikla:","Vladislavská sál na Hradě",["Karlova univerzita","Národní divadlo","Pražský hrad"],"Vladislavský sál."],
-      [5,"Jak se nazývá zákoník Vladislava II. z roku 1500?","Vladislavský zřízení zemské",["Zlatá bula","Magna charta","Justiniánův kodex"],"Zřízení zemské 1500."]
+      [5,"Za vlády Vladislava Jagellonského přijal český sněm roku 1500 zemský zákoník. Jak se nazývá?","Vladislavské zřízení zemské",["Zlatá bula sicilská","Magna charta","Justiniánův zákoník"],"Sněm roku 1500 přijal Vladislavské zřízení zemské. Přídavné jméno se shoduje se slovem zřízení."]
     ],
     "dej-4-rudolf-ii": [
       [3,"Kdo byl alchymista na dvoře Rudolfa II.?","Edward Kelley",["Jan Hus","Petr Chelčický","Jan Žižka"],"Kelley."],

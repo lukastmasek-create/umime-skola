@@ -5,11 +5,11 @@ module.exports = {
       [1,"Jak se rusky řekne 'matematika'?","математика",["история","география","физкультура"],"Математика = matematika."],
       [1,"Jak se rusky řekne 'dějepis'?","история",["биология","химия","география"],"История = dějepis."],
       [2,"Jak se rusky řekne 'zeměpis'?","география",["физика","химия","музыка"],"География = zeměpis."],
-      [2,"Jak se rusky řekne 'angličtina'?","английский язык",["русский язык","немецкий язык","французский язык"],"Английский язык."],
+      [2,"Jak se rusky řekne 'angličtina'?","английский язык",["русский язык","немецкий язык","французский язык"],"Язык může znamenat jazyk jako prostředek dorozumění. Английский upřesňuje, že jde o angličtinu."],
       [3,"Jak se rusky řekne 'výtvarná výchova'?","рисование",["пение","чтение","письмо"],"Рисование = kreslení."]
     ],
     "rj-4-hobbi": [
-      [1,"Jak se rusky řekne 'kreslení'?","рисование",["пение","танцы","чтение"],"Рисование."],
+      [1,"Jak se rusky řekne 'kreslení'?","рисование",["пение","танцы","чтение"],"Рисование je název činnosti od рисовать (kreslit). Пение naproti tomu znamená zpěv."],
       [1,"Jak se rusky řekne 'zpěv'?","пение",["рисование","плавание","бег"],"Пение = zpěv."],
       [2,"Jak se rusky řekne 'sbírat známky'?","коллекционировать марки",["рисовать марки","читать марки","продавать марки"],"Коллекционировать = sbírat."],
       [2,"Jak se rusky řekne 'hrát na kytaru'?","играть на гитаре",["петь на гитаре","читать гитара","рисовать гитару"],"Играть на = hrát na."],

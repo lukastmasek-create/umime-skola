@@ -287,7 +287,7 @@ module.exports = {
   extra: {
     "aj-5-present-continuous": continuous,
     "aj-5-there-is-are": [
-      [5, "Doplň správný tvar ve větě „There … a pair of scissors in the drawer right now.“", "is", ["are", "were", "be"], "Podmětem je jednotné číslo a pair, proto there is."],
+      [5,"Doplň vazbu there is / there are v přítomnosti podle zadání ve stejném pořadí. 1. „There … a pair of scissors in the drawer right now.“ (tvrzení) 2. „… five people in my family.“ (tvrzení) 3. „… four cats in the garden.“ (tvrzení)","is → There are → There are",["are → There are → There are","is → There be → There are","is → There are → There am"],"„There is a pair of scissors in the drawer right now.“ Počítá se jeden pár nůžek, tedy „a pair“, a proto „is“. „There are five people in my family.“ U výrazu v množném čísle použij v psané angličtině „There are“. „There are four cats in the garden.“ U výrazu v množném čísle použij v psané angličtině „There are“."],
     ],
     "aj-5-question-words": [
       [3, "Odpovědí je „Because I missed the bus.“ Jak začíná otázka?", "Why", ["Where", "Who", "When"], "Why se ptá na důvod, který může začínat because."],

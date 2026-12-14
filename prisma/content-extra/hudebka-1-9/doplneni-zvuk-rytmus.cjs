@@ -2,14 +2,14 @@
 module.exports = { extra: {
   "hud-zvuk-rytmus": [
     [1, "Kolik linek má notová osnova?", "pět", ["čtyři", "šest", "tři"], "Notová osnova má pět linek."],
-    [1, "Který nástroj je strunný?", "housle", ["trubka", "buben", "flétna"], "Housle jsou strunné."],
-    [2, "Co je akord?", "souzvuk tří a více tónů", ["jeden tón", "řada tónů", "tempo"], "Akord, souzvuk."],
-    [2, "Kolik tónů má stupnice?", "sedm (osm s oktávou)", ["pět", "deset", "dvanáct"], "C, D, E, F, G, A, H."],
-    [3, "Co je oktáva?", "vzdálenost osmi tónů", ["polovina tónu", "tři tóny", "čtvrtka"], "Oktáva zdvojnásobí frekvenci."],
-    [4, "Kolik dob má takt ve 3/4 taktu?", "tři", ["dvě", "čtyři", "šest"], "Tři čtvrti, tři doby."],
-    [4, "Co je synkopa?", "rytmický důraz na neakcentovanou dobu", ["zrychlení", "zpomalení", "ticho"], "Synkopa vyráží rytmus."],
-    [5, "Co je metronom?", "přístroj udávající tempo", ["ladicí přístroj", "nástroj", "nota"], "Metronom, tempo."],
-    [5, "Jak se nazývá opakování hlavního tématu ve skladbě?", "refrén (repriza)", ["coda", "předehra", "kadence"], "Refrén se opakuje."],
-    [5, "Co je polyfonie?", "současné znění více melodických linií", ["jeden hlas", "rytmus", "dynamika"], "Polyfonie, více hlasů."],
+    [1,"Který nástroj je strunný?","housle",["trubka","buben","flétna"],"Zvuk houslí vzniká kmitáním strun, které hráč nejčastěji rozeznívá smyčcem."],
+    [2,"Co je ve školní hudební teorii akord?","souzvuk nejméně tří různých tónů",["jeden tón","řada tónů","tempo"],"Například tóny c, e a g tvoří akord C dur."],
+    [2,"Kolik různých tónů má durová stupnice bez opakování prvního tónu o oktávu výš?","sedm",["pět","deset","dvanáct"],"Stupnice C dur má tóny c, d, e, f, g, a, h. Následující c už je jejich začátkem v další oktávě."],
+    [3,"Co je čistá oktáva?","vzdálenost od do k nejbližšímu vyššímu do ve stejné stupnici",["vzdálenost od do k sousednímu re","vzdálenost od do ke třetímu tónu mi","vzdálenost od do k pátému tónu sol"],"Zazpívej si do, re, mi, fa, sol, la, si, do. Od prvního po poslední do je to čistá oktáva."],
+    [4,"Kolik čtvrťových dob je v jednom úplném taktu označeném 3/4?","tři",["dvě","čtyři","šest"],"Horní číslo 3 udává počet dob, dolní 4 označuje čtvrťovou notu jako jednotku."],
+    [4,"Co v hudbě označuje synkopa?","přesunutí důrazu na obvykle nepřízvučnou dobu nebo její část",["zrychlení","zpomalení","ticho"],"Při synkopě může tón začít na lehké době a znít až do následující těžké doby."],
+    [5,"K čemu slouží metronom?","k udávání pravidelného pulzu ve zvoleném tempu",["k měření výšky tónu","k zesílení hlasu","k zápisu not"],"Pravidelné údery metronomu pomáhají hudebníkovi držet tempo."],
+    [5,"Jak se nazývá část písně, která se obvykle opakuje po jednotlivých slokách?","refrén",["coda","předehra","kadence"],"Refrén se mezi slokami vrací zpravidla se stejnou melodií i textem."],
+    [5,"Co je polyfonie?","současné znění více melodických linií",["jeden hlas","rytmus","dynamika"],"Polyfonie je vícehlas, v němž zároveň zaznívá několik samostatných melodických linií."],
   ],
 } };

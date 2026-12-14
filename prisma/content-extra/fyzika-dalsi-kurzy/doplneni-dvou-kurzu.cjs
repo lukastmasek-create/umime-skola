@@ -1,19 +1,19 @@
 // Doplňky pro fyzika-dalsi-kurzy.cjs: elektrický obvod + teplo a teplota.
 module.exports = { extra: {
   "fyz-elektricky-obvod": [
-    [1, "Jaké napětí má běžná zásuvka v ČR?", "230 V", ["12 V", "110 V", "400 V"], "síťové napětí 230 V."],
+    [1,"Jaké je jmenovité napětí běžné jednofázové zásuvky v Česku?","230 V",["12 V","110 V","400 V"],"Jmenovitá efektivní hodnota je 230 V. Skutečné napětí může mírně kolísat."],
     [1, "Který přístroj měří elektrický proud?", "ampérmetr", ["voltmetr", "teploměr", "ohmmetr"], "ampérmetr – proud."],
 
     [2, "Co je stejnosměrný proud?", "proud, který nemění směr", ["proud, který mění směr 50krát za sekundu", "proud bez napětí", "proud jen v izolantu"], "stejnosměrný – jeden směr."],
-    [2, "Který zdroj dává stejnosměrný proud?", "baterie", ["zásuvka v síti", "generátor v elektrárně", "transformátor"], "baterie – stejnosměrný proud."],
+    [2,"Který z uvedených zdrojů dodává při vybíjení do rezistoru stejnosměrný proud?","baterie",["běžná síťová zásuvka","střídavý generátor bez usměrňovače","výstup transformátoru napájeného střídavým napětím"],"Póly baterie při vybíjení nemění polaritu, takže proud rezistorem teče jedním směrem."],
 
     [3, "Jaký proud prochází rezistorem 10 Ω při napětí 5 V?", "0,5 A", ["2 A", "50 A", "5 A"], "I = U : R = 0,5 A."],
     [3, "Jaké napětí je na rezistoru 3 Ω při proudu 4 A?", "12 V", ["7 V", "1,33 V", "0,75 V"], "U = R · I = 12 V."],
 
     [4, "Jaký celkový odpor mají rezistory 2 Ω, 3 Ω a 5 Ω v sérii?", "10 Ω", ["3,3 Ω", "1 Ω", "30 Ω"], "v sérii se odpory sčítají."],
-    [4, "Jaký výkon má spotřebič při napětí 230 V a proudu 0,5 A?", "115 W", ["460 W", "230,5 W", "57,5 W"], "P = U · I = 115 W."],
+    [4,"Čistě odporové topné těleso odebírá při efektivním napětí 230 V proud o efektivní hodnotě 0,5 A. Jaký má příkon?","115 W",["460 W","230,5 W","57,5 W"],"Při čistě odporové zátěži je příkon P = U · I = 230 · 0,5 = 115 W."],
 
-    [5, "Jaký celkový odpor mají dva rezistory 4 Ω zapojené paralelně?", "2 Ω", ["8 Ω", "4 Ω", "1 Ω"], "polovina hodnoty."],
+    [5,"Jaký celkový odpor mají dva rezistory 4 Ω zapojené paralelně?","2 Ω",["8 Ω","4 Ω","1 Ω"],"Oba rezistory jsou pod stejným napětím a celkový proud je dvojnásobný oproti jednomu rezistoru. Odpor je tedy 4 Ω / 2 = 2 Ω."],
     [5, "Kolik zaplatíš za 2 kWh při ceně 6 Kč za kWh?", "12 Kč", ["3 Kč", "8 Kč", "120 Kč"], "2 · 6 = 12 Kč."],
   ],
 

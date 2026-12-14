@@ -56,15 +56,15 @@ module.exports = {
       [3,"Doplň: This is … book I've ever read. (interesting)","the most interesting",["the more interesting","most interesting","interestinger"],"Dlouhá slova: the most."],
       [3,"Které slovo je počitatelné?","apples",["water","rice","milk"],"Apples je počitatelné."],
       [4,"Doplň: He is … than his brother. (tall)","taller",["more tall","tallest","tallier"],"Komparativ."],
-      [4,"Doplň: There are … people here than yesterday. (many)","more",["much","most","many more"],"More pro počitatelné i nepočitatelné."]
+      [4,"Doplň výrazy ve stejném pořadí podle údajů v závorkách. 1. „They have … postcards than Tom.“ (many, druhý stupeň) 2. „Which is … child of the three?“ (young, třetí stupeň se členem)","more → the youngest",["most → the youngest","more → younger","the most → young"],"„They have more postcards than Tom.“ Řada: many → more → the most. Při srovnání s „than“ se zde použije „more“. „Which is the youngest child of the three?“ Řada: young → younger → the youngest. Pro nejvyšší stupeň se zadaným členem doplň „the youngest“."]
     ],
     "aj-p-otazky-zaporu": [
       [2,"Doplň tag otázku: You like tea, …?","don't you",["do you","aren't you","doesn't you"],"Kladná věta → záporná tag."],
       [2,"Doplň tag otázku: She doesn't live here, …?","does she",["doesn't she","is she","did she"],"Záporná věta → kladná tag."],
-      [3,"Doplň: … did you go yesterday?","Where",["What","Who","When"],"Místo: where."],
+      [3,"Doplň chybějící slovo podle údaje v závorce ve stejném pořadí. 1. „… did you go yesterday?“ (ptáš se na místo nebo směr) 2. „… they finished yet?“ (present perfect)","Where → Have",["When → Have","Where → Did","How → Are"],"„Where did you go yesterday?“ Pro dotaz kde nebo kam začni „Where“. „Have they finished yet?“ Před podmětem you či they v otázce v present perfect použij „Have“."],
       [3,"Doplň: … is the capital of France?","What",["Who","Where","Which"],"Co je…? = What."],
       [4,"Doplň: … many brothers do you have?","How",["What","Who","Which"],"How many = kolik."],
-      [4,"Doplň: Neither … nor … came. (I / she)","I / she",["me / her","I / her","me / she"],"Neither…nor s podmětem."]
+      [4,"Doplň chybějící slovo podle údaje v závorce ve stejném pořadí. 1. „Neither I nor … came.“ (ona, druhý podmět, formální styl) 2. „… you see him yesterday?“ (past simple)","she → Did",["her → Did","she → Does","herself → Are"],"„Neither I nor she came.“ V druhé části podmětu po nor použij podmětný tvar „she“. „Did you see him yesterday?“ V otázce na minulý děj se základním tvarem významového slovesa použij „Did“."]
     ]
   }
 };
