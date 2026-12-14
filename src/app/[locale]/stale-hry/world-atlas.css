@@ -1,0 +1,213 @@
+/* Stálé hry only. Shared library navigation, lifts, reveals and PxScene playback
+   stay in game-library-browse.css; the other two libraries keep their layout. */
+.world-atlas.px-stage {
+  --browse-sky: #1c3857;
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+.world-atlas .px-sky::after { display: none; }
+.world-atlas .game-library-content { width: min(100%, 76rem); }
+.world-atlas .game-library-content > header {
+  display: grid;
+  align-items: center;
+  margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
+}
+.world-atlas .px-title {
+  line-height: var(--lh-display);
+  text-shadow: var(--display-shadow);
+}
+.world-atlas .game-library-content > header .px-sub {
+  font: 500 var(--type-ui)/1.5 var(--font-copy);
+}
+.world-atlas .atlas-key,
+.world-atlas .atlas-mode {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.world-atlas .atlas-key {
+  flex-wrap: wrap;
+  margin-bottom: .8rem;
+  overflow-wrap: anywhere;
+}
+.world-atlas .game-library-section-title {
+  margin: 0;
+  font-size: var(--type-h4);
+  letter-spacing: var(--display-spacing);
+}
+.world-atlas .atlas-mode {
+  color: #b6dce9;
+  font: 650 var(--type-ui)/var(--lh-snug) var(--font-copy);
+}
+.world-atlas .atlas-mode svg { flex: none; color: var(--browse-light); }
+.world-atlas .atlas-route {
+  flex: 1;
+  height: 6px;
+  background:
+    linear-gradient(#8fdcff 0 0) left / 6px 6px no-repeat,
+    linear-gradient(#84e5ae 0 0) right / 6px 6px no-repeat,
+    repeating-linear-gradient(90deg, #577697 0 4px, transparent 4px 8px) center / 100% 2px no-repeat;
+}
+
+/* Clip the artwork and the stepped bevel, never the keyboard focus outline. */
+.world-atlas .game-library-grid { gap: clamp(1rem, 1.7vw, 1.4rem); }
+.world-atlas .game-library-card {
+  position: relative;
+  padding: 2px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  font-family: var(--font-copy);
+  overflow-wrap: anywhere;
+}
+.world-atlas .game-library-card::before,
+.world-atlas .game-library-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--pixel-corner-cut);
+  pointer-events: none;
+}
+.world-atlas .game-library-card::before { top: 5px; bottom: -5px; background: #070d1d; }
+.world-atlas .game-library-card::after { background: color-mix(in srgb, var(--world-accent) 70%, #203858); }
+.world-atlas .game-library-card:is(:hover, :focus-visible)::after { background: var(--world-accent); }
+.world-atlas .game-library-card:focus-visible { outline: 3px solid #fff3da; outline-offset: 4px; }
+.world-atlas .atlas-face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  clip-path: var(--pixel-corner-cut);
+  background: #15223d;
+}
+.world-atlas .motion-card-corners { --tone: var(--world-accent); inset: 8px; }
+.world-atlas .game-library-art {
+  min-height: 0;
+  height: clamp(6.75rem, 12vw, 9.5rem);
+  border-radius: 0;
+  padding: 0;
+  background: linear-gradient(175deg, #34315c, var(--sky) 62%, var(--world-accent));
+}
+.world-atlas [data-world="mazlicci"] { --sky: #e48d91; }
+.world-atlas [data-world="farma"] { --sky: #46abc8; }
+.world-atlas [data-world="mesto"] { --sky: #ee9260; }
+.world-atlas [data-world="ekonomika"] { --sky: #8d78e4; }
+.world-atlas :is(.atlas-orbit, .atlas-skyline) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.world-atlas .game-library-art .game-library-scene {
+  z-index: 0;
+  bottom: 8%;
+  width: 80%;
+  height: 83%;
+}
+.world-atlas .game-library-card-copy {
+  position: relative;
+  gap: .55rem;
+  padding: clamp(1rem, 1.45vw, 1.25rem);
+}
+.world-atlas .game-library-card-title {
+  font-size: var(--type-h3);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--display-spacing);
+  text-wrap: balance;
+}
+.world-atlas .game-library-card-copy p {
+  margin-bottom: .45rem;
+  color: #e0e8fa;
+  font-size: var(--type-ui);
+  line-height: 1.45;
+}
+.world-atlas .game-library-card-action {
+  gap: .65rem;
+  justify-content: center;
+  min-height: max(44px, 2.8rem);
+  padding: .5rem .85rem;
+  border-radius: 0;
+  border: none;
+  clip-path: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px,
+    100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px));
+  box-shadow: inset 0 3px #ffffff61, inset 0 -4px #0f173740;
+  font-size: var(--type-body);
+}
+.world-atlas .game-library-card:is(:hover, :focus-visible) .game-library-card-action { filter: brightness(1.1); }
+.world-atlas .game-library-community:empty { display: none; }
+
+/* Orbit is a landscape, with a separate dark reading zone at all widths. */
+.world-atlas [data-world="zakladna"] { grid-column: 1 / -1; }
+.world-atlas [data-world="zakladna"] .game-library-art {
+  height: clamp(8rem, 44vw, 13rem);
+  border: none;
+  background:
+    radial-gradient(#ffebcd 1px, transparent 1.5px) 7px 11px / 47px 59px,
+    radial-gradient(#bfe9ff 1px, transparent 1.5px) 0 0 / 81px 67px,
+    radial-gradient(ellipse at 63% 90%, #59b6ed, #4851a0 33%, transparent 68%),
+    linear-gradient(140deg, #101b3d, #211d52);
+}
+.world-atlas [data-world="zakladna"] .game-library-scene {
+  height: 60%;
+  width: 51%;
+  left: 53%;
+  bottom: 30%;
+  max-height: 13rem;
+}
+.world-atlas [data-world="zakladna"] .game-library-card-title { font-size: var(--type-display); }
+
+@media (min-width: 46rem) {
+  .world-atlas .game-library-content > header {
+    grid-template-columns: minmax(0, auto) minmax(40%, 1fr);
+    gap: clamp(1rem, 4vw, 4rem);
+  }
+  .world-atlas .game-library-content > header .px-sub { justify-self: end; }
+  .world-atlas [data-world="zakladna"] .atlas-face {
+    display: grid;
+    grid-template-columns: minmax(0, 44%) 1fr;
+    align-items: center;
+    min-height: clamp(15rem, 24vw, 18rem);
+    background: #101b3d;
+  }
+  .world-atlas [data-world="zakladna"] .game-library-art {
+    position: absolute;
+    inset: 0 0 0 37%;
+    height: auto;
+  }
+  .world-atlas [data-world="zakladna"] .game-library-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #101b3d 0 11%, transparent 34%);
+  }
+  .world-atlas [data-world="zakladna"] .game-library-card-copy {
+    padding: clamp(1.3rem, 3vw, 2.5rem) 0 clamp(1.3rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3.25rem);
+    gap: .85rem;
+  }
+  .world-atlas [data-world="zakladna"] .game-library-card-copy p { font-size: var(--type-body); }
+  .world-atlas [data-world="zakladna"] .game-library-card-action { align-self: flex-start; min-width: 9rem; }
+}
+@media (min-width: 65rem) {
+  .world-atlas .game-library-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* A short counter-movement to the shared foreground zoom, never an idle loop. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .world-atlas .atlas-orbit g {
+    transition: translate var(--dur-slow) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .world-atlas .game-library-card:focus-visible .atlas-orbit g {
+    translate: 3px -1px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .world-atlas .game-library-card:hover .atlas-orbit g {
+      translate: 3px -1px;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .world-atlas .game-library-card::before { display: none; }
+  .world-atlas .game-library-card::after { background: LinkText; }
+  .world-atlas .game-library-card:focus-visible { outline-color: Highlight; }
+  .world-atlas .game-library-card-action { border: 2px solid LinkText; clip-path: none; }
+  .world-atlas .game-library-art { forced-color-adjust: none; }
+}
