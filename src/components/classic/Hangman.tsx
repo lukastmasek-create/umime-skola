@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toHangman } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
@@ -51,6 +51,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
   const roundDone = won || lost;
   const finished = over;
   const finalAnswer = roundDone && index === items.length - 1;
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, false);
   const { seconds, reset } = useTimer(items.length > 0 && !finished && !finalAnswer);
 
   const guess = useCallback(
@@ -85,6 +86,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
   if (items.length < 3) return <p className="card p-6">{t.noData}</p>;
 
   function next() {
+    if (finished) return;
     if (index + 1 >= items.length) {
       setOver(true);
       return;
@@ -107,6 +109,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
   const meta = t.games.sibenice;
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -117,7 +120,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
         { label: t.solved, value: String(solvedCount) },
       ]}
     >
-      {finished ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(25, totalWrong, items.length * 3)}
@@ -171,7 +174,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
                 seed={`${index}-${item.answer}`}
                 showWhyOnCorrect
               />
-              <button type="button" onClick={next} className="btn-bouncy btn-primary btn-lg">
+              <button type="button" onClick={next} disabled={finished} className="btn-bouncy btn-primary btn-lg">
                 {index + 1 >= items.length ? t.finish : t.nextRound}
               </button>
             </div>

@@ -46,7 +46,7 @@ export function Crossword({
   const [done, setDone] = useState(false);
   const [gaveUp, setGaveUp] = useState(false);
   const timer = useTimer(!done);
-  const showResults = useClassicFinish(done, !gaveUp);
+  const { phase: finishPhase, showResults } = useClassicFinish(done, !gaveUp);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const entries = useMemo(() => puzzle?.entries ?? [], [puzzle]);
@@ -249,8 +249,106 @@ export function Crossword({
     </div>
   );
 
+  const board = (
+    <div className="cw-layout">
+      <div className="cw-play">
+        {active && !showResults && (
+          <div className="cw-prompt cw-clue" aria-live="polite">
+            <div className="cw-caption">
+              <b className="cw-index" style={{ color: questionColor(active.num) }}>{active.num}</b>
+              <span>{active.dir === "across" ? t.cross.across : t.cross.down}</span>
+              <span className="cw-count">{active.word.length} {t.letters}</span>
+            </div>
+            <strong>{active.clue}</strong>
+          </div>
+        )}
+        <div
+          className="cw-board cw-cross"
+          style={{ gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`, maxWidth: `${grid.cols * 2.5}rem` }}
+        >
+          {!done && (
+            <input
+              ref={inputRef}
+              aria-label={active ? `${clueLabel(active)}, ${position}/${active.word.length}` : meta.title}
+              className="cw-capture"
+              style={{ gridRow: (sel?.r ?? 0) + 1, gridColumn: (sel?.c ?? 0) + 1 }}
+              autoCapitalize="characters"
+              autoComplete="off"
+              spellCheck={false}
+              onKeyDown={onKey}
+              onChange={(e) => {
+                const ch = e.target.value.slice(-1);
+                if (ch && /\p{L}/u.test(ch)) write(ch);
+                e.target.value = "";
+              }}
+              autoFocus
+            />
+          )}
+          {grid.letters.map((row, r) =>
+            row.map((L, c) => {
+              if (!L) return null;
+              const k = key(r, c);
+              const v = typed[k] ?? "";
+              const isSel = !done && sel?.r === r && sel?.c === c;
+              const wrong = checked && !!v && !same(v, L);
+              const shown = done ? L : v;
+              const n = grid.nums[r][c];
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  disabled={done}
+                  tabIndex={-1}
+                  onClick={() => select(r, c)}
+                  className="cw-cell"
+                  aria-label={`${r + 1}:${c + 1}, ${shown || t.fill.placeholder}`}
+                  aria-current={isSel}
+                  data-state={done ? "right" : wrong ? "wrong" : revealed.has(k) ? "hint" : activeCells.has(k) ? "active" : undefined}
+                  style={{ gridRow: r + 1, gridColumn: c + 1 }}
+                >
+                  {n !== null && <small style={{ color: questionColor(n) }}>{n}</small>}
+                  <span className={shown && !done ? "fx-pop" : undefined}>{shown}</span>
+                </button>
+              );
+            }),
+          )}
+        </div>
+      </div>
+      <div className="cw-side" ref={done && !gaveUp && !showResults && last ? revealWordFinish : undefined}>
+        {last && !gaveUp && !showResults && (
+          <AnswerFeedback key={last.n} kind="correct" note={done ? t.cross.allRight : last.entry.word} explanation={last.entry.explanation} seed={`${last.n}-${last.entry.word}`} showWhyOnCorrect />
+        )}
+        {checked && !done && (
+          <AnswerFeedback
+            key={`check-${checks}`}
+            kind="wrong"
+            note={t.cross.wrongCells}
+            seed={`check-${checks}`}
+            compact
+          />
+        )}
+        {!showResults && (
+          <div className="cw-actions">
+            <button type="button" onClick={check} disabled={done} className="btn-bouncy btn-primary btn-lg">
+              {t.cross.check}
+            </button>
+            <button type="button" onClick={reveal} disabled={done || hints <= 0 || !sel || revealed.has(key(sel.r, sel.c))} className="btn-bouncy btn-secondary btn-lg disabled:opacity-40">
+              {t.cross.reveal} ({hints})
+            </button>
+            <button type="button" onClick={giveUp} disabled={done} className="btn-bouncy btn-secondary btn-lg">
+              {t.cross.giveUp}
+            </button>
+          </div>
+        )}
+        {clueList("across")}
+        {clueList("down")}
+      </div>
+    </div>
+  );
+
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -260,7 +358,7 @@ export function Crossword({
         { label: t.cross.hintsLeft, value: String(hints) },
       ]}
     >
-      {showResults && (
+      {showResults ? (
         <FinishCard
           t={t}
           outcome={gaveUp ? "lost" : undefined}
@@ -274,102 +372,13 @@ export function Crossword({
           questions={questions}
           onAgain={restart}
           backHref={backHref}
-        />
-      )}
-      <div className="cw-layout">
-        <div className="cw-play">
-          {active && !showResults && (
-            <div className="cw-prompt cw-clue" aria-live="polite">
-              <div className="cw-caption">
-                <b className="cw-index" style={{ color: questionColor(active.num) }}>{active.num}</b>
-                <span>{active.dir === "across" ? t.cross.across : t.cross.down}</span>
-                <span className="cw-count">{active.word.length} {t.letters}</span>
-              </div>
-              <strong>{active.clue}</strong>
-            </div>
-          )}
-          <div
-            className="cw-board cw-cross"
-            style={{ gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`, maxWidth: `${grid.cols * 2.5}rem` }}
-          >
-            {!done && (
-              <input
-                ref={inputRef}
-                aria-label={active ? `${clueLabel(active)}, ${position}/${active.word.length}` : meta.title}
-                className="cw-capture"
-                style={{ gridRow: (sel?.r ?? 0) + 1, gridColumn: (sel?.c ?? 0) + 1 }}
-                autoCapitalize="characters"
-                autoComplete="off"
-                spellCheck={false}
-                onKeyDown={onKey}
-                onChange={(e) => {
-                  const ch = e.target.value.slice(-1);
-                  if (ch && /\p{L}/u.test(ch)) write(ch);
-                  e.target.value = "";
-                }}
-                autoFocus
-              />
-            )}
-            {grid.letters.map((row, r) =>
-              row.map((L, c) => {
-                if (!L) return null;
-                const k = key(r, c);
-                const v = typed[k] ?? "";
-                const isSel = !done && sel?.r === r && sel?.c === c;
-                const wrong = checked && !!v && !same(v, L);
-                const shown = done ? L : v;
-                const n = grid.nums[r][c];
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    disabled={done}
-                    tabIndex={-1}
-                    onClick={() => select(r, c)}
-                    className="cw-cell"
-                    aria-label={`${r + 1}:${c + 1}, ${shown || t.fill.placeholder}`}
-                    aria-current={isSel}
-                    data-state={done ? "right" : wrong ? "wrong" : revealed.has(k) ? "hint" : activeCells.has(k) ? "active" : undefined}
-                    style={{ gridRow: r + 1, gridColumn: c + 1 }}
-                  >
-                    {n !== null && <small style={{ color: questionColor(n) }}>{n}</small>}
-                    <span className={shown && !done ? "fx-pop" : undefined}>{shown}</span>
-                  </button>
-                );
-              }),
-            )}
-          </div>
-        </div>
-        <div className="cw-side" ref={done && !showResults && last ? revealWordFinish : undefined}>
-          {last && !showResults && (
-            <AnswerFeedback key={last.n} kind="correct" note={done ? t.cross.allRight : last.entry.word} explanation={last.entry.explanation} seed={`${last.n}-${last.entry.word}`} showWhyOnCorrect />
-          )}
-          {checked && !done && (
-            <AnswerFeedback
-              key={`check-${checks}`}
-              kind="wrong"
-              note={t.cross.wrongCells}
-              seed={`check-${checks}`}
-              compact
-            />
-          )}
-          {!showResults && (
-            <div className="cw-actions">
-              <button type="button" onClick={check} disabled={done} className="btn-bouncy btn-primary btn-lg">
-                {t.cross.check}
-              </button>
-              <button type="button" onClick={reveal} disabled={done || hints <= 0 || !sel || revealed.has(key(sel.r, sel.c))} className="btn-bouncy btn-secondary btn-lg disabled:opacity-40">
-                {t.cross.reveal} ({hints})
-              </button>
-              <button type="button" onClick={giveUp} disabled={done} className="btn-bouncy btn-secondary btn-lg">
-                {t.cross.giveUp}
-              </button>
-            </div>
-          )}
-          {clueList("across")}
-          {clueList("down")}
-        </div>
-      </div>
+        >
+          <details className="game-result-review" open>
+            <summary>{meta.title}</summary>
+            {board}
+          </details>
+        </FinishCard>
+      ) : board}
     </GameFrame>
   );
 }

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toScrambles } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
@@ -32,26 +32,32 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
   const [mistakes, setMistakes] = useState(0);
 
   const item = items[index];
-  const finished = items.length > 0 && index >= items.length;
+  const [finished, setFinished] = useState(false);
   const finalAnswer = index === items.length - 1 && (state === "right" || state === "revealed");
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, false);
   const { seconds, reset } = useTimer(items.length > 0 && !finished && !finalAnswer);
 
   const advance = useCallback(
     (ok: boolean) => {
-      if (!item) return;
+      if (!item || finished) return;
       if (item.id) setResults((r) => [...r, { id: item.id as string, correct: ok && wrongCount === 0 && hints === 0 }]);
+      // Keep the last word and its feedback in place while the board leaves.
+      if (index + 1 === items.length) {
+        setFinished(true);
+        return;
+      }
       setIndex((i) => i + 1);
       setPlaced([]);
       setState("playing");
       setWrongCount(0);
       setHints(0);
     },
-    [item, wrongCount, hints, setPlaced],
+    [item, finished, index, items.length, wrongCount, hints, setPlaced],
   );
 
   // Both a typed solution and a last-letter hint already have a feedback beat.
   useEffect(() => {
-    if (state !== "right" && state !== "wrong") return;
+    if (finished || (state !== "right" && state !== "wrong")) return;
     const timer = window.setTimeout(() => {
       if (state === "right") advance(true);
       else {
@@ -60,7 +66,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
       }
     }, state === "right" ? 1300 : 1000);
     return () => window.clearTimeout(timer);
-  }, [state, advance, setPlaced]);
+  }, [finished, state, advance, setPlaced]);
 
   const place = useCallback(
     (tile: number) => {
@@ -125,6 +131,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
 
   function restart() {
     setRound((n) => n + 1);
+    setFinished(false);
     setIndex(0);
     setPlaced([]);
     setState("playing");
@@ -139,6 +146,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -149,7 +157,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
         { label: t.mistakes, value: String(mistakes) },
       ]}
     >
-      {finished ? (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(25, mistakes + results.filter((r) => !r.correct).length, items.length * 2)}
@@ -194,7 +202,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
           {state === "revealed" ? (
             <div className="flex w-full flex-col items-center gap-3">
               <AnswerFeedback kind="wrong" answer={item.word} explanation={item.explanation} seed={item.word} />
-              <button type="button" onClick={() => advance(false)} className="btn-bouncy btn-primary px-5 py-2.5">
+              <button type="button" onClick={() => advance(false)} disabled={finished} className="btn-bouncy btn-primary px-5 py-2.5">
                 {index + 1 >= items.length ? t.finish : t.nextRound}
               </button>
             </div>

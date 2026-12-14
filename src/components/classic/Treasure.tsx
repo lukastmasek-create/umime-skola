@@ -53,14 +53,14 @@ export function Treasure({
 
   const q = deck[turn];
   const over = lives <= 0 || turn >= deck.length;
-  const showResults = useClassicFinish(over, phase === "found");
+  const { phase: finishPhase, showResults } = useClassicFinish(over, phase === "found");
   const cue = useBoardStep(over ? null : `${turn}-${phase}`);
   const { seconds, reset } = useTimer(deck.length >= 6 && !over);
 
   if (deck.length < 6) return <p className="card p-6">{t.noData}</p>;
 
   function answer(i: number) {
-    if (picked !== null || !q) return;
+    if (over || phase !== "question" || picked !== null || !q) return;
     setPicked(i);
     const ok = i === q.correct;
     if (q.id) setResults((r) => [...r, { id: q.id as string, correct: ok }]);
@@ -113,6 +113,7 @@ export function Treasure({
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -152,7 +153,7 @@ export function Treasure({
           )}
           {msg && <p className="cb-result" role="status">{msg}</p>}
           <div className="cb-layout">
-            {phase === "question" && q && (
+            {!over && phase === "question" && q && (
               <div className="cb-panel">
                 <QuestionCard q={q} picked={picked} onPick={answer} compactFeedback />
               </div>

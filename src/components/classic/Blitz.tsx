@@ -64,7 +64,7 @@ export function Blitz({
   }, [phase, total]);
 
   const q = deck[index];
-  const showResults = useClassicFinish(phase === "done", picked !== null && picked === q?.correct);
+  const { phase: finishPhase, showResults } = useClassicFinish(phase === "done", picked !== null && picked === q?.correct);
   const advanceAfterFeedback = useQuizAdvance(phase === "play");
   const { prompt, rememberFocus } = useQuizPrompt(index);
 
@@ -142,6 +142,7 @@ export function Blitz({
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -188,7 +189,7 @@ export function Blitz({
           {q && (
             <QuestionCard
               q={q} picked={picked} onPick={pick} promptRef={prompt}
-              numbered compactFeedback
+              numbered compactFeedback disabled={phase === "done"}
               feedbackNote={picked !== null && picked !== q.correct ? `−${PENALTY} s` : undefined}
             />
           )}

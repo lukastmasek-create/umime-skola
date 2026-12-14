@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import type { Locale } from "@/i18n/config";
 import type { GameQuestion } from "@/i18n/game";
 import { ClassicPractice } from "./ClassicPractice";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime } from "@/lib/classic-games";
 import { saveBest, readBest, starsFor, type Best } from "@/lib/game-best";
+import { prefersReducedMotion } from "@/lib/motion";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { getAvatarModel } from "@/lib/avatars3d";
 import { useAccount } from "@/lib/use-account";
@@ -54,20 +55,36 @@ export function useTimer(running: boolean) {
   return { seconds, reset: () => setSeconds(0) };
 }
 
-// A committed finish stops gameplay immediately. This only controls when its
-// result is shown, so the final correct feedback gets a short beat in place.
+// The game has already stopped its clock and input. Only the presentation
+// waits: let the last answer land, then move the board out before the result.
 export const CLASSIC_LAST_ANSWER_MS = 650;
-export function useClassicFinish(complete: boolean, celebrate: boolean): boolean {
-  const [present, setPresent] = useState(false);
+const CLASSIC_BOARD_LEAVE_MS = 160;
+type ClassicFinishPhase = "play" | "feedback" | "leaving" | "results";
+
+export function useClassicFinish(complete: boolean, celebrate: boolean): { phase: ClassicFinishPhase; showResults: boolean } {
+  const [step, setStep] = useState<ClassicFinishPhase>("play");
+  const phase = !complete ? "play" : step === "play" && celebrate ? "feedback" : step;
+
   useEffect(() => {
-    if (!complete || !celebrate) {
-      setPresent(false); // eslint-disable-line react-hooks/set-state-in-effect
+    if (!complete) {
+      setStep("play"); // eslint-disable-line react-hooks/set-state-in-effect
       return;
     }
-    const timer = window.setTimeout(() => setPresent(true), CLASSIC_LAST_ANSWER_MS);
+    if (phase === "results") return;
+    const leave = () => {
+      const skip = prefersReducedMotion() || window.matchMedia("(forced-colors: active)").matches || document.hidden;
+      setStep(skip ? "results" : "leaving");
+    };
+    if (phase === "play") {
+      leave();
+      return;
+    }
+    const timer = phase === "feedback"
+      ? window.setTimeout(leave, CLASSIC_LAST_ANSWER_MS)
+      : window.setTimeout(() => setStep("results"), CLASSIC_BOARD_LEAVE_MS);
     return () => window.clearTimeout(timer);
-  }, [complete, celebrate]);
-  return complete && (!celebrate || present);
+  }, [complete, phase]);
+  return { phase, showResults: phase === "results" };
 }
 
 // Highlight the opening goal without losing any of the translated rules, including Japanese punctuation.
@@ -130,6 +147,7 @@ export function GameFrame({
   backHref,
   backLabel,
   stats,
+  finishPhase,
   children,
 }: {
   title: string;
@@ -137,11 +155,16 @@ export function GameFrame({
   backHref: string;
   backLabel: string;
   stats?: { label: string; value: string; streak?: number }[];
+  finishPhase?: ClassicFinishPhase;
   children: ReactNode;
 }) {
   const session = useContext(ClassicSessionContext);
   return (
-    <div className="fs-classic flex flex-col gap-3">
+    <div
+      className="fs-classic flex flex-col gap-3"
+      data-finish-phase={finishPhase}
+      style={finishPhase === "leaving" ? { "--classic-leave": `${CLASSIC_BOARD_LEAVE_MS}ms` } as CSSProperties : undefined}
+    >
       {session ? (
         <ClassicGuideHeader title={title} intro={intro} session={session} />
       ) : (
@@ -255,7 +278,9 @@ export function FinishCard({
   const [record, setRecord] = useState<{ best: Best | null; isNew: boolean }>({ best: null, isNew: false });
   const recordValue = classicRecordValue(record.best, t.xpLabel);
   const savedRef = useRef(false);
-  useEffect(() => {
+  // Lay out the local record before the first result paint so a new row
+  // cannot push Replay out from under the pointer on narrow screens.
+  useLayoutEffect(() => {
     if (!session || savedRef.current) return;
     savedRef.current = true;
     const result = { stars: starsFor(right, total), score: xp };

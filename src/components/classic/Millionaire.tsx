@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, shuffle, shuffleQuestion, type Shuffled } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import { QuestionCard } from "./QuestionCard";
 import { questionColor } from "./question-color";
 import { useQuizAdvance, useQuizPrompt } from "./QuizPlay";
@@ -59,6 +59,9 @@ export function Millionaire({
   const q = deck[level + offset];
   const { prompt, rememberFocus } = useQuizPrompt(level, used);
   const advanceAfterFeedback = useQuizAdvance(!end);
+  // The answer already stays revealed for 1.2 s. Only the board exit remains.
+  const { phase: finishPhase, showResults } = useClassicFinish(end !== null, false);
+  const locked = picked !== null || end !== null;
   const winningPick = level + 1 === steps && picked !== null && picked === q?.correct;
   const { seconds, reset } = useTimer(deck.length > steps && !end && !winningPick);
 
@@ -73,7 +76,7 @@ export function Millionaire({
   }
 
   function pick(i: number) {
-    if (picked !== null || !q) return;
+    if (locked || !q) return;
     rememberFocus();
     setPicked(i);
     const ok = i === q.correct;
@@ -95,7 +98,7 @@ export function Millionaire({
   }
 
   function fifty() {
-    if (used.fifty || picked !== null || !q) return;
+    if (used.fifty || locked || !q) return;
     rememberFocus();
     const wrong = q.options.map((_, i) => i).filter((i) => i !== q.correct);
     setHidden(shuffle(wrong).slice(0, 2));
@@ -103,13 +106,13 @@ export function Millionaire({
     setUsed((u) => ({ ...u, fifty: true }));
   }
   function ask() {
-    if (used.aud || picked !== null || !q) return;
+    if (used.aud || locked || !q) return;
     rememberFocus();
     setVotes(audience(q, level, hidden));
     setUsed((u) => ({ ...u, aud: true }));
   }
   function skip() {
-    if (used.skip || picked !== null) return;
+    if (used.skip || locked) return;
     rememberFocus();
     setOffset((o) => o + 1);
     setHidden([]);
@@ -137,6 +140,7 @@ export function Millionaire({
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -147,7 +151,7 @@ export function Millionaire({
         { label: t.quiz.score, value: `${end ? end.points : pointsNow} ${t.mil.points}` },
       ]}
     >
-      {end ? (
+      {showResults && end ? (
         <FinishCard
           t={t}
           xp={xpFor(30, mistakes * 2, Math.max(1, cleared || 1))}
@@ -178,19 +182,19 @@ export function Millionaire({
         <div className="quiz-ascent">
           <div className="card classic-quiz">
             <div className="quiz-tools" role="group" aria-label={t.scramble.hint}>
-              <button type="button" onClick={fifty} disabled={used.fifty || picked !== null} data-used={used.fifty}>
+              <button type="button" onClick={fifty} disabled={used.fifty || locked} data-used={used.fifty}>
                 {t.mil.fifty}
               </button>
-              <button type="button" onClick={ask} disabled={used.aud || picked !== null} data-used={used.aud}>
+              <button type="button" onClick={ask} disabled={used.aud || locked} data-used={used.aud}>
                 {t.mil.audience}
               </button>
-              <button type="button" onClick={skip} disabled={used.skip || picked !== null} data-used={used.skip}>
+              <button type="button" onClick={skip} disabled={used.skip || locked} data-used={used.skip}>
                 {t.mil.skip}
               </button>
             </div>
             {q && (
               <QuestionCard
-                q={q} promptRef={prompt} picked={picked} hidden={hidden} onPick={pick} votes={votes}
+                q={q} promptRef={prompt} picked={picked} hidden={hidden} onPick={pick} votes={votes} disabled={locked}
                 promptBadge={<StepBadge step={level + 1} decorative />}
               />
             )}
@@ -200,7 +204,7 @@ export function Millionaire({
                 <button
                   type="button"
                   onClick={() => setEnd({ kind: "took", points: pointsNow })}
-                  disabled={picked !== null}
+                  disabled={locked}
                 >
                   {t.mil.take} ({pointsNow})
                 </button>

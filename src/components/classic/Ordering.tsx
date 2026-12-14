@@ -35,7 +35,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
   const tiles = useMemo(() => (current ? mixTiles(current.options) : []), [current]);
   const roundDone = !!current && placed.length === current.options.length;
   const finished = roundDone && index === deck.length - 1;
-  const showResults = useClassicFinish(finished, finished);
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, finished);
   const { seconds, reset } = useTimer(!finished && deck.length > 0);
 
   const choices = useRef<HTMLDivElement>(null);
@@ -104,7 +104,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
   ];
 
   return (
-    <GameFrame title={meta.title} intro={meta.intro} backHref={backHref} backLabel={t.back} stats={stats}>
+    <GameFrame finishPhase={finishPhase} title={meta.title} intro={meta.intro} backHref={backHref} backLabel={t.back} stats={stats}>
       {showResults ? (
         <FinishCard t={t} xp={xpFor(20, mistakes, deck.length)} seconds={seconds} stats={[{ label: t.mistakes, value: String(mistakes) }]} results={[]} onAgain={restart} backHref={backHref} />
       ) : current ? (

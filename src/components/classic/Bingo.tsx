@@ -64,7 +64,7 @@ export function Bingo({
   const all = lines(size);
   const done = lives <= 0 || turn >= order.length;
   const lastHit = turn === order.length && cells[order[turn - 1]]?.state === "hit";
-  const showResults = useClassicFinish(done, lastHit);
+  const { phase: finishPhase, showResults } = useClassicFinish(done, lastHit);
   const cue = useBoardStep(done ? null : turn);
   const timer = useTimer(!done);
   const doneLines = all.filter((l) => l.every((i) => cells[i]?.state === "hit"));
@@ -124,8 +124,63 @@ export function Bingo({
   const offerList = longest * size > 15;
   const list = offerList && answerView && !done;
 
+  const play = (
+    <div className="cb-play cb-bingo">
+      {done && !showResults && (
+        <p className="cb-cue" role="status">{full ? t.bingo.full : `${t.quiz.correctN}: ${hits}/${cells.length}`}</p>
+      )}
+      {!done && current && (
+        <>
+          <h2 className="cb-cue" ref={cue} tabIndex={-1}>
+            <span className="cb-badge">{turn + 1}/{order.length}</span>
+            <span>{t.bingo.find}</span>
+            <span className="cb-prompt" key={turn}>{current.pair.prompt}</span>
+          </h2>
+          {flash?.ok && <AnswerFeedback kind="correct" seed={`${turn}-${current.pair.answer}`} compact />}
+          {reveal !== null && (
+            <AnswerFeedback kind="wrong" answer={cells[reveal].pair.answer} explanation={cells[reveal].pair.explanation} seed={cells[reveal].pair.answer} compact />
+          )}
+          {offerList && (
+            <div className="cb-views">
+              <button type="button" aria-pressed={!list} onClick={() => setAnswerView(false)}>{t.bingo.card}</button>
+              <button type="button" aria-pressed={list} onClick={() => setAnswerView(true)}>{t.matching.answers}</button>
+            </div>
+          )}
+        </>
+      )}
+      <div className="cb-map" data-list={list || undefined}>
+        {bingoPop > 0 && !showResults && (
+          <span key={bingoPop} aria-hidden className="bingo-pop">{t.bingo.bingo}</span>
+        )}
+        <Board columns={list ? (longest > 10 ? 1 : 2) : size} label={list ? t.matching.answers : t.bingo.card}>
+          {cells.map((c, i) => {
+            const inLine = doneLines.some((l) => l.includes(i));
+            const picked = flash?.idx === i;
+            const hit = c.state === "hit" || (picked && flash?.ok);
+            const miss = c.state === "missed" || (picked && !flash?.ok);
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => pick(i)}
+                disabled={done || c.state !== "open"}
+                aria-disabled={busy || undefined}
+                data-answer={inLine ? "line" : hit || reveal === i ? "hit" : miss ? "miss" : undefined}
+              >
+                {c.pair.answer}
+                {hit && <strong> ✓</strong>}
+                {miss && <strong> ×</strong>}
+              </button>
+            );
+          })}
+        </Board>
+      </div>
+    </div>
+  );
+
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -136,7 +191,7 @@ export function Bingo({
         { label: t.quiz.correctN, value: `${hits}/${cells.length}` },
       ]}
     >
-      {showResults && (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(8 + hits * 2 + doneLines.length * 5, wrong, cells.length)}
@@ -151,59 +206,12 @@ export function Bingo({
           backHref={backHref}
         >
           {full && <p className="text-xl font-bold">{t.bingo.full}</p>}
+          <details open className="game-result-review">
+            <summary>{t.bingo.card}</summary>
+            {play}
+          </details>
         </FinishCard>
-      )}
-      <div className="cb-play cb-bingo">
-        {done && !showResults && (
-          <p className="cb-cue" role="status">{full ? t.bingo.full : `${t.quiz.correctN}: ${hits}/${cells.length}`}</p>
-        )}
-        {!done && current && (
-          <>
-            <h2 className="cb-cue" ref={cue} tabIndex={-1}>
-              <span className="cb-badge">{turn + 1}/{order.length}</span>
-              <span>{t.bingo.find}</span>
-              <span className="cb-prompt" key={turn}>{current.pair.prompt}</span>
-            </h2>
-            {flash?.ok && <AnswerFeedback kind="correct" seed={`${turn}-${current.pair.answer}`} compact />}
-            {reveal !== null && (
-              <AnswerFeedback kind="wrong" answer={cells[reveal].pair.answer} explanation={cells[reveal].pair.explanation} seed={cells[reveal].pair.answer} compact />
-            )}
-            {offerList && (
-              <div className="cb-views">
-                <button type="button" aria-pressed={!list} onClick={() => setAnswerView(false)}>{t.bingo.card}</button>
-                <button type="button" aria-pressed={list} onClick={() => setAnswerView(true)}>{t.matching.answers}</button>
-              </div>
-            )}
-          </>
-        )}
-        <div className="cb-map" data-list={list || undefined}>
-          {bingoPop > 0 && !showResults && (
-            <span key={bingoPop} aria-hidden className="bingo-pop">{t.bingo.bingo}</span>
-          )}
-          <Board columns={list ? (longest > 10 ? 1 : 2) : size} label={list ? t.matching.answers : t.bingo.card}>
-            {cells.map((c, i) => {
-              const inLine = doneLines.some((l) => l.includes(i));
-              const picked = flash?.idx === i;
-              const hit = c.state === "hit" || (picked && flash?.ok);
-              const miss = c.state === "missed" || (picked && !flash?.ok);
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => pick(i)}
-                  disabled={done || c.state !== "open"}
-                  aria-disabled={busy || undefined}
-                  data-answer={inLine ? "line" : hit || reveal === i ? "hit" : miss ? "miss" : undefined}
-                >
-                  {c.pair.answer}
-                  {hit && <strong> ✓</strong>}
-                  {miss && <strong> ×</strong>}
-                </button>
-              );
-            })}
-          </Board>
-        </div>
-      </div>
+      ) : play}
     </GameFrame>
   );
 }

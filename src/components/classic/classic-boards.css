@@ -308,7 +308,8 @@
 .cb-upgrades button:disabled strong { color: inherit; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .cb-play :is(.ttt-cell span, [data-open], .cb-prompt, .cb-result, [data-answer="line"]) {
+  /* The read-only board inside a result is a snapshot, not another move. */
+  :root:not([data-motion="off"]) .fs-classic > .cb-play :is(.ttt-cell span, [data-open], .cb-prompt, .cb-result, [data-answer="line"]) {
     animation: cb-settle 240ms var(--ease-out, ease-out);
   }
 }

@@ -25,7 +25,7 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
   const [missed, setMissed] = useState<Set<number>>(new Set());
   const [last, setLast] = useState<{ ok: boolean; i: number; n: number } | null>(null);
   const finished = pairs.length > 0 && done.size === pairs.length;
-  const showResults = useClassicFinish(finished, last?.ok === true);
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, last?.ok === true);
   const { seconds, reset } = useTimer(!finished && pairs.length > 0);
 
   // Keyboard activation moves between the two piles, not through all remaining questions.
@@ -82,6 +82,7 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}

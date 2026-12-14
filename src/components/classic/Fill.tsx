@@ -52,7 +52,7 @@ export function Fill({
 
   const finished = gaps.length > 0 && rows.length === gaps.length && rows.every((r) => r.done);
   const { seconds, reset } = useTimer(gaps.length > 0 && !finished);
-  const showResults = useClassicFinish(finished, lastSolved !== null);
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, lastSolved !== null);
   const mistakes = rows.reduce((n, r) => n + r.wrong, 0);
 
   if (gaps.length < 4) return <p className="card p-6">{t.noData}</p>;
@@ -103,6 +103,7 @@ export function Fill({
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}

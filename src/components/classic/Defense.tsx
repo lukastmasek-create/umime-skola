@@ -146,7 +146,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
   }, []);
 
   const finished = g.phase === "won" || g.phase === "lost";
-  const showResults = useClassicFinish(finished, g.phase === "won");
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, g.phase === "won");
 
   if (deck.length < 12) return <p className="card p-6">{t.noData}</p>;
 
@@ -168,6 +168,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}

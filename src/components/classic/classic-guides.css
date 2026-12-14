@@ -331,17 +331,27 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* The title and HUD stay put. Keep the final board legible until the
+     result replaces it; neither phase starts or ends on a blank frame. */
+  :root:not([data-motion="off"]) .classic-guide-stage .fs-classic[data-finish-phase="leaving"] > :not(.classic-guide-live, .classic-guide-stats) {
+    animation: classic-board-leave var(--classic-leave) cubic-bezier(.45, 0, .8, .65) forwards;
+  }
   :root:not([data-motion="off"]) .classic-guide-stage .fs-classic > .game-result {
-    animation: classic-result-settle .24s cubic-bezier(.2, .85, .3, 1.2);
+    animation: classic-result-settle .26s cubic-bezier(.2, .8, .25, 1);
   }
   :root:not([data-motion="off"]) .classic-guide-stage .game-result .finish-star {
     animation: classic-result-star .2s ease-out backwards;
   }
 }
 
+@keyframes classic-board-leave {
+  from { opacity: 1; transform: none; }
+  to { opacity: .46; transform: translateY(-.45rem); }
+}
+
 @keyframes classic-result-settle {
-  from { transform: translateY(.4rem); }
-  to { transform: none; }
+  from { opacity: .72; transform: translateY(.65rem); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes classic-result-star {

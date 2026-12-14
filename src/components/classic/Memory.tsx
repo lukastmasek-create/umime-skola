@@ -57,7 +57,7 @@ export function Memory({
   // Stop counting on the final flip, before the pair settles and the cheer plays.
   const finalFlip = matched.size === total - 1 && open.length === 2 && cards[open[0]].pair === cards[open[1]].pair;
   const { seconds, reset } = useTimer(!finished && !finalFlip && total > 0);
-  const showResults = useClassicFinish(finished, last?.ok === true);
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, last?.ok === true);
 
   // On phones, a tap on the last row can otherwise leave the revealed text off-screen.
   const board = useRef<HTMLDivElement>(null);
@@ -131,6 +131,7 @@ export function Memory({
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}

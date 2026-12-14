@@ -59,7 +59,7 @@ export function WordSearch({
   const [clue, setClue] = useState(0);
   const finished = !!puzzle && found.length === puzzle.placed.length;
   const { seconds, reset } = useTimer(!!puzzle && !finished);
-  const showResults = useClassicFinish(finished, last?.ok === true);
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, last?.ok === true);
 
   if (!puzzle || puzzle.placed.length < 4) return <p className="card p-6">{t.noData}</p>;
   const { grid, placed } = puzzle;
@@ -188,6 +188,7 @@ export function WordSearch({
   const meta = t.games.osmismerka;
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}

@@ -39,14 +39,19 @@ export function Sorting({
   const finished = items.length > 0 && index >= items.length;
   const finalSwipe = index === items.length - 1 && fly !== 0;
   const { seconds, reset } = useTimer(items.length > 0 && !finished && !finalSwipe);
-  const showResults = useClassicFinish(finished, last?.ok === true);
+  const { phase: finishPhase, showResults } = useClassicFinish(finished, last?.ok === true);
   const item = items[index];
+  // Keep the last card visible for the handoff, but never feed it back into decide().
+  const visibleItem = item ?? last?.item;
+  const locked = finalSwipe || finished;
   const mistakes = verdicts.filter((v) => !v.ok);
 
   const decide = useCallback(
     (says: boolean) => {
       if (!item || busy.current) return;
       busy.current = true;
+      drag.current = null;
+      setDragging(false);
       setFly(says ? 1 : -1);
       const verdict = { ok: says === item.truth, item };
       window.setTimeout(() => {
@@ -76,7 +81,7 @@ export function Sorting({
   if (items.length < 4) return <p className="card p-6">{t.noData}</p>;
 
   function onDown(e: React.PointerEvent) {
-    if (busy.current || drag.current || e.button !== 0 || !e.isPrimary) return;
+    if (!item || busy.current || drag.current || e.button !== 0 || !e.isPrimary) return;
     drag.current = { x: e.clientX - dx, id: e.pointerId };
     setDragging(true);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -110,9 +115,11 @@ export function Sorting({
   const meta = t.games.trideni;
   const offset = fly !== 0 ? fly * 380 : dx;
   const direction = offset > SWIPE ? "right" : offset < -SWIPE ? "left" : undefined;
+  const visualOffset = locked ? 0 : offset;
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -151,7 +158,7 @@ export function Sorting({
         </FinishCard>
       ) : (
         <div className="cp-sort" data-direction={direction}>
-          {item && (
+          {visibleItem && (
             <>
               <div className="cp-stack">
                 {items[index + 1] && <div className="cp-under" aria-hidden />}
@@ -159,33 +166,34 @@ export function Sorting({
                   role="group"
                   aria-live="polite"
                   aria-atomic="true"
-                  aria-label={`${t.sort.card} ${index + 1}/${items.length}`}
+                  aria-label={`${t.sort.card} ${Math.min(index + 1, items.length)}/${items.length}`}
                   onPointerDown={onDown}
                   onPointerMove={onMove}
                   onPointerUp={onUp}
                   onPointerCancel={onUp}
                   className="cp-swipe"
                   style={{
-                    transform: `translateX(${offset}px) rotate(${offset / 18}deg)`,
+                    transform: `translateX(${visualOffset}px) rotate(${visualOffset / 18}deg)`,
                     transition: dragging ? "none" : "transform 0.22s ease",
-                    opacity: fly !== 0 ? 0 : 1,
+                    opacity: fly !== 0 && !locked ? 0 : 1,
+                    cursor: locked ? "default" : undefined,
                   }}
                 >
-                  <p><strong>{t.tf.question}</strong>{item.question}</p>
-                  <p><strong>{t.tf.claim}</strong>{item.shown}</p>
+                  <p><strong>{t.tf.question}</strong>{visibleItem.question}</p>
+                  <p><strong>{t.tf.claim}</strong>{visibleItem.shown}</p>
                 </div>
               </div>
               <div className="cp-sort-actions">
-                <button type="button" onClick={() => decide(false)} aria-keyshortcuts="ArrowLeft" className="cp-tile cp-sort-choice">
+                <button type="button" disabled={locked} onClick={() => decide(false)} aria-keyshortcuts="ArrowLeft" className="cp-tile cp-sort-choice">
                   <kbd aria-hidden>←</kbd> {t.sort.wrong}
                 </button>
-                <button type="button" onClick={() => decide(true)} aria-keyshortcuts="ArrowRight" className="cp-tile cp-sort-choice">
+                <button type="button" disabled={locked} onClick={() => decide(true)} aria-keyshortcuts="ArrowRight" className="cp-tile cp-sort-choice">
                   {t.sort.right} <kbd aria-hidden>→</kbd>
                 </button>
               </div>
             </>
           )}
-          {last && (
+          {last && (!finished || last.ok) && (
             <div>
               <AnswerFeedback
                 key={index}

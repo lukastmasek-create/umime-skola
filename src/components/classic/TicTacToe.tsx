@@ -112,7 +112,7 @@ export function TicTacToe({
   const [results, setResults] = useState<AnswerResult[]>([]);
   const [score, setScore] = useState({ you: 0, bot: 0 });
   const timer = useTimer(phase !== "over");
-  const showResults = useClassicFinish(phase === "over", winner === "X");
+  const { phase: finishPhase, showResults } = useClassicFinish(phase === "over", winner === "X");
   const cue = useBoardStep(phase === "pick" || phase === "question" ? phase : null);
   const boardRef = useRef(board);
   useEffect(() => {
@@ -202,8 +202,51 @@ export function TicTacToe({
   const goal = t.ttt.inRow.replace("{n}", String(win));
   const won = winner === "X";
 
+  const play = (
+    <div className="cb-play cb-match" data-phase={phase}>
+      {won && !showResults && <p className="cb-cue" role="status">{t.ttt.win}</p>}
+      {phase !== "over" && (
+        <h2 className="cb-cue" ref={cue} tabIndex={-1}>
+          <span className="cb-badge cb-mark" aria-hidden>{phase === "bot" ? "O" : "X"}</span>
+          <span>{phase === "pick" ? t.ttt.pick : phase === "question" ? t.ttt.answer : t.ttt.botTurn}</span>
+        </h2>
+      )}
+      <div className="cb-layout">
+        {phase === "question" && q && (
+          <div className="cb-panel">
+            <QuestionCard q={q} picked={picked} onPick={answer} feedbackNote={note || undefined} />
+          </div>
+        )}
+        <div className="cb-map" data-size={size}>
+          <Board columns={size} label={goal}>
+            {board.map((m, i) => {
+              const chosen = cell === i;
+              const mark = m || (chosen ? "?" : "");
+              const position = `${Math.floor(i / size) + 1}/${(i % size) + 1}`;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  className="ttt-cell"
+                  onClick={() => choose(i)}
+                  disabled={phase !== "pick" || !!m}
+                  aria-label={mark ? `${position}: ${mark}` : position}
+                  data-mark={mark}
+                  data-winning={winLine.includes(i) || undefined}
+                >
+                  {mark && <span key={mark}>{mark}</span>}
+                </button>
+              );
+            })}
+          </Board>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -214,7 +257,7 @@ export function TicTacToe({
         { label: goal, value: `${size}×${size}` },
       ]}
     >
-      {showResults && (
+      {showResults ? (
         <FinishCard
           t={t}
           xp={xpFor(won ? 20 + size * 2 : winner === "draw" ? 12 : 6, wrongCount, Math.max(1, results.length))}
@@ -227,47 +270,12 @@ export function TicTacToe({
           outcome={winner === "X" ? "won" : winner === "O" ? "lost" : undefined}
         >
           <p className="text-xl font-bold">{winner === "X" ? t.ttt.win : winner === "O" ? t.ttt.lose : t.ttt.draw}</p>
+          <details open className="game-result-review">
+            <summary>{meta.title} · {size}×{size}</summary>
+            {play}
+          </details>
         </FinishCard>
-      )}
-      <div className="cb-play cb-match" data-phase={phase}>
-        {won && !showResults && <p className="cb-cue" role="status">{t.ttt.win}</p>}
-        {phase !== "over" && (
-          <h2 className="cb-cue" ref={cue} tabIndex={-1}>
-            <span className="cb-badge cb-mark" aria-hidden>{phase === "bot" ? "O" : "X"}</span>
-            <span>{phase === "pick" ? t.ttt.pick : phase === "question" ? t.ttt.answer : t.ttt.botTurn}</span>
-          </h2>
-        )}
-        <div className="cb-layout">
-          {phase === "question" && q && (
-            <div className="cb-panel">
-              <QuestionCard q={q} picked={picked} onPick={answer} feedbackNote={note || undefined} />
-            </div>
-          )}
-          <div className="cb-map" data-size={size}>
-            <Board columns={size} label={goal}>
-              {board.map((m, i) => {
-                const chosen = cell === i;
-                const mark = m || (chosen ? "?" : "");
-                const position = `${Math.floor(i / size) + 1}/${(i % size) + 1}`;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className="ttt-cell"
-                    onClick={() => choose(i)}
-                    disabled={phase !== "pick" || !!m}
-                    aria-label={mark ? `${position}: ${mark}` : position}
-                    data-mark={mark}
-                    data-winning={winLine.includes(i) || undefined}
-                  >
-                    {mark && <span key={mark}>{mark}</span>}
-                  </button>
-                );
-              })}
-            </Board>
-          </div>
-        </div>
-      </div>
+      ) : play}
     </GameFrame>
   );
 }

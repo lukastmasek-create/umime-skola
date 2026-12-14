@@ -57,7 +57,7 @@ export function TrueFalse({
   }, [done, round, total]);
 
   const s = deck[index];
-  const showResults = useClassicFinish(done, !!feedback?.ok);
+  const { phase: finishPhase, showResults } = useClassicFinish(done, !!feedback?.ok);
   const advanceAfterFeedback = useQuizAdvance(!done);
 
   const answerRef = useRef<(v: boolean) => void>(() => {});
@@ -131,6 +131,7 @@ export function TrueFalse({
 
   return (
     <GameFrame
+      finishPhase={finishPhase}
       title={meta.title}
       intro={meta.intro}
       backHref={backHref}
@@ -185,11 +186,11 @@ export function TrueFalse({
             </dl>
           )}
           <div className="quiz-decide">
-            <button type="button" onClick={() => answer(false)} aria-keyshortcuts="ArrowLeft L" aria-disabled={!!feedback}
+            <button type="button" onClick={() => answer(false)} aria-keyshortcuts="ArrowLeft L" aria-disabled={done || !!feedback} disabled={done}
               data-correct={feedback ? !feedback.s.truth : undefined}>
               <kbd aria-hidden="true">←</kbd> {t.tf.lie}
             </button>
-            <button type="button" onClick={() => answer(true)} aria-keyshortcuts="ArrowRight P" aria-disabled={!!feedback}
+            <button type="button" onClick={() => answer(true)} aria-keyshortcuts="ArrowRight P" aria-disabled={done || !!feedback} disabled={done}
               data-correct={feedback?.s.truth}>
               {t.tf.truth} <kbd aria-hidden="true">→</kbd>
             </button>
