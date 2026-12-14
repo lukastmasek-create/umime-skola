@@ -84,7 +84,7 @@ module.exports = {
       qs: [
         [1,"Které dílo napsal autor: Karel Jaromír Erben?","Kytice",["Dobrodružství Toma Sawyera","Král Lávra","Smrt krásných srnců"],"Karel Jaromír Erben → Kytice."],
         [1,"Které dílo napsal autor: Viktor Dyk?","Krysař",["Král Lávra","Ferda Mravenec","Pipi Dlouhá punčocha"],"Viktor Dyk → Krysař."],
-        [1,"Které dílo napsal autor: Astrid Lindgrenová?","Pipi Dlouhá punčocha",["Cesta kolem světa za osmdesát dní","Válka s mloky","Robinson Crusoe"],"Astrid Lindgrenová → Pipi Dlouhá punčocha."],
+        [1,"Kterou knihu o neobyčejně silné dívce napsala Astrid Lindgrenová?","Pipi Dlouhá punčocha",["Malý princ","Hobit","Ošklivé káčátko"],"Astrid Lindgrenová napsala příběhy o Pipi Dlouhé punčoše, neobyčejně silné dívce."],
         [2,"Které dílo napsal autor: Jaroslav Hašek?","Osudy dobrého vojáka Švejka",["Povídky malostranské","Smrt krásných srnců","Krysař"],"Jaroslav Hašek → Osudy dobrého vojáka Švejka."],
         [2,"Které dílo napsal autor: Daniel Defoe?","Robinson Crusoe",["Hobit","Staré pověsti české","Osudy dobrého vojáka Švejka"],"Daniel Defoe → Robinson Crusoe."],
         [2,"Které dílo napsal autor: Jules Verne?","Cesta kolem světa za osmdesát dní",["Malý princ","Povídky malostranské","Krysař"],"Jules Verne → Cesta kolem světa za osmdesát dní."],
@@ -95,7 +95,7 @@ module.exports = {
         [4,"Které dílo napsal autor: Karel Hynek Mácha?","Máj",["Kytice","Osudy dobrého vojáka Švejka","Povídky malostranské"],"Karel Hynek Mácha → Máj."],
         [4,"Které dílo napsal autor: Jan Neruda?","Povídky malostranské",["Host do domu","Cesta kolem světa za osmdesát dní","Pipi Dlouhá punčocha"],"Jan Neruda → Povídky malostranské."],
         [5,"Které dílo napsal autor: Antoine de Saint-Exupéry?","Malý princ",["Ferda Mravenec","Host do domu","Povídky malostranské"],"Antoine de Saint-Exupéry → Malý princ."],
-        [5,"Které dílo napsal autor: Božena Němcová?","Babička",["Pipi Dlouhá punčocha","Rychlé šípy","Kytice"],"Božena Němcová → Babička."],
+        [5,"Která dvojice správně spojuje Boženu Němcovou a Karla Jaromíra Erbena s jejich díly v uvedeném pořadí?","Babička / Kytice",["Kytice / Babička","Babička / Máj","Staré pověsti české / Kytice"],"Božena Němcová napsala Babičku, v níž poznáme Barunku. Karel Jaromír Erben je autorem Kytice, do které patří i balada Vodník."],
         [5,"Které dílo napsal autor: Karel Havlíček Borovský?","Král Lávra",["Ferda Mravenec","Host do domu","Pipi Dlouhá punčocha"],"Karel Havlíček Borovský → Král Lávra."],
       ],
     },

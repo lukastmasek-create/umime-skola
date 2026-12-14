@@ -33,7 +33,7 @@ module.exports = {
       q(4,"Jak se zeptáš Kde bydlíš?","Wo wohnst du?",["Wie heißt du?","Was machst du?","Woher kommst du?"],"Wo wohnst du? znamená Kde bydlíš?"),
     ]),
     course("rj-rodina-a-skola", "Ruština: rodina a škola", "Základní slovní zásoba pro rodinu a školní prostředí.", "RUSTINA", "Slovní zásoba", 5, [
-      q(1,"Co znamená ruské слово школа?","škola",["rodina","kniha","město"],"Школа znamená škola."),
+      q(1, "Co česky znamená ruské slovo „школа“ ve větě „Это школа.“?", "škola", ["rodina","kniha","město"], "„школа“ znamená „škola“. Celá věta zní česky „To je škola.“"),
       q(1,"Jak se rusky řekne matka?","мать",["отец","брат","сестра"],"Мать znamená matka."),
       q(2,"Co znamená учитель?","učitel",["žák","ředitelna","sešit"],"Учитель je učitel."),
       q(3,"Jak se rusky řekne kniha?","книга",["ручка","доска","тетрадь"],"Книга znamená kniha."),

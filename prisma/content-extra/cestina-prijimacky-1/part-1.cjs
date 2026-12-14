@@ -96,7 +96,7 @@ module.exports = {
       [3, "Které dílo napsal autor: Ota Pavel?", "Smrt krásných srnců", ["Babička", "Robinson Crusoe", "Krakatit"], "Smrt krásných srnců."],
       [3, "Které dílo napsal autor: Jan Drda?", "Němá barikáda", ["Krakatit", "Babička", "Pan Tau"], "Němá barikáda."],
       [3, "Které dílo napsal autor: Vladislav Vančura?", "Rozmarné léto", ["Babička", "Krakatit", "Robinson Crusoe"], "Rozmarné léto."],
-      [3, "Které dílo napsal autor: Jan Werich?", "Hrátky s čertem", ["Babička", "Krakatit", "R.U.R."], "Hrátky s čertem."],
+      [3,"Které z nabízených děl napsal Jan Werich?","Fimfárum",["Hrátky s čertem","Staré pověsti české","Ošklivé káčátko"],"Jan Werich je autorem souboru pohádek Fimfárum. Hru Hrátky s čertem napsal Jan Drda."],
       [3, "Které dílo napsal autor: Jack London?", "Bílý tesák", ["Babička", "Krakatit", "Pan Tau"], "Bílý tesák."],
       [4, "Které dílo napsal autor: Lewis Carroll?", "Alenka v říši divů", ["Babička", "Krakatit", "Robinson Crusoe"], "Alenka v říši divů."],
       [4, "Které dílo napsal autor: Ernest Hemingway?", "Stařec a moře", ["Babička", "Krakatit", "R.U.R."], "Stařec a moře."],

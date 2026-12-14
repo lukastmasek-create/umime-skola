@@ -104,7 +104,7 @@ module.exports = { extra: {
     [4,"Ich habe ... Bruder. (4. pád)","einen",["ein","einem","eine"],"4. pád mužský: einen."],
   ],
   "rj-rodina-a-skola": [
-    [2,"Co znamená слово брат?","bratr",["sestra","matka","otec"],"брат = bratr."],
+    [2,"Co česky znamená ruské slovo „брат“ ve větě „У меня есть брат.“?","bratr",["sestra","matka","otec"],"„брат“ znamená „bratr“. Celá věta zní česky „Mám bratra.“"],
     [2,"Jak se rusky řekne otec?","отец",["мать","брат","сын"],"отец = otec."],
     [3,"Co znamená это моя школа?","to je moje škola",["to je můj dům","to je moje kniha","to je moje rodina"],"школа = škola."],
     [3,"Jak se rusky řekne student?","студент",["учитель","школа","книга"],"студент = student."],
