@@ -391,7 +391,7 @@ export function FinishCard({
   const [entryAvatar] = useState(equippedAvatar);
   const myAvatar = classicResult ? entryAvatar : equippedAvatar;
   const portrait = myAvatar && getAvatarModel(myAvatar) && mood ? (
-    <ProfileAvatar id={myAvatar} label={t.doneTitle} mood={mood} className={classicResult ? "h-full w-full" : "h-[170px] w-[130px]"} svgSize={72} />
+    <ProfileAvatar id={myAvatar} label={t.doneTitle} mood={mood} className={classicResult ? "h-full w-full" : "h-[170px] w-[130px]"} svgSize={classicResult ? 112 : 72} />
   ) : null;
   const byId = new Map((questions ?? []).filter((q) => q.id).map((q) => [q.id as string, q]));
   const misses: { q: ReviewQuestion; yours?: string }[] = [];
@@ -419,12 +419,12 @@ export function FinishCard({
   }
   return (
     <div className="game-result">
-      <header className="game-result-hero flex flex-wrap items-center justify-between gap-4">
+      <header className={`game-result-hero flex flex-wrap items-center justify-between gap-4${classicResult && portrait ? " classic-result-podium" : ""}`}>
         {classicResult && <span aria-hidden className="classic-result-accent" />}
-        <div className="min-w-0">
+        <div className="classic-result-copy min-w-0">
           <h2 ref={resultHeading} tabIndex={classicResult ? -1 : undefined} className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>{t.doneTitle}</h2>
           {total > 0 && (
-            <div className="mt-3 flex flex-wrap items-center gap-3">
+            <div className="classic-result-rating mt-3 flex flex-wrap items-center gap-3">
               <div className="flex gap-1 text-3xl leading-none" aria-hidden>
                 {[0, 1, 2].map((i) => (
                   <span
