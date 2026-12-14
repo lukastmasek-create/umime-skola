@@ -5,11 +5,11 @@ module.exports = {
       [1,"Jak se rusky řekne 'matematika'?","математика",["история","география","физкультура"],"Математика = matematika."],
       [1,"Jak se rusky řekne 'dějepis'?","история",["биология","химия","география"],"История = dějepis."],
       [2,"Jak se rusky řekne 'zeměpis'?","география",["физика","химия","музыка"],"География = zeměpis."],
-      [2,"Jak se rusky řekne 'angličtina'?","английский язык",["русский язык","немецкий язык","французский язык"],"Английский язык."],
+      [2,"Jak se rusky řekne 'angličtina'?","английский язык",["русский язык","немецкий язык","французский язык"],"Язык může znamenat jazyk jako prostředek dorozumění. Английский upřesňuje, že jde o angličtinu."],
       [3,"Jak se rusky řekne 'výtvarná výchova'?","рисование",["пение","чтение","письмо"],"Рисование = kreslení."]
     ],
     "rj-4-hobbi": [
-      [1,"Jak se rusky řekne 'kreslení'?","рисование",["пение","танцы","чтение"],"Рисование."],
+      [1,"Jak se rusky řekne 'kreslení'?","рисование",["пение","танцы","чтение"],"Рисование je název činnosti od рисовать (kreslit). Пение naproti tomu znamená zpěv."],
       [1,"Jak se rusky řekne 'zpěv'?","пение",["рисование","плавание","бег"],"Пение = zpěv."],
       [2,"Jak se rusky řekne 'sbírat známky'?","коллекционировать марки",["рисовать марки","читать марки","продавать марки"],"Коллекционировать = sbírat."],
       [2,"Jak se rusky řekne 'hrát na kytaru'?","играть на гитаре",["петь на гитаре","читать гитара","рисовать гитару"],"Играть на = hrát na."],
@@ -27,7 +27,7 @@ module.exports = {
       [1,"Jak se rusky řekne 'hasič'?","пожарный",["полицейский","военный","врач"],"Пожарный = hasič."],
       [2,"Jak se rusky řekne 'hudebník'?","музыкант",["художник","писатель","актёр"],"Музыкант = hudebník."],
       [2,"Jak se rusky řekne 'spisovatel'?","писатель",["художник","актёр","музыкант"],"Писатель = spisovatel."],
-      [3,"Jak se rusky řekne 'vojak'?","военный",["полицейский","пожарный","врач"],"Военный = voják."]
+      [3,"Mluvíme o povolání. Co v češtině znamená „военный“?","voják",["lékař","policista","hasič"],"„Военный“ se jako podstatné jméno používá pro vojáka, tedy příslušníka armády. Česky píšeme voják s dlouhým á."]
     ],
     "rj-6-zdorove": [
       [1,"Jak se rusky řekne 'bolí mě zub'?","У меня болит зуб.",["У меня зуб.","Я болеть зуб.","Зуб у меня пью."],"Болит = bolí."],

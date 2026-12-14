@@ -1,17 +1,7 @@
 // Obsahové otázky pro původně prázdné obtížnosti.
 module.exports = { extra: {
   "cj-vyjmenovana-slova": [
-    [
-      5,
-      "Vyber správný tvar: Po v__tězství byli všichni s__tí.",
-      "vítězství, sytí",
-      [
-        "výtězství, sytí",
-        "vítězství, sití",
-        "výtězství, sití"
-      ],
-      "Vítězství souvisí se slovem vítěz (měkké i); sytý je vyjmenované slovo po S."
-    ]
+    [5,"Doplň obě slova: „Po v_tězství dostali hráči večeři a brzy byli s_tí.“","vítězství, sytí",["výtězství, sytí","vítězství, sití","výtězství, sití"],"Vítězství souvisí se slovem vítěz. Sytí je tvar slova sytý pro více hráčů, proto zůstává y v kořeni a na konci je í."]
   ],
   "lit-roman-a-povidka": [
     [
@@ -53,17 +43,7 @@ module.exports = { extra: {
     ]
   ],
   "rj-rodina-a-skola": [
-    [
-      5,
-      "Doplň rusky: У меня нет … (knihy).",
-      "книги",
-      [
-        "книга",
-        "книгу",
-        "книгой"
-      ],
-      "Po нет se používá druhý pád: книги."
-    ]
+    [5,"Jak rusky vyjádříš „Nemám knihu“ v jednotném čísle? Doplň: „У меня нет …“","книги",["книга","книгу","книгой"],"Zápor s нет vyžaduje druhý pád. Od книга má druhý pád jednotného čísla tvar книги."]
   ],
   "mat-rovnice": [
     [
@@ -79,17 +59,7 @@ module.exports = { extra: {
     ]
   ],
   "dej-prvni-svetova-valka": [
-    [
-      5,
-      "Které tvrzení o vstupu USA do první světové války je správné?",
-      "USA vstoupily do války v roce 1917 na straně Dohody.",
-      [
-        "USA vstoupily v roce 1914 po atentátu v Sarajevu.",
-        "USA byly od začátku součástí Ústředních mocností.",
-        "USA se války vůbec neúčastnily."
-      ],
-      "Spojené státy vstoupily do války v dubnu 1917 na straně Dohody."
-    ]
+    [5,"Které tvrzení o postavení Spojených států a datu jejich vstupu do první světové války je správné?","Roku 1917 vstoupily do války po boku států Dohody.",["Roku 1914 vstoupily do války po boku států Dohody.","Roku 1917 se připojily k Ústředním mocnostem.","Po celou dobu války zůstaly neutrální."],"Spojené státy vstoupily do války v dubnu 1917 proti Německu. Spolupracovaly s Dohodou jako přidružená mocnost, nebyly členem původní Trojdohody."]
   ],
   "zem-obyvatelstvo-sveta": [
     [
@@ -105,30 +75,10 @@ module.exports = { extra: {
     ]
   ],
   "prir-ekosystemy": [
-    [
-      5,
-      "Co se může stát, když z potravního řetězce zmizí vrcholový predátor?",
-      "počet jeho kořisti může vzrůst a změnit rovnováhu",
-      [
-        "všechny rostliny okamžitě zmizí",
-        "zvýší se množství slunečního světla",
-        "všichni rozkladači přestanou existovat"
-      ],
-      "Úbytek predátora může spustit změny početnosti dalších organismů."
-    ]
+    [5,"V potravním řetězci ubude predátor, který běžně loví býložravce. Jaký následek lze očekávat, pokud se zvýší počet býložravců?","býložravci mohou spást více rostlin",["rostliny se přestanou stávat potravou","žádný býložravec už nebude potřebovat potravu","všichni býložravci se stanou predátory"],"Při menším tlaku predátora může přežít více býložravců. Ti pak mohou silněji omezovat porost rostlin."]
   ],
   "obc-lidska-prava": [
-    [
-      5,
-      "Co znamená presumpce neviny?",
-      "člověk je považován za nevinného, dokud není jeho vina prokázána",
-      [
-        "každý obviněný je automaticky vinen",
-        "nikdo nesmí být souzen",
-        "svědek musí dokázat vlastní nevinu"
-      ],
-      "Presumpce neviny chrání obviněného do pravomocného rozhodnutí o vině."
-    ]
+    [5,"Noviny informují o obvinění. O vině zatím pravomocně nerozhodl soud. Jak se na obviněného hledí podle zásady presumpce neviny?","jako na nevinného až do pravomocného odsouzení",["jako na vinného už podáním obžaloby","jako na soudce ve vlastní věci","jako na vinného, pokud o tom rozhodne redakce"],"Článek 40 odst. 2 Listiny spojuje konec presumpce neviny s pravomocným odsuzujícím rozsudkem, nikoli se zprávou v médiích."]
   ],
   "hudba-noty-a-rytmus": [
     [

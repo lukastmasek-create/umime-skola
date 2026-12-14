@@ -9,17 +9,17 @@ module.exports = {
     "rj-7-budushchee": [
       [3, "Jak se řekne rusky „Budu číst.“?", "Я буду читать.", ["Я буду читаю.", "Я буду читал.", "Я буду читаться."], "Budoucí čas: буду + infinitiv."],
       [4, "Jak se řekne rusky „Budu psát knihu.“?", "Я буду писать книгу.", ["Я буду писал книгу.", "Я буду писать книга.", "Я буду писаю книгу."], "Буду писать книгу = budu psát knihu."],
-      [5, "Jak se řekne rusky „Zítra budu pracovat.“?", "Завтра я буду работать.", ["Завтра я работать будет.", "Завтра я буду работал.", "Завтра я работаю будет."], "Завтра я буду работать."],
+      [5,"Jak se řekne rusky „Zítra budu pracovat.“?","Завтра я буду работать.",["Завтра я работать будет.","Завтра я буду работал.","Завтра я работаю будет."],"Работать popisuje činnost. Budoucí čas pro я tvoří буду a infinitiv работать."],
     ],
     "rj-7-padezhi-uvod": [
-      [3, "Který pád odpovídá otázce „кого? что?“?", "Accusativ (винительный)", ["Genitiv (родительный)", "Dativ (дательный)", "Nominativ (именительный)"], "Винительный pád se ptá кого? что?."],
+      [3,"Jak se česky a rusky nazývá pád s otázkami „кого? что?“","akuzativ (винительный)",["genitiv (родительный)","dativ (дательный)","nominativ (именительный)"],"Na akuzativ neboli винительный падеж se ptáme кого? что? V češtině je to otázka koho? co?"],
       [4, "Který pád odpovídá otázce „кого? чего?“?", "genitiv (родительный)", ["nominativ (именительный)", "dativ (дательный)", "instrumentál (творительный)"], "Родительный pád se ptá кого? чего?."],
       [5, "Který pád odpovídá otázce „кем? чем?“?", "instrumentál (творительный)", ["prepozitiv (предложный)", "dativ (дательный)", "genitiv (родительный)"], "Творительный pád se ptá кем? чем?."],
     ],
     "rj-7-glagoly-dvizheniya": [
       [3, "Jak se řekne rusky „jít pěšky“?", "идти", ["ехать", "лететь", "плыть"], "Идти = jít pěšky."],
       [4, "Jak se řekne rusky „letět“?", "лететь", ["ехать", "бежать", "плыть"], "Лететь = letět."],
-      [5, "Jak se řekne rusky „plout lodí“?", "плыть", ["ехать", "идти", "бежать"], "Плыть = plout."],
+      [5,"Vyber ruský infinitiv pro „plout“ v jednom směru, například lodí přes jezero.","плыть",["лететь","бежать","прыгать"],"„Плыть“ označuje pohyb po vodě nebo ve vodě v jednom směru."],
     ],
     "rj-8-padezhi-sushchestvitelnyh": [
       [3, "Jak se řekne rusky „v knize“?", "в книге", ["в книгу", "в книга", "в книгой"], "V knize = в книге (předložný pád)."],
@@ -32,9 +32,9 @@ module.exports = {
       [5, "Jak se řekne rusky „malé město“?", "маленький город", ["маленькая город", "маленькое город", "маленький города"], "Malé město = маленький город."],
     ],
     "rj-8-vid-glagola": [
-      [3, "Který vid má sloveso „читать“ (děj dlouhodobý)?", "nedokonavý", ["dokonavý", "jednorázový", "budoucí"], "Читать je nedokonavé."],
+      [3,"Které tvrzení správně určuje vid slovesa „читать“ ve větě „Я люблю читать“?","Je nedokonavé, česky číst.",["Je dokonavé, česky přečíst.","Je dokonavé, česky napsat.","Je nedokonavé, česky psát."],"„Читать“ je nedokonavé sloveso s významem číst. Jeho dokonavý protějšek „прочитать“ znamená přečíst."],
       [4, "Který vid má sloveso „прочитать“?", "dokonavý", ["nedokonavý", "průběhový", "opakovací"], "Прочитать je dokonavé."],
-      [5, "Který vid se používá pro opakovaný děj?", "nedokonavý", ["dokonavý", "budoucí", "minulý"], "Opakovaný děj = nedokonavý vid."],
+      [5,"Chceš popsat zvyk, nikoli výsledek jedné četby. Který tvar doplníš do věty „Каждый вечер я … книгу“ v přítomném čase?","читаю",["прочитал","прочитаю","читать"],"„Я читаю“ je přítomný čas nedokonavého „читать“. Popisuje tu čtení, které se pravidelně opakuje."],
     ],
     "rj-8-predlogi": [
       [3, "Která předložka se používá v podobě „z Prahy“?", "из", ["в", "на", "с"], "Из + 2. pád."],
@@ -58,7 +58,7 @@ module.exports = {
     ],
     "rj-9-stranovedenie": [
       [3, "Jaké je hlavní město Ruska?", "Moskva", ["Petrohrad", "Kazaň", "Soči"], "Hlavní město Ruska je Moskva."],
-      [4, "Která řeka protéká Moskvou?", "Moskva", ["Něva", "Volha", "Don"], "Moskva protéká městem stejnojmennou řekou."],
+      [4,"Která z uvedených řek má stejné jméno jako hlavní město Ruska a protéká jím?","Moskva",["Něva","Volha","Don"],"Hlavním městem Ruska je Moskva. Protéká jím stejnojmenná řeka Moskva."],
       [5, "Které město leží na řece Něvě?", "Petrohrad", ["Moskva", "Novosibirsk", "Kazaň"], "Petrohrad leží na Něvě."],
     ],
     "rj-9-ekologiya": [

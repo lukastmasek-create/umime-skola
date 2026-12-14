@@ -2,58 +2,58 @@
 module.exports = {
   extra: {
     "hud-zvuk-rytmus": [
-      [1,"Jak se nazývá vysoký tón?","vysoký",["hluboký","tichý","dlouhý"],"Výška tónu."],
-      [1,"Jak se nazývá hlasitost tónu?","síla (dynamika)",["výška","barva","délka"],"Dynamika."],
-      [2,"Co určuje barvu zvuku?","zdroj zvuku (nástroj nebo hlas)",["hlasitost","výška","rychlost"],"Barva zvuku."],
-      [3,"Kolik čtvrťových dob má celá nota?","4",["2","3","8"],"Celá = 4 čtvrtky."],
-      [3,"Kolik čtvrťových dob má půlová nota?","2",["1","4","3"],"Půlová = 2."],
-      [4,"Jak se nazývá opakující se pravidelný puls?","metrum",["melodie","harmonie","akord"],"Metrum."],
-      [4,"Jak se nazývá pomalé tempo?","adagio / largo",["allegro","presto","vivace"],"Pomalé tempo."],
-      [5,"Co znamená forte?","hlasitě",["tiše","rychle","pomalu"],"Forte = hlasitě."],
-      [5,"Co znamená piano?","tiše",["hlasitě","rychle","pomalu"],"Piano = tiše."]
+      [1,"Nejdřív zazpíváš dlouhé „á“ hluboko, pak stejně dlouhé a stejně hlasité „á“ vysoko. Co se změnilo?","výška tónu",["délka tónu","hlasitost tónu","zpívaná samohláska"],"Dvakrát zpíváš „á“ stejně dlouho a nahlas. Druhý tón ale zní výš než první."],
+      [1,"Jakou vlastnost tónu popisují značky piano a forte?","sílu tónu",["výšku tónu","barvu tónu","délku tónu"],"Piano znamená tiše a forte silně. Obě označení patří k dynamice."],
+      [2,"Co nejlépe popisuje, proč stejně vysoký a stejně hlasitý tón houslí a flétny poznáme sluchem?","odlišná barva tónu",["odlišná hlasitost tónu","odlišná výška tónu","odlišná rychlost zvuku ve stejném vzduchu"],"I při stejné výšce a hlasitosti znějí nástroje odlišně díky průběhu tónu a zastoupení jeho složek."],
+      [3,"Kolik čtvrťových dob má celá nota?","4",["2","3","8"],"Jedna celá nota má stejnou délku jako čtyři čtvrťové noty."],
+      [3,"Kolik čtvrťových dob má půlová nota?","2",["1","4","3"],"Půlová nota má stejnou délku jako dvě čtvrťové noty."],
+      [4,"Jak označujeme pravidelné uspořádání přízvučných a nepřízvučných dob do skupin?","metrum",["melodie","harmonie","akord"],"Metrum určuje, jak se jednotlivé doby sdružují. Samotnému pravidelnému tepu hudby říkáme pulz."],
+      [4,"Která dvojice označuje dvě pomalá tempa?","adagio a largo",["allegro a presto","vivace a presto","allegro a vivace"],"Adagio i largo jsou označení pomalého tempa. Presto, vivace a allegro naopak vyjadřují rychlá tempa."],
+      [5,"Co uděláš, když máš část písně zazpívat forte?","zazpívám ji silně",["zazpívám ji potichu","zpěv zrychlím","zpěv zpomalím"],"Forte určuje sílu zpěvu, nikoli jeho rychlost."],
+      [5,"Jak zahraješ úsek označený písmenem p neboli piano?","tiše",["hlasitě","rychle","pomalu"],"Piano patří k označením dynamiky a znamená tichou hru."]
     ],
     "hud-noty-osnova": [
-      [1,"Jak se nazývá znak na začátku osnovy určující výšku tónů?","houslový klíč",["basový klíč","altový klíč","bubínek"],"Houslový klíč."],
-      [2,"Kolik čtvrťových not je v celém taktu 4/4?","4",["2","3","8"],"4/4 = 4 čtvrtky."],
-      [2,"Jak se nazývá pomlka na celou dobu?","celá pomlka",["půlová pomlka","čtvrťová pomlka","osminová pomlka"],"Celá pomlka."],
-      [3,"Jak se nazývá znak zvyšující tón o půltón?","křížek",["béčko","bekvadro","tečka"],"Křížek (#)."],
-      [3,"Jak se nazývá znak snižující tón o půltón?","bé",["křížek","tečka","pomlka"],"Bé (♭)."],
-      [4,"Jak se nazývá takt s 3 dobami?","3/4",["4/4","2/4","6/8"],"Tříčtvrťový takt."],
-      [4,"Jak se nazývá tečka za notou?","prodloužení o polovinu",["zkrácení na polovinu","zdvojení","přidání pomlky"],"Tečka."],
-      [5,"Jak se nazývá osminová nota?","osmina",["čtvrtina","půlová","celá"],"Osmina."]
+      [1,"Který klíč vyznačuje tón g¹ na druhé lince osnovy zdola?","houslový klíč",["basový klíč","altový klíč","tenorový klíč"],"Houslovému klíči říkáme také G klíč, protože jeho smyčka obepíná linku tónu g¹."],
+      [2,"Kolik čtvrťových not přesně vyplní jeden úplný takt 4/4 bez pomlk?","4",["2","3","8"],"V označení 4/4 znamená horní čtyřka čtyři doby a dolní čtyřka délku čtvrťové noty."],
+      [2,"Jaká pomlka trvá právě jednu čtvrťovou dobu v taktu 4/4?","čtvrťová pomlka",["půlová pomlka","celá pomlka","osminová pomlka"],"Čtvrťová pomlka trvá stejně dlouho jako čtvrťová nota. Celá pomlka zde zastupuje čtyři doby."],
+      [3,"Která posuvka zvýší původní nepozměněný tón o půltón?","křížek",["béčko","bekvadro","tečka"],"Křížek ♯ zvyšuje tón o půltón, například z c vytvoří cis."],
+      [3,"Jak se nazývá znak snižující tón o půltón?","bé",["křížek","tečka","pomlka"],"Béčko ♭ znamená snížení o půltón, například z e vznikne es."],
+      [4,"Který takt má tři doby, z nichž každá trvá jako jedna čtvrťová nota?","tříčtvrťový",["dvoučtvrťový","čtyřčtvrťový","šestiosminový"],"Horní číslo 3 udává počet dob a dolní číslo 4 označuje čtvrťovou notu. Jde o takt 3/4."],
+      [4,"Co udělá jedna tečka napsaná vpravo za notou s její délkou?","prodlouží ji o polovinu její hodnoty",["zkrátí ji na polovinu","zdvojnásobí ji","nahradí ji pomlkou"],"Tečka přidává polovinu původní hodnoty. Například ze dvou čtvrťových dob udělá tři."],
+      [5,"Která nota trvá stejně dlouho jako dvě šestnáctinové noty?","osminová",["čtvrťová","půlová","celá"],"Dvě šestnáctinové noty mají dohromady délku jedné osminové, protože 2/16 = 1/8."]
     ],
     "hud-nastroje-orchestr": [
-      [1,"Které nástroje patří do smyčcové skupiny?","housle, viola, violoncello, kontrabas",["flétna, pikola","trubka, pozoun","bubny, triangl"],"Smyčce."],
-      [1,"Které nástroje patří do dechové skupiny?","flétna, klarinet, hoboj, fagot",["housle, viola","buben, trojúhelník","klavír, harfa"],"Dřeva."],
-      [2,"Nástroje z mosazi (plechové dechové) jsou:","trubka, pozoun, tuba, lesní roh",["klarinet, flétna","housle, cello","bubny"],"Žesťová skupina."],
-      [2,"Které nástroje patří k bicím?","buben, tympány, triangl",["housle, cello","flétna, hoboj","trubka, pozoun"],"Bicí."],
-      [3,"Nástroj s 47 strunami a pedály je:","harfa",["cembalo","kytara","varhany"],"Harfa."],
-      [3,"Klávesový nástroj s píšťalami je:","varhany",["cembalo","harfa","kytara"],"Varhany."],
-      [4,"Hlavní člověk orchestru, který jej řídí, se nazývá:","dirigent",["koncertní mistr","skladatel","impresário"],"Dirigent."],
-      [4,"Jak se nazývá hlavní housle v orchestru?","koncertní mistr",["dirigent","skladatel","pianista"],"Koncertní mistr."],
-      [5,"Jak se nazývá šestihlasá skladba pro dva nástroje?","duo",["kvarteto","kvinteto","sextet"],"Duo = dva."]
+      [1,"Která řada uvádí smyčcové nástroje od nejmenšího po největší?","housle, viola, violoncello, kontrabas",["viola, housle, violoncello, kontrabas","housle, violoncello, viola, kontrabas","kontrabas, violoncello, viola, housle"],"Viola je o něco větší než housle. Ještě větší je violoncello a největší je kontrabas."],
+      [1,"Ve které skupině vzniká zvuk u všech nástrojů díky proudění vzduchu z úst hráče?","flétna, klarinet, hoboj, fagot",["housle, viola","buben, triangl","klavír, harfa"],"Flétna, klarinet, hoboj a fagot jsou dřevěné dechové nástroje, i když flétna může být z kovu."],
+      [2,"U kterých nástrojů hráč rozeznívá vzduch kmitáním rtů u nátrubku?","trubka, pozoun, tuba, lesní roh",["klarinet, flétna","housle, violoncello","bubny"],"Trubka, pozoun, tuba a lesní roh jsou žesťové nástroje. Rozhoduje způsob tvorby tónu, nikoli jen použitý kov."],
+      [2,"Která skupina sestává jen z bicích nástrojů?","buben, tympány, triangl",["housle, violoncello","flétna, hoboj","trubka, pozoun"],"Při úderu se u bubnu a tympánů rozechvěje blána, u trianglu samotná kovová tyčka."],
+      [3,"Který drnkací nástroj má v běžné koncertní podobě 47 strun a sedm pedálů?","harfa",["cembalo","kytara","varhany"],"Na koncertní harfu se drnká prsty. Pedály hráč mění ladění strun."],
+      [3,"Který nástroj má v tradiční chrámové podobě klaviaturu a řady píšťal?","varhany",["cembalo","harfa","kytara"],"U píšťalových varhan hráč stiskem kláves umožní vzduchu proudit do vybraných píšťal."],
+      [4,"Kdo na zkoušce symfonického orchestru obvykle určuje tempo a vyvažuje hlasitost nástrojových skupin?","dirigent",["koncertní mistr","skladatel","impresário"],"Dirigent sleduje celou partituru a slaďuje hru jednotlivých skupin."],
+      [4,"Jak se říká hudebníkovi, který v orchestru vede skupinu prvních houslí?","koncertní mistr",["dirigent","skladatel","pianista"],"Koncertní mistr je vedoucí hráč prvních houslí. Pomáhá ostatním sjednotit například smyky."],
+      [5,"Jak se nazývá soubor právě dvou hudebníků?","duo",["kvarteto","kvinteto","sextet"],"Duo má dva členy, i když každý z nich může na svůj nástroj zahrát několik hlasů najednou."]
     ],
     "hud-dejiny-skladatele": [
-      [1,"Který skladatel napsal Čtyři roční období?","Antonio Vivaldi",["Mozart","Bach","Beethoven"],"Vivaldi."],
-      [1,"Který německý skladatel psal symfonie i po ztrátě sluchu?","Ludwig van Beethoven",["Mozart","Bach","Haydn"],"Beethoven."],
-      [2,"Který skladatel napsal Eine kleine Nachtmusik?","Wolfgang Amadeus Mozart",["Bach","Haydn","Chopin"],"Mozart."],
-      [2,"Který polský skladatel psal hlavně pro klavír?","Fryderyk Chopin",["Bach","Vivaldi","Händel"],"Chopin."],
-      [3,"Jak se říká hudebnímu období 1600–1750?","baroko",["klasicismus","romantismus","renesance"],"Baroko."],
-      [3,"Jak se říká hudebnímu období 1750–1820?","klasicismus",["baroko","romantismus","renesance"],"Klasicismus."],
-      [4,"Jak se říká hudebnímu období 19. století?","romantismus",["baroko","klasicismus","renesance"],"Romantismus."],
-      [4,"Který skladatel napsal Brandenburské koncerty?","Johann Sebastian Bach",["Vivaldi","Haydn","Mozart"],"Bach."],
-      [5,"Který skladatel napsal Labutí jezero?","Pyotr Čajkovskij",["Stravinskij","Rimskij-Korsakov","Prokofjev"],"Čajkovskij."]
+      [1,"Který italský barokní skladatel zachytil ve čtyřech houslových koncertech jaro, léto, podzim a zimu?","Antonio Vivaldi",["Mozart","Bach","Beethoven"],"Vivaldiho soubor koncertů se česky nazývá Čtvero ročních dob."],
+      [1,"Který skladatel přes postupující ztrátu sluchu napsal také pozdní smyčcové kvartety?","Ludwig van Beethoven",["Mozart","Bach","Haydn"],"Beethoven pozdní smyčcové kvartety vytvořil, když už prakticky neslyšel."],
+      [2,"Který skladatel napsal Eine kleine Nachtmusik?","Wolfgang Amadeus Mozart",["Bach","Haydn","Chopin"],"Eine kleine Nachtmusik je Mozartova serenáda známá pod českým názvem Malá noční hudba."],
+      [2,"Který polský skladatel vytvořil řadu klavírních mazurek a polonéz?","Fryderyk Chopin",["Bach","Vivaldi","Händel"],"Chopin přenesl rytmy tradičních polských tanců do klavírní hudby."],
+      [3,"Který sloh evropské hudby se obvykle vymezuje přibližně lety 1600–1750?","baroko",["klasicismus","romantismus","renesance"],"K baroku patří například Vivaldi a Bach. Rok Bachova úmrtí 1750 slouží jako orientační mezník."],
+      [3,"Který sloh evropské hudby se obvykle vymezuje přibližně lety 1750–1820?","klasicismus",["baroko","romantismus","renesance"],"Jde o období klasicismu, kdy ve Vídni působili například Haydn a Mozart. Hranice období nejsou přesné."],
+      [4,"Který hudební směr 19. století zdůrazňoval cit a osobní prožitek a zahrnuje dílo Fryderyka Chopina?","romantismus",["baroko","klasicismus","renesance"],"Romantismus se rozvíjel po klasicismu a projevoval se i zájmem o národní tradice."],
+      [4,"Který barokní skladatel věnoval braniborskému markraběti sbírku šesti koncertů?","Johann Sebastian Bach",["Vivaldi","Haydn","Mozart"],"Tato Bachova sbírka bývá označována jako Braniborské koncerty."],
+      [5,"Kdo složil hudbu k baletu Labutí jezero?","Petr Iljič Čajkovskij",["Stravinskij","Rimskij-Korsakov","Prokofjev"],"Čajkovskij napsal také hudbu k baletům Louskáček a Spící krasavice."]
     ],
     "hud-teorie-stupnice-akordy": [
-      [1,"Kolik tónů má stupnice dur?","7 (plus oktáva)",["5","6","12"],"Sedm stupňů."],
-      [1,"Jak se nazývá nejjednodušší akord (3 tóny)?","kvintakord",["sekunda","septakord","nona"],"Trojzvuk."],
-      [2,"Jaký je interval mezi 'c' a 'e'?","velká tercie",["malá tercie","kvinta","sexta"],"Velká tercie."],
-      [2,"Jaký je interval mezi 'c' a 'g'?","čistá kvinta",["čistá kvarta","sexta","oktáva"],"Čistá kvinta."],
-      [3,"Stupnice C dur nemá žádné:","křížky a béčka",["tóny","oktávy","kvinty"],"C dur nemá znaménka."],
-      [3,"Tónika stupnice je:","první stupeň",["třetí stupeň","pátý stupeň","sedmý stupeň"],"Tónika = I."],
-      [4,"Jaký je interval mezi 'c' a 'f'?","čistá kvarta",["čistá kvinta","velká tercie","sexta"],"Čistá kvarta."],
-      [4,"Jak se nazývá stupnice s malou tercií?","moll",["dur","chromatická","celotónová"],"Moll."],
-      [5,"Kolik půltónů má oktáva?","12",["7","8","10"],"12 půltónů."]
+      [1,"Kolik tónů zazní v durové stupnici od tóniky až po její zopakování o oktávu výš včetně?","osm",["pět","šest","sedm"],"Durová stupnice má sedm stupňů. S opakováním prvního tónu o oktávu výš zazní osm tónů."],
+      [1,"Jak se nazývá akord v základním tvaru složený ze dvou tercií nad sebou, například c–e–g?","kvintakord",["sekunda","septakord","nona"],"Základní tón, jeho tercie a kvinta tvoří kvintakord."],
+      [2,"Jaký je přesný název vzestupného intervalu c¹–e¹?","velká tercie",["malá tercie","kvinta","sexta"],"Od c¹ k e¹ jsou čtyři půltóny a tři jména tónů včetně krajních. Jde o velkou tercii."],
+      [2,"Jaký je přesný název vzestupného intervalu c¹–g¹?","čistá kvinta",["čistá kvarta","sexta","oktáva"],"Pět stupňů a sedm půltónů mezi c¹ a g¹ odpovídá čisté kvintě."],
+      [3,"Jaký je počet křížků a béček v předznamenání C dur?","žádný křížek ani béčko",["jeden křížek","jedno béčko","dva křížky"],"C dur nemá v předznamenání žádné posuvky, zatímco například G dur má jeden křížek."],
+      [3,"Který stupeň C dur je tónikou?","první stupeň",["třetí stupeň","pátý stupeň","sedmý stupeň"],"Tónem c stupnice C dur začíná a jde o její první stupeň."],
+      [4,"Jaký je přesný název vzestupného intervalu c¹–f¹?","čistá kvarta",["čistá kvinta","velká tercie","sexta"],"Počítáme c, d, e, f, tedy čtyři stupně. Vzdálenost pěti půltónů odpovídá čisté kvartě."],
+      [4,"Která z možností označuje stupnici, jejíž třetí stupeň je malá tercie nad tónikou a která má sedm stupňů?","moll",["dur","chromatická","celotónová"],"Mollová stupnice má na třetím stupni malou tercii nad tónikou, například a–c v a moll. Durová má velkou tercii."],
+      [5,"O kolik půltónů musíš zvýšit tón, aby zazněl o čistou oktávu výš?","12",["7","8","10"],"Například od c¹ do c² napočítáme dvanáct půltónů."]
     ]
   }
 };

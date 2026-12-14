@@ -10,7 +10,7 @@ module.exports = {
       grade: 1,
       qs: [
         [1,"Jak se německy řekne: ano?","Ja",["Gute Nacht","Bitte","Auf Wiedersehen"],"ano = Ja."],
-        [1,"Jak se německy řekne: ahoj?","Hallo",["Danke","Gute Nacht","Auf Wiedersehen"],"ahoj = Hallo."],
+        [1,"Když kamaráda právě potkáš, jak ho pozdravíš německým „ahoj“?","Hallo",["Danke","Gute Nacht","Auf Wiedersehen"],"Hallo používáme při setkání. Při loučení se obvykle říká Tschüss nebo Auf Wiedersehen."],
         [1,"Jak se německy řekne: dobré ráno?","Guten Morgen",["Guten Tag","Ja","Gute Nacht"],"dobré ráno = Guten Morgen."],
         [2,"Jak se německy řekne: ne?","Nein",["Bitte","Guten Morgen","Guten Tag"],"ne = Nein."],
         [2,"Jak se německy řekne: na shledanou?","Auf Wiedersehen",["Guten Tag","Guten Morgen","Hallo"],"na shledanou = Auf Wiedersehen."],

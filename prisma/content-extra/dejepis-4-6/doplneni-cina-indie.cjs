@@ -4,13 +4,13 @@
 module.exports = { extra: {
   "dej-5-starovek-cina-indie": [
     [1, "Která dynastie jako první sjednotila Čínu?", "Čchin", ["Chan", "Tchang", "Ming"], "Dynastie Čchin, 221 př. n. l."],
-    [1, "Kteří mniši přinesli buddhismus do Číny?", "indické misie z 1. století n. l.", ["řečtí kupci ze Středomoří", "perští válečníci", "čínští taoisté"], "Buddhismus se do Číny šířil z Indie."],
-    [2, "Na které řece leží město Péking?", "na řece Chuang-che (Žluté řece)", ["na Jang-c'-ťiang", "na Indu", "na Gangu"], "Peking u Žluté řeky."],
-    [2, "Co se pěstovalo v údolí Žluté řeky?", "proso a pšenice", ["rýže a kukuřice", "bavlna a tabák", "vinná réva a olivy"], "Proso a pšenice, později i rýže."],
-    [4, "Kdy žil Konfucius?", "v 6.–5. století př. n. l.", ["ve 3. století př. n. l.", "v 1. století n. l.", "ve 12. století n. l."], "Konfucius, 6.–5. století př. n. l."],
-    [5, "Co hlásá taoismus o lidském jednání?", "člověk má jednat přirozeně a bez násilí", ["člověk má poslouchat jen panovníka", "člověk má usilovat o bohatství", "člověk má vést války"], "Tao = cesta, přirozenost."],
-    [5, "Co je Dharma v indickém myšlení?", "zákon, řád a povinnost člověka", ["kasta kněží", "posvátná řeka", "královský titul"], "Dharma = mravní řád."],
-    [3, "Jak se jmenuje čínský myslitel, který zdůrazňoval úctu k rodičům?", "Konfucius", ["Lao-c'", "Mencius", "Čchin Š'-chuang-ti"], "Úcta k rodičům je součástí konfucianismu."],
+    [1,"Jak souvisely obchodní cesty ze střední Asie s šířením buddhismu do Číny?","Cestovali po nich také učitelé a mniši šířící buddhismus.",["Po cestách se nesměly přenášet žádné myšlenky.","Buddhismus se šířil do Číny výhradně z Evropy.","Čína byla od okolních zemí zcela oddělena."],"Po trasách Hedvábné stezky se šířily vedle zboží také náboženské myšlenky, například buddhismus."],
+    [2,"Která řeka protéká západní částí Pekingu a bývá označována jako mateřská řeka města?","Jung-ting (Yongding)",["Chuang-che (Žlutá řeka)","Ganga","Indus"],"Pekingskou čtvrtí Š’-ťing-šan protéká řeka Jung-ting, v přepisu pinyin Yongding. Žlutá řeka Pekingem neprotéká."],
+    [2,"Která dvojice obilnin patřila k plodinám pěstovaným ve starověké severní Číně v oblasti Žluté řeky?","proso a pšenice",["rýže a kukuřice","pšenice a kukuřice","proso a kukuřice"],"V severní Číně se pěstovalo proso a později také pšenice. Kukuřice pochází z Ameriky a do Číny se dostala mnohem později."],
+    [4,"Kdy žil Konfucius?","v 6.–5. století př. n. l.",["ve 3. století př. n. l.","v 1. století n. l.","ve 12. století n. l."],"Konfuciův život se tradičně klade do let 551 až 479 př. n. l. Zasahuje tedy do 6. i 5. století př. n. l."],
+    [5,"Které jednání se nejlépe blíží taoistické zásadě přirozenosti?","jednat v souladu s přirozeným během věcí",["člověk má poslouchat jen panovníka","člověk má usilovat o bohatství","člověk má vést války"],"Taoismus zdůrazňuje přirozenost. Člověk se nemá snažit všechno násilně prosadit podle své vůle."],
+    [5,"Co v hinduistické tradici může označovat pojem dharma?","zákon, řád a povinnost člověka",["kasta kněží","posvátná řeka","královský titul"],"Dharma se mimo jiné vztahuje k řádu světa a tomu, jak má člověk správně jednat."],
+    [3,"Který čínský myslitel z 6. a 5. století př. n. l. je známý výroky o úctě k rodičům v díle Hovory?","Konfucius",["Lao-c'","Mencius","Čchin Š'-chuang-ti"],"Konfucius zdůrazňoval úctu v rodině. Pozdější myslitel Mencius na jeho učení navázal."],
 
   ],
 } };

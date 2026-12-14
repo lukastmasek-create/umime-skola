@@ -23,13 +23,13 @@ module.exports = {
     ],
     "nj-koennen-moechten": [
       [3, "Která věta je správná? (Umím plavat.)", "Ich kann schwimmen.", ["Ich kann schwimme.", "Ich kannst schwimmen.", "Ich können schwimmen."], "Können: ich kann."],
-      [4, "Která věta je správná? (Chtěl bych kávu.)", "Ich möchte einen Kaffee.", ["Ich möchte ein Kaffee.", "Ich möchten einen Kaffee.", "Ich mag einen Kaffee."], "Möchte + 4. pád."],
+      [4,"Jak při objednávání zdvořile vyjádříš „Chtěl bych kávu“ pomocí tvaru od mögen v konjunktivu II?","Ich möchte einen Kaffee.",["Ich möchte ein Kaffee.","Ich möchten einen Kaffee.","Ich mag einen Kaffee."],"Tvar möchte vyjadřuje zdvořilé přání. Kaffee je mužského rodu, ve čtvrtém pádě tedy einen Kaffee."],
       [5, "Která otázka je správná? (Můžeš přijít?)", "Kannst du kommen?", ["Kann du kommen?", "Könnt du kommen?", "Kannst du komme?"], "Kannst du = můžeš."],
     ],
     "nj-praepositionen-ort": [
-      [3, "Která věta znamená „Kniha je na stole.“?", "Das Buch ist auf dem Tisch.", ["Das Buch ist auf den Tisch.", "Das Buch ist in den Tisch.", "Das Buch ist auf der Tisch."], "Auf + 3. pád: auf dem Tisch."],
-      [4, "Která věta znamená „Židle je vedle stolu.“?", "Der Stuhl steht neben dem Tisch.", ["Der Stuhl steht neben den Tisch.", "Der Stuhl steht neben der Tisch.", "Der Stuhl steht neben das Tisch."], "Neben + 3. pád: neben dem Tisch."],
-      [5, "Která věta znamená „Pes je za domem.“?", "Der Hund ist hinter dem Haus.", ["Der Hund ist hinter das Haus.", "Der Hund ist hinter den Haus.", "Der Hund ist hinter der Haus."], "Hinter + 3. pád: hinter dem Haus."],
+      [3,"Která věta znamená „Kniha je na stole.“?","Das Buch ist auf dem Tisch.",["Das Buch ist auf den Tisch.","Das Buch ist in den Tisch.","Das Buch ist auf der Tisch."],"Popisujeme polohu knihy: kde? Předložka auf se v tomto významu pojí se třetím pádem, tedy auf dem Tisch."],
+      [4,"Která věta znamená „Židle je vedle stolu.“?","Der Stuhl steht neben dem Tisch.",["Der Stuhl steht neben den Tisch.","Der Stuhl steht neben der Tisch.","Der Stuhl steht neben das Tisch."],"Ptáme se, kde židle stojí. Po neben tu proto použijeme třetí pád: neben dem Tisch."],
+      [5,"Která věta znamená „Pes je za domem.“?","Der Hund ist hinter dem Haus.",["Der Hund ist hinter das Haus.","Der Hund ist hinter den Haus.","Der Hund ist hinter der Haus."],"Poloha psa odpovídá na otázku kde. Po hinter zde stojí třetí pád: hinter dem Haus."],
     ],
   },
 };

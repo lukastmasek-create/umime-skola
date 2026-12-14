@@ -2,18 +2,18 @@
 module.exports = {
   extra: {
     "rj-azbuka": [
-      [2, "Jak se čte písmeno „Ж“?", "ž", ["š", "ch", "c"], "Ж se čte jako ž."],
-      [3, "Jak se čte písmeno „Щ“?", "šč", ["č", "š", "ts"], "Щ se čte šč."],
-      [4, "Jak se čte písmeno „Ы“?", "y (tvrdé i)", ["i", "e", "jo"], "Ы je tvrdé y."],
+      [2,"Jak se písmeno „Ж“ obvykle přepisuje do češtiny malými písmeny?","ž",["š","ch","c"],"V českém přepisu odpovídá písmenu Ж podoba „ž“, například Жук → Žuk."],
+      [3,"Jak se písmeno „Щ“ obvykle přepisuje do češtiny malými písmeny?","šč",["č","š","ts"],"V českém přepisu odpovídá písmenu Щ podoba „šč“, například Щука → Ščuka. Tento pravopisný přepis není přesným návodem k výslovnosti."],
+      [4,"Jak se písmeno „Ы“ obvykle přepisuje do češtiny malými písmeny?","y",["i","e","jo"],"V českém přepisu odpovídá písmenu Ы podoba „y“, například мы → my."],
     ],
     "rj-privet-poznakomimsja": [
-      [2, "Jak se řekne rusky „ahoj“ (neformálně)?", "Привет", ["Пока", "Спасибо", "Здравствуйте"], "Привет = ahoj."],
+      [2,"Které ruské slovo znamená „ahoj“ při setkání, nikoli při loučení?","Привет",["Пока","Спасибо","Здравствуйте"],"Привет používáme při neformálním setkání. Пока se jako pozdrav hodí na rozloučenou."],
       [3, "Jak se řekne rusky „děkuji“?", "Спасибо", ["Пожалуйста", "Извините", "До свидания"], "Спасибо = děkuji."],
       [4, "Jak se řekne rusky „Jmenuji se Petr.“?", "Меня зовут Пётр.", ["Я зовут Пётр.", "Меня зову Пётр.", "Мой имя Пётр."], "Меня зовут = jmenuji se."],
     ],
     "rj-chisla-cveta": [
       [2, "Jak se řekne rusky číslo 7?", "семь", ["шесть", "восемь", "девять"], "Sedm = семь."],
-      [3, "Jak se řekne rusky „červená“?", "красный", ["синий", "зелёный", "жёлтый"], "Červená = красный."],
+      [3,"Doplň do spojení „… карандаш“ ruský výraz pro „červený“ (červená tužka).","красный",["синий","зелёный","жёлтый"],"„красный“ znamená „červený“. Oba tvary jsou v mužském rodě."],
       [4, "Jak se řekne rusky číslo 15?", "пятнадцать", ["пятьдесят", "четырнадцать", "шестнадцать"], "Patnáct = пятнадцать."],
     ],
     "rj-semja": [
@@ -37,7 +37,7 @@ module.exports = {
       [4, "Která věta znamená „Mám hlad.“?", "Я голоден.", ["Я хочу пить.", "Я устал.", "Я болен."], "Я голоден = mám hlad (mužský rod)."],
     ],
     "rj-glagoly-nastoyashchee": [
-      [2, "Která věta znamená „Jsem student.“?", "Я студент.", ["Я есть студент.", "Я студенты.", "Я быть студент."], "V přítomném čase se sloveso být nepoužívá."],
+      [2,"Jak běžně v neutrální ruštině řekneš „Jsem student“ bez vyjádřené spony?","Я студент.",["Я есть студент.","Я студенты.","Я быть студент."],"V běžném sdělení o tom, čím člověk je, sloveso být v přítomném čase zpravidla vynecháme: Я студент."],
       [3, "Která věta znamená „Čtu knihu.“?", "Я читаю книгу.", ["Я читать книгу.", "Я читает книгу.", "Я читаю книга."], "Читаю = čtu."],
       [4, "Která věta znamená „Hraje fotbal.“ (on)?", "Он играет в футбол.", ["Он играет футбол.", "Он игра в футбол.", "Он играю в футбол."], "Играет v kombinaci в футбол."],
     ],

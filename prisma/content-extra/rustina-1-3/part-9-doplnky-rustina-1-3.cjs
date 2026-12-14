@@ -7,14 +7,14 @@ module.exports = {
       [3, "Jak se řekne rusky „dobrou noc“?", "Спокойной ночи", ["Доброе утро", "Добрый день", "Добрый вечер"], "Спокойной ночи = dobrou noc."],
     ],
     "rj-1-chisla-1-10": [
-      [1, "Jak se řekne rusky číslo 1?", "один", ["два", "три", "четыре"], "Jedna = один."],
+      [1,"Jak zní číslo 1 při počítání v ruštině?","один",["два","три","четыре"],"Při počítání řekneme один. S podstatným jménem se tvar řídí rodem, například один дом, ale одна книга."],
       [2, "Jak se řekne rusky číslo 6?", "шесть", ["семь", "восемь", "пять"], "Šest = шесть."],
       [3, "Jak se řekne rusky číslo 10?", "десять", ["девять", "одиннадцать", "двенадцать"], "Deset = десять."],
     ],
     "rj-1-cveta-slova": [
-      [1, "Jak se řekne rusky „zelená“ (mužský rod)?", "зелёный", ["синий", "белый", "чёрный"], "Zelený = зелёный."],
-      [2, "Jak se řekne rusky „bílá“ (mužský rod)?", "белый", ["чёрный", "красный", "серый"], "Bílý = белый."],
-      [3, "Jak se řekne rusky „žlutá“ (mužský rod)?", "жёлтый", ["оранжевый", "коричневый", "розовый"], "Žlutý = жёлтый."],
+      [1,"Jak se rusky řekne „zelený“ v mužském rodě jednotného čísla?","зелёный",["синий","белый","чёрный"],"Tvar зелёный má mužskou koncovku -ый. Pro ženský rod by se zde koncovka změnila na -ая."],
+      [2,"Jak se rusky řekne „bílý“ v mužském rodě jednotného čísla?","белый",["чёрный","красный","серый"],"Tvar белый má mužskou koncovku -ый. Pro ženský rod by se zde koncovka změnila na -ая."],
+      [3,"Jak se rusky řekne „žlutý“ v mužském rodě jednotného čísla?","жёлтый",["оранжевый","коричневый","розовый"],"Tvar жёлтый má mužskou koncovku -ый. Pro ženský rod by se zde koncovka změnila na -ая."],
     ],
     "rj-1-zhivotnye-slova": [
       [1, "Jak se řekne rusky „pes“?", "собака", ["кошка", "рыба", "птица"], "Pes = собака."],

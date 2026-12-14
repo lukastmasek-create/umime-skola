@@ -41,7 +41,7 @@ module.exports = {
       [1,"Jak se rusky řekne 'hudba'?","музыка",["танцы","чтение","спорт"],"Музыка = hudba."],
       [2,"Jak se rusky řekne 'čtení'?","чтение",["письмо","рисование","пение"],"Чтение = čtení."],
       [2,"Jak se rusky řekne 'plavání'?","плавание",["бег","танцы","футбол"],"Плавание = plavání."],
-      [3,"Jak se rusky řekne 'tanec'?","танцы",["музыка","спорт","пение"],"Танцы = tance."]
+      [3,"Jak se rusky řekne „tance“ jako volnočasová aktivita?","танцы",["музыка","спорт","пение"],"Танцы je množné číslo. Jeden tanec se řekne танец."]
     ]
   }
 };

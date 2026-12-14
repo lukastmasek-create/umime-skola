@@ -2,270 +2,30 @@
 module.exports = {
   "extra": {
     "hudba-noty-a-rytmus": [
-      [
-        1,
-        "K čemu slouží notová osnova?",
-        "k zápisu výšky not",
-        [
-          "k zápisu tempa",
-          "k zápisu síly zvuku",
-          "k označení nástroje"
-        ],
-        "pět linek pro noty."
-      ],
-      [
-        1,
-        "Která doba v taktu je obvykle nejdůraznější?",
-        "první",
-        [
-          "druhá",
-          "poslední",
-          "všechny stejně"
-        ],
-        "první doba – těžká."
-      ],
-      [
-        1,
-        "Co je rytmus?",
-        "pravidelné střídání dob a délky tónů",
-        [
-          "výška tónů",
-          "barva zvuku",
-          "síla zvuku"
-        ],
-        "rytmus – časové členění."
-      ],
-      [
-        1,
-        "Kolik dob má takt 2/4?",
-        "dvě",
-        [
-          "tři",
-          "čtyři",
-          "šest"
-        ],
-        "2/4 – dvě čtvrťové doby."
-      ],
-      [
-        1,
-        "Co je repetice?",
-        "opakování části skladby",
-        [
-          "změna tóniny",
-          "ztlumení zvuku",
-          "zrychlení tempa"
-        ],
-        "repetice – opakování."
-      ],
-      [
-        1,
-        "Jak se nazývá svislá čára, která odděluje takty?",
-        "taktová čára",
-        [
-          "notová linka",
-          "pomlka",
-          "oblouček"
-        ],
-        "taktová čára ukončuje takt."
-      ],
-      [
-        2,
-        "Kolik dob má šestnáctinová nota?",
-        "čtvrt doby",
-        [
-          "půl doby",
-          "jednu dobu",
-          "dvě doby"
-        ],
-        "16. nota = ¼ doby."
-      ],
-      [
-        2,
-        "Kolik osminových not je v jedné čtvrťové notě?",
-        "dvě",
-        [
-          "čtyři",
-          "jedna",
-          "osm"
-        ],
-        "čtvrťová = 2 osminové."
-      ],
-      [
-        2,
-        "Co znamená takt 6/8?",
-        "šest osminových dob v taktu",
-        [
-          "šest čtvrťových dob",
-          "osm osminových dob",
-          "šestnáct osminových dob"
-        ],
-        "6/8 – šest dob po osmině."
-      ],
-      [
-        2,
-        "Co znamená tempové označení allegro?",
-        "rychle",
-        [
-          "pomalu",
-          "velmi pomalu",
-          "středně rychle"
-        ],
-        "allegro – rychle."
-      ],
-      [
-        2,
-        "Kolik půlových not se vejde do celé noty?",
-        "dvě",
-        [
-          "čtyři",
-          "jedna",
-          "osm"
-        ],
-        "celá = 2 půlové."
-      ],
-      [
-        3,
-        "Co je předtaktí?",
-        "neúplný takt na začátku skladby",
-        [
-          "poslední takt skladby",
-          "takt s pauzou",
-          "takt bez taktové čáry"
-        ],
-        "předtaktí uvozuje skladbu."
-      ],
-      [
-        3,
-        "Co znamená ligatura mezi dvěma notami stejné výšky?",
-        "spojení not v jeden delší tón",
-        [
-          "zvýšení tónu o půltón",
-          "zeslabení tónu",
-          "rozdělení tónu na dva"
-        ],
-        "ligatura prodlužuje tón."
-      ],
-      [
-        3,
-        "Co znamená dynamické označení piano?",
-        "slabě",
-        [
-          "silně",
-          "rychle",
-          "pomalu"
-        ],
-        "piano – slabě."
-      ],
-      [
-        3,
-        "Co je metronom?",
-        "přístroj udávající tempo",
-        [
-          "přístroj na ladění",
-          "nástroj pro záznam zvuku",
-          "stupnice tónů"
-        ],
-        "metronom – počet dob za minutu."
-      ],
-      [
-        4,
-        "Co znamená označení taktu 3/8?",
-        "tři osminové doby v taktu",
-        [
-          "tři čtvrťové doby",
-          "osm osminových dob",
-          "tři celé noty"
-        ],
-        "3/8 – tři osminy."
-      ],
-      [
-        4,
-        "Co je punktovaný rytmus?",
-        "dlouhá nota s tečkou a krátká nota",
-        [
-          "dvě stejně dlouhé noty",
-          "tři noty na dvě doby",
-          "nota bez taktu"
-        ],
-        "tečka prodlužuje o polovinu."
-      ],
-      [
-        4,
-        "Co je stupnice?",
-        "řada tónů v určitém pořadí",
-        [
-          "souzvuk tří tónů",
-          "rytmický útvar",
-          "druh pomlky"
-        ],
-        "např. C dur."
-      ],
-      [
-        4,
-        "Co je souzvuk?",
-        "znění dvou nebo více tónů současně",
-        [
-          "střídání tónů",
-          "jeden tón",
-          "ticho v taktu"
-        ],
-        "souzvuk – více tónů najednou."
-      ],
-      [
-        5,
-        "Co je hudební frázování?",
-        "členění melodie na fráze",
-        [
-          "ladění nástroje",
-          "zápis taktů",
-          "změna tempa v celé skladbě"
-        ],
-        "frázování – dýchání melodie."
-      ],
-      [
-        5,
-        "Co znamená takt 12/8?",
-        "dvanáct osminových dob v taktu",
-        [
-          "dvanáct čtvrťových dob",
-          "osm osminových dob",
-          "dvanáct celých not"
-        ],
-        "12/8 – dvanáct osmin."
-      ],
-      [
-        5,
-        "Co je ostinato?",
-        "stále se opakující rytmický nebo melodický útvar",
-        [
-          "volná improvizace",
-          "jednorázový akord",
-          "změna tóniny"
-        ],
-        "ostinato – vytrvalé opakování."
-      ],
-      [
-        4,
-        "Co je rubato?",
-        "mírné zrychlení a zpomalení podle výrazu",
-        [
-          "přesné dodržení tempa",
-          "hra bez rytmu",
-          "náhlé ztišení"
-        ],
-        "rubato – „odcizené“ tempo."
-      ],
-      [
-        5,
-        "Co je polyrytmie?",
-        "současné znění různých rytmů",
-        [
-          "jeden rytmus v celé skladbě",
-          "hra bez taktu",
-          "změna tóniny"
-        ],
-        "dva rytmy proti sobě."
-      ]
+      [1,"Co při daném klíči vyčteme z toho, na které lince nebo v které mezeře leží hlavička noty?","výšku tónu",["rychlost celé skladby","počet zpěváků","jméno skladatele"],"Notová osnova má pět linek. Poloha hlavičky spolu s klíčem pomáhá určit, který tón zahrajeme."],
+      [1,"Která doba má v běžném taktu při pravidelném počítání hlavní přízvuk?","první",["druhá","poslední","všechny stejně"],"Na začátku nového taktu cítíme hlavní důraz. Například v počítání RAZ, dva, tři připadá na první dobu."],
+      [1,"Co v hudbě označuje slovo rytmus?","uspořádání délek tónů a pomlk v čase",["výšku jednotlivých tónů","barvu zvuku nástroje","hlasitost zpěvu"],"Rytmus popisuje, kdy tóny a pomlky přicházejí a jak dlouho trvají. Nemusí se pravidelně opakovat."],
+      [1,"Kolik čtvrťových dob je v úplném taktu 2/4?","dvě",["tři","čtyři","šest"],"Horní číslo 2 určuje počet čtvrťových dob v taktu. Dolní 4 odkazuje na čtvrťovou notu."],
+      [1,"Co znamená v notách značka pro repetici?","opakování části skladby",["změna tóniny","ztlumení zvuku","zrychlení tempa"],"Hráč se vrátí na určené místo a zahraje vyznačenou část znovu."],
+      [1,"Jak se nazývá svislá čára, která odděluje takty?","taktová čára",["notová linka","pomlka","oblouček"],"Taktová čára vyznačuje hranici mezi takty. Nejde o pomlku, při které se mlčí."],
+      [2,"V taktu 4/4 počítáš čtvrťovou notu jako jednu dobu. Jak dlouho pak trvá šestnáctinová nota?","čtvrt doby",["půl doby","jednu dobu","dvě doby"],"Čtyři šestnáctinové noty mají stejnou délku jako jedna čtvrťová. Každá proto trvá čtvrt doby."],
+      [2,"Kolik osminových not má dohromady stejnou délku jako jedna čtvrťová?","dvě",["čtyři","jedna","osm"],"Dvě osminy tvoří čtvrtinu. Dvě osminové noty proto vyplní jednu čtvrťovou dobu."],
+      [2,"Kolik běžných osminových not vyplní jeden celý takt 6/8?","šest",["tři","osm","dvanáct"],"Takt 6/8 má délku šesti osmin. Obvykle je cítíme jako dvě hlavní doby po třech osminách."],
+      [2,"Jak obvykle zahraješ část označenou allegro?","rychle",["pomalu","velmi pomalu","středně rychle"],"Allegro je svižné, rychlé tempo. Označení se týká rychlosti, nikoli síly zvuku."],
+      [2,"Kolik půlových not trvá stejně dlouho jako jedna celá?","dvě",["čtyři","jedna","osm"],"Každá půlová nota má polovinu délky celé noty. Dvě půlové ji tedy společně nahradí."],
+      [3,"Píseň ve 4/4 taktu začíná jedinou čtvrťovou notou před prvním úplným taktem. Co je tu předtaktí?","neúplný takt na začátku skladby",["poslední takt skladby","takt s pauzou","takt bez taktové čáry"],"Úvodní nota zazní ještě před první hlavní dobou úplného taktu. Tvoří neúplný úvodní takt neboli předtaktí."],
+      [3,"Co mezi dvěma čtvrťovými notami stejné výšky znamená ligatura?","spojení not v jeden delší tón",["zvýšení tónu o půltón","zeslabení tónu","rozdělení tónu na dva"],"Druhou notu znovu nenasadíš. Tón podržíš po součet obou délek, tedy stejně dlouho jako půlovou notu."],
+      [3,"Co v notách znamená dynamické označení piano, zkráceně p?","slabě",["silně","rychle","pomalu"],"Piano říká, že máme hrát slabě. Nemění samo o sobě rychlost hry."],
+      [3,"Co pomáhá hudebníkovi pravidelným ťukáním udržet stanovené tempo?","metronom",["notová osnova","houslový klíč","taktová čára"],"Metronom vyznačuje pravidelné časové úseky. Například při nastavení 60 úderů za minutu zazní jeden za sekundu."],
+      [4,"Která dvojice běžných not bez tečky vyplní přesně celý takt 3/8?","čtvrťová a osminová",["půlová a osminová","dvě čtvrťové","dvě osminové"],"Takt 3/8 má délku tří osmin. Čtvrťová trvá jako dvě osminy a další osminová takt doplní."],
+      [4,"Čtvrťová nota s tečkou a osminová nota tvoří tečkovaný rytmus. Kolikrát delší je v něm první nota než druhá?","třikrát",["dvakrát","čtyřikrát","šestkrát"],"Čtvrťová trvá dvě osminy. Tečka přidá jednu osminu, takže první nota má délku tří osmin a druhá jedné."],
+      [4,"Zahraješ postupně c, d, e, f, g, a, h a vyšší c. Co z tohoto sledu dělá vzestupnou stupnici C dur?","tóny stoupají v daném pořadí od c k vyššímu c",["všechny tóny zazní najednou","stále zní jediný tón","místo tónů jsou samé pomlky"],"Stupnice řadí tóny podle výšky. Zde se po stupních C dur dostaneš od základního c k c o oktávu výš."],
+      [4,"Jeden žák zazpívá c a druhý e. Kdy vytvoří souzvuk?","když oba tóny alespoň chvíli znějí současně",["když e zazní až po doznění c","když jeden žák jen tiše čte noty","když oba místo zpěvu mlčí"],"U souzvuku musí několik tónů znít najednou. Pouhé střídání tónů nestačí."],
+      [5,"Zpěvačka spojuje tóny melodie do menších celků a oddechuje mezi nimi podobně jako při čtení vět. Jaký postup slyšíme?","frázování",["ladění nástroje","zápis taktových čar","opakování jednoho tónu"],"Frázování člení melodii do smysluplných úseků. Vhodně umístěný nádech je může při zpěvu oddělit."],
+      [5,"Takt 12/8 rozdělíš na obvyklé skupiny po třech osminách. Kolik hlavních dob tak získáš a která nota odpovídá jedné z nich?","čtyři doby, každá jako čtvrťová s tečkou",["tři doby, každá jako čtvrťová s tečkou","šest dob, každá jako čtvrťová s tečkou","čtyři doby, každá jako čtvrťová bez tečky"],"Dvanáct osmin se rozdělí do čtyř trojic. Každá trojice má délku jedné čtvrťové noty s tečkou."],
+      [5,"Melodie písně se mění, ale doprovod po celou sloku opakuje stejnou krátkou skupinu tónů. Co je v ukázce ostinato?","opakovaný doprovodný útvar",["jednorázový závěrečný tón","změna síly hlasu","název celé písně"],"Ostinato je vytrvale opakovaný rytmický nebo melodický útvar. Tady ho hraje doprovod."],
+      [4,"Klavírista jemně zpomalí u důležitého místa a pak zase přirozeně zrychlí podle výrazu melodie. Co zde znamená rubato?","mírné zrychlení a zpomalení podle výrazu",["přesné dodržení tempa","hra bez rytmu","náhlé ztišení"],"U rubata hráč pružně pracuje s časem, aby vynikl výraz fráze. Neznamená to zrušení rytmu."],
+      [5,"Dva hráči začnou a skončí zároveň. Jeden rozdělí stejný čas na tři stejné údery, druhý na dva. Co je na tomto příkladu polyrytmie?","současné znění různých rytmů",["jeden rytmus v celé skladbě","hra bez taktu","změna tóniny"],"Současně slyšíme trojici a dvojici rovnoměrně rozložených úderů. Každý hráč tak vytváří jiný rytmus."]
     ]
   }
 };

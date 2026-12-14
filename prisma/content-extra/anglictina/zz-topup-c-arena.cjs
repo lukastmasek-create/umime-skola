@@ -141,3 +141,17 @@ module.exports = {
     "aj-prepositions": place,
   },
 };
+
+// Reviewed question tuples by exact exported course and position.
+module.exports.extra["aj-verb-to-be"][12] = [4,"Doplň přítomný tvar slovesa to be ve větě „How old … your kittens?“","are",["am","is","be"],"„Your kittens“ je podmět v množném čísle, proto použijeme „are“. V otázce je sloveso před podmětem: „How old are your kittens?“"];
+module.exports.extra["aj-verb-to-be"][13] = [4,"Doplň přítomný tvar slovesa be na začátek otázky: „… I in the right group?“","Am",["Is","Are","Be"],"Otázku začínáme velkým písmenem. U I patří Am: Am I in the right group?"];
+module.exports.extra["aj-verb-to-be"][14] = [4,"Doplň přítomný tvar slovesa be na začátek otázky: „… the blanket still in the car?“","Is",["Am","Are","Be"],"Otázku začínáme velkým písmenem. U the blanket patří Is: Is the blanket still in the car?"];
+module.exports.extra["aj-can-cant"][15] = [2,"Doplň modální sloveso podle českého významu „Pstruh nedokáže na souši dýchat jako my.“: „A trout … breathe on land like we do.“","can't",["can","cans","can to"],"Pro neschopnost tu použijeme záporný tvar can’t. A trout can't breathe on land like we do."];
+module.exports.extra["aj-can-cant"][16] = [3,"Doplň modální sloveso podle českého významu „Umíš mluvit polsky?“: „… you speak Polish?“","Can",["Do","Does","Is"],"Otázku na schopnost začínáme slovem Can. Can you speak Polish?"];
+module.exports.extra["aj-can-cant"][17] = [3,"Doplň modální sloveso podle českého významu „Umí tvůj pes chytit míček?“: „… your dog catch a ball?“","Can",["Do","Does","Is"],"Otázku na schopnost začínáme slovem Can. Can your dog catch a ball?"];
+module.exports.extra["aj-can-cant"][18] = [3,"Doplň modální sloveso podle českého významu „Smím použít tvoji tužku?“: „… I use your pencil?“","Can",["Do","Does","Is"],"Žádost o svolení začínáme slovem Can. Can I use your pencil?"];
+module.exports.extra["aj-can-cant"][19] = [3,"Doplň modální sloveso podle českého významu „Smíme sedět vedle sebe?“: „… we sit next to each other?“","Can",["Do","Does","Is"],"Žádost o svolení začínáme slovem Can. Can we sit next to each other?"];
+module.exports.extra["aj-can-cant"][20] = [3,"Doplň modální sloveso podle českého významu „Umí Hana bruslit pozadu?“: „… Hana skate backwards?“","Can",["Do","Does","Is"],"Otázku na schopnost začínáme slovem Can. Can Hana skate backwards?"];
+module.exports.extra["aj-can-cant"][21] = [3,"Doplň modální sloveso podle českého významu „Umějí děti říct čas anglicky?“: „… the children tell the time in English?“","Can",["Do","Does","Is"],"Otázku na schopnost začínáme slovem Can. Can the children tell the time in English?"];
+module.exports.extra["aj-can-cant"][22] = [3,"Doplň modální sloveso podle českého významu „Smím prosím otevřít okno?“: „… I open the window, please?“","Can",["Do","Does","Is"],"Žádost o svolení začínáme slovem Can. Can I open the window, please?"];
+module.exports.extra["aj-can-cant"][23] = [3,"Doplň modální sloveso podle českého významu „Umí tvůj bratr jezdit bez postranních koleček?“: „… your brother ride without training wheels?“","Can",["Do","Does","Is"],"Otázku na schopnost začínáme slovem Can. Can your brother ride without training wheels?"];

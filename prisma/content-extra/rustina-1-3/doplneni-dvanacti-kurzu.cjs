@@ -13,17 +13,7 @@ module.exports = {
         ],
         "Как дела? = Jak se máš?"
       ],
-      [
-        3,
-        "Jak se rusky řekne „Jak se jmenuješ?“",
-        "Как тебя зовут?",
-        [
-          "Как дела?",
-          "Где ты живёшь?",
-          "Кто ты?"
-        ],
-        "Зовут – zvát, jmenovat se."
-      ],
+      [3,"Jak se rusky řekne „Jak se jmenuješ?“","Как тебя зовут?",["Как дела?","Где ты живёшь?","Кто ты?"],"Na jméno se ptáme vazbou Как тебя зовут? Doslova se ptáme, jak ti říkají."],
       [
         4,
         "Co znamená „Очень приятно“?",
@@ -125,17 +115,7 @@ module.exports = {
         ],
         "10 − 4 = 6."
       ],
-      [
-        4,
-        "Jak se rusky řekne „nula“?",
-        "ноль",
-        [
-          "один",
-          "два",
-          "десять"
-        ],
-        "Ноль – 0."
-      ],
+      [4,"Přiřaď číselné zápisy ve stejném pořadí: „девять“, „десять“.","9 → 10",["10 → 9","9 → 2","2 → 10"],"Číslo 9 se rusky čte „девять“. Číslo 10 se rusky čte „десять“."],
       [
         4,
         "Co znamená „один, два, три“?",
@@ -270,17 +250,7 @@ module.exports = {
         ],
         "Небо je středního rodu."
       ],
-      [
-        4,
-        "Co znamená „чёрный кот“?",
-        "černý kocour",
-        [
-          "černá kočka",
-          "černé kotě",
-          "černí kocouři"
-        ],
-        "Kot – mužský rod."
-      ],
+      [4,"Jak přeložíš „чёрный кот“, zachováš-li pohlaví zvířete i jednotné číslo?","černý kocour",["černá kočka","černé kotě","černí kocouři"],"Кот je kocour. Přídavné jméno чёрный je v mužském rodě a znamená „černý“."],
       [
         5,
         "Jak se rusky řekne „žluté slunce“?",
@@ -404,17 +374,7 @@ module.exports = {
         ],
         "Лошадь – kůň."
       ],
-      [
-        5,
-        "Jaké je množné číslo slova „кошка“?",
-        "кошки",
-        [
-          "кошкы",
-          "кошке",
-          "кошак"
-        ],
-        "Ženský rod -а → -и."
-      ],
+      [5,"Jaké je množné číslo slova „кошка“?","кошки",["кошкы","кошке","кошак"],"V prvním pádě množného čísla slova кошка se po к píše и, nikoli ы. Dostaneme tedy кошки."],
       [
         5,
         "Co znamená „лиса“?",
@@ -606,17 +566,7 @@ module.exports = {
       ]
     ],
     "rj-2-frukty-ovoshchi": [
-      [
-        2,
-        "Jak se rusky řekne „brambora“?",
-        "картофель",
-        [
-          "морковь",
-          "свёкла",
-          "капуста"
-        ],
-        "Картофель – brambory."
-      ],
+      [2,"Jak se rusky řekne „brambory“ jako název plodiny?","картофель",["морковь","свёкла","капуста"],"Картофель je hromadný název pro brambory. Jednotlivou hlízu lze označit slovem картофелина."],
       [
         3,
         "Co znamená „капуста“?",
@@ -628,39 +578,9 @@ module.exports = {
         ],
         "Капуста – zelí."
       ],
-      [
-        3,
-        "Jak se rusky řekne „jablko“ v množném čísle?",
-        "яблоки",
-        [
-          "яблока",
-          "яблокы",
-          "яблоков"
-        ],
-        "Яблоко → яблоки."
-      ],
-      [
-        4,
-        "Co znamená „виноград“?",
-        "hroznové víno",
-        [
-          "višeň",
-          "švestka",
-          "broskev"
-        ],
-        "Виноград – víno."
-      ],
-      [
-        4,
-        "Jak se rusky řekne „meloun“?",
-        "арбуз",
-        [
-          "дыня",
-          "тыква",
-          "огурец"
-        ],
-        "Арбуз – meloun."
-      ],
+      [3,"Jak zní ruský překlad slova „jablka“ v 1. pádě množného čísla?","яблоки",["яблока","яблокы","яблоков"],"Jedno jablko je „яблоко“, více jablek v 1. pádě je „яблоки“."],
+      [4,"Co znamená „виноград“?","hroznové víno",["višeň","švestka","broskev"],"Виноград označuje ovoce, tedy hrozny. Nápoj víno by se rusky řekl вино."],
+      [4,"Jak se rusky řekne „vodní meloun“?","арбуз",["дыня","тыква","огурец"],"„Арбуз“ označuje vodní meloun, zatímco „дыня“ označuje cukrový meloun."],
       [
         5,
         "Co znamená „свёкла“?",
@@ -672,17 +592,7 @@ module.exports = {
         ],
         "Свёкла – řepa."
       ],
-      [
-        5,
-        "Jak se rusky řekne „ovoce a zelenina“?",
-        "фрукты и овощи",
-        [
-          "фрукты и ягоды",
-          "овощи и фрукты",
-          "ягоды и фрукты"
-        ],
-        "Фрукты a овощи."
-      ],
+      [5,"Přelož „ovoce a zelenina“ do ruštiny. Zachovej pořadí obou výrazů.","фрукты и овощи",["фрукты и ягоды","овощи и фрукты","ягоды и фрукты"],"Nejprve ovoce („фрукты“), potom zelenina („овощи“); spojka „и“ znamená „a“."],
       [
         2,
         "Co znamená „груша“?",
@@ -795,28 +705,8 @@ module.exports = {
         ],
         "Портфель – aktovka."
       ],
-      [
-        5,
-        "Co znamená „расписание“?",
-        "rozvrh hodin",
-        [
-          "rozvrh učitelů",
-          "seznam knih",
-          "školní řád"
-        ],
-        "Расписание уроков."
-      ],
-      [
-        3,
-        "Co znamená „ручка“?",
-        "propiska (i ruka)",
-        [
-          "tužka",
-          "pravítko",
-          "guma"
-        ],
-        "Ручка – pero/propiska."
-      ],
+      [5,"Co ve škole znamená „расписание уроков“?","rozvrh hodin",["seznam učitelů","seznam knih","školní řád"],"„Расписание“ je rozvrh a „уроков“ znamená vyučovacích hodin."],
+      [3,"Co znamená „ручка“ ve školním penálu?","propiska",["tužka","pravítko","guma"],"V penálu je ручка pero nebo propiska. Pro ruku se běžně používá рука."],
       [
         1,
         "Jak se rusky řekne „kniha“?",
@@ -863,17 +753,7 @@ module.exports = {
         ],
         "15."
       ],
-      [
-        3,
-        "Co znamená „семнадцать“?",
-        "17",
-        [
-          "7",
-          "27",
-          "70"
-        ],
-        "17."
-      ],
+      [3,"Co znamená „семнадцать“?","17",["7","27","70"],"V číslovce семнадцать poznáš základ od семь (sedm). Celé slovo označuje deset plus sedm."],
       [
         4,
         "Jak se rusky řekne číslo 20?",
@@ -929,39 +809,9 @@ module.exports = {
         ],
         "11."
       ],
-      [
-        3,
-        "Co znamená „четырнадцать“?",
-        "14",
-        [
-          "4",
-          "40",
-          "13"
-        ],
-        "14."
-      ],
-      [
-        3,
-        "Co znamená „восемнадцать“?",
-        "18",
-        [
-          "8",
-          "80",
-          "19"
-        ],
-        "18."
-      ],
-      [
-        1,
-        "Co znamená „тринадцать“?",
-        "13",
-        [
-          "3",
-          "30",
-          "17"
-        ],
-        "13."
-      ],
+      [3,"Co znamená „четырнадцать“?","14",["4","40","13"],"Четырнадцать je deset plus čtyři. Čtyřicet se naopak řekne сорок."],
+      [3,"Co znamená „восемнадцать“?","18",["8","80","19"],"Восемнадцать je deset plus osm. Osm desítek by bylo восемьдесят."],
+      [1,"Co znamená „тринадцать“?","13",["3","30","17"],"Тринадцать znamená deset plus tři. Tři desítky se řeknou тридцать."],
       [
         5,
         "Jak se rusky řekne číslo 16?",
@@ -973,17 +823,7 @@ module.exports = {
         ],
         "16."
       ],
-      [
-        4,
-        "Jak se rusky řekne číslo 20? (po kontrole)",
-        "двадцать",
-        [
-          "двенадцать",
-          "тридцать",
-          "восемнадцать"
-        ],
-        "20 – двадцать."
-      ]
+      [4,"Jak se rusky řekne číslo dvacet?","двадцать",["двенадцать","тридцать","восемнадцать"],"Двадцать jsou dvě desítky. Pozor na двенадцать, které znamená dvanáct."]
     ],
     "rj-3-dni-nedeli-slova": [
       [
@@ -1052,17 +892,7 @@ module.exports = {
         ],
         "Выходные – volné dny."
       ],
-      [
-        5,
-        "Kolik dní má ruský týden?",
-        "семь",
-        [
-          "пять",
-          "шесть",
-          "восемь"
-        ],
-        "7 dní."
-      ],
+      [5,"Kterou ruskou číslovkou vyjádříš počet dnů v jednom týdnu?","семь",["пять","шесть","восемь"],"Týden má sedm dní. Sedm je rusky семь."],
       [
         1,
         "Jak se rusky řekne „úterý“?",
@@ -1344,17 +1174,7 @@ module.exports = {
         ],
         "Живу = bydlím."
       ],
-      [
-        1,
-        "Jak se rusky řekne „Já jsem…“?",
-        "Я …",
-        [
-          "Меня …",
-          "Мне …",
-          "Моё …"
-        ],
-        "Я + jméno."
-      ],
+      [1,"Doplň „Já“ do ruské věty „… ученик.“ (Já jsem žák.)","Я",["Меня","Мне","Моё"],"V jednoduché větě o tom, čím právě jsem, se přítomné sloveso být obvykle vynechává. Stačí Я ученик."],
       [
         1,
         "Co znamená „Кто ты?“?",
@@ -1377,17 +1197,7 @@ module.exports = {
         ],
         "Как дела – jak se máš."
       ],
-      [
-        1,
-        "Jak se rusky řekne „ahoj“?",
-        "привет",
-        [
-          "спасибо",
-          "пока",
-          "здравствуйте"
-        ],
-        "Привет – neformální pozdrav."
-      ],
+      [1,"Jak neformálně pozdravíš kamaráda rusky při příchodu?","привет",["спасибо","пока","здравствуйте"],"Привет používáme při neformálním setkání. Пока se jako pozdrav hodí na rozloučenou."],
       [
         2,
         "Jak se rusky řekne „Jsem Čech.“?",

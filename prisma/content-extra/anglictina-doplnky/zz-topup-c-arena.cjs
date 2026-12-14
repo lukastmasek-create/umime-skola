@@ -51,3 +51,6 @@ const idioms = translations([
 ], "anglicky");
 
 module.exports = { extra: { "aj-9-idioms": idioms } };
+
+// Reviewed question tuples by exact exported course and position.
+module.exports.extra["aj-9-idioms"][30] = [5,"Který anglický idiom znamená „strhnout na sebe pozornost nebo získat uznání, které mělo patřit někomu jinému“?","steal someone's thunder",["throw someone in at the deep end","have an axe to grind","burn the candle at both ends"],"Ve větě „Ben stole her thunder by announcing the news first“ Ben oznámil novinku jako první, takže pozornost získal místo ní."];

@@ -58,7 +58,7 @@ module.exports = {
     ],
     "aj-prepositions": [
       [2, "Která věta znamená „Míč je v krabici.“?", "The ball is in the box.", ["The ball is on the box.", "The ball is under the box.", "The ball is behind the box."], "V krabici = in."],
-      [3, "Která věta znamená „Kočka je na židli.“?", "The cat is on the chair.", ["The cat is in the chair.", "The cat is between the chair.", "The cat is under the chair."], "Na židli = on."],
+      [3,"Která věta říká, že kočka je na horní ploše sedáku obyčejné židle?","The cat is on the chair.",["The cat is behind the chair.","The cat is next to the chair.","The cat is under the chair."],"Pro polohu na ploše židle použijeme on the chair. In the chair lze použít například pro sezení v křesle."],
       [4, "Která věta znamená „Taška je pod stolem.“?", "The bag is under the table.", ["The bag is over the table.", "The bag is next to the table.", "The bag is in front of the table."], "Pod stolem = under."],
     ],
   },

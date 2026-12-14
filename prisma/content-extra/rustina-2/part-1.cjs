@@ -191,17 +191,7 @@ module.exports = {
       ],
       "Пальто je kabát."
     ],
-    [
-      5,
-      "Co znamená Я надеваю шарф?",
-      "Oblékám si šálu.",
-      [
-        "Svlékám si šálu.",
-        "Kupuji si šálu.",
-        "Prodávám šálu."
-      ],
-      "Надеваю znamená oblékám si."
-    ],
+    [5,"Co znamená „Я надеваю шарф“?","Dávám si šálu kolem krku.",["Sundávám si šálu.","Kupuji si šálu.","Prodávám šálu."],"Надевать je dát si něco na sebe. U šály je přirozené česky říct, že si ji dáváš kolem krku."],
     [
       5,
       "Co znamená Я снимаю куртку?",
@@ -305,17 +295,7 @@ module.exports = {
       ],
       "Облако je mrak."
     ],
-    [
-      1,
-      "Jak se rusky řekne: oblačno?",
-      "облачно",
-      [
-        "солнечно",
-        "дождливо",
-        "ветрено"
-      ],
-      "Облачно je zataženo."
-    ],
+    [1,"Jak se rusky řekne: oblačno?","облачно",["солнечно","дождливо","ветрено"],"Облачно znamená „oblačno“. Pro zataženou oblohu často použijeme пасмурно."],
     [
       2,
       "Jak se rusky řekne: bouřka?",
@@ -494,28 +474,8 @@ module.exports = {
       ],
       "Повар vaří."
     ],
-    [
-      5,
-      "Kde pracuje повар?",
-      "в ресторане",
-      [
-        "в школе",
-        "в больнице",
-        "в магазине"
-      ],
-      "Повар pracuje v restauraci."
-    ],
-    [
-      5,
-      "Kde pracuje врач?",
-      "в больнице",
-      [
-        "в школе",
-        "в магазине",
-        "на почте"
-      ],
-      "Врач pracuje v nemocnici."
-    ]
+    [5,"Kuchař říká, že pracuje „v restauraci“. Jak rusky vyjádří místo práce?","в ресторане",["в школе","в больнице","в магазине"],"Restaurace se rusky řekne ресторан. Ve spojení в ресторане má slovo tvar předložkového pádu."],
+    [5,"Lékař popisuje své pracoviště. Jak se rusky řekne „v nemocnici“?","в больнице",["в школе","в магазине","на почте"],"Nemocnice je больница, v nemocnici se řekne в больнице."]
   ],
   "rj-hobbi-sport": [
     [

@@ -39,7 +39,7 @@ module.exports = {
     "aj-3-whats-this": [
       [2, "Jak se zeptáš na osobu „Kdo je to?“?", "Who's this?", ["What's this?", "Where's this?", "How's this?"], "Kdo je to? = Who's this?"],
       [3, "Jak odpovíš na „What's this?“ (je to kniha)?", "It's a book.", ["He's a book.", "She's a book.", "They're books."], "Je to kniha = It's a book."],
-      [4, "Jak se zeptáš „Kdo je tamhle?“?", "Who is that?", ["What is that?", "Where is that?", "When is that?"], "Kdo je tamhle? = Who is that?"],
+      [4,"Přelož do angličtiny ve stejném pořadí: „Kdo je tamten člověk?“, „okno“.","Who is that? → window",["window → Who is that?","Who is that? → chair","student → window"],"„Who is that?“ znamená „Kdo je tamten člověk?“ „That“ zde ukazuje na vzdálenější osobu. „window“ znamená „okno“."],
     ],
     "aj-3-adjective-noun": [
       [2, "Jak se řekne anglicky „velký pes“?", "a big dog", ["a dog big", "big a dog", "a dogs big"], "Přídavné jméno je před podstatným jménem."],
@@ -62,22 +62,22 @@ module.exports = {
       [4, "Jak se řekne anglicky „pohovka“?", "sofa", ["armchair", "shelf", "cupboard"], "Pohovka = sofa."],
     ],
     "aj-4-present-simple": [
-      [2, "Která věta znamená „Hraju fotbal v neděli.“?", "I play football on Sundays.", ["I plays football on Sundays.", "I playing football on Sundays.", "I played football on Sundays."], "U I se v present simple používá základní tvar."],
-      [3, "Která věta znamená „Sleduje televizi večer.“?", "She watches TV in the evening.", ["She watch TV in the evening.", "She watching TV in the evening.", "She watched TV in the evening."], "U she se přidává -es."],
-      [4, "Která věta je správná (nejdeme)?", "We don't go to school on Saturday.", ["We doesn't go to school on Saturday.", "We not go to school on Saturday.", "We isn't go to school on Saturday."], "U we se záporně používá don't."],
+      [2,"Doplň přítomný čas prostý (present simple). „I … football on Sundays.“ (play)","play",["plays","playing","played"],"„I play football on Sundays.“ Pro tento podmět použij v present simple základní tvar „play“, nikoli „plays“."],
+      [3,"Doplň přítomný čas prostý (present simple) ve stejném pořadí. 1. „She … TV in the evening.“ (watch) 2. „Max … tennis.“ (play)","watches → plays",["watch → plays","watches → playing","watched → played"],"„She watches TV in the evening.“ Podmět je ve 3. osobě jednotného čísla. Sloveso „watch“ má tvar „watches“. „Max plays tennis.“ Podmět je ve 3. osobě jednotného čísla. Sloveso „play“ má tvar „plays“."],
+      [4,"Doplň přítomný čas prostý (present simple) ve stejném pořadí. 1. „We … to school on Saturdays.“ (go, zápor) 2. „I … football on Sundays.“ (play)","don't go → play",["doesn't go → play","don't go → playing","not go → played"],"„We don't go to school on Saturdays.“ S „we“ použij v záporu don't a základní tvar go. „I play football on Sundays.“ Pro tento podmět použij v present simple základní tvar „play“, nikoli „plays“."],
     ],
     "aj-4-plurals": [
-      [2, "Jak se řekne anglicky množné číslo slova „box“?", "boxes", ["boxs", "boxen", "box"], "Slova končící na x dostávají -es."],
-      [3, "Množné číslo slova „child“ je?", "children", ["childs", "childes", "child"], "Child má nepravidelné množné číslo children."],
-      [4, "Množné číslo slova „city“ je?", "cities", ["citys", "citie", "citi"], "Slova končící na souhlásku + y mění y na ies."],
+      [2,"Doplň obvyklé množné číslo. „two …“ (box)","boxes",["box","box's","boxs"],"„two boxes“ „box“ → „boxes“. Přidáváme koncovku -es."],
+      [3,"Doplň obvyklé tvary množného čísla ve stejném pořadí. 1. „three …“ (child) 2. „four …“ (party)","children → parties",["child's → parties","children → partys","child → party"],"„three children“ „child“ → „children“. Jde o nepravidelné množné číslo. „four parties“ „party“ → „parties“. Po souhlásce měníme koncové y na -ies."],
+      [4,"Doplň obvyklé tvary množného čísla ve stejném pořadí. 1. „three …“ (city) 2. „six …“ (watch, hodinky)","cities → watches",["city's → watches","cities → watchs","city → watch"],"„three cities“ „city“ → „cities“. Po souhlásce měníme koncové y na -ies. „six watches“ „watch“ → „watches“. Přidáváme koncovku -es."],
     ],
     "aj-4-this-that": [
       [2, "Jak se řekne „Tohle je moje pero.“ (blízko)?", "This is my pen.", ["That is my pen.", "These is my pen.", "Those is my pen."], "Blízko, jednotné číslo = this."],
       [3, "Jak se řekne „Tyto boty jsou moje.“ (blízko)?", "These are my shoes.", ["Those are my shoes.", "This are my shoes.", "That are my shoes."], "Blízko, množné číslo = these."],
-      [4, "Jak se řekne „Tamten strom je velký.“ (daleko)?", "That is a big tree over there.", ["This is a big tree over there.", "These are a big tree over there.", "Here is a big tree over there."], "Daleko, jednotné číslo = that."],
+      [4,"Jak anglicky řekneš „Tamten strom je velký“? Mluvíš o jednom vzdáleném stromu.","That tree is big.",["This tree is big.","Those trees are big.","That tree is small."],"Pro jeden vzdálený strom použij that tree, pro blízký this tree. V jednotném čísle následuje is."],
     ],
     "aj-4-telling-time": [
-      [2, "Jak se řekne anglicky „tři hodiny“?", "three o'clock", ["three half", "half three", "three quarter"], "Celá hodina = o'clock."],
+      [2,"Hodiny ukazují 3:00. Jak tento čas vyjádříš anglicky?","three o'clock",["half past three","a quarter past three","a quarter to three"],"Celou hodinu označuje „o’clock“. Čas 3:00 tedy čteme „three o’clock“."],
       [3, "Jak se řekne anglicky „půl osmé“?", "half past seven", ["seven half", "half to seven", "seven past half"], "Půl osmé = half past seven."],
       [4, "Jak se řekne anglicky „čtvrt na pět“ (4:15)?", "quarter past four", ["quarter to four", "four quarter", "four past quarter"], "Čtvrt na pět = 4:15 = quarter past four."],
     ],

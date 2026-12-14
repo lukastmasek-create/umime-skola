@@ -2,17 +2,7 @@
 module.exports = {
   "extra": {
     "rj-cestovani": [
-      [
-        1,
-        "Co znamená ruské слово такси?",
-        "taxi",
-        [
-          "autobus",
-          "vlak",
-          "loď"
-        ],
-        "такси – taxi."
-      ],
+      [1,"Jaký dopravní prostředek si objednáš, když řekneš „такси“?","taxi",["autobus","vlak","loď"],"„Такси“ je taxi. „Вызвать такси“ znamená zavolat si taxi."],
       [
         1,
         "Jak se rusky řekne „auto“?",
@@ -24,17 +14,7 @@ module.exports = {
         ],
         "машина – auto."
       ],
-      [
-        1,
-        "Co znamená ruské слово метро?",
-        "metro",
-        [
-          "nádraží",
-          "letiště",
-          "přístav"
-        ],
-        "метро – metro."
-      ],
+      [1,"Co označuje v městské dopravě ruské slovo „метро“?","metro",["nádraží","letiště","přístav"],"„Метро“ znamená metro. Spojení „станция метро“ je stanice metra."],
       [
         1,
         "Jak se rusky řekne „mapa“?",
@@ -46,17 +26,7 @@ module.exports = {
         ],
         "карта – mapa."
       ],
-      [
-        1,
-        "Co znamená ruské слово улица?",
-        "ulice",
-        [
-          "náměstí",
-          "most",
-          "park"
-        ],
-        "улица – ulice."
-      ],
+      [1,"Co znamená ruský nápis „улица“ před názvem na mapě města?","ulice",["náměstí","most","park"],"„Улица“ je ulice, zatímco náměstí se rusky řekne „площадь“."],
       [
         1,
         "Jak se rusky řekne „prosím“?",
@@ -68,17 +38,7 @@ module.exports = {
         ],
         "пожалуйста – prosím."
       ],
-      [
-        2,
-        "Co znamená ruské слово ключ?",
-        "klíč",
-        [
-          "kufr",
-          "peněženka",
-          "mapa"
-        ],
-        "ключ – klíč."
-      ],
+      [2,"V hotelu uslyšíš „Вот ваш ключ“. Co dostaneš?","klíč",["kufr","peněženku","mapu"],"„Вот ваш ключ“ znamená „Tady je váš klíč“. V hotelu jde nejspíš o klíč od pokoje."],
       [
         2,
         "Jak se rusky řekne „peníze“?",
@@ -101,28 +61,8 @@ module.exports = {
         ],
         "номер в гостинице."
       ],
-      [
-        2,
-        "Jak se rusky řekne „výlet“?",
-        "экскурсия",
-        [
-          "работа",
-          "учёба",
-          "встреча"
-        ],
-        "экскурсия – výlet."
-      ],
-      [
-        2,
-        "Jak se rusky řekne „dovolená“?",
-        "отпуск",
-        [
-          "работа",
-          "каникулы в школе",
-          "выходной"
-        ],
-        "отпуск – dovolená."
-      ],
+      [2,"Jak se rusky řekne „poznávací výlet s průvodcem“?","экскурсия",["работа","учёба","встреча"],"Экскурсия znamená exkurze, prohlídka nebo poznávací výlet. Neoznačuje nutně každý druh výletu."],
+      [2,"Jak rusky označíš dovolenou zaměstnance, nikoli školní prázdniny?","отпуск",["работа","каникулы в школе","выходной"],"Отпуск je pracovní dovolená. Pro školní prázdniny se užívá slovo каникулы."],
       [
         3,
         "Jak se rusky zeptáš „Kde je toaleta?“",
@@ -145,28 +85,8 @@ module.exports = {
         ],
         "можно – je dovoleno."
       ],
-      [
-        3,
-        "Jak se rusky řekne „Potřebuji pomoc“?",
-        "Мне нужна помощь",
-        [
-          "Мне нужна карта",
-          "Я хочу помощь",
-          "Мне нравится помощь"
-        ],
-        "нужна – potřebuji."
-      ],
-      [
-        4,
-        "Co znamená Где можно купить билет?",
-        "Kde se dá koupit jízdenka?",
-        [
-          "Kdy odjíždí vlak?",
-          "Kolik stojí jízdenka?",
-          "Kdo prodává jízdenku?"
-        ],
-        "можно – je možné."
-      ],
+      [3,"Jak rusky vyjádříš „Potřebuji pomoc“ pomocí tvaru нужна?","Мне нужна помощь.",["Мне нужна карта.","Мне нужен билет.","Мне нужно место."],"Помощь je v ruštině ženského rodu, proto použijeme tvar нужна. Мне нужна помощь znamená Potřebuji pomoc."],
+      [4,"Jak přeložíš otázku cestujícího na nádraží „Где можно купить билет на поезд?“","Kde se dá koupit jízdenka na vlak?",["Kdy odjíždí vlak?","Kolik stojí jízdenka?","Kdo prodává jízdenku?"],"Где znamená kde, можно купить znamená lze koupit a билет на поезд označuje jízdenku na vlak."],
       [
         4,
         "Jak se rusky řekne „Bydlím v hotelu“?",
@@ -178,28 +98,8 @@ module.exports = {
         ],
         "жить – bydlet."
       ],
-      [
-        4,
-        "Co znamená Остановка автобуса?",
-        "autobusová zastávka",
-        [
-          "autobusové nádraží",
-          "jízdní řád",
-          "autobusová jízdenka"
-        ],
-        "остановка – zastávka."
-      ],
-      [
-        4,
-        "Jak se rusky zeptáš „Jak se dostanu na letiště?“",
-        "Как доехать до аэропорта?",
-        [
-          "Где находится аэропорт?",
-          "Когда аэропорт?",
-          "Кто в аэропорту?"
-        ],
-        "доехать до – dostat se do."
-      ],
+      [4,"Co znamená na plánku města „автобусная остановка“?","autobusová zastávka",["autobusové nádraží","jízdní řád","autobusová jízdenka"],"Автобусная остановка označuje místo, kde zastavuje autobus. Není to název jízdního řádu ani jízdenky."],
+      [4,"Jak se rusky zeptáš „Jak se dostanu dopravním prostředkem na letiště?“","Как доехать до аэропорта?",["Где находится аэропорт?","Когда откроется аэропорт?","Кто едет в аэропорт?"],"Доехать znamená dojet dopravním prostředkem. Spojení до аэропорта vyjadřuje cíl cesty."],
       [
         4,
         "Co znamená У меня нет билета?",
@@ -211,17 +111,7 @@ module.exports = {
         ],
         "нет – není."
       ],
-      [
-        5,
-        "Jak se rusky řekne „Rezervoval jsem si pokoj“?",
-        "Я заказал номер",
-        [
-          "Я купил номер",
-          "Я потерял номер",
-          "Я ищу номер"
-        ],
-        "заказать – objednat."
-      ],
+      [5,"Muž mluví o rezervaci v hotelu. Jak řekne „Rezervoval jsem si pokoj“?","Я забронировал номер.",["Я забронировал столик.","Я потерял ключ.","Я ищу гостиницу."],"Забронировал znamená rezervoval jsem v podání muže. Номер zde označuje hotelový pokoj."],
       [
         5,
         "Co znamená Поезд отправляется в пять часов?",
@@ -266,17 +156,7 @@ module.exports = {
         ],
         "до – do."
       ],
-      [
-        2,
-        "Co znamená ruské слово багаж?",
-        "zavazadla",
-        [
-          "jízdenka",
-          "pokoj",
-          "průvodce"
-        ],
-        "багаж – zavazadla."
-      ]
+      [2,"Co cestující označuje slovem „багаж“?","zavazadla",["jízdenku","pokoj","průvodce"],"„Багаж“ znamená zavazadla jako celek. Může jít třeba o několik kufrů."]
     ]
   }
 };

@@ -2,472 +2,52 @@
 module.exports = {
   "extra": {
     "cjp-souveti": [
-      [
-        1,
-        "Která spojka vyjadřuje vylučovací poměr?",
-        "nebo",
-        [
-          "ale",
-          "proto",
-          "protože"
-        ],
-        "buď – nebo; nebo."
-      ],
-      [
-        1,
-        "Která spojka vyjadřuje důsledkový poměr?",
-        "proto",
-        [
-          "ačkoli",
-          "nebo",
-          "poněvadž"
-        ],
-        "proto, tedy."
-      ],
-      [
-        1,
-        "Která dvojice spojek patří k poměru slučovacímu?",
-        "a – i",
-        [
-          "ale – avšak",
-          "buď – nebo",
-          "proto – tedy"
-        ],
-        "děje se sčítají."
-      ],
-      [
-        1,
-        "Která věta v souvětí „Zavolám ti, až přijdu domů“ je řídící?",
-        "Zavolám ti",
-        [
-          "až přijdu domů",
-          "obě jsou rovnocenné",
-          "žádná, jde o dvě hlavní věty"
-        ],
-        "vedlejší věta časová."
-      ],
-      [
-        2,
-        "Která spojka uvádí vedlejší větu podmínkovou?",
-        "jestliže",
-        [
-          "protože",
-          "aby",
-          "ačkoli"
-        ],
-        "jestliže = když, za podmínky."
-      ],
-      [
-        3,
-        "Jaký druh vedlejší věty je „Abychom stihli vlak, vstali jsme brzy“?",
-        "účelová",
-        [
-          "příčinná",
-          "podmínková",
-          "časová"
-        ],
-        "aby – účel."
-      ],
-      [
-        4,
-        "Jaký druh vedlejší věty je „Udělal to tak, že nikdo nic nepoznal“?",
-        "způsobová",
-        [
-          "přívlastková",
-          "předmětná",
-          "přípustková"
-        ],
-        "odpovídá na otázku jak?"
-      ],
-      [
-        5,
-        "Jaký druh vedlejší věty je „Tam, kde bydlím, je klid“?",
-        "místní",
-        [
-          "časová",
-          "podmětná",
-          "důsledková"
-        ],
-        "kde – místo."
-      ],
-      [
-        5,
-        "Jaký druh vedlejší věty je „Natolik se snažil, až uspěl“?",
-        "účinková",
-        [
-          "účelová",
-          "příčinná",
-          "podmínková"
-        ],
-        "vyjadřuje míru a její následek."
-      ],
-      [
-        5,
-        "Kolik vět obsahuje souvětí „Přijdu, až skončím práci, kterou musím dodělat“?",
-        "tři",
-        [
-          "dvě",
-          "čtyři",
-          "pět"
-        ],
-        "1. Přijdu, 2. až skončím práci, 3. kterou musím dodělat."
-      ]
+      [1,"Urči významový poměr hlavních vět: „Buď půjdeš domů, nebo zůstaneš tady.“","vylučovací",["důsledkový","odporovací","stupňovací"],"Možnosti se navzájem vylučují. Poměr je vylučovací."],
+      [1,"Urči významový poměr hlavních vět: „Přišel pozdě, a tak zmeškal autobus.“","důsledkový",["stupňovací","příčinný","slučovací"],"Druhá věta vyjadřuje následek první. Poměr je důsledkový."],
+      [1,"Urči významový poměr hlavních vět: „Prší a fouká vítr.“","slučovací",["stupňovací","vylučovací","důsledkový"],"Dva děje jsou prostě spojeny bez protikladu. Poměr je slučovací."],
+      [1,"Urči pořadí vět (H = hlavní, V = vedlejší): „Zavolám ti, až přijdu domů.“","H + V",["H s vloženou V","V + H","H + H"],"Vedlejší věta je časová a následuje po hlavní."],
+      [2,"Urči druh vedlejší věty: „Jestliže splníš úkol, získáš bod.“","podmínková",["předmětná","místní","způsobová"],"Ptáme se za jaké podmínky. Věta je podmínková."],
+      [3,"Urči druh vedlejší věty: „Abychom stihli vlak, vstali jsme brzy.“","účelová",["přípustková","účinková","časová"],"Ptáme se za jakým účelem: jde o zamýšlený cíl. Věta je účelová."],
+      [4,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Udělal to tak, jak mu učitel poradil.“ „Zavolám ti, až dorazím na místo.“","způsobová → časová",["časová → způsobová","časová → časová","způsobová → způsobová"],"1. Vedlejší věta vyjadřuje způsob: jak? Věta je způsobová. 2. Ptáme se kdy, nikoli za jaké podmínky. Věta je časová."],
+      [5,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Tam, kde bydlím, je klid.“ „Kniha, kterou čtu, je zajímavá.“ „Vím, že přijde.“","místní → přívlastková → předmětná",["předmětná → předmětná → místní","předmětná → přívlastková → předmětná","místní → předmětná → místní"],"1. Ptáme se kde nebo kam, jde o místo děje. Věta je místní. 2. Vedlejší věta rozvíjí podstatné jméno: který, jaký? Věta je přívlastková. 3. Vedlejší věta doplňuje sloveso ve funkci předmětu. Věta je předmětná."],
+      [5,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Byl tak unavený, že usnul vestoje.“ „Vstala brzy, aby stihla autobus.“ „Protože pršelo, zůstali jsme doma.“","účinková → účelová → příčinná",["příčinná → účinková → účelová","příčinná → účelová → účelová","účinková → účinková → příčinná"],"1. Druhá věta ukazuje účinek mimořádné míry. Věta je účinková. 2. Ptáme se za jakým účelem: jde o zamýšlený cíl. Věta je účelová. 3. Otázka proč míří na příčinu děje. Věta je příčinná."],
+      [5,"Urči stavbu větného celku bez ohledu na pořadí vět: „Přijdu, až skončím práci, kterou musím dodělat.“","jedna hlavní a dvě vedlejší",["dvě hlavní a jedna vedlejší","dvě hlavní a dvě vedlejší","tři hlavní"],"Na jedinou hlavní větu navazují dvě věty vedlejší. Kdy přijdu? Až skončím práci. Jakou práci? Kterou musím dodělat."]
     ],
     "cjp-frazeologie": [
-      [
-        1,
-        "Co znamená rčení „být v sedmém nebi“?",
-        "být velmi šťastný",
-        [
-          "být velmi nemocný",
-          "být zmatený",
-          "být vysoko nad zemí"
-        ],
-        "sedmé nebe – vrchol štěstí."
-      ],
-      [
-        1,
-        "Dokonči přísloví: Bez práce nejsou …",
-        "koláče",
-        [
-          "peníze",
-          "dárky",
-          "prázdniny"
-        ],
-        "Bez práce nejsou koláče."
-      ],
-      [
-        1,
-        "Co znamená rčení „mít oči všude“?",
-        "být velmi pozorný",
-        [
-          "být krátkozraký",
-          "mít mnoho známých",
-          "být zvědavý"
-        ],
-        "všímat si všeho."
-      ],
-      [
-        2,
-        "Co znamená rčení „nést kůži na trh“?",
-        "riskovat",
-        [
-          "obchodovat",
-          "chlubit se",
-          "pomáhat druhým"
-        ],
-        "vystavit se riziku."
-      ],
-      [
-        2,
-        "Dokonči přísloví: Komu se nelení, …",
-        "tomu se zelení",
-        [
-          "tomu se stýská",
-          "ten se nenudí",
-          "ten brzy zbohatne"
-        ],
-        "Komu se nelení, tomu se zelení."
-      ],
-      [
-        2,
-        "Co znamená rčení „být na dvě věci“?",
-        "být k ničemu",
-        [
-          "být velmi šikovný",
-          "být nerozhodný",
-          "být dvakrát tak silný"
-        ],
-        "naprosto nepoužitelný."
-      ],
-      [
-        3,
-        "Co znamená rčení „kápnout božskou“?",
-        "přiznat pravdu",
-        [
-          "zalhát",
-          "pomodlit se",
-          "něco ztratit"
-        ],
-        "říct pravdu, přiznat se."
-      ],
-      [
-        3,
-        "Co znamená rčení „mít něco v malíčku“?",
-        "dokonale to ovládat",
-        [
-          "něco ztratit",
-          "mít to u sebe",
-          "něco chtít"
-        ],
-        "umět to levou zadní."
-      ],
-      [
-        3,
-        "Dokonči přísloví: Kdo šetří, má …",
-        "za tři",
-        [
-          "za dva",
-          "za nic",
-          "za pět"
-        ],
-        "Kdo šetří, má za tři."
-      ],
-      [
-        4,
-        "Co znamená rčení „pálit si prsty“?",
-        "nést riziko a možnou újmu",
-        [
-          "mrznout",
-          "hřát se u ohně",
-          "něco zapálit"
-        ],
-        "přijít kvůli něčemu k úhoně."
-      ],
-      [
-        4,
-        "Co znamená rčení „jde mu to od ruky“?",
-        "jde mu to snadno",
-        [
-          "jde mu to pomalu",
-          "nedaří se mu to",
-          "pracuje rukama"
-        ],
-        "práce mu jde lehce."
-      ],
-      [
-        4,
-        "Co znamená rčení „být v koncích“?",
-        "nevědět si rady",
-        [
-          "být na konci města",
-          "být hotový s prací",
-          "být unavený"
-        ],
-        "být v bezvýchodné situaci."
-      ],
-      [
-        5,
-        "Co znamená rčení „stavět vzdušné zámky“?",
-        "plánovat nereálné věci",
-        [
-          "stavět dům z cihel",
-          "cestovat letadlem",
-          "snít o bohatství"
-        ],
-        "nerozumné plány."
-      ],
-      [
-        5,
-        "Co znamená rčení „být mezi mlýnskými kameny“?",
-        "být ve dvojím tlaku",
-        [
-          "být na venkově",
-          "být zdrcen prací",
-          "být v nebezpečí vody"
-        ],
-        "dvě strany tlačí."
-      ],
-      [
-        5,
-        "Dokonči přísloví: Lépe pozdě …",
-        "než nikdy",
-        [
-          "než brzy",
-          "než vůbec",
-          "než doma"
-        ],
-        "Lépe pozdě než nikdy."
-      ],
-      [
-        5,
-        "Co znamená úsloví „rozseknout gordický uzel“?",
-        "radikálně vyřešit složitý problém",
-        [
-          "zavázat si boty",
-          "rozhodnout se nespravedlivě",
-          "něco rozřezat na kusy"
-        ],
-        "prudké řešení složité věci."
-      ]
+      [1,"„Z nového štěněte je v sedmém nebi.“ Co vyjadřuje tento obrat?","být velmi šťastný",["být velmi nemocný","být zmatený","být vysoko nad zemí"],"Obraz sedmého nebe zesiluje pocit radosti. Nevypovídá o skutečné výšce."],
+      [1,"Doplň známé přísloví „Bez práce nejsou …“.","koláče",["peníze","dárky","prázdniny"],"Koláče představují odměnu. Přísloví říká, že bez námahy nelze čekat výsledek."],
+      [1,"„Naší třídní nic neunikne, má oči všude.“ Co to znamená?","být velmi pozorný",["být krátkozraký","mít mnoho známých","být zvědavý"],"Obrat o očích zdůrazňuje velkou všímavost, ne ostrost zraku."],
+      [2,"„Mám veřejně předvést vlastní nápad. Ponesu kůži na trh.“ Co mě při vystoupení čeká?","vystavím se možnému neúspěchu",["určitě získám cenu","zůstanu v naprosté anonymitě","všechno posuzování převezme někdo jiný"],"Nést kůži na trh znamená přijmout osobní riziko. Veřejné posouzení může, ale nemusí dopadnout dobře."],
+      [2,"Jak tradičně pokračuje přísloví „Komu se nelení, …“?","tomu se zelení",["tomu se stýská","ten se nenudí","ten brzy zbohatne"],"Slovo „zelení“ připomíná dobrý růst. Přísloví spojuje pilnou práci se zdarem."],
+      [2,"„Ta děravá konev je na dvě věci.“ Co zde znamená „být na dvě věci“?","být k ničemu",["být velmi šikovný","být nerozhodný","být dvakrát tak silný"],"Hovorové „být na dvě věci“ je ironická výtka nepoužitelnosti, ne počet možných úloh."],
+      [3,"„Tak už kápni božskou, kdo ten dort snědl?“ Co mluvčí žádá?","přiznat pravdu",["prozradit jinou výmluvu","odmítnout odpovědět","vymyslet si vlastní verzi"],"Obrat kápnout božskou je výzva, aby člověk už nic nezatajoval a pověděl pravdu."],
+      [3,"„Po tolika letech má násobilku v malíčku.“ Co tím mluvčí vyjadřuje?","ovládá ji dokonale",["nikdy se ji neučil","neumí ji ani trochu","teprve s ní začíná"],"Mít něco v malíčku znamená výborně to znát nebo ovládat, takže si s tím člověk snadno poradí."],
+      [3,"Které doplnění zachová známé přísloví o hospodárnosti „Kdo šetří, má …“?","za tři",["za dva","za nic","za pět"],"Tradiční spojení „má za tři“ obrazně zdůrazňuje přínos šetrnosti. Neudává přesnou výši úspor."],
+      [4,"„Do cizího sporu se plést nechci, nebudu si kvůli nim pálit prsty.“ Proč mluvčí odmítá zasáhnout?","nechce sám riskovat nepříjemnosti",["nevěří, že se vůbec někdo pře","chce se vystavit ještě většímu riziku","chce vyvolat další hádku"],"Pálit si prsty zde znamená vystavit se možné újmě kvůli záležitosti druhých."],
+      [4,"Marek zpracoval všechny žádosti ještě před obědem. Co navíc vyjadřuje věta „Šlo mu to od ruky“?","Práce mu šla snadno a rychle.",["Musel se každou chvíli zastavit.","Všechny žádosti odmítl.","Pracoval výhradně bez počítače."],"Jít od ruky znamená dobře a svižně se dařit. Obrat nevyžaduje, aby šlo o ruční práci."],
+      [4,"„Vyzkoušeli jsme všechna známá řešení a teď jsme v koncích.“ Jaký je stav týmu?","neví, jak dál postupovat",["zná další spolehlivý postup","dokončil úkol podle plánu","vyřešil všechny potíže"],"Být v koncích neznamená úspěšně něco dokončit. Znamená to nevědět si dále rady."],
+      [5,"Mluví o obrovském hotelu, nemá však pozemek, peníze ani uskutečnitelný plán. Proč o něm kamarád říká, že staví vzdušné zámky?","vymýšlí plány bez reálného základu",["dokončil náročnou stavbu","získal dost peněz na všechny plány","odmítá cokoliv plánovat"],"Zámek ve vzduchu by stál bez pevného základu. Podobně chybí podmínky k uskutečnění velkolepých plánů."],
+      [5,"Rodiče po mně chtějí něco jiného než trenér a oba požadavky nelze splnit najednou. Co znamená, že jsem mezi dvěma mlýnskými kameny?","Jsem pod protichůdným tlakem dvou stran.",["Mohu bez problémů vyhovět všem.","Nikdo ode mě nic nechce.","Strany se už dohodly na totožném postupu."],"Dva mlýnské kameny představují dvě síly, které člověka svírají. Důležité je, že požadavky si odporují."],
+      [5,"Autor odevzdal práci po termínu, ale nakonec ji přece dokončil. Které doplnění tradičního přísloví „Lépe pozdě …“ vystihuje ocenění samotného dokončení?","než nikdy",["než včas","než brzy","než ráno"],"Znění „Lépe pozdě než nikdy“ srovnává opožděné splnění s nesplněním. Netvrdí, že pozdě je lépe než včas."],
+      [5,"Dlouhý spor o rozvrh skončil, když ředitel navrhl jediné rozhodné řešení. Jaký význam má spojení „rozsekl gordický uzel“?","rázně vyřešil obtížnou záležitost",["prodloužil spor dalším odkladem","ukryl potíže před veřejností","odmítl jakékoli rozhodnutí"],"Gordický uzel představuje obtížný problém. Jeho rozseknutí zdůrazňuje rozhodný způsob vyřešení."]
     ],
     "cjp-velka-pismena": [
-      [
-        1,
-        "Který zápis názvu státu je správný?",
-        "Česká republika",
-        [
-          "česká republika",
-          "Česká Republika",
-          "česká Republika"
-        ],
-        "první slovo velké."
-      ],
-      [
-        1,
-        "Která věta je správně napsaná?",
-        "V červenci pojedeme k moři.",
-        [
-          "V Červenci pojedeme k moři.",
-          "V červenci pojedeme k Moři.",
-          "v červenci pojedeme k moři."
-        ],
-        "měsíce malým písmenem."
-      ],
-      [
-        2,
-        "Který zápis názvu ulice je správný?",
-        "Politických vězňů",
-        [
-          "politických vězňů",
-          "Politických Vězňů",
-          "POLITICKÝCH VĚZŇŮ"
-        ],
-        "název ulice – první slovo velké."
-      ],
-      [
-        2,
-        "Který zápis názvu hory je správný?",
-        "Sněžka",
-        [
-          "sněžka",
-          "SNĚŽKA",
-          "SněžKa"
-        ],
-        "vlastní jméno hory."
-      ],
-      [
-        3,
-        "Která věta správně píše přídavné jméno odvozené od názvu města?",
-        "Mám rád plzeňské pivo.",
-        [
-          "Mám rád Plzeňské pivo.",
-          "Mám rád Plzeňské Pivo.",
-          "Mám rád Plzeňsky pivo."
-        ],
-        "přídavné jméno od místa malým písmenem."
-      ],
-      [
-        3,
-        "Který zápis názvu obce s předložkou je správný?",
-        "v Novém Jičíně",
-        [
-          "v novém Jičíně",
-          "v Novém Jičínu",
-          "v novém jičíně"
-        ],
-        "obě slova názvu velká."
-      ],
-      [
-        3,
-        "Která věta správně píše název instituce?",
-        "Navštívili jsme Národní muzeum.",
-        [
-          "Navštívili jsme národní muzeum.",
-          "Navštívili jsme národní Muzeum.",
-          "Navštívili jsme Národní Muzeum."
-        ],
-        "jen první slovo názvu velké."
-      ],
-      [
-        4,
-        "Který zápis zkratky názvu státu je správný?",
-        "ČR",
-        [
-          "čr",
-          "Čr",
-          "Č.R."
-        ],
-        "zkratka složená z velkých písmen."
-      ],
-      [
-        4,
-        "Který zápis názvu firmy je správný?",
-        "Škoda Auto",
-        [
-          "škoda auto",
-          "Škoda auto",
-          "ŠKODA AUTO"
-        ],
-        "obchodní jméno – první slova velká."
-      ],
-      [
-        4,
-        "Který zápis názvu světadílu je správný?",
-        "Severní Amerika",
-        [
-          "severní Amerika",
-          "Severní amerika",
-          "severní amerika"
-        ],
-        "obě slova velká."
-      ],
-      [
-        4,
-        "Která věta správně píše názvy školních předmětů?",
-        "Máme dějepis a český jazyk.",
-        [
-          "Máme Dějepis a Český jazyk.",
-          "Máme dějepis a Český Jazyk.",
-          "Máme Dějepis a český Jazyk."
-        ],
-        "předměty malým písmenem."
-      ],
-      [
-        4,
-        "Který zápis názvu dokumentu je správný?",
-        "Listina základních práv a svobod",
-        [
-          "Listina Základních Práv a Svobod",
-          "listina základních práv a svobod",
-          "LISTINA ZÁKLADNÍCH PRÁV A SVOBOD"
-        ],
-        "první slovo velké, ostatní malá."
-      ],
-      [
-        5,
-        "Který zápis názvu ceny je správný?",
-        "Nobelova cena",
-        [
-          "nobelova cena",
-          "Nobelova Cena",
-          "NOBELOVA CENA"
-        ],
-        "přídavné jméno od jména – velké."
-      ],
-      [
-        5,
-        "Která věta správně píše označení příslušníků národů?",
-        "Mluvil s Čechy i Slováky.",
-        [
-          "Mluvil s čechy i Slováky.",
-          "Mluvil s Čechy i slováky.",
-          "mluvil s Čechy i Slováky."
-        ],
-        "podstatná jména od národů velkým písmenem."
-      ],
-      [
-        5,
-        "Který zápis názvu mezinárodní organizace je správný?",
-        "Organizace spojených národů",
-        [
-          "Organizace Spojených národů",
-          "organizace spojených národů",
-          "ORGANIZACE SPOJENÝCH NÁRODŮ"
-        ],
-        "jen první slovo velké."
-      ],
-      [
-        5,
-        "Který zápis názvu pohoří je správný?",
-        "Orlické hory",
-        [
-          "orlické hory",
-          "Orlické Hory",
-          "ORLICKÉ HORY"
-        ],
-        "první slovo velké, obecné jméno malé."
-      ]
+      [1,"Jak se v běžném textu zapisuje úplný úřední název Česka?","Česká republika",["česká republika","Česká Republika","česká Republika"],"Název Česká republika má na začátku velké Č. Slovo republika začíná malým r."],
+      [1,"Která věta správně píše název měsíce i obecné označení moře?","V červenci pojedeme k moři.",["V Červenci pojedeme k moři.","V červenci pojedeme k Moři.","v červenci pojedeme k moři."],"Červenec i moře jsou zde obecná slova. Velké písmeno má jen předložka V na začátku věty."],
+      [2,"Jak v běžné větě bez grafického zvýraznění zapíšeme vlastní jméno ulice ve spojení „bydlím v ulici …“?","Politických vězňů",["politických vězňů","Politických Vězňů","POLITICKÝCH VĚZŇŮ"],"V názvu Politických vězňů se velké písmeno píše jen u prvního slova. Nejde o jméno města s několika velkými písmeny."],
+      [2,"Který zápis názvu nejvyšší hory Česka je správný v běžném textu bez zvýraznění?","Sněžka",["sněžka","SNĚŽKA","SněžKa"],"Sněžka je vlastní zeměpisné jméno. Velké písmeno patří jen na začátek slova."],
+      [3,"Která věta správně uvádí přídavné jméno podle města původu, nikoli název značky?","V muzeu vystavují plzeňské pohlednice.",["V muzeu vystavují Plzeňské pohlednice.","V muzeu vystavují Plzeňské Pohlednice.","V muzeu vystavují plzeňské Pohlednice."],"Přídavné jméno plzeňské vyjadřuje původ a netvoří součást názvu. Obě slova spojení začínají malými písmeny."],
+      [3,"Jak uprostřed věty zapíšeme předložku a obě části názvu města Nový Jičín?","v Novém Jičíně",["v novém Jičíně","v Novém jičíně","v novém jičíně"],"Ve jménu města Nový Jičín se obě slova píšou s velkým písmenem. Předložka v stojí před názvem a má malé písmeno."],
+      [3,"Která věta uvádí úplné jméno české instituce známé zkratkou NM?","Navštívili jsme Národní muzeum.",["Navštívili jsme národní muzeum.","Navštívili jsme národní Muzeum.","Navštívili jsme Národní Muzeum."],"Oficiální název instituce Národní muzeum začíná velkým N, druhé slovo má malé m."],
+      [4,"Jaká iniciálová zkratka označuje Českou republiku?","ČR",["čr","Čr","Č.R."],"Písmena Č a R zapisujeme obě velká, bez teček mezi nimi i za nimi."],
+      [4,"Jak automobilka z Mladé Boleslavi uvádí své jméno v běžném textu před zkratkou a.s., nikoli samými velkými písmeny v logu?","Škoda Auto",["škoda auto","Škoda auto","škoda Auto"],"Společnost na svém webu v identifikačních údajích uvádí Škoda Auto a.s. Proto píšeme velké Š i A."],
+      [4,"Jaký zápis má české zeměpisné jméno světadílu ležícího severně od Jižní Ameriky?","Severní Amerika",["severní Amerika","Severní amerika","severní amerika"],"U názvu Severní Amerika píšeme velké S na začátku a velké A ve vlastním jménu Amerika."],
+      [4,"Jak v běžné školní větě píšeme obecné názvy vyučovacích předmětů?","Máme dějepis a český jazyk.",["Máme Dějepis a Český jazyk.","Máme dějepis a Český Jazyk.","Máme Dějepis a český Jazyk."],"Dějepis a český jazyk nejsou v této větě vlastní jména. Proto po slově Máme následují malá písmena."],
+      [4,"Který zápis úplného názvu dokumentu je správný v běžném textu bez zvýraznění?","Listina základních práv a svobod",["Listina Základních Práv a Svobod","listina základních práv a svobod","LISTINA ZÁKLADNÍCH PRÁV A SVOBOD"],"Listina základních práv a svobod má velké L v prvním slově. Zbylá slova nejsou dalšími vlastními jmény."],
+      [5,"Který zápis pojmenování ceny podle Alfreda Nobela odpovídá běžnému textu bez zvýraznění?","Nobelova cena",["nobelova cena","Nobelova Cena","NOBELOVA CENA"],"Přivlastňovací přídavné jméno Nobelova vychází z příjmení Nobel. Druhové označení cena má malé c."],
+      [5,"Která věta správně píše označení příslušníků národů?","Mluvil s Čechy i Slováky.",["Mluvil s čechy i Slováky.","Mluvil s Čechy i slováky.","mluvil s Čechy i Slováky."],"Tvary Čechy a Slováky zde označují příslušníky národů. Obě jména proto zůstávají s velkým počátečním písmenem."],
+      [5,"Jak se v běžném textu bez zvýraznění zapíše plný český název OSN?","Organizace spojených národů",["Organizace Spojených národů","organizace spojených národů","ORGANIZACE SPOJENÝCH NÁRODŮ"],"První slovo ve jménu Organizace spojených národů má velké O. Další slova začínají malými písmeny."],
+      [5,"Který zápis názvu pohoří je správný bez zvláštního grafického zvýrazňování?","Orlické hory",["orlické hory","Orlické Hory","ORLICKÉ HORY"],"V názvu Orlické hory píšeme první písmeno velké a druhové slovo hory malé."]
     ],
     "cjp-cizi-slova": [
       [
@@ -492,17 +72,7 @@ module.exports = {
         ],
         "kontrola – ověření stavu."
       ],
-      [
-        1,
-        "Jaké české slovo odpovídá výrazu „trauma“?",
-        "otřes",
-        [
-          "radost",
-          "nemoc",
-          "sen"
-        ],
-        "trauma – duševní otřes."
-      ],
+      [1,"„Silný zážitek v něm zanechal duševní trauma.“ Které slovo význam nejlépe vystihuje?","otřes",["radost","nemoc","sen"],"V tomto spojení trauma znamená duševní otřes po silném zážitku."],
       [
         2,
         "Jaké české slovo odpovídá výrazu „destinace“?",
@@ -547,17 +117,7 @@ module.exports = {
         ],
         "anonymní – bez jména."
       ],
-      [
-        3,
-        "Jaké české slovo odpovídá výrazu „diskuze“?",
-        "rozprava",
-        [
-          "rozhovor dvou lidí",
-          "přednáška",
-          "hádka bez pravidel"
-        ],
-        "diskuze – výměna názorů."
-      ],
+      [3,"Účastníci se zapojili do diskuze o školním řádu. Jakým slovem lze diskuzi nahradit?","rozpravou",["přednáškou","vyhláškou","zkouškou"],"Rozprava i diskuze znamenají výměnu názorů na určité téma."],
       [
         3,
         "Jaké české slovo odpovídá výrazu „priorita“?",

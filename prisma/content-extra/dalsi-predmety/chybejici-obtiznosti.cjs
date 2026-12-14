@@ -14,17 +14,7 @@ module.exports = { extra: {
     ]
   ],
   "lit-basne-a-rymy": [
-    [
-      5,
-      "Které schéma veršů označuje střídavý rým?",
-      "ABAB",
-      [
-        "AABB",
-        "ABBA",
-        "AAAA"
-      ],
-      "Ve střídavém rýmu se rýmují první a třetí, druhý a čtvrtý verš."
-    ]
+    [5,"Čtyři verše končí slovy „skála / les / hrála / dnes“. Které schéma vystihuje jejich rým?","ABAB",["AABB","ABBA","AAAA"],"Skála a hrála tvoří jednu rýmovou dvojici, les a dnes druhou. Střídají se tedy zakončení A, B, A, B."]
   ],
   "nj-kazdodenni-komunikace": [
     [
@@ -64,17 +54,7 @@ module.exports = { extra: {
     ]
   ],
   "mat-procenta-v-praxi": [
-    [
-      5,
-      "Cena 800 Kč se nejprve zvýší o 25 % a potom sníží o 20 %. Kolik činí výsledná cena?",
-      "800 Kč",
-      [
-        "760 Kč",
-        "840 Kč",
-        "960 Kč"
-      ],
-      "800 × 1,25 × 0,8 = 800; dvě procentní změny se navzájem vyruší."
-    ]
+    [5,"Cena 800 Kč se nejprve zvýší o 25 % a potom sníží o 20 %. Kolik činí výsledná cena?","800 Kč",["760 Kč","840 Kč","960 Kč"],"Po zdražení je cena 800 · 1,25 = 1 000 Kč. Sleva se počítá z nové ceny: 1 000 · 0,8 = 800 Kč. Právě zde jsou obě změny stejně velké v korunách."]
   ],
   "zem-voda-na-zemi": [
     [
@@ -103,17 +83,7 @@ module.exports = { extra: {
     ]
   ],
   "obc-financni-gramotnost": [
-    [
-      5,
-      "Vklad 1 000 Kč se úročí 10 % ročně složeným úročením. Kolik bude na účtu po dvou letech bez poplatků a daní?",
-      "1 210 Kč",
-      [
-        "1 100 Kč",
-        "1 200 Kč",
-        "1 020 Kč"
-      ],
-      "Po prvním roce 1 100 Kč, po druhém 1 100 × 1,10 = 1 210 Kč."
-    ]
+    [5,"Na účet vložíš 1 000 Kč. Na konci každého roku se k aktuální částce připíše 10 % úroku. Kolik tam bude po dvou letech bez dalších vkladů, výběrů, poplatků a daní?","1 210 Kč",["1 100 Kč","1 200 Kč","1 020 Kč"],"První úrok je 100 Kč, takže druhý rok začíná částkou 1 100 Kč. Druhý úrok je 110 Kč. Celkem bude na účtu 1 210 Kč."]
   ],
   "hudba-nastroje-a-zvuk": [
     [
@@ -129,17 +99,7 @@ module.exports = { extra: {
     ]
   ],
   "fr-jidlo-a-rodina": [
-    [
-      5,
-      "Doplň: Je voudrais … eau, s’il vous plaît.",
-      "de l’",
-      [
-        "du",
-        "de la",
-        "des"
-      ],
-      "Před samohláskou v ženském slově eau se použije dělivý člen de l’."
-    ]
+    [5,"Požádej zdvořile o vodu pomocí dělivého členu: „Je voudrais …, s’il vous plaît.“","de l’eau",["du eau","de la eau","des eau"],"Před samohláskou na začátku slova eau se člen krátí. Správný zápis je de l’eau bez mezery za apostrofem."]
   ],
   "es-mesto-a-smer": [
     [

@@ -3,9 +3,9 @@ module.exports = {
   extra: {
     "nj-koerper": [
       [1,"Jak se řekne německy 'hlava'?","der Kopf",["die Hand","das Bein","der Fuß"],"Der Kopf = hlava."],
-      [1,"Jak se řekne německy 'ruka'?","die Hand",["der Arm","das Auge","der Fuß"],"Die Hand = ruka."],
+      [1,"Jak se německy řekne „ruka“ od zápěstí ke konečkům prstů?","die Hand",["der Arm","das Auge","der Fuß"],"Die Hand je ruka včetně prstů. Der Arm označuje paži."],
       [2,"Jak se řekne německy 'oko'?","das Auge",["das Ohr","die Nase","der Mund"],"Das Auge = oko."],
-      [2,"Jak se řekne německy 'noha'?","das Bein",["der Fuß","die Hand","der Arm"],"Das Bein = noha (celá)."]
+      [2,"Jak se německy řekne „noha“ jako celá dolní končetina?","das Bein",["der Fuß","die Hand","der Arm"],"Das Bein označuje nohu jako končetinu. Část pod kotníkem je der Fuß."]
     ],
     "nj-kleidung": [
       [1,"Jak se řekne německy 'košile'?","das Hemd",["der Pullover","die Hose","die Jacke"],"Das Hemd = košile."],
@@ -27,7 +27,7 @@ module.exports = {
     ],
     "nj-koennen-moechten": [
       [1,"Jak se řekne 'já umím' německy?","ich kann",["ich möchte","ich muss","ich will"],"Können = umět, moci."],
-      [1,"Jak se řekne 'já chci' německy?","ich möchte",["ich kann","ich muss","ich darf"],"Möchten = chtít (zdvořile)."],
+      [1,"Jak německy vyjádříš zdvořilé „chtěl bych“ v první osobě jednotného čísla?","ich möchte",["ich kann","ich muss","ich darf"],"Möchte vyjadřuje zdvořilé přání. Přímé „chci“ se řekne ich will."],
       [2,"Jak se řekne 'ty musíš' německy?","du musst",["du kannst","du möchtest","du darfst"],"Müssen = muset."],
       [2,"Jak se řekne 'on může' německy?","er kann",["er muss","er möchte","er will"],"Können = moci."]
     ],

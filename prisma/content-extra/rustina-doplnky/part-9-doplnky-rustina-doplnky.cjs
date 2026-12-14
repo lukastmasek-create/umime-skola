@@ -23,7 +23,7 @@ module.exports = {
     ],
     "rj-6-zdorove": [
       [2, "Jak se řekne rusky „Bolí mě hlava.“?", "У меня болит голова.", ["У меня болит нога.", "У меня голод.", "У меня жар."], "Болит голова = bolí hlava."],
-      [3, "Jak se řekne rusky „horečka“?", "температура", ["кашель", "насморк", "рана"], "Horečka = температура."],
+      [3,"Jak se hovorově rusky řekne „Mám teplotu“ ve smyslu zvýšené tělesné teploty?","У меня температура.",["У меня кашель.","У меня насморк.","У меня рана."],"Ve spojení у меня температура se rozumí zvýšená teplota. Samotné slovo температура může označovat i teplotu vzduchu."],
       [4, "Jak se řekne rusky „lékárna“?", "аптека", ["больница", "поликлиника", "врач"], "Lékárna = аптека."],
     ],
     "rj-6-priroda": [

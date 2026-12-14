@@ -10,7 +10,7 @@ module.exports = { extra: {
     [5, "Jak se řekne „Mluvím trochu španělsky“?", "Hablo un poco de español.", ["Hablo mucho español.", "Hablo español no.", "Soy un poco español."], "un poco – trochu."],
     [5, "Co znamená „¿Puede repetirlo, por favor?“", "Můžete to zopakovat, prosím?", ["Můžete to napsat?", "Můžete mluvit pomaleji?", "Můžete mi pomoct?"], "repetir – opakovat."],
     [5, "Jak se řekne „Jak se máte?“ (vykání)?", "¿Cómo está usted?", ["¿Cómo estás tú?", "¿Cómo te llamas?", "¿Qué tal, chicos?"], "usted – vykání."],
-    [5, "Co znamená „Hasta mañana“?", "do zítra", ["do večera", "na shledanou", "dobré ráno"], "mañana – zítra."],
+    [5,"Jak se přeloží rozloučení „Hasta mañana“?","Tak zítra!",["Tak večer!","Tak příští týden!","Tak za měsíc!"],"„Hasta mañana“ je rozloučení s vyhlídkou na setkání zítra."],
     [5, "Jak se rozloučíš slovy „Uvidíme se brzy“?", "Hasta pronto", ["Hasta nunca", "Buenos días", "Mucho gusto"], "pronto – brzy."],
     [5, "Co znamená „Buen provecho“?", "dobrou chuť", ["dobrou noc", "dobré ráno", "šťastnou cestu"], "přání před jídlem."],
     [5, "Jak se řekne „Omlouvám se za zpoždění“?", "Perdón por el retraso.", ["Perdón por el viaje.", "Gracias por el retraso.", "Perdón por el tiempo."], "el retraso – zpoždění."],
@@ -35,8 +35,8 @@ module.exports = { extra: {
   "es-slovicka-rodina-skola": [
     [1, "Jaké je množné číslo slova „el libro“?", "los libros", ["las libros", "los libro", "les libros"], "el → los."],
     [1, "Jaké je množné číslo slova „la casa“?", "las casas", ["los casas", "las casa", "la casas"], "la → las."],
-    [1, "Jaký člen má slovo „escuela“?", "la", ["el", "los", "las"], "la escuela."],
-    [1, "Jaký člen má slovo „libro“?", "el", ["la", "los", "las"], "el libro."],
+    [1,"Který určitý člen doplníš v jednotném čísle před „escuela“?","la",["el","los","las"],"Escuela je ženského rodu, proto se řekne la escuela."],
+    [1,"Který určitý člen doplníš v jednotném čísle před „libro“?","el",["la","los","las"],"Libro je mužského rodu, proto se řekne el libro."],
     [1, "Jak se řekne „teta“?", "la tía", ["la prima", "la suegra", "la nieta"], "tía – teta."],
     [1, "Jak se řekne „strýc“?", "el tío", ["el primo", "el suegro", "el nieto"], "tío – strýc."],
 
@@ -55,14 +55,14 @@ module.exports = { extra: {
     [1, "Co znamená „el plátano“?", "banán", ["jablko", "hruška", "brambora"], "plátano – banán."],
     [1, "Co znamená „el vino“?", "víno", ["pivo", "voda", "džus"], "vino – víno."],
 
-    [3, "Které jídlo jíme ráno?", "el desayuno", ["la cena", "el almuerzo", "la merienda"], "desayuno – snídaně."],
+    [3,"Které jídlo dne ve španělštině označuje snídani?","el desayuno",["la cena","el almuerzo","la merienda"],"El desayuno znamená snídaně. La cena je večeře a la merienda svačina."],
 
     [4, "Co znamená „Quiero un vaso de agua“?", "Chci sklenici vody.", ["Chci láhev vody.", "Chci šálek kávy.", "Chci kousek chleba."], "vaso – sklenice."],
-    [4, "Jak se řekne „Nemám rád ryby“?", "No me gusta el pescado.", ["Me gusta el pescado.", "No me gustan el pescado.", "No quiero el pescado es."], "no me gusta – nemám rád."],
+    [4,"Jak v restauraci řekneš španělsky „Nemám rád ryby“?","No me gusta el pescado.",["Me gusta el pescado.","No me gustan el pescado.","No me gusta la carne."],"El pescado je v této větě jídlo v jednotném čísle. Přísudek proto zní gusta, ne gustan."],
 
-    [5, "Jak se řekne „Chtěl bych kuřecí polévku“?", "Quisiera una sopa de pollo.", ["Quiero una sopa de pescado.", "Quisiera un pollo de sopa.", "Quisiera una sopa con pollo."], "sopa de pollo."],
+    [5,"Jak se řekne „Chtěl bych kuřecí polévku“?","Quisiera una sopa de pollo.",["Quisiera una sopa de pescado.","Quisiera un caldo de verduras.","Quisiera una ensalada de pollo."],"„Quisiera“ vyjadřuje zdvořilou žádost. Kuřecí polévka je „sopa de pollo“."],
     [5, "Co znamená „Está delicioso“?", "Je to výborné.", ["Je to drahé.", "Je to studené.", "Je to moc slané."], "delicioso – výborný."],
-    [5, "Jak se řekne „Bez cukru, prosím“?", "Sin azúcar, por favor.", ["Con azúcar, por favor.", "Sin sal, por favor.", "Sin azúcar, gracias."], "sin – bez."],
+    [5,"Jak se řekne „Bez cukru, prosím“? Přelož i slovo „prosím“.","Sin azúcar, por favor.",["Con azúcar, por favor.","Sin sal, por favor.","Sin leche, por favor."],"„Sin“ znamená bez, „azúcar“ cukr a „por favor“ prosím."],
     [5, "Co znamená „Soy vegetariano“?", "Jsem vegetarián.", ["Jsem nemocný.", "Jsem hladový.", "Jsem unavený."], "vegetariano."],
     [5, "Jak se zeptáš „Máte menu dne?“", "¿Tiene el menú del día?", ["¿Tiene la cuenta del día?", "¿Dónde está el menú?", "¿Cuánto es el menú?"], "menú del día."],
     [5, "Co znamená „una botella de vino tinto“?", "láhev červeného vína", ["sklenice bílého vína", "láhev bílého vína", "sklenice červeného vína"], "botella – láhev."],

@@ -2,48 +2,48 @@
 module.exports = {
   extra: {
     "fr-pozdravy-zaklady": [
-      [1,"Jak se řekne francouzsky 'Dobrý den'?","Bonjour",["Bonsoir","Merci","Au revoir"],"Bonjour."],
-      [1,"Jak se řekne francouzsky 'Děkuji'?","Merci",["S'il vous plaît","Bonjour","Pardon"],"Merci."],
-      [2,"Jak se řekne francouzsky 'Na shledanou'?","Au revoir",["Bonne nuit","Salut","Bonjour"],"Au revoir."],
-      [2,"Jak se řekne francouzsky 'Prosím' (formálně)?","S'il vous plaît",["Merci","Pardon","Bonjour"],"S'il vous plaît."],
-      [3,"Jak se řekne francouzsky 'Dobrou noc'?","Bonne nuit",["Bonjour","Bonsoir","Bon appétit"],"Bonne nuit."],
-      [3,"Jak se řekne francouzsky 'Dobrou chuť'?","Bon appétit",["Bonne nuit","Bonne route","Bonne chance"],"Bon appétit."],
-      [4,"Jak se řekne francouzsky 'Promiňte'?","Pardon",["Merci","Bonjour","Salut"],"Pardon."],
+      [1,"Jak se řekne francouzsky 'Dobrý den'?","Bonjour",["Bonsoir","Merci","Au revoir"],"Bonjour je běžný denní pozdrav, zatímco Bonsoir se používá večer."],
+      [1,"Jak se řekne francouzsky 'Děkuji'?","Merci",["S'il vous plaît","Bonjour","Pardon"],"Při poděkování použij merci. Spojení merci beaucoup znamená „moc děkuji“."],
+      [2,"Jak se řekne francouzsky 'Na shledanou'?","Au revoir",["Bonne nuit","Salut","Bonjour"],"Au revoir řekneš při odchodu. Sloveso revoir znamená znovu vidět."],
+      [2,"Přelož do češtiny ve stejném pořadí: „S'il vous plaît“, „huit“.","prosím při zdvořilé žádosti → osm",["osm → prosím při zdvořilé žádosti","prosím při zdvořilé žádosti → tři","šedesát → osm"],"„S'il vous plaît“ znamená „prosím při zdvořilé žádosti“. Při vykání nebo při oslovení více lidí se použije vous. „huit“ znamená „osm“."],
+      [3,"Jak se řekne francouzsky 'Dobrou noc'?","Bonne nuit",["Bonjour","Bonsoir","Bon appétit"],"Nuit znamená noc a je ženského rodu, proto má přídavné jméno podobu bonne."],
+      [3,"Jak se řekne francouzsky 'Dobrou chuť'?","Bon appétit",["Bonne nuit","Bonne route","Bonne chance"],"Appétit znamená chuť k jídlu. Před jídlem proto můžeš popřát Bon appétit."],
+      [4,"Jak se řekne francouzsky 'Promiňte'?","Pardon",["Merci","Bonjour","Salut"],"Když se potřebuješ omluvit, můžeš říct Pardon. Merci je naopak poděkování."],
       [4,"Jak se řekne francouzsky 'Jak se máte?'","Comment allez-vous ?",["Comment vous appelez-vous ?","Où habitez-vous ?","Quel âge avez-vous ?"],"Comment allez-vous."],
       [5,"Jak se řekne francouzsky 'Jmenuji se Marie'?","Je m'appelle Marie.",["Je suis Marie nom.","Marie je mon nom.","Je nom Marie."],"Je m'appelle."]
     ],
     "fr-slovicka-kazdy-den": [
-      [1,"Jak se řekne francouzsky 'rodina'?","la famille",["l'école","la maison","le repas"],"La famille."],
-      [1,"Jak se řekne francouzsky 'škola'?","l'école",["la famille","la maison","le repas"],"L'école."],
-      [2,"Jak se řekne francouzsky 'dům'?","la maison",["la famille","l'école","le pain"],"La maison."],
-      [2,"Jak se řekne francouzsky 'jídlo'?","le repas",["le pain","la maison","la famille"],"Le repas."],
-      [3,"Jak se řekne francouzsky 'chléb'?","le pain",["le repas","le lait","la viande"],"Le pain."],
-      [3,"Jak se řekne francouzsky 'mléko'?","le lait",["le pain","le café","le thé"],"Le lait."],
-      [4,"Jak se řekne francouzsky 'maso'?","la viande",["le poisson","l'oeuf","le fromage"],"La viande."],
-      [4,"Jak se řekne francouzsky 'sýr'?","le fromage",["la viande","le lait","le pain"],"Le fromage."],
-      [5,"Jak se řekne francouzsky 'ryba'?","le poisson",["la viande","le fromage","le lait"],"Le poisson."]
+      [1,"Jak se řekne francouzsky 'rodina'?","la famille",["l'école","la maison","le repas"],"Famille je ženského rodu, uč se proto spojení la famille. Například ma famille je moje rodina."],
+      [1,"Jak se řekne francouzsky 'škola'?","l'école",["la famille","la maison","le repas"],"École je ženského rodu, ale před vyslovenou samohláskou se la zkrátí na l’: l’école."],
+      [2,"Jak se řekne francouzsky 'dům'?","la maison",["la famille","l'école","le pain"],"Maison je ve francouzštině ženského rodu. Une maison je jeden dům, la maison znamená určitý dům."],
+      [2,"Přelož do francouzštiny ve stejném pořadí: „jídlo jako snídaně, oběd či večeře“, „škola“.","le repas → l'école",["l'école → le repas","le repas → la maison","le pain → l'école"],"„le repas“ znamená „jídlo jako snídaně, oběd či večeře“. „Le repas“ označuje jednotlivé jídlo dne. „l'école“ znamená „škola“."],
+      [3,"Jak se řekne francouzsky 'chléb'?","le pain",["le repas","le lait","la viande"],"Pain je mužského rodu. Un morceau de pain znamená kousek chleba."],
+      [3,"Jak se řekne francouzsky 'mléko'?","le lait",["le pain","le café","le thé"],"Lait označuje mléko. Ve spojení café au lait jde o kávu s mlékem."],
+      [4,"Jak se řekne francouzsky 'maso'?","la viande",["le poisson","l'oeuf","le fromage"],"Viande je ženského rodu, proto la viande. Například de la viande znamená určité množství masa."],
+      [4,"Jak se řekne francouzsky 'sýr'?","le fromage",["la viande","le lait","le pain"],"Fromage má člen le. Un morceau de fromage je kousek sýra."],
+      [5,"Jak se řekne francouzsky 'ryba'?","le poisson",["la viande","le fromage","le lait"],"Poisson se píše se dvěma s. Pozor na poison s jedním s, to znamená jed."]
     ],
     "fr-gramatika-zaklady": [
-      [1,"Člen mužského rodu v jednotném čísle je:","le",["la","les","l'"],"Le = m. jedn."],
-      [1,"Člen ženského rodu v jednotném čísle je:","la",["le","les","des"],"La = f. jedn."],
-      [2,"Množné číslo členu 'le/la' je:","les",["le","la","des"],"Les."],
-      [2,"Neurčitý člen mužského rodu je:","un",["une","des","le"],"Un."],
-      [3,"Sloveso 'être' – 'já jsem':","je suis",["j'ai","je suis pas","je es"],"Je suis."],
-      [3,"Sloveso 'avoir' – 'ty máš':","tu as",["tu ai","tu avons","tu es"],"Tu as."],
-      [4,"Sloveso 'être' – 'my jsme':","nous sommes",["nous avons","nous êtes","nous sont"],"Nous sommes."],
-      [4,"Sloveso 'avoir' – 'oni mají':","ils ont",["ils sont","ils avons","ils ont été"],"Ils ont."],
-      [5,"Záporná věta: 'Nemám bratra' –","Je n'ai pas de frère.",["Je ai pas frère.","Je pas ai de frère.","Je n'ai frère pas."],"Ne…pas."]
+      [1,"Který určitý člen doplníš před „chat“ v jednotném čísle?","le",["la","les","l'"],"Slovo chat je mužského rodu a začíná souhláskou. Správné spojení je le chat."],
+      [1,"Který určitý člen doplníš před „table“ v jednotném čísle?","la",["le","les","des"],"Slovo table je ženského rodu a začíná souhláskou. Správné spojení je la table."],
+      [2,"Množné číslo členu 'le/la' je:","les",["le","la","des"],"V množném čísle se určitý člen le i la mění na les: le livre → les livres."],
+      [2,"Doplň francouzský výraz podle zadání. „… stylo“ (neurčitý člen)","un",["une","des","le"],"„un stylo“ Pro tuto skupinu (mužský rod, jednotné číslo) je neurčitý člen „un“."],
+      [3,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „En ce moment, … dans le jardin.“ (être, já, présent) 2. „En ce moment, … dans le jardin.“ (être, oni, présent)","je suis → ils sont",["tu es → ils sont","je suis → tu es","nous sommes → il est"],"„En ce moment, je suis dans le jardin.“ Pro české „já“ má sloveso „être“ v přítomném čase se zájmenem podobu „je suis“. „En ce moment, ils sont dans le jardin.“ Pro české „oni“ má sloveso „être“ v přítomném čase se zájmenem podobu „ils sont“."],
+      [3,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „En fait, … une question.“ (avoir, ty, présent) 2. „… portes“ (určitý člen)","tu as → les",["j'ai → les","tu as → la","nous avons → des"],"„En fait, tu as une question.“ Pro české „ty“ má sloveso „avoir“ v přítomném čase se zájmenem podobu „tu as“. „les portes“ Pro tuto skupinu (množné číslo) je určitý člen „les“."],
+      [4,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „En ce moment, … en classe.“ (être, my, présent) 2. „… portes“ (určitý člen)","nous sommes → les",["je suis → les","nous sommes → la","il est → des"],"„En ce moment, nous sommes en classe.“ Pro české „my“ má sloveso „être“ v přítomném čase se zájmenem podobu „nous sommes“. „les portes“ Pro tuto skupinu (množné číslo) je určitý člen „les“."],
+      [4,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „En fait, … un chien.“ (avoir, oni, présent) 2. „En ce moment, … ici.“ (être, ty, présent)","ils ont → tu es",["tu as → tu es","ils ont → nous sommes","j'ai → je suis"],"„En fait, ils ont un chien.“ Pro české „oni“ má sloveso „avoir“ v přítomném čase se zájmenem podobu „ils ont“. „En ce moment, tu es ici.“ Pro české „ty“ má sloveso „être“ v přítomném čase se zájmenem podobu „tu es“."],
+      [5,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „Moi, … de frère.“ (nemám) 2. „En ce moment, … en classe.“ (être, oni, présent) 3. „… table“ (neurčitý člen)","je n'ai pas → ils sont → une",["j'ai → ils sont → une","je n'ai pas → tu es → une","je n'ai pas → ils sont → la"],"„Moi, je n'ai pas de frère.“ U „avoir“ použij zápor n’… pas; „un frère“ se po záporu změní na „de frère“. „En ce moment, ils sont en classe.“ Pro české „oni“ má sloveso „être“ v přítomném čase se zájmenem podobu „ils sont“. „une table“ Pro tuto skupinu (ženský rod, jednotné číslo) je neurčitý člen „une“."]
     ],
     "fr-slovesa-casy": [
       [1,"Přítomný čas slovesa 'parler' (já):","je parle",["je parles","je parlons","je parlez"],"Parler, já mluvím."],
-      [1,"Přítomný čas slovesa 'aimer' (ty):","tu aimes",["tu aime","tu aimons","tu aimez"],"Tu aimes."],
-      [2,"Přítomný čas slovesa 'finir' (on):","il finit",["il finis","il finissons","il finit-ent"],"Il finit."],
-      [2,"Přítomný čas slovesa 'aller' (já):","je vais",["je vas","je va","je allons"],"Je vais."],
-      [3,"Budoucí čas 'bude mluvit' – 'elle parlera':","elle parlera",["elle parle","elle parlé","elle parlait"],"Budoucí čas."],
-      [3,"Minulý čas 'šel jsem' (passé composé):","je suis allé",["j'ai allé","je vais allé","je allé"],"Être + allé."],
-      [4,"Imperfekt (minulost): 'Bydlel jsem' – 'j'habitais'. Tvar 'habiter' je:","j'habitais",["j'habite","j'habiterai","j'ai habité"],"Imperfekt."],
-      [4,"Podmiňovací způsob: 'Chtěl bych' – 'je voudrais'. Sloveso:","vouloir",["voir","valoir","vouloir pas"],"Vouloir."],
-      [5,"Rozkazovací způsob: 'Mluv!' (tu)","Parle !",["Parles !","Parlons !","Parlez !"],"Parle."]
+      [1,"Přítomný čas slovesa 'aimer' (ty):","tu aimes",["tu aime","tu aimons","tu aimez"],"U pravidelného slovesa aimer patří k tu koncovka -es. Koncové s se píše, i když ho běžně neslyšíš."],
+      [2,"Doplň francouzský výraz podle zadání. „En ce moment, … un livre.“ (finir, česky on, présent)","il finit",["je finis","tu finis","nous finissons"],"„En ce moment, il finit un livre.“ Pro české „on“ má sloveso „finir“ v přítomném čase se zájmenem podobu „il finit“."],
+      [2,"Doplň francouzský výraz podle zadání. „En ce moment, … au musée.“ (aller, já, présent)","je vais",["tu vas","il va","nous allons"],"„En ce moment, je vais au musée.“ Pro české „já“ má sloveso „aller“ v přítomném čase se zájmenem podobu „je vais“."],
+      [3,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „Demain, … avec Léa.“ (parler, ona, futur simple) 2. „En ce moment, … au cinéma.“ (aller, česky on, présent)","elle parlera → il va",["elle parle → il va","elle parlera → tu vas","elles parleront → nous allons"],"„Demain, elle parlera avec Léa.“ Ve třetí osobě jednotného čísla přidáš k infinitivu parler koncovku -a. „En ce moment, il va au cinéma.“ Pro české „on“ má sloveso „aller“ v přítomném čase se zájmenem podobu „il va“."],
+      [3,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „Hier, … au parc.“ (aller, já (chlapec), passé composé) 2. „En fait, … les livres.“ (aimer, já, présent)","je suis allé → j'aime",["je vais → j'aime","je suis allé → il aime","je suis allée → nous aimons"],"„Hier, je suis allé au parc.“ V passé composé slovesa aller použij être a pro chlapce tvar allé. „En fait, j'aime les livres.“ Pro české „já“ má sloveso „aimer“ v přítomném čase se zájmenem podobu „j'aime“."],
+      [4,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „Autrefois, … à Paris.“ (habiter, já, imparfait) 2. „En ce moment, … une maison.“ (voir, já, présent)","j'habitais → je vois",["j'habite → je vois","j'habitais → il voit","tu habitais → nous voyons"],"„Autrefois, j'habitais à Paris.“ K základu habit- připoj pro první osobu koncovku -ais. „En ce moment, je vois une maison.“ Pro české „já“ má sloveso „voir“ v přítomném čase se zájmenem podobu „je vois“."],
+      [4,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „Je voudrais → …“ (infinitiv od je voudrais) 2. „En ce moment, … un gâteau.“ (manger, já, présent)","vouloir → je mange",["pouvoir → je mange","vouloir → il mange","faire → nous mangeons"],"„Je voudrais → vouloir“ Tvar voudrais je podmiňovací způsob slovesa vouloir. „En ce moment, je mange un gâteau.“ Pro české „já“ má sloveso „manger“ v přítomném čase se zájmenem podobu „je mange“."],
+      [5,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „… !“ (parler, rozkaz pro ty) 2. „En ce moment, … un poème.“ (écrire, já, présent) 3. „En ce moment, … de musique.“ (parler, česky on, présent)","Parle → j'écris → il parle",["Parles → j'écris → il parle","Parle → il écrit → il parle","Parle → j'écris → nous parlons"],"„Parle !“ V rozkazu pro jednu osobu při tykání má parler tvar parle bez -s. „En ce moment, j'écris un poème.“ Pro české „já“ má sloveso „écrire“ v přítomném čase se zájmenem podobu „j'écris“. „En ce moment, il parle de musique.“ Pro české „on“ má sloveso „parler“ v přítomném čase se zájmenem podobu „il parle“."]
     ]
   }
 };

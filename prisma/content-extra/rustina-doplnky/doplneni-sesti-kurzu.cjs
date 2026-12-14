@@ -204,28 +204,8 @@ module.exports = {
       ]
     ],
     "rj-5-gorod": [
-      [
-        1,
-        "Jak se rusky řekne: most?",
-        "мост",
-        [
-          "парк",
-          "банк",
-          "рынок"
-        ],
-        "мост."
-      ],
-      [
-        2,
-        "Jak se rusky řekne: kostel?",
-        "церковь",
-        [
-          "музей",
-          "театр",
-          "аптека"
-        ],
-        "церковь."
-      ],
+      [1,"Jak se rusky řekne: most?","мост",["парк","банк","рынок"],"Мост spojuje například dva břehy řeky. Каменный мост je kamenný most."],
+      [2,"Jak se rusky řekne: kostel?","церковь",["музей","театр","аптека"],"Церковь se píše s měkkým znakem na konci. Старая церковь je starý kostel."],
       [
         3,
         "Co znamená площадь?",
@@ -294,39 +274,9 @@ module.exports = {
       ]
     ],
     "rj-5-professii-nah": [
-      [
-        1,
-        "Jak se rusky řekne: zahradník?",
-        "садовник",
-        [
-          "пекарь",
-          "повар",
-          "строитель"
-        ],
-        "садовник."
-      ],
-      [
-        2,
-        "Jak se rusky řekne: programátor?",
-        "программист",
-        [
-          "инженер",
-          "переводчик",
-          "журналист"
-        ],
-        "программист."
-      ],
-      [
-        3,
-        "Jak se rusky řekne: herec?",
-        "актёр",
-        [
-          "художник",
-          "писатель",
-          "музыкант"
-        ],
-        "актёр."
-      ],
+      [1,"Jak se rusky řekne: zahradník?","садовник",["пекарь","повар","строитель"],"Zahrada se řekne сад. Příbuzné slovo садовник označuje člověka, který se o ni stará."],
+      [2,"Jak se rusky řekne: programátor?","программист",["инженер","переводчик","журналист"],"Slovo программист je příbuzné se slovem программа. V obou se píšou dvě м."],
+      [3,"Jak se rusky řekne: herec?","актёр",["художник","писатель","музыкант"],"Актёр je člověk, který hraje ve filmu nebo v divadle. Художник označuje výtvarníka."],
       [
         4,
         "Jak se řekne „Pracuji jako inženýr“?",
@@ -338,17 +288,7 @@ module.exports = {
         ],
         "работать + instrumentál."
       ],
-      [
-        4,
-        "Kde pracuje продавец?",
-        "в магазине",
-        [
-          "в школе",
-          "в больнице",
-          "на заводе"
-        ],
-        "magazín – продавец."
-      ],
+      [4,"Které spojení znamená „v obchodě“ ve větě o zaměstnání prodavače?","в магазине",["в школе","в больнице","на заводе"],"Řekneme například Продавец работает в магазине. Slovo магазин znamená obchod."],
       [
         5,
         "Jak se řekne „Chci se stát lékařem“?",
@@ -371,30 +311,10 @@ module.exports = {
         ],
         "завод – továrna."
       ],
-      [
-        5,
-        "Co znamená Он работает врачом?",
-        "Pracuje jako lékař.",
-        [
-          "Je lékař.",
-          "Chce být lékař.",
-          "Byl lékař."
-        ],
-        "работать + instrumentál."
-      ]
+      [5,"Co znamená věta „Он работает врачом“?","Pracuje jako lékař.",["Pracuje jako učitel.","Chce být lékařem.","Pracoval jako lékař."],"„Работает“ je přítomný čas a „врачом“ je instrumentál slova врач. Věta říká, že pracuje jako lékař."]
     ],
     "rj-6-zdorove": [
-      [
-        1,
-        "Jak se rusky řekne: zub?",
-        "зуб",
-        [
-          "глаз",
-          "нос",
-          "рот"
-        ],
-        "зуб."
-      ],
+      [1,"Jak se rusky řekne: zub?","зуб",["глаз","нос","рот"],"Jeden zub se řekne зуб. V množném čísle řekneš зубы."],
       [
         2,
         "Co znamená болит голова?",
@@ -406,17 +326,7 @@ module.exports = {
         ],
         "болит голова."
       ],
-      [
-        3,
-        "Jak se rusky řekne: injekce?",
-        "укол",
-        [
-          "лекарство",
-          "таблетка",
-          "рецепт"
-        ],
-        "укол."
-      ],
+      [3,"Jak se rusky řekne: injekce?","укол",["лекарство","таблетка","рецепт"],"Укол je píchnutí, u lékaře například injekce. Таблетка znamená tableta."],
       [
         4,
         "Jak se řekne „Bolí mě v krku“?",
@@ -485,28 +395,8 @@ module.exports = {
         ],
         "луна – Měsíc."
       ],
-      [
-        2,
-        "Jak se rusky řekne: mrak?",
-        "облако",
-        [
-          "дождь",
-          "снег",
-          "ветер"
-        ],
-        "облако."
-      ],
-      [
-        3,
-        "Jak se rusky řekne: pole?",
-        "поле",
-        [
-          "луг",
-          "лес",
-          "сад"
-        ],
-        "поле."
-      ],
+      [2,"Jak se rusky řekne: mrak?","облако",["дождь","снег","ветер"],"Облако je mrak. Ve spojení белое облако znamená белое „bílý“."],
+      [3,"Jak se rusky řekne: pole?","поле",["луг","лес","сад"],"Поле je středního rodu. Zelené pole se proto řekne зелёное поле."],
       [
         4,
         "Jak se řekne „V lese je mnoho zvířat“?",

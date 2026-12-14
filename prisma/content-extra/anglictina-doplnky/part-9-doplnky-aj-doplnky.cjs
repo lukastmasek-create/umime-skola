@@ -28,7 +28,7 @@ module.exports = {
     ],
     "aj-6-health": [
       [2, "Jak se řekne anglicky „bolí mě hlava“?", "I have a headache.", ["I have a stomach.", "I have a cold.", "I have a toothache."], "Bolí mě hlava = I have a headache."],
-      [3, "Jak se řekne anglicky „rýma“?", "cold", ["cough", "fever", "flu"], "Rýma = cold."],
+      [3,"Jak se anglicky řekne „nachlazení“ jako běžná nemoc?","a cold",["a cough","a fever","the flu"],"A cold je nachlazení. Rýma jako jeden z jeho příznaků se často popíše slovy a runny nose."],
       [4, "Jak se řekne anglicky „lékárna“?", "chemist's", ["surgery", "hospital", "dentist's"], "Lékárna = chemist's (pharmacy)."],
     ],
     "aj-6-nature": [

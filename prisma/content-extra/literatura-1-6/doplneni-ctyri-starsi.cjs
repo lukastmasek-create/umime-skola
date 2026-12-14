@@ -2,481 +2,51 @@
 module.exports = {
   "extra": {
     "lit-4-basnicke-prostredky": [
-      [
-        1,
-        "Co je to přirovnání?",
-        "porovnání dvou věcí pomocí „jako“",
-        [
-          "přenesení významu",
-          "opakování slov",
-          "zveličení"
-        ],
-        "„Bílý jako sníh.“"
-      ],
-      [
-        1,
-        "Co je to zvukomalba (onomatopoie)?",
-        "napodobení zvuku slovy",
-        [
-          "opakování rýmu",
-          "dělení na sloky",
-          "oslovení věci"
-        ],
-        "„Bzum, bzum.“"
-      ],
-      [
-        1,
-        "Které slovo je citoslovce napodobující zvuk?",
-        "bác",
-        [
-          "les",
-          "dům",
-          "mrak"
-        ],
-        "Citoslovce – cit a zvuk."
-      ],
-      [
-        2,
-        "Co je to hyperbola (nadsázka)?",
-        "zveličení skutečnosti",
-        [
-          "zjemnění výrazu",
-          "opakování verše",
-          "oslovení věci"
-        ],
-        "„Stokrát jsem ti to říkal.“"
-      ],
-      [
-        2,
-        "Co je to eufemismus?",
-        "zjemněné pojmenování nepříjemné věci",
-        [
-          "zveličení",
-          "opakování",
-          "protiklad"
-        ],
-        "„Odešel“ místo „zemřel“."
-      ],
-      [
-        2,
-        "Co je to oxymóron?",
-        "spojení protikladných slov",
-        [
-          "opakování slov",
-          "přirovnání",
-          "oslovení"
-        ],
-        "„Živá smrt“, „horký led“."
-      ],
-      [
-        3,
-        "Co je to obkročný rým?",
-        "abba",
-        [
-          "aabb",
-          "abab",
-          "aaaa"
-        ],
-        "1. a 4. verš se rýmují."
-      ],
-      [
-        3,
-        "Co je to přerývaný rým?",
-        "abcb",
-        [
-          "aabb",
-          "abab",
-          "abba"
-        ],
-        "Rýmuje se 2. a 4. verš."
-      ],
-      [
-        3,
-        "Co je to volný verš?",
-        "verš bez pravidelného metra a rýmu",
-        [
-          "pravidelný jamb",
-          "rýmovaná píseň",
-          "próza"
-        ],
-        "Moderní poezie."
-      ],
-      [
-        3,
-        "Co je to veršová míra (metrum)?",
-        "pravidelné rozložení přízvuků ve verši",
-        [
-          "počet slok v básni",
-          "počet rýmů",
-          "název básně"
-        ],
-        "Metrum – rytmus."
-      ],
-      [
-        3,
-        "Co je to trochej?",
-        "dvoudobé metrum s přízvukem na první slabice",
-        [
-          "jamb",
-          "daktyl",
-          "hexametr"
-        ],
-        "Trochej – přízvučná–nepřízvučná."
-      ],
-      [
-        4,
-        "Co je to apostrofa?",
-        "přímé oslovení osoby nebo věci",
-        [
-          "opakování slov",
-          "zveličení",
-          "protiklad"
-        ],
-        "„Ó lesy, lesy…“"
-      ],
-      [
-        4,
-        "Co je to anafora?",
-        "opakování slova na začátku veršů",
-        [
-          "opakování na konci",
-          "přirovnání",
-          "protiklad"
-        ],
-        "„A Slunce… A Měsíc…“"
-      ],
-      [
-        4,
-        "Co je to epifora?",
-        "opakování slova na konci veršů",
-        [
-          "opakování na začátku",
-          "přirovnání",
-          "zveličení"
-        ],
-        "Opakování na konci."
-      ],
-      [
-        4,
-        "Co je to refrén?",
-        "opakující se verš nebo sloka",
-        [
-          "první verš básně",
-          "název básně",
-          "poslední sloka"
-        ],
-        "Refrén – návrat."
-      ],
-      [
-        4,
-        "Co je to elipsa v básni?",
-        "vynechání slova, které si čtenář domyslí",
-        [
-          "opakování slov",
-          "přirovnání",
-          "zveličení"
-        ],
-        "„Já domů, on do lesa.“"
-      ],
-      [
-        5,
-        "Co je to personifikace (zosobnění)?",
-        "neživé věci jednají jako lidé",
-        [
-          "přirovnání pomocí „jako“",
-          "zveličení",
-          "protiklad"
-        ],
-        "„Vítr si zpívá.“"
-      ],
-      [
-        5,
-        "Co je to synekdocha?",
-        "označení celku částí nebo části celkem",
-        [
-          "přirovnání",
-          "opakování",
-          "zveličení"
-        ],
-        "„Na stovku hlav“ = na sto lidí."
-      ],
-      [
-        5,
-        "Co je to metafora?",
-        "přenesení pojmenování na základě podobnosti",
-        [
-          "přirovnání pomocí „jako“",
-          "opakování",
-          "protiklad"
-        ],
-        "„Měsíc – stříbrný srp.“"
-      ],
-      [
-        5,
-        "Co je to básnický přívlastek – epiteton?",
-        "zdobný přívlastek („zlatý věk“)",
-        [
-          "opakování verše",
-          "název básně",
-          "rým"
-        ],
-        "Epiteton zdobí."
-      ],
-      [
-        5,
-        "Co je to volná asociace v poezii?",
-        "volné spojování představ",
-        [
-          "přísná pravidla rýmu",
-          "pravidelný rytmus",
-          "opakování refrénu"
-        ],
-        "Moderní poezie."
-      ],
-      [
-        1,
-        "Co je to verš?",
-        "řádek básně",
-        [
-          "skupina veršů",
-          "název básně",
-          "shoda zvuků"
-        ],
-        "Verš – řádek."
-      ]
+      [1,"Co nejlépe vyjadřuje slovo „přirovnání“?","výslovné srovnání, třeba pomocí slova jako",["záměrné přehánění","věc se chová jako člověk","jeden řádek básně"],"Přirovnání výslovně srovnává, například pomocí slova jako."],
+      [1,"Co nejlépe vyjadřuje slovo „zvukomalba“?","napodobení zvuku slovy",["podobný zvuk na konci veršů","část písně, která se vrací po slokách","přenesené pojmenování podle podobnosti"],"Zvukomalba napodobuje zvuk pomocí slov nebo hlásek."],
+      [1,"Které z těchto slov napodobuje zvuk pádu?","bác",["těžký","klesat","dole"],"Bác je zvukomalebné citoslovce. Ostatní slova zvuk nenapodobují."],
+      [2,"Co nejlépe vyjadřuje slovo „hyperbola“?","záměrné přehánění",["část písně, která se vrací po slokách","podobný zvuk na konci veršů","oddíl básně složený z veršů"],"Hyperbola neboli nadsázka záměrně zveličuje. Výpověď nebereme doslova."],
+      [2,"Místo „zemřel“ napsal autor „odešel navždy“. Jak se jmenuje takové zjemnění?","eufemismus",["rým","refrén","nadpis"],"Eufemismus nahrazuje přímé vyjádření citlivější formulací."],
+      [2,"Ve kterém spojení jsou vedle sebe záměrně neslučitelné významy (oxymóron)?","ohlušující ticho",["dlouhá cesta","ledová voda","vysoká věž"],"Ticho je nepřítomnost zvuku, přesto je tu nazváno ohlušujícím."],
+      [3,"Konce veršů jsou „les, mrak, drak, pes“. Které schéma je obkročné?","ABBA",["ABAB","AABB","ABCB"],"Vnější dvojice les a pes obklopuje vnitřní dvojici mrak a drak."],
+      [3,"Konce veršů jsou „les, mrak, míč, drak“. Pouze druhý a čtvrtý se rýmují. Jaké je schéma?","ABCB",["AABB","ABBA","ABAB"],"První zakončení je A, druhé B, třetí C. Čtvrté se vrací ke zvuku B."],
+      [3,"Které tvrzení o volném verši je přesné?","Nemá závazné pravidelné metrum.",["Musí mít stále stejný počet slabik.","Nesmí v něm být ani jediný rým.","Nemůže tvořit sloky."],"Volný verš nemá předepsaný pravidelný metrický vzorec. Místní rým se přesto vyskytnout může."],
+      [3,"Jak nazýváme pravidelný rytmický vzorec, podle kterého je vystavěn verš?","metrum",["refrén","sloka","děj"],"Metrum je uspořádání silných a slabých míst verše. Skutečné čtení se od vzorce může odchylovat."],
+      [3,"Trochej má dvě místa a začíná silným. Které pořadí mu odpovídá?","silné → slabé",["slabé → silné","silné → slabé → slabé","slabé → slabé → silné"],"Trochej je dvoumístná stopa se silnou první a slabou druhou pozicí."],
+      [4,"„Ó slunce, vyslyš mou prosbu!“ Jak nazýváme přímé oslovení slunce v básni?","apostrofa",["sloka","epifora","rým"],"Básník se přímo obrací ke slunci, jako kdyby ho mohlo slyšet. Tento způsob oslovení je apostrofa."],
+      [4,"„Tady je domov. / Tady je klid.“ Kde se opakuje slovo „Tady“ a jaký má opakování název?","na začátku → anafora",["na konci → epifora","na začátku → epifora","na konci → anafora"],"Tady stojí na začátku obou veršů, proto jde o anaforu."],
+      [4,"„Cesta vede domů. / Ptáci letí domů.“ Kde se opakuje slovo „domů“ a jaký má opakování název?","na konci → epifora",["na konci → anafora","na začátku → epifora","na začátku → anafora"],"Slovo domů uzavírá oba verše. Opakování na konci je epifora."],
+      [4,"Po každé sloce písně zazní znovu stejné dvojverší. Jak se nazývá tato pravidelně se vracející část?","refrén",["název sbírky","autor","metrum"],"Opakující se text mezi slokami je refrén. Může mít jeden i více veršů."],
+      [4,"„Já si dám čaj, ty kávu.“ Jaké slovesné spojení je ve druhé části vypuštěno, ale domyslíme si ho?","si dáš",["si dám","si dáme","dáváme"],"Úplná druhá část by byla ty si dáš kávu. Vypuštění části, kterou si doplníme z okolí, je elipsa."],
+      [5,"„Vítr mi vyprávěl pohádku.“ Který lidský projev tu získal vítr a jak tomu říkáme?","vyprávění → personifikace",["vyprávění → rým","zpěv → hyperbola","psaní → refrén"],"Vítr nemůže doslova vyprávět. Přisouzení lidského jednání přírodnímu jevu je personifikace."],
+      [5,"„Vítaly nás stovky rukou.“ Ruce zde označují celé lidi. Jaký vztah pojmenování využívá?","část zastupuje celek",["celek zastupuje část","podobné znění slov","opakování začátku verše"],"Ruka je část člověka. Při pojmenování celku jeho částí jde o synekdochu."],
+      [5,"„Nad lesem visí stříbrná mince.“ V básni tím autor myslí kulatý měsíc. Na čem stojí přenesené pojmenování a jak mu říkáme?","podobnost → metafora",["podobnost → refrén","zvuk → rým","opakování → anafora"],"Měsíc a mince si mohou být podobné tvarem a leskem. Jde o přenesení pojmenování na základě podobnosti."],
+      [5,"„Na louku padá sametová tma.“ Vyber básnický přívlastek a jeho odborný název.","sametová → epiteton",["tma → epiteton","sametová → sloka","padá → refrén"],"Jaká tma? Sametová. Přídavné jméno zde vytváří obrazný přívlastek neboli epiteton."],
+      [5,"Slovo „moře“ připomene autorovi loď, ta cestu a cesta domov. Jak nazýváme toto volné spojování představ?","volná asociace",["přesný rým","počítání slabik","dělení do slok"],"Jedna představa tu vyvolává další bez předepsaného pořadí. Tak funguje volná asociace."],
+      [1,"Co nejlépe vyjadřuje slovo „verš“?","jeden řádek básně",["výslovné srovnání, třeba pomocí slova jako","podobný zvuk na konci veršů","věc se chová jako člověk"],"Jeden řádek běžně zapsané básně nazýváme verš."]
     ],
     "lit-5-detektivky-holmes": [
-      [
-        1,
-        "Jak se jmenuje Holmesův největší nepřítel?",
-        "profesor Moriarty",
-        [
-          "doktor Watson",
-          "inspektor Lestrade",
-          "Mycroft Holmes"
-        ],
-        "Moriarty – Napoleon zločinu."
-      ],
-      [
-        1,
-        "Kdo je Mycroft Holmes?",
-        "Holmesův starší bratr",
-        [
-          "Holmesův syn",
-          "Holmesův učitel",
-          "Holmesův soused"
-        ],
-        "Mycroft – vládní úředník."
-      ],
-      [
-        1,
-        "Kdo napsal příběhy o Herculeu Poirotovi?",
-        "Agatha Christie",
-        [
-          "Arthur Conan Doyle",
-          "Edgar Allan Poe",
-          "Karel Čapek"
-        ],
-        "Christie – Poirot."
-      ],
-      [
-        2,
-        "Jak se jmenuje stará dáma – detektivka Agathy Christie?",
-        "Miss Marplová",
-        [
-          "Hercule Poirot",
-          "Miss Havisham",
-          "Lady Macbeth"
-        ],
-        "Miss Marplová."
-      ],
-      [
-        2,
-        "Co je to záhada v detektivce?",
-        "neobjasněná událost, kterou je třeba vyřešit",
-        [
-          "veselá příhoda",
-          "přírodní popis",
-          "milostný dopis"
-        ],
-        "Záhada – hlavní motiv."
-      ],
-      [
-        2,
-        "Kdo napsal detektivní povídky o otci Brownovi?",
-        "Gilbert Keith Chesterton",
-        [
-          "Agatha Christie",
-          "Conan Doyle",
-          "Karel Čapek"
-        ],
-        "Chesterton – otec Brown."
-      ],
-      [
-        3,
-        "Co je to krimi žánr?",
-        "příběh o zločinu a jeho vyšetřování",
-        [
-          "pohádka o zvířatech",
-          "milostný román",
-          "naučný text"
-        ],
-        "Krimi – zločin."
-      ],
-      [
-        3,
-        "Co je to vodítko (indicie)?",
-        "nepřímý důkaz vedoucí k pachateli",
-        [
-          "přímé přiznání",
-          "alibi",
-          "rozsudek"
-        ],
-        "Indicie – stopa."
-      ],
-      [
-        3,
-        "Jak se jmenuje policista, se kterým Holmes spolupracuje?",
-        "inspektor Lestrade",
-        [
-          "doktor Watson",
-          "Mycroft",
-          "Moriarty"
-        ],
-        "Lestrade – Scotland Yard."
-      ],
-      [
-        3,
-        "Co je Scotland Yard?",
-        "londýnská policie",
-        [
-          "soud",
-          "vězení",
-          "noviny"
-        ],
-        "Scotland Yard."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Deset malých černoušků?",
-        "Agatha Christie",
-        [
-          "Conan Doyle",
-          "Chesterton",
-          "Poe"
-        ],
-        "Christie 1939."
-      ],
-      [
-        4,
-        "Čím se proslavil Edgar Allan Poe v detektivním žánru?",
-        "napsal první moderní detektivku (Vraždy v ulici Morgue)",
-        [
-          "vynalezl Sherlocka Holmese",
-          "založil Scotland Yard",
-          "psal o Poirotovi"
-        ],
-        "Poe – zakladatel detektivky."
-      ],
-      [
-        4,
-        "Kdo je Auguste Dupin?",
-        "Poeův detektiv",
-        [
-          "Conan Doyleův detektiv",
-          "Christieové detektiv",
-          "Čapkův detektiv"
-        ],
-        "Dupin – Vraždy v ulici Morgue."
-      ],
-      [
-        4,
-        "Co znamená pojem whodunit?",
-        "detektivka, kde se hledá pachatel",
-        [
-          "detektivka bez zločinu",
-          "detektivka pro děti",
-          "detektivka historická"
-        ],
-        "Who done it – kdo to udělal."
-      ],
-      [
-        4,
-        "Co je to série detektivek?",
-        "více knih se stejnou hlavní postavou",
-        [
-          "jedna dlouhá kniha",
-          "sbírka básní",
-          "divadelní hra"
-        ],
-        "Série – opakující se hrdina."
-      ],
-      [
-        4,
-        "Kdo napsal knihu Pes baskervillský?",
-        "Arthur Conan Doyle",
-        [
-          "Agatha Christie",
-          "Edgar Allan Poe",
-          "Karel Čapek"
-        ],
-        "Doyle – Pes baskervillský."
-      ],
-      [
-        5,
-        "Co je to dedukce v Holmesově metodě?",
-        "odvozování závěrů z pozorovaných faktů",
-        [
-          "hádání bez důkazů",
-          "náhodné řešení",
-          "svědecká výpověď"
-        ],
-        "Dedukce – logika."
-      ],
-      [
-        5,
-        "Co je to falešná stopa (red herring)?",
-        "klamné vodítko odvádějící pozornost",
-        [
-          "hlavní důkaz",
-          "přiznání pachatele",
-          "alibi"
-        ],
-        "Red herring."
-      ],
-      [
-        5,
-        "Co je to uzavřená detektivka?",
-        "zločin se odehraje v uzavřeném prostoru s omezeným počtem podezřelých",
-        [
-          "detektivka bez vraždy",
-          "detektivka v zahraničí",
-          "detektivní seriál"
-        ],
-        "Agatha Christie – Orient expres."
-      ],
-      [
-        5,
-        "Co je to noir literatura?",
-        "drsná detektivka s temnou atmosférou",
-        [
-          "veselá detektivka",
-          "detektivka pro děti",
-          "historická detektivka"
-        ],
-        "Noir – temnota."
-      ],
-      [
-        5,
-        "Kdo je Raymond Chandler?",
-        "autor drsných detektivek s Philippem Marlowem",
-        [
-          "autor Sherlocka Holmese",
-          "autor Poirota",
-          "autor otce Browna"
-        ],
-        "Chandler – Marlowe."
-      ]
+      [1,"Kdo je v Doylových příbězích známý jako mimořádně nebezpečný protivník Sherlocka Holmese?","profesor Moriarty",["doktor Watson","inspektor Lestrade","Mycroft Holmes"],"V povídce Poslední případ proti Holmesovi stojí profesor Moriarty. Doktor Watson je naopak Holmesův přítel."],
+      [1,"Kdo je Mycroft Holmes ve vztahu k Sherlockovi?","Holmesův starší bratr",["Holmesův syn","Holmesův učitel","Holmesův soused"],"V povídce Řecký tlumočník Sherlock vysvětlí Watsonovi, že Mycroft je jeho starší bratr."],
+      [1,"Kdo vytvořil postavu detektiva Hercula Poirota?","Agatha Christie",["Arthur Conan Doyle","Edgar Allan Poe","Karel Čapek"],"Hercule Poirot se poprvé objevil v románu Agathy Christie Záhada na zámku Styles. Později řešil mimo jiné případ v Orient-expresu."],
+      [2,"Jak se jmenuje žena z vesnice St Mary Mead, která v knihách Agathy Christie jako amatérka řeší záhady?","slečna Marplová",["paní Hudsonová","slečna Havishamová","lady Macbeth"],"Slečna Jane Marplová pozorně sleduje jednání lidí. Zkušenosti ze své vesnice dokáže využít i při řešení složitých případů."],
+      [2,"Co v detektivce představuje záhadu?","nevysvětlená událost, kterou mají postavy objasnit",["seznam vydavatelů knihy","ilustrace na obálce","abecední seznam kapitol"],"Záhadou může být třeba nevysvětlené zmizení cennosti. Detektiv pomocí stop postupně hledá vysvětlení."],
+      [2,"Kdo napsal detektivní povídky o otci Brownovi?","Gilbert Keith Chesterton",["Agatha Christie","Arthur Conan Doyle","Karel Čapek"],"Gilbert Keith Chesterton zvolil za svého neobvyklého vyšetřovatele kněze, otce Browna."],
+      [3,"Který námět je typický pro žánr krimi?","vyprávění soustředěné na zločin, jeho okolnosti či vyšetřování",["přehled pravidel českého pravopisu","popis růstu borovice v učebnici","sbírka říkanek k rozpočítávání"],"Základem krimi je zločin. Vyprávění jej může sledovat z pohledu vyšetřovatele, oběti nebo jiných zúčastněných."],
+      [3,"Ztracený batoh se našel u nádraží. Detektiv proto začne ověřovat, zda jeho majitel odjel vlakem. Co pro něj místo nálezu představuje?","vodítko neboli indicii",["důkaz, že majitel určitě nastoupil do vlaku","přiznání k činu","ukončení vyšetřování"],"Indicie naznačuje, kudy by se pátrání mohlo ubírat. Batoh u nádraží ještě nedokazuje, že jeho majitel opravdu cestoval vlakem."],
+      [3,"Který policista ze Scotland Yardu spolupracuje s Holmesem v románu Pes baskervillský?","inspektor Lestrade",["doktor Watson","Mycroft Holmes","profesor Moriarty"],"Inspektor Lestrade pomáhá Holmesovi s vyšetřováním. Doktor Watson je jeho přítel a lékař, ne policista."],
+      [3,"Na kterou instituci odkazuje v detektivkách označení Scotland Yard?","na londýnskou metropolitní policii",["na londýnský soud","na britskou knihovnu","na edinburskou univerzitu"],"Název sídla londýnské metropolitní policie se přeneseně používá i pro policii samotnou. Nejde o skotskou instituci."],
+      [3,"Kdo napsal detektivní román A pak nezbyl žádný, v němž deset lidí přijme pozvání na ostrov?","Agatha Christie",["Arthur Conan Doyle","G. K. Chesterton","Edgar Allan Poe"],"Autorkou románu A pak nezbyl žádný je Agatha Christie. Ostrov odřízne postavy od okolí a omezí počet možných podezřelých."],
+      [4,"Proč se Poeova povídka Vraždy v ulici Morgue často uvádí jako jeden z počátků moderní detektivky?","Dupin v ní řeší zdánlivě nevysvětlitelný případ pomocí rozboru stop.",["Vystupuje v ní poprvé Sherlock Holmes.","Vypráví o založení Scotland Yardu.","Poprvé v ní vystupuje Hercule Poirot."],"Poe postavil do středu příběhu Dupinovo uvažování o případu. Tento způsob stavby vyprávění ovlivnil další detektivní literaturu."],
+      [4,"Ke kterému spisovateli správně patří vyšetřovatel C. Auguste Dupin a jeho případ z ulice Morgue?","Edgar Allan Poe",["Arthur Conan Doyle","Agatha Christie","Gilbert Keith Chesterton"],"Poe vytvořil Dupina, zatímco Doyle je spojen s Holmesem, Christie s Poirotem a Chesterton s otcem Brownem."],
+      [4,"Která otázka je hlavním lákadlem detektivky označované anglickým slovem whodunit?","Kdo čin spáchal?",["V jakém roce vyšla další kniha?","Kdo přeložil první vydání?","Kolik stránek má poslední kapitola?"],"Výraz whodunit vychází z anglické otázky po tom, kdo to udělal. Čtenář spolu s vyšetřovatelem hledá totožnost pachatele."],
+      [4,"Co nejlépe vystihuje detektivní sérii?","několik propojených příběhů, často se stejným vyšetřovatelem",["jediná kniha rozdělená na náhodné odstavce","jediná divadelní scéna","slovník cizích slov"],"Příběhy v sérii spojuje opakující se prvek, například stejný vyšetřovatel. Každý díl přitom může vyprávět o jiném případu."],
+      [4,"Která dvojice správně spojuje knihu Pes baskervillský s jejím autorem a vyšetřovatelem?","Arthur Conan Doyle → Sherlock Holmes",["Arthur Conan Doyle → Hercule Poirot","Agatha Christie → Sherlock Holmes","Agatha Christie → Hercule Poirot"],"Román napsal Arthur Conan Doyle a případ řeší Sherlock Holmes s pomocí Watsona. Poirot je hrdinou knih Agathy Christie."],
+      [5,"Každý návštěvník knihovny včera dostal modrý lístek. Holmes ví, že pan Novák tam včera byl jako návštěvník. Co z obou údajů nutně vyplývá?","Pan Novák včera dostal modrý lístek.",["Pan Novák měl modrý kabát.","Knihovna včera vydala jen jeden lístek.","Pan Novák lístek dodnes má."],"Při dedukci použijeme obecné pravidlo na konkrétní případ. Jisté je jen převzetí lístku, nikoli jeho dnešní vlastnictví."],
+      [5,"Autor upozorní na nápadný klíč, který čtenáře zavede k nevinné postavě. Nakonec se ukáže, že klíč s případem nesouvisí. Jak takové vodítko nazýváme?","falešná stopa",["konečné rozuzlení","přiznání pachatele","přímé svědectví"],"Falešná stopa odvádí pozornost od správného řešení. V tomto příběhu se klíč zdál významný, ale s případem nesouvisel."],
+      [5,"Co spojuje případy odehrávající se na odříznutém ostrově nebo ve vlaku, z něhož nikdo nemohl vystoupit ani do něj nastoupit, pokud je pachatel stále na místě?","Okruh možných pachatelů se omezuje na přítomné osoby.",["Pachatelem musí být vyšetřovatel.","Případ nelze vyšetřit bez znalosti cizího jazyka.","Zápletka se musí odehrávat v minulém století."],"Při uzavřeném okruhu podezřelých se hledá mezi známou skupinou osob. Neznamená to nutně, že se událost stala v zamčené místnosti."],
+      [5,"Který popis nejlépe odpovídá atmosféře kriminálního příběhu označovaného jako noir?","temné prostředí, nedůvěra a postavy řešící těžká morální rozhodnutí",["bezstarostná oslava dokonalého světa","veselé říkanky bez děje","neutrální návod k přípravě jídla"],"Pro noir je příznačná temná, často pesimistická atmosféra. Neznamená to jen prostředí, kde se děj odehrává v noci."],
+      [5,"Kterého amerického autora a jeho soukromého detektiva správně přiřadíme k drsné škole detektivky?","Raymond Chandler → Philip Marlowe",["Raymond Chandler → Sherlock Holmes","Arthur Conan Doyle → Philip Marlowe","Arthur Conan Doyle → Sherlock Holmes"],"Americký autor Raymond Chandler vytvořil soukromého detektiva Philipa Marlowa. Holmes je sice také detektiv, ale jeho tvůrcem byl britský spisovatel Doyle."]
     ],
     "lit-5-fantasy-tolkien-rowlingova": [
       [
@@ -501,28 +71,8 @@ module.exports = {
         ],
         "Kámen mudrců (1997)."
       ],
-      [
-        1,
-        "Kdo je Tolkienův hobit – hrdina?",
-        "Bilbo Pytlík",
-        [
-          "Frodo Pytlík",
-          "Sam Křepelka",
-          "Gandalf"
-        ],
-        "Hobit – Bilbo."
-      ],
-      [
-        2,
-        "Jak se jmenuje země, kde žijí hobiti?",
-        "Kraj",
-        [
-          "Narnie",
-          "Středozemě",
-          "Zaklínač"
-        ],
-        "Hobiti žijí v Kraji."
-      ],
+      [1,"Který hobit v knize Hobit najde v podzemí prsten a potká Gluma?","Bilbo Pytlík",["Frodo Pytlík","Sam Křepelka","Gandalf"],"Bilbo Pytlík najde prsten během své výpravy s trpaslíky."],
+      [2,"Jak se jmenuje oblast Středozemě, ve které mají domov Bilbo a Frodo?","Kraj",["Mordor","Rohan","Gondor"],"Kraj je oblast Středozemě obývaná hobity."],
       [
         2,
         "Kdo je Frodo Pytlík?",
@@ -534,50 +84,10 @@ module.exports = {
         ],
         "Frodo – Společenstvo prstenu."
       ],
-      [
-        2,
-        "Kdo je Sam Křepelka (Samvěd Křepelka)?",
-        "Frodův přítel a společník",
-        [
-          "čaroděj",
-          "král",
-          "elf"
-        ],
-        "Sam – věrný přítel."
-      ],
-      [
-        3,
-        "Jak se jmenuje země v Narnii, kde žije Aslan?",
-        "Narnie",
-        [
-          "Středozemě",
-          "Bradavice",
-          "Zaklínač"
-        ],
-        "Narnie – Lewis."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Hobit aneb Cesta tam a zase zpátky?",
-        "J. R. R. Tolkien",
-        [
-          "C. S. Lewis",
-          "J. K. Rowlingová",
-          "Sapkowski"
-        ],
-        "Tolkien 1937."
-      ],
-      [
-        3,
-        "Jak se jmenuje zaklínač v knihách Andrzeje Sapkowského?",
-        "Geralt z Rivie",
-        [
-          "Bilbo",
-          "Harry",
-          "Aslan"
-        ],
-        "Geralt – Zaklínač."
-      ],
+      [2,"Kdo je Sam Křepelka v příběhu o prstenu?","Frodův přítel a společník",["čaroděj","král","elf"],"Sam zůstává Frodovi po boku při cestě do Mordoru."],
+      [3,"Jak se jmenuje kouzelná země, do které vstoupí Lucinka skříní a kde potká fauna Tumnuse?","Narnie",["Středozem","Zeměplocha","Mordor"],"Narnie je země, kterou v příběhu C. S. Lewise navštíví Lucinka a její sourozenci."],
+      [3,"Kdo napsal knihu Hobit, která poprvé vyšla anglicky roku 1937?","J. R. R. Tolkien",["C. S. Lewis","J. K. Rowlingová","Sapkowski"],"Hobit je dílem J. R. R. Tolkiena. Vyšel před Pánem prstenů."],
+      [3,"Jak se jmenuje hlavní zaklínač z příběhů Andrzeje Sapkowského?","Geralt z Rivie",["Bilbo","Harry","Aslan"],"Geralt z Rivie je ústřední postavou příběhů o zaklínači."],
       [
         3,
         "Kdo je Aragorn v Pánu prstenů?",
@@ -600,17 +110,7 @@ module.exports = {
         ],
         "Legolas – elf."
       ],
-      [
-        4,
-        "Co je to fantasy žánr?",
-        "příběhy s kouzly a vymyšlenými světy",
-        [
-          "naučné texty",
-          "historické romány",
-          "detektivky"
-        ],
-        "Fantasy – kouzla."
-      ],
+      [4,"Který popis nejlépe vystihuje příběhy žánru fantasy?","ve světě příběhu může být magie skutečná",["vždy pouze zaznamenávají skutečné události","musí mít podobu deníku","zásadně v nich nesmějí být smyšlené bytosti"],"Ve fantasy mohou hrdinové používat kouzla nebo potkávat bytosti, které v našem světě neexistují."],
       [
         4,
         "Kdo je Gimli v Pánu prstenů?",
@@ -622,83 +122,13 @@ module.exports = {
         ],
         "Gimli – trpaslík."
       ],
-      [
-        4,
-        "Jak se nazývá Harryho nepřítel – černokněžník?",
-        "Voldemort",
-        [
-          "Gandalf",
-          "Sauron",
-          "Snape"
-        ],
-        "Voldemort."
-      ],
-      [
-        4,
-        "Jak se jmenuje škola v Bradavicích pro kouzelníky?",
-        "Škola čar a kouzel v Bradavicích",
-        [
-          "Narnie",
-          "Středozemě",
-          "Zaklínač"
-        ],
-        "Bradavice – Škola čar a kouzel."
-      ],
-      [
-        4,
-        "Co je to hrdinská fantasy?",
-        "příběh o hrdinech a jejich cestách",
-        [
-          "pohádka pro děti",
-          "detektivka",
-          "cestopis"
-        ],
-        "Hrdinská fantasy."
-      ],
-      [
-        5,
-        "Co je to středozemě v Tolkienově díle?",
-        "fiktivní svět, kde se odehrává Pán prstenů",
-        [
-          "skutečné místo v Anglii",
-          "planeta Mars",
-          "země v Narnii"
-        ],
-        "Středozemě."
-      ],
-      [
-        5,
-        "Kdo je Sauron v Pánu prstenů?",
-        "temny pán, tvůrce Jednoho prstenu",
-        [
-          "čaroděj",
-          "král elfů",
-          "hobit"
-        ],
-        "Sauron – temný pán."
-      ],
-      [
-        5,
-        "Co je to světová výstavba (worldbuilding)?",
-        "vytvoření fiktivního světa s pravidly a historií",
-        [
-          "ilustrace knihy",
-          "překlad knihy",
-          "kritika knihy"
-        ],
-        "Worldbuilding."
-      ],
-      [
-        5,
-        "Kdy vyšel Pán prstenů?",
-        "1954–1955",
-        [
-          "1937",
-          "1997",
-          "2001"
-        ],
-        "Tolkien – Pán prstenů."
-      ],
+      [4,"Jaké nové jméno přijme v příbězích o Harrym Potterovi Tom Rojvol Raddle?","Voldemort",["Gandalf","Sauron","Snape"],"Z Toma Rojvola Raddlea se stane lord Voldemort."],
+      [4,"Jak zní celý český název kouzelnické školy, do níž nastoupí Harry Potter?","Škola čar a kouzel v Bradavicích",["Akademie čar a kouzel v Krásnohůlkách","Ústav čar a kouzel v Kruvalu","Škola věštění v Příčné ulici"],"Harry dostane dopis ze Školy čar a kouzel v Bradavicích."],
+      [4,"Který námět je typický pro hrdinskou fantasy?","výprava hrdinů, kteří ve smyšleném světě čelí temné magii",["záznam výsledků skutečných voleb","popis pracovního postupu","zpráva o včerejším počasí"],"Pro hrdinskou fantasy je typická nebezpečná výprava a střet hrdinů s mimořádnými silami."],
+      [5,"Co v Tolkienově díle označuje jméno Středozem?","smyšlenou oblast, ve které se odehrává Pán prstenů",["skutečné místo v Anglii","planetu Mars","jednu ze zemí Narnie"],"Ve Středozemi leží například Kraj a Mordor."],
+      [5,"Kdo je v Pánu prstenů Sauron?","Temný pán, který vytvořil Jeden prsten",["elfí strážce Roklinky","trpasličí král","hobit z Kraje"],"Sauron chce získat zpět Jeden prsten, který kdysi vytvořil."],
+      [5,"Co znamená při psaní fantasy tvorba světa (anglicky worldbuilding)?","vytvoření fiktivního světa s pravidly a historií",["ilustrace knihy","překlad knihy","kritika knihy"],"Autor promýšlí, jak jeho svět funguje, jaké má dějiny nebo kdo jej obývá."],
+      [5,"Ve kterých letech vyšly poprvé anglicky všechny tři svazky Pána prstenů?","1954–1955",["1936–1937","1997–1998","2001–2002"],"První dva svazky vyšly roku 1954 a třetí roku 1955."],
       [
         5,
         "Kdo napsal sérii Zeměplocha?",
@@ -710,28 +140,8 @@ module.exports = {
         ],
         "Pratchett – Zeměplocha."
       ],
-      [
-        1,
-        "Jak se jmenuje kouzelnický dům, kam patří Harry?",
-        "Nebelvír",
-        [
-          "Zmijozel",
-          "Mrzimor",
-          "Havraspár"
-        ],
-        "Nebelvír."
-      ],
-      [
-        1,
-        "Kdo je Hagrid?",
-        "poloviční obr – správce v Bradavicích",
-        [
-          "kouzelník",
-          "student",
-          "skřet"
-        ],
-        "Hagrid."
-      ],
+      [1,"Do které bradavické koleje zařadí Moudrý klobouk Harryho Pottera?","Nebelvír",["Zmijozel","Mrzimor","Havraspár"],"Harry Potter patří do Nebelvíru stejně jako Ron a Hermiona."],
+      [1,"Jaké povolání má Rubeus Hagrid na začátku Harryho studia?","je klíčníkem a správcem bradavických pozemků",["vede školu jako ředitel","učí v prvním ročníku lektvary","pracuje jako školní knihovník"],"Hagrid se stará o bradavické pozemky a je klíčníkem školy."],
       [
         2,
         "Kdo je Gandalf?",
@@ -745,237 +155,27 @@ module.exports = {
       ]
     ],
     "lit-5-literarni-druhy-zanry": [
-      [
-        1,
-        "Co je to lyrika?",
-        "literatura vyjadřující pocity a nálady",
-        [
-          "literatura s dějem",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Lyrika – pocity."
-      ],
-      [
-        1,
-        "Co je to epika?",
-        "literatura s dějem a postavami",
-        [
-          "literatura s pocity",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Epika – děj."
-      ],
-      [
-        1,
-        "Co je to drama?",
-        "literatura určená pro divadlo",
-        [
-          "báseň",
-          "román",
-          "povídka"
-        ],
-        "Drama – divadlo."
-      ],
-      [
-        2,
-        "Co je to óda?",
-        "oslavná báseň",
-        [
-          "žalozpěv",
-          "veršovaná pohádka",
-          "satira"
-        ],
-        "Óda chválí."
-      ],
-      [
-        2,
-        "Co je to balada?",
-        "lyrickoepická báseň s tragickým dějem",
-        [
-          "veselá píseň",
-          "naučná báseň",
-          "divadelní hra"
-        ],
-        "Balada – tragédie."
-      ],
-      [
-        2,
-        "Co je to pověst?",
-        "vyprávění o místech a událostech minulosti",
-        [
-          "vymyšlená pohádka",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Pověst – minulost."
-      ],
-      [
-        3,
-        "Co je to novela?",
-        "kratší epický útvar s výraznou pointou",
-        [
-          "rozsáhlý román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Novela – pointa."
-      ],
-      [
-        3,
-        "Co je to epilog?",
-        "závěrečná část díla",
-        [
-          "úvodní část",
-          "název kapitoly",
-          "seznam postav"
-        ],
-        "Epilog – doslov."
-      ],
-      [
-        3,
-        "Co je to monolog?",
-        "promluva jedné postavy",
-        [
-          "rozhovor dvou postav",
-          "popis místa",
-          "název hry"
-        ],
-        "Monolog."
-      ],
-      [
-        3,
-        "Co je to dialog?",
-        "rozhovor postav",
-        [
-          "promluva jedné postavy",
-          "popis místa",
-          "název hry"
-        ],
-        "Dialog – rozhovor."
-      ],
-      [
-        3,
-        "Co je to scénické poznámky?",
-        "pokyny autora pro režii a herce",
-        [
-          "repliky postav",
-          "název hry",
-          "obsah"
-        ],
-        "Scénické poznámky."
-      ],
-      [
-        4,
-        "Co je to žánr?",
-        "druh literárního díla s typickými znaky",
-        [
-          "jméno autora",
-          "název knihy",
-          "počet stran"
-        ],
-        "Žánr – typ díla."
-      ],
-      [
-        4,
-        "Co je to epos?",
-        "rozsáhlá veršovaná skladba o hrdinech",
-        [
-          "krátká báseň",
-          "povídka",
-          "divadelní hra"
-        ],
-        "Epos – hrdinové."
-      ],
-      [
-        4,
-        "Co je to legenda?",
-        "příběh o světcích nebo významných osobách",
-        [
-          "vymyšlená pohádka",
-          "báseň",
-          "naučný text"
-        ],
-        "Legenda – světci."
-      ],
-      [
-        4,
-        "Co je to povídka?",
-        "kratší prozaický útvar s jedním příběhem",
-        [
-          "rozsáhlý román",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Povídka."
-      ],
-      [
-        4,
-        "Co je to romaneto?",
-        "prozaický útvar s fantastickým motivem",
-        [
-          "veršovaný román",
-          "divadelní hra",
-          "báseň"
-        ],
-        "Romaneto – Arbes."
-      ],
-      [
-        5,
-        "Co je to tragikomedie?",
-        "žánr na pomezí tragédie a komedie",
-        [
-          "čistá tragédie",
-          "čistá komedie",
-          "báseň"
-        ],
-        "Tragikomedie."
-      ],
-      [
-        5,
-        "Co je to drama absurdity?",
-        "divadlo s nelogickými dialogy a situacemi",
-        [
-          "historická hra",
-          "opera",
-          "balet"
-        ],
-        "Absurdní drama."
-      ],
-      [
-        5,
-        "Co je to sci-fi?",
-        "žánr o vědě a budoucnosti",
-        [
-          "pohádka",
-          "historický román",
-          "detektivka"
-        ],
-        "Sci-fi."
-      ],
-      [
-        5,
-        "Co je to dystopie?",
-        "varovný obraz špatné budoucnosti",
-        [
-          "idylický obraz",
-          "historický román",
-          "báseň"
-        ],
-        "Dystopie."
-      ],
-      [
-        5,
-        "Co je to dokumentární literatura?",
-        "texty založené na skutečných faktech",
-        [
-          "pohádky",
-          "fantasy",
-          "básně"
-        ],
-        "Literatura faktu."
-      ]
+      [1,"Co bývá v lyrice nejdůležitější?","vyjádření pocitů a nálad",["vysvětlení pravidel hry","rozvíjení složitého děje","popis pracovního postupu"],"V lyrice je v popředí prožitek, ne sled příhod."],
+      [1,"Co je pro epiku určující?","vyprávění děje s postavami",["zápis divadelních pokynů","samotná nálada bez událostí","výpočet příkladu"],"Do epiky patří třeba povídka, protože vypráví příběh."],
+      [1,"Jak nejlépe vymezíme drama jako literární druh?","literatura určená pro divadlo",["báseň","román","povídka"],"Drama nejčastěji představuje děj pomocí jednání a promluv postav."],
+      [2,"Co je to óda?","oslavná báseň",["žalozpěv","veršovaná pohádka","satira"],"Óda oslavuje určitou osobu, předmět nebo myšlenku."],
+      [2,"Jakou podobu má tradiční česká balada, například Erbenova Polednice?","lyrickoepická báseň s tragickým dějem",["veselá píseň","naučná báseň","divadelní hra"],"Balada bývá napínavá a má výraznou náladu i děj. Ten často vyústí v neštěstí."],
+      [2,"Co často spojuje pověst s určitou obcí nebo hradem?","vyprávění o jejich minulosti",["přesný jízdní řád","návod k vaření","seznam slovních druhů"],"V pověsti se mohou vzpomínky na minulost místa mísit s fantazií."],
+      [3,"Co je to novela?","kratší epický útvar se soustředěným dějem a často výraznou pointou",["rozsáhlý román","báseň","divadelní hra"],"Novela se obvykle soustředí na jednu hlavní událost s výrazným zvratem."],
+      [3,"Co je to epilog?","závěrečná část díla",["úvodní část","název kapitoly","seznam postav"],"Epilog uzavírá dílo. Může například ukázat osudy postav po skončení hlavního děje."],
+      [3,"Co je to monolog?","promluva jedné postavy",["rozhovor dvou postav","popis místa","název hry"],"Při monologu má slovo jediná postava. Může třeba nahlas přemýšlet."],
+      [3,"Co je to dialog?","rozhovor postav",["promluva jedné postavy","popis místa","název hry"],"V dialogu se střídají mluvčí, například když se jedna postava ptá a druhá odpovídá."],
+      [3,"Co jsou scénické poznámky?","pokyny autora pro režii a herce",["repliky postav","název hry","obsah"],"Scénické poznámky mohou určovat, kam herec půjde nebo jakou náladu má scéna mít."],
+      [4,"Co je to žánr?","typ literárního díla s charakteristickými znaky",["jméno autora","název knihy","počet stran"],"Žánr je užší skupina uvnitř literárního druhu. Třeba román je žánr epiky."],
+      [4,"Co je obvyklé pro starověký hrdinský epos, jako je Ílias?","rozsáhlá veršovaná skladba o hrdinech",["krátká báseň","povídka","divadelní hra"],"Epos rozvíjí příběh hrdinů v mnoha verších. Ílias líčí události u Tróje."],
+      [4,"O čem vypráví tradiční středověká legenda?","o životě a skutcích světce",["o přípravě pokrmu","o počasí v příštím týdnu","o pravidlech pravopisu"],"V legendách se objevují i zázraky připisované světcům."],
+      [4,"Co je to povídka?","kratší prozaický útvar s jedním příběhem",["rozsáhlý román","báseň","divadelní hra"],"Povídka je krátká próza s menším počtem postav. Často se soustředí na jednu příhodu."],
+      [4,"Co je to romaneto?","próza se zdánlivě záhadným dějem a rozumovým vysvětlením",["veršovaný román","divadelní hra","báseň"],"V romanetu udiví čtenáře zdánlivě nadpřirozený jev, pro který se zpravidla najde rozumné vysvětlení. Romaneta psal Jakub Arbes."],
+      [5,"Co je to tragikomedie?","žánr na pomezí tragédie a komedie",["čistá tragédie","čistá komedie","báseň"],"V tragikomedii se může smutek a vážnost mísit s humorem."],
+      [5,"Co je příznačné pro absurdní drama?","nelogické rozhovory a situace, v nichž se lidé nedokážou domluvit",["vysvětlení historických dat","soupis cizích slov","popis pracovního postupu"],"V absurdním dramatu mohou postavy vést rozhovor, a přesto si vůbec nerozumět."],
+      [5,"Jak se česky říká žánru sci-fi?","vědecká fantastika",["pohádka","historický román","detektivka"],"Sci-fi si třeba klade otázku, jak by vypadal život s technikou, která ještě neexistuje."],
+      [5,"Co je to dystopie?","obraz smyšlené společnosti, v níž se žije špatně",["idylický obraz","historický román","báseň"],"Dystopie často varuje před tím, jak by se společnost mohla vyvíjet. Nemusí se vždy odehrávat v budoucnosti."],
+      [5,"Co je to dokumentární literatura?","texty vycházející z doložených událostí a pramenů",["pohádky","fantasy","básně"],"Autoři dokumentární literatury pracují například s dopisy, deníky a dalšími svědectvími."]
     ]
   }
 };

@@ -2,73 +2,73 @@
 module.exports = {
   extra: {
     "dej-8-sjednoceni-nemecka-italie": [
-      [1,"Kdo sjednotil Německo v roce 1871?","Otto von Bismarck",["Wilhelm II.","Napoleon III.","Garibaldi"],"Bismarck."],
-      [1,"Kdo sjednotil Itálii?","Giuseppe Garibaldi (s Cavourem)",["Napoleon I.","Mussolini","Viktor Emanuel"],"Garibaldi a Cavour."],
-      [2,"Kde byl v roce 1871 vyhlášen německý císař?","ve Versailles",["v Berlíně","ve Vídni","v Paříži"],"Versailles 1871."],
-      [2,"Jak se jmenovala válka Pruska s Francií (1870–1871)?","prusko-francouzská válka",["Krymská válka","Napoleonské války","Třicetiletá válka"],"1870–1871."],
-      [3,"Který italský král se stal králem sjednocené Itálie?","Viktor Emanuel II.",["Umberto I.","Karel Albert","Napoleon"],"Viktor Emanuel II."],
-      [3,"Jaké město se stalo hlavním městem sjednocené Itálie?","Řím",["Milán","Neapol","Benátky"],"Řím 1871."],
-      [4,"Jaké bylo hlavní město Pruska?","Berlín",["Hamburk","Mnichov","Drážďany"],"Berlín."],
-      [4,"Jak se nazýval politický systém Německa do roku 1918?","císařství",["republika","monarchie s parlamentem","diktatura"],"Německé císařství."],
-      [5,"Jak se jmenoval sjednocený italský stát v 19. století?","Království Itálie",["Papežský stát","Sardinské království","Benátská republika"],"Království Itálie 1861."]
+      [1,"Kdo jako pruský ministerský předseda sehrál hlavní politickou roli při sjednocování Německa a stal se říšským kancléřem?","Otto von Bismarck",["Vilém I.","Giuseppe Garibaldi","Camillo Benso di Cavour"],"Otto von Bismarck vedl pruskou vládu. Roku 1871 se stal říšským kancléřem, zatímco císařem se stal Vilém I."],
+      [1,"Která dvojice spojovala při sjednocování Itálie vedení sardinské vlády a působení dobrovolníků v jižní Itálii, v tomto pořadí?","Camillo Benso di Cavour a Giuseppe Garibaldi",["Giuseppe Garibaldi a Camillo Benso di Cavour","Otto von Bismarck a Vilém I.","Giuseppe Mazzini a Viktor Emanuel II."],"Cavour vedl sardinskou vládu. Garibaldi se s dobrovolníky podílel na připojení jihoitalských území. Sjednocení bylo dílem více lidí."],
+      [2,"Ve kterém místě byl v roce 1871 pruský král Vilém I. prohlášen německým císařem?","ve Versailles",["v Berlíně","ve Vídni","v Paříži"],"Slavnost proběhla v Zrcadlovém sále zámku ve Versailles ve Francii, nikoli v Berlíně."],
+      [2,"Jak se jmenoval konflikt z let 1870–1871, na jehož konci vzniklo Německé císařství?","prusko-francouzská válka",["krymská válka","napoleonské války","třicetiletá válka"],"Během prusko-francouzské války se k severoněmeckým státům připojily jižní státy. Sjednocení bylo vyhlášeno v lednu 1871."],
+      [3,"Který panovník přešel od titulu sardinského krále k titulu krále Itálie v roce 1861?","Viktor Emanuel II.",["Vilém I.","František Josef I.","Napoleon III."],"Viktor Emanuel II. se stal prvním králem nového Italského království. Předtím vládl Sardinskému království."],
+      [3,"Které město se stalo hlavním městem Italského království v roce 1871 po Florencii?","Řím",["Turín","Benátky","Neapol"],"Prvním hlavním městem Italského království byl Turín. Po něm přišla Florencie a v roce 1871 Řím."],
+      [4,"Které město bylo sídlem pruských králů a později hlavním městem Německého císařství?","Berlín",["Hamburk","Mnichov","Drážďany"],"Berlín byl hlavním městem Pruska. Od roku 1871 byl také hlavním městem sjednoceného Německa."],
+      [4,"Jakou formu státu mělo sjednocené Německo v letech 1871 až 1918?","spolkovou monarchii v čele s císařem",["republiku s voleným prezidentem","městskou republiku","jednotný stát spravovaný italským králem"],"Německé císařství bylo spolkovým státem s císařem v čele. Monarchie skončila v roce 1918."],
+      [5,"Jak zní běžný český název státu vyhlášeného roku 1861 jako Regno d’Italia?","Italské království",["Italská republika","Sardinské království","Království obojí Sicílie"],"Roku 1861 bylo vyhlášeno Italské království. Jeho prvním panovníkem se stal Viktor Emanuel II."]
     ],
     "dej-8-kolonialismus-imperialismus": [
-      [1,"Co je kolonialismus?","ovládání jiných území a jejich obyvatel",["obchod s textilem","stavba silnic","výroba oceli"],"Kolonialismus."],
-      [1,"Která evropská země měla největší kolonie v Asii?","Británie",["Portugalsko","Švédsko","Nizozemsko"],"Britská Indie."],
-      [2,"Jak se nazývala britská kolonie v Indii?","Britská Indie",["Nová Guinea","Madagaskar","Filipíny"],"Britská Indie."],
-      [2,"Které afrického území se zmocnila Francie?","Alžírsko",["Egypt","Libye","Etiopie"],"Alžírsko."],
-      [3,"Jak se říkalo rozdělování Afriky mezi evropské velmoci?","kolonizace Afriky",["revoluce","konfederace","unie"],"Berlínská konference 1884–1885."],
-      [3,"Kde se konala konference o rozdělení Afriky?","Berlín",["Paříž","Londýn","Vídeň"],"Berlín 1884."],
-      [4,"Co je imperialismus?","politika dobývání území a moci",["obchod s textilem","kulturní výměna","mírová dohoda"],"Imperialismus."],
-      [4,"Která evropská země ovládala Kongo?","Belgie",["Španělsko","Itálie","Německo"],"Belgické Kongo."],
-      [5,"Co je koloniální nadvláda?","ovládání cizího území metropolí",["vlastní samospráva","mír mezi státy","volný obchod"],"Nadvláda."]
+      [1,"Co je kolonialismus?","ovládání jiných území a jejich obyvatel",["obchod s textilem","stavba silnic","výroba oceli"],"Kolonialismus znamená vytváření a ovládání kolonií. Koloniální mocnost v nich prosazuje své vlastní zájmy."],
+      [1,"Která evropská mocnost převzala v roce 1858 od Východoindické společnosti správu velké části indického subkontinentu?","Velká Británie",["Portugalsko","Španělsko","Nizozemsko"],"Britská koruna roku 1858 převzala správu dosavadních držav Východoindické společnosti. Začalo období britského rádže."],
+      [2,"Jak se v češtině označují území na indickém subkontinentu přímo spravovaná Brity před rozdělením roku 1947?","Britská Indie",["Francouzská Indočína","Belgické Kongo","Nizozemská východní Indie"],"Britská Indie byla pod britskou správou. Při rozdělení roku 1947 vznikly dva samostatné státy, Indie a Pákistán."],
+      [2,"Které z uvedených území v severní Africe ovládala před jeho osamostatněním v roce 1962 Francie?","Alžírsko",["Egypt","Súdán","Libye"],"Alžírsko bylo pod francouzskou nadvládou a nezávislost získalo v roce 1962."],
+      [3,"Jak se nazývá proces, při němž evropské velmoci na konci 19. století získávaly přímou správu nad africkými územími?","kolonizace Afriky",["sjednocení Afriky","dekolonizace Afriky","vytvoření africké federace"],"Berlínská konference v letech 1884–1885 upravila některá pravidla evropské expanze. Nerozdělila však sama všechna africká území."],
+      [3,"Ve kterém městě se roku 1885 podepsal závěrečný akt konference o obchodu v povodí Konga a koloniálních nárocích na africkém pobřeží?","v Berlíně",["v Paříži","ve Vídni","v Londýně"],"Závěrečný akt byl podepsán v Berlíně. Upravoval některé podmínky koloniálních nároků a přístup k obchodu v části Afriky."],
+      [4,"Jak se označuje politika rozšiřování nadvlády nad jinými zeměmi, která nemusí mít podobu přímého zakládání kolonií?","imperialismus",["neutralita","izolacionismus","místní samospráva"],"Imperialismus může zahrnovat přímou správu, ale také nepřímou politickou či hospodářskou nadvládu."],
+      [4,"Který evropský stát převzal v roce 1908 správu někdejšího Svobodného státu Kongo?","Belgie",["Francie","Německo","Portugalsko"],"Belgie převzala správu roku 1908. Sousední území kolem Brazzaville naproti tomu ovládala Francie."],
+      [5,"Co znamená koloniální nadvláda?","cizí mocnost rozhoduje o podřízeném území a jeho obyvatelích",["všechny místní obce získají plnou nezávislost","místní obyvatelé volí evropského panovníka","dvě města si vymění názvy"],"Koloniální nadvláda omezuje možnost místních obyvatel rozhodovat o vlastní zemi. Rozhodují o nich například úředníci vyslaní koloniální mocností."]
     ],
     "dej-8-obcanska-valka-usa": [
-      [1,"Občanská válka v USA probíhala v letech:","1861–1865",["1776–1783","1914–1918","1939–1945"],"Severní a Jižní státy."],
-      [1,"Který americký prezident vedl Sever během války?","Abraham Lincoln",["George Washington","Thomas Jefferson","Franklin Roosevelt"],"Lincoln."],
-      [2,"Jak se nazývaly jižní státy, které se odtrhly?","Konfederace",["Unie","Federace","Republika"],"Konfederace."],
-      [2,"Co zrušil Lincoln v roce 1863?","otroctví (Emancipační proklamace)",["daně","volební právo","soudy"],"Emancipační proklamace."],
+      [1,"Do kterého období spadá konflikt mezi Unií a Konfederací za prezidenta Lincolna?","1861–1865",["1776–1783","1914–1918","1939–1945"],"Americká občanská válka mezi Unií a Konfederací začala roku 1861 a skončila roku 1865."],
+      [1,"Který americký prezident, spojený s Unií, pronesl v roce 1863 proslulý projev v Gettysburgu?","Abraham Lincoln",["Thomas Jefferson","George Washington","James Madison"],"V gettysburském projevu se Abraham Lincoln odvolával na svobodu a rovnost."],
+      [2,"Který z názvů patří k jižnímu celku, v jehož čele stál Jefferson Davis?","Konfederované státy americké",["Spojené státy mexické","Spojené státy americké","Spojené království"],"Jižní státy, které se odtrhly od USA, vytvořily Konfederované státy americké. Zkráceně se mluví o Konfederaci."],
+      [2,"Jaký dosah měla Lincolnova Emancipační proklamace z roku 1863?","vyhlásila svobodu zotročených lidí ve vymezených oblastech odboje proti Unii",["zrušila otroctví bez výjimky v celých USA","všem občanům dala bez omezení volební právo","osvobodila pouze zotročené lidi v místech věrných Unii"],"Proklamace vymezila oblasti, na něž se vztahovala. Zrušení otroctví v celých USA zakotvil až 13. dodatek ústavy v roce 1865."],
       [3,"Jak se jmenovala bitva, která byla zlomem války v roce 1863?","Gettysburg",["Waterloo","Austerlitz","Lipsko"],"Gettysburg 1863."],
-      [3,"Kde Lincoln pronesl slavnou řeč v roce 1863?","Gettysburg",["Chicago","Washington","New York"],"Gettysburská adresa."],
+      [3,"Kde pronesl Abraham Lincoln roku 1863 slavný projev o svobodě a rovnosti, známý podle názvu města v Pensylvánii?","v Gettysburgu",["v Bostonu","v Chicagu","v Atlantě"],"Místem projevu byl Gettysburg. Anglické slovo „address“ zde znamená projev, ne poštovní adresu."],
       [4,"Kdo byl zavražděn v roce 1865?","Abraham Lincoln",["Washington","Jefferson","Roosevelt"],"Lincoln 1865."],
       [4,"Jak se nazývala organizace, která bojovala proti osvobozeným černochům?","Ku Klux Klan",["Sokol","Junkers","Hitlerjugend"],"KKK."],
-      [5,"Jaký dodatek ústavy zrušil otroctví?","13. dodatek",["1. dodatek","5. dodatek","19. dodatek"],"13. dodatek 1865."]
+      [5,"Které pořadí opatření odpovídá 13., 14. a 15. dodatku ústavy USA?","zrušení otroctví → stejná ochrana zákona → zákaz rasového omezování volebního práva",["stejná ochrana zákona → zrušení otroctví → zákaz rasového omezování volebního práva","zrušení otroctví → zákaz rasového omezování volebního práva → stejná ochrana zákona","zákaz rasového omezování volebního práva → stejná ochrana zákona → zrušení otroctví"],"Třináctý dodatek se týká zrušení otroctví, čtrnáctý rovné ochrany podle zákona a patnáctý zákazu určitých forem diskriminace při hlasování."]
     ],
     "dej-8-vynalezy-19-stoleti": [
-      [1,"Který vynález umožnil rychlou komunikaci na dálku?","telegraf",["kalkulačka","rádio","televize"],"Telegraf."],
-      [2,"Co vynalezl Thomas Edison?","žárovku",["telegraf","parní stroj","kolo"],"Žárovka."],
-      [2,"Který vynález poháněl lodě a vlaky v 19. století?","parní stroj",["elektromotor","spalovací motor","zážehový motor"],"Parní stroj."],
-      [4,"Kdo položil základy moderní genetiky (hrachové pokusy)?","Gregor Mendel",["Louis Pasteur","Robert Koch","Darwin"],"Mendel."],
-      [4,"Kdo objevil princip očkování proti vzteklině?","Louis Pasteur",["Robert Koch","Mendel","Edison"],"Pasteur."],
-      [5,"Kdo vynalezl fotografii v podobě daguerrotypie?","Louis Daguerre",["Bell","Edison","Nobel"],"Daguerre 1839."]
+      [1,"Kterým přístrojem se v 19. století posílaly zprávy v Morseově abecedě po drátě?","elektrickým telegrafem",["fonografem","kinematografem","fotoaparátem"],"Elektrický telegraf přenášel zprávy pomocí signálů. Jejich kombinace mohly odpovídat znakům Morseovy abecedy."],
+      [2,"Který světelný zdroj se žhaveným vláknem pomohl Thomas Edison zdokonalit?","žárovku",["petrolejovou lampu","svíčku","plynovou lampu"],"Žárovka svítí díky žhavenému vláknu. Na jejím vývoji se podílel Edisonův tým i další vynálezci."],
+      [2,"Který motor využíval vodní páru k pohonu mnoha lodí a vlaků v 19. století?","parní stroj",["elektromotor","zážehový motor","vznětový motor"],"Parní stroj převádí energii vodní páry na mechanickou práci. Sloužil například v parnících a lokomotivách."],
+      [4,"Který brněnský přírodovědec formuloval pravidla dědičnosti na základě pozorování hrachu?","Gregor Mendel",["Louis Pasteur","Robert Koch","Darwin"],"Gregor Mendel patří mezi zakladatele genetiky. Výsledky svého výzkumu představil v Brně roku 1865."],
+      [4,"Který francouzský vědec je spojen s očkováním Josepha Meistera proti vzteklině v 19. století?","Louis Pasteur",["Robert Koch","Mendel","Edison"],"První úspěšné očkování Josepha Meistera v roce 1885 je spojeno se jménem Louise Pasteura a s jeho spolupracovníky."],
+      [5,"Kdo roku 1839 představil raný fotografický postup dnes známý jako daguerrotypie?","Louis Daguerre",["Bell","Edison","Nobel"],"Jméno postupu připomíná Louise Daguerra. Historie fotografie však zahrnuje i další průkopníky, například Josepha Nicéphora Niépce."]
     ],
     "dej-9-vznik-csr": [
-      [2,"Československo bylo uznáno Dohodou v roce:","1920",["1918","1939","1945"],"Uznání 1920."],
-      [2,"Který ministr zahraničí se zasloužil o mezinárodní postavení ČSR?","Edvard Beneš",["Tomáš Masaryk","Karel Kramář","Milan Štefánik"],"Beneš."],
-      [3,"Kdo byl slovenský generál, který se zasloužil o vznik ČSR?","Milan Rastislav Štefánik",["Ludvík Svoboda","Josef Šnejdárek","Jan Syrový"],"Štefánik."],
-      [3,"Jak se jmenovala první ústava Československa?","Ústavní listina 1920",["Ústava 1948","Ústava 1960","Ústava 1992"],"Ústavní listina 1920."],
+      [2,"Co v procesu mezinárodního uznávání Československa předcházelo uzavření Trianonské smlouvy roku 1920?","uznávání Československé národní rady spojeneckými vládami v roce 1918",["přijetí Mnichovské dohody","vznik druhé republiky","zvolení Edvarda Beneše prezidentem"],"Spojenci uznávali Československou národní radu už roku 1918. Roku 1920 se v Trianonu řešily mimo jiné hranice s Maďarskem."],
+      [2,"Který prvorepublikový ministr zahraničí se v roce 1935 stal prezidentem Československa?","Edvard Beneš",["Tomáš Masaryk","Karel Kramář","Milan Štefánik"],"Edvard Beneš vedl zahraniční politiku první republiky. V roce 1935 vystřídal v prezidentském úřadu T. G. Masaryka."],
+      [3,"Který slovenský astronom a generál spolupracoval s Masarykem a Benešem na vzniku československého státu?","Milan Rastislav Štefánik",["Ludvík Svoboda","Josef Šnejdárek","Jan Syrový"],"Milan Rastislav Štefánik byl slovenský astronom a francouzský generál. Spolu s Masarykem a Benešem působil v Československé národní radě."],
+      [3,"Jak se nazýval ústavní předpis přijatý 13. listopadu 1918 před definitivní ústavní listinou z roku 1920?","prozatímní ústava",["Mnichovská dohoda","Pittsburská dohoda","Washingtonská deklarace"],"Dne 13. listopadu 1918 byla přijata prozatímní ústava. Ústavní listina z roku 1920 tedy nebyla prvním ústavním předpisem republiky."],
       [4,"Jaké nové státy vznikly po rozpadu Rakouska-Uherska kromě ČSR?","Polsko, Maďarsko, Rakousko, Jugoslávie",["Švédsko","Norsko","Finsko"],"Nástupnické státy."],
-      [4,"Které město bylo nově sídlem vlády ČSR?","Praha",["Brno","Bratislava","Košice"],"Praha."],
+      [4,"Které město bylo sídlem první československé vlády roku 1918?","Praha",["Brno","Bratislava","Košice"],"První československá vláda vedená Karlem Kramářem sídlila v Praze. Praha byla také hlavním městem nového státu."],
     ],
     "dej-9-mezivalecne-csr": [
       [1,"Kdo byl prvním prezidentem ČSR?","Tomáš Garrigue Masaryk",["Edvard Beneš","Klement Gottwald","Václav Havel"],"Masaryk 1918–1935."],
-      [1,"Který prezident následoval Masaryka?","Edvard Beneš",["Klement Gottwald","Antonín Zápotocký","Ludvík Svoboda"],"Beneš 1935."],
-      [2,"Jak se nazývala ekonomická krize ve 30. letech v ČSR?","hospodářská krize",["válka","revoluce","sucho"],"Krize 1929–1933."],
-      [2,"Kdy se konaly volby v ČSR, které vyhrála Československá sociální demokracie?","1920",["1938","1948","1946"],"Volby 1920."],
-      [3,"Jak se jmenovalo pohraniční pohoří, kde byla vybudována obranná linie?","Sudety",["Krkonoše","Šumava","Tatry"],"Sudety."],
+      [1,"Kdo v roce 1935 následoval T. G. Masaryka v prezidentském úřadu?","Edvard Beneš",["Klement Gottwald","Antonín Zápotocký","Ludvík Svoboda"],"Po Masarykově odstoupení byl v prosinci 1935 prezidentem zvolen Edvard Beneš."],
+      [2,"Která dvojice jevů je pro Československo na počátku 30. let typická v souvislosti s velkou hospodářskou krizí?","pokles výroby a růst nezaměstnanosti",["růst výroby a zánik nezaměstnanosti","soustavný růst vývozu a nedostatek pracovníků","zánik průmyslu a návrat všech obyvatel k zemědělství"],"Krize omezila odbyt výrobků. Podniky snižovaly výrobu a rostl počet nezaměstnaných."],
+      [2,"Ve kterém roce získala československá sociální demokracie nejvíce hlasů v prvních volbách do Poslanecké sněmovny nového státu?","1920",["1938","1948","1946"],"První volby do československé Poslanecké sněmovny proběhly v roce 1920. Nejsilnější stranou se stala sociální demokracie."],
+      [3,"Jaké dobové politické označení se v souvislosti s Mnichovskou dohodou užívá pro převážně německy osídlené pohraniční oblasti českých zemí?","Sudety",["Podkarpatská Rus","Haná","Polabí"],"V dobovém politickém významu označovaly Sudety převážně německy osídlené pohraničí. Nešlo o přesný název jediného pohoří."],
       [4,"Co bylo Hlinkovou gardou?","fašistická polovojenská organizace na Slovensku",["sportovní spolek","odborová organizace","univerzita"],"Hlinkova garda."],
-      [4,"Jak se nazývá nejvyšší zákonodárný orgán ČSR?","Národní shromáždění",["Senát","Sněm","Ústavní soud"],"Národní shromáždění."],
-      [5,"Kdy byl podepsán Mnichovský diktát?","29. září 1938",["1. září 1939","15. března 1939","28. října 1918"],"Mnichov 1938."]
+      [4,"Který dvoukomorový orgán vykonával podle ústavní listiny z roku 1920 zákonodárnou moc v Československu?","Národní shromáždění",["Národní výbor","vláda republiky","Nejvyšší soud"],"Národní shromáždění tvořily dvě komory, Poslanecká sněmovna a Senát. Zákonodárnou pravomoc mělo jako celek."],
+      [5,"V průběhu které noci završili představitelé čtyř mocností jednání o Mnichovské dohodě?","z 29. na 30. září 1938",["z 28. na 29. října 1918","z 31. prosince 1937 na 1. ledna 1938","z 14. na 15. března 1939"],"Jednání v Mnichově proběhlo 29. září a skončilo v noci na 30. září roku 1938. Rozlišení obou dnů vysvětluje rozdíl mezi datem dokumentu a okamžikem podpisu."]
     ],
     "dej-9-druha-svetova-valka": [
       [1,"Druhá světová válka začala v roce:","1939",["1914","1945","1918"],"1. 9. 1939."],
       [1,"Kdo napadl Polsko 1. září 1939?","Německo",["Sovětský svaz","Itálie","Francie"],"Invaze do Polska."],
-      [2,"Jak se nazývala okupace ČSR od roku 1939?","Protektorát Čechy a Morava",["Hitlerův stát","Říše","Sudety"],"Protektorát."],
-      [2,"Kdo byl říšským protektorem v Praze?","Reinhard Heydrich",["Konstantin von Neurath","Himmler","Goebbels"],"Heydrich 1941."],
+      [2,"Jak se nazýval útvar zřízený nacistickým Německem v části českých zemí v roce 1939?","Protektorát Čechy a Morava",["Slovenský stát","Německé císařství","Rakousko-Uhersko"],"Protektorát Čechy a Morava byl podřízen nacistickému Německu. Nezahrnoval celé území bývalého Československa."],
+      [2,"Kterou funkci v Protektorátu Čechy a Morava zastával Reinhard Heydrich od roku 1941?","zastupující říšský protektor",["státní prezident","předseda československé exilové vlády","britský premiér"],"Reinhard Heydrich byl jmenován zastupujícím říšským protektorem. Důležité je přesné označení zástupné funkce."],
       [3,"Jak se jmenovala atentátní operace na Heydricha?","Operace Anthropoid",["Operace Dunaj","Operace Bouře","Operace Jaro"],"Anthropoid 1942."],
       [3,"Kde se odehrál vrcholný boj Rudé armády v roce 1943?","Stalingrad",["Moskva","Kyjev","Leningrad"],"Stalingrad."],
-      [4,"Jak se jmenoval hlavní spojenecký vůdce proti Německu za 2. sv. války?","Winston Churchill",["Charles de Gaulle","Franklin Roosevelt","Josef Stalin"],"Churchill."],
-      [5,"Kdy vyhlásily Spojené státy vstup do války?","1941",["1939","1943","1945"],"Pearl Harbor 1941."]
+      [4,"Ve kterém pořadí zastávali tito britští politici funkci premiéra mezi lety 1939 a 1945?","Neville Chamberlain → Winston Churchill → Clement Attlee",["Winston Churchill → Neville Chamberlain → Clement Attlee","Clement Attlee → Winston Churchill → Neville Chamberlain","Neville Chamberlain → Clement Attlee → Winston Churchill"],"Chamberlaina vystřídal v roce 1940 Churchill. Po volbách v roce 1945 nastoupil Attlee."],
+      [5,"Ve kterém roce vstoupily Spojené státy do druhé světové války?","1941",["1939","1943","1945"],"Spojené státy se přímo účastnily války od roku 1941. Materiální pomoc spojencům poskytovaly už před svým vstupem."]
     ]
   }
 };

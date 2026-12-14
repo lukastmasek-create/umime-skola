@@ -101,17 +101,7 @@ module.exports = {
         ],
         "x + 1 = 5 → x = 4."
       ],
-      [
-        4,
-        "Řeš rovnici 2x − 3 = x + 5.",
-        "8",
-        [
-          "2",
-          "3",
-          "−8"
-        ],
-        "x = 8."
-      ],
+      [4,"Řeš rovnici 2x − 3 = x + 5.","8",["2","3","−8"],"Od obou stran odečteme x: x − 3 = 5. Pak přičteme 3 a dostaneme x = 8. Zkouška: 2 · 8 − 3 = 8 + 5 = 13."],
       [
         4,
         "Řeš rovnici 6 − x = 2x.",
@@ -158,270 +148,30 @@ module.exports = {
       ]
     ],
     "prir-ekosystemy": [
-      [
-        1,
-        "Který organismus je producent?",
-        "smrk",
-        [
-          "srna",
-          "liška",
-          "houba"
-        ],
-        "producent – zelená rostlina."
-      ],
-      [
-        1,
-        "Který organismus je konzument?",
-        "srna",
-        [
-          "bříza",
-          "smrk",
-          "borovice"
-        ],
-        "konzument – přijímá potravu."
-      ],
-      [
-        1,
-        "Kde žije kapr?",
-        "v rybníce",
-        [
-          "v lese",
-          "na louce",
-          "v půdě"
-        ],
-        "kapr – vodní ekosystém."
-      ],
-      [
-        1,
-        "Co roste na poli, které obdělává člověk?",
-        "obilí",
-        [
-          "buky",
-          "kapradiny",
-          "řasy"
-        ],
-        "pole – obilí, řepka."
-      ],
-      [
-        1,
-        "Které zvíře žije v našem lese?",
-        "jelen",
-        [
-          "kapr",
-          "kráva",
-          "velbloud"
-        ],
-        "jelen – les."
-      ],
-      [
-        1,
-        "Kteří živočichové žijí v půdě a rozkládají listí?",
-        "žížaly",
-        [
-          "kapři",
-          "srnci",
-          "motýli"
-        ],
-        "žížaly – půdní rozkladači."
-      ],
-      [
-        2,
-        "Kteří organismy patří mezi rozkladače?",
-        "houby a bakterie",
-        [
-          "stromy a keře",
-          "srnci a jeleni",
-          "kapři a štiky"
-        ],
-        "rozkladači – houby, bakterie."
-      ],
-      [
-        2,
-        "Co je predátor?",
-        "živočich, který loví jiné živočichy",
-        [
-          "živočich, který se živí rostlinami",
-          "rostlina lovící hmyz",
-          "organismus rozkládající listí"
-        ],
-        "predátor – dravec."
-      ],
-      [
-        2,
-        "Co je kořist?",
-        "živočich, kterého predátor loví",
-        [
-          "živočich, který loví",
-          "rostlina na pastvě",
-          "odumřelá hmota"
-        ],
-        "kořist – lovený živočich."
-      ],
-      [
-        2,
-        "Čím se živí býložravec?",
-        "rostlinami",
-        [
-          "masem",
-          "hmyzem",
-          "houbami a bakteriemi"
-        ],
-        "býložravec – rostlinná potrava."
-      ],
-      [
-        2,
-        "Co je všežravec?",
-        "živočich živící se rostlinnou i živočišnou potravou",
-        [
-          "živočich živící se jen masem",
-          "živočich živící se jen rostlinami",
-          "organismus rozkládající odpad"
-        ],
-        "např. prase divoké."
-      ],
-      [
-        3,
-        "Jak se nazývá ekosystém stojaté vody?",
-        "rybník",
-        [
-          "potok",
-          "pramen",
-          "řeka"
-        ],
-        "stojatá voda – rybník, jezero."
-      ],
-      [
-        3,
-        "Co je lesní patro?",
-        "vrstva porostu v lese",
-        [
-          "věk stromů",
-          "druh půdy",
-          "množství srážek"
-        ],
-        "patro bylinné, keřové, stromové."
-      ],
-      [
-        3,
-        "Co je step?",
-        "travnatý ekosystém s malým množstvím srážek",
-        [
-          "vlhký tropický les",
-          "vodní ekosystém",
-          "horský smrkový les"
-        ],
-        "step – traviny."
-      ],
-      [
-        3,
-        "Co je deštný prales?",
-        "teplý a vlhký les s vysokou biodiverzitou",
-        [
-          "suchý travnatý porost",
-          "jehličnatý les mírného pásu",
-          "vodní nádrž s rybami"
-        ],
-        "tropy – deštný prales."
-      ],
-      [
-        4,
-        "Co je potravní pyramida?",
-        "znázornění potravních vztahů po úrovních",
-        [
-          "seznam druhů v rezervaci",
-          "mapa lesních cest",
-          "graf srážek"
-        ],
-        "trofické úrovně."
-      ],
-      [
-        4,
-        "Proč je v potravním řetězci méně predátorů než kořisti?",
-        "mezi úrovněmi se ztrácí energie",
-        [
-          "predátoři se nerozmnožují",
-          "kořist má více potravy",
-          "predátoři žijí déle"
-        ],
-        "10 % energie přechází dál."
-      ],
-      [
-        4,
-        "Co je introdukce druhu?",
-        "zavlečení nepůvodního druhu do území",
-        [
-          "vymizení druhu",
-          "ochrana druhu",
-          "křížení dvou plemen"
-        ],
-        "nepůvodní druh – invaze."
-      ],
-      [
-        4,
-        "Proč může zavlečený druh ohrozit původní ekosystém?",
-        "nemá tu přirozené nepřátele a přemnoží se",
-        [
-          "nedokáže se rozmnožovat",
-          "živí se jen odumřelým listím",
-          "okamžitě hyne"
-        ],
-        "např. bolševník, norek americký."
-      ],
-      [
-        4,
-        "Co je monokultura?",
-        "porost tvořený jediným druhem",
-        [
-          "směs mnoha druhů",
-          "přirozený prales",
-          "chráněné území"
-        ],
-        "monokultura – náchylnost k škůdcům."
-      ],
-      [
-        5,
-        "Co je eutrofizace vody?",
-        "obohacení vody živinami a přemnožení řas",
-        [
-          "ochlazení vody",
-          "vysychání nádrže",
-          "okyselení vody kyselinami"
-        ],
-        "přebytek dusíku a fosforu."
-      ],
-      [
-        5,
-        "Co je bioindikátor?",
-        "organismus ukazující kvalitu prostředí",
-        [
-          "přístroj na měření pH",
-          "chemický přípravek",
-          "druh chovaný v ZOO"
-        ],
-        "např. lišejníky."
-      ],
-      [
-        5,
-        "Co je klimax?",
-        "závěrečné stádium vývoje společenstva",
-        [
-          "první stádium sukcese",
-          "úplné vymizení druhů",
-          "umělé vysazení porostu"
-        ],
-        "klimax – rovnovážné stadium."
-      ],
-      [
-        5,
-        "Co vyjadřuje ekologická stopa?",
-        "míru zatížení prostředí člověkem",
-        [
-          "počet druhů v území",
-          "množství srážek",
-          "stáří porostu"
-        ],
-        "ekologická stopa – plocha na osobu."
-      ]
+      [1,"Který organismus je producent?","smrk",["srna","liška","houba"],"Smrk je zelená rostlina. Díky fotosyntéze může vyrábět vlastní organické látky."],
+      [1,"Který organismus je konzument?","srna",["bříza","smrk","borovice"],"Srna přijímá organické látky z potravy. Všechny ostatní možnosti jsou zelené stromy."],
+      [1,"Ve kterém z těchto prostředí se běžně pohybuje kapr?","v rybníce",["v lese","na louce","v půdě"],"Kapr je sladkovodní ryba. V rybníce má vodu potřebnou k životu i potravu."],
+      [1,"Kterou z nabízených skupin rostlin zemědělci běžně pěstují na poli pro sklizeň zrna?","obilí",["buky","kapradiny","řasy"],"Pšenice a ječmen patří mezi obilí. Jejich zrna se sklízejí na poli."],
+      [1,"Které zvíře ze seznamu patří mezi typické velké obyvatele českých lesů?","jelen",["kapr","kráva","velbloud"],"Jelen evropský se pohybuje v lesích a za potravou vychází také na louky."],
+      [1,"Kteří živočichové v půdě pomáhají rozkladu tím, že požírají a rozmělňují zbytky listů?","žížaly",["kapři","srnci","motýli"],"Žížaly rozdrobením listů pomáhají jejich dalšímu rozkladu. Na něm se podílejí také houby a bakterie."],
+      [2,"Ve které dvojici najdeme mnoho druhů, které v ekosystému působí jako rozkladači?","houby a bakterie",["stromy a keře","srnci a jeleni","kapři a štiky"],"Řada hub a bakterií rozkládá odumřelou organickou hmotu. Ne všechny druhy těchto skupin však mají tutéž úlohu."],
+      [2,"Který živočich je v uvedeném příkladu predátorem jiného živočicha?","liška, která loví myš",["srna, která spásá trávu","housenka, která okusuje listy","motýl, který saje nektar"],"Liška loví živočišnou kořist. Predátorem je v tomto vztahu liška a kořistí myš."],
+      [2,"Co označujeme ve vztahu predátora a kořisti slovem kořist?","živočich, kterého predátor loví",["živočich, který loví","rostlina na pastvě","odumřelá hmota"],"Jestliže sýkora loví housenku, právě housenka je její kořistí. Predátorem je v tomto vztahu sýkora."],
+      [2,"Čím se živí býložravec?","rostlinami",["masem","hmyzem","houbami a bakteriemi"],"Býložravec se živí rostlinnou potravou, například listy nebo trávou."],
+      [2,"Co je všežravec?","živočich živící se rostlinnou i živočišnou potravou",["živočich živící se jen masem","živočich živící se jen rostlinami","organismus rozkládající odpad"],"Všežravé prase divoké může jíst například žaludy i drobné živočichy. Přijímá tak oba druhy potravy."],
+      [3,"Který příklad patří mezi ekosystémy převážně stojaté vody?","rybník",["potok","pramen","řeka"],"Rybník je nádrž s převážně stojatou vodou. Potokem a řekou voda zřetelně proudí."],
+      [3,"Co je lesní patro?","vrstva porostu v lese",["věk stromů","druh půdy","množství srážek"],"Lesní porost je uspořádán do výškových vrstev. Keřové patro leží mezi bylinným a stromovým patrem."],
+      [3,"Co je step?","travnatý ekosystém s malým množstvím srážek",["vlhký tropický les","vodní ekosystém","horský smrkový les"],"Na stepi převládají trávy a je zde méně stromů než v lese. Důležitou úlohu má omezené množství srážek."],
+      [3,"Který popis nejlépe odpovídá tropickému deštnému pralesu?","teplý a vlhký les s vysokou biodiverzitou",["suchý travnatý porost","jehličnatý les mírného pásu","vodní nádrž s rybami"],"Tropické deštné pralesy dostávají hodně srážek a bývají velmi druhově bohaté. Deštné lesy ale existují i mimo tropy."],
+      [4,"Co znázorňuje ekologická pyramida energie?","množství energie přenášené jednotlivými potravními úrovněmi",["seznam druhů v rezervaci","mapa lesních cest","graf srážek"],"Základnu této pyramidy tvoří producenti. K dalším úrovním se dostane jen část energie z úrovně předchozí."],
+      [4,"Proč mají v potravním řetězci vrcholoví predátoři obvykle k dispozici méně energie než býložravci?","na další potravní úroveň se přenese jen část energie",["každý predátor dokáže energii sám vytvářet","energie se při každém přenosu vždy zdvojnásobí","býložravci nevyužívají žádnou energii"],"Organismy spotřebují část energie pro životní děje a část se uvolní jako teplo. Podíl předaný dál není vždy přesně deset procent."],
+      [4,"Co znamená introdukce nepůvodního druhu?","přenesení druhu člověkem mimo oblast jeho přirozeného výskytu",["vymizení druhu","ochrana druhu","křížení dvou plemen"],"Introdukce může být úmyslná i neúmyslná. Ne každý přenesený druh se pak chová invazně."],
+      [4,"Který jev může vysvětlit, proč se některý zavlečený druh rychle rozšíří a vytlačuje druhy původní?","v novém území ho méně omezují přirození nepřátelé",["nedokáže se rozmnožovat","živí se jen odumřelým listím","okamžitě hyne"],"Když určitý druh má méně přirozených nepřátel, může snáze růst jeho početnost. Neplatí to však automaticky pro každý nepůvodní druh."],
+      [4,"Který popis odpovídá zemědělské monokultuře?","porost tvořený jediným druhem",["směs mnoha druhů","přirozený prales","chráněné území"],"Na pozemku s monokulturou se pěstuje jediný druh plodiny. Příkladem je pole osázené pouze kukuřicí."],
+      [5,"Do rybníka se dlouho dostává nadbytek živin. Jak pojmenujeme samotné obohacování vody těmito živinami?","eutrofizace",["okyselování","vysychání","vypařování"],"Zvýšený přísun živin může vést k nadměrnému růstu řas. Tento růst je jeden z možných následků eutrofizace."],
+      [5,"Výskyt určitého citlivého druhu lišejníku pomáhá posoudit kvalitu ovzduší. Co je v tomto případě bioindikátor?","sledovaný lišejník",["přístroj na měření vlhkosti","mapa sledovaného území","datum pozorování"],"Bioindikátorem je organismus, podle jehož přítomnosti, nepřítomnosti nebo stavu lze usuzovat na vlastnosti prostředí."],
+      [5,"Jak se v klasickém modelu sukcese nazývá poměrně stálé pozdní stadium vývoje společenstva?","klimax",["první osídlení","migrace","potravní síť"],"Klimax je v tomto modelu relativně ustálené stadium. Společenstvo se stále může měnit například po vichřici."],
+      [5,"Proč se ekologická stopa může vyjadřovat v globálních hektarech?","odhaduje biologicky produktivní plochu potřebnou pro spotřebu zdrojů a pohlcování části odpadů",["měří pouze podlahovou plochu bytu","zjišťuje výhradně počet obyvatel","vyjadřuje výšku zemského povrchu"],"Globální hektar představuje biologicky produktivní plochu se světově průměrnou produktivitou. Stopa tak umožňuje porovnat nároky na přírodní zdroje."]
     ]
   }
 };

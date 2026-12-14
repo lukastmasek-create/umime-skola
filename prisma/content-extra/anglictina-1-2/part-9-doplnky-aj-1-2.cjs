@@ -24,7 +24,7 @@ module.exports = {
     "aj-1-body": [
       [1, "Jak se řekne anglicky „hlava“?", "head", ["hand", "foot", "knee"], "Hlava = head."],
       [2, "Jak se řekne anglicky „nos“?", "nose", ["mouth", "ear", "eye"], "Nos = nose."],
-      [3, "Jak se řekne anglicky „noha“?", "leg", ["arm", "hand", "finger"], "Noha = leg."],
+      [3,"Jak se anglicky řekne „noha“ jako celá dolní končetina?","leg",["arm","hand","finger"],"Pro celou dolní končetinu použij leg. Foot označuje část od kotníku dolů."],
     ],
     "aj-1-fruit": [
       [1, "Jak se řekne anglicky „jablko“?", "apple", ["banana", "orange", "pear"], "Jablko = apple."],
@@ -42,7 +42,7 @@ module.exports = {
       [3, "Jak se řekne anglicky „židle“?", "chair", ["table", "door", "window"], "Židle = chair."],
     ],
     "aj-1-hello": [
-      [1, "Jak se řekne anglicky „ahoj“?", "hello", ["goodbye", "please", "thanks"], "Ahoj = hello."],
+      [1,"Jak se při setkání řekne anglicky „ahoj“?","hello",["goodbye","please","thanks"],"Hello řekneš při setkání. Při odchodu by se hodilo goodbye."],
       [2, "Jak se řekne anglicky „na shledanou“?", "goodbye", ["hello", "sorry", "yes"], "Na shledanou = goodbye."],
       [3, "Jak se řekne anglicky „děkuji“?", "thank you", ["please", "sorry", "good night"], "Děkuji = thank you."],
     ],
@@ -74,7 +74,7 @@ module.exports = {
     "aj-2-weather": [
       [1, "Jak se řekne anglicky „prší“?", "It's raining.", ["It's snowing.", "It's sunny.", "It's windy."], "Prší = It's raining."],
       [2, "Jak se řekne anglicky „sníh“?", "snow", ["rain", "wind", "cloud"], "Sníh = snow."],
-      [3, "Jak se řekne anglicky „slunečno“?", "sunny", ["cloudy", "foggy", "stormy"], "Slunečno = sunny."],
+      [3,"Které slovo popisuje počasí ve větě „Je slunečno.“? Vyber anglické přídavné jméno.","sunny",["hot","rainy","cloudy"],"„It’s sunny.“ znamená „Je slunečno.“ Ve spojení „a sunny day“ popisuješ slunečný den."],
     ],
     "aj-2-feelings": [
       [1, "Jak se řekne anglicky „šťastný“?", "happy", ["sad", "angry", "tired"], "Šťastný = happy."],
@@ -87,7 +87,7 @@ module.exports = {
       [3, "Jak se řekne anglicky „neděle“?", "Sunday", ["Saturday", "Monday", "Friday"], "Neděle = Sunday."],
     ],
     "aj-2-this-is": [
-      [1, "Která věta je správná? (To je moje taška.)", "This is my bag.", ["This are my bag.", "This am my bag.", "This be my bag."], "U jednotného čísla se používá is."],
+      [1,"Která věta je správná? (To je moje taška.)","This is my bag.",["This are my bag.","This am my bag.","This be my bag."],"This zastupuje jednu věc. Ve spojení this is používáme správný tvar slovesa be pro třetí osobu jednotného čísla."],
       [2, "Jak se zeptáš „Co je to?“?", "What is it?", ["Where is it?", "Who is it?", "How is it?"], "Co je to? = What is it?"],
       [3, "Která věta znamená „Je to pes.“?", "It is a dog.", ["It am a dog.", "It are a dog.", "It have a dog."], "It is = je to."],
     ],

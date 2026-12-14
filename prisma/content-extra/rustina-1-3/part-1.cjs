@@ -2,17 +2,7 @@
 module.exports = {
   extra: {
   "rj-1-privet-slova": [
-    [
-      1,
-      "Jak se rusky řekne: promiň?",
-      "извините",
-      [
-        "спасибо",
-        "привет",
-        "да"
-      ],
-      "Извините znamená promiň."
-    ],
+    [1,"Paní učitelce vykáš a chceš se omluvit. Jak vyjádříš rusky „promiňte“?","извините",["извини","спасибо","привет"],"„Извините“ znamená „promiňte“. Při tykání jednomu kamarádovi bys použil „извини“."],
     [
       1,
       "Jak se rusky řekne: dobrý večer?",
@@ -79,17 +69,7 @@ module.exports = {
       ],
       "Добрый вечер znamená dobrý večer."
     ],
-    [
-      4,
-      "Co znamená извините?",
-      "promiň",
-      [
-        "děkuji",
-        "prosím",
-        "ahoj"
-      ],
-      "Извините znamená promiň."
-    ],
+    [4,"V rozhovoru zazní „извините“. Jak tomu rozumíš česky?","promiňte",["ano","ne","dobré ráno"],"„Извините“ znamená „promiňte“. Při tykání jednomu kamarádovi bys použil „извини“."],
     [
       5,
       "Co znamená здравствуйте?",
@@ -114,17 +94,7 @@ module.exports = {
     ]
   ],
   "rj-1-chisla-1-10": [
-    [
-      1,
-      "Jak se rusky řekne: nula?",
-      "ноль",
-      [
-        "один",
-        "десять",
-        "два"
-      ],
-      "Ноль je nula."
-    ],
+    [1,"Jak přečteš rusky číslo 1?","один",["два","три","четыре"],"Číslo 1 se rusky čte „один“."],
     [
       1,
       "Jak se rusky řekne: první?",
@@ -496,17 +466,7 @@ module.exports = {
     ]
   ],
   "rj-2-frukty-ovoshchi": [
-    [
-      1,
-      "Jak se rusky řekne: hrozen?",
-      "виноград",
-      [
-        "груша",
-        "вишня",
-        "клубника"
-      ],
-      "Виноград je hrozen."
-    ],
+    [1,"Které ruské slovo označuje „hroznové víno“ jako ovoce?","виноград",["груша","вишня","клубника"],"Виноград označuje hroznové víno. Jeden hrozen se dá přesněji vyjádřit jako гроздь винограда."],
     [
       1,
       "Jak se rusky řekne: pomeranč?",
@@ -595,17 +555,7 @@ module.exports = {
       ],
       "Абрикос je meruňka."
     ],
-    [
-      5,
-      "Co znamená виноград?",
-      "hrozen",
-      [
-        "třešeň",
-        "švestka",
-        "jahoda"
-      ],
-      "Виноград je hrozen."
-    ]
+    [5,"Co označuje „виноград“ mezi druhy ovoce?","hroznové víno",["třešeň","švestka","jahoda"],"Виноград je hroznové víno. Jednotlivá bobule se nazývá виноградина."]
   ],
   "rj-2-shkolnye-veshchi": [
     [
@@ -753,17 +703,7 @@ module.exports = {
       ],
       "Девятнадцать je devatenáct."
     ],
-    [
-      3,
-      "Kolik je двенадцать минус два?",
-      "десять",
-      [
-        "одиннадцать",
-        "девять",
-        "восемь"
-      ],
-      "12 − 2 = 10."
-    ],
+    [3,"Který výsledek má příklad „шестнадцать минус два“?","четырнадцать",["одиннадцать","тринадцать","пятнадцать"],"„шестнадцать минус два“ = 14. Výsledek se rusky čte „четырнадцать“."],
     [
       3,
       "Kolik je одиннадцать плюс девять?",
@@ -775,39 +715,9 @@ module.exports = {
       ],
       "11 + 9 = 20."
     ],
-    [
-      4,
-      "Jak se rusky řekne: dvacet jedna?",
-      "двадцать один",
-      [
-        "двадцать два",
-        "двадцать",
-        "одиннадцать"
-      ],
-      "Двадцать один je dvacet jedna."
-    ],
-    [
-      5,
-      "Co znamená двадцать два?",
-      "dvacet dva",
-      [
-        "dvanáct dva",
-        "dvacet tři",
-        "dva dvacet"
-      ],
-      "Двадцать два je dvacet dva."
-    ],
-    [
-      5,
-      "Kolik je семнадцать минус семь?",
-      "десять",
-      [
-        "восемь",
-        "девять",
-        "одиннадцать"
-      ],
-      "17 − 7 = 10."
-    ]
+    [4,"Přečti rusky čísla ve stejném pořadí: 17, 19.","семнадцать → девятнадцать",["девятнадцать → семнадцать","семнадцать → одиннадцать","одиннадцать → девятнадцать"],"Číslo 17 se rusky čte „семнадцать“. Číslo 19 se rusky čte „девятнадцать“."],
+    [5,"Přiřaď číselné zápisy ve stejném pořadí: „одиннадцать“, „четырнадцать“.","11 → 14",["14 → 11","11 → 16","16 → 14"],"Číslo 11 se rusky čte „одиннадцать“. Číslo 14 se rusky čte „четырнадцать“."],
+    [5,"Který výsledek má příklad „семнадцать минус пять“?","двенадцать",["четырнадцать","шестнадцать","семнадцать"],"„семнадцать минус пять“ = 12. Výsledek se rusky čte „двенадцать“."]
   ],
   "rj-3-dni-nedeli-slova": [
     [
@@ -1135,17 +1045,7 @@ module.exports = {
     ]
   ],
   "rj-3-znakomstvo": [
-    [
-      1,
-      "Jak se rusky řekne: jsem Čech?",
-      "я чех",
-      [
-        "я русский",
-        "я немец",
-        "я поляк"
-      ],
-      "Я чех je Čech (mužský rod)."
-    ],
+    [1,"Jak o sobě muž rusky řekne „Jsem Čech“?","я чех",["я русский","я немец","я поляк"],"Я znamená „já“, чех je „Čech“. V přítomném čase tu nemusíme doplnit samostatné slovo pro „jsem“."],
     [
       2,
       "Jak se rusky řekne: miluji ruštinu?",

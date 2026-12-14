@@ -10,20 +10,20 @@ module.exports = {
       grade: 6,
       qs: [
         [1,"Co je lidová píseň?","Píseň vzniklá mezi lidem a předávaná ústně",["Píseň složená pro operu","Píseň z rozhlasu","Chorál v kostele"],"Lidové písně se předávají po generace."],
-        [1,"Jak se jmenuje tanec z Čech, který tančí dvě páry v kruhu?","Polka",["Valčík","Tango","Menuet"],"Polka je český lidový tanec v rychlém dvoudobém rytmu."],
-        [2,"Který tanec je typicky moravský a známý ze Slovácka?","Verbuňk",["Kankán","Mazurka","Čardáš"],"Verbuňk je tanec z jižní Moravy."],
-        [2,"Jak se nazývá strunný nástroj tlučený paličkami, typický pro cimbálovou muziku?","Cimbál",["Harfa","Piano","Varhany"],"Cimbál je strunný nástroj tlučený paličkami."],
-        [2,"Jaké je hlavní téma většiny lidových písní?","Práce, láska, rok a příroda",["Válka a politika","Jen náboženství","Vesmír"],"Lidové písně odrážejí život venkova."],
+        [1,"Který z těchto párových tanců vznikl v Čechách v 19. století a má svižné dvoudobé metrum?","Polka",["Valčík","Tango","Menuet"],"Polka je český párový tanec. Počet párů na parketu není pevně stanoven."],
+        [2,"Jak se jmenuje mužský lidový tanec ze Slovácka s improvizovanými skoky?","Verbuňk",["Kankán","Mazurka","Čardáš"],"Slovácký verbuňk tančí muži a chlapci. Kroky a skoky si každý tanečník do značné míry volí sám."],
+        [2,"U kterého nástroje typického pro moravskou lidovou hudbu hráč přímo udeří do strun dvěma paličkami?","Cimbál",["Harfa","Klavír","Varhany"],"Cimbalista drží v každé ruce jednu paličku. Na klavíru rozeznívají struny kladívka ovládaná klávesami."],
+        [2,"Která skupina uvádí několik běžných námětů českých a moravských lidových písní z venkovského života?","práce na poli, láska a proměny přírody",["řízení letového provozu, rakety a družice","internet, hesla a počítačové sítě","nabíjení telefonů, aplikace a displeje"],"Při práci, námluvách a slavnostech vznikaly písně o tom, čím lidé žili. Nemají přitom jediné společné téma."],
         [3,"Co znamená výraz „zpěv a tanec v kroji“?","Lidové vystoupení v tradičním oděvu",["Opera v kostýmech","Balet na ledě","Sborový zpěv v kostele"],"Kroj je tradiční lidový oděv."],
-        [3,"Jaký je typický rytmus polky?","Dvoudobý, rychlý",["Tříčtvrťový, pomalý","Synkopický","Bez rytmu"],"Polka má rychlé dvoudobé metrum."],
+        [3,"Jaké metrum a tempo jsou obvyklé pro polku?","dvoudobé, rychlé",["třídobé, pomalé","čtyřdobé, pomalé","bez pravidelných dob"],"Polku lze obvykle počítat raz–dva, raz–dva. Běžně se zapisuje ve dvoučtvrťovém taktu."],
         [3,"Který skladatel se věnoval sběru lidových písní na Moravě?","Leoš Janáček",["Antonín Dvořák","Bedřich Smetana","Josef Suk"],"Janáček zapisoval moravské lidové písně."],
-        [3,"Kdo složil hudbu k písni „Kde domov můj“?","František Škroup",["Bedřich Smetana","Antonín Dvořák","Leoš Janáček"],"Hudbu k Kde domov můj složil František Škroup, text napsal Josef Kajetán Tyl."],
-        [4,"Co je to tradiční lidový nástroj dudy?","Dechový nástroj s měchem",["Smyčcový nástroj","Bicí nástroj","Klávesový nástroj"],"Dudy mají vak se vzduchem a píšťalu."],
-        [4,"Které české hudební těleso hraje lidovou hudbu?","Cimbálová muzika",["Symfonický orchestr","Jazzový kvartet","Dechový kvintet"],"Cimbálová muzika hraje na cimbál, housle, basy."],
-        [4,"Co je to zpěvník?","Kniha se zapsanými písněmi a notami",["Nástroj na doprovod","Druh tance","Taneční kroky"],"Zpěvník obsahuje texty a melodie písní."],
-        [4,"Jak se říká písni, která vypráví příběh?","Balada",["Hymnus","Ária","Kantáta"],"Balada je vyprávěcí píseň."],
-        [5,"Jak se nazývá rozdíl mezi lidovou a uměleckou hudbou?","Lidová je anonymní a tradiční, umělecká má autora",["Lidová je elektronická","Umělecká je jen instrumentální","Není rozdíl"],"Umělecká hudba má autora a záznam."],
-        [5,"Co je to „verbuňk“?","Tanec z jižní Moravy",["Druh opery","Zpěv v chrámu","Typ piana"],"Verbuňk je tanec z jižní Moravy, tančí se v kroji."]
+        [3,"Kdo složil hudbu k písni „Kde domov můj“?","František Škroup",["Bedřich Smetana","Antonín Dvořák","Leoš Janáček"],"K písni Kde domov můj napsal hudbu František Škroup a text Josef Kajetán Tyl. Nejde tedy o anonymní lidovou píseň."],
+        [4,"Do které skupiny patří tradiční dudy?","Dechový nástroj s měchem",["Smyčcový nástroj","Bicí nástroj","Klávesový nástroj"],"Vzduch proudí z vaku do píšťal. Hráč tak může nechat znít melodii i stálý doprovodný tón."],
+        [4,"Který z těchto souborů tradičně doprovází na Slovácku lidové tance hrou na cimbál, housle a basu?","Cimbálová muzika",["Symfonický orchestr","Jazzový kvartet","Dechový kvintet"],"Cimbálová muzika má název podle cimbálu, na který hráč hraje paličkami. Vedle něj se uplatňují smyčcové nástroje."],
+        [4,"Co je zpěvník?","sbírka písní s texty, často i s notami nebo akordy",["Nástroj na doprovod","Druh tance","Taneční kroky"],"Zpěvník pomáhá vybavit si slova písně. Některé zpěvníky obsahují také zápis melodie nebo doprovodu."],
+        [4,"Jak se říká vyprávěcí lidové písni s dramatickým příběhem, který často končí tragicky?","Balada",["Hymnus","Árie","Kantáta"],"Pro baladu je typické napětí a často i smutný konec. Ne každá píseň s příběhem je baladou."],
+        [5,"Čím se často liší tradiční lidová píseň od písně se známým skladatelem?","u lidové písně často neznáme původního autora a známe více verzí",["každá lidová píseň je elektronická","píseň složená známým autorem nemá text","každá lidová píseň musí být v latině"],"Lidová píseň se šíří mezi zpěváky. Text a melodie se mohou postupně měnit, i když původní píseň kdysi někdo vytvořil."],
+        [5,"Co je slovácký verbuňk?","lidový tanec mužů a chlapců z jihovýchodní Moravy",["Druh opery","Zpěv v chrámu","Typ piana"],"Při verbuňku tanečníci obměňují kroky, výskoky a další taneční prvky. Nejde o tanec v páru."]
       ]
     },
     {
@@ -33,21 +33,21 @@ module.exports = {
       section: "Hudební styly",
       grade: 8,
       qs: [
-        [1,"Který styl vznikl v New Orleans na přelomu 19. a 20. století?","Jazz",["Opera","Gregoriánský chorál","Baroko"],"Jazz vznikl v USA mezi černošskými hudebníky."],
-        [1,"Který hudební styl je typický elektrickými kytarami a bicími?","Rock",["Gregoriánský chorál","Madrigal","Menuet"],"Rock využívá zesílené nástroje."],
-        [1,"Jak se říká hudbě, která je krátká a srozumitelná pro široké publikum?","Pop",["Opera","Oratorium","Symfonie"],"Pop je zkratka populární hudby."],
+        [1,"Který styl vznikl v New Orleans na přelomu 19. a 20. století?","Jazz",["Opera","Gregoriánský chorál","Baroko"],"Na vzniku jazzu se v New Orleans podíleli především afroameričtí hudebníci. Propojovali různé hudební tradice a improvizaci."],
+        [1,"Pro který styl jsou typické elektrické kytary a bicí souprava?","Rock",["Gregoriánský chorál","Madrigal","Menuet"],"Pro rockovou kapelu je obvyklé spojení zesílených kytar, baskytary a bicích."],
+        [1,"Jak se říká žánru populární hudby zaměřenému často na chytlavé písně pro široké publikum?","Pop",["Opera","Oratorium","Symfonie"],"V popových písních bývá snadno zapamatovatelný refrén. Samotná délka skladby ale o žánru nerozhoduje."],
         [2,"Co je to improvizace v jazzu?","Spontánní hra během skladby",["Přesně zapsaná část","Hra bez rytmu","Opakování první věty"],"Jazzoví hudebníci improvizují sóla."],
-        [2,"Co je to synkopa?","Posun přízvuku na slabou dobu",["Zrychlení tempa","Hra nahlas","Zvýšení výšky tónu"],"Synkopa dává rytmu přízvuk mimo takt."],
+        [2,"Který z popisů vystihuje synkopu?","zdůraznění obvykle nepřízvučné části taktu",["Zrychlení tempa","Hra nahlas","Zvýšení výšky tónu"],"Při synkopě může tón začít na slabé části doby a přeznít přes silnou. Takt se tím nemění."],
         [2,"Který nástroj je typický pro jazz a hraje se dechem?","Saxofon",["Harfa","Cimbál","Varhany"],"Saxofon je dechový nástroj vynalezený Adolphem Saxem."],
-        [3,"Jak se nazývá styl vzniklý v jižních státech USA s melancholickou náladou?","Blues",["Polka","Madrigal","Barokní fuga"],"Blues vyjadřuje smutek a naději."],
+        [3,"Který styl vznikl v afroamerických komunitách na jihu USA a často využívá dvanáctitaktové schéma?","Blues",["Polka","Madrigal","Barokní fuga"],"K blues patří osobní výpověď, typické ohýbání tónů a často také pravidelná stavba o dvanácti taktech."],
         [3,"Kdo je znám jako „král rock and rollu“?","Elvis Presley",["Frank Sinatra","Louis Armstrong","Glenn Miller"],"Elvis Presley popularizoval rock and roll v 50. letech."],
-        [3,"Který styl se objevil v 60. letech jako reakce na konzumní hudbu a často měl protestní texty?","Folk / protestní píseň",["Opera","Dixieland","Barok"],"Folkové písně komentovaly společnost."],
-        [3,"Který nástroj přinesl do rocku zesílení?","Elektrická kytara",["Lesní roh","Cembalo","Kontrabas"],"Elektrická kytara dala rocku hlasitost a zkreslení."],
-        [4,"Jak se nazývá tanečně zaměřený jazz z 30. let?","Swing",["Tango","Rumba","Polonéza"],"Swing je tanečně zaměřený jazz."],
-        [4,"Které město je často považováno za kolébku moderního jazzu?","New Orleans",["Paříž","Vídeň","Praha"],"New Orleans je rodištěm jazzu."],
-        [4,"Jaké je hlavní rozdělení populární hudby?","Podle stylu, rytmu a nástrojů",["Podle barvy kůže","Podle barvy obalu","Podle ceny"],"Styly se liší harmonií, rytmem a nástroji."],
-        [5,"Co znamená zkratka „DJ“?","Disk jockey",["Dance junior","Digital jazz","Duo jamming"],"DJ přehrává a mixuje hudbu."],
-        [5,"Jak se nazývá elektronický styl vzniklý z disca a techna?","EDM / elektronická taneční hudba",["Gregoriánský chorál","Madrigal","Symfonická báseň"],"EDM zahrnuje techno a house."]
+        [3,"Ke kterému proudu patřily v USA v 60. letech mnohé společensky kritické písně zpívané s akustickou kytarou?","Folk a protestní píseň",["Opera","Dixieland","Barokní hudba"],"Folk má starší kořeny. Při jeho oživení v 60. letech 20. století řada zpěváků komentovala společenské dění."],
+        [3,"Který z těchto nástrojů v rocku běžně využívá snímače, zesilovač a zvukové efekty?","Elektrická kytara",["Lesní roh","Cembalo","Kontrabas"],"Snímače elektrické kytary převádějí kmitání strun na signál, který lze zesílit a upravit."],
+        [4,"Který styl jazzu byl ve 30. letech 20. století oblíbenou taneční hudbou velkých kapel?","Swing",["Tango","Rumba","Polonéza"],"Swingové orchestry zvané big bandy hrály taneční skladby s výrazným rytmem."],
+        [4,"Kterému městu na jihu USA se často říká kolébka raného jazzu?","New Orleans",["Paříž","Vídeň","Praha"],"V New Orleans se na přelomu 19. a 20. století prolínaly tradice, které pomohly jazzu vzniknout."],
+        [4,"Podle čeho lze při poslechu porovnat dva hudební styly?","podle rytmu, nástrojového obsazení a způsobu zpěvu",["podle ceny vstupenky","podle barvy obalu nahrávky","podle velikosti písma na plakátu"],"Rytmus, barva zvuku nástrojů a způsob zpěvu se dají při poslechu rozlišit. Údaje z plakátu tyto znaky neurčují."],
+        [5,"Jak zní obvyklý anglický výraz zkrácený na DJ?","Disc jockey",["Dance junior","Digital jazz","Duo jamming"],"DJ vybírá a přehrává nahrávky, často je také mezi sebou plynule propojuje."],
+        [5,"Kterou zkratkou se souhrnně označují styly elektronické taneční hudby jako house a techno?","EDM",["R&B","OST","BPM"],"EDM je zkratka slov electronic dance music. Označuje skupinu stylů, nikoli jediný z nich."]
       ]
     },
     {
@@ -57,20 +57,20 @@ module.exports = {
       section: "Dějiny hudby",
       grade: 7,
       qs: [
-        [1,"Co je opera?","Divadelní představení, kde se zpívá",["Tanec bez hudby","Hra bez zpěvu","Film pro děti"],"Opera spojuje zpěv, orchestr a divadlo."],
-        [1,"Jak se nazývá sólová píseň v opeře?","Árie",["Kantáta","Fuga","Motet"],"Árie je sólový zpěv s doprovodem."],
-        [2,"Která česká opera je nejznámější od Bedřicha Smetany?","Prodaná nevěsta",["Rusalka","Její pastorkyňa","Carmen"],"Prodaná nevěsta je veselohra."],
-        [2,"Která opera Antonína Dvořáka je založena na vodní víle?","Rusalka",["Prodaná nevěsta","Libuše","Otello"],"Rusalka je pohádková opera."],
-        [2,"Který skladatel složil operu „Její pastorkyňa“?","Leoš Janáček",["Bedřich Smetana","Antonín Dvořák","Josef Suk"],"Její pastorkyňa je Janáčkova opera."],
-        [3,"Jak se nazývá veselý žánr divadla s hudbou, který vznikl v 19. století?","Opereta",["Oratorium","Kantáta","Cantus firmus"],"Opereta má dialogy a populární melodie."],
-        [3,"Který skladatel složil operetu „Netopýr“?","Johann Strauss mladší",["Wolfgang Amadeus Mozart","Giuseppe Verdi","Richard Wagner"],"Netopýr je vídeňská operetta."],
-        [3,"Co je muzikál?","Divadelní žánr, kde se střídá zpěv a mluvené slovo a tanec",["Hudba bez textu","Opera o zvířatech","Sbor bez doprovodu"],"Muzikál spojuje zpěv, tanec a dialog."],
+        [1,"Který z popisů nejlépe vystihuje operu?","divadelní dílo, jehož příběh vyjadřují především zpěv a hudba",["tanec bez hudby","činohra bez zpěvu","němý film pro děti"],"V opeře pěvci představují jednotlivé postavy a velkou část děje nesou zpívané party s doprovodem."],
+        [1,"Jak se v opeře nazývá melodicky uzavřené pěvecké sólo, v němž postava často vyjadřuje své pocity?","Árie",["Kantáta","Fuga","Motet"],"V árii může postava zazpívat o své radosti nebo smutku. Příkladem je zpěv Rusalky k měsíčku."],
+        [2,"Kterou z těchto oper složil Bedřich Smetana na libreto Karla Sabiny?","Prodaná nevěsta",["Rusalka","Její pastorkyňa","Carmen"],"V komické opeře Prodaná nevěsta vypráví Smetana a Sabina příběh Mařenky a Jeníka."],
+        [2,"Ve které Dvořákově opeře touží vodní víla stát se člověkem?","Rusalka",["Prodaná nevěsta","Libuše","Otello"],"V pohádkové opeře Rusalka hledá vodní víla pomoc u Ježibaby, aby mohla být s princem."],
+        [2,"Který skladatel složil operu „Její pastorkyňa“?","Leoš Janáček",["Bedřich Smetana","Antonín Dvořák","Josef Suk"],"Janáček zhudebnil drama Gabriely Preissové o Jenůfě a Kostelničce."],
+        [3,"Který z uvedených hudebně divadelních žánrů se rozvinul v 19. století a často střídá mluvené dialogy s veselými písněmi a tanci?","Opereta",["Oratorium","Kantáta","Cantus firmus"],"Opereta bývá lehčího rázu. Mezi její známé příklady patří Netopýr od Johanna Strausse mladšího."],
+        [3,"Který skladatel složil operetu „Netopýr“?","Johann Strauss mladší",["Wolfgang Amadeus Mozart","Giuseppe Verdi","Richard Wagner"],"Netopýr je vídeňská opereta Johanna Strausse mladšího. Její taneční čísla zahrnují i valčík."],
+        [3,"Který popis nejlépe vystihuje muzikál?","divadelní žánr, ve kterém příběh vyprávějí písně, herectví a často i tanec",["Hudba bez textu","Opera o zvířatech","Sbor bez doprovodu"],"Muzikál může vedle písní využít také mluvené dialogy. Některé muzikály jsou celé zpívané."],
         [3,"Který muzikál je inspirovaný románem Victora Huga?","Les Misérables",["Hamilton","Cats","Chicago"],"Les Misérables vychází z románu Bídníci."],
-        [4,"Co je libreto?","Text opery nebo muzikálu",["Partitura","Dirigentská hůl","Program koncertu"],"Libreto je text, který zpívají pěvci."],
-        [4,"Jak se jmenuje hlavní část opery, kde zpívají sbor i sólisté?","Finále",["Předehra","Coda","Preludium"],"Finále bývá závěrečný dějový oddíl."],
-        [4,"Kdo je autor opery „Carmen“?","Georges Bizet",["Giuseppe Verdi","Gioachino Rossini","Pyotr Čajkovskij"],"Carmen složil Bizet."],
-        [5,"Který italský skladatel je autorem oper „Aida“ a „La traviata“?","Giuseppe Verdi",["Richard Strauss","Claude Debussy","Franz Liszt"],"Verdi je velký italský operní skladatel."],
-        [5,"Jak se nazývá hudební žánr, který vznikl z italské opery buffa?","Komická opera",["Oratorium","Requiem","Symfonická báseň"],"Opera buffa je komická opera."]
+        [4,"Co je libreto?","Text opery nebo muzikálu",["Partitura","Dirigentská hůl","Program koncertu"],"Libreto obsahuje slova a dramatickou stavbu díla, zatímco partitura zachycuje notové party."],
+        [4,"Jak se nazývá závěrečné hudební číslo dějství, do kterého se často zapojí více postav i sbor?","Finále",["Předehra","Coda","Preludium"],"Finále uzavírá dějství nebo celé dílo. Více hlasů může společně zpívat i jinde než ve finále."],
+        [4,"Kdo složil hudbu k opeře Carmen?","Georges Bizet",["Giuseppe Verdi","Gioachino Rossini","Petr Iljič Čajkovskij"],"Francouzský skladatel Georges Bizet zhudebnil příběh Carmen a dona Josého."],
+        [5,"Který italský skladatel je autorem oper „Aida“ a „La traviata“?","Giuseppe Verdi",["Richard Strauss","Claude Debussy","Franz Liszt"],"Verdi napsal obě opery. Aida se odehrává ve starověkém Egyptě, La traviata v Paříži a jejím okolí."],
+        [5,"Co znamená italské označení opera buffa?","Komická opera",["Oratorium","Requiem","Symfonická báseň"],"Slovo buffa odkazuje na komický ráz díla. Nejde o označení pro všechny italské opery."]
       ]
     },
     {
@@ -80,19 +80,19 @@ module.exports = {
       section: "Dějiny hudby",
       grade: 9,
       qs: [
-        [1,"Který skladatel složil cyklus symfonických básní „Má vlast“?","Bedřich Smetana",["Antonín Dvořák","Leoš Janáček","Josef Suk"],"Má vlast je Smetanův cyklus."],
-        [1,"Která skladba Smetany popisuje řeku Vltavu?","Vltava",["Šárka","Tábor","Bohemia"],"Vltava je druhá část Má vlasti."],
-        [2,"Jaká je nejznámější symfonie Antonína Dvořáka?","Z Nového světa (Novosvětská)",["Z Čech","Z Moravy","Z Vídně"],"Novosvětská je 9. symfonie."],
-        [2,"Jaké jsou názvy Dvořákových tanců inspirovaných slovanskou hudbou?","Slovanské tance",["Lašské tance","Valašské rozmarné","Tance bez hranic"],"Slovanské tance složil Dvořák."],
-        [2,"Který skladatel byl z Hukvaldů a složil „Lašské tance“?","Leoš Janáček",["Bedřich Smetana","Antonín Dvořák","Vítězslav Novák"],"Janáček pocházel z Hukvald."],
-        [3,"Jaká je Smetanova nejznámější opera?","Prodaná nevěsta",["Rusalka","Libuše","Jenůfa"],"Prodaná nevěsta je nejhranější česká opera."],
+        [1,"Který skladatel složil cyklus symfonických básní „Má vlast“?","Bedřich Smetana",["Antonín Dvořák","Leoš Janáček","Josef Suk"],"Bedřich Smetana spojil v Mé vlasti šest symfonických básní s náměty z české historie a přírody."],
+        [1,"Která část Smetanovy Mé vlasti zachycuje cestu řeky od dvou pramenů až k soutoku s Labem?","Vltava",["Šárka","Tábor","Blaník"],"Vltava je druhá symfonická báseň z cyklu Má vlast. Zazní po Vyšehradu a před Šárkou."],
+        [2,"Jaký podtitul má Dvořákova devátá symfonie e moll?","Z Nového světa (Novosvětská)",["Z Čech","Z Moravy","Z Vídně"],"Dvořák ji složil v USA, proto dostala podtitul Z Nového světa. Říká se jí také Novosvětská."],
+        [2,"Jak se jmenuje Dvořákův soubor šestnácti tanců vydaný ve dvou řadách?","Slovanské tance",["Lašské tance","Valašské rozmarné","Tance bez hranic"],"Slovanské tance napsal Dvořák pro čtyřruční klavír a zpracoval je také pro orchestr."],
+        [2,"Který skladatel pocházel z Hukvald a složil Lašské tance?","Leoš Janáček",["Bedřich Smetana","Antonín Dvořák","Vítězslav Novák"],"Leoš Janáček se narodil v Hukvaldech na severovýchodě Moravy. V Lašských tancích se inspiroval místní lidovou hudbou."],
+        [3,"Ve které Smetanově komické opeře rozhoduje o svatbě Mařenky a Jeníka i smlouva s dohazovačem Kecalem?","Prodaná nevěsta",["Rusalka","Libuše","Jenůfa"],"Jde o Prodanou nevěstu. Také Libuši napsal Smetana, je to ale slavnostní opera s jiným příběhem."],
         [3,"Který český skladatel napsal operu „Jenůfa“?","Leoš Janáček",["Antonín Dvořák","Bedřich Smetana","Josef Suk"],"Jenůfa je Janáčkova opera (jiný název Její pastorkyňa)."],
-        [3,"Který skladatel byl ředitelem Pražské konzervatoře?","Antonín Dvořák",["Bedřich Smetana","Leoš Janáček","Josef Suk"],"Dvořák byl ředitelem konzervatoře."],
-        [3,"Jak se jmenuje Smetanův smyčcový kvartet, který je autobiografický?","Z mého života",["Z Nového světa","Lašské tance","Má vlast"],"Z mého života je Smetanův kvartet."],
+        [3,"Který skladatel se roku 1901 stal ředitelem Pražské konzervatoře?","Antonín Dvořák",["Bedřich Smetana","Leoš Janáček","Josef Suk"],"Antonín Dvořák vedl pražskou školu v letech 1901–1904. Dříve řídil také konzervatoř v New Yorku."],
+        [3,"Jak se jmenuje první Smetanův smyčcový kvartet, ve kterém zachytil vlastní životní zkušenosti?","Z mého života",["Z Nového světa","Lašské tance","Má vlast"],"V kvartetu Z mého života se objeví i vysoký tón prvních houslí, připomínající potíže se sluchem."],
         [4,"Který skladatel složil „Requiem“ a byl z Nelahozevsi?","Antonín Dvořák",["Bedřich Smetana","Leoš Janáček","Bohuslav Martinů"],"Dvořák se narodil v Nelahozevsi."],
-        [4,"Kterého českého skladatele se připomíná jako autora Rusalky?","Antonín Dvořák",["Bedřich Smetana","Leoš Janáček","Josef Suk"],"Rusalka je Dvořákova opera."],
-        [5,"Jaký je název opery Leoše Janáčka o Kátě Kabanové?","Káťa Kabanová",["Rusalka","Libuše","Ostrov"],"Káťa Kabanová je Janáčkova opera."],
-        [5,"Který český skladatel složil kantátu „Stabat mater“?","Antonín Dvořák",["Bedřich Smetana","Leoš Janáček","Josef Suk"],"Stabat mater je Dvořákova skladba."]
+        [4,"Kdo složil hudbu k Rusalce na libreto Jaroslava Kvapila?","Antonín Dvořák",["Bedřich Smetana","Leoš Janáček","Josef Suk"],"Kvapil vytvořil slova příběhu o vodní víle a Dvořák k nim napsal hudbu."],
+        [5,"Jak se jmenuje Janáčkova opera podle Ostrovského dramatu Bouře?","Káťa Kabanová",["Rusalka","Libuše","Ostrov"],"Janáček pojmenoval operu Káťa Kabanová podle její hlavní postavy."],
+        [5,"Který český skladatel je autorem duchovního díla Stabat mater, op. 58?","Antonín Dvořák",["Bedřich Smetana","Leoš Janáček","Josef Suk"],"Antonín Dvořák zhudebnil latinský text o žalu Marie pod křížem pro sólisty, sbor a orchestr."]
       ]
     },
     {
@@ -104,17 +104,17 @@ module.exports = {
       qs: [
         [2,"Co je to forma skladby?","Způsob, jak jsou části skladby uspořádány",["Počet nástrojů","Tempo skladby","Hlasitost"],"Forma určuje stavbu skladby."],
         [2,"Co je to rondo?","Forma, kde se hlavní téma opakuje mezi epizodami",["Forma bez opakování","Krátká píseň bez textu","Druh tance"],"Rondo má refrén a epizody."],
-        [2,"Co je to variace?","Úprava tématu ve více podobách",["Nová melodie bez tématu","Přechod mezi tóny","Typ rytmu"],"Variace mění téma."],
-        [3,"Ze kterých hlavních oddílů se skládá sonátová forma?","Expozice, vývoj a repríza",["Dvě části bez vývoje","Pět částí bez reprízy","Jedna část"],"Sonátová forma má tři hlavní oddíly."],
-        [3,"Jaká je typická forma prvního věty symfonie?","Sonátová forma",["Rondo","Fuga","Menuet"],"První věta bývá sonátová."],
+        [2,"Co se v hudební formě rozumí variací na téma?","obměna hudebního tématu",["Nová melodie bez tématu","Přechod mezi tóny","Typ rytmu"],"Skladatel může změnit například rytmus nebo doprovod a přitom ponechat výchozí téma rozpoznatelné."],
+        [3,"Jaké jsou tři hlavní oddíly klasické sonátové formy?","expozice, provedení a repríza",["expozice, předehra a mezihra","provedení, předehra a expozice","refrén, sloka a refrén"],"Expozice představí tematický materiál, provedení jej rozvíjí a repríza se k němu vrací."],
+        [3,"Která forma se často uplatňuje v první rychlé větě klasické symfonie?","Sonátová forma",["Rondo","Fuga","Menuet"],"V sonátové formě po představení témat obvykle následuje provedení a repríza."],
         [3,"Co je to fuga?","Polyfonní skladba, kde se téma opakuje v různých hlasech",["Tanec v 3/4","Zpěv bez textu","Opera"],"Fuga se rozvíjí imitací."],
         [3,"Co je to menuet?","Tanec ve tříčtvrťovém taktu",["Pochod ve 4/4","Rychlý tanec v 6/8","Pomalá hymnická píseň"],"Menuet je tanec v 3/4."],
-        [4,"Jak se nazývá forma, kde se opakují dvě hlavní témata?","Sonátová forma",["Variace","Rondo","Aria"],"Sonátová forma pracuje s dvěma tématy."],
-        [4,"Co je to kontrapunkt?","Souběh několika samostatných melodií",["Jeden tón bez doprovodu","Akord z jednoho nástroje","Rytmický doprovod"],"Kontrapunkt je polyfonie."],
-        [4,"Jaký je rozdíl mezi homofonií a polyfonií?","Homofonie má melodii s doprovodem, polyfonie více rovnocenných hlasů",["Nic","Homofonie je bez rytmu","Polyfonie je jen pro sbor"],"Homofonie je jeden hlavní hlas."],
+        [4,"Ve které formě se často v expozici objeví dvě tematické oblasti, které se po provedení vrátí v repríze?","Sonátová forma",["Variace","Rondo","Árie"],"Sonátovou formu neurčuje pouhý počet témat. Důležité je jejich představení, rozvíjení a návrat."],
+        [4,"Co se v hudbě označuje jako kontrapunkt?","způsob spojování samostatných melodických hlasů",["Jeden tón bez doprovodu","Akord z jednoho nástroje","Rytmický doprovod"],"V kontrapunktu se jednotlivé hlasy melodicky rozvíjejí a zároveň spolu vytvářejí promyšlený souzvuk."],
+        [4,"Jak se v běžném rozlišení liší homofonní a polyfonní sazba?","v homofonii často převládá melodie s doprovodem, v polyfonii několik samostatných melodických hlasů",["homofonie je vždy tišší","polyfonie je vždy bez rytmu","polyfonie je určena výhradně pro sbor"],"Píseň s doprovodem akordů je příkladem homofonie. Ve fuze naopak sledujeme několik samostatně vedených hlasů."],
         [4,"Kolik dob má takt 3/4?","3",["2","4","6"],"3/4 znamená tři čtvrťové doby."],
-        [5,"Jak se nazývá část symfonie ve tvaru tance v rychlém tempu?","Scherzo",["Adagio","Largo","Lento"],"Scherzo je živá tanečně laděná část."],
-        [5,"Který skladatel je spojován s fugou?","Johann Sebastian Bach",["Johann Strauss","Antonín Dvořák","Claude Debussy"],"Bach je mistrem fugy."]
+        [5,"Jak se obvykle nazývá živá část symfonie, která může nahradit tradiční menuet?","Scherzo",["Adagio","Largo","Lento"],"Scherzo mívá rychlé tempo a hravý či výrazně rytmický charakter. Zbylé výrazy označují pomalá tempa."],
+        [5,"Který z uvedených skladatelů napsal cyklus Umění fugy?","Johann Sebastian Bach",["Johann Strauss","Antonín Dvořák","Claude Debussy"],"Johann Sebastian Bach v tomto díle ukázal, jak lze jedno téma zpracovat mnoha kontrapunktickými způsoby."]
       ]
     }
   ]
