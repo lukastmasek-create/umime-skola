@@ -83,7 +83,7 @@ module.exports = {
       [5, "Které znaménko patří mezi 5 + 6 a 12 − 2?", ">", ["<", "=", "+"], "11 je větší než 10."],
     ],
     "mat-2-nasobilka-3-4": [
-      [1, "Kolik je 2 · 2?", "4", ["2", "3", "8"], "2 · 2 = 4."],
+      [1,"Připravíš si 2 misky. V každé misce jsou 4 jahody. Kolik jahod je celkem?","8",["6","12","7"],"Sečti stejné skupiny: 4 + 4 = 8. Násobením dostaneš 2 · 4 = 8."],
       [1, "Kolik je 3 · 0?", "0", ["3", "1", "30"], "Cokoli krát nula je nula."],
       [1, "Kolik je 4 · 0?", "0", ["4", "1", "40"], "Cokoli krát nula je nula."],
       [1, "Kolik je 2 · 3?", "6", ["5", "8", "9"], "2 · 3 = 6."],
