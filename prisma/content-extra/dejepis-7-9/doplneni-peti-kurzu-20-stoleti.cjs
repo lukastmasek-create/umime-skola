@@ -131,17 +131,7 @@ module.exports = {
         ],
         "Komunismus."
       ],
-      [
-        1,
-        "Kdo byl Harry Truman?",
-        "americký prezident po Rooseveltovi",
-        [
-          "britský premiér",
-          "sovětský vůdce",
-          "generál"
-        ],
-        "Truman."
-      ],
+      [1,"Který úřad převzal Harry Truman po smrti Franklina D. Roosevelta?","úřad prezidenta USA",["úřad britského premiéra","úřad francouzského prezidenta","úřad kanadského premiéra"],"Truman byl Rooseveltovým viceprezidentem. Po jeho smrti převzal v roce 1945 prezidentský úřad."],
       [
         1,
         "Co je to jaderná zbraň?",
@@ -164,72 +154,12 @@ module.exports = {
         ],
         "Ideologie."
       ],
-      [
-        2,
-        "Co je to blok států?",
-        "uskupení spojeneckých států",
-        [
-          "jediný stát",
-          "kolonie",
-          "mezinárodní soud"
-        ],
-        "Blok."
-      ],
-      [
-        2,
-        "Co je CIA?",
-        "americká tajná služba",
-        [
-          "sovětská tajná služba",
-          "britská armáda",
-          "mezinárodní soud"
-        ],
-        "CIA."
-      ],
-      [
-        2,
-        "Co je KGB?",
-        "sovětská tajná služba",
-        [
-          "americká tajná služba",
-          "polská armáda",
-          "východoněmecká policie"
-        ],
-        "KGB."
-      ],
-      [
-        2,
-        "Co je propaganda?",
-        "ovlivňování veřejného mínění",
-        [
-          "nezávislé zpravodajství",
-          "vědecký výzkum",
-          "soudní řízení"
-        ],
-        "Propaganda."
-      ],
-      [
-        3,
-        "Kdo byl John F. Kennedy?",
-        "americký prezident",
-        [
-          "britský premiér",
-          "sovětský vůdce",
-          "francouzský prezident"
-        ],
-        "Kennedy."
-      ],
-      [
-        3,
-        "Kdo byl Nikita Chruščov?",
-        "sovětský vůdce po Stalinovi",
-        [
-          "americký prezident",
-          "polský politik",
-          "německý kancléř"
-        ],
-        "Chruščov."
-      ],
+      [2,"Co je to blok států?","uskupení spojeneckých států",["jediný stát","kolonie","mezinárodní soud"],"Ve studené válce označuje blok skupinu států, které spolu politicky spolupracují. Nejde o jeden společný stát."],
+      [2,"Ke kterému státu patřila za studené války zpravodajská služba CIA?","ke Spojeným státům",["k Sovětskému svazu","k Polsku","k Francii"],"Zkratka CIA označuje americkou civilní zpravodajskou službu. Vznikla roku 1947."],
+      [2,"Ke kterému státu patřil v období studené války úřad známý pod zkratkou KGB?","k Sovětskému svazu",["ke Spojeným státům","k Polsku","k Francii"],"KGB je zkratka pro sovětský Výbor státní bezpečnosti. Nelze ji zaměňovat s americkou CIA."],
+      [2,"Který cíl byl typický pro politickou propagandu za studené války?","záměrně ovlivnit názory veřejnosti ve prospěch jedné strany",["nezávisle ověřit závěry vědeckého pokusu","nestranně porovnat politické programy","sečíst všechny odevzdané volební lístky"],"Propaganda představuje danou věc tak, aby ovlivnila postoje lidí. Často vybírá jen část dostupných informací."],
+      [3,"Kdo byl John F. Kennedy?","americký prezident",["britský premiér","sovětský vůdce","francouzský prezident"],"John F. Kennedy se ujal úřadu prezidenta Spojených států v roce 1961 a vykonával jej do roku 1963."],
+      [3,"Které postavení měl Nikita Chruščov v době karibské krize?","byl vedoucím představitelem Sovětského svazu",["americký prezident","polský politik","německý kancléř"],"V době krize roku 1962 jednal za Sovětský svaz Nikita Chruščov. Za USA vystupoval John F. Kennedy."],
       [3,"Co byl Sputnik 1, který se roku 1957 dostal na oběžnou dráhu Země?","první umělá družice Země",["první člověk na Měsíci","první vesmírná stanice","družice s první lidskou posádkou"],"Sputnik 1 byl první umělou družicí Země. Později následovaly i další družice se jménem Sputnik."],
       [
         4,
@@ -243,28 +173,8 @@ module.exports = {
         "Berlínská blokáda."
       ],
       [4,"Ve kterém roce vznikly Spolková republika Německo a Německá demokratická republika?","1949",["1945","1961","1990"],"V roce 1949 vznikly dva německé státy. Spolková republika Německo ležela na západě, Německá demokratická republika na východě."],
-      [
-        4,
-        "Co byla NDR?",
-        "východní Německo",
-        [
-          "západní Německo",
-          "Rakousko",
-          "Polsko"
-        ],
-        "NDR."
-      ],
-      [
-        4,
-        "Kdo byl Lech Wałęsa?",
-        "vůdce polské Solidarity",
-        [
-          "maďarský politik",
-          "sovětský vůdce",
-          "český disident"
-        ],
-        "Wałęsa."
-      ],
+      [4,"Co byla NDR?","východní Německo",["západní Německo","Rakousko","Polsko"],"Zkratka NDR znamená Německá demokratická republika. Tento stát se označuje také jako východní Německo."],
+      [4,"Kdo byl Lech Wałęsa?","vůdce polské Solidarity",["maďarský politik","sovětský vůdce","český disident"],"Lech Wałęsa stál v čele nezávislého polského odborového hnutí Solidarita. Později se stal polským prezidentem."],
       [
         5,
         "Co je to glasnosť?",
@@ -276,28 +186,8 @@ module.exports = {
         ],
         "Glasnosť."
       ],
-      [
-        5,
-        "Kdy vstoupilo Československo do Varšavské smlouvy?",
-        "v roce 1955",
-        [
-          "v roce 1949",
-          "v roce 1968",
-          "v roce 1989"
-        ],
-        "1955."
-      ],
-      [
-        5,
-        "Kdo byl Ronald Reagan?",
-        "americký prezident v 80. letech",
-        [
-          "britský premiér",
-          "sovětský vůdce",
-          "německý kancléř"
-        ],
-        "Reagan."
-      ]
+      [5,"Kdy vstoupilo Československo do Varšavské smlouvy?","v roce 1955",["v roce 1949","v roce 1968","v roce 1989"],"Československo podepsalo Varšavskou smlouvu už při jejím vzniku v roce 1955."],
+      [5,"Kdo byl Ronald Reagan?","americký prezident v 80. letech",["britský premiér","sovětský vůdce","německý kancléř"],"Ronald Reagan zastával úřad prezidenta USA v letech 1981 až 1989. Jeho prezidentství tedy patří do osmdesátých let."]
     ],
     "dej-9-komunismus-v-csr": [
       [1,"Co označovala zkratka KSČ v československých dějinách?","Komunistickou stranu Československa",["národní výbor","státní soud","odborovou organizaci"],"KSČ vznikla v roce 1921 a po únoru 1948 získala v Československu rozhodující moc."],

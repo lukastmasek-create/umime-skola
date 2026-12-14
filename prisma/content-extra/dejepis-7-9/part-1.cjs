@@ -719,28 +719,8 @@ module.exports = {
       ],
       "Chruščov byl sovětským vůdcem v roce 1962."
     ],
-    [
-      2,
-      "Který americký prezident vedl USA při karibské krizi?",
-      "John F. Kennedy",
-      [
-        "Lyndon Johnson",
-        "Richard Nixon",
-        "Dwight Eisenhower"
-      ],
-      "Kennedy řídil krizi."
-    ],
-    [
-      3,
-      "Jak se jmenovala válka ve Vietnamu v letech 1955–1975?",
-      "vietnamská válka",
-      [
-        "korejská válka",
-        "čečenská válka",
-        "rusko-japonská válka"
-      ],
-      "Vietnamská válka byla součástí studené války."
-    ],
+    [2,"Který americký prezident vedl USA při karibské krizi?","John F. Kennedy",["Lyndon Johnson","Richard Nixon","Dwight Eisenhower"],"V době karibské krize roku 1962 byl americkým prezidentem John F. Kennedy. Lyndon Johnson se jím stal až v roce 1963."],
+    [3,"Který konflikt mezi severní a jižní částí země v jihovýchodní Asii skončil roku 1975?","vietnamská válka",["korejská válka","čečenská válka","rusko-japonská válka"],"Vietnamská válka byla součástí soupeření v době studené války. Skončila roku 1975 a následující rok bylo území Vietnamu sjednoceno."],
     [
       5,
       "Jak se jmenovala smlouva z roku 1963 o zákazu jaderných zkoušek v atmosféře?",

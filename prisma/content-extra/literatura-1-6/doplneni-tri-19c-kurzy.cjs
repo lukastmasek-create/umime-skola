@@ -26,281 +26,31 @@ module.exports = {
       [5,"Která postava v Babičce patří ke šlechtě a přijímá děti na zámku jako jeho paní?","paní kněžna",["Kristla","Barunka","Anča"],"Paní kněžna je majitelkou panství a hostitelkou na zámku. Historickou předlohou byla vévodkyně Zaháňská."]
     ],
     "lit-6-jirasek-stare-povesti": [
-      [
-        1,
-        "Která kniha Aloise Jiráska zpracovává nejstarší české báje?",
-        "Staré pověsti české",
-        [
-          "Psohlavci",
-          "F. L. Věk",
-          "Proti všem"
-        ],
-        "Staré pověsti české."
-      ],
-      [
-        1,
-        "Jak se jmenuje pověst o dívce, která skočila z koně?",
-        "O Šárce",
-        [
-          "O Libuši",
-          "O Blaníku",
-          "O Bruncvíkovi"
-        ],
-        "Šárka."
-      ],
-      [
-        1,
-        "Kdo je praotec Čech?",
-        "legendární zakladatel českého národa",
-        [
-          "král",
-          "rytíř",
-          "bůh"
-        ],
-        "Praotec Čech."
-      ],
-      [
-        1,
-        "Jak se jmenují tři dcery Kroka?",
-        "Kazi, Teta a Libuše",
-        [
-          "Libuše, Šárka, Vlasta",
-          "Kazi, Teta, Šárka",
-          "Libuše, Kazi, Vlasta"
-        ],
-        "Kazi, Teta, Libuše."
-      ],
-      [
-        1,
-        "Co je to pověst?",
-        "vyprávění spojené s konkrétním místem či osobou",
-        [
-          "vymyšlená pohádka",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Pověst – místo."
-      ],
-      [
-        2,
-        "Kdo vede dívčí válku v pověstech?",
-        "Vlasta",
-        [
-          "Libuše",
-          "Šárka",
-          "Kazi"
-        ],
-        "Vlasta – dívčí válka."
-      ],
-      [
-        2,
-        "Kde sídlí rytíři, kteří čekají na pomoc vlasti?",
-        "v hoře Blaník",
-        [
-          "na Řípu",
-          "na Vyšehradě",
-          "v Praze"
-        ],
-        "Blaník – rytíři."
-      ],
-      [
-        2,
-        "Kdo je Krok?",
-        "legendární kníže a soudce",
-        [
-          "rytíř",
-          "bůh",
-          "kupec"
-        ],
-        "Krok – soudce."
-      ],
-      [
-        2,
-        "Jak se jmenuje pověst o dívce, která musela skočit z hradby?",
-        "O Šárce",
-        [
-          "O Libuši",
-          "O Přemyslovi",
-          "O Čechovi"
-        ],
-        "Šárka."
-      ],
-      [
-        3,
-        "Kdy se odehrávají pověsti v Jiráskově knize?",
-        "od mýtického pravěku do 12. století",
-        [
-          "od 15. století",
-          "od 18. století",
-          "ve 20. století"
-        ],
-        "Pověsti – dávná minulost."
-      ],
-      [
-        3,
-        "Kdo je Bruncvík?",
-        "rytíř se lvem v erbu",
-        [
-          "kníže",
-          "kupec",
-          "kněz"
-        ],
-        "Bruncvík – znak."
-      ],
-      [
-        3,
-        "Který panovník je spojen s pověstí o založení Prahy?",
-        "Libuše a Přemysl",
-        [
-          "Karel IV.",
-          "Přemysl Otakar II.",
-          "Václav II."
-        ],
-        "Libuše a Přemysl."
-      ],
-      [
-        3,
-        "Kolik částí mají Staré pověsti české?",
-        "tři (Staré pověsti, Pověsti doby křesťanské, Ze starobylých proroctví)",
-        [
-          "dvě",
-          "čtyři",
-          "pět"
-        ],
-        "Tři oddíly knihy."
-      ],
-      [
-        4,
-        "Jak Jirásek pověsti upravil?",
-        "spisovnou češtinou a literární formou",
-        [
-          "nářečím",
-          "v latině",
-          "v němčině"
-        ],
-        "Jirásek – spisovná čeština."
-      ],
-      [
-        4,
-        "Jaký je rozdíl mezi pověstí a historickým románem?",
-        "pověst kombinuje skutečnost a fantazii, román se drží historie",
-        [
-          "pověst je vždy pravdivá",
-          "román je vždy vymyšlený",
-          "pověst je veršovaná"
-        ],
-        "Pověst – fantazie."
-      ],
-      [
-        4,
-        "Co je v pověstech motivem „proroctví“?",
-        "předpověď budoucnosti národa",
-        [
-          "milostný dopis",
-          "soudní rozsudek",
-          "vojenská taktika"
-        ],
-        "Libušina proroctví."
-      ],
-      [
-        4,
-        "Která pověst vypráví o rytíři se lvem?",
-        "O Bruncvíkovi",
-        [
-          "O Šárce",
-          "O Libuši",
-          "O Blaníku"
-        ],
-        "Bruncvík a lev."
-      ],
-      [
-        5,
-        "Co je to folklor?",
-        "lidová slovesnost a kultura",
-        [
-          "šlechtická kultura",
-          "církevní tradice",
-          "moderní umění"
-        ],
-        "Folklor – lid."
-      ],
-      [
-        5,
-        "Proč jsou pověsti pro národní obrození důležité?",
-        "posilovaly národní hrdost a povědomí",
-        [
-          "dokazovaly vědecké poznatky",
-          "šířily křesťanství",
-          "učily zeměpis"
-        ],
-        "Národní identita."
-      ],
-      [
-        5,
-        "Kdo další sbíral slovanské pověsti?",
-        "Karel Jaromír Erben a Pavel Josef Šafařík",
-        [
-          "Jan Neruda a Hálek",
-          "Jirásek a Čech",
-          "Mácha a Tyl"
-        ],
-        "Erben – sběratel."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Pověsti české?",
-        "Josef Kajetán Tyl",
-        [
-          "Alois Jirásek",
-          "Božena Němcová",
-          "Karel Jaromír Erben"
-        ],
-        "Tyl – pověsti."
-      ],
-      [
-        5,
-        "Co je to kronika?",
-        "záznam událostí podle let",
-        [
-          "pověst",
-          "pohádka",
-          "báseň"
-        ],
-        "Kosmas – kronika."
-      ],
-      [
-        4,
-        "Kdo je podle pověsti prvním českým králem?",
-        "Přemysl Oráč",
-        [
-          "Krok",
-          "Čech",
-          "Libuše"
-        ],
-        "Přemysl – zakladatel dynastie."
-      ],
-      [
-        2,
-        "Kde se podle pověsti usadil praotec Čech?",
-        "na hoře Říp",
-        [
-          "na Vyšehradě",
-          "na Blaníku",
-          "u Ratibořic"
-        ],
-        "Říp."
-      ],
-      [
-        2,
-        "Kdo je Vlasta v pověstech?",
-        "vůdkyně dívek ve dívčí válce",
-        [
-          "kněžna",
-          "prorokyně",
-          "služebná"
-        ],
-        "Vlasta – dívčí válka."
-      ]
+      [1,"V které knize Aloise Jiráska najdeme pohromadě příběhy O Čechovi a O Přemyslovi?","ve Starých pověstech českých",["v Psohlavcích","ve F. L. Věkovi","v románu Proti všem"],"Obě kapitoly najdeš v úvodním oddílu Starých pověstí českých. Ten přibližuje nejstarší tradovaná vyprávění."],
+      [1,"Jak se jmenuje dívka, která v Jiráskově Dívčí válce oklamala Ctirada?","Šárka",["Kazi","Teta","Libuše"],"Šárka vydávala sebe samu za oběť dívek z Děvína a získala tím Ctiradovu důvěru."],
+      [1,"Který úkol má v úvodním Jiráskově příběhu praotec Čech?","najít pro svůj lid místo k životu",["dovést posly za oráčem","postavit dívkám hrad","obstarat znamení lva"],"Praotec Čech je v pověsti vůdcem putujícího lidu. Z Řípu si prohlédl kraj budoucího domova."],
+      [1,"Která trojice uvádí všechny Krokovy dcery?","Kazi, Teta a Libuše",["Libuše, Šárka, Vlasta","Kazi, Teta, Šárka","Libuše, Kazi, Vlasta"],"Kazi, Teta a Libuše jsou v pověsti sestry. Krok je otcem všech tří."],
+      [1,"Co v literatuře označuje slovo „pověst“?","tradiční příběh často spojený s určitým místem či osobou",["výhradně skutečné události v přesném sledu","výčet hesel v abecedním pořádku","soubor pravidel pro psaní jmen"],"Pověst může vycházet ze skutečného místa, ale zároveň obsahovat smyšlené prvky."],
+      [2,"Kdo po smrti kněžny Libuše vedl dívky v příběhu o Děvíně?","Vlasta",["Libuše","Šárka","Kazi"],"Vůdkyní byla Vlasta. Šárka je v tomtéž vyprávění dívka, která oklamala Ctirada."],
+      [2,"Uvnitř které hory mají podle pověsti spát rytíři svatého Václava?","uvnitř Blaníku",["uvnitř Řípu","uvnitř Ještědu","uvnitř Radhoště"],"Jiráskova pověst Blaničtí rytíři spojuje spící vojsko právě s Blaníkem."],
+      [2,"Který popis vystihuje Kroka v pověsti o jeho dcerách?","moudrý vládce a soudce",["oráč u Stadic","jezdec na Šemíkovi","majitel lva ve znaku"],"Krok rozhodoval spory a vládl zemi. Po něm se vlády ujala Libuše."],
+      [2,"Ve které kapitole Jiráskovy knihy se Ctirad setká s dívkou, která se představí jako Šárka?","Dívčí válka",["O Libuši","O Přemyslovi","O Čechovi"],"Setkání Ctirada se Šárkou patří do Dívčí války. Samostatnou kapitolu jménem O Šárce v tomto vydání nenajdeme."],
+      [3,"Vedle pověsti o Čechovi obsahuje kniha i kapitolu O Žižkovi. Které časové vymezení proto dává smysl?","od bájných počátků také do pozdějšího středověku",["jen dávné období příchodu pod Říp","výhradně 19. století","jen historie po roce 1900"],"Příběh o praotci Čechovi není jedinou časovou rovinou knihy. Vystupují v ní i mnohem pozdější historické postavy."],
+      [3,"Který kníže byl synem Žibřida a podle pověsti získal věrného zvířecího druha?","Bruncvík",["Krok","Přemysl Oráč","Křesomysl"],"Jiráskův Bruncvík se vydal do světa za znakem lva. Lvu později pomohl a zvíře mu zůstalo věrné."],
+      [3,"Které město a která věštkyně patří k vyprávění o muži, jenž tesal práh svého domu?","Praha a Libuše",["Praha a Kazi","Kutná Hora a Libuše","Kutná Hora a Teta"],"Práh v pověsti odkazuje ke jménu Praha. Její budoucí slávu předpověděla Libuše."],
+      [3,"Kolik hlavních oddílů má Jiráskova kniha ve vydání z roku 1959 a který z nich je poslední?","tři, Ze starobylých proroctví",["tři, Pověsti doby křesťanské","dva, Ze starobylých proroctví","čtyři, Staré pověsti české"],"Po úvodním oddílu Staré pověsti české následují Pověsti doby křesťanské a nakonec oddíl Ze starobylých proroctví."],
+      [4,"Jak Jirásek jazykově zpracoval Staré pověsti české, aby vyprávění připomínalo dávné časy?","Do spisovného vyprávění vložil i zastaralá slova.",["Ponechal bez překladu celou latinskou kroniku.","Napsal celou knihu výhradně v nářečí Chodů.","Všechny příběhy přepsal jako hesla bez souvislého děje."],"Jirásek použil i archaismy, tedy zastaralá slova. Tím přiblížil atmosféru minulosti, aniž by musel psát celou knihu starým jazykem."],
+      [4,"Čtenář tvrdí, že v historickém románu nesmí být žádná smyšlená scéna. Které srovnání s pověstí jeho omyl napraví?","Pověst i historický román mohou spojovat minulost s představivostí.",["Pověst je vždy přesný záznam a román vždy lež.","Román musí opisovat jedinou listinu slovo od slova.","Jen pověst smí obsahovat vymyšlené rozhovory."],"Pověst vyrůstá z tradovaného příběhu. Autor historického románu může do skutečného dobového prostředí zasadit i smyšlené postavy nebo rozhovory."],
+      [4,"Která věta vystihuje motiv proroctví, jak ho známe z vyprávění o Libuši?","Kněžna předpovídá, jaká sláva město čeká.",["Kněžna popisuje barvu šatů.","Kněžna uvádí jména svých sester.","Kněžna vzpomíná na otce."],"Proroctví vypovídá o budoucnosti. Libuše v příběhu mluví o slávě města, které teprve vznikne."],
+      [4,"Najdi název kapitoly a jméno otce jejího hrdiny. Nápověda: syn touží po znamení lva, otec získal orla.","O Bruncvíkovi → Žibřid",["O Bruncvíkovi → Krok","O Přemyslovi → Žibřid","O Krokovi a jeho dcerách → Přemysl"],"Na začátku kapitoly O Bruncvíkovi se dozvídáme o smrti knížete Žibřida a nástupu jeho syna Bruncvíka."],
+      [5,"Při rodinných setkáních se zpívají písně a vyprávějí pověsti, pokaždé trochu jinak. Jaký pojem je spojuje a co pro něj bývá typické?","folklor, předávání mezi lidmi v různých podobách",["folklor, zákaz jakékoli změny","letopis, přesné řazení podle roků","kronika, závazné doslovné znění"],"Písně a pověsti patří k projevům folkloru. Ústní předávání může vést k odlišným místním i rodinným variantám."],
+      [5,"Čtenáři se v době národního obrození zajímali o český jazyk a společné dějiny. Jak tomu mohly pomoci tradiční pověsti?","Přibližovaly společné příběhy v českém jazyce.",["Nahrazovaly průkazné doklady o všech událostech.","Vyžadovaly jedinou předepsanou verzi každého příběhu.","Uváděly jen seznamy čísel a letopočtů."],"Pověsti připomínaly jazyk i příběhy spojené s českými zeměmi. Neznamená to, že všechny jejich události jsou historicky doložené."],
+      [5,"Kterému zpracovateli lidových látek přiřadíš Kytici z pověstí národních a kterému Staré pověsti české? Vyber v pořadí sbírka básní → prozaická kniha.","Karel Jaromír Erben → Alois Jirásek",["Alois Jirásek → Karel Jaromír Erben","Karel Jaromír Erben → Jan Neruda","Josef Kajetán Tyl → Alois Jirásek"],"Erben využil lidové motivy v básnické Kytici. Jirásek převyprávěl staré příběhy v próze."],
+      [5,"V katalogu je titul Staré pověsti české, nikoli Kytice z pověstí národních. Které údaje o autorovi a formě knihy máš opsat?","Alois Jirásek, próza",["Alois Jirásek, básnická sbírka","Karel Jaromír Erben, próza","Karel Jaromír Erben, básnická sbírka"],"Staré pověsti české jsou Jiráskovo prozaické vyprávění. Kytice je básnickou sbírkou Karla Jaromíra Erbena."],
+      [5,"V textu jsou zprávy o dění v zemi řazeny podle času, ale nejstarší část přináší i pověsti. Který závěr nejlépe vystihuje takovou kroniku?","Zachycuje sled událostí, ale některé příběhy je třeba ověřovat.",["Musí jít o pohádku bez vztahu k minulosti.","Všechny zápisy jsou nutně očitým svědectvím.","Je to slovník řazený podle abecedy."],"Kronika vypráví o událostech v časovém sledu. Může zachytit i tradovanou látku z doby, kterou pisatel sám nezažil."],
+      [4,"Která oprava věty „Přemysl Oráč byl podle Jiráska králem“ odpovídá pověsti?","Stal se knížetem, ne králem.",["Byl pouze kronikářem a nikdy nevládl.","Byl otcem kněžny Libuše.","Byl králem ještě před příchodem poslů."],"V pověsti je Přemysl povolán od pluhu jako kníže. Označení král by jeho postavení v příběhu nevystihovalo."],
+      [2,"Které místo vybrali podle Jiráska lidé vedení praotcem Čechem za nový domov?","kraj pod Řípem",["vrchol Blaníku","okolí Stadic","údolí pod Děvínem"],"Po prohlídce krajiny pod Řípem usoudili, že se zde díky úrodné půdě a dostatku vody mohou usadit."],
+      [2,"Která postava z někdejší Libušiny družiny přiměla dívky vystavět vlastní hrad?","Vlasta",["Šárka","Teta","Kazi"],"Vlasta dívky sjednotila a přivedla je ke stavbě Děvína. Šárka v příběhu vystupuje v souvislosti s Ctiradem."]
     ],
     "lit-6-capek-bajky-povidky": [
       [1,"Kde se Karel Čapek narodil?","v Malých Svatoňovicích",["v Praze","v Brně","v Plzni"],"Karel Čapek se narodil v Malých Svatoňovicích. Praha je naopak spojena s jeho pozdějším životem a prací."],

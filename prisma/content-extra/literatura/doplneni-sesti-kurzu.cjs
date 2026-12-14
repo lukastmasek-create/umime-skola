@@ -583,281 +583,31 @@ module.exports = {
       ]
     ],
     "lit-staro-ceske-povesti": [
-      [
-        1,
-        "Kdo napsal knihu Staré pověsti české?",
-        "Alois Jirásek",
-        [
-          "Božena Němcová",
-          "Karel Jaromír Erben",
-          "Jan Neruda"
-        ],
-        "Jirásek 1894."
-      ],
-      [
-        1,
-        "Kdo je praotec Čech?",
-        "legendární zakladatel národa",
-        [
-          "král",
-          "rytíř",
-          "kněz"
-        ],
-        "Praotec Čech."
-      ],
-      [
-        2,
-        "Na které hoře se Čech usadil?",
-        "na Řípu",
-        [
-          "na Vyšehradě",
-          "na Blaníku",
-          "na Hostýně"
-        ],
-        "Říp."
-      ],
-      [
-        2,
-        "Kdo věštil slávu Prahy?",
-        "Libuše",
-        [
-          "Kazi",
-          "Teta",
-          "Vlasta"
-        ],
-        "Libuše."
-      ],
-      [
-        3,
-        "Kdo byl manželem Libuše?",
-        "Přemysl Oráč",
-        [
-          "Krok",
-          "Čech",
-          "Bruncvík"
-        ],
-        "Přemysl Oráč."
-      ],
-      [
-        3,
-        "Kde sídlí spící rytíři?",
-        "v hoře Blaník",
-        [
-          "na Řípu",
-          "na Vyšehradě",
-          "v Praze"
-        ],
-        "Blaník."
-      ],
-      [
-        4,
-        "Kdo je Bruncvík?",
-        "rytíř se lvem v erbu",
-        [
-          "kníže",
-          "kupec",
-          "kněz"
-        ],
-        "Bruncvík."
-      ],
-      [
-        4,
-        "Kdo je Šárka?",
-        "dívka z pověsti o dívčí válce",
-        [
-          "kněžna",
-          "prorokyně",
-          "bohyně"
-        ],
-        "Šárka."
-      ],
-      [
-        5,
-        "Kdy se pověsti odehrávají?",
-        "od mýtického pravěku do 12. století",
-        [
-          "od 15. století",
-          "od 18. století",
-          "ve 20. století"
-        ],
-        "Dávná minulost."
-      ],
-      [
-        5,
-        "Co je to pověst?",
-        "vyprávění spojené s konkrétním místem",
-        [
-          "pohádka",
-          "divadelní hra",
-          "naučný text"
-        ],
-        "Pověst."
-      ],
-      [
-        3,
-        "Kdo vede dívčí válku?",
-        "Vlasta",
-        [
-          "Libuše",
-          "Šárka",
-          "Kazi"
-        ],
-        "Vlasta."
-      ],
-      [
-        5,
-        "Kolik částí mají Staré pověsti české?",
-        "tři",
-        [
-          "dvě",
-          "čtyři",
-          "pět"
-        ],
-        "Tři oddíly."
-      ],
-      [
-        1,
-        "Kde se podle pověsti usadil Čech?",
-        "na hoře Říp",
-        [
-          "na Vyšehradě",
-          "na Blaníku",
-          "v Praze"
-        ],
-        "Říp."
-      ],
-      [
-        1,
-        "Kdo byl Krok?",
-        "legendární kníže a soudce",
-        [
-          "rytíř",
-          "bůh",
-          "kupec"
-        ],
-        "Krok."
-      ],
-      [
-        1,
-        "Kteří rytíři spí v hoře Blaník?",
-        "vojsko, které pomůže vlasti",
-        [
-          "drak",
-          "trpaslíci",
-          "obři"
-        ],
-        "Blaník."
-      ],
-      [
-        2,
-        "Jak se jmenují Libušiny sestry?",
-        "Kazi a Teta",
-        [
-          "Vlasta a Šárka",
-          "Kazi a Vlasta",
-          "Teta a Šárka"
-        ],
-        "Kazi a Teta."
-      ],
-      [
-        2,
-        "Jak se jmenuje pověst o dívce, která skočila z hradby?",
-        "O Šárce",
-        [
-          "O Libuši",
-          "O Blaníku",
-          "O Bruncvíkovi"
-        ],
-        "Šárka."
-      ],
-      [
-        2,
-        "Kdo je podle pověsti zakladatelem Přemyslovců?",
-        "Přemysl Oráč",
-        [
-          "Čech",
-          "Krok",
-          "Bruncvík"
-        ],
-        "Přemysl Oráč."
-      ],
-      [
-        3,
-        "Jak se jmenuje pověst o lvu?",
-        "O Bruncvíkovi",
-        [
-          "O Šárce",
-          "O Libuši",
-          "O Blaníku"
-        ],
-        "Bruncvík."
-      ],
-      [
-        3,
-        "Kdo byl Vlasta?",
-        "vůdkyně dívek ve dívčí válce",
-        [
-          "kněžna",
-          "prorokyně",
-          "služebná"
-        ],
-        "Vlasta."
-      ],
-      [
-        4,
-        "Která pověst vypráví o záchraně země?",
-        "O Blanických rytířích",
-        [
-          "O Libuši",
-          "O Čechovi",
-          "O Šárce"
-        ],
-        "Blaník."
-      ],
-      [
-        4,
-        "Co je to kronika?",
-        "záznam událostí podle let",
-        [
-          "pověst",
-          "pohádka",
-          "báseň"
-        ],
-        "Kronika."
-      ],
-      [
-        4,
-        "Kdo je autorem Kosmovy kroniky?",
-        "Kosmas",
-        [
-          "Jirásek",
-          "Palacký",
-          "Hájek"
-        ],
-        "Kosmas."
-      ],
-      [
-        5,
-        "Proč Jirásek napsal Staré pověsti?",
-        "posílit národní hrdost",
-        [
-          "pobavit děti",
-          "naučit zeměpis",
-          "vydělat peníze"
-        ],
-        "Národní hrdost."
-      ],
-      [
-        5,
-        "Co je to folklor?",
-        "lidová slovesnost a kultura",
-        [
-          "šlechtická kultura",
-          "církevní tradice",
-          "moderní umění"
-        ],
-        "Folklor."
-      ]
+      [1,"Které jméno patří na obálku knihy Staré pověsti české jako jméno autora?","Alois Jirásek",["Božena Němcová","Karel Jaromír Erben","Jan Neruda"],"Alois Jirásek do své knihy zařadil například O Čechovi a O Přemyslovi."],
+      [1,"Jakou úlohu má v pověsti praotec Čech?","vede svůj lid do nového domova",["vede dívky na Děvín","hledá znak lva","hlídá Šemíka na Vyšehradě"],"Čech dovedl svůj lid k Řípu a z vrcholu této hory si prohlédl novou zemi."],
+      [2,"Odkud podle Jiráska praotec Čech poprvé přehlédl zemi, v níž se jeho lid rozhodl usadit?","z vrcholu Řípu",["z vrcholu Blaníku","z věže Karlštejna","z hradeb Děvína"],"Lidé odpočívali na úpatí. Čech vyšel na Říp, aby se rozhlédl po okolí."],
+      [2,"Která z postav v pověsti spojila předpověď slávy města se jménem Praha?","Libuše",["Kazi","Teta","Vlasta"],"Byla to kněžna Libuše. Jméno Praha vyprávění spojuje s člověkem, který tesal práh."],
+      [3,"Který muž se v pověsti vydal od pluhu za Libuší a stal se jejím manželem?","Přemysl Oráč",["Krok","Čech","Bruncvík"],"Libušini poslové zastihli Přemysla Oráče při práci na poli u Stadic. Potom je následoval ke kněžně."],
+      [3,"Pastýř pátral po ztracené ovci a objevil spící rytíře. Kde se podle Jiráska ocitl?","v hoře Blaník",["na Řípu","na Vyšehradě","v Praze"],"Pastýř zabloudil do hory Blaník. V ní rytíři čekají na dobu, kdy je země bude potřebovat."],
+      [4,"V čem se podle pověsti lišilo znamení, po němž toužil Bruncvík, od znamení jeho otce? Vyber pořadí otec → syn.","orel → lev",["lev → orel","orel → medvěd","medvěd → lev"],"Žibřid získal znak orla. Jeho syn Bruncvík si před odchodem z domova vytkl za cíl znak lva."],
+      [4,"Která věta správně rozlišuje úlohy Šárky a Vlasty v Jiráskově Dívčí válce?","Šárka oklamala Ctirada, Vlasta vedla dívky.",["Vlasta oklamala Ctirada, Šárka vedla dívky.","Šárka vládla s Přemyslem, Vlasta byla její sestra.","Vlasta věštila slávu Praze, Šárka vedla dívky."],"V čele dívek stála Vlasta. Šárka přesvědčila Ctirada, že ji dívky z Děvína zajaly."],
+      [5,"V obsahu knihy jsou kapitoly O Čechovi, O králi Václavovi IV. a O Žižkovi. Co z toho plyne o době děje?","Kniha sahá od bájných počátků i do pozdějších českých dějin.",["Končí příchodem Čechů k Řípu.","Všechny tři příběhy se odehrávají v jediném roce.","V celé knize vystupují jen lidé z pravěku."],"Vedle bájného Čecha v knize vystupují i postavy z mnohem pozdějších staletí. Nelze proto říci, že celá kniha líčí pouze počátky osídlení."],
+      [5,"Blaník najdeme na mapě, ale o rytířích pod ním se jen vypráví. Které vysvětlení nejlépe vystihuje pověst?","Spojuje skutečné místo s vyprávěním, které nemusí být pravdivé.",["Dokazuje, že všechno z příběhu je doložené.","Je to návod, kudy vystoupat na horu.","Je to vždy přesný zápis cestovatele."],"Skutečná hora dává příběhu konkrétní místo. Vyprávění o spících rytířích však nelze jen kvůli jeho zasazení pokládat za historický záznam."],
+      [3,"Kterou z postav bys obsadil do úlohy vůdkyně dívek při stavbě Děvína, nikoli do úlohy dívky ze setkání s Ctiradem?","Vlasta",["Libuše","Šárka","Kazi"],"Dívky k vybudování hradu přivedla Vlasta. Ctirad se v lese setkal se Šárkou."],
+      [5,"Vydání z roku 1959 má oddíly Staré pověsti české, Pověsti doby křesťanské a Ze starobylých proroctví. Kam patří kapitoly O Čechovi a O Bruncvíkovi? Vyber čísla oddílů ve stejném pořadí.","první → druhý",["první → třetí","druhý → první","třetí → druhý"],"Začátek knihy vypráví o Čechovi. Bruncvík je zařazen až v Pověstech doby křesťanské, tedy ve druhém ze tří oddílů."],
+      [1,"Pod kterou horou si podle pověsti odpočinuli lidé vedení praotcem Čechem?","pod Řípem",["pod Blaníkem","pod Petřínem","pod Ještědem"],"Došli k úpatí Řípu. Na horu se pak Čech vydal sám."],
+      [1,"Kdo byl podle pověsti Krok?","moudrý soudce a otec tří dcer",["oráč ze Stadic","otec praotce Čecha","jezdec na koni Šemíkovi"],"Krok lidem pomáhal řešit spory. Jeho dcery se jmenovaly Kazi, Teta a Libuše."],
+      [1,"Co mají podle pověsti udělat rytíři, kteří spí v hoře Blaník?","přijít na pomoc zemi v nouzi",["odvést oráče do Prahy","vybudovat hrad Děvín","odvést lid k Řípu"],"Rytíři mají vyjít z hory, až bude zemi nejhůř."],
+      [2,"Které dvě Krokovy dcery byly sestrami kněžny Libuše?","Kazi a Teta",["Vlasta a Šárka","Kazi a Vlasta","Teta a Šárka"],"Libuše byla nejmladší ze tří dcer. Její sestry se jmenovaly Kazi a Teta."],
+      [2,"Ve které Jiráskově kapitole vystupují Šárka, Vlasta a Ctirad?","Dívčí válka",["O Libuši","O Čechovi","O Bruncvíkovi"],"V Dívčí válce se Šárka setká s Ctiradem. Vlasta je v ní vůdkyní dívek z Děvína."],
+      [2,"Podle kterého oráče z pověsti nese jméno rod Přemyslovců?","Přemysl Oráč",["Čech","Krok","Bruncvík"],"Pověst vypráví o Přemyslovi Oráčovi ze Stadic. Jeho jméno připomíná i označení Přemyslovci."],
+      [3,"Kterou kapitolu budeš hledat, chceš-li číst, jak se syn knížete Žibřida vydal do světa pro znak lva?","O Bruncvíkovi",["O Čechovi","O Přemyslovi","O Krokovi a jeho dcerách"],"Žibřidův syn je Bruncvík. Touží po lvu ve znaku, zatímco jeho otec měl orla."],
+      [3,"Kterou větu může ve scénce podle Dívčí války pronést Vlasta jako vůdkyně dívek?","Společně tu vystavíme hrad Děvín.",["Sestře Libuši půjčím svůj plášť.","Jsem manželkou Přemysla ze Stadic.","Oklamala jsem Ctirada u stromu."],"Vlastiným úkolem v příběhu bylo dát dívky dohromady a přimět je ke stavbě Děvína. Ctirada oklamala Šárka."],
+      [4,"Hledáš v knize příběh, v němž čas uvnitř hory plyne jinak než venku a pomoc přijde v největší nouzi. Který název vybereš?","Blaničtí rytíři",["O Čechovi","Dívčí válka","O Krokovi a jeho dcerách"],"Příběh vypráví o spících rytířích i lidech, kteří v hoře strávili celý rok, aniž by to poznali."],
+      [4,"Každý rok někdo zaznamená, co se ve vsi událo. Zápisy jsou seřazeny od nejstarších k nejnovějším. O jaký druh textu jde?","obecní kronika",["lidová pověst","pohádková kniha","sbírka přísloví"],"Kronika zaznamenává události v pořadí, v němž se staly. Zde jde o záznamy z jedné obce."],
+      [4,"Který autor byl děkanem pražské kapituly a napsal latinsky Kroniku Čechů?","Kosmas",["Jirásek","Palacký","Hájek"],"Kosmas žil ve středověku. Kromě událostí své doby ve své latinské kronice zpracoval i starší vyprávění."],
+      [5,"Jirásek čerpal z lidového vyprávění i ze starších písemných pramenů. Co mohl tímto zpracováním čtenářům přiblížit?","příběhy spojené s minulostí českých zemí",["pouze seznam měst bez příběhů","výhradně život vlastních spolužáků","jen přesný přepis jedné středověké knihy"],"Spisovatel využil více pramenů a vytvořil z nich vlastní literární vyprávění. Není to doslovný přepis jediné kroniky."],
+      [5,"Děti od prarodičů znají různé verze jedné pověsti i staré písně. Jak se takové projevy lidové kultury souhrnně nazývají?","folklor",["architektura","zeměpis","rodokmen"],"K folkloru patří také vyprávění, písně a tance předávané mezi lidmi. Jedna pověst se proto může dochovat ve více verzích."]
     ],
     "lit-capek-lada": [
       [1,"Kdo napsal hru R.U.R., která proslavila slovo robot?","Karel Čapek",["Josef Čapek","Josef Lada","Ondřej Sekora"],"Autorem hry je Karel Čapek. Výraz robot mu navrhl jeho bratr Josef."],

@@ -2,11 +2,11 @@
 module.exports = {
   extra: {
     "dej-4-jan-hus": [
-      [1,"Jan Hus byl upálen v roce:","1415",["1419","1420","1434"],"6. 7. 1415."],
-      [1,"Kde byl Jan Hus upálen?","v Kostnici",["v Římě","v Basileji","v Praze"],"Kostnický koncil."],
+      [1,"Ve kterém roce byl mistr Jan Hus odsouzen na kostnickém koncilu?","1415",["1419","1420","1434"],"K rozsudku nad Janem Husem došlo v roce 1415. V Česku ho připomínáme 6. července."],
+      [1,"Ve kterém městě zasedal církevní sněm, před nímž se Jan Hus hájil?","v Kostnici",["v Římě","v Basileji","v Praze"],"Hus hájil své názory na sněmu v Kostnici. Město leží v dnešním Německu."],
       [2,"Jak se česky jmenuje Husův spis De ecclesia o tom, co je církev a kdo k ní patří?","O církvi",["O trojím lidu","O pravopise českém","O všeobecné poradě"],"Spis O církvi pojednává o tom, jak Hus chápal církev, nikoli jen o sporu kvůli odpustkům."],
       [2,"Jak husité nazývali přijímání chleba i vína při mši?","přijímání pod obojí způsobou",["přijímání pouze chleba","přijímání pouze vína","přijímání bez chleba i vína"],"Pod obojí znamená chléb i víno. V Praze k tomu za Husova života vybízel například Jakoubek ze Stříbra."],
-      [3,"Jak se říká Husovým příznivcům?","husité",["katolíci","kališníci","luteráni"],"Husité."],
+      [3,"Jak označujeme souhrnně různé skupiny, které v českých zemích pokračovaly v reformním hnutí Jana Husa?","husité",["benediktini","jezuité","františkáni"],"Souhrnným názvem jsou husité. Některé jejich skupiny bývají nazývány také kališníci podle přijímání z kalicha."],
       [3,"Kdo z tehdejších uchazečů o papežský úřad svolal po dohodě se Zikmundem koncil do Kostnice?","Jan XXIII.",["Pius II.","Lev X.","Jan Pavel II."],"Šlo o Jana XXIII. z doby církevního rozkolu, dnes označovaného za vzdoropapeže. Nešlo o stejnojmenného papeže z 20. století."],
       [4,"Co znamenalo 'pod obojí'?","přijímání těla i krve",["modlitba na kolenou","půst","poutě"],"Kalich."],
       [4,"Který z těchto kazatelů volal v Praze po nápravě církve už před Janem Husem?","Matěj z Janova",["Jan Želivský","Jan Rokycana","Jan Amos Komenský"],"Matěj z Janova patřil k předchůdcům Jana Husa. V Praze kázal už ve 14. století."],

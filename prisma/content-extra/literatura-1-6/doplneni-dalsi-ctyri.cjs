@@ -26,28 +26,8 @@ module.exports = {
       [1,"V jakém prostředí vyrůstá Tom Sawyer v knize Marka Twaina?","v americkém městečku u Mississippi",["v Praze","v Londýně","v Paříži"],"Tom žije s tetou Polly v americkém městečku u řeky Mississippi."]
     ],
     "lit-3-zvirata-kipling-capek": [
-      [
-        1,
-        "Kdo napsal knihu O zvířátkách a jiné povídky?",
-        "Karel Čapek",
-        [
-          "Rudyard Kipling",
-          "Josef Lada",
-          "Ondřej Sekora"
-        ],
-        "Čapkovy povídky o zvířatech."
-      ],
-      [
-        1,
-        "Jak se jmenuje kocour z knihy Mikeš?",
-        "Mikeš",
-        [
-          "Fík",
-          "Balú",
-          "Bagíra"
-        ],
-        "Ladův kocour."
-      ],
+      [1,"Kdo napsal knihu Měl jsem psa a kočku?","Karel Čapek",["Rudyard Kipling","Josef Lada","Ondřej Sekora"],"Karel Čapek v ní vypráví o životě se zvířaty."],
+      [1,"Jak se jmenuje mluvící kocour Josefa Lady, který chodí v botách?","Mikeš",["Fík","Balú","Bagíra"],"Josef Lada vypráví o kocouru Mikešovi, který umí mluvit."],
       [
         2,
         "Kdo je Šér Chán?",
@@ -114,39 +94,9 @@ module.exports = {
         ],
         "Bajky, pohádky."
       ],
-      [
-        5,
-        "Kdo napsal knihu Červená kůlna?",
-        "Ernest Thompson Seton",
-        [
-          "Jack London",
-          "Karel Čapek",
-          "Rudyard Kipling"
-        ],
-        "Příběhy zvířat."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Zvířátka a petrovští?",
-        "Josef Lada",
-        [
-          "Karel Čapek",
-          "Ondřej Sekora",
-          "Zdeněk Miler"
-        ],
-        "Ladovy příběhy."
-      ],
-      [
-        5,
-        "Kdo napsal knihu Zvěrolékařem v Jorkširu?",
-        "James Herriot",
-        [
-          "Gerald Durrell",
-          "Jack London",
-          "Karel Čapek"
-        ],
-        "Herriot – veterinář a spisovatel."
-      ],
+      [5,"Kdo napsal příběh o psu jménem Bingo?","Ernest Thompson Seton",["Jack London","Karel Čapek","Rudyard Kipling"],"Ernest Thompson Seton vypráví o vlastním psu Bingovi."],
+      [5,"Kdo napsal rozhlasovou pohádku Zvířátka a Petrovští pro Rádio Junior, ve které zvířátka přelstí loupežníky?","Jindřiška Netrestová",["Josef Lada","Ondřej Sekora","Karel Čapek"],"Tuto verzi lidové pohádky napsala pro rozhlas Jindřiška Netrestová."],
+      [5,"Kdo napsal knihu Zvěrolékař a kočičí historky?","James Herriot",["Gerald Durrell","Jack London","Karel Čapek"],"James Herriot byl zvěrolékař a vyprávěl příběhy ze své praxe."],
       [
         1,
         "Kdo je Mauglí?",
@@ -158,39 +108,9 @@ module.exports = {
         ],
         "Kniha džunglí."
       ],
-      [
-        2,
-        "Kdo napsal knihu Tarzan?",
-        "Edgar Rice Burroughs",
-        [
-          "Rudyard Kipling",
-          "Jack London",
-          "Karel Čapek"
-        ],
-        "Burroughs 1912."
-      ],
-      [
-        3,
-        "Co je to antropomorfismus?",
-        "přisuzování lidských vlastností zvířatům",
-        [
-          "zvířata bez jmen",
-          "vědecký popis",
-          "historický román"
-        ],
-        "Bajky, pohádky."
-      ],
-      [
-        4,
-        "Kdo napsal knihu Chlapec a pes?",
-        "Jack London",
-        [
-          "Rudyard Kipling",
-          "Ernest Seton",
-          "Karel Čapek"
-        ],
-        "London – příběhy psů."
-      ],
+      [2,"Kdo vytvořil postavu Tarzana, chlapce vychovaného lidoopy?","Edgar Rice Burroughs",["Rudyard Kipling","Jack London","Karel Čapek"],"Edgar Rice Burroughs vyprávěl o Tarzanovi v celé řadě příběhů."],
+      [3,"Co znamená, že autor zvířata v pohádce polidšťuje (antropomorfismus)?","dává jim lidské vlastnosti",["nepojmenuje je","zaznamenává jen jejich váhu","mění je v rostliny"],"Třeba pejsek a kočička pečou dort jako lidé."],
+      [4,"Kdo napsal o psu Buckovi v knize Volání divočiny?","Jack London",["Rudyard Kipling","Ernest Seton","Karel Čapek"],"Volání divočiny je příběh Jacka Londona o psu Buckovi."],
       [
         5,
         "Co je to ekologická literatura?",
@@ -202,17 +122,7 @@ module.exports = {
         ],
         "Vztah k přírodě."
       ],
-      [
-        5,
-        "Kdo napsal knihu Můj život se zvířaty?",
-        "Gerald Durrell",
-        [
-          "James Herriot",
-          "Jack London",
-          "Rudyard Kipling"
-        ],
-        "Durrell – zoolog a spisovatel."
-      ],
+      [5,"Kdo napsal knihu O mé rodině a jiné zvířeně?","Gerald Durrell",["James Herriot","Jack London","Rudyard Kipling"],"Gerald Durrell v ní vypráví o dětství na ostrově Korfu a o zvířatech, která tam poznal."],
       [
         1,
         "Kdo je Balú v Knize džunglí?",
@@ -235,17 +145,7 @@ module.exports = {
         ],
         "Kaa – krajta."
       ],
-      [
-        4,
-        "Kdo napsal knihu Šedý vlk?",
-        "Ernest Thompson Seton",
-        [
-          "Jack London",
-          "Rudyard Kipling",
-          "Karel Čapek"
-        ],
-        "Seton – povídky o zvířatech."
-      ],
+      [4,"Kdo vypráví o vlkovi jménem Lobo, vůdci smečky v údolí Currumpaw?","Ernest Thompson Seton",["Jack London","Rudyard Kipling","Karel Čapek"],"Ernest Thompson Seton věnoval vlku Lobovi jeden ze svých zvířecích příběhů."],
       [
         2,
         "Co je typické pro Setonovy příběhy?",
@@ -313,127 +213,17 @@ module.exports = {
         ],
         "Aladin a kouzelná lampa."
       ],
-      [
-        1,
-        "Jak se jmenuje pohádka o létajícím koberci?",
-        "Aladin a kouzelná lampa",
-        [
-          "Sindibád",
-          "Alibaba",
-          "Šeherezáda"
-        ],
-        "Koberec je součástí Aladinova příběhu."
-      ],
-      [
-        2,
-        "Kdo je Morgiana?",
-        "chytra otrokyně v Alibabovi",
-        [
-          "sultánova dcera",
-          "mořská víla",
-          "kouzelnice"
-        ],
-        "Morgiana zachrání Alibabu."
-      ],
-      [
-        2,
-        "Kolik nocí vyprávěla Šeherezáda?",
-        "tisíc a jednu",
-        [
-          "sto",
-          "tisíc",
-          "deset"
-        ],
-        "Odtud název sbírky."
-      ],
-      [
-        3,
-        "Kdo je král Šahrijár?",
-        "sultán, kterému Šeherezáda vypráví",
-        [
-          "Aladinův otec",
-          "kapitán lodi",
-          "džin"
-        ],
-        "Rámcový příběh."
-      ],
-      [
-        3,
-        "Kolik cest měl Sindibád podle sbírky?",
-        "sedm",
-        [
-          "tři",
-          "pět",
-          "deset"
-        ],
-        "Sedm cest Sindibáda."
-      ],
-      [
-        4,
-        "Jak se jmenuje sběratel, který přeložil Tisíc a jednu noc do francouzštiny?",
-        "Antoine Galland",
-        [
-          "Jean de La Fontaine",
-          "Charles Perrault",
-          "Hans Christian Andersen"
-        ],
-        "Galland 1704."
-      ],
-      [
-        4,
-        "Co je to rámcová kompozice?",
-        "příběh v příběhu",
-        [
-          "chronologické vyprávění",
-          "báseň v próze",
-          "divadelní hra"
-        ],
-        "Rámec – Šeherezáda vypráví."
-      ],
-      [
-        5,
-        "Odkud pochází příběh o Aládínovi a lampě?",
-        "z arabské ústní tradice (sbírka Tisíc a jedna noc)",
-        [
-          "z Persie přesně",
-          "z Indie",
-          "z Egypta jako jediný zdroj"
-        ],
-        "Přidán do sbírky později."
-      ],
-      [
-        5,
-        "Kdo je to eunuch v orientálním příběhu?",
-        "dvorní služebník",
-        [
-          "válečník",
-          "učenec",
-          "obchodník"
-        ],
-        "Součást orientálního dvora."
-      ],
-      [
-        5,
-        "Co je to karavana?",
-        "skupina cestujících s velbloudy",
-        [
-          "loď",
-          "tržiště",
-          "palác"
-        ],
-        "Obchodní karavany."
-      ],
-      [
-        1,
-        "Kdo je Alláh v orientálních příbězích?",
-        "bůh v islámu",
-        [
-          "král",
-          "džin",
-          "kupec"
-        ],
-        "Islámský kontext."
-      ],
+      [1,"V pohádce o princi Ahmedovi získá jeho bratr Husajn kouzelný předmět. Na čem se díky tomu přenese na jiné místo?","na kouzelném koberci",["na zlatém kole","na létající lodi","na kouzelné židli"],"Husajn získá kouzelný koberec. Vlastní pohádka o Aladinovi je známá hlavně díky lampě."],
+      [2,"Kdo je Morgiana v příběhu o Alí Babovi?","chytrá služebná, která pomůže Alí Babovi",["sultánova dcera","mořská víla","kouzelnice"],"Morgiana rozpozná úskok loupežníků a zachrání Alí Babu."],
+      [2,"Na kolik nocí vyprávění odkazuje název sbírky o Šeherezádě?","tisíc a jednu",["sto","tisíc","deset"],"Název Tisíc a jedna noc odkazuje na 1 001 nocí."],
+      [3,"Jakou roli má král Šahrijár v hlavním příběhu sbírky?","poslouchá Šeherezádino vyprávění",["je Aladinovým otcem","řídí Sindibádovu loď","plní přání z lampy"],"Král Šahrijár chce slyšet, jak příběh pokračuje, a nechává Šeherezádu vyprávět dál."],
+      [3,"Kolik plaveb líčí cyklus příběhů o Sindibádovi námořníkovi?","sedm",["tři","pět","deset"],"Každé ze sedmi vyprávění popisuje jednu Sindibádovu cestu."],
+      [4,"Kdo začal roku 1704 vydávat Tisíc a jednu noc ve francouzském překladu?","Antoine Galland",["Jean de La Fontaine","Charles Perrault","Hans Christian Andersen"],"První svazek francouzského vydání Antoina Gallanda vyšel roku 1704."],
+      [4,"Které uspořádání ukazuje rámcovou kompozici?","Šeherezáda vypráví králi další příběhy",["básník skládá čtyři rýmované verše","autor řadí města podle abecedy","vypravěč jen popisuje svůj pokoj"],"Příběh Šeherezády a krále tvoří rámec pro další vyprávění."],
+      [5,"Od koho vyslechl Antoine Galland vyprávění o Aladinovi, které zařadil do francouzského vydání?","od vypravěče Hanny Díjába z Aleppa",["od Hanse Christiana Andersena","od Julese Verna","od Karla Čapka"],"Hanna Díjáb z Aleppa vyprávěl Gallandovi mimo jiné příběhy o Aladinovi a Alí Babovi."],
+      [5,"V jaké roli se u panovníkova dvora v orientálních pohádkách často objevuje eunuch?","jako dvorní služebník",["jako námořník na lodi","jako pouštní velbloudář","jako dřevorubec v lese"],"V těchto vyprávěních může eunuch sloužit u dvora, například jako strážce."],
+      [5,"Co je to karavana?","skupina cestujících, často se zvířaty",["loď","tržiště","palác"],"Obchodníci cestovali společně v karavanách, třeba s velbloudy."],
+      [1,"Koho označuje arabské slovo Alláh v modlitbě muslimského hrdiny?","Boha",["krále","džina","kupce"],"Alláh je arabské slovo pro Boha."],
       [
         2,
         "Co je to bazár?",
@@ -445,17 +235,7 @@ module.exports = {
         ],
         "Bazár – trh."
       ],
-      [
-        3,
-        "Kdo napsal sbírku pohádek Tisíc a jedna noc?",
-        "neznámí autoři ústní tradice",
-        [
-          "Charles Perrault",
-          "Antoine Galland",
-          "Hans Christian Andersen"
-        ],
-        "Lidová tradice."
-      ],
+      [3,"Jak vznikal celý soubor Tisíc a jedna noc?","postupně jej vytvářeli různí vypravěči a zapisovatelé",["sepsal ho sám Charles Perrault","napsal ho celý Antoine Galland","napsal ho celý Hans Christian Andersen"],"Sbírka vznikala po staletí. Galland některé příběhy překládal a jiné do své verze doplnil."],
       [
         5,
         "Co je to harém v orientálním příběhu?",
@@ -467,28 +247,8 @@ module.exports = {
         ],
         "Harém – soukromí."
       ],
-      [
-        5,
-        "Co znamená pojem orientální literatura?",
-        "literatura zemí Orientu",
-        [
-          "evropská literatura",
-          "americká literatura",
-          "africká literatura"
-        ],
-        "Orient – Blízký a Střední východ."
-      ],
-      [
-        4,
-        "Kdo je Ali Baba?",
-        "chudý dřevorubec, který najde poklad",
-        [
-          "mořeplavec",
-          "sultán",
-          "džin"
-        ],
-        "Ali Baba a čtyřicet loupežníků."
-      ],
+      [5,"Proč se ve starších českých vydáních říká příběhům z Persie a Arábie „orientální“?","Orient je starší označení pro země Východu",["všechny se odehrávají na jednom ostrově","všechny jsou psány česky","všechny popisují jen evropská města"],"Slovo Orient znamená Východ. Nejde o jedinou zemi ani o jediný jazyk."],
+      [4,"Který z popisů vystihuje Alí Babu po jeho setkání s loupežníky?","dřevorubec, který zná cestu k pokladu",["mořeplavec","sultán","džin"],"Alí Baba při sbírání dřeva objeví tajnou jeskyni."],
       [
         4,
         "Co je to minaret v orientálním městě?",

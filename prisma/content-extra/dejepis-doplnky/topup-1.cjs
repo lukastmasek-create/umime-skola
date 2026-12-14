@@ -10,12 +10,12 @@ module.exports = {
       [4,"Která politická změna nastala v Československu v únoru 1948?","uskutečnil se komunistický převrat",["byla přijata Mnichovská dohoda","zanikla federace","konaly se první poválečné parlamentní volby"],"V únoru 1948 převzali komunisté moc a postupně odstranili demokratickou politickou soutěž."]
     ],
     "dej-p-letopocty-svet": [
-      [1,"Objev Ameriky Kryštofem Kolumbem se datuje do roku:","1492",["1453","1517","1648"],"Kolumbus 1492."],
-      [1,"Pád Konstantinopole (dobytí Turky) je z roku:","1453",["1492","1517","1789"],"Konstantinopol padla 1453."],
+      [1,"Ve kterém roce vyrazil Kryštof Kolumbus ze Španělska na svou první plavbu přes Atlantský oceán?","1492",["1453","1517","1648"],"První plavba začala v roce 1492. Do Evropy se výprava vrátila až následující rok."],
+      [1,"Kterým letopočtem obvykle vymezujeme konec Byzantské říše?","1453",["1492","1517","1789"],"Zánik byzantské vlády v Konstantinopoli se datuje do roku 1453."],
       [2,"Francouzská revoluce začala v roce:","1789",["1815","1848","1871"],"Dobytí Bastily 1789."],
-      [2,"Vydání Lutherových 95 tezí je z roku:","1517",["1492","1648","1789"],"Luther 1517."],
-      [3,"Konec třicetileté války připadá na rok:","1648",["1618","1620","1715"],"Vestfálský mír 1648."],
-      [3,"Ruská revoluce proběhla v roce:","1917",["1905","1914","1939"],"Říjnová revoluce 1917."]
+      [2,"Do kterého roku se datuje 95 tezí Martina Luthera o odpustcích?","1517",["1492","1648","1789"],"Luther své námitky proti odpustkům sepsal v roce 1517. Jejich šíření se stalo důležitým mezníkem reformace."],
+      [3,"Ve kterém roce byly uzavřeny vestfálské mírové smlouvy, jimiž skončila třicetiletá válka?","1648",["1618","1620","1715"],"K mírovým smlouvám z roku 1648 patří dohody uzavřené v Münsteru a Osnabrücku."],
+      [3,"Ve kterém roce se v Rusku odehrála únorová i říjnová revoluce?","1917",["1905","1914","1939"],"V roce 1917 nejprve padla monarchie a později převzali moc bolševici. Rok 1905 se vztahuje k jiné ruské revoluci."]
     ],
     "dej-p-osobnosti-cesko": [
       [1,"Který český král byl zvaný Otec vlasti?","Karel IV.",["Václav IV.","Jiří z Poděbrad","Vladislav II."],"Přízvisko Otec vlasti se pojí s Karlem IV., který založil pražskou univerzitu a Nové Město pražské."],

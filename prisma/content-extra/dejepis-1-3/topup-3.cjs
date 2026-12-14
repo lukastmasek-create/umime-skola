@@ -108,12 +108,12 @@ module.exports = {
     ],
     "dej-2-hrady-zamky": [
       [1,"Hrad sloužil hlavně k:","obraně",["zábavě","vaření","pěstování"],"Hrad = obrana."],
-      [1,"Zámek sloužil hlavně k:","bydlení šlechty",["obraně","výrobě","obchodu"],"Zámek = bydlení."],
+      [1,"Zámek sloužil hlavně k:","bydlení šlechty",["obraně","výrobě","obchodu"],"Zámek býval domovem šlechtické rodiny. Přijímala v něm také své návštěvy."],
       [2,"Který z těchto hradů je sídlem prezidenta České republiky?","Pražský hrad",["Karlštejn","Křivoklát","Rabí"],"Prezident republiky má sídlo na Pražském hradě v Praze."],
-      [3,"Který hrad leží u Berouna?","Karlštejn",["Bouzov","Špilberk","Lipnice"],"Karlštejn u Berouna."],
-      [3,"Který hrad stojí na Moravě u Brna?","Špilberk",["Karlštejn","Křivoklát","Pernštejn"],"Špilberk."],
+      [3,"Který z těchto hradů leží ve středních Čechách nedaleko Berouna?","Karlštejn",["Bouzov","Špilberk","Lipnice"],"Karlštejn leží nedaleko Berouna v údolí řeky Berounky."],
+      [3,"Který hrad stojí přímo ve městě Brně?","Špilberk",["Karlštejn","Křivoklát","Pernštejn"],"Špilberk stojí na kopci v Brně. Pernštejn je také na Moravě, ale neleží přímo v Brně."],
       [4,"Jak se nazývá opevnění kolem hradu?","hradby",["plot","zeď zahrady","most"],"Hradby."],
-      [4,"Jak se jmenuje vstupní brána hradu?","brána",["okno","věž","průchod k pevnosti"],"Brána."],
+      [4,"Jak se jmenuje velký vstup do hradu, kterým mohl projet vůz?","brána",["okno","věž","kašna"],"Velkému vchodu do hradu se říká brána. Na rozdíl od malých dveří jím mohl projet i vůz."],
       [5,"Návštěvník si přečetl, že na hradě stojí donjon. Co si pod tím názvem má představit?","hradní věž určenou i k bydlení",["každou věž bez ohledu na její účel","ohrazenou zahradu u zámku","nádvoří s kašnou"],"Donjon je typ hradní věže s obytnými místnostmi. Označení se nevztahuje na každou hlavní věž."]
     ],
     "dej-2-rytiri": [
@@ -121,7 +121,7 @@ module.exports = {
       [1,"Jak se říká rytířské výbavě?","zbroj",["oděv","krajka","plášť"],"Zbroj."],
       [2,"Jak se nazývala slavnostní soutěž, které se mohlo zúčastnit více rytířů?","turnaj",["pasování","korunovace","slib věrnosti"],"Turnaj byl rytířskou soutěží. Nešlo jen o označení jakéhokoli souboje dvou lidí."],
       [2,"Jak se říkalo mladému pomocníkovi, který sloužil rytíři a sám se na pasování teprve připravoval?","panoš",["král","kronikář","kupec"],"Panoš pomáhal rytíři. Sám se mohl rytířem stát až později při pasování."],
-      [3,"Co dostal rytíř od pána za službu?","léno (půdu)",["peníze","koně","plášť"],"Léno."],
+      [3,"Jak se jmenovala půda, kterou pán rytíři propůjčil výměnou za slíbenou službu?","léno",["cech","erb","turnaj"],"Propůjčené půdě se říkalo léno. Rytíři mohli za služby získávat i jiné odměny."],
       [3,"Jak souhrnně říkáme dobrým vlastnostem, které měl rytíř mít, například čestnosti a věrnosti?","rytířské ctnosti",["denní povinnosti","rodové znaky","královské tituly"],"Ctnosti jsou dobré vlastnosti. Kodex naopak označuje soubor pravidel."],
       [4,"Jak se souhrnně jmenují příběhy o králi Artušovi a rytířích kulatého stolu?","artušovské legendy",["staré pověsti české","řecké báje","římské pověsti"],"Krále Artuše a rytíře kulatého stolu spojují artušovské legendy. Jde o skupinu příběhů."],
       [4,"Který rytíř z příběhů o králi Artušovi je známý láskou ke královně Guineveře?","Lancelot",["Galahad","Perceval","Gawain"],"V příbězích o králi Artušovi je s královnou Guineverou spojován Lancelot. Svatý grál hledalo více rytířů."],

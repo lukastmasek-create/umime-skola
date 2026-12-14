@@ -69,95 +69,15 @@ module.exports = {
     [5,"Která stříbrná mince se používala v českých zemích za Karla IV.?","pražský groš",["tolar","rubl","marka"],"Pražský groš byl stříbrný, nikoli zlatý. Jeho ražbu zavedl už Václav II. kolem roku 1300."]
   ],
   "dej-4-jan-hus": [
-    [
-      2,
-      "Jakou funkci na Univerzitě Karlově zastával Jan Hus?",
-      "rektor",
-      [
-        "děkan lékařské fakulty",
-        "biskup",
-        "opat"
-      ],
-      "Hus byl rektorem univerzity."
-    ],
-    [
-      4,
-      "Jak se jmenoval koncil, který odsoudil Jana Husa?",
-      "Kostnický koncil",
-      [
-        "Basilejský sněm",
-        "Tridentský koncil",
-        "Lateránský koncil"
-      ],
-      "Husa odsoudil Kostnický koncil."
-    ],
-    [
-      5,
-      "Co byly Čtyři pražské artikuly?",
-      "požadavky husitů z roku 1420",
-      [
-        "zákony Karla IV.",
-        "obchodní smlouvy",
-        "sbírka písní"
-      ],
-      "Artikuly formulovaly husitské požadavky."
-    ],
-    [
-      1,
-      "Kde se nachází Husova rodná obec?",
-      "Husinec v jižních Čechách",
-      [
-        "Kostnice",
-        "Tábor",
-        "Litomyšl"
-      ],
-      "Hus se narodil v Husinci."
-    ],
-    [
-      1,
-      "Jak se jmenovala univerzita, na které Hus působil?",
-      "Univerzita Karlova",
-      [
-        "Jagellonská univerzita",
-        "Vídeňská univerzita",
-        "Univerzita v Oxfordu"
-      ],
-      "Hus působil na Univerzitě Karlově."
-    ],
-    [
-      2,
-      "Jakým jazykem Hus kázal místo latiny?",
-      "česky",
-      [
-        "německy",
-        "polsky",
-        "latinsky"
-      ],
-      "Hus kázal česky, aby mu rozuměli všichni."
-    ],
-    [
-      2,
-      "Co znamená slovo kacíř ve středověku?",
-      "člověk odchylující se od učení církve",
-      [
-        "lékař",
-        "rytíř",
-        "obchodník"
-      ],
-      "Kacíř byl označen za odpadlíka od církve."
-    ],
+    [2,"Který úřad na pražské univerzitě zastával Jan Hus?","úřad rektora",["úřad děkana lékařské fakulty","úřad biskupa","úřad opata"],"Jan Hus byl zvolen rektorem. Rektor stojí v čele univerzity, zatímco děkan vede jednu fakultu."],
+    [4,"Jak se jmenoval koncil, který odsoudil Jana Husa?","Kostnický koncil",["Basilejský sněm","Tridentský koncil","Lateránský koncil"],"Jana Husa odsoudil roku 1415 církevní sněm v Kostnici. Podle místa se nazývá kostnický koncil."],
+    [5,"Co byly Čtyři pražské artikuly?","požadavky husitů z roku 1420",["zákony Karla IV.","obchodní smlouvy","sbírka písní"],"Čtyři pražské artikuly byly společné požadavky husitů. Týkaly se například kázání a přijímání pod obojí."],
+    [1,"Které místo se tradičně uvádí jako rodiště Jana Husa?","Husinec v jižních Čechách",["Kostnice","Tábor","Litomyšl"],"Za Husovo rodiště se tradičně považuje Husinec u Prachatic v jižních Čechách."],
+    [1,"Která dnešní univerzita navazuje na pražskou školu, kde Jan Hus zastával úřad rektora?","Univerzita Karlova",["Jagellonská univerzita","Vídeňská univerzita","Univerzita v Oxfordu"],"Jan Hus učil na pražské univerzitě založené Karlem IV. Dnes nese jméno Univerzita Karlova."],
+    [2,"Jak Jan Hus obvykle kázal lidem v pražské Betlémské kapli?","česky",["německy","polsky","latinsky"],"V Betlémské kapli používal Jan Hus při kázání češtinu. Při práci na univerzitě používal i latinu."],
+    [2,"Koho ve středověku označovala církev za kacíře?","člověka, jehož přesvědčení pokládala za odporující své nauce",["každého, kdo se učil číst","každého obyvatele venkova","každého člena kláštera"],"Kacíř bylo označení pro člověka, o němž církev soudila, že se odchyluje od jejího učení. Nešlo o povolání."],
     [3,"Jak zní latinský název Husova spisu O církvi?","De ecclesia",["Chronica Boemorum","Historia Bohemica","Vita Caroli"],"Husův spis O církvi má latinský název De ecclesia."],
-    [
-      4,
-      "Kdo byl Jan Želivský?",
-      "radikální kněz, vůdce pražských kněží",
-      [
-        "spisovatel",
-        "malíř",
-        "obchodník"
-      ],
-      "Želivský byl výrazným husitským kazatelem."
-    ],
+    [4,"Jakou úlohu měl Jan Želivský v husitské Praze?","byl kazatelem a představitelem radikálních husitů",["byl císařem","byl římským papežem","byl dvorním malířem"],"Jan Želivský působil v Praze jako kazatel a měl velký vliv hlavně mezi pražskými husity."],
     [
       4,
       "Jak se jmenovalo mírnější husitské hnutí?",
@@ -192,17 +112,7 @@ module.exports = {
       "Martin V. vyhlásil křížové výpravy."
     ],
     [5,"Který proud husitství dostal jméno podle jihočeského města nad Lužnicí založeného v roce 1420?","táborité",["pražané","sirotci","orebité"],"Městem nad Lužnicí je Tábor. Podle něj se nazývali táborité."],
-    [
-      2,
-      "Ve které části Čech leží Husinec?",
-      "v jižních Čechách",
-      [
-        "na severní Moravě",
-        "ve Slezsku",
-        "na Vysočině"
-      ],
-      "Husinec leží na jihu Čech."
-    ]
+    [2,"Ve které části Česka leží Husinec u Prachatic, tradiční rodiště Jana Husa?","v jižních Čechách",["na severní Moravě","ve Slezsku","na Vysočině"],"Husinec u Prachatic leží na jihu Čech. Jméno Husinec nese i obec u Prahy."]
   ],
   "dej-4-jiri-jagellonci": [
     [
@@ -293,30 +203,10 @@ module.exports = {
       ],
       "Bílá hora leží na západním okraji Prahy."
     ],
-    [
-      2,
-      "Jak se jmenoval hrabě, který vedl české stavovské povstání?",
-      "Jindřich Matyáš Thurn",
-      [
-        "Albrecht z Valdštejna",
-        "Karel z Žerotína",
-        "Václav Budovec"
-      ],
-      "Thurn byl jedním z vůdců povstání."
-    ],
+    [2,"Který z těchto mužů patřil mezi vůdce českého stavovského povstání roku 1618?","Jindřich Matyáš Thurn",["Rudolf II.","Ferdinand II.","Jan Amos Komenský"],"Jindřich Matyáš Thurn patřil mezi hlavní představitele povstání českých stavů. Významnou roli v něm hrál i Václav Budovec."],
     [4,"Kterým dokumentem Ferdinand II. v roce 1627 potvrdil Habsburkům dědičný český trůn?","Obnoveným zřízením zemským",["tolerančním patentem","Zlatou bulou sicilskou","Rudolfovým majestátem"],"Obnovené zřízení zemské pro Čechy potvrdilo dědičnou vládu Habsburků. Výběr českého krále už nezávisel jako dřív na volbě stavů."],
     [5,"Pravidla zvaná Obnovené zřízení zemské dostala Morava roku 1628. V Čechách je měli o rok dřív. Kdy vyšla pro Čechy?","1627",["1629","1628","1618"],"Jeden rok před rokem 1628 je rok 1627. V Čechách bylo Obnovené zřízení zemské vydáno právě tehdy."],
-    [
-      5,
-      "Který řád měl hlavní roli v rekatolizaci Čech?",
-      "jezuité",
-      [
-        "husité",
-        "bratři Jednoty",
-        "kalvíni"
-      ],
-      "Jezuité vedli katolickou obnovu."
-    ]
+    [5,"Který katolický řád sehrál významnou úlohu při rekatolizaci Čech?","jezuité",["husité","bratři Jednoty","kalvíni"],"Jezuité působili jako kazatelé a učitelé. Katolickou víru pomáhali šířit také prostřednictvím svých škol."]
   ],
   "dej-4-komensky": [
     [3,"Jak se česky jmenuje Komenského dílo Janua linguarum reserata?","Brána jazyků otevřená",["Labyrint světa","Svět v obrazech","Didaktika velká"],"Český název je Brána jazyků otevřená. Jde o Komenského jazykovou učebnici."],
@@ -545,40 +435,10 @@ module.exports = {
       "Lafayette bojoval v americké i francouzské revoluci."
     ],
     [4,"Ve kterém roce Národní konvent poprvé zrušil ve Francii královskou vládu a vznikla první republika?","1792",["1789","1799","1804"],"Francouzský Národní konvent zrušil monarchii v září roku 1792. Začalo období první republiky."],
-    [
-      5,
-      "Jaký kalendář zavedla revoluce?",
-      "republikánský kalendář",
-      [
-        "gregoriánský kalendář",
-        "juliánský kalendář",
-        "židovský kalendář"
-      ],
-      "Revoluce zavedla vlastní republikánský kalendář."
-    ],
+    [5,"Jaký kalendář zavedla revoluce?","republikánský kalendář",["gregoriánský kalendář","juliánský kalendář","židovský kalendář"],"Francouzští revolucionáři zavedli republikánský kalendář. Jeho letopočet se počítal od začátku republiky v roce 1792."],
     [3,"Kde ve Versailles roku 1789 poslanci přísahali, že se nerozejdou, dokud Francie nebude mít ústavu?","v míčovně",["v královské ložnici","v zámecké kapli","v Zrcadlovém sále"],"Poslanci složili přísahu ve versailleské míčovně. Jejich cílem bylo vytvoření ústavy."],
-    [
-      4,
-      "Jaké zdanění ve Francii rozdělovalo obyvatele do tří stavů?",
-      "trojí stavovská společnost",
-      [
-        "jediný stát",
-        "federace",
-        "kmenový systém"
-      ],
-      "Před revolucí byla společnost rozdělena do tří stavů."
-    ],
-    [
-      5,
-      "Jak se jmenovala revoluční vláda, která vedla teror?",
-      "Výbor pro veřejné blaho",
-      [
-        "Senát",
-        "Národní shromáždění",
-        "Ústavní soud"
-      ],
-      "Výbor pro veřejné blaho řídil teror."
-    ]
+    [4,"Jak nazýváme společnost rozdělenou ve Francii před revolucí na duchovenstvo, šlechtu a třetí stav?","stavovská společnost",["federace nezávislých republik","kmenové uspořádání","společnost bez právních rozdílů"],"Lidé měli podle své stavovské příslušnosti různá práva a povinnosti. Rozdíly v placení daní byly jen jedním z projevů tohoto uspořádání."],
+    [5,"Který z těchto orgánů vznikl při Národním konventu a získal mimořádné vládní pravomoci?","Výbor pro veřejné blaho",["generální stavy","královská rada","senát páté republiky"],"Výbor pro veřejné blaho byl orgánem Národního konventu a za revoluční vlády soustředil rozsáhlé pravomoci."]
   ],
   "dej-6-napoleon": [
     [
@@ -698,17 +558,7 @@ module.exports = {
     ]
   ],
   "dej-6-20-stoleti": [
-    [
-      3,
-      "Kdo byl Jan Masaryk?",
-      "ministr zahraničí a syn T. G. Masaryka",
-      [
-        "spisovatel",
-        "malíř",
-        "fotbalista"
-      ],
-      "Jan Masaryk byl ministrem zahraničí."
-    ],
+    [3,"Kdo byl Jan Masaryk?","ministr zahraničí a syn T. G. Masaryka",["držitel Nobelovy ceny za literaturu","malíř","fotbalista"],"Jan Masaryk, syn prvního československého prezidenta, vedl československé ministerstvo zahraničí za války v exilu i po válce."],
     [5,"Který politik byl zvolen československým prezidentem v červnu 1948 po odstoupení Edvarda Beneše?","Klement Gottwald",["Antonín Novotný","Gustáv Husák","Alexander Dubček"],"Klement Gottwald byl v červnu 1948 zvolen prezidentem po Edvardu Benešovi. V první části roku byl ještě předsedou vlády."],
     [2,"Jak se nazýval útvar na části českého území s vlastní podřízenou správou pod nadvládou Německa v letech 1939 až 1945?","Protektorát Čechy a Morava",["Československá federace","Moravské markrabství","Rakouské císařství"],"Protektorát Čechy a Morava existoval v letech 1939 až 1945. Jeho orgány byly podřízeny německé moci."]
   ],

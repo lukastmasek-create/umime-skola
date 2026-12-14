@@ -55,10 +55,10 @@ module.exports = {
       [3,"Co musí Robinson Crusoe po ztroskotání zvládnout, než na ostrově potká Pátka?","Obstarat si potravu a postavit si přístřeší.",["Přesvědčit kamarády, aby vybílili plot.","Vrátit se do londýnského klubu, aby vyhrál sázku.","Odvézt cestující ponorkou pod led."],"Robinson po ztroskotání zpočátku žije na ostrově sám. Musí se proto postarat o jídlo i bezpečné místo ke spaní."]
     ],
     "lit-3-zvirata-kipling-capek": [
-      [2,"Kdo napsal Bílého tesáka?","Jack London",["Rudyard Kipling","Mark Twain","Karel Čapek"],"Bílý Tesák je London."],
+      [2,"Který spisovatel vypráví v Bílém tesákovi o životě křížence vlka a psa na drsném severu?","Jack London",["Rudyard Kipling","Mark Twain","Karel Čapek"],"Jack London v Bílém tesákovi líčí život zvířete, které má vlčí i psí předky."],
       [2,"Kdo napsal Dášeňku?","Karel Čapek",["Jan Neruda","Jaroslav Foglar","Josef Lada"],"Dášeňka je Čapkova kniha o štěněti."],
-      [3,"Jaké zvíře je hlavním hrdinou Dášeňky?","štěně",["kočka","kůň","tele"],"Dášeňka je štěně."],
-      [3,"Jak se jmenuje Čapkova kniha o psu a jeho životě?","Dášeňka",["Ferda","Krakatit","Bílý Tesák"],"Dášeňka, život štěněte."]
+      [3,"Jaké zvíře je Dášeňka, dcera fenky Iris?","štěně",["kočka","kůň","tele"],"Dášeňka je malá fenka, která se teprve učí chodit."],
+      [3,"Jak se jmenuje kniha Karla Čapka o životě štěněte?","Dášeňka",["Ferda Mravenec","Krakatit","Bílý tesák"],"Celý název je Dášeňka čili Život štěněte."]
     ],
     "lit-4-andersen-pohadky": [
       [1,"Kdo je autorem původní pohádky Malá mořská víla, nikoli některé pozdější filmové verze?","Hans Christian Andersen",["Charles Perrault","Bratři Grimmové","Oscar Wilde"],"Dánský spisovatel Hans Christian Andersen vyprávěl o dceři mořského krále dávno před vznikem filmových zpracování."],
@@ -69,12 +69,12 @@ module.exports = {
       [3,"Která postava v Andersenově pohádce cestuje v papírové lodičce a nakonec ji spolkne ryba?","cínový vojáček",["princ z Malé mořské víly","císařův slavík","Kai ze Sněhové královny"],"Jednonohý vojáček odpluje v papírové lodičce. Po dobrodružství v břiše ryby se vrátí do známého pokoje."]
     ],
     "lit-4-tisic-a-jedna-noc": [
-      [1,"Kdo vypráví příběhy v knize Tisíc a jedna noc?","Šeherezáda",["Aladin","Sindibád","Ali Baba"],"Šeherezáda vypráví králi příběhy."],
-      [1,"Jak se jmenuje pohádka o chlapci, který má kouzelnou lampu?","Aladin",["Sindibád","Ali Baba","Kalif"],"Aladin a kouzelná lampa."],
+      [1,"Kdo je dcerou vezíra a vypravěčkou příběhů králi?","Šeherezáda",["Aladin","Sindibád","Ali Baba"],"Šeherezáda je vezírova dcera a hlavní vypravěčka sbírky."],
+      [1,"Jak se jmenuje chlapec se zázračnou lampou v příběhu z Tisíce a jedné noci?","Aladin",["Sindibád","Ali Baba","Kalif"],"Aladinovi pomáhá džin z kouzelné lampy."],
       [2,"Který hrdina z Tisíce a jedné noci je mořeplavec?","Sindibád",["Aladin","Ali Baba","Kalif"],"Sindibád je mořeplavec."],
-      [2,"Jaké heslo otevírá jeskyni v pohádce o Ali Babovi?","Otevři se, Sezame",["Abra kadabra","Hokus pokus","Amen"],"Heslo do jeskyně loupežníků."],
-      [3,"Jak se jmenuje kniha pohádek z východního světa?","Tisíc a jedna noc",["Odyssea","Iliada","Kalevala"],"Orientální pohádky."],
-      [3,"Kdo je hrdinou příběhu o Sindibádovi?","mořeplavec",["vojevůdce","kouzelník","král"],"Sindibád cestuje po mořích."]
+      [2,"Které slovo označuje v kouzelném hesle Alí Baby rostlinu?","sezam",["pepř","skořice","mák"],"Oslovení „sezame“ v hesle „Otevři se, sezame!“ je tvarem slova sezam."],
+      [3,"Ve které sbírce bývají společně příběhy o Sindibádovi, Aladinovi a Alí Babovi?","Tisíc a jedna noc",["Odyssea","Iliada","Kalevala"],"V rozšířených vydáních Tisíce a jedné noci se setkáme se všemi třemi."],
+      [3,"Jak se Sindibád vydává na své dobrodružné cesty?","plaví se po moři",["jezdí v kočáře","letí v balonu","putuje vlakem"],"Sindibád je mořeplavec a o každé plavbě vypráví nový příběh."]
     ],
     "lit-4-basnicke-prostredky": [
       [1,"Jak se nazývá tento prostředek? „tváře červené jako jablka“","přirovnání",["epiteton","sloka","metafora"],"Přirovnání výslovně srovnává, například pomocí slova jako."],
@@ -91,10 +91,10 @@ module.exports = {
       [3,"Ve kterém městě a ve které zemi leží Baker Street, kde Sherlock Holmes s Watsonem bydlí?","v Londýně v Anglii",["v Paříži ve Francii","v Bruselu v Belgii","v Římě v Itálii"],"Baker Street leží v Londýně. Londýn je hlavním městem Anglie i celého Spojeného království."]
     ],
     "lit-5-fantasy-tolkien-rowlingova": [
-      [1,"Jak se jmenuje hlavní hrdina Harryho Pottera?","Harry Potter",["Frodo","Ron","Aslan"],"Harry Potter je kouzelnický chlapec."],
+      [1,"Která postava má na čele jizvu ve tvaru blesku?","Harry Potter",["Frodo","Ron","Aslan"],"Jizva na čele je poznávacím znamením Harryho Pottera."],
       [2,"Jak se jmenuje kouzelnická škola v Harry Potterovi?","Bradavice",["Azkaban","Příčná ulice","Nurmengard"],"Bradavice jsou kouzelnická škola."],
-      [3,"Jak se jmenuje prsten, který vládne všem, v Pánu prstenů?","Jednoprsten",["Zlatý prsten","Stříbrný prsten","Prsten moci"],"Jeden prsten vládne všem."],
-      [3,"Jak se jmenuje Frodův věrný přítel?","Samweis Hamžíž",["Gandalf","Aragorn","Legolas"],"Sam je Frodův přítel."]
+      [3,"Jak se v českém překladu Pána prstenů nazývá Sauronův prsten, který má vládnout ostatním?","Jeden prsten",["Sedmý prsten","Prsten vody","Prsten ohně"],"Jeden prsten byl vytvořen proto, aby ovládal ostatní prsteny moci."],
+      [3,"Který hobit doprovází Froda až k Hoře osudu?","Sam Křepelka",["Smíšek Brandorád","Pipin Bral","Bilbo Pytlík"],"Sam zůstává s Frodem i v závěru cesty Mordorem."]
     ],
     "lit-5-literarni-druhy-zanry": [
       [1,"Které tři základní literární druhy existují?","epika, lyrika, drama",["próza, verš, román","báseň, povídka, pohádka","komedie, tragédie, satira"],"Tři literární druhy: epika, lyrika, drama."],
@@ -113,12 +113,12 @@ module.exports = {
       [3,"Které sourozence Viktorky zmiňuje myslivec na začátku svého vyprávění v šesté kapitole Babičky?","bratra a sestru",["dva bratry","dvě sestry","jen jednu sestru"],"Myslivec představuje Viktorku jako dceru sedláka ze Žernova. Zmiňuje jejího bratra i sestru, jejich křestní jména v této větě neuvádí."]
     ],
     "lit-6-jirasek-stare-povesti": [
-      [1,"Kdo napsal Staré pověsti české?","Alois Jirásek",["Božena Němcová","Karel Čapek","Jan Neruda"],"Jirásek psal o starých pověstech."],
-      [1,"Jak se jmenuje pověst o Libuši a Přemyslovi?","Libuše",["Krakonoš","Blaník","Šárka"],"Libuše je Jiráskova pověst."],
-      [2,"Kdo spí v hoře Blaník?","rytíři",["mnichové","kupci","zbojníci"],"Blaník ukrývá rytíře."],
-      [2,"Jak se jmenuje otec Libuše?","Krok",["Čech","Lech","Přemysl"],"Krok je Libušin otec."],
-      [3,"Jak se jmenuje pověst o Dívčí válce?","Šárka",["Libuše","Krok","Zlatá husa"],"Šárka vedla Dívčí válku."],
-      [3,"Kdo je Vlasta?","postava z pověsti o Dívčí válce",["královna","kněz","kupec"],"Vlasta bojuje s Ctiradem."]
+      [1,"Kdo napsal knihu Staré pověsti české s kapitolami o praotci Čechovi a Libuši?","Alois Jirásek",["Božena Němcová","Karel Čapek","Jan Neruda"],"Alois Jirásek v této knize literárně zpracoval stará vyprávění o české minulosti."],
+      [1,"Ve které kapitole Starých pověstí českých najdeš Libušiny posly na poli u Stadic?","O Přemyslovi",["O Čechovi","Dívčí válka","Blaničtí rytíři"],"V kapitole O Přemyslovi zastihnou poslové kněžny Libuše budoucího knížete při orbě."],
+      [2,"Kdo podle Jiráskovy pověsti spí uvnitř hory Blaník a čeká, až bude nejhůř?","rytíři",["mnichové","kupci","zbojníci"],"Rytíři svatého Václava podle pověsti vyjdou z hory, až bude země nejvíce potřebovat pomoc."],
+      [2,"Jak se podle Jiráskovy pověsti jmenuje otec kněžny Libuše a jejích dvou sester?","Krok",["Čech","Lech","Přemysl"],"Moudrý soudce Krok měl tři dcery: Kazi, Tetu a Libuši."],
+      [3,"Kdo je v Jiráskově Dívčí válce vůdkyní dívek na Děvíně?","Vlasta",["Šárka","Kazi","Libuše"],"Dívky poslouchaly svou vůdkyni Vlastu. Šárka je jiná postava, která se v téže pověsti setkala s Ctiradem."],
+      [3,"Jakou úlohu měla Vlasta v Jiráskově vyprávění o Děvíně?","Sjednotila dívky a přivedla je ke stavbě hradu.",["Věštila Praze budoucí slávu.","Vyslala posly k oráči do Stadic.","Vydávala se před Ctiradem za zajatkyni dívek."],"Dívky se pod vedením Vlasty rozhodly vybudovat Děvín. S Ctiradem se jako údajná zajatkyně dívek setkala Šárka."]
     ]
   }
 };

@@ -79,72 +79,12 @@ module.exports = {
       [5,"Co je to ideologie?","soustava názorů o uspořádání společnosti",["sbírka zákonů","vědecká teorie","náboženský obřad"],"Ideologie propojuje představy o společnosti, hodnotách a cílech, kterých by se mělo dosáhnout."]
     ],
     "dej-p-letopocty-svet": [
-      [
-        1,
-        "Ve kterém století proběhla první světová válka?",
-        "ve 20. století",
-        [
-          "v 19. století",
-          "v 18. století",
-          "ve 21. století"
-        ],
-        "1914–1918."
-      ],
-      [
-        1,
-        "Ve kterém století proběhla druhá světová válka?",
-        "ve 20. století",
-        [
-          "v 19. století",
-          "v 18. století",
-          "ve 21. století"
-        ],
-        "1939–1945."
-      ],
-      [
-        1,
-        "Ve kterém století vládl Karel Veliký?",
-        "v 8. a 9. století",
-        [
-          "ve 12. století",
-          "ve 15. století",
-          "v 5. století"
-        ],
-        "Korunován 800."
-      ],
-      [
-        1,
-        "Kdy vznikla americká ústava?",
-        "roku 1787",
-        [
-          "roku 1492",
-          "roku 1918",
-          "roku 1945"
-        ],
-        "Filadelfský konvent."
-      ],
-      [
-        1,
-        "Ve kterém století byla francouzská revoluce?",
-        "v 18. století",
-        [
-          "v 17. století",
-          "v 19. století",
-          "v 20. století"
-        ],
-        "1789."
-      ],
-      [
-        2,
-        "Kdy skončila druhá světová válka v Evropě?",
-        "8. května 1945",
-        [
-          "1. září 1939",
-          "11. listopadu 1918",
-          "17. listopadu 1989"
-        ],
-        "Kapitulace Německa."
-      ],
+      [1,"Ve kterém století proběhla první světová válka?","ve 20. století",["v 19. století","v 18. století","ve 21. století"],"Období 1914 až 1918 spadá do 20. století, které zahrnuje roky 1901 až 2000."],
+      [1,"Ve kterém století proběhla druhá světová válka?","ve 20. století",["v 19. století","v 18. století","ve 21. století"],"Druhá světová válka v Evropě probíhala v letech 1939 až 1945, tedy ve 20. století."],
+      [1,"Ve kterých dvou staletích vládl Karel Veliký jako král Franků?","v 8. a 9. století",["v 7. a 8. století","v 9. a 10. století","v 10. a 11. století"],"Karel Veliký vládl Frankům od roku 768 do roku 814. Rok 768 patří do osmého a rok 814 do devátého století."],
+      [1,"Kdy byl na shromáždění ve Filadelfii podepsán text Ústavy Spojených států amerických?","roku 1787",["roku 1492","roku 1918","roku 1945"],"Text americké ústavy byl podepsán ve Filadelfii roku 1787. Od jejího podpisu odlišujeme pozdější schvalování jednotlivými státy."],
+      [1,"Ve kterém století začala Velká francouzská revoluce?","v 18. století",["v 17. století","v 19. století","v 20. století"],"Jejím počátkem je rok 1789, který náleží do období 1701 až 1800, tedy do 18. století."],
+      [2,"Které datum slavíme v Česku jako Den vítězství na památku konce druhé světové války v Evropě?","8. května 1945",["1. září 1939","11. listopadu 1918","17. listopadu 1989"],"Den vítězství připomíná konec druhé světové války v Evropě dne 8. května 1945."],
       [
         2,
         "Kdy začala první světová válka?",
@@ -156,17 +96,7 @@ module.exports = {
         ],
         "Atentát v Sarajevu."
       ],
-      [
-        2,
-        "Kdy byla založena OSN?",
-        "roku 1945",
-        [
-          "roku 1919",
-          "roku 1950",
-          "roku 1939"
-        ],
-        "Charta OSN."
-      ],
+      [2,"Kdy byla založena OSN?","roku 1945",["roku 1919","roku 1950","roku 1939"],"OSN vznikla v roce 1945, kdy vstoupila v platnost její zakládající Charta."],
       [
         2,
         "Kdy došlo k teroristickému útoku na World Trade Center?",
@@ -178,17 +108,7 @@ module.exports = {
         ],
         "Útoky v New Yorku."
       ],
-      [
-        2,
-        "Kdy padl Berlínský zeď?",
-        "roku 1989",
-        [
-          "roku 1991",
-          "roku 1968",
-          "roku 1945"
-        ],
-        "9. listopadu 1989."
-      ],
+      [2,"Kdy se otevřely přechody přes Berlínskou zeď mezi východní a západní částí města?","roku 1989",["roku 1991","roku 1968","roku 1945"],"Otevření hranice 9. listopadu 1989 je označováno jako pád Berlínské zdi. Úplné odstranění stavby trvalo déle."],
       [
         3,
         "Kdy začala Velká francouzská revoluce?",
@@ -200,160 +120,20 @@ module.exports = {
         ],
         "Dobytí Bastily."
       ],
-      [
-        3,
-        "Kdy vzniklo Německé císařství?",
-        "roku 1871",
-        [
-          "roku 1848",
-          "roku 1918",
-          "roku 1866"
-        ],
-        "Bismarck a pruská dominance."
-      ],
-      [
-        3,
-        "Kdy byla podepsána Versailleská smlouva?",
-        "roku 1919",
-        [
-          "roku 1918",
-          "roku 1920",
-          "roku 1939"
-        ],
-        "Mírová smlouva po 1. světové válce."
-      ],
-      [
-        3,
-        "Kdy začala studená válka?",
-        "po roce 1945",
-        [
-          "po roce 1918",
-          "po roce 1970",
-          "po roce 1989"
-        ],
-        "Soupeření USA a SSSR."
-      ],
-      [
-        3,
-        "Kdy vznikla Evropská unie (Maastricht)?",
-        "roku 1993",
-        [
-          "roku 1957",
-          "roku 2004",
-          "roku 1973"
-        ],
-        "Maastrichtská smlouva."
-      ],
-      [
-        4,
-        "Kdy byla objevena Amerika?",
-        "roku 1492",
-        [
-          "roku 1498",
-          "roku 1519",
-          "roku 1453"
-        ],
-        "Kolumbus."
-      ],
-      [
-        4,
-        "Kdy padla Konstantinopol?",
-        "roku 1453",
-        [
-          "roku 1492",
-          "roku 1204",
-          "roku 1517"
-        ],
-        "Konec byzantské říše."
-      ],
-      [
-        4,
-        "Kdy skončila třicetiletá válka?",
-        "roku 1648",
-        [
-          "roku 1618",
-          "roku 1700",
-          "roku 1555"
-        ],
-        "Vestfálský mír."
-      ],
-      [
-        4,
-        "Kdy vypukla průmyslová revoluce v Anglii?",
-        "v druhé polovině 18. století",
-        [
-          "v 16. století",
-          "v 19. století",
-          "ve 20. století"
-        ],
-        "Parní stroj, textilky."
-      ],
-      [
-        4,
-        "Kdy se rozpadl Sovětský svaz?",
-        "roku 1991",
-        [
-          "roku 1989",
-          "roku 1993",
-          "roku 1985"
-        ],
-        "Rozpad SSSR."
-      ],
-      [
-        5,
-        "Kdy byl zvolen první papež z Ameriky?",
-        "roku 2013",
-        [
-          "roku 2005",
-          "roku 1998",
-          "roku 2020"
-        ],
-        "František."
-      ],
-      [
-        5,
-        "Kdy vypukla pandemie covidu-19?",
-        "roku 2020",
-        [
-          "roku 2018",
-          "roku 2015",
-          "roku 2022"
-        ],
-        "WHO vyhlásila pandemii 2020."
-      ],
-      [
-        5,
-        "Kdy vstoupilo Česko do NATO?",
-        "roku 1999",
-        [
-          "roku 2004",
-          "roku 1993",
-          "roku 1989"
-        ],
-        "Spolu s Polskem a Maďarskem."
-      ],
-      [
-        5,
-        "Kdy skončila studená válka?",
-        "roku 1991",
-        [
-          "roku 1989",
-          "roku 1993",
-          "roku 2001"
-        ],
-        "Rozpad SSSR."
-      ],
-      [
-        5,
-        "Kdy byla založena Organizace spojených národů?",
-        "roku 1945",
-        [
-          "roku 1919",
-          "roku 1955",
-          "roku 1948"
-        ],
-        "San Francisco."
-      ]
+      [3,"Kdy bylo ve Versailles vyhlášeno Německé císařství s Vilémem I. v čele?","roku 1871",["roku 1848","roku 1918","roku 1866"],"Německé císařství vzniklo v roce 1871 po sjednocení většiny německých států pod vedením Pruska."],
+      [3,"Kdy byla podepsána mírová smlouva s Německem ve Versailles po první světové válce?","roku 1919",["roku 1918","roku 1920","roku 1939"],"Příměří bylo uzavřeno roku 1918. Versailleská mírová smlouva byla podepsána v roce 1919 a účinnosti nabyla v roce 1920."],
+      [3,"Do kterého období se obvykle kladou počátky studené války mezi USA a SSSR?","do druhé poloviny 40. let 20. století",["do první poloviny 20. let 20. století","do druhé poloviny 70. let 20. století","do první poloviny 90. let 20. století"],"Vztahy mezi USA a Sovětským svazem se zhoršily po konci druhé světové války. Začátek studené války nelze přesně spojit s jediným dnem."],
+      [3,"Kdy vstoupila v platnost Maastrichtská smlouva, kterou vznikla Evropská unie?","roku 1993",["roku 1957","roku 2004","roku 1973"],"Smlouva byla podepsána roku 1992, ale v platnost vstoupila až v listopadu 1993."],
+      [4,"Kdy doplul Kryštof Kolumbus na své první cestě přes Atlantik k ostrovům u americké pevniny?","roku 1492",["roku 1498","roku 1519","roku 1453"],"Roku 1492 dosáhl ostrovů v Karibiku. Tato výprava zahájila období trvalejších kontaktů mezi Evropou a Amerikou."],
+      [4,"Kdy skončila vláda byzantských císařů v Konstantinopoli a město ovládli Osmané?","roku 1453",["roku 1492","roku 1204","roku 1517"],"Konstantinopol se stala součástí Osmanské říše roku 1453. Rok 1204 se vztahuje k dřívějšímu ovládnutí města křižáky."],
+      [4,"Kdy skončila třicetiletá válka?","roku 1648",["roku 1618","roku 1700","roku 1555"],"Vestfálský mír roku 1648 uzavřel třicetiletou válku. Začala o třicet let dříve v roce 1618."],
+      [4,"Do kterého období obvykle klademe počátky průmyslové revoluce v Británii?","do druhé poloviny 18. století",["do 16. století","do druhé poloviny 19. století","do první poloviny 20. století"],"Mechanizace textilní výroby v Británii se výrazně rozvíjela od druhé poloviny 18. století. Šlo o postupný proces."],
+      [4,"Kdy se Michail Gorbačov vzdal funkce sovětského prezidenta a SSSR přestal existovat?","roku 1991",["roku 1989","roku 1993","roku 1985"],"V prosinci 1991 Sovětský svaz přestal existovat. Jednotlivé republiky vyhlašovaly nezávislost v různých termínech."],
+      [5,"Kdy byl zvolen papežem František, první papež pocházející z Latinské Ameriky?","roku 2013",["roku 2005","roku 1998","roku 2020"],"Argentinský kardinál Jorge Mario Bergoglio byl zvolen v březnu 2013 a přijal jméno František."],
+      [5,"Kdy Světová zdravotnická organizace poprvé označila šíření nemoci covid-19 za pandemii?","roku 2020",["roku 2018","roku 2015","roku 2022"],"První případy byly hlášeny už v roce 2019. Za pandemii označila WHO celosvětové šíření v březnu 2020."],
+      [5,"Kdy vstoupilo Česko do NATO?","roku 1999",["roku 2004","roku 1993","roku 1989"],"Česko se stalo členem NATO v březnu 1999 společně s Polskem a Maďarskem."],
+      [5,"Který rok symbolizuje konec studené války tím, že v něm zanikl Sovětský svaz?","rok 1991",["rok 1989","rok 1993","rok 2001"],"Jako mezníky konce studené války se uvádějí pád Berlínské zdi v roce 1989 i zánik SSSR v roce 1991. Otázka míří na druhou z událostí."],
+      [5,"Kdy byla v San Francisku podepsána Charta Organizace spojených národů?","roku 1945",["roku 1919","roku 1955","roku 1948"],"Charta OSN byla podepsána v červnu 1945. Do platnosti vstoupila v říjnu téhož roku."]
     ],
     "dej-p-osobnosti-svet": [
       [1,"Kdo byl první americký prezident?","George Washington",["Abraham Lincoln","Thomas Jefferson","John Adams"],"George Washington nastoupil do prezidentského úřadu jako první v roce 1789. Po dvou funkčních obdobích jej vystřídal John Adams."],

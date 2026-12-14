@@ -58,28 +58,8 @@ module.exports = {
       [5,"Který český básník ze Zbiroha začal koncem 19. století pro Matici českou překládat rozsáhlý soubor Shakespearových her?","Josef Václav Sládek",["Karel Hynek Mácha","Jan Neruda","Karel Jaromír Erben"],"Josef Václav Sládek se na překlady Shakespearových dramat pro Matici českou soustředil od roku 1894. Vydávání překladů pokračovalo i na začátku 20. století."]
     ],
     "lit-7-svetovy-romantismus": [
-      [
-        1,
-        "Kdo napsal román Ivanhoe?",
-        "Walter Scott",
-        [
-          "Victor Hugo",
-          "Lord Byron",
-          "Alexandr Puškin"
-        ],
-        "Scott – historický román."
-      ],
-      [
-        1,
-        "Jak se jmenuje vědec, který stvořil Frankensteina?",
-        "Victor Frankenstein",
-        [
-          "Henry Clerval",
-          "Robert Walton",
-          "Alphonse Frankenstein"
-        ],
-        "Frankenstein je jméno vědce, nestvůra jméno nemá."
-      ],
+      [1,"Kdo z této nabídky zasadil příběh rytíře Ivanhoea do středověké Anglie?","Walter Scott",["Victor Hugo","Lord Byron","Alexandr Puškin"],"Skotský autor Walter Scott propojil příběh rytíře s historickým prostředím Anglie."],
+      [1,"Jak se v románu Mary Shelleyové jmenuje vědec, který stvoří živou bytost?","Victor Frankenstein",["Henry Clerval","Robert Walton","Alphonse Frankenstein"],"Victor Frankenstein je vědec. Stvořená bytost v románu vlastní jméno nedostane."],
       [
         1,
         "Kdo napsal povídku Jáma a kyvadlo?",
@@ -102,39 +82,9 @@ module.exports = {
         ],
         "Dumas 1844."
       ],
-      [
-        1,
-        "Co je hlavním motivem básně Havran?",
-        "mluvící havran a žal po zemřelé Leonore",
-        [
-          "oslava přírody",
-          "bitva u Waterloo",
-          "cesta do Indie"
-        ],
-        "Poe – Havran."
-      ],
-      [
-        1,
-        "Kdo napsal knihu Hrabě Monte Cristo?",
-        "Alexandre Dumas",
-        [
-          "Victor Hugo",
-          "Alexandre Dumas mladší",
-          "Stendhal"
-        ],
-        "Monte Cristo 1844."
-      ],
-      [
-        2,
-        "Kdo napsal dílo Bídníci?",
-        "Victor Hugo",
-        [
-          "Alexandre Dumas",
-          "Walter Scott",
-          "Stendhal"
-        ],
-        "Hugo 1862."
-      ],
+      [1,"Co je hlavním motivem básně Havran?","mluvící havran a žal nad ztrátou milované ženy",["oslava přírody","bitva u Waterloo","cesta do Indie"],"Opakující se havranova odpověď prohlubuje vypravěčův žal."],
+      [1,"Který z obou spisovatelů jménem Alexandre Dumas je podepsán pod románem Hrabě Monte Cristo?","Alexandre Dumas starší",["Victor Hugo","Alexandre Dumas mladší","Stendhal"],"Alexandre Dumas starší na románu o Edmondu Dantèsovi spolupracoval s Augustem Maquetem."],
+      [2,"Kdo napsal román o Jeanovi Valjeanovi, který poprvé vyšel roku 1862?","Victor Hugo",["Alexandre Dumas","Walter Scott","Stendhal"],"Victor Hugo je autorem románu Bídníci vydaného v roce 1862."],
       [
         2,
         "Kdo napsal Chrám Matky Boží v Paříži?",
@@ -146,28 +96,8 @@ module.exports = {
         ],
         "Hugo 1831."
       ],
-      [
-        2,
-        "Kdo napsal Pana Tadeáše?",
-        "Adam Mickiewicz",
-        [
-          "Juliusz Słowacki",
-          "Cyprian Norwid",
-          "Alexandr Puškin"
-        ],
-        "Mickiewicz – polský romantismus."
-      ],
-      [
-        2,
-        "Kdo napsal Evžena Oněgina?",
-        "Alexandr Puškin",
-        [
-          "Michail Lermontov",
-          "Nikolaj Gogol",
-          "Lev Tolstoj"
-        ],
-        "Puškin – veršovaný román."
-      ],
+      [2,"Který autor zasadil děj Pana Tadeáše na Litvu?","Adam Mickiewicz",["Juliusz Słowacki","Cyprian Norwid","Alexandr Puškin"],"Adam Mickiewicz se v Panu Tadeášovi vrací k litevské krajině."],
+      [2,"Kdo v románu Evžen Oněgin zachytil příběh Taťániny lásky?","Alexandr Puškin",["Michail Lermontov","Nikolaj Gogol","Lev Tolstoj"],"Autorem veršovaného románu je Alexandr Puškin."],
       [
         2,
         "Kdo napsal román Hrdina naší doby?",
@@ -179,17 +109,7 @@ module.exports = {
         ],
         "Lermontov 1840 – Pečorin."
       ],
-      [
-        3,
-        "Kdy zemřel Puškin?",
-        "roku 1837 v souboji",
-        [
-          "roku 1825",
-          "roku 1850",
-          "roku 1848"
-        ],
-        "Puškin 1837."
-      ],
+      [3,"V kterém roce zemřel Alexandr Puškin na následky souboje?","roku 1837",["roku 1825","roku 1850","roku 1848"],"Puškin byl zraněn v souboji a zemřel o dva dny později, roku 1837."],
       [
         3,
         "Kde zemřel Lord Byron?",
@@ -201,17 +121,7 @@ module.exports = {
         ],
         "Byron – Řecko 1824."
       ],
-      [
-        3,
-        "Jak se jmenuje hlavní hrdina Childe Haroldovy pouti?",
-        "Harold",
-        [
-          "Chillon",
-          "Manfred",
-          "Don Juan"
-        ],
-        "Childe Harold."
-      ],
+      [3,"Jaké jméno nese mladý poutník v Byronově díle o cestách po Evropě?","Harold",["Chillon","Manfred","Don Juan"],"Childe Haroldova pouť se jmenuje podle poutníka Harolda."],
       [
         3,
         "Kdo napsal román Julie aneb Nová Heloisa?",
@@ -234,94 +144,14 @@ module.exports = {
         ],
         "Chateaubriand – preromantismus."
       ],
-      [
-        4,
-        "Co je typické pro romantickou krajinu?",
-        "divoká příroda, hory, moře, bouře",
-        [
-          "město a továrny",
-          "zahrada u paláce",
-          "pole a louky"
-        ],
-        "Romantici milují divokou přírodu."
-      ],
-      [
-        4,
-        "Jaký vztah měl romantismus k minulosti?",
-        "idealizoval středověk",
-        [
-          "odmítal minulost",
-          "zajímal se jen o antiku",
-          "zabýval se budoucností"
-        ],
-        "Středověk – idealizace."
-      ],
-      [
-        4,
-        "Kdo napsal povídku Rukopis z Biltu?",
-        "Edgar Allan Poe",
-        [
-          "Mary Shelleyová",
-          "Walter Scott",
-          "Victor Hugo"
-        ],
-        "Poe – povídka."
-      ],
-      [
-        4,
-        "Co je to gotický román?",
-        "román s tajemstvím, strachem a starobylými sídly",
-        [
-          "román o gotice",
-          "román o válce",
-          "román o vesnici"
-        ],
-        "Gotický román – hrůza."
-      ],
-      [
-        4,
-        "Kteří romanopisci rozvíjeli historický román?",
-        "Walter Scott a Victor Hugo",
-        [
-          "Poe a Shelley",
-          "Byron a Keats",
-          "Puškin a Lermontov"
-        ],
-        "Historický román."
-      ],
-      [
-        5,
-        "Co je to romaneto?",
-        "prozaický útvar s fantastickým motivem",
-        [
-          "veršovaný román",
-          "divadelní hra",
-          "báseň"
-        ],
-        "České romaneto – Jakub Arbes."
-      ],
-      [
-        5,
-        "Jak se nazývá hnutí, které kladlo důraz na národ a lidovou kulturu?",
-        "národní obrození",
-        [
-          "klasicismus",
-          "realismus",
-          "dekadence"
-        ],
-        "Národní obrození."
-      ],
-      [
-        5,
-        "Co je to byronismus?",
-        "typ hrdiny – rozervaný a nespoutaný",
-        [
-          "obdiv k přírodě",
-          "návrat k antice",
-          "kritika společnosti"
-        ],
-        "Byronovský hrdina."
-      ],
+      [4,"Která krajina nejlépe vyjadřuje romantickou zálibu v nespoutané přírodě?","divoká příroda, hory, moře, bouře",["město a továrny","zahrada u paláce","pole a louky"],"Bouře nebo divoké horské scenérie mohou v romantickém díle odrážet silné city hrdiny."],
+      [4,"Jak se v romantismu často projevoval zájem o minulost?","obdivem ke středověku a jeho pověstem",["odmítáním všech starých příběhů","zájmem výhradně o antiku","zákazem historických námětů"],"Někteří romantici ve středověku hledali inspiraci a idealizovali rytířské příběhy."],
+      [4,"Kdo napsal povídku Rukopis nalezený v láhvi?","Edgar Allan Poe",["Mary Shelleyová","Walter Scott","Victor Hugo"],"Povídka Edgara Allana Poea využívá vyprávění o záhadných událostech na moři."],
+      [4,"Pro který typ románu je příznačné tajemství starého sídla a vyvolávání hrůzy?","pro gotický román",["pro výchovný román","pro cestopisný román","pro budovatelský román"],"Starobylá sídla a temná tajemství patří k typickým motivům gotického románu."],
+      [4,"Kdo napsal v uvedeném pořadí historické romány Ivanhoe a Chrám Matky Boží v Paříži?","Walter Scott a Victor Hugo",["Poe a Shelley","Byron a Keats","Puškin a Lermontov"],"Ivanhoe je dílem Waltera Scotta, Chrám Matky Boží v Paříži dílem Victora Huga."],
+      [5,"Co je to romaneto?","kratší próza se záhadou, která mívá rozumové vysvětlení",["veršovaný román","divadelní hra","báseň"],"Pro romaneta Jakuba Arbesa je příznačné hledání rozumového vysvětlení zdánlivě fantastické události."],
+      [5,"Jak se v českých zemích nazývá hnutí za obnovu a rozvoj národního jazyka a kultury na přelomu 18. a 19. století?","národní obrození",["klasicismus","realismus","dekadence"],"České národní obrození podporovalo rozvoj češtiny, sběr lidových příběhů i domácí literaturu."],
+      [5,"Co v literatuře označuje byronismus?","napodobování Byronovy tvorby a typu vzdorovitého hrdiny",["program návratu k antické metrice","snahu přesně popsat přírodovědný pokus","zásadu vynechat všechny osobní city"],"Byronismus je spojen s vlivem Byronovy osobnosti a díla, zejména s postavou rozervaného vzbouřence."],
       [
         5,
         "Kdo v polské literatuře napsal dramatickou báseň Dziady?",
@@ -333,17 +163,7 @@ module.exports = {
         ],
         "Mickiewicz – Dziady."
       ],
-      [
-        5,
-        "Co znamená pojem weltliteratur?",
-        "světová literatura jako celek",
-        [
-          "německá literatura",
-          "národní literatura",
-          "literatura 20. století"
-        ],
-        "Goetheho pojem."
-      ]
+      [5,"Co znamená německý výraz Weltliteratur, který prosazoval Goethe?","světová literatura",["německá literatura","národní literatura","literatura 20. století"],"Welt znamená svět a Literatur literaturu. Goethe tímto pojmem zdůrazňoval vzájemné vztahy literatur různých zemí."]
     ]
   }
 };

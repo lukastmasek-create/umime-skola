@@ -9,19 +9,19 @@ module.exports = {
       [3,"Proč se Fridrichu Falckému říkalo zimní král?","během jeho vlády v Čechách uplynula jen jedna zima",["vládl každý rok pouze v zimě","nechal postavit palác z ledu","nebyl nikdy českým králem"],"Krátká vláda Fridricha Falckého v Čechách zahrnovala jedinou zimu mezi roky 1619 a 1620."],
       [3,"Po Bílé hoře byla v Praze popravena skupina:","českých pánů (27 stavů)",["kněží","studentů","řemeslníků"],"Staroměstská exekuce 1621."],
       [4,"Kde se konala popravy 27 českých stavů?","na Staroměstském náměstí",["na Václavském náměstí","na Malostranském náměstí","na Vyšehradě"],"Staroměstské náměstí 1621."],
-      [4,"Jak se nazývá období po Bílé hoře?","pobělohorská doba",["předhusitská doba","husitská doba","doba obrození"],"Pobělohorská doba."],
+      [4,"Jak se v dějepisu nazývá období českých dějin následující po roce 1620?","pobělohorská doba",["předhusitská doba","husitská doba","doba obrození"],"Pobělohorská doba dostala název podle Bílé hory. V českých zemích tehdy posílila moc Habsburků."],
       [5,"Po Bílé hoře lidé v Čechách čelili tlaku, aby přijali katolickou víru. Jak tento proces nazýváme a s čím souvisel?","rekatolizace – obnova katolické víry",["konfiskace – zavedení stejné víry","rekatolizace – zabavení půdy","exil – povolení všech vyznání"],"Rekatolizace znamená obnovu katolické víry. Někteří nekatolíci místo změny víry odešli do ciziny."],
     ],
     "dej-6-francouzska-revoluce": [
-      [1,"Francouzská revoluce začala v roce:","1789",["1815","1848","1871"],"Revoluce 1789."],
+      [1,"Ve kterém roce se ve Francii sešly generální stavy a začala Velká francouzská revoluce?","1789",["1815","1848","1871"],"Svolání generálních stavů v roce 1789 vyústilo v hlubokou politickou změnu a vznik Národního shromáždění."],
       [1,"Co znamená francouzské republikánské heslo Liberté, Égalité, Fraternité?","svoboda, rovnost, bratrství",["mír, práce, svoboda","rovnost, spravedlnost, víra","jednota, kázeň, práce"],"Francouzské výrazy znamenají po řadě svobodu, rovnost a bratrství. Jde o heslo dnešní Francouzské republiky."],
       [2,"Který symbol revoluce byl dobyt 14. července 1789?","Bastila",["Louvre","Versailles","Notre-Dame"],"Dobytí Bastily."],
       [2,"Který král byl popraven v rámci revoluce?","Ludvík XVI.",["Ludvík XIV.","Karel X.","Napoleon III."],"Popraven 1793."],
       [3,"Které shromáždění ve Francii se v létě 1789 ujalo přípravy ústavy?","Ústavodárné národní shromáždění",["direktorium","vídeňský kongres","císařský senát"],"Národní shromáždění se v červenci 1789 prohlásilo za ústavodárné. Mělo dát Francii ústavu."],
       [3,"Který dokument přijatý ve Francii v srpnu 1789 vyjmenoval mezi základními právy svobodu, vlastnictví a bezpečnost?","Deklarace práv člověka a občana",["ústava konzulátu","Code civil","americká ústava"],"Ve druhém článku Deklarace práv člověka a občana najdeme vedle těchto práv také právo na odpor vůči útlaku."],
-      [4,"Kdo vedl radikální fázi revoluce?","Robespierre",["Napoleon","Ludvík XVI.","Marat"],"Robespierre – teror."],
-      [4,"Jak se nazývala doba teroru ve Francii?","vláda teroru",["zlatý věk","renesance","válka růží"],"Vláda teroru."],
-      [5,"Jak se nazýval nový kalendář zavedený v revoluci?","republikánský kalendář",["juliánský kalendář","gregoriánský kalendář","židovský kalendář"],"Republikánský kalendář."]
+      [4,"Který z těchto představitelů francouzské revoluce byl známý pod přezdívkou Neúplatný?","Robespierre",["Napoleon","Ludvík XVI.","Marat"],"Úlohu v radikální fázi revoluce sehrálo více politiků. Jako Neúplatný byl znám Maximilien Robespierre."],
+      [4,"Jak se označuje období francouzské revoluce, kdy Výbor pro veřejné blaho soustředil mimořádné pravomoci a docházelo k rozsáhlému politickému pronásledování?","vláda teroru",["zlatý věk","renesance","válka růží"],"Období vlády teroru se spojuje s převahou radikálních revolucionářů a mimořádnými zásahy proti politickým odpůrcům."],
+      [5,"Který kalendář používaný za francouzské revoluce měl měsíce nazvané například podle vinobraní nebo mlhy?","republikánský kalendář",["juliánský kalendář","gregoriánský kalendář","židovský kalendář"],"Francouzský republikánský kalendář nahradil názvy měsíců novými výrazy odvozenými od počasí a zemědělských prací."]
     ],
     "dej-6-napoleon": [
       [2,"Napoleonské vítězství u Slavkova (Austerlitz) je z roku:","1805",["1789","1815","1848"],"1805."],
@@ -57,8 +57,8 @@ module.exports = {
       [5,"Která mírová smlouva z poválečných jednání v Paříži se týkala Německa, nikoli Rakouska nebo Maďarska?","versailleská smlouva",["saintgermainská smlouva","trianonská smlouva","Clevelandská dohoda"],"Německu se věnovala versailleská smlouva. Její podpis v roce 1919 následoval až po příměří z předchozího roku."]
     ],
     "dej-6-20-stoleti": [
-      [4,"Jak se jmenovala ekonomická krize, která začala v roce 1929?","Velká hospodářská krize",["Velká deprese 1819","Zlatý věk","Krize 1848"],"1929."],
-      [4,"Jak se jmenovala válka v letech 1939–1945?","druhá světová válka",["první světová válka","válka růží","válka o Slezsko"],"1939–1945."],
+      [4,"Jak se nazývá světová hospodářská krize, jejíž začátek se spojuje s rokem 1929?","Velká hospodářská krize",["ropná krize sedmdesátých let","poválečný hospodářský zázrak","finanční krize roku 2008"],"Velká hospodářská krize zasáhla ve třicátých letech mnoho zemí. Za její počátek se obvykle považuje rok 1929."],
+      [4,"Který světový konflikt se v evropských dějinách vymezuje lety 1939 až 1945?","druhá světová válka",["první světová válka","válka růží","válka o Slezsko"],"V Evropě se takto vymezuje druhá světová válka. První světová válka proběhla v letech 1914 až 1918."],
       [5,"Ve kterém roce začalo pražské jaro, spojované s uvolněním poměrů v Československu?","1968",["1948","1956","1989"],"Pražské jaro je označení reformního procesu z roku 1968. Uprostřed věty se běžně píše s malým písmenem."]
     ],
     "dej-6-sametova-revoluce": [

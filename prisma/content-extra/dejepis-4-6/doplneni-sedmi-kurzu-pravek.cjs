@@ -114,15 +114,15 @@ module.exports = { extra: {
   ],
 
   "dej-6-francouzska-revoluce": [
-    [1, "Kolik stavů bylo ve Francii před revolucí?", "tři", ["dva", "čtyři", "pět"], "Tři stavy."],
+    [1,"Kolik stavů bylo ve Francii před revolucí?","tři",["dva","čtyři","pět"],"Předrevoluční společnost se ve Francii dělila na tři stavy: duchovenstvo, šlechtu a třetí stav."],
     [1,"Kdo patřil ve Francii před revolucí do třetího stavu?","lidé mimo šlechtu a duchovenstvo, například měšťané a rolníci",["pouze příslušníci vysoké šlechty","pouze kněží a biskupové","výhradně členové panovnického rodu"],"Třetí stav zahrnoval lidi, kteří nepatřili k duchovenstvu ani ke šlechtě. Byli mezi nimi také řemeslníci a obchodníci."],
     [1, "Kde stála Bastila?", "v Paříži", ["ve Versailles", "v Lyonu", "v Marseille"], "Paříž."],
 
     [2,"Jak se v červnu 1789 ve Francii nazvali zástupci třetího stavu, ke kterým se připojili někteří další poslanci?","Národní shromáždění",["direktorium","císařská rada","senát Spojených států"],"V červnu 1789 se tito poslanci prohlásili za Národní shromáždění. Chtěli zastupovat celý národ, nejen svůj stav."],
-    [2, "Kdo byli jakobíni?", "radikální revolucionáři", ["šlechtici", "duchovní", "královští vojáci"], "Jakobíni."],
+    [2,"Kdo byli jakobíni v době francouzské revoluce?","členové vlivného politického klubu, který se během revoluce radikalizoval",["šlechtici","duchovní","královští vojáci"],"Jakobíni byli členové politického klubu, nikoli samostatný stav. K jejich známým představitelům patřil Robespierre."],
 
     [3, "Kdy byl popraven Ludvík XVI.?", "v roce 1793", ["v roce 1789", "v roce 1799", "v roce 1804"], "1793."],
-    [3, "Kdo byl Georges Danton?", "revolucionář a řečník", ["král", "papež", "generál"], "Danton."],
+    [3,"Kdo byl Georges Danton?","revolucionář a řečník",["král","papež","generál"],"Georges Danton byl významný řečník a francouzský revolucionář. Působil také jako ministr spravedlnosti."],
 
     [4, "Co je to gilotina?", "popravčí stroj", ["zbraň", "pevnost", "vězení"], "Gilotina."],
 

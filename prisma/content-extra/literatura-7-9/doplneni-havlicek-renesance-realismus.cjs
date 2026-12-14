@@ -52,17 +52,7 @@ module.exports = {
         ],
         "Chaucer – Anglie."
       ],
-      [
-        1,
-        "Kdo napsal Píseň o Rolandovi?",
-        "neznámý autor",
-        [
-          "Dante Alighieri",
-          "Chrétien de Troyes",
-          "François Villon"
-        ],
-        "Středověký epos."
-      ],
+      [1,"Jak je to s autorstvím středověké Písně o Rolandovi?","nelze je s jistotou připsat konkrétnímu autorovi",["doloženým autorem je Dante","doloženým autorem je Chrétien de Troyes","doloženým autorem je François Villon"],"Na konci textu se sice objevuje jméno Turold, ale jeho úloha při vzniku díla není jistá."],
       [
         1,
         "Kdo napsal Píseň o Nibelunzích?",
@@ -85,50 +75,10 @@ module.exports = {
         ],
         "Sonet – pevná forma."
       ],
-      [
-        1,
-        "Kdo napsal Epos o Gilgamešovi?",
-        "neznámý starověký autor",
-        [
-          "Dante Alighieri",
-          "Homér",
-          "Cervantes"
-        ],
-        "Nejstarší epos."
-      ],
-      [
-        2,
-        "Jak se jmenuje Dantův průvodce rájem?",
-        "Beatrice",
-        [
-          "Vergilius",
-          "Petrarca",
-          "Sancho Panza"
-        ],
-        "Beatrice – Dantova múza."
-      ],
-      [
-        2,
-        "Kolik částí má Božská komedie?",
-        "tři (Peklo, Očistec, Ráj)",
-        [
-          "dvě",
-          "čtyři",
-          "pět"
-        ],
-        "Tři části po 33 zpěvech."
-      ],
-      [
-        2,
-        "Kdo je Dulcinea v Dona Quijota?",
-        "Quijotova vysněná dáma",
-        [
-          "jeho žena",
-          "jeho dcera",
-          "jeho sestra"
-        ],
-        "Dulcinea – ideál."
-      ],
+      [1,"Co víme o vzniku starověkého Eposu o Gilgamešovi?","vznikal postupně a dochoval se v různých verzích",["napsal jej Dante v Itálii","pochází z Homérových řeckých eposů","napsal jej Cervantes ve Španělsku"],"Starší příběhy o Gilgamešovi se spojovaly a přepracovávaly. Nelze je všechny připsat jedinému autorovi."],
+      [2,"Která žena provází Danta převážnou částí ráje v Božské komedii?","Beatrice",["Vergilius","Petrarca","Sancho Panza"],"Rájem provází Danta Beatrice, v závěru ji vystřídá svatý Bernard."],
+      [2,"Kolik částí má Božská komedie?","tři",["dvě","čtyři","pět"],"Božská komedie má tři části. Peklo má s úvodním zpěvem 34 zpěvů, Očistec a Ráj po 33."],
+      [2,"Kdo je Dulcinea v Cervantesově románu Don Quijote?","Quijotova vysněná dáma",["jeho žena","jeho dcera","jeho sestra"],"Don Quijote si Dulcineu představuje jako ideální dámu, které zasvětí své rytířské skutky."],
       [
         2,
         "Kdo napsal Život je sen?",
@@ -140,28 +90,8 @@ module.exports = {
         ],
         "Calderón – španělské drama."
       ],
-      [
-        2,
-        "Kdo napsal Fausta?",
-        "Johann Wolfgang Goethe",
-        [
-          "Christopher Marlowe",
-          "William Shakespeare",
-          "Dante"
-        ],
-        "Goethe – Faust."
-      ],
-      [
-        3,
-        "Co je to novela?",
-        "kratší epický text s výraznou pointou",
-        [
-          "román s mnoha postavami",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Novela – pointa."
-      ],
+      [2,"Kdo napsal německé dvojdílné drama Faust, které vzniklo až po renesanci?","Johann Wolfgang Goethe",["Christopher Marlowe","William Shakespeare","Dante"],"Goethe zpracoval faustovskou látku ve dvou dílech. Christopher Marlowe napsal jiné drama o doktoru Faustovi."],
+      [3,"Který popis nejlépe vystihuje typickou novelu z Dekameronu?","kratší epický text s výraznou pointou",["román s mnoha postavami","báseň","divadelní hra"],"Novela mívá stručný děj a výrazné zakončení, tedy pointu."],
       [
         3,
         "Kdo napsal Píseň o Cidovi?",
@@ -173,39 +103,9 @@ module.exports = {
         ],
         "Španělský epos."
       ],
-      [
-        3,
-        "Kdo napsal Tristana a Izoldu?",
-        "neznámí autoři (středověké zpracování)",
-        [
-          "Chrétien de Troyes",
-          "Dante",
-          "Boccaccio"
-        ],
-        "Středověká legenda."
-      ],
-      [
-        3,
-        "Který autor psal o Artušovi a rytířích?",
-        "Chrétien de Troyes",
-        [
-          "Dante",
-          "Petrarca",
-          "Chaucer"
-        ],
-        "Artušovské romány."
-      ],
-      [
-        3,
-        "Kdo napsal Villonskou baladu?",
-        "François Villon",
-        [
-          "Dante",
-          "Petrarca",
-          "Rabelais"
-        ],
-        "Villon – středověký básník."
-      ],
+      [3,"Jak se dochoval středověký příběh o Tristanovi a Isoldě?","v různých verzích od několika vypravěčů",["jen jako jediná hra od Danta","výhradně jako jeden Petrarkův sonet","jen jako jedna z novel Dekameronu"],"Příběh o Tristanovi a Isoldě se dochoval v několika zpracováních, některá mají známé autory."],
+      [3,"Který francouzský autor psal ve 12. století rytířské romány o hrdinech z okruhu krále Artuše?","Chrétien de Troyes",["Dante","Petrarca","Chaucer"],"Chrétien de Troyes psal například o Lancelotovi a Percevalovi."],
+      [3,"Po kterém francouzském básníkovi je pojmenována villonská balada?","François Villon",["Dante","Petrarca","Rabelais"],"Villonská balada je básnická forma pojmenovaná po Françoisi Villonovi, nikoli název jediné básně."],
       [
         4,
         "Co je to renesance?",
@@ -217,17 +117,7 @@ module.exports = {
         ],
         "Renesance – Itálie."
       ],
-      [
-        4,
-        "Co je to humanismus?",
-        "důraz na člověka a jeho rozum",
-        [
-          "důraz na boha",
-          "důraz na válku",
-          "důraz na šlechtu"
-        ],
-        "Humanismus – renesance."
-      ],
+      [4,"Na co kladl důraz renesanční humanismus?","na vzdělání člověka a studium antických textů",["na odmítání veškerého vzdělání","výhradně na vojenský výcvik","na zákaz četby antických autorů"],"Humanisté studovali starověkou literaturu a jazyky a zdůrazňovali význam vzdělání."],
       [
         4,
         "Kdo napsal dílo Chvála bláznovství?",
@@ -239,17 +129,7 @@ module.exports = {
         ],
         "Erasmus – satira."
       ],
-      [
-        4,
-        "Kdo napsal Píseň o Rollandovi?",
-        "neznámý autor",
-        [
-          "Dante",
-          "Villon",
-          "Chaucer"
-        ],
-        "Středověký epos."
-      ],
+      [4,"Jak označujeme autorství Písně o Rolandovi, pokud jméno tvůrce nelze bezpečně určit?","anonymní",["spolehlivě doložené Dantovo","spolehlivě doložené Villonovo","spolehlivě doložené Chaucerovo"],"Píseň o Rolandovi se řadí mezi anonymní středověké eposy."],
       [
         4,
         "Kolik novel obsahuje Dekameron?",
@@ -261,17 +141,7 @@ module.exports = {
         ],
         "Dekameron – 100 novel."
       ],
-      [
-        5,
-        "Co je to donkichotství?",
-        "marný boj za ideály proti skutečnosti",
-        [
-          "hrdinství ve válce",
-          "láska k penězům",
-          "cesta za dobrodružstvím"
-        ],
-        "Podle Dona Quijota."
-      ],
+      [5,"Které jednání by se dalo označit jako donkichotství?","člověk se v dobré víře pouští do předem marného boje",["kupec si spočítá náklady","cestovatel si koupí mapu","čtenář si vypůjčí životopis"],"Pojem připomíná marný boj Dona Quijota s větrnými mlýny."],
       [
         5,
         "Co je to renesanční novela?",
@@ -283,63 +153,13 @@ module.exports = {
         ],
         "Boccaccio – novely."
       ],
-      [
-        5,
-        "Co tvrdí Machiavelli ve Vladaři?",
-        "vladař má používat jakékoli prostředky k udržení moci",
-        [
-          "vladař má být vždy milosrdný",
-          "vladař má dbát jen na církev",
-          "vladař má vládnout s lidem"
-        ],
-        "Machiavelli – účel světí prostředky."
-      ],
-      [
-        5,
-        "Co znamená pojem utopie?",
-        "představa ideální společnosti",
-        [
-          "obraz války",
-          "popis pekla",
-          "cesta do neznáma"
-        ],
-        "More – Utopie."
-      ],
-      [
-        5,
-        "Kdy vznikla renesance v Itálii?",
-        "ve 14.–16. století",
-        [
-          "v 10.–12. století",
-          "v 17.–18. století",
-          "v 19. století"
-        ],
-        "Renesance 14.–16. století."
-      ]
+      [5,"Jakou radu o udržení vlády dává Machiavelli ve Vladaři?","panovník musí umět podle okolností jednat i tvrdě",["panovník musí být za všech okolností mírný","panovník má veškeré rozhodování předat církvi","panovník si nesmí všímat skutečného jednání lidí"],"Machiavelli rozlišuje mezi ideálním jednáním a tím, co mohou vyžadovat okolnosti. Nejde o prostý návod použít vždy jakýkoliv prostředek."],
+      [5,"Co obvykle znamená slovo utopie, odvozené od názvu díla Thomase Mora?","představa ideální společnosti",["obraz války","popis pekla","cesta do neznáma"],"V literatuře bývá utopií vymyšlená představa ideálně uspořádané společnosti."],
+      [5,"Do kterých století se obvykle klade rozkvět italské renesance?","do 14.–16. století",["do 10.–12. století","do 17.–18. století","do 19. století"],"Italská renesance se výrazně rozvíjela od 14. do 16. století. Její počátky a doznívání nemají ostrou hranici."]
     ],
     "lit-8-svetovy-realismus": [
-      [
-        1,
-        "Kdo napsal Paní Bovaryovou?",
-        "Gustave Flaubert",
-        [
-          "Honoré de Balzac",
-          "Émile Zola",
-          "Stendhal"
-        ],
-        "Flaubert 1857."
-      ],
-      [
-        1,
-        "Kdo napsal Červený a černý?",
-        "Stendhal",
-        [
-          "Balzac",
-          "Flaubert",
-          "Zola"
-        ],
-        "Stendhal 1830."
-      ],
+      [1,"Kdo napsal román Paní Bovaryová, který knižně vyšel roku 1857?","Gustave Flaubert",["Honoré de Balzac","Émile Zola","Stendhal"],"Autorem je Gustave Flaubert. Před knižním vydáním román vycházel časopisecky."],
+      [1,"Kdo napsal román Červený a černý?","Stendhal",["Balzac","Flaubert","Zola"],"Stendhal je autorem románu Červený a černý z roku 1830."],
       [
         1,
         "Kdo napsal Malé ženy?",
@@ -351,28 +171,8 @@ module.exports = {
         ],
         "Alcottová 1868."
       ],
-      [
-        1,
-        "Kdo napsal Jana Eyrovou?",
-        "Charlotte Brontëová",
-        [
-          "Emily Brontëová",
-          "Jane Austenová",
-          "George Eliot"
-        ],
-        "Brontëová 1847."
-      ],
-      [
-        1,
-        "Kdo napsal Bouři?",
-        "Emily Brontëová",
-        [
-          "Charlotte Brontëová",
-          "Jane Austenová",
-          "George Eliot"
-        ],
-        "Brontëová 1847."
-      ],
+      [1,"Kdo napsal román Jana Eyrová?","Charlotte Brontëová",["Emily Brontëová","Jane Austenová","George Eliot"],"Jana Eyrová vyšla roku 1847 a je dílem Charlotte Brontëové."],
+      [1,"Kdo napsal román Na Větrné hůrce (Wuthering Heights)?","Emily Brontëová",["Charlotte Brontëová","Jane Austenová","George Eliot"],"Román Na Větrné hůrce napsala Emily Brontëová. V roce 1847 vyšel pod pseudonymem Ellis Bell."],
       [
         1,
         "Kdo napsal Pýchu a předsudek?",
@@ -428,39 +228,9 @@ module.exports = {
         ],
         "Gogol – Mrtvé duše."
       ],
-      [
-        2,
-        "Kdo napsal Otce a děti?",
-        "Ivan Sergejevič Turgeněv",
-        [
-          "Dostojevskij",
-          "Tolstoj",
-          "Gogol"
-        ],
-        "Turgeněv 1862."
-      ],
-      [
-        3,
-        "Jak se jmenuje hlavní hrdina Vojny a míru, který prožívá lásku k Nataše?",
-        "Pierre Bezuchov",
-        [
-          "Andrej Bolkonskij",
-          "Nikolaj Rostov",
-          "Anatol Kuragin"
-        ],
-        "Pierre a Nataša."
-      ],
-      [
-        3,
-        "Jak se jmenuje Anna Kareninová manžel?",
-        "Alexej Karenin",
-        [
-          "Vronskij",
-          "Levin",
-          "Oblonskij"
-        ],
-        "Karenin – manžel."
-      ],
+      [2,"Kdo napsal román Otcové a synové s postavou Bazarova?","Ivan Sergejevič Turgeněv",["Dostojevskij","Tolstoj","Gogol"],"Ivan Sergejevič Turgeněv v románu z roku 1862 líčí střet generací."],
+      [3,"Za koho se v románu Vojna a mír nakonec provdá Nataša Rostovová?","za Pierra Bezuchova",["za Andreje Bolkonského","za Nikolaje Rostova","za Anatola Kuragina"],"Nataša byla zasnoubena s Andrejem Bolkonským, ale v epilogu je manželkou Pierra Bezuchova."],
+      [3,"Jak se jmenuje manžel Anny Kareninové?","Alexej Karenin",["Vronskij","Levin","Oblonskij"],"Anniným manželem je Alexej Karenin. Vronskij je muž, do kterého se zamiluje."],
       [
         3,
         "Kdo je Vronskij v Anně Kareninové?",
@@ -472,17 +242,7 @@ module.exports = {
         ],
         "Vronskij – milenec."
       ],
-      [
-        3,
-        "Jak se jmenuje Dostojevského román o vraždě lichvářky?",
-        "Zločin a trest",
-        [
-          "Bratři Karamazovi",
-          "Běsi",
-          "Idiot"
-        ],
-        "Zločin a trest."
-      ],
+      [3,"Jak se jmenuje Dostojevského román o vraždě lichvářky?","Zločin a trest",["Bratři Karamazovi","Běsi","Idiot"],"V románu Zločin a trest Dostojevskij zkoumá, jak Raskolnikov po vraždě zápasí se svědomím."],
       [
         3,
         "Co je to epopej?",
@@ -494,17 +254,7 @@ module.exports = {
         ],
         "Vojna a mír – epopej."
       ],
-      [
-        4,
-        "Co je typické pro realistický román?",
-        "pravdivé zobrazení společnosti a postav",
-        [
-          "fantastické motivy",
-          "veršovaná forma",
-          "jen šlechtické postavy"
-        ],
-        "Realismus – pravda."
-      ],
+      [4,"Co je typické pro realistický román?","věrohodné zobrazení společnosti a postav",["fantastické motivy","veršovaná forma","jen šlechtické postavy"],"Realistický román líčí i každodenní problémy a vztahy postav v jejich prostředí."],
       [
         4,
         "Co je to psychologický realismus?",
@@ -527,39 +277,9 @@ module.exports = {
         ],
         "Hugo 1862."
       ],
-      [
-        4,
-        "Proč je Dickens považován za sociálního kritika?",
-        "zobrazoval chudobu a krutost škol",
-        [
-          "psal o šlechtě",
-          "kritizoval církev",
-          "psal o válce"
-        ],
-        "Dickens – sociální kritika."
-      ],
-      [
-        4,
-        "Co je to fejeton v realismu?",
-        "krátký publicistický text",
-        [
-          "báseň",
-          "román",
-          "divadelní hra"
-        ],
-        "Fejeton – publicistika."
-      ],
-      [
-        5,
-        "Co je to naturalismus?",
-        "směr zdůrazňující dědičnost a prostředí",
-        [
-          "směr s fantazií",
-          "směr s rytířskou tematikou",
-          "směr s náboženskou tematikou"
-        ],
-        "Naturalismus – determinismus."
-      ],
+      [4,"Který příklad nejlépe ukazuje Dickensovu kritiku sociálních poměrů?","líčení bídy v chudobincích a utrpení dětí",["soupis šlechtických titulů","popis tvaru krajiny","výčet dat starověkých bitev"],"Například v Oliveru Twistovi Dickens ukazuje, jak tvrdé podmínky snášely chudé děti."],
+      [4,"Co je fejeton, který se rozvíjel i v době realismu?","kratší publicistická úvaha, často vtipně podaná",["báseň","román","divadelní hra"],"Fejeton je novinářský útvar, který může k běžné události přidat osobní pohled autora."],
+      [5,"Který popis nejlépe vystihuje naturalismus v díle Émila Zoly?","směr zdůrazňující dědičnost a prostředí",["směr s fantazií","směr s rytířskou tematikou","směr s náboženskou tematikou"],"Naturalismus zkoumá, jak na osudy postav působí prostředí a dědičnost."],
       [
         5,
         "Kdo napsal Germinal?",
@@ -582,28 +302,8 @@ module.exports = {
         ],
         "Dostojevskij – Karamazovi."
       ],
-      [
-        5,
-        "Co je to realismus v literatuře?",
-        "umělecký směr zobrazující skutečnost bez idealizace",
-        [
-          "směr s fantastickými motivy",
-          "směr návratu k antice",
-          "směr s náboženskou tematikou"
-        ],
-        "Realismus – věrnost skutečnosti."
-      ],
-      [
-        5,
-        "Kolik svazků má Vojna a mír?",
-        "čtyři (a epilog)",
-        [
-          "dva",
-          "jeden",
-          "deset"
-        ],
-        "Tolstoj – čtyři svazky."
-      ]
+      [5,"Který popis nejlépe vystihuje realismus jako literární směr 19. století?","umělecký směr zobrazující skutečnost bez idealizace",["směr s fantastickými motivy","směr návratu k antice","směr s náboženskou tematikou"],"Realismus usiluje o přesvědčivé zobrazení skutečnosti bez zbytečného přikrášlování."],
+      [5,"Jak se tradičně člení hlavní text Vojny a míru, nepočítáme-li epilog a fyzické svazky konkrétního vydání?","na čtyři díly",["na dva díly","na jediný díl","na deset dílů"],"Ruský originál má čtyři díly a epilog. Knižních svazků může mít konkrétní vydání jiný počet."]
     ]
   }
 };

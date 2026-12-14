@@ -19,12 +19,12 @@ module.exports = {
       [3,"Ve které době působil Karel Havlíček Borovský jako redaktor Pražských novin, zakladatel Národních novin a vydavatel Slovana?","ve čtyřicátých a na počátku padesátých let 19. století",["na přelomu 18. a 19. století","ve dvacátých letech 19. století","na konci 19. století"],"V roce 1846 převzal Pražské noviny, dva roky poté založil Národní noviny a na počátku padesátých let vydával časopis Slovan."]
     ],
     "lit-7-svetovy-romantismus": [
-      [1,"Kdo napsal Hamleta?","William Shakespeare",["Miguel de Cervantes","Dante Alighieri","Johann Wolfgang Goethe"],"Hamlet je Shakespearova tragédie."],
-      [1,"Kdo napsal Dona Quijota?","Miguel de Cervantes",["William Shakespeare","Dante Alighieri","Molière"],"Don Quijote je Cervantesův román."],
-      [2,"Který německý autor napsal Fausta?","Johann Wolfgang Goethe",["Friedrich Schiller","Heinrich Heine","Thomas Mann"],"Faust je Goethe."],
-      [2,"Který britský romantik napsal Childe Harolda?","Lord Byron",["Walter Scott","Percy Shelley","John Keats"],"Byron psal romantické poemy."],
-      [3,"Který autor napsal Gargantuu a Pantagruela?","François Rabelais",["Victor Hugo","Charles Dickens","Alexandre Dumas"],"Rabelais je renesanční autor."],
-      [3,"Který francouzský romantik napsal Chrám Matky Boží v Paříži?","Victor Hugo",["Honoré de Balzac","Gustave Flaubert","Émile Zola"],"Hugo napsal Bídníky i Chrám."]
+      [1,"Romantici se vraceli i ke starším dramatům. Kdo napsal tragédii Hamlet?","William Shakespeare",["Miguel de Cervantes","Dante Alighieri","Johann Wolfgang Goethe"],"Hamlet je dílo Williama Shakespeara, který žil před romantismem."],
+      [1,"Kdo napsal román Don Quijote již před obdobím romantismu?","Miguel de Cervantes",["William Shakespeare","Dante Alighieri","Molière"],"Miguel de Cervantes vydal příběh Dona Quijota ve dvou dílech na počátku 17. století."],
+      [2,"Který německý autor napsal drama Faust, jehož první díl vyšel roku 1808?","Johann Wolfgang Goethe",["Friedrich Schiller","Heinrich Heine","Thomas Mann"],"Goethe zpracoval starší příběh o Faustovi v rozsáhlém dramatu."],
+      [2,"Který britský romantik popsal v Childe Haroldově pouti mimo jiné cestu do Řecka?","Lord Byron",["Walter Scott","Percy Shelley","John Keats"],"Byron se při líčení poutníkových cest opíral také o vlastní zkušenosti."],
+      [3,"Který z uvedených autorů napsal příběhy o Gargantuovi a Pantagruelovi už v renesanci, nikoli za romantismu?","François Rabelais",["Victor Hugo","Charles Dickens","Alexandre Dumas"],"François Rabelais psal své příběhy o obrech v 16. století."],
+      [3,"Který francouzský romantik napsal jak Chrám Matky Boží v Paříži, tak Bídníky?","Victor Hugo",["Honoré de Balzac","Gustave Flaubert","Émile Zola"],"Autorem obou románů je Victor Hugo."]
     ],
     "lit-7-shakespeare": [
       [1,"Ve kterém italském městě žijí znepřátelené rodiny Romea a Julie?","ve Veroně",["v Benátkách","v Mantově","v Římě"],"Montekové a Kapuleti žijí ve Veroně. V Mantově pobývá Romeo teprve poté, co je z Verony vypovězen."],
@@ -35,20 +35,20 @@ module.exports = {
       [3,"Ve které Shakespearově komedii se u Athén v lese potkávají zamilovaní lidé, řemeslníci a víly?","Sen noci svatojánské",["Jak se vám líbí","Večer tříkrálový","Mnoho povyku pro nic"],"V komedii Sen noci svatojánské zasahují do vztahů lidí kouzelné bytosti včetně skřítka Puka. Les leží nedaleko Athén."]
     ],
     "lit-7-renesance-literatura": [
-      [2,"Kdo napsal Vladaře?","Niccolò Machiavelli",["Thomas More","Erasmus","Dante"],"Vladař je Machiavelliho."],
-      [3,"Kdo napsal Chválu bláznovství?","Erasmus Rotterdamský",["Thomas More","Rabelais","Montaigne"],"Chvála bláznovství je Erasmova."],
+      [2,"Kdo napsal Vladaře?","Niccolò Machiavelli",["Thomas More","Erasmus","Dante"],"Niccolò Machiavelli ve Vladaři rozebírá způsoby získání a udržení moci."],
+      [3,"Který humanista nechal v díle Chvála bláznovství promluvit zosobněnou Bláznivost?","Erasmus Rotterdamský",["Thomas More","Rabelais","Montaigne"],"Erasmus Rotterdamský zvolil pro svou satiru nezvyklou vypravěčku."],
       [3,"Jak se nazývá období obrody antického umění a vědy v Evropě?","renesance",["baroko","romantismus","gotika"],"Renesance je znovuzrození."]
     ],
     "lit-8-svetovy-realismus": [
-      [1,"Kdo napsal Madame Bovaryovou?","Gustave Flaubert",["Émile Zola","Honoré de Balzac","Stendhal"],"Madame Bovaryová je Flaubertův román."],
-      [1,"Kdo napsal Rudé a černé?","Stendhal",["Victor Hugo","Balzac","Flaubert"],"Rudé a černé je Stendhalův román."],
-      [2,"Kdo napsal Otec Goriot?","Honoré de Balzac",["Gustave Flaubert","Émile Zola","Stendhal"],"Balzac psal Lidskou komedii."],
-      [3,"Kdo napsal Oliver Twist?","Charles Dickens",["Walter Scott","Thomas Hardy","George Eliot"],"Oliver Twist je Dickensův román."]
+      [1,"Který spisovatel vytvořil postavu Emy Bovaryové?","Gustave Flaubert",["Émile Zola","Honoré de Balzac","Stendhal"],"Ema je titulní hrdinkou Flaubertova románu Paní Bovaryová."],
+      [1,"Který spisovatel líčí v románu Červený a černý příběh Juliena Sorela?","Stendhal",["Victor Hugo","Balzac","Flaubert"],"Julien Sorel je hlavní postavou Stendhalova románu Červený a černý."],
+      [2,"Kdo zařadil do cyklu Lidská komedie román Otec Goriot?","Honoré de Balzac",["Gustave Flaubert","Émile Zola","Stendhal"],"Otec Goriot je součástí rozsáhlého Balzacova souboru próz."],
+      [3,"Který anglický spisovatel vytvořil postavu Olivera Twista?","Charles Dickens",["Walter Scott","Thomas Hardy","George Eliot"],"Charles Dickens zachytil v Oliveru Twistovi také život nejchudších dětí."]
     ],
     "lit-8-cesky-realismus": [
       [1,"Kdo napsal Babičku?","Božena Němcová",["Karolína Světlá","Alois Jirásek","Karel Čapek"],"Babička je Němcové dílo."],
-      [2,"Kdo napsal román Psohlavci?","Alois Jirásek",["Josef Kajetán Tyl","Karel Hynek Mácha","Jan Neruda"],"Psohlavci je Jiráskův román z 19. století."],
-      [3,"Kdo napsal Divotvorný hrnec?","Josef Kajetán Tyl",["Jan Neruda","Karel Havlíček","Karel Čapek"],"Divotvorný hrnec je Tylova veselohra."]
+      [2,"Kdo napsal román Psohlavci?","Alois Jirásek",["Josef Kajetán Tyl","Karel Hynek Mácha","Jan Neruda"],"Psohlavci jsou historický román Aloise Jiráska z prostředí Chodska."],
+      [3,"Která dvojice českých divadelníků upravila americký muzikál do české podoby nazvané Divotvorný hrnec?","Jiří Voskovec a Jan Werich",["Jiří Suchý a Jiří Šlitr","Alois a Vilém Mrštíkové","Karel a Josef Čapkové"],"Českou úpravu amerického muzikálu vytvořili Voskovec s Werichem. Nejde o Tylovu hru z 19. století."]
     ]
   }
 };

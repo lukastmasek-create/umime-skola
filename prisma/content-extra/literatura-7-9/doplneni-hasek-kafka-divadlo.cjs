@@ -1,34 +1,34 @@
 // Doplňky pro literatura-7-9: Hašek a Kafka, dystopie, české divadlo.
 module.exports = { extra: {
   "lit-8-hasek-kafka": [
-    [1, "Čím se Švejk živil před válkou?", "obchodoval se psy", ["byl pekař", "pracoval na poště", "řídil tramvaj"], "Švejk prodával psy, včetně těch „s rodokmenem“."],
+    [1,"Čím se Švejk živil před válkou?","obchodoval se psy",["byl pekař","pracoval na poště","řídil tramvaj"],"Na začátku Haškova románu Švejk obchoduje se psy a vystavuje jim nepravé rodokmeny."],
     [1, "Kdo napsal román Zámek?", "Franz Kafka", ["Jaroslav Hašek", "Josef Škvorecký", "Karel Čapek"], "Zámek je Kafkův nedokončený román."],
     [1, "Co je román?", "rozsáhlý prozaický útvar s příběhem a více postavami", ["krátká báseň o čtyřech verších", "divadelní hra pro jednoho herce", "novinový sloupek"], "Román je epický žánr."],
-    [1, "Za kterého panovníka se Švejk odehrává?", "Františka Josefa I.", ["Karla IV.", "Rudolfa II.", "Tomáše Garrigua Masaryka"], "Rakousko-Uhersko, první světová válka."],
+    [1,"Kdo byl rakouským císařem na začátku příběhu o Švejkovi v roce 1914?","František Josef I.",["Karel I.","Rudolf II.","Josef II."],"Roku 1914 stál v čele monarchie František Josef I."],
     [1, "Co je to satira?", "výsměšné zobrazení lidských a společenských vad", ["vážná oslava hrdinů", "popis přírody", "milostná píseň"], "Satira kritizuje smíchem."],
 
-    [2, "Jakou nemoc Švejk předstírá, aby se vyhnul vojně?", "revmatismus", ["spalničky", "zlomenou nohu", "slepota"], "Švejk si stěžuje na revma v koleni."],
+    [2,"Jaké zdravotní potíže má podle úvodní kapitoly románu Švejk, když si maže kolena?","revmatismus",["spalničky","zlomeninu nohy","zánět spojivek"],"Vypravěč zmiňuje revmatismus. Netvrdí v této pasáži, že ho Švejk jen předstírá."],
     [2, "Do kterého města má Švejk nastoupit k pluku?", "do Českých Budějovic", ["do Plzně", "do Brna", "do Košic"], "Cesta do Budějovic je slavná část románu."],
     [2, "Kde pracoval Kafka jako úředník?", "v pojišťovně", ["v bance", "na poště", "ve škole"], "Kafka byl úředníkem Dělnické úrazové pojišťovny."],
     [2, "Co je to absurdita?", "nesmyslnost, rozpor se zdravým rozumem", ["přemíra citu", "přesnost výpočtu", "historická věrnost"], "Absurdní situace nedávají logiku."],
-    [2, "Kdo napsal Farmu zvířat?", "George Orwell", ["Aldous Huxley", "Ray Bradbury", "Isaac Asimov"], "Orwellova alegorie o revoluci a moci."],
+    [2,"Kdo napsal satirickou alegorii Farma zvířat?","George Orwell",["Aldous Huxley","Ray Bradbury","Isaac Asimov"],"Podobně jako Hašek používá i George Orwell satiru ke kritice společnosti."],
 
     [3, "Co je to černý humor?", "humor o vážných nebo tabuizovaných věcech", ["humor pouze pro děti", "humor beze slov", "humor založený na rýmech"], "Švejk často používá černý humor."],
     [3, "Co je to ironie?", "jemný výsměch, kdy se říká opak toho, co se míní", ["přímá chvála", "opakování slov", "přirovnání dvou věcí"], "Ironie je jemná forma výsměchu."],
     [3, "V jakém žánru je Švejk napsán?", "satirický román", ["historická tragédie", "lyrická poezie", "detektivní povídka"], "Švejk je satirický román s protiválečným ostnem."],
     [3, "Které Kafkovo dílo líčí popravu strojem?", "V trestanecké kolonii", ["Proměna", "Zámek", "Amerika"], "Povídka V trestanecké kolonii (1919)."],
-    [3, "Který český spisovatel psal také Prahu v němčině jako Kafka?", "Rainer Maria Rilke", ["Jaroslav Hašek", "Božena Němcová", "Jan Neruda"], "Pražská německá literatura: Kafka, Rilke, Werfel."],
+    [3,"Který z těchto německy píšících básníků se podobně jako Franz Kafka narodil v Praze?","Rainer Maria Rilke",["Johann Wolfgang Goethe","Friedrich Schiller","Heinrich Heine"],"Rainer Maria Rilke je pražský rodák, který psal především německy."],
 
-    [4, "Kolik dílů Švejka Hašek napsal?", "čtyři", ["dva", "tři", "šest"], "Hašek plánoval šest dílů, napsal čtyři."],
-    [4, "Ve kterém městě Hašek dokončoval Švejka?", "v Lipnici nad Sázavou", ["v Praze", "v Plzni", "ve Vídni"], "V Lipnici je i Haškův pomník a hospoda."],
-    [4, "Co se stane s Josefem K. na konci Procesu?", "je popraven, aniž zná obžalobu", ["je propuštěn", "uteče do ciziny", "stane se soudcem"], "Josef K. je „jako pes“ odveden na popravu."],
+    [4,"Kolik dílů Osudů dobrého vojáka Švejka Jaroslav Hašek alespoň rozepsal, započítáme-li i nedokončený poslední díl?","čtyři",["dva","tři","šest"],"Hašek dokončil tři díly, ale čtvrtý zůstal rozepsaný."],
+    [4,"Ve kterém městě psal Jaroslav Hašek Švejka v posledním období před svou smrtí?","v Lipnici nad Sázavou",["v Praze","v Plzni","ve Vídni"],"Hašek psal v Lipnici nad Sázavou. Román zůstal nedokončen."],
+    [4,"Co se stane s Josefem K. na konci Procesu?","je popraven, aniž zná obžalobu",["je propuštěn","uteče do ciziny","stane se soudcem"],"Konec románu je tragický. Josef K. se nedozví, co přesně se mu klade za vinu."],
     [4, "Ve kterém roce vyšla Proměna?", "1915", ["1885", "1924", "1945"], "Die Verwandlung vyšla roku 1915."],
     [4, "Co je pro Kafkovy romány typické?", "tísnivé úřady a nejasná pravidla", ["veselé vesnické příběhy", "veršované dialogy", "historické bitvy"], "Úřední svět bez východiska – „kafkovské“."],
 
     [5, "Co znamená pojem odcizení v existencialismu?", "pocit odtržení člověka od světa i od sebe", ["odchod do zahraničí", "ztráta peněz", "přestěhování do města"], "Člověk nerozumí světu ani sobě."],
-    [5, "Který Kafkův román vyšel posmrtně a jmenuje se Amerika?", "Nezvěstný (Amerika)", ["Zámek", "Proces", "Proměna"], "Román Amerika (Der Verschollene)."],
+    [5,"Pod jakým jiným českým názvem vychází Kafkův nedokončený román Amerika?","Nezvěstný",["Proces","Zámek","Proměna"],"Kafkův román o Karlu Rossmannovi známe jako Nezvěstný i jako Amerika."],
     [5, "Co je typické pro Kafkův vypravěčský styl?", "věcný úřední jazyk popisující nesmyslné děje", ["bohaté metafory a rýmy", "dialogy ve verších", "nespisovná nářečí"], "Kontrast věcného stylu a absurdity je klíčový."],
-    [5, "Co je „Strana mírného pokroku v mezích zákona“?", "fiktivní politická strana ze Švejka", ["skutečná strana z roku 1918", "divadelní spolek", "nakladatelství"], "Švejk ji zmiňuje jako svou stranu."],
+    [5,"Co byla Haškova Strana mírného pokroku v mezích zákona?","recesistická politická iniciativa, která parodovala volby",["nakladatelství vydávající Švejka","vojenský úřad z Haškova románu","spolek německy píšících autorů"],"Hašek s přáteli v Praze roku 1911 uspořádal parodickou volební kampaň."],
     [5, "Jak se jmenuje Kafkův přítel a vykonavatel jeho literární pozůstalosti?", "Max Brod", ["Josef Lada", "Egon Erwin Kisch", "Karel Poláček"], "Brod Kafkovy rukopisy navzdory přání nezničil."],
   ],
 

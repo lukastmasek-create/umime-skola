@@ -71,28 +71,8 @@ module.exports = {
         ],
         "Kámen mudrců (1997)."
       ],
-      [
-        1,
-        "Kdo je Tolkienův hobit – hrdina?",
-        "Bilbo Pytlík",
-        [
-          "Frodo Pytlík",
-          "Sam Křepelka",
-          "Gandalf"
-        ],
-        "Hobit – Bilbo."
-      ],
-      [
-        2,
-        "Jak se jmenuje země, kde žijí hobiti?",
-        "Kraj",
-        [
-          "Narnie",
-          "Středozemě",
-          "Zaklínač"
-        ],
-        "Hobiti žijí v Kraji."
-      ],
+      [1,"Který hobit v knize Hobit najde v podzemí prsten a potká Gluma?","Bilbo Pytlík",["Frodo Pytlík","Sam Křepelka","Gandalf"],"Bilbo Pytlík najde prsten během své výpravy s trpaslíky."],
+      [2,"Jak se jmenuje oblast Středozemě, ve které mají domov Bilbo a Frodo?","Kraj",["Mordor","Rohan","Gondor"],"Kraj je oblast Středozemě obývaná hobity."],
       [
         2,
         "Kdo je Frodo Pytlík?",
@@ -104,50 +84,10 @@ module.exports = {
         ],
         "Frodo – Společenstvo prstenu."
       ],
-      [
-        2,
-        "Kdo je Sam Křepelka (Samvěd Křepelka)?",
-        "Frodův přítel a společník",
-        [
-          "čaroděj",
-          "král",
-          "elf"
-        ],
-        "Sam – věrný přítel."
-      ],
-      [
-        3,
-        "Jak se jmenuje země v Narnii, kde žije Aslan?",
-        "Narnie",
-        [
-          "Středozemě",
-          "Bradavice",
-          "Zaklínač"
-        ],
-        "Narnie – Lewis."
-      ],
-      [
-        3,
-        "Kdo napsal knihu Hobit aneb Cesta tam a zase zpátky?",
-        "J. R. R. Tolkien",
-        [
-          "C. S. Lewis",
-          "J. K. Rowlingová",
-          "Sapkowski"
-        ],
-        "Tolkien 1937."
-      ],
-      [
-        3,
-        "Jak se jmenuje zaklínač v knihách Andrzeje Sapkowského?",
-        "Geralt z Rivie",
-        [
-          "Bilbo",
-          "Harry",
-          "Aslan"
-        ],
-        "Geralt – Zaklínač."
-      ],
+      [2,"Kdo je Sam Křepelka v příběhu o prstenu?","Frodův přítel a společník",["čaroděj","král","elf"],"Sam zůstává Frodovi po boku při cestě do Mordoru."],
+      [3,"Jak se jmenuje kouzelná země, do které vstoupí Lucinka skříní a kde potká fauna Tumnuse?","Narnie",["Středozem","Zeměplocha","Mordor"],"Narnie je země, kterou v příběhu C. S. Lewise navštíví Lucinka a její sourozenci."],
+      [3,"Kdo napsal knihu Hobit, která poprvé vyšla anglicky roku 1937?","J. R. R. Tolkien",["C. S. Lewis","J. K. Rowlingová","Sapkowski"],"Hobit je dílem J. R. R. Tolkiena. Vyšel před Pánem prstenů."],
+      [3,"Jak se jmenuje hlavní zaklínač z příběhů Andrzeje Sapkowského?","Geralt z Rivie",["Bilbo","Harry","Aslan"],"Geralt z Rivie je ústřední postavou příběhů o zaklínači."],
       [
         3,
         "Kdo je Aragorn v Pánu prstenů?",
@@ -170,17 +110,7 @@ module.exports = {
         ],
         "Legolas – elf."
       ],
-      [
-        4,
-        "Co je to fantasy žánr?",
-        "příběhy s kouzly a vymyšlenými světy",
-        [
-          "naučné texty",
-          "historické romány",
-          "detektivky"
-        ],
-        "Fantasy – kouzla."
-      ],
+      [4,"Který popis nejlépe vystihuje příběhy žánru fantasy?","ve světě příběhu může být magie skutečná",["vždy pouze zaznamenávají skutečné události","musí mít podobu deníku","zásadně v nich nesmějí být smyšlené bytosti"],"Ve fantasy mohou hrdinové používat kouzla nebo potkávat bytosti, které v našem světě neexistují."],
       [
         4,
         "Kdo je Gimli v Pánu prstenů?",
@@ -192,83 +122,13 @@ module.exports = {
         ],
         "Gimli – trpaslík."
       ],
-      [
-        4,
-        "Jak se nazývá Harryho nepřítel – černokněžník?",
-        "Voldemort",
-        [
-          "Gandalf",
-          "Sauron",
-          "Snape"
-        ],
-        "Voldemort."
-      ],
-      [
-        4,
-        "Jak se jmenuje škola v Bradavicích pro kouzelníky?",
-        "Škola čar a kouzel v Bradavicích",
-        [
-          "Narnie",
-          "Středozemě",
-          "Zaklínač"
-        ],
-        "Bradavice – Škola čar a kouzel."
-      ],
-      [
-        4,
-        "Co je to hrdinská fantasy?",
-        "příběh o hrdinech a jejich cestách",
-        [
-          "pohádka pro děti",
-          "detektivka",
-          "cestopis"
-        ],
-        "Hrdinská fantasy."
-      ],
-      [
-        5,
-        "Co je to středozemě v Tolkienově díle?",
-        "fiktivní svět, kde se odehrává Pán prstenů",
-        [
-          "skutečné místo v Anglii",
-          "planeta Mars",
-          "země v Narnii"
-        ],
-        "Středozemě."
-      ],
-      [
-        5,
-        "Kdo je Sauron v Pánu prstenů?",
-        "temny pán, tvůrce Jednoho prstenu",
-        [
-          "čaroděj",
-          "král elfů",
-          "hobit"
-        ],
-        "Sauron – temný pán."
-      ],
-      [
-        5,
-        "Co je to světová výstavba (worldbuilding)?",
-        "vytvoření fiktivního světa s pravidly a historií",
-        [
-          "ilustrace knihy",
-          "překlad knihy",
-          "kritika knihy"
-        ],
-        "Worldbuilding."
-      ],
-      [
-        5,
-        "Kdy vyšel Pán prstenů?",
-        "1954–1955",
-        [
-          "1937",
-          "1997",
-          "2001"
-        ],
-        "Tolkien – Pán prstenů."
-      ],
+      [4,"Jaké nové jméno přijme v příbězích o Harrym Potterovi Tom Rojvol Raddle?","Voldemort",["Gandalf","Sauron","Snape"],"Z Toma Rojvola Raddlea se stane lord Voldemort."],
+      [4,"Jak zní celý český název kouzelnické školy, do níž nastoupí Harry Potter?","Škola čar a kouzel v Bradavicích",["Akademie čar a kouzel v Krásnohůlkách","Ústav čar a kouzel v Kruvalu","Škola věštění v Příčné ulici"],"Harry dostane dopis ze Školy čar a kouzel v Bradavicích."],
+      [4,"Který námět je typický pro hrdinskou fantasy?","výprava hrdinů, kteří ve smyšleném světě čelí temné magii",["záznam výsledků skutečných voleb","popis pracovního postupu","zpráva o včerejším počasí"],"Pro hrdinskou fantasy je typická nebezpečná výprava a střet hrdinů s mimořádnými silami."],
+      [5,"Co v Tolkienově díle označuje jméno Středozem?","smyšlenou oblast, ve které se odehrává Pán prstenů",["skutečné místo v Anglii","planetu Mars","jednu ze zemí Narnie"],"Ve Středozemi leží například Kraj a Mordor."],
+      [5,"Kdo je v Pánu prstenů Sauron?","Temný pán, který vytvořil Jeden prsten",["elfí strážce Roklinky","trpasličí král","hobit z Kraje"],"Sauron chce získat zpět Jeden prsten, který kdysi vytvořil."],
+      [5,"Co znamená při psaní fantasy tvorba světa (anglicky worldbuilding)?","vytvoření fiktivního světa s pravidly a historií",["ilustrace knihy","překlad knihy","kritika knihy"],"Autor promýšlí, jak jeho svět funguje, jaké má dějiny nebo kdo jej obývá."],
+      [5,"Ve kterých letech vyšly poprvé anglicky všechny tři svazky Pána prstenů?","1954–1955",["1936–1937","1997–1998","2001–2002"],"První dva svazky vyšly roku 1954 a třetí roku 1955."],
       [
         5,
         "Kdo napsal sérii Zeměplocha?",
@@ -280,28 +140,8 @@ module.exports = {
         ],
         "Pratchett – Zeměplocha."
       ],
-      [
-        1,
-        "Jak se jmenuje kouzelnický dům, kam patří Harry?",
-        "Nebelvír",
-        [
-          "Zmijozel",
-          "Mrzimor",
-          "Havraspár"
-        ],
-        "Nebelvír."
-      ],
-      [
-        1,
-        "Kdo je Hagrid?",
-        "poloviční obr – správce v Bradavicích",
-        [
-          "kouzelník",
-          "student",
-          "skřet"
-        ],
-        "Hagrid."
-      ],
+      [1,"Do které bradavické koleje zařadí Moudrý klobouk Harryho Pottera?","Nebelvír",["Zmijozel","Mrzimor","Havraspár"],"Harry Potter patří do Nebelvíru stejně jako Ron a Hermiona."],
+      [1,"Jaké povolání má Rubeus Hagrid na začátku Harryho studia?","je klíčníkem a správcem bradavických pozemků",["vede školu jako ředitel","učí v prvním ročníku lektvary","pracuje jako školní knihovník"],"Hagrid se stará o bradavické pozemky a je klíčníkem školy."],
       [
         2,
         "Kdo je Gandalf?",

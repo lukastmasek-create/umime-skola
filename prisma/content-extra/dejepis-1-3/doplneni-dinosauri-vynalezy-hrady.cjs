@@ -27,14 +27,14 @@ module.exports = { extra: {
 
   // ---------------- Hrady a zámky ----------------
   "dej-2-hrady-zamky": [
-    [1, "K čemu sloužil hrad?", "k obraně a bydlení šlechty", ["jen k tanci", "k výuce dětí", "k obchodu"], "Hrady byly pevnosti."],
+    [1,"K čemu šlechtici ve středověku používali svůj hrad?","k bydlení a správě panství",["jen k tanci","jen k převlékání herců","jen k sušení sena"],"Šlechtická rodina mohla na hradě bydlet. Také se odtud rozhodovalo o jejím panství."],
     [1, "Kde stávaly hrady nejčastěji?", "na kopci nebo u řeky", ["uprostřed bažin", "v poušti", "na pláži"], "Vyšší místo se lépe bránilo."],
     [3, "Kdo hlídal, jestli se neblíží nepřítel?", "strážný ve věži", ["kuchař", "písař", "rytíř v kapli"], "Strážný troubil na roh."],
     [3, "K čemu sloužila hradní brána?", "byl to hlavní vstup, který se dal zavřít", ["byla to studna", "byla to kuchyně", "bylo to skladiště"], "Brána měla padací most."],
-    [2, "Co je zámek?", "pohodlné sídlo šlechty, ne obranná pevnost", ["opevněná pevnost", "kostel", "městská radnice"], "Zámky přišly po hradech."],
+    [2,"Co označuje slovo zámek, když mluvíme o sídlech z minulosti?","pohodlné šlechtické sídlo",["obecní škola","městská radnice","klášter"],"Zámek byl především sídlem šlechty. Patřily k němu obytné místnosti i sály pro hosty."],
     [4, "K čemu sloužil hradní příkop?", "k ochraně, nepřítel se přes něj nedostal", ["k plavení lodí", "k chovu ryb", "ke koupání"], "Byl suchý nebo s vodou."],
-    [2, "Kdo na hradě vařil a staral se o jídlo?", "služebnictvo v kuchyni", ["rytíři", "král", "strážný"], "Hrad měl vlastní kuchyni."],
-    [4, "Proč se hrady začaly měnit v zámky?", "obrana už nebyla tak důležitá, chtělo se pohodlí", ["byla válka, hrady nestačily", "došel kámen", "hrady byly příliš malé"], "Zámky měly okna a zahrady."],
+    [2,"Kdo měl obvykle na starosti přípravu jídla v hradní kuchyni?","služebnictvo v kuchyni",["rytíři","král","strážný"],"O jídlo se starali kuchaři a jejich pomocníci. Patřili ke služebnictvu."],
+    [4,"Proč si některé šlechtické rodiny nechaly přestavět starý hrad na zámek?","chtěly pohodlněji bydlet",["chtěly změnit hrad v nádraží","chtěly bydlet na tržišti","chtěly zrušit všechny obytné pokoje"],"Při přestavbě mohly vzniknout prostorné pokoje a světlé sály. Ne každý hrad se ale změnil v zámek."],
     [5, "Co je hradní hradba?", "vysoká zeď chránící hrad", ["střecha", "podlaha", "studna"], "Součást opevnění."],
     [5, "Co je cimbuří?", "střídavě vysoké zdivo na vrcholu hradby", ["věžička", "okno", "dveře"], "Sloužilo k ochraně střelců."],
     [5,"Který hrad nedaleko Sušice je spojen s příběhy o Janu Žižkovi?","Rabí",["Karlštejn","Trosky","Pražský hrad"],"Hrad Rabí stojí u Sušice. Jeho název píšeme s krátkým a a dlouhým í."],

@@ -59,17 +59,7 @@ module.exports = {
       [5,"Kde v Praze lze v obrazárně vidět díla z někdejších sbírek Rudolfa II.?","v Obrazárně Pražského hradu",["v Národním technickém muzeu","v Muzeu MHD","v muzeu hraček"],"Obrazárna na Pražském hradě dnes uchovává část obrazů ze starších císařských sbírek. Mnohá další díla jsou v zahraničí."]
     ],
     "dej-4-bila-hora": [
-      [
-        1,
-        "Kdy začala třicetiletá válka?",
-        "v roce 1618",
-        [
-          "v roce 1620",
-          "v roce 1648",
-          "v roce 1611"
-        ],
-        "1618."
-      ],
+      [1,"Kdy začala třicetiletá válka?","v roce 1618",["v roce 1620","v roce 1648","v roce 1611"],"Třicetiletá válka začala roku 1618 českým stavovským povstáním. Mír byl uzavřen až roku 1648."],
       [
         1,
         "Kdo vyhrál bitvu na Bílé hoře?",
@@ -92,29 +82,9 @@ module.exports = {
         ],
         "Ferdinand II."
       ],
-      [
-        2,
-        "Kdo byl Fridrich Falcký?",
-        "český král zvolený stavy",
-        [
-          "císař",
-          "papež",
-          "vojevůdce"
-        ],
-        "Fridrich Falcký."
-      ],
+      [2,"Jakou úlohu získal Fridrich Falcký v Čechách roku 1619?","byl zvolen českým králem",["stal se císařem","stal se pražským arcibiskupem","byl zvolen pražským primátorem"],"Český sněm vybral za krále Fridricha Falckého. Tento panovník proslul krátkou dobou vlády."],
       [2,"Jak dlouho přibližně vládl v Čechách Fridrich Falcký, kterému říkali zimní král?","jeden rok",["deset let","třicet let","půl století"],"Fridrich Falcký vládl v Čechách na přelomu let 1619 a 1620, tedy přibližně rok."],
-      [
-        3,
-        "Co chtěli čeští stavové povstáním získat?",
-        "náboženskou svobodu a moc",
-        [
-          "nové území",
-          "nezávislost na církvi",
-          "volného krále"
-        ],
-        "Cíle povstání."
-      ],
+      [3,"Co patřilo k cílům českých stavů při povstání proti Habsburkům?","udržet své politické postavení a náboženské svobody",["zrušit všechna práva zemského sněmu","dát panovníkovi neomezenou moc","ukončit veškerou výuku na školách"],"Stavové chtěli dál rozhodovat o zemských záležitostech a hájili náboženská práva nekatolíků."],
       [
         3,
         "Kdo velel císařskému vojsku na Bílé hoře?",
@@ -138,28 +108,8 @@ module.exports = {
         ],
         "Exil."
       ],
-      [
-        5,
-        "Co je to vestfálský mír?",
-        "mír z roku 1648 ukončující válku",
-        [
-          "mír z roku 1620",
-          "církevní dohoda",
-          "obchodní smlouva"
-        ],
-        "Vestfálský mír."
-      ],
-      [
-        5,
-        "Co znamená absolutismus?",
-        "neomezená vláda panovníka",
-        [
-          "vláda stavů",
-          "republika",
-          "církevní vláda"
-        ],
-        "Absolutismus."
-      ]
+      [5,"Co označuje spojení vestfálský mír?","soubor dohod z roku 1648, které ukončily třicetiletou válku",["dohodu o založení pražské univerzity","zákon o povinné školní docházce","listinu o založení Prahy"],"Vestfálský mír tvořily smlouvy uzavřené roku 1648. Ukončily dlouhou válku, která začala v roce 1618."],
+      [5,"Co znamená absolutismus ve spojení s panovníkovou mocí?","panovník soustřeďuje téměř veškeré rozhodování ve svých rukou",["vláda stavů","republika","církevní vláda"],"V absolutismu má hlavní slovo panovník. Zástupci stavů mají mnohem menší vliv na vládnutí."]
     ],
     "dej-4-komensky": [
       [1,"Kdy se Komenský narodil?","v roce 1592",["v roce 1620","v roce 1670","v roce 1700"],"Komenský se narodil v roce 1592, na konci 16. století."],

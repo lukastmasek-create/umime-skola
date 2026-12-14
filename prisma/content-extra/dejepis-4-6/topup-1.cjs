@@ -50,12 +50,12 @@ module.exports = {
       [3,"Napoleon zemřel na ostrově:","Svatá Helena",["Korsika","Elba","Madagaskar"],"Napoleon byl vyhoštěn na Svatou Helenu."]
     ],
     "dej-6-20-stoleti": [
-      [1,"Československo vzniklo v roce:","1918",["1945","1968","1993"],"Vznik ČSR 28. října 1918."],
-      [1,"Prvním prezidentem Československa byl:","Tomáš Garrigue Masaryk",["Edvard Beneš","Klement Gottwald","Václav Havel"],"Masaryk byl první prezident."],
-      [2,"Mnichovská dohoda byla podepsána v roce:","1938",["1918","1945","1968"],"Mnichov 1938."],
+      [1,"Československo vzniklo v roce:","1918",["1945","1968","1993"],"Vznik samostatného Československa byl vyhlášen 28. října 1918 na konci první světové války."],
+      [1,"Prvním prezidentem Československa byl:","Tomáš Garrigue Masaryk",["Edvard Beneš","Klement Gottwald","Václav Havel"],"Prvním prezidentem byl roku 1918 zvolen Tomáš Garrigue Masaryk. Edvard Beneš byl jeho nástupcem."],
+      [2,"Mnichovská dohoda byla podepsána v roce:","1938",["1918","1945","1968"],"Mnichovská dohoda byla uzavřena v září 1938. Následovalo odstoupení pohraničních oblastí Německu."],
       [2,"Který z uvedených mužů byl v době pražského jara prvním tajemníkem ÚV KSČ?","Alexander Dubček",["Ludvík Svoboda","Václav Havel","Gustáv Husák"],"V čele KSČ stál v roce 1968 Alexander Dubček. Ludvík Svoboda se na jaře stal prezidentem."],
       [3,"Od kterého roku působí Česká republika a Slovenská republika jako dva samostatné státy po zániku federace?","1993",["1992","1989","1991"],"Společný stát zanikl uplynutím 31. prosince 1992. Obě republiky jsou samostatné od 1. ledna 1993."],
-      [3,"Osvobození Československa od nacismu bylo v roce:","1945",["1938","1948","1939"],"Konec války v květnu 1945."]
+      [3,"Ve kterém roce bylo dokončeno osvobození Československa od nacismu?","v roce 1945",["v roce 1938","v roce 1948","v roce 1939"],"Osvobozování začalo již v roce 1944. Dokončeno bylo na jaře 1945, kdy skončila druhá světová válka v Evropě."]
     ],
     "dej-6-sametova-revoluce": [
       [1,"Ve kterém roce začala sametová revoluce v Československu?","1989",["1968","1948","1993"],"Listopadové změny roku 1989 vedly ke konci mocenského monopolu komunistické strany. Na konci tohoto roku byl prezidentem zvolen Václav Havel."],

@@ -250,39 +250,9 @@ module.exports = {
       ]
     ],
     "dej-6-20-stoleti": [
-      [
-        1,
-        "Kdo byl Adolf Hitler?",
-        "nacistický vůdce Německa",
-        [
-          "italský diktátor",
-          "sovětský vůdce",
-          "český prezident"
-        ],
-        "Hitler."
-      ],
-      [
-        1,
-        "Která země napadla Polsko v roce 1939?",
-        "Německo",
-        [
-          "Sovětský svaz",
-          "Itálie",
-          "Maďarsko"
-        ],
-        "Německo."
-      ],
-      [
-        1,
-        "Která země byla v roce 1939 napadena Německem a SSSR?",
-        "Polsko",
-        [
-          "Francie",
-          "Belgie",
-          "Rumunsko"
-        ],
-        "Polsko."
-      ],
+      [1,"Kdo byl Adolf Hitler?","nacistický vůdce Německa",["italský diktátor","sovětský vůdce","český prezident"],"Adolf Hitler stál v čele nacistického režimu v Německu. Roku 1933 se stal říšským kancléřem a poté odstranil demokratické svobody."],
+      [1,"Která země vedená Adolfem Hitlerem se spolu se Sovětským svazem podílela na rozdělení Polska?","Německo",["Sovětský svaz","Itálie","Maďarsko"],"Nacistické Německo a Sovětský svaz si v roce 1939 rozdělily polské území. V čele Německa stál Adolf Hitler."],
+      [1,"Kterou z těchto zemí si na začátku druhé světové války rozdělily Německo a Sovětský svaz?","Polsko",["Francie","Belgie","Rumunsko"],"Polsko bylo rozděleno mezi nacistické Německo a Sovětský svaz. Rozdělení souviselo s jejich předchozí tajnou dohodou."],
       [2,"Jaké postavení měl Protektorát Čechy a Morava ve vztahu k nacistickému Německu?","měl vlastní orgány, ale rozhodující moc mělo Německo",["byl zcela nezávislým státem","byl členským státem Evropské unie","byl rovnoprávným členem svazku dvou republik"],"Protektorátní orgány měly omezené pravomoci. Rozhodující slovo měly německé úřady."],
       [
         2,
@@ -317,17 +287,7 @@ module.exports = {
         ],
         "Varšavská smlouva 1955."
       ],
-      [
-        4,
-        "Kdo byl Klement Gottwald?",
-        "komunistický prezident",
-        [
-          "první prezident",
-          "ministr zahraničí",
-          "generál"
-        ],
-        "Gottwald."
-      ],
+      [4,"Kdo byl Klement Gottwald?","komunistický prezident",["první prezident","ministr zahraničí","generál"],"Klement Gottwald se v roce 1948 po Edvardu Benešovi stal prvním komunistickým prezidentem Československa."],
       [4,"Co označuje normalizace v československých dějinách po roce 1968?","obnovování přísné kontroly KSČ a potlačování předchozích reforem",["návrat k demokratické soutěži politických stran","vznik první republiky","vstup do Evropské unie"],"Režim při normalizaci rušil řadu změn pražského jara. Pro tuto dobu byla typická přísná kontrola veřejného života."],
       [
         4,
@@ -340,28 +300,8 @@ module.exports = {
         ],
         "Charta 77."
       ],
-      [
-        5,
-        "Kdy byla postavena berlínská zeď?",
-        "v roce 1961",
-        [
-          "v roce 1945",
-          "v roce 1953",
-          "v roce 1968"
-        ],
-        "1961."
-      ],
-      [
-        5,
-        "Kdy berlínská zeď padla?",
-        "v roce 1989",
-        [
-          "v roce 1985",
-          "v roce 1991",
-          "v roce 1979"
-        ],
-        "1989."
-      ],
+      [5,"Kdy začala výstavba Berlínské zdi?","v roce 1961",["v roce 1945","v roce 1953","v roce 1968"],"Berlínská zeď začala vznikat roku 1961. Oddělovala západní část města od okolního území NDR."],
+      [5,"Kdy padla Berlínská zeď?","v roce 1989",["v roce 1985","v roce 1991","v roce 1979"],"Otevření přechodů v roce 1989 se stalo symbolem konce rozdělení Berlína. Německo se sjednotilo roku 1990."],
       [
         5,
         "Co byla RVHP?",

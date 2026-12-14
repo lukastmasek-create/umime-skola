@@ -3,7 +3,7 @@ module.exports = {
   extra: {
     "dej-2-hrady-zamky": [
       [1, "Co bylo v hradním sklepě?", "zásoby potravin a vína", ["hudební nástroje", "knihy o astronomii", "zbraně z papíru"], "Sklepy sloužily k uchování zásob."],
-      [2, "Co je to hradní brána?", "hlavní vstup na hrad", ["studna", "kuchyně", "šachta"], "Hradní brána byla hlavní vstup."],
+      [2,"Který popis odpovídá hradní bráně?","hlavní vstup na hrad",["studna","kuchyně","šachta"],"Brána je velký vstup do areálu hradu. Mohli tudy procházet lidé i projíždět vozy."],
       [2, "Co je to parkán?", "prostor mezi dvěma hradbami", ["místo pro koně v sedle", "kaple", "sklep na pivo"], "Parkán ležel mezi dvěma hradbami."],
       [3, "Co je to barbakán?", "předsunuté opevnění před bránou", ["hradní kaple", "druh zbroje", "kuchyně"], "Barbakán chránil vstup."],
       [4, "Co je to hradní studna?", "hluboká šachta pro vodu", ["místo na uskladnění koní", "vyhlídka", "sklep na víno"], "Studna zajišťovala vodu i při obléhání."],
@@ -13,8 +13,8 @@ module.exports = {
       [1, "Co je rytíř?", "vojenský jezdec ve službách pána", ["řemeslník", "kupec", "kněz"], "Rytíř byl ozbrojený jezdec."],
       [2, "Jaká zbraň se používala na dálku ve středověku?", "luk nebo kuše", ["pistole", "kulomet", "raketa"], "Střelné zbraně se objevily později."],
       [3, "Co je kopí?", "dlouhá zbraň s hrotem", ["dřevěná lžíce", "hudební nástroj", "kamenný kříž"], "Kopí se používalo v boji na koni."],
-      [4, "Co je lenní systém?", "vztah mezi pánem a vazalem, který dostával půdu za službu", ["vzdělávání kněží", "obchod s vínem", "druh stavby"], "Léno bylo půda za službu pánovi."],
-      [5, "Kdo byl vazal?", "člověk, který sloužil pánovi a získal od něj léno", ["kupec", "kovář", "kněz"], "Vazal sloužil výměnou za léno."],
+      [4,"Co se ve středověku označovalo jako lenní systém?","uspořádání vztahů mezi pány a jejich vazaly",["vzdělávání kněží","obchod s vínem","druh stavby"],"Pán vazalovi poskytl léno, často část půdy. Vazal se zavázal pánovi sloužit."],
+      [5,"Jakou úlohu měl vazal v lenním systému?","získal léno a za ně se zavázal ke službě",["prodával na trhu látky","přepisoval knihy v klášteře","dohlížel na vyučování ve škole"],"Vazal dostával léno od svého pána. Důležitá byla vzájemná dohoda o věrnosti a službě."],
     ],
     "dej-2-osobnosti": [
       [2,"Kterému umění se věnoval Josef Mánes?","malířství",["hudbě","tanci","divadlu"],"Josef Mánes byl malíř. Namaloval například kalendářní desku pro pražský orloj."],

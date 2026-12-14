@@ -65,8 +65,8 @@ module.exports = { extra: {
   ],
 
   "dej-jan-hus-husite": [
-    [1, "Kdo byl Jan Hus?", "kněz a kazatel, kritik církve", ["král", "rytíř", "biskup z Říma"], "Kázal v Betlémské kapli."],
-    [1, "Před kterým koncilem byl Jan Hus předvolán?", "před kostnickým", ["před basilejským", "před lateránským", "před tridentským"], "Kostnický koncil 1414–1418."],
+    [1,"Kdo byl Jan Hus?","kněz a kazatel, kritik církve",["král","rytíř","biskup z Říma"],"Jan Hus působil jako kazatel v pražské Betlémské kapli. Kritizoval některé dobové církevní poměry."],
+    [1,"Před který církevní sněm byl předvolán Jan Hus?","před kostnický koncil",["před basilejský koncil","před lateránský koncil","před tridentský koncil"],"Hus odjel na koncil v Kostnici. Sněm se konal v letech 1414 až 1418."],
     [1,"Kdo byl českým králem v době, kdy se Jan Hus dostal do sporu s církevními představiteli kvůli odpustkům roku 1412?","Václav IV.",["Zikmund Lucemburský","Jiří z Poděbrad","Ladislav Pohrobek"],"V českém království vládl Václav IV. Klatba byla církevním trestem, nikoli rozsudkem českého krále."],
     [1, "Co je to kalich?", "symbol husitů – přijímání pod obojí", ["korunovační pohár", "zbraň", "nádoba na vodu"], "Kališníci – umírnění husité."],
     [1, "Který vojevůdce vedl husity a byl slepý?", "Jan Žižka", ["Jan Roháč", "Prokop Holý", "Jiří z Poděbrad"], "Žižka přišel o oko při obraně."],
@@ -77,22 +77,22 @@ module.exports = { extra: {
     [2, "Napadli husité v roce 1420 Pražský hrad?", "ano, bránili ho na Vítkově", ["ne, táhli na Vídeň", "ano, obsadili ho bez boje", "ne, bojovali na Moravě"], "Bitva na Vítkově 1420."],
     [2, "Kde byl Jan Hus vězněn před smrtí?", "v Kostnici", ["v Praze", "v Římě", "v Norimberku"], "Tamní vězení."],
 
-    [3, "Co je to koncil?", "shromáždění církevních představitelů", ["sněm šlechty", "městská rada", "královský dvůr"], "Kostnický koncil 1414–1418."],
+    [3,"Co je to koncil?","shromáždění církevních představitelů",["sněm šlechty","městská rada","královský dvůr"],"Koncil je církevní sněm, na kterém se projednávají důležité otázky víry a uspořádání církve."],
     [3, "Jak se nazývali radikální husité z Tábora?", "táborité", ["kališníci", "utrakvisté", "jiříci"], "Tábor – centrum radikálů."],
     [3, "Jaká zbraň byla typická pro husity?", "vozová hradba", ["dělo", "kuše", "luk a šípy"], "Vozová hradba – obranná taktika."],
     [3, "Kdo vedl husity po Žižkově smrti?", "Prokop Holý", ["Jana Žižková", "Jan Roháč", "Jiří z Poděbrad"], "Prokop Holý padl u Lipan."],
     [3, "Kdy se konala bitva u Lipan?", "roku 1434", ["roku 1420", "roku 1415", "roku 1458"], "Porážka radikálních husitů."],
 
-    [4, "Co znamenala kompaktáta?", "dohoda husitů s koncilem o přijímání", ["mírová smlouva s Uhry", "zákoník", "královská korunovace"], "Kompaktáta 1436."],
+    [4,"Co upravovala basilejská kompaktáta vyhlášená v Jihlavě?","podmínky dohody s husity včetně přijímání pod obojí",["pravidla volby římského krále","způsob těžby stříbra","založení univerzity v Praze"],"Kompaktáta vyhlášená roku 1436 umožnila za stanovených podmínek podávat přijímání pod obojí."],
     [4,"Který popis vystihuje Jana Roháče z Dubé?","husitský šlechtic spojený s hradem Sion",["král zvolený po Ladislavu Pohrobkovi","pražský arcibiskup z doby Karla IV.","člen lucemburské dynastie na českém trůnu"],"Jan Roháč z Dubé byl husitský šlechtic spjatý se Sionem. Zemřel však v Praze, nikoli na hradě."],
-    [4, "Kdy byl Hus upálen?", "6. července 1415", ["28. října 1418", "5. července 1420", "1. ledna 1434"], "Den upálení je státní svátek."],
-    [4, "Co byl Kostnický koncil?", "jednání, které ukončilo papežské schizma", ["sněm husitů", "volba krále", "koncil proti Husovi"], "Koncil 1414–1418."],
+    [4,"Které historické datum připomíná český státní svátek věnovaný Janu Husovi?","6. července 1415",["28. října 1418","5. července 1420","1. ledna 1434"],"Den upálení mistra Jana Husa připadá na 6. července. Připomíná událost z roku 1415."],
+    [4,"Který výsledek kostnického koncilu patří k dějinám papežství?","ukončení papežského schizmatu",["zavedení dědičného úřadu papeže","zrušení všech církevních sněmů","přenesení papežského sídla do Prahy"],"Volba Martina V. v roce 1417 přispěla k ukončení období, v němž se o papežský úřad hlásilo více uchazečů."],
     [4, "Jak hodnotili husité zprávu o Husově smrti?", "jako nespravedlivé odsouzení a začali bojovat", ["souhlasili s církví", "emigrovali do Německa", "zvolili nového krále"], "Husitské války 1419–1434."],
 
-    [5, "Co je to transsubstanciace?", "proměna chleba a vína při mši", ["husitská modlitba", "církevní daň", "volba papeže"], "Hus kritizoval praxi církve."],
+    [5,"Co podle katolického učení označuje transsubstanciace neboli přepodstatnění?","proměnu podstaty chleba a vína v tělo a krev Krista",["modlitbu před cestou","výběr církevní daně","volbu papeže"],"Podle tohoto učení se při mši mění podstata chleba a vína, ale jejich vnější podoba zůstává stejná."],
     [5,"Kdo byl v Kostnici zvolen papežem roku 1417, tedy až dva roky po odsouzení Jana Husa koncilem?","Martin V.",["Jan XXIII.","Řehoř XII.","Benedikt XIII."],"Husa odsoudil kostnický koncil v roce 1415. Martin V. byl zvolen papežem až roku 1417."],
-    [5, "Co znamená pojem hereze?", "odchýlení od učení církve", ["nový řád", "mnišský slib", "křížová výprava"], "Hus byl obviněn z hereze."],
-    [5, "Kdo napsal kroniku o husitských válkách?", "Vavřinec z Březové", ["Kosmas", "Petr z Mladoňovic", "Jan Žižka"], "Husitská kronika."],
+    [5,"Co znamená pojem hereze?","odchýlení od učení církve",["nový řád","mnišský slib","křížová výprava"],"Hereze neboli kacířství označuje názor pokládaný za odporující závaznému církevnímu učení."],
+    [5,"Který z uvedených autorů je spojován s dílem nazývaným Husitská kronika?","Vavřinec z Březové",["Kosmas","Petr z Mladoňovic","Jan Žižka"],"Vavřinec z Březové byl kronikář, který zaznamenal průběh počátků husitského hnutí."],
     [5, "Co znamenal pojem „boží bojovníci“?", "husitské heslo na praporech", ["křížová výprava", "rytířský řád", "píseň králů"], "Heslo husitských vojsk."],
   ],
 
