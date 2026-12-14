@@ -7,6 +7,9 @@ import { GameResultStat } from "@/components/arena/GameResultStat";
 import { PxIcon } from "@/components/pixel/PixelKit";
 import { RoomScene, voxelArt } from "./RoomScene";
 import { PuzzleModal } from "./PuzzleModal";
+import { CaseJournal, CaseNotes } from "./CaseJournal";
+import { journalCopy } from "@/i18n/escape-journal";
+import { foundNotes, freshJournal, journalPlaces, pinnedEvidence, recordVisit, referenceNotes, writeDigit, type Visit } from "@/lib/escape/journal";
 import { getEscape } from "@/lib/escape/rewards";
 import { computeStars, DANGER_PER_MISTAKE, DANGER_PER_MISTAKE_RELAXED } from "@/lib/escape/score";
 import type { Hotspot, Puzzle } from "@/lib/escape/types";
@@ -54,6 +57,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   const [stageTimes, setStageTimes] = useState<number[]>([]);
   const [relaxed, setRelaxed] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const [book, setBook] = useState(freshJournal);
   const [inventory, setInventory] = useState<string[]>([]);
   const [solved, setSolved] = useState<string[]>([]);
   const [opened, setOpened] = useState<string[]>([]);
@@ -116,6 +120,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
 
   // Vyčistí všechno, co patří jen jedné místnosti (předměty, vyřešené hádanky, nápovědy k nim).
   function resetRoomState() {
+    setBook(freshJournal());
     setInventory([]);
     setSolved([]);
     setOpened([]);
@@ -223,36 +228,46 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
     flash(hintsFor(puzzle)[level]);
   }
 
+  function visit(id: string, status: Visit) {
+    setBook((previous) => recordVisit(previous, id, status));
+  }
+
   function handleHotspot(h: Hotspot) {
     if (phase !== "playing" || active) return;
 
     if (h.kind === "examine") {
+      visit(h.id, "done");
       flash(h.message);
       return;
     }
 
     if (h.kind === "use") {
       if (used.includes(h.id)) {
+        visit(h.id, "done");
         flash(ui.nothingHere);
         return;
       }
       if (selected === h.item) {
+        visit(h.id, "done");
         setUsed((u) => [...u, h.id]);
         setInventory((inv) => inv.filter((x) => x !== h.item));
         addItems(h.rewardItems);
         setSelected(null);
         flash(`${h.message} ${ui.gotItems}: ${h.rewardItems.map((id) => itemById(id)?.name).join(", ")}.`);
       } else {
+        visit(h.id, "blocked");
         flash(h.lockedMessage);
       }
       return;
     }
 
     if (solved.includes(h.puzzleId)) {
+      visit(h.id, "done");
       flash(ui.solved);
       return;
     }
     if (h.requiresSolved && !solved.includes(h.requiresSolved)) {
+      visit(h.id, "blocked");
       flash(h.lockedMessage);
       return;
     }
@@ -260,15 +275,18 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
       if (selected === h.requiresItem) {
         setOpened((o) => [...o, h.id]);
       } else {
+        visit(h.id, "blocked");
         flash(h.lockedMessage);
         return;
       }
     }
+    visit(h.id, "entered");
     openPuzzle(h.puzzleId);
   }
 
   function handleSolved(puzzle: Puzzle) {
     const hotspot = room.hotspots.find((h) => h.kind === "puzzle" && h.puzzleId === puzzle.id);
+    if (hotspot) visit(hotspot.id, "done");
     setSolved((s) => [...s, puzzle.id]);
     setActive(null);
     if (hotspot && hotspot.kind === "puzzle" && hotspot.requiresItem) {
@@ -324,10 +342,10 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
   }
 
   const stars = computeStars({ seconds, mistakes, hints, relaxed, limitSeconds });
-  const notes = inventory.flatMap((id) => {
-    const item = itemById(id);
-    return item?.note ? [{ id, name: item.name, note: item.note }] : [];
-  });
+  const notes = foundNotes(room, inventory);
+  const places = journalPlaces(room, book);
+  const pin = pinnedEvidence(book, places, notes);
+  const togglePin = (id: string) => setBook((prev) => ({ ...prev, pinned: prev.pinned === id ? null : id }));
   const progressLabel = (n: number) => fill(ui.roomProgress, { n, total: escape.rooms.length });
 
   // Řada teček s místnostmi: hotové, aktuální a zbývající.
@@ -534,7 +552,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-3">
           <p className="game-instructions text-sm">{ui.combineHint}</p>
           <RoomScene
             key={room.id}
@@ -548,9 +566,20 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
           <div className={message ? "escape-voxel-panel min-h-14 bg-[var(--surface-muted)] px-4 py-3 text-sm" : "sr-only"} aria-live="polite">
             {message}
           </div>
+          <CaseJournal
+            locale={locale}
+            book={book}
+            places={places}
+            pin={pin}
+            onPin={togglePin}
+            onOpen={(id) => {
+              const hotspot = room.hotspots.find((h) => h.id === id);
+              if (hotspot) handleHotspot(hotspot);
+            }}
+          />
         </div>
 
-        <aside className="flex flex-col gap-4">
+        <aside className="flex min-w-0 flex-col gap-4">
           <section className="escape-voxel-panel card p-4">
             <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-[var(--muted)]">
               {ui.inventory}
@@ -594,19 +623,15 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
           </section>
 
           {notes.length > 0 && (
-            <section className="escape-voxel-panel card p-4">
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-[var(--muted)]">
-                {ui.notes}
-              </h3>
-              <ul className="flex flex-col gap-2 text-sm">
-                {notes.map((item) => (
-                  <li key={item.id} className="border-s-2 border-[var(--edge)] bg-[var(--surface-muted)] px-3 py-2">
-                    <span className="font-bold">{item.name}: </span>
-                    {item.note}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <CaseNotes
+              locale={locale}
+              book={book}
+              title={ui.notes}
+              notes={notes}
+              total={room.items.filter((item) => !!item.note).length}
+              onPin={togglePin}
+              onGuess={(id, value) => setBook((prev) => writeDigit(prev, notes, id, value))}
+            />
           )}
         </aside>
       </div>
@@ -617,7 +642,8 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
           puzzle={active.puzzle}
           roomId={room.id}
           locale={locale}
-          notes={notes}
+          notes={referenceNotes(notes, book, journalCopy.guess[locale])}
+          pinnedEvidence={pin}
           help={hintsFor(active.puzzle)}
           layout={active.layout}
           ui={ui}

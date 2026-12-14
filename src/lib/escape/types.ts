@@ -12,6 +12,8 @@ type PuzzleBase = {
   title: string;
   prompt: string;
   hints: [string, string, string];
+  // Odkazy na získané poznámky, které lze otevřít přímo u této hádanky.
+  evidenceIds?: readonly string[];
   rewardItems?: string[];
   rewardMessage: string;
 };

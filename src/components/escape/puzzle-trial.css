@@ -1,0 +1,194 @@
+/* The workbench only reports the player's own moves. Device colors come from
+   escape-voxel.css. Keep the hardware legible in both site themes. */
+.escape-voxel-dialog .escape-trial,
+.escape-voxel-dialog .escape-trial-evidence {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+  inline-size: 100%;
+  padding: .5rem;
+  color: #fff3da;
+  font: 600 var(--type-ui)/var(--lh-snug) var(--font-copy);
+  overflow-wrap: anywhere;
+  background: #14213b;
+  border: 2px solid color-mix(in srgb, var(--puzzle-metal) 65%, #243154);
+  box-shadow: inset 0 2px #ffffff18, 0 3px #0b1328;
+}
+.escape-voxel-panel > .escape-trial { margin-block-start: .85rem; }
+.escape-trial-evidence { margin-block-end: .75rem; }
+.escape-trial-evidence strong { display: block; color: var(--puzzle-metal); }
+
+.escape-trial-readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: .35rem .5rem;
+  gap: .3rem .6rem;
+  background: #0c162d;
+  border-inline-start: .22rem solid var(--puzzle-metal);
+  font-variant-numeric: tabular-nums;
+}
+.escape-trial-readout b { color: #ffda7c; }
+.escape-trial-buttons {
+  margin-block-start: .45rem;
+  display: grid;
+  gap: .4rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+.escape-trial-buttons button {
+  min-block-size: 44px;
+  min-inline-size: 0;
+  color: inherit;
+  background: var(--puzzle-surface);
+  border: 2px solid var(--puzzle-metal);
+  padding: .3rem;
+  font: inherit;
+  font-weight: 720;
+  line-height: 1.15;
+  white-space: normal;
+  box-shadow: inset 0 3px #ffffff18, inset 0 -3px #0003, 0 2px #090f22;
+}
+.escape-trial-buttons button:disabled {
+  color: #a7b3cd;
+  border-color: #536689;
+  background: #1b2944;
+  box-shadow: inset 0 3px #090f2250;
+}
+.escape-trial-buttons button:enabled:hover { background: #314975; }
+.escape-voxel-dialog .escape-voxel-panel :is(button, input, select, summary):focus-visible {
+  outline: 3px solid #fff2aa;
+  outline-offset: -3px;
+  box-shadow: 0 0 0 2px #131c30;
+}
+
+.escape-voxel-dialog .escape-trial-scale {
+  display: grid;
+  gap: .35rem;
+  padding: 0;
+}
+.escape-trial-scale.escape-balance::before,
+.escape-trial-scale.escape-balance::after { display: none; }
+.escape-trial-scale svg {
+  display: block;
+  width: min(100%, 17rem);
+  margin-inline: auto;
+  background: #1c203b;
+  border-block-end: 3px solid var(--puzzle-metal);
+}
+.escape-trial-beam { transform-origin: 120px 14px; transform: rotate(var(--scale-tilt)); }
+.escape-trial-left { transform: translateY(var(--scale-lift)); }
+.escape-trial-right { transform: translateY(calc(-1 * var(--scale-lift))); }
+.escape-trial-scale .escape-board-readout { justify-content: space-between; }
+
+.escape-voxel-dialog .escape-combination-display > span[data-filled="true"] { border-color: var(--puzzle-metal); }
+.escape-voxel-dialog .escape-lock-wheel output,
+.escape-voxel-dialog .escape-lock-slider output {
+  overflow: hidden;
+  background: linear-gradient(#07172b, #204050 48%, #102937 52%, #091328);
+  box-shadow: inset 0 2px #040d1c, 0 2px #ffffff20;
+}
+.escape-voxel-dialog .escape-lock-controls output > span {
+  display: block;
+  font: 800 1.3rem/1.1 var(--font-copy);
+}
+.escape-voxel-dialog[data-device="switches"] .escape-mechanism-grid { max-width: 15rem; }
+.escape-voxel-dialog[data-device="circuit"] .escape-mechanism-grid { max-width: 18rem; }
+.escape-voxel-dialog .escape-circuit-tile > i {
+  outline: 2px solid #131f3a;
+  box-shadow: inset 0 2px #fff8, inset 0 -2px #0003;
+}
+.escape-voxel-dialog .escape-circuit-tile > span[data-port="0"],
+.escape-voxel-dialog .escape-circuit-tile > span[data-port="2"] {
+  box-shadow: inset 2px 0 #fff5, inset -2px 0 #0003;
+}
+.escape-voxel-dialog .escape-circuit-tile > span[data-port="1"],
+.escape-voxel-dialog .escape-circuit-tile > span[data-port="3"] {
+  box-shadow: inset 0 2px #fff5, inset 0 -2px #0003;
+}
+.escape-trial-lamp {
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  inline-size: 62%;
+  aspect-ratio: 1;
+  background: #1b2849;
+  border: 2px solid #566996;
+  box-shadow: inset 0 3px #101933, 0 3px #15213f;
+}
+[data-powered="true"] .escape-trial-lamp {
+  background: #78efa8;
+  color: #17473d;
+  border-color: #b7ffbe;
+  box-shadow: inset 0 3px #dbffc3, inset 0 -3px #42c894, 0 3px #073d40, 0 0 .75rem #66ff9859;
+}
+.escape-voxel-dialog .escape-mechanism-tile[data-shifted="true"]::after,
+.escape-voxel-dialog .escape-mechanism-tile[data-turned="true"]::after {
+  content: "";
+  position: absolute;
+  inset: .28rem .28rem auto auto;
+  width: .38rem;
+  height: .38rem;
+  background: #ffdf79;
+  box-shadow: 0 0 0 1px #18243e;
+  pointer-events: none;
+}
+.escape-voxel-dialog .escape-mechanism-tile[data-current="true"],
+.escape-voxel-dialog .escape-mechanism-tile[data-powered="true"] {
+  box-shadow: inset 0 3px #fff3, inset 0 -3px #0002, 0 2px #10172d;
+}
+.escape-voxel-dialog .escape-weight[aria-pressed="true"] { background: #185e55; }
+.escape-voxel-dialog .escape-mechanism-tile[data-terrain="wall"] {
+  background:
+    linear-gradient(90deg, transparent 46%, #111c34 46% 52%, transparent 52%) center top / 100% 48% no-repeat,
+    linear-gradient(#3a4562 47%, #141e35 47% 54%, #263451 54%);
+  border-color: #1c2946;
+  box-shadow: inset 0 3px #ffffff14;
+}
+
+.escape-voxel-dialog .escape-voxel-panel,
+.escape-voxel-dialog .escape-voxel-panel :is(.escape-mechanism, .escape-match-drawers, .escape-combination) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.escape-voxel-dialog .escape-voxel-panel :is(button, select, input, summary) {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+}
+.escape-voxel-dialog .escape-voxel-panel button { white-space: normal; min-inline-size: 44px; }
+@media (max-width: 430px) {
+  .escape-voxel-dialog[data-device] { padding: .35rem; }
+  .escape-voxel-dialog .escape-voxel-panel { padding: .65rem; }
+  .escape-voxel-dialog .escape-mechanism { padding: .45rem; }
+  .escape-voxel-dialog .escape-mechanism-grid { gap: 4px; }
+  .escape-voxel-dialog .escape-mechanism-grid > button { width: 100%; min-width: 44px; aspect-ratio: auto; }
+  .escape-voxel-dialog .escape-mechanism-grid > button:not(.escape-weight) { aspect-ratio: 1; }
+  .escape-voxel-dialog .escape-match-drawers label { grid-template-columns: minmax(0, 1fr); }
+  .escape-voxel-dialog .escape-lock-controls { gap: .25rem; padding: .35rem; }
+  .escape-voxel-dialog .escape-trial-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .escape-voxel-dialog .escape-trial-buttons button:last-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .escape-trial-scale :is(.escape-trial-left, .escape-trial-right, .escape-trial-beam) {
+    transition: transform 230ms cubic-bezier(.3, 1.55, .4, 1);
+  }
+  :root:not([data-motion="off"]) .escape-voxel-dialog :is(.escape-combination-display > span[data-filled="true"], .escape-lock-controls output > span, .escape-mechanism-tile[data-shifted="true"], .escape-mechanism-tile[data-current="true"]) {
+    animation: escape-press-in 170ms ease-out;
+  }
+  :root:not([data-motion="off"]) .escape-voxel-dialog .escape-circuit-tile[data-powered="true"] > i {
+    animation: escape-contact 280ms ease-out;
+  }
+  :root:not([data-motion="off"]) .escape-voxel-dialog :is(.escape-mechanism-tile, .escape-trial-buttons button):enabled:active {
+    transform: translateY(2px);
+  }
+}
+@keyframes escape-press-in {
+  from { opacity: .6; transform: translateY(-3px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes escape-contact {
+  50% { transform: scale(1.25); }
+}
+@media (forced-colors: active) {
+  .escape-voxel-dialog .escape-voxel-panel :is(button, input, select, summary):focus-visible { outline-color: Highlight; }
+  .escape-voxel-dialog .escape-trial-buttons button:disabled { border-color: GrayText; color: GrayText; }
+}
