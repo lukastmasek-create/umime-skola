@@ -31,13 +31,14 @@ type Props = {
   // Změna `action.id` přehraje animaci jednou (krmení, hraní, pamlsek), pak se vrátí klid.
   action: { id: number; kind: PetAction } | null;
   label: string;
+  turnHint?: string;
   onReady: () => void;
   onError: () => void;
 };
 
 // Živý 3D mazlíček: klid ve smyčce, výraz podle nálady, doplněk z obchodu na kotvě modelu.
 // Kliknutí ho rozradostní, tažení otáčí. Načítá se přes next/dynamic (PetView).
-export default function Pet3D({ species, stage, mood, accessory, action, label, onReady, onError }: Props) {
+export default function Pet3D({ species, stage, mood, accessory, action, label, turnHint, onReady, onError }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const previousPose = useRef<VoxelPose | null>(null);
   const handlers = useRef({ onReady, onError });
@@ -125,7 +126,9 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
     resizeObserver.observe(el);
     resize();
 
-    const reduceMotion = prefersReducedMotion();
+    const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = prefersReducedMotion(systemMotion);
+    let loop: THREE.AnimationAction | null = null;
     const clock = new THREE.Clock();
     let mixer: THREE.AnimationMixer | null = null;
     let model: THREE.Object3D | null = null;
@@ -330,6 +333,7 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
         mixer = new THREE.AnimationMixer(model);
         const clips = Object.fromEntries(gltf.animations.map((c) => [c.name, mixer!.clipAction(c)]));
         const idle = clips.klid ?? null;
+        loop = idle;
         if (idle && !reduceMotion) idle.play();
         for (const name of ["jedeni", "hrani", "radost"]) clips[name]?.setLoop(THREE.LoopOnce, 1);
         mixer.addEventListener("finished", (e) => {
@@ -339,6 +343,7 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
           }
         });
         apply.current.play = (kind) => {
+          if (prefersReducedMotion(systemMotion)) return;
           spawnEffect(kind);
           const name = kind === "feed" ? "jedeni" : kind === "play" ? "hrani" : "radost";
           const clip = clips[name];
@@ -391,6 +396,17 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
       dragX = null;
       dragging = false;
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || !model) return;
+      if (e.key === "ArrowLeft") baseRotY -= Math.PI / 6;
+      else if (e.key === "ArrowRight") baseRotY += Math.PI / 6;
+      else if (e.key === "Home") baseRotY = 0;
+      else if (e.key === "Enter" || e.key === " ") {
+        if (!e.repeat) apply.current.play("joy");
+      } else return;
+      e.preventDefault();
+    };
+    el.addEventListener("keydown", onKey);
     const canvas = renderer.domElement;
     canvas.addEventListener("pointerdown", onDown);
     window.addEventListener("pointermove", onMove);
@@ -399,7 +415,16 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
 
     const tick = () => {
       const dt = Math.min(clock.getDelta(), 0.1);
-      if (!morph || model?.visible) mixer?.update(dt);
+      // Přepínač v nastavení i preference systému mohou přijít za běhu.
+      const reduced = prefersReducedMotion(systemMotion);
+      if (reduced !== reduceMotion) {
+        reduceMotion = reduced;
+        idle = null;
+        mixer?.stopAllAction();
+        for (const fx of effects.splice(0)) fx.dispose();
+        if (!reduced) loop?.reset().play();
+      }
+      if (!reduceMotion && (!morph || model?.visible)) mixer?.update(dt);
       resetMotion(motion);
       for (let i = effects.length - 1; i >= 0; i--) {
         const fx = effects[i];
@@ -441,6 +466,7 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
       visibility.disconnect();
       resizeObserver.disconnect();
       renderer.setAnimationLoop(null);
+      el.removeEventListener("keydown", onKey);
       canvas.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
@@ -458,5 +484,16 @@ export default function Pet3D({ species, stage, mood, accessory, action, label, 
     };
   }, [species]);
 
-  return <div ref={box} role="img" aria-label={label} title={label} className="absolute inset-0 cursor-grab" />;
+  return (
+    <div
+      ref={box}
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      aria-description={turnHint}
+      aria-keyshortcuts="ArrowLeft ArrowRight Home Enter Space"
+      title={turnHint || label}
+      className="absolute inset-0 cursor-grab"
+    />
+  );
 }

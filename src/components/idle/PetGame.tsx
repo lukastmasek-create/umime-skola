@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { PetArt } from "@/components/idle/PetArt";
-import { PetView } from "@/components/idle/PetView";
+import { PetHabitat } from "./PetHabitat";
 import type { PetAction } from "@/lib/pets3d";
 import { fillN, getPetText } from "@/i18n/pets";
 import {
@@ -16,7 +16,6 @@ import {
   feedCost,
   hungerDecayPerHour,
   levelFromGrowth,
-  moodOf,
   stageFromLevel,
   farmFeedGrowth,
   upgradeCost,
@@ -83,6 +82,7 @@ export function PetGame({ locale }: { locale: Locale }) {
   const [nowMs, setNowMs] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [previewHours, setPreviewHours] = useState(0);
   const [nameDraft, setNameDraft] = useState("");
   // Poslední úspěšná akce, kterou 3D mazlíček přehraje (krmení, hraní, pamlsek).
   const [petAction, setPetAction] = useState<{ id: number; kind: PetAction } | null>(null);
@@ -147,6 +147,7 @@ export function PetGame({ locale }: { locale: Locale }) {
         return;
       }
       apply(json);
+      setPreviewHours(0);
       const kind: PetAction | null = body.action === "feed" || body.action === "feedFarm" ? "feed" : body.action === "play" ? "play" : body.action === "treat" ? "joy" : null;
       if (kind) setPetAction((prev) => ({ id: (prev?.id ?? 0) + 1, kind }));
       if (body.action === "treat" || body.action === "adopt") notifyAccountChanged();
@@ -265,7 +266,6 @@ export function PetGame({ locale }: { locale: Locale }) {
   const hunger = clamp(stats.hunger - hungerDecayPerHour(state) * hoursSince);
   const happy = clamp(stats.happy - HAPPY_DECAY_PER_HOUR * hoursSince);
   const level = data.level ?? { level: levelFromGrowth(stats.growth), percent: 0, intoLevel: 0, needed: 0, maxed: false };
-  const mood = moodOf({ ...stats, hunger, happy });
   const coins = Math.floor(state.coins + data.incomePerHour * hoursSince);
   const serverNow = data.now + (nowMs - receivedAt);
   const cooldownLeft = Math.max(0, Math.ceil((state.lastPlayAt + playCooldownMs(state) - serverNow) / 1000));
@@ -277,19 +277,19 @@ export function PetGame({ locale }: { locale: Locale }) {
       {header}
       <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <section className="card flex flex-col items-center gap-3 p-3 text-center sm:p-4">
-          <PetView
+          <PetHabitat
+            state={state}
+            current={{ ...stats, hunger, happy }}
+            locale={locale}
+            hours={previewHours}
+            onHours={setPreviewHours}
             species={state.active}
             stage={stageFromLevel(level.level)}
-            mood={mood}
             maxed={level.maxed}
             accessory={stats.accessory}
             action={petAction}
             label={stats.name || t.species[state.active]}
           />
-          <p className="text-xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
-            {stats.name || t.species[state.active]}
-          </p>
-          <p className="pill bg-[var(--surface-muted)] px-3 py-1 text-sm">{t.mood[mood]}</p>
           <form
             className="mt-1 flex w-full max-w-xs flex-wrap gap-2"
             onSubmit={(e) => {
@@ -337,6 +337,7 @@ export function PetGame({ locale }: { locale: Locale }) {
             <div
               className="mt-1 h-3.5 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]"
               role="progressbar"
+              aria-label={t.level}
               aria-valuenow={level.percent}
               aria-valuemin={0}
               aria-valuemax={100}

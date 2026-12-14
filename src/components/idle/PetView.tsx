@@ -18,6 +18,7 @@ export function PetView({
   accessory,
   action,
   label,
+  turnHint,
 }: {
   species: SpeciesId;
   stage: 1 | 2 | 3;
@@ -26,6 +27,7 @@ export function PetView({
   accessory: string | null;
   action: { id: number; kind: PetAction } | null;
   label: string;
+  turnHint?: string;
 }) {
   const has3d = PETS_WITH_3D.has(species);
   const [state, setState] = useState<{ species: SpeciesId; status: "loading" | "ready" | "failed" }>({ species, status: "loading" });
@@ -34,11 +36,11 @@ export function PetView({
   const ready = state.status === "ready";
   return (
     <div className="relative aspect-square w-full max-w-[250px]">
-      <div className={`idle-pet-view-layer absolute inset-0 grid place-items-center [&>svg]:size-[92%] ${ready ? "opacity-0" : "opacity-100"}`}>
+      <div role="img" aria-label={label} aria-hidden={ready} className={`idle-pet-view-layer absolute inset-0 grid place-items-center [&>svg]:size-[92%] ${ready ? "opacity-0" : "opacity-100"}`}>
         <PetArt species={species} stage={stage} mood={mood} maxed={maxed} size={230} accessory={accessory} />
       </div>
       {has3d && state.status !== "failed" && (
-        <div className={`idle-pet-view-layer absolute inset-0 ${ready ? "opacity-100" : "opacity-0"}`}>
+        <div inert={!ready} className={`idle-pet-view-layer absolute inset-0 ${ready ? "opacity-100" : "opacity-0"}`}>
           <Pet3D
             species={species}
             stage={stage}
@@ -46,6 +48,7 @@ export function PetView({
             accessory={accessory}
             action={action}
             label={label}
+            turnHint={turnHint}
             onReady={() => setState({ species, status: "ready" })}
             onError={() => setState({ species, status: "failed" })}
           />

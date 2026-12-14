@@ -1,0 +1,136 @@
+.pet-habitat {
+  --ph-sky: #5abeec;
+  --ph-haze: #ffeda6;
+  --ph-far: #91baca;
+  --ph-hill: #6dad9b;
+  --ph-mid: #348467;
+  --ph-near: #1b5952;
+  --ph-bay: #73ccd0;
+  --ph-bank: #68b67b;
+  --ph-ground: #a6d975;
+  --ph-pad: #e2ee97;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pet-habitat[data-biome="aurora"] {
+  --ph-sky: #7164d7; --ph-haze: #ffcbac; --ph-far: #ae8ac9; --ph-hill: #8178c2;
+  --ph-mid: #50549d; --ph-near: #34316e; --ph-bank: #7769bc; --ph-ground: #9791d1; --ph-pad: #ffdfb6;
+}
+.pet-habitat[data-biome="lagoon"] {
+  --ph-sky: #54b9e8; --ph-haze: #d7fff8; --ph-far: #87c2db; --ph-hill: #63abc9;
+  --ph-mid: #357398; --ph-near: #1f536f; --ph-bank: #61c2ce; --ph-ground: #9ee8e6; --ph-pad: #dffafe;
+}
+.pet-habitat[data-phase="sunset"] {
+  --ph-sky: #ae77af; --ph-haze: #ffd18b; --ph-far: #c7888a; --ph-hill: #946487;
+}
+.pet-habitat[data-phase="night"] {
+  --ph-sky: #202b64; --ph-haze: #9ba5ec; --ph-far: #656da7; --ph-hill: #58608f;
+  --ph-mid: #343f75; --ph-near: #1c2a52; --ph-ground: #5f8cae; --ph-bank: #436e94; --ph-bay: #90bce2; --ph-pad: #b6dce9;
+}
+.pet-habitat__scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--edge);
+  border-radius: 0.9rem;
+  background: var(--ph-sky);
+}
+.pet-habitat__scene > div {
+  position: relative;
+  width: 88%;
+  aspect-ratio: 1;
+  max-width: 18rem;
+}
+.pet-habitat__vista {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.pet-habitat__badge {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  background: #102446;
+  color: #fffae4;
+  font-size: 0.78rem;
+  font-weight: 750;
+  border-radius: 0.55rem;
+  padding: 0.22rem 0.56rem;
+  z-index: 1;
+  pointer-events: none;
+}
+.pet-habitat__scene [role="button"]:focus-visible {
+  outline: 3px solid #fff4bd;
+  outline-offset: -6px;
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 9px #13264b;
+}
+.pet-habitat .pet-habitat__name {
+  margin: 0.5rem 0 0;
+  font: 800 1.28rem/1.35 var(--font-heading, system-ui), sans-serif;
+}
+.pet-habitat__title { font-size: 0.93rem; font-weight: 700; }
+.pet-habitat__times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+.pet-habitat__times button {
+  min-height: 44px;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.6rem;
+  background: var(--surface-muted);
+  color: var(--foreground);
+  padding: 0.3rem;
+  font: inherit;
+  font-weight: 750;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.pet-habitat__times button:hover { border-color: var(--idle-accent); }
+.pet-habitat__times button[aria-pressed="true"] {
+  background: #9aedce;
+  color: #0e3340;
+  border-color: #227458;
+  box-shadow: inset 0 -3px #439e86;
+}
+.pet-habitat__times button:focus-visible { outline: 3px solid var(--idle-accent); outline-offset: 2px; }
+.pet-habitat__status { font-size: 0.9rem; font-weight: 650; }
+.pet-habitat__values {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--surface-muted);
+}
+.pet-habitat__values > div { flex: 1 1 6rem; }
+.pet-habitat__values dt { font-weight: 650; font-size: 0.85rem; color: var(--muted); }
+.pet-habitat__values dd { font-weight: 800; font-variant-numeric: tabular-nums; margin: 0; }
+.pet-habitat__lesson { color: var(--muted); font-size: 0.9rem; line-height: 1.5; text-align: start; }
+@container (max-width: 22rem) {
+  .pet-habitat__times:is(:lang(fr), :lang(ru), :lang(uk), :lang(ja), :lang(de)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pet-habitat__times button { padding-inline: 0.1rem; font-size: 0.85rem; }
+  .pet-habitat__badge { top: 0.35rem; left: 0.35rem; font-size: 0.73rem; }
+}
+@container (max-width: 15rem) {
+  .pet-habitat__times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .pet-habitat__fireflies { animation: ph-shine 4s ease-in-out 1; }
+  :root:not([data-motion="off"]) .pet-habitat__vista stop { transition: stop-color 0.35s ease; }
+  @keyframes ph-shine { 50% { transform: translateY(-7px); opacity: 0.45; } }
+}
