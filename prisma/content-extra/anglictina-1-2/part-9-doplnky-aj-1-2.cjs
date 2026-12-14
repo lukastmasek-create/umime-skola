@@ -74,7 +74,7 @@ module.exports = {
     "aj-2-weather": [
       [1, "Jak se řekne anglicky „prší“?", "It's raining.", ["It's snowing.", "It's sunny.", "It's windy."], "Prší = It's raining."],
       [2, "Jak se řekne anglicky „sníh“?", "snow", ["rain", "wind", "cloud"], "Sníh = snow."],
-      [3, "Jak se řekne anglicky „slunečno“?", "sunny", ["cloudy", "foggy", "stormy"], "Slunečno = sunny."],
+      [3,"Které slovo popisuje počasí ve větě „Je slunečno.“? Vyber anglické přídavné jméno.","sunny",["hot","rainy","cloudy"],"„It’s sunny.“ znamená „Je slunečno.“ Ve spojení „a sunny day“ popisuješ slunečný den."],
     ],
     "aj-2-feelings": [
       [1, "Jak se řekne anglicky „šťastný“?", "happy", ["sad", "angry", "tired"], "Šťastný = happy."],
