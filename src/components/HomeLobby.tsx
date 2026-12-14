@@ -30,6 +30,20 @@ const TAB_ITEMS: Record<TabKey, string[]> = {
 };
 const TAB_ICONS = { play: Gamepad2, challenge: Flame, together: Users };
 
+// Tiny, square-edged trail signs. Each silhouette is drawn on the same 16px grid.
+const TRAIL_MARKS: Record<string, string> = {
+  farm: "M7 14V9H4V8H2V3H5V4H7V7H9V5H11V4H14V9H12V10H9V14Z",
+  city: "M1 14V7H5V2H11V6H15V14ZM7 4V6H9V4ZM3 9V11H5V9ZM7 8V10H9V8ZM11 8V10H13V8ZM7 12V14H9V12Z",
+  economy: "M4 3H12V4H14V6H12V7H4V6H2V4H4ZM2 8H4V9H12V8H14V10H12V11H4V10H2ZM2 12H4V13H12V12H14V13H12V14H4V13H2Z",
+  pets: "M2 5H5V8H2ZM6 2H10V6H6ZM11 5H14V8H11ZM5 9H7V7H9V9H11V11H12V14H4V11H5Z",
+  daily: "M7 1H9V5H11V7H15V9H11V11H9V15H7V11H5V9H1V7H5V5H7Z",
+  escape: "M4 2H12V4H14V14H10V10H8V14H2V4H4ZM5 5V8H7V5ZM9 5V8H11V5Z",
+  review: "M2 3H6V4H8V5H9V4H11V3H14V12H11V13H9V14H7V13H5V12H2ZM4 5V10H6V11H7V7H6V6H5V5ZM11 5V6H10V7H9V11H10V10H12V5Z",
+  boards: "M5 7H10V3H14V14H2V10H5ZM7 9V11H9V9ZM11 5V7H13V5Z",
+  together: "M3 2H6V6H3ZM10 3H13V7H10ZM2 8H7V9H8V14H1V9H2ZM10 9H14V10H15V14H9V10H10Z",
+  shop: "M3 5H6V2H10V5H13V7H14V14H2V7H3ZM7 3V5H9V3ZM6 8V10H10V8Z",
+};
+
 // Adjacent segments meet at their horizontal midpoint even when a translated card grows.
 function TrailSegment() {
   const curve = "M 50 0 C 57 16 65 28 65 50 S 57 84 50 100";
@@ -150,7 +164,11 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
                 : "auto, (max-width: 40rem) calc(100vw - 3.85rem), (max-width: 56rem) 46vw, (max-width: 76rem) 29vw, 22rem"}
               loading="lazy"
             />
-            <span className="motion-card-corners" aria-hidden="true" />
+            <span className="home-trail-mark">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" fillRule="evenodd" focusable="false">
+                <path d={TRAIL_MARKS[key]} />
+              </svg>
+            </span>
           </span>
           <span className="home-destination-copy">
             <span id={titleId} className="home-destination-title">{label || copy.name}</span>

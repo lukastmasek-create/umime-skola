@@ -1,51 +1,24 @@
-/* The card face moves over a stationary stepped shadow. */
+/* Move the face over its fixed plinth, not the artwork inside the frame. */
 .home-px .home-destination { transition: none; }
+
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .home-px :is(.home-destination, .home-game-tabs button),
   :root:not([data-motion="off"]) .home-px .home-destination-action::after {
-    transition: translate var(--motion-fast) var(--motion-ease);
-  }
-  :root:not([data-motion="off"]) .home-px .home-destination-art img {
-    transition: transform var(--motion-normal) var(--motion-ease);
-  }
-  :root:not([data-motion="off"]) .home-px .home-destination-art::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 37%, #ffffff44 50%, transparent 63%);
-    translate: -100% 0;
-  }
-  :root:not([data-motion="off"]) .home-px .home-destination:focus-visible .home-destination-art::before {
-    animation: home-art-sheen 460ms var(--motion-ease);
+    transition: translate 140ms steps(2, end);
   }
   :root:not([data-motion="off"]) .home-px .home-destination:focus-visible .home-destination-action::after {
     translate: 3px 0;
   }
-  :root:not([data-motion="off"]) .home-px .home-game-tabs button[aria-selected="true"] > svg {
-    animation: home-tab-activate 260ms var(--motion-ease);
-  }
   @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) .home-px .home-destination:hover { translate: 0 -4px; }
-    :root:not([data-motion="off"]) .home-px .home-destination:hover .home-destination-art img { transform: scale(1.055); }
-    :root:not([data-motion="off"]) .home-px .home-destination:hover .home-destination-art::before {
-      animation: home-art-sheen 460ms var(--motion-ease);
+    :root:not([data-motion="off"]) .home-px :is(.home-destination, .home-game-tabs button):hover {
+      translate: 0 -2px;
     }
-    :root:not([data-motion="off"]) .home-px .home-destination:hover .home-destination-action::after { translate: 3px 0; }
-    :root:not([data-motion="off"]) .home-px .home-game-tabs button:hover { translate: 0 -2px; }
+    :root:not([data-motion="off"]) .home-px .home-destination:hover .home-destination-action::after {
+      translate: 3px 0;
+    }
   }
   :root:not([data-motion="off"]) .home-px :is(.home-destination, .home-game-tabs button):active {
     translate: 0 2px;
-    transition-duration: 80ms;
+    transition-duration: 70ms;
   }
-}
-
-@keyframes home-art-sheen {
-  from { translate: -100% 0; }
-  to { translate: 100% 0; }
-}
-@keyframes home-tab-activate {
-  from { translate: 0 3px; scale: .86; }
-  to { translate: none; scale: 1; }
 }

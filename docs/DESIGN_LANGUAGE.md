@@ -264,7 +264,7 @@ Game endings group the result header, labelled score tiles and replay or return 
 
 ### Homepage card depth (2026-12-03)
 
-`home-depth.css` keeps the lobby faces over stationary stepped shadows. Hover and focus give the artwork a short sheen, while the title and action retain clear focus feedback. The selected tab icon and new rows animate briefly. The lobby renders in the first document, with lazy art and countdown updates scoped to the visible clock. Both motion preferences apply.
+`home-depth.css` keeps the lobby faces over stationary stepped shadows. The lobby renders in the first document, with lazy art and countdown updates scoped to the visible clock. See the latest homepage craft pass below for interaction and art treatment.
 
 ### Keep learning card (2026-12-03)
 
@@ -337,3 +337,7 @@ Use two equal-width, raised pixel actions under the copy. The gold “Začít hr
 The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 
 The visitor moves from a glade through a meadow to a lake. Use the existing illustrated landscapes as overlapping planes, with a static version when motion is reduced or disabled. Each lobby tab lays out its existing destinations along a connected trail. Alternate the cards on wide screens and keep a single column with a rail near the edge on phones. Use stepped frames and solid surfaces behind text. Keep the shortcuts compact with illustrations filling the height of their image columns. Preserve direct links, keyboard tab navigation, and the same content for touch and pointer users.
+
+### Homepage craft pass (2026-12-14)
+
+Treat the gold and sky hero links as game controls: a bright matte face, a deeper bottom edge, and a small recessed icon tile. Tabs should read as one control bank, with a gold selected face and its existing non-color selection cue. On destination cards use dark ink frames, a bright top edge and one illustrated trail sign per place. Reuse the current scene art as the focal point; keep it still and remove scanlines, passing sheen and hover tilt. Shortcuts stay compact and use a quieter treatment. Give actions an immediate pressed state, retain distinct keyboard focus, and honor both reduced-motion settings. These details belong to the homepage, not shared navigation or other cards.
