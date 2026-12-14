@@ -16,7 +16,7 @@ module.exports = { extra: {
     [4, "O kolik korun vzroste cena 640 Kč při zdražení o 25 %?", "160 Kč", ["64 Kč", "480 Kč", "250 Kč"], "640 · 0,25 = 160."],
     [4, "Kolik je 12,5 % z 800 Kč?", "100 Kč", ["125 Kč", "80 Kč", "160 Kč"], "800 : 8 = 100."],
 
-    [5, "Cena 1 200 Kč se sníží o 25 % a pak vzroste o 20 %. Kolik to je?", "1 080 Kč", ["1 200 Kč", "1 020 Kč", "1 140 Kč"], "900 · 1,20 = 1 080."],
+    [5,"Cena 1 200 Kč se sníží o 25 % a zlevněné zboží pak zdraží o 20 %. Kolik nyní stojí?","1 080 Kč",["1 200 Kč","1 020 Kč","1 140 Kč"],"Po slevě stojí zboží 1 200 · 0,75 = 900 Kč. Dvacet procent počítáme z 900 Kč, takže zaplatíme 900 + 180 = 1 080 Kč."],
     [5, "Kolik procent je 45 ze 180?", "25 %", ["40 %", "20 %", "45 %"], "45 : 180 = 0,25."],
     [5, "Ze základu 400 Kč je 60 Kč sleva. Kolik procent to je?", "15 %", ["6 %", "20 %", "12 %"], "60 : 400 = 0,15."],
   ],

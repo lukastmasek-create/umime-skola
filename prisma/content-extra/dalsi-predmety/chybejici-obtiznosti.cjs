@@ -64,17 +64,7 @@ module.exports = { extra: {
     ]
   ],
   "mat-procenta-v-praxi": [
-    [
-      5,
-      "Cena 800 Kč se nejprve zvýší o 25 % a potom sníží o 20 %. Kolik činí výsledná cena?",
-      "800 Kč",
-      [
-        "760 Kč",
-        "840 Kč",
-        "960 Kč"
-      ],
-      "800 × 1,25 × 0,8 = 800; dvě procentní změny se navzájem vyruší."
-    ]
+    [5,"Cena 800 Kč se nejprve zvýší o 25 % a potom sníží o 20 %. Kolik činí výsledná cena?","800 Kč",["760 Kč","840 Kč","960 Kč"],"Po zdražení je cena 800 · 1,25 = 1 000 Kč. Sleva se počítá z nové ceny: 1 000 · 0,8 = 800 Kč. Právě zde jsou obě změny stejně velké v korunách."]
   ],
   "zem-voda-na-zemi": [
     [

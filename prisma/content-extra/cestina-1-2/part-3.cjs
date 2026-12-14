@@ -78,7 +78,7 @@ module.exports = {
       [4, "Které slovo je dřív: opice, nebo ovce?", "opice", ["ovce", "osel", "ostrov"], "Písmeno p je před v."],
       [5, "Seřaď podle abecedy: žába, zebra, zvon", "zebra, zvon, žába", ["žába, zvon, zebra", "zvon, zebra, žába", "zebra, žába, zvon"], "z před ž."],
       [5, "Které slovo je v abecedě první: hrad, chata, chléb?", "hrad", ["chata", "chléb", "kolo"], "h je před ch."],
-      [5, "Kolik písmen je v české abecedě mezi H a L?", "5", ["3", "4", "6"], "CH, I, Í, J, K."],
+      [5,"Kolik písmen leží mezi H a L, když započítáš i dlouhé Í a CH počítáš jako jedno písmeno?","5",["3","4","6"],"Řada je H, CH, I, Í, J, K, L. Mezi krajními písmeny je CH, I, Í, J a K, tedy pět písmen."],
       [5, "Které slovo je v abecedě poslední: ptáček, pampeliška, plot?", "ptáček", ["pampeliška", "plot", "pes"], "pt je za pl."],
       [5, "Kde v české abecedě najdeme písmeno Ř?", "Mezi R a S", ["Mezi Q a R", "Mezi S a T", "Před A"], "Ř je mezi R a S."],
     ],

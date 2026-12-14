@@ -3,7 +3,7 @@ module.exports = {
   extra: {
     "cj-abeceda": [
       [1, "Které písmeno je v abecedě druhé?", "B", ["C", "A", "D"], "Abeceda začíná A, B, C."],
-      [1, "Které písmeno je v abecedě hned za písmenem C?", "D", ["B", "E", "F"], "Za C následuje D."],
+      [1,"Které písmeno následuje v české abecedě hned po C, když zahrneme i písmena s háčkem?","Č",["D","B","E"],"V české abecedě jdou za sebou B, C, Č, D. Mezi C a D tedy patří Č."],
       [1, "Kterým písmenem začíná slovo strom?", "S", ["T", "R", "K"], "Strom začíná písmenem S."],
       [1, "Které písmeno je v abecedě před písmenem E?", "D", ["F", "G", "H"], "Před E je D."],
       [1, "Kterým písmenem začíná slovo myš?", "M", ["N", "L", "H"], "Myš začíná písmenem M."],
@@ -14,7 +14,7 @@ module.exports = {
       [2, "Které slovo začíná na písmeno Š?", "šála", ["sůl", "kočka", "ryba"], "Šála začíná písmenem Š."],
       [3, "Které slovo je v abecedě dřív: sova, nebo slepice?", "slepice", ["sova", "obě stejně", "nelze určit"], "Druhé písmeno l je v abecedě před o."],
       [3, "Které písmeno je hned za písmenem K?", "L", ["J", "M", "N"], "Za K následuje L."],
-      [3, "Kolik písmen je v abecedě mezi A a E?", "3", ["4", "2", "5"], "Jsou to B, C, D."],
+      [3,"Kolik písmen je mezi A a E v řadě A, B, C, D, E bez háčků a čárek?","3",["4","2","5"],"Krajní A a E nepočítáme. Uvnitř zadané řady zbývají tři písmena: B, C a D."],
       [3, "Které slovo je v abecedě první: míč, moře, mapa?", "mapa", ["míč", "moře", "mýdlo"], "Písmeno a je v abecedě před í a o."],
       [3, "Které slovo je v abecedě poslední: les, lom, lev?", "lom", ["les", "lev", "lak"], "Druhé písmeno o je za e."],
       [4, "Seřaď podle abecedy: pes, kočka, dům", "dům, kočka, pes", ["kočka, pes, dům", "pes, kočka, dům", "kočka, dům, pes"], "d < k < p."],
@@ -47,7 +47,7 @@ module.exports = {
       [4, "Ve slově ryba je samohlásek…", "2", ["1", "3", "4"], "Samohlásky jsou y, a."],
       [4, "Ve slově medvěd je samohlásek…", "2", ["1", "3", "4"], "Samohlásky jsou e a ě."],
       [4, "Ve slově koště je souhlásek…", "3", ["2", "4", "1"], "Souhlásky jsou k, š, t."],
-      [4, "Které slovo má jen jednu souhlásku?", "auto", ["oko", "pes", "hrad"], "Auto má jen t."],
+      [4,"Které slovo má právě jednu souhlásku?","auto",["okno","pes","hrad"],"Ve slově auto je jedinou souhláskou t. Ve slovech okno a pes jsou dvě souhlásky a ve slově hrad tři."],
       [4, "Ve slově dobrý je souhlásek…", "3", ["2", "4", "1"], "Souhlásky jsou d, b, r."],
       [5, "Které slovo má víc souhlásek než samohlásek?", "strom", ["auto", "oko", "kolo"], "Strom má 4 souhlásky a 1 samohlásku."],
       [5, "Kolik samohlásek je ve slově kladivo?", "3", ["2", "4", "5"], "a, i, o."],

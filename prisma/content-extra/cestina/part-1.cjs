@@ -18,7 +18,7 @@ module.exports = {
       [3, "Kolik samohlásek je ve slově STROM?", "1", ["2", "0", "3"], "Jen O."],
       [3, "Které písmeno následuje v české abecedě za písmenem E?", "F", ["D", "G", "H"], "Za E následuje F."],
       [4, "Kolik hlásek má slovo CHYBA?", "4", ["5", "3", "6"], "CH, Y, B, A."],
-      [4, "Kolik písmen má slovo CHYBA?", "5", ["4", "6", "3"], "C, H, Y, B, A."],
+      [4,"Kolik písmen české abecedy tvoří slovo „chyba“, když spřežku ch počítáme jako jedno písmeno?","4",["5","6","3"],"V české abecedě má ch vlastní místo mezi h a i. Počítáme tedy ch, y, b, a, celkem čtyři písmena."],
       [4, "Které slovo má stejně písmen jako hlásek: PES, CHLEB, OKO?", "PES", ["CHLEB", "OKO", "KOŠ"], "PES – 3 písmena, 3 hlásky."],
       [4, "Které slovo začíná a končí samohláskou: OKO, PES, KOLO?", "OKO", ["PES", "KOLO", "DŮM"], "O na začátku i na konci."],
       [4, "Kolik souhlásek je ve slově SKLO?", "3", ["1", "2", "4"], "S, K, L."],
@@ -26,7 +26,7 @@ module.exports = {
       [5, "Které slovo začíná souhláskou a končí samohláskou: KOLO, OKO, ÚZKO?", "KOLO", ["OKO", "ÚZKO", "ÚTES"], "K na začátku, O na konci."],
       [5, "Kolik samohlásek je ve slově SKLENICE?", "3", ["2", "4", "5"], "E, I, E."],
       [5, "Kolik hlásek má slovo KŘÍDA?", "5", ["4", "6", "3"], "K, Ř, Í, D, A."],
-      [5, "Které písmeno je souhláska v slově ÚTES?", "T", ["Ú", "E", "S"], "T je souhláska."],
+      [5,"Která dvojice obsahuje právě obě souhlásky ze slova „útes“?","t, s",["ú, e","t, e","ú, s"],"Ú a e jsou samohlásky. Ve slově útes tak zbývají dvě souhlásky: t a s."],
     ],
     "cj-slabiky-slova": [
       [1, "Kolik slabik má slovo kniha?", "2", ["1", "3", "4"], "kni-ha."],

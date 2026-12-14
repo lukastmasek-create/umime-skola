@@ -44,7 +44,7 @@ module.exports = {
         [3, "Která hláska je samohláska?", "y", ["j", "v", "h"], "Samohlásky jsou i, y, a, e, o, u."],
         [4, "Ve slově babička je samohlásek…", "3", ["2", "4", "5"], "a, i, a – tři samohlásky."],
         [4, "Ve slově třída je samohlásek…", "2", ["1", "3", "4"], "Samohlásky jsou í a a."],
-        [4, "Slovo, které má jen samohlásky a dvě souhlásky: která dvojice je správná pro slovo „ruka“?", "souhlásky r, k a samohlásky u, a", ["souhlásky u, k a samohlásky r, a", "souhlásky r, u a samohlásky k, a", "samohlásky r, k a souhlásky u, a"], "R a k jsou souhlásky, u a a samohlásky."],
+        [4,"Jak rozdělíš hlásky ve slově „ruka“ na souhlásky a samohlásky?","souhlásky r, k a samohlásky u, a",["souhlásky u, k a samohlásky r, a","souhlásky r, u a samohlásky k, a","souhlásky u, a a samohlásky r, k"],"Při vyslovení slova ru-ka slyšíš v první slabice samohlásku u a ve druhé a. Hlásky r a k jsou souhlásky."],
         [5, "Které slovo má víc samohlásek než souhlásek?", "oko", ["strom", "stůl", "pes"], "Oko má o, o a jen k."],
         [5, "Které slovo má jen jednu samohlásku?", "pes", ["auto", "oko", "uši"], "Ve slově pes je jen e."],
         [5, "Které slovo má samohlásky na začátku i na konci?", "auto", ["pes", "stůl", "dům"], "Auto začíná na a a končí na o."],

@@ -101,17 +101,7 @@ module.exports = {
         ],
         "x + 1 = 5 → x = 4."
       ],
-      [
-        4,
-        "Řeš rovnici 2x − 3 = x + 5.",
-        "8",
-        [
-          "2",
-          "3",
-          "−8"
-        ],
-        "x = 8."
-      ],
+      [4,"Řeš rovnici 2x − 3 = x + 5.","8",["2","3","−8"],"Od obou stran odečteme x: x − 3 = 5. Pak přičteme 3 a dostaneme x = 8. Zkouška: 2 · 8 − 3 = 8 + 5 = 13."],
       [
         4,
         "Řeš rovnici 6 − x = 2x.",
