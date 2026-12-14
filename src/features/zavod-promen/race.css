@@ -31,7 +31,7 @@
 /* ---------- Nabídka ---------- */
 .zp-menu-head {
   margin-bottom: 1.25rem;
-  padding: 1.25rem 1.4rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
   background: linear-gradient(135deg, #241f4d, var(--zp-navy));
   border: 3px solid var(--zp-edge);
   border-radius: 14px;
@@ -79,7 +79,7 @@
 .zp-panel {
   min-width: 0;
   margin: 0;
-  padding: 1rem 1.1rem 1.1rem;
+  padding: 1rem;
   background: var(--zp-panel);
   border: 3px solid var(--zp-edge);
   border-radius: 12px;
@@ -87,8 +87,10 @@
 }
 
 .zp-legend {
-  margin: 0 0 0.6rem;
-  padding: 0;
+  margin: 0 0 0.5rem;
+  padding-inline: 0.35rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 1.2rem;
   letter-spacing: 0.04em;
@@ -140,7 +142,7 @@
 
 .zp-tempo {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: 0.45rem;
 }
 
@@ -208,7 +210,7 @@
 
 .zp-forms-legend {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 0.4rem 0.8rem;
   margin: 0 0 0.5rem;
   padding: 0;
@@ -971,8 +973,9 @@
   .zp-warning {
     bottom: 5rem;
   }
-  .zp-tempo {
-    grid-template-columns: minmax(0, 1fr);
+  .zp-related a {
+    flex: 1 1 max-content;
+    justify-content: center;
   }
 }
 

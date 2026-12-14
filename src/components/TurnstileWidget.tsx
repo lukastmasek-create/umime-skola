@@ -59,6 +59,9 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, { onToken: (token: st
           widgetId.current = t.render(container.current, {
             sitekey: TURNSTILE_SITE_KEY,
             language: locale ?? "auto",
+            theme: "dark",
+            // The standard widget is 300px wide. Don't restart an active check on resize.
+            size: container.current.clientWidth < 300 ? "compact" : "normal",
             callback: (token: string) => onTokenRef.current(token),
             "expired-callback": () => onTokenRef.current(null),
             "error-callback": () => onTokenRef.current(null),
@@ -72,6 +75,13 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, { onToken: (token: st
       };
     }, [locale]);
 
-    return <div ref={container} className="min-h-[65px]" />;
+    return (
+      <div className="@container min-w-0">
+        <div
+          ref={container}
+          className="grid min-h-[140px] justify-items-center-safe overflow-x-auto @[300px]:min-h-[65px]"
+        />
+      </div>
+    );
   }
 );

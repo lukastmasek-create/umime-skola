@@ -55,7 +55,7 @@ export function CardsBlock({ items, labels }: { items: PracticeCard[]; labels: I
       <div className="sr-only" role="status">
         {announced && <span key={`${lastFlipped}:${announced}`}>{announced}</span>}
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <div className="materials-flashcards">
         {items.map(([front, back], i) => {
           const on = open.has(i);
           return (
@@ -112,7 +112,7 @@ export function TopicPractice({ cards, questions, labels }: { cards: PracticeCar
               {i + 1} / {questions.length} · {score}
             </p>
             <p ref={focusTarget} tabIndex={-1} className="mb-3 font-semibold">{q.question}</p>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               {q.options.map((o, k) => {
                 const state = picked === null ? "" : k === q.answer ? "mini-opt-ok" : k === picked ? "mini-opt-bad" : "opacity-60";
                 return (

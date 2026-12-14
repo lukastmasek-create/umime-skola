@@ -45,11 +45,10 @@ const W = 480;
 const H = 320;
 const PROPS = ["x", "y", "rot", "scale", "opacity"] as const;
 
-const PANEL = "rounded-2xl border-[3px] border-[#16132b] bg-[#fffaf0] p-4 shadow-[6px_6px_0_#16132b]";
+const PANEL = "rounded-2xl border-[3px] border-[#16132b] scratch-panel p-4 shadow-[6px_6px_0_#16132b]";
 const BTN =
   "rounded-xl border-2 border-[#16132b] bg-white px-3 py-1.5 text-sm font-bold text-[#16132b] shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0";
 const SKETCH: CSSProperties = { borderRadius: SKETCH_RADIUS };
-const INK_STYLE = { color: INK } as const;
 
 const roundT = (t: number) => Math.round(t * 100) / 100;
 
@@ -268,7 +267,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
   const duration = project.duration;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="flex flex-col gap-5">
         <div className={PANEL} style={SKETCH}>
           <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -278,10 +277,10 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
             }} aria-pressed={playing}>
               {playing ? t.pause : t.play}
             </button>
-            <label className="flex items-center gap-1.5 text-sm font-bold" style={INK_STYLE}>
+            <label className="flex items-center gap-1.5 text-sm font-bold">
               <input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} /> {t.loop}
             </label>
-            <span className="ml-auto text-sm font-bold tabular-nums" style={INK_STYLE}>
+            <span className="ml-auto text-sm font-bold tabular-nums">
               {time.toFixed(2)} s / {duration} s
             </span>
           </div>
@@ -360,8 +359,8 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
 
         <div className={PANEL} style={SKETCH}>
           <div className="mb-2 flex flex-wrap items-center gap-3">
-            <span className="text-sm font-bold" style={INK_STYLE}>{t.timeline}</span>
-            <label className="ml-auto flex items-center gap-2 text-sm font-bold" style={INK_STYLE}>
+            <span className="text-sm font-bold">{t.timeline}</span>
+            <label className="ml-auto flex items-center gap-2 text-sm font-bold">
               {t.duration}
               <input
                 type="number"
@@ -392,7 +391,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
             className="w-full accent-[#ff8a6b]"
           />
           {/* Stopa s klíči vybrané postavy: kosočtverec = klíč, klik na něj přeskočí na jeho čas. */}
-          <div className="relative mt-2 h-8 rounded-lg border-2 border-dashed border-[#16132b]/40">
+          <div className="relative mt-2 h-8 rounded-lg border-2 border-dashed border-[var(--border-soft)]">
             {selected?.keys.map((k) => (
               <button
                 key={k.t}
@@ -413,8 +412,8 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
 
       <aside className="flex flex-col gap-5">
         <div className={PANEL} style={SKETCH}>
-          <div className="mb-3 flex items-center justify-between">
-            <span className="font-bold" style={INK_STYLE}>{t.addObject}</span>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-bold">{t.addObject}</span>
             <button type="button" className={BTN} onClick={addObject} disabled={project.objects.length >= MAX_OBJECTS}>
               +
             </button>
@@ -436,7 +435,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
         </div>
 
         <div className={PANEL} style={SKETCH}>
-          <p className="mb-3 font-bold" style={INK_STYLE}>{t.templatesTitle}</p>
+          <p className="mb-3 font-bold">{t.templatesTitle}</p>
           <div className="flex flex-col gap-2">
             {TEMPLATES.map((tp) => (
               <button
@@ -501,8 +500,8 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
                 const [lo, hi] = LIMITS[k];
                 const step = k === "scale" || k === "opacity" ? 0.05 : 1;
                 return (
-                  <label key={k} className="flex flex-col gap-1 text-sm font-bold" style={INK_STYLE}>
-                    <span className="flex justify-between">
+                  <label key={k} className="flex flex-col gap-1 text-sm font-bold">
+                    <span className="flex flex-wrap justify-between gap-2">
                       <span>{t.props[k]}</span>
                       <span className="tabular-nums">{Number(pose[k].toFixed(2))}</span>
                     </span>
@@ -520,8 +519,8 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
               })}
             </div>
 
-            <div className="mt-4 flex flex-col gap-3 border-t-2 border-dashed border-[#16132b]/30 pt-4">
-              <p className="font-bold" style={INK_STYLE}>{t.effectsTitle}</p>
+            <div className="mt-4 flex flex-col gap-3 border-t-2 border-dashed border-[var(--border-soft)] pt-4">
+              <p className="font-bold">{t.effectsTitle}</p>
               <div className="flex flex-wrap gap-2">
                 {(["trail", "glow", "shadow"] as const).map((k) => (
                   <button
@@ -536,8 +535,8 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
                 ))}
               </div>
               {(["shake", "squash"] as const).map((k) => (
-                <label key={k} className="flex flex-col gap-1 text-sm font-bold" style={INK_STYLE}>
-                  <span className="flex justify-between">
+                <label key={k} className="flex flex-col gap-1 text-sm font-bold">
+                  <span className="flex flex-wrap justify-between gap-2">
                     <span>{t.effectNames[k]} · {t.intensity}</span>
                     <span className="tabular-nums">{Number(selected.effects[k].toFixed(2))}</span>
                   </span>
@@ -554,9 +553,9 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
               ))}
             </div>
 
-            <div className="mt-4 flex flex-col gap-2 border-t-2 border-dashed border-[#16132b]/30 pt-4">
-              <p className="text-xs" style={INK_STYLE}>{t.keyHint}</p>
-              <label className="flex items-center justify-between gap-2 text-sm font-bold" style={INK_STYLE}>
+            <div className="mt-4 flex flex-col gap-2 border-t-2 border-dashed border-[var(--border-soft)] pt-4">
+              <p className="text-xs">{t.keyHint}</p>
+              <label className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
                 {t.ease}
                 <select
                   value={keyHere?.ease ?? "ease"}
@@ -581,13 +580,13 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
         )}
 
         <div className={PANEL} style={SKETCH}>
-          <p className="mb-2 font-bold" style={INK_STYLE}>{t.learnTitle}</p>
+          <p className="mb-2 font-bold">{t.learnTitle}</p>
           {learnLines.length === 0 ? (
-            <p className="text-sm" style={INK_STYLE}>{t.learnEmpty}</p>
+            <p className="text-sm">{t.learnEmpty}</p>
           ) : (
-            <ul className="flex flex-col gap-2 text-sm" style={INK_STYLE}>
+            <ul className="flex flex-col gap-2 text-sm">
               {learnLines.map((line) => (
-                <li key={line.title} className="rounded-lg border-2 border-dashed border-[#16132b]/50 p-2">
+                <li key={line.title} className="rounded-lg border-2 border-dashed border-[var(--border-soft)] p-2">
                   <span className="font-bold">{line.title}: </span>
                   {line.text}
                 </li>
@@ -597,14 +596,14 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
         </div>
 
         <div className={PANEL} style={SKETCH}>
-          <p className="mb-2 font-bold" style={INK_STYLE}>{t.howTitle}</p>
-          <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm" style={INK_STYLE}>
+          <p className="mb-2 font-bold">{t.howTitle}</p>
+          <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
             {t.howSteps.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ol>
-          <div className="mt-4 flex items-center justify-between gap-2">
-            <span className="text-xs" style={INK_STYLE}>{t.saved}</span>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs">{t.saved}</span>
             <button type="button" className={BTN} onClick={reset}>
               {t.reset}
             </button>

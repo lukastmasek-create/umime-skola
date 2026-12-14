@@ -1,0 +1,199 @@
+/* Only the two public game entries, not the permanent games tab. */
+.game-library-escape .game-library-filters .game-library-filter[aria-pressed="true"] {
+  box-shadow: inset 0 -4px #76471042;
+  text-decoration: none;
+}
+
+@media (forced-colors: active) {
+  .game-library-escape .game-library-filter[aria-pressed="true"],
+  .live-setup .host-sources input:checked + label { border-color: Highlight; }
+}
+
+@media (width < 32rem) {
+  :is(.game-library-together .game-library-nav, .game-library-nav:has(+ .game-library-escape)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :is(.game-library-together .game-library-nav, .game-library-nav:has(+ .game-library-escape)) > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Full pill radii with notched corners otherwise cut through long labels. */
+.game-library-together .fs-inner :is(.game-library-controls, .fs-bar) > button,
+.game-page:has(.live-setup, .live-join-stage, .live-join) :is(.game-page-toolbar, .fs-bar) > button,
+.game-page .live-join .btn-bouncy {
+  max-inline-size: 100%;
+  border-radius: 6px !important;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Let the field label stand on its own when a translated placeholder cannot fit. */
+@media (width < 30rem) {
+  .live-join input::placeholder { opacity: 0; }
+}
+.live-join .guest-pin {
+  letter-spacing: .18em;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-page .live-join input {
+  min-width: 0;
+  border-radius: 6px !important;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.live-setup,
+.live-join {
+  overflow-wrap: anywhere;
+}
+
+.game-page .live-setup .lobby-panel {
+  width: 100%;
+  margin: 0;
+  padding: clamp(.7rem, 2.5vw, 1.3rem);
+}
+
+.live-setup :is(.host-sources, .host-fields, .host-modes) {
+  display: grid;
+  gap: .875rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 45%)), 1fr));
+}
+
+/* Six modes: use 1, 2 or 3 columns, never four with a half-empty row. */
+.live-setup .host-modes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(14rem, 30%)), 1fr));
+}
+
+.live-setup .host-sources { margin-bottom: 1rem; }
+
+.live-setup .host-sources label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 46px;
+  height: 100%;
+  padding: .6rem .75rem;
+  border: 2px solid #536a8c;
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--background);
+  color: var(--muted);
+  box-shadow: 0 3px var(--game-ink);
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.live-setup .host-sources input:checked + label {
+  background: var(--source-accent);
+  color: var(--game-ink);
+  border-color: #fff3da;
+}
+
+.live-setup .host-sources label:hover { border-color: var(--source-accent); }
+
+.live-setup .host-sources input:focus-visible + label,
+.live-setup .host-fields :is(input, select):focus-visible,
+.live-setup .host-modes button:focus-visible {
+  outline: 3px solid var(--game-gold);
+  outline-offset: 3px;
+}
+
+.live-setup .host-wide,
+.live-setup .host-wide + .host-field:last-child { grid-column: 1 / -1; }
+
+.live-setup .host-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.live-setup .host-field :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px !important;
+  background: var(--background);
+  color: var(--foreground);
+}
+.live-setup .host-field .live-item { min-height: 44px; }
+.live-setup .host-fields input[type="range"] { width: 100%; min-height: 2rem; }
+
+.live-setup .arena-mode {
+  min-width: 0;
+  padding: .8rem;
+  gap: .5rem;
+  border-radius: 8px !important;
+  corner-shape: notch;
+  background: var(--background);
+  box-shadow: 0 3px var(--game-ink);
+  line-height: 1.45;
+}
+
+.live-setup .arena-mode:is(:hover, [aria-checked="true"]) {
+  border-color: var(--mode);
+  background: color-mix(in srgb, var(--mode) 12%, var(--background));
+}
+
+.live-setup .arena-mode img { width: 3rem; height: 3rem; }
+.live-setup .host-mode-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  line-height: 1.3;
+}
+
+.live-setup [aria-checked="true"] .host-mode-label { color: var(--mode); }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-setup .arena-mode:hover, .live-setup .arena-mode:hover img { transform: none; }
+}
+:root[data-motion="off"] .live-setup :is(.arena-mode:hover, .arena-mode:hover img) { transform: none; }
+
+@media (width < 30rem) {
+  .live-setup .arena-mode img { display: none; }
+  .live-setup .host-field .live-item { padding-inline: .5rem; }
+}
+
+.game-library-escape .game-library-filters { grid-template-columns: minmax(0, 1fr); }
+@media (width >= 58rem) {
+  .game-library-escape .game-library-filters { grid-template-columns: minmax(0, 1fr) minmax(15rem, .45fr); }
+}
+.game-library-escape .game-library-sort select { width: 100%; }
+
+.escape-briefing { margin-block: 1rem 1.25rem; }
+.escape-briefing .escape-facts,
+.game-library-escape .game-library-room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .5rem;
+  line-height: 1.35;
+}
+.escape-briefing .escape-facts > span,
+.game-library-escape .game-library-room-meta > span {
+  padding: .3rem .6rem;
+  color: #e2eafa;
+  background: #0c1930;
+  border: 1px solid #51678e;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.escape-briefing .escape-facts > span:first-child,
+.game-library-escape .game-library-room-meta > span:first-child {
+  color: var(--world-accent, #ffdb8d);
+}
+.escape-briefing + .escape-voxel-game .escape-voxel-mode {
+  display: grid;
+  gap: .4rem;
+  text-align: left;
+}

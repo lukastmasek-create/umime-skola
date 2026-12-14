@@ -47,7 +47,7 @@ import {
   type Value,
 } from "@/lib/scratch/engine";
 import { checkChallenge, CHALLENGE_IDS, type ChallengeId } from "@/lib/scratch/challenges";
-import { BlockIcon, CatSprite, CategoryIcon, FlagIcon, GripIcon, SlidersIcon, SparkleBurst, StopIcon, TrashIcon } from "./ScratchIcons";
+import { BlockIcon, CatSprite, FlagIcon, GripIcon, SlidersIcon, SparkleBurst, StopIcon, TrashIcon } from "./ScratchIcons";
 import { BlockDocs } from "./BlockDocs";
 import { AnimatorEditor } from "@/components/animator/AnimatorEditor";
 import type { AnimatorText } from "@/i18n/animator";
@@ -91,8 +91,8 @@ type Prefs = { menu: Size; stage: Size; hidden: BlockType[]; speed: number };
 const PREFS_KEY = "umime-scratch-prefs";
 const DEFAULT_PREFS: Prefs = { menu: "m", stage: "m", hidden: [], speed: DEFAULT_SPEED };
 // Velké jeviště zůstává rozumně široké, aby se pod ním pořád vešly skripty.
-const MENU_W: Record<Size, string> = { s: "220px", m: "270px", l: "300px" };
-const STAGE_W_COL: Record<Size, string> = { s: "420px", m: "540px", l: "600px" };
+const MENU_W: Record<Size, string> = { s: "21%", m: "24%", l: "26%" };
+const STAGE_W_COL: Record<Size, string> = { s: "32%", m: "36%", l: "39%" };
 const SIZES: Size[] = ["s", "m", "l"];
 
 function isSize(v: unknown): v is Size {
@@ -432,7 +432,7 @@ export function ScratchEditor({
   return (
     <ActiveBlockCtx.Provider value={snap.active}>
     <DndContext sensors={sensors} collisionDetection={collide} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActiveLabel(null)}>
-    <div className="mb-5 flex flex-col gap-4">
+    <div className="scratch-tools mb-5 flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="tablist" className="flex flex-wrap gap-2">
           {(["studio", "lessons", "animator"] as const).map((v) => (
@@ -465,27 +465,27 @@ export function ScratchEditor({
       {view === "studio" && customOpen && (
         <section
           aria-label={t.customizeTitle}
-          className="flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] paper-ink p-5 shadow-[6px_6px_0_#16132b]"
+          className="flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] scratch-panel p-5 shadow-[6px_6px_0_#16132b]"
         >
-          <h2 className="text-xl font-bold" style={{ ...INK_STYLE, fontFamily: "var(--font-heading)" }}>
+          <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {t.customizeTitle}
           </h2>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <SizeChooser label={t.menuSize} value={prefs.menu} onChange={(menu) => changePrefs({ menu })} t={t} />
             <SizeChooser label={t.stageSize} value={prefs.stage} onChange={(stage) => changePrefs({ stage })} t={t} />
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="font-bold" style={INK_STYLE}>{t.hiddenBlocks}</div>
-            <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="font-bold">{t.hiddenBlocks}</div>
+            <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {CATEGORIES.map((cat) => {
                 const types = BLOCK_TYPES.filter((type) => SPECS[type].category === cat);
                 const toggleable = types.filter((type) => type !== "start");
                 const allShown = toggleable.every((type) => !prefs.hidden.includes(type));
                 return (
-                  <div key={cat} className="flex flex-col gap-2 rounded-xl border-2 border-dashed border-[#16132b] p-3">
-                    <label className="flex items-center gap-2 text-sm font-bold" style={INK_STYLE}>
+                  <div key={cat} className="flex flex-col gap-2 rounded-xl border-2 border-dashed border-[var(--border-soft)] p-3">
+                    <label className="flex items-center gap-2 text-sm font-bold">
                       <input
                         type="checkbox"
                         checked={allShown}
@@ -493,12 +493,12 @@ export function ScratchEditor({
                         onChange={(e) => setBlockVisible(toggleable, e.target.checked)}
                         className="h-4 w-4 accent-[#16132b]"
                       />
-                      <CategoryIcon category={cat} size={20} /> {t.categories[cat]}
+                      {t.categories[cat]}
                     </label>
                     {types.map((type) => {
                       const shown = !prefs.hidden.includes(type);
                       return (
-                        <label key={type} className="flex items-center gap-2 pl-6 text-sm" style={INK_STYLE}>
+                        <label key={type} className="flex items-center gap-2 pl-6 text-sm">
                           <input
                             type="checkbox"
                             checked={shown}
@@ -507,7 +507,7 @@ export function ScratchEditor({
                             aria-label={`${t.showBlock}: ${previewLabel(type, t)}`}
                             className="h-4 w-4 accent-[#16132b]"
                           />
-                          <span className="min-w-0 truncate">{previewLabel(type, t)}</span>
+                          <span className="min-w-0">{previewLabel(type, t)}</span>
                         </label>
                       );
                     })}
@@ -522,7 +522,7 @@ export function ScratchEditor({
               type="button"
               onClick={() => changePrefs({ ...DEFAULT_PREFS })}
               style={INK_STYLE}
-              className="rounded-lg border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold hover:bg-[#8fd0ff]/50"
+              className="paper-ink rounded-lg border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold hover:bg-[#8fd0ff]/50"
             >
               {t.resetPrefs}
             </button>
@@ -537,12 +537,12 @@ export function ScratchEditor({
       <AnimatorEditor t={animatorText} />
     ) : (
     <div
-      className="grid gap-6 lg:grid-cols-[var(--menu-w)_minmax(0,1fr)_var(--stage-w)]"
+      className="scratch-grid grid min-w-0 grid-cols-1 gap-5"
       style={{ "--menu-w": MENU_W[prefs.menu], "--stage-w": STAGE_W_COL[prefs.stage] } as CSSProperties}
     >
       {/* Jeviště */}
       <section className="order-first flex flex-col gap-3 lg:order-last lg:sticky lg:top-24 lg:self-start">
-        <div className="flex items-center gap-2">
+        <div className="scratch-run flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={run}
@@ -562,13 +562,13 @@ export function ScratchEditor({
           </button>
         </div>
 
-        <div className="rounded-2xl border-[3px] border-[#16132b] paper-ink p-3 shadow-[6px_6px_0_#16132b]" style={{ borderRadius: SKETCH_RADIUS }}>
+        <div className="rounded-2xl border-[3px] border-[#16132b] scratch-panel p-3 shadow-[6px_6px_0_#16132b]" style={{ borderRadius: SKETCH_RADIUS }}>
           <Stage snap={snap} label={t.stage} moveMs={moveMsFor(SPEEDS[prefs.speed] ?? SPEEDS[DEFAULT_SPEED])} />
         </div>
 
-        {notice && <div className="rounded-lg border-2 border-dashed border-[#16132b] bg-[#ffc933]/40 px-3 py-2 text-sm font-semibold">{notice}</div>}
+        {notice && <div className="rounded-lg border-2 border-dashed border-[#16132b] bg-[#ffc933] text-[#16132b] px-3 py-2 text-sm font-semibold">{notice}</div>}
         {snap.error && (
-          <div role="alert" className="rounded-lg border-2 border-[#16132b] bg-[#ff8a6b] px-3 py-2 text-sm font-semibold">
+          <div role="alert" className="rounded-lg border-2 border-[#16132b] bg-[#ff8a6b] text-[#16132b] px-3 py-2 text-sm font-semibold">
             {t.error}: {snap.error}
           </div>
         )}
@@ -589,17 +589,17 @@ export function ScratchEditor({
       </section>
 
       {/* Nabídka bloků */}
-      <aside className="order-2 flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] paper-ink p-4 lg:order-first lg:max-h-[78vh] lg:overflow-y-auto">
+      <aside className="order-2 flex flex-col gap-5 rounded-2xl border-[3px] border-[#16132b] scratch-panel p-4 lg:order-first lg:max-h-[78vh] lg:overflow-y-auto">
           <SpeedSlider value={prefs.speed} onChange={(speed) => changePrefs({ speed })} t={t} />
 
-          <div role="heading" aria-level={2} className="font-bold text-[#16132b]" style={INK_STYLE}>{t.palette}</div>
+          <div role="heading" aria-level={2} className="font-bold">{t.palette}</div>
           {CATEGORIES.map((cat) => {
             const types = BLOCK_TYPES.filter((type) => SPECS[type].category === cat && !prefs.hidden.includes(type));
             if (types.length === 0) return null;
             return (
               <div key={cat} className="flex flex-col gap-2">
-                <div role="heading" aria-level={3} className="flex items-center gap-2 text-sm font-bold text-[#16132b]" style={INK_STYLE}>
-                  <CategoryIcon category={cat} size={prefs.menu === "l" ? 26 : 20} /> {t.categories[cat]}
+                <div role="heading" aria-level={3} className="flex items-center gap-2 text-sm font-bold">
+                  {t.categories[cat]}
                 </div>
                 {types.map((type) => (
                   <PaletteItem key={type} type={type} t={t} large={prefs.menu === "l"} onPick={() => addBlock(type, null, blocks.length)} />
@@ -627,9 +627,9 @@ function SpeedSlider({ value, onChange, t }: { value: number; onChange: (v: numb
   const last = SPEEDS.length - 1;
   const stationName = t.speedStations[value] ?? "";
   return (
-    <div className="flex flex-col gap-2 rounded-xl border-2 border-dashed border-[#16132b] bg-white/60 p-3">
-      <div className="flex items-center justify-between gap-2">
-        <label htmlFor="scratch-speed" className="flex items-center gap-1.5 font-bold" style={INK_STYLE}>
+    <div className="flex flex-col gap-2 rounded-xl border-2 border-dashed border-[var(--border-soft)] bg-[var(--surface)] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <label htmlFor="scratch-speed" className="flex items-center gap-1.5 font-bold">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffc933" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
           </svg>
@@ -648,7 +648,7 @@ function SpeedSlider({ value, onChange, t }: { value: number; onChange: (v: numb
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         aria-valuetext={stationName}
-        className="w-full accent-[#16132b]"
+        className="w-full accent-[#e9a323]"
       />
       <div className="flex justify-between px-[6px]" aria-hidden="true">
         {SPEEDS.map((_, i) => (
@@ -658,7 +658,7 @@ function SpeedSlider({ value, onChange, t }: { value: number; onChange: (v: numb
           />
         ))}
       </div>
-      <div className="flex justify-between text-xs" style={INK_STYLE}>
+      <div className="flex flex-wrap justify-between gap-2 text-xs">
         <span>← {t.speedFastest}</span>
         <span>{t.speedSlowest} →</span>
       </div>
@@ -670,8 +670,8 @@ function SizeChooser({ label, value, onChange, t }: { label: string; value: Size
   const names: Record<Size, string> = { s: t.sizeS, m: t.sizeM, l: t.sizeL };
   return (
     <div className="flex flex-col gap-2">
-      <div className="font-bold" style={INK_STYLE}>{label}</div>
-      <div className="flex gap-2">
+      <div className="font-bold">{label}</div>
+      <div className="flex flex-wrap gap-2">
         {SIZES.map((s) => (
           <button
             key={s}
@@ -679,7 +679,7 @@ function SizeChooser({ label, value, onChange, t }: { label: string; value: Size
             aria-pressed={value === s}
             onClick={() => onChange(s)}
             style={INK_STYLE}
-            className={`flex-1 rounded-xl border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${value === s ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
+            className={`flex-[1_1_max-content] rounded-xl border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${value === s ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
           >
             {names[s]}
           </button>
@@ -706,7 +706,7 @@ function PaletteItem({ type, t, large, onPick }: { type: BlockType; t: ScratchTe
         {...listeners}
         {...attributes}
         aria-label={t.dragBlock}
-        className="flex cursor-grab touch-none items-center rounded-lg border-2 border-dashed border-[#16132b] px-1"
+        className="paper-ink flex cursor-grab touch-none items-center rounded-lg border-2 border-dashed border-[#16132b] px-1"
       >
         <GripIcon size={14} />
       </span>
@@ -728,14 +728,14 @@ function WorkspaceDrop({
   onClearAll: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-[#16132b] paper-ink p-3">
-      <div className="flex items-center justify-between gap-2">
-        <div role="heading" aria-level={2} className="font-bold text-[#16132b]" style={INK_STYLE}>{t.workspace}</div>
+    <div className="flex flex-col gap-2 rounded-2xl border-2 border-dashed border-[#16132b] scratch-panel p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div role="heading" aria-level={2} className="font-bold">{t.workspace}</div>
         <button
           type="button"
           onClick={onClearAll}
           style={INK_STYLE}
-          className="flex items-center gap-1.5 rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-xs font-bold hover:bg-[#ff8a6b]/40"
+          className="paper-ink flex items-center gap-1.5 rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-xs font-bold hover:bg-[#ff8a6b]/40"
         >
           <TrashIcon size={14} /> {t.clearAll}
         </button>
@@ -781,7 +781,7 @@ function DropZone({ id, big = false, empty = false }: { id: string; big?: boolea
     return (
       <div
         ref={setNodeRef}
-        className={`grid place-items-center rounded-xl border-2 border-dashed border-[#16132b] py-8 text-sm text-[var(--muted)] transition ${isOver ? "bg-[#ffc933]/50" : ""}`}
+        className={`grid place-items-center rounded-xl border-2 border-dashed border-[var(--border-soft)] px-3 py-8 text-sm text-[var(--muted)] transition ${isOver ? "bg-[#ffc933]/50" : ""}`}
       >
         ↓
       </div>
@@ -992,8 +992,8 @@ function ChallengePanel({
   status: "done" | "retry" | null;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border-[3px] border-[#16132b] paper-ink p-3 shadow-[4px_4px_0_#16132b]">
-      <div className="font-bold" style={INK_STYLE}>{t.challengesTitle}</div>
+    <div className="flex flex-col gap-3 rounded-2xl border-[3px] border-[#16132b] scratch-panel p-3 shadow-[4px_4px_0_#16132b]">
+      <div className="font-bold">{t.challengesTitle}</div>
       <div className="flex flex-wrap gap-2">
         {CHALLENGE_IDS.map((id) => (
           <button
@@ -1011,9 +1011,9 @@ function ChallengePanel({
       {selected === null ? (
         <div className="text-sm text-[var(--muted)]">{t.challengeHint}</div>
       ) : (
-        <div className="flex flex-col gap-1 text-sm" style={INK_STYLE}>
+        <div className="flex flex-col gap-1 text-sm">
           <div>{t.challenges[selected]?.goal}</div>
-          {status === "done" && <div className="font-bold text-[#16132b]">✔ {t.challengeDone}</div>}
+          {status === "done" && <div className="font-bold">✔ {t.challengeDone}</div>}
           {status === "retry" && <div className="font-semibold">{t.challengeRetry}</div>}
         </div>
       )}

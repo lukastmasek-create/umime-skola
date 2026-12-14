@@ -43,14 +43,11 @@ export default function StudentFeatureCard({ href, title, text, accent, coverHei
           <StudentArt kind={art} />
           <span className="motion-card-corners" aria-hidden="true" />
         </div>
-        <div className="flex items-end justify-between gap-3 p-5">
-          <div className="flex flex-col gap-2">
-            <h3 id={titleId} className="gcard-title text-lg leading-snug" style={{ fontFamily: "var(--font-heading)" }}>
-              {title}
-            </h3>
-            <p id={descriptionId} className="text-sm leading-relaxed text-[var(--muted)]">{text}</p>
-          </div>
-          <span aria-hidden="true" className="gcard-chip">→</span>
+        <div className="grid gap-2 p-4 sm:p-5">
+          <h3 id={titleId} className="gcard-title text-lg leading-snug" style={{ fontFamily: "var(--font-heading)" }}>
+            {title}
+          </h3>
+          <p id={descriptionId} className="text-sm leading-relaxed text-[var(--muted)]">{text}</p>
         </div>
       </Link>
     </li>

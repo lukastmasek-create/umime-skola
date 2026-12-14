@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { EscapeText } from "@/i18n/escape";
 import type { Locale } from "@/i18n/config";
-import { PxIcon, PxRow } from "@/components/pixel/PixelKit";
+import "../game-entry.css";
+import { PxRow } from "@/components/pixel/PixelKit";
 import { voxelArt } from "./RoomScene";
 
 export type EscapeCard = EscapeText["list"]["rooms"][number] & {
@@ -164,16 +165,12 @@ export function EscapeList({ locale, t, cards }: { locale: Locale; t: EscapeText
                       <Title className="game-library-card-title">{room.name}</Title>
                       <p className="text-sm text-[var(--px-dim)]">{room.description}</p>
                       <div className="game-library-room-meta text-xs font-semibold text-[var(--px-dim)]">
-                        <span className="flex items-center gap-1.5">
-                          <PxRow icon="sword" value={room.difficulty} max={5} label={`${t.difficulty}: ${level} (${room.difficulty}/5)`} />
-                          <span>{level}</span>
+                        <span>
+                          <span className="sr-only">{t.difficulty}: </span>
+                          {level} ({room.difficulty}/5)
                         </span>
-                        <span className="flex items-center gap-1.5">
-                          <PxIcon name="door" scale={2} /> {fill(t.roomsCount, { n: room.roomCount })}
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                          <PxIcon name="hourglass" scale={2} /> {fill(t.minutes, { min: room.minutes })}
-                        </span>
+                        <span>{fill(t.roomsCount, { n: room.roomCount })}</span>
+                        <span>{fill(t.minutes, { min: room.minutes })}</span>
                       </div>
                       <span className="game-library-card-action" aria-hidden={room.available || undefined}>
                         {room.available ? t.play : t.soon} {room.available && <span>→</span>}

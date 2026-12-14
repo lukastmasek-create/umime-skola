@@ -1022,3 +1022,55 @@
   .cardPreview_landscape { width:100%; }
   .treeControls { align-items:stretch; }
 }
+
+/* Public studio tools keep their dark artwork; the private workspaces are unchanged. */
+@media screen {
+  .publicRoot :is(.panel, .searchBar, .input, .select, .graphColumn) { min-width: 0; }
+  .publicRoot :is(.panelHeader, .dataList li, .meterMeta, .graphAxes) { flex-wrap: wrap; }
+  .publicRoot :is(.heroTop, .heroDescription, .panel, .featureFooter) { overflow-wrap: anywhere; }
+  .publicRoot :is(.button, .pillButton, .optionButton, .diagramPart, .selectCard) {
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .publicRoot .heroScene .stageCaption { display: none; }
+  .publicRoot .status { flex-wrap: wrap; border-radius: .65rem; }
+  .publicRoot .readingPaper p { color: inherit; }
+  .publicRoot .readingPaper pre { max-width: 100%; overflow-x: auto; }
+  .publicRoot .readingDark :is(pre, code) { background: #142029; color: #e0dccf; }
+  .publicRoot .readerTop { flex-wrap: wrap; }
+  .publicRoot .readerPages .smallIconButton { width: 44px; height: 44px; }
+  .publicRoot .heroCard { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .publicRoot .eraTimeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    overflow: visible;
+  }
+  .publicRoot .eraTab { min-width: 0; min-height: 64px; }
+  .publicRoot .timelineControl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .publicRoot .timelineControl input { min-width: 0; width: 100%; }
+  .publicRoot .timelineControl .smallIconButton { width: 44px; height: 44px; }
+}
+@media screen and (max-width: 900px) {
+  .publicRoot .careerGraph { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .publicRoot .careerGraph .graphLinks { display: none; }
+  .publicRoot .careerGraph .graphColumn:last-child {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-flow: row wrap;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
+  }
+  .publicRoot .careerGraph .graphColumn:last-child > small { flex: 0 0 100%; }
+}
+@media screen and (max-width: 740px) {
+  .publicRoot .heroCard { grid-template-columns: minmax(0, 1fr); }
+  .publicRoot .timelineControl { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .publicRoot .timelineControl > :last-child { grid-column: 1 / -1; justify-self: start; }
+}
+@media screen and (max-width: 460px) {
+  .publicRoot :is(.kpiGrid, .diagramParts, .cardGrid, .unitConvertRow, .careerGraph) { grid-template-columns: minmax(0, 1fr); }
+  .publicRoot .readingSearch { flex-direction: column; align-items: stretch; }
+  .publicRoot :is(.careerControls, .dictionaryControls, .readingSearch) .searchBar { flex-direction: row; }
+  .publicRoot :is(.careerControls, .dictionaryControls, .readingSearch) .searchBar svg { flex: 0 0 auto; }
+}

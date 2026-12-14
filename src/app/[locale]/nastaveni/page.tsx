@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, type Locale } from "@/i18n/config";
 import { SettingsForm } from "@/components/SettingsForm";
 import { SpaceShell } from "@/components/SpaceShell";
+import "./settings-layout.css";
 
 export default function NastaveniPage({
   params,

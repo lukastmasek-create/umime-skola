@@ -50,7 +50,6 @@ function Icon({ d, className = "h-4 w-4" }: { d: string; className?: string }) {
   );
 }
 const ICON = {
-  search: "M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm10 2-4.3-4.3",
   cart: "M6 6h15l-1.5 9h-12zM6 6 5 3H2m6 17a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01",
   swap: "M7 7h13l-4-4m4 14H7l4 4",
   heart: "M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z",
@@ -199,7 +198,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
     setOwn("all");
   };
 
-  const grid = "grid grid-cols-2 gap-3 md:grid-cols-3";
+  const grid = "grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4";
   const panel = "rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4";
   const heading = "text-sm font-extrabold";
   const pillBtn = `inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-[var(--brand-500)] bg-[var(--surface)] px-3 py-1 text-sm font-extrabold text-[var(--brand-600)] transition-colors hover:bg-[var(--brand-fill)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[var(--surface)] disabled:hover:text-[var(--brand-600)] ${ring}`;
@@ -211,7 +210,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
     <span className="inline-flex items-center gap-1 rounded-full accent-fill px-2.5 py-0.5 text-sm font-extrabold">{n}</span>
   );
   const sectionTitle = (text: string, action?: ReactNode) => (
-    <div className="mb-2 flex items-center justify-between gap-2">
+    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
       <h3 className={heading}>{text}</h3>
       {action}
     </div>
@@ -231,7 +230,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
         aria-pressed={on}
         aria-label={`${on ? c.favRemove : c.favAdd}: ${item.names[locale]}`}
         onClick={() => toggleWish(item.id)}
-        className={`absolute bottom-3 right-3 flex size-[44px] sm:bottom-auto sm:top-3 items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] shadow-sm transition-colors ${on ? "text-[var(--brand-500)]" : "text-[var(--muted)] hover:text-[var(--brand-500)]"} ${ring}`}
+        className={`ml-auto flex size-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] shadow-sm transition-colors ${on ? "text-[var(--brand-500)]" : "text-[var(--muted)] hover:text-[var(--brand-500)]"} ${ring}`}
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
           <path d={ICON.heart} />
@@ -241,9 +240,9 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   };
   const topBadge = (item: ShopItem) =>
     item.tag === "popular" ? (
-      <span className="absolute left-3 top-3 rounded-md accent-fill px-2 py-0.5 text-xs font-extrabold">{c.topItem}</span>
+      <span className="max-w-full rounded-md accent-fill px-2 py-0.5 text-xs font-extrabold">{c.topItem}</span>
     ) : item.tag === "new" ? (
-      <span className="absolute left-3 top-3 rounded-md bg-[var(--brand-fill)] px-2 py-0.5 text-xs font-extrabold text-white">{c.tags.new}</span>
+      <span className="max-w-full rounded-md bg-[var(--brand-fill)] px-2 py-0.5 text-xs font-extrabold text-white">{c.tags.new}</span>
     ) : null;
 
   const tabNames: Tab[] = ["offers", "mine", "sell", "history"];
@@ -254,23 +253,22 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-3xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3 shadow-[0_4px_0_var(--shadow-ink)] sm:p-4">
+    <div className="flex min-w-0 flex-col gap-4 rounded-3xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3 wrap-anywhere shadow-[0_4px_0_var(--shadow-ink)] sm:p-4">
       {/* horní lišta */}
-      <div className="flex flex-col gap-3 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 lg:flex-row lg:items-center">
-        <label className="relative block lg:w-72">
-          <span className="sr-only">{c.search}</span>
-          <Icon d={ICON.search} className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
+      <div className="flex flex-col gap-3 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 lg:flex-row lg:flex-wrap lg:items-end">
+        <label className="grid min-w-0 gap-2 lg:w-72">
+          <span className="text-sm font-bold">{c.search}</span>
           <input
             ref={searchRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={c.search}
-            className={`w-full rounded-full bg-[var(--surface-muted)] py-2 pl-9 pr-3 text-sm ${ring}`}
+            placeholder={siteSearch.submit[locale]}
+            className={`min-h-11 w-full min-w-0 rounded-xl border border-[var(--field-border)] bg-[var(--surface-muted)] px-3 py-2 text-sm ${ring}`}
           />
         </label>
-        <div className="flex flex-1 flex-wrap gap-1 lg:justify-end">
-          <div role="tablist" aria-label={t.title} className="flex min-w-0 flex-wrap gap-1">
+        <div className="flex min-w-0 flex-wrap gap-2 lg:flex-1 lg:justify-end">
+          <div role="tablist" aria-label={t.title} className="flex min-w-0 flex-wrap gap-2">
           {tabNames.map((k) => (
             <button
               key={k}
@@ -294,7 +292,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 selectView(next);
                 document.getElementById(`${viewId}-tab-${next}`)?.focus();
               }}
-              className={`min-h-11 rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${tab === k ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
+              className={`min-h-11 grow rounded-xl px-3 py-1.5 text-sm font-bold transition-colors ${tab === k ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
             >
               {t.tabs[k]}
               {k === "mine" && mine.length > 0 && <span className="ml-1.5 rounded-full accent-fill px-1.5 py-0.5 text-xs">{mine.length}</span>}
@@ -355,7 +353,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
               type="button"
               aria-pressed={cat === k}
               onClick={() => setCat(k)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-bold transition-colors ${cat === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)] hover:bg-[var(--brand-100)]"} ${ring}`}
+              className={`inline-flex min-h-11 grow items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition-colors ${cat === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)] hover:bg-[var(--brand-100)]"} ${ring}`}
             >
               {catLabel(k)}
               {k !== "bundles" && <span className="text-xs opacity-70">{countIn(k)}</span>}
@@ -365,7 +363,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
       )}
 
       {tab === "offers" && (
-        <div className="grid gap-3 lg:grid-cols-[17rem_1fr] lg:items-start">
+        <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
           {cat !== "bundles" && (
             <aside className="flex flex-col gap-3">
               <button
@@ -440,7 +438,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                         type="button"
                         aria-pressed={tag === k}
                         onClick={() => setTag(k)}
-                        className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${tag === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] hover:bg-[var(--brand-100)]"} ${ring}`}
+                        className={`min-h-11 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${tag === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] hover:bg-[var(--brand-100)]"} ${ring}`}
                       >
                         {c.tags[k]}
                       </button>
@@ -457,7 +455,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                       const n = worldCount(w);
                       return (
                         <li key={w}>
-                          <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold">
+                          <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold">
                             <input
                               type="checkbox"
                               checked={on}
@@ -595,26 +593,21 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                       const blocked = busy || !loggedIn || have || (want ? !canGive.has(want.id) : (shop?.points ?? 0) < o.price);
                       return (
                         <article key={o.id} className={gameCard(itemWorld(item.id))}>
-                          <div className="relative">
-                            <Preview item={item} locale={locale} avatar={avatar} heightClass="h-36" plain />
+                          <div className="flex flex-wrap items-center gap-2">
                             {topBadge(item)}
                             {heart(item)}
                           </div>
-                          <div className="mt-auto flex flex-col gap-1 pt-3">
-                            <h3 className="truncate text-lg font-bold leading-tight">{item.names[locale]}</h3>
-                            <p className="flex max-w-full items-center gap-1.5 text-xs text-white/75">
-                              <span aria-hidden className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white/25 text-xs font-bold text-white">
-                                {o.seller.slice(0, 1).toUpperCase()}
-                              </span>
-                              <span className="truncate">{t.seller.replace("{name}", o.seller)}</span>
-                            </p>
-                            {want && <p className="truncate text-xs font-bold text-white/90">{c.wants.replace("{name}", want.names[locale])}</p>}
+                          <Preview item={item} locale={locale} avatar={avatar} heightClass="min-h-36" plain />
+                          <div className="mt-3 flex flex-1 flex-col gap-2 rounded-xl bg-[#101933]/90 p-3">
+                            <h3 className="text-lg font-bold leading-snug">{item.names[locale]}</h3>
+                            <p className="text-sm text-white/90">{t.seller.replace("{name}", o.seller)}</p>
+                            {want && <p className="text-sm font-bold text-white/90">{c.wants.replace("{name}", want.names[locale])}</p>}
                             <button
                               type="button"
                               disabled={blocked}
                               aria-label={`${have ? t.owned : want ? t.swap.button : t.buy}: ${item.names[locale]}${want ? "" : ` (${o.price})`}`}
                               onClick={() => act({ action: "buy", id: o.id, seller: o.sellerId }, want ? t.swap.done : t.done.buy)}
-                              className="market-btn mt-2 self-start"
+                              className="market-btn mt-auto min-h-11 self-start"
                             >
                               {have ? (
                                 t.owned
@@ -832,7 +825,7 @@ function BundleCard({
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] shadow-[0_3px_0_var(--shadow-ink)]">
       <div className="p-2">
-        <div className="flex h-28 items-center justify-center rounded-xl border-2 border-[var(--edge)] px-3 text-center text-lg font-extrabold text-[#16132b]" style={{ background: bundle.color }}>
+        <div className="flex min-h-28 items-center justify-center rounded-xl border-2 border-[var(--edge)] p-3 text-center text-lg font-extrabold text-[#16132b]" style={{ background: bundle.color }}>
           {bundle.names[locale]}
         </div>
       </div>
@@ -846,7 +839,7 @@ function BundleCard({
           ))}
         </ul>
         {!done && saved > 0 && <p className="text-xs text-[var(--muted)]">{text.bundleSave.replace("{n}", String(saved))}</p>}
-        <button type="button" disabled={disabled} onClick={onBuy} className={`${pillBtn} mt-auto`}>
+        <button type="button" disabled={disabled} onClick={onBuy} className={`${pillBtn} mt-auto min-h-11`}>
           {done ? text.bundleOwned : `${text.bundleBuy} · ${price}`}
         </button>
       </div>

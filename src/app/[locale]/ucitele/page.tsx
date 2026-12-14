@@ -32,21 +32,21 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
   const heading = { fontFamily: "var(--font-heading)" };
 
   return (
-    <>
-      <PageBackdrop variant="blueprint" />
+    <div className="audience-page">
+      <PageBackdrop variant="blueprint" tone="dark" />
       {/* Hlavní blok stránky */}
       <section className="zone zone-tech text-[#f6f1e4] [--muted:#e0e0ef] [--success-text:#92f0bf]">
-        <div className="mx-auto max-w-4xl px-4 pb-20 pt-14 text-center sm:px-6 sm:pt-20">
+        <div className="mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-14">
           <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{t.nav}</p>
-          <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl" style={heading}>
+          <h1 className="mb-4 text-3xl font-bold text-balance sm:text-5xl" style={heading}>
             {intro.title}
           </h1>
-          <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{intro.subtitle}</p>
-          <div className="flex flex-col items-center gap-2">
+          <p className="mx-auto mb-6 max-w-2xl text-base leading-relaxed sm:text-lg text-[var(--muted)]">{intro.subtitle}</p>
+          <div className="flex flex-col items-center gap-4">
             <Link href={`/${locale}/hrat-spolecne/nova`} className="btn-bouncy btn-cta btn-primary btn-lg">
               {intro.quiz}
             </Link>
-            <TeacherCta locale={locale as Locale} className="btn-bouncy btn-secondary">
+            <TeacherCta locale={locale as Locale} className="btn-bouncy btn-secondary btn-lg">
               {t.cta}
             </TeacherCta>
             <p className="text-sm text-[var(--muted)]">{t.ctaHint}</p>
@@ -62,11 +62,11 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
         <style>{".gc-item{opacity:1!important;transform:none!important}"}</style>
       </noscript>
 
-      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         {/* Tři kroky jako zvýrazněné karty; prostřední je vybraná */}
         <section className="mb-16">
           <p className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{t.stepsTitle}</p>
-          <ol className="gcard-cycle mt-8 grid gap-6 md:grid-cols-3">
+          <ol className="gcard-cycle mt-8 grid gap-6 lg:grid-cols-3">
             {t.steps.map((step, i) => {
               const featured = i === 1;
               return (
@@ -74,18 +74,18 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
                   key={step.title}
                   index={i}
                   accent={ACCENTS[i]}
-                  className={`relative flex h-full flex-col pb-6 ${featured ? "gcard-on md:-translate-y-4" : ""}`}
+                  className={`audience-step relative h-full ${featured ? "gcard-on" : ""}`}
                 >
-                  <div className="gcard-cover mb-5" style={{ height: 150 }}>
+                  <div className="gcard-cover h-[150px]">
                     <TeacherArt kind={STEP_ART[i]} />
                   </div>
-                  <span aria-hidden className="gcard-num absolute right-5 top-4 text-4xl opacity-90">
-                    {i + 1}
-                  </span>
-                  <h2 className="mb-2 px-6 text-xl font-bold" style={heading}>
-                    {step.title}
-                  </h2>
-                  <p className="px-6 text-sm leading-relaxed text-[var(--muted)]">{step.text}</p>
+                  <div className="min-w-0 p-4 sm:p-5">
+                    <h2 className="mb-2 flex items-center gap-3 text-xl font-bold" style={heading}>
+                      <span aria-hidden className="audience-step-number">{i + 1}</span>
+                      {step.title}
+                    </h2>
+                    <p className="text-sm leading-relaxed text-[var(--muted)]">{step.text}</p>
+                  </div>
                 </LiveCardItem>
               );
             })}
@@ -110,7 +110,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
           <h2 className="mb-5 text-xl font-bold sm:text-2xl" style={heading}>{intro.screenshots}</h2>
           <div className="grid items-start gap-6 sm:grid-cols-2">
             {screenshots.map(({ caption, ...image }) => (
-              <figure key={image.src}>
+              <figure key={image.src} className="audience-note">
                 <Image {...image} alt="" sizes="(min-width: 896px) 420px, (min-width: 640px) 50vw, 100vw" className="h-auto w-full rounded-xl" />
                 <figcaption className="mt-2 text-sm text-[var(--muted)]">{caption}</figcaption>
               </figure>
@@ -118,7 +118,7 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
           </div>
         </section>
 
-        <section className="mb-12">
+        <section className="audience-note mb-12">
           <h2 id="ceny" tabIndex={-1} className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.costsTitle}</h2>
           <p className="mb-2 text-[var(--muted)]">{intro.free}</p>
           <p className="text-[var(--muted)]">{intro.paid}</p>
@@ -145,21 +145,21 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
           <h2 id="faq" tabIndex={-1} className="mb-5 text-xl font-bold sm:text-2xl" style={heading}>
             {t.faqTitle}
           </h2>
-          <div className="grid gap-3">
+          <div className="grid gap-4">
             {t.faq.map((item) => (
               <FaqItem key={item.q} q={item.q} a={item.a} />
             ))}
           </div>
         </section>
 
-        <section className="mb-12">
+        <section className="audience-note mb-12">
           <h2 className="mb-3 text-xl font-bold sm:text-2xl" style={heading}>{intro.operatorTitle}</h2>
           <p className="mb-3 text-[var(--muted)]">{intro.operator}</p>
           <Link href={`/${locale}/kontakt`} className="audience-help-link">{intro.contact}</Link>
         </section>
 
         {/* Závěrečný CTA pás */}
-        <section className="gcard flex flex-col items-center gap-4 p-8 text-center" style={{ ["--gc" as string]: "#6ee7b7" }}>
+        <section className="gcard flex flex-col items-center gap-4 p-4 text-center sm:p-8" style={{ ["--gc" as string]: "#6ee7b7" }}>
           <p className="max-w-xl text-base text-[var(--muted)]">{t.ctaHint}</p>
           <TeacherCta locale={locale as Locale} className="btn-bouncy btn-cta btn-primary btn-lg">
             {t.cta}
@@ -172,6 +172,6 @@ export default async function TeachersPage({ params }: { params: Promise<{ local
           </Link>
         </div>
       </div>
-    </>
+    </div>
   );
 }

@@ -87,7 +87,14 @@
   margin-block: 1.75rem 0;
 }
 
-.leaderboard-stage-fallback .pill { max-inline-size: min(7rem, 23cqw); }
+/* The full names are listed below the arena. Keep the podium labels on stage. */
+.leaderboard-stage-fallback .pill {
+  display: block;
+  max-inline-size: min(7rem, 23cqw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .leaderboard-stage-fallback .podium-figure {
   max-block-size: 24cqh;
@@ -202,8 +209,17 @@
 .arena-inspector-model { position: relative; min-height: clamp(17rem, 48svh, 29rem); isolation: isolate; overflow: hidden; border: 1px solid var(--board-line); border-radius: .75rem; background: radial-gradient(ellipse at 50% 62%, #6683a3 0%, #39496b 35%, #131b35 78%); }
 .arena-inspector-note { color: var(--board-copy); font-size: var(--type-small); }
 .arena-profile-link { align-self: flex-start; }
-.arena-refresh { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
-.arena-refresh > span { font-size: var(--type-small); color: var(--muted); }
+.arena-refresh {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+  padding: .75rem;
+  border: 1px solid var(--board-line);
+  border-radius: var(--radius-card);
+  background: var(--board-inset);
+}
+.arena-refresh > span { font-size: var(--type-small); color: var(--board-copy); }
 .arena-league { margin-inline: 0; border-radius: var(--radius-card); }
 .arena-league-hero { padding: clamp(.85rem, 2.5vw, 1.4rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; justify-items: start; border-radius: var(--radius-card) var(--radius-card) 0 0; background: radial-gradient(ellipse at 90% 15%, color-mix(in srgb, #ffc933 18%, transparent), transparent 70%); }
 .arena-league-list { padding: 0 1rem 1rem; display: grid; gap: .45rem; }
@@ -214,17 +230,18 @@
 .arena-league-list small { grid-column: 2 / -1; color: var(--board-gold); font-size: var(--type-small); }
 .arena-league-rank { color: var(--board-gold); font-weight: 800; font-variant-numeric: tabular-nums; }
 @media (max-width: 39.99rem) {
-  .leaderboard-controls { gap: .65rem; }
+  .leaderboard-controls { gap: 1rem; }
+  .leaderboard-main-filters .leaderboard-filter,
+  .arena-refresh .arena-control,
+  .arena-heading-strip .arena-control { flex: 1 1 auto; padding-block: .55rem; }
   .leaderboard-escape-filters nav + nav { flex-basis: 100%; padding-inline-start: 0; border: 0; }
   .arena-refresh > span { flex-basis: 100%; }
   .leaderboard-stage { flex-basis: max(19rem, 43svh); }
-  .arena-heading-strip .arena-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); inline-size: 100%; }
-  .arena-heading-strip .arena-volume { justify-content: center; }
+  .arena-heading-strip .arena-toolbar { inline-size: 100%; }
+  .arena-heading-strip .arena-volume { flex-basis: 100%; gap: .75rem; }
+  .arena-heading-strip .arena-volume input { flex: 1; }
   .arena-inspector-model { min-height: 17rem; }
   .arena-league-list { padding-inline: .6rem; }
-}
-@media (max-width: 30rem) {
-  .leaderboard-main-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .leaderboard-page *, .leaderboard-page *::before, .leaderboard-page *::after { scroll-behavior: auto !important; } }
 
@@ -246,7 +263,7 @@
 .arena-season-form { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); margin-block-start: 1rem; }
 .arena-season-form > p, .arena-season-form > button { grid-column: 1 / -1; }
 .arena-volume { display: flex; align-items: center; gap: .4rem; color: var(--board-copy); font-size: var(--type-small); max-inline-size: 100%; }
-.arena-volume input { inline-size: 5rem; min-inline-size: 0; accent-color: var(--board-gold); }
+.arena-volume input { inline-size: 6rem; min-inline-size: 0; min-block-size: 44px; accent-color: var(--board-gold); }
 .arena-retry { position: absolute; z-index: 3; bottom: .7rem; right: .7rem; }
 .arena-competition-stage { display: flex; flex-direction: column; min-width: 0; --leaderboard-gutter: .6rem; margin-block: .35rem .75rem; }
 .arena-season .arena-competition-stage { --leaderboard-gutter: 0px; }
@@ -284,9 +301,17 @@
 .arena-achievement small { font-size: var(--type-small); color: var(--board-copy); }
 @media(max-width:39.99rem) {
   .arena-competition-stage .leaderboard-stage { flex-basis: max(18rem,40svh); }
-  .arena-ranking-list li { display: grid; grid-template-columns: 2.15rem auto minmax(0, 1fr); gap: .2rem .4rem; padding: .4rem; }
+  .arena-ranking-list li { display: grid; grid-template-columns: 2.15rem auto minmax(0, 1fr); gap: .45rem .6rem; padding: .7rem; }
   .arena-rank-number, .arena-rank-avatar { grid-row: span 2; }
   .arena-rank-meta { grid-column: 3; justify-content: start; max-inline-size: none; }
+}
+@media (max-width: 26rem) {
+  .arena-season-medallion { display: none; }
+  .arena-ranking-list li { grid-template-columns: auto minmax(0, 1fr); }
+  .arena-rank-number, .arena-rank-avatar { grid-column: 1; justify-self: center; }
+  .arena-rank-number { grid-row: 1; }
+  .arena-rank-avatar { grid-row: 2; }
+  .arena-rank-meta { grid-column: 2; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .arena-ranking-list li:focus-within .arena-rank-avatar { animation: arena-mini-cheer var(--dur-slow) var(--ease-out) both; }

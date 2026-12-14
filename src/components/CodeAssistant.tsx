@@ -67,7 +67,7 @@ export function CodeAssistant() {
   }
 
   return (
-    <div className="sk-ai fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="sk-ai fixed bottom-3 right-3 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {open && (
           <motion.section
@@ -78,9 +78,9 @@ export function CodeAssistant() {
             animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.22 }}
-            className="flex max-h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border-2 border-[var(--sketch-ink)] bg-[#1e1b3a] text-[#f6f1e4] shadow-[6px_6px_0_var(--shadow-ink)]"
+            className="flex max-h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-y-auto overscroll-contain rounded-2xl border-2 border-[var(--sketch-ink)] bg-[#1e1b3a] text-[#f6f1e4] shadow-[6px_6px_0_var(--shadow-ink)]"
           >
-            <header className="flex items-center gap-2 border-b border-[#35305f] bg-[#16132b] px-4 py-2.5">
+            <header className="flex shrink-0 items-center gap-2 border-b border-[#35305f] bg-[#16132b] px-4 py-2.5">
               <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#ffc933] bg-[#221e44]">
                 <SketchIcon kind="sparkle" size={16} />
               </span>
@@ -118,7 +118,7 @@ export function CodeAssistant() {
               {error && <p className="text-[#ff9bd2]" role="alert">{error}</p>}
             </div>
 
-            <div className="border-t border-[#35305f] p-3">
+            <div className="shrink-0 border-t border-[#35305f] p-3">
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {QUICK.map((q) => (
                   <button key={q} type="button" disabled={busy} onClick={() => void ask(q)} className="rounded-full border border-[#35305f] bg-[#221e44] px-2.5 py-1 text-xs font-bold text-[#cfc8e4] hover:border-[#8d99ff] disabled:opacity-50">
@@ -152,10 +152,10 @@ export function CodeAssistant() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full border-2 border-[var(--sketch-ink)] accent-fill [--control-accent:#ffc933] px-4 py-3 text-sm font-extrabold shadow-[4px_4px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+        className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-[var(--sketch-ink)] accent-fill [--control-accent:#ffc933] px-3 py-2 text-sm font-extrabold sm:px-4 sm:py-3 shadow-[4px_4px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
       >
-        <SketchIcon kind="sparkle" size={18} />
-        {open ? "Zavřít" : "AI pomocník"}
+        <span aria-hidden="true" className="sm:hidden">{open ? "×" : "AI"}</span>
+        <span className="sr-only sm:not-sr-only">{open ? "Zavřít" : "AI pomocník"}</span>
       </button>
     </div>
   );

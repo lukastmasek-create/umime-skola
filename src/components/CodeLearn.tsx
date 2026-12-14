@@ -85,12 +85,12 @@ export function CodeLearn() {
         <span className="h-3 w-3 rounded-full bg-[#ff5a3c]" aria-hidden />
         <span className="h-3 w-3 rounded-full bg-[#ffc933]" aria-hidden />
         <span className="h-3 w-3 rounded-full bg-[#17a864]" aria-hidden />
-        <span className="ml-3 truncate font-mono text-xs text-[#9d96bf]">umime-skola / {file.name}</span>
+        <span className="ml-3 font-mono text-xs text-[#9d96bf]">umime-skola / {file.name}</span>
       </div>
 
       <div className="flex flex-col lg:flex-row">
         {/* Průzkumník souborů */}
-        <nav className="flex gap-1 overflow-x-auto border-b border-[#35305f] bg-[#221e44] p-2 lg:w-44 lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r" aria-label="Soubory">
+        <nav className="flex flex-wrap gap-1 border-b border-[#35305f] bg-[#221e44] p-2 lg:w-48 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r" aria-label="Soubory">
           {CODE_FILES.map((f, i) => {
             const active = i === fileIdx;
             return (
@@ -99,7 +99,7 @@ export function CodeLearn() {
                 type="button"
                 onClick={() => pickFile(i)}
                 aria-pressed={active}
-                className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm transition-colors ${
+                className={`flex min-w-0 items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm transition-colors ${
                   active ? "bg-[#353b86] text-white" : "text-[#cfc8e4] hover:bg-[#2c2a52]"
                 }`}
               >
@@ -112,7 +112,7 @@ export function CodeLearn() {
 
         {/* Editor */}
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-3 border-b border-[#35305f] px-4 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#35305f] px-4 py-2">
             <span className="text-xs text-[#9d96bf]">Klikni na řádek s ikonkou, nebo nech přehrát.</span>
             <button
               type="button"
@@ -128,7 +128,7 @@ export function CodeLearn() {
               const active = line === i;
               const clickable = !!l.explain;
               return (
-                <div key={`${file.name}-${i}`} className="flex">
+                <div key={`${file.name}-${i}`} className="flex min-w-full max-sm:w-max">
                   <span className="w-10 shrink-0 select-none pr-3 text-right text-[#bbb5d8]">{i + 1}</span>
                   <button
                     type="button"
@@ -138,7 +138,7 @@ export function CodeLearn() {
                       setLine(i);
                     }}
                     aria-current={active ? "step" : undefined}
-                    className={`relative min-w-0 flex-1 whitespace-pre py-0 pr-7 text-left ${clickable ? "cursor-pointer" : "cursor-default"}`}
+                    className={`code-line relative min-w-0 flex-1 py-0 pr-7 text-left ${clickable ? "cursor-pointer" : "cursor-default"}`}
                   >
                     {active && (
                       <motion.span
@@ -148,7 +148,7 @@ export function CodeLearn() {
                         aria-hidden
                       />
                     )}
-                    <span className={active ? "relative underline decoration-2 underline-offset-4" : "relative"}>{tokenize(l.code)}</span>
+                    <span className="relative">{tokenize(l.code)}</span>
                     {clickable && (
                       <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[#ffc933]" aria-hidden>
                         <SketchIcon kind="sparkle" size={12} />

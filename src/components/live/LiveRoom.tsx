@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import "../game-entry.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { fmt, getLiveText, type LiveText } from "@/i18n/live";
 import { tr8, type Locale } from "@/i18n/config";
@@ -30,7 +31,7 @@ function RoomError({ locale, error }: { locale: Locale; error: string }) {
   }, []);
 
   return (
-    <div className="card mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
+    <div className="live-join card mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
       <h1 ref={heading} tabIndex={-1} className="scroll-mt-24 rounded-sm text-lg font-semibold focus:outline-2 focus:outline-offset-4 focus:outline-current">
         {errorText(t, error)}
       </h1>
@@ -73,11 +74,11 @@ function JoinForm({ locale, pin }: { locale: Locale; pin: string }) {
   if (error === "room-not-found") return <RoomError locale={locale} error={error} />;
 
   return (
-    <form onSubmit={submit} className="card mx-auto flex max-w-md flex-col gap-4 p-4 sm:p-6">
+    <form onSubmit={submit} className="live-join card mx-auto flex max-w-md flex-col gap-4 p-4 sm:p-6">
       <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         {t.join.title}
       </h1>
-      <p className="text-center font-mono text-3xl font-extrabold tracking-[0.3em]">{pin}</p>
+      <p className="guest-pin text-center font-mono text-3xl font-extrabold">{pin}</p>
       {loggedIn ? (
         <p className="text-sm text-[var(--muted)]">{fmt(t.join.loggedInAs, { name: loggedIn.name ?? "" })}</p>
       ) : (
@@ -115,7 +116,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
   if (identity === undefined) return null;
   if (!identity)
     return (
-      <div className="arena-stage px-3 py-6 sm:px-4 sm:py-16">
+      <div className="live-join-stage arena-stage px-3 py-6 sm:px-4 sm:py-16">
         <JoinForm locale={locale} pin={pin} />
       </div>
     );
@@ -123,7 +124,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
   if (error === "room-not-found") return <RoomError locale={locale} error={error} />;
   if (error === "unauthorized") {
     return (
-      <div className="card mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
+      <div className="live-join card mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
         <p className="font-semibold">{errorText(t, error)}</p>
         <button
           type="button"

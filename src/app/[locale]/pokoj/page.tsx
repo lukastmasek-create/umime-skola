@@ -22,10 +22,12 @@ export default async function Page({
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
       <PageBackdrop variant="night-forest" />
-      <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        {t.title}
-      </h1>
-      <p className="mb-8 max-w-2xl text-[var(--muted)]">{t.subtitle}</p>
+      <header className="card mb-6 grid gap-2 p-5 sm:p-6">
+        <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          {t.title}
+        </h1>
+        <p className="max-w-2xl text-[var(--muted)]">{t.subtitle}</p>
+      </header>
       <RoomView locale={locale as Locale} initialTab={tab === "cards" ? "cards" : "room"} />
     </div>
   );

@@ -18,7 +18,6 @@ import {
   validateContact,
 } from "@/lib/contact";
 
-const ICON: Record<ContactCategory, string> = { support: "", partner: "", school: "" };
 const input = "w-full scroll-mt-24 rounded-xl border-2 bg-[var(--surface)] px-3 py-2 text-sm";
 
 const messageMinimum = tr8(
@@ -136,9 +135,6 @@ export function ContactForm({
   if (status.kind === "sent") {
     return (
       <section className="card flex flex-col items-start gap-3 p-6" aria-labelledby={`${formId}-success`}>
-        <p className="text-4xl" aria-hidden>
-          
-        </p>
         <h2 id={`${formId}-success`} ref={successHeading} tabIndex={-1} className="scroll-mt-24 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.successTitle}
         </h2>
@@ -172,7 +168,7 @@ export function ContactForm({
         <h2 id="contact-step-1" ref={categoryHeading} tabIndex={-1} className="scroll-mt-24 text-lg font-bold">
           {t.step.category}
         </h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="contact-options">
           {CONTACT_CATEGORIES.map((c) => {
             const active = category === c;
             return (
@@ -181,12 +177,9 @@ export function ContactForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => pickCategory(c)}
-                className={`card card-hover flex flex-col items-start gap-1.5 p-4 text-left ${active ? "!border-[var(--brand-500)] ring-2 ring-[var(--brand-500)]" : ""}`}
+                className="contact-option"
               >
-                <span className="text-3xl" aria-hidden>
-                  {ICON[c]}
-                </span>
-                <span className={`font-bold${active ? " underline decoration-2 underline-offset-4" : ""}`}>{t.categories[c].title}</span>
+                <span className="font-bold">{t.categories[c].title}</span>
                 <span className="text-xs text-[var(--muted)]">{t.categories[c].hint}</span>
               </button>
             );
@@ -199,7 +192,7 @@ export function ContactForm({
           <h2 id="contact-step-2" className="text-lg font-bold">
             {t.step.topic}
           </h2>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="contact-options">
             {topicsOf(category).map((x) => {
               const active = topic === x.id;
               return (
@@ -211,9 +204,9 @@ export function ContactForm({
                     setTopic(x.id);
                     setStatus({ kind: "idle" });
                   }}
-                  className={`flex flex-col items-start gap-1 rounded-xl border-2 bg-[var(--surface)] p-3 text-left transition-colors ${active ? "border-[var(--brand-500)] bg-[var(--surface-muted)]" : "border-[var(--border-soft)] hover:border-[var(--edge)]"}`}
+                  className="contact-option"
                 >
-                  <span className={`text-sm font-bold${active ? " underline decoration-2 underline-offset-4" : ""}`}>{t.topics[x.id].title}</span>
+                  <span className="font-bold">{t.topics[x.id].title}</span>
                   <span className="text-xs text-[var(--muted)]">{t.topics[x.id].hint}</span>
                 </button>
               );
@@ -228,14 +221,14 @@ export function ContactForm({
             <h2 id="contact-step-3" className="text-lg font-bold">
               {t.step.details}
             </h2>
-            <span className="pill bg-[var(--surface-muted)] px-2.5 py-1 text-xs">
-              {ICON[def.category]} {t.categories[def.category].title}
+            <span className="contact-selection">
+              {t.categories[def.category].title}
               {topicsOf(def.category).length > 1 ? ` · ${t.topics[def.id].title}` : ""}
             </span>
           </div>
           {topicsOf(def.category).length === 1 && <p className="-mt-2 text-sm text-[var(--muted)]">{t.topics[def.id].hint}</p>}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="contact-fields grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1 text-sm font-medium">
               {t.name}
               <input className={fieldClass("name")} value={name} onChange={(e) => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="name" required {...fieldAttributes("name")} />

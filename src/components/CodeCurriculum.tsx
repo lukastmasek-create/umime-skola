@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { SketchIcon } from "@/components/SketchIcons";
 import { tokenize } from "@/components/CodeLearn";
 import { CURRICULUM, LEARNING_PLAN, type Block } from "@/lib/code-curriculum";
 import { EXERCISES, LANG_LABEL } from "@/lib/code-exercises";
@@ -79,7 +78,6 @@ export function CodeCurriculum() {
           className="flex w-full items-center justify-between gap-3 text-left"
         >
           <span className="flex items-center gap-3">
-            <SketchIcon kind="rocket" size={26} />
             <span>
               <span className="block text-lg font-bold text-white">Učební plán: od čeho začít</span>
               <span className="block text-sm text-[#cfc8e4]">Jdi krok za krokem. Další krok začni, až zvládneš projekt předchozího.</span>
@@ -103,7 +101,7 @@ export function CodeCurriculum() {
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="flex gap-3 rounded-xl border-2 border-[#35305f] bg-[#221e44] p-3"
+                  className="flex flex-col gap-3 rounded-xl sm:flex-row border-2 border-[#35305f] bg-[#221e44] p-3"
                 >
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[#16132b] accent-fill [--control-accent:#ffc933] font-extrabold">
                     {s.step}
@@ -127,13 +125,13 @@ export function CodeCurriculum() {
                             }}
                             className="rounded-md border-2 border-[#8d99ff] px-2 py-0.5 font-bold text-[#d6dcff] hover:bg-[#2c2a52]"
                           >
-                            <span className="inline-flex items-center gap-1.5"><SketchIcon kind="study" size={14} />{sec.title}</span>
+                            {sec.title}
                           </button>
                         ) : null;
                       })}
                       {s.project && (
                         <a href="#cviceni" className="rounded-md border-2 border-[#17a864] px-2 py-0.5 font-bold text-[#b8f5d6] hover:bg-[#0f2a20]">
-                          <span className="inline-flex items-center gap-1.5"><SketchIcon kind="gear" size={14} />Projekt: {TITLE_BY_ID[s.project] ?? s.project}</span>
+                          Projekt: {TITLE_BY_ID[s.project] ?? s.project}
                         </a>
                       )}
                     </div>

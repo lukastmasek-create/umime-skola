@@ -7,12 +7,11 @@ import { PixelIcon } from "@/components/HomePixelArt";
 import "../home-pixel.css";
 import "../home-motion.css";
 import "@/components/home-forest-world.css";
+import "@/components/public-info.css";
 import { HomeCountUp } from "@/components/HomeCountUp";
 import { FaqItem } from "@/components/FaqItem";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
-import { PcardTape } from "@/components/PcardArt";
-import { HangIcon } from "@/components/HangDecor";
 import { ResultsPreview } from "@/components/ResultsPreview";
 import { HomeFx } from "@/components/HomeFx";
 import { getHomeText } from "@/i18n/home";
@@ -49,7 +48,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   ];
 
   return (
-    <div className="space-page home-px">
+    <div className="space-page home-px about-page">
       <HomeForestBackdrop />
       <ReturnNudgeSlot />
       <HomeFx />
@@ -66,8 +65,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <p className="about-lead">{h.about.lead}</p>
             </div>
             <aside className="about-note reveal" style={{ ["--ac" as string]: TILE_COLORS[0] }}>
-              <PcardTape />
-              <span className="about-note-ic"><HangIcon kind="flag" size={22} /></span>
               <h2 style={heading}>{h.about.why.title}</h2>
               <p>{h.about.why.text}</p>
             </aside>
@@ -86,14 +83,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             {h.about.points.map((point, i) => (
               <li key={point.title} className="about-point reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length], ["--i" as string]: i }}>
                 <span className="about-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <span className="about-pic"><HangIcon kind={(["bulb", "bolt", "star"] as const)[i % 3]} size={22} /></span>
                 <h2 style={heading}>{point.title}</h2>
                 <p>{point.text}</p>
               </li>
             ))}
             <li className="about-point reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[3], ["--i" as string]: 3 }}>
               <span className="about-num" aria-hidden>{String(h.about.points.length + 1).padStart(2, "0")}</span>
-              <span className="about-pic"><HangIcon kind="search" size={22} /></span>
               <h2 style={heading}>{h.about.problem.title}</h2>
               <p>{h.about.problem.text}</p>
             </li>
@@ -114,7 +109,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </ul>
 
           <div className="about-contact reveal">
-            <span className="about-pic"><HangIcon kind="pulse" size={22} /></span>
             <div className="about-contact-txt">
               <a href={`mailto:${h.about.email}`}>{h.about.email}</a>
             </div>
@@ -128,7 +122,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* Pro učitele */}
       <section id="pro-ucitele" className="zone hp-z4 home-anchor">
         <div className="lobby-panel relative z-10">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+          <div className="about-teacher-grid">
             <div>
               <p className="reveal mb-2 text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{a.teachers.eyebrow}</p>
               <div className="reveal hp-head mb-4">
@@ -138,9 +132,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 </h2>
               </div>
               <p className="reveal mb-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{a.teachers.lead}</p>
-              <ul className="gcard-cycle grid gap-3 sm:grid-cols-2">
+              <ul className="gcard-cycle about-benefits">
                 {a.teachers.points.map((point, i) => (
-                  <li key={point.title} className="reveal reveal-stagger gcard gcard-hover home-tpoint p-4" style={{ ["--i" as string]: i % 2 }}>
+                  <li key={point.title} className="reveal reveal-stagger gcard home-tpoint" style={{ ["--i" as string]: i % 2 }}>
                     <span className="home-tpoint-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="gcard-title mb-1">{point.title}</h3>
                     <p className="text-sm leading-relaxed text-[var(--muted)]">{point.text}</p>

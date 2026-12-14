@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import "./public-info.css";
 
 const TEXT: Record<Locale, { title: string; body: string; home: string; courses: string }> = {
   ...withFallbacks({
@@ -66,26 +67,28 @@ export function NotFoundView() {
   const t = TEXT[locale];
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-12 text-center sm:py-28">
-      <PageBackdrop variant="starfield" />
-      <p
-        className="text-6xl font-extrabold text-[var(--brand-500)] sm:text-8xl"
-        style={{ fontFamily: "var(--font-heading)" }}
-        aria-hidden
-      >
-        404
-      </p>
-      <h1 className="mt-4 text-2xl font-bold sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
-        {t.title}
-      </h1>
-      <p className="mt-3 text-[var(--muted)]">{t.body}</p>
-      <div className="mt-8 flex w-full max-w-xs flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap">
-        <Link href={`/${locale}`} className="btn-bouncy inline-flex min-h-11 items-center justify-center bg-[var(--brand-fill)] px-5 py-2.5 font-bold text-white">
-          {t.home}
-        </Link>
-        <Link href={`/${locale}/kurzy`} className="btn-bouncy inline-flex min-h-11 items-center justify-center bg-[var(--surface)] px-5 py-2.5 font-bold">
-          {t.courses}
-        </Link>
+    <div className="info-screen missing-page site-page-content mx-auto max-w-xl text-center">
+      <PageBackdrop variant="starfield" tone="dark" />
+      <div className="missing-panel">
+        <p
+          className="text-6xl font-extrabold text-[var(--accent-yellow)] sm:text-8xl"
+          style={{ fontFamily: "var(--font-heading)" }}
+          aria-hidden
+        >
+          404
+        </p>
+        <h1 className="mt-4 text-2xl font-bold sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
+          {t.title}
+        </h1>
+        <p className="mt-3 text-[var(--muted)]">{t.body}</p>
+        <div className="mt-8 grid gap-4">
+          <Link href={`/${locale}`} className="btn-bouncy inline-flex min-h-11 items-center justify-center bg-[var(--brand-fill)] px-5 py-2.5 font-bold text-white">
+            {t.home}
+          </Link>
+          <Link href={`/${locale}/kurzy`} className="btn-bouncy inline-flex min-h-11 items-center justify-center bg-[var(--surface)] px-5 py-2.5 font-bold">
+            {t.courses}
+          </Link>
+        </div>
       </div>
     </div>
   );

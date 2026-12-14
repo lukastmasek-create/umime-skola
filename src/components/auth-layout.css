@@ -1,0 +1,40 @@
+/* Let each role keep its full label before another row is needed. */
+.auth-stage .auth-card .lg-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .125rem;
+}
+.auth-stage .auth-card .lg-roles button {
+  flex: 1 0 max-content;
+  min-width: 0;
+  max-width: 100%;
+  padding: .45rem .5rem;
+  line-height: var(--lh-snug);
+}
+.auth-card .auth-field p[id$="-minimum"] { font-weight: 450; }
+.auth-card :is([role="alert"] > p, #login-email-msg) {
+  padding: .6rem .8rem;
+  border-inline-start: 3px solid var(--danger);
+  background: #491e334d;
+  font-weight: 600;
+}
+.auth-card form a {
+  color: var(--home-gold);
+  text-underline-offset: .16em;
+}
+.auth-card .harbor-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: .4em;
+  font-size: var(--type-ui);
+  color: var(--home-muted);
+}
+.auth-card .harbor-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--home-gold);
+}

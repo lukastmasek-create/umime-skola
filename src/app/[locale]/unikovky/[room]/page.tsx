@@ -1,11 +1,9 @@
 import { GamePageScenery } from "@/components/arena/GamePageScenery";
-import Link from "next/link";
+import "@/components/game-entry.css";
 import { notFound } from "next/navigation";
 import { EscapeRoom } from "@/components/escape/EscapeRoom";
-import { DifficultyStars } from "@/components/escape/DifficultyStars";
 import { ROOMS, ROOM_DIFFICULTY, escapeTimeLimit, getEscape } from "@/lib/escape/rewards";
 import { getEscapeText } from "@/i18n/escape";
-import { PxIcon } from "@/components/pixel/PixelKit";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
 import { isLocale, type Locale } from "@/i18n/config";
 
@@ -28,27 +26,18 @@ export default async function EscapeRoomPage({
   return (
     <GamePageScenery variant="keep">
       <div className="game-shell">
-        <FullscreenFrame locale={locale as Locale}>
-          <Link
-            href={`/${locale}/unikovky`}
-            className="mb-3 inline-block text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]"
-          >
-            ← {t.ui.backToRooms}
-          </Link>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h1 className="text-2xl font-bold sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
+        <FullscreenFrame locale={locale as Locale} backHref={`/${locale}/unikovky`} backLabel={t.ui.backToRooms}>
+          <header className="escape-briefing">
+            <h1 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
               {meta?.name ?? t.list.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-              {meta && <span className="pill bg-[var(--surface)] px-3 py-1">{meta.subject}</span>}
-              <span className="pill flex items-center gap-1.5 bg-[var(--surface)] px-3 py-1">
-                <DifficultyStars value={difficulty} label={`${t.list.difficulty}: ${level} (${difficulty}/5)`} />
-                {level}
-              </span>
-              <span className="pill flex items-center gap-2 bg-[var(--surface)] px-3 py-1"><PxIcon name="door" scale={2} /> {fill(t.list.roomsCount, { n: roomCount })}</span>
-              <span className="pill flex items-center gap-2 bg-[var(--surface)] px-3 py-1"><PxIcon name="hourglass" scale={2} /> {fill(t.list.minutes, { min: Math.round(escapeTimeLimit(room) / 60) })}</span>
+            <div className="escape-facts text-sm font-semibold">
+              {meta && <span>{meta.subject}</span>}
+              <span><span className="sr-only">{t.list.difficulty}: </span>{level} ({difficulty}/5)</span>
+              <span>{fill(t.list.roomsCount, { n: roomCount })}</span>
+              <span>{fill(t.list.minutes, { min: Math.round(escapeTimeLimit(room) / 60) })}</span>
             </div>
-          </div>
+          </header>
           <EscapeRoom locale={locale as Locale} roomId={room} />
         </FullscreenFrame>
       </div>

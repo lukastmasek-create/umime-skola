@@ -17,9 +17,9 @@ type GroupKey = "doplni" | "projekt";
 const LANG_COLOR: Record<Lang, string> = { html: "#ff8a6b", css: "#8fd0ff", js: "#ffc933" };
 const LANG_ICON: Record<Lang, SketchIconKind> = { html: "scroll", css: "palette", js: "bolt" };
 
-const GROUPS: { key: GroupKey; label: string; icon: SketchIconKind }[] = [
-  { key: "doplni", label: "Doplň chybějící", icon: "study" },
-  { key: "projekt", label: "Celé projekty", icon: "rocket" },
+const GROUPS: { key: GroupKey; label: string }[] = [
+  { key: "doplni", label: "Doplň chybějící" },
+  { key: "projekt", label: "Celé projekty" },
 ];
 
 const PANELS: { key: Panel; label: string }[] = [
@@ -197,12 +197,12 @@ export function CodeExercises() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#ffc933]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#7ee0b0]" />
         </div>
-        <span className="truncate font-mono text-xs text-[#9d96bf]">kod-na-hrani — cvičení</span>
+        <span className="font-mono text-xs text-[#9d96bf]">kod-na-hrani — cvičení</span>
       </div>
 
-      <div className="grid lg:grid-cols-[270px_1fr]">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(17rem,28%)_minmax(0,1fr)]">
         {/* Průzkumník */}
-        <aside className="flex flex-col border-b-2 border-[#35305f] bg-[#1b1838] lg:border-b-0 lg:border-r-2">
+        <aside className="flex min-w-0 flex-col border-b-2 border-[#35305f] bg-[#1b1838] lg:border-b-0 lg:border-r-2">
           <div className="flex flex-col gap-2 p-3">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#9d96bf]">Průzkumník</span>
             <input
@@ -230,7 +230,6 @@ export function CodeExercises() {
                     className="flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-xs font-extrabold uppercase tracking-widest text-[#9d96bf] hover:bg-[#25215a] hover:text-white"
                   >
                     <span aria-hidden className="w-3 text-xs">{open ? "▾" : "▸"}</span>
-                    <SketchIcon kind={g.icon} size={14} />
                     <span className="min-w-0 [overflow-wrap:anywhere]">{g.label}</span>
                     <span className="ml-auto rounded bg-[#2c2a52] px-1.5 text-xs tracking-normal text-[#cfc8e4]">
                       {doneInGroup}/{items.length}
@@ -261,8 +260,8 @@ export function CodeExercises() {
                                 <SketchIcon kind={LANG_ICON[e.lang]} size={12} />
                               </span>
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate font-medium">{e.title}</span>
-                                <span className="block truncate font-mono text-xs text-[#bbb5d8]">{fileName(e)}</span>
+                                <span className="block font-medium">{e.title}</span>
+                                <span className="block font-mono text-xs text-[#bbb5d8]">{fileName(e)}</span>
                               </span>
                               {done && (
                                 <span className="font-bold text-[#7ee0b0]" aria-label="Splněno">
@@ -334,7 +333,7 @@ export function CodeExercises() {
               <button
                 type="button"
                 onClick={reset}
-                className="rounded-lg px-3 py-1.5 text-sm text-[#9d96bf] underline underline-offset-4 hover:text-white"
+                className="rounded-lg px-3 py-1.5 text-sm border border-[#535185] text-[#cfc8e4] hover:text-white"
               >
                 Vrátit na začátek
               </button>
@@ -366,7 +365,7 @@ export function CodeExercises() {
 
           {/* Spodní panel */}
           <div id="ex-panel" className="border-t-2 border-[#35305f] bg-[#16132b] scroll-mt-24">
-            <div role="tablist" aria-label="Panel" className="flex gap-1 border-b border-[#35305f] px-2">
+            <div role="tablist" aria-label="Panel" className="flex flex-wrap gap-2 border-b border-[#35305f] p-2">
               {PANELS.map((p) => {
                 const active = panel === p.key;
                 const badge = p.key === "problems" && result && failedCount > 0 ? failedCount : null;
@@ -377,8 +376,8 @@ export function CodeExercises() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => {setPanel(p.key);if(p.key==="hint"&&panel!=="hint")emit("hint");}}
-                    className={`-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-bold uppercase tracking-widest transition-colors ${
-                      active ? "border-[#ffc933] text-white" : "border-transparent text-[#9d96bf] hover:text-white"
+                    className={`flex min-h-11 flex-auto items-center justify-center gap-1.5 rounded-lg border-2 px-3 py-2 text-xs font-bold transition-colors ${
+                      active ? "border-[#ffc933] bg-[#353b86] text-white" : "border-[#35305f] text-[#cfc8e4] hover:text-white"
                     }`}
                   >
                     {p.label}

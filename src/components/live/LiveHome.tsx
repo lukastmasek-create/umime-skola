@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Gamepad2, KeyRound, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import "../game-entry.css";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -47,12 +48,9 @@ export function LiveHome({ locale }: { locale: Locale }) {
           <div className={styles.actions}>
             <div className={styles.panel}>
               <form onSubmit={submit} aria-labelledby="join-title" className={styles.steppedFace}>
-                <div className={styles.panelHeading}>
-                  <span className={styles.panelIcon} aria-hidden="true"><KeyRound size={25} /></span>
-                  <div>
-                    <h2 id="join-title">{t.join.title}</h2>
-                    <p id="join-hint">{t.join.hint}</p>
-                  </div>
+                <div>
+                  <h2 id="join-title">{t.join.title}</h2>
+                  <p id="join-hint">{t.join.hint}</p>
                 </div>
                 <div className={styles.field}>
                   <label htmlFor="live-pin">{t.join.pin}</label>
@@ -80,22 +78,19 @@ export function LiveHome({ locale }: { locale: Locale }) {
 
             <div className={`${styles.panel} ${styles.host}`}>
               <section aria-labelledby="host-title" className={styles.steppedFace}>
-                <div className={styles.panelHeading}>
-                  <span className={styles.panelIcon} aria-hidden="true"><Play size={25} /></span>
-                  <div>
-                    <h2 id="host-title">{t.host.title}</h2>
-                    <p>{t.host.hint}</p>
-                  </div>
+                <div>
+                  <h2 id="host-title">{t.host.title}</h2>
+                  <p>{t.host.hint}</p>
                 </div>
                 <div className={styles.hostActions}>
                   <Link href={`${roomPath}/nova`} className={`game-library-action ${styles.primary}`}>
                     <span>{t.host.button} <ArrowRight size={19} aria-hidden="true" /></span>
                   </Link>
                   <Link href={`${roomPath}/sady`} className={styles.setsLink}>
-                    {t.create.manageSets} <ArrowUpRight size={16} aria-hidden="true" />
+                    {t.create.manageSets}
                   </Link>
                   <a href="#mode-title" className={styles.setsLink}>
-                    {trialText.try[locale]} <Gamepad2 size={18} aria-hidden="true" />
+                    {trialText.try[locale]}
                   </a>
                 </div>
               </section>
@@ -106,7 +101,6 @@ export function LiveHome({ locale }: { locale: Locale }) {
 
       <section aria-labelledby="mode-title" className={`${styles.inner} ${styles.modes}`}>
         <h2 id="mode-title" tabIndex={-1} className={styles.modeHeading}>
-          <Gamepad2 aria-hidden="true" size={26} />
           {t.create.mode}
         </h2>
         <ModeWorkshop locale={locale} roomPath={roomPath} />

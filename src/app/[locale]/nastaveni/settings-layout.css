@@ -1,0 +1,30 @@
+/* Keep the settings labels legible without stretching every mobile option to a full row. */
+.settings-page .settings-grid { min-width: 0; }
+.settings-page .settings-row-head p { margin-top: .35rem; }
+.settings-page .settings-choice { justify-content: center; }
+.settings-page .settings-content { container: settings-panel / inline-size; }
+.settings-page .settings-theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (width < 58rem) {
+  .settings-page .settings-nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .settings-page .settings-nav-button {
+    flex: 1 0 auto;
+    max-width: 100%;
+    text-align: center;
+  }
+}
+
+@container settings-panel (width < 36rem) {
+  .settings-page .settings-theme-grid { grid-template-columns: minmax(0, 1fr); }
+  .settings-page .settings-preview {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+  }
+  .settings-page .settings-preview > span:first-of-type { padding: .45rem; }
+  .settings-page .settings-preview > span:first-of-type > span { height: 3rem; }
+  .settings-page .settings-preview > span:last-of-type { padding-inline: .5rem; }
+  .settings-page .settings-content li:has(kbd) { flex-wrap: wrap; }
+}

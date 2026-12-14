@@ -5,6 +5,7 @@ import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import "@/app/[locale]/home-hero-entry.css";
 import "@/app/[locale]/home-unified.css";
 import "@/app/[locale]/home-playful-motion.css";
+import "./auth-layout.css";
 
 export function AuthShell({ scene, entry, children }: { scene: AuthScene; entry: AuthEntryQuery; children: ReactNode }) {
   return (

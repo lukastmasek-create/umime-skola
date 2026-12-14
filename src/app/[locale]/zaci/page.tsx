@@ -52,23 +52,12 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
   const heading = { fontFamily: "var(--font-heading)" };
 
   return (
-    <div className="pbd-host relative isolate overflow-hidden">
-      <PageBackdrop variant="meadow-dawn" />
+    <div className="audience-page pbd-host relative isolate overflow-hidden">
+      <PageBackdrop variant="meadow-dawn" tone="dark" />
       <ReturnNudgeSlot />
-      {/* Měkké barevné pozadí za stránkou */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[620px] opacity-60 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(40% 50% at 15% 30%, var(--cat-1), transparent 70%), radial-gradient(35% 45% at 85% 20%, var(--cat-5), transparent 70%), radial-gradient(45% 55% at 60% 80%, var(--cat-4), transparent 70%)",
-        }}
-      />
-
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-        <header className="mb-12 max-w-2xl">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--success-text)]">{t.nav}</p>
-          <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl" style={heading}>
+        <header className="audience-note mb-8 max-w-2xl">
+          <h1 className="mb-3 text-3xl font-bold sm:text-5xl" style={heading}>
             {t.title}
           </h1>
           <p className="text-lg leading-relaxed text-[var(--muted)]">{t.subtitle}</p>
@@ -83,7 +72,7 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
         </noscript>
 
         {/* Masonry: karty se skládají do sloupců a mají různé výšky */}
-        <ul className="mb-14 columns-1 gap-6 sm:columns-2 lg:columns-3">
+        <ul className="mb-8 columns-1 gap-6 md:columns-2 lg:columns-3">
           {FEATURE_KEYS.filter((key) => key !== "town").map((key, idx) => {
             const feature = t.features[key];
             const cover = COVER[key];
@@ -102,7 +91,7 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
           })}
         </ul>
 
-        <div className="flex flex-col items-start gap-2">
+        <div className="audience-note flex flex-col items-start gap-3">
           <Link href={`/${locale}/kurzy/zakladni`} className="btn-bouncy btn-cta btn-primary btn-lg">
             {t.cta}
           </Link>

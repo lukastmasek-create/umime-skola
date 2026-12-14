@@ -277,7 +277,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   const board = (rows: Row[], rank: number | null) => (
     <div className="practice-card">
       <h2 className="practice-panel-title type-h4">
-        🏆 {t.top}
+        {t.top}
       </h2>
       {rows.length === 0 ? (
         <p className="text-sm text-[var(--muted)]">{t.empty}</p>
@@ -307,7 +307,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   const localPanel = (
     <div className="practice-card">
       <h2 className="practice-panel-title type-h4">
-        📊 {t.localTitle}
+        {t.localTitle}
       </h2>
       {local.length === 0 ? (
         <p className="text-sm text-[var(--muted)]">{t.localEmpty}</p>

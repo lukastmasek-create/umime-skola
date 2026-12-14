@@ -7,6 +7,7 @@ import { auth } from "@/lib/auth";
 import { topicFromQuery } from "@/lib/contact";
 import { pageMetadata } from "@/lib/seo";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import "@/components/public-info.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -40,8 +41,8 @@ export default async function ContactPage({
   }
 
   return (
-    <div className="contact-page site-page-content mx-auto max-w-3xl">
-      <PageBackdrop variant="meadow-dawn" />
+    <div className="info-screen contact-page site-page-content mx-auto max-w-3xl">
+      <PageBackdrop variant="meadow-dawn" tone="dark" />
       <header className="site-page-heading">
         <h1>{t.title}</h1>
         <p>{t.subtitle}</p>

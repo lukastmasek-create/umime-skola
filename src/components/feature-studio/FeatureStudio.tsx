@@ -54,7 +54,9 @@ export function FeatureStudio({ feature, locale = "cs" }: { feature: FeatureId; 
   const signInUrl = `/${locale}/prihlaseni?next=${encodeURIComponent(`/${locale}/${feature}`)}`;
   const needsGate = meta.requiresAccount && persisted.remote && ["guest", "error"].includes(persisted.status);
 
-  return <div className={styles.root}>
+  const isPublic = !meta.requiresAccount;
+
+  return <div className={isPublic ? `${styles.root} ${styles.publicRoot}` : styles.root}>
     <header className={styles.hero}>
       <div className={styles.heroInner}>
         <div className={styles.heroTop}>
@@ -71,9 +73,9 @@ export function FeatureStudio({ feature, locale = "cs" }: { feature: FeatureId; 
               {meta.staffOnly && <StudioTag tone="muted">Omezeno na ověřené účty učitelů a správců</StudioTag>}
             </div>
           </div>
-          <div className={styles.heroScene}>
+          <div className={styles.heroScene} aria-hidden={isPublic || undefined}>
             <PixelStage scene={meta.scene} label={meta.title}>
-              <div className={styles.sceneCaptionCopy} aria-hidden>{meta.kicker}</div>
+              {!isPublic && <div className={styles.sceneCaptionCopy} aria-hidden>{meta.kicker}</div>}
             </PixelStage>
           </div>
         </div>

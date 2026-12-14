@@ -1,0 +1,59 @@
+.code-public {
+  overflow-wrap: anywhere;
+}
+
+.code-public .code-shell {
+  min-width: 0;
+  padding: clamp(0.75rem, 2.4vw, 1.65rem);
+}
+
+.code-public .code-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 32rem;
+  margin-bottom: 1.5rem;
+}
+
+.code-public .code-actions a:first-child {
+  grid-column: 1 / -1;
+}
+
+.code-public .code-actions a {
+  justify-content: center;
+  white-space: normal;
+  padding-inline: 1rem;
+  text-decoration: none;
+}
+
+/* The dashed outline on this long section would rotate beyond the viewport. */
+.code-public #ucivo .code-shell::after {
+  transform: none;
+}
+
+.code-public #editor .code-line {
+  white-space: pre-wrap;
+  text-align: left;
+  text-wrap: wrap;
+  line-height: 1.55;
+  hyphens: none;
+}
+
+@media (max-width: 36rem) {
+  .code-public #editor .code-line {
+    white-space: pre;
+    min-width: max-content;
+  }
+
+  .code-public .code-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .code-public #ucivo [id^="sekce-"] > button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: start;
+  }
+
+  .code-public #ucivo [id^="sekce-"] > button > :nth-child(2) {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+}

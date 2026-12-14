@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Icon } from "@/components/Icon";
 import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import "./practice-page.css";
 
@@ -18,11 +17,8 @@ export function PracticeShell({
     <GamePageScenery variant={activity === "daily" ? "calendar" : "puzzle"} className="practice-page">
       <div className="practice-shell" data-activity={activity}>
         <header className="practice-hero">
-          <span className="practice-emblem"><Icon name={activity} fluid /></span>
-          <div>
-            <h1 className="type-display">{title}</h1>
-            <p className="type-lead">{subtitle}</p>
-          </div>
+          <h1 className="type-display">{title}</h1>
+          <p className="type-lead">{subtitle}</p>
         </header>
         {children}
       </div>

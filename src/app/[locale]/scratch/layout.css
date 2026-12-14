@@ -1,0 +1,42 @@
+.scratch-public {
+  overflow-wrap: anywhere;
+}
+
+.scratch-public .scratch-panel {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 88%, #698be2), var(--surface) 75%);
+  border-color: var(--border-soft);
+  color: var(--foreground);
+  box-shadow: inset 0 2px 0 #ffffff17, 0 5px 0 #10172f80;
+}
+
+.scratch-public :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.scratch-public :is(input, select).bg-white {
+  color: #16132b;
+}
+
+.scratch-public .scratch-run button,
+.scratch-public .scratch-tools [role="tab"] {
+  flex: 1 1 max-content;
+  min-height: 44px;
+  justify-content: center;
+}
+
+@media (max-width: 32rem) {
+  .scratch-public .scratch-tools [role="tablist"],
+  .scratch-public .scratch-tools [aria-expanded] {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Reserve room for scripts even when a large stage and palette are selected together. */
+@media (min-width: 64rem) {
+  .scratch-public .scratch-grid {
+    grid-template-columns: var(--menu-w) minmax(0, 1fr) var(--stage-w);
+    gap: clamp(0.75rem, 1.4vw, 1.5rem);
+  }
+}
