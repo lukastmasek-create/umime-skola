@@ -1,0 +1,38 @@
+.escape-voxel-art > .escape-relief {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .escape-relief[data-animated="true"] :is(.escape-relief__hinge, .escape-relief__lift, .escape-relief__flower) {
+    transition: transform 650ms cubic-bezier(.15, .76, .25, 1);
+  }
+  .escape-relief[data-animated="true"] .escape-relief__charge {
+    transition: width 600ms ease-out;
+  }
+  .escape-relief[data-animated="true"] .escape-relief__steam {
+    animation: escape-relief-steam 1.8s ease-out 2 both;
+  }
+  .escape-relief[data-animated="true"] .escape-relief__beam,
+  .escape-relief[data-open="true"] .escape-relief__spill {
+    animation: escape-relief-light 700ms ease-out both;
+  }
+}
+
+@keyframes escape-relief-steam {
+  from { transform: translateY(3px); opacity: .7; }
+  to { transform: translateY(-10px); opacity: 0; }
+}
+@keyframes escape-relief-light {
+  from { opacity: 0; }
+}
+
+[data-motion="off"] .escape-voxel-art .escape-relief[data-animated] * {
+  transition: none;
+  animation: none;
+}

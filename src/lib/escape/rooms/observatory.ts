@@ -1,17 +1,19 @@
 import { buildRoom, type RoomKit } from "./kit";
 
-// Hvězdárna (vesmír a přírodověda). Kód ke dveřím: 8145. Texty hádanek jsou zatím jen česky.
+// Hvězdárna (vesmír a přírodověda). Kód ke dveřím: 8145. U dalekohledu musí sedět oba údaje z poznámek 2 a 3.
+// Oběžné doby a prstence: https://science.nasa.gov/solar-system/orbits-and-keplers-laws/
+// https://science.nasa.gov/resource/ring-king/ a https://science.nasa.gov/jupiter/jupiter-facts/
 export const OBSERVATORY_KIT: RoomKit = {
   id: "observatory",
   theme: { wall: "#27305e", floor: "#434a7d", accent: "#ffd24d", title: "Hvězdárna" },
   intro:
-    "Stmívá se a kupole hvězdárny se zavřela. Astronom odjel a ty jsi uvnitř zamčený/á s dalekohledem, mapami hvězd a planetami. Vyřeš hádanky o vesmíru a otevři kupoli dřív, než vyprší čas!",
-  winMessage: "Kupole se otevřela a nad tebou se rozzářila obloha plná hvězd. Astronom ti zamával: „Správný objevitel vesmíru!“",
+    "V archivu hvězdárny se pomíchaly štítky. Než se zatáhne, zjisti, který patří ke snímku Jupiteru. Začni u hvězdné mapy nebo u stolu s planetami.",
+  winMessage: "Kupole se otevřela. Snímek Jupiteru je v bezpečí a za dveřmi čeká další úkol.",
   notes: [
-    "První číslice kódu: kolik planet má Sluneční soustava?",
-    "Druhá číslice kódu: kolik měsíců má Země?",
-    "Třetí číslice kódu: kolik je ročních období?",
-    "Čtvrtá číslice kódu: kolik cípů má klasická hvězda na obrázku?",
+    "První číslice: kolik planet má Sluneční soustava? Počítej na glóbu.",
+    "Druhá číslice: Jupiter má slabé prstence, Saturn výrazné. Kolik z těchto dvou planet má slabé prstence?",
+    "Třetí číslice: Jupiter oběhne Slunce asi za 12 pozemských let. Kolik z této čtveřice to stihne dřív: Merkur, Venuše, Země, Mars?",
+    "Čtvrtá číslice: na které pozici od Slunce je cíl našeho pozorování, Jupiter?",
   ],
   things: {
     key: { name: "Klíč od skříňky", symbol: "🗝", description: "Malý stříbrný klíč s hvězdičkou." },
@@ -28,7 +30,7 @@ export const OBSERVATORY_KIT: RoomKit = {
     d: { label: "Vysoká police", icon: "📦" },
     e: { label: "Velký dalekohled", icon: "🔭" },
     door: { label: "Dveře kupole", icon: "🚪" },
-    examine: { label: "Glóbus oblohy", icon: "🌌", message: "Glóbus ukazuje souhvězdí. Je krásný, ale s útěkem ti nepomůže." },
+    examine: { label: "Glóbus oblohy", icon: "🌌", message: "Od Slunce: Merkur, Venuše, Země, Mars, Jupiter, Saturn, Uran, Neptun. Čím větší dráha, tím delší rok." },
   },
   lockedB: "Skříňka je zamčená. Potřebuješ klíč. Vyber ho v inventáři a klikni na skříňku.",
   lockedD: "Na vysoké polici je něco užitečného, ale nedosáhneš tam. Potřebuješ něco dlouhého s magnetem.",
@@ -41,41 +43,42 @@ export const OBSERVATORY_KIT: RoomKit = {
     answers: ["merkur"],
     placeholder: "planeta",
     hints: ["Je menší než Země a velmi rychle obíhá Slunce.", "Její jméno začíná na M a je podle římského posla bohů.", "Je to Merkur."],
-    rewardMessage: "Za mapou je přilepený klíč a lísteček s číslem.",
+    rewardMessage: "Pod mapou je klíč od skříňky a první poznámka.",
   },
   b: {
     title: "Skříňka s čočkami",
-    prompt: "Zámek skříňky se odemkne, když přiřadíš k planetě její typickou vlastnost.",
+    prompt: "Štítky na snímcích se odlepily. Ke každé planetě přiřaď znak, který ji odliší od ostatních.",
     pairs: [
       ["Mars", "Rudá planeta"],
       ["Jupiter", "Největší planeta"],
-      ["Saturn", "Planeta s prstenci"],
+      ["Saturn", "Nejvýraznější prstence"],
       ["Venuše", "Nejžhavější planeta"],
     ],
-    hints: ["Mars je rudý, protože jeho povrch obsahuje rez.", "Největší planeta je plynný obr Jupiter.", "Saturn je slavný svými prstenci."],
-    rewardMessage: "Skříňka se otevřela. Uvnitř je magnet a lístek s číslem.",
+    hints: ["Mars je rudý, protože jeho povrch obsahuje rez.", "Největší planeta je plynný obr Jupiter.", "Jupiter má také prstence. Nejvýraznější má Saturn. Venuše je nejžhavější."],
+    rewardMessage: "Prstence mají všechny čtyři obří planety. Ty Jupiterovy jsou slabé. Ve skříňce je magnet a poznámka.",
   },
   c: {
     title: "Stůl s planetami",
-    prompt: "Na stole leží modely planet. Seřaď je od Slunce nejblíž až po nejdál.",
-    items: ["Merkur", "Venuše", "Země", "Mars", "Jupiter"],
-    hints: ["Merkur je Slunci nejblíž.", "Země je třetí planeta od Slunce.", "Mars je čtvrtý a Jupiter pátý."],
-    rewardMessage: "Planety jsou na svých drahách. Pod nimi je dlouhá tyč a lístek.",
+    prompt: "Karty ukazují, za jak dlouho planeta oběhne Slunce v pozemských dnech nebo letech. Seřaď odhady od nejkratší doby po nejdelší.",
+    items: ["Merkur · 88 dní", "Venuše · 225 dní", "Země · 1 rok", "Mars · 687 dní", "Jupiter · 12 let"],
+    hints: ["Pozor na jednotky. Jeden pozemský rok má asi 365 dní.", "Země patří mezi 225 a 687 dní. Dvanáct let je víc než 687 dní.", "Pořadí: Merkur, Venuše, Země, Mars, Jupiter."],
+    rewardMessage: "Čím dál od Slunce planeta obíhá, tím déle trvá její rok. Pod kartami je tyč a poznámka.",
   },
   e: {
     title: "Velký dalekohled",
-    prompt: "Dalekohled se zeptá: „Co obíhá kolem Země?“",
-    options: ["Slunce", "Měsíc", "Mars", "Kometa"],
+    prompt: "Který štítek patří Jupiteru? Musí sedět prstence i doba oběhu v pozemských letech. Porovnej poznámky 2 a 3.",
+    options: ["Výrazné · 12 let", "Slabé · 12 let", "Slabé · 30 let", "Výrazné · 30 let"],
     correct: 1,
-    hints: ["Kolem Země obíhá jeden přirozený průvodce.", "V noci ho vidíš na obloze, někdy jako srpek, někdy jako kruh.", "Správně je Měsíc."],
-    rewardMessage: "Dalekohled se zaostřil, ozvalo se cvaknutí a zámek kupole se odblokoval. Zbývá zadat kód.",
+    evidenceIds: ["note2", "note3"],
+    hints: ["Ověř oba údaje. Každý zvlášť nechá dva možné štítky.", "Poznámka 2: Jupiterovy prstence jsou slabé. Který z těch dvou oběhů byl na stole?", "Slabé prstence a asi 12 let. To je Jupiter."],
+    rewardMessage: "Jupiter: slabé prstence, oběh asi 12 let. Výrazné prstence a téměř 30 let patří Saturnu. Zadej kód.",
   },
   door: {
     title: "Dveře kupole",
     prompt: "Na dveřích svítí čtyřmístný kód. Přečti si všechny čtyři poznámky ve svém inventáři a odvoď z nich číslice.",
     answers: ["8145"],
     placeholder: "čtyři číslice",
-    hints: ["Otevři inventář a přečti si všechny čtyři poznámky.", "Planet je osm a Země má jeden Měsíc.", "Ročních období jsou čtyři a hvězda má pět cípů. Kód je 8145."],
+    hints: ["Čti poznámky podle čísel, ne podle toho, kdy je najdeš.", "Planet je osm. Z dvojice má slabé prstence jen Jupiter.", "Čtyři planety oběhnou Slunce dřív než Jupiter. Jupiter je pátý. Kód: 8145."],
     rewardMessage: "Zámek cvakl a kupole se otevřela!",
   },
 };

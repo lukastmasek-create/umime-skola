@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import manifest from "@/lib/escape/voxel-art.json";
 import type { Hotspot, Room } from "@/lib/escape/types";
+import { RoomRelief } from "./RoomRelief";
 import "./escape-voxel.css";
 
 const ART = "/escape/voxel";
@@ -110,6 +111,7 @@ export function RoomScene({
             unoptimized
           />
         ))}
+        <RoomRelief room={room} solved={solved} used={used} completed={completed} playing={!!onHotspot} />
       </div>
       {showDamage && <div className="escape-voxel-danger" style={{ opacity: (danger - 40) / 100 }} aria-hidden="true" />}
       {onHotspot && room.hotspots.map((hotspot) => {

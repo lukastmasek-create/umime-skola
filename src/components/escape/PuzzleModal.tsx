@@ -6,6 +6,8 @@ import type { Locale } from "@/i18n/config";
 import { getMechanismText } from "@/i18n/escape-mechanisms";
 import { ROOM_PUZZLES, swapTiles } from "@/lib/escape/mechanisms";
 import { PxIcon } from "@/components/pixel/PixelKit";
+import { trialText } from "@/i18n/escape-trial";
+import { TrialControls, usePuzzleTrial } from "./PuzzleTrial";
 import { CombinationLock } from "./CombinationLock";
 import { MechanismBoard } from "./MechanismBoard";
 import { voxelArt } from "./RoomScene";
@@ -21,6 +23,7 @@ export function PuzzleModal({
   roomId,
   locale,
   notes,
+  pinnedEvidence,
   help,
   layout,
   ui,
@@ -34,6 +37,7 @@ export function PuzzleModal({
   roomId: string;
   locale: Locale;
   notes: { id: string; name: string; note: string }[];
+  pinnedEvidence?: { label: string; text: string };
   help: readonly string[];
   layout: number[];
   ui: UI;
@@ -55,18 +59,44 @@ export function PuzzleModal({
     order: orderedTiles ? "swap" : "rack",
     match: profile?.match ?? "wires",
   }[puzzle.type];
+  // Only surface notes the room has already awarded. A regular prop does
+  // not inherit the exit lock's access to the whole notebook.
+  const reference = puzzle.id === "door" ? notes
+    : roomId === "observatory" && puzzle.id === "e"
+      ? notes.filter(({ id }) => puzzle.evidenceIds?.includes(id))
+      : [];
   const boardText = getMechanismText(locale);
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const flashTimer = useRef<number | null>(null);
-  const [text, setText] = useState("");
-  const [choice, setChoice] = useState<number | null>(tuner ? 0 : null);
-  const [sequence, setSequence] = useState<number[]>(orderedTiles ? layout : []);
   const [leftPick, setLeftPick] = useState<number | null>(null);
-  const [assigned, setAssigned] = useState<Record<number, number>>({});
+  const [inscription, setInscription] = useState("");
   const [flash, setFlash] = useState(false);
   const [wrongAttempts, setWrongAttempts] = useState(0);
+
+  function clearFeedback() {
+    // Editing clears the old message, never the room's mistake counter.
+    setWrongAttempts(0);
+    setFlash(false);
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+  }
+
+  // Keep the browser's own text editing/IME undo for free-form inscriptions.
+  const trial = usePuzzleTrial({
+    digits: "",
+    choice: tuner ? 0 : null,
+    sequence: orderedTiles ? layout : [],
+    assigned: {} as Record<number, number>,
+  }, clearFeedback);
+  const { choice, sequence, assigned, digits } = trial.value;
+  const text = lock ? digits : inscription;
+  const setChoice = (next: number) => {
+    if (choice !== next) trial.play({ ...trial.value, choice: next });
+  };
+  const setSequence = (next: number[]) => trial.play({ ...trial.value, sequence: next });
+  const setAssigned = (change: (previous: Record<number, number>) => Record<number, number>) =>
+    trial.play({ ...trial.value, assigned: change(assigned) });
 
   useEffect(() => {
     const opener = document.activeElement;
@@ -164,23 +194,30 @@ export function PuzzleModal({
         </div>
         <p className="mb-4 text-sm text-[var(--muted)]">{mechanism ? help[0] : puzzle.prompt}</p>
 
-        {puzzle.id === "door" && notes.length > 0 && (
+        {pinnedEvidence && (
+          <aside className="escape-trial-evidence">
+            <strong>{pinnedEvidence.label}</strong> {pinnedEvidence.text}
+          </aside>
+        )}
+        {reference.length > 0 && (
           <details className="escape-board-reference mb-4">
             <summary>{ui.notes}</summary>
             <ul className="grid gap-2 text-sm">
-              {notes.map((item) => <li key={item.id}><strong>{item.name}</strong> · {item.note}</li>)}
+              {reference.map((item) => <li key={item.id}><strong>{item.name}</strong> · {item.note}</li>)}
             </ul>
           </details>
         )}
         {mechanism && (
-          <MechanismBoard spec={mechanism} locale={locale} reset={ui.reset} check={ui.check} verdict={verdict} />
+          <MechanismBoard spec={mechanism} locale={locale} reset={ui.reset} check={ui.check} verdict={verdict} onEdit={clearFeedback} />
         )}
         {!mechanism && puzzle.type === "code" && (lock && code ? (
-          <CombinationLock style={lock} size={code.length} value={text} label={boardText.dials} onChange={setText} />
+          <CombinationLock style={lock} size={code.length} value={text} label={boardText.dials} erase={trialText.undoDigit[locale]}
+            onChange={(next) => { if (next !== digits) trial.play({ ...trial.value, digits: next }); }} />
         ) : (
           <input
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            aria-label={puzzle.title}
+            onChange={(e) => { setInscription(e.target.value); clearFeedback(); }}
             onKeyDown={(e) => e.key === "Enter" && canCheck && check()}
             placeholder={puzzle.placeholder}
             autoComplete="off"
@@ -245,7 +282,6 @@ export function PuzzleModal({
                 </li>
               ))}
             </ol>
-            <button type="button" className="escape-board-secondary" onClick={() => { setSequence(layout); setLeftPick(null); }}>{ui.reset}</button>
           </div>
         ) : (
           <div className="flex flex-col gap-3">
@@ -254,7 +290,7 @@ export function PuzzleModal({
               {sequence.map((itemIndex, position) => (
                 <li key={itemIndex}>
                   <button
-                    onClick={() => setSequence((s) => s.filter((x) => x !== itemIndex))}
+                    onClick={() => setSequence(sequence.filter((x) => x !== itemIndex))}
                     className={`${chip} w-full bg-[var(--brand-50)]`}
                   >
                     {position + 1}. {puzzle.items[itemIndex]}
@@ -268,19 +304,13 @@ export function PuzzleModal({
                 .map((itemIndex) => (
                   <button
                     key={itemIndex}
-                    onClick={() => setSequence((s) => [...s, itemIndex])}
+                    onClick={() => setSequence([...sequence, itemIndex])}
                     className={`${chip} bg-[var(--surface)] hover:bg-[var(--surface-muted)]`}
                   >
                     {puzzle.items[itemIndex]}
                   </button>
                 ))}
             </div>
-            <button
-              onClick={() => setSequence([])}
-              className="self-start text-xs font-semibold text-[var(--muted)] hover:underline"
-            >
-              {ui.reset}
-            </button>
           </div>
         ))}
 
@@ -355,17 +385,16 @@ export function PuzzleModal({
                 ))}
               </div>
             </div>
-            <button
-              onClick={() => {
-                setAssigned({});
-                setLeftPick(null);
-              }}
-              className="self-start text-xs font-semibold text-[var(--muted)] hover:underline"
-            >
-              {ui.reset}
-            </button>
           </div>
         ))}
+
+        {!mechanism && (puzzle.type !== "code" || !!lock) && (
+          <TrialControls trial={trial} locale={locale} reset={ui.reset} cancelPick={() => setLeftPick(null)}
+            readout={puzzle.type === "match" ? `${trialText.pairs[locale]}: ${Object.keys(assigned).length}/${puzzle.pairs.length}`
+              : puzzle.type === "order" && !orderedTiles ? `${trialText.placed[locale]}: ${sequence.length}/${puzzle.items.length}`
+              : lock && code ? `${boardText.dials}: ${digits.length}/${code.length}` : undefined}
+          />
+        )}
 
         {hintsShown > 0 && (
           <ul className="mt-4 flex flex-col gap-1.5">
