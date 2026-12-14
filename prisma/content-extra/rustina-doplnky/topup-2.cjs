@@ -27,7 +27,7 @@ module.exports = {
       [1,"Jak se rusky řekne 'hasič'?","пожарный",["полицейский","военный","врач"],"Пожарный = hasič."],
       [2,"Jak se rusky řekne 'hudebník'?","музыкант",["художник","писатель","актёр"],"Музыкант = hudebník."],
       [2,"Jak se rusky řekne 'spisovatel'?","писатель",["художник","актёр","музыкант"],"Писатель = spisovatel."],
-      [3,"Jak se rusky řekne 'vojak'?","военный",["полицейский","пожарный","врач"],"Военный = voják."]
+      [3,"Mluvíme o povolání. Co v češtině znamená „военный“?","voják",["lékař","policista","hasič"],"„Военный“ se jako podstatné jméno používá pro vojáka, tedy příslušníka armády. Česky píšeme voják s dlouhým á."]
     ],
     "rj-6-zdorove": [
       [1,"Jak se rusky řekne 'bolí mě zub'?","У меня болит зуб.",["У меня зуб.","Я болеть зуб.","Зуб у меня пью."],"Болит = bolí."],

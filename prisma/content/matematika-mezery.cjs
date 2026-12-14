@@ -31,7 +31,7 @@ module.exports = {
         [3,"Kolik prvočísel je mezi čísly 1 až 10?","4",["3","5","6"],"Jsou to 2, 3, 5 a 7."],
         [4,"Které číslo patří místo otazníku: 3, 5, 9, 17, ?","33",["25","31","34"],"Rozdíly jsou 2, 4, 8, další je 16, tedy 17 + 16 = 33."],
         [4,"Za 3 dny vyroste rostlina o 6 cm, každý den stejně. O kolik vyroste za 5 dní?","o 10 cm",["o 15 cm","o 8 cm","o 12 cm"],"Za den vyroste 2 cm, za 5 dní 10 cm."],
-        [4,"Otec je o 24 let starší než syn a je třikrát starší než on. Kolik let je synovi?","12",["8","24","36"],"Syn x, otec x + 24 = 3x, tedy x = 12."],
+        [4,"Otec je o 24 let starší než syn a má třikrát tolik let jako syn. Kolik let je synovi?","12",["8","24","36"],"Rozdíl mezi trojnásobkem věku syna a jeho věkem je dvojnásobek jeho věku. Synovi je tedy 24 : 2 = 12 let."],
         [4,"Ve třídě je 28 žáků. Dívek je o 4 víc než chlapců. Kolik je chlapců?","12",["16","14","10"],"Chlapců x, dívek x + 4, dohromady 2x + 4 = 28, tedy x = 12."],
         [4,"Kolik je 3 · 3 − 3 : 3 + 3?","11",["9","3","7"],"Nejdřív násobení a dělení: 9 − 1 + 3 = 11."],
         [4,"V řadě stojí děti. Jana je pátá zleva a třetí zprava. Kolik je v řadě dětí?","7",["8","9","6"],"5 + 3 − 1 = 7, protože Janu jsme započítali dvakrát."],

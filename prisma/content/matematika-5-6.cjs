@@ -22,7 +22,7 @@ module.exports = {
         [4, "Který zlomek je největší: 2/3, 3/4, 5/8?", "3/4", ["2/3", "5/8", "Jsou stejné"], "Převedeme na 24: 16/24, 18/24, 15/24."],
         [4, "Kolik je 1 − 3/7?", "4/7", ["2/7", "3/7", "7/3"], "1 = 7/7 a 7/7 − 3/7 = 4/7."],
         [5, "Jana snědla 1/4 pizzy a Petr 2/4. Kolik pizzy zbylo?", "1/4", ["3/4", "2/4", "0"], "1 − 3/4 = 1/4."],
-        [5, "Kolik je 5/6 + 2/3?", "1 a 1/2", ["7/9", "7/6", "1 a 1/3"], "2/3 = 4/6 a 5/6 + 4/6 = 9/6 = 1 a 1/2."],
+        [5,"Kolik je 5/6 + 2/3?","3/2",["7/9","7/6","4/3"],"Převeď obě třetiny na šestiny: 2/3 = 4/6. Sečti 5/6 + 4/6 = 9/6 a zkrať třemi: 9/6 = 3/2, tedy jedna a půl."],
         [5, "Nádrž byla z 5/8 plná a spotřebovalo se 2/8. Kolik zbylo?", "3/8", ["7/8", "3/16", "5/8"], "5/8 − 2/8 = 3/8."],
       ],
     },

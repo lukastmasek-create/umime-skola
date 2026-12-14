@@ -30,7 +30,7 @@ module.exports = {
     ],
     "aj-2-clothes": [
       [1, "Co znamená \"shirt\"?", "košile", ["tričko", "kalhoty", "sukně"], "Shirt je košile."],
-      [1, "Co znamená \"hat\"?", "klobouk", ["čepice", "šála", "bunda"], "Hat je klobouk (obecně)."],
+      [1,"Co v češtině znamená „hat“?","klobouk",["kabát","sukně","svetr"],"„Hat“ je obecné pojmenování pokrývky hlavy, například klobouku. „A straw hat“ je slaměný klobouk."],
       [1, "Co znamená \"coat\"?", "kabát", ["bunda", "šála", "sukně"], "Coat je kabát."],
       [1, "Co znamená \"socks\"?", "ponožky", ["rukavice", "šály", "kalhoty"], "Socks jsou ponožky."],
       [1, "Co znamená \"trousers\"?", "kalhoty", ["sukně", "šaty", "košile"], "Trousers jsou kalhoty."],

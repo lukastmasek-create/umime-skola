@@ -147,17 +147,7 @@ module.exports = {
       ],
       "Добрый вечер se říká večer."
     ],
-    [
-      2,
-      "Jak se rusky řekne promiň?",
-      "Извините",
-      [
-        "Спасибо",
-        "Пожалуйста",
-        "Привет"
-      ],
-      "Извините znamená promiň."
-    ],
+    [2,"Který zápis v ruštině odpovídá výrazu „promiňte“?","Извините",["Пожалуйста","Здравствуйте","Добрый вечер"],"Při omluvě více lidem nebo při vykání říkáme „Извините“ (promiňte). Při tykání jednomu člověku řekneme „Извини“ (promiň)."],
     [
       3,
       "Jak odpovíš na Спасибо?",

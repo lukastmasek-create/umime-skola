@@ -2,17 +2,7 @@
 module.exports = {
   extra: {
   "rj-1-privet-slova": [
-    [
-      1,
-      "Jak se rusky řekne: promiň?",
-      "извините",
-      [
-        "спасибо",
-        "привет",
-        "да"
-      ],
-      "Извините znamená promiň."
-    ],
+    [1,"Paní učitelce vykáš a chceš se omluvit. Jak vyjádříš rusky „promiňte“?","извините",["извини","спасибо","привет"],"„Извините“ znamená „promiňte“. Při tykání jednomu kamarádovi bys použil „извини“."],
     [
       1,
       "Jak se rusky řekne: dobrý večer?",
@@ -79,17 +69,7 @@ module.exports = {
       ],
       "Добрый вечер znamená dobrý večer."
     ],
-    [
-      4,
-      "Co znamená извините?",
-      "promiň",
-      [
-        "děkuji",
-        "prosím",
-        "ahoj"
-      ],
-      "Извините znamená promiň."
-    ],
+    [4,"V rozhovoru zazní „извините“. Jak tomu rozumíš česky?","promiňte",["ano","ne","dobré ráno"],"„Извините“ znamená „promiňte“. Při tykání jednomu kamarádovi bys použil „извини“."],
     [
       5,
       "Co znamená здравствуйте?",

@@ -177,7 +177,7 @@ module.exports = {
       [3, "Jak se anglicky řekne sbírání známek?", "stamp collecting", ["stamp reading", "stamp drawing", "stamp dancing"], "Stamp collecting je sbírání známek."],
       [3, "Jak se anglicky řekne fotografování?", "photography", ["photo reading", "photo singing", "photo cooking"], "Photography je fotografie."],
       [3, "Jak se anglicky řekne skládání puzzle?", "doing puzzles", ["puzzle swimming", "puzzle dancing", "puzzle singing"], "Doing puzzles je skládání puzzle."],
-      [3, "Jak se anglicky řekne jízda na lodi?", "sailing", ["swimming", "running", "rowing"], "Sailing je plachtění."],
+      [3,"Přelož do češtiny ve stejném pořadí: „sailing“, „running“.","plachtění na vodě / běh",["běh / plachtění na vodě","plachtění na vodě / veslování","jízda na kole / běh"],"„Sailing“ je plachtění na vodě. „Rowing“ je veslování, tedy také jízda na lodi, ale s vesly. Druhý výraz „running“ znamená „běh“."],
       [3, "Jak se anglicky řekne zahradničení?", "gardening", ["garden reading", "garden dancing", "garden singing"], "Gardening je zahradničení."],
       [4, "Doplň: I like ... football. (hrát)", "playing", ["play", "to play", "plays"], "Like + -ing: I like playing."],
       [4, "Doplň: She likes ... books. (číst)", "reading", ["read", "to read", "reads"], "Likes + -ing: reading."],

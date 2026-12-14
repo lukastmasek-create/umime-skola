@@ -900,17 +900,7 @@ module.exports = {
         ],
         "однако – avšak."
       ],
-      [
-        2,
-        "Co znamená либо?",
-        "nebo (hovorově)",
-        [
-          "a",
-          "ale",
-          "protože"
-        ],
-        "либо – nebo."
-      ],
+      [2,"V rozhovoru zazní „либо“. Jak tomu rozumíš česky?","nebo",["ačkoli","jestliže","když"],"Spojka „либо“ vyjadřuje volbu, tedy „nebo“. Ve spojení „либо …, либо …“ odpovídá českému „buď …, nebo …“."],
       [
         3,
         "Jak se řekne „Nevím, kde bydlí“?",

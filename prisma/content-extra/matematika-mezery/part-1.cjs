@@ -18,7 +18,7 @@ module.exports = {
       [3, "Kolik minut je 3 hodiny?", "180", ["150", "120", "200"], "3 · 60 = 180."],
       [3, "V krabici je 12 zelených a 8 modrých míčků. Kolik je jich dohromady?", "20", ["4", "18", "22"], "12 + 8 = 20."],
       [4, "Doplň číselnou řadu: 2, 3, 5, 9, 17, ?", "33", ["27", "31", "35"], "Rozdíly jsou 1, 2, 4, 8, 16, další je 32; 17 + 16 = 33."],
-      [4, "Pavel je dvakrát starší než Jana. Dohromady jsou staří 24 let. Kolik je Janě?", "8", ["12", "16", "6"], "Jana x, Pavel 2x, 3x = 24 → x = 8."],
+      [4,"Pavel má dvakrát tolik let jako Jana. Dohromady je jim 24 let. Kolik let je Janě?","8",["12","16","6"],"Věk Jany představuje jeden díl, věk Pavla dva stejné díly. Tři díly dávají 24 let. Janě je 24 : 3 = 8 let."],
       [4, "Kolik je 20 − 4 · 3 + 8 : 4?", "10", ["8", "12", "14"], "20 − 12 + 2 = 10."],
       [4, "Kolik čtverců je na šachovnici 3 × 3 (všech velikostí)?", "14", ["9", "12", "16"], "9 + 4 + 1 = 14."],
       [4, "Autobus jede 45 minut rychlostí 60 km/h. Jak dlouhá je trasa?", "45 km", ["60 km", "30 km", "75 km"], "60 · 0,75 = 45 km."],

@@ -57,9 +57,9 @@ module.exports = {
     ],
     "mat-p-pomer-umera": [
       [1, "6 sešitů stojí 54 Kč. Kolik stojí 10 sešitů?", "90 Kč", ["81 Kč", "99 Kč", "60 Kč"], "Jeden sešit 9 Kč, 10 · 9 = 90."],
-      [1, "4 sešity stojí 36 Kč. Kolik stojí 7 sešitů?", "63 Kč", ["54 Kč", "72 Kč", "48 Kč"], "Jeden sešit 9 Kč, 7 · 9 = 63."],
+      [1,"Za 4 stejné sešity zaplatíš 36 Kč. Kolik zaplatíš za 7 takových sešitů?","63 Kč",["54 Kč","72 Kč","48 Kč"],"Nejdřív urči cenu jednoho sešitu: 36 : 4 = 9 Kč. Za 7 sešitů zaplatíš 7 · 9 = 63 Kč."],
       [1, "8 sešitů stojí 96 Kč. Kolik stojí 5 sešitů?", "60 Kč", ["48 Kč", "72 Kč", "80 Kč"], "Jeden sešit 12 Kč, 5 · 12 = 60."],
-      [1, "3 sešity stojí 33 Kč. Kolik stojí 8 sešitů?", "88 Kč", ["77 Kč", "99 Kč", "96 Kč"], "Jeden sešit 11 Kč, 8 · 11 = 88."],
+      [1,"Za 3 stejné sešity zaplatíš 33 Kč. Kolik zaplatíš za 8 takových sešitů?","88 Kč",["77 Kč","99 Kč","96 Kč"],"Nejdřív urči cenu jednoho sešitu: 33 : 3 = 11 Kč. Za 8 sešitů zaplatíš 8 · 11 = 88 Kč."],
       [1, "5 sešitů stojí 65 Kč. Kolik stojí 6 sešitů?", "78 Kč", ["70 Kč", "60 Kč", "84 Kč"], "Jeden sešit 13 Kč, 6 · 13 = 78."],
       [2, "Rozděl 60 v poměru 1 : 5. Kolik je větší část?", "50", ["10", "12", "30"], "Dílů je 6, 1 díl = 10; větší část = 5 · 10 = 50."],
       [2, "Rozděl 56 v poměru 3 : 4. Kolik je větší část?", "32", ["24", "28", "36"], "Dílů je 7, 1 díl = 8; větší část = 4 · 8 = 32."],

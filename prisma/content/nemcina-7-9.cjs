@@ -47,7 +47,7 @@ module.exports = {
         [4,"Co znamená Du darfst nicht?","Nesmíš.",["Nemusíš.","Nechceš.","Neumíš."],"Správně: Nesmíš.."],
         [5,"Jak se řekne: Nemusíš přijít?","Du musst nicht kommen.",["Du darfst nicht kommen.","Du sollst nicht kommen.","Du kannst nicht kommen."],"Správně: Du musst nicht kommen.."],
         [5,"Která otázka s modálním slovesem dürfen je správná?","Darf ich hier sitzen?",["Dürfe ich hier sitzen?","Darfe ich hier sitzen?","Dürf ich hier sitzen?"],"Ve 1. osobě jednotného čísla je darf."],
-        [5,"Co znamená möchten?","chtěl(a) bych",["muset","smět","umět"],"Správně: chtěl(a) bych."],
+        [5,"Mluví Tomáš. Přelož do němčiny ve stejném pořadí: „chtěl bych“, „umím tančit“.","ich möchte / ich kann tanzen",["ich kann tanzen / ich möchte","ich möchte / ich darf warten","ich will schlafen / ich kann tanzen"],"Podmětu „ich“ odpovídá „möchte“. Zdvořilou prosbu vyjádříš například větou „Ich möchte Tee“ (Chtěl bych čaj). Druhý výraz „ich kann tanzen“ znamená „umím tančit“."],
       ],
     },
     {

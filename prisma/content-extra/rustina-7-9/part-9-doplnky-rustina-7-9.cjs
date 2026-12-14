@@ -58,7 +58,7 @@ module.exports = {
     ],
     "rj-9-stranovedenie": [
       [3, "Jaké je hlavní město Ruska?", "Moskva", ["Petrohrad", "Kazaň", "Soči"], "Hlavní město Ruska je Moskva."],
-      [4, "Která řeka protéká Moskvou?", "Moskva", ["Něva", "Volha", "Don"], "Moskva protéká městem stejnojmennou řekou."],
+      [4,"Která z uvedených řek má stejné jméno jako hlavní město Ruska a protéká jím?","Moskva",["Něva","Volha","Don"],"Hlavním městem Ruska je Moskva. Protéká jím stejnojmenná řeka Moskva."],
       [5, "Které město leží na řece Něvě?", "Petrohrad", ["Moskva", "Novosibirsk", "Kazaň"], "Petrohrad leží na Něvě."],
     ],
     "rj-9-ekologiya": [

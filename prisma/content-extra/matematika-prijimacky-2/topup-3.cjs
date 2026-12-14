@@ -3,9 +3,9 @@ module.exports = {
   extra: {
     "mat-p-zaporna-cisla": [
       [1,"Kolik je 5 − 8?","−3",["3","−13","13"],"5 − 8 = −3."],
-      [1,"Kolik je −6 + 2?","−4",["4","−8","8"],"−4."],
+      [1,"Kolik je −6 + 2?","−4",["4","−8","8"],"Začni na číselné ose u −6. Přičti 2, tedy udělej dva kroky doprava: −6 → −5 → −4."],
       [2,"Kolik je (−2) · 7?","−14",["14","−9","9"],"Mínus krát plus = mínus."],
-      [2,"Kolik je −20 : 4?","−5",["5","−16","16"],"−5."],
+      [2,"Kolik je −20 : 4?","−5",["5","−16","16"],"Nejdřív počítej bez znamének: 20 : 4 = 5. Záporné číslo dělíš kladným, podíl je tedy záporný: −5."],
       [3,"Kolik je |−9|?","9",["−9","0","−1"],"Absolutní hodnota."],
       [3,"Které číslo je menší: −7, −3?","−7",["−3","nelze určit","stejné"],"−7 < −3."],
       [4,"Kolik je −3 · (−4) · (−1)?","−12",["12","−7","7"],"Tři záporná → výsledek záporný."],
@@ -34,24 +34,24 @@ module.exports = {
     ],
     "mat-p-kombinatorika": [
       [1,"Kolik způsobů lze uspořádat 4 různé knihy na polici?","24",["4","12","16"],"4! = 24."],
-      [1,"Kolik je možností výběru 1 ze 6 osob?","6",["1","12","36"],"6."],
+      [1,"Skupina má šest členů. Kolika způsoby z nich lze vybrat jednoho zástupce?","6",["1","12","36"],"Za zástupce můžeš vybrat kteréhokoli ze šesti členů. Každý člen představuje právě jednu možnost, celkem jich tedy je šest."],
       [2,"Kolik je kombinací 2 ze 4 (pořadí nerozhoduje)?","6",["8","12","4"],"C(4,2) = 6."],
       [2,"Kolik různých dvojciferných čísel lze sestavit z číslic 1, 2, 3 bez opakování?","6",["9","3","12"],"3·2 = 6."],
       [3,"Kolik různých trojic lze vytvořit z 5 osob (pořadí nerozhoduje)?","10",["15","20","60"],"C(5,3) = 10."],
-      [3,"Kolik různých pořadí má 3 různé barvy?","6",["3","9","12"],"3! = 6."],
+      [3,"Kolika různými způsoby lze seřadit 3 různé barvy do jedné řady?","6",["2","9","18"],"Po obsazení každého místa je na výběr vždy o jednu možnost méně. Počty možností vynásobíme: 3 · 2 · 1 = 6."],
       [4,"Kolik různých SPZ z 2 písmen a 2 číslic (bez opakování písmen) lze vytvořit z 4 písmen a 4 číslic?","144",["36","24","72"],"4·3·4·3 = 144."],
       [5,"Kolik různých slov (bez ohledu na smysl) lze z písmen 'AB' vytvořit?","2",["1","4","3"],"AB, BA."]
     ],
     "mat-p-desetinna-cisla": [
-      [1,"Kolik je 1,5 + 2,3?","3,8",["3,5","4,8","2,8"],"3,8."],
-      [1,"Kolik je 5,0 − 1,2?","3,8",["4,2","3,2","3,9"],"3,8."],
-      [2,"Kolik je 0,3 · 4?","1,2",["1,4","0,12","12"],"1,2."],
-      [2,"Kolik je 6 : 0,5?","12",["3","1,2","30"],"12."],
+      [1,"Kolik je 1,5 + 2,3?","3,8",["3,5","4,8","2,8"],"Sečti celé části 1 + 2 = 3 a desetiny 5 + 3 = 8. Dohromady jsou to tři celé a osm desetin, tedy 3,8."],
+      [1,"Kolik je 5,0 − 1,2?","3,8",["4,2","3,2","3,9"],"Od pěti celých odečti nejdřív jednu celou a potom dvě desetiny: 5,0 − 1 = 4,0 a 4,0 − 0,2 = 3,8."],
+      [2,"Kolik je 0,3 · 4?","1,2",["1,4","0,12","12"],"Čtyřikrát tři desetiny je dvanáct desetin. Deset desetin tvoří jeden celek, zbývají dvě desetiny: 1,2."],
+      [2,"Kolik je 6 : 0,5?","12",["3","1,2","30"],"V každé celé jednotce jsou dvě poloviny. V šesti celcích je tedy 6 · 2 = 12 polovin."],
       [3,"Zaokrouhli 7,849 na desetiny.","7,8",["7,9","8,0","7,85"],"0,049 → 7,8."],
-      [3,"Převeď 0,75 na zlomek.","3/4",["7/5","75/10","3/5"],"3/4."],
-      [4,"Kolik je 2,5 · 0,4?","1",["0,1","10","0,01"],"1."],
-      [4,"Kolik je 0,2 : 0,04?","5",["0,5","50","0,05"],"5."],
-      [5,"Kolik je 1,3 · 1,3?","1,69",["1,6","2,6","1,33"],"1,69."]
+      [3,"Převeď 0,75 na zlomek.","3/4",["7/5","75/10","3/5"],"Číslo 0,75 představuje 75 setin, tedy 75/100. Vyděl čitatele i jmenovatele číslem 25 a dostaneš 3/4."],
+      [4,"Kolik je 2,5 · 0,4?","1",["0,1","10","0,01"],"Vynásob 25 · 4 = 100. V obou činitelích je dohromady dvojice desetinných míst, proto 100 vyděl stem: 1,00 = 1."],
+      [4,"Kolik je 0,2 : 0,04?","5",["0,5","50","0,05"],"Vynásob obě čísla stem. Podíl se nezmění a můžeš dělit celá čísla: 0,2 : 0,04 = 20 : 4 = 5."],
+      [5,"Kolik je 1,3 · 1,3?","1,69",["1,6","2,6","1,33"],"Nejdřív spočítej 13 · 13 = 169. Každý činitel měl jedno desetinné místo, proto v součinu odděl dvě místa zprava: 1,69."]
     ],
     "mat-p-kruh-valec": [
       [1,"Co je poloměr?","vzdálenost od středu ke kružnici",["průměr","tětiva","tečna"],"Poloměr r."],

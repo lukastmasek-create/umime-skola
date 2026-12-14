@@ -137,7 +137,7 @@ module.exports = {
         [2, "Kolik hodin má den?", "24", ["12", "60", "48"], "Den má čtyřiadvacet hodin."],
         [3, "Kolik metrů má 1 kilometr?", "1 000", ["100", "10", "10 000"], "Kilo znamená tisíc, kilometr je tisíc metrů."],
         [3, "Kolik minut je půl hodiny?", "30 minut", ["15 minut", "45 minut", "60 minut"], "Půl hodiny je polovina z šedesáti minut."],
-        [3, "Co je těžší?", "1 kg", ["900 g", "jsou stejně těžké", "nedá se určit"], "1 kg je 1 000 g, což je víc než 900 g."],
+        [3,"Porovnej dva balíčky. Jeden váží 1 kg, druhý 900 g. Který je těžší?","Balíček o hmotnosti 1 kg.",["Balíček o hmotnosti 900 g.","Oba jsou stejně těžké.","Bez dalšího vážení to nelze určit."],"Jeden kilogram je 1 000 g. Proto je 1 kg o 100 g víc než 900 g."],
         [4, "Kolik centimetrů je 3 metry?", "300 cm", ["30 cm", "3 000 cm", "103 cm"], "3 · 100 cm = 300 cm."],
         [4, "Kolik gramů je 2 kg 500 g?", "2 500 g", ["250 g", "2 050 g", "25 g"], "2 kg je 2 000 g a ještě 500 g, dohromady 2 500 g."],
         [4, "Film začal v 15:30 a trval 2 hodiny. Kdy skončil?", "17:30", ["16:30", "18:30", "17:00"], "K 15:30 přidáme dvě hodiny a dostaneme 17:30."],

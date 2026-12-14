@@ -300,7 +300,7 @@ module.exports = {
       grade: 2,
       qs: [
         [1, "Jak se anglicky řekne tričko?", "T-shirt", ["dress", "hat", "skirt"], "T-shirt je tričko."],
-        [1, "Jak se anglicky řekne čepice (klobouk)?", "hat", ["coat", "shoes", "socks"], "Hat je klobouk."],
+        [1,"Na hlavě mám slaměný klobouk. Jak vyjádříš anglicky „klobouk“?","hat",["scarf","coat","skirt"],"„Hat“ je obecné pojmenování pokrývky hlavy, například klobouku. „A straw hat“ je slaměný klobouk."],
         [1, "Jak se anglicky řekne boty?", "shoes", ["socks", "gloves", "hat"], "Shoes jsou boty."],
         [2, "Jak se anglicky řekne kalhoty?", "trousers", ["skirt", "dress", "coat"], "Trousers jsou kalhoty."],
         [2, "Jak se anglicky řekne ponožky?", "socks", ["shoes", "gloves", "trousers"], "Socks jsou ponožky."],

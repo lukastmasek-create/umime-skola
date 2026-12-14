@@ -124,7 +124,7 @@ module.exports = {
     ],
     "mat-9-pravdepodobnost-kombinatorika": [
       [      1, "Kolik je možných výsledků při hodu mincí?", "2", ["1","3","4"], "Panna, orel."],
-      [      2, "Kolik různých pořadí má 3 osoby?", "6", ["3","9","12"], "3! = 6."],
+      [2,"Kolika různými způsoby lze seřadit 3 různé osoby do jedné řady?","6",["2","9","18"],"Po obsazení každého místa je na výběr vždy o jednu možnost méně. Počty možností vynásobíme: 3 · 2 · 1 = 6."],
       [3,"V balíčku 52 karet jsou 4 esa. Jaká je pravděpodobnost, že při náhodném vytažení jedné karty získáš eso?","1/13",["1/4","1/26","1/52"],"Ze 52 stejně pravděpodobných výsledků jsou 4 příznivé. Zlomek 4/52 zkrátíme čtyřmi na 1/13."],
       [      3, "Kolik různých dvojic lze vybrat ze 4 osob?", "6", ["8","4","12"], "C(4,2) = 6."],
       [      4, "Kolik je 5! ?", "120", ["60","24","720"], "5 · 4 · 3 · 2 · 1 = 120."],
@@ -133,9 +133,9 @@ module.exports = {
       [      5, "Pravděpodobnost, že při dvou hodech kostkou padne součet 7, je?", "1/6", ["1/36","1/12","7/36"], "6 příznivých z 36."],
     ],
     "mat-9-nerovnice": [
-      [      1, "Řeš: x + 2 > 5.", "x > 3", ["x > 7","x < 3","x < 7"], "x > 3."],
-      [      1, "Řeš: x − 1 ≤ 4.", "x ≤ 5", ["x ≤ 3","x ≥ 5","x < 4"], "x ≤ 5."],
-      [      2, "Řeš: 2x < 8.", "x < 4", ["x > 4","x < 16","x < 6"], "x < 4."],
+      [1,"Vyřeš nerovnici x + 2 > 5.","x > 3",["x > 7","x < 3","x < 7"],"Na obou stranách odečti 2: x > 5 − 2 = 3."],
+      [1,"Vyřeš nerovnici x − 1 ≤ 4.","x ≤ 5",["x ≤ 3","x ≥ 5","x < 4"],"Na obou stranách přičti 1: x ≤ 4 + 1 = 5."],
+      [2,"Vyřeš nerovnici 2x < 8.","x < 4",["x > 4","x < 16","x < 6"],"Vyděl obě strany kladným číslem 2. Směr nerovnosti zůstává stejný: x < 8 : 2 = 4."],
       [      2, "Řeš: −x > 3.", "x < −3", ["x > −3","x > 3","x < 3"], "Při násobení −1 se otočí znaménko."],
       [      3, "Řeš: 3x + 1 ≥ 10.", "x ≥ 3", ["x ≤ 3","x ≥ 4","x ≥ 11/3"], "3x ≥ 9, x ≥ 3."],
       [      3, "Řeš: 5 − 2x < 1.", "x > 2", ["x < 2","x > −2","x < −2"], "−2x < −4, x > 2."],

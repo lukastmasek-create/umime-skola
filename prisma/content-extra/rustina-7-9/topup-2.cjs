@@ -73,12 +73,12 @@ module.exports = {
       [1,"Kdo napsal Válku a mír?","Толстой",["Пушкин","Чехов","Гоголь"],"Tolstoj: Война и мир."],
       [2,"Kdo napsal Zločin a trest?","Достоевский",["Толстой","Пушкин","Тургенев"],"Dostojevskij: Преступление и наказание."],
       [2,"Kdo napsal Revizora?","Гоголь",["Чехов","Пушкин","Толстой"],"Gogol: Ревизор."],
-      [3,"Kdo napsal Višňový sad?","Чехов",["Гоголь","Тургенев","Горький"],"Čechov: Вишнёвый сад."]
+      [3,"Kdo napsal dílo „Višňový sad“? Vyber jméno zapsané azbukou.","Антон Чехов",["Александр Пушкин","Николай Гоголь","Фёдор Достоевский"],"Anton Čechov (Антон Чехов) napsal dílo „Višňový sad“. Ruský název je „Вишнёвый сад“."]
     ],
     "rj-9-stranovedenie": [
       [1,"Hlavní město Ruska je:","Москва",["Санкт-Петербург","Киев","Минск"],"Москва = Moskva."],
       [1,"Jak se rusky řekne 'Rusko'?","Россия",["Украина","Беларусь","Казахстан"],"Россия = Rusko."],
-      [2,"Největší řeka Ruska (evropská) je:","Волга",["Нева","Дон","Обь"],"Volha."],
+      [2,"Která z uvedených řek je nejdelší v Evropě? Vyber ruský název.","Волга",["Нева","Дон","Обь"],"Volha („Волга“) je nejdelší řekou Evropy. Toto srovnání nezahrnuje řeky v asijské části Ruska."],
       [2,"Město na Něvě, bývalé hlavní město, je:","Санкт-Петербург",["Казань","Новосибирск","Самара"],"Sankt-Petěrburg."],
       [3,"Jak se rusky řekne 'Moskevský Kreml' (hrad)?","Московский Кремль",["Московский дворец","Красная площадь","Исаакиевский собор"],"Kreml."]
     ],

@@ -370,7 +370,7 @@ module.exports = {
       grade: 9,
       qs: [
         [1,"Kolik stěn (včetně podstavy) má čtyřboký jehlan?","5",["4","6","8"],"Čtyři trojúhelníky a podstava."],
-        [1,"Které těleso má základnu kruh a vrchol?","kužel",["válec","koule","jehlan"],"Kužel."],
+        [1,"Které těleso má právě jednu kruhovou podstavu a jeden vrchol mimo ni?","kužel",["válec","koule","jehlan"],"Kužel má jednu kruhovou podstavu a jeden vrchol mimo ni. Válec má dvě podstavy, koule nemá žádnou a podstava jehlanu je mnohoúhelník."],
         [1,"Jaký tvar má plášť válce rozvinutý do roviny?","obdélník",["kruh","trojúhelník","kruhová výseč"],"Plášť válce se rozvine do obdélníku."],
         [2,"Vzorec pro objem jehlanu:","V = 1/3 · Sp · v",["V = Sp · v","V = 1/2 · Sp · v","V = Sp + v"],"Jehlan má třetinu objemu hranolu."],
         [2,"Vzorec pro objem kužele:","V = 1/3 π r² v",["V = π r² v","V = 2/3 π r² v","V = π r v"],"Třetina objemu válce."],
@@ -442,7 +442,7 @@ module.exports = {
       grade: 9,
       qs: [
         [1,"Kolik je řešení nerovnice x > 3 pro x = 5?","ano, 5 je řešení",["ne","jen pro x = 3","nelze určit"],"5 > 3."],
-        [1,"Co znamená znak ≤?","menší nebo rovno",["větší nebo rovno","menší","různé"],"Menší nebo rovno."],
+        [1,"Co znamená znak ≤?","menší nebo rovno",["větší nebo rovno","menší","různé"],"Znak ≤ dovoluje dvě možnosti. Například 3 ≤ 5 i 5 ≤ 5 platí, zatímco 6 ≤ 5 neplatí."],
         [1,"Řeš: x + 2 > 5","x > 3",["x < 3","x > 7","x < 7"],"Odečteme 2."],
         [2,"Řeš: 2x < 8","x < 4",["x > 4","x < 16","x > 16"],"Dělíme 2."],
         [2,"Řeš: x − 4 ≥ 1","x ≥ 5",["x ≤ 5","x ≥ −3","x ≥ 3"],"Přičteme 4."],
@@ -476,7 +476,7 @@ module.exports = {
         [3,"Smícháme 2 l vody s 3 l šťávy. Kolik procent směsi je šťáva?","60 %",["40 %","30 %","50 %"],"3 : 5."],
         [4,"Auto jede tam 60 km/h a zpět 40 km/h. Jaká je průměrná rychlost?","48 km/h",["50 km/h","52 km/h","100 km/h"],"Harmonický průměr 2·60·40/100."],
         [4,"Součet tří po sobě jdoucích čísel je 45. Které je největší?","16",["14","15","17"],"14 + 15 + 16."],
-        [4,"Otec je o 24 let starší než syn. Za 6 let bude 3krát starší. Kolik je synovi nyní?","6",["8","12","18"],"Syn 6, otec 30; za 6 let 12 a 36."],
+        [4,"Otec je o 24 let starší než syn. Za šest let bude mít otec třikrát tolik let jako syn v té době. Kolik let je synovi dnes?","6",["8","12","18"],"Za šest let bude rozdíl věků stále 24 let. To odpovídá dvojnásobku tehdejšího věku syna. Synovi v té době bude 24 : 2 = 12 let. Dnes je mu 12 − 6 = 6 let."],
         [5,"Cena stoupla o 20 % a pak klesla o 20 %. Jaká je změna od původní ceny?","pokles o 4 %",["beze změny","nárůst o 4 %","pokles o 20 %"],"1,2 · 0,8 = 0,96."],
         [5,"Za kolik minut dva kohoutky naplní nádrž, jestliže první ji naplní za 12 minut a druhý za 6 minut?","za 4 minuty",["za 9 minut","za 18 minut","za 3 minuty"],"1/12 + 1/6 = 1/4."],
         [5,"Kolik kilogramů soli musíme přidat do 100 kg roztoku s 10 % soli, aby měl 20 %?","12,5 kg",["10 kg","20 kg","15 kg"],"10 + x = 0,2 (100 + x) → x = 12,5."],

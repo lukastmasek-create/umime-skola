@@ -46,7 +46,7 @@ module.exports = {
       [      1, "Kolik je 3! ?", "6", ["3","9","12"], "3 · 2 · 1 = 6."],
       [      1, "Kolik je pravděpodobnost jevu jistého?", "1", ["0","1/2","100"], "Jisté se stane vždy, p = 1."],
       [      2, "Kolik je pravděpodobnost jevu nemožného?", "0", ["1","1/2","−1"], "Nemožný jev má p = 0."],
-      [      2, "Kolik různých pořadí má 5 osob?", "120", ["60","24","5"], "5! = 120."],
+      [2,"Kolika různými způsoby lze seřadit 5 různých osob do jedné řady?","120",["24","25","600"],"Po obsazení každého místa je na výběr vždy o jednu možnost méně. Počty možností vynásobíme: 5 · 4 · 3 · 2 · 1 = 120."],
       [      4, "Kolik je C(6, 2)?", "15", ["12","30","6"], "6 · 5 / 2 = 15."],
       [      5, "Kolik různých kombinací lze z 5 bodů vybrat trojice?", "10", ["15","20","60"], "C(5, 3) = 10."],
     ],

@@ -264,7 +264,7 @@ module.exports = {
         [4, "Kolik je 819 : 9?", "91", ["81", "99", "7 371"], "9 · 91 = 819."],
         [4, "Kolik je 515 : 5?", "103", ["13", "113", "2 575"], "5 · 103 = 515."],
         [5, "672 žáků se rozdělí do 8 stejných skupin. Kolik jich je ve skupině?", "84", ["74", "94", "5 376"], "672 : 8 = 84."],
-        [5, "Mám 247 sušenek a 6 kamarádů. Kolik dostane každý a kolik zbude?", "41, zbude 1", ["40, zbude 7", "41, zbude 5", "42"], "6 · 41 = 246 a 247 − 246 = 1."],
+        [5,"Rozděl 247 celých sušenek rovným dílem mezi šest kamarádů. Sušenky nelámej. Kolik jich může dostat každý nejvíc a kolik zbude?","41, zbude 1",["40, zbude 7","41, zbudou 3","42, nezbude žádná"],"Každému dáš 41 sušenek: 6 · 41 = 246. Zůstane 247 − 246 = 1 sušenka. Ta už pro všech šest kamarádů nestačí."],
         [5, "Kolik je (36 · 25) : 9?", "100", ["90", "81", "900"], "36 · 25 = 900 a 900 : 9 = 100."],
       ],
     },

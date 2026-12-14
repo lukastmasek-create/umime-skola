@@ -573,17 +573,7 @@ module.exports = {
       ],
       "Fever je horečka."
     ],
-    [
-      2,
-      "Jak se anglicky řekne: léčit?",
-      "to cure",
-      [
-        "to hurt",
-        "to sleep",
-        "to feel"
-      ],
-      "To cure znamená léčit."
-    ],
+    [2,"Léčba zabrala a pacient je opět zdravý. Jak vyjádříš anglicky „vyléčit“?","to cure",["to sleep","to cough","to swallow"],"„To cure“ vyjadřuje vyléčení. „To treat“ znamená léčit, ale samo o sobě neříká, zda léčba zabrala."],
     [
       2,
       "Jak se anglicky řekne: bolest břicha?",
