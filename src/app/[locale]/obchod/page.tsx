@@ -13,6 +13,8 @@ import { staticPageMetadata } from "@/lib/seo";
 import { ShopModel } from "@/components/ShopModel";
 import "@/components/account-surfaces.css";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import { PROFILE_SHOP_MODE } from "@/lib/shop-profile";
+import "./profile-shop.css";
 
 export const revalidate = 0;
 
@@ -32,12 +34,15 @@ export const generateMetadata = staticPageMetadata("/obchod");
 
 export default async function ShopPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ sekce?: string | string[] }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
+  const profileFirst = (await searchParams).sekce === PROFILE_SHOP_MODE;
 
   const pm = getPlayerMarketText(locale as Locale);
   const session = await auth();
@@ -71,6 +76,8 @@ export default async function ShopPage({
     <div className="shop-pcard mx-auto max-w-[96rem] px-3 py-4 sm:px-5 sm:py-6 lg:px-7">
       <PageBackdrop variant="arcade" />
       <GammyShop
+        key={profileFirst ? "profile" : "all"}
+        profileFirst={profileFirst}
         locale={locale as Locale}
         loggedIn={!!userId}
         players={players}

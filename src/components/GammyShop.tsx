@@ -24,9 +24,17 @@ import {
 import { SHOP_BUNDLES } from "@/lib/shop";
 import { VOUCHERS } from "@/lib/vouchers";
 import { getShopText } from "@/i18n/shop";
+import { profileShopText } from "@/i18n/profile-shop";
+import { PROFILE_SHOP_KINDS, profileShopPath } from "@/lib/shop-profile";
+import { authEntryHref } from "@/lib/auth-next";
 import { getShopExtraText } from "@/i18n/shop-extra";
 import { notifyAccountChanged } from "@/lib/account-events";
 import type { Locale } from "@/i18n/config";
+
+type CatalogFilter = ShopKind | "all" | "profile";
+const CATALOG_FILTERS: CatalogFilter[] = ["all", "profile", ...SHOP_KINDS];
+const PROFILE_KINDS = new Set<ShopKind>(PROFILE_SHOP_KINDS);
+const PROFILE_ACCENTS = ["#ffd883", "#83d6ff", "#c5aaff", "#88eac3"];
 
 type More = "materialy" | "modely" | "kolo" | "skola" | "pro";
 const MORE_TABS: { id: More; label: string }[] = [
@@ -88,6 +96,7 @@ export function GammyShop({
   featured,
   topUp,
   wheel,
+  profileFirst = false,
 }: {
   locale: Locale;
   loggedIn: boolean;
@@ -95,11 +104,14 @@ export function GammyShop({
   featured: ReactNode;
   topUp: ReactNode;
   wheel: ReactNode;
+  profileFirst?: boolean;
 }) {
   const t = getShopText(locale);
   const x = getShopExtraText(locale);
+  const pt = profileShopText;
+  const firstKind: CatalogFilter = profileFirst ? "profile" : "all";
   const [snap, setSnap] = useState<Snapshot | null>(null);
-  const [kind, setKind] = useState<ShopKind | "all">("all");
+  const [kind, setKind] = useState<CatalogFilter>(firstKind);
   const [query, setQuery] = useState("");
   const [more, setMore] = useState<More>("materialy");
   const [busy, setBusy] = useState<string | null>(null);
@@ -283,11 +295,13 @@ export function GammyShop({
   const points = snap?.points ?? 0;
   const deals = new Set(dailyDealIds(day));
   const q = query.trim().toLowerCase();
-  const items = SHOP_ITEMS.filter((i) => (kind === "all" || i.kind === kind) && (!onlyFav || wishlist.includes(i.id)) && (!q || i.names[locale].toLowerCase().includes(q)));
+  const items = SHOP_ITEMS.filter((i) => (kind === "all" || (kind === "profile" ? PROFILE_KINDS.has(i.kind) : i.kind === kind)) && (!onlyFav || wishlist.includes(i.id)) && (!q || i.names[locale].toLowerCase().includes(q)));
   const previewItem = previewId ? getShopItem(previewId) : undefined;
   const dealItems = [...deals].map((id) => getShopItem(id)).filter((i): i is ShopItem => !!i);
   const giftItem = giftId ? getShopItem(giftId) : undefined;
-  const loginHref = `/${locale}/prihlaseni`;
+  const loginHref = profileFirst
+    ? authEntryHref(locale, "prihlaseni", { next: profileShopPath(locale) })
+    : `/${locale}/prihlaseni`;
 
   const card = (item: ShopItem) => {
     const have = owned.has(item.id);
@@ -297,7 +311,7 @@ export function GammyShop({
     const equippable = ["avatar", "title", "frame", "banner"].includes(item.kind);
     const on = snap?.equipped[item.kind as keyof Snapshot["equipped"]] === item.ref;
     return (
-      <article key={item.id} className="gammy-panel shop-item flex min-w-0 flex-col gap-2 p-2.5 sm:p-3">
+      <article key={item.id} data-item-kind={item.kind} className="gammy-panel shop-item flex min-w-0 flex-col gap-2 p-2.5 sm:p-3">
         <div className="shop-item-preview">
           <Preview item={item} locale={locale} avatar={snap?.equipped.avatar ?? null} heightClass="min-h-24 py-1" />
         </div>
@@ -422,8 +436,115 @@ export function GammyShop({
   const heading = "text-2xl font-bold sm:text-3xl";
   const headingFont = { fontFamily: "var(--font-heading)" };
 
+  function pickKind(next: CatalogFilter) {
+    setKind(next);
+    setShown(15);
+  }
+
+  const catalog = (
+    <section id="zbozi" tabIndex={-1} aria-labelledby="shop-product-title" className={profileFirst ? "shop-profile-catalog" : undefined}>
+      <div className="shop-catalog-head mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="shop-product-title" className={heading} style={headingFont}>{pt.catalog[locale]}</h2>
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => { setQuery(e.target.value); setShown(15); }}
+          placeholder={pt.search[locale]}
+          aria-label={pt.search[locale]}
+          className="min-h-11 w-full rounded-lg border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm sm:w-56"
+        />
+      </div>
+      <div role="group" aria-labelledby="shop-product-title" className="shop-filter-bar mb-5">
+        {CATALOG_FILTERS.map((k) => (
+          <button
+            key={k}
+            type="button"
+            data-shop-filter={k}
+            aria-pressed={kind === k}
+            onClick={() => pickKind(k)}
+            className={`rounded-full px-4 py-1.5 text-sm font-bold ${kind === k ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
+          >
+            {k === "all" ? t.tabAll : k === "profile" ? pt.title[locale] : t.tabs[k]}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-pressed={onlyFav}
+          onClick={() => { setOnlyFav((v) => !v); setShown(15); }}
+          className={`rounded-full px-4 py-1.5 text-sm font-bold ${onlyFav ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)]"}`}
+        >
+          <Heart aria-hidden className="mr-1 inline h-3.5 w-3.5" fill="currentColor" />{pt.favorites[locale]} ({wishlist.length})
+        </button>
+        {loggedIn && (
+          <button type="button" onClick={() => setHistoryOpen(true)} className="rounded-full border border-[var(--g-line)] px-4 py-1.5 text-sm font-bold text-[var(--muted)] hover:text-[var(--g-accent)]">
+            <Receipt aria-hidden className="mr-1 inline h-3.5 w-3.5" />{pt.history[locale]}
+          </button>
+        )}
+      </div>
+      {items.length === 0 ? (
+        <div className="gammy-panel flex flex-wrap items-center justify-between gap-3 p-4 text-[var(--muted)]">
+          <p role="status">{pt.empty[locale]}</p>
+          <button type="button" onClick={() => { setQuery(""); setOnlyFav(false); pickKind(firstKind); document.getElementById("zbozi")?.focus({ preventScroll: true }); }} className="min-h-11 rounded-full border border-[var(--g-line)] px-4 py-2 font-semibold">
+            {pt.reset[locale]}
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="shop-product-grid">{items.slice(0, shown).map(card)}</div>
+          {items.length > shown && (
+            <div className="mt-6 text-center">
+              <button type="button" onClick={() => setShown((n) => n + 15)} className="min-h-11 rounded-full accent-fill px-6 py-2 text-sm font-bold">
+                {pt.more[locale]} ({items.length - shown})
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+
   return (
     <div className="gammy overflow-hidden">
+      {profileFirst && (
+        <>
+          <section aria-labelledby="profile-shop-title" className="profile-shop-intro">
+            <header className="profile-shop-sign">
+              <div>
+                <h1 id="profile-shop-title" className="type-h2">{pt.title[locale]}</h1>
+                <p>{pt.intro[locale]}</p>
+              </div>
+              {loggedIn ? (
+                snap && <span className="profile-shop-balance">{t.yourPoints}: {new Intl.NumberFormat(locale).format(snap.points)}</span>
+              ) : (
+                <Link href={loginHref} prefetch={false} className="profile-shop-sign-in">{t.login}</Link>
+              )}
+            </header>
+            <div className="profile-shop-categories" role="group" aria-label={pt.title[locale]}>
+              {PROFILE_SHOP_KINDS.map((k, index) => (
+                <button
+                  key={k}
+                  type="button"
+                  className="profile-shop-category"
+                  aria-pressed={kind === k}
+                  style={{ ["--profile-shop-accent" as string]: PROFILE_ACCENTS[index] }}
+                  onClick={() => {
+                    setQuery("");
+                    setOnlyFav(false);
+                    pickKind(k);
+                    const shelf = document.getElementById("zbozi");
+                    shelf?.focus({ preventScroll: true });
+                    scrollTo("zbozi");
+                  }}
+                >
+                  <span>{t.tabs[k]}</span>
+                  <span>{t.hints[k]}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+          {catalog}
+        </>
+      )}
       {/* Hlavní rozložení: velká karta vlevo, slevy, dlaždice a kategorie vpravo */}
       <section>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -431,9 +552,13 @@ export function GammyShop({
             <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--g-line)] px-3 py-1 text-xs text-[var(--muted)]">
               <span className="h-2 w-2 rounded-full bg-[var(--g-accent)]" /> Uč se. Sbírej body. Užívej si.
             </p>
-            <h1 className="text-3xl font-bold leading-tight sm:text-4xl" style={headingFont}>
-              Obchod s <span className="text-[var(--g-accent)]">body</span>
-            </h1>
+            {profileFirst ? (
+              <h2 className={heading} style={headingFont}>{pt.rest[locale]}</h2>
+            ) : (
+              <h1 className="text-3xl font-bold leading-tight sm:text-4xl" style={headingFont}>
+                Obchod s <span className="text-[var(--g-accent)]">body</span>
+              </h1>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-4 text-sm">
             {/* Hodnocení a počet hráčů se ukazují, až mají vypovídající hodnotu. */}
@@ -722,59 +847,7 @@ export function GammyShop({
         </section>
       )}
 
-      {/* Zboží */}
-      <section id="zbozi" tabIndex={-1}>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 id="shop-product-title" className={heading} style={headingFont}>Zboží</h2>
-          <input
-            value={query}
-            onChange={(e) => { setQuery(e.target.value); setShown(15); }}
-            placeholder="Hledat…"
-            aria-label="Hledat zboží"
-            className="min-h-11 w-full rounded-lg border border-[var(--g-line)] bg-[var(--g-bg)] px-4 py-2 text-sm outline-none focus:border-[var(--g-accent)] sm:w-56"
-          />
-        </div>
-        <div role="group" aria-labelledby="shop-product-title" className="shop-filter-bar mb-5">
-          <button
-            type="button"
-            aria-pressed={onlyFav}
-            onClick={() => { setOnlyFav((v) => !v); setShown(15); }}
-            className={`rounded-full px-4 py-1.5 text-xs font-bold ${onlyFav ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)]"}`}
-          >
-            <Heart aria-hidden className="mr-1 inline h-3.5 w-3.5" fill="currentColor" />Oblíbené ({wishlist.length})
-          </button>
-          {loggedIn && (
-            <button type="button" onClick={() => setHistoryOpen(true)} className="rounded-full border border-[var(--g-line)] px-4 py-1.5 text-xs font-bold text-[var(--muted)] hover:text-[var(--g-accent)]">
-              <Receipt aria-hidden className="mr-1 inline h-3.5 w-3.5" />Historie nákupů
-            </button>
-          )}
-          {(["all", ...SHOP_KINDS] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={kind === k}
-              onClick={() => { setKind(k); setShown(15); }}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold ${kind === k ? "accent-fill" : "border border-[var(--g-line)] text-[var(--muted)] hover:text-[var(--g-accent)]"}`}
-            >
-              {k === "all" ? "Vše" : t.tabs[k]}
-            </button>
-          ))}
-        </div>
-        {items.length === 0 ? (
-          <p role="status" className="gammy-panel p-4 text-sm text-[var(--muted)]">Nic jsme nenašli.</p>
-        ) : (
-          <>
-            <div className="shop-product-grid">{items.slice(0, shown).map(card)}</div>
-            {items.length > shown && (
-              <div className="mt-6 text-center">
-                <button type="button" onClick={() => setShown((n) => n + 15)} className="rounded-full accent-fill px-6 py-2 text-sm font-bold">
-                  Zobrazit další ({items.length - shown})
-                </button>
-              </div>
-            )}
-          </>
-        )}
-      </section>
+      {!profileFirst && catalog}
 
       {/* Další: materiály, limitky, kolo, PRO */}
       <section id="dalsi">

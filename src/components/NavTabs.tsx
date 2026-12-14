@@ -8,6 +8,7 @@ import type { Group, Tab } from "@/lib/navigation";
 import { useAccount } from "@/lib/use-account";
 import { isLocale, locales, localeNames, tr8, type Locale } from "@/i18n/config";
 import { setLocaleCookie } from "@/lib/locale-cookie";
+import { profileShopPath } from "@/lib/shop-profile";
 import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
 
 type MenuText = { menu: string; closeMenu: string; languages: string };
@@ -356,9 +357,9 @@ export function MobileMenu({ locale, groups, t }: { locale: Locale; groups: Grou
 
 export function HeaderShop({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname();
-  const href = `/${locale}/pro`;
+  const href = profileShopPath(locale);
   return (
-    <Link href={href} aria-label={label} aria-current={pathname === href ? "page" : undefined} className="chrome-header-action header-shop inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 px-2 sm:px-3">
+    <Link href={href} prefetch={false} aria-label={label} aria-current={pathname === `/${locale}/obchod` ? "page" : undefined} className="chrome-header-action header-shop inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 px-2 sm:px-3">
       <GroupIcon id="shop" size={18} />
       <span className="hidden md:inline">{label}</span>
     </Link>

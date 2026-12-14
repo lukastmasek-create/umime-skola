@@ -1,0 +1,121 @@
+/* The header lands in the cosmetics shelf of the existing points shop. */
+.shop-pcard .gammy > .profile-shop-intro {
+  display: grid;
+  gap: clamp(.85rem, 2vw, 1.35rem);
+}
+.profile-shop-sign {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .75rem 1rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  color: #fff3da;
+}
+.profile-shop-sign::before, .profile-shop-sign::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  clip-path: var(--pixel-corner-cut);
+  z-index: -2;
+  background: linear-gradient(130deg, #ffd581, #7376bc 52%, #adadf3);
+}
+.profile-shop-sign::after {
+  inset: 2px;
+  z-index: -1;
+  background: linear-gradient(145deg, #283c61, #151d39 70%);
+  box-shadow: inset 0 2px #e1dcff25, inset 0 -3px #0a132c9e;
+}
+.profile-shop-sign > div { flex: 1 1 22rem; min-inline-size: 0; }
+.profile-shop-sign h1 { margin: 0; color: #ffe2a1; }
+.profile-shop-sign p { margin: .55rem 0 0; max-inline-size: 60ch; color: #e5ecfb; }
+.profile-shop-sign :is(.profile-shop-balance, .profile-shop-sign-in) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border-radius: 6px;
+  corner-shape: notch;
+  padding: .35rem .7rem;
+  font: 750 var(--type-ui)/var(--lh-snug) var(--font-copy);
+}
+.profile-shop-balance {
+  color: #ffe4a9;
+  background: #192645;
+  border: 1px solid #7288b2;
+  font-variant-numeric: tabular-nums;
+}
+.profile-shop-sign .profile-shop-sign-in {
+  border: 1px solid #fff0be;
+  background: linear-gradient(#ffe49a, #ffc446);
+  color: #211b2c;
+  box-shadow: inset 0 1px #fff3ce, 0 3px #855514;
+  text-decoration: none;
+}
+.profile-shop-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.6rem, 1.4vw, 1rem);
+}
+@media (min-width: 46rem) {
+  .profile-shop-categories { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.shop-pcard .profile-shop-category {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: clamp(.6rem, 1.5vw, .9rem);
+  min-height: 44px;
+  border: 1px solid var(--g-line);
+  border-inline-start: 4px solid var(--profile-shop-accent);
+  border-radius: 8px;
+  corner-shape: notch;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--profile-shop-accent) 15%, var(--g-panel)), var(--g-panel) 65%);
+  box-shadow: inset 0 1px #e1dcff29, 0 4px var(--g-shadow);
+  color: var(--foreground);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.profile-shop-category > span:first-child { font: 780 var(--type-h6)/var(--lh-snug) var(--font-copy); }
+.profile-shop-category > span + span { font-size: var(--type-ui); color: var(--muted); }
+.shop-pcard .profile-shop-category:is([aria-pressed="true"], :focus-visible) {
+  border-color: var(--g-focus);
+  box-shadow: inset 0 1px #e1dcff29, 0 4px var(--g-shadow), 0 0 0 1px var(--g-focus);
+}
+.shop-pcard .shop-profile-catalog .shop-catalog-head {
+  min-inline-size: 0;
+  padding: .7rem .85rem;
+  border: 1px solid var(--g-line);
+  border-radius: 8px;
+  corner-shape: notch;
+  background: var(--g-panel);
+  box-shadow: inset 0 1px #e1dcff29, 0 3px var(--g-shadow);
+}
+.shop-profile-catalog .shop-product-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+}
+.shop-pcard .shop-profile-catalog .shop-item {
+  border-radius: 8px;
+  corner-shape: notch;
+}
+.shop-profile-catalog .shop-item :is(button, a) { min-block-size: 44px; }
+.shop-profile-catalog .shop-item h3 { font-size: var(--type-ui); overflow-wrap: anywhere; }
+.shop-profile-catalog .shop-item-actions {
+  gap: .35rem .5rem;
+  align-items: start;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .shop-pcard .profile-shop-category {
+    transition: translate var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  :root:not([data-motion="off"]) .shop-pcard .profile-shop-category:hover { translate: 0 -2px; }
+  :root:not([data-motion="off"]) .shop-pcard .profile-shop-category:active { translate: 0 2px; }
+}
+@media (forced-colors: active) {
+  .profile-shop-sign { background: Canvas; border: 1px solid CanvasText; }
+  .profile-shop-sign::before, .profile-shop-sign::after { display: none; }
+  .shop-pcard .profile-shop-category[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
