@@ -1,4 +1,5 @@
-import { getLegalPage } from "@/i18n/legal";
+import { Fragment } from "react";
+import { CONTACT_EMAIL, getLegalPage } from "@/i18n/legal";
 import type { Locale } from "@/i18n/config";
 import { SketchIcon, type SketchIconKind } from "@/components/SketchIcons";
 import { SketchEdge } from "@/components/SketchEdge";
@@ -13,6 +14,17 @@ const HERO_ICON: Record<"privacy" | "terms" | "cookies", SketchIconKind> = {
   terms: "scroll",
   cookies: "star",
 };
+
+function linkContactEmail(text: string) {
+  if (!text.includes(CONTACT_EMAIL)) return text;
+
+  return text.split(CONTACT_EMAIL).map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 && <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>}
+      {part}
+    </Fragment>
+  ));
+}
 
 export function LegalPageView({ kind, locale }: { kind: "privacy" | "terms" | "cookies"; locale: Locale }) {
   const page = getLegalPage(kind, locale);
@@ -60,7 +72,7 @@ export function LegalPageView({ kind, locale }: { kind: "privacy" | "terms" | "c
                 {String(i + 1).padStart(2, "0")}
               </span>
             </div>
-            {s.p && <p>{s.p}</p>}
+            {s.p && <p>{linkContactEmail(s.p)}</p>}
             {s.list && (
               <ul className="legal-list">
                 {s.list.map((item) => (
