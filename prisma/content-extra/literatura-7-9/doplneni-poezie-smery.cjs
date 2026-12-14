@@ -30,281 +30,31 @@ module.exports = {
       [4,"Přiřaď po řadě podle popisů: básník z Prostějova spojený s proletářskou poezií / autor sbírky Jablko z klína z roku 1933.","Jiří Wolker → Jaroslav Seifert",["František Halas → Vítězslav Nezval","František Halas → Jaroslav Seifert","Jiří Wolker → Vítězslav Nezval"],"Prostějovský rodák Jiří Wolker napsal sbírky Host do domu a Těžká hodina. Patřil k představitelům proletářské poezie. Seifertova sbírka vyšla roku 1933 pod dobovým názvem Jablko s klína, dnes se píše i Jablko z klína."]
     ],
     "lit-9-literarni-smery-souhrn": [
-      [
-        1,
-        "Který směr klade důraz na víru a Boha?",
-        "baroko",
-        [
-          "renesance",
-          "realismus",
-          "naturalismus"
-        ],
-        "Baroko – víra."
-      ],
-      [
-        1,
-        "Který směr vznikl v Itálii a obrací se k antice?",
-        "renesance",
-        [
-          "baroko",
-          "klasicismus",
-          "romantismus"
-        ],
-        "Renesance – Itálie."
-      ],
-      [
-        1,
-        "Který směr zobrazuje městskou chudinu a továrny?",
-        "realismus",
-        [
-          "klasicismus",
-          "baroko",
-          "romantismus"
-        ],
-        "Realismus – skutečnost."
-      ],
-      [
-        2,
-        "Který směr hledá krásu v přírodě a citech?",
-        "romantismus",
-        [
-          "realismus",
-          "klasicismus",
-          "baroko"
-        ],
-        "Romantismus – city."
-      ],
-      [
-        2,
-        "Který směr je typický pro 17. století a je spojen s válkou?",
-        "baroko",
-        [
-          "renesance",
-          "klasicismus",
-          "realismus"
-        ],
-        "Baroko – 17. století."
-      ],
-      [
-        2,
-        "Který směr vznikl po 1. světové válce a hledal nové formy?",
-        "avantgarda",
-        [
-          "realismus",
-          "romantismus",
-          "baroko"
-        ],
-        "Avantgarda."
-      ],
-      [
-        3,
-        "Co je to dekadence?",
-        "směr pesimismu a únavy (konec 19. století)",
-        [
-          "směr optimismu",
-          "směr realismu",
-          "směr klasicismu"
-        ],
-        "Dekadence."
-      ],
-      [
-        3,
-        "Co je to symbolismus?",
-        "směr využívající symboly a náznaky",
-        [
-          "směr s básnickými popisy",
-          "směr bez metafor",
-          "směr realismu"
-        ],
-        "Symbolismus."
-      ],
-      [
-        3,
-        "Co je to impresionismus?",
-        "směr zachycující bezprostřední dojem",
-        [
-          "směr přesných popisů",
-          "návrat k antice",
-          "oslavný směr"
-        ],
-        "Impresionismus."
-      ],
-      [
-        3,
-        "Co je to expresionismus?",
-        "směr s vypjatými pocity a výrazem",
-        [
-          "směr klidu",
-          "směr realismu",
-          "směr klasicismu"
-        ],
-        "Expresionismus."
-      ],
-      [
-        3,
-        "Co je to moderna (literární)?",
-        "konec 19. století – nové směry proti realismu",
-        [
-          "období klasicismu",
-          "období baroka",
-          "období renesance"
-        ],
-        "Literární moderna."
-      ],
-      [
-        4,
-        "Který směr vychází z přesného pozorování a vědy?",
-        "naturalismus",
-        [
-          "romantismus",
-          "baroko",
-          "symbolismus"
-        ],
-        "Naturalismus."
-      ],
-      [
-        4,
-        "Který směr oslavuje rozum a řád, vzorem je antika?",
-        "klasicismus",
-        [
-          "baroko",
-          "romantismus",
-          "dekadence"
-        ],
-        "Klasicismus."
-      ],
-      [
-        4,
-        "Kteří autoři patří k baroku v Čechách?",
-        "Komenský a Bridel",
-        [
-          "Neruda a Hálek",
-          "Mácha a Erben",
-          "Čapek a Vančura"
-        ],
-        "Komenský, Bridel."
-      ],
-      [
-        4,
-        "Co je to humanismus?",
-        "důraz na člověka a vzdělání",
-        [
-          "důraz na Boha",
-          "důraz na válku",
-          "důraz na šlechtu"
-        ],
-        "Humanismus."
-      ],
-      [
-        4,
-        "Kdy se rozvíjel romantismus?",
-        "první polovina 19. století",
-        [
-          "16. století",
-          "17. století",
-          "20. století"
-        ],
-        "Romantismus 19. století."
-      ],
-      [
-        5,
-        "Co je to postmoderna?",
-        "styl s hravostí, ironií a citacemi",
-        [
-          "styl pesimismu",
-          "styl realismu",
-          "styl klasicismu"
-        ],
-        "Postmoderna."
-      ],
-      [
-        5,
-        "Co je to literární kánon?",
-        "soubor uznávaných děl",
-        [
-          "seznam zakázaných knih",
-          "sbírka básní",
-          "nakladatelský plán"
-        ],
-        "Kánon – uznávaná díla."
-      ],
-      [
-        5,
-        "Co je to avantgarda?",
-        "předvoj – umělci hledající nové formy",
-        [
-          "návrat k tradici",
-          "oficiální umění",
-          "lidové umění"
-        ],
-        "Avantgarda."
-      ],
-      [
-        5,
-        "Co je to realismus v širším smyslu?",
-        "umělecký přístup zobrazující skutečnost",
-        [
-          "umělecký přístup fantazie",
-          "návrat k antice",
-          "církevní umění"
-        ],
-        "Realismus."
-      ],
-      [
-        5,
-        "Co je to existencialismus v literatuře?",
-        "směr o smyslu existence a svobodě volby",
-        [
-          "směr o válce",
-          "směr o přírodě",
-          "směr o lásce"
-        ],
-        "Existence a volba."
-      ],
-      [
-        1,
-        "Který směr je typický pro 20. století a zkoumá nitro člověka?",
-        "existencialismus",
-        [
-          "klasicismus",
-          "baroko",
-          "renesance"
-        ],
-        "Existencialismus."
-      ],
-      [
-        1,
-        "Který směr používal v literatuře sny a halucinace?",
-        "surrealismus",
-        [
-          "realismus",
-          "naturalismus",
-          "klasicismus"
-        ],
-        "Surrealismus."
-      ],
-      [
-        2,
-        "Který směr vznikl v 19. století a věnuje se duševním stavům?",
-        "symbolismus",
-        [
-          "baroko",
-          "klasicismus",
-          "renesance"
-        ],
-        "Symbolismus."
-      ],
-      [
-        2,
-        "Který směr vznikl jako reakce na 1. světovou válku?",
-        "expresionismus a dadaismus",
-        [
-          "renesance",
-          "baroko",
-          "realismus"
-        ],
-        "Expresionismus, dadaismus."
-      ]
+      [1,"Který sloh 17. století pracuje s protikladem pozemské pomíjivosti a božské věčnosti?","baroko",["renesance","realismus","naturalismus"],"Barokní tvorba zvýrazňuje duchovní napětí a často používá kontrasty."],
+      [1,"Který směr vznikl v Itálii a obrací se k antice?","renesance",["baroko","klasicismus","romantismus"],"Kulturní epocha renesance se v Itálii inspirovala odkazem starověkého Řecka a Říma."],
+      [1,"Který směr 19. století usiluje o věrný obraz společenských vrstev bez idealizace?","realismus",["klasicismus","baroko","romantismus"],"Realisté se věnují běžnému životu všech vrstev včetně městské chudiny."],
+      [2,"Který směr první poloviny 19. století spojuje přírodu s nitrem osamělého hrdiny?","romantismus",["realismus","klasicismus","baroko"],"Příkladem romantismu je Máchův Máj s výraznou přírodní obrazností."],
+      [2,"Který umělecký sloh se v českých zemích výrazně rozvinul po bitvě na Bílé hoře a používá okázalost a protiklady?","baroko",["renesance","klasicismus","realismus"],"Baroko je v českých zemích výrazně spojeno se 17. a první polovinou 18. století."],
+      [2,"Jak označujeme předvoj umělců, kteří například v meziválečném období zkoušeli nové tvůrčí postupy?","avantgarda",["realismus","romantismus","baroko"],"Avantgardní proudy vznikaly i před první světovou válkou a pokračovaly po ní."],
+      [3,"Ke kterému proudu se řadí autoři časopisu Moderní revue spojovaní s únavou ze života a kultem výjimečnosti?","k dekadenci",["ke klasicismu","k renesančnímu humanismu","k realismu"],"Česká dekadence konce 19. století byla spojena s časopisem Moderní revue."],
+      [3,"Které vysvětlení nejlépe vystihuje symbolismus?","proud vyjadřující skrytý význam pomocí obrazů a náznaků",["proud odmítající jakékoli metafory","proud požadující pouze doslovný popis","proud nařizující návrat ke třem dramatickým jednotám"],"Symbol v díle naznačuje význam přesahující doslovný popis."],
+      [3,"Co je to impresionismus?","směr zachycující bezprostřední dojem",["směr přesných popisů","návrat k antice","oslavný směr"],"Impresionismus zachycuje prchavou náladu a smyslové vjemy."],
+      [3,"Co je to expresionismus?","směr s vypjatými pocity a výrazem",["směr klidu","směr realismu","směr klasicismu"],"Expresionismus často využívá záměrnou deformaci obrazu k vyjádření silných emocí."],
+      [3,"Co znamená pojem literární moderna v dějinách české literatury kolem roku 1900?","souhrnné označení nových literárních proudů",["výhradně tvorbu středověkých kronikářů","jen literaturu renesance","výhradně dramatiku antického Řecka"],"Moderna zahrnuje různé proudy konce 19. a začátku 20. století."],
+      [4,"Který směr 19. století spojoval Émile Zola s představou experimentálního románu?","naturalismus",["romantismus","baroko","symbolismus"],"Zolův naturalismus byl ovlivněn vědeckým pozorováním i představou o úloze dědičnosti."],
+      [4,"Který směr oslavuje rozum a řád, vzorem je antika?","klasicismus",["baroko","romantismus","dekadence"],"Požadavek řádu, rozumových pravidel a antického vzoru je typický pro klasicismus."],
+      [4,"Která dvojice patří k česky píšícím autorům období baroka?","Komenský a Bridel",["Neruda a Hálek","Mácha a Erben","Čapek a Vančura"],"Komenský i Bridel tvořili v 17. století. Komenský prožil velkou část života v exilu."],
+      [4,"Co vyzdvihoval renesanční humanismus?","vzdělání, lidskou důstojnost a studium antických textů",["odmítnutí klasických jazyků","vojenskou expanzi jako jediný cíl","výhradně šlechtický původ jako zdroj poznání"],"Humanisté studovali mimo jiné původní antické texty."],
+      [4,"Kdy vrcholil evropský romantismus například v díle Byrona a Máchy?","v první polovině 19. století",["v 16. století","v 17. století","ve 20. století"],"Byronova díla i Máchův Máj patří do první poloviny 19. století."],
+      [5,"Který směr druhé poloviny 20. století je spojován s ironií, hrou s texty a prolínáním různých stylů?","postmoderna",["klasicismus","baroko","naturalismus"],"Mnohoznačnost a odkazy k dalším textům patří k rysům postmoderny."],
+      [5,"Proč se některá díla označují jako součást literárního kánonu?","jsou považována za mimořádně významná pro danou kulturu",["všechna byla zakázána","všechna jsou básněmi","všechna vyšla u jediného nakladatele"],"Podoba literárního kánonu se může v čase a mezi kulturami měnit."],
+      [5,"Co je to avantgarda?","předvoj – umělci hledající nové formy",["návrat k tradici","oficiální umění","lidové umění"],"Slovo avantgarda znamená předvoj. V umění označuje novátorské proudy."],
+      [5,"Co je to realismus v širším smyslu?","umělecký přístup zobrazující skutečnost",["umělecký přístup fantazie","návrat k antice","církevní umění"],"Realistický přístup se snaží ukázat život věrohodně v konkrétních souvislostech."],
+      [5,"Co je to existencialismus v literatuře?","směr o smyslu existence a svobodě volby",["směr o válce","směr o přírodě","směr o lásce"],"Existencialismus se zabývá mimo jiné svobodou člověka, jeho volbou a odpovědností."],
+      [1,"Který směr 20. století klade do středu pozornosti lidskou svobodu, odpovědnost a úzkost z volby?","existencialismus",["klasicismus","baroko","renesance"],"Zásadními tématy existencialismu jsou volba a odpovědnost člověka za jeho život."],
+      [1,"Který avantgardní směr spojovaný s André Bretonem pracuje se sny a nevědomím?","surrealismus",["realismus","naturalismus","klasicismus"],"Surrealisté hledali inspiraci mimo jiné v nevědomí a ve snových souvislostech."],
+      [2,"Který směr konce 19. století vyjadřuje duševní stavy náznakem a obrazem s hlubším významem?","symbolismus",["baroko","klasicismus","renesance"],"Symbolismus zprostředkovává niterné prožitky nepřímým básnickým obrazem."],
+      [2,"Který avantgardní proud vznikl během první světové války v Curychu jako protest proti její absurditě?","dadaismus",["renesance","baroko","realismus"],"Dadaismus se zformoval roku 1916. Expresionismus existoval už před válkou."]
     ]
   }
 };

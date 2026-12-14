@@ -72,17 +72,7 @@ module.exports = {
         ],
         "kontrola – ověření stavu."
       ],
-      [
-        1,
-        "Jaké české slovo odpovídá výrazu „trauma“?",
-        "otřes",
-        [
-          "radost",
-          "nemoc",
-          "sen"
-        ],
-        "trauma – duševní otřes."
-      ],
+      [1,"„Silný zážitek v něm zanechal duševní trauma.“ Které slovo význam nejlépe vystihuje?","otřes",["radost","nemoc","sen"],"V tomto spojení trauma znamená duševní otřes po silném zážitku."],
       [
         2,
         "Jaké české slovo odpovídá výrazu „destinace“?",
@@ -127,17 +117,7 @@ module.exports = {
         ],
         "anonymní – bez jména."
       ],
-      [
-        3,
-        "Jaké české slovo odpovídá výrazu „diskuze“?",
-        "rozprava",
-        [
-          "rozhovor dvou lidí",
-          "přednáška",
-          "hádka bez pravidel"
-        ],
-        "diskuze – výměna názorů."
-      ],
+      [3,"Účastníci se zapojili do diskuze o školním řádu. Jakým slovem lze diskuzi nahradit?","rozpravou",["přednáškou","vyhláškou","zkouškou"],"Rozprava i diskuze znamenají výměnu názorů na určité téma."],
       [
         3,
         "Jaké české slovo odpovídá výrazu „priorita“?",

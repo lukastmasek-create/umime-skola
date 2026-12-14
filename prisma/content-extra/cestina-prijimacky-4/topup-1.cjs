@@ -25,12 +25,12 @@ module.exports = {
       [3,"Který zápis zvolíš jako první řádek oslovení v úředním dopise řediteli školy?","Vážený pane řediteli,",["vážený pane Řediteli,","Vážený pane Řediteli,","vážený pane řediteli,"],"Oslovení začíná velkým V, obecné označení funkce ředitel píšeme s malým ř. Za oslovením je čárka."]
     ],
     "cjp-cizi-slova": [
-      [1,"Co znamená slovo 'kompromis'?","dohoda na základě ústupků",["hádka","výhra","příkaz"],"Kompromis = vzájemný ústupek."],
+      [1,"Obě strany při jednání trochu ustoupily a shodly se. Jak se nazývá taková dohoda?","kompromis",["příkaz","výhra","zákaz"],"Ke kompromisu dospějí strany vzájemnými ústupky."],
       [1,"Co znamená slovo 'alternativa'?","možnost volby",["nedostatek","konec","pravidlo"],"Alternativa = jiná možnost."],
       [2,"Co znamená slovo 'iniciativa'?","podnět k činnosti",["zákaz","odpočinek","nepořádek"],"Iniciativa = aktivní podnět."],
       [2,"Co znamená slovo 'evidence'?","souhrn záznamů o něčem",["výtvor","osobní věc","léčba"],"Evidence = evidování, záznam."],
       [3,"Co znamená slovo 'kontroverzní'?","vyvolávající spory",["bezvýznamný","zastaralý","dokonalý"],"Kontroverzní = sporný."],
-      [3,"Co znamená slovo 'ambivalentní'?","dvojznačný, protichůdný",["jednoznačný","výborný","neměnný"],"Ambivalentní = dvojí, protichůdný."]
+      [3,"„Ke stěhování mám ambivalentní vztah.“ Která možnost to vystihuje?","zároveň se těším i obávám",["je mi to lhostejné","cítím jen radost","cítím jen strach"],"Ambivalentní vztah v sobě současně spojuje protikladné pocity."]
     ]
   }
 };

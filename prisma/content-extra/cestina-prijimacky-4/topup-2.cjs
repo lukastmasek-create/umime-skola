@@ -24,9 +24,9 @@ module.exports = {
       [5,"Který nevětný závěrečný pozdrav patří na samostatný řádek úředního dopisu před podpis?","S pozdravem",["s pozdravem","S Pozdravem","s Pozdravem"],"Píšeme „S pozdravem“ s velkým S. Za tímto nevětným pozdravem se nepíše tečka ani čárka."]
     ],
     "cjp-cizi-slova": [
-      [4,"Co znamená slovo 'hypotéza'?","předpoklad, který je třeba ověřit",["jistý závěr","omyl","výsledek testu"],"Hypotéza."],
+      [4,"Co znamená slovo 'hypotéza'?","předpoklad, který je třeba ověřit",["jistý závěr","omyl","výsledek testu"],"Hypotéza dává možné vysvětlení, které teprve prověřujeme. Nejde o jistý závěr."],
       [4,"Co znamená slovo 'fakultativní'?","volitelný",["povinný","zakázaný","hlavní"],"Fakultativní = volitelný."],
-      [5,"Co znamená slovo 'eliminovat'?","odstranit",["přidat","zdokonalit","zkoumat"],"Eliminovat."]
+      [5,"Co znamená slovo 'eliminovat'?","odstranit",["přidat","zdokonalit","zkoumat"],"Eliminovat chyby znamená odstranit je, ne je jen vyhledat nebo zkoumat."]
     ]
   }
 };
