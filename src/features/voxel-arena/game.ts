@@ -39,6 +39,22 @@ export const ARROW_FLIGHT = 0.34;
 const JUMP_DURATION = 0.86;
 export const QUESTION_TIME = 3;
 const TARGET_PAUSE = 0.36;
+// Keep enough time to read word problems before the first answer appears.
+export function dodgeReadTime(question: Question) {
+  return question.prompt.length > 44 ? QUESTION_TIME + 1 : QUESTION_TIME;
+}
+
+export function dodgeRewards(results: readonly Result[]) {
+  let streak = 0, best = 0, bonus = 0, last = 0;
+  for (const result of results) {
+    streak = result.outcome === "correct" && result.hits === 0 ? streak + 1 : 0;
+    best = Math.max(best, streak);
+    last = Math.max(0, Math.min(3, streak - 1)) * 10;
+    bonus += last;
+  }
+  return { streak, best, bonus, last };
+}
+
 const HEIGHTS = ["low", "middle", "high"] as const;
 type Height = (typeof HEIGHTS)[number];
 
@@ -74,6 +90,8 @@ export type Play = {
   jumpAt: number;
   nextTarget: number;
   wave: Target[];
+  readTime: number;
+  targetStart: number;
   travel: number;
   draw?: { answer: AnswerIndex; start: number; pointer: number };
   shot: { golden: boolean; start: number; answer: AnswerIndex; at: number } | null;
@@ -89,15 +107,16 @@ export function createPlay(question: Question, index: number, seed: number, mode
   const rng = makeRng(seed + index);
   const lanes = shuffle(LANES, rng);
   const heights = shuffle(HEIGHTS, rng);
+  const readTime = mode === "dodge" ? dodgeReadTime(question) : QUESTION_TIME;
   return {
     question, index, form: FORM_IDS[phase], elapsed: 0, lane, destination: lane, duck: 0, jumpAt: -Infinity,
     nextTarget: 0, wave: shuffle(ANSWER_INDEXES, rng).map((answer, i) => ({ answer, height: heights[i], lane: lanes[i] })),
-    travel: 3.8 - phase * 0.3, shot: null, collisions: 0, resolved: false,
+    readTime, targetStart: readTime, travel: 3.8 - phase * 0.3, shot: null, collisions: 0, resolved: false,
   };
 }
 
 export function targetProgress(play: Play) {
-  return (play.elapsed - QUESTION_TIME - play.nextTarget * (play.travel + TARGET_PAUSE)) / play.travel;
+  return (play.elapsed - play.targetStart) / play.travel;
 }
 
 export function jumpHeight(play: Play) {
@@ -119,9 +138,20 @@ export function finish(play: Play, outcome: Result["outcome"]): Result {
   return outcome === "correct" && play.shot?.golden ? { ...result, golden: true } : result;
 }
 
+function moveUntil(play: Play, time: number, moves: ReadonlySet<Move>) {
+  const delta = time - play.elapsed;
+  play.elapsed = time;
+  const distance = play.destination - play.lane;
+  play.lane += Math.sign(distance) * Math.min(Math.abs(distance), delta * LANES_PER_SECOND);
+  const lift = jumpHeight(play);
+  const crouched = moves.has("crouch") && lift < 0.12;
+  play.duck = Math.max(0, Math.min(1, play.duck + (crouched ? 1 : -1) * delta * 9));
+  return lift;
+}
+
 export function advance(play: Play, mode: Mode, delta: number, moves: ReadonlySet<Move>): Result | "collision" | null {
-  play.elapsed += delta;
   if (mode === "archery") {
+    play.elapsed += delta;
     if (play.shot) {
       if (play.elapsed - play.shot.at >= ARROW_FLIGHT) {
         return finish(play, play.question.correct === play.shot.answer ? "correct" : "wrong");
@@ -131,12 +161,11 @@ export function advance(play: Play, mode: Mode, delta: number, moves: ReadonlySe
     return play.elapsed >= ARCHERY_LIMIT ? finish(play, "missed") : null;
   }
 
-  const distance = play.destination - play.lane;
-  play.lane += Math.sign(distance) * Math.min(Math.abs(distance), delta * LANES_PER_SECOND);
-  const lift = jumpHeight(play);
-  const crouched = moves.has("crouch") && lift < 0.12;
-  play.duck = Math.max(0, Math.min(1, play.duck + (crouched ? 1 : -1) * delta * 9));
-  if (targetProgress(play) < 1) return null;
+  // Sample the crossing itself, not the end of a potentially slow frame.
+  const arrival = play.targetStart + play.travel;
+  const frameEnd = play.elapsed + delta;
+  const lift = moveUntil(play, Math.min(frameEnd, arrival), moves);
+  if (frameEnd < arrival) return null;
 
   const target = play.wave[play.nextTarget++];
   const [center, scale] = BANDS[target.height];
@@ -144,6 +173,11 @@ export function advance(play: Play, mode: Mode, delta: number, moves: ReadonlySe
   const hit = Math.abs(play.lane - target.lane) < 0.5
     && lift < center + halfHeight && lift + 2.1 - play.duck * 1.09 > center - halfHeight;
   if (target.answer === play.question.correct) return finish(play, hit ? "correct" : "missed");
+
+  // Accelerate within the wave, not during the initial reading window.
+  play.targetStart = arrival + TARGET_PAUSE;
+  play.travel = Math.max(2.35, play.travel - 0.45);
+  moveUntil(play, frameEnd, moves);
   if (!hit) return null;
 
   play.collisions += 1;

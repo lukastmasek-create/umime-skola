@@ -13,9 +13,9 @@ import { DODGE_FACTS } from "./questions";
 import { FORM_TEXT } from "@/features/zavod-promen/text";
 import { FORM_IDS } from "@/features/zavod-promen/track";
 import {
-  archeryRewards, GOLD_BONUS, GOLD_PERIOD, GOLD_START, isGolden,
+  archeryRewards, dodgeReadTime, dodgeRewards, GOLD_BONUS, GOLD_PERIOD, GOLD_START, isGolden,
   advance, ANSWER_INDEXES, ARCHERY_LIMIT, ARENAS, ARROW_FLIGHT, DRAW_TIME, createPlay,
-  QUESTIONS_PER_FORM, jump, jumpHeight, LANE_NAMES, LETTERS, MODES, QUESTION_TIME, stepLane, targetProgress,
+  QUESTIONS_PER_FORM, jump, jumpHeight, LANE_NAMES, LETTERS, MODES, stepLane, targetProgress,
   type AnswerIndex, type Mode, type Move, type Play, type Result, type Target as DodgeTarget,
 } from "./game";
 import { archeryFlight, dodgeFallback, dodgeFlight, type Flight, type Impact } from "./flight";
@@ -65,6 +65,8 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const [incoming, setIncoming] = useState("");
   const [reading, setReading] = useState(false);
   const [notice, setNotice] = useState(false);
+  const cabinet = useRef<HTMLDivElement>(null);
+  const subjectSelect = useRef<HTMLSelectElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const scene = useRef<ArenaScene | null>(null);
   const play = useRef<Play | null>(null);
@@ -94,7 +96,8 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
   const correct = run?.results.filter((result) => result.outcome === "correct").length ?? 0;
   const hits = (run?.results.reduce((sum, result) => sum + result.hits, 0) ?? 0) + currentHits;
   const rewards = archeryRewards(isArchery && run ? run.results : []);
-  const score = Math.max(0, rewards.bonus + correct * SCORE_CORRECT - hits * HIT_PENALTY);
+  const cleanCatches = dodgeRewards(!isArchery && run ? run.results : []);
+  const score = Math.max(0, rewards.bonus + cleanCatches.bonus + correct * SCORE_CORRECT - hits * HIT_PENALTY);
 
   const prepare = (question: Question, index: number, seed: number) => {
     aim.current = null;
@@ -141,6 +144,13 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
     };
   }, [avatar, mode]);
 
+  const runSeed = run?.seed;
+  useEffect(() => {
+    if (mode === "dodge" && runSeed !== undefined && window.matchMedia("(max-width: 860px)").matches) {
+      cabinet.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [mode, runSeed]);
+
   useEffect(() => {
     if (paused || feedback || summary) overlayTitle.current?.focus({ preventScroll: true });
     else if (active) questionTitle.current?.focus({ preventScroll: true });
@@ -161,13 +171,16 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
 
     const keyDown = (event: KeyboardEvent) => {
       const current = play.current;
-      if (!current || current.resolved || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (!current || current.resolved || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (mode === "dodge" && event.target instanceof Element && event.target.closest(
+        'input, textarea, select, [contenteditable]:not([contenteditable="false"]), dialog[open], [role="dialog"], [role="menu"]',
+      )) return;
       if (event.key === "Escape" && !event.repeat) {
         event.preventDefault();
         togglePause(!stop.current);
         return;
       }
-      if (stop.current || event.defaultPrevented) return;
+      if (stop.current) return;
 
       if (mode === "archery") {
         const answer = ANSWER_INDEXES.find((option) => String(option + 1) === event.key);
@@ -232,9 +245,9 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           const previousTarget = current.nextTarget;
           moves.clear();
           for (const move of held.current.values()) moves.add(move);
-          const wasReading = mode === "dodge" && current.elapsed < QUESTION_TIME;
+          const wasReading = mode === "dodge" && current.elapsed < current.readTime;
           const event = advance(current, mode, delta, moves);
-          if (wasReading && current.elapsed >= QUESTION_TIME) setReading(false);
+          if (wasReading && current.elapsed >= current.readTime) setReading(false);
           if (mode === "dodge" && current.nextTarget !== previousTarget) {
             const target = current.wave[previousTarget];
             const kind = event === "collision" ? "wrong" : event?.outcome === "correct" ? "correct" : "pass";
@@ -329,13 +342,13 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           setIncoming(label);
         }
         if (timer.current) {
-          const counter = current.elapsed < QUESTION_TIME
-            ? `Start za ${Math.ceil(QUESTION_TIME - current.elapsed)} s`
+          const counter = current.elapsed < current.readTime
+            ? `Start za ${Math.ceil(current.readTime - current.elapsed)} s`
             : `Terč ${current.nextTarget + 1} / 3`;
           if (timer.current.textContent !== counter) timer.current.textContent = counter;
         }
         if (track.current) {
-          const fraction = current.elapsed < QUESTION_TIME ? 1 - current.elapsed / QUESTION_TIME : Math.max(0, progress);
+          const fraction = current.elapsed < current.readTime ? 1 - current.elapsed / current.readTime : Math.max(0, progress);
           track.current.style.transform = `scaleX(${fraction})`;
         }
         if (lastNotice && current.elapsed >= lastNotice) {
@@ -429,7 +442,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
     setRun({ ...run, index: nextIndex });
   };
 
-  const reset = () => {
+  const reset = (focusSubject = false) => {
     play.current = null;
     setReading(false);
     stop.current = false;
@@ -440,7 +453,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
     setIncoming("");
     setNotice(false);
     setCurrentHits(0);
-    requestAnimationFrame(() => startButton.current?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => (focusSubject ? subjectSelect : startButton).current?.focus());
   };
 
   const toggle = () => {
@@ -488,12 +501,12 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           {!active && !feedback && !summary && (
             <div className={styles.panel}>
               <label className={styles.sectionTitle} htmlFor="va-subject">Téma otázek</label>
-              <select id="va-subject" value={subject} onChange={(event) => {
+              <select id="va-subject" ref={subjectSelect} value={subject} onChange={(event) => {
                 if (isSubjectId(event.target.value)) setSubject(event.target.value);
               }}>
                 {SUBJECTS.map((item) => <option value={item.id} key={item.id}>{item.title}</option>)}
               </select>
-              <p>{SUBJECTS.find((item) => item.id === subject)?.description}</p>
+              <p>{!isArchery && subject === "mix" ? "Střídej přírodu, násobilku, rychlost a počítání." : SUBJECTS.find((item) => item.id === subject)?.description}</p>
             </div>
           )}
           <div className={styles.panel}>
@@ -507,10 +520,10 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
               </ul>
             ) : (
               <ul className={styles.instructions}>
-                <li><kbd>←</kbd> <kbd>→</kbd> Jedním stiskem přeběhni o pruh.</li>
-                <li><kbd>↑</kbd> Přeskoč nízký terč, když se štítek rozsvítí.</li>
-                <li><kbd>↓</kbd> Pod vysokým terčem se přikrč.</li>
-                <li>Správný terč chyť ve stejném pruhu. Sleduj směr nad odpovědí.</li>
+                <li><kbd>←</kbd> <kbd>→</kbd> Jeden stisk = jeden pruh.</li>
+                <li>Správná odpověď? Zůstaň v jejím pruhu. Neskákej ani se nekrč.</li>
+                <li>Chybné odpovědi se vyhni změnou pruhu. Nízký terč přeskoč <kbd>↑</kbd>, pod vysokým podrž <kbd>↓</kbd>.</li>
+                <li>Chytej správné terče bez zásahu a získej body navíc za sérii.</li>
               </ul>
             )}
           </div>
@@ -531,12 +544,13 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           </div>
         </aside>
 
-        <div className={styles.cabinet} data-form={form}>
+        <div className={styles.cabinet} data-form={form} ref={cabinet}>
           <div className={styles.hud}>
             <span className={styles.arenaName}><span aria-hidden="true" />{ARENAS[form].name}</span>
             <div className={styles.stats}>
               <span>Body <strong>{score}</strong></span>
               <span>Otázka <strong>{run ? index + 1 : 0}/{rounds}</strong></span>
+              {!isArchery && run && <span>Série <strong>{currentHits ? 0 : cleanCatches.streak}</strong></span>}
               {active && <button type="button" className={styles.iconButton} aria-label={paused ? "Pokračovat" : "Pozastavit"} onClick={toggle}>
                 {paused ? <PlayIcon aria-hidden="true" /> : <Pause aria-hidden="true" />}
               </button>}
@@ -549,7 +563,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                 {reading && <span className="sr-only">{round.prompt}</span>}
                 {reading ? <span aria-hidden="true">Přečti si otázku</span> : round.prompt}
               </h2>
-              <span className={styles.counter} ref={timer} key={index}>{isArchery ? `${ARCHERY_LIMIT} s` : `Start za ${QUESTION_TIME} s`}</span>
+              <span className={styles.counter} ref={timer} key={index}>{isArchery ? `${ARCHERY_LIMIT} s` : `Start za ${dodgeReadTime(round)} s`}</span>
               <span className={styles.track} key={`track-${index}`} aria-hidden="true"><span ref={track} /></span>
             </div>
           )}
@@ -578,15 +592,19 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                   {LETTERS.map((letter, option) => <span key={letter} data-option={option}>{letter}</span>)}
                 </div>
                 <div className={styles.startLayer}>
+                  {!isArchery && <p className={styles.readyHint}>Chyť správnou odpověď. Ostatním uhni.</p>}
                   <button type="button" className={styles.primary} onClick={start} ref={startButton}><PlayIcon aria-hidden="true" /> Spustit hru</button>
                 </div>
               </>
             )}
 
             {active && reading && round && !paused && (
-              <div className={styles.briefing} aria-hidden="true">
-                <span>{run?.results[index - 1]?.outcome === "correct" ? `✓ Správně! +${SCORE_CORRECT}` : `Otázka ${index + 1} / ${rounds}`}</span>
-                <strong>{round.prompt}</strong>
+              <div className={styles.briefing}>
+                <span>{run?.results[index - 1]?.outcome === "correct" ? `✓ Správně! +${SCORE_CORRECT + cleanCatches.last}` : `Otázka ${index + 1} / ${rounds}`}</span>
+                <strong aria-hidden="true">{round.prompt}</strong>
+                <ol className={styles.briefingChoices} aria-label="Možnosti odpovědi">
+                  {round.options.map((option, i) => <li key={i}><b>{LETTERS[i]}</b><span>{option}</span></li>)}
+                </ol>
               </div>
             )}
 
@@ -644,7 +662,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                   <h2 tabIndex={-1} ref={overlayTitle}>Pozastaveno</h2>
                   <div className={styles.actions}>
                     <button className={styles.primary} type="button" onClick={toggle}>Pokračovat</button>
-                    <button className={styles.secondary} type="button" onClick={reset}>Ukončit hru</button>
+                    <button className={styles.secondary} type="button" onClick={() => reset()}>Ukončit hru</button>
                   </div>
                 </div>
               </div>
@@ -660,7 +678,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                       {rewards.streak > 1 && ` · Série ${rewards.streak}`}
                     </p>
                   )}
-                  <p><strong>{feedback.question.options[feedback.question.correct]}</strong></p>
+                  <p><strong>{!isArchery && "Správně: "}{feedback.question.options[feedback.question.correct]}</strong></p>
                   <p>{feedback.question.explain}</p>
                   <button type="button" className={styles.primary} onClick={next}>
                     {index + 1 === rounds ? "Zobrazit výsledky" : "Další otázka"}
@@ -681,10 +699,11 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                     {isArchery && <GameResultStat label="Zlaté zásahy">{rewards.stars}</GameResultStat>}
                     {isArchery && <GameResultStat label="Nejdelší série">{rewards.best}</GameResultStat>}
                     {!isArchery && <GameResultStat label="Zásahy od chybných terčů">{hits}</GameResultStat>}
+                    {!isArchery && <GameResultStat label="Nejdelší čistá série">{cleanCatches.best}</GameResultStat>}
                   </dl>
                   <div className="game-result-actions">
                     <button type="button" className={`${styles.primary} game-result-primary`} onClick={start}>Hrát znovu</button>
-                    <button type="button" className={styles.secondary} onClick={reset}>Změnit téma</button>
+                    <button type="button" className={styles.secondary} onClick={() => reset(true)}>Změnit téma</button>
                     <Link className={styles.secondary} href={`/cs/${alternate.path}`}>{alternate.title}</Link>
                   </div>
                 </div>
@@ -703,7 +722,12 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
                     event.currentTarget.setPointerCapture(event.pointerId);
                     moveStart(`pointer-${event.pointerId}`, move);
                   }}
+                  onPointerUp={(event) => { held.current.delete(`pointer-${event.pointerId}`); }}
+                  onPointerCancel={(event) => { held.current.delete(`pointer-${event.pointerId}`); }}
                   onLostPointerCapture={(event) => { held.current.delete(`pointer-${event.pointerId}`); }}
+                  onClick={(event) => {
+                    if (event.detail === 0 && move !== "crouch") moveStart(`click-${move}`, move);
+                  }}
                   onKeyDown={(event) => touchKey(event, move, true)}
                   onKeyUp={(event) => touchKey(event, move, false)}
                   onBlur={() => { held.current.delete(`control-${move}`); }}
@@ -719,7 +743,7 @@ export default function VoxelArena({ mode }: { mode: Mode }) {
           <h2 className={styles.sectionTitle} id="va-review">K procvičení</h2>
           <ul>
             {run.results.filter((result) => result.outcome !== "correct").map(({ question }) => (
-              <li key={question.prompt}><strong>{question.prompt}</strong><p>{question.explain}</p></li>
+              <li key={question.prompt}><strong>{question.prompt}</strong>{!isArchery && <p>Správně: {question.options[question.correct]}</p>}<p>{question.explain}</p></li>
             ))}
           </ul>
         </section>

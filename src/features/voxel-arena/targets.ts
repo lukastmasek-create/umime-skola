@@ -80,6 +80,12 @@ export function createTargets(
       part(navy, 0, 0, 0.64, 0.52, 0.52, 0.08);
       part(glow, 0, 0, 0.70, 0.34, 0.34, 0.09);
       part(cream, -0.07, 0.08, 0.76, 0.12, 0.12, 0.04);
+      // Short stepped enamel fins keep the body readable without extra materials.
+      for (const sign of [-1, 1]) {
+        part(gear, 0, sign * 0.62, 0.09, 1.03, 0.14, 0.58);
+        part(paint, 0, sign * 0.70, 0.04, 0.71, 0.13, 0.49);
+        part(glow, 0, sign * 0.72, 0.31, 0.32, 0.07, 0.11);
+      }
       for (const side of [-1, 1]) {
         for (let i = 0; i < 3; i++) {
           part(glow, side * (0.72 + i * 0.19), 0, 0.52, 0.10, 0.39 - i * 0.08, 0.08);
@@ -95,7 +101,12 @@ export function createTargets(
           rotor.position.set(side * 2.34, 0.34, 0.11);
           rotors.push(rotor);
           group.add(shell, rotor);
+          // Brace the ring without painting over the turbine's open center.
           part(navy, side * 2.34, 0.34, -0.82, 0.75, 0.75, 0.15);
+          for (const sign of [-1, 1]) {
+            part(gear, side * 2.34, 0.34 + sign * 0.44, -0.47, 0.29, 0.19, 0.57);
+            part(cream, side * 2.34, 0.34 + sign * 0.48, -0.11, 0.15, 0.09, 0.11);
+          }
           part(cream, side * 2.34, 0.34, -0.27, 0.15, 0.15, 1.03);
         }
         part(glow, side * 2.34, 0.47, -1.19, 0.26, 0.3, 0.19);
