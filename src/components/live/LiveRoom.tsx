@@ -138,7 +138,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
       </div>
     );
   }
-  if (!view) return <p className="text-center text-[var(--muted)]">{t.create.loading}</p>;
+  if (!view || view.pin !== pin || view.role !== identity.kind) return <p className="text-center text-[var(--muted)]">{t.create.loading}</p>;
 
   return (
     <div className="fs-classic">
@@ -146,7 +146,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
         {identity.kind === "host" ? (
           <HostView locale={locale} t={t} view={view} identity={identity} serverNow={serverNow} />
         ) : (
-          <><PlayerView key={pin} locale={locale} t={t} view={view} identity={identity} serverNow={serverNow} /><LiveCompanionSocial key={pin+"-gestures"} locale={locale} view={view} identity={identity} refresh={refresh}/></>
+          <><PlayerView key={`${pin}:${view.me?.id}`} locale={locale} t={t} view={view} identity={identity} serverNow={serverNow} /><LiveCompanionSocial key={pin+"-gestures"} locale={locale} view={view} identity={identity} refresh={refresh}/></>
         )}
       </div>
     </div>

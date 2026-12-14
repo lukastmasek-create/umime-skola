@@ -3,15 +3,12 @@
 import { ArrowRight, ArrowUpRight, Gamepad2, KeyRound, Play } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { getLiveText } from "@/i18n/live";
-import { tr8, type Locale } from "@/i18n/config";
-import { isSyncMode, MODES } from "@/lib/live/logic";
-import { MODE_ACCENT } from "./shared";
+import type { Locale } from "@/i18n/config";
+import { trialText } from "./mode-copy";
+import { ModeWorkshop } from "./ModeWorkshop";
 import styles from "./LiveHome.module.css";
-
-const paced = tr8("Vlastní tempo", "Own pace", "Eigenes Tempo", "Свой темп", "Власний темп", "自分のペース", "Ritmo propio", "À son rythme");
-const together = tr8("Společná kola", "Shared rounds", "Gemeinsame Runden", "Общие раунды", "Спільні раунди", "同時ラウンド", "Rondas en grupo", "Manches communes");
 
 export function LiveHome({ locale }: { locale: Locale }) {
   const t = getLiveText(locale);
@@ -97,6 +94,9 @@ export function LiveHome({ locale }: { locale: Locale }) {
                   <Link href={`${roomPath}/sady`} className={styles.setsLink}>
                     {t.create.manageSets} <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
+                  <a href="#mode-title" className={styles.setsLink}>
+                    {trialText.try[locale]} <Gamepad2 size={18} aria-hidden="true" />
+                  </a>
                 </div>
               </section>
             </div>
@@ -105,37 +105,11 @@ export function LiveHome({ locale }: { locale: Locale }) {
       </div>
 
       <section aria-labelledby="mode-title" className={`${styles.inner} ${styles.modes}`}>
-        <h2 id="mode-title" className={styles.modeHeading} data-motion-reveal>
+        <h2 id="mode-title" tabIndex={-1} className={styles.modeHeading}>
           <Gamepad2 aria-hidden="true" size={26} />
           {t.create.mode}
         </h2>
-        <ul className={styles.modeGrid}>
-          {MODES.map((mode) => (
-            <li key={mode} style={{ "--card-accent": MODE_ACCENT[mode] } as CSSProperties} data-motion-reveal>
-              <Link
-                href={`${roomPath}/nova?mode=${mode}`}
-                className={styles.modeLink}
-                data-motion-card
-                aria-labelledby={`mode-${mode}-title`}
-                aria-describedby={`mode-${mode}-description`}
-              >
-                <div className={styles.steppedFace}>
-                  <div className={styles.modeArt} aria-hidden="true">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className={styles.modeEmblem} src={`/arena/emblem-${mode.toLowerCase()}.webp`} alt="" width={80} height={80} loading="lazy" decoding="async" />
-                    <span className="motion-card-corners" />
-                  </div>
-                  <div className={styles.modeCopy}>
-                    <p className={styles.modeMeta}>{(isSyncMode(mode) ? together : paced)[locale]}</p>
-                    <h3 id={`mode-${mode}-title`}>{t.create.modes[mode].name}</h3>
-                    <p id={`mode-${mode}-description`}>{t.create.modes[mode].description}</p>
-                    <span className={styles.modeAction} aria-hidden="true">{t.host.button} <span>→</span></span>
-                  </div>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ModeWorkshop locale={locale} roomPath={roomPath} />
       </section>
     </div>
   );

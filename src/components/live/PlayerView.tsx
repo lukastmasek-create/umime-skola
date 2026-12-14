@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { fmt, type LiveText } from "@/i18n/live";
 import type { Locale } from "@/i18n/config";
 import type { AnswerResult, ChestOutcome, ChestResult, LiveView } from "@/lib/live/types";
 import { forget, liveApi, type Identity } from "./api";
 import { errorText } from "./LiveRoom";
+import { fromReceipt, fromReveal, recallCards, type RecallCard } from "@/lib/live/round-recall";
+import { PrivateRecall } from "./PrivateRecall";
+import { RoundStage, type StagePhase } from "./RoundStage";
 import { isSyncMode } from "@/lib/live/logic";
 import { Countdown, EndsIn, Leaderboard, OptionButton, TEAM_STYLES, TeamScores } from "./shared";
 import { ChestClosed, ChestOpen } from "./ChestArt";
@@ -40,6 +43,12 @@ export function PlayerView({
   const previousStatus=useRef<LiveView["status"]|null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [receipt, setReceipt] = useState<{ index: number; choice: number } | null>(null);
+  const [cards, remember] = useReducer(recallCards, [] as RecallCard[]);
+  useEffect(() => {
+    const item = fromReveal(view);
+    if (item) remember(item);
+  }, [view]);
   // Závod/horečka: po odpovědi chvíli držíme starou otázku se zpětnou vazbou, než ukážeme další.
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [chestResult, setChestResult] = useState<{ text: string; kind: ChestOutcome["kind"] } | null>(null);
@@ -56,6 +65,9 @@ export function PlayerView({
   const unit = view.mode === "GOLD" ? t.end.gold : view.mode === "RACE" ? t.end.progress : view.mode === "SURVIVAL" ? t.end.lives : t.end.score;
   const question = view.question;
   const quiz = isSyncMode(view.mode);
+  // Acknowledgement can arrive before the polling view advances. Keep this
+  // question locked in that gap, never guessing the outcome of a synced turn.
+  const accepted = question && receipt?.index === question.index ? receipt : null;
   useEffect(()=>{
     const last=previousStatus.current;previousStatus.current=view.status;
     if(view.status==="QUESTION"&&(last==="LOBBY"||last===null))emit("start");
@@ -68,18 +80,22 @@ export function PlayerView({
   const boardProps = { mode: view.mode, rows: view.leaderboard, meId: me?.id, unit, raceTarget: view.settings.raceTarget, lives: view.settings.lives, teamNames };
 
   async function answer(choice: number) {
-    if (sending || !question) return;
+    if (sending || !question || accepted || view.status !== "QUESTION") return;
     setSending(true);
     setError(null);
     const r = await liveApi<AnswerResult>(`/rooms/${view.pin}/answer`, { body: { choice }, identity });
     setSending(false);
     if (!r.ok) return setError(r.error);
+    setReceipt({ index: question.index, choice });
     if (quiz) return; // výsledek uvidí hráč při odhalení; stav přijde pollingem
+    const item = fromReceipt(view, choice, r);
+    if (!item) return;
+    remember(item);
     if(typeof r.correct==="boolean")emit(r.correct?"correct":"incorrect",`async:${question.index}`);
     setFeedback({
       choice,
       correct: !!r.correct,
-      correctIndex: r.correctIndex ?? -1,
+      correctIndex: item.correct,
       explanation: r.explanation,
       chests: r.chests ?? 0,
       points: r.points ?? 0,
@@ -115,10 +131,8 @@ export function PlayerView({
     </p>
   );
 
-  const hud = me && (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm font-bold">
-      <span className="min-w-0 wrap-anywhere">{me.name}</span>
-      <span className="flex min-w-0 flex-wrap items-center gap-2">
+  const hud = (phase: StagePhase) => me && (
+    <RoundStage locale={locale} t={t} mode={view.mode} phase={phase} name={me.name}>
         {me.streak >= 2 && <span className="pill accent-fill px-2 py-0.5">🔥 {fmt(t.play.streak, { n: me.streak })}</span>}
         <span className="wrap-anywhere font-mono tabular-nums">
           {view.mode === "GOLD"
@@ -129,8 +143,7 @@ export function PlayerView({
                 ? `${"❤️".repeat(me.lives ?? 0) || "💀"} · ${me.score} ${t.play.points}`
                 : `${me.score} ${t.play.points}`}
         </span>
-      </span>
-    </div>
+    </RoundStage>
   );
   const teamBanner =
     me?.team !== undefined && view.teams ? (
@@ -195,6 +208,7 @@ export function PlayerView({
             {t.end.playAgain}
           </Link>
         </div>
+        <PrivateRecall key={cards.length} locale={locale} t={t} cards={cards} />
         <div className="card p-5">
           <Leaderboard {...boardProps} limit={10} />
         </div>
@@ -213,13 +227,16 @@ export function PlayerView({
   // --- Klasický kvíz ---
   if (quiz && question) {
     const reveal = view.status === "REVEAL";
-    const chosen = me?.choice ?? null;
+    const chosen = me?.choice ?? (reveal ? null : accepted?.choice ?? null);
     const gotRight = me?.correct === true;
     const correctAnswer = reveal && !gotRight && question.correctIndex != null ? question.options[question.correctIndex] : undefined;
-    const waiting = !reveal && me?.answeredCurrent;
+    const waiting = !reveal && (me?.answeredCurrent || !!accepted);
+    const phase: StagePhase = reveal
+      ? chosen === null ? (eliminated ? "watch" : "skip") : gotRight ? "correct" : "miss"
+      : eliminated ? "watch" : waiting ? "locked" : sending ? "sending" : "open";
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
-        {hud}
+        {hud(phase)}
         {companionView}
         {teamBanner}
         {eliminated && (
@@ -241,7 +258,7 @@ export function PlayerView({
                 index={i}
                 label={o}
                 onClick={() => answer(i)}
-                disabled={sending || me?.answeredCurrent || reveal || eliminated}
+                disabled={sending || waiting || reveal || eliminated}
                 state={reveal ? (i === question.correctIndex ? "correct" : i === chosen ? "wrong" : "dim") : chosen === i ? "chosen" : chosen !== null ? "dim" : null}
               />
             ))}
@@ -278,11 +295,13 @@ export function PlayerView({
   const shown = feedback?.question ?? question;
   if (!shown) return <p className="text-center text-[var(--muted)]">{t.create.loading}</p>;
   const needChest = view.mode === "GOLD" && ((me?.chests ?? 0) > 0 || (feedback?.chests ?? 0) > 0) && !chestResult;
-  const locked = !!feedback || sending || (me?.chests ?? 0) > 0;
+  const locked = !!feedback || sending || !!accepted || (me?.chests ?? 0) > 0;
+  const phase: StagePhase = needChest ? "chest" : feedback ? (feedback.correct ? "correct" : "miss")
+    : sending ? "sending" : accepted ? "locked" : "open";
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
-      {hud}
+      {hud(phase)}
       {companionView}
       <div className="flex items-center justify-between">
         <span className="font-bold">{view.mode === "RACE" ? t.play.race : view.mode === "STREAK" ? t.play.streakMode : t.play.gold}</span>
