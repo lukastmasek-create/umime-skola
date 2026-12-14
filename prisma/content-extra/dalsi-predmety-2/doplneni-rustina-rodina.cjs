@@ -35,28 +35,8 @@ module.exports = {
         ],
         "сестра – sestra."
       ],
-      [
-        1,
-        "Co znamená класс?",
-        "třída",
-        [
-          "škola",
-          "učitel",
-          "tabule"
-        ],
-        "класс – třída."
-      ],
-      [
-        1,
-        "Co znamená перемена?",
-        "přestávka",
-        [
-          "hodina",
-          "zvonek",
-          "sešit"
-        ],
-        "перемена – přestávka."
-      ],
+      [1,"Co znamená ruské slovo „класс“ ve větě „Наш класс едет на экскурсию“?","třída",["škola","učitel","tabule"],"Класс může označovat školní třídu. Spojení наш класс znamená naše třída."],
+      [1,"Co znamená „перемена“ mezi dvěma vyučovacími hodinami?","přestávka",["hodina","zvonek","sešit"],"Ve školním rozvrhu je перемена přestávka. V jiném kontextu může slovo znamenat také změnu."],
       [
         1,
         "Co znamená моя мама?",
@@ -68,17 +48,7 @@ module.exports = {
         ],
         "мама – ženský rod."
       ],
-      [
-        2,
-        "Co znamená ученик?",
-        "žák",
-        [
-          "učitel",
-          "student",
-          "ředitel"
-        ],
-        "ученик – žák."
-      ],
+      [2,"Který český výraz označuje „ученик“ v první třídě základní školy?","žák",["učitel","vysokoškolský student","ředitel"],"Ученик je v tomto školním kontextu žák. Vysokoškolský student se rusky obvykle řekne студент."],
       [
         2,
         "Co znamená тетрадь?",
@@ -90,28 +60,8 @@ module.exports = {
         ],
         "тетрадь – sešit."
       ],
-      [
-        2,
-        "Co znamená ручка?",
-        "pero",
-        [
-          "tužka",
-          "guma",
-          "pravítko"
-        ],
-        "ручка – pero."
-      ],
-      [
-        2,
-        "Co znamená доска?",
-        "tabule",
-        [
-          "lavice",
-          "sešit",
-          "učebnice"
-        ],
-        "доска – tabule."
-      ],
+      [2,"Co znamená „ручка“ v penálu mezi psacími potřebami?","pero",["tužka","guma","pravítko"],"Ручка označuje v tomto kontextu pero nebo propisku. Tužka se řekne карандаш."],
+      [2,"Co označuje „доска“ ve školní větě „Учитель пишет на доске“?","tabule",["lavice","sešit","učebnice"],"V této větě píše učitel na tabuli. V jiném kontextu může доска označovat také prkno."],
       [
         2,
         "Co znamená мой папа?",
@@ -222,28 +172,8 @@ module.exports = {
         ],
         "в + lokál, genitiv mn. č."
       ],
-      [
-        5,
-        "Co znamená У меня большая семья?",
-        "Mám velkou rodinu.",
-        [
-          "Mám malou rodinu.",
-          "Moje rodina je velká.",
-          "Mám velký dům."
-        ],
-        "большая семья – velká rodina."
-      ],
-      [
-        5,
-        "Jak se řekne „Chodím do školy každý den“?",
-        "Я хожу в школу каждый день.",
-        [
-          "Я иду в школу каждый день.",
-          "Я хожу в школе каждый день.",
-          "Я хожу на школу каждый день."
-        ],
-        "ходить – opakovaně."
-      ],
+      [5,"Jak přeložíš „У меня большая семья“ do češtiny větou se slovesem mít?","Mám velkou rodinu.",["Mám malou rodinu.","Máme velkou zahradu.","Mám velký dům."],"У меня zde vyjadřuje „mám“. Большая семья znamená velká rodina."],
+      [5,"Jak rusky řekneš „Chodím do školy každý den“ pomocí slovesa ходить, které zde vyjadřuje opakovaný pohyb?","Я хожу в школу каждый день.",["Я иду в школу каждый день.","Я хожу в школе каждый день.","Я хожу на школу каждый день."],"Pro pravidelnou cestu použijeme tvar хожу. Směr do školy vyjádříme jako в школу."],
       [
         4,
         "Jak se řekne „To je náš učitel“?",

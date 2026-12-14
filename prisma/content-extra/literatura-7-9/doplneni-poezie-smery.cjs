@@ -2,292 +2,32 @@
 module.exports = {
   "extra": {
     "lit-9-poezie-20-stoleti": [
-      [
-        1,
-        "Kdo napsal sbírku Maminka?",
-        "Jaroslav Seifert",
-        [
-          "Vítězslav Nezval",
-          "František Halas",
-          "František Hrubín"
-        ],
-        "Maminka 1954."
-      ],
-      [
-        1,
-        "Kdo napsal sbírku Básně noci?",
-        "Vítězslav Nezval",
-        [
-          "Jaroslav Seifert",
-          "Vladimír Holan",
-          "Jiří Wolker"
-        ],
-        "Básně noci 1930."
-      ],
-      [
-        1,
-        "Kdo napsal sbírku Hirošima?",
-        "František Hrubín",
-        [
-          "Jaroslav Seifert",
-          "František Halas",
-          "Vladimír Holan"
-        ],
-        "Hirošima 1948."
-      ],
-      [
-        1,
-        "Kdo napsal sbírku Jobova noc?",
-        "František Hrubín",
-        [
-          "František Halas",
-          "Vítězslav Nezval",
-          "Vladimír Holan"
-        ],
-        "Jobova noc 1945."
-      ],
-      [
-        1,
-        "Kdo napsal sbírku Staré ženy?",
-        "František Halas",
-        [
-          "Jaroslav Seifert",
-          "František Hrubín",
-          "Vítězslav Nezval"
-        ],
-        "Staré ženy 1935."
-      ],
-      [
-        2,
-        "Kdo napsal sbírku Sbohem, můj smutku?",
-        "František Hrubín",
-        [
-          "František Halas",
-          "Vladimír Holan",
-          "Vítězslav Nezval"
-        ],
-        "Hrubín – Sbohem, můj smutku."
-      ],
-      [
-        2,
-        "Kdo byl zakladatelem poetismu?",
-        "Vítězslav Nezval a Karel Teige",
-        [
-          "Jaroslav Seifert a Nezval",
-          "František Halas",
-          "Vladimír Holan"
-        ],
-        "Nezval a Teige."
-      ],
-      [
-        2,
-        "Kdo napsal sbírku Žhavý hrob?",
-        "Vladimír Holan",
-        [
-          "František Halas",
-          "Jaroslav Seifert",
-          "František Hrubín"
-        ],
-        "Holan – Žhavý hrob."
-      ],
-      [
-        2,
-        "Jak se jmenuje Seifertova sbírka o Praze?",
-        "Praha (Všecky krásy světa)",
-        [
-          "Maminka",
-          "Šel malíř chudě do světa",
-          "Na vlnách TSF"
-        ],
-        "Seifert – Praha."
-      ],
-      [
-        3,
-        "Co je to poetismus?",
-        "směr radosti, hravosti a moderního života",
-        [
-          "směr pesimismu",
-          "směr historický",
-          "směr náboženský"
-        ],
-        "Poetismus – radost."
-      ],
-      [
-        3,
-        "Kdo napsal sbírku Béla, sestra básníkova?",
-        "Vladimír Holan",
-        [
-          "František Halas",
-          "František Hrubín",
-          "Vítězslav Nezval"
-        ],
-        "Holan – Béla."
-      ],
-      [
-        3,
-        "Kdo byl představitelem katolické poezie?",
-        "Jan Zahradníček",
-        [
-          "Vítězslav Nezval",
-          "František Halas",
-          "Vladimír Holan"
-        ],
-        "Zahradníček – katolická poezie."
-      ],
-      [
-        3,
-        "Kdo napsal sbírku Torso naděje?",
-        "Jaroslav Seifert",
-        [
-          "Vladimír Holan",
-          "František Halas",
-          "František Hrubín"
-        ],
-        "Seifert 1938."
-      ],
-      [
-        4,
-        "Co je to surrealismus v české poezii?",
-        "směr snů a podvědomí (Nezval)",
-        [
-          "směr realismu",
-          "směr klasicismu",
-          "směr náboženský"
-        ],
-        "Nezval – surrealismus."
-      ],
-      [
-        4,
-        "Kteří básníci tvořili skupinu 42?",
-        "Jiří Kolář, Josef Hiršal, Kamil Lhoták a další",
-        [
-          "Seifert a Nezval",
-          "Holan a Halas",
-          "Hrubín a Zahradníček"
-        ],
-        "Skupina 42 – město."
-      ],
-      [
-        4,
-        "Co je to underground v poezii?",
-        "neoficiální kultura proti režimu",
-        [
-          "oficiální literatura",
-          "církevní poezie",
-          "klasicistní poezie"
-        ],
-        "Underground – Ivan Jirous."
-      ],
-      [
-        4,
-        "Kdo napsal sbírku Milostná píseň?",
-        "Vítězslav Nezval",
-        [
-          "Jaroslav Seifert",
-          "Vladimír Holan",
-          "František Halas"
-        ],
-        "Nezval – Milostná píseň."
-      ],
-      [
-        5,
-        "Co je to sbírka v literární terminologii?",
-        "soubor básní nebo povídek jednoho autora",
-        [
-          "jedna báseň",
-          "divadelní hra",
-          "román"
-        ],
-        "Sbírka – soubor."
-      ],
-      [
-        5,
-        "Proč Seifert dostal Nobelovu cenu?",
-        "za celoživotní básnické dílo",
-        [
-          "za román",
-          "za drama",
-          "za překlad"
-        ],
-        "Nobelova cena 1984."
-      ],
-      [
-        5,
-        "Co je to civilizační poezie?",
-        "poezie o městě, technice a moderním životě",
-        [
-          "poezie o válce",
-          "poezie o přírodě",
-          "poezie o lásce"
-        ],
-        "Poetismus – civilizace."
-      ],
-      [
-        5,
-        "Který básník byl představitelem existenciální poezie?",
-        "Vladimír Holan",
-        [
-          "Vítězslav Nezval",
-          "Jaroslav Seifert",
-          "František Hrubín"
-        ],
-        "Holan – existenciální poezie."
-      ],
-      [
-        5,
-        "Co je to Devětsil?",
-        "umělecká skupina české avantgardy",
-        [
-          "nakladatelství",
-          "divadelní spolek",
-          "literární časopis"
-        ],
-        "Devětsil 1920."
-      ],
-      [
-        2,
-        "Kdo napsal sbírku Šel malíř chudě do světa?",
-        "Jaroslav Seifert",
-        [
-          "Vítězslav Nezval",
-          "František Halas",
-          "František Hrubín"
-        ],
-        "Seifert 1949."
-      ],
-      [
-        2,
-        "Kdo napsal sbírku Pozdravení slunci?",
-        "Jaroslav Seifert",
-        [
-          "František Hrubín",
-          "Vladimír Holan",
-          "František Halas"
-        ],
-        "Seifert 1937."
-      ],
-      [
-        3,
-        "Kdo napsal sbírku Byla jednou jedna...?",
-        "František Hrubín",
-        [
-          "Jaroslav Seifert",
-          "Vítězslav Nezval",
-          "František Halas"
-        ],
-        "Hrubín – vzpomínky."
-      ],
-      [
-        4,
-        "Kdo napsal sbírku Jablko z klína?",
-        "Jaroslav Seifert",
-        [
-          "Vítězslav Nezval",
-          "Vladimír Holan",
-          "František Hrubín"
-        ],
-        "Seifert 1933."
-      ]
+      [1,"Kdo napsal sbírku Maminka?","Jaroslav Seifert",["Vítězslav Nezval","František Halas","František Hrubín"],"Maminka je básnická sbírka Jaroslava Seiferta z roku 1954."],
+      [1,"Kdo napsal sbírku Básně noci, do níž patří i Edison?","Vítězslav Nezval",["Jaroslav Seifert","Vladimír Holan","Jiří Wolker"],"Básně noci sestavil Vítězslav Nezval. Součástí sbírky je i jeho báseň Edison."],
+      [1,"Kdo je autorem českého básnického díla Hirošima z roku 1948?","František Hrubín",["Jaroslav Seifert","František Halas","Vladimír Holan"],"Hirošima patří k poválečné básnické tvorbě Františka Hrubína."],
+      [1,"Kdo napsal básnickou skladbu Jobova noc?","František Hrubín",["František Halas","Vítězslav Nezval","Vladimír Holan"],"Jobova noc patří mezi díla Františka Hrubína z roku 1945."],
+      [1,"Kdo je autorem básnického díla Staré ženy?","František Halas",["Jaroslav Seifert","František Hrubín","Vítězslav Nezval"],"Staré ženy napsal František Halas, také autor sbírky Torzo naděje."],
+      [2,"Kdo je autorem veršů vydaných pod názvem Zpíváno z dálky?","František Hrubín",["František Halas","Vladimír Holan","Vítězslav Nezval"],"Zpíváno z dálky z roku 1933 patří k raným dílům Františka Hrubína."],
+      [2,"Kdo jako teoretik formuloval myšlenky poetismu a kdo jako básník napsal Pantomimu? Vyber ve stejném pořadí.","Karel Teige a Vítězslav Nezval",["Vítězslav Nezval a Karel Teige","Karel Teige a Jaroslav Seifert","Jaroslav Seifert a František Halas"],"Teige formuloval program poetismu. Nezval je autorem Pantomimy, jedné z jeho výrazných ukázek."],
+      [2,"Kdo napsal básnické dílo Noc s Hamletem?","Vladimír Holan",["František Halas","Jaroslav Seifert","František Hrubín"],"Noc s Hamletem je dílo Vladimíra Holana, básníka spjatého s pražskou Kampou."],
+      [2,"Které dílo z roku 1940 je Seifertovým básnickým pohledem na Prahu?","Světlem oděná",["Maminka","Jaro, sbohem","Samá láska"],"Světlem oděná patří k Seifertovým pracím věnovaným Praze. Všecky krásy světa je název jeho vzpomínek."],
+      [3,"Který popis vystihuje poetismus?","poetismus – hravost a radost z moderního života",["poetismus – zákaz fantazie","poetismus – povinná věrnost historickým dokladům","poetismus – výlučně náboženské náměty"],"Poetismus se obracel k obrazotvornosti, radosti a hře. Čerpal podněty i z každodenního života."],
+      [3,"Kdo napsal Terezku Planetovou, básnické dílo vydané roku 1943?","Vladimír Holan",["František Halas","František Hrubín","Vítězslav Nezval"],"Autorem Terezky Planetové je Vladimír Holan. Později napsal také Noc s Hamletem."],
+      [3,"Který z představitelů katolicky orientované české poezie napsal Znamení moci?","Jan Zahradníček",["Vítězslav Nezval","František Halas","Vladimír Holan"],"Znamení moci patří k vrcholům tvorby Jana Zahradníčka. Jeho poezie vyrůstá i z křesťanské víry."],
+      [3,"Kdo je autorem sbírky Torzo naděje?","František Halas",["Vladimír Holan","Jaroslav Seifert","František Hrubín"],"Torzo naděje je sbírka Františka Halase. K jeho dílům patří také Tvář a Staré ženy."],
+      [4,"Která dvojice spojuje českého básníka s avantgardním směrem využívajícím sny a nevědomí?","Vítězslav Nezval – surrealismus",["Vítězslav Nezval – klasicismus","Jan Neruda – surrealismus","Karel Hynek Mácha – realismus"],"Nezval se vedle poetismu věnoval i surrealismu. Ten se zajímal o sen a nevědomí."],
+      [4,"V které dvojici jsou oba jmenovaní básníky Skupiny 42?","Jiří Kolář a Ivan Blatný",["Jiří Kolář a Jaroslav Seifert","Ivan Blatný a Jan Neruda","Vítězslav Nezval a Vladimír Holan"],"K básníkům Skupiny 42 patřili Jiří Kolář a Ivan Blatný. Kamil Lhoták působil ve skupině jako malíř."],
+      [4,"S jakým kulturním prostředím se v sedmdesátých letech pojí básník Ivan Martin Jirous?","s undergroundem mimo oficiální kulturní instituce",["s okruhem májovců","se zakladateli Devětsilu","s národním obrozením"],"Jirous patřil k českému undergroundu. Jeho básně se šířily také samizdatem mimo běžnou vydavatelskou síť."],
+      [4,"Kdo jako český básník převedl příběh Manon Lescaut do podoby veršované divadelní hry?","Vítězslav Nezval",["Jaroslav Seifert","Vladimír Holan","František Halas"],"Francouzský román pro české jeviště ve verších zpracoval Vítězslav Nezval."],
+      [5,"Vydavatel spojil několik povídek do jedné knihy. Které tvrzení o slově „sbírka“ je přesné?","může označit uspořádaný soubor povídek i básní",["může jít jedině o verše","musí jít o jediný román","vždy označuje jedinou povídku"],"O sbírce mluvíme u souboru textů. Může jít o sbírku básní, ale také třeba povídek."],
+      [5,"Které spojení správně uvádí povahu tvorby oceněné u Jaroslava Seiferta a rok udělení Nobelovy ceny?","poezie – 1984",["dramatická tvorba – 1984","poezie – 1954","překlady – 1954"],"Seifert získal Nobelovu cenu za literaturu v roce 1984 za svou poezii. Rok 1954 je rokem vydání Maminky."],
+      [5,"Báseň objevuje krásu strojů, tramvají a ruchu velkoměsta. Které pojmenování se opírá právě o tyto náměty?","civilizační poezie",["pastýřská poezie","rytířská epika","přírodní lyrika o lese"],"Civilizační poezie přináší do veršů motivy techniky, moderního města a jeho každodenního života."],
+      [5,"Básník žil na Kampě a v rozsáhlé skladbě se setkává se Shakespearovou postavou. Která dvojice autora a textu odpovídá oběma vodítkům?","Vladimír Holan – Noc s Hamletem",["Vladimír Holan – Edison","Vítězslav Nezval – Noc s Hamletem","Jaroslav Seifert – Těžká hodina"],"Holan žil na pražské Kampě. Noc s Hamletem je jeho skladba, která spojuje básnický dialog s otázkami života a smrti."],
+      [5,"Která trojice spojuje umělecký svaz založený roku 1920 v Praze, jednoho zakládajícího básníka a směr rozvíjený v jeho prostředí?","Devětsil – Jaroslav Seifert – poetismus",["Devětsil – Jaroslav Seifert – baroko","Devětsil – Jan Neruda – poetismus","Skupina 42 – Jaroslav Seifert – poetismus"],"Seifert patřil k zakladatelům Devětsilu. Právě v jeho prostředí se ve dvacátých letech rozvinul poetismus."],
+      [2,"Kdo napsal sbírku Šel malíř chudě do světa?","Jaroslav Seifert",["Vítězslav Nezval","František Halas","František Hrubín"],"Šel malíř chudě do světa je dílo Jaroslava Seiferta z roku 1949."],
+      [2,"Kdo je autorem sbírky Jaro, sbohem z roku 1937?","Jaroslav Seifert",["František Hrubín","Vladimír Holan","František Halas"],"Jaroslav Seifert vydal roku 1937 sbírku Jaro, sbohem. Později napsal i Maminku."],
+      [3,"Kdo je autorem Lešanských jesliček, veršovaného díla z roku 1970?","František Hrubín",["Jaroslav Seifert","Vítězslav Nezval","František Halas"],"Lešanské jesličky patří k pozdní tvorbě Františka Hrubína, autora Romance pro křídlovku."],
+      [4,"Přiřaď po řadě podle popisů: básník z Prostějova spojený s proletářskou poezií / autor sbírky Jablko z klína z roku 1933.","Jiří Wolker → Jaroslav Seifert",["František Halas → Vítězslav Nezval","František Halas → Jaroslav Seifert","Jiří Wolker → Vítězslav Nezval"],"Prostějovský rodák Jiří Wolker napsal sbírky Host do domu a Těžká hodina. Patřil k představitelům proletářské poezie. Seifertova sbírka vyšla roku 1933 pod dobovým názvem Jablko s klína, dnes se píše i Jablko z klína."]
     ],
     "lit-9-literarni-smery-souhrn": [
       [

@@ -12,14 +12,14 @@ module.exports = {
       [5,"Jak se řekne rusky „Zítra budu pracovat.“?","Завтра я буду работать.",["Завтра я работать будет.","Завтра я буду работал.","Завтра я работаю будет."],"Работать popisuje činnost. Budoucí čas pro я tvoří буду a infinitiv работать."],
     ],
     "rj-7-padezhi-uvod": [
-      [3, "Který pád odpovídá otázce „кого? что?“?", "Accusativ (винительный)", ["Genitiv (родительный)", "Dativ (дательный)", "Nominativ (именительный)"], "Винительный pád se ptá кого? что?."],
+      [3,"Jak se česky a rusky nazývá pád s otázkami „кого? что?“","akuzativ (винительный)",["genitiv (родительный)","dativ (дательный)","nominativ (именительный)"],"Na akuzativ neboli винительный падеж se ptáme кого? что? V češtině je to otázka koho? co?"],
       [4, "Který pád odpovídá otázce „кого? чего?“?", "genitiv (родительный)", ["nominativ (именительный)", "dativ (дательный)", "instrumentál (творительный)"], "Родительный pád se ptá кого? чего?."],
       [5, "Který pád odpovídá otázce „кем? чем?“?", "instrumentál (творительный)", ["prepozitiv (предложный)", "dativ (дательный)", "genitiv (родительный)"], "Творительный pád se ptá кем? чем?."],
     ],
     "rj-7-glagoly-dvizheniya": [
       [3, "Jak se řekne rusky „jít pěšky“?", "идти", ["ехать", "лететь", "плыть"], "Идти = jít pěšky."],
       [4, "Jak se řekne rusky „letět“?", "лететь", ["ехать", "бежать", "плыть"], "Лететь = letět."],
-      [5, "Jak se řekne rusky „plout lodí“?", "плыть", ["ехать", "идти", "бежать"], "Плыть = plout."],
+      [5,"Vyber ruský infinitiv pro „plout“ v jednom směru, například lodí přes jezero.","плыть",["лететь","бежать","прыгать"],"„Плыть“ označuje pohyb po vodě nebo ve vodě v jednom směru."],
     ],
     "rj-8-padezhi-sushchestvitelnyh": [
       [3, "Jak se řekne rusky „v knize“?", "в книге", ["в книгу", "в книга", "в книгой"], "V knize = в книге (předložný pád)."],

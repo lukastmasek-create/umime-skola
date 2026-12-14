@@ -27,11 +27,11 @@ module.exports = {
     ],
     "dej-5-divy-sveta": [
       [1,"Jediný dochovaný div světa z antiky je:","Velká pyramida v Gíze",["Visutá zahrada","Mauzoleum","Kolos"],"Velká pyramida v Gíze je jediný dochovaný div."],
-      [1,"Visuté zahrady se nacházely v:","Babylónu",["Římě","Athénách","Alexandrii"],"Visuté zahrady byly v Babylónu."],
+      [1,"Co je na údajném umístění visutých zahrad v Babylonu potřeba odlišit?","tradiční pojmenování od dosud nejistého skutečného místa",["současné jméno Říma od starého jména Alexandrie","výšku pyramidy od výšky majáku","počet kamenů na ostrově Rhodos"],"Tradiční seznam uvádí Babylon, ale badatelé diskutují i o jiných možných místech. Název sám o sobě nestačí jako důkaz."],
       [2,"Který div světa stál v Alexandrii?","Pharos (maják)",["Kolos","Chrám Artemidy","Mauzoleum"],"Pharos byl maják v Alexandrii."],
       [2,"Chrám Artemidy se nacházel v:","Efesu",["Olympii","Halikarnassu","Rhodu"],"Chrám Artemidy byl v Efesu."],
-      [3,"Socha Dia v Olympii byla dílem:","Feidiova",["Myrona","Praxitela","Polykleita"],"Feidias vytvořil sochu Dia."],
-      [3,"Kolos z Rhodu byla socha:","boha Hélia",["Dia","Artemidy","Herakla"],"Kolos byl socha boha Hélia."]
+      [3,"Který řecký sochař vytvořil pro chrám v Olympii slavnou sochu Dia?","Feidias",["Mausólos","Cheops","Hélios"],"Feidias vytvořil sochu nejvyššího řeckého boha pro jeho chrám v Olympii. Socha byla zdobená zlatem a slonovinou."],
+      [3,"Kterého boha představoval obrovský kolos na řeckém ostrově Rhodos?","Hélia, boha slunce",["Dia, vládce bohů","Poseidóna, boha moře","Herma, posla bohů"],"Rhodský kolos zobrazoval Hélia, řeckého boha slunce. Sochu Dia bys naopak hledal ve starověké Olympii."]
     ],
     "dej-5-vznik-pisma": [
       [1,"Nejstarší písmo vzniklo v:","Mezopotámii",["Číně","Egyptě","Mayské Americe"],"Klínové písmo v Mezopotámii je nejstarší."],
@@ -46,7 +46,7 @@ module.exports = {
       [1,"Napoleon se stal císařem v roce:","1804",["1789","1815","1848"],"Napoleon se korunoval roku 1804."],
       [2,"Bitva, kterou Napoleon prohrál a byl poté vyhoštěn, se odehrála u:","Waterloo",["Austerlitz","Slavkova","Lipska"],"Waterloo 1815."],
       [2,"Napoleonské vítězství u Slavkova se odehrálo v roce:","1805",["1789","1815","1848"],"Bitva tří císařů 1805."],
-      [3,"Jaký byl Napoleonův zákoník?","Code civil",["Magna charta","Zlatá bula","Habeas corpus"],"Code civil byl občanský zákoník."],
+      [3,"Jak zní francouzský název občanského zákoníku z Napoleonovy doby?","Code civil",["Code pénal","Code de commerce","Déclaration des droits de l’homme et du citoyen"],"Francouzský název občanského zákoníku je Code civil. Název Code pénal naproti tomu označuje trestní zákoník."],
       [3,"Napoleon zemřel na ostrově:","Svatá Helena",["Korsika","Elba","Madagaskar"],"Napoleon byl vyhoštěn na Svatou Helenu."]
     ],
     "dej-6-20-stoleti": [

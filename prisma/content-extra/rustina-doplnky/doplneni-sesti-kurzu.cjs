@@ -288,17 +288,7 @@ module.exports = {
         ],
         "работать + instrumentál."
       ],
-      [
-        4,
-        "Kde pracuje продавец?",
-        "в магазине",
-        [
-          "в школе",
-          "в больнице",
-          "на заводе"
-        ],
-        "magazín – продавец."
-      ],
+      [4,"Které spojení znamená „v obchodě“ ve větě o zaměstnání prodavače?","в магазине",["в школе","в больнице","на заводе"],"Řekneme například Продавец работает в магазине. Slovo магазин znamená obchod."],
       [
         5,
         "Jak se řekne „Chci se stát lékařem“?",
@@ -321,17 +311,7 @@ module.exports = {
         ],
         "завод – továrna."
       ],
-      [
-        5,
-        "Co znamená Он работает врачом?",
-        "Pracuje jako lékař.",
-        [
-          "Je lékař.",
-          "Chce být lékař.",
-          "Byl lékař."
-        ],
-        "работать + instrumentál."
-      ]
+      [5,"Co znamená věta „Он работает врачом“?","Pracuje jako lékař.",["Pracuje jako učitel.","Chce být lékařem.","Pracoval jako lékař."],"„Работает“ je přítomný čas a „врачом“ je instrumentál slova врач. Věta říká, že pracuje jako lékař."]
     ],
     "rj-6-zdorove": [
       [1,"Jak se rusky řekne: zub?","зуб",["глаз","нос","рот"],"Jeden zub se řekne зуб. V množném čísle řekneš зубы."],

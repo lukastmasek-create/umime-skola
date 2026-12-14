@@ -33,17 +33,7 @@ module.exports = { extra: { "aj-p-otazky-zaporu": [
     ],
     "Krátká záporná odpověď opakuje pomocné sloveso do."
   ],
-  [
-    1,
-    "Vyber správnou otázku k větě „He is hungry.“",
-    "Is he hungry?",
-    [
-      "Does he hungry?",
-      "He is hungry?",
-      "Is hungry he?"
-    ],
-    "U slovesa be měníme pořadí slovesa a podmětu bez do."
-  ],
+  [1,"Jak vytvoříš běžnou zjišťovací otázku se slovesem před podmětem z věty „He is hungry.“?","Is he hungry?",["Does he hungry?","He is hungry?","Is hungry he?"],"Před podmět přesuneme osobní tvar be nebo pomocné sloveso. Výsledek: Is he hungry?"],
   [
     2,
     "Vyber otázku k větě „We visited London.“",
@@ -88,72 +78,12 @@ module.exports = { extra: { "aj-p-otazky-zaporu": [
     ],
     "Po modálním can následuje základní tvar a záporem je cannot nebo can't."
   ],
-  [
-    2,
-    "Vyber otázku k větě „You have finished.“",
-    "Have you finished?",
-    [
-      "Do you have finished?",
-      "Have you finish?",
-      "You have finished?"
-    ],
-    "V present perfect stojí have před podmětem."
-  ],
-  [
-    3,
-    "Doplň: They don't live here, …?",
-    "do they",
-    [
-      "don't they",
-      "are they",
-      "did they"
-    ],
-    "Záporná věta v přítomném čase prostém má kladný tag do they."
-  ],
-  [
-    3,
-    "Doplň: He isn't coming, …?",
-    "is he",
-    [
-      "isn't he",
-      "does he",
-      "did he"
-    ],
-    "Záporná věta s isn't má kladný tag is he."
-  ],
-  [
-    3,
-    "Doplň: You can drive, …?",
-    "can't you",
-    [
-      "don't you",
-      "can you",
-      "aren't you"
-    ],
-    "Tag opakuje modální sloveso can; po kladné větě je záporný."
-  ],
-  [
-    3,
-    "Doplň: She didn't call, …?",
-    "did she",
-    [
-      "didn't she",
-      "does she",
-      "was she"
-    ],
-    "Po záporné větě s didn't následuje kladný tag did she."
-  ],
-  [
-    3,
-    "Vyber správnou otázku na podmět věty „Anna broke the vase.“",
-    "Who broke the vase?",
-    [
-      "Who did break the vase?",
-      "Who did broke the vase?",
-      "Who does broke the vase?"
-    ],
-    "Při otázce na podmět who obvykle nepřidáváme pomocné did."
-  ],
+  [2,"Jak vytvoříš běžnou zjišťovací otázku se slovesem před podmětem z věty „You have finished.“?","Have you finished?",["Do you have finished?","Have you finish?","You have finished?"],"Před podmět přesuneme osobní tvar be nebo pomocné sloveso. Výsledek: Have you finished?"],
+  [3,"Doplň kladný tázací dovětek: „They don't live here, …?“","do they",["don't they","are they","did they"],"Hledáme kladný dovětek, který navazuje na sloveso a podmět hlavní věty. Výsledek: They don't live here, do they?"],
+  [3,"Doplň kladný tázací dovětek: „He isn't coming, …?“","is he",["isn't he","does he","did he"],"Hledáme kladný dovětek, který navazuje na sloveso a podmět hlavní věty. Výsledek: He isn't coming, is he?"],
+  [3,"Doplň záporný tázací dovětek: „You can drive, …?“","can't you",["don't you","can you","aren't you"],"Hledáme záporný dovětek, který navazuje na sloveso a podmět hlavní věty. Výsledek: You can drive, can't you?"],
+  [3,"Doplň kladný tázací dovětek: „She didn't call, …?“","did she",["didn't she","does she","was she"],"Hledáme kladný dovětek, který navazuje na sloveso a podmět hlavní věty. Výsledek: She didn't call, did she?"],
+  [3,"Jak se bez zvláštního důrazu zeptáš na podmět věty „Anna broke the vase.“?","Who broke the vase?",["Who did break the vase?","Who did broke the vase?","Who does broke the vase?"],"V neutrální otázce na podmět zachováme minulý tvar slovesa bez pomocného did: Who broke the vase?"],
   [
     4,
     "Vyber nepřímou otázku k „What time does the train leave?“",
@@ -165,17 +95,7 @@ module.exports = { extra: { "aj-p-otazky-zaporu": [
     ],
     "V nepřímé otázce je oznamovací slovosled a 3. osoba má leaves."
   ],
-  [
-    4,
-    "Vyber nepřímou otázku k „Where did she go?“",
-    "Can you tell me where she went?",
-    [
-      "Can you tell me where did she go?",
-      "Can you tell me where she did go?",
-      "Can you tell me where she go?"
-    ],
-    "V nepřímé otázce odpadá did a sloveso přejde do minulého tvaru went."
-  ],
+  [4,"Která nepřímá otázka odpovídá „Where did she go?“ bez zdůrazňujícího pomocného slovesa?","Can you tell me where she went?",["Can you tell me where did she go?","Can you tell me where she did go?","Can you tell me where she go?"],"V nepřímé otázce použijeme pořadí she went. Did go by bylo možné při zvláštním důrazu."],
   [
     4,
     "Doplň: Open the window, …?",
@@ -187,28 +107,8 @@ module.exports = { extra: { "aj-p-otazky-zaporu": [
     ],
     "U rozkazovací věty se běžně používá tag will you."
   ],
-  [
-    4,
-    "Doplň: There is a problem, …?",
-    "isn't there",
-    [
-      "isn't it",
-      "doesn't there",
-      "is there"
-    ],
-    "U věty s there is zůstává v tagu there: isn't there."
-  ],
-  [
-    5,
-    "Doplň: Nothing happened, …?",
-    "did it",
-    [
-      "didn't it",
-      "does it",
-      "was it"
-    ],
-    "Nothing má záporný význam, proto je tag kladný: did it."
-  ],
+  [4,"Doplň záporný tázací dovětek: „There is a problem, …?“","isn't there",["isn't it","doesn't there","is there"],"Hledáme záporný dovětek, který navazuje na sloveso a podmět hlavní věty. Výsledek: There is a problem, isn't there?"],
+  [5,"Doplň kladný tázací dovětek: „Nothing happened, …?“","did it",["didn't it","does it","was it"],"Hledáme kladný dovětek, který navazuje na sloveso a podmět hlavní věty. Výsledek: Nothing happened, did it?"],
   [
     5,
     "Vyber správnou nepřímou otázku k „Has he arrived?“",

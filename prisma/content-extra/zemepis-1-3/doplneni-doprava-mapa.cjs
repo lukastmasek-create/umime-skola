@@ -27,11 +27,11 @@ module.exports = { extra: {
 
   // ---------------- Plán a mapa ----------------
   "zem-1-plan-mapa": [
-    [1, "Co je náčrt?", "rychlý obrázek místa od ruky", ["hotová mapa", "fotografie", "plán města"], "Pomůže, když chybí mapa."],
-    [3, "Co znamená modrá barva na mapě?", "voda", ["les", "hory", "silnice"], "Řeky, jezera, moře."],
+    [1,"Co je náčrt cesty?","rychlý obrázek místa od ruky",["hotová mapa","fotografie","plán města"],"Při kreslení náčrtu můžeš vyznačit jen důležitá místa, třeba most nebo odbočku."],
+    [3,"Co na běžné mapě nejčastěji značí modrá plocha?","voda",["les","hory","silnice"],"Modrá plocha může představovat například jezero nebo rybník."],
     [1, "Co je mapový symbol?", "malý obrázek, který na mapě zastupuje skutečný objekt", ["název města", "barva papíru", "okraj mapy"], "Symboly vysvětluje legenda."],
-    [2, "Proč je na mapě legenda?", "aby se daly přečíst značky", ["aby byla mapa barevná", "aby byla mapa větší", "aby byla mapa nová"], "Bez legendy se mapa nečte."],
-    [3, "Co znamená, když je mapa zmenšená?", "vzdálenosti jsou na ní menší než ve skutečnosti", ["je stará", "je nepřesná", "je bez souřadnic"], "Měřítko udává poměr."],
+    [2,"Proč je na mapě legenda?","aby se daly přečíst značky",["aby byla mapa barevná","aby byla mapa větší","aby byla mapa nová"],"V legendě si můžeš zjistit, zda značka připomínající domeček znamená třeba chatu."],
+    [3,"Co znamená, když je mapa zmenšená?","vzdálenosti jsou na ní menší než ve skutečnosti",["je stará","je nepřesná","je bez souřadnic"],"Na mapě stačí pár centimetrů i na cestu, kterou bys pěšky šel dlouho."],
     [4, "Co je severka na mapě?", "šipka, která ukazuje sever", ["bod uprostřed mapy", "název mapy", "barevná linka"], "Bývá v rohu mapy."],
     [5, "K čemu slouží turistická mapa?", "k orientaci v krajině a plánování túr", ["k jízdě autem po dálnici", "k předpovědi počasí", "k výuce vaření"], "Značí cesty a památky."],
     [5, "Co je mapa ČR?", "mapa celého území České republiky", ["plán jedné ulice", "mapa světa", "plánek školy"], "Na mapě ČR jsou kraje a města."],

@@ -24,8 +24,8 @@ module.exports = {
       [5,"Jak se řekne francouzsky 'ryba'?","le poisson",["la viande","le fromage","le lait"],"Poisson se píše se dvěma s. Pozor na poison s jedním s, to znamená jed."]
     ],
     "fr-gramatika-zaklady": [
-      [1,"Člen mužského rodu v jednotném čísle je:","le",["la","les","l'"],"Le = m. jedn."],
-      [1,"Člen ženského rodu v jednotném čísle je:","la",["le","les","des"],"La = f. jedn."],
+      [1,"Který určitý člen doplníš před „chat“ v jednotném čísle?","le",["la","les","l'"],"Slovo chat je mužského rodu a začíná souhláskou. Správné spojení je le chat."],
+      [1,"Který určitý člen doplníš před „table“ v jednotném čísle?","la",["le","les","des"],"Slovo table je ženského rodu a začíná souhláskou. Správné spojení je la table."],
       [2,"Množné číslo členu 'le/la' je:","les",["le","la","des"],"V množném čísle se určitý člen le i la mění na les: le livre → les livres."],
       [2,"Doplň francouzský výraz podle zadání. „… stylo“ (neurčitý člen)","un",["une","des","le"],"„un stylo“ Pro tuto skupinu (mužský rod, jednotné číslo) je neurčitý člen „un“."],
       [3,"Doplň francouzské výrazy ve stejném pořadí podle údajů v závorkách. 1. „En ce moment, … dans le jardin.“ (être, já, présent) 2. „En ce moment, … dans le jardin.“ (être, oni, présent)","je suis → ils sont",["tu es → ils sont","je suis → tu es","nous sommes → il est"],"„En ce moment, je suis dans le jardin.“ Pro české „já“ má sloveso „être“ v přítomném čase se zájmenem podobu „je suis“. „En ce moment, ils sont dans le jardin.“ Pro české „oni“ má sloveso „être“ v přítomném čase se zájmenem podobu „ils sont“."],

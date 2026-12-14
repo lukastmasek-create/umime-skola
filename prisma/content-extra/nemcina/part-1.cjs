@@ -2,17 +2,7 @@
 module.exports = {
   extra: {
   "nj-hallo-begruessung": [
-    [
-      1,
-      "Jak se německy řekne ano?",
-      "Ja",
-      [
-        "Nein",
-        "Doch",
-        "Hallo"
-      ],
-      "Ja znamená ano."
-    ],
+    [1,"Jak německy řekneš prosté „ano“ v odpovědi na kladnou otázku „Bist du hier?“?","Ja",["Nein","Doch","Hallo"],"Na kladnou otázku odpovídáme ja. Doch může popřít záporný předpoklad, například v otázce „Bist du nicht hier?“"],
     [
       1,
       "Jak se německy řekne ne?",
@@ -68,17 +58,7 @@ module.exports = {
       ],
       "Bitte schön je odpověď na poděkování."
     ],
-    [
-      4,
-      "Co znamená Wie geht's?",
-      "Jak se máš?",
-      [
-        "Kolik je hodin?",
-        "Odkud jsi?",
-        "Jak se jmenuješ?"
-      ],
-      "Wie geht's? se ptá na zdraví."
-    ],
+    [4,"Co znamená Wie geht's?","Jak se máš?",["Kolik je hodin?","Odkud jsi?","Jak se jmenuješ?"],"Pozdravem Wie geht’s? se běžně ptáme, jak se druhý člověk má, nejen na jeho zdraví."],
     [
       4,
       "Co znamená Guten Abend?",
@@ -351,28 +331,8 @@ module.exports = {
       ],
       "Die Ente je kachna."
     ],
-    [
-      4,
-      "Jaký člen má slovo Maus?",
-      "die",
-      [
-        "der",
-        "das",
-        "den"
-      ],
-      "Die Maus je ženského rodu."
-    ],
-    [
-      4,
-      "Jaký člen má slovo Vogel?",
-      "der",
-      [
-        "die",
-        "das",
-        "dem"
-      ],
-      "Der Vogel je mužského rodu."
-    ],
+    [4,"Jaký určitý člen má „Maus“ v prvním pádě jednotného čísla?","die",["der","das","den"],"V prvním pádě jednotného čísla má Maus člen die: die Maus. Je to podstatné jméno ženského rodu."],
+    [4,"Jaký určitý člen má „Vogel“ v prvním pádě jednotného čísla?","der",["die","das","dem"],"V prvním pádě jednotného čísla má Vogel člen der: der Vogel. Je to podstatné jméno mužského rodu."],
     [
       5,
       "Jak se německy řekne lev?",
@@ -474,17 +434,7 @@ module.exports = {
       ],
       "Geschichte je dějepis."
     ],
-    [
-      5,
-      "Jak se německy řekne přírodověda?",
-      "Naturwissenschaften",
-      [
-        "Geschichte",
-        "Musik",
-        "Kunst"
-      ],
-      "Naturwissenschaften je přírodověda."
-    ]
+    [5,"Jaký německý název označuje ve škole „přírodní vědy“?","Naturwissenschaften",["Geschichte","Musik","Kunst"],"Naturwissenschaften je množné číslo. Patří sem například fyzika, chemie a biologie."]
   ],
   "nj-essen-trinken": [
     [
@@ -575,63 +525,13 @@ module.exports = {
       ],
       "Ke ich se používá trinke."
     ],
-    [
-      5,
-      "Jak se německy řekne Mám hlad?",
-      "Ich habe Hunger.",
-      [
-        "Ich bin Hunger.",
-        "Ich habe Hungern.",
-        "Ich esse Hunger."
-      ],
-      "Hunger se váže se sloveso haben."
-    ]
+    [5,"Jak se německy řekne Mám hlad?","Ich habe Hunger.",["Ich bin Hunger.","Ich habe Hungern.","Ich esse Hunger."],"Německy se „mít hlad“ řekne Hunger haben. S ich dostane sloveso tvar habe: Ich habe Hunger."]
   ],
   "nj-artikel-nomen": [
-    [
-      1,
-      "Který člen má slovo Frau (žena)?",
-      "die",
-      [
-        "der",
-        "das",
-        "den"
-      ],
-      "Die Frau je ženského rodu."
-    ],
-    [
-      1,
-      "Který člen má slovo Sohn (syn)?",
-      "der",
-      [
-        "die",
-        "das",
-        "den"
-      ],
-      "Der Sohn je mužského rodu."
-    ],
-    [
-      2,
-      "Který člen má slovo Buch (kniha)?",
-      "das",
-      [
-        "der",
-        "die",
-        "den"
-      ],
-      "Das Buch je středního rodu."
-    ],
-    [
-      2,
-      "Který člen má slovo Blume (květina)?",
-      "die",
-      [
-        "der",
-        "das",
-        "den"
-      ],
-      "Die Blume je ženského rodu."
-    ],
+    [1,"Jaký určitý člen má „Frau“ v prvním pádě jednotného čísla?","die",["der","das","den"],"V prvním pádě jednotného čísla má Frau člen die: die Frau. Je to podstatné jméno ženského rodu."],
+    [1,"Jaký určitý člen má „Sohn“ v prvním pádě jednotného čísla?","der",["die","das","den"],"V prvním pádě jednotného čísla má Sohn člen der: der Sohn. Je to podstatné jméno mužského rodu."],
+    [2,"Jaký určitý člen má „Buch“ v prvním pádě jednotného čísla?","das",["der","die","den"],"V prvním pádě jednotného čísla má Buch člen das: das Buch. Je to podstatné jméno středního rodu."],
+    [2,"Jaký určitý člen má „Blume“ v prvním pádě jednotného čísla?","die",["der","das","den"],"V prvním pádě jednotného čísla má Blume člen die: die Blume. Je to podstatné jméno ženského rodu."],
     [
       3,
       "Jak zní neurčitý člen středního rodu v 1. pádě?",
@@ -665,17 +565,7 @@ module.exports = {
       ],
       "Ve 4. pádě zůstává u středního rodu das."
     ],
-    [
-      4,
-      "Jak se tvoří množné číslo od der Tag?",
-      "die Tage",
-      [
-        "die Tagen",
-        "der Tage",
-        "die Tag"
-      ],
-      "Tag → Tage."
-    ],
+    [4,"Jak zní množné číslo spojení „der Tag“ v prvním pádě s určitým členem?","die Tage",["die Tagen","der Tage","die Tag"],"V nominativu množného čísla použijeme die Tage. Spojení der Tage by patřilo do genitivu množného čísla."],
     [
       5,
       "Jak se tvoří množné číslo od das Haus?",
@@ -687,17 +577,7 @@ module.exports = {
       ],
       "Haus → Häuser."
     ],
-    [
-      5,
-      "Jak se tvoří množné číslo od der Mann?",
-      "die Männer",
-      [
-        "die Manns",
-        "die Mannen",
-        "die Mänen"
-      ],
-      "Mann → Männer."
-    ]
+    [5,"Jak se v běžné němčině řekne „muži“ v prvním pádě množného čísla s určitým členem?","die Männer",["die Manns","die Männe","die Mänen"],"Obvyklé množné číslo slova Mann ve významu muž je Männer. Mannen je zvláštní označení družiny nebo stoupenců."]
   ],
   "nj-verben-praesens": [
     [
@@ -733,17 +613,7 @@ module.exports = {
       ],
       "Ihr seid je 2. osoba množného čísla."
     ],
-    [
-      2,
-      "Doplň: Sie (Frau Meyer) ... Lehrerin. (sein)",
-      "ist",
-      [
-        "sind",
-        "bin",
-        "bist"
-      ],
-      "Sie (jedna osoba) je 3. osoba jednotného čísla."
-    ],
+    [2,"Mluvíš o paní Meyerové, nikoli přímo s ní. Doplň sein v přítomném čase: „Sie … Lehrerin.“","ist",["sind","bin","bist"],"Zájmeno sie tu znamená ona. Třetí osoba jednotného čísla je ist. Při přímém vykání bychom použili Sie sind."],
     [
       3,
       "Doplň: Du ... ein Auto. (haben)",
@@ -766,17 +636,7 @@ module.exports = {
       ],
       "Ihr habt je 2. osoba množného čísla."
     ],
-    [
-      4,
-      "Doplň: Er ... nach Hause. (gehen)",
-      "geht",
-      [
-        "gehst",
-        "gehe",
-        "gehen"
-      ],
-      "Er geht je 3. osoba jednotného čísla."
-    ],
+    [4,"Doplň sloveso „gehen“ v přítomném čase oznamovacího způsobu: „Er … nach Hause.“","geht",["gehst","gehe","gehen"],"Po „er“ užijeme ve 3. osobě jednotného čísla koncovku „-t“: „Er geht nach Hause.“"],
     [
       4,
       "Doplň: Ich ... ins Kino. (gehen)",

@@ -2,270 +2,30 @@
 module.exports = {
   "extra": {
     "hudba-nastroje-a-zvuk": [
-      [
-        1,
-        "Který nástroj patří mezi žesťové?",
-        "trubka",
-        [
-          "flétna",
-          "klarinet",
-          "hoboj"
-        ],
-        "žesťové – trubka, lesní roh."
-      ],
-      [
-        1,
-        "Kolik kláves má běžný klavír?",
-        "88",
-        [
-          "61",
-          "44",
-          "128"
-        ],
-        "klavír – 88 kláves."
-      ],
-      [
-        1,
-        "Který nástroj patří mezi drnkací strunné?",
-        "kytara",
-        [
-          "housle",
-          "flétna",
-          "buben"
-        ],
-        "kytara – drnkání."
-      ],
-      [
-        1,
-        "Co je hluk?",
-        "neuspořádaný zvuk",
-        [
-          "zvuk s určitou výškou",
-          "tón s pravidelným kmitáním",
-          "souzvuk tónů"
-        ],
-        "hluk – bez výšky."
-      ],
-      [
-        1,
-        "Co je notový zápis?",
-        "zaznamenání hudby pomocí značek",
-        [
-          "nahrávka zvuku",
-          "ladění nástroje",
-          "stavba nástroje"
-        ],
-        "noty – zápis hudby."
-      ],
-      [
-        1,
-        "Jak se nazývá větší skupina hudebníků hrajících společně?",
-        "orchestr",
-        [
-          "sólista",
-          "dirigent",
-          "ladicí vidlice"
-        ],
-        "orchestr."
-      ],
-      [
-        2,
-        "Který nástroj zní nejhlouběji?",
-        "kontrabas",
-        [
-          "housle",
-          "flétna",
-          "trubka"
-        ],
-        "kontrabas – nejhlubší smyčcový."
-      ],
-      [
-        2,
-        "Co je dynamika v hudbě?",
-        "síla zvuku",
-        [
-          "výška tónu",
-          "barva zvuku",
-          "tempo"
-        ],
-        "dynamika – slabě/silně."
-      ],
-      [
-        2,
-        "Co znamená označení crescendo?",
-        "postupně silněji",
-        [
-          "postupně slaběji",
-          "rychleji",
-          "pomaleji"
-        ],
-        "crescendo – zesilovat."
-      ],
-      [
-        2,
-        "Který dřevěný dechový nástroj má plátek a klapky?",
-        "klarinet",
-        [
-          "trubka",
-          "pozoun",
-          "lesní roh"
-        ],
-        "klarinet – plátek."
-      ],
-      [
-        2,
-        "Kolik strun má klasická kytara?",
-        "šest",
-        [
-          "čtyři",
-          "pět",
-          "osm"
-        ],
-        "kytara – 6 strun."
-      ],
-      [
-        3,
-        "Co je akord?",
-        "souzvuk tří a více tónů",
-        [
-          "jeden tón",
-          "střídání dvou tónů",
-          "pomlka"
-        ],
-        "akord – souzvuk."
-      ],
-      [
-        3,
-        "Co je oktáva?",
-        "vzdálenost tónů s dvojnásobnou frekvencí",
-        [
-          "půltón",
-          "dva souzvuky",
-          "tempo"
-        ],
-        "oktáva – 2× frekvence."
-      ],
-      [
-        3,
-        "Jaká je frekvence komorního tónu a¹?",
-        "440 Hz",
-        [
-          "220 Hz",
-          "880 Hz",
-          "100 Hz"
-        ],
-        "komorní a¹ = 440 Hz."
-      ],
-      [
-        3,
-        "Co dělá dirigent?",
-        "řídí orchestr a udává tempo",
-        [
-          "ladí nástroje",
-          "píše noty",
-          "prodává vstupenky"
-        ],
-        "dirigent – řídí."
-      ],
-      [
-        4,
-        "Proč se výška tónu udává v hertzech?",
-        "hertz udává počet kmitů za sekundu",
-        [
-          "hertz udává hlasitost",
-          "hertz udává délku tónu",
-          "hertz udává barvu zvuku"
-        ],
-        "Hz = kmity/s."
-      ],
-      [
-        4,
-        "Co je absolutní sluch?",
-        "schopnost určit výšku tónu bez pomoci",
-        [
-          "schopnost hrát rychle",
-          "schopnost hrát nahlas",
-          "schopnost zpívat"
-        ],
-        "absolutní sluch."
-      ],
-      [
-        4,
-        "Co je transponující nástroj?",
-        "nástroj znějící v jiné tónině, než je zapsáno",
-        [
-          "nástroj bez tónů",
-          "nástroj jen pro bicí",
-          "nástroj bez not"
-        ],
-        "např. klarinet in B."
-      ],
-      [
-        4,
-        "Co znamená nahrávání zvuku?",
-        "snímání zvuku mikrofonem a jeho uložení",
-        [
-          "hraní na nástroj",
-          "ladění nástroje",
-          "opisování not"
-        ],
-        "mikrofon – záznam."
-      ],
-      [
-        4,
-        "Co je alikvotní tón?",
-        "vyšší harmonická složka tónu",
-        [
-          "tón bez výšky",
-          "nejhlubší tón nástroje",
-          "tón zahraný chybně"
-        ],
-        "alikvoty – barva zvuku."
-      ],
-      [
-        5,
-        "Proč se orchestr ladí na tón a¹?",
-        "je to dohodnutý komorní tón 440 Hz",
-        [
-          "je to nejhlubší tón",
-          "je to nejvyšší tón",
-          "je to tón bicích"
-        ],
-        "komorní tón."
-      ],
-      [
-        5,
-        "Co je dozvuk (reverberace)?",
-        "odrazy zvuku v prostoru po skončení tónu",
-        [
-          "ztlumení zvuku",
-          "zvýšení hlasitosti",
-          "změna tóniny"
-        ],
-        "dozvuk v sále."
-      ],
-      [
-        5,
-        "Co je decibel?",
-        "jednotka hlasitosti zvuku",
-        [
-          "jednotka výšky tónu",
-          "jednotka tempa",
-          "jednotka délky noty"
-        ],
-        "dB – hlasitost."
-      ],
-      [
-        5,
-        "Proč mají varhanní píšťaly různou délku?",
-        "délka píšťaly určuje výšku tónu",
-        [
-          "délka určuje hlasitost",
-          "délka určuje barvu materiálu",
-          "délka určuje tempo"
-        ],
-        "delší píšťala – hlubší tón."
-      ]
+      [1,"Který nástroj patří mezi žesťové?","trubka",["flétna","klarinet","hoboj"],"Trubka patří k žesťovým dechovým nástrojům. Zvuk vzniká díky kmitání rtů hráče u nátrubku."],
+      [1,"Kolik bílých a černých kláves dohromady má běžný moderní akustický klavír v plném rozsahu?","88",["61","44","128"],"Obvyklá klaviatura má 52 bílých a 36 černých kláves, dohromady 88. Existují i nástroje s jiným počtem kláves."],
+      [1,"Který z těchto nástrojů řadíme podle obvyklé hry mezi drnkací strunné nástroje?","kytara",["housle","flétna","buben"],"U kytary struny obvykle rozezníváme drnkáním. Na housle se sice dá také drnkat, ale běžně je řadíme mezi smyčcové nástroje."],
+      [1,"Co označujeme v běžném životě jako hluk, třeba když nás zvuk z ulice ruší při čtení?","nežádoucí nebo rušivý zvuk",["jen nejnižší tón klavíru","přestávku mezi skladbami","úplné ticho"],"Hlukem může být i hudba, pokud někoho ruší. Nemusí jít jen o zvuk bez určité výšky."],
+      [1,"Co je notový zápis?","zaznamenání hudby pomocí značek",["nahrávka zvuku","ladění nástroje","stavba nástroje"],"Noty a další značky zachycují například výšku a délku tónů. Zvuková nahrávka naproti tomu umožní provedení přímo slyšet."],
+      [1,"Jak se obvykle nazývá velké těleso instrumentalistů, kteří společně hrají například symfonii?","orchestr",["sólista","dirigent","ladicí vidlice"],"V orchestru se spojují různé nástrojové skupiny. Dirigent je může řídit, ale není označením celého souboru."],
+      [2,"Který z těchto běžných orchestrálních nástrojů dosahuje v základním rozsahu nejhlubších tónů?","kontrabas",["housle","flétna","trubka"],"Kontrabas zní v hlubokém rejstříku. Housle, běžná příčná flétna i trubka mají spodní hranici rozsahu výše."],
+      [2,"Co je dynamika v hudbě?","síla zvuku",["výška tónu","barva zvuku","tempo"],"Dynamika říká, jak slabě nebo silně hudba zní a jak se její síla během skladby mění."],
+      [2,"Co znamená označení crescendo?","postupně silněji",["postupně slaběji","rychleji","pomaleji"],"Crescendo je pokyn k postupnému zesilování zvuku. Rychlost hudby přitom může zůstat stejná."],
+      [2,"Který z těchto dechových nástrojů má jeden plátek na hubičce a klapky?","klarinet",["trubka","pozoun","lesní roh"],"U klarinetu vibruje jednoduchý plátek. Hráč mění znějící tóny zakrýváním otvorů prsty a pomocí klapek."],
+      [2,"Kolik strun má běžná klasická kytara?","šest",["čtyři","pět","osm"],"Klasická kytara mívá šest strun. Každou z nich lze naladit na jiný tón."],
+      [3,"Klavírista stiskne současně klávesy c, e a g. Co je v tomto příkladu akord?","souzvuk těchto tří tónů",["jeden tón","střídání dvou tónů","pomlka"],"Tóny c, e a g znějící současně tvoří akord C dur. Říkáme mu také trojzvuk."],
+      [3,"Jaký poměr frekvencí mají dva tóny vzdálené přesně jednu oktávu, počítáme-li vyšší vůči nižšímu?","2 : 1",["1 : 1","3 : 2","4 : 3"],"Tón o oktávu výše má dvojnásobnou frekvenci. Například 440 Hz je dvakrát více než 220 Hz."],
+      [3,"Jakou frekvenci určuje mezinárodní norma ISO 16 pro komorní a¹?","440 Hz",["220 Hz","880 Hz","100 Hz"],"Norma stanoví 440 Hz jako referenční hodnotu. Při některých provedeních používají hudebníci i jiné ladění."],
+      [3,"Jaká je hlavní úloha dirigenta při koncertu symfonického orchestru?","řídí orchestr a udává tempo",["ladí nástroje","píše noty","prodává vstupenky"],"Dirigent gesty sjednocuje vstupy nástrojů, tempo i výraz hudby. Na jednotlivé nástroje hrají členové orchestru."],
+      [4,"Ladička ukazuje 440 Hz. Co nám jednotka hertz říká o kmitání, které souvisí s výškou tónu?","kolik kmitů proběhne za sekundu",["jak hlasitě nástroj hraje","jak dlouho tón trvá","z jakého materiálu je nástroj"],"Hertz je jednotka frekvence. Hodnota 440 Hz znamená 440 kmitů za sekundu, nikoli údaj o hlasitosti."],
+      [4,"Marek pozná a pojmenuje jednotlivé tóny klavíru, i když předtím neslyšel žádný srovnávací tón. Kterou schopnost tím popisujeme?","absolutní sluch",["schopnost držet tempo","schopnost hrát zpaměti","schopnost číst rytmus"],"Při absolutním sluchu člověk určí výšku tónu bez porovnání s předem známým znějícím tónem."],
+      [4,"Na klarinetu in B zní napsané c jako nižší tón b. Co v tomto případě znamená, že je klarinet transponující nástroj?","zapsaný a skutečně znějící tón se liší o daný interval",["noty se přehrávají v opačném pořadí","všechny noty trvají dvakrát déle","hráč nepoužívá noty"],"U klarinetu in B zní tón o celý tón níž, než je zapsán. Při zápisu se s tímto rozdílem počítá."],
+      [4,"Sbor si chce po zkoušce poslechnout, jak skutečně zpíval. Který postup je záznamem zvuku?","snímání zpěvu mikrofonem a uložení nahrávky",["opisování textu písně do sešitu","přepis melodie do jiného klíče","počítání taktů skladby"],"Mikrofon zachytí zvukový průběh a nahrávku lze uložit k přehrání. Notový zápis sám konkrétní provedení neuchová."],
+      [4,"Struna zní základním tónem 200 Hz a zaznamenáme i složku 400 Hz. Čím je tato druhá složka vůči základnímu tónu?","vyšším harmonickým neboli alikvotním tónem",["původním základním tónem beze změny","tónem o oktávu nižším","pomlkou mezi dvěma tóny"],"400 Hz je dvojnásobek základní frekvence 200 Hz. Tato vyšší složka je druhá harmonická a spoluvytváří barvu zvuku."],
+      [5,"Orchestr se před koncertem dohodl na a¹ o frekvenci 442 Hz místo obvyklých 440 Hz. Proč se hráči ladí podle společného komorního tónu?","aby měli všichni stejnou výchozí výšku pro ladění",["aby všechny nástroje hrály jen tón a¹","aby se sjednotila rychlost hry","aby všechny nástroje měly stejnou barvu zvuku"],"Společný tón je výchozím bodem pro sladění nástrojů. ISO 16 stanoví 440 Hz, ale orchestr si pro provedení může zvolit i jinou hodnotu."],
+      [5,"Po posledním akordu zvuk v prázdném sále ještě chvíli splývavě doznívá. Co tento dozvuk způsobuje?","mnoho odrazů zvuku od stěn a dalších ploch",["přeladění všech strun","zrychlení tempa po skončení hry","přesunutí skladby do jiné tóniny"],"Odražené zvukové vlny dorazí k posluchači s různým malým zpožděním. Společně vytvářejí pozvolna slábnoucí dozvuk."],
+      [5,"Měřidlo zvuku u pódia ukazuje 75 dB. Tón ladičky přitom kmitá s frekvencí 440 Hz. Kterou z nabízených veličin lze vyjádřit v decibelech?","hladinu akustického tlaku",["frekvenci kmitání","počet dob za minutu","dobu znění noty"],"Decibel vyjadřuje hladinu vztaženou k referenční hodnotě. Vnímaná hlasitost navíc závisí i na frekvenci zvuku a na sluchu posluchače."],
+      [5,"Dvě stejně stavěné otevřené varhanní píšťaly se liší jen délkou. Jak se liší jejich základní tóny?","delší píšťala zní níže",["delší píšťala zní výše","délka na výšku nemá vliv","delší píšťala mění jen tempo skladby"],"Delší vzduchový sloupec v jinak stejné otevřené píšťale kmitá při nižší základní frekvenci. Proto slyšíme hlubší tón."]
     ]
   }
 };

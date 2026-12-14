@@ -35,17 +35,7 @@ module.exports = {
         ],
         "Kalvinismus."
       ],
-      [
-        3,
-        "Kdo byl Jindřich VIII.?",
-        "anglický král, který založil anglikánskou církev",
-        [
-          "německý císař",
-          "francouzský král",
-          "papež"
-        ],
-        "Jindřich VIII."
-      ],
+      [3,"Jakou roli získal anglický král Jindřich VIII. zákonem o svrchovanosti roku 1534?","stal se nejvyšší hlavou církve v Anglii",["stal se papežem v Římě","stal se arcibiskupem v Canterbury","stal se biskupem v Londýně"],"Parlament prohlásil krále za nejvyšší hlavu církve v Anglii. Nešlo o založení církve od samého počátku."],
       [
         4,
         "Kdo byl Tomáš Müntzer?",
@@ -338,17 +328,7 @@ module.exports = {
         ],
         "Paine."
       ],
-      [
-        4,
-        "Kdo byl Denis Diderot?",
-        "tvůrce francouzské Encyklopedie",
-        [
-          "vojevůdce",
-          "malíř",
-          "král"
-        ],
-        "Diderot."
-      ],
+      [4,"Jakou roli měl Denis Diderot při vzniku francouzské Encyklopedie?","patřil k jejím hlavním redaktorům",["byl jediným autorem všech hesel","přeložil hotové dílo z češtiny","zakázal její vydání"],"Denis Diderot vedl práci na Encyklopedii zprvu s Jeanem le Rondem d’Alembertem. Na heslech se podílela řada autorů."],
       [
         5,
         "Co je to encyklopedie?",
@@ -371,17 +351,7 @@ module.exports = {
         ],
         "Dělba moci – Montesquieu."
       ],
-      [
-        5,
-        "Co je to otroctví v USA?",
-        "nevolnictví černošského obyvatelstva",
-        [
-          "vojenská služba",
-          "trest pro zločince",
-          "daň"
-        ],
-        "Otroctví."
-      ],
+      [5,"Co znamenalo otroctví v dějinách USA před jeho zrušením?","zotročení lidé byli zbaveni svobody a právo s nimi zacházelo jako s majetkem",["lidé dobrovolně nastoupili do placeného zaměstnání","šlo o povinnou školní docházku","lidé si svobodně určovali, pro koho budou pracovat"],"Zotročení lidé neměli osobní svobodu a jiní lidé si na ně činili vlastnický nárok. Otroctví nelze zaměnit s nevolnictvím a ne všichni lidé afrického původu v Americe byli zotročeni."],
       [
         5,
         "Kdo byl George III.?",

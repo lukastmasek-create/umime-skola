@@ -2,7 +2,7 @@
 module.exports = {
   extra: {
     "rj-1-privet-slova": [
-      [1,"Jak se řekne rusky 'ahoj'?","Привет",["Пока","Спасибо","Здравствуйте"],"Привет = ahoj."],
+      [1,"Jak rusky řekneš „ahoj“ při neformálním setkání?","Привет",["Пока","Спасибо","Здравствуйте"],"Привет používáme při neformálním setkání. Пока se jako pozdrav hodí na rozloučenou."],
       [1,"Jak se řekne rusky 'děkuji'?","Спасибо",["Пожалуйста","Привет","Извините"],"Спасибо = děkuji."],
       [2,"Jak se řekne rusky 'na shledanou'?","До свидания",["Доброе утро","Добрый вечер","Спокойной ночи"],"До свидания řekneš při loučení. Při prvním setkání se naopak hodí Здравствуйте."],
       [2,"Jak se řekne rusky 'prosím'?","Пожалуйста",["Спасибо","Простите","Здравствуйте"],"Пожалуйста = prosím."],

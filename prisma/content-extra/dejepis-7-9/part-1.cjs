@@ -281,28 +281,8 @@ module.exports = {
       ],
       "Kalvinismus vychází z Kalvínova učení."
     ],
-    [
-      1,
-      "Kdo byl Filip Melanchton?",
-      "luterán a Lutherův spolupracovník",
-      [
-        "katolický papež",
-        "anglický král",
-        "švédský král"
-      ],
-      "Melanchton sepsal Augsburské vyznání."
-    ],
-    [
-      2,
-      "Ve kterém městě Luther přibil 95 tezí?",
-      "Wittenberg",
-      [
-        "Řím",
-        "Erfurt",
-        "Mohuč"
-      ],
-      "Tradičně se uvádí zámecký kostel ve Wittenbergu."
-    ],
+    [1,"Kým byl Filip Melanchthon, hlavní autor augsburského vyznání?","luterským teologem a spolupracovníkem Martina Luthera",["papežem v Římě","anglickým králem","švédským králem"],"Filip Melanchthon spolupracoval s Lutherem a měl hlavní podíl na textu augsburského vyznání z roku 1530."],
+    [2,"Se kterým městem spojuje tradice příběh o přibití Lutherových 95 tezí na dveře zámeckého kostela?","s Wittenbergem",["s Římem","s Erfurtem","s Mohučí"],"Vyprávění se váže k Wittenbergu. Zda Luther teze na dveře skutečně přibil, není jisté."],
     [
       2,
       "Která církev vydala Bibli kralickou?",
@@ -314,28 +294,8 @@ module.exports = {
       ],
       "Bibli kralickou vydala Jednota bratrská."
     ],
-    [
-      3,
-      "Který anglický král se odtrhl od Říma a založil anglikánskou církev?",
-      "Jindřich VIII.",
-      [
-        "Karel V.",
-        "Jakub I.",
-        "František I."
-      ],
-      "Jindřich VIII. se odtrhl od papeže."
-    ],
-    [
-      4,
-      "Jak se jmenovala česká protestantská zpověď z roku 1575?",
-      "Česká konfese",
-      [
-        "Obnovené zřízení zemské",
-        "Rudolfův majestát",
-        "Basilejská konfese"
-      ],
-      "Česká konfese byla vydána roku 1575."
-    ],
+    [3,"Kterého anglického panovníka prohlásil parlament v roce 1534 za nejvyšší hlavu církve v Anglii?","Jindřicha VIII.",["Karla I.","Jakuba I.","Jindřicha VII."],"Zákon o svrchovanosti z roku 1534 přiznal tuto pozici Jindřichu VIII. místo papeže."],
+    [4,"Jak se nazývá společné vyznání víry předložené českými nekatolickými stavy roku 1575?","Česká konfese",["Obnovené zřízení zemské","Rudolfův majestát","Basilejská kompaktáta"],"Česká konfese z roku 1575 byla vyznáním víry, nikoli osobní zpovědí."],
     [
       4,
       "Jak se jmenuje reformovaná církev v Anglii?",
@@ -540,28 +500,8 @@ module.exports = {
     ]
   ],
   "dej-7-osvicenstvi-americka-revoluce": [
-    [
-      2,
-      "Kdo napsal Candida?",
-      "Voltaire",
-      [
-        "Denis Diderot",
-        "Jean-Jacques Rousseau",
-        "Montesquieu"
-      ],
-      "Voltaire byl satirik osvícenství."
-    ],
-    [
-      3,
-      "Kdo byl hlavním redaktorem Encyklopedie?",
-      "Denis Diderot",
-      [
-        "Montesquieu",
-        "John Locke",
-        "David Hume"
-      ],
-      "Diderot vedl vydávání Encyklopedie."
-    ],
+    [2,"Kdo napsal satirický příběh Candide?","Voltaire",["Denis Diderot","Montesquieu","Jean-Jacques Rousseau"],"Autorem díla Candide je Voltaire. V tomto příběhu kritizuje představu, že žijeme v nejlepším z možných světů."],
+    [3,"Kdo z uvedených spolu s d’Alembertem vedl v počátcích práci na francouzské Encyklopedii?","Denis Diderot",["Thomas Jefferson","John Locke","George Washington"],"Hlavními redaktory byli zprvu Denis Diderot a Jean le Rond d’Alembert. Diderot v práci pokračoval i po odchodu kolegy."],
     [
       4,
       "Kdo napsal Leviathana?",
@@ -573,17 +513,7 @@ module.exports = {
       ],
       "Hobbes obhajoval silný stát."
     ],
-    [
-      2,
-      "Který osvícenec napsal Emila neboli o výchově?",
-      "Jean-Jacques Rousseau",
-      [
-        "Voltaire",
-        "Montesquieu",
-        "Diderot"
-      ],
-      "Rousseau psal o výchově dítěte."
-    ],
+    [2,"Který osvícenec napsal knihu o výchově chlapce jménem Emil?","Jean-Jacques Rousseau",["Montesquieu","Voltaire","John Locke"],"Jean-Jacques Rousseau v díle o Emilovi představil své názory na výchovu a vývoj dítěte."],
     [
       3,
       "Který osvícenec napsal Bohatství národů?",
@@ -652,17 +582,7 @@ module.exports = {
       ],
       "Revoluce v Uhrách se odehrála v Pešti."
     ],
-    [
-      4,
-      "Jak se jmenovala ústava z roku 1848, kterou vydal ministr Pillersdorf?",
-      "Pillersdorfova ústava",
-      [
-        "Bachova ústava",
-        "Ústava 1920",
-        "Kroměřížská ústava"
-      ],
-      "Pillersdorfova ústava byla vydána v dubnu 1848."
-    ]
+    [4,"Jak se podle ministra, který se podílel na její přípravě, nazývá rakouská ústava vyhlášená v dubnu 1848?","Pillersdorfova ústava",["prosincová ústava","únorový patent","říjnový diplom"],"Dubnová ústava z roku 1848 nese jméno ministra Franze von Pillersdorfa. Vyhlásil ji panovník."]
   ],
   "dej-8-rakousko-uhersko": [
     [
@@ -676,28 +596,8 @@ module.exports = {
       ],
       "Kramář byl prvním předsedou vlády ČSR."
     ],
-    [
-      4,
-      "Kdo založil Národní listy?",
-      "Eduard Grégr",
-      [
-        "Josef Barák",
-        "Jan Neruda",
-        "Karel Sladkovský"
-      ],
-      "Grégr založil list Národní listy."
-    ],
-    [
-      4,
-      "Jaké město bylo sídlem uherské vlády?",
-      "Budapešť",
-      [
-        "Vídeň",
-        "Bratislava",
-        "Záhřeb"
-      ],
-      "Uherská vláda sídlila v Budapešti."
-    ],
+    [4,"Který novinář byl při zahájení vydávání Národních listů v roce 1861 jejich redaktorem a brzy nato majitelem?","Julius Grégr",["Eduard Grégr","Karel Havlíček Borovský","Jan Neruda"],"Redaktorem nově vycházejících Národních listů se stal Julius Grégr, který je brzy získal i do vlastnictví."],
+    [4,"Ve kterém městě sídlila na konci 19. století uherská vláda?","v Budapešti",["ve Vídni","v Praze","v Brně"],"Budapešť vznikla roku 1873 spojením Budína, Pešti a Starého Budína. Byla metropolí uherské části monarchie."],
     [
       4,
       "Kdo vyjednal vyrovnání s Uhrami roku 1867?",
@@ -744,17 +644,7 @@ module.exports = {
       ],
       "Mazzini založil hnutí Giovine Italia."
     ],
-    [
-      2,
-      "Kde leží Piemont-Sardinie?",
-      "na severozápadě Itálie",
-      [
-        "na jihu Itálie",
-        "na Sicílii",
-        "na Balkáně"
-      ],
-      "Piemont byl jádrem sjednocení."
-    ],
+    [2,"Která možnost správně popisuje území Sardinského království před sjednocením Itálie?","patřil k němu ostrov Sardinie i Piemont s Turínem",["leželo jen na ostrově Sardinii","leželo jen na severozápadě Apeninského poloostrova","zahrnovalo jen Sicílii a okolí Neapole"],"Království mělo také pevninská území, k nimž patřil Piemont. Jeho politickým centrem byl Turín."],
     [
       3,
       "Ve které bitvě roku 1859 bojovalo Piemont-Sardinie s Rakouskem?",
@@ -790,39 +680,9 @@ module.exports = {
       ],
       "Kapská kolonie byla britská."
     ],
-    [
-      5,
-      "Kde se konala berlínská konference 1884–1885?",
-      "v Berlíně",
-      [
-        "v Londýně",
-        "v Paříži",
-        "ve Vídni"
-      ],
-      "Konference rozdělila Afriku mezi velmoci."
-    ],
-    [
-      2,
-      "Co je protektorát?",
-      "území pod ochranou silnější mocnosti",
-      [
-        "samostatný stát",
-        "kolonie bez vlády",
-        "republika"
-      ],
-      "Protektorát má omezenou samosprávu."
-    ],
-    [
-      3,
-      "Který stát ovládal Indočínu?",
-      "Francie",
-      [
-        "Nizozemsko",
-        "Portugalsko",
-        "Španělsko"
-      ],
-      "Francie vytvořila Francouzskou Indočínu."
-    ],
+    [5,"Ve kterém městě se v letech 1884 až 1885 konala konference o pravidlech obchodu a plavby v oblasti Konga?","v Berlíně",["v Lisabonu","v Bruselu","v Římě"],"Jednání probíhala v Berlíně. Závěrečný akt obsahoval i ustanovení týkající se říční plavby v Africe."],
+    [2,"Jaký vztah k Francii mělo podle smlouvy z roku 1912 Maroko, kde zůstal místní sultán, ale samostatnost země se výrazně omezila?","francouzský protektorát",["plně rovnoprávný svaz dvou republik","nezávislost na všech evropských státech","úplné splynutí s Francií v jediný stát"],"Ve většině Maroka zřídila Francie protektorát, tedy formu nepřímé nadvlády. Sultán zůstal hlavou státu."],
+    [3,"Která evropská mocnost spravovala v Indočíně koloniální celek zahrnující Vietnam, Laos a Kambodžu?","Francie",["Portugalsko","Belgie","Nizozemsko"],"Francouzská Indočína zahrnovala území dnešního Vietnamu, Laosu a Kambodže. Nebyla totožná s celým poloostrovem Zadní Indie."],
     [
       3,
       "Jak se nazývala britská obchodní společnost, která vládla v Indii?",
@@ -834,17 +694,7 @@ module.exports = {
       ],
       "Východoindická společnost ovládala velkou část Indie."
     ],
-    [
-      5,
-      "Jak se nazýval britský vládní systém v Indii v 19. století?",
-      "britský Raj",
-      [
-        "Mughalská říše",
-        "Brahmanská vláda",
-        "Majská vláda"
-      ],
-      "Raj označuje britskou nadvládu v Indii."
-    ]
+    [5,"Jak se nazývá období přímé vlády britské koruny v Indii od roku 1858 do roku 1947?","britský rádž",["apartheid","risorgimento","direktorium"],"Britský rádž začal převzetím správy od Východoindické společnosti roku 1858. Skončil v roce 1947."]
   ],
   "dej-8-obcanska-valka-usa": [
     [
@@ -994,17 +844,7 @@ module.exports = {
       ],
       "Dohodu podepsali zástupci Čechů a Slováků v USA."
     ],
-    [
-      5,
-      "Kdo byl prvním ministerským předsedou ČSR?",
-      "Karel Kramář",
-      [
-        "Alois Rašín",
-        "Edvard Beneš",
-        "Antonín Švehla"
-      ],
-      "Kramář vedl první vládu."
-    ],
+    [5,"Kdo stál v čele první domácí československé vlády ustavené v listopadu 1918, než ho roku 1919 vystřídal Vlastimil Tusar?","Karel Kramář",["Alois Rašín","Edvard Beneš","Antonín Švehla"],"Prvním předsedou domácí vlády byl Karel Kramář. Roku 1919 nastoupila vláda Vlastimila Tusara."],
     [
       2,
       "Jak se jmenuje Masarykovo hlavní filozofické dílo z roku 1901?",
@@ -1073,17 +913,7 @@ module.exports = {
       ],
       "KSČ vznikla roku 1921."
     ],
-    [
-      3,
-      "Který architekt navrhl Müllerovu vilu v Praze?",
-      "Adolf Loos",
-      [
-        "Jan Kotěra",
-        "Josef Gočár",
-        "Le Corbusier"
-      ],
-      "Vila Müller je dílo Adolfa Loose."
-    ],
+    [3,"Kteří dva architekti spolupracovali na vzniku Müllerovy vily v Praze?","Adolf Loos a Karel Lhota",["Josef Gočár a Jan Kotěra","Jan Kotěra a Jože Plečnik","Josef Gočár a Pavel Janák"],"Na projektu Müllerovy vily společně pracovali Adolf Loos a Karel Lhota. Zvláště známá je Loosova práce s vnitřním prostorem."],
     [
       5,
       "Který spisovatel napsal Krakatit?",
@@ -1345,17 +1175,7 @@ module.exports = {
       ],
       "Svoboda byl vojenský velitel a prezident."
     ],
-    [
-      5,
-      "Jaký termín označuje normalizační období po roce 1969?",
-      "normalizace",
-      [
-        "kolektivizace",
-        "perestrojka",
-        "reformace"
-      ],
-      "Normalizace obnovila kontrolu státu."
-    ],
+    [5,"Jak se v československých dějinách označuje období rušení reforem pražského jara a obnovení přísné politické kontroly za Gustáva Husáka?","normalizace",["národní obrození","sametová revoluce","první republika"],"Normalizace přinesla rušení reforem, politické prověrky a omezení svobodného vyjadřování."],
     [
       1,
       "Kdo byl Antonín Zápotocký?",
@@ -1391,17 +1211,7 @@ module.exports = {
       ],
       "Zeman vedl vládu ČSSD v letech 1998–2002."
     ],
-    [
-      4,
-      "Kdy byla v ČR přijata Listina základních práv a svobod?",
-      "v roce 1991",
-      [
-        "v roce 1993",
-        "v roce 1989",
-        "v roce 1968"
-      ],
-      "Listina je součástí ústavního pořádku ČR."
-    ],
+    [4,"Kdy Federální shromáždění Československa schválilo Listinu základních práv a svobod?","v roce 1991",["v roce 1989","v roce 1993","v roce 2004"],"Listina byla schválena za federace v roce 1991. Do českého ústavního pořádku byla následně převzata."],
     [
       1,
       "Kdo byl hlavní osobností Občanského fóra?",

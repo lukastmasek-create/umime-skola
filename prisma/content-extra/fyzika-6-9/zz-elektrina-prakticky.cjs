@@ -10,13 +10,13 @@ module.exports = { extra: { "fyz-elektrina": [
   [3,"Dva stejné rezistory po 10 Ω zapojíš sériově. Jaký bude výsledný odpor?","20 Ω",["10 Ω","5 Ω","100 Ω"],"Sériově zapojené odpory se sčítají: 10 + 10 = 20 Ω."],
   [3,"Dva stejné rezistory po 10 Ω zapojíš paralelně. Jaký bude výsledný odpor?","5 Ω",["10 Ω","20 Ω","100 Ω"],"Dvě stejné paralelní větve mají výsledný odpor poloviční: 10/2 = 5 Ω."],
   [3,"Do paralelních větví tečou proudy 0,2 A a 0,4 A. Jaký proud přitéká k místu rozvětvení?","0,6 A",["0,2 A","0,4 A","0,8 A"],"Proud před rozvětvením se rovná součtu proudů ve větvích: 0,2 + 0,4 = 0,6 A."],
-  [3,"Na dvou paralelně zapojených žárovkách je napětí zdroje 6 V. Jaké napětí je na každé žárovce?","6 V",["3 V","12 V","0 V"],"Obě paralelní větve jsou připojeny ke stejným svorkám zdroje, proto mají stejné napětí."],
+  [3,"Dvě žárovky jsou připojeny paralelně přímo ke svorkám ideálního zdroje 6 V. Jaké je napětí na každé žárovce?","6 V",["3 V","12 V","0 V"],"Obě žárovky jsou připojeny ke stejným dvěma svorkám, takže je na každé celé napětí 6 V."],
   [4,"Obvod má zdroj 12 V a sériově zapojené odpory 2 Ω a 4 Ω. Jaký proud jím protéká?","2 A",["6 A","3 A","8 A"],"Celkový odpor je 2 + 4 = 6 Ω a proud I = U/R = 12/6 = 2 A."],
   [4,"Dva paralelní rezistory po 6 Ω jsou připojeny ke zdroji 12 V. Jaký je celkový proud ze zdroje?","4 A",["2 A","1 A","12 A"],"Každou větví protéká 12/6 = 2 A; zdroj dodává součet 4 A."],
   [4,"Přístroj má stálý elektrický příkon 60 W a běží 5 minut. Kolik elektrické energie odebere?","18 000 J",["300 J","12 J","3 600 J"],"Pět minut je 300 s, takže E = P · t = 60 · 300 = 18 000 J."],
   [4,"Spotřebič s příkonem 500 W pracuje bez přestávky 2 hodiny. Kolik elektrické energie odebere v kWh?","1 kWh",["0,25 kWh","2,5 kWh","1000 kWh"],"500 W je 0,5 kW; E = 0,5 · 2 = 1 kWh."],
-  [5,"Dva rezistory 3 Ω a 6 Ω jsou zapojeny paralelně ke zdroji 6 V. Kolik teče rezistorem 3 Ω?","2 A",["1 A","3 A","0,5 A"],"Na každé paralelní větvi je 6 V, takže proud rezistorem 3 Ω je 6/3 = 2 A."],
+  [5,"Dvěma paralelně zapojeným rezistorům o odporech 3 Ω a 6 Ω dodává ideální zdroj napětí 6 V. Jak velký proud prochází pouze rezistorem o odporu 3 Ω?","2 A",["1 A","3 A","0,5 A"],"Každá větev je připojena k napětí 6 V. Proud vybranou větví je 6 V / 3 Ω = 2 A. Nejde o součet proudů obou větví."],
   [5,"Obvod tvoří ideální zdroj stálého napětí a jediný rezistor 4 Ω. Jak se změní proud, přibude-li do série druhý rezistor 4 Ω?","klesne na polovinu",["vzroste na dvojnásobek","nezmění se","klesne na čtvrtinu"],"Celkový odpor se zdvojnásobí ze 4 na 8 Ω; při stejném napětí je proud poloviční."],
-  [5,"Na rezistoru 10 Ω je napětí 20 V. Jaký výkon se v něm přeměňuje na teplo?","40 W",["2 W","200 W","400 W"],"I = U/R = 20/10 = 2 A; P = U · I = 20 · 2 = 40 W."],
+  [5,"Na rezistoru o odporu 10 Ω je stálé napětí 20 V. Jaký je elektrický příkon rezistoru?","40 W",["2 W","200 W","400 W"],"Proud je 20 V / 10 Ω = 2 A. Příkon je součin napětí a proudu: 20 V × 2 A = 40 W. Na tepelnou energii se přeměňuje elektrická energie."],
   [5,"Při stejném napětí zvýšíš odpor spotřebiče ze 4 Ω na 12 Ω. Jak se změní proud?","klesne na třetinu",["vzroste třikrát","klesne na polovinu","nezmění se"],"Podle I = U/R je proud nepřímo úměrný odporu; trojnásobný odpor dává třetinový proud."]
 ] } };

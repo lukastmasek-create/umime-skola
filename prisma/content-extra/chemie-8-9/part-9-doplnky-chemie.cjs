@@ -2,22 +2,22 @@
 module.exports = {
   extra: {
     "chem-latky-smesi": [
-      [2, "Jak se nazývá směs, ve které jsou částice rovnoměrně promíchány?", "homogenní směs", ["heterogenní směs", "sloučenina", "prvek"], "Homogenní směs má stejné složení v celém objemu."],
-      [3, "Jak se oddělí nerozpuštěná pevná látka od kapaliny?", "filtrace", ["destilace", "krystalizace", "sublimace"], "Filtrace zachytí pevné částice na filtračním papíře."],
+      [2,"Vzorek dokonale promíchaného roztoku cukru má v každém místě stejné složení. Jak jej zařadíme?","homogenní směs",["heterogenní směs","sloučenina","prvek"],"Roztok je homogenní směs dvou či více látek. Přestože jednotlivé látky nevidíme, nevznikl tím nový prvek ani nová sloučenina."],
+      [3,"Která z metod rozděluje směs podle toho, zda její částice projdou póry filtru?","filtrace",["destilace","krystalizace","sublimace"],"Jde o filtraci. Nerozpuštěné částice větší než póry filtru se zachytí, zatímco kapalina jím může projít."],
       [4, "Jak se získá čistá voda z roztoku soli?", "destilace", ["filtrace", "magnetické oddělení", "dekantace"], "Destilace odpaří vodu a kondenzací ji zachytí."],
       [5, "Co je prvek?", "látka tvořená atomy se stejným protonovým číslem", ["směs dvou různých látek", "látka tvořená dvěma prvky", "částice vzduchu"], "Prvek obsahuje jen jeden druh atomů."],
     ],
     "chem-atom-tabulka": [
-      [2, "Jaký náboj mají protony v jádře atomu?", "kladný", ["záporný", "neutrální", "střídavý"], "Protony mají kladný náboj."],
-      [3, "Co určuje protonové číslo prvku?", "počet protonů v jádře", ["počet neutronů", "hmotnost atomu", "počet vazeb"], "Protonové číslo je počet protonů v jádře."],
-      [4, "Kolik protonů má atom kyslíku (protonové číslo 8)?", "8", ["16", "6", "2"], "Protonové číslo kyslíku je 8."],
-      [5, "Jaká je značka prvku s protonovým číslem 1?", "H (vodík)", ["He (helium)", "Li (lithium)", "C (uhlík)"], "Vodík má protonové číslo 1."],
+      [2,"Jaké znaménko má náboj protonu ve srovnání se záporným nábojem elektronu?","opačné, tedy kladné",["stejné, tedy záporné","nulové","střídavě kladné a záporné"],"Elektron má záporný náboj, proton kladný. Velikosti jejich nábojů jsou stejné."],
+      [3,"Kterou vlastnost atomového jádra udává číslo Z v zápisu izotopu?","počet protonů v jádře",["počet neutronů","hmotnost atomu","počet vazeb"],"Písmeno Z označuje protonové číslo. Počet neutronů N získáme jako rozdíl mezi nukleonovým číslem A a protonovým číslem Z."],
+      [4,"Iont kyslíku má dva elektrony navíc oproti neutrálnímu atomu. Kolik protonů má tento iont, pokud kyslík má Z = 8?","8",["16","6","2"],"Přijetí elektronů změní náboj částice, ale nikoli její jádro. Protonové číslo zůstává 8."],
+      [5,"Neutrální atom má právě jeden elektron. Která značka patří jeho prvku?","H (vodík)",["He (helium)","Li (lithium)","C (uhlík)"],"V neutrálním atomu je počet elektronů a protonů stejný. Jedinému protonu odpovídá prvek s protonovým číslem 1, tedy vodík."],
     ],
     "chem-reakce-rovnice": [
-      [2, "Jak se nazývá reakce kovu s kyslíkem?", "oxidace", ["neutralizace", "redukce", "sublimace"], "Oxidace je přijetí kyslíku nebo odevzdání elektronů."],
-      [3, "Co platí o hmotnosti při chemické reakci?", "hmotnost produktů se rovná hmotnosti výchozích látek", ["hmotnost se vždy zvětší", "hmotnost se vždy zmenší", "hmotnost se nedá měřit"], "Zákon zachování hmotnosti."],
+      [2,"Atom kovu odevzdá elektrony. Jak se nazývá tato změna z hlediska přenosu elektronů?","oxidace",["neutralizace","redukce","sublimace"],"Odevzdání elektronů je oxidace. Při opačném ději, redukci, se elektrony přijímají."],
+      [3,"Co platí pro celkovou hmotnost všech výchozích látek a všech produktů při úplné chemické reakci v uzavřené nádobě?","hmotnost produktů se rovná hmotnosti výchozích látek",["hmotnost se vždy zvětší","hmotnost se vždy zmenší","hmotnost se nedá měřit"],"V uzavřené nádobě zůstávají i případné plynné produkty. Při běžné chemické reakci proto jejich hmotnost započítáme do stejné celkové hmotnosti."],
       [4, "Jaký koeficient doplníme před H₂O v rovnici 2 H₂ + O₂ → x H₂O?", "2", ["1", "4", "3"], "Bilance kyslíku i vodíku vyjde pro koeficient 2."],
-      [5, "Jak se nazývá reakce, při které látka odevzdává kyslík?", "redukce", ["oxidace", "neutralizace", "hydrolýza"], "Redukce je opakem oxidace."],
+      [5,"Oxidační číslo prvku se snížilo z +III na +II. Jak nazýváme tuto změnu?","redukce",["oxidace","neutralizace","hydrolýza"],"Pokles oxidačního čísla odpovídá redukci. Zvýšení by odpovídalo oxidaci."],
     ],
     "chem-kyseliny-zasady": [
       [2, "Jaké pH má kyselý roztok?", "menší než 7", ["větší než 7", "přesně 14", "nelze určit"], "Kyseliny mají pH nižší než 7."],

@@ -32,9 +32,9 @@ module.exports = {
       [5,"Jak se řekne německy 'září'?","September",["Oktober","August","November"],"September = září."]
     ],
     "nj-koennen-moechten": [
-      [1,"Jak se řekne 'já chci' (zdvořile) německy?","ich möchte",["ich kann","ich muss","ich darf"],"Möchten = chtít."],
-      [3,"Jak se řekne 'ona smí' německy?","sie darf",["sie muss","sie kann","sie soll"],"Dürfen = smět."],
-      [3,"Jak se řekne 'chceme jíst' německy?","wir möchten essen",["wir möchte essen","wir müssen essen","wir kann essen"],"Möchten + infinitiv."],
+      [1,"V obchodě chceš začít prosbu slovy „rád bych“. Který německý tvar se hodí?","ich möchte",["ich kann","ich muss","ich darf"],"Ich möchte je zdvořilé přání. Ich muss by místo něj vyjádřilo povinnost."],
+      [3,"Jak přeložíš „ona smí“ pomocí slovesa dürfen?","sie darf",["sie muss","sie kann","sie soll"],"Pro „sie“ ve významu „ona“ má sloveso dürfen tvar „darf“."],
+      [3,"Jak německy vyjádříš „chtěli bychom jíst“?","wir möchten essen",["wir möchte essen","wir müssen essen","wir kann essen"],"Po wir je tvar möchten a významové sloveso essen stojí na konci v infinitivu."],
       [4,"Jak se řekne 'umíš plavat' německy?","du kannst schwimmen",["du kann schwimmen","du musst schwimmen","du kannst schwimme"],"Können + infinitiv na konci."],
       [4,"Jak se řekne 'musíte přijít' (formálně) německy?","Sie müssen kommen",["Sie muss kommen","Sie müssen komme","Sie kommen müssen"],"Müssen + infinitiv (správně)."],
       [5,"Jak se řekne 'nesmíš kouřit' německy?","du darfst nicht rauchen",["du darfst rauchen nicht","du nicht darfst rauchen","du musst nicht rauchen"],"Nicht rauchen; darfst nicht = nesmíš."]
@@ -43,7 +43,7 @@ module.exports = {
       [3,"Jak se řekne 'za domem' německy?","hinter dem Haus",["vor dem Haus","über dem Haus","zwischen dem Haus"],"Hinter = za."],
       [3,"Jak se řekne 'před školou' německy?","vor der Schule",["hinter der Schule","neben der Schule","unter der Schule"],"Vor = před."],
       [4,"Jak se řekne 'nad stolem' německy?","über dem Tisch",["unter dem Tisch","neben dem Tisch","im Tisch"],"Über = nad."],
-      [4,"Jak se řekne 'mezi knihami' německy?","zwischen den Büchern",["unter den Büchern","neben den Büchern","vor den Büchern"],"Zwischen = mezi."],
+      [4,"Jak německy vyjádříš „mezi knihami“, když věc leží mezi dvěma knihami?","zwischen den Büchern",["auf den Büchern","neben den Büchern","vor den Büchern"],"„Zwischen“ vyjadřuje polohu mezi dvěma věcmi. Na otázku kde se zde používá 3. pád: „zwischen den Büchern“."],
       [5,"Jak se řekne 'v parku' německy?","im Park",["auf dem Park","am Park","zum Park"],"Im Park = v parku."]
     ]
   }

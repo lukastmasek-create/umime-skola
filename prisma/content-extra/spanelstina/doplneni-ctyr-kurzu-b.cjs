@@ -2,7 +2,7 @@
 // pretérito perfecto – gramatické doplňovačky a porozumění.
 module.exports = { extra: {
   "es-ser-estar": [
-    [1, "Které sloveso použiješ pro vyjádření povolání?", "ser", ["estar", "tener", "hacer"], "povolání je trvalá vlastnost."],
+    [1,"Které sloveso použiješ ve větě „Ana … médica“, když říkáš, že je Ana lékařka?","ser",["estar","tener","hacer"],"Povolání tu vyjadřujeme slovesem ser: Ana es médica. Nezáleží na tom, zda bude lékařkou celý život."],
     [1, "Které sloveso použiješ pro vyjádření polohy věci?", "estar", ["ser", "ir", "venir"], "poloha – estar."],
     [1, "Co znamená „Está lloviendo“?", "Prší.", ["Sněží.", "Svítí slunce.", "Fouká vítr."], "llover – pršet."],
     [1, "Co znamená „Ella es mi madre“?", "Ona je moje matka.", ["Ona je moje sestra.", "To je moje babička.", "Ona je učitelka."], "mi madre – moje matka."],
@@ -14,8 +14,8 @@ module.exports = { extra: {
 
     [4, "Doplň: María ... muy contenta hoy. (estar)", "está", ["es", "estoy", "están"], "přechodný stav – estar."],
 
-    [5, "Proč se řekne „Es alto“ a ne „Está alto“?", "jde o trvalou vlastnost", ["jde o přechodný stav", "jde o polohu", "jde o počasí"], "vlastnost → ser."],
-    [5, "Kdy použiješ estar s přídavným jménem?", "u přechodného stavu", ["u trvalé vlastnosti", "u povolání", "u národnosti"], "estado – stav."],
+    [5,"Proč je v běžném popisu člověka „Pablo es alto“ sloveso ser?","jde o popis Pablovy postavy",["jde o přechodný stav","jde o polohu","jde o počasí"],"Es alto popisuje, jaký Pablo je: je vysoký. Volba ser tu neznamená, že se jeho výška nikdy nezmění."],
+    [5,"Co vyjadřuje sloveso estar ve větě „Lucía está cansada después del viaje“?","jak se Lucía po cestě cítí",["jaké má povolání","odkud pochází","kde se právě nachází"],"Lucía je po cestě unavená. Está cansada popisuje, jak se právě cítí."],
     [5, "Co znamená „Estoy de acuerdo“?", "Souhlasím.", ["Nesouhlasím.", "Jsem připraven.", "Jsem unavený."], "de acuerdo – souhlas."],
     [5, "Co znamená „¿Estás listo?“?", "Jsi připravený?", ["Jsi unavený?", "Jsi nemocný?", "Jsi doma?"], "listo – připravený."],
   ],
@@ -28,10 +28,10 @@ module.exports = { extra: {
     [1, "Které sloveso znamená „psát“?", "escribir", ["leer", "hablar", "beber"], "escribir – psát."],
     [1, "Které sloveso znamená „číst“?", "leer", ["escribir", "vivir", "comer"], "leer – číst."],
 
-    [2, "Jaká je koncovka pro „yo“ u sloves zakončených na -ar?", "-o", ["-as", "-es", "-a"], "hablo, estudio."],
-    [2, "Jaká je koncovka pro „tú“ u sloves zakončených na -er?", "-es", ["-as", "-e", "-o"], "comes, bebes."],
+    [2,"Jakou koncovku mají v přítomném čase oznamovacím pravidelná slovesa na -ar ve tvaru pro „yo“?","-o",["-as","-es","-a"],"Například hablar má tvar yo hablo. Koncovka je -o."],
+    [2,"Jakou koncovku mají v přítomném čase oznamovacím pravidelná slovesa na -er ve tvaru pro „tú“?","-es",["-as","-e","-o"],"Například comer má tvar tú comes. Koncovka je -es."],
 
-    [3, "„Ellos“ + escribir = ?", "escriben", ["escriben ellos", "escribimos", "escribe"], "ellos escriben."],
+    [3,"Doplň pouze tvar slovesa escribir v přítomném čase: „Ellos … una carta.“","escriben",["escriben ellos","escribimos","escribe"],"K zájmenu ellos patří ve třetí osobě množného čísla tvar escriben."],
 
     [5, "„Yo“ + decir (říct) = ?", "digo", ["dico", "deco", "dices"], "decir → digo."],
     [5, "„Nosotros“ + ir = ?", "vamos", ["imos", "van", "voy"], "ir → vamos."],
@@ -49,18 +49,18 @@ module.exports = { extra: {
     [2, "Jaké je množné číslo slova „el lápiz“?", "los lápices", ["los lápizes", "los lápiz", "las lápices"], "z → ces."],
     [2, "Jaké je množné číslo slova „la canción“?", "las canciones", ["las cancións", "los canciones", "las canciónez"], "přípona -es."],
 
-    [4, "Jak se řekne „ta malá holčička“?", "la niña pequeña", ["la niña pequeño", "el niña pequeña", "la pequeña niña chica"], "shoda rodu a čísla."],
+    [4,"Jak se řekne „ta malá holčička“?","la niña pequeña",["la niña pequeño","el niña pequeña","la niña alta"],"Člen „la“ a přídavné jméno „pequeña“ se shodují se slovem „niña“ v ženském rodě a jednotném čísle."],
 
     [5, "Jaké je množné číslo slova „el viernes“?", "los viernes", ["los vierneses", "las viernes", "los vierne"], "stejný tvar."],
     [5, "Co je zvláštního na slově „el agua“?", "je ženského rodu, ale používá člen el", ["je mužského rodu", "má jen množné číslo", "nemá člen"], "el agua fría."],
-    [5, "Jaké je množné číslo slova „el carácter“?", "los caracteres", ["los carácteres", "los carácters", "las caracteres"], "charácter → caracteres."],
-    [5, "Jaké je množné číslo slova „el rubí“?", "los rubíes", ["los rubís", "los rubíses", "las rubíes"], "rubí → rubíes."],
+    [5,"Jaké je množné číslo slova „el carácter“?","los caracteres",["los carácteres","los carácters","las caracteres"],"Ke slovu carácter přidáme -es a přízvuk se posune na slabiku te. V množném čísle se proto nepíše přízvukové znaménko: los caracteres."],
+    [5,"Který správný množný tvar spojení „el rubí“ má koncovku -es?","los rubíes",["los rubí","los rubíses","las rubíes"],"U slova rubí se používá rubíes i rubís. Zadání žádá tvar na -es, tedy los rubíes."],
     [5, "Jak se řekne „nějaké město“?", "una ciudad", ["un ciudad", "unos ciudad", "una ciudades"], "ciudad je ženského rodu."],
   ],
 
   "es-minulost-perfecto": [
-    [1, "Jak se tvoří pretérito perfecto?", "haber + příčestí", ["ser + příčestí", "estar + infinitiv", "tener + příčestí"], "he hablado."],
-    [1, "Které pomocné sloveso se používá v pretérito perfecto?", "haber", ["ser", "estar", "tener"], "haber – pomocné."],
+    [1,"Jak se tvoří španělský čas pretérito perfecto compuesto?","přítomný tvar haber + příčestí minulé",["přítomný tvar ser + příčestí minulé","přítomný tvar estar + infinitiv","přítomný tvar tener + příčestí minulé"],"Příkladem je „he hablado“: k přítomnému tvaru slovesa haber připojíme minulé příčestí."],
+    [1,"Které pomocné sloveso se užívá ve španělském pretérito perfecto compuesto?","haber",["ser","estar","tener"],"Pomocným slovesem je haber, například „hemos“ v „hemos comido“."],
     [1, "Co znamená „He trabajado“?", "Pracoval jsem.", ["Budu pracovat.", "Pracuji.", "Chtěl bych pracovat."], "he + participio."],
     [1, "Co znamená „Has visto“?", "Viděl jsi.", ["Uvidíš.", "Vidím.", "Chtěl bys vidět."], "has visto."],
     [1, "Jaké je příčestí slovesa „hablar“?", "hablado", ["hablé", "hablando", "habla"], "-ar → -ado."],

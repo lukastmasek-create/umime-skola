@@ -2,7 +2,7 @@
 module.exports = {
   extra: {
     "nj-hallo-begruessung": [
-      [2, "Jak se řekne německy „ahoj“?", "Hallo", ["Danke", "Bitte", "Tschüss"], "Hallo = ahoj."],
+      [2,"Který německý pozdrav znamená „ahoj“ při příchodu?","Hallo",["Danke","Bitte","Tschüss"],"Hallo používáme při setkání. Při loučení se obvykle říká Tschüss nebo Auf Wiedersehen."],
       [3, "Jak se řekne německy „děkuji“?", "Danke", ["Bitte", "Guten Morgen", "Auf Wiedersehen"], "Danke = děkuji."],
       [4, "Jak se řekne německy „dobré ráno“?", "Guten Morgen", ["Gute Nacht", "Guten Abend", "Gute Reise"], "Guten Morgen = dobré ráno."],
     ],
@@ -32,8 +32,8 @@ module.exports = {
       [4, "Jak se řekne německy „Mám hlad.“?", "Ich habe Hunger.", ["Ich bin Hunger.", "Ich habe Durst.", "Ich esse Hunger."], "Mám hlad = Ich habe Hunger."],
     ],
     "nj-artikel-nomen": [
-      [2, "Který člen patří ke slovu „das Kind“?", "das", ["der", "die", "den"], "Dítě je středního rodu: das Kind."],
-      [3, "Který člen patří ke slovu „der Tisch“?", "der", ["die", "das", "den"], "Stůl je mužského rodu: der Tisch."],
+      [2,"Který určitý člen v prvním pádě doplníš na začátku věty „… Kind spielt.“?","Das",["Der","Die","Den"],"V prvním pádě jednotného čísla použijeme das Kind. Na začátku věty píšeme člen s velkým počátečním písmenem."],
+      [3,"Který určitý člen v prvním pádě doplníš na začátku věty „… Tisch ist groß.“?","Der",["Die","Das","Den"],"V prvním pádě jednotného čísla použijeme der Tisch. Na začátku věty píšeme člen s velkým počátečním písmenem."],
       [4, "Jak zní neurčitý člen ke slovu „das Buch“?", "ein Buch", ["eine Buch", "einen Buch", "ein Bücher"], "Neurčitý člen středního rodu je ein."],
     ],
     "nj-verben-praesens": [
@@ -49,7 +49,7 @@ module.exports = {
     "nj-wohnen-haus": [
       [2, "Jak se řekne německy „kuchyně“?", "die Küche", ["das Bad", "das Zimmer", "der Flur"], "Kuchyně = die Küche."],
       [3, "Jak se řekne německy „koupelna“?", "das Bad", ["die Küche", "der Keller", "das Dach"], "Koupelna = das Bad."],
-      [4, "Která věta znamená „Kočka je pod stolem.“?", "Die Katze ist unter dem Tisch.", ["Die Katze ist unter den Tisch.", "Die Katze ist unter der Tisch.", "Die Katze ist unter das Tisch."], "Unter vyžaduje 3. pád: unter dem Tisch."],
+      [4,"Která věta znamená „Kočka je pod stolem.“?","Die Katze ist unter dem Tisch.",["Die Katze ist unter den Tisch.","Die Katze ist unter der Tisch.","Die Katze ist unter das Tisch."],"Popisujeme, kde kočka je. V tomto významu vyžaduje unter třetí pád: unter dem Tisch."],
     ],
   },
 };

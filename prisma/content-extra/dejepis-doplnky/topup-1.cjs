@@ -20,21 +20,21 @@ module.exports = {
     "dej-p-osobnosti-cesko": [
       [1,"Který český král byl zvaný Otec vlasti?","Karel IV.",["Václav IV.","Jiří z Poděbrad","Vladislav II."],"Karel IV. je zván otcem vlasti."],
       [1,"Kdo založil Karlovu univerzitu?","Karel IV.",["Jan Hus","Rudolf II.","Josef II."],"Univerzita 1348."],
-      [2,"Kdo byl prvním českým husitským vojevůdcem slepým?","Jan Žižka",["Prokop Holý","Jan Hus","Petr Chelčický"],"Žižka přišel o zrak."],
-      [3,"Kdo sepsal Kroniku českou?","Kosmas",["Dalimil","Hájek z Libočan","Václav Hájek"],"Kosmova kronika je nejstarší česká kronika."],
-      [3,"Kdo byl autorem Dalimilovy kroniky?","neznámý autor (Dalimil)",["Karel Havlíček","Josef Dobrovský","Jan Hus"],"Dalimilova kronika je z 14. století."]
+      [2,"Který husitský vůdce pocházel z Trocnova?","Jan Žižka",["Petr Chelčický","Jan Hus","Jiří z Poděbrad"],"Jan Žižka se podle místa původu označuje jako Jan Žižka z Trocnova."],
+      [3,"Který pražský děkan napsal na počátku 12. století latinskou Kroniku Čechů?","Kosmas",["Václav Hájek z Libočan","Alois Jirásek","František Palacký"],"Kosmas sepsal latinskou Kroniku Čechů. Podobný český název nese i pozdější dílo Václava Hájka z Libočan."],
+      [3,"Co víme o totožnosti autora takzvané Dalimilovy kroniky?","Jeho totožnost neznáme, označení Dalimil se ujalo později.",["Dochoval se jeho podpis potvrzující jméno Dalimil.","Napsal ji Kosmas jako druhý díl svého díla.","Byl jím Karel IV., který se k autorství přihlásil v životopise."],"Jméno autora nejstarší česky psané veršované kroniky není s jistotou známo. Připsání Dalimilovi se neprokázalo."]
     ],
     "dej-p-osobnosti-svet": [
-      [1,"Kdo objevil Ameriku v roce 1492?","Kryštof Kolumbus",["Vasco da Gama","Marco Polo","Magalhães"],"Kolumbus plul pro Španělsko."],
-      [1,"Kdo napsal Bibli v německém jazyce?","Martin Luther",["Jan Hus","Erasmus","Kalvín"],"Luther přeložil Bibli do němčiny."],
-      [2,"Kdo byl vynálezcem knihtisku v Evropě?","Johannes Gutenberg",["Leonardo da Vinci","Galileo","Koperník"],"Gutenberg kolem 1450."],
-      [2,"Kdo formuloval gravitační zákon?","Isaac Newton",["Galileo Galilei","Albert Einstein","Nikola Tesla"],"Newton 1687."],
-      [3,"Kdo byl francouzským vojevůdcem a císařem?","Napoleon Bonaparte",["Ludvík XIV.","Charles de Gaulle","Louis Pasteur"],"Napoleon I."],
-      [3,"Kdo byl americkým prezidentem za občanské války?","Abraham Lincoln",["George Washington","Thomas Jefferson","Franklin Roosevelt"],"Lincoln za války Severu a Jihu."]
+      [1,"Kdo vedl výpravu, která se roku 1492 na Bahamách setkala s Taíny?","Kryštof Kolumbus",["Vasco da Gama","Fernão Magalhães","Bartolomeu Dias"],"Výpravě velel Kryštof Kolumbus. Taínové ostrovy obývali již před příjezdem Evropanů."],
+      [1,"Který reformátor je spojen s překladem Bible do němčiny vydaným ve Wittenbergu roku 1534?","Martin Luther",["Jan Hus","Jan Amos Komenský","Johannes Gutenberg"],"Martin Luther přeložil biblické texty do němčiny. Na úplném vydání z roku 1534 pracoval s dalšími učenci. Nebyl autorem Bible."],
+      [2,"Který tiskař působil v Mohuči a kolem roku 1455 dokončil proslulý tisk latinské Bible?","Johannes Gutenberg",["Martin Luther","Jan Hus","Mikuláš Koperník"],"Gutenberg v Mohuči tiskl Bibli pohyblivými kovovými literami. V Asii byla tato technologie známa už před jeho působením."],
+      [2,"Kdo v 17. století popsal gravitační přitažlivost mezi tělesy zákonem všeobecné gravitace?","Isaac Newton",["Charles Darwin","Albert Einstein","Johannes Gutenberg"],"Isaac Newton formuloval zákon všeobecné gravitace. Popsal jím vzájemnou přitažlivost těles."],
+      [3,"Který francouzský vojevůdce byl před přijetím císařského titulu roku 1804 prvním konzulem?","Napoleon Bonaparte",["Ludvík XIV.","Napoleon III.","Karel Veliký"],"Napoleon Bonaparte byl prvním konzulem Francie. Roku 1804 se stal císařem jako Napoleon I."],
+      [3,"Kdo zastával úřad prezidenta Spojených států ve chvíli, kdy v roce 1861 začala americká občanská válka?","Abraham Lincoln",["George Washington","Andrew Johnson","Ulysses S. Grant"],"Roku 1861 byl prezidentem Abraham Lincoln. Andrew Johnson jej vystřídal až v roce 1865."]
     ],
     "dej-p-pojmy": [
       [1,"Co znamená pojem 'archeologie'?","věda zkoumající hmotné prameny minulosti",["věda o hvězdách","nauka o zemi","nauka o jazyce"],"Archeologie zkoumá hmotné prameny."],
-      [1,"Co je to 'prameny' v dějepise?","zdroje informací o minulosti",["nové knihy","vodní zdroje","učebnice"],"Prameny jsou písemné a hmotné zdroje."],
+      [1,"Co jsou historické prameny?","zdroje informací o minulosti",["výhradně dnešní učebnice","jen psané kroniky","pouze mapy našich krajů"],"Pramenem může být písemnost, nalezený předmět nebo vyprávění pamětníka. Nejde pouze o psané zprávy."],
       [2,"Co znamená pojem 'monarchie'?","vláda jednoho panovníka",["vláda lidu","vláda církve","vláda nejbohatších"],"Monarchie = jednovládí."],
       [2,"Co znamená pojem 'republika'?","státní zřízení s volenou hlavou státu",["vláda krále","vláda církve","vláda vojska"],"Republika = volený prezident."],
       [3,"Co znamená pojem 'feudalismus'?","společenský řád založený na poddanství a držení půdy",["vláda měst","průmyslová výroba","rodová obec"],"Feudalismus stavěl na pozemkové vlastnosti."],

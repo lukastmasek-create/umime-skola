@@ -90,17 +90,7 @@ module.exports = {
         ],
         "Dekáda."
       ],
-      [
-        2,
-        "Co znamená letopočet „n. l.“?",
-        "náš letopočet",
-        [
-          "nový letopočet",
-          "národní letopočet",
-          "nulový letopočet"
-        ],
-        "Po narození Krista."
-      ],
+      [2,"Jak čteme zkratku „n. l.“ za číslem roku, například 800 n. l.?","našeho letopočtu",["nového letopočtu","národního letopočtu","nulového letopočtu"],"Rok 800 n. l. čteme jako rok osm set našeho letopočtu. Zkratka př. n. l. znamená před naším letopočtem."],
       [
         2,
         "Co je to kronikář?",
@@ -134,17 +124,7 @@ module.exports = {
         ],
         "Francouzská revoluce 1789."
       ],
-      [
-        3,
-        "Co je to reforma?",
-        "postupná změna k lepšímu",
-        [
-          "násilná změna",
-          "zrušení zákona",
-          "vojenský převrat"
-        ],
-        "Reformy Marie Terezie."
-      ],
+      [3,"Co se v dějepise označuje jako reforma?","záměrná změna dosavadních pravidel nebo uspořádání",["návrat stejného data každý rok","střídání panovníků v jednom rodě","zápis událostí do kroniky"],"Reforma má něco zlepšit, například školství. Zda se to opravdu podaří, hodnotíme až podle výsledků."],
       [
         3,
         "Co je to církev?",
@@ -178,17 +158,7 @@ module.exports = {
         ],
         "Nacismus, stalinismus."
       ],
-      [
-        4,
-        "Co je to genocida?",
-        "systematické vyhlazování skupiny lidí",
-        [
-          "válečná porážka",
-          "hospodářská krize",
-          "politická reforma"
-        ],
-        "Holokaust."
-      ],
+      [4,"Co patří k vymezení genocidy v úmluvě OSN?","úmysl zcela nebo zčásti zničit národní, etnickou, rasovou či náboženskou skupinu jako takovou",["pouhý spor o hranice dvou zemí","zavedení odlišných pravidel pro obchod","změna státního zřízení po volbách"],"Úmluva OSN v článku II vyžaduje u vyjmenovaných činů zvláštní úmysl zničit chráněnou skupinu jako takovou zcela nebo zčásti."],
       [
         4,
         "Co je to antisemitismus?",
@@ -200,17 +170,7 @@ module.exports = {
         ],
         "Kořeny v středověku i moderní době."
       ],
-      [
-        4,
-        "Co je to nacionalismus?",
-        "důraz na vlastní národ nad ostatními",
-        [
-          "mezinárodní spolupráce",
-          "odpor k vlasti",
-          "náboženské hnutí"
-        ],
-        "Nacionalismus 19. století."
-      ],
+      [4,"Která myšlenka je důležitá pro nacionalismus v evropských dějinách 19. století?","důraz na příslušnost k národu a jeho politické zájmy",["odmítnutí každé národní identity","podřízení státu výhradně náboženským pravidlům","zrušení všech státních hranic bez rozdílu"],"Nacionalismus klade důraz na národ a jeho zájmy. Projevoval se i snahou získat vlastní stát."],
       [
         4,
         "Co je to propaganda?",
@@ -567,17 +527,7 @@ module.exports = {
         ],
         "1789–1797."
       ],
-      [
-        1,
-        "Kdo byl britský premiér za druhé světové války?",
-        "Winston Churchill",
-        [
-          "Neville Chamberlain",
-          "Clement Attlee",
-          "Anthony Eden"
-        ],
-        "Churchill – symbol odporu."
-      ],
+      [1,"Kdo roku 1940 nahradil Nevilla Chamberlaina v čele britské vlády?","Winston Churchill",["Clement Attlee","George Washington","Franklin D. Roosevelt"],"Churchill se ujal úřadu premiéra v květnu 1940. V roce 1945 jej vystřídal Clement Attlee."],
       [
         1,
         "Kdo byl vůdce nacistického Německa?",
@@ -611,17 +561,7 @@ module.exports = {
         ],
         "1961."
       ],
-      [
-        2,
-        "Kdo vynalezl telefon?",
-        "Alexander Graham Bell",
-        [
-          "Thomas Edison",
-          "Nikola Tesla",
-          "Guglielmo Marconi"
-        ],
-        "Bell 1876."
-      ],
+      [2,"Kdo v roce 1876 získal ve Spojených státech zásadní patent na přenos hlasu telefonem?","Alexander Graham Bell",["Thomas Alva Edison","Samuel Morse","James Watt"],"Alexander Graham Bell získal významný patent roku 1876. O přenos řeči se pokoušeli i jiní badatelé."],
       [
         2,
         "Kdo objevil penicilin?",
@@ -644,28 +584,8 @@ module.exports = {
         ],
         "1969."
       ],
-      [
-        2,
-        "Kdo teoreticky objevil gravitaci?",
-        "Isaac Newton",
-        [
-          "Galileo Galilei",
-          "Albert Einstein",
-          "Nikola Tesla"
-        ],
-        "Newton – Principia."
-      ],
-      [
-        2,
-        "Kdo byl vůdce indického hnutí za nezávislost?",
-        "Mahátma Gándhí",
-        [
-          "Nehrú",
-          "Mao Ce-tung",
-          "Nelson Mandela"
-        ],
-        "Nenásilný odpor."
-      ],
+      [2,"Kdo formuloval zákon všeobecné gravitace v díle Principia vydaném roku 1687?","Isaac Newton",["Mikuláš Koperník","Galileo Galilei","Albert Einstein"],"Newton matematicky popsal gravitační přitažlivost těles. Samotné působení tíže lidé samozřejmě znali i před ním."],
+      [2,"Který představitel indického hnutí za nezávislost vedl roku 1930 solný pochod?","Mahátma Gándhí",["Nelson Mandela","Martin Luther King Jr.","George Washington"],"Solný pochod organizoval Gándhí jako nenásilný protest proti britským pravidlům pro obchod se solí."],
       [
         3,
         "Kdo byl prvním prezidentem Jihoafrické republiky po apartheidu?",
@@ -688,17 +608,7 @@ module.exports = {
         ],
         "Castro 1959."
       ],
-      [
-        3,
-        "Kdo provedl první úspěšný let letadlem?",
-        "bratři Wrightové",
-        [
-          "Otto Lilienthal",
-          "Charles Lindbergh",
-          "Amelia Earhartová"
-        ],
-        "1903."
-      ],
+      [3,"Která dvojice sestrojila letoun Flyer, s nímž roku 1903 uskutečnila úspěšné řízené motorové lety?","Orville a Wilbur Wrightovi",["Auguste a Louis Lumièrovi","Marie a Pierre Curieovi","Karl Marx a Friedrich Engels"],"Stroj Flyer vyvinuli bratři Wrightové. Při prvním z jejich úspěšných motorových letů jej řídil Orville."],
       [
         3,
         "Kdo byl prvním císařem sjednoceného Německa?",
@@ -721,39 +631,9 @@ module.exports = {
         ],
         "Garibaldi – „rytíř Itálie“."
       ],
-      [
-        4,
-        "Kdo byl Matka Tereza?",
-        "misionářka pečující o chudé v Kalkatě",
-        [
-          "politička",
-          "lékařka",
-          "učitelka"
-        ],
-        "Nobelova cena míru 1979."
-      ],
-      [
-        4,
-        "Kdo objevil radioaktivitu a dostal dvě Nobelovy ceny?",
-        "Marie Curie-Skłodowská",
-        [
-          "Rosalind Franklinová",
-          "Lise Meitnerová",
-          "Ada Lovelace"
-        ],
-        "Fyzika a chemie."
-      ],
-      [
-        4,
-        "Kdo byl generálním tajemníkem OSN během kubánské krize?",
-        "U Thant",
-        [
-          "Dag Hammarskjöld",
-          "Kurt Waldheim",
-          "Javier Pérez de Cuéllar"
-        ],
-        "U Thant 1961–1971."
-      ],
+      [4,"Která charakteristika vystihuje Matku Terezu?","řeholnice, která pracovala s chudými v Kalkatě",["vědkyně zkoumající radioaktivitu","autorka knihy O původu druhů","britská premiérka v době druhé světové války"],"Matka Tereza byla řeholnicí. V indické Kalkatě se věnovala péči o lidi v nouzi."],
+      [4,"Kdo se podílel na objevu polonia a radia a získal Nobelovu cenu za fyziku i chemii?","Marie Curie-Skłodowská",["Henri Becquerel","Pierre Curie","Albert Einstein"],"Marie Curie-Skłodowská se podílela na objevu polonia a radia. Přirozenou radioaktivitu objevil už dříve Henri Becquerel."],
+      [4,"Kdo byl v říjnu 1962 při kubánské krizi úřadujícím generálním tajemníkem OSN?","U Thant",["Dag Hammarskjöld","Trygve Lie","Kurt Waldheim"],"U Thant v říjnu 1962 zastával funkci úřadujícího generálního tajemníka. Do řádné funkce byl jmenován v listopadu 1962."],
       [
         4,
         "Kdo byl prvním černošským prezidentem USA?",
@@ -765,17 +645,7 @@ module.exports = {
         ],
         "Obama 2009–2017."
       ],
-      [
-        4,
-        "Kdo byl prvním Židem v čele izraelské vlády?",
-        "David Ben Gurion",
-        [
-          "Golda Meirová",
-          "Jicchak Rabin",
-          "Menachem Begin"
-        ],
-        "Ben Gurion 1948."
-      ],
+      [4,"Kdo byl prvním předsedou vlády Státu Izrael po jeho vzniku roku 1948?","David Ben Gurion",["Golda Meirová","Jicchak Rabin","Menachem Begin"],"Prvním předsedou izraelské vlády byl David Ben Gurion. Ostatní uvedení politici působili v této funkci později."],
       [
         5,
         "Kdo formuloval teorii relativity?",
@@ -787,17 +657,7 @@ module.exports = {
         ],
         "Einstein 1905 a 1915."
       ],
-      [
-        5,
-        "Kdo byl autorem Komunistického manifestu?",
-        "Karel Marx a Bedřich Engels",
-        [
-          "Lenin a Stalin",
-          "Bakunin a Kropotkin",
-          "Proudhon a Blanqui"
-        ],
-        "1848."
-      ],
+      [5,"Která dvojice napsala Manifest komunistické strany vydaný roku 1848?","Karl Marx a Friedrich Engels",["Adam Smith a David Ricardo","George Washington a Abraham Lincoln","Isaac Newton a Albert Einstein"],"Spis známý také jako Komunistický manifest napsali Karl Marx a Friedrich Engels společně."],
       [
         5,
         "Kdo zavedl reformy v SSSR – glasnosť a perestrojku?",
@@ -1143,17 +1003,7 @@ module.exports = {
         ],
         "Kláštery – vzdělanost."
       ],
-      [
-        1,
-        "Co je to gotika?",
-        "stavební sloh s vysokými okny",
-        [
-          "románský sloh",
-          "renesance",
-          "baroko"
-        ],
-        "Katedrály."
-      ],
+      [1,"Která dvojice znaků bývá typická pro gotickou katedrálu?","lomené oblouky a okna s kružbami",["výhradně malé půlkruhové otvory a masivní zdi bez členění","litinová konstrukce a průmyslová hala","prosklená fasáda a plochá střecha mrakodrapu"],"Gotická architektura se poznává například podle lomených oblouků a kružeb. Samotná výška okna nestačí."],
       [
         1,
         "Co je to středověk?",
@@ -1209,17 +1059,7 @@ module.exports = {
         ],
         "Katedrála sv. Víta."
       ],
-      [
-        2,
-        "Co je to mor?",
-        "smrtelná epidemie",
-        [
-          "sucho",
-          "povodeň",
-          "válka"
-        ],
-        "Černá smrt."
-      ],
+      [2,"Jaký je rozdíl mezi morem a morovou epidemií?","Mor je nemoc, morová epidemie znamená její hromadný výskyt.",["Mor označuje město, epidemie název léku.","Epidemie je nemoc, mor je jiné slovo pro jakoukoli epidemii.","Mor označuje jen století, epidemie jen určitou zemi."],"Mor je onemocnění. Pojmem epidemie popisujeme zvýšený výskyt onemocnění v určitém čase a místě."],
       [
         3,
         "Co je to feudalismus?",
@@ -1352,17 +1192,7 @@ module.exports = {
         ],
         "Sedm kurfiřtů."
       ],
-      [
-        5,
-        "Co je to papežské schizma?",
-        "období více papežů",
-        [
-          "církevní reforma",
-          "založení řádu",
-          "koncil"
-        ],
-        "1378–1417."
-      ],
+      [5,"Co znamenalo západní papežské schizma na přelomu 14. a 15. století?","různí uchazeči si současně činili nárok na papežský úřad",["všichni křesťané přešli pod vládu jednoho evropského krále","v Evropě zanikly všechny kláštery","papežský úřad byl natrvalo zrušen"],"Různé části západní církve uznávaly různé uchazeče o papežský úřad. K překonání rozkolu přispěl kostnický koncil."],
       [
         5,
         "Co je to nová šlechta?",
@@ -1374,17 +1204,7 @@ module.exports = {
         ],
         "Povýšení za služby."
       ],
-      [
-        5,
-        "Co je to basilejský koncil?",
-        "jednání s husity v Basileji",
-        [
-          "koncil v Kostnici",
-          "tridentský koncil",
-          "lateránský koncil"
-        ],
-        "Basilej 1431."
-      ]
+      [5,"Jakou roli sehrál basilejský koncil v českých dějinách 15. století?","jednal s husity o podmínkách náboženské dohody",["zvolil Karla IV. českým králem","rozhodl o založení pražské univerzity","zrušil nevolnictví v českých zemích"],"Zástupci koncilu jednali s husity. Výsledkem jednání byla basilejská kompaktáta."]
     ]
   }
 };

@@ -2,17 +2,7 @@
 module.exports = {
   "extra": {
     "dej-8-revoluce-1848": [
-      [
-        1,
-        "Kde vypukla revoluce v roce 1848 nejdříve?",
-        "v Paříži",
-        [
-          "ve Vídni",
-          "v Praze",
-          "v Berlíně"
-        ],
-        "Paříž – únor 1848."
-      ],
+      [1,"Ve kterém městě proběhla únorová revoluce roku 1848, při níž musel odstoupit francouzský král Ludvík Filip?","v Paříži",["ve Vídni","v Praze","v Berlíně"],"Únorová revoluce v Paříži vedla k pádu francouzské monarchie. Otázka se týká Francie, nikoli prvenství v celé Evropě."],
       [
         1,
         "Co je to ústava?",
@@ -90,17 +80,7 @@ module.exports = {
         ],
         "Petice."
       ],
-      [
-        4,
-        "Co znamenalo zrušení poddanství pro rolníky?",
-        "mohli vlastnit půdu a stěhovat se",
-        [
-          "museli do města",
-          "museli do armády",
-          "nesměli se ženit"
-        ],
-        "Poddanství zrušeno 1848."
-      ],
+      [4,"Která povinnost rolníků vůči vrchnosti v českých zemích zanikla při zrušení poddanství roku 1848?","robota neboli práce na panském",["docházka dětí do školy","všechny daně odváděné státu","povinnost platit za nakoupené zboží"],"Zrušením poddanství zanikla i robota. Osobní volnost se rozšířila už za Josefa II. v roce 1781."],
       [
         5,
         "Kdo byl prvním rakouským císařem (od 1804)?",
@@ -180,17 +160,7 @@ module.exports = {
         ],
         "Nacionalismus."
       ],
-      [
-        1,
-        "Kdo mohl volit v Rakousku před rokem 1907?",
-        "jen bohatí muži",
-        [
-          "všichni muži",
-          "všechny ženy",
-          "všichni občané"
-        ],
-        "Majetkové volební právo."
-      ],
+      [1,"Jaké bylo volební právo mužů při volbách do rakouské říšské rady roku 1897, tedy před reformou z roku 1907?","I méně majetní muži mohli volit v nové páté kurii, hlasy však neměly stejnou váhu.",["Směli volit jen nejbohatší držitelé půdy.","Volební právo již bylo všeobecné a rovné pro muže i ženy.","Žádní muži nemohli ovlivnit obsazení sněmovny."],"Reforma z roku 1896 zavedla všeobecnou pátou kurii. Při volbách roku 1897 tak nevolili jen bohatí muži, ale volební právo ještě nebylo rovné."],
       [
         1,
         "Co je to říšská rada?",
@@ -270,17 +240,7 @@ module.exports = {
         ],
         "Vilém I."
       ],
-      [
-        1,
-        "Co je to Prusko?",
-        "německý stát s hlavním městem Berlín",
-        [
-          "rakouská provincie",
-          "italský stát",
-          "ruská gubernie"
-        ],
-        "Prusko."
-      ],
+      [1,"Která možnost správně popisuje Prusko v době sjednocování Německa?","království s hlavním městem Berlínem",["italské království se sídlem v Turíně","švýcarský kanton se sídlem v Bernu","rakouská země se sídlem v Innsbrucku"],"Prusko bylo království s hlavním městem Berlínem. Jeho král Vilém I. se stal roku 1871 německým císařem."],
       [
         2,
         "Kdo byl Giuseppe Garibaldi?",
@@ -325,17 +285,7 @@ module.exports = {
         ],
         "Sjednocení pod Pruskem."
       ],
-      [
-        4,
-        "Kdy vznikla Itálie jako stát?",
-        "v roce 1861",
-        [
-          "v roce 1848",
-          "v roce 1871",
-          "v roce 1866"
-        ],
-        "1861."
-      ],
+      [4,"Ve kterém roce bylo vyhlášeno sjednocené Italské království s Viktorem Emanuelem II. v čele?","1861",["1848","1870","1871"],"Italské království bylo vyhlášeno v březnu 1861. Některá území včetně Říma se připojila až později."],
       [
         4,
         "Co byl Bismarckův kulturkampf?",
@@ -393,28 +343,8 @@ module.exports = {
         ],
         "Rasismus."
       ],
-      [
-        1,
-        "Kdo byli Búrové?",
-        "nizozemští osadníci v jižní Africe",
-        [
-          "domorodci v Kongu",
-          "britští vojáci",
-          "francouzští kolonisté"
-        ],
-        "Búrové."
-      ],
-      [
-        1,
-        "Co je to protektorát?",
-        "území pod ochranou mocnosti",
-        [
-          "nezávislý stát",
-          "kolonie bez správy",
-          "vojenský tábor"
-        ],
-        "Protektorát."
-      ],
+      [1,"Kdo byli Búrové v jižní Africe?","osadníci a jejich potomci převážně nizozemského původu",["úředníci francouzské správy v Indočíně","členové britského parlamentu v Londýně","řemeslníci z portugalských měst v Asii"],"Búrové byli převážně potomci nizozemských osadníků v jižní Africe. Část předků pocházela také z dalších evropských zemí."],
+      [1,"Co obvykle znamenalo, když silnější mocnost zřídila nad určitým územím protektorát?","omezila jeho samostatnost, často zejména v zahraniční politice",["zaručila mu úplnou nezávislost na své vládě","předala mu správu svého hlavního města","vytvořila s ním unii se zcela rovným postavením"],"Protektorát mohl zachovat místní vládce, přesto podléhal rozhodnutím jiné mocnosti. Rozsah omezení závisel na konkrétním uspořádání."],
       [
         2,
         "Co je Suezský průplav?",
@@ -426,17 +356,7 @@ module.exports = {
         ],
         "Suezský průplav 1869."
       ],
-      [
-        2,
-        "Co byla berlínská konference?",
-        "jednání o rozdělení Afriky (1884–1885)",
-        [
-          "mírová konference po válce",
-          "sjezd socialistů",
-          "církevní koncil"
-        ],
-        "Berlín 1884–1885."
-      ],
+      [2,"Jaké téma se projednávalo na berlínské konferenci v letech 1884 až 1885?","pravidla obchodu a plavby v oblasti Konga a Nigeru",["založení Organizace spojených národů","udělení nezávislosti Indii a Pákistánu","vyhlášení jednotné evropské měny"],"Jednání se týkala mimo jiné obchodu v oblasti Konga a plavby po Kongu a Nigeru. Nevznikla tam úplná mapa koloniálních hranic."],
       [
         3,
         "Kdo byl Cecil Rhodes?",
@@ -448,17 +368,7 @@ module.exports = {
         ],
         "Rhodes."
       ],
-      [
-        4,
-        "Co je to mandátní území?",
-        "území spravované jiným státem",
-        [
-          "nezávislý stát",
-          "kolonie bez vlády",
-          "vojenský okruh"
-        ],
-        "Mandátní území."
-      ],
+      [4,"Co bylo mandátní území v systému Společnosti národů po první světové válce?","území svěřené do správy jinému státu pod mezinárodním dohledem",["každý samostatný člen Společnosti národů","sídlo parlamentu některé evropské země","libovolná zámořská obchodní společnost"],"Správu vykonávala pověřená mocnost v rámci mandátu Společnosti národů. Podle článku 22 o správě podávala zprávy."],
       [
         4,
         "Co bylo boxerské povstání?",
@@ -628,17 +538,7 @@ module.exports = {
       ]
     ],
     "dej-8-vynalezy-19-stoleti": [
-      [
-        1,
-        "Co je to telegraf?",
-        "přenos zpráv po drátě",
-        [
-          "přenos zvuku",
-          "přenos obrazu",
-          "přenos tepla"
-        ],
-        "Telegraf."
-      ],
+      [1,"Co označoval výraz elektrický telegraf v 19. století?","přístroj k přenosu kódovaných zpráv pomocí elektrických signálů",["přístroj k přímému hovoru na dálku","přístroj k záznamu hudby","přístroj k promítání snímků"],"Telegraf byl přístroj. Zpráva odeslaná telegrafem se nazývala telegram."],
       [
         1,
         "Kdo vynalezl šicí stroj?",

@@ -10,9 +10,9 @@ module.exports = {
     ],
     "mat-7-procenta-urok": [
       [      2, "Kolik je 15 % z 60?", "9", ["15","6","90"], "60 · 0,15 = 9."],
-      [      3, "Vklad 500 Kč s úrokem 6 % ročně. Úrok za rok?", "30 Kč", ["6 Kč","300 Kč","530 Kč"], "500 · 0,06 = 30."],
-      [      4, "Cena 360 Kč po zdražení o 15 %. Nová cena?", "414 Kč", ["375 Kč","396 Kč","540 Kč"], "360 · 1,15 = 414."],
-      [      5, "Kolik procent se zlevnilo zboží z 800 Kč na 600 Kč?", "25 %", ["20 %","33 %","200 %"], "200 : 800 = 0,25 = 25 %."],
+      [3,"Vklad činí 500 Kč, roční sazba je 6 %. Počítej s jednoduchým úročením bez daně a poplatků. Kolik korun činí samotný úrok za rok?","30 Kč",["3 Kč","530 Kč","60 Kč"],"Roční úrok se počítá z původního vkladu: 500 · 0,06 = 30 Kč."],
+      [4,"Zboží původně stálo 360 Kč. Zdražilo o 15 %. Jaká je nová cena?","414 Kč",["375 Kč","396 Kč","540 Kč"],"Zdražení činí 360 · 0,15 = 54 Kč. Nová cena je 360 + 54 = 414 Kč."],
+      [5,"Cena zboží klesla z 800 Kč na 600 Kč. O kolik procent se snížila?","25 %",["20 %","33 %","200 %"],"Sleva činí 800 − 600 = 200 Kč. Vydělíme ji původní cenou: 200 : 800 = 0,25, tedy 25 %."],
     ],
     "mat-7-pomer-umernost": [
       [      1, "Kolik je 1 : 4 jako desetinné číslo?", "0,25", ["0,14","4","1,4"], "1 : 4 = 0,25."],
@@ -37,7 +37,7 @@ module.exports = {
     ],
     "mat-7-vyrazy": [
       [      1, "Zjednoduš: 7y − 2y.", "5y", ["9y","5y²","y"], "7 − 2 = 5."],
-      [      2, "Roznásob: 4(a + 1).", "4a + 4", ["4a + 1","a + 4","4a + 5"], "4 · a + 4 · 1."],
+      [2,"Roznásob: 4(a + 1).","4a + 4",["4a + 1","a + 4","4a + 5"],"Číslem 4 vynásobíme oba členy: 4 · a + 4 · 1 = 4a + 4."],
       [      3, "Zjednoduš: 5(b − 1) + 2b.", "7b − 5", ["7b + 5","3b − 5","7b − 1"], "5b − 5 + 2b = 7b − 5."],
       [4,"Z výrazu 4a − 8 vytkni největšího společného kladného celočíselného dělitele koeficientů. Který součin dostaneš?","4(a − 2)",["4(a − 8)","4(a + 2)","4(2a − 2)"],"Největší společný dělitel 4 a 8 je 4. Protože 4a = 4 · a a 8 = 4 · 2, dostaneš 4(a − 2)."],
       [      5, "Pro a = −2 vypočítej a² − 3a + 1.", "11", ["−3","−1","3"], "4 + 6 + 1 = 11."],
@@ -45,9 +45,9 @@ module.exports = {
     "mat-7-statistika-data": [
       [      1, "Jaký je průměr čísel 10, 20?", "15", ["10","20","30"], "(10 + 20) : 2 = 15."],
       [      2, "Jaký je medián čísel 5, 1, 3?", "3", ["1","5","2"], "Seřazeno 1, 3, 5, medián je 3."],
-      [      3, "Rozsah čísel 7, 2, 9, 4 je?", "7", ["5","9","2"], "9 − 2 = 7."],
-      [      4, "Ve škole je 60 žáků, 15 jich jezdí autobusem. Kolik procent?", "25 %", ["15 %","40 %","75 %"], "15 : 60 = 0,25."],
-      [      5, "Pravděpodobnost, že padne číslo větší než 4 na kostce, je?", "1/3", ["1/2","2/3","1/6"], "Čísla 5 a 6 ze šesti: 2/6 = 1/3."],
+      [3,"Jaké je variační rozpětí hodnot 7, 2, 9, 4?","7",["4","9","2"],"Největší hodnota je 9, nejmenší je 2. Variační rozpětí je jejich rozdíl: 9 − 2 = 7."],
+      [4,"Do školy chodí 60 žáků, z toho 15 jezdí autobusem. Kolik procent žáků jezdí autobusem?","25 %",["15 %","40 %","75 %"],"Podíl cestujících autobusem je 15/60 = 1/4, tedy 25 %."],
+      [5,"Hodíme jednou spravedlivou kostkou s čísly 1 až 6. Jaká je pravděpodobnost, že padne číslo větší než 4?","1/3",["1/2","2/3","1/6"],"Větší než 4 jsou výsledky 5 a 6. Ze šesti stejně pravděpodobných výsledků vyhovují dva, tedy 2/6 = 1/3."],
     ],
     "mat-8-pythagorova-veta": [
       [      1, "Jak se nazývá strana naproti pravému úhlu?", "přepona", ["odvěsna","výška","těžnice"], "Přepona je naproti pravému úhlu."],
@@ -58,9 +58,9 @@ module.exports = {
     ],
     "mat-8-linearni-rovnice": [
       [      1, "Řeš: x − 3 = 8.", "x = 11", ["x = 5","x = 24","x = 9"], "8 + 3 = 11."],
-      [      2, "Řeš: 4x + 2 = 18.", "x = 4", ["x = 5","x = 16","x = 20"], "4x = 16."],
-      [      3, "Řeš: 2(x + 4) = 14.", "x = 3", ["x = 5","x = 7","x = 10"], "x + 4 = 7."],
-      [      4, "Řeš: 5x + 3 = 2x − 9.", "x = −4", ["x = 4","x = −2","x = 12"], "3x = −12."],
+      [2,"Řeš: 4x + 2 = 18.","x = 4",["x = 5","x = 16","x = 20"],"Odečti od obou stran 2. Z rovnice 4x = 16 vyjde x = 4."],
+      [3,"Řeš: 2(x + 4) = 14.","x = 3",["x = 5","x = 7","x = 10"],"Vyděl obě strany dvěma. Z rovnice x + 4 = 7 po odečtení 4 vyjde x = 3."],
+      [4,"Řeš: 5x + 3 = 2x − 9.","x = −4",["x = 4","x = −2","x = 12"],"Od obou stran odečti 2x a pak 3. Získáš 3x = −12, tedy x = −4."],
       [      5, "Řeš: (x + 1)/2 = 3.", "x = 5", ["x = 4","x = 7","x = 1"], "x + 1 = 6, x = 5."],
     ],
     "mat-8-kruh-valec": [
@@ -72,9 +72,9 @@ module.exports = {
     ],
     "mat-8-mnohoclenny-vzorce": [
       [      1, "Roznásob: a(a + 2).", "a² + 2a", ["a + 2a","a² + 2","2a²"], "a · a + a · 2."],
-      [      2, "Roznásob (x + 4)².", "x² + 8x + 16", ["x² + 16","x² + 4x + 16","x² + 8x + 8"], "Vzorec (a + b)²."],
-      [      3, "Zjednoduš (3x − 2)(3x + 2).", "9x² − 4", ["9x² + 4","6x² − 4","9x − 4"], "Rozdíl čtverců."],
-      [      4, "Rozlož x² − 6x + 9.", "(x − 3)²", ["(x + 3)²","(x − 9)(x + 1)","(x − 6)(x − 9)"], "Vzorec pro druhou mocninu rozdílu."],
+      [2,"Roznásob (x + 4)².","x² + 8x + 16",["x² + 16","x² + 4x + 16","x² + 8x + 8"],"Po roznásobení (x + 4)(x + 4) vyjde x² + 4x + 4x + 16 = x² + 8x + 16."],
+      [3,"Zjednoduš (3x − 2)(3x + 2).","9x² − 4",["9x² + 4","6x² − 4","9x − 4"],"Součin rozdílu a součtu dá (3x)² − 2² = 9x² − 4."],
+      [4,"Rozlož x² − 6x + 9.","(x − 3)²",["(x + 3)²","(x − 9)(x + 1)","(x − 6)(x − 9)"],"Platí −6x = −2 · 3 · x a 9 = 3². Jde tedy o druhou mocninu rozdílu (x − 3)²."],
       [      5, "Pro x = 2 vypočítej (x + 1)² − (x − 1)².", "8", ["4","0","12"], "9 − 1 = 8."],
     ],
     "mat-8-soumernost-posunuti": [
@@ -87,16 +87,16 @@ module.exports = {
     "mat-8-soustavy-rovnic": [
       [      1, "Kolik řešení má soustava x = 2, y = 3?", "1", ["0","2","nekonečně mnoho"], "Jediné řešení (2; 3)."],
       [      2, "Řeš: x + y = 9, x − y = 3.", "x = 6, y = 3", ["x = 3, y = 6","x = 5, y = 4","x = 9, y = 0"], "2x = 12, x = 6, y = 3."],
-      [      3, "Řeš: y = 2x, x + y = 9.", "x = 3, y = 6", ["x = 6, y = 3","x = 4, y = 5","x = 2, y = 7"], "3x = 9."],
+      [3,"Řeš: y = 2x, x + y = 9.","x = 3, y = 6",["x = 6, y = 3","x = 4, y = 5","x = 2, y = 7"],"Dosaď 2x za y do druhé rovnice. Platí x + 2x = 9. Vyjde x = 3 a z první rovnice y = 2 · 3 = 6."],
       [      4, "Řeš: 4x − y = 5, 2x + y = 7.", "x = 2, y = 3", ["x = 3, y = 2","x = 1, y = 1","x = 4, y = 11"], "Sečtením 6x = 12, x = 2, y = 3."],
       [      5, "Řeš: x/3 + y/2 = 2, x + y = 5.", "x = 3, y = 2", ["x = 2, y = 3","x = 1, y = 4","x = 4, y = 1"], "2x + 3y = 12, x = 5 − y → 10 + y = 12, y = 2, x = 3."],
     ],
     "mat-9-linearni-funkce": [
       [      1, "Kolik je y pro x = 1 u y = 5x?", "5", ["1","0","−5"], "5 · 1 = 5."],
       [      2, "Kolik je y pro x = −2 u y = x + 6?", "4", ["8","−4","−8"], "−2 + 6 = 4."],
-      [      3, "Přímka prochází (0; 2) a má směrnici −1. Předpis?", "y = −x + 2", ["y = x + 2","y = 2x − 1","y = −2x + 2"], "Průsečík 2, směrnice −1."],
+      [3,"Která přímka prochází bodem [0; 2] a má směrnici −1?","y = −x + 2",["y = x + 2","y = 2x − 1","y = −2x + 2"],"Bod na ose y určuje absolutní člen 2. Směrnice −1 znamená, že y klesne o 1, když x vzroste o 1. Proto y = −x + 2."],
       [      4, "Přímka prochází body (1; 1) a (3; 5). Směrnice je?", "2", ["1","4","−2"], "(5 − 1) / (3 − 1) = 2."],
-      [      5, "Přímka y = 2x − 4 prochází bodem (a; 0). Kolik je a?", "2", ["−4","4","−2"], "2a − 4 = 0."],
+      [5,"Přímka y = 2x − 4 prochází bodem (a; 0). Kolik je a?","2",["−4","4","−2"],"Souřadnice [a; 0] dosadíme do rovnice přímky. Z 0 = 2a − 4 plyne 2a = 4, tedy a = 2."],
     ],
     "mat-9-podobnost-goniometrie": [
       [2,"Dva pravoúhlé trojúhelníky jsou podobné. Délky stran většího jsou trojnásobkem odpovídajících délek menšího. Odvěsna menšího měří 4 cm. Jak dlouhá je odpovídající odvěsna většího?","12 cm",["7 cm","1,33 cm","16 cm"],"Zvětšení se týká odpovídajících si stran, proto je délka 3 · 4 = 12 cm."],
@@ -106,7 +106,7 @@ module.exports = {
     "mat-9-teleso-jehlan-kuzel-koule": [
       [      1, "Kolik vrcholů má jehlan se čtvercovou podstavou?", "5", ["4","6","8"], "4 vrcholy na podstavě + 1 vrchol."],
       [      1, "Kolik podstav má kužel?", "1", ["2","0","3"], "Jedna kruhová podstava."],
-      [      2, "Objem kuchyňské koule s poloměrem 3 cm (π ≈ 3)?", "108 cm³", ["36 cm³","27 cm³","54 cm³"], "4/3 · π · 27 = 36π ≈ 108."],
+      [2,"Jaký objem má koule o poloměru 3 cm? Pro tento odhad použij π ≈ 3.","108 cm³",["36 cm³","27 cm³","54 cm³"],"Vypočítej 4 · π · r³ / 3. Pro r = 3 cm a π ≈ 3 dostaneš přibližně 4 · 3 · 27 / 3 = 108 cm³."],
       [      2, "Objem jehlanu se čtvercovou podstavou 4 × 4 cm a výškou 6 cm?", "32 cm³", ["96 cm³","16 cm³","48 cm³"], "1/3 · 16 · 6 = 32."],
       [      3, "Objem kužele s r = 3 cm a v = 4 cm (π ≈ 3)?", "36 cm³", ["12 cm³","48 cm³","72 cm³"], "1/3 · 3 · 9 · 4 = 36."],
       [      3, "Povrch koule s r = 2 cm (π ≈ 3)?", "48 cm²", ["24 cm²","12 cm²","96 cm²"], "4 · π · r² = 4 · 3 · 4 = 48."],
@@ -117,10 +117,10 @@ module.exports = {
     ],
     "mat-9-financni-matematika": [
       [      1, "Kolik je 10 % z 200 Kč?", "20 Kč", ["10 Kč","200 Kč","2 Kč"], "200 · 0,1 = 20."],
-      [      2, "Úvěr 10 000 Kč s úrokem 5 % ročně. Úrok za rok?", "500 Kč", ["50 Kč","5000 Kč","1500 Kč"], "10 000 · 0,05 = 500."],
-      [      3, "Vklad 1000 Kč s úrokem 3 % ročně po 2 roky (jednoduchý úrok). Úrok celkem?", "60 Kč", ["30 Kč","63 Kč","3000 Kč"], "2 · 30 = 60."],
-      [      4, "Spořák 20 000 Kč, 4 % ročně, složené úročení 1 rok. Konečný stav?", "20 800 Kč", ["20 400 Kč","24 000 Kč","20 040 Kč"], "20 000 · 1,04 = 20 800."],
-      [      5, "Kolik korun bude za 2 roky na účtu 10 000 Kč se složeným úrokem 10 % ročně?", "12 100 Kč", ["12 000 Kč","11 000 Kč","12 200 Kč"], "10 000 · 1,1 · 1,1 = 12 100."],
+      [2,"Půjčku 10 000 Kč s roční sazbou 5 % splatíš najednou po roce bez poplatků. Kolik korun činí úrok?","500 Kč",["50 Kč","5 000 Kč","1 500 Kč"],"Úrok za rok počítáme z celé půjčené částky: 10 000 · 0,05 = 500 Kč."],
+      [3,"Vklad činí 1 000 Kč, roční sazba je 3 %. Počítej s jednoduchým úročením bez daně a poplatků. Kolik korun činí samotný úrok za 2 roky?","60 Kč",["30 Kč","1 060 Kč","90 Kč"],"Roční úrok se počítá z původního vkladu: 1 000 · 0,03 = 30 Kč. Celkový úrok je 2 · 30 = 60 Kč."],
+      [4,"Vklad 20 000 Kč se úročí 4 % ročně. Úroky se na konci roku připíší k vkladu a dále úročí. Daň a poplatky nepočítej. Kolik bude na účtu po roce?","20 800 Kč",["20 000 Kč","22 400 Kč","20 810 Kč"],"Za každý rok násobíš dosavadní zůstatek číslem 1,04. Po prvním roce: 20 000 · 1,04 = 20 800 Kč."],
+      [5,"Vklad 10 000 Kč se úročí 10 % ročně. Úroky se na konci roku připíší k vkladu a dále úročí. Daň a poplatky nepočítej. Kolik bude na účtu po 2 letech?","12 100 Kč",["12 000 Kč","11 000 Kč","11 100 Kč"],"Za každý rok násobíš dosavadní zůstatek číslem 1,1. Po prvním roce: 10 000 · 1,1 = 11 000 Kč. Po druhém roce: 11 000 · 1,1 = 12 100 Kč."],
     ],
     "mat-9-pravdepodobnost-kombinatorika": [
       [      1, "Kolik je možných výsledků při hodu mincí?", "2", ["1","3","4"], "Panna, orel."],
@@ -148,8 +148,8 @@ module.exports = {
       [      1, "Auto jede 60 km/h, za 2 hodiny ujede?", "120 km", ["30 km","62 km","600 km"], "60 · 2 = 120."],
       [      2, "Obdélník má obvod 20 cm a délku 6 cm. Šířka je?", "4 cm", ["14 cm","6 cm","8 cm"], "2 · (6 + x) = 20, x = 4."],
       [      3, "Dvě čísla se liší o 4, jejich součet je 20. Větší je?", "12", ["8","16","10"], "(20 + 4) : 2 = 12."],
-      [      4, "Pracovník udělá práci za 6 hodin, druhý za 3 hodiny. Společně za kolik?", "2 hodiny", ["4,5 hodiny","9 hodin","1,5 hodiny"], "1/6 + 1/3 = 1/2, tedy 2 hodiny."],
-      [      5, "Cyklista jede 20 km/h. Po půl hodině za ním vyjede auto rychlostí 50 km/h. Za jak dlouho od startu cyklisty ho auto dohoní?", "5/6 hodiny", ["1/2 hodiny","1 hodina","2 hodiny"], "20t = 50(t − 0,5), 30t = 25, t = 5/6 h."],
+      [4,"První pracovník by zakázku dokončil sám za 6 hodin a druhý za 3 hodiny. Za jak dlouho ji dokončí společně, jestliže se jejich stálé výkony sčítají?","2 hodiny",["4,5 hodiny","9 hodin","1,5 hodiny"],"Za hodinu zvládnou 1/6 + 1/3 = 1/2 zakázky. K dokončení celé zakázky potřebují 2 hodiny."],
+      [5,"Cyklista jede rychlostí 20 km/h. O půl hodiny později vyjede ze stejného místa po stejné trase auto rychlostí 50 km/h. Za jak dlouho od startu cyklisty ho auto dohoní?","5/6 hodiny",["1/2 hodiny","1 hodina","2 hodiny"],"Náskok cyklisty je 20 · 0,5 = 10 km. Auto se blíží rychlostí 50 − 20 = 30 km/h a dojede ho za 10 : 30 = 1/3 h. Od startu cyklisty tedy uplyne 1/2 + 1/3 = 5/6 hodiny."],
     ],
   },
 };

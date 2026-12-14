@@ -18,13 +18,13 @@ module.exports = {
       [5,"Které státy patří k těmto hlavním městům ve stejném pořadí: Nairobi → Hanoj?","Keňa → Vietnam",["Vietnam → Keňa","Keňa → Brazílie","Rusko → Vietnam"],"Hlavním městem Keni je Nairobi. Hlavním městem Vietnamu je Hanoj."],
     ],
     "zem-p-nejvyssi-hory": [
-      [4, "Čeho je nejvyšší horou Puncak Jaya?", "Austrálie a Oceánie", ["Asie", "Afrika", "Jižní Amerika"], "Puncak Jaya leží na Nové Guineji."],
-      [5, "Čeho je nejvyšší horou Elbrus?", "Evropa", ["Asie", "Afrika", "Ural"], "Elbrus je nejvyšší hora Evropy."],
+      [4,"Která oblast má nejvyšší vrchol na hoře Puncak Jaya, jestliže do této oblasti počítáme i celou Novou Guineu?","Austrálie a Oceánie",["Jižní Amerika","Afrika","Severní Amerika"],"Puncak Jaya se nachází v indonéské části Nové Guineje. Při zde zvoleném vymezení je nejvyšší horou Austrálie a Oceánie."],
+      [5,"Hranici světadílů vedeme po hlavním hřebeni Velkého Kavkazu. Který světadíl má při tomto vymezení nejvyšší bod na Elbrusu?","Evropa",["Asie","Afrika","Severní Amerika"],"Elbrus se zvedá severně od hlavního kavkazského hřebene. Je-li hřeben hranicí světadílů, připadne vrchol Evropě."],
     ],
     "zem-p-reky-more": [
-      [3, "Do kterého moře ústí řeka Ebro?", "Středozemní moře", ["Jaderské moře", "Tyrhénské moře", "Baltské moře"], "Ebro se vlévá do Středozemního moře ve Španělsku."],
-      [4, "Do kterého moře ústí řeka Don?", "Azovské moře", ["Černé moře", "Kaspické moře", "Baltské moře"], "Don se vlévá do Azovského moře."],
-      [5, "Do kterého moře ústí řeka Pečora?", "Barentsovo moře", ["Karské moře", "Bílé moře", "Baltské moře"], "Pečora se vlévá do Barentsova moře."],
+      [3,"Které moře přijímá vodu řeky Ebro u východního pobřeží Španělska?","Středozemní moře",["Jaderské moře","Severní moře","Baltské moře"],"Ebro protéká severovýchodem Španělska a v Katalánsku vytváří deltu na pobřeží Středozemního moře."],
+      [4,"Do kterého moře ústí Don nejprve, ještě před odtokem vody Kerčským průlivem?","do Azovského moře",["do Černého moře","do Kaspického moře","do Baltského moře"],"Don ústí do Azovského moře. Teprve Kerčský průliv toto moře spojuje s Černým mořem."],
+      [5,"Které moře zahrnuje jihovýchodní část nazývanou Pečorské moře, do níž ústí Pečora?","Barentsovo moře",["Karské moře","Bílé moře","Baltské moře"],"Pečorské moře je jihovýchodní okrajovou částí Barentsova moře. Pečora do něj odvádí vodu ze severovýchodu Evropy."],
     ],
   },
 };

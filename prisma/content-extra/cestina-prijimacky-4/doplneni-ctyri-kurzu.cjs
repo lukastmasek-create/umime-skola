@@ -2,116 +2,16 @@
 module.exports = {
   "extra": {
     "cjp-souveti": [
-      [
-        1,
-        "Která spojka vyjadřuje vylučovací poměr?",
-        "nebo",
-        [
-          "ale",
-          "proto",
-          "protože"
-        ],
-        "buď – nebo; nebo."
-      ],
-      [
-        1,
-        "Která spojka vyjadřuje důsledkový poměr?",
-        "proto",
-        [
-          "ačkoli",
-          "nebo",
-          "poněvadž"
-        ],
-        "proto, tedy."
-      ],
-      [
-        1,
-        "Která dvojice spojek patří k poměru slučovacímu?",
-        "a – i",
-        [
-          "ale – avšak",
-          "buď – nebo",
-          "proto – tedy"
-        ],
-        "děje se sčítají."
-      ],
-      [
-        1,
-        "Která věta v souvětí „Zavolám ti, až přijdu domů“ je řídící?",
-        "Zavolám ti",
-        [
-          "až přijdu domů",
-          "obě jsou rovnocenné",
-          "žádná, jde o dvě hlavní věty"
-        ],
-        "vedlejší věta časová."
-      ],
-      [
-        2,
-        "Která spojka uvádí vedlejší větu podmínkovou?",
-        "jestliže",
-        [
-          "protože",
-          "aby",
-          "ačkoli"
-        ],
-        "jestliže = když, za podmínky."
-      ],
-      [
-        3,
-        "Jaký druh vedlejší věty je „Abychom stihli vlak, vstali jsme brzy“?",
-        "účelová",
-        [
-          "příčinná",
-          "podmínková",
-          "časová"
-        ],
-        "aby – účel."
-      ],
-      [
-        4,
-        "Jaký druh vedlejší věty je „Udělal to tak, že nikdo nic nepoznal“?",
-        "způsobová",
-        [
-          "přívlastková",
-          "předmětná",
-          "přípustková"
-        ],
-        "odpovídá na otázku jak?"
-      ],
-      [
-        5,
-        "Jaký druh vedlejší věty je „Tam, kde bydlím, je klid“?",
-        "místní",
-        [
-          "časová",
-          "podmětná",
-          "důsledková"
-        ],
-        "kde – místo."
-      ],
-      [
-        5,
-        "Jaký druh vedlejší věty je „Natolik se snažil, až uspěl“?",
-        "účinková",
-        [
-          "účelová",
-          "příčinná",
-          "podmínková"
-        ],
-        "vyjadřuje míru a její následek."
-      ],
-      [
-        5,
-        "Kolik vět obsahuje souvětí „Přijdu, až skončím práci, kterou musím dodělat“?",
-        "tři",
-        [
-          "dvě",
-          "čtyři",
-          "pět"
-        ],
-        "1. Přijdu, 2. až skončím práci, 3. kterou musím dodělat."
-      ]
+      [1,"Urči významový poměr hlavních vět: „Buď půjdeš domů, nebo zůstaneš tady.“","vylučovací",["důsledkový","odporovací","stupňovací"],"Možnosti se navzájem vylučují. Poměr je vylučovací."],
+      [1,"Urči významový poměr hlavních vět: „Přišel pozdě, a tak zmeškal autobus.“","důsledkový",["stupňovací","příčinný","slučovací"],"Druhá věta vyjadřuje následek první. Poměr je důsledkový."],
+      [1,"Urči významový poměr hlavních vět: „Prší a fouká vítr.“","slučovací",["stupňovací","vylučovací","důsledkový"],"Dva děje jsou prostě spojeny bez protikladu. Poměr je slučovací."],
+      [1,"Urči pořadí vět (H = hlavní, V = vedlejší): „Zavolám ti, až přijdu domů.“","H + V",["H s vloženou V","V + H","H + H"],"Vedlejší věta je časová a následuje po hlavní."],
+      [2,"Urči druh vedlejší věty: „Jestliže splníš úkol, získáš bod.“","podmínková",["předmětná","místní","způsobová"],"Ptáme se za jaké podmínky. Věta je podmínková."],
+      [3,"Urči druh vedlejší věty: „Abychom stihli vlak, vstali jsme brzy.“","účelová",["přípustková","účinková","časová"],"Ptáme se za jakým účelem: jde o zamýšlený cíl. Věta je účelová."],
+      [4,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Udělal to tak, jak mu učitel poradil.“ „Zavolám ti, až dorazím na místo.“","způsobová → časová",["časová → způsobová","časová → časová","způsobová → způsobová"],"1. Vedlejší věta vyjadřuje způsob: jak? Věta je způsobová. 2. Ptáme se kdy, nikoli za jaké podmínky. Věta je časová."],
+      [5,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Tam, kde bydlím, je klid.“ „Kniha, kterou čtu, je zajímavá.“ „Vím, že přijde.“","místní → přívlastková → předmětná",["předmětná → předmětná → místní","předmětná → přívlastková → předmětná","místní → předmětná → místní"],"1. Ptáme se kde nebo kam, jde o místo děje. Věta je místní. 2. Vedlejší věta rozvíjí podstatné jméno: který, jaký? Věta je přívlastková. 3. Vedlejší věta doplňuje sloveso ve funkci předmětu. Věta je předmětná."],
+      [5,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Byl tak unavený, že usnul vestoje.“ „Vstala brzy, aby stihla autobus.“ „Protože pršelo, zůstali jsme doma.“","účinková → účelová → příčinná",["příčinná → účinková → účelová","příčinná → účelová → účelová","účinková → účinková → příčinná"],"1. Druhá věta ukazuje účinek mimořádné míry. Věta je účinková. 2. Ptáme se za jakým účelem: jde o zamýšlený cíl. Věta je účelová. 3. Otázka proč míří na příčinu děje. Věta je příčinná."],
+      [5,"Urči stavbu větného celku bez ohledu na pořadí vět: „Přijdu, až skončím práci, kterou musím dodělat.“","jedna hlavní a dvě vedlejší",["dvě hlavní a jedna vedlejší","dvě hlavní a dvě vedlejší","tři hlavní"],"Na jedinou hlavní větu navazují dvě věty vedlejší. Kdy přijdu? Až skončím práci. Jakou práci? Kterou musím dodělat."]
     ],
     "cjp-frazeologie": [
       [

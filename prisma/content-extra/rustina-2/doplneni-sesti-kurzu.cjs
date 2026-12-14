@@ -228,17 +228,7 @@ module.exports = {
         ],
         "дом – mužský rod."
       ],
-      [
-        4,
-        "Doplň správný tvar: ... пальто (moje)",
-        "Моё",
-        [
-          "Мой",
-          "Моя",
-          "Мои"
-        ],
-        "пальто – střední rod."
-      ],
+      [4,"Doplň zájmeno v jednotném čísle: „… пальто“ (můj kabát).","Моё",["Мой","Моя","Мои"],"Slovo пальто se neskloňuje. V jednotném čísle je středního rodu: моё пальто. Pro více kabátů bychom použili мои пальто."],
       [
         5,
         "Co znamená У них есть машина?",
@@ -250,17 +240,7 @@ module.exports = {
         ],
         "у них – u nich."
       ],
-      [
-        5,
-        "Jaký pád následuje po předložce у?",
-        "genitiv (2. pád)",
-        [
-          "akuzativ (4. pád)",
-          "dativ (3. pád)",
-          "instrumentál (7. pád)"
-        ],
-        "у + genitiv."
-      ]
+      [5,"Který pád vyžaduje ruská předložka у ve spojení „у брата“?","genitiv",["akuzativ","dativ","instrumentál"],"Po předložce у použijeme genitiv: брат → у брата."]
     ],
     "rj-pogoda-vremena-goda": [
       [
@@ -297,17 +277,7 @@ module.exports = {
         ],
         "на улице."
       ],
-      [
-        5,
-        "Jaké příslovce vznikne od slova холод?",
-        "холодно",
-        [
-          "холодный",
-          "холод",
-          "холода"
-        ],
-        "холодно – příslovce."
-      ],
+      [5,"Jaké příslovce na -о odpovídá přídavnému jménu „холодный“?","холодно",["холодный","холод","холода"],"Холодный znamená studený, příslovce холодно pak chladně. Samotné холод je podstatné jméno (chlad)."],
       [
         5,
         "Co znamená Ветер дует?",
@@ -319,17 +289,7 @@ module.exports = {
         ],
         "дуть – foukat."
       ],
-      [
-        5,
-        "Jak se řekne rusky „na jaře“?",
-        "весной",
-        [
-          "весна",
-          "весенний",
-          "весною"
-        ],
-        "весной – na jaře."
-      ]
+      [5,"Které ruské slovo ve větě „… цветут деревья“ znamená „na jaře“?","Весной",["Летом","Осенью","Зимой"],"„Весной“ i „весною“ znamenají na jaře. „Весной цветут деревья.“ znamená „Na jaře kvetou stromy.“"]
     ],
     "rj-professii": [
       [1,"Které ruské podstatné jméno ženského rodu označuje učitelku?","учительница",["учитель","ученица","учительский"],"K mužskému názvu учитель existuje ženská podoba учительница. Ученица by byla žákyně."],
@@ -344,28 +304,8 @@ module.exports = {
         ],
         "больница – nemocnice."
       ],
-      [
-        4,
-        "Kdo pracuje v школе?",
-        "учитель",
-        [
-          "повар",
-          "водитель",
-          "пожарный"
-        ],
-        "школа – учитель."
-      ],
-      [
-        4,
-        "Kdo pracuje v аптека?",
-        "аптекарь (провизор)",
-        [
-          "повар",
-          "учитель",
-          "водитель"
-        ],
-        "аптека – lékárna."
-      ],
+      [4,"Jak se rusky nazývá člověk, který má za úkol vyučovat žáky ve škole?","учитель",["повар","водитель","пожарный"],"Учитель je učitel. Повар je kuchař a ve škole také může pracovat, ale jeho úkolem je vařit."],
+      [4,"Kdo z nabídky se ve své profesi věnuje výdeji léků v lékárně?","аптекарь",["повар","учитель","водитель"],"Lékárník je rusky аптекарь. Spojení „v lékárně“ zní в аптеке."],
       [
         5,
         "Jak se řekne rusky „Chci být inženýrem“?",
@@ -445,28 +385,8 @@ module.exports = {
         ],
         "не люблю + infinitiv."
       ],
-      [
-        5,
-        "Jaký pád se pojí se spojením играть в?",
-        "akuzativ (4. pád)",
-        [
-          "genitiv (2. pád)",
-          "dativ (3. pád)",
-          "lokál (6. pád)"
-        ],
-        "играть в футбол."
-      ],
-      [
-        5,
-        "Jaký pád se pojí se spojením играть на?",
-        "lokál (6. pád)",
-        [
-          "akuzativ (4. pád)",
-          "genitiv (2. pád)",
-          "instrumentál (7. pád)"
-        ],
-        "играть на гитаре."
-      ],
+      [5,"Ve kterém pádě je název hry ve spojení „играть в шахматы“?","akuzativ (4. pád)",["genitiv (2. pád)","dativ (3. pád)","lokál (6. pád)"],"Při pojmenování hry použijeme играть в s akuzativem. Ve spojení играть в шахматы má akuzativ stejnou podobu jako nominativ."],
+      [5,"Který pád má název hudebního nástroje ve spojení „играть на гитаре“?","předložkový pád",["akuzativ","genitiv","instrumentál"],"Při hře na nástroj je po на předložkový pád: гитара → играть на гитаре."],
       [
         5,
         "Co znamená кататься на лыжах?",

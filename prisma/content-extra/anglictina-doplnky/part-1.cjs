@@ -147,17 +147,7 @@ module.exports = {
       ],
       "Po June následuje July."
     ],
-    [
-      3,
-      "Který měsíc je po September?",
-      "October",
-      [
-        "August",
-        "November",
-        "July"
-      ],
-      "Po September je October."
-    ],
+    [3,"Který měsíc je hned po září („September“)?","October",["August","November","July"],"Po září následuje říjen, anglicky „October“."],
     [
       3,
       "Kolik dní má February v běžném roce?",
@@ -954,17 +944,7 @@ module.exports = {
       ],
       "Ecosystem je ekosystém."
     ],
-    [
-      5,
-      "Co znamená wildlife?",
-      "divoká příroda a zvířata",
-      [
-        "domácí zvířata",
-        "les",
-        "městský park"
-      ],
-      "Wildlife je divoká příroda."
-    ],
+    [5,"Co označuje anglické slovo „wildlife“ v popisu přírody?","volně žijící živočichové a planě rostoucí rostliny",["domácí zvířata","les","městský park"],"Wildlife jsou organismy žijící volně v přírodě. Neoznačuje samotné místo ani domácí mazlíčky."],
     [
       5,
       "Co znamená metal?",
@@ -1134,17 +1114,7 @@ module.exports = {
       ],
       "Je na tobě další krok."
     ],
-    [
-      4,
-      "Co znamená výraz „to pull someone's leg“?",
-      "dělat si legraci",
-      [
-        "táhnout někoho za nohu",
-        "běžet pryč",
-        "zlomit nohu"
-      ],
-      "Pull someone's leg znamená dělat si legraci."
-    ],
+    [4,"Co v přeneseném významu vyjadřuje anglický idiom „to pull someone’s leg“?","dělat si z někoho legraci",["mít z někoho strach","někoho podpořit","na někoho se zlobit"],"„To pull someone’s leg“ v žertu znamená dělat si z někoho legraci."],
     [
       5,
       "Co znamená výraz „to be over the moon“?",
@@ -1156,17 +1126,7 @@ module.exports = {
       ],
       "Over the moon znamená velmi šťastný."
     ],
-    [
-      5,
-      "Co znamená výraz „to kill two birds with one stone“?",
-      "zabít dvě mouchy jednou ranou",
-      [
-        "zabít dvě ptáky",
-        "chytit dvě ryby",
-        "hodit kámen"
-      ],
-      "Výraz znamená vyřešit dvě věci najednou."
-    ],
+    [5,"Které české rčení vystihuje idiom „to kill two birds with one stone“?","zabít dvě mouchy jednou ranou",["kupovat zajíce v pytli","dělat z komára velblouda","házet hrách na zeď"],"Rčení „zabít dvě mouchy jednou ranou“ znamená vyřešit dvě věci jedním krokem."],
     [
       5,
       "Co znamená výraz „to be all ears“?",
@@ -1191,17 +1151,7 @@ module.exports = {
       ],
       "Look after znamená starat se."
     ],
-    [
-      1,
-      "Jak se anglicky řekne: vzdát se?",
-      "give up",
-      [
-        "give back",
-        "give out",
-        "give in"
-      ],
-      "Give up znamená vzdát se."
-    ],
+    [1,"Doplň frázové sloveso ve významu „vzdát se“: „I won’t … my dream.“","give up",["give back","give out","give away"],"„Give up my dream“ znamená vzdát se svého snu."],
     [
       2,
       "Jak se anglicky řekne: zjistit?",
@@ -1224,17 +1174,7 @@ module.exports = {
       ],
       "Get on with znamená vycházet s někým."
     ],
-    [
-      3,
-      "Jak se anglicky řekne: odložit?",
-      "put off",
-      [
-        "put on",
-        "put out",
-        "put away"
-      ],
-      "Put off znamená odložit."
-    ],
+    [3,"Které frázové sloveso znamená „odložit“ schůzku na později?","put off",["put on","put out","put away"],"„Put off a meeting“ znamená odložit schůzku. „Put away“ se užívá například při uklízení věcí."],
     [
       3,
       "Jak se anglicky řekne: náhodou najít?",
@@ -1257,28 +1197,8 @@ module.exports = {
       ],
       "Switch off znamená vypnout."
     ],
-    [
-      4,
-      "Co znamená pick up?",
-      "vyzvednout",
-      [
-        "položit",
-        "vybrat",
-        "zvednout ruku"
-      ],
-      "Pick up znamená vyzvednout."
-    ],
-    [
-      5,
-      "Co znamená look up?",
-      "vyhledat",
-      [
-        "vzhlédnout",
-        "podívat se pryč",
-        "zvednout hlavu"
-      ],
-      "Look up znamená vyhledat informaci."
-    ]
+    [4,"Co znamená „pick up“ ve větě „I’m going to pick up my sister from school“?","vyzvednout",["doprovodit do školy","omluvit z vyučování","vyfotit"],"„Pick up my sister from school“ znamená vyzvednout sestru ze školy."],
+    [5,"Co znamená „look up“ ve větě „Look up the word in a dictionary“?","vyhledat",["podtrhnout","vymazat","přečíst nahlas"],"„Look up a word“ znamená vyhledat slovo, například ve slovníku."]
   ]
 }
 };

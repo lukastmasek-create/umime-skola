@@ -466,17 +466,7 @@ module.exports = {
     ]
   ],
   "rj-2-frukty-ovoshchi": [
-    [
-      1,
-      "Jak se rusky řekne: hrozen?",
-      "виноград",
-      [
-        "груша",
-        "вишня",
-        "клубника"
-      ],
-      "Виноград je hrozen."
-    ],
+    [1,"Které ruské slovo označuje „hroznové víno“ jako ovoce?","виноград",["груша","вишня","клубника"],"Виноград označuje hroznové víno. Jeden hrozen se dá přesněji vyjádřit jako гроздь винограда."],
     [
       1,
       "Jak se rusky řekne: pomeranč?",
@@ -565,17 +555,7 @@ module.exports = {
       ],
       "Абрикос je meruňka."
     ],
-    [
-      5,
-      "Co znamená виноград?",
-      "hrozen",
-      [
-        "třešeň",
-        "švestka",
-        "jahoda"
-      ],
-      "Виноград je hrozen."
-    ]
+    [5,"Co označuje „виноград“ mezi druhy ovoce?","hroznové víno",["třešeň","švestka","jahoda"],"Виноград je hroznové víno. Jednotlivá bobule se nazývá виноградина."]
   ],
   "rj-2-shkolnye-veshchi": [
     [
@@ -1065,17 +1045,7 @@ module.exports = {
     ]
   ],
   "rj-3-znakomstvo": [
-    [
-      1,
-      "Jak se rusky řekne: jsem Čech?",
-      "я чех",
-      [
-        "я русский",
-        "я немец",
-        "я поляк"
-      ],
-      "Я чех je Čech (mužský rod)."
-    ],
+    [1,"Jak o sobě muž rusky řekne „Jsem Čech“?","я чех",["я русский","я немец","я поляк"],"Я znamená „já“, чех je „Čech“. V přítomném čase tu nemusíme doplnit samostatné slovo pro „jsem“."],
     [
       2,
       "Jak se rusky řekne: miluji ruštinu?",

@@ -281,7 +281,7 @@ module.exports = {
         [2,"Jak se anglicky řekne: odmítnout?","turn down",["turn up","run into","carry out"],"odmítnout → turn down."],
         [3,"Jak se anglicky řekne: objevit se?","turn up",["get over","bring up","carry out"],"objevit se → turn up."],
         [3,"Jak se anglicky řekne: vychovat?","bring up",["work out","run into","break down"],"vychovat → bring up."],
-        [3,"Jak se anglicky řekne: po někom se vydat?","take after",["turn down","break down","get over"],"po někom se vydat → take after."],
+        [3,"Jaké frázové sloveso znamená „být po někom z rodiny“ ve smyslu podobnosti?","take after",["turn down","break down","get over"],"She takes after her mum znamená, že je po mamince. Obrat nevyjadřuje cestu za někým."],
         [4,"Jak se anglicky řekne: zřídit, založit?","set up",["turn down","break down","carry out"],"zřídit, založit → set up."],
         [4,"Co znamená get over?","překonat",["vychovat","porouchat se","náhodou potkat"],"get over → překonat."],
         [4,"Co znamená break down?","porouchat se",["objevit se","překonat","provést"],"break down → porouchat se."],

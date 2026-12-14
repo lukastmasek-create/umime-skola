@@ -24,28 +24,8 @@ module.exports = {
         ],
         "müssen → müsste."
       ],
-      [
-        2,
-        "Doplň: ... du bitte das Fenster öffnen? (können, zdvořile)",
-        "Könntest",
-        [
-          "Kannst",
-          "Konntest",
-          "Könnten"
-        ],
-        "zdvořilá prosba – Konjunktiv II."
-      ],
-      [
-        2,
-        "Doplň: Wenn ich du ..., würde ich es machen. (sein)",
-        "wäre",
-        [
-          "war",
-          "bin",
-          "würde"
-        ],
-        "sein → wäre."
-      ],
+      [2,"Doplň zdvořilou prosbu v konjunktivu II od können: „… du bitte das Fenster öffnen?“","Könntest",["Kannst","Konntest","Könnten"],"Pro du se v konjunktivu II používá könntest. Tvar kannst by byl v oznamovacím způsobu, i když otázka s bitte může být také zdvořilá."],
+      [2,"Doplň konjunktiv II slovesa sein: „Wenn ich du …, würde ich es machen.“","wäre",["war","bin","würde"],"Nereálnou podmínku nebo přání vyjádříme tvarem wäre od slovesa sein."],
       [
         3,
         "Konjunktiv II slovesa werden (ich)?",
@@ -57,17 +37,7 @@ module.exports = {
         ],
         "werden → würde."
       ],
-      [
-        3,
-        "Jak se řekne „Mohl bych se zeptat?“",
-        "Könnte ich fragen?",
-        [
-          "Kann ich fragen?",
-          "Konnte ich fragen?",
-          "Könnte ich fragen würde?"
-        ],
-        "Könnte – zdvořilost."
-      ],
+      [3,"Přelož zdvořilou otázku „Mohl bych se zeptat?“ s tvarem Konjunktivu II.","Könnte ich fragen?",["Kann ich fragen?","Konnte ich fragen?","Könnte ich fragen würde?"],"„Könnte“ je tvar Konjunktivu II slovesa können, zde vyjadřuje zdvořilou žádost."],
       [
         4,
         "Co znamená An deiner Stelle würde ich lernen?",
@@ -90,17 +60,7 @@ module.exports = {
         ],
         "müssen → müsste."
       ],
-      [
-        4,
-        "Jak se u slabých sloves tvoří Konjunktiv II nejčastěji?",
-        "würde + infinitiv",
-        [
-          "kmen + -te",
-          "ge- + kmen + -t",
-          "kmen + -st"
-        ],
-        "würde machen, würde spielen."
-      ],
+      [4,"Který opisný tvar konjunktivu II využiješ pro ich u slabých sloves, když chceš odlišit přání od préterita?","würde + infinitiv",["kmen + -te","ge- + kmen + -t","kmen + -st"],"Opis ich würde spielen zřetelně vyjadřuje konjunktiv II. Jednoduchý tvar ich spielte může současně označovat préteritum."],
       [
         5,
         "Jak se řekne „Kdybych měl víc času, cestoval bych“?",
@@ -123,17 +83,7 @@ module.exports = {
         ],
         "wäre – byl bych."
       ],
-      [
-        5,
-        "Doplň: Wenn er käme, ... wir glücklich. (sein)",
-        "wären",
-        [
-          "waren",
-          "sind",
-          "würden"
-        ],
-        "wir wären."
-      ]
+      [5,"Doplň konjunktiv II slovesa sein: „Wenn er käme, … wir glücklich.“","wären",["waren","sind","würden"],"Nereálnou podmínku nebo přání vyjádříme tvarem wären od slovesa sein."]
     ],
     "nj-9-passiv": [
       [
@@ -158,39 +108,9 @@ module.exports = {
         ],
         "passiv přítomný."
       ],
-      [
-        1,
-        "Co znamená Das Essen wird gekocht?",
-        "Jídlo se vaří.",
-        [
-          "Jídlo se uvařilo.",
-          "Jídlo je uvařené.",
-          "Jídlo se bude vařit."
-        ],
-        "wird gekocht."
-      ],
-      [
-        2,
-        "Doplň: Der Kuchen ... gebacken.",
-        "wird",
-        [
-          "ist",
-          "hat",
-          "werden"
-        ],
-        "der Kuchen – jednotné číslo."
-      ],
-      [
-        2,
-        "Doplň: Die Blumen ... gegossen.",
-        "werden",
-        [
-          "wird",
-          "ist",
-          "hat"
-        ],
-        "die Blumen – množné číslo."
-      ],
+      [1,"Co znamená Das Essen wird gekocht?","Jídlo se vaří.",["Jídlo se uvařilo.","Jídlo je uvařené.","Jídlo se bude vařit."],"„Wird“ s příčestím „gekocht“ zde tvoří přítomný čas trpného rodu: jídlo se právě vaří."],
+      [2,"Doplň dějový trpný rod v přítomném čase: „Der Kuchen … gebacken.“ (Koláč se peče.)","wird",["ist","hat","werden"],"Dějový trpný rod používá tvar slovesa werden a příčestí minulé: „Der Kuchen wird gebacken.“"],
+      [2,"Doplň dějový trpný rod v přítomném čase: „Die Blumen … gegossen.“ (Květiny se zalévají.)","werden",["wird","ist","hat"],"Dějový trpný rod používá tvar slovesa werden a příčestí minulé: „Die Blumen werden gegossen.“"],
       [
         3,
         "Jak se řekne „Ta kniha byla napsána novinářem“?",
@@ -213,17 +133,7 @@ module.exports = {
         ],
         "von + dativ."
       ],
-      [
-        4,
-        "Jak se tvoří perfekt pasiva?",
-        "ist + Partizip II + worden",
-        [
-          "hat + Partizip II + geworden",
-          "ist + Partizip II + geworden",
-          "wurde + Partizip II + sein"
-        ],
-        "Das Haus ist gebaut worden."
-      ],
+      [4,"Jak se tvoří perfekt dějového trpného rodu pro podmět „das Haus“?","ist + Partizip II + worden",["hat + Partizip II + geworden","ist + Partizip II + geworden","wurde + Partizip II + sein"],"V jednotném čísle užijeme ist, příčestí minulé a worden: Das Haus ist gebaut worden."],
       [
         4,
         "Doplň: Das Problem ... gelöst worden.",
@@ -268,17 +178,7 @@ module.exports = {
         ],
         "wurde + Partizip II."
       ],
-      [
-        5,
-        "Která předložka označuje prostředek v pasivu?",
-        "mit",
-        [
-          "von",
-          "für",
-          "ohne"
-        ],
-        "mit + dativ – nástroj."
-      ]
+      [5,"Doplň předložku označující použitý nástroj: „Das Brot wird … einem Messer geschnitten“ (Chléb se krájí nožem).","mit",["von","für","ohne"],"Nástroj vyjadřuje předložka mit s dativem: mit einem Messer."]
     ],
     "nj-9-relativsaetze": [
       [
@@ -303,17 +203,7 @@ module.exports = {
         ],
         "den – akuzativ."
       ],
-      [
-        2,
-        "Jaké vztažné zájmeno pro die ve 3. pádě?",
-        "der",
-        [
-          "die",
-          "den",
-          "dem"
-        ],
-        "die Frau, der ich helfe."
-      ],
+      [2,"Doplň vztažné zájmeno v dativu: „die Frau, … ich helfe“.","der",["die","den","dem"],"Vztažné zájmeno odkazuje na die Frau a ve vztažné větě je v dativu. Správně: „die Frau, der ich helfe“."],
       [
         2,
         "Doplň: Die Kinder, ... dort spielen, sind laut.",
@@ -391,17 +281,7 @@ module.exports = {
         ],
         "denen – dativ plurál."
       ],
-      [
-        5,
-        "Kde stojí časované sloveso ve vztažné větě?",
-        "na konci věty",
-        [
-          "hned po vztažném zájmenu",
-          "na začátku věty",
-          "za podmětem ve infinitivu"
-        ],
-        "…, der dort steht."
-      ],
+      [5,"Kde obvykle stojí časované sloveso v jednoduché německé vztažné větě, například ve spojení „der Mann, der dort …“?","na konci věty",["bezprostředně po vztažném zájmenu","před vztažným zájmenem","před podstatným jménem „Mann“"],"Ve spojení „der Mann, der dort steht“ stojí časovaný tvar „steht“ na konci vztažné věty."],
       [
         5,
         "Jak se řekne „Auto, které stojí před domem“?",
@@ -421,61 +301,11 @@ module.exports = {
       [2,"Jak se německy řekne „elektřina“?","der Strom",["die Energie","die Leitung","der Akku"],"Der Strom může znamenat elektrický proud. Ve spojení Strom sparen jde o šetření elektřinou."],
       [2,"Jak se německy řekne „skleníkový plyn“?","das Treibhausgas",["der Smog","der Staub","die Abgase"],"„das Treibhausgas“ znamená „skleníkový plyn“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Treibhausgase“."],
       [2,"Které německé slovo kromě der Wald označuje hospodářsky využívaný les?","der Forst",["die Heide","der Hain","die Flur"],"„der Forst“ znamená „les jinak než der wald“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Forste“."],
-      [
-        3,
-        "Co znamená der Klimawandel?",
-        "změna klimatu",
-        [
-          "změna počasí",
-          "skleníkový efekt",
-          "znečištění ovzduší"
-        ],
-        "der Klimawandel."
-      ],
-      [
-        3,
-        "Co znamená die Mülltrennung?",
-        "třídění odpadu",
-        [
-          "sběr odpadu",
-          "spalovna",
-          "skládka"
-        ],
-        "die Mülltrennung."
-      ],
-      [
-        4,
-        "Co znamená Energie sparen?",
-        "šetřit energií",
-        [
-          "vyrábět energii",
-          "spotřebovat energii",
-          "měřit energii"
-        ],
-        "Energie sparen."
-      ],
-      [
-        4,
-        "Co znamená die Sonnenenergie?",
-        "sluneční energie",
-        [
-          "větrná energie",
-          "vodní energie",
-          "jaderná energie"
-        ],
-        "die Sonnenenergie."
-      ],
-      [
-        4,
-        "Co znamená umweltfreundlich?",
-        "šetrný k životnímu prostředí",
-        [
-          "nebezpečný pro prostředí",
-          "hlučný",
-          "recyklovaný"
-        ],
-        "umweltfreundlich."
-      ],
+      [3,"Co znamená der Klimawandel?","změna klimatu",["změna počasí","skleníkový efekt","znečištění ovzduší"],"„Das Klima“ je podnebí a „der Wandel“ změna. „Der Klimawandel“ tedy znamená změnu klimatu."],
+      [3,"Co znamená die Mülltrennung?","třídění odpadu",["sběr odpadu","spalovna","skládka"],"„Die Mülltrennung“ je třídění odpadu. Sloveso „trennen“ znamená oddělovat."],
+      [4,"Co znamená Energie sparen?","šetřit energií",["vyrábět energii","spotřebovat energii","měřit energii"],"„Sparen“ znamená šetřit. Spojení „Energie sparen“ přeložíme jako šetřit energií."],
+      [4,"Co znamená die Sonnenenergie?","sluneční energie",["větrná energie","vodní energie","jaderná energie"],"„Die Sonne“ znamená slunce, proto je „die Sonnenenergie“ sluneční energie."],
+      [4,"Co znamená umweltfreundlich?","šetrný k životnímu prostředí",["nebezpečný pro prostředí","hlučný","recyklovaný"],"„Die Umwelt“ je životní prostředí. Přídavné jméno „umweltfreundlich“ vyjadřuje šetrnost k životnímu prostředí."],
       [
         5,
         "Jak se řekne „Musíme chránit životní prostředí“?",
@@ -487,17 +317,7 @@ module.exports = {
         ],
         "infinitiv na konci."
       ],
-      [
-        5,
-        "Co znamená der Treibhauseffekt?",
-        "skleníkový efekt",
-        [
-          "kyselý déšť",
-          "ozonová díra",
-          "globální ochlazování"
-        ],
-        "der Treibhauseffekt."
-      ],
+      [5,"Co znamená der Treibhauseffekt?","skleníkový efekt",["kyselý déšť","ozonová díra","globální ochlazování"],"„Das Treibhaus“ znamená skleník, „der Treibhauseffekt“ je tedy skleníkový efekt."],
       [
         5,
         "Co znamená Müll vermeiden?",

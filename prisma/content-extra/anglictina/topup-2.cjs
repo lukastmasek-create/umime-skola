@@ -58,7 +58,7 @@ module.exports = {
       [3,"Doplň (minulost): He … at school yesterday.","was",["were","is","be"],"He was."]
     ],
     "aj-have-got": [
-      [1,"Doplň: I … a dog.","have got",["has got","have","is got"],"I have got."],
+      [1,"Doplň dvouslovnou britskou vazbu pro vlastnictví ve větě „I … a dog.“","have got",["has got","have","is got"],"S I použijeme have got. Samotné have je správné také, ale tvoří jen jedno slovo."],
       [1,"Doplň: She … a brother.","has got",["have got","got has","is got"],"She has got."],
       [2,"Doplň: They … two cats.","have got",["has got","got have","are got"],"They have got."],
       [3,"Doplň (záporně): We … any money.","haven't got",["hasn't got","don't got","isn't got"],"We haven't got."]
@@ -67,7 +67,7 @@ module.exports = {
       [1,"Doplň: I … swim.","can",["cans","am can","to can"],"Can + základní tvar."],
       [1,"Doplň: She … speak French.","can",["cans","can't to","is can"],"She can speak."],
       [2,"Doplň (záporně): He … ride a bike.","can't",["doesn't can","isn't can","no can"],"Can't = nemůže."],
-      [3,"Otázka: … you play football?","Can",["Do","Are","Is"],"Can you…? = umíš…?"]
+      [3,"Doplň modální sloveso podle českého významu „Umíš hrát fotbal?“: „… you play football?“","Can",["Do","Are","Is"],"Otázku na schopnost začínáme slovem Can. Can you play football?"]
     ],
     "aj-days-months-time": [
       [1,"Jak se řekne anglicky 'pondělí'?","Monday",["Sunday","Friday","Tuesday"],"Monday = pondělí."],
@@ -77,11 +77,11 @@ module.exports = {
       [3,"Jak se řekne anglicky 'včera'?","yesterday",["tomorrow","today","tonight"],"Yesterday = včera."]
     ],
     "aj-prepositions": [
-      [1,"Doplň: The book is … the table.","on",["in","at","under"],"On = na povrchu."],
-      [1,"Doplň: The cat is … the box.","in",["on","at","behind"],"In = uvnitř."],
-      [2,"Doplň: The ball is … the chair.","under",["in","on","between"],"Under = pod."],
-      [2,"Doplň: The shop is … the school.","next to",["under","inside","into"],"Next to = vedle."],
-      [3,"Doplň: She is … the door.","behind",["between","under","above"],"Behind = za."]
+      [1,"Vyjádři „Kniha je na stole.“: „The book is … the table.“","on",["in","at","under"],"Poloze „na povrchu stolu“ odpovídá on: The book is on the table."],
+      [1,"Vyjádři „Kočka je uvnitř krabice.“: „The cat is … the box.“","in",["on","at","behind"],"Poloze „uvnitř krabice“ odpovídá in: The cat is in the box."],
+      [2,"Vyjádři „Míč je pod židlí.“: „The ball is … the chair.“","under",["in","on","between"],"Poloze „pod židlí“ odpovídá under: The ball is under the chair."],
+      [2,"Vyjádři „Obchod je vedle školy.“: „The shop is … the school.“","next to",["under","inside","into"],"Poloze „hned vedle školy“ odpovídá next to: The shop is next to the school."],
+      [3,"Vyjádři „Je za dveřmi.“: „She is … the door.“","behind",["between","under","above"],"Poloze „za dveřmi“ odpovídá behind: She is behind the door."]
     ]
   }
 };

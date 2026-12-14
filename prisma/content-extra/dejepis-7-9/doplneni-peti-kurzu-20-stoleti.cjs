@@ -35,17 +35,7 @@ module.exports = {
         ],
         "Kramář."
       ],
-      [
-        1,
-        "Které země uznaly ČSR v roce 1918?",
-        "dohodové mocnosti",
-        [
-          "Německo a Rakousko",
-          "Rusko a Maďarsko",
-          "Itálie a Španělsko"
-        ],
-        "Dohoda."
-      ],
+      [1,"Která skupina zemí postupně uznávala roku 1918 v Paříži působící Československou národní radu?","Francie, Velká Británie a Itálie",["Německo, Rakousko-Uhersko a Osmanská říše","Španělsko, Švýcarsko a Švédsko","Portugalsko, Dánsko a Norsko"],"Francie, Velká Británie a Itálie postupně uznávaly Československou národní radu. To pomohlo její přeměně v prozatímní vládu."],
       [
         1,
         "Kdo byl prvním předsedou vlády ČSR?",
@@ -57,17 +47,7 @@ module.exports = {
         ],
         "Kramář."
       ],
-      [
-        4,
-        "Co byla Martinská deklarace?",
-        "slovenská deklarace o připojení k ČSR",
-        [
-          "mírová smlouva",
-          "ústava",
-          "vojenská dohoda"
-        ],
-        "Martin 1918."
-      ],
+      [4,"Co vyjadřovala Martinská deklarace z 30. října 1918?","vůli slovenských představitelů ke společnému státu s Čechy",["odmítnutí společného státu s Čechy","vyhlášení samostatného Uherska","obnovení habsburské monarchie"],"Slovenská národní rada se v Martině přihlásila ke společnému státu s Čechy. Nešlo o vyhlášení samostatného Slovenska."],
       [
         4,
         "Kdo byl Vavro Šrobár?",
@@ -90,39 +70,9 @@ module.exports = {
         ],
         "Pozemková reforma 1919."
       ],
-      [
-        5,
-        "Co je to parlamentní demokracie?",
-        "vláda voleného parlamentu",
-        [
-          "vláda panovníka",
-          "vláda armády",
-          "vláda církve"
-        ],
-        "Parlamentní demokracie."
-      ],
-      [
-        5,
-        "Kdy byla přijata Ústava ČSR?",
-        "29. února 1920",
-        [
-          "28. října 1918",
-          "1. ledna 1919",
-          "15. března 1939"
-        ],
-        "29. 2. 1920."
-      ],
-      [
-        5,
-        "Co je to národnostní menšina?",
-        "menší národ žijící ve státě",
-        [
-          "politická strana",
-          "církevní obec",
-          "správní okres"
-        ],
-        "Menšina."
-      ]
+      [5,"Co je znakem parlamentní demokracie, jak ji upravovala československá ústava z roku 1920?","Vláda se odpovídá volené Poslanecké sněmovně.",["Prezidentský úřad se dědí.","Ministři jsou ve funkci doživotně.","Poslanci jsou jmenováni panovníkem."],"Vláda prováděla výkonnou politiku a odpovídala se Poslanecké sněmovně. Parlament tedy nebyl totéž co vláda."],
+      [5,"Kdy přijalo Národní shromáždění definitivní ústavní listinu první Československé republiky?","29. února 1920",["28. října 1918","13. listopadu 1918","30. října 1918"],"Ústavní listinu přijalo Národní shromáždění 29. února 1920. Před ní platila od roku 1918 prozatímní ústava."],
+      [5,"Co znamená, že určitá národnostní skupina tvoří ve státě menšinu?","V daném státě je početně menší než většinová populace a má vlastní národnostní identitu.",["Je vždy nejmenším národem na světě.","Její příslušníci nikdy nemohou mít občanství daného státu.","Musí jít výhradně o návštěvníky ze zahraničí."],"Menšinové postavení se posuzuje ve vztahu k obyvatelům daného státu. Nerozhoduje celkový počet lidí této národnosti ve světě."]
     ],
     "dej-9-mezivalecne-csr": [
       [
@@ -147,17 +97,7 @@ module.exports = {
         ],
         "Zlín."
       ],
-      [
-        1,
-        "Která strana byla nejsilnější v první republice?",
-        "agrární strana",
-        [
-          "komunistická strana",
-          "národně demokratická strana",
-          "sociální demokracie"
-        ],
-        "Agrárníci."
-      ],
+      [1,"Která strana získala při volbách roku 1935 nejvíce mandátů v československé Poslanecké sněmovně?","agrární strana",["Sudetoněmecká strana","Komunistická strana Československa","Československá strana lidová"],"Agrární strana získala 45 poslaneckých mandátů. Sudetoněmecká strana měla více hlasů, ale jen 44 mandátů."],
       [
         2,
         "Kdo byl Antonín Švehla?",
@@ -213,17 +153,7 @@ module.exports = {
         ],
         "Hrad."
       ],
-      [
-        5,
-        "Kdo byl Jan Masaryk?",
-        "ministr zahraničí, syn prezidenta",
-        [
-          "generál",
-          "architekt",
-          "spisovatel"
-        ],
-        "Jan Masaryk."
-      ],
+      [5,"Jakou diplomatickou funkci zastával Jan Masaryk za první republiky od roku 1925?","československý vyslanec v Londýně",["první československý ministr zahraničí","první prezident Československa","předseda britské vlády"],"Jan Masaryk, syn prvního prezidenta, působil v Londýně jako vyslanec. Ministrem zahraničí se stal až v době exilu za druhé světové války."],
       [
         4,
         "Co je to župa?",
@@ -637,28 +567,8 @@ module.exports = {
         ],
         "Pražské jaro."
       ],
-      [
-        3,
-        "Kdo byl prvním tajemníkem KSČ v roce 1968?",
-        "Alexander Dubček",
-        [
-          "Gustáv Husák",
-          "Antonín Novotný",
-          "Klement Gottwald"
-        ],
-        "Dubček."
-      ],
-      [
-        3,
-        "Co bylo hnutí 2000 slov?",
-        "manifest reformních komunistů 1968",
-        [
-          "petice za svobodu",
-          "program vlády",
-          "ústava"
-        ],
-        "2000 slov."
-      ],
+      [3,"Kdo v lednu 1968 vystřídal Antonína Novotného ve funkci prvního tajemníka ÚV KSČ?","Alexander Dubček",["Gustáv Husák","Ludvík Svoboda","Klement Gottwald"],"V lednu 1968 byl zvolen Alexander Dubček. Antonín Novotný zůstal ještě do března prezidentem."],
+      [3,"Čím bylo prohlášení Dva tisíce slov, které v roce 1968 napsal Ludvík Vaculík?","manifestem vyzývajícím občany k podpoře reforem",["zákonem o zřízení Státní bezpečnosti","programem KSČ z doby únorového převratu","textem ústavy samostatné České republiky"],"Spisovatel Ludvík Vaculík napsal manifest Dva tisíce slov, který vybízel občany k většímu zapojení do reforem."],
       [
         4,
         "Co je disent?",
@@ -681,17 +591,7 @@ module.exports = {
         ],
         "Husák 1975."
       ],
-      [
-        4,
-        "Co byla normalizační prověrka?",
-        "vyhazov z práce pro nesouhlas s režimem",
-        [
-          "povýšení",
-          "odchod do důchodu",
-          "změna bydliště"
-        ],
-        "Prověrky."
-      ],
+      [4,"Co bylo cílem politických prověrek v KSČ na počátku normalizace?","posoudit politické postoje členů a rozhodovat o jejich dalším členství",["vybrat vítěze svobodných parlamentních voleb","připravit rozdělení Československa na dva státy","vybrat uchazeče o členství v Evropské unii"],"Posuzovaly se politické postoje členů strany. Vyloučení ze strany či ztráta zaměstnání byly možnými následky, nikoli definicí prověrky."],
       [
         4,
         "Co je samizdat?",

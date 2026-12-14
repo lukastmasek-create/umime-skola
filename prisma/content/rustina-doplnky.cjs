@@ -107,7 +107,7 @@ module.exports = {
       qs: [
         [1,"Jak se rusky řekne: nemocnice?","больница",["здоровый","болеть","голова"],"nemocnice = больница."],
         [1,"Jak se rusky řekne: lékař?","врач",["больница","голова","кашель"],"lékař = врач."],
-        [1,"Jak se rusky řekne: horečka?","температура",["грипп","кашель","лекарство"],"horečka = температура."],
+        [1,"Jak se rusky řekne „vysoká teplota“ u nemocného člověka?","высокая температура",["грипп","кашель","лекарство"],"Температура znamená teplota, vysokou teplotu vyjádříme přídavným jménem высокая."],
         [2,"Jak se rusky řekne: kašel?","кашель",["врач","здоровый","больница"],"kašel = кашель."],
         [2,"Jak se rusky řekne: bolet?","болеть",["голова","больница","кашель"],"bolet = болеть."],
         [2,"Jak se rusky řekne: nemocný?","больной",["грипп","голова","здоровый"],"nemocný = больной."],
@@ -117,7 +117,7 @@ module.exports = {
         [4,"Jak se rusky řekne: chřipka?","грипп",["здоровый","болеть","врач"],"chřipka = грипп."],
         [4,"Co znamená больница?","nemocnice",["lékař","chřipka","horečka"],"больница = nemocnice."],
         [4,"Co znamená врач?","lékař",["nemocnice","hlava","nemocný"],"врач = lékař."],
-        [5,"Co znamená температура?","horečka",["lék","lékař","kašel"],"температура = horečka."],
+        [5,"Co v rozhovoru o nemoci znamená věta „У меня температура“?","Mám zvýšenou teplotu.",["Beru lék.","Jdu k lékaři.","Kašlu."],"Samotné температура je teplota. V tomto běžném spojení mluvčí říká, že má zvýšenou teplotu."],
         [5,"Co znamená кашель?","kašel",["hlava","bolet","nemocnice"],"кашель = kašel."],
         [5,"Co znamená болеть?","bolet",["zdravý","horečka","lékař"],"болеть = bolet."],
       ],

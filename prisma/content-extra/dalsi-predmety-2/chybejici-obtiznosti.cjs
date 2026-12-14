@@ -43,17 +43,7 @@ module.exports = { extra: {
     ]
   ],
   "rj-rodina-a-skola": [
-    [
-      5,
-      "Doplň rusky: У меня нет … (knihy).",
-      "книги",
-      [
-        "книга",
-        "книгу",
-        "книгой"
-      ],
-      "Po нет se používá druhý pád: книги."
-    ]
+    [5,"Jak rusky vyjádříš „Nemám knihu“ v jednotném čísle? Doplň: „У меня нет …“","книги",["книга","книгу","книгой"],"Zápor s нет vyžaduje druhý pád. Od книга má druhý pád jednotného čísla tvar книги."]
   ],
   "mat-rovnice": [
     [
@@ -95,17 +85,7 @@ module.exports = { extra: {
     ]
   ],
   "prir-ekosystemy": [
-    [
-      5,
-      "Co se může stát, když z potravního řetězce zmizí vrcholový predátor?",
-      "počet jeho kořisti může vzrůst a změnit rovnováhu",
-      [
-        "všechny rostliny okamžitě zmizí",
-        "zvýší se množství slunečního světla",
-        "všichni rozkladači přestanou existovat"
-      ],
-      "Úbytek predátora může spustit změny početnosti dalších organismů."
-    ]
+    [5,"V potravním řetězci ubude predátor, který běžně loví býložravce. Jaký následek lze očekávat, pokud se zvýší počet býložravců?","býložravci mohou spást více rostlin",["rostliny se přestanou stávat potravou","žádný býložravec už nebude potřebovat potravu","všichni býložravci se stanou predátory"],"Při menším tlaku predátora může přežít více býložravců. Ti pak mohou silněji omezovat porost rostlin."]
   ],
   "obc-lidska-prava": [
     [

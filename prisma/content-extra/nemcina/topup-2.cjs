@@ -2,7 +2,7 @@
 module.exports = {
   extra: {
     "nj-hallo-begruessung": [
-      [1,"Jak se řekne německy 'Jmenuji se Petr'?","Ich heiße Peter.",["Ich bin Peter Name.","Ich Peter heiße.","Peter ist mich."],"Ich heiße = jmenuji se."],
+      [1,"Jak německy řekneš „Jmenuji se Petr“, když zachováš jméno v původní podobě?","Ich heiße Petr.",["Ich bin Petr Name.","Ich Petr heiße.","Petr ist mich."],"Po ich heiße následuje jméno mluvčího. Vlastní jméno Petr není nutné překládat na Peter."],
       [1,"Jak se řekne německy 'Jak se máš?'","Wie geht es dir?",["Wie heißt du?","Wo wohnst du?","Wie alt bist du?"],"Wie se ptá „jak“. Zájmeno dir je důvěrné oslovení jedné osoby, při vykání by se použilo Ihnen."],
       [2,"Jak se řekne německy 'Odkud jsi?'","Woher kommst du?",["Wo wohnst du?","Wer bist du?","Wann kommst du?"],"Woher = odkud."],
       [2,"Jak se řekne německy 'Těší mě'?","Freut mich.",["Tschüss.","Danke.","Bitte."],"Kratší Freut mich zastupuje větu Es freut mich, tedy „Těší mě to“. Hodí se při představování."],
@@ -70,19 +70,19 @@ module.exports = {
       [1,"Který určitý člen patří k mužskému rodu v 1. pádě jednotného čísla?","der",["die","das","den"],"Ke jménu mužského rodu v 1. pádě jednotného čísla patří určitý člen der: der Mann."],
       [1,"Který určitý člen patří k ženskému rodu v 1. pádě jednotného čísla?","die",["der","das","den"],"V 1. pádě jednotného čísla má ženský rod určitý člen die: die Frau."],
       [2,"Který určitý člen patří ke střednímu rodu v 1. pádě jednotného čísla?","das",["der","die","den"],"V 1. pádě jednotného čísla patří ke střednímu rodu určitý člen das: das Kind."],
-      [2,"Množné číslo členu v nominativu:","die",["der","das","den"],"Die (pl.)."],
-      [3,"Člen 'der Tisch' (stůl) je:","der",["die","das","den"],"Der Tisch – mužský rod."],
-      [3,"Člen 'die Lampe' (lampa) je:","die",["der","das","den"],"Die Lampe – ženský rod."],
-      [4,"Člen 'das Kind' (dítě) je:","das",["der","die","den"],"Das Kind – střední rod."],
-      [4,"Člen 'die Kinder' (děti) je:","die",["der","das","den"],"Die Kinder – množné číslo."],
+      [2,"Jaký tvar má určitý člen v nominativu množného čísla?","die",["der","das","den"],"V 1. pádě množného čísla je určitý člen „die“ u všech rodů, například „die Bücher“."],
+      [3,"Který určitý člen v prvním pádě doplníš na začátku věty „… Tisch steht am Fenster.“?","Der",["Die","Das","Den"],"V prvním pádě jednotného čísla použijeme der Tisch. Na začátku věty píšeme člen s velkým počátečním písmenem."],
+      [3,"Který určitý člen v prvním pádě doplníš na začátku věty „… Lampe leuchtet.“?","Die",["Der","Das","Den"],"V prvním pádě jednotného čísla použijeme die Lampe. Na začátku věty píšeme člen s velkým počátečním písmenem."],
+      [4,"Který určitý člen v prvním pádě doplníš na začátku věty „… Kind schläft.“?","Das",["Der","Die","Den"],"V prvním pádě jednotného čísla použijeme das Kind. Na začátku věty píšeme člen s velkým počátečním písmenem."],
+      [4,"Který určitý člen v prvním pádě doplníš na začátku věty „… Kinder spielen im Garten.“?","Die",["Der","Das","Den"],"V prvním pádě množného čísla použijeme die Kinder. Na začátku věty píšeme člen s velkým počátečním písmenem."],
       [5,"Člen 'der Hund' (pes) v akuzativu:","den",["der","dem","des"],"Den Hund – akuzativ m."]
     ],
     "nj-verben-praesens": [
       [1,"Přítomný čas 'ich spiele' – infinitiv je:","spielen",["spielt","spiel","gespielt"],"U tvaru ich spiele vyměň osobní zakončení -e za infinitivní -en: spielen."],
       [1,"Přítomný čas 'du machst' – infinitiv:","machen",["macht","machst","gemacht"],"Ve tvaru du machst odděl zakončení -st. Ke zbývající části mach- připoj -en."],
-      [2,"Přítomný čas 'er geht' (gehen) – tvar:","geht",["gehe","gehst","gehen"],"Er geht."],
+      [2,"Doplň přítomný čas oznamovacího způsobu od gehen pro er: „Er … zur Schule.“","geht",["gehe","gehst","gehen"],"K zájmenu er patří tvar geht: Er geht zur Schule."],
       [2,"Přítomný čas 'wir lernen' – infinitiv:","lernen",["lernt","lerne","gelernt"],"Tvar pro wir se u tohoto slovesa shoduje s infinitivem. Odeber tedy jen zájmeno wir."],
-      [3,"Přítomný čas 'ihr spielt' – infinitiv:","spielen",["spiel","spielt","gespielt"],"Ihr spielt."],
+      [3,"Přítomný čas 'ihr spielt' – infinitiv:","spielen",["spiel","spielt","gespielt"],"Ve tvaru ihr spielt je koncovka -t. Základní tvar slovesa je spielen."],
       [3,"Přítomný čas 'sie lesen' – infinitiv:","lesen",["lese","liest","gelesen"],"Sie lesen."],
       [4,"Vyber správný tvar slovesa sehen v přítomném čase oznamovacím: „on vidí“.","er sieht",["er sehe","er sehst","er sehen"],"U sehen se ve tvaru pro er mění e na ie. Přidáním koncovky -t vznikne sieht."],
       [4,"Jak vyjádříš „já mám“ v přítomném čase slovesa haben?","ich habe",["ich hast","ich hat","ich haben"],"Sloveso haben má v první osobě jednotného čísla koncovku -e, proto ich habe."],

@@ -4,16 +4,16 @@ module.exports = { extra: {
     [1, "Kolik autonomních společenství má Španělsko?", "17", ["10", "25", "50"], "17 autonomních společenství."],
     [1, "Který oceán omývá severozápad Španělska?", "Atlantský oceán", ["Tichý oceán", "Indický oceán", "Severní ledový oceán"], "Atlantik – Galicie."],
     [1, "Jaká je měna ve Španělsku?", "euro", ["peseta", "dolar", "libra"], "od roku 2002 euro."],
-    [1, "Který stát leží na Pyrenejském poloostrově vedle Španělska?", "Portugalsko", ["Francie", "Itálie", "Řecko"], "Portugalsko – západ."],
+    [1,"Se kterým státem má pevninské Španělsko na západě dlouhou společnou hranici?","Portugalsko",["Francie","Itálie","Řecko"],"Na západě Pyrenejského poloostrova sousedí Španělsko s Portugalskem. Francie sousedí se Španělskem na severovýchodě."],
 
     [2, "Který malíř je známý obrazy s roztavenými hodinami?", "Salvador Dalí", ["Pablo Picasso", "Diego Velázquez", "Francisco Goya"], "Dalí – surrealismus."],
-    [2, "Který španělský režisér natočil film „Všichni o mé matce“?", "Pedro Almodóvar", ["Luis Buñuel", "Alejandro Amenábar", "Carlos Saura"], "Almodóvar."],
-    [2, "Který sport je ve Španělsku nejpopulárnější?", "fotbal", ["basketbal", "tenis", "cyklistika"], "fotbal – La Liga."],
+    [2,"Který španělský režisér natočil film „Vše o mé matce“ (Todo sobre mi madre)?","Pedro Almodóvar",["Luis Buñuel","Alejandro Amenábar","Carlos Saura"],"Film Vše o mé matce režíroval Pedro Almodóvar."],
+    [2,"Ve kterém sportu proti sobě v soutěži LaLiga nastupují Real Madrid a FC Barcelona?","fotbal",["basketbal","tenis","cyklistika"],"LaLiga je španělská fotbalová soutěž. Tyto kluby se v ní utkávají ve fotbale."],
 
     [3, "Který region má vlastní jazyk baskičtinu?", "Baskicko", ["Katalánsko", "Galicie", "Andalusie"], "euskera – Baskicko."],
-    [3, "Který ostrovní region leží u pobřeží Afriky?", "Kanárské ostrovy", ["Baleárské ostrovy", "Azory", "Madeira"], "Kanáry – u Maroka."],
+    [3,"Ke kterému španělskému souostroví u afrického pobřeží patří Tenerife?","Kanárské ostrovy",["Baleárské ostrovy","Azory","Madeira"],"Tenerife patří ke Kanárským ostrovům. Madeira leží také u afrických břehů, ale patří Portugalsku."],
 
-    [4, "Kdo napsal Dona Quijota?", "Miguel de Cervantes", ["Federico García Lorca", "Lope de Vega", "Antonio Machado"], "Cervantes – 1605."],
+    [4,"Kdo napsal Dona Quijota?","Miguel de Cervantes",["Federico García Lorca","Lope de Vega","Antonio Machado"],"Dona Quijota napsal Miguel de Cervantes. První díl vyšel roku 1605, druhý roku 1615."],
 
     [5, "Který malíř namaloval „Las Meninas“?", "Diego Velázquez", ["Pablo Picasso", "Salvador Dalí", "Bartolomé Murillo"], "Velázquez – dvorní malíř."],
     [5, "Co je „La Tomatina“?", "festival házení rajčat v Buñolu", ["běh s býky v Pamploně", "pouť do Santiaga", "velikonoční procesí"], "Buñol – rajčata."],
@@ -24,7 +24,7 @@ module.exports = { extra: {
   "es-cestovani-konverzace": [
     [1, "Jak se španělsky řekne „peníze“?", "el dinero", ["el billete", "el pasaporte", "la maleta"], "dinero – peníze."],
     [1, "Jak se španělsky řekne „letenka“?", "el billete de avión", ["el billete de tren", "la tarjeta", "el pasaporte"], "billete de avión."],
-    [1, "Co znamená „el viaje“?", "cesta", ["výlet", "jízdenka", "nádraží"], "viaje – cesta."],
+    [1,"Co znamená „el viaje“?","cesta",["kufr","jízdenka","nádraží"],"„El viaje“ znamená cesta, případně výlet."],
     [1, "Jak se španělsky řekne „dovolená“?", "las vacaciones", ["el trabajo", "el fin de semana", "la semana"], "vacaciones – dovolená."],
     [1, "Jak se španělsky řekne „turista“?", "el turista", ["el viajero", "el guía", "el pasajero"], "turista – turista."],
     [1, "Jak se španělsky řekne „kde“?", "dónde", ["cuándo", "cómo", "quién"], "dónde – kde."],

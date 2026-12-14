@@ -2,11 +2,11 @@
 module.exports = {
   extra: {
     "rj-azbuka": [
-      [1,"Které písmeno je v ruské azbuce?","Ж",["Ч","Q","Ő"],"Ж je ruské písmeno."],
-      [1,"Jak se čte písmeno 'Ш'?","š",["č","ž","ř"],"Ш = š."],
-      [2,"Jak se čte písmeno 'Ц'?","c",["č","š","ch"],"Ц = c."],
-      [2,"Jak se čte písmeno 'Щ'?","šč",["šť","č","ž"],"Щ = šč."],
-      [3,"Jak se čte písmeno 'Й'?","j (krátké)",["i","ý","ň"],"Й = krátké j."]
+      [1,"Které z uvedených písmen ruské azbuky se v českém přepisu píše jako ž?","Ж",["Ч","Ш","Ц"],"Do ruské azbuky patří Ж i Ч, ale jako ž přepisujeme jen Ж. Písmenu Ч odpovídá č."],
+      [1,"Jak se písmeno „Ш“ obvykle přepisuje do češtiny malými písmeny?","š",["č","ž","ř"],"V českém přepisu odpovídá písmenu Ш podoba „š“, například Шура → Šura."],
+      [2,"Jak se písmeno „Ц“ obvykle přepisuje do češtiny malými písmeny?","c",["č","š","ch"],"V českém přepisu odpovídá písmenu Ц podoba „c“, například царь → car."],
+      [2,"Která podoba v českém přepisu odpovídá poslednímu písmenu ruského slova „борщ“?","šč",["šť","č","ž"],"V českém přepisu odpovídá písmenu Щ podoba „šč“, například борщ → boršč. Tento pravopisný přepis není přesným návodem k výslovnosti."],
+      [3,"Jak se písmeno „Й“ obvykle přepisuje do češtiny malými písmeny?","j",["i","ý","ň"],"V českém přepisu odpovídá písmenu Й podoba „j“, například май → maj."]
     ],
     "rj-privet-poznakomimsja": [
       [1,"Jak se rusky řekne 'Dobrý den' (formálně)?","Здравствуйте",["Пока","Спасибо","Извините"],"Здравствуйте = dobrý den."],
@@ -30,7 +30,7 @@ module.exports = {
       [3,"Jak se rusky řekne 'teta'?","тётя",["дядя","бабушка","сестра"],"Тётя = teta."]
     ],
     "rj-zhivotnye": [
-      [1,"Jak se rusky řekne 'ptáček'?","птица",["рыба","кошка","собака"],"Птица = pták."],
+      [1,"Jak se rusky řekne „pták“?","птица",["рыба","кошка","собака"],"Птица je pták. Pro zdrobnělinu „ptáček“ se používá také птичка."],
       [1,"Jak se rusky řekne 'ryba'?","рыба",["птица","кошка","лошадь"],"Рыба = ryba."],
       [2,"Jak se rusky řekne 'zajíc'?","заяц",["волк","лиса","белка"],"Заяц = zajíc."],
       [2,"Jak se rusky řekne 'liška'?","лиса",["волк","заяц","медведь"],"Лиса = liška."],
@@ -47,7 +47,7 @@ module.exports = {
       [1,"Jak se rusky řekne 'čaj'?","чай",["кофе","сок","молоко"],"Чай = čaj."],
       [1,"Jak se rusky řekne 'káva'?","кофе",["чай","сок","вода"],"Кофе = káva."],
       [2,"Jak se rusky řekne 'maso'?","мясо",["рыба","курица","хлеб"],"Мясо = maso."],
-      [2,"Jak se rusky řekne 'kuře'?","курица",["мясо","рыба","яйцо"],"Курица = kuře."],
+      [2,"Jak se rusky řekne „kuře“ na jídelním lístku?","курица",["мясо","рыба","яйцо"],"Курица může označovat slepici nebo kuřecí maso v jídle. Ptačí mládě je цыплёнок."],
       [3,"Jak se rusky řekne 'vajíčko'?","яйцо",["масло","хлеб","молоко"],"Яйцо = vejce."]
     ],
     "rj-glagoly-nastoyashchee": [

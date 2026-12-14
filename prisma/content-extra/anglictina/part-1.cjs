@@ -191,17 +191,7 @@ module.exports = {
       ],
       "Thirteen je třináct."
     ],
-    [
-      5,
-      "Které číslo je hundred?",
-      "100",
-      [
-        "10",
-        "1000",
-        "50"
-      ],
-      "Hundred je sto."
-    ],
+    [5,"Které číslo znamená one hundred?","100",["10","1000","50"],"One hundred znamená sto. Stejnou hodnotu má i a hundred."],
     [
       5,
       "Kolik je seven minus two?",
@@ -639,17 +629,7 @@ module.exports = {
       ],
       "Coffee je káva."
     ],
-    [
-      5,
-      "Vyber správnou větu o čaji.",
-      "I drink tea.",
-      [
-        "I drinks tea.",
-        "I drink teas.",
-        "Tea I drinks."
-      ],
-      "Sloveso drink se v 1. osobě nemění."
-    ],
+    [5,"Jak řekneš „Piju čaj“, když myslíš nápoj obecně, nikoli různé druhy čajů?","I drink tea.",["I drinks tea.","I drink teas.","Tea I drinks."],"Nápoj obecně je nepočitatelné tea, tedy I drink tea. Množné číslo teas může označit různé druhy čaje."],
     [
       5,
       "Odpověz záporně na otázku Do you like tea?",
@@ -663,28 +643,8 @@ module.exports = {
     ]
   ],
   "aj-body-clothes": [
-    [
-      1,
-      "Jak se anglicky řekne noha?",
-      "leg",
-      [
-        "arm",
-        "foot",
-        "knee"
-      ],
-      "Leg je noha."
-    ],
-    [
-      1,
-      "Jak se anglicky řekne prst?",
-      "finger",
-      [
-        "toe",
-        "nose",
-        "hand"
-      ],
-      "Finger je prst."
-    ],
+    [1,"Jak se anglicky řekne „noha“ jako končetina od kyčle, nikoli jen chodidlo?","leg",["arm","foot","knee"],"Leg označuje celou dolní končetinu. Pro chodidlo použij foot."],
+    [1,"Jak se anglicky řekne „prst na ruce“?","finger",["toe","nose","hand"],"„Finger“ je prst na ruce, zatímco „toe“ je prst na noze."],
     [
       2,
       "Jak se anglicky řekne prst u nohy?",
@@ -942,52 +902,12 @@ module.exports = {
       ],
       "Krátká odpověď s have."
     ],
-    [
-      5,
-      "Vyber správnou větu o bratrovi.",
-      "My brother has got a pet.",
-      [
-        "My brother have got a pet.",
-        "My brother has got pet.",
-        "My brother got has a pet."
-      ],
-      "Ke 3. osobě je has got."
-    ]
+    [5,"Vyber správnou větu o bratrovi.","My brother has got a pet.",["My brother have got a pet.","My brother has got pet.","My brother got has a pet."],"My brother odpovídá zájmenu he, tedy třetí osobě jednotného čísla. Proto říkáme he has got, ne he have got."]
   ],
   "aj-can-cant": [
-    [
-      1,
-      "Doplň: Dogs ... bark.",
-      "can",
-      [
-        "can't",
-        "is",
-        "are"
-      ],
-      "Psi umějí štěkat."
-    ],
-    [
-      1,
-      "Doplň: I ... read.",
-      "can",
-      [
-        "can't",
-        "is",
-        "am"
-      ],
-      "Umím číst."
-    ],
-    [
-      2,
-      "Doplň: A fish ... fly.",
-      "can't",
-      [
-        "can",
-        "is",
-        "are"
-      ],
-      "Ryby neumějí létat."
-    ],
+    [1,"Doplň modální sloveso podle českého významu „Psi umějí štěkat.“: „Dogs … bark.“","can",["can't","is","are"],"Schopnost tu vyjádříme pomocí can a základního tvaru slovesa. Dogs can bark."],
+    [1,"Doplň modální sloveso podle českého významu „Umím číst.“: „I … read.“","can",["can't","is","am"],"Schopnost tu vyjádříme pomocí can a základního tvaru slovesa. I can read."],
+    [2,"Doplň modální sloveso podle českého významu „Zlatá rybka neumí létat jako pták.“: „A goldfish … fly like a bird.“","can't",["can","is","are"],"Pro neschopnost tu použijeme záporný tvar can’t. A goldfish can't fly like a bird."],
     [
       2,
       "Doplň zápor: She can sing. → She ... sing.",
@@ -999,17 +919,7 @@ module.exports = {
       ],
       "Zápor od can je can't."
     ],
-    [
-      3,
-      "Doplň otázku: ... they dance?",
-      "Can",
-      [
-        "Are",
-        "Do",
-        "Is"
-      ],
-      "Otázku s can tvoříme přesunem can na začátek."
-    ],
+    [3,"Doplň modální sloveso podle českého významu „Umějí tančit?“: „… they dance?“","Can",["Are","Do","Is"],"Otázku na schopnost začínáme slovem Can. Can they dance?"],
     [
       3,
       "Krátká odpověď na Can she cook? (ne)",
@@ -1089,17 +999,7 @@ module.exports = {
       ],
       "Po středě je čtvrtek."
     ],
-    [
-      3,
-      "Který měsíc je po červenci?",
-      "August",
-      [
-        "June",
-        "September",
-        "May"
-      ],
-      "Po červenci je srpen."
-    ],
+    [3,"Který měsíc je hned po červenci?","August",["June","September","May"],"Bezprostředně po červenci následuje srpen, anglicky „August“."],
     [
       3,
       "Jak se anglicky řekne jaro?",
@@ -1144,17 +1044,7 @@ module.exports = {
       ],
       "Twenty past six je 6:20."
     ],
-    [
-      5,
-      "Kolik dní má únor v přestupném roce?",
-      "29",
-      [
-        "28",
-        "30",
-        "31"
-      ],
-      "Přestupný únor má 29 dní."
-    ]
+    [5,"How many days does February have in a leap year?","29",["28","30","31"],"A leap year je přestupný rok. Únor má v takovém roce 29 dní."]
   ],
   "aj-prepositions": [
     [
@@ -1212,39 +1102,9 @@ module.exports = {
       ],
       "Above znamená nad."
     ],
-    [
-      4,
-      "Vyber správnou větu o domu.",
-      "The house is behind the shop.",
-      [
-        "The house behind is the shop.",
-        "The house is behind shop.",
-        "The house are behind the shop."
-      ],
-      "Po is následuje předložka a podstatné jméno."
-    ],
-    [
-      5,
-      "Jaké je opak slova under?",
-      "over",
-      [
-        "behind",
-        "between",
-        "in"
-      ],
-      "Under znamená pod, over nad."
-    ],
-    [
-      5,
-      "Doplň: The kids are ... the classroom. (venku z třídy)",
-      "outside",
-      [
-        "inside",
-        "between",
-        "under"
-      ],
-      "Outside znamená venku."
-    ]
+    [4,"Která věta znamená „Dům je za obchodem“?","The house is behind the shop.",["The house behind is the shop.","The house is behind shop.","The house are behind the shop."],"Behind the shop znamená za obchodem. Celá věta zní The house is behind the shop."],
+    [5,"Která z předložek vyjadřuje prostorový opak slova under ve významu „pod“?","over",["behind","between","in"],"Under znamená pod, opačnou polohu nad něčím vyjádříme pomocí over."],
+    [5,"Doplň „mimo třídu“: „The kids are … the classroom.“","outside",["inside","between","under"],"Outside the classroom znamená mimo třídu. Inside by označovalo polohu uvnitř."]
   ]
 }
 };

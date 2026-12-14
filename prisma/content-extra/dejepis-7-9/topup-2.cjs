@@ -27,7 +27,7 @@ module.exports = {
       [1,"V kterém roce vydal Luther 95 tezí?","1517",["1415","1618","1648"],"1517."],
       [2,"Který reformátor působil v Ženevě?","Jan Kalvín",["Martin Luther","Ulrich Zwingli","Jan Hus"],"Kalvín."],
       [2,"Jak se říkalo stoupencům reformace v Evropě?","protestanti",["katolíci","pravoslavní","husité"],"Protestanti."],
-      [3,"Kdo byl Jan Ámos Komenský?","pedagog a člen Jednoty bratrské",["kněz papeže","vojevůdce","král"],"Komenský."],
+      [3,"Jak souvisel český pedagog Jan Amos Komenský s Jednotou bratrskou?","byl jejím členem a biskupem",["založil ji už v 15. století","jako papež ji zakázal","jako český král určoval její pravidla"],"Jan Amos Komenský byl vedle své pedagogické práce také biskupem Jednoty bratrské."],
       [3,"Který král vydal Majestát v roce 1609?","Rudolf II.",["Ferdinand II.","Matyáš","Václav IV."],"Majestát císaře Rudolfa II."],
       [4,"Jak se nazývá doba protestantských válek v Evropě?","náboženské války",["válka růží","stoletá válka","napoleonské války"],"Náboženské války."],
       [5,"Jaký mír ukončil náboženské války v Německu?","Augsburský mír (1555)",["Vestfálský mír (1648)","Pražský mír (1635)","Lipský mír (1813)"],"Augsburský mír 1555."]
@@ -54,29 +54,29 @@ module.exports = {
     ],
     "dej-7-osvicenstvi-americka-revoluce": [
       [1,"Co je osvícenství?","myšlenkové hnutí rozumu a vzdělání",["náboženské hnutí","vojenská reforma","zemědělská revoluce"],"Osvícenství."],
-      [1,"Který filozof napsal Ducha zákonů?","Montesquieu",["Rousseau","Voltaire","Locke"],"Montesquieu."],
-      [2,"Který francouzský myslitel prosazoval lidskou svobodu a volnost?","Voltaire",["Robespierre","Napoleon","Ludvík XIV."],"Voltaire."],
+      [1,"Kdo je autorem knihy O duchu zákonů, která vyšla roku 1748?","Montesquieu",["Jean-Jacques Rousseau","Denis Diderot","François Quesnay"],"Dílo O duchu zákonů vydal Montesquieu. Zabýval se vztahem zákonů, vládních forem a společnosti."],
+      [2,"Který z francouzských myslitelů hájil náboženskou snášenlivost a vystupoval pod jménem Voltaire?","François-Marie Arouet",["Denis Diderot","Jean-Jacques Rousseau","Charles de Montesquieu"],"François-Marie Arouet psal pod jménem Voltaire. Jedním z jeho témat byla náboženská snášenlivost."],
       [2,"Který myslitel napsal Společenskou smlouvu?","Jean-Jacques Rousseau",["Voltaire","Locke","Hobbes"],"Rousseau."],
       [3,"Kdy vyhlásily USA nezávislost?","1776",["1789","1812","1865"],"Deklarace nezávislosti 1776."],
-      [3,"Který americký prezident byl prvním prezidentem USA?","George Washington",["Thomas Jefferson","Abraham Lincoln","John Adams"],"Washington."],
+      [3,"Kdo v roce 1789 jako první složil přísahu prezidenta Spojených států?","George Washington",["Thomas Jefferson","John Adams","Benjamin Franklin"],"George Washington složil prezidentskou přísahu v roce 1789 v New Yorku. Před ním tento úřad ještě nikdo nezastával."],
       [4,"Jak se jmenovala válka, v níž USA získaly nezávislost na Británii?","Válka za nezávislost",["Třicetiletá","Napoleonská","Krymská"],"1775–1783."],
-      [4,"Který osvícenský spis propagoval myšlenku dělby moci?","Duch zákonů",["Kytice","Utopie","Vladař"],"Montesquieu."],
+      [4,"Ve kterém díle z roku 1748 Montesquieu rozlišil zákonodárnou, výkonnou a soudní moc?","O duchu zákonů",["O společenské smlouvě","Candide","Emil čili o vychování"],"Montesquieu ve spisu O duchu zákonů objasnil, proč nemají být všechny tři druhy moci v jedněch rukou."],
       [5,"Který osvícenský panovník zavedl Toleranční patent?","Josef II.",["Marie Terezie","Ludvík XIV.","Karel IV."],"1781."]
     ],
     "dej-8-revoluce-1848": [
-      [1,"Kdo redigoval Národní noviny v Praze roku 1848?","Karel Havlíček Borovský",["Josef Jungmann","Karel Hynek Mácha","František Palacký"],"Havlíček."],
+      [1,"Který pražský deník redigoval od roku 1848 Karel Havlíček Borovský?","Národní noviny",["Národní listy","Lidové noviny","Právo lidu"],"Havlíček vedl Národní noviny. Podobně nazvané Národní listy začaly vycházet až roku 1861."],
       [2,"Který císař abdikoval v roce 1848?","Ferdinand I.",["Franz Josef I.","Karel I.","Rudolf II."],"Ferdinand I."],
       [4,"Co se stalo v Praze v červnu 1848?","Pražské červnové povstání",["Sametová revoluce","Bílá hora","Pražské jaro"],"Červnové povstání."],
       [4,"Kdo byl vojenským velitelem, který potlačil povstání v Praze 1848?","Alfred Windischgrätz",["Radecký","Haynau","Jelačić"],"Windischgrätz."],
-      [5,"Jak se jmenovala česká revoluční organizace z roku 1848?","Svatováclavský výbor",["Matice česká","Sokol","Umělecká beseda"],"Svatováclavský výbor."]
+      [5,"Jak se jmenoval výbor zvolený na pražské schůzi ve Svatováclavských lázních v březnu 1848?","Svatováclavský výbor",["Česká národní rada","Národní fronta","Občanské fórum"],"Svatováclavský výbor vzešel ze schůze ve Svatováclavských lázních. Měl se zabývat požadavky formulovanými v petici."]
     ],
     "dej-8-rakousko-uhersko": [
       [2,"Který následník trůnu byl zavražděn v roce 1914?","František Ferdinand d'Este",["Rudolf","Karel","Otakar"],"Sarajevo."],
-      [2,"Jak se jmenoval panovník, který vládl více než 60 let?","Franc Josef I.",["Karel I.","Ferdinand I.","Rudolf II."],"Franc Josef I. vládl 1848–1916."],
-      [3,"Jak se jmenovalo vyrovnání z roku 1867?","vyrovnání s Uherskem",["mír s Pruskem","zřízení Slovanského sjezdu","Majestát"],"Vyrovnání."],
-      [3,"Který český politik byl jedním z hlavních mluvčích Mladočechů?","František Ladislav Rieger",["Josef Jungmann","Karel Havlíček","Jan Neruda"],"Rieger."],
+      [2,"Který rakouský císař vládl od roku 1848 až do roku 1916?","František Josef I.",["Karel I.","Ferdinand I.","František I."],"František Josef I. nastoupil na trůn v roce 1848 a vládl do roku 1916, tedy téměř 68 let."],
+      [3,"Která dohoda z roku 1867 vedla k vytvoření dvojí monarchie pod vládou Františka Josefa I.?","rakousko-uherské vyrovnání",["mnichovská dohoda","brestlitevský mír","vídeňské uspořádání z roku 1815"],"Rakousko-uherské vyrovnání vedlo k rozdělení monarchie na rakouskou a uherskou část se společným panovníkem."],
+      [3,"Který z těchto politiků byl předním představitelem staročechů, nikoli mladočechů?","František Ladislav Rieger",["Julius Grégr","Eduard Grégr","Karel Sladkovský"],"František Ladislav Rieger patřil k vedoucím osobnostem staročeské Národní strany. Oba bratři Grégrové i Karel Sladkovský byli spojeni s mladočechy."],
       [4,"Co bylo hlavním problémem vzájemných vztahů národů v monarchii?","národnostní spory",["hospodářská krize","válka s Ruskem","suchá léta"],"Národnostní otázka."],
-      [4,"Jak se jmenovala politická strana Staročechů?","Staročeši",["Mladočeši","Sociální demokraté","Agrárníci"],"Staročeši."],
+      [4,"Který oficiální název používala politická strana známá jako staročeši?","Národní strana",["Národní strana svobodomyslná","Česká strana lidová","Česká strana národně sociální"],"Staročeši byli Národní strana. Od nich se odlišili mladočeši pod názvem Národní strana svobodomyslná."],
       [5,"Jak se jmenoval český politik a historik, který vytvořil Dějiny národu českého?","František Palacký",["Josef Jungmann","Karel Havlíček","Josef Dobrovský"],"Palacký."]
     ]
   }

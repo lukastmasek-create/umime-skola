@@ -57,17 +57,7 @@ module.exports = {
         ],
         "Sněžka 1 603 m n. m."
       ],
-      [
-        2,
-        "Kdy se Československo rozpadlo na dva státy?",
-        "1. ledna 1993",
-        [
-          "28. října 1918",
-          "17. listopadu 1989",
-          "1. května 2004"
-        ],
-        "Vznik ČR a SR."
-      ],
+      [2,"Který den byl posledním dnem společného státu Čechů a Slováků před jeho rozdělením?","31. prosince 1992",["1. ledna 1993","28. října 1918","1. května 2004"],"Československo zaniklo na konci 31. prosince 1992. Od 1. ledna 1993 existují dva samostatné státy."],
       [
         2,
         "Kdy vznikla samostatná Česká republika?",
@@ -79,17 +69,7 @@ module.exports = {
         ],
         "Rozpad Československa."
       ],
-      [
-        2,
-        "Kdo byl prvním prezidentem Československa po roce 1945?",
-        "Edvard Beneš",
-        [
-          "Klement Gottwald",
-          "Tomáš Garrigue Masaryk",
-          "Antonín Novotný"
-        ],
-        "Beneš 1945–1948."
-      ],
+      [2,"Kdo byl československým prezidentem hned po skončení druhé světové války v Evropě v roce 1945?","Edvard Beneš",["Klement Gottwald","Tomáš Garrigue Masaryk","Antonín Novotný"],"V roce 1945 se Edvard Beneš jako prezident vrátil do vlasti. Ve funkci byl až do roku 1948."],
       [
         2,
         "Jak se jmenuje česká měna?",
@@ -101,17 +81,7 @@ module.exports = {
         ],
         "Zkratka Kč."
       ],
-      [
-        2,
-        "Jak se jmenuje druhý největší český státní svátek na jaře?",
-        "Velikonoce",
-        [
-          "Vánoce",
-          "Dušičky",
-          "Svátek práce"
-        ],
-        "Pohyblivý svátek v březnu nebo dubnu."
-      ],
+      [2,"Které jarní svátky mění datum a připadají na březen nebo duben?","Velikonoce",["Vánoce","Dušičky","Svátek práce"],"Velikonoce mají pohyblivé datum. Velký pátek a Velikonoční pondělí řadí český zákon mezi ostatní svátky."],
       [
         3,
         "Kdo byl druhým československým prezidentem?",
@@ -134,17 +104,7 @@ module.exports = {
         ],
         "Gottwald od 1948."
       ],
-      [
-        3,
-        "Kdo se stal prvním prezidentem po roce 1989?",
-        "Václav Havel",
-        [
-          "Václav Klaus",
-          "Miloš Zeman",
-          "Petr Pavel"
-        ],
-        "Havel 1989–2003."
-      ],
+      [3,"Koho zvolili československým prezidentem v prosinci 1989?","Václav Havel",["Václav Klaus","Miloš Zeman","Petr Pavel"],"Václav Havel byl zvolen prezidentem Československa v prosinci 1989. V roce 1993 se stal prezidentem samostatné České republiky."],
       [
         3,
         "Kdy vstoupila Česká republika do Evropské unie?",
@@ -167,28 +127,8 @@ module.exports = {
         ],
         "NATO – 12. března 1999."
       ],
-      [
-        4,
-        "Co je to Ústava České republiky?",
-        "nejvyšší zákon státu",
-        [
-          "sbírka zákonů",
-          "vládní nařízení",
-          "soudní rozsudek"
-        ],
-        "Ústava z roku 1992."
-      ],
-      [
-        4,
-        "Kdo volí prezidenta České republiky dnes?",
-        "parlament (společná schůze obou komor)",
-        [
-          "občané v přímé volbě",
-          "vláda",
-          "Ústavní soud"
-        ],
-        "Od 2013 přímá volba."
-      ],
+      [4,"Co je Ústava České republiky?","základní zákon o uspořádání našeho státu",["seznam všech českých zákonů","běžné nařízení vlády","rozsudek soudu v jednom sporu"],"Ústava popisuje například úlohu parlamentu, prezidenta, vlády a soudů. Spolu s dalšími ústavními předpisy tvoří ústavní pořádek."],
+      [4,"Kdo volí českého prezidenta podle pravidel zavedených pro volbu v roce 2013?","občané v přímé volbě",["poslanci a senátoři na společné schůzi","členové vlády","soudci Ústavního soudu"],"Prezidenta volí přímo občané s volebním právem. Dříve o volbě rozhodovali poslanci a senátoři."],
       [
         4,
         "Jak se nazývá horní komora českého parlamentu?",
@@ -255,17 +195,7 @@ module.exports = {
         ],
         "Státní svátek."
       ],
-      [
-        5,
-        "Kdy se slaví Den boje za svobodu a demokracii?",
-        "17. listopadu",
-        [
-          "28. října",
-          "1. května",
-          "8. května"
-        ],
-        "Připomínka 1939 a 1989."
-      ],
+      [5,"Kdy připadá státní svátek s názvem Den boje za svobodu a demokracii a Mezinárodní den studentstva?","17. listopadu",["28. října","1. května","8. května"],"Tento svátek slavíme 17. listopadu. Připomíná nám události z let 1939 a 1989."],
       [
         5,
         "Jak se nazývá český zákoník upravující občanská práva?",

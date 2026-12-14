@@ -74,10 +74,10 @@ module.exports = {
     "aj-4-this-that": [
       [2, "Jak se řekne „Tohle je moje pero.“ (blízko)?", "This is my pen.", ["That is my pen.", "These is my pen.", "Those is my pen."], "Blízko, jednotné číslo = this."],
       [3, "Jak se řekne „Tyto boty jsou moje.“ (blízko)?", "These are my shoes.", ["Those are my shoes.", "This are my shoes.", "That are my shoes."], "Blízko, množné číslo = these."],
-      [4, "Jak se řekne „Tamten strom je velký.“ (daleko)?", "That is a big tree over there.", ["This is a big tree over there.", "These are a big tree over there.", "Here is a big tree over there."], "Daleko, jednotné číslo = that."],
+      [4,"Jak anglicky řekneš „Tamten strom je velký“? Mluvíš o jednom vzdáleném stromu.","That tree is big.",["This tree is big.","Those trees are big.","That tree is small."],"Pro jeden vzdálený strom použij that tree, pro blízký this tree. V jednotném čísle následuje is."],
     ],
     "aj-4-telling-time": [
-      [2, "Jak se řekne anglicky „tři hodiny“?", "three o'clock", ["three half", "half three", "three quarter"], "Celá hodina = o'clock."],
+      [2,"Hodiny ukazují 3:00. Jak tento čas vyjádříš anglicky?","three o'clock",["half past three","a quarter past three","a quarter to three"],"Celou hodinu označuje „o’clock“. Čas 3:00 tedy čteme „three o’clock“."],
       [3, "Jak se řekne anglicky „půl osmé“?", "half past seven", ["seven half", "half to seven", "seven past half"], "Půl osmé = half past seven."],
       [4, "Jak se řekne anglicky „čtvrt na pět“ (4:15)?", "quarter past four", ["quarter to four", "four quarter", "four past quarter"], "Čtvrt na pět = 4:15 = quarter past four."],
     ],

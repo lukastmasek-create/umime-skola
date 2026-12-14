@@ -60,7 +60,7 @@ module.exports = {
       [5,"Doplň: Yo … la televisión. (ver)","veo",["ves","ve","vemos"],"Ver: veo."]
     ],
     "es-cleny-rod": [
-      [3,"Množné číslo slova 'casa' (dům) je:","casas",["casos","casaes","casa-s"],"Samohláska → +s."],
+      [3,"Které spojení ve španělštině znamená „ty domy“ s určitým členem?","las casas",["la casa","los casas","las casa"],"Ženský rod ve spojení „la casa“ zůstává i v množném čísle: „las casas“."],
       [3,"Množné číslo slova 'profesor' je:","profesores",["profesors","profesorios","profesoras"],"Souhláska → +es."],
       [4,"Který neurčitý člen patří před slovo libro (mužský rod, jednotné číslo)?","un",["una","unos","unas"],"Libro je mužského rodu v jednotném čísle. Spojení un libro tedy znamená „nějaká kniha“."],
       [4,"Který neurčitý člen patří před slovo casa (ženský rod, jednotné číslo)?","una",["un","unos","unas"],"Před slovem casa použij neurčitý člen ženského rodu una. Spojení una casa znamená „nějaký dům“."],
@@ -78,7 +78,7 @@ module.exports = {
     ],
     "es-cestovani-konverzace": [
       [3,"Jak se řekne španělsky 'Kolik je hodin?'","¿Qué hora es?",["¿Cuánto cuesta?","¿Dónde está?","¿Cómo estás?"],"Qué hora es."],
-      [4,"Jak se řekne španělsky 'Chtěl bych účet'?","La cuenta, por favor.",["La carta, por favor.","El agua, por favor.","El taxi, por favor."],"La cuenta."],
+      [4,"Jak v restauraci španělsky zdvořile požádáš „Účet, prosím“?","La cuenta, por favor.",["La carta, por favor.","El agua, por favor.","El taxi, por favor."],"La cuenta je v restauraci účet. Por favor dodává žádosti zdvořilost."],
       [4,"Jak se řekne španělsky 'Kde je toaleta?'","¿Dónde está el baño?",["¿Dónde está el hotel?","¿Cuánto es el baño?","¿Qué es el baño?"],"El baño."],
       [5,"Jak se řekne španělsky 'Nerozumím'?","No entiendo.",["No hablo.","No sé.","No quiero."],"Entiendo znamená „rozumím“. Pro zápor dej před sloveso no: No entiendo."]
     ]

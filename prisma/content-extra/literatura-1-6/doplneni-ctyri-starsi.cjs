@@ -2,248 +2,28 @@
 module.exports = {
   "extra": {
     "lit-4-basnicke-prostredky": [
-      [
-        1,
-        "Co je to přirovnání?",
-        "porovnání dvou věcí pomocí „jako“",
-        [
-          "přenesení významu",
-          "opakování slov",
-          "zveličení"
-        ],
-        "„Bílý jako sníh.“"
-      ],
-      [
-        1,
-        "Co je to zvukomalba (onomatopoie)?",
-        "napodobení zvuku slovy",
-        [
-          "opakování rýmu",
-          "dělení na sloky",
-          "oslovení věci"
-        ],
-        "„Bzum, bzum.“"
-      ],
-      [
-        1,
-        "Které slovo je citoslovce napodobující zvuk?",
-        "bác",
-        [
-          "les",
-          "dům",
-          "mrak"
-        ],
-        "Citoslovce – cit a zvuk."
-      ],
-      [
-        2,
-        "Co je to hyperbola (nadsázka)?",
-        "zveličení skutečnosti",
-        [
-          "zjemnění výrazu",
-          "opakování verše",
-          "oslovení věci"
-        ],
-        "„Stokrát jsem ti to říkal.“"
-      ],
-      [
-        2,
-        "Co je to eufemismus?",
-        "zjemněné pojmenování nepříjemné věci",
-        [
-          "zveličení",
-          "opakování",
-          "protiklad"
-        ],
-        "„Odešel“ místo „zemřel“."
-      ],
-      [
-        2,
-        "Co je to oxymóron?",
-        "spojení protikladných slov",
-        [
-          "opakování slov",
-          "přirovnání",
-          "oslovení"
-        ],
-        "„Živá smrt“, „horký led“."
-      ],
-      [
-        3,
-        "Co je to obkročný rým?",
-        "abba",
-        [
-          "aabb",
-          "abab",
-          "aaaa"
-        ],
-        "1. a 4. verš se rýmují."
-      ],
-      [
-        3,
-        "Co je to přerývaný rým?",
-        "abcb",
-        [
-          "aabb",
-          "abab",
-          "abba"
-        ],
-        "Rýmuje se 2. a 4. verš."
-      ],
-      [
-        3,
-        "Co je to volný verš?",
-        "verš bez pravidelného metra a rýmu",
-        [
-          "pravidelný jamb",
-          "rýmovaná píseň",
-          "próza"
-        ],
-        "Moderní poezie."
-      ],
-      [
-        3,
-        "Co je to veršová míra (metrum)?",
-        "pravidelné rozložení přízvuků ve verši",
-        [
-          "počet slok v básni",
-          "počet rýmů",
-          "název básně"
-        ],
-        "Metrum – rytmus."
-      ],
-      [
-        3,
-        "Co je to trochej?",
-        "dvoudobé metrum s přízvukem na první slabice",
-        [
-          "jamb",
-          "daktyl",
-          "hexametr"
-        ],
-        "Trochej – přízvučná–nepřízvučná."
-      ],
-      [
-        4,
-        "Co je to apostrofa?",
-        "přímé oslovení osoby nebo věci",
-        [
-          "opakování slov",
-          "zveličení",
-          "protiklad"
-        ],
-        "„Ó lesy, lesy…“"
-      ],
-      [
-        4,
-        "Co je to anafora?",
-        "opakování slova na začátku veršů",
-        [
-          "opakování na konci",
-          "přirovnání",
-          "protiklad"
-        ],
-        "„A Slunce… A Měsíc…“"
-      ],
-      [
-        4,
-        "Co je to epifora?",
-        "opakování slova na konci veršů",
-        [
-          "opakování na začátku",
-          "přirovnání",
-          "zveličení"
-        ],
-        "Opakování na konci."
-      ],
-      [
-        4,
-        "Co je to refrén?",
-        "opakující se verš nebo sloka",
-        [
-          "první verš básně",
-          "název básně",
-          "poslední sloka"
-        ],
-        "Refrén – návrat."
-      ],
-      [
-        4,
-        "Co je to elipsa v básni?",
-        "vynechání slova, které si čtenář domyslí",
-        [
-          "opakování slov",
-          "přirovnání",
-          "zveličení"
-        ],
-        "„Já domů, on do lesa.“"
-      ],
-      [
-        5,
-        "Co je to personifikace (zosobnění)?",
-        "neživé věci jednají jako lidé",
-        [
-          "přirovnání pomocí „jako“",
-          "zveličení",
-          "protiklad"
-        ],
-        "„Vítr si zpívá.“"
-      ],
-      [
-        5,
-        "Co je to synekdocha?",
-        "označení celku částí nebo části celkem",
-        [
-          "přirovnání",
-          "opakování",
-          "zveličení"
-        ],
-        "„Na stovku hlav“ = na sto lidí."
-      ],
-      [
-        5,
-        "Co je to metafora?",
-        "přenesení pojmenování na základě podobnosti",
-        [
-          "přirovnání pomocí „jako“",
-          "opakování",
-          "protiklad"
-        ],
-        "„Měsíc – stříbrný srp.“"
-      ],
-      [
-        5,
-        "Co je to básnický přívlastek – epiteton?",
-        "zdobný přívlastek („zlatý věk“)",
-        [
-          "opakování verše",
-          "název básně",
-          "rým"
-        ],
-        "Epiteton zdobí."
-      ],
-      [
-        5,
-        "Co je to volná asociace v poezii?",
-        "volné spojování představ",
-        [
-          "přísná pravidla rýmu",
-          "pravidelný rytmus",
-          "opakování refrénu"
-        ],
-        "Moderní poezie."
-      ],
-      [
-        1,
-        "Co je to verš?",
-        "řádek básně",
-        [
-          "skupina veršů",
-          "název básně",
-          "shoda zvuků"
-        ],
-        "Verš – řádek."
-      ]
+      [1,"Co nejlépe vyjadřuje slovo „přirovnání“?","výslovné srovnání, třeba pomocí slova jako",["záměrné přehánění","věc se chová jako člověk","jeden řádek básně"],"Přirovnání výslovně srovnává, například pomocí slova jako."],
+      [1,"Co nejlépe vyjadřuje slovo „zvukomalba“?","napodobení zvuku slovy",["podobný zvuk na konci veršů","část písně, která se vrací po slokách","přenesené pojmenování podle podobnosti"],"Zvukomalba napodobuje zvuk pomocí slov nebo hlásek."],
+      [1,"Které z těchto slov napodobuje zvuk pádu?","bác",["těžký","klesat","dole"],"Bác je zvukomalebné citoslovce. Ostatní slova zvuk nenapodobují."],
+      [2,"Co nejlépe vyjadřuje slovo „hyperbola“?","záměrné přehánění",["část písně, která se vrací po slokách","podobný zvuk na konci veršů","oddíl básně složený z veršů"],"Hyperbola neboli nadsázka záměrně zveličuje. Výpověď nebereme doslova."],
+      [2,"Místo „zemřel“ napsal autor „odešel navždy“. Jak se jmenuje takové zjemnění?","eufemismus",["rým","refrén","nadpis"],"Eufemismus nahrazuje přímé vyjádření citlivější formulací."],
+      [2,"Ve kterém spojení jsou vedle sebe záměrně neslučitelné významy (oxymóron)?","ohlušující ticho",["dlouhá cesta","ledová voda","vysoká věž"],"Ticho je nepřítomnost zvuku, přesto je tu nazváno ohlušujícím."],
+      [3,"Konce veršů jsou „les, mrak, drak, pes“. Které schéma je obkročné?","ABBA",["ABAB","AABB","ABCB"],"Vnější dvojice les a pes obklopuje vnitřní dvojici mrak a drak."],
+      [3,"Konce veršů jsou „les, mrak, míč, drak“. Pouze druhý a čtvrtý se rýmují. Jaké je schéma?","ABCB",["AABB","ABBA","ABAB"],"První zakončení je A, druhé B, třetí C. Čtvrté se vrací ke zvuku B."],
+      [3,"Které tvrzení o volném verši je přesné?","Nemá závazné pravidelné metrum.",["Musí mít stále stejný počet slabik.","Nesmí v něm být ani jediný rým.","Nemůže tvořit sloky."],"Volný verš nemá předepsaný pravidelný metrický vzorec. Místní rým se přesto vyskytnout může."],
+      [3,"Jak nazýváme pravidelný rytmický vzorec, podle kterého je vystavěn verš?","metrum",["refrén","sloka","děj"],"Metrum je uspořádání silných a slabých míst verše. Skutečné čtení se od vzorce může odchylovat."],
+      [3,"Trochej má dvě místa a začíná silným. Které pořadí mu odpovídá?","silné → slabé",["slabé → silné","silné → slabé → slabé","slabé → slabé → silné"],"Trochej je dvoumístná stopa se silnou první a slabou druhou pozicí."],
+      [4,"„Ó slunce, vyslyš mou prosbu!“ Jak nazýváme přímé oslovení slunce v básni?","apostrofa",["sloka","epifora","rým"],"Básník se přímo obrací ke slunci, jako kdyby ho mohlo slyšet. Tento způsob oslovení je apostrofa."],
+      [4,"„Tady je domov. / Tady je klid.“ Kde se opakuje slovo „Tady“ a jaký má opakování název?","na začátku → anafora",["na konci → epifora","na začátku → epifora","na konci → anafora"],"Tady stojí na začátku obou veršů, proto jde o anaforu."],
+      [4,"„Cesta vede domů. / Ptáci letí domů.“ Kde se opakuje slovo „domů“ a jaký má opakování název?","na konci → epifora",["na konci → anafora","na začátku → epifora","na začátku → anafora"],"Slovo domů uzavírá oba verše. Opakování na konci je epifora."],
+      [4,"Po každé sloce písně zazní znovu stejné dvojverší. Jak se nazývá tato pravidelně se vracející část?","refrén",["název sbírky","autor","metrum"],"Opakující se text mezi slokami je refrén. Může mít jeden i více veršů."],
+      [4,"„Já si dám čaj, ty kávu.“ Jaké slovesné spojení je ve druhé části vypuštěno, ale domyslíme si ho?","si dáš",["si dám","si dáme","dáváme"],"Úplná druhá část by byla ty si dáš kávu. Vypuštění části, kterou si doplníme z okolí, je elipsa."],
+      [5,"„Vítr mi vyprávěl pohádku.“ Který lidský projev tu získal vítr a jak tomu říkáme?","vyprávění → personifikace",["vyprávění → rým","zpěv → hyperbola","psaní → refrén"],"Vítr nemůže doslova vyprávět. Přisouzení lidského jednání přírodnímu jevu je personifikace."],
+      [5,"„Vítaly nás stovky rukou.“ Ruce zde označují celé lidi. Jaký vztah pojmenování využívá?","část zastupuje celek",["celek zastupuje část","podobné znění slov","opakování začátku verše"],"Ruka je část člověka. Při pojmenování celku jeho částí jde o synekdochu."],
+      [5,"„Nad lesem visí stříbrná mince.“ V básni tím autor myslí kulatý měsíc. Na čem stojí přenesené pojmenování a jak mu říkáme?","podobnost → metafora",["podobnost → refrén","zvuk → rým","opakování → anafora"],"Měsíc a mince si mohou být podobné tvarem a leskem. Jde o přenesení pojmenování na základě podobnosti."],
+      [5,"„Na louku padá sametová tma.“ Vyber básnický přívlastek a jeho odborný název.","sametová → epiteton",["tma → epiteton","sametová → sloka","padá → refrén"],"Jaká tma? Sametová. Přídavné jméno zde vytváří obrazný přívlastek neboli epiteton."],
+      [5,"Slovo „moře“ připomene autorovi loď, ta cestu a cesta domov. Jak nazýváme toto volné spojování představ?","volná asociace",["přesný rým","počítání slabik","dělení do slok"],"Jedna představa tu vyvolává další bez předepsaného pořadí. Tak funguje volná asociace."],
+      [1,"Co nejlépe vyjadřuje slovo „verš“?","jeden řádek básně",["výslovné srovnání, třeba pomocí slova jako","podobný zvuk na konci veršů","věc se chová jako člověk"],"Jeden řádek běžně zapsané básně nazýváme verš."]
     ],
     "lit-5-detektivky-holmes": [
       [

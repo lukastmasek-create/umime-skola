@@ -246,17 +246,7 @@ module.exports = {
       ],
       "Kacíř byl označen za odpadlíka od církve."
     ],
-    [
-      3,
-      "Jak se jmenoval Hussův latinský spis o církvi?",
-      "De ecclesia (O církvi)",
-      [
-        "Kronika Čechů",
-        "Zákoník",
-        "Bible kralická"
-      ],
-      "De ecclesia rozvíjí Husovu kritiku církve."
-    ],
+    [3,"Jak zní latinský název Husova spisu O církvi?","De ecclesia",["Chronica Boemorum","Historia Bohemica","Vita Caroli"],"Husův spis O církvi má latinský název De ecclesia."],
     [
       4,
       "Kdo byl Jan Želivský?",
@@ -301,17 +291,7 @@ module.exports = {
       ],
       "Martin V. vyhlásil křížové výpravy."
     ],
-    [
-      5,
-      "Jak se jmenovalo radikální husitské hnutí v Táboře?",
-      "taborité",
-      [
-        "jezuité",
-        "kališníci",
-        "bratři Jednoty"
-      ],
-      "Taborité byli radikálním proudem husitů."
-    ],
+    [5,"Který proud husitství dostal jméno podle jihočeského města nad Lužnicí založeného v roce 1420?","táborité",["pražané","sirotci","orebité"],"Městem nad Lužnicí je Tábor. Podle něj se nazývali táborité."],
     [
       2,
       "Ve které části Čech leží Husinec?",
@@ -904,17 +884,7 @@ module.exports = {
     ]
   ],
   "dej-5-starovek-cina-indie": [
-    [
-      3,
-      "Který myslitel je zakladatelem taoismu?",
-      "Lao-c",
-      [
-        "Konfucius",
-        "Buddha",
-        "Sun-c"
-      ],
-      "Lao-c je považován za zakladatele taoismu."
-    ],
+    [3,"Který čínský mudrc je podle tradice autorem knihy Tao te ťing a je spojen s počátky taoismu?","Lao-c’",["Konfucius","Buddha","Ašóka"],"Tao te ťing se tradičně připisuje Lao-c’ovi. O životě této postavy a vzniku knihy však není úplná jistota."],
     [
       4,
       "Jak se jmenuje indický epos, jeden z velkých eposů světa?",
@@ -937,28 +907,8 @@ module.exports = {
       ],
       "Védy jsou nejstarší indické texty."
     ],
-    [
-      4,
-      "Jak se jmenuje indický epos?",
-      "Mahábhárata",
-      [
-        "Iliada",
-        "Edda",
-        "Odyssea"
-      ],
-      "Mahábhárata je indický epos."
-    ],
-    [
-      1,
-      "Jak se jmenuje hlavní řeka Číny, která se nazývá Matka řek?",
-      "Žlutá řeka (Chuang-che)",
-      [
-        "Amazonka",
-        "Dunaj",
-        "Mississippi"
-      ],
-      "Žlutá řeka je jednou z hlavních řek Číny."
-    ],
+    [4,"Ke kterému velkému indickému eposu patří Bhagavadgíta?","k Mahábháratě",["k Rámájaně","k Iliadě","k Odysseji"],"Bhagavadgíta je součástí Mahábháraty. Rámájana je jiný významný indický epos."],
+    [1,"Která řeka bývá označována za mateřskou řeku čínské civilizace a má v českém názvu barvu?","Žlutá řeka",["Ganga","Indus","Nil"],"Žlutá řeka, čínsky Chuang-che, je spojována s počátky čínské civilizace. Název neznamená, že je nejdelší řekou Číny."],
     [
       2,
       "Jaký materiál se používal pro výrobu čínského porcelánu?",
@@ -970,17 +920,7 @@ module.exports = {
       ],
       "Porcelán se vyrábí z kaolinu."
     ],
-    [
-      3,
-      "Jak se jmenuje indický vládce, který přijal buddhismus a sjednotil říši?",
-      "Ašóka",
-      [
-        "Čandragupta",
-        "Kanišk",
-        "Akbar"
-      ],
-      "Ašóka po válce přijal buddhismus."
-    ],
+    [3,"Který panovník z dynastie Maurjů je známý podporou buddhismu ve 3. století př. n. l.?","Ašóka",["Konfucius","Augustus","Čchin Š’-chuang-ti"],"Ašóka patřil k dynastii Maurjů a podporoval buddhismus. Rozsáhlá maurjovská říše existovala již před ním."],
     [
       5,
       "Jak se jmenuje čínská stavba, která chránila hranice proti Hunům?",
@@ -992,17 +932,7 @@ module.exports = {
       ],
       "Zeď chránila sever Číny."
     ],
-    [
-      4,
-      "Jak se nazývá indický kastovní systém?",
-      "kasty",
-      [
-        "cechy",
-        "stavy",
-        "rody"
-      ],
-      "Kasty dělily společnost podle narození."
-    ]
+    [4,"Co v tradičním indickém kastovním uspořádání zpravidla určovalo, do které skupiny člověk patřil?","rodinný původ",["výsledek každoročních voleb","náhodné losování ve škole","pořadí narození v rodině"],"Příslušnost ke kastě se zpravidla dědila. Nešlo o skupinu sestavenou losováním nebo volbou."]
   ],
   "dej-5-divy-sveta": [
     [
@@ -1064,17 +994,7 @@ module.exports = {
       ],
       "Lafayette bojoval v americké i francouzské revoluci."
     ],
-    [
-      4,
-      "Kdy byla ve Francii zrušena monarchie?",
-      "v roce 1792",
-      [
-        "v roce 1804",
-        "v roce 1815",
-        "v roce 1830"
-      ],
-      "Monarchie byla zrušena v září 1792."
-    ],
+    [4,"Ve kterém roce Národní konvent poprvé zrušil ve Francii královskou vládu a vznikla první republika?","1792",["1789","1799","1804"],"Francouzský Národní konvent zrušil monarchii v září roku 1792. Začalo období první republiky."],
     [
       5,
       "Jaký kalendář zavedla revoluce?",
@@ -1086,17 +1006,7 @@ module.exports = {
       ],
       "Revoluce zavedla vlastní republikánský kalendář."
     ],
-    [
-      3,
-      "Kde se shromáždili poslanci stavů v roce 1789 a přísahali?",
-      "v Tenisovém sále",
-      [
-        "v Louvru",
-        "ve Versailles v zrcadlovém sále",
-        "v katedrále Notre-Dame"
-      ],
-      "Přísaha v Tenisovém sále přinesla odpor vůči králi."
-    ],
+    [3,"Kde ve Versailles roku 1789 poslanci přísahali, že se nerozejdou, dokud Francie nebude mít ústavu?","v míčovně",["v královské ložnici","v zámecké kapli","v Zrcadlovém sále"],"Poslanci složili přísahu ve versailleské míčovně. Jejich cílem bylo vytvoření ústavy."],
     [
       4,
       "Jaké zdanění ve Francii rozdělovalo obyvatele do tří stavů?",
@@ -1246,17 +1156,7 @@ module.exports = {
       ],
       "Luddité protestovali proti strojům."
     ],
-    [
-      3,
-      "Jak se nazývá práce žen a dětí v továrnách v 19. století?",
-      "dětská práce",
-      [
-        "domácí práce",
-        "sezónní práce",
-        "rekreační práce"
-      ],
-      "Děti a ženy pracovaly za nízké mzdy."
-    ],
+    [3,"Jak se označuje práce nedospělých, kteří místo školy museli například trávit dlouhé směny v továrnách v 19. století?","dětská práce",["domácí vyučování","práce v odborech","večerní studium"],"Dětská práce v továrnách bránila mnoha dětem v docházce do školy. Práce dospělých žen pod tento pojem nepatří."],
     [
       5,
       "Co je manufaktura?",
@@ -1268,17 +1168,7 @@ module.exports = {
       ],
       "Manufaktura předcházela továrnám."
     ],
-    [
-      1,
-      "Jaký surovinový zdroj pohánělo parní stroje?",
-      "uhlí",
-      [
-        "sluneční světlo",
-        "vítr",
-        "biomasa"
-      ],
-      "Parní stroje spalovaly uhlí."
-    ]
+    [1,"Které pevné fosilní palivo běžně dodávalo teplo pro výrobu páry v továrnách 19. století?","uhlí",["dřevo","zemní plyn","ropa"],"Spalování uhlí dodávalo teplo potřebné k výrobě páry. Ta poháněla parní stroj."]
   ],
   "dej-6-prvni-svetova-valka": [
     [

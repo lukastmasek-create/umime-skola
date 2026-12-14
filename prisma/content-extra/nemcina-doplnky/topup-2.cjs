@@ -10,9 +10,9 @@ module.exports = {
       [5,"Jak se řekne německy 'informatika'?","die Informatik",["die Physik","die Chemie","die Biologie"],"Informatik je ženského rodu. Ve větě o rozvrhu stačí „Wir haben Informatik.“"]
     ],
     "nj-4-freizeit": [
-      [2,"Jak se řekne německy 'poslouchám hudbu'?","ich höre Musik",["ich lese Musik","ich spiele Musik","ich sehe Musik"],"Hören."],
+      [2,"Jak se řekne německy 'poslouchám hudbu'?","ich höre Musik",["ich lese Musik","ich spiele Musik","ich sehe Musik"],"„Hören“ je slyšet nebo poslouchat. „Ich höre Musik.“ znamená „Poslouchám hudbu.“"],
       [3,"Jak se řekne německy 'maluji'?","ich male",["ich mache","ich lese","ich höre"],"Malen = malovat."],
-      [3,"Jak se řekne německy 'jdu plavat'?","ich gehe schwimmen",["ich schwimme","ich gehe schwimme","ich spiele schwimmen"],"Schwimmen."],
+      [3,"Jak se řekne německy 'jdu plavat'?","ich gehe schwimmen",["ich schwimme","ich gehe schwimme","ich spiele schwimmen"],"„Ich gehe schwimmen.“ znamená „Jdu plavat.“ Samotné „Ich schwimme.“ znamená „Plavu.“"],
       [4,"Jak se řekne německy 'divadlo'?","das Theater",["das Kino","die Bibliothek","das Museum"],"„das Theater“ znamená „divadlo“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Theater“."],
       [4,"Jak se řekne německy 'knihovna'?","die Bibliothek",["das Theater","das Kino","das Museum"],"„die Bibliothek“ znamená „knihovna“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Bibliotheken“."],
       [5,"Jak se řekne německy 'muzeum'?","das Museum",["das Kino","das Theater","die Bibliothek"],"„das Museum“ znamená „muzeum“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Museen“."]
@@ -34,7 +34,7 @@ module.exports = {
       [5,"Jak se řekne německy 'prodavač'?","der Verkäufer",["der Kellner","der Fahrer","der Soldat"],"„der Verkäufer“ znamená „prodavač“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Verkäufer“."]
     ],
     "nj-6-gesundheit": [
-      [2,"Jak se řekne německy 'jsem zdravý'?","Ich bin gesund.",["Ich bin krank.","Ich bin alt.","Ich bin müde."],"Gesund."],
+      [2,"Jak se řekne německy 'jsem zdravý'?","Ich bin gesund.",["Ich bin krank.","Ich bin alt.","Ich bin müde."],"„Gesund“ znamená zdravý. K „ich“ patří tvar „bin“, tedy „Ich bin gesund.“"],
       [3,"Jak se řekne německy 'horečka'?","das Fieber",["der Husten","die Grippe","der Schnupfen"],"Fieber znamená horečku. Ve větě „Er hat Fieber.“ stojí toto slovo bez členu."],
       [3,"Jak se řekne německy 'kašel'?","der Husten",["das Fieber","der Schnupfen","die Schmerzen"],"Husten je kašel. Například „Sie hat Husten.“ znamená „Má kašel.“"],
       [4,"Jak se řekne německy 'rýma'?","der Schnupfen",["der Husten","das Fieber","die Wunde"],"Když máš rýmu, můžeš říct „Ich habe Schnupfen.“ Grippe by místo rýmy označovala chřipku."],

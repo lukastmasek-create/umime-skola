@@ -4,12 +4,12 @@ module.exports = {
     "dej-4-jan-hus": [
       [1,"Jan Hus byl upálen v roce:","1415",["1419","1420","1434"],"6. 7. 1415."],
       [1,"Kde byl Jan Hus upálen?","v Kostnici",["v Římě","v Basileji","v Praze"],"Kostnický koncil."],
-      [2,"Jak se jmenoval Husův spis proti odpustkům?","O církvi",["Kytice","Babička","Dalimil"],"Hus psal o církvi."],
-      [2,"Hus požadoval přijímání:","pod obojí způsobou",["jen z hostie","jen z vody","jen na Vánoce"],"Kalich a hostie."],
+      [2,"Jak se česky jmenuje Husův spis De ecclesia o tom, co je církev a kdo k ní patří?","O církvi",["O trojím lidu","O pravopise českém","O všeobecné poradě"],"Spis O církvi pojednává o tom, jak Hus chápal církev, nikoli jen o sporu kvůli odpustkům."],
+      [2,"Jak husité nazývali přijímání chleba i vína při mši?","přijímání pod obojí způsobou",["přijímání pouze chleba","přijímání pouze vína","přijímání bez chleba i vína"],"Pod obojí znamená chléb i víno. V Praze k tomu za Husova života vybízel například Jakoubek ze Stříbra."],
       [3,"Jak se říká Husovým příznivcům?","husité",["katolíci","kališníci","luteráni"],"Husité."],
-      [3,"Který papež svolal kostnický koncil?","Jan XXIII.",["Pius II.","Lev X.","Jan Pavel II."],"Koncil svolal Jan XXIII."],
+      [3,"Kdo z tehdejších uchazečů o papežský úřad svolal po dohodě se Zikmundem koncil do Kostnice?","Jan XXIII.",["Pius II.","Lev X.","Jan Pavel II."],"Šlo o Jana XXIII. z doby církevního rozkolu, dnes označovaného za vzdoropapeže. Nešlo o stejnojmenného papeže z 20. století."],
       [4,"Co znamenalo 'pod obojí'?","přijímání těla i krve",["modlitba na kolenou","půst","poutě"],"Kalich."],
-      [4,"Kdo byl Husovým učitelem?","Matěj z Janova",["Petr Chelčický","Jan Žižka","Prokop Holý"],"Matěj z Janova."],
+      [4,"Který z těchto kazatelů volal v Praze po nápravě církve už před Janem Husem?","Matěj z Janova",["Jan Želivský","Jan Rokycana","Jan Amos Komenský"],"Matěj z Janova patřil k předchůdcům Jana Husa. V Praze kázal už ve 14. století."],
       [5,"Jak se nazývaly husitské války?","husitské války",["válka růží","napoleonské války","třicetiletá válka"],"Husitské války 1419–1434."]
     ],
     "dej-4-jiri-jagellonci": [
@@ -82,18 +82,18 @@ module.exports = {
       [5,"Jak se jmenuje sídlo papeže?","Vatikán",["Lateránský palác","Svatý Petr","Kolosseum"],"Vatikán."]
     ],
     "dej-5-starovek-cina-indie": [
-      [1,"Hlavní město staré Číny bylo:","Čchang-an (Xi'an)",["Peking","Šanghaj","Hongkong"],"Čchang-an."],
+      [1,"Které město spojené s Hedvábnou stezkou bylo hlavním městem Číny například za západní dynastie Chan?","Čchang-an (dnešní Si-an)",["Peking","Šanghaj","Kalkata"],"Čchang-an byl jedním z významných hlavních měst čínských dějin. Různé dynastie však sídlily v různých městech."],
       [1,"Čínský filozof Konfucius žil v:","6.–5. století př. n. l.",["1. století n. l.","15. století","3. století n. l."],"Konfucius."],
       [2,"Jak se nazývá velká čínská stavba proti nájezdům?","Velká čínská zeď",["Velký kanál","Pamír","Himálaj"],"Velká zeď."],
       [2,"Který čínský císař nechal postavit Terakotovou armádu?","Čchin Š'-chuang-ti",["Kan Ťing","Ming Jen","Čou Tung"],"Čchin."],
       [3,"Jak se jmenuje indická kniha vyprávějící o bohu Krišnovi?","Bhagavadgíta",["Koran","Tóra","Védy Veda"],"Bhagavadgíta."],
       [3,"Jak se jmenuje indický vládce, který přijal buddhismus?","Ašoka",["Čandragupta","Akbar","Harša"],"Ašoka."],
       [4,"Kdo byl zakladatelem buddhismu?","Siddhártha Gautama",["Konfucius","Lao-c'","Mojžíš"],"Buddha."],
-      [4,"Jak se jmenuje největší řeka Indie?","Ganga",["Nil","Eufrat","Dunaj"],"Ganga."],
-      [5,"Jak se jmenuje čínský filozof, který zakládal taoismus?","Lao-c'",["Konfucius","Mencius","Mozi"],"Lao-c' – taoismus."]
+      [4,"Která řeka protéká indickým městem Váránasí a je posvátná pro hinduisty?","Ganga",["Indus","Žlutá řeka","Mekong"],"Váránasí leží na břehu Gangy. Město i řeka mají velký význam pro hinduistické poutníky."],
+      [5,"Které tvrzení správně rozlišuje čínskou tradici od historické jistoty o počátcích taoismu?","Kniha Tao te ťing se tradičně připisuje Lao-c’ovi, přesný původ textu je ale nejistý.",["Lao-c’ prokazatelně sepsal všechny staré čínské knihy.","Tao te ťing napsal indický panovník Ašóka.","Taoismus je pouze jiné jméno pro buddhismus."],"Lao-c’ je tradičně pokládán za významnou postavu počátků taoismu. Prameny však nedovolují s jistotou určit jediného autora knihy Tao te ťing."]
     ],
     "dej-5-divy-sveta": [
-      [4,"Mauzoleum v Halikarnassu bylo hrobkou:","krále Mausóla",["faraona","císaře","kněze"],"Mausólos."],
+      [4,"Komu byla určena slavná monumentální hrobka v Halikarnassu, podle níž se podobné stavby nazývají mauzolea?","Mausólovi, vládci Kárie",["Feidiovi, řeckému sochaři","Cheopsovi, egyptskému faraonovi","Augustovi, prvnímu římskému císaři"],"Mauzoleum v Halikarnassu bylo hrobkou Mausóla. Označení mauzoleum se později přeneslo na další honosné hrobky."],
       [4,"Kolik divů světa je tradičně uváděno?","7",["5","9","12"],"Sedm divů."],
       [5,"Ve kterém městě stál Kolos z Rhodu?","Rhodos",["Kréta","Korint","Sparta"],"Rhodos."]
     ],

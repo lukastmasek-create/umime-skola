@@ -2,24 +2,24 @@
 module.exports = {
   extra: {
     "mat-p-zaporna-cisla": [
-      [1,"Kolik je −3 + 7?","4",["−4","10","−10"],"−3 + 7 = 4."],
-      [1,"Kolik je −5 − 2?","−7",["−3","7","3"],"−5 − 2 = −7."],
-      [2,"Kolik je (−4) · (−3)?","12",["−12","7","−7"],"Mínus krát mínus je plus."],
-      [2,"Kolik je 12 : (−4)?","−3",["3","−8","8"],"Mínus, protože dělíme kladné záporným."],
+      [1,"Kolik je −3 + 7?","4",["−4","−10","−3"],"Na ose začni v bodě −3. Posun doprava o 7 vede k výsledku −3 + 7 = 4."],
+      [1,"Kolik je −5 − 2?","−7",["7","−3","−5"],"Na ose začni v bodě −5. Posun doleva o 2 vede k výsledku −5 − 2 = −7."],
+      [2,"Kolik je (−4) · (−3)?","12",["−12","−7","−1"],"Nejprve bez znamének: 4 · 3 = 12. Čísla mají stejná znaménka, výsledek je proto kladný: 12."],
+      [2,"Kolik je 12 : (−4)?","−3",["3","8","16"],"Nejprve bez znamének: 12 : 4 = 3. Čísla mají různá znaménka, výsledek je proto záporný: −3."],
       [3,"Kolik je −2 · 5 + 8?","−2",["18","2","−18"],"−10 + 8 = −2."],
-      [3,"Které číslo je největší?","2",["−1","−5","0"],"Kladné je větší než záporné."]
+      [3,"Které číslo je největší?","2",["−1","−5","0"],"Záporná čísla −5 a −1 leží vlevo od nuly. Číslo 2 je jediné kladné, a je tedy větší než nula i než obě záporná čísla."]
     ],
     "mat-p-mocniny": [
       [2,"Kolik je 10⁻²?","0,01",["0,1","100","−100"],"10⁻² = 1/100."],
-      [3,"Kolik je √(2⁶)?","8",["6","4","12"],"√64 = 8."],
-      [3,"Kolik je 5² · 5³?","3125",["625","125","25"],"5⁵ = 3125."]
+      [3,"Kolik je √(2⁶)?","8",["6","4","12"],"Nejprve urči hodnoty mocnin a odmocnin: 2⁶ = 64. √64 = 8."],
+      [3,"Kolik je 5² · 5³?","3 125",["625","125","25"],"Nejprve vypočítej mocniny: 5² = 5 · 5 = 25. 5³ = 5 · 5 · 5 = 125. 25 · 125 = 3 125."]
     ],
     "mat-p-vyrazy": [
-      [1,"Zjednoduš: 2x + 3x","5x",["6x","5x²","x"],"Sečteme koeficienty."],
+      [1,"Zjednoduš: 2x + 3x","5x",["6x","5x²","x"],"Sečteme koeficienty u x: 2 + 3 = 5. Vyjde 5x."],
       [1,"Hodnota výrazu 2x + 1 pro x = 3 je:","7",["6","5","8"],"2·3 + 1 = 7."],
-      [2,"Vyjádři (a + b)² bez závorek.","a² + 2ab + b²",["a² + b²","a² − b²","2a + 2b"],"Vzorec pro druhou mocninu součtu."],
+      [2,"Vyjádři (a + b)² bez závorek.","a² + 2ab + b²",["a² + b²","a² − b²","2a + 2b"],"Výraz (a + b)(a + b) dá po roznásobení a² + ab + ab + b², tedy a² + 2ab + b²."],
       [2,"Zjednoduš: 3(x − 2) + 4","3x − 2",["3x + 2","3x + 4","x − 2"],"3x − 6 + 4 = 3x − 2."],
-      [3,"Rozlož na součin: x² − 9","(x − 3)(x + 3)",["(x − 9)(x + 1)","(x − 3)²","(x + 3)²"],"Rozdíl čtverců."],
+      [3,"Rozlož na součin: x² − 9","(x − 3)(x + 3)",["(x − 9)(x + 1)","(x − 3)²","(x + 3)²"],"Číslo 9 je 3². Rozdíl čtverců x² − 3² tedy rozložíme na (x − 3)(x + 3)."],
       [3,"Řeš rovnici 2x − 5 = 7","x = 6",["x = 1","x = 12","x = −1"],"2x = 12, x = 6."]
     ],
     "mat-p-kombinatorika": [
@@ -31,9 +31,9 @@ module.exports = {
       [3,"Kolik trojic lze vybrat z 4 osob (pořadí nerozhoduje)?","4",["6","12","24"],"C(4,3) = 4."]
     ],
     "mat-p-desetinna-cisla": [
-      [1,"Kolik je 0,5 + 0,25?","0,75",["0,30","0,55","0,8"],"0,50 + 0,25 = 0,75."],
-      [1,"Kolik je 2,4 · 10?","24",["2,40","0,24","240"],"Posunem desetinnou čárku."],
-      [2,"Kolik je 7,2 : 0,4?","18",["1,8","0,18","28"],"72 : 4 = 18."],
+      [1,"Kolik je 0,5 + 0,25?","0,75",["0,3","0,55","0,8"],"Počítej v setinách. Počet setin v čísle 0,50 je 50, v čísle 0,25 je to 25. Sečti je: 50 + 25 = 75. Po převodu zpět dostaneš 0,75."],
+      [1,"Kolik je 2,4 · 10?","24",["240","2,4","23"],"Při násobení číslem 10 posuň desetinnou čárku o jedno místo doprava. Kde chybějí číslice, doplň nuly: 2,4 · 10 = 24."],
+      [2,"Kolik je 7,2 : 0,4?","18",["180","1,8","7,6"],"Vynásob obě čísla stejným číslem 10, aby zmizely desetinné čárky. Podíl se tím nezmění: 72 : 4 = 18."],
       [2,"Zaokrouhli 3,46 na desetiny.","3,5",["3,4","3,0","4,0"],"Setiny 6 ≥ 5, takže 3,4|6 → 3,5."],
       [3,"Převeď 3/8 na desetinné číslo.","0,375",["0,38","0,83","3,8"],"3 : 8 = 0,375."],
       [3,"Kolik je 1,2² ?","1,44",["2,4","1,2","0,144"],"1,2 · 1,2 = 1,44."]

@@ -3,7 +3,7 @@ module.exports = {
   courses: [
     { slug: "dej-prumyslova-revoluce", title: "Průmyslová revoluce", desc: "Stroje, továrny, urbanizace a změny společnosti v 18. a 19. století.", section: "Novověk", grade: 8, qs: [
       [1,"Kde začala průmyslová revoluce?","ve Velké Británii",["v Egyptě","v Rusku","v Číně"],"Průmyslová revoluce začala v Británii."],
-      [1,"Který vynález poháněl první továrny?","parní stroj",["telefon","letadlo","televize"],"Parní stroj umožnil mechanizaci výroby."],
+      [1,"Co pohánělo stroje v továrnách, které využívaly energii páry?","parní stroj",["větrné kolo","vodní kolo","ruční klika"],"V těchto továrnách převáděl energii páry na pohyb parní stroj. V jiných továrnách se uplatňovala například vodní kola."],
       [2,"Kdo zdokonalil parní stroj?","James Watt",["Thomas Edison","Alexander Graham Bell","Louis Pasteur"],"James Watt parní stroj výrazně zdokonalil."],
       [2,"Co znamená urbanizace?","růst měst a stěhování lidí do měst",["úpadek měst","stavba hradů","objev oceánu"],"Urbanizace je růst měst."],
       [3,"Jaký průmysl byl důležitý pro textilní revoluci?","textilní",["potravinářský","letecký","filmový"],"Textilní výroba patřila mezi první mechanizované obory."],
@@ -18,7 +18,7 @@ module.exports = {
       [1,"Kdo napsal Slovník česko-německý?","Josef Jungmann",["Jan Amos Komenský","Karel IV.","František Palacký"],"Josef Jungmann byl významný obrozenec."],
       [2,"Kdo je autorem Dějin národu českého?","František Palacký",["Josef Dobrovský","Božena Němcová","Mikoláš Aleš"],"Palacký napsal rozsáhlé české dějiny."],
       [2,"Které město se stalo centrem českého průmyslu?","Praha",["Řím","Athény","Oslo"],"Praha byla významným kulturním i průmyslovým centrem."],
-      [3,"Kdy vzniklo Národní divadlo?","v 19. století",["ve 13. století","v 15. století","ve 21. století"],"Národní divadlo bylo otevřeno roku 1881."],
+      [3,"Ve kterém století byla poprvé otevřena historická budova Národního divadla v Praze?","v 19. století",["v 16. století","v 17. století","ve 20. století"],"Budova Národního divadla byla poprvé otevřena roku 1881, tedy v 19. století."],
       [3,"Která spisovatelka napsala Babičku?","Božena Němcová",["Eliška Krásnohorská","Marie Majerová","Karolína Světlá"],"Babičku napsala Božena Němcová."],
       [4,"Jaký význam měl rok 1848?","revoluce a požadavky občanských práv",["objev Ameriky","začátek husitství","vznik Říma"],"Rok 1848 přinesl revoluční hnutí v Evropě."],
       [4,"Co prosazovali obrozenci?","češtinu ve školách a veřejném životě",["zákaz knih","zrušení měst","návrat latiny jako jediného jazyka"],"Obrozenci podporovali český jazyk a kulturu."],

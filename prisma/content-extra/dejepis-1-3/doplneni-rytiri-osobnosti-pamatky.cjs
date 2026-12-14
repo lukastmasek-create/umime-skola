@@ -4,7 +4,7 @@
 module.exports = { extra: {
   // ---------------- Rytíři a středověk ----------------
   "dej-2-rytiri": [
-    [1, "Kde rytíř bydlel?", "na hradě", ["v panelovém domě", "v jeskyni", "v klášteře"], "Hrad byl sídlem šlechty."],
+    [1,"Které z těchto míst mohlo být ve středověku sídlem rytíře nebo jiného šlechtice?","hrad",["nádražní budova","letiště","panelový dům"],"Někteří rytíři žili na hradech. Ne každý ale měl svůj vlastní hrad."],
     [1, "Co rytíř nosil na sobě v boji?", "zbroj", ["kabát", "plášť", "košili"], "Zbroj ho chránila před ranami."],
     [2, "Kdo se staral o rytířova koně?", "panoš nebo podkoní", ["král", "kněz", "rytíř sám"], "O koně se pečovalo denně."],
     [2, "Co je štít?", "ochranný předmět, na kterém byl erb", ["zbraň na dálku", "část přilby", "druh meče"], "Štít nesl rodový znak."],

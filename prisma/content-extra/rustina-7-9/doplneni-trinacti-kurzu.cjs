@@ -69,17 +69,7 @@ module.exports = {
         ],
         "ona → могла."
       ],
-      [
-        5,
-        "Jak se řekne „Nebyl jsem doma“?",
-        "Меня не было дома.",
-        [
-          "Я не был дома.",
-          "Мне не было дома.",
-          "Меня не был дома."
-        ],
-        "меня не было – běžná vazba."
-      ],
+      [5,"Jak rusky vyjádříš „Nebyl jsem doma“ pomocí vazby „меня не было“?","Меня не было дома.",["Меня не было в школе.","Меня не будет дома.","Меня не было в парке."],"„Меня не было“ vyjadřuje nepřítomnost v minulosti. „Дома“ znamená doma."],
       [
         5,
         "Jaký je minulý čas slovesa лечь (on)?",
@@ -91,17 +81,7 @@ module.exports = {
         ],
         "лечь → лёг."
       ],
-      [
-        5,
-        "Podle čeho se v minulém čase mění koncovka slovesa?",
-        "podle rodu a čísla podmětu",
-        [
-          "podle osoby",
-          "podle času",
-          "podle vidu"
-        ],
-        "rod a číslo."
-      ]
+      [5,"Podle čeho volíš u ruského slovesa v minulém čase tvar, například читал, читала nebo читали?","podle čísla a v jednotném čísle i podle rodu podmětu",["podle osoby","podle času","podle vidu"],"Rozhoduje číslo podmětu. V jednotném čísle navíc rozlišujeme rod, v množném čísle je pro všechny rody stejný tvar."]
     ],
     "rj-7-budushchee": [
       [
@@ -238,17 +218,7 @@ module.exports = {
         ],
         "именительный падеж."
       ],
-      [
-        2,
-        "Který pád se pojí s předložkou с ve významu „s kým“?",
-        "instrumentál (5.)",
-        [
-          "genitiv (2.)",
-          "dativ (3.)",
-          "akuzativ (4.)"
-        ],
-        "с + instrumentál."
-      ],
+      [2,"Který pád vyžaduje ruská předložka с ve spojení „с другом“ (s kamarádem)?","instrumentál",["genitiv","dativ","akuzativ"],"Předložka с ve významu „s někým“ se pojí s instrumentálem: друг → с другом."],
       [
         2,
         "Který pád následuje po předložce в při otázce kde?",
@@ -361,28 +331,8 @@ module.exports = {
         ],
         "лететь – jeden směr."
       ],
-      [
-        3,
-        "Jaký je tvar slovesa ехать pro my?",
-        "едем",
-        [
-          "едете",
-          "едут",
-          "еду"
-        ],
-        "мы едем."
-      ],
-      [
-        4,
-        "Jak se řekne „Včera jsem jel do Brna“?",
-        "Вчера я ехал в Брно.",
-        [
-          "Вчера я ездил в Брно.",
-          "Вчера я еду в Брно.",
-          "Вчера я ехал в Брне."
-        ],
-        "jednosměrná cesta – ехал."
-      ],
+      [3,"Jaký tvar má sloveso ехать v přítomném čase pro zájmeno мы?","едем",["едете","едут","еду"],"První osoba množného čísla má tvar мы едем."],
+      [4,"Přelož „Včera v pět jsem právě jel do Brna.“ Vyjádři průběh jedné jízdy.","Вчера в пять часов я ехал в Брно.",["Вчера в пять часов я ездил в Брно.","Вчера в пять часов я еду в Брно.","Вчера в пять часов я шёл в Брно."],"O jedné právě probíhající jízdě v minulosti vyprávíme pomocí „ехал“."],
       [
         4,
         "Co znamená носить?",
@@ -418,61 +368,11 @@ module.exports = {
       ]
     ],
     "rj-8-padezhi-sushchestvitelnyh": [
-      [
-        1,
-        "Jaký je nominativ slova школа?",
-        "школа",
-        [
-          "школу",
-          "школы",
-          "школе"
-        ],
-        "1. pád."
-      ],
-      [
-        1,
-        "Jaký je akuzativ slova школа?",
-        "школу",
-        [
-          "школа",
-          "школы",
-          "школе"
-        ],
-        "4. pád – школу."
-      ],
-      [
-        2,
-        "Jaký je genitiv slova мама?",
-        "мамы",
-        [
-          "маме",
-          "маму",
-          "мамой"
-        ],
-        "2. pád – мамы."
-      ],
-      [
-        3,
-        "Jaký je předložkový pád slova брат (о …)?",
-        "брате",
-        [
-          "брата",
-          "брату",
-          "братом"
-        ],
-        "о брате."
-      ],
-      [
-        4,
-        "Jaký je dativ slova подруга?",
-        "подруге",
-        [
-          "подругу",
-          "подруги",
-          "подругой"
-        ],
-        "3. pád – подруге."
-      ],
+      [1,"Doplň nominativ jednotného čísla slova школа: „Эта … рядом с домом“.","школа",["школу","школы","школе"],"V jednotném čísle má школа pro nominativ tvar школа. Po doplnění: „Эта школа рядом с домом“."],
+      [1,"Doplň akuzativ jednotného čísla slova школа: „Я вижу эту …“.","школу",["школа","школы","школе"],"V jednotném čísle má школа pro akuzativ tvar школу. Po doplnění: „Я вижу эту школу“."],
+      [2,"Doplň genitiv jednotného čísla slova мама: „Это книга моей …“.","мамы",["маме","маму","мамой"],"V jednotném čísle má мама pro genitiv tvar мамы. Po doplnění: „Это книга моей мамы“."],
+      [3,"Doplň předložkový pád jednotného čísla slova брат: „Мы говорим о …“.","брате",["брата","брату","братом"],"V jednotném čísle má брат pro předložkový pád tvar брате. Po doplnění: „Мы говорим о брате“."],
+      [4,"Doplň dativ jednotného čísla slova подруга: „Я пишу …“.","подруге",["подругу","подруги","подругой"],"V jednotném čísle má подруга pro dativ tvar подруге. Po doplnění: „Я пишу подруге“."],
       [4,"Jaký je instrumentál množného čísla slova друг?","друзьями",["другами","друзьям","друзей"],"V množném čísle se základ změní: друг → друзья. Po с ve významu „s kým“ použij друзьями."],
       [5,"Jaký je genitiv množného čísla slova сестра?","сестёр",["сестр","сестры","сестрам"],"Ve spojení „bez sester“ řekneš без сестёр. V množném čísle se tu mezi т a р objeví ё."],
       [5,"Jaký je 3. pád jednotného čísla slova брат?","брату",["брата","братом","брате"],"Na otázku кому? (komu?) použij v jednotném čísle tvar s -у: дать брату znamená „dát bratrovi“."]
@@ -515,17 +415,7 @@ module.exports = {
         "с + instrumentál."
       ],
       [5,"Jak zní instrumentál (7. pád podle českého číslování) od новый v mužském rodě jednotného čísla?","новым",["нового","новому","новом"],"V instrumentálu mužského rodu použij koncovku -ым: с новым другом znamená „s novým kamarádem“."],
-      [
-        5,
-        "Jak se tvoří 3. stupeň přídavných jmen?",
-        "самый + přídavné jméno",
-        [
-          "příponou -ее",
-          "předponou наи-",
-          "pomocí очень"
-        ],
-        "самый красивый."
-      ],
+      [5,"Jakým spojením vytvoříš složený třetí stupeň přídavného jména красивый pro mužský rod jednotného čísla?","самый + přídavné jméno",["příponou -ее","předponou наи-","pomocí очень"],"K přídavnému jménu přidáme slovo самый: самый красивый znamená nejkrásnější. Jiná podoba třetího stupně může být jednoslovná."],
       [
         5,
         "Která fráze je správně (o nové knize)?",
@@ -634,28 +524,8 @@ module.exports = {
         ],
         "из + genitiv."
       ],
-      [
-        5,
-        "Jaká předložka se pojí s genitivem ve spojení „z práce“?",
-        "с (с работы)",
-        [
-          "из (из работы)",
-          "от (от работы)",
-          "до (до работы)"
-        ],
-        "с работы."
-      ],
-      [
-        5,
-        "Jak se řekne „Mezi námi“?",
-        "между нами",
-        [
-          "между нас",
-          "между нам",
-          "между мы"
-        ],
-        "между + instrumentál."
-      ]
+      [5,"Doplň předložku k výrazu „… работы“ ve větě „Я возвращаюсь … работы“ (Vracím se z práce).","с",["из","от","до"],"Při návratu z pracoviště používáme předložku с a genitiv: возвращаюсь с работы."],
+      [5,"Jak v současné neutrální spisovné ruštině vyjádříš „mezi námi“ pomocí instrumentálu?","между нами",["между нас","между нам","между мы"],"Po между je v současné ruštině běžný instrumentál. U zájmena мы má tento tvar podobu нами."]
     ],
     "rj-8-puteshestvie": [
       [1,"Jak se rusky řekne: průvodce (kniha)?","путеводитель",["билет","карта","паспорт"],"Путеводитель je knižní nebo elektronický průvodce po určitém místě. Карта je mapa."],
@@ -763,17 +633,7 @@ module.exports = {
         ],
         "так как – protože."
       ],
-      [
-        4,
-        "Jak se řekne „Když prší, zůstanu doma“?",
-        "Когда идёт дождь, я остаюсь дома.",
-        [
-          "Когда идёт дождь, я останусь дома ли.",
-          "Который идёт дождь, я дома.",
-          "Когда дождь, я останусь домой."
-        ],
-        "когда – když."
-      ],
+      [4,"Jak rusky vyjádříš pravidelnou situaci „Když prší, zůstávám doma“?","Когда идёт дождь, я остаюсь дома.",["Когда идёт дождь, я гуляю.","Когда идёт снег, я остаюсь дома.","Когда идёт дождь, я иду в школу."],"Когда znamená „když“. Остаюсь je přítomný tvar od оставаться, takže popisujeme obvyklé chování."],
       [
         4,
         "Jak se řekne „Řekl, že nepřijde“?",
@@ -796,17 +656,7 @@ module.exports = {
         ],
         "кто – kdo."
       ],
-      [
-        5,
-        "Jaký rod má vztažné zájmeno который ve větě „книга, которую я читаю“?",
-        "ženský – shoduje se s книгой",
-        [
-          "mužský",
-          "střední",
-          "množné číslo"
-        ],
-        "shoda s knihou."
-      ],
+      [5,"Jaký rod má tvar vztažného zájmena „которую“ ve spojení „книга, которую я читаю“?","ženský",["mužský","střední","rod se v tomto tvaru nerozlišuje"],"Zájmeno odkazuje na ženské podstatné jméno книга. Je v akuzativu, protože se ptáme „čtu koho, co?“."],
       [
         5,
         "Jak se řekne „Dům, ve kterém bydlím, je starý“?",
@@ -818,52 +668,12 @@ module.exports = {
         ],
         "в котором – lokál."
       ],
-      [
-        2,
-        "Co znamená зато?",
-        "ale (naopak)",
-        [
-          "proto",
-          "aby",
-          "když"
-        ],
-        "зато – ale."
-      ],
-      [
-        3,
-        "Jak se řekne „Chci, abys přišel“?",
-        "Я хочу, чтобы ты пришёл.",
-        [
-          "Я хочу, что ты пришёл.",
-          "Я хочу, если ты пришёл.",
-          "Я хочу, чтобы ты придёшь."
-        ],
-        "чтобы + minulý čas."
-      ]
+      [2,"Co znamená spojka „зато“ ve větě „Квартира маленькая, зато уютная“?","ale zato",["proto","aby","když"],"Zápornou vlastnost vyvažuje kladná: „Byt je malý, ale zato útulný.“"],
+      [3,"Jak se řekne „Chci, abys přišel“?","Я хочу, чтобы ты пришёл.",["Я хочу, что ты пришёл.","Я хочу, если ты пришёл.","Я хочу, чтобы ты придёшь."],"Po чтобы se zde používá tvar пришёл, který vypadá jako minulý čas. Vyjadřuje ale přání, aby druhý člověk přišel."]
     ],
     "rj-9-russkaya-literatura": [
-      [
-        1,
-        "Kdo napsal Сказку о рыбаке и рыбке?",
-        "А. С. Пушкин",
-        [
-          "Л. Н. Толстой",
-          "И. А. Крылов",
-          "М. Ю. Лермонтов"
-        ],
-        "Puškin."
-      ],
-      [
-        1,
-        "Kdo napsal Детство?",
-        "Л. Н. Толстой",
-        [
-          "А. П. Чехов",
-          "И. С. Тургенев",
-          "М. Горький"
-        ],
-        "Tolstoj."
-      ],
+      [1,"Kdo je autorem veršované pohádky „Сказка о рыбаке и рыбке“?","А. С. Пушкин",["Л. Н. Толстой","И. А. Крылов","М. Ю. Лермонтов"],"Autorem díla „Сказка о рыбаке и рыбке“ je Alexandr Puškin (А. С. Пушкин)."],
+      [1,"Kdo napsal prózu „Детство“, na kterou navazují „Отрочество“ a „Юность“?","Л. Н. Толстой",["А. П. Чехов","И. С. Тургенев","М. Горький"],"Tuto trojici napsal Lev Tolstoj. Také Maxim Gorkij napsal dílo s názvem Детство, na ně ale navazuje В людях."],
       [
         2,
         "Kdo napsal Герой нашего времени?",
@@ -897,61 +707,11 @@ module.exports = {
         ],
         "Gončarov."
       ],
-      [
-        4,
-        "Kdo napsal Горе от ума?",
-        "А. С. Грибоедов",
-        [
-          "А. С. Пушкин",
-          "Н. В. Gogol",
-          "М. Ю. Лермонтов"
-        ],
-        "Gribojedov."
-      ],
-      [
-        5,
-        "Kdo je autorem Слова о полку Игореве?",
-        "neznámý autor (staroruská památka)",
-        [
-          "А. С. Пушкин",
-          "Н. В. Гоголь",
-          "М. В. Lomonosov"
-        ],
-        "Anonym, 12. století."
-      ],
-      [
-        5,
-        "Který básník je nazýván „sluncem ruské poezie“?",
-        "А. С. Пушкин",
-        [
-          "М. Ю. Лермонтов",
-          "А. А. Blok",
-          "С. А. Есенин"
-        ],
-        "Puškin."
-      ],
-      [
-        5,
-        "Kdo napsal Палату № 6?",
-        "А. П. Чехов",
-        [
-          "Л. Н. Толстой",
-          "М. Горький",
-          "И. А. Bunin"
-        ],
-        "Čechov."
-      ],
-      [
-        5,
-        "Kdo napsal Архипелаг ГУЛАГ?",
-        "А. И. Солженицын",
-        [
-          "Б. Л. Пастернак",
-          "М. А. Šolochov",
-          "В. Г. Rasputin"
-        ],
-        "Solženicyn."
-      ],
+      [4,"Kdo je autorem komedie „Горе от ума“?","А. С. Грибоедов",["А. С. Пушкин","Н. В. Гоголь","М. Ю. Лермонтов"],"Autorem díla „Горе от ума“ je Alexandr Gribojedov (А. С. Грибоедов)."],
+      [5,"Kdo je autorem středověkého díla „Слово о полку Игореве“?","autor není znám",["А. С. Пушкин","Н. В. Гоголь","М. В. Ломоносов"],"Jméno autora staroruského díla Slovo o pluku Igorově neznáme."],
+      [5,"Kterého básníka označuje přezdívka „slunce ruské poezie“?","А. С. Пушкин",["М. Ю. Лермонтов","А. А. Блок","С. А. Есенин"],"Označení „slunce ruské poezie“ se vžilo pro Alexandra Sergejeviče Puškina."],
+      [5,"Kdo je autorem povídky „Палата № 6“?","А. П. Чехов",["Л. Н. Толстой","М. Горький","И. А. Бунин"],"Autorem díla „Палата № 6“ je Anton Čechov (А. П. Чехов)."],
+      [5,"Kdo je autorem díla „Архипелаг ГУЛАГ“?","А. И. Солженицын",["Б. Л. Пастернак","М. А. Шолохов","В. Г. Распутин"],"Autorem díla „Архипелаг ГУЛАГ“ je Alexandr Solženicyn (А. И. Солженицын)."],
       [
         3,
         "Kdo napsal Три сестры?",
@@ -965,17 +725,7 @@ module.exports = {
       ]
     ],
     "rj-9-stranovedenie": [
-      [
-        1,
-        "Které moře omývá Petrohrad?",
-        "Балтийское море",
-        [
-          "Чёрное море",
-          "Каспийское море",
-          "Белое море"
-        ],
-        "Baltské moře."
-      ],
+      [1,"Ke kterému moři patří Finský záliv, na jehož břehu leží Petrohrad?","Балтийское море",["Чёрное море","Каспийское море","Белое море"],"Finský záliv je východní částí Baltského moře. U jeho břehu leží Petrohrad."],
       [
         2,
         "Kolik časových pásem má Rusko?",
@@ -987,17 +737,7 @@ module.exports = {
         ],
         "11 pásem."
       ],
-      [
-        2,
-        "Co je to Дума?",
-        "dolní komora ruského parlamentu",
-        [
-          "vláda",
-          "soud",
-          "armáda"
-        ],
-        "Státní duma."
-      ],
+      [2,"Co označuje název „Государственная Дума“ v současném ruském parlamentu?","dolní komora ruského parlamentu",["vláda","soud","armáda"],"Státní duma je dolní komora ruského Federálního shromáždění. Samotné slovo дума může označovat i jiný zastupitelský orgán."],
       [
         3,
         "Které město je známé jako „okno do Evropy“?",
@@ -1009,61 +749,11 @@ module.exports = {
         ],
         "Petrohrad."
       ],
-      [
-        4,
-        "Kdo je prezidentem Ruska od roku 2000 (s přestávkou)?",
-        "Владимир Путин",
-        [
-          "Борис Ельцин",
-          "Дмитрий Медведев",
-          "Михаил Горбачёв"
-        ],
-        "Putin."
-      ],
-      [
-        4,
-        "Které město je centrem Sibiře?",
-        "Новосибирск",
-        [
-          "Казань",
-          "Сочи",
-          "Мурманск"
-        ],
-        "Novosibirsk."
-      ],
-      [
-        4,
-        "Kolik obyvatel má Moskva přibližně?",
-        "přes 12 milionů",
-        [
-          "kolem 2 milionů",
-          "kolem 5 milionů",
-          "kolem 30 milionů"
-        ],
-        "Asi 12–13 milionů."
-      ],
-      [
-        5,
-        "Kdy se Rusko stalo federací?",
-        "v roce 1991",
-        [
-          "v roce 1917",
-          "v roce 1945",
-          "v roce 2000"
-        ],
-        "Ruská federace 1991."
-      ],
-      [
-        5,
-        "Co je pravoslaví?",
-        "východní křesťanství",
-        [
-          "západní křesťanství",
-          "islám",
-          "buddhismus"
-        ],
-        "Pravoslaví."
-      ],
+      [4,"Kdo zvítězil v ruských prezidentských volbách v březnu 2000?","Владимир Путин",["Борис Ельцин","Дмитрий Медведев","Михаил Горбачёв"],"V březnu 2000 zvítězil v prvním kole Vladimir Putin."],
+      [4,"Které město je správním centrem Sibiřského federálního okruhu?","Новосибирск",["Казань","Сочи","Мурманск"],"Správním centrem Sibiřského federálního okruhu je Novosibirsk. Samotná Sibiř je mnohem širší zeměpisná oblast."],
+      [4,"Kolik obyvatel měla přibližně Moskva podle sčítání k 1. říjnu 2021?","kolem 13 milionů",["kolem 2 milionů","kolem 5 milionů","kolem 30 milionů"],"Podle sčítání žilo v samotné Moskvě přibližně 13 milionů lidí. Do počtu nezahrnujeme okolní Moskevskou oblast."],
+      [5,"Ve kterém roce byla Ruská sovětská federativní socialistická republika přejmenována na Ruskou federaci?","v roce 1991",["v roce 1917","v roce 1945","v roce 2000"],"Zákon o změně názvu byl přijat 25. prosince 1991. Označení „federativní“ bylo součástí názvu už dříve."],
+      [5,"Ke které širší náboženské tradici patří ruské pravoslaví?","k východnímu křesťanství",["k západnímu křesťanství","k islámu","k buddhismu"],"Ruské pravoslaví je jednou z tradic východního křesťanství, nikoli označením všech jeho větví."],
       [
         5,
         "Kdo byl prvním prezidentem Ruska?",

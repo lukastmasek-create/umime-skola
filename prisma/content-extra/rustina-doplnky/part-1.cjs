@@ -191,17 +191,7 @@ module.exports = {
       ],
       "Фотографировать je fotografovat."
     ],
-    [
-      5,
-      "Co znamená коллекционировать?",
-      "sbírat",
-      [
-        "vařit",
-        "běhat",
-        "tančit"
-      ],
-      "Коллекционировать je sbírat."
-    ],
+    [5,"Co znamená „коллекционировать“ ve spojení „коллекционировать марки“?","sbírat do sbírky",["vařit","běhat","tančit"],"Jde o sbírání do sbírky, například poštovních známek. Pro běžné sbírání věcí existuje i širší sloveso собирать."],
     [
       5,
       "Co znamená ходить в поход?",
@@ -472,17 +462,7 @@ module.exports = {
       ],
       "Насморк je rýma."
     ],
-    [
-      2,
-      "Jak se rusky řekne: Bolí mě zub.",
-      "У меня болит зуб.",
-      [
-        "У меня болит нога.",
-        "У меня болят зубы.",
-        "У меня нет зуба."
-      ],
-      "Болит je 3. osoba jednotného čísla, zub je mužského rodu."
-    ],
+    [2,"Jak se rusky řekne: Bolí mě zub.","У меня болит зуб.",["У меня болит нога.","У меня болят зубы.","У меня нет зуба."],"Зуб znamená zub. Bolí jeden zub, takže se sloveso použije v jednotném čísle: У меня болит зуб."],
     [
       3,
       "Jak se rusky řekne: zdravotní sestra?",
@@ -595,17 +575,7 @@ module.exports = {
       ],
       "Солнце je slunce."
     ],
-    [
-      3,
-      "Jak se rusky řekne: měsíc?",
-      "луна",
-      [
-        "солнце",
-        "звезда",
-        "небо"
-      ],
-      "Луна je měsíc."
-    ],
+    [3,"Jak se rusky řekne „měsíc“ jako těleso, které vidíme v noci na obloze?","луна",["солнце","звезда","небо"],"Луна je nebeské těleso. Kalendářní měsíc by se řekl месяц."],
     [
       3,
       "Jak se rusky řekne: hvězda?",

@@ -10,20 +10,20 @@ module.exports = {
       [3,"Co je pro pohádku typické?","trojice pokusů nebo úkolů",["dlouhé popisy krajiny","politická témata","vědecké vysvětlení"],"Pohádky mívají tři úkoly."]
     ],
     "lit-1-rymy-a-basnicky": [
-      [1,"Jak se nazývá krátká básnička, která se říká zpaměti dětem?","říkanka",["román","povídka","báseň v próze"],"Říkanky a básničky jsou krátké."],
-      [1,"Které slovo se rýmuje se slovem 'kočka'?","hloupá",["pes","kniha","strom"],"Kočka – hloupá (rým -oč/-oupá)."],
-      [2,"Jak se nazývá hra se slovy, kdy hádáme věc z popisu?","hádanka",["pohádka","báseň","bajka"],"Hádanka popisuje věc nepřímo."],
-      [2,"Jak se nazývá zdrobnělina od slova 'kočka'?","kočička",["kočkovna","kočkař","kočkovitá"],"Zdrobnělina kočička."],
-      [3,"Co je to rým?","souhlasný zvuk na konci veršů",["počet slabik","dějová linie","titulek knihy"],"Rým = shoda zvuků na konci veršů."],
-      [3,"Jak se nazývá sloka se čtyřmi verši?","kvatrén",["tercína","sonet","oktáva"],"Kvatrén je čtyřverší."]
+      [1,"Jak běžně říkáme krátkému rytmickému textu, který děti odříkávají při tleskání?","říkanka",["dopis","mapa","jízdní řád"],"Říkanka má rytmus, a tak se při ní dobře tleská."],
+      [1,"Které slovo se rýmuje se slovem „kočka“?","čočka",["řeka","stůl","hrad"],"Řekni nahlas „kočka“ a „čočka“. Obě slova na konci znějí stejně a mají společné zakončení „očka“."],
+      [2,"„Má to čtyři nohy, ale nechodí to. Sedáš si na to.“ Jak se takové hře s popisem říká?","hádanka",["refrén","ukolébavka","nadpis"],"Z nápovědy zkoušíš něco uhodnout. Odpovědí může být židle."],
+      [2,"Které slovo je zdrobnělina od slova „kočka“?","kočička",["kocour","kotě","kočičí"],"Kočička je zdrobnělina. Kotě je název pro mládě."],
+      [3,"Řádky končí slovy „kos“ a „nos“. Jak nazveme shodu jejich konců?","rým",["sloka","nadpis","básník"],"Kos a nos mají na konci stejný zvuk. Tato shoda je rým."],
+      [3,"Ve sloce jsou čtyři řádky. Co o ní platí?","Má čtyři verše.",["Má čtyři knihy.","Má jen dva verše.","Nemá žádný verš."],"Jeden řádek básničky je jeden verš. Čtyři řádky tedy znamenají čtyři verše."]
     ],
     "lit-1-knihy-ctenar": [
-      [1,"Co je autor knihy?","člověk, který knihu napsal",["ilustrátor","vydavatel","čtenář"],"Autor píše text."],
-      [1,"Kdo knihu ilustruje?","ilustrátor",["autor","knihovník","tiskař"],"Ilustrátor kreslí obrázky."],
-      [2,"Jak se jmenuje místo, kde si můžeme knihy půjčit?","knihovna",["pekárna","kino","muzeum"],"V knihovně se půjčují knihy."],
-      [2,"Co je obsah knihy?","seznam kapitol s čísly stran",["jméno autora","cena knihy","obal"],"Obsah je na začátku knihy."],
-      [3,"Jak se jmenuje hlavní postava příběhu?","hrdina",["vypravěč","titul","motto"],"Hrdina je hlavní postava."],
-      [3,"Co je to čtenářský deník?","zápis přečtených knih a dojmů",["seznam nákupů","kniha z knihovny","sbírka obrázků"],"Čtenářský deník zaznamenává dojmy."]
+      [1,"Pod názvem je napsáno „Text: Jan Malý“. Jakou roli tu má Jan Malý?","autor textu",["čtenář","prodavač","knihovník"],"Údaj „Text“ označuje člověka, který text napsal."],
+      [1,"Na knize stojí „Obrázky: Emil Nový“. Kterou práci Emil udělal?","ilustrace",["prodej knih","půjčování knih","tisk knih"],"Ilustrace jsou obrázky, které doprovázejí text."],
+      [2,"Ela chce knihu vrátit po přečtení a půjčit si jinou. Kam se svou průkazkou půjde?","do knihovny",["do tiskárny","do pekárny","do papírnictví"],"Knihovna půjčuje knihy na určitou dobu. Pak je čtenáři vrátí."],
+      [2,"V obsahu je napsáno „U řeky … 8“. Na které straně máš začít číst kapitolu U řeky?","na straně 8",["na straně 1","na straně 7","na straně 9"],"Číslo za názvem v obsahu ukazuje začátek kapitoly. Obsah může být vpředu i vzadu."],
+      [3,"Celý příběh sleduje myšku Míšu, jak hledá cestu domů. Jak nazveme její roli v ději?","hlavní postava",["autor knihy","čtenář knihy","ilustrátor"],"Hlavní postava je ta, kolem které se děj točí. Nemusí to být člověk."],
+      [3,"Který zápis se nejlépe hodí do čtenářského deníku?","Přečetla jsem Krtka. Bavilo mě, jak získal kalhotky.",["Koupit chléb a mléko.","Odjezd vlaku v pět.","V úterý jdu k zubaři."],"Do čtenářského deníku patří údaje o přečtené knize a vlastní dojmy."]
     ],
     "lit-2-ceske-pohadky-autori": [
       [1,"Který autor vydal sbírku Devatero pohádek a jedna?","Karel Jaromír Erben",["Božena Němcová","Josef Lada","Jan Neruda"],"Erben sbíral a upravoval pohádky a pověsti."],
@@ -61,12 +61,12 @@ module.exports = {
       [3,"Jak se jmenuje Čapkova kniha o psu a jeho životě?","Dášeňka",["Ferda","Krakatit","Bílý Tesák"],"Dášeňka, život štěněte."]
     ],
     "lit-4-andersen-pohadky": [
-      [1,"Kdo napsal Malou mořskou vílu?","Hans Christian Andersen",["Charles Perrault","Bratři Grimmové","Oscar Wilde"],"Andersen je autor pohádek."],
-      [1,"Jak se jmenuje Andersenova pohádka o ošklivém ptáčeti, které se stane labutí?","Ošklivé káčátko",["Sněhurka","Červená Karkulka","Popelka"],"Ošklivé káčátko vyroste v labuť."],
-      [2,"Jak se jmenuje Andersenova dívka v Červených střevíčkách?","Karen",["Sněhurka","Elsa","Gerda"],"Karen z Červených bot."],
-      [2,"Kdo napsal Sněhovou královnu?","Hans Christian Andersen",["Bratři Grimmové","Charles Perrault","Antoine de Saint-Exupéry"],"Sněhová královna je Andersenova."],
-      [3,"Jak se jmenuje Andersenova pohádka o princezně a hrášku?","Princezna na hrášku",["Palec","Sněhurka","Ošklivé káčátko"],"Princezna na hrášku je Andersenova."],
-      [3,"Jak se jmenuje Andersenův cínový hrdina?","Cínový vojáček",["Šťastný princ","Palec","Slavík"],"Cínový vojáček je Andersenova pohádka."]
+      [1,"Kdo je autorem původní pohádky Malá mořská víla, nikoli některé pozdější filmové verze?","Hans Christian Andersen",["Charles Perrault","Bratři Grimmové","Oscar Wilde"],"Dánský spisovatel Hans Christian Andersen vyprávěl o dceři mořského krále dávno před vznikem filmových zpracování."],
+      [1,"Která pohádka končí tím, že se dříve vysmívané mládě pozná ve vodě jako labuť?","Ošklivé káčátko",["Sněhurka","Červená Karkulka","Popelka"],"V Ošklivém káčátku se mládě dlouho domnívá, že je ošklivá kachna. Ve vodě však spatří labuť."],
+      [2,"Jak se v původním příběhu jmenuje dívka z Andersenovy pohádky Červené střevíčky?","Karen",["Sněhurka","Elsa","Gerda"],"Dívka jménem Karen si přeje červené střevíčky. Gerda je naopak hrdinkou jiné Andersenovy pohádky, Sněhové královny."],
+      [2,"Kdo napsal Sněhovou královnu, příběh o Gerdě a jejím kamarádovi?","Hans Christian Andersen",["Bratři Grimmové","Charles Perrault","Antoine de Saint-Exupéry"],"Příběh s kouzelným zrcadlem a ledovým palácem napsal Hans Christian Andersen."],
+      [3,"Ve které pohádce prozradí původ dívky jediná tvrdá kulička pod mnoha matracemi?","Princezna na hrášku",["Palec","Sněhurka","Ošklivé káčátko"],"V Princezně na hrášku královna ukryje hrášek pod matrace. Dívka ho přesto v noci cítí."],
+      [3,"Která postava v Andersenově pohádce cestuje v papírové lodičce a nakonec ji spolkne ryba?","cínový vojáček",["princ z Malé mořské víly","císařův slavík","Kai ze Sněhové královny"],"Jednonohý vojáček odpluje v papírové lodičce. Po dobrodružství v břiše ryby se vrátí do známého pokoje."]
     ],
     "lit-4-tisic-a-jedna-noc": [
       [1,"Kdo vypráví příběhy v knize Tisíc a jedna noc?","Šeherezáda",["Aladin","Sindibád","Ali Baba"],"Šeherezáda vypráví králi příběhy."],
@@ -77,10 +77,10 @@ module.exports = {
       [3,"Kdo je hrdinou příběhu o Sindibádovi?","mořeplavec",["vojevůdce","kouzelník","král"],"Sindibád cestuje po mořích."]
     ],
     "lit-4-basnicke-prostredky": [
-      [1,"Co je přirovnání?","srovnání pomocí slova jako nebo jako by",["přenesené pojmenování","opakování hlásek","otázka"],"Přirovnání používá slovo jako."],
-      [2,"Co je personifikace?","přisuzování lidských vlastností věcem",["přirovnání zvířat k lidem","hyperbola","ironie"],"Slunce se směje = personifikace."],
-      [2,"Co je hyperbola?","přehnané vyjádření",["nadpis","výčet","zdrobnělina"],"Hyperbola přehání."],
-      [3,"Co je onomatopoie?","napodobení zvuku slovem",["přenesené pojmenování","přirovnání","zvířecí báseň"],"Např. bum, žbluňk."]
+      [1,"Jak se nazývá tento prostředek? „tváře červené jako jablka“","přirovnání",["epiteton","sloka","metafora"],"Přirovnání výslovně srovnává, například pomocí slova jako."],
+      [2,"Co nejlépe vyjadřuje slovo „personifikace“?","věc se chová jako člověk",["záměrné přehánění","jeden řádek básně","podobný zvuk na konci veršů"],"Personifikace neboli zosobnění propůjčí věci nebo přírodnímu jevu lidské jednání."],
+      [2,"Jak se nazývá tento prostředek? „čekal jsem na tebe tisíc let“","hyperbola",["epiteton","metafora","refrén"],"Hyperbola neboli nadsázka záměrně zveličuje. Výpověď nebereme doslova."],
+      [3,"Přiřaď pojmy v uvedeném pořadí: „podobný zvuk na konci veršů“ / „napodobení zvuku slovy“","rým → zvukomalba",["epiteton → refrén","epiteton → zvukomalba","rým → refrén"],"Rým uslyšíš, když konce veršů znějí stejně nebo podobně. Zvukomalba napodobuje zvuk pomocí slov nebo hlásek."]
     ],
     "lit-5-detektivky-holmes": [
       [1,"Kdo je slavný detektiv od Arthura Conana Doyla?","Sherlock Holmes",["Hercule Poirot","Miss Marplová","Maigret"],"Holmes je Doylův detektiv."],

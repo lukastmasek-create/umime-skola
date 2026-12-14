@@ -8,7 +8,7 @@ module.exports = { extra: {
     [1, "Jak se anglicky řekne „kniha“?", "book", ["copybook", "case", "board"], "Book = kniha."],
     [4, "Co znamená „My favourite subject is art.“?", "Můj oblíbený předmět je výtvarka.", ["Můj oblíbený předmět je tělocvik.", "Můj nejhorší předmět je výtvarka.", "Mám rád výtvarku."], "Favourite = oblíbený."],
     [4, "Jak se anglicky řekne „rozvrh“?", "timetable", ["timetable book", "schedule plan", "subject list"], "Timetable = rozvrh."],
-    [5, "Doplň: We have maths ... Monday.", "on", ["in", "at", "by"], "U dnů používáme on."],
+    [5,"Doplň „v pondělí“: „We have maths … Monday.“","on",["in","at","by"],"Před názvem dne v tomto významu stojí on. By Monday znamená „nejpozději do pondělí“."],
     [5, "Jak se anglicky řekne „dělat úkol z matematiky“?", "do maths homework", ["make maths homework", "do maths housework", "play maths homework"], "Homework se „dělá“ – do."],
   ],
 
@@ -52,7 +52,7 @@ module.exports = { extra: {
 
   // ---------------- Zdraví ----------------
   "aj-6-health": [
-    [1, "Jak se anglicky řekne „ruka“?", "arm", ["leg", "head", "eye"], "Arm = ruka (paže)."],
+    [1,"Jak se anglicky řekne „paže“?","arm",["leg","head","eye"],"Arm označuje paži. Ruka od zápěstí po prsty je hand."],
     [4, "Co znamená „I have a sore throat.“?", "Bolí mě v krku.", ["Bolí mě břicho.", "Bolí mě hlava.", "Bolí mě zub."], "Sore throat = bolest v krku."],
     [4, "Jak se anglicky řekne „cítím se lépe“?", "I feel better", ["I feel worse", "I feel good at", "I am better feel"], "Feel better = cítit se lépe."],
     [5, "Doplň: You should ... more water.", "drink", ["drinks", "drinking", "drank"], "Po should infinitiv bez to."],
@@ -64,18 +64,18 @@ module.exports = { extra: {
   "aj-6-nature": [
     [1, "Jak se anglicky řekne „strom“?", "tree", ["bush", "grass", "leaf"], "Tree = strom."],
     [4, "Co znamená „The river flows into the sea.“?", "Řeka teče do moře.", ["Moře teče do řeky.", "Řeka teče z moře.", "Řeka je u moře."], "Flow into = vlévat se."],
-    [4, "Jak se anglicky řekne „horský vrchol“?", "mountain top", ["mountain peak", "hill head", "mountain end"], "Nejčastěji mountain top, odborně peak."],
-    [5, "Doplň: The highest mountain ... the world is Everest.", "in", ["on", "at", "of"], "In the world."],
+    [4,"Které spojení označuje horský vrchol?","mountain peak",["mountain valley","mountain lake","mountain path"],"Mountain peak je vrchol hory. Lze také říci mountain top."],
+    [5,"Doplň předložku pro „na světě“: „The highest mountain … the world is Mount Everest.“","in",["under","at","behind"],"Běžné spojení „in the world“ v této větě přeložíme jako „na světě“."],
     [5, "Co znamená „It is raining heavily.“?", "Silně prší.", ["Silně sněží.", "Fouká silný vítr.", "Je bouřka."], "Rain heavily = silně pršet."],
-    [5, "Jak se anglicky řekne „chránit přírodu“?", "protect nature", ["save the nature protect", "keep nature", "defend nature"], "Protect nature = chránit přírodu."],
+    [5,"Jak se anglicky řekne „chránit přírodu“?","protect nature",["harm nature","study nature","explore nature"],"„Protect“ znamená chránit. „Protect nature“ znamená chránit přírodu."],
   ],
 
   // ---------------- Pocity ----------------
   "aj-7-feelings": [
     [1, "Jak se anglicky řekne „šťastný“?", "happy", ["sad", "angry", "tired"], "Happy = šťastný."],
     [4, "Co znamená „I am looking forward to it.“?", "Těším se na to.", ["Bojím se toho.", "Nevím o tom.", "Hledám to."], "Look forward to = těšit se."],
-    [4, "Jak se anglicky řekne „cítím se trapně“?", "I feel embarrassed", ["I feel embarrassing", "I feel shame", "I feel bad embarrass"], "Embarrassed = v rozpacích."],
-    [5, "Doplň: She is ... in the new job.", "interested", ["interesting", "interest", "interests"], "Interested = mající zájem (o člověka)."],
+    [4,"Jak do angličtiny přeložíš „Cítím se trapně“?","I feel embarrassed.",["I feel relaxed.","I feel bored.","I feel excited."],"Když jsme v rozpacích, můžeme říct „I feel embarrassed.“"],
+    [5,"Doplň „Má o tu novou práci zájem“: „She is … in the new job.“","interested",["interesting","interest","interests"],"Interested popisuje zájem osoby. Interesting označuje něco nebo někoho zajímavého."],
     [5, "Co znamená „He was so bored that he fell asleep.“?", "Byl tak znuděný, že usnul.", ["Byl tak unavený, že usnul.", "Byl tak naštvaný, že odešel.", "Byl tak šťastný, že usnul."], "Bored = znuděný."],
     [5, "Jak se anglicky řekne „mám strach z pavouků“?", "I am afraid of spiders.", ["I am afraid from spiders.", "I am afraid spiders.", "I have afraid of spiders."], "Afraid of = mít strach z."],
   ],
@@ -94,7 +94,7 @@ module.exports = { extra: {
   "aj-8-jobs-advanced": [
     [1, "Jak se anglicky řekne „práce“?", "job", ["work place", "hobby", "school"], "Job = práce, zaměstnání."],
     [4, "Co znamená „She works as a nurse.“?", "Pracuje jako zdravotní sestra.", ["Pracuje jako lékařka.", "Pracuje jako učitelka.", "Pracuje jako servírka."], "Work as = pracovat jako."],
-    [4, "Jak se anglicky řekne „ucházet se o práci“?", "apply for a job", ["ask for a job", "look for a job", "give a job"], "Apply for a job = podat žádost."],
+    [4,"Jak anglicky vyjádříš „ucházet se o práci“ podáním přihlášky?","apply for a job",["quit a job","look for a job","offer someone a job"],"„Apply for a job“ znamená ucházet se o místo podáním žádosti. Samotné „look for“ znamená hledat."],
     [5, "Doplň: He has been working here ... 2015.", "since", ["for", "from", "in"], "Since + letopočet, for + doba."],
     [5, "Co znamená „a nine-to-five job“?", "práce s pevnou pracovní dobou", ["práce na devět hodin", "práce od devíti do pěti dnů", "práce na dohodu"], "Nine-to-five = klasická pracovní doba."],
     [5, "Jak se anglicky řekne „životopis“?", "CV", ["resume letter", "job paper", "life list"], "CV (curriculum vitae) = životopis."],
@@ -103,9 +103,9 @@ module.exports = { extra: {
   // ---------------- Idiomy ----------------
   "aj-9-idioms": [
     [1, "Co znamená „It's raining cats and dogs.“?", "Lije jako z konve.", ["Prší jen slabě.", "Venku je mlha.", "Je krásné počasí."], "Idiom pro silný déšť."],
-    [1, "Co znamená „Piece of cake“?", "Hračka, snadná věc.", ["Kus dortu k jídlu.", "Něco drahého.", "Velký problém."], "Idiom pro snadnou věc."],
-    [4, "Co znamená „I'm feeling under the weather.“?", "Cítím se špatně, je mi mdlo.", ["Je mi zima.", "Prší nade mnou.", "Mám dobrý den."], "Under the weather = necítit se dobře."],
-    [4, "Co znamená „Break a leg!“?", "Hodně štěstí!", ["Zlom nohu!", "Ublížil jsem si.", "Běž pryč!"], "Divadelní přání štěstí."],
+    [1,"Co znamená idiom „a piece of cake“ v odpovědi na otázku, jak těžký byl úkol?","Hračka, snadná věc.",["Kus dortu k jídlu.","Něco drahého.","Velký problém."],"V přeneseném významu jde o snadnou věc. Kus dortu by byl doslovný překlad."],
+    [4,"Co znamená „I’m feeling under the weather“ v rozhovoru o zdraví?","Necítím se dobře.",["Je mi zima.","Prší nade mnou.","Mám dobrý den."],"Mluvčí se necítí úplně dobře. Obrat sám neříká, že se mu dělá na omdlení."],
+    [4,"Co znamená přání „Break a leg!“ před divadelním vystoupením?","Hodně štěstí!",["Zlom nohu!","Ublížil jsem si.","Běž pryč!"],"Jde o tradiční přání úspěchu, ne o doslovnou výzvu ke zranění."],
     [5,"Co znamená „Once in a blue moon“?","Velmi zřídka.",["Každý měsíc.","Velmi často.","Jednou za rok v zimě."],"Obrat once in a blue moon říká, že se něco přihodí jen výjimečně. Neurčuje přesný počet opakování."],
     [5,"Co znamená anglický idiom „let the cat out of the bag“ v přeneseném smyslu?","Prozradit tajemství.",["Pustit kočku ven.","Něco ztratit.","Kupovat zvíře."],"Kočka uniklá z pytle je obraz pro prozrazené tajemství. Tento obrat se nepřekládá doslova."],
     [5,"Co znamená „Hit the books“?","Začít se učit.",["Uhodit knihu.","Koupit knihu.","Zavřít knihu."],"Obrat hit the books se používá, když se člověk pustí do učení, třeba před zkouškou."],
@@ -119,6 +119,6 @@ module.exports = { extra: {
     [4, "Co znamená „turn on“?", "zapnout", ["vypnout", "otočit", "zvednout"], "Turn on = zapnout."],
     [5, "Co znamená „put off“?", "odložit", ["obléct si", "vypnout", "zhasnout"], "Put off = odložit."],
     [5, "Co znamená „give up“?", "vzdát se", ["rozdávat", "nabrat", "dát přednost"], "Give up = vzdát se."],
-    [5, "Co znamená „come across“?", "narazit na, náhodou potkat", ["přijít přes", "přelézt", "vrátit se"], "Come across = náhodou potkat."],
+    [5,"Co znamená „came across“ ve větě „I came across an old photo while tidying my desk“?","náhodou jsem našel",["schválně jsem schoval","zahodil jsem","pořídil jsem"],"„Come across“ zde znamená náhodně na něco narazit. Při úklidu jsem našel starou fotku."],
   ],
 } };

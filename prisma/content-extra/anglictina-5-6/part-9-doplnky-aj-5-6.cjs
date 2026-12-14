@@ -17,9 +17,9 @@ module.exports = {
       [4,"Doplň vazbu there is / there are v přítomnosti podle zadání ve stejném pořadí. 1. „… any books on the table.“ (zápor) 2. „… a dog under the table.“ (tvrzení)","There aren't → There is",["There isn't → There is","There aren't → There be","There not → There am"],"„There aren't any books on the table.“ Spojení „any books“ je v množném čísle. Použij „There aren’t“. „There is a dog under the table.“ U jednotného čísla nebo nepočitatelného výrazu použij „There is“."],
     ],
     "aj-5-articles": [
-      [2, "Který člen se používá před slovem „apple“?", "an", ["a", "the", "some"], "Před samohláskou se používá an."],
+      [2,"Doplň neurčitý člen: „I picked … apple.“","an",["a","the","some"],"Slovo apple začíná ve výslovnosti samohláskovou hláskou. Správný člen je an: „I picked an apple.“"],
       [3, "Který člen se používá před „sun“ (jediné Slunce)?", "the", ["a", "an", "some"], "Jedinečná věc = the."],
-      [4, "Který člen se používá před „doctor“ (u ženy-doktorky, jednou)?", "a", ["an", "the", "some"], "Před souhláskou se používá a."],
+      [4,"Doplň neurčitý člen: „My aunt is … doctor.“","a",["an","the","some"],"Slovo doctor začíná ve výslovnosti souhláskovou hláskou. Správný člen je a: „My aunt is a doctor.“"],
     ],
     "aj-5-question-words": [
       [2, "Jak se řekne anglicky „Jak se jmenuješ?“?", "What is your name?", ["Where is your name?", "When is your name?", "Why is your name?"], "Co = What."],
@@ -33,8 +33,8 @@ module.exports = {
     ],
     "aj-5-opposites": [
       [2, "Jaký je opak slova „big“?", "small", ["tall", "long", "heavy"], "Velký = big, malý = small."],
-      [3, "Jaký je opak slova „hot“?", "cold", ["warm", "cool", "wet"], "Horký = hot, studený = cold."],
-      [4, "Jaký je opak slova „old“?", "new", ["young", "small", "fresh"], "Starý = old, nový = new."],
+      [3,"Jak se řekne „studený“, tedy přímý opak slova hot při popisu vody?","cold",["warm","dry","wet"],"Hot water je horká voda, cold water studená."],
+      [4,"Které slovo je protikladem old ve dvojici „staré auto / nové auto“?","new",["young","small","fresh"],"Old car a new car se liší stářím. Young se používá například o mladém člověku."],
     ],
     "aj-5-possessives": [
       [2, "Jak se řekne „To je moje taška.“?", "This is my bag.", ["This is I bag.", "This is me bag.", "This is mine bag."], "Moje = my."],
@@ -43,7 +43,7 @@ module.exports = {
     ],
     "aj-5-some-any": [
       [2, "Která věta je správná? (mám trochu mléka)", "I have some milk.", ["I have any milk.", "I have an milk.", "I have many milk."], "V kladné větě se používá some."],
-      [3, "Která věta je správná? (máte nějaká vejce?)", "Are there any eggs?", ["Are there some eggs?", "Is there any eggs?", "Are there a eggs?"], "V otázce se obvykle používá any."],
+      [3,"Jak se bez očekávání kladné odpovědi neutrálně zeptáš „Máte vůbec nějaká vejce?“","Do you have any eggs?",["Does you have any eggs?","Do you have much eggs?","Do you have a eggs?"],"U otázky na to, zda něco vůbec máme, použijeme Do you have any eggs? Jde o vejce v množném čísle."],
       [4, "Která věta je správná? (nemáme moc času)", "We don't have much time.", ["We don't have many time.", "We don't have some time.", "We don't have a time."], "Nepočitatelná podstatná jména s much."],
     ],
     "aj-6-was-were": [
@@ -87,9 +87,9 @@ module.exports = {
       [4, "Která spojka vyjadřuje „ale“?", "but", ["and", "so", "or"], "Ale = but."],
     ],
     "aj-6-prepositions-time": [
-      [2, "Která předložka se používá u dnů v týdnu?", "on", ["in", "at", "for"], "Dny v týdnu: on (on Monday)."],
-      [3, "Která předložka se používá u časů na hodinách?", "at", ["on", "in", "to"], "Časy na hodiny: at (at 7 o'clock)."],
-      [4, "Která předložka se používá u měsíců a ročních období?", "in", ["on", "at", "for"], "Měsíce a roční období: in."],
+      [2,"Doplň předložku pro „v pondělí“: „The match starts … Monday.“","on",["in","at","for"],"Při uvedení konkrétního dne zde užijeme „on Monday“ (v pondělí)."],
+      [3,"Doplň předložku pro „v pět hodin“: „The train leaves … five o’clock.“","at",["on","in","to"],"Přesný čas vyjadřuje „at five o’clock“ neboli v pět hodin."],
+      [4,"Doplň předložku pro „v březnu“: „My birthday is … March.“","in",["on","at","for"],"Uvedení měsíce bez přesného dne zde vyžaduje „in March“ neboli v březnu."],
     ],
   },
 };

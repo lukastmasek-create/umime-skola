@@ -2,50 +2,10 @@
 module.exports = {
   extra: {
   "rj-7-proshedshee": [
-    [
-      1,
-      "Jaký je minulý čas slovesa жить (on)?",
-      "жил",
-      [
-        "жила",
-        "жило",
-        "жили"
-      ],
-      "Mužský rod v minulém čase má koncovku -л."
-    ],
-    [
-      2,
-      "Jaký je minulý čas slovesa говорить (oni)?",
-      "говорили",
-      [
-        "говорил",
-        "говорила",
-        "говорило"
-      ],
-      "Množné číslo má koncovku -ли."
-    ],
-    [
-      2,
-      "Jaký je minulý čas slovesa делать (ono)?",
-      "делало",
-      [
-        "делал",
-        "делала",
-        "делали"
-      ],
-      "Střední rod má koncovku -ло."
-    ],
-    [
-      3,
-      "Jaký je minulý čas slovesa знать (ona)?",
-      "знала",
-      [
-        "знал",
-        "знало",
-        "знали"
-      ],
-      "Ženský rod má koncovku -ла."
-    ],
+    [1,"Jaký je minulý čas slovesa жить (on)?","жил",["жила","жило","жили"],"Z infinitivu жить vznikne pro mužský rod tvar жил: он жил. Přípona -л- zde vyjadřuje minulost."],
+    [2,"Jaký je minulý čas slovesa говорить (oni)?","говорили",["говорил","говорила","говорило"],"Z infinitivu говорить vytvoříme tvar говорили. Přípona -л- vyjadřuje minulost, koncovka -и množné číslo."],
+    [2,"Jaký je minulý čas slovesa делать (ono)?","делало",["делал","делала","делали"],"V minulém čase slovesa делать použijeme pro střední rod tvar делало. Po příponě -л- stojí koncovka -о."],
+    [3,"Jaký je minulý čas slovesa знать (ona)?","знала",["знал","знало","знали"],"U slovesa знать vyjadřuje minulost přípona -л- a ženský rod koncovka -а: она знала."],
     [
       3,
       "Jaký je minulý čas slovesa учить (já, muž)?",
@@ -57,17 +17,7 @@ module.exports = {
       ],
       "Muž: учил."
     ],
-    [
-      4,
-      "Jak se řekne: Včera jsem byla doma? (žena)",
-      "Вчера я была дома.",
-      [
-        "Вчера я был дома.",
-        "Вчера я были дома.",
-        "Вчера я буду дома."
-      ],
-      "Ženský rod: была."
-    ],
+    [4,"Jak rusky přeložíš oznamovací větu „Včera jsem byla doma.“?","Вчера я была дома.",["Вчера я был дома.","Вчера я были дома.","Вчера я буду дома."],"Ženský rod: была."],
     [
       4,
       "Jaký je minulý čas slovesa пойти (oni)?",
@@ -92,28 +42,8 @@ module.exports = {
     ]
   ],
   "rj-7-budushchee": [
-    [
-      1,
-      "Jak se řekne: Budeme číst? (my)",
-      "Мы будем читать.",
-      [
-        "Мы будет читать.",
-        "Мы буду читать.",
-        "Мы будем читаем."
-      ],
-      "Мы будем je 1. osoba množného čísla."
-    ],
-    [
-      2,
-      "Jak se řekne: Budete hrát? (vy)",
-      "Вы будете играть.",
-      [
-        "Вы будем играть.",
-        "Вы будут играть.",
-        "Вы будешь играть."
-      ],
-      "Вы будете je 2. osoba množného čísla."
-    ],
+    [1,"Jak rusky přeložíš oznamovací větu „My budeme číst.“?","Мы будем читать.",["Мы будет читать.","Мы буду читать.","Мы будем читаем."],"Мы будем je 1. osoba množného čísla."],
+    [2,"Jak rusky přeložíš oznamovací větu „Vy budete hrát.“?","Вы будете играть.",["Вы будем играть.","Вы будут играть.","Вы будешь играть."],"Вы будете je 2. osoba množného čísla."],
     [
       2,
       "Doplň: Ты … готовить. (budeš)",
@@ -194,61 +124,11 @@ module.exports = {
   ],
   "rj-7-padezhi-uvod": [
     [2,"Který ruský pád použiješ po předložce „о“ ve významu „o kom? o čem?“","предложный падеж",["именительный падеж","родительный падеж","дательный падеж"],"Ruský „предложный падеж“ (předložkový pád) má otázky „о ком? о чём?“. Těm zde odpovídá český 6. pád: „o kom? o čem?“."],
-    [
-      3,
-      "Jak se řekne: Vidím sestru?",
-      "Я вижу сестру.",
-      [
-        "Я вижу сестра.",
-        "Я вижу сестре.",
-        "Я вижу сестры."
-      ],
-      "Akuzativ ženského rodu má koncovku -у."
-    ],
-    [
-      3,
-      "Jak se řekne: Dám knihu sestře?",
-      "Я дам книгу сестре.",
-      [
-        "Я дам книгу сестру.",
-        "Я дам книге сестра.",
-        "Я дам книгой сестре."
-      ],
-      "Dativ ženského rodu má koncovku -е."
-    ],
-    [
-      4,
-      "Jak se řekne: Mluvím o bratrovi?",
-      "Я говорю о брате.",
-      [
-        "Я говорю о брат.",
-        "Я говорю о брату.",
-        "Я говорю брата."
-      ],
-      "Předložkový pád mužského rodu má koncovku -е."
-    ],
-    [
-      4,
-      "Jak se řekne: Jdu s mámou?",
-      "Я иду с мамой.",
-      [
-        "Я иду с мама.",
-        "Я иду с мамы.",
-        "Я иду с маму."
-      ],
-      "Instrumentál ženského rodu má koncovku -ой."
-    ],
-    [
-      5,
-      "Jak se řekne: Čtu o Moskvě?",
-      "Я читаю о Москве.",
-      [
-        "Я читаю о Москву.",
-        "Я читаю о Москвы.",
-        "Я читаю Москву."
-      ],
-      "Předložkový pád ženského rodu má koncovku -е."
-    ],
+    [3,"Jak rusky řekneš „Vidím sestru“?","Я вижу сестру.",["Я вижу сестра.","Я вижу сестре.","Я вижу сестры."],"Vidím koho? Ve čtvrtém pádě se сестра změní na сестру: Я вижу сестру."],
+    [3,"Jak rusky řekneš „Dám knihu sestře“?","Я дам книгу сестре.",["Я дам книгу сестру.","Я дам книге сестра.","Я дам книгой сестре."],"Dám knihu komu? U slova сестра má třetí pád tvar сестре. Kniha je předmět ve čtvrtém pádě: книгу."],
+    [4,"Jak rusky řekneš „Mluvím o bratrovi“?","Я говорю о брате.",["Я говорю о брат.","Я говорю о брату.","Я говорю брата."],"Mluvím o kom? Předložka о se zde pojí s předložkovým pádem. U slova брат je správný tvar о брате."],
+    [4,"Jak rusky řekneš „Jdu s mámou“?","Я иду с мамой.",["Я иду с мама.","Я иду с мамы.","Я иду с маму."],"Jdu s kým? Předložka с se v tomto významu pojí s instrumentálem. U slova мама zvolíme tvar с мамой."],
+    [5,"Jak rusky řekneš „Čtu o Moskvě“?","Я читаю о Москве.",["Я читаю о Москву.","Я читаю о Москвы.","Я читаю Москву."],"Čtu o čem? Za předložkou о zde stojí předložkový pád jména Москва, tedy о Москве."],
     [
       5,
       "Který pád následuje po předložce с (s někým)?",
@@ -273,17 +153,7 @@ module.exports = {
       ],
       "Бегать je běhat opakovaně."
     ],
-    [
-      2,
-      "Jak se řekne: Chodím do parku? (opakovaně)",
-      "Я хожу в парк.",
-      [
-        "Я иду в парк.",
-        "Я еду в парк.",
-        "Я бегу в парк."
-      ],
-      "Хожу je opakované chození."
-    ],
+    [2,"Jak rusky přeložíš oznamovací větu „Chodím do parku.“ (pravidelně pěšky tam a zpět)?","Я хожу в парк.",["Я иду в парк.","Я еду в парк.","Я бегу в парк."],"Хожу je opakované chození."],
     [
       2,
       "Jak se řekne: Jedu do Brna?",
@@ -295,39 +165,9 @@ module.exports = {
       ],
       "Ехать je jet dopravním prostředkem."
     ],
-    [
-      3,
-      "Jaký je tvar slovesa ехать pro on?",
-      "едет",
-      [
-        "едит",
-        "ездит",
-        "ехает"
-      ],
-      "Он едет je 3. osoba jednotného čísla."
-    ],
-    [
-      3,
-      "Jaký je tvar slovesa идти pro my?",
-      "идём",
-      [
-        "идут",
-        "идёте",
-        "идешь"
-      ],
-      "Мы идём je 1. osoba množného čísla."
-    ],
-    [
-      4,
-      "Jak se řekne: Chodíme do kina? (opakovaně)",
-      "Мы ходим в кино.",
-      [
-        "Мы идём в кино.",
-        "Мы едем в кино.",
-        "Мы летаем в кино."
-      ],
-      "Ходим je opakované chození."
-    ],
+    [3,"Jaký tvar má sloveso ехать v přítomném čase pro zájmeno он?","едет",["едит","ездит","ехает"],"Třetí osoba jednotného čísla má tvar он едет."],
+    [3,"Jaký tvar má sloveso идти v přítomném čase pro zájmeno мы?","идём",["идут","идёте","идёшь"],"První osoba množného čísla má tvar мы идём."],
+    [4,"Jak rusky přeložíš oznamovací větu „Chodíme do kina.“ (pravidelně pěšky tam a zpět)?","Мы ходим в кино.",["Мы идём в кино.","Мы едем в кино.","Мы летаем в кино."],"Ходим je opakované chození."],
     [
       4,
       "Co znamená летать?",
@@ -350,96 +190,16 @@ module.exports = {
       ],
       "Бегу je 1. osoba jednotného čísla od бежать."
     ],
-    [
-      5,
-      "Co znamená плавать?",
-      "plavat (opakovaně)",
-      [
-        "plout",
-        "běžet",
-        "chodit"
-      ],
-      "Плавать je plavat opakovaně."
-    ]
+    [5,"Co znamená „плавать“ ve větě „Я люблю плавать в бассейне“?","plavat",["běhat","chodit","potápět se"],"Věta znamená „Rád plavu v bazénu.“ Sloveso „плавать“ zde označuje plavání."]
   ],
   "rj-8-padezhi-sushchestvitelnyh": [
-    [
-      1,
-      "Jaký je genitiv slova дом?",
-      "дома",
-      [
-        "дом",
-        "дому",
-        "домом"
-      ],
-      "Genitiv: дома."
-    ],
-    [
-      1,
-      "Jaký je akuzativ slova дом?",
-      "дом",
-      [
-        "дома",
-        "дому",
-        "домом"
-      ],
-      "Akuzativ neživého mužského rodu se shoduje s nominativem."
-    ],
-    [
-      2,
-      "Jaký je dativ slova сестра?",
-      "сестре",
-      [
-        "сестру",
-        "сестра",
-        "сестрой"
-      ],
-      "Dativ: сестре."
-    ],
-    [
-      2,
-      "Jaký je genitiv slova сестра?",
-      "сестры",
-      [
-        "сестре",
-        "сестру",
-        "сестрой"
-      ],
-      "Genitiv: сестры."
-    ],
-    [
-      3,
-      "Jaký je instrumentál slova отец?",
-      "отцом",
-      [
-        "отцу",
-        "отца",
-        "отце"
-      ],
-      "Instrumentál: отцом."
-    ],
-    [
-      3,
-      "Jaký je předložkový pád slova отец (о …)?",
-      "отце",
-      [
-        "отцом",
-        "отцу",
-        "отца"
-      ],
-      "Předložkový pád: отце."
-    ],
-    [
-      4,
-      "Jaký je dativ slova школа?",
-      "школе",
-      [
-        "школу",
-        "школой",
-        "школа"
-      ],
-      "Dativ: школе."
-    ],
+    [1,"Doplň genitiv jednotného čísla slova дом: „Крыша этого …“.","дома",["дом","дому","домом"],"V jednotném čísle má дом pro genitiv tvar дома. Po doplnění: „Крыша этого дома“."],
+    [1,"Doplň akuzativ jednotného čísla slova дом: „Я вижу этот …“.","дом",["дома","дому","домом"],"V jednotném čísle má дом pro akuzativ tvar дом. Po doplnění: „Я вижу этот дом“."],
+    [2,"Doplň dativ jednotného čísla slova сестра: „Я звоню …“.","сестре",["сестру","сестра","сестрой"],"V jednotném čísle má сестра pro dativ tvar сестре. Po doplnění: „Я звоню сестре“."],
+    [2,"Doplň genitiv jednotného čísla slova сестра: „Это сумка моей …“.","сестры",["сестре","сестру","сестрой"],"V jednotném čísle má сестра pro genitiv tvar сестры. Po doplnění: „Это сумка моей сестры“."],
+    [3,"Doplň instrumentál jednotného čísla slova отец: „Я иду с …“.","отцом",["отцу","отца","отце"],"V jednotném čísle má отец pro instrumentál tvar отцом. Po doplnění: „Я иду с отцом“."],
+    [3,"Doplň předložkový pád jednotného čísla slova отец: „Мы говорим об …“.","отце",["отцом","отцу","отца"],"V jednotném čísle má отец pro předložkový pád tvar отце. Po doplnění: „Мы говорим об отце“. Před samohláskou zde použijeme об místo о."],
+    [4,"Doplň dativ jednotného čísla slova школа: „Дорога к …“.","школе",["школу","школой","школа"],"V jednotném čísle má школа pro dativ tvar школе. Po doplnění: „Дорога к школе“."],
     [
       4,
       "Jaký je akuzativ množného čísla slova книга?",
@@ -475,28 +235,8 @@ module.exports = {
     ]
   ],
   "rj-8-prilagatelnye": [
-    [
-      1,
-      "Jaký je mužský rod přídavného jména „velký“?",
-      "большой",
-      [
-        "большая",
-        "большое",
-        "большие"
-      ],
-      "Mužský rod: большой."
-    ],
-    [
-      1,
-      "Jaký je ženský rod přídavného jména „velký“?",
-      "большая",
-      [
-        "большой",
-        "большое",
-        "большие"
-      ],
-      "Ženský rod: большая."
-    ],
+    [1,"Který tvar přídavného jména „velký“ patří v prvním pádě jednotného čísla ke slovu город?","большой",["большая","большое","большие"],"Slovo город je mužského rodu. Správné spojení je большой город."],
+    [1,"Který tvar přídavného jména „velký“ patří v prvním pádě jednotného čísla ke slovu школа?","большая",["большой","большое","большие"],"Slovo школа je ženského rodu. Správné spojení je большая школа."],
     [
       2,
       "Která fráze je správně (malý pes)?",
@@ -519,28 +259,8 @@ module.exports = {
       ],
       "Книга je ženského rodu."
     ],
-    [
-      3,
-      "Jaký je množný tvar přídavného jména „nový“?",
-      "новые",
-      [
-        "новой",
-        "новых",
-        "новое"
-      ],
-      "Množné číslo nominativ: новые."
-    ],
-    [
-      3,
-      "Jaký je množný tvar přídavného jména „velký“?",
-      "большие",
-      [
-        "большой",
-        "больших",
-        "большое"
-      ],
-      "Množné číslo nominativ: большие."
-    ],
+    [3,"Který tvar přídavného jména новый použiješ v prvním pádě množného čísla před дома?","новые",["новой","новых","новое"],"Nominativ množného čísla je новые: новые дома. Tvar новых patří do jiných pádů množného čísla."],
+    [3,"Který tvar přídavného jména большой použiješ v prvním pádě množného čísla před города?","большие",["большой","больших","большое"],"Nominativ množného čísla je большие: большие города. Tvar больших patří do jiných pádů množného čísla."],
     [
       4,
       "Jak se řekne: Vidím velký dům?",
@@ -552,52 +272,12 @@ module.exports = {
       ],
       "Akuzativ neživého mužského rodu se shoduje s nominativem."
     ],
-    [
-      5,
-      "Jaký je dativ mužského rodu přídavného jména „velký“?",
-      "большому",
-      [
-        "большой",
-        "большую",
-        "большим"
-      ],
-      "Dativ mužského rodu: большому."
-    ]
+    [5,"Jak zní dativ jednotného čísla přídavného jména большой ve spojení „к … дому“?","большому",["большой","большую","большим"],"V dativu jednotného čísla mužského rodu se použije большому: к большому дому."]
   ],
   "rj-8-vid-glagola": [
-    [
-      1,
-      "Který je dokonavý vid slovesa писать?",
-      "написать",
-      [
-        "писать",
-        "напишет",
-        "писал"
-      ],
-      "Dokonavý vid slovesa psát je написать."
-    ],
-    [
-      1,
-      "Který je nedokonavý vid slovesa решить?",
-      "решать",
-      [
-        "решить",
-        "решал",
-        "решит"
-      ],
-      "Nedokonavý vid slovesa rozhodnout je решать."
-    ],
-    [
-      2,
-      "Který je dokonavý vid slovesa говорить?",
-      "сказать",
-      [
-        "говорить",
-        "говорил",
-        "говорит"
-      ],
-      "Dokonavý vid je сказать."
-    ],
+    [1,"Který dokonavý infinitiv tvoří vidovou dvojici se slovesem писать?","написать",["писать","напишет","писал"],"Slovesu писать odpovídá dokonavý infinitiv написать. Zadání žádá neurčitek, nikoli tvar vyčasovaný podle osoby nebo času."],
+    [1,"Který nedokonavý infinitiv tvoří vidovou dvojici se slovesem решить?","решать",["решить","решал","решит"],"Slovesu решить odpovídá nedokonavý infinitiv решать. Zadání žádá neurčitek, nikoli tvar vyčasovaný podle osoby nebo času."],
+    [2,"Který dokonavý infinitiv tvoří vidovou dvojici se slovesem говорить ve významu „říkat“?","сказать",["говорить","говорил","говорит"],"Slovesu говорить odpovídá dokonavý infinitiv сказать. Zadání žádá neurčitek, nikoli tvar vyčasovaný podle osoby nebo času."],
     [
       2,
       "Který je dokonavý vid slovesa покупать?",
@@ -643,17 +323,7 @@ module.exports = {
       "Прочитать je dokonavé."
     ],
     [5,"Co o psaní dopisu vyjadřuje věta „Вчера Олег написал письмо“?","Oleg včera dopis napsal.",["Oleg dopis teprve napíše.","Oleg dopis právě píše.","Oleg každý den píše dopis."],"Dokonavý tvar „написал“ tu označuje výsledek, napsaný dopis. „Вчера“ řadí děj do včerejška."],
-    [
-      5,
-      "Jak se řekne: Včera jsem přečetl dopis? (muž)",
-      "Вчера я прочитал письмо.",
-      [
-        "Вчера я читаю письмо.",
-        "Вчера я читал письмо.",
-        "Вчера я прочитаю письмо."
-      ],
-      "Прочитал je dokonavý minulý čas."
-    ]
+    [5,"Jak rusky přeložíš oznamovací větu „Včera jsem přečetl dopis.“?","Вчера я прочитал письмо.",["Вчера я читаю письмо.","Вчера я читал письмо.","Вчера я прочитаю письмо."],"Прочитал je dokonavý minulý čas."]
   ],
   "rj-8-predlogi": [
     [
@@ -744,41 +414,11 @@ module.exports = {
       ],
       "V Praze: в Праге."
     ],
-    [
-      5,
-      "Jak se řekne: Jsem na koncertu?",
-      "Я на концерте.",
-      [
-        "Я в концерте.",
-        "Я к концерту.",
-        "Я с концертом."
-      ],
-      "Na koncertu: na + předložkový pád."
-    ],
-    [
-      5,
-      "Která předložka se pojí s genitivem?",
-      "без",
-      [
-        "с",
-        "в",
-        "на"
-      ],
-      "Без se pojí s genitivem."
-    ]
+    [5,"Jak se řekne: Jsem na koncertu?","Я на концерте.",["Я в концерте.","Я к концерту.","Я с концертом."],"Otázka zní kde, nikoli kam. Na koncertu řekneme на концерте, tedy на s předložkovým pádem."],
+    [5,"Která z předložek se ve významu „bez něčeho“ pojí s genitivem, například ve spojení „… сахара“?","без",["с","в","на"],"Bez cukru je без сахара. S genitivem se v jiném významu může pojit také с, například с работы."]
   ],
   "rj-8-puteshestvie": [
-    [
-      1,
-      "Jak se rusky řekne: průvodce?",
-      "гид",
-      [
-        "пилот",
-        "водитель",
-        "турист"
-      ],
-      "Гид je průvodce."
-    ],
+    [1,"Jak se rusky řekne „průvodce“ jako člověk provázející skupinu turistů?","гид",["пилот","водитель","турист"],"Turistický průvodce je гид. Kniha, která tě provází po památkách, je путеводитель."],
     [
       1,
       "Jak se rusky řekne: turista?",
@@ -856,17 +496,7 @@ module.exports = {
       ],
       "Пересадка je přestup."
     ],
-    [
-      5,
-      "Co znamená посадка?",
-      "nástup nebo přistání",
-      [
-        "odlet",
-        "zpoždění",
-        "přílet"
-      ],
-      "Посадка znamená nástup nebo přistání."
-    ]
+    [5,"Co může znamenat ruské slovo „посадка“ při cestování letadlem?","nástup nebo přistání",["odlet nebo vzlet","zpoždění nebo zrušení","přestup nebo přerušení cesty"],"Посадка в самолёт je nástup do letadla, посадка самолёта jeho přistání."]
   ],
   "rj-9-slozhnye-predlozheniya": [
     [
@@ -902,17 +532,7 @@ module.exports = {
       ],
       "Или znamená nebo."
     ],
-    [
-      3,
-      "Jak se řekne: Půjdu ven, když přestane pršet?",
-      "Я пойду гулять, когда перестанет дождь.",
-      [
-        "Я пойду гулять, если перестанет дождь.",
-        "Я пойду гулять, потому что перестанет дождь.",
-        "Я пойду гулять, чтобы перестанет дождь."
-      ],
-      "Когда znamená když."
-    ],
+    [3,"Jak rusky vyjádříš časovou souvislost „Až přestane pršet, půjdu na procházku“?","Когда дождь закончится, я пойду гулять.",["Если дождь закончится, я пойду гулять.","Пока идёт дождь, я гуляю.","Когда начнётся дождь, я пойду гулять."],"Когда uvádí okamžik, kdy se to stane. Если by znamenalo „pokud“ a vyjadřovalo podmínku."],
     [
       4,
       "Co znamená несмотря на то что?",
@@ -959,28 +579,8 @@ module.exports = {
       ],
       "Обломов je román Gončarova."
     ],
-    [
-      2,
-      "Kdo napsal Otcové a synové?",
-      "И. С. Тургенев",
-      [
-        "И. А. Гончаров",
-        "Л. Н. Толстой",
-        "М. Ю. Лермонтов"
-      ],
-      "Otcové a synové je román Turgeněva."
-    ],
-    [
-      2,
-      "Kdo napsal Hrdina naší doby?",
-      "М. Ю. Лермонтов",
-      [
-        "А. С. Грибоедов",
-        "Н. В. Гоголь",
-        "А. П. Чехов"
-      ],
-      "Hrdina naší doby je Lermontov."
-    ],
+    [2,"Kdo napsal román Otcové a synové?","И. С. Тургенев",["И. А. Гончаров","Л. Н. Толстой","М. Ю. Лермонтов"],"Román Otcové a synové napsal Ivan Sergejevič Turgeněv (И. С. Тургенев)."],
+    [2,"Kdo napsal román „Hrdina naší doby“?","М. Ю. Лермонтов",["А. С. Грибоедов","Н. В. Гоголь","А. П. Чехов"],"Autorem románu Hrdina naší doby (Герой нашего времени) je Michail Jurjevič Lermontov."],
     [
       3,
       "Kdo napsal Hoře z rozumu?",
@@ -1014,17 +614,7 @@ module.exports = {
       ],
       "Архипелаг ГУЛАГ je Solženicynovo dílo."
     ],
-    [
-      5,
-      "Kdo napsal Dětství (trilogie)?",
-      "Л. Н. Толстой",
-      [
-        "М. Горький",
-        "А. П. Чехов",
-        "И. С. Тургенев"
-      ],
-      "Детство je Tolstého trilogie."
-    ]
+    [5,"Kdo napsal prózu Dětství, jejímž hlavním hrdinou je Николенька Иртеньев?","Л. Н. Толстой",["М. Горький","А. П. Чехов","И. С. Тургенев"],"Николенька Иртеньев je hlavní postavou Tolstého Dětství, prvního dílu trilogie. Také Maxim Gorkij nazval první díl své trilogie Dětství."]
   ],
   "rj-9-stranovedenie": [
     [
@@ -1071,28 +661,8 @@ module.exports = {
       ],
       "Minsk je hlavní město Běloruska."
     ],
-    [
-      3,
-      "Která řeka protéká Kazaní?",
-      "Volha",
-      [
-        "Ob",
-        "Don",
-        "Něva"
-      ],
-      "Kazaň leží na Volze."
-    ],
-    [
-      4,
-      "Jak se jmenuje největší jezero Evropy?",
-      "Ladožské jezero",
-      [
-        "Bajkal",
-        "Oněžské jezero",
-        "Ilmeň"
-      ],
-      "Ladožské jezero je největší jezero Evropy."
-    ],
+    [3,"Do které velké řeky se v Kazani vlévá řeka Kazanka?","Volha",["Ob","Don","Něva"],"Kazaň leží u soutoku Kazanky s Volhou. Kazanka se vlévá do Volhy."],
+    [4,"Které jezero má největší rozlohu mezi jezery ležícími výhradně v Evropě?","Ladožské jezero",["Bajkal","Oněžské jezero","Ilmeň"],"Největší plochu mezi jezery ležícími celými v Evropě má Ladožské jezero. Kaspické moře se rozkládá mezi Evropou a Asií."],
     [
       5,
       "Jak se jmenuje černomořské lázeňské město v Rusku?",

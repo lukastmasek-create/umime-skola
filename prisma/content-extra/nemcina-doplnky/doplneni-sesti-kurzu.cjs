@@ -7,28 +7,8 @@ module.exports = {
       [1,"Jak se německy řekne „fyzika“?","Physik",["Chemie","Mathematik","Biologie"],"Název předmětu se píše s velkým P a s y: „Wir haben Physik.“ znamená „Máme fyziku.“"],
       [2,"Jak se německy řekne „chemie“?","Chemie",["Physik","Biologie","Geschichte"],"Název předmětu se píše s velkým C: „Heute haben wir Chemie.“ znamená „Dnes máme chemii.“"],
       [3,"Jak se německy řekne „výtvarná výchova“?","Kunst",["Musik","Sport","Werken"],"Kunst znamená umění. Ve školním rozvrhu tímto názvem označujeme výtvarnou výchovu."],
-      [
-        3,
-        "Co znamená der Stundenplan?",
-        "rozvrh hodin",
-        [
-          "školní řád",
-          "vysvědčení",
-          "učební plán"
-        ],
-        "der Stundenplan."
-      ],
-      [
-        3,
-        "Co znamená die Note?",
-        "známka",
-        [
-          "poznámka",
-          "úkol",
-          "zkouška"
-        ],
-        "die Note."
-      ],
+      [3,"Co znamená der Stundenplan?","rozvrh hodin",["školní řád","vysvědčení","učební plán"],"„Der Stundenplan“ je rozvrh vyučovacích hodin; říká, kdy máme které předměty."],
+      [3,"Co znamená die Note?","známka",["poznámka","úkol","zkouška"],"Při hodnocení ve škole „die Note“ znamená známka. „Eine gute Note“ je dobrá známka."],
       [
         4,
         "Co znamená Mein Lieblingsfach ist Mathe?",
@@ -52,39 +32,9 @@ module.exports = {
         "Note 1 = jednička."
       ],
       [5,"Jak se německy řekne „učit se nazpaměť“?","auswendig lernen",["auswendig lesen","wiederholen","aufschreiben"],"Lernen je učit se. Příslovce auswendig upřesňuje, že si máš něco zapamatovat doslova."],
-      [
-        5,
-        "Co znamená die Hausaufgabe?",
-        "domácí úkol",
-        [
-          "domácí práce",
-          "písemka",
-          "učebnice"
-        ],
-        "die Hausaufgabe."
-      ],
-      [
-        5,
-        "Co znamená die Prüfung?",
-        "zkouška",
-        [
-          "přestávka",
-          "prázdniny",
-          "vysvědčení"
-        ],
-        "die Prüfung."
-      ],
-      [
-        5,
-        "Jaký pád následuje po „in“ u předmětu (v matematice)?",
-        "dativ",
-        [
-          "akuzativ",
-          "genitiv",
-          "nominativ"
-        ],
-        "in Mathematik – dativ."
-      ]
+      [5,"Co znamená die Hausaufgabe?","domácí úkol",["domácí práce","písemka","učebnice"],"„Die Hausaufgabe“ je úkol, který dostaneš ve škole na doma, tedy domácí úkol."],
+      [5,"Co znamená die Prüfung?","zkouška",["přestávka","prázdniny","vysvědčení"],"„Die Prüfung“ znamená zkouška. Například „eine Prüfung bestehen“ je složit zkoušku."],
+      [5,"Jaký pád má spojení po in ve větě „Sie ist gut in diesem Fach“ (V tomto předmětu je dobrá)?","dativ",["akuzativ","genitiv","nominativ"],"Tvar diesem ve spojení in diesem Fach je dativ. Stejnou vazbu používáme i s názvem předmětu, například gut in Mathematik."]
     ],
     "nj-4-freizeit": [
       [1,"Jak německy vyjádříš „sportovat“ v běžném významu věnovat se sportu?","Sport machen",["Sport spielen","Sport treiben lassen","Sport gehen"],"Ve spojení Sport machen se machen časuje, například „Ich mache Sport.“ znamená „Sportuji.“"],
@@ -99,17 +49,7 @@ module.exports = {
         ],
         "spielen + akuzativ."
       ],
-      [
-        1,
-        "Co znamená das Hobby?",
-        "koníček",
-        [
-          "povolání",
-          "práce",
-          "sport"
-        ],
-        "das Hobby."
-      ],
+      [1,"Co znamená das Hobby?","koníček",["povolání","práce","sport"],"„Das Hobby“ je koníček, tedy oblíbená záliba ve volném čase."],
       [
         2,
         "Jak se německy řekne „poslouchat hudbu“?",
@@ -121,17 +61,7 @@ module.exports = {
         ],
         "hören – poslouchat."
       ],
-      [
-        2,
-        "Co znamená fernsehen?",
-        "dívat se na televizi",
-        [
-          "poslouchat rádio",
-          "číst noviny",
-          "hrát na počítači"
-        ],
-        "fernsehen."
-      ],
+      [2,"Co znamená fernsehen?","dívat se na televizi",["poslouchat rádio","číst noviny","hrát na počítači"],"„Fernsehen“ jako sloveso znamená dívat se na televizi. „Ich sehe fern.“ znamená „Dívám se na televizi.“"],
       [
         3,
         "Co znamená Ich gehe ins Kino?",
@@ -187,28 +117,8 @@ module.exports = {
         ],
         "die Lust – chuť."
       ],
-      [
-        5,
-        "Co znamená sich verabreden?",
-        "domluvit si schůzku",
-        [
-          "rozejít se",
-          "zavolat",
-          "odložit"
-        ],
-        "verabreden."
-      ],
-      [
-        5,
-        "Co znamená die Freizeit?",
-        "volný čas",
-        [
-          "pracovní doba",
-          "dovolená",
-          "víkend"
-        ],
-        "die Freizeit."
-      ],
+      [5,"Co znamená sich verabreden?","domluvit si schůzku",["rozejít se","zavolat","odložit"],"„Sich verabreden“ znamená domluvit si schůzku. „Wir verabreden uns.“ říká, že se domlouváme na setkání."],
+      [5,"Co znamená die Freizeit?","volný čas",["pracovní doba","dovolená","víkend"],"„Frei“ znamená volný a „die Zeit“ čas. „Die Freizeit“ je čas mimo práci či školu."],
       [
         5,
         "Jak se německy řekne „Jdu na procházku“?",
@@ -227,17 +137,7 @@ module.exports = {
       [1,"Které německé slovo obecně znamená „náměstí“, ne konkrétně tržiště?","der Platz",["die Straße","der Markt","die Gasse"],"„der Platz“ znamená „náměstí“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Plätze“."],
       [2,"Jak se německy řekne „most“?","die Brücke",["der Weg","die Kreuzung","der Tunnel"],"„die Brücke“ znamená „most“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Brücken“."],
       [2,"Jak se německy řekne „muzeum“?","das Museum",["die Galerie","die Bibliothek","das Theater"],"„das Museum“ znamená „muzeum“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Museen“."],
-      [
-        3,
-        "Co znamená die Straße?",
-        "ulice",
-        [
-          "náměstí",
-          "most",
-          "dálnice"
-        ],
-        "die Straße."
-      ],
+      [3,"Co znamená die Straße?","ulice",["náměstí","most","dálnice"],"„Die Straße“ ve městě může znamenat ulici. Pro náměstí se užívá „der Platz“."],
       [
         3,
         "Co znamená Ich gehe über die Straße?",
@@ -282,28 +182,8 @@ module.exports = {
         ],
         "abbiegen – odbočit."
       ],
-      [
-        5,
-        "Co znamená die Fußgängerzone?",
-        "pěší zóna",
-        [
-          "cyklostezka",
-          "dálnice",
-          "parkoviště"
-        ],
-        "Fußgängerzone."
-      ],
-      [
-        5,
-        "Co znamená die Kreuzung?",
-        "křižovatka",
-        [
-          "most",
-          "tunel",
-          "náměstí"
-        ],
-        "die Kreuzung."
-      ],
+      [5,"Co znamená die Fußgängerzone?","pěší zóna",["cyklostezka","dálnice","parkoviště"],"„Der Fußgänger“ je chodec a „die Fußgängerzone“ označuje pěší zónu."],
+      [5,"Co znamená die Kreuzung?","křižovatka",["most","tunel","náměstí"],"„Die Kreuzung“ je křižovatka, tedy místo, kde se kříží cesty."],
       [
         5,
         "Jak se zeptáš na cestu?",
@@ -317,53 +197,13 @@ module.exports = {
       ]
     ],
     "nj-5-berufe": [
-      [
-        1,
-        "Jak se německy řekne „učitelka“?",
-        "die Lehrerin",
-        [
-          "der Lehrer",
-          "die Schülerin",
-          "die Erzieherin"
-        ],
-        "Lehrerin."
-      ],
-      [
-        1,
-        "Jak se německy řekne „prodavačka“?",
-        "die Verkäuferin",
-        [
-          "der Verkäufer",
-          "die Kassiererin",
-          "die Bäckerin"
-        ],
-        "Verkäuferin."
-      ],
+      [1,"Jak se německy řekne „učitelka“?","die Lehrerin",["der Lehrer","die Schülerin","die Erzieherin"],"„Die Lehrerin“ je učitelka, zatímco „der Lehrer“ je učitel."],
+      [1,"Jak se německy řekne „prodavačka“?","die Verkäuferin",["der Verkäufer","die Kassiererin","die Bäckerin"],"„Die Verkäuferin“ znamená prodavačka. Příbuzné sloveso „verkaufen“ je prodávat."],
       [1,"Jak se německy řekne „inženýr“?","der Ingenieur",["der Techniker","der Architekt","der Mechaniker"],"„der Ingenieur“ znamená „inženýr“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Ingenieure“."],
       [2,"Jak se německy řekne „programátor“?","der Programmierer",["der Informatiker","der Techniker","der Designer"],"„der Programmierer“ znamená „programátor“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Programmierer“."],
       [2,"Jak se německy řekne „herec“?","der Schauspieler",["der Sänger","der Maler","der Tänzer"],"„der Schauspieler“ znamená „herec“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Schauspieler“."],
-      [
-        3,
-        "Kde pracuje ein Koch?",
-        "v restauraci (v kuchyni)",
-        [
-          "ve škole",
-          "v nemocnici",
-          "v bance"
-        ],
-        "Koch – kuchař."
-      ],
-      [
-        3,
-        "Co znamená die Krankenschwester?",
-        "zdravotní sestra",
-        [
-          "lékařka",
-          "lékárnice",
-          "učitelka"
-        ],
-        "die Krankenschwester."
-      ],
+      [3,"Kde pracuje kuchař ve větě „Der Koch arbeitet in einem Restaurant“?","v restauraci",["ve škole","v nemocnici","v bance"],"In einem Restaurant znamená v restauraci. Kuchař samozřejmě může pracovat i třeba ve škole nebo v nemocnici."],
+      [3,"Co znamená die Krankenschwester?","zdravotní sestra",["lékařka","lékárnice","učitelka"],"„Die Krankenschwester“ je zdravotní sestra. Lékařce se řekne „die Ärztin“."],
       [
         4,
         "Co znamená Was bist du von Beruf?",
@@ -386,28 +226,8 @@ module.exports = {
         ],
         "als + podstatné jméno."
       ],
-      [
-        5,
-        "Co znamená die Ausbildung?",
-        "vyučení, vzdělání",
-        [
-          "pracovní doba",
-          "plat",
-          "dovolená"
-        ],
-        "die Ausbildung."
-      ],
-      [
-        5,
-        "Co znamená der Friseur?",
-        "kadeřník",
-        [
-          "krejčí",
-          "švec",
-          "pekař"
-        ],
-        "der Friseur."
-      ],
+      [5,"Co znamená die Ausbildung?","vyučení, vzdělání",["pracovní doba","plat","dovolená"],"„Die Ausbildung“ může v souvislosti s povoláním označovat odborné vzdělání, například vyučení."],
+      [5,"Co znamená der Friseur?","kadeřník",["krejčí","švec","pekař"],"„Der Friseur“ je kadeřník. Zabývá se stříháním a úpravou vlasů."],
       [
         5,
         "Co znamená Ich möchte Arzt werden?",
@@ -419,17 +239,7 @@ module.exports = {
         ],
         "werden – stát se."
       ],
-      [
-        5,
-        "Co znamená die Bewerbung?",
-        "žádost o místo",
-        [
-          "pracovní smlouva",
-          "výpověď",
-          "plat"
-        ],
-        "die Bewerbung."
-      ]
+      [5,"Co znamená die Bewerbung?","žádost o místo",["pracovní smlouva","výpověď","plat"],"„Die Bewerbung“ může být žádost o pracovní místo. Pracovní smlouva se řekne „der Arbeitsvertrag“."]
     ],
     "nj-6-gesundheit": [
       [1,"Jak se německy řekne „nachlazení“?","die Erkältung",["das Fieber","der Husten","die Grippe"],"„die Erkältung“ znamená „nachlazení“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Erkältungen“."],
@@ -437,17 +247,7 @@ module.exports = {
       [1,"Jak se německy řekne „zdravý“ jako přímý protiklad slova krank?","gesund",["krank","müde","traurig"],"Gesund popisuje někoho, kdo není nemocný. Jeho protikladem je krank."],
       [2,"Jak se německy řekne „kašel“?","der Husten",["der Schnupfen","das Fieber","der Kopfschmerz"],"Husten označuje kašel. Když ho máš, řekneš „Ich habe Husten.“"],
       [2,"Jak se německy řekne „rýma“?","der Schnupfen",["der Husten","die Grippe","der Hals"],"Schnupfen je rýma. Při popisu příznaků můžeš říct „Ich habe Schnupfen.“"],
-      [
-        3,
-        "Co znamená Ich fühle mich schlecht?",
-        "Cítím se špatně.",
-        [
-          "Cítím se dobře.",
-          "Jsem zdravý.",
-          "Mám hlad."
-        ],
-        "sich fühlen."
-      ],
+      [3,"Co znamená Ich fühle mich schlecht?","Cítím se špatně.",["Cítím se dobře.","Jsem zdravý.","Mám hlad."],"„Sich fühlen“ znamená cítit se a „schlecht“ špatně. „Ich fühle mich schlecht.“ je „Cítím se špatně.“"],
       [
         3,
         "Co znamená Gute Besserung!",
@@ -492,39 +292,9 @@ module.exports = {
         ],
         "Termin – termín."
       ],
-      [
-        5,
-        "Co znamená die Krankenkasse?",
-        "zdravotní pojišťovna",
-        [
-          "nemocnice",
-          "lékárna",
-          "ordinace"
-        ],
-        "die Krankenkasse."
-      ],
-      [
-        5,
-        "Co znamená sich erkälten?",
-        "nastydnout",
-        [
-          "uzdravit se",
-          "zvracet",
-          "omdlít"
-        ],
-        "sich erkälten."
-      ],
-      [
-        5,
-        "Co znamená die Apotheke?",
-        "lékárna",
-        [
-          "nemocnice",
-          "ordinace",
-          "drogerie"
-        ],
-        "die Apotheke."
-      ]
+      [5,"Co znamená die Krankenkasse?","zdravotní pojišťovna",["nemocnice","lékárna","ordinace"],"„Die Krankenkasse“ je zdravotní pojišťovna, nikoli nemocnice. Nemocnice je „das Krankenhaus“."],
+      [5,"Co znamená sich erkälten?","nastydnout",["uzdravit se","zvracet","omdlít"],"„Sich erkälten“ znamená nastydnout. „Ich habe mich erkältet.“ znamená „Nastydl jsem.“"],
+      [5,"Co znamená die Apotheke?","lékárna",["nemocnice","ordinace","drogerie"],"„Die Apotheke“ je lékárna, pro drogerii se užívá „die Drogerie“."]
     ],
     "nj-6-natur": [
       [1,"Jak se německy řekne „strom“?","der Baum",["der Strauch","die Blume","das Gras"],"„der Baum“ znamená „strom“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Bäume“."],
@@ -532,28 +302,8 @@ module.exports = {
       [1,"Jak se německy řekne „les“?","der Wald",["die Wiese","das Feld","der Garten"],"„der Wald“ znamená „les“. Člen der tu ukazuje na mužský rod. V množném čísle řekneš „die Wälder“."],
       [2,"Jak se německy řekne „louka“?","die Wiese",["das Feld","der Wald","der Berg"],"„die Wiese“ znamená „louka“. Člen die tu ukazuje na ženský rod. V množném čísle řekneš „die Wiesen“."],
       [2,"Jak se německy řekne „pole“?","das Feld",["die Wiese","der Garten","der Weg"],"„das Feld“ znamená „pole“. Člen das tu ukazuje na střední rod. V množném čísle řekneš „die Felder“."],
-      [
-        3,
-        "Co znamená der Hügel?",
-        "kopec",
-        [
-          "údolí",
-          "skála",
-          "poušť"
-        ],
-        "der Hügel."
-      ],
-      [
-        3,
-        "Co znamená der Regenbogen?",
-        "duha",
-        [
-          "blesk",
-          "mrak",
-          "mlha"
-        ],
-        "der Regenbogen."
-      ],
+      [3,"Co znamená der Hügel?","kopec",["údolí","skála","poušť"],"„Der Hügel“ znamená kopec, kdežto údolí se řekne „das Tal“."],
+      [3,"Co znamená der Regenbogen?","duha",["blesk","mrak","mlha"],"„Der Regenbogen“ je duha. Výraz se skládá ze slov pro déšť („Regen“) a oblouk („Bogen“)."],
       [
         4,
         "Co znamená Die Sonne scheint?",
@@ -576,40 +326,10 @@ module.exports = {
         ],
         "schneien – sněžit."
       ],
-      [
-        5,
-        "Co znamená der Umweltschutz?",
-        "ochrana životního prostředí",
-        [
-          "znečištění",
-          "třídění odpadu",
-          "změna klimatu"
-        ],
-        "der Umweltschutz."
-      ],
-      [
-        5,
-        "Co znamená der Müll?",
-        "odpad",
-        [
-          "prach",
-          "špína",
-          "kompost"
-        ],
-        "der Müll."
-      ],
+      [5,"Co znamená der Umweltschutz?","ochrana životního prostředí",["znečištění","třídění odpadu","změna klimatu"],"„Die Umwelt“ je životní prostředí a „der Schutz“ ochrana. „Der Umweltschutz“ je ochrana životního prostředí."],
+      [5,"Co znamená der Müll?","odpad",["prach","špína","kompost"],"„Der Müll“ znamená odpad nebo odpadky, nikoli prach."],
       [5,"Jak se německy řekne „třídit odpad“?","Müll trennen",["Müll sammeln","Müll werfen","Müll kaufen"],"Trennen znamená oddělovat. Ve spojení Müll trennen jde o oddělování odpadu podle druhu."],
-      [
-        5,
-        "Co znamená die Luftverschmutzung?",
-        "znečištění ovzduší",
-        [
-          "znečištění vody",
-          "hluk",
-          "tání ledovců"
-        ],
-        "die Luftverschmutzung."
-      ]
+      [5,"Co znamená die Luftverschmutzung?","znečištění ovzduší",["znečištění vody","hluk","tání ledovců"],"„Die Luft“ označuje vzduch a „die Verschmutzung“ znečištění. Společně tvoří slovo pro znečištění ovzduší."]
     ]
   }
 };

@@ -2,7 +2,7 @@
 module.exports = {
   extra: {
     "nj-1-gruesse": [
-      [1,"Jak se řekne německy 'Ahoj'?","Hallo",["Tschüss","Danke","Bitte"],"Hallo = ahoj."],
+      [1,"Jak se řekne německy „Ahoj“ při příchodu, nikoli při loučení?","Hallo",["Tschüss","Danke","Bitte"],"Hallo používáme při setkání. Při loučení se obvykle říká Tschüss nebo Auf Wiedersehen."],
       [1,"Jak se řekne německy 'Děkuji'?","Danke",["Bitte","Hallo","Tschüss"],"Danke = děkuji."],
       [2,"Jak se řekne německy 'Na shledanou'?","Auf Wiedersehen",["Guten Morgen","Gute Nacht","Entschuldigung"],"Při loučení používáme Auf Wiedersehen. Slovo Wiedersehen znamená opětovné setkání."],
       [2,"Jak se řekne německy 'Dobré ráno'?","Guten Morgen",["Guten Abend","Gute Nacht","Hallo"],"Morgen s velkým M znamená ráno. Pozdrav Guten Morgen proto patří na začátek dne."],
@@ -45,7 +45,7 @@ module.exports = {
     ],
     "nj-2-schulsachen": [
       [1,"Jak se řekne německy 'kniha'?","das Buch",["der Stift","das Heft","die Tasche"],"Das Buch = kniha."],
-      [1,"Jak se řekne německy 'pero'?","der Stift",["das Buch","das Heft","der Tisch"],"Der Stift = tužka/pero."],
+      [1,"Které německé slovo obecně označuje psací potřebu, například pero nebo tužku?","der Stift",["das Buch","das Heft","der Tisch"],"Stift je obecné označení pro psací nebo kreslicí náčiní. Kuličkové pero upřesníš slovem Kugelschreiber."],
       [2,"Jak se řekne německy 'sešit'?","das Heft",["das Buch","der Stuhl","die Tafel"],"Das Heft = sešit."],
       [2,"Jak se řekne německy 'taška'?","die Tasche",["der Stuhl","die Tafel","der Tisch"],"Die Tasche = taška."],
       [3,"Jak se řekne německy 'tabule'?","die Tafel",["der Stuhl","der Tisch","die Tasche"],"Die Tafel = tabule."]

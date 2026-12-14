@@ -1077,17 +1077,7 @@ module.exports = {
       ],
       "Windig je větrný."
     ],
-    [
-      5,
-      "Co znamená bewölkt?",
-      "zatažený",
-      [
-        "slunečný",
-        "deštivý",
-        "mlhavý"
-      ],
-      "Bewölkt je zatažený."
-    ]
+    [5,"Co znamená „bewölkt“ v předpovědi počasí?","oblačný",["slunečný","deštivý","mlhavý"],"Wolke je oblak. Bewölkt znamená oblačno, zatímco úplné zatažení přesněji vystihuje bedeckt."]
   ],
   "nj-3-haus-zimmer": [
     [

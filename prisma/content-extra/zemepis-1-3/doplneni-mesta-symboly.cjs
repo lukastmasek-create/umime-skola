@@ -1,20 +1,20 @@
 // Doplňky pro zemepis-1-3: významná města ČR a státní symboly.
 module.exports = { extra: {
   "zem-3-mesta-cr": [
-    [1, "Které město je hlavním městem ČR?", "Praha", ["Brno", "Ostrava", "Plzeň"], "Praha je hlavní město."],
+    [1,"Které město je hlavním městem ČR?","Praha",["Brno","Ostrava","Plzeň"],"Praha je hlavním městem země a sídlí v ní například prezident a vláda."],
     [1, "Které město leží na soutoku Vltavy a Labe?", "Mělník", ["Praha", "Kolín", "Litoměřice"], "Vltava se vlévá do Labe."],
-    [2, "Které město je známé výrobou piva Budvar?", "České Budějovice", ["Plzeň", "Praha", "Brno"], "Budvar z Českých Budějovic."],
+    [2,"Které město na soutoku Vltavy a Malše je domovem pivovaru Budvar?","České Budějovice",["Plzeň","Praha","Brno"],"Malše se vlévá do Vltavy v Českých Budějovicích, kde také sídlí pivovar Budvar."],
     [2, "Které město je známé výrobou skla a bižuterie?", "Jablonec nad Nisou", ["Zlín", "Pardubice", "Olomouc"], "Jablonecko je sklářské."],
-    [2, "Které město je známé lázeňstvím a léčivými prameny v západních Čechách?", "Karlovy Vary", ["Plzeň", "Cheb", "Děčín"], "Karlovarské prameny."],
-    [3, "Které město je známé výrobou klavírů Petra a synové?", "Hradec Králové", ["Litomyšl", "Pardubice", "Chrudim"], "Petrof v Hradci Králové."],
-    [3, "Co je na české vlajce?", "bílý a červený pruh a modrý klín", ["tři pruhy", "bílý pruh a hvězda", "červený pruh a znak"], "Vlajka ČR."],
-    [3, "Které město má hrad Bouzov ve svém okolí?", "Litovel (nedaleko)", ["Brno", "Plzeň", "České Budějovice"], "Bouzov je na Olomoucku."],
-    [4, "Které město je známé pevností a bývalým vězením?", "Terezín", ["Tábor", "Cheb", "Kadaň"], "Terezín je památník."],
-    [4, "Které město je známé jako město textilu?", "Liberec", ["Plzeň", "Znojmo", "Kladno"], "Liberec byl textilem proslulý."],
-    [5, "Které město leží na soutoku Ohře a Labe?", "Litoměřice", ["Mělník", "Děčín", "Ústí nad Labem"], "Ohře se vlévá do Labe v Litoměřicích."],
-    [5, "Které slezské město je známé těžbou uhlí?", "Karviná", ["Opava", "Třinec", "Krnov"], "Karvinská pánev."],
-    [5, "Které město je známé výrobou automobilů Škoda?", "Mladá Boleslav", ["Kvasiny", "Vrchlabí", "Kladno"], "Škoda Auto sídlí v Mladé Boleslavi."],
-    [5, "Které město má největší historické náměstí v ČR?", "Brno", ["Praha", "Olomouc", "Plzeň"], "Brněnské náměstí Svobody."],
+    [2,"Ve kterém z uvedených západočeských měst stojí Mlýnská kolonáda?","Karlovy Vary",["Plzeň","Cheb","Děčín"],"Mlýnská kolonáda v Karlových Varech ukrývá několik minerálních pramenů."],
+    [3,"Ve kterém městě vyrábí česká firma PETROF klavíry a pianina?","Hradec Králové",["Litomyšl","Pardubice","Chrudim"],"Firma PETROF je spojena s Hradcem Králové. Právě zde začal Antonín Petrof vyrábět klavíry."],
+    [3,"Jakou podobu má česká státní vlajka na radnici, když je žerď vlevo?","nahoře bílá, dole červená, u žerdi modrý klín",["nahoře červená, dole bílá, u žerdi modrý klín","nahoře modrá, dole bílá, u žerdi červený klín","nahoře červená, dole modrá, u žerdi bílý klín"],"U vodorovně vyvěšené vlajky patří bílý pruh nahoru, červený dolů a modrý klín k žerdi."],
+    [3,"Které z uvedených měst na Olomoucku leží nedaleko hradu Bouzov?","Litovel",["Brno","Plzeň","České Budějovice"],"Bouzov leží západně od Litovle v Olomouckém kraji. Ostatní nabízená města jsou mnohem dál."],
+    [4,"Ve kterém městě najdeme Malou pevnost s památníkem připomínajícím věznění lidí za druhé světové války?","Terezín",["Tábor","Cheb","Kadaň"],"Památník Terezín připomíná mimo jiné lidi vězněné v Malé pevnosti. Terezín je město, ne jen název památníku."],
+    [4,"Které město pod Ještědem v minulosti proslavila výroba textilu?","Liberec",["Plzeň","Znojmo","Kladno"],"Liberec pod Ještědem byl významným centrem výroby látek na severu Čech."],
+    [5,"U kterého města se Ohře vlévá do Labe?","Litoměřice",["Mělník","Děčín","Ústí nad Labem"],"Soutok Ohře a Labe najdeš u Litoměřic, ještě před Ústím nad Labem při cestě po proudu Labe."],
+    [5,"Které slezské město má dlouhou historii těžby černého uhlí?","Karviná",["Opava","Třinec","Krnov"],"Karviná patří do oblasti bývalých černouhelných dolů na severovýchodě Česka."],
+    [5,"Ve kterém středočeském městě se vyrábějí vozy Škoda a sídlí automobilka?","Mladá Boleslav",["Kvasiny","Vrchlabí","Kladno"],"Mladá Boleslav je sídlem firmy ve Středočeském kraji. Auta se vyrábějí i v Kvasinách, ty ale leží ve východních Čechách."],
+    [5,"Ve kterém městě se nachází rozlehlé Karlovo náměstí s Novoměstskou radnicí?","Praha",["Brno","Olomouc","Plzeň"],"Karlovo náměstí leží na Novém Městě v Praze. Rozlohou je největším historickým náměstím Prahy."],
   ],
 
   "zem-2-cr-symboly": [

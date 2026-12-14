@@ -2,17 +2,7 @@
 module.exports = {
   "extra": {
     "nj-koerper": [
-      [
-        1,
-        "Jaký člen má slovo Auge?",
-        "das",
-        [
-          "der",
-          "die",
-          "den"
-        ],
-        "das Auge."
-      ],
+      [1,"Jaký určitý člen má „Auge“ v prvním pádě jednotného čísla?","das",["der","die","den"],"V prvním pádě jednotného čísla má Auge člen das: das Auge. Je to podstatné jméno středního rodu."],
       [
         1,
         "Jaké je množné číslo slova der Arm?",
@@ -35,29 +25,9 @@ module.exports = {
         ],
         "množné číslo – die Haare."
       ],
-      [
-        3,
-        "Co znamená Mir tut der Kopf weh?",
-        "Bolí mě hlava.",
-        [
-          "Bolí mě břicho.",
-          "Bolí mě noha.",
-          "Bolí mě zub."
-        ],
-        "weh tun + dativ."
-      ],
+      [3,"Co znamená Mir tut der Kopf weh?","Bolí mě hlava.",["Bolí mě břicho.","Bolí mě noha.","Bolí mě zub."],"Wehtun znamená bolet. Sloveso se rozdělí na tut a weh, mir označuje toho, koho hlava bolí: Mir tut der Kopf weh."],
       [3,"Jak se německy řekne „noha (celá končetina)“?","das Bein",["der Fuß","die Hand","der Arm"],"Bein označuje celou dolní končetinu, zatímco Fuß je její část od kotníku dolů."],
-      [
-        4,
-        "Jaký člen má slovo Hand?",
-        "die",
-        [
-          "der",
-          "das",
-          "den"
-        ],
-        "die Hand."
-      ],
+      [4,"Jaký určitý člen má „Hand“ v prvním pádě jednotného čísla?","die",["der","das","den"],"V prvním pádě jednotného čísla má Hand člen die: die Hand. Je to podstatné jméno ženského rodu."],
       [
         4,
         "Co znamená Er hat blaue Augen?",
@@ -115,41 +85,11 @@ module.exports = {
       ]
     ],
     "nj-kleidung": [
-      [
-        1,
-        "Jaký člen má slovo Jacke?",
-        "die",
-        [
-          "der",
-          "das",
-          "den"
-        ],
-        "die Jacke."
-      ],
+      [1,"Jaký určitý člen má „Jacke“ v prvním pádě jednotného čísla?","die",["der","das","den"],"V prvním pádě jednotného čísla má Jacke člen die: die Jacke. Je to podstatné jméno ženského rodu."],
       [1,"Jak se německy řekne „tričko“?","das T-Shirt",["der T-Shirt","die T-Shirt","das Hemd"],"T-Shirt je středního rodu. Člen das odlišuje německý název trička od názvů mužského nebo ženského rodu."],
-      [
-        1,
-        "Jaký člen má slovo Schuh?",
-        "der",
-        [
-          "die",
-          "das",
-          "den"
-        ],
-        "der Schuh."
-      ],
+      [1,"Jaký určitý člen má „Schuh“ v prvním pádě jednotného čísla?","der",["die","das","den"],"V prvním pádě jednotného čísla má Schuh člen der: der Schuh. Je to podstatné jméno mužského rodu."],
       [2,"Jak se německy řekne „ponožky“?","die Socken",["die Strümpfen","der Socken","das Socken"],"Jedna ponožka je die Socke. Přidáním -n vznikne množné číslo die Socken."],
-      [
-        2,
-        "Jak se německy řekne „rukavice“?",
-        "die Handschuhe",
-        [
-          "die Handschuh",
-          "der Handschuh",
-          "die Fausthandschuh"
-        ],
-        "Hand + Schuhe."
-      ],
+      [2,"Jak se německy řekne „rukavice“ v množném čísle?","die Handschuhe",["die Schuhe","der Handschuh","die Socken"],"„Der Handschuh“ označuje jednu rukavici, „die Handschuhe“ více rukavic."],
       [
         3,
         "Co znamená Ich ziehe die Jacke an?",
@@ -161,28 +101,8 @@ module.exports = {
         ],
         "anziehen – obléknout."
       ],
-      [
-        3,
-        "Co znamená der Mantel?",
-        "kabát",
-        [
-          "bunda",
-          "svetr",
-          "košile"
-        ],
-        "der Mantel."
-      ],
-      [
-        4,
-        "Co znamená Sie trägt eine Brille?",
-        "Nosi brýle.",
-        [
-          "Nosi klobouk.",
-          "Nosi šálu.",
-          "Nosi rukavice."
-        ],
-        "tragen – nosit."
-      ],
+      [3,"Co znamená der Mantel?","kabát",["bunda","svetr","košile"],"„Der Mantel“ je kabát. Pro bundu obvykle použijeme „die Jacke“."],
+      [4,"Co znamená „Sie trägt eine Brille“?","Nosí brýle.",["Nosí klobouk.","Nosí šálu.","Nosí rukavice."],"Trägt je tvar slovesa tragen (nosit). Německé eine Brille je jednotné číslo, v češtině ale říkáme „brýle“."],
       [
         4,
         "Jaký pád následuje po předložce mit?",
@@ -205,28 +125,8 @@ module.exports = {
         ],
         "im Winter – v zimě."
       ],
-      [
-        5,
-        "Co znamená anprobieren?",
-        "zkoušet (oblečení)",
-        [
-          "prát",
-          "žehlit",
-          "šít"
-        ],
-        "anprobieren."
-      ],
-      [
-        5,
-        "Jaké přídavné jméno patří ke slovu die Wolle?",
-        "wollen",
-        [
-          "wollen (chtít)",
-          "wollig",
-          "wollen (vlněný)"
-        ],
-        "wollen – vlněný."
-      ],
+      [5,"Co znamená anprobieren?","zkoušet (oblečení)",["prát","žehlit","šít"],"„Anprobieren“ znamená zkusit si na sebe oděv nebo obuv. „Ich probiere die Jacke an.“ znamená „Zkouším si bundu.“"],
+      [5,"Které přídavné jméno ve spojení „ein … Pullover“ říká, že je svetr vyrobený z vlny?","wollener",["seidener","lederner","baumwollener"],"Die Wolle je vlna. Přídavné jméno wollen má v tomto spojení tvar wollener: ein wollener Pullover."],
       [
         5,
         "Co znamená ausziehen?",
@@ -306,17 +206,7 @@ module.exports = {
         ],
         "sie sind."
       ],
-      [
-        3,
-        "Jaký tvar má haben ve 3. osobě jednotného čísla?",
-        "hat",
-        [
-          "habt",
-          "habe",
-          "haben"
-        ],
-        "er/sie/es hat."
-      ],
+      [3,"Jaký tvar má „haben“ ve 3. osobě jednotného čísla přítomného času v oznamovacím způsobu?","hat",["habt","habe","haben"],"Sloveso „haben“ je nepravidelné. Ve 3. osobě jednotného čísla užijeme „er, sie, es hat“."],
       [
         3,
         "Co znamená Ich habe Hunger?",
@@ -339,39 +229,9 @@ module.exports = {
         ],
         "sein + podstatné jméno."
       ],
-      [
-        4,
-        "Která věta je správná („Mám 14 let“)?",
-        "Ich bin 14 Jahre alt.",
-        [
-          "Ich habe 14 Jahre alt.",
-          "Ich bin 14 Jahre.",
-          "Mir ist 14 Jahre."
-        ],
-        "věk se vyjadřuje slovesem sein."
-      ],
-      [
-        5,
-        "Jaký je minulý čas slovesa sein pro ich?",
-        "war",
-        [
-          "warst",
-          "warum",
-          "wäre"
-        ],
-        "ich war."
-      ],
-      [
-        5,
-        "Jaký je minulý čas slovesa haben pro wir?",
-        "hatten",
-        [
-          "habten",
-          "hatte",
-          "hätten"
-        ],
-        "wir hatten."
-      ],
+      [4,"Jak celou německou větou s výrazem pro věk řekneš „Je mi 14 let“?","Ich bin 14 Jahre alt.",["Ich habe 14 Jahre alt.","Ich sind 14 Jahre alt.","Mir ist 14 Jahre."],"Věk se vyjadřuje slovesem sein: Ich bin 14 Jahre alt. Doslova jde o to, jak je člověk starý."],
+      [5,"Jaký tvar má sloveso sein v préteritu oznamovacího způsobu pro „ich“?","war",["warst","warum","wäre"],"V préteritu se zájmenem ich použijeme spojení ich war."],
+      [5,"Jaký tvar má sloveso haben v préteritu oznamovacího způsobu pro „wir“?","hatten",["habten","hatte","hätten"],"V préteritu se zájmenem wir použijeme spojení wir hatten."],
       [
         5,
         "Co znamená Es gibt hier viele Geschäfte?",
@@ -423,17 +283,7 @@ module.exports = {
         ],
         "im + měsíc."
       ],
-      [
-        4,
-        "Jaký člen mají názvy měsíců?",
-        "der",
-        [
-          "die",
-          "das",
-          "den"
-        ],
-        "der Januar, der Februar…"
-      ],
+      [4,"Který určitý člen má německý název měsíce v prvním pádě jednotného čísla, například „… Januar“?","der",["die","das","den"],"Názvy měsíců jsou v němčině mužského rodu. S určitým členem v prvním pádě říkáme der Januar."],
       [
         5,
         "Které roční období následuje po der Winter?",
@@ -456,28 +306,8 @@ module.exports = {
         ],
         "blühen – kvést."
       ],
-      [
-        5,
-        "Jaký pád se pojí s předložkou im u měsíců?",
-        "dativ",
-        [
-          "akuzativ",
-          "genitiv",
-          "nominativ"
-        ],
-        "im = in + dem."
-      ],
-      [
-        5,
-        "Co znamená der Herbst?",
-        "podzim",
-        [
-          "jaro",
-          "léto",
-          "zima"
-        ],
-        "der Herbst."
-      ]
+      [5,"Který pád je obsažen ve spojení „im Januar“?","dativ",["akuzativ","genitiv","nominativ"],"Im je stažené spojení in dem. Člen dem označuje dativ: im Januar znamená v lednu."],
+      [5,"Co znamená der Herbst?","podzim",["jaro","léto","zima"],"„Der Herbst“ je podzim, tedy období mezi létem a zimou."]
     ],
     "nj-koennen-moechten": [
       [
@@ -546,72 +376,12 @@ module.exports = {
         ],
         "können + nicht."
       ],
-      [
-        3,
-        "Co znamená Möchtest du Tee?",
-        "Chceš čaj?",
-        [
-          "Máš čaj?",
-          "Umíš uvařit čaj?",
-          "Piješ čaj?"
-        ],
-        "möchten – chtít."
-      ],
-      [
-        4,
-        "Jaký je rozdíl mezi können a möchten?",
-        "können = umět/moci, möchten = chtěl bych",
-        [
-          "obojí znamená muset",
-          "können = chtít",
-          "möchten = umět"
-        ],
-        "modalní slovesa."
-      ],
-      [
-        4,
-        "Co znamená Sie dürfen hier nicht rauchen?",
-        "Nesmíte tu kouřit.",
-        [
-          "Musíte tu kouřit.",
-          "Smíte tu kouřit.",
-          "Nemusíte tu kouřit."
-        ],
-        "dürfen – smět."
-      ],
-      [
-        5,
-        "Jaký je minulý čas können pro ich?",
-        "konnte",
-        [
-          "kannte",
-          "könnte",
-          "konnst"
-        ],
-        "ich konnte."
-      ],
-      [
-        5,
-        "Co znamená Ich möchte gern einen Kaffee?",
-        "Chtěl bych kávu.",
-        [
-          "Mám rád kávu.",
-          "Umím uvařit kávu.",
-          "Nechci kávu."
-        ],
-        "möchten gern."
-      ],
-      [
-        5,
-        "Které sloveso použiješ pro zdvořilou žádost?",
-        "möchten",
-        [
-          "müssen",
-          "dürfen",
-          "sollen"
-        ],
-        "möchten – zdvořilost."
-      ]
+      [3,"Jak česky zachováš zdvořilý význam nabídky „Möchtest du Tee?“?","Dal by sis čaj?",["Máš čaj?","Umíš uvařit čaj?","Piješ čaj?"],"Möchtest du nabízí něco druhému zdvořile. Přímější otázka by zněla „Willst du Tee?“"],
+      [4,"Jak rozlišíš významy „ich kann“ a „ich möchte“?","ich kann = umím nebo mohu, ich möchte = chtěl bych",["obojí znamená „musím“","ich kann = chci, ich möchte = můžu","ich kann = musím, ich möchte = umím"],"Können vyjadřuje schopnost nebo možnost, například ich kann – umím nebo mohu. Tvarem ich möchte vyslovíme zdvořilé přání: chtěl bych."],
+      [4,"Co znamená Sie dürfen hier nicht rauchen?","Nesmíte tu kouřit.",["Musíte tu kouřit.","Smíte tu kouřit.","Nemusíte tu kouřit."],"Vykání Sie dürfen znamená „smíte“. Se záporem nicht jde o zákaz: Nesmíte tu kouřit."],
+      [5,"Jaký tvar má sloveso können v préteritu oznamovacího způsobu pro „ich“?","konnte",["kannte","könnte","konnst"],"V préteritu se zájmenem ich použijeme spojení ich konnte."],
+      [5,"Co znamená Ich möchte gern einen Kaffee?","Chtěl bych kávu.",["Mám rád kávu.","Umím uvařit kávu.","Nechci kávu."],"Ich möchte gern je zdvořilý způsob, jak o něco požádat. Einen Kaffee znamená „jednu kávu“."],
+      [5,"Který tvar vyjadřuje zdvořilé přání „chtěl bych“ ve větě „Ich … einen Tee“?","möchte",["muss","darf","soll"],"Ich möchte einen Tee znamená „Chtěl bych čaj“. Také s dürfen se lze zdvořile zeptat na dovolení, ale to je jiný význam."]
     ],
     "nj-praepositionen-ort": [
       [
@@ -669,17 +439,7 @@ module.exports = {
         ],
         "hinter dem Haus."
       ],
-      [
-        2,
-        "Jak se řekne „mezi“?",
-        "zwischen",
-        [
-          "neben",
-          "über",
-          "unter"
-        ],
-        "zwischen den Häusern."
-      ],
+      [2,"Doplň německé „mezi“ ve významu uprostřed dvou židlí: „Das Kind sitzt … den beiden Stühlen.“","zwischen",["neben","über","unter"],"Zwischen znamená „mezi“. Spojení zwischen den beiden Stühlen znamená „mezi oběma židlemi“."],
       [
         3,
         "Jaký pád následuje po auf při odpovědi na otázku wo?",
@@ -746,17 +506,7 @@ module.exports = {
         ],
         "wohin? → akuzativ."
       ],
-      [
-        5,
-        "Co znamená an der Wand?",
-        "na stěně",
-        [
-          "u zdi",
-          "za zdí",
-          "pod zdí"
-        ],
-        "an + dativ."
-      ]
+      [5,"Co znamená „an der Wand“ ve větě „Das Bild hängt an der Wand“?","na stěně",["za zdí","před zdí","pod zdí"],"Obraz visí na stěně. Pro polohu na svislé ploše zde použijeme „an“ se 3. pádem."]
     ]
   }
 };

@@ -64,7 +64,7 @@ module.exports = {
       [1,"Co znamená 'look after'?","starat se o",["dívat se po","hledat","sledovat"],"Look after = starat se."],
       [2,"Co znamená 'turn down'?","odmítnout nebo ztlumit",["zapnout","zvýšit","zavřít"],"Turn down."],
       [3,"Co znamená 'give up'?","vzdát se",["dát dárek","vyhrát","začít"],"Give up = vzdát se."],
-      [4,"Co znamená 'run out of'?","dojít (zásoby)",["běžet ven","utéct","vyhnat"],"Run out of = dojít."]
+      [4,"Co znamená věta „The bus ran out of fuel“?","Autobusu došlo palivo.",["Autobus natankoval palivo.","Autobus vyjel ze zastávky.","Autobus změnil trasu."],"„Ran out of“ je minulý čas od „run out of“. Autobus spotřeboval všechno palivo."]
     ]
   }
 };

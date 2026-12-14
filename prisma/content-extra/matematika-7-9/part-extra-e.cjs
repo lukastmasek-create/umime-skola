@@ -9,14 +9,14 @@ module.exports = {
     ],
     "mat-9-financni-matematika": [
       [      2, "Kolik Kč je 5 % z 600 Kč?", "30 Kč", ["3 Kč","300 Kč","60 Kč"], "600 · 0,05 = 30."],
-      [      3, "Hodnota zboží 480 Kč po slevě 25 %. Kolik zaplatíš?", "360 Kč", ["120 Kč","455 Kč","240 Kč"], "480 · 0,75 = 360."],
-      [      4, "Vklad 8 000 Kč, roční úrok 2,5 %, složený 2 roky. Konečný stav?", "8 405 Kč", ["8 400 Kč","8 500 Kč","8 200 Kč"], "8000 · 1,025² = 8000 · 1,050625 = 8405."],
-      [      5, "Úvěr 100 000 Kč, roční úrok 6 %. Kolik Kč úroku za 2 roky (jednoduchý)?", "12 000 Kč", ["6 000 Kč","120 000 Kč","24 000 Kč"], "2 · 6000 = 12 000."],
+      [3,"Zboží původně stálo 480 Kč. Sleva činí 25 %. Kolik zaplatíš po slevě?","360 Kč",["120 Kč","455 Kč","240 Kč"],"Čtvrtina původní ceny je 480 : 4 = 120 Kč. Po slevě zaplatíš 480 − 120 = 360 Kč."],
+      [4,"Vklad 8 000 Kč se úročí 2,5 % ročně. Úroky se na konci roku připíší k vkladu a dále úročí. Daň a poplatky nepočítej. Kolik bude na účtu po 2 letech?","8 405 Kč",["8 400 Kč","8 200 Kč","8 205 Kč"],"Za každý rok násobíš dosavadní zůstatek číslem 1,025. Po prvním roce: 8 000 · 1,025 = 8 200 Kč. Po druhém roce: 8 200 · 1,025 = 8 405 Kč."],
+      [5,"Půjčku 100 000 Kč s jednoduchým úročením splatíš najednou po dvou letech. Sazba je 6 % ročně. Poplatky nepočítej. Kolik korun zaplatíš jen na úrocích?","12 000 Kč",["6 000 Kč","120 000 Kč","24 000 Kč"],"Za každý rok se úrok počítá z původní částky: 100 000 · 0,06 = 6 000 Kč. Za dva roky je to 2 · 6 000 = 12 000 Kč."],
     ],
     "mat-9-slovni-ulohy": [
       [      2, "Sešit stojí 35 Kč, pero 12 Kč. Kolik stojí 3 sešity a 2 pera?", "129 Kč", ["82 Kč","47 Kč","105 Kč"], "3 · 35 + 2 · 12 = 105 + 24 = 129."],
       [      3, "Ve třídě je 24 žáků, 3/8 jich hraje fotbal. Kolik jich hraje?", "9", ["8","12","3"], "24 : 8 · 3 = 9."],
-      [      4, "Auto ujelo 180 km za 2 hodiny, pak 120 km za 1,5 hodiny. Průměrná rychlost celé cesty?", "85,7 km/h", ["80 km/h","60 km/h","90 km/h"], "300 km za 3,5 h = 85,7 km/h."],
+      [4,"Auto ujelo 180 km za 2 hodiny a hned poté dalších 120 km za 1,5 hodiny. Jaká byla průměrná rychlost celé cesty? Zaokrouhli na desetiny km/h.","85,7 km/h",["80 km/h","60 km/h","90 km/h"],"Celková vzdálenost je 180 + 120 = 300 km, čas činí 2 + 1,5 = 3,5 h. Průměrná rychlost tedy činí 300 : 3,5 ≈ 85,7 km/h."],
       [      5, "Dva pracovníci udělají práci za 6 dní, první sám za 10 dní. Kolik dní by práci dělal druhý sám?", "15 dní", ["12 dní","20 dní","16 dní"], "1/6 − 1/10 = 1/15."],
       [      5, "Směs 40 % kyseliny o hmotnosti 500 g. Kolik gramů kyseliny?", "200 g", ["400 g","20 g","250 g"], "500 · 0,4 = 200."],
     ],

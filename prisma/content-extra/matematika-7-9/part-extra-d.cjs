@@ -29,7 +29,7 @@ module.exports = {
       [      1, "Kolik hran má jehlan se čtvercovou podstavou?", "8", ["4","5","6"], "4 hrany podstavy + 4 boční hrany."],
       [      1, "Má koule hrany?", "ne", ["ano","jen jedna","ano, dvě"], "Koule je těleso bez hran."],
       [      3, "Objem krychle s hranou 2 cm je?", "8 cm³", ["4 cm³","6 cm³","16 cm³"], "2³ = 8."],
-      [      4, "Válec: r = 2 cm, v = 5 cm (π ≈ 3). Objem?", "60 cm³", ["30 cm³","40 cm³","120 cm³"], "3 · 4 · 5 = 60."],
+      [4,"Válec a kužel mají poloměr podstavy 2 cm a výšku 5 cm. O kolik je objem válce větší než objem kužele? Použij π ≈ 3.","40 cm³",["60 cm³","20 cm³","120 cm³"],"Válec má objem přibližně 3 · 2² · 5 = 60 cm³. Kužel má třetinu, tedy přibližně 20 cm³. Rozdíl je asi 60 − 20 = 40 cm³."],
       [      4, "Krychle má povrch 24 cm². Jaký je objem?", "8 cm³", ["24 cm³","16 cm³","4 cm³"], "Hrana 2 (6 · 4 = 24), objem 8."],
       [      5, "Kulová plocha s r = 5 cm (π ≈ 3). Povrch?", "300 cm²", ["150 cm²","75 cm²","600 cm²"], "4 · 3 · 25 = 300."],
       [      5, "Kužel s r = 3 cm a v = 8 cm (π ≈ 3). Objem?", "72 cm³", ["24 cm³","48 cm³","96 cm³"], "1/3 · 3 · 9 · 8 = 72."],
@@ -37,10 +37,10 @@ module.exports = {
     "mat-9-financni-matematika": [
       [      1, "Kolik je 25 % z 400 Kč?", "100 Kč", ["25 Kč","400 Kč","50 Kč"], "400 : 4 = 100."],
       [      1, "Kolik je 10 % z 1 500 Kč?", "150 Kč", ["15 Kč","1 500 Kč","1 350 Kč"], "1500 · 0,1 = 150."],
-      [      2, "Úrok 3 % z 2 000 Kč za rok?", "60 Kč", ["6 Kč","600 Kč","200 Kč"], "2000 · 0,03 = 60."],
-      [      3, "Zboží za 750 Kč se zdražilo o 8 %. Nová cena?", "810 Kč", ["758 Kč","742 Kč","600 Kč"], "750 · 1,08 = 810."],
-      [      4, "Vklad 5 000 Kč, roční úrok 4 %, složený 1 rok. Kolik bude?", "5 200 Kč", ["5 400 Kč","5 040 Kč","5 020 Kč"], "5000 · 1,04 = 5200."],
-      [      5, "Složený úrok 6 % ročně z 1 000 Kč po 3 letech (zaokrouhleně na celé Kč)?", "1 191 Kč", ["1 180 Kč","1 240 Kč","1 060 Kč"], "1,06³ · 1000 ≈ 1191."],
+      [2,"Vklad činí 2 000 Kč, roční sazba je 3 %. Počítej s jednoduchým úročením bez daně a poplatků. Kolik korun činí samotný úrok za rok?","60 Kč",["6 Kč","2 060 Kč","120 Kč"],"Roční úrok se počítá z původního vkladu: 2 000 · 0,03 = 60 Kč."],
+      [3,"Zboží původně stálo 750 Kč. Zdražilo o 8 %. Kolik stojí nyní?","810 Kč",["758 Kč","742 Kč","600 Kč"],"Přičti zdražení 750 · 0,08 = 60 Kč. Nová cena je 750 + 60 = 810 Kč."],
+      [4,"Vklad 5 000 Kč se úročí 4 % ročně. Úroky se na konci roku připíší k vkladu a dále úročí. Daň a poplatky nepočítej. Kolik bude na účtu po roce?","5 200 Kč",["5 000 Kč","5 600 Kč","5 210 Kč"],"Za každý rok násobíš dosavadní zůstatek číslem 1,04. Po prvním roce: 5 000 · 1,04 = 5 200 Kč."],
+      [5,"Vklad 1 000 Kč se úročí 6 % ročně. Úroky se na konci roku připisují ke vkladu a dále úročí. Daň ani poplatky nepočítej. Jaký bude zůstatek po třech letech? Až výsledek zaokrouhli na celé koruny.","1 191 Kč",["1 180 Kč","1 240 Kč","1 060 Kč"],"Každý rok násobíš dosavadní zůstatek číslem 1,06. Po třech letech je na účtu 1 000 · 1,06³ = 1 191,016 Kč. Po zaokrouhlení vyjde 1 191 Kč."],
     ],
     "mat-9-pravdepodobnost-kombinatorika": [
       [      1, "Kolik je 3! ?", "6", ["3","9","12"], "3 · 2 · 1 = 6."],
@@ -59,10 +59,10 @@ module.exports = {
     ],
     "mat-9-slovni-ulohy": [
       [      1, "Sešit stojí 25 Kč. Kolik stojí 4 sešity?", "100 Kč", ["125 Kč","50 Kč","29 Kč"], "4 · 25 = 100."],
-      [      1, "Jablko váží 150 g. Kolik gramů váží 6 jablek?", "900 g", ["756 g","150 g","1500 g"], "6 · 150 = 900."],
+      [1,"Každé ze šesti jablek váží 150 g. Jaká je jejich celková hmotnost?","900 g",["756 g","150 g","1500 g"],"Každé jablko má stejnou hmotnost, proto 150 g násob šesti: 6 · 150 = 900 g."],
       [      2, "Obdélník má obsah 60 cm² a délku 12 cm. Obvod?", "34 cm", ["72 cm","17 cm","24 cm"], "Šířka 5, obvod 2 · (12 + 5) = 34."],
       [      3, "Rozdíl dvou čísel je 7, jejich součet 19. Větší je?", "13", ["12","6","26"], "(19 + 7) : 2 = 13."],
-      [      4, "Pěšák jde 5 km/h, cyklista 15 km/h. Cyklista vyjel 1 hodinu po pěšákovi. Za kolik hodin ho dohoní?", "0,5 h", ["1 h","2 h","0,25 h"], "5t + 5 = 15t, 10t = 5, t = 0,5."],
+      [4,"Chodec jde rychlostí 5 km/h. O hodinu později za ním ze stejného místa po stejné trase vyjede cyklista rychlostí 15 km/h. Za jak dlouho od svého startu ho cyklista dojede?","0,5 h",["1 h","2 h","0,25 h"],"Chodec má náskok 5 km. Cyklista tuto vzdálenost zkracuje o 15 − 5 = 10 km za hodinu. Od startu cyklisty do setkání uplyne 5 : 10 = 0,5 h."],
     ],
   },
 };

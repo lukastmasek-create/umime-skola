@@ -2,426 +2,46 @@
 module.exports = {
   "extra": {
     "lit-1-rymy-a-basnicky": [
-      [
-        1,
-        "Které slovo se rýmuje se slovem „koza“?",
-        "voza",
-        [
-          "stůl",
-          "les",
-          "pes"
-        ],
-        "Koza – voza (shoda koncovky)."
-      ],
-      [
-        1,
-        "Které slovo se rýmuje se slovem „ryba“?",
-        "chyba",
-        [
-          "voda",
-          "strom",
-          "dům"
-        ],
-        "Ryba – chyba."
-      ],
-      [
-        2,
-        "Jak se nazývá báseň, která se zpívá dětem před spaním?",
-        "kolébavka",
-        [
-          "rozpočitadlo",
-          "říkanka",
-          "hádanka"
-        ],
-        "Kolébavka dítě uspává."
-      ],
-      [
-        2,
-        "Jak se nazývá krátká říkanka k rozpočítávání ve hře?",
-        "rozpočitadlo",
-        [
-          "kolébavka",
-          "ukolébavka",
-          "hádanka"
-        ],
-        "Enyky benyky…"
-      ],
-      [
-        3,
-        "Co je to rytmus v básni?",
-        "pravidelné střídání přízvučných a nepřízvučných slabik",
-        [
-          "počet slov ve verši",
-          "shoda konců veršů",
-          "název básně"
-        ],
-        "Rytmus dává básni spád."
-      ],
-      [
-        3,
-        "Co je to veršovaná pohádka?",
-        "pohádka psaná ve verších",
-        [
-          "pohádka bez konce",
-          "pohádka s obrázky",
-          "pohádka o zvířatech"
-        ],
-        "Např. některé pohádky v rýmech."
-      ],
-      [
-        4,
-        "Co je to metafora v básni?",
-        "přenesení významu („měsíc – stříbrný srp“)",
-        [
-          "přirovnání pomocí „jako“",
-          "opakování verše",
-          "oslovení neživé věci"
-        ],
-        "Metafora neříká „jako“."
-      ],
-      [
-        4,
-        "Co je to personifikace v básni?",
-        "neživé věci jednají jako lidé",
-        [
-          "opakování slov",
-          "nadsázka",
-          "shoda rýmů"
-        ],
-        "„Vítr si zpívá.“"
-      ],
-      [
-        5,
-        "Co je to epiteton?",
-        "básnický přívlastek („zlatý měsíc“)",
-        [
-          "opakování verše",
-          "přímá řeč",
-          "název sloky"
-        ],
-        "Epiteton zdobí podstatné jméno."
-      ],
-      [
-        5,
-        "Co je to zvukomalba?",
-        "napodobení zvuku slovy",
-        [
-          "opakování rýmu",
-          "rozdělení na sloky",
-          "název básně"
-        ],
-        "„Cink, cink, zvonek.“"
-      ],
-      [
-        5,
-        "Jak se nazývá báseň, která má 14 veršů?",
-        "sonet",
-        [
-          "óda",
-          "elegie",
-          "balada"
-        ],
-        "Sonet – pevná forma."
-      ],
-      [
-        1,
-        "Které slovo se rýmuje se slovem „mrak“?",
-        "drak",
-        [
-          "déšť",
-          "les",
-          "den"
-        ],
-        "Mrak – drak."
-      ],
-      [
-        2,
-        "Jak se nazývá dvouveršová sloka?",
-        "dvojverší",
-        [
-          "čtyřverší",
-          "trojverší",
-          "sloka"
-        ],
-        "Dvojverší = distichon."
-      ],
-      [
-        3,
-        "Co je to rýmschéma ABAB?",
-        "střídavý rým",
-        [
-          "sdružený rým",
-          "obkročný rým",
-          "volný verš"
-        ],
-        "1. a 3. verš se rýmují."
-      ],
-      [
-        4,
-        "Co je to nadsázka (hyperbola)?",
-        "zveličení skutečnosti",
-        [
-          "zjemnění výrazu",
-          "opakování slov",
-          "přirovnání"
-        ],
-        "„Stokrát jsem ti to říkal.“"
-      ],
-      [
-        4,
-        "Co je to zdrobnělina v básni?",
-        "slovo s citovým zabarvením („domeček“)",
-        [
-          "slovo cizího původu",
-          "slovo nespisovné",
-          "slovo zastaralé"
-        ],
-        "Zdrobněliny navozují vřelost."
-      ],
-      [
-        4,
-        "Co je to oslovení (apostrofa)?",
-        "přímé oslovení osoby nebo věci",
-        [
-          "opakování verše",
-          "název básně",
-          "rým na konci"
-        ],
-        "„Ó lesy, lesy…“"
-      ],
-      [
-        5,
-        "Co je to volný verš?",
-        "verš bez pravidelného metra a rýmu",
-        [
-          "pravidelný jamb",
-          "rýmovaná píseň",
-          "próza"
-        ],
-        "Moderní poezie ho užívá."
-      ],
-      [
-        5,
-        "Co je to elegie?",
-        "žalozpěv",
-        [
-          "oslavná báseň",
-          "veršovaná pohádka",
-          "hádanka"
-        ],
-        "Elegie truchlí."
-      ]
+      [1,"Které slovo se rýmuje se slovem „kozička“?","ručička",["plot","kráva","včela"],"Řekni nahlas „kozička“ a „ručička“. Obě slova na konci znějí stejně a mají společné zakončení „ička“."],
+      [1,"Které slovo se rýmuje se slovem „ryba“?","chyba",["kolo","pes","sen"],"Řekni nahlas „ryba“ a „chyba“. Obě slova na konci znějí stejně a mají společné zakončení „yba“."],
+      [2,"Co zazpíváš malému dítěti, aby usnulo?","ukolébavku",["hádanku","rozpočitadlo","pozdrav"],"Ukolébavka je písnička před spaním."],
+      [2,"Jak se jmenuje říkanka k výběru hráče při hře?","rozpočitadlo",["pohádka","ukolébavka","hádanka"],"Rozpočitadlo pomáhá určit, kdo je na řadě."],
+      [3,"Při říkance tleskáš stále stejně: tlesk, pauza, tlesk, pauza. Co při tom vnímáš?","rytmus",["barvu stránky","jméno autora","počet obrázků"],"Pravidelné střídání tlesknutí a pauzy ukazuje rytmus."],
+      [3,"Příběh o princezně je napsaný ve verších. Jak můžeme takovou pohádku nazvat?","veršovaná pohádka",["recept","dopis","seznam"],"Je to pohádka a vypravěč ji vypráví ve verších."],
+      [4,"Básník nazval měsíc stříbrným srpkem. V čem se mu úzký měsíc podobá?","v zahnutém tvaru",["v chuti","v chůzi","v hlasu"],"Slovo srpek nám pomůže představit si zahnutý tvar měsíce. Jde o obrazné pojmenování."],
+      [4,"Kde se věc chová jako člověk?","Hrnek mi vyprávěl příběh.",["Hrnek je na stole.","V hrnku je mléko.","Hrnek je modrý."],"Vyprávět příběh může člověk. V básni dostal tuto schopnost hrnek."],
+      [5,"Které slovo ve spojení „zlatý měsíc“ popisuje, jak měsíc vypadá?","zlatý",["měsíc","noční","svítí"],"Slovo zlatý přidává měsíci barvu. Takovému ozdobnému popisu se říká básnický přívlastek."],
+      [5,"Co uslyšíš ve slovech „kap, kap, kap“, když v básni prší?","zvuk kapek",["svit slunce","barvu oblohy","tvar mraku"],"Opakované kap napodobuje zvuk vody. Říká se tomu zvukomalba."],
+      [5,"Básnička má dvě sloky. V každé jsou dva řádky. Kolik má celkem veršů?","4",["2","3","5"],"Jeden řádek básničky je jeden verš. Dvakrát dva verše jsou čtyři verše."],
+      [1,"Které slovo se rýmuje se slovem „mrak“?","drak",["slon","dům","čas"],"Řekni nahlas „mrak“ a „drak“. Obě slova na konci znějí stejně a mají společné zakončení „rak“."],
+      [2,"Kolik veršů tvoří dvojverší?","2",["1","3","4"],"Dvojverší tvoří dvojice veršů, tedy dva řádky."],
+      [3,"První řádek končí slovem „les“, druhý „mrak“ a třetí „pes“. Co se rýmuje s koncem druhého řádku?","drak",["ves","nos","míč"],"Druhý řádek končí slovem mrak. Mrak a drak znějí na konci stejně."],
+      [4,"„Čekám tu už tisíc let!“ Ve skutečnosti čekám jen chvilku. Co dělám?","přeháním",["měřím čas na minutu","počítám sloky","píšu datum"],"Čekání se zdá dlouhé, ale netrvá tisíc let. Jde o nadsázku."],
+      [4,"Dům je malinký. Které slovo je zdrobnělina od slova „dům“?","domeček",["domov","domácí","střecha"],"Domeček je pojmenování malého domu. Může vyjádřit i milý vztah k němu."],
+      [4,"„Sluníčko, zahřej mě!“ Na koho se v tomto verši obracíme?","na sluníčko",["na měsíc","na mrak","na vítr"],"První slovo je oslovení. Voláme na sluníčko, i když nás doopravdy neslyší."],
+      [5,"Řádky básničky jsou různě dlouhé a nerýmují se. Musí to být chyba?","Ne, básně se nemusí rýmovat.",["Ano, každý řádek musí končit slovem les.","Ano, všechny řádky musí mít tři slova.","Ano, bez rýmu jde vždy o dopis."],"Ne každá báseň má pravidelné rýmy. Verše mohou mít i různou délku."],
+      [5,"„Chybíš mi, můj pejsku. Bez tebe je doma smutno.“ Jaký pocit se tu ozývá?","stesk",["radost z výhry","nadšení z výletu","zvědavost"],"Slova chybíš mi ukazují, že se mluvčímu stýská. Básně mohou vyjadřovat i smutek."]
     ],
     "lit-1-knihy-ctenar": [
-      [
-        1,
-        "Kdo knihu vydává?",
-        "nakladatel",
-        [
-          "knihkupec",
-          "čtenář",
-          "knihovník"
-        ],
-        "Nakladatelství knihu připraví a vytiskne."
-      ],
-      [
-        1,
-        "Kde si knihu koupíme?",
-        "v knihkupectví",
-        [
-          "v knihovně",
-          "v muzeu",
-          "v divadle"
-        ],
-        "Knihkupectví knihy prodává."
-      ],
-      [
-        2,
-        "Co je to tiráž?",
-        "informace o vydání, roce a nakladateli",
-        [
-          "první kapitola",
-          "seznam kapitol",
-          "rejstřík"
-        ],
-        "Tiráž bývá na konci knihy."
-      ],
-      [
-        2,
-        "Co je to rejstřík?",
-        "abecední seznam pojmů s čísly stran",
-        [
-          "seznam kapitol",
-          "úvodní slovo",
-          "seznam ilustrací"
-        ],
-        "Rejstřík pomáhá hledat."
-      ],
-      [
-        3,
-        "Co je to předmluva?",
-        "úvodní text na začátku knihy",
-        [
-          "poslední kapitola",
-          "seznam kapitol",
-          "rejstřík"
-        ],
-        "Předmluvu píše autor nebo jiný odborník."
-      ],
-      [
-        3,
-        "Co je to knihovna (instituce)?",
-        "místo, kde jsou knihy půjčovány",
-        [
-          "obchod s knihami",
-          "sklad knih",
-          "tiskárna"
-        ],
-        "Veřejná knihovna."
-      ],
-      [
-        4,
-        "Co je to beletrie?",
-        "krásná literatura – romány, povídky",
-        [
-          "naučná literatura",
-          "slovník",
-          "učebnice"
-        ],
-        "Beletrie = umělecké texty."
-      ],
-      [
-        4,
-        "Co je to naučná literatura?",
-        "knihy předávající poznatky",
-        [
-          "romány a básně",
-          "komiksy",
-          "pohádky"
-        ],
-        "Encyklopedie, učebnice."
-      ],
-      [
-        5,
-        "Co je to ISBN?",
-        "mezinárodní číslo knihy",
-        [
-          "název knihy",
-          "jméno autora",
-          "počet stran"
-        ],
-        "Jedinečný identifikátor."
-      ],
-      [
-        5,
-        "Co je to Čtení pomáhá nebo čtenářská soutěž?",
-        "projekt podporující čtení dětí",
-        [
-          "nakladatelství",
-          "knihovna",
-          "divadelní hra"
-        ],
-        "Podporuje čtenářství."
-      ],
-      [
-        5,
-        "Co znamená „kniha vázaná“ vs „brožovaná“?",
-        "pevná deska vs měkká obálka",
-        [
-          "velká vs malá kniha",
-          "nová vs stará kniha",
-          "česká vs cizí kniha"
-        ],
-        "Vazba ovlivňuje trvanlivost."
-      ],
-      [
-        1,
-        "Co je to kniha?",
-        "svázané listy s textem a obrázky",
-        [
-          "seznam slov",
-          "noviny",
-          "plakát"
-        ],
-        "Kniha má desky a listy."
-      ],
-      [
-        2,
-        "Co je to kapitola?",
-        "oddíl knihy",
-        [
-          "název knihy",
-          "seznam kapitol",
-          "rejstřík"
-        ],
-        "Kapitoly dělí text."
-      ],
-      [
-        3,
-        "Co je to anotace knihy?",
-        "krátké představení obsahu knihy",
-        [
-          "první kapitola",
-          "seznam ilustrací",
-          "jméno čtenáře"
-        ],
-        "Anotace je na zadní obálce."
-      ],
-      [
-        4,
-        "Co je to fantasy literatura?",
-        "příběhy s kouzly a vymyšlenými světy",
-        [
-          "naučné knihy",
-          "historické romány",
-          "detektivky"
-        ],
-        "Pán prstenů."
-      ],
-      [
-        4,
-        "Co je to detektivka?",
-        "příběh o vyšetřování zločinu",
-        [
-          "milostný román",
-          "báseň",
-          "pohádka"
-        ],
-        "Hrdina pátrá po pachateli."
-      ],
-      [
-        5,
-        "Co je to audiokniha?",
-        "kniha namluvená hercem",
-        [
-          "kniha v Braillově písmu",
-          "kniha s obrázky",
-          "elektronická kniha"
-        ],
-        "Poslouchá se místo čtení."
-      ],
-      [
-        5,
-        "Co je to Braillovo písmo?",
-        "slepecké písmo z vyvýšených bodů",
-        [
-          "staré slovanské písmo",
-          "písmo na počítači",
-          "tajná šifra"
-        ],
-        "Pro nevidomé čtenáře."
-      ],
-      [
-        4,
-        "Co je to deník?",
-        "kniha s osobními zápisky",
-        [
-          "seznam knih",
-          "rejstřík",
-          "tiráž"
-        ],
-        "Deník – osobní záznamy."
-      ]
+      [1,"Kdo se stará o vydání knihy?","nakladatel",["čtenář","knihkupec","knihovník"],"Nakladatel zajišťuje vydání. Samotný tisk může svěřit tiskárně."],
+      [1,"Jak se říká obchodu zaměřenému na prodej knih?","knihkupectví",["knihovna","tiskárna","čítárna"],"Knihkupectví knihy prodává. V čítárně knihy čteme."],
+      [2,"V knize vidíš nadpis „Tiráž“. Co se tam můžeš dozvědět?","kdo a kdy knihu vydal",["jak skončil příběh","kdo si knihu půjčil","kterému čtenáři se líbila"],"Tiráž uvádí údaje o vydání, třeba název nakladatelství a rok vydání."],
+      [2,"Na konci knihy jsou hesla „bobr 4, čáp 8, datel 9“. Co je to za abecední seznam?","rejstřík",["úvod","předmluva","záložka"],"V rejstříku najdeš pojem a číslo stránky, na které se o něm píše."],
+      [3,"Text před prvním příběhem vysvětluje, proč kniha vznikla. Jak se mu obvykle říká?","předmluva",["doslov","rejstřík","tiráž"],"Předmluva čtenáře uvádí do knihy. Doslov se naopak čte po hlavním textu."],
+      [3,"Co znamená slovo „knihovna“ ve větě „V knihovně mi vystavili průkazku“?","místo, které půjčuje knihy",["skříň na knihy","stránka v knize","obchod s knihami"],"Průkazku vydává knihovna jako instituce. Knihovna je ale také název pro domácí skříň na knihy."],
+      [4,"Na polici „Beletrie“ máš zařadit dvojici knih. Která dvojice tam patří?","román a sbírka povídek",["román a slovník","slovník a atlas světa","atlas světa a učebnice"],"Beletrie je krásná literatura. Román i povídka patří mezi umělecké příběhy."],
+      [4,"Ve které dvojici najdeš jen naučné knihy?","encyklopedie zvířat a učebnice",["učebnice a pohádky","dobrodružný román a encyklopedie","sbírka básní a pohádky"],"Naučné knihy především předávají poznatky. Takový účel má učebnice i encyklopedie."],
+      [5,"Na dvou knihách se stejným názvem jsou různá čísla ISBN. Co takové mezinárodní číslo pomáhá rozlišit?","různá vydání a podoby knihy",["věk dvou čtenářů","pořadí kapitol","počet obrázků na stránce"],"ISBN označuje určité vydání a podobu knihy. Není to číslo výtisku, který právě držíš."],
+      [5,"V projektu Čtení pomáhá si dítě přečte knihu a odpoví na otázky. Za úspěch může podpořit dobrou věc. Co projekt propojuje?","čtení a pomoc druhým",["čtení a prodej knih","tisk knih a prodej hraček","půjčování a opravu kol"],"Čtenář po úspěšném testu vybere, komu pomůže. Za čtení nedostává peníze do vlastní kapsy."],
+      [5,"Jedna kniha má pevné desky, druhá měkkou papírovou obálku. Jak se oběma úpravám běžně říká v tomto pořadí?","pevná vazba a brožovaná vazba",["brožovaná vazba a pevná vazba","dvě pevné vazby","dvě brožované vazby"],"Pevná vazba má tuhé desky. Brožovanou knihu obvykle chrání ohebná obálka."],
+      [1,"Co je typické pro běžnou papírovou knížku?","listy spojené do jednoho svazku",["jeden plakát na zdi","volné kartičky v krabičce","jeden dopis v obálce"],"Knížkou listujeme. Může v ní být text, obrázky nebo obojí."],
+      [2,"Po druhém oddílu příběhu začíná další s nadpisem „Noční výprava“. Co právě začíná?","další kapitola",["další knižní obálka","nová stránka v rejstříku","seznam autorů"],"Příběh může pokračovat v další kapitole, která má vlastní název."],
+      [3,"Vzadu na obálce jsou tři věty o tom, co tě v příběhu čeká. Jak se nazývá takové krátké představení knihy?","anotace",["celý příběh","rejstřík","tiráž"],"Anotace stručně přiblíží knihu. Může být na obálce nebo třeba v katalogu."],
+      [4,"V příběhu čarodějka otevírá bránu do světa draků. Který znak ukazuje na fantasy?","kouzla a smyšlený svět",["číslování stran","datum vydání","jméno na obálce"],"Ve fantasy se mohou objevit kouzla a fantastické světy. Údaje o vydání má i řada jiných knih."],
+      [4,"V detektivce zmizel vzácný obraz. Co nejlépe vystihuje hlavní zápletku tohoto druhu příběhu?","pátrání po pachateli",["popis malířských potřeb","návod na čištění obrazu","seznam muzeí"],"Detektivka sleduje řešení záhady nebo zločinu. K pachateli vedou stopy."],
+      [5,"Jakub si pustí nahrávku, na níž spisovatelka předčítá vlastní povídku. Co Jakub poslouchá?","audioknihu",["tištěný atlas","obrázkový plakát","papírovou záložku"],"Audiokniha je zvuková podoba knihy. Text může načíst třeba autor nebo herec."],
+      [5,"Na papíře jsou skupinky vystouplých bodů. Čtenář je rozlišuje špičkami prstů. Jaké je to písmo a jak ho čte?","Braillovo písmo – hmatem",["Braillovo písmo – sluchem","tištěná latinka – sluchem","tištěná latinka – čichem"],"V Braillově písmu tvoří znaky různé sestavy bodů. Na papíře je lze přečíst hmatem."],
+      [4,"„12. května. Dnes jsem poprvé plaval bez kruhu. Měl jsem radost.“ K čemu by takový osobní zápis s datem patřil?","k osobnímu deníku",["k obsahu knihy","k rejstříku","k tiráži"],"Do osobního deníku si lidé zapisují události a své pocity."]
     ],
     "lit-2-ceske-pohadky-autori": [
       [

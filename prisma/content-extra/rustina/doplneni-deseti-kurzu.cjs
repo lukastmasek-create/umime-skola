@@ -2,28 +2,8 @@
 module.exports = {
   "extra": {
     "rj-azbuka": [
-      [
-        1,
-        "Které ruské písmeno vypadá jako české A, ale čte se stejně?",
-        "А",
-        [
-          "Я",
-          "Э",
-          "Ы"
-        ],
-        "А = a."
-      ],
-      [
-        3,
-        "Které písmeno se píše jako řecké lambda?",
-        "Л",
-        [
-          "П",
-          "Д",
-          "Г"
-        ],
-        "Л = l."
-      ],
+      [1,"Které velké tiskací písmeno azbuky má stejný tvar jako české A a v českém přepisu mu odpovídá A?","А",["Я","Э","Ы"],"Ruské А se v češtině přepisuje písmenem A. Například Анна se přepisuje Anna."],
+      [3,"Kterým velkým tiskacím písmenem azbuky začíná ruské jméno, které česky píšeme „Lena“?","Л",["П","Д","Г"],"Písmeno Л odpovídá českému L. V azbuce píšeme Лена."],
       [
         4,
         "Které písmeno má tvar českého T?",
@@ -35,50 +15,10 @@ module.exports = {
         ],
         "Т = t."
       ],
-      [
-        4,
-        "Které písmeno se v azbuce čte jako g?",
-        "Г",
-        [
-          "Д",
-          "Т",
-          "Ж"
-        ],
-        "Г = g."
-      ],
-      [
-        5,
-        "Jak se nazývá písmeno Й?",
-        "krátké j (и краткое)",
-        [
-          "měkký znak",
-          "tvrdý znak",
-          "jery"
-        ],
-        "Й = и краткое."
-      ],
-      [
-        5,
-        "Co znamená zkratka Ь a Ъ v azbuce?",
-        "měkký a tvrdý znak",
-        [
-          "samohláska a souhláska",
-          "dvě písmena pro j",
-          "dvě písmena pro š"
-        ],
-        "Ь, Ъ."
-      ],
-      [
-        5,
-        "Které písmeno se čte jako české ch?",
-        "Х",
-        [
-          "Ф",
-          "В",
-          "К"
-        ],
-        "Х = ch."
-      ]
+      [4,"Které ruské písmeno z nabídky se v českém přepisu na začátku slova obvykle zapisuje jako „g“?","Г",["Д","Т","Ж"],"V ruském slově гора odpovídá písmenu Г v českém přepisu „g“."],
+      [5,"Jaký je ruský název písmene Й?","и краткое",["мягкий знак","твёрдый знак","и"],"Písmeno Й se rusky jmenuje и краткое. V českém přepisu mu odpovídá j."],
+      [5,"Jak se v českém názvosloví označují ruská písmena Ь a Ъ v tomto pořadí?","měkký a tvrdý znak",["samohláska a souhláska","dvě písmena pro j","dvě písmena pro š"],"Ь je měkký znak a Ъ je tvrdý znak. Nejde o zkratky ani o dvě samostatné samohlásky."],
+      [5,"Které ruské písmeno z nabídky se v českém přepisu na začátku slova obvykle zapisuje jako „ch“?","Х",["Ф","В","К"],"V ruském slově хлеб odpovídá písmenu Х v českém přepisu „ch“."]
     ],
     "rj-privet-poznakomimsja": [
       [1,"Jak se rusky řekne „dobrý večer“?","Добрый вечер",["Доброе утро","Добрый день","Спокойной ночи"],"Вечер znamená večer. Ráno se při pozdravu používá místo něj утро."],
@@ -505,17 +445,7 @@ module.exports = {
         ],
         "сегодня – dnes."
       ],
-      [
-        5,
-        "Jak se řekne „Je šest hodin večer“?",
-        "Сейчас шесть часов вечера.",
-        [
-          "Сейчас шесть часов утра.",
-          "Сейчас шесть час вечера.",
-          "Сейчас шесть часов вечер."
-        ],
-        "часов + genitiv."
-      ],
+      [5,"Jak se řekne „Je šest hodin večer“?","Сейчас шесть часов вечера.",["Сейчас шесть часов утра.","Сейчас шесть час вечера.","Сейчас шесть часов вечер."],"Po čísle шесть má slovo час tvar часов. Část dne vyjádříme druhým pádem slova вечер: шесть часов вечера."],
       [
         5,
         "Jak se řekne „v lednu“?",

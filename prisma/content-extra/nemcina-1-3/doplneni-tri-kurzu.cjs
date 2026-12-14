@@ -2,17 +2,7 @@
 module.exports = {
   "extra": {
     "nj-1-gruesse": [
-      [
-        3,
-        "Který pozdrav použiješ večer?",
-        "Guten Abend",
-        [
-          "Guten Morgen",
-          "Gute Nacht",
-          "Guten Tag"
-        ],
-        "večerní pozdrav."
-      ],
+      [3,"Jak při večerním setkání pozdravíš slovy „Dobrý večer“?","Guten Abend",["Guten Morgen","Gute Nacht","Guten Tag"],"Guten Abend se hodí při setkání večer. Gute Nacht znamená dobrou noc a říkáme to zpravidla při loučení."],
       [
         3,
         "Kdy řekneme Guten Morgen?",
@@ -24,17 +14,7 @@ module.exports = {
         ],
         "ranní pozdrav."
       ],
-      [
-        4,
-        "Co znamená Wie geht's?",
-        "Jak se máš?",
-        [
-          "Jak se jmenuješ?",
-          "Odkud jsi?",
-          "Kolik je ti let?"
-        ],
-        "hovorový pozdrav."
-      ],
+      [4,"Co znamená Wie geht's?","Jak se máš?",["Jak se jmenuješ?","Odkud jsi?","Kolik je ti let?"],"„Wie geht’s?“ je hovorová otázka „Jak se máš?“ Tvar geht’s je zkrácené geht es."],
       [
         4,
         "Jak se omluvíš, když do někoho vrazíš?",
@@ -46,17 +26,7 @@ module.exports = {
         ],
         "omluva."
       ],
-      [
-        4,
-        "Co znamená Bis bald?",
-        "brzy na viděnou",
-        [
-          "dobrou noc",
-          "dobrou chuť",
-          "dobrý den"
-        ],
-        "loučení."
-      ],
+      [4,"Co znamená Bis bald?","brzy na viděnou",["dobrou noc","dobrou chuť","dobrý den"],"„Bis bald!“ říkáme při loučení, když doufáme, že se brzy zase uvidíme."],
       [
         5,
         "Jak se zeptáš, jak se někdo jmenuje?",
@@ -68,28 +38,8 @@ module.exports = {
         ],
         "heißen – jmenovat se."
       ],
-      [
-        5,
-        "Co znamená Ich heiße Petra?",
-        "Jmenuji se Petra.",
-        [
-          "Bydlím v Petrově.",
-          "Je mi dvanáct.",
-          "Jsem z Prahy."
-        ],
-        "heißen."
-      ],
-      [
-        5,
-        "Co znamená Es freut mich?",
-        "Těší mě.",
-        [
-          "To je jedno.",
-          "Nevadí.",
-          "Mám se dobře."
-        ],
-        "seznámení."
-      ]
+      [5,"Co znamená Ich heiße Petra?","Jmenuji se Petra.",["Bydlím v Petrově.","Je mi dvanáct.","Jsem z Prahy."],"Sloveso „heißen“ znamená jmenovat se. „Ich heiße Petra.“ tedy znamená „Jmenuji se Petra.“"],
+      [5,"Co znamená Es freut mich?","Těší mě.",["To je jedno.","Nevadí.","Mám se dobře."],"„Es freut mich.“ se při seznámení používá podobně jako české „Těší mě.“"]
     ],
     "nj-1-zahlen-1-10": [
       [3,"Přiřaď číselné zápisy ve stejném pořadí: „sechs“, „sieben“.","6 → 7",["7 → 6","6 → 9","9 → 7"],"Číslo 6 se německy čte „sechs“. Číslo 7 se německy čte „sieben“."],
@@ -132,30 +82,10 @@ module.exports = {
       [5,"Přiřaď číselné zápisy ve stejném pořadí: „fünf“, „zehn“.","5 → 10",["10 → 5","5 → 2","2 → 10"],"Číslo 5 se německy čte „fünf“. Číslo 10 se německy čte „zehn“."]
     ],
     "nj-1-farben": [
-      [
-        1,
-        "Jakou barvu má tráva?",
-        "grün",
-        [
-          "rot",
-          "blau",
-          "gelb"
-        ],
-        "tráva je zelená."
-      ],
+      [1,"Jakou barvu má obvykle zdravá tráva na jaře? Odpověz německy.","grün",["rot","blau","gelb"],"Zdravá tráva bývá na jaře zelená, tedy grün. Při usychání může zežloutnout."],
       [3,"Jak se německy řekne „fialová“?","violett",["rosa","grau","braun"],"Ve větě „Die Blume ist violett“ má květina fialovou barvu. Rosa by znamenalo růžovou."],
       [3,"Jak se německy řekne „zlatá“?","golden",["silbern","grau","weiß"],"Gold je zlato. Ve větě „Der Ring ist golden“ popisuješ zlatou barvu prstenu."],
-      [
-        4,
-        "Jaká barva vznikne smícháním blau a gelb?",
-        "grün",
-        [
-          "violett",
-          "orange",
-          "braun"
-        ],
-        "modrá + žlutá = zelená."
-      ],
+      [4,"Jak německy pojmenuješ barvu, která při malování obvykle vzniká smícháním barev blau a gelb?","grün",["violett","orange","braun"],"Při malování z modré (blau) a žluté (gelb) obvykle vznikne zelená (grün). O míchání barevných světel tu nejde."],
       [
         4,
         "Co znamená dunkelblau?",
@@ -178,17 +108,7 @@ module.exports = {
         ],
         "hell = světlý."
       ],
-      [
-        5,
-        "Jak se řekne „černo-bílý“?",
-        "schwarz-weiß",
-        [
-          "weiß-schwarz",
-          "schwarzbunt",
-          "schwarz und weiß"
-        ],
-        "spojením barev."
-      ],
+      [5,"Jak zapíšeš německé přídavné jméno pro „černobílý“ u filmu jako složeninu s černou na prvním místě?","schwarz-weiß",["weiß-schwarz","schwarzbunt","schwarz und weiß"],"Schwarz znamená černý a weiß bílý. V této německé složenině obě barvy spojíme spojovníkem."],
       [
         5,
         "Jaké barvy má německá vlajka?",

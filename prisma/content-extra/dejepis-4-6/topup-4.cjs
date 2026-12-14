@@ -14,11 +14,11 @@ module.exports = {
     ],
     "dej-6-francouzska-revoluce": [
       [1,"Francouzská revoluce začala v roce:","1789",["1815","1848","1871"],"Revoluce 1789."],
-      [1,"Které heslo revoluce zní:","svoboda, rovnost, bratrství",["chléb, mír, práce","Bůh, král, vlast","zlato, moc, sláva"],"Heslo revoluce."],
+      [1,"Co znamená francouzské republikánské heslo Liberté, Égalité, Fraternité?","svoboda, rovnost, bratrství",["mír, práce, svoboda","rovnost, spravedlnost, víra","jednota, kázeň, práce"],"Francouzské výrazy znamenají po řadě svobodu, rovnost a bratrství. Jde o heslo dnešní Francouzské republiky."],
       [2,"Který symbol revoluce byl dobyt 14. července 1789?","Bastila",["Louvre","Versailles","Notre-Dame"],"Dobytí Bastily."],
       [2,"Který král byl popraven v rámci revoluce?","Ludvík XVI.",["Ludvík XIV.","Karel X.","Napoleon III."],"Popraven 1793."],
-      [3,"Jak se jmenovalo shromáždění, které revoluce vyhlásila?","Národní shromáždění",["Senát","Dvůr","Církevní koncil"],"Národní shromáždění."],
-      [3,"Jak se jmenovala deklarace práv člověka z roku 1789?","Deklarace práv člověka a občana",["Magna charta","Habeas corpus","Listina práv"],"1789."],
+      [3,"Které shromáždění ve Francii se v létě 1789 ujalo přípravy ústavy?","Ústavodárné národní shromáždění",["direktorium","vídeňský kongres","císařský senát"],"Národní shromáždění se v červenci 1789 prohlásilo za ústavodárné. Mělo dát Francii ústavu."],
+      [3,"Který dokument přijatý ve Francii v srpnu 1789 vyjmenoval mezi základními právy svobodu, vlastnictví a bezpečnost?","Deklarace práv člověka a občana",["ústava konzulátu","Code civil","americká ústava"],"Ve druhém článku Deklarace práv člověka a občana najdeme vedle těchto práv také právo na odpor vůči útlaku."],
       [4,"Kdo vedl radikální fázi revoluce?","Robespierre",["Napoleon","Ludvík XVI.","Marat"],"Robespierre – teror."],
       [4,"Jak se nazývala doba teroru ve Francii?","vláda teroru",["zlatý věk","renesance","válka růží"],"Vláda teroru."],
       [5,"Jak se nazýval nový kalendář zavedený v revoluci?","republikánský kalendář",["juliánský kalendář","gregoriánský kalendář","židovský kalendář"],"Republikánský kalendář."]
@@ -38,12 +38,12 @@ module.exports = {
     ],
     "dej-6-prumyslova-revoluce": [
       [1,"Průmyslová revoluce začala v:","Anglii",["Francii","Rusku","Číně"],"Anglie."],
-      [1,"Hlavním zdrojem energie v 19. století bylo:","uhlí a parní stroj",["sluneční světlo","vítr","jaderná energie"],"Parní stroj."],
+      [1,"Která dvojice uvádí nejprve obvyklé fosilní palivo průmyslové revoluce a potom stroj využívající páru?","uhlí a parní stroj",["parní stroj a uhlí","vodní kolo a ropa","lokomotiva a dřevo"],"Uhlí bylo palivem. Parní stroj měnil energii páry na mechanickou práci, sám palivem nebyl."],
       [2,"Který vynález poháněl průmyslové stroje?","parní stroj",["žárovka","telefon","televize"],"James Watt."],
-      [2,"Jak se nazývaly první železnice v Čechách?","koněspřežka",["lanovka","tramvaj","metro"],"Koněspřežka České Budějovice–Linec."],
-      [3,"Jak se nazývala česká průmyslová firma založená Emilem Škodou?","Škodovy závody",["Tatra","Avia","Aero"],"Škoda."],
-      [4,"Jak se nazývala dělnická čtvrť v Praze?","Karlín",["Vinohrady","Smíchov","Hradčany"],"Karlín."],
-      [5,"Jak se nazývaly nové typy práce v továrnách?","dělnictvo",["šlechta","duchovenstvo","rolnictvo"],"Dělnictvo."]
+      [2,"Jak se nazývala železnice mezi Českými Budějovicemi a Lincem v době, kdy její vozy táhli koně?","koněspřežka",["elektrická tramvaj","parní dráha","kabelová lanovka"],"Koněspřežka využívala koňský tah. Spojení z Českých Budějovic do Lince je známým příkladem."],
+      [3,"Jak se později nazýval plzeňský strojírenský podnik, který v roce 1869 koupil Emil Škoda?","Škodovy závody",["Baťovy závody","Česká spořitelna","Poldi Kladno"],"Emil Škoda koupil již existující strojírnu v Plzni roku 1869. Později nesla jeho jméno."],
+      [4,"Které někdejší pražské předměstí založené roku 1817 dostalo jméno na počest císařovny Karolíny Augusty?","Karlín",["Smíchov","Žižkov","Libeň"],"Karlín vznikl jako předměstí Prahy v roce 1817. Postupně se stal také významnou průmyslovou čtvrtí."],
+      [5,"Jakým souhrnným názvem označujeme společenskou skupinu, jejíž příslušníci se při industrializaci živili převážně manuální prací za mzdu v továrnách?","dělnictvo",["šlechta","duchovenstvo","továrníci"],"Dělnictvo označuje lidi pracující za mzdu, nikoli druh nebo technologii práce. Továrníci naopak podniky vlastnili."]
     ],
     "dej-6-prvni-svetova-valka": [
       [1,"První světová válka začala v roce:","1914",["1939","1918","1945"],"1914."],

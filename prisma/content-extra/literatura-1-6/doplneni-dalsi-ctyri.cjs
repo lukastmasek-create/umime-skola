@@ -501,215 +501,25 @@ module.exports = {
       ]
     ],
     "lit-4-andersen-pohadky": [
-      [
-        1,
-        "Kdo napsal pohádku Pasáček vepřů?",
-        "Hans Christian Andersen",
-        [
-          "bratři Grimmové",
-          "Božena Němcová",
-          "Karel Čapek"
-        ],
-        "Andersenova pohádka."
-      ],
-      [
-        1,
-        "Jak se jmenuje Andersenova pohádka o statečném cínovém vojáčkovi?",
-        "Cínový vojáček",
-        [
-          "Malá mořská víla",
-          "Sněhová královna",
-          "Císařovy nové šaty"
-        ],
-        "Statečný cínový vojáček."
-      ],
-      [
-        2,
-        "Co se stane s malou mořskou vílou na konci?",
-        "promění se v mořskou pěnu (vzdušnou bytost)",
-        [
-          "stane se královnou",
-          "vrátí se domů",
-          "stane se člověkem navždy"
-        ],
-        "Andersenův smutný konec."
-      ],
-      [
-        2,
-        "Kdo napsal pohádku Křesadlo?",
-        "Hans Christian Andersen",
-        [
-          "bratři Grimmové",
-          "Karel Jaromír Erben",
-          "Božena Němcová"
-        ],
-        "Andersen – Křesadlo."
-      ],
-      [
-        3,
-        "Kdo napsal pohádku O Červené karkulce?",
-        "bratři Grimmové",
-        [
-          "Hans Christian Andersen",
-          "Božena Němcová",
-          "Karel Čapek"
-        ],
-        "Grimmové – sbírka pohádek."
-      ],
-      [
-        3,
-        "Kde studoval Andersen před psaním?",
-        "v Kodani",
-        [
-          "v Praze",
-          "v Paříži",
-          "v Londýně"
-        ],
-        "Andersen v Kodani."
-      ],
-      [
-        4,
-        "Jak se jmenuje Andersenova pohádka o dívce, která šlape na chléb?",
-        "Dívka, která šlapala na chléb",
-        [
-          "Sněhová královna",
-          "Ošklivé káčátko",
-          "Císařův slavík"
-        ],
-        "Pohádka o pýše."
-      ],
-      [
-        4,
-        "Kdo napsal pohádku Císařův slavík?",
-        "Hans Christian Andersen",
-        [
-          "bratři Grimmové",
-          "Božena Němcová",
-          "Josef Lada"
-        ],
-        "Andersen – slavík."
-      ],
-      [
-        5,
-        "Čím je pro Andersena typické spojení pohádek?",
-        "smutek a životní moudrost i pro dospělé",
-        [
-          "jen veselé konce",
-          "veršovaná forma",
-          "historická témata"
-        ],
-        "Pohádky pro dospělé i děti."
-      ],
-      [
-        5,
-        "Kdo napsal pohádku O dvanácti měsíčkách?",
-        "Božena Němcová",
-        [
-          "Hans Christian Andersen",
-          "bratři Grimmové",
-          "Karel Jaromír Erben"
-        ],
-        "Němcová – slovanská látka."
-      ],
-      [
-        5,
-        "Kdy žil Hans Christian Andersen?",
-        "1805–1875",
-        [
-          "1700–1750",
-          "1850–1900",
-          "1900–1950"
-        ],
-        "Dánský spisovatel 19. století."
-      ],
-      [
-        1,
-        "Kdo je autorem pohádky Ošklivé káčátko?",
-        "Hans Christian Andersen",
-        [
-          "bratři Grimmové",
-          "Božena Němcová",
-          "Karel Čapek"
-        ],
-        "Andersenova pohádka."
-      ],
-      [
-        2,
-        "Kdo napsal pohádku Sněhurka a sedm trpaslíků?",
-        "bratři Grimmové",
-        [
-          "Hans Christian Andersen",
-          "Božena Němcová",
-          "Charles Perrault"
-        ],
-        "Grimmové – sbírka."
-      ],
-      [
-        3,
-        "Kdo napsal pohádku Popelka? (nejstarší známá verze)",
-        "Charles Perrault",
-        [
-          "Hans Christian Andersen",
-          "bratři Grimmové",
-          "Božena Němcová"
-        ],
-        "Perrault 1697."
-      ],
-      [
-        4,
-        "Co je typické pro Andersenovy pohádky oproti lidovým?",
-        "jsou autorské a často smutné",
-        [
-          "jsou vždy veselé",
-          "jsou psané ve verších",
-          "jsou bez postav"
-        ],
-        "Autorská pohádka."
-      ],
-      [
-        4,
-        "Kdo napsal pohádku Šípková Růženka?",
-        "bratři Grimmové",
-        [
-          "Hans Christian Andersen",
-          "Charles Perrault",
-          "Božena Němcová"
-        ],
-        "Grimmové – sbírka."
-      ],
-      [
-        5,
-        "Kdo napsal pohádku Kocour v botách?",
-        "Charles Perrault",
-        [
-          "Hans Christian Andersen",
-          "bratři Grimmové",
-          "Božena Němcová"
-        ],
-        "Perrault 1697."
-      ],
-      [
-        4,
-        "Kdo napsal pohádku O Ivanovi Careviči?",
-        "Alexandr Afanasjev",
-        [
-          "Hans Christian Andersen",
-          "bratři Grimmové",
-          "Karel Jaromír Erben"
-        ],
-        "Afanasjev – ruské pohádky."
-      ],
-      [
-        5,
-        "Kdo napsal pohádku O rybáři a zlaté rybce?",
-        "Alexandr Puškin",
-        [
-          "Hans Christian Andersen",
-          "bratři Grimmové",
-          "Karel Jaromír Erben"
-        ],
-        "Puškin – veršovaná pohádka."
-      ]
+      [1,"Kdo napsal pohádku Pasáček vepřů o princi, který se vydává za pasáčka?","Hans Christian Andersen",["bratři Grimmové","Božena Němcová","Karel Čapek"],"Princ v přestrojení nabízí princezně podivuhodné předměty. Tento příběh napsal Hans Christian Andersen."],
+      [1,"Ve které Andersenově pohádce má hračka jen jednu nohu, protože se při odlévání nedostávalo kovu?","Statečný cínový vojáček",["Malá mořská víla","Sněhová královna","Císařovy nové šaty"],"Poslední vojáček dostal už jen jednu nohu. V některých vydáních se příběh jmenuje jednoduše Cínový vojáček."],
+      [2,"Mezi jaké bytosti se v závěru původní Andersenovy pohádky dostane malá mořská víla?","mezi dcery vzduchu",["mezi ledové královny","mezi mořské čarodějnice","mezi lidské princezny"],"Víla cítí, jak se její tělo mění v mořskou pěnu. Tím však pohádka nekončí: víla se připojí k dcerám vzduchu."],
+      [2,"Kdo napsal pohádku Křesadlo, v níž voják získá pomoc tří neobyčejných psů?","Hans Christian Andersen",["bratři Grimmové","Karel Jaromír Erben","Božena Němcová"],"V Andersenově Křesadle voják přivolává psy pomocí kouzelného předmětu z názvu pohádky."],
+      [3,"Kdo do německé sbírky pohádek zařadil verzi Červené karkulky, v níž dívku a babičku zachrání myslivec?","bratři Grimmové",["Hans Christian Andersen","Božena Němcová","Karel Čapek"],"V této verzi bratří Grimmů přijde myslivec na pomoc. Francouzské zpracování Charlese Perraulta končí jinak."],
+      [3,"Andersen se narodil v Odense. Do školy ve Slagelse nastoupil předtím, než se s ředitelem Meislingem přesunul do Helsingøru. Ve kterém městě tedy studoval před přesunem do Helsingøru?","ve Slagelse",["v Odense","v Kodani","v Aarhusu"],"Andersen studoval ve Slagelse. Když se ředitel školy Meisling přestěhoval do Helsingøru, Andersen odešel s ním."],
+      [4,"Podle kterého činu poznáš Andersenovu pohádku o dívce Inger, která nechce ušpinit boty?","položí chléb do bláta a stoupne na něj",["schová se do ořechové skořápky","prodá svůj hlas za lidské nohy","vymění hrášek za peřinu"],"Inger použije bochník jako stupínek, aby si neušpinila boty. Právě tento čin se objevuje i v názvu příběhu."],
+      [4,"Kdo napsal pohádku o čínském císaři, v níž vedle živého slavíka vystupuje také jeho mechanická napodobenina?","Hans Christian Andersen",["bratři Grimmové","Božena Němcová","Josef Lada"],"Andersenův Slavík ukazuje rozdíl mezi živým zpěvem a dokonale se opakující hračkou."],
+      [5,"Jak Děvčátko se sirkami ukazuje, že Andersenovy pohádky mohou oslovit i dospělé?","spojuje kouzelné obrazy s vážným tématem chudoby",["popisuje jen výrobu zápalek","vylučuje veškeré smutné události","podává pouze přehled historických dat"],"Dítě v plamíncích vidí domov a bezpečí. Tyto obrazy vyniknou právě v protikladu ke skutečnému mrazu a osamění."],
+      [5,"Kdo česky zpracoval pohádku O dvanácti měsíčkách, v níž se Maruška v zimě vydává pro fialky?","Božena Němcová",["Hans Christian Andersen","bratři Grimmové","Karel Jaromír Erben"],"Známé české zpracování příběhu o Marušce a měsíčcích pochází od Boženy Němcové."],
+      [5,"Které letopočty ohraničují život Hanse Christiana Andersena, dánského pohádkáře 19. století?","1805–1875",["1812–1870","1828–1910","1785–1863"],"Andersen se narodil v Odense roku 1805 a zemřel roku 1875, když mu bylo sedmdesát let."],
+      [1,"Kdo napsal příběh Ošklivé káčátko o zvířecím mláděti, které zprvu nikam nezapadá?","Hans Christian Andersen",["bratři Grimmové","Božena Němcová","Karel Čapek"],"Andersen v něm vypráví o ptáčeti, které ostatní odmítají, dokud samo nepozná, že je labutí."],
+      [2,"Která dvojice sběratelů zapsala německou verzi pohádky Sněhurka?","Jacob a Wilhelm Grimmové",["Karel a Josef Čapkové","Karel Jaromír Erben a Božena Němcová","Hans Christian Andersen a Charles Perrault"],"Německou Sněhurku najdeš ve sbírce bratří Grimmů. Původní lidový námět nemá jediného známého autora."],
+      [3,"Kterému autorovi připisujeme zpracování Popelky s kouzelnou kmotrou z francouzské sbírky z roku 1697?","Charles Perrault",["Hans Christian Andersen","bratři Grimmové","Božena Němcová"],"Jde o francouzskou verzi Charlese Perraulta. Příběhy s podobným námětem existovaly už dříve, nejde o nejstarší známou Popelku."],
+      [4,"Které tvrzení nejlépe odlišuje Andersenovu autorskou pohádku od původního lidového vyprávění?","známe autora její výsledné literární podoby",["nikdy v ní nesmějí být kouzla","musí mít smutný konec","lidé ji nemohou vyprávět nahlas"],"Rozdíl je v autorství, nikoli v tom, zda je příběh smutný. U lidového vyprávění jméno prvního vypravěče obvykle neznáme."],
+      [4,"Kdo zařadil do své německé sbírky pohádku o Šípkové Růžence pod názvem Dornröschen?","bratři Grimmové",["Hans Christian Andersen","Charles Perrault","Božena Němcová"],"Tuto německou verzi zařadili bratři Grimmové. Charles Perrault zpracoval příbuzný příběh francouzsky."],
+      [5,"Se kterým autorem spojujeme Kocoura v botách ze sbírky vydané v Paříži roku 1697?","Charles Perrault",["Hans Christian Andersen","bratři Grimmové","Božena Němcová"],"Ve sbírce Charlese Perraulta najdeme Kocoura v botách i Popelku. Starší varianty těchto pohádkových námětů existovaly už předtím."],
+      [4,"Kdo zařadil do své sbírky ruských lidových pohádek příběh o Ivanu careviči, ptáku Ohniváku a šedém vlkovi?","Alexandr Afanasjev",["Hans Christian Andersen","bratři Grimmové","Karel Jaromír Erben"],"Alexandr Afanasjev shromáždil a vydal ruské lidové pohádky. Byl sběratelem, nikoli původním autorem lidového námětu."],
+      [5,"Kdo vytvořil veršovanou Pohádku o rybáři a rybce, v níž přání rybářovy ženy postupně rostou?","Alexandr Puškin",["Hans Christian Andersen","bratři Grimmové","Karel Jaromír Erben"],"Tuto veršovanou podobu příběhu o nenasytnosti napsal Alexandr Sergejevič Puškin."]
     ],
     "lit-4-tisic-a-jedna-noc": [
       [

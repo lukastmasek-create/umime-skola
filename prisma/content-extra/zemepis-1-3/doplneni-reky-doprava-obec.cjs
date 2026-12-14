@@ -6,15 +6,15 @@ module.exports = { extra: {
   // ---------------- Řeky a jezera ČR ----------------
   "zem-3-reky-jezera-cr": [
     [1, "Která řeka protéká Prahou?", "Vltava", ["Labe", "Morava", "Odra"], "Vltava je nejdelší česká řeka."],
-    [1, "Která řeka protéká Děčínem?", "Labe", ["Vltava", "Ohře", "Morava"], "Labe opouští ČR u Děčína."],
+    [1,"Která z uvedených řek protéká Děčínem?","Labe",["Vltava","Ohře","Morava"],"Labe protéká Děčínem. Z Česka do Německa teče o něco dále u Hřenska."],
     [2, "Co je soutok?", "místo, kde se stékají dvě řeky", ["pramen", "ústí do moře", "jezero"], "Například Labe a Vltava v Mělníku."],
-    [2, "Která řeka protéká Mělníkem?", "Labe (a vlévá se do něj Vltava)", ["Morava", "Ohře", "Odra"], "Soutok Vltavy a Labe."],
-    [3, "Která řeka pramení na Šumavě a teče do Vltavy?", "Otava", ["Sázava", "Berounka", "Dyje"], "Otava od soutoku Vydry a Křemelné."],
-    [3, "Která řeka protéká Českými Budějovicemi?", "Vltava", ["Labe", "Morava", "Ohře"], "Vltava protéká i Prahou."],
-    [4, "Které české řece se říká „zlatá řeka“?", "Vltava", ["Labe", "Morava", "Odra"], "Historická přezdívka."],
-    [4, "Která řeka tvoří státní hranici s Německem na severozápadě?", "Labe", ["Vltava", "Ohře", "Morava"], "Od Hřenska."],
-    [5, "Do kterého moře teče Odra?", "do Baltského moře", ["do Severního moře", "do Černého moře", "do Středozemního moře"], "Odra ústí u Štětína."],
-    [5, "Do kterého moře teče Morava?", "do Černého moře (přes Dunaj)", ["do Baltského moře", "do Severního moře", "do Jaderského moře"], "Morava → Dunaj → Černé moře."],
+    [2,"Do které řeky se u Mělníka vlévá Vltava?","do Labe",["do Moravy","do Ohře","do Odry"],"U Mělníka se obě řeky spojují. Dále na sever pokračuje tok pod názvem Labe."],
+    [3,"Která řeka vzniká na Šumavě soutokem Vydry a Křemelné?","Otava",["Sázava","Berounka","Dyje"],"Otava vzniká u Čeňkovy Pily a pokračuje přes Písek k Vltavě."],
+    [3,"Která z těchto řek protéká Českými Budějovicemi i Prahou?","Vltava",["Labe","Morava","Ohře"],"Vltava přitéká od Šumavy do Českých Budějovic, protéká Prahou a u Mělníka ústí do Labe."],
+    [4,"Která řeka známá dřívějším rýžováním zlata protéká jihočeským Pískem?","Otava",["Vltava","Labe","Odra"],"Pískem protéká Otava. Ze zlatonosných náplavů této řeky lidé v minulosti získávali zlato."],
+    [4,"Která řeka opouští Česko u Hřenska a pokračuje do Německa?","Labe",["Vltava","Ohře","Morava"],"Labe u Hřenska překračuje státní hranici. Dále po proudu na něm leží Drážďany."],
+    [5,"Do kterého moře teče Odra?","do Baltského moře",["do Severního moře","do Černého moře","do Středozemního moře"],"Odra teče přes Polsko a odvádí vodu do Baltského moře přes Štětínský záliv."],
+    [5,"Do kterého moře se dostane voda z řeky Moravy prostřednictvím Dunaje?","do Černého moře",["do Baltského moře","do Severního moře","do Jaderského moře"],"Morava ústí do Dunaje, ne přímo do moře. Dunaj pokračuje až do Černého moře."],
   ],
 
   // ---------------- Doprava a práce lidí ----------------
@@ -33,16 +33,16 @@ module.exports = { extra: {
 
   // ---------------- Naše obec a region ----------------
   "zem-3-nase-obec": [
-    [1, "Co je kraj?", "vyšší územní celek složený z okresů", ["nejmenší správní celek", "část obce", "městská čtvrť"], "V ČR je 14 krajů."],
-    [1, "Kolik krajů má Česká republika?", "14", ["7", "10", "20"], "Včetně Prahy."],
-    [1, "Co je okres?", "správní celek mezi obcí a krajem", ["část obce", "kraj", "stát"], "Okresy mají okresní město."],
-    [2, "Co je hejtman?", "vede kraj", ["vede obec", "vede okres", "vede stát"], "Hejtmana volí zastupitelstvo kraje."],
-    [2, "Co je krajský úřad?", "úřad, který spravuje kraj", ["úřad obce", "pošta", "soud"], "Sídlí v krajském městě."],
-    [3, "Které město je krajským městem Jihočeského kraje?", "České Budějovice", ["Plzeň", "Jihlava", "Brno"], "Jihočeský kraj."],
-    [3, "Které město je krajským městem Moravskoslezského kraje?", "Ostrava", ["Opava", "Olomouc", "Zlín"], "Ostrava."],
-    [4, "Co je obec s rozšířenou působností?", "obec, která vyřizuje i záležitosti okolních obcí", ["největší obec v kraji", "obec bez úřadu", "část města"], "Pověřený obecní úřad."],
-    [4, "Co je matrika na obecním úřadě?", "evidence narození, sňatků a úmrtí", ["seznam obyvatel", "kniha hlasování", "seznam budov"], "Matrika vede záznamy."],
-    [5, "Co je územní plán obce?", "dokument, který určuje, kde se smí stavět", ["seznam ulic", "rozpočet obce", "seznam památek"], "Určuje rozvoj obce."],
-    [5, "Kdo schvaluje rozpočet kraje?", "zastupitelstvo kraje", ["hejtman sám", "vláda ČR", "občané v referendu"], "Zastupitelé rozhodují."],
+    [1,"Co je v Česku samosprávný kraj?","vyšší územní celek s vlastní samosprávou",["nejmenší správní celek","část obce","městská čtvrť"],"Kraj se stará například o některé silnice a střední školy. V Česku je čtrnáct krajů včetně Prahy."],
+    [1,"Kolik krajů má Česká republika?","14",["7","10","20"],"Mezi čtrnáct krajů patří také Praha. Zbylých třináct tvoří vždy více obcí."],
+    [1,"Co je v Česku okres?","územní jednotka mezi obcí a krajem",["část obce","kraj","stát"],"Například okres Klatovy zahrnuje více obcí a je součástí Plzeňského kraje."],
+    [2,"Jakou roli má hejtman v Česku?","zastupuje kraj navenek",["zastupuje obec","řídí všechny okresy","zastupuje celý stát"],"Hejtman zastupuje kraj navenek a volí ho krajské zastupitelstvo. V Praze plní obdobnou úlohu primátor."],
+    [2,"Co patří k úkolům krajského úřadu?","vyřizovat správní záležitosti kraje",["rozhodovat trestní případy","řídit všechny školy v zemi","přijímat zákony pro celé Česko"],"Krajský úřad například plní úkoly, které mu v rámci krajské samosprávy uloží rada kraje."],
+    [3,"Které město je krajským městem Jihočeského kraje?","České Budějovice",["Plzeň","Jihlava","Brno"],"Jihočeský kraj má sídlo v Českých Budějovicích. Plzeň, Jihlava a Brno jsou sídly jiných krajů."],
+    [3,"Které město je krajským městem Moravskoslezského kraje?","Ostrava",["Opava","Olomouc","Zlín"],"Krajský úřad sídlí v Ostravě. Opava patří do stejného kraje, ale jeho sídlem není."],
+    [4,"Co je obec s rozšířenou působností?","obec, jejíž úřad vyřizuje některé věci i pro lidi z okolních obcí",["největší obec v kraji","obec bez úřadu","část města"],"Takový úřad má více úkolů státní správy. Například vyřizuje záležitosti kolem řidičských průkazů."],
+    [4,"Co zaznamenává matrika například při významných událostech v rodině?","narození, uzavření manželství a úmrtí",["hodnocení dětí ve škole","ceny domů a bytů","výsledky hlasování v obci"],"Zápis do matriky narození je podkladem pro vydání rodného listu."],
+    [5,"K čemu slouží územní plán obce?","určuje možné využití různých ploch v obci",["sestavuje seznam jmen obyvatel","udává roční rozpočet obce","stanovuje ceny zboží v obchodech"],"Ukazuje například plochy pro bydlení a veřejnou zeleň. Není sám o sobě povolením stavby."],
+    [5,"Kdo schvaluje rozpočet kraje?","zastupitelstvo kraje",["hejtman sám","vláda ČR","občané v referendu"],"O krajském rozpočtu rozhoduje hlasování krajských zastupitelů, nikoli hejtman sám."],
   ],
 } };

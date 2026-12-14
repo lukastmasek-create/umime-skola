@@ -145,17 +145,7 @@ module.exports = {
         ],
         "sie (oni) waren."
       ],
-      [
-        5,
-        "Jak se tvoří Präteritum pravidelných sloves?",
-        "kmen + -te (machte)",
-        [
-          "kmen + -st (machst)",
-          "ge- + kmen + -t (gemacht)",
-          "kmen + -en (machen)"
-        ],
-        "machte, spielte, sagte."
-      ]
+      [5,"Jak u slovesa machen vytvoříš préteritum pro ich bez změny kmene?","kmen + -te (machte)",["kmen + -st (machst)","ge- + kmen + -t (gemacht)","kmen + -en (machen)"],"Ke kmeni mach- přidáme -te: ich machte. Jiné osoby mohou mít ještě osobní koncovku."]
     ],
     "nj-8-nebensaetze": [
       [
@@ -214,17 +204,7 @@ module.exports = {
         "während – souběžně."
       ],
       [2,"Která spojka odpovídá časovému „než“ ve větě „Než odejdu, najím se“?","bevor",["nachdem","damit","obwohl"],"Bevor uvádí děj, který nastane později: „Bevor ich gehe, esse ich.“ znamená „Než odejdu, najím se.“"],
-      [
-        2,
-        "Která spojka vyjadřuje účel („aby“)?",
-        "damit",
-        [
-          "weil",
-          "wenn",
-          "dass"
-        ],
-        "damit + vedlejší věta."
-      ],
+      [2,"Která spojka vyjadřuje účel ve významu „aby“?","damit",["weil","wenn","obwohl"],"Spojka „damit“ uvádí účel. „Weil“ vysvětluje důvod, „wenn“ může vyjádřit podmínku a „obwohl“ znamená „ačkoli“."],
       [
         3,
         "Která věta je správně? („Když mám čas, jdu plavat“)",
@@ -280,74 +260,14 @@ module.exports = {
         ],
         "als ich klein war."
       ],
-      [
-        5,
-        "Doplň: Ich weiß, dass er morgen ... (kommen)",
-        "kommt",
-        [
-          "kommen",
-          "komme",
-          "kommen wird nicht"
-        ],
-        "dass + sloveso na konci."
-      ],
-      [
-        5,
-        "Která věta je správně? („Nevím, proč nepřišel“)",
-        "Ich weiß nicht, warum er nicht gekommen ist.",
-        [
-          "Ich weiß nicht, warum er ist nicht gekommen.",
-          "Ich weiß nicht, warum er nicht hat gekommen.",
-          "Ich weiß nicht, warum nicht er gekommen ist."
-        ],
-        "warum – sloveso na konci."
-      ]
+      [5,"Doplň přítomný čas oznamovacího způsobu od kommen: „Ich weiß, dass er morgen …“","kommt",["kommen","komme","kommst"],"K zájmenu er patří v oznamovacím způsobu tvar kommt. V této vedlejší větě s dass stojí na konci."],
+      [5,"Která věta má neutrální slovosled a znamená „Nevím, proč nepřišel“?","Ich weiß nicht, warum er nicht gekommen ist.",["Ich weiß nicht, warum er ist nicht gekommen.","Ich weiß nicht, warum er nicht hat gekommen.","Ich weiß nicht, warum er nicht gekommen bin."],"Ve vedlejší otázce po warum stojí pomocné ist až za příčestím gekommen: warum er nicht gekommen ist."]
     ],
     "nj-8-reflexive-verben": [
-      [
-        1,
-        "Co znamená sich anziehen?",
-        "obléknout se",
-        [
-          "svléknout se",
-          "umýt se",
-          "posadit se"
-        ],
-        "sich anziehen."
-      ],
-      [
-        1,
-        "Jaké zvratné zájmeno patří k du?",
-        "dich",
-        [
-          "mich",
-          "sich",
-          "euch"
-        ],
-        "du – dich."
-      ],
-      [
-        1,
-        "Co znamená sich setzen?",
-        "posadit se",
-        [
-          "vstát",
-          "lehnout si",
-          "otočit se"
-        ],
-        "sich setzen."
-      ],
-      [
-        2,
-        "Jaké zvratné zájmeno patří k ihr?",
-        "euch",
-        [
-          "sich",
-          "uns",
-          "dich"
-        ],
-        "ihr – euch."
-      ],
+      [1,"Co znamená sich anziehen?","obléknout se",["svléknout se","umýt se","posadit se"],"„Sich anziehen“ je obléknout se. „Ich ziehe mich an.“ znamená „Oblékám se.“"],
+      [1,"Jaké zvratné zájmeno ve čtvrtém pádě odpovídá podmětu „du“?","dich",["mich","sich","euch"],"V akuzativu patří k du tvar dich, například „du wäschst dich“."],
+      [1,"Co znamená sich setzen?","posadit se",["vstát","lehnout si","otočit se"],"„Sich setzen“ znamená posadit se. „Ich setze mich.“ tedy znamená „Posadím se.“"],
+      [2,"Jaké zvratné zájmeno ve čtvrtém pádě odpovídá podmětu „ihr“?","euch",["sich","uns","dich"],"V akuzativu patří k ihr tvar euch, například „ihr wascht euch“."],
       [
         2,
         "Doplň: Ich freue ... auf den Urlaub.",
@@ -359,17 +279,7 @@ module.exports = {
         ],
         "ich – mich."
       ],
-      [
-        3,
-        "Co znamená sich beeilen?",
-        "pospíšit si",
-        [
-          "uklidit si",
-          "odpočinout si",
-          "umýt se"
-        ],
-        "sich beeilen."
-      ],
+      [3,"Co znamená sich beeilen?","pospíšit si",["uklidit si","odpočinout si","umýt se"],"„Sich beeilen“ je pospíšit si. „Beeil dich!“ znamená „Pospěš si!“"],
       [
         3,
         "Jak se řekne „Musím si pospíšit“?",
@@ -381,39 +291,9 @@ module.exports = {
         ],
         "zvratné zájmeno za slovesem."
       ],
-      [
-        4,
-        "Co znamená sich vorstellen?",
-        "představit se",
-        [
-          "představit si",
-          "seznámit se",
-          "omluvit se"
-        ],
-        "sich vorstellen."
-      ],
-      [
-        4,
-        "Doplň: Er interessiert ... für Sport.",
-        "sich",
-        [
-          "ihm",
-          "ihn",
-          "mich"
-        ],
-        "er – sich."
-      ],
-      [
-        4,
-        "Na jaký pád se pojí sich freuen auf?",
-        "akuzativ",
-        [
-          "dativ",
-          "genitiv",
-          "nominativ"
-        ],
-        "sich freuen auf + akuzativ."
-      ],
+      [4,"Co znamená „sich vorstellen“, když při seznamování řekneš své jméno?","představit se",["představit si","seznámit se","omluvit se"],"„Ich stelle mich vor.“ při seznamování znamená „Představuji se.“ Naproti tomu „Ich stelle mir etwas vor.“ znamená „Něco si představuji.“"],
+      [4,"Doplň zvratné zájmeno: „Er interessiert … für Sport.“ (Zajímá se o sport.)","sich",["ihm","ihn","mich"],"K podmětu er se v této zvratné vazbě hodí sich: „Er interessiert sich für Sport.“"],
+      [4,"Se kterým pádem se pojí předložka auf ve spojení „sich auf die Ferien freuen“?","akuzativ",["dativ","genitiv","nominativ"],"Těšit se na něco vyjádříme pomocí sich freuen auf s akuzativem. U mužského rodu je to dobře vidět v příkladu auf den Urlaub."],
       [
         5,
         "Jak se řekne „Vzpomínám si na prázdniny“?",
@@ -436,17 +316,7 @@ module.exports = {
         ],
         "wir – uns."
       ],
-      [
-        5,
-        "Co znamená sich ärgern?",
-        "zlobit se",
-        [
-          "radovat se",
-          "divit se",
-          "stydět se"
-        ],
-        "sich ärgern."
-      ]
+      [5,"Co znamená sich ärgern?","zlobit se",["radovat se","divit se","stydět se"],"„Sich ärgern“ je zlobit se. „Ich ärgere mich.“ znamená „Zlobím se.“"]
     ],
     "nj-8-reise": [
       [
@@ -475,17 +345,7 @@ module.exports = {
         ],
         "umsteigen – přestoupit."
       ],
-      [
-        3,
-        "Co znamená die Abfahrt?",
-        "odjezd",
-        [
-          "příjezd",
-          "příchod",
-          "odlet"
-        ],
-        "die Abfahrt."
-      ],
+      [3,"Co znamená die Abfahrt?","odjezd",["příjezd","příchod","odlet"],"„Die Abfahrt“ v jízdním řádu označuje odjezd, zatímco „die Ankunft“ je příjezd."],
       [
         4,
         "Co znamená Hin- und Rückfahrt?",
@@ -497,17 +357,7 @@ module.exports = {
         ],
         "hin und zurück."
       ],
-      [
-        4,
-        "Co znamená die Verspätung?",
-        "zpoždění",
-        [
-          "odjezd",
-          "příjezd",
-          "nástupiště"
-        ],
-        "die Verspätung."
-      ],
+      [4,"Co znamená die Verspätung?","zpoždění",["odjezd","příjezd","nástupiště"],"„Die Verspätung“ je zpoždění. „Der Zug hat Verspätung.“ znamená „Vlak má zpoždění.“"],
       [
         4,
         "Jak se zeptáš, kdy jede vlak?",
@@ -519,17 +369,7 @@ module.exports = {
         ],
         "wann – kdy."
       ],
-      [
-        5,
-        "Co znamená einchecken?",
-        "odbavit se (na letišti)",
-        [
-          "odjet",
-          "nastoupit do letadla",
-          "koupit jízdenku"
-        ],
-        "einchecken."
-      ],
+      [5,"Co znamená einchecken?","odbavit se (na letišti)",["odjet","nastoupit do letadla","koupit jízdenku"],"Na letišti znamená „einchecken“ odbavit se. Samotné nastoupení do letadla je až jiný krok."],
       [
         5,
         "Jak se řekne „Rezervoval jsem si pokoj“?",
@@ -541,17 +381,7 @@ module.exports = {
         ],
         "perfekt: haben + reserviert."
       ],
-      [
-        5,
-        "Co znamená der Reiseführer?",
-        "průvodce (kniha i osoba)",
-        [
-          "cestovní kancelář",
-          "mapa",
-          "jízdenka"
-        ],
-        "der Reiseführer."
-      ],
+      [5,"Co znamená der Reiseführer?","průvodce (kniha i osoba)",["cestovní kancelář","mapa","jízdenka"],"„Der Reiseführer“ může označovat průvodce, který provází turisty, i knižního průvodce na cesty."],
       [
         5,
         "Jak se řekne „Kolik stojí jízdenka do Berlína?“",

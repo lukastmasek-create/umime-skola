@@ -78,13 +78,13 @@ module.exports = {
     "dej-2-prvni-lide": [
       [1,"Jak se nazývají první lidé na Zemi?","prvotní lidé",["dinosauři","rostliny","ptáci"],"Prvotní lidé."],
       [1,"Čím se první lidé živili?","lovem a sběrem",["zemědělstvím","obchodem","těžbou uhlí"],"Lov a sběr."],
-      [2,"Jak se nazýval první člověk v Evropě s uměním?","Homo sapiens",["Homo erectus","Australopithecus","Neandertálec"],"Homo sapiens."],
-      [2,"Jak se nazývají lidé, kteří žili před 2 miliony let?","Homo habilis",["Homo sapiens","Homo novus","Homo faber"],"Homo habilis."],
-      [3,"Jak se jmenuje slavná jeskyně se malbami v Evropě?","Altamira",["Pompeje","Akropole","Machu Picchu"],"Altamira."],
-      [3,"Co první lidé používali k výrobě nástrojů?","kámen a kost",["plast","sklo","železo"],"Kámen a kost."],
-      [4,"Kdy začali lidé ohně používat?","před desítkami tisíc let",["před tisíci let","před sto lety","před tisíci lety po Kristu"],"Oheň."],
-      [4,"Jak se nazývá doba, kdy lidé žili v jeskyních?","paleolit",["neolit","středověk","novověk"],"Paleolit."],
-      [5,"Kde žili první lidé v našich zemích?","na Moravě a v Čechách v jeskyních a pod převisy",["na mořích","v pouštích","na Slovensku v městech"],"Pravěk."]
+      [2,"K našemu druhu patřili už někteří pravěcí umělci. Jak se náš druh nazývá?","Homo sapiens",["Homo habilis","Homo erectus","Homo neanderthalensis"],"Náš druh se jmenuje Homo sapiens neboli člověk rozumný. Už v pravěku jeho příslušníci tvořili umělecká díla."],
+      [2,"Který z názvů patří člověku zručnému, který žil už před dvěma miliony let?","Homo habilis",["Homo sapiens","Homo erectus","Homo neanderthalensis"],"Člověk zručný se nazývá Homo habilis. Žil v Africe i v době před dvěma miliony let."],
+      [3,"Ve které španělské jeskyni jsou slavné pravěké malby bizonů?","Altamira",["Lascaux","Chauvet","Punkevní jeskyně"],"Altamira leží na severu Španělska. Na stropě jeskyně jsou vidět pravěké malby bizonů."],
+      [3,"Ze kterých dvou materiálů vyráběli lidé nástroje už v době kamenné?","z kamene a kosti",["ze železa a plastu","z plastu a papíru","z oceli a papíru"],"Z doby kamenné známe nástroje z kamene i z kostí. Kostěné nástroje se mohly používat třeba při kopání."],
+      [4,"Některá ohniště jsou stará nejméně 790 tisíc let. Co z toho poznáme?","Lidé znali oheň už před stovkami tisíc let.",["Lidé poprvé poznali oheň před sto lety.","Oheň se začal používat až před tisícem let.","Oheň se poprvé objevil včera."],"Už před stovkami tisíc let lidé využívali oheň. Nález ohniště ale neříká, kdy ho použili úplně poprvé."],
+      [4,"Někteří lovci a sběrači se ukrývali v jeskyních už ve starší době kamenné. Jak se této době říká?","paleolit",["neolit","doba bronzová","středověk"],"Paleolit je starší doba kamenná. Lidé v ní pobývali v jeskyních i na otevřených tábořištích."],
+      [5,"Po pravěkých lidech zbyly stopy v jeskyni i na tábořišti pod širým nebem u Dolních Věstonic. Co z toho plyne?","Lidé pobývali v jeskyních i venku.",["Lidé bydleli jen v jeskyních.","Všichni žili jen pod širým nebem.","V jeskyních po lidech nezůstaly žádné stopy."],"Máme stopy z obou míst. Jeskyně nebyly jediným místem, kde se lidé mohli usadit nebo ukrýt."]
     ],
     "dej-2-dinosauri": [
       [1,"Jak se říká vyhynulým obrovským ještěrům?","dinosauři",["mamuti","tygři","kroketi"],"Dinosauři."],
@@ -97,35 +97,35 @@ module.exports = {
       [5,"Jaký druh dinosaura byl největší?","Argentinosaurus",["Velociraptor","Compsognathus","Oviraptor"],"Argentinosaurus je jeden z největších."]
     ],
     "dej-2-vynalezy": [
-      [1,"Kdo vynalezl žárovku?","Thomas Edison",["Nikola Tesla","Albert Einstein","Isaac Newton"],"Edison (žárovka)."],
-      [1,"Co vynalezl Johannes Gutenberg?","knihtisk",["telefon","žárovku","parní stroj"],"Knihtisk."],
-      [2,"Kdo vynalezl telefon?","Alexander Graham Bell",["Edison","Tesla","Marconi"],"Bell."],
-      [2,"Který vynález umožnil psát rychle na psacím stroji?","psací stroj",["tiskárna","kopírka","fax"],"Psací stroj."],
-      [3,"Kdo vynalezl kolo?","neznámý, pravěký člověk",["Leonardo da Vinci","Gutenberg","Edison"],"Kolo pravěku."],
-      [4,"Co vynalezl Jan Janský?","krevní skupiny",["telefon","žárovka","auto"],"Krevní skupiny 1907."],
+      [1,"Který americký vynálezce se svým týmem zdokonalil žárovku a proslul také fonografem?","Thomas Edison",["Johannes Gutenberg","Josef Ressel","Jan Janský"],"Thomas Edison je známý zdokonalením žárovky a vynálezem fonografu."],
+      [1,"Co dokázal Johannes Gutenberg pomocí jednotlivých kovových písmen?","tisknout knihy",["přenášet lidský hlas po drátě","promítat filmy","zaznamenávat hudbu"],"Gutenberg skládal z kovových písmen řádky textu. Stejnou stránku pak mohl vytisknout mnohokrát."],
+      [2,"Kdo získal v USA v roce 1876 známý patent na telefon?","Alexander Graham Bell",["Josef Ressel","Nikola Tesla","Johannes Gutenberg"],"Alexander Graham Bell získal v roce 1876 americký patent na telefon. Přenosem hlasu se zabývali i další vynálezci."],
+      [2,"Na kterém přístroji se před rozšířením počítačů psalo stiskem kláves přímo na papír?","na psacím stroji",["na fonografu","na gramofonu","na telefonu"],"Psací stroj při stisku klávesy otiskl písmeno na papír. Nepotřeboval obrazovku."],
+      [3,"Známe jméno člověka, který jako první použil kolo u vozu?","Ne, jeho jméno neznáme.",["Ano, byl to Thomas Edison.","Ano, byl to Josef Ressel.","Ano, byl to František Křižík."],"Kola se používala už v dávných dobách. Jméno prvního člověka, který použil kolo u vozu, se nedochovalo."],
+      [4,"Čím se proslavil český lékař Jan Janský při zkoumání lidské krve?","popsal čtyři krevní skupiny",["vynalezl fonograf","zdokonalil lodní šroub","sestrojil první psací stroj"],"Jan Janský popsal čtyři skupiny lidské krve. Krevní skupiny nebyly vynález, lidé je měli už před jeho výzkumem."],
       [4,"Co je rádio?","zařízení pro přenos zvuku bezdrátově",["zařízení na pečení","zařízení na mazání","hračka"],"Rádio."],
-      [5,"Kdo vynalezl elektromotor?","Nikola Tesla",["Edison","Bell","Gutenberg"],"Tesla."]
+      [5,"Který vynálezce proslul vývojem indukčního elektromotoru na střídavý proud?","Nikola Tesla",["Johannes Gutenberg","Prokop Diviš","Josef Ressel"],"Nikola Tesla pomohl vyvinout určitý druh elektromotoru na střídavý proud. Jiné motory existovaly už dříve."]
     ],
     "dej-2-hrady-zamky": [
       [1,"Hrad sloužil hlavně k:","obraně",["zábavě","vaření","pěstování"],"Hrad = obrana."],
       [1,"Zámek sloužil hlavně k:","bydlení šlechty",["obraně","výrobě","obchodu"],"Zámek = bydlení."],
-      [2,"Který hrad je nejznámější v Čechách?","Pražský hrad",["Karlštejn","Bouzov","Špilberk"],"Pražský hrad."],
+      [2,"Který z těchto hradů je sídlem prezidenta České republiky?","Pražský hrad",["Karlštejn","Křivoklát","Rabí"],"Prezident republiky má sídlo na Pražském hradě v Praze."],
       [3,"Který hrad leží u Berouna?","Karlštejn",["Bouzov","Špilberk","Lipnice"],"Karlštejn u Berouna."],
       [3,"Který hrad stojí na Moravě u Brna?","Špilberk",["Karlštejn","Křivoklát","Pernštejn"],"Špilberk."],
       [4,"Jak se nazývá opevnění kolem hradu?","hradby",["plot","zeď zahrady","most"],"Hradby."],
       [4,"Jak se jmenuje vstupní brána hradu?","brána",["okno","věž","průchod k pevnosti"],"Brána."],
-      [5,"Jak se říká hlavní věži hradu?","donjon (hlavní věž)",["bašta","věžička","palác"],"Donjon."]
+      [5,"Návštěvník si přečetl, že na hradě stojí donjon. Co si pod tím názvem má představit?","hradní věž určenou i k bydlení",["každou věž bez ohledu na její účel","ohrazenou zahradu u zámku","nádvoří s kašnou"],"Donjon je typ hradní věže s obytnými místnostmi. Označení se nevztahuje na každou hlavní věž."]
     ],
     "dej-2-rytiri": [
       [1,"Kdo byl rytíř?","vojenský jezdec ve službě pána",["řemeslník","rolník","kupec"],"Rytíř."],
       [1,"Jak se říká rytířské výbavě?","zbroj",["oděv","krajka","plášť"],"Zbroj."],
-      [2,"Jak se jmenuje rytířský souboj?","turnaj",["slavnost","hostina","pouť"],"Turnaj."],
-      [2,"Jak se jmenuje mladý muž, který se stává rytířem?","panoš",["kmet","sedlák","kupec"],"Panoš."],
+      [2,"Jak se nazývala slavnostní soutěž, které se mohlo zúčastnit více rytířů?","turnaj",["pasování","korunovace","slib věrnosti"],"Turnaj byl rytířskou soutěží. Nešlo jen o označení jakéhokoli souboje dvou lidí."],
+      [2,"Jak se říkalo mladému pomocníkovi, který sloužil rytíři a sám se na pasování teprve připravoval?","panoš",["král","kronikář","kupec"],"Panoš pomáhal rytíři. Sám se mohl rytířem stát až později při pasování."],
       [3,"Co dostal rytíř od pána za službu?","léno (půdu)",["peníze","koně","plášť"],"Léno."],
-      [3,"Jak se říkalo rytířskému kodexu?","rytířské ctnosti",["pravidla hry","zákon","obchodní zákoník"],"Ctnosti."],
-      [4,"Jak se nazývá rytířský příběh o králi Artušovi?","Artušovské legendy",["Odysseia","Iliada","Kalevala"],"Artuš."],
-      [4,"Jak se jmenuje rytíř z Artušova dvora, který hledal Svatý grál?","Lancelot",["Hamlet","Achilles","Sindibád"],"Lancelot."],
-      [5,"Jak se jmenuje kůň rytíře?","frisk (bojový kůň)",["mula","osel","velbloud"],"Bojový kůň."]
+      [3,"Jak souhrnně říkáme dobrým vlastnostem, které měl rytíř mít, například čestnosti a věrnosti?","rytířské ctnosti",["denní povinnosti","rodové znaky","královské tituly"],"Ctnosti jsou dobré vlastnosti. Kodex naopak označuje soubor pravidel."],
+      [4,"Jak se souhrnně jmenují příběhy o králi Artušovi a rytířích kulatého stolu?","artušovské legendy",["staré pověsti české","řecké báje","římské pověsti"],"Krále Artuše a rytíře kulatého stolu spojují artušovské legendy. Jde o skupinu příběhů."],
+      [4,"Který rytíř z příběhů o králi Artušovi je známý láskou ke královně Guineveře?","Lancelot",["Galahad","Perceval","Gawain"],"V příbězích o králi Artušovi je s královnou Guineverou spojován Lancelot. Svatý grál hledalo více rytířů."],
+      [5,"Jak obecně nazýváme koně určeného k jízdě v sedle, na kterém by mohl jet rytíř?","jezdecký kůň",["panoš","podkoní","sedlo"],"Kůň, na kterém se jezdí v sedle, je jezdecký kůň. Panoš a podkoní jsou lidé, sedlo je předmět."]
     ],
     "dej-2-osobnosti": [
       [1,"Kdo byl prvním českým králem?","Vratislav II.",["Karel IV.","Otakar II.","Jan Lucemburský"],"Vratislav II."],

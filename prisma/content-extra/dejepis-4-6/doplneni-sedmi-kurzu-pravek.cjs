@@ -72,21 +72,21 @@ module.exports = { extra: {
   ],
 
   "dej-5-divy-sveta": [
-    [1, "Které divy světa byly v Egyptě?", "pyramidy a maják", ["zahrady a kolos", "chrám a mauzoleum", "socha a zeď"], "Egypt."],
+    [1,"Která dvojice ze sedmi starověkých divů je spojena s územím dnešního Egypta?","Cheopsova pyramida a alexandrijský maják",["Rhodský kolos a socha Dia v Olympii","Artemidin chrám a alexandrijský maják","Cheopsova pyramida a Rhodský kolos"],"V Egyptě stojí Cheopsova pyramida a u Alexandrie stával maják. Mezi sedm divů počítáme jednu konkrétní pyramidu, ne všechny egyptské pyramidy."],
     [1, "Kolik je nových divů světa?", "sedm", ["tři", "pět", "deset"], "Sedm nových divů."],
-    [1, "Co je to div světa?", "výjimečná stavba starověku", ["pohádková bytost", "bůh", "král"], "Div světa."],
+    [1,"Co mají společného stavby a sochy označované jako sedm divů starověkého světa?","Byly obdivovány jako mimořádná díla starověku.",["Všechny vznikly ve stejné zemi.","Všechny byly chrámy.","Všech sedm se dochovalo v původním stavu."],"Mezi divy patřily velké stavby i sochy. Ne všechny vznikly na jednom místě nebo ve stejné době."],
 
     [2, "Kde stál Artemidin chrám?", "v Efesu", ["v Olympii", "v Babylonu", "v Halikarnasu"], "Efesos."],
     [2, "Kde stála Diova socha?", "v Olympii", ["v Efesu", "v Babylonu", "v Alexandrii"], "Olympie."],
-    [2, "Kde stálo mauzoleum?", "v Halikarnasu", ["v Efesu", "v Babylonu", "v Athénách"], "Halikarnas."],
+    [2,"Ve kterém starověkém městě stálo slavné mauzoleum vládce Mausóla?","v Halikarnassu",["v Efesu","v Olympii","v Alexandrii"],"Mausólova hrobka byla postavena v Halikarnassu. Podle jeho jména se podobným monumentálním hrobkám začalo říkat mauzolea."],
 
-    [3, "Kdo byl Mausolos?", "král, jehož hrobka je div světa", ["sochař", "bůh", "vojevůdce"], "Mausolos."],
-    [3, "Kdo nechal postavit visuté zahrady?", "Nabukadnesar II.", ["Semiramis", "Alexandr Veliký", "Chufu"], "Nabukadnesar II."],
+    [3,"Kdo byl Mausólos, jehož jméno se promítlo do slova mauzoleum?","vládce Kárie se slavnou hrobkou v Halikarnassu",["řecký sochař pracující v Olympii","egyptský faraon pohřbený v Gíze","římský císař sídlící v Římě"],"Mausólos vládl v Kárii v Malé Asii. Jeho hrobka patřila k sedmi divům starověkého světa."],
+    [3,"Jak zacházet s tvrzením, že visuté zahrady nechal v Babylonu postavit Nabukadnesar II.?","Jde o tradičně uváděnou verzi, nikoli o jistě doložené autorství.",["Jde o údaj přímo vyrytý na zachovaných zahradách.","Všichni badatelé se shodují na přesné poloze i objednavateli.","Zahrady dodnes stojí i s původním věnováním."],"Tradiční vyprávění spojují zahrady s Babylonem a jeho panovníkem. Jejich umístění i původ jsou však předmětem odborných sporů."],
     [3, "Kdo byla Semiramis?", "legendární babylonská královna", ["egyptská faraonka", "řecká bohyně", "římská císařovna"], "Semiramis."],
 
     [4, "Který div zničil požár?", "Artemidin chrám v Efesu", ["Cheopsova pyramida", "Rhodský kolos", "Alexandrijský maják"], "Artemidin chrám."],
-    [4, "Kdy zanikl Alexandrijský maják?", "zemětřesením ve 14. století", ["požárem v roce 79", "za vlády Caesara", "v roce 476"], "Zemětřesení."],
-    [4, "Který div světa byl nejvyšší?", "Alexandrijský maják", ["Cheopsova pyramida", "Rhodský kolos", "Diova socha"], "Maják."],
+    [4,"Která stopa dnes dokládá existenci starověkého majáku u Alexandrie?","pozůstatky stavebních bloků pod vodou u někdejšího ostrova Faru",["neporušená stavba s původním světlem","dochovaný maják přenesený do Gízy","socha Hélia u města Rhodos"],"U bývalého ostrova Faru jsou pod hladinou zbytky staveb spojované s alexandrijským majákem. Celý maják se nedochoval."],
+    [4,"Který ze sedmi starověkých divů měl původně výšku přibližně 146,5 metru a byl dlouho nejvyšší stavbou světa?","Cheopsova pyramida",["alexandrijský maják","Rhodský kolos","socha Dia v Olympii"],"Cheopsova pyramida byla původně vysoká asi 146,5 metru. Její dnešní výška je nižší, protože přišla o část vrcholu a obložení."],
 
     [5, "Které nové divy leží v Jižní Americe?", "Machu Picchu a Kristus Spasitel", ["Petra a Koloseum", "Taj Mahal a Velká zeď", "Chichén Itzá a Machu Picchu"], "Machu Picchu, Rio."],
     [5, "Který nový div leží v Jordánsku?", "Petra", ["Machu Picchu", "Taj Mahal", "Koloseum"], "Petra."],
@@ -115,10 +115,10 @@ module.exports = { extra: {
 
   "dej-6-francouzska-revoluce": [
     [1, "Kolik stavů bylo ve Francii před revolucí?", "tři", ["dva", "čtyři", "pět"], "Tři stavy."],
-    [1, "Kdo tvořil třetí stav?", "měšťané a rolníci", ["šlechta", "duchovenstvo", "král"], "Třetí stav."],
+    [1,"Kdo patřil ve Francii před revolucí do třetího stavu?","lidé mimo šlechtu a duchovenstvo, například měšťané a rolníci",["pouze příslušníci vysoké šlechty","pouze kněží a biskupové","výhradně členové panovnického rodu"],"Třetí stav zahrnoval lidi, kteří nepatřili k duchovenstvu ani ke šlechtě. Byli mezi nimi také řemeslníci a obchodníci."],
     [1, "Kde stála Bastila?", "v Paříži", ["ve Versailles", "v Lyonu", "v Marseille"], "Paříž."],
 
-    [2, "Co bylo Národní shromáždění?", "volený orgán revoluce", ["královská rada", "soud", "armáda"], "Národní shromáždění."],
+    [2,"Jak se v červnu 1789 ve Francii nazvali zástupci třetího stavu, ke kterým se připojili někteří další poslanci?","Národní shromáždění",["direktorium","císařská rada","senát Spojených států"],"V červnu 1789 se tito poslanci prohlásili za Národní shromáždění. Chtěli zastupovat celý národ, nejen svůj stav."],
     [2, "Kdo byli jakobíni?", "radikální revolucionáři", ["šlechtici", "duchovní", "královští vojáci"], "Jakobíni."],
 
     [3, "Kdy byl popraven Ludvík XVI.?", "v roce 1793", ["v roce 1789", "v roce 1799", "v roce 1804"], "1793."],
@@ -126,7 +126,7 @@ module.exports = { extra: {
 
     [4, "Co je to gilotina?", "popravčí stroj", ["zbraň", "pevnost", "vězení"], "Gilotina."],
 
-    [5, "Kdy revoluce skončila?", "v roce 1799", ["v roce 1789", "v roce 1793", "v roce 1815"], "1799 – Napoleon."],
-    [5, "Co bylo direktorium?", "vláda po jakobínské diktatuře (1795–1799)", ["královská rada", "shromáždění stavů", "církevní soud"], "Direktorium."],
+    [5,"Kterým rokem se v běžném školním dělení uzavírá francouzská revoluce, pokud za její konec považujeme nástup konzulátu?","1799",["1789","1792","1804"],"V roce 1799 skončilo direktorium a vznikl konzulát. Tato změna se často pokládá za konec revoluce."],
+    [5,"Co označuje direktorium v dějinách Francie let 1795 až 1799?","pětičlenný orgán výkonné moci",["sněm zástupců tří stavů","zákoník o vlastnictví a dědictví","tříčlenný úřad konzulů"],"Výkonnou moc vykonávalo pět direktorů. V roce 1799 direktorium vystřídal konzulát."],
   ],
 } };

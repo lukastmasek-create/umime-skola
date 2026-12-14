@@ -2,12 +2,12 @@
 module.exports = {
   extra: {
     "cjp-souveti": [
-      [2,"Ve větě 'Přišel, protože pršelo.' je vedlejší věta:","příslovečná příčinná",["podmětná","předmětná","přívlastková"],"Protože uvádí příčinu, je příslovečná příčinná."],
-      [2,"Souvětí je:","věta složená z více vět",["věta jednoduchá s přísudkem","věta bez podmětu","věta rozkazovací"],"Souvětí tvoří hlavní a vedlejší věty."],
-      [3,"Ve větě 'Kdo se bojí, nechť jde pryč' je vedlejší věta:","podmětná",["předmětná","přívlastková","příslovečná"],"Kdo = podmět vedlejší věty."],
-      [3,"Spojka 'ačkoli' uvádí vedlejší větu:","připustkovou",["účelovou","podmínkovou","důsledkovou"],"Ačkoli vyjadřuje připuštění."],
-      [4,"Ve větě 'Řekl, že přijde.' je vedlejší věta:","předmětná",["podmětná","přívlastková","příslovečná"],"Že přijde doplňuje sloveso řekl."],
-      [4,"Ve větě 'Dům, který stojí na kopci, je starý.' je vedlejší věta:","přívlastková",["předmětná","příslovečná místní","podmětná"],"Který stojí... vytváří přívlastek ke slovu dům."]
+      [2,"Urči druh vedlejší věty: „Nešel ven, protože pršelo.“","příčinná",["podmínková","podmětná","doplňková"],"Otázka proč míří na příčinu děje. Věta je příčinná."],
+      [2,"Urči typ větného celku: „Jana píše a Petr kreslí.“","souřadné",["podřadné","věta jednoduchá","větný ekvivalent"],"Obě věty jsou hlavní, poměr je slučovací."],
+      [3,"Urči druh vedlejší věty: „Kdo chce, ať přijde.“","podmětná",["doplňková","podmínková","účelová"],"Vedlejší věta má úlohu podmětu: kdo nebo co? Věta je podmětná."],
+      [3,"Urči druh vedlejší věty: „Přestože byla unavená, pokračovala dál.“","přípustková",["předmětná","podmínková","způsobová"],"Děj nastane navzdory uvedené překážce. Věta je přípustková."],
+      [4,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Řekl, že přijde.“ „Kdo se bojí, nesmí do lesa.“","předmětná → podmětná",["doplňková → účelová","doplňková → podmětná","předmětná → účelová"],"1. Vedlejší věta doplňuje sloveso ve funkci předmětu. Věta je předmětná. 2. Vedlejší věta má úlohu podmětu: kdo nebo co? Věta je podmětná."],
+      [4,"Urči druh vedlejší věty. Dodrž pořadí příkladů: „Dům, který stojí na kopci, je starý.“ „Řekl, že přijde zítra.“","přívlastková → předmětná",["předmětná → místní","předmětná → předmětná","přívlastková → místní"],"1. Vedlejší věta rozvíjí podstatné jméno: který, jaký? Věta je přívlastková. 2. Vedlejší věta doplňuje sloveso ve funkci předmětu. Věta je předmětná."]
     ],
     "cjp-frazeologie": [
       [1,"Co znamená rčení 'mít zlaté ručičky'?","být šikovný",["být bohatý","být lakomý","být líný"],"Zlaté ručičky = šikovnost v rukou."],

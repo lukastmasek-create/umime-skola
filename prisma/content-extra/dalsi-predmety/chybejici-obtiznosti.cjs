@@ -14,17 +14,7 @@ module.exports = { extra: {
     ]
   ],
   "lit-basne-a-rymy": [
-    [
-      5,
-      "Které schéma veršů označuje střídavý rým?",
-      "ABAB",
-      [
-        "AABB",
-        "ABBA",
-        "AAAA"
-      ],
-      "Ve střídavém rýmu se rýmují první a třetí, druhý a čtvrtý verš."
-    ]
+    [5,"Čtyři verše končí slovy „skála / les / hrála / dnes“. Které schéma vystihuje jejich rým?","ABAB",["AABB","ABBA","AAAA"],"Skála a hrála tvoří jednu rýmovou dvojici, les a dnes druhou. Střídají se tedy zakončení A, B, A, B."]
   ],
   "nj-kazdodenni-komunikace": [
     [
@@ -119,17 +109,7 @@ module.exports = { extra: {
     ]
   ],
   "fr-jidlo-a-rodina": [
-    [
-      5,
-      "Doplň: Je voudrais … eau, s’il vous plaît.",
-      "de l’",
-      [
-        "du",
-        "de la",
-        "des"
-      ],
-      "Před samohláskou v ženském slově eau se použije dělivý člen de l’."
-    ]
+    [5,"Požádej zdvořile o vodu pomocí dělivého členu: „Je voudrais …, s’il vous plaît.“","de l’eau",["du eau","de la eau","des eau"],"Před samohláskou na začátku slova eau se člen krátí. Správný zápis je de l’eau bez mezery za apostrofem."]
   ],
   "es-mesto-a-smer": [
     [

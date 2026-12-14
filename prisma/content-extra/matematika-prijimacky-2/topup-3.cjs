@@ -2,9 +2,9 @@
 module.exports = {
   extra: {
     "mat-p-zaporna-cisla": [
-      [1,"Kolik je 5 − 8?","−3",["3","−13","13"],"5 − 8 = −3."],
+      [1,"Kolik je 5 − 8?","−3",["3","13","5"],"Na ose začni v bodě 5. Posun doleva o 8 vede k výsledku 5 − 8 = −3."],
       [1,"Kolik je −6 + 2?","−4",["4","−8","8"],"Začni na číselné ose u −6. Přičti 2, tedy udělej dva kroky doprava: −6 → −5 → −4."],
-      [2,"Kolik je (−2) · 7?","−14",["14","−9","9"],"Mínus krát plus = mínus."],
+      [2,"Kolik je (−2) · 7?","−14",["14","5","−9"],"Nejprve bez znamének: 2 · 7 = 14. Čísla mají různá znaménka, výsledek je proto záporný: −14."],
       [2,"Kolik je −20 : 4?","−5",["5","−16","16"],"Nejdřív počítej bez znamének: 20 : 4 = 5. Záporné číslo dělíš kladným, podíl je tedy záporný: −5."],
       [3,"Kolik je |−9|?","9",["−9","0","−1"],"Absolutní hodnota."],
       [3,"Které číslo je menší: −7, −3?","−7",["−3","nelze určit","stejné"],"−7 < −3."],
@@ -17,20 +17,20 @@ module.exports = {
       [3,"Kolik je 5⁰?","1",["0","5","nelze určit"],"Každé nenulové číslo na nultou je 1."],
       [3,"Kolik je 3⁻¹?","1/3",["3","−3","−1/3"],"3⁻¹ = 1/3."],
       [4,"Kolik je √(0,25)?","0,5",["0,05","0,25","2,5"],"0,5² = 0,25."],
-      [4,"Kolik je 2³ · 2²?","32",["16","8","64"],"2⁵ = 32."],
-      [5,"Kolik je (2²)³?","64",["32","8","16"],"2⁶ = 64."],
+      [4,"Kolik je 2³ · 2²?","32",["16","8","64"],"Nejprve vypočítej mocniny: 2³ = 2 · 2 · 2 = 8. 2² = 2 · 2 = 4. 8 · 4 = 32."],
+      [5,"Kolik je (2²)³?","64",["32","8","16"],"Začni uvnitř závorek: 2² = 2 · 2 = 4. 4³ = 4 · 4 · 4 = 64."],
       [5,"Kolik je ∛27?","3",["9","27","2"],"3³ = 27."]
     ],
     "mat-p-vyrazy": [
       [1,"Zjednoduš: 4a − a","3a",["5a","4","3"],"4a − a = 3a."],
       [1,"Hodnota výrazu 3x − 2 pro x = 4 je:","10",["14","12","8"],"3·4 − 2 = 10."],
       [2,"Zjednoduš: 2(x + 3) − x","x + 6",["x + 3","3x + 6","2x + 3"],"2x + 6 − x = x + 6."],
-      [2,"Roznásob: (a + 2)(a − 2)","a² − 4",["a² + 4","a² − 2","a² + 2a − 4"],"Rozdíl čtverců."],
+      [2,"Roznásob: (a + 2)(a − 2)","a² − 4",["a² + 4","a² − 2","a² + 2a − 4"],"Po roznásobení se členy 2a a −2a zruší. Zůstane a² − 2² = a² − 4."],
       [3,"Řeš: 3x + 4 = 19","x = 5",["x = 6","x = 7","x = 4"],"3x = 15, x = 5."],
       [3,"Vyřeš rovnici x/2 = 7.","x = 14",["x = 3,5","x = 9","x = 5"],"Vynásob obě strany dvěma: x = 2 · 7 = 14. Kontrola: 14 : 2 = 7."],
       [4,"Zjednoduš: (x + 1)² − x²","2x + 1",["2x² + 1","x + 1","1"],"x² + 2x + 1 − x²."],
-      [4,"Rozlož: x² + 5x","x(x + 5)",["x(x − 5)","(x + 5)²","x² (5 + x)"],"Vytknutí x."],
-      [5,"Rozlož: x² − 4x + 4","(x − 2)²",["(x + 2)²","(x − 4)²","(x − 2)(x + 2)"],"Druhá mocnina rozdílu."]
+      [4,"Rozlož: x² + 5x","x(x + 5)",["x(x − 5)","(x + 5)²","x² (5 + x)"],"Oba členy obsahují x: x · x + x · 5 = x(x + 5)."],
+      [5,"Rozlož: x² − 4x + 4","(x − 2)²",["(x + 2)²","(x − 4)²","(x − 2)(x + 2)"],"Prostřední člen je −2 · 2 · x a číslo 4 je 2². Jde tedy o druhou mocninu (x − 2)²."]
     ],
     "mat-p-kombinatorika": [
       [1,"Kolika způsoby lze vedle sebe na polici seřadit čtyři různé knihy?","24",["4","12","16"],"Na první místo máš čtyři knihy, dál vždy o jednu méně. Počet pořadí je 4 · 3 · 2 · 1 = 24."],

@@ -22,7 +22,7 @@ module.exports = { extra: {
     [3, "Co pohánělo první parní lokomotivy?", "pára z vařící vody", ["elektřinu z baterie", "vítr", "lidskou sílu"], "Pára tlačila píst."],
     [3, "Co je bleskosvod?", "zařízení, které odvádí blesk do země", ["přístroj na výrobu blesku", "druh žárovky", "stroj na déšť"], "Prokop Diviš ho sestrojil 1754."],
     [3, "Jak funguje lodní šroub?", "otáčením ve vodě pohání loď", ["chytá vítr do plachet", "pohání loď párou z komína", "táhne loď na laně"], "Vynález Josefa Ressla."],
-    [5, "Proč byl vynález penicilinu převratný?", "zachraňoval lidi před infekcemi", ["umožnil létat", "zrychlil dopravu", "zavedl elektřinu"], "Alexander Fleming, 1928."],
+    [5,"Proč byl objev penicilinu pro lékařství důležitý?","Pomohl léčit některé nemoci způsobené bakteriemi.",["Zabraňoval všem nemocem.","Umožnil lidem vidět ve tmě.","Nahrazoval všechny ostatní léky."],"Penicilin je antibiotikum. Lékařům pomohl léčit některé bakteriální infekce, ne všechny nemoci."],
   ],
 
   // ---------------- Hrady a zámky ----------------
@@ -37,6 +37,6 @@ module.exports = { extra: {
     [4, "Proč se hrady začaly měnit v zámky?", "obrana už nebyla tak důležitá, chtělo se pohodlí", ["byla válka, hrady nestačily", "došel kámen", "hrady byly příliš malé"], "Zámky měly okna a zahrady."],
     [5, "Co je hradní hradba?", "vysoká zeď chránící hrad", ["střecha", "podlaha", "studna"], "Součást opevnění."],
     [5, "Co je cimbuří?", "střídavě vysoké zdivo na vrcholu hradby", ["věžička", "okno", "dveře"], "Sloužilo k ochraně střelců."],
-    [5, "Který hrad je spojen s Janem Žižkou a husity?", "Rábí", ["Karlštejn", "Konopiště", "Lednice"], "Žižka zde přišel o oko."],
+    [5,"Který hrad nedaleko Sušice je spojen s příběhy o Janu Žižkovi?","Rabí",["Karlštejn","Trosky","Pražský hrad"],"Hrad Rabí stojí u Sušice. Jeho název píšeme s krátkým a a dlouhým í."],
   ],
 } };

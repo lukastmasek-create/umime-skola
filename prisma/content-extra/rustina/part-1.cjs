@@ -2,94 +2,14 @@
 module.exports = {
   extra: {
   "rj-azbuka": [
-    [
-      1,
-      "Které písmeno se čte jako české a?",
-      "А",
-      [
-        "Я",
-        "О",
-        "Э"
-      ],
-      "А se čte jako a."
-    ],
-    [
-      1,
-      "Které písmeno se čte jako české o?",
-      "О",
-      [
-        "А",
-        "Е",
-        "Ё"
-      ],
-      "О se čte jako o."
-    ],
-    [
-      2,
-      "Které písmeno se čte jako české t?",
-      "Т",
-      [
-        "Г",
-        "П",
-        "Д"
-      ],
-      "Т se čte jako t."
-    ],
-    [
-      2,
-      "Které písmeno se čte jako české l?",
-      "Л",
-      [
-        "Р",
-        "Н",
-        "М"
-      ],
-      "Л se čte jako l."
-    ],
-    [
-      3,
-      "Které písmeno se čte jako české g?",
-      "Г",
-      [
-        "Ж",
-        "Д",
-        "К"
-      ],
-      "Г se čte jako g."
-    ],
-    [
-      3,
-      "Které písmeno se čte jako české z?",
-      "З",
-      [
-        "С",
-        "Ж",
-        "Ц"
-      ],
-      "З se čte jako z."
-    ],
-    [
-      4,
-      "Které písmeno se čte jako české h?",
-      "Х",
-      [
-        "Ж",
-        "Ш",
-        "Ч"
-      ],
-      "Х se čte jako h."
-    ],
-    [
-      4,
-      "Které písmeno je krátké j (ruské й)?",
-      "Й",
-      [
-        "Ы",
-        "Ь",
-        "Ъ"
-      ],
-      "Й je krátké j."
-    ],
+    [1,"Které ruské písmeno z nabídky se v českém přepisu na začátku slova obvykle zapisuje jako „a“?","А",["Я","О","Э"],"V ruském slově Анна odpovídá písmenu А v českém přepisu „a“."],
+    [1,"Které ruské písmeno z nabídky se v českém přepisu na začátku slova obvykle zapisuje jako „o“?","О",["А","Е","Ё"],"V ruském slově Ольга odpovídá písmenu О v českém přepisu „o“."],
+    [2,"Které ruské písmeno z nabídky se v českém přepisu na začátku slova obvykle zapisuje jako „t“?","Т",["Г","П","Д"],"V ruském slově там odpovídá písmenu Т v českém přepisu „t“."],
+    [2,"Které ruské písmeno z nabídky se v českém přepisu na začátku slova obvykle zapisuje jako „l“?","Л",["Р","Н","М"],"V ruském slově лук odpovídá písmenu Л v českém přepisu „l“."],
+    [3,"Kterým písmenem začíná ruský výraz pro město, v českém přepisu „gorod“?","Г",["Ж","Д","К"],"V ruském slově город odpovídá písmenu Г v českém přepisu „g“."],
+    [3,"Které ruské písmeno z nabídky se v českém přepisu na začátku slova obvykle zapisuje jako „z“?","З",["С","Ж","Ц"],"V ruském slově зима odpovídá písmenu З v českém přepisu „z“."],
+    [4,"Kterým ruským písmenem začíná slovo pro pěvecký sbor, v českém přepisu „chor“?","Х",["Ж","Ш","Ч"],"V ruském slově хор odpovídá písmenu Х v českém přepisu „ch“. Nejde o české h."],
+    [4,"Které písmeno azbuky se nazývá „и краткое“?","Й",["Ы","Ь","Ъ"],"Název и краткое patří k písmenu Й. Do češtiny se přepisuje jako j."],
     [
       5,
       "Které písmeno je tvrdý znak?",
@@ -101,17 +21,7 @@ module.exports = {
       ],
       "Ъ je tvrdý znak."
     ],
-    [
-      5,
-      "Které písmeno se čte jako české e (ruské э)?",
-      "Э",
-      [
-        "Е",
-        "Ё",
-        "Я"
-      ],
-      "Э se čte jako e."
-    ]
+    [5,"Které písmeno se na začátku ruského slova přepisuje přímo jako e, nikoli je?","Э",["Е","Ё","Я"],"V ruském slově это odpovídá písmenu Э v českém přepisu „e“."]
   ],
   "rj-privet-poznakomimsja": [
     [
@@ -159,17 +69,7 @@ module.exports = {
       ],
       "Пожалуйста je odpověď na poděkování."
     ],
-    [
-      4,
-      "Co znamená До свидания?",
-      "na shledanou",
-      [
-        "dobrou noc",
-        "ahoj",
-        "děkuji"
-      ],
-      "До свидания znamená na shledanou."
-    ],
+    [4,"Jak zní český překlad „До свидания, дети!“?","Na shledanou, děti!",["Dobrou noc, děti!","Dobrý den, děti!","Děkuji, děti!"],"„До свидания“ říkáme na rozloučenou, „дети“ znamená „děti“."],
     [
       4,
       "Co znamená Приятно познакомиться?",
@@ -249,39 +149,9 @@ module.exports = {
       ],
       "Девять je devět."
     ],
-    [
-      3,
-      "Jak se rusky řekne hnědá?",
-      "коричневый",
-      [
-        "серый",
-        "розовый",
-        "оранжевый"
-      ],
-      "Коричневый je hnědá."
-    ],
-    [
-      4,
-      "Jak se rusky řekne šedá?",
-      "серый",
-      [
-        "коричневый",
-        "синий",
-        "красный"
-      ],
-      "Серый je šedá."
-    ],
-    [
-      4,
-      "Jak se rusky řekne oranžová?",
-      "оранжевый",
-      [
-        "розовый",
-        "жёлтый",
-        "фиолетовый"
-      ],
-      "Оранжевый je oranžová."
-    ],
+    [3,"Jak se rusky řekne „hnědý“ v mužském rodě?","коричневый",["серый","розовый","оранжевый"],"„коричневый“ znamená „hnědý“. Oba tvary jsou v mužském rodě."],
+    [4,"Jak se rusky řekne „šedý“ v mužském rodě?","серый",["коричневый","синий","красный"],"„серый“ znamená „šedý“. Oba tvary jsou v mužském rodě."],
+    [4,"Jak se rusky řekne „oranžový“ v mužském rodě?","оранжевый",["розовый","жёлтый","фиолетовый"],"„оранжевый“ znamená „oranžový“. Oba tvary jsou v mužském rodě."],
     [5,"Přečti rusky čísla ve stejném pořadí: 13, 15.","тринадцать → пятнадцать",["пятнадцать → тринадцать","тринадцать → семнадцать","семнадцать → пятнадцать"],"Číslo 13 se rusky čte „тринадцать“. Číslo 15 se rusky čte „пятнадцать“."],
     [
       5,

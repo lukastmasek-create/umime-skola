@@ -3,14 +3,14 @@
 module.exports = {
   extra: {
     "zem-p-reky-more": [
-      [2, "Do kterého moře ústí řeka Dněpr?", "Černé moře", ["Baltské moře", "Kaspické moře", "Severní moře"], "Dněpr → Černé moře."],
-      [4, "Do kterého moře ústí řeka Ural?", "Kaspické moře", ["Černé moře", "Baltské moře", "Severní moře"], "Ural → Kaspické moře."],
-      [5, "Do kterého moře ústí řeka Jordán?", "Mrtvé moře", ["Rudé moře", "Kaspické moře", "Středozemní moře"], "Jordán → Mrtvé moře."],
+      [2,"Ke kterému moři odvádí vodu ukrajinský Dněpr?","k Černému moři",["k Baltskému moři","k Severnímu moři","ke Kaspickému moři"],"Dněpr protéká Kyjevem a dále směřuje k Černému moři přes Dněpersko-bužský liman, tedy široké ústí oddělené od moře písečnými výběžky."],
+      [4,"Do kterého moře se vlévá řeka Ural v Kazachstánu?","do Kaspického moře",["do Černého moře","do Baltského moře","do Severního moře"],"Ural teče z Ruska do Kazachstánu a končí na severu Kaspického moře. Do stejné vodní plochy ústí i Volha."],
+      [5,"Do kterého silně slaného jezera označovaného jako moře se vlévá Jordán?","do Mrtvého moře",["do Kaspického moře","do Aralského moře","do Černého moře"],"Jordán teče na jih do Mrtvého moře. Přes svůj název je Mrtvé moře bezodtoké slané jezero."],
     ],
     "zem-p-vlajky-a-statni-symboly": [
-      [2, "Na kterém světadílu leží stát Maroko?", "Afrika", ["Asie", "Evropa", "Jižní Amerika"], "Maroko → Afrika."],
-      [4, "Na kterém světadílu leží stát Island?", "Evropa", ["Severní Amerika", "Asie", "Afrika"], "Island → Evropa."],
-      [5, "Na kterém světadílu leží stát Madagaskar?", "Afrika", ["Asie", "Austrálie a Oceánie", "Jižní Amerika"], "Madagaskar → Afrika."],
+      [2,"Do které oblasti světa patří Maroko?","do Afriky",["do Asie","do Evropy","do Jižní Ameriky"],"Maroko se nachází na severozápadě Afriky. Od Španělska je odděluje Gibraltarský průliv."],
+      [4,"Která z uvedených oblastí světa zahrnuje podle členění OSN Island?","Evropa",["Severní Amerika","Asie","Afrika"],"V zeměpisném členění OSN se Island řadí k severní Evropě, i když přes ostrov prochází rozhraní dvou litosférických desek."],
+      [5,"Která oblast světa zahrnuje stát Madagaskar?","Afrika",["Asie","Austrálie a Oceánie","Jižní Amerika"],"Madagaskar je ostrovní africký stát v Indickém oceánu východně od Mosambiku."],
     ],
   },
 };

@@ -2,17 +2,7 @@
 module.exports = {
   "extra": {
     "dej-6-napoleon": [
-      [
-        1,
-        "Jak se jmenoval Napoleonův syn?",
-        "Napoleon II. (Orlík)",
-        [
-          "Napoleon III.",
-          "Josef Bonaparte",
-          "Lucien Bonaparte"
-        ],
-        "Napoleon II."
-      ],
+      [1,"Jak se označuje syn Napoleona I. a Marie Luisy, kterému se říkalo Orlík?","Napoleon II.",["Napoleon III.","Ludvík XVI.","Josef Bonaparte"],"Syn Marie Luisy a Napoleona I. nesl titul římského krále. V dějinách se označuje jako Napoleon II."],
       [
         1,
         "Kam byl Napoleon vyhnán poprvé?",
@@ -79,17 +69,7 @@ module.exports = {
         ],
         "Británie."
       ],
-      [
-        4,
-        "Co se stalo při převratu 18. brumaire?",
-        "Napoleon se stal prvním konzulem",
-        [
-          "Napoleon se stal císařem",
-          "byl vyhnán na Elbu",
-          "byl poražen u Waterloo"
-        ],
-        "1799."
-      ],
+      [4,"Jaký režim vystřídal ve Francii direktorium po převratu v listopadu 1799?","konzulát",["království Bourbonů","druhé císařství","první císařství"],"Po pádu direktoria nastoupil konzulát. Podle ústavy z prosince 1799 byl Napoleon Bonaparte prvním konzulem."],
       [
         5,
         "Kdo byl Klemens von Metternich?",
@@ -314,17 +294,7 @@ module.exports = {
         ],
         "Horníci."
       ],
-      [
-        2,
-        "Kdo vynalezl telegraf?",
-        "Samuel Morse",
-        [
-          "Alexander Bell",
-          "Thomas Edison",
-          "James Watt"
-        ],
-        "Morse."
-      ],
+      [2,"S kým je spojen elektrický telegraf předvedený roku 1844 na lince mezi Washingtonem a Baltimorem?","se Samuelem Morsem",["s Thomasem Edisonem","s Georgem Stephensonem","s Jamesem Wattem"],"Samuel Morse se svými spolupracovníky vyvinul telegrafní systém vznikající v USA. Existovala i další řešení telegrafie."],
       [
         2,
         "Co je to železnice?",
@@ -336,17 +306,7 @@ module.exports = {
         ],
         "Železnice."
       ],
-      [
-        3,
-        "Kdo vynalezl telefon?",
-        "Alexander Graham Bell",
-        [
-          "Samuel Morse",
-          "Thomas Edison",
-          "James Watt"
-        ],
-        "Bell 1876."
-      ],
+      [3,"Který vynálezce získal v roce 1876 americký patent spojený s telefonem?","Alexander Graham Bell",["Samuel Morse","James Watt","George Stephenson"],"Alexander Graham Bell získal v USA roku 1876 významný patent na telefon. Vývoj telefonie měl více průkopníků."],
       [
         3,
         "Kdo zdokonalil žárovku?",

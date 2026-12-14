@@ -7,7 +7,7 @@ module.exports = {
       [2, "Co je to parkán?", "prostor mezi dvěma hradbami", ["místo pro koně v sedle", "kaple", "sklep na pivo"], "Parkán ležel mezi dvěma hradbami."],
       [3, "Co je to barbakán?", "předsunuté opevnění před bránou", ["hradní kaple", "druh zbroje", "kuchyně"], "Barbakán chránil vstup."],
       [4, "Co je to hradní studna?", "hluboká šachta pro vodu", ["místo na uskladnění koní", "vyhlídka", "sklep na víno"], "Studna zajišťovala vodu i při obléhání."],
-      [5, "Který hrad v Českém ráji je dnes ruinou?", "Trosky", ["Karlštejn", "Křivoklát", "Bouzov"], "Trosky jsou ruina hradu v Českém ráji."],
+      [5,"Která hradní zřícenina v Českém ráji je známá věžemi Baba a Panna?","Trosky",["Karlštejn","Křivoklát","Špilberk"],"Baba a Panna jsou názvy věží hradu Trosky v Českém ráji."],
     ],
     "dej-2-rytiri": [
       [1, "Co je rytíř?", "vojenský jezdec ve službách pána", ["řemeslník", "kupec", "kněz"], "Rytíř byl ozbrojený jezdec."],
