@@ -193,17 +193,7 @@ module.exports = {
     ]
   ],
   "rj-7-padezhi-uvod": [
-    [
-      2,
-      "Který pád odpovídá na otázku kde? (о ком? о чём?)",
-      "předložkový (6.)",
-      [
-        "genitiv (2.)",
-        "akuzativ (4.)",
-        "nominativ (1.)"
-      ],
-      "Předložkový pád se používá např. po о, в, на."
-    ],
+    [2,"Který ruský pád použiješ po předložce „о“ ve významu „o kom? o čem?“","предложный падеж",["именительный падеж","родительный падеж","дательный падеж"],"Ruský „предложный падеж“ (předložkový pád) má otázky „о ком? о чём?“. Těm zde odpovídá český 6. pád: „o kom? o čem?“."],
     [
       3,
       "Jak se řekne: Vidím sestru?",
@@ -652,17 +642,7 @@ module.exports = {
       ],
       "Прочитать je dokonavé."
     ],
-    [
-      5,
-      "Co vyjadřuje dokonavý vid v minulosti?",
-      "jednorázový dokončený děj",
-      [
-        "opakovaný děj",
-        "probíhající děj",
-        "budoucí děj"
-      ],
-      "Dokonavý vid vyjadřuje dokončení."
-    ],
+    [5,"Co o psaní dopisu vyjadřuje věta „Вчера Олег написал письмо“?","Oleg včera dopis napsal.",["Oleg dopis teprve napíše.","Oleg dopis právě píše.","Oleg každý den píše dopis."],"Dokonavý tvar „написал“ tu označuje výsledek, napsaný dopis. „Вчера“ řadí děj do včerejška."],
     [
       5,
       "Jak se řekne: Včera jsem přečetl dopis? (muž)",

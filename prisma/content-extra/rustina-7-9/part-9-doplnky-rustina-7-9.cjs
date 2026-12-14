@@ -32,9 +32,9 @@ module.exports = {
       [5, "Jak se řekne rusky „malé město“?", "маленький город", ["маленькая город", "маленькое город", "маленький города"], "Malé město = маленький город."],
     ],
     "rj-8-vid-glagola": [
-      [3, "Který vid má sloveso „читать“ (děj dlouhodobý)?", "nedokonavý", ["dokonavý", "jednorázový", "budoucí"], "Читать je nedokonavé."],
+      [3,"Které tvrzení správně určuje vid slovesa „читать“ ve větě „Я люблю читать“?","Je nedokonavé, česky číst.",["Je dokonavé, česky přečíst.","Je dokonavé, česky napsat.","Je nedokonavé, česky psát."],"„Читать“ je nedokonavé sloveso s významem číst. Jeho dokonavý protějšek „прочитать“ znamená přečíst."],
       [4, "Který vid má sloveso „прочитать“?", "dokonavý", ["nedokonavý", "průběhový", "opakovací"], "Прочитать je dokonavé."],
-      [5, "Který vid se používá pro opakovaný děj?", "nedokonavý", ["dokonavý", "budoucí", "minulý"], "Opakovaný děj = nedokonavý vid."],
+      [5,"Chceš popsat zvyk, nikoli výsledek jedné četby. Který tvar doplníš do věty „Каждый вечер я … книгу“ v přítomném čase?","читаю",["прочитал","прочитаю","читать"],"„Я читаю“ je přítomný čas nedokonavého „читать“. Popisuje tu čtení, které se pravidelně opakuje."],
     ],
     "rj-8-predlogi": [
       [3, "Která předložka se používá v podobě „z Prahy“?", "из", ["в", "на", "с"], "Из + 2. pád."],

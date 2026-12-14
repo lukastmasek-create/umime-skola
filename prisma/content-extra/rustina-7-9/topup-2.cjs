@@ -31,7 +31,7 @@ module.exports = {
       [2,"Genitiv množného čísla 'knihy' (mnoho knih):","книг",["книги","книгам","книгами"],"Genitiv pl. nulová koncovka."],
       [2,"Dativ slova 'student' (studentovi):","студенту",["студента","студенте","студентом"],"Dativ -у."],
       [3,"Instrumental slova 'brat' (s bratrem):","братом",["брата","брату","брате"],"Instrumental -ом."],
-      [3,"Akuzativ slova 'mladý muž' (vidím muže) - slovo 'muž' (мужчина):","мужчину",["мужчина","мужчине","мужчины"],"Akuzativ -у (živé)."]
+      [3,"Doplň akuzativ slova „мужчина“ v jednotném čísle: „Я вижу …“","мужчину",["мужчина","мужчины","мужчине"],"„Я вижу мужчину.“ Sloveso „вижу“ (vidím) tu má přímý předmět v akuzativu. Tvar slova „мужчина“ pro akuzativ je „мужчину“."]
     ],
     "rj-8-prilagatelnye": [
       [1,"Ženský rod přídavného jména 'nový' (новый):","новая",["новое","новый","новые"],"Ženský rod -ая."],
