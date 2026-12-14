@@ -73,17 +73,7 @@ module.exports = {
         ],
         "Hermés – posel."
       ],
-      [
-        2,
-        "Kdo byl bůh slunce a umění?",
-        "Apollón",
-        [
-          "Hermés",
-          "Arés",
-          "Dionýsos"
-        ],
-        "Apollón – slunce."
-      ],
+      [2,"Který řecký bůh byl spojen s hudbou, lyrou a věštírnou v Delfách?","Apollón",["Hermés","Arés","Dionýsos"],"Apollón je bůh hudby a věštby. Samotné Slunce v řeckých bájích zosobňuje Hélios."],
       [
         2,
         "Kdo byl bůh vína a veselí?",
@@ -106,83 +96,13 @@ module.exports = {
         ],
         "Héraklés – 12 úkolů."
       ],
-      [
-        3,
-        "Kdo zabil Medúzu?",
-        "Perseus",
-        [
-          "Héraklés",
-          "Théseus",
-          "Odysseus"
-        ],
-        "Perseus a Medúza."
-      ],
-      [
-        4,
-        "Kdo byl Daidalos?",
-        "stavitel labyrintu na Krétě",
-        [
-          "král",
-          "bůh",
-          "hrdina"
-        ],
-        "Daidalos a Íkaros."
-      ],
-      [
-        4,
-        "Co je to báje (mýtus)?",
-        "vyprávění o bozích a hrdinech",
-        [
-          "naučný text",
-          "historická kronika",
-          "pohádka o zvířatech"
-        ],
-        "Mýtus – bozi."
-      ],
-      [
-        5,
-        "Co je to oidipovský komplex?",
-        "psychologický pojem odvozený z mýtu o Oidipovi",
-        [
-          "mýtus o Héraklovi",
-          "mýtus o Théseovi",
-          "mýtus o Perseovi"
-        ],
-        "Oidipus – Freud."
-      ],
-      [
-        5,
-        "Kdo vypravuje příběhy v Petiškových Starých řeckých bájích?",
-        "vypravěč – průvodce dnešního čtenáře",
-        [
-          "Zeus",
-          "Homér",
-          "Odysseus"
-        ],
-        "Petiška – moderní převyprávění."
-      ],
-      [
-        2,
-        "Která bohyně byla ochránkyní Athén?",
-        "Athéna",
-        [
-          "Héra",
-          "Aphrodité",
-          "Artemis"
-        ],
-        "Athéna – moudrost."
-      ],
-      [
-        3,
-        "Jak se jmenoval otec bohů – Titán?",
-        "Kronos",
-        [
-          "Zeus",
-          "Uranos",
-          "Poseidon"
-        ],
-        "Kronos – Titán."
-      ],
+      [3,"Kdo zabil Medúzu?","Perseus",["Héraklés","Théseus","Odysseus"],"Perseus porazil Medúzu, jednu z Gorgon."],
+      [4,"Co podle řecké báje postavil Daidalos pro krále Mínóa?","labyrint na Krétě",["hradby Tróje","chrám na Olympu","maják na Ithace"],"Daidalos postavil bludiště, ve kterém žil Minotaurus."],
+      [4,"Co označuje slovo báje v řecké mytologii?","tradiční příběh například o bozích a hrdinech",["naučný text","historická kronika","pohádka o zvířatech"],"Mýtus neboli báje může vyprávět o bozích, hrdinech i vzniku světa."],
+      [5,"Který příběh dal jméno pojmu oidipovský komplex?","příběh thébského krále, který nevědomky zabil otce",["příběh o dvanácti úkolech siláka","příběh o vítězství nad Minotaurem","příběh o hledání zlatého rouna"],"Pojem je odvozen od příběhu thébského krále Oidipa."],
+      [5,"Jak vznikly Petiškovy Staré řecké báje a pověsti?","český spisovatel převyprávěl starověké příběhy",["jde o přímý překlad jediné Homérovy básně","jsou to zápisky historického krále Odyssea","je to česká kronika středověkých událostí"],"Eduard Petiška pro dnešní čtenáře převyprávěl řadu starých řeckých příběhů."],
+      [2,"Která bohyně byla ochránkyní Athén?","Athéna",["Héra","Afrodita","Artemis"],"Athéna byla ochránkyní města Athén a bohyní moudrosti."],
+      [3,"Který Titán byl otcem Dia, Poseidóna a Háda?","Kronos",["Zeus","Uranos","Poseidon"],"Jejich otcem byl Kronos a matkou Rheia."],
       [
         4,
         "Kdo byl Íkaros?",
@@ -194,140 +114,20 @@ module.exports = {
         ],
         "Íkaros – pád."
       ],
-      [
-        1,
-        "Kdo byl řecký bůh lásky?",
-        "Aphrodité",
-        [
-          "Athéna",
-          "Héra",
-          "Artemis"
-        ],
-        "Aphrodité – láska."
-      ],
-      [
-        2,
-        "Kdo byl Argonautem, který hledal zlaté rouno?",
-        "Iásón",
-        [
-          "Théseus",
-          "Perseus",
-          "Héraklés"
-        ],
-        "Iásón – Argonauti."
-      ],
-      [
-        2,
-        "Kdo byla bohyně lovu?",
-        "Artemis",
-        [
-          "Athéna",
-          "Aphrodité",
-          "Héra"
-        ],
-        "Artemis – lov."
-      ],
-      [
-        3,
-        "Kdo byl Sisyfos?",
-        "hrdina odsouzený k valení balvanu",
-        [
-          "král Kréty",
-          "bůh",
-          "stavitel"
-        ],
-        "Sisyfos."
-      ],
-      [
-        3,
-        "Kdo byl Tantalos?",
-        "král potrestaný věčným hladem",
-        [
-          "bůh",
-          "hrdina s kyjem",
-          "stavitel"
-        ],
-        "Tantalos."
-      ],
-      [
-        4,
-        "Co je to Argonauti?",
-        "hrdinové plující za zlatým rounem",
-        [
-          "bohové Olympu",
-          "vojáci",
-          "obchodníci"
-        ],
-        "Argonauti."
-      ],
-      [
-        4,
-        "Kdo byl Charón?",
-        "převozník duší do podsvětí",
-        [
-          "bůh",
-          "hrdina",
-          "král"
-        ],
-        "Charón."
-      ],
-      [
-        5,
-        "Co je to antická mytologie?",
-        "soubor mýtů o bozích a hrdinech",
-        [
-          "sbírka pohádek",
-          "historická kronika",
-          "naučný text"
-        ],
-        "Mytologie."
-      ],
-      [
-        5,
-        "Kdo byl Oidipus?",
-        "hrdina, který nevědomky zabil otce",
-        [
-          "král Kréty",
-          "bůh",
-          "stavitel"
-        ],
-        "Oidipus."
-      ],
-      [
-        5,
-        "Co je to Kentaur?",
-        "bytost napůl člověk a napůl kůň",
-        [
-          "napůl člověk a býk",
-          "napůl člověk a ryba",
-          "napůl člověk a pták"
-        ],
-        "Kentaur."
-      ]
+      [1,"Jak se v řeckých bájích jmenovala bohyně lásky a krásy?","Afrodita",["Athéna","Héra","Artemis"],"Afrodita je řecká bohyně lásky a krásy."],
+      [2,"Kdo vedl výpravu Argonautů za zlatým rounem?","Iásón",["Théseus","Perseus","Héraklés"],"Vůdcem Argonautů byl Iásón. Mezi účastníky výpravy patřil podle některých podání i Héraklés."],
+      [2,"Která řecká bohyně byla spojována s lovem?","Artemis",["Athéna","Afrodita","Héra"],"Artemis byla v řeckých bájích bohyní lovu."],
+      [3,"Jaký trest podle báje stihl Sisyfa?","musel stále znovu valit balvan do kopce",["nesměl se napít z vody, v níž stál","musel nést nebeskou klenbu","proměnil se v kámen"],"Kámen se Sisyfovi pokaždé skutálel dolů. Odtud pochází výraz sisyfovská práce."],
+      [3,"Jakému trápení byl v podsvětí vystaven Tantalos?","hladu a žízni na dosah jídla i vody",["nekonečnému valení kamene","putování v labyrintu","neustálému spánku"],"Tantalos na ovoce ani na vodu nedosáhl, přestože je měl nablízku."],
+      [4,"Kdo byli Argonauti?","hrdinové, kteří pluli lodí Argó za zlatým rounem",["bohové sídlící na Olympu","strážci říše mrtvých","obři žijící v labyrintu"],"Jméno Argonautů pochází od lodi Argó, na které se vydali s Iásónem za zlatým rounem."],
+      [4,"Jakou úlohu měl v řeckých bájích Charón?","převážel duše zemřelých do podsvětí",["vládl mořím","střežil zlaté rouno","stavěl krétský labyrint"],"Charón byl převozníkem duší zemřelých."],
+      [5,"Co se v literatuře zpravidla rozumí antickou mytologií?","soubor starověkých řeckých a římských bájí",["sbírka pohádek","historická kronika","naučný text"],"Patří sem příběhy o bozích, hrdinech a počátcích světa starých Řeků a Římanů."],
+      [5,"Která okolnost je důležitá pro tragický příběh krále Oidipa?","nevědomky zabil vlastního otce",["postavil labyrint","vládl krétskému ostrovu","odnesl zlaté rouno"],"Oidipus netušil, že muž, jehož zabil, byl jeho otec Láios."],
+      [5,"Jakou podobu má v řeckých bájích kentaur?","je napůl člověk a napůl kůň",["je napůl člověk a napůl býk","je napůl člověk a napůl ryba","je napůl člověk a napůl pták"],"Kentauři měli lidskou horní část těla a koňské tělo s nohama."]
     ],
     "lit-biblicke-pribehy": [
-      [
-        1,
-        "Kdo byl první člověk podle Bible?",
-        "Adam",
-        [
-          "Noe",
-          "Mojžíš",
-          "David"
-        ],
-        "Adam a Eva."
-      ],
-      [
-        1,
-        "Kdo zradil Ježíše?",
-        "Jidáš",
-        [
-          "Petr",
-          "Jan",
-          "Pavel"
-        ],
-        "Jidáš – 30 stříbrných."
-      ],
+      [1,"Jak se v knize Genesis jmenuje první muž?","Adam",["Noe","Mojžíš","David"],"První muž se podle biblického vyprávění jmenuje Adam a první žena Eva."],
+      [1,"Který učedník podle evangelií vydal Ježíše jeho protivníkům?","Jidáš",["Petr","Jan","Pavel"],"Jidáš Iškariotský vydal Ježíše. Petr Ježíše podle evangelií zapřel."],
       [
         1,
         "Jak se jmenuje Ježíšova matka?",
@@ -339,28 +139,8 @@ module.exports = {
         ],
         "Marie – matka Ježíšova."
       ],
-      [
-        2,
-        "Kdo podle Bible přijal desatero na hoře Sinaj?",
-        "Mojžíš",
-        [
-          "Adam",
-          "Noe",
-          "David"
-        ],
-        "Mojžíš – Desatero."
-      ],
-      [
-        2,
-        "Jak se jmenuje babylonský král v Bibli?",
-        "Nabukadnesar",
-        [
-          "Faraon",
-          "Herodes",
-          "Pilát"
-        ],
-        "Nabukadnesar."
-      ],
+      [2,"Kdo podle Bible přijal Desatero na hoře Sinaj?","Mojžíš",["Adam","Noe","David"],"Mojžíš je podle vyprávění knihy Exodus prostředníkem mezi Bohem a Izraelity."],
+      [2,"Který babylonský král vystupuje v knize Daniel v příběhu o snu o veliké soše?","Nebúkadnesar (Nabukadnezar)",["Herodes","Šalomoun","Saul"],"Daniel podle biblického příběhu vykládá sen babylonského krále Nebúkadnesara."],
       [
         3,
         "Kolik evangelií je v Novém zákoně?",
@@ -372,72 +152,12 @@ module.exports = {
         ],
         "Matouš, Marek, Lukáš, Jan."
       ],
-      [
-        3,
-        "Kdo byl apoštol Pavel?",
-        "původně pronásledovatel křesťanů, poté misionář",
-        [
-          "jeden z dvanácti",
-          "římský císař",
-          "biskup"
-        ],
-        "Pavel – obrácení."
-      ],
-      [
-        4,
-        "Co je to podobenství?",
-        "příběh s duchovním poučením",
-        [
-          "historická zpráva",
-          "báseň",
-          "modlitba"
-        ],
-        "Podobenství – Ježíš."
-      ],
-      [
-        4,
-        "Kdo napsal žalmy?",
-        "král David (podle tradice)",
-        [
-          "Mojžíš",
-          "Šalomoun",
-          "Pavel"
-        ],
-        "David – žalmy."
-      ],
-      [
-        5,
-        "Co je to Septuaginta?",
-        "řecký překlad Starého zákona",
-        [
-          "latinský překlad",
-          "hebrejský originál",
-          "novozákonní text"
-        ],
-        "Septuaginta – překlad."
-      ],
-      [
-        5,
-        "Co je to Vulgata?",
-        "latinský překlad Bible od Jeronýma",
-        [
-          "řecký překlad",
-          "hebrejský originál",
-          "český překlad"
-        ],
-        "Vulgata – Jeroným."
-      ],
-      [
-        5,
-        "Kdo přeložil Bibli do češtiny v 16. století?",
-        "Jednota bratrská (Bible kralická)",
-        [
-          "Jan Hus",
-          "Komenský",
-          "Cyril"
-        ],
-        "Bible kralická 1579–1594."
-      ],
+      [3,"Která proměna se podle Skutků apoštolů týká Pavla?","z pronásledovatele křesťanů se stal hlasatelem jejich víry",["z římského císaře se stal rybář","z krále se stal pastýř","z egyptského panovníka se stal stavitel archy"],"Pavel, nazývaný také Saul, po svém obrácení šířil křesťanskou víru."],
+      [4,"K čemu v evangeliích slouží podobenství?","k vysvětlení duchovní myšlenky pomocí příběhu",["k sepsání seznamu králů","k výpočtu délky roku","k určení pořadí biblických knih"],"Podobenství přibližuje myšlenku na příkladu, například příběhem o milosrdném Samařanovi."],
+      [4,"Kterému izraelskému králi připisuje tradice mnoho žalmů včetně žalmu začínajícího slovy „Hospodin je můj pastýř“?","Davidovi",["Mojžíšovi","Šalomounovi","Pavlovi"],"Žalm 23 je v běžném hebrejském číslování nadepsán jako Davidův. Jiné žalmy jsou spojeny i s dalšími jmény."],
+      [5,"Co je to Septuaginta?","starověký řecký překlad biblických knih Starého zákona",["latinský překlad","hebrejský originál","novozákonní text"],"Septuaginta vznikala postupně jako překlad starozákonních knih do řečtiny."],
+      [5,"Co je to Vulgata?","latinský překlad Bible spojený se svatým Jeronýmem",["řecký překlad","hebrejský originál","český překlad"],"Vulgata je latinská verze Bible. Významně se na ní podílel Jeroným."],
+      [5,"Kdo připravil český překlad nazývaný Bible kralická, jehož šestidílné vydání vycházelo v letech 1579–1594?","učenci Jednoty bratrské",["žáci Jana Husa za jeho života","samotný Jan Amos Komenský","bratři Cyril a Metoděj"],"Překlad vznikl v prostředí Jednoty bratrské a byl vytištěn v Kralicích."],
       [
         2,
         "Kdo byl Šalomoun?",
@@ -449,17 +169,7 @@ module.exports = {
         ],
         "Šalomoun – moudrost."
       ],
-      [
-        3,
-        "Kdo byl Jan Křtitel?",
-        "ten, kdo křtil Ježíše",
-        [
-          "apoštol",
-          "král",
-          "prorok Starého zákona"
-        ],
-        "Jan Křtitel."
-      ],
+      [3,"Koho podle Matoušova evangelia Jan Křtitel pokřtil v řece Jordánu?","Ježíše",["Mojžíše","Davida","Abrahama"],"V Matoušově evangeliu přichází Ježíš z Galileje k Jordánu za Janem Křtitelem."],
       [
         4,
         "Co je to Exodus?",
@@ -471,116 +181,16 @@ module.exports = {
         ],
         "Exodus – odchod."
       ],
-      [
-        5,
-        "Co je to apokryf?",
-        "biblický text neuznaný za součást kánonu",
-        [
-          "kapitola Bible",
-          "modlitba",
-          "žalm"
-        ],
-        "Apokryfy."
-      ],
-      [
-        1,
-        "Kolik knih má Bible?",
-        "66 (u křesťanských vydání)",
-        [
-          "12",
-          "24",
-          "100"
-        ],
-        "Bible – 66 knih."
-      ],
-      [
-        1,
-        "Jak se jmenuje první kniha Bible?",
-        "Genesis",
-        [
-          "Exodus",
-          "Žalmy",
-          "Evangelium"
-        ],
-        "Genesis."
-      ],
-      [
-        2,
-        "Kdo byl prvním izraelským králem?",
-        "Saul",
-        [
-          "David",
-          "Šalomoun",
-          "Mojžíš"
-        ],
-        "Saul."
-      ],
-      [
-        2,
-        "Jak se jmenuje moře, které Mojžíš rozdělil?",
-        "Rudé moře",
-        [
-          "Mrtvé moře",
-          "Galilejské jezero",
-          "Středozemní moře"
-        ],
-        "Rudé moře."
-      ],
-      [
-        3,
-        "Kdo byl Ezau?",
-        "Jákobův bratr",
-        [
-          "Mojžíšův bratr",
-          "Davidův syn",
-          "Noemův syn"
-        ],
-        "Ezau."
-      ],
-      [
-        3,
-        "Jak se jmenuje Ježíšův otec?",
-        "Josef",
-        [
-          "Jan",
-          "Petr",
-          "Pavel"
-        ],
-        "Josef."
-      ],
-      [
-        4,
-        "Co je to evangelium?",
-        "zpráva o Ježíšově životě",
-        [
-          "modlitba",
-          "žalm",
-          "přísloví"
-        ],
-        "Evangelium."
-      ],
-      [
-        4,
-        "Kde se Ježíš narodil?",
-        "v Betlémě",
-        [
-          "v Nazaretu",
-          "v Jeruzalémě",
-          "v Egyptě"
-        ],
-        "Betlém."
-      ],
-      [
-        5,
-        "Kdo napsal první český překlad Bible?",
-        "neznámí překladatelé (Bible drážďanská)",
-        [
-          "Jan Hus",
-          "Cyril",
-          "Komenský"
-        ],
-        "Staré překlady."
-      ]
+      [5,"Jak se označuje náboženský spis blízký biblickým příběhům, který daná církev nezařadila do svého biblického kánonu?","apokryf",["kapitola","verš","obsah"],"Apokryf stojí mimo přijatý soubor biblických knih určité tradice. Rozsah kánonu se může lišit."],
+      [1,"Kolik knih mívá běžná protestantská Bible bez deuterokanonických knih?","66",["39","27","73"],"K 39 knihám Starého zákona se přidává 27 novozákonních knih. Další křesťanské tradice započítávají i jiné knihy."],
+      [1,"Která kniha Bible začíná vyprávěním o stvoření světa?","Genesis",["Exodus","Žalmy","Evangelium"],"Úvodní kapitoly knihy Genesis vyprávějí o stvoření světa a člověka."],
+      [2,"Kdo je v První knize Samuelově prvním králem Izraelitů?","Saul",["David","Šalomoun","Mojžíš"],"Prvním králem je podle vyprávění Saul. Později se králem stává David."],
+      [2,"Jak se v tradičním českém vyprávění jmenuje moře, kterým prošli Izraelité při odchodu z Egypta?","Rudé moře",["Mrtvé moře","Galilejské jezero","Středozemní moře"],"Tradičně se mluví o přechodu Rudého moře. Některé překlady používají označení Rákosové moře."],
+      [3,"Jaký byl podle knihy Genesis vztah Ezaua k Jákobovi?","byl jeho bratrem",["byl jeho otcem","byl jeho synem","byl jeho dědečkem"],"Ezau a Jákob jsou v biblickém příběhu dvojčata, synové Izáka a Rebeky."],
+      [3,"Jak se podle Matoušova evangelia jmenoval Mariin manžel, který se staral o Ježíše?","Josef",["Jan","Petr","Pavel"],"Josef je v Matoušově evangeliu Mariiným manželem. Po narození se stará o dítě a jeho matku."],
+      [4,"Co označuje evangelium jako literární útvar Nového zákona?","vyprávění o životě, skutcích a učení Ježíše",["modlitba","žalm","přísloví"],"Evangelia jsou čtyři novozákonní knihy vyprávějící o Ježíši."],
+      [4,"Do kterého města přicházejí podle Lukášova evangelia pastýři navštívit narozeného Ježíše?","do Betléma",["do Nazareta","do Jeruzaléma","do Jericha"],"Podle Lukášova evangelia se pastýři vydali do Betléma, kde našli Marii, Josefa a dítě."],
+      [5,"Co je Bible drážďanská, spojovaná s nejstarším úplným překladem Bible do češtiny?","staročeský rukopis ze 14. století",["latinský tisk z 16. století","řecký rukopis z antiky","novodobý překlad Jana Amose Komenského"],"Bible drážďanská patřila k nejstarším rukopisům celého českého překladu Bible. Konkrétní překladatele neznáme."]
     ],
     "lit-staro-ceske-povesti": [
       [1,"Které jméno patří na obálku knihy Staré pověsti české jako jméno autora?","Alois Jirásek",["Božena Němcová","Karel Jaromír Erben","Jan Neruda"],"Alois Jirásek do své knihy zařadil například O Čechovi a O Přemyslovi."],
@@ -1353,281 +963,31 @@ module.exports = {
       ]
     ],
     "lit-ceska-literatura-19-stoleti": [
-      [
-        1,
-        "Kdo napsal Máj?",
-        "Karel Hynek Mácha",
-        [
-          "Karel Jaromír Erben",
-          "Božena Němcová",
-          "Jan Neruda"
-        ],
-        "Mácha 1836."
-      ],
-      [
-        1,
-        "Kdo napsal Babičku?",
-        "Božena Němcová",
-        [
-          "Karel Hynek Mácha",
-          "Karel Jaromír Erben",
-          "Jan Neruda"
-        ],
-        "Němcová 1855."
-      ],
-      [
-        2,
-        "Kdo napsal Kytici?",
-        "Karel Jaromír Erben",
-        [
-          "Božena Němcová",
-          "Karel Hynek Mácha",
-          "Jan Neruda"
-        ],
-        "Erben 1853."
-      ],
-      [
-        2,
-        "Kdo napsal Povídky malostranské?",
-        "Jan Neruda",
-        [
-          "Božena Němcová",
-          "Karel Hynek Mácha",
-          "Jaroslav Vrchlický"
-        ],
-        "Neruda 1878."
-      ],
-      [
-        3,
-        "Kdo byl představitelem májovců?",
-        "Jan Neruda a Vítězslav Hálek",
-        [
-          "Mácha a Erben",
-          "Němcová a Tyl",
-          "Vrchlický a Zeyer"
-        ],
-        "Májovci."
-      ],
-      [
-        3,
-        "Kdo napsal Král Lávra?",
-        "Karel Havlíček Borovský",
-        [
-          "Jan Neruda",
-          "Božena Němcová",
-          "Vítězslav Hálek"
-        ],
-        "Havlíček."
-      ],
-      [
-        4,
-        "Co je typické pro lumírovce?",
-        "kosmopolitismus a dokonalá forma",
-        [
-          "národní témata",
-          "lidová slovesnost",
-          "realismus"
-        ],
-        "Lumírovci."
-      ],
-      [
-        4,
-        "Kdo napsal Svatopluk Čech dílo Výlety pana Broučka?",
-        "Svatopluk Čech",
-        [
-          "Jan Neruda",
-          "Jaroslav Vrchlický",
-          "Alois Jirásek"
-        ],
-        "Čech – Brouček."
-      ],
-      [
-        5,
-        "Kdo napsal Psohlavce?",
-        "Alois Jirásek",
-        [
-          "Svatopluk Čech",
-          "Jan Neruda",
-          "Jaroslav Vrchlický"
-        ],
-        "Jirásek – Psohlavci."
-      ],
-      [
-        5,
-        "Co je to lumírovská škola?",
-        "skupina básníků kolem časopisu Lumír",
-        [
-          "skupina prozaiků",
-          "divadelní soubor",
-          "nakladatelství"
-        ],
-        "Lumírovci."
-      ],
-      [
-        5,
-        "Kdo napsal Maryšu?",
-        "bratři Mrštíkové",
-        [
-          "Jirásek",
-          "Neruda",
-          "Čech"
-        ],
-        "Mrštíkové 1894."
-      ],
-      [
-        2,
-        "Kdo napsal Tři mušketýry?",
-        "Alexandre Dumas",
-        [
-          "Victor Hugo",
-          "Walter Scott",
-          "Stendhal"
-        ],
-        "Dumas 1844."
-      ],
-      [
-        2,
-        "Kdo napsal Rychlé šípy?",
-        "Jaroslav Foglar",
-        [
-          "Mark Twain",
-          "Jules Verne",
-          "Karel May"
-        ],
-        "Foglar – Rychlé šípy."
-      ],
-      [
-        1,
-        "Kdo napsal Krkonošské pohádky?",
-        "Božena Němcová",
-        [
-          "Marie Majerová",
-          "Karel Čapek",
-          "Jan Neruda"
-        ],
-        "Němcová."
-      ],
-      [
-        1,
-        "Kdo napsal Divou Báru?",
-        "Božena Němcová",
-        [
-          "Karel Hynek Mácha",
-          "Karel Jaromír Erben",
-          "Jan Neruda"
-        ],
-        "Němcová – Divá Bára."
-      ],
-      [
-        1,
-        "Kdo napsal Písně otroka?",
-        "Svatopluk Čech",
-        [
-          "Jan Neruda",
-          "Jaroslav Vrchlický",
-          "Alois Jirásek"
-        ],
-        "Čech."
-      ],
-      [
-        2,
-        "Kdo napsal Prosté motivy?",
-        "Jan Neruda",
-        [
-          "Božena Němcová",
-          "Svatopluk Čech",
-          "Jaroslav Vrchlický"
-        ],
-        "Neruda."
-      ],
-      [
-        3,
-        "Kdo napsal Zlý sen?",
-        "Jaroslav Vrchlický",
-        [
-          "Svatopluk Čech",
-          "Jan Neruda",
-          "Alois Jirásek"
-        ],
-        "Vrchlický."
-      ],
-      [
-        3,
-        "Kdo napsal Ve stínu lípy?",
-        "Svatopluk Čech",
-        [
-          "Jan Neruda",
-          "Jaroslav Vrchlický",
-          "Alois Jirásek"
-        ],
-        "Čech."
-      ],
-      [
-        3,
-        "Kdo napsal povídku Chudí lidé?",
-        "Božena Němcová",
-        [
-          "Jan Neruda",
-          "Svatopluk Čech",
-          "Karel Hynek Mácha"
-        ],
-        "Němcová."
-      ],
-      [
-        4,
-        "Co je typické pro májovce?",
-        "realismus a občanská angažovanost",
-        [
-          "romantismus a fantazie",
-          "návrat k antice",
-          "náboženská poezie"
-        ],
-        "Májovci."
-      ],
-      [
-        4,
-        "Kdo napsal Balady a romance?",
-        "Jan Neruda",
-        [
-          "Karel Jaromír Erben",
-          "Svatopluk Čech",
-          "Jaroslav Vrchlický"
-        ],
-        "Neruda 1883."
-      ],
-      [
-        4,
-        "Co je to ruchovci?",
-        "skupina básníků s národní tematikou",
-        [
-          "skupina prozaiků",
-          "divadelní soubor",
-          "nakladatelství"
-        ],
-        "Ruchovci."
-      ],
-      [
-        5,
-        "Kdo byl Lumír?",
-        "časopis literátů",
-        [
-          "novinový článek",
-          "divadelní hra",
-          "nakladatelství"
-        ],
-        "Lumír."
-      ],
-      [
-        5,
-        "Kdo napsal Zpěvy otroků?",
-        "Svatopluk Čech",
-        [
-          "Jan Neruda",
-          "Jaroslav Vrchlický",
-          "Božena Němcová"
-        ],
-        "Čech."
-      ]
+      [1,"Ve kterém roce poprvé vyšla Máchova skladba Máj?","1836",["1816","1856","1876"],"Máj vyšel v roce 1836, v posledním roce Máchova života."],
+      [1,"Kdo napsal Babičku?","Božena Němcová",["Karel Hynek Mácha","Karel Jaromír Erben","Jan Neruda"],"Babička od Boženy Němcové vyšla poprvé roku 1855. Příběh je spojen se Starým bělidlem."],
+      [2,"Kdo napsal Kytici?","Karel Jaromír Erben",["Božena Němcová","Karel Hynek Mácha","Jan Neruda"],"Karel Jaromír Erben vydal Kytici poprvé roku 1853. Patří do ní například balada Polednice."],
+      [2,"Kdo napsal Povídky malostranské?","Jan Neruda",["Božena Němcová","Karel Hynek Mácha","Jaroslav Vrchlický"],"Jan Neruda zachytil v této knize prostředí pražské Malé Strany."],
+      [3,"Která dvojice patřila k májovcům?","Jan Neruda a Vítězslav Hálek",["Mácha a Erben","Němcová a Tyl","Vrchlický a Zeyer"],"Neruda a Hálek se podíleli na almanachu Máj z roku 1858. Ten dal skupině jméno."],
+      [3,"Kdo je autorem satiry Král Lávra?","Karel Havlíček Borovský",["Jan Neruda","Božena Němcová","Vítězslav Hálek"],"Karel Havlíček Borovský v této satiře zpracoval příběh panovníka s oslíma ušima."],
+      [4,"Čím se lumírovci výrazně odlišovali od zastánců výhradně národního zaměření literatury?","zájmem o světovou tvorbu, překlady a nové básnické formy",["odmítáním překladů z cizích jazyků","výhradním zájmem o lidové popěvky","odmítáním poezie ve prospěch divadla"],"Lumírovci včetně Vrchlického se snažili zapojit českou literaturu do širšího kulturního prostředí."],
+      [4,"Kdo napsal satirickou prózu Pravý výlet pana Broučka do Měsíce?","Svatopluk Čech",["Jan Neruda","Jaroslav Vrchlický","Alois Jirásek"],"Svatopluk Čech vyslal svého pražského měšťana v jednom příběhu na Měsíc a v jiném do 15. století."],
+      [5,"Kdo napsal Psohlavce?","Alois Jirásek",["Svatopluk Čech","Jan Neruda","Jaroslav Vrchlický"],"Psohlavci jsou Jiráskův historický román o sporu Chodů s vrchností."],
+      [5,"Kdo byli lumírovci?","skupina básníků kolem časopisu Lumír",["skupina prozaiků","divadelní soubor","nakladatelství"],"Lumírovci dostali své jméno podle literárního časopisu Lumír. Patřil k nim například Jaroslav Vrchlický."],
+      [5,"Kdo společně napsal drama Maryša?","Alois a Vilém Mrštíkové",["Jan Neruda a Vítězslav Hálek","Alois Jirásek a Svatopluk Čech","Josef Kajetán Tyl a Karel Hynek Mácha"],"Na Maryše spolupracovali bratři Alois a Vilém Mrštíkové. Drama se v Národním divadle hrálo poprvé v roce 1894."],
+      [2,"Který francouzský autor proslul v 19. století románem Tři mušketýři?","Alexandre Dumas starší",["Victor Hugo","Walter Scott","Stendhal"],"Tři mušketýři vyšli roku 1844. Na románu s Dumasem starším spolupracoval Auguste Maquet."],
+      [2,"Kdo na rozdíl od ostatních uvedených českých autorů publikoval až ve 20. století a psal příběhy Rychlých šípů?","Jaroslav Foglar",["Jan Neruda","Karel Jaromír Erben","Karel Hynek Mácha"],"Rychlé šípy Jaroslava Foglara začaly vycházet v roce 1938. Nepatří tedy k literatuře 19. století."],
+      [1,"Kdo v 19. století vydával sbírku Národní báchorky a pověsti?","Božena Němcová",["Marie Majerová","Karel Čapek","Jan Neruda"],"Božena Němcová zapisovala a literárně upravovala lidová vyprávění. Tak vznikla i její sbírka Národní báchorky a pověsti."],
+      [1,"Kdo napsal Divou Báru?","Božena Němcová",["Karel Hynek Mácha","Karel Jaromír Erben","Jan Neruda"],"V povídce Boženy Němcové se odvážná Bára liší od ostatních dívek a naráží na předsudky vesničanů."],
+      [1,"Kdo napsal Písně otroka?","Svatopluk Čech",["Jan Neruda","Jaroslav Vrchlický","Alois Jirásek"],"Písně otroka jsou básnickou sbírkou Svatopluka Čecha. Obraz otroctví využil k vyjádření touhy po svobodě."],
+      [2,"Kdo napsal Prosté motivy?","Jan Neruda",["Božena Němcová","Svatopluk Čech","Jaroslav Vrchlický"],"V Prostých motivech Jan Neruda uspořádal básně podle čtyř ročních období."],
+      [3,"Kdo napsal sbírku Selské balady?","Jaroslav Vrchlický",["Svatopluk Čech","Jan Neruda","Alois Jirásek"],"Jaroslav Vrchlický v Selských baladách čerpal náměty z historie venkovského lidu."],
+      [3,"Kdo napsal Ve stínu lípy?","Svatopluk Čech",["Jan Neruda","Jaroslav Vrchlický","Alois Jirásek"],"Ve stínu lípy je skladba Svatopluka Čecha, jejíž postavy si pod stromem vyprávějí příběhy."],
+      [3,"Kdo napsal povídku Chudí lidé?","Božena Němcová",["Jan Neruda","Svatopluk Čech","Karel Hynek Mácha"],"Autorkou prózy Chudí lidé je Božena Němcová. Jde o jiné dílo než obdobně nazvaný román Dostojevského."],
+      [4,"Co se projevilo v zájmu májovců o každodenní život a společenské problémy?","realismus a občanská angažovanost",["romantismus a fantazie","návrat k antice","náboženská poezie"],"Například Jan Neruda pozoroval život obyčejných lidí a věnoval se aktuálním tématům v novinách."],
+      [4,"Kdo napsal Balady a romance?","Jan Neruda",["Karel Jaromír Erben","Svatopluk Čech","Jaroslav Vrchlický"],"Balady a romance napsal Jan Neruda. Na rozdíl od Kytice nepatří tato sbírka Erbenovi."],
+      [4,"Kdo byli ruchovci?","skupina literátů s výrazným zájmem o národní témata",["divadelní soubor","nakladatelství","spolek přírodovědců"],"Jméno skupiny souvisí s almanachem Ruch z roku 1868."],
+      [5,"Co byl Lumír v souvislosti s literární skupinou lumírovců?","literární časopis",["novinový článek","divadelní hra","nakladatelství"],"Od názvu časopisu Lumír se odvozuje označení lumírovci."],
+      [5,"Jak zní přesný název básnické sbírky Svatopluka Čecha vyjadřující touhu otroka po svobodě?","Písně otroka",["Písně kosmické","Zpěvy páteční","Prosté motivy"],"Název sbírky je Písně otroka. Zbývající tři názvy označují díla Jana Nerudy."]
     ],
     "lit-pohadky-nemcova-erben": [
       [1,"Kdo převyprávěl známou pohádku O dvanácti měsíčkách s Maruškou a Holenou?","Božena Němcová",["Karel Jaromír Erben","Karel Čapek","Josef Čapek"],"Božena Němcová zachytila příběh dívky, které uprostřed zimy pomůže dvanáct měsíčků."],

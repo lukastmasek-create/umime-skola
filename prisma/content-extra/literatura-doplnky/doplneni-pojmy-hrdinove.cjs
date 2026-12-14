@@ -2,127 +2,17 @@
 module.exports = {
   "extra": {
     "lit-p-literarni-pojmy": [
-      [
-        1,
-        "Co je dialog?",
-        "rozhovor dvou nebo více postav",
-        [
-          "promluva jedné postavy",
-          "popis prostředí",
-          "název kapitoly"
-        ],
-        "Dialog – rozhovor."
-      ],
-      [
-        1,
-        "Co je to rým v básni?",
-        "zvuková shoda konců veršů",
-        [
-          "shoda začátků slov",
-          "počet slok",
-          "název básně"
-        ],
-        "Rým."
-      ],
-      [
-        1,
-        "Co je verš?",
-        "jeden řádek básně",
-        [
-          "skupina veršů",
-          "název básně",
-          "rým"
-        ],
-        "Verš."
-      ],
-      [
-        1,
-        "Co je sloka?",
-        "skupina veršů tvořící celek",
-        [
-          "jeden verš",
-          "název básně",
-          "rým"
-        ],
-        "Sloka."
-      ],
-      [
-        1,
-        "Co je pohádka?",
-        "vymyšlený příběh s kouzly",
-        [
-          "pověst",
-          "báseň",
-          "naučný text"
-        ],
-        "Pohádka."
-      ],
-      [
-        1,
-        "Co je bajka?",
-        "příběh se zvířaty a ponaučením",
-        [
-          "pohádka",
-          "román",
-          "báseň"
-        ],
-        "Bajka."
-      ],
-      [
-        1,
-        "Co je vypravěč?",
-        "ten, kdo v textu vypráví příběh",
-        [
-          "hlavní hrdina",
-          "autor knihy",
-          "čtenář"
-        ],
-        "Vypravěč."
-      ],
-      [
-        1,
-        "Co je hrdina příběhu?",
-        "hlavní postava děje",
-        [
-          "vypravěč",
-          "autor",
-          "čtenář"
-        ],
-        "Hrdina."
-      ],
-      [
-        1,
-        "Co je nadpis?",
-        "název textu nebo kapitoly",
-        [
-          "první věta",
-          "poslední odstavec",
-          "obsah knihy"
-        ],
-        "Nadpis."
-      ],
-      [
-        1,
-        "Co je odstavec?",
-        "část textu začínající na novém řádku",
-        [
-          "jeden verš",
-          "název knihy",
-          "kapitola"
-        ],
-        "Odstavec."
-      ],
-      [
-        1,
-        "Co je kapitola?",
-        "ucelená část knihy",
-        [
-          "jeden verš",
-          "název knihy",
-          "rým"
-        ],
-        "Kapitola."
-      ],
+      [1,"Co je dialog?","rozhovor dvou nebo více postav",["promluva jedné postavy","popis prostředí","název kapitoly"],"V dialogu se střídají mluvčí, v monologu má slovo jeden."],
+      [1,"Co je to rým v básni?","zvuková shoda konců veršů",["shoda začátků slov","počet slok","název básně"],"Například dvojice „les“ a „pes“ může na koncích veršů vytvořit rým."],
+      [1,"Co je verš?","jeden řádek básně",["skupina veršů","název básně","rým"],"Jeden verš je rytmický úsek básně, který se obvykle píše na samostatný řádek."],
+      [1,"Co je sloka?","skupina veršů tvořící celek",["jeden verš","název básně","rým"],"Sloka je oddíl básně, který je často od dalších oddílů oddělen prázdným řádkem."],
+      [1,"Jaký bývá příběh v kouzelné pohádce?","vymyšlené vyprávění s nadpřirozenými prvky",["věcný zápis ze schůze","přesný jízdní řád","odborný popis rostliny"],"Kouzelná pohádka může mít třeba hrdinu, který díky kouzelnému daru splní tři úkoly."],
+      [1,"Co je typické pro zvířecí bajku?","zvířata jednají jako lidé a příběh nabízí ponaučení",["výčet živočišných druhů","návod k péči o zvíře","vědecké měření délky života zvířat"],"Chování zvířat v bajce často ukazuje lidské chyby."],
+      [1,"Kdo je vypravěč z hlediska stavby příběhu?","ten, kdo v textu vypráví příběh",["hlavní hrdina","autor knihy","čtenář"],"Vypravěč podává příběh čtenáři. Nemusí být totožný s autorem ani s hlavní postavou."],
+      [1,"Kdo je hlavní hrdina příběhu?","hlavní postava děje",["vypravěč","autor","čtenář"],"Hlavní postava stojí v centru dění. Příběh může vyprávět i někdo jiný."],
+      [1,"Co je nadpis?","název textu nebo kapitoly",["první věta","poslední odstavec","obsah knihy"],"Nadpis před textem obvykle stručně pojmenovává jeho téma."],
+      [1,"Co je odstavec?","myšlenkový úsek souvislého textu odlišený začátkem na novém řádku",["jeden verš","název knihy","jméno vydavatele"],"Odstavec může obsahovat jednu větu i několik souvisejících vět."],
+      [1,"Co je kapitola?","ucelená část knihy",["jeden verš","název knihy","rým"],"Kapitola je větší oddíl knihy. Často má vlastní název nebo číslo."],
       [
         1,
         "Co je přirovnání?",
@@ -156,149 +46,19 @@ module.exports = {
         ],
         "„Vítr si zpívá.“"
       ],
-      [
-        2,
-        "Co je epiteton?",
-        "básnický přívlastek",
-        [
-          "rým",
-          "sloka",
-          "verš"
-        ],
-        "„Zlatý věk“."
-      ],
-      [
-        2,
-        "Co je satira?",
-        "výsměch společenským jevům",
-        [
-          "oslavná báseň",
-          "reportáž",
-          "pohádka"
-        ],
-        "Satira."
-      ],
-      [
-        2,
-        "Co je epitaf?",
-        "nápis na náhrobku",
-        [
-          "oslavná báseň",
-          "název knihy",
-          "rým"
-        ],
-        "Epitaf."
-      ],
-      [
-        2,
-        "Co je anekdota?",
-        "krátké humorné vyprávění",
-        [
-          "tragédie",
-          "reportáž",
-          "román"
-        ],
-        "Anekdota."
-      ],
-      [
-        2,
-        "Co je pověst?",
-        "vyprávění spojené s místem a minulostí",
-        [
-          "pohádka",
-          "báseň",
-          "divadelní hra"
-        ],
-        "Pověst."
-      ],
-      [
-        2,
-        "Co je báje (mýtus)?",
-        "vyprávění o bozích a hrdinech",
-        [
-          "pohádka",
-          "báseň",
-          "reportáž"
-        ],
-        "Mýtus."
-      ],
-      [
-        2,
-        "Co je legenda?",
-        "příběh o životě a zázracích světce",
-        [
-          "pohádka",
-          "báseň",
-          "román"
-        ],
-        "Legenda."
-      ],
-      [
-        2,
-        "Co je balada?",
-        "lyrickoepická báseň s tragickým dějem",
-        [
-          "veselá píseň",
-          "oslavná báseň",
-          "divadelní hra"
-        ],
-        "Balada."
-      ],
-      [
-        2,
-        "Co je epiteton constants?",
-        "stálý básnický přívlastek",
-        [
-          "rým",
-          "sloka",
-          "verš"
-        ],
-        "„Širé pole“."
-      ],
-      [
-        2,
-        "Co je kontrast?",
-        "protiklad dvou jevů",
-        [
-          "shoda zvuků",
-          "opakování slov",
-          "název básně"
-        ],
-        "Kontrast."
-      ],
-      [
-        3,
-        "Co je alegorie?",
-        "vyjádření obecného pomocí konkrétního obrazu",
-        [
-          "náznak",
-          "zveličení",
-          "opakování"
-        ],
-        "Alegorie."
-      ],
-      [
-        3,
-        "Co je symbol?",
-        "znak zastupující jiný obecný význam",
-        [
-          "rým",
-          "sloka",
-          "verš"
-        ],
-        "Symbol."
-      ],
-      [
-        3,
-        "Co je nadsázka?",
-        "zveličení skutečnosti",
-        [
-          "zmírnění výrazu",
-          "srovnání",
-          "opakování"
-        ],
-        "Nadsázka."
-      ],
+      [2,"Co je epiteton?","básnický přívlastek",["rým","sloka","verš"],"Básnický přívlastek zvýrazňuje vlastnost nebo náladu, třeba „širé“ ve spojení „širé pole“."],
+      [2,"Co je satira?","kritika nedostatků nebo společenských poměrů pomocí výsměchu",["oslavná báseň","reportáž","pohádka"],"Satira může využít ironii či nadsázku, aby odhalila směšnost určitého chování."],
+      [2,"Co je epitaf?","nápis na náhrobku",["oslavná báseň","název knihy","rým"],"Epitaf bývá krátký nápis věnovaný zemřelému. Může mít i podobu básně."],
+      [2,"Co je anekdota?","krátké humorné vyprávění",["tragédie","reportáž","román"],"Anekdota je krátký žertovný příběh, který často zakončuje překvapivá pointa."],
+      [2,"Co je pověst?","vyprávění spojené s místem a minulostí",["pohádka","báseň","divadelní hra"],"Pověst se zpravidla váže ke skutečnému místu, osobě či události, ale může obsahovat i smyšlené prvky."],
+      [2,"Co je báje (mýtus)?","vyprávění o bozích a hrdinech",["pohádka","báseň","reportáž"],"Mýty vyprávějí například o bozích a hrdinech nebo o původu světa a lidí."],
+      [2,"Co označuje středověká legenda o světci?","příběh o životě a zázracích světce",["pohádka","báseň","román"],"Legenda může líčit život svatého člověka, jeho činy i zázraky."],
+      [2,"Jak bývá vystavěna tradiční česká balada?","lyrickoepická báseň s tragickým dějem",["veselá píseň","oslavná báseň","divadelní hra"],"Balada spojuje vyprávění s výraznou náladou. Děj mívá tragické vyústění."],
+      [2,"Co je epiteton constans?","stálý básnický přívlastek",["rým","sloka","verš"],"Je to stálý přívlastek, který se opakovaně pojí s určitou postavou nebo věcí, například „rychlonohý“ u Achillea."],
+      [2,"Co je kontrast?","protiklad dvou jevů",["shoda zvuků","opakování slov","název básně"],"Postavíme-li vedle sebe světlo a tmu, jejich rozdíl vynikne. To je účinek kontrastu."],
+      [3,"Co je alegorie?","jinotaj, v němž obraz nebo příběh soustavně vyjadřuje další význam",["zdvořilejší výraz pro nepříjemnou věc","zveličení počtu","opakování slov"],"Alegorický příběh o zvířatech může ve skutečnosti vypovídat o vztazích mezi lidmi."],
+      [3,"Co je symbol?","znak zastupující jiný obecný význam",["rým","sloka","verš"],"Například obraz holubice může zastupovat abstraktní představu míru."],
+      [3,"Co je nadsázka?","zveličení skutečnosti",["zmírnění výrazu","srovnání","opakování"],"Nadsázku nemáme brát doslova. „Mám tunu úkolů“ znamená, že je jich hodně."],
       [
         3,
         "Co je litotes?",
@@ -321,347 +81,37 @@ module.exports = {
         ],
         "„Střecha nad hlavou.“"
       ],
-      [
-        3,
-        "Co je metonymie?",
-        "pojmenování věci podle věci, která k ní patří",
-        [
-          "srovnání pomocí „jako“",
-          "zveličení",
-          "opakování"
-        ],
-        "„Přečetl jsem celého Čapka.“"
-      ],
-      [
-        3,
-        "Co je refrén?",
-        "opakující se verš na konci sloky",
-        [
-          "první verš básně",
-          "název básně",
-          "rým"
-        ],
-        "Refrén."
-      ],
-      [
-        3,
-        "Co je volný verš?",
-        "verš bez pravidelného rytmu a rýmu",
-        [
-          "pravidelný rým",
-          "sonet",
-          "haiku"
-        ],
-        "Volný verš."
-      ],
-      [
-        3,
-        "Co je daktyl?",
-        "trojslabičná stopa s přízvukem na první slabice",
-        [
-          "dvojslabičná stopa",
-          "čtyřslabičná stopa",
-          "verš bez rytmu"
-        ],
-        "Daktyl."
-      ],
-      [
-        3,
-        "Co je trochej?",
-        "dvojslabičná stopa s přízvukem na první slabice",
-        [
-          "přízvuk na druhé slabice",
-          "trojslabičná stopa",
-          "verš bez rytmu"
-        ],
-        "Trochej."
-      ],
-      [
-        3,
-        "Co je daktyloskopie v literatuře?",
-        "nepoužívá se – jde o metodu kriminalistiky",
-        [
-          "nauka o rytmu",
-          "nauka o rýmu",
-          "nauka o žánrech"
-        ],
-        "Pozor na záměnu."
-      ],
-      [
-        3,
-        "Co je žánr?",
-        "druh literárního díla (pohádka, román…)",
-        [
-          "autor díla",
-          "název díla",
-          "nakladatel"
-        ],
-        "Žánr."
-      ],
-      [
-        4,
-        "Co je pointa?",
-        "nečekané rozuzlení na konci",
-        [
-          "úvod textu",
-          "název díla",
-          "popis postavy"
-        ],
-        "Pointa."
-      ],
-      [
-        4,
-        "Co je kompozice?",
-        "stavba díla a řazení částí",
-        [
-          "děj díla",
-          "název díla",
-          "počet stran"
-        ],
-        "Kompozice."
-      ],
-      [
-        4,
-        "Co je ich-forma?",
-        "vyprávění v první osobě",
-        [
-          "vyprávění ve třetí osobě",
-          "divadelní replika",
-          "báseň"
-        ],
-        "Ich-forma."
-      ],
-      [
-        4,
-        "Co je er-forma?",
-        "vyprávění ve třetí osobě",
-        [
-          "vyprávění v první osobě",
-          "divadelní replika",
-          "báseň"
-        ],
-        "Er-forma."
-      ],
-      [
-        4,
-        "Co je retrospektiva?",
-        "vyprávění s návraty do minulosti",
-        [
-          "chronologické vyprávění",
-          "popis přírody",
-          "dialog"
-        ],
-        "Retrospektiva."
-      ],
-      [
-        4,
-        "Co je gradace?",
-        "stupňování napětí nebo významu",
-        [
-          "zmírňování",
-          "opakování",
-          "rým"
-        ],
-        "Gradace."
-      ],
-      [
-        4,
-        "Co je paralela?",
-        "souběžné řazení podobných motivů",
-        [
-          "protiklad",
-          "zveličení",
-          "rým"
-        ],
-        "Paralela."
-      ],
-      [
-        4,
-        "Co je inverze?",
-        "neobvyklý slovosled",
-        [
-          "rým",
-          "opakování",
-          "srovnání"
-        ],
-        "Inverze."
-      ],
-      [
-        4,
-        "Co je elipsa?",
-        "vynechání slova, které si čtenář domyslí",
-        [
-          "opakování slova",
-          "zveličení",
-          "rým"
-        ],
-        "Elipsa."
-      ],
-      [
-        4,
-        "Co je apostrofa?",
-        "oslovení nepřítomné osoby nebo věci",
-        [
-          "rozhovor postav",
-          "popis krajiny",
-          "rým"
-        ],
-        "Apostrofa."
-      ],
-      [
-        4,
-        "Co je řečnická otázka?",
-        "otázka, na kterou se nečeká odpověď",
-        [
-          "otázka v dialogu",
-          "název kapitoly",
-          "rým"
-        ],
-        "Řečnická otázka."
-      ],
-      [
-        4,
-        "Co je travestie?",
-        "komické přepracování vážného díla",
-        [
-          "překlad",
-          "recenze",
-          "životopis"
-        ],
-        "Travestie."
-      ],
-      [
-        5,
-        "Co je aluze?",
-        "nepřímý odkaz na jiné dílo nebo událost",
-        [
-          "přímá citace",
-          "recenze",
-          "životopis"
-        ],
-        "Aluze."
-      ],
-      [
-        5,
-        "Co je palimpsest?",
-        "text napsaný přes starší vrstvu",
-        [
-          "překlad",
-          "recenze",
-          "životopis"
-        ],
-        "Palimpsest."
-      ],
-      [
-        5,
-        "Co je katarze?",
-        "očištění diváka soucitem a strachem",
-        [
-          "rozuzlení děje",
-          "název žánru",
-          "rým"
-        ],
-        "Katarze – Aristoteles."
-      ],
-      [
-        5,
-        "Co je mimesis?",
-        "napodobení skutečnosti v umění",
-        [
-          "vymýšlení",
-          "hodnocení",
-          "překlad"
-        ],
-        "Mimesis."
-      ],
-      [
-        5,
-        "Co je fokalizace?",
-        "hledisko, z něhož je příběh vyprávěn",
-        [
-          "rým",
-          "žánr",
-          "název díla"
-        ],
-        "Fokalizace."
-      ],
-      [
-        5,
-        "Co je naratologie?",
-        "nauka o vyprávění",
-        [
-          "nauka o verši",
-          "nauka o žánrech",
-          "nauka o překladu"
-        ],
-        "Naratologie."
-      ],
-      [
-        5,
-        "Co je verologie?",
-        "nauka o verši",
-        [
-          "nauka o vyprávění",
-          "nauka o žánrech",
-          "nauka o překladu"
-        ],
-        "Verzologie."
-      ],
-      [
-        5,
-        "Co je textologie?",
-        "nauka o vzniku a úpravách textu",
-        [
-          "nauka o verši",
-          "nauka o vyprávění",
-          "nauka o žánrech"
-        ],
-        "Textologie."
-      ],
-      [
-        5,
-        "Co je kánon v literatuře?",
-        "soubor děl považovaných za vrcholná",
-        [
-          "seznam knihoven",
-          "cenzurní seznam",
-          "seznam autorů"
-        ],
-        "Kánon."
-      ],
-      [
-        5,
-        "Co je avantgarda?",
-        "umělecký směr hledající nové formy",
-        [
-          "návrat k tradici",
-          "náboženské umění",
-          "lidové umění"
-        ],
-        "Avantgarda."
-      ],
-      [
-        5,
-        "Co je dekadence?",
-        "směr s pocity úpadku a pesimismu",
-        [
-          "směr s optimismem",
-          "lidové umění",
-          "naučná literatura"
-        ],
-        "Dekadence."
-      ],
-      [
-        5,
-        "Co je expresionismus?",
-        "směr zdůrazňující silný citový výraz",
-        [
-          "realistický popis",
-          "návrat k antice",
-          "naučný text"
-        ],
-        "Expresionismus."
-      ]
+      [3,"Co je metonymie?","přenesení pojmenování na základě věcné souvislosti",["srovnání pomocí „jako“","zveličení","opakování"],"Ve větě „čtu Čapka“ zastupuje jméno autora jeho dílo."],
+      [3,"Co je refrén?","opakující se úsek písně nebo básně",["první verš básně","název básně","rým"],"V refrénu se vrací stejný nebo mírně obměněný text, často mezi slokami."],
+      [3,"Co je volný verš?","verš bez pevně stanoveného metrického schématu",["pravidelný rým","sonet","haiku"],"Volný verš má vlastní rytmus a může užít i rým, ale nepodléhá pravidelnému metru."],
+      [3,"Jaké je základní schéma daktylu v přízvučné poezii?","trojslabičná stopa se silnou první pozicí",["dvojslabičná stopa","čtyřslabičná stopa","verš bez rytmu"],"Na jednu silnou pozici v daktylu navazují dvě slabé."],
+      [3,"Jaké je základní schéma trocheje v přízvučné poezii?","dvojslabičná stopa se silnou první pozicí",["přízvuk na druhé slabice","trojslabičná stopa","verš bez rytmu"],"Po silné pozici následuje slabá, tedy opačně než u jambu."],
+      [3,"Který z pojmů označuje básnickou stopu, nikoli obor zkoumající otisky prstů?","daktyl",["daktyloskopie","epika","kronika"],"Daktyl je tříslabičná stopa. Podobně znějící daktyloskopie se týká otisků prstů."],
+      [3,"Co je žánr?","typ díla se společnými znaky, například román nebo pohádka",["autor díla","název díla","nakladatel"],"Žánr je užší kategorie než literární druh. Například román řadíme do epiky."],
+      [4,"Co je pointa?","nečekané rozuzlení na konci",["úvod textu","název díla","popis postavy"],"Pointa je výrazné, často překvapivé zakončení, které objasní smysl anekdoty či příběhu."],
+      [4,"Co je kompozice?","stavba díla a řazení částí",["děj díla","název díla","počet stran"],"Kompozice určuje, jak jsou části uspořádané. Příběh například může začít závěrečnou událostí."],
+      [4,"Co je ich-forma?","vyprávění v první osobě",["vyprávění ve třetí osobě","divadelní replika","báseň"],"V ich-formě používá vypravěč první osobu, například „ocitl jsem se na náměstí“."],
+      [4,"Co je er-forma?","vyprávění ve třetí osobě",["vyprávění v první osobě","divadelní replika","báseň"],"Er-formu poznáme podle třetí osoby, třeba ve větě „ocitl se na náměstí“."],
+      [4,"Co je retrospektiva?","vyprávění s návraty do minulosti",["chronologické vyprávění","popis přírody","dialog"],"V retrospektivě se vyprávění vrátí k něčemu, co se stalo před právě líčenou událostí."],
+      [4,"Co je gradace?","stupňování napětí nebo významu",["zmírňování","opakování","rým"],"Ve spojení „prosí, naléhá, křičí“ se intenzita postupně zvyšuje. Jde o příklad gradace."],
+      [4,"Co je paralela?","souběžné řazení podobných motivů",["protiklad","zveličení","rým"],"Paralela staví vedle sebe obdobné jevy, takže můžeme sledovat jejich podobnost."],
+      [4,"Co je inverze?","neobvyklý slovosled",["rým","opakování","srovnání"],"Inverze úmyslně mění běžné pořadí slov, například kvůli rytmu nebo zdůraznění."],
+      [4,"Co je elipsa?","vynechání slova, které si čtenář domyslí",["opakování slova","zveličení","rým"],"V otázce „Ty taky?“ lze podle situace doplnit chybějící sloveso, například „jdeš“."],
+      [4,"Co je apostrofa?","oslovení nepřítomné osoby nebo věci",["rozhovor postav","popis krajiny","rým"],"V obratu „Ó moře, promluv!“ se mluvčí obrací k moři, jako by mohlo odpovědět."],
+      [4,"Co je řečnická otázka?","otázka, na kterou se nečeká odpověď",["otázka v dialogu","název kapitoly","rým"],"Řečnická otázka zpravidla vyjadřuje přesvědčení nebo zdůrazňuje myšlenku, místo aby žádala informaci."],
+      [4,"Co je travestie?","komické přepracování vážného díla",["překlad","recenze","životopis"],"Travestie ponechává známý obsah, ale převádí jej do výrazně nižšího, komického stylu."],
+      [5,"Co je aluze?","nepřímý odkaz na jiné dílo nebo událost",["přímá citace","recenze","životopis"],"Aluze je narážka. Její plný význam pozná ten, kdo zná odkazované dílo nebo událost."],
+      [5,"Co původně označoval termín palimpsest?","rukopis psaný na materiál po odstranění staršího textu",["překlad","recenze","životopis"],"Na pergamen se po seškrábání či smytí původního textu mohlo psát znovu. Někdy zůstaly stopy obou vrstev."],
+      [5,"Co se v tradičním výkladu Aristotelovy teorie tragédie rozumí katarzí?","očištění diváka soucitem a strachem",["rozuzlení děje","název žánru","rým"],"Podle tohoto výkladu vede prožitek soucitu a strachu při sledování tragédie k citovému očištění."],
+      [5,"Co je mimesis?","napodobení skutečnosti v umění",["vymýšlení","hodnocení","překlad"],"V teorii umění označuje mimésis napodobení nebo zobrazení skutečnosti."],
+      [5,"Co je fokalizace?","hledisko, podle něhož se vybírá, co z příběhu vnímáme",["rým","žánr","název díla"],"Fokalizace souvisí s otázkou „číma očima děj vidíme“, nikoli pouze s tím, kdo mluví."],
+      [5,"Co je naratologie?","nauka o vyprávění",["nauka o verši","nauka o žánrech","nauka o překladu"],"Naratologie zkoumá, jak funguje vyprávění, například jak zachází s časem či vypravěčem."],
+      [5,"Co je versologie?","nauka o verši",["nauka o vyprávění","nauka o žánrech","nauka o překladu"],"Versologie zkoumá stavbu verše, jeho rytmus, rým i členění do slok."],
+      [5,"Co je textologie?","nauka o vzniku a úpravách textu",["nauka o verši","nauka o vyprávění","nauka o žánrech"],"Textologie zkoumá vznik a proměny textu, porovnává různá znění a pomáhá připravit vydání díla."],
+      [5,"Co je kánon v literatuře?","soubor děl považovaných v určité kultuře za zásadní",["seznam knihoven","cenzurní seznam","seznam autorů"],"Literární kánon je výběr uznávaných děl, který se může s dobou a prostředím měnit."],
+      [5,"Co je avantgarda?","souhrnné označení pro průkopnické směry hledající nové formy",["návrat k tradici","náboženské umění","lidové umění"],"Umělecká avantgarda bývá spojována s experimentem a odmítáním zavedených postupů."],
+      [5,"Co je dekadence?","směr s pocity úpadku a pesimismu",["směr s optimismem","lidové umění","naučná literatura"],"V dekadenci se často objevuje únava, pocit životního zmaru a zájem o neobvyklé podoby krásy."],
+      [5,"Co je expresionismus?","směr zdůrazňující silný citový výraz",["realistický popis","návrat k antice","naučný text"],"Expresionismus může pro vystižení silných vnitřních prožitků záměrně deformovat obraz skutečnosti."]
     ],
     "lit-p-hrdinove-a-autori": [
       [
