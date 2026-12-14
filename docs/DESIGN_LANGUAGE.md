@@ -296,6 +296,8 @@ Course navigation, level links, catalog actions and test controls share the home
 
 Course test panels use navy and cream, letter badges on answer choices and visible focus rings. After grading, a selected correct choice gets a mint check and a selected wrong choice gets a coral cross. The feedback below each question shows the correct answer and explanation.
 
+Do not show standalone, noninteractive companion greetings. Feedback-only companions appear during a real reaction with no reserved slot at rest. Keep interactive guides, settings, and lesson instructions.
+
 ### Kid-friendly answer feedback (2026-12-05)
 
 Every quiz-style answer in course games, the daily quiz and the Runner boss question goes through `AnswerFeedback` (`src/components/arena/AnswerFeedback.tsx`, styles in `answer-feedback.css`, copy in `src/i18n/answer-feedback.ts` for all eight locales). A correct answer gets a short rotating cheer, a mint voxel-cube badge that pops and a small burst of voxel confetti. A wrong answer is never scolding: a calm coral "almost" line, the right answer in gold, a "Why it works" box with the course explanation, and a reassurance line. Questions and explanations keep their course level (up to maturita); only the framing is friendlier. Fast games (Blitz, Treasure, Defense, Sorting, True/False) use the compact variant. The phrase is seeded by question id so it does not flicker between renders. `QuestionCard` answer tiles have colour-coded letter badges (gold, sky, coral, mint), ✓/✗ marks, a pop on the right answer and a short shake on a wrong pick. Only transform and opacity animate; both motion preferences turn it off; forced colours hide the confetti.

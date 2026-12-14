@@ -265,7 +265,9 @@ export function DailyChallenges({
         </div>
       </div>
 
-      <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale} light settings={false}/></div>
+      {cue.kind !== "idle" && (
+        <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale} light settings={false}/></div>
+      )}
       {tabsMode && (
         <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.title}>
           {sections.map((s) => (

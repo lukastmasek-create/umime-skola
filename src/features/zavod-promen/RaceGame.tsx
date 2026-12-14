@@ -540,7 +540,7 @@ function RaceStage({ run, onAgain, onSettings }: { run: Run; onAgain: () => void
 
             {feedback && (
               <div className={`zp-feedback ${feedback.event.correct ? "is-right" : "is-wrong"}`} role="status" key={feedback.id}>
-                <CourseCompanion cue={cue} avatarOverride={run.settings.avatar} light settings={false}/>
+                {cue.kind !== "idle" && <CourseCompanion cue={cue} avatarOverride={run.settings.avatar} light settings={false}/>}
                 <strong>{feedback.event.correct ? T.right : T.wrong}</strong>
                 {!feedback.event.correct && (
                   <>
@@ -654,7 +654,9 @@ function Results({
           <p className="zp-kicker">{T.finishTitle}</p>
           <h2 ref={titleRef} id="zp-result-title" tabIndex={-1} className={`zp-result-place ${medal}`}>{T.resultPlace(result.place)}</h2>
         </header>
-        <div className="companion-inline-slot center"><CourseCompanion cue={cue} avatarOverride={avatarId} light settings={false}/></div>
+        {cue.kind !== "idle" && (
+          <div className="companion-inline-slot center"><CourseCompanion cue={cue} avatarOverride={avatarId} light settings={false}/></div>
+        )}
         <dl className="game-result-stats">
           <div>
             <dt>{T.resultTime}</dt>

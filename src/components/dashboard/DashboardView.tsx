@@ -147,7 +147,9 @@ export function DashboardView({
       <div className="dash-main">
         <Hero t={t} locale={locale} me={me} name={displayName} ready={!!account} guest={guest} snap={s} achievementsDone={achievementsDone} auth={auth} />
 
-        <div className="dashboard-companion-slot"><CourseCompanion cue={cue} welcome={cue.sequence===0} locale={locale} light settings={false} /></div>
+        {cue.kind !== "idle" && (
+          <div className="dashboard-companion-slot"><CourseCompanion cue={cue} locale={locale} light settings={false} /></div>
+        )}
         <div className={`dash-layout${guest ? " dash-layout--guest" : ""}`}>
           <div className="dash-primary">
             <h2 className="sr-only">{t.destinations}</h2>

@@ -45,8 +45,8 @@
 .sx-tasks .course-companion-copy { max-width: none; line-height: var(--lh-snug); }
 .sx-tasks :is(.course-companion-name, .course-companion-message) { font-size: var(--type-ui); }
 @container sx-content (width >= 56rem) {
-  .profile-page.sx .sx-tasks { grid-template-columns: minmax(0, 1fr) 19rem; }
-  .sx-tasks > .sx-task-header { grid-column: 1; }
+  .profile-page.sx .sx-tasks:has(> .companion-inline-slot) { grid-template-columns: minmax(0, 1fr) 19rem; }
+  .sx-tasks:has(> .companion-inline-slot) > .sx-task-header { grid-column: 1; }
   .sx-tasks > .companion-inline-slot { grid-column: 2; }
 }
 
