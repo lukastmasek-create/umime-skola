@@ -1,9 +1,13 @@
 "use client";
 
 import { CourseCompanion, useCompanionController } from "@/components/CourseCompanion";
+import { ArcadeLandscape } from "@/components/arena/ArcadeLandscape";
+import { ArcadeRecall, type ArcadeMistake } from "@/components/arena/ArcadeRecall";
+import "@/components/arena/arcade-recall.css";
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 import { Icon } from "@/components/Icon";
 import { getAnswerFeedbackText, pickPhrase } from "@/i18n/answer-feedback";
+import { arcadeRecall } from "@/i18n/arcade-recall";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { Hourglass, RotateCcw } from "lucide-react";
@@ -272,7 +276,7 @@ export function SpaceQuizGame({
   const explainSinceRef = useRef(0);
   const nextStepRef = useRef<() => void>(() => {});
   const engineRef = useRef<QuizEngine | null>(null);
-  const handlersRef = useRef<{ onHit: (c: boolean) => void; onMiss: () => void; onDamage: () => void; onPick: () => void }>({
+  const handlersRef = useRef<{ onHit: (c: boolean, picked: number) => void; onMiss: () => void; onDamage: () => void; onPick: () => void }>({
     onHit: () => {},
     onMiss: () => {},
     onDamage: () => {},
@@ -284,7 +288,7 @@ export function SpaceQuizGame({
   const [hintOut, setHintOut] = useState<number[] | null>(null);
   const hintUsedRef = useRef(false);
   // Otázky, u kterých hráč chyboval: na konci se ukážou k zopakování a jde je procvičit.
-  const [mistakes, setMistakes] = useState<GameQuestion[]>([]);
+  const [mistakes, setMistakes] = useState<ArcadeMistake[]>([]);
   const [asked, setAsked] = useState(0);
   const [run, setRun] = useState<GameQuestion[]>([]);
   const [phase, setPhase] = useState<Phase>("intro");
@@ -341,7 +345,7 @@ export function SpaceQuizGame({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const callbacks = {
-      onHit: (_i: number, correct: boolean) => handlersRef.current.onHit(correct),
+      onHit: (index: number, correct: boolean) => handlersRef.current.onHit(correct, index),
       onMiss: () => handlersRef.current.onMiss(),
       onDamage: () => handlersRef.current.onDamage(),
       onPick: () => handlersRef.current.onPick(),
@@ -423,9 +427,10 @@ export function SpaceQuizGame({
 
   // Chybná otázka se na konci kola ještě jednou objeví (nejvýš dvakrát za kolo): opakování učí.
   const repeatsLeftRef = useRef(0);
-  function noteMistake(q: GameQuestion | undefined) {
+  function noteMistake(q: GameQuestion | undefined, picked?: number) {
     if (!q || mistakes.some((m) => m.prompt === q.prompt)) return;
-    setMistakes((list) => (list.some((m) => m.prompt === q.prompt) ? list : [...list, q]));
+    const selected = picked !== undefined && picked !== q.correctIndex && q.options[picked] ? picked : undefined;
+    setMistakes((list) => (list.some((m) => m.prompt === q.prompt) ? list : [...list, { ...q, picked: selected }]));
     if (!endless && repeatsLeftRef.current > 0) {
       repeatsLeftRef.current -= 1;
       const again = prepareRun([q], 1)[0];
@@ -522,6 +527,8 @@ export function SpaceQuizGame({
   function finishRun(survived: boolean) {
     companion.emit(survived ? "complete" : "incorrect");
     reportAnswers();
+    // Release the engine's window-level Space/Enter bindings for keyboard review.
+    engineRef.current?.setRunning(false);
     engineRef.current?.loadQuestion([], 0, {
       fireCooldown: isGalaxy ? SPACE_FIRE_COOLDOWN : BASE_FIRE_COOLDOWN,
       alienSpeedFactor: 1,
@@ -608,7 +615,7 @@ export function SpaceQuizGame({
     pauseToggleRef.current = () => (paused ? resumeGame() : pauseGame());
     pausedRef.current = paused;
     handlersRef.current = {
-      onHit: (correct) => {
+      onHit: (correct, picked) => {
         if (isMine) {
           const q = run[qIndex];
           recordAnswer(q?.id, correct);
@@ -627,7 +634,7 @@ export function SpaceQuizGame({
             return;
           }
           // Špatná odpověď nic nestojí: přijde další otázka pro stejné políčko.
-          noteMistake(q);
+          noteMistake(q, picked);
           setCombo(0);
           setFlash("❌");
           window.setTimeout(() => setFlash(null), 900);
@@ -661,7 +668,7 @@ export function SpaceQuizGame({
           enterExplain();
           return;
         }
-        noteMistake(run[qIndex]);
+        noteMistake(run[qIndex], picked);
         const remaining = lives - 1;
         setLives(remaining);
         setCombo(0);
@@ -816,6 +823,11 @@ export function SpaceQuizGame({
     };
   }, [containGameScroll, countdown]);
   const showExplanation = phase === "explain" && question && resolved;
+  // Use the original option text, never the old letter: repeats reshuffle answers.
+  const prior = showExplanation && resolved.kind === "correct"
+    ? mistakes.find(m => m.id === question.id && m.prompt === question.prompt &&
+        m.options[m.correctIndex] === question.options[question.correctIndex])
+    : undefined;
   const lastQuestion = qIndex + 1 >= run.length;
   const runTotal = phase === "intro" ? Math.min(runLength(level), source.length) : run.length;
   const displayedLives = phase === "intro" ? DIFFICULTIES[difficulty].lives + upgrades.life : Math.max(lives, 0);
@@ -850,12 +862,13 @@ export function SpaceQuizGame({
 
   const intro = phase === "intro" && (
     <div className={`fs-intro flex flex-col gap-3 ${isGalaxy ? "items-start" : "items-center justify-center bg-[var(--surface)] p-4 text-center"}`}>
-      {!isGalaxy && <span aria-hidden className="arena-emoji shrink-0">{emoji}</span>}
+      {!isGalaxy && <ArcadeLandscape game={game} energy={1} />}
       <section
         className={isGalaxy ? "galaxy-instructions" : "game-instructions w-full max-w-prose text-start"}
         tabIndex={isGalaxy ? 0 : undefined}
         aria-labelledby={isGalaxy ? promptId : undefined}
       >
+        {isGalaxy && <ArcadeLandscape game={game} energy={1} />}
         <h2 id={isGalaxy ? promptId : undefined} className={isGalaxy ? "type-h4" : "mb-2"}>{ui.howTo}</h2>
         <p className="text-sm">{t.intro}</p>
         <p className="mt-2 text-sm text-[var(--muted)]">⌨️ {t.controls}</p>
@@ -942,7 +955,14 @@ export function SpaceQuizGame({
         points={resolved.kind === "correct" ? resolved.pts : undefined}
         seed={question.id ?? question.prompt}
         showWhyOnCorrect
-      />
+      >
+        {prior?.picked !== undefined && prior.options[prior.picked] !== question.options[question.correctIndex] && (
+          <p className="arcade-compare">
+            {arcadeRecall.inRound[locale]}: <del>{prior.options[prior.picked]}</del>{" "}
+            <span aria-hidden="true">→ </span>{fbText.rightAnswer}: <strong>{question.options[question.correctIndex]}</strong>
+          </p>
+        )}
+      </AnswerFeedback>
       {autoContinuing && (
         <div
           className="h-2 overflow-hidden rounded-full bg-[var(--surface-muted)]"
@@ -1037,9 +1057,10 @@ export function SpaceQuizGame({
       data-contain-game-scroll={containGameScroll || undefined}
     >
       <div className="refresh-game-hud flex flex-wrap items-center justify-between gap-2">
-        <div className="fs-title">
+        <div className="fs-title arcade-horizon-title">
+          <ArcadeLandscape game={game} compact energy={phase === "intro" ? 1 : Math.min(1, combo / 3)} />
           <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-            {emoji} {t.title}
+            {t.title}
           </h1>
           <p className="text-sm text-[var(--muted)]">{courseTitle}</p>
         </div>
@@ -1241,6 +1262,11 @@ export function SpaceQuizGame({
               </GameResultStat>
             )}
           </dl>
+          {mistakes.length > 0 ? (
+            <ArcadeRecall game={game} locale={locale} mistakes={mistakes} />
+          ) : completed && asked > 0 ? (
+            <ArcadeLandscape game={game} energy={1} />
+          ) : null}
           <div className="game-result-next">
             <div className="arcade-round-controls">
               <DifficultyPicker t={t} value={difficulty} onChange={setDifficulty} />
