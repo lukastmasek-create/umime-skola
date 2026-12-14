@@ -1,5 +1,17 @@
 /* Shared catalog controls keep the primary-school treatment and follow the category accent. */
 .course-catalog {
+  /* The forest and subject artwork are dark in both themes. Keep the ink
+     and surfaces together here, without changing the rest of the site. */
+  color-scheme: dark;
+  --foreground: #fff2d4;
+  --muted: #dce3f1;
+  --brand-600: #c4deff;
+  --surface: #102940;
+  --surface-muted: #18395a;
+  --edge: #52749b;
+  --shadow-ink: #071226;
+  --focus-ring: #ffd86b;
+  color: var(--foreground);
   --catalog-accent-hover: #ffda70;
   --catalog-accent-edge: #9c710b;
   --catalog-accent-top: #ffd868;

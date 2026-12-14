@@ -188,7 +188,7 @@ export default async function CategoryPage({
       {subjectItems.filter((item) => !item.active).map(({ backgroundSrc }) => (
         <link key={backgroundSrc} rel="preload" as="image" href={backgroundSrc} media="(any-hover: hover) and (any-pointer: fine)" fetchPriority="low" />
       ))}
-      {!selectedSubject && <PageBackdrop variant="night-forest" />}
+      {!selectedSubject && <PageBackdrop variant="night-forest" tone="dark" />}
       <div className="sb-bg" aria-hidden>
         {selectedSubject && (
           // eslint-disable-next-line @next/next/no-img-element
