@@ -107,9 +107,11 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
   const [sections, setSections] = useState<{ label: string; el: HTMLElement }[] | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const pressedBackdrop = useRef(false);
 
   const show = useCallback(() => {
     returnFocus.current = document.activeElement as HTMLElement | null;
+    pressedBackdrop.current = false;
     setExpanded(null);
     setSections(null);
     setOpenPath(pathname ?? "");
@@ -282,7 +284,18 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
       aria-label={t.menu}
       className="shortcut-overlay"
       onPointerDown={(e) => {
-        if (e.target === e.currentTarget) close();
+        if (e.isPrimary) pressedBackdrop.current = e.button === 0 && e.target === e.currentTarget;
+      }}
+      onPointerCancel={(e) => {
+        if (e.isPrimary) pressedBackdrop.current = false;
+      }}
+      onClick={(e) => {
+        // A drag between the backdrop and the panel can dispatch a click on their common ancestor.
+        const releasedOnBackdrop = e.target === e.currentTarget
+          && e.currentTarget.ownerDocument.elementFromPoint(e.clientX, e.clientY) === e.currentTarget;
+        const dismiss = pressedBackdrop.current && e.detail > 0 && releasedOnBackdrop;
+        pressedBackdrop.current = false;
+        if (dismiss) close();
       }}
     >
       <div className="shortcut-layout" onKeyDown={onArrow}>
