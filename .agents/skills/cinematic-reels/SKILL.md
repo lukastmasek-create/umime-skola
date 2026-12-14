@@ -12,6 +12,8 @@ description: Produce or revise premium Czech 3D product-film reels for Učíme s
 - Match the motion to how the object works. A switch compresses along its travel, settles, and returns once. A hinged cover stays pinned at the spine; the page bends, follows the hinge, and lands before the label needs to be read. Use a rack focus or matched framing to direct attention, not gratuitous camera shake or repetitive bounce.
 - Make the first second striking, but carry the same palette, material language and shot logic through the whole reel. Use Czech kinetic type for a question, a proof beat and a short CTA. Let typography settle in time to read on a phone, including with audio muted.
 
+- For a more cinematic ending, give the logo a background tied to the object it follows (graphite and cool rim light for the key; navy cloth and warm brass for the book). If an impact is wanted, use one short synced pressure pulse and low hit, then settle the logo, CTA and URL. Avoid repeated strobing or moving the text while the viewer reads it.
+
 ## Two proven stories
 
 - **Kód na hraní:** graphite switch macro → one press → match the illuminated `<h1>` into the actual line walkthrough at `/cs/code` → read what it does → fill the short exercise → reveal the genuine “Jupí, splněno!” state → “Zkus si to.” The guided `#editor` is for explanations, not free editing. Show actual editable output only if captured from `#cviceni` → **Volný editor**.
