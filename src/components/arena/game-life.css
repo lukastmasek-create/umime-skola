@@ -237,19 +237,24 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-content: center;
   flex-wrap: wrap;
-  gap: .3rem;
+  gap: .25rem .45rem;
+  min-inline-size: 0;
   max-inline-size: 100%;
-  min-block-size: 2.25rem;
-  padding: .18rem .25rem .18rem .45rem;
+  min-block-size: 2.75rem;
+  padding: .3rem .38rem .3rem .625rem;
   border: 2px solid color-mix(in srgb, var(--run) 70%, var(--game-ink));
-  border-radius: var(--classic-chip-cut, 4px);
+  border-radius: var(--classic-cut, 6px);
   corner-shape: notch;
   background: linear-gradient(110deg, color-mix(in srgb, var(--run) 13%, var(--game-ink)), var(--game-ink));
   color: var(--foreground);
   box-shadow: inset 0 2px #ffffff18, 0 3px var(--game-ink);
-  font: 720 var(--type-ui)/1.2 var(--font-sans);
+  font: 700 var(--type-ui)/1.4 var(--font-sans);
   overflow-wrap: anywhere;
+}
+@media (max-width: 479px) {
+  .glife-combo { padding-inline: .4rem; }
 }
 /* Finishing can replace the last feedback card. Results use the game's
    recorded totals, not a possibly incomplete run of visual feedback. */
@@ -275,13 +280,15 @@
 }
 .glife-combo-n {
   position: relative;
-  min-inline-size: 2.1rem;
+  min-inline-size: calc(2ch + .9rem);
   max-inline-size: 100%;
-  padding: .12rem .25rem;
+  padding: .2rem .45rem;
+  border-radius: var(--classic-chip-cut, 4px);
+  corner-shape: notch;
   background: var(--run);
   color: var(--game-ink);
   box-shadow: inset 0 2px #ffffff68, inset 0 -2px #07122640;
-  font: 850 1.125rem/1.2 var(--font-sans);
+  font: 800 1.125rem/var(--lh-snug) var(--font-sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: normal;
   text-shadow: none;
@@ -297,6 +304,8 @@
     inset: -2px;
     pointer-events: none;
     border: 2px solid var(--game-gold);
+    border-radius: inherit;
+    corner-shape: inherit;
     box-shadow: 0 0 0 2px #ff8a6b80;
     animation: glife-level-up .52s ease-out both;
   }

@@ -186,10 +186,16 @@
   .cb-match .ttt-cell:enabled:hover::before { content: "X"; color: var(--game-sky); opacity: .48; }
 }
 
-/* Treasure's two stages are text, not additional controls. */
-.game-page .cb-steps { font-size: 1rem; text-align: start; gap: .4rem 1rem; }
+/* Match each step to its active panel, not to the unrelated tile numbers. */
+.cb-treasure { --step-accent: var(--game-sky); }
+.cb-treasure[data-phase="dig"] { --step-accent: var(--game-gold); }
+.cb-treasure .cb-panel,
+.cb-treasure[data-phase="dig"] .cb-grid { border-color: var(--step-accent); }
+.game-page .cb-steps { --cue: var(--step-accent); font-size: 1rem; text-align: start; gap: .4rem 1rem; }
+.cb-steps .cb-badge { flex: none; white-space: nowrap; }
 .cb-steps > span { display: flex; align-items: center; gap: .5rem; min-inline-size: 0; }
 .cb-steps > span:not([aria-current]) { --cue: var(--faint); color: var(--muted); font-weight: 600; }
+.cb-treasure[data-phase="dig"] .cb-steps > span:first-child { --cue: var(--game-mint); color: var(--cue); }
 @container cb (max-width: 24rem) {
   .cb-steps > span { flex-basis: 100%; }
 }

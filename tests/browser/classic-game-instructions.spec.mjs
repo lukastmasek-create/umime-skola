@@ -63,7 +63,6 @@ for (const options of [
     await expect(help).toHaveAttribute("aria-expanded", "true");
     await expect(controls).toBeVisible();
     await expect(help).toBeFocused();
-    await expect(controls.locator(".classic-companion-motion")).toBeDisabled();
     await help.press("Enter");
     await expect(controls).toBeHidden();
     await back.focus();
@@ -81,26 +80,31 @@ for (const options of [
   });
 }
 
-test("Word search keeps the companion animation preference without the idle card", async ({ page }) => {
+test("Correct answer events raise the streak without mounting a companion", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.addInitScript(() => {
-    localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
-    localStorage.setItem("motion", "on");
-    localStorage.setItem("umime:companion-animation", "on");
-  });
-  await page.goto("/cs/kurzy/zakladni/zlomky/kurz/1/hra/osmismerka");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.goto("/cs/kurzy/zakladni/zlomky/kurz/1/hra/milionar");
   const stage = page.locator(".glife");
-  const controls = stage.locator(".classic-guide-toggle");
-  await controls.press("Enter");
-  const animations = stage.getByRole("button", { name: "Animace společníka" });
-  await expect(animations).toHaveAttribute("aria-pressed", "true");
-  await animations.press("Enter");
-  await expect(animations).toBeFocused();
-  await expect(animations).toHaveAttribute("aria-pressed", "false");
   await stage.locator(".classic-guide-start").press("Enter");
-  await expect(stage.locator(".cw-search")).toBeVisible();
+  await expect(stage.locator("header.game-instructions")).toBeVisible();
+  await expect(stage.locator(".glife-combo-n")).toHaveText("0");
+  await stage.evaluate((host) => {
+    const observer = new MutationObserver((records) => {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node instanceof Element && (node.matches(".course-companion") || node.querySelector(".course-companion"))) {
+            host.dataset.companionAppeared = "true";
+          }
+        }
+      }
+    });
+    observer.observe(host, { subtree: true, childList: true });
+    for (let i = 0; i < 3; i++) {
+      window.dispatchEvent(new CustomEvent("umime:game-answer", { detail: { ok: true } }));
+    }
+  });
+  await expect(stage.locator(".glife-combo-n")).toHaveText("3");
   await expect(stage.locator(".course-companion")).toHaveCount(0);
-  await controls.press("Enter");
-  await expect(animations).toHaveAttribute("aria-pressed", "false");
+  await expect(stage).not.toHaveAttribute("data-companion-appeared", "true");
 });

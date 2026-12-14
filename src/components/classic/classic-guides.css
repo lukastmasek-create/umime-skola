@@ -197,7 +197,7 @@
   flex: 1 1 18rem;
 }
 
-.classic-guide-stage :is(.classic-guide-toggle, .classic-companion-motion) {
+.classic-guide-stage .classic-guide-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -225,7 +225,7 @@
   transform: translateY(-.1rem) rotate(45deg);
 }
 
-.classic-guide-stage :is(.classic-guide-toggle, .classic-companion-motion):enabled:is(:hover, :focus-visible) {
+.classic-guide-stage .classic-guide-toggle:enabled:is(:hover, :focus-visible) {
   border-color: var(--classic-accent);
 }
 
@@ -253,70 +253,70 @@
   scroll-margin-block-end: .75rem;
 }
 
-.classic-guide-preference {
-  margin-block-start: .45rem;
-  padding-block-start: .45rem;
-  border-block-start: 1px solid var(--classic-rim);
-}
-
-.classic-guide-stage .classic-companion-motion::before {
-  content: "";
-  flex: none;
-  inline-size: 1rem;
-  block-size: 1rem;
-  border: 2px solid currentColor;
-  background: var(--game-ink);
-}
-
-.classic-guide-stage .classic-companion-motion[aria-pressed="true"]::before {
-  background: currentColor;
-  clip-path: polygon(0 42%, 18% 42%, 18% 58%, 36% 58%, 36% 40%, 54% 40%, 54% 22%, 72% 22%, 72% 4%, 100% 4%, 100% 34%, 82% 34%, 82% 52%, 64% 52%, 64% 70%, 46% 70%, 46% 90%, 18% 90%, 18% 72%, 0 72%);
-}
-
-.classic-guide-stage .classic-companion-motion:disabled {
-  color: var(--faint);
-  border-style: dashed;
-  cursor: not-allowed;
-}
-
 /* Place labels and counters in distinct wells. Pop only the value, never the outer frame. */
 .classic-guide-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem;
+  gap: .55rem;
 }
 
 .classic-guide-stat {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
-  min-block-size: 2.25rem;
+  gap: .625rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
   max-inline-size: 100%;
-  padding: .2rem .25rem .2rem .55rem;
+  padding: .3rem .38rem .3rem .75rem;
   border: 1px solid var(--classic-rim);
   border-radius: var(--classic-cut);
   corner-shape: notch;
   box-shadow: inset 0 2px #ffffff16, 0 2px var(--game-ink);
   background: var(--classic-wash);
   color: var(--muted);
-  font: 650 var(--type-ui)/var(--lh-snug) var(--font-sans);
+  font: 650 var(--type-ui)/1.4 var(--font-sans);
   overflow-wrap: anywhere;
 }
 
 .classic-guide-stat strong {
   flex: none;
+  min-inline-size: 2.35rem;
   max-inline-size: 60%;
-  padding: .1rem .4rem;
+  padding: .2rem .55rem;
   color: var(--classic-accent);
   background: var(--game-ink);
   border-radius: var(--classic-chip-cut);
   corner-shape: notch;
   box-shadow: inset 0 2px #030816;
-  font-weight: 850;
+  text-align: center;
+  font-weight: 760;
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
 
 .classic-guide-stat .glife-stat { max-inline-size: 100%; }
+
+/* Use both columns before adding another row. Let an intact value move below
+   a long label instead of squeezing both into half a phone. */
+@media (max-width: 479px) {
+  .classic-guide-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .classic-guide-stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .classic-guide-stat {
+    flex-wrap: wrap;
+    place-content: center;
+    gap: .25rem .45rem;
+    padding: .3rem .4rem;
+    text-align: center;
+  }
+  .classic-guide-stat > span {
+    hyphens: auto;
+    text-wrap: balance;
+  }
+  .classic-guide-stat strong { max-inline-size: 100%; }
+}
 
 /* Feedback keeps its right/wrong colours; neutral result tiles follow the same arena. */
 .classic-guide-stage :is(.afb, .afb-why, .classic-practice, .classic-practice button, .classic-practice input) {
@@ -330,11 +330,63 @@
   font-size: var(--type-ui);
 }
 
-.game-page .classic-guide-stage .game-result-stats > * {
-  --stat-accent: var(--classic-accent);
+/* Centre the label/value pair as a unit: a longer neighbouring label must
+   never push the value down to the far edge of the card. */
+.classic-guide-stage .game-result .game-result-stats {
+  container: classic-results / inline-size;
 }
 
-.game-page .classic-guide-stage :is(.classic-guide-toggle, .classic-companion-motion, .classic-guide-start, .classic-guide-live h1):focus-visible,
+.classic-guide-stage .game-result .game-result-stats > div {
+  --stat-accent: var(--classic-accent);
+  align-content: center;
+  justify-items: center;
+  gap: .3rem;
+  padding: .5rem .625rem;
+  border: 1px solid var(--classic-rim);
+  border-block-start: 2px solid var(--stat-accent);
+  border-radius: var(--classic-cut);
+  background: var(--classic-wash);
+  text-align: center;
+  font: 650 var(--type-ui)/1.35 var(--font-sans);
+}
+
+.classic-guide-stage .game-result .game-result-stats > :only-child {
+  inline-size: min(100%, 14rem);
+  justify-self: center;
+}
+
+.classic-guide-stage .game-result .game-result-stats dt {
+  hyphens: auto;
+  text-wrap: balance;
+}
+
+.classic-guide-stage .game-result .game-result-stats dd {
+  min-inline-size: min(100%, 4rem);
+  max-inline-size: 100%;
+  padding: .2rem .55rem;
+  border-radius: var(--classic-chip-cut);
+  corner-shape: notch;
+  color: var(--stat-accent);
+  background: var(--game-ink);
+  box-shadow: inset 0 2px #030816;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+/* When the shared 8.5rem tracks collapse to one, let short metrics sit
+   side by side and keep longer translations free to wrap. */
+@container classic-results (inline-size < 17.65rem) {
+  .classic-guide-stage .game-result .game-result-stats > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: .625rem;
+    padding-block: .35rem;
+  }
+}
+
+.game-page .classic-guide-stage :is(.classic-guide-toggle, .classic-guide-start, .classic-guide-live h1):focus-visible,
 .game-page .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) > :focus-visible {
   outline: 3px solid var(--game-gold);
   outline-offset: 3px;

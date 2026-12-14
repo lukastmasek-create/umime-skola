@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { buildCrossword, stripDiacritics, toWords, type CrossEntry } from "@/lib/classic-games";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { questionColor } from "./question-color";
 import "./classic-words.css";
 
 const WORDS = [5, 6, 7, 8, 10];
@@ -231,9 +232,9 @@ export function Crossword({
               className="cw-item"
               aria-current={!done && active === e}
             >
-              <strong className="cw-index">{e.num}</strong>
-              <span>
-                {e.clue} <span className="cw-length">({e.word.length})</span>
+              <strong className="cw-index" style={{ color: questionColor(e.num) }}>{e.num}</strong>
+              <span className="cw-question">
+                <span>{e.clue} <span className="cw-length">({e.word.length})</span></span>
                 {entryRight(e) && <b className="cw-found fx-pop">✓</b>}
                 {done && !entryRight(e) && <b className="cw-found">{e.word}</b>}
               </span>
@@ -275,7 +276,7 @@ export function Crossword({
           {active && !done && (
             <div className="cw-prompt cw-clue" aria-live="polite">
               <div className="cw-caption">
-                <b className="cw-index">{active.num}</b>
+                <b className="cw-index" style={{ color: questionColor(active.num) }}>{active.num}</b>
                 <span>{active.dir === "across" ? t.cross.across : t.cross.down}</span>
                 <span className="cw-count">{active.word.length} {t.letters}</span>
               </div>
@@ -326,7 +327,7 @@ export function Crossword({
                     data-state={done ? "right" : wrong ? "wrong" : revealed.has(k) ? "hint" : activeCells.has(k) ? "active" : undefined}
                     style={{ gridRow: r + 1, gridColumn: c + 1 }}
                   >
-                    {n !== null && <small>{n}</small>}
+                    {n !== null && <small style={{ color: questionColor(n) }}>{n}</small>}
                     <span className={shown && !done ? "fx-pop" : undefined}>{shown}</span>
                   </button>
                 );

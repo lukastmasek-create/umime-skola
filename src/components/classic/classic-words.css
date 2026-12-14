@@ -72,10 +72,10 @@
 }
 .cw-count { color: var(--foreground); padding-inline: .4rem; }
 .cw-caption .cw-count, .cw-meter .cw-count { margin-inline-start: auto; }
-.cw-caption .cw-index, .cw-item[aria-current="true"] .cw-index {
-  background: var(--game-gold);
-  color: var(--game-ink);
-  border-color: var(--game-gold);
+.cw-index {
+  min-inline-size: 1.65rem;
+  min-block-size: 1.65rem;
+  border-color: currentColor;
 }
 .cw-actions { justify-content: center; gap: .65rem; }
 .cw-actions .btn-bouncy, .cw-typing .btn-bouncy, .cw-round .btn-bouncy {
@@ -114,14 +114,23 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: .45rem;
+  gap: .65rem;
   width: 100%;
+  padding: .6rem .75rem;
   text-align: start;
   border-width: 1px;
   font-size: 1rem;
   font-weight: 600;
+  line-height: 1.55;
 }
-.cw-item > span { padding-block-start: .1rem; }
+/* A solved answer stays together and drops below the clue before squeezing it. */
+.cw-question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-block-size: 1.65rem;
+  gap: .45rem .8rem;
+}
 .cw-length { font-variant-numeric: tabular-nums; color: var(--muted); }
 .cw-item[aria-current="true"] {
   border-color: var(--game-gold);
@@ -136,7 +145,7 @@
   background: var(--game-mint);
   font-weight: 800;
 }
-.cw-found { margin-inline-start: .3rem; max-width: calc(100% - .3rem); }
+.cw-found { padding: .2rem .55rem; line-height: 1.35; }
 .cw-layout :is(button,input):focus-visible, .cw-round button:focus-visible, .cw-fill :is(button,input):focus-visible {
   outline: 3px solid var(--game-gold);
   outline-offset: 2px;
@@ -186,7 +195,15 @@
   box-shadow: inset 0 2px #ffffff17, inset 0 -2px #00000026;
 }
 .cw-board .cw-cell > span { font-size: min(1.25rem, 78cqi); }
-.cw-board .cw-cell > small { position: absolute; top: 4%; left: 6%; font-size: clamp(8px, 35cqi, .7rem); }
+.cw-board .cw-cell > small {
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  padding-inline: .04em;
+  background: var(--game-ink);
+  font-size: min(74cqi, clamp(8px, 35cqi, .7rem));
+  font-variant-numeric: tabular-nums;
+}
 .cw-board .cw-cell > small + span { font-size: min(1.15rem, 78cqi); align-self: end; padding-bottom: 4cqi; }
 .cw-cross .cw-cell { min-height: 1.55rem; }
 .cw-cross .cw-cell:has(small) { grid-template-rows: minmax(0, 1fr); }
@@ -274,9 +291,9 @@
   background: var(--game-ink);
   border: 2px solid var(--edge);
 }
-.cw-row[data-state="right"] .cw-index { color: var(--game-mint); border-color: var(--game-mint); }
+.cw-sentence .cw-index { margin-inline-end: .25rem; }
 .cw-row[data-state="wrong"] .cw-solution { background: var(--game-coral); }
-.cw-row[data-state="wrong"] :is(.cw-gap, .cw-typing input, .cw-index), .cw-retry {
+.cw-row[data-state="wrong"] :is(.cw-gap, .cw-typing input), .cw-retry {
   border-color: var(--game-coral);
   color: var(--danger);
 }

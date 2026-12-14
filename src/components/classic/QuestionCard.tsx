@@ -1,6 +1,6 @@
 "use client";
 
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import type { Shuffled } from "@/lib/classic-games";
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
 
@@ -18,6 +18,7 @@ export function QuestionCard({
   disabled = false,
   votes,
   promptRef,
+  promptBadge,
   numbered = false,
   feedback = true,
   feedbackNote,
@@ -30,21 +31,23 @@ export function QuestionCard({
   disabled?: boolean;
   votes?: number[];
   promptRef?: Ref<HTMLHeadingElement>;
+  promptBadge?: ReactNode;
   numbered?: boolean;
   feedback?: boolean;
   feedbackNote?: string;
   compactFeedback?: boolean;
 }) {
   const promptClass = "refresh-game-prompt text-lg font-bold wrap-anywhere sm:text-xl";
+  const prompt = promptBadge ? <>{promptBadge}<span>{q.prompt}</span></> : q.prompt;
   const revealed = picked !== null;
   const answeredRight = revealed && picked === q.correct;
   return (
     <div className="flex flex-col gap-2">
       {promptRef ? (
         <h2 ref={promptRef} tabIndex={-1} className={`${promptClass} scroll-mt-24 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))]`}>
-          {q.prompt}
+          {prompt}
         </h2>
-      ) : <p className={promptClass}>{q.prompt}</p>}
+      ) : <p className={promptClass}>{prompt}</p>}
       {q.image && (
         // eslint-disable-next-line @next/next/no-img-element
         <img loading="lazy" decoding="async" src={q.image} alt="" className="max-h-40 w-auto max-w-full self-start rounded-xl border border-[var(--border)] object-contain" />

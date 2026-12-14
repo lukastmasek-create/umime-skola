@@ -140,7 +140,7 @@ export function Treasure({
         <div className="cb-play cb-treasure" data-phase={phase}>
           <h2 className="cb-cue cb-steps" ref={cue} tabIndex={-1}>
             <span aria-current={phase === "question" ? "step" : undefined}>
-              <span className="cb-badge">1</span>{t.treasure.question}
+              <span className="cb-badge">1{phase === "dig" && " ✓"}</span>{t.treasure.question}
             </span>
             <span aria-current={phase === "dig" ? "step" : undefined}>
               <span className="cb-badge">2</span>{t.quiz.pickTile}

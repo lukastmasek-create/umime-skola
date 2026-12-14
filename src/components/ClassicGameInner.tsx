@@ -26,7 +26,6 @@ import { TrueFalse } from "./classic/TrueFalse";
 import { WordSearch } from "./classic/WordSearch";
 import { ClassicControls, ClassicGoal, ClassicSessionContext } from "./classic/shared";
 import { GameLife } from "./arena/GameLife";
-import { CompanionMotionControl } from "./CourseCompanion";
 import "./classic/classic-guides.css";
 
 // Give related games a deliberate palette, independent of catalog ordering.
@@ -102,9 +101,7 @@ export function ClassicGameInner({
             {ui.start}
             <kbd aria-hidden="true">Enter</kbd>
           </button>
-          <ClassicControls label={t.controlsLabel} controls={t.controls[game]}>
-            <CompanionMotionControl locale={locale} />
-          </ClassicControls>
+          <ClassicControls label={t.controlsLabel} controls={t.controls[game]} />
         </div>
       </GameLife>
     );
@@ -116,7 +113,7 @@ export function ClassicGameInner({
       newBestLabel: ui.newBest, bestLabel: ui.bestSoFar,
       controlsLabel: t.controlsLabel, controls: t.controls[game], guideHeading,
     }}>
-      <GameLife tone={CLASSIC_TONES[game]} emoji={emoji} started className="classic-guide-stage">
+      <GameLife tone={CLASSIC_TONES[game]} emoji={emoji} className="classic-guide-stage">
         <ClassicGameBody t={backLabel ? { ...t, back: `← ${backLabel}` } : t} game={game} questions={questions} difficulty={difficulty} backHref={backHref} />
       </GameLife>
     </ClassicSessionContext.Provider>

@@ -6,9 +6,9 @@ import type { ClassicText } from "@/i18n/classic";
 import { buildWordSearch, formatTime, toWords } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor } from "./shared";
+import { questionColor } from "./question-color";
 import "./classic-words.css";
 
-const COLORS = ["#ffc933", "#8fd0ff", "#ff9ec7", "#7ee0b0", "#c9b8ff", "#ffb07a", "#9be37f", "#7fe3e3"];
 type Cell = [number, number];
 
 // Úsečka mezi dvěma políčky, jen když leží na řádku, sloupci nebo úhlopříčce.
@@ -56,7 +56,10 @@ export function WordSearch({
   const size = grid.length;
 
   const foundCells = new Map<string, string>();
-  found.forEach((wi, n) => placed[wi].cells.forEach(([r, c]) => foundCells.set(`${r},${c}`, COLORS[n % COLORS.length])));
+  found.forEach((wi) => {
+    const color = questionColor(wi + 1);
+    placed[wi].cells.forEach(([r, c]) => foundCells.set(`${r},${c}`, color));
+  });
   const selection = anchor && cur ? lineCells(anchor, cur) : [];
   const selected = new Set(selection.map(([r, c]) => `${r},${c}`));
 
@@ -192,7 +195,7 @@ export function WordSearch({
           <div className="cw-play">
             <div className="cw-prompt cw-clue" aria-live="polite">
               <div className="cw-caption">
-                <b className="cw-index">{clue + 1}</b>
+                <b className="cw-index" style={{ color: questionColor(clue + 1) }}>{clue + 1}</b>
                 <span className="cw-count">{placed[clue].word.length} {t.letters}</span>
               </div>
               <strong>{placed[clue].clue}</strong>
@@ -249,8 +252,8 @@ export function WordSearch({
             )}
             <ol className="cw-list">
               {placed.map((p, i) => {
-                const n = found.indexOf(i);
-                const isFound = n >= 0;
+                const color = questionColor(i + 1);
+                const isFound = found.includes(i);
                 return (
                   <li key={p.word}>
                     <button
@@ -263,12 +266,12 @@ export function WordSearch({
                         board.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus({ preventScroll: true });
                         board.current?.parentElement?.scrollIntoView({ block: "nearest" });
                       }}
-                      style={isFound ? { borderColor: COLORS[n % COLORS.length] } : undefined}
+                      style={isFound ? { borderColor: color } : undefined}
                     >
-                      <strong className="cw-index">{i + 1}</strong>
-                      <span>
-                        {p.clue} <span className="cw-length">({p.word.length})</span>
-                        {isFound && <b className="cw-found" style={{ background: COLORS[n % COLORS.length] }}>✓ {p.word}</b>}
+                      <strong className="cw-index" style={{ color }}>{i + 1}</strong>
+                      <span className="cw-question">
+                        <span>{p.clue} <span className="cw-length">({p.word.length})</span></span>
+                        {isFound && <b className="cw-found" style={{ background: color }}>✓ {p.word}</b>}
                       </span>
                     </button>
                   </li>

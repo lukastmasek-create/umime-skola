@@ -13,7 +13,6 @@ import { getAvatarModel } from "@/lib/avatars3d";
 import { useAccount } from "@/lib/use-account";
 import { GameResultStat } from "@/components/arena/GameResultStat";
 import { GameStreak } from "@/components/arena/GameLife";
-import { CompanionMotionControl } from "@/components/CourseCompanion";
 import { emitGameLifecycle } from "@/components/arena/game-life-bus";
 
 // Která hra, kurz a obtížnost se hraje: FinishCard podle toho ukládá osobní rekord.
@@ -56,7 +55,7 @@ export function ClassicGoal({ locale, intro }: { locale: Locale; intro: string }
   return <><strong>{lead}</strong>{rest && <span className="classic-guide-tail">{rest}</span>}</>;
 }
 
-export function ClassicControls({ label, controls, children }: { label: string; controls: string; children?: ReactNode }) {
+export function ClassicControls({ label, controls }: { label: string; controls: string }) {
   const [open, setOpen] = useState(false);
   const controlsId = useId();
   const panel = useRef<HTMLDivElement>(null);
@@ -70,7 +69,6 @@ export function ClassicControls({ label, controls, children }: { label: string; 
       </button>
       <div id={controlsId} ref={panel} className="classic-guide-controls" hidden={!open}>
         {controls}
-        {open && children && <div className="classic-guide-preference">{children}</div>}
       </div>
     </>
   );
@@ -95,9 +93,7 @@ function ClassicGuideHeader({ title, intro, session }: { title: string; intro: s
     <header className="game-instructions classic-guide-live">
       <h1 ref={heading} tabIndex={-1} aria-describedby={goalId}>{title}</h1>
       <p id={goalId}><ClassicGoal locale={session.locale} intro={intro} /></p>
-      <ClassicControls label={session.controlsLabel} controls={session.controls}>
-        <CompanionMotionControl locale={session.locale} />
-      </ClassicControls>
+      <ClassicControls label={session.controlsLabel} controls={session.controls} />
     </header>
   );
 }

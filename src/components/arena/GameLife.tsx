@@ -3,26 +3,15 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { getClassicText } from "@/i18n/classic";
 import type { Locale } from "@/i18n/config";
-import { CourseCompanion, useCompanionController } from "@/components/CourseCompanion";
 import type { ArenaTone } from "@/lib/games";
 import { prefersReducedMotion } from "@/lib/motion";
 import { onGameAnswer, onGameLifecycle } from "./game-life-bus";
 import "./game-life.css";
 
 // Oživení klasických her (stejný pocit jako u akčních her typu Stínový bojovník nebo Matematický běh):
-// za hrou se vznášejí voxelové kostičky, dole běží pixelová krajina s kamarádem (avatar hráče, host
-// dostane avatar podle hry), který se raduje nebo se lekne. Správná odpověď vystřelí kostičky z místa
+// za hrou se vznášejí voxelové kostičky, dole běží pixelová krajina. Správná odpověď vystřelí kostičky z místa
 // kliknutí a roste kombo, špatná zatřese plochou. Ovládání her se nemění; vrstva jen poslouchá signál
 // z game-life-bus. Obě nastavení omezeného pohybu vypnou animace i výbuchy.
-
-const GUEST_BUDDY: Record<ArenaTone, string> = {
-  quiz: "owl",
-  race: "fox",
-  gold: "pirate",
-  streak: "robot",
-  survival: "knight",
-  teams: "astronaut",
-};
 
 const CUBE_COLORS = ["#ffc933", "#7ee0b0", "#8fd0ff", "#ff8a6b", "#b49cff", "#fff2d4"];
 const DRIFT = Array.from({ length: 14 }, (_, i) => i);
@@ -70,20 +59,17 @@ export function GameLife({
   tone,
   className = "",
   contentClassName = "",
-  started = false,
   children,
 }: {
   tone: ArenaTone;
   emoji: string;
   className?: string;
   contentClassName?: string;
-  started?: boolean;
   children: ReactNode;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const fx = useRef<HTMLDivElement>(null);
   const lastPoint = useRef<{ x: number; y: number } | null>(null);
-  const {cue,emit} = useCompanionController();
   const [combo, setCombo] = useState(0);
 
   useEffect(() => {
@@ -110,15 +96,12 @@ export function GameLife({
     };
   }, []);
 
-  useEffect(() => { if(started)emit("start"); }, [started,emit]);
   useEffect(() => {
     const offLifecycle = onGameLifecycle((event) => {
       if (event === "start") setCombo(0);
-      emit(event);
     });
     const off = onGameAnswer(({ ok }) => {
       setCombo((c) => (ok ? c + 1 : 0));
-      emit(ok ? "correct" : "incorrect");
       if (prefersReducedMotion()) return;
       const host = stage.current;
       const layer = fx.current;
@@ -136,7 +119,7 @@ export function GameLife({
       off();
       offLifecycle();
     };
-  }, [emit]);
+  }, []);
 
   return (
     <div ref={stage} className={`arena-stage glife ${className}`} data-arena={tone}>
@@ -164,11 +147,6 @@ export function GameLife({
 
       <div className={`glife-content ${contentClassName}`}>
         <StreakContext.Provider value={combo}>{children}</StreakContext.Provider>
-        {started && cue.kind !== "idle" && cue.kind !== "start" && (
-          <div className="glife-reaction">
-            <CourseCompanion cue={cue} guestAvatar={GUEST_BUDDY[tone]} settings={false} light />
-          </div>
-        )}
       </div>
 
       <div ref={fx} className="glife-fx" aria-hidden="true" />

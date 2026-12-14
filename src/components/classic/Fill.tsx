@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, normalizeAnswer, shuffle, toGaps, type Gap } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { questionColor } from "./question-color";
 import "./classic-words.css";
 
 const ROWS = 6;
@@ -152,7 +153,7 @@ export function Fill({
               return (
                 <li key={g.id ?? i} className="card cw-row" data-state={state}>
                   <div className="cw-sentence">
-                    <strong className="cw-index">{i + 1}</strong>{" "}
+                    <strong className="cw-index" style={{ color: questionColor(i + 1) }}>{i + 1}</strong>{" "}
                     {g.before && <span>{g.before}</span>}
                     {r.done ? (
                       <b className="cw-solution fx-pop">{r.ok ? "✓" : "↺"} {r.revealed ? g.answer : r.value}</b>

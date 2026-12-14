@@ -6,10 +6,16 @@ import { formatTime, shuffle, shuffleQuestion, type Shuffled } from "@/lib/class
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
 import { QuestionCard } from "./QuestionCard";
+import { questionColor } from "./question-color";
 import { useQuizPrompt } from "./QuizPlay";
 
 const LADDER = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000];
 const SAFE = [3, 6]; // jistý bod po 3. a 6. správně zodpovězené otázce
+
+// Use the ladder position, not the deck offset: skipping keeps the same step.
+function StepBadge({ step, decorative }: { step: number; decorative?: boolean }) {
+  return <span className="quiz-step" aria-hidden={decorative} style={{ color: questionColor(step) }}>{step}</span>;
+}
 
 // Hlas publika: správná odpověď má obvykle převahu, na těžších otázkách menší.
 function audience(q: Shuffled, level: number, hidden: number[]): number[] {
@@ -180,7 +186,12 @@ export function Millionaire({
                 {t.mil.skip}
               </button>
             </div>
-            {q && <QuestionCard q={q} promptRef={prompt} picked={picked} hidden={hidden} onPick={pick} votes={votes} />}
+            {q && (
+              <QuestionCard
+                q={q} promptRef={prompt} picked={picked} hidden={hidden} onPick={pick} votes={votes}
+                promptBadge={<StepBadge step={level + 1} decorative />}
+              />
+            )}
             <div className="quiz-bank">
               <span>{t.mil.safe}: <strong>{safePoints}</strong></span>
               {level > 0 && (
@@ -204,7 +215,7 @@ export function Millionaire({
                   aria-current={isNow ? "step" : undefined}
                   data-cleared={i < level}
                 >
-                  <span className="quiz-step">{i + 1}</span>
+                  <StepBadge step={i + 1} />
                   <span>
                     {amount}
                     {isSafe && <span className="quiz-lock" role="img" aria-label={t.mil.safe} title={t.mil.safe} />}
