@@ -15,7 +15,7 @@ export const profileShopText = {
   ),
   catalog: tr8("Nabídka", "Catalogue", "Katalog", "Каталог", "Каталог", "カタログ", "Catálogo", "Catalogue"),
   rest: tr8("Celý obchod", "Full shop", "Zum ganzen Shop", "Весь магазин", "Весь магазин", "ショップ全体", "Toda la tienda", "Toute la boutique"),
-  search: tr8("Hledat zboží", "Search items", "Artikel suchen", "Найти предмет", "Шукати предмети", "アイテムを検索", "Buscar artículos", "Rechercher"),
+  search: tr8("Hledat zboží", "Search items", "Artikel suchen", "Найти предмет", "Шукати", "アイテムを検索", "Buscar artículos", "Rechercher"),
   reset: tr8("Zrušit filtry", "Clear filters", "Filter zurücksetzen", "Сбросить фильтры", "Скинути фільтри", "絞り込みを解除", "Borrar filtros", "Effacer les filtres"),
   empty: tr8("Nic jsme nenašli.", "No items found.", "Keine Artikel gefunden.", "Ничего не найдено.", "Нічого не знайдено.", "アイテムが見つかりませんでした。", "No se encontraron artículos.", "Aucun article trouvé."),
   more: tr8("Zobrazit další", "Show more", "Mehr anzeigen", "Показать ещё", "Показати ще", "もっと見る", "Ver más", "Voir plus"),

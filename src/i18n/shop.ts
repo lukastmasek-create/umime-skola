@@ -59,7 +59,7 @@ const cs: ShopText = {
   needPoints: "Chybí {n} bodů",
   bought: "Koupeno: {name}",
   tagNew: "Novinka",
-  tagPopular: "Oblíbené",
+  tagPopular: "Populární",
   errors: {
     owned: "Tohle už vlastníš.",
     "not-enough-points": "Nemáš dost bodů z učení.",
