@@ -1,5 +1,6 @@
 import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import "@/components/game-entry.css";
+import "@/components/escape/escape-room-layout.css";
 import { notFound } from "next/navigation";
 import { EscapeRoom } from "@/components/escape/EscapeRoom";
 import { ROOMS, ROOM_DIFFICULTY, escapeTimeLimit, getEscape } from "@/lib/escape/rewards";
@@ -25,7 +26,7 @@ export default async function EscapeRoomPage({
 
   return (
     <GamePageScenery variant="keep">
-      <div className="game-shell">
+      <div className="game-shell escape-room-route">
         <FullscreenFrame locale={locale as Locale} backHref={`/${locale}/unikovky`} backLabel={t.ui.backToRooms}>
           <header className="escape-briefing">
             <h1 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>

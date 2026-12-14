@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import "../game-entry.css";
+import "./live-room.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { fmt, getLiveText, type LiveText } from "@/i18n/live";
 import { tr8, type Locale } from "@/i18n/config";
@@ -143,7 +144,7 @@ export function LiveRoom({ locale, pin }: { locale: Locale; pin: string }) {
 
   return (
     <div className="fs-classic">
-      <div className="arena-stage refresh-game-shell w-full p-3 sm:p-6" style={{ minHeight: "70vh" }} data-arena={view.mode.toLowerCase()}>
+      <div className="arena-stage refresh-game-shell lr-room w-full" data-arena={view.mode.toLowerCase()}>
         {identity.kind === "host" ? (
           <HostView locale={locale} t={t} view={view} identity={identity} serverNow={serverNow} />
         ) : (

@@ -39,11 +39,7 @@ function OptionButton({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`settings-choice btn-bouncy px-4 py-2 text-sm font-medium ${
-        active
-          ? "bg-[var(--brand-fill)] text-white"
-          : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
-      }`}
+      className="settings-choice"
     >
       {children}
     </button>
@@ -232,7 +228,7 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
             <h2 className="mb-4 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
               {dict.settings.language}
             </h2>
-            <div className="flex flex-wrap gap-2">
+            <div className="settings-languages">
               {locales.map((l) => (
                 <OptionButton key={l} active={l === locale} onClick={() => switchLanguage(l)}>
                   {localeFlags[l]} {localeNames[l]}
@@ -247,7 +243,7 @@ export function SettingsForm({ locale, dict }: { locale: Locale; dict: Dictionar
 
       <p
         aria-hidden="true"
-        className={`text-sm font-medium text-[var(--brand-600)] transition-opacity ${
+        className={`settings-saved text-sm font-bold ${
           saved ? "opacity-100" : "opacity-0"
         }`}
       >

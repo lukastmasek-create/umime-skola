@@ -131,7 +131,7 @@ export function SchoolPicker({ locale }: { locale: Locale }) {
             {current && (
               <button
                 onClick={leave}
-                className="text-xs font-semibold text-[var(--danger)] hover:underline"
+                className="settings-caution"
               >
                 {t.leave}
               </button>

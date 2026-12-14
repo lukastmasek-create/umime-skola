@@ -350,7 +350,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
 
   // Řada teček s místnostmi: hotové, aktuální a zbývající.
   const stepper = (
-    <ol className="flex items-center gap-1.5" aria-label={progressLabel(stage + 1)}>
+    <ol className="escape-room-progress flex flex-wrap items-center gap-1.5" aria-label={progressLabel(stage + 1)}>
       {escape.rooms.map((r, i) => {
         const done = i < stage || (i === stage && (phase === "between" || phase === "won"));
         const current = i === stage && phase === "playing";
@@ -514,7 +514,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
 
   return (
     <div className="escape-voxel-game flex flex-col gap-4">
-      <div className="escape-voxel-panel card flex flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3">
+      <div className="escape-voxel-panel escape-room-hud card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3">
         <div className="flex flex-wrap items-center gap-3">
           {stepper}
           <div className="leading-tight">
@@ -531,7 +531,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
         <div className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm">
           {ui.solvedCount}: <span className="ml-1 font-bold tabular-nums">{solvedHere}/{puzzlesHere}</span>
         </div>
-        <div className="flex min-w-40 flex-1 items-center gap-3 text-sm font-semibold">
+        <div className="escape-room-danger flex flex-1 items-center gap-3 text-sm font-semibold">
           <span>{ui.danger}</span>
           <div className="h-3 flex-1 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
             <div
@@ -598,7 +598,7 @@ export function EscapeRoom({ locale, roomId }: { locale: Locale; roomId: string 
                         onClick={() => handleInventory(id)}
                         title={item.description}
                         aria-pressed={isSelected}
-                        className={`flex w-full flex-wrap items-center gap-3 border-2 px-3 py-2 text-left text-sm font-semibold ${
+                        className={`escape-room-inventory flex w-full flex-wrap items-center gap-3 border-2 px-3 py-2 text-left text-sm font-semibold ${
                           isSelected
                             ? "border-[var(--brand-500)] bg-[var(--brand-50)]"
                             : "border-[var(--edge)] bg-[var(--surface)] hover:bg-[var(--surface-muted)]"

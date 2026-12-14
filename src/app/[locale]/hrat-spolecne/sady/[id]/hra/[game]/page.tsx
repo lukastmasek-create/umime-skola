@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ClassicGame } from "@/components/ClassicGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
 import { isLocale, type Locale } from "@/i18n/config";
-import { getLiveText } from "@/i18n/live";
+import { getGamesUiText } from "@/i18n/games-meta";
 import { canPlay } from "@/lib/game-fit";
 import { getGame, isClassicSlug } from "@/lib/games";
 import { loadOwnSet, poolFor } from "@/lib/set-questions";
@@ -22,7 +22,7 @@ export default async function PlaySetGamePage({ params }: { params: Promise<{ lo
   const pool = poolFor(game.slug, set.items);
   if (!canPlay(game.slug, pool, DIFFICULTY)) notFound();
   const backHref = `/${locale}/hrat-spolecne/sady/${id}`;
-  const backLabel = getLiveText(locale).sets.back;
+  const backLabel = getGamesUiText(locale).classic;
   return (
     <GamePageScenery variant={getGameScenery(game.slug)}>
       <div className="game-shell">

@@ -8,6 +8,7 @@ import { getProToolsText } from "@/i18n/pro-tools";
 import { featureAvailableIn, featureTier, isProFeature } from "@/lib/pro-tools/features";
 import { ProFeatureView } from "@/components/pro/ProFeatureView";
 import { SpaceShell } from "@/components/SpaceShell";
+import "./study-lab.css";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,13 @@ export default async function ProToolPage({ params }: { params: Promise<{ locale
   }
 
   return (
-    <SpaceShell title={f.title} subtitle={f.text} back={{ href: `/${locale}/pro`, label: "UčímePRO" }} full={feature === "doucovatel" && allowed}>
+    <SpaceShell
+      title={f.title}
+      subtitle={f.text}
+      back={{ href: `/${locale}/pro`, label: "UčímePRO" }}
+      full={feature === "doucovatel" && allowed}
+      className={featureTier(feature) ? "" : `study-lab study-${feature}`}
+    >
       {allowed ? (
         <ProFeatureView feature={feature} locale={locale} />
       ) : (

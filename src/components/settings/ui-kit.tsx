@@ -1,17 +1,13 @@
 "use client";
 
-import { headingStyle } from "./ui";
-
 // Řádek nastavení jako karta (stejný vzhled jako karty na úvodní stránce): nadpis + popisek vlevo, ovládací prvek vpravo.
 export function SettingRow({ title, hint, control, children }: { title: string; hint?: string; control?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div className="card refresh-settings-row p-5 sm:p-6">
       <div className="settings-row-head">
-        <div className="min-w-0">
-          <h3 className="text-base font-bold" style={headingStyle}>{title}</h3>
-          {hint && <p className="mt-0.5 text-sm text-[var(--faint)]">{hint}</p>}
-        </div>
-        {control && <div className="min-w-0 max-w-full">{control}</div>}
+        <h2 className="type-h4 font-bold">{title}</h2>
+        {control}
+        {hint && <p className="text-sm text-[var(--faint)]">{hint}</p>}
       </div>
       {children && <div className="mt-5">{children}</div>}
     </div>
@@ -37,13 +33,11 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
 // Karta s náhledem a „radio“ kolečkem pod ním.
 export function PreviewCard({ active, name, value, onChange, label, children }: { active: boolean; name: string; value: string; onChange: () => void; label: string; children: React.ReactNode }) {
   return (
-    <label
-      className={`settings-preview relative flex cursor-pointer min-w-0 flex-col overflow-hidden rounded-2xl border-2 text-left ${active ? "border-[var(--brand-500)]" : "border-[var(--border-soft)] hover:border-[var(--edge)]"}`}
-    >
+    <label className="settings-preview relative flex min-w-0 cursor-pointer flex-col">
       <input type="radio" name={name} value={value} checked={active} onChange={onChange} className="sr-only" />
-      <span className="p-3">{children}</span>
-      <span className={`flex w-full flex-1 items-center gap-2 px-3 py-2.5 text-sm font-medium ${active ? "bg-[var(--brand-50)] text-[var(--brand-600)]" : "text-[var(--foreground)]"}`}>
-        <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${active ? "border-[var(--brand-500)] bg-[var(--brand-fill)] text-white" : "border-[var(--field-border)]"}`}>
+      {children}
+      <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold">
+        <span className="settings-tick grid h-5 w-5 shrink-0 place-items-center border-2">
           {active && (
             <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M2.5 6.5l2.2 2.2L9.5 3.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -56,31 +50,27 @@ export function PreviewCard({ active, name, value, onChange, label, children }: 
   );
 }
 
-// Miniatura okna aplikace pro náhled motivu.
+// Jeden pixelový výhled, pro automatický motiv půl dne a půl noci.
 export function ThemeMini({ mode }: { mode: "light" | "dark" | "split" }) {
-  const pane = (dark: boolean) => (
-    <span className={`flex h-full flex-1 gap-1.5 p-1.5 ${dark ? "bg-[#2b3340]" : "bg-[#f6f6fb]"}`}>
-      <span className={`w-1/5 rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
-      <span className="flex flex-1 flex-col gap-1.5">
-        <span className={`h-2 w-1/2 rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
-        <span className="grid flex-1 grid-cols-2 gap-1.5">
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i} className={`rounded-sm ${dark ? "bg-[#3a4352]" : "bg-[#e7e8f2]"}`} />
-          ))}
-        </span>
-      </span>
-    </span>
+  const view = (night: boolean) => (
+    <svg viewBox="0 0 100 44" preserveAspectRatio="xMidYMid slice" shapeRendering="crispEdges">
+      <path fill={night ? "#20295e" : "#71c7ed"} d="M0 0H100V44H0Z" />
+      <path fill={night ? "#534e91" : "#ffe799"} d="M0 16H100V38H0Z" />
+      <path fill={night ? "#9574b5" : "#ffbc6c"} d="M0 22H100V38H0Z" />
+      {night ? (
+        <path fill="#fff1bc" d="M64 4h3v7h7v3h-2v2h-8v-2h-2V6h2Z M29 5h2v2h-2Z M41 10h2v2h-2Z M55 4h2v2h-2Z M84 9h2v2h-2Z" />
+      ) : (
+        <path fill="#fff9cd" d="M30 4h8v2h2v8h-2v2h-8v-2h-2V6h2Z M55 8h5V6h8v2h5v3H55Z" />
+      )}
+      <path fill={night ? "#393975" : "#4783ad"} d="M0 14H11v3h6v4h5v4h13v-3h5v-4h5v-4h6v4h5v5h5v5h10v-4h6v-5h7v-4h8v-4h8V44H0Z" />
+      <path fill={night ? "#1c2250" : "#215779"} d="M0 20h8v3h9v4h9v4h16v3h18v-3h10v-4h12v-3h9v-3h9V44H0Z" />
+      <path fill={night ? "#101932" : "#163f4b"} d="M0 25h10v5h9v4h9v-4h2v-5h2v5h2v4h2v3h12v2h16v-3h5v-4h2v-5h2v5h2v3h5v-5h10v-6h10V44H0Z" />
+    </svg>
   );
   return (
-    <span className="flex h-24 overflow-hidden rounded-lg border border-black/10" aria-hidden>
-      {mode === "light" && pane(false)}
-      {mode === "dark" && pane(true)}
-      {mode === "split" && (
-        <>
-          {pane(false)}
-          {pane(true)}
-        </>
-      )}
+    <span className="settings-scene" aria-hidden="true">
+      {mode !== "dark" && view(false)}
+      {mode !== "light" && view(true)}
     </span>
   );
 }
@@ -92,7 +82,7 @@ export function SegmentedPills<T extends string>({ name, label, value, options, 
       {options.map((o) => (
         <label
           key={o.id}
-          className={`settings-choice relative inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ${value === o.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
+          className="settings-choice relative inline-flex cursor-pointer items-center"
         >
           <input type="radio" name={name} value={o.id} checked={value === o.id} onChange={() => onChange(o.id)} className="sr-only" />
           <span className="min-w-0 wrap-anywhere">{o.label}</span>

@@ -18,7 +18,7 @@ export function Badge({ name, size = 44, round = false }: { name: string | null 
     <span
       aria-hidden
       className={`inline-flex shrink-0 items-center justify-center border-2 border-[var(--edge)] font-extrabold text-white ${round ? "rounded-full" : "rounded-xl"}`}
-      style={{ width: size, height: size, background: colorOf(name ?? "?"), fontSize: size * 0.4 }}
+      style={{ width: size, height: size, background: `color-mix(in srgb, ${colorOf(name ?? "?")} 62%, #101a36)`, fontSize: size * 0.4 }}
     >
       {initials(name)}
     </span>
@@ -54,7 +54,7 @@ export function SideLayout({ side, children }: { side: ReactNode; children: Reac
   return (
     <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-6">
       <aside className="order-last flex flex-col gap-4 lg:order-none lg:sticky lg:top-24">{side}</aside>
-      <div className="flex min-w-0 flex-col gap-5">{children}</div>
+      <div className="edx-content flex min-w-0 flex-col gap-5">{children}</div>
     </div>
   );
 }
@@ -116,7 +116,7 @@ export function Reorderable({ storageKey, t, className, children }: { storageKey
     save(next);
   };
   const byId = new Map(items.map((i) => [i.id, i]));
-  const btn = "grid size-6 place-items-center rounded-md border border-[var(--edge)] bg-[var(--surface)] text-xs font-bold text-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-30";
+  const btn = "grid size-11 place-items-center rounded-md border border-[var(--edge)] bg-[var(--surface)] text-xs font-bold text-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-30";
 
   return (
     <div className={className}>
@@ -134,7 +134,7 @@ export function Reorderable({ storageKey, t, className, children }: { storageKey
               if (from) moveBefore(from, id);
             }}
           >
-            <div className="absolute -right-2 -top-2 z-10 flex items-center gap-1 rounded-full border border-[var(--edge)] bg-[var(--surface)] px-1 py-0.5 shadow-sm">
+            <div className="edx-order flex flex-wrap items-center justify-end gap-1">
               <span
                 draggable="true"
                 title={t.moveCard}
@@ -145,7 +145,7 @@ export function Reorderable({ storageKey, t, className, children }: { storageKey
                   setDragging(id);
                 }}
                 onDragEnd={() => setDragging(null)}
-                className="cursor-grab select-none px-1 text-sm leading-none text-[var(--muted)]"
+                className="grid size-11 cursor-grab select-none place-items-center px-1 text-sm leading-none text-[var(--muted)]"
               >
                 <Glyph name="grip" className="size-4" />
               </span>
@@ -209,9 +209,9 @@ export function ProgressToast({ message, durationMs = 4000, onDone, closeLabel }
     return () => clearTimeout(id);
   }, [durationMs]);
   return (
-    <div role="status" className="card relative overflow-hidden p-3 pr-10 text-sm font-semibold text-[var(--success-text)]">
+    <div role="status" className="card relative flex items-center justify-between gap-2 overflow-hidden p-3 text-sm font-semibold text-[var(--success-text)]">
       {message}
-      <button type="button" onClick={onDone} aria-label={closeLabel} className="absolute right-2 top-1.5 grid size-6 place-items-center rounded-md text-[var(--muted)] hover:text-[var(--foreground)]">×</button>
+      <button type="button" onClick={onDone} aria-label={closeLabel} className="grid shrink-0 size-11 place-items-center rounded-md text-[var(--muted)] hover:text-[var(--foreground)]">×</button>
       <span aria-hidden className="absolute bottom-0 left-0 h-1 bg-[var(--accent-green)]" style={{ animation: `toast-shrink ${durationMs}ms linear forwards` }} />
     </div>
   );

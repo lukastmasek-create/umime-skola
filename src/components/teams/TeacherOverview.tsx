@@ -3,7 +3,6 @@
 import { Glyph } from "./Glyph";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import NumberFlow from "@number-flow/react";
 import { call } from "./api";
 import { getTeamsOverviewText } from "@/i18n/teams-overview";
 import type { Locale } from "@/i18n/config";
@@ -30,7 +29,7 @@ type Row = {
 type Sort = "name" | "progress" | "score";
 
 const GRADIENT = "linear-gradient(90deg, var(--brand-500), var(--accent-green))";
-const LEVEL_CLS = { ok: "bg-[var(--accent-green)] text-white", watch: "accent-fill", risk: "bg-[var(--danger-fill)] text-white" } as const;
+const LEVEL_CLS = { ok: "accent-fill [--control-accent:var(--accent-green)]", watch: "accent-fill", risk: "bg-[var(--danger-fill)] text-white" } as const;
 
 /** Souhrn pro učitele: čísla přes všechny jeho týmy, tabulka žáků s filtry a řazením a detail žáka. */
 export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id: string; name: string }[] }) {
@@ -111,10 +110,10 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
   );
 
   const kpis = [
-    { label: t.kpi.students, value: <NumberFlow value={stats.students} />, sub: t.hello },
-    { label: t.kpi.done, value: <NumberFlow value={stats.done} />, sub: t.kpi.ofTotal.replace("{n}", String(stats.total || totalAssignments)) },
-    { label: t.kpi.avg, value: stats.avg === null ? "–" : <NumberFlow value={stats.avg} suffix=" %" />, sub: stats.avg === null ? t.kpi.noAvg : "" },
-    { label: t.kpi.late, value: <NumberFlow value={stats.late} />, sub: "" },
+    { label: t.kpi.students, value: stats.students, sub: t.hello },
+    { label: t.kpi.done, value: stats.done, sub: t.kpi.ofTotal.replace("{n}", String(stats.total || totalAssignments)) },
+    { label: t.kpi.avg, value: stats.avg === null ? "–" : `${stats.avg} %`, sub: stats.avg === null ? t.kpi.noAvg : "" },
+    { label: t.kpi.late, value: stats.late, sub: "" },
   ];
   const noResults = locale === "cs" ? "Výběru neodpovídá žádný žák." : "No students match these filters.";
   const levelLabel = (l: Row["level"]) => t.status[l];
@@ -128,9 +127,9 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
   return (
     <section className="refresh-dashboard flex flex-col gap-4" aria-label={t.title}>
       <h2 className="text-xl font-extrabold">{t.title}</h2>
-      <div className="refresh-kpis grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="refresh-kpis edx-metrics grid gap-3">
         {kpis.map((k, index) => (
-          <div key={k.label} data-metric={index} className="card refresh-metric flex flex-col gap-2 p-4">
+          <div key={k.label} data-metric={index} className="card edx-pop refresh-metric flex flex-col gap-2 p-4">
             <p className="text-xs font-semibold text-[var(--muted)]">{k.label}</p>
             <p className="text-3xl font-extrabold leading-none tabular-nums" style={{ fontFamily: "var(--font-heading)" }}>{k.value}</p>
             {k.sub && <p className="text-xs text-[var(--muted)]">{k.sub}</p>}
@@ -151,7 +150,7 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
         </div>
         <input value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder={t.table.search} aria-label={t.table.search} className="rounded-xl border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-2 text-sm" />
         {shown.length === 0 && <p className="refresh-empty" role="status">{noResults}</p>}
-        {shown.length > 0 && <div className="overflow-x-auto">
+        {shown.length > 0 && <div className="overflow-x-auto" role="region" aria-label={t.table.title} tabIndex={0}>
           <table className="refresh-dashboard-table w-full text-left text-sm">
             <thead>
               <tr className="text-xs text-[var(--muted)]">
@@ -173,7 +172,7 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
                   <td className="py-2 pr-2 text-[var(--muted)]">{r.teamName}</td>
                   <td className="w-40 py-2 pr-2"><Progress value={r.done} max={r.total} color={GRADIENT} label={`${r.done}/${r.total}`} /></td>
                   <td className="py-2 pr-2 font-semibold tabular-nums">{r.avg === null ? "–" : `${r.avg} %`}</td>
-                  <td className="py-2"><span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${LEVEL_CLS[r.level]}`}>{levelLabel(r.level)}</span></td>
+                  <td className="py-2"><span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${LEVEL_CLS[r.level]}`}>{levelLabel(r.level)}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -188,8 +187,8 @@ export function TeacherOverview({ locale, teams }: { locale: Locale; teams: { id
               <div className="flex min-w-0 items-center gap-3">
                 <Badge name={open.name} size={44} round />
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-extrabold">{open.name}</p>
-                  <p className="truncate text-sm text-[var(--muted)]">{open.teamName}</p>
+                  <p className="text-lg font-extrabold">{open.name}</p>
+                  <p className="text-sm text-[var(--muted)]">{open.teamName}</p>
                 </div>
               </div>
               <button type="button" autoFocus onClick={() => detailDialog.current?.close()} aria-label={t.detail.close} className="btn-bouncy size-9 shrink-0 bg-[var(--surface)] text-lg font-bold">×</button>

@@ -114,7 +114,7 @@ export function ExamRunner({ locale }: { locale: Locale }) {
             <p className="mb-2 text-sm font-bold">{t.examSubject}</p>
             <div className="flex flex-wrap gap-2">
               {SUBJECTS.map((s) => (
-                <button key={s} type="button" onClick={() => setSubject(s)} className={`btn-bouncy px-4 py-2 text-sm font-bold ${subject === s ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
+                <button key={s} type="button" aria-pressed={subject === s} onClick={() => setSubject(s)} className={`btn-bouncy px-4 py-2 text-sm font-bold ${subject === s ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
                   {t.subjects[s]}
                 </button>
               ))}
@@ -124,7 +124,7 @@ export function ExamRunner({ locale }: { locale: Locale }) {
             <p className="mb-2 text-sm font-bold">{t.examSize}</p>
             <div className="flex flex-wrap gap-2">
               {EXAM_SIZES.map((n) => (
-                <button key={n} type="button" onClick={() => setSize(n)} className={`btn-bouncy px-4 py-2 text-sm font-bold ${size === n ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
+                <button key={n} type="button" aria-pressed={size === n} onClick={() => setSize(n)} className={`btn-bouncy px-4 py-2 text-sm font-bold ${size === n ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
                   {t.examQuestions.replace("{n}", String(n))}
                 </button>
               ))}
@@ -237,6 +237,7 @@ export function ExamRunner({ locale }: { locale: Locale }) {
             <button
               key={i}
               type="button"
+              aria-pressed={answers[q.id] === i}
               onClick={() => setAnswers((a) => ({ ...a, [q.id]: a[q.id] === i ? null : i }))}
               className={`rounded-xl border-2 border-[var(--edge)] px-4 py-3 text-left text-sm font-semibold ${answers[q.id] === i ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}
             >

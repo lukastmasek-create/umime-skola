@@ -147,7 +147,7 @@ export function PlayerView({
   );
   const teamBanner =
     me?.team !== undefined && view.teams ? (
-      <div className="mb-4 flex flex-col gap-2">
+      <div className="flex flex-col gap-2">
         <p className="text-center text-sm font-bold">
           {t.play.youTeam}: <span style={{ color: TEAM_STYLES[me.team].color }}>{TEAM_STYLES[me.team].shape}</span> {teamNames[me.team]}
         </p>
@@ -158,10 +158,10 @@ export function PlayerView({
   // --- Čekárna ---
   if (view.status === "LOBBY") {
     return (
-      <div className="card mx-auto flex max-w-md flex-col items-center gap-3 p-8 text-center">
+      <div className="card lr-wait mx-auto flex max-w-md flex-col items-center gap-3 text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-<img src={`/arena/emblem-${view.mode.toLowerCase()}.webp`} alt="" width={120} height={120} decoding="async" className="arena-emblem" />
-        <p className="font-mono text-4xl font-extrabold tracking-[0.25em]">{view.pin}</p>
+        <img src={`/arena/emblem-${view.mode.toLowerCase()}.webp`} alt="" width={120} height={120} decoding="async" className="arena-emblem" />
+        <p className="refresh-room-pin font-mono font-extrabold" aria-label={view.pin.split("").join(" ")}>{view.pin}</p>
         <h1 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {view.title}
         </h1>
@@ -172,7 +172,6 @@ export function PlayerView({
           </p>
         )}
         {companionView}
-        <span aria-hidden className="space-float text-5xl">⏳</span>
       </div>
     );
   }
@@ -186,7 +185,6 @@ export function PlayerView({
           <h1 className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {t.end.title}
           </h1>
-          {companionView}
           {top && (
             <p className="text-sm text-[var(--muted)]">
               {t.end.winner}: <strong className="text-[var(--foreground)]">{top.name}</strong>
@@ -208,6 +206,7 @@ export function PlayerView({
             {t.end.playAgain}
           </Link>
         </div>
+        {companionView}
         <PrivateRecall key={cards.length} locale={locale} t={t} cards={cards} />
         <div className="card p-5">
           <Leaderboard {...boardProps} limit={10} />
@@ -237,8 +236,6 @@ export function PlayerView({
     return (
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
         {hud(phase)}
-        {companionView}
-        {teamBanner}
         {eliminated && (
           <div role="status" className="card p-4 text-center">
             <p className="text-lg font-extrabold">💀 {t.play.eliminated}</p>
@@ -250,8 +247,8 @@ export function PlayerView({
           <h1 className="refresh-game-prompt text-xl font-bold sm:text-2xl">
             {question.prompt}
           </h1>
-          {!reveal && question.startedAt !== null && question.seconds !== null && <Countdown startedAt={question.startedAt} seconds={question.seconds} now={serverNow} />}
-          <div className="grid gap-3 sm:grid-cols-2">
+          {!reveal && question.startedAt !== null && question.seconds !== null && <Countdown startedAt={question.startedAt} seconds={question.seconds} now={serverNow} label={t.play.timeLeft} />}
+          <div className="lr-options">
             {question.options.map((o, i) => (
               <OptionButton
                 key={i}
@@ -267,7 +264,7 @@ export function PlayerView({
           <div role="status" aria-atomic="true" className={reveal || waiting ? undefined : "absolute"}>
             {waiting && <p className="text-center font-semibold text-[var(--muted)]">{t.play.waitingOthers}</p>}
             {reveal && (
-              <div className="flex flex-col items-center gap-1 rounded-xl p-3 text-center" style={{ background: gotRight ? "var(--accent-green)" : "var(--surface-muted)", color: gotRight ? "#12293b" : "inherit" }}>
+              <div className="lr-feedback flex flex-col items-center gap-1 p-3 text-center" data-correct={gotRight}>
                 <p className="text-xl font-extrabold">{chosen === null ? t.play.timeUp : gotRight ? t.play.correct : t.play.wrong}</p>
                 {gotRight && me && <p className="font-mono font-bold">+{me.lastPoints}</p>}
                 {correctAnswer && (
@@ -280,13 +277,15 @@ export function PlayerView({
             )}
           </div>
         </div>
+        {err}
+        {companionView}
+        {teamBanner}
         {reveal && (
           <div className="card p-5">
             {me && <p className="mb-2 font-bold">{fmt(t.play.rank, { n: me.rank })}</p>}
             <Leaderboard {...boardProps} limit={view.mode === "SURVIVAL" ? 10 : 5} />
           </div>
         )}
-        {err}
       </div>
     );
   }
@@ -302,15 +301,14 @@ export function PlayerView({
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       {hud(phase)}
-      {companionView}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-bold">{view.mode === "RACE" ? t.play.race : view.mode === "STREAK" ? t.play.streakMode : t.play.gold}</span>
         {view.endsAt && <EndsIn endsAt={view.endsAt} now={serverNow} label={t.play.timeLeft} />}
       </div>
       {view.mode === "STREAK" && <p className="text-sm text-[var(--muted)]">{t.play.streakHint}</p>}
       {view.mode === "RACE" && me && (
-        <div className="h-4 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
-          <div className="h-full rounded-full" style={{ width: `${Math.min(100, (me.progress / view.settings.raceTarget) * 100)}%`, background: "var(--brand-500)", transition: "width 0.4s ease" }} />
+        <div className="lr-track">
+          <div className="lr-fill" style={{ transform: `scaleX(${Math.min(1, me.progress / view.settings.raceTarget)})` }} />
         </div>
       )}
 
@@ -343,7 +341,7 @@ export function PlayerView({
           <h1 className="refresh-game-prompt text-xl font-bold sm:text-2xl">
             {shown.prompt}
           </h1>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="lr-options">
             {shown.options.map((o, i) => (
               <OptionButton
                 key={i}
@@ -356,7 +354,7 @@ export function PlayerView({
             ))}
           </div>
           {feedback && (
-            <div className="rounded-xl p-3 text-center" style={{ background: feedback.correct ? "var(--accent-green)" : "var(--surface-muted)", color: feedback.correct ? "#12293b" : "inherit" }}>
+            <div role="status" className="lr-feedback p-3 text-center" data-correct={feedback.correct}>
               <p className="text-lg font-extrabold">
                 {feedback.correct ? t.play.correct : t.play.wrong}
                 {view.mode === "STREAK" && feedback.correct && ` +${feedback.points}`}
@@ -367,6 +365,7 @@ export function PlayerView({
         </div>
       )}
       {err}
+      {companionView}
       <div className="card p-4">
         <Leaderboard {...boardProps} limit={5} />
       </div>

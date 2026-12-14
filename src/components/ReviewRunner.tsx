@@ -10,6 +10,7 @@ import { siteSearch } from "@/i18n/site-search";
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import { tr8, type Locale } from "@/i18n/config";
+import { StudyChoices, StudyProgress } from "./StudyChoices";
 
 const RETRY = tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Попробовать снова", "Спробувати ще раз", "もう一度試す", "Volver a intentar", "Réessayer");
 const RETRYING = tr8("Načítám opakování…", "Loading review…", "Wiederholung wird geladen…", "Загружаем повторение…", "Завантажуємо повторення…", "復習を読み込んでいます…", "Cargando repaso…", "Chargement de la révision…");
@@ -141,7 +142,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   if (load.state === "loading") return <div className="practice-card practice-loading"><CompanionLoading locale={locale}/></div>;
   if (load.state === "error") {
     return (
-      <div className="practice-card flex flex-col items-start gap-3">
+      <div className="study-panel flex flex-col items-start gap-3">
         <p role="alert" className="text-[var(--muted)]" hidden={retrying}>{t.loadError}</p>
         <p role="status" className="text-[var(--muted)]" hidden={!retrying}>{RETRYING[locale]}</p>
         <button
@@ -163,7 +164,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   }
   if (load.state === "guest") {
     return (
-      <div className="practice-card flex flex-col items-start gap-3">
+      <div className="study-panel flex flex-col items-start gap-3">
         <p ref={guestPrompt} tabIndex={-1} className="login-prompt-text scroll-mt-24">{t.loginNeeded}</p>
         <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
           {t.login}
@@ -175,7 +176,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   const { questions, due } = load;
   if (questions.length === 0) {
     return (
-      <div className="practice-card flex flex-col items-start gap-2">
+      <div className="study-panel flex flex-col items-start gap-2">
         <h2 ref={reviewStep} tabIndex={-1} className="type-h3 scroll-mt-24">
           {t.nothingDue}
         </h2>
@@ -218,9 +219,9 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   if (finished) {
     const correct = results.filter((r) => r.correct).length;
     return (
-      <div className="practice-stack">
-        <div className="practice-card flex flex-col items-center gap-2 text-center">
-          <h2 ref={reviewStep} tabIndex={-1} className="type-h2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))] scroll-mt-24 text-[var(--brand-600)]">
+      <div className="practice-stack study-results">
+        <div className="study-panel study-summary flex flex-col items-center gap-2 text-center">
+          <h2 ref={reviewStep} tabIndex={-1} className="type-h2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))] scroll-mt-24 text-[var(--info-text)]">
             {fill(t.summary, `${correct} / ${results.length}`)}
           </h2>
           <p className="text-sm text-[var(--muted)]">{t.summaryHint}</p>
@@ -256,22 +257,24 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
   }
 
   return (
-    <div className="practice-card practice-stack">
-      <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-semibold text-[var(--brand-600)]">
-        <h2 ref={answered ? undefined : reviewStep} tabIndex={-1} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))] scroll-mt-24">
+    <div className="study-panel study-review practice-stack">
+      <div className="study-stats">
+        <h2 ref={answered ? undefined : reviewStep} tabIndex={-1} className="study-label scroll-mt-24">
           {t.question} {index + 1} / {questions.length}
         </h2>
         <span className="text-[var(--muted)]">{fill(t.dueCount, due)}</span>
+        <StudyProgress complete={index + Number(answered)} total={questions.length} />
       </div>
       <p className="text-xs text-[var(--muted)]">{q.courseTitle}</p>
 
       {isTyped ? (
-        <p className="practice-review-prompt">
+        <p className="practice-review-prompt study-prompt">
           {gaps.map((part, i) => (
             <span key={i} className="whitespace-pre-wrap">
               {part}
-              {i < gaps.length - 1 && (
+              {i < gaps.length - 1 && (answered ? (
+                <span className="study-response">{typed[i]}</span>
+              ) : (
                 <input
                   value={typed[i] ?? ""}
                   onChange={(e) =>
@@ -281,41 +284,25 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
                       return nextTyped;
                     })
                   }
-                  disabled={answered}
                   maxLength={24}
-                  aria-label={`${t.question} ${index + 1}`}
+                  aria-label={`${t.question} ${index + 1}${q.answers.length > 1 ? `, ${i + 1} / ${q.answers.length}` : ""}`}
                   autoComplete="off"
                   spellCheck={false}
                   style={{ width: `${Math.max(3, (q.answers[i]?.length ?? 1) + 2)}ch` }}
                 />
-              )}
+              ))}
             </span>
           ))}
         </p>
       ) : (
         <>
-          <p className="practice-review-prompt">{q.prompt}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {q.options.map((option, oi) => (
-              <button
-                key={oi}
-                type="button"
-                disabled={answered}
-                onClick={() => setChoice(oi)}
-                aria-pressed={choice === oi}
-                data-correct={(answered && oi === q.correctIndex) || undefined}
-                data-wrong={(answered && choice === oi && oi !== q.correctIndex) || undefined}
-                className="practice-choice text-start"
-              >
-                {option}
-              </button>
-            ))}
-          </div>
+          <p className="practice-review-prompt study-prompt">{q.prompt}</p>
+          <StudyChoices options={q.options} picked={choice} answer={q.correctIndex} checked={answered} onPick={setChoice} />
         </>
       )}
 
       {answered && (
-        <div className="practice-feedback type-ui" data-correct={checked || undefined}>
+        <div className="study-feedback type-ui" data-correct={checked || undefined}>
           <h2 ref={reviewStep} tabIndex={-1} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))] scroll-mt-24 mb-1 font-bold">{checked ? t.correct : t.wrong}</h2>
           <p className="mb-1">
             <span className="font-semibold">{t.correctAnswer}:</span>{" "}
@@ -324,7 +311,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
           <p className="text-[var(--muted)]">
             <span className="font-semibold">{t.why}:</span> {q.explanation}
           </p>
-          <Link href={`/${locale}/kurzy/${q.courseHref}`} className="mt-2 inline-block text-xs font-semibold text-[var(--brand-600)] hover:underline">
+          <Link href={`/${locale}/kurzy/${q.courseHref}`} className="course-action mt-2">
             {t.openCourse}
           </Link>
         </div>
@@ -342,7 +329,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
             >
               {t.check}
             </button>
-            <kbd className="rounded-md border border-[var(--border-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--muted)]">Enter</kbd>
+            <kbd className="study-enter">Enter</kbd>
           </div>
         ) : (
           <button type="button" onClick={next} className="course-action" data-primary>
@@ -350,6 +337,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
           </button>
         )}
       </div>
+      <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
     </div>
   );
 }

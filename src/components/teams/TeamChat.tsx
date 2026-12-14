@@ -70,12 +70,12 @@ export function TeamChat({ locale, teamId, assignmentId, userId, height = "h-80"
   const dayLabel = (v: string) => (dayKey(v) === new Date().toDateString() ? e.schToday : new Date(v).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" }));
   const hm = (v: string) => new Date(v).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-2">
+    <div className="edx-chat flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <AvatarStack names={people} />
         <Pill>{msgs?.length ?? 0}</Pill>
       </div>
-      <div ref={box} className={`${height} overflow-y-auto rounded-3xl bg-[var(--surface-muted)] p-4`} aria-live="polite">
+      <div ref={box} className={`${height} edx-chat-log overflow-y-auto bg-[var(--surface-muted)] p-3`} aria-live="polite">
         {msgs === null && <p className="text-sm text-[var(--muted)]">{t.loading}</p>}
         {msgs?.length === 0 && <p className="py-6 text-center text-sm text-[var(--muted)]">{t.chatEmpty}</p>}
         <ul className="flex flex-col gap-1">
@@ -87,21 +87,19 @@ export function TeamChat({ locale, teamId, assignmentId, userId, height = "h-80"
             return (
               <li key={m.id} className={grouped ? "" : "mt-2"}>
                 {newDay && <p className="mb-2 mt-1 text-center"><span className="rounded-full bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--muted)]">{dayLabel(m.createdAt)}</span></p>}
-                <div className={`group flex items-end gap-2 ${mine ? "flex-row-reverse" : ""}`}>
-                  <span className={grouped ? "size-8 shrink-0" : "shrink-0"}>{!grouped && <Badge name={m.name} size={32} round />}</span>
-                  <div className={`flex min-w-0 max-w-[80%] flex-col ${mine ? "items-end" : "items-start"}`}>
-                    {!grouped && (
-                      <span className="mb-0.5 px-1 text-xs text-[var(--muted)]">
-                        <b className="text-[var(--foreground)]">{m.name || t.chatAnon}</b>
-                        {m.teacher && <b className="ml-1 rounded-full bg-[var(--brand-50)] px-1.5 text-[var(--brand-700)]">{t.teacherBadge}</b>}
-                      </span>
-                    )}
-                    <span className={`whitespace-pre-wrap break-words px-4 py-2 text-sm ${mine ? "rounded-3xl rounded-br-md bg-[var(--brand-fill)] text-white" : "rounded-3xl rounded-bl-md bg-[var(--surface)]"}`}>{m.text}</span>
-                  </div>
-                  <span className="mb-1 flex shrink-0 items-center gap-1.5 text-xs text-[var(--muted)]">
+                <div className={`flex flex-col gap-1 ${mine ? "items-end" : "items-start"}`}>
+                  {!grouped && (
+                    <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]">
+                      <Badge name={m.name} size={32} round />
+                      <b className="text-[var(--foreground)]">{m.name || t.chatAnon}</b>
+                      {m.teacher && <Pill tone="brand">{t.teacherBadge}</Pill>}
+                    </div>
+                  )}
+                  <span className={`edx-bubble whitespace-pre-wrap px-3 py-2 text-sm ${mine ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)]"}`}>{m.text}</span>
+                  <span className="flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
                     {hm(m.createdAt)}
                     {(mine || mod) && (
-                      <button type="button" onClick={() => remove(m.id)} className="opacity-0 hover:text-[var(--danger)] focus-visible:opacity-100 group-hover:opacity-100" aria-label={t.deleteMsg}><Glyph name="close" className="size-4" /></button>
+                      <button type="button" onClick={() => remove(m.id)} className="grid size-11 place-items-center text-[var(--danger)]" aria-label={t.deleteMsg} title={t.deleteMsg}><Glyph name="close" className="size-4" /></button>
                     )}
                   </span>
                 </div>
@@ -111,8 +109,8 @@ export function TeamChat({ locale, teamId, assignmentId, userId, height = "h-80"
         </ul>
       </div>
       {error && <p className="text-sm font-semibold text-[var(--danger)]">{error}</p>}
-      <form onSubmit={send} className="flex items-center gap-2 rounded-full border border-[var(--field-border)] bg-[var(--surface)] py-1.5 pl-4 pr-1.5">
-        <input value={text} onChange={(ev) => setText(ev.target.value)} maxLength={500} placeholder={t.msgPh} aria-label={t.msgPh} className="min-w-0 flex-1 !border-0 bg-transparent py-1.5 text-sm outline-none" />
+      <form onSubmit={send} className="flex items-center gap-2">
+        <input value={text} onChange={(ev) => setText(ev.target.value)} maxLength={500} placeholder={t.msgPh} aria-label={t.msgPh} className="min-w-0 flex-1 border px-3 py-2 text-sm" />
         <button aria-label={t.send} title={t.send} className="grid size-9 place-items-center rounded-full bg-[var(--brand-fill)] text-white">
           <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z" /></svg>
         </button>

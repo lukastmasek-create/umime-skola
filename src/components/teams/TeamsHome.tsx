@@ -109,14 +109,14 @@ export function TeamsHome({ locale }: { locale: Locale }) {
 
   const dashboard = teams && (
     <>
-      <div className="grid gap-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div className="edx-home-top grid gap-5">
         <div className="flex flex-col gap-5">
           <EdxAssistant locale={locale} teams={teams} urgent={urgent} />
           <EdxProCard locale={locale} />
         </div>
         <EdxProductivity locale={locale} teams={teams} />
       </div>
-      <div className="grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="edx-columns grid items-start gap-5">
         <EdxProgress locale={locale} teams={teams} nextDue={nextDue} />
         <EdxGroupTasks locale={locale} urgent={urgent} />
         <EdxPoints locale={locale} teams={teams} />
@@ -140,7 +140,7 @@ export function TeamsHome({ locale }: { locale: Locale }) {
           ]}
         />
       </aside>
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="edx-content flex min-w-0 flex-col gap-5">
       {error && <p role="alert" className="card p-3 text-sm font-semibold text-[var(--danger)]">{error}</p>}
       {notice && <ProgressToast key={notice} message={notice} onDone={() => setNotice("")} closeLabel={t.closeToast} />}
       {teams === null && <div className="card h-64 animate-pulse bg-[var(--surface-muted)]" aria-hidden />}
@@ -159,12 +159,10 @@ export function TeamsHome({ locale }: { locale: Locale }) {
           ))}
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
             {teams?.map((tm) => {
-              // Barva karty podle naléhavosti (jako priorita v rozvrhu): fialová = po termínu, limetková = brzy končí.
               const tone = tm.overdue > 0 ? "high" : tm.soon > 0 ? "low" : "plain";
-              const toneCls = { high: "!bg-[var(--brand-fill)] text-white [--foreground:#fff] [--muted:#e4d8ff]", low: "!accent-fill", plain: "" }[tone];
               return (
                 <li key={tm.id}>
-                  <Link href={`/${locale}/tymy/${tm.id}`} className={`card flex h-full flex-col items-start gap-3 p-4 hover:-translate-y-0.5 ${toneCls}`}>
+                  <Link href={`/${locale}/tymy/${tm.id}`} data-tone={tone} className="card flex h-full flex-col items-start gap-3 p-4">
                     <span className="flex w-full flex-wrap items-center justify-between gap-2">
                       <Badge name={tm.name} size={44} />
                       <Pill tone={tm.role === "TEACHER" ? "brand" : "good"}>{tm.role === "TEACHER" ? t.teacher : t.student}</Pill>

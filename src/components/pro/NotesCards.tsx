@@ -4,10 +4,10 @@ import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getProToolsText } from "@/i18n/pro-tools";
 import { SaveAsSet } from "./SaveAsSet";
-import { PcardTape } from "@/components/PcardArt";
+import { ProPixelIcon } from "./ProPixelIcon";
+import { errorText, imageToDataUrl, proFetch } from "./api";
 
 const PAPER_COLORS = ["#ffc933", "#ff8a6b", "#8fd0ff", "#7ee0b0"];
-import { errorText, imageToDataUrl, proFetch } from "./api";
 
 type Card = { front: string; back: string };
 
@@ -48,28 +48,31 @@ export function NotesCards({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="grid gap-4">
-      <p className="text-sm text-[var(--muted)]">{t.notesIntro}</p>
-      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={7} maxLength={4000} placeholder={t.notesPlaceholder} className="rounded-xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3 text-sm text-[var(--foreground)] placeholder:text-[var(--faint)] focus:border-[var(--accent-green)]" />
-      <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => void make()} disabled={busy || (text.trim().length < 20 && !photoData)} className="btn-bouncy btn-cta btn-primary btn-lg disabled:opacity-50">
+    <div className="lab-workspace">
+      <div className="lab-intro">
+        <ProPixelIcon name="poznamky" />
+        <p>{t.notesIntro}</p>
+      </div>
+      <textarea aria-label={t.notesPlaceholder} value={text} onChange={(e) => setText(e.target.value)} rows={7} maxLength={4000} placeholder={t.notesPlaceholder} className="lab-notes-input" />
+      <div className="lab-actions">
+        <button type="button" onClick={() => void make()} disabled={busy || (text.trim().length < 20 && !photoData)} className="lab-key lab-primary">
           {busy ? t.thinking : t.notesMake}
         </button>
-        <label className="btn-bouncy btn-secondary btn-lg cursor-pointer">
+        <label className="lab-key">
           {t.notesPhoto}
           <input type="file" accept="image/*" onChange={photo} disabled={busy} className="sr-only" />
         </label>
       </div>
       {photoData && (
-        <div className="flex items-center gap-2">
+        <div className="lab-actions">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async" src={photoData} alt={t.tutorPhotoAlt} className="h-20 rounded-lg border-2 border-[var(--edge)] object-cover" />
-          <button type="button" onClick={() => setPhotoData(null)} className="text-sm font-semibold text-[var(--muted)] underline">
+          <button type="button" onClick={() => setPhotoData(null)} className="lab-key">
             {t.tutorRemovePhoto}
           </button>
         </div>
       )}
-      {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
+      {error && <p role="alert" className="font-semibold text-[var(--danger)]">{error}</p>}
       {cards.length > 0 && (
         <section>
           {title && (
@@ -77,18 +80,24 @@ export function NotesCards({ locale }: { locale: Locale }) {
               {title}
             </h2>
           )}
-          <div className="pcard-pile pcard-pile-wide">
+          <div className="lab-deck">
             {cards.map((c, i) => (
-              <div key={i} className="pcard-slot" style={{ ["--ac" as string]: PAPER_COLORS[i % PAPER_COLORS.length] }}>
-                <button type="button" onClick={() => setFlipped((f) => ({ ...f, [i]: !f[i] }))} className="pcard pcard-static w-full text-left">
-                  <span className="pcard-in pcard-flat min-h-36 justify-center">
-                    <span className="pcard-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                    <span className="pcard-text mb-2 text-xs font-bold uppercase tracking-widest">{flipped[i] ? t.notesBack : t.notesFront}</span>
-                    <span className="pcard-title">{flipped[i] ? c.back : c.front}</span>
-                  </span>
-                  <PcardTape />
-                </button>
-              </div>
+              <button
+                key={i}
+                type="button"
+                aria-pressed={!!flipped[i]}
+                onClick={() => setFlipped((f) => ({ ...f, [i]: !f[i] }))}
+                className="lab-key lab-flip"
+                style={{ ["--foil" as string]: PAPER_COLORS[i % PAPER_COLORS.length] }}
+              >
+                <span className="lab-tab">
+                  <span className="lab-number">{String(i + 1).padStart(2, "0")}</span>
+                  {flipped[i] ? t.notesBack : t.notesFront}
+                </span>
+                {/* Reserve the taller side so turning a card never shifts its neighbours. */}
+                <span className="lab-face" aria-hidden={!!flipped[i]}>{c.front}</span>
+                <span className="lab-face" aria-hidden={!flipped[i]}>{c.back}</span>
+              </button>
             ))}
           </div>
           <div className="mt-3">

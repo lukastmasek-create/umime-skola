@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getProToolsText } from "@/i18n/pro-tools";
+import { ProPixelIcon } from "./ProPixelIcon";
 import { SaveAsSet } from "./SaveAsSet";
 import { errorText, imageToDataUrl, proFetch } from "./api";
 
@@ -38,17 +39,20 @@ export function PhotoTasks({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="grid gap-4">
-      <p className="text-sm text-[var(--muted)]">{t.photoIntro}</p>
-      <label className="btn-bouncy btn-cta btn-primary btn-lg inline-block w-fit cursor-pointer">
+    <div className="lab-workspace">
+      <div className="lab-intro">
+        <ProPixelIcon name="fotka" />
+        <p>{t.photoIntro}</p>
+      </div>
+      <label className="lab-key lab-primary w-fit">
         {busy ? t.thinking : t.photoPick}
         <input type="file" accept="image/*" capture="environment" onChange={pick} disabled={busy} className="sr-only" />
       </label>
-      {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
+      {error && <p role="alert" className="font-semibold text-[var(--danger)]">{error}</p>}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {preview && <img loading="lazy" decoding="async" src={preview} alt="" className="max-h-56 w-fit rounded-xl border-2 border-[var(--edge)]" />}
       {result && (
-        <section className="pcard-slot grid gap-3 rounded-[22px] border-2 border-[var(--ink)] bg-[color-mix(in_srgb,var(--ac)_15%,#1b1a30)] p-5 shadow-[7px_9px_0_rgba(8,8,24,0.55)]" style={{ ["--ac" as string]: "#7ee0b0" }}>
+        <section className="lab-examples grid gap-3">
           {result.task && (
             <p className="text-sm">
               <span className="font-bold">{t.photoTask}: </span>
@@ -63,16 +67,16 @@ export function PhotoTasks({ locale }: { locale: Locale }) {
           )}
           <ol className="grid gap-3">
             {result.examples.map((ex, i) => (
-              <li key={i} className="border-t border-[var(--edge)] pt-3">
-                <p className="font-semibold">
-                  {i + 1}. {ex.question}
+              <li key={i} className="lab-example">
+                <p className="lab-tab font-semibold">
+                  <span className="lab-number">{i + 1}</span> {ex.question}
                 </p>
                 {shown[i] ? (
-                  <p className="mt-1 text-sm text-[var(--success-text)]">
+                  <p className="lab-answer" role="status">
                     {t.correctAnswer}: {ex.answer}
                   </p>
                 ) : (
-                  <button type="button" onClick={() => setShown((s) => ({ ...s, [i]: true }))} className="mt-1 text-sm font-bold text-[var(--brand-600)] hover:underline">
+                  <button type="button" onClick={() => setShown((s) => ({ ...s, [i]: true }))} className="lab-key mt-2">
                     {t.showAnswer}
                   </button>
                 )}

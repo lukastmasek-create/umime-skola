@@ -1,0 +1,253 @@
+/* Private question sets only. Retain the SpaceShell night sky and its guest prompt. */
+.set-desk {
+  --sd-ink: #08142b;
+  --sd-cream: #fff3d8;
+  --sd-blue: #95d8ff;
+  --sd-mint: #91efcf;
+  --sd-gold: #ffda7d;
+  --sd-step: polygon(
+    0 6px, 2px 6px, 2px 4px, 4px 4px, 4px 2px, 6px 2px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 2px, calc(100% - 4px) 2px, calc(100% - 4px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 2px) calc(100% - 6px), calc(100% - 2px) calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) calc(100% - 2px), calc(100% - 6px) calc(100% - 2px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 2px), 4px calc(100% - 2px), 4px calc(100% - 4px), 2px calc(100% - 4px), 2px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}
+
+:root .set-desk:has(.sd-editor),
+.set-desk:has(.sd-editor) > .zone { overflow: clip; }
+.set-desk.space-page > .zone > .lobby-panel:has(.sd-list, .sd-editor, .sd-picker) {
+  padding: clamp(18px, 4vw, 48px) max(14px, (100% - 64rem) / 2) clamp(36px, 6vw, 80px);
+  background: none;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+  color: var(--sd-cream);
+}
+.set-desk.space-page > .zone > .lobby-panel:has(.sd-editor) { padding-inline: max(14px, (100% - 48rem) / 2); }
+.set-desk .lobby-panel:has(.sd-list, .sd-editor, .sd-picker)::before { display: none; }
+.set-desk .lobby-panel:has(.sd-list, .sd-editor, .sd-picker) > h1 {
+  font: 700 var(--type-h1)/var(--lh-heading) var(--font-heading);
+  letter-spacing: var(--display-spacing);
+  color: var(--sd-cream);
+  text-shadow: var(--display-shadow);
+}
+.set-desk .lobby-panel > .mt-8:has(.sd-list, .sd-editor, .sd-picker) { margin-top: 1.15rem; }
+.set-desk :is(.sd-editor, .sd-list, .sd-picker) { --muted: #d3e2f5; --faint: #c0cfe5; }
+.set-desk :is(.sd-editor, .sd-list, .sd-picker) :where(div, fieldset, label, li, button, a) { min-width: 0; }
+
+/* Two stepped layers, leaving the keyboard outline and children unclipped. */
+.set-desk :is(.sd-panel, .sd-action) {
+  --rim: #6181b2;
+  --face: linear-gradient(160deg, #1d385d, #111e3d 78%);
+  position: relative;
+  isolation: isolate;
+  border-radius: 0;
+  color: var(--sd-cream);
+  text-decoration: none;
+}
+.set-desk :is(.sd-panel, .sd-action)::before,
+.set-desk :is(.sd-panel, .sd-action)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -2;
+  clip-path: var(--sd-step);
+  background: linear-gradient(var(--rim), color-mix(in srgb, var(--rim) 48%, var(--sd-ink)) 88%, #050e22);
+}
+.set-desk :is(.sd-panel, .sd-action)::after {
+  z-index: -1;
+  inset: 2px 2px 5px;
+  background: var(--face);
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px #08142b40;
+}
+.set-desk .sd-panel { padding: clamp(14px, 2vw, 22px); }
+.set-desk .sd-action {
+  --rim: #82b8eb;
+  --face: linear-gradient(#2c527c, #1c365d);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 46px;
+  max-width: 100%;
+  padding: .56rem .8rem .7rem;
+  font: 750 var(--type-ui)/var(--lh-snug) var(--font-copy);
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+.set-desk .sd-action svg { flex: none; }
+.set-desk .sd-action[aria-expanded="true"] { --rim: var(--sd-gold); --face: #44375c; color: var(--sd-gold); }
+.set-desk .sd-action.is-primary {
+  --rim: #ffe6a0;
+  --face: linear-gradient(#ffdf80, #ffbe3c);
+  color: #251b28;
+}
+.set-desk .sd-action.is-play {
+  --rim: var(--sd-mint);
+  --face: linear-gradient(#9bf2cc, #59d4aa);
+  color: #092d32;
+}
+.set-desk .sd-action.is-danger { --rim: #ec9ca0; --face: linear-gradient(#693650, #49223c); color: #ffe6e3; }
+.set-desk .sd-action:disabled { opacity: .53; cursor: not-allowed; }
+.set-desk .sd-icon { flex: 0 0 44px; padding: 4px 0 7px; width: 44px; }
+
+/* Shelf and game picker. Non-playable games stay readable but never lift like links. */
+.set-desk .sd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.set-desk .sd-list .sd-action, .set-desk .sd-heading { scroll-margin-block-start: calc(var(--site-header-height, 64px) + 1rem); }
+.set-desk .sd-set { display: flex; flex-direction: column; gap: 1rem; }
+.set-desk .sd-set.is-rare { --rim: var(--sd-blue); }
+.set-desk .sd-set.is-epic { --rim: #cdabff; }
+.set-desk .sd-set.is-legend { --rim: var(--sd-gold); }
+.set-desk .sd-set-head { display: flex; align-items: flex-start; gap: .65rem; }
+.set-desk .sd-emblem {
+  flex: none;
+  display: grid;
+  padding: 4px;
+  clip-path: var(--sd-step);
+  background: var(--sd-ink);
+  box-shadow: inset 0 -2px var(--rim);
+}
+.set-desk .sd-tag { color: var(--muted); line-height: 1.45; margin-top: .2rem; }
+.set-desk .sd-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
+.set-desk .sd-actions > * { flex: 1 1 max-content; }
+.set-desk .sd-actions > .is-play { flex-basis: 100%; }
+.set-desk .sd-empty {
+  --rim: #ae9aea;
+  --face: repeating-linear-gradient(135deg, #262f59 0 10px, #20294e 10px 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  height: 100%;
+  width: 100%;
+  min-height: 7rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.set-desk .sd-empty svg { color: var(--sd-gold); }
+.set-desk .sd-picker { display: grid; gap: 1rem; }
+.set-desk .sd-game {
+  --rim: var(--sd-mint);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .65rem;
+  height: 100%;
+}
+.set-desk .sd-game .sd-tag { grid-column: 1 / -1; align-self: start; margin: 0; }
+.set-desk .sd-play { grid-column: 1 / -1; align-self: end; color: var(--sd-mint); font-weight: 800; }
+.set-desk .sd-play span { display: inline-block; }
+.set-desk .sd-unavailable { --face: #101e37; --rim: #52658c; }
+.set-desk .sd-unavailable > h3 { margin-bottom: .8rem; color: var(--sd-gold); }
+.set-desk .sd-unavailable .sd-grid { gap: .5rem; }
+.set-desk .sd-unavailable li { display: grid; align-content: start; gap: .15rem; padding: .6rem; background: #192c4b; clip-path: var(--sd-step); }
+.set-desk .sd-unavailable li span { color: var(--muted); }
+
+/* Editor. The native select drives the popup while its visible label can wrap. */
+.set-desk .sd-heading { display: grid; gap: .75rem; --rim: var(--sd-blue); }
+.set-desk .sd-tips { flex: 1 1 18rem; color: var(--muted); }
+.set-desk :is(.sd-count, .sd-num, .sd-confirm) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .3rem .6rem;
+  clip-path: var(--sd-step);
+  background: #11213b;
+  color: var(--sd-blue);
+  font: 800 1rem/1.35 var(--font-copy);
+  font-variant-numeric: tabular-nums;
+}
+.set-desk .sd-num { min-width: 40px; min-height: 40px; padding-inline: .35rem; margin-right: auto; color: var(--sd-ink); background: var(--sd-gold); box-shadow: inset 0 -3px #ac670d; }
+.set-desk .sd-confirm { color: var(--sd-mint); background: #123849; }
+.set-desk .sd-confirm::before { content: "✓"; margin-inline-end: .45rem; }
+.set-desk :is(.sd-editor, .sd-list) [role="alert"] {
+  padding: .8rem 1rem;
+  color: #ffd1cf;
+  background: #50213b;
+  clip-path: var(--sd-step);
+}
+.set-desk .sd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: .6rem; border-bottom: 2px solid #476187; }
+.set-desk .sd-editor :is(input, select, textarea, button, label) { scroll-margin-block: 6rem; }
+.set-desk .sd-field {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: .55rem;
+  border: 2px solid #6889b2;
+  border-radius: 0 !important;
+  clip-path: var(--sd-step);
+  color: var(--sd-cream);
+  background:
+    linear-gradient(135deg, #6889b2 4px, transparent 4px),
+    linear-gradient(45deg, #6889b2 4px, transparent 4px),
+    linear-gradient(225deg, #6889b2 4px, transparent 4px),
+    linear-gradient(315deg, #6889b2 4px, transparent 4px),
+    var(--sd-ink);
+  box-shadow: inset 0 3px #040b1e;
+  font: 550 1rem/1.4 var(--font-copy);
+}
+.set-desk .sd-field::placeholder { color: #b6c8e2; opacity: 1; }
+.set-desk .sd-kind { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.set-desk .sd-kind::after { content: ""; flex: none; width: .5rem; height: .5rem; rotate: 45deg; border: solid var(--sd-blue); border-width: 0 3px 3px 0; }
+.set-desk .sd-kind select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; background: var(--sd-ink); color: var(--sd-cream); }
+.set-desk .sd-pair { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: center; gap: .45rem; }
+.set-desk .sd-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .6rem; }
+.set-desk .sd-option { display: flex; align-items: center; gap: .25rem; padding: .25rem; border: 2px solid #466186; clip-path: var(--sd-step); background: #142946; }
+.set-desk .sd-option > label { display: flex; align-items: center; justify-content: center; gap: .3rem; padding: .1rem; cursor: pointer; min-width: 44px; min-height: 44px; }
+.set-desk .sd-option input[type="radio"] { width: 1rem; height: 1rem; cursor: pointer; accent-color: var(--sd-mint); }
+.set-desk .sd-option:has(:checked) { background: #144147; border-color: var(--sd-mint); }
+.set-desk .sd-preview { clip-path: var(--sd-step); }
+.set-desk .sd-save { display: flex; flex-wrap: wrap; gap: .55rem; padding: .65rem; }
+.set-desk .sd-save > button { flex: 1 1 max-content; }
+.set-desk .sd-save > p { flex: 1 1 100%; }
+/* Let Save travel alongside the form, never on top of the answer fields. */
+@media (min-width: 70rem) {
+  .set-desk.space-page > .zone > .lobby-panel:has(.sd-editor) { padding-inline: max(14px, (100% - 64rem) / 2); }
+  .set-desk .sd-editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 22%); align-items: start; max-width: none; }
+  .set-desk .sd-editor > * { grid-column: 1; }
+  .set-desk .sd-save { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--site-header-height, 64px) + 1rem); }
+  .set-desk .sd-save > button { flex-basis: 100%; }
+}
+@media (max-width: 36rem) {
+  .set-desk .sd-pair { grid-template-columns: minmax(0, 1fr) auto; padding: .5rem; background: #152642; clip-path: var(--sd-step); }
+  .set-desk .sd-pair > span { display: none; }
+  .set-desk .sd-pair > input { grid-column: 1; }
+  .set-desk .sd-pair > button { grid-column: 2; grid-row: 1 / 3; }
+}
+
+/* Only confirmed saves and changes of choice/number get a brief pop. */
+.set-desk :is(.sd-action, .sd-game, .sd-empty):is(:focus-visible, :has(:focus-visible)),
+.set-desk .sd-option label:has(:focus-visible) { outline: 3px solid var(--sd-gold); outline-offset: 2px; }
+.set-desk .sd-field:focus-within { outline: 3px solid var(--sd-gold); outline-offset: -3px; }
+.set-desk :is(.sd-action:enabled, label.sd-action, a.sd-action, .sd-game, .sd-empty):active::after { inset-block: 4px 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .set-desk :is(.sd-action:not(:disabled), .sd-game, .sd-empty):hover { filter: brightness(1.12); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .set-desk :is(.sd-action, .sd-game, .sd-empty, .sd-play span) {
+    transition: translate var(--dur-base) var(--ease-spring), filter var(--dur-fast) ease;
+  }
+  :root:not([data-motion="off"]) .set-desk :is(.sd-confirm, .sd-tools:focus-within .sd-num, .sd-option:has(:checked:focus) > label > span) {
+    animation: sd-pop var(--dur-slow) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .set-desk :is(.sd-action:not(:disabled), .sd-empty, .sd-game):hover { translate: 0 -2px; }
+    :root:not([data-motion="off"]) .set-desk .sd-game:hover .sd-play span { translate: 4px 0; }
+  }
+  :root:not([data-motion="off"]) .set-desk :is(.sd-action:not(:disabled), .sd-empty, .sd-game):active { translate: 0 1px; }
+}
+@keyframes sd-pop {
+  0% { transform: scale(.9); }
+  44% { transform: scale(1.1) translateY(-2px); }
+  100% { transform: none; }
+}
+@media (forced-colors: active) {
+  .set-desk :is(.sd-panel, .sd-action, .sd-option, .sd-field) { border: 2px solid CanvasText; clip-path: none; }
+  .set-desk :is(.sd-action, .sd-panel)::before, .set-desk :is(.sd-action, .sd-panel)::after { display: none; }
+}

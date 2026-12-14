@@ -54,7 +54,7 @@ export function ParentalSection({ locale }: { locale: Locale }) {
           <p className="text-sm text-[var(--muted)]">{t.parentalHint}</p>
           {pc.enabled && !unlocked && (
             <form
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-wrap items-end gap-2"
               onSubmit={async (e) => {
                 e.preventDefault();
                 // Odemčení PINem zároveň načte týdenní přehled (server ho vrací jen s platným PINem).
@@ -65,8 +65,11 @@ export function ParentalSection({ locale }: { locale: Locale }) {
                 } else say(r);
               }}
             >
-              <span className="text-sm font-semibold">{t.locked}</span>
-              <input className={`${inputClass} max-w-[10rem]`} type="password" inputMode="numeric" placeholder={t.pin} value={pcForm.pin} onChange={(e) => setPcForm({ ...pcForm, pin: e.target.value })} />
+              <span className="w-full text-sm font-semibold">{t.locked}</span>
+              <label className="flex min-w-0 flex-col gap-1 text-sm font-semibold">
+                {t.pin}
+                <input className={`${inputClass} max-w-[10rem]`} type="password" inputMode="numeric" value={pcForm.pin} onChange={(e) => setPcForm({ ...pcForm, pin: e.target.value })} />
+              </label>
               <button className={primaryButtonClass} type="submit">
                 {t.unlock}
               </button>
@@ -124,7 +127,7 @@ export function ParentalSection({ locale }: { locale: Locale }) {
                 {pc.enabled && (
                   <button
                     type="button"
-                    className="btn-bouncy bg-[var(--surface-muted)] px-4 py-2 text-sm font-bold"
+                    className="settings-caution"
                     onClick={async () => {
                       const r = await post("/api/ucet/rodic", { action: "disable", pin: pcForm.pin });
                       say(r);
@@ -140,7 +143,7 @@ export function ParentalSection({ locale }: { locale: Locale }) {
               </div>
             </form>
           )}
-          {msg && <span className="text-sm font-semibold">{msg}</span>}
+          {msg && <span role="status" className="text-sm font-semibold">{msg}</span>}
         </>
       )}
     </section>

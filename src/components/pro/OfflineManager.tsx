@@ -119,7 +119,7 @@ export function OfflineManager({ locale }: { locale: Locale }) {
                 <span className="text-sm font-semibold">
                   {c.title} <span className="text-[var(--muted)]">· {c.questions.length}</span>
                 </span>
-                <span className="flex gap-2">
+                <span className="flex flex-wrap gap-2">
                   <button type="button" onClick={() => setPlaying(c)} className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white">
                     {t.offlinePlay}
                   </button>
@@ -136,8 +136,8 @@ export function OfflineManager({ locale }: { locale: Locale }) {
         <h2 className="mb-2 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.offlineDownload}
         </h2>
-        <form onSubmit={search} className="mb-3 flex gap-2">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.offlineSearch} className="min-w-0 flex-1 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm" />
+        <form onSubmit={search} className="mb-3 flex flex-wrap gap-2">
+          <input aria-label={t.offlineSearch} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.offlineSearch} className="min-w-0 flex-1 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm" />
           <button type="submit" disabled={!online} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
             {t.search}
           </button>
@@ -147,7 +147,7 @@ export function OfflineManager({ locale }: { locale: Locale }) {
           {hits.map((c) => {
             const have = downloaded.some((d) => d.slug === c.slug);
             return (
-              <li key={c.slug} className="card flex items-center justify-between gap-2 p-3">
+              <li key={c.slug} className="card flex flex-wrap items-center justify-between gap-2 p-3">
                 <span className="text-sm font-semibold">
                   {c.title} <span className="text-[var(--muted)]">· {c.questions}</span>
                 </span>
@@ -210,7 +210,7 @@ function OfflineQuiz({ course, onExit, t }: { course: OfflineCourse; onExit: () 
         </div>
         {picked !== null && q.explanation && <p className="mt-3 text-sm text-[var(--muted)]">{q.explanation}</p>}
       </div>
-      <div className="flex justify-between">
+      <div className="flex flex-wrap justify-between gap-2">
         <button type="button" onClick={onExit} className="btn-bouncy btn-secondary btn-lg">
           {t.offlineExit}
         </button>

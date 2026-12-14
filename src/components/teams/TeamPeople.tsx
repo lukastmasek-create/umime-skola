@@ -50,15 +50,15 @@ export function TeamPeople({ t, locale, team, post, reload, teamId, onLeave }: {
       />
       {teacher && team.pending.length > 0 && (
         <section className="card flex flex-col gap-2 border-2 border-[var(--accent-yellow)] p-4" aria-label={t.pendingTitle}>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-extrabold">{tfill(t.pendingTitleN, team.pending.length)}</h2>
             <button onClick={() => post({ action: "approve", all: true })} className={linkBtn}>{t.approveAll}</button>
           </div>
           <ul className="divide-y divide-[var(--border-soft)]">
             {team.pending.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <span className="flex min-w-0 items-center gap-2 truncate"><Badge name={p.name || p.email} size={32} round /><b>{p.name || p.email}</b>{p.name && p.email && <span className="text-sm text-[var(--muted)]"> · {p.email}</span>} <span className="text-xs text-[var(--muted)]">{fmtDate(locale, p.requestedAt)}</span></span>
-                <span className="flex gap-3">
+                <span className="flex min-w-0 flex-wrap items-center gap-2"><Badge name={p.name || p.email} size={32} round /><b>{p.name || p.email}</b>{p.name && p.email && <span className="text-sm text-[var(--muted)]"> · {p.email}</span>} <span className="text-xs text-[var(--muted)]">{fmtDate(locale, p.requestedAt)}</span></span>
+                <span className="flex flex-wrap gap-3">
                   <button onClick={() => post({ action: "approve", userId: p.id })} className={linkBtn}>{t.approve}</button>
                   <button onClick={() => post({ action: "reject", userId: p.id })} className={dangerBtn}>{t.reject}</button>
                 </span>
@@ -80,7 +80,7 @@ export function TeamPeople({ t, locale, team, post, reload, teamId, onLeave }: {
         )}
       </div>
       {teacher && picked.length > 0 && (
-        <div className="card flex flex-wrap items-center gap-3 p-3" style={{ borderTop: "6px solid var(--brand-500)" }} role="region" aria-label={tfill(t.selectedN, picked.length)}>
+        <div className="card flex flex-wrap items-center gap-3 p-3" data-tone="brand" role="region" aria-label={tfill(t.selectedN, picked.length)}>
           <b className="text-sm">{tfill(t.selectedN, picked.length)}</b>
           {team.groups.length > 0 && (
             <>
@@ -103,14 +103,14 @@ export function TeamPeople({ t, locale, team, post, reload, teamId, onLeave }: {
                 <span className="flex min-w-0 items-center gap-3">
                   {teacher && m.id !== team.userId && <input type="checkbox" checked={sel.includes(m.id)} onChange={() => toggle(m.id)} className="size-4" aria-label={m.name || m.email || t.memberFallback} />}
                   <Badge name={m.name || m.email} size={36} round />
-                  <span className="min-w-0 truncate">
+                  <span className="min-w-0">
                     <b>{m.name || m.email || t.memberFallback}</b>
                     {m.email && m.name && <span className="text-sm text-[var(--muted)]"> · {m.email}</span>}
                     {groupName(m.groupId) && <span className="ml-2 text-xs text-[var(--muted)]">{groupName(m.groupId)}</span>}
                   </span>
                 </span>
                 {teacher && m.id !== team.userId && (
-                  <span className="flex items-center gap-3">
+                  <span className="flex flex-wrap items-center gap-3">
                     <button onClick={() => post({ action: "setRole", userId: m.id, role: m.role === "TEACHER" ? "STUDENT" : "TEACHER" })} className={linkBtn}>{m.role === "TEACHER" ? t.makeStudent : t.makeTeacher}</button>
                     <button onClick={() => confirm(t.confirmRemove) && post({ action: "removeMember", userId: m.id })} className={dangerBtn}>{t.remove}</button>
                   </span>

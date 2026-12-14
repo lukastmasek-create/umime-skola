@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ClipboardList, Copy, ImagePlus, Pencil, Play, Plus, Trash2, X } from "lucide-react";
-import { PxIcon } from "@/components/pixel/PixelKit";
 import { Icon } from "@/components/Icon";
 import { fmt, getLiveText } from "@/i18n/live";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -12,6 +11,7 @@ import type { Locale } from "@/i18n/config";
 import { MAX_IMAGE_CHARS, isChoice } from "@/lib/live/logic";
 import type { SetItem } from "@/lib/live/types";
 import { SET_ICON } from "@/lib/game-icons";
+import { prefersReducedMotion } from "@/lib/motion";
 import { liveApi } from "./api";
 import { errorText } from "./LiveRoom";
 import { OPTION_STYLES } from "./shared";
@@ -138,6 +138,7 @@ function parseBulk(text: string): DraftQuestion[] {
 export function SetsEditor({ locale }: { locale: Locale }) {
   const t = getLiveText(locale);
   const x = getSetsExtraText(locale);
+  const kindLabels = { choice: x.kindChoice, pairs: x.kindPairs, word: x.kindWord, order: x.kindOrder };
   const [sets, setSets] = useState<SetRow[] | null>(null);
   const [login, setLogin] = useState(false);
   const [draft, setDraftState] = useState<Draft | null>(null);
@@ -150,6 +151,9 @@ export function SetsEditor({ locale }: { locale: Locale }) {
   const [bulk, setBulk] = useState("");
   const focusUid = useRef<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const newSet = useRef<HTMLButtonElement>(null);
+  const editing = draft !== null;
+  const wasEditing = useRef(false);
   const questionActionFocus = useRef<{ uid: number; control: "up" | "down" | "kind" } | null>(null);
 
   const setDraft = (d: Draft | null, markDirty = true) => {
@@ -178,13 +182,22 @@ export function SetsEditor({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
+  // Opening a set far down the shelf must not land halfway through the new view.
+  useLayoutEffect(() => {
+    if (wasEditing.current === editing) return;
+    wasEditing.current = editing;
+    const target = editing ? root.current?.querySelector<HTMLElement>(".sd-heading") : newSet.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [editing]);
+
   // Po přidání otázky se kurzor přesune do jejího prvního pole.
   useEffect(() => {
     if (focusUid.current === null) return;
     const el = root.current?.querySelector<HTMLElement>(`[data-f="${focusUid.current}-0"]`);
     focusUid.current = null;
-    el?.focus();
-    el?.scrollIntoView({ block: "center", behavior: "smooth" });
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "instant" : "smooth" });
   }, [draft]);
 
   useLayoutEffect(() => {
@@ -230,7 +243,7 @@ export function SetsEditor({ locale }: { locale: Locale }) {
     setBulkOpen(false);
   }
 
-  const field = "sets-field";
+  const field = "sd-field";
   const errMsg = error && (
     <p role="alert" className="font-semibold text-[var(--danger)]">
       {error === "invalid" ? t.sets.invalid : error === "images-too-large" ? x.tooLarge : errorText(t, error)}
@@ -313,7 +326,7 @@ export function SetsEditor({ locale }: { locale: Locale }) {
     return (
       <div
         ref={root}
-        className="mx-auto flex max-w-3xl flex-col gap-5"
+        className="sd-editor mx-auto flex max-w-3xl flex-col gap-5"
         onKeyDown={(e) => {
           if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
             e.preventDefault();
@@ -321,62 +334,63 @@ export function SetsEditor({ locale }: { locale: Locale }) {
           }
         }}
       >
-        <label className="flex flex-col gap-1 text-sm font-semibold">
-          {t.sets.setTitle}
-          <input value={draft.title} onChange={(e) => update({ title: e.target.value })} maxLength={80} className={`${field} text-lg`} />
-        </label>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--muted)]">
-          <span>{fmt(x.counter, { n: draft.questions.length })}</span>
-          <span>{x.shortcuts}</span>
+        <div className="sd-panel sd-heading" tabIndex={-1}>
+          <label className="flex flex-col gap-2 font-semibold">
+            {t.sets.setTitle}
+            <input value={draft.title} onChange={(e) => update({ title: e.target.value })} maxLength={80} className={field} />
+          </label>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="sd-count">{fmt(x.counter, { n: draft.questions.length })}</span>
+            <span className="sd-tips">{x.shortcuts}</span>
+          </div>
         </div>
         {draft.questions.map((q, i) => (
-          <fieldset key={q.uid} data-sets-question={q.uid} className="sets-tile flex flex-col gap-3">
+          <fieldset key={q.uid} data-sets-question={q.uid} className="sd-panel flex flex-col gap-3">
             <legend className="sr-only">
               {t.sets.prompt} {i + 1}
             </legend>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="sets-num" aria-hidden>
+            <div className="sd-tools">
+              <span className="sd-num" key={i} aria-hidden>
                 {i + 1}
               </span>
-              <span className="flex-1" />
-              <button type="button" data-sets-focus="up" onClick={() => move(i, -1)} disabled={i === 0} className="sets-icon-btn" aria-label={x.moveUp} title={x.moveUp}>
+              <button type="button" data-sets-focus="up" onClick={() => move(i, -1)} disabled={i === 0} className="sd-action sd-icon" aria-label={x.moveUp} title={x.moveUp}>
                 <ArrowUp aria-hidden className="h-4 w-4" />
               </button>
-              <button type="button" data-sets-focus="down" onClick={() => move(i, 1)} disabled={i === draft.questions.length - 1} className="sets-icon-btn" aria-label={x.moveDown} title={x.moveDown}>
+              <button type="button" data-sets-focus="down" onClick={() => move(i, 1)} disabled={i === draft.questions.length - 1} className="sd-action sd-icon" aria-label={x.moveDown} title={x.moveDown}>
                 <ArrowDown aria-hidden className="h-4 w-4" />
               </button>
-              <button type="button" onClick={() => duplicate(i)} disabled={draft.questions.length >= MAX_QUESTIONS} className="sets-icon-btn" aria-label={x.duplicate} title={x.duplicate}>
+              <button type="button" onClick={() => duplicate(i)} disabled={draft.questions.length >= MAX_QUESTIONS} className="sd-action sd-icon" aria-label={x.duplicate} title={x.duplicate}>
                 <Copy aria-hidden className="h-4 w-4" />
               </button>
               {draft.questions.length > 1 && (
-                <button type="button" onClick={() => removeQuestion(i)} className="sets-icon-btn is-danger" aria-label={t.sets.removeQuestion} title={t.sets.removeQuestion}>
+                <button type="button" onClick={() => removeQuestion(i)} className="sd-action sd-icon is-danger" aria-label={t.sets.removeQuestion} title={t.sets.removeQuestion}>
                   <X aria-hidden className="h-4 w-4" />
                 </button>
               )}
             </div>
             <label className="flex flex-col gap-1 text-sm font-semibold">
               {x.kindLabel}
-              <select data-sets-focus="kind" value={q.kind} onChange={(e) => setQ(i, { kind: e.target.value as Kind })} className={field}>
-                <option value="choice">{x.kindChoice}</option>
-                <option value="pairs">{x.kindPairs}</option>
-                <option value="word">{x.kindWord}</option>
-                <option value="order">{x.kindOrder}</option>
-              </select>
+              <span className="sd-field sd-kind">
+                <span aria-hidden>{kindLabels[q.kind]}</span>
+                <select data-sets-focus="kind" value={q.kind} onChange={(e) => setQ(i, { kind: e.target.value as Kind })}>
+                  {Object.entries(kindLabels).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+                </select>
+              </span>
             </label>
             {q.kind === "pairs" && (
               <div className="flex flex-col gap-2">
                 <p className="text-sm text-[var(--muted)]">{x.pairsHint}</p>
                 {q.pairs.map((p, k) => (
-                  <div key={k} className="flex flex-wrap items-center gap-2">
-                    <input value={p.left} onChange={(e) => setQ(i, { pairs: q.pairs.map((v, n) => (n === k ? { ...v, left: e.target.value } : v)) })} placeholder={x.pairLeft} aria-label={`${x.pairLeft} ${k + 1}`} maxLength={80} className={`${field} min-w-0 flex-1`} />
+                  <div key={k} className="sd-pair">
+                    <input data-f={k === 0 ? `${q.uid}-0` : undefined} value={p.left} onChange={(e) => setQ(i, { pairs: q.pairs.map((v, n) => (n === k ? { ...v, left: e.target.value } : v)) })} placeholder={x.pairLeft} aria-label={`${x.pairLeft} ${k + 1}`} maxLength={80} className={`${field} min-w-0 flex-1`} />
                     <span aria-hidden className="text-[var(--faint)]">↔</span>
                     <input value={p.right} onChange={(e) => setQ(i, { pairs: q.pairs.map((v, n) => (n === k ? { ...v, right: e.target.value } : v)) })} placeholder={x.pairRight} aria-label={`${x.pairRight} ${k + 1}`} maxLength={80} className={`${field} min-w-0 flex-1`} />
-                    <button type="button" disabled={q.pairs.length <= 4} onClick={() => setQ(i, { pairs: q.pairs.filter((_, n) => n !== k) })} className="sets-icon-btn is-danger" aria-label={x.removePair} title={x.removePair}>
+                    <button type="button" disabled={q.pairs.length <= 4} onClick={() => setQ(i, { pairs: q.pairs.filter((_, n) => n !== k) })} className="sd-action sd-icon is-danger" aria-label={x.removePair} title={x.removePair}>
                       <X aria-hidden className="h-4 w-4" />
                     </button>
                   </div>
                 ))}
-                <button type="button" disabled={q.pairs.length >= 8} onClick={() => setQ(i, { pairs: [...q.pairs, { left: "", right: "" }] })} className="lobby-chip self-start disabled:opacity-40">
+                <button type="button" disabled={q.pairs.length >= 8} onClick={() => setQ(i, { pairs: [...q.pairs, { left: "", right: "" }] })} className="sd-action self-start">
                   <Plus aria-hidden className="h-4 w-4" /> {x.addPair}
                 </button>
               </div>
@@ -401,100 +415,98 @@ export function SetsEditor({ locale }: { locale: Locale }) {
                 </label>
                 <p className="text-sm text-[var(--muted)]">{x.orderHint}</p>
                 {q.ordered.map((o, k) => (
-                  <input
-                    key={k}
-                    value={o}
-                    onChange={(e) => setQ(i, { ordered: q.ordered.map((v, n) => (n === k ? e.target.value : v)) })}
-                    placeholder={fmt(x.orderItem, { n: k + 1 })}
-                    aria-label={fmt(x.orderItem, { n: k + 1 })}
-                    maxLength={120}
-                    className={field}
-                  />
+                  <label key={k} className="flex flex-col gap-1 font-semibold">
+                    {fmt(x.orderItem, { n: k + 1 })}
+                    <input
+                      value={o}
+                      onChange={(e) => setQ(i, { ordered: q.ordered.map((v, n) => (n === k ? e.target.value : v)) })}
+                      maxLength={120}
+                      className={field}
+                    />
+                  </label>
                 ))}
               </div>
             )}
             {q.kind === "choice" && (
               <>
-            <label className="flex flex-col gap-1 text-sm font-semibold">
-              {t.sets.prompt} {i + 1}
-              <input data-f={`${q.uid}-0`} value={q.prompt} onChange={(e) => setQ(i, { prompt: e.target.value })} onKeyDown={(e) => onKeyDown(e, i, 0)} maxLength={300} className={field} />
-            </label>
-            <div className="flex flex-wrap items-start gap-3">
-              {q.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img loading="lazy" decoding="async" src={q.image} alt="" className="max-h-32 w-auto rounded-xl border border-[var(--border)] object-contain" />
-              ) : null}
-              <div className="flex flex-col gap-1">
-                <label className="lobby-chip cursor-pointer self-start">
-                  <ImagePlus aria-hidden className="h-4 w-4" /> {q.image ? x.changeImage : x.addImage}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="sr-only"
-                    onChange={(e) => {
-                      void attachImage(i, e.target.files?.[0]);
-                      e.target.value = "";
-                    }}
-                  />
+                <label className="flex flex-col gap-1 text-sm font-semibold">
+                  {t.sets.prompt} {i + 1}
+                  <input data-f={`${q.uid}-0`} value={q.prompt} onChange={(e) => setQ(i, { prompt: e.target.value })} onKeyDown={(e) => onKeyDown(e, i, 0)} maxLength={300} className={field} />
                 </label>
-                {q.image && (
-                  <button type="button" onClick={() => setQ(i, { image: "" })} className="self-start text-sm font-bold text-[var(--danger)] hover:underline">
-                    {x.removeImage}
-                  </button>
-                )}
-              </div>
-            </div>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {q.options.map((o, k) => (
-                <div key={k} className={`flex items-center gap-2 rounded-2xl border-2 p-1.5 ${q.correctIndex === k ? "sets-correct" : "border-transparent"}`}>
-                  <input
-                    type="radio"
-                    name={`correct-${q.uid}`}
-                    checked={q.correctIndex === k}
-                    onChange={() => setQ(i, { correctIndex: k })}
-                    aria-label={`${t.sets.correct}: ${fmt(t.sets.option, { n: k + 1 })}`}
-                    title={t.sets.correct}
-                    className="h-5 w-5 shrink-0"
-                  />
-                  <span aria-hidden className="text-lg" style={{ color: OPTION_STYLES[k].bg }}>
-                    {OPTION_STYLES[k].shape}
-                  </span>
-                  <input
-                    data-f={`${q.uid}-${k + 1}`}
-                    value={o}
-                    onChange={(e) => setQ(i, { options: q.options.map((v, n) => (n === k ? e.target.value : v)) })}
-                    onKeyDown={(e) => onKeyDown(e, i, k + 1)}
-                    placeholder={fmt(t.sets.option, { n: k + 1 })}
-                    aria-label={fmt(t.sets.option, { n: k + 1 })}
-                    maxLength={120}
-                    className={`${field} min-w-0 flex-1`}
-                  />
+                <div className="flex flex-wrap items-start gap-3">
+                  {q.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img loading="lazy" decoding="async" src={q.image} alt="" className="sd-preview max-h-32 max-w-full object-contain" />
+                  ) : null}
+                  <div className="flex flex-col gap-1">
+                    <label className="sd-action self-start">
+                      <ImagePlus aria-hidden className="h-4 w-4" /> {q.image ? x.changeImage : x.addImage}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="sr-only"
+                        onChange={(e) => {
+                          void attachImage(i, e.target.files?.[0]);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                    {q.image && (
+                      <button type="button" onClick={() => setQ(i, { image: "" })} className="sd-action is-danger self-start">
+                        {x.removeImage}
+                      </button>
+                    )}
+                  </div>
                 </div>
-              ))}
-            </div>
-            <label className="flex flex-col gap-1 text-sm font-semibold">
-              {t.sets.explanation}
-              <input data-f={`${q.uid}-5`} value={q.explanation} onChange={(e) => setQ(i, { explanation: e.target.value })} onKeyDown={(e) => onKeyDown(e, i, 5)} maxLength={400} className={field} />
-            </label>
+                <div className="sd-options">
+                  {q.options.map((o, k) => (
+                    <div key={k} className="sd-option">
+                      <label title={t.sets.correct}>
+                        <input
+                          type="radio"
+                          name={`correct-${q.uid}`}
+                          checked={q.correctIndex === k}
+                          onChange={() => setQ(i, { correctIndex: k })}
+                          aria-label={`${t.sets.correct}: ${fmt(t.sets.option, { n: k + 1 })}`}
+                        />
+                        <span aria-hidden style={{ color: OPTION_STYLES[k].bg }}>{OPTION_STYLES[k].shape}</span>
+                      </label>
+                      <input
+                        data-f={`${q.uid}-${k + 1}`}
+                        value={o}
+                        onChange={(e) => setQ(i, { options: q.options.map((v, n) => (n === k ? e.target.value : v)) })}
+                        onKeyDown={(e) => onKeyDown(e, i, k + 1)}
+                        placeholder={fmt(t.sets.option, { n: k + 1 })}
+                        aria-label={fmt(t.sets.option, { n: k + 1 })}
+                        maxLength={120}
+                        className={`${field} min-w-0 flex-1`}
+                      />
+                    </div>
+                  ))}
+                </div>
+                <label className="flex flex-col gap-1 text-sm font-semibold">
+                  {t.sets.explanation}
+                  <input data-f={`${q.uid}-5`} value={q.explanation} onChange={(e) => setQ(i, { explanation: e.target.value })} onKeyDown={(e) => onKeyDown(e, i, 5)} maxLength={400} className={field} />
+                </label>
               </>
             )}
           </fieldset>
         ))}
-        <p className="text-sm text-[var(--faint)]">{x.imageHint}</p>
+        {draft.questions.some((q) => q.kind === "choice") && <p className="text-sm text-[var(--faint)]">{x.imageHint}</p>}
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => addQuestion()} disabled={draft.questions.length >= MAX_QUESTIONS} className="lobby-chip disabled:opacity-40">
+          <button type="button" onClick={() => addQuestion()} disabled={draft.questions.length >= MAX_QUESTIONS} className="sd-action">
             <Plus aria-hidden className="h-4 w-4" /> {t.sets.addQuestion}
           </button>
-          <button type="button" onClick={() => setBulkOpen((v) => !v)} className="lobby-chip" aria-expanded={bulkOpen}>
+          <button type="button" onClick={() => setBulkOpen((v) => !v)} className="sd-action" aria-expanded={bulkOpen}>
             <ClipboardList aria-hidden className="h-4 w-4" /> {x.importButton}
           </button>
         </div>
         {bulkOpen && (
-          <div className="sets-tile flex flex-col gap-3">
-            <h2 className="font-bold">{x.importTitle}</h2>
+          <div className="sd-panel flex flex-col gap-3">
+            <h2 className="type-h4 font-bold">{x.importTitle}</h2>
             <p className="text-sm text-[var(--muted)]">{x.importHint}</p>
-            <textarea value={bulk} onChange={(e) => setBulk(e.target.value)} rows={6} className={`${field} font-mono text-sm`} placeholder="Hlavní město Francie; Paříž; Řím; Madrid; Berlín" />
-            <button type="button" onClick={applyBulk} className="lobby-cta self-start">
+            <textarea aria-label={x.importTitle} value={bulk} onChange={(e) => setBulk(e.target.value)} rows={6} className={`${field} font-mono text-sm`} placeholder="Hlavní město Francie; Paříž; Řím; Madrid; Berlín" />
+            <button type="button" onClick={applyBulk} className="sd-action is-primary self-start">
               {x.importApply}
             </button>
           </div>
@@ -504,18 +516,12 @@ export function SetsEditor({ locale }: { locale: Locale }) {
             {notice}
           </p>
         )}
-        {imageError ? (
-          <p role="alert" className="font-semibold text-[var(--danger)]">
-            {x.imageBad}
-          </p>
-        ) : (
-          errMsg
-        )}
-        <div className="sets-sticky">
-          <button type="button" onClick={save} disabled={busy} className="lobby-cta disabled:opacity-50">
+        <div className="sd-panel sd-save">
+          {imageError ? <p role="alert" className="font-semibold">{x.imageBad}</p> : errMsg}
+          <button type="button" onClick={save} disabled={busy} className="sd-action is-primary">
             {t.sets.save}
           </button>
-          <button type="button" onClick={leaveDraft} className="lobby-chip">
+          <button type="button" onClick={leaveDraft} className="sd-action">
             {t.sets.cancel}
           </button>
         </div>
@@ -525,44 +531,44 @@ export function SetsEditor({ locale }: { locale: Locale }) {
 
   // Seznam sad: karty ve stylu lobby na homepage, každá s vlastní barvou a nálepkou.
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-6">
+    <div className="sd-list flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={() => setDraft({ id: null, title: "", questions: [blankQuestion()] }, false)} className="lobby-cta">
+        <button type="button" ref={newSet} onClick={() => setDraft({ id: null, title: "", questions: [blankQuestion()] }, false)} className="sd-action is-primary">
           <Plus aria-hidden className="h-4 w-4" /> {t.sets.newSet}
         </button>
-        {saved && <p className="lobby-chip cursor-default" style={{ background: "rgba(126,224,176,0.22)", borderColor: "#7ee0b0" }}>{t.sets.saved}</p>}
+        {saved && <p role="status" className="sd-confirm">{t.sets.saved}</p>}
       </div>
       {errMsg}
       {sets === null ? (
         <p className="text-[var(--muted)]">{t.create.loading}</p>
       ) : (
-        <ul className="px-inv">
+        <ul className="sd-grid">
           {sets.map((s) => {
             // Vzácnost rámu podle počtu otázek: málo = šedá, víc = modrá, fialová, zlatá.
             const n = s.questions.length;
             const rarity = n >= 60 ? "is-legend" : n >= 30 ? "is-epic" : n >= 10 ? "is-rare" : "";
             return (
-              <li key={s.id} className={`px-inv-item ${rarity}`}>
-                <div className="px-inv-head">
-                  <span className="px-slot h-14 w-14 shrink-0">
+              <li key={s.id} className={`sd-panel sd-set ${rarity}`} data-motion-reveal>
+                <div className="sd-set-head">
+                  <span className="sd-emblem">
                     <Icon name={SET_ICON} size={40} />
                   </span>
                   <span className="min-w-0">
-                    <span className="px-inv-title block">{s.title}</span>
-                    <span className="px-inv-meta block">
-                      {fmt(t.sets.questions, { n })}
+                    <span className="type-h4 block font-bold">{s.title}</span>
+                    <span className="sd-tag block">
+                      {locale === "cs" && n >= 1 && n <= 4 ? `${n} ${n === 1 ? "otázka" : "otázky"}` : fmt(t.sets.questions, { n })}
                       {s.questions.some((q) => isChoice(q) && q.image) ? " · 🖼" : ""}
                     </span>
                   </span>
                 </div>
-                <div className="px-inv-actions">
-                  <Link href={`/${locale}/hrat-spolecne/sady/${s.id}`} className="px-btn px-btn-green">
+                <div className="sd-actions">
+                  <Link href={`/${locale}/hrat-spolecne/sady/${s.id}`} className="sd-action is-play">
                     <Play aria-hidden className="h-4 w-4" /> {x.play}
                   </Link>
-                  <button type="button" onClick={() => setDraft({ id: s.id, title: s.title, questions: s.questions.map(fromStored) }, false)} className="px-chip">
+                  <button type="button" onClick={() => setDraft({ id: s.id, title: s.title, questions: s.questions.map(fromStored) }, false)} className="sd-action">
                     <Pencil aria-hidden className="h-4 w-4" /> {t.sets.edit}
                   </button>
-                  <button type="button" onClick={() => remove(s.id)} className="px-chip">
+                  <button type="button" onClick={() => remove(s.id)} className="sd-action is-danger">
                     <Trash2 aria-hidden className="h-4 w-4" /> {t.sets.remove}
                   </button>
                 </div>
@@ -571,8 +577,8 @@ export function SetsEditor({ locale }: { locale: Locale }) {
           })}
           {/* Prázdný slot: nová sada. Jediný slot, když zatím nic není. */}
           <li>
-            <button type="button" onClick={() => setDraft({ id: null, title: "", questions: [blankQuestion()] }, false)} className="px-inv-empty w-full cursor-pointer font-bold">
-              <PxIcon name="plus" scale={5} className="text-[var(--px-gold)]" />
+            <button type="button" onClick={() => setDraft({ id: null, title: "", questions: [blankQuestion()] }, false)} className="sd-panel sd-empty">
+              <Plus aria-hidden className="h-7 w-7" />
               <span>{sets.length === 0 ? t.sets.empty : t.sets.newSet}</span>
             </button>
           </li>

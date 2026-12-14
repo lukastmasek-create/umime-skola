@@ -45,7 +45,7 @@ export function AccountSection({ locale }: { locale: Locale }) {
     setMsg({ part, text: r.ok ? t.saved : (t.errors[String(r.data.error)] ?? t.errors.x) });
 
   return (
-    <section className="card flex flex-col gap-4 p-6">
+    <section className="card settings-account flex flex-col gap-4 p-6">
       <h2 className="text-lg font-bold" style={headingStyle}>
         {t.account}
       </h2>
@@ -79,11 +79,11 @@ export function AccountSection({ locale }: { locale: Locale }) {
               onChange={(e) => setName(e.target.value)}
               autoComplete="nickname"
             />
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <button className={primaryButtonClass} type="submit" disabled={!nameLoaded}>
                 {t.saveName}
               </button>
-              {msg?.part === "name" && <span className="text-sm font-semibold">{msg.text}</span>}
+              {msg?.part === "name" && <span role="status" className="text-sm font-semibold">{msg.text}</span>}
             </div>
           </form>
           <form
@@ -103,13 +103,21 @@ export function AccountSection({ locale }: { locale: Locale }) {
             <p className="text-sm">
               {t.email}: <b>{acct.email ?? "—"}</b>
             </p>
-            <input className={inputClass} type="email" required placeholder={t.newEmail} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
-            {acct.hasPassword && <input className={inputClass} type="password" required placeholder={t.currentPassword} value={emailPass} onChange={(e) => setEmailPass(e.target.value)} autoComplete="current-password" />}
-            <div className="flex items-center gap-3">
+            <label className="flex flex-col gap-1 text-sm font-semibold">
+              {t.newEmail}
+              <input className={inputClass} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+            </label>
+            {acct.hasPassword && (
+              <label className="flex flex-col gap-1 text-sm font-semibold">
+                {t.currentPassword}
+                <input className={inputClass} type="password" required value={emailPass} onChange={(e) => setEmailPass(e.target.value)} autoComplete="current-password" />
+              </label>
+            )}
+            <div className="flex flex-wrap items-center gap-3">
               <button className={primaryButtonClass} type="submit">
                 {t.saveEmail}
               </button>
-              {msg?.part === "email" && <span className="text-sm font-semibold">{msg.text}</span>}
+              {msg?.part === "email" && <span role="status" className="text-sm font-semibold">{msg.text}</span>}
             </div>
           </form>
           <form
@@ -125,13 +133,21 @@ export function AccountSection({ locale }: { locale: Locale }) {
               }
             }}
           >
-            {acct.hasPassword && <input className={inputClass} type="password" required placeholder={t.currentPassword} value={cur} onChange={(e) => setCur(e.target.value)} autoComplete="current-password" />}
-            <input className={inputClass} type="password" required minLength={8} placeholder={t.newPassword} value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" />
-            <div className="flex items-center gap-3">
+            {acct.hasPassword && (
+              <label className="flex flex-col gap-1 text-sm font-semibold">
+                {t.currentPassword}
+                <input className={inputClass} type="password" required value={cur} onChange={(e) => setCur(e.target.value)} autoComplete="current-password" />
+              </label>
+            )}
+            <label className="flex flex-col gap-1 text-sm font-semibold">
+              {t.newPassword}
+              <input className={inputClass} type="password" required minLength={8} value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" />
+            </label>
+            <div className="flex flex-wrap items-center gap-3">
               <button className={primaryButtonClass} type="submit">
                 {acct.hasPassword ? t.savePassword : t.setPassword}
               </button>
-              {msg?.part === "pass" && <span className="text-sm font-semibold">{msg.text}</span>}
+              {msg?.part === "pass" && <span role="status" className="text-sm font-semibold">{msg.text}</span>}
             </div>
           </form>
         </>

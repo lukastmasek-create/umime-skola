@@ -131,7 +131,7 @@ export function TeamView({ locale, teamId }: { locale: Locale; teamId: string })
   return (
     <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-6">
       <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
-      <Link href={`/${locale}/tymy`} className="inline-flex items-center gap-1 text-sm font-bold text-[var(--brand-600)]"><Glyph name="arrowLeft" />{t.backTeams}</Link>
+      <Link href={`/${locale}/tymy`} className="edx-back inline-flex items-center gap-1 text-sm font-bold text-[var(--brand-600)]"><Glyph name="arrowLeft" />{t.backTeams}</Link>
       <EdxSidebar
         label={team.name}
         value={tab}
@@ -142,9 +142,9 @@ export function TeamView({ locale, teamId }: { locale: Locale; teamId: string })
       <ReorderItem id="header">
       <header className="card flex flex-col items-start gap-3 p-4">
         <Badge name={team.name} size={44} />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <div className="flex w-full min-w-0 flex-1 flex-col gap-0.5">
           {renaming !== null ? (
-            <form className="flex items-center gap-2" onSubmit={async (e) => { e.preventDefault(); if (await post({ action: "rename", name: renaming })) setRenaming(null); }}>
+            <form className="flex flex-wrap items-center gap-2" onSubmit={async (e) => { e.preventDefault(); if (await post({ action: "rename", name: renaming })) setRenaming(null); }}>
               <input value={renaming} onChange={(e) => setRenaming(e.target.value)} maxLength={40} aria-label={t.namePh} className={`${field} text-xl font-bold`} autoFocus />
               <button className={linkBtn}>{t.save}</button>
               <button type="button" onClick={() => setRenaming(null)} className="text-xs font-bold">{t.cancel}</button>
@@ -179,7 +179,7 @@ export function TeamView({ locale, teamId }: { locale: Locale; teamId: string })
       )}
       </Reorderable>
       </aside>
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="edx-content flex min-w-0 flex-col gap-5">
       {error && <p role="alert" className="card p-3 text-sm font-semibold text-[var(--danger)]">{error}</p>}
 
       {tab === "tasks" && (
@@ -192,7 +192,7 @@ export function TeamView({ locale, teamId }: { locale: Locale; teamId: string })
           {urgent.length > 0 && (
             <p role="status" className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-[var(--surface-muted)] px-3 py-2 text-sm">
               {urgent.map((a) => (
-                <Link key={a.id} href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className="flex items-center gap-1.5 hover:underline">
+                <Link key={a.id} href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className="edx-due flex flex-wrap items-center gap-2">
                   <Pill tone={a.due === "overdue" ? "danger" : "warn"}>{a.due === "overdue" ? t.dueBannerLate : t.dueBannerSoon}</Pill>
                   <b>{a.title}</b> <span className="text-[var(--muted)]">{tfill(t.due, fmtDate(locale, a.dueAt))}</span>
                 </Link>
@@ -226,7 +226,7 @@ export function TeamView({ locale, teamId }: { locale: Locale; teamId: string })
       {tab === "results" && teacher && <TeamResults t={t} locale={locale} teamId={teamId} teamName={team.name} />}
       {tab === "groups" && teacher && <TeamGroups t={t} team={team} post={post} locale={locale} />}
       {tab === "chat" && (
-        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_15rem]">
+        <div className="edx-chat-grid grid items-start gap-5">
           <section className="card p-5" aria-label={t.tabChat}>
             <h2 className="mb-3 text-xl font-extrabold">{t.tabChat}</h2>
             <TeamChat locale={locale} teamId={teamId} userId={team.userId} height="h-[26rem]" />
@@ -235,9 +235,9 @@ export function TeamView({ locale, teamId }: { locale: Locale; teamId: string })
             <h3 className="flex items-baseline justify-between text-sm font-bold text-[var(--muted)]">{t.tabPeople}<span>{team.members.length}</span></h3>
             <ul className="flex max-h-[24rem] flex-col gap-2.5 overflow-y-auto">
               {team.members.map((m) => (
-                <li key={m.id} className="flex items-center gap-2.5 text-sm">
+                <li key={m.id} className="flex flex-wrap items-center gap-2.5 text-sm">
                   <Badge name={m.name || m.email} size={30} round />
-                  <span className="min-w-0 flex-1 truncate font-semibold">{m.name || m.email || t.student}</span>
+                  <span className="min-w-0 grow basis-24 font-semibold">{m.name || m.email || t.student}</span>
                   {m.role === "TEACHER" && <Pill tone="brand">{t.teacherBadge}</Pill>}
                 </li>
               ))}
@@ -266,7 +266,7 @@ function AssignmentCard({ a, teacher, locale, teamId, groups, members }: { a: As
   const dueCls = a.due === "overdue" || a.due === "soon" ? "font-bold" : "";
   return (
     <div>
-      <Link href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className={`card flex flex-col gap-1.5 p-4 hover:-translate-y-0.5 ${a.due === "overdue" && !passed ? "!bg-[var(--brand-fill)] text-white [--foreground:#fff] [--muted:#e4d8ff]" : a.due === "soon" && !passed ? "!accent-fill" : ""}`}>
+      <Link href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className="card flex flex-col gap-1.5 p-4" data-tone={passed ? undefined : a.due === "overdue" ? "high" : a.due === "soon" ? "low" : undefined}>
         <span className="flex flex-wrap items-center justify-between gap-2">
           <b className="text-lg">{a.title}{a.archived && <> <Pill>{t.archivedBadge}</Pill></>}</b>
           {teacher ? (
@@ -293,7 +293,7 @@ function AssignmentCard({ a, teacher, locale, teamId, groups, members }: { a: As
           {a.dueAt && <> · <span className={dueCls}>{tfill(t.due, fmtDate(locale, a.dueAt))}</span></>}
           {teacher && audience.length > 0 && <> · <span className="font-semibold text-[var(--brand-700)]">{tfill(t.onlyForNames, audience.join(", "))}</span></>}
         </span>
-        <dl className="grid grid-cols-3 gap-2 border-t border-dashed border-[var(--border-soft)] pt-2 text-sm">
+        <dl className="edx-fields grid gap-2 border-t border-dashed border-[var(--border-soft)] pt-2 text-sm">
           {(teacher
             ? [
                 [t.doneLabel, `${a.done ?? 0} / ${a.students ?? 0}`],
@@ -308,7 +308,7 @@ function AssignmentCard({ a, teacher, locale, teamId, groups, members }: { a: As
           ).map(([label, value]) => (
             <div key={label} className="min-w-0">
               <dt className="text-xs capitalize text-[var(--muted)]">{label}</dt>
-              <dd className="truncate font-bold">{value}</dd>
+              <dd className="font-bold">{value}</dd>
             </div>
           ))}
         </dl>
@@ -383,7 +383,7 @@ function NewAssignment({ locale, teamId, groups, students, onCreated }: { locale
       {source === "subject" && <select value={f.subject} onChange={(e) => set("subject", e.target.value)} aria-label={t.srcSubject} className={field}>{SUBJECTS.map((s) => <option key={s} value={s}>{subjectLabels[s] ?? s}</option>)}</select>}
       <input value={f.title} onChange={(e) => set("title", e.target.value)} maxLength={80} placeholder={t.taskTitlePh} aria-label={t.taskTitlePh} className={field} />
       <textarea value={f.description} onChange={(e) => set("description", e.target.value)} maxLength={1000} rows={2} placeholder={t.instrPh} aria-label={t.instrPh} className={field} />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="edx-fields grid gap-3">
         {source !== "set" && <label className="flex flex-col gap-1 text-sm font-semibold">{t.qCount}<input type="number" min={1} max={30} value={f.count} onChange={(e) => set("count", Number(e.target.value))} className={field} /></label>}
         <label className="flex flex-col gap-1 text-sm font-semibold">{t.passLabel}<input type="number" min={0} max={100} value={f.passPercent} onChange={(e) => set("passPercent", Number(e.target.value))} className={field} /></label>
         <div className="flex flex-col gap-1 text-sm font-semibold">
@@ -397,7 +397,7 @@ function NewAssignment({ locale, teamId, groups, students, onCreated }: { locale
       </div>
       <AudiencePicker t={t} groups={groups} students={students} value={aud} onChange={setAud} />
       {error && <p className="text-sm font-semibold text-[var(--danger)]">{error}</p>}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button disabled={busy} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white disabled:opacity-60">{t.assign}</button>
         <button type="button" disabled={busy} onClick={() => setOpen(false)} className="px-3 text-sm font-bold disabled:opacity-60">{t.cancel}</button>
       </div>

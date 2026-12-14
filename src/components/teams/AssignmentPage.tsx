@@ -12,7 +12,7 @@ import { TeamChat } from "./TeamChat";
 import { Badge, Progress, SideLayout } from "./ui";
 import { AudiencePicker } from "./AudiencePicker";
 import { field, primaryBtn, type Audience, type Team } from "./types";
-import { EdxStats, ICONS } from "./EdxStats";
+import { EdxStats } from "./EdxStats";
 import { getTeamsEdx } from "@/i18n/teams-edx";
 
 type Meta = { id: string; title: string; description: string; maxAttempts: number | null; passPercent: number; dueAt: string | null; groupIds?: string[]; userIds?: string[] };
@@ -51,7 +51,7 @@ export function AssignmentPage({ locale, teamId, assignmentId }: { locale: Local
     void load();
   }, [load]);
 
-  const back = <Link href={`/${locale}/tymy/${teamId}`} className="inline-flex items-center gap-1 text-sm font-bold text-[var(--brand-600)]"><Glyph name="arrowLeft" />{t.backTeam}</Link>;
+  const back = <Link href={`/${locale}/tymy/${teamId}`} className="edx-back inline-flex items-center gap-1 text-sm font-bold text-[var(--brand-600)]"><Glyph name="arrowLeft" />{t.backTeam}</Link>;
   if (error) return <div className="card p-6">{back}<p className="mt-2 text-[var(--muted)]">{error}</p></div>;
   if (!data || !team) return <div className="card h-48 animate-pulse bg-[var(--surface-muted)]" aria-hidden />;
   const a = data.assignment;
@@ -77,7 +77,7 @@ export function AssignmentPage({ locale, teamId, assignmentId }: { locale: Local
       ) : (
         <>
           {data.feedback && (
-            <section className="card flex flex-col gap-1 p-4" style={{ borderLeft: "8px solid var(--accent-yellow)" }} aria-label={t.feedbackFrom}>
+            <section className="card flex flex-col gap-1 p-4" data-tone="low" aria-label={t.feedbackFrom}>
               <h2 className="text-sm font-extrabold uppercase tracking-wide text-[var(--muted)]">{t.feedbackFrom}</h2>
               <p className="whitespace-pre-wrap">{data.feedback}</p>
             </section>
@@ -94,8 +94,8 @@ function TaskHeader({ t, locale, team, meta, count, overdue, actions }: { t: Tea
   const chip = "rounded-full bg-[var(--surface-muted)] px-3 py-1 text-xs font-bold text-[var(--muted)]";
   return (
     <header className="card flex flex-col gap-3 p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-auto basis-60 flex-col gap-2">
           <p className="flex items-center gap-2 text-sm font-bold text-[var(--muted)]"><Badge name={team.name} size={24} />{team.name}</p>
           <h1 className="text-3xl font-extrabold leading-tight" style={{ fontFamily: "var(--font-heading)" }}>{meta.title}</h1>
         </div>
@@ -151,7 +151,7 @@ function TeacherTools({ t, locale, team, teamId, meta, onChanged, onDeleted, hea
   return (
     <section className="flex flex-col gap-3">
       {header(
-        <details className="relative shrink-0">
+        <details className="relative ml-auto">
           <summary className="btn-bouncy cursor-pointer list-none bg-[var(--surface)] px-4 py-1.5 text-sm font-bold">{t.actions}</summary>
           <div className="card absolute right-0 z-20 mt-2 flex w-56 flex-col p-1.5" role="menu">
             {([
@@ -186,7 +186,7 @@ function TeacherTools({ t, locale, team, teamId, meta, onChanged, onDeleted, hea
           <h2 className="text-lg font-extrabold">{t.editTask}</h2>
           <input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} maxLength={80} aria-label={t.taskTitlePh} className={field} required />
           <textarea value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} maxLength={1000} rows={2} aria-label={t.instrPh} placeholder={t.instrPh} className={field} />
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="edx-fields grid gap-3">
             <label className="flex flex-col gap-1 text-sm font-semibold">{t.passLabel}<input type="number" min={0} max={100} value={f.passPercent} onChange={(e) => setF({ ...f, passPercent: Number(e.target.value) })} className={field} /></label>
             <div className="flex flex-col gap-1 text-sm font-semibold">
               {t.attemptsLabel}
@@ -198,7 +198,7 @@ function TeacherTools({ t, locale, team, teamId, meta, onChanged, onDeleted, hea
             <label className="flex flex-col gap-1 text-sm font-semibold">{t.dueLabel}<input type="datetime-local" value={f.dueAt} onChange={(e) => setF({ ...f, dueAt: e.target.value })} className={field} /></label>
           </div>
           <AudiencePicker t={t} groups={team.groups} students={students} value={aud} onChange={setAud} />
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button disabled={busy} className={primaryBtn}>{t.save}</button>
             <button type="button" onClick={() => setMode("")} className="px-3 text-sm font-bold">{t.cancel}</button>
           </div>
@@ -262,10 +262,10 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
       <EdxStats
         label={t.overview}
         stats={[
-          { icon: ICONS.people, value: String(data.rows.length), label: getTeamsEdx(locale).stStudents },
-          { icon: ICONS.check, value: `${count("done")}/${data.rows.length}`, label: t.doneLabel },
-          { icon: ICONS.star, value: String(count("tried")), label: t.statTried },
-          { icon: ICONS.alert, value: String(data.rows.filter(missing).length), label: t.statMissing },
+          { value: String(data.rows.length), label: getTeamsEdx(locale).stStudents },
+          { value: `${count("done")}/${data.rows.length}`, label: t.doneLabel },
+          { value: String(count("tried")), label: t.statTried },
+          { value: String(data.rows.filter(missing).length), label: t.statMissing },
         ]}
       />
       {data.rows.length > 0 && (
@@ -282,8 +282,9 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
         </div>
       )}
       {data.rows.length === 0 && <p className="text-[var(--muted)]">{t.noStudents}</p>}
-      <div className="card overflow-x-auto">
-        <table className="w-full min-w-[640px] text-left text-sm">
+      <div className="card p-2">
+        <div className="overflow-x-auto" role="region" aria-label={t.overview} tabIndex={0}>
+        <table className="edx-gradebook w-full text-left text-sm">
           <thead><tr className="border-b border-[var(--border-soft)] text-xs text-[var(--muted)]"><th scope="col" className="px-4 py-3">{t.colStudent}</th><th scope="col" className="px-4 py-3">{t.colStatus}</th><th scope="col" className="px-4 py-3">{t.colAttempts}</th><th scope="col" className="px-4 py-3">{t.colBest}</th><th scope="col" className="px-4 py-3">{t.colLast}</th><th scope="col" className="px-4 py-3">{t.commentCol}</th></tr></thead>
           <tbody>
             {data.rows.map((r) => (
@@ -296,7 +297,7 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
                   </span>
                 </td>
                 <td className="px-4 py-3" title={r.viewedAt ? `${t.colViewed}: ${fmtDate(locale, r.viewedAt)}` : undefined}>
-                  <span className={`rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${missing(r) ? "bg-[color-mix(in_srgb,var(--danger)_18%,transparent)] text-[var(--danger)]" : STATUS_CLS[r.status]}`}>{missing(r) ? t.sMissing : statusLabel(t, r.status)}</span>
+                  <span className={`inline-block rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${missing(r) ? "bg-[color-mix(in_srgb,var(--danger)_18%,transparent)] text-[var(--danger)]" : STATUS_CLS[r.status]}`}>{missing(r) ? t.sMissing : statusLabel(t, r.status)}</span>
                   {r.late && <span className="ml-1 rounded-full accent-fill px-2 py-0.5 text-xs font-bold">{t.late}</span>}
                 </td>
                 <td className="px-4 py-3">{r.attempts}</td>
@@ -304,7 +305,7 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
                 <td className="px-4 py-3">{r.last != null ? <span className="flex flex-col"><span>{r.last} %</span><span className="text-xs text-[var(--muted)]">{fmtDate(locale, r.lastAt)}</span></span> : <span className="text-[var(--muted)]">—</span>}</td>
                 <td className="px-4 py-3">
                   <button onClick={() => { setEditing(editing === r.userId ? null : r.userId); setDraft(r.comment); setSaveError(""); }} aria-expanded={editing === r.userId} className="text-left text-xs font-bold text-[var(--brand-600)]">
-                    {r.comment ? <span className="line-clamp-2 max-w-48 font-normal text-[var(--foreground)]">{r.comment}</span> : t.feedbackTitle}
+                    {r.comment ? <span className="block max-w-48 font-normal text-[var(--foreground)]">{r.comment}</span> : t.feedbackTitle}
                   </button>
                 </td>
               </tr>
@@ -324,6 +325,7 @@ function Dashboard({ t, locale, data, url, overdue, onRefresh }: { t: TeamsAll; 
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       <details className="card p-4" open={hard.length > 0}>
@@ -381,7 +383,7 @@ function Runner({ t, locale, data, url, onDone }: { t: TeamsAll; locale: Locale;
   if (result) {
     return (
       <section className="card flex flex-col gap-3 p-5">
-        <h2 className={`rounded-2xl p-4 text-2xl font-extrabold ${result.passed ? "accent-fill [--control-accent:var(--accent-green)]" : "accent-fill"}`}>{tfill(t.resultLine, result.correct, result.total, result.percent, result.passed ? t.passed : t.notPassed)}{result.passed && <> <Glyph name="party" className="size-[1em]" /></>}</h2>
+        <h2 className={`edx-pop rounded-2xl p-4 text-2xl font-extrabold ${result.passed ? "accent-fill [--control-accent:var(--accent-green)]" : "accent-fill"}`}>{tfill(t.resultLine, result.correct, result.total, result.percent, result.passed ? t.passed : t.notPassed)}{result.passed && <> <Glyph name="party" className="size-[1em]" /></>}</h2>
         <Progress value={result.correct} max={result.total} color={result.passed ? "var(--accent-green)" : "var(--accent-yellow)"} />
         <ol className="flex flex-col gap-2">
           {data.questions.map((q) => {
@@ -409,10 +411,10 @@ function Runner({ t, locale, data, url, onDone }: { t: TeamsAll; locale: Locale;
         <EdxStats
           label={t.tabTasks}
           stats={[
-            { icon: ICONS.star, value: data.attempts.length ? `${data.best} %` : "—", label: e.dBest },
-            { icon: ICONS.check, value: `${data.assignment.passPercent} %`, label: e.dPass },
-            { icon: ICONS.doc, value: String(data.attempts.length), label: e.dAttempts },
-            { icon: ICONS.clock, value: data.left == null ? "∞" : String(data.left), label: e.dLeft },
+            { value: data.attempts.length ? `${data.best} %` : "—", label: e.dBest },
+            { value: `${data.assignment.passPercent} %`, label: e.dPass },
+            { value: String(data.attempts.length), label: e.dAttempts },
+            { value: data.left == null ? "∞" : String(data.left), label: e.dLeft },
           ]}
         />
         <div className="card flex flex-col gap-3 p-5">
@@ -432,15 +434,15 @@ function Runner({ t, locale, data, url, onDone }: { t: TeamsAll; locale: Locale;
   return (
     <section className="card flex flex-col gap-4 p-5">
       {data.left != null && <p className="text-sm font-semibold text-[var(--muted)]">{tfill(t.thisAttempt, data.left)}</p>}
-      <div className="sticky top-2 z-10 rounded-xl bg-[var(--surface)] p-2">
+      <div className="edx-attempt rounded-xl bg-[var(--surface)] p-2">
         <Progress value={data.questions.filter((q) => { const x = answers[q.id]; return x && (x.choice != null || x.typed?.some((v) => v.trim())); }).length} max={data.questions.length} color="var(--brand-500)" label={`${data.questions.filter((q) => { const x = answers[q.id]; return x && (x.choice != null || x.typed?.some((v) => v.trim())); }).length} / ${data.questions.length}`} />
       </div>
-      <ol className="flex flex-col gap-4">
+      <ol className="edx-questions flex flex-col gap-4">
         {data.questions.map((q) => (
           <li key={q.id} className="flex flex-col gap-2 rounded-2xl bg-[var(--surface-muted)] p-4">
             {q.gaps > 0 ? (
               <>
-                <p className="font-semibold">{q.id + 1}. {q.prompt.replace(/___/g, "____")}</p>
+                <p className="font-semibold"><span className="edx-index">{q.id + 1}</span> {q.prompt.replace(/___/g, "____")}</p>
                 <div className="flex flex-wrap gap-2">
                   {Array.from({ length: q.gaps }, (_, g) => (
                     <input key={g} aria-label={tfill(t.fillAria, g + 1)} value={answers[q.id]?.typed?.[g] ?? ""} onChange={(e) => setAnswers((p) => { const typed = [...(p[q.id]?.typed ?? Array(q.gaps).fill(""))]; typed[g] = e.target.value; return { ...p, [q.id]: { typed } }; })} className="rounded-xl border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-1.5 text-sm" />
@@ -449,7 +451,7 @@ function Runner({ t, locale, data, url, onDone }: { t: TeamsAll; locale: Locale;
               </>
             ) : (
               <fieldset className="flex flex-col gap-1.5">
-                <legend className="mb-1 font-semibold">{q.id + 1}. {q.prompt}</legend>
+                <legend className="mb-1 font-semibold"><span className="edx-index">{q.id + 1}</span> {q.prompt}</legend>
                 {q.options.map((o, i) => (
                   <label key={i} className={`flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm ${answers[q.id]?.choice === i ? "bg-[var(--brand-50)] ring-2 ring-[var(--brand-500)]" : "bg-[var(--surface)]"}`}>
                     <input type="radio" name={`q${q.id}`} checked={answers[q.id]?.choice === i} onChange={() => setAnswers((p) => ({ ...p, [q.id]: { choice: i } }))} /> {o}
@@ -461,7 +463,7 @@ function Runner({ t, locale, data, url, onDone }: { t: TeamsAll; locale: Locale;
         ))}
       </ol>
       {error && <p className="text-sm font-semibold text-[var(--danger)]">{error}</p>}
-      <button disabled={busy} onClick={submit} className="btn-bouncy self-start bg-[var(--accent-green)] px-6 py-2.5 text-sm font-bold text-white disabled:opacity-60">{t.submit}</button>
+      <button disabled={busy} onClick={submit} className="edx-confirm btn-bouncy self-start px-6 py-2.5 text-sm font-bold disabled:opacity-60">{t.submit}</button>
     </section>
   );
 }
@@ -483,12 +485,12 @@ function Practice({ t, questions, review, onBack }: { t: TeamsAll; questions: PQ
   return (
     <section className="card flex flex-col gap-4 p-5">
       <h2 className="text-lg font-extrabold">{t.practiceTitle}</h2>
-      <ol className="flex flex-col gap-4">
+      <ol className="edx-questions flex flex-col gap-4">
         {questions.map((q, n) => (
           <li key={q.id} className={`flex flex-col gap-2 rounded-2xl bg-[var(--surface-muted)] p-4 ${checked ? (ok(q) ? "ring-2 ring-[var(--accent-green)]" : "ring-2 ring-[var(--danger)]") : ""}`}>
             {q.gaps > 0 ? (
               <>
-                <p className="font-semibold">{n + 1}. {q.prompt.replace(/___/g, "____")}</p>
+                <p className="font-semibold"><span className="edx-index">{n + 1}</span> {q.prompt.replace(/___/g, "____")}</p>
                 <div className="flex flex-wrap gap-2">
                   {Array.from({ length: q.gaps }, (_, g) => (
                     <input key={g} aria-label={tfill(t.fillAria, g + 1)} disabled={checked} value={answers[q.id]?.typed?.[g] ?? ""} onChange={(e) => setAnswers((p) => { const typed = [...(p[q.id]?.typed ?? Array(q.gaps).fill(""))]; typed[g] = e.target.value; return { ...p, [q.id]: { typed } }; })} className="rounded-xl border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-1.5 text-sm" />
@@ -497,7 +499,7 @@ function Practice({ t, questions, review, onBack }: { t: TeamsAll; questions: PQ
               </>
             ) : (
               <fieldset className="flex flex-col gap-1.5" disabled={checked}>
-                <legend className="mb-1 font-semibold">{n + 1}. {q.prompt}</legend>
+                <legend className="mb-1 font-semibold"><span className="edx-index">{n + 1}</span> {q.prompt}</legend>
                 {q.options.map((o, i) => (
                   <label key={i} className={`flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm ${answers[q.id]?.choice === i ? "bg-[var(--brand-50)] ring-2 ring-[var(--brand-500)]" : "bg-[var(--surface)]"}`}>
                     <input type="radio" name={`p${q.id}`} checked={answers[q.id]?.choice === i} onChange={() => setAnswers((p) => ({ ...p, [q.id]: { choice: i } }))} /> {o}
@@ -511,7 +513,7 @@ function Practice({ t, questions, review, onBack }: { t: TeamsAll; questions: PQ
       </ol>
       {checked && <p className="text-lg font-extrabold">{tfill(t.practiceDone, right, questions.length)}</p>}
       <div className="flex flex-wrap gap-3">
-        {!checked ? <button onClick={() => setChecked(true)} className="btn-bouncy bg-[var(--accent-green)] px-6 py-2.5 text-sm font-bold text-white">{t.practiceCheck}</button> : <button onClick={again} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.practiceAgain}</button>}
+        {!checked ? <button onClick={() => setChecked(true)} className="edx-confirm btn-bouncy px-6 py-2.5 text-sm font-bold">{t.practiceCheck}</button> : <button onClick={again} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.practiceAgain}</button>}
         <button onClick={onBack} className="text-sm font-bold">{t.practiceBack}</button>
       </div>
     </section>

@@ -19,7 +19,7 @@ type Overview = {
   cells: Record<string, Record<string, Cell>>;
 };
 
-const CLS = { done: "bg-[var(--accent-green)] text-white", tried: "bg-[var(--accent-yellow)]", viewed: "bg-[var(--brand-50)]", new: "bg-[var(--surface-muted)]" } as const;
+const CLS = { done: "accent-fill [--control-accent:var(--accent-green)]", tried: "accent-fill", viewed: "bg-[var(--brand-50)]", new: "bg-[var(--surface-muted)]" } as const;
 
 /** Matice třída × zadání s exportem do CSV. */
 export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; locale: Locale; teamId: string; teamName: string }) {
@@ -148,7 +148,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
           <h2 className="text-2xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>{t.tabResults}</h2>
           <p className="text-sm text-[var(--muted)]">{teamName} · {new Date().toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}{overallAvg != null && <> · {e.rAvg}: <b className="text-[var(--foreground)]">{overallAvg} %</b></>}</p>
         </div>
-        <details className="relative print:hidden">
+        <details className="relative ml-auto print:hidden">
           <summary className="btn-bouncy cursor-pointer list-none bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white">Export</summary>
           <div className="card absolute right-0 z-20 mt-2 flex w-52 flex-col p-1.5" role="menu">
             {([[t.exportCsv, exportCsv], [t.exportXlsx, exportXlsx], [t.printPdf, () => window.print()]] as [string, () => void][]).map(([label, fn]) => (
@@ -158,10 +158,10 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
         </details>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="edx-columns grid items-start gap-5">
         <section className="card flex flex-col gap-3 p-5" aria-label={e.rDonut}>
           <h3 className="text-sm font-bold text-[var(--muted)]">{e.rDonut}</h3>
-          <div className="relative mx-auto size-40">
+          <div className="relative mx-auto aspect-square w-full max-w-40">
             <svg viewBox="0 0 120 120" className="size-full -rotate-90" role="img" aria-label={donut.map((d) => `${d.label}: ${d.v}`).join(", ")}>
               <circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface-muted)" strokeWidth="14" />
               {(() => {
@@ -176,10 +176,10 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
               })()}
             </svg>
             <div className="absolute inset-0 grid place-content-center text-center">
-              <span className="text-4xl font-extrabold leading-none">{donutTotal}</span>
-              <span className="mt-1 text-xs text-[var(--muted)]">{e.rDonutSub}</span>
+              <span className="text-2xl font-extrabold leading-none">{donutTotal}</span>
             </div>
           </div>
+          <p className="text-center text-sm text-[var(--muted)]">{e.rDonutSub}</p>
           <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-[var(--muted)]">
             {donut.map((d) => <li key={d.key} className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full" style={{ background: d.c }} />{d.label} <b className="text-[var(--foreground)]">{d.v}</b></li>)}
           </ul>
@@ -203,7 +203,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
           <h3 className="text-sm font-bold text-[var(--muted)]">{e.rBars}</h3>
           {byGroup.slice(0, 4).map((g) => (
             <div key={g.name} className="flex flex-col gap-1.5">
-              <div className="flex items-baseline justify-between text-sm"><b className="min-w-0 [overflow-wrap:anywhere]">{g.name}</b><span className="text-xs text-[var(--muted)]">{g.pct}%</span></div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm"><b className="min-w-0 [overflow-wrap:anywhere]">{g.name}</b><span className="text-xs text-[var(--muted)]">{g.pct}%</span></div>
               <div className="grid grid-cols-10 gap-1" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={g.pct}>
                 {Array.from({ length: 10 }, (_, i) => <span key={i} className={`h-2 rounded-sm ${g.pct > i * 10 ? "bg-[var(--brand-fill)]" : "bg-[var(--surface-muted)]"}`} />)}
               </div>
@@ -230,8 +230,8 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
         <input value={q} onChange={(ev) => setQ(ev.target.value)} placeholder={e.rSearch} aria-label={e.rSearch} className={`${field} w-48`} />
       </div>
 
-      <section className="card p-2 sm:p-4" aria-label={t.colStudent}>
-        <div className="hidden grid-cols-[minmax(0,1.4fr)_5rem_minmax(0,2fr)_7.5rem] gap-4 px-3 pb-2 text-xs text-[var(--muted)] md:grid">
+      <section className="card edx-results p-2 sm:p-4" aria-label={t.colStudent}>
+        <div className="edx-result-head text-xs text-[var(--muted)]">
           <span>{t.colStudent}</span><span className="text-right">{e.rColValue}</span><span>{e.rColRange}</span><span className="text-center">{e.rColStatus}</span>
         </div>
         <ul className="divide-y divide-[var(--border-soft)]">
@@ -241,21 +241,19 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
             const pass = passOf(s.id);
             const st = state(s.id);
             return (
-              <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-3 py-3 md:grid-cols-[minmax(0,1.4fr)_5rem_minmax(0,2fr)_7.5rem]">
+              <li key={s.id} className="edx-result-row">
                 <span className="flex min-w-0 items-center gap-2.5">
                   <Badge name={s.name} size={30} round />
-                  <span className="flex min-w-0 flex-col text-sm font-semibold"><span className="truncate">{s.name || t.student}</span>{s.groupId && <span className="truncate text-xs font-normal text-[var(--muted)]">{groupName(s.groupId)}</span>}</span>
+                  <span className="flex min-w-0 flex-col text-sm font-semibold"><span className="font-bold">{s.name || t.student}</span>{s.groupId && <span className="text-xs font-normal text-[var(--muted)]">{groupName(s.groupId)}</span>}</span>
                 </span>
-                <span className="hidden text-right text-sm md:block"><b>{sum.done}</b><span className="text-xs text-[var(--muted)]">/{sum.total}</span></span>
-                <span className="relative hidden h-5 items-center md:flex" role="img" aria-label={avg == null ? e.rNoData : `${e.rAvg} ${avg} %, ${pass} %`}>
+                <span className="edx-ratio text-sm"><b>{sum.done}</b><span className="text-xs text-[var(--muted)]">/{sum.total}</span></span>
+                <span className="edx-scale relative items-center" role="img" aria-label={avg == null ? e.rNoData : `${e.rAvg} ${avg} %, ${pass} %`}>
                   <span className="absolute inset-x-0 h-0.5 rounded bg-[var(--border-soft)]" />
                   <span className="absolute h-0.5 rounded bg-[var(--accent-green)] opacity-70" style={{ left: `${pass}%`, right: 0 }} />
-                  {avg != null && <span className="absolute size-3 -translate-x-1/2 rounded-full border-2 border-[var(--surface)]" style={{ left: `${Math.min(avg, 100)}%`, background: avg >= pass ? "var(--accent-green)" : "var(--accent-yellow)" }} title={`${avg} %`} />}
-                  <span className="absolute -bottom-3 left-0 text-xs text-[var(--muted)]">0</span>
-                  <span className="absolute -bottom-3 text-xs text-[var(--muted)]" style={{ left: `${pass}%` }}>{pass}</span>
-                  <span className="absolute -bottom-3 right-0 text-xs text-[var(--muted)]">100</span>
+                  {avg != null && <span className="absolute size-3 -translate-x-1/2 rounded-full border-2 border-[var(--surface)]" style={{ left: `clamp(.375rem, ${Math.min(avg, 100)}%, 100% - .375rem)`, background: avg >= pass ? "var(--accent-green)" : "var(--accent-yellow)" }} title={`${avg} %`} />}
+                  <span className="absolute top-full w-full text-center text-xs text-[var(--muted)]">{pass} %</span>
                 </span>
-                <span className="justify-self-end md:justify-self-center"><span className={`inline-block rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${chip[st]}`}>{chipLabel[st]}</span></span>
+                <span className="edx-outcome"><span className={`inline-block rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${chip[st]}`}>{chipLabel[st]}</span></span>
               </li>
             );
           })}
@@ -264,14 +262,15 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
       </section>
 
       <h3 id={matrixHeadingId} className="text-lg font-extrabold">{e.rMatrix}</h3>
-      <div className="card overflow-x-auto" role="region" aria-labelledby={matrixHeadingId} tabIndex={0}>
+      <div className="card p-2">
+        <div className="overflow-x-auto" role="region" aria-labelledby={matrixHeadingId} tabIndex={0}>
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead>
             <tr className="border-b-2 border-[var(--border-soft)]">
               <th scope="col" className="sticky left-0 bg-[var(--surface)] px-4 py-3 text-xs uppercase tracking-wide text-[var(--muted)]">{t.colStudent}</th>
               {data.assignments.map((a) => (
                 <th scope="col" key={a.id} className="max-w-40 px-3 py-3">
-                  <Link href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className="line-clamp-2 text-[var(--brand-600)]">{a.title}</Link>
+                  <Link href={`/${locale}/tymy/${teamId}/zadani/${a.id}`} className="block text-[var(--brand-600)]">{a.title}</Link>
                   <span className="mt-0.5 block text-xs font-normal text-[var(--muted)]">{doneBy(a.id)}/{data.students.length}</span>
                 </th>
               ))}
@@ -307,6 +306,7 @@ export function TeamResults({ t, locale, teamId, teamName }: { t: TeamsAll; loca
             })}
           </tbody>
         </table>
+        </div>
       </div>
       <p className="text-xs text-[var(--muted)]">{t.matrixHint}</p>
     </section>

@@ -4,12 +4,13 @@ import { Icon } from "@/components/Icon";
 import { SpaceShell } from "@/components/SpaceShell";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { gameMeta } from "@/i18n/games-meta";
+import { gameMeta, getGamesUiText } from "@/i18n/games-meta";
 import { getSetsExtraText } from "@/i18n/sets-extra";
 import { canPlay } from "@/lib/game-fit";
 import { GAME_ICON, SET_ICON } from "@/lib/game-icons";
-import { CLASSIC_SLUGS, GAMES } from "@/lib/games";
+import { CLASSIC_SLUGS, getGame } from "@/lib/games";
 import { loadOwnSet, poolFor } from "@/lib/set-questions";
+import "../set-desk.css";
 
 export const revalidate = 0;
 const DIFFICULTY = 3;
@@ -34,38 +35,48 @@ export default async function PlaySetPage({ params }: { params: Promise<{ locale
       </SpaceShell>
     );
   }
-  const games = CLASSIC_SLUGS.map((slug) => GAMES.find((g) => g.slug === slug)).filter((g) => g && g.available && !g.archived);
+  const games = CLASSIC_SLUGS.flatMap((slug) => {
+    const game = getGame(slug);
+    if (!game?.available || game.archived) return [];
+    return [{ slug, ...gameMeta(slug, locale), ready: canPlay(slug, poolFor(slug, set.items), DIFFICULTY) }];
+  });
+  const ready = games.filter((game) => game.ready);
+  const unavailable = games.filter((game) => !game.ready);
   return (
-    <SpaceShell eyebrow={t.playTitle} title={set.title} subtitle={t.playSubtitle} note={t.needFour} back={{ href: back, label: t.backToSet }}>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {games.map((g) => {
-          if (!g) return null;
-          const meta = gameMeta(g.slug, locale as Locale);
-          const ok = canPlay(g.slug, poolFor(g.slug, set.items), DIFFICULTY);
-          const body = (
-            <>
-              <Icon name={GAME_ICON[g.slug] ?? SET_ICON} size={72} />
-              <span className="block">
-                <span className="block text-lg font-black leading-tight">{meta.name}</span>
-                <span className="block text-xs" style={{ color: "#cfc8e4" }}>{ok ? meta.tag : t.playNeedMore}</span>
-              </span>
-            </>
-          );
-          return (
-            <li key={g.slug}>
-              {ok ? (
-                <Link href={`/${locale}/hrat-spolecne/sady/${id}/hra/${g.slug}`} className="arena-mode">
-                  {body}
+    <SpaceShell className="set-desk" eyebrow={t.playTitle} title={set.title} subtitle={ready.length ? t.playSubtitle : undefined} back={{ href: back, label: t.backToSet }}>
+      <section className="sd-picker">
+        <h2 className="type-h3 font-bold flex flex-wrap items-center gap-3">
+          {getGamesUiText(locale).classic}
+          <span className="sd-count">{ready.length} / {games.length}</span>
+        </h2>
+        {ready.length > 0 && (
+          <ul className="sd-grid">
+            {ready.map(({ slug, name, tag }) => (
+              <li key={slug}>
+                <Link href={`/${locale}/hrat-spolecne/sady/${id}/hra/${slug}`} className="sd-panel sd-game">
+                  <Icon name={GAME_ICON[slug] ?? SET_ICON} size={60} />
+                  <span className="sd-game-name type-h4 font-bold">{name}</span>
+                  <span className="sd-tag">{tag}</span>
+                  <span className="sd-play">{t.play} <span aria-hidden>→</span></span>
                 </Link>
-              ) : (
-                <div className="arena-mode opacity-45 grayscale" aria-disabled>
-                  {body}
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+              </li>
+            ))}
+          </ul>
+        )}
+        {unavailable.length > 0 && (
+          <div className="sd-panel sd-unavailable">
+            <h3 className="type-h4 font-bold">{t.playNeedMore}</h3>
+            <ul className="sd-grid">
+              {unavailable.map(({ slug, name }) => (
+                <li key={slug} aria-disabled="true">
+                  <strong>{name}</strong>
+                  <span>{slug === "razeni" ? t.kindOrder : slug === "krizovka" ? t.kindWord : slug === "spojovani" ? t.kindPairs : t.kindChoice}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
     </SpaceShell>
   );
 }

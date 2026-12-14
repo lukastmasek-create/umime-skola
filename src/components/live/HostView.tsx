@@ -87,7 +87,7 @@ export function HostView({
   const modeName = t.create.modes[view.mode].name;
 
   const header = (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="lr-host-bar flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0 flex-[1_1_14rem]">
         <h1 className="text-xl font-bold sm:text-2xl" style={{ fontFamily: "var(--font-heading)" }}>
           {view.title}
@@ -96,7 +96,7 @@ export function HostView({
           {modeName} · {t.lobby.players}: {view.counts.players}
         </p>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="lr-tools flex flex-wrap items-center gap-2">
         <span className="pill bg-[var(--surface)] px-3 py-1 font-mono text-sm">{view.pin}</span>
         <button type="button" aria-pressed={view.settings.companionGesturesEnabled!==false} disabled={busy} onClick={()=>void control(view.settings.companionGesturesEnabled===false?"companion-on":"companion-off")} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">{view.settings.companionGesturesEnabled===false?(locale==="cs"?"Povolit gesta postav":"Enable character gestures"):(locale==="cs"?"Vypnout gesta postav":"Disable character gestures")}</button>
         {view.status !== "ENDED" && view.status !== "LOBBY" && (
@@ -120,7 +120,7 @@ export function HostView({
       <div className="refresh-host-lobby">
         <div className="card refresh-host-invite flex flex-col items-center gap-3 p-6 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-<img src={`/arena/emblem-${view.mode.toLowerCase()}.webp`} alt="" width={120} height={120} decoding="async" className="arena-emblem" />
+          <img src={`/arena/emblem-${view.mode.toLowerCase()}.webp`} alt="" width={120} height={120} decoding="async" className="arena-emblem" />
           <p className="text-sm font-semibold text-[var(--muted)]">{fmt(t.lobby.share, { site: typeof window !== "undefined" ? window.location.host : "" })}</p>
           <p className="refresh-room-pin font-mono font-extrabold" aria-label={view.pin.split("").join(" ")}>
             {view.pin}
@@ -143,13 +143,13 @@ export function HostView({
           {showCopyFallback && (
             <label className="grid w-full min-w-0 max-w-sm gap-2 text-left text-sm font-semibold [overflow-wrap:anywhere]">
               {manualCopyLabel[locale]}
-              <input
-                type="text"
+              <textarea
+                rows={4}
                 readOnly
                 spellCheck={false}
                 value={joinUrl}
                 onFocus={(event) => event.currentTarget.select()}
-                className="min-h-11 w-full min-w-0 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-3 font-mono text-base focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="min-h-11 w-full min-w-0 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] p-3 font-mono text-base focus-visible:outline-2 focus-visible:outline-offset-2"
               />
             </label>
           )}
@@ -166,8 +166,8 @@ export function HostView({
           ) : (
             <ul className="flex flex-wrap gap-2">
               {view.leaderboard.map((p) => (
-                <li key={p.id} className="pill flex items-center gap-2 bg-[var(--surface-muted)] px-3 py-1.5 text-sm">
-                  <Avatar id={p.avatar} size={30}/>{p.name}
+                <li key={p.id} className="lr-participant">
+                  <Avatar id={p.avatar} size={30} /><span>{p.name}</span>
                 </li>
               ))}
             </ul>
@@ -203,7 +203,11 @@ export function HostView({
               {t.end.winner}: <strong>{top[0].name}</strong>
             </p>
           )}
-          {top.length > 0 && <Podium players={top} anonymous="" />}
+          {top.length > 0 && (
+            <div className="lr-podium" aria-hidden="true">
+              <Podium players={top} anonymous="" />
+            </div>
+          )}
         </header>
         <div className="game-result-actions justify-center">
           <Link href={`/${locale}/hrat-spolecne/nova`} className="btn-bouncy game-result-primary font-bold">
@@ -231,7 +235,7 @@ export function HostView({
     const reveal = view.status === "REVEAL";
     const last = q.index + 1 >= view.total;
     return (
-      <div className="flex flex-col gap-4">
+      <div className="lr-host flex flex-col gap-4">
         {header}
         <div className="card refresh-game-question flex flex-col gap-4 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[var(--muted)]">
@@ -241,8 +245,8 @@ export function HostView({
           <h2 className="refresh-game-prompt text-xl font-bold sm:text-2xl">
             {q.prompt}
           </h2>
-          {!reveal && q.startedAt !== null && q.seconds !== null && <Countdown startedAt={q.startedAt} seconds={q.seconds} now={serverNow} />}
-          <div className="grid gap-3 sm:grid-cols-2">
+          {!reveal && q.startedAt !== null && q.seconds !== null && <Countdown startedAt={q.startedAt} seconds={q.seconds} now={serverNow} label={t.play.timeLeft} />}
+          <div className="lr-options">
             {q.options.map((o, i) => (
               <OptionButton
                 key={i}
@@ -254,8 +258,12 @@ export function HostView({
               />
             ))}
           </div>
-          {reveal && q.explanation && <p className="rounded-xl bg-[var(--surface-muted)] p-3 text-sm">{q.explanation}</p>}
+          {reveal && q.explanation && <p className="lr-feedback p-3 text-sm">{q.explanation}</p>}
         </div>
+        {err}
+        <button type="button" onClick={() => control("next")} disabled={busy} className="btn-bouncy btn-primary btn-lg self-center">
+          {reveal ? (last ? t.play.finish : t.play.nextQuestion) : t.play.showAnswer}
+        </button>
         {teams && <div className="card p-5">{teams}</div>}
         {reveal && (
           <div className="card p-5">
@@ -263,17 +271,13 @@ export function HostView({
             <Leaderboard {...boardProps} limit={view.mode === "SURVIVAL" ? undefined : 5} />
           </div>
         )}
-        {err}
-        <button type="button" onClick={() => control("next")} disabled={busy} className="btn-bouncy btn-primary btn-lg self-center">
-          {reveal ? (last ? t.play.finish : t.play.nextQuestion) : t.play.showAnswer}
-        </button>
       </div>
     );
   }
 
   // --- Závod, Zlatá horečka a Série: učitel sleduje průběh ---
   return (
-    <div className="flex flex-col gap-4">
+    <div className="lr-host flex flex-col gap-4">
       {header}
       <div className="card flex flex-col gap-3 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

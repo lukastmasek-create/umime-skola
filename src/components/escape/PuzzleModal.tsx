@@ -147,7 +147,7 @@ export function PuzzleModal({
           : Object.keys(assigned).length === puzzle.pairs.length;
 
   const chip =
-    "border-2 border-[var(--edge)] px-3 py-2 text-left text-sm font-semibold transition-colors";
+    "escape-puzzle-choice border-2 border-[var(--edge)] px-3 py-2 text-left text-sm font-semibold";
 
   return (
     <dialog
@@ -163,12 +163,12 @@ export function PuzzleModal({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className={`escape-voxel-panel card max-h-[90dvh] w-full max-w-lg overflow-y-auto p-6 ${flash ? "outline outline-4 outline-[var(--danger)]" : ""}`}>
-        <div className="mb-3 flex items-start justify-between gap-3">
+      <div className={`escape-voxel-panel escape-puzzle-panel card ${flash ? "outline outline-4 outline-[var(--danger)]" : ""}`}>
+        <div className="escape-puzzle-title">
           <h2 id={titleId} className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {puzzle.title}
           </h2>
-          <button ref={closeRef} type="button" onClick={onClose} className="text-sm font-semibold text-[var(--muted)] hover:underline">
+          <button ref={closeRef} type="button" onClick={onClose} className="escape-puzzle-close btn-bouncy">
             {ui.close}
           </button>
         </div>
@@ -222,7 +222,7 @@ export function PuzzleModal({
             placeholder={puzzle.placeholder}
             autoComplete="off"
             spellCheck={false}
-            className="w-full border-2 border-[var(--border-soft)] px-3 py-2 text-lg font-bold outline-none focus:border-[var(--brand-500)]"
+            className="escape-puzzle-input w-full border-2 border-[var(--border-soft)] px-3 py-2 text-lg font-bold"
           />
         ))}
 
@@ -341,7 +341,7 @@ export function PuzzleModal({
         ) : (
           <div className="escape-match-wires flex flex-col gap-3">
             <p className="text-xs text-[var(--faint)]">{ui.matchHint}</p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="escape-wire-columns">
               <div className="flex flex-col gap-2">
                 {puzzle.pairs.map(([left], i) => (
                   <button
@@ -406,7 +406,7 @@ export function PuzzleModal({
           </ul>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="escape-puzzle-actions">
           {!mechanism && <button
             type="button"
             onClick={check}
@@ -426,7 +426,7 @@ export function PuzzleModal({
         </div>
         <div role="status" aria-atomic="true" className="text-sm font-semibold text-[var(--danger)]">
           {/* Update the live region on repeat misses without expiring the readable feedback. */}
-          {wrongAttempts > 0 && <p key={wrongAttempts} className="mt-2">{ui.wrong}</p>}
+          {wrongAttempts > 0 && <p key={wrongAttempts} className="escape-puzzle-feedback">{ui.wrong}</p>}
         </div>
       </div>
     </dialog>

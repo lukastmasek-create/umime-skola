@@ -53,24 +53,23 @@ export function NotificationsSection({ locale, onSaved }: { locale: Locale; onSa
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-sm text-[var(--faint)]">{t.notifyHint}</p>
+    <SettingRow
+      title={state?.loggedIn ? t.notifyDeadline : t.notify}
+      hint={t.notifyHint}
+      control={state?.loggedIn && (
+        <Switch checked={state.deadline} onChange={(v) => void toggle(v)} label={t.notifyDeadline} disabled={saveState === "saving"} />
+      )}
+    >
       {state && !state.loggedIn && <p className="login-prompt-text">{t.notifyLogin}</p>}
       {state?.loggedIn && (
         <>
-          <div>
-            <SettingRow
-              title={t.notifyDeadline}
-              hint={t.notifyDeadlineHint}
-              control={<Switch checked={state.deadline} onChange={(v) => void toggle(v)} label={t.notifyDeadline} disabled={saveState === "saving"} />}
-            />
-            <p role="status" className={`text-sm font-medium ${saveState === "error" ? "mt-2 text-[var(--danger)]" : saveState === "saving" ? "mt-2 text-[var(--faint)]" : ""}`}>
-              {saveState === "saving" ? SAVING[locale] : saveState === "error" ? SAVE_ERROR[locale] : null}
-            </p>
-          </div>
-          {!state.hasEmail && <p className="text-sm font-medium text-[var(--danger)]">{t.notifyNoEmail}</p>}
+          <p className="text-sm">{t.notifyDeadlineHint}</p>
+          <p role="status" className={`text-sm font-medium ${saveState === "error" ? "mt-2 text-[var(--danger)]" : saveState === "saving" ? "mt-2 text-[var(--faint)]" : ""}`}>
+            {saveState === "saving" ? SAVING[locale] : saveState === "error" ? SAVE_ERROR[locale] : null}
+          </p>
+          {!state.hasEmail && <p className="mt-2 text-sm font-medium text-[var(--danger)]">{t.notifyNoEmail}</p>}
         </>
       )}
-    </div>
+    </SettingRow>
   );
 }

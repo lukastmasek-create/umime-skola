@@ -9,9 +9,8 @@ import { tfill } from "@/i18n/teams";
 import { fmtDate } from "./api";
 import { Pill } from "./ui";
 import type { Assignment } from "./types";
-import { EdxStats, StatIcon as Icon, type Stat } from "./EdxStats";
+import { EdxStats, type Stat } from "./EdxStats";
 
-const ICON_DOC = <><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M9.5 12h5M9.5 16h5" /></>;
 const ICON_PLAY = <path d="M8 5v14l11-7z" fill="currentColor" />;
 
 type Props = { locale: Locale; teamId: string; teacher: boolean; active: Assignment[]; visible: Assignment[]; students: number; isDone: (a: Assignment) => boolean };
@@ -30,16 +29,16 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
   const avg = tried.length ? Math.round(tried.reduce((n, a) => n + Math.min(a.best ?? 0, 100), 0) / tried.length) : 0;
   const stats: Stat[] = teacher
     ? [
-        { icon: <><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 9a2.4 2.4 0 1 0 0-.1M16.5 14.2c2.5.2 4.5 2.4 4.5 5.8" /></>, value: String(students), label: e.stStudents },
-        { icon: ICON_DOC, value: String(active.length), label: e.stTasks },
-        { icon: <path d="m8 12.5 3 3 5-6M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />, value: `${sumDone}/${sumTotal}`, label: t.filterDone },
-        { icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, value: String(Math.max(0, sumTotal - sumDone)), label: e.stWaiting },
+        { value: String(students), label: e.stStudents },
+        { value: String(active.length), label: e.stTasks },
+        { value: `${sumDone}/${sumTotal}`, label: t.filterDone },
+        { value: String(Math.max(0, sumTotal - sumDone)), label: e.stWaiting },
       ]
     : [
-        { icon: ICON_DOC, value: String(active.length), label: e.stTasks },
-        { icon: <path d="m8 12.5 3 3 5-6M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />, value: `${passedN}/${active.length}`, label: t.filterDone },
-        { icon: <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />, value: `${avg} %`, label: e.stAvg },
-        { icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, value: String(active.length - passedN), label: e.stWaiting },
+        { value: String(active.length), label: e.stTasks },
+        { value: `${passedN}/${active.length}`, label: t.filterDone },
+        { value: `${avg} %`, label: e.stAvg },
+        { value: String(active.length - passedN), label: e.stWaiting },
       ];
 
   const canPlay = (a: Assignment) => !teacher && !a.archived && (a.maxAttempts == null || (a.used ?? 0) < a.maxAttempts);
@@ -47,7 +46,7 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
     canPlay(a) && (
       <Link
         href={`/${locale}/tymy/${teamId}/zadani/${a.id}?hrat=1`}
-        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--brand-fill)] font-bold text-white hover:brightness-110 ${big ? "justify-center px-5 py-2.5 text-sm" : "px-3.5 py-2 text-xs"}`}
+        className={`edx-action edx-play inline-flex items-center justify-center gap-1.5 font-bold ${big ? "justify-center px-5 py-2.5 text-sm" : "px-3.5 py-2 text-xs"}`}
       >
         <svg aria-hidden viewBox="0 0 24 24" className="size-3.5">{ICON_PLAY}</svg>
         {e.play}
@@ -58,7 +57,7 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
 
   const dot = (c: string) => <span aria-hidden className="size-2 rounded-full" style={{ background: c }} />;
   const line = (c: string | null, label: string, v: ReactNode) => (
-    <div key={label} className="flex items-center justify-between gap-3 text-sm">
+    <div key={label} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
       <span className="flex items-center gap-2 text-[var(--muted)]">{c && dot(c)}{label}</span>
       <b>{v}</b>
     </div>
@@ -69,27 +68,24 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
       <EdxStats stats={stats} label={e.stTasks} />
 
       {visible.length > 0 && cur && (
-        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]">
-          <section className="card flex flex-col gap-3 p-5" aria-label={e.listTitle}>
+        <div className="edx-assignments grid items-start gap-5">
+          <section className="card edx-task-list flex flex-col gap-3 p-5" aria-label={e.listTitle}>
             <div>
               <h2 className="text-xl font-extrabold">{e.listTitle}</h2>
               <p className="text-sm text-[var(--muted)]">{e.listSub}</p>
             </div>
-            <ul className="flex flex-col divide-y divide-[var(--border-soft)]">
+            <ul className="flex flex-col gap-3">
               {visible.map((a) => (
-                <li key={a.id} className={`flex items-center gap-2 py-3 ${cur.id === a.id ? "rounded-2xl bg-[var(--surface-muted)] px-2" : "px-2"}`}>
-                  <button type="button" onClick={() => setSel(a.id)} aria-pressed={cur.id === a.id} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--surface)] text-[var(--muted)] ring-1 ring-[var(--border-soft)]"><Icon>{ICON_DOC}</Icon></span>
-                    <span className="min-w-0 flex-1">
-                      <b className="block truncate text-sm">{a.title}</b>
-                      <span className="block truncate text-xs text-[var(--muted)]">
-                        {tfill(t.taskMeta, a.questions, a.passPercent)}{a.dueAt ? ` · ${tfill(t.due, fmtDate(locale, a.dueAt))}` : ""}
-                      </span>
+                <li key={a.id} className="flex flex-wrap items-center gap-2">
+                  <button type="button" onClick={() => setSel(a.id)} aria-pressed={cur.id === a.id} className="edx-task flex flex-wrap items-center justify-between gap-2 px-3 py-3">
+                    <b>{a.title}</b>
+                    <span className="font-bold tabular-nums">{value(a)}</span>
+                    <span className="w-full text-sm text-[var(--muted)]">
+                      {tfill(t.taskMeta, a.questions, a.passPercent)}{a.dueAt ? ` · ${tfill(t.due, fmtDate(locale, a.dueAt))}` : ""}
                     </span>
-                    <span aria-hidden className="hidden h-1.5 w-24 shrink-0 overflow-hidden rounded-full bg-[var(--surface-muted)] ring-1 ring-[var(--border-soft)] 2xl:block">
-                      <span className="block h-full rounded-full bg-[var(--brand-fill)]" style={{ width: `${Math.round(frac(a) * 100)}%` }} />
+                    <span aria-hidden className="h-1.5 w-full overflow-hidden bg-[var(--edge)]">
+                      <span className="block h-full bg-[var(--accent-green)]" style={{ width: `${Math.round(frac(a) * 100)}%` }} />
                     </span>
-                    <b className="w-14 shrink-0 text-right text-sm">{value(a)}</b>
                   </button>
                   {play(a)}
                 </li>
@@ -97,9 +93,9 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
             </ul>
           </section>
 
-          <aside className="card flex flex-col gap-4 p-5 xl:sticky xl:top-24" aria-label={cur.title}>
+          <aside className="card edx-task-details flex flex-col gap-4 p-5" aria-label={cur.title}>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="text-lg font-extrabold leading-tight">{cur.title}</h3>
+              <h3 key={cur.id} className="edx-pop text-lg font-extrabold leading-tight">{cur.title}</h3>
               {teacher && (cur.students ?? 0) - (cur.done ?? 0) > 0 && <Pill tone="danger">{tfill(e.missing, (cur.students ?? 0) - (cur.done ?? 0))}</Pill>}
               {!teacher && cur.due === "overdue" && !isDone(cur) && <Pill tone="danger">{t.afterDeadline}</Pill>}
               {!teacher && cur.due === "soon" && !isDone(cur) && <Pill tone="warn">{t.dueSoon}</Pill>}
@@ -132,7 +128,7 @@ export function EdxAssignments({ locale, teamId, teacher, active, visible, stude
             )}
             <div className="flex flex-col gap-2 border-t border-[var(--border-soft)] pt-4">
               {play(cur, true)}
-              <Link href={`/${locale}/tymy/${teamId}/zadani/${cur.id}`} className="rounded-full border border-[var(--field-border)] px-5 py-2.5 text-center text-sm font-bold hover:bg-[var(--surface-muted)]">{e.openTask}</Link>
+              <Link href={`/${locale}/tymy/${teamId}/zadani/${cur.id}`} className="edx-action px-5 py-2.5 text-center text-sm font-bold">{e.openTask}</Link>
             </div>
           </aside>
         </div>

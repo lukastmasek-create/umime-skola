@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getProToolsText } from "@/i18n/pro-tools";
+import { prefersReducedMotion } from "@/lib/motion";
 import { errorText, listenOnce, proFetch, speechRecognition } from "./api";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -132,7 +133,7 @@ export function OralExam({ locale }: { locale: Locale }) {
 
   // Nová zpráva se posune do zobrazení.
   useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
+    logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: prefersReducedMotion() ? "instant" : "smooth" });
   }, [msgs, busy]);
 
   function say(s: string) {
@@ -204,12 +205,15 @@ export function OralExam({ locale }: { locale: Locale }) {
 
   if (!started) {
     return (
-      <form onSubmit={start} className="grid gap-4 rounded-[1.75rem] border border-white/10 bg-[linear-gradient(160deg,rgba(18,26,56,0.96),rgba(11,16,36,0.96))] p-5 sm:p-6">
+      <form onSubmit={start} className="grid gap-4 lab-oral p-5 sm:p-6">
         <div className="flex items-center gap-3">
           <ExaminerAvatar />
           <p className="text-sm text-[#cfc8e4]">{t.oralIntro}</p>
         </div>
-        <input value={topic} onChange={(e) => setTopic(e.target.value)} maxLength={120} placeholder={t.oralTopic} className="rounded-2xl border-2 border-[#6a63ad] bg-[rgba(8,10,28,0.7)] px-4 py-3 text-sm text-white placeholder:text-[#9d96bf] focus:border-[var(--accent-green)] focus:outline-none" />
+        <label className="grid gap-2 text-sm text-[var(--muted)]">
+          {t.oralTopic}
+          <input value={topic} onChange={(e) => setTopic(e.target.value)} maxLength={120} />
+        </label>
         <label className="flex items-center gap-2 text-sm text-[#cfc8e4]">
           <input type="checkbox" checked={speak} onChange={(e) => setSpeak(e.target.checked)} className="accent-[#6ee7ff]" /> {t.oralSpeak}
         </label>
@@ -222,18 +226,20 @@ export function OralExam({ locale }: { locale: Locale }) {
 
   return (
     <div className="grid gap-4">
-      <div ref={logRef} className="relative grid h-[min(60vh,30rem)] content-start gap-4 overflow-y-auto rounded-[1.75rem] border border-white/10 bg-[linear-gradient(160deg,rgba(18,26,56,0.96),rgba(11,16,36,0.96))] p-4 sm:p-5" aria-live="polite">
-        <span className="pill w-fit border-[#6ee7ff] bg-transparent px-3 py-1 text-xs font-bold text-[#6ee7ff]">{topic}</span>
-        {msgs.map((m, i) => (
-          <ChatBubble key={i} role={m.role}>
-            {m.content}
-          </ChatBubble>
-        ))}
-        {busy && <TypingDots label={t.thinking} />}
+      <div className="lab-oral">
+        <div ref={logRef} className="relative grid max-h-[min(60vh,30rem)] min-h-56 content-start gap-4 overflow-y-auto py-1" aria-live="polite">
+          <span className="pill w-fit border-[#6ee7ff] bg-transparent px-3 py-1 text-xs font-bold text-[#6ee7ff]">{topic}</span>
+          {msgs.map((m, i) => (
+            <ChatBubble key={i} role={m.role}>
+              {m.content}
+            </ChatBubble>
+          ))}
+          {busy && <TypingDots label={t.thinking} />}
+        </div>
       </div>
       {error && <p className="text-sm font-semibold text-[#ff5d73]">{error}</p>}
       {verdict ? (
-        <section className="grid gap-3 rounded-[1.75rem] border border-white/10 bg-[linear-gradient(160deg,rgba(18,26,56,0.96),rgba(11,16,36,0.96))] p-5 sm:p-6">
+        <section className="grid gap-3 lab-oral p-5 sm:p-6">
           <p className="gradient-text w-fit rounded-xl px-3 text-4xl font-extrabold tabular-nums">{verdict.score}/10</p>
           {verdict.right.length > 0 && (
             <div>
@@ -255,9 +261,9 @@ export function OralExam({ locale }: { locale: Locale }) {
       ) : (
         <>
           <form onSubmit={answer} className="flex items-center gap-2 rounded-2xl border-2 border-[#6a63ad] bg-[rgba(8,10,28,0.7)] p-1.5 pl-4 focus-within:border-[var(--accent-green)]">
-            <input value={text} onChange={(e) => setText(e.target.value)} maxLength={500} placeholder={t.oralAnswer} className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white placeholder:text-[#9d96bf] focus:outline-none" />
+            <input aria-label={t.oralAnswer} value={text} onChange={(e) => setText(e.target.value)} maxLength={500} placeholder={t.oralAnswer} className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white placeholder:text-[#9d96bf] focus:outline-none" />
             {canListen && (
-              <button type="button" onClick={mic} aria-pressed={listening} aria-label={t.pronSpeak} title={t.pronSpeak} className={`btn-bouncy grid h-10 w-10 shrink-0 place-items-center rounded-full ${listening ? "bg-[#ff5d73] text-white" : "bg-[rgba(110,231,255,0.15)] text-[#6ee7ff]"}`}>
+              <button type="button" onClick={mic} aria-pressed={listening} aria-label={t.pronSpeak} title={t.pronSpeak} className={`btn-bouncy grid h-10 w-10 shrink-0 place-items-center ${listening ? "bg-[#ff5d73] text-white" : "bg-[rgba(110,231,255,0.15)] text-[#6ee7ff]"}`}>
                 <IconMic />
               </button>
             )}

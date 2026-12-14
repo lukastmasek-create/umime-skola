@@ -70,12 +70,15 @@ export function Pronunciation({ locale }: { locale: Locale }) {
       {!supported && <p className="text-sm font-semibold text-[#ff5d73]">{t.pronUnsupported}</p>}
       <div className="flex flex-wrap gap-2">
         {LANGS.map((l) => (
-          <button key={l.code} type="button" onClick={() => setLang(l.code)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${lang === l.code ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
+          <button key={l.code} type="button" aria-pressed={lang === l.code} onClick={() => setLang(l.code)} className={`btn-bouncy px-3 py-1.5 text-sm font-bold ${lang === l.code ? "bg-[var(--brand-fill)] text-white" : "btn-secondary"}`}>
             {l.label}
           </button>
         ))}
       </div>
-      <input value={target} onChange={(e) => setTarget(e.target.value)} maxLength={120} placeholder={t.pronPlaceholder} className="rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm" />
+      <label className="grid gap-2 text-sm text-[var(--muted)]">
+        {t.pronPlaceholder}
+        <input value={target} onChange={(e) => setTarget(e.target.value)} maxLength={120} />
+      </label>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={play} disabled={!target.trim()} className="btn-bouncy btn-secondary btn-lg disabled:opacity-50">
           🔊 {t.pronListen}

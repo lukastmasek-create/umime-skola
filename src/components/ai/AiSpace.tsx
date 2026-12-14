@@ -8,6 +8,8 @@ import { SPACE_GRADES, SPACE_SUBJECTS, SPACE_TOOLS, chatTitle, type SpaceGrade, 
 import { featureAvailableIn, type ProFeatureSlug } from "@/lib/pro-tools/features";
 import { getProToolsText } from "@/i18n/pro-tools";
 import { errorText, imageToDataUrl, listenOnce, speechRecognition } from "@/components/pro/api";
+import { prefersReducedMotion } from "@/lib/motion";
+import { ProPixelIcon } from "@/components/pro/ProPixelIcon";
 import { AiMarkdown } from "./AiMarkdown";
 
 // AI prostor: chaty v postranním panelu (uložené v prohlížeči), režimy (doučovač, vysvětlení, zkoušení…),
@@ -77,6 +79,8 @@ export function AiSpace({ locale }: { locale: Locale }) {
   const abort = useRef<AbortController | null>(null);
   const stopListen = useRef<(() => void) | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -97,8 +101,23 @@ export function AiSpace({ locale }: { locale: Locale }) {
   const toolT = t.tools[settings.tool];
 
   useEffect(() => {
-    box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" });
-  }, [msgs.length, busy]);
+    // A blank conversation starts at the greeting, not the last suggested question.
+    const log = box.current;
+    log?.scrollTo({ top: msgs.length ? log.scrollHeight : 0, behavior: !msgs.length || prefersReducedMotion() ? "instant" : "smooth" });
+  }, [activeId, msgs.length, busy]);
+
+  useEffect(() => {
+    if (!text && input.current) input.current.style.height = "";
+  }, [text]);
+
+  useEffect(() => {
+    if (drawer) closeButton.current?.focus();
+  }, [drawer]);
+
+  function closeDrawer() {
+    setDrawer(false);
+    requestAnimationFrame(() => menuButton.current?.focus({ preventScroll: true }));
+  }
 
   const updateChats = useCallback((fn: (list: Chat[]) => Chat[]) => {
     setChats((prev) => {
@@ -263,10 +282,13 @@ export function AiSpace({ locale }: { locale: Locale }) {
   const lastIsUser = msgs[msgs.length - 1]?.role === "user";
 
   const sidebar = (
-    <nav aria-label={t.menu} className="flex h-full min-h-0 flex-col gap-3">
-      <button type="button" onClick={() => newChat()} className="btn-bouncy btn-cta btn-primary flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-extrabold">
-        <span aria-hidden>＋</span> {t.newChat}
-      </button>
+    <nav aria-label={t.menu} className="tutor-nav">
+      <div className="flex gap-2">
+        <button type="button" onClick={() => newChat()} className="lab-key lab-primary flex-1">
+          <span aria-hidden>＋</span> {t.newChat}
+        </button>
+        <button type="button" ref={closeButton} onClick={closeDrawer} className="lab-key tutor-menu" aria-label={t.close}>✕</button>
+      </div>
       <input
         type="search"
         value={query}
@@ -275,14 +297,14 @@ export function AiSpace({ locale }: { locale: Locale }) {
         aria-label={t.search}
         className="rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--faint)] focus:border-[var(--accent-green)]"
       />
-      <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+      <div className="tutor-history">
         {groups.length === 0 && <p className="px-1 py-2 text-xs text-[var(--faint)]">{t.noChats}</p>}
         {groups.map((g) => (
           <div key={g.label} className="mb-3">
             <p className="mb-1 px-1 text-xs font-extrabold uppercase tracking-wider text-[var(--faint)]">{g.label}</p>
             <ul className="grid gap-0.5">
               {g.items.map((c) => (
-                <li key={c.id} className={`group flex items-center gap-1 rounded-xl ${c.id === activeId ? "bg-[var(--surface-muted)]" : "hover:bg-[var(--surface-muted)]"}`}>
+                <li key={c.id} className={`tutor-item flex items-center ${c.id === activeId ? "bg-[var(--surface-muted)]" : "hover:bg-[var(--surface-muted)]"}`}>
                   {renaming === c.id ? (
                     <input
                       autoFocus
@@ -301,17 +323,16 @@ export function AiSpace({ locale }: { locale: Locale }) {
                       onClick={() => {
                         setActiveId(c.id);
                         setError("");
-                        setDrawer(false);
+                        if (drawer) closeDrawer();
                       }}
                       aria-current={c.id === activeId ? "page" : undefined}
-                      className="flex min-w-0 flex-1 items-center gap-2 px-2 py-2 text-left text-sm"
+                      className="flex min-w-0 flex-1 items-center gap-1 px-1 py-2 text-left text-sm"
                     >
-                      <span aria-hidden>{TOOL_ICON[c.tool] ?? "💬"}</span>
-                      <span className="truncate font-semibold">{c.title}</span>
+                      <span className="font-semibold">{c.title}</span>
                     </button>
                   )}
                   {renaming !== c.id && (
-                    <span className="flex shrink-0 opacity-100 sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
+                    <span className="flex shrink-0">
                       <button type="button" onClick={() => setRenaming(c.id)} title={t.rename} aria-label={`${t.rename}: ${c.title}`} className="rounded-md px-1.5 py-1 text-xs hover:bg-[var(--surface)]">
                         ✎
                       </button>
@@ -328,12 +349,12 @@ export function AiSpace({ locale }: { locale: Locale }) {
       </div>
       <div className="border-t-2 border-[var(--border-soft)] pt-3">
         <p className="mb-1.5 px-1 text-xs font-extrabold uppercase tracking-wider text-[var(--faint)]">{t.helpers}</p>
-        <ul className="grid grid-cols-2 gap-1">
+        <ul className="grid gap-1">
           {HELPERS.filter((h) => h.slug === "code" || featureAvailableIn(h.slug, locale)).map((h) => (
             <li key={h.slug}>
-              <Link href={h.slug === "code" ? `/${locale}/code` : `/${locale}/pro/${h.slug}`} className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-bold hover:bg-[var(--surface-muted)]">
+              <Link href={h.slug === "code" ? `/${locale}/code` : `/${locale}/pro/${h.slug}`} className="lab-key tutor-helper">
                 <span aria-hidden>{h.icon}</span>
-                <span className="truncate">{t.links[h.slug]}</span>
+                <span>{t.links[h.slug]}</span>
               </Link>
             </li>
           ))}
@@ -343,37 +364,37 @@ export function AiSpace({ locale }: { locale: Locale }) {
     </nav>
   );
 
-  const selectCls = "rounded-lg border-2 border-[var(--border-soft)] bg-[var(--surface-muted)] px-2 py-1 text-xs font-bold text-[var(--foreground)] focus:border-[var(--accent-green)]";
-
   return (
-    <div className="card relative grid h-[min(85dvh,56rem)] min-h-[32rem] grid-cols-1 overflow-hidden p-0 md:grid-cols-[16.5rem_1fr]">
-      {/* Postranní panel: na mobilu jako vysouvací zásuvka. */}
-      <aside className="hidden min-h-0 border-r-2 border-[var(--border-soft)] p-3 md:block">{sidebar}</aside>
-      {drawer && (
-        <div className="absolute inset-0 z-20 flex md:hidden">
-          <div className="h-full w-[min(18rem,85%)] bg-[var(--surface)] p-3 shadow-xl">{sidebar}</div>
-          <button type="button" aria-label={t.close} onClick={() => setDrawer(false)} className="flex-1 bg-black/40" />
-        </div>
-      )}
+    <div className="tutor-studio">
+      <aside
+        id="tutor-chats"
+        className="tutor-sidebar"
+        data-open={drawer}
+        onKeyDown={(e) => {
+          if (drawer && e.key === "Escape" && !renaming) closeDrawer();
+        }}
+      >
+        {sidebar}
+      </aside>
 
-      <section className="flex min-h-0 min-w-0 flex-col">
-        <header className="flex flex-wrap items-center gap-2 border-b-2 border-[var(--border-soft)] px-3 py-2">
-          <button type="button" onClick={() => setDrawer(true)} aria-label={t.menu} className="rounded-lg px-2 py-1 text-lg md:hidden">
-            ☰
+      <section className="tutor-main">
+        <header className="tutor-toolbar">
+          <button type="button" ref={menuButton} onClick={() => setDrawer(true)} aria-controls="tutor-chats" aria-expanded={drawer} aria-label={t.menu} className="lab-key tutor-menu">
+            <span aria-hidden>☰</span> {t.menu}
           </button>
-          <label className="flex items-center gap-1 text-xs font-bold text-[var(--muted)]">
-            <span className="sr-only sm:not-sr-only">{t.tool}</span>
-            <select value={settings.tool} onChange={(e) => setSetting("tool", e.target.value as SpaceTool)} className={selectCls}>
+          <label>
+            <span>{t.tool}</span>
+            <select value={settings.tool} onChange={(e) => setSetting("tool", e.target.value as SpaceTool)}>
               {SPACE_TOOLS.map((k) => (
                 <option key={k} value={k}>
-                  {TOOL_ICON[k]} {t.tools[k].name}
+                  {t.tools[k].name}
                 </option>
               ))}
             </select>
           </label>
-          <label className="flex items-center gap-1 text-xs font-bold text-[var(--muted)]">
-            <span className="sr-only sm:not-sr-only">{t.subject}</span>
-            <select value={settings.subject} onChange={(e) => setSetting("subject", e.target.value as SpaceSubject)} className={selectCls}>
+          <label>
+            <span>{t.subject}</span>
+            <select value={settings.subject} onChange={(e) => setSetting("subject", e.target.value as SpaceSubject)}>
               {SPACE_SUBJECTS.map((k) => (
                 <option key={k} value={k}>
                   {t.subjects[k]}
@@ -381,9 +402,9 @@ export function AiSpace({ locale }: { locale: Locale }) {
               ))}
             </select>
           </label>
-          <label className="flex items-center gap-1 text-xs font-bold text-[var(--muted)]">
-            <span className="sr-only sm:not-sr-only">{t.grade}</span>
-            <select value={settings.grade} onChange={(e) => setSetting("grade", e.target.value as SpaceGrade)} className={selectCls}>
+          <label>
+            <span>{t.grade}</span>
+            <select value={settings.grade} onChange={(e) => setSetting("grade", e.target.value as SpaceGrade)}>
               {SPACE_GRADES.map((k) => (
                 <option key={k} value={k}>
                   {t.grades[k]}
@@ -391,32 +412,26 @@ export function AiSpace({ locale }: { locale: Locale }) {
               ))}
             </select>
           </label>
-          {active && <h2 className="ml-auto hidden max-w-[40%] truncate text-sm font-extrabold lg:block">{active.title}</h2>}
         </header>
 
-        <div ref={box} role="log" aria-live="polite" className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-6">
+        <div ref={box} role="log" aria-live="polite" className="tutor-log">
           {msgs.length === 0 ? (
-            <div className="mx-auto grid max-w-2xl gap-5 py-4">
+            <div className="mx-auto grid max-w-4xl gap-4">
               <div className="text-center">
-                <p className="text-4xl" aria-hidden>
-                  {TOOL_ICON[settings.tool]}
-                </p>
-                <h2 className="mt-2 text-xl font-extrabold">{t.hello}</h2>
+                <h2 className="tutor-greeting"><ProPixelIcon name="doucovatel" />{t.hello}</h2>
                 <p className="mt-1 text-sm text-[var(--muted)]">{t.helloSub}</p>
               </div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="tutor-modes">
                 {SPACE_TOOLS.map((k) => (
                   <button
                     key={k}
                     type="button"
                     onClick={() => setSetting("tool", k)}
                     aria-pressed={settings.tool === k}
-                    className={`grid gap-0.5 rounded-2xl border-2 p-2.5 text-left transition-colors ${
-                      settings.tool === k ? "border-[var(--accent-green)] bg-[var(--surface-muted)]" : "border-[var(--border-soft)] hover:border-[var(--field-border)]"
-                    }`}
+                    className="lab-key tutor-mode"
                   >
-                    <span className="text-lg" aria-hidden>
-                      {TOOL_ICON[k]}
+                    <span className="tutor-marker" aria-hidden>
+                      {settings.tool === k ? "✓" : TOOL_ICON[k]}
                     </span>
                     <span className="text-sm font-extrabold leading-tight">{t.tools[k].name}</span>
                     <span className="text-xs leading-snug text-[var(--muted)]">{t.tools[k].desc}</span>
@@ -425,7 +440,7 @@ export function AiSpace({ locale }: { locale: Locale }) {
               </div>
               <div className="flex flex-wrap justify-center gap-2">
                 {toolT.ideas.map((idea) => (
-                  <button key={idea} type="button" onClick={() => send(idea)} className="rounded-full border-2 border-[var(--border-soft)] px-3 py-1.5 text-xs font-bold text-[var(--muted)] hover:border-[var(--accent-green)] hover:text-[var(--foreground)]">
+                  <button key={idea} type="button" onClick={() => send(idea)} className="lab-key tutor-idea">
                     {idea}
                   </button>
                 ))}
@@ -433,9 +448,10 @@ export function AiSpace({ locale }: { locale: Locale }) {
             </div>
           ) : (
             <div className="mx-auto grid max-w-3xl gap-4">
+              {active && <h2 className="text-sm font-extrabold text-[var(--muted)]">{active.title}</h2>}
               {msgs.map((m, i) =>
                 m.role === "user" ? (
-                  <div key={i} className="grid max-w-[85%] justify-self-end gap-2 rounded-2xl rounded-br-md bg-[var(--brand-fill)] px-4 py-2 text-sm text-white">
+                  <div key={i} className="tutor-message tutor-question grid justify-self-end gap-2">
                     {m.image && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={m.image} alt={t.photoAlt} className="max-h-56 rounded-xl object-contain" />
@@ -444,25 +460,20 @@ export function AiSpace({ locale }: { locale: Locale }) {
                     <p className="whitespace-pre-wrap break-words">{m.content}</p>
                   </div>
                 ) : (
-                  <div key={i} className="flex gap-3">
-                    <span aria-hidden className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full text-sm" style={{ background: "radial-gradient(circle at 30% 30%, #d9ccff, #6c3df0 55%, #2a1a7a)" }}>
-                      ✦
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <AiMarkdown text={m.content} copyLabel={t.copy} copiedLabel={t.copied} />
-                      <div className="mt-1.5 flex flex-wrap gap-1 text-xs text-[var(--muted)]">
-                        <button type="button" onClick={() => copy(i, m.content)} className="rounded-md px-2 py-1 font-bold hover:bg-[var(--surface-muted)]">
-                          {copied === i ? `✓ ${t.copied}` : `⧉ ${t.copy}`}
+                  <div key={i} className="tutor-message tutor-reply">
+                    <AiMarkdown text={m.content} copyLabel={t.copy} copiedLabel={t.copied} />
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <button type="button" onClick={() => copy(i, m.content)} className="lab-key">
+                        {copied === i ? `✓ ${t.copied}` : `⧉ ${t.copy}`}
+                      </button>
+                      <button type="button" onClick={() => readAloud(i, m.content)} className="lab-key">
+                        {speaking === i ? `■ ${t.stopReading}` : `🔊 ${t.readAloud}`}
+                      </button>
+                      {i === msgs.length - 1 && !busy && (
+                        <button type="button" onClick={regenerate} className="lab-key">
+                          ↻ {t.regenerate}
                         </button>
-                        <button type="button" onClick={() => readAloud(i, m.content)} className="rounded-md px-2 py-1 font-bold hover:bg-[var(--surface-muted)]">
-                          {speaking === i ? `■ ${t.stopReading}` : `🔊 ${t.readAloud}`}
-                        </button>
-                        {i === msgs.length - 1 && !busy && (
-                          <button type="button" onClick={regenerate} className="rounded-md px-2 py-1 font-bold hover:bg-[var(--surface-muted)]">
-                            ↻ {t.regenerate}
-                          </button>
-                        )}
-                      </div>
+                      )}
                     </div>
                   </div>
                 ),
@@ -481,7 +492,7 @@ export function AiSpace({ locale }: { locale: Locale }) {
                 <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--danger)]" role="alert">
                   {error}
                   {lastIsUser && !busy && (
-                    <button type="button" onClick={retry} className="rounded-md border-2 border-current px-2 py-0.5 text-xs">
+                    <button type="button" onClick={retry} className="lab-key">
                       {t.retry}
                     </button>
                   )}
@@ -501,26 +512,26 @@ export function AiSpace({ locale }: { locale: Locale }) {
             e.preventDefault();
             send();
           }}
-          className="border-t-2 border-[var(--border-soft)] px-3 pb-2 pt-2 sm:px-6"
+          className="tutor-form"
         >
           <div className="mx-auto max-w-3xl">
             {photo && (
-              <div className="mb-2 flex items-center gap-2">
+              <div className="lab-actions mb-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photo} alt={t.photoAlt} className="h-14 rounded-lg border-2 border-[var(--edge)] object-cover" />
-                <button type="button" onClick={() => setPhoto(null)} className="text-xs font-bold text-[var(--muted)] underline">
+                <button type="button" onClick={() => setPhoto(null)} className="lab-key">
                   {t.removePhoto}
                 </button>
               </div>
             )}
-            <div className="flex items-end gap-1.5 rounded-2xl border-2 border-[var(--field-border)] bg-[var(--surface-muted)] p-1.5 focus-within:border-[var(--accent-green)]">
-              <label className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-[var(--surface)]" title={t.attach}>
+            <div className="tutor-compose">
+              <label className="lab-key tutor-icon" title={t.attach}>
                 <span aria-hidden>📷</span>
                 <span className="sr-only">{t.attach}</span>
                 <input type="file" accept="image/*" onChange={pick} disabled={busy} className="sr-only" />
               </label>
               {canDictate && (
-                <button type="button" onClick={dictate} title={listening ? t.listening : t.dictate} aria-label={listening ? t.listening : t.dictate} aria-pressed={listening} className={`grid size-9 shrink-0 place-items-center rounded-xl hover:bg-[var(--surface)] ${listening ? "animate-pulse bg-[var(--surface)]" : ""}`}>
+                <button type="button" onClick={dictate} title={listening ? t.listening : t.dictate} aria-label={listening ? t.listening : t.dictate} aria-pressed={listening} className={`lab-key tutor-icon ${listening ? "animate-pulse bg-[var(--surface)]" : ""}`}>
                   🎙️
                 </button>
               )}
@@ -545,11 +556,11 @@ export function AiSpace({ locale }: { locale: Locale }) {
                 className="ai-composer max-h-44 min-h-9 min-w-0 flex-1 resize-none px-1 py-2 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--faint)]"
               />
               {busy ? (
-                <button type="button" onClick={stop} className="btn-bouncy shrink-0 rounded-xl bg-[var(--surface)] px-3 py-2 text-sm font-extrabold">
+                <button type="button" onClick={stop} className="lab-key tutor-send">
                   ■ {t.stop}
                 </button>
               ) : (
-                <button type="submit" disabled={!text.trim() && !photo} className="btn-bouncy btn-cta btn-primary shrink-0 px-3 py-2 text-sm font-extrabold disabled:opacity-50">
+                <button type="submit" disabled={!text.trim() && !photo} className="lab-key lab-primary tutor-send">
                   {t.send}
                 </button>
               )}

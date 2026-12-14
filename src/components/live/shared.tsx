@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Avatar } from "@/components/Avatar";
 import { livesLeft } from "@/lib/live/logic";
 import type { LiveMode, PlayerRow } from "@/lib/live/types";
@@ -30,7 +30,6 @@ export function OptionButton({
   count?: number;
 }) {
   const s = OPTION_STYLES[index % 4];
-  const dim = state === "dim" || state === "wrong";
   return (
     <button
       type="button"
@@ -38,21 +37,17 @@ export function OptionButton({
       disabled={disabled}
       aria-pressed={state === "chosen"}
       data-answer-state={state ?? undefined}
-      className="btn-bouncy refresh-game-option relative flex min-h-20 w-full items-center gap-3 px-4 py-3 text-left text-base font-bold disabled:cursor-default sm:min-h-24 sm:text-lg"
-      style={{
-        background: dim ? `color-mix(in srgb, ${s.bg} 30%, var(--surface))` : s.bg,
-        color: dim ? "var(--foreground)" : s.fg,
-        outline: state === "correct" ? "4px solid var(--foreground)" : state === "chosen" ? "4px dashed var(--foreground)" : undefined,
-        outlineOffset: 2,
-      }}
+      className="refresh-game-option"
+      style={{ "--lr-option": s.bg } as CSSProperties}
     >
-      <span aria-hidden className="text-2xl">
-        {s.shape}
-      </span>
-      <span className="min-w-0 flex-1 wrap-anywhere">{label}</span>
-      {state === "correct" && <span aria-hidden className="text-2xl">✓</span>}
-      {typeof count === "number" && (
-        <span className="shrink-0 rounded-full bg-[#16132b] px-2.5 py-0.5 text-sm font-extrabold text-white">{count}</span>
+      <span className="lr-symbol" aria-hidden>{s.shape}</span>
+      <span className="lr-option-text">{label}</span>
+      {(state === "correct" || state === "wrong" || typeof count === "number") && (
+        <span className="lr-mark">
+          {state === "correct" && <span aria-hidden>✓</span>}
+          {state === "wrong" && <span aria-hidden>✕</span>}
+          {typeof count === "number" && <span>{count}</span>}
+        </span>
       )}
     </button>
   );
@@ -70,8 +65,8 @@ export function Countdown({ startedAt, seconds, now, label }: { startedAt: numbe
   const pct = Math.min(100, (left / (seconds * 1000)) * 100);
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <div className="h-4 flex-[1_1_6rem] overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={seconds} aria-valuenow={Math.ceil(left / 1000)}>
-        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: pct > 30 ? "var(--accent-green)" : "var(--accent-500)", transition: "width 0.1s linear" }} />
+      <div className="lr-track flex-[1_1_6rem]" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={seconds} aria-valuenow={Math.ceil(left / 1000)}>
+        <div className="lr-fill" style={{ transform: `scaleX(${pct / 100})`, background: pct > 30 ? "var(--accent-green)" : "var(--accent-500)" }} />
       </div>
       <span className="ms-auto min-w-0 text-end font-mono text-lg font-extrabold tabular-nums wrap-anywhere">
         {label ? `${label} ` : ""}
@@ -114,9 +109,9 @@ export function TeamScores({ teams, names, meTeam }: { teams: { score: number; p
   return (
     <div className="flex flex-col gap-2">
       {teams.map((team, i) => (
-        <div key={i} className={`relative overflow-hidden rounded-xl border-2 px-3 py-2 ${meTeam === i ? "border-[var(--foreground)]" : "border-[var(--border-soft)]"} bg-[var(--surface)]`}>
-          <span aria-hidden className="absolute inset-y-0 left-0 opacity-30" style={{ width: `${(team.score / max) * 100}%`, background: TEAM_STYLES[i].color, transition: "width 0.5s ease" }} />
-          <span className="relative flex items-center justify-between gap-3 font-bold">
+        <div key={i} className={`lr-team relative overflow-hidden border-2 px-3 py-2 ${meTeam === i ? "border-[var(--foreground)]" : "border-[var(--border-soft)]"} bg-[var(--surface)]`}>
+          <span aria-hidden className="lr-fill absolute inset-0 opacity-20" style={{ transform: `scaleX(${team.score / max})`, background: TEAM_STYLES[i].color }} />
+          <span className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-bold">
             <span>
               <span aria-hidden style={{ color: TEAM_STYLES[i].color }}>{TEAM_STYLES[i].shape}</span> {names[i]} <span className="text-xs font-semibold text-[var(--muted)]">({team.players})</span>
             </span>
@@ -152,21 +147,20 @@ export function Leaderboard({
   const shown = limit ? rows.slice(0, limit) : rows;
   const max = mode === "SURVIVAL" ? Math.max(1, lives ?? 1) : Math.max(1, ...shown.map((p) => metricOf(mode, p)));
   return (
-    <ol className="flex flex-col gap-2">
+    <ol className="lr-board flex flex-col gap-2">
       {shown.map((p, i) => {
         const value = metricOf(mode, p, lives);
         const pct = mode === "RACE" && raceTarget ? (value / raceTarget) * 100 : (value / max) * 100;
         return (
           <li
             key={p.id}
-            className={`relative flex items-center gap-3 overflow-hidden rounded-xl border-2 px-3 py-2 ${p.id === meId ? "border-[var(--brand-500)]" : "border-[var(--border-soft)]"} bg-[var(--surface)]`}
+            className="lr-rank"
+            data-me={p.id === meId}
           >
-            <span aria-hidden className="absolute inset-y-0 left-0 opacity-20" style={{ width: `${Math.min(100, pct)}%`, background: "var(--brand-500)", transition: "width 0.5s ease" }} />
-            <span className="relative w-6 text-center font-extrabold tabular-nums">{i + 1}</span>
-            <span className="relative">
-              <Avatar id={p.avatar} size={32} />
-            </span>
-            <span className={`relative min-w-0 flex-1 truncate font-bold ${mode === "SURVIVAL" && value === 0 ? "line-through opacity-60" : ""}`}>
+            <span aria-hidden className="lr-fill absolute inset-0 opacity-20" style={{ transform: `scaleX(${Math.min(1, pct / 100)})` }} />
+            <span className="lr-place">{i + 1}</span>
+            <Avatar id={p.avatar} size={32} />
+            <span className={`lr-name ${mode === "SURVIVAL" && value === 0 ? "line-through" : ""}`}>
               {p.team !== undefined && (
                 <span role="img" aria-label={teamNames?.[p.team]} style={{ color: TEAM_STYLES[p.team].color }} className="mr-1">
                   {TEAM_STYLES[p.team].shape}
@@ -174,7 +168,7 @@ export function Leaderboard({
               )}
               {p.name}
             </span>
-            <span className="relative font-mono font-extrabold tabular-nums">
+            <span className="lr-metric">
               {value} <span className="text-xs font-semibold text-[var(--muted)]">{unit}</span>
             </span>
           </li>

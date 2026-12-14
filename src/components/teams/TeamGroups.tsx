@@ -88,10 +88,10 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-2xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>{t.tabGroups}</h2>
         <span className="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-xs font-bold text-[var(--muted)]">{students.length} {e.gStudents}</span>
-        <input ref={searchRef} value={q} onChange={(ev) => setQ(ev.target.value)} placeholder={e.gSearch} aria-label={e.gSearch} className={`${field} w-56 !rounded-full`} />
+        <input ref={searchRef} value={q} onChange={(ev) => setQ(ev.target.value)} placeholder={e.gSearch} aria-label={e.gSearch} className={`${field} w-56`} />
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <form
-            className="flex items-center gap-1.5 rounded-full bg-[var(--surface)] p-1 pl-3"
+            className="flex flex-wrap items-center gap-2 rounded-xl bg-[var(--surface)] p-2"
             onSubmit={async (ev) => {
               ev.preventDefault();
               if (students.length < 2) return;
@@ -99,7 +99,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
               await post({ action: "randomGroups", count, prefix: t.groupPrefix });
             }}
           >
-            <input type="number" min={2} max={12} value={count} onChange={(ev) => setCount(Number(ev.target.value))} aria-label={t.groupCount} className="w-12 !border-0 bg-transparent text-center text-sm font-bold" />
+            <input type="number" min={2} max={12} value={count} onChange={(ev) => setCount(Number(ev.target.value))} aria-label={t.groupCount} className="w-20 border p-1 text-center text-sm font-bold" />
             <button disabled={students.length < 2} className="rounded-full accent-fill px-4 py-2 text-sm font-bold disabled:opacity-50">
               <Glyph name="dice" className="mr-1.5 size-[1.1em]" />{t.shuffle}
             </button>
@@ -139,7 +139,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
             </button>
           )}
         </div>
-        <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="edx-columns grid gap-5">
           {groups.map((g) => {
             const members = students.filter((s) => groupOf(s) === g.id);
             const tasks = team.assignments.filter((a) => !a.archived && a.groupIds?.includes(g.id)).length;
@@ -148,7 +148,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
                 <Zone id={g.id} className="card flex h-full flex-col gap-4 p-5">
                   <div className="flex items-start justify-between gap-2">
                     {renaming?.id === g.id ? (
-                      <form className="flex min-w-0 flex-1 gap-2" onSubmit={async (ev) => { ev.preventDefault(); if (await post({ action: "renameGroup", groupId: g.id, name: renaming.name })) setRenaming(null); }}>
+                      <form className="flex min-w-0 flex-1 flex-wrap gap-2" onSubmit={async (ev) => { ev.preventDefault(); if (await post({ action: "renameGroup", groupId: g.id, name: renaming.name })) setRenaming(null); }}>
                         <input value={renaming.name} onChange={(ev) => setRenaming({ id: g.id, name: ev.target.value })} maxLength={40} aria-label={t.groupNamePh} className={`${field} min-w-0 flex-1`} autoFocus />
                         <button className="text-xs font-bold text-[var(--brand-600)]">{t.save}</button>
                       </form>
@@ -156,13 +156,13 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
                       <span className="flex min-w-0 items-center gap-3">
                         <Badge name={g.name} size={48} />
                         <span className="flex min-w-0 flex-col">
-                          <b className="truncate text-base">{g.name}</b>
+                          <b className="text-base">{g.name}</b>
                           <span className="text-xs text-[var(--muted)]">{tfill(t.membersN, members.length)}</span>
                         </span>
                       </span>
                     )}
-                    <details className="relative">
-                      <summary aria-label={e.gMenu} className="grid size-8 cursor-pointer list-none place-items-center rounded-full text-lg font-bold leading-none text-[var(--muted)] hover:bg-[var(--surface-muted)]">⋯</summary>
+                    <details className="relative shrink-0">
+                      <summary aria-label={e.gMenu} className="grid size-11 cursor-pointer list-none place-items-center rounded-full text-lg font-bold leading-none text-[var(--muted)] hover:bg-[var(--surface-muted)]">⋯</summary>
                       <div className="card absolute right-0 z-20 mt-1 flex w-40 flex-col p-1.5" role="menu">
                         <button role="menuitem" onClick={(ev) => { (ev.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); setRenaming({ id: g.id, name: g.name }); }} className="rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-[var(--surface-muted)]">{t.rename}</button>
                         <button role="menuitem" onClick={() => confirm(t.confirmDeleteGroup) && post({ action: "deleteGroup", groupId: g.id })} className="rounded-lg px-3 py-2 text-left text-sm font-bold text-[var(--danger)] hover:bg-[var(--surface-muted)]">{t.remove}</button>
@@ -174,7 +174,7 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
                     {members.map((s) => <DragChip key={s.id} s={s} label={label(s)} />)}
                     {members.length === 0 && <li className="text-sm text-[var(--muted)]">{e.gDrop}</li>}
                   </ul>
-                  <div className="mt-auto flex items-end justify-between border-t border-[var(--border-soft)] pt-3">
+                  <div className="mt-auto flex flex-wrap items-end justify-between gap-2 border-t border-[var(--border-soft)] pt-3">
                     <div>
                       <p className="text-xs text-[var(--muted)]">{e.gAssignments}</p>
                       <p className="text-sm font-bold">{tasks}</p>
@@ -198,8 +198,8 @@ export function TeamGroups({ t, team, post, locale }: { t: TeamsAll; team: Team;
           <h3 className="sr-only">{t.assignToGroups}</h3>
           <ul className="mt-2 divide-y divide-[var(--border-soft)]">
             {students.map((s) => (
-              <li key={s.id} className="flex items-center justify-between gap-2 py-1.5">
-                <span className="flex min-w-0 items-center gap-2 truncate font-semibold"><Badge name={s.name || s.email} size={28} round />{label(s)}</span>
+              <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-1.5">
+                <span className="flex min-w-0 items-center gap-2 font-semibold"><Badge name={s.name || s.email} size={28} round />{label(s)}</span>
                 <select value={groupOf(s) ?? ""} onChange={(ev) => post({ action: "setGroup", userId: s.id, groupId: ev.target.value || null })} aria-label={label(s)} className={field}>
                   <option value="">{t.noGroup}</option>
                   {team.groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}

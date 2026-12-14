@@ -6,6 +6,12 @@ Use Onest for body copy, form labels, and dense controls. Use the playful displa
 
 Use light text over dark panels and dark text on sufficiently bright fills. Actions retain their original solid colors or gradients, with labels chosen for contrast. Use separate tokens for colored text and solid fills, so legibility does not depend on the selected hue. Place essential chart and diagram information in readable HTML when the graphic scales down.
 
+## Older menu interiors (2026-12-14)
+
+Apply the site theme from the user's saved choice. Default/Auto must not fall through to light cards, inputs, or surrounding scenery just because the operating system is light. Where the route offers a Light presentation, scope it to the explicit site choice. Keep intentionally dark game/device surfaces recognisable and readable. Use layered navy, a small stepped rim, a separate inset for status, and a matte accent for the next action. Use distinct wrapping cells for a long name, a value, and its unit. Check stretched text, small viewports, narrow panels at desktop widths, keyboard focus, and true overflow inside cards, not only the document width.
+
+Take the brief response of Osmisměrka as the reference: a quiet lift on a fine pointer, a short press, an immediate static correctness/selection cue, and one optional settle after a real state change. Keep the text readable at rest, don't animate layout or let feedback move an answer, and stop room-local motion when either reduced-motion preference is on. Lost, waiting, disabled, or blocked states should look like themselves rather than like wins.
+
 ## PRO tariff comparison (2026-12-01)
 
 The expandable “Porovnat tarify” in `PaymentDemo.tsx` uses scoped `.ps-comparison` styles in `pro-storefront.css`: opaque navy surfaces in both themes, readable light Onest text, stepped cyan neon edging and distinct vertical dividers between Individual, Family and School. Keep selected-column tint restrained, with a localized selected badge. Benefits use separate list items, and the table scrolls within its keyboard-focusable region on narrow screens. Preserve pricing, billing switches and selection behavior.
