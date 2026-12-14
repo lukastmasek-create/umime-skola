@@ -69,11 +69,11 @@ function LanguageLinks({ locale, onPick, onKeepLanguage }: { locale: Locale; onP
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}
-          onNavigate={l === locale ? (event) => {
-            event.preventDefault();
-            onKeepLanguage();
-          } : undefined}
-          onClick={() => {
+          onNavigate={(event) => {
+            if (l === locale) {
+              event.preventDefault();
+              onKeepLanguage();
+            }
             setLocaleCookie(l);
             onPick();
           }}
