@@ -178,16 +178,21 @@ export function GameFrame({
       delete layer.dataset.drawn;
       return;
     }
-    // Focusing the result can scroll the page or the fullscreen container.
-    // Keep only the repeating texture anchored, never the game or its controls.
-    const dy = wipeTop.current - layer.getBoundingClientRect().top;
-    if (dy) layer.style.setProperty("--wipe-y", `${dy / (layer.currentCSSZoom || 1)}px`);
+    // Let the local record finish its synchronous layout update: it can
+    // change the fullscreen scroll limit after focus, but before paint.
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled || wipe.current !== layer || !layer.isConnected || !layer.hasAttribute("data-drawn")) return;
+      const dy = wipeTop.current - layer.getBoundingClientRect().top;
+      if (dy) layer.style.setProperty("--wipe-y", `${dy / (layer.currentCSSZoom || 1)}px`);
+    });
     const clear = (event: AnimationEvent) => {
       if (event.animationName === "classic-wipe-reveal") delete layer.dataset.drawn;
     };
     layer.addEventListener("animationend", clear);
     layer.addEventListener("animationcancel", clear);
     return () => {
+      cancelled = true;
       layer.removeEventListener("animationend", clear);
       layer.removeEventListener("animationcancel", clear);
     };
