@@ -1,0 +1,54 @@
+.practice-shell .dq-practice { border-block-start: 4px solid var(--practice-sky); }
+.dq-practice summary {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 48px;
+  cursor: pointer;
+  font: 800 var(--type-h4)/1.25 var(--font-copy);
+}
+.dq-practice summary::-webkit-details-marker { display: none; }
+.dq-practice summary::after {
+  content: "";
+  flex: none;
+  margin-inline: auto .35rem;
+  width: .7rem;
+  height: .7rem;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.dq-practice[open] summary::after { transform: rotate(225deg); }
+.dq-practice .dq-sunrise {
+  width: clamp(4.5rem, 11vw, 8rem);
+  flex: none;
+  border-radius: 6px;
+  background: linear-gradient(#262951, #ba6880 45%, #ffd486 80%);
+}
+.dq-practice .dq-note { margin-block: .7rem 1rem; color: var(--muted); }
+.dq-practice .dq-step { margin-bottom: .35rem; font-weight: 750; }
+.dq-practice .dq-why {
+  padding: .8rem 1rem;
+  margin-top: .9rem;
+  border-inline-start: .25rem solid var(--practice-gold-fill);
+  background: var(--practice-inset);
+  border-radius: 5px;
+}
+.dq-practice .dq-why[data-correct="true"] { border-color: var(--game-mint); }
+.dq-practice .course-action { margin-top: 1rem; min-height: 48px; }
+.dq-practice :is([tabindex="-1"],summary) { scroll-margin-block: 6rem 2rem; }
+.dq-practice :is([tabindex="-1"],summary,button):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (width < 25rem) {
+  .dq-practice summary { flex-wrap: wrap; }
+  .dq-practice summary span { order: 2; width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .dq-practice .dq-sunrise g { transition: transform 400ms var(--ease-out); }
+}
+@media (forced-colors: active) {
+  .dq-practice summary:focus-visible { outline-color: Highlight; }
+  .dq-practice .dq-sunrise { forced-color-adjust: none; }
+}

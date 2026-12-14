@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { DailyPractice } from "./DailyPractice";
+import { practiceItem, type PracticeItem } from "./daily-practice";
 import { Icon } from "@/components/Icon";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import {CompanionLoading} from "@/components/CompanionMoments";
@@ -120,6 +122,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
   const [streak, setStreak] = useState(0);
   const [points, setPoints] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
+  const [misses, setMisses] = useState<PracticeItem[]>([]);
   const [pending, setPending] = useState<Result | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const [msLeft, setMsLeft] = useState<number | null>(null);
@@ -188,6 +191,10 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         if (!res.ok) return setData("error");
         if(typeof d.correct==="boolean")emit(d.correct?"correct":"incorrect",`daily:${data.date??"today"}:${q.id}`);
         setFb({ choice, correct: d.correct, timedOut: d.timedOut, correctIndex: d.correctIndex, explanation: d.explanation, gainedXp: d.gainedXp, gainedPoints: d.gainedPoints });
+        // Only this submission returns a verified answer key. Do not infer it
+        // from stored choices on reload, and never persist the practice list.
+        const missed = practiceItem(q, d);
+        if (missed) setMisses((items) => [...items, missed]);
         setScore(d.score);
         setStreak(d.streak);
         setPoints(d.totalPoints);
@@ -252,6 +259,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
       timeoutFired.current = false;
       setMsLeft(d.msLeft);
       setIndex(0);
+      setMisses([]);
       setScore(0);
       setStreak(0);
       setPoints(0);
@@ -333,6 +341,7 @@ export function DailyQuiz({ locale }: { locale: Locale }) {
         <li>{t.points.replace("{n}", String(r.points))}</li>
         {showGain && r.xp > 0 && <li>{t.gained.replace("{n}", String(r.xp))}</li>}
       </ul>
+      {misses.length > 0 && <DailyPractice locale={locale} items={misses} />}
       <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale}/></div>
       <div className="practice-grid">
         {board(r.top, r.rank)}
