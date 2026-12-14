@@ -59,7 +59,7 @@ export function useTimer(running: boolean) {
 // The game has already stopped its clock and input. Only the presentation
 // waits: let the last answer land, then sweep across the board before swapping.
 export const CLASSIC_LAST_ANSWER_MS = 650;
-const CLASSIC_BOARD_LEAVE_MS = 160;
+const CLASSIC_BOARD_LEAVE_MS = 190;
 type ClassicFinishPhase = "play" | "feedback" | "leaving" | "results";
 
 function skipWipe() {
@@ -162,14 +162,26 @@ export function GameFrame({
 }) {
   const session = useContext(ClassicSessionContext);
   const wipe = useRef<HTMLSpanElement>(null);
+  const wipeTop = useRef(0);
   // Reveal only if a sweep covered the board. Retire the marker once
   // the sheet has passed so changing motion settings won't replay it.
   useLayoutEffect(() => {
     const layer = wipe.current;
     if (!layer) return;
-    if (finishPhase === "leaving") layer.dataset.drawn = "";
-    else if (finishPhase !== "results" || skipWipe()) delete layer.dataset.drawn;
-    if (finishPhase !== "results" || !layer.hasAttribute("data-drawn")) return;
+    if (finishPhase === "leaving") {
+      layer.style.removeProperty("--wipe-y");
+      layer.dataset.drawn = "";
+      wipeTop.current = layer.getBoundingClientRect().top;
+      return;
+    }
+    if (finishPhase !== "results" || skipWipe() || !layer.hasAttribute("data-drawn")) {
+      delete layer.dataset.drawn;
+      return;
+    }
+    // Focusing the result can scroll the page or the fullscreen container.
+    // Keep only the repeating texture anchored, never the game or its controls.
+    const dy = wipeTop.current - layer.getBoundingClientRect().top;
+    if (dy) layer.style.setProperty("--wipe-y", `${dy / (layer.currentCSSZoom || 1)}px`);
     const clear = (event: AnimationEvent) => {
       if (event.animationName === "classic-wipe-reveal") delete layer.dataset.drawn;
     };
@@ -297,7 +309,8 @@ export function FinishCard({
   const classicResult = session !== null;
   const stampStars = classicResult && (outcome === "won" || (!outcome && highlight));
   const resultHeading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  // Finish any focus scroll while the sheet still covers the old board.
+  useLayoutEffect(() => {
     if (!classicResult) return;
     const heading = resultHeading.current;
     const active = document.activeElement;

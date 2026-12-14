@@ -324,7 +324,7 @@
 .classic-guide-stage .fs-classic[data-finish-phase] {
   position: relative;
   isolation: isolate;
-  --classic-open: 240ms;
+  --classic-open: 210ms;
 }
 
 /* Live children already have their own entrance. A second parent fade
