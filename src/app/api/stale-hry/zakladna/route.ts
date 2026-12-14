@@ -34,6 +34,7 @@ import { normalizeCity } from "@/lib/idle/city";
 
 const GAME = "zakladna";
 const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_SYNC_ATTEMPTS = 3;
 
 function errorCode(error: unknown): string {
   if (error instanceof Prisma.PrismaClientKnownRequestError) return error.code;
@@ -43,6 +44,24 @@ function errorCode(error: unknown): string {
 
 class Conflict extends Error {}
 class NotEnoughPoints extends Error {}
+
+// Revize není čas vyúčtování. Rozliší i dva zápisy ve stejné milisekundě.
+function nextRevision(previous: Date | undefined, now: number): number {
+  return Math.max(now, (previous?.getTime() ?? 0) + 1);
+}
+
+function readSave(data: Prisma.JsonValue, now: number): BaseState {
+  // Při postupném nasazení nesmí starší server přepsat novější formát.
+  if (data && typeof data === "object" && !Array.isArray(data) && typeof data.v === "number" && data.v > 1) {
+    throw new Error("unsupported-base-version");
+  }
+  return normalizeBase(data, now);
+}
+
+function unchanged(row: { id: string; updatedAt: Date; data: Prisma.JsonValue }): Prisma.IdleStateWhereInput {
+  // Odměna z výzvy může změnit kredity bez posunu updatedAt ve stejné milisekundě.
+  return { id: row.id, updatedAt: row.updatedAt, data: { equals: row.data ?? Prisma.JsonNull } };
+}
 
 type Db = Pick<typeof prisma, "xpEvent" | "idleState">;
 
@@ -75,10 +94,11 @@ async function bonuses(db: Db, userId: string, now: number): Promise<{ bonus: Bo
   };
 }
 
-function payload(state: BaseState, points: number, level: number, bonus: Bonus, now: number) {
+function payload(state: BaseState, points: number, level: number, bonus: Bonus, now: number, revision: number) {
   const stats = computeBase(state, bonus);
   return {
     state,
+    revision,
     points,
     level,
     bonus,
@@ -113,17 +133,27 @@ export async function GET() {
   if (!userId) return NextResponse.json({ error: "login-required" }, { status: 401 });
 
   try {
-    const now = Date.now();
-    const [row, user, learn] = await Promise.all([
-      prisma.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } }),
-      prisma.user.findUnique({ where: { id: userId }, select: { points: true } }),
-      bonuses(prisma, userId, now),
-    ]);
-    const settled = settleBase(row ? normalizeBase(row.data, now) : startState(now), now, learn.bonus);
-    if (row) {
-      await prisma.idleState.update({ where: { id: row.id }, data: { data: settled as unknown as Prisma.InputJsonValue } });
+    const learning = bonuses(prisma, userId, Date.now());
+    for (let attempt = 0; attempt < MAX_SYNC_ATTEMPTS; attempt++) {
+      const [row, user, learn] = await Promise.all([
+        prisma.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } }),
+        prisma.user.findUnique({ where: { id: userId }, select: { points: true } }),
+        learning,
+      ]);
+      const now = Date.now();
+      const settled = settleBase(row ? readSave(row.data, now) : startState(now), now, learn.bonus);
+      const revision = row ? nextRevision(row.updatedAt, now) : 0;
+      if (row) {
+        // Po souběžné stavbě, návratu lodi nebo odměně znovu čteme aktuální stav.
+        const saved = await prisma.idleState.updateMany({
+          where: unchanged(row),
+          data: { data: settled as unknown as Prisma.InputJsonValue, updatedAt: new Date(revision) },
+        });
+        if (saved.count === 0) continue;
+      }
+      return NextResponse.json(payload(settled, user?.points ?? 0, learn.level, learn.bonus, now, revision));
     }
-    return NextResponse.json(payload(settled, user?.points ?? 0, learn.level, learn.bonus, now));
+    return NextResponse.json({ error: "conflict" }, { status: 409 });
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
@@ -166,14 +196,14 @@ export async function POST(request: Request) {
   }
 
   try {
-    const now = Date.now();
-    const learn = await bonuses(prisma, userId, now);
+    const learn = await bonuses(prisma, userId, Date.now());
 
     const result = await prisma.$transaction(async (tx) => {
       const row = await tx.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } });
       const user = await tx.user.findUnique({ where: { id: userId }, select: { points: true } });
       const points = user?.points ?? 0;
-      const settled = settleBase(row ? normalizeBase(row.data, now) : startState(now), now, learn.bonus);
+      const now = Date.now();
+      const settled = settleBase(row ? readSave(row.data, now) : startState(now), now, learn.bonus);
       const ctx = { level: learn.level, points };
 
       let nextState: BaseState;
@@ -260,18 +290,20 @@ export async function POST(request: Request) {
       }
 
       const data = finalState as unknown as Prisma.InputJsonValue;
+      const revision = nextRevision(row?.updatedAt, now);
+      const updatedAt = new Date(revision);
       if (row) {
         // Optimistic lock: když mezitím základnu změnila jiná záložka, akci zahodíme.
-        const updated = await tx.idleState.updateMany({ where: { id: row.id, updatedAt: row.updatedAt }, data: { data } });
+        const updated = await tx.idleState.updateMany({ where: unchanged(row), data: { data, updatedAt } });
         if (updated.count === 0) throw new Conflict();
       } else {
-        await tx.idleState.create({ data: { userId, game: GAME, data } });
+        await tx.idleState.create({ data: { userId, game: GAME, data, updatedAt } });
       }
-      return { state: finalState, points: points - spent, info };
+      return { state: finalState, points: points - spent, info, now, revision };
     }, { maxWait: 10_000, timeout: 20_000 });
 
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: 400 });
-    return NextResponse.json({ ...payload(result.state, result.points, learn.level, learn.bonus, now), info: result.info });
+    return NextResponse.json({ ...payload(result.state, result.points, learn.level, learn.bonus, result.now, result.revision), info: result.info });
   } catch (error) {
     if (error instanceof NotEnoughPoints) return NextResponse.json({ error: "not-enough-points" }, { status: 400 });
     if (error instanceof Conflict || (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {

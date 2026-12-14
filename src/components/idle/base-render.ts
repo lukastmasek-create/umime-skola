@@ -1,6 +1,8 @@
 // Vykreslovač Základny: pohled shora na mřížku modulů ve vesmíru. Čistý canvas bez knihoven.
 
 import { drawPlacementFragments, paintVoxelPlacement, type PlacementVoxel } from "./placement-voxels";
+import type { BaseBerth } from "@/lib/idle/base-berths";
+import { paintBaseBerth } from "./base-fleet-art";
 import { BASE_SIZE, footprint, getModule, type BaseCat, type Placed } from "@/lib/idle/base";
 
 export type BaseGhost = { id: string; x: number; y: number; rot: 0 | 1; valid: boolean };
@@ -15,7 +17,8 @@ export type BaseScene = {
   hover: { x: number; y: number } | null;
   selected: number | null;
   demolish: boolean;
-  docked: number;
+  berths: readonly BaseBerth[];
+  reducedMotion: boolean;
   time: number;
   voxelMotion?: PlacementVoxel[];
 };
@@ -62,17 +65,6 @@ function sprite(name: string): HTMLImageElement | null {
     sprites.set(name, img);
   }
   return img.complete && img.naturalWidth > 0 ? img : null;
-}
-
-let dockedShip: HTMLImageElement | null = null;
-
-function shipSprite(): HTMLImageElement | null {
-  if (typeof Image === "undefined") return null;
-  if (!dockedShip) {
-    dockedShip = new Image();
-    dockedShip.src = "/base/ships/shuttle-top.webp";
-  }
-  return dockedShip.complete && dockedShip.naturalWidth > 0 ? dockedShip : null;
 }
 
 export function moduleIcon(id: string): string {
@@ -130,7 +122,6 @@ function drawModule(
   cell: number,
   time: number,
   idle: boolean,
-  docked: number,
   rot: 0 | 1 = 0,
   mask = 15,
 ) {
@@ -146,7 +137,7 @@ function drawModule(
 
   const art = sprite(id === "corridor" ? `chodba_${mask}` : rot && w !== h ? `${id}_r` : id);
   if (art) {
-    drawSprite(ctx, art, id, x, y, w, h, cell, time, rot, docked);
+    drawSprite(ctx, art, id, x, y, w, h, cell, time);
     if (idle) drawIdle(ctx, px, py, pw, ph, cx, cell, time);
     return;
   }
@@ -226,18 +217,6 @@ function drawModule(
     ctx.beginPath();
     ctx.arc(px + pw - cell * 0.22, py + cell * 0.22, 4, 0, Math.PI * 2);
     ctx.fill();
-  } else if (id === "hangar") {
-    for (let i = 0; i < Math.min(docked, 2); i++) {
-      const sx = px + pw * (0.3 + i * 0.4);
-      const sy = py + ph * 0.72;
-      ctx.fillStyle = "#e8eef8";
-      ctx.beginPath();
-      ctx.moveTo(sx, sy - cell * 0.4);
-      ctx.lineTo(sx + cell * 0.2, sy);
-      ctx.lineTo(sx - cell * 0.2, sy);
-      ctx.closePath();
-      ctx.fill();
-    }
   }
 
   // okna svítí a blikají podle výkonu
@@ -291,8 +270,6 @@ function drawSprite(
   h: number,
   cell: number,
   time: number,
-  rot: 0 | 1,
-  docked: number,
 ) {
   const px = x * cell;
   const py = y * cell;
@@ -336,16 +313,6 @@ function drawSprite(
       ctx.arc(px + pw * 0.67, py + ph * 0.67, Math.max(2, cell * 0.08), 0, Math.PI * 2);
       ctx.fill();
     }
-  } else if (id === "hangar") {
-    // Přistávací kruhy leží v přední polovině hangáru; otočený hangár je má vpravo.
-    const ship = shipSprite();
-    const spots = rot ? [[0.72, 0.3], [0.72, 0.7]] : [[0.3, 0.72], [0.7, 0.72]];
-    for (let i = 0; i < Math.min(docked, 2); i++) {
-      const sx = px + pw * spots[i][0];
-      const sy = py + ph * spots[i][1];
-      const s = cell * 0.95;
-      if (ship) ctx.drawImage(ship, sx - s / 2, sy - s / 2, s, s);
-    }
   }
 }
 
@@ -377,13 +344,24 @@ export function drawBase(ctx: CanvasRenderingContext2D, size: number, dpr: numbe
   }
   const at = (x: number, y: number) => x >= 0 && y >= 0 && x < BASE_SIZE && y < BASE_SIZE && taken.has(y * BASE_SIZE + x);
 
+  const byModule = new Map<number, BaseBerth[]>();
+  for (const berth of scene.berths) {
+    const group = byModule.get(berth.moduleIndex);
+    if (group) group.push(berth);
+    else byModule.set(berth.moduleIndex, [berth]);
+  }
   scene.items.forEach(([id, x, y, rot], index) => {
     if (index === scene.hidden) return;
     const def = getModule(id);
     if (!def) return;
     const [w, h] = footprint(def, rot);
     const mask = id === "corridor" ? (at(x + 1, y) ? 1 : 0) | (at(x - 1, y) ? 2 : 0) | (at(x, y + 1) ? 4 : 0) | (at(x, y - 1) ? 8 : 0) : 15;
-    const draw = () => drawModule(ctx, id, x, y, w, h, cell, scene.time, scene.idle.has(index), scene.docked, rot, mask);
+    const draw = () => {
+      drawModule(ctx, id, x, y, w, h, cell, scene.time, scene.idle.has(index), rot, mask);
+      for (const berth of byModule.get(index) ?? []) {
+        paintBaseBerth(ctx, (x + w * berth.x) * cell, (y + h * berth.y) * cell, cell, berth, scene.time, scene.reducedMotion);
+      }
+    };
     const assembly = scene.voxelMotion?.find(({ item, mode }) =>
       mode === "assemble" && item[0] === id && item[1] === x && item[2] === y && item[3] === rot);
     if (assembly) paintVoxelPlacement(ctx, { x: x * cell, y: y * cell, w: w * cell, h: h * cell }, assembly.progress, true, draw);
@@ -406,7 +384,7 @@ export function drawBase(ctx: CanvasRenderingContext2D, size: number, dpr: numbe
     if (effect.mode === "break") {
       const covered = scene.items.some(([, ix, iy]) => ix === x && iy === y);
       if (!covered) paintVoxelPlacement(ctx, { x: x * cell, y: y * cell, w: w * cell, h: h * cell }, effect.progress, false,
-        () => drawModule(ctx, id, x, y, w, h, cell, scene.time, false, 0, rot, 0));
+        () => drawModule(ctx, id, x, y, w, h, cell, scene.time, false, rot, 0));
     }
     drawPlacementFragments(ctx, (x + w / 2) * cell, (y + h / 2) * cell, cell * Math.min(2, (w + h) * .70), effect);
   }
@@ -418,7 +396,7 @@ export function drawBase(ctx: CanvasRenderingContext2D, size: number, dpr: numbe
       ctx.globalAlpha = 0.6;
       const { x: gx, y: gy } = scene.ghost;
       const mask = (at(gx + 1, gy) ? 1 : 0) | (at(gx - 1, gy) ? 2 : 0) | (at(gx, gy + 1) ? 4 : 0) | (at(gx, gy - 1) ? 8 : 0);
-      drawModule(ctx, scene.ghost.id, gx, gy, w, h, cell, scene.time, false, 0, scene.ghost.rot, mask);
+      drawModule(ctx, scene.ghost.id, gx, gy, w, h, cell, scene.time, false, scene.ghost.rot, mask);
       ctx.globalAlpha = 1;
       ctx.fillStyle = scene.ghost.valid ? "rgba(80,230,150,0.25)" : "rgba(255,80,100,0.35)";
       ctx.fillRect(scene.ghost.x * cell, scene.ghost.y * cell, w * cell, h * cell);
