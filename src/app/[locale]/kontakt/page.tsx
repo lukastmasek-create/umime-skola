@@ -40,7 +40,7 @@ export default async function ContactPage({
   }
 
   return (
-    <div className="site-page-content mx-auto max-w-3xl">
+    <div className="contact-page site-page-content mx-auto max-w-3xl">
       <PageBackdrop variant="meadow-dawn" />
       <header className="site-page-heading">
         <h1>{t.title}</h1>

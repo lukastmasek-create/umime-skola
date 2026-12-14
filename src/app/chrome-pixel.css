@@ -624,6 +624,141 @@ body > footer.site-footer.chrome-px::before {
   .site-footer.chrome-px .footer-link { border: 1px solid currentColor; }
 }
 
+/* Compact chrome on public pages only. Match the actual route root, not a
+   body-wide flag, so the shared footer stays unchanged on game and lesson routes. */
+:where(main.world:has(
+  > :is(.home-landscape, .contact-page, .legal-page, .pro-pixel-page),
+  > .space-page.home-px > #o-nas
+)) + .site-footer.chrome-px {
+  &::before {
+    box-shadow: 0 2px 9px #8fd0ff50;
+  }
+
+  & .sf-panel {
+    gap: clamp(.55rem, 1.2vw, .8rem);
+    padding-block: clamp(.8rem, 1.8vw, 1.3rem) .55rem;
+  }
+
+  & :is(.sf-brand, .sf-tools) {
+    gap: .35rem;
+  }
+
+  & :is(.sf-links, .sf-contact) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 6px;
+  }
+
+  & .sf-links > .footer-link:nth-child(n + 3) {
+    grid-column: auto;
+  }
+
+  & .sf-contact {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  & .sf-contact > .footer-link:first-child {
+    grid-column: 1 / -1;
+  }
+
+  & .sf-copy {
+    padding-block: .2rem max(.55rem, env(safe-area-inset-bottom));
+  }
+
+  @container site-footer (width >= 42rem) {
+    & .sf-contact { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  & :is(.footer-link, .page-guide-trigger) {
+    --sf-edge-light: var(--header-accent, var(--guide-accent, #8fd0ff));
+    --sf-halo: #0000;
+    --sf-glint-inset: 5px;
+    position: relative;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    overflow-wrap: anywhere;
+  }
+
+  & .page-guide-trigger { --sf-glint-inset: 1px; }
+  & .footer-link { padding-block: 6px; }
+
+  /* Bevel, solid lower wall and contact shadow give the face depth without
+     changing the size of the clickable area or adding a scene/renderer. */
+  & .footer-link::before {
+    box-shadow:
+      inset 0 1px var(--header-highlight), inset 0 -2px #07122680,
+      0 var(--header-depth) var(--header-wall), 0 calc(var(--header-depth) + 1px) #071226,
+      0 calc(var(--header-depth) + 2px) 6px #030b1966, 0 0 10px var(--sf-halo);
+  }
+
+  & .page-guide-trigger {
+    border-color: var(--header-border, var(--guide-rim));
+    box-shadow:
+      inset 0 1px #ffffff38, inset 0 -2px #07122675,
+      0 var(--guide-depth) color-mix(in srgb, var(--guide-rim) 42%, #071226),
+      0 calc(var(--guide-depth) + 1px) #050e20, 0 0 10px var(--sf-halo);
+  }
+
+  & :is(.footer-link, .page-guide-trigger)::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--sf-glint-inset);
+    inset-inline-start: 5px;
+    inline-size: 46%;
+    block-size: 2px;
+    background: linear-gradient(90deg, transparent, var(--sf-edge-light), #fff2d4, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  & :is(.footer-link, .page-guide-trigger):focus-visible {
+    --header-border: var(--cp-gold);
+    --sf-halo: #ffd86b66;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    & :is(.footer-link, .page-guide-trigger):hover {
+      --header-border: color-mix(in srgb, var(--sf-edge-light), #fff2d4 30%);
+      --sf-halo: color-mix(in srgb, var(--sf-edge-light) 60%, transparent);
+    }
+  }
+
+  & .footer-link:active::before,
+  & .page-guide-trigger:active {
+    box-shadow: inset 0 2px #07122666, inset 0 -1px #ffffff26, 0 1px #071226;
+  }
+
+  @media (forced-colors: active), print {
+    &::before { box-shadow: none; }
+    & .page-guide-trigger { border-color: currentColor; }
+    & :is(.footer-link, .page-guide-trigger)::after { content: none; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :where(html:not([data-motion="off"]) main.world:has(
+    > :is(.home-landscape, .contact-page, .legal-page, .pro-pixel-page),
+    > .space-page.home-px > #o-nas
+  )) + .site-footer.chrome-px {
+    & :is(.footer-link, .page-guide-trigger):focus-visible:not(:active)::after {
+      animation: sf-border-glint var(--dur-sheen, 620ms) ease-out both;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      & :is(.footer-link, .page-guide-trigger):hover:not(:active)::after {
+        animation: sf-border-glint var(--dur-sheen, 620ms) ease-out both;
+      }
+    }
+  }
+
+  @keyframes sf-border-glint {
+    0% { opacity: 0; transform: translateX(0); }
+    30%, 64% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(90%); }
+  }
+}
+
 /* Keep one compact row on narrow screens. Navigation and utilities have
    raised bases on the wide panorama; the logo sits directly on the artwork. */
 .site-header-in {
