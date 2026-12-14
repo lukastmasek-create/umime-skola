@@ -1,4 +1,4 @@
-import { withFallbacks } from "./config";
+import { tr8, withFallbacks } from "./config";
 import type { Locale } from "./config";
 
 // Texty živého 3D pokoje: co nábytek dělá a akce po kliknutí.
@@ -30,8 +30,8 @@ const cs: Room3dText = {
   notPlaced: "Postav ho do pokoje a bude ti pomáhat.",
   bonuses: "Bonusy z pokoje",
   gained: "+{n} bodů!",
-  view2d: "🖼️ 2D",
-  view3d: "🧊 3D",
+  view2d: "2D",
+  view3d: "3D",
 };
 const en: Room3dText = {
   hint: "Click furniture and your avatar walks over. Drag to turn the room, scroll to zoom.",
@@ -45,8 +45,8 @@ const en: Room3dText = {
   notPlaced: "Put it in your room and it will help you.",
   bonuses: "Room bonuses",
   gained: "+{n} points!",
-  view2d: "🖼️ 2D",
-  view3d: "🧊 3D",
+  view2d: "2D",
+  view3d: "3D",
 };
 const de: Room3dText = {
   hint: "Klicke auf ein Möbelstück, dann geht dein Avatar hin. Ziehen dreht den Raum, Mausrad zoomt.",
@@ -60,8 +60,8 @@ const de: Room3dText = {
   notPlaced: "Stell es in dein Zimmer, dann hilft es dir.",
   bonuses: "Zimmerboni",
   gained: "+{n} Punkte!",
-  view2d: "🖼️ 2D",
-  view3d: "🧊 3D",
+  view2d: "2D",
+  view3d: "3D",
 };
 const ru: Room3dText = {
   hint: "Нажми на мебель, и аватар подойдёт к ней. Перетаскивай, чтобы повернуть комнату, колесом приближай.",
@@ -75,8 +75,8 @@ const ru: Room3dText = {
   notPlaced: "Поставь это в комнату, и оно будет помогать.",
   bonuses: "Бонусы комнаты",
   gained: "+{n} баллов!",
-  view2d: "🖼️ 2D",
-  view3d: "🧊 3D",
+  view2d: "2D",
+  view3d: "3D",
 };
 const texts: Record<Locale, Room3dText> = {
   ...withFallbacks({ cs, en, de, ru }),
@@ -92,8 +92,8 @@ const texts: Record<Locale, Room3dText> = {
     notPlaced: "Постав його в кімнату, і воно допомагатиме.",
     bonuses: "Бонуси кімнати",
     gained: "+{n} балів!",
-    view2d: "🖼️ 2D",
-    view3d: "🧊 3D",
+    view2d: "2D",
+    view3d: "3D",
   },
   ja: {
     hint: "家具をクリックすると、アバターがそこまで歩いていきます。ドラッグで部屋を回転、ホイールでズームできます。",
@@ -107,8 +107,8 @@ const texts: Record<Locale, Room3dText> = {
     notPlaced: "へやに置くと、手伝ってくれるようになります。",
     bonuses: "へやのボーナス",
     gained: "+{n}ポイント！",
-    view2d: "🖼️ 2D",
-    view3d: "🧊 3D",
+    view2d: "2D",
+    view3d: "3D",
   },
   es: {
     hint: "Haz clic en un mueble y tu avatar irá hasta él. Arrastra para girar la habitación y usa la rueda para acercar.",
@@ -122,8 +122,8 @@ const texts: Record<Locale, Room3dText> = {
     notPlaced: "Colócalo en tu habitación y te ayudará.",
     bonuses: "Bonus de la habitación",
     gained: "¡+{n} puntos!",
-    view2d: "🖼️ 2D",
-    view3d: "🧊 3D",
+    view2d: "2D",
+    view3d: "3D",
   },
   fr: {
     hint: "Clique sur un meuble et ton avatar s'y rend. Fais glisser pour tourner la pièce, la molette pour zoomer.",
@@ -137,8 +137,9 @@ const texts: Record<Locale, Room3dText> = {
     notPlaced: "Place-le dans ta chambre et il t'aidera.",
     bonuses: "Bonus de la chambre",
     gained: "+{n} points !",
-    view2d: "🖼️ 2D",
-    view3d: "🧊 3D",
+    view2d: "2D",
+    view3d: "3D",
   },
 };
+export const closeRoomDetail = tr8("Zavřít", "Close", "Schließen", "Закрыть", "Закрити", "閉じる", "Cerrar", "Fermer");
 export const getRoom3dText = (locale: Locale) => texts[locale];

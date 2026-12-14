@@ -1,0 +1,92 @@
+/* Night forest surrounds both room renderers and the card collection. */
+.room-page {
+  color-scheme: dark;
+  --surface: #141f3b;
+  --surface-muted: #203457;
+  --foreground: #fff6e2;
+  --muted: #d3ddf2;
+  --edge: #4a6297;
+  --border-soft: #5777a3;
+  --shadow-ink: #050c20;
+  --success-text: #91efc9;
+  --danger: #ffb4a1;
+  --focus-ring: #ffe083;
+  --radius-card: 9px;
+  --radius-btn: 6px;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.room-page .card {
+  background: linear-gradient(155deg, #1d2e54, var(--surface) 80%);
+  box-shadow: inset 0 2px #ffffff12, 0 4px var(--shadow-ink);
+}
+
+.room-page .room-action {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--foreground);
+  background: #273f6e;
+  border-color: #7495d5;
+  box-shadow: inset 0 2px #ffffff21, 0 3px #070e24;
+}
+
+.room-page .room-buy {
+  background: #374ac6;
+  border-color: #94a8ff;
+}
+
+.room-page .room-action[aria-pressed="true"] {
+  background: linear-gradient(#ffe69e, #ffc855);
+  border-color: #fff1bd;
+  color: #201835;
+}
+
+.room-page .room-action:disabled {
+  color: #bdd0eb;
+  background: #243457;
+  border-color: #526785;
+}
+
+.room-page .room-action:not(:disabled):hover {
+  border-color: #fff3cc;
+  outline: none;
+}
+.room-page .room-action:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.room-points,
+.room-hint {
+  padding: .55rem .8rem;
+  background: #0c1932;
+  border: 1px solid #526fa5;
+  border-radius: 6px;
+  corner-shape: notch;
+}
+.room-points { color: #ffdf90; }
+.room-hint { color: var(--muted); }
+
+.room-viewport {
+  container-type: size;
+  aspect-ratio: 16 / 10;
+  min-height: 380px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px var(--shadow-ink);
+}
+
+@media (width < 44rem) {
+  .room-toolbar > div { flex: 1 1 100%; }
+  .room-toolbar .room-action { flex: 1 0 auto; max-width: 100%; }
+  .room-toolbar .room-points { flex: auto; text-align: center; }
+}

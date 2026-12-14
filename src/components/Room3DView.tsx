@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { getRoom3dText } from "@/i18n/room3d";
+import { closeRoomDetail, getRoom3dText } from "@/i18n/room3d";
 import { getAvatarModel } from "@/lib/avatars3d";
 import { getHeroLook } from "@/lib/hero";
 import { FURNITURE, ROOM_PERKS, roomEndlessBonus, roomXpBonus, type RoomState } from "@/lib/room";
@@ -58,7 +58,7 @@ export function Room3DView({
         lbl.style.display = on ? "" : "none";
         if (on) {
           lbl.textContent = FURNITURE.find((f) => f.id === on.id)?.names[locale] ?? on.id;
-          lbl.style.transform = `translate(${on.x}px, ${on.y}px) translate(-50%, -100%)`;
+          lbl.style.transform = `translate(clamp(6px, ${on.x}px - 50%, 100cqw - 100% - 6px), clamp(6px, ${on.y}px - 100%, 100cqh - 100% - 6px))`;
         }
       });
     });
@@ -83,61 +83,65 @@ export function Room3DView({
   const endless = Math.round(roomEndlessBonus(room) * 100);
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="relative overflow-hidden rounded-3xl border-2 border-[var(--edge)] shadow-[0_6px_0_var(--shadow-ink)]" style={{ aspectRatio: "16 / 10", minHeight: 380 }}>
+    <div className="flex flex-col gap-4">
+      <div className="room-viewport relative overflow-hidden">
         <div ref={box} className="absolute inset-0 bg-[#2a2340]" />
-        <div ref={tip} className="pointer-events-none absolute left-0 top-0 rounded-lg border-2 border-[#16132b] bg-[#3a2a1a] px-2 py-0.5 text-xs font-extrabold text-[#ffe8b8]" style={{ display: "none" }} />
-        {def && (
-          <div className="absolute bottom-3 left-3 max-w-[min(360px,calc(100%-24px))] rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 shadow-[0_4px_0_var(--shadow-ink)]">
-            <div className="flex items-start justify-between gap-2">
-              <p className="font-extrabold">
-                {def.icon} {def.names[locale]}
-              </p>
-              <button type="button" onClick={() => setPicked(null)} className="text-sm font-bold text-[var(--muted)]" aria-label="✕">
-                ✕
-              </button>
-            </div>
-            <ul className="mt-1 text-xs text-[var(--muted)]">
-              {perk?.xpTest ? <li>{t.perkXpTest.replace("{n}", String(perk.xpTest))}</li> : null}
-              {perk?.xpGame ? <li>{t.perkXpGame.replace("{n}", String(perk.xpGame))}</li> : null}
-              {perk?.endless ? <li>{t.perkEndless.replace("{n}", String(Math.round(perk.endless * 100)))}</li> : null}
-              {perk?.daily ? <li>{t.perkDaily.replace("{n}", String(perk.daily))}</li> : null}
-            </ul>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              {!isPlaced && <span className="text-xs font-semibold">{t.notPlaced}</span>}
-              {isPlaced && perk?.daily && (
-                <button
-                  type="button"
-                  disabled={busy || usedToday}
-                  onClick={async () => {
-                    const n = await onUse(def.id);
-                    if (n) {
-                      setGained(t.gained.replace("{n}", String(n)));
-                      window.setTimeout(() => setGained(null), 2200);
-                    }
-                  }}
-                  className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50"
-                >
-                  {usedToday ? t.usedToday : t.use[def.id]}
-                </button>
-              )}
-              {perk?.link && t.go[def.id] && (
-                <Link href={`/${locale}${perk.link}`} className="btn-bouncy accent-fill px-3 py-1.5 text-xs font-bold">
-                  {t.go[def.id]} →
-                </Link>
-              )}
-              {gained && <span className="text-sm font-extrabold text-[var(--success-text)]">{gained}</span>}
-            </div>
+        <div ref={tip} className="pointer-events-none absolute left-0 top-0 max-w-[90%] rounded-lg border-2 border-[#16132b] bg-[#3a2a1a] px-2 py-0.5 text-xs font-extrabold text-[#ffe8b8]" style={{ display: "none" }} />
+      </div>
+      {def && (
+        <div className="card p-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-extrabold">
+              {def.names[locale]}
+            </p>
+            <button type="button" onClick={() => setPicked(null)} className="btn-bouncy room-action shrink-0" aria-label={closeRoomDetail[locale]}>
+              ✕
+            </button>
           </div>
+          <ul className="mt-2 text-sm text-[var(--muted)]">
+            {perk?.xpTest ? <li>{t.perkXpTest.replace("{n}", String(perk.xpTest))}</li> : null}
+            {perk?.xpGame ? <li>{t.perkXpGame.replace("{n}", String(perk.xpGame))}</li> : null}
+            {perk?.endless ? <li>{t.perkEndless.replace("{n}", String(Math.round(perk.endless * 100)))}</li> : null}
+            {perk?.daily ? <li>{t.perkDaily.replace("{n}", String(perk.daily))}</li> : null}
+          </ul>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            {!isPlaced && <span className="text-xs font-semibold">{t.notPlaced}</span>}
+            {isPlaced && perk?.daily && (
+              <button
+                type="button"
+                disabled={busy || usedToday}
+                onClick={async () => {
+                  const n = await onUse(def.id);
+                  if (n) {
+                    setGained(t.gained.replace("{n}", String(n)));
+                    window.setTimeout(() => setGained(null), 2200);
+                  }
+                }}
+                className="btn-bouncy room-action room-buy"
+              >
+                {usedToday ? t.usedToday : t.use[def.id]}
+              </button>
+            )}
+            {perk?.link && t.go[def.id] && (
+              <Link href={`/${locale}${perk.link}`} className="btn-bouncy room-action room-buy">
+                {t.go[def.id]}
+              </Link>
+            )}
+            {gained && <span role="status" className="text-sm font-extrabold text-[var(--success-text)]">{gained}</span>}
+          </div>
+        </div>
+      )}
+      <div className="card grid gap-3 p-4">
+        <p className="text-[var(--muted)]">{t.hint}</p>
+        {(xpTest > 0 || xpGame > 0 || endless > 0) && (
+          <p className="flex flex-wrap items-center gap-3 text-sm font-bold">
+            <span>{t.bonuses}:</span>
+            {xpTest > 0 && <span className="room-points">{t.perkXpTest.replace("{n}", String(xpTest))}</span>}
+            {xpGame > 0 && <span className="room-points">{t.perkXpGame.replace("{n}", String(xpGame))}</span>}
+            {endless > 0 && <span className="room-points">{t.perkEndless.replace("{n}", String(endless))}</span>}
+          </p>
         )}
       </div>
-      <p className="text-xs text-[var(--muted)]">{t.hint}</p>
-      <p className="flex flex-wrap gap-2 text-xs font-bold">
-        <span className="pill bg-[var(--surface-muted)] px-2.5 py-1">{t.bonuses}:</span>
-        {xpTest > 0 && <span className="pill bg-[var(--brand-50)] px-2.5 py-1">{t.perkXpTest.replace("{n}", String(xpTest))}</span>}
-        {xpGame > 0 && <span className="pill bg-[var(--brand-50)] px-2.5 py-1">{t.perkXpGame.replace("{n}", String(xpGame))}</span>}
-        {endless > 0 && <span className="pill bg-[var(--brand-50)] px-2.5 py-1">{t.perkEndless.replace("{n}", String(endless))}</span>}
-      </p>
     </div>
   );
 }

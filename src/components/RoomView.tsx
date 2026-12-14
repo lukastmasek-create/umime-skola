@@ -136,32 +136,34 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
 
   const heading = { fontFamily: "var(--font-heading)" } as const;
   const cardTotal = Object.values(data.cards).reduce((a, b) => a + b, 0);
-  const tabClass = (active: boolean) =>
-    `btn-bouncy px-4 py-2 text-sm font-bold ${active ? "accent-fill" : "bg-[var(--surface)]"}`;
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <button className={tabClass(tab === "room")} onClick={() => setTab("room")}>
-          🏠 {t.roomTab}
-        </button>
-        <button className={tabClass(tab === "cards")} onClick={() => setTab("cards")}>
-          🃏 {t.cardsTab}
-        </button>
-        {tab === "room" && (
-          <button type="button" className={tabClass(false)} onClick={() => setView3d((v) => !v)}>
-            {view3d ? t3.view2d : t3.view3d}
+      <div className="room-toolbar card flex flex-wrap items-center justify-between gap-4 p-4">
+        <div role="group" aria-label={t.title} className="flex flex-wrap gap-3">
+          <button type="button" className="btn-bouncy room-action" aria-pressed={tab === "room"} onClick={() => setTab("room")}>
+            {t.roomTab}
           </button>
-        )}
-        <span className="pill ml-auto bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-bold">{fill(t.points, data.points)}</span>
+          <button type="button" className="btn-bouncy room-action" aria-pressed={tab === "cards"} onClick={() => setTab("cards")}>
+            {t.cardsTab}
+          </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          {tab === "room" && (
+            <button type="button" className="btn-bouncy room-action" onClick={() => setView3d((v) => !v)}>
+              {view3d ? t3.view2d : t3.view3d}
+            </button>
+          )}
+          <span className="room-points font-bold tabular-nums">{fill(t.points, data.points)}</span>
+        </div>
       </div>
-      {message && <p className="text-sm font-semibold text-[var(--danger)]">{message}</p>}
+      {message && <p role="alert" className="card p-4 font-semibold text-[var(--danger)]">{message}</p>}
 
       {tab === "room" && view3d && <Room3DView locale={locale} room={data.room} day={data.day} busy={busy} onUse={use} onFail={() => setView3d(false)} />}
       {tab === "room" && (
         <>
-          {!view3d && <p className="text-sm text-[var(--muted)]">{t.pickSlot}</p>}
-          <div className={`${view3d ? "hidden" : ""} room-stage relative mx-auto w-full max-w-4xl`} style={{ aspectRatio: ROOM_LAYOUT.aspect }}>
+          {!view3d && <p className="room-hint">{t.pickSlot}</p>}
+          <div className={`${view3d ? "hidden" : ""} room-stage relative isolate mx-auto w-full max-w-4xl`} style={{ aspectRatio: ROOM_LAYOUT.aspect }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img loading="lazy" decoding="async" src="/room/iso.webp?v=2" alt="" aria-hidden draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none drop-shadow-[0_26px_30px_rgba(0,0,0,0.45)]" />
             <RoomAmbient />
@@ -209,16 +211,18 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
           <h2 className="text-lg font-extrabold" style={heading}>
             {t.shop}
           </h2>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
             {ALL_FURNITURE.map((f) => {
               const owned = data.room.owned.includes(f.id);
               const placed = data.room.placed.includes(f.id);
               // Nábytek z craftování se v obchodě neprodává, ukáže se až po vyrobení (a jen ve 2D pokoji).
               if (f.craft && (!owned || view3d)) return null;
               return (
-                <li key={f.id} className="flex items-center gap-3 rounded-xl border-2 border-[var(--border-soft)] px-3 py-2">
-                  <Piece id={f.id} className="h-12 w-12 shrink-0 text-3xl" />
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">{f.names[locale]}</span>
+                <li key={f.id} className="card flex flex-wrap items-center gap-3 p-4">
+                  <div className="flex min-w-0 flex-[1_1_11rem] items-center gap-3">
+                    <Piece id={f.id} className="h-12 w-12 shrink-0 text-3xl" />
+                    <span className="min-w-0 font-semibold">{f.names[locale]}</span>
+                  </div>
                   {owned ? (
                     <button
                       type="button"
@@ -231,7 +235,8 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
                               post({ action: "place", slot: FURNITURE.indexOf(f), id: f.id })
                             : setSelected(selected === f.id ? null : f.id)
                       }
-                      className={`btn-bouncy px-3 py-1.5 text-xs font-bold ${selected === f.id ? "accent-fill" : "bg-[var(--surface)]"}`}
+                      className="btn-bouncy room-action grow"
+                      aria-pressed={!view3d && !placed ? selected === f.id : undefined}
                     >
                       {placed ? t.remove : t.place}
                     </button>
@@ -240,7 +245,7 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
                       type="button"
                       disabled={busy || data.points < f.price}
                       onClick={() => post({ action: "buy", id: f.id })}
-                      className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
+                      className="btn-bouncy room-action room-buy grow"
                     >
                       {fill(t.buy, f.price)}
                     </button>
@@ -254,23 +259,27 @@ export function RoomView({ locale, initialTab = "room" }: { locale: Locale; init
 
       {tab === "cards" && (
         <>
-          <p className="text-sm text-[var(--muted)]">{t.cardsHint}</p>
-          <p className="text-sm font-bold">{fill(t.cardsProgress, `${CARDS.filter((c) => data.cards[c.id]).length} / ${CARDS.length}`)} ({cardTotal})</p>
-          <p className="text-sm font-bold">{fill(t.cardsXpBonus, collectionXpPercent(data.cards))}</p>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="card grid gap-3 p-4 sm:p-5">
+            <p className="text-[var(--muted)]">{t.cardsHint}</p>
+            <div className="flex flex-wrap items-center gap-3 font-bold">
+              <p>{fill(t.cardsProgress, `${CARDS.filter((c) => data.cards[c.id]).length} / ${CARDS.length}`)} ({cardTotal})</p>
+              <p className="room-points">{fill(t.cardsXpBonus, collectionXpPercent(data.cards))}</p>
+            </div>
+          </div>
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-4">
             {CARDS.map((c) => {
               const n = data.cards[c.id] ?? 0;
               return (
                 <li
                   key={c.id}
-                  className={`card flex flex-col items-center gap-1 p-3 text-center ${n ? "" : "opacity-40 grayscale"}`}
+                  className="card flex flex-col items-center gap-2 p-4 text-center"
                   style={{ borderColor: RARITY_STYLE[c.rarity] }}
                 >
-                  <span className="text-4xl" aria-hidden>
-                    {n ? c.icon : "❔"}
+                  <span className="text-4xl" aria-hidden={n > 0}>
+                    {n ? c.icon : "?"}
                   </span>
-                  <span className="text-sm font-bold">{n ? c.names[locale] : "???"}</span>
-                  <span className="text-xs text-[var(--muted)]">
+                  {n > 0 && <span className="font-bold">{c.names[locale]}</span>}
+                  <span className="text-sm text-[var(--muted)]">
                     {t.rarity[c.rarity]}
                     {n > 1 ? ` · ×${n}` : ""}
                   </span>
