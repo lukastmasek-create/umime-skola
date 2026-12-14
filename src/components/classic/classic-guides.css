@@ -322,7 +322,8 @@
 /* Replace the board's delayed fade. The result and its keyboard focus are
    visible immediately, including when motion is turned off. */
 .classic-guide-stage .glife-content .fs-classic > .game-result,
-.classic-guide-stage .game-result .finish-star {
+.classic-guide-stage .game-result .finish-star,
+.classic-guide-stage .game-result .game-result-review .fx-pop {
   animation: none;
 }
 
@@ -334,13 +335,22 @@
   /* The title and HUD stay put. Keep the final board legible until the
      result replaces it; neither phase starts or ends on a blank frame. */
   :root:not([data-motion="off"]) .classic-guide-stage .fs-classic[data-finish-phase="leaving"] > :not(.classic-guide-live, .classic-guide-stats) {
-    animation: classic-board-leave var(--classic-leave) cubic-bezier(.45, 0, .8, .65) forwards;
+    animation: classic-board-leave var(--classic-leave) cubic-bezier(.35, .1, .6, 1) forwards;
   }
+  /* Keep the heading, keyboard focus and buttons still. Only the inset
+     numbers land in a short cascade, capped even on a long scorecard. */
   :root:not([data-motion="off"]) .classic-guide-stage .fs-classic > .game-result {
-    animation: classic-result-settle .26s cubic-bezier(.2, .8, .25, 1);
+    animation: classic-result-settle .16s ease-out;
   }
-  :root:not([data-motion="off"]) .classic-guide-stage .game-result .finish-star {
-    animation: classic-result-star .2s ease-out backwards;
+  :root:not([data-motion="off"]) .classic-guide-stage .game-result-stats dd {
+    animation: classic-result-value .21s cubic-bezier(.2, .8, .25, 1) var(--value-lag, 0s) backwards;
+  }
+  .classic-guide-stage .game-result-stats > :nth-child(2) { --value-lag: 25ms; }
+  .classic-guide-stage .game-result-stats > :nth-child(3) { --value-lag: 50ms; }
+  .classic-guide-stage .game-result-stats > :nth-child(4) { --value-lag: 75ms; }
+  .classic-guide-stage .game-result-stats > :nth-child(n + 5) { --value-lag: 100ms; }
+  :root:not([data-motion="off"]) .classic-guide-stage .game-result .finish-star[data-earned] {
+    animation: classic-result-star .24s ease-out backwards;
   }
 }
 
@@ -350,14 +360,57 @@
 }
 
 @keyframes classic-result-settle {
-  from { opacity: .72; transform: translateY(.65rem); }
-  to { opacity: 1; transform: none; }
+  from { opacity: .86; }
+  to { opacity: 1; }
+}
+
+@keyframes classic-result-value {
+  from { opacity: .78; transform: translateY(.25rem); }
+  70% { opacity: 1; transform: translateY(-1px); }
+  to { transform: none; }
 }
 
 @keyframes classic-result-star {
-  from { transform: scale(.8) rotate(-8deg); }
-  65% { transform: scale(1.09) rotate(3deg); }
+  from { transform: scale(.72) rotate(-10deg); }
+  60% { transform: scale(1.12) rotate(4deg); }
   to { transform: none; }
+}
+
+/* A compact break between primary actions and optional practice. The
+   server's XP acknowledgement can arrive late or not at all. */
+.classic-guide-stage .classic-result-divider {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 1.8rem;
+  margin-block: -.35rem;
+}
+
+.classic-guide-stage .classic-result-divider:empty:last-child { display: none; }
+
+.classic-guide-stage .classic-result-divider::before,
+.classic-guide-stage .classic-result-divider::after {
+  content: "";
+  flex: 1;
+  block-size: 2px;
+  background: var(--classic-rim);
+}
+
+.classic-guide-stage .classic-result-reward > div {
+  display: flex;
+  gap: .5rem;
+  padding: .18rem .65rem;
+  border-radius: var(--classic-cut);
+  corner-shape: notch;
+  background: var(--game-ink);
+  color: var(--muted);
+  font: 700 var(--type-ui)/1.35 var(--font-sans);
+}
+
+.classic-guide-stage .classic-result-reward dd {
+  color: var(--game-gold);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Centre the label/value pair as a unit: a longer neighbouring label must

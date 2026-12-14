@@ -194,6 +194,7 @@ export function Bingo({
       {showResults ? (
         <FinishCard
           t={t}
+          highlight={full}
           xp={xpFor(8 + hits * 2 + doneLines.length * 5, wrong, cells.length)}
           seconds={timer.seconds}
           stats={[

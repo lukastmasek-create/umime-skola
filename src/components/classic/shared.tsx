@@ -15,6 +15,7 @@ import { useAccount } from "@/lib/use-account";
 import { GameResultStat } from "@/components/arena/GameResultStat";
 import { GameStreak } from "@/components/arena/GameLife";
 import { emitGameLifecycle } from "@/components/arena/game-life-bus";
+import "./classic-arrival.css";
 
 // Která hra, kurz a obtížnost se hraje: FinishCard podle toho ukládá osobní rekord.
 export type ClassicSession = {
@@ -216,6 +217,7 @@ export function FinishCard({
   onAgain,
   backHref,
   outcome,
+  highlight,
   children,
 }: {
   t: ClassicText;
@@ -228,6 +230,8 @@ export function FinishCard({
   backHref: string;
   // Výsledek hry, když ho hra zná (prohra, výhra); jinak se odhadne z úspěšnosti odpovědí.
   outcome?: "won" | "lost";
+  // Visual only: some games know when a board was completed, but have no win/loss outcome.
+  highlight?: boolean;
   children?: ReactNode;
 }) {
   const [gained, setGained] = useState(0);
@@ -266,6 +270,7 @@ export function FinishCard({
   const pct = total ? Math.round((right / total) * 100) : 0;
   const session = useContext(ClassicSessionContext);
   const classicResult = session !== null;
+  const stampStars = classicResult && (outcome === "won" || (!outcome && highlight));
   const resultHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (!classicResult) return;
@@ -325,13 +330,19 @@ export function FinishCard({
   return (
     <div className="game-result">
       <header className="game-result-hero flex flex-wrap items-center justify-between gap-4">
+        {classicResult && <span aria-hidden className="classic-result-accent" />}
         <div className="min-w-0">
           <h2 ref={resultHeading} tabIndex={classicResult ? -1 : undefined} className="font-bold" style={{ fontFamily: "var(--font-heading)" }}>{t.doneTitle}</h2>
           {total > 0 && (
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <div className="flex gap-1 text-3xl leading-none" aria-hidden>
                 {[0, 1, 2].map((i) => (
-                  <span key={i} className="finish-star" style={{ animationDelay: `${i * (classicResult ? 0.04 : 0.18)}s`, opacity: i < level ? 1 : 0.2, filter: i < level ? undefined : "grayscale(1)" }}>
+                  <span
+                    key={i}
+                    className="finish-star"
+                    data-earned={stampStars && i < level ? true : undefined}
+                    style={{ animationDelay: `${i * (classicResult ? 0.04 : 0.18)}s`, opacity: i < level ? 1 : 0.2, filter: i < level ? undefined : "grayscale(1)" }}
+                  >
                     ⭐
                   </span>
                 ))}
@@ -354,7 +365,7 @@ export function FinishCard({
             {recordValue}
           </GameResultStat>
         )}
-        {gained > 0 && <GameResultStat label={t.xpLabel}>+{gained}</GameResultStat>}
+        {!classicResult && gained > 0 && <GameResultStat label={t.xpLabel}>+{gained}</GameResultStat>}
       </dl>
       <div className="game-result-actions">
         <button
@@ -377,6 +388,16 @@ export function FinishCard({
           {copied ? t.end.copied : t.end.share}
         </button>
       </div>
+      {/* Confirmed XP fits the separator without shifting Replay, Practice or reviews. */}
+      {classicResult && (
+        <div className="classic-result-divider">
+          {gained > 0 && (
+            <dl className="classic-result-reward">
+              <GameResultStat label={t.xpLabel}>+{gained}</GameResultStat>
+            </dl>
+          )}
+        </div>
+      )}
       {session && (
         <ClassicPractice
           game={session.game}

@@ -128,6 +128,7 @@ export function Treasure({
       {showResults ? (
         <FinishCard
           t={t}
+          highlight={phase === "found"}
           xp={xpFor(Math.min(35, 8 + Math.round(gold / 6)), wrongs, deck.length)}
           seconds={seconds}
           stats={[

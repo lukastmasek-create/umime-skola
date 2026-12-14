@@ -1,0 +1,42 @@
+/* One pixel glint along the result card’s top edge. Keep the light inside
+   the rim and its padding, away from the title, focus ring and controls. */
+.classic-guide-stage .game-result-hero { position: relative; }
+.classic-guide-stage .classic-result-accent { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not([data-motion="off"]) .classic-guide-stage .classic-result-accent {
+    position: absolute;
+    inset-block-start: -4px;
+    inset-inline: 12px;
+    block-size: 12px;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  :root:not([data-motion="off"]) .classic-guide-stage .classic-result-accent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    --core: linear-gradient(color-mix(in srgb, var(--classic-accent) 35%, white) 0 0);
+    --shine: linear-gradient(var(--classic-accent) 0 0);
+    --trail: linear-gradient(var(--game-accent) 0 0);
+    background:
+      var(--core) center top / 8px 8px,
+      var(--core) center 2px / 16px 4px,
+      var(--shine) center top / clamp(36px, 14%, 96px) 4px,
+      var(--trail) center 4px / 4px 8px,
+      var(--core) calc(50% - 19px) 6px / 4px 4px,
+      var(--shine) calc(50% - 32px) 4px / 8px 4px,
+      var(--trail) calc(50% - 48px) 7px / 4px 4px;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: classic-rim-spark 440ms cubic-bezier(.28, .12, .38, .95);
+  }
+}
+
+@keyframes classic-rim-spark {
+  from { transform: translateX(-56%); opacity: 0; }
+  18%, 72% { opacity: 1; }
+  to { transform: translateX(56%); opacity: 0; }
+}
