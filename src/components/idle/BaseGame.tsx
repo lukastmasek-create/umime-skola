@@ -28,6 +28,8 @@ import {
   type ModuleDef,
   type Ship,
 } from "@/lib/idle/base";
+import { BaseSystemsLab } from "./BaseSystemsLab";
+import { lab } from "@/i18n/base-lab";
 import { BaseMissionPlan } from "./BaseMissionPlan";
 import { EventPill, type EventInfo } from "@/components/idle/EventPill";
 import { cellAt, drawBase, moduleIcon, planetImage, shipIcon, CAT_COLORS } from "@/components/idle/base-render";
@@ -79,7 +81,7 @@ function validPayload(value: unknown): value is Payload {
 }
 
 type Load = "loading" | "login" | "unavailable" | "ready";
-type Tab = "build" | "fleet" | "map" | "codex";
+type Tab = "build" | "fleet" | "map" | "codex" | "systems";
 // Přesun: from je levý horní roh modulu, který se právě přesouvá.
 type Tool = { kind: "none" } | { kind: "module"; id: string } | { kind: "demolish" } | { kind: "move"; from: { x: number; y: number } };
 
@@ -476,7 +478,10 @@ export function BaseGame({ locale }: { locale: Locale }) {
     <button
       key={id}
       type="button"
-      onClick={() => setTab(id)}
+      onClick={() => {
+        if (id === "systems") setTool({ kind: "none" });
+        setTab(id);
+      }}
       aria-pressed={tab === id}
       className={`pill px-4 py-2 text-sm font-bold ${tab === id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"}`}
     >
@@ -532,6 +537,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
         {tabBtn("fleet", t.tabs.fleet, arrived)}
         {tabBtn("map", t.tabs.map)}
         {tabBtn("codex", t.tabs.codex)}
+        {tabBtn("systems", lab.title[locale])}
       </div>
 
       {message && (
@@ -540,7 +546,10 @@ export function BaseGame({ locale }: { locale: Locale }) {
         </div>
       )}
 
-      <div ref={panelRef} tabIndex={-1} role="region" aria-label={t.tabs[tab]} className="min-w-0">
+      <div ref={panelRef} tabIndex={-1} role="region" aria-label={tab === "systems" ? lab.title[locale] : t.tabs[tab]} className="min-w-0">
+      {tab === "systems" && (
+        <BaseSystemsLab locale={locale} state={state} bonus={bonus} initialId={lessonId} level={data.level} />
+      )}
       {tab === "build" && (
         <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
           <div ref={wrapRef} className="flex flex-col items-center gap-3">
