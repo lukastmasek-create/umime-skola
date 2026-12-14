@@ -26,20 +26,45 @@
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Veřejná stránka hráče (/[locale]/hrac/[slug]). */
-.soc-page { min-height: 100svh; padding: clamp(1rem, 4vw, 3rem) 1rem; display: grid; align-content: start; justify-items: center; gap: 1rem; background: var(--sx-bg-0); color: var(--sx-text); }
+.soc-page {
+  --profile-small-cut: var(--pixel-corner-cut);
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100svh; padding: clamp(1rem, 4vw, 3rem) 1rem; display: grid; align-content: start; justify-items: center; gap: 1rem; background: var(--sx-bg-0); color: var(--sx-text); }
 .soc-page > * { width: min(100%, 36rem); }
-.soc-page > main { display: grid; gap: 1rem; min-width: 0; }
-.soc-banner { height: 8rem; background-size: cover; background-position: center; border-bottom: 3px solid var(--sx-gold); }
-.soc-hero { display: grid; justify-items: center; gap: 0.5rem; margin-top: -2.75rem; text-align: center; }
+.soc-page > main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.soc-page .sx-frame-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+  container-type: inline-size;
+}
+.soc-page :is(.sx-title, .soc-h3) { margin: 0; }
+.soc-page .sx-frame-body > .sx-btn { justify-self: start; }
+.soc-page :is(.soc-ach, .soc-stats, .soc-stack):empty { display: none; }
+.soc-banner { height: 8rem; background: radial-gradient(ellipse at bottom, #38416a, #101c34); background-size: cover; background-position: center; border-bottom: 3px solid var(--sx-gold); }
+.soc-hero { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0.5rem; margin-top: calc(-2.75rem - .85rem); text-align: center; }
 .soc-hero h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem); color: var(--sx-gold-hi); overflow-wrap: anywhere; }
 .soc-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .soc-swatches { display: flex; gap: 0.35rem; }
 .soc-swatch { width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid var(--sx-text); }
 .soc-ach { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-size: 1.6rem; }
 .soc-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; margin: 0; }
-.soc-cmp dt { font-size: 0.9rem; color: var(--sx-text-2); }
+.soc-cmp > div {
+  padding: .5rem .65rem;
+  background: #10182e;
+  border: 1px solid var(--sx-edge-a);
+  border-radius: 6px;
+  corner-shape: notch;
+}
+@container (width < 26rem) {
+  .soc-cmp { grid-template-columns: minmax(0, 1fr); text-align: start; }
+  .soc-cmp > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+}
+.soc-cmp dt { font-size: 1rem; color: var(--sx-text-2); }
 .soc-cmp dd { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--sx-gold-hi); }
 .soc-react-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.soc-react-bar .sx-btn { flex: 1 1 12rem; }
+.soc-react-bar .sx-btn:disabled { opacity: .85; }
 .soc-react-bar .sx-btn[aria-pressed="true"] { color: #1a1030; }
 
 /* Private sanctuary: keep privacy controls together and let friends and reactions

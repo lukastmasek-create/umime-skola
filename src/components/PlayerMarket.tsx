@@ -253,7 +253,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   }
 
   return (
-    <div className="flex min-w-0 flex-col gap-4 rounded-3xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3 wrap-anywhere shadow-[0_4px_0_var(--shadow-ink)] sm:p-4">
+    <div className="flex min-w-0 flex-col gap-4 rounded-3xl border-2 border-[var(--edge)] bg-[color-mix(in_srgb,var(--surface-muted)_90%,var(--brand-500))] p-3 wrap-anywhere shadow-[0_4px_0_var(--shadow-ink)] sm:p-4">
       {/* horní lišta */}
       <div className="flex flex-col gap-3 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 lg:flex-row lg:flex-wrap lg:items-end">
         <label className="grid min-w-0 gap-2 lg:w-72">
@@ -482,14 +482,14 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 {loggedIn && (
                   <section className={panel}>
                     {sectionTitle(c.ownership)}
-                    <div className="flex gap-1 rounded-full bg-[var(--surface-muted)] p-1">
+                    <div className="flex flex-wrap gap-2 rounded-xl bg-[var(--surface-muted)] p-2">
                       {(["all", "missing", "have"] as OwnFilter[]).map((k) => (
                         <button
                           key={k}
                           type="button"
                           aria-pressed={own === k}
                           onClick={() => setOwn(k)}
-                          className={`flex-1 rounded-full px-2 py-1.5 text-xs font-bold transition-colors ${own === k ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
+                          className={`min-h-11 grow rounded-lg px-3 py-2 text-xs font-bold transition-colors ${own === k ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
                         >
                           {c.own[k]}
                         </button>
@@ -639,19 +639,19 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
         (mineShown.length === 0 ? (
           empty(mine.length === 0 ? t.mineEmpty : t.more.emptyCat)
         ) : (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          <div className={grid}>
             {mineShown.map((o) => {
               const item = tradable(o.itemId)!;
               const want = o.wantId ? tradable(o.wantId) : null;
               return (
                 <article key={o.id} className={gameCard(itemWorld(item.id))}>
                   <div>
-                    <Preview item={item} locale={locale} avatar={avatar} heightClass="h-36" plain />
+                    <Preview item={item} locale={locale} avatar={avatar} heightClass="min-h-36" plain />
                   </div>
-                  <div className="mt-auto flex flex-col gap-1 pt-3">
-                    <h3 className="truncate text-lg font-bold leading-tight">{item.names[locale]}</h3>
-                    {want ? <span className="truncate text-xs font-bold text-white/90">{c.wants.replace("{name}", want.names[locale])}</span> : <span>{price(o.price)}</span>}
-                    <button type="button" disabled={busy} onClick={() => act({ action: "cancel", id: o.id }, t.done.cancel)} className="market-btn market-btn-alt mt-2 self-start">
+                  <div className="mt-3 flex flex-1 flex-col gap-2 rounded-xl bg-[#101933]/90 p-3">
+                    <h3 className="text-lg font-bold leading-snug">{item.names[locale]}</h3>
+                    {want ? <span className="text-sm font-bold text-white/90">{c.wants.replace("{name}", want.names[locale])}</span> : <span>{price(o.price)}</span>}
+                    <button type="button" disabled={busy} onClick={() => act({ action: "cancel", id: o.id }, t.done.cancel)} className="market-btn market-btn-alt mt-auto min-h-11 self-start">
                       {t.cancel}
                     </button>
                   </div>
@@ -677,9 +677,9 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 : kind === "market-swap" ? t.hist.swapped.replace("{got}", name(a)).replace("{gave}", name(b))
                 : t.hist.fee.replace("{name}", name(a));
               return (
-                <li key={x.id} className="flex items-center justify-between gap-2 rounded-xl bg-[var(--surface)] px-3 py-2 text-sm">
-                  <span className="truncate font-semibold">{text}</span>
-                  <span className="shrink-0 text-xs text-[var(--muted)]">
+                <li key={x.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--surface)] p-3 text-sm">
+                  <span className="font-semibold">{text}</span>
+                  <span className="text-xs text-[var(--muted)]">
                     {x.amount !== 0 && `${x.amount > 0 ? "+" : ""}${x.amount} · `}
                     {new Date(x.createdAt).toLocaleDateString(locale)}
                   </span>
@@ -691,23 +691,24 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
 
       {tab === "sell" && (
         <>
-          <p className="text-xs text-[var(--muted)]">
-            {t.fee.replace("{p}", String(Math.round(MARKET_FEE * 100)))} {t.limit.replace("{n}", String(MAX_LISTINGS))} {mine.length}/{MAX_LISTINGS}
-          </p>
+          <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--muted)]">
+            <p className="flex-[1_1_16rem]">{t.fee.replace("{p}", String(Math.round(MARKET_FEE * 100)))} {t.limit.replace("{n}", String(MAX_LISTINGS))}</p>
+            <span className="rounded-lg bg-[var(--surface)] px-3 py-2 font-bold tabular-nums">{mine.length} / {MAX_LISTINGS}</span>
+          </div>
           {draftItem && sell ? (
-            <div ref={draftRef} className="flex scroll-mt-4 flex-col gap-3 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 shadow-[0_3px_0_var(--shadow-ink)] sm:flex-row">
+            <div ref={draftRef} className="flex scroll-mt-4 flex-col gap-4 [--radius-btn:6px] rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 shadow-[0_3px_0_var(--shadow-ink)] sm:flex-row">
               <div className="sm:w-44 sm:shrink-0">
                 <Preview item={draftItem} locale={locale} avatar={avatar} />
               </div>
-              <div className="flex flex-1 flex-col gap-2.5">
+              <div className="flex min-w-0 flex-1 flex-col gap-3">
                 <h3 className="text-base font-extrabold">{draftItem.names[locale]}</h3>
-                <div className="flex gap-1 rounded-full bg-[var(--surface-muted)] p-1">
+                <div className="flex flex-wrap gap-2 rounded-xl bg-[var(--surface-muted)] p-2">
                   {([false, true] as const).map((isSwap) => (
                     <button
                       key={String(isSwap)}
                       type="button"
                       onClick={() => setSell({ ...sell, want: isSwap ? (catalog.find((i) => i.id !== draftItem.id)?.id ?? null) : null })}
-                      className={`flex-1 rounded-full px-2 py-1.5 text-sm font-bold ${!!sell.want === isSwap ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)]"} ${ring}`}
+                      className={`min-h-11 grow rounded-lg px-3 py-2 text-sm font-bold ${!!sell.want === isSwap ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)]"} ${ring}`}
                     >
                       {isSwap ? t.swap.swap : t.swap.sell}
                     </button>
@@ -717,7 +718,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                   <>
                     <label className="text-xs font-semibold">
                       {t.swap.want}
-                      <select value={sell.want} onChange={(e) => setSell({ ...sell, want: e.target.value })} className="mt-1 w-full rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-2 py-1.5 text-sm">
+                      <select value={sell.want} onChange={(e) => setSell({ ...sell, want: e.target.value })} className="mt-2 min-h-11 w-full min-w-0 rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-2 py-2 text-sm">
                         {CATS.filter((k) => k !== "all").map((k) => (
                           <optgroup key={k} label={t.cats[k]}>
                             {catalog
@@ -749,7 +750,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                   type="button"
                   disabled={busy || mine.length >= MAX_LISTINGS}
                   onClick={() => act({ action: "list", itemId: draftItem.id, ...(sell.want ? { wantId: sell.want } : { price: sell.price }) }, t.done.list)}
-                  className="btn-bouncy btn-primary mt-auto px-4 py-2 text-sm font-bold disabled:opacity-50"
+                  className="btn-bouncy btn-primary mt-auto min-h-11 px-4 py-2 text-sm font-bold disabled:opacity-50"
                 >
                   {t.list}
                 </button>
@@ -763,7 +764,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
           ) : sellShown.length === 0 ? (
             empty(t.more.emptyCat)
           ) : (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+            <div className={grid}>
               {sellShown.map((item) => {
                 const on = sell?.itemId === item.id;
                 return (
@@ -778,9 +779,9 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                     className={`${gameCard(itemWorld(item.id))} text-left ${on ? "ring-4 ring-[var(--accent-yellow)] ring-offset-2 ring-offset-[var(--surface-muted)]" : ""} ${ring}`}
                   >
                     <div>
-                      <Preview item={item} locale={locale} avatar={avatar} heightClass="h-32" plain />
+                      <Preview item={item} locale={locale} avatar={avatar} heightClass="min-h-32" plain />
                     </div>
-                    <span className="mt-auto truncate pt-3 text-base font-bold leading-tight">{item.names[locale]}</span>
+                    <span className="mt-3 w-full rounded-lg bg-[#101933]/90 p-3 text-base font-bold leading-snug">{item.names[locale]}</span>
                   </button>
                 );
               })}

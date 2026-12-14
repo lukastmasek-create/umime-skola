@@ -434,7 +434,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
         {tab === "boss" && <>
           <h3 className="mb-2 font-bold">{t.bossTitle}</h3>
           {bossTurn}
-          <ol className="challenge-chapters mb-4 grid gap-2">
+          <ol className="challenge-chapters mb-4">
             {chapters.map((c, i) => {
               const n = i + 1;
               const done = g.meta.chapter >= n;
@@ -449,15 +449,16 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                   data-step={done ? "done" : !next ? "locked" : ready && g.started ? "ready" : "next"}
                   className="challenge-surface"
                 >
-                  <p className="flex items-center justify-between gap-2 text-sm font-extrabold">
-                    <span>
-                      <Ico e={done ? "✅" : next ? "⚔️" : "🔒"} /> {t.chapterLabel.replace("{n}", String(n))}: {c.name}
+                  <p className="challenge-chapter-header">
+                    <span className="challenge-chapter-step">
+                      <Ico e={done ? "✅" : next ? "⚔️" : "🔒"} /> {t.chapterLabel.replace("{n}", String(n))}
                     </span>
                     {!done && !needsLevel && <span className="text-xs font-semibold text-[var(--muted)]">{fillTokens(t.need[game], { n: g.requirements[i] })}</span>}
                   </p>
-                  <p className="mt-1 text-sm text-[var(--muted)]">{done ? c.win : c.intro}</p>
+                  <h4>{c.name}</h4>
+                  <p className="text-sm text-[var(--muted)]">{done ? c.win : c.intro}</p>
                   {showAction && (
-                    <div className="mt-2">
+                    <div>
                       {ready && g.started ? (
                         <button type="button" disabled={busy || !!pending} onClick={() => void startBoss()} className={`${primaryAction} px-4 py-2 text-sm disabled:opacity-45`}>
                           {t.fight}

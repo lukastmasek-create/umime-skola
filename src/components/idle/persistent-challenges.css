@@ -1,7 +1,7 @@
 /* Shared stepped surfaces for the four worlds with learning challenges. */
 .persistent-game .game-page .persistent-challenges {
-  --challenge-gap: clamp(.5rem, 1vw, .8rem);
-  --challenge-padding: clamp(.65rem, 1.2vw, 1rem);
+  --challenge-gap: clamp(.75rem, 1.2vw, 1rem);
+  --challenge-padding: clamp(.85rem, 1.5vw, 1.15rem);
   --challenge-selected: color-mix(in srgb, var(--game-gold) 15%, var(--surface));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -92,7 +92,7 @@
 
 .persistent-challenges h3 {
   font: 750 var(--type-h3)/var(--lh-heading) var(--font-heading);
-  margin-block-end: .5rem;
+  margin-block-end: .7rem;
 }
 
 .persistent-challenges .challenge-intro { margin: 0; max-inline-size: 60ch; }
@@ -281,14 +281,42 @@
 
 /* Stories stay chronological, with the live round above the map. */
 .persistent-challenges .challenge-chapters {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--challenge-gap);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 }
 
 .persistent-challenges .challenge-boss > .challenge-surface { margin-block-end: var(--challenge-gap); }
-.persistent-challenges .challenge-chapters > li { display: flex; flex-direction: column; }
-.persistent-challenges .challenge-chapters > li > p:first-child { flex-wrap: wrap; gap: .3rem; }
-.persistent-challenges .challenge-chapters > li > div { margin-block-start: auto; padding-block-start: .65rem; }
+.persistent-challenges .challenge-chapters > li {
+  display: flex;
+  flex: 1 1 max(15rem, 31%);
+  flex-direction: column;
+  gap: .6rem;
+}
+.persistent-challenges .challenge-chapter-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .7rem;
+  color: var(--muted);
+  font-weight: 650;
+}
+.persistent-challenges .challenge-chapter-step {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .28rem .55rem;
+  border: 1px solid var(--challenge-rim);
+  border-radius: 4px;
+  corner-shape: notch;
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+.persistent-challenges .challenge-chapters h4 {
+  font: 800 var(--type-body)/var(--lh-snug) var(--font-copy);
+}
+.persistent-challenges .challenge-chapters > li > div { margin-block-start: auto; padding-block-start: .25rem; }
+.persistent-challenges .challenge-chapters .challenge-action { inline-size: 100%; }
 .persistent-challenges [data-step="ready"] { --challenge-rim: var(--game-gold); }
 .persistent-challenges [data-step="next"] { --challenge-rim: var(--info-text); }
 .persistent-challenges [data-step="done"] { --challenge-rim: var(--idle-accent); }

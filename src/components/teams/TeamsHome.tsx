@@ -147,8 +147,8 @@ export function TeamsHome({ locale }: { locale: Locale }) {
       {teams && tab === "dashboard" && dashboard}
       {teams && tab === "schedule" && <EdxSchedule locale={locale} items={deadlines} />}
       {tab === "teams" && (
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start">
-        <section className="flex flex-col gap-3">
+      <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_17rem] xl:items-start">
+        <section className="flex min-w-0 flex-col gap-3">
           <h2 className="text-xl font-extrabold">{t.myTeams}</h2>
           {teams?.length === 0 && pending.length === 0 && <p className="text-[var(--muted)]">{t.noTeams}</p>}
           {pending.map((p) => (
@@ -157,20 +157,20 @@ export function TeamsHome({ locale }: { locale: Locale }) {
               <button onClick={async () => { await call("/api/tymy", { action: "cancelRequest", teamId: p.id }).catch(() => {}); await load(); }} className="text-xs font-bold text-[var(--danger)]">{t.cancelRequest}</button>
             </div>
           ))}
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
             {teams?.map((tm) => {
               // Barva karty podle naléhavosti (jako priorita v rozvrhu): fialová = po termínu, limetková = brzy končí.
               const tone = tm.overdue > 0 ? "high" : tm.soon > 0 ? "low" : "plain";
               const toneCls = { high: "!bg-[var(--brand-fill)] text-white [--foreground:#fff] [--muted:#e4d8ff]", low: "!accent-fill", plain: "" }[tone];
               return (
                 <li key={tm.id}>
-                  <Link href={`/${locale}/tymy/${tm.id}`} className={`card flex h-full items-start gap-3 p-4 hover:-translate-y-0.5 ${toneCls}`}>
-                    <Badge name={tm.name} size={52} />
-                    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                      <span className="flex items-center justify-between gap-2">
-                        <b className="truncate text-lg">{tm.name}</b>
-                        <Pill tone={tm.role === "TEACHER" ? "brand" : "good"}>{tm.role === "TEACHER" ? `${t.teacher}` : `${t.student}`}</Pill>
-                      </span>
+                  <Link href={`/${locale}/tymy/${tm.id}`} className={`card flex h-full flex-col items-start gap-3 p-4 hover:-translate-y-0.5 ${toneCls}`}>
+                    <span className="flex w-full flex-wrap items-center justify-between gap-2">
+                      <Badge name={tm.name} size={44} />
+                      <Pill tone={tm.role === "TEACHER" ? "brand" : "good"}>{tm.role === "TEACHER" ? t.teacher : t.student}</Pill>
+                    </span>
+                    <span className="flex w-full min-w-0 flex-1 flex-col gap-2">
+                      <b className="text-lg">{tm.name}</b>
                       <span className="text-sm text-[var(--muted)]">{tfill(t.teamStats, tm.members, tm.assignments)}{tm.role === "STUDENT" && tm.open > 0 ? tfill(t.teamOpen, tm.open) : ""}</span>
                       {(tm.overdue > 0 || tm.soon > 0) && (
                         <span className="flex flex-wrap gap-1.5">
@@ -181,7 +181,7 @@ export function TeamsHome({ locale }: { locale: Locale }) {
                       {tm.role === "STUDENT" && tm.assignments > 0 && (
                         <Progress value={tm.done} max={tm.assignments} color={tone === "high" ? "var(--accent-yellow)" : tone === "low" ? "var(--brand-500)" : PROGRESS_GRADIENT} label={tfill(t.summaryDone, tm.done, tm.assignments)} />
                       )}
-                      {tm.code && <span className="text-xs text-[var(--muted)]">{t.code}: <b className="tracking-widest">{tm.code}</b></span>}
+                      {tm.code && <span className="text-xs text-[var(--muted)]">{t.code}: <b className="inline-block max-w-full tracking-wide">{tm.code}</b></span>}
                       <span className={`mt-auto inline-flex items-center gap-1 pt-1 text-sm font-bold ${tone === "plain" ? "text-[var(--brand-600)]" : ""}`}>{t.openTeam} <Glyph name="arrowRight" /></span>
                     </span>
                   </Link>
@@ -190,21 +190,27 @@ export function TeamsHome({ locale }: { locale: Locale }) {
             })}
           </ul>
         </section>
-        <div className="flex flex-col gap-5">
-          <form className="card flex flex-col gap-3 p-5" onSubmit={(e) => { e.preventDefault(); void act({ action: "create", name, asTeacher: teacher }); }}>
+        <div className="flex min-w-0 flex-col gap-5">
+          <form className="card flex flex-col gap-3 p-4 sm:p-5" onSubmit={(e) => { e.preventDefault(); void act({ action: "create", name, asTeacher: teacher }); }}>
             <h2 className="text-lg font-extrabold">{t.createTitle}</h2>
-            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder={t.namePh} aria-label={t.namePh} className="rounded-xl border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-2 text-sm" />
+            <label className="grid min-w-0 gap-2 text-sm font-semibold">
+              {t.namePh}
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} className="min-h-11 w-full min-w-0 rounded-xl border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-2 text-sm" />
+            </label>
             <label className="flex items-center gap-2 text-sm font-semibold">
-              <input type="checkbox" checked={teacher} onChange={(e) => setTeacher(e.target.checked)} className="size-4" />
+              <input type="checkbox" checked={teacher} onChange={(e) => setTeacher(e.target.checked)} className="size-4 shrink-0" />
               {t.iAmTeacher}
             </label>
-            <button className="btn-bouncy self-start bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.create}</button>
+            <button className="btn-bouncy min-h-11 self-start bg-[var(--brand-fill)] px-5 py-2 text-sm font-bold text-white">{t.create}</button>
           </form>
-          <form className="card flex flex-col gap-3 p-5" onSubmit={(e) => { e.preventDefault(); void act({ action: "join", code }); }}>
+          <form className="card flex flex-col gap-3 p-4 sm:p-5" onSubmit={(e) => { e.preventDefault(); void act({ action: "join", code }); }}>
             <h2 className="text-lg font-extrabold">{t.joinTitle}</h2>
             <p className="text-sm text-[var(--muted)]">{t.joinHint}</p>
-            <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} placeholder={t.codePh} aria-label={t.codePh} className="rounded-xl border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-2 text-sm uppercase tracking-widest" />
-            <button className="btn-bouncy self-start accent-fill px-5 py-2 text-sm font-bold">{t.join}</button>
+            <label className="grid min-w-0 gap-2 text-sm font-semibold">
+              {t.codePh}
+              <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} className="min-h-11 w-full min-w-0 rounded-xl border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-2 text-sm uppercase tracking-wide" />
+            </label>
+            <button className="btn-bouncy min-h-11 self-start accent-fill px-5 py-2 text-sm font-bold">{t.join}</button>
           </form>
         </div>
       </div>

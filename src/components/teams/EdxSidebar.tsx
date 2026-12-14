@@ -16,10 +16,10 @@ const ICONS: Record<string, ReactNode> = {
 
 export type SideItem<K extends string> = { key: K; label: string; icon: keyof typeof ICONS; badge?: number };
 
-/** Svislé menu záložek (ikona + popisek), aktivní položka je zvýrazněná. Na úzkém displeji se zobrazí vodorovně a posouvá se. */
+/** Svislé menu záložek (ikona + popisek), aktivní položka je zvýrazněná. Na úzkém displeji se záložky zalomí do dalších řádků. */
 export function EdxSidebar<K extends string>({ items, value, onChange, label }: { items: SideItem<K>[]; value: K; onChange: (k: K) => void; label: string }) {
   return (
-    <div role="tablist" aria-orientation="vertical" aria-label={label} className="card flex gap-1 overflow-x-auto rounded-[28px] p-2 lg:flex-col lg:overflow-visible">
+    <div role="tablist" aria-orientation="vertical" aria-label={label} className="card flex min-w-0 flex-wrap gap-2 p-2 lg:flex-col">
       {items.map((it) => {
         const on = it.key === value;
         return (
@@ -28,9 +28,9 @@ export function EdxSidebar<K extends string>({ items, value, onChange, label }: 
             role="tab"
             aria-selected={on}
             onClick={() => onChange(it.key)}
-            className={`flex shrink-0 items-center gap-3 whitespace-nowrap rounded-2xl px-4 py-3 text-left text-sm font-bold transition-colors ${on ? "bg-[var(--brand-50)] text-[var(--brand-700)]" : "text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"}`}
+            className={`flex min-h-11 grow items-center gap-2 rounded-xl px-3 py-2 text-center lg:text-left text-sm font-bold transition-colors ${on ? "bg-[var(--brand-50)] text-[var(--brand-700)]" : "text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"}`}
           >
-            <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{ICONS[it.icon]}</svg>
+            <svg aria-hidden viewBox="0 0 24 24" className="hidden size-5 shrink-0 lg:block" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{ICONS[it.icon]}</svg>
             <span className="flex-1">{it.label}</span>
             {it.badge ? <span className="grid min-w-5 place-items-center rounded-full bg-[var(--accent-500)] px-1.5 text-xs font-extrabold text-white" aria-label={String(it.badge)}>{it.badge}</span> : null}
           </button>

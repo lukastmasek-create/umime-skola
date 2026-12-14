@@ -47,7 +47,26 @@
 }
 
 .leaderboard-controls :is(.site-page-heading, .site-page-filters) { margin-block-end: 0; }
-.leaderboard-controls .site-page-heading { gap: .35rem; }
+/* Keep the arcade sun and stars out of the copy, and distinguish the
+   leaderboard switcher from the room and scope controls beneath it. */
+.leaderboard-controls :is(.site-page-heading, .site-page-filters) {
+  min-inline-size: 0;
+  gap: .6rem;
+  padding: clamp(.6rem, 2vw, 1rem);
+  border: 1px solid var(--board-line);
+  border-radius: 12px;
+  background: var(--board-inset);
+  box-shadow: inset 0 1px #ffffff18, 0 3px var(--board-shadow);
+}
+.leaderboard-controls .site-page-heading {
+  gap: .35rem;
+  padding: clamp(.85rem, 3vw, 1.4rem);
+  background: var(--board-panel);
+  color: var(--board-text);
+}
+.leaderboard-controls .site-page-heading p { color: var(--board-copy); }
+.leaderboard-controls .leaderboard-escape-filters { display: grid; }
+
 .leaderboard-controls .site-page-heading::before {
   background: linear-gradient(90deg, var(--board-gold) 0 72%, transparent 72% 82%, var(--brand-500) 82%);
 }
@@ -59,8 +78,9 @@
   box-shadow: inset 0 1px #ffffff18, 0 4px var(--board-shadow);
 }
 
-.leaderboard-escape-filters nav { display: flex; flex-wrap: wrap; gap: .45rem; min-inline-size: 0; }
-.leaderboard-escape-filters nav + nav { padding-inline-start: .45rem; border-inline-start: 1px solid var(--board-line); }
+.leaderboard-escape-filters nav { display: flex; flex-wrap: wrap; gap: .6rem; min-inline-size: 0; }
+.leaderboard-escape-filters nav + nav { padding-block-start: .6rem; border-block-start: 1px solid var(--board-line); }
+.leaderboard-escape-filters nav + nav .leaderboard-filter { flex-grow: 0; }
 
 .leaderboard-stage {
   position: relative;
@@ -164,6 +184,11 @@
   text-decoration: none;
   cursor: pointer;
 }
+.leaderboard-controls .leaderboard-filter {
+  flex: 1 1 max-content;
+  border-radius: 7px;
+  padding: .55rem .65rem;
+}
 .leaderboard-page :is(.leaderboard-filter, .arena-control):is(:hover, :focus-visible) {
   border-color: var(--board-gold);
   background: var(--board-inset);
@@ -231,10 +256,23 @@
 .arena-league-rank { color: var(--board-gold); font-weight: 800; font-variant-numeric: tabular-nums; }
 @media (max-width: 39.99rem) {
   .leaderboard-controls { gap: 1rem; }
-  .leaderboard-main-filters .leaderboard-filter,
   .arena-refresh .arena-control,
   .arena-heading-strip .arena-control { flex: 1 1 auto; padding-block: .55rem; }
-  .leaderboard-escape-filters nav + nav { flex-basis: 100%; padding-inline-start: 0; border: 0; }
+  .leaderboard-escape-filters nav + nav .leaderboard-filter { flex-grow: 1; }
+  .leaderboard-results .leaderboard-school {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .5rem .85rem;
+  }
+  .leaderboard-results .leaderboard-school > :last-child {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .55rem;
+    max-width: none;
+    text-align: start;
+  }
   .arena-refresh > span { flex-basis: 100%; }
   .leaderboard-stage { flex-basis: max(19rem, 43svh); }
   .arena-heading-strip .arena-toolbar { inline-size: 100%; }

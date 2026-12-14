@@ -47,6 +47,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .65rem;
 }
+@container sx-content (width < 16rem) {
+  .profile-page.sx .craft-tabs { grid-template-columns: minmax(0, 1fr); }
+}
 @container sx-content (width >= 38rem) {
   .profile-page.sx .craft-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

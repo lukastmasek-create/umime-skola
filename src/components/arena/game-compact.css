@@ -7,11 +7,11 @@
   inline-size: 100%;
   max-inline-size: 90rem;
   margin-inline: auto;
-  padding: .5rem .5rem .75rem;
+  padding: .75rem .5rem 1rem;
 }
 
 @media (min-width: 640px) {
-  .game-shell { padding: .625rem 1.25rem 1rem; }
+  .game-shell { padding: 1rem 1.25rem 1.25rem; }
 }
 
 .game-page-scenery .game-page.fs-frame:not(.is-fs) > .fs-inner,
@@ -20,8 +20,18 @@
 }
 
 .game-page-scenery .game-page-toolbar {
-  margin-bottom: .5rem;
-  gap: .375rem .5rem;
+  margin-bottom: .8rem;
+  gap: .6rem;
+}
+
+.game-page-scenery:not(.persistent-game) .game-page :is(.game-page-toolbar, .fs-bar) > button {
+  gap: .4rem;
+}
+
+@media (width < 30rem) {
+  .game-page-scenery:not(.persistent-game) .game-page .game-page-toolbar > :is(a, button) {
+    flex: 1 1 max-content;
+  }
 }
 
 /* A pill-sized notch cuts the hover outline through the course toolbar labels.
@@ -41,7 +51,7 @@
 
 @media (pointer: fine) {
   .game-page-scenery .game-page :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
-    min-height: 2.25rem;
+    min-height: 44px;
     padding-block: .25rem;
   }
 }

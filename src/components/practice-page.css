@@ -15,10 +15,12 @@
 }
 
 :root[data-theme="light"] .practice-page {
-  --practice-panel: var(--surface);
-  --practice-inset: #edf2fb;
-  --practice-edge: #a7b7d0;
-  --practice-shadow: #bfcbdf;
+  --practice-panel: #dce7f7;
+  --practice-inset: #c7d9ef;
+  --practice-edge: #7794b7;
+  --practice-shadow: #617c9f;
+  --surface: var(--practice-panel);
+  --surface-muted: var(--practice-inset);
 }
 
 .practice-shell {

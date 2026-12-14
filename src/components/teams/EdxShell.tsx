@@ -24,7 +24,7 @@ export function EdxShell({ locale, title, subtitle, children }: { locale: Locale
             ))}
           </nav>
         </header>
-        <div className="bg-[var(--background)] p-4 sm:p-6">{children}</div>
+        <div className="bg-[color-mix(in_srgb,var(--background)_90%,var(--brand-500))] p-4 wrap-anywhere [--radius-btn:6px] [--radius-card:10px] [&_.card]:rounded-[10px]! sm:p-6">{children}</div>
       </div>
     </div>
   );

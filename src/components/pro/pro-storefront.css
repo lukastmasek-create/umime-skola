@@ -20,7 +20,7 @@
 .ps-disclaimer p { font-size:1rem; color:var(--ps-muted); margin:10px 0 0; }
 .ps-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; align-items:start; gap:24px; }
 .ps-period { display:flex; width:max-content; max-width:100%; margin:0 auto 25px; padding:3px; border:2px solid var(--ps-edge); border-radius:30px; background:#0d1934; }
-.ps-period button { cursor:pointer; min-height:40px; padding:8px 25px; color:var(--ps-muted); font-size:1rem; font-weight:700; border:1px solid transparent; border-radius:24px; transition:background-color 180ms,color 180ms,box-shadow 180ms; }
+.ps-period button { cursor:pointer; min-width:0; min-height:44px; padding:8px 25px; color:var(--ps-muted); font-size:1rem; font-weight:700; border:1px solid transparent; border-radius:24px; transition:background-color 180ms,color 180ms,box-shadow 180ms; }
 .ps-period button[aria-pressed="true"] { color:#e5ffff; background:#13394d; border-color:var(--ps-cyan); box-shadow:0 0 12px #2df2ff55,inset 0 0 9px #2df2ff33; }
 .ps-period button:hover { color:white; }
 .ps-period button span { font-weight:400; }
@@ -37,8 +37,10 @@
 .ps-tier h2 { text-align:center; font-size:30px; line-height:1.05; font-weight:700; text-transform:uppercase; letter-spacing:.01em; margin:0; }
 .ps-tier-subtitle { text-align:center; color:var(--ps-muted); font-size:1rem; min-height:34px; margin:7px 0 0; }
 .ps-tier-price { text-align:center; border-block:1px solid #6c8bb366; padding:13px 0; }
-.ps-tier-price p { margin:0; white-space:nowrap; }
-.ps-tier-price strong { font-family:var(--ps-display, var(--font-heading)), sans-serif; font-size:clamp(26px,2.55vw,39px); line-height:1.1; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+/* Wrap the period, never the number and its currency. */
+.ps-tier-price p { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:.2rem .35rem; margin:0; }
+.ps-tier-price p > * { white-space:nowrap; }
+.ps-tier-price strong { font-family:var(--ps-display, var(--font-heading)), sans-serif; font-size:clamp(26px,2.55vw,39px); line-height:1.1; font-weight:700; font-variant-numeric:tabular-nums; }
 .ps-tier-price p>span { color:#d2dff0; font-size:1rem; }
 .ps-tier-price small { display:block; color:var(--ps-muted); font-size:1rem; margin-top:8px; }
 .ps-perks { display:grid; gap:11px; padding:17px 0 21px; margin:0; list-style:none; color:#e2eafb; font-size:1rem; line-height:1.5; flex:1; }
@@ -59,7 +61,7 @@
 .ps-summary h2 { font-size:32px; line-height:1.1; font-weight:700; margin:0 0 8px; }
 .ps-summary-label { letter-spacing:.14em; color:var(--ps-muted); font-size:1rem; margin:0 0 22px; }
 .ps-summary dl { padding:10px 0; border-block:1px solid #587ba9; margin:0; font-size:1rem; }
-.ps-summary dl>div { display:flex; justify-content:space-between; gap:10px; padding:9px 0; }.ps-summary dt { color:var(--ps-muted); }.ps-summary dd { font-weight:650; text-align:right; }
+.ps-summary dl>div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; padding:9px 0; }.ps-summary dt { color:var(--ps-muted); }.ps-summary dd { margin-inline-start:auto; font-weight:650; text-align:right; }
 .ps-total { padding:22px 0; }.ps-total>p:first-child { font-size:1rem; color:var(--ps-muted); margin:0 0 5px; }.ps-total>p:last-child { margin:0; }.ps-total strong { font:700 40px var(--ps-display, var(--font-heading)), sans-serif; font-variant-numeric:tabular-nums; }.ps-total span { color:var(--ps-muted); font-size:1rem; }
 .ps-demo-note { color:var(--ps-muted); font-size:1rem; text-align:center; margin:14px 0 0; line-height:1.7; }.ps-summary-help { border-top:1px solid #5174a244; margin:22px 0 0; padding-top:19px; font-size:1rem; color:#dde8f8; line-height:1.7; }.ps-empty { margin-bottom:12px; font-size:1rem; color:var(--ps-gold); }
 .ps-builder { margin-top:32px; }.ps-builder header { display:flex; align-items:center; flex-wrap:wrap; gap:14px 24px; margin-bottom:18px; }.ps-builder h2 { font-size:31px; font-weight:700; line-height:1.2; margin:0; }.ps-builder header p { font-size:1rem; color:var(--ps-muted); border-left:1px solid #6c86aa; padding-left:24px; margin:0; }
@@ -195,11 +197,29 @@
 }
 @media (min-width:1300px) { .ps-tier.is-selected { transform:translateY(-5px); }.ps-layout { gap:28px; }.ps-tier-inner { padding-inline:23px; } }
 @media (max-width:1199px) { .ps-layout { grid-template-columns:minmax(0,1fr) 260px; gap:18px; }.ps-cards { gap:12px; }.ps-tier-inner { padding-inline:14px; }.ps-world { width:155px; }.ps-tier h2 { font-size:26px; }.ps-tier-price strong { font-size:30px; }.ps-tier-price p>span { font-size:1rem; }.ps-perks { font-size:1rem; }.ps-feature { padding:14px 10px; gap:8px; }.ps-feature-price { font-size:17px; }.ps-summary-inner { padding:25px 18px; }.ps-summary h2 { font-size:28px; }.ps-total strong { font-size:35px; }.ps-intro { align-items:flex-start; }.ps-disclaimer { max-width:260px; } }
-@media (max-width:999px) { .ps-layout { grid-template-columns:1fr; }.ps-summary-inner { display:grid; grid-template-columns:1fr 1fr; column-gap:30px; }.ps-summary dl { grid-column:1; grid-row:3 / 7; }.ps-summary .ps-total { grid-column:2; grid-row:1 / 4; padding:0 0 15px; }.ps-summary .ps-button,.ps-summary .ps-demo-note { grid-column:2; }.ps-summary-help { grid-column:1 / -1; }.ps-summary-label { margin-bottom:14px; }.ps-perks { font-size:1rem; }.ps-tier h2 { font-size:30px; }.ps-tier-price strong { font-size:36px; }.ps-tier-price p>span { font-size:1rem; }.ps-world { width:180px; }.ps-features { grid-template-columns:repeat(3,minmax(0,1fr)); }.ps-intro { flex-direction:column; gap:20px; }.ps-disclaimer { text-align:left; max-width:none; }.ps-disclaimer p { display:inline; margin-left:14px; } }
-@media (max-width:639px) { .pro-storefront { padding:25px 18px 90px; }.ps-intro h1 { font-size:36px; max-width:340px; }.ps-subtitle { font-size:1rem; line-height:1.8; }.ps-disclaimer p { display:block; margin:9px 0 0; font-size:1rem; }.ps-demo { font-size:1rem; }.ps-period { width:100%; margin-bottom:20px; }.ps-period button { padding:9px 10px; flex:1; font-size:1rem; }.ps-period button span { display:block; font-size:1rem; }.ps-cards { grid-template-columns:1fr; gap:20px; }.ps-tier-inner { padding:23px; }.ps-world { width:170px; margin-top:-12px; }.ps-tier h2 { font-size:34px; }.ps-tier-subtitle { min-height:0; margin-bottom:16px; font-size:1rem; }.ps-tier-price strong { font-size:40px; }.ps-perks { padding:20px 0; font-size:1rem; gap:10px; }.ps-summary-inner { display:block; padding:27px; }.ps-summary .ps-total { padding:20px 0; }.ps-summary-help { margin-top:18px; }.ps-features { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }.ps-feature { min-height:90px; padding:15px 10px; }.ps-feature:last-child { grid-column:1 / -1; min-height:0; }.ps-builder h2 { font-size:29px; }.ps-builder header p { border:0; padding:0; }.ps-builder-total { padding:18px; gap:12px; }.ps-builder-total p { width:100%; }.ps-builder-total small { width:100%; }.ps-builder-total .ps-button { width:100%; margin-top:5px; }.ps-free { font-size:1rem; line-height:1.8; padding:12px 16px; }.ps-landscape { height:170px; } }
+@media (max-width:999px) { .ps-layout { grid-template-columns:minmax(0,1fr); }.ps-summary-inner { display:grid; grid-template-columns:1fr 1fr; column-gap:30px; }.ps-summary dl { grid-column:1; grid-row:3 / 7; }.ps-summary .ps-total { grid-column:2; grid-row:1 / 4; padding:0 0 15px; }.ps-summary .ps-button,.ps-summary .ps-demo-note { grid-column:2; }.ps-summary-help { grid-column:1 / -1; }.ps-summary-label { margin-bottom:14px; }.ps-perks { font-size:1rem; }.ps-tier h2 { font-size:30px; }.ps-tier-price strong { font-size:36px; }.ps-tier-price p>span { font-size:1rem; }.ps-world { width:180px; }.ps-features { grid-template-columns:repeat(3,minmax(0,1fr)); }.ps-intro { flex-direction:column; gap:20px; }.ps-disclaimer { text-align:left; max-width:none; }.ps-disclaimer p { display:inline; margin-left:14px; } }
+@media (max-width:639px) { .pro-storefront { padding:25px 18px 90px; }.ps-intro h1 { font-size:36px; max-width:340px; }.ps-subtitle { font-size:1rem; line-height:1.8; }.ps-disclaimer p { display:block; margin:9px 0 0; font-size:1rem; }.ps-demo { font-size:1rem; }.ps-period { width:100%; margin-bottom:20px; }.ps-period button { padding:9px 10px; flex:1; font-size:1rem; }.ps-period button span { display:block; font-size:1rem; }.ps-cards { grid-template-columns:minmax(0,1fr); gap:20px; }.ps-tier-inner { padding:23px; }.ps-world { width:170px; margin-top:-12px; }.ps-tier h2 { font-size:34px; }.ps-tier-subtitle { min-height:0; margin-bottom:16px; font-size:1rem; }.ps-tier-price strong { font-size:40px; }.ps-perks { padding:20px 0; font-size:1rem; gap:10px; }.ps-summary-inner { display:block; padding:27px; }.ps-summary .ps-total { padding:20px 0; }.ps-summary-help { margin-top:18px; }.ps-features { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }.ps-feature { min-height:90px; padding:15px 10px; }.ps-feature:last-child { grid-column:1 / -1; min-height:0; }.ps-builder h2 { font-size:29px; }.ps-builder header p { border:0; padding:0; }.ps-builder-total { padding:18px; gap:12px; }.ps-builder-total p { width:100%; }.ps-builder-total small { width:100%; }.ps-builder-total .ps-button { width:100%; margin-top:5px; }.ps-free { font-size:1rem; line-height:1.8; padding:12px 16px; }.ps-landscape { height:170px; } }
 @media (prefers-reduced-motion:reduce) { .pro-storefront * { transition:none!important; }.ps-tier.is-selected,.ps-button:hover:not(:disabled),.ps-button:active:not(:disabled) { transform:none; } }
 :root[data-motion="off"] .pro-storefront * { transition:none!important; }
 :root[data-motion="off"] .ps-tier.is-selected { transform:none; }
+/* The three plans share the narrower column when the summary is alongside. */
+.ps-plans { min-inline-size: 0; container: pro-plans / inline-size; }
+@container pro-plans (width < 700px) {
+  .ps-tier h2 { font-size: clamp(24px, 4.1cqi, 30px); }
+  .ps-tier-price strong { font-size: clamp(28px, 4.9cqi, 34px); }
+}
+@media (width >= 640px) {
+  .ps-tier-subtitle { min-height: 2lh; }
+  @container pro-plans (width < 800px) {
+    .ps-tier-price p { flex-direction: column; align-items: center; }
+  }
+}
+@media (width < 640px) {
+  .ps-plans .ps-tier h2 { font-size: clamp(27px, 8.5vw, 34px); }
+  .ps-plans .ps-tier-price strong { font-size: clamp(32px, 10vw, 40px); }
+  .ps-features { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+  .ps-feature { min-height: 0; }
+}
 .ps-feature .pro-pixel-icon { width: 36px; height: 36px; margin-bottom: 6px; }
 
 /* Fixed night palette in both themes; stepped cyan edging stays outside the copy. */

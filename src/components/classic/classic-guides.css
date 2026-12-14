@@ -26,7 +26,7 @@
 .game-page.fs-frame .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) {
   justify-content: space-between;
   align-items: stretch;
-  gap: .45rem;
+  gap: .65rem;
 }
 
 .game-page.fs-frame .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
@@ -92,7 +92,7 @@
 }
 
 .game-page .classic-guide-stage :is(.classic-guide-goal, .classic-guide-live) {
-  padding: clamp(.55rem, 1.4vw, 1rem);
+  padding: clamp(.8rem, 1.4vw, 1rem);
   background: linear-gradient(110deg, var(--classic-wash), var(--surface) 85%);
   color: var(--muted);
   border: 1px solid var(--classic-rim);
@@ -161,12 +161,12 @@
   align-items: center;
   flex-wrap: wrap;
   gap: .5rem .85rem;
-  padding-block: .5rem;
+  padding-block: .7rem .85rem;
 }
 
 .classic-guide-live h1 {
   max-inline-size: 100%;
-  padding: .18rem .55rem;
+  padding: .3rem .6rem;
   background: var(--game-ink);
   color: var(--classic-accent);
   border: 1px solid var(--classic-rim);
@@ -548,14 +548,14 @@
 
 @media (max-width: 639px) {
   .game-page.fs-frame:not(.is-fs) > .fs-inner:has(> .classic-guide-stage) {
-    padding: .45rem;
+    padding: .6rem .45rem .8rem;
   }
   .game-page.fs-frame .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
     flex: 1 1 auto;
     padding-inline: .5rem;
   }
   .game-page.fs-frame .arena-stage.classic-guide-stage {
-    padding: .45rem;
+    padding: .7rem .45rem .85rem;
   }
   /* Keep the action on screen while playing. Controls restores the full rule and the input hints. */
   .classic-guide-live:has(> .classic-guide-toggle[aria-expanded="false"]) .classic-guide-tail {

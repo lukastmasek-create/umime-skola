@@ -1,4 +1,4 @@
-:root:not([data-theme="light"]) .farm-page {
+.game-page-scenery.farm-page {
   --scenery-sky: #142033;
   --scenery-ground: #0a1321;
   --scenery-secondary: #4a7569;
@@ -6,8 +6,8 @@
 
 .farm-page .game-page {
   --farm-cut: var(--idle-cut);
-  --farm-gap: clamp(.5rem, 1vw, .8rem);
-  --farm-padding: clamp(.65rem, 1.2vw, 1rem);
+  --farm-gap: clamp(.75rem, 1.2vw, 1rem);
+  --farm-padding: clamp(.8rem, 1.35vw, 1.1rem);
   --farm-quiet-text: var(--muted);
   --farm-selected: color-mix(in srgb, var(--game-gold) 15%, var(--surface));
 }
@@ -464,7 +464,7 @@
   align-items: center;
   gap: .3rem .45rem;
   min-block-size: 44px;
-  padding: .45rem .5rem;
+  padding: .6rem .5rem .85rem;
   color: var(--foreground);
   font-size: var(--type-ui);
   text-align: center;
@@ -527,12 +527,13 @@
 .farm-seed[aria-pressed="true"] .farm-seed-art { background: color-mix(in srgb, var(--game-gold) 22%, var(--surface)); }
 
 @media (width < 500px) {
-  .farm-seed { padding-inline: .35rem; }
+  .farm-seed { padding-inline: .5rem; }
+  .farm-seed-meta { row-gap: .2rem; }
   .farm-seed-art { inline-size: 2rem; }
 }
 
 @media (width < 360px) {
-  .farm-page .game-page :is(.farm-seed-panel, .farm-plot-panel) { padding-inline: .5rem; }
+  .farm-page .game-page :is(.farm-seed-panel, .farm-plot-panel) { padding-inline: .65rem; }
   .farm-crop-grid { gap: .45rem; }
 }
 

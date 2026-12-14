@@ -318,6 +318,9 @@ html:has(.wd-confirm) { overflow: hidden; overscroll-behavior: none; }
   font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
   color: var(--sx-gold-hi);
 }
+.sx-chip[data-kind="level"] { flex-wrap: wrap; gap: .45rem .8rem; padding-block: .45rem; }
+.sx-chip[data-kind="level"] > div { min-inline-size: 0; }
+.sx-chip[data-kind="level"] > span { margin-inline-start: auto; }
 .sx-chip.sx-hc-ready { color: #221936; }
 .sx-chip:where(:not(.sx-hc-ready))::before { background: #3e3765; box-shadow: inset 0 0 0 1px #8f81c6; }
 .sx-meter { height: 1rem; position: relative; background: #050b20; clip-path: var(--profile-small-cut); }

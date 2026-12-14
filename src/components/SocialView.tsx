@@ -119,23 +119,23 @@ export function SocialView({ locale }: { locale: Locale }) {
   const teammates = new Map<string, Person>();
   for (const g of parta.groups) for (const m of g.members) if (m.id !== parta.userId) teammates.set(m.id, m);
   const duelOpponents = new Set(parta.duels.map((d) => d.other.id));
-  const input = "min-w-0 flex-1 rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2 text-sm";
+  const input = "w-full min-h-11 min-w-0 rounded-lg border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-2 text-sm";
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 wrap-anywhere [--radius-btn:6px] [--radius-card:9px] [&_button]:min-h-11">
       {message && <p className="card p-3 text-sm font-semibold text-[var(--danger)]">{message}</p>}
 
       {league && (
         <section className="card flex flex-col gap-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-extrabold" style={heading}>
+              <h2 className="mb-2 flex flex-wrap items-center gap-2 text-xl font-extrabold" style={heading}>
                 {t.league}:{" "}
-                <span style={{ color: TIER_COLORS[league.tier] }}>{t.tiers[league.tier]}</span>
+                <span className="inline-block rounded-md bg-[#151b35] px-2 py-1" style={{ color: TIER_COLORS[league.tier] }}>{t.tiers[league.tier]}</span>
               </h2>
               <p className="text-sm text-[var(--muted)]">{t.leagueHint}</p>
             </div>
-            <div className="text-right">
+            <div className="sm:text-right">
               <p className="text-lg font-extrabold" style={heading}>
                 {fill(t.place, league.rank)} <span className="text-sm font-semibold text-[var(--muted)]">/ {league.size}</span>
               </p>
@@ -154,14 +154,14 @@ export function SocialView({ locale }: { locale: Locale }) {
                   <p className="my-1 text-xs font-bold text-[var(--danger)]">▼ {t.demoteZone}</p>
                 )}
                 <div
-                  className={`flex items-center gap-3 rounded-xl border-2 px-3 py-1.5 ${
+                  className={`flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border-2 p-3 ${
                     row.me ? "border-[var(--edge)] accent-fill" : "border-[var(--border-soft)]"
                   }`}
                 >
-                  <span className="w-6 text-sm font-bold">{i + 1}.</span>
+                  <span className="text-sm font-bold">{i + 1}.</span>
                   <Avatar id={row.avatar} icon={row.icon} size={28} />
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">{personName(row)}</span>
-                  <span className="text-sm font-bold">{row.xp} XP</span>
+                  <span className="min-w-0 flex-[1_1_6rem] text-sm font-semibold">{personName(row)}</span>
+                  <span className="ml-auto text-sm font-bold">{row.xp} XP</span>
                 </div>
               </li>
             ))}
@@ -170,46 +170,52 @@ export function SocialView({ locale }: { locale: Locale }) {
       )}
 
       <section className="flex flex-col gap-4">
-        <div>
+        <div className="card grid gap-2 p-4 sm:p-5">
           <h2 className="text-xl font-extrabold" style={heading}>
             {t.groups}
           </h2>
           <p className="text-sm text-[var(--muted)]">{t.groupsHint}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <form
-            className="flex min-w-[16rem] flex-1 gap-2"
+            className="card flex min-w-0 flex-col justify-end gap-3 p-4"
             onSubmit={(e) => {
               e.preventDefault();
               act({ action: "create", name });
             }}
           >
-            <input className={input} value={name} onChange={(e) => setName(e.target.value)} maxLength={30} placeholder={t.groupNamePlaceholder} />
-            <button disabled={busy || name.trim().length < 2} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">
+            <label className="grid min-w-0 gap-2 font-semibold">
+              {t.groupNamePlaceholder}
+              <input className={input} value={name} onChange={(e) => setName(e.target.value)} maxLength={30} />
+            </label>
+            <button disabled={busy || name.trim().length < 2} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-65">
               {t.create}
             </button>
           </form>
           <form
-            className="flex min-w-[16rem] flex-1 gap-2"
+            className="card flex min-w-0 flex-col justify-end gap-3 p-4"
             onSubmit={(e) => {
               e.preventDefault();
               act({ action: "join", code });
             }}
           >
-            <input className={input} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} placeholder={t.codePlaceholder} />
-            <button disabled={busy || code.trim().length < 4} className="btn-bouncy bg-[var(--surface)] px-4 py-2 text-sm font-bold disabled:opacity-40">
+            <label className="grid min-w-0 gap-2 font-semibold">
+              {t.codePlaceholder}
+              <input className={input} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} />
+            </label>
+            <button disabled={busy || code.trim().length < 4} className="btn-bouncy bg-[var(--surface-muted)] px-4 py-2 text-sm font-bold disabled:opacity-65">
               {t.join}
             </button>
           </form>
         </div>
 
         {parta.groups.map((g) => (
-          <div key={g.id} className="card flex flex-col gap-3 p-5">
+          <div key={g.id} className="card flex flex-col gap-4 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-lg font-extrabold" style={heading}>
                 {g.name}
               </h3>
-              <div className="flex items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                 <span className="pill bg-[var(--surface-muted)] px-2.5 py-1 font-bold">
                   {t.code}: {g.code}
                 </span>
@@ -226,19 +232,19 @@ export function SocialView({ locale }: { locale: Locale }) {
                 <div className="h-full bg-[var(--accent-500)]" style={{ width: `${Math.min(100, (g.total / g.target) * 100)}%` }} />
               </div>
             </div>
-            <ul className="grid gap-1.5 sm:grid-cols-2">
+            <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] gap-3">
               {g.members.map((m) => (
-                <li key={m.id} className="flex items-center gap-2 rounded-xl border-2 border-[var(--border-soft)] px-2.5 py-1.5">
+                <li key={m.id} className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-[var(--border-soft)] p-3">
                   <Avatar id={m.avatar} icon={m.icon} size={26} />
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+                  <span className="min-w-0 flex-[1_1_6rem] text-sm font-semibold">
                     {m.id === parta.userId ? t.you : personName(m)}
                   </span>
-                  <span className="text-xs font-bold text-[var(--muted)]">{m.xp} XP</span>
+                  <span className="ml-auto text-xs font-bold text-[var(--muted)]">{m.xp} XP</span>
                   {m.id !== parta.userId && !duelOpponents.has(m.id) && (
                     <button
                       disabled={busy}
                       onClick={() => act({ action: "challenge", opponentId: m.id })}
-                      className="btn-bouncy bg-[var(--surface)] px-2 py-1 text-xs font-bold"
+                      className="btn-bouncy grow bg-[var(--surface-muted)] px-3 py-2 text-xs font-bold"
                     >
                       {t.challenge}
                     </button>
@@ -251,18 +257,18 @@ export function SocialView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="flex flex-col gap-3">
-        <div>
+        <div className="card grid gap-2 p-4 sm:p-5">
           <h2 className="text-xl font-extrabold" style={heading}>
             {t.duels}
           </h2>
           <p className="text-sm text-[var(--muted)]">{t.duelsHint}</p>
+          {parta.duels.length === 0 && <p className="text-sm text-[var(--muted)]">{teammates.size === 0 ? t.groupsHint : t.noDuels}</p>}
         </div>
-        {parta.duels.length === 0 && <p className="text-sm text-[var(--muted)]">{teammates.size === 0 ? t.groupsHint : t.noDuels}</p>}
         {parta.duels.map((d) => (
           <div key={d.id} className="card flex flex-wrap items-center gap-3 p-4">
             <Avatar id={d.other.avatar} icon={d.other.icon} size={36} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-bold">{personName(d.other)}</p>
+            <div className="min-w-0 flex-[1_1_9rem]">
+              <p className="font-bold">{personName(d.other)}</p>
               {d.status === "pending" ? (
                 <p className="text-xs text-[var(--muted)]">{d.incoming ? fill(t.incoming, personName(d.other)) : t.sent}</p>
               ) : (
@@ -272,7 +278,7 @@ export function SocialView({ locale }: { locale: Locale }) {
               )}
             </div>
             {d.incoming && (
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-3">
                 <button disabled={busy} onClick={() => act({ action: "accept", duelId: d.id })} className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-bold text-white">
                   {t.accept}
                 </button>

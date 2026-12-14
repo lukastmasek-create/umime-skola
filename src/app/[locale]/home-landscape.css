@@ -257,6 +257,27 @@ body:has(> main.world > .home-landscape) {
   box-shadow: inset 0 3px var(--key-well), inset 0 -2px var(--key-shadow);
 }
 
+/* Keep the title clear of the notched rim and let long translated tabs
+   determine their own widths instead of splitting single words. */
+@media (width < 30rem) {
+  .home-landscape .home-trail .home-games-heading { padding-inline: .8rem; }
+  .home-landscape .home-trail .home-games-heading > svg { display: none; }
+  .home-landscape .home-trail .home-games-heading:lang(fr) h2 { font-size: var(--type-h3); }
+}
+@media (width < 55rem) {
+  .home-landscape .home-trail .home-game-tabs:not(:lang(cs)) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .home-landscape .home-trail .home-game-tabs:not(:lang(cs)) button {
+    flex: 1 1 0;
+    min-inline-size: max-content;
+    padding-inline: .6rem;
+  }
+  /* The sliding line assumes three equal columns. The raised gold face
+     and keyboard focus ring still identify the active tab. */
+  .home-landscape .home-trail .home-game-tabs:not(:lang(cs))::after { content: none; }
+}
 .home-landscape .home-trail .home-game-tabs button {
   background: #193449;
   box-shadow: inset 0 2px #466176, inset 0 -4px #0a1c2d;

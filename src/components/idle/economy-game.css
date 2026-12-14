@@ -125,13 +125,18 @@
 .eco-next .oc-btn { flex: 1 1 auto; max-inline-size: min(100%, 20rem); }
 
 .economy-page .game-page .eco-panel .card {
-  padding: clamp(.65rem, 1.4vw, 1.15rem);
+  padding: clamp(.85rem, 1.4vw, 1.15rem);
   border-radius: var(--radius-btn);
   border-block-start: 2px solid color-mix(in srgb, var(--idle-accent) 60%, var(--edge));
   background: linear-gradient(146deg, color-mix(in srgb, var(--idle-accent) 7%, var(--surface)), var(--surface) 53%);
   box-shadow: inset 0 2px #ffffff15, inset 0 -3px #0001, 0 4px var(--game-ink);
 }
 .economy-game .eco-panel .card :is(h2, h3) { font-family: var(--font-heading); font-size: var(--type-h4); }
+.eco-panel .card h3.flex {
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  line-height: var(--lh-heading);
+}
 .eco-panel .eco-balance {
   font: 800 var(--type-h2)/var(--lh-heading) var(--font-heading);
   color: var(--idle-accent);

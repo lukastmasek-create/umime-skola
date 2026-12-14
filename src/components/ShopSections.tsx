@@ -131,7 +131,7 @@ export function MaterialShop({ locale, loggedIn }: { locale: Locale; loggedIn: b
           </Link>
         </p>
       )}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+      <div className="shop-material-grid grid gap-3">
         {forSale.map((m) => (
           <div key={m.id} className="card flex flex-col items-center gap-1 p-4 text-center">
             <ShopModel id={m.id} size={72} />

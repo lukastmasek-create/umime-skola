@@ -458,7 +458,10 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
             <h1 className="sx-name">{profile.name || t.anonymous}</h1>
             <div className="sx-subline">
               {titleName && <span className="sx-chip">{titleName}</span>}
-              <span className="sx-chip" data-kind="level"><LevelBadge level={level} locale={locale} size={28} /> {sh.levelWord} {level}</span>
+              <div className="sx-chip" data-kind="level">
+                <LevelBadge level={level} locale={locale} size={28} />
+                <span>{sh.levelWord} {level}</span>
+              </div>
               {profile.school ? (
                 <span className="sx-school-plate">{profile.school.name}</span>
               ) : (

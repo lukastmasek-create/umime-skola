@@ -2,6 +2,11 @@
   overflow-wrap: anywhere;
 }
 
+:root[data-theme="light"] .scratch-public .scratch-panel {
+  --surface: #dce7f7;
+  --border-soft: #7794b7;
+}
+
 .scratch-public .scratch-panel {
   background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 88%, #698be2), var(--surface) 75%);
   border-color: var(--border-soft);
@@ -14,8 +19,28 @@
   max-width: 100%;
 }
 
-.scratch-public :is(input, select).bg-white {
+.scratch-public .scratch-key {
+  min-height: 44px;
+  background: #20365a;
+  border-color: #6281b2;
+  color: #fff2d4;
+  color-scheme: dark;
+}
+
+.scratch-public .scratch-key[aria-pressed="true"] {
   color: #16132b;
+  background: #7ee0b0;
+  border-color: #419a79;
+}
+
+.scratch-public .scratch-delete {
+  min-width: 44px;
+  background: #ffb6a8;
+  border-color: #bd6e70;
+}
+
+.scratch-public .scratch-key:is(:enabled:hover, :focus-visible) {
+  border-color: #ffc933;
 }
 
 .scratch-public .scratch-run button,

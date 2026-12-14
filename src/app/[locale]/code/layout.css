@@ -57,3 +57,45 @@
     grid-area: 2 / 1 / 3 / -1;
   }
 }
+
+/* A filename and a whole row of tools each need their own line before
+   the editor starts losing letters to the side panels. */
+.code-public .code-window-title > span,
+.code-public .code-toolbar > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.code-public .code-toolbar > div:last-child { flex: 1 1 max-content; }
+.code-public .code-toolbar button,
+.code-public .code-check button,
+.code-public .sk-tab {
+  min-height: 44px;
+  flex: 1 1 max-content;
+  justify-content: center;
+  line-height: 1.35;
+}
+
+.code-public .code-shell :is(.code-toolbar button, .code-check button, .sk-tab) {
+  border-radius: 7px !important;
+  corner-shape: notch;
+}
+
+.code-public .code-shell nav button {
+  min-height: 44px;
+  text-align: start;
+  line-height: 1.35;
+}
+
+.code-public .sk-ai [role="dialog"] button { min-height: 44px; }
+.code-public .sk-ai header button { min-width: 44px; }
+
+@media (max-width: 36rem) {
+  .code-public .sk-ai > button { width: 100%; }
+  .code-public .sk-ai header > span[aria-hidden],
+  .code-public .code-window-title > [aria-hidden] { display: none; }
+  .code-public .code-window-title > span { margin-inline-start: 0; }
+  .code-public .sk-ai form { flex-wrap: wrap; }
+  .code-public .sk-ai form > :is(input, button) { flex: 1 1 100%; }
+  .code-public .code-toolbar > div { width: 100%; }
+}

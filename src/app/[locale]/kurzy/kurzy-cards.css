@@ -116,6 +116,9 @@
 .kc-templates {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   gap: 8px;
   min-height: 44px;
   padding: 8px 20px;
@@ -318,7 +321,7 @@
   padding: clamp(.85rem, 2.5vw, 1.1rem);
   overflow-wrap: anywhere;
 }
-.kc-title { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.2; color: #fff2d4; }
+.kc-title { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.25; color: #fff2d4; text-wrap: balance; }
 .kc-text { margin: 0; font-size: 1rem; line-height: 1.5; color: #b4c0d6; }
 .kc-go {
   margin-top: auto;

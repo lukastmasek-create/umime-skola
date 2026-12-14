@@ -26,6 +26,28 @@
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--surface);
 }
+.qt-demo.card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.qt-demo button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.qt-demo .btn-bouncy {
+  border-radius: 6px !important;
+  padding: .6rem .8rem;
+  font-family: var(--font-copy);
+}
+.qt-demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.qt-demo [role="group"] { container-type: inline-size; }
+@container (max-width: 14rem) {
+  .qt-demo-grid button { grid-column: 1 / -1; }
+}
 @media (forced-colors: active) {
   .qt-catalog-link { border-color: LinkText; }
   .qt-catalog-link:focus-visible { outline-color: Highlight; }

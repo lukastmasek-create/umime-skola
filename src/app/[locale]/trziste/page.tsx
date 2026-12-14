@@ -14,8 +14,8 @@ export default async function TrzistePage({ params }: { params: Promise<{ locale
   const t = getPlayerMarketText(locale as Locale);
   return (
     <div className="site-page-content mx-auto max-w-6xl">
-      <PageBackdrop variant="arcade" />
-      <header className="site-page-heading">
+      <PageBackdrop variant="arcade" tone="dark" />
+      <header className="site-page-heading text-[#fff6e2] [--muted:#d3ddf2] [--brand-500:#96aaff]">
         <h1>{t.title}</h1>
       </header>
       <PlayerMarket locale={locale as Locale} />

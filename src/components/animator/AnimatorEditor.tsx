@@ -47,7 +47,7 @@ const PROPS = ["x", "y", "rot", "scale", "opacity"] as const;
 
 const PANEL = "rounded-2xl border-[3px] border-[#16132b] scratch-panel p-4 shadow-[6px_6px_0_#16132b]";
 const BTN =
-  "rounded-xl border-2 border-[#16132b] bg-white px-3 py-1.5 text-sm font-bold text-[#16132b] shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0";
+  "rounded-xl border-2 border-[#16132b] scratch-key px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0";
 const SKETCH: CSSProperties = { borderRadius: SKETCH_RADIUS };
 
 const roundT = (t: number) => Math.round(t * 100) / 100;
@@ -288,7 +288,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
           <svg
             ref={svgRef}
             viewBox={`${-W / 2} ${-H / 2} ${W} ${H}`}
-            className="block h-auto w-full touch-none select-none rounded-xl border-2 border-[#16132b] bg-[#fffaf0]"
+            className="block h-auto w-full touch-none select-none rounded-xl border-2 border-[#16132b] bg-[#d9e6f7]"
             role="img"
             aria-label={t.stageLabel}
             onPointerMove={onStageMove}
@@ -372,7 +372,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
                   const v = parseFloat(e.target.value);
                   if (Number.isFinite(v)) setDuration(v);
                 }}
-                className="w-20 rounded-lg border-2 border-[#16132b] bg-white px-2 py-1"
+                className="w-20 rounded-lg border-2 border-[#16132b] scratch-key px-2 py-1"
               />
               s
             </label>
@@ -426,7 +426,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
                 onClick={() => setSelectedId(o.id)}
                 aria-pressed={o.id === selected?.id}
                 aria-label={o.name}
-                className={`flex items-center justify-center rounded-xl border-2 border-[#16132b] bg-white p-1 transition ${o.id === selected?.id ? "ring-4 ring-[#ffc933]" : ""}`}
+                className={`flex items-center justify-center rounded-xl border-2 border-[#16132b] bg-[#c6dcf8] p-1 transition ${o.id === selected?.id ? "ring-4 ring-[#ffc933]" : ""}`}
               >
                 <ShapeIcon shape={o.shape} color={o.color} size={36} />
               </button>
@@ -460,9 +460,9 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
                 maxLength={20}
                 aria-label={t.objectName}
                 onChange={(e) => updateObject(selected.id, (o) => ({ ...o, name: e.target.value }))}
-                className="min-w-0 flex-1 rounded-lg border-2 border-[#16132b] bg-white px-2 py-1 font-bold"
+                className="min-w-0 flex-1 rounded-lg border-2 border-[#16132b] scratch-key px-2 py-1 font-bold"
               />
-              <button type="button" className={`${BTN} px-2`} onClick={deleteObject} aria-label={t.deleteObject} title={t.deleteObject}>
+              <button type="button" className={`${BTN} scratch-delete px-2`} onClick={deleteObject} aria-label={t.deleteObject} title={t.deleteObject}>
                 <TrashIcon size={16} />
               </button>
             </div>
@@ -475,7 +475,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
                   aria-pressed={selected.shape === s}
                   onClick={() => updateObject(selected.id, (o) => ({ ...o, shape: s }))}
                   title={t.shapes[s]}
-                  className={`rounded-lg border-2 border-[#16132b] bg-white p-0.5 ${selected.shape === s ? "ring-4 ring-[#ffc933]" : ""}`}
+                  className={`rounded-lg border-2 border-[#16132b] bg-[#c6dcf8] p-0.5 ${selected.shape === s ? "ring-4 ring-[#ffc933]" : ""}`}
                 >
                   <ShapeIcon shape={s} color={selected.color} size={30} />
                 </button>
@@ -528,7 +528,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
                     type="button"
                     aria-pressed={selected.effects[k]}
                     onClick={() => setEffects(selected.id, { [k]: !selected.effects[k] } as Partial<Effects>)}
-                    className={`${BTN} ${selected.effects[k] ? "bg-[#7ee0b0]" : ""}`}
+                    className={BTN}
                   >
                     {t.effectNames[k]}
                   </button>
@@ -560,7 +560,7 @@ export function AnimatorEditor({ t }: { t: AnimatorText }) {
                 <select
                   value={keyHere?.ease ?? "ease"}
                   onChange={(e) => keyPose(selected.id, {}, e.target.value as Easing)}
-                  className="rounded-lg border-2 border-[#16132b] bg-white px-2 py-1"
+                  className="rounded-lg border-2 border-[#16132b] scratch-key px-2 py-1"
                 >
                   {EASINGS.map((e) => (
                     <option key={e} value={e}>{t.easings[e]}</option>

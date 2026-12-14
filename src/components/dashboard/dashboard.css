@@ -76,7 +76,7 @@ main.world:has(> .dash)::after { display: none; }
 .dash-nav { display: none; padding: 4px 12px 16px; }
 .dash-nav[data-open] { display: block; animation: dash-drop .18s var(--motion-ease, ease-out) both; }
 @keyframes dash-drop { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
-.dash-nav ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.dash-nav ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 .dash-menu-btn, .dash-nav-link, .dash-customize {
   border: 2px solid var(--d-line); border-radius: 12px; background: #15203f;
 }
@@ -204,7 +204,8 @@ main.world:has(> .dash)::after { display: none; }
 .dash-chips li:nth-child(2) { border-color: #c7a23a; }
 .dash-chips li:nth-child(3) { border-color: #7f6bd8; }
 .dash-chips li:nth-child(4) { border-color: #b9902f; }
-.dash-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.dash-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.dash .login-prompt-action { color: #28182d; }
 .dash-btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px;
   border: 2px solid var(--d-ink); border-radius: 9px; font: 800 1rem/1.35 var(--font-body), sans-serif;
@@ -470,8 +471,10 @@ main.world:has(> .dash)::after { display: none; }
   .dash-card-badge { left: 6px; bottom: 6px; }
   .dash-menu-btn > span:nth-child(2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (max-width: 359px) {
+@container (width < 21.5rem) {
   .dash-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
   .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -616,7 +619,7 @@ main.world:has(> .dash)::after { display: none; }
   .dash { --d-space: 14px; }
   .dash-cards { gap: 10px; }
   .dash-hero-actions { width: 100%; }
-  .dash-hero-actions .dash-btn { flex: 1 1 8rem; }
+  .dash-hero-actions > a { flex: 1 1 8rem; }
   .dash-rec { gap: 8px; padding: 8px; }
   .dash-rec img { width: 56px; height: 42px; }
 }

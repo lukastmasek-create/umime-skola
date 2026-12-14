@@ -435,13 +435,13 @@ export function CodeSandbox() {
   return (
     <div className="sk-rough overflow-hidden rounded-2xl border-2 border-transparent bg-[#0f0d24] shadow-[6px_6px_0_#0a0818]">
       {/* Titulek okna */}
-      <div className="flex items-center gap-3 border-b-2 border-[#35305f] bg-[#1b1838] px-3 py-2">
+      <div className="code-window-title flex flex-wrap items-center gap-3 border-b-2 border-[#35305f] bg-[#1b1838] px-3 py-2">
         <div className="flex gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff8a6b]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#ffc933]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#7ee0b0]" />
         </div>
-        <span className="truncate font-mono text-xs text-[#9d96bf]">cisty-list — {active}</span>
+        <span className="min-w-0 font-mono text-xs text-[#9d96bf]">cisty-list — {active}</span>
         <span className="ml-auto flex items-center gap-1.5 text-xs font-bold text-[#7ee0b0]">
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#7ee0b0]" aria-hidden />
           Živý náhled · {!loggedIn ? "uloženo v tomhle prohlížeči" : saveState === "saved" ? "uloženo na účtu" : saveState === "saving" ? "ukládám…" : "nepodařilo se uložit"}
@@ -579,7 +579,7 @@ export function CodeSandbox() {
 
         {/* Editor a náhled */}
         <div className="flex min-w-0 flex-col">
-          <div className="flex items-stretch border-b-2 border-[#35305f] bg-[#1b1838]">
+          <div className="code-toolbar flex flex-wrap items-stretch border-b-2 border-[#35305f] bg-[#1b1838]">
             <div className="flex items-center gap-2 border-t-2 border-t-[#ffc933] bg-[#0f0d24] px-4 py-2 font-mono text-sm text-white">
               <SketchIcon kind="scroll" size={13} />
               {active}
@@ -631,10 +631,10 @@ export function CodeSandbox() {
             />
 
             {showPreview && (
-              <div className="flex min-w-0 flex-col border-t-2 border-[#35305f] bg-white xl:border-l-2 xl:border-t-0">
-                <div className="flex items-center justify-between border-b border-[#d8d2c2] bg-[#f7efe0] px-3 py-1 text-xs font-bold text-[#16132b]">
+              <div className="flex min-w-0 flex-col border-t-2 border-[#35305f] bg-[#16132b] xl:border-l-2 xl:border-t-0">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[#535185] px-3 py-2 text-xs font-bold text-[#f6f1e4]">
                   <span>Náhled stránky</span>
-                  <span className="font-normal text-[#bbb5d8]">Ctrl+S = hned</span>
+                  <span className="font-normal text-[#d3cfe8]">Ctrl+S = hned</span>
                 </div>
                 <iframe title="Živý náhled" srcDoc={shown} sandbox="allow-scripts" className="h-[460px] w-full bg-white" />
               </div>

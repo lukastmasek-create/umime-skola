@@ -1,3 +1,34 @@
+/* Use the space each shelf actually has, including beside the featured card. */
+.shop-pcard .shop-quick-grid,
+.shop-pcard .shop-material-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 22%)), 1fr));
+}
+.shop-pcard .shop-kind-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); }
+.shop-pcard:not([data-profile-store]) .shop-product-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, 15%)), 1fr));
+}
+/* The global pill radius would cut through a multi-line notched button. */
+.shop-pcard #dalsi .card .btn-bouncy {
+  border-radius: 6px !important;
+  min-block-size: 44px;
+  padding: .45rem .5rem;
+  flex: none;
+  font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
+}
+.shop-pcard .shop-material-grid .card { gap: .55rem; padding: .8rem; }
+.shop-pcard .shop-material-grid button:first-of-type { margin-block-start: auto; }
+
+.shop-quick-grid { container-type: inline-size; }
+@container (width < 18.5rem) {
+  .shop-pcard .shop-quick-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .15rem .65rem;
+    align-items: center;
+  }
+  .shop-pcard .shop-quick-link svg { grid-row: span 2; }
+}
+
 /* Only the profile storefront uses this tighter counter and directory. */
 .shop-pcard[data-profile-store] {
   --shop-inset: clamp(8px, 1.3vw, 1.15rem);

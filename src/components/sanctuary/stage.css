@@ -116,7 +116,7 @@
   overflow-wrap: anywhere;
   font-size: 1rem;
 }
-.sx-stage-actions .sx-stage-main-action { flex-grow: 2; }
+.sx-stage-actions .sx-stage-main-action { flex: 2 1 7.5rem; }
 .sx-stage-actions .sx-stage-view-toggle { gap: .6rem; }
 .sx-stage-actions .sx-stage-view-toggle span {
   display: block;

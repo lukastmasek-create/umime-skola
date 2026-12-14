@@ -26,10 +26,8 @@ main.world:has(> .game-page-scenery) {
 
 :root .game-page-scenery.space-page { overflow: visible; }
 
-/* Match the frame: .game-page stays dark even in light mode, except for
-   persistent games, which provide their own full light palette. */
-:root[data-theme="light"] .game-page-scenery:not(.space-page, :has(> .game-shell > .game-page)),
-:root[data-theme="light"] .game-page-scenery.persistent-game {
+/* Keep the arcade, persistent worlds and daily practice on their ink backdrops. */
+:root[data-theme="light"] .game-page-scenery:not(.space-page, .persistent-game, .practice-page, :has(> .game-shell > .game-page)) {
   --scenery-sky: #f3f6ff;
   --scenery-ground: #dce5f8;
   --scenery-star: color-mix(in srgb, var(--scenery-accent) 72%, #354c7b 28%);

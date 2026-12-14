@@ -14,8 +14,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="site-page-content mx-auto max-w-4xl">
-      <PageBackdrop variant="meadow-dawn" />
-      <header className="site-page-heading">
+      <PageBackdrop variant="meadow-dawn" tone="dark" />
+      <header className="site-page-heading text-[#fff6e2] [--muted:#d3ddf2] [--brand-500:#96aaff]">
         <h1>{t.title}</h1>
         <p>{t.subtitle}</p>
       </header>

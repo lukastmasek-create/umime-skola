@@ -73,11 +73,11 @@ export function QuizTemplateDemo({
 
   return (
     <div
-      className={`card flex flex-col gap-4 p-6 ${
-        variant === "fullscreen" ? "gradient-hero !rounded-2xl border-2" : ""
+      className={`qt-demo card flex flex-col gap-4 ${
+        variant === "fullscreen" ? "gradient-hero border-2" : ""
       }`}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p id={templateId} className="text-xs font-semibold uppercase tracking-wide text-[var(--brand-600)]">
           {template.name}
         </p>
@@ -87,7 +87,7 @@ export function QuizTemplateDemo({
           onClick={onPick}
           className={`btn-bouncy pill px-3 py-1.5 text-xs font-semibold ${
             isSelectedTemplate
-              ? "bg-[var(--accent-green)] text-white"
+              ? "bg-[var(--accent-green)] text-[#101828]"
               : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"
           }`}
         >
@@ -112,7 +112,7 @@ export function QuizTemplateDemo({
         aria-labelledby={questionId}
         className={
           variant === "cards"
-            ? "grid grid-cols-2 gap-3"
+            ? "qt-demo-grid grid gap-3"
             : variant === "fullscreen"
               ? "flex flex-col gap-2 mx-auto w-full max-w-sm"
               : "flex flex-col gap-2"
@@ -129,7 +129,7 @@ export function QuizTemplateDemo({
             className={optionClasses(i)}
           >
             {variant === "list" && (
-              <span className="pill h-6 w-6 items-center justify-center bg-[var(--surface-muted)] text-xs font-bold">
+              <span className="pill h-6 w-6 shrink-0 items-center justify-center bg-[var(--surface-muted)] text-xs font-bold">
                 {letters[i]}
               </span>
             )}
@@ -143,7 +143,7 @@ export function QuizTemplateDemo({
           <button
             onClick={checkAnswer}
             disabled={choice === null}
-            className="btn-bouncy w-full rounded-full bg-[var(--brand-fill)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-600)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-bouncy w-full bg-[var(--brand-fill)] px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
           >
             {dict.templates.checkAnswer}
           </button>
@@ -155,8 +155,8 @@ export function QuizTemplateDemo({
               aria-describedby={explanationId}
               className={`pill px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 isCorrect
-                  ? "bg-[color-mix(in_srgb,var(--accent-green)_16%,white)] text-[color-mix(in_srgb,var(--accent-green)_65%,black)]"
-                  : "bg-[color-mix(in_srgb,var(--danger)_14%,white)] text-[var(--danger)]"
+                  ? "bg-[color-mix(in_srgb,var(--accent-green)_16%,var(--surface))] text-[var(--success-text)]"
+                  : "bg-[color-mix(in_srgb,var(--danger)_14%,var(--surface))] text-[var(--danger)]"
               }`}
             >
               {isCorrect ? dict.templates.correct : dict.templates.incorrect}

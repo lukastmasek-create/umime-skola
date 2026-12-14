@@ -21,6 +21,7 @@
 /* Full pill radii with notched corners otherwise cut through long labels. */
 .game-library-together .fs-inner :is(.game-library-controls, .fs-bar) > button,
 .game-page:has(.live-setup, .live-join-stage, .live-join) :is(.game-page-toolbar, .fs-bar) > button,
+.game-page .live-setup .host-field > .btn-bouncy,
 .game-page .live-join .btn-bouncy {
   max-inline-size: 100%;
   border-radius: 6px !important;
@@ -162,6 +163,7 @@
 @media (width < 30rem) {
   .live-setup .arena-mode img { display: none; }
   .live-setup .host-field .live-item { padding-inline: .5rem; }
+  .live-setup .host-field > .btn-bouncy { align-self: stretch; justify-content: center; }
 }
 
 .game-library-escape .game-library-filters { grid-template-columns: minmax(0, 1fr); }

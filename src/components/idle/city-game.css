@@ -40,7 +40,7 @@
 }
 
 .city-stats > div {
-  padding: .35rem .45rem;
+  padding: .5rem .55rem;
   border-radius: 6px;
   background: var(--idle-frame);
   box-shadow: inset 0 2px var(--game-ink), 0 1px #ffffff18;
@@ -124,7 +124,7 @@
 .city-game :is(.city-challenges, .city-palette, .idle-city-map) {
   scroll-margin-block: 4.5rem 1rem;
 }
-.city-game .city-palette { align-self: start; }
+.city-game .city-palette { align-self: start; container: palette / inline-size; }
 .city-game .city-palette .oc-tabs,
 .city-list {
   display: grid;
@@ -139,11 +139,11 @@
 
 .city-game .city-building.oc-btn {
   display: flex;
-  flex-direction: column;
+  flex-flow: column nowrap;
   align-items: stretch;
   justify-content: start;
-  gap: .3rem;
-  padding: .5rem;
+  gap: .4rem;
+  padding: .6rem .6rem calc(.6rem + 4px);
   text-align: start;
   font: 750 var(--type-ui)/1.28 var(--font-sans);
 }
@@ -197,6 +197,23 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .city-game .city-palette { scroll-margin-block-start: 4.5rem; }
+}
+
+
+/* A compact catalog row leaves a full label and price beside the thumbnail. */
+@container palette (max-width: 16.5rem) {
+  .city-game .city-list { grid-template-columns: minmax(0, 1fr); }
+  .city-game .city-building.oc-btn {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: .25rem .75rem;
+    align-items: center;
+  }
+  .city-building .city-figure {
+    grid-row: span 2;
+    justify-content: center;
+  }
+  .city-building .city-cost { margin: 0; align-self: start; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

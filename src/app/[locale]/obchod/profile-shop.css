@@ -236,11 +236,11 @@
 @container shop-catalog (width < 22rem) {
   .shop-profile-catalog .shop-shelf-head { padding-inline: 10px; }
   .shop-shelf-head h3 {
-    flex: 1 1 36%;
+    flex: 1 1 auto;
     font-size: var(--type-h6);
     hyphens: auto;
   }
-  .shop-profile-catalog .shop-shelf-all { flex: 1 1 50%; padding-inline: 8px; }
+  .shop-profile-catalog .shop-shelf-all { flex: 1 1 auto; padding-inline: 8px; }
 }
 .shop-profile-catalog .shop-product-grid {
   grid-template-columns: minmax(0, 1fr);

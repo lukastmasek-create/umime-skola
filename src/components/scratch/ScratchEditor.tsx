@@ -56,13 +56,13 @@ import { CAT_COLOR, INK, SKETCH_RADIUS } from "./theme";
 
 // Globální styly webu (nadpisy, pole) nejsou ve vrstvě Tailwindu, proto barvy dávám přímo inline.
 const INK_STYLE = { color: INK } as const;
-const FIELD_STYLE = { background: "#ffffff", color: INK } as const;
+const FIELD_STYLE = { background: "#e1ecff", color: INK, colorScheme: "light" } as const;
 
 function collide(args: Parameters<typeof pointerWithin>[0]) {
   const hits = pointerWithin(args);
   return hits.length > 0 ? hits : closestCenter(args);
 }
-const PAPER = "#fffaf0";
+const PAPER = "#d9e6f7";
 const PEN_SWATCHES = ["#16132b", "#ff8a6b", "#ffc933", "#7ee0b0", "#8fd0ff", "#c9a8ff"];
 
 // Rychlost: stanice posuvníku od nejrychlejší po nejpomalejší. Násobí čas, takže se pohne všechno naráz.
@@ -442,8 +442,7 @@ export function ScratchEditor({
               role="tab"
               aria-selected={view === v}
               onClick={() => setView(v)}
-              style={INK_STYLE}
-              className={`rounded-xl border-2 border-[#16132b] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5 ${view === v ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
+              className={`rounded-xl border-2 border-[#16132b] px-4 py-2 font-bold shadow-[3px_3px_0_#16132b] transition hover:-translate-y-0.5 ${view === v ? "accent-fill [--control-accent:#ffc933]" : "scratch-key"}`}
             >
               {v === "studio" ? t.tabStudio : v === "lessons" ? t.tabLessons : t.tabAnimator}
             </button>
@@ -521,8 +520,7 @@ export function ScratchEditor({
             <button
               type="button"
               onClick={() => changePrefs({ ...DEFAULT_PREFS })}
-              style={INK_STYLE}
-              className="paper-ink rounded-lg border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold hover:bg-[#8fd0ff]/50"
+              className="scratch-key rounded-lg border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold hover:bg-[#8fd0ff]/50"
             >
               {t.resetPrefs}
             </button>
@@ -616,7 +614,7 @@ export function ScratchEditor({
       </section>
     </div>
     )}
-    <DragOverlay>{activeLabel ? <div className="rounded-xl border-2 border-[#16132b] paper-ink px-3 py-1.5 text-sm font-semibold shadow-[3px_3px_0_#16132b]">{activeLabel}</div> : null}</DragOverlay>
+    <DragOverlay>{activeLabel ? <div className="rounded-xl border-2 border-[#16132b] scratch-key px-3 py-1.5 text-sm font-semibold shadow-[3px_3px_0_#16132b]">{activeLabel}</div> : null}</DragOverlay>
     </DndContext>
     </ActiveBlockCtx.Provider>
   );
@@ -654,7 +652,7 @@ function SpeedSlider({ value, onChange, t }: { value: number; onChange: (v: numb
         {SPEEDS.map((_, i) => (
           <span
             key={i}
-            className={`h-2.5 w-2.5 rounded-full border-2 border-[#16132b] ${i === value ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
+            className={`h-2.5 w-2.5 rounded-full border-2 border-[#16132b] ${i === value ? "accent-fill [--control-accent:#ffc933]" : "bg-[#acc8ee]"}`}
           />
         ))}
       </div>
@@ -678,8 +676,7 @@ function SizeChooser({ label, value, onChange, t }: { label: string; value: Size
             type="button"
             aria-pressed={value === s}
             onClick={() => onChange(s)}
-            style={INK_STYLE}
-            className={`flex-[1_1_max-content] rounded-xl border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${value === s ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
+            className={`flex-[1_1_max-content] rounded-xl border-2 border-[#16132b] px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_#16132b] transition hover:-translate-y-0.5 ${value === s ? "accent-fill [--control-accent:#ffc933]" : "scratch-key"}`}
           >
             {names[s]}
           </button>
@@ -706,7 +703,7 @@ function PaletteItem({ type, t, large, onPick }: { type: BlockType; t: ScratchTe
         {...listeners}
         {...attributes}
         aria-label={t.dragBlock}
-        className="paper-ink flex cursor-grab touch-none items-center rounded-lg border-2 border-dashed border-[#16132b] px-1"
+        className="bg-[#acc8ee] flex cursor-grab touch-none items-center rounded-lg border-2 border-dashed border-[#16132b] px-1"
       >
         <GripIcon size={14} />
       </span>
@@ -735,7 +732,7 @@ function WorkspaceDrop({
           type="button"
           onClick={onClearAll}
           style={INK_STYLE}
-          className="paper-ink flex items-center gap-1.5 rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-xs font-bold hover:bg-[#ff8a6b]/40"
+          className="bg-[#d5e5fb] flex items-center gap-1.5 rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-xs font-bold hover:bg-[#ff8a6b]/40"
         >
           <TrashIcon size={14} /> {t.clearAll}
         </button>
@@ -1001,8 +998,7 @@ function ChallengePanel({
             type="button"
             aria-pressed={selected === id}
             onClick={() => onSelect(id)}
-            style={INK_STYLE}
-            className={`rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-sm font-bold transition hover:-translate-y-0.5 ${selected === id ? "accent-fill [--control-accent:#ffc933]" : "paper-ink"}`}
+            className={`rounded-lg border-2 border-[#16132b] px-2.5 py-1 text-sm font-bold transition hover:-translate-y-0.5 ${selected === id ? "accent-fill [--control-accent:#ffc933]" : "scratch-key"}`}
           >
             {t.challenges[id]?.title ?? id}
           </button>

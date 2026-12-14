@@ -67,7 +67,7 @@ function DocCard({ type, t, onAdd }: { type: BlockType; t: ScratchText; onAdd: (
         <span>{fillDefaults(type, t)}</span>
       </div>
       <p className="text-sm">{doc?.what}</p>
-      <div className="rounded-md bg-white/80 px-2 py-1 text-xs font-semibold">
+      <div className="rounded-md bg-[#16132b]/10 px-2 py-1 text-xs font-semibold">
         {t.docsExample}: {doc?.example}
       </div>
       {params.length > 0 && (
@@ -85,8 +85,7 @@ function DocCard({ type, t, onAdd }: { type: BlockType; t: ScratchText; onAdd: (
       <button
         type="button"
         onClick={() => onAdd(type)}
-        className="mt-auto self-start rounded-lg border-2 border-[#16132b] bg-white px-2.5 py-1 text-xs font-bold transition hover:-translate-y-0.5"
-        style={{ color: INK }}
+        className="mt-auto self-start rounded-lg border-2 border-[#16132b] scratch-key px-3 py-1 text-xs font-bold transition hover:-translate-y-0.5"
       >
         {t.docsTry}
       </button>

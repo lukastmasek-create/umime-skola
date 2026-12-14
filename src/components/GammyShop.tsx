@@ -775,7 +775,7 @@ export function GammyShop({
           <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
             <div className="shop-deal-grid">{dealItems.map(dealCard)}</div>
 
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+            <div className="shop-quick-grid grid gap-2 sm:gap-3">
               {tiles.map((tile) => (
                 <button
                   key={tile.label}

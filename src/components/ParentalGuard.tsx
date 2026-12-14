@@ -50,18 +50,15 @@ export function ParentalGuard({ locale }: { locale: Locale }) {
   const together = !!rules?.blockTogether && /\/(hrat-spolecne|parta)(\/|$)/.test(pathname);
   if (!timeUp && !together) return null;
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-[#16132b]/92 p-6 text-center text-white backdrop-blur">
-      <div className="flex max-w-md flex-col items-center gap-3">
-        <p className="text-5xl" aria-hidden>
-          {timeUp ? "" : ""}
-        </p>
+    <div className="fixed inset-0 z-[200] flex overflow-y-auto overscroll-contain bg-[#16132b]/92 p-4 text-center text-white backdrop-blur sm:p-6">
+      <div className="m-auto flex w-full max-w-md min-w-0 flex-col items-center gap-4 rounded-lg border-2 border-[#7489bd] bg-[#101b36] p-5 wrap-anywhere sm:p-7">
         <h2 className="text-2xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
           {timeUp ? t.timeUp : t.parental}
         </h2>
         <p className="text-sm opacity-85">{timeUp ? t.timeUpHint : t.blockedTogether}</p>
         {timeUp && (
           <form
-            className="flex items-center gap-2"
+            className="grid w-full min-w-0 gap-3 sm:flex sm:items-center"
             onSubmit={async (e) => {
               e.preventDefault();
               const res = await fetch("/api/ucet/rodic", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "verify", pin }) }).catch(() => null);
@@ -75,8 +72,8 @@ export function ParentalGuard({ locale }: { locale: Locale }) {
               } else setErr(true);
             }}
           >
-            <input type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} placeholder={t.pin} className="rounded-xl border-2 border-white/40 bg-white/10 px-3 py-2 text-sm text-white" />
-            <button type="submit" className="btn-bouncy accent-fill px-4 py-2 text-sm font-bold">
+            <input type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} aria-label={t.pin} placeholder={t.pin} className="min-h-11 w-full min-w-0 flex-1 rounded-lg border-2 border-[#7489bd] bg-[#08132b] px-3 py-2 text-base text-white placeholder:text-[#b6c8e5]" />
+            <button type="submit" className="btn-bouncy accent-fill min-h-11 px-4 py-2 text-base font-bold [--radius-btn:6px]">
               {t.unlock}
             </button>
           </form>

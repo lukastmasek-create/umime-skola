@@ -335,7 +335,7 @@
   .menu-card { flex-basis: min(19rem, calc(50% - 0.5rem)); }
 }
 @media (min-width: 960px) {
-  .menu-card { flex-basis: calc(25% - 0.75rem); }
+  .menu-card { flex-basis: max(16rem, calc(25% - 0.75rem)); }
 }
 
 .site-header.chrome-px [data-nav-group="courses"] { --chrome-group-color: #ffc933; }
@@ -587,7 +587,7 @@ body > footer.site-footer.chrome-px::before {
 
 .site-footer.chrome-px .footer-link {
   display: inline-flex;
-  padding-inline: .65rem;
+  padding: 10px .65rem;
   max-inline-size: 100%;
   text-align: center;
   white-space: normal;
@@ -648,29 +648,22 @@ body > footer.site-footer.chrome-px::before {
   }
 
   & :is(.sf-links, .sf-contact) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
     padding: 6px;
   }
 
-  & .sf-links > .footer-link:nth-child(n + 3) {
-    grid-column: auto;
-  }
+  @container site-footer (25rem <= width < 42rem) {
+    & .sf-contact {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
 
-  & .sf-contact {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  }
-
-  & .sf-contact > .footer-link:first-child {
-    grid-column: 1 / -1;
+    & .sf-contact > .footer-link:first-child {
+      grid-column: 1 / -1;
+    }
   }
 
   & .sf-copy {
     padding-block: .2rem max(.55rem, env(safe-area-inset-bottom));
-  }
-
-  @container site-footer (width >= 42rem) {
-    & .sf-contact { grid-template-columns: minmax(0, 1fr); }
   }
 
   & :is(.footer-link, .page-guide-trigger) {
@@ -684,7 +677,6 @@ body > footer.site-footer.chrome-px::before {
   }
 
   & .page-guide-trigger { --sf-glint-inset: 1px; }
-  & .footer-link { padding-block: 6px; }
 
   /* Bevel, solid lower wall and contact shadow give the face depth without
      changing the size of the clickable area or adding a scene/renderer. */
@@ -801,7 +793,7 @@ body > footer.site-footer.chrome-px::before {
 .site-header.chrome-px .header-actions :is(a[href$="/prihlaseni"], .header-register) {
   max-inline-size: 12rem;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 40rem) {
@@ -819,19 +811,31 @@ body > footer.site-footer.chrome-px::before {
 @media (min-width: 52rem) {
   .header-primary-nav { display: flex; }
   .site-header.chrome-px .site-menu .header-primary-group { display: none; }
-  .header-primary-nav > div { min-inline-size: 44px; }
-  .site-header.chrome-px .nav-group { white-space: normal; overflow-wrap: anywhere; }
+  /* Let the wordmark shrink before breaking a navigation label mid-word. */
+  .header-navigation, .header-primary-nav, .header-primary-nav > div, .header-actions { min-inline-size: min-content; }
+  .site-header.chrome-px .nav-group { white-space: normal; overflow-wrap: break-word; }
 }
 
 /* Give the guest links their natural width before growing the wordmark.
    If a label still needs to wrap, keep search clear of PRO and Menu. */
-@media (40rem <= width < 52rem) {
+@media (40rem <= width < 64rem) {
   .site-header-in > .site-logo { flex: 1 1 7rem; max-inline-size: var(--header-wordmark-width); }
   .site-header-in > .header-navigation { flex-shrink: 0; }
   .site-header-in > .header-actions { flex-shrink: 1; }
 }
 
-@media (40rem <= width < 75rem) {
+@media (52rem <= width < 60rem) {
+  .site-header-in { padding-inline: 8px; gap: 4px; }
+  .site-header-in > .site-logo { min-inline-size: 6rem; }
+  :root[data-spacing="wide"] .header-primary-nav { display: none; }
+  :root[data-spacing="wide"] .site-header.chrome-px .site-menu .header-primary-group { display: revert; }
+}
+
+/* Reserve room for translated labels before restoring decorative icons. */
+@media (width < 90rem) {
+  .site-header.chrome-px button[aria-controls="mobile-menu"] > span:last-child { display: none; }
+}
+@media (40rem <= width < 95rem) {
   .header-primary-nav .nav-ico,
   .site-header.chrome-px button[aria-controls="language-menu"] > [aria-hidden],
   .site-header.chrome-px .header-register > [aria-hidden] { display: none; }
@@ -844,7 +848,7 @@ body > footer.site-footer.chrome-px::before {
   }
   .site-header-in {
     display: grid;
-    grid-template-columns: minmax(7rem, var(--header-wordmark-width)) minmax(min-content, 1fr) auto;
+    grid-template-columns: minmax(7rem, var(--header-wordmark-width)) minmax(max-content, 1fr) max-content;
     gap: clamp(10px, 1.6vw, 26px);
     padding-block: 12px 17px;
   }

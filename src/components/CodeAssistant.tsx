@@ -11,7 +11,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 const QUICK = ["Vysvětli mi můj kód", "Proč to nefunguje?", "Dej mi nápovědu", "Jak to vylepšit?", "Najdi chybu", "Co zkusit dál?"];
 const STORE_KEY = "umime-code-ai-v1";
 
-// Plovoucí AI pomocník s kódem. Vidí, co má žák právě otevřené v editoru (jde vypnout).
+// AI pomocník s kódem. Vidí, co má žák právě otevřené v editoru (jde vypnout).
 export function CodeAssistant() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -20,6 +20,17 @@ export function CodeAssistant() {
   const [useCode, setUseCode] = useState(true);
   const [error, setError] = useState("");
   const box = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  function close() {
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  }
+
+  useEffect(() => {
+    if (open) closeButton.current?.focus({ preventScroll: true });
+  }, [open]);
 
   // Konverzace přežije přechod mezi editory a obnovení stránky (jen v této záložce).
   useEffect(() => {
@@ -67,21 +78,24 @@ export function CodeAssistant() {
   }
 
   return (
-    <div className="sk-ai fixed bottom-3 right-3 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="sk-ai mb-4 flex flex-col items-end">
       <AnimatePresence>
         {open && (
           <motion.section
             key="panel"
             role="dialog"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") close();
+            }}
             aria-label="AI pomocník s kódem"
             initial={{ opacity: 0, y: 16, rotate: -1.2, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.22 }}
-            className="flex max-h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-y-auto overscroll-contain rounded-2xl border-2 border-[var(--sketch-ink)] bg-[#1e1b3a] text-[#f6f1e4] shadow-[6px_6px_0_var(--shadow-ink)]"
+            className="fixed bottom-4 right-4 z-50 flex max-h-[min(34rem,calc(100dvh-2rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-y-auto overscroll-contain rounded-2xl border-2 border-[var(--sketch-ink)] bg-[#1e1b3a] text-[#f6f1e4] shadow-[6px_6px_0_var(--shadow-ink)]"
           >
             <header className="flex shrink-0 items-center gap-2 border-b border-[#35305f] bg-[#16132b] px-4 py-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#ffc933] bg-[#221e44]">
+              <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#ffc933] bg-[#221e44]">
                 <SketchIcon kind="sparkle" size={16} />
               </span>
               <div className="min-w-0 flex-1">
@@ -93,7 +107,7 @@ export function CodeAssistant() {
                   Nový
                 </button>
               )}
-              <button type="button" onClick={() => setOpen(false)} aria-label="Zavřít pomocníka" className="rounded-md px-2 py-1 text-lg leading-none text-[#cfc8e4] hover:bg-[#2c2a52]">
+              <button type="button" ref={closeButton} onClick={close} aria-label="Zavřít pomocníka" className="rounded-md px-2 py-1 text-lg leading-none text-[#cfc8e4] hover:bg-[#2c2a52]">
                 ×
               </button>
             </header>
@@ -150,12 +164,12 @@ export function CodeAssistant() {
 
       <button
         type="button"
+        ref={trigger}
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-[var(--sketch-ink)] accent-fill [--control-accent:#ffc933] px-3 py-2 text-sm font-extrabold sm:px-4 sm:py-3 shadow-[4px_4px_0_var(--shadow-ink)] transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
       >
-        <span aria-hidden="true" className="sm:hidden">{open ? "×" : "AI"}</span>
-        <span className="sr-only sm:not-sr-only">{open ? "Zavřít" : "AI pomocník"}</span>
+        {open ? "Zavřít" : "AI pomocník"}
       </button>
     </div>
   );

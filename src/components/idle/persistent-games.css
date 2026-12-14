@@ -7,12 +7,12 @@
     0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px
   );
   --idle-color: #8fd0ff;
-  --idle-color-light: #2265a0;
+  --idle-color-light: #194f89;
 }
 
 .persistent-game.pet-page { --idle-color: #ff9a83; --idle-color-light: #a63c2b; }
-.persistent-game.farm-page { --idle-color: #7ee0b0; --idle-color-light: #307554; }
-.persistent-game.city-page { --idle-color: #ffd36a; --idle-color-light: #865406; }
+.persistent-game.farm-page { --idle-color: #7ee0b0; --idle-color-light: #195e40; }
+.persistent-game.city-page { --idle-color: #ffd36a; --idle-color-light: #754305; }
 .persistent-game.economy-page { --idle-color: #c9a7ff; --idle-color-light: #6241a4; }
 
 .persistent-game .game-page {
@@ -22,28 +22,30 @@
   overflow-wrap: anywhere;
 }
 
+/* A cool daylight palette stays distinct from the illustrations without white glare. */
 :root[data-theme="light"] .persistent-game .game-page {
   color-scheme: light;
-  --idle-frame: #f3f6ff;
+  --idle-frame: #becfe6;
   --idle-accent: var(--idle-color-light);
-  --background: #eaf0fb;
+  --background: #b7c8e2;
   --foreground: #172541;
   --muted: #334769;
-  --faint: #4a6084;
-  --surface: #fff;
-  --surface-muted: #e8effa;
-  --border-soft: #a9bdd9;
-  --edge: #8199ba;
-  --game-ink: #bdcce6;
+  --faint: #344c6b;
+  --surface: #dce7f7;
+  --surface-muted: #c7d9ef;
+  --border-soft: #7e9abf;
+  --edge: #657f9f;
+  --game-ink: #8ca4c5;
   --brand-500: #384cae;
   --brand-600: #2e409c;
   --brand-700: #233580;
   --danger: #a71f23;
-  --success-text: #126539;
-  --warning-text: #764e00;
+  --success-text: #0c512c;
+  --warning-text: #684100;
   --info-text: #174e8a;
   --notice-text: #a42e1d;
   --display-outline: 0 transparent;
+  --display-shadow: none;
 }
 
 .persistent-game .game-page .card {

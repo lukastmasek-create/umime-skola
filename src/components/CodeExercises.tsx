@@ -191,7 +191,7 @@ export function CodeExercises() {
   return (
     <div className="sk-rough overflow-hidden rounded-2xl border-2 border-transparent bg-[#0f0d24] shadow-[6px_6px_0_#0a0818]">
       {/* Titulek okna */}
-      <div className="flex items-center gap-3 border-b-2 border-[#35305f] bg-[#1b1838] px-3 py-2">
+      <div className="code-window-title flex items-center gap-3 border-b-2 border-[#35305f] bg-[#1b1838] px-3 py-2">
         <div className="flex gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff8a6b]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#ffc933]" />
@@ -231,7 +231,7 @@ export function CodeExercises() {
                   >
                     <span aria-hidden className="w-3 text-xs">{open ? "▾" : "▸"}</span>
                     <span className="min-w-0 [overflow-wrap:anywhere]">{g.label}</span>
-                    <span className="ml-auto rounded bg-[#2c2a52] px-1.5 text-xs tracking-normal text-[#cfc8e4]">
+                    <span className="ml-auto shrink-0 whitespace-nowrap rounded bg-[#2c2a52] px-1.5 py-0.5 text-xs tabular-nums tracking-normal text-[#f6f1e4]">
                       {doneInGroup}/{items.length}
                     </span>
                   </button>
@@ -321,7 +321,7 @@ export function CodeExercises() {
             </div>
             <h2 id="ex-title" className="mt-2 text-lg font-bold text-white">{ex.title}</h2>
             <p className="mt-1 text-sm leading-relaxed text-[#cfc8e4]">{ex.task}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="code-check mt-3 flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={check}

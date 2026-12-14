@@ -287,7 +287,7 @@ export default async function LeaderboardPage({
           {schools.map((school, i) => (
             <li
               key={school.id}
-              className={`card flex items-center gap-4 px-4 py-3 ${
+              className={`leaderboard-school card flex items-center gap-4 px-4 py-3 ${
                 school.id === mySchool?.id
                   ? "outline outline-2 outline-offset-2 outline-[var(--brand-500)]"
                   : ""

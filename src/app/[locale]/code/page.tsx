@@ -121,12 +121,11 @@ export default async function CodePage({ params }: { params: Promise<{ locale: s
                 </p>
               </div>
             </div>
+            <CodeAssistant />
             <CodeWorkspace />
           </div>
         </div>
       </section>
-
-      <CodeAssistant />
     </div>
   );
 }
