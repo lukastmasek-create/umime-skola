@@ -51,6 +51,18 @@
 .city-stats > div:first-child dt + dd, .city-title b { color: var(--warning-text); }
 .city-stats > div:nth-child(2) dt + dd { color: var(--info-text); }
 .city-stats > div:nth-child(-n+2) dt + dd { font-size: var(--type-h5); }
+@media (width < 23rem) {
+  :root[data-font-size="large"] .city-stats > div:nth-child(-n+2) {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .15rem .5rem;
+  }
+  :root[data-font-size="large"] .city-stats dd + dd { flex-basis: 100%; }
+}
+
 .city-help summary {
   width: fit-content;
   min-block-size: 44px;

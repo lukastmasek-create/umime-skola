@@ -225,6 +225,12 @@
   .farm-tabs > button:last-child { grid-column: 1 / -1; }
 }
 
+/* The right-hand labels (animals and orders) are longer than field and silo. */
+@media (width < 23rem) {
+  .farm-tabs { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
+}
+
+
 /* Hover changes the stepped edge, not the text. Leave ordinary links
    and the explicit underlined-links accessibility setting alone. */
 .farm-page .game-page :is(button, summary, [role="tab"]):hover,

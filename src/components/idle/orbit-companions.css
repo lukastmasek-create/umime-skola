@@ -439,6 +439,12 @@
   .oc-pet-stage .pet-habitat:has(button:first-child[aria-pressed="true"]) .pet-habitat__badge { display: none; }
   .oc-base .oc-balances > div:last-child { grid-column: 1 / -1; }
 }
+@media (width < 22.5rem) {
+  /* Keep “Améliorations” and “d’apprentissage” whole even in Large Text. */
+  .oc-pets:lang(fr) .oc-tabs { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); }
+  .oc-pets:lang(fr) .oc-balances { grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); }
+  .oc-pets:lang(fr) .oc-tabs > .oc-btn, .oc-pets:lang(fr) .oc-balances > div { padding-inline: .25rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .oc-game .oc-btn { transition: translate var(--dur-fast) var(--ease-spring); }
   :root:not([data-motion="off"]) .oc-game .oc-btn:enabled:active { translate: 0 2px; }
