@@ -238,9 +238,9 @@ module.exports = {
         [4,"Jaký je nejmenší společný násobek čísel 24 a 10?","120",["2","240","144"],"NSN(24, 10) = 120."],
         [4,"Jaký je nejmenší společný násobek čísel 30 a 40?","120",["10","1200","150"],"NSN(30, 40) = 120."],
         [4,"Jaký je nejmenší společný násobek čísel 45 a 20?","180",["5","900","225"],"NSN(45, 20) = 180."],
-        [5,"Kolik dělitelů má číslo 12?","6",["7","5","8"],"Dělitelů je 6."],
-        [5,"Kolik dělitelů má číslo 48?","10",["11","9","12"],"Dělitelů je 10."],
-        [5,"Kolik dělitelů má číslo 30?","8",["9","7","10"],"Dělitelů je 8."],
+        [5,"Kolik různých kladných dělitelů má číslo 12?","6",["7","5","8"],"Hledej dvojice čísel, jejichž součin je 12: 1 · 12, 2 · 6, 3 · 4. Každého dělitele započítej jen jednou. Vyjde jich 6."],
+        [5,"Kolik různých kladných dělitelů má číslo 48?","10",["11","9","12"],"Hledej dvojice čísel, jejichž součin je 48: 1 · 48, 2 · 24, 3 · 16, 4 · 12, 6 · 8. Každého dělitele započítej jen jednou. Vyjde jich 10."],
+        [5,"Kolik různých kladných dělitelů má číslo 30?","8",["9","7","10"],"Hledej dvojice čísel, jejichž součin je 30: 1 · 30, 2 · 15, 3 · 10, 5 · 6. Každého dělitele započítej jen jednou. Vyjde jich 8."],
       ],
     },
     {

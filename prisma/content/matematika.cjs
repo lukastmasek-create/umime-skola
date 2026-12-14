@@ -280,7 +280,7 @@ module.exports = {
         [2, "Které číslo je dělitelné třemi?", "27", ["28", "25", "29"], "Ciferný součet 2 + 7 = 9 je dělitelný třemi."],
         [2, "Které číslo je násobkem čísla 6?", "18", ["16", "20", "25"], "6 · 3 = 18."],
         [3, "Které z čísel je prvočíslo?", "13", ["9", "15", "21"], "Číslo 13 je dělitelné jen jedničkou a sebou samým."],
-        [3, "Kolik dělitelů má číslo 12?", "6", ["4", "5", "12"], "Dělitelé jsou 1, 2, 3, 4, 6 a 12."],
+        [3,"Kolik různých kladných dělitelů má číslo 12?","6",["4","5","12"],"Hledej dvojice čísel, jejichž součin je 12: 1 · 12, 2 · 6, 3 · 4. Každého dělitele započítej jen jednou. Vyjde jich 6."],
         [3, "Které číslo je dělitelné čtyřmi?", "36", ["34", "42", "50"], "36 : 4 = 9."],
         [4, "Jaký je největší společný dělitel čísel 12 a 18?", "6", ["3", "2", "36"], "Společní dělitelé jsou 1, 2, 3 a 6, největší je 6."],
         [4, "Jaký je nejmenší společný násobek čísel 4 a 6?", "12", ["24", "2", "10"], "Násobky čtyř: 4, 8, 12. Násobky šesti: 6, 12. První společný je 12."],

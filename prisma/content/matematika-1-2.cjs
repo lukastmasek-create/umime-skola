@@ -132,7 +132,7 @@ module.exports = {
         [1, "Čím píšeš, když jsi pravák?", "Pravou rukou", ["Levou rukou", "Nohou", "Pusou"], "Pravák píše pravou rukou."],
         [1, "Kde je strop?", "Nahoře", ["Dole", "Vlevo", "Vpravo"], "Strop je v místnosti nahoře."],
         [1, "Kde je podlaha?", "Dole", ["Nahoře", "Vpravo", "Uprostřed"], "Podlaha je dole."],
-        [2, "Kterou rukou držíš pravítko, když jsi levák?", "Levou", ["Pravou", "Oběma nohama", "Žádnou"], "Levák používá hlavně levou ruku."],
+        [2,"Eva píše levou rukou. Druhou rukou drží pravítko. Kterou rukou ho drží?","Pravou",["Levou","Oběma","Žádnou"],"Levá ruka píše. Druhá ruka je tedy pravá."],
         [2, "Kde máš nos, když stojíš čelem dopředu?", "Vpředu na obličeji", ["Vzadu na hlavě", "Na noze", "Na ruce"], "Nos je vpředu na obličeji."],
         [2, "Pták letí vysoko. Kde je?", "Nahoře", ["Dole", "Pod zemí", "Pod stolem"], "Vysoko je nahoře."],
         [3, "Ve čtverečkové síti jdeš 2 čtverečky doprava. Kam jsi došel?", "O dva čtverečky vpravo", ["O dva čtverečky vlevo", "O dva nahoru", "O dva dolů"], "Doprava je vpravo."],
