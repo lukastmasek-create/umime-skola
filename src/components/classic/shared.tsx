@@ -57,12 +57,12 @@ export function useTimer(running: boolean) {
 }
 
 // The game has already stopped its clock and input. Only the presentation
-// waits: let the last answer land, then close the curtains over the board.
+// waits: let the last answer land, then sweep across the board before swapping.
 export const CLASSIC_LAST_ANSWER_MS = 650;
 const CLASSIC_BOARD_LEAVE_MS = 160;
 type ClassicFinishPhase = "play" | "feedback" | "leaving" | "results";
 
-function skipCurtain() {
+function skipWipe() {
   return prefersReducedMotion() || window.matchMedia("(forced-colors: active)").matches || document.hidden;
 }
 
@@ -76,7 +76,7 @@ export function useClassicFinish(complete: boolean, celebrate: boolean): { phase
       return;
     }
     if (phase === "results") return;
-    const leave = () => setStep(skipCurtain() ? "results" : "leaving");
+    const leave = () => setStep(skipWipe() ? "results" : "leaving");
     if (phase === "play") {
       leave();
       return;
@@ -161,17 +161,17 @@ export function GameFrame({
   children: ReactNode;
 }) {
   const session = useContext(ClassicSessionContext);
-  const curtain = useRef<HTMLSpanElement>(null);
-  // Only a board that actually closed can open. Retire this one-shot
-  // marker after the reveal so changing motion settings won't replay it.
+  const wipe = useRef<HTMLSpanElement>(null);
+  // Reveal only if a sweep covered the board. Retire the marker once
+  // the sheet has passed so changing motion settings won't replay it.
   useLayoutEffect(() => {
-    const layer = curtain.current;
+    const layer = wipe.current;
     if (!layer) return;
     if (finishPhase === "leaving") layer.dataset.drawn = "";
-    else if (finishPhase !== "results" || skipCurtain()) delete layer.dataset.drawn;
+    else if (finishPhase !== "results" || skipWipe()) delete layer.dataset.drawn;
     if (finishPhase !== "results" || !layer.hasAttribute("data-drawn")) return;
     const clear = (event: AnimationEvent) => {
-      if (event.animationName === "classic-curtain-open") delete layer.dataset.drawn;
+      if (event.animationName === "classic-wipe-reveal") delete layer.dataset.drawn;
     };
     layer.addEventListener("animationend", clear);
     layer.addEventListener("animationcancel", clear);
@@ -223,9 +223,8 @@ export function GameFrame({
       )}
       {children}
       {session && finishPhase && (
-        <span className="classic-curtain" aria-hidden="true" ref={curtain}>
-          <span className="classic-curtain-left" />
-          <span className="classic-curtain-right" />
+        <span className="classic-wipe" aria-hidden="true" ref={wipe}>
+          <span className="classic-wipe-sheet" />
         </span>
       )}
     </div>

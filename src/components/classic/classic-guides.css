@@ -319,8 +319,8 @@
   font-size: var(--type-ui);
 }
 
-/* Both curtain halves stay mounted across the swap. They cover the game
-   and its changing HUD, never the surrounding page or fullscreen toolbar. */
+/* One sheet sweeps across the game and its changing HUD, never the
+   surrounding page or fullscreen toolbar. */
 .classic-guide-stage .fs-classic[data-finish-phase] {
   position: relative;
   isolation: isolate;
@@ -330,14 +330,14 @@
 /* Live children already have their own entrance. A second parent fade
    would blank the board and controls when motion is switched back on. */
 .classic-guide-stage .glife-content > .fs-classic[data-finish-phase],
-.classic-guide-stage .glife-content .fs-classic > :is(.classic-curtain, .game-result),
+.classic-guide-stage .glife-content .fs-classic > :is(.classic-wipe, .game-result),
 .classic-guide-stage .game-result .finish-star,
 .classic-guide-stage .game-result .game-result-review .fx-pop {
   animation: none;
 }
 
 /* Keep the last answer's effects through feedback, but not on top of
-   the moving fabric. Don't restart a missed-answer shake on Replay. */
+   the wipe. Don't restart a missed-answer shake on Replay. */
 .classic-guide-stage .glife-content:has(> .fs-classic:is([data-finish-phase="leaving"], [data-finish-phase="results"])) {
   transform: none !important;
 }
