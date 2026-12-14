@@ -12,6 +12,14 @@ import "./classic-words.css";
 
 type Cell = [number, number];
 
+// A crossing belongs to every solved word, not just the most recent one.
+function foundFill(colors: string[]) {
+  if (colors.length === 1) return colors[0];
+  const band = 100 / colors.length;
+  const stops = colors.map((color, i) => `${color} ${i * band}% ${(i + 1) * band}%`);
+  return `linear-gradient(135deg, ${stops.join(", ")})`;
+}
+
 // Úsečka mezi dvěma políčky, jen když leží na řádku, sloupci nebo úhlopříčce.
 function lineCells(a: Cell, b: Cell): Cell[] {
   const dr = b[0] - a[0];
@@ -46,7 +54,7 @@ export function WordSearch({
   const [last, setLast] = useState<{ ok: boolean; i: number; n: number } | null>(null);
   const [tries, setTries] = useState(0);
   const board = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ id: number; start: Cell; end: Cell } | null>(null);
+  const drag = useRef<{ id: number; start: Cell; end: Cell; pending: Cell | null } | null>(null);
   const [cursor, setCursor] = useState<Cell>([0, 0]);
   const [clue, setClue] = useState(0);
   const finished = !!puzzle && found.length === puzzle.placed.length;
@@ -57,10 +65,13 @@ export function WordSearch({
   const { grid, placed } = puzzle;
   const size = grid.length;
 
-  const foundCells = new Map<string, string>();
+  const foundCells = new Map<string, string[]>();
   found.forEach((wi) => {
     const color = questionColor(wi + 1);
-    placed[wi].cells.forEach(([r, c]) => foundCells.set(`${r},${c}`, color));
+    placed[wi].cells.forEach(([r, c]) => {
+      const key = `${r},${c}`;
+      foundCells.set(key, [...(foundCells.get(key) ?? []), color]);
+    });
   });
   const selection = anchor && cur ? lineCells(anchor, cur) : [];
   const selected = new Set(selection.map(([r, c]) => `${r},${c}`));
@@ -129,11 +140,12 @@ export function WordSearch({
     if (finished || !e.isPrimary || e.button !== 0 || drag.current) return;
     const cell = cellAt(e.clientX, e.clientY);
     if (!cell) return;
-    if (!anchor) {
-      drag.current = { id: e.pointerId, start: cell, end: cell };
-      e.currentTarget.setPointerCapture(e.pointerId);
-    }
-    pick(cell);
+    // A previous tap is only the first endpoint if this gesture is a tap too.
+    // Always start a fresh drag, even on a selected or already solved letter.
+    drag.current = { id: e.pointerId, start: cell, end: cell, pending: anchor };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setAnchor(cell);
+    setCur(cell);
   }
 
   function move(e: React.PointerEvent) {
@@ -156,6 +168,7 @@ export function WordSearch({
     } else {
       const end = cellAt(e.clientX, e.clientY) ?? d.end;
       if (d.start[0] !== end[0] || d.start[1] !== end[1]) commit(d.start, end);
+      else if (d.pending) commit(d.pending, d.start);
     }
   }
 
@@ -219,13 +232,14 @@ export function WordSearch({
               {grid.flatMap((row, r) =>
                 row.map((letter, c) => {
                   const key = `${r},${c}`;
-                  const color = foundCells.get(key);
+                  const colors = foundCells.get(key);
                   const isSel = selected.has(key);
                   return (
                     <button
                       key={key}
                       type="button"
                       data-cell={key}
+                      data-found={colors ? "" : undefined}
                       className="cw-cell"
                       disabled={finished}
                       tabIndex={cursor[0] === r && cursor[1] === c ? 0 : -1}
@@ -234,7 +248,7 @@ export function WordSearch({
                       onFocus={() => setCursor([r, c])}
                       onKeyDown={(e) => onKey(e, r, c)}
                       onClick={(e) => { if (e.detail === 0) pick([r, c]); }}
-                      style={color && !isSel ? { background: color, color: "var(--game-ink)" } : undefined}
+                      style={colors && !isSel ? { background: foundFill(colors), color: "var(--game-ink)" } : undefined}
                     >
                       <span>{letter}</span>
                     </button>

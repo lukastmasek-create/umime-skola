@@ -217,6 +217,15 @@
   background: var(--game-gold);
   color: var(--game-ink);
 }
+/* Found gold and selection gold can coincide. A dark inner rim keeps the
+   active segment readable without intercepting drag or touch hits. */
+.cw-search .cw-cell[data-found][aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid var(--game-ink);
+  pointer-events: none;
+}
 .cw-board .cw-cell[data-state="wrong"] { color: #fff; background: #942f45; box-shadow: inset 0 0 0 2px var(--danger); }
 .cw-board .cw-cell[data-state="right"] { color: var(--game-ink); background: var(--game-mint); }
 .cw-board .cw-cell:focus-visible, .cw-cross:focus-within .cw-cell[aria-current="true"] {
