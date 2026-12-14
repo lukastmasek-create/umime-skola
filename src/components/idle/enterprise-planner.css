@@ -1,0 +1,104 @@
+/* A read-only workbench inside Ekonomika → Firmy. */
+.eco-plan {
+  container: enterprise / inline-size;
+  margin-bottom: 1.5rem;
+  background: var(--surface);
+  color: var(--foreground);
+  border: 2px solid var(--idle-accent);
+  border-radius: 12px;
+  box-shadow: 0 4px var(--game-ink);
+  overflow-wrap: anywhere;
+  font: 500 var(--type-ui)/1.4 var(--font-copy);
+}
+.eco-plan summary {
+  padding: .8rem 1rem;
+  border-radius: 9px;
+  background: #162d49;
+  color: #ffe19a;
+  cursor: pointer;
+}
+.eco-plan summary span:first-child {
+  font: 700 var(--type-h3)/var(--lh-heading) var(--font-heading);
+  letter-spacing: var(--display-spacing);
+}
+.eco-plan summary span + span {
+  display: block;
+  margin-top: .2rem;
+  color: #f1f3ff;
+}
+.eco-plan :is(summary, select, button, input):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.eco-plan summary:focus-visible { outline: 3px solid #ffdc80; outline-offset: -5px; }
+.eco-plan .ep-body,
+.eco-plan .ep-inputs,
+.eco-plan .ep-report {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: .75rem;
+}
+.eco-plan .ep-body { padding: clamp(.65rem, 3cqi, 1.2rem); gap: 1rem; }
+.eco-plan .ep-street {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(#3f428d, #f29588 44%, #ffcc78 76%);
+}
+.eco-plan :is(label, legend, .ep-report > p) { font-weight: 720; }
+.eco-plan .ep-inputs select {
+  display: block;
+  margin-top: .35rem;
+  padding: .4rem .65rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 2px solid var(--idle-accent);
+  border-radius: 7px;
+  color: var(--foreground);
+  background: var(--surface-muted);
+  font: inherit;
+}
+.eco-plan fieldset { display: flex; min-width: 0; gap: .5rem; border: 0; padding: 0; }
+.eco-plan legend { margin-bottom: .35rem; }
+.eco-plan button {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--idle-accent);
+  border-radius: 7px;
+  background: var(--surface-muted);
+  color: var(--foreground);
+  font-weight: 800;
+  box-shadow: 0 3px var(--game-ink);
+}
+.eco-plan button[aria-pressed="true"] { border-color: #e3aa42; background: #ffda7c; color: #14213c; text-decoration: underline; text-underline-offset: .15em; }
+.eco-plan button:disabled { opacity: .5; cursor: not-allowed; }
+.eco-plan .ep-stock { display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer; }
+.eco-plan .ep-stock input { flex: none; width: 1.35rem; height: 1.35rem; accent-color: var(--idle-accent); }
+.eco-plan .ep-report dl { display: grid; gap: .4rem; }
+.eco-plan .ep-report dl > div,
+.eco-plan .ep-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .65rem; justify-content: space-between; }
+.eco-plan .ep-report dd { font-variant-numeric: tabular-nums; font-weight: 720; }
+.eco-plan .ep-report dl > div:last-child { padding-top: .45rem; border-top: 1px dashed var(--idle-accent); font-weight: 760; }
+.eco-plan .ep-report .ep-warning { color: var(--warning-text); }
+.eco-plan .ep-result { padding: .55rem .75rem; background: #142d48; color: #fff3da; border-radius: 7px; }
+.eco-plan .ep-result strong { font-size: var(--type-h4); color: #99f5c2; }
+.eco-plan .ep-report .ep-lesson { color: var(--muted); font-weight: 500; }
+@container enterprise (min-width: 45rem) {
+  .eco-plan .ep-body { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 1.65rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .eco-plan :is(.ep-shop, .ep-crates) {
+    animation: ep-open-shop var(--dur-base) var(--ease-out) both;
+  }
+}
+@keyframes ep-open-shop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (forced-colors: active) {
+  .eco-plan summary:focus-visible { outline-color: Highlight; }
+  .eco-plan .ep-street { forced-color-adjust: none; }
+  .eco-plan button[aria-pressed="true"] { border: 3px solid Highlight; }
+}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { EnterprisePlanner } from "./EnterprisePlanner";
+import type { Locale } from "@/i18n/config";
 import type { EconomyText } from "@/i18n/economy";
 import {
   COMPANIES,
@@ -112,7 +114,7 @@ type Common = {
   act: Act;
 };
 
-export function CompanyTab(props: Common) {
+export function CompanyTab(props: Common & Pick<Payload, "now" | "learning"> & { locale: Locale }) {
   const { state, clock, multiplier, t, m, busy, act } = props;
   const [selected, setSelected] = useState<CompanyId | null>(null);
   const ev = currentEvent(clock);
@@ -145,6 +147,15 @@ export function CompanyTab(props: Common) {
           </>
         );
       })()}
+      <EnterprisePlanner
+        locale={props.locale}
+        state={state}
+        now={props.now}
+        learning={props.learning}
+        t={t}
+        m={m}
+        signs={COMPANY_STYLE}
+      />
       <div className="card mb-6 flex flex-col gap-3 p-4">
         <h3 className="font-bold"><Ico e="🏗" /> {t.phase.title}</h3>
         <p className="text-sm">
@@ -198,7 +209,7 @@ export function CompanyTab(props: Common) {
               <p className="text-sm text-[var(--muted)]">
                 {owned > 0 ? (
                   <>
-                    {t.detail.net}: <b>{m(netPerHour(state, c.id, clock, multiplier))}</b> / h
+                    {t.detail.net}: <b>{m(netPerHour(state, c.id, clock, multiplier))}</b> {t.perHourShort}
                   </>
                 ) : (
                   <>
@@ -402,9 +413,9 @@ function CompanyDetail({ id, state, clock, multiplier, t, m, busy, act, onClose 
         <div className="rounded-xl bg-[var(--surface-muted)] p-3">
           <p className="mb-2 text-sm font-bold">{t.detail.previewTitle}</p>
           <div className="grid gap-1 text-sm">
-            <Row label={t.detail.previewSafe} value={`${m(netWithRisk(SETTING_RANGE.risk.min))} / h`} />
-            <Row label={t.detail.previewNow} value={`${m(netPerHourNow)} / h`} strong />
-            <Row label={t.detail.previewBold} value={`${m(netWithRisk(SETTING_RANGE.risk.max))} / h`} />
+            <Row label={t.detail.previewSafe} value={`${m(netWithRisk(SETTING_RANGE.risk.min))} ${t.perHourShort}`} />
+            <Row label={t.detail.previewNow} value={`${m(netPerHourNow)} ${t.perHourShort}`} strong />
+            <Row label={t.detail.previewBold} value={`${m(netWithRisk(SETTING_RANGE.risk.max))} ${t.perHourShort}`} />
           </div>
         </div>
       </div>

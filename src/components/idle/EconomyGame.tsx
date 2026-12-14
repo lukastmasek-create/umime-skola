@@ -1213,7 +1213,18 @@ export function EconomyGame({ locale }: { locale: Locale }) {
       )}
 
       {tab === "companies" && (
-        <CompanyTab state={state} clock={clock} multiplier={r.multiplier} t={t} m={m} busy={busy} act={act} />
+        <CompanyTab
+          locale={locale}
+          state={state}
+          now={data.now}
+          learning={data.learning}
+          clock={clock}
+          multiplier={r.multiplier}
+          t={t}
+          m={m}
+          busy={busy}
+          act={act}
+        />
       )}
 
       {tab === "bank" && <BankTab data={bankData} />}
