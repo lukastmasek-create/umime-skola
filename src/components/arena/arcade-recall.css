@@ -1,0 +1,159 @@
+.arcade-horizon-title {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .55rem;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.arcade-horizon-title > p { grid-column: 2; }
+.arcade-crest, .arcade-landscape {
+  --lamp: var(--light);
+  display: block;
+  border-radius: 6px;
+  pointer-events: none;
+  border: 1px solid #ffffff3d;
+  flex: none;
+}
+@supports (color: color-mix(in srgb, black, white)) {
+  .arcade-crest, .arcade-landscape {
+    --lamp: color-mix(in srgb, var(--light) var(--charge), #102030);
+  }
+}
+.arcade-crest {
+  grid-row: 1 / span 2;
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.arcade-landscape {
+  inline-size: 100%;
+  block-size: clamp(4.5rem, 11vw, 8rem);
+  max-inline-size: 48rem;
+}
+.galaxy-instructions .arcade-landscape {
+  block-size: clamp(3rem, 8vw, 6rem);
+  margin-block-end: .5rem;
+}
+.game-result > .arcade-landscape {
+  margin-inline: auto;
+  block-size: auto;
+  aspect-ratio: 5;
+}
+.arcade-compare { overflow-wrap: anywhere; }
+.arcade-compare del { color: var(--game-coral); }
+.arcade-compare strong { color: var(--game-mint); }
+.arcade-recall {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  padding: clamp(.65rem, 1.4vw, 1rem);
+  border: 1px solid #527687;
+  border-block-start: 3px solid #86e5ce;
+  border-radius: 10px;
+  corner-shape: notch;
+  background: #102638;
+  color: #f3fcff;
+  box-shadow: inset 0 2px #ffffff18, 0 4px #071726;
+  overflow-wrap: anywhere;
+}
+.arcade-recall-art {
+  flex: 1 1 13rem;
+  min-inline-size: 0;
+}
+.arcade-recall .arcade-landscape {
+  block-size: 5.5rem;
+  max-inline-size: none;
+}
+.arcade-recall-intro {
+  flex: 2 1 17rem;
+  min-inline-size: 0;
+}
+.arcade-recall-intro h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .7rem;
+  align-items: center;
+  font: 800 1.2rem/1.2 var(--font-heading);
+  margin-block-end: .3rem;
+}
+.arcade-recall-intro h3 span {
+  color: #89f0d7;
+  font: 700 1rem/1.2 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.arcade-recall-intro p { font-size: .925rem; line-height: 1.45; color: #cbdaea; }
+.arcade-recall-turn {
+  flex: 1 0 100%;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  border-block-start: 1px solid #547085;
+  padding-block-start: .85rem;
+}
+.arcade-recall-turn h4 { font-size: 1.075rem; line-height: 1.4; font-weight: 800; }
+.arcade-recall button {
+  min-block-size: 44px;
+  padding: .6rem .8rem;
+  border-radius: 6px;
+  border: 1px solid #75abca;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.arcade-recall .arcade-recall-cta {
+  background: #8defcb;
+  color: #0e2531;
+  box-shadow: inset 0 -3px #419e85;
+  border-color: #c2ffe5;
+  justify-self: start;
+}
+.arcade-recall-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .55rem;
+}
+.arcade-recall-choices button {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  text-align: start;
+  background: #193952;
+  color: inherit;
+}
+.arcade-recall-choices b {
+  padding: .1rem .42rem;
+  background: #ffce59;
+  color: #121b29;
+  border-radius: 3px;
+  font-weight: 800;
+}
+.arcade-recall-feedback { display: grid; gap: .35rem; line-height: 1.55; }
+.arcade-recall-feedback strong { color: #8defcb; }
+.arcade-recall-feedback del { color: #ffc0a6; }
+.arcade-recall :focus-visible { outline: 3px solid #ffdc65; outline-offset: 3px; }
+@media (hover: hover) {
+  .arcade-recall-choices button:hover { border-color: #91efd4; background: #224e62; }
+  .arcade-recall-cta:hover { background: #c8ffe9; }
+}
+@media (forced-colors: active) {
+  .arcade-recall :focus-visible { outline-color: Highlight; }
+  .arcade-landscape, .arcade-crest { forced-color-adjust: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .arcade-landscape .arcade-mist {
+    animation: arcade-mist-cross 4s steps(6, end) both;
+  }
+  :root:not([data-motion="off"]) .arcade-landscape .arcade-mill {
+    animation: arcade-mill-quarter 4s steps(24, end) both;
+  }
+  :root:not([data-motion="off"]) .arcade-recall .arcade-landscape .arcade-beams {
+    transition: opacity .55s ease-out;
+  }
+  :root:not([data-motion="off"]) .arcade-recall .arcade-landscape path {
+    transition: fill .45s ease-out;
+  }
+}
+@keyframes arcade-mist-cross { to { transform: translateX(6px); } }
+@keyframes arcade-mill-quarter { to { transform: rotate(90deg); } }
