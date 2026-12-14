@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { getFarmText } from "@/i18n/farm";
+import { authEntryHref } from "@/lib/auth-next";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { prefersReducedMotion } from "@/lib/motion";
 import {
@@ -22,22 +23,25 @@ import {
   collect,
   collectAll,
   cropDef,
+  growMs,
   harvest,
   harvestAll,
   isCrop,
   isRipe,
   itemPrice,
-  levelFromXp,
+  levelInfo,
   plant,
   plantAll,
   plotCost,
   plotLevel,
   plotProgress,
+  seedPrice,
   sell,
   siloCapacity,
   siloUpgradeCost,
   stockTotal,
   type ActionResult,
+  type CropDef,
   type CropId,
   type FarmState,
   type ItemId,
@@ -45,7 +49,7 @@ import {
 } from "@/lib/idle/farm";
 import { EventPill, type EventInfo } from "@/components/idle/EventPill";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
-import type { Locale } from "@/i18n/config";
+import { tr8, type Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
 import { VoxelBurst } from "./VoxelBurst";
 
@@ -53,16 +57,23 @@ type Payload = {
   state: FarmState;
   points: number;
   learningBonus: number;
-  bonuses?: { learning: number; pet: number; city: number; event?: number };
+  bonuses?: { learning: number; pet: number; city: number; event?: number; boost?: number };
   event?: EventInfo;
   now: number;
-  level: { level: number; percent: number; intoLevel: number; needed: number; maxed: boolean };
   gained?: { coins?: number; xp?: number; items?: number } | null;
 };
 type View = { data: Payload; receivedAt: number };
 type Load = "loading" | "login" | "unavailable" | "ready";
 type Tab = "field" | "animals" | "silo" | "orders";
 type Local = (state: FarmState, now: number, bonus: number) => ActionResult;
+
+type Mutation = {
+  body: Record<string, unknown>;
+  okText?: (gained: NonNullable<Payload["gained"]>) => string | null;
+};
+
+const RETRY = tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Повторить", "Спробувати ще раз", "再試行", "Reintentar", "Réessayer");
+const LOCKED_SEEDS = tr8("Zamčená semínka", "Locked seeds", "Gesperrtes Saatgut", "Закрытые семена", "Заблоковане насіння", "未解放の種", "Semillas bloqueadas", "Graines verrouillées");
 
 const EMOJI: Record<string, string> = {
   wheat: "🌾", corn: "🌽", carrot: "🥕", tomato: "🍅", strawberry: "🍓", pumpkin: "🎃", potato: "🥔", sunflower: "🌻", apple: "🍎", grapes: "🍇",
@@ -75,19 +86,23 @@ const EMOJI: Record<string, string> = {
 // These crops have both a seed icon and all three growth sprites in public/farm.
 const CROP_SPRITES = new Set<CropId>(["wheat", "carrot", "corn", "potato", "tomato", "strawberry", "sunflower", "pumpkin", "apple", "grapes"]);
 
+const ICON_SPRITES = new Set<ItemId>([...CROP_SPRITES, "egg", "duckegg", "milk", "wool", "cheese", "truffle", "honey"]);
+const ANIMAL_SPRITES = new Set(["chicken", "duck", "sheep", "goat", "cow", "pig", "bee"]);
+const itemSprite = (id: ItemId) => ICON_SPRITES.has(id) ? `/farm/icons/${id}.webp` : undefined;
+
 // Obrázek z Blenderu; když chybí, zobrazí se emoji.
 function Sprite({ src, name, className = "" }: { src?: string; name: string; className?: string }) {
-  const [failed, setFailed] = useState(false);
-  if (!src || failed) {
+  const [failed, setFailed] = useState<string>();
+  if (!src || failed === src) {
     return (
-      <span aria-hidden className={`flex items-center justify-center text-4xl ${className}`}>
-        <Ico e={EMOJI[name] ?? "🌱"} size="1em" />
+      <span aria-hidden className={`farm-sprite-fallback flex items-center justify-center text-4xl ${className}`}>
+        <Ico e={EMOJI[name] ?? "🌱"} size="100%" />
       </span>
     );
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img loading="lazy" decoding="async" src={src} alt="" aria-hidden draggable={false} onError={() => setFailed(true)} className={`pointer-events-none select-none object-contain ${className}`} />
+    <img loading="lazy" decoding="async" src={src} alt="" aria-hidden draggable={false} onError={() => setFailed(src)} className={`pointer-events-none select-none object-contain ${className}`} />
   );
 }
 
@@ -96,14 +111,20 @@ const fill = (text: string, vars: Record<string, string | number>) => text.repla
 function formatLeft(ms: number, t: ReturnType<typeof getFarmText>): string {
   const s = Math.max(0, Math.ceil(ms / 1000));
   if (s < 60) return `${s} s`;
+  if (s < 600 && s % 60 !== 0) return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   const m = Math.ceil(s / 60);
   if (m < 60) return fill(t.minutes, { n: m });
   const h = Math.floor(m / 60);
-  return `${fill(t.hours, { n: h })} ${String(m % 60).padStart(2, "0")} min`;
+  const hours = fill(t.hours, { n: h });
+  return m % 60 ? `${hours} ${fill(t.minutes, { n: m % 60 })}` : hours;
 }
 
 function stageOf(progress: number): 1 | 2 | 3 {
   return progress >= 1 ? 3 : progress >= 0.45 ? 2 : 1;
+}
+
+function serverTime(view: View, now: number) {
+  return view.data.now + Math.max(0, now - view.receivedAt);
 }
 
 export function FarmGame({ locale }: { locale: Locale }) {
@@ -111,66 +132,133 @@ export function FarmGame({ locale }: { locale: Locale }) {
   const [load, setLoad] = useState<Load>("loading");
   const [view, setView] = useState<View | null>(null);
   const [tab, setTab] = useState<Tab>("field");
-  const [seed, setSeed] = useState<CropId>("wheat");
+  const tabsId = useId();
+  const [picked, setSeed] = useState<CropId>("wheat");
   const [nowMs, setNowMs] = useState(0);
   const [toast, setToast] = useState<{ text: string; ok: boolean } | null>(null);
   const [harvestFx, setHarvestFx] = useState<Record<number, number>>({});
   const harvestCount = useRef(0);
-  const queue = useRef<Promise<void>>(Promise.resolve());
-  const pending = useRef(0);
+  const [busy, setBusy] = useState(false);
+  const queue = useRef<Mutation[]>([]);
+  const confirmed = useRef<View | null>(null);
   const viewRef = useRef<View | null>(null);
-
-  useEffect(() => {
-    viewRef.current = view;
-  }, [view]);
+  const readVersion = useRef(0);
+  const refreshAfterSave = useRef(false);
+  const toastTimer = useRef<number | undefined>(undefined);
 
   const say = useCallback((text: string, ok = false) => {
+    window.clearTimeout(toastTimer.current);
     setToast({ text, ok });
-    window.setTimeout(() => setToast((c) => (c?.text === text ? null : c)), 3200);
+    toastTimer.current = window.setTimeout(() => setToast(null), 3200);
   }, []);
 
   const errorText = useCallback((code?: string) => (t.errors as Record<string, string>)[code ?? "generic"] ?? t.errors.generic, [t]);
 
+  const display = useCallback((next: View | null) => {
+    viewRef.current = next;
+    setView(next);
+    setNowMs(Date.now());
+  }, []);
+
+  const accept = useCallback((data: Payload) => {
+    if (!data?.state) throw new Error("Missing farm state");
+    confirmed.current = { data, receivedAt: Date.now() };
+    // A newer preview is already visible while its request is waiting.
+    if (!queue.current.length) display(confirmed.current);
+  }, [display]);
+
+  const requireLogin = useCallback(() => {
+    queue.current.length = 0;
+    refreshAfterSave.current = false;
+    confirmed.current = null;
+    display(null);
+    setLoad("login");
+    setToast(null);
+    setHarvestFx({});
+    setSeed("wheat");
+  }, [display]);
+
   const refresh = useCallback(async () => {
+    if (queue.current.length) {
+      refreshAfterSave.current = true;
+      return;
+    }
+    refreshAfterSave.current = false;
+    const version = ++readVersion.current;
     try {
-      const res = await fetch("/api/stale-hry/farma");
-      if (res.status === 401) {
-        setLoad("login");
-        return;
-      }
-      if (!res.ok) {
-        setLoad((c) => (c === "ready" ? c : "unavailable"));
-        return;
-      }
+      const res = await fetch("/api/stale-hry/farma", { cache: "no-store", signal: AbortSignal.timeout?.(20_000) });
+      if (version !== readVersion.current) return;
+      if (res.status === 401) return requireLogin();
+      if (!res.ok) throw new Error("Farm unavailable");
       const data = (await res.json()) as Payload;
-      setView({ data, receivedAt: Date.now() });
+      if (version !== readVersion.current) return;
+      accept(data);
       setLoad("ready");
     } catch {
-      setLoad((c) => (c === "ready" ? c : "unavailable"));
+      if (version === readVersion.current) setLoad((c) => (c === "ready" ? c : "unavailable"));
     }
-  }, []);
+  }, [accept, requireLogin]);
 
   useEffect(() => {
     const first = window.setTimeout(() => void refresh(), 0);
     const tick = window.setInterval(() => setNowMs(Date.now()), 1000);
     const sync = window.setInterval(() => void refresh(), 60_000);
     return () => {
+      readVersion.current++;
       window.clearTimeout(first);
+      window.clearTimeout(toastTimer.current);
       window.clearInterval(tick);
       window.clearInterval(sync);
     };
   }, [refresh]);
 
-  const clock = view ? view.data.now + ((nowMs || view.receivedAt) - view.receivedAt) : 0;
+  const clock = view ? serverTime(view, nowMs) : 0;
 
-  // Akce s okamžitou odezvou: stejnou čistou funkcí spočítáme výsledek hned a server ho potvrdí.
-  // Požadavky jdou za sebou, ať se nepřetahují o zámek uložení.
-  function act(body: Record<string, unknown>, local?: Local, okText?: (g: NonNullable<Payload["gained"]>) => string | null) {
+  async function save() {
+    while (queue.current.length) {
+      const { body, okText } = queue.current[0];
+      let message = t.errors.generic;
+      try {
+        const res = await fetch("/api/stale-hry/farma", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout?.(40_000),
+        });
+        if (res.status === 401) {
+          requireLogin();
+          break;
+        }
+        const json = await res.json();
+        if (!res.ok) {
+          message = errorText(json?.error);
+          throw new Error(message);
+        }
+        queue.current.shift();
+        accept(json);
+        if (body.action === "fertilize") notifyAccountChanged();
+        const msg = okText?.(json.gained ?? {});
+        if (msg) say(msg, true);
+      } catch {
+        // Later taps may rely on the rejected action. Don't apply them to a different farm.
+        queue.current.length = 0;
+        setBusy(true);
+        display(confirmed.current);
+        setHarvestFx({});
+        say(message);
+        await refresh();
+        break;
+      }
+    }
+    setBusy(false);
+    if (refreshAfterSave.current) void refresh();
+  }
+
+  function act(body: Mutation["body"], local?: Local, okText?: Mutation["okText"]) {
     const current = viewRef.current;
-    if (!current) return;
-    const bonus = current.data.learningBonus;
+    if (!current || busy) return;
     if (local) {
-      const result = local(current.data.state, clock, bonus);
+      const result = local(current.data.state, serverTime(current, Date.now()), current.data.learningBonus);
       if (!result.ok) {
         say(errorText(result.error));
         return;
@@ -183,43 +271,13 @@ export function FarmGame({ locale }: { locale: Locale }) {
         });
         setHarvestFx((active) => ({ ...active, ...changes }));
       }
-      const next: View = {
-        receivedAt: current.receivedAt,
-        data: { ...current.data, state: result.state, points: current.data.points - (result.pointsSpent ?? 0) },
-      };
-      viewRef.current = next;
-      setView(next);
-      const msg = okText?.(result.gained ?? {});
-      if (msg) say(msg, true);
+      display({ ...current, data: { ...current.data, state: result.state } });
+    } else {
+      // No safe local preview for point spending, purchases or random replacement orders.
+      setBusy(true);
     }
-    pending.current += 1;
-    queue.current = queue.current.then(async () => {
-      try {
-        const res = await fetch("/api/stale-hry/farma", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          say(errorText(json.error));
-          await refresh();
-          return;
-        }
-        if (pending.current === 1 || !local) {
-          const data = json as Payload;
-          const next = { data, receivedAt: Date.now() };
-          viewRef.current = next;
-          setView(next);
-          if (!local) {
-            const msg = okText?.(data.gained ?? {});
-            if (msg) say(msg, true);
-          }
-        }
-        if (body.action === "fertilize") notifyAccountChanged();
-      } catch {
-        say(t.errors.generic);
-        await refresh();
-      } finally {
-        pending.current -= 1;
-      }
-    });
+    readVersion.current++;
+    if (queue.current.push({ body, okText }) === 1) void save();
   }
 
   const header = (
@@ -246,7 +304,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
         {header}
         <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
           <p className="login-prompt-text">{t.loginRequired}</p>
-          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
+          <Link href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/stale-hry/farma` })} className="login-prompt-action">
             {t.login}
           </Link>
         </div>
@@ -257,14 +315,25 @@ export function FarmGame({ locale }: { locale: Locale }) {
     return (
       <div>
         {header}
-        <div className="card idle-game-status text-[var(--muted)]">{t.unavailable}</div>
+        <div className="card idle-game-status flex flex-wrap items-center gap-3 sm:justify-between">
+          <p role="status">{t.unavailable}</p>
+          <button type="button" className="login-prompt-action" onClick={() => { setLoad("loading"); void refresh(); }}>
+            {RETRY[locale]}
+          </button>
+        </div>
       </div>
     );
   }
 
   const { state, points, learningBonus, bonuses } = view.data;
-  const level = levelFromXp(state.xp);
-  const info = view.data.level;
+  const info = levelInfo(state.xp);
+  const { level } = info;
+  const seed = cropDef(picked).level <= level ? picked : "wheat";
+  const price = seedPrice(state, seed);
+  const emptyPlots = state.plots.filter((plot) => !plot).length;
+  const plantCount = Math.min(emptyPlots, price === 0 ? 1 : Math.floor(state.coins / price));
+  const unlocked = CROPS.filter((c) => c.level <= level);
+  const locked = CROPS.filter((c) => c.level > level);
   const capacity = siloCapacity(state);
   const used = stockTotal(state);
   const ripeCount = state.plots.filter((p) => isRipe(p, clock, learningBonus)).length;
@@ -280,6 +349,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
     bonuses.pet > 0 && `🐾 ${fill(t.bonusPet, { n: Math.round(bonuses.pet * 100) })}`,
     bonuses.city > 0 && `🏙️ ${fill(t.bonusCity, { n: Math.round(bonuses.city * 100) })}`,
     (bonuses.event ?? 0) > 0 && `🎉 ${Math.round((bonuses.event ?? 0) * 100)} %`,
+    (bonuses.boost ?? 0) > 0 && `🎮 ${Math.round((bonuses.boost ?? 0) * 100)} %`,
   ].filter((source) => typeof source === "string") : [];
 
   const badge = (n: number) =>
@@ -291,6 +361,46 @@ export function FarmGame({ locale }: { locale: Locale }) {
     { id: "silo", label: t.tabs.silo, n: 0 },
     { id: "orders", label: t.tabs.orders, n: deliverable },
   ];
+
+  const panelProps = (id: Tab) => ({
+    id: `${tabsId}-panel-${id}`,
+    role: "tabpanel",
+    "aria-labelledby": `${tabsId}-tab-${id}`,
+    hidden: tab !== id,
+    tabIndex: 0,
+    "aria-busy": busy,
+  });
+
+  function renderSeed(c: CropDef) {
+    const isLocked = level < c.level;
+    const active = seed === c.id;
+    return (
+      <button
+        key={c.id}
+        type="button"
+        disabled={isLocked}
+        aria-pressed={active}
+        onClick={() => setSeed(c.id)}
+        className="farm-seed"
+      >
+        <span className="farm-seed-art">
+          <Sprite src={itemSprite(c.id)} name={c.id} className="size-full" />
+        </span>
+        <strong className="farm-seed-name">{c.names[locale]}</strong>
+        <span className="farm-seed-meta">
+          {isLocked ? (
+            <span><Ico e="🔒" /> {fill(t.levelNeeded, { n: c.level })}</span>
+          ) : (
+            <>
+              <span><Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{seedPrice(state, c.id)}</span>
+              <span>{formatLeft(growMs(c.id, learningBonus), t)}</span>
+            </>
+          )}
+          {active && <span className="farm-seed-picked" aria-hidden="true">✓</span>}
+        </span>
+      </button>
+    );
+  }
 
   return (
     <div>
@@ -339,13 +449,28 @@ export function FarmGame({ locale }: { locale: Locale }) {
       </div>
 
       <div className="farm-tabs" role="tablist" aria-label={t.title}>
-        {tabs.map((x) => (
+        {tabs.map((x, index) => (
           <button
             key={x.id}
             type="button"
             role="tab"
+            id={`${tabsId}-tab-${x.id}`}
+            aria-controls={`${tabsId}-panel-${x.id}`}
             aria-selected={tab === x.id}
+            tabIndex={tab === x.id ? 0 : -1}
             onClick={() => setTab(x.id)}
+            onKeyDown={(event) => {
+              const last = tabs.length - 1;
+              const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
+                : event.key === "ArrowLeft" ? (index + last) % tabs.length
+                : event.key === "Home" ? 0
+                : event.key === "End" ? last
+                : null;
+              if (next === null) return;
+              event.preventDefault();
+              setTab(tabs[next].id);
+              event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+            }}
           >
             {x.label}
             {badge(x.n)}
@@ -353,50 +478,25 @@ export function FarmGame({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      {tab === "field" && (
-        <div className="farm-field">
+      <div {...panelProps("field")}>
+        {tab === "field" && <div className="farm-field">
           <section className="card farm-seed-panel">
             <h2 className="type-h3">{t.seedsTitle}</h2>
             <p className="mb-3 text-sm text-[var(--muted)]">{t.seedHint}</p>
-            <div className="farm-crop-grid">
-              {CROPS.map((c) => {
-                const locked = level < c.level;
-                const active = seed === c.id;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    disabled={locked}
-                    aria-pressed={active}
-                    onClick={() => setSeed(c.id)}
-                    className="farm-seed"
-                  >
-                    <span className="farm-seed-art">
-                      <Sprite src={CROP_SPRITES.has(c.id) ? `/farm/icons/${c.id}.webp` : undefined} name={c.id} className="size-full" />
-                    </span>
-                    <strong className="farm-seed-name">{c.names[locale]}</strong>
-                    <span className="farm-seed-meta">
-                      {locked ? (
-                        <span><Ico e="🔒" /> {fill(t.levelNeeded, { n: c.level })}</span>
-                      ) : (
-                        <>
-                          <span><Ico e="🪙" /> {c.seed}</span>
-                          <span>{c.minutes >= 60 ? fill(t.hours, { n: +(c.minutes / 60).toFixed(1) }) : fill(t.minutes, { n: c.minutes })}</span>
-                        </>
-                      )}
-                      {active && <span className="farm-seed-picked" aria-hidden="true">✓</span>}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            <div className="farm-crop-grid">{unlocked.map(renderSeed)}</div>
+            {locked.length > 0 && (
+              <details className="farm-locked">
+                <summary><Ico e="🔒" /> {LOCKED_SEEDS[locale]} ({locked.length})</summary>
+                <div className="farm-crop-grid">{locked.map(renderSeed)}</div>
+              </details>
+            )}
           </section>
 
           <section className="card farm-plot-panel" aria-label={t.tabs.field}>
             <div className="farm-actions">
               <button
                 type="button"
-                disabled={ripeCount === 0}
+                disabled={busy || ripeCount === 0}
                 onClick={() => act({ action: "harvestAll" }, (s, n, b) => harvestAll(s, n, b), (g) => fill(t.toast.harvested, { n: g.items ?? 0 }))}
                 className="btn-bouncy accent-fill px-4 py-2 font-bold [--control-accent:var(--game-mint)] disabled:opacity-50"
               >
@@ -404,35 +504,43 @@ export function FarmGame({ locale }: { locale: Locale }) {
               </button>
               <button
                 type="button"
+                disabled={busy || plantCount === 0}
                 onClick={() => act({ action: "plantAll", crop: seed }, (s, n) => plantAll(s, seed, n), () => t.toast.planted)}
                 className="btn-bouncy accent-fill px-4 py-2 font-bold [--control-accent:var(--game-gold)]"
               >
                 <Ico e="🌱" /> {t.plantAll}
+                {plantCount > 0 && <span>{plantCount}× {cropDef(seed).names[locale]} · <Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{plantCount * price}</span>}
               </button>
             </div>
 
+            {emptyPlots > 0 && !plantCount && <p className="mb-2" role="status">{t.errors["not-enough-coins"]}</p>}
             <div className="farm-plot-grid">
               {state.plots.map((plot, i) => {
                 const progress = plotProgress(plot, clock, learningBonus);
                 const stage = stageOf(progress);
                 const effect = harvestFx[i];
                 const ripe = !!plot && progress >= 1;
-                const left = plot ? Math.max(0, (1 - progress) * (cropDef(plot.crop).minutes * 60_000)) / (1 + learningBonus) : 0;
-                const label = !plot ? t.emptyPlot : ripe ? `${cropDef(plot.crop).names[locale]}: ${t.ripe}` : `${cropDef(plot.crop).names[locale]}: ${fill(t.growing, { t: formatLeft(left, t) })}`;
+                const left = plot ? formatLeft((1 - progress) * growMs(plot.crop, learningBonus), t) : "";
+                const cropName = cropDef(plot?.crop ?? seed).names[locale];
+                const label = plot
+                  ? `${cropName}: ${ripe ? t.ripe : fill(t.growing, { t: left })} · ${i + 1}`
+                  : `${t.emptyPlot} ${i + 1} · ${cropName} · ${t.coins}: ${price}`;
                 return (
                   <div key={i} className="relative">
                     <button
                       type="button"
                       aria-label={label}
+                      disabled={busy || (plot ? !ripe : !plantCount)}
                       onClick={() => {
                         if (!plot) {
-                          act({ action: "plant", plot: i, crop: seed }, (s, n) => plant(s, i, seed, n));
+                          act({ action: "plant", plot: i, crop: seed }, (s, n) => plant(s, i, seed, n), () => t.toast.planted);
                         } else if (ripe) {
                           act({ action: "harvest", plot: i }, (s, n, b) => harvest(s, i, n, b), (g) => fill(t.toast.harvested, { n: g.items ?? 1 }));
                         }
                       }}
                       className="farm-plot"
                       data-ripe={ripe || undefined}
+                      data-growing={(!!plot && !ripe) || undefined}
                     >
                       <span className="farm-plot-bed" aria-hidden="true">
                         {plot && (
@@ -444,6 +552,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                             />
                           </span>
                         )}
+                        {plot && !ripe && <span className="farm-plot-progress" aria-hidden style={{ width: `${progress * 100}%` }} />}
                         {effect && (
                           <VoxelBurst key={effect} kind="harvest" className="left-1/2 top-[60%]" onComplete={() => {
                             setHarvestFx((active) => {
@@ -456,18 +565,19 @@ export function FarmGame({ locale }: { locale: Locale }) {
                         )}
                       </span>
                       <span className="farm-plot-label">
-                        <EmojiText text={!plot ? t.emptyPlot : ripe ? `✓ ${t.ripe}` : formatLeft(left, t)} />
+                        {plot ? <>{cropName}<br />{ripe ? `✓ ${t.ripe}` : left}</> : t.emptyPlot}
                       </span>
                     </button>
                     {plot && !ripe && points >= FERTILIZE_POINTS_COST && (
                       <button
                         type="button"
                         title={`${t.fertilize.replace("{n}", String(FERTILIZE_POINTS_COST))}. ${t.fertilizeHint}`}
-                        aria-label={t.fertilize.replace("{n}", String(FERTILIZE_POINTS_COST))}
+                        aria-label={`${fill(t.fertilize, { n: FERTILIZE_POINTS_COST })} · ${cropName} · ${i + 1}`}
+                        disabled={busy}
                         onClick={() => act({ action: "fertilize", plot: i }, undefined, () => t.toast.fertilized)}
-                        className="absolute right-1 top-1 flex size-11 items-center justify-center rounded-full border-2 border-[var(--edge)] bg-[var(--accent-yellow)] text-sm leading-none hover:brightness-110"
+                        className="farm-fertilize flex items-center justify-center border-2 border-[var(--edge)] bg-[var(--accent-yellow)] text-sm leading-none hover:brightness-110"
                       >
-                        <Ico e="⚡" />
+                        <Ico e="⚡" /> {FERTILIZE_POINTS_COST} <Ico e="⭐" />
                       </button>
                     )}
                   </div>
@@ -477,7 +587,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                 <button
                   type="button"
                   onClick={() => act({ action: "buyPlot" }, (s) => buyPlot(s), () => t.toast.bought)}
-                  disabled={level < plotLevel(state.plots.length)}
+                  disabled={busy || level < plotLevel(state.plots.length) || state.coins < plotCost(state.plots.length)}
                   className="farm-plot-buy"
                 >
                   <span className="text-2xl"><Ico e="➕" /></span>
@@ -486,11 +596,11 @@ export function FarmGame({ locale }: { locale: Locale }) {
               )}
             </div>
           </section>
-        </div>
-      )}
+        </div>}
+      </div>
 
-      {tab === "animals" && (
-        <section>
+      <div {...panelProps("animals")}>
+        {tab === "animals" && <section>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
@@ -500,7 +610,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             </div>
             <button
               type="button"
-              disabled={readyAnimals === 0}
+              disabled={busy || readyAnimals === 0}
               onClick={() => act({ action: "collectAll" }, (s, n, b) => collectAll(s, n, b), (g) => fill(t.toast.collected, { n: g.items ?? 0 }))}
               className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
             >
@@ -518,14 +628,14 @@ export function FarmGame({ locale }: { locale: Locale }) {
               const frac = stock && !full ? ((clock - stock.lastCollect) % interval) / interval : full ? 1 : 0;
               const price = animalPrice(a.id, owned);
               return (
-                <article key={a.id} className={`card flex flex-col gap-3 p-4 ${locked ? "opacity-60" : ""}`}>
+                <article key={a.id} className={`card flex flex-col gap-3 p-4 ${locked ? "farm-animal-locked" : ""}`}>
                   <div className="flex items-center gap-3">
-                    <Sprite src={`/farm/animals/${a.id}.webp`} name={a.id} className="h-20 w-20 shrink-0" />
+                    <Sprite src={ANIMAL_SPRITES.has(a.id) ? `/farm/animals/${a.id}.webp` : undefined} name={a.id} className="h-20 w-20 shrink-0" />
                     <div className="min-w-0">
                       <h3 className="font-bold leading-tight">{a.names[locale]}</h3>
                       <p className="text-xs text-[var(--muted)]">{fill(t.owned, { n: owned, max: MAX_ANIMALS_PER_KIND })}</p>
                       <p className="mt-1 flex items-center gap-1 text-xs text-[var(--muted)]">
-                        <Sprite src={`/farm/icons/${a.product}.webp`} name={a.product} className="h-5 w-5" />
+                        <Sprite src={itemSprite(a.product)} name={a.product} className="h-5 w-5" />
                         {fill(t.makes, { name: PRODUCTS.find((p) => p.id === a.product)!.names[locale], t: formatLeft(interval, t) })}
                       </p>
                     </div>
@@ -535,13 +645,14 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       <div className="h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]">
                         <div className="idle-game-meter h-full bg-[var(--accent-yellow)]" style={{ width: `${Math.round(frac * 100)}%` }} />
                       </div>
-                      <p className="mt-1 text-xs text-[var(--muted)]">{ready > 0 ? `${ready}×` : t.nothingYet} · {full ? "" : fill(t.nextIn, { t: formatLeft((1 - frac) * interval, t) })}</p>
+                      <p className="mt-1 text-xs text-[var(--muted)]">{ready > 0 ? `${ready}×` : t.nothingYet}{!full && ` · ${fill(t.nextIn, { t: formatLeft((1 - frac) * interval, t) })}`}</p>
                     </div>
                   )}
                   <div className="mt-auto flex flex-wrap gap-2">
                     {ready > 0 && (
                       <button
                         type="button"
+                        disabled={busy}
                         onClick={() => act({ action: "collect", animal: a.id }, (s, n, b) => collect(s, a.id, n, b), (g) => fill(t.toast.collected, { n: g.items ?? 0 }))}
                         className="btn-bouncy flex-1 accent-fill px-3 py-2 text-sm font-bold"
                       >
@@ -550,7 +661,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                     )}
                     <button
                       type="button"
-                      disabled={locked || owned >= MAX_ANIMALS_PER_KIND || state.coins < price}
+                      disabled={busy || locked || owned >= MAX_ANIMALS_PER_KIND || state.coins < price}
                       onClick={() => act({ action: "buyAnimal", animal: a.id }, undefined, () => t.toast.bought)}
                       className="btn-bouncy flex-1 bg-[var(--surface)] px-3 py-2 text-sm font-bold disabled:opacity-45"
                     >
@@ -561,11 +672,11 @@ export function FarmGame({ locale }: { locale: Locale }) {
               );
             })}
           </div>
-        </section>
-      )}
+        </section>}
+      </div>
 
-      {tab === "silo" && (
-        <section>
+      <div {...panelProps("silo")}>
+        {tab === "silo" && <section>
           <div className="card mb-4 p-4">
             <div className="mb-1 flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm font-semibold tabular-nums">
               <span>{fill(t.siloUsed, { a: used, b: capacity })}</span>
@@ -577,7 +688,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
-                disabled={stockEntries.length === 0}
+                disabled={busy || stockEntries.length === 0}
                 onClick={() => act({ action: "sell", item: "all" }, (s) => sell(s, "all"), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
                 className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
               >
@@ -585,7 +696,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
               </button>
               <button
                 type="button"
-                disabled={state.siloUpgrades >= MAX_SILO_UPGRADES || state.coins < siloUpgradeCost(state.siloUpgrades)}
+                disabled={busy || state.siloUpgrades >= MAX_SILO_UPGRADES || state.coins < siloUpgradeCost(state.siloUpgrades)}
                 onClick={() => act({ action: "upgradeSilo" }, undefined, () => t.toast.upgraded)}
                 className="btn-bouncy bg-[var(--surface)] px-4 py-2 text-sm font-bold disabled:opacity-45"
               >
@@ -599,7 +710,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {stockEntries.map(([id, qty]) => (
                 <div key={id} className="card flex flex-wrap items-center gap-3 p-3">
-                  <Sprite src={`/farm/icons/${id}.webp`} name={id} className="h-14 w-14 shrink-0" />
+                  <Sprite src={itemSprite(id)} name={id} className="h-14 w-14 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="font-bold leading-tight">
                       {itemName(id)} <span className="text-[var(--muted)]">×{qty}</span>
@@ -608,6 +719,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   </div>
                   <button
                     type="button"
+                    disabled={busy}
                     onClick={() => act({ action: "sell", item: id }, (s) => sell(s, id), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
                     className="btn-bouncy shrink-0 accent-fill px-3 py-1.5 text-xs font-bold"
                   >
@@ -617,11 +729,11 @@ export function FarmGame({ locale }: { locale: Locale }) {
               ))}
             </div>
           )}
-        </section>
-      )}
+        </section>}
+      </div>
 
-      {tab === "orders" && (
-        <section>
+      <div {...panelProps("orders")}>
+        {tab === "orders" && <section>
           <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
             {t.ordersTitle}
           </h2>
@@ -637,7 +749,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       const have = state.stock[i.item] ?? 0;
                       return (
                         <li key={i.item} className="flex items-center gap-2">
-                          <Sprite src={`/farm/icons/${i.item}.webp`} name={i.item} className="h-10 w-10 shrink-0" />
+                          <Sprite src={itemSprite(i.item)} name={i.item} className="h-10 w-10 shrink-0" />
                           <span className="min-w-0 flex-1 font-semibold">{itemName(i.item)}</span>
                           <span className={`pill px-2 py-0.5 text-xs ${have >= i.qty ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--surface-muted)]"}`}>
                             {have}/{i.qty}
@@ -651,7 +763,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   </p>
                   <button
                     type="button"
-                    disabled={!ok}
+                    disabled={busy || !ok}
                     onClick={() => act({ action: "deliver", order: o.id }, undefined, (g) => fill(t.toast.delivered, { n: g.coins ?? o.coins }))}
                     className="btn-bouncy mt-auto bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45"
                   >
@@ -661,15 +773,15 @@ export function FarmGame({ locale }: { locale: Locale }) {
               );
             })}
           </div>
-        </section>
-      )}
+        </section>}
+      </div>
 
       <ChallengePanel game="farm" locale={locale} onChange={() => void refresh()} />
 
       {toast && (
         <div
           role="status"
-          className={`pill fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm shadow-lg ${
+          className={`pill pointer-events-none fixed inset-x-0 bottom-6 z-50 mx-auto w-fit px-4 py-2 text-sm shadow-lg ${
             toast.ok ? "accent-fill [--control-accent:var(--accent-green)]" : "bg-[var(--danger-fill)] text-white"
           }`}
         >

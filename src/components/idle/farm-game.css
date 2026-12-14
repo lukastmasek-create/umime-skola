@@ -7,7 +7,14 @@
 .farm-page .game-shell { max-inline-size: 80rem; }
 
 .farm-page .game-page {
-  --farm-gap: clamp(.6rem, 1.4vw, 1rem);
+  --farm-cut: polygon(
+    8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px),
+    0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px
+  );
+  --farm-gap: clamp(.65rem, 1.4vw, 1rem);
   --farm-padding: clamp(.65rem, 1.6vw, 1.15rem);
   --farm-selected: color-mix(in srgb, var(--game-gold) 15%, var(--surface));
 }
@@ -37,43 +44,55 @@
 
 .farm-page .game-page :is(.game-page-toolbar, .fs-bar) > button { margin-inline-start: auto; }
 
-.farm-hero {
+/* One stepped silhouette for both layers of the key panels, including
+   browsers without corner-shape. Keep the controls inside the inset. */
+.farm-page .game-page :is(.farm-hero, .idle-game-status, .farm-hud, .farm-seed-panel, .farm-plot-panel) {
   position: relative;
   isolation: isolate;
-  overflow: clip;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: center;
-  gap: .45rem;
-  margin-block-end: var(--farm-gap);
-  padding: clamp(.85rem, 2.4vw, 2rem);
-  border: 1px solid var(--border-soft);
-  border-block-start: 3px solid var(--idle-accent);
-  border-radius: 10px;
-  corner-shape: notch;
-  background: var(--surface);
-  box-shadow: inset 0 1px #ffffff18, 0 4px var(--game-ink);
+  padding: var(--farm-padding);
+  border: 0;
+  border-radius: 0 !important;
+  clip-path: var(--farm-cut);
+  background: linear-gradient(130deg, var(--idle-accent), var(--border-soft) 46%, var(--edge));
+  box-shadow: none;
 }
 
-.farm-hero::before {
+.farm-page :is(.farm-hero, .idle-game-status, .farm-hud, .farm-seed-panel, .farm-plot-panel)::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 49%;
-  background:
-    linear-gradient(90deg, var(--surface), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--surface) 17%, transparent), color-mix(in srgb, var(--surface) 25%, transparent)),
-    url("/farm/hero.webp") center 48% / cover;
+  inset: 2px;
+  clip-path: var(--farm-cut);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--idle-accent) 8%, var(--surface)), var(--surface) 52%);
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px #00000018;
 }
 
-.farm-hero > * { grid-column: 1; }
+.farm-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem var(--farm-padding);
+  margin-block-end: var(--farm-gap);
+}
+
+/* The barn is at the left of the panorama. Give it its own window
+   instead of fading it out beneath the copy on narrow screens. */
+.farm-hero::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-block-size: clamp(7rem, 12vw, 10.5rem);
+  clip-path: var(--farm-cut);
+  background: var(--surface-muted) url("/farm/hero.webp") 15% 50% / cover no-repeat;
+}
 
 .farm-page .farm-hero h1 {
   display: flex;
   flex-wrap: wrap;
+  align-self: end;
   align-items: center;
   gap: .55rem;
   font-size: var(--type-display);
+  font-weight: 750;
 }
 
 .farm-hero-mark {
@@ -81,10 +100,8 @@
   place-items: center;
   inline-size: 2.6rem;
   aspect-ratio: 1;
-  border: 1px solid var(--idle-accent);
-  border-radius: 6px;
-  corner-shape: notch;
-  background: var(--surface-muted);
+  clip-path: var(--farm-cut);
+  background: var(--farm-selected);
 }
 
 .farm-hero p {
@@ -94,16 +111,13 @@
 }
 
 @media (width < 640px) {
-  .farm-hero { grid-template-columns: minmax(0, 1fr); }
-  .farm-hero::before {
-    inset: 0;
-    background:
-      linear-gradient(100deg, var(--surface) 36%, color-mix(in srgb, var(--surface) 80%, transparent)),
-      url("/farm/hero.webp") center / cover;
-  }
+  .farm-hero { grid-template-columns: fit-content(56%) minmax(0, 1fr); }
+  .farm-page .farm-hero h1 { align-self: center; font-size: var(--type-h1); }
+  .farm-hero-mark { display: none; }
+  .farm-hero::after { grid-row: 1; min-block-size: clamp(4rem, 20vw, 7rem); }
+  .farm-hero p { grid-column: 1 / -1; font-size: var(--type-ui); }
+  .farm-page .idle-game-status .login-prompt-action { inline-size: 100%; }
 }
-
-.farm-page .game-page :is(.farm-hud, .farm-seed-panel, .farm-plot-panel) { padding: var(--farm-padding); }
 
 .farm-hud {
   display: grid;
@@ -137,7 +151,10 @@
 .farm-wallet dt svg { inline-size: 1.1em; block-size: 1.1em; }
 .farm-wallet dd { font-size: var(--type-h4); font-weight: 800; font-variant-numeric: tabular-nums; }
 
+.farm-wallet > div:first-child dd { color: var(--warning-text); }
+.farm-wallet > div:last-child dd { color: var(--info-text); }
 .farm-level { align-content: center; }
+.farm-level strong { color: var(--success-text); }
 
 .farm-level-label {
   display: flex;
@@ -152,11 +169,20 @@
 .farm-level-label span { color: var(--muted); }
 
 .farm-level-meter {
-  block-size: .55rem;
+  position: relative;
+  block-size: .75rem;
   overflow: clip;
   border: 1px solid var(--border-soft);
   border-radius: 4px;
   background: var(--idle-frame);
+}
+
+.farm-level-meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), var(--idle-frame) calc(10% - 2px) 10%);
+  box-shadow: inset 0 2px #ffffff38;
 }
 
 .farm-bonuses {
@@ -205,49 +231,127 @@
 .farm-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .4rem;
+  gap: .55rem;
   margin-block-end: var(--farm-gap);
 }
 
 .farm-tabs > button {
-  padding: .45rem .6rem;
-  border: 1px solid var(--border-soft);
+  min-block-size: 44px;
+  padding: .5rem .6rem;
+  border: 1px solid var(--edge);
   border-radius: 6px;
   corner-shape: notch;
-  background: var(--surface);
-  color: var(--muted);
-  font-weight: 700;
+  background: var(--surface-muted);
+  color: var(--foreground);
+  font-weight: 750;
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px #00000025, 0 3px var(--game-ink);
 }
 
 .farm-tabs > button[aria-selected="true"] {
   border-color: var(--game-gold);
-  background: var(--farm-selected);
-  box-shadow: inset 0 -3px var(--game-gold);
-  color: var(--foreground);
+  background: var(--game-gold);
+  color: #28182d;
+  box-shadow: inset 0 2px #ffffff65, inset 0 -4px #a7520040, 0 3px var(--game-ink);
+}
+
+.farm-tabs > button > span {
+  display: inline-block;
+  min-inline-size: 1.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width < 38rem) {
+  .farm-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .farm-tabs > button { font-size: var(--type-ui); }
+}
+
+.farm-page .game-page :is(button, a, summary, [role="tabpanel"]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.farm-page [role="tabpanel"] h2 {
+  font-size: var(--type-h3);
+  line-height: var(--lh-heading);
+  font-weight: 750;
+  margin-block-end: .25rem;
+}
+
+.farm-page [role="tabpanel"] .farm-animal-locked {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.farm-animal-locked img { filter: saturate(.55); }
+.farm-page .farm-sprite-fallback > svg { max-inline-size: 100%; max-block-size: 100%; }
+
+.farm-page [role="tabpanel"] .btn-bouncy {
+  min-block-size: 44px;
+  font-size: var(--type-ui);
+}
+
+.farm-page [role="tabpanel"] .btn-bouncy:disabled {
+  opacity: 1;
+  background: var(--surface-muted);
+  border: 1px dashed var(--border-soft);
+  color: inherit;
+  box-shadow: none;
+  filter: none;
+  outline: none;
 }
 
 .farm-field { display: grid; align-items: start; gap: var(--farm-gap); }
 
-@media (min-width: 64rem) {
-  .farm-field { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+@media (min-width: 56rem) {
+  .farm-field { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
 
 .farm-crop-grid,
 .farm-plot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: .55rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .65rem;
 }
 
+.farm-plot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 @media (width < 500px) {
-  .farm-tabs,
   .farm-crop-grid,
   .farm-plot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Higher levels unlock up to sixteen seeds. Keep the field within
+   reach on phones while leaving both starting crops fully visible. */
+@media (width < 56rem) {
+  .farm-seed-panel > .farm-crop-grid:has(> :nth-child(5)) {
+    max-block-size: 16rem;
+    overflow-y: auto;
+    margin: -6px;
+    padding: 6px;
+    scrollbar-color: var(--edge) var(--surface);
+  }
+}
+
+.farm-locked { margin-block-start: .65rem; }
+.farm-locked > summary {
+  min-block-size: 44px;
+  padding: .5rem .6rem;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: var(--type-ui);
+  font-weight: 700;
+}
+.farm-locked > summary::marker { color: var(--idle-accent); }
+.farm-locked[open] > summary { margin-block-end: .55rem; }
+.farm-locked > summary:hover { color: var(--foreground); }
+
 .farm-seed {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
   align-items: center;
   gap: .3rem .45rem;
   min-block-size: 44px;
@@ -258,7 +362,7 @@
   background: var(--surface-muted);
   color: var(--foreground);
   font-size: var(--type-ui);
-  text-align: start;
+  text-align: center;
   text-wrap: wrap;
   box-shadow: inset 0 1px #ffffff18, 0 3px var(--game-ink);
 }
@@ -266,7 +370,7 @@
 .farm-seed-art {
   display: grid;
   place-items: center;
-  inline-size: 2.45rem;
+  inline-size: 2.65rem;
   aspect-ratio: 1;
   border-radius: 5px;
   background: color-mix(in srgb, var(--idle-accent) 15%, var(--surface));
@@ -279,13 +383,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: .1rem .5rem;
+  justify-content: center;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   line-height: var(--lh-snug);
 }
 
 .farm-seed-meta svg { inline-size: 1.05em; block-size: 1.05em; vertical-align: -.2em; }
-.farm-seed-picked { margin-inline-start: auto; color: var(--warning-text); font-weight: 800; }
+.farm-seed-picked { color: var(--warning-text); font-weight: 800; }
 
 .farm-seed:disabled {
   border-style: dashed;
@@ -299,20 +404,18 @@
 .farm-seed[aria-pressed="true"] {
   border-color: var(--game-gold);
   background: var(--farm-selected);
-  box-shadow: inset 0 -3px var(--game-gold), 0 3px var(--game-ink);
+  box-shadow: inset 0 0 0 1px var(--game-gold), inset 0 -3px var(--game-gold), 0 3px var(--game-ink);
 }
 
+.farm-seed[aria-pressed="true"] .farm-seed-art { background: color-mix(in srgb, var(--game-gold) 22%, var(--surface)); }
+
 @media (width < 500px) {
-  .farm-seed {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    padding-inline: .45rem;
-  }
-  .farm-seed-art { inline-size: 1.95rem; }
+  .farm-seed { padding-inline: .35rem; }
+  .farm-seed-art { inline-size: 2rem; }
 }
 
 @media (width < 360px) {
-  .farm-page .game-page .farm-seed-panel { padding-inline: .5rem; }
+  .farm-page .game-page :is(.farm-seed-panel, .farm-plot-panel) { padding-inline: .5rem; }
   .farm-crop-grid { gap: .45rem; }
   .farm-seed:disabled .farm-seed-meta svg { display: none; }
 }
@@ -321,14 +424,28 @@
   border-color: var(--focus-ring);
 }
 
-.farm-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-end: .8rem; }
+.farm-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block-end: .8rem; }
 .farm-actions > button { flex: 1 1 9rem; min-block-size: 44px; }
+.farm-actions > button > span {
+  display: block;
+  margin-block-start: .2rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* An optional fertilizer action lives below its plot, never over the
+   crop, growing meter or timer, even in a two-column phone layout. */
+.farm-plot-grid > div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-inline-size: 0;
+  row-gap: .35rem;
+}
 
 .farm-page .farm-plot,
 .farm-plot-buy {
   display: grid;
   inline-size: 100%;
-  block-size: 100%;
   border: 1px solid var(--border-soft);
   border-radius: 8px;
   corner-shape: notch;
@@ -336,49 +453,115 @@
   box-shadow: 0 3px var(--game-ink);
 }
 
-.farm-plot { grid-template-rows: minmax(0, 1fr) auto; }
-.farm-page .farm-plot[data-ripe] { border-color: var(--idle-accent); }
+.farm-plot {
+  grid-template-rows: auto 1fr;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.farm-page .farm-plot[data-ripe] {
+  border-color: var(--idle-accent);
+  box-shadow: 0 0 0 1px var(--idle-accent), 0 3px var(--game-ink);
+}
+
+.farm-page .farm-plot[data-growing] {
+  opacity: 1;
+  cursor: default;
+}
 
 .farm-plot-bed {
   position: relative;
-  min-block-size: 3.75rem;
-  aspect-ratio: 1.5;
+  block-size: clamp(5.5rem, 10vw, 8rem);
   inline-size: 100%;
   background:
     url("/farm/soil.webp") center / contain no-repeat,
-    radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--idle-accent) 25%, var(--surface-muted)), var(--surface-muted));
+    linear-gradient(to top, color-mix(in srgb, var(--idle-accent) 24%, transparent) 39%, transparent 39%),
+    radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--game-sky) 30%, var(--surface-muted)), var(--surface-muted));
 }
 
+.farm-plot[data-growing] .farm-plot-bed::after,
+.farm-plot-progress {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: .35rem;
+  background: var(--idle-frame);
+}
+
+.farm-plot[data-growing] .farm-plot-bed::after { content: ""; }
+.farm-plot-progress { z-index: 1; background: var(--idle-accent); }
+
 .farm-plot-label {
-  padding: .35rem .5rem;
-  background: var(--surface);
-  color: var(--foreground);
+  align-content: center;
+  padding: .4rem .35rem;
+  font-size: var(--type-ui);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: var(--lh-snug);
 }
 
-.farm-plot[data-ripe] .farm-plot-label { color: var(--success-text); }
+.farm-plot[data-ripe] .farm-plot-label {
+  background: var(--game-mint);
+  color: #0c3034;
+}
+
+.farm-page .farm-fertilize {
+  min-block-size: 44px;
+  gap: .25rem;
+  padding: .3rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--farm-selected);
+  box-shadow: inset 0 2px #ffffff18, 0 2px var(--game-ink);
+  color: var(--warning-text);
+  font: 800 var(--type-ui)/var(--lh-snug) var(--font-copy);
+}
+
+.farm-fertilize svg { inline-size: 1.15em; block-size: 1.15em; }
+.farm-page .farm-fertilize:is(:hover, :focus-visible) { border-color: var(--game-gold); }
 
 .farm-plot-buy {
   place-content: center;
   gap: .25rem;
-  min-block-size: 6rem;
-  padding: .55rem;
+  min-block-size: 44px;
+  padding: .45rem;
   border-style: dashed;
   background: var(--surface-muted);
   color: var(--foreground);
+  font-size: var(--type-ui);
   font-weight: 700;
 }
 
-.farm-plot-buy:disabled { color: var(--muted); }
+/* A new row starts with a single wide purchase action. */
+@media (width >= 500px) {
+  .farm-plot-buy:nth-child(3n + 1) { grid-column: 1 / -1; grid-auto-flow: column; align-items: center; }
+}
+@media (width < 500px) {
+  .farm-plot-buy:nth-child(odd) { grid-column: 1 / -1; grid-auto-flow: column; align-items: center; }
+}
+.farm-plot-buy:disabled { color: var(--muted); box-shadow: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .farm-seed:enabled {
+  :root:not([data-motion="off"]) .persistent-game .farm-plot:disabled { transform: none; }
+  :root:not([data-motion="off"]) :is(.farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize):enabled {
     transition: translate var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) .farm-seed:enabled:hover { translate: 0 var(--lift-sm); }
+    :root:not([data-motion="off"]) :is(.farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize):enabled:hover {
+      translate: 0 var(--lift-sm);
+    }
   }
-  :root:not([data-motion="off"]) .farm-seed:enabled:active { translate: 0 var(--press-y); }
+  :root:not([data-motion="off"]) :is(.farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize):enabled:active {
+    translate: 0 var(--press-y);
+  }
+}
+
+@media (forced-colors: active) {
+  .farm-page .game-page :is(.farm-hero, .idle-game-status, .farm-hud, .farm-seed-panel, .farm-plot-panel) {
+    clip-path: none;
+    border: 1px solid CanvasText;
+  }
+  .farm-page :is(.farm-tabs > button[aria-selected="true"], .farm-seed[aria-pressed="true"], .farm-plot[data-ripe]) {
+    border: 3px double Highlight;
+  }
+  .farm-plot-progress { background: Highlight; }
 }

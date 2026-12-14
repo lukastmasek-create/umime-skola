@@ -128,24 +128,27 @@ export async function GET() {
   if (!userId) return NextResponse.json({ error: "login-required" }, { status: 401 });
 
   try {
-    const now = Date.now();
-    const [row, user, bonus] = await Promise.all([
-      prisma.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } }),
-      prisma.user.findUnique({ where: { id: userId }, select: { points: true } }),
-      speedBonusFor(userId, now),
-    ]);
-    const loaded = row ? normalizeState(row.data, now) : emptyState(now);
-    const state = fillOrders({ ...loaded, lastSeen: now });
-    // Zakázky se losují náhodně, proto je ukládáme hned, ať je akce později najdou.
-    if (!row || state.orders.length !== loaded.orders.length) {
-      const data = state as unknown as Prisma.InputJsonValue;
-      await prisma.idleState.upsert({
-        where: { userId_game: { userId, game: GAME } },
-        create: { userId, game: GAME, data },
-        update: { data },
-      });
+    const bonuses = speedBonusFor(userId, Date.now());
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const [row, user, bonus] = await Promise.all([
+        prisma.idleState.findUnique({ where: { userId_game: { userId, game: GAME } } }),
+        prisma.user.findUnique({ where: { id: userId }, select: { points: true } }),
+        bonuses,
+      ]);
+      const now = Date.now();
+      const loaded = row ? normalizeState(row.data, now) : emptyState(now);
+      const state = fillOrders({ ...loaded, lastSeen: now });
+      if (!row || state.orders.length !== loaded.orders.length) {
+        // Zakázky jsou náhodné. Když mezitím uložila stav jiná záložka, načteme její verzi.
+        const data = state as unknown as Prisma.InputJsonValue;
+        const saved = row
+          ? await prisma.idleState.updateMany({ where: { id: row.id, updatedAt: row.updatedAt }, data: { data } })
+          : await prisma.idleState.createMany({ data: [{ userId, game: GAME, data }], skipDuplicates: true });
+        if (saved.count === 0) continue;
+      }
+      return NextResponse.json(payload(state, user?.points ?? 0, bonus, now));
     }
-    return NextResponse.json(payload(state, user?.points ?? 0, bonus, now));
+    return NextResponse.json({ error: "conflict" }, { status: 409 });
   } catch (error) {
     console.error("farma GET failed", error);
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
@@ -157,7 +160,10 @@ export async function POST(request: Request) {
   const userId = session?.user?.id;
   if (!userId) return NextResponse.json({ error: "login-required" }, { status: 401 });
 
-  const body = (await request.json().catch(() => ({}))) as Body;
+  const body: Body | null = await request.json().catch(() => null);
+  if (!body || typeof body.action !== "string") {
+    return NextResponse.json({ error: "bad-request" }, { status: 400 });
+  }
 
   try {
     const now = Date.now();

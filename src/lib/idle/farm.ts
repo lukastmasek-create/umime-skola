@@ -201,6 +201,13 @@ export const plotLevel = (plotCount: number) => 2 + Math.floor((plotCount - STAR
 export const animalPrice = (id: AnimalId, owned: number) => Math.round(animalDef(id).cost * Math.pow(1.45, owned));
 export const stockTotal = (state: FarmState) => Object.values(state.stock).reduce((a, b) => a + (b ?? 0), 0);
 
+// Když už není za co sázet ani co sklidit, vyzvednout nebo prodat, pomůže jedno semínko pšenice.
+export function seedPrice(state: FarmState, crop: CropId): number {
+  const price = cropDef(crop).seed;
+  if (crop !== "wheat" || state.coins >= price || state.plots.some(Boolean) || stockTotal(state) > 0) return price;
+  return Object.values(state.animals).some((animal) => animal && animal.count > 0) ? price : 0;
+}
+
 // --- Čas ---
 
 export function growMs(crop: CropId, learningBonus: number): number {
@@ -347,10 +354,11 @@ export function plant(state: FarmState, plotIdx: unknown, crop: unknown, now: nu
   const def = cropDef(crop);
   if (levelFromXp(state.xp) < def.level) return fail("level-too-low");
   if (state.plots[i]) return fail("plot-occupied");
-  if (state.coins < def.seed) return fail("not-enough-coins");
+  const price = seedPrice(state, crop);
+  if (state.coins < price) return fail("not-enough-coins");
   const plots = [...state.plots];
   plots[i] = { crop, plantedAt: now };
-  return { ok: true, state: { ...state, coins: state.coins - def.seed, plots } };
+  return { ok: true, state: { ...state, coins: state.coins - price, plots } };
 }
 
 // Zasadí vybranou plodinu na všechny volné záhony, na které stačí mince.
@@ -358,14 +366,16 @@ export function plantAll(state: FarmState, crop: unknown, now: number): ActionRe
   if (!isCrop(crop)) return fail("bad-request");
   const def = cropDef(crop);
   if (levelFromXp(state.xp) < def.level) return fail("level-too-low");
+  const price = seedPrice(state, crop);
   const plots = [...state.plots];
   let coins = state.coins;
   let planted = 0;
   for (let i = 0; i < plots.length; i++) {
-    if (plots[i] || coins < def.seed) continue;
+    if (plots[i] || coins < price) continue;
     plots[i] = { crop, plantedAt: now };
-    coins -= def.seed;
+    coins -= price;
     planted++;
+    if (price === 0) break;
   }
   if (planted === 0) return fail(state.plots.every((p) => p) ? "plot-occupied" : "not-enough-coins");
   return { ok: true, state: { ...state, coins, plots } };
@@ -399,7 +409,10 @@ export function harvestAll(state: FarmState, now: number, bonus: number): Action
       cur = r.state;
       items++;
       xp += r.gained?.xp ?? 0;
-    } else lastError = r.error;
+    } else {
+      lastError = r.error;
+      if (lastError === "silo-full") break;
+    }
   }
   return items === 0 ? fail(lastError) : { ok: true, state: cur, gained: { items, xp } };
 }
@@ -477,7 +490,10 @@ export function collectAll(state: FarmState, now: number, bonus: number): Action
       cur = r.state;
       items += r.gained?.items ?? 0;
       xp += r.gained?.xp ?? 0;
-    } else lastError = r.error;
+    } else {
+      lastError = r.error;
+      if (lastError === "silo-full") break;
+    }
   }
   return items === 0 ? fail(lastError) : { ok: true, state: cur, gained: { items, xp } };
 }
