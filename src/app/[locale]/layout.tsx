@@ -16,7 +16,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { HeaderAccount } from "@/components/HeaderAccount";
 import { ReturnNudge } from "@/components/ReturnNudge";
 import { SiteLogo } from "@/components/SiteLogo";
-import { SketchIcon } from "@/components/SketchIcons";
+import { PageGuide } from "@/components/HomeGuide";
 import { HeaderScroll } from "@/components/HeaderScroll";
 import { GlobalShortcuts } from "@/components/GlobalShortcuts";
 import { CookieNotice } from "@/components/CookieNotice";
@@ -30,7 +30,7 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme-init-script";
 import { ParentalGuard } from "@/components/ParentalGuard";
 import { getContactText } from "@/i18n/contact";
 import { getHomeText } from "@/i18n/home";
-import { PixelGround, PixelSeam, PixelSky } from "@/components/HomePixelScene";
+import { PixelSky } from "@/components/HomePixelScene";
 import { FooterScene } from "@/components/FooterScene";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, getFooterLinks } from "@/i18n/legal";
 import { SITE_URL } from "@/lib/seo";
@@ -116,6 +116,7 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
   const groups = getNavigationGroups(locale, dict);
   const home = getHomeText(locale);
+  const footer = getFooterLinks(locale);
   const menuText = { menu: home.menu, closeMenu: home.closeMenu, languages: home.languages };
 
   const navLink =
@@ -175,58 +176,40 @@ export default async function LocaleLayout({
           <ReturnNudge locale={locale as Locale}>{children}</ReturnNudge>
         </main>
         <footer className="site-footer chrome-px relative">
-          <PixelSeam seed={47} className="sf-seam" />
-          <PixelSky seed={47} moon="moon" className="chrome-sky" />
-          <div className="sf-wrap mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="sf-panel">
-              <div className="sf-brand">
-                <Link href={`/${locale}`} aria-label="Učíme se hrou" className="sf-logo"><SiteLogo /></Link>
-                <Link href={`/${locale}/pro`} className="sf-shop">{dict.nav.shop} <span aria-hidden>↗</span></Link>
-              </div>
-              <nav className="sf-links" aria-label={SITE_INFO_LINKS[locale]}>
-                <Link href={`/${locale}/o-nas`} className="footer-link">
-                  <SketchIcon kind="info" size={16} className="sketch-chip-ico" />
-                  {home.about.title}
-                </Link>
-                <Link href={`/${locale}/kontakt`} className="footer-link">
-                  <SketchIcon kind="mail" size={16} className="sketch-chip-ico" />
-                  {getContactText(locale as Locale).nav}
-                </Link>
-                <Link href={`/${locale}/ochrana-soukromi`} className="footer-link">
-                  <SketchIcon kind="shield" size={16} className="sketch-chip-ico" />
-                  {getFooterLinks(locale as Locale).privacy}
-                </Link>
-                <Link href={`/${locale}/podminky`} className="footer-link">
-                  <SketchIcon kind="scroll" size={16} className="sketch-chip-ico" />
-                  {getFooterLinks(locale as Locale).terms}
-                </Link>
-                <Link href={`/${locale}/zasady-cookies`} className="footer-link">
-                  <SketchIcon kind="info" size={16} className="sketch-chip-ico" />
-                  {getFooterLinks(locale as Locale).cookies}
-                </Link>
-                <CookieNotice locale={locale as Locale} />
-              </nav>
-              <div className="sf-contact">
-                <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link">
-                  <SketchIcon kind="mail" size={16} className="sketch-chip-ico" />
-                  <span>{CONTACT_EMAIL.slice(0, CONTACT_EMAIL_BREAK)}<wbr />{CONTACT_EMAIL.slice(CONTACT_EMAIL_BREAK)}</span>
-                </a>
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
-                  <SketchIcon kind="camera" size={16} className="sketch-chip-ico" />
-                  <span>
-                    Instagram @{INSTAGRAM_HANDLE} <span aria-hidden="true">↗</span>
-                    <span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span>
-                  </span>
-                </a>
-                <a href="#page-top" className="footer-link">
-                  <span className="sketch-chip-ico" aria-hidden>↑</span>
-                  {BACK_TO_TOP[locale]}
-                </a>
+          <FooterScene />
+          <span className="sf-stripe-shade" aria-hidden="true" />
+          <div className="sf-panel">
+            <div className="sf-brand">
+              <Link href={`/${locale}`} aria-label="Učíme se hrou" className="sf-logo"><SiteLogo /></Link>
+              <div className="sf-tools">
+                <Link href={`/${locale}/pro`} className="footer-link sf-shop">{dict.nav.shop}</Link>
+                <PageGuide locale={locale} />
               </div>
             </div>
+            <nav className="sf-links" aria-label={SITE_INFO_LINKS[locale]}>
+              <Link href={`/${locale}/o-nas`} className="footer-link">{home.about.title}</Link>
+              <Link href={`/${locale}/kontakt`} className="footer-link">{getContactText(locale).nav}</Link>
+              <Link href={`/${locale}/ochrana-soukromi`} className="footer-link">{footer.privacy}</Link>
+              <Link href={`/${locale}/podminky`} className="footer-link">{footer.terms}</Link>
+              <Link href={`/${locale}/zasady-cookies`} className="footer-link">{footer.cookies}</Link>
+              <CookieNotice locale={locale} />
+            </nav>
+            <div className="sf-contact">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link">
+                <span>{CONTACT_EMAIL.slice(0, CONTACT_EMAIL_BREAK)}<wbr />{CONTACT_EMAIL.slice(CONTACT_EMAIL_BREAK)}</span>
+              </a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
+                <span>
+                  Instagram @{INSTAGRAM_HANDLE}
+                  <span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span>
+                </span>
+              </a>
+              <a href="#page-top" className="footer-link sf-top">
+                <span aria-hidden="true">↑</span>
+                {BACK_TO_TOP[locale]}
+              </a>
+            </div>
           </div>
-          <FooterScene />
-          <PixelGround kind="forest" seed={77} className="sf-ground" bare />
           <p className="sf-copy">
             &copy; {new Date().getFullYear()} {dict.footer.rights}
           </p>

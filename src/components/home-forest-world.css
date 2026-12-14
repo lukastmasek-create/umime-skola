@@ -104,21 +104,6 @@
 body:has(> main.world > .home-landscape) {
   --journey-lake: url("/home/profil/lantern-lake-v1.webp");
 }
-/* Carry the lake into the footer with reflections and plants along the edges. */
-body:has(> main.world > .home-landscape) > footer.site-footer.chrome-px {
-  background:
-    linear-gradient(#101e2d, #101e2d00 clamp(1.75rem, 5vw, 4rem), #08162480),
-    url("/home/journey/shoreline.webp") left bottom / clamp(7rem, 18vw, 20rem) auto no-repeat,
-    url("/home/journey/rocks.webp") right bottom / clamp(5.5rem, 14vw, 15rem) auto no-repeat,
-    url("/home/journey/reflections.webp") center top / min(100%, 72rem) auto no-repeat,
-    linear-gradient(#101e2d, #102637 48%, #0d1c2a) !important;
-}
-body:has(.home-landscape) > .site-footer .sf-wrap {
-  max-width: var(--journey-width);
-  padding-inline: var(--journey-gutter);
-  padding-top: clamp(2rem, 4.5vw, 5.25rem);
-}
-body:has(.home-landscape) > footer.site-footer.chrome-px :is(.sf-scene, .chrome-sky, .sf-ground) { display: none; }
 @media (max-width: 760px) {
   body:has(> main.world > .home-landscape) { --journey-lake: url("/home/profil/lantern-lake-v1-small.webp"); }
 }

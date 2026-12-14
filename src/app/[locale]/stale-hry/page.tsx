@@ -86,7 +86,7 @@ export default async function IdleGamesPage({
 
           <section aria-labelledby="game-worlds">
             <div className="atlas-key">
-              <h2 id="game-worlds" className="game-library-section-title">{worlds[locale]}</h2>
+              <h2 id="game-worlds" tabIndex={-1} className="game-library-section-title">{worlds[locale]}</h2>
               <span className="atlas-route" aria-hidden />
               <span className="atlas-mode" aria-hidden>
                 {solo[locale]}

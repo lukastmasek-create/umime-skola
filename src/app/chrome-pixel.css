@@ -18,7 +18,13 @@
   --cp-ctl: var(--cp-frame), var(--cp-bevel), 0 4px 0 0 rgba(4, 6, 18, 0.55);
   /* pressed: the face sinks into its ink shadow (shadow 4px -> 1px while it moves down) */
   --cp-ctl-down: var(--cp-frame), inset 0 2px 0 0 var(--cp-lo), inset 0 -1px 0 0 var(--cp-hi), 0 1px 0 0 rgba(4, 6, 18, 0.55);
-  --cp-stripe: linear-gradient(90deg, #ffd86b 0 25%, #ff8a6b 25% 50%, #ff8fd0 50% 75%, #8fd0ff 75%);
+  /* Header and footer repeat the four face colors in public/brand/ikona.svg. */
+  --cp-stripe: linear-gradient(90deg, #3248f0 0 25%, #ff5a3c 25% 50%, #ffc933 50% 75%, #17a864 75%);
+  --chrome-ease: var(--ease-out, cubic-bezier(0.2, 0.8, 0.25, 1));
+  --chrome-speed: var(--dur-fast, 160ms);
+  --chrome-group-color: #8fd0ff;
+  --chrome-rail-face: linear-gradient(170deg, #253d5eea, #101c34f5 76%);
+  --chrome-rail-shadow: inset 0 2px #c5dcff24, 0 4px #0e1a31, 0 6px #050c1f, 0 9px 16px #03081690;
 
   /* tokeny pro vnořené komponenty (jazyk, účet, menu, rozbalovací panely) */
   color-scheme: dark;
@@ -51,17 +57,11 @@
 /* ---------------------------------------------------------------- hlavička */
 .site-header.chrome-px {
   font-family: var(--font-copy);
-  /* Match the four face colors in public/brand/ikona.svg. */
-  --cp-stripe: linear-gradient(90deg, #3248f0 0 25%, #ff5a3c 25% 50%, #ffc933 50% 75%, #17a864 75%);
-  /* follow the shared motion tokens in smooth-motion.css */
-  --chrome-ease: var(--ease-out, cubic-bezier(0.2, 0.8, 0.25, 1));
-  --chrome-speed: var(--dur-fast, 160ms);
   --chrome-menu-radius: 16px;
   --chrome-menu-edge: #40558a;
   --chrome-menu-ink: #0c1830;
   --chrome-menu-hover: #23375d;
   --chrome-menu-height: calc(100dvh - 7rem);
-  --chrome-group-color: #8fd0ff;
   --header-shade: #07142a22;
   --header-art: url("/brand/header-mountains-mobile.webp");
   background-color: #101932 !important;
@@ -82,7 +82,7 @@
   background-size: 280px 100%;
   pointer-events: none;
 }
-.site-header-underline-shade {
+:is(.site-header-underline-shade, .sf-stripe-shade) {
   position: absolute;
   inset: 0;
   background: var(--cp-edge);
@@ -91,7 +91,7 @@
 }
 
 @supports (animation-timeline: scroll()) {
-  .site-header-underline-shade {
+  :is(.site-header-underline-shade, .sf-stripe-shade) {
     animation: site-underline-progress linear both;
     animation-timeline: scroll(root block);
   }
@@ -102,9 +102,9 @@
 }
 
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
-  .site-header-underline-shade { display: none; }
+  :is(.site-header-underline-shade, .sf-stripe-shade) { display: none; }
 }
-:root[data-motion="off"] .site-header-underline-shade { display: none; }
+:root[data-motion="off"] :is(.site-header-underline-shade, .sf-stripe-shade) { display: none; }
 
 .site-header.chrome-px[data-scrolled] {
   --header-shade: #07142a65;
@@ -114,8 +114,8 @@
 .site-header.chrome-px .chrome-sky .hps-tw { animation: none; will-change: auto; }
 .site-header.chrome-px .site-logo::after { content: none; }
 
-/* The header and its menu share the dashboard's navy keys and the hero's bevel. */
-.site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger) {
+/* Shared header and footer keys use the same inset face, depth and motion. */
+:is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .menu-card-trigger, .footer-link) {
   --header-accent: var(--chrome-group-color);
   --header-face: #102940;
   --header-top: color-mix(in srgb, var(--header-accent) 15%, var(--header-face));
@@ -127,7 +127,7 @@
   transition: none;
 }
 
-.site-header.chrome-px .chrome-header-action::before,
+:is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .footer-link)::before,
 .site-header.chrome-px .menu-card-trigger {
   border: 1px solid var(--header-border, var(--header-rim));
   border-radius: 7px;
@@ -141,14 +141,14 @@
 }
 
 /* Inset the painted face while the whole control remains clickable. */
-.site-header.chrome-px .chrome-header-action::before {
+:is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .footer-link)::before {
   content: "";
   position: absolute;
   inset: 5px 2px;
   z-index: -1;
   pointer-events: none;
 }
-.site-header.chrome-px .chrome-header-action {
+:is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .footer-link) {
   position: relative;
   isolation: isolate;
   border: 0;
@@ -168,7 +168,8 @@
   display: inline-flex;
   flex: none;
 }
-.site-header.chrome-px .header-shop {
+.site-header.chrome-px .header-shop,
+.site-footer.chrome-px .sf-shop {
   --header-accent: #ffc933;
   color: #ffdf87;
 }
@@ -178,7 +179,7 @@
   --header-rim: #c7b6ff;
   font-weight: 800;
 }
-.site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger)[aria-expanded="true"] {
+:is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .menu-card-trigger, .footer-link)[aria-expanded="true"] {
   --header-face: #233d59;
   --header-rim: var(--header-accent);
   --header-depth: 2px;
@@ -192,12 +193,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):hover {
+  :is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .menu-card-trigger, .footer-link):hover {
     --header-highlight: #ffffff80;
     --header-border: color-mix(in srgb, var(--header-rim), #fff2d4 45%);
   }
 }
-.site-header.chrome-px .chrome-header-action:active::before,
+:is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .footer-link):active::before,
 .site-header.chrome-px .menu-card-trigger:active {
   box-shadow: inset 0 2px #07122666, inset 0 -1px #ffffff26, 0 1px var(--header-wall), 0 2px #071226;
 }
@@ -456,28 +457,28 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) .site-header.chrome-px .chrome-header-action::before {
+  html:not([data-motion="off"]) :is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .footer-link)::before {
     transition: border-color var(--chrome-speed) var(--chrome-ease), box-shadow var(--chrome-speed) var(--chrome-ease);
   }
-  html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger) {
+  html:not([data-motion="off"]) :is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .menu-card-trigger, .footer-link) {
     transition: translate var(--chrome-speed) var(--chrome-ease),
       border-color var(--chrome-speed) ease, color var(--chrome-speed) ease,
       box-shadow var(--chrome-speed) var(--chrome-ease);
   }
 
-  html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):focus-visible:where(:not([aria-expanded="true"])) {
+  html:not([data-motion="off"]) :is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .menu-card-trigger, .footer-link):focus-visible:where(:not([aria-expanded="true"])) {
     --header-depth: var(--header-hover-depth, 6px);
     translate: 0 -2px;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):hover:where(:not([aria-expanded="true"])) {
+    html:not([data-motion="off"]) :is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .menu-card-trigger, .footer-link):hover:where(:not([aria-expanded="true"])) {
       --header-depth: var(--header-hover-depth, 6px);
       translate: 0 -2px;
     }
   }
 
-  html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-header-action, .menu-card-trigger):active {
+  html:not([data-motion="off"]) :is(.site-header, .site-footer).chrome-px :is(.chrome-header-action, .menu-card-trigger, .footer-link):active {
     translate: 0 3px;
     transition-duration: var(--dur-press, 90ms);
     transition-timing-function: var(--ease-press, ease-out);
@@ -507,149 +508,121 @@
 
 /* ---------------------------------------------------------------- patička */
 body > footer.site-footer.chrome-px {
-  padding: 0 !important;
-  background: linear-gradient(#0e1430 0 18%, #101a3c 18% 42%, #142048 42% 68%, #182754 68%) !important;
-  background-size: auto !important;
-  border-top: 0 !important;
-  box-shadow: 0 -3px 0 0 var(--cp-edge);
-  color: var(--muted);
-  overflow: hidden;
-  isolation: isolate;
+  container: site-footer / inline-size;
+  padding: 0;
+  background: #101932 !important;
+  box-shadow: 0 -3px var(--cp-edge);
+  overflow: clip;
 }
-.sf-scene {
-  position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background-image: var(--scene);
-  background-size: cover; background-position: center 70%; background-repeat: no-repeat; opacity: .9;
-  -webkit-mask-image: linear-gradient(#0009, #000 25%);
-  mask-image: linear-gradient(#0009, #000 25%);
+.sf-scene,
+.sf-scene::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
-@media (max-width: 1023px) and (orientation: portrait) {
-  .sf-scene { background-image: var(--scene-m, var(--scene)); }
+.sf-scene { z-index: -1; }
+.sf-scene img { object-fit: cover; object-position: 50% 34%; }
+.sf-scene::after {
+  content: "";
+  background: linear-gradient(#07142a22, #07142a0d 52%, #07142ac9);
 }
-/* The winter scene already includes its own ground. */
-:where(body:not(:has(> main.world > :is(.profile-page, .dash)))) .sf-scene--christmas + .sf-ground { display: none; }
 
 body > footer.site-footer.chrome-px::before {
-  content: ""; display: block; position: absolute; inset: 0 0 auto; top: 0; width: auto; height: 3px;
-  background: var(--cp-stripe); background-size: 280px 3px; box-shadow: none; z-index: 2;
+  height: 3px;
+  background: var(--cp-stripe) repeat-x 0 0 / 280px 3px;
 }
-.site-footer.chrome-px .hps-moon { top: 40px; right: 5%; }
-.sf-wrap { position: relative; z-index: 1; padding-top: 4.5rem; }
-body:has(> main.world > .dash) > .site-footer .sf-wrap { padding-top: 1.5rem; }
+.site-footer .sf-stripe-shade { inset: 0 0 auto; height: 3px; pointer-events: none; }
 
 .sf-panel {
-  position: relative;
-  padding: clamp(22px, 3vw, 34px);
-  border-radius: 18px;
-  background-color: color-mix(in srgb, var(--cp-panel) 75%, transparent);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 2px, transparent 2px);
-  background-size: 16px 16px;
-  box-shadow: var(--cp-frame), inset 0 3px 0 0 var(--cp-hi), inset 0 -4px 0 0 var(--cp-lo), 0 10px 0 0 rgba(4, 6, 18, 0.55);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  max-inline-size: 90rem;
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 3.2vw, 3.5rem) 1.15rem;
+  padding-inline: max(clamp(12px, 1.8vw, 28px), env(safe-area-inset-left))
+    max(clamp(12px, 1.8vw, 28px), env(safe-area-inset-right));
 }
-.sf-panel::after {
-  content: ""; position: absolute; inset: 6px; border-radius: 13px; pointer-events: none;
-  border: 1px solid #7a8ad253;
+.sf-brand,
+.sf-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-inline-size: 0;
 }
-.sf-panel > * { position: relative; z-index: 1; }
-
-.sf-brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.sf-brand { align-content: center; }
 .sf-logo {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-inline-size: 44px; min-block-size: 44px;
-  filter: drop-shadow(3px 3px 0 #000);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: min(100%, clamp(12rem, 21vw, 300px));
+  min-block-size: 44px;
+  filter: drop-shadow(0 3px 1px #050c1f);
 }
-.sf-shop {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px;
-  border-radius: 10px; background: var(--cp-blue); color: #fff;
-  font-family: var(--font-body), system-ui, sans-serif; font-size: 1rem; font-weight: 700;
-  box-shadow: var(--cp-frame), inset 3px 3px 0 rgba(255, 255, 255, 0.28), inset -3px -3px 0 rgba(0, 0, 0, 0.3), 0 5px 0 0 rgba(4, 6, 18, 0.55);
-  margin: 3px;
-}
-.sf-shop:hover { background-color: #495ae0; }
-.sf-shop:active {
-  box-shadow: var(--cp-frame), inset 3px 3px 0 rgba(0, 0, 0, 0.26), inset -3px -3px 0 rgba(255, 255, 255, 0.12), 0 2px 0 0 rgba(4, 6, 18, 0.55);
-}
+.sf-logo > span { display: flex; inline-size: 100%; }
+.sf-logo > span > img { inline-size: 100%; block-size: auto; }
+.sf-logo > img { display: none; }
+.sf-tools { max-inline-size: 100%; }
 
-.sf-links, .sf-contact { display: flex; flex-wrap: wrap; gap: 10px 12px; }
-.sf-contact { margin-top: 14px; padding-top: 16px; border-top: 2px dashed rgba(122, 138, 210, 0.3); }
-
-.site-footer.chrome-px .footer-link,
-.site-footer.chrome-px .sketch-chip {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; margin: 3px;
-  min-inline-size: 0; max-inline-size: calc(100% - 6px); overflow-wrap: anywhere; white-space: normal;
-  border: 0 !important; border-radius: 10px !important;
-  background: var(--cp-panel-2) !important; color: #f6f1e4;
-  font-family: var(--font-body), system-ui, sans-serif; font-size: 1rem; font-weight: 600;
-  box-shadow: var(--cp-ctl) !important;
-  /* gold underline under the label (not the icon) that tucks up on hover/focus */
-  text-decoration: underline 2px transparent; text-underline-offset: 7px;
-  transform: none;
-  transition: none;
+.sf-links,
+.sf-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #6784af;
+  border-radius: 9px;
+  corner-shape: notch;
+  background: var(--chrome-rail-face);
+  box-shadow: var(--chrome-rail-shadow);
 }
-.site-footer.chrome-px .footer-link:is(:hover, :focus-visible),
-.site-footer.chrome-px .sketch-chip:is(:hover, :focus-visible) {
-  background: var(--cp-panel-3) !important; color: #fff;
-  text-decoration-color: var(--cp-gold); text-underline-offset: 4px;
-}
-.site-footer.chrome-px :is(.footer-link, .sketch-chip):active { box-shadow: var(--cp-ctl-down) !important; }
-.site-footer.chrome-px .sf-contact .footer-link { font-family: var(--font-body), sans-serif; font-size: 1rem; font-weight: 600; }
-.site-footer.chrome-px .sketch-chip-ico { flex: none; color: var(--cp-gold); }
+.sf-contact { grid-template-columns: minmax(0, 1fr); }
 
-/* Forced colors remove the shadows that define the footer's raised controls. */
-@media (forced-colors: active) {
-  .site-footer.chrome-px :is(.footer-link, .sketch-chip, .sf-shop) {
-    border: 1px solid currentColor !important;
-  }
+.site-footer.chrome-px .footer-link {
+  display: inline-flex;
+  padding-inline: .65rem;
+  max-inline-size: 100%;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  scroll-margin-block: .6rem;
 }
-
-.sf-ground { margin-top: 12px !important; }
+.site-footer.chrome-px .sf-top { --header-accent: #7ee0b0; color: #b7ffda; }
 .sf-copy {
-  position: relative; z-index: 1; margin: 0; padding: 12px 16px 16px; text-align: center;
-  background: linear-gradient(#0a0f2400, #0a0f24d9 60%); box-shadow: none;
-  color: #f3dcc0; font-family: var(--font-body), system-ui, sans-serif; font-size: 1rem;
+  margin: 0;
+  padding: .5rem 1rem max(1rem, env(safe-area-inset-bottom));
+  color: #fff2d4;
+  font: 600 var(--type-ui)/var(--lh-snug) var(--font-copy);
+  text-align: center;
+  text-shadow: 0 2px 3px #030816, 0 0 8px #030816;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 639px) {
-  .sf-wrap { padding-top: 3rem; }
-  .sf-brand { justify-content: center; }
-  .sf-links, .sf-contact { justify-content: center; }
+/* Size to the chosen text, not just the viewport. Keep long legal labels whole. */
+@container site-footer (width < 29rem) {
+  .sf-links > .footer-link:nth-child(n + 3) { grid-column: 1 / -1; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) .site-footer.chrome-px :is(.footer-link, .sketch-chip, .sf-shop) {
-    transition: translate var(--dur-base, 240ms) var(--ease-spring, ease-out), background-color var(--dur-fast, 160ms) ease,
-      color var(--dur-fast, 160ms) ease, box-shadow var(--dur-base, 240ms) var(--ease-out, ease-out),
-      text-decoration-color var(--dur-fast, 160ms) ease, text-underline-offset var(--dur-base, 240ms) var(--ease-out, ease-out);
-  }
-  html:not([data-motion="off"]) .site-footer.chrome-px .sketch-chip-ico {
-    transition: rotate var(--dur-base, 240ms) var(--ease-spring, ease-out), scale var(--dur-base, 240ms) var(--ease-spring, ease-out);
-  }
-  html:not([data-motion="off"]) .site-footer.chrome-px :is(.footer-link, .sketch-chip):is(:hover, :focus-visible) .sketch-chip-ico {
-    rotate: -8deg;
-    scale: 1.12;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    html:not([data-motion="off"]) .site-footer.chrome-px :is(.footer-link, .sketch-chip, .sf-shop):hover {
-      translate: 0 -1px;
-    }
-  }
-
-  html:not([data-motion="off"]) .site-footer.chrome-px :is(.footer-link, .sketch-chip, .sf-shop):active {
-    translate: 0 2px;
-    transition-duration: var(--dur-press, 90ms);
-    transition-timing-function: var(--ease-press, ease-out);
-  }
+@container site-footer (width >= 29rem) {
+  .sf-links { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
+  .site-footer.chrome-px .sf-links > .footer-link { overflow-wrap: break-word; }
+}
+@container site-footer (width >= 42rem) {
+  .sf-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .sf-brand { grid-column: 1 / -1; justify-content: space-between; }
+}
+@container site-footer (width >= 60rem) {
+  .sf-panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr) minmax(0, 1.1fr); }
+  .sf-brand { grid-column: auto; flex-direction: column; justify-content: center; }
 }
 
-/* na úvodní stránce navazuje patička na hlínu poslední sekce */
-.sf-seam { display: none; position: absolute !important; inset: 0 0 auto; margin: 0 !important; z-index: 2 !important; }
-body:has(.home-px) > footer.site-footer.chrome-px { box-shadow: none; }
-body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
-
-.sf-copy { text-shadow: 0 2px 4px #000c; position: relative; z-index: 1; }
-
+@media (forced-colors: active), print {
+  .sf-scene { display: none; }
+  .site-footer.chrome-px .footer-link { border: 1px solid currentColor; }
+}
 
 /* Keep one compact row on narrow screens. Navigation and utilities have
    raised bases on the wide panorama; the logo sits directly on the artwork. */
@@ -735,8 +708,8 @@ body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
     border: 1px solid #6784af;
     border-radius: 9px;
     corner-shape: notch;
-    background: linear-gradient(170deg, #253d5eea, #101c34f5 76%);
-    box-shadow: inset 0 2px #c5dcff24, 0 4px #0e1a31, 0 6px #050c1f, 0 9px 16px #03081690;
+    background: var(--chrome-rail-face);
+    box-shadow: var(--chrome-rail-shadow);
   }
   .header-navigation {
     justify-self: center;
@@ -746,4 +719,11 @@ body:has(.home-px) > footer.site-footer.chrome-px::before { display: none; }
   .header-navigation,
   .header-actions,
   .header-primary-nav { gap: clamp(5px, 0.65vw, 10px); }
+}
+
+/* With Large Text, keep navigation in Menu until the full row has room.
+   A tall wrapped sticky header can cover the very section a guide opens. */
+@media (52rem <= width < 88rem) {
+  :root[data-font-size="large"] .header-primary-nav { display: none; }
+  :root[data-font-size="large"] .site-header.chrome-px .site-menu .header-primary-group { display: revert; }
 }

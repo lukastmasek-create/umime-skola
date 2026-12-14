@@ -35,7 +35,10 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
       await expect(actions.first()).toHaveAccessibleName("Začít hrát");
       await expect(actions.last()).toHaveAccessibleName("Připojit se ke hře");
     }
-    await expect(hero.locator(".home-hero-escape")).toHaveAttribute("href", `/${locale}/unikovky`);
+    await expect(hero.locator(`.home-hero-support > a[href="/${locale}/unikovky"]`)).toHaveCount(0);
+    const guide = hero.locator(".home-guide-trigger");
+    await expect(guide).toBeVisible();
+    await expect(hero.locator(".home-hero-note")).toBeVisible();
     await expect(hero.getByRole("heading", { level: 1 })).toHaveCSS("text-align", "center");
     await expect(page.locator(".home-dashboard-entry-link")).toHaveAttribute("href", `/${locale}/prehled`);
     await page.locator("#hrat").scrollIntoViewIfNeeded();
@@ -60,6 +63,7 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
       for (const href of await panel.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")))) destinations.add(href);
     }
     expect(destinations.size).toBe(10);
+    expect(destinations.has(`/${locale}/unikovky`)).toBe(true);
     // Roving focus and automatic activation work independently of pointer input.
     await page.locator("#home-tab-play").focus();
     await page.keyboard.press("ArrowRight");
@@ -82,6 +86,12 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
       return rect.left < -1 || rect.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 2;
     }).map(el => el.textContent));
     expect(overflow).toEqual([]);
+    const button = await guide.boundingBox();
+    const note = await hero.locator(".home-hero-note").boundingBox();
+    const primary = await hero.locator(".home-hero-actions").boundingBox();
+    expect(Math.abs(button.x + button.width / 2 - (primary.x + primary.width / 2))).toBeLessThan(1);
+    expect(button.y).toBeGreaterThan(primary.y + primary.height);
+    expect(note.y).toBeGreaterThan(button.y + button.height);
     const firstDestination = page.locator(".home-destination").first();
     await expect(firstDestination).toHaveCSS("transition-property", "none");
     await expect(firstDestination).toHaveCSS("translate", "none");

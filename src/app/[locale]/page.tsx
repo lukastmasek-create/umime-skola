@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Rubik } from "next/font/google";
-import { KeyRound, Play, Users } from "lucide-react";
+import { Play, Users } from "lucide-react";
 import { getLiveText } from "@/i18n/live";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
 import "./home-pixel.css";
@@ -139,11 +139,7 @@ export default async function Home({
             </div>
           </div>
           <div className="home-hero-support">
-            <Link href={`/${locale}/unikovky`} className="home-hero-escape">
-              <KeyRound size={18} aria-hidden="true" />
-              <span>{lobby.games.escape.name}</span>
-            </Link>
-            <HomeGuide locale={locale} daily={lobby.games.daily} together={lobby.games.together} />
+            <HomeGuide locale={locale} />
             <HomeRegistrationNote locale={locale} hint={a.teacherHint} linkLabel={a.accountLink} />
           </div>
         </div>

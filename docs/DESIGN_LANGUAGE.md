@@ -69,15 +69,11 @@ Use navy panels from the homepage palette, readable cream titles and muted light
 
 The site's existing category and shop cards keep their established stationery treatment; this approval changes the game lobby only.
 
-## Site footer
+## Site helper and footer (2026-12-14)
 
-`src/app/chrome-pixel.css` styles the shared footer. Its seasonal illustration fills the full footer behind the translucent navy link panel and copyright line. The artwork scales proportionally to cover the footer, and the links and copyright determine its height. Only list real social accounts (Instagram, e-mail).
+The homepage keeps one helper below the primary actions; its options help new visitors choose a course, play a quiz or join friends. Únikovky stays in the homepage game lobby and normal navigation, not next to the helper. On other localized pages, the shared footer offers the same helper with shortcuts appropriate to the current page. Use real destinations and meaningful in-page actions. The helper is an in-flow control, not a floating control over a game or lesson. Its native dialog keeps the focus inside, returns it to the trigger on dismissal, and scrolls the choices on short screens while keeping the close button reachable.
 
-The final homepage landscape uses the blue-hour `lantern-lake-v1` illustration, with its smaller file on phones. The footer extends the lakeshore with a navy gradient, blue water reflections, and small reed and rock illustrations at the lower corners. The links and copyright determine the footer height.
-
-On `/prehled`, the shared footer uses tighter top padding and shows seasonal artwork behind the links. The navy surface and colored top rule frame the footer.
-
-On `/profil`, the seasonal artwork sits behind the standard footer and adds no height below the links.
+The footer uses the header's midnight-blue trim, cream copy, rainbow rule and raised controls over its own pixel-art mountain lake. The art is decorative and has separate desktop and mobile crops. Keep the opaque link faces readable regardless of the image, and let long translated labels, email addresses and the utility row wrap without shrinking the font or overlapping. Use the same short lift, press and gold keyboard focus treatments as the header, and respect both motion settings. Preserve the legal links, cookie settings, real contacts and back-to-top link.
 
 ## Závod proměn (2026-12-04)
 
@@ -280,7 +276,7 @@ At the user's request the homepage shows one "Pokračuj v učení" card above th
 
 ### Christmas backgrounds (2026-12-03)
 
-From 1 to 26 December in the visitor's time zone, `pickScenes` in `src/lib/home-scenes.ts` selects the Christmas hero, lower homepage and footer scenes. `public/home/christmas/<hero|page|footer>-v1.webp` holds the 1400 × 920 renders and `-mobile.webp` holds the 720 × 1040 renders. The homepage switches to portrait artwork below 1024px. The footer uses portrait artwork below 1024px in portrait orientation. `tools/voxel/environments.py home` renders the scenes, including the small Santa sleigh and reindeer in the page and footer. The seasonal image covers the existing footer and blends into the upper edge.
+From 1 to 26 December in the visitor's time zone, `pickScenes` in `src/lib/home-scenes.ts` selects the Christmas hero and lower homepage scenes. The homepage switches to portrait artwork below 1024px. The older Christmas footer art remains available as a source; the shared footer now uses its own lake scene year-round.
 
 ### Wide, compact game interfaces (2026-12-03)
 

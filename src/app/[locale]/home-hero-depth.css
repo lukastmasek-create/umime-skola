@@ -31,6 +31,15 @@
     .055em .23em .42em #060d1bb3,
     0 .02em .42em var(--hero-glow);
 }
+/* Each .hero-w is already a single animated word. Leave room for its
+   punctuation on phones; balance a compound only if it still cannot fit. */
+.home-landscape .home-hero-title:is(:lang(fr), :lang(es)) { --hero-word-fit: .5rem + 10vw; }
+.home-landscape .home-hero-title:lang(de) { --hero-word-fit: .5rem + 8.5vw; }
+.home-landscape .home-hero-title:lang(ru) { --hero-word-fit: .45rem + 7vw; }
+.home-landscape .home-hero-title:is(:lang(fr), :lang(es), :lang(de), :lang(ru)) .hero-w {
+  font-size: min(1em, max(1.5rem, var(--hero-word-fit)));
+  word-break: break-all;
+}
 .home-landscape .home-hero-title-accent {
   --hero-rim: #cc8f30;
   --hero-side: #7d461e;

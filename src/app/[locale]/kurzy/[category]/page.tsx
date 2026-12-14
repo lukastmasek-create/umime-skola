@@ -236,7 +236,7 @@ export default async function CategoryPage({
         items={subjectItems}
       />
 
-      <div id={COURSE_RESULTS_ANCHOR} className="scroll-mt-6">
+      <div id={COURSE_RESULTS_ANCHOR} tabIndex={-1} className="scroll-mt-6">
       {!loadFailed && (courses.length > 0 || query) && (
         <CourseSearch
           initialQuery={query}

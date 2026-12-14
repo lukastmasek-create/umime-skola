@@ -1,0 +1,186 @@
+/* One companion key and one modal, whether the guide lives in the glade or footer. */
+.home-guide-trigger,
+.home-guide-close,
+.home-guide-choice {
+  --guide-accent: #ffda7c;
+  --guide-rim: color-mix(in srgb, var(--guide-accent) 58%, #354661);
+  --guide-depth: 3px;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border: 1px solid var(--guide-rim);
+  border-radius: 7px;
+  corner-shape: notch;
+  background: linear-gradient(color-mix(in srgb, var(--guide-accent) 13%, #132c47), #10243d);
+  box-shadow:
+    inset 0 2px #ffffff38, inset 0 -2px #07122652,
+    0 var(--guide-depth) color-mix(in srgb, var(--guide-rim) 42%, #071226),
+    0 calc(var(--guide-depth) + 1px) #050e20;
+  color: #fff2d4;
+  font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.home-guide-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .4rem .65rem .4rem .55rem;
+}
+.home-guide-arrow { flex: none; color: var(--guide-accent); }
+
+/* The native dialog inherits the shared popup/close motion from smooth-motion.css. */
+html:has(.home-guide-dialog:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.home-guide-dialog {
+  --guide-gutter: clamp(10px, 3vmin, 1.25rem);
+  --guide-height: calc(100dvh - 2 * var(--guide-gutter) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  inline-size: min(calc(100% - 2 * var(--guide-gutter)), 31rem);
+  max-inline-size: none;
+  max-block-size: var(--guide-height);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff2d4;
+  text-align: start;
+  overflow: auto;
+  overscroll-behavior: contain;
+  filter: drop-shadow(0 5px #050d1c) drop-shadow(0 12px 20px #050d1c99);
+}
+.home-guide-dialog::backdrop { background: #050d1cbd; }
+.home-guide-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  max-block-size: var(--guide-height);
+  padding: clamp(12px, 3vw, 1.15rem);
+  border-radius: 0;
+  background: linear-gradient(125deg, #ffdb86 6%, #85c8ed 58%, #6679bb);
+  clip-path: var(--pixel-corner-cut);
+}
+.home-guide-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  clip-path: var(--pixel-corner-cut);
+  background: linear-gradient(142deg, #1d3654, #0c1930 60%);
+  box-shadow: inset 0 3px #ffffff1a, inset 0 -4px #071226;
+}
+.home-guide-head {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  padding: 0 6px .35rem;
+}
+.home-guide-head h2 {
+  margin: 0;
+  color: #fff2d4;
+  overflow-wrap: anywhere;
+}
+.home-guide-close {
+  --guide-accent: #ff9a88;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  color: var(--guide-accent);
+}
+
+/* Keep Close above the scroll region and allow room for lift, shadow and focus. */
+.home-guide-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
+  min-block-size: 0;
+  margin: 0;
+  padding: 9px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 9px;
+  scrollbar-color: #80aaca #0c1930;
+  scrollbar-width: thin;
+  list-style: none;
+}
+.home-guide-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem clamp(.6rem, 3vw, .95rem);
+  border-inline-start: 4px solid var(--guide-accent);
+}
+.home-guide-choices li:nth-child(2) .home-guide-choice { --guide-accent: #95d7ff; }
+.home-guide-choices li:nth-child(3) .home-guide-choice { --guide-accent: #8fe6bb; }
+.home-guide-choices li:nth-child(4) .home-guide-choice { --guide-accent: #ceb9ff; }
+.home-guide-choices li:nth-child(5) .home-guide-choice { --guide-accent: #ffad94; }
+.home-guide-choice strong { color: var(--guide-accent); font-weight: 800; }
+.home-guide-description {
+  display: block;
+  margin-block-start: .2rem;
+  color: #d3e2f5;
+  font-weight: 500;
+}
+.home-guide-choices .home-guide-choice,
+.home-guide-choices .home-guide-choice:is(:hover, :focus-visible) { text-decoration: none; }
+:is(.home-guide-trigger, .home-guide-close, .home-guide-choice):focus-visible {
+  outline: 3px solid #ffdb86;
+  outline-offset: 3px;
+  border-color: var(--guide-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.home-guide-trigger, .home-guide-close, .home-guide-choice):hover {
+    border-color: var(--guide-accent);
+  }
+}
+:is(.home-guide-trigger, .home-guide-close, .home-guide-choice):active {
+  box-shadow: inset 0 2px #07122666, inset 0 -1px #ffffff26, 0 1px #071226;
+}
+
+/* Follow the header key's lift, quick press, arrow travel and ink shadow. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) :is(.home-guide-trigger, .home-guide-close, .home-guide-choice) {
+    transition: translate var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) ease, box-shadow var(--dur-fast) var(--ease-out);
+  }
+  html:not([data-motion="off"]) .home-guide-arrow {
+    transition: translate var(--dur-fast) var(--ease-out);
+  }
+  html:not([data-motion="off"]) :is(.home-guide-trigger, .home-guide-close, .home-guide-choice):focus-visible {
+    --guide-depth: 5px;
+    translate: 0 -2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html:not([data-motion="off"]) :is(.home-guide-trigger, .home-guide-close, .home-guide-choice):hover {
+      --guide-depth: 5px;
+      translate: 0 -2px;
+    }
+  }
+  html:not([data-motion="off"]) :is(.home-guide-trigger, .home-guide-choice):is(:hover, :focus-visible) .home-guide-arrow {
+    translate: 2px 0;
+  }
+  html:not([data-motion="off"]) :is(.home-guide-trigger, .home-guide-close, .home-guide-choice):active {
+    translate: 0 3px;
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-press);
+  }
+}
+@media (max-height: 360px) {
+  .home-guide-card { padding-block: 10px 6px; }
+  .home-guide-head { padding-block-end: 0; }
+}
+@media (forced-colors: active) {
+  .home-guide-dialog { filter: none; }
+  .home-guide-card { background: Canvas; border: 2px solid CanvasText; clip-path: none; }
+  .home-guide-card::before { content: none; }
+  :is(.home-guide-trigger, .home-guide-close, .home-guide-choice) { border-color: CanvasText; }
+  :is(.home-guide-trigger, .home-guide-close, .home-guide-choice):focus-visible { outline-color: Highlight !important; }
+}

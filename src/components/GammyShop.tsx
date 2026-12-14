@@ -723,7 +723,7 @@ export function GammyShop({
       )}
 
       {/* Zboží */}
-      <section id="zbozi">
+      <section id="zbozi" tabIndex={-1}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 id="shop-product-title" className={heading} style={headingFont}>Zboží</h2>
           <input

@@ -80,7 +80,7 @@ export function CookieNotice({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <button type="button" className="sketch-chip" onClick={() => openNotice(dialog.current)}>
+      <button type="button" className="footer-link" onClick={() => openNotice(dialog.current)}>
         {TEXT.reopen[locale]}
       </button>
       <dialog

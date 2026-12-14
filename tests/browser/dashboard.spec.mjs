@@ -87,7 +87,9 @@ test("overview artwork loads and the shared footer is visible", async ({ page })
 
   const footer = page.locator("footer.site-footer");
   await expect(footer.locator(".sf-scene")).toBeVisible();
-  await expect(footer.locator(".sf-ground")).toBeVisible();
+  const lake = footer.locator(".sf-scene img");
+  await lake.scrollIntoViewIfNeeded();
+  await expect.poll(() => lake.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await expect(footer.getByRole("navigation")).toBeVisible();
   expect(await footer.evaluate(el => getComputedStyle(el, "::before").backgroundImage)).toContain("linear-gradient");
 

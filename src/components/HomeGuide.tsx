@@ -1,32 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, ChevronRight, Flame, History, Users, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ChevronRight, X } from "lucide-react";
 import { useId, useRef, useState, type MouseEvent } from "react";
 import { Avatar } from "@/components/Avatar";
 import { tr8, type Locale } from "@/i18n/config";
 import { isFrameId } from "@/lib/cosmetics";
-import { lastCoursePath, loadLastCourse, type LastCourse } from "@/lib/last-course";
+import { getGuideChoices } from "@/lib/guide-choices";
+import { loadLastCourse } from "@/lib/last-course";
 import { useAccount } from "@/lib/use-account";
+import "./home-guide.css";
 
 const TEXT = {
   title: tr8("Kde začít?", "Where should I start?", "Wo fange ich an?", "С чего начать?", "З чого почати?", "何から始める？", "¿Por dónde empiezo?", "Par où commencer ?"),
+  next: tr8("Kam dál?", "Where next?", "Wohin jetzt?", "Куда дальше?", "Куди далі?", "次はどこへ？", "¿Y ahora qué?", "Et maintenant ?"),
   close: tr8("Zavřít", "Close", "Schließen", "Закрыть", "Закрити", "閉じる", "Cerrar", "Fermer"),
-  resume: tr8("Pokračovat v kurzu", "Resume your course", "Kurs fortsetzen", "Продолжить курс", "Продовжити курс", "コースを続ける", "Continuar el curso", "Reprendre le cours"),
-  courses: tr8("Vybrat kurz", "Pick a course", "Kurs auswählen", "Выбрать курс", "Обрати курс", "コースを選ぶ", "Elegir un curso", "Choisir un cours"),
-  coursesHint: tr8(
-    "Vyber si předmět a procvičuj ho hrou.",
-    "Choose a subject and practise it by playing.",
-    "Wähle ein Fach und übe spielerisch.",
-    "Выбери предмет и тренируйся в игре.",
-    "Обери предмет і вправляйся в грі.",
-    "教科を選んで、ゲームで練習しよう。",
-    "Elige una asignatura y practica jugando.",
-    "Choisis une matière et entraîne-toi en jouant.",
-  ),
 };
-
-type DestinationCopy = { name: string; tag: string };
 
 function isBackdrop(event: MouseEvent<HTMLDialogElement>) {
   if (event.target !== event.currentTarget) return false;
@@ -34,35 +24,60 @@ function isBackdrop(event: MouseEvent<HTMLDialogElement>) {
   return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
 }
 
-export function HomeGuide({ locale, daily, together }: {
-  locale: Locale;
-  daily: DestinationCopy;
-  together: DestinationCopy;
-}) {
+// Next handles hash scrolling but not keyboard focus. A translated header can
+// wrap beyond the normal scroll padding. Compensate only while this target
+// is focused, without changing offsets on other pages or replacing its CSS.
+function focusSection(path: string) {
+  const section = document.getElementById(path.slice(1));
+  if (!section) return;
+  section.focus({ preventScroll: true });
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (!header || document.activeElement !== section) return;
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const needed = header.offsetHeight + 12 - padding;
+  if (needed <= parseFloat(getComputedStyle(section).scrollMarginTop)) return;
+  const previous = section.style.scrollMarginTop;
+  section.style.scrollMarginTop = `${needed}px`;
+  section.addEventListener("blur", () => { section.style.scrollMarginTop = previous; }, { once: true });
+}
+
+export function HomeGuide({ locale }: { locale: Locale }) {
+  return <Guide locale={locale} />;
+}
+
+// The hero already carries the guide on the homepage. Elsewhere it lives in
+// the footer, clear of game controls, forms and the compact header.
+export function PageGuide({ locale }: { locale: Locale }) {
+  const pathname = usePathname();
+  if (!pathname || pathname === `/${locale}` || pathname === `/${locale}/`) return null;
+  return <Guide locale={locale} pathname={pathname} />;
+}
+
+function Guide({ locale, pathname }: { locale: Locale; pathname?: string }) {
   const id = useId();
+  const home = !pathname;
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const choicesList = useRef<HTMLUListElement>(null);
   const pressedBackdrop = useRef(false);
-  const [last, setLast] = useState<LastCourse | null>(null);
+  const [choices, setChoices] = useState<ReturnType<typeof getGuideChoices>>([]);
   const [account] = useAccount();
   const equipped = account?.loggedIn ? account : null;
   const frame = equipped && isFrameId(equipped.frame) ? equipped.frame : null;
-  const title = TEXT.title[locale];
-
-  const choices = [
-    { path: "/kurzy", name: TEXT.courses[locale], description: TEXT.coursesHint[locale], Icon: BookOpen },
-    { path: "/denni-kviz", name: daily.name, description: daily.tag, Icon: Flame },
-    { path: "/hrat-spolecne", name: together.name, description: together.tag, Icon: Users },
-  ];
-  if (last) {
-    choices.unshift({ path: lastCoursePath(last), name: TEXT.resume[locale], description: last.title, Icon: History });
-  }
+  const title = (home ? TEXT.title : TEXT.next)[locale];
 
   function openGuide() {
+    const panel = dialog.current;
+    if (!panel || panel.open) return;
     pressedBackdrop.current = false;
-    setLast(loadLastCourse());
-    dialog.current?.showModal();
+    // Resolve only when requested, including the latest client-side filters
+    // and only the sections that actually rendered on this page.
+    const route = window.location.pathname + window.location.search;
+    setChoices(getGuideChoices(locale, route, loadLastCourse(), Boolean(equipped))
+      .filter(({ path }) => !path.startsWith("#") || document.getElementById(path.slice(1))));
+    panel.returnValue = "";
+    panel.showModal();
+    panel.scrollTop = 0;
     if (choicesList.current) choicesList.current.scrollTop = 0;
   }
 
@@ -72,17 +87,30 @@ export function HomeGuide({ locale, daily, together }: {
 
   return (
     <>
-      <button ref={trigger} type="button" className="home-guide-trigger" aria-haspopup="dialog" aria-controls={id} onClick={openGuide}>
+      <button
+        ref={trigger}
+        type="button"
+        className={home ? "home-guide-trigger" : "home-guide-trigger page-guide-trigger"}
+        aria-haspopup="dialog"
+        aria-controls={id}
+        onClick={openGuide}
+      >
         <Avatar id={equipped?.avatar ?? "fox"} icon={equipped?.icon} frame={frame} size={30} />
         <span>{title}</span>
-        <ChevronRight size={16} aria-hidden="true" />
+        <ChevronRight className="home-guide-arrow" size={18} aria-hidden="true" />
       </button>
       <dialog
+        key={pathname}
         ref={dialog}
         id={id}
         className="home-guide-dialog"
         aria-labelledby={`${id}-title`}
-        onClose={() => trigger.current?.focus({ preventScroll: true })}
+        onClose={(event) => {
+          // A link hands focus to its destination, not back to the footer.
+          const panel = event.currentTarget;
+          if (!panel.open && panel.returnValue !== "navigate") trigger.current?.focus({ preventScroll: true });
+        }}
+        onKeyDown={(event) => event.stopPropagation()}
         onPointerDown={(event) => {
           if (event.isPrimary) pressedBackdrop.current = event.button === 0 && isBackdrop(event);
         }}
@@ -96,32 +124,35 @@ export function HomeGuide({ locale, daily, together }: {
           if (dismiss) closeGuide();
         }}
       >
-        <div className="home-guide-card home-main-frame">
+        <div className="home-guide-card">
           <header className="home-guide-head">
-            <h2 id={`${id}-title`} className="type-h2">{title}</h2>
+            <h2 id={`${id}-title`} className="type-h3">{title}</h2>
             <button type="button" className="home-guide-close" aria-label={TEXT.close[locale]} onClick={closeGuide}>
-              <X size={20} aria-hidden="true" />
+              <X size={20} strokeWidth={3} aria-hidden="true" />
             </button>
           </header>
           <ul ref={choicesList} className="home-guide-choices">
-            {choices.map(({ path, name, description, Icon }, index) => {
+            {choices.map(({ path, name, description }, index) => {
               const nameId = `${id}-choice-${index}-name`;
               const descriptionId = `${id}-choice-${index}-description`;
               return (
                 <li key={path}>
                   <Link
-                    href={`/${locale}${path}`}
+                    href={path.startsWith("#") ? path : `/${locale}${path}`}
+                    prefetch={false}
                     className="home-guide-choice"
                     aria-labelledby={nameId}
                     aria-describedby={descriptionId}
-                    onNavigate={closeGuide}
+                    onNavigate={() => {
+                      dialog.current?.close("navigate");
+                      if (path.startsWith("#")) focusSection(path);
+                    }}
                   >
-                    <Icon size={22} aria-hidden="true" />
                     <span>
                       <strong id={nameId}>{name}</strong>
                       <span id={descriptionId} className="home-guide-description">{description}</span>
                     </span>
-                    <ChevronRight size={18} aria-hidden="true" />
+                    <ChevronRight className="home-guide-arrow" size={20} aria-hidden="true" />
                   </Link>
                 </li>
               );

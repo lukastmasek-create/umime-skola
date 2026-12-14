@@ -1,75 +1,72 @@
 import { expect, test } from "@playwright/test";
 
-const holiday = "2026-12-03T12:00:00Z";
-const cases = [
-  { width: 390, height: 840, route: "/cs", variant: "-mobile" },
-  { width: 820, height: 900, route: "/de/o-nas", variant: "-mobile" },
-  { width: 900, height: 600, route: "/en/o-nas", variant: "" },
-  { width: 1280, height: 900, route: "/en", variant: "" },
-];
-
-for (const { width, height, route, variant } of cases) {
-  test(`fills the footer background with holiday art at ${width}px`, async ({ page }, testInfo) => {
-    await page.setViewportSize({ width, height });
-    await page.clock.setFixedTime(new Date(holiday));
+// The footer has its own landscape, including while the seasonal homepage is active.
+for (const [width, route] of [[320, "/fr/o-nas"], [390, "/cs"], [820, "/de/o-nas"], [1280, "/en"]]) {
+  test(`the footer lake and large-text controls fit at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 840 });
+    await page.clock.setFixedTime(new Date("2026-12-03T12:00:00Z"));
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addInitScript(() => {
       localStorage.setItem("ush:cookie-notice:v1", String(Date.now()));
       localStorage.setItem("fontSize", "large");
     });
-    const asset = page.waitForResponse(
-      (res) => res.ok() && new URL(res.url()).pathname === `/home/christmas/footer-v1${variant}.webp`,
-    );
     await page.goto(route);
     const footer = page.locator("footer.site-footer");
-    const panel = footer.locator(".sf-panel");
-    const scene = footer.locator(".sf-scene--christmas");
+    const scene = footer.locator(".sf-scene");
+    const image = scene.locator("img");
     await expect(scene).toHaveAttribute("aria-hidden", "true");
-    await asset;
-    await expect(scene).toHaveCSS("position", "absolute");
-    await expect(scene).toHaveCSS("background-size", "cover");
-    await expect(scene).toHaveCSS("background-repeat", "no-repeat");
-    await expect(footer.locator(".sf-ground")).toBeHidden();
-    const [picture, bounds, links, copyright] = await Promise.all([
-      scene.boundingBox(),
-      footer.boundingBox(),
-      panel.boundingBox(),
-      footer.locator(".sf-copy").boundingBox(),
-    ]);
+    await footer.scrollIntoViewIfNeeded();
+    await expect(image).toHaveCSS("object-fit", "cover");
+    await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const path = await image.evaluate(img => new URL(img.currentSrc).pathname);
+    expect(path).toBe(width < 640 ? "/brand/footer-lake-mobile.webp" : "/brand/footer-lake.webp");
+    await page.evaluate(() => document.fonts.ready);
+    const bounds = await footer.boundingBox();
+    const picture = await image.boundingBox();
     for (const edge of ["x", "y", "width", "height"]) {
       expect(picture[edge]).toBeCloseTo(bounds[edge], 0);
     }
-    expect(copyright.y - (links.y + links.height)).toBeLessThan(32);
-    expect(links.x + links.width).toBeLessThanOrEqual(width + 1);
-    const first = panel.getByRole("link").first();
-    await first.focus();
-    await expect(first).toBeFocused();
+
+    // The footer clips overflow, so measure actual targets and their neighbors.
+    const problems = await footer.locator("a:visible, button:visible").evaluateAll(items => {
+      const boxes = items.map(el => el.getBoundingClientRect());
+      return items.filter((el, i) => {
+        const { left, right, top, bottom, height } = boxes[i];
+        return left < -1 || right > innerWidth + 1 || height < 44 ||
+          el.scrollWidth > el.clientWidth + 1 ||
+          boxes.slice(i + 1).some(other =>
+            other.left < right && other.right > left && other.top < bottom && other.bottom > top);
+      }).map(el => el.innerText);
+    });
+    expect(problems).toEqual([]);
+
+    await footer.locator(".sf-logo").focus();
     await page.keyboard.press("Tab");
-    await expect(panel.getByRole("link").nth(1)).toBeFocused();
+    await expect(footer.locator(".sf-shop")).toBeFocused();
+    if (route.endsWith("/o-nas")) {
+      await page.keyboard.press("Tab");
+      await expect(footer.locator(".page-guide-trigger")).toBeFocused();
+    }
     await page.keyboard.press("Tab");
     await expect(footer.getByRole("navigation").getByRole("link").first()).toBeFocused();
-    await footer.screenshot({ path: testInfo.outputPath("footer.png"), animations: "disabled" });
   });
 }
 
-for (const route of ["/cs/profil", "/cs/prehled"]) {
-  test(`keeps the footer compact during the holiday on ${route}`, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 840 });
-    await page.clock.setFixedTime(new Date(holiday));
-    await page.goto(route);
-    const footer = page.locator("footer.site-footer");
-    await expect(footer.locator(".sf-scene--christmas")).toHaveCSS("position", "absolute");
-    await expect(footer.locator(".sf-ground")).toBeVisible();
-  });
-}
-
-test("keeps the normal footer background after the holiday", async ({ page }) => {
+test("footer, guide and header share the same lift and honor both motion preferences", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
   await page.goto("/cs/o-nas");
-  const footer = page.locator("footer.site-footer");
-  const scene = footer.locator(".sf-scene");
-  await expect(scene).toHaveCSS("position", "absolute");
-  await expect(scene).toHaveCSS("background-image", /\/home\/world\/world-/);
-  await expect(footer.locator(".sf-scene--christmas")).toHaveCount(0);
-  await expect(footer.locator(".sf-ground")).toBeVisible();
-  await expect(footer.getByRole("navigation").getByRole("link").first()).toBeVisible();
+  const controls = [".site-search-link", ".sf-shop", ".page-guide-trigger"].map(selector => page.locator(selector));
+  for (const control of controls) {
+    await control.hover();
+    await expect(control).toHaveCSS("translate", "0px -2px");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(controls.at(-1)).toHaveCSS("translate", "none");
+  await page.locator("html").evaluate(el => el.dataset.motion = "off");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const control of controls) {
+    await control.hover();
+    await expect(control).toHaveCSS("translate", "none");
+  }
 });
