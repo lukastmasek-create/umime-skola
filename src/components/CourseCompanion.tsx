@@ -17,7 +17,6 @@ import "./course-companion.css";
 const ClapScene=dynamic(()=>import("./CompanionHands"),{ssr:false});
 const PREF_KEY="umime:companion-animation";
 const PREF_EVENT="umime:companion-animation-changed";
-const WELCOME:CompanionCue={kind:"welcome",sequence:0,streak:0};
 
 export function useCompanionController(){
   const [cue,setCue]=useState<CompanionCue>(INITIAL_COMPANION);
@@ -45,9 +44,8 @@ export function useCompanionController(){
   return {cue,emit};
 }
 
-const TEXT:Record<CompanionKind,Record<Locale,string>> = {
-  idle:tr8("Jsem tu s tebou.","I'm here with you.","Ich bin bei dir.","Я рядом.","Я поруч.","そばにいるよ。","Estoy aquí contigo.","Je suis là avec toi."),
-  welcome:tr8("Připraveni na dobrodružství?","Ready for an adventure?","Bereit für ein Abenteuer?","Готовы к приключению?","Готові до пригод?","冒険の準備はいい？","¿Listos para una aventura?","Prêts pour l'aventure ?"),
+type ReactionKind=Exclude<CompanionKind,"idle"|"welcome">;
+const TEXT:Record<ReactionKind,Record<Locale,string>> = {
   start:tr8("Zvládneme to společně!","Let's do this together!","Das schaffen wir zusammen!","Справимся вместе!","Впораємося разом!","一緒に頑張ろう！","¡Vamos a hacerlo juntos!","On va y arriver ensemble !"),
   correct:tr8("Výborně!","Nicely done!","Gut gemacht!","Отлично!","Чудово!","よくできたね！","¡Bien hecho!","Bien joué !"),
   incorrect:tr8("Pokračuj, to zvládneš!","Keep going. You've got this!","Mach weiter. Du schaffst das!","Продолжай, у тебя получится!","Продовжуй, у тебе вийде!","大丈夫、続けてみよう！","¡Sigue, tú puedes!","Continue, tu vas y arriver !"),
@@ -60,7 +58,15 @@ const TEXT:Record<CompanionKind,Record<Locale,string>> = {
 };
 const LABEL=tr8("Studijní společník","Learning companion","Lernbegleiter","Спутник в обучении","Навчальний супутник","学習パートナー","Compañero de aprendizaje","Compagnon d’apprentissage");
 const MOTION_LABEL=tr8("Animace společníka","Companion animations","Begleiteranimationen","Анимации спутника","Анімації супутника","パートナーのアニメーション","Animaciones del compañero","Animations du compagnon");
-export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATAR,avatarOverride,welcome=false,settings=true,light=false,locale:localeOverride}:{cue?:CompanionCue;guestAvatar?:string;avatarOverride?:string|null;welcome?:boolean;settings?:boolean;light?:boolean;locale?:Locale}){
+type CompanionProps={cue?:CompanionCue;guestAvatar?:string;avatarOverride?:string|null;settings?:boolean;light?:boolean;locale?:Locale};
+
+export function CourseCompanion({cue=INITIAL_COMPANION,...props}:CompanionProps){
+  // Idle is both the initial state and where every reaction ends.
+  if(cue.kind==="idle"||cue.kind==="welcome")return null;
+  return <CompanionReaction {...props} active={{...cue,kind:cue.kind}}/>;
+}
+
+function CompanionReaction({active,guestAvatar=DEFAULT_AVATAR,avatarOverride,settings=true,light=false,locale:localeOverride}:Omit<CompanionProps,"cue">&{active:CompanionCue&{kind:ReactionKind}}){
   const [account]=useAccount();
   const params=useParams<{locale?:string}>();
   const routeLocale=params?.locale??"";
@@ -72,7 +78,6 @@ export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATA
   const theme=cinematicTheme(avatar.id);
   const accent=custom?.colors.glow??cinematicAccent(avatar.id);
   const frame=equipped&&isFrameId(equipped.frame)?equipped.frame:null;
-  const active=welcome?WELCOME:cue;
   const host=useRef<HTMLElement>(null);
   const [visible,setVisible]=useState(false);
   const [enabled,setEnabled]=useState(false);
@@ -111,7 +116,7 @@ export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATA
   const count=animated&&!light&&done!==active.sequence?clapsFor(active.kind):0;
   useEffect(()=>{if(!animated&&loaded===active.sequence)setDone(active.sequence);},[animated,loaded,active.sequence]);
   useEffect(()=>{
-    if(!animated||active.sequence===0||lastSound.current===active.sequence||active.kind==="idle"||active.kind==="welcome")return;
+    if(!animated||active.sequence===0||lastSound.current===active.sequence)return;
     lastSound.current=active.sequence;
     if(active.kind==="reward"||active.kind==="achievement"||active.kind==="milestone")playCompanionReaction(avatar.id,active.kind);
     else if(!light&&(active.kind==="incorrect"||active.kind==="start"||active.kind==="hint"))playCompanionReaction(avatar.id,active.kind);
@@ -124,7 +129,7 @@ export function CourseCompanion({cue=INITIAL_COMPANION,guestAvatar=DEFAULT_AVATA
       <div key={active.sequence} className="course-companion-avatar" data-reaction={count>0?"clap":active.kind} style={{opacity:count>0&&sceneReady?0:1}}>
         <NativeCharacterStill id={avatar.id} icon={equipped?.icon} custom={custom} frame={frame} size={64}/>
       </div>
-      {animated&&active.kind!=="idle"&&<div key={"fx:"+active.sequence} className="course-companion-fx" data-effect={active.kind}><span className="course-companion-aura"/>{Array.from({length:celebration?12:5},(_,i)=><i key={i} style={{"--fx-x":Math.cos(i*2.399963)*(19+i%3*4)+"px","--fx-y":Math.sin(i*2.399963)*(20+i%3*4)-8+"px","--fx-delay":i*.045+"s"} as CSSProperties}/>)}</div>}
+      {animated&&<div key={"fx:"+active.sequence} className="course-companion-fx" data-effect={active.kind}><span className="course-companion-aura"/>{Array.from({length:celebration?12:5},(_,i)=><i key={i} style={{"--fx-x":Math.cos(i*2.399963)*(19+i%3*4)+"px","--fx-y":Math.sin(i*2.399963)*(20+i%3*4)-8+"px","--fx-delay":i*.045+"s"} as CSSProperties}/>)}</div>}
       {count>0&&<ClapScene key={active.sequence} avatarId={avatar.id} skin={custom?.colors.arms??custom?.colors.head??avatar.skin} accent={accent} count={count} onReady={()=>setLoaded(active.sequence)} onFinished={()=>{setLoaded(previous=>previous===active.sequence?-1:previous);setDone(active.sequence);}}/>}
     </div>
     <div className="course-companion-copy"><span className="course-companion-name">{name}</span><span className="course-companion-message">{message}{active.kind==="streak"?" ×"+active.streak:""}</span></div>

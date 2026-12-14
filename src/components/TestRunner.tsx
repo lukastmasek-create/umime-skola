@@ -198,7 +198,7 @@ export function TestRunner({
           {title}
         </h1>
         <p className="mt-2 text-[var(--muted)]">{t.strictNote}</p>
-        <div className="mt-3"><CourseCompanion cue={companion.cue} guestAvatar="owl" /></div>
+        <div className="mt-3 test-companion-slot"><CourseCompanion cue={companion.cue} guestAvatar="owl" /></div>
       </header>
 
       {submitted && (
