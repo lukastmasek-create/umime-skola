@@ -1,0 +1,170 @@
+/* A self-contained, unscored practice book. Keep the same dark work surface
+   in both themes and the site's adjustable UI type and focus sizes. */
+.classic-practice {
+  --book-ink: #0a152e;
+  --book-mint: #8af0bf;
+  --book-gold: #ffda7c;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  color: #fff3d4;
+  font: 600 var(--type-ui)/var(--lh-body) var(--font-copy);
+  overflow-wrap: anywhere;
+  border: 2px solid #728cb8;
+  box-shadow: inset 0 3px #ffffff20, 0 4px var(--book-ink);
+  background: linear-gradient(132deg, #29325a, #152645 75%);
+}
+.classic-practice-launch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  inline-size: 100%;
+  gap: .65rem;
+  padding: .8rem;
+}
+.classic-practice-launch > p { flex: 1 1 12rem; margin: 0; }
+.classic-book { flex: 0 0 auto; inline-size: 3.8rem; block-size: auto; }
+.classic-practice-dialog {
+  position: fixed;
+  margin: auto;
+  inset: 0;
+  inline-size: min(36rem, calc(100vw - 1rem));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2rem);
+  padding: clamp(.8rem, 3vw, 1.4rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: inset 0 4px #ffffff26, 0 6px var(--book-ink);
+  border-color: #9caff4;
+  color-scheme: dark;
+}
+.classic-practice-dialog::backdrop { background: #070f24da; }
+.classic-practice-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.classic-practice-head strong { flex: 1 1 10rem; }
+.classic-practice-head .classic-book { inline-size: 3rem; }
+.classic-practice-dialog h3 {
+  margin: .85rem 0;
+  color: #fff6db;
+  font: 750 var(--type-h3)/var(--lh-snug) var(--font-copy);
+}
+.classic-practice-dialog h3 span { color: var(--book-gold); font-variant-numeric: tabular-nums; }
+.classic-practice-dialog .classic-practice-picture {
+  display: block;
+  max-block-size: 10rem;
+  max-inline-size: 100%;
+  object-fit: contain;
+  margin-block-end: .7rem;
+}
+.classic-practice-meter {
+  block-size: .55rem;
+  background: var(--book-ink);
+  margin-block-start: .65rem;
+}
+.classic-practice-meter span {
+  display: block;
+  block-size: 100%;
+  background: var(--book-mint);
+  box-shadow: inset 0 -2px #116a5b88;
+}
+.classic-practice :is(button, input) {
+  display: block;
+  color: inherit;
+  background: #2b3e66;
+  border: 2px solid #92aedb;
+  box-shadow: inset 0 3px #ffffff1c, 0 3px var(--book-ink);
+  padding: .5rem .7rem;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  font: inherit;
+  line-height: var(--lh-snug);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.classic-practice button { cursor: pointer; }
+.classic-practice button:disabled {
+  color: #cad7e4;
+  background: #182b44;
+  border-color: #465e83;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.classic-practice button:enabled:hover { border-color: #fff; }
+.classic-practice :is(button, input, [tabindex]):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.classic-practice button.classic-practice-main:enabled {
+  background: var(--book-gold);
+  color: #24203c;
+  font-weight: 780;
+  border-color: #fff1bd;
+  box-shadow: inset 0 -3px #db943d, 0 3px #5a392c;
+}
+.classic-practice-dialog :is(form, .classic-practice-order, .classic-practice-feedback, .classic-practice-complete) {
+  display: grid;
+  gap: .8rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.classic-practice-dialog p { margin: 0; }
+.classic-practice-dialog input { inline-size: 100%; margin-top: .5rem; background: var(--book-ink); }
+.classic-practice-order button { justify-self: start; }
+.classic-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+}
+.classic-practice-grid button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  text-align: start;
+  gap: .5rem;
+}
+.classic-practice-grid button b {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+  background: var(--book-ink);
+  color: #b7dcff;
+  font-variant-numeric: tabular-nums;
+}
+.classic-practice-grid button[aria-pressed="true"] {
+  border-color: var(--book-gold);
+  background: #423b56;
+}
+.classic-practice-grid button[aria-pressed="true"] b { background: var(--book-gold); color: var(--book-ink); }
+.classic-practice-feedback {
+  padding: .85rem;
+  background: var(--book-ink);
+  border-inline-start: 4px solid var(--book-gold);
+}
+.classic-practice-feedback[data-ok="true"] { border-color: var(--book-mint); }
+.classic-practice-feedback > strong { color: var(--book-gold); }
+.classic-practice-complete strong, .classic-practice-feedback[data-ok="true"] > strong { color: var(--book-mint); }
+
+@media (width < 30rem) {
+  .classic-practice-launch > .classic-book { inline-size: 2.75rem; }
+  .classic-practice-launch > p { flex-basis: 7rem; }
+  .classic-practice-launch > button { inline-size: 100%; }
+  .classic-practice-head .classic-book { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .classic-book-spark { animation: classic-book-rise .5s ease-out both; }
+  :root:not([data-motion="off"]) .classic-practice-feedback { animation: classic-book-rise .2s ease-out both; }
+  :root:not([data-motion="off"]) .classic-practice-meter span { transition: width .24s ease; }
+  :root:not([data-motion="off"]) .classic-practice button:enabled:active { transform: translateY(2px); }
+}
+@keyframes classic-book-rise {
+  from { opacity: .15; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (forced-colors: active) {
+  .classic-practice-grid button[aria-pressed="true"] { border: 3px double Highlight; }
+  .classic-practice :is(button, input, [tabindex]):focus-visible { outline-color: Highlight; }
+}

@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
+import type { GameQuestion } from "@/i18n/game";
+import { ClassicPractice } from "./ClassicPractice";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime } from "@/lib/classic-games";
 import { saveBest, readBest, starsFor, type Best } from "@/lib/game-best";
@@ -12,7 +15,7 @@ import { GameResultStat } from "@/components/arena/GameResultStat";
 import { emitGameLifecycle } from "@/components/arena/game-life-bus";
 
 // Která hra, kurz a obtížnost se hraje: FinishCard podle toho ukládá osobní rekord.
-export type ClassicSession = { game: string; course: string; level: number; newBestLabel: string; bestLabel: string };
+export type ClassicSession = { game: string; locale: Locale; pool: GameQuestion[]; course: string; level: number; newBestLabel: string; bestLabel: string };
 export const ClassicSessionContext = createContext<ClassicSession | null>(null);
 
 export type AnswerResult = { id: string; correct: boolean };
@@ -222,6 +225,15 @@ export function FinishCard({
           {copied ? t.end.copied : t.end.share}
         </button>
       </div>
+      {session && (
+        <ClassicPractice
+          game={session.game}
+          locale={session.locale}
+          questions={session.pool}
+          results={results}
+          t={t}
+        />
+      )}
       {hadMistakes && misses.length === 0 && <p className="text-sm text-[var(--muted)]">{t.reviewHint}</p>}
       {misses.length > 0 && (
         <details className="game-result-review">
