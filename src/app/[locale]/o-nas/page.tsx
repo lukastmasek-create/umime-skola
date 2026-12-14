@@ -68,7 +68,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <aside className="about-note reveal" style={{ ["--ac" as string]: TILE_COLORS[0] }}>
               <PcardTape />
               <span className="about-note-ic"><HangIcon kind="flag" size={22} /></span>
-              <h3 style={heading}>{h.about.why.title}</h3>
+              <h2 style={heading}>{h.about.why.title}</h2>
               <p>{h.about.why.text}</p>
             </aside>
           </div>
@@ -87,26 +87,26 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <li key={point.title} className="about-point reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length], ["--i" as string]: i }}>
                 <span className="about-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                 <span className="about-pic"><HangIcon kind={(["bulb", "bolt", "star"] as const)[i % 3]} size={22} /></span>
-                <h3 style={heading}>{point.title}</h3>
+                <h2 style={heading}>{point.title}</h2>
                 <p>{point.text}</p>
               </li>
             ))}
             <li className="about-point reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[3], ["--i" as string]: 3 }}>
               <span className="about-num" aria-hidden>{String(h.about.points.length + 1).padStart(2, "0")}</span>
               <span className="about-pic"><HangIcon kind="search" size={22} /></span>
-              <h3 style={heading}>{h.about.problem.title}</h3>
+              <h2 style={heading}>{h.about.problem.title}</h2>
               <p>{h.about.problem.text}</p>
             </li>
           </ol>
 
-          <h3 id="tym" className="about-team-title home-anchor reveal" style={heading}>{h.about.teamTitle}</h3>
+          <h2 id="tym" className="about-team-title home-anchor reveal" style={heading}>{h.about.teamTitle}</h2>
           <ul className="about-team">
             {h.about.team.map((member, i) => (
               <li key={member.name} className="about-person reveal reveal-stagger" style={{ ["--ac" as string]: TILE_COLORS[i % TILE_COLORS.length], ["--i" as string]: i % 4 }}>
                 <span className="about-avatar" aria-hidden>
                   {member.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
                 </span>
-                <h4 style={heading}>{member.name}</h4>
+                <h3 style={heading}>{member.name}</h3>
                 <span className="about-role">{member.role}</span>
                 <p>{member.bio}</p>
               </li>

@@ -155,7 +155,7 @@ html[data-font="classic"] {
   letter-spacing: var(--pixel-spacing);
 }
 :root .home-px :is(.home-h2, .about-title, .about-team-title, .lobby-shell h2, .pro-strip h2, .pro-strip h3),
-:root .home-px :is(.gcard-title, .about-point h3, .about-person h4, .about-note h3, .about-problem h3, .pcard-title, .rp-title) {
+:root .home-px :is(.gcard-title, .about-point h2, .about-person h3, .about-note h2, .about-problem h3, .pcard-title, .rp-title) {
   letter-spacing: var(--pixel-spacing);
 }
 
