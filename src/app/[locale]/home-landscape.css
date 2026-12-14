@@ -27,6 +27,7 @@ body:has(> main.world > .home-landscape) {
     radial-gradient(ellipse at 50% 40%, #0a1a2ef2, #0a1a2eb8 34%, transparent 73%),
     radial-gradient(ellipse at 12% 66%, #235c7b66, transparent 47%),
     radial-gradient(ellipse at 91% 11%, #c289504f, transparent 46%),
+    radial-gradient(ellipse 52% 21% at 50% 100%, #43858749, transparent),
     linear-gradient(to bottom, #07142638, transparent 28%, #081827ec calc(100% - var(--panorama-fade)), transparent);
 }
 .home-landscape .home-panorama::after {
@@ -368,4 +369,128 @@ body:has(> main.world > .home-landscape) {
   .home-landscape.home-px :is(.home-hero-action, #home-lobby-intro .home-dashboard-entry-link):focus-visible {
     outline-color: Highlight;
   }
+}
+
+/* Glade staging: foreground banks frame the view instead of competing with the copy. */
+.home-landscape .home-forest-edges {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(black calc(100% - 12px), transparent 100%);
+}
+.home-landscape .home-forest-bank {
+  display: block;
+  flex: none;
+  width: min(31vw, 29rem);
+  height: auto;
+}
+.home-landscape .home-forest-bank--east { width: min(33vw, 32rem); }
+.home-landscape.home-px .home-hero-layout {
+  position: relative;
+  z-index: 1;
+  row-gap: clamp(.85rem, 2.45svh, 1.65rem);
+}
+.home-landscape .home-glade-signs {
+  width: min(100%, 28rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.45rem, 2vw, .75rem);
+}
+.home-landscape .home-glade-sign {
+  --sign-accent: #ffd88e;
+  --sign-rim: #806544;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding: .38rem .55rem;
+  clip-path: var(--pixel-corner-cut);
+  border: 1px solid var(--sign-rim);
+  background: #122a3c;
+  box-shadow: inset 0 1px #ffffff18, inset 0 -3px #081824;
+  color: #fff2d4;
+  font: 750 var(--type-ui)/var(--lh-snug) var(--font-body), sans-serif;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.home-landscape .home-glade-sign--games {
+  --sign-accent: #a4e1c4;
+  --sign-rim: #497969;
+}
+.home-landscape .home-glade-sign-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 29px;
+  block-size: 29px;
+  background: #0a1e2d;
+  clip-path: var(--pixel-corner-cut);
+  box-shadow: inset 0 1px #ffffff21, inset 0 -2px #071426;
+  color: var(--sign-accent);
+}
+.home-landscape .home-glade-sign-arrow { color: var(--sign-accent); }
+.home-landscape .home-glade-sign:focus-visible {
+  outline: 3px solid #fff3cc;
+  outline-offset: -5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-landscape .home-glade-sign:hover {
+    background: #1c3a4b;
+    border-color: var(--sign-accent);
+  }
+}
+.home-landscape .home-glade-sign:active { box-shadow: inset 0 3px #071426; }
+.home-landscape #home-lobby-intro { padding-block-start: clamp(1.35rem, 4vw, 3.25rem); }
+.home-landscape .home-trail-stops > li::after {
+  border: 0;
+  background: #ffe0a2;
+  box-shadow: inset 0 0 0 3px #695638, inset 0 0 0 5px #253c40;
+}
+@media (width < 56rem) {
+  .home-landscape .home-trail-stops {
+    background:
+      repeating-linear-gradient(to bottom, #bf955f 0 3px, #3b5350 3px 10px) .44rem center / .12rem 100% no-repeat,
+      linear-gradient(#0a1c29, #0a1c29) .31rem center / .4rem 100% no-repeat;
+  }
+}
+@media (width < 40rem) {
+  .home-landscape .home-forest-bank,
+  .home-landscape .home-forest-bank--east { width: 35vw; }
+  .home-landscape .home-glade-signs { width: min(100%, 24rem); }
+}
+@media (width < 24rem) {
+  .home-landscape .home-glade-sign { grid-template-columns: auto minmax(0, 1fr); }
+  .home-landscape .home-glade-sign-arrow { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .home-landscape .home-glade-sign {
+    transition: translate 140ms steps(2, end);
+  }
+  :root:not([data-motion="off"]) .home-landscape .home-glade-sign:active { translate: 0 2px; }
+  :root:not([data-motion="off"]) .home-landscape .home-forest-lamp {
+    animation: home-forest-lamp-wake 1.3s steps(4, end) both;
+  }
+  :root:not([data-motion="off"]) .home-landscape .home-forest-bank--east .home-forest-lamp {
+    animation-delay: .18s;
+  }
+}
+@keyframes home-forest-lamp-wake {
+  0% { opacity: .58; }
+  52% { opacity: .84; }
+  71% { opacity: .73; }
+  100% { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .home-landscape .home-forest-edges { display: none; }
+  .home-landscape .home-glade-sign { clip-path: none; border-color: LinkText; }
+  .home-landscape .home-glade-sign:focus-visible { outline-color: Highlight; }
+  .home-landscape .home-trail-stops > li::after { border: 2px solid CanvasText; background: Canvas; }
 }

@@ -49,8 +49,9 @@ function TrailSegment() {
   const curve = "M 50 0 C 57 16 65 28 65 50 S 57 84 50 100";
   return (
     <svg className="home-trail-segment" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
-      <path d={curve} vectorEffect="non-scaling-stroke" stroke="#122c35" strokeWidth="10" />
-      <path d={curve} vectorEffect="non-scaling-stroke" stroke="#fdd78c" strokeWidth="3" strokeDasharray="4 8" strokeLinecap="round" />
+      <path d={curve} vectorEffect="non-scaling-stroke" stroke="#0a1c29" strokeWidth="13" />
+      <path d={curve} vectorEffect="non-scaling-stroke" stroke="#3b5350" strokeWidth="8" />
+      <path d={curve} vectorEffect="non-scaling-stroke" stroke="#bf955f" strokeWidth="2" strokeDasharray="3 7" />
     </svg>
   );
 }

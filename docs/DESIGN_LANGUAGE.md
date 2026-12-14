@@ -322,7 +322,7 @@ Banners restored (2026-12-07): the profile banners are the original Blender rend
 
 The opening forest panorama fills the viewport below the header using the glade illustration. Center the headline and subtitle at every width. Keep the edges of the glade visible around the feathered navy shade, with blue haze at the left and warm shafts of light from the upper right. Use deeper ink shadows behind the cream and gold headline. The rays fade in once and stay visible with either motion preference disabled.
 
-Use two equal-width, raised pixel actions under the copy. The gold “Začít hrát” button links to courses and the sky-blue “Připojit se ke hře” button links to group play. Stack them below 40rem and let translated labels wrap. Place the escape rooms link, guide and guest registration beneath the primary actions. The daily quiz remains available through the guide and game lobby.
+Use two equal-width, raised pixel actions under the copy. The gold “Začít hrát” button links to courses and the sky-blue “Připojit se ke hře” button links to group play. Stack them below 40rem and let translated labels wrap. Use two quieter signposts for Daily Quiz and the existing games trail below the main actions, followed by the guide and guest registration.
 
 The companion portrait opens the “Kde začít?” guide below the main actions. Give visitors direct links to courses, the daily quiz, and group play with a short description of each. Show the last course first when this device remembers one. The dialog returns focus to the portrait button when dismissed. The dashboard and personal learning panels follow the opening.
 
@@ -331,3 +331,7 @@ The visitor moves from a glade through a meadow to a lake. Use the existing illu
 ### Homepage craft pass (2026-12-14)
 
 Treat the gold and sky hero links as game controls: a bright matte face, a deeper bottom edge, and a small recessed icon tile. Tabs should read as one control bank, with a gold selected face and its existing non-color selection cue. On destination cards use dark ink frames, a bright top edge and one illustrated trail sign per place. Reuse the current scene art as the focal point; keep it still and remove scanlines, passing sheen and hover tilt. Shortcuts stay compact and use a quieter treatment. Give actions an immediate pressed state, retain distinct keyboard focus, and honor both reduced-motion settings. These details belong to the homepage, not shared navigation or other cards.
+
+### Glade foreground and signposts (2026-12-14)
+
+The original landscape is the far plane. Frame its lower edges with two asymmetric pixel-art banks and small warm lanterns; leave the headline and controls clear in the middle. These edge illustrations are inline SVG, with no new image downloads, pointer tracking or parallax. The small lanterns settle once, with a fully lit static state for either reduced-motion preference. The daily quiz and games signposts fill the space below the main actions without adding a full section or duplicating a row of cards. The games link lands on the existing lobby heading; keep the trail’s desktop alternation and mobile rail, with inset earth tones and small gold waymarks.

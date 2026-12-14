@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Rubik } from "next/font/google";
-import { Play, Users } from "lucide-react";
+import { ChevronDown, ChevronRight, Gamepad2, Play, Users } from "lucide-react";
 import { getLiveText } from "@/i18n/live";
 import { DailyQuizTeaser } from "@/components/DailyQuizTeaser";
+import { Icon } from "@/components/Icon";
 import "./home-pixel.css";
 import "./home-motion.css";
 import "@/components/home-trans-cinematic.css";
@@ -22,6 +23,7 @@ import { HomeRegistrationNote } from "@/components/HomeRegistrationNote";
 import { AdventCalendar } from "@/components/AdventCalendar";
 import { getTestText } from "@/i18n/test";
 import { HomeForestBackdrop } from "@/components/HomeForestBackdrop";
+import { HomeForestEdges } from "@/components/HomeForestEdges";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { HeroTitle } from "@/components/HeroTitle";
 import { getHomeLobbyText } from "@/i18n/home-lobby";
@@ -117,6 +119,7 @@ export default async function Home({
         <div className="home-hero-motes" aria-hidden="true">
           {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
         </div>
+        <HomeForestEdges />
         <div className="home-hero-layout">
           <div className="home-hero-copy">
             <h1 id="home-title" className={`home-hero-title ${heroDisplay.variable}`}>
@@ -138,6 +141,18 @@ export default async function Home({
               </Link>
             </div>
           </div>
+          <nav className="home-glade-signs" aria-label={lobby.quickTitle}>
+            <Link href={`/${locale}/denni-kviz`} className="home-glade-sign home-glade-sign--daily">
+              <span className="home-glade-sign-mark" aria-hidden="true"><Icon name="daily" size={20} /></span>
+              <span>{lobby.promoTitle}</span>
+              <ChevronRight className="home-glade-sign-arrow" aria-hidden="true" size={16} />
+            </Link>
+            <a href="#hrat" className="home-glade-sign home-glade-sign--games">
+              <span className="home-glade-sign-mark" aria-hidden="true"><Gamepad2 size={20} /></span>
+              <span>{lobby.tabs.play}</span>
+              <ChevronDown className="home-glade-sign-arrow" aria-hidden="true" size={16} />
+            </a>
+          </nav>
           <div className="home-hero-support">
             <HomeGuide locale={locale} />
             <HomeRegistrationNote locale={locale} hint={a.teacherHint} linkLabel={a.accountLink} />
