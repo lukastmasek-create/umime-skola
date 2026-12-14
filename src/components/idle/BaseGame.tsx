@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { tr8 } from "@/i18n/config";
+import { CHART, SUN, EARTH, WORLDS, positionInChart, orbitOf, flightPath, missionProgress, flightClock } from "./base-flight-geometry";
+import "./base-flight-map.css";
 import { formatDuration, getBaseText, type BaseText } from "@/i18n/base";
 import {
   BASE_CATS,
@@ -25,8 +28,11 @@ import {
   type ModuleDef,
   type Ship,
 } from "@/lib/idle/base";
+import { BaseMissionPlan } from "./BaseMissionPlan";
 import { EventPill, type EventInfo } from "@/components/idle/EventPill";
 import { cellAt, drawBase, moduleIcon, planetImage, shipIcon, CAT_COLORS } from "@/components/idle/base-render";
+import { planBaseBerths } from "@/lib/idle/base-berths";
+import { prefersReducedMotion } from "@/lib/motion";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
@@ -53,6 +59,7 @@ type Stats = {
 
 type Payload = {
   state: BaseState;
+  revision?: number;
   points: number;
   level: number;
   bonus: Bonus;
@@ -62,6 +69,14 @@ type Payload = {
   idle: number[];
   info?: Record<string, unknown>;
 };
+
+function validPayload(value: unknown): value is Payload {
+  if (!value || typeof value !== "object") return false;
+  const p = value as Partial<Payload>;
+  return Number.isFinite(p.now) && (p.revision === undefined || Number.isSafeInteger(p.revision)) &&
+    !!p.state && Array.isArray(p.state.items) && Array.isArray(p.state.ships) && Array.isArray(p.state.debriefs) &&
+    Array.isArray(p.state.codex) && Array.isArray(p.idle) && !!p.stats && !!p.bonus;
+}
 
 type Load = "loading" | "login" | "unavailable" | "ready";
 type Tab = "build" | "fleet" | "map" | "codex";
@@ -148,50 +163,72 @@ export function BaseGame({ locale }: { locale: Locale }) {
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const sizeRef = useRef({ px: 520, dpr: 1 });
   const hoverRef = useRef<{ x: number; y: number } | null>(null);
   const pendingRef = useRef(0);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
+  const confirmedRevision = useRef<number | undefined>(undefined);
+  const readGeneration = useRef(0);
+  const refreshAfterWrites = useRef(false);
 
   const state = data?.state ?? null;
   const occ = useMemo(() => (state ? occupancy(state.items) : new Map<number, number>()), [state]);
   const idleSet = useMemo(() => new Set(data?.idle ?? []), [data]);
   const now = nowMs + offset;
+  const berths = useMemo(() => (state ? planBaseBerths(state.items, state.ships, idleSet, now) : []), [state, idleSet, now]);
 
-  const latest = useRef({ state, tool, rot, selected, idleSet, data });
+  const latest = useRef({ state, tool, rot, selected, idleSet, data, berths });
   useEffect(() => {
-    latest.current = { state, tool, rot, selected, idleSet, data };
+    latest.current = { state, tool, rot, selected, idleSet, data, berths };
   });
 
   const apply = useCallback((payload: Payload) => {
+    // Pozdě natočené čtení nesmí přepsat už potvrzenou stavbu, let ani odměnu.
+    const previous = confirmedRevision.current;
+    if (previous !== undefined && (payload.revision === undefined || payload.revision < previous)) return false;
+    confirmedRevision.current = payload.revision;
     setData(payload);
     setOffset(payload.now - Date.now());
     setNowMs(Date.now());
     setLoad("ready");
+    return true;
+  }, []);
+
+  const setLogin = useCallback(() => {
+    confirmedRevision.current = undefined;
+    setData(null);
+    setLoad("login");
   }, []);
 
   const sync = useCallback(async () => {
-    if (pendingRef.current > 0) return;
-    try {
-      const res = await fetch("/api/stale-hry/zakladna");
-      if (res.status === 401) {
-        setLoad("login");
-        return;
-      }
-      if (!res.ok) {
-        setLoad((c) => (c === "ready" ? c : "unavailable"));
-        return;
-      }
-      apply(await res.json());
-    } catch {
-      setLoad((c) => (c === "ready" ? c : "unavailable"));
+    if (pendingRef.current > 0) {
+      refreshAfterWrites.current = true;
+      return;
     }
-  }, [apply]);
+    const generation = ++readGeneration.current;
+    const stale = () => generation !== readGeneration.current || pendingRef.current > 0;
+    try {
+      const res = await fetch("/api/stale-hry/zakladna", { cache: "no-store" });
+      if (stale()) return;
+      if (res.status === 401) {
+        setLogin();
+        return;
+      }
+      if (!res.ok) throw new Error("sync");
+      const payload = await res.json();
+      if (!validPayload(payload)) throw new Error("payload");
+      if (!stale()) apply(payload);
+    } catch {
+      if (!stale()) setLoad((c) => (c === "ready" ? c : "unavailable"));
+    }
+  }, [apply, setLogin]);
 
   useEffect(() => {
     const first = window.setTimeout(sync, 0);
     const id = window.setInterval(sync, SYNC_EVERY_MS);
     return () => {
+      readGeneration.current++;
       window.clearTimeout(first);
       window.clearInterval(id);
     };
@@ -207,10 +244,29 @@ export function BaseGame({ locale }: { locale: Locale }) {
     window.setTimeout(() => setMessage((m) => (m === text ? null : m)), 4000);
   }, []);
 
+  const navigatePlan = useCallback((target: Tab, options: { moduleId?: string; destId?: string }) => {
+    setTool({ kind: "none" });
+    setSelected(null);
+    if (options.moduleId) {
+      const module = getModule(options.moduleId);
+      if (module) {
+        setCat(module.cat);
+        setLessonId(module.id);
+      }
+    }
+    if (options.destId) setDestPick(options.destId);
+    setTab(target);
+    requestAnimationFrame(() => {
+      panelRef.current?.focus({ preventScroll: true });
+      panelRef.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
+  }, []);
+
   const errorText = useCallback((code: string | undefined) => t.errors[(code as keyof typeof t.errors) ?? "unavailable"] ?? t.errors.unavailable, [t]);
 
   const act = useCallback(
     (body: Record<string, unknown>, after?: (p: Payload) => void) => {
+      readGeneration.current++;
       pendingRef.current++;
       queueRef.current = queueRef.current.then(async () => {
         try {
@@ -219,27 +275,37 @@ export function BaseGame({ locale }: { locale: Locale }) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
           });
-          const json = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            toast(errorText(json?.error));
-            if (res.status === 409 || res.status === 503) {
-              pendingRef.current = Math.max(0, pendingRef.current - 1);
-              await sync();
-              pendingRef.current++;
-            }
+          const payload = await res.json().catch(() => null);
+          if (res.status === 401) {
+            setLogin();
             return;
           }
-          apply(json);
+          if (!res.ok || !validPayload(payload)) {
+            toast(errorText(payload?.error));
+            if (res.ok || res.status === 409 || res.status >= 500) refreshAfterWrites.current = true;
+            return;
+          }
+          if (!apply(payload)) {
+            toast(errorText("conflict"));
+            refreshAfterWrites.current = true;
+            return;
+          }
           if (body.action === "build" || body.action === "buildShip") notifyAccountChanged();
-          after?.(json);
+          after?.(payload);
         } catch {
           toast(errorText("unavailable"));
+          // Po výpadku není jisté, zda byl zápis potvrzen. Obnovit čtením, nikdy automaticky neopakovat.
+          refreshAfterWrites.current = true;
         } finally {
-          pendingRef.current = Math.max(0, pendingRef.current - 1);
+          pendingRef.current--;
+          if (pendingRef.current === 0 && refreshAfterWrites.current) {
+            refreshAfterWrites.current = false;
+            void sync();
+          }
         }
       });
     },
-    [apply, errorText, sync, toast],
+    [apply, errorText, setLogin, sync, toast],
   );
 
   // --- plátno ---
@@ -250,7 +316,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
     const resize = () => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const px = Math.max(280, Math.min(640, Math.floor(wrap.clientWidth)));
+      const px = Math.max(1, Math.min(640, Math.floor(wrap.clientWidth)));
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       sizeRef.current = { px, dpr };
       canvas.width = Math.round(px * dpr);
@@ -264,7 +330,6 @@ export function BaseGame({ locale }: { locale: Locale }) {
     let raf = 0;
     const placementVoxels = createPlacementVoxels();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const animatePlacement = () => !reducedMotion.matches && document.documentElement.dataset.motion !== "off";
     const start = performance.now();
     const loop = () => {
       const canvas = canvasRef.current;
@@ -296,6 +361,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
             }
           }
           const time = (performance.now() - start) / 1000;
+          const still = prefersReducedMotion(reducedMotion);
           drawBase(ctx, px, dpr, {
             items: l.state.items,
             idle: l.idleSet,
@@ -304,9 +370,10 @@ export function BaseGame({ locale }: { locale: Locale }) {
             selected: l.selected,
             hidden: movingIndex >= 0 ? movingIndex : null,
             demolish: l.tool.kind === "demolish",
-            docked: l.state.ships.filter((s) => !s.mission).length,
-            time,
-            voxelMotion: placementVoxels(l.state.items, time, animatePlacement()),
+            berths: l.berths,
+            time: still ? 0 : time,
+            reducedMotion: still,
+            voxelMotion: placementVoxels(l.state.items, time, !still),
           });
         }
       }
@@ -376,8 +443,11 @@ export function BaseGame({ locale }: { locale: Locale }) {
   // klávesa R otáčí vybraný modul
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "r" || e.key === "R") setRot((r) => (r === 0 ? 1 : 0));
-      if (e.key === "Escape") setTool({ kind: "none" });
+      if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+      if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.closest("input,textarea,select"))) return;
+      const activeTool = latest.current.tool.kind;
+      if (e.key.toLowerCase() === "r" && (activeTool === "module" || activeTool === "move")) setRot((r) => (r === 0 ? 1 : 0));
+      if (e.key === "Escape" && activeTool !== "none") setTool({ kind: "none" });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -455,6 +525,8 @@ export function BaseGame({ locale }: { locale: Locale }) {
         {stats.lifeFactor < 1 && <p className="text-xs font-semibold text-[var(--danger)]">{t.build.lowLife}</p>}
       </div>
 
+      <BaseMissionPlan locale={locale} state={state} stats={stats} level={data.level} points={data.points} idle={data.idle} now={now} onNavigate={navigatePlan} />
+
       <div className="flex flex-wrap gap-2">
         {tabBtn("build", t.tabs.build)}
         {tabBtn("fleet", t.tabs.fleet, arrived)}
@@ -468,6 +540,7 @@ export function BaseGame({ locale }: { locale: Locale }) {
         </div>
       )}
 
+      <div ref={panelRef} tabIndex={-1} role="region" aria-label={t.tabs[tab]} className="min-w-0">
       {tab === "build" && (
         <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
           <div ref={wrapRef} className="flex flex-col items-center gap-3">
@@ -707,6 +780,8 @@ export function BaseGame({ locale }: { locale: Locale }) {
         </div>
       )}
 
+      </div>
+
       <ChallengePanel game="base" locale={locale} onChange={() => void sync()} />
 
       {debrief && (
@@ -807,120 +882,165 @@ function SpaceMap({
   const dest = getDest(destPick) ?? DESTINATIONS[0];
   const text = t.dests[dest.id];
   const unlocked = isUnlocked(state, dest);
-  const ready = docked.filter((s) => s.readyAt <= now && getShip(s.type)!.tier >= dest.tier);
+  const compatible = (s: Ship) => getShip(s.type)!.tier >= dest.tier;
+  const ready = docked.filter((s) => compatible(s) && s.readyAt <= now);
   const chosen = ready.find((s) => s.id === shipId) ?? ready[0];
-  const sun = { x: 58, y: 180 };
-  // Země leží mezi Venuší (0.36) a Marsem (0.5), ne u Slunce
-  const EARTH_ORBIT = 0.43;
-  const earthR = 64 + EARTH_ORBIT * 470;
-  const earth = { x: sun.x + earthR, y: sun.y };
-
-  const position = (d: DestDef, index: number) => {
-    const r = 64 + d.orbit * 470;
-    const angle = (index % 2 === 0 ? -1 : 1) * (0.18 + (index % 3) * 0.1);
-    return { x: sun.x + r * Math.cos(angle), y: sun.y + r * Math.sin(angle) * 0.55, r };
-  };
+  const building = docked.filter(compatible).reduce((time, s) => Math.min(time, s.readyAt), Infinity);
+  const ships = state.ships.filter((s) => s.mission && getDest(s.mission.dest));
+  const traffic = new Map<string, number>();
+  const flights = ships.map((ship) => {
+    const mission = ship.mission!;
+    const target = getDest(mission.dest)!;
+    const count = traffic.get(target.id) ?? 0;
+    traffic.set(target.id, count + 1);
+    const lane = [0, 20, -20, 36, -36][count % 5];
+    return { ship, mission, target, progress: missionProgress(now, mission), path: flightPath(target.id, lane) };
+  });
+  const craft = unlocked && chosen && getShip(chosen.type);
+  const baseReward = tr8("Základní odměna", "Base reward", "Grundbelohnung", "Базовая награда", "Базова нагорода", "基本報酬", "Recompensa base", "Récompense de base")[locale];
+  const scaleNote = tr8("Schéma není v měřítku", "Not to scale", "Nicht maßstabsgetreu", "Не в масштабе", "Не в масштабі", "縮尺は模式的です", "No está a escala", "Schéma non à l’échelle")[locale];
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-      <div className="card overflow-hidden p-0">
-        <svg viewBox="0 0 640 360" className="block h-auto w-full bg-[#07061c]" role="img" aria-label={t.map.title}>
-          {Array.from({ length: 50 }, (_, i) => (
-            <circle key={i} cx={(i * 97) % 640} cy={(i * 53 + 20) % 360} r={0.6 + ((i * 7) % 3) * 0.4} fill="#fff" opacity={0.25 + ((i * 13) % 5) / 10} />
+    <div className="flight-deck">
+      <section className="flight-atlas card" aria-label={t.map.title}>
+        <div className="flight-chart" role="group" aria-label={t.fleet.chooseDest}>
+          <svg className="flight-layer" viewBox={`0 0 ${CHART.width} ${CHART.height}`} aria-hidden="true">
+            {Array.from({ length: 136 }, (_, i) => (
+              <circle key={i} cx={(i * 197 + i * i) % CHART.width} cy={(i * 97 + i * i * 7) % CHART.height}
+                r={0.55 + (i % 5) * 0.3} fill={i % 4 ? "#dcecff" : "#ffd794"} opacity={0.17 + (i % 6) / 10} />
+            ))}
+            {["earth", ...DESTINATIONS.map((d) => d.id)].map((id) => (
+              <ellipse key={id} {...orbitOf(id)} fill="none" stroke={id === dest.id ? "#95f4ff" : "#a6caef"}
+                strokeOpacity={id === dest.id ? 0.53 : 0.19} strokeWidth={id === dest.id ? 1.8 : 1}
+                strokeDasharray={["moon", "europa", "titan"].includes(id) ? "4 5" : "none"} />
+            ))}
+            {!traffic.has(dest.id) && (
+              <path d={flightPath(dest.id)} fill="none" stroke="#ffdf94" strokeWidth="2.5" strokeDasharray="3 7" strokeLinecap="round" />
+            )}
+          </svg>
+
+          {(["sun", "earth"] as const).map((id) => (
+            <div key={id} className={`flight-world flight-${id}`} style={positionInChart(id === "sun" ? SUN : EARTH)}>
+              <span className="flight-body"><Art src={planetImage(id)} size={id === "sun" ? 96 : 56} /></span>
+              <span className="flight-caption">{t.map[id]}</span>
+            </div>
           ))}
-          {DESTINATIONS.map((d, i) => {
-            const p = position(d, i);
-            return <ellipse key={d.id} cx={sun.x} cy={sun.y} rx={p.r} ry={p.r * 0.55} fill="none" stroke="rgba(160,170,255,0.18)" strokeDasharray="3 5" />;
-          })}
-          <circle cx={sun.x} cy={sun.y} r="42" fill="#ffc933" opacity="0.16" />
-          <image href={planetImage("sun")} x={sun.x - 36} y={sun.y - 36} width="72" height="72" />
-          <text x={sun.x + 8} y={sun.y + 58} fontSize="11" fill="#cfd4ff" textAnchor="middle">{t.map.sun}</text>
-
-          <image href={planetImage("earth")} x={earth.x - 13} y={earth.y - 13} width="26" height="26" />
-          <text x={earth.x} y={earth.y + 24} fontSize="11" fill="#cfd4ff" textAnchor="middle">{t.map.earth}</text>
-
-          {DESTINATIONS.map((d, i) => {
-            const p = position(d, i);
-            const active = d.id === dest.id;
+          {DESTINATIONS.map((d) => {
             const open = isUnlocked(state, d);
             return (
-              <g key={d.id} role="button" tabIndex={0} aria-label={d.names[locale]} onClick={() => onPick(d.id)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onPick(d.id)} className="cursor-pointer outline-none">
-                {active && <circle cx={p.x} cy={p.y} r="21" fill="rgba(255,255,255,0.12)" stroke="#fff" strokeWidth="2.5" />}
-                <image
-                  href={planetImage(d.id)}
-                  x={p.x - (active ? 20 : 16)}
-                  y={p.y - (active ? 20 : 16)}
-                  width={active ? 40 : 32}
-                  height={active ? 40 : 32}
-                  opacity={open ? 1 : 0.45}
-                />
-                <text x={p.x} y={p.y + 30} fontSize="11" fill={open ? "#fff" : "#9a98b8"} textAnchor="middle">{d.names[locale]}</text>
-                {!open && <Ico e="🔒" x={p.x - 6} y={p.y - 6} size={12} />}
-              </g>
+              <button key={d.id} type="button" className="flight-world" data-upper={WORLDS[d.id].y < EARTH.y} style={positionInChart(WORLDS[d.id])}
+                aria-label={d.names[locale]} aria-pressed={d.id === dest.id}
+                title={`${d.names[locale]} · ${open ? t.map.researched : t.map.locked}`}
+                onClick={() => onPick(d.id)}>
+                <span className="flight-body" style={{ color: d.color }}>
+                  <Art src={planetImage(d.id)} size={50} />
+                  {!open && <span className="flight-lock"><Ico e="🔒" size={16} /></span>}
+                </span>
+                <span className="flight-caption">{d.names[locale]}</span>
+              </button>
             );
           })}
+          <svg className="flight-layer" viewBox={`0 0 ${CHART.width} ${CHART.height}`} aria-hidden="true">
+            {flights.map(({ ship, mission, progress, path }) => (
+              <FlightTrace key={ship.id} type={ship.type} path={path} progress={progress}
+                duration={mission.endsAt - mission.startedAt} />
+            ))}
+          </svg>
+        </div>
+        <div className="flight-footer">
+          <select className="flight-picker" aria-label={t.fleet.chooseDest} value={dest.id} onChange={(e) => onPick(e.target.value)}>
+            {DESTINATIONS.map((d) => <option key={d.id} value={d.id}>{d.names[locale]}</option>)}
+          </select>
+          <p>{t.map.hint} <span>({scaleNote})</span></p>
+        </div>
+      </section>
 
-          {state.ships.map((s) => {
-            if (!s.mission) return null;
-            const idx = DESTINATIONS.findIndex((d) => d.id === s.mission!.dest);
-            if (idx < 0) return null;
-            const to = position(DESTINATIONS[idx], idx);
-            const total = Math.max(1, s.mission.endsAt - s.mission.startedAt);
-            const f = Math.min(1, Math.max(0, (now - s.mission.startedAt) / total));
-            const x = earth.x + (to.x - earth.x) * f;
-            const y = earth.y + (to.y - earth.y) * f;
-            return (
-              <g key={s.id}>
-                <line x1={earth.x} y1={earth.y} x2={to.x} y2={to.y} stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
-                <image href={shipIcon(s.type)} x={x - 13} y={y - 13} width="26" height="26" />
-              </g>
-            );
-          })}
-        </svg>
-        <p className="px-4 py-2 text-xs text-[var(--muted)]">{t.map.hint}</p>
-      </div>
-
-      <div className="card flex flex-col gap-2 p-4 text-sm">
-        <p className="flex items-center gap-2 text-lg font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
-          <span className="inline-block h-5 w-5 rounded-full" style={{ background: dest.color }} aria-hidden />
+      <section className="flight-detail card" aria-label={dest.names[locale]}>
+        <h3 aria-live="polite" aria-atomic="true">
+          <Art key={dest.id} src={planetImage(dest.id)} size={44} />
           {dest.names[locale]}
-        </p>
+        </h3>
         <p>{text.blurb}</p>
-        <p className="text-xs text-[var(--muted)]"><Ico e="💡" /> {text.fact}</p>
-        <p className="text-xs font-semibold">
-          {t.map.reward}: <Ico e="💰" /> {fmt(dest.credits)} · <Ico e="🔬" /> {dest.science} · {t.map.travel}: {formatDuration(dest.baseMinutes * 60_000, t.units)} ({t.fleet.tier} {dest.tier}+)
-        </p>
-        {!unlocked && (
-          <button
-            type="button"
-            disabled={state.science < dest.researchCost}
-            onClick={() => onResearch(dest.id)}
-            className="btn-bouncy bg-[var(--accent-500)] px-4 py-2 font-bold text-white disabled:opacity-50"
-          >
+        <p className="flight-fact"><Ico e="💡" /> {text.fact}</p>
+        <dl>
+          <div><dt>{baseReward}</dt><dd><Ico e="💰" /> {fmt(dest.credits)} · <Ico e="🔬" /> {dest.science}</dd></div>
+          <div><dt>{t.fleet.tier}</dt><dd>{dest.tier}+</dd></div>
+          <div><dt>{t.map.travel}{!craft && " · 1×"}</dt>
+            <dd>{flightClock(craft ? missionDurationMs(dest, craft) : dest.baseMinutes * 60_000)}</dd></div>
+        </dl>
+        {!unlocked ? (
+          <button type="button" className="flight-action" disabled={state.science < dest.researchCost} onClick={() => onResearch(dest.id)}>
             <Ico e="🔬" /> {t.map.research} ({dest.researchCost})
             {state.science < dest.researchCost ? ` · ${t.map.needScience}` : ""}
           </button>
-        )}
-        {unlocked && (
+        ) : (
           <>
-            <span className="pill self-start bg-[var(--surface-muted)] px-2.5 py-1 text-xs font-bold">{t.map.researched}</span>
-            {ready.length === 0 ? (
-              <p className="text-xs text-[var(--muted)]">{docked.length === 0 ? t.map.noShip : t.map.tooWeak}</p>
-            ) : (
-              <div className="flex flex-wrap items-center gap-2">
-                <select aria-label={t.map.chooseShip} value={chosen?.id} onChange={(e) => setShipId(e.target.value)} className="rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold">
-                  {ready.map((s) => (
-                    <option key={s.id} value={s.id}>{getShip(s.type)!.names[locale]}</option>
-                  ))}
+            <strong className="flight-open">✓ {t.map.researched}</strong>
+            {chosen ? (
+              <>
+                <select aria-label={t.map.chooseShip} value={chosen.id} onChange={(e) => setShipId(e.target.value)}>
+                  {ready.map((s, i) => {
+                    const def = getShip(s.type)!;
+                    return <option key={s.id} value={s.id}>{i + 1}. {def.names[locale]} · {def.speed}×</option>;
+                  })}
                 </select>
-                <button type="button" onClick={() => chosen && onSend(chosen.id, dest.id)} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-1.5 font-bold text-white">
+                <button type="button" className="flight-action" onClick={() => onSend(chosen.id, dest.id)}>
                   {t.fleet.send}
                 </button>
-              </div>
+              </>
+            ) : (
+              <p>{Number.isFinite(building) ? `${t.fleet.building} · ${flightClock(building - now)}`
+                : state.ships.length && !state.ships.some(compatible) ? t.map.tooWeak : t.map.noShip}</p>
             )}
           </>
         )}
-      </div>
+      </section>
+
+      {flights.length > 0 && (
+        <ul className="flight-log" aria-label={t.fleet.title}>
+          {flights.map(({ ship, mission, target, progress }) => (
+            <li key={ship.id}>
+              <button type="button" aria-pressed={target.id === dest.id} onClick={() => onPick(target.id)}>
+                <Art src={shipIcon(ship.type)} size={36} />
+                <span>{getShip(ship.type)!.names[locale]} → {target.names[locale]}</span>
+                <strong>{progress === 1 ? t.fleet.arrived : `${t.fleet.returnsIn} ${flightClock(mission.endsAt - now)} · ${Math.floor(progress * 100)}%`}</strong>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
+  );
+}
+
+// CSS drives the ship and trail along the same curve without re-rendering
+// React every frame. Re-seek from the server timestamps at mount, after tab
+// suspension or a motion preference change, and on authoritative corrections.
+function FlightTrace({ type, path, progress, duration }: { type: Ship["type"]; path: string; progress: number; duration: number }) {
+  const ref = useRef<SVGGElement>(null);
+  const seek = useCallback(() => {
+    const elapsed = progress * duration;
+    for (const animation of ref.current?.getAnimations?.({ subtree: true }) ?? []) {
+      if (Math.abs(Number(animation.currentTime) - elapsed) > 120) animation.currentTime = elapsed;
+    }
+  }, [progress, duration]);
+  useEffect(seek, [seek]);
+  const timing = { animationDuration: `${duration}ms` };
+  return (
+    <g ref={ref} onAnimationStart={seek} fill="none" strokeLinecap="round">
+      <path d={path} stroke="#83d8ff" strokeOpacity="0.74" strokeWidth="2" strokeDasharray="3 7" />
+      {progress === 1 ? (
+        <path d={path} stroke="#64e6bb" strokeWidth="3" />
+      ) : (
+        <>
+          <path d={path} pathLength={1} className="flight-trail" stroke="#70eeff" strokeWidth="3" strokeDasharray="1" style={timing} />
+          <g className="flight-craft" style={{ ...timing, offsetPath: `path("${path}")` }}>
+            <path d="M-5 -3 L-27 0 L-5 3" fill="#6fefff" />
+            <circle r="5" fill="#fffce1" />
+            <image href={shipIcon(type)} x={-18} y={-18} width={36} height={36} transform="rotate(32)" />
+          </g>
+        </>
+      )}
+    </g>
   );
 }

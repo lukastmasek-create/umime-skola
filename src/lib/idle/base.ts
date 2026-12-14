@@ -168,6 +168,9 @@ export type BaseState = {
   credits: number;
   science: number;
   totalEarned: number;
+  // Nevyplacené části kreditu a jednotky vědy. Starší hry v1 je nemají.
+  creditRemainder?: number;
+  scienceRemainder?: number;
   ships: Ship[];
   researched: string[];
   // Co hráč postavil nebo navštívil (Kodex).
@@ -190,6 +193,8 @@ export function startState(now: number): BaseState {
     credits: START_CREDITS,
     science: 0,
     totalEarned: 0,
+    creditRemainder: 0,
+    scienceRemainder: 0,
     ships: [],
     researched: [],
     codex: ["core"],
@@ -200,6 +205,10 @@ export function startState(now: number): BaseState {
 
 const num = (v: unknown, fallback: number, min = 0, max = Number.MAX_SAFE_INTEGER) =>
   typeof v === "number" && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+
+function validRemainder(value: unknown): number {
+  return typeof value === "number" && value >= 0 && value < 1 ? value : 0;
+}
 
 function cellIndex(x: number, y: number) {
   return y * BASE_SIZE + x;
@@ -272,11 +281,14 @@ export function normalizeBase(raw: unknown, now: number): BaseState {
     credits: num(r.credits, START_CREDITS),
     science: num(r.science, 0),
     totalEarned: num(r.totalEarned, 0),
+    creditRemainder: validRemainder(r.creditRemainder),
+    scienceRemainder: validRemainder(r.scienceRemainder),
     ships,
     researched: strings(r.researched, (s) => !!getDest(s) && getDest(s)!.researchCost > 0),
     codex: strings(r.codex, (s) => !!getModule(s) || !!getDest(s)),
     debriefs,
-    lastSeen: num(r.lastSeen, now, 0, now),
+    // Starší požadavek nesmí vrátit čas zpět a znovu zaplatit stejný interval.
+    lastSeen: num(r.lastSeen, now),
   };
 }
 
@@ -588,19 +600,29 @@ export function computeBase(state: BaseState, bonus: Bonus = NO_BONUS): BaseStat
   };
 }
 
-// Dopočítá výdělek od posledního uložení, nejvýš offlineCap hodin zpětně.
+function settleIncome(income: number, previous: number | undefined) {
+  const total = income + validRemainder(previous);
+  // Minutové výplaty se mohou sečíst na hodnotu nepatrně pod celým číslem.
+  const earned = income > 0 ? Math.floor(total + 1e-10) : 0;
+  return { earned, remainder: Math.max(0, total - earned) };
+}
+
+// Dopočítá výdělek od posledního uložení, nejvýš OFFLINE_CAP_HOURS zpětně.
 export function settleBase(state: BaseState, now: number, bonus: Bonus = NO_BONUS): BaseState {
-  const elapsed = Math.max(0, (now - state.lastSeen) / 3_600_000);
-  const hours = Math.min(elapsed, OFFLINE_CAP_HOURS);
-  const next: BaseState = { ...state, lastSeen: now };
-  if (hours <= 0) return next;
+  if (!Number.isFinite(now) || now <= state.lastSeen) return state;
+  const hours = Math.min(OFFLINE_CAP_HOURS, (now - state.lastSeen) / 3_600_000);
   const stats = computeBase(state, bonus);
-  const credits = Math.floor(stats.creditsPerHour * hours);
-  const science = Math.floor(stats.sciencePerHour * hours);
-  next.credits = state.credits + credits;
-  next.science = state.science + science;
-  next.totalEarned = state.totalEarned + credits;
-  return next;
+  const credits = settleIncome(stats.creditsPerHour * hours, state.creditRemainder);
+  const science = settleIncome(stats.sciencePerHour * hours, state.scienceRemainder);
+  return {
+    ...state,
+    credits: state.credits + credits.earned,
+    science: state.science + science.earned,
+    totalEarned: state.totalEarned + credits.earned,
+    creditRemainder: credits.remainder,
+    scienceRemainder: science.remainder,
+    lastSeen: now,
+  };
 }
 
 // --- lodě a mise ---

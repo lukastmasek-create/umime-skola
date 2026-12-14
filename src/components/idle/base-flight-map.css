@@ -1,0 +1,175 @@
+.flight-deck {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  .flight-deck { grid-template-columns: minmax(0, 1fr) 21rem; }
+}
+.flight-deck .flight-atlas { overflow: hidden; padding: 0; container: atlas / inline-size; }
+.flight-chart {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 720 / 516;
+  color: #ebf3ff;
+  background:
+    radial-gradient(ellipse at 2% 49%, #f7952848, transparent 26%),
+    radial-gradient(ellipse at 82% 29%, #6d47c83d, transparent 56%),
+    radial-gradient(ellipse at 43% 77%, #0479af33, transparent 58%),
+    #070e26;
+  box-shadow: inset 0 0 42px #05091a;
+}
+.flight-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.flight-chart .flight-world {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: max(44px, 16%);
+  height: max(44px, 16%);
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.flight-chart .flight-sun, .flight-chart .flight-earth { pointer-events: none; }
+.flight-chart .flight-world:focus-visible {
+  outline: 3px solid #fff4ad;
+  outline-offset: 0;
+  z-index: 1;
+}
+.flight-body {
+  position: relative;
+  display: block;
+  width: clamp(24px, 7cqw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 14px #96abff49;
+}
+.flight-body > [aria-hidden] { display: none; }
+.flight-body:not(:has(> img)) {
+  background: radial-gradient(circle at 30% 23%, #ffffff65, transparent 33%, #09153399 75%) currentColor;
+}
+.flight-sun .flight-body { width: 13cqw; color: #ffbf3e; box-shadow: 0 0 34px #ffae46ab; }
+.flight-earth .flight-body { width: 8cqw; color: #3ca7ec; box-shadow: 0 0 21px #5abbfc85; }
+.flight-body > img {
+  position: absolute;
+  inset: -10%;
+  width: 120% !important;
+  height: 120% !important;
+  object-fit: contain;
+}
+.flight-lock { display: grid; position: absolute; right: -5px; bottom: -3px; border-radius: 5px; background: #101933; }
+.flight-caption {
+  position: absolute;
+  top: 85%;
+  max-width: 118%;
+  width: max-content;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: #ededff;
+  background: #081127e6;
+  font: 700 clamp(.72rem, 2cqw, .88rem)/1.18 var(--font-heading), sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.flight-sun .flight-caption { top: 110%; }
+.flight-world[data-upper="true"] .flight-caption { top: auto; bottom: 85%; }
+.flight-earth .flight-caption { top: auto; right: 95%; }
+.flight-world[aria-pressed="true"] .flight-caption { color: #1b1423; background: #ffde8a; }
+.flight-world[aria-pressed="true"] .flight-body::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  outline: 2px solid #ffdc80;
+  box-shadow: 0 0 19px #ffc2577d, inset 0 0 16px #f7a5456e;
+  border-radius: 50%;
+}
+.flight-footer { padding: .8rem 1rem; border-top: 1px solid var(--border-soft); }
+.flight-footer p { margin: 0; font-size: .82rem; color: var(--muted); }
+.flight-footer p span { font-size: .75rem; }
+.flight-footer .flight-picker { display: none; }
+@container atlas (max-width: 34rem) {
+  .flight-caption { display: none; }
+  .flight-footer .flight-picker { display: block; margin-bottom: .45rem; }
+}
+
+.flight-deck select,
+.flight-action {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem .7rem;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.flight-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: .68rem; padding: 1rem; font-size: .9rem; }
+.flight-detail :is(h3, p, dl, dd) { margin: 0; }
+.flight-detail h3 { display: flex; align-items: center; gap: .6rem; font: 800 1.24rem/1.2 var(--font-heading), sans-serif; }
+.flight-fact { color: var(--muted); font-size: .82rem; }
+.flight-detail dl { border-block: 1px solid var(--border-soft); padding-block: .45rem; }
+.flight-detail dl > div { display: flex; flex-wrap: wrap; gap: .2rem .5rem; justify-content: space-between; padding-block: .14rem; }
+.flight-detail dd, .flight-log strong { font-variant-numeric: tabular-nums; font-weight: 750; }
+.flight-action { cursor: pointer; color: #171d36; border-color: #ffe198; background: #ffda81; }
+.flight-action:disabled { cursor: default; background: var(--surface-muted); color: var(--muted); border-color: var(--edge); }
+.flight-open { color: var(--success-text); font-size: .82rem; }
+.flight-log { margin: 0; padding: 0; list-style: none; grid-column: 1 / -1; display: grid; gap: .45rem; }
+.flight-log button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 44px;
+  gap: .25rem .65rem;
+  padding: .38rem .8rem;
+  text-align: start;
+  background: var(--surface);
+  color: var(--foreground);
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  cursor: pointer;
+  font-size: .88rem;
+}
+.flight-log button[aria-pressed="true"] { border-color: var(--idle-accent, #7befff); }
+.flight-log strong { margin-inline-start: auto; font-size: .84rem; }
+.flight-deck :is(select, .flight-action, .flight-log button):focus-visible {
+  outline: 3px solid var(--focus-ring, currentColor);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  button.flight-world:hover .flight-body { outline: 2px solid white; outline-offset: 3px; }
+  .flight-action:hover:not(:disabled) { background: #ffe9ae; }
+  .flight-log button:hover { background: var(--surface-muted); }
+}
+
+/* The dotted guide and text log remain even if the player disables motion. */
+.flight-craft, .flight-trail { display: none; }
+@keyframes base-flight-pass { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes base-flight-wake { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: path("M0 0 L1 1")) {
+    :root:not([data-motion="off"]) .flight-craft {
+      display: inline;
+      offset-anchor: 0px 0px;
+      animation: base-flight-pass linear both;
+    }
+    :root:not([data-motion="off"]) .flight-trail {
+      display: inline;
+      animation: base-flight-wake linear both;
+    }
+  }
+}
