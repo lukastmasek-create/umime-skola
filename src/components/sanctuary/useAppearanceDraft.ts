@@ -202,6 +202,9 @@ export function useAppearanceDraft(opts: {
       if (url.pathname === window.location.pathname && url.search === window.location.search) return; // jen #hash
       e.preventDefault();
       e.stopPropagation();
+      // This capture handler runs before the guide's onNavigate. A native
+      // modal would otherwise keep the unsaved-changes prompt inert behind it.
+      a.closest<HTMLDialogElement>("dialog.home-guide-dialog[open]")?.close("navigate");
       anchorRef.current = a;
       setPendingNavigation(url.pathname + url.search + url.hash);
     };
@@ -214,8 +217,19 @@ export function useAppearanceDraft(opts: {
   }, []);
 
   const cancelNavigation = useCallback(() => {
+    const link = anchorRef.current;
     anchorRef.current = null;
     setPendingNavigation(null);
+    // The confirmation has no Radix trigger. Return to the visible editing
+    // control after its focus trap unmounts, never to a closed guide link.
+    requestAnimationFrame(() => {
+      if (!dirtyRef.current) return;
+      const drawer = document.querySelector<HTMLElement>('[data-sx-drawer-open="true"]');
+      const picker = drawer?.querySelector<HTMLSelectElement>(".wd-picker");
+      const tab = drawer?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      const target = picker?.getClientRects().length ? picker : tab ?? drawer ?? link;
+      target?.focus();
+    });
   }, []);
 
   // Přejde na odkaz, který byl zadržen (volající nejdřív koncept uloží nebo zahodí).

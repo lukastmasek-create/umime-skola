@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronDown, Coins, Flame, Heart, History, Sparkles, Target, Trophy } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { LevelBadge } from "@/components/LevelBadge";
 import { profileBannerBackground } from "@/components/ProfileBanner";
@@ -18,37 +18,38 @@ import { unlockLabel } from "@/lib/unlock-label";
 import { fillHud, getHudText } from "@/i18n/sanctuary-hud";
 import type { Locale } from "@/i18n/config";
 import "./hud-cards.css";
+import "./learning-cards.css";
 
 type CardProps = { locale: Locale; delay?: number };
 
-function Title({ id, icon, children }: { id: string; icon: ReactNode; children: ReactNode }) {
+function Title({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2 id={id} className="sx-title">
-      {icon}
       {children}
     </h2>
   );
 }
 
 // ---------------------------------------------------------------------------------------------
-// Procvičuj a opakuj: dvě stejně velké hlavní akce, obyčejné odkazy bez zpoždění navigace.
+// Procvičuj a opakuj: stejné vstupy, zlatá vede na procvičování.
 // `reviewDue` je nepovinné (rodič ho předá jen tehdy, když už snímek má); bez něj se počet nezobrazí.
 export function PracticeCard({ locale, delay = 0, reviewDue }: CardProps & { reviewDue?: number | null }) {
   const t = getHudText(locale);
   return (
-    <HudFrame tone="sky" delay={delay} aria-labelledby="sx-practice-title">
-      <Title id="sx-practice-title" icon={<BookOpen size={22} aria-hidden="true" />}>
+    <HudFrame className="sx-learning" tone="sky" delay={delay} aria-labelledby="sx-practice-title">
+      <Title id="sx-practice-title">
         {t.practiceTitle}
       </Title>
       <div className="sx-hc-actions">
         <Link href={`/${locale}/kurzy`} className="sx-btn sx-hc-action" data-variant="primary">
-          <BookOpen aria-hidden="true" />
           <span className="sx-hc-action-label">{t.practice}</span>
+          <span className="sx-learning-hint">{t.practiceHint}</span>
         </Link>
-        <Link href={`/${locale}/opakovani`} className="sx-btn sx-hc-action" data-variant="primary">
-          <Target aria-hidden="true" />
+        <Link href={`/${locale}/opakovani`} className="sx-btn sx-hc-action">
           <span className="sx-hc-action-label">{t.review}</span>
-          {typeof reviewDue === "number" && reviewDue > 0 && <span className="sx-hc-due">{fillHud(t.reviewDue, { n: reviewDue })}</span>}
+          <span className="sx-learning-hint">
+            {typeof reviewDue === "number" && reviewDue > 0 ? fillHud(t.reviewDue, { n: reviewDue }) : t.reviewHint}
+          </span>
         </Link>
       </div>
     </HudFrame>
@@ -67,18 +68,21 @@ export function ProgressCard({
   const active = useCelebration(celebration);
   const { level, xp, intoLevel, neededForNext, percent, rank, players, points } = profile;
   const ready = level != null && xp != null && intoLevel != null && neededForNext != null && percent != null;
+  const format = new Intl.NumberFormat(locale).format;
   const pct = ready ? Math.max(0, Math.min(100, percent)) : 0;
 
   return (
     <HudFrame
+      className="sx-learning"
       tone="gold"
       delay={delay}
       aria-labelledby="sx-progress-title"
       data-celebrating={active ? "true" : undefined}
       data-flash={active?.reduced ? "true" : undefined}
     >
-      <Title id="sx-progress-title" icon={<Sparkles size={22} aria-hidden="true" />}>
-        {t.progressTitle}
+      <Title id="sx-progress-title">
+        <span>{t.progressTitle}</span>
+        {level != null && <span className="sx-learning-level">{t.level} {format(level)}</span>}
       </Title>
       <CelebrationBurst active={active} />
       <div className="sx-hc-stack">
@@ -90,9 +94,9 @@ export function ProgressCard({
         {ready ? (
           <>
             <div className="sx-hc-prog-head">
-              <LevelBadge level={level} locale={locale} size={56} />
-              <p className="sx-hc-xp" aria-label={`${xp} ${t.xp}`}>
-                {xp}
+              <LevelBadge level={level} locale={locale} size={46} />
+              <p className="sx-hc-xp">
+                {format(xp)}
                 <small>{t.xp}</small>
               </p>
             </div>
@@ -104,10 +108,13 @@ export function ProgressCard({
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.round(pct)}
-                aria-valuetext={fillHud(t.xpInLevel, { a: intoLevel, b: neededForNext })}
+                aria-valuetext={fillHud(t.xpInLevel, { a: format(intoLevel), b: format(neededForNext) })}
               >
                 <div className="sx-meter-fill" style={{ ["--v" as string]: pct / 100 }} />
               </div>
+              <p className="sx-learning-to-next">
+                {fillHud(t.xpToNext, { n: format(Math.max(0, neededForNext - intoLevel)) })}
+              </p>
               {active && !active.reduced && (
                 <span key={active.id} className="sx-cel-xp sx-deco" aria-hidden="true">
                   {fillHud(t.gain, { n: active.xp })}
@@ -130,8 +137,7 @@ export function ProgressCard({
           <div>
             <dt>{t.points}</dt>
             <dd>
-              <Coins size={18} aria-hidden="true" />
-              {points != null ? points : <span aria-label={t.unavailable}>—</span>}
+              {points != null ? format(points) : <span aria-label={t.unavailable}>—</span>}
             </dd>
           </div>
           {rank != null && (
@@ -139,7 +145,8 @@ export function ProgressCard({
               <dt>{t.rankLabel}</dt>
               <dd>
                 <Link href={`/${locale}/zebricky`} className="sx-hc-link">
-                  <Trophy size={18} aria-hidden="true" />&nbsp;{players != null ? fillHud(t.rank, { n: rank, m: players }) : fillHud(t.rankShort, { n: rank })} <span aria-hidden="true">→</span>
+                  <span>{players != null ? fillHud(t.rank, { n: format(rank), m: format(players) }) : fillHud(t.rankShort, { n: format(rank) })}</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </dd>
             </div>
@@ -177,11 +184,15 @@ export function DailyCard({
   useEffect(() => {
     let cancelled = false;
     fetch("/api/denni-vyzvy")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("daily");
+        return r.json();
+      })
       .then((data) => {
         if (cancelled) return;
-        if (data.loggedIn === false) setState("guest");
-        else if (data.error) setState("error");
+        if (data?.loggedIn === false) setState("guest");
+        else if (data?.error || !data?.streak || !Number.isFinite(data.todayXp) || !Array.isArray(data.quests) || !Array.isArray(data.weekly)
+          || !Array.isArray(data.milestones) || !Array.isArray(data.achievements)) setState("error");
         else setState(data);
       })
       .catch(() => !cancelled && setState("error"));
@@ -193,8 +204,8 @@ export function DailyCard({
   const snap = typeof state === "object" ? state : null;
   const ready = snap ? readyCount(snap) : 0;
   return (
-    <HudFrame tone="coral" delay={delay} aria-labelledby="sx-daily-title">
-      <Title id="sx-daily-title" icon={<Flame size={22} aria-hidden="true" />}>
+    <HudFrame className="sx-learning" tone="coral" delay={delay} aria-labelledby="sx-daily-title">
+      <Title id="sx-daily-title">
         {t.dailyTitle}
       </Title>
 
@@ -225,25 +236,23 @@ export function DailyCard({
 
       {snap && (
         <>
-          <div className="sx-hc-daily-head">
-            <span className="sx-chip">
-              <Flame size={18} className="sx-hc-flame" aria-hidden="true" />
-              {fillHud(t.streakDays, { n: snap.streak.current })}
-            </span>
-          </div>
-          <div className="sx-hc-row" style={{ marginTop: "0.6rem" }}>
-            <span className={`sx-chip${ready > 0 ? " sx-hc-ready" : ""}`}>{ready > 0 ? fillHud(t.ready, { n: ready }) : t.nothingReady}</span>
-          </div>
-          <div style={{ marginTop: "0.75rem" }}>
+          <div className="sx-learning-daily">
+            <div className="sx-learning-today">
+              <strong>{fillHud(t.todayXp, { n: snap.todayXp.toLocaleString(locale) })}</strong>
+              <span>{snap.streak.current ? fillHud(t.streakDays, { n: snap.streak.current }) : t.streakNone}</span>
+            </div>
+            <p className="sx-learning-claim" data-ready={ready > 0} role="status">
+              {ready > 0 ? fillHud(t.ready, { n: ready }) : t.nothingReady}
+            </p>
             <button
               type="button"
               className="sx-btn sx-hc-expand"
-              data-variant="ghost"
+              data-variant={ready > 0 && !expanded ? "primary" : "ghost"}
               aria-expanded={expanded}
               aria-controls="sx-daily-body"
               onClick={() => setExpanded((v) => !v)}
             >
-              {expanded ? t.collapse : t.expand}
+              <span>{expanded ? t.collapse : t.expand}</span>
               <ChevronDown size={18} aria-hidden="true" />
             </button>
           </div>
@@ -272,16 +281,19 @@ export function RecentCard({ locale, unlocks, delay = 0 }: CardProps & { unlocks
   // Server řadí od nejnovějšího; jen věci, které umíme pojmenovat.
   const names = unlocks.map((k) => unlockLabel(k, locale)).filter((x): x is string => !!x).slice(0, 5);
   return (
-    <HudFrame tone="mint" delay={delay} aria-labelledby="sx-recent-title">
-      <Title id="sx-recent-title" icon={<History size={22} aria-hidden="true" />}>
+    <HudFrame className="sx-learning" tone="mint" delay={delay} aria-labelledby="sx-recent-title">
+      <Title id="sx-recent-title">
         {t.recentTitle}
       </Title>
       {names.length === 0 ? (
-        <p className="sx-muted">{t.noRecent}</p>
+        <div className="sx-hc-stack">
+          <p className="sx-muted">{t.noRecent}</p>
+          <Link className="sx-btn" href={`/${locale}/obchod`}>{t.openShop}</Link>
+        </div>
       ) : (
         <ul className="sx-hc-list">
           {names.map((name, i) => (
-            <li key={`${name}-${i}`} className="sx-chip">
+            <li key={`${name}-${i}`} className="sx-learning-item">
               {name}
             </li>
           ))}
@@ -295,7 +307,10 @@ function itemName(kind: "frame" | "banner", ref: string, locale: Locale) {
   return SHOP_ITEMS.find((i) => i.kind === kind && i.ref === ref)?.names[locale] ?? ref;
 }
 
-export function FavoritesCard({ locale, profile, delay = 0 }: CardProps & { profile: SanctuaryProfileData }) {
+export function FavoritesCard({ locale, profile, delay = 0, onOpenCollection }: CardProps & {
+  profile: SanctuaryProfileData;
+  onOpenCollection?: () => void;
+}) {
   const t = getHudText(locale);
   const favorites = profile.favorites ?? EMPTY_FAVORITES;
   const avatarId = profile.avatar ?? "robot";
@@ -307,7 +322,7 @@ export function FavoritesCard({ locale, profile, delay = 0 }: CardProps & { prof
     ...favorites.title
       .map((id) => TITLES.find((x) => x.id === id))
       .filter((x): x is (typeof TITLES)[number] => !!x)
-      .map((x) => ({ key: `t-${x.id}`, name: x.names[locale], preview: <span className="sx-chip">{x.names[locale]}</span> })),
+      .map((x) => ({ key: `t-${x.id}`, name: x.names[locale], preview: null })),
     ...favorites.frame
       .filter((f) => isFrameId(f))
       .map((f) => ({ key: `f-${f}`, name: itemName("frame", f, locale), preview: <Avatar id={avatarId} icon={profile.icon} size={56} frame={isFrameId(f) ? f : null} /> })),
@@ -316,25 +331,38 @@ export function FavoritesCard({ locale, profile, delay = 0 }: CardProps & { prof
       .map((b) => ({
         key: `b-${b}`,
         name: itemName("banner", b, locale),
-        preview: <div className="sx-hc-swatch" style={{ background: profileBannerBackground(b) }} role="img" aria-label={itemName("banner", b, locale)} />,
+        preview: <span className="sx-hc-swatch" style={{ background: profileBannerBackground(b) }} aria-hidden="true" />,
       })),
   ];
+  // Keep the overview short even when many avatars, titles and frames are pinned.
+  function tiles(items: typeof rows) {
+    return (
+      <ul className="sx-hc-favs">
+        {items.map((r) => (
+          <li key={r.key} className="sx-hc-fav">
+            {r.preview && <span className="sx-learning-preview" aria-hidden="true">{r.preview}</span>}
+            <span>{r.name}</span>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
-    <HudFrame tone="violet" delay={delay} aria-labelledby="sx-fav-title">
-      <Title id="sx-fav-title" icon={<Heart size={22} aria-hidden="true" />}>
+    <HudFrame className="sx-learning" tone="violet" delay={delay} aria-labelledby="sx-fav-title">
+      <Title id="sx-fav-title">
         {t.favTitle}
       </Title>
-      {rows.length === 0 ? (
-        <p className="sx-muted">{t.noFavorites}</p>
-      ) : (
-        <ul className="sx-hc-favs">
-          {rows.map((r) => (
-            <li key={r.key} className="sx-hc-fav">
-              {r.preview}
-              <span>{r.name}</span>
-            </li>
-          ))}
-        </ul>
+      {rows.length === 0 ? <p className="sx-muted">{t.noFavorites}</p> : tiles(rows.slice(0, 4))}
+      {rows.length > 4 && (
+        <details className="sx-learning-more">
+          <summary>{fillHud(t.moreFavorites, { n: rows.length - 4 })}</summary>
+          {tiles(rows.slice(4))}
+        </details>
+      )}
+      {onOpenCollection && (
+        <button type="button" className="sx-btn sx-learning-collection" onClick={onOpenCollection}>
+          {t.openCollection}
+        </button>
       )}
     </HudFrame>
   );

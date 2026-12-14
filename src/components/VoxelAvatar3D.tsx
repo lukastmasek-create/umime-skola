@@ -130,8 +130,10 @@ export default function VoxelAvatar3D({
     };
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = el;
+      // A hidden profile tab has no viewport. Keep the last valid projection until it returns.
+      if (!w || !h) return;
       renderer.setSize(w, h, false);
-      camera.aspect = w / Math.max(h, 1);
+      camera.aspect = w / h;
       const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const distance = Math.max(5.1, HEIGHT / (1.72 * halfFov), 2.2 / (1.75 * halfFov * Math.max(.25, camera.aspect)));
       baseDistance = distance;

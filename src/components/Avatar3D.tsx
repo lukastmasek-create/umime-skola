@@ -278,8 +278,10 @@ export default function Avatar3D({
 
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = el;
+      // A hidden profile tab has no viewport. Keep the last valid projection until it returns.
+      if (!w || !h) return;
       renderer.setSize(w, h, false);
-      camera.aspect = w / Math.max(h, 1);
+      camera.aspect = w / h;
       frameModel();
       camera.updateProjectionMatrix();
     };

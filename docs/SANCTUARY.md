@@ -1,6 +1,6 @@
 # Svatyně postavy (/profil): návrh, smlouva mezi částmi a stav
 
-Přepracování `/profil` na temnou fialovo-zlatou „svatyni“. Vzniká na větvi `claude/loving-ramanujan-y8y8jq`, **nesmí se mergovat do `main` bez schválení uživatele**. Tento soubor je smlouva pro paralelní práci a zároveň dokumentace nové persistence a soukromí.
+Svatyně na `/profil` používá tmavý fialovo-zlatý vzhled. Tento dokument popisuje zachované funkce, ukládání a soukromí. Úprava z 14. prosince má vlastní commit, který lze vrátit bez změn nápovědy a patičky.
 
 ## Co se zachovává (inventář funkcí)
 
@@ -44,13 +44,13 @@ Stránka je `div.profile-page.sx[data-quality]`. Obsah `.sx-content` je kontejne
 .sx-shell
   .sx-content
     .sx-topbar            jméno, titul, úroveň, menu profilu
-    .sx-switcher          přepínač částí (role=tablist)
-    .sx-main[data-empty]  grid: karty vlevo | scéna | karty vpravo (od 66rem), 2 sloupce od 42rem, jinak 1
+    .sx-switcher          šest pojmenovaných částí (role=tablist)
+    .sx-main[data-empty]  scéna a karty v Přehledu; jinde je scéna skrytá, dokud není potřeba
       .sx-zone[data-zone=left|right]   display:contents na úzkém, sloupec na širokém
         <karta style={{order}}>        HudFrame
       .sx-stage-slot      <CharacterStage/>
     .sx-section           aktivní část
-  .sx-drawer-slot[data-open]   <WardrobeDrawer/>  (vedle obsahu od 1024px, jinak přejíždí zprava)
+  .sx-drawer-slot[data-open]   <WardrobeDrawer/> (vedle obsahu na široké ploše, jinak modální)
 ```
 
 Slovník tříd v `src/app/[locale]/profil/sanctuary.css`: `.sx-frame[data-tone]` + `.sx-frame-body` (panel; vyrábí ho `HudFrame`), `.sx-title`, `.sx-muted`, `.sx-btn[data-variant=primary|ghost]` (min. 44 px, stupňové rohy, focus 3px zlatý), `.sx-chip`, `.sx-meter` + `.sx-meter-fill` (nastav `--v` 0–1), `.sx-skel`, `.sx-notice[data-kind=error]`, `.sx-deco` (dekorace, vypíná se při omezeném pohybu). Tokeny `--sx-*` jsou na kořeni. Animuj jen `transform`, `opacity` a `filter`.
@@ -61,4 +61,4 @@ Slovník tříd v `src/app/[locale]/profil/sanctuary.css`: `.sx-frame[data-tone]
 
 ## Stav ověření
 
-Nic z UI nebylo zkompilováno ani spuštěno (prostředí nemá `node_modules`, `next build` ani `tsc` se nepouští). Ověřeny jsou jen čisté funkce v `src/lib` testy `node --test`.
+Ověřuj změny v prohlížeči s testovacím účtem nebo náhradními odpověďmi API. Testy rozhraní nikdy nesmí měnit vzhled nebo sociální nastavení skutečného profilu.

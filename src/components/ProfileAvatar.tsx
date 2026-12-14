@@ -46,6 +46,8 @@ export function ProfileAvatar({
   onFormChange,
   onCinematic,
   cinematicAudio = true,
+  onRenderStatus,
+  unavailableLabel = "3D unavailable",
 }: {
   id: string | undefined;
   label: string;
@@ -70,6 +72,8 @@ export function ProfileAvatar({
   onFormChange?: (state: FormState) => void;
   onCinematic?: (event:CinematicEvent)=>void;
   cinematicAudio?: boolean;
+  onRenderStatus?: (status: "loading" | "ready" | "failed") => void;
+  unavailableLabel?: string;
 }) {
   const equipped = getAvatar(id);
   const remodeled = showcaseStage && !classicModel && !previewId && isLegacyCharacter(equipped.id);
@@ -88,6 +92,8 @@ export function ProfileAvatar({
   // Při změně avatara začíná načítání znovu.
   if (state.model !== model) setState({ model, status: "loading" });
 
+  const status = !model ? "failed" : state.model === model ? state.status : "loading";
+  useEffect(() => onRenderStatus?.(status), [status, onRenderStatus]);
   const ready = state.model === model && state.status === "ready";
   const transformControl = ready && forms ? transformLabels : undefined;
   const handleTransform = useCallback((next: FormState) => {
@@ -104,7 +110,7 @@ export function ProfileAvatar({
     return () => { if (advanceRef.current === advance) advanceRef.current = null; };
   }, [advanceRef, transformControl, advance]);
   if (!model || (state.model === model && state.status === "failed")) {
-    return previewId ? <div className="self-center text-sm" role="status">{label} · 3D unavailable</div> : <Avatar id={id} size={svgSize} frame={frame} />;
+    return previewId ? <div className="self-center text-sm" role="status">{label} · {unavailableLabel}</div> : <Avatar id={id} size={svgSize} frame={frame} />;
   }
   return (
     <div

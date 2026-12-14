@@ -46,25 +46,15 @@
 .profile-page.sx .sx-stage:not([data-floating=true]):not([data-skeleton=true])::before{background:linear-gradient(145deg,#d9ba765c,#8b75bd25 34%,#755da62b 72%,#c7a96969);}
 .profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-scene{background:radial-gradient(ellipse at 50% 45%,#1e193222 28%,#130e2455 70%,#100a1e86);}
 .profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-rim{box-shadow:inset 0 0 25px #100a2030;}
-.profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-bar{background:#141022b8;backdrop-filter:blur(10px);}
-.profile-page.sx .sx-stage:not([data-floating=true]) .sx-stage-selector{background:#171226bb;}
 .profile-page.sx .sx-stage[data-floating=true] .sx-stage-scene{background:radial-gradient(ellipse at 50% 40%,#49376e,#151025 72%);}
-.profile-page.sx .sx-topbar{position:relative;}
-.profile-page.sx .sx-content{position:relative;z-index:0;}
-.profile-page.sx .sx-frame{--sx-panel:rgba(14,10,30,.76);}
-.profile-page.sx .sx-name{text-shadow:0 2px 0 #05030c,0 0 22px #090713c9,0 0 34px #f4c76b55;}
-.sx-panorama-toggle{white-space:nowrap;}
 /* Scenic mode temporarily hides surrounding HUD, without changing user layout or appearance. */
 .sx-shell[data-scenic=true] .sx-main{display:block;}
 .sx-shell[data-scenic=true] .sx-main>.sx-zone,.sx-shell[data-scenic=true] .sx-switcher,.sx-shell[data-scenic=true] .sx-section,.sx-shell[data-scenic=true] .sx-layout-bar{display:none!important;}
 .sx-shell[data-scenic=true] .sx-stage-slot{position:relative;top:auto;width:min(100%,52rem);max-width:none;margin-inline:auto;}
-.sx-shell[data-scenic=true] .sx-stage-wrap{height:clamp(28rem,77svh,58rem);}
 .sx-shell[data-scenic=true] .sx-stage:not([data-floating=true])::before{background:transparent;}
 .sx-shell[data-scenic=true] .sx-stage:not([data-floating=true]) .sx-stage-scene{background:transparent;clip-path:none;}
 .sx-shell[data-scenic=true] .sx-stage-rim,.sx-shell[data-scenic=true] .sx-stage-env{opacity:0;}
-.sx-shell[data-scenic=true] .sx-stage-selector,.sx-shell[data-scenic=true] .sx-stage-bar{max-width:34rem;margin-inline:auto;width:calc(100% - 1rem);}
-.sx-shell[data-scenic=true] .sx-stage-selector{left:50%;right:auto;transform:translateX(-50%);}
-@media(max-width:640px){.sx-panorama-art{inset:0}.sx-panorama-art picture img,.sx-panorama .profile-cover-video{object-position:center 42%;}.sx-panorama-wash{background:linear-gradient(180deg,#0a081bd9,#100b223d 48%,#090713b0)}.sx-panorama-cloud[data-layer=near]{filter:none}.sx-shell[data-scenic=true] .sx-stage-wrap{height:clamp(26rem,70svh,42rem);}}
+@media(max-width:640px){.sx-panorama-art{inset:0}.sx-panorama-art picture img,.sx-panorama .profile-cover-video{object-position:center 42%;}.sx-panorama-wash{background:linear-gradient(180deg,#0a081bd9,#100b223d 48%,#090713b0)}.sx-panorama-cloud[data-layer=near]{filter:none}}
 @media(prefers-reduced-motion:reduce){.sx-panorama *{animation:none!important;transition:none!important;}.sx-panorama-art{transform:none!important;inset:0;}}
 html[data-motion=off] .sx-panorama *{animation:none!important;transition:none!important;}
 @media(forced-colors:active){.sx-panorama{display:none}.profile-page.sx .sx-stage .sx-stage-scene{background:Canvas!important}}
@@ -76,52 +66,5 @@ html[data-motion=off] .sx-panorama *{animation:none!important;transition:none!im
 .sx-shell[data-scenic=true] .sx-stage-backdrop{opacity:0;transition:opacity .4s ease;}
 .sx-stage-backdrop{transition:opacity .4s ease;}
 
-/* Name block: quieter glow, a hairline under the top bar. */
-.profile-page.sx .sx-topbar{padding-bottom:clamp(.7rem,1.6vw,1rem);border-bottom:1px solid #f4c76b24;}
-.profile-page.sx .sx-name{text-shadow:0 2px 0 #05030c9e,0 0 18px #090713b3;font-size:clamp(1.6rem,1.2rem + 2vw,2.5rem);}
-.profile-page.sx .sx-subline{font-size:.95rem;}
-
-/* Panels: frosted glass, thinner edge, calmer idle state. */
-.profile-page.sx .sx-frame::before{opacity:.62;}
-.profile-page.sx .sx-frame::after{background:linear-gradient(180deg,#1e163a8f,var(--sx-panel));-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);}
-.profile-page.sx .sx-frame:hover::before,.profile-page.sx .sx-frame:focus-within::before{opacity:.95;filter:none;}
-.profile-page.sx .sx-frame:hover,.profile-page.sx .sx-frame:focus-within{filter:drop-shadow(0 6px 16px #05030c80);}
-.profile-page.sx .sx-title{padding-bottom:.45rem;border-bottom:1px solid #f4c76b1f;margin-bottom:.8rem;font-size:clamp(1.05rem,1rem + .4vw,1.25rem);}
-
 /* Stage: refined hairline frame instead of the heavy gold bevel. */
 .profile-page.sx .sx-stage:not([data-floating=true]):not([data-skeleton=true])::before{background:linear-gradient(160deg,#e3c98a8c,#8b75bd40 30%,#6d5aa036 70%,#e3c98a73);}
-.profile-page.sx .sx-stage-selector{border-color:#d9ba7638;background:#151022d1;}
-.profile-page.sx .sx-stage-bar{border-top-color:#d9ba7626;}
-
-@media(prefers-reduced-transparency:reduce){.profile-page.sx .sx-frame::after{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--sx-panel-solid);}}
-
-/* ---- Professional pass (2026-12-07): quieter chrome, clearer hierarchy, Onest for working text ---- */
-.profile-page.sx{--sx-radius:10px;--sx-hairline:#f4c76b2e;}
-
-/* Top bar becomes one frosted header strip. */
-.profile-page.sx .sx-topbar{padding:clamp(.75rem,1.8vw,1.1rem) clamp(.9rem,2vw,1.35rem);border:1px solid var(--sx-hairline);border-radius:var(--sx-radius);background:linear-gradient(180deg,#1a1230a6,#100b21b8);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);box-shadow:0 10px 30px #05030c59,inset 0 1px 0 #ffffff0f;}
-.profile-page.sx .sx-name{font-size:clamp(1.5rem,1.15rem + 1.6vw,2.2rem);letter-spacing:.02em;text-shadow:0 1px 0 #05030c80;}
-.profile-page.sx .sx-subline{gap:.5rem .65rem;font-family:var(--font-copy);}
-.profile-page.sx .sx-chip{font-family:var(--font-copy);}
-.profile-page.sx .sx-btn{font-family:var(--font-copy);}
-
-/* Section switcher reads as one segmented control. */
-.profile-page.sx .sx-switcher [role=tablist]{gap:.25rem;padding:.3rem;border:1px solid var(--sx-hairline);border-radius:0;background:#0f0a1fa6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
-.profile-page.sx .sx-switcher [role=tablist] .sx-btn::before{background:transparent;box-shadow:none;}
-.profile-page.sx .sx-switcher [role=tablist] .sx-btn[aria-selected=true]::before{background:linear-gradient(180deg,#ffe7ac,#f2c262);box-shadow:0 1px 0 #05030c;}
-
-/* Card titles: compact Onest headings with a hairline rule. */
-.profile-page.sx .sx-title{font-family:var(--font-copy);font-size:1.1rem;font-weight:750;letter-spacing:.01em;color:#fbf1d6;border-bottom:1px solid var(--sx-hairline);}
-.profile-page.sx .sx-title svg{color:var(--sx-gold);}
-
-/* Numbers and meters. */
-.profile-page.sx .sx-stat-value,.profile-page.sx .sx-hc-xp{font-variant-numeric:tabular-nums;text-shadow:none;}
-
-
-/* Stage keeps the stepped pixel corners; only its text uses Onest. */
-.profile-page.sx .sx-stage-selector,.profile-page.sx .sx-stage-bar{font-family:var(--font-copy);}
-
-/* Menu and notices. */
-.profile-page.sx .sx-menu,.sx-menu{border-radius:12px;border:1px solid #8a73b24d;box-shadow:0 18px 44px #05030ca6;}
-.profile-page.sx .sx-menu-item{border-radius:8px;}
-.profile-page.sx .sx-notice{border-radius:8px;}

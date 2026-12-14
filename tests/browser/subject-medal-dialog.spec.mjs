@@ -24,17 +24,17 @@ async function openCelebration(page, locale, motionOff) {
     } } });
   });
   await page.goto(`/${locale}/profil`);
-  const collection = page.locator("#profile-tab-collection");
-  await collection.focus();
-  await collection.press("Enter");
-  await expect(collection).toHaveAttribute("aria-selected", "true");
-  await expect(collection).toBeFocused();
+  const rewards = page.locator("#sx-tab-rewards");
+  await rewards.focus();
+  await rewards.press("Enter");
+  await expect(rewards).toHaveAttribute("aria-selected", "true");
+  await expect(rewards).toBeFocused();
   release();
-  return collection;
+  return rewards;
 }
 
 test("Escape advances queued medals and restores keyboard focus after the last medal", async ({ page }) => {
-  const collection = await openCelebration(page, "en", false);
+  const rewards = await openCelebration(page, "en", false);
   const dialog = page.getByRole("dialog", { name: "New medal!" });
   const button = dialog.getByRole("button", { name: "Awesome!" });
   await expect(dialog).toContainText("Bronze medal · Maths");
@@ -42,17 +42,17 @@ test("Escape advances queued medals and restores keyboard focus after the last m
   await page.keyboard.press("Escape");
   await expect(dialog).toContainText("Silver medal · Physics", { timeout: 5000 });
   await expect(button).toBeFocused();
-  await collection.focus();
+  await rewards.focus();
   await expect(button).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
-  await expect(collection).toBeFocused();
+  await expect(rewards).toBeFocused();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("umime-medals-seen"))))
     .toMatchObject({ matematika: 0, fyzika: 1 });
 });
 
 test("Czech celebration buttons fit a short phone viewport with motion off", async ({ page }) => {
-  const collection = await openCelebration(page, "cs", true);
+  const rewards = await openCelebration(page, "cs", true);
   const dialog = page.getByRole("dialog", { name: "Nová medaile!" });
   const button = dialog.getByRole("button", { name: "Super!" });
   await expect(dialog.locator(".medal-pop")).toHaveCSS("animation-name", "none");
@@ -61,5 +61,5 @@ test("Czech celebration buttons fit a short phone viewport with motion off", asy
   await expect(dialog).toContainText("Stříbrná medaile · Fyzika");
   await button.press("Enter");
   await expect(dialog).toHaveCount(0);
-  await expect(collection).toBeFocused();
+  await expect(rewards).toBeFocused();
 });

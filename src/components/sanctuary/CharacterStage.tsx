@@ -60,19 +60,36 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const advanceRef = useRef<(() => void) | null>(null);
   const [previewId, setPreviewId] = useState<EvolutionCharacterId | null>(null);
   const [formState, setFormState] = useState<FormState>({ on: false, back: false });
+  const [renderStatus, setRenderStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const [showView, setShowView] = useState(false);
   const [cinematic,setCinematic]=useState<CinematicEvent|null>(null);
   const onCinematic=useCallback((event:CinematicEvent)=>setCinematic(event.phase==="idle"?null:event),[]);
   const cs = locale === "cs";
   const previewLabel = previewId ? EVOLUTION_SHOWCASE[previewId][cs ? "cs" : "name"] : avatarLabel;
   const availableForms = previewId ? evolutionShowcaseForms(previewId) : getProfileAvatarForms(appearance.avatar);
-  const graph=previewId?evolutionPreviewGraph(previewId,availableForms):legacyGraph(appearance.avatar,availableForms);
-  const node=graph?.find(n=>n.index===(formState.on?formState.index??0:-1));
-  const activeForm = formState.on ? availableForms[formState.index ?? 0] : undefined;
-  const formSpec = activeForm ? legacyEvolutionSpec(activeForm) ?? branchVariantSpec(activeForm) ?? themedVehicleSpec(activeForm) ?? evolutionFormSpec(activeForm.kind) : undefined;
-  const formLabel = activeForm ? (formSpec?.[cs ? "cs" : "name"] ?? activeForm.kind.replaceAll("-", " ")) : previewLabel;
+  const graph = previewId ? evolutionPreviewGraph(previewId, availableForms) : legacyGraph(appearance.avatar, availableForms);
+  const formIndex = formState.on ? formState.index ?? 0 : -1;
+  const node = graph?.find(n => n.index === formIndex);
+  const formLabels = availableForms.map(form => {
+    const spec = legacyEvolutionSpec(form) ?? branchVariantSpec(form) ?? themedVehicleSpec(form) ?? evolutionFormSpec(form.kind);
+    return spec?.[cs ? "cs" : "name"] ?? form.kind.replaceAll("-", " ");
+  });
+  const formLabel = formLabels[formIndex] ?? t.base;
+  const returning = node ? node.tier === 2 || node.branch === "extras" : formState.back;
+  const advance = () => {
+    if (cinematic) {
+      viewRef.current?.skipTransformation?.();
+      return;
+    }
+    const next = node?.branch === "base"
+      ? graph?.find(n => n.branch === "a" && n.tier === 1)
+      : node && graph?.find(n => n.id === node.next[node.next.length - 1]);
+    if (next && viewRef.current?.selectForm) viewRef.current.selectForm(next.index);
+    else advanceRef.current?.();
+  };
   const [zoomUi, setZoomUi] = useState(1);
   const [environment, setEnvironment] = useState(true);
-  const [out, setOut] = useState(false);
+  const [floatSpace, setFloatSpace] = useState(0);
   const [dismissed, setDismissed] = useState(false);
   const drawerOpen=wardrobeOpen;
   const [classicModel,setClassicModel]=useState(false);
@@ -81,7 +98,7 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   const anim = useRef<Animation | null>(null);
   const outRef = useRef(false);
 
-  const floating = out && !dismissed && floatingEnabled !== false && !loading;
+  const floating = floatSpace > 0 && !dismissed && floatingEnabled !== false && !loading;
   const floatingRef = useRef(floating);
   floatingRef.current = floating;
 
@@ -113,7 +130,18 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
       setZoomUi(1);
     }
   }, [drawerOpen, previewId]);
-  useEffect(()=>{setFormState({on:false,back:false});setZoomUi(1);},[drawerOpen,classicModel]);
+  // A replacement renderer starts in the base pose. Keep its controls in sync
+  // without resetting a live model just because a profile tab was hidden.
+  useEffect(() => {
+    if (renderStatus !== "ready") return;
+    viewRef.current?.setEnvironmentVisible?.(environment);
+  }, [renderStatus, environment, drawerOpen, classicModel, appearance.avatar, previewId]);
+  const original = drawerOpen || classicModel;
+  useEffect(() => {
+    if (!isLegacyCharacter(appearance.avatar)) return;
+    setFormState({ on: false, back: false });
+    setZoomUi(1);
+  }, [original, appearance.avatar]);
 
   // ---- Zoom a otáčení z tlačítek ----
   const zoomBy = useCallback((delta: number) => {
@@ -163,12 +191,12 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
         if (past && !outRef.current) {
           outRef.current = true;
           measure();
-          setOut(true);
+          setFloatSpace(e.boundingClientRect.height);
         } else if (back) {
           if (outRef.current) {
             outRef.current = false;
             measure();
-            setOut(false);
+            setFloatSpace(0);
           }
           setDismissed(false);
         }
@@ -231,17 +259,45 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
   }
 
   const useLive = q.liveBackdrop;
+  const ready = renderStatus === "ready";
   return (
-    <div className="sx-stage-wrap" ref={wrapRef}>
+    <div className="sx-stage-wrap" ref={wrapRef} style={floating ? { height: floatSpace } : undefined}>
       <section
         ref={stageRef}
         className="sx-stage"
-        aria-label={t.stageLabel}
-        aria-describedby={`${uid}hint`}
+        aria-label={floating ? t.floatingLabel : t.stageLabel}
+        aria-describedby={!floating && ready ? `${uid}hint` : undefined}
         data-floating={floating ? "true" : "false"}
         data-hidden={floating && drawerOpen ? "true" : undefined}
         data-quality={quality}
       >
+        <div className="sx-stage-selector">
+          <div className="sx-stage-field">
+            <label htmlFor={`${uid}collection`}>{t.preview}</label>
+            <span className="sx-stage-value" aria-hidden="true">{previewLabel}</span>
+            <select id={`${uid}collection`} disabled={drawerOpen} value={previewId ?? ""} onChange={(e) => selectPreview(e.target.value)}>
+              <option value="">{t.equipped}: {avatarLabel}</option>
+              {EVOLUTION_CHARACTER_IDS.map((id) => (
+                <option key={id} value={id}>{EVOLUTION_SHOWCASE[id][cs ? "cs" : "name"]}</option>
+              ))}
+            </select>
+          </div>
+          <div className="sx-stage-field">
+            <label htmlFor={`${uid}form`}>{t.form}</label>
+            <span className="sx-stage-value" aria-hidden="true">{formLabel}</span>
+            <select id={`${uid}form`} disabled={!ready} value={formIndex} onChange={event => viewRef.current?.selectForm?.(Number(event.target.value))}>
+              <option value={-1}>{t.base}</option>
+              {graph ? (["a", "b", "extras"] as const).map(branch => (
+                <optgroup key={branch} label={t.branches[branch]}>
+                  {graph.filter(n => n.branch === branch && formLabels[n.index]).map(n => (
+                    <option key={n.id} value={n.index}>{n.tier === 2 ? "★ " : ""}{formLabels[n.index]}</option>
+                  ))}
+                </optgroup>
+              )) : formLabels.map((label, index) => <option key={index} value={index}>{label}</option>)}
+            </select>
+          </div>
+        </div>
+
         <div className="sx-stage-scene">
           <div className="sx-stage-backdrop" role="presentation" aria-hidden="true">
             <div className="sx-stage-window">
@@ -272,18 +328,6 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
             <span key={i} className="sx-stage-mote sx-deco" aria-hidden="true" style={{ "--x": `${m.x}%`, "--y": `${m.y}%`, "--s": `${m.s}px`, "--t": `${m.t}s`, "--d": `${m.d}s`, "--dx": `${m.dx}rem` } as CSSProperties} />
           ))}
           <div className="sx-stage-spot sx-deco" aria-hidden="true" />
-          <div className="sx-stage-selector">
-            <div className="sx-stage-selector-copy">
-              <label htmlFor={`${uid}collection`}>{cs ? "Náhled kolekce" : "Collection preview"}</label>
-              <span className="sx-stage-form-label" aria-live="polite">{formLabel}</span>
-            </div>
-            <select id={`${uid}collection`} value={previewId ?? ""} onChange={(e) => selectPreview(e.target.value)}>
-              <option value="">{cs ? "Vybavený avatar" : "Equipped avatar"}</option>
-              {EVOLUTION_CHARACTER_IDS.map((id) => (
-                <option key={id} value={id}>{EVOLUTION_SHOWCASE[id][cs ? "cs" : "name"]}</option>
-              ))}
-            </select>
-          </div>
           <div className="sx-stage-avatar" ref={avatarBoxRef}>
             <ProfileAvatar
               id={appearance.avatar}
@@ -294,7 +338,9 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
               snapshotRef={previewId ? undefined : snapshotRef}
               previewId={previewId}
               showcaseStage
-              classicModel={drawerOpen||classicModel}
+              classicModel={original}
+              onRenderStatus={setRenderStatus}
+              unavailableLabel={t.unavailable}
               advanceRef={advanceRef}
               onFormChange={setFormState}
               onCinematic={onCinematic}
@@ -311,39 +357,52 @@ export function CharacterStage({ locale, appearance, avatarLabel, quality, snaps
           <div className="sx-stage-rim" aria-hidden="true" />
         </div>
 
-        <p id={`${uid}hint`} className="sx-stage-sr sx-stage-hint">{t.hint}</p>
-        <div className="sx-stage-bar" role="toolbar" aria-label={t.toolbarLabel}>
-          <div className="sx-stage-form-tools">
-            <label htmlFor={`${uid}form`}>{cs?"Podoba":"Form"}</label>
-            <select id={`${uid}form`} value={formState.on?formState.index??0:-1} onChange={event=>viewRef.current?.selectForm?.(Number(event.target.value))}>
-              <option value={-1}>{cs?"Postava":"Base character"}</option>
-              {graph ? (["a","b","extras"] as const).map(branch=><optgroup key={branch} label={branch==="a"?(cs?"Větev A":"Evolution A"):branch==="b"?(cs?"Větev B":"Evolution B"):(cs?"Další podoby":"Other forms")}>{graph.filter(n=>n.branch===branch).map(n=>{const form=availableForms[n.index];if(!form)return null;const spec=legacyEvolutionSpec(form)??branchVariantSpec(form)??themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={n.id} value={n.index}>{n.tier===2?"★ ":""}{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}</optgroup>) : availableForms.map((form,index)=>{const spec=themedVehicleSpec(form)??evolutionFormSpec(form.kind);return <option key={index} value={index}>{spec?.[cs?"cs":"name"]??form.kind.replaceAll("-"," ")}</option>;})}
-            </select>
-            {!previewId&&isLegacyCharacter(appearance.avatar)&&!drawerOpen&&<button type="button" className="sx-btn" data-variant="ghost" aria-pressed={classicModel} title={cs?"Původní model":"Original model"} aria-label={cs?"Původní model":"Original model"} onClick={()=>setClassicModel(v=>!v)}><Icon d="M4 5L12 2L20 5V19L12 22L4 19Z M4 5L12 9L20 5 M12 9V22"/></button>}
-            <button type="button" className="sx-btn" data-variant="ghost" aria-pressed={environment} aria-label={cs?"Miniaturní svět":"Miniature world"} title={cs?"Miniaturní svět":"Miniature world"} onClick={()=>{const next=!environment;viewRef.current?.setEnvironmentVisible?.(next);setEnvironment(next);}}><Icon d="M3 19L10 6L14 12L17 8L22 19Z M5 19H20"/></button>
-          </div>
-          <button type="button" className="sx-btn sx-stage-main-action" aria-label={node?.tier===2||node?.branch==="extras"||!node&&formState.back ? transformLabels.back : transformLabels.to} onClick={() => {const next=node&&graph?.find(n=>n.id===node.next[node.next.length-1]);if(node?.branch==="base"&&graph){const first=graph.find(n=>n.branch==="a"&&n.tier===1);if(first)viewRef.current?.selectForm?.(first.index);else advanceRef.current?.();}else if(next)viewRef.current?.selectForm?.(next.index);else advanceRef.current?.();}}>
-            <Icon d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z" />
-            <span>{node?.tier===2||node?.branch==="extras"||!node&&formState.back ? (cs ? "Zpět" : "Return") : (cs ? "Proměnit" : "Transform")}</span>
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" aria-label={cs ? "Přeskočit proměnu" : "Skip transformation"} title={cs ? "Přeskočit proměnu" : "Skip transformation"} onClick={() => viewRef.current?.skipTransformation?.()}>
-            <Icon d="M5 5L15 12L5 19Z M18 5V19" />
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" aria-label={t.zoomIn} title={t.zoomIn} aria-disabled={zoomUi >= STAGE_ZOOM_MAX - 1e-3} onClick={() => zoomBy(ZOOM_STEP)}>
-            <Icon d="M12 5v14M5 12h14" />
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" aria-label={t.zoomOut} title={t.zoomOut} aria-disabled={zoomUi <= STAGE_ZOOM_MIN + 1e-3} onClick={() => zoomBy(-ZOOM_STEP)}>
-            <Icon d="M5 12h14" />
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" aria-label={t.rotateLeft} title={t.rotateLeft} onClick={() => rotate(-ROTATE_STEP)}>
-            <Icon d="M10 5L4 11l6 6M4 11h10a6 6 0 0 1 6 6" />
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" aria-label={t.rotateRight} title={t.rotateRight} onClick={() => rotate(ROTATE_STEP)}>
-            <Icon d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6" />
-          </button>
-          <button type="button" className="sx-btn" data-variant="ghost" aria-label={t.resetView} title={t.resetView} onClick={resetView}>
-            <Icon d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5" />
-          </button>
+        <div className="sx-stage-bar" role="group" aria-label={t.toolbarLabel}>
+          <span className="sx-stage-sr" aria-live="polite">{formLabel}</span>
+          {renderStatus === "failed" ? (
+            <p className="sx-stage-status" role="status">{t.unavailable}</p>
+          ) : (
+            <>
+              <div className="sx-stage-actions">
+                <button type="button" className="sx-btn sx-stage-main-action" data-variant="primary" disabled={!ready} onClick={advance}>
+                  {cinematic ? t.skip : returning ? t.back : transformLabels.to}
+                </button>
+                <button type="button" className="sx-btn sx-stage-view-toggle" aria-expanded={showView} aria-controls={`${uid}view`} disabled={!ready} onClick={() => setShowView(v => !v)}>
+                  {t.view}<span aria-hidden="true" />
+                </button>
+              </div>
+              <div className="sx-stage-settings" id={`${uid}view`} hidden={!showView || !ready}>
+                <p id={`${uid}hint`} className="sx-stage-hint">{t.hint}</p>
+                <div className="sx-stage-camera">
+                  <button type="button" className="sx-btn" aria-label={t.zoomOut} title={t.zoomOut} disabled={zoomUi <= STAGE_ZOOM_MIN + 1e-3} onClick={() => zoomBy(-ZOOM_STEP)}>
+                    <Icon d="M5 12h14" />
+                  </button>
+                  <button type="button" className="sx-btn" aria-label={t.zoomIn} title={t.zoomIn} disabled={zoomUi >= STAGE_ZOOM_MAX - 1e-3} onClick={() => zoomBy(ZOOM_STEP)}>
+                    <Icon d="M12 5v14M5 12h14" />
+                  </button>
+                  <button type="button" className="sx-btn" aria-label={t.rotateLeft} title={t.rotateLeft} onClick={() => rotate(-ROTATE_STEP)}>
+                    <Icon d="M10 5L4 11l6 6M4 11h10a6 6 0 0 1 6 6" />
+                  </button>
+                  <button type="button" className="sx-btn" aria-label={t.rotateRight} title={t.rotateRight} onClick={() => rotate(ROTATE_STEP)}>
+                    <Icon d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6" />
+                  </button>
+                  <button type="button" className="sx-btn" aria-label={t.resetView} title={t.resetView} onClick={resetView}>
+                    <Icon d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5" />
+                  </button>
+                </div>
+                <div className="sx-stage-switches">
+                  {!previewId && isLegacyCharacter(appearance.avatar) && !drawerOpen && (
+                    <button type="button" className="sx-btn" aria-pressed={classicModel} onClick={() => setClassicModel(v => !v)}>
+                      {t.original}
+                    </button>
+                  )}
+                  <button type="button" className="sx-btn" aria-pressed={environment} onClick={() => setEnvironment(v => !v)}>
+                    {t.environment}
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
         <button type="button" className="sx-btn sx-stage-float-btn" data-variant="ghost" data-side="back" aria-label={t.floatingBack} title={t.floatingBack} onClick={scrollBack}>

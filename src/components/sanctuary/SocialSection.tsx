@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { getSocialText } from "@/i18n/sanctuary-social";
 import { HudFrame } from "@/components/sanctuary/HudFrame";
@@ -16,8 +16,6 @@ type Owner = { slug: string | null; settings: PublicSettings; reactions: Reactio
 type FriendItem = { id: string; since: string; card: PublicCard | null };
 type Friends = { friends: FriendItem[]; incoming: FriendItem[]; outgoing: FriendItem[] };
 type Load<T> = { state: "loading" } | { state: "error" } | { state: "ready"; data: T };
-
-const REACTION_ICON: Record<(typeof REACTION_KINDS)[number], string> = { star: "⭐", clap: "👏", fire: "🔥", heart: "❤️" };
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, { ...init, headers: init?.body ? { "Content-Type": "application/json" } : undefined, cache: "no-store" });
@@ -35,6 +33,8 @@ export function SocialSection({ locale }: { locale: Locale }) {
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const uid = useId();
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (copyTimer.current !== null) clearTimeout(copyTimer.current); }, []);
 
   const loadOwner = useCallback(async () => {
     try {
@@ -83,7 +83,8 @@ export function SocialSection({ locale }: { locale: Locale }) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       setMessage(t.actionError);
     }
@@ -108,15 +109,17 @@ export function SocialSection({ locale }: { locale: Locale }) {
     <div className="soc" aria-busy={busy}>
       <p className="soc-live sx-notice" data-kind="error" role="alert" hidden={!message}>{message}</p>
 
-      <HudFrame tone="violet" aria-labelledby={`${uid}-pub`}>
+      <HudFrame tone="violet" className="soc-privacy-panel" aria-labelledby={`${uid}-pub`}>
         <h2 id={`${uid}-pub`} className="sx-title">{t.publicTitle}</h2>
         {owner.state === "loading" && loading}
         {owner.state === "error" && retry(loadOwner)}
         {o && (
           <div className="soc-stack">
             <p className="sx-muted">{t.publicIntro}</p>
-            {toggle("enabled", t.enableLabel, o.settings.enabled, (v) => save({ enabled: v }))}
-            <p className="soc-fine" role="note">{o.settings.enabled ? t.enableOnWarning : t.neverVisible}</p>
+            <div className="soc-visibility">
+              {toggle("enabled", t.enableLabel, o.settings.enabled, (v) => save({ enabled: v }))}
+              <p className="soc-fine" role="note">{o.settings.enabled ? t.enableOnWarning : t.neverVisible}</p>
+            </div>
             {o.settings.enabled && (
               <>
                 <p className="soc-fine">{t.alwaysVisible}</p>
@@ -137,8 +140,9 @@ export function SocialSection({ locale }: { locale: Locale }) {
                 <label htmlFor={`${uid}-url`} className="soc-label">{t.shareLink}</label>
                 <div className="soc-row">
                   <input id={`${uid}-url`} className="soc-input" readOnly value={url ?? ""} onFocus={(e) => e.currentTarget.select()} />
-                  <button type="button" className="sx-btn" data-variant="primary" onClick={copy} disabled={!url}>{copied ? t.copied : t.copy}</button>
+                  <button type="button" className="sx-btn" data-variant="primary" onClick={copy} disabled={!url}>{t.copy}</button>
                 </div>
+                <span className={copied ? "soc-fine" : "sr-only"} role="status">{copied ? t.copied : ""}</span>
                 {!o.settings.enabled && <p className="soc-fine">{t.disabledHint}</p>}
                 <div className="soc-row">
                   <button
@@ -232,8 +236,8 @@ export function SocialSection({ locale }: { locale: Locale }) {
             ) : (
               <ul className="soc-reactions">
                 {REACTION_KINDS.map((k) => (
-                  <li key={k} className="sx-chip" aria-label={`${t.reactionNames[k]}: ${o.reactions[k]}`}>
-                    <span aria-hidden="true">{REACTION_ICON[k]}</span> {o.reactions[k]}
+                  <li key={k} className="soc-reaction">
+                    <span>{t.reactionNames[k]}</span> <strong>{o.reactions[k]}</strong>
                   </li>
                 ))}
               </ul>

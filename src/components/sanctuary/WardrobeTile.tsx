@@ -27,24 +27,19 @@ export function WardrobeTile({
 }) {
   const body = (
     <>
-      <span className="wd-tile-preview">
-        {entry.preview}
-        {!entry.unlocked && (
-          <span className="wd-lock" aria-hidden="true">
-            <Lock size={18} />
+      {entry.preview && <span className="wd-tile-preview" aria-hidden="true">{entry.preview}</span>}
+      <span className="wd-tile-copy">
+        <span className="wd-tile-name">{entry.name}</span>
+        {entry.unlocked ? (
+          <span className="wd-tile-state">{entry.current ? t.selected : t.choose}</span>
+        ) : (
+          <span className="wd-tile-hint">
+            <Lock size={15} aria-hidden="true" />
+            {entry.hint ? <><span className="wd-sr">{w.locked}: </span>{entry.hint.text}</> : w.locked}
+            {entry.hint?.href && <span aria-hidden="true"> →</span>}
           </span>
         )}
       </span>
-      <span className="wd-tile-name">{entry.name}</span>
-      {entry.unlocked ? (
-        <span className="wd-tile-state">{entry.current ? t.selected : t.choose}</span>
-      ) : (
-        <span className="wd-tile-hint">
-          <span className="wd-sr">{w.locked}: </span>
-          {entry.hint?.text}
-          {entry.hint?.href && <span aria-hidden="true"> →</span>}
-        </span>
-      )}
     </>
   );
   return (
@@ -54,7 +49,7 @@ export function WardrobeTile({
           {body}
         </button>
       ) : entry.hint?.href ? (
-        <Link className="wd-tile-main" href={entry.hint.href}>
+        <Link className="wd-tile-main" href={entry.hint.href} prefetch={false}>
           {body}
         </Link>
       ) : (
@@ -70,7 +65,7 @@ export function WardrobeTile({
         title={fav ? t.removeFavorite : t.addFavorite}
         onClick={() => onToggleFavorite(entry.id, !fav)}
       >
-        <Star size={16} aria-hidden="true" fill={fav ? "currentColor" : "none"} />
+        <Star size={20} aria-hidden="true" fill={fav ? "currentColor" : "none"} />
       </button>
     </li>
   );

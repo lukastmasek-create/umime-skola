@@ -1,0 +1,174 @@
+/* Profile overview only. HUD cards can be moved into a narrow side column
+   even on desktop, so size the contents against the card, not the viewport. */
+.sx-learning .sx-frame-body {
+  container: learning / inline-size;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.profile-page.sx .sx-learning .sx-title {
+  color: var(--sx-edge-b);
+  border-color: color-mix(in srgb, var(--sx-edge-b) 30%, transparent);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem .6rem;
+  text-wrap: balance;
+}
+
+.sx-learning :is(.sx-btn, .sx-hc-link, .sx-hc-action-label, .sx-hc-xp, .sx-hc-prog-head > *) {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-decoration: none;
+}
+
+.sx-learning :is(.sx-btn, .sx-hc-link, summary):focus-visible {
+  outline: 3px solid var(--sx-gold-hi);
+  outline-offset: 3px;
+}
+
+.sx-learning .sx-hc-actions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .65rem;
+}
+
+.sx-learning .sx-hc-action {
+  min-height: 3.8rem;
+  padding: .6rem .8rem;
+  gap: .12rem;
+  text-wrap: balance;
+}
+
+.sx-learning .sx-hc-action-label { font-weight: 850; }
+.sx-learning .sx-hc-action:not([data-variant])::before {
+  background: linear-gradient(180deg, #224675, #162e55);
+  box-shadow: inset 0 0 0 2px var(--sx-edge-a);
+}
+.sx-learning .sx-hc-action:not([data-variant])::after { border-color: var(--sx-edge-b); }
+
+.sx-learning-hint {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sx-edge-b);
+  max-width: 100%;
+}
+.sx-learning [data-variant="primary"] .sx-learning-hint { color: #4a2d0b; }
+
+.sx-learning-level { font-size: 1rem; color: var(--sx-text); }
+.sx-learning .sx-hc-prog-head { gap: .5rem; }
+.sx-learning .sx-hc-prog-head > div { gap: .6rem; }
+.sx-learning .sx-hc-prog-head img { flex: none; }
+.sx-learning .sx-hc-xp {
+  font: 850 clamp(1.35rem, 8cqi, 1.85rem)/1.15 var(--font-copy);
+  margin: 0;
+}
+.sx-learning-to-next { color: var(--sx-text); margin: .4rem 0 0; }
+
+.sx-learning .sx-hc-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.sx-learning .sx-hc-stats > div {
+  padding: .45rem .65rem;
+  flex: 1 1 5rem;
+  background: #09091f80;
+  box-shadow: inset 0 2px 0 #05061570, 0 1px 0 #ffffff17;
+}
+.sx-learning .sx-hc-stats > div + div { flex: 2 1 9rem; }
+.sx-learning .sx-hc-stats dt { font-size: 1rem; color: var(--sx-text-2); }
+.sx-learning .sx-hc-stats dd { flex: 1; min-height: 44px; }
+.sx-learning .sx-hc-link { justify-content: space-between; gap: .4rem; width: 100%; }
+.sx-learning .sx-hc-link:hover { color: var(--sx-text); }
+.sx-learning .sx-hc-link > span:last-child { flex: none; }
+
+.sx-learning-daily { display: grid; gap: .5rem; }
+.sx-learning-today {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .8rem;
+  justify-content: space-between;
+  color: var(--sx-text);
+}
+.sx-learning-today strong { color: var(--sx-gold-hi); }
+.sx-learning-claim { color: var(--sx-text-2); margin: 0; }
+.sx-learning-claim[data-ready="true"] { font-weight: 750; color: #93efcc; }
+.sx-learning .sx-hc-expand { width: 100%; justify-content: space-between; text-align: start; }
+
+/* These embedded tasks share the main tasks panel's markup. The viewport
+   breakpoint alone would squeeze two achievement columns into a single rail. */
+.sx-learning .sx-hc-daily-body :is(.pill, .btn-bouncy) {
+  white-space: normal;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 1.25;
+}
+.sx-learning .sx-hc-daily-body :is([role="group"], [role="tablist"]) {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.sx-learning .sx-hc-daily-body :is([role="group"], [role="tablist"]) > button {
+  flex: 1 1 8rem;
+  text-wrap: balance;
+}
+.sx-learning .sx-hc-daily-body [aria-pressed="true"],
+.sx-learning .sx-hc-daily-body [aria-selected="true"],
+.sx-learning .sx-hc-daily-body .accent-fill {
+  background: var(--sx-gold-hi) !important;
+  color: #1a1030 !important;
+}
+
+.sx-learning .sx-hc-daily-body [aria-selected="true"] .accent-fill {
+  background: #1a1030 !important;
+  color: var(--sx-gold-hi) !important;
+}
+.sx-learning .sx-hc-daily-body li button.btn-bouncy {
+  background: var(--sx-edge-b);
+  color: #1a1030;
+}
+.sx-learning .sx-hc-daily-body li > [aria-hidden]:empty { display: none; }
+
+@container learning (max-width: 34rem) {
+  .sx-learning .sx-hc-daily-body ul.grid { grid-template-columns: minmax(0, 1fr); }
+  .sx-learning .sx-hc-daily-body li.flex { flex-wrap: wrap; gap: .4rem .65rem; }
+  .sx-learning .sx-hc-daily-body li > .min-w-0 { flex: 1 1 100%; }
+  .sx-learning .sx-hc-daily-body li > .shrink-0 { width: auto; max-width: 100%; }
+  .sx-learning .sx-hc-daily-body li .whitespace-nowrap { white-space: normal; }
+  .sx-learning .sx-hc-daily-body .flex-wrap > .flex-1 { flex-basis: 9rem; }
+}
+
+.sx-learning .sx-hc-list { display: grid; gap: .35rem; }
+.sx-learning-item {
+  padding: .4rem .65rem;
+  border-inline-start: 3px solid var(--sx-edge-b);
+  background: color-mix(in srgb, var(--sx-edge-a) 20%, #09091f80);
+  color: var(--sx-text);
+  font-weight: 650;
+}
+.sx-learning .sx-hc-favs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: .5rem;
+}
+.sx-learning .sx-hc-fav {
+  padding: .6rem;
+  justify-content: center;
+  background: linear-gradient(160deg, #54397966, #0d0b28a6);
+  box-shadow: inset 0 2px 0 #ffffff10, inset 0 -3px 0 #09091f80;
+}
+.sx-learning-preview { display: grid; place-items: center; width: 100%; }
+.sx-learning-preview .sx-hc-swatch { display: block; }
+.sx-learning-more summary { padding: .6rem 0; min-height: 44px; cursor: pointer; color: var(--sx-gold-hi); }
+.sx-learning-collection { width: 100%; margin-top: .75rem; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .sx-learning .sx-hc-link > span:last-child {
+    transition: transform var(--sx-dur-fast) var(--sx-ease);
+  }
+  html:not([data-motion="off"]) .sx-learning .sx-hc-link:hover > span:last-child { transform: translateX(3px); }
+}
+@media (forced-colors: active) {
+  .sx-learning .sx-hc-action:not([data-variant])::after { border-color: ButtonText; }
+}
