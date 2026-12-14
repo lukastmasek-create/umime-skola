@@ -32,6 +32,8 @@ import { CitySchoolBus } from "@/components/idle/CitySchoolBus";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
+import { CityParkLab } from "./CityParkLab";
+import { parkCenter, previewPark, startParkTrial, type ParkPoint } from "@/lib/idle/city-park";
 import { createPlacementVoxels } from "./placement-voxels";
 
 type Payload = {
@@ -122,6 +124,7 @@ export function CityGame({ locale }: { locale: Locale }) {
   const [rot, setRot] = useState<0 | 1>(0);
   const [cat, setCat] = useState<CityCat>("housing");
   const [selected, setSelected] = useState<number | null>(null);
+  const [parkAt, setParkAt] = useState<ParkPoint | null>(null);
   const [moving, setMoving] = useState<Moving | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -153,6 +156,9 @@ export function CityGame({ locale }: { locale: Locale }) {
     [city, serverNow, bonus, eventBonus],
   );
   const stats = useMemo(() => (city ? computeCity(city, bonus, eventBonus) : null), [city, bonus, eventBonus]);
+  const parkTrial = useMemo(() => (
+    city && stats && parkAt ? previewPark(city, stats, parkAt, bonus, eventBonus) : null
+  ), [city, stats, parkAt, bonus, eventBonus]);
   const occ = useMemo(() => (placed ? occupancy(placed) : new Map<number, number>()), [placed]);
   const notWorking = useMemo(() => {
     const set = new Set<number>();
@@ -163,9 +169,9 @@ export function CityGame({ locale }: { locale: Locale }) {
   }, [stats]);
 
   // Poslední hodnoty pro kreslicí smyčku a pointer události (bez nového vykreslování).
-  const latest = useRef({ city, level, points, owned, tool, rot, selected, moving, notWorking, occ, offset, liveCoins, schoolBus });
+  const latest = useRef({ city, level, points, owned, tool, rot, selected, moving, notWorking, occ, offset, liveCoins, schoolBus, parkTrial });
   useEffect(() => {
-    latest.current = { city, level, points, owned, tool, rot, selected, moving, notWorking, occ, offset, liveCoins, schoolBus };
+    latest.current = { city, level, points, owned, tool, rot, selected, moving, notWorking, occ, offset, liveCoins, schoolBus, parkTrial };
   });
 
   // Potvrzení z průběhu fronty si zapamatujeme i tehdy, když ještě nemá přepsat náhled.
@@ -448,6 +454,7 @@ export function CityGame({ locale }: { locale: Locale }) {
           ghosts: ghostsRef.current,
           hover: hoverRef.current,
           selected: d.selected,
+          parkTrial: d.parkTrial,
           hidden: mv ? d.city.items.findIndex(([, x, y]) => x === mv.x && y === mv.y) : null,
           night: nightAt(time),
           time,
@@ -644,6 +651,12 @@ export function CityGame({ locale }: { locale: Locale }) {
 
     if (g.kind === "pan" && g.tap && !g.moved) {
       const grid = gridAt(e.clientX, e.clientY);
+      if (latest.current.parkTrial) {
+        if (grid.gx >= 0 && grid.gy >= 0 && grid.gx < CITY_SIZE && grid.gy < CITY_SIZE) {
+          setParkAt(parkCenter(grid.gx, grid.gy));
+        }
+        return;
+      }
       const index = latest.current.occ.get(Math.floor(grid.gy) * CITY_SIZE + Math.floor(grid.gx));
       const entry = index !== undefined ? latest.current.city?.items[index] : undefined;
       // silnice a koleje se nevybírají, jen se přes ně dá posouvat
@@ -684,6 +697,7 @@ export function CityGame({ locale }: { locale: Locale }) {
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) return;
       if (e.key === "r" || e.key === "R") setRot((r) => (r === 0 ? 1 : 0));
       if (e.key === "Escape") {
+        setParkAt(null);
         setTool("pan");
         setSelected(null);
         setMoving(null);
@@ -695,10 +709,20 @@ export function CityGame({ locale }: { locale: Locale }) {
   }, []);
 
   const chooseTool = (next: Tool) => {
+    setParkAt(null);
     setTool((current) => (current === next ? "pan" : next));
     setSelected(null);
     setMoving(null);
     ghostsRef.current = [];
+  };
+
+  const focusPark = (point: ParkPoint) => {
+    setParkAt(point);
+    const cam = cameraRef.current;
+    cam.x = (point.x - point.y) * TW / 2;
+    cam.y = (point.x + point.y + 1) * TH / 2;
+    // Celý kruh, pokud to velikost displeje dovolí. Při posunu neměníme zoom.
+    if (!parkAt) cam.zoom = clamp(sizeRef.current.w / (TW * 9.5), MIN_ZOOM, 1.25);
   };
 
   // --- vykreslení rozhraní ---
@@ -875,7 +899,19 @@ export function CityGame({ locale }: { locale: Locale }) {
         )}
       </div>
 
-      <p className="mt-2 text-sm text-[var(--muted)]">{hint}</p>
+      {!parkAt && <p className="mt-2 text-sm text-[var(--muted)]">{hint}</p>}
+      <CityParkLab
+        locale={locale}
+        trial={parkTrial}
+        population={stats.population}
+        toggle={() => {
+          chooseTool("pan");
+          if (!parkAt) focusPark(startParkTrial(city, stats));
+        }}
+        nudge={(dx, dy) => {
+          if (parkAt) focusPark(parkCenter(parkAt.x + dx, parkAt.y + dy));
+        }}
+      />
 
       <CitySchoolBus
         locale={locale}

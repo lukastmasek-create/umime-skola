@@ -1,0 +1,62 @@
+.city-park-lab {
+  margin-block: .75rem;
+  padding: .65rem .8rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.city-park-lab__head, .city-park-lab__test {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+.city-park-lab__head > span { flex: 1 1 14rem; }
+.city-park-lab button {
+  min-height: 44px;
+  min-width: 44px;
+  border: 2px solid var(--edge);
+  border-radius: .75rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--shadow-ink);
+}
+.city-park-lab button:disabled { opacity: .48; }
+.city-park-lab button:not(:disabled):hover,
+.city-park-lab button:focus-visible { outline: 3px solid var(--accent-500); outline-offset: 2px; }
+.city-park-lab .city-park-lab__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .7rem;
+  font-size: .94rem;
+  background: #d3f0cd;
+  color: #183629;
+}
+.city-park-lab__toggle[aria-expanded=true] { background: #19493e; color: #e6fff0; }
+.city-park-lab__toggle > span { font-size: 1.3rem; line-height: 1; }
+.city-park-lab__test { margin-block: .8rem; }
+.city-park-lab__keys { display: grid; grid-template-columns: repeat(2, 44px); gap: 6px; }
+.city-park-lab__results { display: flex; flex-direction: column; flex: 1 1 8rem; gap: .1rem; font-variant-numeric: tabular-nums; }
+.city-park-lab__results small { font-size: .76rem; color: var(--muted); }
+.city-park-lab p { margin: .35rem 0 0; display: flex; gap: .45rem; line-height: 1.45; }
+.city-park-lab p i { width: .75rem; flex-shrink: 0; height: .75rem; border-radius: 50%; border: 2px dashed #36ab78; margin-top: .23rem; }
+.city-park-lab p + p i { height: .32rem; margin-top: .48rem; background: #2da4f4; border: 0; border-radius: .25rem; }
+.city-park-lab__keys button { display: grid; place-items: center; padding: 0; }
+.city-park-lab__results i {
+  display: inline-grid;
+  place-items: center;
+  font: bold .9rem/1 system-ui, sans-serif;
+  width: 1.12rem;
+  height: 1.12rem;
+  margin-right: .4rem;
+  border-radius: 50%;
+  color: #143540;
+  background: #a3ffad;
+}
+.city-park-lab__results i.is-offline { background: #ffda76; }
