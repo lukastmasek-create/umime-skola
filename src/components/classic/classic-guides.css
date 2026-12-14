@@ -84,22 +84,6 @@
   text-shadow: var(--display-shadow);
 }
 
-.classic-guide-record {
-  font-size: var(--type-ui);
-  font-weight: 700;
-  line-height: var(--lh-snug);
-  padding: .35rem .625rem;
-  background: var(--game-ink);
-  border: 1px solid var(--classic-rim);
-  border-radius: var(--classic-cut);
-  corner-shape: notch;
-}
-
-.classic-guide-record strong {
-  color: var(--game-gold);
-  white-space: nowrap;
-}
-
 .classic-guide-actions {
   display: flex;
   flex-wrap: wrap;
@@ -295,6 +279,11 @@
 }
 
 .classic-guide-stat .glife-stat { max-inline-size: 100%; }
+
+.classic-guide-record strong {
+  color: var(--game-gold);
+  white-space: nowrap;
+}
 
 /* Use both columns before adding another row. Let an intact value move below
    a long label instead of squeezing both into half a phone. */

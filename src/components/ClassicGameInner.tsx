@@ -24,7 +24,7 @@ import { TicTacToe } from "./classic/TicTacToe";
 import { Treasure } from "./classic/Treasure";
 import { TrueFalse } from "./classic/TrueFalse";
 import { WordSearch } from "./classic/WordSearch";
-import { ClassicControls, ClassicGoal, ClassicSessionContext } from "./classic/shared";
+import { ClassicControls, ClassicGoal, ClassicSessionContext, classicRecordValue } from "./classic/shared";
 import { GameLife } from "./arena/GameLife";
 import "./classic/classic-guides.css";
 
@@ -82,13 +82,14 @@ export function ClassicGameInner({
   }, [started]);
 
   if (!started) {
+    const record = classicRecordValue(best, t.xpLabel);
     return (
       <GameLife tone={CLASSIC_TONES[game]} emoji={emoji} className="fs-classic classic-guide-stage" contentClassName="classic-guide-setup">
         <div className="classic-guide-title">
           <h1>{meta.title}</h1>
-          {best && (
-            <p className="classic-guide-record">
-              {ui.bestSoFar}: <strong>{"★".repeat(best.stars) || "–"}</strong>
+          {record && (
+            <p className="classic-guide-record classic-guide-stat">
+              <span>{ui.bestSoFar}</span> <strong>{record}</strong>
             </p>
           )}
         </div>

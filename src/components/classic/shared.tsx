@@ -30,6 +30,16 @@ export type ClassicSession = {
 };
 export const ClassicSessionContext = createContext<ClassicSession | null>(null);
 
+// Classics store base XP as the score. Games without graded answers (e.g.
+// Word Search) can have a real record even though they never award stars.
+export function classicRecordValue(best: Best | null, xpLabel: string) {
+  if (!best) return null;
+  if (Number.isInteger(best.stars) && best.stars >= 1 && best.stars <= 3) {
+    return <span role="img" aria-label={`${best.stars}/3`}>{"★".repeat(best.stars)}</span>;
+  }
+  return Number.isFinite(best.score) && best.score > 0 ? `${best.score} ${xpLabel}` : null;
+}
+
 export type AnswerResult = { id: string; correct: boolean };
 export type ReviewQuestion = { id?: string; prompt: string; options: string[]; correctIndex: number; explanation: string };
 
@@ -243,6 +253,7 @@ export function FinishCard({
     heading.scrollIntoView({ block: "nearest", behavior: "instant" });
   }, [classicResult]);
   const [record, setRecord] = useState<{ best: Best | null; isNew: boolean }>({ best: null, isNew: false });
+  const recordValue = classicRecordValue(record.best, t.xpLabel);
   const savedRef = useRef(false);
   useEffect(() => {
     if (!session || savedRef.current) return;
@@ -313,9 +324,9 @@ export function FinishCard({
         ))}
         {total > 0 && <GameResultStat label={t.end.accuracy}>{pct} %</GameResultStat>}
         {streak > 1 && <GameResultStat label={t.end.streak}>🔥 {streak}</GameResultStat>}
-        {session && record.best && (
+        {session && recordValue && (
           <GameResultStat label={record.isNew ? session.newBestLabel : session.bestLabel}>
-            {"⭐".repeat(record.best.stars) || "–"}
+            {recordValue}
           </GameResultStat>
         )}
         {gained > 0 && <GameResultStat label={t.xpLabel}>+{gained}</GameResultStat>}
