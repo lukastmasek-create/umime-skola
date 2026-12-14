@@ -411,7 +411,7 @@
 
 @media (max-width: 359px) {
   .classic-guide-stage .game-result-hero.classic-result-podium {
-    padding-inline: .5rem;
+    padding-inline: 8px;
     column-gap: .3rem;
   }
 }
