@@ -1,0 +1,210 @@
+/* One current move above its controls. An inactive map can sit beside a quiz,
+   but the prompt always comes first in reading order and on a small screen. */
+.cb-play {
+  container: cb / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  inline-size: 100%;
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.cb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  align-items: start;
+}
+
+@container cb (min-width: 46rem) {
+  .cb-layout:has(.cb-panel) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+.cb-panel,
+.cb-grid,
+.game-page .cb-cue {
+  min-inline-size: 0;
+  padding: clamp(.5rem, 2cqi, .875rem);
+  border: 2px solid var(--border-soft);
+  border-radius: 9px;
+  corner-shape: notch;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: inset 0 2px #ffffff18, 0 4px var(--game-ink);
+}
+
+.game-page .cb-cue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem .6rem;
+  border-color: #9c7a32;
+  border-inline-start: 5px solid var(--game-gold);
+  color: var(--game-gold);
+  background: #282846;
+  font: 800 1rem/1.35 var(--font-sans);
+  text-align: center;
+  letter-spacing: normal;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  scroll-margin-block: 5rem min(34dvh, 15rem);
+}
+
+.cb-mark {
+  color: var(--game-sky);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.cb-match[data-phase="bot"] .cb-mark { color: var(--game-coral); }
+.cb-prompt { flex-basis: 100%; font-size: var(--type-body); }
+.cb-prompt, .cb-result { color: var(--foreground); }
+.cb-result { font-weight: 600; }
+
+.cb-map {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 21rem;
+  margin-inline: auto;
+  min-inline-size: 0;
+}
+
+.cb-grid {
+  container-type: inline-size;
+  display: grid;
+  padding: clamp(4px, 1.2cqi, .5rem);
+  gap: clamp(3px, 1cqi, .45rem);
+  background: var(--game-ink);
+}
+
+.cb-play :is(.cb-grid, .cb-views, .cb-upgrades) button {
+  min-inline-size: 0;
+  min-block-size: 44px;
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--surface-muted);
+  color: var(--foreground);
+  font-weight: 750;
+  font-size: 1rem;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+  box-shadow: inset 0 2px #ffffff24, inset 0 -3px #00000040;
+}
+
+@container (max-width: 18rem) {
+  .cb-play .cb-grid button { border-radius: 3px !important; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cb-play :is(.cb-grid, .cb-views, .cb-upgrades) button:enabled:not([aria-disabled="true"]):hover {
+    border-color: var(--game-sky);
+    box-shadow: inset 0 0 0 2px #8fd0ff40, inset 0 -3px #00000040;
+  }
+}
+
+.game-page .cb-play :is(.cb-cue, button):focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--game-gold);
+  outline-offset: 1px;
+}
+
+/* The board itself sets the symbol scale. No fixed tracks at difficulty 5. */
+.cb-match .cb-map[data-size="3"] { max-inline-size: 17rem; --n: 3; }
+.cb-match .cb-map[data-size="5"] { max-inline-size: 20rem; --n: 5; }
+.cb-match .cb-map[data-size="7"] { max-inline-size: 23rem; --n: 7; }
+
+.cb-match .cb-grid .ttt-cell,
+.cb-treasure .cb-grid button {
+  inline-size: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  line-height: 1;
+}
+
+.cb-match .cb-grid .ttt-cell {
+  font-size: clamp(1rem, 49cqi / var(--n), 3rem);
+  font-weight: 900;
+}
+
+.cb-match .ttt-cell[data-mark="X"] { color: var(--game-sky); background: #133252; }
+.cb-match .ttt-cell[data-mark="O"] { color: var(--game-coral); background: #422638; }
+.cb-match .ttt-cell[data-mark="?"],
+.cb-match .ttt-cell[data-winning] {
+  border-color: #ffe599;
+  color: var(--game-ink);
+  background: var(--game-gold);
+}
+
+.cb-treasure .cb-grid button { background: #593e31; border-color: #ac8150; }
+.cb-treasure .cb-grid button:enabled { background: #80512a; border-color: var(--game-gold); }
+.cb-treasure .cb-grid button[data-open] { background: #194945; border-color: var(--game-mint); }
+.cb-treasure .cb-grid button[data-open="skull"] { background: #563040; border-color: var(--game-coral); }
+.cb-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  justify-content: center;
+  padding: .5rem;
+  background: var(--surface);
+  border-radius: 0 0 8px 8px;
+  font-weight: 700;
+}
+
+/* A list is an alternative to squeezing long answers into a five-column card. */
+.cb-bingo { max-inline-size: 45rem; }
+.cb-bingo .cb-map { max-inline-size: none; }
+.cb-views, .cb-upgrades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .4rem;
+}
+
+.cb-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cb-views button, .cb-upgrades button { padding: .5rem .3rem; }
+.cb-play .cb-views button[aria-pressed="true"] {
+  color: var(--game-ink);
+  background: var(--game-gold);
+  border-color: #ffe89c;
+}
+
+.cb-bingo .cb-grid button {
+  min-block-size: clamp(3.25rem, 11cqi, 5rem);
+  padding: .45rem clamp(1px, .7cqi, .5rem);
+  hyphens: auto;
+}
+
+.cb-bingo [data-list] .cb-grid button { min-block-size: 44px; padding-inline: .25rem; }
+.cb-bingo .cb-grid button[data-answer="line"] { background: #554023; border-color: var(--game-gold); }
+.cb-bingo .cb-grid button[data-answer="hit"] { background: #154642; border-color: var(--game-mint); }
+.cb-bingo .cb-grid button[data-answer="miss"] { background: #482533; border-color: var(--game-coral); }
+.cb-bingo .bingo-pop {
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--game-gold);
+  text-shadow: 0 3px var(--game-ink), 0 0 8px var(--game-ink);
+  font: 900 clamp(1.5rem, 17cqi, 3rem)/1.1 var(--font-sans);
+  text-align: center;
+}
+
+/* Keep the path in view without pushing the active answers off screen. */
+.cb-defense { max-inline-size: 48rem; }
+.cb-defense .def-scene { inline-size: 100%; min-inline-size: 0; aspect-ratio: 16 / 4.5; min-block-size: 5rem; }
+.cb-defense .def-mark { color: #962343; text-shadow: 0 1px #fff; }
+.cb-defense .arena-btn { justify-self: center; max-inline-size: 100%; padding: .65rem 1rem; white-space: normal; }
+.cb-shop { margin-bottom: .6rem; }
+.cb-shop strong, .cb-upgrades strong { color: var(--game-gold); }
+.cb-upgrades strong { display: block; margin-top: .25rem; }
+.cb-play .cb-upgrades button:disabled { background: var(--game-ink); color: var(--faint); border-color: var(--border-soft); box-shadow: none; }
+.cb-upgrades button:disabled strong { color: inherit; }

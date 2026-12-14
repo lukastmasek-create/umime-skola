@@ -5,6 +5,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, shuffle, shuffleQuestion } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { Board, useBoardStep } from "./Board";
 import { QuestionCard } from "./QuestionCard";
 
 type Tile = { kind: "coin" | "chest" | "skull"; value: number };
@@ -52,6 +53,7 @@ export function Treasure({
 
   const q = deck[turn];
   const over = lives <= 0 || turn >= deck.length;
+  const cue = useBoardStep(over ? null : `${turn}-${phase}`);
   const { seconds, reset } = useTimer(deck.length >= 6 && !over);
 
   if (deck.length < 6) return <p className="card p-6">{t.noData}</p>;
@@ -65,7 +67,7 @@ export function Treasure({
       setPicked(null);
       if (ok) {
         setPhase("dig");
-        setMsg(t.quiz.pickTile);
+        setMsg(null);
       } else {
         setWrongs((n) => n + 1);
         setLives((l) => l - 1);
@@ -81,10 +83,10 @@ export function Treasure({
     setOpened((o) => new Set(o).add(k));
     if (tile.kind === "skull") {
       setLives((l) => l - 1);
-      setMsg(`💀 ${t.treasure.skull}! −1`);
+      setMsg(`${t.treasure.skull} · −1 ❤️`);
     } else {
       setGold((g) => g + tile.value);
-      setMsg(`${ICON[tile.kind]} +${tile.value}`);
+      setMsg(`${t.treasure[tile.kind]} · +${tile.value}`);
     }
     setPhase("question");
     setTurn((n) => n + 1);
@@ -135,44 +137,40 @@ export function Treasure({
           backHref={backHref}
         />
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
-          <div className="card flex flex-col gap-4 p-5">
-            {phase === "question" && q ? (
-              <QuestionCard q={q} picked={picked} onPick={answer} compactFeedback />
-            ) : (
-              <p className="text-lg font-bold">⛏️ {t.quiz.pickTile}</p>
+        <div className="cb-play cb-treasure" data-phase={phase}>
+          <h2 className="cb-cue" ref={cue} tabIndex={-1}>
+            {phase === "dig" ? t.quiz.pickTile : t.treasure.question}
+            {msg && <span className="cb-result">{msg}</span>}
+          </h2>
+          <div className="cb-layout">
+            {phase === "question" && q && (
+              <div className="cb-panel">
+                <QuestionCard q={q} picked={picked} onPick={answer} compactFeedback />
+              </div>
             )}
-            {msg && (
-              <p className="text-sm font-semibold text-[var(--muted)]" aria-live="polite">
-                {msg}
+            <div className="cb-map">
+              <Board columns={COLS} label={meta.title}>
+                {board.map((tile, k) => {
+                  const isOpen = opened.has(k);
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      disabled={phase !== "dig" || isOpen}
+                      onClick={() => dig(k)}
+                      aria-label={isOpen ? `${k + 1}: ${t.treasure[tile.kind]}` : `${t.quiz.pickTile}: ${k + 1}`}
+                      data-open={isOpen ? tile.kind : undefined}
+                    >
+                      {isOpen ? ICON[tile.kind] : k + 1}
+                    </button>
+                  );
+                })}
+              </Board>
+              <p className="cb-counts">
+                <span>{t.treasure.openedTiles}: {opened.size}/{board.length}</span>
+                <span>{t.treasure.chest}: {chestsFound}/3</span>
               </p>
-            )}
-          </div>
-          <div
-            className="mx-auto grid w-full max-w-xs gap-1.5 rounded-2xl border-2 border-[var(--edge)] p-2"
-            style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`, background: "linear-gradient(180deg,#f4d98b,#e0b865)" }}
-          >
-            {board.map((tile, k) => {
-              const isOpen = opened.has(k);
-              return (
-                <button
-                  key={k}
-                  type="button"
-                  disabled={phase !== "dig" || isOpen}
-                  onClick={() => dig(k)}
-                  aria-label={isOpen ? t.treasure[tile.kind === "coin" ? "coin" : tile.kind] : "?"}
-                  className="flex aspect-square items-center justify-center rounded-lg border-2 text-xl transition"
-                  style={{
-                    borderColor: phase === "dig" && !isOpen ? "var(--accent-500)" : "rgba(0,0,0,0.25)",
-                    background: isOpen ? "rgba(255,255,255,0.65)" : "linear-gradient(135deg,#8b5a2b,#6e4520)",
-                    transform: phase === "dig" && !isOpen ? undefined : undefined,
-                    cursor: phase === "dig" && !isOpen ? "pointer" : "default",
-                  }}
-                >
-                  {isOpen ? ICON[tile.kind] : ""}
-                </button>
-              );
-            })}
+            </div>
           </div>
         </div>
       )}

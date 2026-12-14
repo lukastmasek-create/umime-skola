@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { buildWordSearch, formatTime, toWords } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor } from "./shared";
+import "./classic-words.css";
 
 const COLORS = ["#ffc933", "#8fd0ff", "#ff9ec7", "#7ee0b0", "#c9b8ff", "#ffb07a", "#9be37f", "#7fe3e3"];
 type Cell = [number, number];
@@ -43,7 +44,10 @@ export function WordSearch({
   const [found, setFound] = useState<number[]>([]);
   const [last, setLast] = useState<{ ok: boolean; i: number; n: number } | null>(null);
   const [tries, setTries] = useState(0);
-  const dragging = useRef(false);
+  const board = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; start: Cell; end: Cell } | null>(null);
+  const [cursor, setCursor] = useState<Cell>([0, 0]);
+  const [clue, setClue] = useState(0);
   const finished = !!puzzle && found.length === puzzle.placed.length;
   const { seconds, reset } = useTimer(!!puzzle && !finished);
 
@@ -58,7 +62,7 @@ export function WordSearch({
 
   function cellAt(x: number, y: number): Cell | null {
     const el = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-cell]");
-    if (!el) return null;
+    if (!el || !board.current?.contains(el)) return null;
     const [r, c] = (el.dataset.cell ?? "").split(",").map(Number);
     return Number.isFinite(r) && Number.isFinite(c) ? [r, c] : null;
   }
@@ -70,6 +74,10 @@ export function WordSearch({
     const idx = placed.findIndex((p, i) => !found.includes(i) && (p.word === text || p.word === reversed));
     if (idx >= 0 && cells.length > 1) {
       setFound((f) => [...f, idx]);
+      if (idx === clue) {
+        const next = placed.findIndex((_, i) => i !== idx && !found.includes(i));
+        if (next >= 0) setClue(next);
+      }
       setLast((l) => ({ ok: true, i: idx, n: (l?.n ?? 0) + 1 }));
     } else if (cells.length > 2) {
       setTries((n) => n + 1);
@@ -79,26 +87,69 @@ export function WordSearch({
     setCur(null);
   }
 
-  function down(e: React.PointerEvent) {
-    const cell = cellAt(e.clientX, e.clientY);
-    if (!cell) return;
-    if (anchor && !dragging.current) {
-      commit(anchor, cell); // klepnutí na druhý konec
+  // One stop in the Tab order. Arrows preview a line; Enter/Space activate a
+  // native button just like a tap, without firing twice after a pointer drag.
+  function pick(cell: Cell) {
+    if (anchor) commit(anchor, cell);
+    else {
+      setAnchor(cell);
+      setCur(cell);
+    }
+  }
+
+  function onKey(e: React.KeyboardEvent<HTMLButtonElement>, r: number, c: number) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "Escape" && anchor) {
+      e.preventDefault();
+      e.stopPropagation();
+      drag.current = null;
+      setAnchor(null);
+      setCur(null);
       return;
     }
-    dragging.current = true;
-    setAnchor(cell);
-    setCur(cell);
+    if (e.key === "ArrowUp") r--;
+    else if (e.key === "ArrowDown") r++;
+    else if (e.key === "ArrowLeft") c--;
+    else if (e.key === "ArrowRight") c++;
+    else return;
+    e.preventDefault();
+    if (r < 0 || c < 0 || r >= size || c >= size) return;
+    board.current?.querySelector<HTMLButtonElement>(`[data-cell="${r},${c}"]`)?.focus();
+    if (anchor) setCur([r, c]);
   }
-  function move(e: React.PointerEvent) {
-    if (!dragging.current) return;
+
+  function down(e: React.PointerEvent<HTMLDivElement>) {
+    if (!e.isPrimary || e.button !== 0 || drag.current) return;
     const cell = cellAt(e.clientX, e.clientY);
-    if (cell) setCur(cell);
+    if (!cell) return;
+    if (!anchor) {
+      drag.current = { id: e.pointerId, start: cell, end: cell };
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    pick(cell);
   }
-  function up() {
-    if (!dragging.current) return;
-    dragging.current = false;
-    if (anchor && cur && (anchor[0] !== cur[0] || anchor[1] !== cur[1])) commit(anchor, cur);
+
+  function move(e: React.PointerEvent) {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const cell = cellAt(e.clientX, e.clientY);
+    if (cell && (cell[0] !== d.end[0] || cell[1] !== d.end[1])) {
+      d.end = cell;
+      setCur(cell);
+    }
+  }
+
+  function up(e: React.PointerEvent) {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    if (e.type !== "pointerup") {
+      setAnchor(null);
+      setCur(null);
+    } else {
+      const end = cellAt(e.clientX, e.clientY) ?? d.end;
+      if (d.start[0] !== end[0] || d.start[1] !== end[1]) commit(d.start, end);
+    }
   }
 
   function restart() {
@@ -108,6 +159,9 @@ export function WordSearch({
     setAnchor(null);
     setCur(null);
     setTries(0);
+    setCursor([0, 0]);
+    setClue(0);
+    drag.current = null;
     reset();
   }
 
@@ -134,68 +188,87 @@ export function WordSearch({
           backHref={backHref}
         />
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
-          <div
-            className="mx-auto w-full max-w-[34rem] touch-none select-none rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-2"
-            onPointerDown={down}
-            onPointerMove={move}
-            onPointerUp={up}
-            onPointerCancel={up}
-            style={{ display: "grid", gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, gap: 2 }}
-          >
-            {grid.flatMap((row, r) =>
-              row.map((letter, c) => {
-                const key = `${r},${c}`;
-                const color = foundCells.get(key);
-                const isSel = selected.has(key);
-                return (
-                  <div
-                    key={key}
-                    data-cell={key}
-                    className="flex aspect-square items-center justify-center rounded-md text-sm font-extrabold sm:text-base"
-                    style={{
-                      background: isSel ? "var(--accent-500)" : (color ?? "transparent"),
-                      color: isSel || color ? "#16132b" : "var(--foreground)",
-                      transition: "background 0.12s",
-                    }}
-                  >
-                    {letter}
-                  </div>
-                );
-              }),
-            )}
+        <div className="cw-layout">
+          <div className="cw-play">
+            <div className="cw-prompt cw-clue" aria-live="polite">
+              <strong>{clue + 1}. {placed[clue].clue}</strong>
+              <span>{placed[clue].word.length} {t.letters}</span>
+            </div>
+            <div
+              ref={board}
+              role="group"
+              aria-label={meta.title}
+              className="cw-board cw-search"
+              onPointerDown={down}
+              onPointerMove={move}
+              onPointerUp={up}
+              onPointerCancel={up}
+              onLostPointerCapture={(e) => { if (e.target === e.currentTarget) up(e); }}
+              style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}
+            >
+              {grid.flatMap((row, r) =>
+                row.map((letter, c) => {
+                  const key = `${r},${c}`;
+                  const color = foundCells.get(key);
+                  const isSel = selected.has(key);
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      data-cell={key}
+                      className="cw-cell"
+                      tabIndex={cursor[0] === r && cursor[1] === c ? 0 : -1}
+                      aria-label={`${letter}, ${r + 1}:${c + 1}`}
+                      aria-pressed={isSel}
+                      onFocus={() => setCursor([r, c])}
+                      onKeyDown={(e) => onKey(e, r, c)}
+                      onClick={(e) => { if (e.detail === 0) pick([r, c]); }}
+                      style={color && !isSel ? { background: color, color: "var(--game-ink)" } : undefined}
+                    >
+                      <span>{letter}</span>
+                    </button>
+                  );
+                }),
+              )}
+            </div>
           </div>
-          <div className="flex flex-col gap-3">
-          {last && (
-            <AnswerFeedback
-              key={last.n}
-              kind={last.ok ? "correct" : "wrong"}
-              note={last.ok ? placed[last.i]?.word : undefined}
-              explanation={last.ok ? placed[last.i]?.explanation : undefined}
-              seed={`${last.n}-${last.ok ? placed[last.i]?.word : "x"}`}
-              showWhyOnCorrect
-              compact={!last.ok}
-            />
-          )}
-          <ol className="flex flex-col gap-2 text-sm">
-            {placed.map((p, i) => {
-              const n = found.indexOf(i);
-              const isFound = n >= 0;
-              return (
-                <li key={p.word} className={`card flex gap-2 p-3 ${last?.ok && last.i === i ? "fx-pop" : ""}`} style={isFound ? { borderColor: COLORS[n % COLORS.length] } : undefined}>
-                  <span className="font-bold tabular-nums text-[var(--faint)]">{i + 1}.</span>
-                  <span className="flex-1">
-                    {p.clue} <span className="text-[var(--faint)]">({p.word.length} {t.letters})</span>
-                    {isFound && (
-                      <span className="ml-2 rounded px-1.5 py-0.5 font-bold" style={{ background: COLORS[n % COLORS.length], color: "#16132b" }}>
-                        {p.word}
-                      </span>
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+          <div className="cw-side">
+            {last && (
+              <AnswerFeedback
+                key={last.n}
+                kind={last.ok ? "correct" : "wrong"}
+                note={last.ok ? placed[last.i]?.word : undefined}
+                explanation={last.ok ? placed[last.i]?.explanation : undefined}
+                seed={`${last.n}-${last.ok ? placed[last.i]?.word : "x"}`}
+                showWhyOnCorrect
+                compact={!last.ok}
+              />
+            )}
+            <ol className="cw-list">
+              {placed.map((p, i) => {
+                const n = found.indexOf(i);
+                const isFound = n >= 0;
+                return (
+                  <li key={p.word}>
+                    <button
+                      type="button"
+                      className={`cw-item ${last?.ok && last.i === i ? "fx-pop" : ""}`}
+                      disabled={isFound}
+                      aria-current={clue === i}
+                      onClick={() => {
+                        setClue(i);
+                        board.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus({ preventScroll: true });
+                        board.current?.parentElement?.scrollIntoView({ block: "nearest" });
+                      }}
+                      style={isFound ? { borderColor: COLORS[n % COLORS.length] } : undefined}
+                    >
+                      <strong>{i + 1}.</strong> {p.clue} <span>({p.word.length})</span>
+                      {isFound && <b className="cw-found" style={{ background: COLORS[n % COLORS.length] }}>✓ {p.word}</b>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </div>
       )}

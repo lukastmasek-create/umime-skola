@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, normalizeAnswer, shuffle, toGaps, type Gap } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import "./classic-words.css";
 
 const ROWS = 6;
 const MAX_TRIES = 2;
@@ -42,7 +43,8 @@ export function Fill({
   const [chip, setChip] = useState<number | null>(null);
   const [usedChips, setUsedChips] = useState<Set<number>>(new Set());
   const [flash, setFlash] = useState<number | null>(null);
-  const inputs = useRef<(HTMLInputElement | null)[]>([]);
+  const bankRef = useRef<HTMLDivElement>(null);
+  const gapRef = useRef<HTMLButtonElement | null>(null);
 
   const finished = gaps.length > 0 && rows.length === gaps.length && rows.every((r) => r.done);
   const { seconds, reset } = useTimer(gaps.length > 0 && !finished);
@@ -80,6 +82,7 @@ export function Fill({
   }
 
   function restart() {
+    gapRef.current = null;
     setRound((n) => n + 1);
     setChip(null);
     setUsedChips(new Set());
@@ -115,90 +118,85 @@ export function Fill({
           backHref={backHref}
         />
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className={`cw-fill${typing ? "" : " cw-with-bank"}`}>
           {!typing && (
-            <div className="card sticky top-2 z-10 flex flex-col gap-2 p-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--faint)]">
-                {t.fill.bank} <span className="font-normal normal-case tracking-normal">· {t.fill.pickWord}</span>
-              </p>
-              <div className="flex flex-wrap gap-2">
+            <div className="card cw-bank" ref={bankRef}>
+              <h3 className="cw-heading">{t.fill.bank}</h3>
+              <p>{t.fill.pickWord}</p>
+              <div className="cw-chips">
                 {bank.map((word, k) => (
                   <button
                     key={`${word}-${k}`}
                     type="button"
                     disabled={usedChips.has(k)}
-                    onClick={() => setChip(chip === k ? null : k)}
-                    className={`rounded-full border-2 px-3 py-1.5 text-sm font-bold transition ${
-                      usedChips.has(k)
-                        ? "border-transparent opacity-25"
-                        : chip === k
-                          ? "border-[var(--accent-500)] bg-[var(--accent-500)] text-white"
-                          : "border-[var(--edge)] bg-[var(--surface)] hover:-translate-y-0.5"
-                    }`}
+                    aria-pressed={chip === k}
+                    onClick={() => {
+                      setChip(chip === k ? null : k);
+                      gapRef.current?.focus();
+                      gapRef.current = null;
+                    }}
+                    className="cw-chip"
                   >
-                    {word}
+                    {usedChips.has(k) ? "✓ " : ""}{word}
                   </button>
                 ))}
               </div>
             </div>
           )}
-          <ol className="flex flex-col gap-3">
+          <ol className="cw-list">
             {gaps.map((g: Gap, i) => {
               const r = rows[i] ?? fresh();
               const bad = flash === i;
+              const label = `${i + 1}. ${g.before} ${t.fill.placeholder} ${g.after}`;
+              const state = r.done ? (r.ok ? "right" : "wrong") : bad ? "wrong" : undefined;
               return (
-                <li key={g.id ?? i} className="card flex flex-col gap-2 p-4" style={bad ? { borderColor: "#ff5d73" } : r.done ? { borderColor: r.ok ? "#2ea36b" : "#ff5d73" } : undefined}>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-base">
-                    <span className="font-bold tabular-nums text-[var(--faint)]">{i + 1}.</span>
+                <li key={g.id ?? i} className="card cw-row" data-state={state}>
+                  <div className="cw-sentence">
+                    <strong>{i + 1}.</strong>
                     {g.before && <span>{g.before}</span>}
-                    {typing ? (
-                      <span className="inline-flex items-center gap-2">
+                    {r.done ? (
+                      <b className="cw-solution">{r.ok ? "✓" : "↺"} {r.revealed ? g.answer : r.value}</b>
+                    ) : typing ? (
+                      <span className="cw-typing">
                         <input
-                          ref={(el) => {
-                            inputs.current[i] = el;
-                          }}
-                          value={r.done ? (r.revealed ? g.answer : r.value) : r.value}
-                          disabled={r.done}
+                          value={r.value}
                           onChange={(e) => mark(i, { value: e.target.value })}
                           onKeyDown={(e) => {
-                            if (e.key === "Enter") checkTyped(i);
+                            if (e.key === "Enter" && !e.nativeEvent.isComposing && !e.repeat) checkTyped(i);
                           }}
                           placeholder={t.fill.placeholder}
-                          aria-label={`${i + 1}`}
+                          aria-label={label}
+                          autoComplete="off"
                           size={Math.max(8, Math.min(g.answer.length + 2, 26))}
-                          className="rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] px-2 py-1 font-bold outline-none focus:border-[var(--accent-500)]"
-                          style={bad ? { borderColor: "#ff5d73" } : r.done ? { borderColor: r.ok ? "#2ea36b" : "#ff5d73" } : undefined}
                         />
-                        {!r.done && (
-                          <button type="button" onClick={() => checkTyped(i)} className="btn-bouncy rounded-full bg-[var(--accent-500)] px-3 py-1.5 text-xs font-bold text-white">
-                            {t.fill.check}
-                          </button>
-                        )}
+                        <button type="button" onClick={() => checkTyped(i)} disabled={!r.value.trim()} className="btn-bouncy btn-primary">
+                          {t.fill.check}
+                        </button>
                       </span>
                     ) : (
                       <button
                         type="button"
-                        disabled={r.done}
-                        onClick={() => chip !== null && tryChip(i, chip)}
-                        className="min-w-24 rounded-lg border-2 border-dashed px-3 py-1 font-bold transition"
-                        style={
-                          r.done
-                            ? { borderStyle: "solid", borderColor: "#2ea36b", background: "rgba(126,224,176,0.3)" }
-                            : bad
-                              ? { borderColor: "#ff5d73", background: "rgba(255,93,115,0.15)" }
-                              : { borderColor: chip !== null ? "var(--accent-500)" : "var(--faint)" }
-                        }
+                        onClick={(event) => {
+                          if (chip !== null) tryChip(i, chip);
+                          else {
+                            // Return to this gap after picking a word, without grading an accidental tap.
+                            gapRef.current = event.currentTarget;
+                            bankRef.current?.querySelector<HTMLButtonElement>("button:enabled")?.focus();
+                          }
+                        }}
+                        className="cw-gap"
+                        aria-label={chip === null ? `${label} · ${t.fill.pickWord}` : `${label} · ${bank[chip]}`}
+                        data-ready={chip !== null}
                       >
-                        {r.done ? r.value : " "}
+                        {bad ? "↺ " : ""}{t.fill.placeholder}
                       </button>
                     )}
                     {g.after && <span>{g.after}</span>}
                   </div>
                   {typing && !r.done && r.wrong > 0 && (
-                    <p className="text-xs text-[#ff5d73]">
-                      {t.fill.attemptsLeft}: {MAX_TRIES - r.wrong}
-                    </p>
+                    <p className="cw-retry" role="status">{t.triesLeft}: {MAX_TRIES - r.wrong}</p>
                   )}
+                  {!typing && bad && !r.done && <p className="cw-retry" role="status">↺ {t.fill.pickWord}</p>}
                   {r.done && (
                     <AnswerFeedback kind={r.ok ? "correct" : "wrong"} answer={g.answer} explanation={g.explanation} seed={g.id ?? g.answer} compact />
                   )}

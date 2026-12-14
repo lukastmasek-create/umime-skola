@@ -6,6 +6,7 @@ import { formatTime, shuffle, shuffleQuestion, type Shuffled } from "@/lib/class
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
 import { QuestionCard } from "./QuestionCard";
+import { useQuizPrompt } from "./QuizPlay";
 
 const LADDER = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000];
 const SAFE = [3, 6]; // jistý bod po 3. a 6. správně zodpovězené otázce
@@ -50,6 +51,7 @@ export function Millionaire({
   const [results, setResults] = useState<AnswerResult[]>([]);
 
   const q = deck[level + offset];
+  const { prompt, rememberFocus } = useQuizPrompt(level, used);
   const { seconds, reset } = useTimer(deck.length > steps && !end);
 
   if (deck.length < steps + 1) return <p className="card p-6">{t.noData}</p>;
@@ -64,6 +66,7 @@ export function Millionaire({
 
   function pick(i: number) {
     if (picked !== null || !q) return;
+    rememberFocus();
     setPicked(i);
     const ok = i === q.correct;
     record(ok);
@@ -85,6 +88,7 @@ export function Millionaire({
 
   function fifty() {
     if (used.fifty || picked !== null || !q) return;
+    rememberFocus();
     const wrong = q.options.map((_, i) => i).filter((i) => i !== q.correct);
     setHidden(shuffle(wrong).slice(0, 2));
     setVotes(undefined);
@@ -92,11 +96,13 @@ export function Millionaire({
   }
   function ask() {
     if (used.aud || picked !== null || !q) return;
+    rememberFocus();
     setVotes(audience(q, level, hidden));
     setUsed((u) => ({ ...u, aud: true }));
   }
   function skip() {
     if (used.skip || picked !== null) return;
+    rememberFocus();
     setOffset((o) => o + 1);
     setHidden([]);
     setVotes(undefined);
@@ -161,49 +167,47 @@ export function Millionaire({
           )}
         </FinishCard>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[1fr_12rem]">
-          <div className="card flex flex-col gap-4 p-5">
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={fifty} disabled={used.fifty || picked !== null} className="btn-bouncy rounded-full border-2 border-[var(--edge)] px-3 py-1.5 text-sm font-bold disabled:opacity-40">
+        <div className="quiz-ascent">
+          <div className="card classic-quiz">
+            <div className="quiz-tools" role="group" aria-label={t.scramble.hint}>
+              <button type="button" onClick={fifty} disabled={used.fifty || picked !== null} data-used={used.fifty}>
                 {t.mil.fifty}
               </button>
-              <button type="button" onClick={ask} disabled={used.aud || picked !== null} className="btn-bouncy rounded-full border-2 border-[var(--edge)] px-3 py-1.5 text-sm font-bold disabled:opacity-40">
-                👥 {t.mil.audience}
+              <button type="button" onClick={ask} disabled={used.aud || picked !== null} data-used={used.aud}>
+                {t.mil.audience}
               </button>
-              <button type="button" onClick={skip} disabled={used.skip || picked !== null} className="btn-bouncy rounded-full border-2 border-[var(--edge)] px-3 py-1.5 text-sm font-bold disabled:opacity-40">
-                ⏭ {t.mil.skip}
+              <button type="button" onClick={skip} disabled={used.skip || picked !== null} data-used={used.skip}>
+                {t.mil.skip}
               </button>
+            </div>
+            {q && <QuestionCard q={q} promptRef={prompt} picked={picked} hidden={hidden} onPick={pick} votes={votes} />}
+            <div className="quiz-bank">
+              <span>{t.mil.safe}: <strong>{safePoints}</strong></span>
               {level > 0 && (
                 <button
                   type="button"
                   onClick={() => setEnd({ kind: "took", points: pointsNow })}
                   disabled={picked !== null}
-                  className="btn-bouncy ml-auto rounded-full accent-fill px-3 py-1.5 text-sm font-bold disabled:opacity-40"
                 >
-                  💰 {t.mil.take} ({pointsNow})
+                  {t.mil.take} ({pointsNow})
                 </button>
               )}
             </div>
-            {q && <QuestionCard q={q} picked={picked} hidden={hidden} onPick={pick} votes={votes} />}
           </div>
-          <ol className="flex flex-col-reverse gap-1 text-sm">
+          <ol className="quiz-ladder" aria-label={t.quiz.score}>
             {ladder.map((amount, i) => {
               const isNow = i === level;
               const isSafe = safe.includes(i + 1);
               return (
                 <li
                   key={amount}
-                  className="flex items-center justify-between rounded-lg border-2 px-3 py-1 font-bold tabular-nums"
-                  style={{
-                    borderColor: isNow ? "var(--accent-500)" : "transparent",
-                    background: isNow ? "var(--accent-500)" : i < level ? "rgba(126,224,176,0.3)" : "var(--surface-muted)",
-                    color: isNow ? "#fff" : undefined,
-                  }}
+                  aria-current={isNow ? "step" : undefined}
+                  data-cleared={i < level}
                 >
-                  <span>{i + 1}</span>
+                  <span>{i + 1}.</span>
                   <span>
                     {amount}
-                    {isSafe && <span title={t.mil.safe}> 🔒</span>}
+                    {isSafe && <span role="img" aria-label={t.mil.safe} title={t.mil.safe}> 🔒</span>}
                   </span>
                 </li>
               );

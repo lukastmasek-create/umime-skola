@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, toStatements, type Statement } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import "./classic-pairs.css";
 
 const SWIPE = 90;
 
@@ -60,30 +61,34 @@ export function Sorting({
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "ArrowRight") decide(true);
-      else if (e.key === "ArrowLeft") decide(false);
+      if (!item || e.defaultPrevented || e.repeat || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.target instanceof Element && e.target.closest("a, summary, dialog, [role=dialog], input, select, textarea, [contenteditable], button:not(.cp-sort-choice)")) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      decide(e.key === "ArrowRight");
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [decide]);
+  }, [decide, item]);
 
   if (items.length < 4) return <p className="card p-6">{t.noData}</p>;
 
   function onDown(e: React.PointerEvent) {
-    if (busy.current) return;
+    if (busy.current || drag.current || e.button !== 0 || !e.isPrimary) return;
     drag.current = { x: e.clientX - dx, id: e.pointerId };
     setDragging(true);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
   function onMove(e: React.PointerEvent) {
-    if (!drag.current) return;
+    if (drag.current?.id !== e.pointerId) return;
     setDx(Math.max(-220, Math.min(220, e.clientX - drag.current.x)));
   }
-  function onUp() {
-    if (!drag.current) return;
+  function onUp(e: React.PointerEvent) {
+    if (drag.current?.id !== e.pointerId) return;
     drag.current = null;
     setDragging(false);
-    if (dx > SWIPE) decide(true);
+    if (e.type === "pointercancel") setDx(0);
+    else if (dx > SWIPE) decide(true);
     else if (dx < -SWIPE) decide(false);
     else setDx(0);
   }
@@ -102,7 +107,7 @@ export function Sorting({
   const results: AnswerResult[] = verdicts.flatMap((v) => (v.item.id ? [{ id: v.item.id, correct: v.ok }] : []));
   const meta = t.games.trideni;
   const offset = fly !== 0 ? fly * 380 : dx;
-  const tint = offset > 20 ? "rgba(46,163,107,0.18)" : offset < -20 ? "rgba(255,93,115,0.18)" : "transparent";
+  const direction = offset > SWIPE ? "right" : offset < -SWIPE ? "left" : undefined;
 
   return (
     <GameFrame
@@ -129,7 +134,7 @@ export function Sorting({
         >
           {mistakes.length > 0 && (
             <div className="flex w-full flex-col gap-2 rounded-xl bg-[var(--surface-muted)] p-4 text-sm">
-              <p className="font-semibold">📚 {t.sort.review}</p>
+              <p className="font-semibold">{t.sort.review}</p>
               <ul className="flex flex-col gap-2">
                 {mistakes.map((m) => (
                   <li key={m.item.question} className="rounded-lg bg-[var(--surface)] p-3">
@@ -143,47 +148,39 @@ export function Sorting({
           )}
         </FinishCard>
       ) : (
-        <div className="flex flex-col items-center gap-4">
-          <div className="grid w-full max-w-md grid-cols-2 text-center text-sm font-bold">
-            <span className="text-[var(--danger)]">← {t.sort.wrong}</span>
-            <span className="text-[var(--success-text)]">{t.sort.right} →</span>
-          </div>
-          <div className="relative w-full max-w-md select-none">
-            {items[index + 1] && (
-              <div className="card absolute inset-0 translate-y-2 scale-[0.96] opacity-70" aria-hidden />
-            )}
+        <div className="cp-sort" data-direction={direction}>
+          <div className="cp-stack">
+            {items[index + 1] && <div className="cp-under" aria-hidden />}
             <div
               role="group"
+              aria-live="polite"
+              aria-atomic="true"
               aria-label={`${t.sort.card} ${index + 1}/${items.length}`}
               onPointerDown={onDown}
               onPointerMove={onMove}
               onPointerUp={onUp}
               onPointerCancel={onUp}
-              className="card relative flex min-h-60 cursor-grab touch-pan-y flex-col justify-center gap-4 p-4 text-center active:cursor-grabbing sm:min-h-64 sm:p-6"
+              className="cp-swipe"
               style={{
                 transform: `translateX(${offset}px) rotate(${offset / 18}deg)`,
-                transition: dragging ? "none" : "transform 0.22s ease, background 0.2s",
-                background: tint === "transparent" ? undefined : `linear-gradient(${tint}, ${tint}), var(--surface)`,
+                transition: dragging ? "none" : "transform 0.22s ease",
                 opacity: fly !== 0 ? 0 : 1,
               }}
             >
-              <p className="text-base font-semibold sm:text-lg">{item.question}</p>
-              <p className="text-xl font-extrabold text-[var(--brand-600)] sm:text-2xl" style={{ fontFamily: "var(--font-heading)" }}>
-                → {item.shown}
-              </p>
+              <p><strong>{t.tf.question}</strong>{item.question}</p>
+              <p><strong>{t.tf.claim}</strong>{item.shown}</p>
             </div>
           </div>
-          <div className="flex w-full max-w-md gap-3">
-            <button type="button" onClick={() => decide(false)} className="btn-bouncy flex-1 rounded-2xl border-2 border-[#ff5d73] bg-[#ff5d73]/15 py-3 text-base font-bold">
-              ✗ {t.sort.wrong}
+          <div className="cp-sort-actions">
+            <button type="button" onClick={() => decide(false)} aria-keyshortcuts="ArrowLeft" className="cp-tile cp-sort-choice">
+              <kbd aria-hidden>←</kbd> {t.sort.wrong}
             </button>
-            <button type="button" onClick={() => decide(true)} className="btn-bouncy flex-1 rounded-2xl border-2 border-[#2ea36b] bg-[#7ee0b0]/30 py-3 text-base font-bold">
-              ✓ {t.sort.right}
+            <button type="button" onClick={() => decide(true)} aria-keyshortcuts="ArrowRight" className="cp-tile cp-sort-choice">
+              {t.sort.right} <kbd aria-hidden>→</kbd>
             </button>
           </div>
-          <p className="text-xs text-[var(--faint)]">{t.sort.hint}</p>
           {last && (
-            <div className="w-full max-w-md">
+            <div>
               <AnswerFeedback
                 key={`${last.item.id ?? last.item.correct}-${last.ok}`}
                 kind={last.ok ? "correct" : "wrong"}

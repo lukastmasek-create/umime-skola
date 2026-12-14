@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { buildCrossword, stripDiacritics, toWords, type CrossEntry } from "@/lib/classic-games";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import "./classic-words.css";
 
 const WORDS = [5, 6, 7, 8, 10];
 const HINTS = [4, 3, 3, 2, 2];
@@ -125,11 +126,10 @@ export function Crossword({
     if (next) setSel({ r: next[0], c: next[1], dir: active.dir });
   }
 
-  function jumpEntry(delta: number) {
-    if (!active) return;
-    const i = entries.indexOf(active);
-    const e = entries[(i + delta + entries.length) % entries.length];
+  function chooseClue(e: CrossEntry) {
     setSel({ r: e.row, c: e.col, dir: e.dir });
+    inputRef.current?.focus({ preventScroll: true });
+    inputRef.current?.closest(".cw-play")?.scrollIntoView({ block: "nearest" });
   }
 
   function write(ch: string) {
@@ -145,25 +145,30 @@ export function Crossword({
   }
 
   function onKey(e: React.KeyboardEvent) {
-    if (done) return;
+    if (done || e.nativeEvent.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "ArrowRight") step(0, 1);
     else if (e.key === "ArrowLeft") step(0, -1);
     else if (e.key === "ArrowDown") step(1, 0);
     else if (e.key === "ArrowUp") step(-1, 0);
-    else if (e.key === "Tab") jumpEntry(e.shiftKey ? -1 : 1);
-    else if (e.key === "Backspace" || e.key === "Delete") {
+    else if (e.key === "Tab") {
+      // Keep Tab for changing clues, but allow keyboard users to leave at both ends.
+      const next = active && entries[entries.indexOf(active) + (e.shiftKey ? -1 : 1)];
+      if (!next) return;
+      chooseClue(next);
+    } else if (e.key === "Backspace" || e.key === "Delete") {
       if (!sel) return;
       const k = key(sel.r, sel.c);
       if (typed[k] && !revealed.has(k)) setTyped((m) => ({ ...m, [k]: "" }));
       else advance(true);
       setChecked(false);
     } else if (e.key === "Enter") check();
-    else if (e.key.length === 1 && /\p{L}/u.test(e.key) && !e.ctrlKey && !e.metaKey) write(e.key);
+    else if (e.key.length === 1 && /\p{L}/u.test(e.key)) write(e.key);
     else return;
     e.preventDefault();
   }
 
   function check() {
+    setLast(null);
     setChecks((n) => n + 1);
     setChecked(true);
     if (allFilled() && allRight(typed)) setDone(true);
@@ -209,36 +214,29 @@ export function Crossword({
   const results: AnswerResult[] = entries.filter((e) => e.id).map((e) => ({ id: e.id as string, correct: entryRight(e) }));
   const solvedCount = entries.filter((e) => cellsOf(e).every(([r, c]) => same(typed[key(r, c)], grid.letters[r][c] as string))).length;
   const meta = t.games.krizovka;
-  const cellPx = grid.cols > 13 ? 28 : grid.cols > 10 ? 34 : 40;
+  const clueLabel = (e: CrossEntry) => `${e.num}. ${e.dir === "across" ? t.cross.across : t.cross.down}: ${e.clue}`;
+  const position = active && sel ? cellsOf(active).findIndex(([r, c]) => sel.r === r && sel.c === c) + 1 : 0;
   const usedHints = HINTS[level] - hints;
 
   const clueList = (dir: Dir) => (
     <div>
-      <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-[var(--faint)]">{dir === "across" ? t.cross.across : t.cross.down}</h3>
-      <ol className="flex flex-col gap-1.5">
-        {entries
-          .filter((e) => e.dir === dir)
-          .map((e) => {
-            const on = active === e;
-            const ok = done && entryRight(e);
-            return (
-              <li key={`${e.dir}${e.num}`}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSel({ r: e.row, c: e.col, dir: e.dir });
-                    inputRef.current?.focus({ preventScroll: true });
-                  }}
-                  className={`w-full rounded-xl border-2 px-3 py-2 text-left text-sm transition ${
-                    on ? "border-[var(--brand-500)] bg-[var(--brand-50)]" : "border-transparent bg-[var(--surface-muted)] hover:border-[var(--edge)]"
-                  }`}
-                >
-                  <span className="mr-1 font-extrabold">{e.num}.</span> {e.clue} <span className="text-xs text-[var(--faint)]">({e.word.length})</span>
-                  {done && <span className="ml-1">{ok ? "✅" : `→ ${e.word}`}</span>}
-                </button>
-              </li>
-            );
-          })}
+      <h3 className="cw-heading">{dir === "across" ? t.cross.across : t.cross.down}</h3>
+      <ol className="cw-list">
+        {entries.filter((e) => e.dir === dir).map((e) => (
+          <li key={`${e.dir}${e.num}`}>
+            <button
+              type="button"
+              disabled={done}
+              onClick={() => chooseClue(e)}
+              className="cw-item"
+              aria-current={!done && active === e}
+            >
+              <strong>{e.num}.</strong> {e.clue} <span>({e.word.length})</span>
+              {entryRight(e) && <b className="cw-found">✓</b>}
+              {done && !entryRight(e) && <b className="cw-found">{e.word}</b>}
+            </button>
+          </li>
+        ))}
       </ol>
     </div>
   );
@@ -269,79 +267,67 @@ export function Crossword({
           backHref={backHref}
         />
       )}
-      <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
-        <div className="card relative self-start overflow-x-auto p-3">
-          <input
-            ref={inputRef}
-            aria-label={meta.title}
-            className="absolute h-px w-px opacity-0"
-            autoCapitalize="characters"
-            autoComplete="off"
-            onKeyDown={onKey}
-            onChange={(e) => {
-              const ch = e.target.value.slice(-1);
-              if (ch && /\p{L}/u.test(ch)) write(ch);
-              e.target.value = "";
-            }}
-            autoFocus
-          />
+      <div className="cw-layout">
+        <div className="cw-play">
+          {active && !done && (
+            <div className="cw-prompt cw-clue" aria-live="polite">
+              <strong>{clueLabel(active)}</strong>
+              <span>{active.word.length} {t.letters}</span>
+            </div>
+          )}
           <div
-            className="grid select-none"
-            style={{ gridTemplateColumns: `repeat(${grid.cols}, ${cellPx}px)`, gridAutoRows: `${cellPx}px` }}
-            onClick={() => inputRef.current?.focus({ preventScroll: true })}
+            className="cw-board cw-cross"
+            style={{ gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`, maxWidth: `${grid.cols * 2.5}rem` }}
           >
+            {!done && (
+              <input
+                ref={inputRef}
+                aria-label={active ? `${clueLabel(active)}, ${position}/${active.word.length}` : meta.title}
+                className="cw-capture"
+                style={{ gridRow: (sel?.r ?? 0) + 1, gridColumn: (sel?.c ?? 0) + 1 }}
+                autoCapitalize="characters"
+                autoComplete="off"
+                spellCheck={false}
+                onKeyDown={onKey}
+                onChange={(e) => {
+                  const ch = e.target.value.slice(-1);
+                  if (ch && /\p{L}/u.test(ch)) write(ch);
+                  e.target.value = "";
+                }}
+                autoFocus
+              />
+            )}
             {grid.letters.map((row, r) =>
               row.map((L, c) => {
-                if (!L) return <div key={key(r, c)} />;
+                if (!L) return null;
                 const k = key(r, c);
                 const v = typed[k] ?? "";
-                const isSel = sel?.r === r && sel?.c === c;
-                const inWord = activeCells.has(k);
-                const wrong = checked && v && !same(v, L);
+                const isSel = !done && sel?.r === r && sel?.c === c;
+                const wrong = checked && !!v && !same(v, L);
                 const shown = done ? L : v;
+                const n = grid.nums[r][c];
                 return (
                   <button
                     key={k}
                     type="button"
+                    disabled={done}
                     tabIndex={-1}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      select(r, c);
-                    }}
-                    className="relative m-[1px] flex items-center justify-center rounded-md border-2 font-extrabold uppercase transition-colors"
-                    style={{
-                      fontSize: cellPx * 0.5,
-                      borderColor: isSel ? "var(--brand-500)" : "var(--edge)",
-                      background: wrong
-                        ? "rgba(255,93,115,0.3)"
-                        : revealed.has(k)
-                          ? "rgba(255,208,80,0.35)"
-                          : done
-                            ? "rgba(126,224,176,0.3)"
-                            : isSel
-                              ? "var(--brand-100, #dcd7ff)"
-                              : inWord
-                                ? "var(--brand-50)"
-                                : "var(--surface)",
-                      color: "var(--foreground)",
-                    }}
+                    onClick={() => select(r, c)}
+                    className="cw-cell"
+                    aria-label={`${r + 1}:${c + 1}, ${shown || t.fill.placeholder}`}
+                    aria-current={isSel}
+                    data-state={done ? "right" : wrong ? "wrong" : revealed.has(k) ? "hint" : activeCells.has(k) ? "active" : undefined}
+                    style={{ gridRow: r + 1, gridColumn: c + 1 }}
                   >
-                    {grid.nums[r][c] !== null && (
-                      <span className="absolute left-0.5 top-0 text-xs font-bold leading-none text-[var(--faint)]">{grid.nums[r][c]}</span>
-                    )}
-                    {shown}
+                    {n !== null && <small>{n}</small>}
+                    <span>{shown}</span>
                   </button>
                 );
               }),
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-4">
-          {active && !done && (
-            <p className="rounded-xl bg-[var(--brand-50)] px-4 py-3 font-bold text-[var(--brand-700)]">
-              {active.num}. {active.dir === "across" ? t.cross.across : t.cross.down}: {active.clue}
-            </p>
-          )}
+        <div className="cw-side">
           {last && !done && (
             <AnswerFeedback key={last.n} kind="correct" note={last.entry.word} explanation={last.entry.explanation} seed={`${last.n}-${last.entry.word}`} showWhyOnCorrect />
           )}
@@ -355,15 +341,15 @@ export function Crossword({
             />
           )}
           {!done && (
-            <div className="flex flex-wrap gap-2">
+            <div className="cw-actions">
               <button type="button" onClick={check} className="btn-bouncy btn-primary btn-lg">
-                ✔ {t.cross.check}
+                {t.cross.check}
               </button>
-              <button type="button" onClick={reveal} disabled={hints <= 0} className="btn-bouncy btn-secondary btn-lg disabled:opacity-40">
-                💡 {t.cross.reveal} ({hints})
+              <button type="button" onClick={reveal} disabled={hints <= 0 || !sel || revealed.has(key(sel.r, sel.c))} className="btn-bouncy btn-secondary btn-lg disabled:opacity-40">
+                {t.cross.reveal} ({hints})
               </button>
               <button type="button" onClick={giveUp} className="btn-bouncy btn-secondary btn-lg">
-                🏳️ {t.cross.giveUp}
+                {t.cross.giveUp}
               </button>
             </div>
           )}

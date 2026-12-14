@@ -1,0 +1,183 @@
+/* Keep the prompt and choices together; use the arena's navy palette in both themes. */
+.game-page .card.classic-quiz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: .75rem;
+  padding: clamp(.55rem, 2vw, 1rem);
+  text-wrap: pretty;
+}
+
+.classic-quiz .refresh-game-prompt {
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.game-page .classic-quiz .qc-option {
+  gap: .5rem;
+  padding: .5rem;
+  text-align: start;
+  background: var(--surface-muted);
+  border: 2px solid color-mix(in srgb, var(--qc-tone) 56%, var(--surface));
+  border-radius: 6px !important;
+}
+
+.classic-quiz .qc-option.invisible { display: none; }
+.classic-quiz .qc-option > .ml-auto { flex: none; white-space: nowrap; }
+.game-page .classic-quiz .qc-option:enabled:is(:hover, :focus-visible) { border-color: var(--qc-tone); }
+
+.game-page .classic-quiz :is(button, .refresh-game-prompt):focus-visible {
+  outline: 3px solid var(--game-gold);
+  outline-offset: 2px;
+}
+
+/* The clock remains next to the question on narrow screens. No live announcement per tick. */
+.quiz-clock {
+  --clock: var(--game-mint);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+  line-height: 1.25;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.quiz-clock[data-low="true"] { --clock: var(--game-coral); }
+.quiz-clock strong { color: var(--clock); white-space: nowrap; }
+.quiz-clock > div {
+  flex: 1 1 4rem;
+  height: .6rem;
+  background: var(--game-ink);
+  border-radius: 3px;
+  padding: 2px;
+}
+.quiz-clock > div > div {
+  height: 100%;
+  transform-origin: left;
+  background: var(--clock);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .quiz-clock > div > div { transition: transform var(--dur-fast, 160ms) linear; }
+}
+
+.quiz-tools, .quiz-bank, .quiz-decide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.classic-quiz :is(.quiz-tools, .quiz-bank, .quiz-decide) button {
+  min-height: 44px;
+  padding: .42rem .6rem;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.25;
+  color: var(--foreground);
+  background: var(--surface-muted);
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  corner-shape: notch;
+  box-shadow: inset 0 2px #ffffff26, inset 0 -3px #0002, 0 3px var(--game-ink);
+}
+
+.quiz-tools button { flex: 1 1 auto; }
+.classic-quiz .quiz-tools button:enabled:hover { border-color: var(--game-sky); }
+.classic-quiz .quiz-tools button[data-used="true"] {
+  background: var(--game-ink);
+  color: var(--faint);
+  box-shadow: none;
+  border-style: dashed;
+}
+.classic-quiz .quiz-bank button:disabled,
+.classic-quiz .quiz-decide [aria-disabled="true"] { opacity: .7; }
+
+.quiz-pair {
+  display: grid;
+  gap: .55rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.quiz-pair dt {
+  margin-bottom: .15rem;
+  color: var(--game-sky);
+  font-size: 1rem;
+}
+.quiz-pair > :last-child {
+  padding: .5rem .65rem;
+  color: var(--game-gold);
+  font-size: var(--type-h5, 1.25rem);
+  background: var(--surface-muted);
+  border-inline-start: 4px solid currentColor;
+  border-radius: 6px;
+  corner-shape: notch;
+}
+.quiz-pair [data-right="true"] { color: var(--game-mint); }
+.quiz-pair [data-right="false"] { color: var(--game-coral); }
+.quiz-pair > :last-child dt { color: var(--muted); }
+:root[data-motion="off"] .quiz-pair .tf-card { animation: none; }
+
+.classic-quiz .quiz-decide button {
+  display: flex;
+  flex: 1 1 max-content;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  font-size: var(--type-body);
+  color: var(--game-ink);
+  background: var(--game-coral);
+  border-color: #ffffff52;
+}
+.classic-quiz .quiz-decide button:last-child { background: var(--game-mint); }
+.quiz-decide kbd { font-family: inherit; }
+
+.quiz-ascent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.quiz-bank {
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-soft);
+  padding-top: .55rem;
+  font-variant-numeric: tabular-nums;
+}
+.quiz-bank > span::first-letter { text-transform: uppercase; }
+.quiz-bank strong { color: var(--game-mint); }
+.classic-quiz .quiz-bank button { color: var(--game-gold); border-color: currentColor; }
+.quiz-ladder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  gap: .3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.quiz-ladder li {
+  display: flex;
+  justify-content: space-between;
+  gap: .25rem;
+  padding: .25rem .4rem;
+  background: var(--surface-muted);
+  color: var(--muted);
+  border-radius: 4px;
+  corner-shape: notch;
+}
+.quiz-ladder [data-cleared="true"] { color: var(--game-mint); }
+.quiz-ladder [aria-current] {
+  background: var(--game-gold);
+  color: var(--game-ink);
+  font-weight: 850;
+  box-shadow: inset 0 -3px #0002;
+}
+@media (min-width: 62rem) {
+  .quiz-ascent { grid-template-columns: minmax(0, 1fr) 10rem; }
+  .quiz-ladder { display: flex; flex-direction: column-reverse; }
+}
+@media (forced-colors: active) {
+  .quiz-ladder [aria-current] { outline: 2px solid Highlight; }
+  .classic-quiz .quiz-clock > div > div { background: Highlight; }
+}

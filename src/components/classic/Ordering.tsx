@@ -1,11 +1,13 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { formatTime, shuffle } from "@/lib/classic-games";
-import { FinishCard, GameFrame, useTimer, xpFor } from "./shared";
+import { pairHints } from "@/i18n/classic-pairs";
+import { ClassicSessionContext, FinishCard, GameFrame, useTimer, xpFor } from "./shared";
+import "./classic-pairs.css";
 
 const ROUNDS = 5;
 
@@ -22,6 +24,7 @@ function mixTiles(answer: readonly string[]): Tile[] {
 // Seřaď: v každém kole se položky ukážou zamíchané a hráč na ně klepá od první po poslední.
 // Správný klik položku zařadí, špatný se počítá jako chyba. Klávesy 1–4 vybírají položky podle pozice.
 export function Ordering({ t, questions, backHref }: { t: ClassicText; questions: GameQuestion[]; backHref: string }) {
+  const locale = useContext(ClassicSessionContext)?.locale ?? "cs";
   const [deck, setDeck] = useState<GameQuestion[]>(() => shuffle(questions).slice(0, ROUNDS));
   const [index, setIndex] = useState(0);
   const [placed, setPlaced] = useState<number[]>([]);
@@ -34,9 +37,18 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
   const roundDone = !!current && placed.length === current.options.length;
   const { seconds, reset } = useTimer(!finished && deck.length > 0);
 
-  function pick(tile: Tile) {
+  const choices = useRef<HTMLDivElement>(null);
+  const moveFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (moveFocus.current) choices.current?.querySelector("button")?.focus();
+    moveFocus.current = false;
+  }, [placed, index]);
+
+  function pick(tile: Tile, keyboard: boolean) {
     if (!current || roundDone || placed.includes(tile.id)) return;
     if (tile.id === placed.length) {
+      moveFocus.current = keyboard;
+      setWrong(null);
       setPlaced((p) => [...p, tile.id]);
       return;
     }
@@ -45,7 +57,8 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
     window.setTimeout(() => setWrong(null), 600);
   }
 
-  function nextRound() {
+  function nextRound(keyboard: boolean) {
+    moveFocus.current = keyboard;
     setIndex((i) => i + 1);
     setPlaced([]);
     setWrong(null);
@@ -63,16 +76,17 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
   useEffect(() => {
     if (finished) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat) return;
+      if (e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (e.target instanceof Element && e.target.closest("a, summary, dialog, [role=dialog], input, select, textarea, [contenteditable], button:not(.cp-order-choice)")) return;
       if (roundDone && e.code === "Enter") {
         e.preventDefault();
-        nextRound();
+        nextRound(true);
         return;
       }
       const n = Number(e.key);
       if (Number.isInteger(n) && n >= 1 && n <= tiles.length) {
         const tile = tiles[n - 1];
-        if (tile) pick(tile);
+        if (tile) pick(tile, true);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -92,44 +106,47 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
       {finished ? (
         <FinishCard t={t} xp={xpFor(20, mistakes, deck.length)} seconds={seconds} stats={[{ label: t.mistakes, value: String(mistakes) }]} results={[]} onAgain={restart} backHref={backHref} />
       ) : current ? (
-        <div className="flex flex-col gap-5">
-          <p className="text-sm text-[var(--muted)]">{t.ordering.hint}</p>
-          <p className="card p-4 text-lg font-bold">{current.prompt}</p>
-          <ol className="flex flex-col gap-2">
-            {current.options.map((_, pos) => {
-              const tile = tiles.find((x) => x.id === placed[pos]);
-              return (
-                <li key={pos} className={`${tile ? "fx-pop " : ""}flex items-center gap-3 rounded-2xl border-2 border-dashed border-[var(--border)] px-3 py-2 text-sm font-semibold`} style={tile ? { borderStyle: "solid", borderColor: "#2ea36b", background: "rgba(126, 224, 176, 0.3)" } : undefined}>
-                  <span className="pill shrink-0 bg-[var(--surface-muted)] px-2.5 py-0.5 text-xs font-bold">{pos + 1}</span>
-                  <span className="min-w-0 text-base leading-snug wrap-anywhere">{tile?.text}</span>
-                </li>
-              );
-            })}
+        <div className="cp-order">
+          <p className="cp-prompt">{current.prompt}</p>
+          <ol className="cp-track">
+            {current.options.map((text, pos) => (
+              <li
+                key={pos}
+                aria-current={pos === placed.length ? "step" : undefined}
+                className={pos < placed.length ? "fx-pop" : undefined}
+                data-state={pos < placed.length ? "done" : undefined}
+              >
+                <span>{pos + 1}</span>
+                {pos < placed.length ? text : pos === placed.length ? "…" : null}
+              </li>
+            ))}
           </ol>
           {roundDone ? (
-            <div className="flex flex-col items-start gap-3">
+            <div className="cp-ordered">
               <AnswerFeedback kind="correct" seed={`${index}-${current.prompt}`} note={t.ordering.done} explanation={current.explanation} showWhyOnCorrect />
-              <button type="button" onClick={nextRound} autoFocus className="btn-bouncy btn-primary px-5 py-2 font-bold">
+              <button type="button" onClick={(event) => nextRound(event.detail === 0)} autoFocus className="arena-btn">
                 {index + 1 < deck.length ? t.ordering.next : t.finish}
               </button>
             </div>
           ) : (
-            <div className="flex flex-wrap gap-2">
-              {tiles
-                .filter((tile) => !placed.includes(tile.id))
-                .map((tile) => (
+            <>
+              <p className="cp-cue" role="status">{pairHints.order[locale].replace("{n}", String(placed.length + 1))}</p>
+              <div className="cp-choices" ref={choices}>
+                {tiles.map((tile, position) => placed.includes(tile.id) ? null : (
                   <button
                     key={tile.id}
                     type="button"
-                    onClick={() => pick(tile)}
-                    className={`card min-h-12 min-w-0 px-4 py-3 text-left text-base font-semibold leading-snug wrap-anywhere transition hover:-translate-y-0.5 ${wrong === tile.id ? "fx-shake" : ""}`}
-                    style={wrong === tile.id ? { borderColor: "#ff5d73", background: "rgba(255, 93, 115, 0.18)" } : undefined}
+                    onClick={(event) => pick(tile, event.detail === 0)}
+                    aria-keyshortcuts={String(position + 1)}
+                    className={`cp-tile cp-order-choice ${wrong === tile.id ? "fx-shake" : ""}`}
+                    data-state={wrong === tile.id ? "wrong" : undefined}
                   >
-                    <span className="mr-2 text-xs text-[var(--faint)]">{tiles.indexOf(tile) + 1}</span>
+                    <kbd>{position + 1}</kbd>
                     {tile.text}
                   </button>
                 ))}
-            </div>
+              </div>
+            </>
           )}
           {wrong !== null && <AnswerFeedback key={mistakes} kind="wrong" seed={`${index}-${mistakes}`} note={t.ordering.wrong} compact />}
         </div>

@@ -18,6 +18,7 @@ export function QuestionCard({
   disabled = false,
   votes,
   promptRef,
+  numbered = false,
   feedback = true,
   feedbackNote,
   compactFeedback = false,
@@ -29,6 +30,7 @@ export function QuestionCard({
   disabled?: boolean;
   votes?: number[];
   promptRef?: Ref<HTMLHeadingElement>;
+  numbered?: boolean;
   feedback?: boolean;
   feedbackNote?: string;
   compactFeedback?: boolean;
@@ -55,13 +57,14 @@ export function QuestionCard({
             <button
               key={i}
               type="button"
+              aria-keyshortcuts={numbered && i < 4 ? String(i + 1) : undefined}
               disabled={disabled || revealed || gone}
               onClick={() => onPick(i)}
               className={`qc-option card relative flex min-h-12 min-w-0 items-center gap-3 overflow-hidden px-3 py-2 text-left text-base font-semibold leading-snug transition hover:-translate-y-0.5 ${state} ${gone ? "invisible" : ""}`}
               style={{ "--qc-c": TONES[i % TONES.length] } as React.CSSProperties}
             >
               <span className="qc-letter flex h-7 w-7 shrink-0 items-center justify-center text-sm font-extrabold">
-                {LETTERS[i]}
+                {numbered ? i + 1 : LETTERS[i]}
               </span>
               <span className="relative z-10 min-w-0 wrap-anywhere">{opt}</span>
               {state === "qc-right" && <span className="qc-mark relative z-10" aria-hidden>✓</span>}

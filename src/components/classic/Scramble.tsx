@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toScrambles } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import "./classic-words.css";
 
 const ROUNDS = 6;
 const base = (ch: string) => stripDiacritics(ch).toLocaleUpperCase("cs");
@@ -75,13 +76,14 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
   // Psaní na klávesnici: vezme první volné písmeno stejného znaku (diakritiku nerozlišuje); Backspace vrací.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (!item || state !== "playing" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!item || state !== "playing" || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof Element && e.target.closest("input,textarea,select,[contenteditable],dialog")) return;
       if (e.key === "Backspace") {
         setPlaced((p) => p.slice(0, -1));
         return;
       }
       const k = base(e.key);
-      if (k.length !== 1 || !/[A-Z]/.test(k)) return;
+      if (k.length !== 1 || !/\p{L}/u.test(k)) return;
       const tile = item.letters.findIndex((l, i) => !placedRef.current.includes(i) && base(l) === k);
       if (tile >= 0) place(tile);
     }
@@ -127,7 +129,6 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
   }
 
   const meta = t.games.presmycky;
-  const slotColor = state === "right" ? "#2ea36b" : state === "wrong" ? "#ff5d73" : "var(--edge)";
 
   return (
     <GameFrame
@@ -156,9 +157,13 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
           backHref={backHref}
         />
       ) : (
-        <div className="card flex flex-col items-center gap-6 p-6">
-          <p className="text-center text-lg font-semibold">{item.clue}</p>
-          <div className="flex flex-wrap justify-center gap-2" aria-label={t.scramble.placeholder}>
+        <div className="card cw-round">
+          <p className="cw-prompt">{item.clue}</p>
+          <div className="cw-meter">
+            <strong>{t.scramble.placeholder}</strong>
+            <span>{state === "revealed" ? item.word.length : placed.length}/{item.word.length}</span>
+          </div>
+          <div className={`cw-keys ${state === "wrong" ? "fx-shake" : state === "right" ? "fx-pop" : ""}`} role="group" aria-label={t.scramble.placeholder}>
             {[...item.word].map((_, k) => {
               const tile = placed[k];
               const shown = state === "revealed" || state === "right" ? item.word[k] : tile !== undefined ? item.letters[tile] : "";
@@ -167,9 +172,10 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
                   key={k}
                   type="button"
                   onClick={() => state === "playing" && tile !== undefined && setPlaced((p) => p.filter((_, i) => i !== k))}
-                  className="flex h-12 w-10 items-center justify-center rounded-lg border-2 text-2xl font-extrabold transition sm:h-14 sm:w-12"
-                  style={{ borderColor: slotColor, background: shown ? "var(--surface-muted)" : "transparent" }}
-                  aria-label={shown || "_"}
+                  disabled={state !== "playing" || tile === undefined}
+                  className="cw-tile cw-slot"
+                  data-state={state === "playing" && placed.length === k ? "next" : state}
+                  aria-label={shown ? `${t.scramble.clear}: ${shown}, ${k + 1}` : `${t.fill.placeholder} ${k + 1}`}
                 >
                   {shown}
                 </button>
@@ -187,28 +193,28 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
             </div>
           ) : (
             <>
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="cw-keys cw-rack">
                 {item.letters.map((l, i) => (
                   <button
                     key={i}
                     type="button"
                     disabled={placed.includes(i) || state !== "playing"}
                     onClick={() => place(i)}
-                    className="flex h-12 w-10 items-center justify-center rounded-lg border-2 border-[var(--edge)] bg-[var(--surface)] text-2xl font-extrabold transition hover:-translate-y-0.5 disabled:opacity-20 sm:h-14 sm:w-12"
+                    className="cw-tile"
                   >
                     {l}
                   </button>
                 ))}
               </div>
-              <div className="flex flex-wrap justify-center gap-3">
+              <div className="cw-actions">
                 <button type="button" onClick={() => setPlaced([])} disabled={placed.length === 0 || state !== "playing"} className="btn-bouncy btn-secondary px-4 py-2 text-sm">
                   {t.scramble.clear}
                 </button>
                 <button type="button" onClick={hint} disabled={state !== "playing"} className="btn-bouncy btn-secondary px-4 py-2 text-sm">
-                  💡 {t.scramble.hint}
+                  {t.scramble.hint}
                 </button>
                 <button type="button" onClick={giveUp} disabled={state !== "playing"} className="btn-bouncy btn-secondary px-4 py-2 text-sm">
-                  🏳️ {t.showAnswer}
+                  {t.showAnswer}
                 </button>
               </div>
             </>

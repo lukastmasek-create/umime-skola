@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toHangman } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import "./classic-words.css";
 
 const ROUNDS = 5;
 const MAX_WRONG = 6;
@@ -17,7 +18,7 @@ const isLetter = (ch: string) => /\p{L}/u.test(ch);
 function Gallows({ wrong }: { wrong: number }) {
   const part = "stroke-[var(--foreground)]";
   return (
-    <svg viewBox="0 0 120 130" className="h-40 w-36 shrink-0" fill="none" strokeWidth="4" strokeLinecap="round" aria-hidden>
+    <svg viewBox="0 0 120 130" className="cw-gallows" fill="none" strokeWidth="4" strokeLinecap="round" aria-hidden>
       <path d="M10 124H70M30 124V12H85V28" className="stroke-[var(--faint)]" />
       {wrong > 0 && <circle cx="85" cy="40" r="12" className={part} />}
       {wrong > 1 && <path d="M85 52V84" className={part} />}
@@ -70,7 +71,8 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
   // Fyzická klávesnice (písmena s diakritikou se berou jako základní písmeno).
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof Element && e.target.closest("input,textarea,select,[contenteditable],dialog")) return;
       const k = base(e.key);
       if (k.length === 1 && ALPHABET.includes(k)) guess(k);
     }
@@ -128,35 +130,32 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
           backHref={backHref}
         />
       ) : (
-        <div className="card flex flex-col gap-5 p-5 sm:p-6">
-          <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
+        <div className="card cw-round">
+          <p className="cw-prompt">{item.prompt}</p>
+          <div className="cw-hangman">
             <Gallows wrong={wrong} />
-            <div className="flex w-full flex-col gap-4">
-              <p className="text-lg font-semibold">{item.prompt}</p>
-              <div className="flex flex-wrap gap-x-4 gap-y-3" aria-label={roundDone ? item.answer : undefined}>
-                {item.answer.split(" ").map((word, wi) => (
-                  <span key={wi} className="flex gap-1.5">
-                    {[...word].map((ch, ci) => {
-                      const shown = !isLetter(ch) || guessed.has(base(ch)) || roundDone;
-                      const missedLetter = roundDone && isLetter(ch) && !guessed.has(base(ch));
-                      return (
-                        <span
-                          key={ci}
-                          className={`flex h-10 w-8 items-end justify-center border-b-4 pb-0.5 text-2xl font-extrabold sm:h-12 sm:w-9 ${
-                            missedLetter ? "border-[#ff5d73] text-[#ff5d73]" : "border-[var(--foreground)]"
-                          }`}
-                        >
-                          {shown ? ch.toLocaleUpperCase("cs") : ""}
-                        </span>
-                      );
-                    })}
-                  </span>
-                ))}
-              </div>
-              <p className="text-sm text-[var(--muted)]">
-                {t.triesLeft}: <span className="font-bold tabular-nums">{MAX_WRONG - wrong}</span>
-                {wrongLetters.length > 0 && <span className="ml-3 text-[#ff5d73]">{wrongLetters.join(" ")}</span>}
-              </p>
+            <p className="cw-lives" aria-live="polite">
+              {t.triesLeft}: <strong>{MAX_WRONG - wrong}</strong>
+              {wrongLetters.length > 0 && <span>× {wrongLetters.join(" ")}</span>}
+            </p>
+            <div className="cw-answer" aria-live="polite" aria-label={roundDone ? item.answer : undefined}>
+              {item.answer.split(" ").map((word, wi) => (
+                <span key={wi} className="cw-word">
+                  {[...word].map((ch, ci) => {
+                    const shown = !isLetter(ch) || guessed.has(base(ch)) || roundDone;
+                    const missedLetter = roundDone && isLetter(ch) && !guessed.has(base(ch));
+                    return (
+                      <span
+                        key={ci}
+                        className="cw-letter"
+                        data-state={missedLetter ? "wrong" : shown ? "right" : undefined}
+                      >
+                        {shown ? ch.toLocaleUpperCase("cs") : ""}
+                      </span>
+                    );
+                  })}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -174,7 +173,7 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
               </button>
             </div>
           ) : (
-            <div className="flex flex-wrap justify-center gap-1.5">
+            <div className="cw-keys">
               {ALPHABET.map((l) => {
                 const used = guessed.has(l);
                 const hit = used && answerLetters.some((ch) => base(ch) === l);
@@ -184,13 +183,8 @@ export function Hangman({ t, questions, backHref }: { t: ClassicText; questions:
                     type="button"
                     disabled={used}
                     onClick={() => guess(l)}
-                    className={`h-10 w-9 rounded-lg border-2 text-sm font-bold transition ${
-                      used
-                        ? hit
-                          ? "border-[#2ea36b] bg-[#7ee0b0]/30 opacity-70"
-                          : "border-[#ff5d73] bg-[#ff5d73]/15 opacity-60"
-                        : "border-[var(--edge)] bg-[var(--surface)] hover:-translate-y-0.5 hover:border-[var(--accent-500)]"
-                    }`}
+                    className="cw-tile"
+                    data-state={used ? (hit ? "right" : "wrong") : undefined}
                   >
                     {l}
                   </button>

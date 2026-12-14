@@ -1,0 +1,288 @@
+/* Classic course and private-set games. The fullscreen toolbar is their only persistent Back link. */
+.game-page.fs-frame .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) {
+  justify-content: space-between;
+  align-items: stretch;
+  gap: .45rem;
+}
+
+.game-page.fs-frame .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: .35rem .75rem;
+  gap: .35rem;
+  border-radius: 6px !important;
+  corner-shape: notch;
+  border: 2px solid var(--edge);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: inset 0 2px #ffffff1a, inset 0 -3px #07122650, 0 3px var(--game-ink);
+  text-align: center;
+  font-size: var(--type-ui);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.game-page.fs-frame.is-fs .fs-inner:has(> .classic-guide-stage) {
+  padding-inline: max(.5rem, env(safe-area-inset-left)) max(.5rem, env(safe-area-inset-right));
+}
+
+.game-page.fs-frame.is-fs .fs-inner:has(> .classic-guide-stage) > .fs-bar {
+  position: static;
+}
+
+.classic-guide-stage .glife-companion-line {
+  min-inline-size: 0;
+  margin-block-end: .6rem;
+}
+
+.classic-guide-stage .course-companion-name {
+  overflow-wrap: anywhere;
+}
+
+.classic-guide-stage .course-companion-toggle {
+  flex-basis: 44px;
+  min-block-size: 44px;
+}
+
+.classic-guide-stage .classic-guide-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  inline-size: min(100%, 52rem);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.classic-guide-setup .glife-companion-line {
+  margin-block-end: 0;
+}
+
+.classic-guide-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.classic-guide-title h1,
+.classic-guide-live h1 {
+  min-inline-size: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: var(--display-spacing);
+  color: var(--foreground);
+  text-shadow: var(--display-shadow);
+}
+
+.classic-guide-record {
+  font-size: var(--type-ui);
+  font-weight: 700;
+  line-height: var(--lh-snug);
+  padding: .35rem .625rem;
+  background: var(--game-ink);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+
+.classic-guide-record strong {
+  color: var(--game-gold);
+  white-space: nowrap;
+}
+
+.classic-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .75rem;
+}
+
+.game-page .classic-guide-stage :is(.classic-guide-goal, .classic-guide-live) {
+  --guide-edge: var(--game-accent);
+  padding: clamp(.55rem, 1.4vw, 1rem);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--guide-edge) 8%, var(--surface)), var(--surface) 85%);
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--guide-edge) 52%, var(--surface));
+  border-inline-start: .25rem solid var(--guide-edge);
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px #07122645, 0 4px var(--game-ink);
+  font-size: var(--type-ui);
+  line-height: 1.45;
+}
+
+.game-page .classic-guide-stage .classic-guide-goal h2 {
+  margin-block-end: .25rem;
+  font: 800 var(--type-body)/var(--lh-snug) var(--font-sans);
+  color: color-mix(in srgb, var(--guide-edge) 80%, white);
+}
+
+.classic-guide-stage .game-instructions p {
+  min-inline-size: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.classic-guide-stage .game-instructions strong {
+  color: var(--foreground);
+  font-weight: 800;
+}
+
+.game-page .classic-guide-setup .classic-guide-start {
+  inline-size: min(100%, 17rem);
+  min-block-size: 52px;
+  gap: .8rem;
+  padding: .6rem .8rem;
+  border: 2px solid #ffdc72;
+  border-block-end-color: #bf740e;
+  box-shadow: inset 0 2px #fff0a5, inset 0 -4px #de8d18, 0 5px var(--game-ink);
+  font-size: var(--type-body);
+  font-weight: 850;
+  line-height: var(--lh-snug);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.classic-guide-start kbd {
+  display: none;
+  padding: .1rem .45rem;
+  font: 700 var(--type-ui)/1.2 var(--font-sans);
+  color: var(--game-ink);
+  background: #ffe797;
+  border: 1px solid #875a0c;
+  box-shadow: 0 2px #875a0c;
+  border-radius: 4px;
+}
+
+@media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+  .classic-guide-start kbd { display: inline-block; }
+}
+
+@media (min-width: 800px) {
+  .classic-guide-stage .classic-guide-setup {
+    grid-template-columns: minmax(0, 1fr) fit-content(45%);
+    gap: 1rem;
+  }
+
+  .classic-guide-setup .glife-companion-line {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  .classic-guide-goal,
+  .classic-guide-actions { grid-column: 1 / -1; }
+}
+
+/* One compact row on desktop; the reminder opens in flow, never over the game. */
+.game-page .classic-guide-stage .classic-guide-live {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .85rem;
+  padding-block: .5rem;
+}
+
+.classic-guide-live h1 {
+  /* The document already reserves space for the sticky site header. */
+  scroll-margin-block: .75rem;
+}
+
+.classic-guide-live p {
+  flex: 1 1 18rem;
+}
+
+.classic-guide-stage .classic-guide-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: .35rem .65rem;
+  gap: .5rem;
+  border: 1px solid var(--game-mint);
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--game-mint);
+  box-shadow: inset 0 -3px #07122655, 0 3px var(--game-ink);
+  font: 750 var(--type-ui)/var(--lh-snug) var(--font-sans);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.classic-guide-stage .classic-guide-toggle::after {
+  content: "";
+  flex: 0 0 .45rem;
+  block-size: .45rem;
+  border-inline-end: 2px solid;
+  border-block-end: 2px solid;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+
+.classic-guide-stage .classic-guide-toggle[aria-expanded="true"] {
+  color: var(--game-ink);
+  background: var(--game-mint);
+}
+
+.classic-guide-stage .classic-guide-toggle[aria-expanded="true"]::after {
+  transform: translateY(.1rem) rotate(225deg);
+}
+
+.classic-guide-stage .classic-guide-controls {
+  flex: 1 1 100%;
+  font: 550 var(--type-ui)/1.45 var(--font-sans);
+  padding: .5rem .65rem;
+  background: var(--game-ink);
+  color: var(--foreground);
+  border-inline-start: 3px solid var(--game-mint);
+}
+
+.classic-guide-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.classic-guide-stats > .pill {
+  display: inline;
+  max-inline-size: 100%;
+  padding: .2rem .55rem;
+  border-radius: 6px !important;
+  corner-shape: notch;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 650;
+  line-height: var(--lh-snug);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.classic-guide-stats > .pill span {
+  color: var(--foreground);
+  font-weight: 800;
+  max-inline-size: 100%;
+}
+
+.game-page .classic-guide-stage :is(.classic-guide-toggle, .classic-guide-start, .classic-guide-live h1):focus-visible,
+.game-page .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) > :focus-visible {
+  outline: 3px solid var(--game-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .game-page.fs-frame:not(.is-fs) > .fs-inner:has(> .classic-guide-stage) {
+    padding: .45rem;
+  }
+  .game-page.fs-frame .fs-inner:has(> .classic-guide-stage) > :is(.game-page-toolbar, .fs-bar) > :is(a, button) {
+    flex: 1 1 auto;
+    padding-inline: .5rem;
+  }
+  .game-page.fs-frame .arena-stage.classic-guide-stage {
+    padding: .45rem;
+  }
+  /* Keep the action on screen while playing. Controls restores the full rule and the input hints. */
+  .classic-guide-live:has(> .classic-guide-toggle[aria-expanded="false"]) .classic-guide-tail {
+    display: none;
+  }
+  .classic-guide-stage .classic-guide-toggle,
+  .classic-guide-stage .classic-guide-start { flex: 1 1 100%; }
+}

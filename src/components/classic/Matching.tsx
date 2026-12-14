@@ -1,23 +1,18 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
-import { useMemo, useState } from "react";
+import { useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, shuffle, toPairs } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { pairHints } from "@/i18n/classic-pairs";
+import { ClassicSessionContext, FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import "./classic-pairs.css";
 
 const PAIRS = 6;
 
-// Stav dlaždice se nastavuje přímo ve stylu, aby přebil výchozí vzhled .card.
-function tileStyle(done: boolean, picked: boolean, wrong: boolean): React.CSSProperties {
-  if (done) return { borderColor: "#2ea36b", background: "rgba(126, 224, 176, 0.3)", opacity: 0.75 };
-  if (wrong) return { borderColor: "#ff5d73", background: "rgba(255, 93, 115, 0.18)" };
-  if (picked) return { borderColor: "var(--accent-500)", background: "rgba(124, 108, 255, 0.18)" };
-  return {};
-}
-
 export function Matching({ t, questions, backHref }: { t: ClassicText; questions: GameQuestion[]; backHref: string }) {
+  const locale = useContext(ClassicSessionContext)?.locale ?? "cs";
   const [round, setRound] = useState(0);
   const pairs = useMemo(() => toPairs(questions, PAIRS), [questions, round]); // eslint-disable-line react-hooks/exhaustive-deps
   const left = useMemo(() => shuffle(pairs.map((_, i) => i)), [pairs]);
@@ -31,6 +26,19 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
   const [last, setLast] = useState<{ ok: boolean; i: number; n: number } | null>(null);
   const finished = pairs.length > 0 && done.size === pairs.length;
   const { seconds, reset } = useTimer(!finished && pairs.length > 0);
+
+  // Keyboard activation moves between the two piles, not through all remaining questions.
+  const board = useRef<HTMLDivElement>(null);
+  const moveFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (!moveFocus.current) {
+      if (picked !== null) board.current?.querySelector(".cp-match-question[aria-pressed=true]")?.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    moveFocus.current = false;
+    const target = picked === null ? ".cp-match-question:enabled" : ".cp-match-answer:enabled";
+    board.current?.querySelector<HTMLButtonElement>(target)?.focus();
+  }, [picked]);
 
   if (pairs.length < 4) return <p className="card p-6">{t.noData}</p>;
 
@@ -88,48 +96,62 @@ export function Matching({ t, questions, backHref }: { t: ClassicText; questions
         />
       ) : (
         <div className="flex flex-col gap-3">
-        {last && (
-          <AnswerFeedback
-            key={last.n}
-            kind={last.ok ? "correct" : "wrong"}
-            seed={`${last.n}-${pairs[last.i]?.answer}`}
-            explanation={last.ok ? pairs[last.i]?.explanation : undefined}
-            showWhyOnCorrect
-            compact={!last.ok}
-          />
-        )}
-        <div className="grid grid-cols-2 gap-3 sm:gap-5">
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--faint)]">{t.matching.questions}</p>
-            {left.map((i) => (
-              <button
-                key={i}
-                type="button"
-                disabled={done.has(i)}
-                onClick={() => setPicked(picked === i ? null : i)}
-                className={`card min-h-14 min-w-0 p-3 text-left text-base font-semibold leading-snug wrap-anywhere transition hover:-translate-y-0.5 ${wrong?.l === i ? "fx-shake" : last?.ok && last.i === i ? "fx-pop" : ""}`}
-                style={tileStyle(done.has(i), picked === i, wrong?.l === i)}
-              >
-                {pairs[i].prompt}
-              </button>
-            ))}
+          <div className="cp-match" data-picked={picked !== null} ref={board}>
+            <div role="group" aria-label={t.matching.questions}>
+              <p className="cp-step" aria-current={picked === null ? "step" : undefined}>
+                <span>1</span> {t.matching.questions}
+              </p>
+              {left.map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  disabled={done.has(i)}
+                  aria-pressed={picked === i}
+                  onClick={(event) => {
+                    moveFocus.current = event.detail === 0 && picked !== i;
+                    setPicked(picked === i ? null : i);
+                  }}
+                  className={`cp-tile cp-match-question ${wrong?.l === i ? "fx-shake" : last?.ok && last.i === i ? "fx-pop" : ""}`}
+                  data-state={done.has(i) ? "done" : wrong?.l === i ? "wrong" : undefined}
+                >
+                  {done.has(i) && <span aria-hidden>✓ </span>}
+                  {pairs[i].prompt}
+                  {picked === i && <span className="cp-change">{pairHints.change[locale]}</span>}
+                </button>
+              ))}
+            </div>
+            <div role="group" aria-label={t.matching.answers}>
+              <p className="cp-step" aria-current={picked !== null ? "step" : undefined}>
+                <span>2</span> {t.matching.answers}
+              </p>
+              {right.map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  disabled={done.has(i) || picked === null}
+                  onClick={(event) => {
+                    moveFocus.current = event.detail === 0 && picked === i;
+                    pickRight(i);
+                  }}
+                  className={`cp-tile cp-match-answer ${wrong?.r === i ? "fx-shake" : last?.ok && last.i === i ? "fx-pop" : ""}`}
+                  data-state={done.has(i) ? "done" : wrong?.r === i ? "wrong" : undefined}
+                >
+                  {done.has(i) && <span aria-hidden>✓ </span>}
+                  {pairs[i].answer}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--faint)]">{t.matching.answers}</p>
-            {right.map((i) => (
-              <button
-                key={i}
-                type="button"
-                disabled={done.has(i) || picked === null}
-                onClick={() => pickRight(i)}
-                className={`card min-h-14 min-w-0 p-3 text-left text-base font-semibold leading-snug wrap-anywhere transition hover:-translate-y-0.5 ${wrong?.r === i ? "fx-shake" : last?.ok && last.i === i ? "fx-pop" : ""}`}
-                style={tileStyle(done.has(i), false, wrong?.r === i)}
-              >
-                {pairs[i].answer}
-              </button>
-            ))}
-          </div>
-        </div>
+          {last && (
+            <AnswerFeedback
+              key={last.n}
+              kind={last.ok ? "correct" : "wrong"}
+              seed={`${last.n}-${pairs[last.i]?.answer}`}
+              explanation={last.ok ? pairs[last.i]?.explanation : undefined}
+              showWhyOnCorrect
+              compact={!last.ok}
+            />
+          )}
         </div>
       )}
     </GameFrame>

@@ -1,0 +1,281 @@
+/* Four tactile boards. Use the existing game palette in both site themes. */
+.fs-classic .cp-tile,
+.fs-classic .cp-swipe,
+.fs-classic .cp-under {
+  min-inline-size: 0;
+  min-block-size: 48px;
+  padding: clamp(.45rem, 1vw, .75rem);
+  border: 2px solid var(--edge);
+  border-radius: 7px;
+  corner-shape: notch;
+  color: var(--foreground);
+  background: var(--surface-muted);
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px #00000020, 0 3px var(--game-ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.fs-classic .cp-tile:focus-visible {
+  outline: 3px solid var(--game-gold);
+  outline-offset: 2px;
+}
+
+.fs-classic .cp-tile[data-state="done"],
+.cp-track li[data-state="done"] {
+  border: 2px solid var(--game-mint);
+  background: #103c3e;
+  color: var(--game-mint);
+  box-shadow: inset 0 2px #0003;
+}
+
+.fs-classic .cp-tile[data-state="wrong"] {
+  background: #632c3d;
+  border-color: var(--game-coral);
+  color: var(--foreground);
+}
+
+.cp-cue,
+.cp-step,
+.cp-prompt {
+  padding: .4rem .65rem;
+  background: var(--surface);
+  color: var(--game-gold);
+  border-inline-start: 4px solid currentColor;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.cp-tile kbd,
+.cp-step span,
+.cp-track span {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.65rem;
+  min-block-size: 1.65rem;
+  border-radius: 5px;
+  background: var(--game-ink);
+  color: var(--foreground);
+  font: 800 1rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The active pile has both a numbered step and a raised face. */
+.cp-match {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(.5rem, 1.5vw, 1rem);
+}
+
+.cp-match > div {
+  display: grid;
+  grid-template-rows: auto;
+  grid-auto-rows: auto;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+}
+
+.cp-step {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--faint);
+}
+
+.cp-step[aria-current] { color: var(--game-gold); }
+.cp-step[aria-current] span, .cp-track [aria-current] span {
+  background: var(--game-gold);
+  color: var(--game-ink);
+}
+
+.cp-match .cp-tile { text-align: start; padding-block: .45rem; }
+.cp-match .cp-match-answer { text-align: center; }
+.cp-match .cp-match-answer:disabled:not([data-state]) {
+  background: var(--surface);
+  color: var(--faint);
+  border-style: dashed;
+  box-shadow: none;
+}
+.cp-match .cp-match-answer:enabled { border-color: var(--game-sky); }
+.cp-match .cp-match-question[aria-pressed="true"]:not([data-state]) {
+  border-color: var(--game-gold);
+  background: var(--game-gold);
+  color: var(--game-ink);
+  box-shadow: inset 0 -4px #0002;
+}
+
+/* On phones, keep the selected question visible above the possible answers. */
+.cp-change { display: none; }
+@media (max-width: 35rem) {
+  .cp-match { grid-template-columns: minmax(0, 1fr); }
+  .cp-match[data-picked="false"] > div:last-child,
+  .cp-match[data-picked="true"] .cp-match-question:not([aria-pressed="true"]),
+  .cp-match[data-picked="true"] .cp-step:first-child:not([aria-current]) { display: none; }
+  .cp-match[data-picked="true"] .cp-change {
+    display: block;
+    margin-top: .3rem;
+    padding-top: .25rem;
+    border-top: 1px solid #07122650;
+    font-weight: 850;
+  }
+}
+
+/* Fixed positions, indexed backs, revealed question/answer and found-pair states. */
+.cp-memory {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: .6rem;
+}
+
+.cp-memory .cp-memory-card {
+  display: grid;
+  align-items: center;
+  min-block-size: 5.25rem;
+  text-align: center;
+}
+
+.cp-face, .cp-back { grid-area: 1 / 1; min-inline-size: 0; }
+.cp-face strong, .cp-swipe strong { display: block; font-size: 1rem; margin-bottom: .15rem; }
+.cp-memory-card[data-state="back"] .cp-face { visibility: hidden; }
+.cp-memory .cp-memory-card[data-state="back"] {
+  background: repeating-linear-gradient(135deg, #ffffff08 0 6px, transparent 6px 12px), #283969;
+  border-color: var(--game-violet);
+}
+.cp-memory .cp-memory-card[data-state="q"] { border-color: var(--game-sky); }
+.cp-memory-card[data-state="q"] strong, .cp-swipe strong { color: var(--game-sky); }
+.cp-memory .cp-memory-card[data-state="a"] { border-color: var(--game-gold); }
+.cp-memory-card[data-state="a"] strong, .cp-swipe p + p strong { color: var(--game-gold); }
+.cp-back {
+  justify-self: center;
+  padding: .2rem .55rem;
+  min-inline-size: 2.45rem;
+  border: 2px solid var(--edge);
+  background: var(--surface);
+  font: 800 var(--type-h5)/1.15 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Narrow boards reveal text below, keeping every location and touch target stable. */
+.cp-reveal, .cp-memory-card:not([data-state="back"]) .cp-back { display: none; }
+@media (max-width: 48rem) {
+  .cp-memory { gap: .4rem; }
+  .cp-memory .cp-memory-card { min-block-size: 3rem; padding: .25rem; }
+  .cp-memory-card .cp-face { display: none; }
+  .cp-memory .cp-memory-card .cp-back {
+    display: block;
+    padding: 0;
+    min-inline-size: 0;
+    color: inherit;
+    border: 0;
+    background: transparent;
+  }
+  .cp-memory .cp-memory-card[data-state="q"] { background: var(--game-sky); color: var(--game-ink); }
+  .cp-memory .cp-memory-card[data-state="a"] { background: var(--game-gold); color: var(--game-ink); }
+  .cp-reveal { display: grid; gap: .4rem; }
+  .cp-reveal p {
+    padding: .45rem .6rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    border: 2px solid var(--game-sky);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .cp-reveal strong { display: block; color: var(--game-sky); }
+  .cp-reveal [data-kind="a"] { border-color: var(--game-gold); }
+  .cp-reveal [data-kind="a"] strong { color: var(--game-gold); }
+}
+
+/* Sorting: the direction cue and control are one target, not two copies. */
+.cp-sort, .cp-order, .cp-ordered {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+}
+
+.cp-stack { position: relative; margin-bottom: .4rem; }
+.cp-stack .cp-under { position: absolute; inset: .4rem .6rem -.4rem; background: var(--surface); }
+.cp-stack .cp-swipe {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: .8rem;
+  text-align: center;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+  min-block-size: clamp(9rem, 28vh, 14rem);
+  font-size: var(--type-body);
+}
+.cp-swipe:active { cursor: grabbing; }
+.cp-swipe p + p {
+  background: var(--surface);
+  padding: .6rem;
+  border-radius: 6px;
+  font-size: var(--type-h5);
+  font-weight: 800;
+}
+.cp-sort-actions, .cp-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+}
+.cp-sort-actions .cp-sort-choice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .4rem;
+  font-weight: 850;
+  color: var(--game-ink);
+  background: var(--game-coral);
+  border-color: var(--game-coral);
+}
+.cp-sort-actions .cp-sort-choice:last-child { background: var(--game-mint); border-color: var(--game-mint); }
+@media (max-width: 27rem) {
+  .cp-sort-actions .cp-sort-choice { flex-direction: column; }
+  .cp-sort-actions kbd { order: -1; }
+}
+.cp-sort[data-direction="left"] .cp-swipe { border-color: var(--game-coral); background: #53263c; }
+.cp-sort[data-direction="right"] .cp-swipe { border-color: var(--game-mint); background: #103c3e; }
+
+/* Numbered destinations stay distinct from keyboard shortcuts in the tile bank. */
+.cp-order, .cp-ordered { width: min(100%, 54rem); }
+.cp-prompt { color: var(--foreground); border-color: var(--game-sky); font-size: var(--type-body); }
+.cp-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+}
+.cp-track li, .cp-choices .cp-order-choice {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 700;
+  text-align: start;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.cp-track li {
+  border: 2px dashed var(--edge);
+  border-radius: 6px;
+  padding: .4rem;
+  background: var(--surface);
+}
+.cp-track span { border-radius: 50%; }
+.cp-track [aria-current] { border-color: var(--game-gold); color: var(--game-gold); }
+.cp-ordered .arena-btn { justify-self: start; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.cp-order-choice kbd { color: var(--game-sky); border-bottom: 2px solid currentColor; }
+@media (max-width: 45rem) {
+  .cp-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cp-choices { grid-template-columns: minmax(0, 1fr); }
+}

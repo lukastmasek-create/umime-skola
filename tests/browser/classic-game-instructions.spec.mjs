@@ -21,13 +21,18 @@ for (const options of [
     const start = page.locator(".fs-classic button.arena-btn.self-start");
     await start.press("Enter");
     const header = page.locator("header.game-instructions");
-    await expect(header.getByRole("heading", { name: title })).toBeVisible();
+    const heading = header.getByRole("heading", { name: title });
+    await expect(heading).toBeVisible();
+    await expect(heading).toBeFocused();
     await expect(page.locator("html")).toHaveCSS("font-size", "20px");
-    const back = header.getByRole("link");
+    const back = page.locator(".fs-inner > :is(.game-page-toolbar, .fs-bar) a");
+    await expect(back).toHaveCount(1);
     await expect(back).toHaveAttribute("href", course);
-    await back.focus();
-    await expect(back).toBeFocused();
-    const intro = header.locator("p");
+    await expect(header.getByRole("link")).toHaveCount(0);
+
+    const intro = header.locator(":scope > p").first();
+    await expect(intro).toBeVisible();
+    await expect(intro.locator("strong").first()).toBeVisible();
     const sizes = await intro.evaluate((paragraph) => {
       const header = paragraph.parentElement;
       const style = getComputedStyle(header);
@@ -36,18 +41,29 @@ for (const options of [
       const range = document.createRange();
       range.selectNodeContents(paragraph);
       return {
-        paragraphWidth: p.width, headerWidth: rect.width,
         paragraphRight: p.right,
         contentRight: rect.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight),
         textRight: Math.max(...[...range.getClientRects()].map(r => r.right)),
-        headingCenter: (header.querySelector("h1").getBoundingClientRect().top + header.querySelector("h1").getBoundingClientRect().bottom) / 2,
-        paragraphCenter: (p.top + p.bottom) / 2,
       };
     });
     expect(sizes.paragraphRight, JSON.stringify(sizes)).toBeLessThanOrEqual(sizes.contentRight + 1);
     expect(sizes.textRight, JSON.stringify(sizes)).toBeLessThanOrEqual(sizes.contentRight + 1);
     expect(sizes.textRight, JSON.stringify(sizes)).toBeLessThanOrEqual(width + 1);
-    if (width > 1000) expect(Math.abs(sizes.headingCenter - sizes.paragraphCenter)).toBeLessThan(2);
+
+    const help = header.locator("button[aria-expanded]");
+    await expect(help).toHaveAttribute("aria-expanded", "false");
+    await expect(help).toBeVisible();
+    const instructionsId = await help.getAttribute("aria-controls");
+    const controls = header.locator(`[id="${instructionsId}"]`);
+    await expect(controls).toBeHidden();
+    await help.press("Enter");
+    await expect(help).toHaveAttribute("aria-expanded", "true");
+    await expect(controls).toBeVisible();
+    await expect(help).toBeFocused();
+    await help.press("Enter");
+    await expect(controls).toBeHidden();
+    await back.focus();
+    await expect(back).toBeFocused();
 
     if (game === "milionar") {
       const firstAnswer = page.getByRole("button", { name: /^A[.\s]/ }).first();

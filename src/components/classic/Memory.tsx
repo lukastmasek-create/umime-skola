@@ -1,11 +1,13 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
-import { useMemo, useRef, useState } from "react";
+import { useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, shuffle, toPairs } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
-import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import { pairHints } from "@/i18n/classic-pairs";
+import { ClassicSessionContext, FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
+import "./classic-pairs.css";
 
 type Card = { key: string; pair: number; kind: "q" | "a"; text: string };
 
@@ -20,6 +22,7 @@ export function Memory({
   difficulty: number;
   backHref: string;
 }) {
+  const locale = useContext(ClassicSessionContext)?.locale ?? "cs";
   const count = difficulty >= 4 ? 8 : 6;
   const [round, setRound] = useState(0);
   const pairs = useMemo(() => toPairs(questions, count), [questions, count, round]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -52,6 +55,12 @@ export function Memory({
   const mistakes = missed.size;
   const finished = total > 0 && matched.size === total;
   const { seconds, reset } = useTimer(!finished && total > 0);
+
+  // On phones, a tap on the last row can otherwise leave the revealed text off-screen.
+  const readout = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (readout.current?.offsetWidth) readout.current.scrollIntoView({ block: "nearest" });
+  }, [open]);
 
   if (total < 4) return <p className="card p-6">{t.noData}</p>;
 
@@ -106,6 +115,8 @@ export function Memory({
 
   const results: AnswerResult[] = pairIds.flatMap((id, i) => (id ? [{ id, correct: !missed.has(i) }] : []));
   const meta = t.games.pexeso;
+  const first = cards[open[0]];
+  const hint = !first ? pairHints.flip : first.kind === "q" ? pairHints.answer : pairHints.question;
 
   return (
     <GameFrame
@@ -135,40 +146,56 @@ export function Memory({
         />
       ) : (
         <div className="flex flex-col gap-3">
-        {last && (
-          <AnswerFeedback
-            key={last.n}
-            kind={last.ok ? "correct" : "wrong"}
-            answer={last.ok ? undefined : `${pairs[last.pair]?.prompt} → ${pairs[last.pair]?.answer}`}
-            explanation={last.ok ? pairs[last.pair]?.explanation : undefined}
-            seed={`${last.n}-${pairs[last.pair]?.answer}`}
-            showWhyOnCorrect
-            compact={!last.ok}
-          />
-        )}
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
-          {cards.map((c, i) => {
-            const faceUp = open.includes(i) || matched.has(c.pair);
-            const isMatched = matched.has(c.pair);
-            return (
-              <button
-                key={c.key}
-                type="button"
-                onClick={() => flip(i)}
-                aria-label={faceUp ? c.text : "?"}
-                className={`${isMatched && last?.ok && last.pair === c.pair ? "fx-pop " : ""}relative flex min-h-24 min-w-0 items-center justify-center rounded-xl border-2 p-2 text-center text-base font-semibold leading-snug wrap-anywhere transition-transform duration-200 sm:min-h-28 ${
-                  isMatched
-                    ? "border-[#2ea36b] bg-[#7ee0b0]/25 text-[var(--foreground)]"
-                    : faceUp
-                      ? `border-[var(--accent-500)] ${c.kind === "q" ? "bg-[#8fd0ff]/25" : "bg-[#ffc933]/25"} text-[var(--foreground)]`
-                      : "border-[var(--edge)] bg-[linear-gradient(135deg,var(--accent-500),#7c6cff)] text-3xl text-white hover:-translate-y-0.5"
-                }`}
-              >
-                {faceUp ? c.text : "?"}
-              </button>
-            );
-          })}
-        </div>
+          <p className="cp-cue" role="status">{hint[locale]}</p>
+          <div className="cp-memory">
+            {cards.map((c, i) => {
+              const isMatched = matched.has(c.pair);
+              const faceUp = open.includes(i) || isMatched;
+              const kind = c.kind === "q" ? t.tf.question : t.tf.claim;
+              const name = `${t.sort.card} ${i + 1}`;
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  onClick={() => flip(i)}
+                  aria-label={faceUp ? `${name}, ${kind}: ${c.text}${isMatched ? ", " + t.found : ""}` : name}
+                  aria-pressed={faceUp}
+                  aria-disabled={faceUp || open.length === 2}
+                  tabIndex={isMatched ? -1 : undefined}
+                  className={`cp-tile cp-memory-card ${isMatched && last?.ok && last.pair === c.pair ? "fx-pop" : ""}`}
+                  data-state={isMatched ? "done" : faceUp ? c.kind : "back"}
+                >
+                  {/* Reserve the face's footprint so flipping never moves another tile under a finger. */}
+                  <span className="cp-face" aria-hidden>
+                    <strong>{isMatched && "✓ "}{kind}</strong>
+                    {c.text}
+                  </span>
+                  <span className="cp-back" aria-hidden>{isMatched ? "✓" : i + 1}</span>
+                </button>
+              );
+            })}
+          </div>
+          {open.length > 0 && (
+            <div ref={readout} className="cp-reveal" aria-hidden>
+              {open.map((i) => (
+                <p key={i} data-kind={cards[i].kind}>
+                  <strong>{i + 1} · {cards[i].kind === "q" ? t.tf.question : t.tf.claim}</strong>
+                  {cards[i].text}
+                </p>
+              ))}
+            </div>
+          )}
+          {last && (
+            <AnswerFeedback
+              key={last.n}
+              kind={last.ok ? "correct" : "wrong"}
+              answer={last.ok ? undefined : `${pairs[last.pair]?.prompt} → ${pairs[last.pair]?.answer}`}
+              explanation={last.ok ? pairs[last.pair]?.explanation : undefined}
+              seed={`${last.n}-${pairs[last.pair]?.answer}`}
+              showWhyOnCorrect
+              compact={!last.ok}
+            />
+          )}
         </div>
       )}
     </GameFrame>

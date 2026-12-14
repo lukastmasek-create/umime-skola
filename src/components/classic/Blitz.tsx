@@ -6,6 +6,7 @@ import { shuffle, shuffleQuestion, type Shuffled } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, xpFor, type AnswerResult } from "./shared";
 import { QuestionCard } from "./QuestionCard";
+import { isQuizKey, QuizClock, useQuizAdvance, useQuizPrompt } from "./QuizPlay";
 
 const PENALTY = 5;
 
@@ -60,10 +61,13 @@ export function Blitz({
   }, [phase, total]);
 
   const q = deck[index];
+  const advanceAfterFeedback = useQuizAdvance(phase === "play");
+  const { prompt, rememberFocus } = useQuizPrompt(index);
 
   const pickRef = useRef<(i: number) => void>(() => {});
   function pick(i: number) {
-    if (phase !== "play" || !q || lock.current) return;
+    if (phase !== "play" || !q || i >= q.options.length || lock.current) return;
+    rememberFocus();
     lock.current = true;
     setPicked(i);
     const ok = i === q.correct;
@@ -82,7 +86,7 @@ export function Blitz({
       setPen((n) => n + 1);
       setLeft((l) => Math.max(0, l - PENALTY));
     }
-    window.setTimeout(() => {
+    advanceAfterFeedback(() => {
       setIndex((n) => n + 1);
       setPicked(null);
       lock.current = false;
@@ -94,6 +98,7 @@ export function Blitz({
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      if (!isQuizKey(e)) return;
       const n = Number(e.key);
       if (n >= 1 && n <= 4) pickRef.current(n - 1);
     }
@@ -119,7 +124,6 @@ export function Blitz({
   }
 
   const meta = t.games.blesk;
-  const pct = (left / total) * 100;
 
   return (
     <GameFrame
@@ -131,7 +135,6 @@ export function Blitz({
         phase === "ready"
           ? undefined
           : [
-              { label: t.quiz.timeLeft, value: `${left} s` },
               { label: t.quiz.correctN, value: String(correct) },
               { label: t.quiz.streak, value: String(streak) },
             ]
@@ -165,14 +168,15 @@ export function Blitz({
           )}
         </FinishCard>
       ) : (
-        <div className="card flex flex-col gap-4 p-5">
-          <div className="h-3 overflow-hidden rounded-full bg-[var(--surface-muted)]" aria-hidden>
-            <div
-              className="h-full rounded-full transition-[width] duration-200"
-              style={{ width: `${pct}%`, background: pct < 25 ? "#ff5d73" : "var(--accent-500)" }}
+        <div className="card classic-quiz">
+          <QuizClock label={t.quiz.timeLeft} left={left} total={total} />
+          {q && (
+            <QuestionCard
+              q={q} picked={picked} onPick={pick} promptRef={prompt}
+              numbered compactFeedback
+              feedbackNote={picked !== null && picked !== q.correct ? `−${PENALTY} s` : undefined}
             />
-          </div>
-          {q && <QuestionCard q={q} picked={picked} onPick={pick} compactFeedback feedbackNote={picked !== null && picked !== q.correct ? `−${PENALTY} s` : undefined} />}
+          )}
         </div>
       )}
     </GameFrame>

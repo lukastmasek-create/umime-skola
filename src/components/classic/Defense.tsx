@@ -5,6 +5,7 @@ import type { ClassicText } from "@/i18n/classic";
 import { shuffle, shuffleQuestion, type Shuffled } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, xpFor, type AnswerResult } from "./shared";
+import { useBoardStep } from "./Board";
 import { QuestionCard } from "./QuestionCard";
 
 // Obrana města: nepřátelé jdou po cestě k hradu, nejbližší nese otázku. Správná odpověď ho sestřelí, chyba ho posune blíž.
@@ -90,6 +91,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
 
   const active = activeOf(g.enemies);
   const shown = g.reveal?.q ?? active?.q ?? null;
+  const cue = useBoardStep(g.phase === "between" || g.phase === "play" ? g.phase : null);
 
   function pick(i: number) {
     setG((s) => {
@@ -134,6 +136,8 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
   });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      if (e.target instanceof Element && e.target.closest("a, summary, input, select, textarea, [contenteditable], [role=dialog], button:not(.qc-option)")) return;
       const n = Number(e.key);
       if (n >= 1 && n <= 4) pickRef.current(n - 1);
     };
@@ -166,7 +170,12 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
       intro={meta.intro}
       backHref={backHref}
       backLabel={t.back}
-      stats={g.phase === "ready" ? undefined : [{ label: d.wave, value: `${waveNo}/${WAVES.length}` }, { label: d.hearts, value: "❤️".repeat(Math.max(0, g.hearts)) || "💔" }, { label: d.gold, value: `🪙 ${g.gold}` }, { label: t.quiz.streak, value: String(g.streak) }]}
+      stats={g.phase === "ready" ? undefined : [
+        { label: d.wave, value: `${waveNo}/${WAVES.length}` },
+        { label: d.hearts, value: `${Math.max(0, g.hearts)}/${MAX_HEARTS}` },
+        { label: d.gold, value: String(g.gold) },
+        { label: t.quiz.streak, value: String(g.streak) },
+      ]}
     >
       {finished ? (
         <FinishCard
@@ -187,7 +196,7 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
           <p className="text-lg font-bold">{g.phase === "won" ? d.win : d.lose}</p>
         </FinishCard>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="cb-play cb-defense">
           <div className="def-scene" aria-hidden>
             <div className="def-hills" />
             <div className="def-ground" />
@@ -202,42 +211,56 @@ export function Defense({ t, questions, backHref }: { t: ClassicText; questions:
               </div>
             ))}
             {g.shot && <div key={g.shot.id} className="def-shot" style={{ ["--tx" as string]: `${8 + g.shot.x * 84}%` }}>☄️</div>}
-            {g.phase === "ready" && <div className="def-banner">{d.ready}</div>}
-            {g.phase === "between" && <div className="def-banner">{d.waveClear.replace("{n}", String(g.wave + 1))}</div>}
           </div>
 
           {g.phase === "ready" && (
-            <button type="button" onClick={start} className="btn-bouncy btn-primary btn-lg self-start">
-              {t.quiz.start}
+            <button type="button" onClick={start} className="arena-btn">
+              {t.quiz.start} · {d.wave} 1
             </button>
           )}
           {g.phase === "between" && (
-            <div className="card flex flex-col gap-3 p-4">
-              <p className="font-bold">{d.shop}</p>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  disabled={g.gold < HEAL_COST || g.hearts >= MAX_HEARTS}
-                  onClick={() => setG((s) => ({ ...s, gold: s.gold - HEAL_COST, hearts: Math.min(MAX_HEARTS, s.hearts + 1) }))}
-                  className="btn-bouncy bg-[var(--surface-muted)] px-4 py-2 text-sm font-bold disabled:opacity-40"
-                >
-                  ❤️ {d.heal} · 🪙 {HEAL_COST}
-                </button>
-                <button type="button" disabled={g.gold < SLOW_COST || g.slow} onClick={() => setG((s) => ({ ...s, gold: s.gold - SLOW_COST, slow: true }))} className="btn-bouncy bg-[var(--surface-muted)] px-4 py-2 text-sm font-bold disabled:opacity-40">
-                  🧊 {d.slow} · 🪙 {SLOW_COST} {g.slow ? "✓" : ""}
-                </button>
+            <>
+              <h2 className="cb-cue" ref={cue} tabIndex={-1}>
+                {d.waveClear.replace("{n}", String(g.wave + 1))}
+              </h2>
+              <div className="cb-panel">
+                <p className="cb-shop">{d.shop} <strong>{d.gold}: {g.gold}</strong></p>
+                <div className="cb-upgrades">
+                  <button
+                    type="button"
+                    disabled={g.gold < HEAL_COST || g.hearts >= MAX_HEARTS}
+                    onClick={() => setG((s) => ({ ...s, gold: s.gold - HEAL_COST, hearts: Math.min(MAX_HEARTS, s.hearts + 1) }))}
+                  >
+                    {d.heal}
+                    <strong>{d.gold}: {HEAL_COST}</strong>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={g.gold < SLOW_COST || g.slow}
+                    onClick={() => setG((s) => ({ ...s, gold: s.gold - SLOW_COST, slow: true }))}
+                  >
+                    {d.slow}
+                    <strong>{g.slow ? "✓" : `${d.gold}: ${SLOW_COST}`}</strong>
+                  </button>
+                </div>
               </div>
-              <button type="button" onClick={nextWave} className="btn-bouncy btn-primary btn-lg self-start">
-                {d.next}
+              <button type="button" onClick={nextWave} className="arena-btn">
+                {d.next} · {waveNo + 1}/{WAVES.length}
               </button>
-            </div>
+            </>
           )}
-          {g.phase === "play" && shown && (
-            <div className="card p-4">
-              <QuestionCard q={shown} picked={g.reveal ? g.reveal.picked : null} onPick={pick} disabled={!!g.reveal} compactFeedback />
-            </div>
+          {g.phase === "play" && (
+            <>
+              <h2 className="cb-cue" ref={cue} tabIndex={-1}>
+                {shown ? t.controls.obrana : d.waiting}
+              </h2>
+              {shown && (
+                <div className="cb-panel">
+                  <QuestionCard q={shown} picked={g.reveal ? g.reveal.picked : null} onPick={pick} disabled={!!g.reveal} compactFeedback numbered />
+                </div>
+              )}
+            </>
           )}
-          {g.phase === "play" && !shown && <p className="text-sm font-semibold text-[var(--muted)]">{d.waiting}</p>}
         </div>
       )}
     </GameFrame>

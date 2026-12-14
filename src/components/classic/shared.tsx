@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import type { Locale } from "@/i18n/config";
 import type { GameQuestion } from "@/i18n/game";
 import { ClassicPractice } from "./ClassicPractice";
@@ -15,7 +15,18 @@ import { GameResultStat } from "@/components/arena/GameResultStat";
 import { emitGameLifecycle } from "@/components/arena/game-life-bus";
 
 // Která hra, kurz a obtížnost se hraje: FinishCard podle toho ukládá osobní rekord.
-export type ClassicSession = { game: string; locale: Locale; pool: GameQuestion[]; course: string; level: number; newBestLabel: string; bestLabel: string };
+export type ClassicSession = {
+  game: string;
+  locale: Locale;
+  pool: GameQuestion[];
+  course: string;
+  level: number;
+  newBestLabel: string;
+  bestLabel: string;
+  controlsLabel: string;
+  controls: string;
+  guideHeading: RefObject<HTMLHeadingElement | null>;
+};
 export const ClassicSessionContext = createContext<ClassicSession | null>(null);
 
 export type AnswerResult = { id: string; correct: boolean };
@@ -30,6 +41,54 @@ export function useTimer(running: boolean) {
     return () => window.clearInterval(id);
   }, [running]);
   return { seconds, reset: () => setSeconds(0) };
+}
+
+// Highlight the opening goal without losing any of the translated rules, including Japanese punctuation.
+export function ClassicGoal({ locale, intro }: { locale: Locale; intro: string }) {
+  const lead = useMemo(() => {
+    if (!Intl.Segmenter) return intro;
+    const sentences = new Intl.Segmenter(locale, { granularity: "sentence" }).segment(intro);
+    return sentences.containing(0)?.segment ?? intro;
+  }, [intro, locale]);
+  const rest = intro.slice(lead.length);
+  return <><strong>{lead}</strong>{rest && <span className="classic-guide-tail">{rest}</span>}</>;
+}
+
+export function ClassicControls({ label, controls }: { label: string; controls: string }) {
+  const [open, setOpen] = useState(false);
+  const controlsId = useId();
+  return (
+    <>
+      <button type="button" className="classic-guide-toggle" aria-expanded={open} aria-controls={controlsId} onClick={() => setOpen(!open)}>
+        {label}
+      </button>
+      <div id={controlsId} className="classic-guide-controls" hidden={!open}>{controls}</div>
+    </>
+  );
+}
+
+function focusGuide(node: HTMLHeadingElement | null) {
+  if (!node) return;
+  node.focus({ preventScroll: true });
+  // On narrow screens bring the board into view after the player scrolled down to Start / Replay.
+  node.scrollIntoView({ block: window.matchMedia("(max-width: 639px)").matches ? "start" : "nearest" });
+}
+
+function ClassicGuideHeader({ title, intro, session }: { title: string; intro: string; session: ClassicSession }) {
+  const goalId = useId();
+  const heading = session.guideHeading;
+  useEffect(() => {
+    // Don't displace a game's own input focus.
+    if (document.activeElement === document.body) focusGuide(heading.current);
+  }, [heading]);
+
+  return (
+    <header className="game-instructions classic-guide-live">
+      <h1 ref={heading} tabIndex={-1} aria-describedby={goalId}>{title}</h1>
+      <p id={goalId}><ClassicGoal locale={session.locale} intro={intro} /></p>
+      <ClassicControls label={session.controlsLabel} controls={session.controls} />
+    </header>
+  );
 }
 
 export function GameFrame({
@@ -47,19 +106,24 @@ export function GameFrame({
   stats?: { label: string; value: string }[];
   children: ReactNode;
 }) {
+  const session = useContext(ClassicSessionContext);
   return (
     <div className="fs-classic flex flex-col gap-3">
-      <header className="game-instructions flex flex-wrap items-center gap-x-4 gap-y-1">
-        <Link href={backHref} className="text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]">
-          {backLabel}
-        </Link>
-        <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          {title}
-        </h1>
-        <p className="min-w-0 flex-[1_1_20rem] text-sm text-[var(--muted)]">{intro}</p>
-      </header>
+      {session ? (
+        <ClassicGuideHeader title={title} intro={intro} session={session} />
+      ) : (
+        <header className="game-instructions flex flex-wrap items-center gap-x-4 gap-y-1">
+          <Link href={backHref} className="text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]">
+            {backLabel}
+          </Link>
+          <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+            {title}
+          </h1>
+          <p className="min-w-0 flex-[1_1_20rem] text-sm text-[var(--muted)]">{intro}</p>
+        </header>
+      )}
       {stats && (
-        <div className="flex flex-wrap gap-2">
+        <div className={session ? "classic-guide-stats" : "flex flex-wrap gap-2"}>
           {stats.map((s) => (
             <span key={s.label} className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
               {s.label}: {/^\d+:\d\d$/.test(s.value) ? (
@@ -215,7 +279,14 @@ export function FinishCard({
         {gained > 0 && <GameResultStat label={t.xpLabel}>+{gained}</GameResultStat>}
       </dl>
       <div className="game-result-actions">
-        <button type="button" onClick={onAgain} className="btn-bouncy game-result-primary font-bold">
+        <button
+          type="button"
+          className="btn-bouncy game-result-primary font-bold"
+          onClick={() => {
+            if (session) focusGuide(session.guideHeading.current);
+            onAgain();
+          }}
+        >
           {t.again}
         </button>
         <Link href={backHref} className="btn-bouncy font-semibold">

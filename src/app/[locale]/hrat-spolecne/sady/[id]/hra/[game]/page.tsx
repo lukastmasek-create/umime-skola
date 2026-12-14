@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ClassicGame } from "@/components/ClassicGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
 import { isLocale, type Locale } from "@/i18n/config";
+import { getLiveText } from "@/i18n/live";
 import { canPlay } from "@/lib/game-fit";
 import { getGame, isClassicSlug } from "@/lib/games";
 import { loadOwnSet, poolFor } from "@/lib/set-questions";
@@ -21,11 +22,12 @@ export default async function PlaySetGamePage({ params }: { params: Promise<{ lo
   const pool = poolFor(game.slug, set.items);
   if (!canPlay(game.slug, pool, DIFFICULTY)) notFound();
   const backHref = `/${locale}/hrat-spolecne/sady/${id}`;
+  const backLabel = getLiveText(locale).sets.back;
   return (
     <GamePageScenery variant={getGameScenery(game.slug)}>
       <div className="game-shell">
-        <FullscreenFrame locale={locale as Locale} backHref={backHref}>
-          <ClassicGame locale={locale as Locale} game={game.slug} questions={pool} difficulty={DIFFICULTY} courseSlug={`set-${id}`} backHref={backHref} />
+        <FullscreenFrame locale={locale as Locale} backHref={backHref} backLabel={backLabel}>
+          <ClassicGame locale={locale as Locale} game={game.slug} questions={pool} difficulty={DIFFICULTY} courseSlug={`set-${id}`} backHref={backHref} backLabel={backLabel} />
         </FullscreenFrame>
       </div>
     </GamePageScenery>

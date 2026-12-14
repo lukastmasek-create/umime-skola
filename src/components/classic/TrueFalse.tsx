@@ -6,6 +6,7 @@ import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { toStatements, type Statement } from "@/lib/classic-games";
 import { FinishCard, GameFrame, xpFor, type AnswerResult } from "./shared";
+import { isQuizKey, QuizClock, useQuizAdvance } from "./QuizPlay";
 
 const PENALTY = 3;
 const BONUS = 3;
@@ -39,7 +40,6 @@ export function TrueFalse({
   const [streak, setStreak] = useState(0);
   const [best, setBest] = useState(0);
   const [feedback, setFeedback] = useState<{ ok: boolean; s: Statement } | null>(null);
-  const [bonusPop, setBonusPop] = useState(0);
   const [results, setResults] = useState<AnswerResult[]>([]);
   const [misses, setMisses] = useState<Statement[]>([]);
   const deadline = useRef(0);
@@ -57,6 +57,7 @@ export function TrueFalse({
   }, [done, round, total]);
 
   const s = deck[index];
+  const advanceAfterFeedback = useQuizAdvance(!done);
 
   const answerRef = useRef<(v: boolean) => void>(() => {});
   function answer(says: boolean) {
@@ -72,7 +73,6 @@ export function TrueFalse({
       setBest((b) => Math.max(b, next));
       if (next % BONUS_EVERY === 0) {
         deadline.current += BONUS * 1000;
-        setBonusPop((n) => n + 1);
       }
     } else {
       setWrong((n) => n + 1);
@@ -80,7 +80,7 @@ export function TrueFalse({
       setMisses((m) => (m.some((x) => x.question === s.question) ? m : [...m, s]));
       deadline.current -= PENALTY * 1000;
     }
-    window.setTimeout(
+    advanceAfterFeedback(
       () => {
         setIndex((n) => (n + 1) % deck.length);
         setFeedback(null);
@@ -95,7 +95,7 @@ export function TrueFalse({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat) return;
+      if (done || !isQuizKey(e)) return;
       if (e.key === "ArrowRight" || e.key.toLowerCase() === "p") answerRef.current(true);
       else if (e.key === "ArrowLeft" || e.key.toLowerCase() === "l") answerRef.current(false);
       else return;
@@ -103,7 +103,7 @@ export function TrueFalse({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [done]);
 
   if (deck.length < 6) return <p className="card p-6">{t.noData}</p>;
 
@@ -124,7 +124,7 @@ export function TrueFalse({
   }
 
   const meta = t.games.pravda;
-  const pct = Math.min(100, (left / total) * 100);
+  const bonus = streak > 0 && streak % BONUS_EVERY === 0;
 
   return (
     <GameFrame
@@ -133,9 +133,8 @@ export function TrueFalse({
       backHref={backHref}
       backLabel={t.back}
       stats={[
-        { label: t.quiz.timeLeft, value: `${left} s` },
         { label: t.quiz.correctN, value: String(right) },
-        { label: t.tf.combo, value: `${streak} 🔥` },
+        { label: t.tf.combo, value: bonus ? `${streak} (+${BONUS} s)` : String(streak) },
       ]}
     >
       {done ? (
@@ -168,50 +167,37 @@ export function TrueFalse({
           )}
         </FinishCard>
       ) : (
-        <div className="card flex flex-col gap-5 p-5">
-          <div className="relative h-3 overflow-hidden rounded-full bg-[var(--surface-muted)]" aria-hidden>
-            <div className="h-full rounded-full transition-[width] duration-200" style={{ width: `${pct}%`, background: pct < 25 ? "#ff5d73" : "var(--accent-500)" }} />
-          </div>
-          {bonusPop > 0 && (
-            <span key={bonusPop} className="tf-bonus self-center rounded-full accent-fill px-3 py-1 text-sm font-extrabold">
-              +{BONUS} s ⏱️
-            </span>
-          )}
+        <div className="card classic-quiz">
+          <QuizClock label={t.quiz.timeLeft} left={left} total={total} />
           {s && (
-            <div
-              key={index}
-              className="tf-card flex min-h-48 flex-col items-center justify-center gap-4 rounded-3xl border-4 p-6 text-center transition-colors"
-              style={{
-                borderColor: feedback ? (feedback.ok ? "#2ea36b" : "#ff5d73") : "var(--edge)",
-                background: feedback ? (feedback.ok ? "rgba(126,224,176,0.25)" : "rgba(255,93,115,0.15)") : "var(--surface-muted)",
-              }}
-            >
-              <p className="text-xs font-bold uppercase tracking-wide text-[var(--faint)]">{t.tf.question}</p>
-              <p className="text-lg font-bold sm:text-xl" style={{ fontFamily: "var(--font-heading)" }}>
-                {s.question}
-              </p>
-              <p className="text-xs font-bold uppercase tracking-wide text-[var(--faint)]">{t.tf.claim}</p>
-              <p className="rounded-2xl bg-[var(--surface)] px-5 py-2 text-2xl font-extrabold">{s.shown}</p>
-              {feedback && (
-                <AnswerFeedback
-                  kind={feedback.ok ? "correct" : "wrong"}
-                  answer={feedback.ok ? undefined : feedback.s.truth ? t.tf.wasTrue : `${t.tf.wasLie} · ✓ ${feedback.s.correct}`}
-                  seed={feedback.s.id ?? feedback.s.shown}
-                  note={feedback.ok ? undefined : `−${PENALTY} s`}
-                  compact
-                />
-              )}
-            </div>
+            <dl className="quiz-pair" aria-live="polite" aria-atomic="true">
+              <div>
+                <dt>{t.tf.question}</dt>
+                <dd className="refresh-game-prompt">{s.question}</dd>
+              </div>
+              <div key={index} className="tf-card" data-right={feedback?.ok}>
+                <dt>{t.tf.claim}</dt>
+                <dd>{s.shown}</dd>
+              </div>
+            </dl>
           )}
-          <div className="grid grid-cols-2 gap-3">
-            <button type="button" onClick={() => answer(false)} className="btn-bouncy rounded-2xl bg-[#ff5d73] py-5 text-xl font-extrabold text-white">
-              ✗ {t.tf.lie}
+          <div className="quiz-decide">
+            <button type="button" onClick={() => answer(false)} aria-keyshortcuts="ArrowLeft L" aria-disabled={!!feedback}>
+              <kbd aria-hidden="true">←</kbd> {t.tf.lie}
             </button>
-            <button type="button" onClick={() => answer(true)} className="btn-bouncy rounded-2xl bg-[#22c55e] py-5 text-xl font-extrabold text-white">
-              ✓ {t.tf.truth}
+            <button type="button" onClick={() => answer(true)} aria-keyshortcuts="ArrowRight P" aria-disabled={!!feedback}>
+              {t.tf.truth} <kbd aria-hidden="true">→</kbd>
             </button>
           </div>
-          <p className="text-center text-xs text-[var(--faint)]">⌨️ {t.tf.keys}</p>
+          {feedback && (
+            <AnswerFeedback
+              kind={feedback.ok ? "correct" : "wrong"}
+              answer={feedback.ok ? undefined : feedback.s.truth ? t.tf.wasTrue : `${t.tf.wasLie} · ✓ ${feedback.s.correct}`}
+              seed={feedback.s.id ?? feedback.s.shown}
+              note={!feedback.ok ? `−${PENALTY} s` : bonus ? `+${BONUS} s` : undefined}
+              compact
+            />
+          )}
         </div>
       )}
     </GameFrame>

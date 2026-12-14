@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { shuffle, toPairs, type Pair } from "@/lib/classic-games";
+import { Board, useBoardStep } from "./Board";
 import { FinishCard, GameFrame, useTimer, xpFor, type AnswerResult } from "./shared";
 
 const SIZES = [3, 3, 4, 4, 5];
@@ -53,10 +54,14 @@ export function Bingo({
   const [reveal, setReveal] = useState<number | null>(null);
   const [results, setResults] = useState<AnswerResult[]>([]);
   const [bingoPop, setBingoPop] = useState(0);
+  // A narrow 5×5 board can fit just two letters per tile. Let the player
+  // switch between readable answers and their real positions at any time.
+  const [answerView, setAnswerView] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 36rem)").matches);
   const [busy, setBusy] = useState(false);
 
   const all = lines(size);
   const done = lives <= 0 || turn >= order.length;
+  const cue = useBoardStep(done ? null : turn);
   const timer = useTimer(!done);
   const doneLines = all.filter((l) => l.every((i) => cells[i]?.state === "hit"));
   const current = cells[order[turn]];
@@ -109,7 +114,9 @@ export function Bingo({
   const hits = cells.filter((c) => c.state === "hit").length;
   const wrong = results.filter((r) => !r.correct).length;
   const full = hits === cells.length;
-  const px = size === 3 ? 150 : size === 4 ? 124 : 104;
+  const longest = Math.max(...cells.map(({ pair }) => pair.answer.length));
+  const offerList = longest * size > 15;
+  const list = offerList && answerView && !done;
 
   return (
     <GameFrame
@@ -140,59 +147,51 @@ export function Bingo({
           {full && <p className="text-xl font-bold">{t.bingo.full}</p>}
         </FinishCard>
       )}
-      {!done && current && (
-        <div className="card flex flex-col gap-1 p-5">
-          <p className="text-xs font-bold uppercase tracking-wide text-[var(--faint)]">{t.bingo.find}</p>
-          <p className="text-lg font-bold sm:text-xl" style={{ fontFamily: "var(--font-heading)" }}>
-            {current.pair.prompt}
-          </p>
-          {flash?.ok && <div className="mt-2"><AnswerFeedback kind="correct" seed={`${turn}-${current.pair.answer}`} compact /></div>}
-          {reveal !== null && (
-            <div className="mt-2">
+      <div className="cb-play cb-bingo">
+        {!done && current && (
+          <>
+            <h2 className="cb-cue" ref={cue} tabIndex={-1}>
+              {t.bingo.find}
+              <span className="cb-prompt">{current.pair.prompt}</span>
+            </h2>
+            {flash?.ok && <AnswerFeedback kind="correct" seed={`${turn}-${current.pair.answer}`} compact />}
+            {reveal !== null && (
               <AnswerFeedback kind="wrong" answer={cells[reveal].pair.answer} explanation={cells[reveal].pair.explanation} seed={cells[reveal].pair.answer} compact />
-            </div>
-          )}
-        </div>
-      )}
-      <div className="relative w-full self-center" style={{ maxWidth: size * px }}>
-        {bingoPop > 0 && !done && (
-          <span key={bingoPop} className="bingo-pop pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 text-center text-5xl font-black text-[#ffb020] drop-shadow-lg">
-            {t.bingo.bingo}
-          </span>
+            )}
+            {offerList && (
+              <div className="cb-views">
+                <button type="button" aria-pressed={!list} onClick={() => setAnswerView(false)}>{t.bingo.card}</button>
+                <button type="button" aria-pressed={list} onClick={() => setAnswerView(true)}>{t.matching.answers}</button>
+              </div>
+            )}
+          </>
         )}
-        <div className="card grid gap-1 p-1 sm:gap-2 sm:p-3" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>
-          {cells.map((c, i) => {
-            const inLine = doneLines.some((l) => l.includes(i));
-            const f = flash?.idx === i ? flash : null;
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={() => pick(i)}
-                disabled={done || c.state !== "open"}
-                className="flex min-h-16 min-w-0 items-center justify-center rounded-2xl border-2 p-1 text-center text-base font-bold leading-snug transition hover:-translate-y-0.5 sm:min-h-24 sm:p-2"
-                style={{
-                  borderColor: f ? (f.ok ? "#2ea36b" : "#ff5d73") : reveal === i ? "#2ea36b" : inLine ? "#ffb020" : "var(--edge)",
-                  background:
-                    c.state === "hit"
-                      ? inLine
-                        ? "rgba(255,176,32,0.35)"
-                        : "rgba(126,224,176,0.35)"
-                      : c.state === "missed"
-                        ? "rgba(255,93,115,0.12)"
-                        : f && !f.ok
-                          ? "rgba(255,93,115,0.25)"
-                          : "var(--surface-muted)",
-                  opacity: c.state === "missed" ? 0.55 : 1,
-                }}
-              >
-                <span className="relative min-w-0 wrap-anywhere">
+        <div className="cb-map" data-list={list || undefined}>
+          {bingoPop > 0 && !done && (
+            <span key={bingoPop} aria-hidden className="bingo-pop">{t.bingo.bingo}</span>
+          )}
+          <Board columns={list ? (longest > 10 ? 1 : 2) : size} label={list ? t.matching.answers : t.bingo.card}>
+            {cells.map((c, i) => {
+              const inLine = doneLines.some((l) => l.includes(i));
+              const picked = flash?.idx === i;
+              const hit = c.state === "hit" || (picked && flash?.ok);
+              const miss = c.state === "missed" || (picked && !flash?.ok);
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => pick(i)}
+                  disabled={done || c.state !== "open"}
+                  aria-disabled={busy || undefined}
+                  data-answer={inLine ? "line" : hit || reveal === i ? "hit" : miss ? "miss" : undefined}
+                >
                   {c.pair.answer}
-                  {c.state === "hit" && <span className="absolute -right-3 -top-3 text-lg">✅</span>}
-                </span>
-              </button>
-            );
-          })}
+                  {hit && " ✓"}
+                  {miss && " ×"}
+                </button>
+              );
+            })}
+          </Board>
         </div>
       </div>
     </GameFrame>

@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getClassicText } from "@/i18n/classic";
 import type { Locale } from "@/i18n/config";
 import type { GameQuestion } from "@/i18n/game";
-import { gameMeta, getGamesUiText } from "@/i18n/games-meta";
+import { getGamesUiText } from "@/i18n/games-meta";
 import { readBest, type Best } from "@/lib/game-best";
 import { GAMES, type ArenaTone, type ClassicSlug } from "@/lib/games";
 import { Bingo } from "./classic/Bingo";
@@ -25,8 +24,9 @@ import { TicTacToe } from "./classic/TicTacToe";
 import { Treasure } from "./classic/Treasure";
 import { TrueFalse } from "./classic/TrueFalse";
 import { WordSearch } from "./classic/WordSearch";
-import { ClassicSessionContext } from "./classic/shared";
+import { ClassicControls, ClassicGoal, ClassicSessionContext } from "./classic/shared";
 import { GameLife } from "./arena/GameLife";
+import "./classic/classic-guides.css";
 
 // Každá hra má vlastní akcent podle pořadí v seznamu.
 const ARENA_TONES: ArenaTone[] = ["quiz", "race", "gold", "streak", "survival", "teams"];
@@ -43,6 +43,7 @@ export function ClassicGameInner({
   difficulty,
   courseSlug,
   backHref,
+  backLabel,
 }: {
   locale: Locale;
   game: ClassicSlug;
@@ -50,11 +51,13 @@ export function ClassicGameInner({
   difficulty: number;
   courseSlug: string;
   backHref: string;
+  backLabel?: string;
 }) {
   const t = getClassicText(locale);
   const ui = getGamesUiText(locale);
-  const meta = gameMeta(game, locale);
+  const meta = t.games[game];
   const emoji = GAMES.find((g) => g.slug === game)?.emoji ?? "🎮";
+  const guideHeading = useRef<HTMLHeadingElement>(null);
   const [started, setStarted] = useState(false);
   const [best, setBest] = useState<Best | null>(null);
 
@@ -65,8 +68,9 @@ export function ClassicGameInner({
   useEffect(() => {
     if (started) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.code !== "Enter" || e.repeat || e.defaultPrevented) return;
-      if (e.target instanceof Element && e.target.closest("a[href], button")) return;
+      if (e.key !== "Enter" || e.repeat || e.isComposing || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      // Leave links, forms, dialogs and the fullscreen toolbar to their own keyboard handlers.
+      if (e.target !== document.body && e.target !== document.documentElement) return;
       e.preventDefault();
       setStarted(true);
     };
@@ -76,49 +80,38 @@ export function ClassicGameInner({
 
   if (!started) {
     return (
-      <GameLife tone={arenaTone(game)} emoji={emoji} className="fs-classic p-5 sm:p-8" contentClassName="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href={backHref} className="text-sm font-medium text-[var(--faint)] hover:text-[var(--foreground)]">
-            {t.back}
-          </Link>
+      <GameLife tone={arenaTone(game)} emoji={emoji} className="fs-classic classic-guide-stage" contentClassName="classic-guide-setup">
+        <div className="classic-guide-title">
+          <h1>{meta.title}</h1>
           {best && (
-            <p className="pill bg-[var(--surface-muted)] px-3 py-1.5 text-sm font-semibold">
-              🏆 {ui.bestSoFar}: {"⭐".repeat(best.stars) || "–"}
+            <p className="classic-guide-record">
+              {ui.bestSoFar}: <strong>{"★".repeat(best.stars) || "–"}</strong>
             </p>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="game-intro-emoji flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[var(--surface-muted)] text-5xl" aria-hidden>
-            {emoji}
-          </span>
-          <div className="min-w-0 flex-[1_1_12rem]">
-            <h1 className="text-2xl font-bold sm:text-3xl" style={{ fontFamily: "var(--font-heading)" }}>
-              {meta.name}
-            </h1>
-            <p className="text-sm text-[var(--muted)]">{meta.tag}</p>
-          </div>
+        <section className="game-instructions classic-guide-goal">
+          <h2>{ui.howTo}</h2>
+          <p><ClassicGoal locale={locale} intro={meta.intro} /></p>
+        </section>
+        <div className="classic-guide-actions">
+          <button type="button" aria-keyshortcuts="Enter" onClick={() => setStarted(true)} className="arena-btn self-start classic-guide-start">
+            {ui.start}
+            <kbd aria-hidden="true">Enter</kbd>
+          </button>
+          <ClassicControls label={t.controlsLabel} controls={t.controls[game]} />
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <section className="game-instructions">
-            <h2 className="mb-2">{ui.howTo}</h2>
-            <p className="max-w-prose text-sm">{t.games[game].intro}</p>
-          </section>
-          <section className="game-instructions">
-            <h2 className="mb-2">⌨️ {t.controlsLabel}</h2>
-            <p className="max-w-prose text-sm">{t.controls[game]}</p>
-          </section>
-        </div>
-        <button type="button" onClick={() => setStarted(true)} className="arena-btn self-start">
-          ▶ {ui.start}
-        </button>
       </GameLife>
     );
   }
 
   return (
-    <ClassicSessionContext.Provider value={{ game, locale, pool: questions, course: courseSlug, level: difficulty, newBestLabel: ui.newBest, bestLabel: ui.bestSoFar }}>
-      <GameLife tone={arenaTone(game)} emoji={emoji} started className="p-3 sm:p-6">
-        <ClassicGameBody t={t} game={game} questions={questions} difficulty={difficulty} backHref={backHref} />
+    <ClassicSessionContext.Provider value={{
+      game, locale, pool: questions, course: courseSlug, level: difficulty,
+      newBestLabel: ui.newBest, bestLabel: ui.bestSoFar,
+      controlsLabel: t.controlsLabel, controls: t.controls[game], guideHeading,
+    }}>
+      <GameLife tone={arenaTone(game)} emoji={emoji} started className="classic-guide-stage">
+        <ClassicGameBody t={backLabel ? { ...t, back: `← ${backLabel}` } : t} game={game} questions={questions} difficulty={difficulty} backHref={backHref} />
       </GameLife>
     </ClassicSessionContext.Provider>
   );
