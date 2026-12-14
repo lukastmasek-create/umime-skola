@@ -1,5 +1,12 @@
 import { tr8, type Locale } from "./config";
 
+export const tradeText = {
+  receive: tr8("Získáš", "You get", "Du bekommst", "Получишь", "Отримаєш", "受け取るもの", "Recibes", "Tu reçois"),
+  give: tr8("Dáš", "You give", "Du gibst", "Отдашь", "Віддаси", "渡すもの", "Entregas", "Tu donnes"),
+  method: tr8("Typ nabídky", "Offer type", "Angebotsart", "Тип сделки", "Тип угоди", "取引の種類", "Tipo de oferta", "Type d’offre"),
+  listed: tr8("Věc bude ve výloze, dokud ji někdo nezíská nebo ji nestáhneš.", "Your item stays listed until someone takes it or you withdraw it.", "Dein Gegenstand bleibt im Angebot, bis ihn jemand nimmt oder du ihn zurückziehst.", "Предмет останется на витрине, пока его не заберут или ты не снимешь его.", "Предмет залишиться на вітрині, поки його не заберуть або ти не знімеш його.", "取引が成立するか取り下げるまで、アイテムは出品されたままです。", "El objeto seguirá a la venta hasta que alguien lo adquiera o lo retires.", "Ton objet reste en vitrine jusqu’à ce que quelqu’un le prenne ou que tu le retires."),
+};
+
 export const bundleNoMatch = tr8(
   "Žádné balíčky neodpovídají hledání.",
   "No bundles match your search.",

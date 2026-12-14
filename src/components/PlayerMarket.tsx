@@ -1,10 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Preview } from "@/components/ShopView";
+import Link from "next/link";
+import { authEntryHref } from "@/lib/auth-next";
+import { getShopText } from "@/i18n/shop";
+import { getShopExtraText } from "@/i18n/shop-extra";
+import { shopBrowseText } from "@/i18n/shop-browse";
+import { Modal, Preview } from "@/components/ShopView";
 import { SHOP_BUNDLES, SHOP_ITEMS, bundlePrice, getShopItem, type ShopBundle, type ShopItem } from "@/lib/shop";
 import { getPlayerMarketText } from "@/i18n/player-market";
-import { bundleNoMatch, getMarketCatalogText } from "@/i18n/market-catalog";
+import { bundleNoMatch, getMarketCatalogText, tradeText } from "@/i18n/market-catalog";
 import { siteSearch } from "@/i18n/site-search";
 import { notifyAccountChanged } from "@/lib/account-events";
 import { CATALOG_WORLDS, averagePrice, itemWorld, priceHistogram, type CatalogWorld } from "@/lib/market-catalog";
@@ -19,6 +24,15 @@ type Cat = "all" | (typeof MARKET_KINDS)[number];
 type CatOrBundles = Cat | "bundles";
 type Row = { id: string; amount: number; reason: string; createdAt: string };
 type Sort = "new" | "low" | "high";
+type Method = "all" | "points" | "swap";
+type Review = {
+  title: string;
+  terms: ReactNode;
+  confirm: string;
+  request: object;
+  bundle?: boolean;
+  success: string;
+};
 type TagFilter = "all" | "new" | "popular";
 type OwnFilter = "all" | "missing" | "have";
 type Draft = { itemId: string; price: number; want: string | null };
@@ -26,7 +40,7 @@ type Draft = { itemId: string; price: number; want: string | null };
 const WISHLIST_KEY = "shop-wishlist"; // sdílené s klasickým seznamem zboží
 const CATS: Cat[] = ["all", ...MARKET_KINDS];
 const WORLD_COLOR: Record<CatalogWorld, string> = { pirate: "#2a78d6", space: "#6250d6", forest: "#1baf7a", castle: "#eda100", sea: "#29a3ff", other: "#8a849f" };
-// Karty ve stylu herních dlaždic z homepage (lobby): barevný přechod podle světa předmětu, styl v globals.css (.market-card).
+// Výkladní skříně odpovídají světu daného předmětu.
 const WORLD_GRAD: Record<CatalogWorld, string> = {
   pirate: "from-[#2a78d6] to-[#0a2a5c]",
   space: "from-[#6250d6] to-[#1a0d4d]",
@@ -35,29 +49,28 @@ const WORLD_GRAD: Record<CatalogWorld, string> = {
   sea: "from-[#29a3ff] to-[#0a2b4d]",
   other: "from-[#8a849f] to-[#2a2640]",
 };
-const gameCard = (world: CatalogWorld) => `market-card bg-gradient-to-br ${WORLD_GRAD[world]}`;
+const gameCard = (world: CatalogWorld) => `pm-window bg-gradient-to-br ${WORLD_GRAD[world]}`;
 
 const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-500)]";
 const thumb =
   "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[var(--brand-500)] [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow " +
   "[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[var(--brand-500)] [&::-moz-range-thumb]:bg-white";
 
-function Icon({ d, className = "h-4 w-4" }: { d: string; className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d={d} />
-    </svg>
-  );
-}
 const ICON = {
-  cart: "M6 6h15l-1.5 9h-12zM6 6 5 3H2m6 17a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01",
-  swap: "M7 7h13l-4-4m4 14H7l4 4",
   heart: "M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z",
 };
 
 export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: () => void }) {
   const t = getPlayerMarketText(locale);
   const c = getMarketCatalogText(locale);
+  const shopText = getShopText(locale);
+  const extra = getShopExtraText(locale);
+  const points = (value: number) => shopBrowseText.points[locale].replace("{n}", value.toLocaleString(locale));
+  const [method, setMethod] = useState<Method>("all");
+  const [review, setReview] = useState<Review | null>(null);
+  const pending = useRef(false);
+  const [loadError, setLoadError] = useState(false);
+  const [historyError, setHistoryError] = useState(false);
   const [tab, setTab] = useState<Tab>("offers");
   const [catPick, setCat] = useState<CatOrBundles>("all");
   const [sort, setSort] = useState<Sort>("new");
@@ -88,11 +101,13 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
       fetch("/api/shop").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch("/api/shop?history=1").then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
+    setLoadError(!o?.offers || !s);
+    setHistoryError(!!s?.loggedIn && !h?.history);
     if (o?.offers) setOffers(o.offers);
     if (h?.history) setRows((h.history as Row[]).filter((x) => x.reason.startsWith("shop:market-")));
     if (s) {
       setLoggedIn(!!s.loggedIn);
-      if (s.loggedIn) setShop({ owned: s.owned, equipped: s.equipped, points: s.points });
+      setShop(s.loggedIn ? { owned: s.owned, equipped: s.equipped, points: s.points } : null);
     }
     setLoaded(true);
   }, []);
@@ -119,20 +134,38 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
     });
   }
 
-  async function post(url: string, body: object, ok: string) {
-    setBusy(true);
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
-    const data = res ? await res.json().catch(() => null) : null;
-    setBusy(false);
-    if (res?.ok && (url === "/api/shop" || data?.ok)) {
-      setMsg({ text: ok, ok: true });
-      setSell(null);
-      notifyAccountChanged();
-      onChange?.();
-      await load();
-    } else setMsg({ text: t.errors[data?.error] ?? t.errors.x, ok: false });
+  function reviewTrade(next: Review) {
+    if (pending.current || !shop || loadError) return;
+    setMsg(null);
+    setReview(next);
   }
-  const act = (body: object, ok: string) => post("/api/trh", body, ok);
+
+  async function confirmTrade() {
+    if (!review || msg || pending.current || !shop || loadError) return;
+    pending.current = true;
+    setBusy(true);
+    try {
+      const res = await fetch(review.bundle ? "/api/shop" : "/api/trh", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(review.request),
+      }).catch(() => null);
+      const data = res ? await res.json().catch(() => null) : null;
+      if (res?.ok && (review.bundle || data?.ok)) {
+        setMsg({ text: review.success, ok: true });
+        setSell(null);
+        notifyAccountChanged();
+        onChange?.();
+        await load();
+      } else {
+        setMsg({ text: t.errors[data?.error] ?? t.errors.x, ok: false });
+        if (!res || ["gone", "owned", "login", "not-enough-points", "not-owned"].includes(data?.error)) await load();
+      }
+    } finally {
+      pending.current = false;
+      setBusy(false);
+    }
+  }
 
   const mine = offers.filter((o) => o.mine);
   const worn = shop ? Object.values(shop.equipped) : [];
@@ -155,6 +188,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
 
   // Nabídky ostatních; z nich plyne rozsah cen i počty u filtrů.
   const others = offers.filter((o) => !o.mine);
+  const noOffers = loaded && !others.length && cat !== "bundles";
   const pointPrices = others.filter((o) => !o.wantId).map((o) => o.price);
   const minP = pointPrices.length ? Math.min(...pointPrices) : 0;
   const maxP = pointPrices.length ? Math.max(...pointPrices) : 0;
@@ -168,6 +202,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
     .filter((o) => {
       const item = tradable(o.itemId)!;
       return (
+        (method === "all" || (method === "swap") === !!o.wantId) &&
         inCat(o.itemId) &&
         matches(o.itemId, o.seller) &&
         (o.wantId || (o.price >= lo && o.price <= hi)) &&
@@ -192,22 +227,29 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
     Number(worlds.length !== CATALOG_WORLDS.length) +
     Number(own !== "all");
   const resetFilters = () => {
+    setMethod("all");
     setRange(null);
     setTag("all");
     setWorlds(CATALOG_WORLDS);
     setOwn("all");
   };
 
-  const grid = "grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4";
-  const panel = "rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4";
+  const grid = "pm-grid";
+  const panel = "pm-panel";
   const heading = "text-sm font-extrabold";
-  const pillBtn = `inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-[var(--brand-500)] bg-[var(--surface)] px-3 py-1 text-sm font-extrabold text-[var(--brand-600)] transition-colors hover:bg-[var(--brand-fill)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[var(--surface)] disabled:hover:text-[var(--brand-600)] ${ring}`;
-  const empty = (text: string) => (
-    <div className="rounded-2xl border-2 border-dashed border-[var(--edge)] px-4 py-10 text-center text-sm text-[var(--muted)]">{text}</div>
-  );
+  const pillBtn = "pm-button";
+  const empty = (text: string) => <div className="pm-empty">{text}</div>;
   const catLabel = (k: CatOrBundles) => (k === "bundles" ? c.bundles : t.cats[k]);
-  const price = (n: number) => (
-    <span className="inline-flex items-center gap-1 rounded-full accent-fill px-2.5 py-0.5 text-sm font-extrabold">{n}</span>
+  const categories: CatOrBundles[] = tab === "offers" ? [...CATS, "bundles"] : CATS;
+  const price = (n: number) => <strong className="pm-price">{points(n)}</strong>;
+  const exchange = (receive: string, give: string) => (
+    <dl className="pm-terms">
+      <div><dt>{tradeText.receive[locale]}</dt><dd>{receive}</dd></div>
+      <div><dt>{tradeText.give[locale]}</dt><dd>{give}</dd></div>
+    </dl>
+  );
+  const balance = (cost: number) => shop && (
+    <p className="pm-balance">{shopText.yourPoints}: {shop.points.toLocaleString(locale)} → {(shop.points - cost).toLocaleString(locale)}</p>
   );
   const sectionTitle = (text: string, action?: ReactNode) => (
     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -217,7 +259,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
   );
   const resetLink = (onClick: () => void, show: boolean) =>
     show ? (
-      <button type="button" onClick={onClick} className={`rounded text-xs font-semibold text-[var(--muted)] underline-offset-2 hover:underline ${ring}`}>
+      <button type="button" onClick={onClick} className={`min-h-11 rounded px-2 text-sm font-bold text-[var(--brand-500)] ${ring}`}>
         {c.reset}
       </button>
     ) : null;
@@ -238,37 +280,22 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
       </button>
     );
   };
-  const topBadge = (item: ShopItem) =>
-    item.tag === "popular" ? (
-      <span className="max-w-full rounded-md accent-fill px-2 py-0.5 text-xs font-extrabold">{c.topItem}</span>
-    ) : item.tag === "new" ? (
-      <span className="max-w-full rounded-md bg-[var(--brand-fill)] px-2 py-0.5 text-xs font-extrabold text-white">{c.tags.new}</span>
-    ) : null;
-
   const tabNames: Tab[] = ["offers", "mine", "sell", "history"];
   const viewId = useId();
   function selectView(view: Tab) {
+    if (tab === view) return;
+    setQuery("");
+    setCat("all");
     setTab(view);
     setMsg(null);
   }
 
   return (
-    <div className="flex min-w-0 flex-col gap-4 rounded-3xl border-2 border-[var(--edge)] bg-[color-mix(in_srgb,var(--surface-muted)_90%,var(--brand-500))] p-3 wrap-anywhere shadow-[0_4px_0_var(--shadow-ink)] sm:p-4">
-      {/* horní lišta */}
-      <div className="flex flex-col gap-3 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 lg:flex-row lg:flex-wrap lg:items-end">
-        <label className="grid min-w-0 gap-2 lg:w-72">
-          <span className="text-sm font-bold">{c.search}</span>
-          <input
-            ref={searchRef}
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={siteSearch.submit[locale]}
-            className={`min-h-11 w-full min-w-0 rounded-xl border border-[var(--field-border)] bg-[var(--surface-muted)] px-3 py-2 text-sm ${ring}`}
-          />
-        </label>
-        <div className="flex min-w-0 flex-wrap gap-2 lg:flex-1 lg:justify-end">
-          <div role="tablist" aria-label={t.title} className="flex min-w-0 flex-wrap gap-2">
+    <div className="pm-layout">
+      <header className="pm-heading">
+        <h1>{t.title}</h1>
+        {shop && !loadError && <strong className="pm-wallet">{shopText.yourPoints}: {shop.points.toLocaleString(locale)}</strong>}
+        <div role="tablist" aria-label={t.title} className="pm-tabs">
           {tabNames.map((k) => (
             <button
               key={k}
@@ -292,44 +319,37 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 selectView(next);
                 document.getElementById(`${viewId}-tab-${next}`)?.focus();
               }}
-              className={`min-h-11 grow rounded-xl px-3 py-1.5 text-sm font-bold transition-colors ${tab === k ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
+              className="pm-button"
             >
               {t.tabs[k]}
-              {k === "mine" && mine.length > 0 && <span className="ml-1.5 rounded-full accent-fill px-1.5 py-0.5 text-xs">{mine.length}</span>}
+              {k === "mine" && shop && !loadError && <span className="pm-capacity">{mine.length}/{MAX_LISTINGS}</span>}
             </button>
           ))}
-          </div>
-          <button
-            type="button"
-            aria-pressed={onlyFav}
-            onClick={() => {
-              setOnlyFav((v) => !v);
-              setTab("offers");
-            }}
-            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${onlyFav ? "bg-[var(--brand-100)] text-[var(--brand-700)]" : "text-[var(--muted)] hover:text-[var(--foreground)]"} ${ring}`}
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill={onlyFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
-              <path d={ICON.heart} />
-            </svg>
-            {c.favorites}
-            {wishlist.length > 0 && <span className="text-xs opacity-70">{wishlist.length}</span>}
-          </button>
         </div>
-        {shop && (
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full border-2 border-[var(--edge)] accent-fill px-3 py-1 text-sm font-extrabold lg:self-auto">
-            {t.hist.balance.replace("{n}", String(shop.points))}
-          </span>
-        )}
-      </div>
+      </header>
 
-      <div role="status" aria-atomic="true" className={msg ? undefined : "sr-only"}>
-        {msg && (
-          <p className={`rounded-xl px-3 py-2 text-sm font-bold ${msg.ok ? "bg-emerald-100 text-emerald-900" : "bg-rose-100 text-rose-900"}`}>
-            {msg.text}
-          </p>
-        )}
-      </div>
-      {!loggedIn && <p className="rounded-xl bg-[var(--surface)] px-3 py-2 font-semibold login-prompt-text">{t.login}</p>}
+      {review && (
+        <Modal title={review.title} closeLabel={extra.close} onClose={() => setReview(null)}>
+          <div className="pm-review" aria-busy={busy}>
+            {msg ? (
+              <p role={msg.ok ? "status" : "alert"} className={msg.ok ? "pm-done" : "pm-error"}>{msg.text}</p>
+            ) : review.terms}
+            <div className="pm-actions">
+              <button type="button" className="pm-button" onClick={(event) => event.currentTarget.closest("dialog")?.close()}>
+                {msg || busy ? extra.close : extra.cancel}
+              </button>
+              {!msg && <button type="button" disabled={busy} className="pm-button pm-main" onClick={confirmTrade}>{review.confirm}</button>}
+            </div>
+          </div>
+        </Modal>
+      )}
+      {!review && msg && <p role={msg.ok ? "status" : "alert"} className={msg.ok ? "pm-done" : "pm-error"}>{msg.text}</p>}
+      {!loggedIn && (
+        <div className="pm-notice">
+          <p>{t.login}</p>
+          <Link className="pm-button pm-main" href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/trziste` })}>{shopText.login}</Link>
+        </div>
+      )}
 
       {tabNames.map((view) => (
         <div
@@ -341,29 +361,66 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
           tabIndex={view === tab ? 0 : undefined}
           className={view === tab ? `flex flex-col gap-3 rounded-xl ${ring}` : undefined}
         >
-          {view === tab && (
+          {view === tab && (loadError || (tab === "history" && historyError) ? (
+            <div className="pm-notice" role="alert">
+              <p>{shopText.unavailable}</p>
+              <button type="button" className="pm-button" onClick={() => void load()}>{shopBrowseText.retry[locale]}</button>
+            </div>
+          ) : !loaded && tab !== "offers" ? (
+            <p role="status">{shopText.loading}</p>
+          ) : (
             <>
-      {/* kategorie */}
-      {tab !== "history" && (
-        <div className="flex flex-wrap gap-2" role="group">
-          {([...CATS, ...(tab === "offers" ? (["bundles"] as const) : [])] as CatOrBundles[]).map((k) => (
-            <button
-              key={k}
-              ref={k === "all" ? allCategoriesRef : undefined}
-              type="button"
-              aria-pressed={cat === k}
-              onClick={() => setCat(k)}
-              className={`inline-flex min-h-11 grow items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition-colors ${cat === k ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface)] hover:bg-[var(--brand-100)]"} ${ring}`}
-            >
-              {catLabel(k)}
-              {k !== "bundles" && <span className="text-xs opacity-70">{countIn(k)}</span>}
-            </button>
-          ))}
+      {tab !== "history" && !(tab === "offers" && noOffers) && (
+        <div className="pm-tools">
+          <div className="pm-find">
+            <input ref={searchRef} type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+              placeholder={siteSearch.submit[locale]}
+              aria-label={tab === "offers" && cat !== "bundles" ? c.search : siteSearch.submit[locale]} />
+            {tab === "offers" && cat !== "bundles" && (
+              <button type="button" className="pm-button pm-favorites" aria-label={c.favorites} title={c.favorites}
+                aria-pressed={onlyFav} onClick={() => setOnlyFav((v) => !v)}>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill={onlyFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
+                  <path d={ICON.heart} />
+                </svg>
+                <span>{c.favorites}{wishlist.length > 0 && ` · ${wishlist.length}`}</span>
+              </button>
+            )}
+          </div>
+          <select className="pm-category" aria-label={siteSearch.browseCategories[locale]} value={cat}
+            onChange={(e) => setCat(e.target.value as CatOrBundles)}>
+            {categories.map((k) => <option key={k} value={k}>{catLabel(k)}{k !== "bundles" && ` · ${countIn(k)}`}</option>)}
+          </select>
+          <div className="pm-categories" role="group" aria-label={siteSearch.browseCategories[locale]}>
+            {categories.map((k) => (
+              <button key={k} ref={k === "all" ? allCategoriesRef : undefined} type="button"
+                aria-pressed={cat === k} onClick={() => setCat(k)} className="pm-button">
+                {catLabel(k)}{k !== "bundles" && <span>{countIn(k)}</span>}
+              </button>
+            ))}
+          </div>
+          {tab === "offers" && cat !== "bundles" && (
+            <div className="pm-method" role="group" aria-label={tradeText.method[locale]}>
+              {(["all", "points", "swap"] as const).map((key) => (
+                <button key={key} type="button" className="pm-button" aria-pressed={key === method} onClick={() => setMethod(key)}>
+                  {key === "all" ? t.cats.all : key === "swap" ? t.swap.swap : t.swap.sell}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
-      {tab === "offers" && (
-        <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
+      {tab === "offers" && noOffers && (
+        <div className="pm-empty">
+          <h2>{t.empty}</h2>
+          <div className="pm-actions">
+            {shop && <button type="button" className="pm-button pm-main" onClick={() => selectView("sell")}>{t.tabs.sell}</button>}
+            <button type="button" className="pm-button" onClick={() => setCat("bundles")}>{c.bundles}</button>
+          </div>
+        </div>
+      )}
+      {tab === "offers" && !noOffers && (
+        <div className={`pm-browse ${cat === "bundles" ? "pm-bundles" : ""}`}>
           {cat !== "bundles" && (
             <aside className="flex flex-col gap-3">
               <button
@@ -371,7 +428,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 aria-expanded={filtersOpen}
                 aria-controls={filtersId}
                 onClick={() => setFiltersOpen((v) => !v)}
-                className={`min-h-11 rounded-xl bg-[var(--surface)] px-3 py-2 text-sm font-bold lg:hidden ${ring}`}
+                className="pm-button pm-filter-toggle"
               >
                 {c.filters}
                 {activeFilterGroups > 0 && (
@@ -383,9 +440,9 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                   </>
                 )}
               </button>
-              <div id={filtersId} className={`${filtersOpen ? "flex" : "hidden"} flex-col gap-3 lg:flex`}>
+              <div id={filtersId} className="pm-filters" data-open={filtersOpen}>
                 {/* cenové rozpětí */}
-                {pointPrices.length > 0 && (
+                {method !== "swap" && pointPrices.length > 0 && (
                   <section className={panel} aria-label={c.priceRange}>
                     {sectionTitle(c.priceRange, resetLink(() => setRange(null), !!range))}
                     <p className="mb-2 text-xs text-[var(--muted)]">{c.priceAvg.replace("{n}", String(averagePrice(pointPrices)))}</p>
@@ -501,7 +558,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
             </aside>
           )}
 
-          <div className={`flex flex-col gap-3 ${cat === "bundles" ? "lg:col-span-2" : ""}`}>
+          <div className="flex min-w-0 flex-col gap-3">
             {cat === "bundles" ? (
               <>
                 <p className="text-sm text-[var(--muted)]">{c.bundlesHint}</p>
@@ -521,7 +578,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                   )}
                 </div>
                 {bundlesShown.length > 0 && (
-                  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  <div className="pm-grid">
                     {bundlesShown.map((b) => {
                       const { price: p, full, missing } = bundlePrice(b, ownedIds);
                       const done = missing.length === 0;
@@ -533,10 +590,17 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                           owned={ownedIds}
                           done={done}
                           saved={full - p}
-                          price={p}
                           disabled={busy || !loggedIn || done || (shop?.points ?? 0) < p}
-                          onBuy={() => post("/api/shop", { action: "buyBundle", id: b.id }, c.bundleDone)}
+                          onBuy={() => reviewTrade({
+                            title: b.names[locale],
+                            terms: <>{exchange(missing.map((id) => getShopItem(id)?.names[locale] ?? id).join(", "), points(p))}{balance(p)}</>,
+                            confirm: c.bundleBuy,
+                            request: { action: "buyBundle", id: b.id },
+                            bundle: true,
+                            success: c.bundleDone,
+                          })}
                           text={c}
+                          label={points(p)}
                           pillBtn={pillBtn}
                         />
                       );
@@ -546,12 +610,12 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
               </>
             ) : (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="pm-order">
                   <span role="status" aria-atomic="true" className="text-sm font-semibold text-[var(--muted)]">
                     {loaded ? c.results.replace("{n}", String(shownOffers.length)) : ""}
                   </span>
                   <label className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-[var(--muted)]">{t.more.sort}</span>
+                    <span className="sr-only">{t.more.sort}</span>
                     <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={`min-h-11 max-w-full rounded-full border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-1 text-sm font-semibold ${ring}`}>
                       <option value="new">{t.more.sortNew}</option>
                       <option value="low">{t.more.sortLow}</option>
@@ -568,7 +632,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 ) : shownOffers.length === 0 ? (
                   <div className="flex flex-col items-center gap-3">
                     {empty(others.length === 0 ? t.empty : c.noResults)}
-                    {others.length > 0 && (cat !== "all" || range || activeFilterGroups > 0 || onlyFav || q) && (
+                    {others.length > 0 && (cat !== "all" || method !== "all" || range || activeFilterGroups > 0 || onlyFav || q) && (
                       <button
                         type="button"
                         onClick={() => {
@@ -576,7 +640,8 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                           setOnlyFav(false);
                           setQuery("");
                           setCat("all");
-                          allCategoriesRef.current?.focus();
+                          if (allCategoriesRef.current?.offsetWidth) allCategoriesRef.current.focus();
+                          else searchRef.current?.focus();
                         }}
                         className={`${pillBtn} min-h-11`}
                       >
@@ -590,39 +655,40 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                       const item = tradable(o.itemId)!;
                       const have = ownedIds.has(item.id);
                       const want = o.wantId ? tradable(o.wantId) : null;
-                      const blocked = busy || !loggedIn || have || (want ? !canGive.has(want.id) : (shop?.points ?? 0) < o.price);
+                      const cost = want ? want.names[locale] : points(o.price);
+                      const label = have ? t.owned : want ? t.swap.button : t.buy;
+                      const reason = !shop || have ? null : want
+                        ? canGive.has(want.id) ? null : t.errors[ownedIds.has(want.id) ? "equipped" : "not-owned"]
+                        : shop.points < o.price ? shopText.needPoints.replace("{n}", String(o.price - shop.points)) : null;
                       return (
                         <article key={o.id} className={gameCard(itemWorld(item.id))}>
-                          <div className="flex flex-wrap items-center gap-2">
-                            {topBadge(item)}
+                          <div className="pm-top">
+                            {want ? <strong className="pm-swap">{t.swap.swap}</strong> : price(o.price)}
                             {heart(item)}
                           </div>
-                          <Preview item={item} locale={locale} avatar={avatar} heightClass="min-h-36" plain />
-                          <div className="mt-3 flex flex-1 flex-col gap-2 rounded-xl bg-[#101933]/90 p-3">
-                            <h3 className="text-lg font-bold leading-snug">{item.names[locale]}</h3>
-                            <p className="text-sm text-white/90">{t.seller.replace("{name}", o.seller)}</p>
-                            {want && <p className="text-sm font-bold text-white/90">{c.wants.replace("{name}", want.names[locale])}</p>}
+                          <Preview item={item} locale={locale} avatar={avatar} heightClass="min-h-28" plain />
+                          <div className="pm-copy">
+                            <h3>{item.names[locale]}</h3>
+                            <p>{t.seller.replace("{name}", o.seller)}</p>
+                            {want && <strong>{c.wants.replace("{name}", want.names[locale])}</strong>}
+                            {reason && <p className="pm-warning">{reason}</p>}
                             <button
                               type="button"
-                              disabled={blocked}
-                              aria-label={`${have ? t.owned : want ? t.swap.button : t.buy}: ${item.names[locale]}${want ? "" : ` (${o.price})`}`}
-                              onClick={() => act({ action: "buy", id: o.id, seller: o.sellerId }, want ? t.swap.done : t.done.buy)}
-                              className="market-btn mt-auto min-h-11 self-start"
-                            >
-                              {have ? (
-                                t.owned
-                              ) : want ? (
-                                <>
-                                  <Icon d={ICON.swap} />
-                                  {t.swap.button}
-                                </>
-                              ) : (
-                                <>
-                                  <Icon d={ICON.cart} />
-                                  {o.price}
-                                </>
-                              )}
-                            </button>
+                              disabled={busy || !shop || have || !!reason}
+                              aria-label={`${label}: ${item.names[locale]} · ${cost}`}
+                              onClick={() => reviewTrade({
+                                title: item.names[locale],
+                                terms: <>
+                                  <p>{t.seller.replace("{name}", o.seller)}</p>
+                                  {exchange(item.names[locale], cost)}
+                                  {want ? <p>{t.swap.free}</p> : balance(o.price)}
+                                </>,
+                                confirm: label,
+                                request: { action: "buy", id: o.id, seller: o.sellerId },
+                                success: want ? t.swap.done : t.done.buy,
+                              })}
+                              className={`pm-button mt-auto ${want ? "pm-trade" : "pm-main"}`}
+                            >{label}</button>
                           </div>
                         </article>
                       );
@@ -648,10 +714,16 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                   <div>
                     <Preview item={item} locale={locale} avatar={avatar} heightClass="min-h-36" plain />
                   </div>
-                  <div className="mt-3 flex flex-1 flex-col gap-2 rounded-xl bg-[#101933]/90 p-3">
+                  <div className="pm-copy">
                     <h3 className="text-lg font-bold leading-snug">{item.names[locale]}</h3>
                     {want ? <span className="text-sm font-bold text-white/90">{c.wants.replace("{name}", want.names[locale])}</span> : <span>{price(o.price)}</span>}
-                    <button type="button" disabled={busy} onClick={() => act({ action: "cancel", id: o.id }, t.done.cancel)} className="market-btn market-btn-alt mt-auto min-h-11 self-start">
+                    <button type="button" disabled={busy} className="pm-button mt-auto" onClick={() => reviewTrade({
+                      title: item.names[locale],
+                      terms: <p>{want ? t.swap.wants.replace("{name}", want.names[locale]) : `${t.price}: ${points(o.price)}`}</p>,
+                      confirm: t.cancel,
+                      request: { action: "cancel", id: o.id },
+                      success: t.done.cancel,
+                    })}>
                       {t.cancel}
                     </button>
                   </div>
@@ -677,10 +749,10 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 : kind === "market-swap" ? t.hist.swapped.replace("{got}", name(a)).replace("{gave}", name(b))
                 : t.hist.fee.replace("{name}", name(a));
               return (
-                <li key={x.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--surface)] p-3 text-sm">
+                <li key={x.id} className="pm-notice">
                   <span className="font-semibold">{text}</span>
                   <span className="text-xs text-[var(--muted)]">
-                    {x.amount !== 0 && `${x.amount > 0 ? "+" : ""}${x.amount} · `}
+                    {x.amount !== 0 && `${x.amount > 0 ? "+" : ""}${points(x.amount)} · `}
                     {new Date(x.createdAt).toLocaleDateString(locale)}
                   </span>
                 </li>
@@ -691,12 +763,18 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
 
       {tab === "sell" && (
         <>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--muted)]">
+          <div className="pm-notice">
             <p className="flex-[1_1_16rem]">{t.fee.replace("{p}", String(Math.round(MARKET_FEE * 100)))} {t.limit.replace("{n}", String(MAX_LISTINGS))}</p>
-            <span className="rounded-lg bg-[var(--surface)] px-3 py-2 font-bold tabular-nums">{mine.length} / {MAX_LISTINGS}</span>
+            <span className="pm-capacity">{mine.length} / {MAX_LISTINGS}</span>
           </div>
+          {mine.length >= MAX_LISTINGS && (
+            <div className="pm-notice">
+              <strong>{t.errors["too-many"]}</strong>
+              <button type="button" className="pm-button" onClick={() => selectView("mine")}>{t.tabs.mine}</button>
+            </div>
+          )}
           {draftItem && sell ? (
-            <div ref={draftRef} className="flex scroll-mt-4 flex-col gap-4 [--radius-btn:6px] rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 shadow-[0_3px_0_var(--shadow-ink)] sm:flex-row">
+            <div ref={draftRef} tabIndex={-1} className="pm-draft flex scroll-mt-24 flex-col gap-4 [--radius-btn:6px] rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-3 shadow-[0_3px_0_var(--shadow-ink)] sm:flex-row">
               <div className="sm:w-44 sm:shrink-0">
                 <Preview item={draftItem} locale={locale} avatar={avatar} />
               </div>
@@ -707,7 +785,8 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                     <button
                       key={String(isSwap)}
                       type="button"
-                      onClick={() => setSell({ ...sell, want: isSwap ? (catalog.find((i) => i.id !== draftItem.id)?.id ?? null) : null })}
+                      aria-pressed={!!sell.want === isSwap}
+                      onClick={() => setSell({ ...sell, want: isSwap ? sell.want ?? catalog.find((i) => i.id !== draftItem.id)?.id ?? null : null })}
                       className={`min-h-11 grow rounded-lg px-3 py-2 text-sm font-bold ${!!sell.want === isSwap ? "bg-[var(--brand-fill)] text-white" : "text-[var(--muted)]"} ${ring}`}
                     >
                       {isSwap ? t.swap.swap : t.swap.sell}
@@ -737,11 +816,11 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 ) : (
                   <>
                     <label className="text-xs font-semibold">
-                      <span className="flex items-center justify-between">
+                      <span className="flex flex-wrap items-center justify-between gap-2">
                         {t.price}
                         {price(sell.price)}
                       </span>
-                      <input type="range" min={MIN_PRICE} max={maxPrice(draftItem)} step={5} value={sell.price} onChange={(e) => setSell({ ...sell, price: Number(e.target.value) })} className="mt-2 w-full accent-[var(--brand-500)]" />
+                      <input type="range" min={MIN_PRICE} max={maxPrice(draftItem)} step={5} value={sell.price} onChange={(e) => setSell({ ...sell, price: Number(e.target.value) })} className="mt-2 min-h-11 w-full accent-[var(--brand-500)]" />
                     </label>
                     <p className="text-xs text-[var(--muted)]">{t.youGet.replace("{n}", String(sellerGets(sell.price)))}</p>
                   </>
@@ -749,11 +828,22 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                 <button
                   type="button"
                   disabled={busy || mine.length >= MAX_LISTINGS}
-                  onClick={() => act({ action: "list", itemId: draftItem.id, ...(sell.want ? { wantId: sell.want } : { price: sell.price }) }, t.done.list)}
-                  className="btn-bouncy btn-primary mt-auto min-h-11 px-4 py-2 text-sm font-bold disabled:opacity-50"
+                  onClick={() => reviewTrade({
+                    title: draftItem.names[locale],
+                    terms: <>
+                      {exchange(sell.want ? tradable(sell.want)!.names[locale] : points(sellerGets(sell.price)), draftItem.names[locale])}
+                      <p>{sell.want ? t.swap.free : `${t.price}: ${points(sell.price)} · ${t.fee.replace("{p}", String(Math.round(MARKET_FEE * 100)))}`}</p>
+                      <p>{tradeText.listed[locale]}</p>
+                    </>,
+                    confirm: t.list,
+                    request: { action: "list", itemId: draftItem.id, ...(sell.want ? { wantId: sell.want } : { price: sell.price }) },
+                    success: t.done.list,
+                  })}
+                  className="pm-button pm-main mt-auto"
                 >
                   {t.list}
                 </button>
+                <button type="button" className="pm-button" onClick={() => setSell(null)}>{extra.cancel}</button>
               </div>
             </div>
           ) : (
@@ -774,14 +864,17 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                     aria-pressed={on}
                     onClick={() => {
                       setSell({ itemId: item.id, price: item.price, want: null });
-                      window.setTimeout(() => draftRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
+                      requestAnimationFrame(() => {
+                        draftRef.current?.focus({ preventScroll: true });
+                        draftRef.current?.scrollIntoView({ block: "nearest" });
+                      });
                     }}
-                    className={`${gameCard(itemWorld(item.id))} text-left ${on ? "ring-4 ring-[var(--accent-yellow)] ring-offset-2 ring-offset-[var(--surface-muted)]" : ""} ${ring}`}
+                    className={`${gameCard(itemWorld(item.id))} text-left`}
                   >
                     <div>
                       <Preview item={item} locale={locale} avatar={avatar} heightClass="min-h-32" plain />
                     </div>
-                    <span className="mt-3 w-full rounded-lg bg-[#101933]/90 p-3 text-base font-bold leading-snug">{item.names[locale]}</span>
+                    <span className="pm-copy text-base font-bold">{item.names[locale]}</span>
                   </button>
                 );
               })}
@@ -791,7 +884,7 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
         </>
       )}
             </>
-          )}
+          ))}
         </div>
       ))}
 
@@ -806,7 +899,7 @@ function BundleCard({
   owned,
   done,
   saved,
-  price,
+  label,
   disabled,
   onBuy,
   text,
@@ -817,14 +910,14 @@ function BundleCard({
   owned: ReadonlySet<string>;
   done: boolean;
   saved: number;
-  price: number;
+  label: string;
   disabled: boolean;
   onBuy: () => void;
   text: ReturnType<typeof getMarketCatalogText>;
   pillBtn: string;
 }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] shadow-[0_3px_0_var(--shadow-ink)]">
+    <article className="pm-bundle">
       <div className="p-2">
         <div className="flex min-h-28 items-center justify-center rounded-xl border-2 border-[var(--edge)] p-3 text-center text-lg font-extrabold text-[#16132b]" style={{ background: bundle.color }}>
           {bundle.names[locale]}
@@ -840,8 +933,8 @@ function BundleCard({
           ))}
         </ul>
         {!done && saved > 0 && <p className="text-xs text-[var(--muted)]">{text.bundleSave.replace("{n}", String(saved))}</p>}
-        <button type="button" disabled={disabled} onClick={onBuy} className={`${pillBtn} mt-auto min-h-11`}>
-          {done ? text.bundleOwned : `${text.bundleBuy} · ${price}`}
+        <button type="button" disabled={disabled} onClick={onBuy} className={`${pillBtn} pm-main mt-auto min-h-11`}>
+          {done ? text.bundleOwned : `${text.bundleBuy} · ${label}`}
         </button>
       </div>
     </article>
