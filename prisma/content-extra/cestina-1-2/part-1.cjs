@@ -57,7 +57,7 @@ module.exports = {
     ],
     "cj-dlouhe-kratke": [
       [1, "Která samohláska je dlouhá: a, á, e?", "á", ["a", "e", "o"], "Dlouhá samohláska má čárku."],
-      [1, "Která samohláska je krátká: o, ó, u?", "o", ["ó", "ú", "á"], "Krátká samohláska nemá čárku."],
+      [1,"Kterou z nabízených samohlásek čteme krátce?","o",["ó","ú","á"],"Krátké o slyšíš například ve slově nos. Písmena ó, ú a á označují dlouhé samohlásky."],
       [1, "Které slovo má dlouhé á: pes, hrad, mák?", "mák", ["pes", "hrad", "les"], "Mák má dlouhé á."],
       [1, "Které slovo má krátkou samohlásku: dům, kůň, les?", "les", ["dům", "kůň", "mýdlo"], "V lese je krátké e."],
       [1, "Kolik dlouhých samohlásek má slovo ponožka?", "0", ["1", "2", "3"], "Všechny samohlásky jsou krátké."],

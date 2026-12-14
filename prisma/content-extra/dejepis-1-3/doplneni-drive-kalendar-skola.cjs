@@ -15,15 +15,15 @@ module.exports = { extra: {
 
   // ---------------- Kalendář a rok ----------------
   "dej-1-kalendar-rok": [
-    [1, "Kolik ročních období má rok?", "čtyři", ["dvě", "tři", "šest"], "Jaro, léto, podzim, zima."],
-    [1, "Kolik dní má víkend?", "dva", ["tři", "jeden", "pět"], "Sobota a neděle."],
-    [1, "Který den následuje po čtvrtku?", "pátek", ["středa", "sobota", "neděle"], "Pátek je pátý den týdne."],
-    [2, "Který měsíc je mezi lednem a březnem?", "únor", ["duben", "prosinec", "červen"], "Únor je druhý měsíc."],
-    [2, "Kolik dní má leden?", "31", ["30", "28", "29"], "Leden má 31 dní."],
-    [2, "Které roční období je nejchladnější?", "zima", ["léto", "jaro", "podzim"], "Zima je nejchladnější."],
-    [4, "Proč má přestupný rok 366 dní?", "protože se přidává 29. únor", ["protože se přidává 32. prosinec", "protože má rok 13 měsíců", "protože se přidává 1. leden"], "Přestupný den je 29. února."],
-    [5, "Kdo zavedl kalendář, který dnes používáme?", "papež Řehoř XIII.", ["Karel IV.", "Jan Hus", "Marie Terezie"], "Gregoriánský kalendář, rok 1582."],
-    [5, "Jak se nazývá kalendář, který dnes používáme?", "gregoriánský", ["juliánský", "husitský", "církevní"], "Podle papeže Řehoře XIII."],
+    [1,"Kolik různých ročních období rozlišujeme v Česku?","čtyři",["dvě","tři","šest"],"V Česku se střídají jaro, léto, podzim a zima. Pak se zase vrací jaro."],
+    [1,"Vyznač v kalendáři každý den jednoho víkendu. Kolik značek použiješ?","2",["1","3","5"],"Víkend tvoří sobota a neděle. Na každý z těchto dnů potřebuješ jednu značku."],
+    [1,"Který den je v týdnu mezi čtvrtkem a sobotou?","pátek",["středa","sobota","neděle"],"Seřaď si dny: čtvrtek, pátek, sobota. Mezi čtvrtkem a sobotou je pátek."],
+    [2,"Který měsíc je mezi lednem a březnem?","únor",["duben","prosinec","červen"],"Na začátku roku jdou měsíce takto: leden, únor, březen. Únor je prostřední."],
+    [2,"Jaké číslo má poslední den v lednu?","31",["30","28","29"],"Leden má 31 dní. Jeho poslední den proto nese číslo 31."],
+    [2,"Které roční období bývá v Česku nejchladnější?","zima",["léto","jaro","podzim"],"V zimě k nám Slunce svítí kratší dobu. V Česku proto bývá v zimě chladněji než v létě."],
+    [4,"Který měsíc má v přestupném roce o den víc než v běžném roce?","únor",["leden","březen","prosinec"],"Jen únor dostane další den. Ostatní měsíce mají stejný počet dní jako v běžném roce."],
+    [5,"V knížce stojí: „Roku 1582 zavedl papež Řehoř XIII. nový kalendář.“ Kdo podle knížky kalendář zavedl?","papež Řehoř XIII.",["Karel IV.","Jan Hus","Marie Terezie"],"Název gregoriánského kalendáře připomíná papeže Řehoře XIII. Ten ho zavedl roku 1582."],
+    [5,"Nejdřív se používal juliánský kalendář. Později lidé začali používat gregoriánský. Který kalendář začali používat později?","gregoriánský",["juliánský","oba ve stejnou dobu","v textu se to nepíše"],"Původní byl juliánský kalendář. Po úpravě za papeže Řehoře XIII. se novému říká gregoriánský."],
   ],
 
   // ---------------- Škola dříve a dnes ----------------

@@ -64,7 +64,7 @@ module.exports = {
         [2, "Kolik dlouhých samohlásek je ve slově víla?", "1", ["0", "2", "3"], "Dlouhé je jen í."],
         [2, "Které slovo má krátkou samohlásku?", "pes", ["dům", "sůl", "chléb"], "Ve slově pes je krátké e."],
         [3, "Které slovo je správně napsané?", "dům", ["dum", "dúm", "důum"], "Dům píšeme s kroužkem."],
-        [3, "Kdy píšeme ú, a kdy ů?", "ú na začátku, ů uvnitř a na konci", ["ú uvnitř, ů na začátku", "vždy ú", "vždy ů"], "Například úkol, ale dům."],
+        [3,"Doplň dlouhé u do obou slov: „_kol, d_m“. Který zápis je správný?","úkol, dům",["ůkol, dům","úkol, dúm","ůkol, dúm"],"Na začátku slova úkol píšeme ú s čárkou. Uvnitř slova dům píšeme ů s kroužkem. Obě písmena čteme dlouze."],
         [3, "Které slovo je správně?", "chléb", ["chleb", "chlib", "chlěb"], "Dlouhé é píšeme: chléb."],
         [4, "Ve slově kůň je dlouhá hláska…", "ů", ["ň", "k", "ú"], "Hláska ů je dlouhá."],
         [4, "Které slovo má víc dlouhých samohlásek?", "pípání", ["pes", "kozel", "okno"], "Í a á jsou dlouhé."],

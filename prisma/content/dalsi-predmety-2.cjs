@@ -44,7 +44,7 @@ module.exports = {
       q(1,"Kolik je x v rovnici x - 4 = 6?","10",["2","4","24"],"K oběma stranám přičteme 4."),
       q(2,"Kolik je x v rovnici 2x = 14?","7",["6","12","28"],"Obě strany vydělíme dvěma."),
       q(3,"Kolik je x v rovnici 3x + 1 = 10?","3",["2","9","11"],"Nejprve odečteme 1 a potom vydělíme 3."),
-      q(4,"Co znamená ověřit řešení rovnice?","dosadit výsledek zpět do rovnice",["smazat rovnici","vynásobit vše nulou","změnit znaménka"],"Dosazením zjistíme, zda platí levá i pravá strana."),
+      q(4, "Někdo tvrdí, že řešením rovnice 3(x − 2) = 2x + 1 je x = 7. Jak vyjde zkouška dosazením do obou stran?", "Vlevo 15, vpravo 15. Řešení platí.", ["Vlevo 19, vpravo 15. Řešení neplatí.","Vlevo 15, vpravo 16. Řešení neplatí.","Vlevo 21, vpravo 21. Řešení platí."], "Dosadíme 7 na obě strany původní rovnice. Levá strana je 3 · (7 − 2) = 15. Pravá strana je 2 · 7 + 1 = 15. Obě hodnoty jsou stejné, takže 7 je řešením."),
     ]),
     course("dej-prvni-svetova-valka", "První světová válka", "Příčiny, průběh a důsledky první světové války.", "DEJEPIS", "20. století", 9, [
       q(1,"Kdy začala první světová válka?","1914",["1918","1939","1905"],"Válka začala v roce 1914."),

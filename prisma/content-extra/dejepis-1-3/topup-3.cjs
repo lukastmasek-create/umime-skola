@@ -57,12 +57,12 @@ module.exports = {
       [5,"Co je to architektura?","umění navrhovat stavby",["vaření","hudba","sport"],"Architektura."]
     ],
     "dej-1-kalendar-rok": [
-      [1,"Kolik dnů má týden?","7",["5","6","8"],"7."],
-      [3,"Kolik dnů má přestupný rok?","366",["365","364","360"],"366 dnů."],
-      [3,"Které roční období je nejteplejší?","léto",["zima","jaro","podzim"],"Léto."],
-      [4,"Kolik měsíců má jaro?","3",["2","4","6"],"Březen, duben, květen."],
-      [4,"Který měsíc má 28 dnů (obvykle)?","únor",["březen","duben","červen"],"Únor."],
-      [5,"Jak se jmenuje první den v roce?","1. leden (Nový rok)",["24. prosinec","1. květen","28. říjen"],"Nový rok."]
+      [1,"Od pondělí do pátku je pět dní. Kolik dní ještě chybí do celého týdne?","2",["1","5","7"],"Celý týden má sedm dní. K pěti dnům od pondělí do pátku přidej ještě sobotu a neděli."],
+      [3,"Na každý den běžného roku máš jednu nálepku. Kolik nálepek navíc potřebuješ na přestupný rok?","1",["0","2","7"],"Zbývá jeden den: 29. únor. Proto má přestupný rok 366 dní místo 365."],
+      [3,"Které roční období bývá v Česku nejteplejší?","léto",["zima","jaro","podzim"],"Léto u nás následuje po jaru. Dny bývají dlouhé a v průměru je nejtepleji."],
+      [4,"V našem kalendáři patří k jaru březen, duben a květen. Kolik měsíců označíš jako jarní?","3",["2","4","6"],"Březen je první, duben druhý a květen třetí. Dohromady jsou to tři celé měsíce."],
+      [4,"Který měsíc končí v nepřestupném roce přesně 28. dnem?","únor",["březen","duben","červen"],"V běžném roce končí únor 28. dnem. Jiné měsíce mají také 28. den, ale pokračují dál."],
+      [5,"Je Silvestr, 31. prosince. Které datum bude zítra?","1. ledna",["31. ledna","1. prosince","2. ledna"],"Po 31. prosinci začíná nový rok prvním lednem. Tomuto dni říkáme Nový rok."]
     ],
     "dej-1-skola-driv": [
       [1,"Jak se říkalo školní místnosti?","třída",["kuchyně","koupelna","chodba"],"Třída."],

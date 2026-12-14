@@ -18,7 +18,7 @@ module.exports = { extra: {
 
     [5,"Cena 1 200 Kč se sníží o 25 % a zlevněné zboží pak zdraží o 20 %. Kolik nyní stojí?","1 080 Kč",["1 200 Kč","1 020 Kč","1 140 Kč"],"Po slevě stojí zboží 1 200 · 0,75 = 900 Kč. Dvacet procent počítáme z 900 Kč, takže zaplatíme 900 + 180 = 1 080 Kč."],
     [5, "Kolik procent je 45 ze 180?", "25 %", ["40 %", "20 %", "45 %"], "45 : 180 = 0,25."],
-    [5, "Ze základu 400 Kč je 60 Kč sleva. Kolik procent to je?", "15 %", ["6 %", "20 %", "12 %"], "60 : 400 = 0,15."],
+    [5,"Po slevě 60 Kč zbývá zaplatit 340 Kč. Prodavač tipuje, že sleva je větší než 17 %, protože 60 Kč je více než 17 % ze 340 Kč. Kolik procent původní ceny sleva ve skutečnosti činí?","15 %",["17,65 %","20 %","85 %"],"Původní cena je 340 + 60 = 400 Kč. Slevu porovnáme s cenou před slevou: 60 : 400 · 100 = 15 %. Základem není 340 Kč."],
   ],
 
   "prir-lidske-telo": [
