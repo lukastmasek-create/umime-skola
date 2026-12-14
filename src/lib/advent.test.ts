@@ -67,18 +67,36 @@ test("otevřená okénka se čtou jen z platných zdrojů daného roku", () => {
   assert.deepEqual(openedDays(sources, 2026), [1, 3]);
 });
 
-test("otevřít jde jen okénko odpovídající dnešnímu datu", () => {
+test("dnešní i starší okénka zůstávají dostupná do konce akce, budoucí ne", () => {
   assert.equal(canOpenDoor(1, 1), true);
   assert.equal(canOpenDoor(3, 3), true);
-  assert.equal(canOpenDoor(2, 3), false);
+  assert.equal(canOpenDoor(2, 3), true);
   assert.equal(canOpenDoor(4, 3), false);
+  for (const today of [24, 25, 26]) {
+    for (let day = 1; day <= 24; day++) assert.ok(canOpenDoor(day, today));
+    assert.equal(canOpenDoor(25, today), false);
+  }
+});
+
+test("neplatná čísla okének ani datum mimo akci nelze použít", () => {
   assert.equal(canOpenDoor(0, 3), false);
   assert.equal(canOpenDoor("3", 3), false);
   assert.equal(canOpenDoor(2.5, 3), false);
-  assert.equal(canOpenDoor(24, adventClock(new Date("2026-12-24T22:59:59.999Z")).day), true);
-  assert.equal(canOpenDoor(24, adventClock(new Date("2026-12-24T23:00:00Z")).day), false);
-  assert.equal(canOpenDoor(24, 26), false);
-  assert.equal(canOpenDoor(25, 25), false);
+  assert.equal(canOpenDoor(1, 3.5), false);
+  assert.equal(canOpenDoor(1, 27), false);
+});
+
+test("pražská půlnoc zpřístupní další okénko, ale po 26. prosinci akci ukončí", () => {
+  const eligible = (day: number, iso: string) => {
+    const window = adventWindow(new Date(iso));
+    return window.active && canOpenDoor(day, window.today);
+  };
+  assert.equal(eligible(1, "2026-11-30T22:59:59.999Z"), false);
+  assert.equal(eligible(1, "2026-11-30T23:00:00Z"), true);
+  assert.equal(eligible(24, "2026-12-23T22:59:59.999Z"), false);
+  assert.equal(eligible(24, "2026-12-23T23:00:00Z"), true);
+  assert.equal(eligible(1, "2026-12-26T22:59:59.999Z"), true);
+  assert.equal(eligible(1, "2026-12-26T23:00:00Z"), false);
 });
 
 test("obnovení kalendáře je načasované na půlnoc v Praze", () => {

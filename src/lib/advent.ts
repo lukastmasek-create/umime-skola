@@ -1,5 +1,5 @@
 // Adventní kalendář: čistá logika bez databáze, ať se dá ověřit bez serveru.
-// Každé okénko jde otevřít jen v odpovídající prosincový den podle pražského času.
+// Okénko se zpřístupní o pražské půlnoci daného dne a zůstane dostupné do konce akce.
 
 export const ADVENT_DOORS = 24;
 // Kalendář se na úvodní stránce ukazuje od 1. do 26. prosince.
@@ -66,7 +66,7 @@ export function adventClock(now: Date): AdventClock {
 
 export type AdventWindow = { active: false } | { active: true; year: number; today: number };
 
-// `today` je prosincové datum i ve dnech 25–26, kdy se už žádné okénko neotevírá.
+// `today` je skutečné datum i 25.–26. prosince, kdy lze ještě dohnat vynechaná okénka.
 export function adventWindow(now: Date): AdventWindow {
   const { year, month, day } = adventClock(now);
   if (!Number.isFinite(year) || month !== 12 || day < 1 || day > ADVENT_LAST_VISIBLE_DAY) return { active: false };
@@ -102,5 +102,6 @@ export function openedDays(sources: readonly string[], year: number): number[] {
 }
 
 export function canOpenDoor(day: unknown, today: number): day is number {
-  return typeof day === "number" && Number.isInteger(day) && day >= 1 && day <= ADVENT_DOORS && day === today;
+  return typeof day === "number" && Number.isInteger(day) && day >= 1 && day <= ADVENT_DOORS
+    && Number.isInteger(today) && day <= today && today <= ADVENT_LAST_VISIBLE_DAY;
 }

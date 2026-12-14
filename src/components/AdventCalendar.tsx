@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { fillAdvent, getAdventText } from "@/i18n/advent";
 import { Avatar } from "@/components/Avatar";
 import { AdventPrizeDialog, type PrizeView } from "@/components/AdventPrizeDialog";
-import { ADVENT_DOORS, adventMsToMidnight, adventPrize, canOpenDoor } from "@/lib/advent";
+import { ADVENT_DOORS, ADVENT_LAST_VISIBLE_DAY, adventMsToMidnight, adventPrize, canOpenDoor } from "@/lib/advent";
 import { BANNERS, type FrameId } from "@/lib/cosmetics";
 import { getShopItem, type ShopItem } from "@/lib/shop";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -14,6 +14,7 @@ import { useAccount } from "@/lib/use-account";
 
 type CalendarState = { today: number; opened: number[]; year: number };
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
+const DOOR_DAYS = Array.from({ length: ADVENT_DOORS }, (_, index) => index + 1);
 
 // --- Pixel art: každý znak v řádku je jeden pixel, barvy podle palety. ---
 type PixelSprite = { rows: readonly string[]; palette: Record<string, string> };
@@ -326,17 +327,17 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   if (!loggedIn || !state) return null;
 
   const opened = new Set(state.opened);
-  const todayOpen = opened.has(state.today);
-  const finished = state.today > ADVENT_DOORS || (state.today === ADVENT_DOORS && todayOpen);
-  const status = busy !== null
+  const ready = DOOR_DAYS.filter((day) => !opened.has(day) && canOpenDoor(day, state.today));
+  // Po dnešním okénku nabídni první neotevřené, i 25. a 26. prosince.
+  const next = ready.includes(state.today) ? state.today : ready[0];
+  const prompt = next !== undefined
+    ? `${fillAdvent(next === state.today ? t.today : t.catchUp, { d: next })} ${t.drag}`
+    : opened.size === ADVENT_DOORS ? t.finished : t.caughtUp;
+  const status = busy !== null && !opened.has(busy)
     ? { text: fillAdvent(t.opening, { d: busy }), error: false }
     : message?.today === state.today
       ? message
-      : finished
-        ? { text: t.finished, error: false }
-        : todayOpen
-          ? { text: t.caughtUp, error: false }
-          : { text: `${fillAdvent(t.today, { d: state.today })} ${t.drag}`, error: false };
+      : { text: prompt, error: false };
 
   const avatarId = account?.loggedIn ? account.avatar : "robot";
 
@@ -455,8 +456,9 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   }
 
   async function openDoor(day: number) {
+    if (busy !== null || !state) return;
     if (opened.has(day)) return recall(day);
-    if (busy !== null || !state || !canOpenDoor(day, state.today)) return;
+    if (!ready.includes(day)) return;
     const { today } = state;
     setBusy(day);
     setMessage(null);
@@ -483,9 +485,14 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
         setMessage({ today, text: dupe ? `${base} ${t.dupe}` : base, error: false });
         notifyAccountChanged();
         const reward = { day, amount: data.amount, fresh: true, duplicate: dupe };
-        // Wait for the door only when the opening animation is enabled.
-        if (prefersReducedMotion()) setPrizeView(reward);
-        else later(() => setPrizeView(reward), 850);
+        // Keep a second door from replacing this gift while the first swings open.
+        const reveal = () => {
+          setPrizeView(reward);
+          setBusy(null);
+        };
+        if (prefersReducedMotion()) reveal();
+        else later(reveal, 850);
+        return;
       } else if (data?.error === "already-open" || data?.error === "locked" || data?.error === "inactive") {
         await load();
       } else {
@@ -493,9 +500,8 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
       }
     } catch {
       setMessage({ today, text: t.error, error: true });
-    } finally {
-      setBusy(null);
     }
+    setBusy(null);
   }
 
   const percent = Math.round((opened.size / ADVENT_DOORS) * 100);
@@ -571,7 +577,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
             </button>
             <div className="advent-head-copy">
               <h2 id="advent-title">{t.title}</h2>
-              <p className="advent-lead">{t.lead}</p>
+              <p className="advent-lead">{fillAdvent(t.lead, { d: ADVENT_LAST_VISIBLE_DAY })}</p>
             </div>
             <div className="advent-count">
               <span>{fillAdvent(t.progress, { n: opened.size })}</span>
@@ -586,13 +592,12 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           </p>
 
           <ol className="advent-grid">
-            {Array.from({ length: ADVENT_DOORS }, (_, index) => {
-              const day = index + 1;
+            {DOOR_DAYS.map((day, index) => {
               const isOpen = opened.has(day);
-              const isToday = !isOpen && canOpenDoor(day, state.today);
-              const locked = !isOpen && !isToday;
+              const isReady = ready.includes(day);
+              const locked = !isOpen && !isReady;
               const opening = busy === day && !isOpen;
-              const lockText = day < state.today ? t.missed : fillAdvent(t.locked, { d: day });
+              const lockText = fillAdvent(t.locked, { d: day });
               const prize = adventPrize(day);
               const amount = prize?.points ?? 0;
               const shown = shownPrize(day);
@@ -609,7 +614,7 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
               const classes = [
                 "advent-door",
                 isOpen ? "is-open" : locked ? "is-locked" : "is-ready",
-                isToday ? "is-today" : "",
+                isReady && day === state.today ? "is-today" : "",
                 day === ADVENT_DOORS ? "is-finale" : "",
                 hasGift ? "has-gift" : "",
                 busy === day ? "is-busy" : "",
@@ -623,11 +628,11 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     className={classes}
-                    aria-disabled={opening || undefined}
+                    aria-disabled={busy !== null || undefined}
                     aria-label={label}
                     title={locked ? `${lockText}${hasGift ? ` · ${t.special}` : ""}` : isOpen ? giftNames || undefined : opening ? fillAdvent(t.opening, { d: day }) : t.ready}
                     onClick={() => {
-                      if (suppressClick.current) return;
+                      if (suppressClick.current || busy !== null) return;
                       if (locked) nudge(day, state.today, lockText);
                       else void openDoor(day);
                     }}
@@ -679,7 +684,18 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           <div className="advent-drift" aria-hidden="true" />
         </div>
       </div>
-      {prizeView && <AdventPrizeDialog locale={locale} view={prizeView} year={state.year} avatarId={avatarId} onClose={() => setPrizeView(null)} />}
+      {prizeView && (
+        <AdventPrizeDialog
+          locale={locale}
+          view={prizeView}
+          year={state.year}
+          avatarId={avatarId}
+          onClose={() => {
+            setPrizeView(null);
+            setMessage(null);
+          }}
+        />
+      )}
     </section>
   );
 }
