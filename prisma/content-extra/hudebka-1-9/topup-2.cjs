@@ -18,7 +18,7 @@ module.exports = {
       [2,"Jak se nazývá pomlka na celou dobu?","celá pomlka",["půlová pomlka","čtvrťová pomlka","osminová pomlka"],"Celá pomlka."],
       [3,"Jak se nazývá znak zvyšující tón o půltón?","křížek",["béčko","bekvadro","tečka"],"Křížek (#)."],
       [3,"Jak se nazývá znak snižující tón o půltón?","bé",["křížek","tečka","pomlka"],"Bé (♭)."],
-      [4,"Jak se nazývá takt s 3 dobami?","3/4",["4/4","2/4","6/8"],"Tříčtvrťový takt."],
+      [4,"Který takt má tři doby, z nichž každá trvá jako jedna čtvrťová nota?","tříčtvrťový",["dvoučtvrťový","čtyřčtvrťový","šestiosminový"],"Horní číslo 3 udává počet dob a dolní číslo 4 označuje čtvrťovou notu. Jde o takt 3/4."],
       [4,"Jak se nazývá tečka za notou?","prodloužení o polovinu",["zkrácení na polovinu","zdvojení","přidání pomlky"],"Tečka."],
       [5,"Jak se nazývá osminová nota?","osmina",["čtvrtina","půlová","celá"],"Osmina."]
     ],

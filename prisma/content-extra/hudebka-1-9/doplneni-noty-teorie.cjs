@@ -7,7 +7,7 @@ module.exports = { extra: {
     [5, "Které tóny leží na linkách houslového klíče (zdola)?", "e, g, h, d, f", ["f, a, c, e, g", "c, e, g, h, d", "d, f, a, c, e"], "Mezi linkami jsou f, a, c, e."],
     [5, "Co znamená předznamenání se dvěma křížky?", "tónina D dur nebo h moll", ["tónina C dur", "tónina F dur", "tónina G dur"], "D dur má fis a cis."],
     [5, "Jak se nazývá nota, která trvá osminu celé noty?", "osminová", ["čtvrťová", "šestnáctinová", "půlová"], "Celá = 2 půlové = 4 čtvrťové = 8 osmin."],
-    [5, "Která pomlčka trvá stejně dlouho jako čtvrťová nota?", "čtvrťová pomlčka", ["celá pomlčka", "osminová pomlčka", "půlová pomlčka"], "Ke každé notě existuje stejně dlouhá pomlčka."],
+    [5,"Která pomlka trvá stejně dlouho jako čtvrťová nota bez tečky?","čtvrťová pomlka",["půlová pomlka","půlová pomlka s tečkou","šestnáctinová pomlka"],"Nota a pomlka stejné hodnoty trvají stejně dlouho. Místo tónu se při pomlce odpočítává ticho."],
     [1, "Kolik not má stupnice v jedné oktávě (včetně stejnojmenné oktávy)?", "osm", ["pět", "sedm", "dvanáct"], "Sedm různých tónů plus oktáva."],
     [1, "Jak se nazývá nota na druhé lince osnovy v houslovém klíči?", "g", ["e", "h", "d"], "Na druhé lince leží g¹."],
   ],

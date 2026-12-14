@@ -259,7 +259,7 @@ module.exports = {
         [2, "Který zlomek je roven 1/2?", "4/8", ["3/8", "2/8", "5/8"], "4/8 = 1/2."],
         [3,"Zkrať zlomek 12/18 na základní tvar.","2/3",["1/3","2/4","3/3"],"Čitatele i jmenovatele vydělíme jejich největším společným dělitelem 6. Vychází 12 : 6 = 2 a 18 : 6 = 3, tedy 2/3."],
         [3,"Rozšiř zlomek 2/5 tak, aby měl jmenovatel 20.","8/20",["2/20","7/20","9/20"],"Jmenovatel 5 vynásobíme číslem 4, abychom získali 20. Stejným číslem vynásobíme i čitatele: 2 · 4 = 8. Výsledek je 8/20."],
-        [3, "Který zlomek je v základním tvaru?", "5/7", ["4/6", "9/12", "10/15"], "5 a 7 nemají společného dělitele."],
+        [3,"Který zlomek je v základním tvaru?","5/7",["4/6","9/12","10/25"],"Čísla 5 a 7 mají jediného společného kladného dělitele, a to 1. Zlomek 5/7 tedy nelze dále krátit."],
         [4, "Který zlomek je největší: 3/5, 7/10, 2/3?", "7/10", ["3/5", "2/3", "Jsou stejné"], "Převedeme na 30: 18/30, 21/30, 20/30."],
         [4, "Doplň: 3/8 = ?/24", "9", ["3", "8", "24"], "8 · 3 = 24, takže 3 · 3 = 9."],
         [4,"Zkrať zlomek 45/60 co nejvíce.","3/4",["1/4","3/5","4/4"],"Čitatele i jmenovatele vydělíme jejich největším společným dělitelem 15. Vychází 45 : 15 = 3 a 60 : 15 = 4, tedy 3/4."],

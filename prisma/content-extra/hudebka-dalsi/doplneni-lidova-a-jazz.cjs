@@ -24,17 +24,7 @@ module.exports = {
         ],
         "dudák – hráč na dudy."
       ],
-      [
-        2,
-        "V jakém taktu se tančí valčík?",
-        "3/4",
-        [
-          "2/4",
-          "4/4",
-          "6/8"
-        ],
-        "valčík – tři doby."
-      ],
+      [2,"Při valčíku počítáš „raz, dva, tři“. Každé číslo trvá jednu čtvrťovou dobu. Který takt to je?","tříčtvrťový",["dvoučtvrťový","čtyřčtvrťový","šestiosminový"],"Tři čtvrťové doby tvoří tříčtvrťový takt (3/4), typický pro valčík."],
       [
         3,
         "Kdo je předzpěvák v cimbálové muzice?",
