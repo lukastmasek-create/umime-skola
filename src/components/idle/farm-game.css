@@ -31,20 +31,16 @@
   min-block-size: 44px;
   padding: .35rem .7rem;
   gap: .2rem;
-  border: 1px solid var(--border-soft);
-  border-radius: 8px !important;
-  background: var(--idle-frame);
-  box-shadow: inset 0 1px #ffffff18, 0 2px var(--game-ink);
+  --farm-rim: var(--border-soft);
+  --farm-face: var(--idle-frame);
+  --farm-ledge: 2px;
   color: var(--muted);
   font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
   overflow-wrap: anywhere;
   text-align: center;
 }
 
-.farm-page .game-page :is(.game-page-toolbar, .fs-bar) > :is(a, button):is(:hover, :focus-visible) {
-  border-color: var(--focus-ring);
-  color: var(--foreground);
-}
+.farm-page .game-page .fs-bar > button { --farm-rim: var(--idle-accent); }
 
 .farm-page .game-page :is(.game-page-toolbar, .fs-bar) > button { margin-inline-start: auto; }
 
@@ -228,41 +224,53 @@
 
 .farm-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.2fr);
   gap: .45rem;
   margin-block-end: calc(var(--farm-gap) + 3px);
 }
 
 .farm-tabs > button {
+  --farm-face: var(--surface);
+  --farm-rim: var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
   min-block-size: 44px;
-  padding: .4rem .5rem;
-  border: 1px solid var(--border-soft);
-  border-radius: 6px;
-  corner-shape: notch;
-  background: var(--surface);
+  padding: .4rem .45rem .55rem;
   color: var(--muted);
   font-weight: 700;
-  box-shadow: inset 0 2px #ffffff18, 0 3px var(--game-ink);
 }
 
 /* Selection is recessed and mint; gold stays with the recommended action. */
 .farm-tabs > button[aria-selected="true"] {
-  border-color: var(--idle-accent);
-  background: color-mix(in srgb, var(--idle-accent) 15%, var(--surface));
+  --farm-rim: var(--idle-accent);
+  --farm-face: color-mix(in srgb, var(--idle-accent) 15%, var(--surface));
+  --farm-bevel: inset 0 3px #0000001a, inset 0 -3px var(--farm-rim);
   color: var(--foreground);
   font-weight: 800;
-  box-shadow: inset 0 3px #0000001a, inset 0 -4px var(--idle-accent);
 }
 
-.farm-tabs > button > span {
-  display: inline-block;
-  min-inline-size: 1.5em;
-  font-variant-numeric: tabular-nums;
+.farm-tab-ready {
+  flex: none;
+  inline-size: .55rem;
+  block-size: .55rem;
+  background: var(--warning-text);
+  clip-path: polygon(20% 0, 80% 0, 80% 20%, 100% 20%, 100% 80%, 80% 80%,
+    80% 100%, 20% 100%, 20% 80%, 0 80%, 0 20%, 20% 20%);
 }
 
-@media (width < 38rem) {
+@media (width < 46rem) {
   .farm-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .farm-tabs > button { font-size: var(--type-ui); }
+  .farm-tabs > button:last-child { grid-column: 1 / -1; }
+}
+
+/* Hover changes the stepped edge, not the text. Leave ordinary links
+   and the explicit underlined-links accessibility setting alone. */
+.farm-page .game-page :is(button, summary, [role="tab"]):hover,
+:root:not([data-links="underline"]) .farm-page a:is(.btn-bouncy, .login-prompt-action):hover {
+  text-decoration: none;
 }
 
 .farm-page .game-page :is(button, a, summary, [role="tabpanel"]) {
@@ -307,7 +315,9 @@
   font-weight: 700;
   cursor: pointer;
 }
-.farm-page :is(.farm-help, .farm-speed, .farm-locked) > summary:hover { text-decoration: underline; }
+.farm-page :is(.farm-help, .farm-speed, .farm-locked) > summary:is(:hover, :focus-visible) {
+  color: var(--foreground);
+}
 
 .farm-page [role="tabpanel"] .farm-animal-locked {
   border-style: dashed;
@@ -315,45 +325,58 @@
 }
 
 .farm-animal-locked img { filter: saturate(.55); }
-.farm-page [role="tabpanel"] .card.flex-wrap > .flex-1 { flex-basis: 7rem; }
+.farm-stock-item > .flex-1 { flex-basis: 7rem; }
 .farm-page .farm-sprite-fallback > svg { max-inline-size: 100%; max-block-size: 100%; }
 
-/* Full-size hit boxes and outlines sit outside the two stepped layers.
-   Set text separately: accent-fill brings its own dark text tokens. */
 .farm-page [role="tabpanel"] .btn-bouncy {
   --farm-face: var(--surface-muted);
   --farm-rim: var(--edge);
-  --farm-base: var(--game-ink);
+  --farm-stroke: 2px;
   --farm-ledge: 4px;
-  position: relative;
-  isolation: isolate;
   min-block-size: 44px;
   padding: .55rem .7rem .75rem;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
   color: inherit;
   font-size: var(--type-ui);
   font-weight: 750;
   line-height: var(--lh-snug);
 }
 
-.farm-page [role="tabpanel"] .btn-bouncy::before,
-.farm-page [role="tabpanel"] .btn-bouncy::after {
+/* Both paint layers follow the same steps. Hover reveals one more
+   pixel of the current rim without tinting it or clipping focus. */
+.farm-page .game-page :is(.btn-bouncy, .farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize) {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.farm-page .game-page :is(.btn-bouncy, .farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize)::before,
+.farm-page .game-page :is(.btn-bouncy, .farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize)::after {
   content: "";
   position: absolute;
   z-index: -2;
   inset: 0;
   clip-path: var(--farm-cut);
   pointer-events: none;
-  background: linear-gradient(var(--farm-rim) calc(100% - var(--farm-ledge)), var(--farm-base) 0);
+  background: linear-gradient(var(--farm-rim) calc(100% - var(--farm-ledge, 3px)), var(--farm-base, var(--game-ink)) 0);
 }
 
-.farm-page [role="tabpanel"] .btn-bouncy::after {
+.farm-page .game-page :is(.btn-bouncy, .farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize)::after {
+  --farm-inset: calc(var(--farm-stroke, 1px) + var(--farm-hover, 0px));
   z-index: -1;
-  inset: 2px 2px calc(var(--farm-ledge) + 2px);
+  inset: var(--farm-inset) var(--farm-inset) calc(var(--farm-ledge, 3px) + var(--farm-inset));
   background: var(--farm-face);
-  box-shadow: inset 0 2px #ffffff25, inset 0 -3px #00000024;
+  box-shadow: var(--farm-bevel, inset 0 2px #ffffff25, inset 0 -3px #00000024);
+}
+
+.farm-page :is(.btn-bouncy, .farm-fertilize):hover { filter: none; }
+.farm-page .btn-bouncy:hover:not(:focus-visible) { outline: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .farm-page .game-page :is(.btn-bouncy, .farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize):not(:disabled):hover {
+    --farm-hover: 1px;
+  }
 }
 
 .farm-page [role="tabpanel"] .farm-primary:enabled {
@@ -378,8 +401,6 @@
 }
 
 .farm-page [role="tabpanel"] .btn-bouncy:disabled::after { box-shadow: inset 0 2px #00000026; }
-.farm-page [role="tabpanel"] .btn-bouncy:hover:not(:focus-visible) { outline: none; }
-.farm-page [role="tabpanel"] .farm-secondary:enabled:hover { --farm-rim: var(--idle-accent); }
 
 .farm-actions {
   grid-column: 1 / -1;
@@ -397,8 +418,19 @@
   font-size: var(--type-ui);
 }
 
+.farm-price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+
+.farm-seed-meta .farm-price,
+.farm-page article .farm-price { color: var(--warning-text); }
+
 .farm-actions > button > span:not(.sr-only) {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: .65rem;
   margin-block-start: .15rem;
   font-size: var(--type-ui);
   font-weight: 650;
@@ -456,10 +488,10 @@
 }
 .farm-locked > summary::marker { color: var(--idle-accent); }
 .farm-locked[open] > summary { margin-block-end: .55rem; }
-.farm-locked > summary:hover { color: var(--foreground); }
 
 .farm-seed {
-  position: relative;
+  --farm-rim: var(--border-soft);
+  --farm-face: var(--surface-muted);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
@@ -468,15 +500,10 @@
   gap: .3rem .45rem;
   min-block-size: 44px;
   padding: .45rem .5rem;
-  border: 1px solid var(--border-soft);
-  border-radius: 7px;
-  corner-shape: notch;
-  background: var(--surface-muted);
   color: var(--foreground);
   font-size: var(--type-ui);
   text-align: center;
   text-wrap: wrap;
-  box-shadow: inset 0 2px #ffffff20, inset 0 -3px #0000001a, 0 3px var(--game-ink);
 }
 
 .farm-seed-art {
@@ -501,7 +528,6 @@
   line-height: var(--lh-snug);
 }
 
-.farm-seed-meta svg { inline-size: 1.05em; block-size: 1.05em; vertical-align: -.2em; }
 .farm-seed-picked {
   position: absolute;
   inset-block-start: .4rem;
@@ -518,18 +544,19 @@
 }
 
 .farm-seed:disabled {
-  border-style: dashed;
-  background: var(--surface);
+  --farm-face: var(--surface);
+  --farm-bevel: none;
+  --farm-ledge: 0px;
   color: var(--muted);
-  box-shadow: none;
 }
 
 .farm-seed:disabled .farm-seed-art { filter: saturate(.55); }
 
 .farm-seed[aria-pressed="true"] {
-  border-color: var(--game-gold);
-  background: var(--farm-selected);
-  box-shadow: inset 0 0 0 1px var(--game-gold), inset 0 -3px var(--game-gold), 0 3px var(--game-ink);
+  --farm-rim: var(--game-gold);
+  --farm-face: var(--farm-selected);
+  --farm-stroke: 2px;
+  --farm-bevel: inset 0 -2px var(--farm-rim);
 }
 
 .farm-seed[aria-pressed="true"] .farm-seed-art { background: color-mix(in srgb, var(--game-gold) 22%, var(--surface)); }
@@ -544,10 +571,6 @@
   .farm-crop-grid { gap: .45rem; }
 }
 
-.farm-page :is(.farm-tabs > button, .farm-seed, .farm-plot, .farm-plot-buy):enabled:hover {
-  border-color: var(--focus-ring);
-}
-
 /* An optional fertilizer action lives below its plot, never over the
    crop, growing meter or timer, even in a two-column phone layout. */
 .farm-plot-grid > div {
@@ -556,15 +579,31 @@
   row-gap: .45rem;
 }
 
-.farm-page .farm-plot,
-.farm-plot-buy {
+.farm-page .farm-plot {
+  --farm-rim: var(--border-soft);
   display: grid;
+  position: relative;
   inline-size: 100%;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--farm-rim);
   border-radius: 8px;
   corner-shape: notch;
   overflow: clip;
   box-shadow: 0 3px var(--game-ink);
+}
+
+/* The illustration touches the plot's edge. Trace its native notch
+   inside that same clipped box so the rim cannot cover a label. */
+@media (hover: hover) and (pointer: fine) {
+  .farm-plot:enabled:hover::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: -1px;
+    border: 2px solid var(--farm-rim);
+    border-radius: inherit;
+    corner-shape: inherit;
+    pointer-events: none;
+  }
 }
 
 .farm-plot-grid > div:has(.farm-fertilize) { grid-template-rows: 1fr auto; }
@@ -576,8 +615,8 @@
 }
 
 .farm-page .farm-plot[data-ripe] {
-  border-color: var(--idle-accent);
-  box-shadow: 0 0 0 1px var(--idle-accent), 0 3px var(--game-ink);
+  --farm-rim: var(--idle-accent);
+  box-shadow: 0 0 0 1px var(--farm-rim), 0 3px var(--game-ink);
 }
 
 .farm-page .farm-plot[data-growing] {
@@ -637,23 +676,21 @@
   min-block-size: 44px;
   gap: .25rem;
   padding: .3rem;
-  border: 1px solid var(--edge);
-  border-radius: 6px;
-  background: var(--farm-selected);
-  box-shadow: inset 0 2px #ffffff18, 0 2px var(--game-ink);
+  --farm-rim: var(--edge);
+  --farm-face: var(--farm-selected);
+  --farm-ledge: 2px;
   color: var(--warning-text);
   font: 800 var(--type-ui)/var(--lh-snug) var(--font-copy);
 }
 
-.farm-page .farm-fertilize:is(:hover, :focus-visible) { border-color: var(--game-gold); }
-
 .farm-plot-buy {
+  --farm-rim: var(--border-soft);
+  --farm-face: var(--surface-muted);
+  display: grid;
   place-content: center;
-  gap: .25rem;
+  gap: .25rem .75rem;
   min-block-size: 44px;
-  padding: .45rem;
-  border-style: dashed;
-  background: var(--surface-muted);
+  padding: .5rem;
   color: var(--foreground);
   font-size: var(--type-ui);
   font-weight: 700;
@@ -666,7 +703,7 @@
 @media (width < 500px) {
   .farm-plot-buy:nth-child(odd) { grid-column: 1 / -1; grid-auto-flow: column; align-items: center; }
 }
-.farm-plot-buy:disabled { color: var(--muted); box-shadow: none; }
+.farm-plot-buy:disabled { --farm-bevel: none; --farm-ledge: 0px; color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .persistent-game .farm-plot:disabled { transform: none; }
@@ -684,9 +721,10 @@
 }
 
 @media (forced-colors: active) {
-  .farm-page [role="tabpanel"] .btn-bouncy::before,
-  .farm-page [role="tabpanel"] .btn-bouncy::after { display: none; }
-  .farm-page [role="tabpanel"] .btn-bouncy { border: 1px solid ButtonText; }
+  .farm-page .game-page :is(.btn-bouncy, .farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize)::before,
+  .farm-page .game-page :is(.btn-bouncy, .farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize)::after { display: none; }
+  .farm-page .game-page :is(.btn-bouncy, .farm-tabs > button, .farm-seed, .farm-plot-buy, .farm-fertilize) { border: 1px solid ButtonText; }
+  .farm-tab-ready { background: Highlight; }
   .farm-page [role="tabpanel"] .farm-primary:enabled { border: 3px double Highlight; }
   .farm-page .game-page :is(.farm-hero:has(p), .idle-game-status, .farm-overview, .farm-seed-panel, .farm-plot-panel) {
     clip-path: none;

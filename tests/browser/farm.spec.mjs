@@ -15,6 +15,15 @@ function snapshot({ now = Date.now(), coins = 60, xp = 0, plot = null, stock = {
   };
 }
 
+async function expectControlsToFit(controls, width) {
+  const clipped = await controls.evaluateAll(nodes => nodes.filter(el => {
+    const box = el.getBoundingClientRect();
+    return box.left < -0.5 || box.right > innerWidth + 0.5 || box.width < 44 || box.height < 44
+      || el.scrollWidth > el.clientWidth + 1;
+  }).map(el => el.textContent));
+  expect(clipped, "Controls at " + width + "px").toEqual([]);
+}
+
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
@@ -51,7 +60,9 @@ test("Farma plants, grows across a reload, harvests and sells from the silo", as
   const plot = page.locator(".farm-plot").first();
   const coins = page.locator(".farm-wallet dd").first();
   const carrot = page.locator(".farm-seed").filter({ hasText: "Mrkev" });
+  await expect(carrot.locator(".farm-price")).toHaveText("8 mincí");
   await carrot.click();
+  await expect(page.locator(".farm-plant .farm-price")).toHaveText("48 mincí");
   await expect(carrot).toHaveAttribute("aria-pressed", "true");
   await plot.click();
   await expect.poll(() => actions).toEqual([{ action: "plant", crop: "carrot", plot: 0 }]);
@@ -66,6 +77,7 @@ test("Farma plants, grows across a reload, harvests and sells from the silo", as
   await expect.poll(() => actions[1]).toEqual({ action: "harvest", plot: 0 });
   await page.getByRole("tab", { name: "Sýpka" }).click();
   const sell = page.getByRole("button", { name: /Prodat vše/ });
+  await expect(sell).toContainText("17 mincí");
   await sell.click();
   await expect.poll(() => actions[2]).toEqual({ action: "sell", item: "all" });
   await expect(coins).toHaveText("69");
@@ -105,14 +117,19 @@ test.describe("Farma on touch screens", () => {
 
   test("harvest takes priority, then planting and a shortcut to the silo", async ({ page }) => {
     const posts = [];
+    const ripe = { crop: "wheat", plantedAt: Date.now() - 3 * 60_000 };
+    const field = snapshot({ plot: ripe });
+    field.state.plots[1] = ripe;
     await page.route(api, route => {
       if (route.request().method() === "POST") posts.push(route.request().postDataJSON());
-      const json = posts.length
-        ? snapshot({ stock: { wheat: 1 }, xp: 1 })
-        : snapshot({ plot: { crop: "wheat", plantedAt: Date.now() - 3 * 60_000 } });
-      return route.fulfill({ json });
+      return route.fulfill({ json: posts.length ? snapshot({ stock: { wheat: 2 }, xp: 2 }) : field });
     });
     await page.goto(farm);
+    const pole = page.locator(".farm-tabs").getByRole("tab").first();
+    await expect(pole).toHaveText("Pole");
+    await expect(pole).toHaveAccessibleName(/Pole.*Sklidit: 2/);
+    await expect(pole).toHaveAttribute("title", "Sklidit: 2");
+    await expect(pole.locator(".farm-tab-ready")).toBeVisible();
     const actions = page.locator(".farm-actions");
     // A repeat tap on Harvest must not plant seeds in the newly emptied field.
     const plant = actions.getByRole("button").nth(0);
@@ -133,6 +150,8 @@ test.describe("Farma on touch screens", () => {
     await expect.poll(() => posts).toEqual([{ action: "harvestAll" }]);
     await expect(harvest).toHaveAccessibleName(/^Sklidit/);
     await expect(harvest).toBeDisabled();
+    await expect(pole).toHaveAccessibleName("Pole");
+    await expect(pole.locator(".farm-tab-ready")).toHaveCount(0);
     await expect(plant).toHaveClass(/\bfarm-primary\b/);
     await expect(plant).toBeEnabled();
     await actions.locator(".farm-jump").tap();
@@ -149,7 +168,7 @@ test("Farma tabs support the keyboard and light theme controls fit narrow and wi
   await page.goto("/fr/stale-hry/farma");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   const tabs = page.locator(".farm-tabs").getByRole("tab");
-  await expect(tabs).toHaveCount(4);
+  await expect(tabs).toHaveCount(5);
   await tabs.first().press("End");
   await expect(tabs.last()).toBeFocused();
   await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
@@ -159,6 +178,23 @@ test("Farma tabs support the keyboard and light theme controls fit narrow and wi
   await expect(tabs.last()).toBeFocused();
   await tabs.last().press("Home");
   await expect(tabs.first()).toBeFocused();
+  const rim = button => button.evaluate(el => {
+    const edge = getComputedStyle(el, "::before");
+    return { color: getComputedStyle(el).getPropertyValue("--farm-rim").trim(), paint: edge.backgroundImage, cut: edge.clipPath };
+  });
+  for (const tab of [tabs.first(), tabs.nth(1)]) {
+    const before = await rim(tab);
+    expect(before.color).not.toBe("");
+    expect(before.cut).not.toBe("none");
+    await tab.hover();
+    await expect(tab).toHaveCSS("text-decoration-line", "none");
+    await expect(tab).toHaveCSS("filter", "none");
+    expect(await rim(tab)).toEqual(before);
+  }
+  for (const control of [page.locator(".farm-plant"), page.locator(".farm-help summary"), page.locator(".farm-locked summary")]) {
+    await control.hover();
+    await expect(control).toHaveCSS("text-decoration-line", "none");
+  }
   await page.locator(".farm-locked summary").click();
   await expect(page.locator(".farm-locked .farm-seed").first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
@@ -166,12 +202,7 @@ test("Farma tabs support the keyboard and light theme controls fit narrow and wi
   for (const width of [320, 360, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     const controls = page.locator(".farm-tabs button, .farm-seed, .farm-actions button, .farm-plot");
-    const clipped = await controls.evaluateAll(nodes => nodes.filter(el => {
-      const box = el.getBoundingClientRect();
-      return box.left < -0.5 || box.right > innerWidth + 0.5 || box.width < 44 || box.height < 44
-        || el.scrollWidth > el.clientWidth + 1;
-    }).map(el => el.textContent));
-    expect(clipped, "Controls at " + width + "px").toEqual([]);
+    await expectControlsToFit(controls, width);
     const actions = await page.locator(".farm-actions").boundingBox();
     const seeds = await page.locator(".farm-seed-panel").boundingBox();
     const plots = await page.locator(".farm-plot-panel").boundingBox();
@@ -180,3 +211,98 @@ test("Farma tabs support the keyboard and light theme controls fit narrow and wi
     else expect(seeds.x + seeds.width <= plots.x || plots.x + plots.width <= seeds.x).toBe(true);
   }
 });
+
+test("Farma keeps a Výzvy question across tab changes and applies the reward", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const posts = [];
+  const now = Date.now();
+  const game = {
+    started: true, progress: 1, nextChapter: 1, requirements: [1, 3, 5, 7, 9], boost: 0,
+    meta: { streak: 1, best: 2, shield: 0, hints: 1, boostUntil: 0, chapter: 0 },
+  };
+  const pending = {
+    game: "farm", kind: "quick", issuedAt: now, hidden: [], boss: null,
+    q: { prompt: "Kolik je 6 + 2?", options: ["7", "8", "9", "10"], course: "Matematika", weak: false },
+  };
+  const result = {
+    game: "farm", correct: true, correctIndex: 1, explanation: "6 + 2 = 8", boss: null,
+    reward: { coins: 12, xp: 2, points: 1 }, gained: { shield: false, hint: false },
+  };
+  await page.route(api, route => route.fulfill({ json: snapshot({ coins: posts.length === 2 ? 72 : 60 }) }));
+  await page.route("**/api/stale-hry/vyzvy*", route => {
+    const req = route.request();
+    if (req.url().endsWith("?board=farm")) return route.fulfill({ json: { rows: [] } });
+    if (req.method() === "POST") posts.push(req.postDataJSON());
+    return route.fulfill({ json: {
+      loggedIn: true, now, games: { farm: game }, accuracy: 0.75,
+      week: { endsAt: now + 86_400_000, score: 0, tier: 0, tiers: [] }, party: { groups: [] },
+      pending: posts.length === 1 ? pending : null, result: posts.length === 2 ? result : null,
+    } });
+  });
+  await page.goto(farm);
+  const tabs = page.locator(".farm-tabs");
+  const open = tabs.getByRole("tab", { name: "Výzvy" });
+  const challenges = page.locator(".farm-challenges");
+  await open.click();
+  const quiz = challenges.getByRole("tab", { name: "Kvíz" });
+  await quiz.press("ArrowRight");
+  await expect(challenges.getByRole("tab", { name: "Boss" })).toBeFocused();
+  await expect(quiz).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Enter");
+  await expect(challenges.getByText(/Hladová vrána/)).toBeVisible();
+  await challenges.getByRole("tab", { name: "Soutěž" }).click();
+  await expect(challenges.getByText("Zatím tu nikdo není.")).toBeVisible();
+
+  await quiz.click();
+  await challenges.getByRole("button", { name: /Dej mi otázku/ }).click();
+  const question = challenges.locator(".challenge-question");
+  await expect(question).toContainText(pending.q.prompt);
+  await expect(question).toHaveCSS("animation-name", "none");
+  await tabs.getByRole("tab", { name: "Pole" }).click();
+  await expect(question).toBeHidden();
+  await open.click();
+  await expect(question).toBeVisible();
+  await expectControlsToFit(challenges.locator("button:visible"), 360);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await question.getByRole("button", { name: "8", exact: true }).click();
+  const status = challenges.getByRole("status");
+  await expect(status).toContainText("Správně!");
+  await expect(status).toContainText("12 mincí");
+  await expect(status).not.toHaveCSS("animation-name", "none");
+  await expect(page.locator(".farm-wallet dd").first()).toHaveText("72");
+  expect(posts).toEqual([{ action: "ask", game: "farm" }, { action: "answer", choice: 1 }]);
+});
+
+for (const fallback of [false, true]) {
+  test("Farma keeps the exit reachable while scrolling in " + (fallback ? "fallback" : "native") + " fullscreen", async ({ page }) => {
+    await page.setViewportSize(fallback ? { width: 320, height: 640 } : { width: 1280, height: 720 });
+    if (fallback) await page.addInitScript(() => {
+      Object.defineProperty(Element.prototype, "requestFullscreen", { value: undefined, configurable: true });
+    });
+    await page.route(api, route => route.fulfill({ json: snapshot() }));
+    await page.goto(farm);
+    const frame = page.locator(".farm-page .fs-frame");
+    const enter = frame.getByRole("button", { name: "Celá obrazovka" });
+    const exit = frame.getByRole("button", { name: "Zavřít celou obrazovku" });
+    const animals = frame.getByRole("tab", { name: "Zvířata" });
+    await animals.click();
+    await enter.click();
+    await expect(exit).toBeVisible();
+    await expect(frame).toHaveClass(/\bis-fs\b/);
+    if (fallback) await expect(frame).toHaveClass(/is-fs-fallback/);
+    else await expect.poll(() => frame.evaluate(el => document.fullscreenElement === el)).toBe(true);
+
+    const pane = frame.locator(".fs-bar + div");
+    const last = pane.getByRole("tabpanel", { name: "Zvířata" }).getByRole("article").last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport();
+    expect(await pane.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    await expect(exit).toBeInViewport({ ratio: 0.95 });
+    if (fallback) await page.keyboard.press("Escape");
+    else await exit.click();
+    await expect(enter).toBeVisible();
+    await expect(frame).not.toHaveClass(/\bis-fs\b/);
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true);
+    await expect(animals).toHaveAttribute("aria-selected", "true");
+  });
+}

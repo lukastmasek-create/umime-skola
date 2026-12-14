@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { fillTokens, getChallengeText } from "@/i18n/challenge";
+import { getFarmText } from "@/i18n/farm";
+import { authEntryHref } from "@/lib/auth-next";
 import { BOSS_LIVES, BOSS_QUESTIONS, CHAPTERS, FAST_MS, MAX_HINTS, MAX_SHIELDS, comboMultiplier, type ChGame } from "@/lib/idle/challenge";
 import type { Locale } from "@/i18n/config";
 import { EmojiText, Ico } from "./eco-icons";
@@ -69,6 +71,7 @@ const ICON: Record<ChGame, string> = { farm: "🌾", city: "🏙️", base: "�
 
 export function ChallengePanel({ game, locale, onChange }: { game: ChGame; locale: Locale; onChange?: () => void }) {
   const t = getChallengeText(locale);
+  const isFarm = game === "farm";
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [tab, setTab] = useState<Tab>("quiz");
   const [focusedTab, setFocusedTab] = useState<Tab | null>(null);
@@ -80,6 +83,16 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
   const [board, setBoard] = useState<Board | null>(null);
   const [now, setNow] = useState(0);
   const [giftTo, setGiftTo] = useState("");
+  const stage = useRef<HTMLDivElement>(null);
+  const moveFocus = useRef(false);
+
+  // Only move focus after an explicit turn, never on a background load or a tab switch.
+  useEffect(() => {
+    if (!moveFocus.current || busy) return;
+    moveFocus.current = false;
+    const target = stage.current;
+    if (target?.getClientRects().length && document.activeElement === document.body) target.focus();
+  }, [busy, result]);
 
   const say = useCallback((text: string, ok = false) => setMessage({ text, ok }), []);
   const errorText = useCallback((code?: string) => t.errors[code ?? "unavailable"] ?? t.errors.unavailable, [t]);
@@ -133,6 +146,9 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           if (res.status === 409) await refresh();
           return null;
         }
+        if (isFarm && (body.action === "ask" || body.action === "boss" || body.action === "answer")) {
+          moveFocus.current = true;
+        }
         setLoad({ state: "ready", data });
         return data as Snapshot & { result?: Omit<Result, "choice">; claimed?: Reward & { rank?: number }; received?: { game: ChGame; amount: number } };
       } catch {
@@ -142,18 +158,21 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
         setBusy(false);
       }
     },
-    [busy, errorText, refresh, say],
+    [busy, isFarm, errorText, refresh, say],
   );
 
+  if (isFarm && (load.state === "loading" || load.state === "error")) {
+    return <p className="farm-challenges challenge-state" role="status">{load.state === "loading" ? t.loading : t.unavailable}</p>;
+  }
   if (load.state === "loading") return <div className="card mt-6 h-40 animate-pulse bg-[var(--surface-muted)]" aria-label={t.loading} />;
   if (load.state === "guest") {
     return (
-      <section className="card mt-6 p-5">
+      <section className={isFarm ? "farm-challenges challenge-state" : "card mt-6 p-5"}>
         <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-          <Ico e={ICON[game]} /> {t.title}
+          {!isFarm && <Ico e={ICON[game]} />} {t.title}
         </h2>
         <p className="mt-1 login-prompt-text">{t.loginRequired}</p>
-        <Link href={`/${locale}/prihlaseni`} className="mt-3 login-prompt-action">
+        <Link href={isFarm ? authEntryHref(locale, "prihlaseni", { next: `/${locale}/stale-hry/farma` }) : `/${locale}/prihlaseni`} className="mt-3 login-prompt-action">
           {({ cs: "Přihlásit se", en: "Log in", de: "Anmelden", ru: "Войти", uk: "Увійти", ja: "ログイン", es: "Iniciar sesión", fr: "Se connecter" } as const)[locale]}
         </Link>
       </section>
@@ -195,26 +214,33 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
   };
 
   const timeLeft = mine ? Math.max(0, FAST_MS - (clock - mine.issuedAt)) : 0;
+  const stageProps = isFarm ? { ref: stage, tabIndex: -1 } : {};
+  const primaryAction = isFarm ? "btn-bouncy farm-primary" : "btn-bouncy bg-[var(--brand-fill)] font-bold text-white";
 
   const questionCard = (p: Pending) => (
-    <div className="rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4">
+    <div
+      {...stageProps}
+      role={isFarm ? "group" : undefined}
+      aria-labelledby={isFarm ? `${tabsId}-prompt` : undefined}
+      className="challenge-surface challenge-question rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface)] p-4"
+    >
       {p.boss && (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm font-bold">
           <span>
             {t.chapterLabel.replace("{n}", String(p.boss.chapter))} · {chapters[p.boss.chapter - 1]?.name}
           </span>
           <span>{fillTokens(t.bossQuestion, { i: Math.min(BOSS_QUESTIONS, p.boss.idx + 1), n: BOSS_QUESTIONS })}</span>
-          <span aria-label={t.lives}>{Array.from({ length: BOSS_LIVES }, (_, i) => <Ico key={i} e={i < p.boss!.lives ? "❤" : "🖤"} />)}</span>
+          <span role={isFarm ? "img" : undefined} aria-label={isFarm ? `${t.lives}: ${p.boss.lives}/${BOSS_LIVES}` : t.lives}>{Array.from({ length: BOSS_LIVES }, (_, i) => <Ico key={i} e={i < p.boss!.lives ? "❤" : "🖤"} />)}</span>
         </div>
       )}
       {intro && p.boss && <p className="mb-3 rounded-lg bg-[var(--surface-muted)] p-3 text-sm italic text-[var(--muted)]">{intro}</p>}
-      <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--muted)]">
+      <div className="challenge-course mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--muted)]">
         <span>{fillTokens(t.course, { n: p.q.course })}</span>
         {p.q.weak && <span className="pill bg-[var(--accent-pink)] px-2 py-0.5 text-white">{t.weakBadge}</span>}
         {timeLeft > 0 && <span className="pill accent-fill px-2 py-0.5"><Ico e="⚡" /> {t.fastBadge} · {fillTokens(t.seconds, { n: Math.ceil(timeLeft / 1000) })}</span>}
       </div>
-      <p className="mb-3 text-lg font-bold">{p.q.prompt}</p>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <p id={`${tabsId}-prompt`} className="challenge-prompt mb-3 text-lg font-bold">{p.q.prompt}</p>
+      <div className="challenge-options grid gap-2 sm:grid-cols-2">
         {p.q.options.map((o, i) => {
           const hidden = p.hidden.includes(i);
           return (
@@ -223,8 +249,9 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
               type="button"
               disabled={busy || hidden}
               onClick={() => void answer(i)}
-              className={`rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2.5 text-left text-sm font-semibold hover:bg-[var(--brand-50)] disabled:opacity-40 ${hidden ? "line-through" : ""}`}
+              className={`challenge-answer rounded-xl border-2 border-[var(--edge)] bg-[var(--surface)] px-3 py-2.5 text-left text-sm font-semibold hover:bg-[var(--brand-50)] disabled:opacity-40 ${hidden ? "line-through" : ""}`}
             >
+              {isFarm && <span aria-hidden="true">{String.fromCharCode(65 + i)}</span>}
               {o}
             </button>
           );
@@ -235,11 +262,11 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           type="button"
           disabled={busy || g.meta.hints < 1 || p.hidden.length > 0}
           onClick={() => void post({ action: "hint" })}
-          className="btn-bouncy accent-fill px-3 py-1.5 text-sm font-bold disabled:opacity-40"
+          className={isFarm ? "btn-bouncy farm-secondary" : "btn-bouncy accent-fill px-3 py-1.5 text-sm font-bold disabled:opacity-40"}
         >
-          <Ico e="💡" /> {t.useHint} ({g.meta.hints})
+          {!isFarm && <Ico e="💡" />} {t.useHint} ({g.meta.hints})
         </button>
-        <button type="button" disabled={busy} onClick={() => void post({ action: "abort" })} className="btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold">
+        <button type="button" disabled={busy} onClick={() => void post({ action: "abort" })} className={isFarm ? "btn-bouncy farm-secondary" : "btn-bouncy bg-[var(--surface)] px-3 py-1.5 text-sm font-bold"}>
           {t.giveUp}
         </button>
       </div>
@@ -249,13 +276,13 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
   const rewardLine = (r: Reward) => fillTokens(t.reward, { coins: r.coins.toLocaleString(locale), unit, xp: r.xp, points: r.points });
 
   const resultCard = (r: Result) => (
-    <div className={`rounded-2xl border-2 p-4 ${r.correct ? "border-[var(--accent-green)] bg-[var(--accent-green)]/10" : "border-[var(--accent-pink)] bg-[var(--accent-pink)]/10"}`} role="status">
-      <p className="text-lg font-extrabold">
+    <div {...stageProps} data-tone={isFarm ? (r.correct ? "success" : "retry") : undefined} className={`challenge-surface challenge-result rounded-2xl border-2 p-4 ${r.correct ? "border-[var(--accent-green)] bg-[var(--accent-green)]/10" : "border-[var(--accent-pink)] bg-[var(--accent-pink)]/10"}`} role="status">
+      <p className="challenge-verdict text-lg font-extrabold">
         <EmojiText text={r.correct ? `✅ ${t.correct}` : `❌ ${t.wrong}`} /> {r.fast && <span className="text-sm"><Ico e="⚡" /> {t.fastBadge}</span>}
       </p>
       {r.shielded && <p className="text-sm font-semibold"><Ico e="🛡" /> {t.shieldSaved}</p>}
       {r.explanation && <p className="mt-1 text-sm text-[var(--muted)]">{r.explanation}</p>}
-      {(r.reward.coins > 0 || r.reward.xp > 0 || r.reward.points > 0) && <p className="mt-2 font-bold">{rewardLine(r.reward)}</p>}
+      {(r.reward.coins > 0 || r.reward.xp > 0 || r.reward.points > 0) && <p className="challenge-reward mt-2 font-bold">{rewardLine(r.reward)}</p>}
       {r.gained.shield && <p className="text-sm font-semibold"><Ico e="🛡" /> {t.gainedShield}</p>}
       {r.gained.hint && <p className="text-sm font-semibold"><Ico e="💡" /> {t.gainedHint}</p>}
       {r.boss?.done && (
@@ -268,17 +295,20 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
       <button
         type="button"
         onClick={() => {
+          if (isFarm && r.boss && !r.boss.done) moveFocus.current = true;
           dismissResult();
           if (!r.boss && !data.pending) void startQuick();
         }}
-        className="btn-bouncy mt-3 bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white"
+        className={`${primaryAction} mt-3 px-4 py-2 text-sm`}
       >
         {r.boss && !r.boss.done ? t.next : r.boss ? "OK" : t.next}
       </button>
     </div>
   );
 
-  const stat = (label: string) => <span className="pill bg-[var(--surface-muted)] px-3 py-1 text-xs font-bold"><EmojiText text={label} /></span>;
+  const stat = (icon: string, label: string) => isFarm
+    ? <span>{label}</span>
+    : <span className="pill bg-[var(--surface-muted)] px-3 py-1 text-xs font-bold"><EmojiText text={`${icon} ${label}`} /></span>;
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "quiz", label: t.tabs.quiz },
@@ -289,16 +319,27 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
   const weekEnd = Math.max(0, data.week.endsAt - clock);
   const days = Math.floor(weekEnd / 86_400_000);
   const hours = Math.floor((weekEnd % 86_400_000) / 3_600_000);
+  const bossTurn = tab === "boss" && (result?.game === game && result.boss ? resultCard(result) : mine?.boss ? questionCard(mine) : null);
 
   return (
-    <section className="card mt-6 p-4 sm:p-5" aria-label={t.title}>
-      <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        <Ico e={ICON[game]} /> {t.title}
-      </h2>
-      <p className="mb-3 text-sm text-[var(--muted)]">{t.subtitle}</p>
+    <section className={isFarm ? "farm-challenges" : "card mt-6 p-4 sm:p-5"} aria-label={t.title}>
+      {isFarm ? (
+        <header className="challenge-heading">
+          <h2>{t.title}</h2>
+          <details className="challenge-help">
+            <summary>{getFarmText(locale).howToPlay}</summary>
+            <p className="challenge-intro">{t.subtitle}</p>
+          </details>
+        </header>
+      ) : <>
+        <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          <Ico e={ICON[game]} /> {t.title}
+        </h2>
+        <p className="mb-3 text-sm text-[var(--muted)]">{t.subtitle}</p>
+      </>}
 
       <div
-        className="mb-4 flex flex-wrap gap-1.5"
+        className="challenge-tabs mb-4 flex flex-wrap gap-1.5"
         role="tablist"
         aria-label={t.title}
         onBlur={(event) => {
@@ -328,7 +369,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
               // Competition fetches standings only when explicitly selected.
               event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
             }}
-            className={`rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${tab === x.id ? "border-[var(--edge)] accent-fill" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"}`}
+            className={isFarm ? "challenge-tab" : `rounded-lg border-2 px-3.5 py-1.5 text-sm font-semibold ${tab === x.id ? "border-[var(--edge)] accent-fill" : "border-transparent text-[var(--muted)] hover:border-[var(--edge)]"}`}
           >
             {x.label}
           </button>
@@ -336,12 +377,12 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
       </div>
 
       {message && (
-        <p role="status" className={`mb-3 rounded-lg px-3 py-2 text-sm font-semibold ${message.ok ? "bg-[var(--accent-green)]/20" : "bg-[var(--accent-pink)]/20"}`}>
+        <p role="status" data-tone={isFarm ? (message.ok ? "success" : "retry") : undefined} className={`challenge-message mb-3 rounded-lg px-3 py-2 text-sm font-semibold ${message.ok ? "bg-[var(--accent-green)]/20" : "bg-[var(--accent-pink)]/20"}`}>
           {message.text}
         </p>
       )}
       {otherPending && (
-        <p className="mb-3 rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-sm">
+        <p className="challenge-pending mb-3 rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-sm">
           <Ico e={ICON[otherPending.game]} /> {t.errors.pending}
         </p>
       )}
@@ -351,30 +392,34 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
         role="tabpanel"
         aria-labelledby={`${tabsId}-tab-quiz`}
         hidden={tab !== "quiz"}
+        className="challenge-quiz"
         tabIndex={0}
       >
         {tab === "quiz" && <>
-          <div className="mb-3 flex flex-wrap gap-2">
-            {stat(`🔥 ${fillTokens(t.streak, { n: g.meta.streak })} (${fillTokens(t.best, { n: g.meta.best })})`)}
-            {stat(`✖️ ${fillTokens(t.multiplier, { n: comboMultiplier(g.meta.streak).toFixed(1) })}`)}
-            {stat(`🛡️ ${fillTokens(t.shields, { n: `${g.meta.shield}/${MAX_SHIELDS}` })}`)}
-            {stat(`💡 ${fillTokens(t.hints, { n: `${g.meta.hints}/${MAX_HINTS}` })}`)}
-            {stat(`🎯 ${fillTokens(t.accuracy, { n: Math.round(data.accuracy * 100) })}`)}
+          <div className="challenge-stats mb-3 flex flex-wrap gap-2">
+            {stat("🔥", `${fillTokens(t.streak, { n: g.meta.streak })} (${fillTokens(t.best, { n: g.meta.best })})`)}
+            {stat("✖️", fillTokens(t.multiplier, { n: comboMultiplier(g.meta.streak).toFixed(1) }))}
+            {stat("🛡️", fillTokens(t.shields, { n: `${g.meta.shield}/${MAX_SHIELDS}` }))}
+            {stat("💡", fillTokens(t.hints, { n: `${g.meta.hints}/${MAX_HINTS}` }))}
+            {stat("🎯", fillTokens(t.accuracy, { n: Math.round(data.accuracy * 100) }))}
           </div>
-          <p className="mb-3 text-sm font-semibold">
-            <EmojiText text={boostLeft > 0 && g.boost > 0 ? `⚡ ${fillTokens(t.boost, { n: Math.round(g.boost * 100), m: boostLeft })}` : t.noBoost} />
+          <p className="challenge-boost mb-3 text-sm font-semibold">
+            {boostLeft > 0 && g.boost > 0 ? (
+              <>{!isFarm && <Ico e="⚡" />} {fillTokens(t.boost, { n: Math.round(g.boost * 100), m: boostLeft })}</>
+            ) : t.noBoost}
           </p>
           {!g.started ? (
-            <p className="rounded-lg bg-[var(--surface-muted)] p-3 text-sm">{t.needsGame}</p>
+            <p className="challenge-surface rounded-lg bg-[var(--surface-muted)] p-3 text-sm">{t.needsGame}</p>
           ) : result && result.game === game && !result.boss ? (
             resultCard(result)
           ) : mine && !mine.boss ? (
             questionCard(mine)
           ) : (
-            <div>
+            <div className="challenge-surface challenge-start">
+              {isFarm && <h3>{t.quickTitle}</h3>}
               <p className="mb-3 text-sm text-[var(--muted)]">{t.quickHint}</p>
-              <button type="button" disabled={busy || !!pending} onClick={() => void startQuick()} className="btn-bouncy bg-[var(--brand-fill)] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-45">
-                <Ico e="❓" /> {t.ask}
+              <button type="button" disabled={busy || !!pending} onClick={() => void startQuick()} className={`${primaryAction} px-5 py-2.5 text-sm disabled:opacity-45`}>
+                {!isFarm && <Ico e="❓" />} {t.ask}
               </button>
               <p className="mt-3 text-xs text-[var(--faint)]">{t.adaptive}</p>
             </div>
@@ -387,30 +432,39 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
         role="tabpanel"
         aria-labelledby={`${tabsId}-tab-boss`}
         hidden={tab !== "boss"}
+        className="challenge-boss"
         tabIndex={0}
       >
         {tab === "boss" && <>
           <h3 className="mb-2 font-bold">{t.bossTitle}</h3>
-          <ol className="mb-4 grid gap-2">
+          {isFarm && bossTurn}
+          <ol className="challenge-chapters mb-4 grid gap-2">
             {chapters.map((c, i) => {
               const n = i + 1;
               const done = g.meta.chapter >= n;
               const next = g.nextChapter === n;
               const ready = next && g.progress >= (g.requirements[i] ?? Infinity);
+              const showAction = next && !mine && !result?.boss;
+              const needsLevel = showAction && (!ready || !g.started);
               return (
-                <li key={n} className={`rounded-xl border-2 p-3 ${done ? "border-[var(--accent-green)] bg-[var(--accent-green)]/10" : next ? "border-[var(--edge)]" : "border-transparent bg-[var(--surface-muted)] opacity-70"}`}>
+                <li
+                  key={n}
+                  aria-current={isFarm && next ? "step" : undefined}
+                  data-step={done ? "done" : !next ? "locked" : ready && g.started ? "ready" : "next"}
+                  className={isFarm ? "challenge-surface" : `rounded-xl border-2 p-3 ${done ? "border-[var(--accent-green)] bg-[var(--accent-green)]/10" : next ? "border-[var(--edge)]" : "border-transparent bg-[var(--surface-muted)] opacity-70"}`}
+                >
                   <p className="flex items-center justify-between gap-2 text-sm font-extrabold">
                     <span>
                       <Ico e={done ? "✅" : next ? "⚔️" : "🔒"} /> {t.chapterLabel.replace("{n}", String(n))}: {c.name}
                     </span>
-                    {!done && <span className="text-xs font-semibold text-[var(--muted)]">{fillTokens(t.need[game], { n: g.requirements[i] })}</span>}
+                    {!done && !(isFarm && needsLevel) && <span className="text-xs font-semibold text-[var(--muted)]">{fillTokens(t.need[game], { n: g.requirements[i] })}</span>}
                   </p>
                   <p className="mt-1 text-sm text-[var(--muted)]">{done ? c.win : c.intro}</p>
-                  {next && !mine && !(result?.boss) && (
+                  {showAction && (
                     <div className="mt-2">
                       {ready && g.started ? (
-                        <button type="button" disabled={busy || !!pending} onClick={() => void startBoss()} className="btn-bouncy bg-[var(--brand-fill)] px-4 py-2 text-sm font-bold text-white disabled:opacity-45">
-                          <Ico e="⚔" /> {t.fight}
+                        <button type="button" disabled={busy || !!pending} onClick={() => void startBoss()} className={`${primaryAction} px-4 py-2 text-sm disabled:opacity-45`}>
+                          {!isFarm && <Ico e="⚔" />} {t.fight}
                         </button>
                       ) : (
                         <p className="text-xs font-semibold text-[var(--faint)]">{fillTokens(t.locked, { n: fillTokens(t.need[game], { n: g.requirements[i] }) })}</p>
@@ -422,7 +476,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
             })}
           </ol>
           {g.meta.chapter >= CHAPTERS && <p className="mb-3 font-bold">{t.allDone}</p>}
-          {result && result.game === game && result.boss ? resultCard(result) : mine?.boss ? questionCard(mine) : null}
+          {!isFarm && bossTurn}
         </>}
       </div>
 
@@ -431,20 +485,20 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
         role="tabpanel"
         aria-labelledby={`${tabsId}-tab-compete`}
         hidden={tab !== "compete"}
-        className={tab === "compete" ? "grid gap-5" : undefined}
+        className={tab === "compete" ? "challenge-competition grid gap-5" : undefined}
         tabIndex={0}
       >
         {tab === "compete" && <>
-          <div>
-            <h3 className="mb-2 font-bold"><Ico e="🏆" /> {t.boardTitle}</h3>
+          <div className="challenge-surface challenge-board">
+            <h3 className="mb-2 font-bold">{!isFarm && <Ico e="🏆" />} {t.boardTitle}</h3>
             {!board ? (
-              <div className="h-20 animate-pulse rounded-xl bg-[var(--surface-muted)]" />
+              isFarm ? <p role="status">{t.loading}</p> : <div className="h-20 animate-pulse rounded-xl bg-[var(--surface-muted)]" />
             ) : board.rows.length === 0 ? (
               <p className="text-sm text-[var(--muted)]">{t.boardEmpty}</p>
             ) : (
               <ol className="grid gap-1.5">
                 {board.rows.map((r, i) => (
-                  <li key={r.id} className={`flex items-center gap-3 rounded-xl border-2 px-3 py-1.5 text-sm ${r.me ? "border-[var(--edge)] bg-[var(--accent-yellow)]/40" : "border-transparent bg-[var(--surface-muted)]"}`}>
+                  <li key={r.id} data-me={r.me || undefined} className={`flex items-center gap-3 rounded-xl border-2 px-3 py-1.5 text-sm ${r.me ? "border-[var(--edge)] bg-[var(--accent-yellow)]/40" : "border-transparent bg-[var(--surface-muted)]"}`}>
                     <span className="w-6 text-center font-extrabold">{i + 1}.</span>
                     <Avatar id={r.avatar} size={28} />
                     <span className="min-w-0 flex-1 truncate font-semibold">
@@ -458,14 +512,14 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
             {board?.rank && <p className="mt-2 text-sm font-semibold">{fillTokens(t.boardMine, { n: board.rank })} <span className="font-normal text-[var(--muted)]">({t.boardUnit})</span></p>}
           </div>
 
-          <div>
-            <h3 className="mb-1 font-bold"><Ico e="🗓" /> {t.weekTitle}</h3>
+          <div className="challenge-surface challenge-week">
+            <h3 className="mb-1 font-bold">{!isFarm && <Ico e="🗓" />} {t.weekTitle}</h3>
             <p className="text-sm font-semibold">
               {fillTokens(t.weekScore, { n: data.week.score })} · {fillTokens(t.weekEnds, { d: days, h: hours })}
             </p>
-            <div className="my-2 grid gap-1.5 sm:grid-cols-3">
+            <div className="challenge-tiers my-2 grid gap-1.5 sm:grid-cols-3">
               {data.week.tiers.map((x, i) => (
-                <div key={x.id} className={`rounded-xl border-2 p-2 text-sm ${data.week.tier > i ? "border-[var(--accent-green)] bg-[var(--accent-green)]/10" : "border-[var(--edge)]"}`}>
+                <div key={x.id} data-earned={data.week.tier > i || undefined} className={`rounded-xl border-2 p-2 text-sm ${data.week.tier > i ? "border-[var(--accent-green)] bg-[var(--accent-green)]/10" : "border-[var(--edge)]"}`}>
                   <p className="font-extrabold">
                     <Ico e={data.week.tier > i ? "✅" : "🎯"} /> {t.tier[x.id]} · {x.score}
                   </p>
@@ -475,7 +529,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
             </div>
             <p className="text-xs text-[var(--faint)]">{t.weekHow}</p>
             {data.lastWeek && data.lastWeek.score > 0 && (
-              <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-[var(--surface-muted)] p-3 text-sm">
+              <div className="challenge-prize mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-[var(--surface-muted)] p-3 text-sm">
                 <span className="font-semibold">
                   {fillTokens(t.lastWeek, { n: data.lastWeek.score })}
                   {data.lastWeek.rank > 0 && ` · ${fillTokens(t.lastWeekRank, { n: data.lastWeek.rank })}`}
@@ -483,6 +537,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                 {data.lastWeek.reward.points > 0 || data.lastWeek.reward.xp > 0 ? (
                   <button
                     type="button"
+                    data-claimed={data.lastWeek.claimed || undefined}
                     disabled={busy || data.lastWeek.claimed}
                     onClick={async () => {
                       const out = await post({ action: "claimWeek" });
@@ -491,7 +546,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                         onChange?.();
                       }
                     }}
-                    className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
+                    className={`${primaryAction} px-3 py-1.5 text-sm disabled:opacity-45`}
                   >
                     {data.lastWeek.claimed ? t.claimed : `${t.claim} (${fillTokens(t.tierReward, { points: data.lastWeek.reward.points, xp: data.lastWeek.reward.xp })})`}
                   </button>
@@ -500,21 +555,22 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
             )}
           </div>
 
-          <div>
-            <h3 className="mb-2 font-bold"><Ico e="👥" /> {t.partyTitle}</h3>
+          <div className="challenge-surface challenge-party">
+            <h3 className="mb-2 font-bold">{!isFarm && <Ico e="👥" />} {t.partyTitle}</h3>
             {data.party.groups.length === 0 ? (
               <p className="text-sm text-[var(--muted)]">{t.partyEmpty}</p>
             ) : (
               <div className="grid gap-4">
                 {data.party.groups.map((p) => (
-                  <div key={p.id} className="rounded-xl border-2 border-[var(--edge)] p-3">
+                  <div key={p.id} className="challenge-group rounded-xl border-2 border-[var(--edge)] p-3">
                     <p className="font-extrabold">{fillTokens(t.partyOrder, { name: p.name })}</p>
-                    <div className="my-2 h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]" role="progressbar" aria-valuenow={Math.min(p.score, p.target)} aria-valuemax={p.target}>
+                    <div className="my-2 h-3 overflow-hidden rounded-full border-2 border-[var(--edge)] bg-[var(--surface-muted)]" role="progressbar" aria-label={isFarm ? fillTokens(t.partyOrder, { name: p.name }) : undefined} aria-valuenow={Math.min(p.score, p.target)} aria-valuemax={p.target}>
                       <div className="h-full bg-[var(--accent-green)]" style={{ width: `${Math.min(100, (p.score / p.target) * 100)}%` }} />
                     </div>
                     <p className="text-sm">{fillTokens(t.partyProgress, { n: p.score, m: p.target })} · {fillTokens(t.partyReward, { n: data.party.orderPoints })}</p>
                     <button
                       type="button"
+                      data-claimed={p.claimed || undefined}
                       disabled={busy || p.claimed || p.score < p.target}
                       onClick={async () => {
                         const out = await post({ action: "claimParty", group: p.id });
@@ -523,7 +579,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                           onChange?.();
                         }
                       }}
-                      className="btn-bouncy mt-2 bg-[var(--brand-fill)] px-3 py-1.5 text-sm font-bold text-white disabled:opacity-45"
+                      className={`${primaryAction} mt-2 px-3 py-1.5 text-sm disabled:opacity-45`}
                     >
                       {p.claimed ? t.claimed : t.claim}
                     </button>
@@ -549,8 +605,8 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
           </div>
 
           {data.party.groups.length > 0 && (
-            <div>
-              <h3 className="mb-1 font-bold"><Ico e="🎁" /> {t.giftsTitle}</h3>
+            <div className="challenge-surface challenge-gifts">
+              <h3 className="mb-1 font-bold">{!isFarm && <Ico e="🎁" />} {t.giftsTitle}</h3>
               <p className="mb-2 text-sm text-[var(--muted)]">{fillTokens(t.giftsHint, { n: data.gifts.left })}</p>
               {data.party.friends.length > 0 && (
                 <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -577,7 +633,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                           onChange?.();
                         }
                       }}
-                      className="btn-bouncy accent-fill px-3 py-1.5 text-sm font-bold disabled:opacity-45"
+                      className={isFarm ? "btn-bouncy farm-secondary" : "btn-bouncy accent-fill px-3 py-1.5 text-sm font-bold disabled:opacity-45"}
                     >
                       {t.giftSend} {amount.toLocaleString(locale)} {unit}
                     </button>
@@ -604,7 +660,7 @@ export function ChallengePanel({ game, locale, onChange }: { game: ChGame; local
                             onChange?.();
                           }
                         }}
-                        className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1 text-xs font-bold text-white disabled:opacity-45"
+                        className={`${primaryAction} px-3 py-1 text-xs disabled:opacity-45`}
                       >
                         {t.claim}
                       </button>

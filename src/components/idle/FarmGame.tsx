@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { getChallengeText } from "@/i18n/challenge";
 import { eventLabel } from "@/i18n/events";
 import { getFarmText } from "@/i18n/farm";
 import { authEntryHref } from "@/lib/auth-next";
@@ -51,7 +52,7 @@ import {
 import type { EventInfo } from "@/components/idle/EventPill";
 import { ChallengePanel } from "@/components/idle/ChallengePanel";
 import type { Locale } from "@/i18n/config";
-import { EmojiText, Ico } from "./eco-icons";
+import { Ico } from "./eco-icons";
 import { VoxelBurst } from "./VoxelBurst";
 
 type Payload = {
@@ -65,7 +66,7 @@ type Payload = {
 };
 type View = { data: Payload; receivedAt: number };
 type Load = "loading" | "login" | "unavailable" | "ready";
-type Tab = "field" | "animals" | "silo" | "orders";
+type Tab = "field" | "animals" | "silo" | "orders" | "challenges";
 type Local = (state: FarmState, now: number, bonus: number) => ActionResult;
 
 type Mutation = {
@@ -356,14 +357,15 @@ export function FarmGame({ locale }: { locale: Locale }) {
     bonuses?.boost && fill(t.bonusBoost, { n: Math.round(bonuses.boost * 100) }),
   ].filter((source) => typeof source === "string");
 
-  const badge = (n: number) =>
-    n > 0 ? <span className="ml-1.5 rounded-full bg-[var(--accent-500)] px-1.5 py-0.5 text-xs font-bold text-[#28182d]">{n}</span> : null;
+  const challenge = getChallengeText(locale);
+  const coins = (n: number) => `${n.toLocaleString(locale)} ${challenge.currency.farm}`;
 
-  const tabs: { id: Tab; label: string; n: number }[] = [
-    { id: "field", label: t.tabs.field, n: ripeCount },
-    { id: "animals", label: t.tabs.animals, n: readyAnimals },
-    { id: "silo", label: t.tabs.silo, n: 0 },
-    { id: "orders", label: t.tabs.orders, n: deliverable },
+  const tabs: { id: Tab; label: string; ready?: string }[] = [
+    { id: "field", label: t.tabs.field, ready: ripeCount ? `${t.harvest}: ${ripeCount}` : undefined },
+    { id: "animals", label: t.tabs.animals, ready: readyAnimals ? fill(t.collect, { n: readyAnimals }) : undefined },
+    { id: "silo", label: t.tabs.silo },
+    { id: "orders", label: t.tabs.orders, ready: deliverable ? `${t.deliver}: ${deliverable}` : undefined },
+    { id: "challenges", label: challenge.title },
   ];
 
   function focusTab(id: Tab) {
@@ -401,7 +403,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             <span>{fill(t.levelNeeded, { n: c.level })}</span>
           ) : (
             <>
-              <span><Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{seedPrice(state, c.id)}</span>
+              <span className="farm-price">{coins(seedPrice(state, c.id))}</span>
               <span>{formatLeft(growMs(c.id, learningBonus), t)}</span>
             </>
           )}
@@ -468,6 +470,8 @@ export function FarmGame({ locale }: { locale: Locale }) {
             id={`${tabsId}-tab-${x.id}`}
             aria-controls={`${tabsId}-panel-${x.id}`}
             aria-selected={tab === x.id}
+            aria-label={x.ready ? `${x.label} · ${x.ready}` : undefined}
+            title={x.ready}
             tabIndex={tab === x.id ? 0 : -1}
             onClick={() => setTab(x.id)}
             onKeyDown={(event) => {
@@ -483,7 +487,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
             }}
           >
             {x.label}
-            {badge(x.n)}
+            {x.ready && <span className="farm-tab-ready" aria-hidden="true" />}
           </button>
         ))}
       </div>
@@ -499,8 +503,8 @@ export function FarmGame({ locale }: { locale: Locale }) {
             >
               {t.plantAll}
               <span>
-                {plantCount > 0 && `${plantCount}× `}{selectedCrop}
-                {plantCount > 0 && <> · <Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{plantCount * price}</>}
+                <span>{plantCount > 0 && `${plantCount}× `}{selectedCrop}</span>{" "}
+                {plantCount > 0 && <span className="farm-price">{coins(plantCount * price)}</span>}
               </span>
             </button>
             <button
@@ -561,7 +565,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                 const cropName = cropDef(plot?.crop ?? seed).names[locale];
                 const label = plot
                   ? `${cropName}: ${ripe ? t.harvest : fill(t.growing, { t: left })} · ${i + 1}`
-                  : `${t.plant} · ${cropName} · ${t.emptyPlot} ${i + 1} · ${t.coins}: ${price}`;
+                  : `${t.plant} · ${cropName} · ${t.emptyPlot} ${i + 1} · ${coins(price)}`;
                 return (
                   <div key={i} className="relative">
                     <button
@@ -627,7 +631,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                   disabled={busy || level < plotLevel(state.plots.length) || state.coins < plotCost(state.plots.length)}
                   className="farm-plot-buy"
                 >
-                  <span><EmojiText text={fill(t.buyPlot, { n: `🪙 ${plotCost(state.plots.length)}` })} /></span>
+                  <span>{fill(t.buyPlot, { n: coins(plotCost(state.plots.length)) })}</span>
                   {level < plotLevel(state.plots.length) && <span>{fill(t.levelNeeded, { n: plotLevel(state.plots.length) })}</span>}
                 </button>
               )}
@@ -701,7 +705,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                       onClick={() => act({ action: "buyAnimal", animal: a.id }, undefined, () => t.toast.bought)}
                       className="btn-bouncy farm-secondary flex-1 px-3 py-2 font-bold"
                     >
-                      <EmojiText text={locked ? fill(t.levelNeeded, { n: a.level }) : owned >= MAX_ANIMALS_PER_KIND ? t.maxAnimals : fill(t.buyAnimal, { n: `🪙 ${price}` })} />
+                      {locked ? fill(t.levelNeeded, { n: a.level }) : owned >= MAX_ANIMALS_PER_KIND ? t.maxAnimals : fill(t.buyAnimal, { n: coins(price) })}
                     </button>
                   </div>
                 </article>
@@ -728,7 +732,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                 onClick={() => act({ action: "sell", item: "all" }, (s) => sell(s, "all"), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
                 className="btn-bouncy farm-primary px-4 py-2 font-bold"
               >
-                <EmojiText text={fill(t.sellAll, { n: `🪙 ${stockValue}` })} />
+                {fill(t.sellAll, { n: coins(stockValue) })}
               </button>
               <button
                 type="button"
@@ -736,7 +740,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                 onClick={() => act({ action: "upgradeSilo" }, undefined, () => t.toast.upgraded)}
                 className="btn-bouncy farm-secondary px-4 py-2 font-bold"
               >
-                <EmojiText text={state.siloUpgrades >= MAX_SILO_UPGRADES ? t.maxSilo : fill(t.upgradeSilo, { n: `🪙 ${siloUpgradeCost(state.siloUpgrades)}`, cap: SILO_STEP })} />
+                {state.siloUpgrades >= MAX_SILO_UPGRADES ? t.maxSilo : fill(t.upgradeSilo, { n: coins(siloUpgradeCost(state.siloUpgrades)), cap: SILO_STEP })}
               </button>
             </div>
           </div>
@@ -745,13 +749,13 @@ export function FarmGame({ locale }: { locale: Locale }) {
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {stockEntries.map(([id, qty]) => (
-                <div key={id} className="card flex flex-wrap items-center gap-3 p-3">
+                <div key={id} className="card farm-stock-item flex flex-wrap items-center gap-3 p-3">
                   <Sprite src={itemSprite(id)} name={id} className="h-14 w-14 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="font-bold leading-tight">
                       {itemName(id)} <span className="text-[var(--muted)]">×{qty}</span>
                     </p>
-                    <p className="text-xs text-[var(--muted)]"><EmojiText text={fill(t.each, { n: `🪙 ${itemPrice(id)}` })} /></p>
+                    <p className="text-xs text-[var(--muted)]">{fill(t.each, { n: coins(itemPrice(id)) })}</p>
                   </div>
                   <button
                     type="button"
@@ -759,7 +763,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                     onClick={() => act({ action: "sell", item: id }, (s) => sell(s, id), (g) => fill(t.toast.sold, { n: g.coins ?? 0 }))}
                     className="btn-bouncy farm-secondary shrink-0 px-3 py-1.5 font-bold"
                   >
-                    <EmojiText text={fill(t.sell, { n: `🪙 ${itemPrice(id) * qty}` })} />
+                    {fill(t.sell, { n: coins(itemPrice(id) * qty) })}
                   </button>
                 </div>
               ))}
@@ -795,7 +799,7 @@ export function FarmGame({ locale }: { locale: Locale }) {
                     })}
                   </ul>
                   <p className="text-sm font-semibold">
-                    {t.reward}: <Ico e="🪙" /> <span className="sr-only">{t.coins}: </span>{o.coins} · {o.xp} XP
+                    {t.reward}: <span className="farm-price">{coins(o.coins)}</span> · {o.xp} XP
                   </p>
                   <button
                     type="button"
@@ -812,7 +816,10 @@ export function FarmGame({ locale }: { locale: Locale }) {
         </section>}
       </div>
 
-      <ChallengePanel game="farm" locale={locale} onChange={() => void refresh()} />
+      {/* Keep the current question and pending answer when switching farm tabs. */}
+      <div {...panelProps("challenges")}>
+        <ChallengePanel game="farm" locale={locale} onChange={() => void refresh()} />
+      </div>
 
       {toast && (
         <div

@@ -1,6 +1,8 @@
 import { GamePageScenery } from "@/components/arena/GamePageScenery";
 import "@/components/idle/persistent-games.css";
 import "@/components/idle/farm-game.css";
+import "@/components/idle/farm-challenges.css";
+import "@/components/idle/farm-fullscreen.css";
 import { notFound } from "next/navigation";
 import { FarmGame } from "@/components/idle/FarmGame";
 import { FullscreenFrame } from "@/components/FullscreenFrame";
