@@ -1,0 +1,138 @@
+.lr-stage, .lr-practice {
+  color: #fff3da;
+  font: 650 1rem/1.35 var(--font-body, system-ui), sans-serif;
+  background: #172440;
+  border: 2px solid #415475;
+  box-shadow: inset 0 2px #ffffff15, 0 4px #090e23;
+  border-radius: .65rem;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.lr-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: .3rem .75rem .4rem;
+  gap: .25rem .7rem;
+  --lr-phase: var(--lr-accent);
+  border-inline-start: 4px solid var(--lr-phase);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--lr-phase) 14%, #172440), #10152e 55%);
+}
+.lr-stage[data-phase="correct"] { --lr-phase: #7ee0b0; }
+.lr-stage[data-phase="miss"] { --lr-phase: #ff8a6b; }
+.lr-stage:is([data-phase="watch"], [data-phase="skip"]) { --lr-phase: #d3ddf2; }
+.lr-stage svg { width: clamp(2.85rem, 11vw, 4.7rem); display: block; color: var(--lr-phase); }
+.lr-stage__name { flex: 1 1 6rem; color: #d3ddf2; min-width: 0; }
+.lr-stage__name strong { display: block; color: var(--lr-phase); }
+.lr-stage__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  color: #fff3da;
+}
+.lr-stage__score > span { min-width: 0; }
+.lr-practice {
+  width: min(100%, 42rem);
+  margin: .25rem auto;
+  text-align: left;
+}
+.lr-practice summary {
+  cursor: pointer;
+  padding: .85rem 1rem;
+  color: #ffdc7f;
+}
+.lr-practice summary span, .lr-practice h2 {
+  font: 800 1.22rem/1.35 var(--font-heading, system-ui), sans-serif;
+  color: #fff3da;
+  text-shadow: none;
+}
+.lr-practice summary b {
+  display: inline-block;
+  color: #10152e;
+  background: #ffdc7f;
+  min-width: 1.65rem;
+  font-size: 1rem;
+  text-align: center;
+  border-radius: .25rem;
+  margin-inline-start: .4rem;
+}
+.lr-practice small {
+  display: block;
+  color: #d3ddf2;
+  margin-block: .2rem;
+  font: 600 1rem/1.4 var(--font-body, system-ui), sans-serif;
+}
+.lr-practice__body {
+  padding: .9rem;
+  background: #10152e;
+  border-radius: .5rem;
+}
+.lr-practice h2 { margin: 0 0 .85rem; scroll-margin-block: 5rem; }
+.lr-practice__choices {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.lr-practice button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 46px;
+  padding: .55rem .65rem;
+  border-radius: .5rem;
+  border: 1px solid #8296b9;
+  box-shadow: 0 3px #090e23;
+  text-align: left;
+  background: #25395e;
+  color: #fff3da;
+  cursor: pointer;
+  gap: .5rem;
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lr-practice button b {
+  display: grid;
+  place-items: center;
+  background: #10152e;
+  flex: 0 0 1.75rem;
+  min-height: 1.75rem;
+  border-radius: .25rem;
+  color: #fff3da;
+}
+.lr-practice button:not(:disabled,[aria-disabled="true"]):hover { background: #3a5380; }
+.lr-practice button[aria-disabled="true"] { cursor: default; }
+.lr-practice button[data-result] { color: #10152e; font-weight: 800; border-color: #10152e; }
+.lr-practice button[data-result="correct"] { background: #7ee0b0; }
+.lr-practice button[data-result="miss"] { background: #ff8a6b; }
+.lr-practice__nav { display: flex; flex-wrap: wrap; gap: .65rem; }
+.lr-practice__nav:not(:empty) { margin-top: 1rem; }
+.lr-practice__nav button:last-child { margin-inline-start: auto; }
+.lr-practice button:disabled { opacity: .58; cursor: default; }
+.lr-practice__feedback {
+  margin-top: 1rem;
+  border-inline-start: 3px solid #ffdc7f;
+  padding-inline-start: .75rem;
+}
+.lr-practice__feedback p { margin: .3rem 0 0; color: #d3ddf2; }
+.lr-practice :is(button,summary,h2):focus-visible {
+  outline: 3px solid #ffdc7f;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .lr-stage[data-phase="correct"] .lr-stage__motion,
+  :root:not([data-motion="off"]) .lr-stage[data-phase="chest"] .lr-stage__motion {
+    animation: lr-prize .5s steps(6, end);
+  }
+  :root:not([data-motion="off"]) .lr-stage[data-phase="locked"] .lr-stage__motion {
+    animation: lr-seat .28s steps(4, end);
+  }
+  :root:not([data-motion="off"]) .lr-practice__feedback { animation: lr-seat .25s ease-out; }
+}
+@keyframes lr-prize { 40% { transform: translateY(-4px); } 75% { transform: translateY(1px); } }
+@keyframes lr-seat { from { opacity: .65; transform: translateY(-3px); } }
