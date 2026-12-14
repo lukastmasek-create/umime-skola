@@ -34,10 +34,10 @@ module.exports = {
       [      2, "Kolik je (6 − 2) · 2 − 1?", "7", ["3","8","9"], "4 · 2 = 8, 8 − 1 = 7."],
     ],
     "mat-kraceni-rozsirovani": [
-      [      1, "Zkrať zlomek 10/15.", "2/3", ["5/7","3/5","10/15"], "10 : 5 = 2, 15 : 5 = 3."],
-      [      2, "Rozšiř zlomek 3/4 na jmenovatel 16.", "12/16", ["3/16","9/16","6/8"], "3 · 4 / 4 · 4 = 12/16."],
-      [      3, "Zkrať zlomek 16/40.", "2/5", ["4/10","8/20","1/4"], "NSD(16, 40) = 8 → 2/5."],
-      [      3, "Zkrať zlomek 21/56.", "3/8", ["7/8","2/7","21/56"], "NSD(21, 56) = 7 → 3/8."],
+      [1,"Zkrať zlomek 10/15 co nejvíce.","2/3",["5/7","3/5","2/4"],"Čitatele i jmenovatele vydělíme jejich největším společným dělitelem 5. Vychází 10 : 5 = 2 a 15 : 5 = 3, tedy 2/3."],
+      [2,"Rozšiř zlomek 3/4 tak, aby měl jmenovatel 16.","12/16",["3/16","11/16","13/16"],"Jmenovatel 4 vynásobíme číslem 4, abychom získali 16. Stejným číslem vynásobíme i čitatele: 3 · 4 = 12. Výsledek je 12/16."],
+      [3,"Zkrať zlomek 16/40 co nejvíce.","2/5",["1/4","2/6","3/5"],"Čitatele i jmenovatele vydělíme jejich největším společným dělitelem 8. Vychází 16 : 8 = 2 a 40 : 8 = 5, tedy 2/5."],
+      [3,"Zkrať zlomek 21/56 co nejvíce.","3/8",["7/8","2/7","3/9"],"Čitatele i jmenovatele vydělíme jejich největším společným dělitelem 7. Vychází 21 : 7 = 3 a 56 : 7 = 8, tedy 3/8."],
     ],
     "mat-cela-cisla": [
       [      2, "Kolik je −8 + 5?", "−3", ["3","−13","13"], "Od −8 se posuneme o 5 doprava: −3."],

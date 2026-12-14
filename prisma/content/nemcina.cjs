@@ -89,7 +89,7 @@ module.exports = {
         [2, "Jak se německy řekne pták?", "der Vogel", ["die Katze", "der Fisch", "das Pferd"], "Der Vogel je pták."],
         [3, "Jak se německy řekne ryba?", "der Fisch", ["der Vogel", "die Maus", "die Katze"], "Der Fisch je ryba."],
         [3, "Jak se německy řekne myš?", "die Maus", ["die Katze", "der Hund", "der Hase"], "Die Maus je myš."],
-        [3, "Jak se německy řekne králík?", "der Hase", ["die Maus", "das Pferd", "der Fisch"], "Der Hase je zajíc nebo králík."],
+        [3,"Jak se německy řekne „králík“?","das Kaninchen",["die Maus","das Pferd","der Fisch"],"Králík je „das Kaninchen“. Zajíc je „der Hase“."],
         [4, "Jaký člen má slovo Katze?", "die", ["der", "das", "den"], "Die Katze je ženský rod."],
         [4, "Jaký člen má slovo Hund?", "der", ["die", "das", "den"], "Der Hund je mužský rod."],
         [4, "Jaký člen má slovo Pferd?", "das", ["der", "die", "den"], "Das Pferd je střední rod."],
