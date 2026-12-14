@@ -9,6 +9,8 @@
 
 import { CITY_SIZE, footprint, getItem, type Placed } from "@/lib/idle/city";
 import type { SchoolBusPlan } from "@/lib/idle/city-bus";
+import type { ParkTrial } from "@/lib/idle/city-park";
+import { paintHouseDoor, paintParkGarden, paintParkTrial } from "./city-park-art";
 import { drawSchoolBus } from "./city-bus-render";
 import { createTraffic, vehicleParts, type Traffic } from "./city-traffic";
 import { drawBirds, drawLiveEffects } from "./city-effects";
@@ -36,6 +38,7 @@ export type Scene = {
   voxelMotion?: PlacementVoxel[];
   schoolBus?: SchoolBusPlan | null;
   reducedMotion?: boolean;
+  parkTrial?: ParkTrial | null;
 };
 
 type Pt = readonly [number, number];
@@ -1776,6 +1779,9 @@ export function drawCity(ctx: CanvasRenderingContext2D, width: number, height: n
               drawFootprintSprite(ctx, night, x, y, w, h);
               ctx.globalAlpha = 1;
             }
+            if (id === "cottage" || id === "house") {
+              paintHouseDoor(ctx, rect.x, rect.y, rect.w, id === "cottage", scene.night);
+            }
           };
           if (assembly) paintVoxelPlacement(ctx, rect, assembly.progress, true, draw);
           else draw();
@@ -1784,6 +1790,10 @@ export function drawCity(ctx: CanvasRenderingContext2D, width: number, height: n
           }
         } else {
           drawItem(ctx, id, x, y, w, h, scene, fences);
+        }
+        if (id === "park" && !assembly) {
+          const [px, py] = P(x + w / 2, y + h / 2);
+          paintParkGarden(ctx, px, py, scene.time, scene.night);
         }
         if (scene.notWorking.has(index)) {
           const top = P(x + w / 2, y + h / 2, (ART[id]?.hz ?? 14) + 20);
@@ -1871,6 +1881,18 @@ export function drawCity(ctx: CanvasRenderingContext2D, width: number, height: n
       ctx.globalAlpha = 1;
     }
   }
+  if (scene.parkTrial?.valid) {
+    const { x, y } = scene.parkTrial;
+    const [w, h] = getItem("park")!.size;
+    const sprite = scene.sprites?.get("park");
+    ctx.save();
+    ctx.globalAlpha = .82;
+    if (sprite) drawFootprintSprite(ctx, sprite, x, y, w, h);
+    else park(ctx, x, y, w, h);
+    const [px, py] = P(x + w / 2, y + h / 2);
+    paintParkGarden(ctx, px, py, scene.time, scene.night);
+    ctx.restore();
+  }
   if (scene.hover && scene.ghosts.length === 0) {
     groundDiamond(ctx, scene.hover.x, scene.hover.y, 1, 1, "rgba(255,255,255,0.18)", 0, "rgba(255,255,255,0.6)");
   }
@@ -1914,6 +1936,16 @@ export function drawCity(ctx: CanvasRenderingContext2D, width: number, height: n
       ctx.fillStyle = grad;
       ctx.fillRect(p[0] - radius + 7, p[1] - radius, radius * 2, radius * 2);
     }
+    ctx.restore();
+  }
+
+  if (scene.parkTrial) {
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.translate(width / 2, height / 2);
+    ctx.scale(camera.zoom, camera.zoom);
+    ctx.translate(-camera.x, -camera.y);
+    paintParkTrial(ctx, scene.parkTrial, P, camera.zoom);
     ctx.restore();
   }
 
