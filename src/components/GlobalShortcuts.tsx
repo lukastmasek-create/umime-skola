@@ -259,6 +259,7 @@ export function GlobalShortcuts({ locale, groups: navigation, t }: { locale: Loc
 
   // Šipky posouvají fokus mezi dlaždicemi a podpoložkami.
   const onArrow = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (e.defaultPrevented || e.nativeEvent.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (!ARROWS.includes(e.key)) return;
     const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]") ?? []);
     const i = items.indexOf(document.activeElement as HTMLElement);
