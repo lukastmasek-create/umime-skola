@@ -92,7 +92,7 @@ export function ProgressCard({
           </p>
         )}
         {ready ? (
-          <>
+          <div className="sx-hc-stack sx-learning-progress">
             <div className="sx-hc-prog-head">
               <LevelBadge level={level} locale={locale} size={46} />
               <p className="sx-hc-xp">
@@ -124,7 +124,7 @@ export function ProgressCard({
                 {active ? fillHud(t.gainAnnounce, { n: active.xp }) : ""}
               </span>
             </div>
-          </>
+          </div>
         ) : profile.degraded ? null : (
           <div role="status" aria-label={t.loading} aria-busy="true" className="sx-hc-stack">
             <span className="sx-skel sx-hc-skel" style={{ height: "3.5rem" }} />

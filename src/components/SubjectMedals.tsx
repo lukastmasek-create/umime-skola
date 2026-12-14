@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { RewardImage } from "@/components/RewardImage";
 import { Icon } from "@/components/Icon";
+import { HudFrame } from "@/components/sanctuary/HudFrame";
+import { getHudText } from "@/i18n/sanctuary-hud";
 import { getSubjectText } from "@/i18n/subjects";
 import { SUBJECTS } from "@/lib/taxonomy";
 import type { SubjectSummary } from "@/app/api/predmety/route";
@@ -59,6 +61,7 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
   const t = TEXT[locale];
   const labels = getSubjectText(locale).labels;
   const [data, setData] = useState<Record<string, SubjectSummary> | null>(null);
+  const [settled, setSettled] = useState(false);
   const [queue, setQueue] = useState<Won[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const hero = queue[0];
@@ -79,7 +82,8 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
       .then((d) => {
         if (alive && d.loggedIn && d.subjects) setData(d.subjects);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { if (alive) setSettled(true); });
     return () => {
       alive = false;
     };
@@ -113,19 +117,27 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
     setQueue((q) => q.slice(1));
   }
 
-  if (!data) return null;
+  if (!data) {
+    const status = getHudText(locale);
+    return (
+      <HudFrame tone="gold" className="sx-medals" aria-labelledby="sx-medals-title">
+        <header className="sx-reward-head">
+          <h2 id="sx-medals-title" className="sx-title">{t.title}</h2>
+          <p className="sx-medal-summary" role="status">{settled ? status.unavailable : status.loading}</p>
+        </header>
+      </HudFrame>
+    );
+  }
   const medals = rows.filter((r) => r.tier >= 0).length;
   const courses = rows.reduce((n, r) => n + (r.sum?.done ?? 0), 0);
 
   return (
-    <section className="card p-4 sm:p-6">
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
-          {t.title}
-        </h2>
-        <span className="text-sm font-bold text-[var(--muted)]">{t.summary.replace("{m}", String(medals)).replace("{c}", String(courses))}</span>
-      </div>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
+    <HudFrame tone="gold" className="sx-medals" aria-labelledby="sx-medals-title">
+      <header className="sx-reward-head">
+        <h2 id="sx-medals-title" className="sx-title">{t.title}</h2>
+        <p className="sx-medal-summary">{t.summary.replace("{m}", String(medals)).replace("{c}", String(courses))}</p>
+      </header>
+      <ul className="sx-medal-grid">
         {rows.map((r) => {
           const left = r.sum ? (r.tier === 0 ? Math.ceil(r.sum.total / 2) - r.sum.done : r.tier === 1 ? r.sum.total - r.sum.done : 0) : 0;
           const hint = r.tier < 0 ? t.locked : r.tier === 2 ? t.all : t.next.replace("{n}", String(Math.max(1, left)));
@@ -133,15 +145,18 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
             <li key={r.slug}>
               <Link
                 href={`/${locale}/kurzy/zakladni?predmet=${r.slug}#vyber-kurzu`}
-                className="medal-card group relative flex h-full flex-col items-center gap-1 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-2 text-center transition-transform hover:-translate-y-1"
+                className="medal-card"
+                data-tier={r.tier < 0 ? undefined : TIERS[r.tier]}
                 title={hint}
               >
                 <span className={`medal relative block w-full max-w-[120px] ${r.tier === 2 ? "medal-gold" : ""}`} style={r.tier < 0 ? { filter: "grayscale(1) brightness(0.6)", opacity: 0.45 } : undefined}>
                   <RewardImage name={`medaile_${TIERS[Math.max(0, r.tier)]}`} size={256} className="h-auto w-full" />
                   <Icon name={r.slug} fluid className="absolute left-1/2 top-[55%] h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2" />
                 </span>
-                <span className="text-xs font-extrabold leading-tight">{r.label}</span>
-                {r.sum && <span className="text-xs font-semibold text-[var(--muted)]">{t.done.replace("{done}", String(r.sum.done)).replace("{total}", String(r.sum.total))}</span>}
+                <span className="sx-medal-caption">
+                  <strong>{r.label}</strong>
+                  <span>{r.sum ? t.done.replace("{done}", String(r.sum.done)).replace("{total}", String(r.sum.total)) : t.locked}</span>
+                </span>
               </Link>
             </li>
           );
@@ -171,7 +186,7 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
                 <i key={i} style={{ ["--i" as string]: i }} />
               ))}
             </div>
-            <div className="relative z-10 flex min-w-0 max-w-sm flex-col items-center gap-3 rounded-3xl border-4 border-[#16132b] bg-[var(--surface)] p-6 text-center shadow-[0_8px_0_rgba(0,0,0,0.4)]">
+            <div className="sx-medal-prize">
               <h3 id="subject-medal-title" className="text-2xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
                 {t.congrats}
               </h3>
@@ -182,13 +197,13 @@ export function SubjectMedals({ locale }: { locale: Locale }) {
               <p id="subject-medal-result" className="font-bold" aria-live="polite" aria-atomic="true">
                 {t[TIERS[hero.tier]]} · {hero.label}
               </p>
-              <button type="button" onClick={dismiss} className="btn-bouncy accent-fill min-h-11 px-6 py-2 text-base font-extrabold">
+              <button type="button" onClick={dismiss} className="sx-btn" data-variant="primary">
                 {t.ok}
               </button>
             </div>
           </div>
         )}
       </dialog>
-    </section>
+    </HudFrame>
   );
 }

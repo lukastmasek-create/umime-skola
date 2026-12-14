@@ -25,6 +25,7 @@ import {
   type RecipeCategory,
   type ThemedWorld,
 } from "@/lib/craft";
+import "./profile-craft.css";
 
 type Snapshot = {
   loggedIn: true;
@@ -134,11 +135,11 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
     }
   }
 
-  if (load.state === "loading") return <p className="text-sm text-[var(--muted)]">…</p>;
-  if (load.state === "error") return <p className="text-sm text-[var(--danger)]">{t.errors.unavailable}</p>;
+  if (load.state === "loading") return <p className="craft-surface text-sm text-[var(--muted)]">…</p>;
+  if (load.state === "error") return <p className="craft-surface text-sm text-[var(--danger)]">{t.errors.unavailable}</p>;
   if (load.state === "guest") {
     return (
-      <section className="card flex flex-col items-start gap-3 p-5">
+      <section className="craft-surface card flex flex-col items-start gap-3 p-5">
         <h2 className="text-xl font-bold">{t.title}</h2>
         <p className="login-prompt-text">{t.loginHint}</p>
         <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
@@ -154,7 +155,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
 
   function costChips(cost: Recipe["cost"]) {
     return (
-      <ul className="flex flex-wrap gap-1.5" aria-label={t.needs}>
+      <ul className="craft-cost flex flex-wrap gap-1.5" aria-label={t.needs}>
         {Object.entries(cost).map(([id, c]) => {
           const def = materialDef(id);
           if (!def || !c) return null;
@@ -194,8 +195,8 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
         </span>
       );
     return (
-      <li key={r.id} className={`flex flex-col gap-3 rounded-xl border-2 bg-[var(--surface)] p-3 ${owned ? "border-[var(--accent-green)]" : "border-[var(--border-soft)]"}`}>
-        <div className="flex items-start gap-3">
+      <li key={r.id} className={`craft-recipe flex flex-col gap-3 rounded-xl border-2 bg-[var(--surface)] p-3 ${owned ? "border-[var(--accent-green)]" : "border-[var(--border-soft)]"}`}>
+        <div className="craft-result flex items-start gap-3">
           {preview}
           <div className="min-w-0 flex-1">
             <p className="font-bold leading-tight">{r.names[locale]}</p>
@@ -206,11 +207,11 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
           </div>
         </div>
         {costChips(r.cost)}
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="craft-actions flex flex-wrap items-center justify-between gap-2">
           {r.output === "bonus" ? (
             <>
               <span className="text-xs text-[var(--muted)]">{t.inInventory.replace("{n}", String(inv))}</span>
-              <span className="flex gap-2">
+              <span className="craft-pair flex gap-2">
                 <button
                   type="button"
                   disabled={!!busy || inv <= 0}
@@ -262,13 +263,13 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
     const list = RECIPES.filter((r) => r.category === category);
     return (
       <section key={category} className="flex flex-col gap-3" aria-labelledby={`craft-${category}`}>
-        <div>
+        <div className="craft-surface">
           <h3 id={`craft-${category}`} className="text-lg font-bold">
             {t.sections[category].title}
           </h3>
           <p className="text-sm text-[var(--muted)]">{t.sections[category].hint}</p>
         </div>
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="craft-recipes grid gap-3 md:grid-cols-2">
           {list.map((r) => recipeCard(r))}
         </ul>
       </section>
@@ -276,13 +277,13 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="card flex flex-col gap-3 p-5">
+    <div className="craft-panel flex flex-col gap-6">
+      <section className="craft-surface card flex flex-col gap-3 p-5">
         <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           ⚒️ {t.title}
         </h2>
         <p className="text-sm text-[var(--muted)]">{t.intro}</p>
-        <div className="flex flex-wrap gap-2 text-xs font-bold">
+        <div className="craft-boosts flex flex-wrap gap-2 text-xs font-bold">
           <span className="pill bg-[var(--surface-muted)] px-2.5 py-1">
             ⚡ XP +{data.xpTotal} %
           </span>
@@ -300,7 +301,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
           )}
         </div>
         {gainedList.length > 0 && (
-          <div className="rounded-xl bg-[var(--surface-muted)] px-3 py-2 text-sm">
+          <div className="craft-gains rounded-xl bg-[var(--surface-muted)] px-3 py-2 text-sm">
             <span className="font-bold">{t.newMaterials}</span>{" "}
             {gainedList.map(([id, c]) => (
               <span key={id} className="mr-2 whitespace-nowrap">
@@ -316,7 +317,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
         )}
       </section>
 
-      <nav className="flex flex-wrap gap-2" role="tablist" aria-label={t.title}>
+      <nav className="craft-surface craft-tabs flex flex-wrap gap-2" role="tablist" aria-label={t.title}>
         {TABS.map((x) => (
           <button
             key={x}
@@ -341,7 +342,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
 
       {tab === "materials" && (
         <div className="flex flex-col gap-6">
-          <section className="card flex flex-col gap-3 p-5" aria-labelledby="craft-focus">
+          <section className="craft-surface card flex flex-col gap-3 p-5" aria-labelledby="craft-focus">
             <h3 id="craft-focus" className="text-lg font-bold">
               {t.focusTitle}
             </h3>
@@ -362,7 +363,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
             </div>
           </section>
 
-          <section className="flex flex-col gap-3" aria-labelledby="craft-inventory">
+          <section className="craft-surface flex flex-col gap-3" aria-labelledby="craft-inventory">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 id="craft-inventory" className="text-lg font-bold">
                 {t.inventory}
@@ -376,7 +377,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
             </p>
             <div className="flex flex-col gap-3">
               {WORLDS.map((w) => (
-                <div key={w} className="rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface)] p-3">
+                <div key={w} className="craft-world rounded-xl border-2 border-[var(--border-soft)] bg-[var(--surface)] p-3">
                   <p className="mb-2 text-sm font-bold">
                     {WORLD_ICON[w]} {t.worlds[w]}
                   </p>
@@ -440,7 +441,7 @@ export function CraftPanel({ locale, onUnlocked, onWardrobe }: { locale: Locale;
             </div>
           </section>
 
-          <section className="card flex flex-col gap-3 p-5" aria-labelledby="craft-how">
+          <section className="craft-surface card flex flex-col gap-3 p-5" aria-labelledby="craft-how">
             <h3 id="craft-how" className="text-lg font-bold">
               {t.howTitle}
             </h3>

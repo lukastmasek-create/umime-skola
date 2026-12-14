@@ -57,27 +57,50 @@
   font-size: var(--type-ui);
   overflow-wrap: anywhere;
 }
-.soc-visibility {
-  display: grid;
-  padding: .65rem .8rem;
-  gap: .3rem;
-  background: #171d3c;
-  box-shadow: inset 0 0 0 1px #685d99;
-  border-radius: 6px;
+/* Each text group sits on one opaque face. Leave the avatar, labels and
+   controls unclipped so their focus outlines can extend beyond the bevel. */
+.soc .soc-stack > p:not(.sx-notice), .soc p.soc-state,
+.soc :is(.sx-title, .soc-h3, .soc-visibility, .soc-privacy-notes, .soc-fieldset, .soc-link, .soc-friend, .soc-reaction) {
+  min-inline-size: 0;
+  padding: .55rem .7rem;
+  background: var(--sx-layer-face);
+  border: 1px solid var(--sx-layer-edge);
+  border-radius: var(--sx-layer-cut);
   corner-shape: notch;
+  box-shadow: var(--sx-layer-depth);
 }
-.soc-visibility .soc-toggle { font-weight: 750; }
-.soc .soc-fieldset { min-inline-size: 0; gap: .35rem; }
-.soc .soc-fieldset .soc-toggle { padding-inline: .5rem; }
-.soc .soc-link { border-top: 1px solid #625987; padding-block-start: .85rem; }
-.soc .soc-row > :is(.soc-input, .sx-btn), .soc-actions .sx-btn { max-inline-size: 100%; }
+.soc :is(.sx-title, .soc-h3, .soc-friend) {
+  border-inline-start: 3px solid var(--sx-edge-b);
+}
+.soc .sx-title {
+  color: var(--sx-edge-b);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--sx-edge-a) 30%, var(--sx-panel)), var(--sx-panel));
+}
+.soc .soc-h3 {
+  margin-bottom: .6rem;
+  color: var(--sx-text);
+  font: 700 var(--type-ui)/var(--lh-snug) var(--font-copy);
+}
+.soc .soc-state .sx-btn { margin-top: 0; }
+.soc .soc-visibility { display: grid; gap: .3rem; }
+.soc .soc-visibility .soc-toggle { font-weight: 750; }
+.soc .soc-privacy-notes p + p { padding-block-start: .45rem; margin-block-start: .45rem; border-top: 1px solid var(--sx-layer-edge); }
+.soc .soc-fieldset { padding-block: .2rem; gap: 0; }
+.soc .soc-fieldset .soc-toggle { padding-block: .35rem; }
+.soc .soc-fieldset .soc-toggle + .soc-toggle { border-top: 1px solid var(--sx-layer-edge); }
+.soc .soc-row > .soc-fine { flex: 1 1 11rem; min-inline-size: 0; }
+.soc .soc-row > :is(.soc-input, .sx-btn), .soc .soc-actions .sx-btn { max-inline-size: 100%; }
 .soc .soc-input { border-color: #6a75a1; border-radius: 6px; background: #10152b; }
 .soc .soc-actions { min-inline-size: 0; }
+.soc .soc-friend-name { display: flex; align-items: center; min-height: 44px; }
 .soc .soc-reactions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
-.soc-reaction {
+@container sx-content (min-width: 21rem) {
+  .soc .soc-reactions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.soc .soc-reaction {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -85,18 +108,17 @@
   gap: .3rem .6rem;
   padding: .45rem .65rem;
   color: var(--sx-text);
-  background: #171d3c;
-  box-shadow: inset 0 0 0 1px #625987, 0 2px #0e1128;
-  border-radius: 6px;
-  corner-shape: notch;
   font-size: var(--type-ui);
   overflow-wrap: anywhere;
 }
 .soc-reaction strong { color: var(--sx-gold-hi); font-variant-numeric: tabular-nums; }
 @container sx-content (min-width: 46rem) {
-  .soc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Keep the two community panels together even when privacy details are tall. */
+  .soc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
+  .soc:has(> .soc-live:not([hidden])) { grid-template-rows: auto auto 1fr; }
   .soc-privacy-panel { grid-row: span 2; }
 }
 @media (forced-colors: active) {
-  .soc-visibility, .soc-reaction { border: 1px solid CanvasText; }
+  .soc { --sx-layer-face: Canvas; --sx-layer-edge: CanvasText; --sx-layer-depth: none; }
+  .soc .sx-title { background: Canvas; }
 }

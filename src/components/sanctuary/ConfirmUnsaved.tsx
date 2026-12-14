@@ -32,7 +32,7 @@ export function ConfirmUnsaved({
           <span className="sx-frame-sweep" aria-hidden="true" />
           <div className="sx-frame-body wd-confirm-body">
             <Dialog.Title className="sx-title">{w.confirmTitle}</Dialog.Title>
-            <Dialog.Description id="wd-confirm-desc" className="sx-muted">{w.confirmBody}</Dialog.Description>
+            <Dialog.Description id="wd-confirm-desc" className="sx-muted wd-confirm-copy">{w.confirmBody}</Dialog.Description>
             {message && <p className="sx-notice" data-kind="error" role="alert">{message}</p>}
             <div className="wd-confirm-actions">
               <button type="button" className="sx-btn" data-variant="primary" disabled={busy} aria-busy={busy} onClick={onSave}>

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import {CourseCompanion,useCompanionController} from "@/components/CourseCompanion";
 import {CompanionLoading} from "@/components/CompanionMoments";
 import {progressActionCue} from "@/lib/companion-reactions";
-import { fill } from "@/i18n/profile";
+import { fill, getProfileText } from "@/i18n/profile";
 import { getDailyText } from "@/i18n/daily";
 import { getReviewText } from "@/i18n/review";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -41,7 +41,7 @@ type State = "loading" | "guest" | "error" | Snapshot;
 const GOALS = [20, 50, 100] as const;
 
 // Osobní denní cíl v XP: kroužek s postupem, tři úrovně náročnosti (volba se pamatuje v prohlížeči).
-function DailyGoal({ t, xp }: { t: ReturnType<typeof getDailyText>; xp: number }) {
+function DailyGoal({ t, xp, standalone }: { t: ReturnType<typeof getDailyText>; xp: number; standalone: boolean }) {
   const [level, setLevel] = useState<0 | 1 | 2>(1);
   useEffect(() => {
     const id = window.setTimeout(() => {
@@ -64,7 +64,7 @@ function DailyGoal({ t, xp }: { t: ReturnType<typeof getDailyText>; xp: number }
   const R = 26;
   const C = 2 * Math.PI * R;
   return (
-    <div className="flex flex-wrap items-center gap-4 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3">
+    <div className={standalone ? "sx-task-goal" : "flex flex-wrap items-center gap-4 rounded-2xl border-2 border-[var(--edge)] bg-[var(--surface-muted)] p-3"}>
       <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`${t.goal.title}: ${Math.round(pct * 100)} %`} className={done ? "goal-done" : undefined}>
         <circle cx="32" cy="32" r={R} fill="none" stroke="var(--edge)" strokeWidth="7" opacity="0.35" />
         <circle cx="32" cy="32" r={R} fill="none" stroke={done ? "var(--accent-yellow)" : "var(--brand-500)"} strokeWidth="7" strokeLinecap="round" strokeDasharray={`${C * pct} ${C}`} transform="rotate(-90 32 32)" style={{ transition: "stroke-dasharray 0.6s ease" }} />
@@ -78,7 +78,7 @@ function DailyGoal({ t, xp }: { t: ReturnType<typeof getDailyText>; xp: number }
       </div>
       <div className="flex gap-1.5" role="group" aria-label={t.goal.hint}>
         {([0, 1, 2] as const).map((l) => (
-          <button key={l} type="button" onClick={() => pick(l)} aria-pressed={level === l} className="pill px-3 py-1 text-xs font-bold" style={{ background: level === l ? "var(--accent-500)" : "var(--surface)", color: level === l ? "#fff" : undefined }}>
+          <button key={l} type="button" onClick={() => pick(l)} aria-pressed={level === l} className={standalone ? "sx-btn" : "pill px-3 py-1 text-xs font-bold"} style={standalone ? undefined : { background: level === l ? "var(--accent-500)" : "var(--surface)", color: level === l ? "#fff" : undefined }}>
             {GOALS[l]} · {t.goal.levels[l]}
           </button>
         ))}
@@ -187,9 +187,17 @@ export function DailyChallenges({
     return null;
   }
 
-  if (state === "loading") return <div className="card h-40 grid place-items-center"><CompanionLoading locale={locale}/></div>;
-  if (state === "guest") return <p className="card p-5 text-sm text-[var(--muted)]">{t.guest}</p>;
-  if (state === "error") return <p className="card p-5 text-sm text-[var(--muted)]">{t.error}</p>;
+  // Only the full profile Tasks tab uses the larger, layered layout. The
+  // expandable Overview card keeps its compact controls, order and spacing.
+  const standalone = variant === "tabs" && !embedded;
+  if (state === "loading") return <div className={standalone ? "sx-task-state" : "card h-40 grid place-items-center"}><CompanionLoading locale={locale}/></div>;
+  if (state === "guest" || state === "error") {
+    return (
+      <p className={standalone ? "sx-task-state" : "card p-5 text-sm text-[var(--muted)]"} role={state === "error" ? "alert" : "status"}>
+        {state === "guest" ? t.guest : t.error}
+      </p>
+    );
+  }
 
   const { streak, pet, cityCoins, reviewDue, todayXp, weekKey, quests, weekly, milestones, achievements } = state;
   const heading = { fontFamily: "var(--font-heading)" } as const;
@@ -204,10 +212,11 @@ export function DailyChallenges({
     { id: "weekly", label: t.weekly, ready: readyWeekly },
     { id: "more", label: t.milestones, ready: readyMore },
   ];
+  const emptyRow = standalone && <li className="sx-task-empty">{getProfileText(locale).emptyFilter}</li>;
   const claimButton = (id: string, ready: boolean, claimed: boolean) =>
     // Pevná šířka sloupce, ať jsou ukazatele ve všech řádcích stejně dlouhé.
     (
-      <span className="flex w-24 shrink-0 justify-end">
+      <span className={standalone ? "sx-task-claim" : "flex w-24 shrink-0 justify-end"}>
         {claimed ? (
           <span className="text-xs font-bold text-[var(--muted)]">✓ {t.claimed}</span>
         ) : (
@@ -215,7 +224,8 @@ export function DailyChallenges({
             type="button"
             disabled={!ready || busy === id}
             onClick={() => claim(id)}
-            className="btn-bouncy bg-[var(--accent-500)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
+            className={standalone ? "sx-btn" : "btn-bouncy bg-[var(--accent-500)] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"}
+            data-variant={standalone && ready ? "primary" : undefined}
           >
             {t.claim}
           </button>
@@ -223,9 +233,25 @@ export function DailyChallenges({
       </span>
     );
 
+  const dailyList = show("daily") && (
+      <section>
+        <h3 className="mb-2 text-sm font-bold text-[var(--muted)]">{t.quests}</h3>
+        <ul className="flex flex-col gap-2">
+          {quests.length === 0 && emptyRow}
+          {quests.map((q) => (
+            <li key={q.id} className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+              <ChallengeProgress name={t.questNames[q.id]} progress={q.progress} target={q.target} />
+              <span className={standalone ? "sx-task-bonus" : "w-14 shrink-0 text-right text-xs font-bold text-[var(--notice-text)]"}>{fill(t.bonus, q.bonusXp)}</span>
+              {claimButton(`quest:${q.id}`, q.done, q.claimed)}
+            </li>
+          ))}
+        </ul>
+      </section>
+  );
+
   return (
-    <div className={`${embedded ? "" : "card p-5 sm:p-6 "}flex flex-col gap-5`}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className={standalone ? "sx-tasks" : `${embedded ? "" : "card p-5 sm:p-6 "}flex flex-col gap-5`}>
+      <div className={standalone ? "sx-task-header" : "flex flex-wrap items-center justify-between gap-3"}>
         <h2 className="text-lg font-extrabold" style={heading}>
           {t.title}
         </h2>
@@ -241,7 +267,7 @@ export function DailyChallenges({
 
       <div className="companion-inline-slot"><CourseCompanion cue={cue} locale={locale} light settings={false}/></div>
       {tabsMode && (
-        <div className="flex flex-wrap gap-2" role="tablist">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.title}>
           {sections.map((s) => (
             <button
               key={s.id}
@@ -249,18 +275,19 @@ export function DailyChallenges({
               role="tab"
               aria-selected={section === s.id}
               onClick={() => setSection(s.id)}
-              className={`btn-bouncy flex items-center gap-2 px-3 py-1.5 text-sm font-bold ${
+              className={standalone ? "sx-btn" : `btn-bouncy flex items-center gap-2 px-3 py-1.5 text-sm font-bold ${
                 section === s.id ? "bg-[var(--brand-fill)] text-white" : "bg-[var(--surface-muted)]"
               }`}
             >
               {s.label}
-              {s.ready > 0 && <span className="rounded-full accent-fill px-1.5 text-xs">{s.ready}</span>}
+              {s.ready > 0 && <span className={standalone ? "sx-task-ready" : "rounded-full accent-fill px-1.5 text-xs"}>{s.ready}</span>}
             </button>
           ))}
         </div>
       )}
 
-      {show("daily") && <DailyGoal t={t} xp={todayXp} />}
+      {show("daily") && <DailyGoal t={t} xp={todayXp} standalone={standalone} />}
+      {standalone && dailyList}
 
       {show("daily") && (notice || streak.usedProtection || streak.rescuable || (pet && (pet.hunger < 50 || pet.happy < 40)) || cityCoins > 0) && (
         <ul className="flex flex-col gap-1.5 text-sm font-semibold">
@@ -290,26 +317,27 @@ export function DailyChallenges({
 
       {show("daily") && (
         <>
-      <div className="flex flex-wrap gap-2">
+      <div className={standalone ? "sx-task-practice" : "flex flex-wrap gap-2"}>
         <Link
           href={`/${locale}/opakovani`}
-          className={`btn-bouncy px-4 py-2 text-sm font-bold ${reviewDue > 0 ? "accent-fill" : "bg-[var(--surface)]"}`}
+          data-variant={standalone && reviewDue > 0 ? "primary" : undefined}
+          className={standalone ? "sx-btn" : `btn-bouncy px-4 py-2 text-sm font-bold ${reviewDue > 0 ? "accent-fill" : "bg-[var(--surface)]"}`}
         >
           {fill(getReviewText(locale).reviewCta, reviewDue)}
         </Link>
-        <Link href={`/${locale}/mapa`} className="btn-bouncy bg-[var(--surface)] px-4 py-2 text-sm font-bold">
+        <Link href={`/${locale}/mapa`} className={standalone ? "sx-btn" : "btn-bouncy bg-[var(--surface)] px-4 py-2 text-sm font-bold"}>
           {getReviewText(locale).mapNav}
         </Link>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border-2 border-[var(--edge)] px-3 py-2">
+      <div className={standalone ? "sx-task-freeze" : "flex flex-wrap items-center gap-3 rounded-xl border-2 border-[var(--edge)] px-3 py-2"}>
         <span className="text-sm font-semibold">{fill(t.freezes, `${streak.freezes}/${streak.maxFreezes}`)}</span>
         <span className="min-w-0 flex-1 text-xs text-[var(--muted)]">{t.freezeInfo}</span>
         <button
           type="button"
           disabled={busy === "buy-freeze" || streak.freezes >= streak.maxFreezes}
           onClick={() => post("buy-freeze", { action: "buy-freeze" })}
-          className="btn-bouncy shrink-0 bg-[var(--surface)] px-3 py-1.5 text-xs font-bold disabled:opacity-40"
+          className={standalone ? "sx-btn" : "btn-bouncy shrink-0 bg-[var(--surface)] px-3 py-1.5 text-xs font-bold disabled:opacity-40"}
         >
           {fill(t.buyFreeze, streak.freezePrice)}
         </button>
@@ -317,29 +345,17 @@ export function DailyChallenges({
         </>
       )}
 
-      {show("daily") && (
-      <section>
-        <h3 className="mb-2 text-sm font-bold text-[var(--muted)]">{t.quests}</h3>
-        <ul className="flex flex-col gap-2">
-          {quests.map((q) => (
-            <li key={q.id} className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-              <ChallengeProgress name={t.questNames[q.id]} progress={q.progress} target={q.target} />
-              <span className="w-14 shrink-0 text-right text-xs font-bold text-[var(--notice-text)]">{fill(t.bonus, q.bonusXp)}</span>
-              {claimButton(`quest:${q.id}`, q.done, q.claimed)}
-            </li>
-          ))}
-        </ul>
-      </section>
-      )}
+      {!standalone && dailyList}
 
       {show("weekly") && (
       <section>
         <h3 className="mb-2 text-sm font-bold text-[var(--muted)]">{t.weekly}</h3>
         <ul className="flex flex-col gap-2">
+          {weekly.length === 0 && emptyRow}
           {weekly.map((w) => (
             <li key={w.id} className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
               <ChallengeProgress name={t.weeklyNames[w.id]} progress={w.progress} target={w.target} />
-              <span className="w-14 shrink-0 text-right text-xs font-bold text-[var(--notice-text)]">{fill(t.bonus, w.bonusXp)}</span>
+              <span className={standalone ? "sx-task-bonus" : "w-14 shrink-0 text-right text-xs font-bold text-[var(--notice-text)]"}>{fill(t.bonus, w.bonusXp)}</span>
               {claimButton(`weekly:${w.id}:${weekKey}`, w.done, w.claimed)}
             </li>
           ))}
@@ -351,13 +367,12 @@ export function DailyChallenges({
       <section>
         <h3 className="mb-2 text-sm font-bold text-[var(--muted)]">{t.milestones}</h3>
         <ul className="grid gap-2 sm:grid-cols-2">
+          {milestones.length === 0 && emptyRow}
           {milestones.map((m) => (
             <li key={m.id} className="flex items-center gap-3 rounded-xl border-2 border-[var(--edge)] px-3 py-2">
-              <span className={m.reached ? "text-xl" : "text-xl grayscale"} aria-hidden>
-                
-              </span>
-              <span className="min-w-0 flex-1 text-sm font-semibold">
-                {fill(t.days, m.days)} <span className="text-xs text-[var(--notice-text)]">{fill(t.bonus, m.bonusXp)}</span>
+              {!standalone && <span className={m.reached ? "text-xl" : "text-xl grayscale"} aria-hidden />}
+              <span className={standalone ? "sx-task-days" : "min-w-0 flex-1 text-sm font-semibold"}>
+                {fill(t.days, m.days)} <span className={standalone ? "sx-task-bonus" : "text-xs text-[var(--notice-text)]"}>{fill(t.bonus, m.bonusXp)}</span>
               </span>
               {claimButton(`milestone:${m.id}`, m.reached, m.claimed)}
             </li>
@@ -370,16 +385,15 @@ export function DailyChallenges({
         <section>
           <h3 className="mb-2 text-sm font-bold text-[var(--muted)]">{t.achievements}</h3>
           <ul className="grid gap-2 sm:grid-cols-2">
+            {achievements.length === 0 && emptyRow}
             {achievements.map((a) => (
               <li
                 key={a.id}
                 className={`flex items-center gap-3 rounded-xl border-2 border-[var(--edge)] px-3 py-2 ${a.done ? "" : "opacity-60"}`}
               >
-                <span className={a.done ? "text-2xl" : "text-2xl grayscale"} aria-hidden>
-                  {a.icon}
-                </span>
-                <span className="min-w-0 flex-1 text-sm font-semibold">{t.achievementNames[a.id]}</span>
-                <span className="text-xs font-bold text-[var(--notice-text)]">{fill(t.bonus, a.bonusXp)}</span>
+                {(!standalone || a.icon) && <span className={a.done ? "text-2xl" : "text-2xl grayscale"} aria-hidden>{a.icon}</span>}
+                <span className={standalone ? "sx-task-achievement" : "min-w-0 flex-1 text-sm font-semibold"}>{t.achievementNames[a.id]}</span>
+                <span className={standalone ? "sx-task-bonus" : "text-xs font-bold text-[var(--notice-text)]"}>{fill(t.bonus, a.bonusXp)}</span>
                 {a.done ? (
                   claimButton(`achievement:${a.id}`, true, a.claimed)
                 ) : (

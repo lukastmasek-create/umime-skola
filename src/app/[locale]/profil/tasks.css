@@ -1,0 +1,123 @@
+/* The full Tasks tab only. The compact daily card has its own layout. */
+.profile-page.sx .sx-tasks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sx-gap);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+  --brand-fill: var(--sx-violet);
+}
+.sx-tasks > * { min-width: 0; grid-column: 1 / -1; }
+.profile-page.sx .sx-task-state,
+.sx-tasks :is(.sx-task-header, .sx-task-goal, .sx-task-freeze, .course-companion, h3, li) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: .65rem .8rem;
+  background: var(--sx-layer-face);
+  border: 1px solid var(--sx-layer-edge);
+  border-radius: var(--sx-layer-cut);
+  corner-shape: notch;
+  box-shadow: var(--sx-layer-depth);
+  overflow-wrap: anywhere;
+}
+.profile-page.sx .sx-task-state { display: grid; place-items: center; padding: 1rem; }
+.profile-page.sx .sx-task-state[role="alert"] { border-color: var(--profile-coral); }
+.sx-task-header, .sx-task-goal, .sx-task-freeze, .sx-task-practice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem .9rem;
+}
+.sx-task-header { justify-content: space-between; }
+.sx-task-header h2 { color: var(--sx-gold-hi); font-size: var(--type-h5); }
+.sx-task-header > div {
+  padding: .45rem .65rem;
+  background: #101a33;
+  box-shadow: inset 0 2px #060e23, 0 1px #50597a;
+  border-radius: 6px;
+  min-width: 0;
+  text-align: start;
+}
+.sx-task-header > div > p:first-child { color: var(--profile-mint); }
+.sx-tasks .companion-inline-slot { margin: 0; }
+.sx-tasks .course-companion { width: 100%; height: 100%; padding: .4rem .55rem; }
+.sx-tasks .course-companion-copy { max-width: none; line-height: var(--lh-snug); }
+.sx-tasks :is(.course-companion-name, .course-companion-message) { font-size: var(--type-ui); }
+@container sx-content (width >= 56rem) {
+  .profile-page.sx .sx-tasks { grid-template-columns: minmax(0, 1fr) 19rem; }
+  .sx-tasks > .sx-task-header { grid-column: 1; }
+  .sx-tasks > .companion-inline-slot { grid-column: 2; }
+}
+
+.sx-tasks :is([role="tablist"], [role="group"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .6rem;
+}
+.sx-tasks .sx-btn { padding-inline: .55rem; text-wrap: balance; }
+.sx-tasks .sx-btn:disabled { opacity: 1; color: var(--sx-text-2); --sx-key-face: #18243a; --sx-key-rim: #516185; }
+.sx-tasks :is(.sx-btn, a):focus-visible { outline: 3px solid var(--sx-gold-hi); outline-offset: 3px; }
+.sx-tasks .sx-task-ready {
+  flex: none;
+  padding: .1rem .45rem;
+  border-radius: 5px;
+  background: #352c59;
+  color: var(--sx-gold-hi);
+  box-shadow: inset 0 1px #080f24;
+}
+.sx-task-goal > svg { flex: none; }
+.sx-task-goal > div:first-of-type { flex: 1 1 8rem; }
+.sx-task-goal [role="group"] { flex: 1 1 36rem; }
+@container sx-content (width >= 39rem) {
+  .sx-tasks :is([role="tablist"], [role="group"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.sx-tasks h3 {
+  margin: 0 0 .7rem;
+  border-inline-start: 4px solid var(--sx-violet);
+  color: var(--sx-text);
+  font: 750 var(--type-h6)/var(--lh-heading) var(--font-copy);
+}
+.sx-tasks ul {
+  display: grid;
+  gap: .7rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+}
+.sx-tasks li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem .75rem;
+  opacity: 1;
+}
+.sx-tasks li > * { min-width: 0; max-width: 100%; }
+.sx-tasks li > div { flex: 1 1 13rem; }
+.sx-task-achievement { flex: 1 1 min(13rem, 100% - 3rem); font-weight: 650; }
+.sx-tasks li > div .whitespace-nowrap { white-space: normal; }
+.sx-tasks li > div > [aria-hidden] { background: #0a1429; border-width: 1px; }
+.sx-tasks li:has(.sx-task-claim button:enabled) { border-color: var(--sx-gold); }
+.sx-task-bonus, .sx-task-claim > span {
+  display: inline-block;
+  padding: .25rem .5rem;
+  border-radius: 5px;
+  background: #10182e;
+  color: var(--sx-gold-hi);
+  font-weight: 750;
+  box-shadow: inset 0 2px #060e23;
+}
+.sx-task-claim > span { color: var(--profile-mint); }
+.sx-task-days { flex: 1 1 auto; font-weight: 650; }
+.sx-task-empty { grid-column: 1 / -1; color: var(--sx-text-2); }
+.sx-tasks > ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.sx-tasks > ul > li:has(a) { padding-block: .1rem; }
+.sx-tasks > ul a { display: flex; align-items: center; min-height: 44px; width: 100%; color: var(--profile-sky); }
+.sx-task-practice a { flex: 1 1 12rem; }
+.sx-task-freeze > span:nth-child(2) { flex: 1 1 16rem; }
+@media (forced-colors: active) {
+  .profile-page.sx .sx-task-state, .sx-tasks * {
+    --sx-layer-face: Canvas;
+    --sx-layer-edge: CanvasText;
+    --sx-layer-depth: none;
+  }
+}

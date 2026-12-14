@@ -379,7 +379,7 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
         <ProfilePanorama quality="low"/>
         <HudFrame tone="gold" className="sx-guest">
           <h1 className="sx-name">{t.title}</h1>
-          <p className="sx-muted">{sh.signInHint}</p>
+          <p className="sx-muted sx-guest-copy">{sh.signInHint}</p>
           <div className="sx-guest-actions">
             <Link href={authEntryHref(locale, "prihlaseni", { next })} className="sx-btn" data-variant="primary">
               {nav.login}
@@ -460,9 +460,9 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
               {titleName && <span className="sx-chip">{titleName}</span>}
               <span className="sx-chip" data-kind="level"><LevelBadge level={level} locale={locale} size={28} /> {sh.levelWord} {level}</span>
               {profile.school ? (
-                <span>{profile.school.name}</span>
+                <span className="sx-school-plate">{profile.school.name}</span>
               ) : (
-                <Link href={`/${locale}/nastaveni`} className="sx-link">{t.chooseSchool} <span aria-hidden="true">→</span></Link>
+                <Link href={`/${locale}/nastaveni`} className="sx-link sx-school-plate">{t.chooseSchool} <span aria-hidden="true">→</span></Link>
               )}
             </div>
           </div>
@@ -539,9 +539,9 @@ export function SanctuaryProfile({ locale }: { locale: Locale }) {
                 <button type="button" className="sx-btn" data-variant="primary" onClick={() => setEditingLayout(false)}><Check size={18} aria-hidden="true" /> {sh.doneLayout}</button>
               </div>
             </div>
-            <p className="sx-muted">{sh.hiddenCards}</p>
+            <p className="sx-muted sx-layout-caption">{sh.hiddenCards}</p>
             {hiddenCards.length === 0 ? (
-              <p className="sx-muted">{sh.noHiddenCards}</p>
+              <p className="sx-muted sx-layout-caption">{sh.noHiddenCards}</p>
             ) : (
               <ul className="sx-hidden-list">
                 {hiddenCards.map((id) => (

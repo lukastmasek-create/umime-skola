@@ -5,6 +5,8 @@ import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import "./profile.css";
 import "./profile-motion.css";
 import "./sanctuary.css";
+import "./profile-depth.css";
+import "./tasks.css";
 
 export default async function ProfilePage({
   params,

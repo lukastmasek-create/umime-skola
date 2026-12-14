@@ -122,8 +122,10 @@ export function SocialSection({ locale }: { locale: Locale }) {
             </div>
             {o.settings.enabled && (
               <>
-                <p className="soc-fine">{t.alwaysVisible}</p>
-                <p className="soc-fine">{t.neverVisible}</p>
+                <div className="soc-privacy-notes">
+                  <p className="soc-fine">{t.alwaysVisible}</p>
+                  <p className="soc-fine">{t.neverVisible}</p>
+                </div>
                 <fieldset className="soc-fieldset">
                   <legend className="sr-only">{t.publicTitle}</legend>
                   {toggle("name", t.showName, o.settings.show.name, (v) => save({ show: { name: v } }))}

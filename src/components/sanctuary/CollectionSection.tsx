@@ -19,6 +19,7 @@ import type { AppearanceDraftApi } from "./useAppearanceDraft";
 import type { WardrobeTab } from "./WardrobeDrawer";
 import type { SanctuaryProfileData } from "./types";
 import "./wardrobe.css";
+import "./collection.css";
 
 type Filter = "all" | "unlocked" | "locked" | "fav";
 const KIND_TAB: Record<WardrobeKind, WardrobeTab> = { avatar: "avatars", title: "titles", frame: "frames", banner: "banners" };
@@ -49,7 +50,12 @@ export function CollectionSection({
 
   const favorites = profile.favorites ?? EMPTY_FAVORITES;
   const kinds: WardrobeKind[] = ["avatar", "title", "frame", "banner"];
-  const data = kinds.map((k) => ({ kind: k, entries: buildWardrobeEntries(k, locale, profile, eff, 56) }));
+  const data = kinds.map((kind) => ({
+    kind,
+    // Shop and level variants can share an avatar ID. Keep their keys stable across filters.
+    entries: buildWardrobeEntries(kind, locale, profile, eff, 56)
+      .map((entry, index) => ({ ...entry, tileKey: `${entry.id}:${index}` })),
+  }));
 
   const isShown = (kind: WardrobeKind, e: WardrobeEntry) =>
     filter === "all" ? true : filter === "unlocked" ? e.unlocked : filter === "locked" ? !e.unlocked : favorites[kind].includes(e.id);
@@ -99,9 +105,11 @@ export function CollectionSection({
         </div>
       </HudFrame>
 
-      <div>
-        <h2 className="sx-title">{pt.collectionTitle}</h2>
-        <p className="sx-muted wd-hint">{pt.collectionHint}</p>
+      <HudFrame tone="gold" className="wd-summary" aria-labelledby="wd-summary-title">
+        <div className="wd-intro">
+          <h2 className="sx-title" id="wd-summary-title">{pt.collectionTitle}</h2>
+          <p className="sx-muted wd-hint">{pt.collectionHint}</p>
+        </div>
         <ul className="wd-stats">
           {data.map((d) => {
             const have = d.entries.filter((e) => e.unlocked).length;
@@ -117,15 +125,14 @@ export function CollectionSection({
             );
           })}
         </ul>
-      </div>
-
-      <div className="wd-filterbar" role="group" aria-label={w.filterLabel}>
-        {chips.map((ch) => (
-          <button key={ch.id} type="button" className="sx-btn" aria-pressed={filter === ch.id} onClick={() => setFilter(ch.id)}>
-            {ch.label} <span className="wd-count">{counts[ch.id]}</span>
-          </button>
-        ))}
-      </div>
+        <div className="wd-filterbar" role="group" aria-label={w.filterLabel}>
+          {chips.map((ch) => (
+            <button key={ch.id} type="button" className="sx-btn" aria-pressed={filter === ch.id} onClick={() => setFilter(ch.id)}>
+              <span>{ch.label}</span> <span className="wd-count">{counts[ch.id]}</span>
+            </button>
+          ))}
+        </div>
+      </HudFrame>
 
       {data.map((d) => {
         const shown = d.entries.filter((e) => isShown(d.kind, e));
@@ -134,11 +141,11 @@ export function CollectionSection({
           <HudFrame key={d.kind} tone={KIND_TONE[d.kind]} className="wd-kindbox" aria-labelledby={`wd-kind-${d.kind}`}>
             <h3 id={`wd-kind-${d.kind}`} className="sx-title">{label} <span className="sx-muted wd-count">{shown.length}</span></h3>
             {shown.length === 0 ? (
-              <p className="sx-muted">{w.filterEmpty[filter]}</p>
+              <p className="sx-muted wd-empty">{w.filterEmpty[filter]}</p>
             ) : (
               <ul className="wd-grid wd-grid-dense">
                 {shown.map((e) => (
-                  <WardrobeTile key={e.id} entry={e} t={t} w={w} fav={favorites[d.kind].includes(e.id)} onPick={(id) => pick(d.kind, id)} onToggleFavorite={(id, on) => onToggleFavorite(d.kind, id, on)} />
+                  <WardrobeTile key={e.tileKey} entry={e} t={t} w={w} fav={favorites[d.kind].includes(e.id)} onPick={(id) => pick(d.kind, id)} onToggleFavorite={(id, on) => onToggleFavorite(d.kind, id, on)} />
                 ))}
               </ul>
             )}

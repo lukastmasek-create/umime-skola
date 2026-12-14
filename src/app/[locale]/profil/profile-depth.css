@@ -1,0 +1,87 @@
+/* Profile layers: opaque ink faces keep text legible over every banner.
+   Accent pages tint the rim; only actual controls lift or press. */
+.profile-page.sx,
+.sx-menu,
+.wd-confirm {
+  --sx-layer-face: linear-gradient(154deg, #253255, #18213f 56%, #121a31);
+  --sx-layer-edge: #655990;
+  --sx-layer-depth: inset 0 1px #e1dcff29, inset 0 -2px #080f24a0, 0 3px #090f27, 0 6px 12px #060b224d;
+  --sx-layer-cut: 8px;
+}
+
+.profile-page.sx :is(.sx-identity, .sx-school-plate, .sx-guest-copy, .sx-layout-caption,
+  .sx-stage-hint, .sx-stage-status, .wd-hint, .sx-card-tools),
+.sx-menu :is(.sx-menu-label, .sx-menu-item),
+.wd-confirm .wd-confirm-copy {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 1px solid var(--sx-layer-edge);
+  border-radius: var(--sx-layer-cut);
+  corner-shape: notch;
+  background: var(--sx-layer-face);
+  box-shadow: var(--sx-layer-depth);
+  overflow-wrap: anywhere;
+}
+
+.profile-page.sx .sx-identity {
+  --sx-layer-edge: #6179aa;
+  padding: clamp(.55rem, 1.3vw, .9rem) clamp(.6rem, 1.6vw, 1rem);
+  gap: .55rem;
+}
+.profile-page.sx .sx-identity .sx-name { max-inline-size: 100%; }
+.profile-page.sx .sx-subline { gap: .4rem .55rem; }
+.profile-page.sx .sx-school-plate {
+  --sx-layer-edge: #5d709b;
+  background: #101a33;
+  padding: .25rem .55rem;
+  font-weight: 650;
+}
+.profile-page.sx .sx-school-plate.sx-link { gap: .4rem; }
+.profile-page.sx .sx-guest-copy,
+.profile-page.sx .sx-layout-caption { margin: 0; padding: .7rem .8rem; }
+.profile-page.sx .sx-stage-hint,
+.profile-page.sx .sx-stage-status,
+.profile-page.sx .wd-hint { padding: .55rem .65rem; }
+.profile-page.sx .sx-stage-status { --sx-layer-edge: #9c715f; }
+.profile-page.sx .sx-card-tools { padding: .45rem; }
+.profile-page.sx .sx-stage-field {
+  box-shadow: inset 0 1px #e1dcff23, inset 0 -2px #080f24b0, 0 3px #090f27;
+}
+.profile-page.sx .sx-notice,
+.wd-confirm .sx-notice {
+  border-radius: var(--sx-layer-cut);
+  corner-shape: notch;
+  box-shadow: var(--sx-layer-depth);
+}
+.sx-menu :is(.sx-menu-label, .sx-menu-item) { margin-block: 0 .4rem; }
+.sx-menu .sx-menu-label {
+  background: #131d37;
+  font-weight: 700;
+}
+.sx-menu .sx-menu-item[data-highlighted] {
+  border-color: var(--sx-gold);
+  background: #34446c;
+  box-shadow: inset 3px 0 var(--sx-gold), var(--sx-layer-depth);
+}
+.wd-confirm .wd-confirm-copy { margin: 0; padding: .65rem .75rem; }
+@media (min-height: 26.01rem) {
+  .profile-page.sx .wd-status:not(:empty) {
+    max-inline-size: 100%;
+    padding: .25rem .45rem;
+    border-radius: 6px;
+    corner-shape: notch;
+    background: #232345;
+    box-shadow: inset 0 0 0 1px var(--sx-layer-edge), 0 2px #0d1026;
+  }
+}
+@media (forced-colors: active) {
+  .profile-page.sx :is(.sx-identity, .sx-school-plate, .sx-guest-copy, .sx-layout-caption,
+    .sx-stage-hint, .sx-stage-status, .wd-hint, .sx-card-tools, .wd-status),
+  .sx-menu :is(.sx-menu-label, .sx-menu-item), .wd-confirm .wd-confirm-copy {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .sx-menu .sx-menu-item[data-highlighted] { border-color: Highlight; }
+}

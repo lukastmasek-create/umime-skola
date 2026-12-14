@@ -15,8 +15,9 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { getHudText } from "@/i18n/sanctuary-hud";
 import type { Locale } from "@/i18n/config";
 import "./hud-cards.css";
+import "./reward-surfaces.css";
 
-// Pod tímto počtem pixelů šířky se místo oběžné dráhy použije mřížka 2 sloupců kolem poháru.
+// Pod tímto počtem pixelů šířky se místo oběžné dráhy použije přizpůsobivá mřížka.
 const ORBIT_MIN_WIDTH = 400;
 const ORBIT_MAX_SIDE = 576;
 
@@ -87,7 +88,8 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
 
   const orbit = width >= ORBIT_MIN_WIDTH;
   const side = Math.min(width, ORBIT_MAX_SIDE);
-  const card = Math.max(56, Math.min(88, Math.round(side * 0.19)));
+  // Reserve room for the corners and focus ring when two cards pass diagonally.
+  const card = Math.max(56, Math.min(88, Math.floor(side * 0.16)));
   const radius = Math.max(0, Math.round(side / 2 - card * 0.62 - 4));
   const n = items.length;
   const sel = Math.min(selected, n - 1);
@@ -123,17 +125,20 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
 
   return (
     <HudFrame tone="violet" delay={delay} aria-labelledby={titleId} className="sx-holo">
-      <h2 id={titleId} className="sx-title">
-        {t.galleryTitle}
-      </h2>
-      {unavailable && (
-        <p className="sx-notice" data-kind="error" role="status" style={{ marginBottom: "0.6rem" }}>
-          {t.unavailable}
-        </p>
-      )}
-      <p className="sx-hc-hint" id="sx-holo-hint" style={{ marginBottom: "0.5rem" }}>
-        {t.galleryHint}
-      </p>
+      <header className="sx-reward-head">
+        <div>
+          <h2 id={titleId} className="sx-title">{t.galleryTitle}</h2>
+          <p className="sx-hc-hint" id="sx-holo-hint">{t.galleryHint}</p>
+        </div>
+        {/* Always outside the spinning cards, including at the narrowest orbit size. */}
+        {coreItem && (
+          <p className="sx-holo-core-cap">
+            {coreItem.label}
+            {coreItem.value ? ` · ${coreItem.value}` : ""}
+          </p>
+        )}
+      </header>
+      {unavailable && <p className="sx-notice" data-kind="error" role="status">{t.unavailable}</p>}
 
       <div
         ref={stageRef}
@@ -149,12 +154,6 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
             <span className="sx-holo-ring sx-deco" aria-hidden="true" />
             <Thumb key={coreImage} name={coreImage} size={512} />
           </div>
-          {coreItem && (
-            <p className="sx-holo-core-cap">
-              {coreItem.label}
-              {coreItem.value ? ` · ${coreItem.value}` : ""}
-            </p>
-          )}
         </div>
 
         <div className="sx-holo-orbit" role="radiogroup" aria-label={t.rewardsList} aria-describedby="sx-holo-hint" onKeyDown={onKeyDown}>
@@ -185,7 +184,8 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
                           <Lock size={12} />
                         </span>
                       )}
-                      {it.value && (
+                      {/* Long numbers belong in the detail and grid label, never over the artwork. */}
+                      {it.value && it.value.length <= 4 && (
                         <span className="sx-holo-val" aria-hidden="true">
                           {it.value}
                         </span>
@@ -224,7 +224,7 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
           {item.label}
           {item.value ? ` · ${item.value}` : ""}
         </h3>
-        <p className="sx-holo-state">
+        <p className="sx-holo-state" data-locked={item.unlocked ? undefined : "true"}>
           {item.unlocked ? t.unlocked : (
             <>
               <Lock size={16} aria-hidden="true" />
@@ -232,7 +232,7 @@ export default function HoloGallery({ locale, profile, delay = 0 }: { locale: Lo
             </>
           )}
         </p>
-        {!item.unlocked && item.hint && <p>{item.hint}</p>}
+        {!item.unlocked && item.hint && <p className="sx-reward-hint">{item.hint}</p>}
         {item.href && (
           <Link href={item.href} className="sx-btn" data-variant="primary" style={{ marginTop: "0.5rem" }}>
             {t.open}

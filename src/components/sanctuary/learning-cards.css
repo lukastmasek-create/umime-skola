@@ -8,12 +8,33 @@
 }
 
 .profile-page.sx .sx-learning .sx-title {
-  color: var(--sx-edge-b);
-  border-color: color-mix(in srgb, var(--sx-edge-b) 30%, transparent);
   flex-wrap: wrap;
   justify-content: space-between;
   gap: .3rem .6rem;
   text-wrap: balance;
+}
+
+/* Each reading group gets one face. Nested controls retain their own
+   raised keycaps; neither the text nor its focus ring is clipped. */
+.profile-page .sx-learning :where(
+  .sx-title, .sx-learning-progress, .sx-hc-stats > div, .sx-learning-daily,
+  .sx-learning-item, .sx-hc-fav, .sx-learning-more > summary, .sx-muted
+),
+.sx-learning .sx-hc-daily-body > div > :is(div:has(> h2), ul, .border-2),
+.sx-learning .sx-hc-daily-body :is(section > h3, section > ul > li),
+[aria-labelledby="sx-overview-title"] :is(.sx-title, .sx-frame-body) {
+  min-inline-size: 0;
+  padding: .5rem .65rem;
+  background: var(--sx-layer-face);
+  border: 1px solid var(--sx-layer-edge);
+  box-shadow: var(--sx-layer-depth);
+  overflow-wrap: anywhere;
+}
+
+.sx-learning .sx-title,
+[aria-labelledby="sx-overview-title"] .sx-title {
+  border-inline-start: 4px solid var(--sx-edge-b);
+  color: var(--sx-edge-b);
 }
 
 .sx-learning :is(.sx-btn, .sx-hc-link, .sx-hc-action-label, .sx-hc-xp, .sx-hc-prog-head > *) {
@@ -71,12 +92,7 @@
   gap: .5rem;
 }
 
-.sx-learning .sx-hc-stats > div {
-  padding: .45rem .65rem;
-  flex: 1 1 5rem;
-  background: #09091f80;
-  box-shadow: inset 0 2px 0 #05061570, 0 1px 0 #ffffff17;
-}
+.sx-learning .sx-hc-stats > div { flex: 1 1 5rem; }
 .sx-learning .sx-hc-stats > div + div { flex: 2 1 9rem; }
 .sx-learning .sx-hc-stats dt { font-size: 1rem; color: var(--sx-text-2); }
 .sx-learning .sx-hc-stats dd { flex: 1; min-height: 44px; }
@@ -84,7 +100,7 @@
 .sx-learning .sx-hc-link:hover { color: var(--sx-text); }
 .sx-learning .sx-hc-link > span:last-child { flex: none; }
 
-.sx-learning-daily { display: grid; gap: .5rem; }
+.sx-learning-daily { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 .sx-learning-today {
   display: flex;
   flex-wrap: wrap;
@@ -140,11 +156,9 @@
   .sx-learning .sx-hc-daily-body .flex-wrap > .flex-1 { flex-basis: 9rem; }
 }
 
-.sx-learning .sx-hc-list { display: grid; gap: .35rem; }
-.sx-learning-item {
-  padding: .4rem .65rem;
+.sx-learning .sx-hc-list { display: grid; gap: .5rem; }
+.sx-learning .sx-learning-item {
   border-inline-start: 3px solid var(--sx-edge-b);
-  background: color-mix(in srgb, var(--sx-edge-a) 20%, #09091f80);
   color: var(--sx-text);
   font-weight: 650;
 }
@@ -152,16 +166,30 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: .5rem;
 }
-.sx-learning .sx-hc-fav {
-  padding: .6rem;
-  justify-content: center;
-  background: linear-gradient(160deg, #54397966, #0d0b28a6);
-  box-shadow: inset 0 2px 0 #ffffff10, inset 0 -3px 0 #09091f80;
-}
+.sx-learning .sx-hc-fav { justify-content: center; }
 .sx-learning-preview { display: grid; place-items: center; width: 100%; }
 .sx-learning-preview .sx-hc-swatch { display: block; }
-.sx-learning-more summary { padding: .6rem 0; min-height: 44px; cursor: pointer; color: var(--sx-gold-hi); }
+.sx-learning-more { margin-top: .65rem; }
+.sx-learning-more summary { min-height: 44px; cursor: pointer; color: var(--sx-gold-hi); }
+.sx-learning-more[open] summary { margin-bottom: .65rem; }
 .sx-learning-collection { width: 100%; margin-top: .75rem; }
+
+/* Keep the scoreboard frame visible around its inset, including for
+   non-link stats. Only the Overview section renders these cards. */
+[aria-labelledby="sx-overview-title"] .sx-stat {
+  display: grid;
+  padding: .45rem;
+  min-inline-size: 0;
+}
+[aria-labelledby="sx-overview-title"] .sx-stat > .sx-frame-body {
+  display: grid;
+  align-content: center;
+  padding: calc(var(--sx-inset) - .45rem);
+}
+[aria-labelledby="sx-overview-title"] :is(.sx-stat-value, .sx-overview-actions > *) {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) .sx-learning .sx-hc-link > span:last-child {
