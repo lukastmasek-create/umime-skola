@@ -305,6 +305,20 @@ body:has(> main.world > .home-landscape) {
   --frame-fill: linear-gradient(90deg, #102840fc 28%, #102840c9),
     url('/home/lobby/daily-scene-v1.webp') right center / auto 100% no-repeat #102840;
 }
+@media (forced-colors: active) {
+  /* The quiz result and its link need separate edges when the picture and fill disappear. */
+  .home-landscape.home-px .home-daily-card.home-main-frame {
+    clip-path: none;
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+  .home-landscape.home-px .home-daily-card.home-main-frame::before { display: none; }
+  .home-landscape.home-px .home-daily-card .btn-bouncy { border: 1px solid CanvasText; }
+  .home-landscape.home-px .home-daily-card .btn-bouncy:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
 @media (width < 40rem) {
   .home-landscape.home-px .home-hero-layout { padding-block: clamp(1.75rem, 5svh, 3rem); }
   .home-landscape .home-hero-copy .home-hero-lead { font-size: var(--type-ui); }
