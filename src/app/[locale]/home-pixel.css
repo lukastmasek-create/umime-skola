@@ -63,7 +63,7 @@
   height: 6px; width: 3.2em; border-radius: 3px; box-shadow: 3px 3px 0 #000;
   background: linear-gradient(90deg, #ffd86b 0 25%, #ff8a6b 25% 50%, #ff8fd0 50% 75%, #8fd0ff 75%);
 }
-.home-px :is(.gcard-title, .about-point h3, .about-person h4, .about-note h3, .about-problem h3, .pcard-title, .rp-title, .pro-tile .font-bold) {
+.home-px :is(.gcard-title, .about-point h2, .about-person h3, .about-note h2, .about-problem h3, .pcard-title, .rp-title, .pro-tile .font-bold) {
   font-family: var(--font-pixel), var(--font-heading), monospace;
 }
 .home-px .text-\[var\(--accent-green\)\] { color: var(--hp-green) !important; }
@@ -277,7 +277,7 @@
 .home-px .about-title { margin-bottom: 10px; }
 .home-px .about-lead { font-size: 1rem; line-height: 1.6; }
 .home-px .about-note { padding: 18px 18px 16px; }
-.home-px .about-note h3 { margin: 10px 0 6px; font-size: 1.05rem; }
+.home-px .about-note h2 { margin: 10px 0 6px; font-size: 1.05rem; }
 .home-px .about-points { margin-bottom: 22px; }
 .home-px .about-point { padding: 16px 4px 16px 0; }
 .home-px .about-point .about-pic { margin-bottom: 10px; }
@@ -336,7 +336,7 @@
   .home-px .about-point { padding: 12px 0; }
   .home-px .about-point .about-pic { width: 36px; height: 36px; margin-bottom: 8px; }
   .home-px .about-num { top: 10px; right: 0; font-size: 1.5rem; }
-  .home-px .about-point h3 { font-size: 1rem; }
+  .home-px .about-point h2 { font-size: 1rem; }
   .home-px .about-point p { font-size: 1rem; line-height: 1.45; }
   .home-px .home-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .home-px .home-badge { font-size: 1rem; padding: 4px 8px 4px 4px; gap: 6px; }
