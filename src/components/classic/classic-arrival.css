@@ -18,6 +18,9 @@
   .classic-guide-stage .classic-wipe-sheet {
     position: absolute;
     inset: 0;
+    /* A user stylesheet can suppress either animation. Park the opaque
+       surface outside the arena whenever no keyframes are driving it. */
+    transform: translateX(100%);
     --trim: color-mix(in srgb, var(--game-accent) 60%, #162246);
     --wash: color-mix(in srgb, var(--game-accent) 18%, #101c39);
     --line: color-mix(in srgb, var(--classic-accent) 9%, transparent);

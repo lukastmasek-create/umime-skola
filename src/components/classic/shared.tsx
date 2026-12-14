@@ -60,7 +60,7 @@ export function useTimer(running: boolean) {
 // waits: let the last answer land, then sweep across the board before swapping.
 export const CLASSIC_LAST_ANSWER_MS = 650;
 const CLASSIC_BOARD_LEAVE_MS = 190;
-const CLASSIC_COVER_LIMIT_MS = 500;
+const CLASSIC_WIPE_LIMIT_MS = 500;
 type ClassicFinishPhase = "play" | "feedback" | "leaving" | "results";
 
 function skipWipe() {
@@ -73,7 +73,7 @@ function afterWipeCover(sheet: HTMLElement, show: () => void) {
   const controller = new AbortController();
   const options = { signal: controller.signal };
   const readyAt = performance.now() + CLASSIC_BOARD_LEAVE_MS;
-  let timer = window.setTimeout(finish, CLASSIC_COVER_LIMIT_MS);
+  let timer = window.setTimeout(finish, CLASSIC_WIPE_LIMIT_MS);
   function cleanup() {
     controller.abort();
     window.clearTimeout(timer);
@@ -220,13 +220,20 @@ export function GameFrame({
       const dy = wipeTop.current - layer.getBoundingClientRect().top;
       if (dy) layer.style.setProperty("--wipe-y", `${dy / (layer.currentCSSZoom || 1)}px`);
     });
+    // A suppressed animation emits no end event. Retire the marker even
+    // then, so restoring styles cannot replay the wipe over the scorecard.
+    const retire = () => { delete layer.dataset.drawn; };
+    const expiry = window.setTimeout(retire, CLASSIC_WIPE_LIMIT_MS);
     const clear = (event: AnimationEvent) => {
-      if (event.animationName === "classic-wipe-reveal") delete layer.dataset.drawn;
+      if (event.animationName !== "classic-wipe-reveal") return;
+      window.clearTimeout(expiry);
+      retire();
     };
     layer.addEventListener("animationend", clear);
     layer.addEventListener("animationcancel", clear);
     return () => {
       cancelled = true;
+      window.clearTimeout(expiry);
       layer.removeEventListener("animationend", clear);
       layer.removeEventListener("animationcancel", clear);
     };
