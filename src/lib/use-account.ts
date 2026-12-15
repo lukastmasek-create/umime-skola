@@ -8,6 +8,7 @@ import type { AvatarCustom } from "@/lib/avatar-custom";
 export type Account =
   | {
       loggedIn: true;
+      userId?: string;
       degraded?: boolean;
       name: string | null;
       avatar: string;
