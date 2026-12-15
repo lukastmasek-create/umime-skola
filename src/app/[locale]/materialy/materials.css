@@ -192,6 +192,51 @@
 .materials-levels > a:is(:hover, :focus-visible),
 .materials-topic-link:is(:hover, :focus-visible) { border-color: var(--materials-line); background: var(--materials-wash); }
 
+/* The short links are one jump away from practice, not a second TOC for the prose. */
+.materials-study-jumps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .55rem;
+  margin: .65rem 0 .8rem;
+  padding: 0 0 .8rem;
+  border-bottom: 1px solid var(--border-soft);
+  list-style: none;
+}
+
+.materials-study-jumps > li { min-width: 0; }
+.materials-study-jumps a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  height: 100%;
+  padding: .5rem .7rem;
+  border: 1px solid var(--materials-line);
+  border-radius: 7px;
+  background: var(--materials-wash);
+  color: var(--foreground);
+  font-family: var(--font-copy);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.materials-study-jumps a > span { flex: none; color: var(--brand-600); }
+.materials-study-jumps a:is(:hover, :focus-visible) {
+  border-color: currentColor;
+  text-decoration-thickness: .13em;
+}
+
+.materials-study-target { scroll-margin-block-start: calc(var(--site-header-height, 85px) + 1.5rem); }
+.materials-study-target:target { color: var(--brand-600); }
+.materials-study-jumps a:focus-visible,
+.materials-study-target:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .materials-topic-grid,
 .materials-page-links {
   display: grid;

@@ -66,7 +66,12 @@ export function CardsBlock({ items, labels }: { items: PracticeCard[]; labels: I
   );
 }
 
-export function TopicPractice({ cards, questions, labels }: { cards: PracticeCard[]; questions: PracticeQuestion[]; labels: InteractiveLabels & { nextQuestion: string; showResult: string } }) {
+export function TopicPractice({ cards, questions, labels, headingId }: {
+  cards: PracticeCard[];
+  questions: PracticeQuestion[];
+  labels: InteractiveLabels & { nextQuestion: string; showResult: string };
+  headingId?: string;
+}) {
   const [{ i, picked, score }, setAttempt] = useState<{ i: number; picked: number | null; score: number }>({ i: 0, picked: null, score: 0 });
   const focusTarget = useRef<HTMLParagraphElement>(null);
   const moveFocus = useRef(false);
@@ -80,8 +85,8 @@ export function TopicPractice({ cards, questions, labels }: { cards: PracticeCar
 
   if (!cards.length && !questions.length) return null;
   return (
-    <section className="study-panel study-topic mt-10">
-      <h2 className="type-h3">{labels.practice}</h2>
+    <section className="study-panel study-topic mt-10" aria-labelledby={headingId}>
+      <h2 id={headingId} tabIndex={headingId ? -1 : undefined} className={headingId ? "type-h3 materials-study-target" : "type-h3"}>{labels.practice}</h2>
       {questions.length > 0 &&
         (!q ? (
           <div className="study-summary flex flex-wrap items-center gap-3">
