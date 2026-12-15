@@ -455,9 +455,16 @@
   to { opacity: 1; translate: 0 0; }
 }
 
-@keyframes chrome-menu-icon-in {
-  0%, 100% { transform: none; }
-  45% { transform: translateY(-3px) rotate(var(--chrome-icon-turn, -7deg)); }
+/* Unroll from the header seam without scaling labels or changing scroll height. */
+@keyframes chrome-menu-unroll {
+  from { clip-path: inset(0 0 100%); opacity: .65; }
+  90% { clip-path: inset(0); opacity: 1; }
+  to { clip-path: inset(0 0 -3rem); }
+}
+
+@keyframes chrome-icon-drift {
+  from { transform: translate(-1px, 1px) rotate(-3deg); }
+  to { transform: translate(1px, -2px) rotate(3deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -496,10 +503,31 @@
     animation: chrome-menu-in var(--dur-base, 240ms) var(--chrome-ease);
   }
 
-  html:not([data-motion="off"]) .site-header.chrome-px .menu-card-icon {
-    animation: chrome-menu-icon-in 320ms var(--chrome-ease) var(--chrome-icon-delay, 30ms);
+  /* Only the hamburger sheet takes the longer path. A quick Tab must
+     reveal the focused row immediately, even in a short scrollport. */
+  html:not([data-motion="off"]) .site-header.chrome-px .site-menu.chrome-menu-enter {
+    animation: chrome-menu-unroll 420ms cubic-bezier(.32, .64, .35, 1);
   }
-  .menu-card:nth-child(even) { --chrome-icon-turn: 7deg; --chrome-icon-delay: 70ms; }
+  html:not([data-motion="off"]) .site-header.chrome-px .site-menu.chrome-menu-enter:focus-within {
+    animation-duration: 0s;
+  }
+
+  /* Float only the artwork. Labels, carets and hit targets stay anchored.
+     Menu cards are mounted only for the lifetime of the open sheet. */
+  html:not([data-motion="off"]) .site-header.chrome-px :is(
+    .nav-ico, .site-search-link > svg, [aria-controls="mobile-menu"] > span > svg
+  ) {
+    transform-origin: center;
+    animation: chrome-icon-drift 2.4s ease-in-out var(--chrome-drift-phase, 0s) infinite alternate;
+  }
+  .site-header.chrome-px :is([data-nav-group]:nth-child(even), .site-search-link) { --chrome-drift-phase: -1.65s; }
+  .site-header.chrome-px :is([data-nav-group]:nth-child(3n), [aria-controls="mobile-menu"]) { --chrome-drift-phase: -3.4s; }
+
+  html:not([data-motion="off"]) .site-header.chrome-px :is(button, a):is(:focus-visible, :active) :is(
+    .nav-ico, .site-search-link > svg, [aria-controls="mobile-menu"] > span > svg
+  ) {
+    animation-play-state: paused;
+  }
 
   html:not([data-motion="off"]) .site-header.chrome-px :is(.chrome-menu-arrow, .chrome-menu-caret) {
     transition: translate var(--chrome-speed) var(--chrome-ease), rotate var(--chrome-speed) var(--chrome-ease);
