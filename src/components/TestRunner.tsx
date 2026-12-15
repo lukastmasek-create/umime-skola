@@ -5,7 +5,7 @@ import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
 import { ANSWER_LETTERS } from "@/components/arena/GameAnswerList";
 import type { Locale } from "@/i18n/config";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { TestText } from "@/i18n/test";
 import { QUESTIONS_PER_TEST, rotationOrder, type SeenRounds } from "@/lib/game-rotation";
@@ -78,6 +78,7 @@ export function TestRunner({
   const [typed, setTyped] = useState<Record<string, string[]>>({});
   const [choices, setChoices] = useState<Record<string, number | null>>({});
   const [submitted, setSubmitted] = useState(false);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
   const [xpGained, setXpGained] = useState(0);
   const [savingRotation, setSavingRotation] = useState(false);
 
@@ -98,6 +99,17 @@ export function TestRunner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loggedIn, courseSlug, difficulty]);
 
+  useEffect(() => {
+    if (!submitted) return;
+    const heading = resultHeading.current;
+    if (!heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [submitted]);
+
+  const firstMissedIndex = submitted
+    ? activeQuestions.findIndex((q) => !isCorrect(q, typed[q.id], choices[q.id]))
+    : -1;
   const correctCount = submitted
     ? activeQuestions.filter((q) => isCorrect(q, typed[q.id], choices[q.id])).length
     : 0;
@@ -203,13 +215,25 @@ export function TestRunner({
 
       {submitted && (
         <div className="course-test-panel" data-answer={percent === 100 ? "correct" : undefined}>
-          <p className="text-sm text-[var(--muted)]">{t.result}</p>
-          <p className="type-h2 tabular-nums text-[var(--game-gold)]">
+          <h2
+            ref={resultHeading}
+            tabIndex={-1}
+            aria-describedby="course-test-score course-test-grade"
+            className="course-test-jump-target type-h3"
+          >
+            {t.result}
+          </h2>
+          <p id="course-test-score" className="type-h2 tabular-nums text-[var(--game-gold)]">
             {correctCount} / {activeQuestions.length}
           </p>
-          <p className="text-[var(--foreground)]">
+          <p id="course-test-grade" className="text-[var(--foreground)]">
             {t.grade}: <span className="font-bold">{gradeIndex + 1}</span> · {t.gradeNames[gradeIndex]} ({percent} %)
           </p>
+          {firstMissedIndex >= 0 && (
+            <a href="#course-test-first-missed" className="course-action course-test-review-link">
+              {t.reviewFirstMissed}
+            </a>
+          )}
           <CompletionJourney locale={locale} xp={xpGained} levelComplete={percent === 100} />
         </div>
       )}
@@ -226,7 +250,13 @@ export function TestRunner({
             className="course-test-panel course-test-question flex flex-col gap-3"
             data-answer={submitted ? (ok ? "correct" : "wrong") : undefined}
           >
-            <p className="course-test-question-label">{t.question} {qi + 1}</p>
+            <h2
+              id={qi === firstMissedIndex ? "course-test-first-missed" : undefined}
+              tabIndex={qi === firstMissedIndex ? -1 : undefined}
+              className="course-test-question-label course-test-jump-target"
+            >
+              {t.question} {qi + 1}
+            </h2>
 
             {typedQuestion ? (
               <p className="whitespace-pre-wrap text-lg">
