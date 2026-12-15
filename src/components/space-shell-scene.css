@@ -1,0 +1,54 @@
+.space-page > .zone-space[data-shell-scene] {
+  --shell-scene-ink: #0c0a24;
+  background: var(--shell-scene-ink);
+  animation: none;
+}
+
+.space-page > .zone-space[data-shell-scene]::before,
+.space-page > .zone-space[data-shell-scene]::after {
+  content: none;
+}
+
+/* The old first-child nebula filter must not recolor the art or its veil. */
+.space-page > .zone-space[data-shell-scene] > .shell-scene-art { filter: none; }
+
+.shell-scene-art {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  block-size: min(100%, clamp(22rem, 76svh, 52rem));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shell-scene-art picture,
+.shell-scene-art img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.shell-scene-art img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.shell-scene-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, transparent 53%, var(--shell-scene-ink)),
+    linear-gradient(to right, #0b1429b0, #0b14297a 58%, #0b142953);
+}
+
+@media (width < 48rem) {
+  .shell-scene-art img { object-position: center; }
+  .shell-scene-art::after {
+    background: linear-gradient(to bottom, #0b14299b 0 44%, #0b14297d 61%, var(--shell-scene-ink));
+  }
+}
+
+@media print, (forced-colors: active) {
+  .shell-scene-art { display: none; }
+}

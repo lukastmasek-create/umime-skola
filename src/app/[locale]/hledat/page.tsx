@@ -107,7 +107,7 @@ export default async function SiteSearchPage({ params, searchParams }: {
   }
 
   return (
-    <SpaceShell title={t.title[locale]} className="site-search">
+    <SpaceShell scene="search-archive" title={t.title[locale]} className="site-search">
       <div className="site-search-form-slot">
         <span className="home-frame-shadow home-main-frame" aria-hidden="true" />
         <form role="search" action={`${prefix}/hledat`} method="get" className="site-search-form home-main-frame">

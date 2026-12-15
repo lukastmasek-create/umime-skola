@@ -3,9 +3,33 @@ import { SectionWave } from "@/components/SectionWave";
 import { Nebula } from "@/components/SpaceDecor";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 
-// Obal vnitřních stránek ve stylu úvodní stránky: tmavá vesmírná zóna s hvězdami a mlhovinou,
-// neonový nadpis a obsah v panelu `lobby-panel`. Sdílí ho Opakování, Moje mapa, Materiály
-// a nástroje UčímePRO (AI doučovák, Fotka úlohy, Import z poznámek).
+import "./space-shell-scene.css";
+
+export type SpaceShellScene = "search-archive" | "learning-trail" | "clockwork-workshop" | "scholars-studio";
+const desktopScene = "(min-width: 48rem)";
+const mobileScene = "not all and (min-width: 48rem)";
+
+function ShellScene({ scene }: { scene: SpaceShellScene }) {
+  const desktop = `/backdrops/${scene}-desktop.webp`;
+  const mobile = `/backdrops/${scene}-mobile.webp`;
+  return (
+    <>
+      {/* Mirror picture's breakpoint so a document fetches only the visible crop. */}
+      <link rel="preload" as="image" href={desktop} media={desktopScene} fetchPriority="high" />
+      <link rel="preload" as="image" href={mobile} media={mobileScene} fetchPriority="high" />
+      <div className="shell-scene-art" aria-hidden="true">
+        <picture>
+          <source media={desktopScene} srcSet={desktop} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- Pre-sized static art with separate authored crops. */}
+          <img alt="" src={mobile} fetchPriority="high" />
+        </picture>
+      </div>
+    </>
+  );
+}
+
+// Shared interior shell. Only pages with commissioned scenery opt in;
+// existing plaza and intentional space games keep their own visual layers.
 export function SpaceShell({
   title,
   subtitle,
@@ -16,6 +40,7 @@ export function SpaceShell({
   full = false,
   pixel = false,
   className = "",
+  scene,
   children,
 }: {
   title: string;
@@ -29,6 +54,7 @@ export function SpaceShell({
   // Pixelový „arkádový“ vzhled (Materiály, Moje sady).
   pixel?: boolean;
   className?: string;
+  scene?: SpaceShellScene;
   children: React.ReactNode;
 }) {
   const width = wide ? "min(calc(100% - 2rem), 76rem)" : "min(calc(100% - 2rem), 56rem)";
@@ -37,9 +63,13 @@ export function SpaceShell({
   const panelStyle = full ? { padding: "clamp(40px, 6vw, 72px) clamp(16px, 3vw, 40px)" } : { width };
   return (
     <div className={`space-page${pixel ? " px-skin" : ""} ${className}`}>
-      <section className="zone zone-space">
-        <span className="px-stars" aria-hidden />
-        <Nebula className="absolute inset-0 -z-10" />
+      <section className="zone zone-space" data-shell-scene={scene}>
+        {scene ? <ShellScene scene={scene} /> : (
+          <>
+            <span className="px-stars" aria-hidden />
+            <Nebula className="absolute inset-0 -z-10" />
+          </>
+        )}
         <ReturnNudgeSlot />
         <div className="lobby-panel relative z-10" style={panelStyle}>
           {back && (

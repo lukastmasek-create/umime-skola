@@ -18,7 +18,7 @@ export default function NastaveniPage({
   const dict = getDictionary(locale as Locale);
 
   return (
-    <SpaceShell title={dict.settings.title} wide className="settings-page">
+    <SpaceShell scene="clockwork-workshop" title={dict.settings.title} wide className="settings-page">
       <SettingsForm locale={locale as Locale} dict={dict} />
     </SpaceShell>
   );

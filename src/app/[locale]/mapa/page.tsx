@@ -48,7 +48,7 @@ export default async function MapPage({ params }: { params: Promise<{ locale: st
   }
 
   return (
-    <SpaceShell title={t.mapTitle} subtitle={t.mapSubtitle}>
+    <SpaceShell scene="learning-trail" title={t.mapTitle} subtitle={t.mapSubtitle}>
       {failed ? (
         <div className="card grid justify-items-start gap-3 p-6">
           <p role="alert">{t.noCourses}</p>

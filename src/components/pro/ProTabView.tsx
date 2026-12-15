@@ -13,7 +13,7 @@ export function ProTabView({ locale, tab }: { locale: Locale; tab: Exclude<ProTa
   const t = getProTabsText(locale);
   const tools = getProToolsText(locale);
   return (
-    <SpaceShell title={t.tabs[tab]} subtitle={t.tabText[tab]} wide className="pro-tab-page">
+    <SpaceShell scene={tab === "rodina" ? "learning-trail" : "scholars-studio"} title={t.tabs[tab]} subtitle={t.tabText[tab]} wide className="pro-tab-page">
       <ProTabs locale={locale} active={tab} />
       {tab === "skola" ? <SchoolShopCards locale={locale} /> : <ProToolPile locale={locale} slugs={featuresForTab(tab)} />}
       <p className="mt-6 text-sm text-[var(--muted)]">{tools.toolsHint}</p>

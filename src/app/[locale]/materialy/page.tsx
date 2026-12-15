@@ -22,7 +22,7 @@ export default async function MaterialsIndexPage({ params }: { params: Promise<{
   const t = getMaterialsText(locale as Locale);
 
   return (
-    <SpaceShell title={t.title} subtitle={t.subtitle} note={t.czechOnlyNote || undefined} wide pixel className="materials-index">
+    <SpaceShell scene="scholars-studio" title={t.title} subtitle={t.subtitle} note={t.czechOnlyNote || undefined} wide pixel className="materials-index">
       <div className="px-grid">
         {getMaterialSubjects().map((subject) => {
           const topics = getTopics(subject.slug);

@@ -5,10 +5,26 @@ import { auth } from "@/lib/auth";
 import { proTiers } from "@/lib/pro-server";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getProToolsText } from "@/i18n/pro-tools";
-import { featureAvailableIn, featureTier, isProFeature } from "@/lib/pro-tools/features";
+import { featureAvailableIn, featureTier, isProFeature, type ProFeatureSlug } from "@/lib/pro-tools/features";
 import { ProFeatureView } from "@/components/pro/ProFeatureView";
-import { SpaceShell } from "@/components/SpaceShell";
+import { SpaceShell, type SpaceShellScene } from "@/components/SpaceShell";
 import "./study-lab.css";
+
+const featureScenes = {
+  doucovatel: "scholars-studio",
+  plan: "learning-trail",
+  zkouska: "scholars-studio",
+  fotka: "clockwork-workshop",
+  ustni: "scholars-studio",
+  "sesit-chyb": "scholars-studio",
+  poznamky: "clockwork-workshop",
+  vyslovnost: "clockwork-workshop",
+  offline: "clockwork-workshop",
+  rodina: "learning-trail",
+  souboj: "learning-trail",
+  prazdniny: "learning-trail",
+  skola: "scholars-studio",
+} satisfies Record<ProFeatureSlug, SpaceShellScene>;
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +60,7 @@ export default async function ProToolPage({ params }: { params: Promise<{ locale
 
   return (
     <SpaceShell
+      scene={featureScenes[feature]}
       title={f.title}
       subtitle={f.text}
       back={{ href: `/${locale}/pro`, label: "UčímePRO" }}
