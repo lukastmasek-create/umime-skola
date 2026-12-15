@@ -1,4 +1,4 @@
-import { withFallbacks } from "./config";
+import { tr8, withFallbacks } from "./config";
 import type { Locale } from "./config";
 
 export type ReviewText = {
@@ -334,3 +334,43 @@ const texts: Record<Locale, ReviewText> = {
   },
 };
 export const getReviewText = (locale: Locale) => texts[locale];
+
+// The daily queue and a course's tracked questions are different sets.
+export const reviewPaths = {
+  todayTitle: tr8("Dnešní opakování", "Today’s review", "Heutige Wiederholung", "Повторение на сегодня", "Повторення на сьогодні", "今日の復習", "Repaso de hoy", "Révision du jour"),
+  courseTitle: tr8("Procvičování jednoho kurzu", "Single-course practice", "Einen Kurs üben", "Практика по одному курсу", "Практика з одного курсу", "コース別練習", "Práctica de un curso", "Entraînement par cours"),
+  courseIntro: tr8(
+    "Procvič si otázky, ve kterých jsi v tomhle kurzu chyboval/a. Není potřeba čekat na den opakování.",
+    "Practise questions you missed in this course, even before they’re due for review.",
+    "Übe Fragen, die du in diesem Kurs falsch beantwortet hast, auch wenn sie noch nicht zur Wiederholung anstehen.",
+    "Потренируйся на вопросах, в которых ты ошибся в этом курсе, даже если срок повторения ещё не наступил.",
+    "Потренуйся на запитаннях, у яких ти припустився помилки в цьому курсі, навіть якщо час повторення ще не настав.",
+    "復習予定日を待たずに、このコースで間違えた問題を練習できます。",
+    "Practica las preguntas que fallaste en este curso, aunque aún no toque repasarlas.",
+    "Entraîne-toi sur les questions manquées dans ce cours, même avant la date prévue pour les réviser.",
+  ),
+  listIntro: tr8(
+    "Vyber kurz a procvič si otázky, které ti dřív nevyšly.",
+    "Choose a course to practise questions you missed before.",
+    "Wähle einen Kurs und übe Fragen, die du zuvor falsch beantwortet hast.",
+    "Выбери курс, чтобы потренироваться на вопросах, в которых ты раньше ошибался.",
+    "Вибери курс, щоб потренуватися на запитаннях, у яких ти раніше припустився помилки.",
+    "コースを選んで、前に間違えた問題を練習できます。",
+    "Elige un curso para practicar preguntas que fallaste antes.",
+    "Choisis un cours pour t’entraîner sur les questions que tu avais manquées.",
+  ),
+  trackedCount: tr8("Otázky k procvičení: {n}", "Questions to practise: {n}", "Fragen zum Üben: {n}", "Вопросы для тренировки: {n}", "Запитання для практики: {n}", "練習できる問題：{n} 問", "Preguntas para practicar: {n}", "Questions à travailler : {n}"),
+  backToToday: tr8("Zpět na dnešní opakování", "Back to today’s review", "Zurück zur heutigen Wiederholung", "К повторению на сегодня", "До повторення на сьогодні", "今日の復習に戻る", "Volver al repaso de hoy", "Revenir à la révision du jour"),
+  courseCount: tr8("Otázky z tohoto kurzu: {n}", "Questions from this course: {n}", "Fragen aus diesem Kurs: {n}", "Вопросы из этого курса: {n}", "Запитання з цього курсу: {n}", "このコースの問題：{n} 問", "Preguntas de este curso: {n}", "Questions de ce cours : {n}"),
+  courseEmpty: tr8(
+    "V tomhle kurzu teď není co procvičit",
+    "Nothing to practise in this course right now",
+    "In diesem Kurs gibt es gerade nichts zu üben",
+    "Сейчас в этом курсе нечего практиковать",
+    "Зараз у цьому курсі немає запитань для практики",
+    "このコースには今練習できる問題がありません",
+    "Ahora no hay preguntas para practicar en este curso",
+    "Aucune question à travailler dans ce cours pour le moment",
+  ),
+  courseAgain: tr8("Znovu procvičit kurz", "Practise this course again", "Diesen Kurs erneut üben", "Практиковаться в этом курсе снова", "Потренуватися в цьому курсі ще раз", "このコースをもう一度練習する", "Volver a practicar este curso", "S’entraîner à nouveau sur ce cours"),
+} as const;
