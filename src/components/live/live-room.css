@@ -270,3 +270,66 @@
   .lr-room :is(.card, .game-result-hero, .lr-host-bar, .refresh-game-option) { outline: 2px solid CanvasText; outline-offset: -3px; }
   .lr-room [data-answer-state="chosen"] { outline: 4px dashed Highlight; outline-offset: -5px; }
 }
+
+/* Public player entry: verify the room before joining, even from a pasted link. */
+.live-join .live-code-summary,
+.live-join .live-code-editor {
+  display: grid;
+  gap: .55rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: clamp(.55rem, 3vw, 1rem);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface-muted);
+  text-align: start;
+}
+.live-join .live-code-summary {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  align-items: center;
+}
+.live-join .live-code-current {
+  display: grid;
+  gap: .1rem;
+  font-size: var(--type-ui, 1rem);
+}
+.live-join .live-code-current .guest-pin,
+.live-join .live-code-input {
+  font-size: var(--type-h4, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+.live-join .live-code-label { font-weight: 700; }
+.live-join .live-code-hint { color: var(--muted); line-height: 1.45; }
+.live-join .live-code-input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  border: 2px solid var(--edge);
+  border-radius: 4px;
+  padding: .36rem .55rem;
+  background: var(--surface);
+  color: var(--foreground);
+}
+.live-join .live-code-editor .btn-lg { justify-self: stretch; white-space: normal; }
+.live-join .live-code-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: .5rem;
+  color: var(--foreground);
+  font-size: var(--type-ui, 1rem);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.live-join .live-code-action:disabled { opacity: .55; }
+.live-join :is(.live-code-input, .live-code-action):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .live-join :is(.live-code-input, .live-code-action):focus-visible { outline-color: Highlight; }
+  .live-join .live-code-input[aria-invalid="true"] { border-style: dashed; }
+}

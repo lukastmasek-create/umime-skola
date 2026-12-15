@@ -1,6 +1,12 @@
 import { tr8, withFallbacks } from "./config";
 import type { Locale } from "./config";
 
+export const roomCodeCopy = {
+  change: tr8("Změnit kód hry", "Change game code", "Spielcode ändern", "Изменить код игры", "Змінити код гри", "ゲームコードを変更", "Cambiar el código de juego", "Modifier le code de jeu"),
+  find: tr8("Najít hru", "Find game", "Spiel finden", "Найти игру", "Знайти гру", "ゲームを探す", "Buscar partida", "Trouver la partie"),
+  cancel: tr8("Zrušit změnu", "Cancel change", "Änderung abbrechen", "Отменить изменение", "Скасувати зміну", "変更を取り消す", "Cancelar el cambio", "Annuler la modification"),
+};
+
 export const liveCoursePicker = {
   error: tr8("Kurzy se nepodařilo načíst.", "Courses couldn’t load.", "Kurse konnten nicht geladen werden.", "Не удалось загрузить курсы.", "Не вдалося завантажити курси.", "コースを読み込めませんでした。", "No se pudieron cargar los cursos.", "Impossible de charger les cours."),
   retry: tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Повторить попытку", "Спробувати ще раз", "再試行", "Volver a intentar", "Réessayer"),
