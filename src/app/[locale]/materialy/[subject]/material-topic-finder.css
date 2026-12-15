@@ -1,0 +1,53 @@
+.material-topic-search {
+  margin-block: 0 1.25rem;
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  border: 2px solid var(--edge);
+  border-radius: .75rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-copy, inherit);
+}
+
+.material-topic-search label {
+  display: block;
+  margin-bottom: .45rem;
+  font-weight: 800;
+}
+
+.material-topic-search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .5rem;
+}
+
+.material-topic-search-controls input {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .5rem .7rem;
+  border: 2px solid var(--edge);
+  border-radius: .45rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.material-topic-search-controls .materials-back {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin: 0;
+  white-space: normal;
+  text-align: start;
+}
+
+.material-topic-search-controls :is(input, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.material-topic-search-status {
+  margin-block-start: .55rem;
+  color: var(--muted);
+}
