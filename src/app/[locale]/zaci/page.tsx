@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FEATURE_KEYS, getAudiencePagesText, type FeatureKey } from "@/i18n/audience";
 import { isLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { getLiveText } from "@/i18n/live";
 import { staticPageMetadata } from "@/lib/seo";
 import StudentFeatureCard from "@/components/StudentFeatureCard";
 import { PageBackdrop } from "@/components/PageBackdrop";
@@ -50,6 +52,8 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
   if (!isLocale(locale)) notFound();
   const t = getAudiencePagesText(locale as Locale).students;
   const heading = { fontFamily: "var(--font-heading)" };
+  const schoolLabel = getDictionary(locale).categories.zakladni.label;
+  const joinLabel = getLiveText(locale).join.title;
 
   return (
     <div className="audience-page pbd-host relative isolate overflow-hidden">
@@ -61,6 +65,14 @@ export default async function StudentsPage({ params }: { params: Promise<{ local
             {t.title}
           </h1>
           <p className="text-lg leading-relaxed text-[var(--muted)]">{t.subtitle}</p>
+          <div className="student-start-actions">
+            <Link href={`/${locale}/kurzy/zakladni`} className="btn-bouncy btn-cta btn-primary btn-lg">
+              {schoolLabel}
+            </Link>
+            <Link href={`/${locale}/hrat-spolecne`} className="btn-bouncy btn-secondary btn-lg">
+              {joinLabel}
+            </Link>
+          </div>
         </header>
 
         <h2 className="mb-6 text-xl font-bold sm:text-2xl" style={heading}>
