@@ -5,7 +5,7 @@ import {CourseCompanion,useCompanionController} from "@/components/CourseCompani
 import {CompanionLoading} from "@/components/CompanionMoments";
 import Link from "next/link";
 import { fill } from "@/i18n/profile";
-import { getReviewText } from "@/i18n/review";
+import { getReviewText, reviewPaths } from "@/i18n/review";
 import { siteSearch } from "@/i18n/site-search";
 import { DailyRecap } from "@/components/DailyChallenges";
 import { CompletionJourney } from "@/components/CompletionJourney";
@@ -178,9 +178,9 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
     return (
       <div className="study-panel flex flex-col items-start gap-2">
         <h2 ref={reviewStep} tabIndex={-1} className="type-h3 scroll-mt-24">
-          {t.nothingDue}
+          {courseId ? reviewPaths.courseEmpty[locale] : t.nothingDue}
         </h2>
-        <p className="practice-panel-description">{t.nothingDueHint}</p>
+        {!courseId && <p className="practice-panel-description">{t.nothingDueHint}</p>}
         <Link
           href={`/${locale}/kurzy`}
           className="course-action"
@@ -224,14 +224,14 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
           <h2 ref={reviewStep} tabIndex={-1} className="type-h2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring,var(--brand-500))] scroll-mt-24 text-[var(--info-text)]">
             {fill(t.summary, `${correct} / ${results.length}`)}
           </h2>
-          <p className="text-sm text-[var(--muted)]">{t.summaryHint}</p>
+          {!courseId && <p className="text-sm text-[var(--muted)]">{t.summaryHint}</p>}
           <CompletionJourney locale={locale} xp={xp} levelComplete={correct === results.length} />
           <div className="companion-inline-slot center"><CourseCompanion cue={cue} locale={locale}/></div>
         </div>
         <DailyRecap locale={locale} refreshKey={xp} />
         {due > questions.length && (
           <button type="button" onClick={restart} className="course-action justify-self-start" data-primary>
-            {t.again}
+            {courseId ? reviewPaths.courseAgain[locale] : t.again}
           </button>
         )}
       </div>
@@ -262,7 +262,7 @@ export function ReviewRunner({ locale, courseId }: { locale: Locale; courseId?: 
         <h2 ref={answered ? undefined : reviewStep} tabIndex={-1} className="study-label scroll-mt-24">
           {t.question} {index + 1} / {questions.length}
         </h2>
-        <span className="text-[var(--muted)]">{fill(t.dueCount, due)}</span>
+        <span className="text-[var(--muted)]">{fill(courseId ? reviewPaths.courseCount[locale] : t.dueCount, due)}</span>
         <StudyProgress complete={index + Number(answered)} total={questions.length} />
       </div>
       <p className="text-xs text-[var(--muted)]">{q.courseTitle}</p>

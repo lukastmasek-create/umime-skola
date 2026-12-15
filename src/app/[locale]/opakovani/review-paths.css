@@ -1,0 +1,104 @@
+/* A scheduled review and an optional course drill should look like distinct paths. */
+.review-today-path,
+.review-course-path {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.75rem;
+}
+
+.review-path-heading {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.review-path-back {
+  justify-self: start;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  overflow-wrap: anywhere;
+}
+
+.review-course-list.practice-weak-spots {
+  margin-block-start: 1.15rem;
+}
+
+.review-list-intro {
+  margin-block: 0.45rem 0.9rem;
+}
+
+.review-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.85rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.review-list-card {
+  min-inline-size: 0;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.review-list-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+}
+
+.review-course-name {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 750;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.review-due-tag,
+.review-card-stats {
+  font-size: var(--type-ui);
+  overflow-wrap: anywhere;
+}
+
+.review-due-tag {
+  color: var(--info-text);
+  border: 1px solid currentColor;
+  border-radius: 0.32rem;
+  padding: 0.12em 0.45em;
+}
+
+.review-card-stats {
+  color: var(--muted);
+}
+
+.review-course-action {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin-block-start: auto;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.review-course-name:focus-visible,
+.review-path-back:focus-visible,
+.review-course-action:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--brand-500));
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .review-course-name:focus-visible,
+  .review-path-back:focus-visible,
+  .review-course-action:focus-visible {
+    outline-color: Highlight;
+  }
+}
