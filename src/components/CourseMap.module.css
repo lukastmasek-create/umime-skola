@@ -248,6 +248,68 @@
   to { transform: translateY(-2px); opacity: 1; }
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .75rem 1.25rem;
+  padding: .8rem;
+  border: 1px solid #6c628d;
+  border-radius: .65rem;
+  background: var(--map-night);
+}
+
+.gradeFilter {
+  display: grid;
+  flex: 0 1 11rem;
+  min-width: 0;
+  gap: .4rem;
+  font-weight: 750;
+}
+
+.gradeFilter select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .35rem .5rem;
+  border: 2px solid #8a81a8;
+  border-radius: .45rem;
+  background: #272142;
+  color: var(--map-ink);
+  color-scheme: dark;
+  font: inherit;
+}
+
+.statusFilter {
+  flex: 1 1 25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.statusFilter > legend {
+  margin-bottom: .4rem;
+  padding: 0;
+  font-weight: 750;
+}
+
+.gradeFilter select:focus-visible,
+.statusFilter button:focus-visible {
+  outline: 3px solid #ffd178;
+  outline-offset: 3px;
+}
+
+.resultCount {
+  margin: -.35rem 0 0;
+  color: var(--map-muted);
+  font-size: 1rem;
+}
+
+@media (max-width: 32rem) {
+  .gradeFilter { flex-basis: 100%; }
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

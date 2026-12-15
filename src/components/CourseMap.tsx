@@ -5,7 +5,7 @@ import Link from "next/link";
 import { WeakSpots } from "@/components/WeakSpots";
 import { Icon } from "@/components/Icon";
 import { tr8, type Locale } from "@/i18n/config";
-import { gradeLabel } from "@/i18n/grades";
+import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
 import { fill } from "@/i18n/profile";
 import { getReviewText } from "@/i18n/review";
 import { courseStatus, MAX_TRACKED, type CourseProgress, type CourseStatus } from "@/lib/review";
@@ -19,6 +19,9 @@ type MapProgress = { loggedIn?: boolean; due?: number; courses?: Record<string, 
 const continueLabel = tr8("Pokračovat", "Continue", "Weiterlernen", "Продолжить", "Продовжити", "続ける", "Continuar", "Continuer");
 const allLabel = tr8("Všechny kurzy", "All courses", "Alle Kurse", "Все курсы", "Усі курси", "すべてのコース", "Todos los cursos", "Tous les cours");
 const noMatches = tr8("Tomuto filtru neodpovídá žádný kurz.", "No courses match this filter.", "Keine Kurse entsprechen diesem Filter.", "Нет курсов с таким фильтром.", "Немає курсів за цим фільтром.", "条件に合うコースはありません。", "No hay cursos que coincidan con este filtro.", "Aucun cours ne correspond à ce filtre.");
+const gradeFilterLabel = tr8("Třída", "Grade", "Klasse", "Класс", "Клас", "学年", "Curso", "Classe");
+const statusFilterLabel = tr8("Stav kurzu", "Course status", "Kursstatus", "Статус курса", "Стан курсу", "コースの進み具合", "Estado del curso", "État du cours");
+const resultCountLabel = tr8("Kurzy na mapě", "Courses on the map", "Kurse auf der Karte", "Курсы на карте", "Курси на мапі", "マップ上のコース", "Cursos en el mapa", "Cours sur la carte");
 const emptyProgress: Record<string, CourseProgress> = {};
 
 function Terrain({ finished, total }: { finished: number; total: number }) {
@@ -67,6 +70,7 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
   const [data, setData] = useState<MapProgress | null>(null);
   const [selection, setSelection] = useState<string | null>();
   const [statusFilter, setStatusFilter] = useState<CourseStatus | "all">("all");
+  const [gradeFilter, setGradeFilter] = useState<number | null>(null);
   const mapId = useId();
 
   useEffect(() => {
@@ -122,11 +126,25 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
   const nextCourse = nextRoute?.checkpoints.find(({ status }) => status === "new")?.course;
   const next = started[0] ?? (nextRoute && nextCourse ? { subject: nextRoute.subject, course: nextCourse } : undefined);
   const resumeDifficulty = next && progress[next.course.id]?.difficulty;
-  const visibleRoutes = routes.filter(({ checkpoints }) => statusFilter === "all" || checkpoints.some(({ status }) => status === statusFilter));
+  const availableGrades = [...new Set(
+    subjects.flatMap(({ courses }) => courses.flatMap(({ grade }) => grade ? [grade] : [])),
+  )].sort((a, b) => a - b);
+  const gradeRoutes = gradeFilter === null ? routes : routes.flatMap((route) => {
+    const checkpoints = route.checkpoints.filter(({ course }) => course.grade === gradeFilter);
+    if (checkpoints.length === 0) return [];
+    return [{ ...route, checkpoints, finished: checkpoints.filter(({ status }) => status === "done").length }];
+  });
+  const visibleRoutes = gradeRoutes.filter(({ checkpoints }) => statusFilter === "all" || checkpoints.some(({ status }) => status === statusFilter));
   const active = selection === undefined
     ? (visibleRoutes.find(({ subject }) => subject.value === next?.subject.value) ?? visibleRoutes[0])?.subject.value
     : selection;
-  const startedCount = started.length;
+  const counts = { all: 0, new: 0, started: 0, done: 0 };
+  for (const { checkpoints } of gradeRoutes) {
+    for (const { status } of checkpoints) {
+      counts.all++;
+      counts[status]++;
+    }
+  }
 
   const done = routes.reduce((count, route) => count + route.finished, 0);
   const total = subjects.reduce((count, subject) => count + subject.courses.length, 0);
@@ -154,20 +172,43 @@ export function CourseMap({ locale, subjects }: { locale: Locale; subjects: MapS
       {data?.loggedIn && <WeakSpots locale={locale} />}
 
       {routes.length > 0 && (
-        <ul className={`${styles.legend} refresh-map-filters`}>
-          {(["all", "new", "started", "done"] as const).map((status) => (
-            <li key={status}>
-              <button type="button" aria-pressed={statusFilter === status} onClick={() => { setStatusFilter(status); setSelection(undefined); }}>
-                {status !== "all" && <span className={styles.marker} data-status={status} aria-hidden="true" />}
-                {status === "all" ? allLabel[locale] : label[status]}
-                <span className="refresh-filter-count">{status === "all" ? total : status === "done" ? done : status === "started" ? startedCount : total - startedCount - done}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.filters}>
+          {availableGrades.length > 0 && (
+            <label className={styles.gradeFilter}>
+              {gradeFilterLabel[locale]}
+              <select value={gradeFilter ?? ""} onChange={(event) => {
+                setGradeFilter(event.target.value === "" ? null : Number(event.target.value));
+                setSelection(undefined);
+              }}>
+                <option value="">{getAllGradesLabel(locale)}</option>
+                {availableGrades.map((grade) => (
+                  <option key={grade} value={grade}>{gradeLabel(locale, "zakladni", grade)}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <fieldset className={styles.statusFilter}>
+            <legend>{statusFilterLabel[locale]}</legend>
+            <ul className={`${styles.legend} refresh-map-filters`}>
+              {(["all", "new", "started", "done"] as const).map((status) => (
+                <li key={status}>
+                  <button type="button" aria-pressed={statusFilter === status} onClick={() => { setStatusFilter(status); setSelection(undefined); }}>
+                    {status !== "all" && <span className={styles.marker} data-status={status} aria-hidden="true" />}
+                    {status === "all" ? allLabel[locale] : label[status]}
+                    <span className="refresh-filter-count">{counts[status]}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+        </div>
       )}
 
-      {data && visibleRoutes.length === 0 && <p className="refresh-empty" role="status">{statusFilter === "all" ? allLabel[locale] + ": 0" : noMatches[locale]}</p>}
+      <p className={styles.resultCount} role="status">
+        {counts[statusFilter] === 0 && statusFilter !== "all"
+          ? noMatches[locale]
+          : `${resultCountLabel[locale]}: ${counts[statusFilter]}`}
+      </p>
       <div className={styles.regions}>
         {visibleRoutes.map(({ subject, checkpoints, finished }) => {
           const open = active === subject.value;
