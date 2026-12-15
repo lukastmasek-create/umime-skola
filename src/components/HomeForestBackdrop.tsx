@@ -15,8 +15,7 @@ export function HomeForestBackdrop() {
     const backdrop = forest.current;
     const home = backdrop?.parentElement;
     if (!backdrop || !home) return;
-    const meadow = backdrop.querySelector<HTMLElement>(".hp-scene-meadow");
-    const lake = backdrop.querySelector<HTMLElement>(".hp-scene-lake");
+    const planes = backdrop.querySelector<HTMLElement>(".hp-landscape-planes");
     const header = document.querySelector(".site-header");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let headerHeight = 0;
@@ -24,18 +23,18 @@ export function HomeForestBackdrop() {
 
     function paint() {
       frame = 0;
-      if (!backdrop) return;
+      if (!backdrop || !planes) return;
       const { top, height } = backdrop.getBoundingClientRect();
       const travel = Math.max(1, height - (window.innerHeight - headerHeight));
       const progress = Math.max(0, Math.min(1, (headerHeight - top) / travel));
-      const meadowOpacity = dissolve(progress, .06, .36).toFixed(3);
-      const lakeOpacity = dissolve(progress, .52, .9).toFixed(3);
-      // Only the two crossfading layers need a style update, and each is still outside its fade range.
-      if (meadow && meadow.style.getPropertyValue("--scene-opacity") !== meadowOpacity) {
-        meadow.style.setProperty("--scene-opacity", meadowOpacity);
+      // Share the two eased crossings with the artwork and its opacity, with no trailing animation.
+      const meadow = dissolve(progress, .06, .36).toFixed(4);
+      const lake = dissolve(progress, .52, .9).toFixed(4);
+      if (planes.style.getPropertyValue("--meadow-mix") !== meadow) {
+        planes.style.setProperty("--meadow-mix", meadow);
       }
-      if (lake && lake.style.getPropertyValue("--scene-opacity") !== lakeOpacity) {
-        lake.style.setProperty("--scene-opacity", lakeOpacity);
+      if (planes.style.getPropertyValue("--lake-mix") !== lake) {
+        planes.style.setProperty("--lake-mix", lake);
       }
     }
 
