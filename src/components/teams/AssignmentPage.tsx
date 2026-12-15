@@ -1,7 +1,7 @@
 "use client";
 
 import { Glyph } from "./Glyph";
-import { Fragment, useCallback, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { call, errorCode, fmtDate } from "./api";
@@ -14,6 +14,7 @@ import { AudiencePicker } from "./AudiencePicker";
 import { field, primaryBtn, type Audience, type Team } from "./types";
 import { EdxStats } from "./EdxStats";
 import { getTeamsEdx } from "@/i18n/teams-edx";
+import { authEntryHref } from "@/lib/auth-next";
 
 type Meta = { id: string; title: string; description: string; maxAttempts: number | null; passPercent: number; dueAt: string | null; groupIds?: string[]; userIds?: string[] };
 type PQ = { id: number; prompt: string; options: string[]; gaps: number };
@@ -34,25 +35,73 @@ export function AssignmentPage({ locale, teamId, assignmentId }: { locale: Local
   const router = useRouter();
   const [data, setData] = useState<Data | null>(null);
   const [team, setTeam] = useState<Team | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [retrying, setRetrying] = useState(false);
+  const retryPending = useRef(false);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
+  const backLink = useRef<HTMLAnchorElement>(null);
   const url = `/api/tymy/${teamId}/zadani/${assignmentId}`;
 
   const load = useCallback(async () => {
     try {
       const [d, tm] = await Promise.all([call<Data>(url), call<Team>(`/api/tymy/${teamId}`)]);
+      if (retryPending.current) returnFocus.current = document.activeElement === retryButton.current;
       setData(d);
       setTeam(tm);
+      setError(null);
     } catch (e) {
-      setError(teamsAllError(t, errorCode(e)));
+      const code = errorCode(e);
+      if (retryPending.current && code !== "unavailable") {
+        returnFocus.current = document.activeElement === retryButton.current;
+      }
+      setError(code);
     }
-  }, [url, teamId, t]);
+  }, [url, teamId]);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 
-  const back = <Link href={`/${locale}/tymy/${teamId}`} className="edx-back inline-flex items-center gap-1 text-sm font-bold text-[var(--brand-600)]"><Glyph name="arrowLeft" />{t.backTeam}</Link>;
-  if (error) return <div className="card p-6">{back}<p className="mt-2 text-[var(--muted)]">{error}</p></div>;
+  useEffect(() => {
+    if (!retrying && returnFocus.current) {
+      returnFocus.current = false;
+      backLink.current?.focus();
+    }
+  }, [error, retrying]);
+
+  async function retryLoad() {
+    if (retryPending.current) return;
+    retryPending.current = true;
+    setRetrying(true);
+    await load();
+    retryPending.current = false;
+    setRetrying(false);
+  }
+
+  const teamPath = `/${locale}/tymy/${encodeURIComponent(teamId)}`;
+  const back = <Link ref={backLink} href={teamPath} className="edx-back inline-flex items-center gap-1 text-sm font-bold text-[var(--brand-600)]"><Glyph name="arrowLeft" />{t.backTeam}</Link>;
+  if (error) {
+    // Carry only the supported Play shortcut through sign-in, never arbitrary query input.
+    const play = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("hrat") === "1";
+    const assignmentPath = `${teamPath}/zadani/${encodeURIComponent(assignmentId)}${play ? "?hrat=1" : ""}`;
+    return (
+      <div className="card flex flex-col items-start gap-3 p-6">
+        <p role="status" className="text-[var(--muted)]">{retrying ? t.loading : teamsAllError(t, error)}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          {error === "login-required" && (
+            <Link href={authEntryHref(locale, "prihlaseni", { next: assignmentPath })} className="login-prompt-action">{t.login}</Link>
+          )}
+          {error === "unavailable" && (
+            <button type="button" ref={retryButton} aria-disabled={retrying} onClick={() => void retryLoad()} className={`${primaryBtn} min-h-11`}>
+              {t.retry}
+            </button>
+          )}
+          {back}
+        </div>
+      </div>
+    );
+  }
   if (!data || !team) return <div className="card h-48 animate-pulse bg-[var(--surface-muted)]" aria-hidden />;
   const a = data.assignment;
   const overdue = isOverdue(a.dueAt);
