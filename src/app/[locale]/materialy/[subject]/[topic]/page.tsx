@@ -5,10 +5,11 @@ import type { CSSProperties } from "react";
 import { getMaterialSubject, getTopic, materialSubjectLabel } from "@/lib/materials";
 import type { Block } from "@/lib/materials/types";
 import { getMaterialsText } from "@/i18n/materials";
-import { isLocale, tr8, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, tr8, type Locale } from "@/i18n/config";
 import { CardsBlock, QuizBlock, TopicPractice, type InteractiveLabels } from "@/components/MaterialInteractive";
 import { topicPractice } from "@/lib/materials/practice";
 import { relatedCourses } from "@/lib/materials/courses";
+import { pageMetadata } from "@/lib/seo";
 import "../../materials.css";
 
 type Params = { locale: string; subject: string; topic: string };
@@ -19,9 +20,11 @@ const backToContents = tr8(
 );
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { subject: slug, topic: topicSlug } = await params;
+  const { locale, subject: slug, topic: topicSlug } = await params;
+  if (!isLocale(locale)) return {};
   const found = getTopic(slug, topicSlug);
-  return found ? { title: found.topic.title, description: found.topic.intro } : {};
+  // The interface is translated, but lesson content is written in Czech.
+  return found ? pageMetadata(defaultLocale, `/materialy/${slug}/${topicSlug}`, found.topic.title, found.topic.intro, { hasTranslations: false }) : {};
 }
 
 function BlockView({ block, labels, live, headingId }: { block: Block; headingId: string; labels: { examples: string; tip: string }; live: InteractiveLabels }) {

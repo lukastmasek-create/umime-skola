@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -8,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getProTabsText(locale);
-  return { title: `${t.tabs.rodina} · UčímePRO`, description: t.tabText.rodina };
+  return pageMetadata(locale, "/rodina", `${t.tabs.rodina} · UčímePRO`, t.tabText.rodina);
 }
 
 export default async function FamilyTabPage({ params }: { params: Promise<{ locale: string }> }) {

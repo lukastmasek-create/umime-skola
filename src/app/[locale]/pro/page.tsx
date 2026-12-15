@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getProText(locale);
-  return { title: t.title, description: t.subtitle };
+  return pageMetadata(locale, "/pro", t.title, t.subtitle);
 }
 
 export default async function ProPage({ params }: { params: Promise<{ locale: string }> }) {

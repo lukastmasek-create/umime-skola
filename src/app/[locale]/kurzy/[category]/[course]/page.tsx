@@ -15,7 +15,7 @@ import { courseJsonLd, courseMetaDescription, serializeJsonLd, type CourseSeoInp
 import { getDictionary } from "@/i18n/dictionaries";
 import { gradeLabel } from "@/i18n/grades";
 import { getTestText } from "@/i18n/test";
-import { isLocale, tr8, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, tr8, type Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { LastCourseMark } from "@/components/LastCourseMark";
@@ -83,19 +83,16 @@ export async function generateMetadata({
   const { locale, category: categorySlug, course: courseSlug } = await params;
   const category = getCategoryBySlug(categorySlug);
   if (!isLocale(locale) || !category) return {};
-  try {
-    const course = await getCourse(courseSlug, category.value);
-    if (!course) return { robots: { index: false } };
-    const dict = getDictionary(locale);
-    return pageMetadata(
-      locale,
-      `/kurzy/${categorySlug}/${courseSlug}`,
-      course.title,
-      courseMetaDescription(seoInput(locale, category.slug, course), dict.categories[category.slug].description),
-    );
-  } catch {
-    return {};
-  }
+  const course = await getCourse(courseSlug, category.value);
+  if (!course) notFound();
+  // Only the interface is translated; the course and its questions are the same in every locale.
+  const seo = seoInput(defaultLocale, category.slug, course);
+  const fallback = getDictionary(defaultLocale).categories[category.slug].description;
+  const title = seo.gradeLabel && !course.title.includes(seo.gradeLabel)
+    ? `${course.title} – ${seo.gradeLabel}`
+    : course.title;
+  return pageMetadata(defaultLocale, `/kurzy/${category.slug}/${course.slug}`, title,
+    courseMetaDescription(seo, fallback), { hasTranslations: false });
 }
 
 export default async function CoursePage({
@@ -113,7 +110,9 @@ export default async function CoursePage({
   const category = getCategoryBySlug(categorySlug);
   if (!category) notFound();
 
-  const course = await getCourse(courseSlug, category.value).catch(() => null);
+  // Let temporary DB errors reach the route error boundary rather than a false 404.
+  const course = await getCourse(courseSlug, category.value);
+  if (!course) notFound();
 
   const { subject: returnSubject, grade: returnGrade, query: returnQuery } = readCourseCatalogState(category.slug, await searchParams);
   const returnSuffix = courseCatalogQuery(returnSubject?.slug, returnGrade, returnQuery);
@@ -127,17 +126,6 @@ export default async function CoursePage({
       <span>{dict.course.backToCategory}</span>
     </a>
   );
-
-  if (!course) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16 text-center">
-        <div className="card p-10">
-          <p className="text-[var(--muted)]">{dict.course.notFound}</p>
-          <div className="mt-4">{backToCategory}</div>
-        </div>
-      </div>
-    );
-  }
 
   const base = `/${locale}/kurzy/${category.slug}/${course.slug}`;
   const isAvailable = (n: number) => course.levels.some((l) => l.order === n);
@@ -182,7 +170,7 @@ export default async function CoursePage({
       <SubjectWorld slug={subject?.slug} />
       <ReturnNudgeSlot />
       <div className="sw-wrap">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+        {locale === defaultLocale && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />}
         <LastCourseMark category={category.slug} course={course.slug} title={course.title} kind="overview" />
         {backToCategory}
         <div className="sw-shadow sw-up">

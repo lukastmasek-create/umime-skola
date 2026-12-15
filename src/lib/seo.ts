@@ -45,13 +45,15 @@ export function pageMetadata(
   path: string,
   title: string,
   description: string,
-  opts: { absoluteTitle?: boolean } = {},
+  opts: { absoluteTitle?: boolean; hasTranslations?: boolean } = {},
 ): Metadata {
   const full = opts.absoluteTitle ? title : `${title} · ${SITE_NAME}`;
   return {
     title: opts.absoluteTitle ? { absolute: title } : title, // šablona „%s · Učíme se hrou“ je v layoutu
     description,
-    alternates: alternatesFor(locale, path),
+    alternates: opts.hasTranslations === false
+      ? { canonical: `/${locale}${path}` }
+      : alternatesFor(locale, path),
     openGraph: {
       title: full,
       description,
@@ -59,7 +61,9 @@ export function pageMetadata(
       type: "website",
       url: `/${locale}${path}`,
       locale: OG_LOCALE[locale],
-      alternateLocale: locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      ...(opts.hasTranslations !== false && {
+        alternateLocale: locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      }),
       images: [OG_IMAGE],
     },
     twitter: { card: "summary_large_image", title: full, description, images: [TWITTER_IMAGE] },

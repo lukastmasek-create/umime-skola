@@ -11,12 +11,16 @@ import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { HeroTitle } from "@/components/HeroTitle";
 import "./layout.css";
 import { isLocale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/seo";
 
 // Stránka je zatím jen česky, proto ostatní jazyky vrací 404.
-export const metadata: Metadata = {
-  title: "Kód na hraní",
-  description: "Projdi si HTML, CSS a JavaScript řádek po řádku a u každého příkazu si přečti, co dělá.",
-};
+export const metadata: Metadata = pageMetadata(
+  "cs",
+  "/code",
+  "Kód na hraní",
+  "Projdi si HTML, CSS a JavaScript řádek po řádku a u každého příkazu si přečti, co dělá.",
+  { hasTranslations: false },
+);
 
 export default async function CodePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

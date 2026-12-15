@@ -19,6 +19,7 @@ import { getAllGradesLabel, gradeLabel } from "@/i18n/grades";
 import { isLocale, type Locale } from "@/i18n/config";
 import { COURSE_CARD_QUERY, INITIAL_COURSES_PER_SUBJECT, type CatalogCourse } from "@/lib/course-catalog-cards";
 import { COURSE_RESULTS_ANCHOR, courseCatalogQuery, readCourseCatalogState, type CourseCatalogParams } from "@/lib/course-catalog-state";
+import { CZECH_GRADE_FIVE_MATH_PATH } from "@/lib/math-grade-hub";
 import { courseQueryFilter } from "@/lib/course-search";
 import { CourseSearch } from "@/components/CourseSearch";
 import { SubjectCards } from "@/components/SubjectCards";
@@ -207,6 +208,14 @@ export default async function CategoryPage({
       <p className="sb-lead mb-8 text-[var(--muted)]">
         {dict.categories[category.slug].description}
       </p>
+
+      {locale === "cs" && category.slug === "zakladni" && !query &&
+        (!selectedSubject || selectedSubject.slug === "matematika") && (!selectedGrade || selectedGrade === 5) && (
+          <Link href={CZECH_GRADE_FIVE_MATH_PATH} prefetch={false} className="catalog-index-link">
+            <span aria-hidden="true">→</span>
+            <span>Matematika pro 5. třídu: řešené příklady</span>
+          </Link>
+        )}
 
       {availableGrades.length > 0 && (
         <GradeSlider

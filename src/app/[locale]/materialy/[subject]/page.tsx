@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { getMaterialSubject, getTopics, materialSubjectLabel } from "@/lib/materials";
 import { getMaterialsText } from "@/i18n/materials";
 import { isLocale, type Locale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/seo";
 import "../materials.css";
 
 type Params = { locale: string; subject: string };
@@ -14,7 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, subject: slug } = await params;
   const subject = getMaterialSubject(slug);
   if (!isLocale(locale) || !subject) return {};
-  return { title: `${materialSubjectLabel(subject, locale)} – ${getMaterialsText(locale).title}` };
+  const t = getMaterialsText(locale);
+  const label = materialSubjectLabel(subject, locale);
+  return pageMetadata(locale, `/materialy/${slug}`, `${label} – ${t.title}`, `${label}: ${t.subtitle}`);
 }
 
 export default async function MaterialsSubjectPage({ params }: { params: Promise<Params> }) {

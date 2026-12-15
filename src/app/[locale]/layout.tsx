@@ -29,6 +29,7 @@ import { getNavigationGroups, getShortcutGroups } from "@/lib/navigation";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-init-script";
 import { ParentalGuard } from "@/components/ParentalGuard";
 import { getContactText } from "@/i18n/contact";
+import { getMaterialsText } from "@/i18n/materials";
 import { getHomeText } from "@/i18n/home";
 import { getProText } from "@/i18n/pro";
 import { PixelSky } from "@/components/HomePixelScene";
@@ -188,6 +189,8 @@ export default async function LocaleLayout({
               </div>
             </div>
             <nav className="sf-links" aria-label={SITE_INFO_LINKS[locale]}>
+              <Link href={`/${locale}/kurzy`} prefetch={false} className="footer-link">{dict.kurzyPage.title}</Link>
+              <Link href={`/${locale}/materialy`} prefetch={false} className="footer-link">{getMaterialsText(locale).nav}</Link>
               <Link href={`/${locale}/o-nas`} className="footer-link">{home.about.title}</Link>
               <Link href={`/${locale}/kontakt`} className="footer-link">{getContactText(locale).nav}</Link>
               <Link href={`/${locale}/ochrana-soukromi`} className="footer-link">{footer.privacy}</Link>

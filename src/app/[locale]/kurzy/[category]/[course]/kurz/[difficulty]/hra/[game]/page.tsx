@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { loadGameQuestions } from "@/lib/game-questions";
 import { loadRotation, optionalUserId, rotationKey } from "@/lib/game-progress";
 import { seenCount } from "@/lib/game-rotation";
@@ -15,6 +16,9 @@ import { GamePageScenery, getGameScenery } from "@/components/arena/GamePageScen
 import { runnerAllowed, runnerPlayable } from "@/lib/runner";
 
 export const revalidate = 0;
+
+// The course page is the public search landing page; this run draws a fresh question pool.
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 // Akční hry: až 12 otázek na nejdelší kolo, k tomu rezerva na míchání.
 const POOL_SIZE = 20;

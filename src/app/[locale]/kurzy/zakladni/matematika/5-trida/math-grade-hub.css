@@ -1,0 +1,193 @@
+.grade-math {
+  --grade-fg: #fff2d5;
+  --grade-muted: #d3e2f6;
+  --grade-panel: #132945;
+  --grade-hero: #1a3859;
+  --grade-inset: #0b1c34;
+  --grade-border: #7492b4;
+  --grade-shadow: #091528;
+  --grade-accent: #ffd86b;
+  --grade-action-ink: #271a05;
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin-inline: auto;
+  max-inline-size: 71rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  padding-block-end: 3rem;
+  color: var(--grade-fg);
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme="light"] .grade-math {
+  --grade-fg: #192039;
+  --grade-muted: #2f4161;
+  --grade-panel: #fffcf4;
+  --grade-hero: #fff6db;
+  --grade-inset: #eef4fc;
+  --grade-border: #7588a5;
+  --grade-shadow: #a6b0c1;
+  --grade-accent: #946200;
+}
+
+.grade-math > *,
+.grade-math-panel > * {
+  min-inline-size: 0;
+}
+
+.grade-math h1,
+.grade-math h2,
+.grade-math h3,
+.grade-math p {
+  margin: 0;
+}
+
+.grade-math p {
+  color: var(--grade-muted);
+  line-height: 1.6;
+}
+
+.grade-math-trail,
+.grade-math-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+
+.grade-math-trail {
+  align-self: start;
+  justify-self: start;
+  padding-inline: .5rem;
+  background: var(--grade-inset);
+  border-radius: .4rem;
+  border: 1px solid var(--grade-border);
+}
+
+.grade-math-trail a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  color: var(--grade-fg);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.grade-math-panel {
+  display: grid;
+  align-content: start;
+  gap: .75rem;
+  padding: clamp(.85rem, 2.4vw, 1.5rem);
+  border: 2px solid var(--grade-border);
+  border-radius: .6rem;
+  background: var(--grade-panel);
+  box-shadow: 0 4px var(--grade-shadow);
+}
+
+.grade-math-intro {
+  background: linear-gradient(145deg, var(--grade-hero), var(--grade-panel) 75%);
+}
+
+.grade-math p.grade-math-kicker {
+  color: var(--grade-accent);
+  font-weight: 750;
+}
+
+.grade-math-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1rem;
+  margin-block-start: .8rem;
+}
+
+.grade-math-topic {
+  min-inline-size: 0;
+  scroll-margin-block-start: calc(var(--site-header-height, 6rem) + 1rem);
+}
+
+.grade-math-example,
+.grade-math-practice {
+  display: grid;
+  gap: .45rem;
+  padding: .8rem;
+  background: var(--grade-inset);
+  border: 1px solid var(--grade-border);
+  border-radius: .4rem;
+}
+
+.grade-math-example strong {
+  color: var(--grade-fg);
+}
+
+.grade-math-practice summary,
+.grade-math-action {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  color: var(--grade-fg);
+  font-weight: 700;
+}
+
+.grade-math-practice summary {
+  padding: .5rem .3rem;
+  cursor: pointer;
+}
+
+.grade-math-practice details[open] > summary {
+  color: var(--grade-accent);
+}
+
+.grade-math-practice details > p {
+  padding: .25rem .3rem .5rem;
+}
+
+.grade-math-action {
+  display: inline-flex;
+  align-items: center;
+  padding: .4rem .65rem;
+  border: 1px solid var(--grade-border);
+  border-radius: .35rem;
+  background: var(--grade-inset);
+  box-shadow: 0 2px var(--grade-shadow);
+  text-decoration: none;
+}
+
+.grade-math-action-main {
+  background: #ffdb77;
+  border-color: #9c690c;
+  color: var(--grade-action-ink);
+}
+
+.grade-math-action:hover {
+  border-color: var(--grade-accent);
+  text-decoration: none;
+}
+
+.grade-math :is(a, summary):focus-visible {
+  outline: 3px solid var(--grade-accent);
+  outline-offset: 3px;
+  text-decoration: none;
+}
+
+@supports (corner-shape: notch) {
+  .grade-math-panel {
+    border-radius: 6px;
+    corner-shape: notch;
+  }
+  .grade-math-action {
+    border-radius: 4px;
+    corner-shape: notch;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .grade-math-action {
+    transition: translate 140ms ease-out;
+  }
+  :root:not([data-motion="off"]) .grade-math-action:hover { translate: 0 -2px; }
+  :root:not([data-motion="off"]) .grade-math-action:active { translate: 0 1px; }
+}
+
+@media (forced-colors: active) {
+  .grade-math :is(a, summary):focus-visible { outline-color: Highlight; }
+}
