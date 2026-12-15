@@ -187,6 +187,11 @@ export function CompanyTab(props: Common & Pick<Payload, "now" | "learning"> & {
           const campaign = clock < setupOf(state, c.id).marketingUntil;
           const threatened = !!ev && isNegativeEvent(ev.def) && eventAffects(ev.def, c.id) && owned > 0;
           const rival = owned > 0 && currentRival(state, clock) === c.id;
+          const sign = {
+            background: `color-mix(in srgb, ${style.color} 20%, var(--surface))`,
+            borderColor: style.color,
+            color: "var(--foreground)",
+          };
           return (
             <article
               key={c.id}
@@ -201,7 +206,7 @@ export function CompanyTab(props: Common & Pick<Payload, "now" | "learning"> & {
                   <h3 className="font-bold leading-tight">{t.companies[c.id]}</h3>
                 </div>
                 {owned > 0 && (
-                  <span className="pill shrink-0 px-2.5 py-1 text-sm font-extrabold text-[#16132b]" style={{ background: style.color }}>
+                  <span className="pill shrink-0 px-2.5 py-1 text-sm font-extrabold" style={sign}>
                     {owned}×
                   </span>
                 )}
@@ -239,8 +244,8 @@ export function CompanyTab(props: Common & Pick<Payload, "now" | "learning"> & {
                   type="button"
                   disabled={busy || locked}
                   onClick={() => void act({ action: "buyCompany", id: c.id }, () => t.toast.bought)}
-                  className="btn-bouncy flex-1 px-3 py-2 text-sm font-bold text-white disabled:opacity-45"
-                  style={{ background: style.color }}
+                  className="btn-bouncy flex-1 px-3 py-2 text-sm font-bold disabled:opacity-45"
+                  style={sign}
                 >
                   {locked ? <><Ico e="🔒" /> {t.locked1990}</> : fill(t.buy, { n: m(price) })}
                 </button>

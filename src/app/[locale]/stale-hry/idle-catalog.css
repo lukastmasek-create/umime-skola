@@ -7,7 +7,46 @@
   overflow-wrap: anywhere;
 }
 
+/* The illustrations suggest the worlds without turning their cards into
+   bright blocks. Keep the accent for the rim, label, and deliberate focus. */
+:root:not([data-theme="light"]) .idle-catalog {
+  color-scheme: dark;
+  background: #101a2f;
+}
+:root:not([data-theme="light"]) .idle-catalog .world-atlas [data-world]:not([data-world="zakladna"]) .game-library-art {
+  background: linear-gradient(175deg, #242749, color-mix(in srgb, var(--sky) 33%, #111d36) 62%, #101e34);
+}
+:root:not([data-theme="light"]) .idle-catalog .atlas-skyline { opacity: .7; }
+:root:not([data-theme="light"]) .idle-catalog .game-library-card-action {
+  position: relative;
+  isolation: isolate;
+  background: var(--world-accent);
+  color: #fff3da;
+  box-shadow: inset 0 -4px #0b1425a6;
+}
+:root:not([data-theme="light"]) .idle-catalog .game-library-card-action::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px 2px 4px;
+  background: color-mix(in srgb, var(--world-accent) 22%, #14223c);
+  clip-path: inherit;
+}
+:root:not([data-theme="light"]) .idle-catalog .game-library-menu .game-library-action[aria-current="page"] {
+  --library-fill: linear-gradient(#484033, #2c2931);
+  --library-edge: #e5ba65;
+  --library-ink: #ffe5aa;
+}
+:root:not([data-theme="light"]) .idle-catalog .idle-quest-switch [aria-pressed="true"] {
+  --library-fill: linear-gradient(#23453f, #152e34);
+  --library-edge: #82ceaa;
+  --library-ink: #d7ffe9;
+}
+
 .idle-catalog .game-library-menu-icon { display: none; }
+:root:not([data-links="underline"]) .idle-catalog .game-library-nav .game-library-action[aria-current="page"] > span {
+  text-decoration: none;
+}
 /* Let each label reserve its longest word instead of leaving single letters
    on a new line in French and Spanish at the larger text setting. */
 @media (max-width: 39.99rem) {

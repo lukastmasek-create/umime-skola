@@ -73,8 +73,9 @@
 .farm-page .farm-plan button:disabled { cursor: not-allowed; }
 .farm-page [role="tabpanel"] .farm-plan button[aria-pressed="true"] {
   --farm-rim: var(--idle-accent);
-  --farm-face: var(--game-mint);
-  color: #0c3034;
+  --farm-face: color-mix(in srgb, var(--idle-accent) 18%, var(--surface));
+  --farm-bevel: inset 0 -3px var(--idle-accent);
+  color: var(--foreground);
 }
 
 .farm-page .farm-plan :is(summary, select, button):focus-visible {

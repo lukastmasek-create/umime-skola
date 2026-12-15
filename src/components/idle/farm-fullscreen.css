@@ -6,7 +6,10 @@
 /* Budget the artwork, not the text, for two rows of beds on wide displays. */
 @media (width >= 56rem) {
   .farm-page .fs-frame.is-fs .farm-overview .farm-hero::after {
-    max-block-size: clamp(3.5rem, 9dvh, 8rem);
+    --farm-banner-cap: clamp(3.5rem, 9dvh, 8rem);
+    max-block-size: var(--farm-banner-cap);
+    max-inline-size: calc(var(--farm-banner-cap) * 80 / 27);
+    justify-self: end;
   }
   .farm-page .fs-frame.is-fs .farm-plot-bed {
     block-size: clamp(4.75rem, 12dvh, 10rem);

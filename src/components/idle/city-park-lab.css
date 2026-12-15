@@ -2,7 +2,7 @@
   margin-block: .75rem;
   padding: .65rem .8rem;
   background: var(--surface);
-  color: var(--ink);
+  color: var(--foreground);
   border: 1px solid var(--border-soft);
   border-radius: 1rem;
   font-size: .9rem;
@@ -23,7 +23,7 @@
   font-size: 1.1rem;
   font-weight: 800;
   background: var(--surface);
-  color: var(--ink);
+  color: var(--foreground);
   box-shadow: 0 2px 0 var(--shadow-ink);
 }
 .city-park-lab button:disabled { opacity: .48; }
@@ -37,6 +37,11 @@
   font-size: .94rem;
   background: #d3f0cd;
   color: #183629;
+}
+:root:not([data-theme="light"]) .city-page .city-park-lab__toggle[aria-expanded=false] {
+  background: var(--surface-muted);
+  color: var(--foreground);
+  border-color: #6aaa87;
 }
 .city-park-lab__toggle[aria-expanded=true] { background: #19493e; color: #e6fff0; }
 .city-park-lab__toggle > span { font-size: 1.3rem; line-height: 1; }

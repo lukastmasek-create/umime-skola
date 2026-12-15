@@ -32,6 +32,7 @@ export type Scene = {
   hidden?: number | null;
   // 0 = den, 1 = noc
   night: number;
+  darkTerrain?: boolean;
   time: number;
   traffic: Traffic;
   sprites: SpriteStore | null;
@@ -1733,6 +1734,11 @@ export function drawCity(ctx: CanvasRenderingContext2D, width: number, height: n
   ctx.translate(-camera.x, -camera.y);
 
   drawGround(ctx, scene.sprites);
+  // Jen trávník, ne budovy nebo ukazatele. V noci barvy přebírá osvětlení města.
+  if (scene.darkTerrain && scene.night < 1) {
+    const tint = .47 * (1 - scene.night * scene.night);
+    groundDiamond(ctx, 0, 0, CITY_SIZE, CITY_SIZE, `rgba(8,36,55,${tint})`);
+  }
 
   const roads = neighbours(scene.items, (id) => id === "road" || id === "crossing");
   const rails = neighbours(scene.items, (id) => id === "rail" || id === "crossing");

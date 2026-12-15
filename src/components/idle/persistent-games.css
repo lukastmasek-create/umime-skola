@@ -22,6 +22,17 @@
   overflow-wrap: anywhere;
 }
 
+/* The shared play surface is night-mode even on a light OS. Keep the primary
+   accents bright, but use opaque ink for panels, fields and secondary controls. */
+:root:not([data-theme="light"]) .persistent-game .game-page {
+  color-scheme: dark;
+  --background: #091525;
+  --surface: #14283d;
+  --surface-muted: #20374f;
+  --field-border: #7492ad;
+  --focus-ring: #ffdb86;
+}
+
 /* A cool daylight palette stays distinct from the illustrations without white glare. */
 :root[data-theme="light"] .persistent-game .game-page {
   color-scheme: light;
@@ -69,6 +80,12 @@
   max-inline-size: 100%;
   white-space: normal;
   flex-wrap: wrap;
+}
+
+.persistent-game .game-page .idle-event-bonus {
+  border-color: var(--idle-accent);
+  background: color-mix(in srgb, var(--idle-accent) 15%, var(--surface));
+  color: var(--foreground);
 }
 
 .persistent-game .game-page .pill[role="status"] {

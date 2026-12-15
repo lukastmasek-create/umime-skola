@@ -1,7 +1,8 @@
 .game-page-scenery.farm-page {
-  --scenery-sky: #142033;
+  --scenery-sky: #142037;
   --scenery-ground: #0a1321;
-  --scenery-secondary: #4a7569;
+  --scenery-secondary: #426459;
+  --scenery-accent: #a6a87b;
 }
 
 .farm-page .game-page {
@@ -44,15 +45,14 @@
   margin-block-end: var(--farm-gap);
 }
 
-/* The barn is at the left of the panorama. Give it its own window
-   instead of fading it out beneath the copy on narrow screens. */
+/* Keep the barn and silo centered in the crop on narrow and fullscreen layouts. */
 .farm-hero::after {
   content: "";
   grid-column: 2;
   grid-row: 1 / 3;
   min-block-size: clamp(7rem, 12vw, 10.5rem);
   clip-path: var(--farm-cut);
-  background: var(--surface-muted) url("/farm/hero.webp") 15% 50% / cover no-repeat;
+  background: #142039 url("/farm/dusk-panorama.svg") center / cover no-repeat;
   box-shadow: inset 0 3px #07122640, inset 0 -2px #ffffff30;
 }
 
@@ -82,17 +82,25 @@
 .farm-overview .farm-hero::after {
   grid-row: 1;
   min-block-size: 3rem;
-  aspect-ratio: 3.2;
+  aspect-ratio: 80 / 27;
   inline-size: 100%;
   align-self: center;
 }
 
-@media (width < 640px) {
+/* Keep the title and art together instead of squeezing both beside the wallet on tablets. */
+@media (width < 64rem) {
+  .farm-page .farm-overview .farm-hero h1 { font-size: var(--type-h1); }
+}
+
+@media (width < 56rem) {
   .farm-overview { grid-template-columns: minmax(0, 1fr); }
+  .farm-overview .farm-hero::after { max-inline-size: 14rem; justify-self: end; }
+}
+
+@media (width < 640px) {
   .farm-hero { grid-template-columns: fit-content(56%) minmax(0, 1fr); }
   .farm-page .farm-hero h1 { align-self: center; font-size: var(--type-h1); }
-  .farm-hero::after { grid-row: 1; min-block-size: clamp(4rem, 20vw, 7rem); }
-  .farm-overview .farm-hero::after { max-inline-size: 14rem; justify-self: end; }
+  .farm-hero::after { grid-row: 1; min-block-size: clamp(3.5rem, 20vw, 7rem); }
   .farm-hero p { grid-column: 1 / -1; font-size: var(--type-ui); }
   .farm-page .idle-game-status .login-prompt-action { inline-size: 100%; }
 }
@@ -594,10 +602,7 @@
   position: relative;
   block-size: clamp(5.5rem, 9.5vw, 8rem);
   inline-size: 100%;
-  background:
-    linear-gradient(to top, color-mix(in srgb, var(--idle-accent) 24%, transparent),
-      color-mix(in srgb, var(--idle-accent) 43%, transparent) 38%, transparent 38%),
-    radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--game-sky) 42%, var(--surface-muted)), var(--surface-muted));
+  background: #182e3b url("/farm/dusk-meadow.svg") center / auto 100% repeat-x;
   box-shadow: inset 0 3px #07122630;
 }
 

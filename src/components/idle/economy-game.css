@@ -3,7 +3,13 @@
     url("/city/sprites/bank.png") 29% 92% / auto 58% no-repeat,
     url("/city/sprites/skyscraper_noc.png") 56% 25% / auto 96% no-repeat,
     url("/city/sprites/office.png") 77% 85% / auto 64% no-repeat,
-    linear-gradient(145deg, #342f64, #78558d 58%, #b56e7c);
+    linear-gradient(145deg, var(--economy-sky, #342f64), var(--economy-haze, #78558d) 58%, var(--economy-horizon, #b56e7c));
+}
+
+:root:not([data-theme="light"]) .economy-page {
+  --economy-sky: #262641;
+  --economy-haze: #473758;
+  --economy-horizon: #643d52;
 }
 
 .economy-game {
@@ -31,7 +37,8 @@
 .economy-game :is(.eco-choices, .eco-panel .grid > *, .eco-panel .flex > *) { min-inline-size: 0; }
 .economy-game :is(input, select, button) { max-inline-size: 100%; }
 .economy-game :is(input:not([type="range"], [type="checkbox"], [type="radio"]), button, select) { min-block-size: 44px; }
-.eco-create input {
+.economy-game .eco-create > label > input {
+  flex: 0 0 auto;
   inline-size: 100%;
   color: var(--foreground);
   background: var(--idle-frame);
@@ -159,6 +166,14 @@
 .eco-panel .eco-filters .btn-bouncy { flex: 1 1 auto; }
 .eco-panel .eco-filters { gap: .55rem; }
 .economy-game .eco-plan button[aria-pressed="true"] { text-decoration: none; }
+:root:not([data-theme="light"]) .economy-page .ep-street {
+  background: linear-gradient(var(--economy-sky), var(--economy-haze) 44%, var(--economy-horizon) 76%);
+}
+:root:not([data-theme="light"]) .economy-page .eco-plan button[aria-pressed="true"] {
+  background: #453731;
+  color: #ffe4a3;
+  box-shadow: inset 0 -3px #e3aa42, 0 3px var(--game-ink);
+}
 .economy-game .eco-plan fieldset { flex-wrap: wrap; }
 .economy-game .eco-plan fieldset button { flex-basis: 3rem; min-inline-size: 44px; }
 .economy-game .eco-plan .ep-inputs label { min-inline-size: 0; }
@@ -170,6 +185,23 @@
   overflow-wrap: anywhere;
 }
 .eco-bank header { display: none; }
+/* These hooks belong to the embedded game only, not the standalone bank demo. */
+:root:not([data-theme="light"]) .economy-page .eco-bank .bk-balance {
+  background: linear-gradient(140deg, #25375c, #243057 54%, #30294b);
+  color: #f3efff;
+  box-shadow: inset 0 0 0 1px #776fa7, inset 0 -4px #10142c66;
+}
+:root:not([data-theme="light"]) .economy-page .eco-bank .bk-balance-unit { color: #c4cfec; }
+:root:not([data-theme="light"]) .economy-page .eco-bank .bk-balance-tag {
+  background: #14203b;
+  color: #d3ecff;
+}
+:root:not([data-theme="light"]) .economy-page .eco-bank .bk-spark > span { background: #8ee2bc; }
+:root:not([data-theme="light"]) .economy-page .eco-bank [role="tab"][aria-selected="true"] {
+  background: #342d53;
+  color: #f3e5ff;
+  box-shadow: inset 0 0 0 2px var(--idle-accent);
+}
 .eco-bank > div { border-radius: 0; clip-path: var(--idle-cut); }
 .eco-bank :is(.whitespace-nowrap, .truncate) { white-space: normal; }
 .eco-bank .flex:not(.flex-col, .bk-spark) { flex-wrap: wrap; }

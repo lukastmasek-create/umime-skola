@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="54" viewBox="0 0 160 54" shape-rendering="crispEdges">
+  <!-- Integer steps and flat shades keep the scene crisp at banner size. -->
+  <path fill="#142039" d="M0 0h160v54H0z"/>
+  <path fill="#1e3150" d="M0 15h160v39H0z"/>
+  <path fill="#293d56" d="M0 25h160v29H0z"/>
+  <path fill="#3c4c5f" d="M0 31h160v23H0z"/>
+  <path fill="#a2aab5" d="M13 8h1v1h-1zM34 14h1v1h-1zM70 8h1v1h-1zM105 5h1v1h-1zM126 12h1v1h-1zM149 6h1v1h-1z"/>
+  <g transform="translate(9 0)">
+    <path fill="#aa8584" d="M97 10h8v2h3v7h-3v2h-8v-2h-2v-7h2z"/>
+    <path fill="#d7a47e" d="M97 10h8v2h3v4h-3v2h-8v-2h-2v-4h2z"/>
+    <path fill="#ecd19d" d="M99 10h6v2h2v2h-9v-2h1z"/>
+  </g>
+  <path fill="#364563" d="M1 22h7v-2h9v-1h10v2h7v2h-8v1H1zM117 21h7v-2h6v-2h10v2h11v2h9v2h-43z"/>
+  <path fill="#293d51" d="M0 32h6v-3h10v-3h10v-2h13v2h10v3h18v2h14v-2h16v-3h13v-2h13v2h10v4h9v1h12v-2h6v25H0z"/>
+  <path fill="#233f40" d="M0 35h8v-2h11v-2h14v2h10v2h12v2h17v-2h13v-2h13v-2h19v2h16v3h11v-2h16v20H0z"/>
+  <path fill="#315247" d="M0 41h17v-2h11v1h10v2h24v-1h9v-2h25v2h12v-2h21v2h16v-1h15v14H0z"/>
+  <path fill="#3a5a46" d="M0 46h22v-2h11v2h14v2h35v-2h29v1h11v-1h18v-2h20v10H0z"/>
+  <path fill="#293f3c" d="M0 52h31v-1h19v1h30v-1h14v1h29v-1h21v1h16v2H0z"/>
+  <!-- Orchard silhouettes flank the central barn and silo. -->
+  <path fill="#183333" d="M10 44v-7H6v-8h2v-4h4v-3h6v3h4v4h2v8h-6v7zm116-1v-6h-4v-6h2v-4h4v-2h6v2h4v4h2v6h-5v6zm17 1v-5h-3v-6h2v-3h6v1h4v3h2v5h-6v5z"/>
+  <path fill="#3c6050" d="M7 29h3v-4h4v-3h4v3h3v3h-5v3H7zm115 2h3v-4h4v-2h4v2h4v2h-7v3h-8zm19 3h3v-4h5v2h3v2z"/>
+  <path fill="#2a3c39" d="M32 43h10v-2h50v2h9v3H33z"/>
+  <path fill="#504249" d="M43 32h13v11H43zM80 30h10v13H80z"/>
+  <path fill="#793c45" d="M49 29h4v-4h5v-4h6v-4h7v3h5v4h6v4h4v15H49z"/>
+  <path fill="#ad5650" d="M49 30h28v13H49zM53 28h4v-4h6v-4h7v4h5v4h4v5H53z"/>
+  <path fill="#87424b" d="M49 34h11v1H49zM49 38h11v1H49zM49 41h11v1H49zM72 34h14v1H72zM72 38h14v1H72zM72 41h14v1H72z"/>
+  <path fill="#382436" d="M44 30h4v-4h5v-4h5v-4h5v-4h6v2h5v4h5v4h5v4h5v5h-5v-3h-5v-4h-5v-4h-5v-4h-5v4h-5v4h-5v4h-5v3h-5z"/>
+  <path fill="#d27a5c" d="M48 26h5v-4h5v-4h5v-4h6v2h5v4h5v2h-6v-4h-5v-2h-4v4h-5v4h-5v4h-6z"/>
+  <path fill="#5b313d" d="M59 30h15v13H59zM63 22h7v6h-7z"/>
+  <path fill="#d9ae7e" d="M60 31h13v1H60zm0 1h1v11h-1zm12 0h1v11h-1z"/>
+  <path fill="#dcb283" d="M61 33h2v2h2v2h3v-2h2v-2h2v2h-2v2h-2v2h2v2h2v2h-2v-2h-2v-2h-3v2h-2v2h-2v-2h2v-2h2v-2h-2v-2h-2z"/>
+  <path fill="#e6b369" d="M64 23h5v4h-5z"/>
+  <path fill="#8d5555" d="M66 23h1v4h-1zM64 25h5v1h-5z"/>
+  <path fill="#233640" d="M89 41V19h2v-4h3v-2h7v2h3v4h2v24h-3v1H92v-3z"/>
+  <path fill="#556478" d="M91 20h13v21h-2v2H93v-2h-2zm2-3h2v-2h5v2h2v2h-9z"/>
+  <path fill="#7e8d95" d="M92 20h4v22h-3v-2h-1zm1-3h2v-2h4v1h-3v3h-3z"/>
+  <path fill="#394b61" d="M91 24h13v1H91zM91 31h13v1H91zM91 38h13v1H91zM101 20h3v20h-3z"/>
+  <path fill="#a2a9a2" d="M92 25h4v1h-4zM92 32h4v1h-4zM92 39h4v1h-4z"/>
+  <!-- Timber fence, tilled beds and a few square flower heads. -->
+  <path fill="#84796c" d="M5 45h34v1H5zm0 3h34v1H5zm98-3h49v1h-49zm0 3h49v1h-49z"/>
+  <path fill="#baa489" d="M7 43h2v8H7zm10 0h2v8h-2zm10 0h2v8h-2zm10 0h2v8h-2zm67 0h2v8h-2zm11 0h2v8h-2zm11 0h2v8h-2zm11 0h2v8h-2zm12 0h2v8h-2z"/>
+  <path fill="#503b3b" d="M43 46h14v2h2v3H41v-3h2zm26 0h11v2h2v3H67v-3h2zm14 3h13v2h2v2H81v-2h2z"/>
+  <path fill="#a07350" d="M43 47h14v1H43zm-1 2h16v1H42zm27-2h11v1H69zm0 2h12v1H69zm14 1h13v1H83zm-1 2h15v1H82z"/>
+  <path fill="#6c945e" d="M45 47v-3h2v2h2v-3h2v4zm25 0v-3h2v2h2v-3h2v4zm17 3v-3h2v2h2v-3h2v4zM11 52h3v-1h1v2h-4zM112 51h2v2h-3v-1h1zM151 50h3v2h-3z"/>
+  <path fill="#d8ae68" d="M12 50h1v1h-1zM48 43h2v1h-2zM70 43h1v1h-1zM92 46h1v1h-1zM112 50h1v1h-1zM153 49h1v1h-1z"/>
+</svg>

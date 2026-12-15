@@ -148,7 +148,11 @@
   background:
     radial-gradient(ellipse at 50% 85%, #1c1e49a1 0 17%, transparent 18%),
     linear-gradient(to top, #214552 0 15%, #427269 15% 23%, #70ae86 23% 26%, transparent 26%),
-    radial-gradient(ellipse at 50% 78%, #ffc48f 0, #9f6176 45%, #503565 84%);
+    radial-gradient(ellipse at 50% 78%, var(--pet-horizon, #ffc48f) 0, var(--pet-haze, #9f6176) 45%, #503565 84%);
+}
+:root:not([data-theme="light"]) .pet-page .oc-habitat {
+  --pet-horizon: #985d60;
+  --pet-haze: #623e5d;
 }
 .oc-gate .oc-habitat::before {
   content: "";
@@ -304,6 +308,15 @@
 .oc-base .flight-deck .flight-picker { display: block; margin-block-end: .45rem; }
 .oc-base .flight-action.oc-btn:not(:disabled):hover { background: transparent; }
 .oc-base .base-flight-plan { margin-block-end: .7rem; }
+:root:not([data-theme="light"]) .oc-base .base-flight-plan__go {
+  color: #cef4ff;
+  background: #193f5f;
+  border-color: #7bcde9;
+  box-shadow: 0 3px #07162b;
+}
+:root:not([data-theme="light"]) .oc-base .base-flight-plan__go:hover {
+  background: #24587b;
+}
 .oc-game.oc-base :is(.sys-lab, .base-flight-plan) {
   --oc-paint: linear-gradient(110deg, #10243d, #112d47);
   border-radius: 0;

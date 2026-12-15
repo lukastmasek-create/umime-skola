@@ -448,6 +448,7 @@ export function CityGame({ locale }: { locale: Locale }) {
           parkTrial: d.parkTrial,
           hidden: mv ? d.city.items.findIndex(([, x, y]) => x === mv.x && y === mv.y) : null,
           night: nightAt(time),
+          darkTerrain: document.documentElement.dataset.theme !== "light",
           time,
           traffic: trafficRef.current,
           sprites: spritesRef.current,

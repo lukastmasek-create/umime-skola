@@ -30,6 +30,30 @@
   --ph-sky: #202b64; --ph-haze: #9ba5ec; --ph-far: #656da7; --ph-hill: #58608f;
   --ph-mid: #343f75; --ph-near: #1c2a52; --ph-ground: #5f8cae; --ph-bank: #436e94; --ph-bay: #90bce2; --ph-pad: #b6dce9;
 }
+/* A shaded daylight view with distinct sunset and night forecasts.
+   Tint the scenery at its source, never the pet or the preview controls. */
+:root:not([data-theme="light"]) .pet-page .pet-habitat {
+  --ph-sky: #254a72; --ph-haze: #8d8174; --ph-far: #45647b; --ph-hill: #39695e;
+  --ph-mid: #26574e; --ph-near: #143b3c; --ph-bay: #387581;
+  --ph-ground: #528458; --ph-bank: #356a51; --ph-pad: #84aa67;
+}
+:root:not([data-theme="light"]) .pet-page .pet-habitat[data-biome="aurora"] {
+  --ph-sky: #403775; --ph-haze: #995f83; --ph-far: #66518a; --ph-hill: #4a4784;
+  --ph-mid: #343471; --ph-near: #22244c; --ph-ground: #675e9b; --ph-bank: #524d86; --ph-pad: #aa7f79;
+}
+:root:not([data-theme="light"]) .pet-page .pet-habitat[data-biome="lagoon"] {
+  --ph-sky: #1b436b; --ph-haze: #5a988e; --ph-far: #406c89; --ph-hill: #376582;
+  --ph-mid: #285581; --ph-near: #163658; --ph-ground: #497f88; --ph-bank: #316674; --ph-pad: #78a7a5;
+}
+:root:not([data-theme="light"]) .pet-page .pet-habitat[data-phase="sunset"] {
+  --ph-sky: #453871; --ph-haze: #c67c65; --ph-far: #844f6c; --ph-hill: #594167;
+}
+:root:not([data-theme="light"]) .pet-page .pet-habitat[data-phase="night"] {
+  --ph-sky: #121b45; --ph-haze: #525683; --ph-far: #3a4378; --ph-hill: #2f3b64;
+  --ph-mid: #243259; --ph-near: #151f41; --ph-bay: #355977;
+  --ph-ground: #385571; --ph-bank: #2b465f; --ph-pad: #6687a1;
+}
+
 .pet-habitat__scene {
   position: relative;
   isolation: isolate;

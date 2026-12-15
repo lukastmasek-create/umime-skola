@@ -246,19 +246,19 @@ export function BankTab({ data }: { data?: BankData }) {
 
           {/* Prostřední sloupec: zůstatek, cíle */}
           <div className="flex flex-col gap-3">
-            <div key={popKey} className={clsx("bk-in relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#7fb4ff] via-[#e4f0ff] to-[#7fb4ff] p-5 text-[#0b0c10]", popKey > 0 && "bk-pop")} style={step(2)}>
+            <div key={popKey} className={clsx("bk-in bk-balance relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#7fb4ff] via-[#e4f0ff] to-[#7fb4ff] p-5 text-[#0b0c10]", popKey > 0 && "bk-pop")} style={step(2)}>
               {popKey > 0 && <VoxelBurst kind="coin" className="left-1/2 top-[66%]" />}
               <div className="flex items-center justify-between">
                 <p className="font-semibold">{d.labels.balance}</p>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white"><ArrowUpRight aria-hidden className="h-4 w-4" /></span>
+                <span className="bk-balance-tag flex h-10 w-10 items-center justify-center rounded-full bg-white"><ArrowUpRight aria-hidden className="h-4 w-4" /></span>
               </div>
               <p className="mt-8 text-4xl font-semibold tracking-tight tabular-nums">
-                <NumberFlow value={d.balance.value} format={flow} /><span className="text-2xl text-black/50">{suffix(d.currency)}</span>
+                <NumberFlow value={d.balance.value} format={flow} /><span className="bk-balance-unit text-2xl text-black/50">{suffix(d.currency)}</span>
               </p>
               <div className="mt-5 flex items-end justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
                   {d.balance.pills.map((p, i) => (
-                    <span key={p} className={clsx("rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap", i === 0 ? "bg-white" : "bg-white/80")}>{p}</span>
+                    <span key={p} className={clsx("bk-balance-tag rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap", i === 0 ? "bg-white" : "bg-white/80")}>{p}</span>
                   ))}
                 </div>
                 <div className="text-[#0b0c10]"><Spark samples={samples} /></div>
