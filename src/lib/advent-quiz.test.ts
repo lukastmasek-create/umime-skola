@@ -12,6 +12,7 @@ test("každé z 24 okének má otázku se třemi různými odpověďmi a platný
     assert.equal(quiz.options.length, ADVENT_QUIZ_OPTIONS, `okénko ${day}: počet odpovědí`);
     assert.ok([0, 1, 2].includes(quiz.answer), `okénko ${day}: index správné odpovědi`);
     for (const locale of locales) {
+      assert.ok(quiz.subject[locale].trim(), `okénko ${day}: předmět ${locale}`);
       assert.ok(quiz.question[locale].trim(), `okénko ${day}: otázka ${locale}`);
       assert.ok(quiz.why[locale].trim(), `okénko ${day}: vysvětlení ${locale}`);
       quiz.options.forEach((option, i) => assert.ok(option[locale].trim(), `okénko ${day}: odpověď ${i} ${locale}`));

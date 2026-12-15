@@ -129,3 +129,54 @@ test("Advent Close stays reachable on a short phone while the gift scrolls", asy
     await page.close();
   }
 });
+
+test("Advent: past doors replay without posting, only today gets a gift", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
+  await page.route(/\/api\/profil(?:\?|$)/, (route) => route.fulfill({ json: account }));
+  const posted = [];
+  let today = 15;
+  const opened = [6];
+  await page.route("**/api/advent", (route) => {
+    if (route.request().method() === "POST") {
+      const day = route.request().postDataJSON().day;
+      posted.push(day);
+      opened.push(day);
+      return route.fulfill({ json: { ok: true, day, amount: 25, items: [], opened, today } });
+    }
+    return route.fulfill({ json: { active: true, today, opened, year: 2026 } });
+  });
+  await page.goto("/cs");
+  const calendar = page.locator(".home-advent");
+  const door = (day) => calendar.locator(".advent-door").nth(day - 1);
+  const dialog = calendar.getByRole("dialog");
+  await expect(calendar.locator(".is-practice")).toHaveCount(14);
+  await expect(door(16)).toBeDisabled();
+  await door(12).focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog.locator(".advent-review")).toContainText("bez odměny");
+  await expect(dialog.locator(".advent-stage, .advent-points, .advent-wear")).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect(dialog.locator(".advent-quiz-why")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(door(12)).toBeFocused();
+  await door(12).click();
+  await expect(dialog.locator(".advent-quiz-option").first()).toBeEnabled();
+  await page.keyboard.press("Escape");
+  await door(6).click();
+  await expect(dialog.locator(".advent-wear")).toBeFocused();
+  await page.keyboard.press("Escape");
+  expect(posted).toEqual([]);
+  await door(15).click();
+  await expect(dialog.locator(".advent-points")).toContainText("+25");
+  await page.keyboard.press("Escape");
+  await door(15).click();
+  await expect(dialog.locator(".advent-note")).toContainText("Dárek už máš");
+  await page.keyboard.press("Escape");
+  today = 16;
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await expect(door(16)).toHaveAttribute("aria-current", "date");
+  await expect(door(15)).toHaveAccessibleName(/bez odměny/);
+  expect(posted).toEqual([15]);
+});
