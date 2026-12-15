@@ -40,6 +40,20 @@ export const OG_LOCALE: Record<Locale, string> = {
 export const OG_IMAGE = { url: "/-/opengraph-image.png", width: 1200, height: 630, alt: SITE_NAME, type: "image/png" };
 export const TWITTER_IMAGE = { url: "/-/twitter-image.png", width: 1200, height: 630, alt: SITE_NAME, type: "image/png" };
 
+// Search snippets for the Czech learner entry points. Keep the visible UI copy
+// intact and preserve the canonical/localized URLs for all language variants.
+const CZECH_LEARNER_SEARCH_COPY: Readonly<Partial<Record<string, { title: string; description?: string }>>> = {
+  "": { title: "Procvičování učiva a přijímačky | Učíme se hrou" },
+  "/kurzy": {
+    title: "Online kurzy a procvičování",
+    description: "Vyber si online kurz podle předmětu a ročníku. Procvičuj učivo základní a střední školy nebo se připrav na přijímačky a maturitu.",
+  },
+  "/kurzy/prijimacky": {
+    title: "Přijímačky na střední školy: procvičování",
+    description: "Procvičuj matematiku a češtinu na přijímačky na střední školy. Vyber si téma, třeba zlomky, rovnice nebo čtení s porozuměním, a začni úlohami.",
+  },
+};
+
 export function pageMetadata(
   locale: Locale,
   path: string,
@@ -47,16 +61,19 @@ export function pageMetadata(
   description: string,
   opts: { absoluteTitle?: boolean; hasTranslations?: boolean } = {},
 ): Metadata {
-  const full = opts.absoluteTitle ? title : `${title} · ${SITE_NAME}`;
+  const searchCopy = locale === "cs" ? CZECH_LEARNER_SEARCH_COPY[path] : undefined;
+  const pageTitle = searchCopy?.title ?? title;
+  const pageDescription = searchCopy?.description ?? description;
+  const full = opts.absoluteTitle ? pageTitle : `${pageTitle} · ${SITE_NAME}`;
   return {
-    title: opts.absoluteTitle ? { absolute: title } : title, // šablona „%s · Učíme se hrou“ je v layoutu
-    description,
+    title: opts.absoluteTitle ? { absolute: pageTitle } : pageTitle, // šablona „%s · Učíme se hrou“ je v layoutu
+    description: pageDescription,
     alternates: opts.hasTranslations === false
       ? { canonical: `/${locale}${path}` }
       : alternatesFor(locale, path),
     openGraph: {
       title: full,
-      description,
+      description: pageDescription,
       siteName: SITE_NAME,
       type: "website",
       url: `/${locale}${path}`,
@@ -66,7 +83,7 @@ export function pageMetadata(
       }),
       images: [OG_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: full, description, images: [TWITTER_IMAGE] },
+    twitter: { card: "summary_large_image", title: full, description: pageDescription, images: [TWITTER_IMAGE] },
   };
 }
 
