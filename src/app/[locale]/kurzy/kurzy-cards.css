@@ -392,3 +392,53 @@
   .kc-head { margin-bottom: 30px; }
   .kc-eyebrow { font-size: 1rem; letter-spacing: 0.07em; padding: 6px 12px; }
 }
+
+
+/* Czech quick route from the catalog to the grade-five study hub. */
+.kc-study-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.55rem, 2vw, .95rem);
+  inline-size: min(100%, 37rem);
+  box-sizing: border-box;
+  margin: clamp(.9rem, 2vw, 1.4rem) auto 1.45rem;
+  padding: clamp(.6rem, 2vw, .88rem);
+  min-block-size: 44px;
+  min-inline-size: 0;
+  color: #fff2d6;
+  background: #10233d;
+  border: 2px solid #6f9bc1;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #0b182c, 0 4px 0 #071321;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.kc-study-badge {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(2rem, 10vw, 2.8rem);
+  aspect-ratio: 1;
+  font-weight: 850;
+  color: #17243b;
+  background: #ffda70;
+  border: 2px solid #a87b2a;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 #62461c;
+}
+.kc-study-copy { min-inline-size: 0; }
+.kc-study-copy h2,
+.kc-study-copy p { margin: 0; }
+.kc-study-copy h2 { font-size: clamp(1.05rem, 3.5vw, 1.28rem); font-weight: 850; line-height: 1.25; }
+.kc-study-copy p { margin-block-start: .2rem; color: #d3e2f6; font-size: 1rem; line-height: 1.4; }
+.kc-study-arrow { color: #ffda70; font-weight: 850; }
+.kc-study-link:hover { border-color: #ffda70; }
+.kc-study-link:hover .kc-study-copy h2 { text-decoration: underline; text-underline-offset: .15em; }
+.kc-study-link:focus-visible { outline: 3px solid #ffe792; outline-offset: 3px; }
+@supports (corner-shape: notch) {
+  .kc-study-link,
+  .kc-study-badge { corner-shape: notch; }
+}
+@media (forced-colors: active) {
+  .kc-study-link:focus-visible { outline-color: Highlight; }
+}

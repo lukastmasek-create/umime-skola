@@ -6,6 +6,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { CZECH_GRADE_FIVE_MATH_PATH } from "@/lib/math-grade-hub";
 import { KurzyHero } from "@/components/KurzyHero";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
 import { getKurzyHeroText } from "@/i18n/kurzy-hero";
@@ -50,6 +51,22 @@ export default async function KurzyPage({
         templatesHref={`/${locale}/kurzy/sablony`}
         templatesText={dict.templates.title}
       />
+      {locale === "cs" && (
+        <Link
+          href={CZECH_GRADE_FIVE_MATH_PATH}
+          prefetch={false}
+          className="kc-study-link"
+          aria-labelledby="kc-grade-five-title"
+          aria-describedby="kc-grade-five-hint"
+        >
+          <span className="kc-study-badge" aria-hidden="true">5.</span>
+          <div className="kc-study-copy">
+            <h2 id="kc-grade-five-title">Matematika pro 5. třídu</h2>
+            <p id="kc-grade-five-hint">Začni řešeným příkladem na zlomky a hned si je procvič.</p>
+          </div>
+          <span className="kc-study-arrow" aria-hidden="true">→</span>
+        </Link>
+      )}
       <div className="kc-stairs">
         {CATEGORIES.map((cat, i) => (
           <div key={cat.slug} className="kc-slot" data-i={i} style={{ "--kc": cat.accent } as CSSProperties}>
