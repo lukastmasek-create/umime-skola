@@ -19,6 +19,9 @@ import { MODE_ACCENT } from "./shared";
 type Course = { slug: string; title: string; category: string; subject: string | null; grade: number | null; questions: number };
 type SetRow = { id: string; title: string; questions: SetItem[] };
 
+// Unaccented Latin input should find Czech names without folding characters in other scripts.
+const searchKey = (text: string) => text.normalize("NFD").replace(/(\p{Script=Latin})\p{M}+/gu, "$1").normalize("NFC").toLowerCase();
+
 function SetupField({ accent, title, span = "", children }: { accent: string; title: string; span?: string; children: ReactNode }) {
   return (
     <div className={`host-field ${span}`}>
@@ -80,8 +83,8 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
 
   const courses = Array.isArray(courseResult) ? courseResult : null;
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return (courses ?? []).filter((c) => !q || c.title.toLowerCase().includes(q)).slice(0, 200);
+    const q = searchKey(query.trim());
+    return (courses ?? []).filter((c) => !q || searchKey(c.title).includes(q)).slice(0, 200);
   }, [courses, query]);
 
   const courseTabStop = filtered.find(c => c.slug === (focusedCourse ?? slug))?.slug ?? filtered[0]?.slug;
@@ -197,6 +200,23 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
         <div className="host-fields">
           {source === "course" ? (
             <SetupField accent="#8fd0ff" title={t.create.course} span="host-wide">
+              <div role="status" aria-atomic="true" className={chosenCourse ? "host-course-selection" : "sr-only"}>
+                {chosenCourse && (
+                  <span className="host-course-selection-copy">
+                    <span>{liveCoursePicker.selected[locale]}</span>
+                    <strong>{chosenCourse.title}{chosenCourse.grade ? ` · ${chosenCourse.grade}.` : ""}</strong>
+                  </span>
+                )}
+              </div>
+              {chosenCourse && (
+                <button type="button" className="host-course-remove" onClick={() => {
+                  courseSearch.current?.focus();
+                  setSlug("");
+                  setFocusedCourse(null);
+                }}>
+                  {liveCoursePicker.removeSelection[locale]}
+                </button>
+              )}
               <input
                 ref={courseSearch}
                 type="search"

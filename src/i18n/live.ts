@@ -8,6 +8,8 @@ export const roomCodeCopy = {
 };
 
 export const liveCoursePicker = {
+  selected: tr8("Vybraný kurz", "Selected course", "Ausgewählter Kurs", "Выбранный курс", "Вибраний курс", "選択中のコース", "Curso seleccionado", "Cours sélectionné"),
+  removeSelection: tr8("Zrušit výběr kurzu", "Clear course selection", "Kursauswahl aufheben", "Снять выбор курса", "Скасувати вибір курсу", "コースの選択を解除", "Quitar la selección del curso", "Effacer le choix du cours"),
   error: tr8("Kurzy se nepodařilo načíst.", "Courses couldn’t load.", "Kurse konnten nicht geladen werden.", "Не удалось загрузить курсы.", "Не вдалося завантажити курси.", "コースを読み込めませんでした。", "No se pudieron cargar los cursos.", "Impossible de charger les cours."),
   retry: tr8("Zkusit znovu", "Try again", "Erneut versuchen", "Повторить попытку", "Спробувати ще раз", "再試行", "Volver a intentar", "Réessayer"),
   empty: tr8("Žádné kurzy s otázkami nejsou k dispozici.", "No courses with questions are available.", "Es sind keine Kurse mit Fragen verfügbar.", "Нет доступных курсов с вопросами.", "Немає доступних курсів із запитаннями.", "問題のあるコースはありません。", "No hay cursos con preguntas disponibles.", "Aucun cours avec des questions n’est disponible."),

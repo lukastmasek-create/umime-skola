@@ -471,3 +471,48 @@
   .live-together-scene .live-setup .host-sources input:checked + label { border-color: Highlight; }
   .live-together-scene .live-setup :focus-visible { outline-color: Highlight; }
 }
+
+/* Keep the chosen source visible even when the search list no longer shows it. */
+.live-setup .host-course-selection {
+  border: 1px solid var(--edge);
+  border-inline-start: 3px solid #8fd0ff;
+  border-radius: .5rem;
+  padding: .5rem .75rem;
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.live-setup .host-course-selection-copy {
+  display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.live-setup .host-course-remove {
+  justify-self: start;
+  align-self: flex-start;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--edge);
+  border-radius: .375rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.live-setup .host-course-remove:hover { text-decoration: underline; }
+
+.live-together-scene .live-setup .host-course-remove:focus-visible {
+  outline: 3px solid #ffd86b;
+  outline-offset: 3px;
+}
+
+:root[data-theme="light"] .live-together-scene .live-setup .host-course-remove:focus-visible {
+  outline-color: #164a9c;
+}
+
+@media (forced-colors: active) {
+  .live-together-scene .live-setup .host-course-remove:focus-visible { outline-color: Highlight; }
+}
