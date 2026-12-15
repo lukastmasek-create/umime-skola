@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MaterialTopicFinder } from "./MaterialTopicFinder";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
@@ -46,47 +47,13 @@ export default async function MaterialsSubjectPage({ params }: { params: Promise
         </div>
       </header>
 
-      <nav aria-label={t.contents} className="materials-levels">
-        {levels.map((level) => (
-          <a key={level} href={`#uroven-${level}`}>
-            <strong>{t.levels[level].title}</strong>
-            <span>{t.levels[level].hint}</span>
-          </a>
-        ))}
-      </nav>
-
-      <div className="flex flex-col gap-12">
-        {levels.map((level) => (
-          <section key={level}>
-            <h2
-              id={`uroven-${level}`}
-              tabIndex={-1}
-              className="mb-1 scroll-mt-28 rounded-sm text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              {t.levels[level].title}
-            </h2>
-            <p className="mb-5 text-sm font-semibold uppercase tracking-wide text-[var(--brand-600)]">{t.levels[level].hint}</p>
-            <div className="materials-topic-grid">
-              {topics
-                .filter((x) => x.level === level)
-                .map((topic) => (
-                  <Link
-                    key={topic.slug}
-                    prefetch={false}
-                    href={`/${locale}/materialy/${slug}/${topic.slug}`}
-                    className="materials-topic-link"
-                    data-motion-reveal=""
-                  >
-                    <h3 className="text-lg font-semibold">{topic.title}</h3>
-                    <p className="text-sm text-[var(--muted)]">{topic.intro}</p>
-                    <span className="materials-arrow" aria-hidden="true">→</span>
-                  </Link>
-                ))}
-            </div>
-          </section>
-        ))}
-      </div>
+      <MaterialTopicFinder
+        locale={locale}
+        subject={subject.slug}
+        topics={topics.map(({ slug, level, title, intro }) => ({ slug, level, title, intro }))}
+        levels={levels.map((level) => ({ level, ...t.levels[level] }))}
+        contentsLabel={t.contents}
+      />
     </div>
   );
 }
