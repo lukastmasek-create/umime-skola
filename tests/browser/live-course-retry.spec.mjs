@@ -63,3 +63,34 @@ test("empty catalog and unmatched filter are distinct from a request failure", a
   await expect(page.getByText("No courses match your search.", { exact: true })).toBeVisible();
   await expect(retry).toHaveCount(0);
 });
+
+test("the selected course stays visible behind an accentless search and can be cleared", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 750 });
+  await page.route("**/api/live/sets", route => route.fulfill({ status: 401, json: { error: "unauthorized" } }));
+  await page.route("**/api/live/courses", route => route.fulfill({ json: [
+    { ...course, slug: "czech-spelling", title: "Vyjmenovaná slova", grade: 5 },
+    { ...course, slug: "czech-sentences", title: "Větné členy", grade: 6 },
+  ] }));
+  await page.goto("/cs/hrat-spolecne/nova");
+  const search = page.getByRole("searchbox", { name: "Hledej kurz…" });
+  const create = page.getByRole("button", { name: "Založit hru", exact: true });
+  await search.fill("vyjmenovana");
+  await expect(page.getByRole("option", { name: /Vyjmenovaná slova/ })).toBeVisible();
+  await search.press("Tab");
+  await page.keyboard.press("Enter");
+  await search.fill("vetne");
+  await expect(page.getByRole("option", { name: /Vyjmenovaná slova/ })).toHaveCount(0);
+  await expect(page.getByRole("option", { name: /Větné členy/ })).toBeVisible();
+  const selected = page.getByRole("status").filter({ hasText: "Vybraný kurz" });
+  await expect(selected).toContainText("Vyjmenovaná slova");
+  await expect(create).toBeEnabled();
+
+  const clear = page.getByRole("button", { name: "Zrušit výběr kurzu" });
+  await expect(clear).toBeVisible();
+  expect((await clear.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await clear.press("Enter");
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("vetne");
+  await expect(selected).toHaveCount(0);
+  await expect(create).toBeDisabled();
+});
