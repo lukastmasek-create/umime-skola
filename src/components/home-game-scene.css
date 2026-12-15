@@ -1,0 +1,36 @@
+.home-game-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  shape-rendering: crispEdges;
+}
+
+/* Static by default, including the shortcut icons. Animate in discrete pixel steps. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-game-scene:not([data-compact]) {
+    .hgs-wheel { animation: hgs-wheel 12s steps(96) infinite; }
+    .hgs-turn { animation: hgs-turn 3.2s steps(5) infinite; }
+    .hgs-blink { animation: hgs-blink 4.2s steps(1) infinite; transform-origin: 0 19px; }
+    .hgs-tail { animation: hgs-tail 2.4s steps(4) infinite alternate; transform-origin: 31px 33px; }
+    .hgs-cloud { animation: hgs-cloud 9s steps(8) infinite alternate; }
+    .hgs-float { animation: hgs-float 1.6s steps(3) infinite alternate; }
+    .hgs-hop { animation: hgs-hop 2.6s steps(4) infinite; }
+    .hgs-shine { animation: hgs-shine 1.75s steps(5) infinite alternate; }
+    .hgs-lights { animation: hgs-shine 2.9s steps(3) infinite alternate; }
+    .hgs-later { animation-delay: -1.3s; }
+  }
+}
+
+[data-scene-paused] .home-game-scene * { animation-play-state: paused !important; }
+[data-motion="off"] .home-game-scene * { animation: none !important; }
+
+@keyframes hgs-wheel { to { transform: rotate(360deg); } }
+@keyframes hgs-turn { 0%, 62%, 100% { transform: scaleX(1); } 81% { transform: scaleX(.16); } }
+@keyframes hgs-blink { 0%, 49%, 53%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.2); } }
+@keyframes hgs-tail { to { transform: rotate(13deg); } }
+@keyframes hgs-cloud { from { transform: translateX(-3px); } to { transform: translateX(5px); } }
+@keyframes hgs-float { to { transform: translateY(-3px); } }
+@keyframes hgs-hop { 0%, 60%, 90%, 100% { transform: translateY(0); } 75% { transform: translateY(-4px); } }
+@keyframes hgs-shine { from { opacity: .35; } to { opacity: 1; } }

@@ -34,7 +34,7 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
   await expect(secondStop).toBeFocused();
   await expect(secondStop).toHaveAttribute("aria-pressed", "true");
   await expect(secondStop.locator(".wm-squirrel")).toHaveCSS("animation-name", "wm-hop");
-  await expect(panel.locator(".wm-art img")).toHaveCSS("animation-name", "wm-arrive");
+  await expect(panel.locator(".wm-art svg.home-game-scene")).toHaveCSS("animation-name", "wm-arrive");
 
   const phone = await browser.newContext({
     baseURL: new URL(page.url()).origin,
@@ -105,7 +105,7 @@ test("the header underline and card feedback respect both motion preferences", a
   const stop = panel.getByRole("button").nth(1);
   await stop.click();
   await expect(stop).toHaveAttribute("aria-pressed", "true");
-  await expect(panel.locator(".wm-art img")).toHaveCSS("animation-name", "none");
+  await expect(panel.locator(".wm-art svg.home-game-scene")).toHaveCSS("animation-name", "none");
   await expect(stop.locator(".wm-squirrel")).toHaveCSS("animation-name", "none");
   await expect(shade).toBeHidden();
   await expect(underline).toBeVisible();

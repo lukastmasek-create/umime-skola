@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { HomeGameScene } from "./HomeGameScene";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { Gamepad2, Flame, Users } from "lucide-react";
@@ -31,29 +31,17 @@ const TAB_ITEMS: Record<TabKey, string[]> = {
 };
 const TAB_ICONS = { play: Gamepad2, challenge: Flame, together: Users };
 
-// Tiny, square-edged trail signs. Each silhouette is drawn on the same 16px grid.
-const TRAIL_MARKS: Record<string, string> = {
-  farm: "M7 14V9H4V8H2V3H5V4H7V7H9V5H11V4H14V9H12V10H9V14Z",
-  city: "M1 14V7H5V2H11V6H15V14ZM7 4V6H9V4ZM3 9V11H5V9ZM7 8V10H9V8ZM11 8V10H13V8ZM7 12V14H9V12Z",
-  economy: "M4 3H12V4H14V6H12V7H4V6H2V4H4ZM2 8H4V9H12V8H14V10H12V11H4V10H2ZM2 12H4V13H12V12H14V13H12V14H4V13H2Z",
-  pets: "M2 5H5V8H2ZM6 2H10V6H6ZM11 5H14V8H11ZM5 9H7V7H9V9H11V11H12V14H4V11H5Z",
-  daily: "M7 1H9V5H11V7H15V9H11V11H9V15H7V11H5V9H1V7H5V5H7Z",
-  escape: "M4 2H12V4H14V14H10V10H8V14H2V4H4ZM5 5V8H7V5ZM9 5V8H11V5Z",
-  review: "M2 3H6V4H8V5H9V4H11V3H14V12H11V13H9V14H7V13H5V12H2ZM4 5V10H6V11H7V7H6V6H5V5ZM11 5V6H10V7H9V11H10V10H12V5Z",
-  boards: "M5 7H10V3H14V14H2V10H5ZM7 9V11H9V9ZM11 5V7H13V5Z",
-  together: "M3 2H6V6H3ZM10 3H13V7H10ZM2 8H7V9H8V14H1V9H2ZM10 9H14V10H15V14H9V10H10Z",
-  shop: "M3 5H6V2H10V5H13V7H14V14H2V7H3ZM7 3V5H9V3ZM6 8V10H10V8Z",
-};
-
 const OPEN_DESTINATION: Record<string, string> = {
   cs: "Otevřít", en: "Open", de: "Öffnen", ru: "Открыть",
   uk: "Відкрити", ja: "開く", es: "Abrir", fr: "Ouvrir",
 };
 
-function TrailMark({ destination }: { destination: string }) {
+// Pixel-edged controls share the scene's grid; text stays in the page font.
+function StepArrow({ back = false }: { back?: boolean }) {
   return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" fillRule="evenodd">
-      <path d={TRAIL_MARKS[destination]} />
+    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+      <path transform={back ? "translate(16 0) scale(-1 1)" : undefined}
+        d="M1 7h9V5H8V3h3v2h2v2h2v2h-2v2h-2v2H8v-2h2V9H1z" />
     </svg>
   );
 }
@@ -107,10 +95,13 @@ function subscribeToHydration() {
 const hydratedSnapshot = () => true;
 const serverSnapshot = () => false;
 
-function FeaturedMap({ tab, locale, t }: { tab: TabKey; locale: string; t: HomeLobbyText }) {
+function FeaturedMap({ tab, locale, t, paused, onToggle }: {
+  tab: TabKey; locale: string; t: HomeLobbyText; paused: boolean; onToggle: () => void;
+}) {
   const keys = TAB_ITEMS[tab];
   const [picked, setPicked] = useState<string | null>(null);
   const selected = picked ?? keys[0];
+  const position = keys.indexOf(selected);
   const item = DESTINATIONS[selected];
   const copy = t.games[selected];
   const id = useId();
@@ -120,8 +111,12 @@ function FeaturedMap({ tab, locale, t }: { tab: TabKey; locale: string; t: HomeL
     : t.playBtn;
   const number = (index: number) => String(index).padStart(2, "0");
 
+  function step(direction: number) {
+    setPicked(keys[(position + direction + keys.length) % keys.length]);
+  }
+
   return (
-    <div className="wm-map">
+    <div className="wm-map" data-scene-paused={!hydrated || paused ? "" : undefined}>
       <div className="wm-stops" role="group" aria-labelledby={`home-tab-${tab}`}>
         {keys.map((key, index) => {
           const active = selected === key;
@@ -129,7 +124,7 @@ function FeaturedMap({ tab, locale, t }: { tab: TabKey; locale: string; t: HomeL
           const contents = (
             <>
               <span className="wm-number" aria-hidden="true">{number(index + 1)}</span>
-              <span className="wm-sign" aria-hidden="true"><TrailMark destination={key} /></span>
+              <span className="wm-sign" aria-hidden="true"><HomeGameScene destination={key} compact /></span>
               <span className="wm-label">{t.games[key].name}</span>
               {active && <TrailSquirrel />}
             </>
@@ -149,13 +144,31 @@ function FeaturedMap({ tab, locale, t }: { tab: TabKey; locale: string; t: HomeL
       </div>
       <div className="wm-feature" data-stop-tone={item.tone} data-wm-arrive={picked ? "" : undefined}>
         <div className="wm-art" aria-hidden="true">
-          <Image key={selected} src={`/home/lobby/${selected}-scene-v1.webp`} alt=""
-            width={384} height={256} unoptimized loading="lazy" />
+          <HomeGameScene key={selected} destination={selected} />
         </div>
         <div className="wm-detail">
-          <div className="wm-meta" aria-hidden="true">
-            <span className="wm-insignia"><TrailMark destination={selected} /></span>
-            <span className="wm-index">{number(keys.indexOf(selected) + 1)} / {number(keys.length)}</span>
+          <div className="wm-meta">
+            {hydrated && (
+              <button type="button" className="wm-key" onClick={() => step(-1)}
+                aria-label={t.scene.prev} title={t.scene.prev}>
+                <StepArrow back />
+              </button>
+            )}
+            <span className="wm-index" aria-hidden="true">{number(position + 1)} / {number(keys.length)}</span>
+            {hydrated && (
+              <>
+                <button type="button" className="wm-key" onClick={() => step(1)}
+                  aria-label={t.scene.next} title={t.scene.next}>
+                  <StepArrow />
+                </button>
+                <button type="button" className="wm-key wm-toggle" onClick={onToggle}
+                  aria-label={paused ? t.scene.resume : t.scene.pause} title={paused ? t.scene.resume : t.scene.pause}>
+                  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                    <path d={paused ? "M4 2h2v1h2v2h3v2h3v2h-3v2H8v2H6v1H4Z" : "M3 2h4v12H3zm6 0h4v12H9z"} />
+                  </svg>
+                </button>
+              </>
+            )}
           </div>
           <h3 id={`${id}-title`} className="wm-title">{copy.name}</h3>
           <p id={`${id}-description`} className="wm-description">{copy.tag}</p>
@@ -163,7 +176,7 @@ function FeaturedMap({ tab, locale, t }: { tab: TabKey; locale: string; t: HomeL
           <Link className="wm-play" href={`/${locale}${item.path}`}
             aria-labelledby={`${id}-action ${id}-title`} aria-describedby={`${id}-description`}>
             <span id={`${id}-action`}>{action}</span>
-            <span className="wm-action-arrow" aria-hidden="true">→</span>
+            <span className="wm-action-arrow" aria-hidden="true"><StepArrow /></span>
           </Link>
         </div>
       </div>
@@ -174,6 +187,7 @@ function FeaturedMap({ tab, locale, t }: { tab: TabKey; locale: string; t: HomeL
 
 export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
   const [tab, setTab] = useState<TabKey>("play");
+  const [paused, setPaused] = useState(false);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const cardId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -243,17 +257,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
           aria-describedby={descriptionId}
         >
           <span className="home-destination-art" aria-hidden="true">
-            <Image
-              src={`/home/lobby/${key}-scene-v1.webp`}
-              alt=""
-              width={384}
-              height={256}
-              sizes="36px"
-              loading="lazy"
-            />
-            <span className="home-trail-mark">
-              <TrailMark destination={key} />
-            </span>
+            <HomeGameScene destination={key} compact />
           </span>
           <span className="home-destination-copy">
             <span id={titleId} className="home-destination-title">{label || copy.name}</span>
@@ -284,7 +288,7 @@ export function HomeLobby({ locale, t }: { locale: string; t: HomeLobbyText }) {
       </div>
       {TAB_KEYS.map((key) => (
         <div key={key} id={`home-panel-${key}`} role="tabpanel" aria-labelledby={`home-tab-${key}`} hidden={tab !== key}>
-          {tab === key && <FeaturedMap tab={key} locale={locale} t={t} />}
+          {tab === key && <FeaturedMap tab={key} locale={locale} t={t} paused={paused} onToggle={() => setPaused(!paused)} />}
         </div>
       ))}
       <div className="home-game-shortcut-group">
