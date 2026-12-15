@@ -16,6 +16,7 @@ import { getTestText } from "@/i18n/test";
 import { isLocale, type Locale } from "@/i18n/config";
 import type { GameQuestion } from "@/i18n/game";
 import "@/components/subject-world/subject-world.css";
+import "./course-game-groups.css";
 import { LastCourseMark } from "@/components/LastCourseMark";
 import { GameBestBadge } from "@/components/GameBestBadge";
 
@@ -54,12 +55,17 @@ export default async function CourseGamesPage({
 
   const courseHref = `/${locale}/kurzy/${categorySlug}/${courseSlug}`;
   // Hry, které se z odpovědí kurzu nedají sestavit (osmisměrka z čísel apod.), se nenabízejí.
-  const playable = ACTIVE_GAMES.filter((g) => g.available && !g.setOnly && canPlay(g.slug, questions, difficulty) && (g.slug !== "runner" || runnerAllowed(difficulty)));
-  const hiddenSome = playable.length < ACTIVE_GAMES.filter((g) => g.available).length;
+  const eligible = ACTIVE_GAMES.filter((g) => g.available && !g.setOnly && (g.slug !== "runner" || runnerAllowed(difficulty)));
+  const playable = eligible.filter((g) => canPlay(g.slug, questions, difficulty));
+  const hiddenSome = playable.length < eligible.length;
   const sections: { kind: GameInfo["kind"]; title: string; hint: string; icon: string }[] = [
     { kind: "action", title: ui.action, hint: ui.actionHint, icon: "🕹️" },
     { kind: "classic", title: ui.classic, hint: ui.classicHint, icon: "🧠" },
   ];
+  const visibleSections = sections.map((section) => ({
+    ...section,
+    games: playable.filter((game) => game.kind === section.kind),
+  })).filter((section) => section.games.length > 0);
 
   const subject = SUBJECTS.find((item) => item.value === subjectValue);
   const subjectLabel = subject ? getSubjectText(locale as Locale).labels[subject.value] : null;
@@ -91,21 +97,31 @@ export default async function CourseGamesPage({
           </header>
         </div>
 
-        {sections.map((sec) => {
-          const list = playable.filter((g) => g.kind === sec.kind);
-          if (list.length === 0) return null;
+        {visibleSections.length > 1 && (
+          <nav className="sw-section-nav sw-game-groups" aria-label={gameText.games}>
+            {visibleSections.map((sec) => (
+              <a key={sec.kind} className="course-action btn-bouncy" href={`#kurz-hry-${sec.kind}`}>
+                <span>{sec.title}</span>
+                <span className="sw-game-group-count">{sec.games.length}</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            ))}
+          </nav>
+        )}
+
+        {visibleSections.map((sec) => {
           return (
             <section key={sec.kind} className="sw-sec" data-kind={sec.kind}>
               <div className="sw-sec-head">
-                <h2>
+                <h2 id={`kurz-hry-${sec.kind}`} tabIndex={-1}>
                   <span className="sw-mark" aria-hidden />
                   <span aria-hidden>{sec.icon}</span> {sec.title}
-                  <span className="sw-count">{list.length}</span>
+                  <span className="sw-count">{sec.games.length}</span>
                 </h2>
                 <p>{sec.hint}</p>
               </div>
               <ul className="sw-games">
-                {list.map((game) => {
+                {sec.games.map((game) => {
                   const meta = gameMeta(game.slug, locale as Locale);
                   const i = order++;
                   return (
