@@ -14,6 +14,10 @@ for (const [locale, heading, width] of [["cs", "Partneři", 390], ["en", "Partne
       await expect(link).toHaveAttribute("href", url);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      const logo = link.getByRole("img", { name, exact: true });
+      await logo.scrollIntoViewIfNeeded();
+      await expect(logo).toBeVisible();
+      await expect.poll(() => logo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
     }
   });
 }
