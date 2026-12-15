@@ -27,10 +27,14 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
   await expect.poll(indicator).not.toBe(initialPosition);
   await expect(challenge.locator("svg")).toHaveCSS("animation-name", "home-tab-activate");
 
-  const firstCard = page.getByRole("tabpanel").getByRole("link").first();
-  await expect(page.getByRole("tabpanel").getByRole("listitem").first()).toHaveCSS("animation-name", "home-game-arrive");
-  await firstCard.focus();
-  await expect(firstCard.locator(".motion-card-corners")).toHaveCSS("opacity", "1");
+  const panel = page.getByRole("tabpanel");
+  const secondStop = panel.getByRole("button").nth(1);
+  await secondStop.focus();
+  await secondStop.press("Space");
+  await expect(secondStop).toBeFocused();
+  await expect(secondStop).toHaveAttribute("aria-pressed", "true");
+  await expect(secondStop.locator(".wm-squirrel")).toHaveCSS("animation-name", "wm-hop");
+  await expect(panel.locator(".wm-art img")).toHaveCSS("animation-name", "wm-arrive");
 
   const phone = await browser.newContext({
     baseURL: new URL(page.url()).origin,
@@ -47,7 +51,7 @@ test("homepage motion follows keyboard and touch selection", async ({ browser, p
     await together.tap();
     await expect(together).toHaveAttribute("aria-selected", "true");
     await expect(mobile.locator(".home-game-tabs")).toHaveAttribute("data-tab", "together");
-    const bounds = await mobile.locator(".home-hero-action, .home-dashboard-entry-link, .home-destination").evaluateAll(controls =>
+    const bounds = await mobile.locator(".home-hero-action, .home-dashboard-entry-link, .home-destination, .wm-stop, .wm-play").evaluateAll(controls =>
       controls.every(el => {
         const { left, right } = el.getBoundingClientRect();
         return left >= 0 && right <= innerWidth;
@@ -97,7 +101,12 @@ test("the header underline and card feedback respect both motion preferences", a
   await challenge.click();
   await expect(challenge).toHaveAttribute("aria-selected", "true");
   await expect(challenge.locator("svg")).toHaveCSS("animation-name", "none");
-  await expect(page.getByRole("tabpanel").getByRole("listitem").first()).toHaveCSS("animation-name", "none");
+  const panel = page.getByRole("tabpanel");
+  const stop = panel.getByRole("button").nth(1);
+  await stop.click();
+  await expect(stop).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator(".wm-art img")).toHaveCSS("animation-name", "none");
+  await expect(stop.locator(".wm-squirrel")).toHaveCSS("animation-name", "none");
   await expect(shade).toBeHidden();
   await expect(underline).toBeVisible();
 });

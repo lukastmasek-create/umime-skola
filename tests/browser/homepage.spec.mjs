@@ -54,13 +54,22 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
       expect(bounds.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
     }
     const panel = page.getByRole("tabpanel");
-    await expect(panel.locator("a")).toHaveCount(4);
+    await expect(panel.getByRole("button")).toHaveCount(4);
+    await expect(panel.getByRole("link")).toHaveCount(1);
     const destinations = new Set();
     for (const key of ["play", "challenge", "together"]) {
       await page.locator(`#home-tab-${key}`).click();
       await expect(page.locator(`#home-tab-${key}`)).toHaveAttribute("aria-selected", "true");
       await expect(panel).toHaveAttribute("id", `home-panel-${key}`);
-      for (const href of await panel.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")))) destinations.add(href);
+      const stops = panel.getByRole("button");
+      await expect(stops).toHaveCount(4);
+      await expect(stops.first()).toHaveAttribute("aria-pressed", "true");
+      for (const stop of await stops.all()) {
+        await stop.click();
+        await expect(stop).toHaveAttribute("aria-pressed", "true");
+        await expect(panel.getByRole("button", { pressed: true })).toHaveCount(1);
+        destinations.add(await panel.getByRole("link").getAttribute("href"));
+      }
     }
     expect(destinations.size).toBe(10);
     expect(destinations.has(`/${locale}/unikovky`)).toBe(true);
@@ -80,7 +89,7 @@ for (const [locale, width] of [["cs", 320], ["cs", 360], ["cs", 390], ["cs", 128
     }
     // Measure real element edges: the shared page clips horizontal overflow.
     await page.locator("html").evaluate(el => { el.style.fontSize = "125%"; });
-    const overflow = await page.locator(".home-px a, .home-px button, .home-destination-copy").evaluateAll(elements => elements.filter(el => {
+    const overflow = await page.locator(".home-px a, .home-px button, .home-destination-copy, .wm-detail").evaluateAll(elements => elements.filter(el => {
       if (!el.getClientRects().length) return false;
       const rect = el.getBoundingClientRect();
       return rect.left < -1 || rect.right > innerWidth + 1 || el.scrollWidth > el.clientWidth + 2;

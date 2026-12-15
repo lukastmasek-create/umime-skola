@@ -79,13 +79,9 @@ Czech Christmas quiz (2026-12-04): every door carries one multiple-choice questi
 
 ## Homepage game lobby
 
-`HomeLobby.tsx` and `home-lobby-fantasy.css` own this section. Keep the cards separate from historical `.lobby-card` styles: the old broad card selectors caused text, controls and countdown overlaps. The new `.fantasy-*` classes are scoped to the lobby.
+The approved game map uses one large featured scene and four numbered route stops per Hry/Výzvy/Spolu tab. Desktop places the stops beside the featured scene; phones use a 2×2 rail above a full 3:2 illustration. Retain the original page backgrounds and each destination's existing text-free pixel artwork at `public/home/lobby/<key>-scene-v1.webp` (see `docs/LOBBY_ART.md`). Keep cream headings, navy layers and a raised game-colored action. The four quick links form a separate, compact shelf.
 
-Each of ten unique destinations has its own optimized scene at `public/home/lobby/<key>-scene-v1.webp`. See `docs/LOBBY_ART.md` for generation provenance. Art is decorative, text-free and separate from localized DOM text and working links. The four core games plus daily quiz, escape rooms, review, leaderboards, group play and shop all share one card component. Preserve every destination and locale prefix.
-
-Use navy panels from the homepage palette, readable cream titles and muted light descriptions, a narrow game-colored accent edge and raised colored link actions. Keep the pixel scenes crisp. Use Pixelify Sans titles and Onest body copy and restrained panel corners; do not turn titles into wooden plaques or descriptions into bordered parchment boxes. Each card is one accessible link with a visual action; never nest controls. Keep descriptions, countdowns and actions in normal document flow. Do not bake labels into images, add tape, reintroduce tiny repeated stickers, or use a single shared button for the section.
-
-The site's existing category and shop cards keep their established stationery treatment; this approval changes the game lobby only.
+Stops preview a destination without navigating or moving focus; the one featured action opens its existing localized route. Before hydration, all four stops are real links. Keep Hry/Výzvy/Spolu keyboard navigation, the `#hrat` anchor, both quiz countdowns, and all ten destinations. The selected stop has an underline and border as well as color. The squirrel hops once at the selected stop and the illustration settles after a selection; both motion controls disable the movement. Do not pan or replace the existing backgrounds. `HomeLobby.tsx` and `home-world-map.css` own this treatment; other routes retain their own styles.
 
 ## Site helper and footer (2026-12-14)
 

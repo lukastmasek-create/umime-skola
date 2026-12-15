@@ -9,12 +9,15 @@ for (const [locale, width] of [["en", 390], ["cs", 1280]]) {
 
     const games = page.locator(".home-games");
     await games.locator("#home-tab-challenge").click();
-    const daily = games.locator(`#home-panel-challenge a[href="/${locale}/denni-kviz"]`);
-    const title = await daily.locator(".home-destination-title").innerText();
-    const description = await daily.locator(".home-destination-description").innerText();
-    await expect(daily).toHaveAccessibleName(title);
+    const panel = games.getByRole("tabpanel");
+    const daily = panel.getByRole("link");
+    const title = await panel.getByRole("heading").innerText();
+    const description = await panel.locator(".wm-description").innerText();
+    await expect(daily).toHaveAttribute("href", `/${locale}/denni-kviz`);
+    await expect(daily).toHaveAccessibleName(`${locale === "cs" ? "Hrát" : "Play"} ${title}`);
     await expect(daily).toHaveAccessibleDescription(description);
-    await expect(daily.locator(".home-destination-clock")).toBeVisible();
+    await expect(panel.locator(".home-destination-clock")).toBeVisible();
+    await expect(panel.getByRole("button", { pressed: true })).toHaveAccessibleName(title);
 
     const refs = await games.locator(".home-destination").evaluateAll(links => links.flatMap(link =>
       ["aria-labelledby", "aria-describedby"].map(attr => {
@@ -22,7 +25,7 @@ for (const [locale, width] of [["en", 390], ["cs", 1280]]) {
         return { id, own: link.contains(id && document.getElementById(id)) };
       }),
     ));
-    expect(refs).toHaveLength(16);
+    expect(refs).toHaveLength(8);
     expect(refs.every(({ own }) => own)).toBe(true);
     expect(new Set(refs.map(({ id }) => id)).size).toBe(refs.length);
   });

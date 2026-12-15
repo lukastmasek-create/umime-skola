@@ -8,8 +8,8 @@ test("the initial document contains the lobby and its links before hydration", a
     const panel = lobby.getByRole("tabpanel");
     await expect(lobby.getByRole("heading", { name: "Co dnes zahrajeme?" })).toBeVisible();
     await expect(lobby.getByRole("tab", { selected: true })).toHaveText("Hry");
-    await expect(panel.getByRole("link")).toHaveCount(4);
-    await expect(panel.getByRole("link", { name: "Farma" })).toHaveAttribute("href", "/cs/stale-hry/farma");
+    await expect(panel.locator(".wm-stops").getByRole("link")).toHaveCount(4);
+    await expect(panel.locator(".wm-stops").getByRole("link", { name: "Farma" })).toHaveAttribute("href", "/cs/stale-hry/farma");
     await expect(lobby.locator(".home-game-shortcuts a")).toHaveCount(4);
     await expect(panel.locator("img").first()).toHaveAttribute("loading", "lazy");
   } finally {
@@ -23,7 +23,8 @@ test("lobby tabs switch the server-rendered default panel after hydration", asyn
   await page.addInitScript(() => localStorage.setItem("ush:cookie-notice:v1", String(Date.now())));
   await page.goto("/en");
   const lobby = page.locator(".home-games");
-  await expect(lobby.getByRole("tabpanel").locator("a")).toHaveCount(4);
+  await expect(lobby.getByRole("tabpanel").getByRole("button")).toHaveCount(4);
+  await expect(lobby.getByRole("tabpanel").getByRole("link")).toHaveCount(1);
   await expect(lobby.locator(".home-game-shortcuts .home-destination-clock > span")).toHaveText(/^\d{2}:\d{2}:\d{2}$/);
   const challenge = lobby.getByRole("tab", { name: "Challenges" });
   await challenge.click();

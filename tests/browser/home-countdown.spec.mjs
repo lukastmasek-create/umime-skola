@@ -21,7 +21,7 @@ for (const [locale, width] of [["cs", 390], ["de", 390], ["en", 1280]]) {
       await expect(timer).toHaveCSS("flex-wrap", "wrap");
       await expect(timer).toHaveAttribute("aria-live", "off");
       const fits = await timer.evaluate(el => {
-        const card = el.closest(".home-destination");
+        const card = el.closest(".home-destination, .wm-feature");
         const bounds = el.getBoundingClientRect();
         const digits = el.querySelector("span").getBoundingClientRect();
         const outer = card.getBoundingClientRect();

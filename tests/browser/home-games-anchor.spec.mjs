@@ -37,7 +37,7 @@ test("the existing Games fragment reaches the lobby without JavaScript", async (
     const heading = lobby.getByRole("heading", { level: 2, name: "What shall we play today?" });
     await expect(heading).toBeInViewport({ ratio: 1 });
     await expect(heading).toHaveAttribute("id", "hrat");
-    await expect(lobby.getByRole("tabpanel").getByRole("link")).toHaveCount(4);
+    await expect(lobby.getByRole("tabpanel").locator(".wm-stops").getByRole("link")).toHaveCount(4);
   } finally {
     await page.close();
   }
