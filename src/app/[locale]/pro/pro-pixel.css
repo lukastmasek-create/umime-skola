@@ -1,17 +1,51 @@
 :root .pro-pixel-page {
-  --ps-display: var(--font-heading);
+  /* Keep the pixel artwork, but use the locale’s Onest stack even for prices. */
+  --ps-display: var(--font-copy, system-ui);
   --ps-edge: #557497;
-  --pro-muted: #bbcae2;
+  --pro-muted: #cad7ec;
   background: #0c142c;
   color: #edf3ff;
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--ps-display), sans-serif;
 }
 
-.pro-pixel-page :is(button, input, .btn-bouncy) { font-family: inherit; }
+.pro-pixel-page :is(button, input, .btn-bouncy) { font-family: var(--ps-display), sans-serif; }
+.pro-pixel-page :is(h1, h2, h3) {
+  font-family: var(--ps-display), sans-serif;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  overflow-wrap: anywhere;
+}
+:root .pro-pixel-page .ps-intro h1 {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -.025em;
+}
+.pro-pixel-page .pro-storefront { --ps-muted: #c7d7ef; }
+.pro-pixel-page :is(.ps-subtitle, .ps-tier-subtitle, .ps-perks, .ps-feature-title) {
+  line-height: 1.55;
+}
+.pro-pixel-page :is(.ps-tier-inner, .ps-summary-inner, .ps-feature > span, .ps-intro > div) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .pro-pixel-page :is(a, button):focus-visible { outline: 3px solid #ffdb70; outline-offset: 4px; }
 .pro-pixel-page .ps-button-gold:focus-visible { outline: 0; }
-.pro-pixel-page .ps-eyebrow, .pro-pixel-page .ps-summary-label { letter-spacing: .12em; }
-.pro-pixel-page .ps-tier h2 { text-transform: none; }
+.pro-pixel-page .ps-eyebrow, .pro-pixel-page .ps-summary-label { letter-spacing: .075em; }
+.pro-pixel-page .ps-plans .ps-tier h2 {
+  font-size: clamp(1.35rem, 3.2cqi, 1.8rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  text-transform: none;
+}
+.pro-pixel-page .ps-tier-price strong { font-weight: 800; }
+.pro-pixel-page .ps-tier-price p > * { max-width: 100%; }
+@container pro-plans (width < 33rem) {
+  .pro-pixel-page .ps-cards { grid-template-columns: minmax(0, 1fr); }
+  .pro-pixel-page .ps-plans .ps-tier h2 { font-size: 1.65rem; }
+  .pro-pixel-page .ps-tier-price p > * { white-space: normal; }
+}
+.pro-pixel-page .ps-selected { max-width: calc(100% - 24px); }
 .pro-pixel-page .ps-feature-title { font-size: 1rem; }
 
 .pro-details {
@@ -97,24 +131,7 @@
 }
 
 .pro-pixel-icon { flex: none; image-rendering: pixelated; }
-.pro-pixel-page .pro-tool:focus-visible { background-color: #ffdb70; outline: 0; }
-
-@media (hover: hover) and (pointer: fine) {
-  .pro-tool:hover { background-color: #75dff0; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="off"]) .pro-tool { transition: translate var(--motion-fast, 180ms) var(--motion-ease, ease-out); }
-  :root:not([data-motion="off"]) .pro-card-top > span {
-    transition: translate var(--motion-fast, 180ms) var(--motion-ease, ease-out);
-  }
-  :root:not([data-motion="off"]) .pro-tool:focus-visible .pro-card-top > span { translate: 2px -2px; }
-  :root:not([data-motion="off"]) .pro-tool:active { translate: 0 1px; transition-duration: .08s; }
-  @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) .pro-tool:hover:not(:active) { translate: 0 -3px; }
-    :root:not([data-motion="off"]) .pro-tool:hover .pro-card-top > span { translate: 2px -2px; }
-  }
-}
+.pro-pixel-page .pro-tool:focus-visible { outline: 0; }
 
 .pro-compare-options {
   display: grid;
@@ -142,4 +159,118 @@
 
 @media (max-width: 520px) {
   .pro-card-grid { grid-template-columns: 1fr; }
+}
+
+/* A stepped two-tone edge around the existing plan artwork. The selected
+   badge and gold action remain distinct from the transient hover treatment. */
+.pro-pixel-page .ps-tier,
+.pro-pixel-page .pro-tool {
+  --halo: #bf9aff;
+  --rim: #865ecb;
+  background: linear-gradient(130deg, var(--halo), var(--rim) 32%, #334468 68%, var(--halo));
+}
+.pro-pixel-page .ps-tier-family,
+.pro-pixel-page .pro-tool:nth-child(3n + 2) {
+  --halo: #66edff;
+  --rim: #318ea4;
+}
+.pro-pixel-page .ps-tier-school,
+.pro-pixel-page .pro-tool:nth-child(3n) {
+  --halo: #ffd879;
+  --rim: #bd803c;
+}
+.pro-pixel-page .ps-tier.is-selected {
+  --halo: #64f7ff;
+  background: linear-gradient(130deg, #edffff, var(--ps-cyan) 24%, #26b7d8 70%, #aaffff);
+}
+.pro-pixel-page .ps-tier-inner {
+  background: radial-gradient(ellipse 75% 44% at 50% 12%, color-mix(in srgb, var(--halo) 14%, transparent), transparent),
+              linear-gradient(140deg, #101c38, #09152e);
+}
+.pro-pixel-page .ps-tier.is-selected .ps-tier-inner {
+  box-shadow: inset 0 0 30px #1ae7ff25;
+}
+.pro-pixel-page .ps-perks li::before {
+  width: 5px;
+  height: 5px;
+  top: .6em;
+  background: var(--halo);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--halo) 55%, transparent);
+}
+.pro-pixel-page .ps-feature.is-on {
+  border-color: #77f6ff;
+  box-shadow: inset 0 0 14px #3aeeff1a, 0 0 12px #38dfff25;
+}
+.pro-pixel-page .ps-tier:focus-within,
+.pro-pixel-page .pro-tool:focus-visible { background: #ffe083; }
+.pro-pixel-page .pro-tool:focus-visible .pro-frame-inner {
+  box-shadow: inset 0 0 0 3px #ffe083;
+}
+.pro-pixel-page .ps-button:enabled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(112deg, transparent 34%, #fff8 50%, transparent 66%);
+  background-size: 320% 100%;
+  background-position: 100% 0;
+}
+@keyframes pro-action-shine {
+  0% { opacity: 0; background-position: 100% 0; }
+  25%, 65% { opacity: .63; }
+  100% { opacity: 0; background-position: 0 0; }
+}
+@keyframes pro-charge {
+  from { box-shadow: inset 0 0 0 transparent; }
+  36% { box-shadow: inset 0 0 40px color-mix(in srgb, var(--halo) 38%, transparent); }
+  to { box-shadow: inset 0 0 22px color-mix(in srgb, var(--halo) 18%, transparent); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .pro-pixel-page .ps-tier:hover:not(:focus-within),
+  .pro-pixel-page .pro-tool:hover:not(:focus-visible) { background: var(--halo); }
+  .pro-pixel-page .ps-feature:hover,
+  .pro-pixel-page .ps-button-outline:enabled:hover {
+    border-color: #86faff;
+    box-shadow: 0 0 16px #47edfa4d, inset 0 0 12px #47edfa24;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :root:not([data-motion="off"]) .pro-pixel-page {
+    --pro-spring: cubic-bezier(.17,.8,.25,1.42);
+  }
+  :root:not([data-motion="off"]) .pro-pixel-page :is(.ps-tier, .pro-tool, .ps-feature, .ps-world, .pro-card-top > span, .pro-pixel-icon) {
+    transition: translate .24s var(--pro-spring), scale .3s var(--pro-spring), filter .24s ease-out,
+                border-color .16s, background-color .16s, box-shadow .22s;
+  }
+  :root:not([data-motion="off"]) .pro-pixel-page :is(.ps-tier, .pro-tool):hover {
+    translate: 0 -6px;
+  }
+  :root:not([data-motion="off"]) .pro-pixel-page .ps-tier:hover .ps-world {
+    translate: 0 -5px;
+    scale: 1.08;
+    filter: drop-shadow(0 0 11px color-mix(in srgb, var(--halo) 58%, transparent));
+  }
+  :root:not([data-motion="off"]) .pro-pixel-page :is(.ps-tier:hover .ps-tier-inner, .pro-tool:hover .pro-frame-inner) {
+    animation: pro-charge .52s ease-out both;
+  }
+  :root:not([data-motion="off"]) .pro-pixel-page .ps-feature:hover { translate: 0 -3px; }
+  :root:not([data-motion="off"]) .pro-pixel-page :is(.pro-tool, .ps-feature):hover .pro-pixel-icon {
+    scale: 1.15;
+    filter: drop-shadow(0 0 6px var(--halo, #47edfa));
+  }
+  :root:not([data-motion="off"]) .pro-pixel-page .pro-tool:hover .pro-card-top > span { translate: 4px -4px; }
+  :root:not([data-motion="off"]) .pro-pixel-page .ps-button:enabled:hover::before {
+    animation: pro-action-shine .51s ease-out;
+  }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pro-pixel-page .ps-button:enabled:is(:hover, :active) { transform: none; }
+}
+:root[data-motion="off"] .pro-pixel-page .ps-button:enabled:is(:hover, :active) { transform: none; }
+@media (forced-colors: active) {
+  .pro-pixel-page :is(.pro-tool, .ps-button-gold):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: -6px;
+  }
 }
