@@ -10,6 +10,7 @@ export type HomeLobbyText = {
   promoCta: string;
   endsIn: string;
   playBtn: string;
+  scene: { prev: string; next: string; pause: string; resume: string };
   quickTitle: string;
   quick: { label: string; key: string }[];
   games: Record<string, { name: string; tag: string }>;
@@ -24,6 +25,7 @@ const cs: HomeLobbyText = {
   promoCta: "Spustit kvíz",
   endsIn: "Končí za",
   playBtn: "Hrát",
+  scene: { prev: "Předchozí náhled", next: "Další náhled", pause: "Pozastavit animaci", resume: "Přehrát animaci" },
   quickTitle: "Rychlé odkazy",
   quick: [
     { key: "daily", label: "Denní kvíz" },
@@ -54,6 +56,7 @@ const en: HomeLobbyText = {
   promoCta: "Start the quiz",
   endsIn: "Ends in",
   playBtn: "Play",
+  scene: { prev: "Previous preview", next: "Next preview", pause: "Pause animation", resume: "Resume animation" },
   quickTitle: "Quick links",
   quick: [
     { key: "daily", label: "Daily quiz" },
@@ -84,6 +87,7 @@ const de: HomeLobbyText = {
   promoCta: "Quiz starten",
   endsIn: "Endet in",
   playBtn: "Spielen",
+  scene: { prev: "Vorherige Vorschau", next: "Nächste Vorschau", pause: "Animation anhalten", resume: "Animation fortsetzen" },
   quickTitle: "Schnellzugriff",
   quick: [
     { key: "daily", label: "Tagesquiz" },
@@ -114,6 +118,7 @@ const ru: HomeLobbyText = {
   promoCta: "Начать викторину",
   endsIn: "Закончится через",
   playBtn: "Играть",
+  scene: { prev: "Предыдущий обзор", next: "Следующий обзор", pause: "Приостановить анимацию", resume: "Продолжить анимацию" },
   quickTitle: "Быстрые ссылки",
   quick: [
     { key: "daily", label: "Викторина дня" },
@@ -144,6 +149,7 @@ const uk: HomeLobbyText = {
   promoCta: "Почати вікторину",
   endsIn: "Закінчиться через",
   playBtn: "Грати",
+  scene: { prev: "Попередній перегляд", next: "Наступний перегляд", pause: "Призупинити анімацію", resume: "Відновити анімацію" },
   quickTitle: "Швидкі посилання",
   quick: [
     { key: "daily", label: "Щоденна вікторина" },
@@ -174,6 +180,7 @@ const ja: HomeLobbyText = {
   promoCta: "クイズを始める",
   endsIn: "終了まで",
   playBtn: "プレイ",
+  scene: { prev: "前のプレビュー", next: "次のプレビュー", pause: "アニメーションを一時停止", resume: "アニメーションを再開" },
   quickTitle: "クイックリンク",
   quick: [
     { key: "daily", label: "デイリークイズ" },
@@ -204,6 +211,7 @@ const es: HomeLobbyText = {
   promoCta: "Empezar el test",
   endsIn: "Termina en",
   playBtn: "Jugar",
+  scene: { prev: "Vista previa anterior", next: "Vista previa siguiente", pause: "Pausar animación", resume: "Reanudar animación" },
   quickTitle: "Enlaces rápidos",
   quick: [
     { key: "daily", label: "Test diario" },
@@ -234,6 +242,7 @@ const fr: HomeLobbyText = {
   promoCta: "Lancer le quiz",
   endsIn: "Se termine dans",
   playBtn: "Jouer",
+  scene: { prev: "Aperçu précédent", next: "Aperçu suivant", pause: "Mettre l’animation en pause", resume: "Reprendre l’animation" },
   quickTitle: "Accès rapides",
   quick: [
     { key: "daily", label: "Quiz du jour" },
