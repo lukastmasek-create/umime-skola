@@ -158,10 +158,9 @@
   .sc-bar { grid-column: 2; }
 }
 
-/* Hover light and sheen sit above the card face without affecting its layout. */
-.sc-in::before, .sc-in::after { content: ""; position: absolute; pointer-events: none; opacity: 0; }
+/* A stationary highlight lifts the card face without affecting its layout. */
+.sc-in::before { content: ""; position: absolute; pointer-events: none; opacity: 0; }
 .sc-in::before { inset: 0; z-index: 3; background: radial-gradient(circle 110px at 50% 35%, #ffffff29, transparent 70%); }
-.sc-in::after { z-index: 3; inset: -20% auto -20% 0; width: 40%; transform: translateX(-160%) skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent); }
 .sc-pad {
   position: absolute;
   left: 50%; bottom: 12px;
@@ -190,7 +189,6 @@
   :root:not([data-motion="off"]) .sc-in::before,
   :root:not([data-motion="off"]) .sc-glow { transition: opacity var(--dur-fast) var(--ease-out); }
   :root:not([data-motion="off"]) .sc-card:is(:focus-visible, [data-tilting]:hover) .sc-in::before { opacity: 1; }
-  :root:not([data-motion="off"]) .sc-card:is(:focus-visible, [data-tilting]:hover) .sc-in::after { animation: sc-sheen 340ms var(--ease-out); }
 
   :root:not([data-motion="off"]) .sc-icon { transition: transform var(--dur-fast) var(--ease-out); }
   :root:not([data-motion="off"]) .sc-card:is(:focus-visible, [data-tilting]:hover) .sc-icon { transform: translateY(-3px) scale(1.06); }
@@ -199,6 +197,5 @@
 }
 
 @keyframes sc-rise { from { opacity: 0; translate: 0 18px; scale: 0.92; } to { opacity: 1; translate: 0 0; scale: 1; } }
-@keyframes sc-sheen { from { transform: translateX(-160%) skewX(-18deg); opacity: 1; } to { transform: translateX(420%) skewX(-18deg); opacity: 1; } }
 @keyframes sc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes sc-burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(120deg); opacity: 0; } }

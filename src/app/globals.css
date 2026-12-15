@@ -1382,14 +1382,6 @@ a:hover .eco-ico,
     box-shadow: 0 4px 0 var(--shadow-ink), 0 0 0 14px rgba(124, 108, 255, 0);
   }
 }
-@keyframes btn-shine {
-  from {
-    transform: translateX(-130%) skewX(-20deg);
-  }
-  to {
-    transform: translateX(260%) skewX(-20deg);
-  }
-}
 @keyframes icon-wiggle {
   0%,
   100% {
@@ -1504,25 +1496,12 @@ a:hover .eco-ico,
   animation: aurora-drift 16s ease-in-out infinite;
 }
 
-/* Hlavní tlačítko: jemný puls a lesk při najetí */
+/* Hlavní tlačítko: jemný puls. */
 .btn-cta {
   position: relative;
   overflow: hidden;
   animation: cta-pulse 2.8s ease-out infinite;
 }
-.btn-cta::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  transform: translateX(-130%) skewX(-20deg);
-  pointer-events: none;
-}
-.btn-cta:hover::after {
-  animation: btn-shine 0.8s ease;
-}
-
 .space-page .btn-bouncy,
 .space-page .card {
   transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
@@ -4241,22 +4220,6 @@ button.town3d-chip[aria-pressed="true"] { background: #ffd24d; color: #1b1840; }
   to { width: 0%; }
 }
 
-/* Tlačítko, které při najetí zaplaví žlutá tečka (hlavní výzvy na úvodní stránce). Nemění rozložení. */
-.btn-dot {
-  background-image: radial-gradient(circle closest-side, var(--accent-yellow) 98%, transparent 100%);
-  background-repeat: no-repeat;
-  background-size: 8px 8px;
-  background-position: left 11px center;
-  transition: background-size 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), background-position 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s, transform 0.12s ease, box-shadow 0.12s ease;
-}
-.btn-dot:hover, .btn-dot:focus-visible {
-  background-size: 900px 900px;
-  background-position: left calc(11px - 450px) center;
-  color: #16132b;
-}
-@media (prefers-reduced-motion: reduce) { .btn-dot { transition: none; } }
-:root[data-motion="off"] .btn-dot { transition: none; }
-
 /* Rozbalovací karty (Pro, O nás) */
 .xc {
   position: relative;
@@ -4518,21 +4481,7 @@ button.town3d-chip[aria-pressed="true"] { background: #ffd24d; color: #1b1840; }
   filter: blur(34px);
   animation: market-glow 3.2s ease-in-out infinite;
 }
-.market-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -60%;
-  width: 45%;
-  pointer-events: none;
-  z-index: 2;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  transform: skewX(-18deg);
-}
-.market-card:hover::after { animation: market-sweep 0.9s ease-out; }
 @keyframes market-glow { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.35) translate(-10px, 10px); opacity: 1; } }
-@keyframes market-sweep { from { left: -60%; } to { left: 130%; } }
 .market-card > * { position: relative; z-index: 1; }
 /* Při najetí výrazný skok, náklon a zvětšení; ilustrace se natáčí a nadskočí. */
 .market-card:hover { transform: translateY(-12px) rotate(-2deg) scale(1.04); box-shadow: 0 28px 44px -16px rgba(0, 0, 0, 0.8), 0 0 0 3px rgba(255, 255, 255, 0.35); }
@@ -4561,7 +4510,7 @@ button.town3d-chip[aria-pressed="true"] { background: #ffd24d; color: #1b1840; }
 .market-btn-alt:hover:not(:disabled) { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.2); }
 .market-btn:focus-visible, .market-card button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  .market-card, .market-card::before, .market-card::after, .market-btn, .market-card > div:first-child > div { animation: none !important; transition: none !important; }
+  .market-card, .market-card::before, .market-btn, .market-card > div:first-child > div { animation: none !important; transition: none !important; }
   .market-card:hover, .market-btn:hover:not(:disabled) { transform: none; }
 }
 
@@ -4966,7 +4915,7 @@ a.gcard:hover .gcard-chip { transform: rotate(-45deg) scale(1.08); background: v
   box-shadow: 7px 9px 0 rgba(8, 8, 24, 0.55);
 }
 .pcard-in {
-  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%;
+  --rx: 0deg; --ry: 0deg;
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
   padding: 22px 26px 126px; border-radius: 22px; border: 2px solid var(--ink);
   background: color-mix(in srgb, var(--ac) 15%, #1b1a30);
@@ -5087,13 +5036,11 @@ a.gcard:hover .gcard-chip { transform: rotate(-45deg) scale(1.08); background: v
 .hang-in {
   position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr; align-items: center; gap: 8px;
   min-height: 340px; border-radius: 26px; border: 2px solid var(--ink); padding: 40px 26px 112px;
-  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%;
+  --rx: 0deg; --ry: 0deg;
   background: radial-gradient(80% 70% at 78% 18%, color-mix(in srgb, var(--ac) 16%, transparent), transparent 70%), color-mix(in srgb, var(--ac) 7%, #0c0b1c);
   transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 0.18s ease-out;
 }
-.hang-sheen { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.09), transparent 55%); }
-.hang-in:hover .hang-sheen { opacity: 1; }
 /* paralaxa: každá vrstva se za kurzorem posouvá jinak (--px / --py jsou -1..1) */
 .hang-badge { translate: calc(var(--px, 0) * 7px) calc(var(--py, 0) * 7px); }
 .hang-feed { translate: calc(var(--px, 0) * 3px) calc(var(--py, 0) * 3px); }
@@ -5355,19 +5302,11 @@ a.gcard:hover .gcard-chip { transform: rotate(-45deg) scale(1.08); background: v
 :root[data-motion="off"] :is(.pcard-shop-img, .pcard-buy, .pcard-sticker) { transition: none; }
 :root[data-motion="off"] .pcard:hover .pcard-sticker { transform: none; }
 
-/* ===== Karty pro žáky: vjezd, rostoucí sloupečky, světlo za kurzorem ===== */
+/* ===== Karty pro žáky: vjezd, rostoucí sloupečky ===== */
 .gcard-live {
-  --mx: 50%;
-  --my: 0%;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
   will-change: transform;
 }
-.gcard-glow {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--ga) 30%, transparent), transparent 70%);
-  transition: opacity 0.4s ease;
-}
-a.gcard-live:hover .gcard-glow, a.gcard-live:focus-visible .gcard-glow { opacity: 1; }
 a.gcard-live:hover { transform: translateY(-6px) scale(1.012); }
 a.gcard-live:active { transform: translateY(-2px) scale(0.99); transition-duration: 0.12s; }
 a.gcard-live:focus-visible { outline: 2px solid var(--ga); outline-offset: 3px; }
@@ -5405,13 +5344,12 @@ a.gcard-live:hover .gcard-bars i.is-hi { background: var(--ga); }
 /* Celé bloky obsahu řídí ScrollFade (průhlednost a posun přes inline styly): vlastní vjezdy je nepřebijí */
 [data-sf] { animation: none !important; transition-property: color, background-color, border-color, box-shadow, filter; }
 @media (prefers-reduced-motion: reduce) {
-  .gcard-live, .gcard-live .gcard-title, .gcard-live .gcard-chip, .gcard-live .gcard-bars i, .gcard-glow { transition: none; }
+  .gcard-live, .gcard-live .gcard-title, .gcard-live .gcard-chip, .gcard-live .gcard-bars i { transition: none; }
   a.gcard-live:hover, a.gcard-live:active, a.gcard-live:hover .gcard-title, a.gcard-live:hover .gcard-bars i { transform: none; }
 }
 
 /* Statické karty (učitelé): stejný hover jako u odkazů */
 .gcard-live.gcard-hover:hover { transform: translateY(-6px) scale(1.012); }
-.gcard-live.gcard-hover:hover .gcard-glow { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .gcard-live.gcard-hover:hover { transform: none; }
 }
@@ -5431,7 +5369,6 @@ a.gcard-live:hover .gcard-bars i.is-hi { background: var(--ga); }
 .gc-item:nth-child(odd) .gcard-live { --cr: -0.6deg; }
 .gc-item:nth-child(even) .gcard-live { --cr: 0.6deg; }
 .gcard-live.gcard-on { background: color-mix(in srgb, var(--ga) 24%, #1b1a30); border-color: var(--ga); }
-.gcard-glow { display: none; }
 /* lepicí páska přes horní okraj ilustrace; je uvnitř karty, protože pseudoelement na <li> se ve sloupcích
    (zaci) objevoval na dně sousedního sloupce, a karta musí mít overflow hidden kvůli break-inside: avoid */
 .gcard-live::before {
@@ -6056,18 +5993,6 @@ a.gcard-live:hover .sv-halo { transform: scale(1.12); opacity: 0.22; }
   translate: 0 -8px;
   rotate: -0.6deg;
   box-shadow: 0 20px 40px -18px rgba(41, 224, 192, 0.45), 0 0 0 1px rgba(41, 224, 192, 0.25);
-}
-
-/* 3) Tlačítka: přejíždějící lesk */
-.space-page .btn-primary {
-  background-image: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.35) 50%, transparent 62%);
-  background-size: 260% 100%;
-  background-color: var(--brand-fill);
-  animation: btn-sheen 3.6s linear infinite;
-}
-@keyframes btn-sheen {
-  0% { background-position: 120% 0; }
-  100% { background-position: -120% 0; }
 }
 
 @media (max-width: 640px) {
@@ -7207,17 +7132,6 @@ a[class*="rounded-full"], button[class*="rounded-full"], span[class*="rounded-fu
 :root[data-motion="off"] .home-skel { animation: none !important; }
 
 /* ===== Homepage FX (HomeFx.tsx): jiskry, 3D náklon, holo karty, pás předmětů ===== */
-/* Pixelová jiskra: hranatá, bez rozmazání. Vyletí (dx, dy), pak gravitací spadne (fall) a plynule zhasne. */
-.fx-spark {
-  position: fixed; z-index: 60; width: var(--s, 4px); height: var(--s, 4px); margin: calc(var(--s, 4px) / -2) 0 0 calc(var(--s, 4px) / -2); pointer-events: none;
-  background: var(--c); box-shadow: 0 0 0 1px rgba(7, 10, 28, 0.6);
-  animation: fx-spark-x 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) forwards, fx-spark-y 0.85s cubic-bezier(0.5, -0.6, 0.9, 0.6) forwards, fx-spark-fade 0.85s ease-out forwards;
-}
-@keyframes fx-spark-x { to { translate: var(--dx) 0; } }
-/* záporné y1 v křivce = jiskra nejdřív vyskočí nahoru, pak spadne */
-@keyframes fx-spark-y { to { transform: translateY(var(--fall)); } }
-@keyframes fx-spark-fade { 0%, 35% { opacity: 0.95; scale: 1; } 100% { opacity: 0; scale: 0.35; } }
-
 /* Magnetický posun hlavních výzev z HomeFx (oddělený od hover/active vlastnosti translate) */
 .space-page :is(.btn-cta, .fx-magnet).fx-mag-on {
   transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) !important;
@@ -7229,20 +7143,7 @@ a[class*="rounded-full"], button[class*="rounded-full"], span[class*="rounded-fu
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0) !important;
   transition: translate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.3s ease !important;
 }
-.space-page .fx-tilt-hot { background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.09), transparent 45%); }
-.space-page .rp-paper.fx-tilt-hot { background-image: none; }
 
-/* Hromádka karet: holografický odlesk sleduje kurzor a při najetí přejede lesk. */
-.pcard-in::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; mix-blend-mode: screen;
-  background:
-    radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.28), transparent 42%),
-    linear-gradient(115deg, transparent 30%, rgba(143, 208, 255, 0.22) 45%, rgba(255, 143, 208, 0.22) 55%, transparent 70%);
-  background-size: 100% 100%, 250% 100%;
-  background-position: 0 0, 120% 0;
-  transition: opacity 0.3s ease, background-position 0.9s ease;
-}
-.pcard:hover .pcard-in::after, .pcard:focus-visible .pcard-in::after { opacity: 1; background-position: 0 0, -20% 0; }
 .pcard:hover .pcard-icon { animation: fx-icon-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes fx-icon-pop { 40% { transform: scale(1.14) rotate(-6deg); } 70% { transform: scale(0.96) rotate(3deg); } }
 
@@ -7296,11 +7197,9 @@ a[class*="rounded-full"], button[class*="rounded-full"], span[class*="rounded-fu
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-spark { display: none; }
   .hero-halo, .space-page .gradient-hero .neon-hl, .mq-track, .space-page .lobby-panel::before, .pcard:hover .pcard-icon { animation: none !important; }
   .mq { overflow-x: auto; }
 }
-:root[data-motion="off"] .fx-spark { display: none; }
 :root[data-motion="off"] :is(.hero-halo, .mq-track, .space-page .lobby-panel::before, .space-page .gradient-hero .neon-hl) { animation: none !important; }
 :root[data-motion="off"] .mq { overflow-x: auto; }
 

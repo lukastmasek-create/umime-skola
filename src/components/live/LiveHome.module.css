@@ -364,34 +364,20 @@
     transition: translate var(--dur-base) var(--ease-spring);
   }
   :global(:root:not([data-motion="off"])) .modeEmblem { transition: scale var(--dur-base) var(--ease-out); }
-  :global(:root:not([data-motion="off"])) .modeArt::after {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(110deg, transparent 30%, #fff8df40 50%, transparent 70%);
-    translate: -100% 0;
-    pointer-events: none;
-    content: "";
-  }
   :global(:root:not([data-motion="off"])) :is(.modeAction span, .primary svg) { transition: translate var(--dur-fast) var(--ease-out); }
   :global(:root:not([data-motion="off"])) .modeLink:focus-visible .steppedFace { translate: 0 var(--lift-md); }
   :global(:root:not([data-motion="off"])) .modeLink:focus-visible .modeEmblem { scale: 1.075; }
-  :global(:root:not([data-motion="off"])) .modeLink:focus-visible .modeArt::after { animation: plaza-sheen var(--dur-sheen) var(--ease-out); }
   :global(:root:not([data-motion="off"])) .setsLink:focus-visible { translate: 0 var(--lift-sm); }
   :global(:root:not([data-motion="off"])) :is(.modeLink:focus-visible .modeAction span, .primary:focus-visible svg) { translate: 3px 0; }
   @media (hover: hover) and (pointer: fine) {
     :global(:root:not([data-motion="off"])) .modeLink:hover .steppedFace { translate: 0 var(--lift-md); }
     :global(:root:not([data-motion="off"])) .modeLink:hover .modeEmblem { scale: 1.075; }
-    :global(:root:not([data-motion="off"])) .modeLink:hover .modeArt::after { animation: plaza-sheen var(--dur-sheen) var(--ease-out); }
     :global(:root:not([data-motion="off"])) .setsLink:hover { translate: 0 var(--lift-sm); }
     :global(:root:not([data-motion="off"])) :is(.modeLink:hover .modeAction span, .primary:not(:disabled):hover svg) { translate: 3px 0; }
   }
   :global(:root:not([data-motion="off"])) :is(.modeLink:active .steppedFace, .setsLink:active) { translate: 0 var(--press-y); }
 }
 
-@keyframes plaza-sheen {
-  to { translate: 100% 0; }
-}
 @keyframes plaza-enter {
   from { opacity: .75; translate: 0 5px; }
 }

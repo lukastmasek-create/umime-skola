@@ -236,18 +236,6 @@
     0 calc(100% - var(--s) * 2), 0 calc(var(--s) * 2), var(--s) calc(var(--s) * 2), var(--s) var(--s), calc(var(--s) * 2) var(--s)
   );
 }
-.kc-card::after { /* diagonal sheen that sweeps across on hover */
-  content: "";
-  position: absolute;
-  inset: -20% auto -20% 0;
-  width: 40%;
-  transform: translateX(-150%) skewX(-18deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
 /* scene area with glow behind the icon */
 .kc-art {
   position: relative;
@@ -362,16 +350,11 @@
   @media (hover: hover) and (pointer: fine) {
     :root:not([data-motion="off"]) .kc-templates:hover:not(:active) { transform: translateY(-2px); }
     :root:not([data-motion="off"]) .kc-slot:hover .kc-card { transform: translateY(-4px); }
-    :root:not([data-motion="off"]) .kc-slot:hover .kc-card::after { animation: kc-sheen 320ms var(--ease-out); }
     :root:not([data-motion="off"]) .kc-slot:hover .kc-icon { scale: 1.07; }
     :root:not([data-motion="off"]) .kc-slot:hover .kc-pad { transform: scale(.88); }
     :root:not([data-motion="off"]) .kc-slot:hover .kc-go { transform: translateX(3px); }
   }
   :root:not([data-motion="off"]) .kc-slot .kc-card:active { transform: translateY(2px); transition-duration: 80ms; }
-}
-@keyframes kc-sheen {
-  from { opacity: .8; transform: translateX(-150%) skewX(-18deg); }
-  to { opacity: 0; transform: translateX(300%) skewX(-18deg); }
 }
 
 /* tablet: two columns with a gentle stagger instead of tall stairs */

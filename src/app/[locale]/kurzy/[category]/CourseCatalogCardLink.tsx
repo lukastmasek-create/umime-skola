@@ -92,7 +92,6 @@ export function CourseCatalogCardLink({ href, children }: { href: string; childr
         <span className="course-paper-ripple" />
       </span>
       {children}
-      <span className="course-paper-light" aria-hidden="true" />
     </Link>
   );
 }

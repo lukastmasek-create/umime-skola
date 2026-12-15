@@ -294,7 +294,7 @@
   :root:not([data-motion="off"]) .sw-sample-option[data-tilting] { will-change: transform; }
   :root:not([data-motion="off"]) .sw-sample-option:is(:focus-visible, [data-tilting]:hover) { translate: 0 -2px; }
   :root:not([data-motion="off"]) .sw-sample-option:active:not(:disabled) { translate: 0 1px; scale: .98; }
-  .sw-sample-option::before, .sw-sample-option::after {
+  .sw-sample-option::before {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -303,17 +303,10 @@
     content: "";
   }
   .sw-sample-option::before {
-    background: radial-gradient(120px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--sw-answer-accent) 25%, transparent), transparent 75%);
-  }
-  .sw-sample-option::after {
-    background: linear-gradient(105deg, transparent 38%, #ffffff29 50%, transparent 62%);
+    background: radial-gradient(120px at 50% 35%, color-mix(in srgb, var(--sw-answer-accent) 25%, transparent), transparent 75%);
   }
   :root:not([data-motion="off"]) .sw-sample-option::before { transition: opacity var(--dur-base) var(--ease-out); }
   :root:not([data-motion="off"]) .sw-sample-option:is(:focus-visible, [data-tilting]:hover)::before { opacity: 1; }
-  :root:not([data-motion="off"]) .sw-sample-option:is(:focus-visible, [data-tilting]:hover)::after {
-    opacity: 1;
-    animation: sw-sheen var(--dur-sheen) var(--ease-out) both;
-  }
   :root:not([data-motion="off"]) .sw-sample-ripple {
     position: absolute;
     inset: 0;
@@ -333,7 +326,7 @@
     background: radial-gradient(circle closest-side,
       color-mix(in srgb, var(--sw-answer-accent) 38%, transparent), transparent 72%,
       color-mix(in srgb, var(--sw-answer-accent) 65%, transparent) 82%, transparent 94%);
-    animation: sw-sample-ripple var(--dur-sheen) var(--ease-out) both;
+    animation: sw-sample-ripple var(--dur-feedback) var(--ease-out) both;
   }
   .sw-sample-ripple::after {
     inset: 1px;

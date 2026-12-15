@@ -38,7 +38,6 @@ export function ConfirmUnsaved({
           aria-describedby="wd-confirm-desc"
           onCloseAutoFocus={onCloseAutoFocus}
         >
-          <span className="sx-frame-sweep" aria-hidden="true" />
           <div className="sx-frame-body wd-confirm-body">
             <Dialog.Title className="sx-title">{w.confirmTitle}</Dialog.Title>
             <Dialog.Description id="wd-confirm-desc" className="sx-muted wd-confirm-copy">{w.confirmBody}</Dialog.Description>

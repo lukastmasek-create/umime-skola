@@ -14,21 +14,18 @@ export function HangPanel({ children }: { children: ReactNode }) {
     const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
     el.style.setProperty("--rx", `${(0.5 - py) * 7}deg`);
     el.style.setProperty("--ry", `${(px - 0.5) * 9}deg`);
-    el.style.setProperty("--gx", `${px * 100}%`);
-    el.style.setProperty("--gy", `${py * 100}%`);
     el.style.setProperty("--px", ((px - 0.5) * 2).toFixed(3));
     el.style.setProperty("--py", ((py - 0.5) * 2).toFixed(3));
   };
   const leave = () => {
     const el = inner.current;
-    ["--rx", "--ry", "--gx", "--gy", "--px", "--py"].forEach((p) => el?.style.removeProperty(p));
+    ["--rx", "--ry", "--px", "--py"].forEach((p) => el?.style.removeProperty(p));
   };
 
   return (
     <div className="hang-panel reveal mx-auto max-w-5xl">
       <div ref={inner} className="hang-in" onPointerMove={move} onPointerLeave={leave}>
         {children}
-        <span className="hang-sheen" aria-hidden />
       </div>
     </div>
   );

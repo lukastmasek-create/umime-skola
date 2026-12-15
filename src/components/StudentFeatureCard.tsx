@@ -38,7 +38,6 @@ export default function StudentFeatureCard({ href, title, text, accent, coverHei
         style={{ ["--ga" as string]: accent }}
         data-motion-card
       >
-        <span className="gcard-glow" aria-hidden="true" />
         <div className="gcard-cover" style={{ height: coverHeight }}>
           <StudentArt kind={art} />
           <span className="motion-card-corners" aria-hidden="true" />

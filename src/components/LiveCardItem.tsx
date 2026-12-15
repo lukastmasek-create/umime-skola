@@ -27,7 +27,6 @@ export default function LiveCardItem({
         onPointerMove={tiltMove}
         onPointerLeave={tiltLeave}
       >
-        <span className="gcard-glow" aria-hidden="true" />
         {children}
       </div>
     </li>

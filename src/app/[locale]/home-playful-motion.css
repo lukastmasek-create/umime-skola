@@ -1,40 +1,3 @@
-/* Share the hero button's sheen with the homepage's other raised actions. */
-:is(
-  :is(.home-px, .auth-stage, .site-search) .home-hero-action,
-  .home-px :is(.home-dashboard-entry-link, .btn-bouncy)
-) {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-
-  @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion="off"]) & {
-      /* The dashboard link uses ::after for its arrow. */
-      &:not(.home-dashboard-entry-link)::after,
-      &.home-dashboard-entry-link::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        pointer-events: none;
-        background: linear-gradient(110deg, transparent 30%, #fff8df55 49%, transparent 68%);
-        translate: -100% 0;
-        animation: var(--home-action-sheen, none);
-      }
-
-      &:focus-visible {
-        --home-action-sheen: home-action-sheen 620ms var(--motion-ease);
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        &:hover:where(:not(:disabled)) {
-          --home-action-sheen: home-action-sheen 620ms var(--motion-ease);
-        }
-      }
-    }
-  }
-}
-
 :is(.home-px, .site-search) .home-hero-motes { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) :is(.home-px .home-dashboard-entry.hero-in, .auth-stage .auth-card, .site-search .lobby-panel > h1, .site-search .site-search-form:not(:focus-within)) {
@@ -88,10 +51,6 @@
   0% { opacity: 0; transform: translateY(28px) rotate(0deg) scale(.3); }
   36% { opacity: .75; }
   100% { opacity: 0; transform: translateY(-42px) rotate(90deg) scale(1.2); }
-}
-@keyframes home-action-sheen {
-  from { translate: -100% 0; }
-  to { translate: 100% 0; }
 }
 
 /* Equal-width tabs let the selection line follow focus without measuring translated labels. */

@@ -12,7 +12,7 @@ type State = { frame: number; tx: number; ty: number; cx: number; cy: number; ac
 const states = new WeakMap<HTMLElement, State>();
 const FOLLOW = 0.2;
 const REST = 0.002;
-const VARS = ["--rx", "--ry", "--gx", "--gy", "--px", "--py"] as const;
+const VARS = ["--rx", "--ry", "--px", "--py"] as const;
 
 let finePointer: MediaQueryList | null = null;
 function canTilt() {
@@ -46,8 +46,6 @@ function step(inner: HTMLElement, s: State) {
   const py = (s.cy + 1) / 2;
   inner.style.setProperty("--rx", `${((0.5 - py) * 14).toFixed(2)}deg`);
   inner.style.setProperty("--ry", `${((px - 0.5) * 16).toFixed(2)}deg`);
-  inner.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
-  inner.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
   inner.style.setProperty("--px", s.cx.toFixed(3));
   inner.style.setProperty("--py", s.cy.toFixed(3));
   if (!settled) s.frame = requestAnimationFrame(() => step(inner, s));

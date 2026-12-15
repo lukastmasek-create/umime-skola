@@ -16,9 +16,6 @@ type TiltState = {
   ty: number;
   cx: number;
   cy: number;
-  // poloha ukazatele v px pro světlo (--mx/--my)
-  mx: number;
-  my: number;
   active: boolean;
   width: number;
 };
@@ -26,7 +23,7 @@ type TiltState = {
 const states = new WeakMap<HTMLElement, TiltState>();
 const FOLLOW = 0.2; // podíl vzdálenosti k cíli, který karta urazí za snímek (~60 Hz)
 const REST = 0.002;
-const VARS = ["--rx", "--ry", "--px", "--py", "--mx", "--my"] as const;
+const VARS = ["--rx", "--ry", "--px", "--py"] as const;
 
 let finePointer: MediaQueryList | null = null;
 function canTilt() {
@@ -56,8 +53,6 @@ function step(el: HTMLElement, s: TiltState) {
   el.style.setProperty("--ry", `${(s.cx * 6 * k).toFixed(2)}deg`);
   el.style.setProperty("--px", s.cx.toFixed(3));
   el.style.setProperty("--py", s.cy.toFixed(3));
-  el.style.setProperty("--mx", `${s.mx.toFixed(1)}px`);
-  el.style.setProperty("--my", `${s.my.toFixed(1)}px`);
   // Keep following until the card reaches the pointer; the next move restarts the loop.
   if (!settled) s.frame = requestAnimationFrame(() => step(el, s));
 }
@@ -74,16 +69,16 @@ export function tiltMove(e: PointerEvent<HTMLElement>) {
   if (!r.width || !r.height) return;
   let s = states.get(el);
   if (!s) {
-    s = { frame: 0, tx: 0, ty: 0, cx: 0, cy: 0, mx: r.width / 2, my: 0, active: true, width: r.width };
+    s = { frame: 0, tx: 0, ty: 0, cx: 0, cy: 0, active: true, width: r.width };
     states.set(el, s);
     el.setAttribute("data-tilting", "");
   }
   s.active = true;
   s.width = r.width;
-  s.mx = e.clientX - r.left;
-  s.my = e.clientY - r.top;
-  s.tx = Math.max(-1, Math.min(1, (s.mx / r.width - 0.5) * 2));
-  s.ty = Math.max(-1, Math.min(1, (s.my / r.height - 0.5) * 2));
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  s.tx = Math.max(-1, Math.min(1, (x / r.width - 0.5) * 2));
+  s.ty = Math.max(-1, Math.min(1, (y / r.height - 0.5) * 2));
   schedule(el, s);
 }
 

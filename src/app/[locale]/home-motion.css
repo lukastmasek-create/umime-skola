@@ -18,10 +18,6 @@
 .home-px h1.hero-in { animation: none; }
 .home-px .hero-in-right { animation: hp-hero-pop 0.8s var(--hp-snap) 0.7s both; }
 
-/* ---------- 3D náklon karet (HomeFx): jemný odlesk pryč v pixelovém stylu ---------- */
-.home-px .fx-tilt-on { background-image: none !important; }
-.home-px .fx-tilt-hot { filter: brightness(1.06); }
-
 /* ---------- počítadla (HomeCountUp) ---------- */
 .hp-count { display: inline-block; font-variant-numeric: tabular-nums; }
 .hp-count number-flow-react { --number-flow-mask-height: 0.15em; }

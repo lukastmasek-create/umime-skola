@@ -181,30 +181,11 @@
 .gcard-live { will-change: auto; }
 .gcard-live:is(:hover, [data-tilting]) { will-change: transform; }
 a.gcard-live:is(:hover, :focus-visible), .gcard-live.gcard-hover:hover { border-color: color-mix(in srgb, var(--ga) 70%, var(--edge)); }
-/* The old cursor glow span becomes a one-shot light sweep (transform only). */
-.gcard-live > .gcard-glow {
-  display: block;
-  z-index: 2;
-  inset: 0 auto 0 0;
-  width: 55%;
-  opacity: 0;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16) 50%, transparent);
-  mix-blend-mode: screen;
-  translate: -120% 0;
-  transform: skewX(-14deg);
-  transition: none;
-}
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="off"]) .gcard-live {
     transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out),
       background-color var(--dur-base) ease, border-color var(--dur-fast) ease;
   }
-  @media (hover: hover) and (pointer: fine) {
-    :root:not([data-motion="off"]) :is(a.gcard-live, .gcard-live.gcard-hover):hover > .gcard-glow {
-      animation: ir-sheen var(--dur-sheen) var(--ease-out) both;
-    }
-  }
-  :root:not([data-motion="off"]) a.gcard-live:focus-visible > .gcard-glow { animation: ir-sheen var(--dur-sheen) var(--ease-out) both; }
   :root:not([data-motion="off"]) a.gcard-live:active { transition-duration: var(--dur-press); }
   /* Scroll entrance: shorter, and only for items useReveal marked as below the fold. */
   .gc-item.is-in {
@@ -237,7 +218,6 @@ a.gcard-live:is(:hover, :focus-visible), .gcard-live.gcard-hover:hover { border-
   }
   /* pcardTilt lerps the tilt in JS; a CSS transition on top would only add lag. */
   :root:not([data-motion="off"]) .pcard-in[data-tilting] { transition: background-color var(--dur-base) ease; will-change: transform; }
-  :root:not([data-motion="off"]) .pcard-in::after { transition: opacity var(--dur-base) ease, background-position var(--dur-sheen) var(--ease-out); }
 }
 
 /* ------------------------------------------------------- ExpandCard (.xc) */
@@ -282,18 +262,10 @@ a.gcard-live:is(:hover, :focus-visible), .gcard-live.gcard-hover:hover { border-
 
 @keyframes ir-vt-out { to { opacity: 0; } }
 @keyframes ir-vt-in { from { opacity: 0; translate: 0 10px; } }
-@keyframes ir-sheen {
-  0% { opacity: 0; translate: -120% 0; }
-  20% { opacity: 1; }
-  100% { opacity: 0; translate: 220% 0; }
-}
-
 /* ------------------------------------------- motion off: static states only */
 @media (prefers-reduced-motion: reduce) {
-  .gcard-live > .gcard-glow { animation: none !important; opacity: 0; }
   .card.card-hover:is(:hover, :active), .btn-bouncy:is(:hover, :active) { transform: none; }
 }
-:root[data-motion="off"] .gcard-live > .gcard-glow { animation: none !important; opacity: 0; }
 :root[data-motion="off"] :is(.card.card-hover, .btn-bouncy):is(:hover, :active) { transform: none; }
 
 /* Notched silhouettes preserve the native border, shadow and focus outline. */

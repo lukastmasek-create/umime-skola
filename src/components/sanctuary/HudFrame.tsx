@@ -22,7 +22,6 @@ export function HudFrame({
 } & Record<string, unknown>) {
   return (
     <Tag className={`sx-frame ${className}`} data-tone={tone} style={{ ...style, ["--sx-delay" as string]: `${delay}ms` }} {...rest}>
-      <span className="sx-frame-sweep" aria-hidden="true" />
       <div className="sx-frame-body">{children}</div>
     </Tag>
   );

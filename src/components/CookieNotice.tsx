@@ -129,11 +129,9 @@ export function CookieNotice({ locale }: { locale: Locale }) {
           </ul>
           <div className={styles.actions}>
             <button type="button" className={`${styles.control} ${styles.choice} ${styles.primary}`} onClick={dismiss}>
-              <span className={styles.sheen} aria-hidden="true" />
               {TEXT.continue[locale]} <span className={styles.arrow} aria-hidden="true">→</span>
             </button>
             <button type="button" className={`${styles.control} ${styles.choice}`} onClick={dismiss} title={TEXT.essential[locale]}>
-              <span className={styles.sheen} aria-hidden="true" />
               {TEXT.reject[locale]}
             </button>
             <Link href={`/${locale}/zasady-cookies`} className={`${styles.control} ${styles.details}`} onClick={() => dialog.current?.close()}>

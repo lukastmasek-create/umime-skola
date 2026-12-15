@@ -155,12 +155,6 @@
 .profile-page :is(.profile-tile, .profile-action)::before { z-index: -3; }
 .profile-page :is(.profile-tile, .profile-action)::after { z-index: -2; }
 
-.profile-page :is(a.card, button.card)::after {
-  background:
-    linear-gradient(112deg, transparent 38%, var(--profile-sheen, #d5e8ff32) 50%, transparent 62%) 100% 0 / 260% 100% no-repeat,
-    var(--profile-face);
-}
-
 .profile-page :is(h2, h3) { text-shadow: none; }
 
 .profile-title {

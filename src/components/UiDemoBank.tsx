@@ -87,7 +87,7 @@ const DEMO: BankData = {
   card: { brand: "VISA", value: 1476, chips: ["*7954", "05/27"] },
 };
 
-const CARD = "bk-glow rounded-[24px] border border-white/5 bg-[#16181f]/90 text-white";
+const CARD = "bk-card rounded-[24px] border border-white/5 bg-[#16181f]/90 text-white";
 
 function Arrow() {
   return (
@@ -122,7 +122,6 @@ export function BankTab({ data }: { data?: BankData }) {
   const d = data ?? DEMO;
   const [filter, setFilter] = useState<"all" | "income" | "spending">("all");
   const rows = d.tx.filter((t) => filter === "all" || t.kind === filter);
-  const root = useRef<HTMLDivElement>(null);
   const balanceRef = useRef(d.balance.value);
   useEffect(() => {
     balanceRef.current = d.balance.value;
@@ -156,21 +155,12 @@ export function BankTab({ data }: { data?: BankData }) {
     return () => window.clearTimeout(t);
   }, [celebrate]);
 
-  // Světlo za kurzorem: jedna obsluha pro všechny karty, každá si dostane vlastní souřadnice.
-  function glow(e: React.PointerEvent) {
-    const el = (e.target as HTMLElement).closest<HTMLElement>(".bk-glow");
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  }
-
   const goalPct = d.goal.target > 0 ? Math.min(100, Math.round((d.goal.value / d.goal.target) * 100)) : 0;
   const chart = d.chart;
   const step = (i: number) => ({ ["--i" as string]: i }) as React.CSSProperties;
 
   return (
-    <div ref={root} onPointerMove={glow} className="relative overflow-hidden rounded-[28px] bg-[#0b0c10] p-3 text-white sm:p-5">
+    <div className="relative overflow-hidden rounded-[28px] bg-[#0b0c10] p-3 text-white sm:p-5">
       <div className="bk-aurora" aria-hidden>
         <i />
         <i />
