@@ -9,6 +9,7 @@ import { getLiveText } from "@/i18n/live";
 import type { Locale } from "@/i18n/config";
 import { trialText } from "./mode-copy";
 import { ModeWorkshop } from "./ModeWorkshop";
+import { normalizeRoomPin } from "./room-code";
 import styles from "./LiveHome.module.css";
 
 export function LiveHome({ locale }: { locale: Locale }) {
@@ -59,10 +60,7 @@ export function LiveHome({ locale }: { locale: Locale }) {
                     name="pin"
                     type="text"
                     value={pin}
-                    onChange={(e) => {
-                      const ascii = e.target.value.replace(/[０-９]/g, (digit) => String(digit.charCodeAt(0) - 0xff10));
-                      setPin(ascii.replace(/\D/g, "").slice(0, 6));
-                    }}
+                    onChange={(e) => setPin(normalizeRoomPin(e.target.value))}
                     inputMode="numeric"
                     autoComplete="off"
                     enterKeyHint="go"
