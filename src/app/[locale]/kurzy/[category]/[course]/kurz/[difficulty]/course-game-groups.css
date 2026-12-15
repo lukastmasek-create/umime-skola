@@ -1,0 +1,21 @@
+/* Keep the two course-game groups within reach without a sticky secondary bar. */
+.sw-game-groups a {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+.sw-game-group-count {
+  min-inline-size: 1.65em;
+  padding-inline: .3em;
+  border: 1px solid currentColor;
+  border-radius: .45em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-sec-head h2[id^="kurz-hry-"]:target {
+  outline: 2px solid currentColor;
+  outline-offset: .2rem;
+}
