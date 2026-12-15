@@ -99,3 +99,18 @@
   corner-shape: notch;
   background: var(--surface-muted);
 }
+
+/* The course result and its native review shortcut clear the sticky site header. */
+.course-test-jump-target {
+  scroll-margin-block-start: calc(var(--site-header-height, 5rem) + 1rem);
+}
+.course-test-jump-target:focus {
+  outline: 3px solid var(--game-gold);
+  outline-offset: 3px;
+}
+.course-test-review-link {
+  margin-block-start: .8rem;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+}

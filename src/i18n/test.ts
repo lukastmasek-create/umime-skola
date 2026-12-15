@@ -18,6 +18,7 @@ export type TestText = {
   correctAnswer: string;
   why: string;
   result: string;
+  reviewFirstMissed: string;
   correctCount: string;
   grade: string;
   gradeNames: [string, string, string, string, string];
@@ -44,6 +45,7 @@ const cs: TestText = {
   correctAnswer: "Správně",
   why: "Proč",
   result: "Výsledek",
+  reviewFirstMissed: "Projít první nezvládnutou otázku",
   correctCount: "Správně",
   grade: "Známka",
   gradeNames: ["výborný", "chvalitebný", "dobrý", "dostatečný", "nedostatečný"],
@@ -70,6 +72,7 @@ const en: TestText = {
   correctAnswer: "Correct",
   why: "Why",
   result: "Result",
+  reviewFirstMissed: "Review the first missed question",
   correctCount: "Correct",
   grade: "Grade",
   gradeNames: ["excellent", "very good", "good", "sufficient", "insufficient"],
@@ -96,6 +99,7 @@ const de: TestText = {
   correctAnswer: "Richtig",
   why: "Warum",
   result: "Ergebnis",
+  reviewFirstMissed: "Erste nicht gelöste Frage ansehen",
   correctCount: "Richtig",
   grade: "Note",
   gradeNames: ["sehr gut", "gut", "befriedigend", "ausreichend", "mangelhaft"],
@@ -122,6 +126,7 @@ const ru: TestText = {
   correctAnswer: "Правильно",
   why: "Почему",
   result: "Результат",
+  reviewFirstMissed: "Разобрать первый вопрос с ошибкой или пропуском",
   correctCount: "Верно",
   grade: "Оценка",
   gradeNames: ["отлично", "очень хорошо", "хорошо", "удовлетворительно", "неудовлетворительно"],
@@ -148,6 +153,7 @@ const uk: TestText = {
   correctAnswer: "Правильно",
   why: "Чому",
   result: "Результат",
+  reviewFirstMissed: "Переглянути перше невиконане завдання",
   correctCount: "Правильно",
   grade: "Оцінка",
   gradeNames: ["відмінно", "дуже добре", "добре", "задовільно", "незадовільно"],
@@ -174,6 +180,7 @@ const ja: TestText = {
   correctAnswer: "正解",
   why: "理由",
   result: "結果",
+  reviewFirstMissed: "最初に正解できなかった問題を確認",
   correctCount: "正解",
   grade: "成績",
   gradeNames: ["とても良い", "良い", "まずまず", "もう少し", "努力が必要"],
@@ -200,6 +207,7 @@ const es: TestText = {
   correctAnswer: "Correcta",
   why: "Por qué",
   result: "Resultado",
+  reviewFirstMissed: "Revisar la primera pregunta no acertada",
   correctCount: "Correctas",
   grade: "Nota",
   gradeNames: ["sobresaliente", "notable", "bien", "suficiente", "insuficiente"],
@@ -226,6 +234,7 @@ const fr: TestText = {
   correctAnswer: "Correct",
   why: "Pourquoi",
   result: "Résultat",
+  reviewFirstMissed: "Revoir la première question non réussie",
   correctCount: "Correct",
   grade: "Note",
   gradeNames: ["très bien", "bien", "assez bien", "passable", "insuffisant"],
