@@ -35,8 +35,8 @@ for (const width of [320, 390, 1280]) {
       localStorage.setItem("fontSize", "large");
     });
     await page.goto(width === 1280 ? "/en/o-nas" : "/cs");
-    const contact = page.locator("footer.site-footer .sf-contact");
-    const link = contact.locator(`[href="mailto:${email}"]`);
+    const footer = page.locator("footer.site-footer");
+    const link = footer.locator(`[href="mailto:${email}"]`);
     await expect(link).toHaveAccessibleName(email);
     await link.scrollIntoViewIfNeeded();
     await page.evaluate(() => document.fonts.ready);
@@ -49,7 +49,7 @@ for (const width of [320, 390, 1280]) {
     await expect(link).toBeFocused();
     expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
     await page.keyboard.press("Tab");
-    await expect(contact.getByRole("link", { name: /Instagram/ })).toBeFocused();
+    await expect(footer.getByRole("navigation").getByRole("link").first()).toBeFocused();
   });
 }
 
