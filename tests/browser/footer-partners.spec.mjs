@@ -7,7 +7,7 @@ for (const [locale, heading, width] of [["cs", "Partneři", 390], ["en", "Partne
     await page.goto(`/${locale}/o-nas`);
     const footer = page.getByRole("contentinfo");
     const section = footer.getByRole("region", { name: heading, exact: true });
-    await expect(section.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+    await expect(section.getByRole("heading")).toHaveCount(0);
     await expect(section.getByRole("link")).toHaveCount(2);
     const legalPanel = await footer.locator(".sf-panel").first().boundingBox();
     const partnerPanel = await section.boundingBox();
@@ -18,14 +18,11 @@ for (const [locale, heading, width] of [["cs", "Partneři", 390], ["en", "Partne
       await expect(link).toHaveAttribute("href", url);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noopener noreferrer");
-      await expect(link).toContainText(name);
-      const logo = link.locator("..").locator("img");
+      await expect(link).toHaveText("");
+      const logo = link.getByRole("img", { name, exact: true });
       await logo.scrollIntoViewIfNeeded();
       await expect(logo).toBeVisible();
       await expect.poll(() => logo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-      const logoBox = await logo.boundingBox();
-      const linkBox = await link.boundingBox();
-      expect(logoBox.y + logoBox.height).toBeLessThanOrEqual(linkBox.y + 1);
     }
   });
 }
