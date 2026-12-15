@@ -229,16 +229,19 @@ export default async function LocaleLayout({
             </div>
             <section className="sf-panel sf-partners" aria-labelledby="footer-partners">
               <h2 id="footer-partners">{PARTNERS_LABEL[locale]}</h2>
-              <div className="sf-partner-links">
+              <ul className="sf-partner-list" role="list">
                 {PARTNERS.map(({ name, href, logo, width, height, theme }) => (
-                  <a key={name} href={href} target="_blank" rel="noopener noreferrer"
-                    className={`footer-link sf-partner sf-partner--${theme}`}
-                    aria-label={`${name} (${OPENS_IN_NEW_TAB[locale]})`}>
-                    <Image src={logo} alt={name} width={width} height={height} unoptimized className="sf-partner-logo" />
-                    <span className="sf-partner-arrow" aria-hidden="true">↗</span>
-                  </a>
+                  <li key={name} className={`sf-partner sf-partner--${theme}`}>
+                    <div className="sf-partner-brand">
+                      <Image src={logo} alt="" width={width} height={height} unoptimized className="sf-partner-logo" />
+                    </div>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="sf-partner-name">
+                      {name}<span aria-hidden="true">↗</span>
+                      <span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span>
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
             <div className="sf-bar">
               <div className="sf-contact">
