@@ -1,5 +1,5 @@
 import type { PrismaClient } from "@prisma/client";
-import { adventPrize, adventSource, adventSourcePrefix, adventWindow, canOpenDoor, duplicateBonus, openedDays } from "@/lib/advent";
+import { adventPrize, adventSource, adventSourcePrefix, adventWindow, canClaimDoor, duplicateBonus, openedDays } from "@/lib/advent";
 import { getShopItem, unlockKey } from "@/lib/shop";
 
 export type AdventState =
@@ -24,11 +24,19 @@ export async function adventState(db: PrismaClient, userId: string, now = new Da
   return { active: true, year: window.year, today: window.today, opened: await readOpened(db, userId, window.year) };
 }
 
+const locked = { ok: false, status: 400, error: "locked" } as const;
+class AdventDayChanged extends Error {}
+
 // Otevření okénka sdílí zámek uživatele s kolem štěstí, takže dvojklik ani dvě karty nepřipíšou body dvakrát.
-export async function openAdventDoor(db: PrismaClient, userId: string, day: unknown, now = new Date()): Promise<AdventOpenResult> {
-  const window = adventWindow(now);
+export async function openAdventDoor(db: PrismaClient, userId: string, day: unknown, now: Date | (() => Date) = () => new Date()): Promise<AdventOpenResult> {
+  const readWindow = () => adventWindow(typeof now === "function" ? now() : now);
+  const window = readWindow();
   if (!window.active) return { ok: false, status: 409, error: "inactive" };
-  if (!canOpenDoor(day, window.today)) return { ok: false, status: 400, error: "locked" };
+  if (!canClaimDoor(day, window.today)) return locked;
+  const stillToday = () => {
+    const current = readWindow();
+    return current.active && current.year === window.year && current.today === window.today;
+  };
   const prize = adventPrize(day);
   const items = (prize?.items ?? []).map((id) => getShopItem(id));
   if (!prize || items.some((item) => !item)) throw new Error(`advent prize ${day} references an unknown shop item`);
@@ -36,6 +44,7 @@ export async function openAdventDoor(db: PrismaClient, userId: string, day: unkn
 
   return db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId} FOR UPDATE`;
+    if (!stillToday()) return locked;
     const user = await tx.user.findUnique({ where: { id: userId }, select: { points: true } });
     if (!user) return { ok: false, status: 404, error: "unknown-user" } as const;
 
@@ -66,14 +75,20 @@ export async function openAdventDoor(db: PrismaClient, userId: string, day: unkn
     // XP jen za základní body, ať se úroveň nedá získat opakovanými duplikáty.
     await tx.xpEvent.create({ data: { userId, amount: prize.points, source } });
 
+    const opened = await readOpened(tx, userId, window.year);
+    // Pokud během zápisů odbila půlnoc, vrať celou transakci včetně odemčení.
+    if (!stillToday()) throw new AdventDayChanged();
     return {
       ok: true,
       day,
       amount,
       items: granted,
       points: updated.points,
-      opened: await readOpened(tx, userId, window.year),
+      opened,
       today: window.today,
     } as const;
-  }, { maxWait: 10_000, timeout: 20_000 });
+  }, { maxWait: 10_000, timeout: 20_000 }).catch((error: unknown) => {
+    if (error instanceof AdventDayChanged) return locked;
+    throw error;
+  });
 }

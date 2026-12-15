@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { fillAdvent, getAdventText } from "@/i18n/advent";
+import { adventQuiz } from "@/i18n/advent-quiz";
 import { Avatar } from "@/components/Avatar";
 import { AdventPrizeDialog, type PrizeView } from "@/components/AdventPrizeDialog";
-import { ADVENT_DOORS, ADVENT_LAST_VISIBLE_DAY, adventMsToMidnight, adventPrize, canOpenDoor } from "@/lib/advent";
+import { ADVENT_DOORS, ADVENT_LAST_VISIBLE_DAY, adventMsToMidnight, adventPrize, canClaimDoor, canOpenDoor } from "@/lib/advent";
 import { BANNERS, type FrameId } from "@/lib/cosmetics";
 import { getShopItem, type ShopItem } from "@/lib/shop";
 import { notifyAccountChanged } from "@/lib/account-events";
@@ -19,7 +20,56 @@ const DOOR_DAYS = Array.from({ length: ADVENT_DOORS }, (_, index) => index + 1);
 // --- Pixel art: každý znak v řádku je jeden pixel, barvy podle palety. ---
 type PixelSprite = { rows: readonly string[]; palette: Record<string, string> };
 
-const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bow", PixelSprite> = {
+const SPRITES: Record<"star" | "snowflake" | "cookie" | "stocking" | "gift" | "bell" | "tree" | "lock" | "medal" | "bow", PixelSprite> = {
+  snowflake: {
+    palette: { a: "#e5faff", b: "#72dfff", c: "#48aadf" },
+    rows: [
+      ".....b.....",
+      "..b..a..b..",
+      ".bab.a.bab.",
+      "..baaaaab..",
+      "...aabaa...",
+      "baaaabaaaab",
+      "...baaab...",
+      "..bbaaabb..",
+      ".bab.a.bab.",
+      "..b..a..b..",
+      ".....c.....",
+    ],
+  },
+  stocking: {
+    palette: { a: "#fff1d2", b: "#d8dfe8", r: "#f65152", d: "#af203f", g: "#ffd25b" },
+    rows: [
+      "....aaaaaaa",
+      "....abbbbbb",
+      ".....rrrrd.",
+      ".....rgrrd.",
+      ".....gggrd.",
+      ".....rgrrd.",
+      "...rrrrrrd.",
+      ".aarrrrrbd.",
+      "aabrrrrbbd.",
+      "bbbrddddd..",
+      ".bdddd.....",
+    ],
+  },
+  cookie: {
+    palette: { a: "#fff2dd", b: "#f6b568", c: "#a95825", d: "#682b22", r: "#ce3046" },
+    rows: [
+      "....bbb....",
+      "...bbbbb...",
+      "...bdbdb...",
+      "...bacab...",
+      "abbbbbbbbba",
+      "abbbbrbbbba",
+      "cccbbbbcccc",
+      "...bbrbc...",
+      "..bbbbbbc..",
+      "..aabcbaa..",
+      ".bbbcccbbc.",
+      ".ccc...ccc.",
+    ],
+  },
   star: {
     palette: { y: "#ffc933", h: "#fff0a8", o: "#b8741a" },
     rows: [
@@ -115,6 +165,7 @@ const SPRITES: Record<"star" | "gift" | "bell" | "tree" | "lock" | "medal" | "bo
   },
 };
 
+const PRACTICE_ART = ["star", "snowflake", "cookie", "bell", "tree", "stocking"] as const;
 const GLYPH_CYCLE = ["star", "gift", "bell", "tree"] as const;
 
 function PixelArt({ sprite, className }: { sprite: PixelSprite; className?: string }) {
@@ -191,7 +242,8 @@ const DOOR_COLORS = [
 // Štědrovečerní okénko je zlaté s rudým číslem, ať vyčnívá z řady.
 const FINALE_COLOR = { face: "#ffd24d", shade: "#c98a1a", ink: "#8a1424", ring: LIGHT_RING } as const;
 
-const BULB_COLORS = ["#ff5a4d", "#ffc933", "#3ddc97", "#5ab8ff"] as const;
+const BULB_COLORS = ["#ff7162", "#ffcb5b", "#4fe6bb", "#ffce7a"] as const;
+const ORNAMENTS = ["#ce344e", "#459da6", "#f7b347", "#df4053", "#f7b347", "#459da6", "#ce344e"] as const;
 const BULBS = 8;
 const FLAKES = Array.from({ length: 12 }, (_, i) => ({
   left: (i * 37 + 11) % 100,
@@ -327,12 +379,11 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
   if (!loggedIn || !state) return null;
 
   const opened = new Set(state.opened);
-  const ready = DOOR_DAYS.filter((day) => !opened.has(day) && canOpenDoor(day, state.today));
-  // Po dnešním okénku nabídni první neotevřené, i 25. a 26. prosince.
-  const next = ready.includes(state.today) ? state.today : ready[0];
-  const prompt = next !== undefined
-    ? `${fillAdvent(next === state.today ? t.today : t.catchUp, { d: next })} ${t.drag}`
-    : opened.size === ADVENT_DOORS ? t.finished : t.caughtUp;
+  const ready = canClaimDoor(state.today, state.today) && !opened.has(state.today);
+  const subject = adventQuiz(state.today)?.subject[locale];
+  const prompt = ready
+    ? `${fillAdvent(t.today, { d: state.today })} ${t.drag}`
+    : state.today >= ADVENT_DOORS ? t.finished : t.caughtUp;
   const status = busy !== null && !opened.has(busy)
     ? { text: fillAdvent(t.opening, { d: busy }), error: false }
     : message?.today === state.today
@@ -380,10 +431,6 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
     if (point?.target && door.contains(point.target)) point.target = null;
     door.style.removeProperty("--tx");
     door.style.removeProperty("--ty");
-  }
-
-  function recall(day: number) {
-    setPrizeView({ day, amount: null, fresh: false, duplicate: false });
   }
 
   function nudge(day: number, today: number, explanation: string) {
@@ -457,9 +504,14 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
 
   async function openDoor(day: number) {
     if (busy !== null || !state) return;
-    if (opened.has(day)) return recall(day);
-    if (!ready.includes(day)) return;
     const { today } = state;
+    if (!canOpenDoor(day, today)) return;
+    if (day < today || opened.has(day)) {
+      // Zpětné procvičení je čistě místní. Získané věci si lze dál nasadit.
+      setPrizeView({ day, amount: null, fresh: false, duplicate: false, practice: day < today, unclaimed: !opened.has(day) });
+      return;
+    }
+    if (!canClaimDoor(day, today)) return;
     setBusy(day);
     setMessage(null);
     try {
@@ -516,6 +568,9 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
             </svg>
             {Array.from({ length: BULBS }, (_, i) => (
               <i key={i} style={{ "--i": i, "--bulb": BULB_COLORS[i % BULB_COLORS.length] } as Vars} />
+            ))}
+            {ORNAMENTS.map((color, i) => (
+              <span className="advent-ornament" aria-hidden="true" key={i} style={{ "--i": i + 1, "--bauble": color } as Vars} />
             ))}
           </button>
           <div ref={sceneRef} className="advent-scene" aria-hidden="true">
@@ -588,14 +643,18 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
           </header>
 
           <p className={`advent-status${status.error ? " is-error" : ""}`} role="status" aria-live="polite">
-            {status.text}
+            {ready && status.text === prompt && subject && <strong className="advent-subject">{subject}</strong>}
+            <span>{status.text}</span>
           </p>
 
           <ol className="advent-grid">
             {DOOR_DAYS.map((day, index) => {
-              const isOpen = opened.has(day);
-              const isReady = ready.includes(day);
-              const locked = !isOpen && !isReady;
+              const past = day < state.today;
+              const earned = opened.has(day);
+              const locked = !canOpenDoor(day, state.today);
+              const isOpen = !locked && (past || earned);
+              const isReady = !locked && !isOpen;
+              const topic = adventQuiz(day)?.subject[locale];
               const opening = busy === day && !isOpen;
               const lockText = fillAdvent(t.locked, { d: day });
               const prize = adventPrize(day);
@@ -606,20 +665,24 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
               const color = day === ADVENT_DOORS ? FINALE_COLOR : DOOR_COLORS[index % DOOR_COLORS.length];
               const glyph = SPRITES[GLYPH_CYCLE[index % GLYPH_CYCLE.length]];
               const special = hasGift ? ` ${t.special}.` : "";
-              const label = isOpen
+              const label = past
+                ? [fillAdvent(t.door, { d: day }), topic, t.practice, earned ? t.collected : ""].filter(Boolean).join(". ")
+                : isOpen
                 ? `${fillAdvent(t.door, { d: day })}. ${giftNames ? `${giftNames}. ` : ""}${fillAdvent(t.opened, { n: amount })}`
                 : locked
                   ? `${fillAdvent(t.door, { d: day })}. ${lockText}.${special}`
-                  : `${fillAdvent(t.door, { d: day })}. ${t.ready}.${special}`;
+                  : `${fillAdvent(t.door, { d: day })}. ${topic}. ${t.ready}.${special}`;
               const classes = [
                 "advent-door",
                 isOpen ? "is-open" : locked ? "is-locked" : "is-ready",
-                isReady && day === state.today ? "is-today" : "",
+                isReady ? "is-today" : "",
+                past ? "is-practice" : "",
+                earned ? "is-earned" : "",
                 day === ADVENT_DOORS ? "is-finale" : "",
-                hasGift ? "has-gift" : "",
+                hasGift && (!past || earned) ? "has-gift" : "",
                 busy === day ? "is-busy" : "",
                 shake === day ? "is-shake" : "",
-                fresh === day ? "is-fresh" : "",
+                fresh === day && !past ? "is-fresh" : "",
               ]
                 .filter(Boolean)
                 .join(" ");
@@ -628,9 +691,10 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                   <button
                     type="button"
                     className={classes}
-                    aria-disabled={busy !== null || undefined}
+                    aria-disabled={locked || busy !== null || undefined}
+                    aria-current={day === state.today ? "date" : undefined}
                     aria-label={label}
-                    title={locked ? `${lockText}${hasGift ? ` · ${t.special}` : ""}` : isOpen ? giftNames || undefined : opening ? fillAdvent(t.opening, { d: day }) : t.ready}
+                    title={opening ? fillAdvent(t.opening, { d: day }) : label}
                     onClick={() => {
                       if (suppressClick.current || busy !== null) return;
                       if (locked) nudge(day, state.today, lockText);
@@ -651,8 +715,14 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                           <span className="advent-wall advent-wall-r" />
                           <span className="advent-wall advent-wall-t" />
                           <span className="advent-wall advent-wall-b" />
-                          <span className="advent-room" style={shown.banner && isOpen ? ({ background: shown.banner } as CSSProperties) : undefined}>
-                            {isOpen && (
+                          <span className="advent-room" style={shown.banner && isOpen && !past ? ({ background: shown.banner } as CSSProperties) : undefined}>
+                            {past ? (
+                              <>
+                                <PixelArt sprite={SPRITES[PRACTICE_ART[index % PRACTICE_ART.length]]} className="advent-keepsake" />
+                                <b className="advent-date">{day}</b>
+                                {earned && <i className="advent-stamp" />}
+                              </>
+                            ) : isOpen && (
                               <>
                                 <PrizeArt shown={shown} avatarId={avatarId} fallback={glyph} />
                                 <b className="advent-amount">+{amount}</b>
@@ -663,13 +733,13 @@ export function AdventCalendar({ locale }: { locale: Locale }) {
                         </>
                       )}
                       <span className="advent-leaf">
-                        <span className="advent-num">{day}</span>
+                        {!past && <span className="advent-num">{day}</span>}
                         {locked ? <PixelArt sprite={SPRITES.lock} className="advent-lock" /> : <i className="advent-knob" />}
                         {!locked && <i className="advent-leaf-edge" />}
                       </span>
                       {hasGift && !isOpen && <PixelArt sprite={SPRITES.bow} className="advent-bow" />}
                     </span>
-                    {fresh === day && isOpen && (
+                    {fresh === day && isOpen && !past && (
                       <span className="advent-burst" aria-hidden="true">
                         {BURST.map((piece, i) => (
                           <i key={i} style={{ "--dx": `${piece.dx}px`, "--dy": `${piece.dy}px`, "--c": piece.color } as Vars} />

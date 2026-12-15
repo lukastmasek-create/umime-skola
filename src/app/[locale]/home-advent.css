@@ -8,6 +8,7 @@
   max-width: 64rem;
   margin-inline: auto;
   --advent-ambient: paused;
+  box-shadow: -8px 0 32px -15px #f44765, 8px 0 32px -15px #26ffca, 0 10px 24px -8px #030c24;
 }
 .home-px .home-advent-depth::before {
   content: "";
@@ -27,12 +28,20 @@
 }
 
 .home-px .advent {
-  --frame-edge: linear-gradient(100deg, #e5483d 0%, #ffc933 50%, #2fb36b 100%);
-  --frame-fill: linear-gradient(165deg, #0f2b47f7 0%, #123653f5 52%, #0e2a22f7 100%);
+  --frame-edge: linear-gradient(116deg, #ff6484, #ffca64 26%, #ffefb5 49%, #52ffd3 78%, #8cfaff);
+  --frame-fill:
+    radial-gradient(ellipse at 30% 0, #7d305d59, transparent 56%),
+    radial-gradient(ellipse at 96% 28%, #11988255, transparent 58%),
+    linear-gradient(162deg, #17162f, #102445 54%, #0c3035);
   --advent-ink: #0b1220;
-  padding: 50px clamp(12px, 2.4vw, 28px) 44px;
+  padding: 62px clamp(14px, 2.4vw, 28px) 52px;
+  overflow-wrap: anywhere;
   overflow: hidden;
   color: var(--home-text);
+}
+
+.home-px .advent.home-main-frame::before {
+  box-shadow: inset 0 3px #ffffff57, inset 0 -7px #031022b8, inset 0 0 0 5px #030e26cc, inset 0 0 24px #65e9ef33;
 }
 
 /* ---------- girlanda a sníh ---------- */
@@ -55,7 +64,7 @@
 }
 .home-px .advent-garland:focus-visible { outline: 3px solid var(--home-gold); outline-offset: 2px; }
 .home-px .advent-garland svg { position: absolute; inset: 4px 0 auto; width: 100%; height: 28px; overflow: visible; }
-.home-px .advent-garland path { stroke: #2c9a62; stroke-width: 4px; stroke-linecap: square; }
+.home-px .advent-garland path { stroke: #478d79; stroke-width: 3px; stroke-linecap: square; }
 .home-px .advent-garland i {
   position: absolute;
   top: 20px;
@@ -63,18 +72,64 @@
   width: 10px;
   height: 14px;
   margin-left: -5px;
-  background: var(--bulb);
-  box-shadow: inset -3px 0 0 #00000030, inset 2px 2px 0 #ffffff55;
+  background: radial-gradient(ellipse at 41% 40%, #fffef2 10%, #ffffffca 22%, transparent 62%), var(--bulb);
+  border-radius: 30% 30% 50% 50%;
+  box-shadow: inset -2px -2px #732e2440, 0 0 5px 1px var(--bulb), 0 0 24px 2px var(--bulb);
 }
-.home-px .advent-garland i::before { content: ""; position: absolute; left: 2px; top: -5px; width: 6px; height: 5px; background: #1b2a40; }
+.home-px .advent-garland i::before { content: ""; position: absolute; left: 2px; top: -5px; width: 6px; height: 5px; background: #d7a862; box-shadow: inset 0 2px #866236; }
 .home-px .advent-garland i::after {
   content: "";
   position: absolute;
   inset: 0;
-  box-shadow: 0 0 14px 4px var(--bulb);
+  border-radius: inherit;
+  box-shadow: 0 0 20px 5px var(--bulb);
   animation: advent-twinkle 2.6s ease-in-out calc(var(--i) * -0.41s) infinite var(--advent-ambient);
 }
 @keyframes advent-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+
+/* Baňky mezi jednotlivými světýlky: nit, kovová čepička a zlacený pruh. */
+.home-px .advent-ornament {
+  position: absolute;
+  left: calc(var(--i) * 12.5%);
+  top: 10px;
+  width: 2px;
+  height: 15px;
+  background: #ffd687;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.home-px .advent-ornament:nth-of-type(even) { height: 9px; }
+.home-px .advent-ornament::before,
+.home-px .advent-ornament::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+.home-px .advent-ornament::before {
+  bottom: -1px;
+  width: 8px;
+  height: 5px;
+  background: linear-gradient(90deg, #8b5417, #ffedc3 42%, #bb7724);
+}
+.home-px .advent-ornament::after {
+  top: 100%;
+  width: clamp(14px, 2.2vw, 22px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, #fff 5%, transparent 16%),
+    linear-gradient(170deg, transparent 42%, #f8d37a 43% 49%, transparent 50% 58%, #ffe6aa 59% 63%, transparent 64%),
+    radial-gradient(circle at 40% 24%, #fff5, transparent 39%, #19041f80 83%, #fff5 97%),
+    var(--bauble);
+  box-shadow: 0 4px 4px #090f2177, inset 1px 0 1px #fff6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .home-px .advent.is-lights .advent-ornament {
+    animation: advent-swing 1.5s ease-in-out calc(var(--i) * -0.22s) 3 var(--advent-ambient);
+  }
+}
+@keyframes advent-swing { 0%, 100% { rotate: 0deg; } 25% { rotate: -9deg; } 75% { rotate: 9deg; } }
 
 .home-px .advent-snow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; container-type: size; }
 .home-px .advent-snow i {
@@ -151,7 +206,21 @@
   line-height: 1.4;
   color: var(--home-cream);
 }
+.home-px .advent-subject {
+  display: inline-block;
+  max-width: 100%;
+  margin-inline-end: 0.6em;
+  color: #80ffe0;
+}
 .home-px .advent-status.is-error { border-left-color: #ff7a6a; }
+
+@media (max-width: 600px) {
+  .home-px .advent-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; }
+  .home-px .advent-head-copy { grid-area: 1 / 1 / 2 / -1; }
+  .home-px .advent-count { min-width: 0; }
+  .home-px .advent .advent-num { font-size: min(1.5rem, 7vw); }
+  .home-px .advent .advent-knob { top: 71%; right: 12%; }
+}
 
 /* ---------- mřížka okének ---------- */
 .home-px .advent-grid {
@@ -192,8 +261,8 @@
 .home-px .advent-door:disabled { opacity: 1; }
 .home-px .advent-door:focus-visible { outline: 3px solid var(--home-gold); outline-offset: 5px; }
 .home-px .advent-door.is-locked { perspective: none; }
-.home-px .advent-door.is-open { cursor: default; }
-.home-px .advent-door.is-open.has-gift { cursor: pointer; }
+.home-px .advent-door.is-open { cursor: pointer; }
+.home-px .advent-door:focus-visible { z-index: 3; }
 .home-px .advent-door.is-busy { cursor: progress; }
 
 /* Zadní stěna: teplé světlo uvnitř okénka. */
@@ -281,7 +350,7 @@
   transform: rotateY(var(--a));
   transform-style: preserve-3d;
   border: 3px solid var(--advent-ink);
-  background: var(--face);
+  background: linear-gradient(150deg, #ffffff35, transparent 40%, #14072e30), var(--face);
   box-shadow: inset 0 -7px 0 var(--shade), inset 0 0 0 3px #ffffff30;
   transition: transform 0.75s cubic-bezier(0.34, 1.35, 0.5, 1);
 }
@@ -289,8 +358,8 @@
   content: "";
   position: absolute;
   inset: 12% 13% 17%;
-  border: 3px solid #00000030;
-  box-shadow: inset 0 0 0 2px #ffffff22;
+  border: 3px solid #00000040;
+  box-shadow: 0 2px #ffffff4d, inset 0 3px 0 #14072e35, inset 2px 0 #ffffff25;
   pointer-events: none;
 }
 /* Čepice ze sněhu nahoře na dvířkách. */
@@ -299,7 +368,7 @@
   position: absolute;
   inset: -7px -3px auto;
   height: 13px;
-  background: #f6faff;
+  background: linear-gradient(#fff 40%, #cae9ff 42% 72%, #93bedf 74%);
   clip-path: polygon(0 0, 100% 0, 100% 58%, 90% 58%, 90% 100%, 74% 100%, 74% 62%, 54% 62%, 54% 88%, 38% 88%, 38% 52%, 18% 52%, 18% 78%, 0 78%);
   pointer-events: none;
 }
@@ -339,10 +408,52 @@
   transform-style: flat;
 }
 .home-px .advent-door.is-locked .advent-leaf { box-shadow: inset 0 -7px 0 var(--shade), inset 0 0 0 3px #ffffff30, inset 0 0 0 999px #0b1a33ad; }
-.home-px .advent-door.is-locked .advent-num { opacity: 0.8; }
+.home-px .advent-door.is-locked .advent-num { color: #fff5da; --ring: #091224; }
 .home-px .advent-door.is-open { --a: -78deg; --wall: #6b2a10; }
 .home-px .advent-door.is-open .advent-leaf { box-shadow: inset 0 -7px 0 var(--shade), inset 0 0 0 3px #ffffff30, inset 0 0 0 999px #00000047; }
 .home-px .advent-door.is-open .advent-leaf::after { display: none; }
+
+/* Minulé výzvy zůstávají otevřené. Číslo je vzadu, ne na hraně dvířek. */
+.home-px .advent-door.is-practice { --a: -78deg; --wall: #324967; }
+.home-px .advent-door.is-practice .advent-room {
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 10% 5% 10% 16%;
+  background: radial-gradient(ellipse at 58% 35%, #315579, #132948 64%, #09192f);
+  box-shadow: inset 0 5px #050f2870, inset 6px 0 #05112b80, inset 0 -2px #78d5ed80;
+}
+.home-px .advent-door.is-practice.is-earned .advent-room {
+  background: radial-gradient(ellipse at 58% 35%, #27665d, #103a40 64%, #092239);
+}
+.home-px .advent-keepsake {
+  width: 62%;
+  max-height: 100%;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 #0006);
+  transform: translateZ(14px);
+}
+.home-px .advent-date {
+  color: #fff3d4;
+  font: 700 clamp(1.25rem, 2.5vw, 1.75rem)/1 var(--font-pixel);
+  text-shadow: 0 3px #050d1c;
+  transform: translateZ(8px);
+}
+.home-px .advent-stamp {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  width: clamp(10px, 1.3vw, 14px);
+  aspect-ratio: 2;
+  border: solid #80ffe0;
+  border-width: 0 0 3px 3px;
+  transform: translateZ(18px) rotateZ(-45deg);
+}
+.home-px .advent-door.is-open[aria-current="date"] .advent-room {
+  border-color: #ffe085;
+  box-shadow: inset 0 5px #0005, 0 0 14px #ffd365a8;
+}
+.home-px .advent-door.is-open .advent-leaf { pointer-events: none; }
+.home-px .advent-door.is-open .advent-knob { display: none; }
+.home-px .advent-door.is-practice:focus-visible .advent-room { outline: 2px solid #75ffdf; }
 
 /* Dostupné okénko: žlutá jiskra v rohu; dnešní navíc pulzuje a kývá se. */
 .home-px .advent-door.is-ready::after {
@@ -363,7 +474,8 @@
   position: absolute;
   inset: -6px;
   z-index: 2;
-  border: 3px solid #ffd24d;
+  border: 3px solid #ffe6a1;
+  box-shadow: 0 0 5px #fff1ad, 0 0 16px #ffae46, inset 0 0 12px #f6bf4599;
   pointer-events: none;
   animation: advent-ring 1.7s ease-in-out infinite var(--advent-ambient);
 }
@@ -376,7 +488,8 @@
   .home-px .advent-door.is-ready:hover { translate: 0 -4px; }
   .home-px .advent-door.is-ready:hover,
   .home-px .advent-door.is-ready:focus-visible { --a: -26deg; --lift: 12px; }
-  .home-px .advent-door.is-open.has-gift:hover { --lift: 10px; }
+  .home-px .advent-door.is-open:hover { --lift: 10px; }
+  .home-px .advent-door.is-practice:hover .advent-room { border-color: #7cede1; }
 }
 
 /* Otevřené okénko s novým dárkem: obrázek vyskočí, jiskry se rozletí. */
@@ -559,6 +672,9 @@
   box-shadow: inset 0 3px 0 #ffffff14, 0 4px 0 #0b1220;
 }
 .home-px .advent-quiz-tag { margin: 0; font-family: var(--font-pixel); font-size: 1.0625rem; line-height: 1.2; color: var(--home-gold); }
+.home-px .advent-quiz-tag span, .home-px .advent-quiz-why strong { color: #80ffe0; }
+.home-px .advent-review { margin: 0; color: #80ffe0; font-size: 1rem; font-weight: 700; }
+.home-px .advent-dialog-card { overflow-wrap: anywhere; }
 .home-px .advent-quiz-q { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; color: var(--home-cream); }
 .home-px .advent-quiz-options { display: grid; gap: 8px; }
 .home-px .advent-quiz-option {
@@ -668,14 +784,17 @@
 
 /* ---------- omezení pohybu ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .home-px .advent :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+  .home-px .advent * { animation: none !important; transition: none !important; }
+  .home-px .advent *::before, .home-px .advent *::after { animation: none !important; transition: none !important; }
   .home-px .advent-snow { display: none; }
   .home-px .advent-garland i::after { opacity: 0.8; }
   .home-px .advent-burst { display: none; }
   .home-px :is(.advent-dialog, .advent-dialog *) { animation: none !important; transition: none !important; }
   .home-px .advent-confetti { display: none; }
 }
-:root[data-motion="off"] .home-px .advent :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+:root[data-motion="off"] .home-px .advent *::before,
+:root[data-motion="off"] .home-px .advent *::after,
+:root[data-motion="off"] .home-px .advent * { animation: none !important; transition: none !important; }
 :root[data-motion="off"] .home-px :is(.advent-dialog, .advent-dialog *) { animation: none !important; transition: none !important; }
 :root[data-motion="off"] .home-px .advent-confetti,
 :root[data-motion="off"] .home-px .advent-snow,

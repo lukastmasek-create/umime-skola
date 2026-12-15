@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ADVENT_PRIZES, adventClock, adventMsToMidnight, adventPrize, adventReward, adventWindow, canOpenDoor, duplicateBonus, openedDays } from "./advent.ts";
+import { ADVENT_PRIZES, adventClock, adventMsToMidnight, adventPrize, adventReward, adventWindow, canClaimDoor, canOpenDoor, duplicateBonus, openedDays } from "./advent.ts";
 import { getShopItem } from "./shop.ts";
 import { AVATARS } from "./avatars.ts";
 import { BANNERS, FRAME_IDS } from "./cosmetics.ts";
@@ -102,4 +102,13 @@ test("pražská půlnoc zpřístupní další okénko, ale po 26. prosinci akci 
 test("obnovení kalendáře je načasované na půlnoc v Praze", () => {
   assert.equal(adventMsToMidnight(new Date("2026-12-08T22:59:59.999Z")), 1);
   assert.equal(adventMsToMidnight(new Date("2026-12-08T23:00:00Z")), 86_400_000);
+});
+
+test("odměna náleží jen aktuálnímu pražskému dni, i když jde procvičovat dál", () => {
+  for (let today = 0; today <= 27; today++) {
+    for (let day = 0; day <= 27; day++) {
+      assert.equal(canClaimDoor(day, today), today >= 1 && today <= 24 && day === today);
+    }
+  }
+  for (const invalid of ["15", 15.1, null, false, {}, [15]]) assert.equal(canClaimDoor(invalid, 15), false);
 });

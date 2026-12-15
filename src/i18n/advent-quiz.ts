@@ -1,11 +1,12 @@
 import { tr8, type Locale } from "@/i18n/config";
 
-// Otázka k každému z 24 okének: české vánoční zvyky, svátky a kultura. Pořadí odpovídá dni (okénko 4 = Barbora,
+// Otázka k každému z 24 okének: vánoční zvyky, čeština, matematika a přírodní vědy. Pořadí odpovídá dni (okénko 4 = Barbora,
 // 5–6 = Mikuláš, 13 = Lucie, 21 = slunovrat, 24 = Štědrý den). Psáno česky a anglicky; ostatní jazyky berou angličtinu.
 type Text = Record<Locale, string>;
 const both = (cs: string, en: string): Text => tr8(cs, en, en, en);
 
 export type AdventQuiz = {
+  subject: Text;
   question: Text;
   options: readonly [Text, Text, Text];
   // Index správné odpovědi v `options`.
@@ -17,6 +18,7 @@ export type AdventQuiz = {
 export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   // 1
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
       "Co znamená latinské slovo adventus, od něhož pochází název „advent“?",
       "What does the Latin word adventus, the root of “Advent”, mean?",
@@ -30,6 +32,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 2
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both("Kolik svíček má tradiční adventní věnec?", "How many candles does a traditional Advent wreath have?"),
     options: [both("čtyři", "four"), both("sedm", "seven"), both("dvanáct", "twelve")],
     answer: 0,
@@ -40,6 +43,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 3
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both("Z jakého jazyka k nám přišlo slovo „Vánoce“?", "Which language did the Czech word “Vánoce” come from?"),
     options: [both("z latiny", "Latin"), both("z angličtiny", "English"), both("z němčiny", "German")],
     answer: 2,
@@ -50,6 +54,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 4 (4. prosince, svatá Barbora)
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
       "Co se podle zvyku dává 4. prosince, na svatou Barboru, do vázy s vodou?",
       "What, according to custom, goes into a vase of water on 4 December, St Barbara’s Day?",
@@ -63,6 +68,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 5 (mikulášský podvečer)
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
       "Koho Mikuláš tradičně doprovází na návštěvě v podvečer 5. prosince?",
       "Who traditionally walks with St Nicholas on his visit on the evening of 5 December?",
@@ -76,6 +82,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 6 (Mikuláš)
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both("Kým byl svatý Mikuláš, jehož svátek je 6. prosince?", "Who was St Nicholas, whose day is 6 December?"),
     options: [both("vojákem z Prahy", "a soldier from Prague"), both("českým knížetem", "a Czech duke"), both("biskupem z Myry", "the bishop of Myra")],
     answer: 2,
@@ -86,6 +93,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 7
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
       "Jak se česky nazývá vánoční scéna s jesličkami, Marií, Josefem a pastýři?",
       "What do Czechs call a Christmas scene with the manger, Mary, Joseph and the shepherds?",
@@ -98,20 +106,17 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
     ),
   },
   // 8
+  // Reference: https://e-sbirka.gov.cz/sb/1990/167
   {
-    question: both(
-      "Od kterého roku je Štědrý den, 24. prosince, v Česku svátkem a dnem pracovního klidu?",
-      "Since which year has Christmas Eve, 24 December, been a public holiday in Czechia?",
-    ),
-    options: [both("od roku 1993", "since 1993"), both("od roku 2005", "since 2005"), both("od roku 2016", "since 2016")],
+    subject: both("Dějepis", "History"),
+    question: both("Ve kterém roce byl Štědrý den zařazen mezi dny pracovního klidu v tehdejším Československu?", "In what year did Czechoslovakia add Christmas Eve to its non-working holidays?"),
+    options: [both("1993", "1993"), both("2005", "2005"), both("1990", "1990")],
     answer: 2,
-    why: both(
-      "Do té doby byl 24. prosinec běžným pracovním dnem. Dnes je volno, takže zbývá čas na poslední přípravy i rodinnou večeři.",
-      "Until then 24 December was an ordinary working day. Today it is a day off, which leaves time for last preparations and the family dinner.",
-    ),
+    why: both("Bylo to v roce 1990. Zákon č. 167/1990 Sb. zařadil 24. prosinec mezi dny pracovního klidu.", "It was 1990. Act No. 167/1990 added 24 December to the country’s non-working holidays."),
   },
   // 9
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both("Které město je v Česku nejproslulejší svým perníkem?", "Which Czech town is most famous for its gingerbread?"),
     options: [both("Pardubice", "Pardubice"), both("Plzeň", "Plzeň"), both("Karlovy Vary", "Karlovy Vary")],
     answer: 0,
@@ -122,6 +127,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 10
   {
+    subject: both("Výtvarná výchova", "Art"),
     question: both(
       "Který malíř a ilustrátor je proslulý obrázky zasněžených českých vesnic a vánočních scén?",
       "Which painter and illustrator is famous for pictures of snowy Czech villages and Christmas scenes?",
@@ -135,6 +141,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 11
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
       "Kdo každý rok předává Betlémské světlo, plamínek přivezený z Betléma?",
       "Who hands out the Bethlehem Light, a flame brought from Bethlehem, every year?",
@@ -147,20 +154,17 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
     ),
   },
   // 12
+  // Reference: https://m.praha8.cz/Stanoviste-c-11-Misto-prvniho-vanocniho-stromku.html
   {
-    question: both(
-      "Kde se podle tradice rozsvítil první veřejný vánoční stromek v Praze (rok 1812)?",
-      "Where, by tradition, did the first public Christmas tree in Prague stand (in 1812)?",
-    ),
-    options: [both("ve Stavovském divadle", "in the Estates Theatre"), both("na Karlově mostě", "on Charles Bridge"), both("na Pražském hradě", "at Prague Castle")],
+    subject: both("Dějepis", "History"),
+    question: both("Kde podle pražské tradice postavil Johann Carl Liebich roku 1812 vánoční stromek pro své hosty?", "Where, according to Prague tradition, did Johann Carl Liebich put up a Christmas tree for his guests in 1812?"),
+    options: [both("v libeňském zámečku", "at Libeň Château"), both("na Karlově mostě", "on Charles Bridge"), both("na Pražském hradě", "at Prague Castle")],
     answer: 0,
-    why: both(
-      "Podle tradičního vyprávění ho roku 1812 nechal postavit ředitel Stavovského divadla Liebich. Zvyk zdobit stromek se pak pomalu rozšířil do domácností.",
-      "By the traditional account, the director of the Estates Theatre, Liebich, had it put up in 1812. The custom of decorating a tree then slowly spread to homes.",
-    ),
+    why: both("Liebich řídil Stavovské divadlo, ale stromek postavil ve svém libeňském sídle pro štědrovečerní hosty.", "Liebich directed the Estates Theatre, but he put up the tree for his Christmas Eve guests at his home in Libeň."),
   },
   // 13 (svatá Lucie)
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
       "13. prosince má svátek svatá Lucie. S čím ji lidé v minulosti spojovali?",
       "13 December is St Lucy’s Day. What did people in the past connect it with?",
@@ -174,6 +178,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 14
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
       "Jak se jmenuje sladké pletené pečivo s rozinkami a mandlemi, které se peče na Vánoce?",
       "What is the sweet braided bread with raisins and almonds that is baked for Christmas called?",
@@ -187,6 +192,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 15
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both("Kdy se v Česku tradičně rozdávají vánoční dárky?", "When are Christmas presents traditionally given in Czechia?"),
     options: [both("na Štědrý večer 24. prosince", "on the evening of 24 December"), both("ráno 25. prosince", "on the morning of 25 December"), both("6. ledna", "on 6 January")],
     answer: 0,
@@ -197,42 +203,32 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 16
   {
-    question: both("Kdo napsal Českou mši vánoční „Hej, mistře“?", "Who composed the Czech Christmas Mass “Hej, mistře”?"),
-    options: [both("Antonín Dvořák", "Antonín Dvořák"), both("Jakub Jan Ryba", "Jakub Jan Ryba"), both("Bedřich Smetana", "Bedřich Smetana")],
+    subject: both("Matematika", "Math"),
+    question: both("V krabici je 24 perníčků. Třetina má tvar hvězdy. Kolik perníčků má jiný tvar?", "A box contains 24 gingerbread cookies. One third are star-shaped. How many have a different shape?"),
+    options: [both("8", "8"), both("16", "16"), both("18", "18")],
     answer: 1,
-    why: both(
-      "Napsal ji roku 1796 učitel a skladatel Jakub Jan Ryba z Rožmitálu pod Třemšínem. Patří k nejznámějším českým vánočním skladbám a o Vánocích zní v mnoha kostelech.",
-      "It was written in 1796 by the teacher and composer Jakub Jan Ryba of Rožmitál pod Třemšínem. It is one of the best-known Czech Christmas works and is heard in many churches at Christmas.",
-    ),
+    why: both("Třetina z 24 je 8. Zbylých 24 − 8 = 16 perníčků má jiný tvar.", "One third of 24 is 8. The other 24 − 8 = 16 cookies have a different shape."),
   },
   // 17
   {
-    question: both(
-      "Která pohádka z roku 1973 se v Česku o Vánocích vysílá v televizi skoro každý rok?",
-      "Which 1973 fairy-tale film is shown on Czech television almost every Christmas?",
-    ),
-    options: [both("Pyšná princezna", "Pyšná princezna"), both("Princezna ze mlejna", "Princezna ze mlejna"), both("Tři oříšky pro Popelku", "Three Wishes for Cinderella (Tři oříšky pro Popelku)")],
+    subject: both("Čeština", "Czech"),
+    question: both("Které slovo ve větě „Na stole voní čerstvé perníčky.“ je přídavné jméno?", "Which word in the Czech sentence “Na stole voní čerstvé perníčky.” is an adjective?"),
+    options: [both("voní", "voní"), both("perníčky", "perníčky"), both("čerstvé", "čerstvé")],
     answer: 2,
-    why: both(
-      "Je to společná pohádka československých a východoněmeckých filmařů, v níž Popelku hraje Libuše Šafránková. Pro mnoho rodin patří k Vánocům stejně jako stromek.",
-      "It is a Czechoslovak and East German co-production in which Libuše Šafránková plays Cinderella. For many families it belongs to Christmas as much as the tree.",
-    ),
+    why: both("Ptáme se: Jaké perníčky? Čerstvé. „Čerstvé“ popisuje vlastnost perníčků, „voní“ je sloveso.", "Ask: What kind of gingerbread cookies? Fresh ones. Čerstvé means “fresh” and describes the cookies; voní is the verb."),
   },
   // 18
+  // Reference: https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form
   {
-    question: both(
-      "Co podle pověry uvidí ten, kdo vydrží celý Štědrý den nejíst?",
-      "What, according to the superstition, will you see if you manage not to eat all through Christmas Eve?",
-    ),
-    options: [both("zlaté prasátko", "a golden piglet"), both("zlatého kapra", "a golden carp"), both("zlatou hvězdu", "a golden star")],
+    subject: both("Přírodověda", "Science"),
+    question: both("Kolik hlavních ramen má pravidelná hvězdicovitá sněhová vločka?", "How many main arms does a symmetrical star-shaped snowflake have?"),
+    options: [both("šest", "six"), both("pět", "five"), both("osm", "eight")],
     answer: 0,
-    why: both(
-      "Je to zlaté prasátko. Zvyk pochází z doby, kdy se na Štědrý den držel půst až do večeře.",
-      "It is the golden piglet. The custom comes from the time when people fasted on Christmas Eve until dinner.",
-    ),
+    why: both("Šest ramen souvisí se šestibokou krystalovou strukturou ledu. Vločky mohou mít i jiné tvary, třeba destičky nebo sloupky.", "The six arms reflect the hexagonal structure of ice. Snow crystals can take other shapes, including plates and columns."),
   },
   // 19
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both("Která ryba je tradičním českým štědrovečerním pokrmem?", "Which fish is the traditional Czech Christmas Eve dish?"),
     options: [both("losos", "salmon"), both("kapr", "carp"), both("štika", "pike")],
     answer: 1,
@@ -243,58 +239,40 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   },
   // 20
   {
-    question: both(
-      "Co si podle zvyku dáváme pod talíř nebo do peněženky, aby se nás drželo štěstí a peníze?",
-      "What, by custom, do we put under the plate or in the wallet to keep luck and money with us?",
-    ),
-    options: [both("kousek jmelí", "a sprig of mistletoe"), both("ořechovou skořápku", "a walnut shell"), both("kapří šupinu", "a carp scale")],
+    subject: both("Matematika", "Math"),
+    question: both("Na světelném řetězu se opakuje trojice: červená, zelená, zlatá. Jakou barvu má 14. žárovka?", "A string of lights repeats red, green, gold. What colour is the 14th bulb?"),
+    options: [both("zlatou", "gold"), both("červenou", "red"), both("zelenou", "green")],
     answer: 2,
-    why: both(
-      "Šupina ze štědrovečerního kapra má podle lidové víry přinést peníze a štěstí na celý příští rok.",
-      "A scale from the Christmas Eve carp is believed to bring money and luck for the whole coming year.",
-    ),
+    why: both("Prvních 12 žárovek tvoří čtyři celé trojice. Třináctá žárovka je červená a čtrnáctá zelená.", "The first 12 bulbs make four complete groups. Bulb 13 is red, so bulb 14 is green."),
   },
   // 21 (zimní slunovrat)
+  // Reference: https://science.nasa.gov/svs/solstice-animations/
   {
-    question: both(
-      "Čím je zimní slunovrat, který připadá na 21. nebo 22. prosince, zvláštní?",
-      "What is special about the winter solstice, which falls on 21 or 22 December?",
-    ),
-    options: [both("je to nejkratší den a nejdelší noc v roce", "it is the shortest day and longest night of the year"), both("Slunce vychází nejdříve v roce", "the Sun rises earliest in the year"), both("je to první den adventu", "it is the first day of Advent")],
+    subject: both("Zeměpis a vesmír", "Geography and space"),
+    question: both("Co platí pro Česko v den prosincového slunovratu?", "What is true of Czechia on the day of the December solstice?"),
+    options: [both("Má nejkratší dobu denního světla v roce.", "It has the shortest daylight period of the year."), both("Slunce vychází nejdříve v roce.", "The Sun rises earliest in the year."), both("Den a noc jsou přibližně stejně dlouhé.", "Day and night are about equally long.")],
     answer: 0,
-    why: both(
-      "Po slunovratu se dny zase prodlužují. Podle badatelů mají některé vánoční zvyky, třeba rozsvěcování světel a zdobení zelenými větvemi, kořeny v dávných oslavách slunovratu.",
-      "After the solstice the days grow longer again. Researchers think some Christmas customs, such as lighting lights and decorating with green branches, have roots in ancient solstice celebrations.",
-    ),
+    why: both("Česko leží na severní polokouli, která je při prosincovém slunovratu nejvíc odkloněná od Slunce. Na jižní polokouli je to naopak: mají nejdelší den v roce.", "Czechia is in the Northern Hemisphere, which tilts farthest away from the Sun at the December solstice. The Southern Hemisphere gets its longest day instead."),
   },
   // 22
   {
-    question: both(
-      "Co podle zvyku znamená, když se v příčně rozkrojeném jablku objeví pravidelná hvězda?",
-      "What does it mean, by custom, when a regular star appears in an apple cut across?",
-    ),
-    options: [both("dlouhou zimu", "a long winter"), both("zdraví a štěstí v příštím roce", "health and luck in the coming year"), both("hodně dárků", "plenty of presents")],
+    subject: both("Čeština", "Czech"),
+    question: both("Která věta má správně čárky v jednoduchém výčtu?", "Which Czech sentence has the correct commas in its simple list?"),
+    options: [both("Na věnec dáme šišky mašle a hvězdy.", "Na věnec dáme šišky mašle a hvězdy."), both("Na věnec dáme šišky, mašle a hvězdy.", "Na věnec dáme šišky, mašle a hvězdy."), both("Na věnec dáme šišky, mašle, a hvězdy.", "Na věnec dáme šišky, mašle, a hvězdy.")],
     answer: 1,
-    why: both(
-      "Jablko se na Štědrý večer krájí napříč. Hvězda z jadřince slibuje zdraví a štěstí, kříž naopak nemoc nebo starosti.",
-      "On Christmas Eve the apple is cut across. A star made by the core promises health and luck, while a cross warns of illness or worries.",
-    ),
+    why: both("Mezi „šišky“ a „mašle“ patří čárka. Před prostým spojovacím „a“ v tomto výčtu se čárka nepíše.", "A comma separates šišky and mašle. In this list there is no comma before the simple conjunction a (“and”)."),
   },
   // 23
   {
-    question: both(
-      "K čemu se na Štědrý večer lije do vody roztavené olovo, cín nebo vosk?",
-      "What is molten lead, tin or wax poured into water on Christmas Eve for?",
-    ),
-    options: [both("k výrobě ozdob", "to make decorations"), both("k zahřátí vody", "to warm the water"), both("k věštění budoucnosti", "to tell the future")],
+    subject: both("Fyzika", "Physics"),
+    question: both("Proč kostka ledu plave na hladině vody?", "Why does an ice cube float on water?"),
+    options: [both("Má vyšší hustotu než voda.", "It is denser than liquid water."), both("Voda led odpuzuje.", "Water repels ice."), both("Má nižší hustotu než voda.", "It is less dense than liquid water.")],
     answer: 2,
-    why: both(
-      "Z tvaru ztuhlého odlitku se věští, co přinese příští rok. Dnes se kvůli jedovatosti olova používá raději cín nebo vosk. Podobně se věští při pouštění ořechových lodiček nebo házení střevícem přes rameno.",
-      "The shape of the hardened piece is read to predict the coming year. Because lead is poisonous, tin or wax is now preferred. Fortunes are told in a similar way by floating walnut-shell boats or throwing a shoe over the shoulder.",
-    ),
+    why: both("Při mrznutí zabere stejné množství vody větší objem. Led má proto nižší hustotu než kapalná voda a část kostky vyčnívá nad hladinu.", "The same amount of water takes up more space when it freezes. Ice is therefore less dense than liquid water, and part of the cube stays above the surface."),
   },
   // 24 (Štědrý den)
   {
+    subject: both("Vánoční tradice", "Christmas traditions"),
     question: both("Kdo podle české tradice nosí dětem dárky pod stromeček?", "Who, in Czech tradition, brings the children their presents under the tree?"),
     options: [both("Ježíšek", "Ježíšek (the Baby Jesus)"), both("Santa Claus", "Santa Claus"), both("Děda Mráz", "Grandfather Frost")],
     answer: 0,
@@ -308,3 +286,4 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
 export function adventQuiz(day: number): AdventQuiz | null {
   return Number.isInteger(day) && day >= 1 && day <= ADVENT_QUIZ.length ? ADVENT_QUIZ[day - 1] : null;
 }
+

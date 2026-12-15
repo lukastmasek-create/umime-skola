@@ -8,12 +8,17 @@ import { readQuizAnswer, saveQuizAnswer } from "@/lib/advent-quiz";
 
 const KEYS = ["A", "B", "C"] as const;
 
-// Otázka o českých Vánocích v okně s dárkem. Odpovědět jde jednou za okénko; po odpovědi (správné i špatné) se ukáže
-// správná volba a vysvětlení. Odpověď se pamatuje na tomto zařízení, takže u otevřeného okénka zůstane vidět.
-export function AdventQuizCard({ locale, day, year,onAnswer }: { locale: Locale; day: number; year: number; onAnswer?:(correct:boolean)=>void }) {
+// Dnešní odpověď zůstává na zařízení. Starší dny jsou opakovatelné a historii nepřepisují.
+export function AdventQuizCard({ locale, day, year, practice, onAnswer }: {
+  locale: Locale;
+  day: number;
+  year: number;
+  practice: boolean;
+  onAnswer?: (correct: boolean) => void;
+}) {
   const t = getAdventText(locale);
   const quiz = adventQuiz(day);
-  const [choice, setChoice] = useState<number | null>(() => readQuizAnswer(year, day));
+  const [choice, setChoice] = useState<number | null>(() => practice ? null : readQuizAnswer(year, day));
   if (!quiz) return null;
 
   const answered = choice !== null;
@@ -22,13 +27,13 @@ export function AdventQuizCard({ locale, day, year,onAnswer }: { locale: Locale;
   function pick(index: number) {
     if (choice !== null) return;
     setChoice(index);
-    saveQuizAnswer(year, day, index);
-    onAnswer?.(index===quiz?.answer);
+    if (!practice) saveQuizAnswer(year, day, index);
+    onAnswer?.(index === quiz?.answer);
   }
 
   return (
     <section className="advent-quiz" aria-labelledby="advent-quiz-question">
-      <p className="advent-quiz-tag">{t.quizTag}</p>
+      <p className="advent-quiz-tag">{t.quizTag} <span>· {quiz.subject[locale]}</span></p>
       <p id="advent-quiz-question" className="advent-quiz-q">
         {quiz.question[locale]}
       </p>
@@ -63,7 +68,7 @@ export function AdventQuizCard({ locale, day, year,onAnswer }: { locale: Locale;
             <p tabIndex={-1} className={`advent-quiz-verdict ${correct ? "is-right" : "is-wrong"}`}>
               {correct ? t.quizRight : `${t.quizWrong} ${fillAdvent(t.quizAnswerWas, { i: quiz.options[quiz.answer][locale] })}`}
             </p>
-            <p className="advent-quiz-why">{quiz.why[locale]}</p>
+            <p className="advent-quiz-why"><strong>{t.fact}</strong> {quiz.why[locale]}</p>
           </>
         )}
       </div>

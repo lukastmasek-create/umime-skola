@@ -35,7 +35,7 @@ function wearBody(item: ShopItem): Record<string, string> | null {
   }
 }
 
-export type PrizeView = { day: number; amount: number | null; fresh: boolean; duplicate: boolean };
+export type PrizeView = { day: number; amount: number | null; fresh: boolean; duplicate: boolean; practice?: boolean; unclaimed?: boolean };
 
 // Okno s dárkem: velký náhled věci, body a tlačítka „nasadit hned“. Otevře se po otevření okénka
 // i při klepnutí na už otevřené okénko.
@@ -46,7 +46,7 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
   const ref = useRef<HTMLDialogElement>(null);
   const wearLocked = useRef(new Set<string>());
   const [wear, setWear] = useState<Record<string, WearState>>({});
-  const prize = adventPrize(view.day);
+  const prize = view.unclaimed ? null : adventPrize(view.day);
   const items = (prize?.items ?? []).map((id) => getShopItem(id)).filter((item): item is ShopItem => Boolean(item));
   const avatar = items.find((i) => i.kind === "avatar");
   const frame = items.find((i) => i.kind === "frame");
@@ -123,22 +123,25 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
               ))}
             </div>
           )}
-          <h3 id="advent-dialog-title">{fillAdvent(t.giftTitle, { d: view.day })}</h3>
+          <h3 id="advent-dialog-title">{fillAdvent(view.practice ? t.door : t.giftTitle, { d: view.day })}</h3>
+          {view.practice && <p className="advent-review">{t.practice}</p>}
 
-          <div className="advent-stage" onPointerMove={tilt} onPointerLeave={untilt} style={stage ? ({ background: stage } as CSSProperties) : undefined} aria-hidden="true">
-            <span className="advent-stage-art">
-              {avatar ? (
-                <Avatar id={avatar.ref} size={104} frame={frame ? (frame.ref as FrameId) : null} />
-              ) : frame ? (
-                <Avatar id={avatarId} size={104} frame={frame.ref as FrameId} />
-              ) : title ? (
-                <span className="advent-stage-title">{title.names[locale]}</span>
-              ) : stage ? null : (
-                <span className="advent-stage-points">+{points}</span>
-              )}
-            </span>
-            {(avatar || frame) && <i className="advent-stage-shadow" />}
-          </div>
+          {(view.fresh || items.length > 0) && (
+            <div className="advent-stage" onPointerMove={tilt} onPointerLeave={untilt} style={stage ? ({ background: stage } as CSSProperties) : undefined} aria-hidden="true">
+              <span className="advent-stage-art">
+                {avatar ? (
+                  <Avatar id={avatar.ref} size={104} frame={frame ? (frame.ref as FrameId) : null} />
+                ) : frame ? (
+                  <Avatar id={avatarId} size={104} frame={frame.ref as FrameId} />
+                ) : title ? (
+                  <span className="advent-stage-title">{title.names[locale]}</span>
+                ) : stage ? null : (
+                  <span className="advent-stage-points">+{points}</span>
+                )}
+              </span>
+              {(avatar || frame) && <i className="advent-stage-shadow" />}
+            </div>
+          )}
 
           {items.length > 0 && (
             <ul className="advent-gifts">
@@ -166,12 +169,13 @@ export function AdventPrizeDialog({ locale, view, year, avatarId, onClose }: { l
             </ul>
           )}
 
-          <p className="advent-points">+{points} {t.unit}</p>
+          {view.fresh && <p className="advent-points">+{points} {t.unit}</p>}
+          {!view.fresh && !view.unclaimed && <p className="advent-note">{t.collected}</p>}
           {view.duplicate && <p className="advent-note">{t.dupe}</p>}
           {failed && <p className="advent-note is-error" role="alert">{t.wearFailed}</p>}
 
           <div className="companion-inline-slot center"><CourseCompanion cue={cue} locale={locale} avatarOverride={avatarId}/></div>
-          <AdventQuizCard locale={locale} day={view.day} year={year} onAnswer={correct=>emit(correct?"correct":"incorrect",`advent-quiz:${year}:${view.day}`)} />
+          <AdventQuizCard practice={Boolean(view.practice)} locale={locale} day={view.day} year={year} onAnswer={correct=>emit(correct?"correct":"incorrect",`advent-quiz:${year}:${view.day}`)} />
         </div>
 
         <div className="advent-dialog-actions">
