@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { DotGothic16, Jersey_10, Onest, Pangolin, Pixelify_Sans } from "next/font/google";
 import "../globals.css";
 import "../site-chrome.css";
@@ -46,9 +47,10 @@ const OPENS_IN_NEW_TAB = tr8("otevře se na nové kartě", "opens in a new tab",
 const BACK_TO_TOP = tr8("Zpět nahoru", "Back to top", "Nach oben", "Наверх", "Нагору", "ページ上部へ", "Volver arriba", "Retour en haut");
 
 const PARTNERS_LABEL = tr8("Partneři", "Partners", "Partner", "Партнёры", "Партнери", "パートナー", "Socios", "Partenaires");
+// Official wordmarks from each partner's homepage, served locally with the footer.
 const PARTNERS = [
-  { name: "INFIS", href: "https://infis.cz/" },
-  { name: "SIT Port", href: "https://sitport.cz/" },
+  { name: "INFIS", href: "https://infis.cz/", logo: "/brand/partners/infis.png", width: 367, height: 100, theme: "infis" },
+  { name: "SIT Port", href: "https://sitport.cz/", logo: "/brand/partners/sit-port.svg", width: 148, height: 48, theme: "sitport" },
 ] as const;
 
 const CONTACT_EMAIL_BREAK = CONTACT_EMAIL.lastIndexOf("@") + 1;
@@ -225,6 +227,19 @@ export default async function LocaleLayout({
                 {dict.nav.shop}
               </Link>
             </div>
+            <section className="sf-panel sf-partners" aria-labelledby="footer-partners">
+              <h2 id="footer-partners">{PARTNERS_LABEL[locale]}</h2>
+              <div className="sf-partner-links">
+                {PARTNERS.map(({ name, href, logo, width, height, theme }) => (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                    className={`footer-link sf-partner sf-partner--${theme}`}
+                    aria-label={`${name} (${OPENS_IN_NEW_TAB[locale]})`}>
+                    <Image src={logo} alt={name} width={width} height={height} unoptimized className="sf-partner-logo" />
+                    <span className="sf-partner-arrow" aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </section>
             <div className="sf-bar">
               <div className="sf-contact">
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link sf-instagram">
@@ -234,16 +249,6 @@ export default async function LocaleLayout({
                   <span>Instagram <span className="sf-handle">@{INSTAGRAM_HANDLE}</span><span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span></span>
                 </a>
               </div>
-              <section className="sf-partners" aria-labelledby="footer-partners">
-                <h2 id="footer-partners">{PARTNERS_LABEL[locale]}</h2>
-                <div className="sf-partner-links">
-                  {PARTNERS.map(({ name, href }) => (
-                    <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="footer-link sf-partner">
-                      {name} <span aria-hidden="true">↗</span><span className="sr-only"> ({OPENS_IN_NEW_TAB[locale]})</span>
-                    </a>
-                  ))}
-                </div>
-              </section>
               <a href="#page-top" className="footer-link sf-top">
                 <span aria-hidden="true">↑</span>{BACK_TO_TOP[locale]}
               </a>
