@@ -40,15 +40,16 @@ for (const [width, route] of [[320, "/fr/o-nas"], [390, "/cs"], [820, "/de/o-nas
     });
     expect(problems).toEqual([]);
 
+    // Reading order follows the new panel: logo, email, legal links, shop.
     await footer.locator(".sf-logo").focus();
     await page.keyboard.press("Tab");
-    await expect(footer.locator(".sf-shop")).toBeFocused();
-    if (route.endsWith("/o-nas")) {
-      await page.keyboard.press("Tab");
-      await expect(footer.locator(".page-guide-trigger")).toBeFocused();
-    }
+    await expect(footer.locator(".sf-email")).toBeFocused();
     await page.keyboard.press("Tab");
-    await expect(footer.getByRole("navigation").getByRole("link").first()).toBeFocused();
+    const navigation = footer.getByRole("navigation");
+    await expect(navigation.getByRole("link").first()).toBeFocused();
+    await navigation.getByRole("button").focus();
+    await page.keyboard.press("Tab");
+    await expect(footer.locator(".sf-shop")).toBeFocused();
   });
 }
 

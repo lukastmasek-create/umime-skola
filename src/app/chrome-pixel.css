@@ -533,226 +533,179 @@ body > footer.site-footer.chrome-px {
 
 body > footer.site-footer.chrome-px::before {
   height: 3px;
-  background: var(--cp-stripe) repeat-x 0 0 / 280px 3px;
+  background: linear-gradient(90deg, #7361ef 0 15%, #66c5ff 15% 30%, #58eab3 30% 45%,
+    #ffcf60 45% 60%, #ff876d 60% 75%, #fa82bd 75% 90%, #a58afc 90%);
 }
 .site-footer .sf-stripe-shade { inset: 0 0 auto; height: 3px; pointer-events: none; }
 
-.sf-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  max-inline-size: 90rem;
+.sf-shell {
+  max-inline-size: 72rem;
   margin-inline: auto;
-  padding-block: clamp(1.5rem, 3.2vw, 3.5rem) 1.15rem;
-  padding-inline: max(clamp(12px, 1.8vw, 28px), env(safe-area-inset-left))
-    max(clamp(12px, 1.8vw, 28px), env(safe-area-inset-right));
+  padding-block: clamp(1.75rem, 4.6vw, 3.75rem) max(.85rem, env(safe-area-inset-bottom));
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
 }
-.sf-brand,
-.sf-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
+.sf-panel {
+  --sf-frame: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0,
+    calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px,
+    calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px),
+    calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%,
+    12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 1.75vw, 1.5rem);
+}
+.sf-panel::before,
+.sf-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.sf-panel::before {
+  inset: 0;
+  background: linear-gradient(90deg, #bbd3fb, #639fd2 27%, #67becd 48%, #7f92d9 66%, #e4af93 85%, #fdecba);
+  clip-path: var(--sf-frame);
+}
+.sf-panel::after {
+  inset: 2px;
+  background: radial-gradient(ellipse at 10% 0%, #1a3f5f 0%, transparent 58%),
+    radial-gradient(ellipse at 94% 0%, #28365b 0%, transparent 56%), linear-gradient(#172e4c, #102139);
+  box-shadow: inset 0 -4px #09182f;
+  clip-path: var(--sf-frame);
+}
+.sf-brand {
+  display: grid;
+  justify-items: start;
+  align-content: center;
   min-inline-size: 0;
 }
-.sf-brand { align-content: center; }
 .sf-logo {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  inline-size: min(100%, clamp(12rem, 21vw, 300px));
+  inline-size: min(100%, 14.5rem);
   min-block-size: 44px;
-  filter: drop-shadow(0 3px 1px #050c1f);
 }
 .sf-logo > span { display: flex; inline-size: 100%; }
 .sf-logo > span > img { inline-size: 100%; block-size: auto; }
 .sf-logo > img { display: none; }
-.sf-tools { max-inline-size: 100%; }
-
-.sf-links,
-.sf-contact {
+.sf-copy {
+  margin: 0;
+  color: #d3ddf2;
+  font: 600 max(.9375rem, var(--type-ui))/1.3 var(--font-copy);
+  overflow-wrap: anywhere;
+}
+.sf-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  min-inline-size: 0;
   align-content: center;
-  gap: 8px;
-  padding: 10px;
-  border: 1px solid #6784af;
-  border-radius: 9px;
-  corner-shape: notch;
-  background: var(--chrome-rail-face);
-  box-shadow: var(--chrome-rail-shadow);
 }
-.sf-contact { grid-template-columns: minmax(0, 1fr); }
 
 .site-footer.chrome-px .footer-link {
   display: inline-flex;
-  padding: 10px .65rem;
+  gap: .4rem;
+  min-inline-size: min(44px, 100%);
   max-inline-size: 100%;
+  padding: 8px clamp(6px, .7vw, 12px);
   text-align: center;
+  font-size: max(1rem, var(--type-ui));
   white-space: normal;
   overflow-wrap: anywhere;
-  text-wrap: balance;
   scroll-margin-block: .6rem;
 }
-.site-footer.chrome-px .sf-top { --header-accent: #7ee0b0; color: #b7ffda; }
-.sf-copy {
-  margin: 0;
-  padding: .5rem 1rem max(1rem, env(safe-area-inset-bottom));
-  color: #fff2d4;
-  font: 600 var(--type-ui)/var(--lh-snug) var(--font-copy);
-  text-align: center;
-  text-shadow: 0 2px 3px #030816, 0 0 8px #030816;
-  overflow-wrap: anywhere;
+.site-footer.chrome-px .footer-link > svg { flex: none; }
+.site-footer.chrome-px .footer-link::before {
+  --sf-notch: 5px;
+  inset: 0;
+  border-radius: 0;
+  clip-path: polygon(0 var(--sf-notch), var(--sf-notch) var(--sf-notch), var(--sf-notch) 0,
+    calc(100% - var(--sf-notch)) 0, calc(100% - var(--sf-notch)) var(--sf-notch), 100% var(--sf-notch),
+    100% calc(100% - var(--sf-notch)), calc(100% - var(--sf-notch)) calc(100% - var(--sf-notch)),
+    calc(100% - var(--sf-notch)) 100%, var(--sf-notch) 100%,
+    var(--sf-notch) calc(100% - var(--sf-notch)), 0 calc(100% - var(--sf-notch)));
+  background: linear-gradient(var(--header-top), var(--header-face));
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px var(--header-wall);
 }
+.site-footer.chrome-px .sf-about { --header-top: #254e78; --header-face: #1d3d63; --header-rim: #53799e; }
+.site-footer.chrome-px .sf-privacy { --header-top: #205352; --header-face: #193e44; --header-rim: #43837b; }
+.site-footer.chrome-px .sf-cookies { --header-top: #614735; --header-face: #463541; --header-rim: #87795d; }
+.site-footer.chrome-px .sf-message { --header-top: #59364f; --header-face: #452d46; --header-rim: #876177; }
+.site-footer.chrome-px .sf-terms { --header-top: #463b69; --header-face: #392f58; --header-rim: #69679e; }
+.site-footer.chrome-px .sf-links > button { --header-top: #623e38; --header-face: #49313d; --header-rim: #87665f; }
+.site-footer.chrome-px .sf-shop {
+  --header-top: #ffdd81;
+  --header-face: #f0b142;
+  --header-rim: #fff0bc;
+  --header-wall: #a05225;
+  color: #24172b;
+  font-weight: 800;
+  flex-direction: column;
+  min-block-size: 72px;
+}
+.site-footer.chrome-px .sf-email {
+  justify-content: flex-start;
+  padding-inline: 0;
+  color: #b7eef4;
+  text-align: start;
+}
+.site-footer.chrome-px .sf-email::before { content: none; }
+.site-footer.chrome-px .sf-email:hover { text-decoration: underline; }
 
-/* Size to the chosen text, not just the viewport. Keep long legal labels whole. */
-@container site-footer (width < 29rem) {
-  .sf-links > .footer-link:nth-child(n + 3) { grid-column: 1 / -1; }
+.sf-bar,
+.sf-contact,
+.sf-partners,
+.sf-partner-links,
+.sf-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  min-inline-size: 0;
 }
-@container site-footer (width >= 29rem) {
-  .sf-links { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
-  .site-footer.chrome-px .sf-links > .footer-link { overflow-wrap: break-word; }
+.sf-bar { justify-content: space-between; padding: .8rem .75rem 0; gap: .75rem; }
+.sf-partners { justify-content: center; }
+.sf-partners h2 {
+  margin: 0;
+  color: #cbd9ef;
+  font: 700 max(.9375rem, var(--type-ui))/1.2 var(--font-copy);
 }
-@container site-footer (width >= 42rem) {
-  .sf-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-  .sf-brand { grid-column: 1 / -1; justify-content: space-between; }
-}
+.sf-tools { justify-content: center; margin-block-start: .35rem; }
+.site-footer.chrome-px .sf-tools .footer-link { color: #d3ddf2; }
+.site-footer.chrome-px .sf-tools .footer-link::before { content: none; }
+.site-footer.chrome-px .sf-tools .footer-link:hover { text-decoration: underline; }
+.site-footer.chrome-px .sf-instagram { --header-top: #1f3655; --header-face: #12253f; --header-rim: #8a5c7e; }
+.sf-instagram svg, .sf-handle { color: #ffa8cf; }
+.site-footer.chrome-px .sf-top { --header-top: #1a4550; --header-face: #153043; --header-rim: #3d7e78; color: #b7ffda; }
+.site-footer.chrome-px .sf-partner { --header-top: #243f5c; --header-face: #172f49; --header-rim: #527395; }
+.sf-partner > [aria-hidden] { color: #a8d7ff; }
+
 @container site-footer (width >= 60rem) {
-  .sf-panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr) minmax(0, 1.1fr); }
-  .sf-brand { grid-column: auto; flex-direction: column; justify-content: center; }
+  .sf-panel {
+    grid-template-columns: minmax(15rem, 1.36fr) minmax(0, 3.25fr) minmax(6.5rem, .68fr);
+    gap: clamp(.85rem, 1.4vw, 1.3rem);
+  }
+  .sf-brand {
+    border-inline-end: 1px solid #6b91b85c;
+    padding-inline-end: .8rem;
+  }
+  .sf-links { grid-template-columns: minmax(0, .74fr) minmax(0, 1fr) minmax(0, 1.12fr); }
+}
+@container site-footer (width < 45rem) {
+  .sf-bar { justify-content: center; padding-inline: 0; }
+  .sf-partners { order: 0; flex: 1 1 100%; }
+}
+@container site-footer (width < 24rem) {
+  .sf-links { grid-template-columns: minmax(0, 1fr); }
+  .sf-panel { gap: .7rem; }
 }
 
 @media (forced-colors: active), print {
-  .sf-scene { display: none; }
-  .site-footer.chrome-px .footer-link { border: 1px solid currentColor; }
-}
-
-/* Compact chrome on public pages only. Match the actual route root, not a
-   body-wide flag, so the shared footer stays unchanged on game and lesson routes. */
-:where(main.world:has(
-  > :is(.home-landscape, .contact-page, .legal-page, .pro-pixel-page),
-  > .space-page.home-px > #o-nas
-)) + .site-footer.chrome-px {
-  &::before {
-    box-shadow: 0 2px 9px #8fd0ff50;
-  }
-
-  & .sf-panel {
-    gap: clamp(.55rem, 1.2vw, .8rem);
-    padding-block: clamp(.8rem, 1.8vw, 1.3rem) .55rem;
-  }
-
-  & :is(.sf-brand, .sf-tools) {
-    gap: .35rem;
-  }
-
-  & :is(.sf-links, .sf-contact) {
-    gap: 7px;
-    padding: 6px;
-  }
-
-  @container site-footer (25rem <= width < 42rem) {
-    & .sf-contact {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    }
-
-    & .sf-contact > .footer-link:first-child {
-      grid-column: 1 / -1;
-    }
-  }
-
-  & .sf-copy {
-    padding-block: .2rem max(.55rem, env(safe-area-inset-bottom));
-  }
-
-  & :is(.footer-link, .page-guide-trigger) {
-    --sf-edge-light: var(--header-accent, var(--guide-accent, #8fd0ff));
-    --sf-halo: #0000;
-    --sf-glint-inset: 5px;
-    position: relative;
-    min-inline-size: 44px;
-    min-block-size: 44px;
-    overflow-wrap: anywhere;
-  }
-
-  & .page-guide-trigger { --sf-glint-inset: 1px; }
-
-  /* Bevel, solid lower wall and contact shadow give the face depth without
-     changing the size of the clickable area or adding a scene/renderer. */
-  & .footer-link::before {
-    box-shadow:
-      inset 0 1px var(--header-highlight), inset 0 -2px #07122680,
-      0 var(--header-depth) var(--header-wall), 0 calc(var(--header-depth) + 1px) #071226,
-      0 calc(var(--header-depth) + 2px) 6px #030b1966, 0 0 10px var(--sf-halo);
-  }
-
-  & .page-guide-trigger {
-    border-color: var(--header-border, var(--guide-rim));
-    box-shadow:
-      inset 0 1px #ffffff38, inset 0 -2px #07122675,
-      0 var(--guide-depth) color-mix(in srgb, var(--guide-rim) 42%, #071226),
-      0 calc(var(--guide-depth) + 1px) #050e20, 0 0 10px var(--sf-halo);
-  }
-
-  & :is(.footer-link, .page-guide-trigger)::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    inset-block-start: var(--sf-glint-inset);
-    inset-inline-start: 5px;
-    inline-size: 46%;
-    block-size: 2px;
-    background: linear-gradient(90deg, transparent, var(--sf-edge-light), #fff2d4, transparent);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  & :is(.footer-link, .page-guide-trigger):focus-visible {
-    --header-border: var(--cp-gold);
-    --sf-halo: #ffd86b66;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    & :is(.footer-link, .page-guide-trigger):hover {
-      --header-border: color-mix(in srgb, var(--sf-edge-light), #fff2d4 30%);
-      --sf-halo: color-mix(in srgb, var(--sf-edge-light) 60%, transparent);
-    }
-  }
-
-  & .footer-link:active::before,
-  & .page-guide-trigger:active {
-    box-shadow: inset 0 2px #07122666, inset 0 -1px #ffffff26, 0 1px #071226;
-  }
-
-  @media (forced-colors: active), print {
-    &::before { box-shadow: none; }
-    & .page-guide-trigger { border-color: currentColor; }
-    & :is(.footer-link, .page-guide-trigger)::after { content: none; }
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :where(html:not([data-motion="off"]) main.world:has(
-    > :is(.home-landscape, .contact-page, .legal-page, .pro-pixel-page),
-    > .space-page.home-px > #o-nas
-  )) + .site-footer.chrome-px {
-    & :is(.footer-link, .page-guide-trigger):focus-visible:not(:active)::after {
-      animation: sf-border-glint var(--dur-sheen, 620ms) ease-out both;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      & :is(.footer-link, .page-guide-trigger):hover:not(:active)::after {
-        animation: sf-border-glint var(--dur-sheen, 620ms) ease-out both;
-      }
-    }
-  }
-
-  @keyframes sf-border-glint {
-    0% { opacity: 0; transform: translateX(0); }
-    30%, 64% { opacity: 1; }
-    100% { opacity: 0; transform: translateX(90%); }
-  }
+  .sf-scene, .sf-panel::before, .sf-panel::after { display: none; }
+  .sf-panel, .site-footer.chrome-px .footer-link { border: 1px solid currentColor; }
 }
 
 /* Keep one compact row on narrow screens. Navigation and utilities have
