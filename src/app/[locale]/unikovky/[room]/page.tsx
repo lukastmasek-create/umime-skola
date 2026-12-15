@@ -43,7 +43,7 @@ export default async function EscapeRoomPage({ params }: RouteProps) {
               {meta && <span>{meta.subject}</span>}
               <span><span className="sr-only">{t.list.difficulty}: </span>{level} ({difficulty}/5)</span>
               <span>{fill(t.list.roomsCount, { n: roomCount })}</span>
-              <span>{fill(t.list.minutes, { min: Math.round(escapeTimeLimit(room) / 60) })}</span>
+              <span>{t.ui.timed}: {fill(t.list.minutes, { min: Math.round(escapeTimeLimit(room) / 60) })}</span>
             </div>
           </header>
           <EscapeRoom locale={locale} roomId={room} />

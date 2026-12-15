@@ -26,7 +26,7 @@ const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ""));
 
 // Výpis únikovek s řazením podle obtížnosti nebo předmětu a filtrem podle předmětu.
-export function EscapeList({ locale, t, cards }: { locale: Locale; t: EscapeText["list"]; cards: EscapeCard[] }) {
+export function EscapeList({ locale, t, cards, timedLabel }: { locale: Locale; t: EscapeText["list"]; cards: EscapeCard[]; timedLabel: string }) {
   const [sort, setSort] = useState<Sort>("default");
   const [subject, setSubject] = useState<string | null>(null);
 
@@ -170,7 +170,7 @@ export function EscapeList({ locale, t, cards }: { locale: Locale; t: EscapeText
                           {level} ({room.difficulty}/5)
                         </span>
                         <span>{fill(t.roomsCount, { n: room.roomCount })}</span>
-                        <span>{fill(t.minutes, { min: room.minutes })}</span>
+                        <span>{timedLabel}: {fill(t.minutes, { min: room.minutes })}</span>
                       </div>
                       <span className="game-library-card-action" aria-hidden={room.available || undefined}>
                         {room.available ? t.play : t.soon} {room.available && <span>→</span>}
