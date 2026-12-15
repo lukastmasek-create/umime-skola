@@ -73,6 +73,7 @@ export function QuizTemplateDemo({
 
   return (
     <div
+      data-template-selected={isSelectedTemplate || undefined}
       className={`qt-demo card flex flex-col gap-4 ${
         variant === "fullscreen" ? "gradient-hero border-2" : ""
       }`}
@@ -85,7 +86,7 @@ export function QuizTemplateDemo({
           id={`${templateId}-pick`}
           aria-labelledby={`${templateId}-pick ${templateId}`}
           onClick={onPick}
-          className={`btn-bouncy pill px-3 py-1.5 text-xs font-semibold ${
+          className={`qt-pick btn-bouncy pill px-3 py-1.5 text-xs font-semibold ${
             isSelectedTemplate
               ? "bg-[var(--accent-green)] text-[#101828]"
               : "bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--brand-50)]"

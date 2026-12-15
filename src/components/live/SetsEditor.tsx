@@ -8,6 +8,7 @@ import { fmt, getLiveText } from "@/i18n/live";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getSetsExtraText } from "@/i18n/sets-extra";
 import type { Locale } from "@/i18n/config";
+import { authEntryHref } from "@/lib/auth-next";
 import { MAX_IMAGE_CHARS, isChoice } from "@/lib/live/logic";
 import type { SetItem } from "@/lib/live/types";
 import { SET_ICON } from "@/lib/game-icons";
@@ -252,9 +253,9 @@ export function SetsEditor({ locale }: { locale: Locale }) {
 
   if (login) {
     return (
-      <div className="sets-tile mx-auto flex max-w-md flex-col items-center gap-4 text-center">
+      <div className="sd-panel sd-gate mx-auto flex max-w-md flex-col items-center gap-4 text-center">
         <p className="login-prompt-text">{t.sets.loginRequired}</p>
-        <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
+        <Link href={authEntryHref(locale, "prihlaseni", { next: `/${locale}/hrat-spolecne/sady` })} className="sd-action is-primary">
           {getDictionary(locale).nav.login}
         </Link>
       </div>
@@ -492,8 +493,8 @@ export function SetsEditor({ locale }: { locale: Locale }) {
             )}
           </fieldset>
         ))}
-        {draft.questions.some((q) => q.kind === "choice") && <p className="text-sm text-[var(--faint)]">{x.imageHint}</p>}
-        <div className="flex flex-wrap gap-3">
+        {draft.questions.some((q) => q.kind === "choice") && <p className="sd-panel sd-status text-sm text-[var(--faint)]">{x.imageHint}</p>}
+        <div className="sd-panel sd-status flex flex-wrap gap-3">
           <button type="button" onClick={() => addQuestion()} disabled={draft.questions.length >= MAX_QUESTIONS} className="sd-action">
             <Plus aria-hidden className="h-4 w-4" /> {t.sets.addQuestion}
           </button>
@@ -532,7 +533,7 @@ export function SetsEditor({ locale }: { locale: Locale }) {
   // Seznam sad: karty ve stylu lobby na homepage, každá s vlastní barvou a nálepkou.
   return (
     <div className="sd-list flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="sd-panel sd-shelf flex flex-wrap items-center justify-between gap-3">
         <button type="button" ref={newSet} onClick={() => setDraft({ id: null, title: "", questions: [blankQuestion()] }, false)} className="sd-action is-primary">
           <Plus aria-hidden className="h-4 w-4" /> {t.sets.newSet}
         </button>
@@ -540,7 +541,7 @@ export function SetsEditor({ locale }: { locale: Locale }) {
       </div>
       {errMsg}
       {sets === null ? (
-        <p className="text-[var(--muted)]">{t.create.loading}</p>
+        !error && <p role="status" className="sd-panel sd-status text-[var(--muted)]">{t.create.loading}</p>
       ) : (
         <ul className="sd-grid">
           {sets.map((s) => {

@@ -122,11 +122,11 @@ export function SocialView({ locale }: { locale: Locale }) {
   const input = "w-full min-h-11 min-w-0 rounded-lg border-2 border-[var(--field-border)] bg-[var(--surface)] px-3 py-2 text-sm";
 
   return (
-    <div className="flex flex-col gap-8 wrap-anywhere [--radius-btn:6px] [--radius-card:9px] [&_button]:min-h-11">
+    <div className="parta-content flex flex-col gap-8 wrap-anywhere [&_button]:min-h-11">
       {message && <p className="card p-3 text-sm font-semibold text-[var(--danger)]">{message}</p>}
 
       {league && (
-        <section className="card flex flex-col gap-4 p-5 sm:p-6">
+        <section className="card parta-league flex flex-col gap-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="mb-2 flex flex-wrap items-center gap-2 text-xl font-extrabold" style={heading}>
@@ -154,9 +154,8 @@ export function SocialView({ locale }: { locale: Locale }) {
                   <p className="my-1 text-xs font-bold text-[var(--danger)]">▼ {t.demoteZone}</p>
                 )}
                 <div
-                  className={`flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border-2 p-3 ${
-                    row.me ? "border-[var(--edge)] accent-fill" : "border-[var(--border-soft)]"
-                  }`}
+                  className="parta-league-row flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border p-3"
+                  data-current={row.me || undefined}
                 >
                   <span className="text-sm font-bold">{i + 1}.</span>
                   <Avatar id={row.avatar} icon={row.icon} size={28} />
@@ -170,7 +169,7 @@ export function SocialView({ locale }: { locale: Locale }) {
       )}
 
       <section className="flex flex-col gap-4">
-        <div className="card grid gap-2 p-4 sm:p-5">
+        <div className="card parta-section-head grid gap-2 p-4 sm:p-5">
           <h2 className="text-xl font-extrabold" style={heading}>
             {t.groups}
           </h2>
@@ -257,7 +256,7 @@ export function SocialView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="flex flex-col gap-3">
-        <div className="card grid gap-2 p-4 sm:p-5">
+        <div className="card parta-section-head grid gap-2 p-4 sm:p-5">
           <h2 className="text-xl font-extrabold" style={heading}>
             {t.duels}
           </h2>
@@ -291,7 +290,7 @@ export function SocialView({ locale }: { locale: Locale }) {
               (d.claimed ? (
                 <span className="text-xs font-bold text-[var(--muted)]">✓ {t.claimed}</span>
               ) : (
-                <button disabled={busy} onClick={() => act({ action: "claim", duelId: d.id })} className="btn-bouncy bg-[var(--accent-500)] px-3 py-1.5 text-xs font-bold text-white">
+                <button disabled={busy} onClick={() => act({ action: "claim", duelId: d.id })} className="btn-bouncy bg-[var(--brand-fill)] px-3 py-1.5 text-xs font-bold text-white">
                   {fill(t.claim, d.reward)}
                 </button>
               ))}

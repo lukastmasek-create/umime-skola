@@ -19,8 +19,8 @@
   text-decoration: none;
 }
 .sc-all:hover { border-color: var(--catalog-accent-edge); background: color-mix(in srgb, var(--catalog-accent) 14%, var(--surface-muted)); }
-.sc-all[aria-current="page"] { background: var(--catalog-accent); color: #20192d; border-color: var(--catalog-accent-edge); box-shadow: inset 0 2px var(--catalog-accent-glint), 0 3px var(--shadow-ink); }
-.sc-all[aria-current="page"]:hover { background: var(--catalog-accent-hover); }
+.sc-all[aria-current="page"] { background: var(--catalog-key-face, var(--catalog-accent)); color: var(--catalog-key-ink, #20192d); border-color: var(--catalog-accent-edge); box-shadow: inset 0 2px var(--catalog-key-rim, var(--catalog-accent-glint)), 0 3px var(--shadow-ink); }
+.sc-all[aria-current="page"]:hover { background: var(--catalog-key-face-hover, var(--catalog-accent-hover)); }
 .sc-all:focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
 
 .sc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; margin: 0; padding: 0; list-style: none; }

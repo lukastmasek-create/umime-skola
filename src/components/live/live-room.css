@@ -36,6 +36,7 @@
 .game-page .lr-room.arena-stage {
   --lr-tint: color-mix(in srgb, var(--game-accent) 15%, var(--surface));
   background: radial-gradient(ellipse 75% 22rem at 50% 0, var(--lr-tint), transparent), var(--background);
+  color: var(--foreground);
   padding: clamp(.45rem, 1.5vw, 1.1rem);
   border-radius: 6px !important;
   overflow-wrap: anywhere;
@@ -332,4 +333,141 @@
 @media (forced-colors: active) {
   .live-join :is(.live-code-input, .live-code-action):focus-visible { outline-color: Highlight; }
   .live-join .live-code-input[aria-invalid="true"] { border-style: dashed; }
+}
+
+/* Host setup and the pasted-code route share the plaza, including before the
+   room status or local identity has loaded. Keep the treatment on these routes. */
+.live-together-scene > .game-page-backdrop {
+  background:
+    linear-gradient(180deg, #12162d48, #10152ee8 24rem, #10152e 42rem),
+    url("/arena/plaza-960.webp") center top / max(56rem, 100%) auto no-repeat,
+    #10152e;
+}
+.live-together-scene > .game-page-backdrop::before { opacity: .35; }
+
+.live-together-scene .game-page {
+  --background: #101932;
+  --surface: #172745;
+  --surface-muted: #203455;
+  --foreground: #fff3da;
+  --muted: #d3def0;
+  --border-soft: #415777;
+  --edge: #627795;
+  --brand-600: #c9b8ff;
+  --danger: #ff9a97;
+  --live-edge: #657fad;
+  --live-action: #ffdb82;
+  color: var(--foreground);
+  color-scheme: dark;
+}
+:root[data-theme="light"] .live-together-scene .game-page {
+  --background: #d7e3f7;
+  --surface: #e6eefb;
+  --surface-muted: #cedff4;
+  --foreground: #162640;
+  --muted: #354c6d;
+  --border-soft: #7892b7;
+  --edge: #546c92;
+  --brand-600: #534397;
+  --danger: #942136;
+  --live-edge: #546c92;
+  --live-action: #6241ae;
+  --display-outline: 0 transparent;
+  color-scheme: light;
+}
+.live-together-scene .game-page :is(.live-setup, .live-join-stage, .live-join) {
+  color: var(--foreground);
+  background: var(--surface);
+  border: 2px solid var(--live-edge);
+  border-radius: 8px !important;
+  corner-shape: notch;
+  box-shadow: inset 0 2px #c4d9ff30, 0 4px var(--game-ink);
+}
+.live-together-scene .live-setup {
+  overflow: visible;
+  padding: clamp(.55rem, 2vw, 1.15rem);
+}
+.live-together-scene .live-join-stage { background: var(--background); }
+.live-together-scene .live-setup :is(.live-setup-heading, .lobby-panel, .arena-panel) {
+  padding: clamp(.65rem, 2vw, 1.15rem);
+  border: 1px solid var(--live-edge);
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: inset 0 2px #b6d2ff24, 0 3px var(--game-ink);
+  backdrop-filter: none;
+}
+.live-together-scene .live-setup-heading {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--live-action) 12%, var(--surface)), var(--background) 72%);
+}
+.live-together-scene :is(.live-setup-heading p, .host-mode-description) { color: var(--muted); }
+.live-together-scene .live-setup-heading h1 { font-size: var(--type-h1); }
+.live-together-scene .live-setup .arena-mode {
+  min-height: 44px;
+  border-color: var(--border-soft);
+  background: var(--surface);
+  color: var(--foreground);
+  transition: none;
+}
+.live-together-scene .live-setup .arena-mode img { transition: none; }
+.live-together-scene .live-setup .arena-mode:is(:hover, [aria-checked="true"]) {
+  border-color: var(--mode);
+  background: color-mix(in srgb, var(--mode) 13%, var(--surface));
+}
+.live-together-scene .live-setup .arena-mode[aria-checked="true"] { box-shadow: inset 0 0 0 1px var(--mode), 0 3px var(--game-ink); }
+:root[data-theme="light"] .live-together-scene .live-setup [aria-checked="true"] .host-mode-label { color: var(--foreground); }
+.live-together-scene .live-setup .host-sources input:checked + label {
+  border-color: var(--source-accent);
+  background: color-mix(in srgb, var(--source-accent) 20%, var(--surface));
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--source-accent), 0 3px var(--game-ink);
+}
+.live-together-scene .live-setup :is(.live-scroll, .host-field input:not([type="range"])) {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-soft);
+}
+.live-together-scene .live-setup-field option {
+  background: var(--surface);
+  color: var(--foreground);
+}
+.live-together-scene .live-join .live-code-action {
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  corner-shape: notch;
+  background: var(--surface);
+  text-decoration: none;
+}
+.live-together-scene .live-join .live-code-action:is(:hover, :focus-visible) {
+  border-color: var(--live-action);
+  background: color-mix(in srgb, var(--live-action) 12%, var(--surface));
+}
+.live-together-scene .live-setup .live-item { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .live-together-scene .arena-btn { transform: none; transition: none; }
+}
+:root[data-motion="off"] .live-together-scene .arena-btn { transform: none; transition: none; }
+.live-together-scene .live-setup :is(.arena-mode:hover, .arena-mode:hover img) { transform: none; }
+.live-together-scene .live-setup :is(.arena-mode, .arena-btn):focus-visible {
+  outline: 3px solid var(--live-action);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .live-together-scene :is(.live-setup-heading, .live-join.card, .lr-host-bar) {
+    animation: together-plaza-in 240ms var(--ease-out) both;
+  }
+  :root:not([data-motion="off"]) .live-together-scene .arena-mode { transition: transform 160ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-motion="off"]) .live-together-scene .live-setup .arena-mode:hover { transform: translateY(-2px); }
+  }
+  :root:not([data-motion="off"]) .live-together-scene .live-setup .arena-mode:active { transform: translateY(2px); }
+}
+@keyframes together-plaza-in {
+  from { opacity: .75; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@media (forced-colors: active) {
+  .live-together-scene .live-setup .arena-mode[aria-checked="true"],
+  .live-together-scene .live-setup .host-sources input:checked + label { border-color: Highlight; }
+  .live-together-scene .live-setup :focus-visible { outline-color: Highlight; }
 }

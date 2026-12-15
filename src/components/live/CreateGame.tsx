@@ -11,6 +11,7 @@ import type { LiveMode, SetItem } from "@/lib/live/types";
 import { liveApi, saveHost } from "./api";
 import { errorText } from "./LiveRoom";
 import "../game-entry.css";
+import "./live-room.css";
 import { MODE_ACCENT } from "./shared";
 
 // Barvy karet režimů: stejná paleta jako karty na homepage.
@@ -151,17 +152,17 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
     router.push(`/${locale}/hrat-spolecne/${r.pin}`);
   }
 
-  const fieldInner = "text-base [&_option]:bg-[#1b1a30]";
+  const fieldInner = "live-setup-field text-base";
   const label = "flex flex-col gap-1 text-sm font-semibold";
 
   return (
     <form onSubmit={submit} className="live-setup arena-stage mx-auto flex max-w-4xl flex-col gap-4" data-arena={mode.toLowerCase()}>
-      <div>
+      <header className="live-setup-heading">
         <h1 className="mb-1 text-3xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
           {t.create.title}
         </h1>
-        <p className="game-instructions mt-3">{t.create.subtitle}</p>
-      </div>
+        <p className="mt-2">{t.create.subtitle}</p>
+      </header>
 
       <div className="lobby-panel">
         <h2 id={sourceId} className="mb-4 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
@@ -214,7 +215,7 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
               {filtered.length > 0 && (
                 <div role="listbox" aria-label={t.create.course} onBlur={(e) => {
                   if (!e.currentTarget.contains(e.relatedTarget)) setFocusedCourse(null);
-                }} className="live-scroll max-h-72 overflow-y-auto rounded-md bg-[#0b1030]/60 p-1.5" style={{ ["--ac" as string]: "#8fd0ff" } as CSSProperties}>
+                }} className="live-scroll max-h-72 overflow-y-auto rounded-md p-1.5" style={{ ["--ac" as string]: "#8fd0ff" } as CSSProperties}>
                   {filtered.map((c, i) => {
                     const on = c.slug === slug;
                     return (
@@ -296,7 +297,7 @@ export function CreateGame({ locale, initialMode = "QUIZ" }: { locale: Locale; i
                 {t.create.modes[m].name}
                 {mode === m && <span aria-hidden>✓</span>}
               </span>
-              <span className="text-xs leading-snug" style={{ color: "#cfc8e4" }}>{t.create.modes[m].description}</span>
+              <span className="host-mode-description text-sm leading-snug">{t.create.modes[m].description}</span>
             </button>
           ))}
         </div>

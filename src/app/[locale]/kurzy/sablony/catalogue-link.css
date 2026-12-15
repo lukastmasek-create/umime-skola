@@ -31,6 +31,26 @@
   padding: clamp(1rem, 3vw, 1.5rem);
   overflow-wrap: anywhere;
 }
+:root:not([data-theme="light"]) .qt-demo.card {
+  --surface: #14283f;
+  --surface-muted: #203855;
+  --border-soft: #506b90;
+  --brand-50: #33386c;
+  --brand-100: #7492b9;
+  --brand-600: #bbd0ff;
+  border-color: var(--border-soft);
+  background: linear-gradient(145deg, #1d3657, #101f36 66%);
+  box-shadow: inset 0 2px #ffffff18, 0 4px #081529;
+}
+:root:not([data-theme="light"]) .qt-demo.card[data-template-selected] {
+  border-color: #85dcb4;
+  box-shadow: inset 0 2px #85dcb4, 0 4px #081529;
+}
+:root:not([data-theme="light"]) .qt-demo[data-template-selected] .qt-pick {
+  border: 1px solid #85dcb4;
+  background: #193e43;
+  color: #d3ffeb;
+}
 .qt-demo button {
   min-width: 0;
   max-width: 100%;

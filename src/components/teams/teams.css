@@ -1,9 +1,10 @@
 /* Týmy: one set of inks for the overview, classroom and assignment player.
    Keep the existing sky; the OS theme must not opt students into light panels. */
 .edx.edx-workspace {
+  color-scheme: dark;
   --background: #0c152c;
-  --surface: #16284a;
-  --surface-muted: #20365a;
+  --surface: #172646;
+  --surface-muted: #203353;
   --foreground: #fff5dc;
   --muted: #c1d1ec;
   --brand-50: #332f68;
@@ -36,8 +37,9 @@
   padding: 2px;
 }
 :root[data-theme="light"] .edx.edx-workspace {
+  color-scheme: light;
   --background: #e2edff;
-  --surface: #fbfcff;
+  --surface: #eff4ff;
   --surface-muted: #e6edfe;
   --foreground: #171a39;
   --muted: #3c4b6a;
@@ -55,7 +57,13 @@
   --edx-shadow: #8299ba;
   background: transparent;
 }
-.edx-workspace > header { margin-inline: .5rem; border-bottom: 2px solid var(--border-soft); }
+.edx-workspace > header {
+  margin: .35rem .45rem 0;
+  border-bottom: 2px solid var(--border-soft);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--brand-500) 14%, var(--surface)), var(--surface) 72%);
+}
+.edx-workspace > header nav { align-items: stretch; }
+.edx-workspace > header h1 { font-size: var(--type-h1); line-height: var(--lh-heading); }
 .edx-workspace > header h1 { color: var(--warning-text); }
 .edx-workspace .edx-main { padding: clamp(.55rem, 3vw, 1.5rem); }
 .edx-workspace :where(.flex, .grid) > :where(div, section, span, li, label, form, aside, details, ul, p),

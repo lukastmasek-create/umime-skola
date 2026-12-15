@@ -167,6 +167,13 @@
 }
 
 .continue:hover { background: #b1f4cd; }
+:global(:root:not([data-theme="light"])) .continue {
+  border-color: #77bd9b;
+  background: #214841;
+  color: #d3ffe8;
+}
+:global(:root:not([data-theme="light"])) .continue:hover { background: #2e5a50; }
+
 
 .campfire {
   display: grid;

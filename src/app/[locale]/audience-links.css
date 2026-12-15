@@ -53,6 +53,17 @@
   --muted: #e3e3ed;
 }
 
+/* Replace the nearly white paper rim on the older student/teacher cards
+   and FAQ; the illustrations and cream lettering keep their contrast. */
+:root:not([data-theme="light"]) .audience-page :is(.gcard-live, .faq-item) {
+  border-color: color-mix(in srgb, var(--ga, #8fd0ff) 43%, #51678e);
+}
+
+:root:not([data-theme="light"]) .audience-page :is(.gcard-live, .audience-step) .gcard-cover {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ga, #8fd0ff) 19%, #172841), #131e37);
+  border-block-end: 1px solid #53688f;
+}
+
 .audience-page .gcard-live::before { content: none; }
 .audience-page .gcard-title { letter-spacing: var(--display-spacing); }
 .audience-page :is(.gcard-cover, .gcard-live) { --radius-card: 8px; }

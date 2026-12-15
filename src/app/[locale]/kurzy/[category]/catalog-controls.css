@@ -18,6 +18,16 @@
   --catalog-accent-top: #ffd868;
   --catalog-accent-glint: #fff3bd;
 }
+/* Keep large, repeated controls dark; reserve the category color for their rim. */
+:root:not([data-theme="light"]) .course-catalog {
+  --catalog-key-top: color-mix(in srgb, var(--catalog-accent) 21%, var(--surface-muted));
+  --catalog-key-base: color-mix(in srgb, var(--catalog-accent) 12%, var(--surface));
+  --catalog-key-hover: color-mix(in srgb, var(--catalog-accent) 27%, var(--surface-muted));
+  --catalog-key-rim: color-mix(in srgb, var(--catalog-accent) 55%, var(--edge));
+  --catalog-key-face: linear-gradient(var(--catalog-key-top), var(--catalog-key-base));
+  --catalog-key-face-hover: linear-gradient(var(--catalog-key-hover), var(--catalog-key-base));
+  --catalog-key-ink: var(--foreground);
+}
 .course-catalog:not([data-category="zakladni"]) {
   --catalog-accent-hover: color-mix(in srgb, var(--catalog-accent) 72%, white);
   --catalog-accent-edge: color-mix(in srgb, var(--catalog-accent) 52%, #20192d);
@@ -193,7 +203,7 @@
   font-size: 1rem;
 }
 .course-paper-open {
-  --open-bevel: inset 0 1px var(--catalog-accent-glint), inset 0 -2px color-mix(in srgb, var(--catalog-accent-edge) 44%, transparent);
+  --open-bevel: inset 0 1px var(--catalog-key-rim, var(--catalog-accent-glint)), inset 0 -2px color-mix(in srgb, var(--catalog-accent-edge) 44%, transparent);
   --open-marker-size: 1.55rem;
   --open-marker-inset: .35rem;
   --open-marker-space: calc(var(--open-marker-size) + 2 * var(--open-marker-inset));
@@ -209,9 +219,9 @@
   padding-inline-start: var(--open-marker-space);
   border: 1px solid var(--catalog-accent-edge);
   border-radius: 7px;
-  background: linear-gradient(var(--catalog-accent-top), var(--catalog-accent));
+  background: var(--catalog-key-face, linear-gradient(var(--catalog-accent-top), var(--catalog-accent)));
   box-shadow: var(--open-bevel), 0 4px var(--catalog-accent-edge), 0 6px 8px #0005;
-  color: #20192d;
+  color: var(--catalog-key-ink, #20192d);
   font-size: 1rem;
   font-weight: 750;
   line-height: 1.25;
@@ -240,7 +250,7 @@
 .course-catalog #vyber-kurzu .course-paper:is(:hover, :focus-visible) { border-color: var(--catalog-accent); }
 .course-paper:focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
 .course-paper:is(:hover, :focus-visible) .course-paper-open {
-  background: linear-gradient(var(--catalog-accent-glint), var(--catalog-accent-hover));
+  background: var(--catalog-key-face-hover, linear-gradient(var(--catalog-accent-glint), var(--catalog-accent-hover)));
 }
 
 /* Clip the face layers so the link can cast a stepped shadow and keep its focus outline. */

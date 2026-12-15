@@ -1,0 +1,73 @@
+/* A route-local palette keeps shared cards and form widgets readable. */
+.parta-page {
+  --parta-glow: #897bdf;
+  --parta-shadow: #071022;
+  --radius-card: 9px;
+  --radius-btn: 7px;
+  overflow-wrap: anywhere;
+}
+:root:not([data-theme="light"]) .parta-page {
+  color-scheme: dark;
+  --foreground: #fff3da;
+  --muted: #ccdaf0;
+  --surface: #182b47;
+  --surface-muted: #223b59;
+  --edge: #52719c;
+  --border-soft: #486084;
+  --field-border: #6483a9;
+}
+:root[data-theme="light"] .parta-page {
+  color-scheme: light;
+  --parta-glow: #6445b1;
+  --parta-shadow: #7686b055;
+  --surface: #ecf1fa;
+  --surface-muted: #dce8f6;
+}
+.parta-page .parta-heading {
+  position: relative;
+  padding: clamp(1.05rem, 3vw, 1.65rem);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-card);
+  color: var(--foreground);
+  background: linear-gradient(130deg, color-mix(in srgb, var(--parta-glow) 20%, var(--surface)), var(--surface) 67%);
+  box-shadow: inset 0 2px #ffffff25, 0 4px var(--parta-shadow);
+}
+.parta-page .parta-heading::before { display: none; }
+.parta-page .parta-heading h1 { font-size: var(--type-h1); }
+.parta-page :is(.card, .parta-section-head) {
+  min-inline-size: 0;
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border-soft);
+  box-shadow: inset 0 2px #ffffff18, inset 0 -3px var(--parta-shadow), 0 3px var(--parta-shadow);
+}
+.parta-page :is(.parta-league, .parta-section-head) {
+  border-color: color-mix(in srgb, var(--parta-glow) 45%, var(--edge));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--parta-glow) 11%, var(--surface)), var(--surface) 65%);
+}
+.parta-league-row {
+  border-color: var(--border-soft);
+  background: var(--surface-muted);
+}
+.parta-league-row[data-current] {
+  border-color: var(--warning-text);
+  background: color-mix(in srgb, var(--warning-text) 14%, var(--surface));
+  box-shadow: inset 3px 0 var(--warning-text);
+}
+.parta-page :is(button, input, a):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .parta-content > section {
+    animation: parta-arrive var(--dur-base) var(--ease-out) both;
+  }
+}
+:root[data-motion="off"] .parta-page .animate-pulse { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .parta-page .animate-pulse { animation: none; }
+}
+@keyframes parta-arrive {
+  from { opacity: .8; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}

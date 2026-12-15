@@ -6,6 +6,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { gameMeta, getGamesUiText } from "@/i18n/games-meta";
 import { getSetsExtraText } from "@/i18n/sets-extra";
+import { authEntryHref } from "@/lib/auth-next";
 import { canPlay } from "@/lib/game-fit";
 import { GAME_ICON, SET_ICON } from "@/lib/game-icons";
 import { CLASSIC_SLUGS, getGame } from "@/lib/games";
@@ -25,10 +26,10 @@ export default async function PlaySetPage({ params }: { params: Promise<{ locale
   const back = `/${locale}/hrat-spolecne/sady`;
   if (set === "login") {
     return (
-      <SpaceShell title={t.playTitle} back={{ href: back, label: t.backToSet }}>
-        <div className="sets-tile mx-auto flex max-w-md flex-col items-center gap-4 text-center">
+      <SpaceShell className="set-desk" title={t.playTitle} back={{ href: back, label: t.backToSet }}>
+        <div className="sd-panel sd-gate mx-auto flex max-w-md flex-col items-center gap-4 text-center">
           <p className="login-prompt-text">{t.playLogin}</p>
-          <Link href={`/${locale}/prihlaseni`} className="login-prompt-action">
+          <Link href={authEntryHref(locale, "prihlaseni", { next: `${back}/${encodeURIComponent(id)}` })} className="sd-action is-primary">
             {getDictionary(locale).nav.login}
           </Link>
         </div>
@@ -45,7 +46,7 @@ export default async function PlaySetPage({ params }: { params: Promise<{ locale
   return (
     <SpaceShell className="set-desk" eyebrow={t.playTitle} title={set.title} subtitle={ready.length ? t.playSubtitle : undefined} back={{ href: back, label: t.backToSet }}>
       <section className="sd-picker">
-        <h2 className="type-h3 font-bold flex flex-wrap items-center gap-3">
+        <h2 className="sd-panel sd-picker-head type-h3 font-bold flex flex-wrap items-center justify-between gap-3">
           {getGamesUiText(locale).classic}
           <span className="sd-count">{ready.length} / {games.length}</span>
         </h2>

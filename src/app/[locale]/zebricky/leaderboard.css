@@ -1,7 +1,7 @@
 .leaderboard-page {
   --leaderboard-gutter: clamp(.875rem, 3vw, 2rem);
   --board-panel: #102940;
-  --board-raised: #15203f;
+  --board-raised: #1a2a4d;
   --board-inset: #0c2036;
   --board-line: #536a8c;
   --board-text: #fff2d4;
@@ -14,7 +14,7 @@
 
 :root[data-theme="light"] .leaderboard-page {
   --board-panel: #fffaf0;
-  --board-raised: #ffffff;
+  --board-raised: #f1f3fc;
   --board-inset: #f0f3ff;
   --board-line: #8a94b4;
   --board-text: #16132b;
@@ -61,7 +61,7 @@
 .leaderboard-controls .site-page-heading {
   gap: .35rem;
   padding: clamp(.85rem, 3vw, 1.4rem);
-  background: var(--board-panel);
+  background: linear-gradient(130deg, color-mix(in srgb, var(--board-gold) 12%, var(--board-panel)), var(--board-panel) 65%);
   color: var(--board-text);
 }
 .leaderboard-controls .site-page-heading p { color: var(--board-copy); }
@@ -75,7 +75,7 @@
 .leaderboard-page :is(.leaderboard-results, .leaderboard-controls) .card {
   border-color: var(--board-line);
   background: var(--board-panel);
-  box-shadow: inset 0 1px #ffffff18, 0 4px var(--board-shadow);
+  box-shadow: inset 0 1px #ffffff24, inset 0 -3px var(--board-shadow), 0 3px var(--board-shadow);
 }
 
 .leaderboard-escape-filters nav { display: flex; flex-wrap: wrap; gap: .6rem; min-inline-size: 0; }

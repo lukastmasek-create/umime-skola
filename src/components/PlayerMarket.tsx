@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import Link from "next/link";
 import { authEntryHref } from "@/lib/auth-next";
 import { getShopText } from "@/i18n/shop";
@@ -474,13 +474,13 @@ export function PlayerMarket({ locale, onChange }: { locale: Locale; onChange?: 
                             const v = Number(e.target.value);
                             setRange(side === 0 ? [Math.min(v, hi), hi] : [lo, Math.max(v, lo)]);
                           }}
-                          className={`pointer-events-none absolute inset-0 h-5 w-full appearance-none bg-transparent! ${thumb}`}
+                          className={`pointer-events-none absolute inset-0 h-5 w-full appearance-none bg-transparent! pm-price-thumb ${thumb}`}
                         />
                       ))}
                     </div>
                     <div className="mt-2 flex justify-between text-xs font-extrabold">
-                      <span className="rounded-full bg-[var(--foreground)] px-2 py-0.5 text-[var(--background)]">{lo}</span>
-                      <span className="rounded-full bg-[var(--foreground)] px-2 py-0.5 text-[var(--background)]">{hi}</span>
+                      <span className="rounded-full pm-price-bound bg-[var(--foreground)] px-2 py-0.5 text-[var(--background)]">{lo}</span>
+                      <span className="rounded-full pm-price-bound bg-[var(--foreground)] px-2 py-0.5 text-[var(--background)]">{hi}</span>
                     </div>
                   </section>
                 )}
@@ -919,7 +919,7 @@ function BundleCard({
   return (
     <article className="pm-bundle">
       <div className="p-2">
-        <div className="flex min-h-28 items-center justify-center rounded-xl border-2 border-[var(--edge)] p-3 text-center text-lg font-extrabold text-[#16132b]" style={{ background: bundle.color }}>
+        <div className="pm-bundle-label flex min-h-28 items-center justify-center rounded-xl border-2 border-[var(--edge)] p-3 text-center text-lg font-extrabold text-[#16132b]" style={{ "--pm-bundle-tint": bundle.color } as CSSProperties}>
           {bundle.names[locale]}
         </div>
       </div>
