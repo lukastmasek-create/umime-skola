@@ -208,17 +208,26 @@
   outline-offset: 3px;
 }
 
-/* Disclosures share opaque surfaces, inset corners and scrollable link rows. */
+/* Menus reuse the pixel-code tile. Let it show between controls, not through
+   the lettering: the links sit on their own dark faces. */
+.site-header.chrome-px :is(.chrome-dropdown, .site-menu, .acct-pop) {
+  --chrome-window-rim: color-mix(in srgb, var(--chrome-group-color, #8fd0ff) 35%, var(--chrome-menu-edge));
+  --chrome-window-glint: color-mix(in srgb, var(--chrome-group-color, #8fd0ff) 55%, transparent);
+}
+
 .site-header.chrome-px :is(.chrome-dropdown, .acct-pop) {
   max-block-size: var(--chrome-menu-height);
   overflow-y: auto;
   overscroll-behavior-y: contain;
   scroll-padding-block: 0.4rem;
   margin-block-start: 10px;
-  border: 1px solid var(--chrome-menu-edge);
+  border: 1px solid var(--chrome-window-rim);
   border-radius: var(--chrome-menu-radius) !important;
-  background: linear-gradient(165deg, #1a2a4d, var(--chrome-menu-ink) 70%);
-  box-shadow: inset 0 1px #ffffff18, 0 4px 0 #070e20, 0 12px 24px #0406145c;
+  background:
+    linear-gradient(160deg, #1d33598c, #0c1830b8 76%),
+    url("/brand/menu-code-bg.svg") left 20% top / 380px 190px repeat,
+    var(--chrome-menu-ink);
+  box-shadow: inset 0 2px var(--chrome-window-glint), inset 0 -2px #060e22, 0 4px #070e20, 0 12px 24px #0406145c;
 }
 
 .site-header.chrome-px .chrome-dropdown {
@@ -237,7 +246,8 @@
   margin-block-end: 0.25rem;
   padding: 0.55rem 0.7rem;
   border-radius: calc(var(--chrome-menu-radius) - 6px);
-  background: color-mix(in srgb, var(--chrome-group-color) 12%, #182649);
+  background: color-mix(in srgb, var(--chrome-group-color) 16%, #182649);
+  box-shadow: inset 0 -2px var(--chrome-window-glint);
   color: var(--chrome-group-color);
   font-family: var(--font-heading), system-ui, sans-serif;
   font-size: var(--type-h6);
@@ -252,8 +262,9 @@
   inline-size: 100%;
   min-block-size: 44px;
   padding: 0.45rem 0.65rem;
-  border: 1px solid transparent;
+  border: 1px solid #8093c12e;
   border-radius: calc(var(--chrome-menu-radius) - 7px);
+  background-color: #111f3ae8;
   color: var(--foreground);
   font: 600 var(--type-ui)/var(--lh-snug) var(--font-copy);
   text-align: start;
@@ -313,10 +324,17 @@
   scroll-padding-block: 1rem;
   padding: clamp(0.65rem, 2vw, 1.35rem) max(0.65rem, env(safe-area-inset-right))
     max(1.05rem, env(safe-area-inset-bottom)) max(0.65rem, env(safe-area-inset-left));
-  border-block-end: 1px solid var(--chrome-menu-edge);
+  border-block: 1px solid var(--chrome-window-rim);
   border-radius: 0 0 var(--chrome-menu-radius) var(--chrome-menu-radius);
-  background: linear-gradient(142deg, #142646e8, #0d172ff2), url("/brand/menu-code-bg.svg") center / 640px 320px, #0d172f;
-  box-shadow: 0 4px 0 #070e20, 0 16px 30px #04061475;
+  background:
+    linear-gradient(142deg, #1a31548c, #0d172fb8),
+    url("/brand/menu-code-bg.svg") center top / 560px 280px repeat,
+    #0d172f;
+  box-shadow: inset 0 2px var(--chrome-window-glint), inset 0 -2px #050e22, 0 4px #070e20, 0 16px 30px #04061475;
+}
+
+@media (forced-colors: active) {
+  .site-header.chrome-px :is(.chrome-dropdown, .site-menu, .acct-pop) { background-image: none; }
 }
 
 .menu-cards {
@@ -383,9 +401,10 @@
   gap: 0.2rem;
   margin-block-start: 0.4rem;
   padding: 0.35rem;
-  border: 1px solid #40558a9c;
+  border: 1px solid color-mix(in srgb, var(--chrome-group-color, #8fd0ff) 30%, var(--chrome-menu-edge));
   border-radius: 11px;
-  background: #0c1831;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--chrome-group-color, #8fd0ff) 12%, #162644), #0c1831);
+  box-shadow: inset 0 2px color-mix(in srgb, var(--chrome-group-color, #8fd0ff) 36%, transparent);
 }
 .site-header.chrome-px .menu-languages { margin: 0; }
 
@@ -393,8 +412,6 @@
   display: grid;
   gap: .55rem;
   padding: .65rem;
-  background: linear-gradient(160deg, #212c50, #111a31 70%);
-  box-shadow: inset 0 1px #ffffff18, 0 5px #070d22, 0 18px 36px #0508199c;
   color: var(--foreground);
   font: 500 1rem/1.35 var(--font-copy);
 }
