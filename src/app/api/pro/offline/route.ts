@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { prisma } from "@/lib/prisma";
 import { handle } from "@/lib/live/http";
 import { LiveError } from "@/lib/live/service";
@@ -28,12 +29,12 @@ export async function GET(request: Request) {
             where: { options: { isEmpty: false }, ...notPlaceholderQuestion() },
             orderBy: { order: "asc" },
             take: MAX_QUESTIONS,
-            select: { id: true, prompt: true, options: true, correctIndex: true, explanation: true },
+            select: courseQuestionSelect,
           },
         },
       });
       if (!course) throw new LiveError("course-not-found", 404);
-      return { slug: course.slug, title: course.title, href: courseHref(course.category, course.slug), questions: course.questions, savedAt: Date.now() };
+      return { slug: course.slug, title: course.title, href: courseHref(course.category, course.slug), questions: course.questions.map(polishQuestion), savedAt: Date.now() };
     }
     const q = (params.get("q") ?? "").trim().slice(0, 60);
     const courses = await prisma.course.findMany({

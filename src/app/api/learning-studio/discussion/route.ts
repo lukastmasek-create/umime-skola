@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { NextResponse } from "next/server";
 import type { JsonObject } from "@/lib/feature-studio/json";
 import { auth } from "@/lib/auth";
@@ -39,7 +40,7 @@ export async function GET(request: Request) {
   const questionId = clean(params.get("questionId"), 100);
   if (!questionId) return json({ error: "question-required" }, 400);
   try {
-    const question = await prisma.question.findFirst({ where: { id: questionId, course: { published: true }, ...notPlaceholderQuestion() }, select: { id: true, prompt: true, course: { select: { title: true } } } });
+    const question = await prisma.question.findFirst({ where: { id: questionId, course: { published: true }, ...notPlaceholderQuestion() }, select: { ...courseQuestionSelect, course: { select: { title: true } } } });
     if (!question) return json({ error: "question-not-found" }, 404);
     const rows = await prisma.contactMessage.findMany({ where: { category: CATEGORY, topic: `question:${questionId}`, ...(access.role === "ADMIN" ? { status: { in: ["visible", "hidden"] } } : { status: "visible" }) }, orderBy: { createdAt: "asc" }, take: 300, select: { id: true, message: true, details: true, status: true, createdAt: true } }) as DiscussionRow[];
     const posts = rows.map((row) => {
@@ -59,7 +60,7 @@ export async function GET(request: Request) {
     const reports = params.get("reports") === "1" && access.role === "ADMIN"
       ? ((await prisma.contactMessage.findMany({ where: { category: REPORT_CATEGORY, topic: `question:${questionId}`, status: "new" }, orderBy: { createdAt: "asc" }, take: 100, select: { id: true, message: true, details: true, createdAt: true } })) as DiscussionReportRow[]).map((row) => ({ id: row.id, postId: clean(detailsObject(row.details).postId, 100), reason: clean(row.message, 400), createdAt: row.createdAt.toISOString() }))
       : [];
-    return json({ question: { id: question.id, prompt: question.prompt, course: question.course.title }, posts, role: access.role, reports });
+    return json({ question: { id: question.id, prompt: polishQuestion(question).prompt, course: question.course.title }, posts, role: access.role, reports });
   } catch {
     return json({ error: "discussion-unavailable" }, 503);
   }

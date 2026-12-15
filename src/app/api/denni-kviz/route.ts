@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion, publicCourseQuestion } from "@/lib/question-copy/server";
 import { sameOriginMutation } from "@/lib/request-origin";
 import { NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
@@ -97,11 +98,11 @@ async function pickIds(date: string, subject: string | null, difficulty: number)
 }
 
 async function questionsByIds(ids: string[]): Promise<PublicQuestion[]> {
-  const rows = await prisma.question.findMany({ where: { id: { in: ids } }, select: { id: true, prompt: true, options: true } });
+  const rows = await prisma.question.findMany({ where: { id: { in: ids } }, select: courseQuestionSelect });
   const byId = new Map(rows.map((r) => [r.id, r]));
   return ids.flatMap((id) => {
     const q = byId.get(id);
-    return q ? [{ id: q.id, prompt: q.prompt, options: q.options }] : [];
+    return q ? [publicCourseQuestion(q)] : [];
   });
 }
 
@@ -228,7 +229,7 @@ export async function POST(request: Request) {
       await lockActivityUser(tx, userId);
       const [state, q] = await Promise.all([
         load(userId, date, tx),
-        tx.question.findUnique({ where: { id: questionId }, select: { correctIndex: true, explanation: true } }),
+        tx.question.findUnique({ where: { id: questionId }, select: courseQuestionSelect }),
       ]);
       const index = state.answers.length;
       if (state.qIds.length === 0 || state.finishedAt || index >= SIZE || state.qIds[index] !== questionId) return NextResponse.json({ error: "out-of-order" }, { status: 409 });
@@ -271,7 +272,7 @@ export async function POST(request: Request) {
         correct,
         timedOut: choice === -1 || late,
         correctIndex: q.correctIndex,
-        explanation: q.explanation,
+        explanation: polishQuestion(q).explanation,
         finished,
         score: after.score,
         streak: after.streak,

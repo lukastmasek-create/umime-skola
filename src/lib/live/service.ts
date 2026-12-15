@@ -43,7 +43,7 @@ function roomParts(room: RoomRow) {
   return {
     mode: room.mode as LiveMode,
     status: room.status as StoredStatus,
-    questions: cleanQuestions(room.questions),
+    questions: cleanQuestions(room.questions, "snapshot"),
     settings: cleanSettings(room.settings),
     startedAt: room.questionStartedAt ? room.questionStartedAt.getTime() : null,
     endsAt: room.endsAt ? room.endsAt.getTime() : null,
@@ -68,9 +68,10 @@ export async function createRoom(input: {
   title: string;
   mode: LiveMode;
   questions: unknown;
+  questionSource?: "course" | "custom";
   settings: unknown;
 }): Promise<{ pin: string; hostSecret: string }> {
-  const questions = cleanQuestions(input.questions);
+  const questions = cleanQuestions(input.questions, input.questionSource);
   if (questions.length === 0) throw new LiveError("no-questions");
   const title = (input.title || "").trim().slice(0, 80) || "Živá hra";
   const hostSecret = token();

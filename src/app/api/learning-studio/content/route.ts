@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion, publicCourseQuestion, type CourseQuestionCopy } from "@/lib/question-copy/server";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -16,9 +17,9 @@ function cleanQuery(value: string | null) {
 }
 
 type CourseContentRow = { id: string; title: string; slug: string; category: string; subject: string | null; description: string | null; _count: { lessons: number; questions: number } };
-type QuestionContentRow = { id: string; prompt: string; options: string[]; difficulty: number; course: { title: string; slug: string; category: string; subject: string | null } };
+type QuestionContentRow = CourseQuestionCopy & { difficulty: number; course: { title: string; slug: string; category: string; subject: string | null } };
 type LessonContentRow = { id: string; title: string; slug: string; content: string; course: { title: string; slug: string; category: string; subject: string | null } };
-type WorksheetQuestionRow = { id: string; prompt: string; options: string[]; correctIndex: number; explanation: string; difficulty: number; course: { title: string; subject: string | null } };
+type WorksheetQuestionRow = CourseQuestionCopy & { difficulty: number; course: { title: string; subject: string | null } };
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -39,9 +40,12 @@ export async function GET(request: Request) {
       const rows = await prisma.question.findMany({
         where: { prompt: { contains: query, mode: "insensitive" }, course: { published: true }, ...notPlaceholderQuestion() },
         orderBy: [{ difficulty: "asc" }, { order: "asc" }], take: 30,
-        select: { id: true, prompt: true, options: true, difficulty: true, course: { select: { title: true, slug: true, category: true, subject: true } } },
+        select: { ...courseQuestionSelect, difficulty: true, course: { select: { title: true, slug: true, category: true, subject: true } } },
       }) as QuestionContentRow[];
-      return json({ results: rows.map((row) => ({ id: row.id, title: row.prompt, prompt: row.prompt, options: row.options, difficulty: row.difficulty, course: row.course.title, courseUrl: `/${CATEGORIES.find((category) => category.value === row.course.category)?.slug ?? "zakladni"}/${row.course.slug}`, subject: row.course.subject })) });
+      return json({ results: rows.map((row) => {
+        const question = publicCourseQuestion(row);
+        return { ...question, title: question.prompt, difficulty: row.difficulty, course: row.course.title, courseUrl: `/${CATEGORIES.find((category) => category.value === row.course.category)?.slug ?? "zakladni"}/${row.course.slug}`, subject: row.course.subject };
+      }) });
     }
 
     if (type === "materials") {
@@ -74,9 +78,9 @@ export async function GET(request: Request) {
           ...notPlaceholderQuestion(),
         },
         orderBy: [{ course: { title: "asc" } }, { order: "asc" }], take,
-        select: { id: true, prompt: true, options: true, correctIndex: true, explanation: true, difficulty: true, course: { select: { title: true, subject: true } } },
+        select: { ...courseQuestionSelect, difficulty: true, course: { select: { title: true, subject: true } } },
       }) as WorksheetQuestionRow[];
-      return json({ results: rows.map((row) => ({ id: row.id, prompt: row.prompt, options: row.options, correctIndex: row.correctIndex, explanation: row.explanation, difficulty: row.difficulty, course: row.course.title, subject: row.course.subject })) });
+      return json({ results: rows.map(polishQuestion).map((row) => ({ id: row.id, prompt: row.prompt, options: row.options, correctIndex: row.correctIndex, explanation: row.explanation, difficulty: row.difficulty, course: row.course.title, subject: row.course.subject })) });
     }
     return json({ error: "invalid-type" }, 400);
   } catch {

@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion, type CourseQuestionCopy } from "@/lib/question-copy/server";
 import { prisma } from "@/lib/prisma";
 import { LiveError } from "@/lib/live/service";
 import { requireTierUserId } from "@/lib/pro-server";
@@ -36,13 +37,13 @@ export async function reviewStates(userIds: string[]): Promise<Map<string, Revie
   return new Map(rows.map((r) => [r.userId, normalizeReview(r.data)]));
 }
 
-type QRow = { prompt: string; options: string[]; correctIndex: number; answers: string[]; explanation: string };
+type QRow = CourseQuestionCopy & { answers: string[] };
 
-export const questionSelect = { prompt: true, options: true, correctIndex: true, answers: true, explanation: true } as const;
+export const questionSelect = { ...courseQuestionSelect, answers: true } as const;
 
 /** Otázky s možnostmi (volné odpovědi se v testech a variantách nepoužívají). */
 export function choiceOnly(rows: QRow[]): SnapQuestion[] {
-  return cleanSnapshot(rows.filter((r) => r.options.length >= 2));
+  return cleanSnapshot(rows.filter((r) => r.options.length >= 2).map(polishQuestion), "course");
 }
 
 export async function courseQuestionsBySlug(slug: string): Promise<{ title: string; questions: SnapQuestion[] }> {

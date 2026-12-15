@@ -209,7 +209,7 @@ export const matematika: Topic[] = [
         p("Celá čísla jsou … −3, −2, −1, 0, 1, 2, 3 … Na číselné ose jsou záporná čísla vlevo od nuly. Absolutní hodnota |a| je vzdálenost čísla od nuly: |−5| = 5."),
       ),
       sec("Pravidla pro znaménka",
-        table(["Operace", "Pravidlo", "Příklad"], ["násobení a dělení", "stejná znaménka dají +, různá −", "(−2) · (−3) = 6; (−12) : 4 = −3"], ["sčítání", "stejná znaménka: sečti a zachovej znaménko", "−3 + (−4) = −7"], ["sčítání", "různá znaménka: odečti menší od většího, znaménko většího", "−9 + 4 = −5"], ["odčítání", "přičti opačné číslo", "5 − (−2) = 7"]),
+        table(["Operace", "Pravidlo", "Příklad"], ["násobení a dělení", "stejná znaménka dají +, různá −", "(−2) · (−3) = 6; (−12) : 4 = −3"], ["sčítání", "stejná znaménka: sečti absolutní hodnoty a zachovej společné znaménko", "−3 + (−4) = −7"], ["sčítání", "různá znaménka: od větší absolutní hodnoty odečti menší. Výsledek má znaménko čísla s větší absolutní hodnotou; při shodě vyjde nula", "−9 + 4 = −5"], ["odčítání", "přičti opačné číslo", "5 − (−2) = 7"]),
       ),
       sec("Racionální čísla",
         p("Racionální čísla jsou čísla, která lze zapsat zlomkem (tedy i desetinná čísla). Porovnáváme je na číselné ose; záporné číslo je vždy menší než kladné."),

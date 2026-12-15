@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion, publicCourseQuestion } from "@/lib/question-copy/server";
 import type { Subject } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { handle, readJson } from "@/lib/live/http";
@@ -43,14 +44,14 @@ export async function GET(request: Request) {
     const picked = sample(ids, Math.min(n, ids.length)).map((q) => q.id);
     const rows = await prisma.question.findMany({
       where: { id: { in: picked } },
-      select: { id: true, prompt: true, options: true, course: { select: { title: true } } },
+      select: { ...courseQuestionSelect, course: { select: { title: true } } },
     });
     const order = new Map(picked.map((id, i) => [id, i]));
     rows.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
     return {
       subject,
       minutes: examMinutes(rows.length),
-      questions: rows.map((q) => ({ id: q.id, prompt: q.prompt, options: q.options, courseTitle: q.course.title })),
+      questions: rows.map((q) => ({ ...publicCourseQuestion(q), courseTitle: q.course.title })),
     };
   });
 }
@@ -65,7 +66,7 @@ export async function POST(request: Request) {
     if (ids.length === 0) throw new LiveError("invalid-answers");
     const rows = await prisma.question.findMany({
       where: { id: { in: ids } },
-      select: { id: true, prompt: true, options: true, correctIndex: true, explanation: true, course: { select: { id: true, title: true } } },
+      select: { ...courseQuestionSelect, course: { select: { id: true, title: true } } },
     });
     if (rows.length === 0) throw new LiveError("invalid-answers");
     const answers: Record<string, number | null> = {};
@@ -85,7 +86,7 @@ export async function POST(request: Request) {
     await saveGameState(userId, HISTORY_GAME, history);
     return {
       score,
-      review: rows.map((q) => ({
+      review: rows.map(polishQuestion).map((q) => ({
         id: q.id,
         prompt: q.prompt,
         options: q.options,

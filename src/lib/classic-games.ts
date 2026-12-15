@@ -22,10 +22,6 @@ export function answerOf(q: GameQuestion): string {
 
 export type Pair = { id?: string; prompt: string; answer: string; explanation: string };
 
-function clip(s: string, max: number): string {
-  return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
-}
-
 // Dvojice pro spojování a pexeso: nejdřív ty s krátkým textem, aby se vešly na kartičku.
 export function toPairs(questions: GameQuestion[], count: number): Pair[] {
   const seen = new Set<string>();
@@ -43,8 +39,9 @@ export function toPairs(questions: GameQuestion[], count: number): Pair[] {
   ];
   return ordered.slice(0, count).map((q) => ({
     id: q.id,
-    prompt: clip(q.prompt, 90),
-    answer: clip(answerOf(q), 44),
+    // Delší zadání včetně ukázky musí zůstat beze změny.
+    prompt: q.prompt,
+    answer: answerOf(q),
     explanation: q.explanation,
   }));
 }
@@ -61,7 +58,7 @@ export function toWords(questions: GameQuestion[], count: number): WordItem[] {
     const word = raw.toLocaleUpperCase("cs");
     if (seen.has(word)) continue;
     seen.add(word);
-    out.push({ id: q.id, word, clue: clip(q.prompt, 100), explanation: q.explanation });
+    out.push({ id: q.id, word, clue: q.prompt, explanation: q.explanation });
     if (out.length >= count) break;
   }
   return out;
@@ -123,7 +120,7 @@ export function toHangman(questions: GameQuestion[], count: number): HangmanItem
     if (answer.length < 3 || answer.length > 28 || letters < 3) continue;
     if (seen.has(answer.toLowerCase())) continue;
     seen.add(answer.toLowerCase());
-    out.push({ id: q.id, prompt: clip(q.prompt, 140), answer, explanation: q.explanation });
+    out.push({ id: q.id, prompt: q.prompt, answer, explanation: q.explanation });
     if (out.length >= count) break;
   }
   return out;

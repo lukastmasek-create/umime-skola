@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getCategoryBySlug } from "@/lib/taxonomy";
@@ -49,14 +50,7 @@ export default async function CourseTestPage({
           where: { difficulty, ...notPlaceholderQuestion() },
           // Při nadbytku použijeme nejnovější pořadí stabilně pro každý pokus.
           orderBy: [{ order: "desc" }, { id: "asc" }],
-          select: {
-            id: true,
-            prompt: true,
-            answers: true,
-            options: true,
-            correctIndex: true,
-            explanation: true,
-          },
+          select: { ...courseQuestionSelect, answers: true },
         },
       },
     });
@@ -67,7 +61,7 @@ export default async function CourseTestPage({
       return q.answers.length > 0
         ? gaps === q.answers.length
         : q.options.length === 4 && q.correctIndex >= 0 && q.correctIndex < 4;
-    }).slice(0, COURSE_TEST_BANK_SIZE);
+    }).slice(0, COURSE_TEST_BANK_SIZE).map(polishQuestion);
   } catch {
     courseTitle = null;
   }

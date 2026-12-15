@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { sameOriginMutation } from "@/lib/request-origin";
 import { NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
@@ -88,12 +89,8 @@ export async function GET(request: Request) {
     const rows = await prisma.question.findMany({
       where: { id: { in: pool.slice(0, REVIEW_BATCH * 2) } },
       select: {
-        id: true,
-        prompt: true,
+        ...courseQuestionSelect,
         answers: true,
-        options: true,
-        correctIndex: true,
-        explanation: true,
         course: { select: { id: true, title: true, slug: true, category: true } },
       },
     });
@@ -102,6 +99,7 @@ export async function GET(request: Request) {
       .map((id) => byId.get(id))
       .filter((q): q is NonNullable<typeof q> => !!q)
       .slice(0, REVIEW_BATCH)
+      .map(polishQuestion)
       .map((q) => ({
         id: q.id,
         prompt: q.prompt,

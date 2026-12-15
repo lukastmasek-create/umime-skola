@@ -1,4 +1,5 @@
 import type { Topic } from "./types";
+import { tableQuestion } from "./practice-prompts";
 
 // Automatické procvičování k tématu: kartičky a otázky z tabulek a z „Zapamatuj si“. Míchá se podle semínka
 // (slug tématu), aby server i prohlížeč vyrobily totéž.
@@ -39,13 +40,21 @@ export function topicPractice(topic: Topic): { cards: PracticeCard[]; questions:
       // otázky: k hodnotě v prvním sloupci najdi tu správnou z druhého
       if (rows.length >= 4) {
         for (const row of seededShuffle(rows, topic.slug + section.heading).slice(0, 3)) {
-          const wrong = seededShuffle(
-            rows.filter((r) => r !== row && r[1] !== row[1]).map((r) => r[1]),
-            row[0],
-          ).slice(0, 3);
-          if (wrong.length < 2) continue;
+          const question = tableQuestion(topic.slug, block.head, rows, row);
+          if (!question) continue;
+          const norm = (value: string) => value.normalize("NFC").trim().replace(/\s+/gu, " ");
+          const correct = norm(row[1]);
+          const distinct = new Map<string, string>();
+          for (const other of rows) {
+            const key = norm(other[1]);
+            if (key !== correct && !distinct.has(key)) distinct.set(key, other[1]);
+          }
+          const wrong = seededShuffle([...distinct.values()], row[0]).slice(0, 3);
+          // Binary classifications are meaningful with just one distractor.
+          const binary = block.head[1] === "Obnovitelný?" || (block.head[0] === "Tanec" && block.head[1] === "Takt");
+          if (wrong.length < (binary ? 1 : 2)) continue;
           const options = seededShuffle([row[1], ...wrong], row[1] + row[0]);
-          questions.push({ question: `${row[0]} → ${block.head[1]}?`, options, answer: options.indexOf(row[1]) });
+          questions.push({ question, options, answer: options.indexOf(row[1]) });
         }
       }
     }

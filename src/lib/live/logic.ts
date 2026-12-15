@@ -1,3 +1,4 @@
+import { questionTextLimits, type QuestionSource } from "../question-copy/limits";
 import type { ChestOutcome, CrosswordItem, LiveMode, LiveQuestion, OrderItem, PairsItem, SetItem, SetQuestion, LiveSettings, LiveStatus, StoredStatus } from "./types";
 
 export const MODES: LiveMode[] = ["QUIZ", "RACE", "GOLD", "STREAK", "SURVIVAL", "TEAMS"];
@@ -42,21 +43,22 @@ export function cleanName(raw: unknown): string {
   return raw.replace(/\s+/g, " ").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, LIMITS.name);
 }
 
-export function cleanQuestion(raw: unknown): LiveQuestion | null {
+export function cleanQuestion(raw: unknown, source: QuestionSource = "custom"): LiveQuestion | null {
+  const limits = questionTextLimits("live", source);
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
-  const prompt = typeof r.prompt === "string" ? r.prompt.trim().slice(0, 300) : "";
-  const options = Array.isArray(r.options) ? r.options.map((o) => (typeof o === "string" ? o.trim().slice(0, 120) : "")) : [];
+  const prompt = typeof r.prompt === "string" ? r.prompt.trim().slice(0, limits.prompt) : "";
+  const options = Array.isArray(r.options) ? r.options.map((o) => (typeof o === "string" ? o.trim().slice(0, limits.option) : "")) : [];
   const correctIndex = typeof r.correctIndex === "number" ? r.correctIndex : -1;
   if (!prompt || options.length < 2 || options.length > 4 || options.some((o) => !o)) return null;
   if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) return null;
-  const explanation = typeof r.explanation === "string" && r.explanation.trim() ? r.explanation.trim().slice(0, 400) : undefined;
+  const explanation = typeof r.explanation === "string" && r.explanation.trim() ? r.explanation.trim().slice(0, limits.explanation) : undefined;
   return { prompt, options, correctIndex, ...(explanation ? { explanation } : {}) };
 }
 
-export function cleanQuestions(raw: unknown): LiveQuestion[] {
+export function cleanQuestions(raw: unknown, source: QuestionSource = "custom"): LiveQuestion[] {
   if (!Array.isArray(raw)) return [];
-  return raw.map(cleanQuestion).filter((q): q is LiveQuestion => q !== null).slice(0, LIMITS.questions[1]);
+  return raw.map((q) => cleanQuestion(q, source)).filter((q): q is LiveQuestion => q !== null).slice(0, LIMITS.questions[1]);
 }
 
 /** Nejvíc znaků data URL jednoho obrázku (~150 kB po zmenšení v prohlížeči). */

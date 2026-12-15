@@ -102,7 +102,7 @@ export function speedQuestion(rng: Rng): Question {
   }
   if (kind === 1) {
     const step = v > 100 ? 100 : v >= 10 ? 10 : 1;
-    return compose(rng, `${m.who} ${m.past} ${num(s)} km za ${t} h. Jakou průměrnou rychlostí?`, `${v} km/h`,
+    return compose(rng, `${m.who} ${m.past} ${num(s)} km za ${t} h. Jaká byla průměrná rychlost?`, `${v} km/h`,
       [`${num(s * t)} km/h`, `${num(v + step)} km/h`, `${num(v - step)} km/h`, `${num(s - t)} km/h`],
       `Rychlost = dráha : čas: v = s : t = ${num(s)} km : ${t} h = ${v} km/h.`, "Rychlost");
   }
@@ -136,17 +136,17 @@ export const FACTS: Fact[] = [
   { topic: "Fyzika", prompt: "Co drží letadlo ve vzduchu?", answer: "Vztlak, který vzniká na křídlech", wrong: ["Teplý vzduch uvnitř trupu", "Magnetismus Země"], explain: "Proud vzduchu kolem tvarovaného křídla vytváří vztlak, který působí nahoru. Motory letadlo táhnou dopředu, aby vzduch kolem křídel proudil." },
   { topic: "Fyzika", prompt: "Proč horkovzdušný balón stoupá?", answer: "Teplý vzduch je řidší a lehčí než studený", wrong: ["Balón je plný kyslíku", "Hořák ho tlačí nahoru jako raketu"], explain: "Ohřátý vzduch v obalu má menší hustotu než okolní studený vzduch, a tak na balón působí vztlak." },
   { topic: "Fyzika", prompt: "Jak se ponorka ponoří pod hladinu?", answer: "Napustí vodu do nádrží a ztěžkne", wrong: ["Vypne všechny motory", "Vypustí kotvu na dno"], explain: "Ponorka má balastní nádrže. Když do nich napustí vodu, je těžší a klesá. Když vodu vytlačí stlačeným vzduchem, vynoří se." },
-  { topic: "Fyzika", prompt: "Kde se zvuk šíří rychleji?", answer: "Ve vodě", wrong: ["Ve vzduchu", "Všude stejně rychle"], explain: "Ve vodě se zvuk šíří asi 1 500 m/s, ve vzduchu jen asi 340 m/s. Proto velryby slyší jedna druhou na velké vzdálenosti." },
+  { topic: "Fyzika", prompt: "Šíří se zvuk rychleji ve vodě, nebo ve vzduchu?", answer: "Ve vodě", wrong: ["Ve vzduchu", "Všude stejně rychle"], explain: "Ve vodě se zvuk šíří asi 1 500 m/s, ve vzduchu jen asi 340 m/s. Proto velryby slyší jedna druhou na velké vzdálenosti." },
   { topic: "Fyzika", prompt: "Při jaké teplotě vře voda za normálního tlaku?", answer: "100 °C", wrong: ["50 °C", "200 °C"], explain: "Za normálního atmosférického tlaku vře čistá voda při 100 °C. Na horách je tlak nižší, a tak vře dřív." },
-  { topic: "Fyzika", prompt: "Při jaké teplotě zamrzá voda?", answer: "0 °C", wrong: ["−10 °C", "10 °C"], explain: "Čistá voda za normálního tlaku zamrzá při 0 °C. Slaná mořská voda zamrzá až při nižší teplotě." },
+  { topic: "Fyzika", prompt: "Při jaké teplotě za běžného tlaku zamrzá čistá voda?", answer: "0 °C", wrong: ["−10 °C", "10 °C"], explain: "Čistá voda za normálního tlaku zamrzá při 0 °C. Slaná mořská voda zamrzá až při nižší teplotě." },
   { topic: "Bezpečnost", prompt: "Jaká je brzdná dráha auta na mokré silnici?", answer: "Delší než na suché", wrong: ["Kratší než na suché", "Stejná jako na suché"], explain: "Na mokru mají pneumatiky menší přilnavost, auto brzdí hůř a zastaví dál. Proto se v dešti jezdí pomaleji." },
   { topic: "Bezpečnost", prompt: "Co uděláš, než vstoupíš na přechod?", answer: "Zastavím se a rozhlédnu na obě strany", wrong: ["Rozběhnu se, ať jsem rychle přes", "Koukám do mobilu, auta mě vidí"], explain: "Na kraji chodníku se zastav, rozhlédni se a vstup na přechod, až máš jistotu, že auta zastavují nebo nic nejede." },
-  { topic: "Bezpečnost", prompt: "Kdo musí v Česku na kole povinně nosit přilbu?", answer: "Cyklisté mladší 18 let", wrong: ["Jen závodníci", "Nikdo, je to dobrovolné"], explain: "Zákon o silničním provozu ukládá přilbu cyklistům mladším 18 let. Starším ji vřele doporučuje každý lékař." },
+  { topic: "Bezpečnost", prompt: "Kdo musí v Česku na kole povinně nosit přilbu?", answer: "Cyklisté mladší 18 let", wrong: ["Jen závodníci", "Nikdo, je to dobrovolné"], explain: "Zákon o silničním provozu ukládá přilbu cyklistům mladším 18 let. Přilba pomáhá chránit hlavu i dospělým cyklistům." },
   { topic: "Bezpečnost", prompt: "Co znamená červené světlo na semaforu?", answer: "Stůj", wrong: ["Jeď rychleji", "Připrav se k jízdě"], explain: "Červená znamená stůj. Na zelenou se smí jet nebo jít, oranžová upozorňuje na změnu signálu." },
   { topic: "Bezpečnost", prompt: "K čemu jsou reflexní prvky na oblečení?", answer: "Aby tě řidiči viděli ve tmě", wrong: ["Aby tě hřály", "Aby tě nekousali komáři"], explain: "Reflexní prvky odrážejí světlo reflektorů zpět k řidiči, takže tě uvidí z mnohem větší vzdálenosti." },
   { topic: "Zeměpis", prompt: "Která řeka je nejdelší na území Česka?", answer: "Vltava", wrong: ["Morava", "Ohře"], explain: "Vltava měří asi 430 km a celá teče po českém území. Labe je delší, ale většina jeho toku leží v Německu." },
   { topic: "Zeměpis", prompt: "Která hora je nejvyšší v Česku?", answer: "Sněžka", wrong: ["Lysá hora", "Praděd"], explain: "Sněžka v Krkonoších má 1 603 m n. m. Praděd má 1 491 m a Lysá hora 1 323 m." },
-  { topic: "Zeměpis", prompt: "Které je hlavní město Slovenska?", answer: "Bratislava", wrong: ["Košice", "Brno"], explain: "Hlavním městem Slovenska je Bratislava na Dunaji. Košice jsou druhé největší slovenské město." },
+  { topic: "Zeměpis", prompt: "Jak se jmenuje hlavní město Slovenska?", answer: "Bratislava", wrong: ["Košice", "Brno"], explain: "Hlavním městem Slovenska je Bratislava na Dunaji. Košice jsou druhé největší slovenské město." },
   { topic: "Zeměpis", prompt: "Který oceán je největší?", answer: "Tichý oceán", wrong: ["Atlantský oceán", "Indický oceán"], explain: "Tichý oceán pokrývá asi třetinu povrchu Země a je větší než všechna pevnina dohromady." },
   { topic: "Zeměpis", prompt: "Na kterém kontinentu leží Mount Everest?", answer: "V Asii", wrong: ["V Africe", "V Jižní Americe"], explain: "Mount Everest leží v pohoří Himálaj na hranici Nepálu a Číny, tedy v Asii." },
   { topic: "Zeměpis", prompt: "Kam ukazuje střelka kompasu?", answer: "K severu", wrong: ["K jihu", "Ke Slunci"], explain: "Magnetická střelka se natočí podle magnetického pole Země a ukazuje k severu (přesněji k severnímu magnetickému pólu)." },

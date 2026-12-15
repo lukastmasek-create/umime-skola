@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { prisma } from "@/lib/prisma";
 import { handle, readJson } from "@/lib/live/http";
 import { LiveError } from "@/lib/live/service";
@@ -130,7 +131,7 @@ export async function POST(request: Request) {
         if (!top) return { tip: "", course: null };
         // Příklady chyb dítěte: texty otázek z jeho nejslabšího kurzu.
         const ids = Object.entries(review.items).filter(([, i]) => i.course === top.courseId).map(([id]) => id).slice(0, 3);
-        const qs = ids.length ? await prisma.question.findMany({ where: { id: { in: ids } }, select: { prompt: true, explanation: true } }) : [];
+        const qs = ids.length ? await prisma.question.findMany({ where: { id: { in: ids } }, select: courseQuestionSelect }) : [];
         const locale = typeof body.locale === "string" && isLocale(body.locale) ? body.locale : "cs";
         const system = [
           "Radíš rodiči, jak má pomoci dítěti s učením, aniž by ho rušil nebo za něj úkol dělal.",
@@ -139,7 +140,7 @@ export async function POST(request: Request) {
         ].join("\n");
         const tip = await generateText({
           system,
-          turns: [{ role: "user", content: `Kurz: ${top.title}\nPříklady chybných otázek:\n${qs.map((q) => `- ${q.prompt} (vysvětlení: ${q.explanation})`).join("\n") || "- (bez příkladů)"}` }],
+          turns: [{ role: "user", content: `Kurz: ${top.title}\nPříklady chybných otázek:\n${qs.map(polishQuestion).map((q) => `- ${q.prompt} (vysvětlení: ${q.explanation})`).join("\n") || "- (bez příkladů)"}` }],
           maxTokens: 450,
           temperature: 0.5,
         });

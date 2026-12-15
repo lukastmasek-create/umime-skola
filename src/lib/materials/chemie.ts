@@ -233,7 +233,7 @@ export const chemie: Topic[] = [
     [
       sec("Částice",
         ul("Všechny látky se skládají z částic: atomů a molekul.", "Částice jsou v neustálém pohybu.", "Teplota ovlivňuje rychlost pohybu částic.", "Mezi částicemi jsou mezery, proto se látky dají stlačit (plyny)."),
-        quiz("Proč se voní parfém i na dálku?", "částice se pohybují a šíří do vzduchu", ["parfém vydává zvuk", "parfém je těžký", "částice stojí na místě"]),
+        quiz("Proč cítíš vůni parfému i na dálku?", "částice se pohybují a šíří do vzduchu", ["parfém vydává zvuk", "parfém je těžký", "částice stojí na místě"]),
       ),
     ],
     ["Látky tvoří částice v pohybu.", "Vyšší teplota = rychlejší pohyb."]),

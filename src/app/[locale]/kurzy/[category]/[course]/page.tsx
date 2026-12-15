@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
 import { ReturnNudgeSlot } from "@/components/ReturnNudge";
@@ -48,7 +49,7 @@ const getCourse = cache(async (courseSlug: string, category: (typeof CATEGORIES)
         where: { answers: { isEmpty: true }, ...notPlaceholderQuestion() },
         orderBy: [{ difficulty: "asc" }, { order: "asc" }, { id: "asc" }],
         take: 8,
-        select: { id: true, prompt: true, options: true, correctIndex: true, explanation: true },
+        select: courseQuestionSelect,
       },
       levels: { where: { published: true }, select: { order: true } },
     },
@@ -202,7 +203,7 @@ export default async function CoursePage({
             <summary>{sampleLabel[locale]}</summary>
             <CourseSampleQuestion
               key={sample.id}
-              sample={sample}
+              sample={polishQuestion(sample)}
               locale={locale}
               showSolution={solutionLabel[locale]}
               hideSolution={hideSolutionLabel[locale]}

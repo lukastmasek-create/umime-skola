@@ -20,14 +20,14 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   {
     subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
-      "Co znamená latinské slovo adventus, od něhož pochází název „advent“?",
+      "Co znamená latinské slovo „adventus“, ze kterého vzniklo slovo „advent“?",
       "What does the Latin word adventus, the root of “Advent”, mean?",
     ),
     options: [both("odpočinek", "rest"), both("příchod", "arrival"), both("světlo", "light")],
     answer: 1,
     why: both(
-      "Advent je doba čekání na příchod Vánoc. Začíná čtvrtou nedělí před Štědrým dnem a trvá do 24. prosince.",
-      "Advent is the time of waiting for Christmas to arrive. It begins on the fourth Sunday before Christmas Eve and lasts until 24 December.",
+      "O adventu čekáme na příchod Vánoc. Advent zahrnuje čtyři neděle před 25. prosincem a končí na Štědrý den.",
+      "During Advent we wait for Christmas. Advent includes the four Sundays before 25 December and ends on Christmas Eve.",
     ),
   },
   // 2
@@ -62,7 +62,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
     options: [both("jedlová větvička", "a fir twig"), both("třešňová větvička", "a cherry twig"), both("kočičky z vrby", "pussy willow catkins")],
     answer: 1,
     why: both(
-      "Větvičkám se říká barborky. Pokud do Štědrého dne vykvetou, má to přinést štěstí, podle lidové víry hlavně dívce svatbu v příštím roce. Svatá Barbora je patronkou horníků.",
+      "Těmto větvičkám se říká barborky. Když do Štědrého dne vykvetou, mají přinést štěstí. Dříve se také věřilo, že se dívka, které barborka vykvete, do roka vdá. Svatá Barbora je patronkou horníků.",
       "The twigs are called barborky. If they bloom by Christmas Eve, it is meant to bring luck, and in folk belief a wedding for a young woman in the coming year. St Barbara is the patron saint of miners.",
     ),
   },
@@ -70,10 +70,10 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   {
     subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
-      "Koho Mikuláš tradičně doprovází na návštěvě v podvečer 5. prosince?",
+      "Kdo tradičně doprovází Mikuláše při obchůzce v podvečer 5. prosince?",
       "Who traditionally walks with St Nicholas on his visit on the evening of 5 December?",
     ),
-    options: [both("anděla a čerta", "an angel and a devil"), both("Ježíška a pastýře", "Ježíšek and a shepherd"), both("sněhuláka a koledníka", "a snowman and a carol singer")],
+    options: [both("anděl a čert", "an angel and a devil"), both("Ježíšek a pastýř", "Ježíšek and a shepherd"), both("sněhulák a koledník", "a snowman and a carol singer")],
     answer: 0,
     why: both(
       "Anděl odměňuje hodné děti, čert s řetězem a pytlem straší ty zlobivé. Děti obvykle zazpívají nebo zarecitují básničku a dostanou nadílku sladkostí, ovoce a ořechů.",
@@ -83,11 +83,11 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   // 6 (Mikuláš)
   {
     subject: both("Vánoční tradice", "Christmas traditions"),
-    question: both("Kým byl svatý Mikuláš, jehož svátek je 6. prosince?", "Who was St Nicholas, whose day is 6 December?"),
+    question: both("Kým byl svatý Mikuláš, který má svátek 6. prosince?", "Who was St Nicholas, whose day is 6 December?"),
     options: [both("vojákem z Prahy", "a soldier from Prague"), both("českým knížetem", "a Czech duke"), both("biskupem z Myry", "the bishop of Myra")],
     answer: 2,
     why: both(
-      "Mikuláš byl křesťanský biskup z Myry (dnešní Turecko). Podle legend potají pomáhal chudým, a proto se z něj stal obdarovatel dětí.",
+      "Mikuláš byl křesťanský biskup z Myry (dnešní Turecko). Podle legend potají pomáhal chudým. Právě proto si ho dnes spojujeme s rozdáváním dárků dětem.",
       "Nicholas was a Christian bishop of Myra (in today’s Turkey). Legends say he helped the poor in secret, which is why he became the giver of gifts to children.",
     ),
   },
@@ -101,7 +101,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
     options: [both("kalvárie", "kalvárie"), both("betlém", "betlém"), both("boží muka", "boží muka")],
     answer: 1,
     why: both(
-      "Betlém je scéna narození Ježíše postavená z figurek. Rodiny ho staví doma o Vánocích a velké mechanické betlémy se ukazují návštěvníkům, třeba v Třebechovicích pod Orebem.",
+      "Figurky v betlémě znázorňují narození Ježíše. O Vánocích si lidé stavějí betlémy doma. Velký mechanický betlém si můžeš prohlédnout třeba v Třebechovicích pod Orebem.",
       "A betlém is the Nativity built from figures. Families set one up at home at Christmas, and large mechanical ones are shown to visitors, for example in Třebechovice pod Orebem.",
     ),
   },
@@ -117,7 +117,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   // 9
   {
     subject: both("Vánoční tradice", "Christmas traditions"),
-    question: both("Které město je v Česku nejproslulejší svým perníkem?", "Which Czech town is most famous for its gingerbread?"),
+    question: both("Které české město proslulo výrobou perníku?", "Which Czech town is most famous for its gingerbread?"),
     options: [both("Pardubice", "Pardubice"), both("Plzeň", "Plzeň"), both("Karlovy Vary", "Karlovy Vary")],
     answer: 0,
     why: both(
@@ -129,7 +129,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   {
     subject: both("Výtvarná výchova", "Art"),
     question: both(
-      "Který malíř a ilustrátor je proslulý obrázky zasněžených českých vesnic a vánočních scén?",
+      "Který malíř a ilustrátor se proslavil obrázky zasněžených českých vesnic a vánočních zvyků?",
       "Which painter and illustrator is famous for pictures of snowy Czech villages and Christmas scenes?",
     ),
     options: [both("Alfons Mucha", "Alfons Mucha"), both("Josef Lada", "Josef Lada"), both("František Kupka", "František Kupka")],
@@ -143,13 +143,13 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   {
     subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
-      "Kdo každý rok předává Betlémské světlo, plamínek přivezený z Betléma?",
+      "Kdo před Vánoci rozváží Betlémské světlo po Česku?",
       "Who hands out the Bethlehem Light, a flame brought from Bethlehem, every year?",
     ),
     options: [both("hasiči", "firefighters"), both("myslivci", "hunters"), both("skauti", "scouts")],
     answer: 2,
     why: both(
-      "Plamínek zapálený v Betlémě si skauti předávají od ruky k ruce a roznášejí ho po zemi. Lidé si ho odnášejí domů v lucerničce.",
+      "Skauti si plamínek předávají a rozvážejí ho do měst i vesnic. Lidé si ho odnášejí domů v lucerničce.",
       "Scouts pass the flame lit in Bethlehem from hand to hand and carry it across the country. People take it home in a lantern.",
     ),
   },
@@ -166,7 +166,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   {
     subject: both("Vánoční tradice", "Christmas traditions"),
     question: both(
-      "13. prosince má svátek svatá Lucie. S čím ji lidé v minulosti spojovali?",
+      "S čím si lidé dříve spojovali svátek svaté Lucie, který připadá na 13. prosince?",
       "13 December is St Lucy’s Day. What did people in the past connect it with?",
     ),
     options: [both("s prvním sněhem", "the first snow"), both("s nejdelší nocí v roce", "the longest night of the year"), both("s příchodem Ježíška", "the arrival of Ježíšek")],
@@ -186,7 +186,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
     options: [both("bábovka", "bábovka"), both("koláč", "koláč"), both("vánočka", "vánočka")],
     answer: 2,
     why: both(
-      "Vánočka se plete z několika pramenů těsta. Podle jednoho výkladu má pletení připomínat Ježíška zavinutého do peřinky.",
+      "Vánočka se plete z několika pramenů těsta. Podle jedné tradice má svým tvarem připomínat Ježíška zavinutého do peřinky.",
       "A vánočka is braided from several strands of dough. One explanation says the braiding recalls the baby Jesus swaddled in cloth.",
     ),
   },
@@ -240,7 +240,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   // 20
   {
     subject: both("Matematika", "Math"),
-    question: both("Na světelném řetězu se opakuje trojice: červená, zelená, zlatá. Jakou barvu má 14. žárovka?", "A string of lights repeats red, green, gold. What colour is the 14th bulb?"),
+    question: both("Na světelném řetězu se od začátku opakují tři barvy v tomto pořadí: červená, zelená, zlatá. Jakou barvu má 14. žárovka?", "A string of lights repeats red, green, gold. What colour is the 14th bulb?"),
     options: [both("zlatou", "gold"), both("červenou", "red"), both("zelenou", "green")],
     answer: 2,
     why: both("Prvních 12 žárovek tvoří čtyři celé trojice. Třináctá žárovka je červená a čtrnáctá zelená.", "The first 12 bulbs make four complete groups. Bulb 13 is red, so bulb 14 is green."),
@@ -250,17 +250,17 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
   {
     subject: both("Zeměpis a vesmír", "Geography and space"),
     question: both("Co platí pro Česko v den prosincového slunovratu?", "What is true of Czechia on the day of the December solstice?"),
-    options: [both("Má nejkratší dobu denního světla v roce.", "It has the shortest daylight period of the year."), both("Slunce vychází nejdříve v roce.", "The Sun rises earliest in the year."), both("Den a noc jsou přibližně stejně dlouhé.", "Day and night are about equally long.")],
+    options: [both("Slunce je nad obzorem nejkratší dobu v roce.", "It has the shortest daylight period of the year."), both("Slunce vychází nejdříve v roce.", "The Sun rises earliest in the year."), both("Den a noc jsou přibližně stejně dlouhé.", "Day and night are about equally long.")],
     answer: 0,
-    why: both("Česko leží na severní polokouli, která je při prosincovém slunovratu nejvíc odkloněná od Slunce. Na jižní polokouli je to naopak: mají nejdelší den v roce.", "Czechia is in the Northern Hemisphere, which tilts farthest away from the Sun at the December solstice. The Southern Hemisphere gets its longest day instead."),
+    why: both("Česko leží na severní polokouli, která je při prosincovém slunovratu nejvíc odkloněná od Slunce. Na jižní polokouli je naopak nejdelší den v roce.", "Czechia is in the Northern Hemisphere, which tilts farthest away from the Sun at the December solstice. The Southern Hemisphere gets its longest day instead."),
   },
   // 22
   {
     subject: both("Čeština", "Czech"),
-    question: both("Která věta má správně čárky v jednoduchém výčtu?", "Which Czech sentence has the correct commas in its simple list?"),
+    question: both("Ve které větě jsou správně napsané čárky?", "Which Czech sentence has the correct commas in its simple list?"),
     options: [both("Na věnec dáme šišky mašle a hvězdy.", "Na věnec dáme šišky mašle a hvězdy."), both("Na věnec dáme šišky, mašle a hvězdy.", "Na věnec dáme šišky, mašle a hvězdy."), both("Na věnec dáme šišky, mašle, a hvězdy.", "Na věnec dáme šišky, mašle, a hvězdy.")],
     answer: 1,
-    why: both("Mezi „šišky“ a „mašle“ patří čárka. Před prostým spojovacím „a“ v tomto výčtu se čárka nepíše.", "A comma separates šišky and mašle. In this list there is no comma before the simple conjunction a (“and”)."),
+    why: both("Mezi „šišky“ a „mašle“ patří čárka. Poslední dvě položky spojuje „a“, takže mezi ně už čárku nepíšeme.", "A comma separates šišky and mašle. In this list there is no comma before the simple conjunction a (“and”)."),
   },
   // 23
   {
@@ -268,7 +268,7 @@ export const ADVENT_QUIZ: readonly AdventQuiz[] = [
     question: both("Proč kostka ledu plave na hladině vody?", "Why does an ice cube float on water?"),
     options: [both("Má vyšší hustotu než voda.", "It is denser than liquid water."), both("Voda led odpuzuje.", "Water repels ice."), both("Má nižší hustotu než voda.", "It is less dense than liquid water.")],
     answer: 2,
-    why: both("Při mrznutí zabere stejné množství vody větší objem. Led má proto nižší hustotu než kapalná voda a část kostky vyčnívá nad hladinu.", "The same amount of water takes up more space when it freezes. Ice is therefore less dense than liquid water, and part of the cube stays above the surface."),
+    why: both("Když voda zmrzne, zabere víc místa. Led má proto nižší hustotu než kapalná voda a část kostky vyčnívá nad hladinu.", "The same amount of water takes up more space when it freezes. Ice is therefore less dense than liquid water, and part of the cube stays above the surface."),
   },
   // 24 (Štědrý den)
   {

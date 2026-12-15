@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { prisma } from "@/lib/prisma";
 import type { GameQuestion } from "@/i18n/game";
 import { pickGameQuestions, type GameRow } from "@/lib/game-pick";
@@ -22,14 +23,7 @@ export async function loadGameQuestions(
       levels: { where: { order: difficulty, published: true }, select: { id: true } },
       questions: {
         where: notPlaceholderQuestion(),
-        select: {
-          id: true,
-          prompt: true,
-          options: true,
-          correctIndex: true,
-          explanation: true,
-          difficulty: true,
-        },
+        select: { ...courseQuestionSelect, difficulty: true },
       },
     },
   });
@@ -44,7 +38,7 @@ export async function loadGameQuestions(
   // nezůstane bez otázek.
   const seenIds = new Set(seen.flat());
   const fresh = new Set(usable.filter((q) => !seenIds.has(q.id)).map((q) => q.id));
-  const questions = pickGameQuestions(usable, difficulty, size, fresh).map((q) => ({
+  const questions = pickGameQuestions(usable, difficulty, size, fresh).map(polishQuestion).map((q) => ({
     id: q.id,
     prompt: q.prompt.replaceAll("___", "…"),
     options: q.options as GameQuestion["options"],

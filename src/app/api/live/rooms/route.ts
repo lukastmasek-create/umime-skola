@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { auth } from "@/lib/auth";
 import { clientIp, withinRateLimit } from "@/lib/rate-limit";
 import { prisma } from "@/lib/prisma";
@@ -49,13 +50,17 @@ export async function POST(request: Request) {
           ...(Number.isInteger(difficulty) && difficulty >= 1 && difficulty <= 5 ? { difficulty } : {}),
           ...notPlaceholderQuestion(),
         },
-        select: { prompt: true, options: true, correctIndex: true, explanation: true },
+        select: courseQuestionSelect,
       });
-      questions = cleanQuestions(shuffle(rows.filter(row => row.options.length === 4 && row.correctIndex >= 0 && row.correctIndex < 4)).slice(0, count));
+      const usable = rows.filter(row => row.options.length === 4 && row.correctIndex >= 0 && row.correctIndex < 4);
+      questions = shuffle(usable).slice(0, count).map(polishQuestion);
       title = title || course.title;
     } else {
       throw new LiveError("bad-source");
     }
-    return createRoom({ hostUserId: userId, title, mode, questions, settings: cleanSettings(body.settings) });
+    return createRoom({
+      hostUserId: userId, title, mode, questions, settings: cleanSettings(body.settings),
+      questionSource: source.type === "course" ? "course" : "custom",
+    });
   });
 }

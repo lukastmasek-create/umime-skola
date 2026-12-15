@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion, type CourseQuestionCopy } from "@/lib/question-copy/server";
 import { prisma } from "@/lib/prisma";
 import { handle, readJson } from "@/lib/live/http";
 import { LiveError } from "@/lib/live/service";
@@ -113,8 +114,8 @@ const cleanDue = (raw: unknown): Date | null => {
 async function buildQuestions(body: Record<string, unknown>, userId: string): Promise<{ questions: SnapQuestion[]; title: string }> {
   const count = Math.min(MAX_QUESTIONS, Math.max(1, Math.floor(Number(body.count)) || 10));
   const source = body.source;
-  const pick = (rows: { prompt: string; options: string[]; correctIndex: number; answers: string[]; explanation: string }[]) =>
-    cleanSnapshot(shuffle(rows)).slice(0, count);
+  const pick = (rows: (CourseQuestionCopy & { answers: string[] })[]) =>
+    cleanSnapshot(shuffle(rows).map(polishQuestion), "course").slice(0, count);
   if (source === "set") {
     const set = await prisma.questionSet.findFirst({ where: { id: String(body.setId ?? ""), ownerId: userId } });
     if (!set) throw new LiveError("set-not-found", 404);
@@ -129,7 +130,7 @@ async function buildQuestions(body: Record<string, unknown>, userId: string): Pr
         title: true,
         questions: {
           where: { ...(diff >= 1 && diff <= 5 ? { difficulty: diff } : {}), ...notPlaceholderQuestion() },
-          select: { prompt: true, options: true, correctIndex: true, answers: true, explanation: true },
+          select: { ...courseQuestionSelect, answers: true },
         },
       },
     });
@@ -145,7 +146,7 @@ async function buildQuestions(body: Record<string, unknown>, userId: string): Pr
       take: 4000,
     });
     const chosen = shuffle(ids).slice(0, count * 2).map((x) => x.id);
-    const rows = await prisma.question.findMany({ where: { id: { in: chosen } }, select: { prompt: true, options: true, correctIndex: true, answers: true, explanation: true } });
+    const rows = await prisma.question.findMany({ where: { id: { in: chosen } }, select: { ...courseQuestionSelect, answers: true } });
     return { questions: pick(rows), title: `Kvíz: ${subject.toLowerCase()}` };
   }
   throw new LiveError("bad-source");
@@ -332,7 +333,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/tymy/[id]">
         const targetTeamId = String(body.targetTeamId ?? "");
         if (targetTeamId !== id) await requireMember(targetTeamId, userId, true);
         const copy = await prisma.assignment.create({
-          data: { teamId: targetTeamId, title: a.title, description: a.description, questions: cleanSnapshot(a.questions), passPercent: a.passPercent, maxAttempts: a.maxAttempts, dueAt: a.dueAt },
+          data: { teamId: targetTeamId, title: a.title, description: a.description, questions: cleanSnapshot(a.questions, "snapshot"), passPercent: a.passPercent, maxAttempts: a.maxAttempts, dueAt: a.dueAt },
         });
         return { id: copy.id, teamId: targetTeamId };
       }

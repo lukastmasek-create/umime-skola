@@ -227,7 +227,7 @@ export const fyzika: Topic[] = [
     [
       sec("Zákony",
         ol("Setrvačnost: těleso zůstává v klidu nebo v rovnoměrném pohybu, dokud na něj nepůsobí síla.", "Pohybová rovnice: F = m · a.", "Akce a reakce: síly mají stejnou velikost a opačný směr."),
-        quiz("Co popisuje druhý Newtonův zákon?", "F = m · a", ["m = F · a", "v = s / t", "p = m · g"]),
+        quiz("Který vztah mezi silou, hmotností a zrychlením vyjadřuje druhý Newtonův zákon?", "F = m · a", ["m = F · a", "v = s / t", "p = m · g"]),
       ),
     ],
     ["1. zákon: setrvačnost.", "2. zákon: F = m · a.", "3. zákon: akce a reakce."]),

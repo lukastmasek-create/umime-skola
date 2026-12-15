@@ -41,6 +41,8 @@
   corner-shape: notch;
 }
 .cw-prompt {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
   border: 1px solid var(--classic-rim, var(--edge));
   border-inline-start: 4px solid var(--classic-accent, var(--game-sky));
   background: var(--classic-wash, var(--surface-muted));

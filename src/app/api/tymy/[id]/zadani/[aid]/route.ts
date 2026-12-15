@@ -16,7 +16,7 @@ export async function GET(_req: Request, ctx: Ctx) {
     const me = await requireMember(id, userId);
     const a = await loadAssignment(id, aid);
     const meta = { id: a.id, title: a.title, description: a.description, maxAttempts: a.maxAttempts, passPercent: a.passPercent, dueAt: a.dueAt };
-    const snap = cleanSnapshot(a.questions);
+    const snap = cleanSnapshot(a.questions, "snapshot");
 
     if (me.role === "TEACHER") {
       const [members, targets, groups] = await Promise.all([
@@ -98,7 +98,7 @@ export async function POST(request: Request, ctx: Ctx) {
     const a = await loadAssignment(id, aid);
     const body = await readJson(request);
     const answers = (body.answers && typeof body.answers === "object" ? body.answers : {}) as Record<string, AnswerInput>;
-    const snap = cleanSnapshot(a.questions);
+    const snap = cleanSnapshot(a.questions, "snapshot");
     const result = gradeAttempt(snap, answers);
 
     // Pokus se zapisuje transakčně s kontrolou limitu (dvě rychlá odeslání nepřekročí limit).

@@ -40,7 +40,7 @@ async function lessonQuestions(teamId: string, courseId: string): Promise<{ titl
     }
   }
   const topIds = [...hits.entries()].sort((a, b) => b[1] - a[1]).slice(0, LESSON_SIZE).map(([id]) => id);
-  const missed = topIds.length ? await prisma.question.findMany({ where: { id: { in: topIds } }, select: { id: true, ...questionSelect } }) : [];
+  const missed = topIds.length ? await prisma.question.findMany({ where: { id: { in: topIds } }, select: questionSelect }) : [];
   const byId = new Map(missed.map((q) => [q.id, q]));
   const ordered = choiceOnly(topIds.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])));
   if (ordered.length < LESSON_SIZE) {
@@ -147,7 +147,7 @@ export async function GET(request: Request) {
       const assigned = students.filter((s) => isAssignedTo(a.targets, { userId: s.id, groupId: s.groupId }));
       const done = assigned.filter((s) => attempts.some((x) => x.userId === s.id && x.percent >= a.passPercent)).length;
       const answered = assigned.filter((s) => attempts.some((x) => x.userId === s.id)).length;
-      const qs = cleanSnapshot(a.questions);
+      const qs = cleanSnapshot(a.questions, "snapshot");
       const stats = questionStats(qs.length, attempts);
       return {
         title: a.title,

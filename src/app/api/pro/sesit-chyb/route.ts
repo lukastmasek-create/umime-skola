@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { prisma } from "@/lib/prisma";
 import { handle } from "@/lib/live/http";
 import { requireProUserId } from "@/lib/pro-server";
@@ -18,17 +19,13 @@ export async function GET() {
       ? await prisma.question.findMany({
           where: { id: { in: tracked.map(([id]) => id) } },
           select: {
-            id: true,
-            prompt: true,
-            options: true,
-            correctIndex: true,
+            ...courseQuestionSelect,
             answers: true,
-            explanation: true,
             course: { select: { id: true, title: true, slug: true, category: true } },
           },
         })
       : [];
-    const byId = new Map(rows.map((q) => [q.id, q]));
+    const byId = new Map(rows.map((q) => [q.id, polishQuestion(q)]));
     const entries = tracked
       .map(([id, item]) => {
         const q = byId.get(id);

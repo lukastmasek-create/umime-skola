@@ -14,7 +14,7 @@ export const informatika: Topic[] = [
       ),
       sec("Hardware a software",
         p("Hardware jsou části počítače, na které si můžeme sáhnout. Software jsou programy: operační systém (Windows, macOS, Linux, Android) a aplikace (prohlížeč, hry, textový editor)."),
-        quiz("Co je software?", "webový prohlížeč", ["myš", "procesor", "monitor"]),
+        quiz("Která možnost je příkladem softwaru?", "webový prohlížeč", ["myš", "procesor", "monitor"]),
       ),
     ],
     ["Procesor počítá, paměť RAM si pamatuje práci, disk ukládá natrvalo.", "Vstup: klávesnice, myš. Výstup: monitor, tiskárna.", "Hardware si osaháme, software jsou programy."]),

@@ -127,7 +127,7 @@ export const francouzstina: Topic[] = [
       ),
       sec("Avoir, nebo être?",
         ul("Většina sloves tvoří minulý čas s avoir.", "Slovesa pohybu a změny stavu (aller, venir, partir, arriver, naître, mourir…) a zvratná slovesa mají être.", "S être se příčestí shoduje s podmětem: elle est allée, ils sont allés."),
-        quiz("Jak správně: „Šla do kina.“", "Elle est allée au cinéma.", ["Elle a allé au cinéma.", "Elle est allé au cinéma.", "Elle va au cinéma."]),
+        quiz("Jak přeložíš větu „Šla do kina.“ do francouzštiny?", "Elle est allée au cinéma.", ["Elle a allé au cinéma.", "Elle est allé au cinéma.", "Elle va au cinéma."]),
       ),
     ],
     ["Passé composé = avoir/être + příčestí.", "Slovesa pohybu mají être.", "S être se příčestí shoduje."]),

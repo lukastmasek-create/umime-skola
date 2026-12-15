@@ -1,3 +1,4 @@
+import { questionTextLimits, type QuestionSource } from "../question-copy/limits";
 // Čistá logika týmů (bez databáze), aby šla testovat.
 
 export type SnapQuestion = {
@@ -18,17 +19,18 @@ export const MAX_QUESTIONS = 30;
 
 const norm = (v: string) => v.trim().toLowerCase();
 
-export function cleanSnapshot(raw: unknown): SnapQuestion[] {
+export function cleanSnapshot(raw: unknown, source: QuestionSource = "custom"): SnapQuestion[] {
+  const limits = questionTextLimits("teams", source);
   if (!Array.isArray(raw)) return [];
   const out: SnapQuestion[] = [];
   for (const item of raw) {
     if (!item || typeof item !== "object") continue;
     const r = item as Record<string, unknown>;
-    const prompt = typeof r.prompt === "string" ? r.prompt.trim().slice(0, 400) : "";
-    const options = Array.isArray(r.options) ? r.options.filter((o): o is string => typeof o === "string").map((o) => o.trim().slice(0, 160)) : [];
+    const prompt = typeof r.prompt === "string" ? r.prompt.trim().slice(0, limits.prompt) : "";
+    const options = Array.isArray(r.options) ? r.options.filter((o): o is string => typeof o === "string").map((o) => o.trim().slice(0, limits.option)) : [];
     const answers = Array.isArray(r.answers) ? r.answers.filter((o): o is string => typeof o === "string").map((o) => o.trim().slice(0, 120)) : [];
     const correctIndex = typeof r.correctIndex === "number" ? r.correctIndex : -1;
-    const explanation = typeof r.explanation === "string" ? r.explanation.trim().slice(0, 400) : "";
+    const explanation = typeof r.explanation === "string" ? r.explanation.trim().slice(0, limits.explanation) : "";
     if (!prompt) continue;
     if (answers.length > 0) {
       if (prompt.split("___").length - 1 !== answers.length) continue;

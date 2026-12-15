@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { NextResponse } from "next/server";
 import type { JsonObject } from "@/lib/feature-studio/json";
 import { auth } from "@/lib/auth";
@@ -43,8 +44,8 @@ export async function GET(request: Request) {
       select: { id: true, topic: true, message: true, details: true, status: true, createdAt: true },
     }) as ReportRow[];
     const questionIds = [...new Set(rows.map((row) => String(safeDetails(row.details).questionId ?? "")).filter(Boolean))];
-    const questions = (questionIds.length ? await prisma.question.findMany({ where: { id: { in: questionIds }, course: { published: true } }, select: { id: true, prompt: true, options: true, correctIndex: true, explanation: true, course: { select: { title: true } } } }) : []) as ReportQuestion[];
-    const questionById = new Map(questions.map((question) => [question.id, question]));
+    const questions = (questionIds.length ? await prisma.question.findMany({ where: { id: { in: questionIds }, course: { published: true } }, select: { ...courseQuestionSelect, course: { select: { title: true } } } }) : []) as ReportQuestion[];
+    const questionById = new Map(questions.map((question) => [question.id, polishQuestion(question)]));
     return json({ reports: rows.map((row) => {
       const details = safeDetails(row.details);
       const questionId = String(details.questionId ?? "");

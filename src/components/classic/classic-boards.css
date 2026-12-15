@@ -240,7 +240,13 @@
 .cb-bingo { max-inline-size: 45rem; }
 .cb-bingo .cb-map { max-inline-size: none; }
 .game-page .cb-bingo .cb-cue { --cue: var(--cb-accent); font-size: 1rem; }
-.cb-prompt { flex-basis: 100%; padding-block-start: .45rem; border-block-start: 1px solid var(--cb-rim); }
+.cb-prompt {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  flex-basis: 100%;
+  padding-block-start: .45rem;
+  border-block-start: 1px solid var(--cb-rim);
+}
 .cb-views, .cb-upgrades {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));

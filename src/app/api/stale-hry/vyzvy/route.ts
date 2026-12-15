@@ -1,3 +1,4 @@
+import { courseQuestionSelect, polishQuestion } from "@/lib/question-copy/server";
 import { rankingAlias } from "@/lib/ranking-alias";
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
@@ -137,7 +138,8 @@ function shuffle<T>(items: T[]): T[] {
 
 type QuestionRow = { id: string; prompt: string; options: string[]; correctIndex: number; explanation: string; course: { title: string } };
 
-function toView(q: QuestionRow, weak: boolean): QuestionView {
+function toView(row: QuestionRow, weak: boolean): QuestionView {
+  const q = polishQuestion(row);
   const order = shuffle(q.options.map((_, i) => i));
   return {
     id: q.id,
@@ -150,7 +152,7 @@ function toView(q: QuestionRow, weak: boolean): QuestionView {
   };
 }
 
-const questionSelect = { id: true, prompt: true, options: true, correctIndex: true, explanation: true, course: { select: { title: true } } } as const;
+const questionSelect = { ...courseQuestionSelect, course: { select: { title: true } } } as const;
 
 /** Adaptivní výběr: občas slabina z opakování, jinak otázka s obtížností podle poslední úspěšnosti. */
 async function pickQuestion(db: Db, userId: string, state: ChallengeState, chapter: number | null, avoid: string[], now: number): Promise<QuestionView | null> {
