@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { BuilderText } from "@/i18n/pro-builder";
 import { checkoutPrice, type CheckoutPlan } from "@/lib/pro-checkout";
 import { PRO_ITEMS } from "@/lib/pro-prices";
@@ -19,6 +19,33 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogTitle = useId();
   const titleId = useId();
+  const comparisonId = useId();
+  const comparisonScroll = useRef<HTMLDivElement>(null);
+  const comparisonTable = useRef<HTMLTableElement>(null);
+  const [comparisonClipped, setComparisonClipped] = useState(false);
+
+  useEffect(() => {
+    const scroller = comparisonScroll.current;
+    const table = comparisonTable.current;
+    if (!scroller || !table) return;
+    const measure = () => setComparisonClipped(scroller.scrollWidth > scroller.clientWidth + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(scroller);
+    observer.observe(table);
+    return () => observer.disconnect();
+  }, []);
+
+  function jumpToPlan(index: number) {
+    const scroller = comparisonScroll.current;
+    const headers = comparisonTable.current?.tHead?.rows[0]?.cells;
+    const featureColumn = headers?.[0];
+    const planColumn = headers?.[index + 1];
+    if (!scroller || !featureColumn || !planColumn) return;
+    // Keep the plan beside the pinned label, without moving the page or selecting a plan.
+    scroller.scrollLeft = index === 0 ? 0 :
+      scroller.scrollLeft + planColumn.getBoundingClientRect().left -
+      featureColumn.getBoundingClientRect().right;
+  }
   const annual = plan === "school" || yearly;
   const price = checkoutPrice(plan, selected, annual);
   const customPrice = checkoutPrice("custom", selected, yearly);
@@ -101,8 +128,14 @@ export function PaymentDemo({ t, cs, initial }: { t: BuilderText; cs: boolean; i
 
     <details className="ps-comparison ps-frame">
       <summary>{cs ? "Porovnat tarify" : "Compare plans"} <span aria-hidden>+</span></summary>
-      <div className="ps-comparison-scroll" role="region" aria-label={cs ? "Porovnání tarifů" : "Plan comparison"} tabIndex={0}>
-        <table>
+      {comparisonClipped && <div className="ps-comparison-nav">
+        <p id={`${comparisonId}-hint`}>{cs ? "Posuň tabulku do strany nebo přejdi přímo na tarif." : "Scroll the table sideways or jump to a plan."}</p>
+        <div role="group" aria-label={cs ? "Přejít na tarif" : "Jump to a plan"}>
+          {TIERS.map((tier, index) => <button key={tier} type="button" aria-controls={comparisonId} onClick={() => jumpToPlan(index)}>{names[tier]}</button>)}
+        </div>
+      </div>}
+      <div ref={comparisonScroll} id={comparisonId} className="ps-comparison-scroll" role="region" aria-label={cs ? "Porovnání tarifů" : "Plan comparison"} aria-describedby={comparisonClipped ? `${comparisonId}-hint` : undefined} tabIndex={0}>
+        <table ref={comparisonTable}>
           <thead><tr><td />{TIERS.map(tier => <th key={tier} scope="col" data-selected={tier === plan}>{names[tier]}{tier === plan && <span className="ps-comparison-selected">{cs ? "Vybráno" : "Selected"}</span>}</th>)}</tr></thead>
           <tbody>{comparison.map(row => <tr key={row.label}>
             <th scope="row">{row.label}</th>
