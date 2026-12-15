@@ -1,16 +1,21 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, toStatements, type Statement } from "@/lib/classic-games";
+import { prefersReducedMotion } from "@/lib/motion";
+import { useExitMotionEnabled } from "@/lib/use-exit-presence";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
 import "./classic-pairs.css";
 
 const SWIPE = 90;
+const SWIPE_EXIT_FALLBACK_MS = 300;
+const dragOffset = (offset: number) => Math.max(-220, Math.min(220, offset));
 
 type Verdict = { ok: boolean; item: Statement };
+type Departure = { side: -1 | 1; index: number; verdict: Verdict };
 
 export function Sorting({
   t,
@@ -31,40 +36,56 @@ export function Sorting({
   const [verdicts, setVerdicts] = useState<Verdict[]>([]);
   const [last, setLast] = useState<Verdict | null>(null);
   const [dx, setDx] = useState(0);
-  const [fly, setFly] = useState<0 | 1 | -1>(0);
+  const [leaving, setLeaving] = useState<Departure | null>(null);
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{ x: number; id: number } | null>(null);
-  const busy = useRef(false);
+  const pending = useRef<Departure | null>(null);
+  const committedIndex = useRef(-1);
+  const motion = useExitMotionEnabled();
 
   const finished = items.length > 0 && index >= items.length;
-  const finalSwipe = index === items.length - 1 && fly !== 0;
+  const finalSwipe = index === items.length - 1 && leaving !== null;
   const { seconds, reset } = useTimer(items.length > 0 && !finished && !finalSwipe);
   const { phase: finishPhase, showResults } = useClassicFinish(finished, last?.ok === true);
   const item = items[index];
-  // Keep the last card visible for the handoff, but never feed it back into decide().
-  const visibleItem = item ?? last?.item;
-  const locked = finalSwipe || finished;
+  const locked = leaving !== null || finished;
   const mistakes = verdicts.filter((v) => !v.ok);
 
-  const decide = useCallback(
-    (says: boolean) => {
-      if (!item || busy.current) return;
-      busy.current = true;
-      drag.current = null;
-      setDragging(false);
-      setFly(says ? 1 : -1);
-      const verdict = { ok: says === item.truth, item };
-      window.setTimeout(() => {
-        setVerdicts((v) => [...v, verdict]);
-        setLast(verdict);
-        setIndex((i) => i + 1);
-        setFly(0);
-        setDx(0);
-        busy.current = false;
-      }, 220);
-    },
-    [item],
-  );
+  const commit = useCallback((departure: Departure) => {
+    if (pending.current !== departure) return;
+    pending.current = null;
+    committedIndex.current = departure.index;
+    setVerdicts((v) => [...v, departure.verdict]);
+    setLast(departure.verdict);
+    setIndex((i) => i + 1);
+    setLeaving(null);
+    setDx(0);
+  }, []);
+
+  const decide = useCallback((says: boolean) => {
+    if (!item || pending.current || drag.current || committedIndex.current === index) return;
+    const departure: Departure = { side: says ? 1 : -1, index, verdict: { ok: says === item.truth, item } };
+    pending.current = departure;
+    if (prefersReducedMotion() || document.hidden) commit(departure);
+    else setLeaving(departure);
+  }, [commit, index, item]);
+
+  useEffect(() => {
+    if (!leaving) return;
+    // Maintain one score/advance even if the active transition is cancelled.
+    if (!motion) {
+      commit(leaving);
+      return;
+    }
+    const finish = () => commit(leaving);
+    const onVisibility = () => { if (document.hidden) finish(); };
+    const timeout = window.setTimeout(finish, SWIPE_EXIT_FALLBACK_MS);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [commit, leaving, motion]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -81,22 +102,22 @@ export function Sorting({
   if (items.length < 4) return <p className="card p-6">{t.noData}</p>;
 
   function onDown(e: React.PointerEvent) {
-    if (!item || busy.current || drag.current || e.button !== 0 || !e.isPrimary) return;
+    if (!item || pending.current || drag.current || e.button !== 0 || !e.isPrimary) return;
     drag.current = { x: e.clientX - dx, id: e.pointerId };
     setDragging(true);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
   function onMove(e: React.PointerEvent) {
     if (drag.current?.id !== e.pointerId) return;
-    setDx(Math.max(-220, Math.min(220, e.clientX - drag.current.x)));
+    setDx(dragOffset(e.clientX - drag.current.x));
   }
   function onUp(e: React.PointerEvent) {
-    if (drag.current?.id !== e.pointerId) return;
+    const start = drag.current;
+    if (start?.id !== e.pointerId) return;
     drag.current = null;
     setDragging(false);
-    if (e.type === "pointercancel") setDx(0);
-    else if (dx > SWIPE) decide(true);
-    else if (dx < -SWIPE) decide(false);
+    const release = e.type === "pointerup" ? e.clientX - start.x : 0;
+    if (Math.abs(release) >= SWIPE) decide(release > 0);
     else setDx(0);
   }
 
@@ -106,16 +127,23 @@ export function Sorting({
     setVerdicts([]);
     setLast(null);
     setDx(0);
-    setFly(0);
-    busy.current = false;
+    setLeaving(null);
+    setDragging(false);
+    drag.current = null;
+    pending.current = null;
+    committedIndex.current = -1;
     reset();
   }
 
   const results: AnswerResult[] = verdicts.flatMap((v) => (v.item.id ? [{ id: v.item.id, correct: v.ok }] : []));
   const meta = t.games.trideni;
-  const offset = fly !== 0 ? fly * 380 : dx;
-  const direction = offset > SWIPE ? "right" : offset < -SWIPE ? "left" : undefined;
-  const visualOffset = locked ? 0 : offset;
+  const direction = leaving ? (leaving.side > 0 ? "right" : "left")
+    : dx >= SWIPE ? "right" : dx <= -SWIPE ? "left" : undefined;
+  const swipeStyle = {
+    "--cp-swipe-x": `${dx}px`,
+    "--cp-swipe-angle": `${dx / 18}deg`,
+    "--cp-swipe-side": leaving?.side,
+  } as CSSProperties;
 
   return (
     <GameFrame
@@ -158,36 +186,41 @@ export function Sorting({
         </FinishCard>
       ) : (
         <div className="cp-sort" data-direction={direction}>
-          {visibleItem && (
+          {item && (
             <>
-              <div className="cp-stack">
+              <div
+                className="cp-stack"
+                role="group"
+                aria-live="polite"
+                aria-atomic="true"
+                aria-label={`${t.sort.card} ${index + 1}/${items.length}`}
+              >
                 {items[index + 1] && <div className="cp-under" aria-hidden />}
                 <div
-                  role="group"
-                  aria-live="polite"
-                  aria-atomic="true"
-                  aria-label={`${t.sort.card} ${Math.min(index + 1, items.length)}/${items.length}`}
+                  key={index}
                   onPointerDown={onDown}
                   onPointerMove={onMove}
                   onPointerUp={onUp}
                   onPointerCancel={onUp}
-                  className="cp-swipe"
-                  style={{
-                    transform: `translateX(${visualOffset}px) rotate(${visualOffset / 18}deg)`,
-                    transition: dragging ? "none" : "transform 0.22s ease",
-                    opacity: fly !== 0 && !locked ? 0 : 1,
-                    cursor: locked ? "default" : undefined,
+                  onLostPointerCapture={onUp}
+                  onTransitionEnd={(event) => {
+                    if (leaving && event.target === event.currentTarget && event.propertyName === "transform") commit(leaving);
                   }}
+                  className="cp-swipe"
+                  data-dragging={dragging || undefined}
+                  data-leaving={leaving !== null || undefined}
+                  data-dealt={index > 0 || undefined}
+                  style={swipeStyle}
                 >
-                  <p><strong>{t.tf.question}</strong>{visibleItem.question}</p>
-                  <p><strong>{t.tf.claim}</strong>{visibleItem.shown}</p>
+                  <p><strong>{t.tf.question}</strong>{item.question}</p>
+                  <p><strong>{t.tf.claim}</strong>{item.shown}</p>
                 </div>
               </div>
               <div className="cp-sort-actions">
-                <button type="button" disabled={locked} onClick={() => decide(false)} aria-keyshortcuts="ArrowLeft" className="cp-tile cp-sort-choice">
+                <button type="button" aria-disabled={locked || undefined} onClick={() => decide(false)} aria-keyshortcuts="ArrowLeft" className="cp-tile cp-sort-choice">
                   <kbd aria-hidden>←</kbd> {t.sort.wrong}
                 </button>
-                <button type="button" disabled={locked} onClick={() => decide(true)} aria-keyshortcuts="ArrowRight" className="cp-tile cp-sort-choice">
+                <button type="button" aria-disabled={locked || undefined} onClick={() => decide(true)} aria-keyshortcuts="ArrowRight" className="cp-tile cp-sort-choice">
                   {t.sort.right} <kbd aria-hidden>→</kbd>
                 </button>
               </div>

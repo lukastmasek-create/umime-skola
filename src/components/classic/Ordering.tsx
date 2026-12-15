@@ -5,8 +5,10 @@ import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } fro
 import type { ClassicText } from "@/i18n/classic";
 import type { GameQuestion } from "@/i18n/game";
 import { formatTime, shuffle } from "@/lib/classic-games";
+import { prefersReducedMotion } from "@/lib/motion";
 import { pairHints } from "@/i18n/classic-pairs";
 import { ClassicSessionContext, FinishCard, GameFrame, useClassicFinish, useTimer, xpFor } from "./shared";
+import { animateTileTransfer } from "./tile-transfer";
 import "./classic-pairs.css";
 
 const ROUNDS = 5;
@@ -40,7 +42,12 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
 
   const choices = useRef<HTMLDivElement>(null);
   const moveFocus = useRef(false);
+  const track = useRef<HTMLOListElement>(null);
+  const transfer = useRef<{ pos: number; from: DOMRect } | null>(null);
   useLayoutEffect(() => {
+    const move = transfer.current;
+    transfer.current = null;
+    if (move) animateTileTransfer(move.from, track.current?.querySelector<HTMLElement>(`[data-order-position="${move.pos}"]`));
     if (moveFocus.current) choices.current?.querySelector("button")?.focus();
     moveFocus.current = false;
   }, [placed, index]);
@@ -49,6 +56,10 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
     if (!current || roundDone || placed.includes(tile.id)) return;
     // Stejně popsané dlaždice jsou zaměnitelné, ale spotřebujeme jen tu vybranou.
     if (tile.text === current.options[placed.length]) {
+      if (!prefersReducedMotion()) {
+        const from = choices.current?.querySelector(`[data-order-tile="${tile.id}"]`)?.getBoundingClientRect();
+        if (from) transfer.current = { pos: placed.length, from };
+      }
       moveFocus.current = keyboard;
       setWrong(null);
       setPlaced((p) => [...p, tile.id]);
@@ -111,12 +122,13 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
       ) : current ? (
         <div className="cp-order">
           <p className="cp-prompt">{current.prompt}</p>
-          <ol className="cp-track">
+          <ol className="cp-track" ref={track}>
             {current.options.map((text, pos) => (
               <li
                 key={pos}
                 aria-current={pos === placed.length ? "step" : undefined}
                 className={pos < placed.length ? "fx-pop" : undefined}
+                data-order-position={pos}
                 data-state={pos < placed.length ? "done" : undefined}
               >
                 <span>{pos + 1}</span>
@@ -143,6 +155,7 @@ export function Ordering({ t, questions, backHref }: { t: ClassicText; questions
                     type="button"
                     onClick={(event) => pick(tile, event.detail === 0)}
                     aria-keyshortcuts={String(position + 1)}
+                    data-order-tile={tile.id}
                     className={`cp-tile cp-order-choice ${wrong === tile.id ? "fx-shake" : ""}`}
                     data-state={wrong === tile.id ? "wrong" : undefined}
                   >

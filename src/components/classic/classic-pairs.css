@@ -269,7 +269,7 @@
   margin-inline: auto;
 }
 
-.cp-stack { position: relative; margin-bottom: .4rem; }
+.cp-stack { position: relative; margin-bottom: .4rem; overflow: clip; overflow-clip-margin: .5rem; }
 .cp-stack :is(.cp-swipe, .cp-under) { border-radius: var(--classic-panel-cut, 10px); }
 .cp-stack .cp-under { position: absolute; inset: .4rem .6rem -.4rem; background: var(--cp-face); }
 .cp-stack .cp-swipe {
@@ -284,7 +284,29 @@
   min-block-size: clamp(9rem, 28vh, 14rem);
   font-size: var(--type-body);
 }
-.cp-swipe:active { cursor: grabbing; }
+.cp-stack .cp-swipe {
+  transform: translateX(var(--cp-swipe-x, 0px)) rotate(var(--cp-swipe-angle, 0deg));
+}
+.cp-swipe[data-dragging] { cursor: grabbing; }
+.cp-swipe[data-leaving] { cursor: default; pointer-events: none; }
+.cp-sort-choice[aria-disabled] { cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .cp-stack .cp-swipe:not([data-dragging], [data-leaving]) {
+    transition: transform 230ms cubic-bezier(.22, 1.35, .48, 1);
+  }
+  :root:not([data-motion="off"]) .cp-stack .cp-swipe[data-leaving] {
+    transform: translateX(calc(var(--cp-swipe-side) * (100% + 24px))) rotate(calc(var(--cp-swipe-side) * 16deg));
+    opacity: 0;
+    transition: transform 240ms cubic-bezier(.27, .62, .48, 1), opacity 144ms 96ms ease-in;
+  }
+  :root:not([data-motion="off"]) .cp-stack .cp-swipe[data-dealt] {
+    animation: cp-deal-card 180ms ease-out both;
+  }
+}
+@keyframes cp-deal-card {
+  from { translate: 0 .4rem; scale: .98; }
+}
 .cp-swipe p + p {
   background: var(--game-ink);
   padding: .6rem;

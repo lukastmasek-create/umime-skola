@@ -1,11 +1,13 @@
 "use client";
 
 import { AnswerFeedback } from "@/components/arena/AnswerFeedback";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ClassicText } from "@/i18n/classic";
 import { formatTime, stripDiacritics, toScrambles } from "@/lib/classic-games";
 import type { GameQuestion } from "@/i18n/game";
 import { FinishCard, GameFrame, useClassicFinish, useTimer, xpFor, type AnswerResult } from "./shared";
+import { prefersReducedMotion } from "@/lib/motion";
+import { animateTileTransfer } from "./tile-transfer";
 import { revealWordFinish } from "./reveal-word-finish";
 import "./classic-words.css";
 
@@ -20,11 +22,33 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
   const [placed, setPlacedState] = useState<number[]>([]); // indexy použitých písmen v pořadí
   // Zrcadlo v refu: rychlé psaní nesmí vidět starý stav.
   const placedRef = useRef<number[]>([]);
+  const answerRack = useRef<HTMLDivElement>(null);
+  const letterRack = useRef<HTMLDivElement>(null);
+  const transfer = useRef<{ from: DOMRect; target: "slot" | "tile"; index: number } | null>(null);
   const setPlaced = useCallback((v: number[] | ((p: number[]) => number[])) => {
-    const next = typeof v === "function" ? v(placedRef.current) : v;
+    const previous = placedRef.current;
+    const next = typeof v === "function" ? v(previous) : v;
+    transfer.current = null;
+    if (Math.abs(next.length - previous.length) === 1 && !prefersReducedMotion()) {
+      if (next.length > previous.length && previous.every((tile, i) => tile === next[i])) {
+        const from = letterRack.current?.querySelector(`[data-word-tile="${next.at(-1)}"]`)?.getBoundingClientRect();
+        if (from) transfer.current = { from, target: "slot", index: next.length - 1 };
+      } else if (next.length < previous.length) {
+        const removedAt = previous.findIndex((tile) => !next.includes(tile));
+        const from = answerRack.current?.querySelector(`[data-word-slot="${removedAt}"]`)?.getBoundingClientRect();
+        if (from) transfer.current = { from, target: "tile", index: previous[removedAt] };
+      }
+    }
     placedRef.current = next;
     setPlacedState(next);
   }, []);
+  useLayoutEffect(() => {
+    const move = transfer.current;
+    transfer.current = null;
+    if (!move) return;
+    const rack = move.target === "slot" ? answerRack : letterRack;
+    animateTileTransfer(move.from, rack.current?.querySelector<HTMLElement>(`[data-word-${move.target}="${move.index}"]`));
+  }, [placed]);
   const [state, setState] = useState<"playing" | "wrong" | "right" | "revealed">("playing");
   const [wrongCount, setWrongCount] = useState(0);
   const [hints, setHints] = useState(0);
@@ -178,7 +202,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
             <strong>{t.scramble.placeholder}</strong>
             <span className="cw-count">{state === "revealed" ? item.word.length : placed.length}/{item.word.length}</span>
           </div>
-          <div className={`cw-keys ${state === "wrong" ? "fx-shake" : state === "right" ? "fx-pop" : ""}`} role="group" aria-label={t.scramble.placeholder}>
+          <div ref={answerRack} className={`cw-keys ${state === "wrong" ? "fx-shake" : state === "right" ? "fx-pop" : ""}`} role="group" aria-label={t.scramble.placeholder}>
             {[...item.word].map((_, k) => {
               const tile = placed[k];
               const shown = state === "revealed" || state === "right" ? item.word[k] : tile !== undefined ? item.letters[tile] : "";
@@ -189,6 +213,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
                   onClick={() => state === "playing" && tile !== undefined && setPlaced((p) => p.filter((_, i) => i !== k))}
                   disabled={state !== "playing" || tile === undefined}
                   className={shown && state === "playing" ? "cw-tile cw-slot fx-pop" : "cw-tile cw-slot"}
+                  data-word-slot={k}
                   data-state={state === "playing" && placed.length === k ? "next" : state}
                   aria-label={shown ? `${t.scramble.clear}: ${shown}, ${k + 1}` : `${t.fill.placeholder} ${k + 1}`}
                 >
@@ -208,7 +233,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
             </div>
           ) : (
             <>
-              <div className="cw-keys cw-rack">
+              <div className="cw-keys cw-rack" ref={letterRack}>
                 {item.letters.map((l, i) => (
                   <button
                     key={i}
@@ -216,6 +241,7 @@ export function Scramble({ t, questions, backHref }: { t: ClassicText; questions
                     disabled={placed.includes(i) || state !== "playing"}
                     onClick={() => place(i)}
                     className="cw-tile"
+                    data-word-tile={i}
                   >
                     {l}
                   </button>
