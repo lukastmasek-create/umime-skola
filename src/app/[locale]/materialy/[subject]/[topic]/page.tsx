@@ -110,6 +110,8 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
   const practiceHref = `/${locale}/kurzy/${topic.level === 4 ? "prijimacky" : "zakladni"}?predmet=${slug}`;
   const practice = topicPractice(topic);
   const courses = await relatedCourses(subject.value, topic);
+  const hasPractice = practice.cards.length > 0 || practice.questions.length > 0;
+  const hasSuggestedCourses = Boolean(subject.value && courses.length > 0);
 
   return (
     <article data-world={subject.slug} className="materials-reading type-prose mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" style={{ "--materials-accent": subject.color } as CSSProperties}>
@@ -136,7 +138,17 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
       </header>
 
       <nav aria-label={t.contents} className="materials-contents mb-8 p-4">
-        <h2 id="obsah-tematu" tabIndex={-1} className="mb-2 rounded-sm text-xs font-bold uppercase tracking-wide text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">{t.contents}</h2>
+        <h2 id="obsah-tematu" tabIndex={-1} className="materials-study-target mb-2 rounded-sm text-xs font-bold uppercase tracking-wide text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">{t.contents}</h2>
+        {(hasPractice || hasSuggestedCourses) && (
+          <ul className="materials-study-jumps" role="list">
+            {hasPractice && (
+              <li><a href="#procviceni-tematu"><span aria-hidden="true">↓</span>{t.interactive.practice}</a></li>
+            )}
+            {hasSuggestedCourses && (
+              <li><a href="#kurzy-k-tematu"><span aria-hidden="true">↓</span>{t.practice}</a></li>
+            )}
+          </ul>
+        )}
         <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
           {topic.sections.map((section, i) => (
             <li key={section.heading}>
@@ -179,10 +191,14 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
         </ul>
       </aside>
 
-      <TopicPractice cards={practice.cards} questions={practice.questions} labels={t.interactive} />
+      <TopicPractice cards={practice.cards} questions={practice.questions} labels={t.interactive} headingId="procviceni-tematu" />
 
       {subject.value && (
-        <div className="mt-8 flex flex-col items-start gap-3 rounded-2xl border-2 border-[var(--edge)] bg-[var(--brand-50)] p-5">
+        <section
+          aria-labelledby="kurzy-k-tematu"
+          className="mt-8 flex flex-col items-start gap-3 rounded-2xl border-2 border-[var(--edge)] bg-[var(--brand-50)] p-5"
+        >
+          <h2 id="kurzy-k-tematu" tabIndex={-1} className="type-h3 materials-study-target">{t.practice}</h2>
           <p className="text-sm text-[var(--muted)]">{t.practiceHint}</p>
           <div className="flex flex-wrap gap-2">
             {courses.map((c) => (
@@ -194,7 +210,7 @@ export default async function MaterialTopicPage({ params }: { params: Promise<Pa
               {courses.length ? t.allCourses : t.practice} →
             </Link>
           </div>
-        </div>
+        </section>
       )}
 
       <div className="materials-page-links">
