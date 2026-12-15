@@ -37,9 +37,9 @@ import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/i18n/legal";
 
 const heroDisplay = Rubik({
   weight: "900",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  // Preload the common headline subsets; other scripts still load on demand.
+  subsets: ["latin", "latin-ext"],
   display: "swap",
-  preload: false,
   variable: "--font-home-hero",
 });
 

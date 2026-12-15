@@ -10,10 +10,14 @@ export function HomeRegistrationNote({ locale, hint, linkLabel }: {
   linkLabel: string;
 }) {
   const [account] = useAccount();
-  if (account?.loggedIn !== false) return null;
+  const visible = account?.loggedIn === false;
 
+  // Reserve the actual translated text's wrapped height while the guest check runs.
   return (
-    <p className="hero-in home-hero-note" style={{ ["--d" as string]: "0.37s" }}>
+    <p className={visible ? "hero-in home-hero-note" : "home-hero-note"} inert={!visible} style={{
+      ["--d" as string]: "0.37s",
+      visibility: visible ? undefined : "hidden",
+    }}>
       {hint}{" "}
       <Link href={`/${locale}/registrace`} className="home-hero-register">
         {linkLabel}

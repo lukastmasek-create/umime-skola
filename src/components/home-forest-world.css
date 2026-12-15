@@ -29,18 +29,28 @@
   background-color: #0b1c2a;
 }
 /* Keep the image crop tied to the viewport even when a section grows. */
-.hp-home-scene::before {
-  content: "";
+.hp-home-scene:not(.hp-scene-glade)::before,
+.hp-glade-picture {
   position: sticky;
   top: var(--home-header-height);
   display: block;
   height: min(100%, var(--home-viewport));
-  background: var(--forest-art) var(--forest-focus) / cover no-repeat;
   image-rendering: pixelated;
+}
+.hp-home-scene:not(.hp-scene-glade)::before {
+  content: "";
+  background: var(--forest-art) var(--forest-focus) / cover no-repeat;
+}
+/* Let the browser discover the opening scene without waiting for CSS. */
+.hp-glade-picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--forest-focus);
 }
 .hp-scene-glade {
   grid-row: 1 / 3;
-  --forest-art: url("/home/ucime/bg-glade-full.webp");
   --forest-focus: 62% center;
 }
 .hp-scene-meadow {
@@ -57,7 +67,6 @@
   mask-image: linear-gradient(transparent, black var(--forest-blend));
 }
 @media (max-width: 760px) {
-  .hp-scene-glade { --forest-art: url("/home/ucime/bg-glade-960.webp"); }
   .hp-scene-meadow { --forest-art: url("/home/ucime/bg-meadow-960.webp"); }
 }
 @media (max-aspect-ratio: 1/1) {
@@ -79,7 +88,8 @@
   inset: 0;
   mask-image: none;
 }
-.hp-home-forest[data-cinematic] .hp-home-scene::before { position: relative; top: 0; }
+.hp-home-forest[data-cinematic] .hp-home-scene::before,
+.hp-home-forest[data-cinematic] .hp-glade-picture { position: relative; top: 0; }
 .hp-home-forest[data-cinematic] :is(.hp-scene-meadow, .hp-scene-lake) { opacity: var(--scene-opacity, 0); }
 .home-px .hp-home-forest::after {
   content: "";

@@ -91,7 +91,12 @@ export function HomeForestBackdrop() {
   return (
     <div ref={forest} className="hp-home-forest" aria-hidden="true">
       <div className="hp-landscape-planes">
-        <span className="hp-home-scene hp-scene-glade" />
+        <span className="hp-home-scene hp-scene-glade">
+          <picture className="hp-glade-picture">
+            <source media="(max-width: 760px)" srcSet="/home/ucime/bg-glade-960.webp" />
+            <img src="/home/ucime/bg-glade-full.webp" alt="" width={2000} height={667} fetchPriority="high" />
+          </picture>
+        </span>
         <span className="hp-home-scene hp-scene-meadow" />
         <span className="hp-home-scene hp-scene-lake" />
       </div>
