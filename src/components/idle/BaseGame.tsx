@@ -483,10 +483,15 @@ export function BaseGame({ locale }: { locale: Locale }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [tab, tool.kind]);
 
-  const debrief = quiz ?? state?.debriefs[0] ?? null;
+  const pendingDebrief = state?.debriefs[0] ?? null;
+  const debrief = useMemo(() => {
+    if (quiz) return { ...quiz, kind: "result" as const };
+    if (pendingDebrief) return { ...pendingDebrief, kind: "question" as const };
+    return null;
+  }, [quiz, pendingDebrief]);
   const debriefPresence = useExitPresence(debrief);
   const visibleDebrief = debriefPresence.value;
-  const visibleResult = visibleDebrief && "correct" in visibleDebrief ? visibleDebrief : null;
+  const visibleResult = visibleDebrief?.kind === "result" ? visibleDebrief : null;
 
   if (load !== "ready" || !data || !state) {
     return <IdleGate locale={locale} slug="zakladna" text={t} intro={t.intro} prompt={t.loginPrompt} load={load}
